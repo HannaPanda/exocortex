@@ -231,11 +231,12 @@
   },
   "seitenlink-kopieren": {
     "title": "Copiar enlace a una página",
-    "summary": "En el menú superior derecho de cada página, «Copiar enlace» copia la dirección de la página con un solo clic. Si la pegas en otra página, se convierte en un enlace con el título de la página, no en una URL simple.",
+    "summary": "En el menú superior derecho de cada página, «Copiar enlace» copia la dirección de la página con un solo clic. Al pegarla en otra página se convierte en un enlace con el título de la página; en el chat de IA, la IA sabrá a qué página te refieres y podrá leerla.",
     "details": {
       "p1": "Los tres puntos arriba a la derecha abren el menú de la página; la primera opción es «Copiar enlace». Al lado del menú aparece brevemente «Enlace copiado» y la dirección ya estará en el portapapeles. También puedes hacerlo con Strg+K y «Copiar enlace a la página».",
       "p2": "Si pegas la dirección en una página, aparece el título de la página como enlace, como si lo hubieras creado con «[[»: se mantiene si se cambia el nombre de la página, y la página lo muestra entre sus enlaces entrantes. Si habías seleccionado texto antes, ese texto se convierte en el enlace. Un enlace a una sección o a una página de otro espacio de trabajo sigue siendo un enlace, pero también adopta el nombre de la página.",
-      "p3": "Si estás leyendo una página que alguien ha compartido contigo, copias la dirección con la que tú la abres. Quien no tenga permiso para ver la página tampoco podrá verla con el enlace, y al pegarlo solo verá la dirección, sin título."
+      "p3": "En el chat de IA basta con incluir la dirección en tu mensaje: la IA sabrá de qué página se trata y la leerá si tu pregunta lo necesita. Esto funciona con páginas de tu espacio de trabajo y con páginas que alguien haya compartido contigo; el chat no puede acceder a una página de otro de tus espacios de trabajo, y la IA te lo avisará. A diferencia de una fuente fijada, la página no se queda adjunta de forma permanente al chat.",
+      "p4": "Si estás leyendo una página que alguien ha compartido contigo, copias la dirección con la que tú la abres. Quien no tenga permiso para ver la página tampoco podrá verla con el enlace, y al pegarlo solo verá la dirección, sin el título."
     },
     "where": "Menú de la página arriba a la derecha (los tres puntos), «Copiar enlace»."
   },

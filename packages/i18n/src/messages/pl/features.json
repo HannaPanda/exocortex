@@ -231,11 +231,12 @@
   },
   "seitenlink-kopieren": {
     "title": "Kopiowanie linku do strony",
-    "summary": "W menu w prawym górnym rogu na każdej stronie opcja „Kopiuj link” kopiuje adres strony jednym kliknięciem. Po wklejeniu go na inną stronę powstaje odnośnik z tytułem strony, a nie zwykły link.",
+    "summary": "W menu w prawym górnym rogu na każdej stronie opcja „Kopiuj link” kopiuje adres strony jednym kliknięciem. Po wklejeniu na innej stronie zamienia się w odnośnik z tytułem strony, a na czacie AI sztuczna inteligencja wie, o którą stronę ci chodzi, i może ją przeczytać.",
     "details": {
       "p1": "Trzy kropki w prawym górnym rogu otwierają menu strony, a pierwszą pozycją jest „Kopiuj link”. Obok menu pojawi się na chwilę komunikat „Skopiowano link”, a adres trafi do schowka. To samo można zrobić za pomocą skrótu Strg+K i opcji „Kopiuj link do strony”.",
       "p2": "Po wklejeniu adresu na stronę pojawi się tam tytuł strony jako odnośnik, dokładnie tak, jak po wstawieniu go za pomocą „[[”: nie psuje się po zmianie nazwy strony, a sama strona pokazuje go wśród swoich linków zwrotnych. Jeśli wcześniej zaznaczysz tekst, ten tekst stanie się odnośnikiem. Link do sekcji oraz strona z innego obszaru roboczego pozostają linkami, ale one również przyjmują tytuł strony.",
-      "p3": "Gdy czytasz stronę udostępnioną przez kogoś innego, kopiujesz adres, pod którym strona otwiera się u ciebie. Osoby niemające dostępu do strony nie zobaczą jej nawet z linkiem, a przy wklejaniu pozostanie u nich sam adres, bez tytułu."
+      "p3": "Na czacie AI wystarczy podać adres w wiadomości: AI dowiaduje się, co to za strona, i czyta ją, jeśli twoje pytanie tego wymaga. Działa to w przypadku stron z twojego obszaru roboczego oraz stron, które ktoś ci udostępnił; strona z innego twojego obszaru roboczego jest dla czatu niedostępna, o czym AI cię poinformuje. W przeciwieństwie do przypiętego źródła strona nie pozostaje przy tym na stałe przypisana do czatu.",
+      "p4": "Gdy czytasz stronę, którą ktoś ci udostępnił, kopiujesz adres, pod którym samodzielnie ją otwierasz. Kto nie ma dostępu do strony, nie zobaczy jej nawet z linkiem, a przy wklejaniu pozostanie dla niego sam adres, bez tytułu."
     },
     "where": "Menu strony w prawym górnym rogu (trzy kropki), „Kopiuj link”."
   },

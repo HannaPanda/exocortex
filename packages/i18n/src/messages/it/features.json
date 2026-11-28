@@ -231,11 +231,12 @@
   },
   "seitenlink-kopieren": {
     "title": "Copiare il link a una pagina",
-    "summary": "Nel menu in alto a destra su ogni pagina, «Copia link» copia l’indirizzo della pagina con un clic. Se lo incolli in un’altra pagina, diventa un riferimento con il titolo della pagina anziché un semplice link non formattato.",
+    "summary": "Nel menu in alto a destra su ogni pagina, «Copia link» copia l’indirizzo della pagina con un clic. Incollandolo in un’altra pagina diventa un collegamento con il titolo della pagina; nella chat IA, l’IA capisce a quale pagina ti riferisci e può leggerla.",
     "details": {
       "p1": "I tre punti in alto a destra aprono il menu della pagina; la prima voce è „Copia link“. Accanto al menu appare brevemente „Link copiato“, e l’indirizzo si trova negli appunti. Lo stesso si ottiene con Strg+K e „Copia link alla pagina“.",
       "p2": "Se incolli l’indirizzo in una pagina, comparirà il titolo della pagina come riferimento, proprio come se l’avessi inserito con «[[»: rimane valido se la pagina viene rinominata e la pagina lo mostra tra i suoi riferimenti inversi. Se prima avevi selezionato del testo, quel testo diventerà il riferimento. Un link a una sezione o a una pagina di un’altra area di lavoro rimane un link, ma anche in questo caso prende il nome della pagina.",
-      "p3": "Se stai leggendo una pagina che qualcuno ha condiviso con te, copierai l’indirizzo con cui la apri tu. Chi non ha i permessi per vedere la pagina non potrà visualizzarla nemmeno con il link e, quando proverà a incollarlo, rimarrà solo l’indirizzo senza titolo."
+      "p3": "Nella chat IA basta l’indirizzo nel tuo messaggio: l’IA scopre di quale pagina si tratta e la legge se la tua domanda lo richiede. Funziona per le pagine della tua area di lavoro e per le pagine condivise con te; la chat non può raggiungere una pagina di un’altra delle tue aree di lavoro, e l’IA te lo comunicherà. A differenza di una fonte fissata, la pagina non rimane collegata alla chat in modo permanente.",
+      "p4": "Se leggi una pagina che qualcuno ha condiviso con te, copi l’indirizzo con cui la apri tu. Chi non ha i permessi per vedere la pagina non potrà vederla nemmeno con il link e, incollandolo, visualizzerà solo l’indirizzo, senza titolo."
     },
     "where": "Menu della pagina in alto a destra (i tre punti), „Copia link“."
   },

@@ -231,11 +231,12 @@
   },
   "seitenlink-kopieren": {
     "title": "Copier le lien d’une page",
-    "summary": "Dans le menu en haut à droite de chaque page, « Copier le lien » copie l’adresse de la page en un clic. Si tu la colles dans une autre page, elle devient un lien portant le titre de la page, et non une URL brute.",
+    "summary": "Dans le menu en haut à droite de chaque page, « Copier le lien » copie l’adresse de la page en un clic. Collée dans une autre page, elle devient un lien avec le titre de la page ; dans le chat IA, l’IA comprend de quelle page il s’agit et peut la lire.",
     "details": {
       "p1": "Les trois points en haut à droite ouvrent le menu de la page, la première entrée étant « Copier le lien ». À côté du menu, « Lien copié » s’affiche brièvement, puis l’adresse se trouve dans le presse-papiers. La même chose est possible avec Strg+K et « Copier le lien vers la page ».",
       "p2": "Si tu colles l’adresse dans une page, le titre de la page y apparaît sous forme de lien, tout comme si tu l’avais inséré avec « [[ » : il reste valide si la page est renommée, et la page l’affiche dans ses rétroliens. Si tu avais sélectionné du texte auparavant, ce texte devient le lien. Un lien vers une section ou vers une page d’un autre espace de travail reste un lien, mais porte aussi le nom de la page.",
-      "p3": "Si tu lis une page que quelqu’un a partagée avec toi, tu copies l’adresse sous laquelle tu l’ouvres toi-même. Toute personne qui n’a pas le droit de voir la page ne pourra pas la voir non plus avec le lien, et lors du collage, seule l’adresse s’affichera pour elle, sans titre."
+      "p3": "Dans le chat IA, l’adresse dans ton message suffit : l’IA détecte de quelle page il s’agit et la consulte si ta question le nécessite. Cela fonctionne pour les pages de ton espace de travail ainsi que pour les pages que l’on a partagées avec toi ; le chat ne peut pas accéder à une page issue d’un autre de tes espaces de travail, l’IA te le signalera le cas échéant. Contrairement à une source épinglée, la page ne reste pas attachée de façon permanente au chat.",
+      "p4": "Si tu consultes une page partagée avec toi, tu copies l’adresse avec laquelle tu l’ouvres toi-même. Quiconque n’a pas le droit de voir la page ne pourra pas y accéder même avec le lien, et lors du collage, seule l’adresse brute s’affichera, sans titre."
     },
     "where": "Menu de la page en haut à droite (les trois points), « Copier le lien »."
   },

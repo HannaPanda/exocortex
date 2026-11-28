@@ -623,6 +623,27 @@ until they are taken away.
   so a run that could pin a page would be widening its own context from inside
   itself (the argument ADR-030 makes about `ai.untrustedContentPolicy`).
 
+## Page addresses in a message (issue #276, ADR-105)
+
+A page's address, copied with "Link kopieren" and pasted into the chat, is a
+page, not a web page. `buildSystemPrompt` reads the six latest messages the
+person wrote (active transcript, no summary) with `findDocumentAddresses`
+(`packages/contracts/src/document-address.ts`: the workspace and project paths
+and `/geteilt/<id>`, an absolute URL only on `APP_URL`, an optional
+`#blockId`, at most eight pages) and resolves each in
+`apps/worker/src/linked-pages.ts` by the open page's rule,
+`resolveOpenPageReach`: a page of the run's workspace, or one reached through
+a live share of this person (ADR-092). The section `linked_pages`
+("## Seiten aus den Nachrichten") names each with title, path, type,
+documentId, grant and block; it never embeds text, and the run reads the page
+with `exo_page_read`. A missing page and a forbidden one get the same line; a
+page of another workspace the person belongs to is named as such, without its
+title. Every line says an address is no web page, so the run does not reach
+for `exo_web_fetch`. Nothing is stored or pinned, and the section is rebuilt
+on every run, so a withdrawn share takes the page out of the next prompt.
+External agents get the same answer from `exo_page_resolve_link` with
+`address`.
+
 ## Tool calling
 
 Conversation-backed runs (never the legacy `messages`-only path) can call the

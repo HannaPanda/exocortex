@@ -40,6 +40,7 @@ export const AI_RUN_CONTEXT_SECTIONS = [
   'on_demand_rules',
   'open_page',
   'pinned_sources',
+  'linked_pages',
   'closing',
   'agent_role',
   'write_mode',

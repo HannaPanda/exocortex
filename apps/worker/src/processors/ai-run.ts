@@ -118,6 +118,12 @@ export interface AiRunDependencies {
    * question decides which of them answers it.
    */
   search: { hybrid: SearchAdapter; keyword: SearchAdapter };
+  /**
+   * This deployment's address (`APP_URL`): a page address pasted into a
+   * message is recognised against it (issue #276). Absent in tests, which
+   * then recognise in-app paths alone.
+   */
+  appUrl?: string;
 }
 
 /**
@@ -599,6 +605,7 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
         reservedOutputTokens: maxOutputTokens,
         requiresReasoningEffort,
         search: dependencies.search,
+        appUrl: dependencies.appUrl ?? null,
         payload,
         logger,
       },

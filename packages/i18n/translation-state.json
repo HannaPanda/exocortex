@@ -15813,12 +15813,16 @@
       "output": "12691af00e5829fb"
     },
     "features.seitenlink-kopieren.details.p3": {
+      "source": "f40dcd548d586092",
+      "output": "6c70e44f7fa0d1a3"
+    },
+    "features.seitenlink-kopieren.details.p4": {
       "source": "7a923f44214941eb",
-      "output": "2e4feb989ffbeb74"
+      "output": "d3a16d0288675af0"
     },
     "features.seitenlink-kopieren.summary": {
-      "source": "1329a4d1c184070d",
-      "output": "36aa70718e2bf5d5"
+      "source": "f6e56237249450f7",
+      "output": "540556d2d3f7af3e"
     },
     "features.seitenlink-kopieren.title": {
       "source": "7cc0ff52563788da",
@@ -18839,6 +18843,10 @@
     "runInspector.context.sections.images": {
       "source": "c6e1c193a827367e",
       "output": "e9b81c54bccc5c37"
+    },
+    "runInspector.context.sections.linked_pages": {
+      "source": "0d7a5a935aac1c99",
+      "output": "2c1a7ec5b056413f"
     },
     "runInspector.context.sections.on_demand_rules": {
       "source": "d5dc668fe0ba0ce4",
@@ -43075,12 +43083,16 @@
       "output": "425c664e201f2e3d"
     },
     "features.seitenlink-kopieren.details.p3": {
+      "source": "f40dcd548d586092",
+      "output": "2d7f9f31affaeee4"
+    },
+    "features.seitenlink-kopieren.details.p4": {
       "source": "7a923f44214941eb",
-      "output": "4c73c0c3c6c6f7a9"
+      "output": "bcc4776f7189eb50"
     },
     "features.seitenlink-kopieren.summary": {
-      "source": "1329a4d1c184070d",
-      "output": "576e6b22b1c6b4d2"
+      "source": "f6e56237249450f7",
+      "output": "0c598a18fb074874"
     },
     "features.seitenlink-kopieren.title": {
       "source": "7cc0ff52563788da",
@@ -46101,6 +46113,10 @@
     "runInspector.context.sections.images": {
       "source": "c6e1c193a827367e",
       "output": "ea3000739cd6b2bb"
+    },
+    "runInspector.context.sections.linked_pages": {
+      "source": "0d7a5a935aac1c99",
+      "output": "5056aa47804a2735"
     },
     "runInspector.context.sections.on_demand_rules": {
       "source": "d5dc668fe0ba0ce4",
@@ -70337,12 +70353,16 @@
       "output": "1dfa55478ecfd1b1"
     },
     "features.seitenlink-kopieren.details.p3": {
+      "source": "f40dcd548d586092",
+      "output": "79815ac8b2c5a20e"
+    },
+    "features.seitenlink-kopieren.details.p4": {
       "source": "7a923f44214941eb",
-      "output": "1265858e6dcb214d"
+      "output": "bdfbc5429dd7d7e2"
     },
     "features.seitenlink-kopieren.summary": {
-      "source": "1329a4d1c184070d",
-      "output": "09f8a33a7b14fbe7"
+      "source": "f6e56237249450f7",
+      "output": "d5e406da069dd185"
     },
     "features.seitenlink-kopieren.title": {
       "source": "7cc0ff52563788da",
@@ -73363,6 +73383,10 @@
     "runInspector.context.sections.images": {
       "source": "c6e1c193a827367e",
       "output": "56bba7ea34bbeb31"
+    },
+    "runInspector.context.sections.linked_pages": {
+      "source": "0d7a5a935aac1c99",
+      "output": "9eba3b303ab2acd8"
     },
     "runInspector.context.sections.on_demand_rules": {
       "source": "d5dc668fe0ba0ce4",
@@ -97599,12 +97623,16 @@
       "output": "8076e4112db41447"
     },
     "features.seitenlink-kopieren.details.p3": {
+      "source": "f40dcd548d586092",
+      "output": "cce5494295d4eaba"
+    },
+    "features.seitenlink-kopieren.details.p4": {
       "source": "7a923f44214941eb",
-      "output": "b86b08c44e816a40"
+      "output": "f6ccd5fc1c35bacf"
     },
     "features.seitenlink-kopieren.summary": {
-      "source": "1329a4d1c184070d",
-      "output": "b2e5c6fa17a266ef"
+      "source": "f6e56237249450f7",
+      "output": "977cc3e35703b514"
     },
     "features.seitenlink-kopieren.title": {
       "source": "7cc0ff52563788da",
@@ -100625,6 +100653,10 @@
     "runInspector.context.sections.images": {
       "source": "c6e1c193a827367e",
       "output": "5a9162e13a50519a"
+    },
+    "runInspector.context.sections.linked_pages": {
+      "source": "0d7a5a935aac1c99",
+      "output": "840f4609f22a4537"
     },
     "runInspector.context.sections.on_demand_rules": {
       "source": "d5dc668fe0ba0ce4",
@@ -124861,12 +124893,16 @@
       "output": "78282ee83077acf2"
     },
     "features.seitenlink-kopieren.details.p3": {
+      "source": "f40dcd548d586092",
+      "output": "3cb8fde5c4ecd17b"
+    },
+    "features.seitenlink-kopieren.details.p4": {
       "source": "7a923f44214941eb",
-      "output": "cd505e3ea20af5cc"
+      "output": "9dd9f2ce62256eac"
     },
     "features.seitenlink-kopieren.summary": {
-      "source": "1329a4d1c184070d",
-      "output": "56613e3bb55e2a4d"
+      "source": "f6e56237249450f7",
+      "output": "5261835edb161d41"
     },
     "features.seitenlink-kopieren.title": {
       "source": "7cc0ff52563788da",
@@ -127887,6 +127923,10 @@
     "runInspector.context.sections.images": {
       "source": "c6e1c193a827367e",
       "output": "22d71364095ca0b5"
+    },
+    "runInspector.context.sections.linked_pages": {
+      "source": "0d7a5a935aac1c99",
+      "output": "a5a1476a81e5643f"
     },
     "runInspector.context.sections.on_demand_rules": {
       "source": "d5dc668fe0ba0ce4",
@@ -152123,12 +152163,16 @@
       "output": "e34dcddd16c2f82d"
     },
     "features.seitenlink-kopieren.details.p3": {
+      "source": "f40dcd548d586092",
+      "output": "c47c6f6ad6acefc8"
+    },
+    "features.seitenlink-kopieren.details.p4": {
       "source": "7a923f44214941eb",
-      "output": "7bc165a13a20d3a3"
+      "output": "9d9129e1670d9c51"
     },
     "features.seitenlink-kopieren.summary": {
-      "source": "1329a4d1c184070d",
-      "output": "920008c210007b3d"
+      "source": "f6e56237249450f7",
+      "output": "1388b48b1a1873af"
     },
     "features.seitenlink-kopieren.title": {
       "source": "7cc0ff52563788da",
@@ -155149,6 +155193,10 @@
     "runInspector.context.sections.images": {
       "source": "c6e1c193a827367e",
       "output": "b66dcd7a69fb573d"
+    },
+    "runInspector.context.sections.linked_pages": {
+      "source": "0d7a5a935aac1c99",
+      "output": "68175770437de9df"
     },
     "runInspector.context.sections.on_demand_rules": {
       "source": "d5dc668fe0ba0ce4",
@@ -179385,12 +179433,16 @@
       "output": "6228bc49fa58d838"
     },
     "features.seitenlink-kopieren.details.p3": {
+      "source": "f40dcd548d586092",
+      "output": "9457f3a5e126cf8b"
+    },
+    "features.seitenlink-kopieren.details.p4": {
       "source": "7a923f44214941eb",
-      "output": "4038772824a10435"
+      "output": "e64f894b197d540e"
     },
     "features.seitenlink-kopieren.summary": {
-      "source": "1329a4d1c184070d",
-      "output": "939644488b60efb6"
+      "source": "f6e56237249450f7",
+      "output": "28ea185e6b419b29"
     },
     "features.seitenlink-kopieren.title": {
       "source": "7cc0ff52563788da",
@@ -182411,6 +182463,10 @@
     "runInspector.context.sections.images": {
       "source": "c6e1c193a827367e",
       "output": "f777ee5a63ea2969"
+    },
+    "runInspector.context.sections.linked_pages": {
+      "source": "0d7a5a935aac1c99",
+      "output": "be3d02785a91d9a0"
     },
     "runInspector.context.sections.on_demand_rules": {
       "source": "d5dc668fe0ba0ce4",

@@ -196,6 +196,7 @@ function startCoreWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger
       modelRegistry,
       queues,
       search: { hybrid: search, keyword: keywordSearch },
+      appUrl: env.APP_URL,
     }),
     onFailed: async (payload, job, error) => {
       if (payload === null) return;

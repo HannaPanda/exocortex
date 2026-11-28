@@ -169,9 +169,10 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     id: 'seitenlink-kopieren',
     area: 'seiten',
     since: '2026-11-28',
-    references: ['#276'],
+    references: ['#276', 'ADR-105'],
     ui: {},
     shortcuts: ['Strg+K, dann „Link zur Seite kopieren“'],
+    tools: ['exo_page_resolve_link'],
   }),
   defineFeature({
     id: 'titelbild-aus-der-seite',

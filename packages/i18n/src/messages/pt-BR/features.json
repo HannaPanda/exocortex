@@ -231,11 +231,12 @@
   },
   "seitenlink-kopieren": {
     "title": "Copiar link de uma página",
-    "summary": "No menu superior direito de cada página, „Copiar link“ copia o endereço da página com um clique. Se você colar em outra página, ele se transforma em uma referência com o título da página, não em um link simples.",
+    "summary": "No menu superior direito de cada página, „Copiar link” copia o endereço da página com um clique. Ao colar em outra página, ele se transforma em um link com o título da página; no chat com IA, a IA reconhece qual página você quer dizer e pode lê-la.",
     "details": {
       "p1": "Os três pontos no canto superior direito abrem o menu da página; o primeiro item é „Copiar link“. Ao lado do menu aparece brevemente „Link copiado“ e o endereço vai para a área de transferência. O mesmo pode ser feito com Strg+K e „Copiar link da página“.",
       "p2": "Se você colar o endereço em uma página, o título da página aparecerá ali como referência, como se você o tivesse inserido com „[[“: ele se mantém se a página for renomeada, e a página o exibe em seus links de retorno. Se você já tinha selecionado um texto, esse texto vira a referência. Um link para uma seção e uma página de outro espaço de trabalho continuam sendo um link, mas também recebem o nome da página.",
-      "p3": "Se você estiver lendo uma página que alguém compartilhou com você, você copia o endereço pelo qual você mesmo a abre. Quem não tiver permissão para ver a página não conseguirá vê-la mesmo com o link e, ao colar, apenas o endereço permanecerá visível, sem o título."
+      "p3": "No chat com IA, basta colocar o endereço na sua mensagem: a IA descobre qual é a página e a lê se a sua pergunta precisar dela. Isso funciona para páginas do seu espaço de trabalho e para páginas compartilhadas com você; o chat não alcança uma página de outro espaço de trabalho seu, e a IA avisará você sobre isso. Ao contrário de uma fonte fixada, a página não fica vinculada permanentemente ao chat.",
+      "p4": "Ao ler uma página compartilhada com você, você copia o endereço usado para abri-la. Quem não tiver permissão para ver a página não conseguirá vê-la mesmo com o link e, ao colar, apenas o endereço permanecerá visível para a pessoa, sem o título."
     },
     "where": "Menu da página no canto superior direito (os três pontos), „Copiar link“."
   },

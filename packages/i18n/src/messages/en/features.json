@@ -231,11 +231,12 @@
   },
   "seitenlink-kopieren": {
     "title": "Copy link to a page",
-    "summary": "In the menu at the top right of each page, “Copy link” copies the page’s address with a single click. When you paste it into another page, it turns into a link with the page’s title, not a bare URL.",
+    "summary": "In the menu at the top right of every page, “Copy link” copies the page’s address with a single click. Pasted into another page, it turns into a link with the page’s title; in AI chat, the AI knows which page you mean and can read it.",
     "details": {
       "p1": "The three dots at the top right open the page menu; the first entry is “Copy link”. “Link copied” briefly appears next to the menu, and the address is in your clipboard. You can do the same via Strg+K and “Copy link to page”.",
       "p2": "When you paste the address into a page, the page’s title appears as a link, just as if you had inserted it with “[[”: it stays intact if the page is renamed, and the page lists it under its backlinks. If you had selected text beforehand, that text becomes the link. A link to a section or a page from another workspace remains a standard link, but it will also be named after the page.",
-      "p3": "If you are reading a page that someone shared with you, you copy the address at which you open it yourself. Anyone who is not allowed to view the page cannot see it via the link either, and when they paste it, only the address remains, without a title."
+      "p3": "In AI chat, having the address in your message is enough: the AI learns which page it is and reads it if your question needs it. This works for pages in your workspace and for pages shared with you; the chat cannot reach a page from another one of your workspaces, and the AI will tell you if so. Unlike a pinned source, the page does not stay permanently attached to the chat.",
+      "p4": "If you are reading a page shared with you, you copy the address where you open it yourself. Anyone not allowed to view the page cannot see it via the link either, and when pasting, it remains a plain address for them, without a title."
     },
     "where": "Page menu at the top right (the three dots), “Copy link”."
   },

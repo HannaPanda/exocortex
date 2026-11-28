@@ -15,6 +15,7 @@ import {
 } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 
+import { formatLinkedPagesSection, loadLinkedPages } from './linked-pages';
 import { loadOpenPage, type OpenPage, resolveOpenPageReach, sharedPageLines } from './open-page';
 
 export type { OpenPage } from './open-page';
@@ -41,6 +42,11 @@ export interface BuildSystemPromptInput {
   conversationId: string | null;
   /** `ai.pinnedContextMaxChars`. Zero degrades every pinned source to a pointer. */
   pinnedContextMaxChars: number;
+  /**
+   * This deployment's address (`APP_URL`), against which a page address in a
+   * message is recognised (issue #276). `null` recognises in-app paths alone.
+   */
+  appUrl: string | null;
   /** The adapters a pinned saved query is answered with. */
   search: { hybrid: SearchAdapter; keyword: SearchAdapter };
   /** Whether this run may call tools. Decides whether the pointer to the open page is actionable. */
@@ -573,6 +579,38 @@ async function buildOpenPageSection(input: {
   };
 }
 
+/** The "Seiten aus den Nachrichten" part, or `null` when no message names a page. */
+async function buildLinkedPagesSection(input: {
+  prisma: PrismaClient;
+  conversationId: string;
+  runWorkspaceId: string;
+  userId: string;
+  appUrl: string | null;
+  toolsAvailable: boolean;
+}): Promise<PromptSection | null> {
+  const linked = await loadLinkedPages(input);
+  const text = formatLinkedPagesSection(linked, { toolsAvailable: input.toolsAvailable });
+  if (text === null) return null;
+  return {
+    key: 'linked_pages',
+    text,
+    items: linked.length,
+    truncated: false,
+    sources: linked.flatMap((entry) =>
+      entry.status === 'readable'
+        ? [
+            contextSource({
+              kind: 'page',
+              documentId: entry.page.id,
+              mode: 'reference',
+              chars: entry.page.title.length,
+            }),
+          ]
+        : [],
+    ),
+  };
+}
+
 /**
  * Builds the system prompt for a run: the admin-configured base prompt, then the
  * built-in chat formatting section, then the workspace's ALWAYS rule pages in
@@ -598,6 +636,7 @@ export async function buildSystemPrompt(
     databaseViewId,
     conversationId,
     pinnedContextMaxChars,
+    appUrl,
     search,
     toolsAvailable,
     includePageContent,
@@ -709,6 +748,20 @@ export async function buildSystemPrompt(
       sources: pinned.sources,
     });
   }
+  // The pages the person's messages point at (issue #276, ADR-105): named,
+  // never embedded, resolved as this person on every run.
+  const linkedPages =
+    conversationId === null
+      ? null
+      : await buildLinkedPagesSection({
+          prisma,
+          conversationId,
+          runWorkspaceId: workspaceId,
+          userId,
+          appUrl,
+          toolsAvailable,
+        });
+  if (linkedPages !== null) sections.push(linkedPages);
   const pinnedSourceCount = pinned?.count ?? 0;
   const pinnedSourceChars = pinned?.chars ?? 0;
 

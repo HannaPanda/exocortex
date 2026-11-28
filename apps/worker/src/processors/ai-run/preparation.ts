@@ -181,6 +181,8 @@ export async function buildRunMessages(input: {
     requiresReasoningEffort: boolean;
     /** Both search halves, for a pinned saved query in the system prompt (issue #75). */
     search: { hybrid: SearchAdapter; keyword: SearchAdapter };
+    /** This deployment's address, to recognise a page address in a message (issue #276). */
+    appUrl: string | null;
     payload: AiJob['payload'];
     logger: AiJob['logger'];
   };
@@ -212,6 +214,7 @@ export async function buildRunMessages(input: {
     databaseViewId: run.databaseViewId,
     conversationId: run.conversationId,
     pinnedContextMaxChars: settings['ai.pinnedContextMaxChars'],
+    appUrl: input.context.appUrl,
     search: input.context.search,
     toolsAvailable: toolsEnabled,
     includePageContent: settings['ai.pageContextEnabled'],

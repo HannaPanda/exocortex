@@ -231,11 +231,12 @@
   },
   "seitenlink-kopieren": {
     "title": "Link naar een pagina kopiëren",
-    "summary": "In het menu rechtsboven op elke pagina kopieert „Link kopiëren” het adres van de pagina met één klik. Plak je het in een andere pagina, dan wordt het een verwijzing met de titel van de pagina, geen kale link.",
+    "summary": "In het menu rechtsboven op elke pagina kopieert „Link kopiëren” het adres van de pagina met één klik. Geplakt op een andere pagina wordt dit een verwijzing met de titel van de pagina; in de AI-chat weet de AI welke pagina je bedoelt en kan deze lezen.",
     "details": {
       "p1": "De drie puntjes rechtsboven openen het paginamenu; het eerste item is „Link kopiëren”. Naast het menu staat kort „Link gekopieerd”, waarna het adres op het klembord staat. Hetzelfde kan met Strg+K en „Link naar pagina kopiëren”.",
       "p2": "Plak je het adres in een pagina, dan verschijnt daar de titel van de pagina als verwijzing, net alsof je deze met „[[” had geplaatst: hij blijft werken als de pagina wordt hernoemd, en de pagina toont hem bij de terugverwijzingen. Had je van tevoren tekst geselecteerd, dan wordt die tekst de verwijzing. Een link naar een sectie en een pagina uit een andere werkruimte blijven een link, maar krijgen ook de naam van de pagina.",
-      "p3": "Lees je een pagina die iemand met je heeft gedeeld, dan kopieer je het adres waarmee je hem zelf opent. Wie de pagina niet mag zien, ziet hem ook via de link niet, en bij het plakken blijft voor diegene het adres staan, zonder titel."
+      "p3": "In de AI-chat volstaat het adres in je bericht: de AI ontdekt om welke pagina het gaat en leest deze als je vraag daarom vraagt. Dit werkt voor pagina’s in je werkruimte en voor pagina’s die iemand met je heeft gedeeld; een pagina uit een andere werkruimte van jou kan de chat niet bereiken, en dat zal de AI je dan laten weten. Anders dan bij een vastgemaakte bron blijft de pagina niet permanent aan de chat gekoppeld.",
+      "p4": "Lees je een pagina die iemand met je heeft gedeeld, dan kopieer je het adres waaronder je deze zelf opent. Wie de pagina niet mag zien, ziet deze ook met de link niet, en bij het plakken blijft voor diegene het adres staan, zonder titel."
     },
     "where": "Paginamenu rechtsboven (de drie puntjes), „Link kopiëren”."
   },

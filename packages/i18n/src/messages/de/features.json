@@ -231,11 +231,12 @@
   },
   "seitenlink-kopieren": {
     "title": "Link zu einer Seite kopieren",
-    "summary": "Im Menü oben rechts auf jeder Seite kopiert „Link kopieren“ die Adresse der Seite mit einem Klick. Fügst du sie in eine andere Seite ein, wird daraus ein Verweis mit dem Titel der Seite, kein nackter Link.",
+    "summary": "Im Menü oben rechts auf jeder Seite kopiert „Link kopieren“ die Adresse der Seite mit einem Klick. In einer anderen Seite eingefügt wird daraus ein Verweis mit dem Titel der Seite, im KI-Chat weiß die KI, welche Seite du meinst, und kann sie lesen.",
     "details": {
       "p1": "Die drei Punkte oben rechts öffnen das Seitenmenü, der erste Eintrag ist „Link kopieren“. Neben dem Menü steht kurz „Link kopiert“, dann liegt die Adresse in der Zwischenablage. Dasselbe geht mit Strg+K und „Link zur Seite kopieren“.",
       "p2": "Fügst du die Adresse in eine Seite ein, steht dort der Titel der Seite als Verweis, so als hättest du ihn mit „[[“ gesetzt: er hält, wenn die Seite umbenannt wird, und die Seite zeigt ihn unter ihren Rückverweisen. Hattest du vorher Text markiert, wird dieser Text zum Verweis. Ein Link auf einen Abschnitt und eine Seite aus einem anderen Arbeitsbereich bleiben ein Link, aber auch sie heißen wie die Seite.",
-      "p3": "Liest du eine Seite, die dir jemand geteilt hat, kopierst du die Adresse, unter der du sie selbst öffnest. Wer die Seite nicht sehen darf, sieht sie auch mit dem Link nicht, und beim Einfügen bleibt für ihn die Adresse stehen, ohne Titel."
+      "p3": "Im KI-Chat genügt die Adresse in deiner Nachricht: die KI erfährt, welche Seite es ist, und liest sie, wenn deine Frage sie braucht. Das klappt für Seiten deines Arbeitsbereichs und für Seiten, die dir jemand geteilt hat; eine Seite aus einem anderen deiner Arbeitsbereiche erreicht der Chat nicht, das sagt dir die KI dann. Anders als eine angeheftete Quelle bleibt die Seite dabei nicht dauerhaft am Chat.",
+      "p4": "Liest du eine Seite, die dir jemand geteilt hat, kopierst du die Adresse, unter der du sie selbst öffnest. Wer die Seite nicht sehen darf, sieht sie auch mit dem Link nicht, und beim Einfügen bleibt für ihn die Adresse stehen, ohne Titel."
     },
     "where": "Seitenmenü oben rechts (die drei Punkte), „Link kopieren“."
   },

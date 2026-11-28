@@ -9,6 +9,7 @@ import {
 } from '@exocortex/database';
 import { createLogger, type Logger } from '@exocortex/logger';
 
+import { loadLinkedPages } from './linked-pages';
 import { resolveOpenPageReach } from './open-page';
 import { buildSystemPrompt } from './system-prompt';
 
@@ -77,6 +78,7 @@ async function promptFor(input: {
     databaseViewId: null,
     conversationId: null,
     pinnedContextMaxChars: 0,
+    appUrl: null,
     search: { hybrid: search, keyword: search },
     toolsAvailable: true,
     includePageContent: true,
@@ -286,5 +288,71 @@ describe('the prompt of a chat on a shared page', () => {
     const prompt = await promptFor({ documentId: siblingId });
 
     expect(prompt).not.toContain('Nachbarseite');
+  });
+});
+
+/**
+ * Issue #276, ADR-105: a page address the person pastes into a chat message
+ * is resolved by the same rule as the open page, as that person, when the
+ * run starts.
+ */
+describe('loadLinkedPages', () => {
+  const ORIGIN = 'https://exocortex.example';
+
+  async function linkedFor(input: {
+    userId: string;
+    workspaceId: string;
+    text: string;
+  }): Promise<Awaited<ReturnType<typeof loadLinkedPages>>> {
+    const conversation = await prisma.aiConversation.create({
+      data: {
+        workspaceId: input.workspaceId,
+        createdById: input.userId,
+        title: 'Adressen',
+        messages: { create: { role: 'USER', content: input.text } },
+      },
+    });
+    return loadLinkedPages({
+      prisma,
+      conversationId: conversation.id,
+      runWorkspaceId: input.workspaceId,
+      userId: input.userId,
+      appUrl: ORIGIN,
+    });
+  }
+
+  it('names a page shared with the reader, and nothing beside it', async () => {
+    const linked = await linkedFor({
+      userId: readerId,
+      workspaceId: readerWorkspaceId,
+      text:
+        `Lies ${ORIGIN}/geteilt/${sharedId} und ${ORIGIN}/geteilt/${siblingId}, ` +
+        `nicht https://example.org/geteilt/${childId}.`,
+    });
+    expect(linked.map((entry) => [entry.address.documentId, entry.status])).toEqual([
+      [sharedId, 'readable'],
+      [siblingId, 'unreachable'],
+    ]);
+    const first = linked[0];
+    expect(first?.status === 'readable' ? first.page.title : null).toBe('Ideenliste');
+  });
+
+  it('stops naming the page once the grant is withdrawn', async () => {
+    await prisma.documentShare.update({ where: { id: shareId }, data: { revokedAt: new Date() } });
+    const linked = await linkedFor({
+      userId: readerId,
+      workspaceId: readerWorkspaceId,
+      text: `${ORIGIN}/geteilt/${sharedId}`,
+    });
+    expect(linked.map((entry) => entry.status)).toEqual(['unreachable']);
+  });
+
+  it("names a page of the member's other workspace as such, without its title", async () => {
+    const linked = await linkedFor({
+      userId: memberId,
+      workspaceId: memberWorkspaceId,
+      text: `${ORIGIN}/arbeitsbereich/${sharerWorkspaceId}/seite/${sectionId}`,
+    });
+    expect(linked.map((entry) => entry.status)).toEqual(['other_workspace']);
   });
 });

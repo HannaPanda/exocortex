@@ -1059,7 +1059,14 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   route; the conversation's read hands each run's newest parsing list back
   as `runChecklists`, and the chat draws it under the run's folded section,
   above its answer, never inside it. No table and no timeline row holds the
-  words (ADR-073). Full list: `docs/adr/`.
+  words (ADR-073).
+- ADR-105: a page address in a chat message is a page, resolved as the
+  reader. `findDocumentAddresses` (contracts) reads it out of the person's
+  latest messages; the worker resolves each by the open page's rule
+  (`resolveOpenPageReach`, ADR-092) and names it in `linked_pages` with title,
+  documentId and grant, never its text; a missing and a forbidden page read
+  alike. `exo_page_resolve_link` takes the same `address` for agents. Full
+  list: `docs/adr/`.
 
 ## How to extend the system
 
