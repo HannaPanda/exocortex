@@ -953,6 +953,16 @@
     },
     "where": "Einstellungen, KI-Chat. Außerdem im Menü des KI-Bereichs und in der Befehlspalette."
   },
+  "chat-modelle-auswaehlen": {
+    "title": "Nur die KI-Modelle im Chat sehen, die du nutzt",
+    "summary": "Unter Einstellungen → KI-Chat hakst du die Modelle an, die du im KI-Chat nutzen willst. Das Auswahlmenü im Chat zeigt dann nur noch diese, statt dich mit allen Modellen zu erschlagen.",
+    "details": {
+      "p1": "Das Modell des offenen Chats und das Standardmodell bleiben immer im Menü, auch wenn du sie nicht angehakt hast. Ganz unten im Menü holt „Alle Modelle anzeigen“ den Rest dazu, ohne dass sich deine Auswahl ändert, und „Modelle für dieses Menü auswählen“ bringt dich direkt zu den Haken.",
+      "p2": "Ohne Haken zeigt das Menü alle Modelle, so wie bisher. Die Auswahl gehört zu deinem Konto und gilt auf jedem Gerät und in jedem Arbeitsbereich; welche Modelle es überhaupt gibt, legt weiter die Verwaltung im Modellregister fest. Nimmt sie ein Modell heraus, verschwindet es einfach aus deiner Auswahl.",
+      "p3": "Mit Strg + K („KI-Chat: Modelle im Auswahlmenü wählen“) kommst du zu den Haken, und „wieder alle Modelle zeigen“ hebt die Auswahl auf. Agenten lesen die Auswahl und alle verfügbaren Modelle über exo_me_preferences und setzen sie mit exo_me_preferences_set als chatModels."
+    },
+    "where": "Einstellungen, KI-Chat. Außerdem unten im Modellmenü des KI-Chats und in der Befehlspalette."
+  },
   "chat-ohne-seite": {
     "title": "Die KI fragen, ohne eine Seite zu öffnen",
     "summary": "Auf der Startseite jedes Arbeitsbereichs steht über „Weitermachen“ ein Eingabefeld. Was du dort tippst, beginnt einen neuen Chat ohne Seitenbezug, und der Chat bekommt den ganzen Bildschirm. Neben einer Seite klappst du mit einem Knopf wahlweise die Seite oder den Chat ein.",

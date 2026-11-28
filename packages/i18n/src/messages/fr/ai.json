@@ -269,7 +269,10 @@
     "companionAutoNone": "Automatique (aucun)",
     "companionTooltip": "Compagnon automatique pour la compréhension visuelle : {slug}",
     "companionTooltipNone": "Compagnon automatique pour la compréhension visuelle : aucun configuré",
-    "companionUnavailable": "Sera disponible dès que le chat aura commencé."
+    "companionUnavailable": "Sera disponible dès que le chat aura commencé.",
+    "showAll": "Afficher tous les modèles ({count, plural, one {# autre} many {# d’autres} other {# autres}})",
+    "showMine": "Afficher uniquement mes modèles",
+    "editMenu": "Choisir les modèles pour ce menu…"
   },
   "conversations": {
     "newChat": "Nouveau chat",

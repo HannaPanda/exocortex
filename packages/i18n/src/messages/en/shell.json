@@ -374,7 +374,7 @@
       },
       "chat": {
         "label": "AI chat settings",
-        "keywords": "ai chat assistant settings scroll autoscroll follow start of response"
+        "keywords": "ai chat assistant settings scroll autoscroll follow response top model models dropdown menu visible hide"
       },
       "notifications": {
         "label": "Set up notifications",
@@ -548,6 +548,12 @@
       "all": "All pages shared with me",
       "origin": "by {name} · {workspace}",
       "empty": "Nothing has been shared with you yet."
+    },
+    "chatModels": {
+      "choose": "AI chat: Choose models in dropdown menu",
+      "reset": "AI chat: Show all models in dropdown menu again",
+      "hint": "Applies to your account",
+      "keywords": "ai chat model models selection dropdown menu list visible hide filter fewer overview"
     }
   },
   "documentTopBar": {

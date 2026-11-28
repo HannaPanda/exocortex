@@ -3,13 +3,23 @@
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import { CHAT_SCROLL_MODES, type ChatScrollMode } from '@exocortex/contracts';
+import {
+  type AiModel,
+  type AiModelListResponse,
+  CHAT_SCROLL_MODES,
+  type ChatScrollMode,
+  groupAiModelsByVendor,
+} from '@exocortex/contracts';
 import {
   Alert,
   AlertDescription,
+  Badge,
+  Button,
+  Checkbox,
   ErrorState,
   Label,
   LoadingState,
+  SectionRule,
   Select,
   SelectContent,
   SelectItem,
@@ -17,15 +27,21 @@ import {
   SelectValue,
 } from '@exocortex/ui';
 
-import { useChatScrollPreference, useUserPreferences } from '@/lib/api/preferences-queries';
+import { useAiModels } from '@/lib/api/ai-queries';
+import {
+  useChatModelsPreference,
+  useChatScrollPreference,
+  useUserPreferences,
+} from '@/lib/api/preferences-queries';
 
 function isChatScrollMode(value: unknown): value is ChatScrollMode {
   return typeof value === 'string' && (CHAT_SCROLL_MODES as readonly string[]).includes(value);
 }
 
 /**
- * How the AI chat behaves for this account (issue #282): for now, whether the
- * transcript follows an answer while it arrives or stays at its start.
+ * How the AI chat behaves for this account (issue #282): whether the
+ * transcript follows an answer while it arrives or stays at its start, and
+ * which models its model menu offers (issue #271).
  *
  * A select like the language page beside it, with the chosen mode explained
  * underneath, because the two names only say what happens once one has seen
@@ -77,6 +93,134 @@ export function ChatSettings() {
           </p>
         </div>
       )}
+      {query.isPending || query.isError ? null : <ChatModelsSection onFailed={setFailed} />}
+    </div>
+  );
+}
+
+/**
+ * Which models the chat's model menu offers (issue #271): one box per model
+ * of the registry, grouped by vendor like the menu itself. Nothing ticked is
+ * no choice and the menu shows every model; the default is marked because the
+ * menu keeps it whatever is ticked. A tick is saved at once, like every other
+ * choice in this dialog.
+ */
+function ChatModelsSection({ onFailed }: { onFailed: (failed: boolean) => void }) {
+  const t = useTranslations('settings.chat');
+  const registry = useAiModels();
+  const preference = useChatModelsPreference();
+
+  const offered = registry.data?.models ?? [];
+  // A slug an admin has removed since is dropped with the next tick rather
+  // than sent back, because the API only takes models it offers.
+  const chosen = new Set(
+    preference.slugs.filter((slug) => offered.some((model) => model.slug === slug)),
+  );
+
+  const toggle = (slug: string, checked: boolean) => {
+    const next = new Set(chosen);
+    if (checked) next.add(slug);
+    else next.delete(slug);
+    onFailed(false);
+    preference.change(
+      offered.map((model) => model.slug).filter((candidate) => next.has(candidate)),
+      { onError: () => onFailed(true) },
+    );
+  };
+
+  return (
+    <section className="flex flex-col gap-4" aria-labelledby="chat-models-heading">
+      <div className="flex flex-col gap-1">
+        <SectionRule as="h2" id="chat-models-heading">
+          {t('modelsHeading')}
+        </SectionRule>
+        <p className="max-w-measure text-sm text-muted-foreground">{t('modelsIntro')}</p>
+      </div>
+      {registry.isPending ? (
+        <LoadingState label={t('loading')} variant="skeleton" rows={3} />
+      ) : registry.isError ? (
+        <ErrorState title={t('modelsLoadError')} onRetry={() => void registry.refetch()} />
+      ) : offered.length === 0 ? (
+        <p className="text-sm text-muted-foreground">{t('modelsEmpty')}</p>
+      ) : (
+        <>
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-sm" data-testid="chat-models-summary" aria-live="polite">
+              {chosen.size === 0
+                ? t('modelsAll', { count: offered.length })
+                : t('modelsChosen', { count: chosen.size, total: offered.length })}
+            </p>
+            {chosen.size > 0 ? (
+              <Button
+                variant="outline"
+                size="sm"
+                data-testid="chat-models-reset"
+                onClick={() => {
+                  onFailed(false);
+                  preference.change([], { onError: () => onFailed(true) });
+                }}
+              >
+                {t('modelsReset')}
+              </Button>
+            ) : null}
+          </div>
+          <ChatModelList
+            registry={registry.data}
+            chosen={chosen}
+            defaultLabel={t('modelsDefault')}
+            onToggle={toggle}
+          />
+        </>
+      )}
+    </section>
+  );
+}
+
+function ChatModelList({
+  registry,
+  chosen,
+  defaultLabel,
+  onToggle,
+}: {
+  registry: AiModelListResponse;
+  chosen: ReadonlySet<string>;
+  defaultLabel: string;
+  onToggle: (slug: string, checked: boolean) => void;
+}) {
+  return (
+    <div className="flex flex-col gap-4" data-testid="chat-models">
+      {groupAiModelsByVendor(registry.models).map((group) => (
+        <fieldset key={group.vendor} className="flex flex-col gap-1">
+          <legend className="mb-1 text-xs font-medium text-muted-foreground">{group.label}</legend>
+          {group.models.map((model: AiModel) => {
+            const inputId = `chat-model-${model.slug}`;
+            return (
+              <div key={model.slug} className="flex items-start gap-3 rounded-md px-2 py-1.5">
+                <Checkbox
+                  id={inputId}
+                  className="mt-0.5"
+                  checked={chosen.has(model.slug)}
+                  onCheckedChange={(checked) => onToggle(model.slug, checked)}
+                  data-testid="chat-model-option"
+                  data-slug={model.slug}
+                />
+                <Label
+                  htmlFor={inputId}
+                  className="flex min-w-0 flex-1 flex-col gap-0.5 font-normal"
+                >
+                  <span className="flex flex-wrap items-center gap-1.5">
+                    <span>{model.displayName}</span>
+                    {model.slug === registry.defaultModelSlug ? (
+                      <Badge variant="muted">{defaultLabel}</Badge>
+                    ) : null}
+                  </span>
+                  <span className="truncate text-xs text-muted-foreground">{model.slug}</span>
+                </Label>
+              </div>
+            );
+          })}
+        </fieldset>
+      ))}
     </div>
   );
 }

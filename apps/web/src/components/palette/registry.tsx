@@ -10,6 +10,7 @@ import { useSettingGroupLabel } from '@/components/settings/setting-copy';
 import { settingsAddress, type SettingsSectionId } from '@/components/settings-dialog/sections';
 import { useWorkspaceDetail, useWorkspaces } from '@/lib/api/workspace-queries';
 
+import { useChatModelCommands } from './chat-model-commands';
 import { useChatScrollCommands } from './chat-scroll-commands';
 import { usePaletteContributions } from './contributions';
 import { useCreateCommands } from './create-commands';
@@ -63,6 +64,7 @@ export function usePaletteCommands({
   const groupLabel = useSettingGroupLabel();
   const create = useCreateCommands(workspaceId, open);
   const chatScroll = useChatScrollCommands();
+  const chatModels = useChatModelCommands();
   const outline = useOutlinePreferenceCommands();
   const timeFormat = useTimeFormatCommands();
   const sharedWithMe = useSharedWithMeCommands(open);
@@ -90,11 +92,13 @@ export function usePaletteCommands({
       ...sections,
       ...settings,
       ...chatScroll,
+      ...chatModels,
       ...outline,
       ...timeFormat,
       ...settingsMenu(navigation, sections, settings, tSettings, groupLabel),
     ];
   }, [
+    chatModels,
     chatScroll,
     contributed,
     create,

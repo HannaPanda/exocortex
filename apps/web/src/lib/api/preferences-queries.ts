@@ -24,7 +24,7 @@ import { queryKeys } from './query-keys';
 /**
  * The account's personal settings: language (#98), the clock (#255), chat
  * scrolling (#282), the outline (#283), the line beside the caret's block
- * (#238).
+ * (#238), the models the chat's menu offers (#271).
  */
 export const preferenceKeys = {
   preferences: ['me', 'preferences'] as const,
@@ -268,6 +268,59 @@ export function useActiveBlockMarkerPreference(): ActiveBlockMarkerPreference {
   return {
     enabled: query.data?.activeBlockMarker ?? DEFAULT_ACTIVE_BLOCK_MARKER,
     change: (enabled, options) => mutation.mutate(enabled, { onError: options?.onError }),
+    pending: mutation.isPending,
+  };
+}
+
+const NO_CHAT_MODELS: readonly string[] = [];
+
+export interface ChatModelsPreference {
+  /** The stored slugs; may name a model the registry no longer offers. */
+  slugs: readonly string[];
+  change: (slugs: readonly string[], options?: { onError?: () => void }) => void;
+  pending: boolean;
+}
+
+/**
+ * Which models the chat's model menu offers (issue #271), read by the menu
+ * and changed from the settings dialog and the palette.
+ *
+ * Optimistic like the others: a box ticked in the settings is in the menu at
+ * once and leaves it again if saving fails. Until the preferences have loaded
+ * the list is empty, which is no choice, so the menu shows every model.
+ */
+export function useChatModelsPreference(): ChatModelsPreference {
+  const client = useQueryClient();
+  const query = useUserPreferences();
+  const mutation = useMutation({
+    mutationFn: (chatModels: string[]) =>
+      apiRequest<UserPreferences>('/api/me/preferences', {
+        method: 'PATCH',
+        body: { chatModels } satisfies UpdateUserPreferencesRequest,
+      }),
+    onMutate: async (chatModels) => {
+      await client.cancelQueries({ queryKey: preferenceKeys.preferences });
+      const before = client.getQueryData<UserPreferences>(preferenceKeys.preferences);
+      if (before !== undefined) {
+        client.setQueryData<UserPreferences>(preferenceKeys.preferences, {
+          ...before,
+          chatModels,
+        });
+      }
+      return { before };
+    },
+    onError: (_error, _chatModels, context) => {
+      if (context?.before !== undefined) {
+        client.setQueryData(preferenceKeys.preferences, context.before);
+      }
+    },
+    onSuccess: (result) => {
+      client.setQueryData(preferenceKeys.preferences, result);
+    },
+  });
+  return {
+    slugs: query.data?.chatModels ?? NO_CHAT_MODELS,
+    change: (slugs, options) => mutation.mutate([...slugs], { onError: options?.onError }),
     pending: mutation.isPending,
   };
 }

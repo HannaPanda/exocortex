@@ -92,7 +92,15 @@
     "answerStartHint": "Your question moves up once when the response begins. After that, the view stops moving automatically: the response grows downward, and you read it from the beginning. You can jump to the bottom at any time using the button in the bottom right of the chat.",
     "saveFailed": "Could not save setting. Please try again in a moment.",
     "loading": "Loading settings…",
-    "loadError": "Could not load settings"
+    "loadError": "Could not load settings",
+    "modelsHeading": "Models in picker menu",
+    "modelsIntro": "Choose the models you want to use in AI chat. The picker menu will then show only these, plus always the default model and the open chat’s model. At the bottom of the menu, “Show all models” takes you to the rest.",
+    "modelsAll": "No selection: the menu shows all {count, plural, one {# model} other {# models}}.",
+    "modelsChosen": "The menu shows {count, plural, one {# selected model} other {# selected models}} of {total}.",
+    "modelsReset": "Clear selection",
+    "modelsDefault": "Default, always visible",
+    "modelsLoadError": "Could not load models.",
+    "modelsEmpty": "No models have been enabled in the model registry yet."
   },
   "editor": {
     "outlineHeading": "Pinned outline",

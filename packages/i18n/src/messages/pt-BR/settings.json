@@ -92,7 +92,15 @@
     "answerStartHint": "Sua pergunta sobe uma vez quando a resposta começa. Depois disso, a visualização não se move mais sozinha: a resposta vai crescendo para baixo e você a lê desde o início. Você pode ir para o final a qualquer momento usando o botão no canto inferior direito do chat.",
     "saveFailed": "Não foi possível salvar a configuração. Tente novamente em instantes.",
     "loading": "Carregando configurações…",
-    "loadError": "Não foi possível carregar as configurações"
+    "loadError": "Não foi possível carregar as configurações",
+    "modelsHeading": "Modelos no menu de seleção",
+    "modelsIntro": "Escolha os modelos que você quer usar no chat de IA. O menu de seleção mostrará apenas esses, além de sempre exibir o modelo padrão e o modelo do chat aberto. No final do menu, a opção “Mostrar todos os modelos” dá acesso aos demais.",
+    "modelsAll": "Nenhuma seleção: o menu mostra todos os {count, plural, one {# modelo} many {# modelos} other {# modelos}}.",
+    "modelsChosen": "O menu mostra {count, plural, one {# modelo selecionado} many {# modelos selecionados} other {# modelos selecionados}} de {total}.",
+    "modelsReset": "Limpar seleção",
+    "modelsDefault": "Padrão, sempre visível",
+    "modelsLoadError": "Não foi possível carregar os modelos.",
+    "modelsEmpty": "Nenhum modelo foi liberado ainda no registro de modelos."
   },
   "editor": {
     "outlineHeading": "Estrutura fixada",

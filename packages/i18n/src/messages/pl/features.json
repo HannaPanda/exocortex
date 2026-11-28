@@ -953,6 +953,16 @@
     },
     "where": "Ustawienia, Czat AI. Ponadto w menu panelu AI i w palecie poleceń."
   },
+  "chat-modelle-auswaehlen": {
+    "title": "Widoczność tylko tych modeli AI w czacie, z których korzystasz",
+    "summary": "W sekcji Ustawienia → Czat AI zaznaczasz modele, z których chcesz korzystać na czacie AI. Menu wyboru na czacie wyświetla wtedy tylko te modele, zamiast przytłaczać cię pełną listą.",
+    "details": {
+      "p1": "Model otwartego czatu oraz model domyślny zawsze pozostają w menu, nawet jeśli nie są zaznaczone. Na samym dole menu opcja „Pokaż wszystkie modele” wyświetla pozostałe bez zmiany twojego wyboru, a „Wybierz modele dla tego menu” prowadzi bezpośrednio do listy z polami wyboru.",
+      "p2": "Gdy nic nie jest zaznaczone, menu pokazuje wszystkie modele, tak jak dotychczas. Wybór jest powiązany z twoim kontem i obowiązuje na każdym urządzeniu oraz w każdym obszarze roboczym; to, jakie modele są w ogóle dostępne, nadal określa administracja w rejestrze modeli. Jeśli usunie dany model, po prostu znika on z twojego wyboru.",
+      "p3": "Za pomocą Strg+K („Czat AI: wybierz modele w menu wyboru”) przejdziesz do pól wyboru, a opcja „ponownie pokaż wszystkie modele” resetuje wybór. Agenci odczytują ten wybór oraz wszystkie dostępne modele przez exo_me_preferences i ustawiają je za pomocą exo_me_preferences_set jako chatModels."
+    },
+    "where": "Ustawienia, Czat AI. Ponadto na dole menu modeli na czacie AI oraz w palecie poleceń."
+  },
   "chat-ohne-seite": {
     "title": "Zadawanie pytań AI bez otwierania strony",
     "summary": "Na stronie startowej każdego obszaru roboczego, nad „Kontynuuj”, znajduje się pole wprowadzania. To, co tam wpiszesz, rozpocznie nowy czat bez powiązania ze stroną, a czat zajmie cały ekran. Obok strony możesz za pomocą przycisku zwinąć stronę albo czat.",

@@ -2,6 +2,7 @@
 
 import { Maximize2Icon, Minimize2Icon, MoreHorizontalIcon, PlusIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import * as React from 'react';
 
 import {
   type AiConversation,
@@ -24,6 +25,9 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@exocortex/ui';
+
+import { SettingsDialogContext } from '@/components/settings-dialog/settings-dialog-context';
+import { useChatModelsPreference } from '@/lib/api/preferences-queries';
 
 import { ChatComposer } from './chat-composer';
 import { ChatFileChip } from './chat-file-chip';
@@ -170,6 +174,10 @@ export function AiPanelModelBar({
   onReasoningLevelChange: (level: AiReasoningLevel) => void;
   onVisionCompanionChange: (value: string | null) => void;
 }) {
+  const menu = useChatModelsPreference();
+  // Read without insisting: the panel is drawn inside the shell, where the
+  // dialog exists, but the menu entry is simply left out anywhere it does not.
+  const settings = React.useContext(SettingsDialogContext);
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-2 border-b border-border px-2 py-1.5">
       {pending ? (
@@ -182,6 +190,8 @@ export function AiPanelModelBar({
           reasoningLevel={choice.reasoningLevel}
           visionCompanionSlug={choice.visionCompanionSlug}
           visionCompanionEditable={visionCompanionEditable}
+          menuSlugs={menu.slugs}
+          onEditMenu={settings === null ? undefined : () => settings.open('chat')}
           onModelChange={onModelChange}
           onReasoningLevelChange={onReasoningLevelChange}
           onVisionCompanionChange={onVisionCompanionChange}

@@ -92,7 +92,15 @@
     "answerStartHint": "Je vraag schuift bij het begin van het antwoord eenmalig naar boven. Daarna beweegt het beeld niet meer vanzelf: het antwoord groeit naar beneden door en je leest het vanaf het begin. Met de knop rechtsonder in de chat ga je direct naar het einde.",
     "saveFailed": "De instelling kon niet worden opgeslagen. Probeer het zo nog eens.",
     "loading": "Instellingen worden geladen …",
-    "loadError": "De instellingen konden niet worden geladen"
+    "loadError": "De instellingen konden niet worden geladen",
+    "modelsHeading": "Modellen in het selectiemenu",
+    "modelsIntro": "Kies de modellen die je in de AI-chat wilt gebruiken. Het selectiemenu toont dan alleen deze, plus altijd het standaardmodel en het model van de open chat. Onderaan het menu leidt „Alle modellen tonen” naar de rest.",
+    "modelsAll": "Geen selectie: het menu toont alle {count, plural, one {# model} other {# modellen}}.",
+    "modelsChosen": "Het menu toont {count, plural, one {# geselecteerd model} other {# geselecteerde modellen}} van de {total}.",
+    "modelsReset": "Selectie opheffen",
+    "modelsDefault": "Standaard, altijd zichtbaar",
+    "modelsLoadError": "De modellen konden niet worden geladen.",
+    "modelsEmpty": "Er is nog geen model vrijgegeven in het modelregister."
   },
   "editor": {
     "outlineHeading": "Vastgezette inhoudsopgave",

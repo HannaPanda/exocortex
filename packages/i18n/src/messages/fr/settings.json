@@ -92,7 +92,15 @@
     "answerStartHint": "Ta question remonte d’un coup au début de la réponse. Ensuite, la vue ne bouge plus d’elle-même : la réponse s’étend vers le bas et tu peux la lire depuis le début. Tu peux revenir à la fin à tout moment grâce au bouton en bas à droite du chat.",
     "saveFailed": "Impossible d’enregistrer le paramètre. Réessaie dans un instant.",
     "loading": "Chargement des paramètres…",
-    "loadError": "Impossible de charger les paramètres"
+    "loadError": "Impossible de charger les paramètres",
+    "modelsHeading": "Modèles dans le menu de sélection",
+    "modelsIntro": "Choisis les modèles que tu souhaites utiliser dans le chat IA. Le menu de sélection n’affichera alors que ceux-ci, ainsi que le modèle par défaut et le modèle du chat ouvert. En bas du menu, « Afficher tous les modèles » permet d’accéder au reste.",
+    "modelsAll": "Aucune sélection : le menu affiche {count, plural, one {# modèle} many {# de modèles} other {# modèles}}.",
+    "modelsChosen": "Le menu affiche {count, plural, one {# modèle sélectionné} many {# de modèles sélectionnés} other {# modèles sélectionnés}} sur {total}.",
+    "modelsReset": "Réinitialiser la sélection",
+    "modelsDefault": "Par défaut, toujours visible",
+    "modelsLoadError": "Impossible de charger les modèles.",
+    "modelsEmpty": "Aucun modèle n’est encore activé dans le registre des modèles."
   },
   "editor": {
     "outlineHeading": "Plan épinglé",

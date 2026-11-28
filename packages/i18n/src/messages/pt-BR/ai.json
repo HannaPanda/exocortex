@@ -269,7 +269,10 @@
     "companionAutoNone": "Automático (nenhum)",
     "companionTooltip": "Modelo complementar automático para compreensão de imagem: {slug}",
     "companionTooltipNone": "Modelo complementar automático para compreensão de imagem: nenhum configurado",
-    "companionUnavailable": "Fica disponível assim que o chat começar."
+    "companionUnavailable": "Fica disponível assim que o chat começar.",
+    "showAll": "Mostrar todos os modelos ({count, plural, one {# outro} many {# outros} other {# outros}})",
+    "showMine": "Mostrar apenas meus modelos",
+    "editMenu": "Selecionar modelos para este menu…"
   },
   "conversations": {
     "newChat": "Novo chat",

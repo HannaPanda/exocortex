@@ -374,7 +374,7 @@
       },
       "chat": {
         "label": "Configurações do chat de IA",
-        "keywords": "ia chat assistente configurações rolagem acompanhar início da resposta"
+        "keywords": "ia chat assistente configurações rolar rolagem início da resposta modelo modelos menu suspenso visível ocultar"
       },
       "notifications": {
         "label": "Configurar notificações",
@@ -548,6 +548,12 @@
       "all": "Todas as páginas compartilhadas comigo",
       "origin": "de {name} · {workspace}",
       "empty": "Ainda não há nada compartilhado com você."
+    },
+    "chatModels": {
+      "choose": "Chat de IA: escolher modelos no menu suspenso",
+      "reset": "Chat de IA: mostrar novamente todos os modelos no menu",
+      "hint": "Aplica-se à sua conta",
+      "keywords": "ia chat modelo modelos seleção menu suspenso menu lista visível ocultar filtrar menos visão geral"
     }
   },
   "documentTopBar": {

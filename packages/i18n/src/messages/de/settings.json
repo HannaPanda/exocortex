@@ -92,7 +92,15 @@
     "answerStartHint": "Deine Frage rückt beim Start der Antwort einmal nach oben. Danach bewegt sich die Ansicht nicht mehr von selbst: die Antwort wächst nach unten weiter, und du liest sie von ihrem Anfang an. Ans Ende kommst du jederzeit mit dem Knopf unten rechts im Chat.",
     "saveFailed": "Die Einstellung konnte nicht gespeichert werden. Versuch es gleich noch einmal.",
     "loading": "Einstellungen werden geladen …",
-    "loadError": "Die Einstellungen konnten nicht geladen werden"
+    "loadError": "Die Einstellungen konnten nicht geladen werden",
+    "modelsHeading": "Modelle im Auswahlmenü",
+    "modelsIntro": "Wähle die Modelle, die du im KI-Chat nutzen willst. Das Auswahlmenü zeigt dann nur diese, dazu immer das Standardmodell und das Modell des offenen Chats. Unten im Menü führt „Alle Modelle anzeigen“ zum Rest.",
+    "modelsAll": "Keine Auswahl: das Menü zeigt alle {count, plural, one {# Modell} other {# Modelle}}.",
+    "modelsChosen": "Das Menü zeigt {count, plural, one {# gewähltes Modell} other {# gewählte Modelle}} von {total}.",
+    "modelsReset": "Auswahl aufheben",
+    "modelsDefault": "Standard, immer sichtbar",
+    "modelsLoadError": "Die Modelle konnten nicht geladen werden.",
+    "modelsEmpty": "Im Modellregister ist noch kein Modell freigeschaltet."
   },
   "editor": {
     "outlineHeading": "Angepinnte Gliederung",

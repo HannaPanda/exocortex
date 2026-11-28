@@ -374,7 +374,7 @@
       },
       "chat": {
         "label": "AI-chatinstellingen",
-        "keywords": "ai chat assistent instellingen scrollen meelopen antwoordbegin"
+        "keywords": "ai chat assistent instellingen scrollen meelopen antwoordbegin model modellen keuzemenu zichtbaar verbergen"
       },
       "notifications": {
         "label": "Meldingen instellen",
@@ -548,6 +548,12 @@
       "all": "Alle pagina’s die met mij zijn gedeeld",
       "origin": "van {name} · {workspace}",
       "empty": "Er is nog niets met je gedeeld."
+    },
+    "chatModels": {
+      "choose": "AI-chat: modellen in keuzemenu kiezen",
+      "reset": "AI-chat: weer alle modellen in keuzemenu tonen",
+      "hint": "Geldt voor je account",
+      "keywords": "ai chat model modellen keuze keuzemenu menu lijst zichtbaar verbergen filteren minder overzicht"
     }
   },
   "documentTopBar": {

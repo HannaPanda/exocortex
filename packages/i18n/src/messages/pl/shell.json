@@ -374,7 +374,7 @@
       },
       "chat": {
         "label": "Ustawienia czatu AI",
-        "keywords": "ai chat czat asystent ustawienia przewijanie autoscroll początek odpowiedzi"
+        "keywords": "ai chat asystent ustawienia przewijanie podążanie początek odpowiedzi model modele menu wyboru widoczne ukryj"
       },
       "notifications": {
         "label": "Ustaw powiadomienia",
@@ -548,6 +548,12 @@
       "all": "Wszystkie strony udostępnione dla mnie",
       "origin": "od {name} · {workspace}",
       "empty": "Nic jeszcze ci nie udostępniono."
+    },
+    "chatModels": {
+      "choose": "Czat AI: wybierz modele w menu wyboru",
+      "reset": "Czat AI: ponownie pokazuj wszystkie modele w menu wyboru",
+      "hint": "Dotyczy twojego konta",
+      "keywords": "ai chat model modele wybór menu wyboru menu lista widoczne ukryj filtruj mniej przegląd"
     }
   },
   "documentTopBar": {

@@ -92,7 +92,15 @@
     "answerStartHint": "Tu pregunta subirá una vez al empezar la respuesta. A partir de ahí, la vista ya no se moverá por sí sola: la respuesta irá creciendo hacia abajo y podrás leerla desde el principio. Puedes ir al final en cualquier momento con el botón situado abajo a la derecha en el chat.",
     "saveFailed": "No se ha podido guardar el ajuste. Inténtalo de nuevo en unos instantes.",
     "loading": "Cargando ajustes…",
-    "loadError": "No se han podido cargar los ajustes"
+    "loadError": "No se han podido cargar los ajustes",
+    "modelsHeading": "Modelos en el menú desplegable",
+    "modelsIntro": "Elige los modelos que quieras usar en el chat de IA. El menú desplegable solo mostrará esos, además del modelo predeterminado y el del chat abierto. La opción «Mostrar todos los modelos» al final del menú da acceso al resto.",
+    "modelsAll": "Sin selección: el menú muestra los {count, plural, one {# modelo} many {# de modelos} other {# modelos}}.",
+    "modelsChosen": "El menú muestra {count, plural, one {# modelo seleccionado} many {# de modelos seleccionados} other {# modelos seleccionados}} de {total}.",
+    "modelsReset": "Restablecer selección",
+    "modelsDefault": "Predeterminado, siempre visible",
+    "modelsLoadError": "No se han podido cargar los modelos.",
+    "modelsEmpty": "Aún no se ha habilitado ningún modelo en el registro de modelos."
   },
   "editor": {
     "outlineHeading": "Esquema fijado",

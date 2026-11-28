@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import * as React from 'react';
 
 import {
   type AiModel,
@@ -25,10 +26,20 @@ import {
 import { useFormatter } from '@/lib/formatter';
 import { formatMicroUsd } from '@/lib/money';
 
+import { modelMenu } from './model-choice';
+
 /** Sentinel for "no vision companion for this conversation" (request sends `'off'`). */
 const OFF_COMPANION = 'off';
 /** Sentinel for "use the admin-configured default companion" (request sends `null`). */
 const AUTO_COMPANION = 'auto';
+/**
+ * The model menu's own entries (issue #271). A slug always holds a `/`, these
+ * never do, so no model can be mistaken for one.
+ */
+const SHOW_ALL = '::show-all';
+const SHOW_MINE = '::show-mine';
+const EDIT_MENU = '::edit-menu';
+const MENU_ACTIONS: ReadonlySet<string> = new Set([SHOW_ALL, SHOW_MINE, EDIT_MENU]);
 
 /**
  * The model's name without the vendor said twice (issue #116).
@@ -70,6 +81,81 @@ function useModelTooltip(): (model: AiModel) => string {
     ].join('\n');
 }
 
+interface SelectChangeDetails {
+  reason: string;
+  cancel: () => void;
+}
+
+/**
+ * The model menu's own entries at work (issue #271). Choosing one never
+ * changes the model: "Alle Modelle anzeigen" and its way back keep the menu
+ * open and only change what it lists, the third opens the settings.
+ *
+ * Base UI closes a select after every item press, right after it reported
+ * the value; `keepOpen` carries the press from the one callback to the other
+ * so that close can be called off and the list grows in place. Every opening
+ * starts from the person's choice again.
+ */
+function useMenuActions(onModelChange: (slug: string) => void, onEditMenu?: () => void) {
+  const [showAll, setShowAll] = React.useState(false);
+  const keepOpen = React.useRef(false);
+
+  const onValueChange = (next: string | null, details: SelectChangeDetails) => {
+    if (next === null) return;
+    if (!MENU_ACTIONS.has(next)) {
+      onModelChange(next);
+      return;
+    }
+    details.cancel();
+    if (next === EDIT_MENU) {
+      onEditMenu?.();
+      return;
+    }
+    keepOpen.current = true;
+    setShowAll(next === SHOW_ALL);
+  };
+
+  const onOpenChange = (open: boolean, details: SelectChangeDetails) => {
+    if (!open && keepOpen.current && details.reason === 'item-press') {
+      keepOpen.current = false;
+      details.cancel();
+      return;
+    }
+    keepOpen.current = false;
+    if (open) setShowAll(false);
+  };
+
+  return { showAll, onValueChange, onOpenChange };
+}
+
+/** Below a rule at the menu's end: show all or only mine, and where the choice is made. */
+function MenuActions({
+  hiddenCount,
+  showAll,
+  editable,
+}: {
+  hiddenCount: number;
+  showAll: boolean;
+  editable: boolean;
+}) {
+  const t = useTranslations('ai.models');
+  if (hiddenCount === 0 && !editable) return null;
+  return (
+    <SelectGroup className="mt-1 border-t border-border pt-1">
+      {hiddenCount > 0 ? (
+        <SelectItem value={showAll ? SHOW_MINE : SHOW_ALL} data-testid="ai-model-show-all">
+          {showAll ? t('showMine') : t('showAll', { count: hiddenCount })}
+        </SelectItem>
+      ) : null}
+      {editable ? (
+        <SelectItem value={EDIT_MENU} data-testid="ai-model-edit-menu">
+          {t('editMenu')}
+        </SelectItem>
+      ) : null}
+    </SelectGroup>
+  );
+}
+
 export interface ModelPickerProps {
   models: AiModel[];
   defaultModelSlug: string | null;
@@ -80,6 +166,13 @@ export interface ModelPickerProps {
   /** The vision companion override needs an existing conversation (the create
    * request has no field for it); disabled with an explanatory tooltip until then. */
   visionCompanionEditable: boolean;
+  /**
+   * The account's `chatModels` (issue #271): which models the menu lists.
+   * Empty, or naming only models that are gone, lists every model.
+   */
+  menuSlugs: readonly string[];
+  /** Opens the settings where the menu's models are chosen; absent, no entry for it. */
+  onEditMenu?: () => void;
   onModelChange: (slug: string) => void;
   onReasoningLevelChange: (level: AiReasoningLevel) => void;
   onVisionCompanionChange: (value: string | null) => void;
@@ -96,6 +189,8 @@ export function ModelPicker({
   reasoningLevel,
   visionCompanionSlug,
   visionCompanionEditable,
+  menuSlugs,
+  onEditMenu,
   onModelChange,
   onReasoningLevelChange,
   onVisionCompanionChange,
@@ -103,6 +198,14 @@ export function ModelPicker({
   const t = useTranslations('ai.models');
   const modelTooltip = useModelTooltip();
   const selectedModel = models.find((model) => model.slug === modelSlug) ?? models[0];
+  const { showAll, onValueChange, onOpenChange } = useMenuActions(onModelChange, onEditMenu);
+  const menu = modelMenu({
+    models,
+    chosen: menuSlugs,
+    selectedSlug: selectedModel?.slug ?? null,
+    defaultModelSlug,
+    showAll,
+  });
   const reasoningLevels = selectedModel?.reasoningLevels ?? [];
   const reasoningDisabled = reasoningLevels.length <= 1;
   const visionCompanions = models.filter((model) => model.supportsVision);
@@ -112,7 +215,8 @@ export function ModelPicker({
     <div className="flex min-w-0 flex-wrap items-center gap-2">
       <Select
         value={modelSlug ?? undefined}
-        onValueChange={(next) => next !== null && onModelChange(next)}
+        onValueChange={onValueChange}
+        onOpenChange={onOpenChange}
       >
         <Tooltip>
           <TooltipTrigger
@@ -137,11 +241,16 @@ export function ModelPicker({
           ) : null}
         </Tooltip>
         <SelectContent>
-          {groupAiModelsByVendor(models).map((group) => (
+          {groupAiModelsByVendor(menu.models).map((group) => (
             <SelectGroup key={group.vendor}>
               <SelectLabel>{group.label}</SelectLabel>
               {group.models.map((model) => (
-                <SelectItem key={model.slug} value={model.slug}>
+                <SelectItem
+                  key={model.slug}
+                  value={model.slug}
+                  data-testid="ai-model-option"
+                  data-slug={model.slug}
+                >
                   <span className="flex min-w-0 items-center gap-1.5">
                     <span className="truncate">{modelLabel(model)}</span>
                     {model.slug === defaultModelSlug ? (
@@ -152,6 +261,11 @@ export function ModelPicker({
               ))}
             </SelectGroup>
           ))}
+          <MenuActions
+            hiddenCount={menu.hiddenCount}
+            showAll={showAll}
+            editable={onEditMenu !== undefined}
+          />
         </SelectContent>
       </Select>
 

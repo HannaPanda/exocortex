@@ -7,7 +7,7 @@ import {
   type AiReasoningLevel,
 } from '@exocortex/contracts';
 
-import { resolveModelChoice } from './model-choice';
+import { modelMenu, resolveModelChoice } from './model-choice';
 
 /**
  * Which model answers and how hard it thinks (issue #67).
@@ -130,5 +130,70 @@ describe('resolveModelChoice', () => {
 
     expect(choice.selectedModel).toBeNull();
     expect(choice.reasoningLevel).toBe('high');
+  });
+});
+
+describe('modelMenu (issue #271)', () => {
+  const registry = ['a/one', 'a/two', 'b/three', 'b/four'].map((slug) => model(slug));
+  const slugsOf = (models: readonly AiModel[]) => models.map((entry) => entry.slug);
+
+  it('lists every model while nothing is chosen, as before', () => {
+    const menu = modelMenu({
+      models: registry,
+      chosen: [],
+      selectedSlug: 'a/one',
+      defaultModelSlug: 'a/one',
+      showAll: false,
+    });
+    expect(slugsOf(menu.models)).toEqual(['a/one', 'a/two', 'b/three', 'b/four']);
+    expect(menu.hiddenCount).toBe(0);
+  });
+
+  it('lists the chosen ones in registry order, plus the selected model and the default', () => {
+    const menu = modelMenu({
+      models: registry,
+      chosen: ['b/four'],
+      selectedSlug: 'a/two',
+      defaultModelSlug: 'a/one',
+      showAll: false,
+    });
+    expect(slugsOf(menu.models)).toEqual(['a/one', 'a/two', 'b/four']);
+    expect(menu.hiddenCount).toBe(1);
+  });
+
+  it('lists everything on request and still says how many the choice hides', () => {
+    const menu = modelMenu({
+      models: registry,
+      chosen: ['b/four'],
+      selectedSlug: null,
+      defaultModelSlug: 'a/one',
+      showAll: true,
+    });
+    expect(slugsOf(menu.models)).toEqual(['a/one', 'a/two', 'b/three', 'b/four']);
+    expect(menu.hiddenCount).toBe(2);
+  });
+
+  it('ignores a model the registry no longer offers', () => {
+    const menu = modelMenu({
+      models: registry,
+      chosen: ['gone/model', 'b/three'],
+      selectedSlug: null,
+      defaultModelSlug: null,
+      showAll: false,
+    });
+    expect(slugsOf(menu.models)).toEqual(['b/three']);
+    expect(menu.hiddenCount).toBe(3);
+  });
+
+  it('treats a choice of only removed models as no choice', () => {
+    const menu = modelMenu({
+      models: registry,
+      chosen: ['gone/model'],
+      selectedSlug: null,
+      defaultModelSlug: 'a/one',
+      showAll: false,
+    });
+    expect(slugsOf(menu.models)).toEqual(['a/one', 'a/two', 'b/three', 'b/four']);
+    expect(menu.hiddenCount).toBe(0);
   });
 });

@@ -845,6 +845,13 @@ empty panel died on the next reload, and every new conversation started over at
 the deployment default and `NONE`. The row still wins for a conversation that
 has started; the preference is what seeds the next one.
 
+Which models the picker lists at all is the account's `chatModels` (issue
+#271, see "Which of them a person sees" in `docs/admin.md`): `modelMenu` keeps
+the chosen ones plus the conversation's model and the default, and the menu's
+own entries at its end ("Alle Modelle anzeigen", "Modelle für dieses Menü
+auswählen …") are items with sentinel values that cancel the value change, so
+choosing one never changes the model.
+
 ## Provider routing (ADR-032)
 
 A model on OpenRouter is served by many providers at once, and they disagree

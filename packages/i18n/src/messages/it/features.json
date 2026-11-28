@@ -953,6 +953,16 @@
     },
     "where": "Impostazioni, Chat IA. Inoltre nel menu dell’area IA e nella tavolozza dei comandi."
   },
+  "chat-modelle-auswaehlen": {
+    "title": "Visualizzare nella chat solo i modelli di IA che utilizzi",
+    "summary": "In Impostazioni → Chat IA puoi selezionare i modelli che desideri utilizzare nella chat IA. Il menu di scelta nella chat mostrerà solo quelli, invece di sommergerti con tutti i modelli.",
+    "details": {
+      "p1": "Il modello della chat aperta e il modello predefinito rimangono sempre nel menu, anche se non li hai selezionati. In fondo al menu, «Mostra tutti i modelli» mostra anche i restanti senza modificare la tua selezione, mentre «Scegli i modelli per questo menu» ti porta direttamente alle caselle di selezione.",
+      "p2": "Senza alcuna selezione, il menu mostra tutti i modelli, come in precedenza. La selezione è legata al tuo account e si applica a ogni dispositivo e in ogni area di lavoro; quali modelli sono disponibili in generale continua a stabilirlo l’amministrazione nel registro dei modelli. Se l’amministrazione rimuove un modello, questo scompare semplicemente dalla tua selezione.",
+      "p3": "Con Strg + K («Chat IA: scegli i modelli nel menu di selezione») accedi alle caselle, e «mostra di nuovo tutti i modelli» annulla la selezione. Gli agenti leggono la selezione e tutti i modelli disponibili tramite exo_me_preferences e la impostano con exo_me_preferences_set come chatModels."
+    },
+    "where": "Impostazioni, Chat IA. Inoltre in fondo al menu dei modelli della chat IA e nella tavolozza dei comandi."
+  },
   "chat-ohne-seite": {
     "title": "Chiedere all’IA senza aprire una pagina",
     "summary": "Nella pagina iniziale di ogni area di lavoro trovi un campo di inserimento sopra «Continua». Ciò che scrivi lì avvia una nuova chat senza alcun riferimento a una pagina, e la chat occupa l’intero schermo. Accanto a una pagina, puoi comprimere a scelta la pagina o la chat tramite un pulsante.",

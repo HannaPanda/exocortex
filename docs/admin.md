@@ -444,6 +444,19 @@ in by hand. `aiModelVendorLabel` (`packages/contracts/src/ai-models.ts`) knows
 how the common vendors spell themselves and title-cases the rest, so a vendor
 nobody has heard of yet still reads as a name.
 
+**Which of them a person sees (issue #271).** The registry decides which
+models exist for everybody; which of those the chat's menu lists is each
+person's own choice, `User.chatModels` (`chatModels` on `/api/me/preferences`,
+`exo_me_preferences_set`), ticked in the settings dialog's `chat` group. It is
+on the account rather than the workspace because two people in one workspace
+use different models, and the central decision is already the registry's. An
+empty list lists everything, as before; the model of the open conversation and
+the default are always listed; "Alle Modelle anzeigen" at the end of the menu
+shows the rest without changing the choice. A write may only name enabled
+models, but a model disabled or deleted later simply drops out of the menu
+(`modelMenu` in `apps/web/src/components/ai/model-choice.ts`), and a list that
+names none of the offered models counts as no choice.
+
 **Vision companions.** A model with `supportsVision = false` cannot answer
 questions about a page containing images. `visionCompanionId` names a cheap
 vision-capable model that describes the images in text first, which the main

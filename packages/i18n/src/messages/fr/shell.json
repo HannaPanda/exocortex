@@ -374,7 +374,7 @@
       },
       "chat": {
         "label": "Paramètres du chat IA",
-        "keywords": "ia chat assistant paramètres défilement suivre début de réponse"
+        "keywords": "ia chat assistant paramètres défilement suivre début réponse modèle modèles menu sélection visible masquer"
       },
       "notifications": {
         "label": "Régler les notifications",
@@ -548,6 +548,12 @@
       "all": "Toutes les pages partagées avec moi",
       "origin": "de {name} · {workspace}",
       "empty": "Rien n’est encore partagé avec toi."
+    },
+    "chatModels": {
+      "choose": "Chat IA : choisir les modèles du menu",
+      "reset": "Chat IA : réafficher tous les modèles dans le menu",
+      "hint": "S’applique à ton compte",
+      "keywords": "ia chat modèle modèles sélection menu liste visible masquer filtrer moins aperçu"
     }
   },
   "documentTopBar": {

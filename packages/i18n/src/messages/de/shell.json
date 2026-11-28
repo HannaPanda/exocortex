@@ -374,7 +374,7 @@
       },
       "chat": {
         "label": "KI-Chat-Einstellungen",
-        "keywords": "ki chat assistent einstellungen scrollen mitlaufen antwortanfang"
+        "keywords": "ki chat assistent einstellungen scrollen mitlaufen antwortanfang modell modelle auswahlmenü sichtbar ausblenden"
       },
       "notifications": {
         "label": "Benachrichtigungen einstellen",
@@ -548,6 +548,12 @@
       "all": "Alle Seiten, die mit mir geteilt sind",
       "origin": "von {name} · {workspace}",
       "empty": "Mit dir ist noch nichts geteilt."
+    },
+    "chatModels": {
+      "choose": "KI-Chat: Modelle im Auswahlmenü wählen",
+      "reset": "KI-Chat: wieder alle Modelle im Auswahlmenü zeigen",
+      "hint": "Gilt für dein Konto",
+      "keywords": "ki chat modell modelle auswahl auswahlmenü menü liste sichtbar ausblenden filtern weniger übersicht"
     }
   },
   "documentTopBar": {

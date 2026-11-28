@@ -953,6 +953,16 @@
     },
     "where": "Instellingen, AI-chat. Ook in het menu van het AI-gedeelte en in het opdrachtpalet."
   },
+  "chat-modelle-auswaehlen": {
+    "title": "Alleen de AI-modellen in de chat zien die je gebruikt",
+    "summary": "Onder Instellingen → AI-chat vink je de modellen aan die je in de AI-chat wilt gebruiken. Het keuzemenu in de chat toont dan alleen nog deze modellen, in plaats van je te overweldigen met alle opties.",
+    "details": {
+      "p1": "Het model van de geopende chat en het standaardmodel blijven altijd in het menu staan, ook als je ze niet hebt aangevinkt. Helemaal onderaan het menu haalt „Alle modellen weergeven” de rest erbij zonder je selectie te wijzigen, en „Modellen voor dit menu kiezen” brengt je direct naar de vinkjes.",
+      "p2": "Zonder vinkjes toont het menu alle modellen, net als voorheen. De selectie hoort bij je account en geldt op elk apparaat en in elke werkruimte; welke modellen er überhaupt zijn, bepaalt nog steeds het beheer in het modelregister. Wordt een model daar verwijderd, dan verdwijnt het simpelweg uit je selectie.",
+      "p3": "Met Strg + K („AI-chat: modellen in keuzemenu kiezen”) ga je naar de vinkjes, en „weer alle modellen weergeven” heft de selectie op. Agenten lezen de selectie en alle beschikbare modellen uit via exo_me_preferences en stellen deze in met exo_me_preferences_set als chatModels."
+    },
+    "where": "Instellingen, AI-chat. Daarnaast onderaan in het modelmenu van de AI-chat en in het opdrachtpalet."
+  },
   "chat-ohne-seite": {
     "title": "De AI vragen stellen zonder een pagina te openen",
     "summary": "Op de startpagina van elke werkruimte staat boven „Verdergaan” een invoerveld. Wat je daar typt, start een nieuwe chat zonder paginacontext, en de chat krijgt het volledige scherm. Naast een pagina klap je met een knop naar keuze de pagina of de chat in.",

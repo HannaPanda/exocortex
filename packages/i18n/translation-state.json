@@ -2984,6 +2984,10 @@
       "source": "ef6691545d2c5523",
       "output": "21b111cbfe6e8fca"
     },
+    "ai.models.editMenu": {
+      "source": "eb34e72ae614d0e8",
+      "output": "6cfb930ae616e29c"
+    },
     "ai.models.noReasoning": {
       "source": "46d9872e94a1b1fa",
       "output": "6695d879da29583e"
@@ -3015,6 +3019,14 @@
     "ai.models.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
       "output": "acaf32badba19da6"
+    },
+    "ai.models.showAll": {
+      "source": "4c8d57e823096ba3",
+      "output": "4d5d933ca8fdb8f6"
+    },
+    "ai.models.showMine": {
+      "source": "6c5edfaaff7a13e0",
+      "output": "c85464b108f84a3e"
     },
     "ai.models.tooltipContext": {
       "source": "6a5acb62f86b4e7c",
@@ -13840,6 +13852,30 @@
       "source": "97ff674be89e2442",
       "output": "96314cc7926d68be"
     },
+    "features.chat-modelle-auswaehlen.details.p1": {
+      "source": "d25042a4d35008e1",
+      "output": "fc48a87992e36835"
+    },
+    "features.chat-modelle-auswaehlen.details.p2": {
+      "source": "49b0484f88aae139",
+      "output": "8cdc794dc91f33c3"
+    },
+    "features.chat-modelle-auswaehlen.details.p3": {
+      "source": "b79ddc1e9a463fb7",
+      "output": "5f037f90e312255a"
+    },
+    "features.chat-modelle-auswaehlen.summary": {
+      "source": "f82d90d729d6a0bb",
+      "output": "15bb51085f8e9fe0"
+    },
+    "features.chat-modelle-auswaehlen.title": {
+      "source": "bf1dbc15d80ee8bf",
+      "output": "8903367db7ff3683"
+    },
+    "features.chat-modelle-auswaehlen.where": {
+      "source": "c60958afff1ff001",
+      "output": "b9249d33db3646c7"
+    },
     "features.chat-ohne-seite.details.p1": {
       "source": "8c0c7a65231155c2",
       "output": "26cf77da44d52ead"
@@ -19520,6 +19556,38 @@
       "source": "1ebc9020723cb349",
       "output": "e71a13459ccdcc88"
     },
+    "settings.chat.modelsAll": {
+      "source": "66086283040a6d69",
+      "output": "317ddf51eb9910e0"
+    },
+    "settings.chat.modelsChosen": {
+      "source": "cb29656249d8585c",
+      "output": "627588adf3b8e789"
+    },
+    "settings.chat.modelsDefault": {
+      "source": "064fc239506241c4",
+      "output": "33015e3c14ca4b37"
+    },
+    "settings.chat.modelsEmpty": {
+      "source": "6b3bd646e57de696",
+      "output": "21d7e0a67d078727"
+    },
+    "settings.chat.modelsHeading": {
+      "source": "f4dbfa7c1cb372a2",
+      "output": "1e187270804ac2af"
+    },
+    "settings.chat.modelsIntro": {
+      "source": "49028ea430537c37",
+      "output": "e35a5078dceb238f"
+    },
+    "settings.chat.modelsLoadError": {
+      "source": "962fc2c34e7cbe30",
+      "output": "594ac9a5341482cd"
+    },
+    "settings.chat.modelsReset": {
+      "source": "f4d1e48c718f8956",
+      "output": "cea4d2e010b8fd52"
+    },
     "settings.chat.saveFailed": {
       "source": "814f2b5217437f82",
       "output": "9036d879833df473"
@@ -22912,6 +22980,22 @@
       "source": "461c102927649421",
       "output": "a0aba6a6522c04aa"
     },
+    "shell.paletteCommands.chatModels.choose": {
+      "source": "b819e1a4621ae568",
+      "output": "7b2a6edbad63bd45"
+    },
+    "shell.paletteCommands.chatModels.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8e5b5eef50045f96"
+    },
+    "shell.paletteCommands.chatModels.keywords": {
+      "source": "59e783239ac48371",
+      "output": "e945e8cd0c72afbd"
+    },
+    "shell.paletteCommands.chatModels.reset": {
+      "source": "a4b91c5797adddba",
+      "output": "6f12015ab4bef31a"
+    },
     "shell.paletteCommands.chatScroll.follow": {
       "source": "1496491be9967091",
       "output": "4f476e44be68ff65"
@@ -23825,8 +23909,8 @@
       "output": "592fa572a4edc20d"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "e75df1ce33b153ac",
-      "output": "589a333bb129927c"
+      "source": "8c8ae0e14e41412d",
+      "output": "c7c40e4d1b3cfea7"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -30010,6 +30094,10 @@
       "source": "ef6691545d2c5523",
       "output": "13bd6e86a13953ee"
     },
+    "ai.models.editMenu": {
+      "source": "eb34e72ae614d0e8",
+      "output": "b6321efdd0f85619"
+    },
     "ai.models.noReasoning": {
       "source": "46d9872e94a1b1fa",
       "output": "bc394c8bd41680df"
@@ -30041,6 +30129,14 @@
     "ai.models.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
       "output": "ae988cd7b1d4a050"
+    },
+    "ai.models.showAll": {
+      "source": "4c8d57e823096ba3",
+      "output": "af243ed69ac63f07"
+    },
+    "ai.models.showMine": {
+      "source": "6c5edfaaff7a13e0",
+      "output": "eac67b8c7bbf6145"
     },
     "ai.models.tooltipContext": {
       "source": "6a5acb62f86b4e7c",
@@ -40866,6 +40962,30 @@
       "source": "97ff674be89e2442",
       "output": "ab9babfaa5b3b0cc"
     },
+    "features.chat-modelle-auswaehlen.details.p1": {
+      "source": "d25042a4d35008e1",
+      "output": "097c1d8ba1185501"
+    },
+    "features.chat-modelle-auswaehlen.details.p2": {
+      "source": "49b0484f88aae139",
+      "output": "528baf3098b1ebe8"
+    },
+    "features.chat-modelle-auswaehlen.details.p3": {
+      "source": "b79ddc1e9a463fb7",
+      "output": "ad4bfac3a3b9903d"
+    },
+    "features.chat-modelle-auswaehlen.summary": {
+      "source": "f82d90d729d6a0bb",
+      "output": "d2e3ae2fe6c0ebd2"
+    },
+    "features.chat-modelle-auswaehlen.title": {
+      "source": "bf1dbc15d80ee8bf",
+      "output": "0c50c38c6bf4e434"
+    },
+    "features.chat-modelle-auswaehlen.where": {
+      "source": "c60958afff1ff001",
+      "output": "5038410e4f92864c"
+    },
     "features.chat-ohne-seite.details.p1": {
       "source": "8c0c7a65231155c2",
       "output": "943bcf0f90322d1a"
@@ -46546,6 +46666,38 @@
       "source": "1ebc9020723cb349",
       "output": "229d202a499e609f"
     },
+    "settings.chat.modelsAll": {
+      "source": "66086283040a6d69",
+      "output": "d91de3404c042951"
+    },
+    "settings.chat.modelsChosen": {
+      "source": "cb29656249d8585c",
+      "output": "f617b61ddf45e6b3"
+    },
+    "settings.chat.modelsDefault": {
+      "source": "064fc239506241c4",
+      "output": "21ae7364ae2ea713"
+    },
+    "settings.chat.modelsEmpty": {
+      "source": "6b3bd646e57de696",
+      "output": "9cfc36a1bb042942"
+    },
+    "settings.chat.modelsHeading": {
+      "source": "f4dbfa7c1cb372a2",
+      "output": "bf5a3b4326761eb6"
+    },
+    "settings.chat.modelsIntro": {
+      "source": "49028ea430537c37",
+      "output": "06d646b9c5060821"
+    },
+    "settings.chat.modelsLoadError": {
+      "source": "962fc2c34e7cbe30",
+      "output": "9ff70ccbda8121d1"
+    },
+    "settings.chat.modelsReset": {
+      "source": "f4d1e48c718f8956",
+      "output": "25f96d037e08c99b"
+    },
     "settings.chat.saveFailed": {
       "source": "814f2b5217437f82",
       "output": "4b7f2aa09a0320ef"
@@ -49938,6 +50090,22 @@
       "source": "461c102927649421",
       "output": "1c0a714731ec0467"
     },
+    "shell.paletteCommands.chatModels.choose": {
+      "source": "b819e1a4621ae568",
+      "output": "ebcaff153276808e"
+    },
+    "shell.paletteCommands.chatModels.hint": {
+      "source": "56e2496e102d9000",
+      "output": "e7a13ba480ac5fbf"
+    },
+    "shell.paletteCommands.chatModels.keywords": {
+      "source": "59e783239ac48371",
+      "output": "5be97ea958c51c67"
+    },
+    "shell.paletteCommands.chatModels.reset": {
+      "source": "a4b91c5797adddba",
+      "output": "be5bdefb69e53b4e"
+    },
     "shell.paletteCommands.chatScroll.follow": {
       "source": "1496491be9967091",
       "output": "bf99aa724a80a867"
@@ -50851,8 +51019,8 @@
       "output": "e70f16b9741043a9"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "e75df1ce33b153ac",
-      "output": "b10782e56ab957a1"
+      "source": "8c8ae0e14e41412d",
+      "output": "bfaa235cf17790f3"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -57036,6 +57204,10 @@
       "source": "ef6691545d2c5523",
       "output": "291b4fc834dc08c6"
     },
+    "ai.models.editMenu": {
+      "source": "eb34e72ae614d0e8",
+      "output": "98c68df10b5b5c5c"
+    },
     "ai.models.noReasoning": {
       "source": "46d9872e94a1b1fa",
       "output": "ff5db020c1fd5db7"
@@ -57067,6 +57239,14 @@
     "ai.models.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
       "output": "f7fe9161536cc3a9"
+    },
+    "ai.models.showAll": {
+      "source": "4c8d57e823096ba3",
+      "output": "bd09974bbc298f38"
+    },
+    "ai.models.showMine": {
+      "source": "6c5edfaaff7a13e0",
+      "output": "991deb16bc524f4b"
     },
     "ai.models.tooltipContext": {
       "source": "6a5acb62f86b4e7c",
@@ -67892,6 +68072,30 @@
       "source": "97ff674be89e2442",
       "output": "d18f0eb7b76798f0"
     },
+    "features.chat-modelle-auswaehlen.details.p1": {
+      "source": "d25042a4d35008e1",
+      "output": "ea0d759ff3068ac8"
+    },
+    "features.chat-modelle-auswaehlen.details.p2": {
+      "source": "49b0484f88aae139",
+      "output": "7b583b6c6aef8683"
+    },
+    "features.chat-modelle-auswaehlen.details.p3": {
+      "source": "b79ddc1e9a463fb7",
+      "output": "c706cac146833c64"
+    },
+    "features.chat-modelle-auswaehlen.summary": {
+      "source": "f82d90d729d6a0bb",
+      "output": "01cb6fd0e0fe7836"
+    },
+    "features.chat-modelle-auswaehlen.title": {
+      "source": "bf1dbc15d80ee8bf",
+      "output": "dc6fc3365028b1cd"
+    },
+    "features.chat-modelle-auswaehlen.where": {
+      "source": "c60958afff1ff001",
+      "output": "059997b4bd03cc2e"
+    },
     "features.chat-ohne-seite.details.p1": {
       "source": "8c0c7a65231155c2",
       "output": "d36fcc1637043452"
@@ -73572,6 +73776,38 @@
       "source": "1ebc9020723cb349",
       "output": "fc3ea2a6a5332a31"
     },
+    "settings.chat.modelsAll": {
+      "source": "66086283040a6d69",
+      "output": "c03e61aa99e24a4e"
+    },
+    "settings.chat.modelsChosen": {
+      "source": "cb29656249d8585c",
+      "output": "c89413b5eb4f69b7"
+    },
+    "settings.chat.modelsDefault": {
+      "source": "064fc239506241c4",
+      "output": "97a642711f967400"
+    },
+    "settings.chat.modelsEmpty": {
+      "source": "6b3bd646e57de696",
+      "output": "6ac9b78aaa1d995c"
+    },
+    "settings.chat.modelsHeading": {
+      "source": "f4dbfa7c1cb372a2",
+      "output": "8d5273efa39cb56a"
+    },
+    "settings.chat.modelsIntro": {
+      "source": "49028ea430537c37",
+      "output": "b2f7f1b0ea6b696c"
+    },
+    "settings.chat.modelsLoadError": {
+      "source": "962fc2c34e7cbe30",
+      "output": "5a4be179663ad32c"
+    },
+    "settings.chat.modelsReset": {
+      "source": "f4d1e48c718f8956",
+      "output": "9803ec9a285ab390"
+    },
     "settings.chat.saveFailed": {
       "source": "814f2b5217437f82",
       "output": "141f9b3d1cd5f703"
@@ -76964,6 +77200,22 @@
       "source": "461c102927649421",
       "output": "5f2bb113915f1051"
     },
+    "shell.paletteCommands.chatModels.choose": {
+      "source": "b819e1a4621ae568",
+      "output": "213d532a55478af1"
+    },
+    "shell.paletteCommands.chatModels.hint": {
+      "source": "56e2496e102d9000",
+      "output": "5f89ef44e6192639"
+    },
+    "shell.paletteCommands.chatModels.keywords": {
+      "source": "59e783239ac48371",
+      "output": "e3a803b597fb2da9"
+    },
+    "shell.paletteCommands.chatModels.reset": {
+      "source": "a4b91c5797adddba",
+      "output": "90372a81ca61255d"
+    },
     "shell.paletteCommands.chatScroll.follow": {
       "source": "1496491be9967091",
       "output": "5fe34e6fa7282ddc"
@@ -77877,8 +78129,8 @@
       "output": "2434dc8fd4ae53e7"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "e75df1ce33b153ac",
-      "output": "2481fedd89f186f2"
+      "source": "8c8ae0e14e41412d",
+      "output": "6f8756e60db9c3e0"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -84062,6 +84314,10 @@
       "source": "ef6691545d2c5523",
       "output": "7315f406dbc3c7eb"
     },
+    "ai.models.editMenu": {
+      "source": "eb34e72ae614d0e8",
+      "output": "7371f5cf16dfd05c"
+    },
     "ai.models.noReasoning": {
       "source": "46d9872e94a1b1fa",
       "output": "a4d71088b803d2b2"
@@ -84093,6 +84349,14 @@
     "ai.models.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
       "output": "85582ae7fffe4177"
+    },
+    "ai.models.showAll": {
+      "source": "4c8d57e823096ba3",
+      "output": "dd8be7023edf936a"
+    },
+    "ai.models.showMine": {
+      "source": "6c5edfaaff7a13e0",
+      "output": "3a1721962f0ca4a2"
     },
     "ai.models.tooltipContext": {
       "source": "6a5acb62f86b4e7c",
@@ -94918,6 +95182,30 @@
       "source": "97ff674be89e2442",
       "output": "2c2f418fc04a3570"
     },
+    "features.chat-modelle-auswaehlen.details.p1": {
+      "source": "d25042a4d35008e1",
+      "output": "a6ce2c9ca007a0ba"
+    },
+    "features.chat-modelle-auswaehlen.details.p2": {
+      "source": "49b0484f88aae139",
+      "output": "b452f0c642e58457"
+    },
+    "features.chat-modelle-auswaehlen.details.p3": {
+      "source": "b79ddc1e9a463fb7",
+      "output": "d949d150f5765154"
+    },
+    "features.chat-modelle-auswaehlen.summary": {
+      "source": "f82d90d729d6a0bb",
+      "output": "40abbabf8bbb8ff1"
+    },
+    "features.chat-modelle-auswaehlen.title": {
+      "source": "bf1dbc15d80ee8bf",
+      "output": "1aca62a986b95aca"
+    },
+    "features.chat-modelle-auswaehlen.where": {
+      "source": "c60958afff1ff001",
+      "output": "cd8fa7b7660a8fff"
+    },
     "features.chat-ohne-seite.details.p1": {
       "source": "8c0c7a65231155c2",
       "output": "44f20469f7509c55"
@@ -100598,6 +100886,38 @@
       "source": "1ebc9020723cb349",
       "output": "70a0029a50f4dfd9"
     },
+    "settings.chat.modelsAll": {
+      "source": "66086283040a6d69",
+      "output": "b0c6dc47c1f05f10"
+    },
+    "settings.chat.modelsChosen": {
+      "source": "cb29656249d8585c",
+      "output": "7ed6cdf0c6093013"
+    },
+    "settings.chat.modelsDefault": {
+      "source": "064fc239506241c4",
+      "output": "d5206ae872111ff0"
+    },
+    "settings.chat.modelsEmpty": {
+      "source": "6b3bd646e57de696",
+      "output": "d09fab32a346e5b5"
+    },
+    "settings.chat.modelsHeading": {
+      "source": "f4dbfa7c1cb372a2",
+      "output": "1436a343ab9767ed"
+    },
+    "settings.chat.modelsIntro": {
+      "source": "49028ea430537c37",
+      "output": "771b2a9af28ffb8d"
+    },
+    "settings.chat.modelsLoadError": {
+      "source": "962fc2c34e7cbe30",
+      "output": "bfed30f86a6cdb54"
+    },
+    "settings.chat.modelsReset": {
+      "source": "f4d1e48c718f8956",
+      "output": "91e7cd2d791fb6ee"
+    },
     "settings.chat.saveFailed": {
       "source": "814f2b5217437f82",
       "output": "b45c9c27893d7742"
@@ -103990,6 +104310,22 @@
       "source": "461c102927649421",
       "output": "57d73a7cd5bfcc4f"
     },
+    "shell.paletteCommands.chatModels.choose": {
+      "source": "b819e1a4621ae568",
+      "output": "a9fbe7aa59616d5f"
+    },
+    "shell.paletteCommands.chatModels.hint": {
+      "source": "56e2496e102d9000",
+      "output": "57e5cbbb32b3a0d4"
+    },
+    "shell.paletteCommands.chatModels.keywords": {
+      "source": "59e783239ac48371",
+      "output": "317454e1be1dcf6d"
+    },
+    "shell.paletteCommands.chatModels.reset": {
+      "source": "a4b91c5797adddba",
+      "output": "981b103795a7a8e5"
+    },
     "shell.paletteCommands.chatScroll.follow": {
       "source": "1496491be9967091",
       "output": "44928e53753b06c1"
@@ -104903,8 +105239,8 @@
       "output": "5091e364318e5e1c"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "e75df1ce33b153ac",
-      "output": "656aca41eff8727c"
+      "source": "8c8ae0e14e41412d",
+      "output": "59dca2c59b0d5489"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -111088,6 +111424,10 @@
       "source": "ef6691545d2c5523",
       "output": "ee5c2e8c51cf80b8"
     },
+    "ai.models.editMenu": {
+      "source": "eb34e72ae614d0e8",
+      "output": "352d53919377eb0f"
+    },
     "ai.models.noReasoning": {
       "source": "46d9872e94a1b1fa",
       "output": "6a591cf5be14d685"
@@ -111119,6 +111459,14 @@
     "ai.models.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
       "output": "2e7052349ca7ffc9"
+    },
+    "ai.models.showAll": {
+      "source": "4c8d57e823096ba3",
+      "output": "89fe773c9179c7cf"
+    },
+    "ai.models.showMine": {
+      "source": "6c5edfaaff7a13e0",
+      "output": "5e2f4d850c109d54"
     },
     "ai.models.tooltipContext": {
       "source": "6a5acb62f86b4e7c",
@@ -121944,6 +122292,30 @@
       "source": "97ff674be89e2442",
       "output": "0b67a13072627c2d"
     },
+    "features.chat-modelle-auswaehlen.details.p1": {
+      "source": "d25042a4d35008e1",
+      "output": "443c4467d1a7a135"
+    },
+    "features.chat-modelle-auswaehlen.details.p2": {
+      "source": "49b0484f88aae139",
+      "output": "116d8e086949ffb7"
+    },
+    "features.chat-modelle-auswaehlen.details.p3": {
+      "source": "b79ddc1e9a463fb7",
+      "output": "7bd92567e215d770"
+    },
+    "features.chat-modelle-auswaehlen.summary": {
+      "source": "f82d90d729d6a0bb",
+      "output": "205b43650b2ebe96"
+    },
+    "features.chat-modelle-auswaehlen.title": {
+      "source": "bf1dbc15d80ee8bf",
+      "output": "05f02a081c6e3690"
+    },
+    "features.chat-modelle-auswaehlen.where": {
+      "source": "c60958afff1ff001",
+      "output": "10f93a0267627ad1"
+    },
     "features.chat-ohne-seite.details.p1": {
       "source": "8c0c7a65231155c2",
       "output": "ce999b55239a5a52"
@@ -127624,6 +127996,38 @@
       "source": "1ebc9020723cb349",
       "output": "cf32e3f75aeaa9ed"
     },
+    "settings.chat.modelsAll": {
+      "source": "66086283040a6d69",
+      "output": "7e99a047ab886869"
+    },
+    "settings.chat.modelsChosen": {
+      "source": "cb29656249d8585c",
+      "output": "a8ab555431bb91d8"
+    },
+    "settings.chat.modelsDefault": {
+      "source": "064fc239506241c4",
+      "output": "79ad149ae100d2a9"
+    },
+    "settings.chat.modelsEmpty": {
+      "source": "6b3bd646e57de696",
+      "output": "332e8d2952a2e1b1"
+    },
+    "settings.chat.modelsHeading": {
+      "source": "f4dbfa7c1cb372a2",
+      "output": "23660ef5b4a137af"
+    },
+    "settings.chat.modelsIntro": {
+      "source": "49028ea430537c37",
+      "output": "daa23af86275dc5a"
+    },
+    "settings.chat.modelsLoadError": {
+      "source": "962fc2c34e7cbe30",
+      "output": "e4b0165a7c61ef6e"
+    },
+    "settings.chat.modelsReset": {
+      "source": "f4d1e48c718f8956",
+      "output": "c5388e7872812f98"
+    },
     "settings.chat.saveFailed": {
       "source": "814f2b5217437f82",
       "output": "82f8dfe926facd9a"
@@ -131016,6 +131420,22 @@
       "source": "461c102927649421",
       "output": "c5df214ef7e8c340"
     },
+    "shell.paletteCommands.chatModels.choose": {
+      "source": "b819e1a4621ae568",
+      "output": "8c3ba95de00235a7"
+    },
+    "shell.paletteCommands.chatModels.hint": {
+      "source": "56e2496e102d9000",
+      "output": "14b5cab44361344a"
+    },
+    "shell.paletteCommands.chatModels.keywords": {
+      "source": "59e783239ac48371",
+      "output": "500a9793502d1bff"
+    },
+    "shell.paletteCommands.chatModels.reset": {
+      "source": "a4b91c5797adddba",
+      "output": "8bd6095492c3d9c2"
+    },
     "shell.paletteCommands.chatScroll.follow": {
       "source": "1496491be9967091",
       "output": "59010707a78bfca5"
@@ -131929,8 +132349,8 @@
       "output": "a14505d655d3da55"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "e75df1ce33b153ac",
-      "output": "1e1bee87f17ae3a2"
+      "source": "8c8ae0e14e41412d",
+      "output": "3fb9f132ad076077"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -138114,6 +138534,10 @@
       "source": "ef6691545d2c5523",
       "output": "5161fc43f6c55bf8"
     },
+    "ai.models.editMenu": {
+      "source": "eb34e72ae614d0e8",
+      "output": "027293e9a2f4a7c7"
+    },
     "ai.models.noReasoning": {
       "source": "46d9872e94a1b1fa",
       "output": "1e5265cf4a558b42"
@@ -138145,6 +138569,14 @@
     "ai.models.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
       "output": "6520ffcbc8573dd1"
+    },
+    "ai.models.showAll": {
+      "source": "4c8d57e823096ba3",
+      "output": "afc6d69ec3625c49"
+    },
+    "ai.models.showMine": {
+      "source": "6c5edfaaff7a13e0",
+      "output": "dc77f13f8c6d6124"
     },
     "ai.models.tooltipContext": {
       "source": "6a5acb62f86b4e7c",
@@ -148970,6 +149402,30 @@
       "source": "97ff674be89e2442",
       "output": "339fa5248f35320d"
     },
+    "features.chat-modelle-auswaehlen.details.p1": {
+      "source": "d25042a4d35008e1",
+      "output": "c5ae07b776732289"
+    },
+    "features.chat-modelle-auswaehlen.details.p2": {
+      "source": "49b0484f88aae139",
+      "output": "e8b1be07de8b7b96"
+    },
+    "features.chat-modelle-auswaehlen.details.p3": {
+      "source": "b79ddc1e9a463fb7",
+      "output": "1990f05ea1fbf1d6"
+    },
+    "features.chat-modelle-auswaehlen.summary": {
+      "source": "f82d90d729d6a0bb",
+      "output": "aa68efbc5f7a4ad4"
+    },
+    "features.chat-modelle-auswaehlen.title": {
+      "source": "bf1dbc15d80ee8bf",
+      "output": "d361eeedc6a0fe43"
+    },
+    "features.chat-modelle-auswaehlen.where": {
+      "source": "c60958afff1ff001",
+      "output": "ad03e3f20638a997"
+    },
     "features.chat-ohne-seite.details.p1": {
       "source": "8c0c7a65231155c2",
       "output": "a454df6d117ce49f"
@@ -154650,6 +155106,38 @@
       "source": "1ebc9020723cb349",
       "output": "74d8622d724be568"
     },
+    "settings.chat.modelsAll": {
+      "source": "66086283040a6d69",
+      "output": "7812107ea8343a02"
+    },
+    "settings.chat.modelsChosen": {
+      "source": "cb29656249d8585c",
+      "output": "2afc66c24ec3acef"
+    },
+    "settings.chat.modelsDefault": {
+      "source": "064fc239506241c4",
+      "output": "c2957e24307ec6b6"
+    },
+    "settings.chat.modelsEmpty": {
+      "source": "6b3bd646e57de696",
+      "output": "8446558115ed55ab"
+    },
+    "settings.chat.modelsHeading": {
+      "source": "f4dbfa7c1cb372a2",
+      "output": "003b092bc938f6a4"
+    },
+    "settings.chat.modelsIntro": {
+      "source": "49028ea430537c37",
+      "output": "010cb12d3dd3d9c7"
+    },
+    "settings.chat.modelsLoadError": {
+      "source": "962fc2c34e7cbe30",
+      "output": "70cdcba1a32fc77e"
+    },
+    "settings.chat.modelsReset": {
+      "source": "f4d1e48c718f8956",
+      "output": "05813c807a9b3173"
+    },
     "settings.chat.saveFailed": {
       "source": "814f2b5217437f82",
       "output": "11d340737ec72bae"
@@ -158042,6 +158530,22 @@
       "source": "461c102927649421",
       "output": "af3a30787727b0c4"
     },
+    "shell.paletteCommands.chatModels.choose": {
+      "source": "b819e1a4621ae568",
+      "output": "f833242230c1dbdb"
+    },
+    "shell.paletteCommands.chatModels.hint": {
+      "source": "56e2496e102d9000",
+      "output": "d1dc37c0683ad734"
+    },
+    "shell.paletteCommands.chatModels.keywords": {
+      "source": "59e783239ac48371",
+      "output": "642fdf68e882bfaf"
+    },
+    "shell.paletteCommands.chatModels.reset": {
+      "source": "a4b91c5797adddba",
+      "output": "2354a6063f068605"
+    },
     "shell.paletteCommands.chatScroll.follow": {
       "source": "1496491be9967091",
       "output": "f9b3eb35811c6ed4"
@@ -158955,8 +159459,8 @@
       "output": "3dd7b88e5200cfbc"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "e75df1ce33b153ac",
-      "output": "b39de91ffaf6ab66"
+      "source": "8c8ae0e14e41412d",
+      "output": "24d44d1f92850faf"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -165140,6 +165644,10 @@
       "source": "ef6691545d2c5523",
       "output": "0758c00e6ea0ca61"
     },
+    "ai.models.editMenu": {
+      "source": "eb34e72ae614d0e8",
+      "output": "7554e6a481f1badd"
+    },
     "ai.models.noReasoning": {
       "source": "46d9872e94a1b1fa",
       "output": "a0993283e04d9519"
@@ -165171,6 +165679,14 @@
     "ai.models.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
       "output": "178320072f159d98"
+    },
+    "ai.models.showAll": {
+      "source": "4c8d57e823096ba3",
+      "output": "1080e2662e9da5c1"
+    },
+    "ai.models.showMine": {
+      "source": "6c5edfaaff7a13e0",
+      "output": "2834926933b9a3b6"
     },
     "ai.models.tooltipContext": {
       "source": "6a5acb62f86b4e7c",
@@ -175996,6 +176512,30 @@
       "source": "97ff674be89e2442",
       "output": "3194fdab0ef7f666"
     },
+    "features.chat-modelle-auswaehlen.details.p1": {
+      "source": "d25042a4d35008e1",
+      "output": "721512b038b7e201"
+    },
+    "features.chat-modelle-auswaehlen.details.p2": {
+      "source": "49b0484f88aae139",
+      "output": "095af0d007e327c9"
+    },
+    "features.chat-modelle-auswaehlen.details.p3": {
+      "source": "b79ddc1e9a463fb7",
+      "output": "533806ca52b2579c"
+    },
+    "features.chat-modelle-auswaehlen.summary": {
+      "source": "f82d90d729d6a0bb",
+      "output": "165d669441c45caf"
+    },
+    "features.chat-modelle-auswaehlen.title": {
+      "source": "bf1dbc15d80ee8bf",
+      "output": "b47d26b61954b230"
+    },
+    "features.chat-modelle-auswaehlen.where": {
+      "source": "c60958afff1ff001",
+      "output": "d102a47bca243149"
+    },
     "features.chat-ohne-seite.details.p1": {
       "source": "8c0c7a65231155c2",
       "output": "52a1c7017f7089f4"
@@ -181676,6 +182216,38 @@
       "source": "1ebc9020723cb349",
       "output": "da7acba15f4bbf52"
     },
+    "settings.chat.modelsAll": {
+      "source": "66086283040a6d69",
+      "output": "6b4477aba46a5d5d"
+    },
+    "settings.chat.modelsChosen": {
+      "source": "cb29656249d8585c",
+      "output": "fc6f5227e6224826"
+    },
+    "settings.chat.modelsDefault": {
+      "source": "064fc239506241c4",
+      "output": "f6561539111552c6"
+    },
+    "settings.chat.modelsEmpty": {
+      "source": "6b3bd646e57de696",
+      "output": "9f63b9c583db78d6"
+    },
+    "settings.chat.modelsHeading": {
+      "source": "f4dbfa7c1cb372a2",
+      "output": "14eceed20970661a"
+    },
+    "settings.chat.modelsIntro": {
+      "source": "49028ea430537c37",
+      "output": "e3ad96490d6e5a34"
+    },
+    "settings.chat.modelsLoadError": {
+      "source": "962fc2c34e7cbe30",
+      "output": "706326a3ddfcb1f8"
+    },
+    "settings.chat.modelsReset": {
+      "source": "f4d1e48c718f8956",
+      "output": "33a042c0fd071ccc"
+    },
     "settings.chat.saveFailed": {
       "source": "814f2b5217437f82",
       "output": "ac707bf412f6c509"
@@ -185068,6 +185640,22 @@
       "source": "461c102927649421",
       "output": "8175d016b42584ac"
     },
+    "shell.paletteCommands.chatModels.choose": {
+      "source": "b819e1a4621ae568",
+      "output": "38e2cce8aae9c7de"
+    },
+    "shell.paletteCommands.chatModels.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8bc2aceb9451cc2a"
+    },
+    "shell.paletteCommands.chatModels.keywords": {
+      "source": "59e783239ac48371",
+      "output": "32b073ed2831ddfd"
+    },
+    "shell.paletteCommands.chatModels.reset": {
+      "source": "a4b91c5797adddba",
+      "output": "24bb8bf9f1c0aaa1"
+    },
     "shell.paletteCommands.chatScroll.follow": {
       "source": "1496491be9967091",
       "output": "2965d807e5ccb5ad"
@@ -185981,8 +186569,8 @@
       "output": "0a8a9ff9b9a20ecd"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "e75df1ce33b153ac",
-      "output": "c137498b88673f66"
+      "source": "8c8ae0e14e41412d",
+      "output": "b1ce287b8a3f9088"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",

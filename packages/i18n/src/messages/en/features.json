@@ -953,6 +953,16 @@
     },
     "where": "Settings, AI chat. Also in the AI panel menu and in the command palette."
   },
+  "chat-modelle-auswaehlen": {
+    "title": "Only see the AI models in chat that you use",
+    "summary": "Under Settings → AI Chat, check the models you want to use in AI chat. The selection menu in chat will then only show those, instead of overwhelming you with all models.",
+    "details": {
+      "p1": "The model of the open chat and the default model always remain in the menu, even if you have not checked them. At the very bottom of the menu, “Show all models” brings up the rest without changing your selection, and “Choose models for this menu” takes you directly to the checkboxes.",
+      "p2": "Without any checkboxes ticked, the menu shows all models, just like before. The selection belongs to your account and applies across every device and workspace; which models are available at all is still determined by administration in the model registry. If it removes a model, it simply disappears from your selection.",
+      "p3": "Use Strg + K (“AI Chat: Choose models for selection menu”) to get to the checkboxes, and “Show all models again” clears the selection. Agents read the selection and all available models via exo_me_preferences and set them with exo_me_preferences_set as chatModels."
+    },
+    "where": "Settings, AI Chat. Also at the bottom of the AI chat model menu and in the command palette."
+  },
   "chat-ohne-seite": {
     "title": "Ask the AI without opening a page",
     "summary": "On the home page of each workspace, there is an input field above “Continue”. What you type there starts a new chat with no page context, and the chat takes up the entire screen. Next to a page, you can collapse either the page or the chat with a button.",

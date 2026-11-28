@@ -269,7 +269,10 @@
     "companionAutoNone": "Automatisch (geen)",
     "companionTooltip": "Automatisch begeleidend model voor beeldbegrip: {slug}",
     "companionTooltipNone": "Automatisch begeleidend model voor beeldbegrip: geen geconfigureerd",
-    "companionUnavailable": "Beschikbaar zodra de chat is gestart."
+    "companionUnavailable": "Beschikbaar zodra de chat is gestart.",
+    "showAll": "Alle modellen tonen ({count, plural, one {# extra} other {# extra}})",
+    "showMine": "Alleen mijn modellen tonen",
+    "editMenu": "Modellen voor dit menu kiezen …"
   },
   "conversations": {
     "newChat": "Nieuwe chat",

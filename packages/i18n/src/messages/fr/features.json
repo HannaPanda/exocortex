@@ -953,6 +953,16 @@
     },
     "where": "Paramètres, Chat IA. Également dans le menu de la zone IA et dans la palette de commandes."
   },
+  "chat-modelle-auswaehlen": {
+    "title": "Ne voir dans le chat que les modèles d’IA que tu utilises",
+    "summary": "Dans Paramètres → Chat IA, coche les modèles que tu souhaites utiliser dans le chat IA. Le menu de sélection du chat n’affiche alors plus que ceux-ci, au lieu de te submerger avec tous les modèles.",
+    "details": {
+      "p1": "Le modèle du chat ouvert et le modèle par défaut restent toujours dans le menu, même si tu ne les as pas cochés. Tout en bas du menu, « Afficher tous les modèles » fait apparaître le reste sans modifier ta sélection, et « Choisir les modèles pour ce menu » t’amène directement aux cases à cocher.",
+      "p2": "Sans aucune case cochée, le menu affiche tous les modèles, comme auparavant. La sélection est liée à ton compte et s’applique sur chaque appareil et dans chaque espace de travail ; les modèles disponibles sont toujours définis par l’administration dans le registre des modèles. Si elle en retire un, il disparaît simplement de ta sélection.",
+      "p3": "Avec Strg + K (« Chat IA : Choisir les modèles dans le menu de sélection »), tu accèdes aux cases à cocher, et « afficher de nouveau tous les modèles » réinitialise la sélection. Les agents lisent la sélection et tous les modèles disponibles via exo_me_preferences et les définissent avec exo_me_preferences_set sous chatModels."
+    },
+    "where": "Paramètres, Chat IA. Également en bas du menu des modèles du chat IA et dans la palette de commandes."
+  },
   "chat-ohne-seite": {
     "title": "Interroger l’IA sans ouvrir de page",
     "summary": "Sur la page d’accueil de chaque espace de travail, un champ de saisie se trouve au-dessus de « Reprendre ». Ce que tu y écris lance un nouveau chat sans lien avec une page, et le chat occupe tout l’écran. À côté d’une page, un bouton te permet de replier au choix la page ou le chat.",

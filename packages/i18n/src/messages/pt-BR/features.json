@@ -953,6 +953,16 @@
     },
     "where": "Configurações, Chat de IA. Também no menu da área de IA e na paleta de comandos."
   },
+  "chat-modelle-auswaehlen": {
+    "title": "Ver no chat apenas os modelos de IA que você usa",
+    "summary": "Em Configurações → Chat de IA, você marca os modelos que quer usar no chat de IA. O menu de seleção no chat passa a mostrar apenas esses, em vez de sobrecarregar você com todos os modelos.",
+    "details": {
+      "p1": "O modelo do chat aberto e o modelo padrão continuam sempre no menu, mesmo que você não os tenha marcado. Bem no final do menu, „Mostrar todos os modelos“ traz o restante sem alterar sua seleção, e „Escolher modelos para este menu“ leva você direto para as caixas de seleção.",
+      "p2": "Sem nenhuma seleção marcada, o menu mostra todos os modelos, como antes. A seleção pertence à sua conta e vale em qualquer dispositivo e em qualquer espaço de trabalho; quais modelos estão disponíveis no total continua sendo definido pela administração no registro de modelos. Se ela remover um modelo, ele simplesmente desaparece da sua seleção.",
+      "p3": "Com Strg + K („Chat de IA: escolher modelos no menu de seleção“), você acessa as caixas de seleção, e „mostrar novamente todos os modelos“ desfaz a seleção. Os agentes leem a seleção e todos os modelos disponíveis por meio de exo_me_preferences e os definem com exo_me_preferences_set como chatModels."
+    },
+    "where": "Configurações, Chat de IA. Além disso, no final do menu de modelos do chat de IA e na paleta de comandos."
+  },
   "chat-ohne-seite": {
     "title": "Perguntar à IA sem abrir uma página",
     "summary": "Na página inicial de cada espaço de trabalho, há um campo de entrada acima de „Continuar“. O que você digitar ali inicia um novo chat sem relação com nenhuma página, e o chat ocupa a tela inteira. Ao lado de uma página, você pode recolher a página ou o chat usando um botão.",

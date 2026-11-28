@@ -269,7 +269,10 @@
     "companionAutoNone": "Automatic (none)",
     "companionTooltip": "Automatic companion for vision: {slug}",
     "companionTooltipNone": "Automatic companion for vision: none configured",
-    "companionUnavailable": "Becomes available once the chat has started."
+    "companionUnavailable": "Becomes available once the chat has started.",
+    "showAll": "Show all models ({count, plural, one {# more} other {# more}})",
+    "showMine": "Show only my models",
+    "editMenu": "Select models for this menu…"
   },
   "conversations": {
     "newChat": "New chat",

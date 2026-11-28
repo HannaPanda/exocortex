@@ -105,3 +105,42 @@ export function resolveModelChoice(input: {
     selectedModel,
   };
 }
+
+/**
+ * What the chat's model menu lists for this person (issue #271).
+ *
+ * `chosen` is the account's `chatModels`. A slug the registry no longer
+ * offers is ignored, and a list that names none of the offered models counts
+ * as no choice, so an admin removing a model never leaves anybody with an
+ * empty or broken menu. The model the conversation uses and the deployment's
+ * default are always listed, chosen or not: the trigger has to be able to
+ * name what answers, and the default is what a new chat starts with.
+ */
+export interface ModelMenu {
+  /** What the menu lists now, in registry order. */
+  models: AiModel[];
+  /** How many offered models the choice leaves out; 0 when it leaves out none. */
+  hiddenCount: number;
+}
+
+export function modelMenu(input: {
+  models: readonly AiModel[];
+  chosen: readonly string[];
+  selectedSlug: string | null;
+  defaultModelSlug: string | null;
+  /** "Alle Modelle anzeigen" was pressed: list everything, still say how many are hidden. */
+  showAll: boolean;
+}): ModelMenu {
+  const chosen = new Set(input.chosen);
+  if (!input.models.some((model) => chosen.has(model.slug))) {
+    return { models: [...input.models], hiddenCount: 0 };
+  }
+  const kept = input.models.filter(
+    (model) =>
+      chosen.has(model.slug) ||
+      model.slug === input.selectedSlug ||
+      model.slug === input.defaultModelSlug,
+  );
+  const hiddenCount = input.models.length - kept.length;
+  return { models: input.showAll ? [...input.models] : kept, hiddenCount };
+}
