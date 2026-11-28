@@ -111,6 +111,16 @@
     },
     "where": "In de editor slepen aan de greep links van een blok, of via Strg+Umschalt+Pfeil hoch en runter."
   },
+  "bloecke-mit-rahmen-markieren": {
+    "title": "Blokken selecteren met een kader",
+    "summary": "Klik en sleep in de lege marge links of rechts van de tekst: er verschijnt een kader en alle blokken die het raakt, worden geselecteerd. De geselecteerde blokken kun je vervolgens verwijderen, kopiëren, verplaatsen of omzetten naar een ander bloktype.",
+    "details": {
+      "p1": "Al tijdens het slepen worden precies die blokken gemarkeerd die bij het loslaten geselecteerd zullen zijn. Een lijstitem wordt altijd samen met zijn subitems meegenomen. Raakt het kader een alinea en een lijstitem daaronder, dan wordt de hele lijst mee geselecteerd, omdat een selectie alleen blokken op hetzelfde niveau kan bevatten. Als je naar de boven- of onderrand van de pagina sleept, scrolt deze mee. Met Escape breek je af en blijft alles zoals het was.",
+      "p2": "Na het loslaten werken de vertrouwde sneltoetsen op de geselecteerde blokken: met Delete of Backspace verwijder je ze, met Strg+C en Strg+X kopieer en knip je ze, met Strg+Umschalt+Pijl omhoog of omlaag verplaats je ze samen, met de handgreep van een geselecteerd blok sleep je ze allemaal samen naar een andere plek, en via „Omzetten” in de balk boven de selectie maak je er bijvoorbeeld allemaal koppen van. Strg+Z maakt elke stap ongedaan.",
+      "p3": "Een klik in de marge zonder te slepen plaatst zoals vertrouwd de cursor in de regel ernaast. Het selecteren zelf verandert niets aan de pagina; wie er tegelijkertijd in schrijft, ziet er niets van. Op de mobiele telefoon en met een stylus is het kader niet beschikbaar; daar scrolt de marge gewoon zoals gewoonlijk door de pagina."
+    },
+    "where": "In de pagina-editor in de lege marge naast de tekst slepen met ingedrukte muisknop."
+  },
   "listen-sortieren": {
     "title": "Lijsten sorteren en voltooide items verplaatsen",
     "summary": "Afgevinkte taken treden naar de achtergrond: de tekst wordt gedimd en doorgehaald, maar blijft goed leesbaar. Via de greep van een lijst sorteer je deze eenmalig opnieuw: alfabetisch, op nummer of bij taken met de voltooide items naar onderen.",

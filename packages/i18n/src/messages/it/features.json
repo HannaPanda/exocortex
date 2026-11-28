@@ -111,6 +111,16 @@
     },
     "where": "Nell’editor trascinando la maniglia a sinistra di un blocco, oppure con Strg+Umschalt+Freccia su e giù."
   },
+  "bloecke-mit-rahmen-markieren": {
+    "title": "Selezionare i blocchi con un riquadro",
+    "summary": "Premi il pulsante del mouse nel margine vuoto a sinistra o a destra del testo e trascina: compare un riquadro e tutti i blocchi che tocca vengono selezionati. Puoi quindi eliminare, copiare, spostare o convertire i blocchi selezionati in un altro tipo di blocco.",
+    "details": {
+      "p1": "Già mentre trascini, vengono evidenziati esattamente i blocchi che saranno selezionati al rilascio. Una voce di elenco include sempre i suoi sottopunti. Se il riquadro tocca un paragrafo e una voce di elenco sottostante, viene selezionata l’intera lista, poiché una selezione può comprendere solo blocchi dello stesso livello. Se trascini verso il bordo superiore o inferiore della pagina, questa scorre di conseguenza. Con Escape annulli tutto e la pagina rimane com’era.",
+      "p2": "Dopo il rilascio, sui blocchi selezionati funzionano i comandi consueti: Canc o Backspace li elimina, Strg+C e Strg+X li copiano e li tagliano, Strg+Umschalt+Freccia su o giù li sposta insieme, trascinando la maniglia di un blocco selezionato li sposti tutti insieme in un altro punto e tramite „Converti“ nella barra sopra la selezione puoi trasformarli, ad esempio, tutti in intestazioni. Strg+Z annulla ogni passaggio.",
+      "p3": "Un clic nel margine senza trascinare posiziona come sempre il cursore nella riga accanto. La selezione in sé non modifica la pagina; chiunque stia scrivendo contemporaneamente non noterà nulla. Su smartphone e con la penna digitale il riquadro non è disponibile: lì toccare il margine fa scorrere la pagina come al solito."
+    },
+    "where": "Nell’editor di pagina, trascinare tenendo premuto il pulsante del mouse nel margine vuoto accanto al testo."
+  },
   "listen-sortieren": {
     "title": "Ordinare gli elenchi e spostare gli elementi completati",
     "summary": "Le attività completate passano in secondo piano: il testo diventa attenuato e barrato, rimanendo però ben leggibile. Tramite la maniglia di un elenco puoi riordinarlo all’istante, in ordine alfabetico, per numero o, nel caso delle attività, spostando quelle completate in basso.",

@@ -111,6 +111,16 @@
     },
     "where": "Dans l’éditeur, glisser la poignée à gauche d’un bloc, ou utiliser Ctrl+Maj+Flèche vers le haut et vers le bas."
   },
+  "bloecke-mit-rahmen-markieren": {
+    "title": "Sélectionner des blocs avec un cadre",
+    "summary": "Maintiens le bouton de la souris enfoncé dans la marge vide à gauche ou à droite du texte et fais glisser : un cadre apparaît et tous les blocs qu’il touche sont sélectionnés. Tu peux ensuite supprimer, copier, déplacer ou transformer les blocs sélectionnés en un autre type de bloc.",
+    "details": {
+      "p1": "Pendant que tu fais glisser le curseur, les blocs qui seront sélectionnés au relâchement sont déjà mis en surbrillance. Un élément de liste est toujours sélectionné avec ses sous-éléments. Si le cadre touche un paragraphe et un élément de liste situé en dessous, toute la liste est sélectionnée, car une sélection ne peut contenir que des blocs de même niveau. Si tu fais glisser jusqu’au bord supérieur ou inférieur de la page, celle-ci défile automatiquement. La touche Échap annule l’opération et tout reste tel quel.",
+      "p2": "Une fois la souris relâchée, les raccourcis habituels s’appliquent aux blocs sélectionnés : Suppr ou Retour arrière les supprime, Strg+C et Strg+X les copient et les coupent, Strg+Umschalt+Flèche haut ou bas les déplace ensemble, la poignée d’un bloc sélectionné permet de tous les glisser-déposer ailleurs, et l’option « Transformer » dans la barre au-dessus de la sélection permet par exemple de tous les convertir en titres. Strg+Z annule chaque étape.",
+      "p3": "Un simple clic dans la marge sans glisser place comme avant le curseur dans la ligne adjacente. La sélection elle-même ne modifie en rien la page ; les personnes qui écrivent en même temps ne voient rien de ta sélection. Sur mobile et avec un stylet, le cadre n’est pas disponible : la marge fait simplement défiler la page comme d’habitude."
+    },
+    "where": "Dans l’éditeur de page, faire glisser le curseur avec le bouton de la souris enfoncé dans la marge vide à côté du texte."
+  },
   "listen-sortieren": {
     "title": "Trier les listes et reléguer les tâches terminées",
     "summary": "Les tâches cochées s’estompent : leur texte est grisé et barré, tout en restant bien lisible. Grâce à la poignée d’une liste, tu peux la retrier ponctuellement, par ordre alphabétique, numérique ou en plaçant les tâches terminées à la fin.",

@@ -111,6 +111,16 @@
     },
     "where": "No editor, arraste pela alça à esquerda de um bloco, ou use Strg+Umschalt+Pfeil hoch e runter."
   },
+  "bloecke-mit-rahmen-markieren": {
+    "title": "Selecionar blocos com uma caixa de seleção",
+    "summary": "Pressione e arraste o mouse na margem vazia à esquerda ou à direita do texto: uma caixa aparece e todos os blocos que ela tocar são selecionados. Você pode então excluir, copiar, mover ou transformar os blocos selecionados em outro tipo de bloco.",
+    "details": {
+      "p1": "Enquanto você arrasta, os blocos exatos que serão selecionados ao soltar já ficam destacados. Um item de lista sempre inclui seus subitens. Se a caixa tocar em um parágrafo e em um item de lista abaixo, a lista inteira também é selecionada, pois uma seleção só pode abranger blocos do mesmo nível. Se você arrastar até a borda superior ou inferior da página, ela rolará junto. Escape cancela a ação e tudo permanece como estava.",
+      "p2": "Após soltar o mouse, os atalhos habituais funcionam nos blocos selecionados: Delete ou Backspace os exclui, Strg+C e Strg+X os copiam e recortam, Strg+Umschalt+Seta para cima ou para baixo os move em conjunto, ao usar a alça de um bloco selecionado você arrasta todos juntos para outro local, e pela opção „Transformar“ na barra sobre a seleção eles podem, por exemplo, virar títulos. Strg+Z desfaz qualquer etapa.",
+      "p3": "Um clique na margem sem arrastar posiciona o cursor na linha ao lado, como de costume. A seleção em si não altera em nada a página; outras pessoas que estiverem escrevendo ao mesmo tempo não verão nada disso. No celular e com caneta stylus, a caixa não está disponível – neles, arrastar a margem rola a página normalmente."
+    },
+    "where": "No editor de páginas, arraste segurando o botão do mouse na margem vazia ao lado do texto."
+  },
   "listen-sortieren": {
     "title": "Ordenar listas e mover itens concluídos",
     "summary": "Tarefas marcadas ficam em segundo plano: o texto fica esmaecido e tachado, mas continua bem legível. Pela alça de uma lista, você pode reordená-la pontualmente: em ordem alfabética, por número ou, em listas de tarefas, movendo os itens concluídos para o final.",

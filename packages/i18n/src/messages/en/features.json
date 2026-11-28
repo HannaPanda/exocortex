@@ -111,6 +111,16 @@
     },
     "where": "In the editor, drag by the handle to the left of a block, or use Strg+Umschalt+Pfeil hoch and runter."
   },
+  "bloecke-mit-rahmen-markieren": {
+    "title": "Selecting blocks with a marquee",
+    "summary": "Click and drag in the empty margin to the left or right of the text: a selection box appears, and all blocks it touches are selected. You can then delete, copy, move, or convert the selected blocks into a different block type.",
+    "details": {
+      "p1": "As you drag, exactly the blocks that will be selected upon release are highlighted. A list item always includes its sub-items. If the marquee touches a paragraph and a list item below it, the entire list is included, because a selection can only span blocks on the same level. If you drag to the top or bottom edge of the page, it auto-scrolls. Escape cancels, and everything remains as it was.",
+      "p2": "Once released, standard actions apply to the selected blocks: Delete or Backspace removes them, Strg+C and Strg+X copy and cut them, Strg+Umschalt+Up or Down arrow moves them together, dragging the handle of any selected block moves them all to another position, and “Convert” in the bar above the selection turns them all into headings, for example. Strg+Z undoes each step.",
+      "p3": "Clicking in the margin without dragging places the cursor in the adjacent line as before. Selecting itself does not change anything on the page; anyone writing in it at the same time will not see it. The marquee is not available on mobile or with a stylus, where dragging in the margin scrolls the page as usual."
+    },
+    "where": "In the page editor, click and drag in the empty margin next to the text."
+  },
   "listen-sortieren": {
     "title": "Sort lists and move completed tasks to the bottom",
     "summary": "Checked tasks step back: their text is dimmed and crossed out, yet remains easily readable. Use a list item’s handle to sort the list once, alphabetically, numerically, or with completed tasks moved to the bottom.",

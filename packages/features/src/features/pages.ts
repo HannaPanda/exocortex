@@ -76,6 +76,16 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     ],
   }),
   defineFeature({
+    id: 'bloecke-mit-rahmen-markieren',
+    area: 'seiten',
+    since: '2026-11-28',
+    references: ['#270'],
+    ui: {},
+    shortcuts: [
+      'Im Rand neben dem Text mit gedrückter Maustaste ziehen markiert die berührten Blöcke, Escape bricht ab, Entf löscht sie, Strg+Umschalt+Pfeil verschiebt sie',
+    ],
+  }),
+  defineFeature({
     id: 'listen-sortieren',
     area: 'seiten',
     since: '2026-11-28',

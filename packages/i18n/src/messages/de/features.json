@@ -111,6 +111,16 @@
     },
     "where": "Im Editor am Griff links neben einem Block ziehen, oder Strg+Umschalt+Pfeil hoch und runter."
   },
+  "bloecke-mit-rahmen-markieren": {
+    "title": "Blöcke mit einem Rahmen markieren",
+    "summary": "Drück im leeren Rand links oder rechts neben dem Text die Maustaste und zieh: ein Rahmen erscheint, und alle Blöcke, die er berührt, werden markiert. Die markierten Blöcke kannst du dann löschen, kopieren, verschieben oder in eine andere Blockart umwandeln.",
+    "details": {
+      "p1": "Schon während du ziehst, sind genau die Blöcke hinterlegt, die beim Loslassen markiert sein werden. Ein Listenpunkt kommt immer mit seinen Unterpunkten. Berührt der Rahmen einen Absatz und einen Listenpunkt darunter, wird die ganze Liste mitmarkiert, weil eine Markierung nur Blöcke derselben Ebene umfassen kann. Ziehst du an den oberen oder unteren Rand der Seite, scrollt sie mit. Escape bricht ab, und alles bleibt, wie es war.",
+      "p2": "Nach dem Loslassen wirken die gewohnten Wege auf die markierten Blöcke: Entf oder die Rücktaste löscht sie, Strg+C und Strg+X kopieren und schneiden sie aus, Strg+Umschalt+Pfeil hoch oder runter verschiebt sie gemeinsam, am Griff eines markierten Blocks ziehst du alle zusammen an eine andere Stelle, und über „Umwandeln“ in der Leiste über der Markierung werden sie zum Beispiel alle zu Überschriften. Strg+Z nimmt jeden Schritt zurück.",
+      "p3": "Ein Klick in den Rand ohne zu ziehen setzt wie bisher den Cursor in die Zeile daneben. Das Markieren selbst ändert nichts an der Seite; wer gleichzeitig darin schreibt, sieht davon nichts. Auf dem Handy und mit dem Stift gibt es den Rahmen nicht, dort scrollt der Rand wie gewohnt die Seite."
+    },
+    "where": "Im Seiten-Editor im leeren Rand neben dem Text mit gedrückter Maustaste ziehen."
+  },
   "listen-sortieren": {
     "title": "Listen sortieren und Erledigtes absetzen",
     "summary": "Abgehakte Aufgaben treten zurück: ihr Text wird gedämpft und durchgestrichen, bleibt aber gut lesbar. Über den Griff einer Liste sortierst du sie einmal neu, alphabetisch, nach Zahl oder bei Aufgaben mit den erledigten nach unten.",

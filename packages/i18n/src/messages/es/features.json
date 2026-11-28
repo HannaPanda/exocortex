@@ -111,6 +111,16 @@
     },
     "where": "En el editor, arrastra desde el tirador a la izquierda de un bloque, o usa Strg+Umschalt+Pfeil hoch y runter."
   },
+  "bloecke-mit-rahmen-markieren": {
+    "title": "Seleccionar bloques con un marco",
+    "summary": "Mantén pulsado el botón del ratón en el margen vacío a la izquierda o derecha del texto y arrastra: aparecerá un marco y se seleccionarán todos los bloques que toque. Después podrás eliminar, copiar, mover o convertir en otro tipo de bloque los bloques seleccionados.",
+    "details": {
+      "p1": "Mientras arrastras, ya se resaltan con exactitud los bloques que quedarán seleccionados al soltar. Un elemento de lista siempre se incluye junto con sus subelementos. Si el marco toca un párrafo y un elemento de lista debajo, se seleccionará la lista completa, ya que una selección solo puede abarcar bloques del mismo nivel. Si arrastras hacia el borde superior o inferior de la página, esta se desplazará automáticamente. Escape cancela y todo se queda como estaba.",
+      "p2": "Al soltar, los atajos y acciones habituales se aplican a los bloques seleccionados: Supr o Retroceso los elimina, Strg+C y Strg+X los copian y cortan, Strg+Umschalt+Flecha arriba o abajo los mueve a la vez, arrastrando el tirador de un bloque seleccionado puedes moverlos todos juntos a otro lugar, y con «Convertir» en la barra situada sobre la selección puedes transformarlos, por ejemplo, en encabezados. Strg+Z deshace cualquier paso.",
+      "p3": "Hacer clic en el margen sin arrastrar sitúa, como siempre, el cursor en la línea contigua. La selección en sí no cambia nada en la página; quien esté escribiendo en ella al mismo tiempo no verá nada. En el móvil y con lápiz óptico no existe el marco: en ellos, el margen desplaza la página de la manera habitual."
+    },
+    "where": "En el editor de páginas, arrastrar manteniendo pulsado el botón del ratón en el margen vacío junto al texto."
+  },
   "listen-sortieren": {
     "title": "Ordenar listas y apartar tareas completadas",
     "summary": "Las tareas marcadas pasan a un segundo plano: su texto se atenúa y se tacha, pero sigue siendo fácil de leer. Desde el tirador de una lista, puedes ordenarla puntualmente: de forma alfabética, por número o, en las listas de tareas, enviando las completadas al final.",

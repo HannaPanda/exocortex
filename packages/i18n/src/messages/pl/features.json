@@ -111,6 +111,16 @@
     },
     "where": "W edytorze: przeciągnij za uchwyt po lewej stronie bloku lub naciśnij Strg+Umschalt+Pfeil hoch i runter."
   },
+  "bloecke-mit-rahmen-markieren": {
+    "title": "Zaznaczanie bloków ramką",
+    "summary": "Naciśnij i przytrzymaj przycisk myszy na pustym marginesie po lewej lub prawej stronie tekstu i przeciągnij: pojawi się ramka, a wszystkie bloki, których dotknie, zostaną zaznaczone. Zaznaczone bloki możesz następnie usunąć, skopiować, przenieść lub przekształcić w inny typ bloku.",
+    "details": {
+      "p1": "Już podczas przeciągania podświetlane są dokładnie te bloki, które zostaną zaznaczone po zwolnieniu przycisku. Element listy jest zawsze uwzględniany wraz z podelementami. Jeśli ramka dotknie akapitu i znajdującego się pod nim elementu listy, zaznaczona zostanie cała lista, ponieważ zaznaczenie może obejmować tylko bloki na tym samym poziomie. Przeciągnięcie do górnej lub dolnej krawędzi strony powoduje jej przewijanie. Escape anuluje zaznaczanie, pozostawiając wszystko bez zmian.",
+      "p2": "Po zwolnieniu przycisku na zaznaczone bloki działają znane sposoby: Delete lub Backspace je usuwa, Strg+C i Strg+X kopiują i wycinają, Strg+Umschalt+Strzałka w górę lub w dół przesuwa je razem, za pomocą uchwytu zaznaczonego bloku przeciągniesz je wszystkie w inne miejsce, a opcja „Przekształć” na pasku nad zaznaczeniem pozwala zmienić je na przykład w nagłówki. Strg+Z cofa każdy krok.",
+      "p3": "Kliknięcie marginesu bez przeciągania ustawia kursor w wierszu obok, tak jak dotychczas. Samo zaznaczanie niczego nie zmienia na stronie; osoby piszące na niej w tym samym czasie nic nie widzą. Na telefonie i przy użyciu rysika ramka nie jest dostępna – tam margines służy jak zwykle do przewijania strony."
+    },
+    "where": "W edytorze stron: przeciągnięcie z wciśniętym przyciskiem myszy po pustym marginesie obok tekstu."
+  },
   "listen-sortieren": {
     "title": "Sortowanie list i odsuwanie ukończonych zadań",
     "summary": "Odznaczone zadania schodzą na dalszy plan: ich tekst staje się przygaszony i przekreślony, ale pozostaje czytelny. Za pomocą uchwytu listy możesz posortować ją jednorazowo alfabetycznie, numerycznie lub – w przypadku zadań – przenosząc ukończone na dół.",
