@@ -1547,5 +1547,15 @@
       "p3": "Die Frage steht außerdem unter „Wartet auf dich“, falls du den Chat gerade nicht offen hast. Beantwortest du sie dort, geht es genauso im Chat weiter. Externe Agenten stellen solche Fragen über dieselbe Schnittstelle; ihre Antworten lesen sie dann selbst nach."
     },
     "where": "Im KI-Bereich am Ende des Chats, sobald die KI eine Frage stellt, und unter „Wartet auf dich“."
+  },
+  "ki-checkliste": {
+    "title": "Die KI zeigt bei großen Aufgaben ihren Plan als Checkliste",
+    "summary": "Gibst du der KI im Chat eine Aufgabe mit mehreren Schritten, schreibt sie zuerst eine kurze Checkliste und hakt die Schritte ab, während sie arbeitet. So siehst du jederzeit, wo sie gerade steht.",
+    "details": {
+      "p1": "Die Checkliste steht offen über der Antwort, nicht im eingeklappten Bereich mit den Zwischenschritten. Der Schritt, an dem die KI gerade arbeitet, ist hervorgehoben, erledigte Schritte bekommen einen Haken. Das passiert live, während der Lauf noch arbeitet.",
+      "p2": "Nach dem Lauf bleibt die Liste im Chat stehen, so wie sie zuletzt war. Du siehst also auch später noch, was die KI sich vorgenommen und was sie geschafft hat. Für einfache Fragen legt sie keine Checkliste an.",
+      "p3": "Die Liste gehört zum Chat: Löschst du den Chat, ist sie mit weg. Im Chat-Archiv unter /chats steht sie genauso, und Agenten lesen sie mit exo_chat_read nach."
+    },
+    "where": "Im KI-Bereich und unter /chats, über der Antwort eines Laufs, sobald die KI eine Aufgabe in Schritte zerlegt."
   }
 }

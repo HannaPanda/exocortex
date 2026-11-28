@@ -24,6 +24,15 @@
     "jumpToAnswerStart": "Jump to start of answer",
     "jumpLabel": "Jump in chat"
   },
+  "checklist": {
+    "title": "Checklist",
+    "progress": "{done} of {total} completed",
+    "status": {
+      "open": "open",
+      "doing": "in progress",
+      "done": "completed"
+    }
+  },
   "message": {
     "superseded": "No longer part of the context.",
     "summary": "Summary",

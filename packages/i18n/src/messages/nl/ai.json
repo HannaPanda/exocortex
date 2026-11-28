@@ -24,6 +24,15 @@
     "jumpToAnswerStart": "Naar het begin van het antwoord",
     "jumpLabel": "In de chat springen"
   },
+  "checklist": {
+    "title": "Checklist",
+    "progress": "{done} van {total} voltooid",
+    "status": {
+      "open": "open",
+      "doing": "mee bezig",
+      "done": "voltooid"
+    }
+  },
   "message": {
     "superseded": "Geen deel meer van de context.",
     "summary": "Samenvatting",

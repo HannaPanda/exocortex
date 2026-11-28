@@ -24,6 +24,15 @@
     "jumpToAnswerStart": "Ir al principio de la respuesta",
     "jumpLabel": "Saltar en el chat"
   },
+  "checklist": {
+    "title": "Lista de tareas",
+    "progress": "{done} de {total} completadas",
+    "status": {
+      "open": "pendiente",
+      "doing": "en curso",
+      "done": "completada"
+    }
+  },
   "message": {
     "superseded": "Ya no forma parte del contexto.",
     "summary": "Resumen",

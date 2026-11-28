@@ -1547,5 +1547,15 @@
       "p3": "La question s’affiche également sous « En attente de ton action » si le chat n’est pas ouvert. Y répondre depuis cet endroit relance la discussion de la même façon. Les agents externes posent ce type de questions via la même interface et consultent eux-mêmes les réponses fournies."
     },
     "where": "Dans le volet IA en bas du chat dès que l’IA pose une question, ainsi que sous « En attente de ton action »."
+  },
+  "ki-checkliste": {
+    "title": "L’IA affiche son plan sous forme de liste de contrôle pour les tâches complexes",
+    "summary": "Si tu confies à l’IA une tâche en plusieurs étapes dans le chat, elle rédige d’abord une courte liste de contrôle et coche les étapes au fur et à mesure. Tu peux ainsi voir à tout moment où elle en est.",
+    "details": {
+      "p1": "La liste de contrôle s’affiche de manière visible au-dessus de la réponse, et non dans la section repliée des étapes intermédiaires. L’étape sur laquelle l’IA travaille actuellement est mise en évidence, et les étapes terminées sont cochées. Tout cela se déroule en direct, pendant que l’exécution est en cours.",
+      "p2": "Une fois l’exécution terminée, la liste reste affichée dans le chat dans son état final. Tu peux donc toujours voir plus tard ce que l’IA avait prévu et ce qu’elle a accompli. Pour les questions simples, elle ne crée pas de liste de contrôle.",
+      "p3": "La liste est liée au chat : si tu supprimes le chat, elle disparaît aussi. Elle figure à l’identique dans les archives de chat sous /chats, et les agents peuvent la consulter via exo_chat_read."
+    },
+    "where": "Dans l’espace IA et sous /chats, au-dessus de la réponse d’une exécution, dès que l’IA décompose une tâche en plusieurs étapes."
   }
 }

@@ -4,7 +4,11 @@ import { ArrowDownIcon, ArrowUpIcon, SparklesIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type * as React from 'react';
 
-import { type AiConversationMessage, type AiRunWrittenPages } from '@exocortex/contracts';
+import {
+  type AiConversationMessage,
+  type AiRunChecklist,
+  type AiRunWrittenPages,
+} from '@exocortex/contracts';
 import {
   Button,
   ErrorState,
@@ -46,6 +50,7 @@ export function AiTranscriptArea({
   conversationId,
   follow,
   runWrites = [],
+  runChecklists = [],
   activeRunId = null,
   onQuestionAnswered,
 }: {
@@ -68,6 +73,8 @@ export function AiTranscriptArea({
   follow: TranscriptFollow;
   /** What each run wrote, for the line under its answer (issue #248). */
   runWrites?: readonly AiRunWrittenPages[];
+  /** Each run's checklist as it last stood (issue #275). */
+  runChecklists?: readonly AiRunChecklist[];
   activeRunId?: string | null;
   /** The run an answer to this chat's question started (issue #275). */
   onQuestionAnswered?: (runId: string | null) => void;
@@ -125,6 +132,7 @@ export function AiTranscriptArea({
               streaming={streamingMessages}
               streamingLive={streaming}
               runWrites={runWrites}
+              checklists={runChecklists}
               activeRunId={activeRunId}
               conversationId={conversationId}
             />

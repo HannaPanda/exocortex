@@ -24,6 +24,15 @@
     "jumpToAnswerStart": "Na początek odpowiedzi",
     "jumpLabel": "Przejdź w czacie"
   },
+  "checklist": {
+    "title": "Lista zadań",
+    "progress": "{done} z {total} ukończone",
+    "status": {
+      "open": "do zrobienia",
+      "doing": "w toku",
+      "done": "zrobione"
+    }
+  },
   "message": {
     "superseded": "Nie jest już częścią kontekstu.",
     "summary": "Podsumowanie",

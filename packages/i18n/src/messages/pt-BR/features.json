@@ -1547,5 +1547,15 @@
       "p3": "A pergunta também aparece em „Aguardando você“, caso você não esteja com o chat aberto no momento. Ao responder por lá, o chat continua exatamente da mesma forma. Agentes externos fazem essas perguntas pela mesma interface e consultam as respostas por conta própria."
     },
     "where": "Na área da IA, no final do chat, assim que a IA faz uma pergunta, e em „Aguardando você“."
+  },
+  "ki-checkliste": {
+    "title": "A IA mostra o plano dela como uma checklist em tarefas grandes",
+    "summary": "Se você der à IA no chat uma tarefa com várias etapas, ela primeiro escreve uma checklist curta e marca os passos concluídos enquanto trabalha. Assim, você vê a qualquer momento em que ponto ela está.",
+    "details": {
+      "p1": "A checklist fica visível acima da resposta, não na área recolhida com as etapas intermediárias. A etapa em que a IA está trabalhando no momento fica destacada, e as etapas concluídas recebem um tique. Isso acontece ao vivo, enquanto a execução ainda está em andamento.",
+      "p2": "Após a execução, a lista permanece no chat exatamente como estava. Assim, você também pode ver mais tarde o que a IA planejou e o que conseguiu concluir. Para perguntas simples, ela não cria uma checklist.",
+      "p3": "A lista pertence ao chat: se você excluir o chat, ela também é excluída. No arquivo de chats em /chats ela aparece da mesma forma, e agentes a consultam usando exo_chat_read."
+    },
+    "where": "Na área da IA e em /chats, acima da resposta de uma execução, assim que a IA divide uma tarefa em etapas."
   }
 }

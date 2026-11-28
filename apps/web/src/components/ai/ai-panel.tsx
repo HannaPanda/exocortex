@@ -3,7 +3,10 @@
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import { type AiConversationMessage } from '@exocortex/contracts';
+import {
+  type AiConversationDetailResponse,
+  type AiConversationMessage,
+} from '@exocortex/contracts';
 
 import { usePaletteRequest } from '@/components/palette/palette-requests';
 import { useDocumentSession } from '@/components/shell/document-session';
@@ -159,6 +162,11 @@ export function AiPanel({ workspaceId: routeWorkspaceId, documentId, layout }: A
       {message}
     </div>
   );
+}
+
+/** What each run left on the conversation: the pages it wrote, its checklist (issue #275). */
+function runRecords(detail: AiConversationDetailResponse | undefined) {
+  return { runWrites: detail?.runWrites, runChecklists: detail?.runChecklists };
 }
 
 /**
@@ -467,7 +475,7 @@ function AiPanelBody({
         error={shownError}
         conversationId={activeConversationId}
         follow={follow}
-        runWrites={conversationQuery.data?.runWrites}
+        {...runRecords(conversationQuery.data)}
         activeRunId={activeRunId}
         onQuestionAnswered={(runId) => {
           // The answer went into this chat and started its next run (issue

@@ -1547,5 +1547,15 @@
       "p3": "La domanda compare anche sotto „In attesa per te“, nel caso in cui tu non abbia la chat aperta in quel momento. Se rispondi da lì, la chat proseguirà allo stesso modo. Gli agenti esterni pongono queste domande tramite la stessa interfaccia e leggono poi autonomamente le relative risposte."
     },
     "where": "Nell’area dell’IA alla fine della chat, non appena l’IA pone una domanda, e sotto „In attesa per te“."
+  },
+  "ki-checkliste": {
+    "title": "L’IA mostra il suo piano come checklist per le attività complesse",
+    "summary": "Se assegni all’IA nella chat un’attività in più passaggi, scriverà prima una breve checklist e spunterà i passaggi man mano che procede. In questo modo vedi sempre a che punto si trova.",
+    "details": {
+      "p1": "La checklist appare visibile sopra la risposta, non nell’area compressa dei passaggi intermedi. Il passaggio su cui l’IA sta lavorando al momento è evidenziato, mentre i passaggi completati ricevono una spunta. Tutto questo avviene in tempo reale mentre l’esecuzione è in corso.",
+      "p2": "Al termine dell’esecuzione, la lista rimane visibile nella chat esattamente nello stato finale. Potrai quindi vedere anche in seguito che cosa l’IA si era prefissata e che cosa ha portato a termine. Per le domande semplici non viene creata alcuna checklist.",
+      "p3": "La lista fa parte della chat: se cancelli la chat, viene eliminata anche la lista. Compare allo stesso modo nell’archivio delle chat sotto /chats, e gli agenti la leggono tramite exo_chat_read."
+    },
+    "where": "Nell’area dell’IA e sotto /chats, sopra la risposta di un’esecuzione, non appena l’IA suddivide un’attività in passaggi."
   }
 }

@@ -24,6 +24,15 @@
     "jumpToAnswerStart": "Aller au début de la réponse",
     "jumpLabel": "Naviguer dans la discussion"
   },
+  "checklist": {
+    "title": "Liste de contrôle",
+    "progress": "{done} sur {total} terminées",
+    "status": {
+      "open": "à faire",
+      "doing": "en cours",
+      "done": "terminé"
+    }
+  },
   "message": {
     "superseded": "Ne fait plus partie du contexte.",
     "summary": "Résumé",

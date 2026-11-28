@@ -3,11 +3,16 @@
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import { type AiConversationMessage, type AiRunWrittenPages } from '@exocortex/contracts';
+import {
+  type AiConversationMessage,
+  type AiRunChecklist,
+  type AiRunWrittenPages,
+} from '@exocortex/contracts';
 
 import { ChatMessage } from './chat-message';
 import { summaryFollows } from './panel-view';
 import { RunChangesLine } from './run-changes-line';
+import { RunChecklist } from './run-checklist';
 import { type RunTraceStep, toolResultsByRun } from './run-trace';
 import { RunTraceView } from './run-trace-view';
 
@@ -40,6 +45,11 @@ export interface TranscriptProps {
   activeRunId?: string | null;
   /** For the undo, which reloads this conversation afterwards. */
   conversationId?: string | null;
+  /**
+   * Each run's plan as it last stood (issue #275): open under the run's
+   * folded section, above its answer.
+   */
+  checklists?: readonly AiRunChecklist[];
 }
 
 /**
@@ -66,6 +76,10 @@ export interface TranscriptProps {
  * keeps its state (folded, scrolled) when it moves there and when the run
  * ends. The answer's own text is never folded into it. A turn still arriving
  * comes last and gives way to the stored message that says the same.
+ *
+ * A run that wrote a checklist (issue #275) shows it right under its section
+ * and above its text, never folded: it is the outline of the answer, not a
+ * step on the way to it.
  */
 export function Transcript({
   messages,
@@ -76,13 +90,16 @@ export function Transcript({
   runWrites = [],
   activeRunId = null,
   conversationId = null,
+  checklists = [],
 }: TranscriptProps) {
   const items: React.ReactElement[] = [];
+  const checklistByRun = new Map(checklists.map((list) => [list.runId, list]));
   const writesByRun = new Map(runWrites.map((writes) => [writes.runId, writes]));
   const resultsByRun = toolResultsByRun(messages);
-  const sectionFor = (runId: string): React.ReactElement => {
+  const sectionFor = (runId: string): React.ReactElement[] => {
     const watched = trace !== null && trace.runId === runId ? trace : null;
-    return (
+    const checklist = checklistByRun.get(runId);
+    const section = (
       <RunTraceView
         key={`trace:${runId}`}
         steps={watched?.steps ?? []}
@@ -90,6 +107,9 @@ export function Transcript({
         results={resultsByRun.get(runId)}
       />
     );
+    return checklist === undefined
+      ? [section]
+      : [section, <RunChecklist key={`checklist:${runId}`} checklist={checklist} />];
   };
   const placed = new Set<string>();
 
@@ -100,7 +120,7 @@ export function Transcript({
     const boundary = message.superseded && (next === null || !next.superseded);
 
     if (message.runId !== null && message.role !== 'user' && !placed.has(message.runId)) {
-      items.push(sectionFor(message.runId));
+      items.push(...sectionFor(message.runId));
       placed.add(message.runId);
     }
     // A run's tool result lives in its section; an older one without a run
@@ -130,7 +150,7 @@ export function Transcript({
   });
 
   items.push(...after);
-  if (trace !== null && !placed.has(trace.runId)) items.push(sectionFor(trace.runId));
+  if (trace !== null && !placed.has(trace.runId)) items.push(...sectionFor(trace.runId));
   streaming.forEach((message, index) => {
     items.push(
       <ChatMessage

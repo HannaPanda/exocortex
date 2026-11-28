@@ -1547,5 +1547,15 @@
       "p3": "La pregunta también se muestra en «Esperando por ti», por si no tienes el chat abierto en ese momento. Si respondes desde allí, el chat continuará exactamente igual. Los agentes externos hacen estas preguntas a través de la misma interfaz; luego ellos mismos consultan las respuestas."
     },
     "where": "En el panel de IA al final del chat, en cuanto la IA hace una pregunta, y en «Esperando por ti»."
+  },
+  "ki-checkliste": {
+    "title": "La IA muestra su plan en forma de lista de verificación para tareas complejas",
+    "summary": "Si le das a la IA una tarea de varios pasos en el chat, primero escribirá una breve lista de verificación e irá marcando los pasos a medida que avance. Así sabrás en todo momento por dónde va.",
+    "details": {
+      "p1": "La lista de verificación aparece visible sobre la respuesta, no en la sección plegada con los pasos intermedios. El paso en el que la IA está trabajando en ese momento se destaca, y los pasos completados reciben una marca de verificación. Esto ocurre en directo, mientras la ejecución sigue en curso.",
+      "p2": "Tras la ejecución, la lista permanece en el chat tal como quedó al final. Así podrás consultar más tarde qué se propuso hacer la IA y qué logró completar. Para preguntas sencillas, no creará ninguna lista de verificación.",
+      "p3": "La lista forma parte del chat: si eliminas el chat, también desaparecerá. En el archivo del chat en /chats se muestra igual, y los agentes la consultan con exo_chat_read."
+    },
+    "where": "En el panel de la IA y en /chats, sobre la respuesta de una ejecución, en cuanto la IA divide una tarea en varios pasos."
   }
 }

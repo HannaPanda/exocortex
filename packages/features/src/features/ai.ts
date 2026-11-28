@@ -90,6 +90,14 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     tools: ['exo_chat_ask'],
   }),
   defineFeature({
+    id: 'ki-checkliste',
+    area: 'ki',
+    since: '2026-11-28',
+    references: ['#275', 'ADR-104'],
+    ui: {},
+    tools: ['exo_chat_checklist'],
+  }),
+  defineFeature({
     id: 'chat-archiv',
     area: 'ki',
     since: '2026-09-08',

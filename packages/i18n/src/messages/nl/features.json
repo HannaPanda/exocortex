@@ -1547,5 +1547,15 @@
       "p3": "De vraag staat bovendien onder „Wacht op jou”, voor het geval je de chat op dat moment niet open hebt staan. Beantwoord je hem daar, dan gaat het in de chat op dezelfde manier verder. Externe agenten stellen zulke vragen via dezelfde interface; hun antwoorden lezen ze vervolgens zelf na."
     },
     "where": "In het AI-gedeelte onderaan de chat zodra de AI een vraag stelt, en onder „Wacht op jou”."
+  },
+  "ki-checkliste": {
+    "title": "De AI toont bij grote taken haar plan als checklist",
+    "summary": "Geef je de AI in de chat een taak met meerdere stappen, dan schrijft ze eerst een korte checklist en vinkt ze de stappen af terwijl ze werkt. Zo zie je op elk moment waar ze mee bezig is.",
+    "details": {
+      "p1": "De checklist staat open boven het antwoord, niet in het ingeklapte gedeelte met de tussenstappen. De stap waar de AI op dat moment aan werkt, is gemarkeerd en voltooide stappen krijgen een vinkje. Dit gebeurt live, terwijl de run nog bezig is.",
+      "p2": "Na de run blijft de lijst in de chat staan zoals ze het laatst was. Je ziet later dus ook nog wat de AI van plan was en wat ze heeft afgerond. Voor eenvoudige vragen maakt ze geen checklist aan.",
+      "p3": "De lijst hoort bij de chat: verwijder je de chat, dan verdwijnt ze ook. In het chatarchief onder /chats staat ze precies zo, en agenten lezen haar na met exo_chat_read."
+    },
+    "where": "In het AI-gedeelte en onder /chats, boven het antwoord van een run, zodra de AI een taak in stappen opdeelt."
   }
 }

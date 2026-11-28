@@ -1547,5 +1547,15 @@
       "p3": "The question is also listed under “Waiting for you” if you don’t have the chat open right now. Answering it there continues the chat in the exact same way. External agents ask such questions via the same interface; they read their answers there themselves."
     },
     "where": "In the AI area at the end of the chat as soon as the AI asks a question, and under “Waiting for you”."
+  },
+  "ki-checkliste": {
+    "title": "The AI shows its plan as a checklist for big tasks",
+    "summary": "If you give the AI a multi-step task in chat, it first writes a brief checklist and checks off the steps as it works. That way, you can always see where it currently stands.",
+    "details": {
+      "p1": "The checklist is displayed openly above the answer, not in the collapsed section with the intermediate steps. The step the AI is currently working on is highlighted, and completed steps get a checkmark. This happens live while the run is still working.",
+      "p2": "After the run, the list remains in the chat just as it was last updated. So you can still see later what the AI planned to do and what it accomplished. It does not create a checklist for simple questions.",
+      "p3": "The list belongs to the chat: if you delete the chat, it is gone too. It appears the same way in the chat archive under /chats, and agents read it using exo_chat_read."
+    },
+    "where": "In the AI area and under /chats, above the response of a run, as soon as the AI breaks down a task into steps."
   }
 }

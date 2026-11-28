@@ -1547,5 +1547,15 @@
       "p3": "Pytanie znajduje się również w sekcji „Czeka na ciebie”, jeśli nie masz akurat otwartego czatu. Gdy odpowiesz na nie w tym miejscu, czat podejmie wątek w dokładnie ten sam sposób. Zewnętrzni agenci zadają takie pytania przez ten sam interfejs i sami odczytują odpowiedzi."
     },
     "where": "W sekcji AI na końcu czatu, gdy tylko AI zada pytanie, oraz w sekcji „Czeka na ciebie”."
+  },
+  "ki-checkliste": {
+    "title": "AI pokazuje swój plan w postaci listy kontrolnej przy dużych zadaniach",
+    "summary": "Gdy zlecasz AI na czacie zadanie składające się z wielu kroków, tworzy ona najpierw krótką listę kontrolną i odhacza kolejne punkty w trakcie pracy. Dzięki temu w każdej chwili widzisz, na jakim jest etapie.",
+    "details": {
+      "p1": "Lista kontrolna jest widoczna bezpośrednio nad odpowiedzią, a nie w zwiniętej sekcji z krokami pośrednimi. Krok, nad którym AI aktualnie pracuje, jest wyróżniony, a ukończone kroki otrzymują znacznik wyboru. Odbywa się to na żywo, podczas gdy przebieg wciąż trwa.",
+      "p2": "Po zakończeniu przebiegu lista pozostaje na czacie w swoim ostatecznym stanie. Dzięki temu również później możesz sprawdzić, co AI zaplanowała i co udało się jej zrealizować. W przypadku prostych pytań lista kontrolna nie jest tworzona.",
+      "p3": "Lista jest powiązana z czatem: jeśli usuniesz czat, zniknie razem z nim. W archiwum czatów pod /chats wygląda tak samo, a agenci odczytują ją za pomocą exo_chat_read."
+    },
+    "where": "W sekcji AI oraz pod /chats, nad odpowiedzią przebiegu, gdy tylko AI podzieli zadanie na kroki."
   }
 }
