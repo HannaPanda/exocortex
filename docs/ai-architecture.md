@@ -681,6 +681,15 @@ same `exo_*` tool catalogue the external MCP server serves
   gates whether write tools are offered at all, and
   `ai.untrustedContentPolicy` decides what a run may still change once it has
   read content from outside this deployment (see below).
+- **Asking and planning in the chat** (issue #275). `exo_chat_ask` asks the
+  person chatting a question with answers to click and ends the run after
+  the turn; the answer comes back as their next message (ADR-103).
+  `exo_chat_checklist` draws the run's plan above its answer and ticks it
+  off; it reaches no route, and the conversation's read derives each run's
+  newest list from the stored tool calls (ADR-104). Both are in `core`,
+  because the run decides for itself that it has to ask or has steps. The
+  checklist's description asks for the call in the same turn as the next
+  piece of work, so ticking costs no iteration of `ai.maxToolIterations`.
 - **A run never answers itself twice** (issue #118, ADR-059).
   `ToolCallLedger` in `apps/worker/src/tool-ledger.ts` hashes each finished
   tool result against what that same call (same tool, same arguments, key

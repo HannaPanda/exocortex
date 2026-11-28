@@ -262,6 +262,9 @@ What is deliberately still missing is listed under
   free answer; the answer is posted into the chat as the next message and
   the run goes on with it, and typing on instead overtakes the question
   (`exo_chat_ask`, ADR-103)
+- a checklist for big tasks: the built-in AI writes its plan as a short
+  list above its answer and ticks the steps off live while it works; the
+  list stays in the chat afterwards (`exo_chat_checklist`, ADR-104)
 - working states of delegated work: the plan, what is done and left,
   assumptions, findings and the pages made, recorded by the agent after each
   step and by eXocortex when work waits on a person or a run ends unfinished;

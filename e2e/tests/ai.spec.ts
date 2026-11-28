@@ -296,6 +296,53 @@ test.describe('AI side panel', () => {
   });
 
   /**
+   * Issue #275, ADR-104: a run's checklist stands open between its folded
+   * section and its answer, ticked as far as the run last wrote it, and is
+   * still there after a reload.
+   */
+  test('shows the run checklist above the answer, outside the folded section', async ({ page }) => {
+    test.setTimeout(AI_TEST_TIMEOUT_MS);
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    await createPage(page, `Checkliste ${Date.now().toString(36)}`);
+
+    await page.getByTestId('context-tab-ai').click();
+    await page
+      .getByTestId('ai-input')
+      .fill(
+        'Rufe exo_chat_checklist auf mit den drei Schritten "Erster Schritt", "Zweiter Schritt" und "Dritter Schritt", alle mit status done. Danach antworte nur mit dem Wort Fertig.',
+      );
+    await page.getByTestId('ai-send').click();
+    await expect(page.getByTestId('ai-run-activity')).toBeHidden({
+      timeout: AI_RUN_FINISH_TIMEOUT_MS,
+    });
+
+    const checklist = page.getByTestId('ai-run-checklist');
+    await expect(checklist).toHaveCount(1);
+    await expect(checklist).toBeVisible();
+    await expect(checklist).toContainText('3 von 3 erledigt');
+    await expect(checklist.getByTestId('ai-run-checklist-step')).toHaveText([
+      /Erster Schritt/,
+      /Zweiter Schritt/,
+      /Dritter Schritt/,
+    ]);
+    // Never inside the folded section, and above the answer.
+    await expect(page.getByTestId('ai-run-trace').getByTestId('ai-run-checklist')).toHaveCount(0);
+    const answer = page.getByTestId('ai-answer').last();
+    const listBox = await checklist.boundingBox();
+    const answerBox = await answer.boundingBox();
+    expect(listBox).not.toBeNull();
+    expect(answerBox).not.toBeNull();
+    expect(listBox!.y).toBeLessThan(answerBox!.y);
+
+    await page.reload();
+    await page.getByTestId('context-tab-ai').click();
+    await expect(page.getByTestId('ai-run-checklist')).toContainText('3 von 3 erledigt', {
+      timeout: 30_000,
+    });
+  });
+
+  /**
    * Issue #242: the transcript follows an answer only until the reader
    * scrolls up, and two jumps lead back to the start of the answer and to
    * the end. The answer is long on purpose, so that it outgrows the panel

@@ -1053,7 +1053,13 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   questions (`ChatQuestionAnswersService`), and a message typed instead
   settles them as `chat_moved_on`. An agent's item with options also takes
   a free answer in words. `exo_chat_ask` is the compact, `core`, `ai`-only
-  form of `exo_attention_request`. Full list: `docs/adr/`.
+  form of `exo_attention_request`.
+- ADR-104: a run's checklist is its tool call. `exo_chat_checklist`
+  (`core`, `ai` only) takes the whole list on every call and reaches no
+  route; the conversation's read hands each run's newest parsing list back
+  as `runChecklists`, and the chat draws it under the run's folded section,
+  above its answer, never inside it. No table and no timeline row holds the
+  words (ADR-073). Full list: `docs/adr/`.
 
 ## How to extend the system
 
