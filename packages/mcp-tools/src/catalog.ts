@@ -9,6 +9,7 @@ import { ATTACHMENT_TOOLS } from './tools/attachments.js';
 import { ATTENTION_TOOLS } from './tools/attention.js';
 import { AUTOMATION_TOOLS } from './tools/automations.js';
 import { CHANGESET_TOOLS } from './tools/changesets.js';
+import { CHAT_QUESTION_TOOLS } from './tools/chat-questions.js';
 import { CHAT_TOOLS } from './tools/chats.js';
 import { COMMENT_TOOLS } from './tools/comments.js';
 import { DATABASE_AI_FILL_TOOLS } from './tools/database-ai-fill.js';
@@ -89,6 +90,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   aiRunInspectTool,
   aiRunChangesTool,
   ...CHAT_TOOLS,
+  ...CHAT_QUESTION_TOOLS,
   ...RESEARCH_TOOLS,
   ...MEMORY_TOOLS,
   ...MEMORY_FACT_TOOLS,

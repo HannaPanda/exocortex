@@ -323,7 +323,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/workspaces/:x/attachments` | ✓ | ✓ | ✓ | `exo_attachment_upload` |
 | `POST /api/workspaces/:x/attachments/from-url` | ✓ | ✓ | ✓ | `exo_attachment_upload_url` |
 | `POST /api/workspaces/:x/attachments/upload-tickets` | · | · | ✓ | `exo_attachment_upload_ticket` |
-| `POST /api/workspaces/:x/attention` | · | ✓ | ✓ | `exo_attention_request` |
+| `POST /api/workspaces/:x/attention` | · | ✓ | ✓ | `exo_attention_request`, `exo_chat_ask` |
 | `POST /api/workspaces/:x/automations` | ✓ | ✓ | ✓ | `exo_automation_create` |
 | `POST /api/workspaces/:x/capture` | ✓ | ✓ | ✓ | `exo_capture` |
 | `POST /api/workspaces/:x/changesets` | · | ✓ | ✓ | `exo_changeset_propose` |
@@ -452,6 +452,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_attachment_upload_ticket_get` — mcp: Reads the state of a ticket from `exo_attachment_upload_ticket`, and only the caller's own. Same reason: the built-in AI can never hold one.
 - `exo_changeset_apply` — mcp: Applies a proposed changeset (issue #141, ADR-070). Deciding a proposal is a person's; the built-in AI would be approving what it or another run proposed, which is the review the proposal mode exists for.
 - `exo_changeset_reject` — mcp: Rejects a proposed changeset. Same reason: a decision on a proposal, and the built-in AI is never the one who decides.
+- `exo_chat_ask` — ai: The compact form of `exo_attention_request` for the chat a run of the built-in AI belongs to (issue #275, ADR-103): same route, same row, but always offered, because a run decides by itself that it has to ask. An external session has no chat of ours to show the choice in or to pause, and asks the same thing through `exo_attention_request`, which lands in the person's inbox.
 - `exo_chat_compact` — mcp: Summarises a conversation's history on request (issue #287). The built-in AI only ever acts from inside a run of its own conversation, and a conversation with an open run refuses a requested compaction (`ai_conversation_locked`), so the tool could never succeed there. Inside a run the automatic compaction is the one that applies (ADR-032), and it already compacts whenever a smaller prompt would change who can serve the next turn.
 - `exo_eval_attempt_review` — mcp: An eval measures the built-in AI (issue #146, ADR-074). A run that could judge its own attempts would be grading or funding itself; the API refuses every eval write from a run's service token for the same reason.
 - `exo_eval_case_create` — mcp: An eval measures the built-in AI (issue #146, ADR-074). A run that could write the cases it is measured by would be grading or funding itself; the API refuses every eval write from a run's service token for the same reason.

@@ -188,8 +188,9 @@ export const attentionRequestTool: AnyToolDefinition = defineTool({
     'ist die Frage blockierend (blocking, Standard true): der Auftrag wartet (waiting_for_human), ' +
     'dein Lauf endet nach diesem Aufruf, und die Antwort setzt die Arbeit später fort. Halte ' +
     'deshalb in workState fest, was erledigt ist und was als Nächstes kommt; du bekommst es mit ' +
-    'der Antwort zurück. context erklärt dem Menschen, was er zum Antworten wissen muss. ' +
-    'blocking false fragt, ohne anzuhalten. key macht die Anfrage wiederholbar: derselbe key ' +
+    'der Antwort zurück. Ohne workItemId aus einem Chat heraus steht die Frage in diesem Chat, ' +
+    'blockiert ebenfalls, und die Antwort kommt als nächste Nachricht. context erklärt dem ' +
+    'Menschen, was er zum Antworten wissen muss. blocking false fragt, ohne anzuhalten. key macht die Anfrage wiederholbar: derselbe key ' +
     `liefert die offene Anfrage statt einer zweiten. ${KIND_HELP}`,
   inputSchema: z.object({ workspaceId: idSchema }).extend(requestAttentionSchema.shape),
   surfaces: ['mcp', 'ai'],
@@ -206,11 +207,16 @@ export const attentionRequestTool: AnyToolDefinition = defineTool({
       responseSchema: attentionItemResponseSchema,
     });
     const item = result.attentionItem;
-    const waits = item.blocking && item.workItem !== null && item.status === 'open';
+    const waits = item.blocking && item.status === 'open';
+    const where =
+      item.workItem === null
+        ? 'Die Frage steht jetzt im Chat. Beende diesen Lauf ohne weitere Schritte; die Antwort ' +
+          'kommt als nächste Nachricht.'
+        : 'Der Auftrag wartet jetzt auf die Antwort. Beende diesen Lauf ohne weitere Schritte; ' +
+          'die Antwort setzt die Arbeit fort.';
     return {
       text: waits
-        ? `Gefragt: ${item.title} (id: ${item.id}). Der Auftrag wartet jetzt auf die Antwort. ` +
-          'Beende diesen Lauf ohne weitere Schritte; die Antwort setzt die Arbeit fort.'
+        ? `Gefragt: ${item.title} (id: ${item.id}). ${where}`
         : `Gefragt: ${item.title} (id: ${item.id}). Die Antwort kommt später; ` +
           'exo_attention_get liest sie.',
       data: result,

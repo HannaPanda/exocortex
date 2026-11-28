@@ -139,6 +139,19 @@ describe('attention tools', () => {
     expect(going.pausesRun).toBe(false);
   });
 
+  it('pauses the run on a question a chat waits on, without a work item (issue #275)', async () => {
+    const { client } = createFakeClient({
+      attentionItem: item({ kind: 'decision', system: false, workItem: null, options: [] }),
+    });
+    const paused = await attentionRequestTool.run(client, {
+      workspaceId: 'ws12345678',
+      kind: 'decision',
+      title: 'Kurz oder lang?',
+    });
+    expect(paused.pausesRun).toBe(true);
+    expect(paused.text).toContain('steht jetzt im Chat');
+  });
+
   it('shows what an approval is bound to and that the page has moved since', async () => {
     const { client } = createFakeClient({
       attentionItems: [
