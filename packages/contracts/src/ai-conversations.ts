@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { aiRunSchema } from './ai';
 import { aiReasoningLevelSchema } from './ai-models';
 import { aiRunWrittenPagesSchema } from './ai-run-changes';
+import { aiRunChecklistSchema } from './ai-run-checklist';
 import { attachmentScreeningSchema } from './ai-trust';
 import {
   ATTACHMENT_IMAGE_SOURCE_MIME_TYPES,
@@ -300,6 +301,12 @@ export const aiConversationDetailResponseSchema = z.object({
    * wrote nothing are absent.
    */
   runWrites: z.array(aiRunWrittenPagesSchema).default([]),
+  /**
+   * Each run's checklist, the newest list it wrote with `exo_chat_checklist`
+   * (issue #275, ADR-104), in transcript order. Runs that wrote none are
+   * absent.
+   */
+  runChecklists: z.array(aiRunChecklistSchema).default([]),
 });
 export type AiConversationDetailResponse = z.infer<typeof aiConversationDetailResponseSchema>;
 

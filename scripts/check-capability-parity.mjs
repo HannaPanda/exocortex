@@ -225,6 +225,11 @@ const SURFACE_EXEMPT = [
       "The compact form of `exo_attention_request` for the chat a run of the built-in AI belongs to (issue #275, ADR-103): same route, same row, but always offered, because a run decides by itself that it has to ask. An external session has no chat of ours to show the choice in or to pause, and asks the same thing through `exo_attention_request`, which lands in the person's inbox.",
   },
   {
+    tool: 'exo_chat_checklist',
+    reason:
+      "A run of the built-in AI shows its plan in its own chat and ticks it off (issue #275, ADR-104). The call is the record: it reaches no route, and the conversation's read hands each run's newest list back. An external session is no run of ours and has no answer in our chat to put a plan above; it keeps its own plan, and reads a run's checklist through `exo_chat_read`.",
+  },
+  {
     tool: 'exo_page_delete',
     reason:
       "The one operation no snapshot brings back. The built-in AI's loop has no confirmation gate -- it is governed by `ai.mutatingToolsEnabled`, one decision for every write there is -- so this stays with the surfaces that ask twice (`packages/mcp-tools/src/confirm.ts`).",

@@ -153,7 +153,8 @@ export const chatReadTool: AnyToolDefinition = defineTool({
     'Liest den Verlauf einer eigenen KI-Unterhaltung: alle Nachrichten in ihrer Reihenfolge, ' +
     'inklusive der Nachrichten, die eine Verdichtung aus dem Kontext genommen hat, und mit den ' +
     'Bildern und Dateien, die eine Nachricht mitgebracht hat (Bilder lesbar mit ' +
-    'exo_attachment_read_image, Dokumente mit exo_attachment_read_text).',
+    'exo_attachment_read_image, Dokumente mit exo_attachment_read_text), dazu die Checkliste ' +
+    'jedes Laufs, wie sie zuletzt stand.',
   inputSchema: z.object({
     conversationId: idSchema,
   }),
@@ -182,9 +183,25 @@ export const chatReadTool: AnyToolDefinition = defineTool({
       result.messages.length > MAX_TRANSCRIPT_MESSAGES
         ? `\n\n_${String(result.messages.length - MAX_TRANSCRIPT_MESSAGES)} weitere Nachrichten nicht gezeigt._`
         : '';
-    return { text: `${header}\n\n${body}${cut}${lastRunLine(result.lastRun)}`, data: result };
+    return {
+      text: `${header}\n\n${body}${cut}${checklistLines(result)}${lastRunLine(result.lastRun)}`,
+      data: result,
+    };
   },
 });
+
+const CHECKLIST_MARK = { open: '[ ]', doing: '[>]', done: '[x]' } as const;
+
+/** Each run's checklist as it last stood (issue #275); empty without one. */
+function checklistLines(result: AiConversationDetailResponse): string {
+  return result.runChecklists
+    .map(
+      (list) =>
+        `\n\n**Checkliste von Lauf ${list.runId}**\n` +
+        list.steps.map((step) => `${CHECKLIST_MARK[step.status]} ${step.text}`).join('\n'),
+    )
+    .join('');
+}
 
 /**
  * The files a person sent with a message (issue #223): named with their id,

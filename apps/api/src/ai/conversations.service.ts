@@ -58,6 +58,7 @@ import {
 } from './conversation-mapping';
 import { suggestConversationTitle } from './conversation-title';
 import { readRunWrites } from './run-changes';
+import { runChecklists } from './run-checklists';
 import { mapAiRunRow } from './run-mapper';
 
 const PLACEHOLDER_TITLE = 'Neue Unterhaltung';
@@ -247,6 +248,7 @@ export class ConversationsService {
           ? null
           : mapAiRunRow(lastRun, await readerLocale(this.prisma, userId, headers)),
       runWrites,
+      runChecklists: runChecklists(messages),
     };
   }
 
