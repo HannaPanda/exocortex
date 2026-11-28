@@ -229,6 +229,15 @@
     },
     "where": "I pulsanti compaiono passando con il cursore sopra il titolo della pagina."
   },
+  "seitenlink-kopieren": {
+    "title": "Copiare il link a una pagina",
+    "summary": "Nel menu in alto a destra di ogni pagina, „Copia link“ copia l’indirizzo della pagina con un clic. In questo modo puoi fare rapidamente riferimento a essa da un’altra pagina o mostrare all’IA nella chat di quale pagina si tratta.",
+    "details": {
+      "p1": "I tre punti in alto a destra aprono il menu della pagina; la prima voce è „Copia link“. Accanto al menu appare brevemente „Link copiato“, e l’indirizzo si trova negli appunti. Lo stesso si ottiene con Strg+K e „Copia link alla pagina“.",
+      "p2": "Se stai leggendo una pagina che qualcuno ha condiviso con te, copi l’indirizzo con cui la apri tu. Chi non ha i permessi per vedere la pagina senza condivisione non potrà visualizzarla nemmeno tramite il link."
+    },
+    "where": "Menu della pagina in alto a destra (i tre punti), „Copia link“."
+  },
   "titelbild-aus-der-seite": {
     "title": "Immagine di copertina dal tema della pagina, con descrizione memorizzata",
     "summary": "Quando generi un’immagine di copertina puoi spuntare «Contesto dalla pagina»: il modello di immagini creerà qualcosa di adatto al tema della pagina, anche senza una descrizione da parte tua. La tua descrizione rimane salvata per la pagina, e l’immagine attuale rimane visibile finché la nuova non è pronta.",

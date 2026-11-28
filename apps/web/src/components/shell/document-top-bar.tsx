@@ -6,6 +6,7 @@ import {
   FolderTreeIcon,
   HistoryIcon,
   LayoutTemplateIcon,
+  LinkIcon,
   MoreHorizontalIcon,
   RotateCcwIcon,
   Share2Icon,
@@ -39,6 +40,7 @@ import { useDocumentShares } from '@/lib/api/share-queries';
 import { useWorkspaces } from '@/lib/api/workspace-queries';
 
 import { AiWorkingHint } from './ai-working-hint';
+import { type CopyPageLink, CopyPageLinkStatus } from './copy-page-link';
 import { useGuardedMove } from './guarded-move';
 import { PageBreadcrumb } from './page-breadcrumb';
 import { usePageHistoryDialog } from './page-history-dialog';
@@ -62,6 +64,7 @@ export function DocumentTopBar({
   onOpenImport,
   onExport,
   onOpenRender,
+  pageLink,
 }: {
   workspaceId: string;
   documentId: string;
@@ -71,6 +74,8 @@ export function DocumentTopBar({
   onOpenImport: () => void;
   onExport: () => void;
   onOpenRender: () => void;
+  /** "Link kopieren" and its confirmation, shared with the palette (issue #276). */
+  pageLink: CopyPageLink;
 }) {
   const t = useTranslations('shell.documentTopBar');
   const router = useRouter();
@@ -172,6 +177,8 @@ export function DocumentTopBar({
           </Button>
         ) : null}
 
+        <CopyPageLinkStatus state={pageLink.state} />
+
         <PageActionsMenu
           canShare={detail.canShare}
           archived={archived}
@@ -179,6 +186,7 @@ export function DocumentTopBar({
           onOpenTemplateSettings={() => setTemplateSettings(true)}
           onOpenShare={() => setSharing(true)}
           onOpenHistory={history.open}
+          onCopyLink={pageLink.copy}
           onExport={onExport}
           onOpenRender={onOpenRender}
           onOpenImport={onOpenImport}
@@ -230,6 +238,7 @@ function PageActionsMenu({
   onOpenTemplateSettings,
   onOpenShare,
   onOpenHistory,
+  onCopyLink,
   onExport,
   onOpenRender,
   onOpenImport,
@@ -241,6 +250,7 @@ function PageActionsMenu({
   onOpenTemplateSettings: () => void;
   onOpenShare: () => void;
   onOpenHistory: () => void;
+  onCopyLink: () => void;
   onExport: () => void;
   onOpenRender: () => void;
   onOpenImport: () => void;
@@ -262,6 +272,10 @@ function PageActionsMenu({
         }
       />
       <DropdownMenuContent align="end">
+        <DropdownMenuItem data-testid="copy-page-link" onClick={onCopyLink}>
+          <LinkIcon /> {t('copyLink')}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
         <DropdownMenuItem data-testid="open-page-properties" onClick={onOpenProperties}>
           <SlidersHorizontalIcon /> {t('properties')}
         </DropdownMenuItem>

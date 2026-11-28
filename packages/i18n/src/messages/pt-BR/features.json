@@ -229,6 +229,15 @@
     },
     "where": "Os botões surgem ao passar o cursor sobre o título da página."
   },
+  "seitenlink-kopieren": {
+    "title": "Copiar link de uma página",
+    "summary": "No menu superior direito de cada página, a opção „Copiar link“ copia o endereço da página com um clique. Assim, você faz referência rápida a ela a partir de outra página ou mostra à IA no chat de qual página se trata.",
+    "details": {
+      "p1": "Os três pontos no canto superior direito abrem o menu da página; o primeiro item é „Copiar link“. Ao lado do menu aparece brevemente „Link copiado“ e o endereço vai para a área de transferência. O mesmo pode ser feito com Strg+K e „Copiar link da página“.",
+      "p2": "Se você estiver lendo uma página compartilhada com você, copiará o endereço pelo qual você mesmo a acessa. Quem não tiver permissão para ver a página sem compartilhamento continuará sem conseguir vê-la mesmo com o link."
+    },
+    "where": "Menu da página no canto superior direito (os três pontos), „Copiar link“."
+  },
   "titelbild-aus-der-seite": {
     "title": "Imagem de capa a partir do tema da página, com descrição salva",
     "summary": "Ao gerar uma imagem de capa, você pode marcar „Contexto da página”: assim, o modelo de imagem cria uma ilustração adequada ao tema da página, mesmo sem uma descrição própria. A sua descrição fica salva para a página, e a imagem existente permanece visível até que a nova esteja pronta.",

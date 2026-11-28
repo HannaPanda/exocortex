@@ -229,6 +229,15 @@
     },
     "where": "Über dem Seitentitel erscheinen die Schaltflächen beim Überfahren."
   },
+  "seitenlink-kopieren": {
+    "title": "Link zu einer Seite kopieren",
+    "summary": "Im Menü oben rechts auf jeder Seite kopiert „Link kopieren“ die Adresse der Seite mit einem Klick. Damit verweist du schnell aus einer anderen Seite auf sie oder zeigst der KI im Chat, um welche Seite es geht.",
+    "details": {
+      "p1": "Die drei Punkte oben rechts öffnen das Seitenmenü, der erste Eintrag ist „Link kopieren“. Neben dem Menü steht kurz „Link kopiert“, dann liegt die Adresse in der Zwischenablage. Dasselbe geht mit Strg+K und „Link zur Seite kopieren“.",
+      "p2": "Liest du eine Seite, die dir jemand geteilt hat, kopierst du die Adresse, unter der du sie selbst öffnest. Wer die Seite ohne Freigabe nicht sehen darf, sieht sie auch mit dem Link nicht."
+    },
+    "where": "Seitenmenü oben rechts (die drei Punkte), „Link kopieren“."
+  },
   "titelbild-aus-der-seite": {
     "title": "Titelbild aus dem Thema der Seite, mit gemerkter Beschreibung",
     "summary": "Beim Erzeugen eines Titelbilds kannst du „Kontext aus der Seite“ ankreuzen: dann malt das Bildmodell passend zu dem, worum es auf der Seite geht, auch ohne eigene Beschreibung. Deine Beschreibung bleibt für die Seite gespeichert, und ein vorhandenes Bild bleibt stehen, bis das neue da ist.",

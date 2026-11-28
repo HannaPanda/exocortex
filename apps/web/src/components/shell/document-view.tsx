@@ -18,6 +18,7 @@ import { useExportMarkdown } from '@/lib/api/markdown-queries';
 import { useSessionQuery } from '@/lib/api/session-queries';
 import { useDocumentHrefs } from '@/lib/document-href-context';
 
+import { useCopyPageLink } from './copy-page-link';
 import { replacesPageOnError } from './document-load-failure';
 import { useDocumentSession } from './document-session';
 import { DocumentTopBar } from './document-top-bar';
@@ -48,6 +49,12 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
   const [importOpen, setImportOpen] = React.useState(false);
   const [propertiesOpen, setPropertiesOpen] = React.useState(false);
   const [renderOpen, setRenderOpen] = React.useState(false);
+  // One copy for the menu and the palette, so both show the same confirmation.
+  const pageLink = useCopyPageLink({
+    workspaceId,
+    documentId,
+    type: document.data?.type ?? 'PAGE',
+  });
 
   const downloadMarkdown = async (): Promise<void> => {
     const result = await exportMarkdown.mutateAsync(documentId);
@@ -80,12 +87,7 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
         })
         .then((child) => router.push(hrefs.href(workspaceId, child.id, type)));
     },
-    copyLink: () => {
-      const type = document.data?.type ?? 'PAGE';
-      void window.navigator.clipboard.writeText(
-        `${window.location.origin}${hrefs.href(workspaceId, documentId, type)}`,
-      );
-    },
+    copyLink: pageLink.copy,
     exportMarkdown: () => void downloadMarkdown(),
     openRender: () => setRenderOpen(true),
     openImport: () => setImportOpen(true),
@@ -137,6 +139,7 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
           onOpenImport={() => setImportOpen(true)}
           onExport={() => void downloadMarkdown()}
           onOpenRender={() => setRenderOpen(true)}
+          pageLink={pageLink}
         />
 
         {archived ? (

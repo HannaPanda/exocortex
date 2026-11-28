@@ -229,6 +229,15 @@
     },
     "where": "Les boutons apparaissent au survol au-dessus du titre de la page."
   },
+  "seitenlink-kopieren": {
+    "title": "Copier le lien d’une page",
+    "summary": "Dans le menu en haut à droite de chaque page, « Copier le lien » copie l’adresse de la page en un clic. Tu peux ainsi créer rapidement un lien vers celle-ci depuis une autre page ou indiquer à l’IA dans le chat de quelle page il s’agit.",
+    "details": {
+      "p1": "Les trois points en haut à droite ouvrent le menu de la page, la première entrée étant « Copier le lien ». À côté du menu, « Lien copié » s’affiche brièvement, puis l’adresse se trouve dans le presse-papiers. La même chose est possible avec Strg+K et « Copier le lien vers la page ».",
+      "p2": "Si tu lis une page partagée avec toi, tu copies l’adresse à laquelle tu l’ouvres toi-même. Toute personne qui ne peut pas voir la page sans partage ne pourra pas non plus la voir avec le lien."
+    },
+    "where": "Menu de la page en haut à droite (les trois points), « Copier le lien »."
+  },
   "titelbild-aus-der-seite": {
     "title": "Image de couverture d’après le sujet de la page, avec description mémorisée",
     "summary": "Lors de la création d’une image de couverture, tu peux cocher « Contexte de la page » : le modèle d’image génère alors une illustration adaptée au sujet de la page, même sans description de ta part. Ta description reste enregistrée pour cette page, et l’image existante reste affichée jusqu’à ce que la nouvelle soit prête.",

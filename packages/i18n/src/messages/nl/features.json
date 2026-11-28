@@ -229,6 +229,15 @@
     },
     "where": "Boven de paginatitel verschijnen de knoppen als je eroverheen beweegt."
   },
+  "seitenlink-kopieren": {
+    "title": "Link naar een pagina kopiëren",
+    "summary": "In het menu rechtsboven op elke pagina kopieert „Link kopiëren” het adres van de pagina met één klik. Daarmee verwijs je er snel naar vanuit een andere pagina of laat je de AI in de chat zien om welke pagina het gaat.",
+    "details": {
+      "p1": "De drie puntjes rechtsboven openen het paginamenu; het eerste item is „Link kopiëren”. Naast het menu staat kort „Link gekopieerd”, waarna het adres op het klembord staat. Hetzelfde kan met Strg+K en „Link naar pagina kopiëren”.",
+      "p2": "Lees je een pagina die iemand met je heeft gedeeld, dan kopieer je het adres waaronder je deze zelf opent. Wie de pagina zonder deling niet mag zien, ziet deze ook met de link niet."
+    },
+    "where": "Paginamenu rechtsboven (de drie puntjes), „Link kopiëren”."
+  },
   "titelbild-aus-der-seite": {
     "title": "Omslagafbeelding op basis van het paginathema, met onthouden beschrijving",
     "summary": "Bij het genereren van een omslagafbeelding kun je „Context uit de pagina” aanvinken: dan tekent het beeldmodel passend bij waar de pagina over gaat, ook zonder eigen beschrijving. Je beschrijving blijft voor de pagina bewaard en een bestaande afbeelding blijft staan tot de nieuwe er is.",

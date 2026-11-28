@@ -229,6 +229,15 @@
     },
     "where": "Buttons appear above the page title on hover."
   },
+  "seitenlink-kopieren": {
+    "title": "Copy link to a page",
+    "summary": "In the menu at the top right of every page, “Copy link” copies the page’s address with a single click. Use it to quickly link to it from another page or to point the AI to the right page in chat.",
+    "details": {
+      "p1": "The three dots at the top right open the page menu; the first entry is “Copy link”. “Link copied” briefly appears next to the menu, and the address is in your clipboard. You can do the same via Strg+K and “Copy link to page”.",
+      "p2": "If you are reading a page that someone shared with you, you copy the address where you open it yourself. Anyone not allowed to view the page without a share won’t be able to view it using the link either."
+    },
+    "where": "Page menu at the top right (the three dots), “Copy link”."
+  },
   "titelbild-aus-der-seite": {
     "title": "Cover image from the page topic, with remembered description",
     "summary": "When generating a cover image, you can check “Context from page”: the image model then paints something fitting what the page is about, even without your own description. Your description stays saved for the page, and an existing image remains in place until the new one is ready.",

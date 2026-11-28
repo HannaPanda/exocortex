@@ -229,6 +229,15 @@
     },
     "where": "Przyciski pojawiają się po najechaniu kursorem nad tytułem strony."
   },
+  "seitenlink-kopieren": {
+    "title": "Kopiowanie linku do strony",
+    "summary": "W menu w prawym górnym rogu każdej strony opcja „Kopiuj link” kopiuje adres strony jednym kliknięciem. Dzięki temu szybko utworzysz odnośnik z innej strony lub wskażesz sztucznej inteligencji na czacie, o którą stronę chodzi.",
+    "details": {
+      "p1": "Trzy kropki w prawym górnym rogu otwierają menu strony, a pierwszą pozycją jest „Kopiuj link”. Obok menu pojawi się na chwilę komunikat „Skopiowano link”, a adres trafi do schowka. To samo można zrobić za pomocą skrótu Strg+K i opcji „Kopiuj link do strony”.",
+      "p2": "Gdy czytasz stronę udostępnioną przez kogoś innego, kopiujesz adres, pod którym samodzielnie ją otwierasz. Osoba, która nie ma dostępu do strony bez udostępnienia, nie zobaczy jej również po otrzymaniu linku."
+    },
+    "where": "Menu strony w prawym górnym rogu (trzy kropki), „Kopiuj link”."
+  },
   "titelbild-aus-der-seite": {
     "title": "Obraz nagłówka z tematu strony, z zapamiętanym opisem",
     "summary": "Podczas generowania obrazu nagłówka możesz zaznaczyć „Kontekst ze strony”: wtedy model obrazów stworzy grafikę pasującą do tematu strony, nawet bez twojego własnego opisu. Twój opis pozostaje zapisany dla tej strony, a dotychczasowy obraz jest widoczny do momentu pojawienia się nowego.",

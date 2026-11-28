@@ -15800,6 +15800,26 @@
       "source": "1196095f393aadcb",
       "output": "6fe03ddbae1bce4e"
     },
+    "features.seitenlink-kopieren.details.p1": {
+      "source": "a6e3fa4b8bf888d9",
+      "output": "8023fc534c9464d8"
+    },
+    "features.seitenlink-kopieren.details.p2": {
+      "source": "9f450e3469534803",
+      "output": "5840436ad9f525e3"
+    },
+    "features.seitenlink-kopieren.summary": {
+      "source": "155cf40a5b793dc6",
+      "output": "53f662e5516fede5"
+    },
+    "features.seitenlink-kopieren.title": {
+      "source": "7cc0ff52563788da",
+      "output": "f5bd2a02ff282181"
+    },
+    "features.seitenlink-kopieren.where": {
+      "source": "c0a9e2c2054d85fe",
+      "output": "ee65ebe8038e2465"
+    },
     "features.seitenverlauf.details.p1": {
       "source": "60908ce43c38f03f",
       "output": "903e6ffeac2ae667"
@@ -22776,6 +22796,10 @@
       "source": "eca8b731e7cd38c6",
       "output": "b250a454877d44a6"
     },
+    "shell.documentTopBar.copyLink": {
+      "source": "6a752b442eff4efe",
+      "output": "dbf362d4f210c780"
+    },
     "shell.documentTopBar.exportMarkdown": {
       "source": "6eac2786da2a5b6b",
       "output": "7248228e5e31d3d6"
@@ -22791,6 +22815,14 @@
     "shell.documentTopBar.importMarkdown": {
       "source": "c4037f1709ee6bf3",
       "output": "9430b1911debeb19"
+    },
+    "shell.documentTopBar.linkCopied": {
+      "source": "641fd9b45f7b605c",
+      "output": "d12860c21e78baa5"
+    },
+    "shell.documentTopBar.linkCopyFailed": {
+      "source": "a5862fd140c13777",
+      "output": "fa46ef7689ff79f2"
     },
     "shell.documentTopBar.properties": {
       "source": "3ace4a48373db9fa",
@@ -43022,6 +43054,26 @@
       "source": "1196095f393aadcb",
       "output": "510c52afecc754d9"
     },
+    "features.seitenlink-kopieren.details.p1": {
+      "source": "a6e3fa4b8bf888d9",
+      "output": "0156952d8c285dad"
+    },
+    "features.seitenlink-kopieren.details.p2": {
+      "source": "9f450e3469534803",
+      "output": "e4b8d6d1a17c239a"
+    },
+    "features.seitenlink-kopieren.summary": {
+      "source": "155cf40a5b793dc6",
+      "output": "3515085c71026de2"
+    },
+    "features.seitenlink-kopieren.title": {
+      "source": "7cc0ff52563788da",
+      "output": "53f326dcdb9ef281"
+    },
+    "features.seitenlink-kopieren.where": {
+      "source": "c0a9e2c2054d85fe",
+      "output": "5c09125103d4b690"
+    },
     "features.seitenverlauf.details.p1": {
       "source": "60908ce43c38f03f",
       "output": "b3098f9a5bf25338"
@@ -49998,6 +50050,10 @@
       "source": "eca8b731e7cd38c6",
       "output": "b9a042ebc7a2c4fc"
     },
+    "shell.documentTopBar.copyLink": {
+      "source": "6a752b442eff4efe",
+      "output": "db164690a5469f43"
+    },
     "shell.documentTopBar.exportMarkdown": {
       "source": "6eac2786da2a5b6b",
       "output": "5dacd5ebe77a4e2b"
@@ -50013,6 +50069,14 @@
     "shell.documentTopBar.importMarkdown": {
       "source": "c4037f1709ee6bf3",
       "output": "27841c5e60790d88"
+    },
+    "shell.documentTopBar.linkCopied": {
+      "source": "641fd9b45f7b605c",
+      "output": "f7aa761caa6b3ddb"
+    },
+    "shell.documentTopBar.linkCopyFailed": {
+      "source": "a5862fd140c13777",
+      "output": "5a77ac4cf5edd6a5"
     },
     "shell.documentTopBar.properties": {
       "source": "3ace4a48373db9fa",
@@ -70244,6 +70308,26 @@
       "source": "1196095f393aadcb",
       "output": "6162f4dfd4c90ed4"
     },
+    "features.seitenlink-kopieren.details.p1": {
+      "source": "a6e3fa4b8bf888d9",
+      "output": "c4c1daf7bd4617a6"
+    },
+    "features.seitenlink-kopieren.details.p2": {
+      "source": "9f450e3469534803",
+      "output": "97771a47ab539358"
+    },
+    "features.seitenlink-kopieren.summary": {
+      "source": "155cf40a5b793dc6",
+      "output": "af0f6a18cfd2f856"
+    },
+    "features.seitenlink-kopieren.title": {
+      "source": "7cc0ff52563788da",
+      "output": "82bc039822a2e21e"
+    },
+    "features.seitenlink-kopieren.where": {
+      "source": "c0a9e2c2054d85fe",
+      "output": "f3df6adcbdd80e92"
+    },
     "features.seitenverlauf.details.p1": {
       "source": "60908ce43c38f03f",
       "output": "d88f1b8e3448eaf3"
@@ -77220,6 +77304,10 @@
       "source": "eca8b731e7cd38c6",
       "output": "a52f470c90ed05f1"
     },
+    "shell.documentTopBar.copyLink": {
+      "source": "6a752b442eff4efe",
+      "output": "b17133f7ab04c71b"
+    },
     "shell.documentTopBar.exportMarkdown": {
       "source": "6eac2786da2a5b6b",
       "output": "6f6a07d51c97a0a6"
@@ -77235,6 +77323,14 @@
     "shell.documentTopBar.importMarkdown": {
       "source": "c4037f1709ee6bf3",
       "output": "067743b82c12134b"
+    },
+    "shell.documentTopBar.linkCopied": {
+      "source": "641fd9b45f7b605c",
+      "output": "faecc14d44631a86"
+    },
+    "shell.documentTopBar.linkCopyFailed": {
+      "source": "a5862fd140c13777",
+      "output": "c6b37c49e812da06"
     },
     "shell.documentTopBar.properties": {
       "source": "3ace4a48373db9fa",
@@ -97466,6 +97562,26 @@
       "source": "1196095f393aadcb",
       "output": "1338ca4263ec6474"
     },
+    "features.seitenlink-kopieren.details.p1": {
+      "source": "a6e3fa4b8bf888d9",
+      "output": "5d4fa08cc1f1594a"
+    },
+    "features.seitenlink-kopieren.details.p2": {
+      "source": "9f450e3469534803",
+      "output": "90eed9f6bc604982"
+    },
+    "features.seitenlink-kopieren.summary": {
+      "source": "155cf40a5b793dc6",
+      "output": "a027a9288832e50c"
+    },
+    "features.seitenlink-kopieren.title": {
+      "source": "7cc0ff52563788da",
+      "output": "4e82458d21bbac8e"
+    },
+    "features.seitenlink-kopieren.where": {
+      "source": "c0a9e2c2054d85fe",
+      "output": "a1c88a2dc1a94cf8"
+    },
     "features.seitenverlauf.details.p1": {
       "source": "60908ce43c38f03f",
       "output": "dab30abca81bdbe6"
@@ -104442,6 +104558,10 @@
       "source": "eca8b731e7cd38c6",
       "output": "dd41b3275173bb27"
     },
+    "shell.documentTopBar.copyLink": {
+      "source": "6a752b442eff4efe",
+      "output": "2810a10cf53b87f9"
+    },
     "shell.documentTopBar.exportMarkdown": {
       "source": "6eac2786da2a5b6b",
       "output": "d95deeb108ea396c"
@@ -104457,6 +104577,14 @@
     "shell.documentTopBar.importMarkdown": {
       "source": "c4037f1709ee6bf3",
       "output": "9030037489ab3b7a"
+    },
+    "shell.documentTopBar.linkCopied": {
+      "source": "641fd9b45f7b605c",
+      "output": "bb58d088ea94dccf"
+    },
+    "shell.documentTopBar.linkCopyFailed": {
+      "source": "a5862fd140c13777",
+      "output": "87ad04f79ecbf76a"
     },
     "shell.documentTopBar.properties": {
       "source": "3ace4a48373db9fa",
@@ -124688,6 +124816,26 @@
       "source": "1196095f393aadcb",
       "output": "e87f24cfd57f8b74"
     },
+    "features.seitenlink-kopieren.details.p1": {
+      "source": "a6e3fa4b8bf888d9",
+      "output": "d194656b86be1859"
+    },
+    "features.seitenlink-kopieren.details.p2": {
+      "source": "9f450e3469534803",
+      "output": "96b6f756ee1acf3d"
+    },
+    "features.seitenlink-kopieren.summary": {
+      "source": "155cf40a5b793dc6",
+      "output": "07cc08be9a61c889"
+    },
+    "features.seitenlink-kopieren.title": {
+      "source": "7cc0ff52563788da",
+      "output": "727b6a87a24a8bb7"
+    },
+    "features.seitenlink-kopieren.where": {
+      "source": "c0a9e2c2054d85fe",
+      "output": "a1b10889b7e4d7b8"
+    },
     "features.seitenverlauf.details.p1": {
       "source": "60908ce43c38f03f",
       "output": "3dc173059b50d5bf"
@@ -131664,6 +131812,10 @@
       "source": "eca8b731e7cd38c6",
       "output": "05a1a5c392b344cb"
     },
+    "shell.documentTopBar.copyLink": {
+      "source": "6a752b442eff4efe",
+      "output": "97baac24beb8434c"
+    },
     "shell.documentTopBar.exportMarkdown": {
       "source": "6eac2786da2a5b6b",
       "output": "71e3b972ee907764"
@@ -131679,6 +131831,14 @@
     "shell.documentTopBar.importMarkdown": {
       "source": "c4037f1709ee6bf3",
       "output": "d2207532ef1b4086"
+    },
+    "shell.documentTopBar.linkCopied": {
+      "source": "641fd9b45f7b605c",
+      "output": "9c8bb4bbb2d1166b"
+    },
+    "shell.documentTopBar.linkCopyFailed": {
+      "source": "a5862fd140c13777",
+      "output": "cc4f72784a149965"
     },
     "shell.documentTopBar.properties": {
       "source": "3ace4a48373db9fa",
@@ -151910,6 +152070,26 @@
       "source": "1196095f393aadcb",
       "output": "ccdbe41d093961b5"
     },
+    "features.seitenlink-kopieren.details.p1": {
+      "source": "a6e3fa4b8bf888d9",
+      "output": "6adbd217ec5d759a"
+    },
+    "features.seitenlink-kopieren.details.p2": {
+      "source": "9f450e3469534803",
+      "output": "f7f7f1f5dac41f38"
+    },
+    "features.seitenlink-kopieren.summary": {
+      "source": "155cf40a5b793dc6",
+      "output": "eda170a67307e336"
+    },
+    "features.seitenlink-kopieren.title": {
+      "source": "7cc0ff52563788da",
+      "output": "a86bc75a6dc3ee6f"
+    },
+    "features.seitenlink-kopieren.where": {
+      "source": "c0a9e2c2054d85fe",
+      "output": "5d8072799fa1fe2c"
+    },
     "features.seitenverlauf.details.p1": {
       "source": "60908ce43c38f03f",
       "output": "02e36e59308a4022"
@@ -158886,6 +159066,10 @@
       "source": "eca8b731e7cd38c6",
       "output": "d7b372fd3748e2fe"
     },
+    "shell.documentTopBar.copyLink": {
+      "source": "6a752b442eff4efe",
+      "output": "03586b9f754dcda5"
+    },
     "shell.documentTopBar.exportMarkdown": {
       "source": "6eac2786da2a5b6b",
       "output": "7b311679a9c958b8"
@@ -158901,6 +159085,14 @@
     "shell.documentTopBar.importMarkdown": {
       "source": "c4037f1709ee6bf3",
       "output": "a15e508455dca9e4"
+    },
+    "shell.documentTopBar.linkCopied": {
+      "source": "641fd9b45f7b605c",
+      "output": "2c42420904509fe6"
+    },
+    "shell.documentTopBar.linkCopyFailed": {
+      "source": "a5862fd140c13777",
+      "output": "7827999dbefbb3c4"
     },
     "shell.documentTopBar.properties": {
       "source": "3ace4a48373db9fa",
@@ -179132,6 +179324,26 @@
       "source": "1196095f393aadcb",
       "output": "02a5696ba603563b"
     },
+    "features.seitenlink-kopieren.details.p1": {
+      "source": "a6e3fa4b8bf888d9",
+      "output": "7cd6055719ef0f49"
+    },
+    "features.seitenlink-kopieren.details.p2": {
+      "source": "9f450e3469534803",
+      "output": "e8147657359baf0a"
+    },
+    "features.seitenlink-kopieren.summary": {
+      "source": "155cf40a5b793dc6",
+      "output": "b75a232ce2c085a4"
+    },
+    "features.seitenlink-kopieren.title": {
+      "source": "7cc0ff52563788da",
+      "output": "7f8a89376ba695a4"
+    },
+    "features.seitenlink-kopieren.where": {
+      "source": "c0a9e2c2054d85fe",
+      "output": "8d688f86931e9b51"
+    },
     "features.seitenverlauf.details.p1": {
       "source": "60908ce43c38f03f",
       "output": "cce173854c3e7011"
@@ -186108,6 +186320,10 @@
       "source": "eca8b731e7cd38c6",
       "output": "a7192ca1ffa6fb16"
     },
+    "shell.documentTopBar.copyLink": {
+      "source": "6a752b442eff4efe",
+      "output": "c19488a055649c41"
+    },
     "shell.documentTopBar.exportMarkdown": {
       "source": "6eac2786da2a5b6b",
       "output": "5dacd5ebe77a4e2b"
@@ -186123,6 +186339,14 @@
     "shell.documentTopBar.importMarkdown": {
       "source": "c4037f1709ee6bf3",
       "output": "27841c5e60790d88"
+    },
+    "shell.documentTopBar.linkCopied": {
+      "source": "641fd9b45f7b605c",
+      "output": "18695c70c6054122"
+    },
+    "shell.documentTopBar.linkCopyFailed": {
+      "source": "a5862fd140c13777",
+      "output": "974a74a3ea07e8e4"
     },
     "shell.documentTopBar.properties": {
       "source": "3ace4a48373db9fa",

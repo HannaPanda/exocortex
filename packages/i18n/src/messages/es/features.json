@@ -229,6 +229,15 @@
     },
     "where": "Los botones aparecen al pasar el ratón por encima del título de la página."
   },
+  "seitenlink-kopieren": {
+    "title": "Copiar enlace a una página",
+    "summary": "En el menú superior derecho de cada página, «Copiar enlace» copia la dirección de la página con un solo clic. Así puedes hacer referencia a ella rápidamente desde otra página o indicarle a la IA en el chat de qué página se trata.",
+    "details": {
+      "p1": "Los tres puntos arriba a la derecha abren el menú de la página; la primera opción es «Copiar enlace». Al lado del menú aparece brevemente «Enlace copiado» y la dirección ya estará en el portapapeles. También puedes hacerlo con Strg+K y «Copiar enlace a la página».",
+      "p2": "Si estás leyendo una página que alguien ha compartido contigo, copias la dirección con la que tú la abres. Quien no tenga permiso para ver la página sin uso compartido, tampoco podrá verla usando el enlace."
+    },
+    "where": "Menú de la página arriba a la derecha (los tres puntos), «Copiar enlace»."
+  },
   "titelbild-aus-der-seite": {
     "title": "Imagen de portada a partir del tema de la página, con descripción recordada",
     "summary": "Al generar una imagen de portada, puedes marcar «Contexto de la página»: el modelo de imagen creará algo adecuado al contenido de la página, incluso sin descripción propia. Tu descripción se guarda para la página, y la imagen actual se mantiene visible hasta que la nueva esté lista.",
