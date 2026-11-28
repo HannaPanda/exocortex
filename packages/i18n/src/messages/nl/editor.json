@@ -5,7 +5,8 @@
     "uploadFailed": "Een bestand kon niet worden geüpload.",
     "placeholder": "Schrijf iets of typ ‘/’ voor commando’s …",
     "syncing": "wordt gesynchroniseerd …",
-    "contentLabel": "Paginainhoud"
+    "contentLabel": "Paginainhoud",
+    "untitledPage": "Naamloze pagina"
   },
   "connection": {
     "startFailed": "Live bewerken kon niet worden gestart.",

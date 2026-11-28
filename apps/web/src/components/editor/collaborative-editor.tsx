@@ -1,5 +1,6 @@
 'use client';
 
+import { useQueryClient } from '@tanstack/react-query';
 import { type NodeViewProps } from '@tiptap/core';
 import { Collaboration } from '@tiptap/extension-collaboration';
 import { CollaborationCaret } from '@tiptap/extension-collaboration-caret';
@@ -12,6 +13,7 @@ import * as React from 'react';
 
 import {
   ALLOWED_ATTACHMENT_MIME_TYPES,
+  type DocumentDetail,
   type DocumentSummary,
   type DocumentTreeNode,
 } from '@exocortex/contracts';
@@ -91,11 +93,14 @@ import {
 } from '@/components/shell/document-session';
 import { attachmentMediaInfoResolverFor } from '@/lib/api/attachment-info';
 import { uploadAttachment } from '@/lib/api/attachment-queries';
+import { apiRequest } from '@/lib/api/client';
 import { useDocumentTree } from '@/lib/api/document-queries';
+import { queryKeys } from '@/lib/api/query-keys';
 
 import { ActiveBlockMarker } from './active-block-marker';
 import { BlockMarquee } from './block-marquee';
 import { BlockNodeRange } from './node-range';
+import { PageAddressPaste } from './page-address-paste';
 import { PaletteFileUpload } from './palette-file-upload';
 import {
   type AskSavedQueryEmbed,
@@ -365,6 +370,29 @@ function EditorSurface({
   // #112). Stateless too: `AgentEditMarkers` in the chrome feeds it from the
   // document's socket.
   const agentEditMarkers = React.useMemo(() => createAgentEditMarkers(), []);
+  // A pasted address of this deployment becomes a page reference (issue
+  // #276). The page is asked for as this reader, through the same cache entry
+  // the page view uses, so a page they cannot open stays an address.
+  const queryClient = useQueryClient();
+  const untitledPage = t('untitledPage');
+  const pageAddressPaste = React.useMemo(
+    () =>
+      PageAddressPaste.configure({
+        workspaceId,
+        documentId,
+        origin: () => window.location.origin,
+        untitled: untitledPage,
+        lookup: async (targetId) => {
+          const page = await queryClient.fetchQuery({
+            queryKey: queryKeys.document(targetId),
+            queryFn: () => apiRequest<DocumentDetail>(`/api/documents/${targetId}`),
+            staleTime: 30_000,
+          });
+          return page.archivedAt === null ? page : null;
+        },
+      }),
+    [documentId, queryClient, untitledPage, workspaceId],
+  );
 
   /**
    * Dropped and pasted files. Kept here rather than in the chrome because the
@@ -478,6 +506,7 @@ function EditorSurface({
           commentMarkers,
           wikiLinkMarkers,
           agentEditMarkers,
+          pageAddressPaste,
           // A peer requirement of the drag handle: dragging selects a whole node
           // range. Without it the handle is registered but never becomes visible,
           // because the plugin cannot resolve a range to grab. The wrapper keeps
@@ -555,6 +584,7 @@ function EditorSurface({
       commentMarkers,
       wikiLinkMarkers,
       agentEditMarkers,
+      pageAddressPaste,
       placeholder,
       contentLabel,
       words,

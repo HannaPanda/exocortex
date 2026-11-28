@@ -5,7 +5,8 @@
     "uploadFailed": "No se ha podido subir un archivo.",
     "placeholder": "Escribe algo o teclea «/» para ver comandos…",
     "syncing": "sincronizando…",
-    "contentLabel": "Contenido de la página"
+    "contentLabel": "Contenido de la página",
+    "untitledPage": "Página sin título"
   },
   "connection": {
     "startFailed": "No se ha podido iniciar la edición en directo.",

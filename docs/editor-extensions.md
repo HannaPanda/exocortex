@@ -1149,6 +1149,33 @@ to the database; `apps/api/src/documents/page-link-identity.service.ts` supplies
 it from one read of the workspace. A reference that resolves to nothing is
 never dropped — it is shown as unresolved and offers to create the page.
 
+### A pasted address becomes a reference
+
+"Link kopieren" in the page's menu (and `Strg + K`) puts the page's address on
+the clipboard, and pasting an address of this deployment into a page writes a
+reference instead of a bare URL (issue #276). `parseDocumentAddress` in
+`packages/contracts/src/document-address.ts` decides whether a pasted text is
+one of our page addresses (`/arbeitsbereich/<ws>/seite|projekt/<id>`,
+`/geteilt/<id>`, an optional `#blockId`; an absolute URL only on this origin),
+and `PageAddressPaste` in `apps/web/src/components/editor/page-address-paste.ts`
+asks the API for the page as the reader, through the page view's cache entry,
+before it writes anything. `linkForPastedAddress` makes the choice:
+
+- a page of this workspace becomes a `wiki:` mark with the page's identity and
+  its title as the words, the same thing the `[[` menu writes;
+- a section or block link stays an address (`#blockId` on the same page, the
+  page's workspace path otherwise), because a reference names a page, never a
+  place on it;
+- a page of another workspace keeps the address it came through, because a
+  reference resolves within one workspace.
+
+Text that was selected keeps its words and becomes the link. A page the reader
+cannot open (or one in the trash) is written as the address itself, linked, so
+its title never reaches the editor. The lookup is asynchronous; the place it
+belongs is kept in plugin state and mapped through every transaction in
+between, and a collaborator's sync that replaces the whole stretch falls back
+to the caret. Inside code the paste is left alone.
+
 ## Document migrations
 
 `EXOCORTEX_SCHEMA_VERSION` is stored on every `DocumentContent` and

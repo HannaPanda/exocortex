@@ -5,7 +5,8 @@
     "uploadFailed": "A file could not be uploaded.",
     "placeholder": "Write something or type “/” for commands …",
     "syncing": "syncing …",
-    "contentLabel": "Page content"
+    "contentLabel": "Page content",
+    "untitledPage": "Untitled page"
   },
   "connection": {
     "startFailed": "Live editing could not be started.",

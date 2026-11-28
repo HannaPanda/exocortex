@@ -5,7 +5,8 @@
     "uploadFailed": "Impossibile caricare un file.",
     "placeholder": "Scrivi qualcosa o digita «/» per i comandi…",
     "syncing": "Sincronizzazione in corso…",
-    "contentLabel": "Contenuto della pagina"
+    "contentLabel": "Contenuto della pagina",
+    "untitledPage": "Pagina senza titolo"
   },
   "connection": {
     "startFailed": "Impossibile avviare la modifica in tempo reale.",

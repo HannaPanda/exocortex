@@ -5,7 +5,8 @@
     "uploadFailed": "Impossible d’importer un fichier.",
     "placeholder": "Écris quelque chose ou tape « / » pour les commandes…",
     "syncing": "synchronisation en cours…",
-    "contentLabel": "Contenu de la page"
+    "contentLabel": "Contenu de la page",
+    "untitledPage": "Page sans titre"
   },
   "connection": {
     "startFailed": "Impossible de démarrer l’édition en direct.",

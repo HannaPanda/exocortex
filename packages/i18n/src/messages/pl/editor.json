@@ -5,7 +5,8 @@
     "uploadFailed": "Nie udało się przesłać pliku.",
     "placeholder": "Napisz coś lub wpisz „/” dla poleceń …",
     "syncing": "trwa synchronizacja …",
-    "contentLabel": "Treść strony"
+    "contentLabel": "Treść strony",
+    "untitledPage": "Strona bez tytułu"
   },
   "connection": {
     "startFailed": "Nie udało się uruchomić edycji na żywo.",

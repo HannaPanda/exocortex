@@ -5,7 +5,8 @@
     "uploadFailed": "Não foi possível carregar um arquivo.",
     "placeholder": "Escreva algo ou digite “/” para comandos…",
     "syncing": "sincronizando…",
-    "contentLabel": "Conteúdo da página"
+    "contentLabel": "Conteúdo da página",
+    "untitledPage": "Página sem título"
   },
   "connection": {
     "startFailed": "Não foi possível iniciar a edição em tempo real.",

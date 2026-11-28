@@ -231,10 +231,11 @@
   },
   "seitenlink-kopieren": {
     "title": "Kopiowanie linku do strony",
-    "summary": "W menu w prawym górnym rogu każdej strony opcja „Kopiuj link” kopiuje adres strony jednym kliknięciem. Dzięki temu szybko utworzysz odnośnik z innej strony lub wskażesz sztucznej inteligencji na czacie, o którą stronę chodzi.",
+    "summary": "W menu w prawym górnym rogu na każdej stronie opcja „Kopiuj link” kopiuje adres strony jednym kliknięciem. Po wklejeniu go na inną stronę powstaje odnośnik z tytułem strony, a nie zwykły link.",
     "details": {
       "p1": "Trzy kropki w prawym górnym rogu otwierają menu strony, a pierwszą pozycją jest „Kopiuj link”. Obok menu pojawi się na chwilę komunikat „Skopiowano link”, a adres trafi do schowka. To samo można zrobić za pomocą skrótu Strg+K i opcji „Kopiuj link do strony”.",
-      "p2": "Gdy czytasz stronę udostępnioną przez kogoś innego, kopiujesz adres, pod którym samodzielnie ją otwierasz. Osoba, która nie ma dostępu do strony bez udostępnienia, nie zobaczy jej również po otrzymaniu linku."
+      "p2": "Po wklejeniu adresu na stronę pojawi się tam tytuł strony jako odnośnik, dokładnie tak, jak po wstawieniu go za pomocą „[[”: nie psuje się po zmianie nazwy strony, a sama strona pokazuje go wśród swoich linków zwrotnych. Jeśli wcześniej zaznaczysz tekst, ten tekst stanie się odnośnikiem. Link do sekcji oraz strona z innego obszaru roboczego pozostają linkami, ale one również przyjmują tytuł strony.",
+      "p3": "Gdy czytasz stronę udostępnioną przez kogoś innego, kopiujesz adres, pod którym strona otwiera się u ciebie. Osoby niemające dostępu do strony nie zobaczą jej nawet z linkiem, a przy wklejaniu pozostanie u nich sam adres, bez tytułu."
     },
     "where": "Menu strony w prawym górnym rogu (trzy kropki), „Kopiuj link”."
   },

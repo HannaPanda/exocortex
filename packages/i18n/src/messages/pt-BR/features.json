@@ -231,10 +231,11 @@
   },
   "seitenlink-kopieren": {
     "title": "Copiar link de uma página",
-    "summary": "No menu superior direito de cada página, a opção „Copiar link“ copia o endereço da página com um clique. Assim, você faz referência rápida a ela a partir de outra página ou mostra à IA no chat de qual página se trata.",
+    "summary": "No menu superior direito de cada página, „Copiar link“ copia o endereço da página com um clique. Se você colar em outra página, ele se transforma em uma referência com o título da página, não em um link simples.",
     "details": {
       "p1": "Os três pontos no canto superior direito abrem o menu da página; o primeiro item é „Copiar link“. Ao lado do menu aparece brevemente „Link copiado“ e o endereço vai para a área de transferência. O mesmo pode ser feito com Strg+K e „Copiar link da página“.",
-      "p2": "Se você estiver lendo uma página compartilhada com você, copiará o endereço pelo qual você mesmo a acessa. Quem não tiver permissão para ver a página sem compartilhamento continuará sem conseguir vê-la mesmo com o link."
+      "p2": "Se você colar o endereço em uma página, o título da página aparecerá ali como referência, como se você o tivesse inserido com „[[“: ele se mantém se a página for renomeada, e a página o exibe em seus links de retorno. Se você já tinha selecionado um texto, esse texto vira a referência. Um link para uma seção e uma página de outro espaço de trabalho continuam sendo um link, mas também recebem o nome da página.",
+      "p3": "Se você estiver lendo uma página que alguém compartilhou com você, você copia o endereço pelo qual você mesmo a abre. Quem não tiver permissão para ver a página não conseguirá vê-la mesmo com o link e, ao colar, apenas o endereço permanecerá visível, sem o título."
     },
     "where": "Menu da página no canto superior direito (os três pontos), „Copiar link“."
   },

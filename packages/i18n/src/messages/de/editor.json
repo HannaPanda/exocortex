@@ -5,7 +5,8 @@
     "uploadFailed": "Eine Datei konnte nicht hochgeladen werden.",
     "placeholder": "Schreibe etwas oder tippe „/“ für Befehle …",
     "syncing": "wird synchronisiert …",
-    "contentLabel": "Seiteninhalt"
+    "contentLabel": "Seiteninhalt",
+    "untitledPage": "Unbenannte Seite"
   },
   "connection": {
     "startFailed": "Die Live-Bearbeitung konnte nicht gestartet werden.",
