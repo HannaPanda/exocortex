@@ -75,7 +75,10 @@ test.describe('in the editor', () => {
 
   test('a shortcode typed out to its closing colon becomes its emoji', async ({ page }) => {
     await openEditor(page);
-    await page.keyboard.type('Fertig :tada:');
+    await page.keyboard.type('Fertig :tada');
+    // The full set arrives with the first shortcode; the shortlist has no 🎉.
+    await expect(page.getByTestId('emoji-suggestion-🎉')).toBeVisible();
+    await page.keyboard.type(':');
     await expect(firstParagraph(page)).toHaveText('Fertig 🎉');
   });
 
@@ -156,10 +159,13 @@ test.describe('in the chat field', () => {
 });
 
 test.describe('in the chat field on a phone', () => {
-  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  test.use({ hasTouch: true });
 
   test('Escape closes the list and not the chat around it', async ({ page }) => {
+    // The page is made at desktop width, where the sidebar offers it; then
+    // the window narrows to a phone's, where the chat is a sheet.
     await openNewPage(page, 'Emoji-Telefon');
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.getByTestId('toggle-context').tap();
     await page.getByTestId('context-tab-ai').tap();
     const field = page.getByTestId('ai-input');
