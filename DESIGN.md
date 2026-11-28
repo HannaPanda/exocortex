@@ -922,10 +922,10 @@ that is hard to find is the defect, and the mark moves nothing).
 Blocks selected as blocks (by the handle, by `Strg` with a mouse drag, by a
 frame drawn in the margin, issue #270) wear one look wherever the selection
 came from: a field in `accent-strong`, the selection step of the amber scale,
-at 80%, spread a quarter rem past each block so a run of blocks reads as one
-field across the gaps. It is laid in as an inset shadow, so it lies over a
-block's own surface (a code block's well, a callout's frame) and under its
-text, and the text keeps its colour (foreground on `accent-strong` is 4.9:1).
+spread half a block gap past each block so a run of blocks reads as one field.
+It is laid in as an inset shadow, so it covers a block's own surface (a code
+block's well, a callout's frame) and stays under its text, and the text keeps
+its colour (foreground on `accent-strong` is 4.9:1).
 No border and no accent edge: the field is the state, and it is not an
 agent's change (a wash and a tab) or a comment (a wash and a count).
 

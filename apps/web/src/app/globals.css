@@ -346,18 +346,20 @@
   /* A block selection (issue #270): the blocks the drag handle, `Strg` with
      a mouse drag or a frame in the margin selected, as one field each in the
      selection's own step of the amber scale (`accent-strong`, the token for
-     "you are here"). Painted as an inset shadow, so it lies over a block's
-     own surface (a code block's well, a callout's frame) and under its text,
-     and spread a little past the block, so neighbouring blocks in a run read
-     as one field across the gap between them. The text keeps its colour:
+     "you are here"). Painted as an inset shadow, so it covers a block's own
+     surface (a code block's well, a callout's frame) and stays under its
+     text, and spread past the block, so neighbouring blocks in a run read as
+     one field across the gap between them. The text keeps its colour:
      foreground on `accent-strong` is 4.9:1. While a frame is being drawn
      only what it touches is marked, never an older selection under it. */
   .exocortex-editor .ProseMirror .ProseMirror-selectednoderange {
-    --block-selection: color-mix(in oklab, var(--accent-strong) 80%, transparent);
     @apply rounded-sm;
+    /* Half the gap between two blocks (`mt-3`), so neighbours meet. Opaque,
+       so where nested blocks sit closer the fields overlap without
+       darkening. */
     box-shadow:
-      0 0 0 0.25rem var(--block-selection),
-      inset 0 0 0 100vmax var(--block-selection);
+      0 0 0 0.375rem var(--accent-strong),
+      inset 0 0 0 100vmax var(--accent-strong);
   }
 
   [data-block-marquee] .ProseMirror .ProseMirror-selectednoderange:not([data-marquee-hit]) {

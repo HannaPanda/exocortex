@@ -419,9 +419,9 @@ them through their ordinary paths. The marquee adds no action of its own.
 
 The block selection's look lives in `globals.css` and is the one look of a
 block range wherever it comes from: a field in `accent-strong` laid in as an
-inset shadow, so it sits over a code block's well and under the text, and
-spread slightly past the block so a run reads as one field (DESIGN.md, "A
-block selection"). Covered by `block-marquee.test.ts` in the web app and
+inset shadow, so it covers a code block's well and stays under the text, and
+spread half a block gap past the block so a run reads as one field (DESIGN.md,
+"A block selection"). Covered by `block-marquee.test.ts` in the web app and
 `e2e/tests/block-marquee.spec.ts`.
 
 ## Moving blocks: the drop line and the keyboard
