@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { type DocumentTreeNode, type TrashEntry } from '@exocortex/contracts';
 
-import { type ExocortexApiClient } from '../client.js';
+import { type ExocortexApiClient, ExocortexApiError } from '../client.js';
 import { ToolInputValidationError } from '../tool.js';
 
 import { pageArchiveTool, pageDeleteTool, pageTrashTool } from './page-lifecycle.js';
@@ -1206,5 +1206,102 @@ describe('pageReadTool and the page revision (issue #120)', () => {
     // cannot be confused with the `updatedAt` in the frontmatter above it.
     expect(result.text).toContain('Revision dieser Seite: 2026-09-21T12:00:00.000Z');
     expect(result.text).toContain('expectedYjsUpdatedAt');
+  });
+});
+
+/** Issue #276: a copied page address, as an agent is handed it. */
+describe('exo_page_resolve_link with an address', () => {
+  const NOW = '2026-11-28T12:00:00.000Z';
+  const detail = {
+    id: 'doc1111111',
+    workspaceId: 'ws11111111',
+    parentId: null,
+    type: 'PAGE' as const,
+    title: 'Projektplan',
+    icon: null,
+    iconColor: null,
+    overviewMode: 'off',
+    layout: 'narrow' as const,
+    coverAttachmentId: null,
+    coverPosition: 50,
+    orderKey: 'a0',
+    createdById: 'user111111',
+    updatedById: 'user111111',
+    createdAt: NOW,
+    updatedAt: NOW,
+    archivedAt: null,
+    access: 'read' as const,
+    breadcrumb: [],
+    materializedAt: NOW,
+    schemaVersion: 1,
+    aiRuleMode: 'off' as const,
+    aiRuleTrigger: null,
+    aiRulePriority: 0,
+    createdByName: 'Johanna',
+    updatedByName: 'Johanna',
+    parentType: null,
+    rowCount: null,
+    canShare: false,
+    viaShare: true,
+  };
+
+  function clientAt(appUrl: string | undefined, answer: () => unknown) {
+    const calls: string[] = [];
+    const client: ExocortexApiClient = {
+      ...(appUrl === undefined ? {} : { appUrl }),
+      async request(input) {
+        calls.push(input.path);
+        return input.responseSchema.parse(answer());
+      },
+      upload() {
+        throw new Error('no upload');
+      },
+    };
+    return { client, calls };
+  }
+
+  it('reads the page the address names through the page route, as the caller', async () => {
+    const { client, calls } = clientAt('https://exocortex.app', () => detail);
+    const result = await pageResolveLinkTool.run(client, {
+      address: 'https://exocortex.app/geteilt/doc1111111#abcd1234ef',
+    });
+    expect(calls).toEqual(['/api/documents/doc1111111']);
+    expect(result.text).toContain('Projektplan (id: doc1111111, Arbeitsbereich: ws11111111');
+    expect(result.text).toContain('mit dir geteilt');
+    expect(result.text).toContain('abcd1234ef');
+  });
+
+  it('refuses an address of another site without asking anything', async () => {
+    const { client, calls } = clientAt('https://exocortex.app', () => detail);
+    const result = await pageResolveLinkTool.run(client, {
+      address: 'https://example.org/geteilt/doc1111111',
+    });
+    expect(calls).toEqual([]);
+    expect(result.text).toContain('keine Adresse einer Seite dieses eXocortex');
+  });
+
+  it('reads the path of the address it was handed when it was told no origin', async () => {
+    const { client, calls } = clientAt(undefined, () => detail);
+    await pageResolveLinkTool.run(client, {
+      address: 'https://irgendwo.example/arbeitsbereich/ws11111111/seite/doc1111111',
+    });
+    expect(calls).toEqual(['/api/documents/doc1111111']);
+  });
+
+  it('answers a page the caller may not open like a missing one', async () => {
+    const { client } = clientAt('https://exocortex.app', () => {
+      throw new ExocortexApiError('not_found', 'Not found', 404, null);
+    });
+    const result = await pageResolveLinkTool.run(client, {
+      address: '/geteilt/doc1111111',
+    });
+    expect(result.text).toContain('nennt keine Seite, die du lesen kannst');
+  });
+
+  it('still needs a workspace for a title or an identity', async () => {
+    const { client } = clientAt('https://exocortex.app', () => detail);
+    await expect(pageResolveLinkTool.run(client, { title: 'Ziel' })).rejects.toBeInstanceOf(
+      ToolInputValidationError,
+    );
   });
 });

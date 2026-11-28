@@ -33,6 +33,7 @@ import {
 } from '../format.js';
 import { type AnyToolDefinition, defineTool } from '../tool.js';
 
+import { resolvePageAddress } from './page-address.js';
 import { pageGenerateCoverTool } from './page-cover.js';
 import {
   HOW_TO_LINK_A_SECTION,
@@ -587,11 +588,34 @@ export const pageSetCoverTool: AnyToolDefinition = defineTool({
 });
 
 const resolveLinkInputSchema = z
-  .object({ workspaceId: idSchema })
+  .object({
+    workspaceId: idSchema
+      .optional()
+      .describe(
+        'Arbeitsbereich des Verweises; bei "address" nicht nötig, die Adresse nennt die Seite.',
+      ),
+    address: z
+      .string()
+      .trim()
+      .min(1)
+      .max(2048)
+      .optional()
+      .describe(
+        'Eine kopierte Adresse einer Seite dieses eXocortex, z. B. ' +
+          '"https://…/arbeitsbereich/<ws>/seite/<id>" oder "https://…/geteilt/<id>", gern mit "#blockId".',
+      ),
+  })
   .extend(resolveDocumentLinkRequestSchema.shape)
-  .refine((value) => value.title !== undefined || value.documentId !== undefined, {
-    message: 'Entweder "title" oder "documentId" muss angegeben werden.',
-  });
+  .refine(
+    (value) =>
+      value.address !== undefined ||
+      (value.workspaceId !== undefined &&
+        (value.title !== undefined || value.documentId !== undefined)),
+    {
+      message:
+        'Entweder "address" oder "workspaceId" zusammen mit "title" oder "documentId" angeben.',
+    },
+  );
 
 export const pageResolveLinkTool: AnyToolDefinition = defineTool({
   name: 'exo_page_resolve_link',
@@ -602,16 +626,20 @@ export const pageResolveLinkTool: AnyToolDefinition = defineTool({
     'führt allein den Titel. Beides darf angegeben werden: die Identität gewinnt, deshalb ' +
     'überlebt ein Verweis das Umbenennen seiner Zielseite. Der Titel dient als Rückfall, ' +
     'wenn es die Identität nicht mehr gibt. "resolvedBy" sagt, was gegriffen hat. Mehrere ' +
-    'gleichnamige Seiten werden alle mit ihrem Pfad zurückgegeben.',
+    'gleichnamige Seiten werden alle mit ihrem Pfad zurückgegeben. Eine kopierte Adresse ' +
+    'einer Seite (".../arbeitsbereich/<ws>/seite/<id>", ".../geteilt/<id>", auch mit ' +
+    '"#blockId") ist keine Webseite: gib sie als "address" an, dann nennt die Antwort Titel, ' +
+    'documentId und Arbeitsbereich der Seite, lesbar mit exo_page_read.',
   inputSchema: resolveLinkInputSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'pages',
   mutating: false,
   async execute(client, input) {
-    const { workspaceId, ...query } = input;
+    const { workspaceId, address, ...query } = input;
+    if (address !== undefined) return resolvePageAddress(client, address);
     const result = await client.request({
       method: 'GET',
-      path: `/api/workspaces/${workspaceId}/documents/resolve`,
+      path: `/api/workspaces/${workspaceId ?? ''}/documents/resolve`,
       query,
       responseSchema: resolveDocumentLinkResponseSchema,
     });
