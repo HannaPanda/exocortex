@@ -2532,6 +2532,26 @@
       "source": "6a85b5763fef3b14",
       "output": "87bb59ba2f92f2a5"
     },
+    "ai.checklist.progress": {
+      "source": "abd92c75ee536171",
+      "output": "f7f5cdbc5fc76ab0"
+    },
+    "ai.checklist.status.doing": {
+      "source": "7e62eb946db583c8",
+      "output": "2b6b853c9e59dbf4"
+    },
+    "ai.checklist.status.done": {
+      "source": "967f15af47f9e087",
+      "output": "4ddb3e96801a1ee2"
+    },
+    "ai.checklist.status.open": {
+      "source": "9a80891df52590c2",
+      "output": "2348f99874421257"
+    },
+    "ai.checklist.title": {
+      "source": "ab242651b32579eb",
+      "output": "7346030400bf2031"
+    },
     "ai.commands.clear": {
       "source": "2fdcd83e95ee1c49",
       "output": "49f1ba48e761404a"
@@ -14887,6 +14907,30 @@
     "features.ki-chat.where": {
       "source": "c0a7102a49456fd6",
       "output": "87b583a0c49fd102"
+    },
+    "features.ki-checkliste.details.p1": {
+      "source": "c78763d554e2349b",
+      "output": "c11661e9f00cb616"
+    },
+    "features.ki-checkliste.details.p2": {
+      "source": "4deba6d85fa767b7",
+      "output": "f5e9eae643dd2ebd"
+    },
+    "features.ki-checkliste.details.p3": {
+      "source": "7ad3395942a7b1cf",
+      "output": "9d7dd27379608c97"
+    },
+    "features.ki-checkliste.summary": {
+      "source": "c1b8d611409929c9",
+      "output": "39736e8ef06468f5"
+    },
+    "features.ki-checkliste.title": {
+      "source": "6b61efa80ec6b63e",
+      "output": "0fd6b2ca89f8cd1b"
+    },
+    "features.ki-checkliste.where": {
+      "source": "c3c99453d6209294",
+      "output": "36409086ffaed787"
     },
     "features.ki-laeufe.details.p1": {
       "source": "28699a3d76d154f5",
@@ -29710,6 +29754,26 @@
       "source": "6a85b5763fef3b14",
       "output": "b326fc96874e1a06"
     },
+    "ai.checklist.progress": {
+      "source": "abd92c75ee536171",
+      "output": "9f8ae29cff0f1bdf"
+    },
+    "ai.checklist.status.doing": {
+      "source": "7e62eb946db583c8",
+      "output": "227421cc51da8cec"
+    },
+    "ai.checklist.status.done": {
+      "source": "967f15af47f9e087",
+      "output": "ed6fdbea338b9258"
+    },
+    "ai.checklist.status.open": {
+      "source": "9a80891df52590c2",
+      "output": "b66292585132b8e9"
+    },
+    "ai.checklist.title": {
+      "source": "ab242651b32579eb",
+      "output": "309ee51186ac6cd7"
+    },
     "ai.commands.clear": {
       "source": "2fdcd83e95ee1c49",
       "output": "f47553dd61617150"
@@ -42065,6 +42129,30 @@
     "features.ki-chat.where": {
       "source": "c0a7102a49456fd6",
       "output": "ed54984410083f2b"
+    },
+    "features.ki-checkliste.details.p1": {
+      "source": "c78763d554e2349b",
+      "output": "949aebb8947deef0"
+    },
+    "features.ki-checkliste.details.p2": {
+      "source": "4deba6d85fa767b7",
+      "output": "10bb76ff5792852e"
+    },
+    "features.ki-checkliste.details.p3": {
+      "source": "7ad3395942a7b1cf",
+      "output": "1532e13bf93802cd"
+    },
+    "features.ki-checkliste.summary": {
+      "source": "c1b8d611409929c9",
+      "output": "16879520c78eb5b6"
+    },
+    "features.ki-checkliste.title": {
+      "source": "6b61efa80ec6b63e",
+      "output": "a35fbfe5a8898652"
+    },
+    "features.ki-checkliste.where": {
+      "source": "c3c99453d6209294",
+      "output": "5b5cee72825c4eba"
     },
     "features.ki-laeufe.details.p1": {
       "source": "28699a3d76d154f5",
@@ -56888,6 +56976,26 @@
       "source": "6a85b5763fef3b14",
       "output": "3f680c5fc8ca2079"
     },
+    "ai.checklist.progress": {
+      "source": "abd92c75ee536171",
+      "output": "bcecfd79a14b4b6d"
+    },
+    "ai.checklist.status.doing": {
+      "source": "7e62eb946db583c8",
+      "output": "0ccef1dd7416f3c6"
+    },
+    "ai.checklist.status.done": {
+      "source": "967f15af47f9e087",
+      "output": "dca0ef73e20eaa30"
+    },
+    "ai.checklist.status.open": {
+      "source": "9a80891df52590c2",
+      "output": "44910a89e5f5799e"
+    },
+    "ai.checklist.title": {
+      "source": "ab242651b32579eb",
+      "output": "c51bfbed551bd737"
+    },
     "ai.commands.clear": {
       "source": "2fdcd83e95ee1c49",
       "output": "c8a14e1f71bdf798"
@@ -69243,6 +69351,30 @@
     "features.ki-chat.where": {
       "source": "c0a7102a49456fd6",
       "output": "cea17aa022104e8c"
+    },
+    "features.ki-checkliste.details.p1": {
+      "source": "c78763d554e2349b",
+      "output": "886a599cdf3d72a3"
+    },
+    "features.ki-checkliste.details.p2": {
+      "source": "4deba6d85fa767b7",
+      "output": "1b5c310a5799e453"
+    },
+    "features.ki-checkliste.details.p3": {
+      "source": "7ad3395942a7b1cf",
+      "output": "d33a420b46354a64"
+    },
+    "features.ki-checkliste.summary": {
+      "source": "c1b8d611409929c9",
+      "output": "dcd1187302ee32d1"
+    },
+    "features.ki-checkliste.title": {
+      "source": "6b61efa80ec6b63e",
+      "output": "c28ab3e8914427b5"
+    },
+    "features.ki-checkliste.where": {
+      "source": "c3c99453d6209294",
+      "output": "e3985d9d3ba26f24"
     },
     "features.ki-laeufe.details.p1": {
       "source": "28699a3d76d154f5",
@@ -84066,6 +84198,26 @@
       "source": "6a85b5763fef3b14",
       "output": "026d43ca59eae536"
     },
+    "ai.checklist.progress": {
+      "source": "abd92c75ee536171",
+      "output": "8708fa05c030c5a2"
+    },
+    "ai.checklist.status.doing": {
+      "source": "7e62eb946db583c8",
+      "output": "1254376799b05547"
+    },
+    "ai.checklist.status.done": {
+      "source": "967f15af47f9e087",
+      "output": "60dd8ae8215fbf90"
+    },
+    "ai.checklist.status.open": {
+      "source": "9a80891df52590c2",
+      "output": "b8e789ad7b8c9a54"
+    },
+    "ai.checklist.title": {
+      "source": "ab242651b32579eb",
+      "output": "7346030400bf2031"
+    },
     "ai.commands.clear": {
       "source": "2fdcd83e95ee1c49",
       "output": "1377cb739a064dfe"
@@ -96421,6 +96573,30 @@
     "features.ki-chat.where": {
       "source": "c0a7102a49456fd6",
       "output": "4399ade6319624a4"
+    },
+    "features.ki-checkliste.details.p1": {
+      "source": "c78763d554e2349b",
+      "output": "ddcaf18f529f1da0"
+    },
+    "features.ki-checkliste.details.p2": {
+      "source": "4deba6d85fa767b7",
+      "output": "f003fbfdd682bb95"
+    },
+    "features.ki-checkliste.details.p3": {
+      "source": "7ad3395942a7b1cf",
+      "output": "e8f96161e18360fd"
+    },
+    "features.ki-checkliste.summary": {
+      "source": "c1b8d611409929c9",
+      "output": "1cd8a88f6592c6c2"
+    },
+    "features.ki-checkliste.title": {
+      "source": "6b61efa80ec6b63e",
+      "output": "04a65f2b7863f7ca"
+    },
+    "features.ki-checkliste.where": {
+      "source": "c3c99453d6209294",
+      "output": "6ddb4fb290ac856c"
     },
     "features.ki-laeufe.details.p1": {
       "source": "28699a3d76d154f5",
@@ -111244,6 +111420,26 @@
       "source": "6a85b5763fef3b14",
       "output": "86545a62dcbb4a9e"
     },
+    "ai.checklist.progress": {
+      "source": "abd92c75ee536171",
+      "output": "000d771b07f24332"
+    },
+    "ai.checklist.status.doing": {
+      "source": "7e62eb946db583c8",
+      "output": "eb4c5cd746b463bc"
+    },
+    "ai.checklist.status.done": {
+      "source": "967f15af47f9e087",
+      "output": "25de0b5999b26bed"
+    },
+    "ai.checklist.status.open": {
+      "source": "9a80891df52590c2",
+      "output": "2348f99874421257"
+    },
+    "ai.checklist.title": {
+      "source": "ab242651b32579eb",
+      "output": "7346030400bf2031"
+    },
     "ai.commands.clear": {
       "source": "2fdcd83e95ee1c49",
       "output": "1b41f2911af95a9a"
@@ -123599,6 +123795,30 @@
     "features.ki-chat.where": {
       "source": "c0a7102a49456fd6",
       "output": "29d4169ee5deb209"
+    },
+    "features.ki-checkliste.details.p1": {
+      "source": "c78763d554e2349b",
+      "output": "29209a410f702c2a"
+    },
+    "features.ki-checkliste.details.p2": {
+      "source": "4deba6d85fa767b7",
+      "output": "e216316729526a59"
+    },
+    "features.ki-checkliste.details.p3": {
+      "source": "7ad3395942a7b1cf",
+      "output": "14dbeb257577adfc"
+    },
+    "features.ki-checkliste.summary": {
+      "source": "c1b8d611409929c9",
+      "output": "a2c57935212b9e22"
+    },
+    "features.ki-checkliste.title": {
+      "source": "6b61efa80ec6b63e",
+      "output": "9cf919f25592a941"
+    },
+    "features.ki-checkliste.where": {
+      "source": "c3c99453d6209294",
+      "output": "b2ca41c1686bda98"
     },
     "features.ki-laeufe.details.p1": {
       "source": "28699a3d76d154f5",
@@ -138422,6 +138642,26 @@
       "source": "6a85b5763fef3b14",
       "output": "6b7b555739c94f2c"
     },
+    "ai.checklist.progress": {
+      "source": "abd92c75ee536171",
+      "output": "57830239fd4a7231"
+    },
+    "ai.checklist.status.doing": {
+      "source": "7e62eb946db583c8",
+      "output": "0f8226a8e08f11f0"
+    },
+    "ai.checklist.status.done": {
+      "source": "967f15af47f9e087",
+      "output": "510379eb2eb78c0b"
+    },
+    "ai.checklist.status.open": {
+      "source": "9a80891df52590c2",
+      "output": "0e02cfd21167d2e8"
+    },
+    "ai.checklist.title": {
+      "source": "ab242651b32579eb",
+      "output": "2a1c77da28f37af0"
+    },
     "ai.commands.clear": {
       "source": "2fdcd83e95ee1c49",
       "output": "19982b02bc4ad178"
@@ -150777,6 +151017,30 @@
     "features.ki-chat.where": {
       "source": "c0a7102a49456fd6",
       "output": "4029edaeeb05d97d"
+    },
+    "features.ki-checkliste.details.p1": {
+      "source": "c78763d554e2349b",
+      "output": "f5f80a8809054de1"
+    },
+    "features.ki-checkliste.details.p2": {
+      "source": "4deba6d85fa767b7",
+      "output": "0bfcd1c8ae4846b5"
+    },
+    "features.ki-checkliste.details.p3": {
+      "source": "7ad3395942a7b1cf",
+      "output": "713eb6bc6bc762f8"
+    },
+    "features.ki-checkliste.summary": {
+      "source": "c1b8d611409929c9",
+      "output": "9edebd64df7f0c1b"
+    },
+    "features.ki-checkliste.title": {
+      "source": "6b61efa80ec6b63e",
+      "output": "2da73540bc9c2052"
+    },
+    "features.ki-checkliste.where": {
+      "source": "c3c99453d6209294",
+      "output": "be0e382bb72d7e9b"
     },
     "features.ki-laeufe.details.p1": {
       "source": "28699a3d76d154f5",
@@ -165600,6 +165864,26 @@
       "source": "6a85b5763fef3b14",
       "output": "eafcdf825d56b016"
     },
+    "ai.checklist.progress": {
+      "source": "abd92c75ee536171",
+      "output": "3bab98db450f8ca7"
+    },
+    "ai.checklist.status.doing": {
+      "source": "7e62eb946db583c8",
+      "output": "17bd143699ca853e"
+    },
+    "ai.checklist.status.done": {
+      "source": "967f15af47f9e087",
+      "output": "9a77d3ffe4e3377d"
+    },
+    "ai.checklist.status.open": {
+      "source": "9a80891df52590c2",
+      "output": "532f315b03de0682"
+    },
+    "ai.checklist.title": {
+      "source": "ab242651b32579eb",
+      "output": "13e2b5d3118760aa"
+    },
     "ai.commands.clear": {
       "source": "2fdcd83e95ee1c49",
       "output": "79a5aff62683222d"
@@ -177955,6 +178239,30 @@
     "features.ki-chat.where": {
       "source": "c0a7102a49456fd6",
       "output": "b2e8b32118919650"
+    },
+    "features.ki-checkliste.details.p1": {
+      "source": "c78763d554e2349b",
+      "output": "297987eb8c0b38e6"
+    },
+    "features.ki-checkliste.details.p2": {
+      "source": "4deba6d85fa767b7",
+      "output": "016f6084b4daffbd"
+    },
+    "features.ki-checkliste.details.p3": {
+      "source": "7ad3395942a7b1cf",
+      "output": "67327aaae73479c4"
+    },
+    "features.ki-checkliste.summary": {
+      "source": "c1b8d611409929c9",
+      "output": "b2507651b9a488ad"
+    },
+    "features.ki-checkliste.title": {
+      "source": "6b61efa80ec6b63e",
+      "output": "fb30a04a754015ca"
+    },
+    "features.ki-checkliste.where": {
+      "source": "c3c99453d6209294",
+      "output": "27d84d7447c752ce"
     },
     "features.ki-laeufe.details.p1": {
       "source": "28699a3d76d154f5",
