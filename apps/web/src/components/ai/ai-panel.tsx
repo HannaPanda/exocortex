@@ -469,6 +469,13 @@ function AiPanelBody({
         follow={follow}
         runWrites={conversationQuery.data?.runWrites}
         activeRunId={activeRunId}
+        onQuestionAnswered={(runId) => {
+          // The answer went into this chat and started its next run (issue
+          // #275): follow it as if it had been typed here.
+          if (runId === null) return;
+          run.beginRun(runId);
+          follow.sent(null);
+        }}
       />
 
       {activeRunId !== null ? (

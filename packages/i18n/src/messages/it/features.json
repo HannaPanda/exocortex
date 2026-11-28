@@ -1537,5 +1537,15 @@
       "p4": "Sullo smartphone la finestra riempie l’intero schermo: prima l’elenco dei gruppi, poi il gruppo selezionato, e «Tutte le impostazioni» riporta all’elenco."
     },
     "where": "Menu dell’account, voce «Impostazioni». Oppure premi Ctrl + K e digita il nome del gruppo."
+  },
+  "ki-rueckfrage": {
+    "title": "L’IA fa domande di chiarimento, con risposte selezionabili con un clic",
+    "summary": "Se l’IA nella chat ha bisogno di una tua decisione, ti fa una domanda e ti propone le possibili risposte come opzioni da scegliere. Basta un clic e la chat prosegue con la tua risposta.",
+    "details": {
+      "p1": "Se l’IA non può proseguire sensatamente senza di te, ad esempio perché ci sono due strade possibili o manca un dato, si ferma e chiede. La domanda compare alla fine della chat, con sotto le risposte che ti suggerisce. Ciò su cui fai clic appare come il tuo messaggio successivo, con una piccola riga sopra che indica a quale domanda hai risposto, e l’IA continua a lavorare da lì.",
+      "p2": "Se nessuna delle risposte fa al caso tuo, fai clic su „Risposta personalizzata“ e scrivila con parole tue. Puoi anche continuare a scrivere normalmente in fondo alla chat: in questo caso la domanda viene considerata superata e scompare.",
+      "p3": "La domanda compare anche sotto „In attesa per te“, nel caso in cui tu non abbia la chat aperta in quel momento. Se rispondi da lì, la chat proseguirà allo stesso modo. Gli agenti esterni pongono queste domande tramite la stessa interfaccia e leggono poi autonomamente le relative risposte."
+    },
+    "where": "Nell’area dell’IA alla fine della chat, non appena l’IA pone una domanda, e sotto „In attesa per te“."
   }
 }

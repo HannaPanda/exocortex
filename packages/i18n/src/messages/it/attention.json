@@ -70,7 +70,8 @@
       "withdrawn": "La domanda è stata ritirata.",
       "superseded": "È subentrata un’esecuzione più recente.",
       "subject_changed": "Non approvato: una delle pagine è cambiata dopo la richiesta.",
-      "workflow_ended": "L’esecuzione del workflow che l’aveva richiesto è terminata prima."
+      "workflow_ended": "L’esecuzione del workflow che l’aveva richiesto è terminata prima.",
+      "chat_moved_on": "La chat è andata avanti senza questa risposta."
     },
     "quotedNote": "«{note}»",
     "nonBlocking": "L’attività prosegue mentre questa domanda resta aperta.",
@@ -86,7 +87,8 @@
     "contextLabel": "Contesto",
     "workStateLabel": "Stato del lavoro",
     "resumed": "Il lavoro prosegue con questa risposta.",
-    "resumeFailed": "La risposta è stata salvata, ma non è stato possibile riprendere il lavoro ({code}). L’attività è in attesa nella coda e può essere riavviata da lì."
+    "resumeFailed": "La risposta è stata salvata, ma non è stato possibile riprendere il lavoro ({code}). L’attività è in attesa nella coda e può essere riavviata da lì.",
+    "answerInWords": "Rispondi solo con queste parole"
   },
   "option": {
     "accept": "Approva",
@@ -109,5 +111,15 @@
   "conversation": {
     "title": "Richiesta di chiarimento da questa chat",
     "intro": "L’esecuzione si è interrotta e attende la tua risposta. Non appena rispondi, proseguirà qui."
+  },
+  "chatQuestion": {
+    "optionsLabel": "Opzioni di risposta",
+    "freeAnswer": "Risposta libera",
+    "freeAnswerLabel": "La tua risposta",
+    "freeAnswerPlaceholder": "Scrivi qui se nessuna delle risposte è adatta.",
+    "wordsPlaceholder": "Scrivi qui la tua risposta.",
+    "send": "Rispondi",
+    "cancel": "Annulla",
+    "hint": "Puoi anche semplicemente continuare a scrivere in basso nella chat: in tal caso la domanda sarà considerata superata."
   }
 }

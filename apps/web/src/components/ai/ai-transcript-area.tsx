@@ -47,6 +47,7 @@ export function AiTranscriptArea({
   follow,
   runWrites = [],
   activeRunId = null,
+  onQuestionAnswered,
 }: {
   scrollRef: React.RefObject<HTMLDivElement | null>;
   errored: boolean;
@@ -68,11 +69,19 @@ export function AiTranscriptArea({
   /** What each run wrote, for the line under its answer (issue #248). */
   runWrites?: readonly AiRunWrittenPages[];
   activeRunId?: string | null;
+  /** The run an answer to this chat's question started (issue #275). */
+  onQuestionAnswered?: (runId: string | null) => void;
 }) {
   const t = useTranslations('ai.transcript');
   const after: React.ReactElement[] = [];
   if (!streaming) {
-    after.push(<ConversationCheckpoints key="checkpoints" conversationId={conversationId} />);
+    after.push(
+      <ConversationCheckpoints
+        key="checkpoints"
+        conversationId={conversationId}
+        onAnswered={onQuestionAnswered}
+      />,
+    );
   }
   if (commandNotice !== null) {
     // Only a listing command keeps a bubble, and it answers in Markdown (#300).

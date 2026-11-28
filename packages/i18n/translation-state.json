@@ -3648,6 +3648,38 @@
       "source": "eaa10a795753d17d",
       "output": "a45aae80dcc1570c"
     },
+    "attention.chatQuestion.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "19766ed6ccb2f4a3"
+    },
+    "attention.chatQuestion.freeAnswer": {
+      "source": "96bc07fae1bd84ce",
+      "output": "065445b9c16c279b"
+    },
+    "attention.chatQuestion.freeAnswerLabel": {
+      "source": "386d23514ccd5b86",
+      "output": "d0e869b777a69679"
+    },
+    "attention.chatQuestion.freeAnswerPlaceholder": {
+      "source": "296cb82fa81a0933",
+      "output": "1aa1117aec7078f6"
+    },
+    "attention.chatQuestion.hint": {
+      "source": "b7095d73fccd2f37",
+      "output": "3e2ed7af2b2a0dc3"
+    },
+    "attention.chatQuestion.optionsLabel": {
+      "source": "375ecf6a7875421f",
+      "output": "d0db8b5e364b6989"
+    },
+    "attention.chatQuestion.send": {
+      "source": "12dfc0a34c26603e",
+      "output": "c253f451bdd56431"
+    },
+    "attention.chatQuestion.wordsPlaceholder": {
+      "source": "2286a6817007a768",
+      "output": "34f8dd167a006828"
+    },
     "attention.conversation.intro": {
       "source": "d1684bfdc892fdaa",
       "output": "dca8242aa904deea"
@@ -3663,6 +3695,10 @@
     "attention.item.addNote": {
       "source": "c9ec3d40812694e1",
       "output": "63565c0485fec4f7"
+    },
+    "attention.item.answerInWords": {
+      "source": "99fe85239aaba1d5",
+      "output": "c26abd987ae6fc51"
     },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
@@ -3707,6 +3743,10 @@
     "attention.item.notePlaceholderRequired": {
       "source": "827164448c6eeca9",
       "output": "7f6c19bdbcaadb7b"
+    },
+    "attention.item.obsoleteReason.chat_moved_on": {
+      "source": "533e8e42c3cb1cf0",
+      "output": "dadf5e7c302a397e"
     },
     "attention.item.obsoleteReason.subject_changed": {
       "source": "1b73c9278a532cda",
@@ -14923,6 +14963,30 @@
     "features.ki-regeln.where": {
       "source": "5277dd5e1e580501",
       "output": "c38acc4be9a96803"
+    },
+    "features.ki-rueckfrage.details.p1": {
+      "source": "26ccd049d1a08442",
+      "output": "a4ae2d12c1f395b7"
+    },
+    "features.ki-rueckfrage.details.p2": {
+      "source": "039438b66d45f390",
+      "output": "56fb9ccb3858ed95"
+    },
+    "features.ki-rueckfrage.details.p3": {
+      "source": "2e17ab28dde5ecaa",
+      "output": "ea1807f1e2bd03c8"
+    },
+    "features.ki-rueckfrage.summary": {
+      "source": "614a8f27d7ae0bd8",
+      "output": "313027bfa6090438"
+    },
+    "features.ki-rueckfrage.title": {
+      "source": "aac5c95d44eae556",
+      "output": "8f7bcf8df415e369"
+    },
+    "features.ki-rueckfrage.where": {
+      "source": "4ed0060ba6256bd6",
+      "output": "fe6d36c2d5b8b561"
     },
     "features.ki-werkzeuge.details.p1": {
       "source": "2b0e3817a1252b11",
@@ -30762,6 +30826,38 @@
       "source": "eaa10a795753d17d",
       "output": "7f66f12857d0330b"
     },
+    "attention.chatQuestion.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "attention.chatQuestion.freeAnswer": {
+      "source": "96bc07fae1bd84ce",
+      "output": "0e93f9f3d750f2d3"
+    },
+    "attention.chatQuestion.freeAnswerLabel": {
+      "source": "386d23514ccd5b86",
+      "output": "a09bef935cef1d42"
+    },
+    "attention.chatQuestion.freeAnswerPlaceholder": {
+      "source": "296cb82fa81a0933",
+      "output": "6d1b444b93ae4f7a"
+    },
+    "attention.chatQuestion.hint": {
+      "source": "b7095d73fccd2f37",
+      "output": "3184beaa1d0375f4"
+    },
+    "attention.chatQuestion.optionsLabel": {
+      "source": "375ecf6a7875421f",
+      "output": "de4ea04c4a37395a"
+    },
+    "attention.chatQuestion.send": {
+      "source": "12dfc0a34c26603e",
+      "output": "8630a0dc25e2395a"
+    },
+    "attention.chatQuestion.wordsPlaceholder": {
+      "source": "2286a6817007a768",
+      "output": "2d4108d2427e69e1"
+    },
     "attention.conversation.intro": {
       "source": "d1684bfdc892fdaa",
       "output": "9b5491ff9cc17f42"
@@ -30777,6 +30873,10 @@
     "attention.item.addNote": {
       "source": "c9ec3d40812694e1",
       "output": "555fe228de377647"
+    },
+    "attention.item.answerInWords": {
+      "source": "99fe85239aaba1d5",
+      "output": "ba9f4cc123e6e2ac"
     },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
@@ -30821,6 +30921,10 @@
     "attention.item.notePlaceholderRequired": {
       "source": "827164448c6eeca9",
       "output": "94a8a91bf8776a93"
+    },
+    "attention.item.obsoleteReason.chat_moved_on": {
+      "source": "533e8e42c3cb1cf0",
+      "output": "9ec8f42cb52c8620"
     },
     "attention.item.obsoleteReason.subject_changed": {
       "source": "1b73c9278a532cda",
@@ -42037,6 +42141,30 @@
     "features.ki-regeln.where": {
       "source": "5277dd5e1e580501",
       "output": "c41748f86f9632c2"
+    },
+    "features.ki-rueckfrage.details.p1": {
+      "source": "26ccd049d1a08442",
+      "output": "45f47b4093dac748"
+    },
+    "features.ki-rueckfrage.details.p2": {
+      "source": "039438b66d45f390",
+      "output": "6bf597b0313b3aab"
+    },
+    "features.ki-rueckfrage.details.p3": {
+      "source": "2e17ab28dde5ecaa",
+      "output": "7dbd3810b1b24c12"
+    },
+    "features.ki-rueckfrage.summary": {
+      "source": "614a8f27d7ae0bd8",
+      "output": "7af66aa8c97f69cd"
+    },
+    "features.ki-rueckfrage.title": {
+      "source": "aac5c95d44eae556",
+      "output": "32e4522660b0de04"
+    },
+    "features.ki-rueckfrage.where": {
+      "source": "4ed0060ba6256bd6",
+      "output": "8b020b4cb809f050"
     },
     "features.ki-werkzeuge.details.p1": {
       "source": "2b0e3817a1252b11",
@@ -57876,6 +58004,38 @@
       "source": "eaa10a795753d17d",
       "output": "6f265e4bb8c0b313"
     },
+    "attention.chatQuestion.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "46ad3916f6a09798"
+    },
+    "attention.chatQuestion.freeAnswer": {
+      "source": "96bc07fae1bd84ce",
+      "output": "d55db9643385d40a"
+    },
+    "attention.chatQuestion.freeAnswerLabel": {
+      "source": "386d23514ccd5b86",
+      "output": "a35b75ee1fb390bb"
+    },
+    "attention.chatQuestion.freeAnswerPlaceholder": {
+      "source": "296cb82fa81a0933",
+      "output": "43eccdcac1dd0bf2"
+    },
+    "attention.chatQuestion.hint": {
+      "source": "b7095d73fccd2f37",
+      "output": "6a7eb403930e71af"
+    },
+    "attention.chatQuestion.optionsLabel": {
+      "source": "375ecf6a7875421f",
+      "output": "55d8603bce414bf4"
+    },
+    "attention.chatQuestion.send": {
+      "source": "12dfc0a34c26603e",
+      "output": "05af80398c58d921"
+    },
+    "attention.chatQuestion.wordsPlaceholder": {
+      "source": "2286a6817007a768",
+      "output": "49d40e2aea0947f3"
+    },
     "attention.conversation.intro": {
       "source": "d1684bfdc892fdaa",
       "output": "6ea65978a0618a0f"
@@ -57891,6 +58051,10 @@
     "attention.item.addNote": {
       "source": "c9ec3d40812694e1",
       "output": "88595eb5c91420ef"
+    },
+    "attention.item.answerInWords": {
+      "source": "99fe85239aaba1d5",
+      "output": "f53ac0de2f3d9976"
     },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
@@ -57935,6 +58099,10 @@
     "attention.item.notePlaceholderRequired": {
       "source": "827164448c6eeca9",
       "output": "8a73ecbc4a18911c"
+    },
+    "attention.item.obsoleteReason.chat_moved_on": {
+      "source": "533e8e42c3cb1cf0",
+      "output": "f2a30a683558fabe"
     },
     "attention.item.obsoleteReason.subject_changed": {
       "source": "1b73c9278a532cda",
@@ -69151,6 +69319,30 @@
     "features.ki-regeln.where": {
       "source": "5277dd5e1e580501",
       "output": "555b95a0a5e121c4"
+    },
+    "features.ki-rueckfrage.details.p1": {
+      "source": "26ccd049d1a08442",
+      "output": "3483a0ca4faaa6bc"
+    },
+    "features.ki-rueckfrage.details.p2": {
+      "source": "039438b66d45f390",
+      "output": "66789f1710345bf1"
+    },
+    "features.ki-rueckfrage.details.p3": {
+      "source": "2e17ab28dde5ecaa",
+      "output": "6b6376d20aff15fa"
+    },
+    "features.ki-rueckfrage.summary": {
+      "source": "614a8f27d7ae0bd8",
+      "output": "9a166fc9ebddeaab"
+    },
+    "features.ki-rueckfrage.title": {
+      "source": "aac5c95d44eae556",
+      "output": "0d4719280bf991f3"
+    },
+    "features.ki-rueckfrage.where": {
+      "source": "4ed0060ba6256bd6",
+      "output": "7096b8eb346e0b5d"
     },
     "features.ki-werkzeuge.details.p1": {
       "source": "2b0e3817a1252b11",
@@ -84990,6 +85182,38 @@
       "source": "eaa10a795753d17d",
       "output": "eb345b00e98a9c10"
     },
+    "attention.chatQuestion.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "18c9d912a21072dd"
+    },
+    "attention.chatQuestion.freeAnswer": {
+      "source": "96bc07fae1bd84ce",
+      "output": "e5deaea3c51eb22c"
+    },
+    "attention.chatQuestion.freeAnswerLabel": {
+      "source": "386d23514ccd5b86",
+      "output": "54e7aa42955cddb7"
+    },
+    "attention.chatQuestion.freeAnswerPlaceholder": {
+      "source": "296cb82fa81a0933",
+      "output": "7345bf1b9344e092"
+    },
+    "attention.chatQuestion.hint": {
+      "source": "b7095d73fccd2f37",
+      "output": "e17af4fbe34e36a5"
+    },
+    "attention.chatQuestion.optionsLabel": {
+      "source": "375ecf6a7875421f",
+      "output": "8caceeaccb4e7e04"
+    },
+    "attention.chatQuestion.send": {
+      "source": "12dfc0a34c26603e",
+      "output": "aa991fc69838e3b0"
+    },
+    "attention.chatQuestion.wordsPlaceholder": {
+      "source": "2286a6817007a768",
+      "output": "21b49aa0406333fe"
+    },
     "attention.conversation.intro": {
       "source": "d1684bfdc892fdaa",
       "output": "def76467dfe3321b"
@@ -85005,6 +85229,10 @@
     "attention.item.addNote": {
       "source": "c9ec3d40812694e1",
       "output": "717e71cdfe531e3d"
+    },
+    "attention.item.answerInWords": {
+      "source": "99fe85239aaba1d5",
+      "output": "eb12b8e02084e918"
     },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
@@ -85049,6 +85277,10 @@
     "attention.item.notePlaceholderRequired": {
       "source": "827164448c6eeca9",
       "output": "70c5d9e863e197bc"
+    },
+    "attention.item.obsoleteReason.chat_moved_on": {
+      "source": "533e8e42c3cb1cf0",
+      "output": "ee6f93eb4faeb7c5"
     },
     "attention.item.obsoleteReason.subject_changed": {
       "source": "1b73c9278a532cda",
@@ -96265,6 +96497,30 @@
     "features.ki-regeln.where": {
       "source": "5277dd5e1e580501",
       "output": "9fd17a3cbf6b6d53"
+    },
+    "features.ki-rueckfrage.details.p1": {
+      "source": "26ccd049d1a08442",
+      "output": "f52e854239951d3e"
+    },
+    "features.ki-rueckfrage.details.p2": {
+      "source": "039438b66d45f390",
+      "output": "5c6039563b8c2d4a"
+    },
+    "features.ki-rueckfrage.details.p3": {
+      "source": "2e17ab28dde5ecaa",
+      "output": "a7cc9b78b2af99a8"
+    },
+    "features.ki-rueckfrage.summary": {
+      "source": "614a8f27d7ae0bd8",
+      "output": "8b4f10b28a8b3a3d"
+    },
+    "features.ki-rueckfrage.title": {
+      "source": "aac5c95d44eae556",
+      "output": "f5d3ffe5db243228"
+    },
+    "features.ki-rueckfrage.where": {
+      "source": "4ed0060ba6256bd6",
+      "output": "9adbe21ad78e47ea"
     },
     "features.ki-werkzeuge.details.p1": {
       "source": "2b0e3817a1252b11",
@@ -112104,6 +112360,38 @@
       "source": "eaa10a795753d17d",
       "output": "fa8f9d7a2d2150e6"
     },
+    "attention.chatQuestion.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "c6a8d25fe37a7cc5"
+    },
+    "attention.chatQuestion.freeAnswer": {
+      "source": "96bc07fae1bd84ce",
+      "output": "bc88a80e73274775"
+    },
+    "attention.chatQuestion.freeAnswerLabel": {
+      "source": "386d23514ccd5b86",
+      "output": "b36609c3013be92f"
+    },
+    "attention.chatQuestion.freeAnswerPlaceholder": {
+      "source": "296cb82fa81a0933",
+      "output": "62e1a12d98519e94"
+    },
+    "attention.chatQuestion.hint": {
+      "source": "b7095d73fccd2f37",
+      "output": "0f0669172e07054d"
+    },
+    "attention.chatQuestion.optionsLabel": {
+      "source": "375ecf6a7875421f",
+      "output": "87cc2ccbae8898df"
+    },
+    "attention.chatQuestion.send": {
+      "source": "12dfc0a34c26603e",
+      "output": "298fbcfcfed19ea8"
+    },
+    "attention.chatQuestion.wordsPlaceholder": {
+      "source": "2286a6817007a768",
+      "output": "4a4ce8cf7f3f31c6"
+    },
     "attention.conversation.intro": {
       "source": "d1684bfdc892fdaa",
       "output": "5be195e0013bbf63"
@@ -112119,6 +112407,10 @@
     "attention.item.addNote": {
       "source": "c9ec3d40812694e1",
       "output": "99d462dbdc65fe3d"
+    },
+    "attention.item.answerInWords": {
+      "source": "99fe85239aaba1d5",
+      "output": "f72cacb8b44a6024"
     },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
@@ -112163,6 +112455,10 @@
     "attention.item.notePlaceholderRequired": {
       "source": "827164448c6eeca9",
       "output": "0029e0ed74a0d4f7"
+    },
+    "attention.item.obsoleteReason.chat_moved_on": {
+      "source": "533e8e42c3cb1cf0",
+      "output": "32743582c79b49cf"
     },
     "attention.item.obsoleteReason.subject_changed": {
       "source": "1b73c9278a532cda",
@@ -123379,6 +123675,30 @@
     "features.ki-regeln.where": {
       "source": "5277dd5e1e580501",
       "output": "5402b60c17c11b54"
+    },
+    "features.ki-rueckfrage.details.p1": {
+      "source": "26ccd049d1a08442",
+      "output": "d707e6f854b86b5f"
+    },
+    "features.ki-rueckfrage.details.p2": {
+      "source": "039438b66d45f390",
+      "output": "41b6b5371ae2ab11"
+    },
+    "features.ki-rueckfrage.details.p3": {
+      "source": "2e17ab28dde5ecaa",
+      "output": "bf55fff60faa3df7"
+    },
+    "features.ki-rueckfrage.summary": {
+      "source": "614a8f27d7ae0bd8",
+      "output": "be459d61c3715a3f"
+    },
+    "features.ki-rueckfrage.title": {
+      "source": "aac5c95d44eae556",
+      "output": "3faf4ceb52a39845"
+    },
+    "features.ki-rueckfrage.where": {
+      "source": "4ed0060ba6256bd6",
+      "output": "70221a32bd32234d"
     },
     "features.ki-werkzeuge.details.p1": {
       "source": "2b0e3817a1252b11",
@@ -139218,6 +139538,38 @@
       "source": "eaa10a795753d17d",
       "output": "c40c7abf3cf0d76e"
     },
+    "attention.chatQuestion.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "49285f0029725b67"
+    },
+    "attention.chatQuestion.freeAnswer": {
+      "source": "96bc07fae1bd84ce",
+      "output": "a632120afff03ce7"
+    },
+    "attention.chatQuestion.freeAnswerLabel": {
+      "source": "386d23514ccd5b86",
+      "output": "51a917a856453651"
+    },
+    "attention.chatQuestion.freeAnswerPlaceholder": {
+      "source": "296cb82fa81a0933",
+      "output": "41fc7ccd6878d992"
+    },
+    "attention.chatQuestion.hint": {
+      "source": "b7095d73fccd2f37",
+      "output": "b8c1ee562a278a7c"
+    },
+    "attention.chatQuestion.optionsLabel": {
+      "source": "375ecf6a7875421f",
+      "output": "09d20d1a83260712"
+    },
+    "attention.chatQuestion.send": {
+      "source": "12dfc0a34c26603e",
+      "output": "5408922df6f5b9cf"
+    },
+    "attention.chatQuestion.wordsPlaceholder": {
+      "source": "2286a6817007a768",
+      "output": "5cda3361403e001b"
+    },
     "attention.conversation.intro": {
       "source": "d1684bfdc892fdaa",
       "output": "d65ee5d8f90606a8"
@@ -139233,6 +139585,10 @@
     "attention.item.addNote": {
       "source": "c9ec3d40812694e1",
       "output": "38498dc8b5e64c29"
+    },
+    "attention.item.answerInWords": {
+      "source": "99fe85239aaba1d5",
+      "output": "db57bb27367fb437"
     },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
@@ -139277,6 +139633,10 @@
     "attention.item.notePlaceholderRequired": {
       "source": "827164448c6eeca9",
       "output": "b32cbe7d6e055132"
+    },
+    "attention.item.obsoleteReason.chat_moved_on": {
+      "source": "533e8e42c3cb1cf0",
+      "output": "32e183cdb7c4dd20"
     },
     "attention.item.obsoleteReason.subject_changed": {
       "source": "1b73c9278a532cda",
@@ -150493,6 +150853,30 @@
     "features.ki-regeln.where": {
       "source": "5277dd5e1e580501",
       "output": "019cdbe1c7144e19"
+    },
+    "features.ki-rueckfrage.details.p1": {
+      "source": "26ccd049d1a08442",
+      "output": "e49dc1f92710355d"
+    },
+    "features.ki-rueckfrage.details.p2": {
+      "source": "039438b66d45f390",
+      "output": "9df76fa292bf21d1"
+    },
+    "features.ki-rueckfrage.details.p3": {
+      "source": "2e17ab28dde5ecaa",
+      "output": "c934268351a0189f"
+    },
+    "features.ki-rueckfrage.summary": {
+      "source": "614a8f27d7ae0bd8",
+      "output": "5134d68595678344"
+    },
+    "features.ki-rueckfrage.title": {
+      "source": "aac5c95d44eae556",
+      "output": "baac2b9a6df4d5a5"
+    },
+    "features.ki-rueckfrage.where": {
+      "source": "4ed0060ba6256bd6",
+      "output": "dae9b752f70e3d1c"
     },
     "features.ki-werkzeuge.details.p1": {
       "source": "2b0e3817a1252b11",
@@ -166332,6 +166716,38 @@
       "source": "eaa10a795753d17d",
       "output": "8efa078cd234ef09"
     },
+    "attention.chatQuestion.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "attention.chatQuestion.freeAnswer": {
+      "source": "96bc07fae1bd84ce",
+      "output": "08b83f8124a12ad7"
+    },
+    "attention.chatQuestion.freeAnswerLabel": {
+      "source": "386d23514ccd5b86",
+      "output": "7aecacc096a4e17c"
+    },
+    "attention.chatQuestion.freeAnswerPlaceholder": {
+      "source": "296cb82fa81a0933",
+      "output": "22f97787b6a65b92"
+    },
+    "attention.chatQuestion.hint": {
+      "source": "b7095d73fccd2f37",
+      "output": "4725ab4433ccb1ef"
+    },
+    "attention.chatQuestion.optionsLabel": {
+      "source": "375ecf6a7875421f",
+      "output": "f818e21c26915e9c"
+    },
+    "attention.chatQuestion.send": {
+      "source": "12dfc0a34c26603e",
+      "output": "8630a0dc25e2395a"
+    },
+    "attention.chatQuestion.wordsPlaceholder": {
+      "source": "2286a6817007a768",
+      "output": "1d5c9c104dbbea9f"
+    },
     "attention.conversation.intro": {
       "source": "d1684bfdc892fdaa",
       "output": "835aaaf960acafb4"
@@ -166347,6 +166763,10 @@
     "attention.item.addNote": {
       "source": "c9ec3d40812694e1",
       "output": "11dbbf8c0fd9a766"
+    },
+    "attention.item.answerInWords": {
+      "source": "99fe85239aaba1d5",
+      "output": "521ba6ab69ce57e4"
     },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
@@ -166391,6 +166811,10 @@
     "attention.item.notePlaceholderRequired": {
       "source": "827164448c6eeca9",
       "output": "3eb26a099ca27507"
+    },
+    "attention.item.obsoleteReason.chat_moved_on": {
+      "source": "533e8e42c3cb1cf0",
+      "output": "a5b924246d54b67b"
     },
     "attention.item.obsoleteReason.subject_changed": {
       "source": "1b73c9278a532cda",
@@ -177607,6 +178031,30 @@
     "features.ki-regeln.where": {
       "source": "5277dd5e1e580501",
       "output": "b879dcc022712cfe"
+    },
+    "features.ki-rueckfrage.details.p1": {
+      "source": "26ccd049d1a08442",
+      "output": "8a316e1b2b0d3338"
+    },
+    "features.ki-rueckfrage.details.p2": {
+      "source": "039438b66d45f390",
+      "output": "99ec26d473803109"
+    },
+    "features.ki-rueckfrage.details.p3": {
+      "source": "2e17ab28dde5ecaa",
+      "output": "2c8565c8ba1367a3"
+    },
+    "features.ki-rueckfrage.summary": {
+      "source": "614a8f27d7ae0bd8",
+      "output": "04f45faba77f5f68"
+    },
+    "features.ki-rueckfrage.title": {
+      "source": "aac5c95d44eae556",
+      "output": "00b7a8d33fe9d498"
+    },
+    "features.ki-rueckfrage.where": {
+      "source": "4ed0060ba6256bd6",
+      "output": "613364cd6bc09f8e"
     },
     "features.ki-werkzeuge.details.p1": {
       "source": "2b0e3817a1252b11",

@@ -70,7 +70,8 @@
       "withdrawn": "A pergunta foi retirada.",
       "superseded": "Uma execução mais recente assumiu o controle.",
       "subject_changed": "Não aprovado: uma das páginas foi alterada desde a solicitação.",
-      "workflow_ended": "A execução do fluxo de trabalho que fez a solicitação terminou antes."
+      "workflow_ended": "A execução do fluxo de trabalho que fez a solicitação terminou antes.",
+      "chat_moved_on": "A conversa continuou sem essa resposta."
     },
     "quotedNote": "“{note}”",
     "nonBlocking": "A tarefa continua em andamento enquanto esta pergunta estiver aberta.",
@@ -86,7 +87,8 @@
     "contextLabel": "Contexto",
     "workStateLabel": "Status do trabalho",
     "resumed": "O trabalho continua com esta resposta.",
-    "resumeFailed": "A resposta foi salva, mas não foi possível retomar o trabalho ({code}). A tarefa aguarda na fila e pode ser reiniciada por lá."
+    "resumeFailed": "A resposta foi salva, mas não foi possível retomar o trabalho ({code}). A tarefa aguarda na fila e pode ser reiniciada por lá.",
+    "answerInWords": "Responder apenas com estas palavras"
   },
   "option": {
     "accept": "Aprovar",
@@ -109,5 +111,15 @@
   "conversation": {
     "title": "Pergunta pendente deste chat",
     "intro": "A execução foi pausada e aguarda sua resposta. Assim que você responder, o fluxo continuará por aqui."
+  },
+  "chatQuestion": {
+    "optionsLabel": "Opções de resposta",
+    "freeAnswer": "Resposta própria",
+    "freeAnswerLabel": "Sua resposta",
+    "freeAnswerPlaceholder": "Escreva aqui se nenhuma das respostas servir.",
+    "wordsPlaceholder": "Escreva sua resposta aqui.",
+    "send": "Responder",
+    "cancel": "Cancelar",
+    "hint": "Você também pode simplesmente continuar escrevendo no chat abaixo; a pergunta será considerada obsoleta."
   }
 }

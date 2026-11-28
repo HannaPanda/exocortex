@@ -70,7 +70,8 @@
       "withdrawn": "Die Frage wurde zurückgezogen.",
       "superseded": "Ein neuerer Lauf hat übernommen.",
       "subject_changed": "Nicht freigegeben: eine der Seiten hatte sich seit der Frage geändert.",
-      "workflow_ended": "Der Workflow-Lauf, der gefragt hat, ist vorher zu Ende gegangen."
+      "workflow_ended": "Der Workflow-Lauf, der gefragt hat, ist vorher zu Ende gegangen.",
+      "chat_moved_on": "Im Chat ging es ohne diese Antwort weiter."
     },
     "quotedNote": "„{note}“",
     "nonBlocking": "Der Auftrag läuft weiter, während diese Frage offen ist.",
@@ -86,7 +87,8 @@
     "contextLabel": "Hintergrund",
     "workStateLabel": "Stand der Arbeit",
     "resumed": "Die Arbeit läuft mit dieser Antwort weiter.",
-    "resumeFailed": "Die Antwort ist gespeichert, aber die Arbeit ließ sich nicht fortsetzen ({code}). Der Auftrag wartet in der Warteschlange und lässt sich dort neu starten."
+    "resumeFailed": "Die Antwort ist gespeichert, aber die Arbeit ließ sich nicht fortsetzen ({code}). Der Auftrag wartet in der Warteschlange und lässt sich dort neu starten.",
+    "answerInWords": "Nur mit diesen Worten antworten"
   },
   "option": {
     "accept": "Abnehmen",
@@ -109,5 +111,15 @@
   "conversation": {
     "title": "Rückfrage aus diesem Chat",
     "intro": "Der Lauf hat angehalten und wartet auf deine Antwort. Sobald du antwortest, geht es hier weiter."
+  },
+  "chatQuestion": {
+    "optionsLabel": "Antwortmöglichkeiten",
+    "freeAnswer": "Eigene Antwort",
+    "freeAnswerLabel": "Deine Antwort",
+    "freeAnswerPlaceholder": "Schreib hier, wenn keine der Antworten passt.",
+    "wordsPlaceholder": "Schreib hier deine Antwort.",
+    "send": "Antworten",
+    "cancel": "Abbrechen",
+    "hint": "Du kannst auch einfach unten im Chat weiterschreiben, dann gilt die Frage als überholt."
   }
 }

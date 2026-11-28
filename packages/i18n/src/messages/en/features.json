@@ -1537,5 +1537,15 @@
       "p4": "On phones, the dialog fills the entire screen: first the list of groups, then the group itself, and “All settings” leads back to the list."
     },
     "where": "Account menu, “Settings” entry. Or Ctrl + K and type the name of the group."
+  },
+  "ki-rueckfrage": {
+    "title": "The AI asks clarifying questions, with clickable answers",
+    "summary": "If the AI needs a decision from you in chat, it asks a clarifying question and offers possible answers to choose from. A single click is enough, and the chat continues with your answer.",
+    "details": {
+      "p1": "If the AI cannot sensibly continue without you, for instance because two paths are open or a detail is missing, it pauses and asks. The question appears at the end of the chat, with the suggested answers below it. Whatever you click appears as your next message, with a small line above it indicating which question you answered, and the AI continues working with it.",
+      "p2": "If none of the answers fit, click “Custom answer” and write it in your own words. You can also simply continue typing at the bottom of the chat; the question is then considered obsolete and disappears.",
+      "p3": "The question is also listed under “Waiting for you” if you don’t have the chat open right now. Answering it there continues the chat in the exact same way. External agents ask such questions via the same interface; they read their answers there themselves."
+    },
+    "where": "In the AI area at the end of the chat as soon as the AI asks a question, and under “Waiting for you”."
   }
 }

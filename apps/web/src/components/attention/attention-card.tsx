@@ -44,6 +44,15 @@ const PRIMARY: ReadonlySet<string> = new Set<CataloguedAttentionOption>([
   'approve',
 ]);
 
+/**
+ * The free answer beside the offered options (issue #275): an agent's
+ * question takes words instead of a choice; a system item's options are
+ * effects, so one of them is always chosen.
+ */
+function takesWordsInstead(item: AttentionItem, noteOpen: boolean, note: string): boolean {
+  return !item.system && item.options.length > 0 && noteOpen && note.trim().length > 0;
+}
+
 function kindVariant(item: AttentionItem): 'destructive' | 'outline' | 'default' {
   if (item.kind === 'run_failed' || item.kind === 'conflict') return 'destructive';
   if (item.kind === 'review') return 'default';
@@ -101,6 +110,7 @@ export function AttentionCard({
     });
   };
   const missingNote = noteRequired && note.trim().length === 0;
+  const answerInWords = takesWordsInstead(item, noteOpen, note);
   const workItemHref =
     item.workItem === null
       ? null
@@ -187,6 +197,17 @@ export function AttentionCard({
                 </Button>
               ))
             )}
+            {answerInWords ? (
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={resolve.isPending}
+                onClick={() => submit(undefined)}
+                data-testid="attention-send-words"
+              >
+                {t('item.answerInWords')}
+              </Button>
+            ) : null}
             {!noteOpen && item.noteMode === 'optional' ? (
               <Button size="sm" variant="ghost" onClick={() => setNoteOpen(true)}>
                 {t('item.addNote')}
@@ -246,6 +267,7 @@ const OBSOLETE_REASONS = [
   'superseded',
   'subject_changed',
   'workflow_ended',
+  'chat_moved_on',
 ] as const;
 
 function obsoleteReason(reason: string | undefined): (typeof OBSOLETE_REASONS)[number] | null {

@@ -1537,5 +1537,15 @@
       "p4": "En el teléfono, la ventana ocupa toda la pantalla: primero la lista de grupos, luego el grupo, y «Todos los ajustes» te lleva de vuelta a la lista."
     },
     "where": "Menú de cuenta, elemento «Ajustes». O pulsa Strg + K y escribe el nombre del grupo."
+  },
+  "ki-rueckfrage": {
+    "title": "La IA pregunta, con opciones para hacer clic",
+    "summary": "Si la IA necesita que tomes una decisión en el chat, te hace una pregunta y ofrece las posibles respuestas como opciones. Basta con un clic para que el chat continúe con tu respuesta.",
+    "details": {
+      "p1": "Si la IA no puede continuar de forma sensata sin ti, por ejemplo porque hay dos caminos posibles o falta un dato, se detiene y pregunta. La pregunta aparece al final del chat y, debajo, las opciones que te sugiere. La que elijas aparecerá como tu siguiente mensaje, con una pequeña línea encima que indica qué pregunta has respondido, y la IA seguirá trabajando con ella.",
+      "p2": "Si ninguna opción te encaja, haz clic en «Respuesta propia» y redacta lo que quieras. También puedes escribir directamente abajo en el chat; en ese caso, la pregunta se considerará descartada y desaparecerá.",
+      "p3": "La pregunta también se muestra en «Esperando por ti», por si no tienes el chat abierto en ese momento. Si respondes desde allí, el chat continuará exactamente igual. Los agentes externos hacen estas preguntas a través de la misma interfaz; luego ellos mismos consultan las respuestas."
+    },
+    "where": "En el panel de IA al final del chat, en cuanto la IA hace una pregunta, y en «Esperando por ti»."
   }
 }

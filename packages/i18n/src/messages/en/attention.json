@@ -70,7 +70,8 @@
       "withdrawn": "The question was withdrawn.",
       "superseded": "A newer run took over.",
       "subject_changed": "Not approved: one of the pages had changed since the request.",
-      "workflow_ended": "The workflow run that asked ended earlier."
+      "workflow_ended": "The workflow run that asked ended earlier.",
+      "chat_moved_on": "The chat moved on without this answer."
     },
     "quotedNote": "“{note}”",
     "nonBlocking": "Work continues while this question is open.",
@@ -86,7 +87,8 @@
     "contextLabel": "Context",
     "workStateLabel": "Status of work",
     "resumed": "Work continues with this reply.",
-    "resumeFailed": "The reply was saved, but work could not be resumed ({code}). The work item is waiting in the queue and can be restarted there."
+    "resumeFailed": "The reply was saved, but work could not be resumed ({code}). The work item is waiting in the queue and can be restarted there.",
+    "answerInWords": "Answer only with these words"
   },
   "option": {
     "accept": "Accept",
@@ -109,5 +111,15 @@
   "conversation": {
     "title": "Follow-up question from this chat",
     "intro": "The run paused and is waiting for your reply. As soon as you reply, it will continue here."
+  },
+  "chatQuestion": {
+    "optionsLabel": "Options",
+    "freeAnswer": "Custom answer",
+    "freeAnswerLabel": "Your answer",
+    "freeAnswerPlaceholder": "Type here if none of the options fit.",
+    "wordsPlaceholder": "Type your answer here.",
+    "send": "Reply",
+    "cancel": "Cancel",
+    "hint": "You can also just keep typing in the chat below; the question will then be marked as obsolete."
   }
 }

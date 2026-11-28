@@ -1537,5 +1537,15 @@
       "p4": "Sur téléphone, la fenêtre remplit tout l’écran : d’abord la liste des groupes, puis le groupe choisi, et « Tous les paramètres » permet de revenir à la liste."
     },
     "where": "Menu du compte, entrée « Paramètres ». Ou Ctrl + K et taper le nom du groupe."
+  },
+  "ki-rueckfrage": {
+    "title": "L’IA te pose une question, avec des réponses à cliquer",
+    "summary": "Si l’IA a besoin d’une décision de ta part dans le chat, elle te pose une question et propose des options de réponse. Un simple clic suffit, et la discussion se poursuit avec ton choix.",
+    "details": {
+      "p1": "Si l’IA ne peut pas continuer sans toi, par exemple face à plusieurs choix possibles ou s’il manque une information, elle s’interrompt et te pose la question. Celle-ci s’affiche au bas du chat, suivie des réponses proposées. L’option sur laquelle tu cliques apparaît comme ton message suivant, précédée d’une petite ligne rappelant la question traitée, et l’IA reprend son travail.",
+      "p2": "Si aucune option ne convient, clique sur « Réponse personnalisée » pour formuler ta propre réponse. Tu peux aussi simplement continuer à écrire au bas du chat : la question sera alors considérée comme obsolète et disparaîtra.",
+      "p3": "La question s’affiche également sous « En attente de ton action » si le chat n’est pas ouvert. Y répondre depuis cet endroit relance la discussion de la même façon. Les agents externes posent ce type de questions via la même interface et consultent eux-mêmes les réponses fournies."
+    },
+    "where": "Dans le volet IA en bas du chat dès que l’IA pose une question, ainsi que sous « En attente de ton action »."
   }
 }

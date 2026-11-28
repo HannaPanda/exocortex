@@ -1537,5 +1537,15 @@
       "p4": "Op de telefoon vult het venster het hele scherm: eerst de lijst met groepen, dan de groep, en „Alle instellingen” brengt je terug naar de lijst."
     },
     "where": "Accountmenu, item „Instellingen”. Of Strg + K en de naam van de groep typen."
+  },
+  "ki-rueckfrage": {
+    "title": "De AI vraagt door, met antwoorden om op te klikken",
+    "summary": "Heeft de AI in de chat een beslissing van je nodig, dan stelt ze een vervolgvraag en biedt de mogelijke antwoorden als keuzes aan. Eén klik is genoeg en de chat gaat verder met jouw antwoord.",
+    "details": {
+      "p1": "Kan de AI zonder jou niet zinvol verdergaan, bijvoorbeeld omdat er twee opties openliggen of een gegeven ontbreekt, dan stopt ze en vraagt het je. De vraag staat onderaan de chat, met daaronder de antwoorden die ze voorstelt. Waar je op klikt, verschijnt als je volgende bericht, met een klein regeltje erboven over welke vraag je hebt beantwoord, en de AI werkt ermee verder.",
+      "p2": "Past geen van de antwoorden, dan klik je op „Eigen antwoord” en formuleer je het in je eigen woorden. Je kunt ook gewoon onderaan in de chat verder typen; dan vervalt de vraag en verdwijnt ze.",
+      "p3": "De vraag staat bovendien onder „Wacht op jou”, voor het geval je de chat op dat moment niet open hebt staan. Beantwoord je hem daar, dan gaat het in de chat op dezelfde manier verder. Externe agenten stellen zulke vragen via dezelfde interface; hun antwoorden lezen ze vervolgens zelf na."
+    },
+    "where": "In het AI-gedeelte onderaan de chat zodra de AI een vraag stelt, en onder „Wacht op jou”."
   }
 }

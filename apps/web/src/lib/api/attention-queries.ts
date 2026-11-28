@@ -8,6 +8,7 @@ import {
   type ResolveAttention,
 } from '@exocortex/contracts';
 
+import { aiQueryKeys } from './ai-queries';
 import { apiRequest } from './client';
 import { workItemKeys } from './work-item-queries';
 
@@ -80,7 +81,13 @@ export function useResolveAttention() {
       }),
     onSuccess: (response) => {
       void queryClient.invalidateQueries({ queryKey: attentionKeys.all });
-      const { workItem, workspaceId } = response.attentionItem;
+      const { workItem, workspaceId, run } = response.attentionItem;
+      // An answer that carried a chat on is in that chat now (issue #275).
+      if (run?.conversationId != null) {
+        void queryClient.invalidateQueries({
+          queryKey: aiQueryKeys.conversation(run.conversationId),
+        });
+      }
       if (workItem !== null) {
         void queryClient.invalidateQueries({ queryKey: workItemKeys.detail(workItem.id) });
         void queryClient.invalidateQueries({ queryKey: workItemKeys.all(workspaceId) });

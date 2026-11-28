@@ -1537,5 +1537,15 @@
       "p4": "Auf dem Telefon füllt das Fenster den ganzen Schirm: erst die Liste der Gruppen, dann die Gruppe, und „Alle Einstellungen“ führt zurück zur Liste."
     },
     "where": "Kontomenü, Eintrag „Einstellungen“. Oder Strg + K und den Namen der Gruppe tippen."
+  },
+  "ki-rueckfrage": {
+    "title": "Die KI fragt nach, mit Antworten zum Anklicken",
+    "summary": "Braucht die KI im Chat eine Entscheidung von dir, stellt sie eine Rückfrage und bietet die möglichen Antworten als Auswahl an. Ein Klick genügt, und der Chat geht mit deiner Antwort weiter.",
+    "details": {
+      "p1": "Kann die KI ohne dich nicht sinnvoll weitermachen, etwa weil zwei Wege offen sind oder eine Angabe fehlt, hält sie an und fragt. Die Frage steht am Ende des Chats, darunter die Antworten, die sie dir vorschlägt. Was du anklickst, erscheint als deine nächste Nachricht, mit einer kleinen Zeile darüber, welche Frage du beantwortet hast, und die KI arbeitet damit weiter.",
+      "p2": "Passt keine der Antworten, klickst du auf „Eigene Antwort“ und schreibst sie in eigenen Worten. Du kannst auch einfach unten im Chat weiterschreiben; dann gilt die Frage als überholt und verschwindet.",
+      "p3": "Die Frage steht außerdem unter „Wartet auf dich“, falls du den Chat gerade nicht offen hast. Beantwortest du sie dort, geht es genauso im Chat weiter. Externe Agenten stellen solche Fragen über dieselbe Schnittstelle; ihre Antworten lesen sie dann selbst nach."
+    },
+    "where": "Im KI-Bereich am Ende des Chats, sobald die KI eine Frage stellt, und unter „Wartet auf dich“."
   }
 }

@@ -1537,5 +1537,15 @@
       "p4": "Na telefonie okno wypełnia cały ekran: najpierw lista grup, potem sama grupa, a przycisk „Wszystkie ustawienia” przenosi z powrotem do listy."
     },
     "where": "Menu konta, pozycja „Ustawienia”. Albo Strg + K i wpisanie nazwy grupy."
+  },
+  "ki-rueckfrage": {
+    "title": "AI dopytuje z odpowiedziami do kliknięcia",
+    "summary": "Gdy AI w czacie potrzebuje twojej decyzji, zadaje pytanie doprecyzowujące i proponuje możliwe odpowiedzi do wyboru. Wystarczy jedno kliknięcie, a czat toczy się dalej z twoją odpowiedzią.",
+    "details": {
+      "p1": "Jeśli AI nie może sensownie kontynuować bez ciebie – na przykład dlatego, że są dwie możliwe ścieżki albo brakuje jakiejś informacji – zatrzymuje się i pyta. Pytanie pojawia się na końcu czatu, a pod nim sugerowane odpowiedzi. To, co klikniesz, pojawi się jako twoja kolejna wiadomość z małym dopiskiem informującym, na jakie pytanie odpowiadasz, a AI będzie kontynuować pracę.",
+      "p2": "Jeśli żadna z odpowiedzi nie pasuje, kliknij „Własna odpowiedź” i napisz ją własnymi słowami. Możesz też po prostu pisać dalej na dole czatu; wtedy pytanie zostanie uznane za nieaktualne i zniknie.",
+      "p3": "Pytanie znajduje się również w sekcji „Czeka na ciebie”, jeśli nie masz akurat otwartego czatu. Gdy odpowiesz na nie w tym miejscu, czat podejmie wątek w dokładnie ten sam sposób. Zewnętrzni agenci zadają takie pytania przez ten sam interfejs i sami odczytują odpowiedzi."
+    },
+    "where": "W sekcji AI na końcu czatu, gdy tylko AI zada pytanie, oraz w sekcji „Czeka na ciebie”."
   }
 }

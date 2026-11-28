@@ -70,7 +70,8 @@
       "withdrawn": "Pytanie zostało wycofane.",
       "superseded": "Nowszy przebieg przejął zadanie.",
       "subject_changed": "Nie zatwierdzono: jedna ze stron zmieniła się od czasu pytania.",
-      "workflow_ended": "Uruchomienie przepływu pracy, które zadało to pytanie, zakończyło się wcześniej."
+      "workflow_ended": "Uruchomienie przepływu pracy, które zadało to pytanie, zakończyło się wcześniej.",
+      "chat_moved_on": "Rozmowa na czacie była kontynuowana bez tej odpowiedzi."
     },
     "quotedNote": "„{note}”",
     "nonBlocking": "Zadanie jest kontynuowane, gdy to pytanie pozostaje otwarte.",
@@ -86,7 +87,8 @@
     "contextLabel": "Kontekst",
     "workStateLabel": "Stan prac",
     "resumed": "Prace są kontynuowane z tą odpowiedzią.",
-    "resumeFailed": "Odpowiedź została zapisana, ale nie udało się wznowić prac ({code}). Zadanie czeka w kolejce i można je tam uruchomić ponownie."
+    "resumeFailed": "Odpowiedź została zapisana, ale nie udało się wznowić prac ({code}). Zadanie czeka w kolejce i można je tam uruchomić ponownie.",
+    "answerInWords": "Odpowiedz tylko tymi słowami"
   },
   "option": {
     "accept": "Zaakceptuj",
@@ -109,5 +111,15 @@
   "conversation": {
     "title": "Pytanie z tego czatu",
     "intro": "Lauf został wstrzymany i czeka na twoją odpowiedź. Gdy odpowiesz, wszystko ruszy dalej."
+  },
+  "chatQuestion": {
+    "optionsLabel": "Opcje odpowiedzi",
+    "freeAnswer": "Własna odpowiedź",
+    "freeAnswerLabel": "Twoja odpowiedź",
+    "freeAnswerPlaceholder": "Napisz tutaj, jeśli żadna z odpowiedzi nie pasuje.",
+    "wordsPlaceholder": "Wpisz tutaj swoją odpowiedź.",
+    "send": "Odpowiedz",
+    "cancel": "Anuluj",
+    "hint": "Możesz też po prostu pisać dalej na czacie poniżej – wtedy pytanie zostanie uznane za nieaktualne."
   }
 }

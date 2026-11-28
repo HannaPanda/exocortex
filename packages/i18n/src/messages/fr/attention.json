@@ -70,7 +70,8 @@
       "withdrawn": "La question a été retirée.",
       "superseded": "Une exécution plus récente a pris le relais.",
       "subject_changed": "Non approuvé : l’une des pages a été modifiée depuis la demande.",
-      "workflow_ended": "L’exécution du workflow à l’origine de la demande s’est terminée entre-temps."
+      "workflow_ended": "L’exécution du workflow à l’origine de la demande s’est terminée entre-temps.",
+      "chat_moved_on": "Le chat a continué sans cette réponse."
     },
     "quotedNote": "« {note} »",
     "nonBlocking": "La tâche continue pendant que cette question reste en attente.",
@@ -86,7 +87,8 @@
     "contextLabel": "Contexte",
     "workStateLabel": "État du travail",
     "resumed": "Le travail reprend avec cette réponse.",
-    "resumeFailed": "La réponse est enregistrée, mais impossible de reprendre le travail ({code}). La tâche attend dans la file et peut y être relancée."
+    "resumeFailed": "La réponse est enregistrée, mais impossible de reprendre le travail ({code}). La tâche attend dans la file et peut y être relancée.",
+    "answerInWords": "Répondre uniquement avec ces mots"
   },
   "option": {
     "accept": "Valider",
@@ -109,5 +111,15 @@
   "conversation": {
     "title": "Question issue de ce chat",
     "intro": "L’exécution s’est arrêtée et attend ta réponse. Dès que tu auras répondu, la suite reprendra ici."
+  },
+  "chatQuestion": {
+    "optionsLabel": "Options de réponse",
+    "freeAnswer": "Autre réponse",
+    "freeAnswerLabel": "Ta réponse",
+    "freeAnswerPlaceholder": "Écris ici si aucune des réponses ne convient.",
+    "wordsPlaceholder": "Écris ta réponse ici.",
+    "send": "Répondre",
+    "cancel": "Annuler",
+    "hint": "Tu peux aussi simplement continuer à écrire en bas dans le chat, la question sera alors considérée comme obsolète."
   }
 }

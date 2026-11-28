@@ -1537,5 +1537,15 @@
       "p4": "No celular, a janela ocupa a tela inteira: primeiro a lista de grupos, depois o grupo, e “Todas as configurações” leva de volta à lista."
     },
     "where": "Menu da conta, item “Configurações”. Ou Strg + K e digitar o nome do grupo."
+  },
+  "ki-rueckfrage": {
+    "title": "A IA faz perguntas com respostas clicáveis",
+    "summary": "Se a IA precisar de uma decisão sua no chat, ela faz uma pergunta e oferece as respostas possíveis como opções. Basta um clique para o chat continuar com a sua resposta.",
+    "details": {
+      "p1": "Se a IA não puder continuar de forma útil sem você, por exemplo porque há dois caminhos abertos ou falta uma informação, ela para e pergunta. A pergunta fica no final do chat, com as respostas sugeridas logo abaixo. O que você clicar aparece como a sua próxima mensagem, com uma linha discreta acima indicando qual pergunta você respondeu, e a IA segue o trabalho a partir daí.",
+      "p2": "Se nenhuma das respostas servir, clique em „Resposta própria“ e escreva com as suas próprias palavras. Você também pode simplesmente continuar digitando no campo de mensagem do chat; nesse caso, a pergunta é considerada desatualizada e desaparece.",
+      "p3": "A pergunta também aparece em „Aguardando você“, caso você não esteja com o chat aberto no momento. Ao responder por lá, o chat continua exatamente da mesma forma. Agentes externos fazem essas perguntas pela mesma interface e consultam as respostas por conta própria."
+    },
+    "where": "Na área da IA, no final do chat, assim que a IA faz uma pergunta, e em „Aguardando você“."
   }
 }

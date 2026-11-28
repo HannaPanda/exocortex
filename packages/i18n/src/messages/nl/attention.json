@@ -70,7 +70,8 @@
       "withdrawn": "De vraag is ingetrokken.",
       "superseded": "Een nieuwere sessie heeft het overgenomen.",
       "subject_changed": "Niet goedgekeurd: een van de pagina’s was veranderd sinds de vraag.",
-      "workflow_ended": "De workflow-uitvoering die de vraag stelde, is al beëindigd."
+      "workflow_ended": "De workflow-uitvoering die de vraag stelde, is al beëindigd.",
+      "chat_moved_on": "In de chat is al verdergegaan zonder dit antwoord."
     },
     "quotedNote": "„{note}”",
     "nonBlocking": "De opdracht loopt door zolang deze vraag openstaat.",
@@ -86,7 +87,8 @@
     "contextLabel": "Achtergrond",
     "workStateLabel": "Status van het werk",
     "resumed": "Het werk gaat door met dit antwoord.",
-    "resumeFailed": "Het antwoord is opgeslagen, maar het werk kon niet worden voortgezet ({code}). De opdracht staat in de wachtrij en kan daar opnieuw worden gestart."
+    "resumeFailed": "Het antwoord is opgeslagen, maar het werk kon niet worden voortgezet ({code}). De opdracht staat in de wachtrij en kan daar opnieuw worden gestart.",
+    "answerInWords": "Alleen met deze woorden antwoorden"
   },
   "option": {
     "accept": "Goedkeuren",
@@ -109,5 +111,15 @@
   "conversation": {
     "title": "Vraag uit deze chat",
     "intro": "De run is gepauzeerd en wacht op jouw antwoord. Zodra je antwoordt, gaat het hier weer verder."
+  },
+  "chatQuestion": {
+    "optionsLabel": "Antwoordopties",
+    "freeAnswer": "Eigen antwoord",
+    "freeAnswerLabel": "Jouw antwoord",
+    "freeAnswerPlaceholder": "Typ hier als geen van de antwoorden past.",
+    "wordsPlaceholder": "Typ hier je antwoord.",
+    "send": "Antwoorden",
+    "cancel": "Annuleren",
+    "hint": "Je kunt ook gewoon hieronder verdergaan in de chat, dan vervalt deze vraag."
   }
 }
