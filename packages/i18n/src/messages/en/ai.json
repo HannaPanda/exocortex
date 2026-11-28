@@ -190,6 +190,7 @@
     "reasoningTitle": "Thought process",
     "activityTitle": "Activity",
     "live": "running",
+    "liveToolCount": "running · {count, plural, one {# tool} other {# tools}}",
     "toolCount": "{count, plural, one {# tool} other {# tools}}",
     "notStored": "The thought process is not saved and will be gone after reloading."
   },

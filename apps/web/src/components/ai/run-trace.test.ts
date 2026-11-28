@@ -1,12 +1,38 @@
 import { describe, expect, it } from 'vitest';
 
+import { type AiConversationMessage } from '@exocortex/contracts';
+
 import {
   appendReasoning,
   appendToolEvent,
   hasReasoning,
+  matchToolResults,
   type RunTraceStep,
+  toolCallCount,
   toolEntries,
+  toolResultsByRun,
 } from './run-trace';
+
+function message(
+  id: string,
+  role: AiConversationMessage['role'],
+  runId: string | null,
+  toolName: string | null = null,
+): AiConversationMessage {
+  return {
+    id,
+    conversationId: 'c1',
+    role,
+    content: `${id} content`,
+    toolName,
+    toolCallId: toolName === null ? null : `call-${id}`,
+    isSummary: false,
+    superseded: false,
+    runId,
+    attachments: [],
+    createdAt: '2026-11-28T10:00:00.000Z',
+  };
+}
 
 describe('run trace', () => {
   it('continues the thinking of one turn and opens a new step for the next', () => {
@@ -107,5 +133,76 @@ describe('run trace', () => {
     });
     expect(hasReasoning(toolsOnly)).toBe(false);
     expect(hasReasoning(appendReasoning(toolsOnly, 1, 'Hm.'))).toBe(true);
+  });
+
+  it('hangs each stored result under the line that announced its call (#273)', () => {
+    let steps: RunTraceStep[] = [];
+    for (const toolName of ['exo_search', 'exo_page_read', 'exo_search']) {
+      steps = appendToolEvent(steps, 0, {
+        toolName,
+        status: 'succeeded',
+        target: null,
+        subject: null,
+      });
+    }
+    steps = appendToolEvent(steps, 1, {
+      toolName: 'exo_page_write',
+      status: 'started',
+      target: null,
+      subject: null,
+    });
+    const results = [
+      message('m1', 'tool', 'r1', 'exo_search'),
+      message('m2', 'tool', 'r1', 'exo_page_read'),
+      message('m3', 'tool', 'r1', 'exo_search'),
+      message('m4', 'tool', 'r1', 'exo_web_fetch'),
+    ];
+
+    const matched = matchToolResults(steps, results);
+    expect(steps.map((step) => matched.byStep.get(step.key)?.id ?? null)).toEqual([
+      'm1',
+      'm2',
+      'm3',
+      null,
+    ]);
+    expect(matched.rest.map((result) => result.id)).toEqual(['m4']);
+  });
+
+  it('leaves every result on its own once the trace is gone', () => {
+    const results = [message('m1', 'tool', 'r1', 'exo_search')];
+    const matched = matchToolResults([], results);
+    expect(matched.byStep.size).toBe(0);
+    expect(matched.rest).toEqual(results);
+    expect(toolCallCount([], results)).toBe(1);
+  });
+
+  it('collects the tool results per run and leaves older rows without a run alone', () => {
+    const byRun = toolResultsByRun([
+      message('u1', 'user', null),
+      message('a1', 'assistant', 'r1'),
+      message('t1', 'tool', 'r1', 'exo_search'),
+      message('t2', 'tool', 'r2', 'exo_search'),
+      message('t3', 'tool', 'r1', 'exo_page_read'),
+      message('t4', 'tool', null, 'exo_search'),
+    ]);
+    expect([...byRun.keys()]).toEqual(['r1', 'r2']);
+    expect(byRun.get('r1')?.map((result) => result.id)).toEqual(['t1', 't3']);
+  });
+
+  it('counts a call once, not a retry, and not again for its result', () => {
+    let steps: RunTraceStep[] = [];
+    steps = appendToolEvent(steps, 0, {
+      toolName: 'exo_search',
+      status: 'succeeded',
+      target: null,
+      subject: null,
+    });
+    steps = appendToolEvent(steps, 0, {
+      toolName: '',
+      status: 'retried',
+      target: null,
+      subject: null,
+    });
+    expect(toolCallCount(steps, [message('t1', 'tool', 'r1', 'exo_search')])).toBe(1);
   });
 });

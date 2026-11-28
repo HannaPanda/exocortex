@@ -217,9 +217,10 @@ What is deliberately still missing is listed under
   a PDF brings the attachment tools, and the run is told by name what
   it was not offered and how to open it; one setting switches it back to the
   keywords without a deploy (ADR-060, ADR-089)
-- the model's live thinking and its tool calls, in order, above the answer
-  that is being written: shown only when the model streams reasoning, only to
-  the person who asked, and stored nowhere (ADR-087)
+- the model's live thinking, its tool calls and their results, in order,
+  under one folded line above the answer that says while the run is still
+  working: thinking shown only when the model streams reasoning, only to the
+  person who asked, and stored nowhere (ADR-087, issue #273)
 - provider routing as configuration: a request only goes to the providers
   whose window can take it (ADR-032), and among those OpenRouter sorts by
   throughput, latency or price, skips or insists on providers, as one

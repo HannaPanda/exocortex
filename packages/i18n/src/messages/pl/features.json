@@ -1014,13 +1014,13 @@
   },
   "gedankengang": {
     "title": "Podgląd procesu myślenia AI",
-    "summary": "Podczas generowania odpowiedzi widzisz nad nią, o czym myśli model i jakie narzędzia wywołuje – w kolejności, w jakiej to się odbywa. Wyświetlane jest tylko to, co model rzeczywiście przekazuje.",
+    "summary": "Nad każdą odpowiedzią znajduje się zwinięty wiersz, pod którym kryje się wszystko, co model przemyślał i wywołał po drodze, w kolejności zdarzeń. Dzięki temu czat pozostaje przejrzysty, a ty nadal widzisz, że AI wciąż pracuje i co dokładnie robi.",
     "details": {
-      "p1": "Gdy model udostępnia swój proces myślowy, pojawia się on na żywo nad odpowiedzią, a po nim wywołania narzędzi wraz z ich statusem: w toku, zakończone, nieudane lub odrzucone. Jeśli proces myślowy nie jest dostępny, sekcja nazywa się „Aktywności” i pokazuje tylko narzędzia. W przypadku braku obu sekcja w ogóle się nie wyświetla.",
-      "p2": "Gdy odpowiedź jest gotowa, sekcja zwija się i pozostaje nad odpowiedzią do momentu zadania kolejnego pytania. Kliknięcie nagłówka pozwala rozwinąć ją ponownie.",
-      "p3": "Proces myślowy widzisz tylko ty – nie jest on widoczny dla innych członków obszaru roboczego. Nigdzie się go nie zapisuje i znika po odświeżeniu strony. To, jakie narzędzia zostały wywołane podczas danego uruchomienia, można natomiast sprawdzić w widoku uruchomień. Zakres namysłu modelu ustawia się za pomocą poziomu myślenia obok wyboru modelu."
+      "p1": "Na każdą odpowiedź przypada dokładnie jeden wiersz. Jeśli model udostępnia swój proces myślowy, wiersz nazywa się „Tok myślenia”, w przeciwnym razie „Aktywności”; jeśli nie ma ani myśli, ani wywołań narzędzi, wiersz w ogóle się nie pojawia. Obok widnieje informacja, ile narzędzi wywołano, a dopóki AI wciąż pracuje, kręci się tam mały wskaźnik ładowania z podpisem „działa”.",
+      "p2": "Kliknięciem w wiersz rozwiniesz go, nawet w trakcie działania: zobaczysz wtedy tok myślenia na żywo, a pod nim wywołania narzędzi wraz z ich statusem (działa, ukończono, niepowodzenie lub odrzucono). Pod każdym wywołaniem możesz osobno rozwinąć odpowiedź danego narzędzia. Sama odpowiedź nigdy nie znajduje się w tej sekcji — pozostaje zawsze widoczna poniżej.",
+      "p3": "Tok myślenia widzisz tylko ty, a nie inni członkowie obszaru roboczego. Nie jest nigdzie zapisywany i znika po przeładowaniu strony; wyniki narzędzi pozostają natomiast pod wierszem, a wywołania danego przebiegu można sprawdzić również w widoku przebiegu. To, jak intensywnie model myśli, ustawisz za pomocą poziomu myślenia obok wyboru modelu."
     },
-    "where": "W sekcji AI nad odpowiedzią podczas jej generowania, a później w postaci zwiniętej nad nią."
+    "where": "W panelu AI jako zwinięty wiersz bezpośrednio nad każdą odpowiedzią."
   },
   "automation-fehlermeldung": {
     "title": "Wiadomość, gdy automatyzacja przestaje działać",

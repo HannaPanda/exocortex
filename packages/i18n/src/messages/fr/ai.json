@@ -190,6 +190,7 @@
     "reasoningTitle": "Raisonnement",
     "activityTitle": "Activités",
     "live": "en cours",
+    "liveToolCount": "en cours · {count, plural, one {# outil} many {# outils} other {# outils}}",
     "toolCount": "{count, plural, one {# outil} many {# outils} other {# outils}}",
     "notStored": "Le raisonnement n’est pas enregistré et disparaîtra après le rechargement."
   },

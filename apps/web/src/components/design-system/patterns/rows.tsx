@@ -2,7 +2,11 @@
 
 import * as React from 'react';
 
-import type { DocumentTreeNode, SavedQueryDisplay } from '@exocortex/contracts';
+import type {
+  AiConversationMessage,
+  DocumentTreeNode,
+  SavedQueryDisplay,
+} from '@exocortex/contracts';
 import { Button } from '@exocortex/ui';
 
 import { RunActivity } from '@/components/ai/run-activity';
@@ -472,22 +476,36 @@ export function RunProgressPattern() {
         id="ki-fortschritt-spur"
         title="Gedankengang und Aktivitäten"
         source="apps/web/src/components/ai/run-trace-view.tsx"
-        note="Nur was wirklich ankam: „Gedankengang“, wenn das Modell Reasoning streamt, sonst „Aktivitäten“, ohne beides gar nichts. Offen, solange der Lauf läuft, danach zugeklappt über der Antwort. Außerhalb der Live-Region, damit ein Screenreader das Denken nicht Wort für Wort vorliest."
+        note="Eine Zeile pro Lauf, zugeklappt über der Antwort, auch solange der Lauf läuft: dann dreht sich der Lader (unter reduzierter Bewegung steht er still) und daneben steht „läuft“. Darin stehen Denken, Werkzeugaufrufe und, unter jedem Aufruf aufklappbar, was das Werkzeug geantwortet hat. Die Antwort selbst steht nie darin. „Gedankengang“ nur, wenn das Modell Reasoning streamt, sonst „Aktivitäten“, ohne beides gar nichts. Außerhalb der Live-Region, damit ein Screenreader das Denken nicht Wort für Wort vorliest."
       >
         <DsStates>
-          <DsState label="Läuft, mit Gedankengang">
+          <DsState label="Läuft">
             <div className="w-[260px] rounded-md bg-surface p-3">
               <RunTraceView steps={FIXTURE_TRACE_LIVE} live />
             </div>
           </DsState>
           <DsState label="Fertig, zugeklappt">
             <div className="w-[260px] rounded-md bg-surface p-3">
-              <RunTraceView steps={FIXTURE_TRACE_DONE} live={false} />
+              <RunTraceView
+                steps={FIXTURE_TRACE_DONE}
+                live={false}
+                results={FIXTURE_TRACE_RESULTS}
+              />
             </div>
           </DsState>
-          <DsState label="Nur Werkzeuge">
+          <DsState label="Aufgeklappt">
             <div className="w-[260px] rounded-md bg-surface p-3">
-              <RunTraceView steps={FIXTURE_TRACE_TOOLS} live={false} />
+              <RunTraceView
+                steps={FIXTURE_TRACE_DONE}
+                live={false}
+                results={FIXTURE_TRACE_RESULTS}
+                defaultOpen
+              />
+            </div>
+          </DsState>
+          <DsState label="Nur Werkzeuge, nach dem Neuladen">
+            <div className="w-[260px] rounded-md bg-surface p-3">
+              <RunTraceView steps={[]} live={false} results={FIXTURE_TRACE_RESULTS} defaultOpen />
             </div>
           </DsState>
         </DsStates>
@@ -536,21 +554,32 @@ const FIXTURE_TRACE_LIVE: readonly RunTraceStep[] = [
   },
 ];
 
-const FIXTURE_TRACE_TOOLS: readonly RunTraceStep[] = [
-  {
-    kind: 'tool',
-    key: 't1',
-    entry: { key: 't1', toolName: 'exo_search', status: 'succeeded', target: null, subject: null },
-  },
-  {
-    kind: 'tool',
-    key: 't2',
-    entry: {
-      key: 't2',
-      toolName: 'exo_page_write',
-      status: 'failed',
-      target: 'document:k2',
-      subject: null,
-    },
-  },
+function fixtureToolResult(id: string, toolName: string, content: string): AiConversationMessage {
+  return {
+    id,
+    conversationId: 'ds-chat',
+    role: 'tool',
+    content,
+    toolName,
+    toolCallId: `call-${id}`,
+    isSummary: false,
+    superseded: false,
+    runId: 'ds-run',
+    attachments: [],
+    // A fixed instant, never computed while the module loads (see fixtures.ts).
+    createdAt: '2026-11-28T10:00:00.000Z',
+  };
+}
+
+const FIXTURE_TRACE_RESULTS: readonly AiConversationMessage[] = [
+  fixtureToolResult(
+    'ds-result-1',
+    'exo_page_read',
+    '# Kapitel 2\n\n## Gliederung\n\n## Quellen\n\n## Offene Fragen',
+  ),
+  fixtureToolResult(
+    'ds-result-2',
+    'exo_web_fetch',
+    'Abgelehnt: In diesem Lauf darf die KI keine Webseiten lesen.',
+  ),
 ];

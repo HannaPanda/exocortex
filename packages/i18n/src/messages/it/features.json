@@ -1014,13 +1014,13 @@
   },
   "gedankengang": {
     "title": "Guarda come pensa l’IA",
-    "summary": "Mentre una risposta prende forma, vedi sopra di essa a cosa sta pensando il modello e quali strumenti chiama, nell’ordine in cui accade. Viene mostrato solo ciò che il modello fornisce effettivamente.",
+    "summary": "Sopra ogni risposta si trova una riga compressa che racchiude tutto ciò a cui il modello ha pensato e che ha richiamato lungo il percorso, nell’ordine in cui è avvenuto. In questo modo la chat resta ordinata, e puoi comunque vedere che l’IA è ancora al lavoro e cosa sta facendo.",
     "details": {
-      "p1": "Se il modello fornisce il proprio ragionamento, questo appare in tempo reale sopra la risposta, seguito dalle chiamate degli strumenti con il relativo stato: in corso, completato, non riuscito o rifiutato. Se non c’è alcun ragionamento, la sezione si chiama «Attività» e mostra solo gli strumenti. Se mancano entrambi, non appare alcuna sezione.",
-      "p2": "Una volta completata la risposta, la sezione si comprime e rimane sopra la risposta finché non poni la domanda successiva. Con un clic sul titolo puoi espanderla di nuovo.",
-      "p3": "Il ragionamento lo vedi solo tu, non gli altri membri dell’area di lavoro. Non viene salvato da nessuna parte e scompare dopo aver ricaricato. Gli strumenti chiamati durante un’esecuzione restano invece consultabili nella vista dell’esecuzione. Puoi regolare quanto a fondo pensa il modello con il livello di pensiero accanto alla selezione del modello."
+      "p1": "Per ogni risposta c’è esattamente una riga. Se il modello include il proprio ragionamento, si chiama «Ragionamento», altrimenti «Attività»; se non ci sono né pensieri né chiamate di strumenti, la riga non compare. Accanto è indicato quanti strumenti sono stati chiamati e, finché l’IA è ancora al lavoro, lì gira una piccola animazione di caricamento con la dicitura «in corso».",
+      "p2": "Con un clic sulla riga puoi espanderla, anche durante l’esecuzione: vedrai così il ragionamento in tempo reale, seguito dalle chiamate degli strumenti con il rispettivo stato (in corso, completato, non riuscito o rifiutato). Sotto ogni chiamata puoi espandere singolarmente la risposta restituita dallo strumento. La risposta vera e propria non si trova mai in quest’area, ma rimane sempre visibile sotto.",
+      "p3": "Il ragionamento è visibile solo a te, non agli altri membri dell’area di lavoro. Non viene salvato da nessuna parte e scompare dopo aver ricaricato la pagina; i risultati degli strumenti restano invece sotto la riga, e ciò che un’esecuzione ha richiamato si può consultare anche nella vista dell’esecuzione. Puoi regolare quanto a lungo pensa il modello impostando il livello di riflessione accanto alla selezione del modello."
     },
-    "where": "Nell’area IA sopra la risposta mentre viene generata, poi compressa sopra di essa."
+    "where": "Nell’area IA come riga compressa direttamente sopra ogni risposta."
   },
   "automation-fehlermeldung": {
     "title": "Messaggio quando un’automazione smette di funzionare",

@@ -190,6 +190,7 @@
     "reasoningTitle": "Gedankengang",
     "activityTitle": "Aktivitäten",
     "live": "läuft",
+    "liveToolCount": "läuft · {count, plural, one {# Werkzeug} other {# Werkzeuge}}",
     "toolCount": "{count, plural, one {# Werkzeug} other {# Werkzeuge}}",
     "notStored": "Der Gedankengang wird nicht gespeichert und ist nach dem Neuladen weg."
   },

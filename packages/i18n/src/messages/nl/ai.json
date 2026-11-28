@@ -190,6 +190,7 @@
     "reasoningTitle": "Redenering",
     "activityTitle": "Activiteiten",
     "live": "bezig",
+    "liveToolCount": "bezig · {count, plural, one {# tool} other {# tools}}",
     "toolCount": "{count, plural, one {# tool} other {# tools}}",
     "notStored": "De redenering wordt niet opgeslagen en is na het vernieuwen verdwenen."
   },

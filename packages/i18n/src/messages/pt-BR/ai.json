@@ -190,6 +190,7 @@
     "reasoningTitle": "Linha de raciocínio",
     "activityTitle": "Atividades",
     "live": "em execução",
+    "liveToolCount": "em execução · {count, plural, one {# ferramenta} many {# ferramentas} other {# ferramentas}}",
     "toolCount": "{count, plural, one {# ferramenta} many {# ferramentas} other {# ferramentas}}",
     "notStored": "A linha de raciocínio não é salva e sumirá após recarregar."
   },

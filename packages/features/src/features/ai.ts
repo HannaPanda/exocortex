@@ -78,7 +78,7 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     id: 'gedankengang',
     area: 'ki',
     since: '2026-10-14',
-    references: ['#195', 'ADR-087'],
+    references: ['#195', '#273', 'ADR-087'],
     ui: {},
   }),
   defineFeature({

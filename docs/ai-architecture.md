@@ -1375,7 +1375,9 @@ container.
    on sockets subscribed to the run's workspace. It is never written to the
    run row, the timeline or a log, and nothing replays it. The panel shows it
    with the tool calls in order as the run's trace (`run-trace-view.tsx`),
-   open while the run is live and folded beside the answer afterwards.
+   one folded line above the answer, live or not (issue #273): while the run
+   works the line turns a loader (still under reduced motion) and says
+   "läuft", and opening it shows the thinking as it streams.
    Reasoning is not passed back to the provider on the next turn: neither
    endpoint needs it for the tool loop, and on Cline doing so suppressed the
    next turn's reasoning.
@@ -1400,7 +1402,19 @@ screen has to be taken back once it is over (issue #242):
   stored message that says the same, matched in order
   (`buildStreamingMessages` in `panel-view.ts`). The trace stands once, above
   the run's first stored answer, as a sibling in the transcript's one keyed
-  list, so it folds where it stands when the run ends.
+  list, so it keeps its state where it stands when the run ends.
+- **One folded section per run (issue #273).** A run's stored tool results
+  do not stand between the parts of its answer: `toolResultsByRun`
+  (`run-trace.ts`) takes every `tool` message with a `runId` out of the
+  transcript's flow and hands it to that run's section, where
+  `matchToolResults` hangs each under the trace line that announced its
+  call (the oldest unclaimed result of the same tool, the order the worker
+  stores them in). After a reload there is no trace (ADR-087), so the
+  section is "Aktivitäten" with the results as their own toggles. The
+  section is folded by default, live or not, and only the run's thinking,
+  calls and results are in it; the answer's own text, the interim turns
+  included, always stays in the transcript. A tool result without a run
+  (older rows) keeps its own toggle where it stood.
 - **Settled Markdown is parsed once.** While an answer streams,
   `splitSettledMarkdown` (`streaming-markdown.ts`) cuts it where a block is
   over for good (a blank line that something new has followed, outside a

@@ -8,7 +8,7 @@ import { type AiConversationMessage, type AiRunWrittenPages } from '@exocortex/c
 import { ChatMessage } from './chat-message';
 import { summaryFollows } from './panel-view';
 import { RunChangesLine } from './run-changes-line';
-import { type RunTraceStep } from './run-trace';
+import { type RunTraceStep, toolResultsByRun } from './run-trace';
 import { RunTraceView } from './run-trace-view';
 
 /** A run's thinking and tool calls (issue #195), live or folded after it ended. */
@@ -57,10 +57,14 @@ export interface TranscriptProps {
  * summary, which is how it is told apart here: the first message below such a
  * boundary is that summary.
  *
- * Everything is one keyed list (issue #242). The trace stands once, above the
- * run's first stored answer, or after everything stored while the run has
- * none yet; being a sibling of the messages, it keeps its state (folded,
- * scrolled) when it moves there and when the run ends. A turn still arriving
+ * Everything is one keyed list (issue #242). Each run gets one folded
+ * section (issue #273) holding what it did on the way: the live trace for the
+ * run this tab watched, and the stored tool results of every run, which used
+ * to stand as separate toggles between the parts of the answer. The section
+ * stands once, above the run's first stored answer, or after everything
+ * stored while the run has none yet; being a sibling of the messages, it
+ * keeps its state (folded, scrolled) when it moves there and when the run
+ * ends. The answer's own text is never folded into it. A turn still arriving
  * comes last and gives way to the stored message that says the same.
  */
 export function Transcript({
@@ -75,11 +79,19 @@ export function Transcript({
 }: TranscriptProps) {
   const items: React.ReactElement[] = [];
   const writesByRun = new Map(runWrites.map((writes) => [writes.runId, writes]));
-  const traceElement =
-    trace === null ? null : (
-      <RunTraceView key={`trace:${trace.runId}`} steps={trace.steps} live={trace.live} />
+  const resultsByRun = toolResultsByRun(messages);
+  const sectionFor = (runId: string): React.ReactElement => {
+    const watched = trace !== null && trace.runId === runId ? trace : null;
+    return (
+      <RunTraceView
+        key={`trace:${runId}`}
+        steps={watched?.steps ?? []}
+        live={watched?.live ?? false}
+        results={resultsByRun.get(runId)}
+      />
     );
-  let tracePlaced = false;
+  };
+  const placed = new Set<string>();
 
   messages.forEach((message, index) => {
     const next = messages[index + 1] ?? null;
@@ -87,16 +99,15 @@ export function Transcript({
     // the end of the transcript, and the next message arrives underneath it.
     const boundary = message.superseded && (next === null || !next.superseded);
 
-    if (
-      traceElement !== null &&
-      !tracePlaced &&
-      message.role === 'assistant' &&
-      message.runId === trace?.runId
-    ) {
-      items.push(traceElement);
-      tracePlaced = true;
+    if (message.runId !== null && message.role !== 'user' && !placed.has(message.runId)) {
+      items.push(sectionFor(message.runId));
+      placed.add(message.runId);
     }
-    items.push(<ChatMessage key={message.id} message={message} />);
+    // A run's tool result lives in its section; an older one without a run
+    // keeps its own toggle here.
+    if (message.role !== 'tool' || message.runId === null) {
+      items.push(<ChatMessage key={message.id} message={message} />);
+    }
     const writes = message.runId === null ? undefined : writesByRun.get(message.runId);
     if (writes !== undefined && next?.runId !== message.runId) {
       items.push(
@@ -119,7 +130,7 @@ export function Transcript({
   });
 
   items.push(...after);
-  if (traceElement !== null && !tracePlaced) items.push(traceElement);
+  if (trace !== null && !placed.has(trace.runId)) items.push(sectionFor(trace.runId));
   streaming.forEach((message, index) => {
     items.push(
       <ChatMessage

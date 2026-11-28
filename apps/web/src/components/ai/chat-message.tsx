@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import { type AiConversationMessage } from '@exocortex/contracts';
-import { Badge, cn, Tooltip, TooltipContent, TooltipTrigger } from '@exocortex/ui';
+import { Badge, Tooltip, TooltipContent, TooltipTrigger } from '@exocortex/ui';
 
 import { runInspectorShortHref } from '@/components/runs/run-links';
 
@@ -198,15 +198,24 @@ function ToolMessage({ message }: { message: AiConversationMessage }) {
         )}
         {t('showToolResult', { tool: message.toolName ?? t('toolFallback') })}
       </button>
-      {expanded ? (
-        <p
-          className={cn(
-            'mt-1 rounded-md border border-border bg-card p-2 whitespace-pre-wrap break-words',
-          )}
-        >
-          {message.content}
-        </p>
-      ) : null}
+      {expanded ? <ToolResultContent content={message.content} /> : null}
     </div>
+  );
+}
+
+/**
+ * What a tool answered, as the model read it: monospace, never formatted.
+ * Shared with the run's folded section, where a result unfolds under the line
+ * of the call that produced it (issue #273).
+ */
+export function ToolResultContent({ content, id }: { content: string; id?: string }) {
+  return (
+    <p
+      id={id}
+      className="mt-1 rounded-md border border-border bg-card p-2 font-mono text-xs whitespace-pre-wrap break-words"
+      data-testid="ai-tool-result"
+    >
+      {content}
+    </p>
   );
 }

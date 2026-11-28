@@ -1014,13 +1014,13 @@
   },
   "gedankengang": {
     "title": "Watch the AI think",
-    "summary": "While an answer is being generated, you can see above it what the model is thinking and which tools it is calling, in the order it happens. Only what the model actually provides is shown.",
+    "summary": "Above each response is a collapsed line holding everything the model pondered and called along the way, in the order it happened. This keeps the chat calm while still showing you that the AI is working and what it is doing.",
     "details": {
-      "p1": "If the model provides its reasoning, it appears live above the answer, followed by tool calls with their status: running, done, failed, or rejected. If no reasoning is provided, the section is called “Activities” and only shows the tools. If neither is available, there is no section at all.",
-      "p2": "Once the answer is ready, the section collapses and stays above the answer until you ask the next question. You can expand it again by clicking the heading.",
-      "p3": "Only you see the reasoning, not other members of the workspace. It isn’t saved anywhere and disappears after reloading. Which tools a run called, however, remains readable in the run view. You can adjust how much the model thinks with the thinking level next to the model selection."
+      "p1": "There is exactly one line per response. If the model provides its thought process, it is called “Thought process”, otherwise “Activity”; if there are neither thoughts nor tool calls, there is no line at all. Next to it, you can see how many tools were called, and as long as the AI is still working, a small loader spins there along with the status “running”.",
+      "p2": "Clicking the line expands it, even mid-run: you then see the thought process live, followed by the tool calls with their status (running, completed, failed, or rejected). Under each call, you can individually expand what the tool returned. The response itself is never inside this section; it always stays visible below it.",
+      "p3": "Only you see the thought process, not other workspace members. It is not saved anywhere and disappears after reloading; tool results, however, remain under the line, and what a run called can also be reviewed in the run view. You can adjust how much the model thinks using the reasoning effort next to the model selector."
     },
-    "where": "In the AI section above the answer while it is being generated, then collapsed above it."
+    "where": "In the AI pane as a collapsed line directly above each response."
   },
   "automation-fehlermeldung": {
     "title": "Mail when an automation stops running",

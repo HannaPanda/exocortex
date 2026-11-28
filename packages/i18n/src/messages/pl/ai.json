@@ -190,6 +190,7 @@
     "reasoningTitle": "Tok myślenia",
     "activityTitle": "Aktywności",
     "live": "działa",
+    "liveToolCount": "działa · {count, plural, one {# narzędzie} few {# narzędzia} many {# narzędzi} other {# narzędzia}}",
     "toolCount": "{count, plural, one {# narzędzie} few {# narzędzia} many {# narzędzi} other {# narzędzia}}",
     "notStored": "Tok myślenia nie jest zapisywany i zniknie po przeładowaniu strony."
   },

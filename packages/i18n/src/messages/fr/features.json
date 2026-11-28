@@ -1014,13 +1014,13 @@
   },
   "gedankengang": {
     "title": "Voir l’IA réfléchir",
-    "summary": "Pendant qu’une réponse se génère, tu vois au-dessus d’elle ce que le modèle pense et les outils qu’il appelle, dans l’ordre où cela se produit. Seul ce que le modèle fournit réellement est affiché.",
+    "summary": "Au-dessus de chaque réponse se trouve une ligne repliée qui regroupe tout ce que le modèle a réfléchi et appelé pour y parvenir, dans l’ordre des événements. La discussion reste ainsi claire, tout en te permettant de voir que l’IA travaille encore et ce qu’elle fait.",
     "details": {
-      "p1": "Si le modèle fournit son cheminement de pensée, il apparaît en direct au-dessus de la réponse, suivi des appels d’outils avec leur état : en cours, terminé, échoué ou refusé. Sans cheminement de pensée, la section s’appelle « Activités » et ne montre que les outils. S’il n’y a ni l’un ni l’autre, la section n’apparaît pas.",
-      "p2": "Une fois la réponse terminée, la section se replie et reste au-dessus de la réponse jusqu’à ce que tu poses la question suivante. En cliquant sur le titre, tu peux la déplier à nouveau.",
-      "p3": "Tu es la seule personne à voir ce cheminement de pensée, pas les autres membres de l’espace de travail. Il n’est enregistré nulle part et disparaît après un rechargement. En revanche, les outils appelés par une exécution restent consultables dans la vue de l’exécution. Tu règles le niveau de réflexion du modèle grâce au curseur de réflexion situé à côté du choix du modèle."
+      "p1": "Il y a exactement une ligne par réponse. Si le modèle fournit son raisonnement, elle s’intitule « Raisonnement », sinon « Activités » ; s’il n’y a ni réflexions ni appels d’outils, aucune ligne n’apparaît. À côté figure le nombre d’outils appelés et, tant que l’IA travaille encore, un petit indicateur de chargement tourne avec la mention « en cours ».",
+      "p2": "Un clic sur la ligne permet de la déplier, même en cours d’exécution : tu vois alors le raisonnement en direct, suivi des appels d’outils avec leur état (en cours, terminé, échoué ou refusé). Sous chaque appel, tu peux déplier individuellement la réponse de l’outil. La réponse finale ne figure jamais dans cette section : elle reste toujours visible juste en dessous.",
+      "p3": "Toi seul peux voir le cheminement de pensée, pas les autres membres de l’espace de travail. Il n’est stocké nulle part et disparaît au rechargement ; en revanche, les résultats des outils restent sous la ligne, et les appels effectués lors d’une exécution peuvent aussi être consultés dans la vue de l’exécution. Tu peux régler l’intensité de réflexion du modèle avec le niveau de réflexion situé à côté du choix du modèle."
     },
-    "where": "Dans la section IA au-dessus de la réponse pendant sa génération, puis repliée au-dessus une fois terminée."
+    "where": "Dans la section IA, sous forme de ligne repliée directement au-dessus de chaque réponse."
   },
   "automation-fehlermeldung": {
     "title": "Courriel lorsqu’une automatisation s’arrête",

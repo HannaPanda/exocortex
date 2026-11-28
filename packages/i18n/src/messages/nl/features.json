@@ -1014,13 +1014,13 @@
   },
   "gedankengang": {
     "title": "Meekijken hoe de AI denkt",
-    "summary": "Terwijl een antwoord tot stand komt, zie je daarboven wat het model overweegt en welke tools het aanroept, in de volgorde waarin het gebeurt. Er wordt alleen getoond wat het model daadwerkelijk levert.",
+    "summary": "Boven elk antwoord staat een ingeklapte regel waaronder alles te vinden is wat het model onderweg heeft overdacht en aangeroepen, in de volgorde waarin het gebeurt. Zo blijft de chat rustig en zie je toch dat de AI nog bezig is en wat ze doet.",
     "details": {
-      "p1": "Als het model zijn gedachtegang meestuurt, verschijnt deze live boven het antwoord, gevolgd door de tool-aanroepen met hun status: bezig, voltooid, mislukt of geweigerd. Komt er geen gedachtegang, dan heet het gedeelte „Activiteiten” en toont het alleen de tools. Is er van beide geen sprake, dan is er ook geen gedeelte.",
-      "p2": "Zodra het antwoord klaar is, klapt het gedeelte in en blijft het boven het antwoord staan tot je de volgende vraag stelt. Met een klik op de kop klap je het weer uit.",
-      "p3": "De gedachtegang zie je alleen zelf, niet de andere leden van de werkruimte. Deze wordt nergens opgeslagen en is na het vernieuwen verdwenen. Welke tools een run heeft aangeroepen, blijft daarentegen terug te lezen in de runweergave. Hoeveel het model nadenkt, stel je in met het denkniveau naast de modelkeuze."
+      "p1": "Per antwoord is er precies één regel. Levert het model zijn gedachtegang mee, dan heet deze „Gedachtegang”, anders „Activiteiten”; zijn er noch gedachten noch tool-aanroepen, dan is er ook geen regel. Daarnaast staat hoeveel tools er zijn aangeroepen, en zolang de AI nog bezig is, draait daar een kleine loader en staat er „bezig”.",
+      "p2": "Met een klik op de regel klap je deze uit, ook midden tijdens de run: je ziet dan de gedachtegang live, gevolgd door de tool-aanroepen met hun status (bezig, voltooid, mislukt of geweigerd). Onder elke aanroep klap je afzonderlijk uit wat de tool heeft geantwoord. Het antwoord zelf staat nooit in dit gedeelte; dat blijft er altijd zichtbaar onder staan.",
+      "p3": "De gedachtegang zie je alleen jij, niet de andere leden van de werkruimte. Deze wordt nergens opgeslagen en is na het vernieuwen weg; de tool-resultaten blijven daarentegen onder de regel staan, en wat een run heeft aangeroepen, is ook terug te lezen in het runoverzicht. Hoeveel het model nadenkt, stel je in met het denkniveau naast de modelkeuze."
     },
-    "where": "In het AI-gedeelte boven het antwoord zolang het gegenereerd wordt, daarna ingeklapt daarboven."
+    "where": "In het AI-gedeelte als ingeklapte regel direct boven elk antwoord."
   },
   "automation-fehlermeldung": {
     "title": "Bericht als een automatisering niet meer draait",
