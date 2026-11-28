@@ -311,3 +311,29 @@ export async function settleOne(
   );
   return settled.length > 0;
 }
+
+/**
+ * The open questions a chat's runs asked about no work item (issue #275,
+ * ADR-103), as a filter. They wait in that chat and nowhere else.
+ */
+export function chatQuestionsWhere(conversationId: string): Prisma.AttentionItemWhereInput {
+  return { workItemId: null, blocking: true, aiRun: { conversationId } };
+}
+
+/**
+ * The person wrote on in the chat instead of answering (issue #275): the
+ * questions its runs asked are overtaken by what they wrote, and settled as
+ * `chat_moved_on` rather than left open under a conversation that moved on.
+ * Returns the ids it settled.
+ */
+export async function supersedeChatQuestions(
+  tx: PrismaTransactionClient,
+  conversationId: string,
+  actor: WorkItemActor,
+): Promise<string[]> {
+  return settle(tx, chatQuestionsWhere(conversationId), {
+    status: 'OBSOLETE',
+    actor,
+    resolution: { reason: 'chat_moved_on' },
+  });
+}

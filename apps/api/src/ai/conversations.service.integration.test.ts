@@ -83,6 +83,7 @@ beforeAll(async () => {
     modelResolver,
     settings,
     chatAttachments,
+    { emit: async () => undefined } as unknown as RealtimeService,
   );
 
   const noThinkingModel = await prisma.aiModel.findFirst({
@@ -284,6 +285,65 @@ describe('ConversationsService.postMessage', () => {
         correlationId: 'test-lock-2',
       }),
     ).rejects.toMatchObject({ code: 'ai_conversation_locked' });
+  });
+
+  it('settles the chat question its run asked when the person writes on instead (issue #275)', async () => {
+    const conversationId = await createConversation();
+    const asking = await prisma.aiRun.create({
+      data: {
+        workspaceId,
+        createdById: ownerId,
+        status: 'COMPLETED',
+        provider: 'test-question-provider',
+        model: 'test-question-model',
+        messages: [],
+        conversationId,
+      },
+    });
+    const question = await prisma.attentionItem.create({
+      data: {
+        workspaceId,
+        kind: 'DECISION',
+        title: 'Kurz oder lang?',
+        raisedByKind: 'ASSISTANT',
+        raisedById: ownerId,
+        recipientId: ownerId,
+        aiRunId: asking.id,
+        options: [{ id: '1', label: 'Kurz' }],
+      },
+    });
+
+    await service.postMessage({
+      conversationId,
+      userId: ownerId,
+      request: { content: 'Mach es mittellang.' },
+      correlationId: 'test-question-1',
+    });
+    const after = await prisma.attentionItem.findUniqueOrThrow({ where: { id: question.id } });
+    expect(after.status).toBe('OBSOLETE');
+    expect(after.resolution).toMatchObject({ reason: 'chat_moved_on' });
+  });
+
+  it('posts an answer under its system line and never reads it as a command (issue #275)', async () => {
+    const conversationId = await createConversation();
+    const response = await service.postMessage({
+      conversationId,
+      userId: ownerId,
+      request: { content: '/clear' },
+      correlationId: 'test-answer-1',
+      answer: { prelude: '↳ Antwort auf die Rückfrage „Was jetzt?“' },
+    });
+    expect(response.command).toBeNull();
+    expect(response.run).not.toBeNull();
+    const messages = await prisma.aiConversationMessage.findMany({
+      where: { conversationId },
+      orderBy: { createdAt: 'asc' },
+      select: { role: true, content: true },
+    });
+    expect(messages).toEqual([
+      { role: 'SYSTEM', content: '↳ Antwort auf die Rückfrage „Was jetzt?“' },
+      { role: 'USER', content: '/clear' },
+    ]);
   });
 
   it('rejects postMessage from a user who does not own the conversation', async () => {

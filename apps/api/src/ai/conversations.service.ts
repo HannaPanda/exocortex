@@ -28,11 +28,13 @@ import { serverTranslator } from '@exocortex/i18n/catalog';
 import { type Logger } from '@exocortex/logger';
 import { QueueRegistry } from '@exocortex/queue';
 
+import { supersedeChatQuestions } from '../attention/attention-sync';
 import { AppError } from '../common/app-error';
 import { LOGGER } from '../common/logger.provider';
 import { readerLocale, type ReaderLocaleHeaders } from '../common/reader-locale';
 import { PRISMA, QUEUES } from '../platform/platform.module';
 import { SettingsService } from '../platform/settings.service';
+import { RealtimeService } from '../realtime/realtime.service';
 
 import {
   AiModelResolverService,
@@ -104,6 +106,19 @@ function formatSelection(input: {
   return lines.join('\n');
 }
 
+/** An answer is the person's words, never a command, whatever it starts with (issue #275). */
+function commandIn(input: {
+  request: { content: string };
+  answer?: unknown;
+}): ParsedChatCommand | null {
+  return input.answer === undefined ? parseChatCommand(input.request.content) : null;
+}
+
+/** The system line naming the questions an answer answers (issue #275). */
+function answerPrelude(input: { answer?: { prelude: string } }): string[] {
+  return input.answer === undefined ? [] : [input.answer.prelude];
+}
+
 /** The list preview of a first user line: collapsed and cut to `PREVIEW_MAX_CHARS`. */
 function previewOf(content: string): string {
   const collapsed = content.replace(/\s+/g, ' ').trim();
@@ -158,7 +173,33 @@ export class ConversationsService {
     private readonly modelResolver: AiModelResolverService,
     private readonly settings: SettingsService,
     private readonly chatAttachments: ChatAttachmentsService,
+    private readonly realtime: RealtimeService,
   ) {}
+
+  /**
+   * The person wrote on instead of answering what a run of this chat asked
+   * (issue #275): those questions are settled as overtaken, so no card waits
+   * under a conversation that moved on, and a late answer cannot post into it
+   * a second time.
+   */
+  private async overtakeQuestions(
+    conversation: ConversationRow,
+    input: { userId: string; correlationId: string; answer?: unknown; workItemId?: string },
+  ): Promise<void> {
+    // An answer and a work item's run are not the person writing on.
+    if (input.answer !== undefined || input.workItemId !== undefined) return;
+    const { userId, correlationId } = input;
+    const settled = await supersedeChatQuestions(this.prisma, conversation.id, {
+      kind: 'human',
+      userId,
+      agentLabel: null,
+    });
+    if (settled.length === 0) return;
+    await this.realtime.emit('attention.changed', conversation.workspaceId, correlationId, {
+      attentionItemIds: settled,
+      action: 'settled',
+    });
+  }
 
   async get(
     conversationId: string,
@@ -387,12 +428,19 @@ export class ConversationsService {
      * before it knows what holds it.
      */
     evalAttemptId?: string;
+    /**
+     * Internal, like `workItemId`: the answer to a question a run of this chat
+     * asked (issue #275, ADR-103). `prelude` is the system line naming the
+     * question; an answer leaves the chat's other questions as they are,
+     * where a message the person typed overtakes them.
+     */
+    answer?: { prelude: string };
   }): Promise<PostConversationMessageResponse> {
     const conversation = await this.loadOwned(input.conversationId, input.userId);
 
     await this.assertNoRunOpen(conversation.id);
 
-    const parsedCommand = parseChatCommand(input.request.content);
+    const parsedCommand = commandIn(input);
     assertNotCompacting(conversation, parsedCommand);
     if (parsedCommand !== null) {
       return this.executeCommand({
@@ -450,6 +498,7 @@ export class ConversationsService {
     // milliseconds, and `orderBy createdAt` would then be free to invert them.
     const preludeContents: string[] = [];
     if (announceSwitch) preludeContents.push(formatContextSwitch(documentTitle));
+    preludeContents.push(...answerPrelude(input));
 
     const selection = input.request.selection ?? null;
     if (selection !== null) {
@@ -467,6 +516,8 @@ export class ConversationsService {
         }),
       );
     }
+
+    await this.overtakeQuestions(conversation, input);
 
     const startedAt = new Date();
     const preludeMessages = [];

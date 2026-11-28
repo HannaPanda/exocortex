@@ -11,6 +11,7 @@ import { AttachmentsService } from '../attachments/attachments.service';
 import { MemoryStorage } from '../attachments/memory-storage.test-support';
 import { OutboxService } from '../common/outbox.service';
 import { SettingsService } from '../platform/settings.service';
+import { type RealtimeService } from '../realtime/realtime.service';
 
 import { AiModelResolverService } from './ai-model-resolver.service';
 import { ChatAttachmentsService } from './chat-attachments.service';
@@ -91,6 +92,7 @@ beforeAll(async () => {
     modelResolver,
     settings,
     chatAttachments,
+    { emit: async () => undefined } as unknown as RealtimeService,
   );
   archive = new ConversationArchiveService(
     prisma,

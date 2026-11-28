@@ -138,6 +138,7 @@ beforeAll(async () => {
       settings,
       {} as unknown as ConstructorParameters<typeof ChatAttachmentsService>[6],
     ),
+    realtime,
   );
   documents = new DocumentsService(
     prisma,

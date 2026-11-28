@@ -1045,7 +1045,15 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   `ai.visionMaxImagesPerRun`; a picture neither seen nor described is named
   as unseen. Trust is ADR-096's predicate per picture: the reader's own upload
   on a page of the run's workspace, screened clean, and only those are
-  screened. Full list: `docs/adr/`.
+  screened.
+- ADR-103: a chat's question waits in that chat. A run of a conversation
+  that asks about no work item asks the person chatting, blocking by
+  default, and the run ends after its turn; the last answer is posted into
+  the chat as that person's message under a system line naming the
+  questions (`ChatQuestionAnswersService`), and a message typed instead
+  settles them as `chat_moved_on`. An agent's item with options also takes
+  a free answer in words. `exo_chat_ask` is the compact, `core`, `ai`-only
+  form of `exo_attention_request`. Full list: `docs/adr/`.
 
 ## How to extend the system
 

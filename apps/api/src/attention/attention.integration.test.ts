@@ -22,6 +22,8 @@ import { WorkItemResumeService } from '../work-items/work-item-resume.service';
 import { WorkItemsService } from '../work-items/work-items.service';
 
 import { AttentionService } from './attention.service';
+import { supersedeChatQuestions } from './attention-sync';
+import { ChatQuestionAnswersService } from './chat-question-answers.service';
 
 /**
  * Attention items against the real database (issue #139, ADR-067).
@@ -118,6 +120,7 @@ beforeAll(async () => {
     workItems,
     new WorkItemQuestionsService(prisma, workItems),
     new WorkItemResumeService(prisma, workItems, conversations),
+    new ChatQuestionAnswersService(prisma, conversations),
   );
 
   const suffix = Date.now().toString(36);
@@ -1058,5 +1061,144 @@ describe('AttentionService resume', () => {
       correlationId,
     });
     expect(await runsAfter(paused.conversationId, paused.runId)).toHaveLength(0);
+  });
+});
+
+describe('AttentionService chat questions (issue #275)', () => {
+  async function chatRun() {
+    const conversation = await prisma.aiConversation.create({
+      data: { workspaceId, createdById: ownerId, title: 'Chat' },
+    });
+    const run = await prisma.aiRun.create({
+      data: {
+        workspaceId,
+        createdById: ownerId,
+        provider: 'mock',
+        model: 'mock/model',
+        messages: [],
+        conversationId: conversation.id,
+        status: 'COMPLETED',
+      },
+    });
+    return { conversationId: conversation.id, runId: run.id };
+  }
+
+  function assistant(runId: string): WorkItemActor {
+    return { kind: 'assistant', userId: ownerId, agentLabel: null, runId };
+  }
+
+  async function ask(runId: string, title = 'Kurz oder lang?') {
+    return attention.request({
+      workspaceId,
+      actor: assistant(runId),
+      request: {
+        kind: 'decision',
+        title,
+        options: [
+          { id: '1', label: 'Kurz' },
+          { id: '2', label: 'Lang' },
+        ],
+        noteMode: 'optional',
+      },
+      correlationId,
+    });
+  }
+
+  async function runsAfter(conversationId: string, askingRunId: string) {
+    return prisma.aiRun.findMany({
+      where: { conversationId, id: { not: askingRunId } },
+      select: { id: true, messages: true },
+    });
+  }
+
+  it('makes a chat run question block and puts it in front of the person chatting', async () => {
+    const chat = await chatRun();
+    const asked = await ask(chat.runId);
+    expect(asked.attentionItem).toMatchObject({
+      blocking: true,
+      recipientId: ownerId,
+      workItem: null,
+      run: { id: chat.runId, conversationId: chat.conversationId },
+    });
+    const listed = await attention.list({
+      userId: ownerId,
+      query: { scope: 'all', status: 'open', conversationId: chat.conversationId, limit: 100 },
+    });
+    expect(listed.attentionItems.map((item) => item.id)).toEqual([asked.attentionItem.id]);
+  });
+
+  it('posts the chosen answer into the chat as the next message', async () => {
+    const chat = await chatRun();
+    const asked = await ask(chat.runId);
+    const answered = await attention.resolve({
+      attentionItemId: asked.attentionItem.id,
+      actor: human(ownerId),
+      request: { optionId: '2', note: 'Mit Beispielen' },
+      correlationId,
+    });
+    const [next] = await runsAfter(chat.conversationId, chat.runId);
+    expect(next).toBeDefined();
+    const [first] = next!.messages as { content: string }[];
+    expect(first?.content).toBe('Lang\n\nMit Beispielen');
+    expect(answered.attentionItem.resolution?.resumedRunId).toBe(next!.id);
+  });
+
+  it('takes a free answer beside the offered options, but not on a system item', async () => {
+    const chat = await chatRun();
+    const asked = await ask(chat.runId);
+    await attention.resolve({
+      attentionItemId: asked.attentionItem.id,
+      actor: human(ownerId),
+      request: { note: 'Mittel, bitte' },
+      correlationId,
+    });
+    const [next] = await runsAfter(chat.conversationId, chat.runId);
+    const [first] = next!.messages as { content: string }[];
+    expect(first?.content).toBe('Mittel, bitte');
+
+    const item = await createItem('Systemfrage');
+    await setStatus(item.id, 'review');
+    const [review] = await openFor(item.id);
+    await expect(
+      attention.resolve({
+        attentionItemId: review!.id,
+        actor: human(ownerId),
+        request: { note: 'Nur Worte' },
+        correlationId,
+      }),
+    ).rejects.toMatchObject({ code: 'attention_option_invalid' });
+  });
+
+  it('waits for the last question of the run and then posts every answer once', async () => {
+    const chat = await chatRun();
+    const first = await ask(chat.runId, 'Erste Frage');
+    const second = await ask(chat.runId, 'Zweite Frage');
+    await attention.resolve({
+      attentionItemId: first.attentionItem.id,
+      actor: human(ownerId),
+      request: { optionId: '1' },
+      correlationId,
+    });
+    expect(await runsAfter(chat.conversationId, chat.runId)).toHaveLength(0);
+    await attention.resolve({
+      attentionItemId: second.attentionItem.id,
+      actor: human(ownerId),
+      request: { optionId: '2' },
+      correlationId,
+    });
+    const runs = await runsAfter(chat.conversationId, chat.runId);
+    expect(runs).toHaveLength(1);
+    const [message] = runs[0]!.messages as { content: string }[];
+    expect(message?.content).toBe('„Erste Frage“\nKurz\n\n„Zweite Frage“\nLang');
+  });
+
+  it('settles the open questions as overtaken when the person writes on instead', async () => {
+    const chat = await chatRun();
+    const asked = await ask(chat.runId);
+    const settled = await supersedeChatQuestions(prisma, chat.conversationId, human(ownerId));
+    expect(settled).toEqual([asked.attentionItem.id]);
+    const after = await attention.get({ attentionItemId: asked.attentionItem.id, userId: ownerId });
+    expect(after.attentionItem.status).toBe('obsolete');
+    expect(after.attentionItem.resolution?.reason).toBe('chat_moved_on');
   });
 });

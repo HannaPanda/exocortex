@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 
 import { AttachmentsModule } from '../attachments/attachments.module';
 import { DocumentsModule } from '../documents/documents.module';
+import { RealtimeModule } from '../realtime/realtime.module';
 import { SearchModule } from '../search/search.module';
 
 import { AiController } from './ai.controller';
@@ -23,7 +24,8 @@ import { RunInspectionService } from './run-inspection.service';
   // `SearchModule` for the two adapters a pinned saved query is answered with
   // (issue #75); it exports both providers, nothing else is taken from it.
   // `AttachmentsModule` for the upload a chat file goes through (issue #223).
-  imports: [DocumentsModule, SearchModule, AttachmentsModule],
+  // `RealtimeModule` to say a chat's questions were overtaken (issue #275).
+  imports: [DocumentsModule, SearchModule, AttachmentsModule, RealtimeModule],
   controllers: [AiController, PublicAiModelsController, ConversationsController],
   providers: [
     AiService,

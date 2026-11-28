@@ -10,6 +10,7 @@ import { QueueRegistry, testQueuePrefix } from '@exocortex/queue';
 import { AppError } from '../common/app-error';
 import { OutboxService } from '../common/outbox.service';
 import { SettingsService } from '../platform/settings.service';
+import { type RealtimeService } from '../realtime/realtime.service';
 
 import { AiService } from './ai.service';
 import { AiModelResolverService } from './ai-model-resolver.service';
@@ -66,6 +67,7 @@ beforeAll(async () => {
       settings,
       {} as unknown as ConstructorParameters<typeof ChatAttachmentsService>[6],
     ),
+    { emit: async () => undefined } as unknown as RealtimeService,
   );
   service = new AiService(prisma, queues, provider, logger, access, modelResolver, conversations);
 

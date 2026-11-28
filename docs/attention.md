@@ -14,9 +14,10 @@ dich"), one list across every workspace.
 | Raising       | `packages/database/src/attention.ts` (shared by API and worker: dedupe keys, `raiseAttentionItems`)          |
 | State sync    | `apps/api/src/attention/attention-sync.ts`, `apps/api/src/work-items/work-item-attention.ts`                 |
 | Checkpoints   | `attention-subject.ts` (approval binding), `work-item-resume.service.ts` and `work-item-resume-prompt.ts`    |
+| Chat question | `chat-question-answers.service.ts`, `chat-question-answer.ts`, `supersedeChatQuestions` in `attention-sync`  |
 | REST          | `apps/api/src/attention/` (controller, service), questions in `work-item-questions.service.ts`               |
 | Failed runs   | maintenance task `raise-run-failure-attention` (`apps/worker/src/processors/maintenance-tasks/attention.ts`) |
-| Tools         | `packages/mcp-tools/src/tools/attention.ts`, domain `attention`                                              |
+| Tools         | `packages/mcp-tools/src/tools/attention.ts`, domain `attention`; `exo_chat_ask` in `chat-questions.ts`       |
 | Browser       | `apps/web/src/components/attention/`, route `/wartet`, top bar button, work item detail                      |
 | Words         | `packages/i18n/src/messages/de/attention.json`, feature entry `wartet-auf-dich`                              |
 
@@ -47,6 +48,9 @@ dich"), one list across every workspace.
 | approval answered after a subject page moved              | the item is `obsolete` (`subject_changed`), and the run is told so              |
 | changeset handed in (issue #141)                          | on a work item a review (the work moves to `review`), otherwise an approval     |
 | last change of that changeset decided                     | the item is `resolved` with the decision; a review sends the work to `working`  |
+| a chat run asks about no work item (issue #275, ADR-103)  | blocking, addressed to the person chatting; the run ends after its turn         |
+| ... its last question answered                            | the answers are posted into the chat as the person's message, the next run      |
+| ... the person types in that chat instead                 | the open questions are `obsolete` (`chat_moved_on`)                             |
 | workflow approval node runs (issue #163)                  | one system item, `approve`/`reject`, no work item, `workflowExecutionId` set    |
 | ... answered by a person                                  | `resolved`; the workflow wake queues the node's `resume`                        |
 | ... its workflow run ends first                           | the item is `obsolete` (`workflow_ended`)                                       |
@@ -60,6 +64,12 @@ dich"), one list across every workspace.
   settled one stays as the record.
 - **Everything happens in the transaction of the change.** Raise and settle
   from the functions that take `tx`; never from an event handler afterwards.
+- **A chat's question is that chat's** (issue #275, ADR-103). Only a run
+  whose token names a conversation (not an eval replay) asks one; the answer
+  goes into the chat through `ConversationsService.postMessage` with
+  `answer.prelude`, never as a command, and `postMessage` settles the open
+  ones when the person types instead. An agent's item with options also
+  takes a note alone as a free answer; a system item never does.
 - **System options have effects, agent options do not.** The effect table is
   `SYSTEM_EFFECTS` in `attention.service.ts`; a new system option needs an
   entry there, a word in `attention.option`, and a line in `OPTION_HELP` in the

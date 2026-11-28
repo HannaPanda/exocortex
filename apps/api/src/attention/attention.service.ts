@@ -49,6 +49,7 @@ import {
   subjectPagesFor,
 } from './attention-subject';
 import { settleOne, workItemRecipient } from './attention-sync';
+import { ChatQuestionAnswersService } from './chat-question-answers.service';
 
 /**
  * What needs a person (issue #139, ADR-067).
@@ -80,6 +81,19 @@ function isSystemOption(id: string): id is SystemAttentionOption {
 interface RequestTarget {
   workItem: { id: string; priority: WorkItemPriorityRow } | null;
   recipientId: string | null;
+  /**
+   * The chat the asking run belongs to, for a question about no work item
+   * (issue #275, ADR-103): it waits there, like a question on a work item
+   * waits on the work.
+   */
+  chat: { conversationId: string } | null;
+}
+
+/** The run a service token names, as far as a question it asks needs to know. */
+interface AskingRun {
+  conversationId: string | null;
+  createdById: string;
+  evalAttemptId: string | null;
 }
 
 type WorkItemPriorityRow = NonNullable<Prisma.AttentionItemCreateManyInput['urgency']>;
@@ -99,10 +113,14 @@ function checkpointColumns(
   subject: Prisma.InputJsonValue | undefined,
 ): Pick<AttentionDraft, 'blocking' | 'context' | 'action' | 'workState' | 'subject' | 'aiRunId'> {
   return {
-    // Only work can wait: a question about nothing in particular has nothing
-    // to pause and nothing to carry on, and a conflict is about pages rather
-    // than about the work going on.
-    blocking: target.workItem !== null && request.kind !== 'conflict' && (request.blocking ?? true),
+    // Only work or a chat can wait: a question about nothing in particular has
+    // nothing to pause and nothing to carry on, and a conflict is about pages
+    // rather than about the work going on. A chat's question pauses its run
+    // and the answer carries the chat on (issue #275).
+    blocking:
+      (target.workItem !== null || target.chat !== null) &&
+      request.kind !== 'conflict' &&
+      (request.blocking ?? true),
     context: request.context ?? null,
     action: request.action ?? null,
     workState: request.workState ?? null,
@@ -157,6 +175,7 @@ export class AttentionService {
     private readonly workItems: WorkItemsService,
     private readonly questions: WorkItemQuestionsService,
     private readonly resume: WorkItemResumeService,
+    private readonly chatAnswers: ChatQuestionAnswersService,
   ) {}
 
   private readonly answerListeners: ((attentionItemId: string) => Promise<void>)[] = [];
@@ -243,12 +262,13 @@ export class AttentionService {
   }): Promise<AttentionItemResponse> {
     const { request, actor } = input;
     const role = await this.access.requireRole(input.workspaceId, actor.userId);
-    const target = await this.requestTarget(input.workspaceId, role, request);
+    const asking =
+      actor.runId === undefined ? null : await this.askingRun(actor.runId, input.workspaceId);
+    const target = await this.requestTarget(input.workspaceId, role, request, asking);
     const subject =
       request.subjectPages === undefined
         ? undefined
         : await subjectForRequest(this.prisma, input.workspaceId, request.subjectPages);
-    if (actor.runId !== undefined) await this.assertRunInWorkspace(actor.runId, input.workspaceId);
     const draft = requestDraft(input.workspaceId, actor, request, target, subject);
 
     const id =
@@ -370,8 +390,13 @@ export class AttentionService {
    * agent is read back by that agent, and one about no work has no run.
    */
   private async carryOn(row: AttentionRow, actor: WorkItemActor, correlationId: string) {
-    if (row.aiRun === null || row.workItem === null) return;
-    await this.resume.afterAnswer({ attentionItemId: row.id, actor, correlationId });
+    if (row.aiRun === null) return;
+    if (row.workItem !== null) {
+      await this.resume.afterAnswer({ attentionItemId: row.id, actor, correlationId });
+    } else if (row.blocking && row.aiRun.conversationId !== null) {
+      // A chat's own question (issue #275): the answer carries the chat on.
+      await this.chatAnswers.afterAnswer({ attentionItemId: row.id, correlationId });
+    }
   }
 
   /**
@@ -468,19 +493,20 @@ export class AttentionService {
   }
 
   /**
-   * The run a service token names belongs to this workspace. The claim is
-   * signed, so this cannot be forged; it catches a run from one workspace
+   * The run a service token names, which belongs to this workspace. The claim
+   * is signed, so this cannot be forged; it catches a run from one workspace
    * asking about another, which would resume in a conversation nobody here
    * can read.
    */
-  private async assertRunInWorkspace(runId: string, workspaceId: string): Promise<void> {
+  private async askingRun(runId: string, workspaceId: string): Promise<AskingRun> {
     const run = await this.prisma.aiRun.findUnique({
       where: { id: runId },
-      select: { workspaceId: true },
+      select: { workspaceId: true, conversationId: true, createdById: true, evalAttemptId: true },
     });
     if (run === null || run.workspaceId !== workspaceId) {
       throw new AppError('attention_target_invalid', 'The asking run belongs to another workspace');
     }
+    return run;
   }
 
   /** The work item a request is about, and whose inbox it lands in. */
@@ -488,13 +514,25 @@ export class AttentionService {
     workspaceId: string,
     role: Awaited<ReturnType<WorkspaceAccessService['requireRole']>>,
     request: RequestAttention,
+    asking: AskingRun | null,
   ): Promise<RequestTarget> {
     let recipientId = request.recipientId;
     let workItem: RequestTarget['workItem'] = null;
+    let chat: RequestTarget['chat'] = null;
     if (request.workItemId === undefined) {
+      // A run of a chat asks the person it is chatting with (issue #275). An
+      // eval's replay asks nobody to carry it on: its attempt is over when the
+      // run is.
+      if (asking?.conversationId != null && asking.evalAttemptId === null) {
+        chat = { conversationId: asking.conversationId };
+        recipientId ??= asking.createdById;
+      }
       // A question about no work in particular needs the standing of somebody
-      // who may hand work out; one about a work item is checked by the item.
-      assertPolicy(canManageWorkItems(role));
+      // who may hand work out; one about a work item is checked by the item,
+      // and one a chat asks the person chatting is that person's own.
+      if (chat === null || recipientId !== asking?.createdById) {
+        assertPolicy(canManageWorkItems(role));
+      }
     } else {
       const found = await this.prisma.workItem.findUnique({
         where: { id: request.workItemId },
@@ -516,7 +554,7 @@ export class AttentionService {
     if (recipientId !== undefined && recipientId !== null) {
       await this.assertMember(workspaceId, recipientId);
     }
-    return { workItem, recipientId: recipientId ?? null };
+    return { workItem, recipientId: recipientId ?? null, chat };
   }
 
   /** A request about no work item: raised on its own, idempotent by its key. */
@@ -596,7 +634,15 @@ export class AttentionService {
 
   private validateAnswer(row: AttentionRow, request: ResolveAttention): void {
     const options = parseOptions(row.options);
-    if (options.length > 0) {
+    // The free answer beside the offered choices (issue #275): words instead
+    // of an option, on an item an agent raised that takes words at all. A
+    // system item's options are effects, so one of them is always chosen.
+    const freeAnswer =
+      request.optionId === undefined &&
+      request.note !== undefined &&
+      !row.system &&
+      row.noteMode !== 'NONE';
+    if (options.length > 0 && !freeAnswer) {
       if (request.optionId === undefined || !options.some((o) => o.id === request.optionId)) {
         throw new AppError('attention_option_invalid', 'Choose one of the offered options');
       }

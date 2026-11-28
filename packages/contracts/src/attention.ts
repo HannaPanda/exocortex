@@ -177,7 +177,9 @@ export const attentionResolutionSchema = z.object({
    * Why an item became obsolete: `work_item_cancelled`, `work_item_deleted`,
    * `withdrawn`, `superseded`, `subject_changed` when an approval was
    * answered after what it was bound to had moved (issue #140), or
-   * `workflow_ended` when the workflow run that asked ended first (issue #163).
+   * `workflow_ended` when the workflow run that asked ended first (issue #163),
+   * `chat_moved_on` when the person wrote on in the chat that asked instead
+   * of answering (issue #275).
    */
   reason: z.string().optional(),
   /** The run the answer carried the paused work on in (issue #140). */
@@ -290,16 +292,22 @@ export type AttentionListResponse = z.infer<typeof attentionListResponseSchema>;
 /**
  * An agent (or a person) asking somebody something.
  *
- * With options, answering means choosing one; without, it means writing the
- * note, so an `information` request should leave `options` empty. `key` makes
- * the request idempotent: asking the same key again while the first is open
- * returns the open one instead of a second.
+ * With options, answering means choosing one, or, on a request that takes a
+ * note, answering in words instead of choosing (issue #275); without options
+ * it means writing the note, so an `information` request should leave
+ * `options` empty. `key` makes the request idempotent: asking the same key
+ * again while the first is open returns the open one instead of a second.
  *
  * As a human checkpoint (issue #140): `blocking` (default true on a work
  * item, always false without one) makes the work wait and pauses the run that
  * asked; `workState` is handed back verbatim with the answer; an approval
  * names its `action` and may bind itself to pages, at the revision the asker
  * read or, without one, at the revision they are at now.
+ *
+ * Asked by a run of a chat about no work item (issue #275, ADR-103), the
+ * question is that chat's: it goes to the person the chat belongs to,
+ * `blocking` defaults to true there too, the run ends after its turn, and
+ * the answer is posted into the chat as that person's next message.
  */
 export const requestAttentionSchema = z
   .object({
@@ -345,6 +353,12 @@ export const requestAttentionSchema = z
   );
 export type RequestAttention = z.infer<typeof requestAttentionSchema>;
 
+/**
+ * An answer. On an item with options `optionId` names one; an item an agent
+ * raised that takes a note may also be answered with the note alone, which is
+ * the free answer beside the offered choices (issue #275). A system item's
+ * options have effects, so one of them is always chosen.
+ */
 export const resolveAttentionSchema = z.object({
   optionId: optionIdSchema.optional(),
   note: z.string().trim().min(1).max(ATTENTION_NOTE_MAX_CHARS).optional(),
