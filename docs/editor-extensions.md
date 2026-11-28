@@ -367,6 +367,63 @@ and code blocks (issue #251). Two things used to take it away:
 Covered by `shift-arrow-selection.test.ts`, `node-range.test.ts` in the web app
 and the browser test in `e2e/tests/editor.spec.ts`.
 
+## Selecting blocks with a frame in the margin
+
+Pressing the mouse in the empty space beside the text column and dragging
+draws a frame (issue #270, `BlockMarquee` in
+`apps/web/src/components/editor/block-marquee.ts`, page editor only). Every
+block whose row the frame touches is marked while the button is held; on
+release they become the editor's block selection, the same
+`NodeRangeSelection` the drag handle and `Strg` with a mouse drag make, so
+Delete and Backspace, copying and cutting, carrying them by a selected block's
+handle, `Strg+Umschalt+Pfeil` and "Umwandeln" in the selection toolbar act on
+them through their ordinary paths. The marquee adds no action of its own.
+
+- **Where it starts.** In the page's scroll container
+  (`.exocortex-page-scroll`), on the editor's own surface (the gutter the
+  canvas reaches into) or on the blank page around it, left or right of the
+  text column, between the top of the first block and the bottom of the last.
+  A press on a block, a widget, a node view, anything clickable (the handle, a
+  heading's disclosure, a link, a field) or the scroll bar is never taken, and
+  neither is one with a modifier, a double click, a finger or a pen: on a touch
+  screen the margin is where a page is scrolled. Below the last block a click
+  still opens the line after it (#257).
+- **A click stays a click.** The press is held back from the browser
+  (`preventDefault` on `mousedown`, captured at the document), because a
+  native drag there would select text across the page. Released without
+  moving 4 px, it is given what it did before: on the editor's surface the
+  caret goes to the line beside it and the editor takes the focus, on the page
+  around it the focus leaves. A double click is not held back at all.
+- **Which blocks.** The rows are text blocks, blocks without text (a picture,
+  a divider, a database) and tables as a whole (`marqueeRows`); a row is
+  touched when the frame overlaps it vertically (`touchedRowSpan`), so a frame
+  drawn down the margin takes the lines beside it. The selection runs from the
+  first touched row to the last at the level they share, as
+  `NodeRangeSelection` resolves any range: two points of one list are two list
+  items, a paragraph and a point below it are the paragraph and the whole list.
+  A list point is always taken with its sub-points, the way its handle carries
+  it, and the level is pinned on the selection (`depth`), because a range
+  resolved again from ends that stand between list points would climb to the
+  whole list the first time somebody else's change maps it.
+- **What is shown.** While dragging, exactly that resolved selection is marked
+  (`data-marquee-hit` beside the selection's class), so the preview is the
+  result. The marks are decorations in the plugin's state, set by meta
+  transactions; marking changes neither the document nor the selection, and
+  collaboration sees nothing until the release sets the selection. An older
+  block selection under the frame is not shown while it is drawn, and the
+  block handle hides.
+- **Escape** lets go of the frame and leaves the selection as it was; so does
+  the window losing the focus. Held at the scroll container's top or bottom
+  edge, the page scrolls along, faster the closer the pointer is, and the
+  frame keeps its start on the page.
+
+The block selection's look lives in `globals.css` and is the one look of a
+block range wherever it comes from: a field in `accent-strong` laid in as an
+inset shadow, so it sits over a code block's well and under the text, and
+spread slightly past the block so a run reads as one field (DESIGN.md, "A
+block selection"). Covered by `block-marquee.test.ts` in the web app and
+`e2e/tests/block-marquee.spec.ts`.
+
 ## Moving blocks: the drop line and the keyboard
 
 A block dragged by its handle lands where a line says it will (issue #243).
@@ -411,7 +468,11 @@ selected text keeps the old behaviour.
 `Mod-Shift-ArrowUp/Down` swaps the block the cursor is in with its neighbour.
 `movableBlockAt` names the block a person would grab: the list item rather than
 its paragraph, the table rather than a cell, a selected image itself. The
-handle's menu offers the same two steps.
+handle's menu offers the same two steps. A selection of several whole blocks
+(a block range from the handle, `Strg` with a mouse drag or a frame in the
+margin, previous section) moves as one run past its neighbour and stays
+selected (`selectedBlockRun`, `moveRunTransaction`); a run stops at the edge of
+its container instead of leaving it.
 
 At the first or last place of a list, a quote or a callout the next press
 takes the block out of it, to stand right before or after it (`edgeMove`):

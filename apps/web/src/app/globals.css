@@ -343,6 +343,50 @@
     }
   }
 
+  /* A block selection (issue #270): the blocks the drag handle, `Strg` with
+     a mouse drag or a frame in the margin selected, as one field each in the
+     selection's own step of the amber scale (`accent-strong`, the token for
+     "you are here"). Painted as an inset shadow, so it lies over a block's
+     own surface (a code block's well, a callout's frame) and under its text,
+     and spread a little past the block, so neighbouring blocks in a run read
+     as one field across the gap between them. The text keeps its colour:
+     foreground on `accent-strong` is 4.9:1. While a frame is being drawn
+     only what it touches is marked, never an older selection under it. */
+  .exocortex-editor .ProseMirror .ProseMirror-selectednoderange {
+    --block-selection: color-mix(in oklab, var(--accent-strong) 80%, transparent);
+    @apply rounded-sm;
+    box-shadow:
+      0 0 0 0.25rem var(--block-selection),
+      inset 0 0 0 100vmax var(--block-selection);
+  }
+
+  [data-block-marquee] .ProseMirror .ProseMirror-selectednoderange:not([data-marquee-hit]) {
+    box-shadow: none;
+  }
+
+  /* The frame itself (`block-marquee.ts`): drawn into the page's scroll
+     container while the button is held. A thin `primary` line, because it is
+     live, around a faint wash of the same, so the text under it stays
+     readable. No handle shows while it is drawn, and nothing in the page is
+     selectable as text. */
+  .exocortex-block-marquee {
+    @apply pointer-events-none absolute z-10 rounded-xs border border-primary bg-primary/10;
+  }
+
+  [data-block-marquee] {
+    @apply cursor-default select-none;
+  }
+
+  [data-block-marquee] .exocortex-block-handle {
+    visibility: hidden;
+  }
+
+  @media print {
+    .exocortex-editor .ProseMirror .ProseMirror-selectednoderange {
+      box-shadow: none;
+    }
+  }
+
   /* A block a write from outside the editor just changed (issue #112): an
      agent, or somebody using the API. A decoration like the comment marker,
      never stored. The wash fires at full strength and settles over

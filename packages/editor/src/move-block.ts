@@ -1,6 +1,13 @@
 import { Extension } from '@tiptap/core';
 import { Fragment, type Node as PmNode } from '@tiptap/pm/model';
-import { type EditorState, NodeSelection, TextSelection, type Transaction } from '@tiptap/pm/state';
+import {
+  AllSelection,
+  type EditorState,
+  NodeSelection,
+  Selection,
+  TextSelection,
+  type Transaction,
+} from '@tiptap/pm/state';
 
 import { isListItemNode, isListNode, liftListItemOut, LIST_ITEM_TYPE_NAMES } from './list-split';
 
@@ -29,6 +36,11 @@ import { isListItemNode, isListNode, liftListItemOut, LIST_ITEM_TYPE_NAMES } fro
  * instead: what a person sees there is one bullet or one quote, and that is
  * what moves. Everywhere else (a column, a table cell, a toggle, the page) the
  * first and last place are the end of the road, and the key does nothing.
+ *
+ * A selection of several whole blocks (the handle's range, or a frame drawn in
+ * the margin, issue #270) moves as one run past its neighbour and stays
+ * selected (`moveRunTransaction`). A run stops at the edge of its container;
+ * taking several points out of a list at once is not a move anybody expects.
  */
 
 /** The containers a block can be moved out of with the keyboard. */
@@ -102,6 +114,75 @@ export function moveBlockTransaction(
     newPos = pos + sibling.nodeSize;
   }
   carrySelection(state, tr, pos, end, newPos - pos);
+  return tr.scrollIntoView();
+}
+
+/** A selection of whole sibling blocks, from where the first starts to where the last ends. */
+export interface BlockRun {
+  from: number;
+  to: number;
+}
+
+/**
+ * The run of whole blocks a selection covers, or `null` when it is not one:
+ * both ends stand between blocks of one parent, with at least one block
+ * between them. A block range (`NodeRangeSelection`) is such a selection; a
+ * text selection never is, since its ends are inside text, and the whole
+ * page is not a run that could go anywhere.
+ */
+export function selectedBlockRun(state: EditorState): BlockRun | null {
+  const { selection } = state;
+  if (selection instanceof NodeSelection || selection instanceof AllSelection) return null;
+  if (selection.empty) return null;
+  const { $from, $to } = selection;
+  if (!$from.sameParent($to) || $from.parent.isTextblock || $from.depth !== $to.depth) return null;
+  if ($from.nodeAfter === null || $to.nodeBefore === null) return null;
+  return { from: $from.pos, to: $to.pos };
+}
+
+/**
+ * Moves the run `[from, to)` past its neighbour above (`-1`) or below (`1`).
+ * The selection is set again on the moved blocks, of the same kind. `null` at
+ * the edge of the container, where a run does not leave it.
+ */
+export function moveRunTransaction(
+  state: EditorState,
+  run: BlockRun,
+  direction: 1 | -1,
+): Transaction | null {
+  const { doc } = state;
+  const $from = doc.resolve(run.from);
+  const $to = doc.resolve(run.to);
+  const parent = $from.parent;
+  const first = isListItemNode(parent) ? 1 : 0;
+  const start = $from.index();
+  const end = $to.index();
+  if (direction < 0 ? start <= first : end >= parent.childCount) return null;
+  const sibling = parent.child(direction < 0 ? start - 1 : end);
+  const tr = state.tr;
+  if (direction < 0) {
+    const siblingPos = run.from - sibling.nodeSize;
+    tr.delete(siblingPos, run.from).insert(run.to - sibling.nodeSize, sibling);
+  } else {
+    tr.delete(run.to, run.to + sibling.nodeSize).insert(run.from, sibling);
+  }
+  const shift = direction < 0 ? -sibling.nodeSize : sibling.nodeSize;
+  const { selection } = state;
+  const json = selection.toJSON() as { anchor?: number; head?: number; depth?: number };
+  try {
+    tr.setSelection(
+      Selection.fromJSON(tr.doc, {
+        ...json,
+        anchor: (json.anchor ?? selection.anchor) + shift,
+        head: (json.head ?? selection.head) + shift,
+        // A block range without a level of its own resolves it from its ends,
+        // and ends between list points would resolve to the whole list.
+        depth: json.depth ?? $from.depth,
+      }),
+    );
+  } catch {
+    tr.setSelection(TextSelection.near(tr.doc.resolve(run.from + shift)));
+  }
   return tr.scrollIntoView();
 }
 
@@ -209,6 +290,12 @@ export const MoveBlock = Extension.create({
     const move = (direction: 1 | -1): boolean => {
       const { state, view } = this.editor;
       if (!this.editor.isEditable) return false;
+      const run = selectedBlockRun(state);
+      if (run !== null) {
+        const moved = moveRunTransaction(state, run, direction);
+        if (moved !== null) view.dispatch(moved);
+        return true;
+      }
       const block = movableBlockAt(state);
       if (block === null) return false;
       const tr = moveBlockTransaction(state, block.pos, direction);

@@ -917,6 +917,27 @@ goes with the focus, is never on a page that is only read, is gone in print,
 and a reader can switch it off in the editor settings (on by default: a caret
 that is hard to find is the defect, and the mark moves nothing).
 
+### A block selection
+
+Blocks selected as blocks (by the handle, by `Strg` with a mouse drag, by a
+frame drawn in the margin, issue #270) wear one look wherever the selection
+came from: a field in `accent-strong`, the selection step of the amber scale,
+at 80%, spread a quarter rem past each block so a run of blocks reads as one
+field across the gaps. It is laid in as an inset shadow, so it lies over a
+block's own surface (a code block's well, a callout's frame) and under its
+text, and the text keeps its colour (foreground on `accent-strong` is 4.9:1).
+No border and no accent edge: the field is the state, and it is not an
+agent's change (a wash and a tab) or a comment (a wash and a count).
+
+The frame itself is live while the button is held, so it wears `primary`: a
+1px line around a 10% wash of the same, square but for `rounded-xs`, drawn
+over the margin and the text without moving either. While it is drawn only
+what it touches is marked, the block handle hides and nothing in the page can
+be selected as text; Escape lets go. It never starts from a finger or a pen,
+and a click in the margin without dragging does what it did before. A
+single block selected by clicking it (a picture, a formula) keeps its present
+look until #289 brings it into line with this one.
+
 ### The side columns' width
 
 The navigation and the context panel are columns of the shell, sized by

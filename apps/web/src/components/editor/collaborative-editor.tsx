@@ -94,6 +94,7 @@ import { uploadAttachment } from '@/lib/api/attachment-queries';
 import { useDocumentTree } from '@/lib/api/document-queries';
 
 import { ActiveBlockMarker } from './active-block-marker';
+import { BlockMarquee } from './block-marquee';
 import { BlockNodeRange } from './node-range';
 import { PaletteFileUpload } from './palette-file-upload';
 import {
@@ -482,6 +483,9 @@ function EditorSurface({
           // because the plugin cannot resolve a range to grab. The wrapper keeps
           // Shift+Arrow for text selection (issue #251).
           BlockNodeRange,
+          // A frame drawn in the margin selects the blocks beside it as that
+          // same block range (issue #270). Only a mouse draws one.
+          BlockMarquee,
           // Keeps the line being written in off the bottom edge, with the
           // room past the end of the page that `globals.css` gives it
           // (issue #281).
