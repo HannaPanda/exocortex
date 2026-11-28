@@ -188,11 +188,6 @@ const EXEMPT = [
     reason:
       'Starts a run of the built-in AI. A tool that started one would have the AI call itself; `exo_ai_run_get` and `exo_ai_run_cancel` observe runs a human started.',
   },
-  {
-    route: 'GET /api/ai/models',
-    reason:
-      'Which models the chat panel may offer. The model is chosen before a tool loop starts, never from inside one.',
-  },
 
   // -- deployment administration -------------------------------------------
   {

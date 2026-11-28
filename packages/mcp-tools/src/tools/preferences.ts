@@ -1,6 +1,8 @@
 import { z } from 'zod';
 
 import {
+  type AiModelListResponse,
+  aiModelListResponseSchema,
   type ChatScrollMode,
   KNOWLEDGE_MAP_POINT_COLOURS,
   KNOWLEDGE_MAP_PULSE_COLOURS,
@@ -22,7 +24,8 @@ import { type AnyToolDefinition, defineTool } from '../tool.js';
  * The account's personal settings: the interface language (issue #98), how
  * the AI chat scrolls while an answer arrives (issue #282), how a pinned page
  * outline behaves (issue #283), whether the editor marks the block the caret
- * is in (issue #238), and how the knowledge map looks (issue #189).
+ * is in (issue #238), which models the chat's model menu offers (issue #271),
+ * and how the knowledge map looks (issue #189).
  *
  * On both agent surfaces like everything a person can set in the browser
  * (ADR-025). An agent answering "stell mir die Oberfläche auf Englisch" needs
@@ -53,6 +56,29 @@ const TIME_FORMAT_WORDS: Record<TimeFormat, string> = {
   '12h': 'immer 12 Stunden (12h), etwa 2:30 PM',
 };
 
+function describeChatModels(slugs: readonly string[]): string {
+  return slugs.length === 0
+    ? 'keine Auswahl, das Menü zeigt alle freigeschalteten Modelle'
+    : `${slugs.join(', ')} (dazu immer das Modell des offenen Chats und das Standardmodell; ` +
+        'ein Modell, das es im Register nicht mehr gibt, wird übergangen)';
+}
+
+/** Every model the chat can offer, and whether this person's menu shows it. */
+function renderOfferedModels(registry: AiModelListResponse, chosen: readonly string[]): string {
+  const offered = new Set(registry.models.map((model) => model.slug));
+  const active = chosen.some((slug) => offered.has(slug)) ? new Set(chosen) : null;
+  const lines = registry.models.map((model) => {
+    const marks = [
+      model.slug === registry.defaultModelSlug ? 'Standard' : null,
+      active === null ? null : active.has(model.slug) ? 'im Menü' : 'ausgeblendet',
+    ].filter((mark) => mark !== null);
+    return `- ${model.slug} (${model.displayName}${marks.length === 0 ? '' : `; ${marks.join(', ')}`})`;
+  });
+  return lines.length === 0
+    ? 'Im Modellregister ist kein Modell freigeschaltet.'
+    : ['Freigeschaltete Modelle, die chatModels nennen kann:', ...lines].join('\n');
+}
+
 const TRANSPARENCY_WORDS: Record<OutlineTransparency, string> = {
   none: 'deckend (none)',
   light: 'leicht durchscheinend (light)',
@@ -64,6 +90,7 @@ function renderPreferences(result: UserPreferences): string {
     `Sprache der Oberfläche: ${describeLocale(result.locale)}.`,
     `Uhrzeit: ${TIME_FORMAT_WORDS[result.timeFormat]}.`,
     `Scrollen im KI-Chat: ${describeChatScroll(result.chatScroll)}.`,
+    `Modelle im Auswahlmenü des KI-Chats: ${describeChatModels(result.chatModels)}.`,
     `Angepinnte Gliederung: ${describeOutlinePinned(result.outlinePinned)}.`,
     `Transparenz der überlagernden Gliederung: ${TRANSPARENCY_WORDS[result.outlineTransparency]}` +
       (result.outlinePinned === 'overlay' ? '.' : ', wirkt nur beim Überlagern.'),
@@ -78,7 +105,8 @@ export const userPreferencesTool: AnyToolDefinition = defineTool({
   name: 'exo_me_preferences',
   description:
     'Zeigt die persönlichen Einstellungen dieses Kontos, die auf jedem Gerät gelten: die ' +
-    'Sprache der Oberfläche, wie Uhrzeiten geschrieben werden, wie der KI-Chat scrollt, während eine Antwort entsteht, und wie ' +
+    'Sprache der Oberfläche, wie Uhrzeiten geschrieben werden, wie der KI-Chat scrollt, während eine Antwort entsteht, ' +
+    'welche Modelle das Auswahlmenü des KI-Chats anbietet, und wie ' +
     'sich die angepinnte Gliederung einer Seite verhält, und ob der Editor den Block mit dem ' +
     'Cursor am linken Rand markiert. locale null heißt, dass nie eine ' +
     'gewählt wurde; dann richtet sich die Oberfläche nach dem Browser. timeFormat ist auto ' +
@@ -86,7 +114,9 @@ export const userPreferencesTool: AnyToolDefinition = defineTool({
     '(mitlaufen, Standard) oder answerStart (am Antwortanfang bleiben). outlinePinned ist ' +
     'column (eigene Spalte, der Text weicht aus, Standard) oder overlay (über dem Text), ' +
     'outlineTransparency none, light oder strong, outlineDodge, outlineHoverExpand und ' +
-    'activeBlockMarker true oder false.',
+    'activeBlockMarker true oder false. chatModels ist die Liste der Modell-Slugs, die das ' +
+    'Modellmenü im KI-Chat zeigt; leer heißt keine Auswahl, dann zeigt es alle. Darunter ' +
+    'stehen alle freigeschalteten Modelle mit ihrem Slug, damit sich chatModels setzen lässt.',
   inputSchema: z.object({}),
   surfaces: ['mcp', 'ai'],
   domain: 'notifications',
@@ -97,7 +127,17 @@ export const userPreferencesTool: AnyToolDefinition = defineTool({
       path: '/api/me/preferences',
       responseSchema: userPreferencesSchema,
     });
-    return { text: renderPreferences(result), data: result };
+    // The slugs `chatModels` may name: without them an agent asked to "only
+    // show Claude in the chat" would have to guess (issue #271).
+    const registry = await client.request({
+      method: 'GET',
+      path: '/api/ai/models',
+      responseSchema: aiModelListResponseSchema,
+    });
+    return {
+      text: `${renderPreferences(result)}\n${renderOfferedModels(registry, result.chatModels)}`,
+      data: { ...result, offeredModels: registry.models.map((model) => model.slug) },
+    };
   },
 });
 
@@ -122,7 +162,11 @@ export const userPreferencesSetTool: AnyToolDefinition = defineTool({
     'outlineHoverExpand: true öffnet die Liste der Gliederung, sobald die Maus auf der Skala ' +
     'am rechten Rand ruht, false (Standard) erst beim Klick. activeBlockMarker: true ' +
     '(Standard) zeigt beim Schreiben einen feinen Strich im linken Rand neben dem Block, in ' +
-    'dem der Cursor steht; false lässt ihn weg.',
+    'dem der Cursor steht; false lässt ihn weg. chatModels: die Liste der Modell-Slugs, die ' +
+    'das Modellmenü im KI-Chat anbieten soll (ersetzt die ganze Liste; die Slugs nennt ' +
+    'exo_me_preferences, ein Slug, den es nicht gibt, wird abgelehnt); das Modell des offenen ' +
+    'Chats und das Standardmodell bleiben immer sichtbar, und im Menü führt „Alle Modelle ' +
+    'anzeigen“ zum Rest. [] löscht die Auswahl, dann zeigt das Menü wieder alle Modelle.',
   inputSchema: updateUserPreferencesRequestSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'notifications',

@@ -77,6 +77,11 @@ model User {
   /// Whether the editor marks the block the caret is in with a short line in
   /// the left margin (issue #238).
   activeBlockMarker      Boolean             @default(true)
+  /// Which registry models the AI chat's model menu offers this person
+  /// (issue #271), as slugs. Empty means no choice made: the menu shows every
+  /// enabled model, as before. A slug the registry no longer has is ignored
+  /// when read, never an error, so an admin removing a model breaks nothing.
+  chatModels             String[]            @default([])
   /// How a time of day is written for this person (issue #255): as their
   /// interface language writes it (`AUTO`, the behaviour before), or always
   /// on a 24-hour (`H24`) or 12-hour (`H12`) clock. Only the rendering:

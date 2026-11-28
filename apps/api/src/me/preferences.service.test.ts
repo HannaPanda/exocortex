@@ -1,0 +1,67 @@
+import { describe, expect, it } from 'vitest';
+
+import { type PrismaClient } from '@exocortex/database';
+
+import { AppError } from '../common/app-error';
+
+import { PreferencesService } from './preferences.service';
+
+const ROW = {
+  locale: 'de',
+  chatScroll: 'FOLLOW',
+  outlinePinned: 'COLUMN',
+  outlineTransparency: 'NONE',
+  outlineDodge: true,
+  outlineHoverExpand: false,
+  activeBlockMarker: true,
+  timeFormat: 'AUTO',
+  chatModels: [] as string[],
+};
+
+/** The account row and the registry's enabled slugs, and nothing else. */
+function service(enabled: readonly string[]) {
+  const row = { ...ROW };
+  const writes: unknown[] = [];
+  const prisma = {
+    user: {
+      findUnique: async () => row,
+      update: async ({ data }: { data: Partial<typeof ROW> }) => {
+        writes.push(data);
+        Object.assign(row, data);
+        return row;
+      },
+    },
+    aiModel: {
+      findMany: async ({ where }: { where: { slug: { in: string[] } } }) =>
+        where.slug.in.filter((slug) => enabled.includes(slug)).map((slug) => ({ slug })),
+    },
+  } as unknown as PrismaClient;
+  return { preferences: new PreferencesService(prisma), writes };
+}
+
+describe('PreferencesService chat models (issue #271)', () => {
+  it('stores a list of offered models and reads it back', async () => {
+    const { preferences } = service(['openai/gpt-5', 'anthropic/claude']);
+    const result = await preferences.update('user-1', {
+      chatModels: ['anthropic/claude', 'openai/gpt-5'],
+    });
+    expect(result.chatModels).toEqual(['anthropic/claude', 'openai/gpt-5']);
+  });
+
+  it('refuses a slug the registry does not offer, names it and writes nothing', async () => {
+    const { preferences, writes } = service(['openai/gpt-5']);
+    const attempt = preferences.update('user-1', { chatModels: ['openai/gpt-5', 'typo/model'] });
+    await expect(attempt).rejects.toBeInstanceOf(AppError);
+    await expect(attempt).rejects.toMatchObject({
+      code: 'validation_failed',
+      details: { unknownModels: ['typo/model'] },
+    });
+    expect(writes).toEqual([]);
+  });
+
+  it('clears the choice with an empty list without asking the registry', async () => {
+    const { preferences } = service([]);
+    const result = await preferences.update('user-1', { chatModels: [] });
+    expect(result.chatModels).toEqual([]);
+  });
+});

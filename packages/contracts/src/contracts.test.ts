@@ -15,7 +15,11 @@ import {
 import { API_ERROR_CODES, API_ERROR_STATUS } from './errors';
 import { applicationEventSchema, workspaceRoom } from './events';
 import { JOB_SCHEMAS, QUEUE_NAMES } from './jobs';
-import { updateUserPreferencesRequestSchema, userPreferencesSchema } from './locale';
+import {
+  MAX_CHAT_MODELS,
+  updateUserPreferencesRequestSchema,
+  userPreferencesSchema,
+} from './locale';
 import { WORKSPACE_ROLE_RANK } from './primitives';
 import { updateWorkspaceRequestSchema } from './workspaces';
 
@@ -227,6 +231,7 @@ describe('user preferences contract (issue #282)', () => {
         outlineHoverExpand: false,
         activeBlockMarker: true,
         timeFormat: 'auto',
+        chatModels: [],
       }).chatScroll,
     ).toBe('follow');
   });
@@ -265,6 +270,31 @@ describe('active block marker contract (issue #238)', () => {
       activeBlockMarker: false,
     });
     expect(() => updateUserPreferencesRequestSchema.parse({ activeBlockMarker: 'on' })).toThrow();
+  });
+});
+
+describe('chat models preference contract (issue #271)', () => {
+  it('replaces the list, trimmed and without repeats, and clears it with an empty one', () => {
+    expect(
+      updateUserPreferencesRequestSchema.parse({
+        chatModels: [' openai/gpt-5 ', 'openai/gpt-5', 'anthropic/claude'],
+      }),
+    ).toEqual({ chatModels: ['openai/gpt-5', 'anthropic/claude'] });
+    expect(updateUserPreferencesRequestSchema.parse({ chatModels: [] })).toEqual({
+      chatModels: [],
+    });
+  });
+
+  it('refuses an empty slug and a list that is not one', () => {
+    expect(() => updateUserPreferencesRequestSchema.parse({ chatModels: [''] })).toThrow();
+    expect(() =>
+      updateUserPreferencesRequestSchema.parse({ chatModels: 'openai/gpt-5' }),
+    ).toThrow();
+    expect(() =>
+      updateUserPreferencesRequestSchema.parse({
+        chatModels: Array.from({ length: MAX_CHAT_MODELS + 1 }, (_, i) => `m/${i}`),
+      }),
+    ).toThrow();
   });
 });
 

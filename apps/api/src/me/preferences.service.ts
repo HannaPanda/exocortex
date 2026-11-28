@@ -66,9 +66,10 @@ const TIME_FORMAT_TO_ROW: Record<TimeFormat, StoredTimeFormat> = {
  * The person's own settings that follow them from device to device: the
  * interface language (issue #98), the clock a time is written on (issue
  * #255), how the AI chat scrolls while an answer arrives (issue #282), how a
- * pinned page outline behaves (issue #283) and whether the editor marks the
- * block the caret is in (issue #238). The row they live on is the account
- * itself, because a preference that belongs to the person has no better owner.
+ * pinned page outline behaves (issue #283), whether the editor marks the
+ * block the caret is in (issue #238) and which models the chat's model menu
+ * offers (issue #271). The row they live on is the account itself, because a
+ * preference that belongs to the person has no better owner.
  */
 @Injectable()
 export class PreferencesService {
@@ -86,6 +87,7 @@ export class PreferencesService {
         outlineHoverExpand: true,
         activeBlockMarker: true,
         timeFormat: true,
+        chatModels: true,
       },
     });
     if (user === null)
@@ -99,11 +101,13 @@ export class PreferencesService {
       outlineHoverExpand: user.outlineHoverExpand,
       activeBlockMarker: user.activeBlockMarker,
       timeFormat: TIME_FORMAT_FROM_ROW[user.timeFormat],
+      chatModels: user.chatModels,
     };
   }
 
   /** Only what the request names changes; a field left out stays as it is. */
   async update(userId: string, body: UpdateUserPreferencesRequest): Promise<UserPreferences> {
+    if (body.chatModels !== undefined) await this.assertOfferedModels(body.chatModels);
     await this.prisma.user.update({
       where: { id: userId },
       data: {
@@ -127,8 +131,32 @@ export class PreferencesService {
         ...(body.timeFormat === undefined
           ? {}
           : { timeFormat: TIME_FORMAT_TO_ROW[body.timeFormat] }),
+        ...(body.chatModels === undefined ? {} : { chatModels: body.chatModels }),
       },
     });
     return this.get(userId);
+  }
+
+  /**
+   * A new list may only name models the chat can offer right now, the enabled
+   * rows of the registry (issue #271). Refused rather than dropped, naming
+   * the slugs, because a typo an agent made would otherwise vanish without a
+   * word. What an admin removes later stays in the stored list and is ignored
+   * when the menu is drawn.
+   */
+  private async assertOfferedModels(slugs: readonly string[]): Promise<void> {
+    if (slugs.length === 0) return;
+    const rows = await this.prisma.aiModel.findMany({
+      where: { slug: { in: [...slugs] }, enabled: true },
+      select: { slug: true },
+    });
+    const offered = new Set(rows.map((row) => row.slug));
+    const unknown = slugs.filter((slug) => !offered.has(slug));
+    if (unknown.length > 0) {
+      throw AppError.validation(
+        `Not an enabled model of the registry: ${unknown.join(', ')}. GET /api/ai/models lists the slugs.`,
+        { unknownModels: unknown },
+      );
+    }
   }
 }

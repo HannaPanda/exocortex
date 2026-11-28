@@ -107,6 +107,25 @@ export const DEFAULT_OUTLINE_HOVER_EXPAND = false;
 export const DEFAULT_ACTIVE_BLOCK_MARKER = true;
 
 /**
+ * Which models the AI chat's model menu offers this person (issue #271), as
+ * registry slugs.
+ *
+ * Per person rather than per workspace: which models somebody wants to see is
+ * a habit and a budget of their own (two people in one workspace may well use
+ * different ones), while which models exist at all is already decided
+ * centrally in the model registry by an admin (ADR-032/063/083). An empty list
+ * is no choice: the menu shows every enabled model, as it always did. The
+ * menu always keeps the model a conversation is using and the deployment's
+ * default, and has a way to show all; a slug the registry no longer has is
+ * ignored when read, so removing a model never breaks anybody's list.
+ */
+export const MAX_CHAT_MODELS = 200;
+export const chatModelsSchema = z
+  .array(z.string().trim().min(1).max(200))
+  .max(MAX_CHAT_MODELS)
+  .transform((slugs) => [...new Set(slugs)]);
+
+/**
  * How a time of day is written for this person (issue #255).
  *
  * `auto` follows the interface language, the way `Intl` writes it: German
@@ -123,7 +142,8 @@ export const DEFAULT_TIME_FORMAT: TimeFormat = 'auto';
 /**
  * The account's own settings that belong to the person rather than to a
  * workspace or a device: the interface language, how a time of day is
- * written, how the AI chat scrolls and how a pinned page outline behaves.
+ * written, how the AI chat scrolls and which models its menu offers, and how
+ * a pinned page outline behaves.
  *
  * `locale: null` means the account never chose. It is a different answer from
  * `'de'`: an undecided account follows its browser, a decided one does not.
@@ -137,6 +157,8 @@ export const userPreferencesSchema = z.object({
   outlineHoverExpand: z.boolean(),
   activeBlockMarker: z.boolean(),
   timeFormat: timeFormatSchema,
+  /** Slugs, as stored: may name a model the registry no longer offers. */
+  chatModels: z.array(z.string()),
 });
 export type UserPreferences = z.infer<typeof userPreferencesSchema>;
 
@@ -156,6 +178,8 @@ export const updateUserPreferencesRequestSchema = z
     outlineHoverExpand: z.boolean().optional(),
     activeBlockMarker: z.boolean().optional(),
     timeFormat: timeFormatSchema.optional(),
+    /** Replaces the whole list; `[]` clears the choice and shows every model again. */
+    chatModels: chatModelsSchema.optional(),
   })
   .refine((value) => Object.values(value).some((field) => field !== undefined), {
     message: 'At least one field must be provided',
