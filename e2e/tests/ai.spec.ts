@@ -100,7 +100,8 @@ test.describe('AI side panel', () => {
 
   /**
    * Issue #195, ADR-087: the thinking arrives live, only in the asker's
-   * browser, and folds above the answer once the run is over.
+   * browser, under one folded line above the answer (issue #273): the line
+   * names it "Gedankengang" and turns a loader while the run works.
    *
    * Depends on the deployment's default model streaming its reasoning, which
    * DeepSeek V4.1 Flash does on OpenRouter and on Cline (measured 2026-10-14).
@@ -108,7 +109,7 @@ test.describe('AI side panel', () => {
    * passing on activities alone, because then this test no longer proves what
    * it is about.
    */
-  test('shows the model thinking live and folds it above the answer', async ({ page }) => {
+  test('shows the model thinking live under one folded line above the answer', async ({ page }) => {
     test.setTimeout(AI_TEST_TIMEOUT_MS);
     await page.goto('/arbeitsbereich');
     await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
@@ -142,10 +143,17 @@ test.describe('AI side panel', () => {
       }
       const globals = globalThis as unknown as PageGlobals;
       globals.__thinkingSeenLive = false;
+      // The section is folded while the run works (issue #273), so what
+      // proves the thinking arrived live is the line: it only says
+      // "Gedankengang" once reasoning came, and only turns its loader while
+      // the run is live.
       const check = (): void => {
         const live = globals.document.querySelector('[data-testid="ai-run-activity"]') !== null;
-        const thinking =
-          globals.document.querySelector('[data-testid="ai-run-trace-reasoning"]') !== null;
+        const loader = globals.document.querySelector(
+          '[data-testid="ai-run-trace"][data-live="true"] [data-testid="ai-run-trace-loader"]',
+        ) as { closest: (selector: string) => { textContent: string | null } | null } | null;
+        const line = loader?.closest('[data-testid="ai-run-trace-toggle"]') ?? null;
+        const thinking = line?.textContent?.includes('Gedankengang') === true;
         if (live && thinking) globals.__thinkingSeenLive = true;
       };
       new globals.MutationObserver(check).observe(globals.document.body, {
@@ -172,10 +180,10 @@ test.describe('AI side panel', () => {
         },
       )
       .toBe(true);
-    // Thinking that arrived names the trace. Its open state is not asked
-    // here: a one-sentence answer can be over, and the trace folded, between
-    // two assertions.
+    // Thinking that arrived names the trace, which stays folded unless the
+    // reader opens it.
     await expect(toggle).toContainText('Gedankengang');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 
     // The run may well be over by now: a one-sentence answer takes a few
     // seconds, and `waitForAiRun` would wait for an activity that already
@@ -183,8 +191,10 @@ test.describe('AI side panel', () => {
     await expect(page.getByTestId('ai-run-activity')).toBeHidden({
       timeout: AI_RUN_FINISH_TIMEOUT_MS,
     });
-    // Folded once the run is over, and standing right above the answer.
+    // Still folded once the run is over, the loader gone, and standing right
+    // above the answer.
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByTestId('ai-run-trace-loader')).toHaveCount(0);
     await expect(page.getByTestId('ai-run-trace-reasoning')).toHaveCount(0);
     await expect(trace).toHaveCount(1);
     const traceBox = await trace.boundingBox();
@@ -194,6 +204,55 @@ test.describe('AI side panel', () => {
     await toggle.click();
     await expect(page.getByTestId('ai-run-trace-reasoning').first()).toBeVisible();
     await expect(trace).toContainText('nicht gespeichert');
+  });
+
+  /**
+   * Issue #273: a run that calls tools shows one folded section above its
+   * answer, and the tool results that used to stand as separate toggles
+   * between the parts of the answer unfold inside it, under their call.
+   */
+  test('folds the tool calls and their results into one section above the answer', async ({
+    page,
+  }) => {
+    test.setTimeout(AI_TEST_TIMEOUT_MS);
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    const title = `Werkzeugspur ${Date.now().toString(36)}`;
+    await createPage(page, title);
+
+    await page.getByTestId('context-tab-ai').click();
+    await page
+      .getByTestId('ai-input')
+      .fill(
+        'Rufe genau einmal exo_search mit dem Suchbegriff "Werkzeugspur" auf und sag mir danach in einem Satz, wie viele Treffer es gab.',
+      );
+    await page.getByTestId('ai-send').click();
+    await expect(page.getByTestId('ai-run-activity')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId('ai-run-activity')).toBeHidden({
+      timeout: AI_RUN_FINISH_TIMEOUT_MS,
+    });
+
+    const trace = page.getByTestId('ai-run-trace');
+    const toggle = page.getByTestId('ai-run-trace-toggle');
+    await expect(trace).toHaveCount(1);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(toggle).toContainText(/Werkzeug/);
+    // No result stands between the parts of the answer any more.
+    await expect(page.getByText('Werkzeugergebnis anzeigen')).toHaveCount(0);
+    await expect(page.getByTestId('ai-tool-result')).toHaveCount(0);
+    const traceBox = await trace.boundingBox();
+    const answerBox = await page.getByTestId('ai-answer').first().boundingBox();
+    expect(traceBox !== null && answerBox !== null && traceBox.y < answerBox.y).toBe(true);
+
+    await toggle.click();
+    const call = page.getByTestId('ai-run-trace-tool-toggle').first();
+    await expect(call).toBeVisible();
+    await expect(page.getByTestId('ai-tool-result')).toHaveCount(0);
+    await call.click();
+    await expect(call).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByTestId('ai-tool-result')).toHaveCount(1);
+    // The answer itself is never inside the section.
+    await expect(trace.getByTestId('ai-answer')).toHaveCount(0);
   });
 
   /**
