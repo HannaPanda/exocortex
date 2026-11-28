@@ -256,6 +256,46 @@ test.describe('AI side panel', () => {
   });
 
   /**
+   * Issue #275, ADR-103: the model asks back with answers to click, its run
+   * ends there, and the click goes into the chat as the next message, under
+   * a line naming the question, and starts the next run.
+   */
+  test('asks back with answers to click and goes on with the chosen one', async ({ page }) => {
+    test.setTimeout(AI_TEST_TIMEOUT_MS * 2);
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    await createPage(page, `Rückfrage ${Date.now().toString(36)}`);
+
+    await page.getByTestId('context-tab-ai').click();
+    await page
+      .getByTestId('ai-input')
+      .fill(
+        'Rufe genau einmal exo_chat_ask auf, mit der Frage "Welche Farbe?" und den Optionen "Rot" und "Blau". Tu sonst nichts. Wenn ich geantwortet habe, nenne die Farbe in einem Satz.',
+      );
+    await page.getByTestId('ai-send').click();
+
+    const question = page.getByTestId('chat-question');
+    await expect(question).toBeVisible({ timeout: AI_RUN_FINISH_TIMEOUT_MS });
+    await expect(question).toContainText('Welche Farbe?');
+    await expect(page.getByTestId('ai-run-activity')).toBeHidden();
+    const blue = question.getByRole('button', { name: 'Blau' });
+    await expect(blue).toBeVisible();
+    await expect(question.getByTestId('chat-question-free')).toBeVisible();
+
+    await blue.click();
+    await expect(question).toHaveCount(0, { timeout: 30_000 });
+    // The answer is the person's message now, under a line naming the question.
+    await expect(page.getByTestId('ai-question').last()).toHaveText('Blau', { timeout: 30_000 });
+    await expect(page.getByTestId('ai-transcript')).toContainText(
+      'Antwort auf die Rückfrage „Welche Farbe?“',
+    );
+    await expect(page.getByTestId('ai-run-activity')).toBeHidden({
+      timeout: AI_RUN_FINISH_TIMEOUT_MS,
+    });
+    await expect(page.getByTestId('ai-answer').last()).toContainText(/blau/i);
+  });
+
+  /**
    * Issue #242: the transcript follows an answer only until the reader
    * scrolls up, and two jumps lead back to the start of the answer and to
    * the end. The answer is long on purpose, so that it outgrows the panel
