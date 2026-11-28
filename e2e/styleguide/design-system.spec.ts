@@ -156,6 +156,11 @@ test.describe('design system decisions', () => {
       return text === undefined ? null : text.left - line.getBoundingClientRect().right;
     });
     expect(gap).toBe(20);
+    // A block selection (#270): a field, not an edge, and a frame of one line.
+    const selected = section.locator('#block-auswahl .ProseMirror-selectednoderange').first();
+    await expect(selected).toHaveCSS('border-left-width', '0px');
+    await expect(selected).toHaveCSS('box-shadow', /inset/);
+    await expect(section.locator('.exocortex-block-marquee')).toHaveCSS('border-top-width', '1px');
   });
 
   test('draws one focus ring and no outline', async ({ page }) => {

@@ -187,6 +187,10 @@ const PARAGRAPH_COMMENTED =
   'Die zweite Messreihe wurde verworfen, weil die Raumtemperatur über 24 Grad lag und die Waage bei Wärme messbar abdriftet.';
 const PARAGRAPH_ACTIVE =
   'Die dritte Messreihe steht noch aus; sie läuft, sobald das Prüfgewicht aus der Kalibrierung zurück ist.';
+const PARAGRAPH_SELECTED = [
+  'Die vierte Messreihe ergab im Mittel 99,98 Gramm bei einer Streuung von 0,01 Gramm.',
+  'Die fünfte Messreihe bestätigte das Ergebnis der vierten innerhalb der Messgenauigkeit.',
+] as const;
 const TRANSCLUDED =
   'Vor jeder Messung wird die Waage mit dem 100-Gramm-Prüfgewicht kalibriert. Weicht die Anzeige um mehr als 0,02 Gramm ab, wird die Messung nicht begonnen.';
 
@@ -200,7 +204,7 @@ export function MarkedBlocksPattern() {
     <DsSection
       id="markierte-bloecke"
       title="Markierte Blöcke"
-      lead="Der Editor markiert ohne linke Akzentränder. Ein kommentierter Block trägt eine leichte Warnfläche und rechts die Zahl seiner offenen Kommentare, ein eingebetteter Abschnitt denselben schlichten Rahmen wie eine eingebettete Datenbank. Der Block mit dem Cursor bekommt nur einen feinen Strich im linken Rand, abgesetzt vom Text."
+      lead="Der Editor markiert ohne linke Akzentränder. Ein kommentierter Block trägt eine leichte Warnfläche und rechts die Zahl seiner offenen Kommentare, ein eingebetteter Abschnitt denselben schlichten Rahmen wie eine eingebettete Datenbank. Der Block mit dem Cursor bekommt nur einen feinen Strich im linken Rand, abgesetzt vom Text. Als Blöcke markierte Blöcke tragen eine Fläche in der Auswahlstufe des Ambers."
     >
       <DsExample
         id="block-kommentiert"
@@ -236,6 +240,31 @@ export function MarkedBlocksPattern() {
               style={{ top: 0, bottom: 0 }}
             />
             <p className="my-0">{PARAGRAPH_ACTIVE}</p>
+          </div>
+        </div>
+      </DsExample>
+
+      <DsExample
+        id="block-auswahl"
+        title="Blockauswahl und Auswahlrahmen"
+        source="apps/web/src/components/editor/block-marquee.ts"
+        note="Im Rand neben dem Text mit gedrückter Maustaste gezogen: der Rahmen ist live und trägt das Amber selbst, die berührten Blöcke tragen schon beim Ziehen die Fläche, die sie nach dem Loslassen als Blockauswahl behalten. Dieselbe Fläche zeigt jede Blockauswahl, auch die vom Griff. Kein Akzentrand, die Schrift behält ihre Farbe."
+      >
+        <div className="exocortex-editor max-w-measure pl-8">
+          {/* `ProseMirror` for the selection's own rule; an editor's minimum height does not apply here. */}
+          <div className="ProseMirror relative" style={{ minHeight: 0 }}>
+            <p>{PARAGRAPH_BEFORE}</p>
+            {PARAGRAPH_SELECTED.map((text) => (
+              <p key={text} className="ProseMirror-selectednoderange" data-marquee-hit="">
+                {text}
+              </p>
+            ))}
+            <p>{PARAGRAPH_ACTIVE}</p>
+            <span
+              className="exocortex-block-marquee"
+              aria-hidden
+              style={{ left: '-1.75rem', top: '2.25rem', width: '5rem', height: '5.5rem' }}
+            />
           </div>
         </div>
       </DsExample>
