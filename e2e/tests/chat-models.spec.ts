@@ -75,7 +75,8 @@ test.describe('Modelle im Auswahlmenü des KI-Chats', () => {
 
     // A model chosen from the whole list stays in the menu while it is in use.
     await hiddenOption.click();
-    await expect(listed).toHaveCount(0);
+    // Base UI keeps a closed list mounted, so closed is "no longer visible".
+    await expect(page.getByRole('listbox')).toBeHidden();
     await page.getByTestId('ai-model-picker').click();
     await expect(hiddenOption).toBeVisible();
     await expect(listed).toHaveCount(expected + 1);
