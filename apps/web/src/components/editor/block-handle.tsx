@@ -143,16 +143,26 @@ export function BlockHandle({ editor, catalog }: BlockHandleProps) {
    *
    * Closed from the keyboard (`Escape`), into the editor, without moving its
    * selection: the block the handle selected stays selected, and the next
-   * `Entf` deletes it (issue #289). Closed by the pointer, the default, which
-   * the click that closed it decides anyway.
+   * `Entf` deletes it (issue #289). Closed by the pointer, where the click or
+   * the chosen action put it.
    */
   const finalFocus = React.useCallback(
     (closeType: string): boolean => {
       const deleted = focusEditorOnClose.current;
       focusEditorOnClose.current = false;
-      if ((closeType !== 'keyboard' && !deleted) || editor.isDestroyed) return true;
-      editor.commands.focus(undefined, { scrollIntoView: false });
-      return false;
+      if (editor.isDestroyed) return true;
+      if (closeType === 'keyboard' || deleted) {
+        editor.commands.focus(undefined, { scrollIntoView: false });
+        return false;
+      }
+      // A function here makes Base UI return the focus unconditionally, so its
+      // own rule is kept by hand: an action that focused the editor, or a
+      // click that focused something else, keeps that focus; only a menu that
+      // still holds it hands it to the handle.
+      const active = document.activeElement;
+      return (
+        active === null || active === document.body || active.closest('[role="menu"]') !== null
+      );
     },
     [editor],
   );
