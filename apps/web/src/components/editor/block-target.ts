@@ -1,5 +1,6 @@
+import { NodeRangeSelection } from '@tiptap/extension-node-range';
 import { type Node as PmNode } from '@tiptap/pm/model';
-import { Selection } from '@tiptap/pm/state';
+import { NodeSelection, Selection } from '@tiptap/pm/state';
 import { type Editor } from '@tiptap/react';
 
 import {
@@ -99,4 +100,25 @@ export function deleteBlockRange(editor: Editor, range: { from: number; to: numb
   tr.setSelection(Selection.near(tr.doc.resolve(at)));
   editor.view.dispatch(tr);
   editor.commands.focus();
+}
+
+/**
+ * The selection a click on a block's handle leaves on that block (issue #289).
+ *
+ * The same selection a frame in the margin makes of one row (issue #270), so
+ * there is one look for a selected block, however it was picked: a block
+ * without text of its own (a picture, a formula, a PDF, a database, a
+ * divider) as a node selection, every other block as a range over exactly
+ * that block, its level pinned so a collaborator's edit cannot widen it to
+ * the list around a point. `null` when nothing selectable stands there.
+ */
+export function blockSelectionAt(doc: PmNode, pos: number): Selection | null {
+  const node = doc.nodeAt(pos);
+  if (node === null || node.isInline) return null;
+  if (node.isAtom) return NodeSelection.isSelectable(node) ? NodeSelection.create(doc, pos) : null;
+  try {
+    return NodeRangeSelection.create(doc, pos + 1, pos + node.nodeSize - 1, doc.resolve(pos).depth);
+  } catch {
+    return null;
+  }
 }

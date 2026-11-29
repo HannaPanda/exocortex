@@ -111,6 +111,15 @@
     },
     "where": "In de editor slepen aan de greep links van een blok, of via Strg+Umschalt+Pfeil hoch en runter."
   },
+  "block-am-griff-markieren": {
+    "title": "Een blok selecteren bij de greep en verwijderen",
+    "summary": "Een klik op de greep met de zes stippen selecteert het blok ernaast zichtbaar, en Delete verwijdert het meteen, ook terwijl het menu nog open is. Afbeeldingen, formules, pdf’s en databases tonen hun selectie net zo duidelijk.",
+    "details": {
+      "p1": "Het geselecteerde blok krijgt hetzelfde amberkleurige vlak als blokken die je met een selectiekader in de marge selecteert. Zo zie je op welk blok het menu betrekking heeft. Een afbeelding, formule, pdf, database of scheidingslijn waarop je klikt, wordt net zo gemarkeerd: om een afbeelding verschijnt een amberkleurige rand.",
+      "p2": "Delete of Backspace verwijdert het geselecteerde blok, of het menu nu open is of niet. Escape sluit alleen het menu, de selectie blijft behouden, en de volgende druk op Delete verwijdert het blok. Bij een tabel, lijst of lange tekst vraagt een korte bevestiging om akkoord, net als bij het verwijderen via het menu. Strg+Z haalt het blok terug."
+    },
+    "where": "In de pagina-editor op de greep links naast een blok klikken."
+  },
   "bloecke-mit-rahmen-markieren": {
     "title": "Blokken selecteren met een kader",
     "summary": "Klik en sleep in de lege marge links of rechts van de tekst: er verschijnt een kader en alle blokken die het raakt, worden geselecteerd. De geselecteerde blokken kun je vervolgens verwijderen, kopiëren, verplaatsen of omzetten naar een ander bloktype.",

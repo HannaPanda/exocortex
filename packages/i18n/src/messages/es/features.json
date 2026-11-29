@@ -111,6 +111,15 @@
     },
     "where": "En el editor, arrastra desde el tirador a la izquierda de un bloque, o usa Strg+Umschalt+Pfeil hoch y runter."
   },
+  "block-am-griff-markieren": {
+    "title": "Seleccionar y eliminar un bloque desde su tirador",
+    "summary": "Un clic en el tirador de seis puntos selecciona de forma visible el bloque contiguo, y Supr lo elimina al instante, incluso mientras el menú sigue abierto. Las imágenes, fórmulas, PDF y bases de datos muestran su selección con la misma claridad.",
+    "details": {
+      "p1": "El bloque seleccionado adopta el mismo fondo ámbar que los bloques seleccionados arrastrando un cuadro en el margen. Así ves claramente sobre qué bloque actúa el menú. Si haces clic en una imagen, una fórmula, un PDF, una base de datos o un separador, se resaltará igual: alrededor de una imagen aparecerá un marco ámbar.",
+      "p2": "Supr o Retroceso elimina el bloque seleccionado, esté o no abierto el menú. Escape solo cierra el menú, manteniendo la selección activa, y la siguiente pulsación de Supr elimina el bloque. En tablas, listas o textos largos, se solicita una breve confirmación, igual que al eliminar desde el menú. Con Strg+Z recuperas el bloque."
+    },
+    "where": "En el editor de páginas, haz clic en el tirador situado a la izquierda de un bloque."
+  },
   "bloecke-mit-rahmen-markieren": {
     "title": "Seleccionar bloques con un marco",
     "summary": "Mantén pulsado el botón del ratón en el margen vacío a la izquierda o derecha del texto y arrastra: aparecerá un marco y se seleccionarán todos los bloques que toque. Después podrás eliminar, copiar, mover o convertir en otro tipo de bloque los bloques seleccionados.",

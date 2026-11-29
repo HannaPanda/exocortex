@@ -125,6 +125,78 @@ test.describe('the block menu', () => {
     await expect(textBlock(page, 'Gamma')).toHaveCount(1);
   });
 
+  /**
+   * Issue #289: a click on the handle marks its block, the way a frame in the
+   * margin does (#270), and the delete key acts on that block whether the menu
+   * is still open or was closed with `Escape`.
+   */
+  test('marks the block on a handle click, and Entf deletes it with the menu open', async ({
+    page,
+  }) => {
+    await pageWith(page, ['Alpha', 'Beta', 'Gamma'].join('\n\n'));
+    await expect(textBlock(page, 'Gamma')).toBeVisible({ timeout: 30_000 });
+
+    await caretAtEndOf(page, textBlock(page, 'Alpha'));
+    await openMenuOf(page, textBlock(page, 'Beta'));
+    await expect(textBlock(page, 'Beta')).toHaveClass(/ProseMirror-selectednoderange/);
+    await expect(textBlock(page, 'Alpha')).not.toHaveClass(/ProseMirror-selectednoderange/);
+
+    await page.keyboard.press('Delete');
+    await expect(page.getByTestId('block-duplicate')).toBeHidden();
+    await expect(textBlock(page, 'Beta')).toHaveCount(0);
+    await expect(textBlock(page, 'Alpha')).toHaveCount(1);
+    await expect(textBlock(page, 'Gamma')).toHaveCount(1);
+
+    await page.keyboard.press('Control+z');
+    await expect(textBlock(page, 'Beta')).toHaveCount(1);
+  });
+
+  test('keeps the mark after Escape, and the next Entf deletes the block', async ({ page }) => {
+    await pageWith(page, ['Alpha', 'Beta', 'Gamma'].join('\n\n'));
+    await expect(textBlock(page, 'Gamma')).toBeVisible({ timeout: 30_000 });
+
+    await openMenuOf(page, textBlock(page, 'Gamma'));
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('block-duplicate')).toBeHidden();
+    await expect(textBlock(page, 'Gamma')).toHaveClass(/ProseMirror-selectednoderange/);
+
+    await page.keyboard.press('Backspace');
+    await expect(textBlock(page, 'Gamma')).toHaveCount(0);
+    await expect(textBlock(page, 'Beta')).toHaveCount(1);
+
+    await page.keyboard.press('Control+z');
+    await expect(textBlock(page, 'Gamma')).toHaveCount(1);
+  });
+
+  test('marks a block without text, a divider, in the same field', async ({ page }) => {
+    await pageWith(page, ['Alpha', '---', 'Gamma'].join('\n\n'));
+    const divider = page.locator('.exocortex-editor hr');
+    await expect(divider).toBeVisible({ timeout: 30_000 });
+
+    const box = await divider.boundingBox();
+    if (box === null) throw new Error('divider has no layout');
+    await page.mouse.move(box.x + 30, box.y + box.height / 2, { steps: 6 });
+    const handle = page.getByTestId('block-handle');
+    await expect(handle).toBeVisible();
+    await handle.click();
+    await expect(page.getByTestId('block-duplicate')).toBeVisible();
+
+    await expect(divider).toHaveClass(/ProseMirror-selectednode/);
+    const field = await divider.evaluate((element) => {
+      // The e2e project has no DOM library: the browser's globals are typed here.
+      const browser = globalThis as unknown as {
+        getComputedStyle: (target: unknown) => { boxShadow: string };
+      };
+      return browser.getComputedStyle(element).boxShadow;
+    });
+    expect(field).not.toBe('none');
+
+    await page.keyboard.press('Delete');
+    await expect(divider).toHaveCount(0);
+    await page.keyboard.press('Control+z');
+    await expect(divider).toHaveCount(1);
+  });
+
   test('colours the whole block beside the handle', async ({ page }) => {
     await pageWith(page, ['Alpha', 'Beta zwei Wörter'].join('\n\n'));
     await expect(textBlock(page, 'Beta zwei Wörter')).toBeVisible({ timeout: 30_000 });

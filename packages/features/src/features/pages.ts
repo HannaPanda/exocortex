@@ -86,6 +86,16 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     ],
   }),
   defineFeature({
+    id: 'block-am-griff-markieren',
+    area: 'seiten',
+    since: '2026-11-29',
+    references: ['#289'],
+    ui: {},
+    shortcuts: [
+      'Klick auf den Griff markiert den Block, Entf oder die Rücktaste löscht ihn, auch bei offenem Menü, Escape schließt nur das Menü',
+    ],
+  }),
+  defineFeature({
     id: 'listen-sortieren',
     area: 'seiten',
     since: '2026-11-28',

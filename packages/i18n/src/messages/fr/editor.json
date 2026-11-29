@@ -154,6 +154,7 @@
     "moveDown": "Déplacer vers le bas",
     "moveUpShortcut": "Ctrl+Maj+↑",
     "moveDownShortcut": "Ctrl+Maj+↓",
+    "deleteShortcut": "Suppr",
     "sort": "Trier la liste",
     "sortChecked": "Éléments cochés en bas",
     "sortAlphabetical": "Par ordre alphabétique",

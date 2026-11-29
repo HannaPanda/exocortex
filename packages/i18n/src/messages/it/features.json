@@ -111,6 +111,15 @@
     },
     "where": "Nell’editor trascinando la maniglia a sinistra di un blocco, oppure con Strg+Umschalt+Freccia su e giù."
   },
+  "block-am-griff-markieren": {
+    "title": "Selezionare ed eliminare un blocco tramite la maniglia",
+    "summary": "Un clic sulla maniglia a sei punti seleziona visibilmente il blocco adiacente, e Canc lo elimina subito, anche mentre il menu è ancora aperto. Immagini, formule, PDF e database mostrano la selezione con la stessa chiarezza.",
+    "details": {
+      "p1": "Il blocco selezionato assume la stessa area color ambra dei blocchi selezionati trascinando un riquadro dal bordo. In questo modo vedi su quale blocco agisce il menu. Un’immagine, una formula, un PDF, un database o una linea di separazione su cui fai clic vengono evidenziati allo stesso modo: attorno a un’immagine compare una cornice ambra.",
+      "p2": "Canc o Backspace elimina il blocco selezionato, sia che il menu sia aperto o meno. Esc chiude solo il menu, la selezione rimane attiva e la successiva pressione di Canc elimina il blocco. Per una tabella, un elenco o un testo lungo compare una breve richiesta di conferma, proprio come per l’eliminazione tramite il menu. Strg+Z ripristina il blocco."
+    },
+    "where": "Nell’editor di pagina, fare clic sulla maniglia a sinistra di un blocco."
+  },
   "bloecke-mit-rahmen-markieren": {
     "title": "Selezionare i blocchi con un riquadro",
     "summary": "Premi il pulsante del mouse nel margine vuoto a sinistra o a destra del testo e trascina: compare un riquadro e tutti i blocchi che tocca vengono selezionati. Puoi quindi eliminare, copiare, spostare o convertire i blocchi selezionati in un altro tipo di blocco.",

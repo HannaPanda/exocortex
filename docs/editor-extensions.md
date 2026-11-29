@@ -565,6 +565,29 @@ the start of the block that followed, which is on screen, so focusing scrolls
 nothing. Covered by `apps/web/src/components/editor/block-target.test.ts` and
 `e2e/tests/scroll-position.spec.ts`.
 
+Opening the menu selects its block (issue #289). The click on the handle says
+"this block", so `selectTarget` in `block-handle.tsx` sets the selection a
+frame in the margin makes of one row (`blockSelectionAt` in `block-target.ts`):
+a block without text (a picture, a formula, a PDF, a database, a divider) as a
+`NodeSelection`, every other block as a `NodeRangeSelection` over exactly that
+block with its depth pinned, so a list point stays one point when somebody
+else's edit is mapped through it. The editor is not focused, the menu has the
+focus; only the selection moves, so nothing enters the history, and the
+actions still go through `runOnTarget` and collapse it as before. `Entf` and
+the backspace key on the open menu close it and delete the block through
+`useRemoveBlock` (`block-actions.tsx`), the item's own path, so the question
+in front of a table or a long text (issue #91) is asked there too. `Escape`
+closes only the menu: its `finalFocus` puts the focus back into the editor
+without scrolling when the menu closed from the keyboard, the selection is
+still standing, and the next `Entf` is ProseMirror's own deletion. `Strg+Z`
+brings the block back either way. A pointer that closes the menu keeps the
+default, since the click decides where the caret goes. Both selections wear
+the one look of a block selection (`globals.css`, DESIGN.md "A block
+selection"): `.ProseMirror-selectednode` on any block element gets the same
+field as `.ProseMirror-selectednoderange`; inline nodes are `span`s and keep
+their own wash. Covered by `block-target.test.ts` and
+`e2e/tests/block-menu.spec.ts`.
+
 ## Done tasks, and sorting a list
 
 A ticked task steps back (issue #253). Tiptap's task item carries

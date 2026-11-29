@@ -154,6 +154,7 @@
     "moveDown": "Move down",
     "moveUpShortcut": "Ctrl+Shift+↑",
     "moveDownShortcut": "Ctrl+Shift+↓",
+    "deleteShortcut": "Del",
     "sort": "Sort list",
     "sortChecked": "Move checked to bottom",
     "sortAlphabetical": "Alphabetical",

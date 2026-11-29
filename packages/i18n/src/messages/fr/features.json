@@ -111,6 +111,15 @@
     },
     "where": "Dans l’éditeur, glisser la poignée à gauche d’un bloc, ou utiliser Ctrl+Maj+Flèche vers le haut et vers le bas."
   },
+  "block-am-griff-markieren": {
+    "title": "Sélectionner et supprimer un bloc par sa poignée",
+    "summary": "Un clic sur la poignée à six points sélectionne visiblement le bloc adjacent, et Suppr le supprime aussitôt, même lorsque le menu est encore ouvert. Les images, formules, PDF et bases de données affichent leur sélection tout aussi nettement.",
+    "details": {
+      "p1": "Le bloc sélectionné prend le même fond ambré que les blocs que tu sélectionnes avec un cadre dans la marge. Tu vois ainsi sur quel bloc le menu agit. Une image, une formule, un PDF, une base de données ou un séparateur sur lequel tu cliques est mis en valeur de la même manière : un cadre ambré apparaît autour d’une image.",
+      "p2": "Suppr ou la touche Retour arrière supprime le bloc sélectionné, que le menu soit ouvert ou non. Échap ferme seulement le menu, la sélection reste active et le prochain appui sur Suppr supprime le bloc. Pour un tableau, une liste ou un long texte, une brève confirmation est demandée, comme lors d’une suppression via le menu. Strg+Z rétablit le bloc."
+    },
+    "where": "Dans l’éditeur de page, cliquer sur la poignée située à gauche d’un bloc."
+  },
   "bloecke-mit-rahmen-markieren": {
     "title": "Sélectionner des blocs avec un cadre",
     "summary": "Maintiens le bouton de la souris enfoncé dans la marge vide à gauche ou à droite du texte et fais glisser : un cadre apparaît et tous les blocs qu’il touche sont sélectionnés. Tu peux ensuite supprimer, copier, déplacer ou transformer les blocs sélectionnés en un autre type de bloc.",

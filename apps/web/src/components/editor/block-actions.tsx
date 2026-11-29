@@ -67,6 +67,37 @@ export function blockTargetFromSelection(editor: Editor): BlockTarget | null {
 }
 
 /**
+ * Deletes a block, with a question in front of the blocks that are worth one.
+ *
+ * `describeBlockRemoval` decides which those are; a short paragraph is deleted
+ * straight away, because a dialog on every block is a dialog nobody reads
+ * (issue #91). The menu's item and the `Entf` key on the open menu (issue
+ * #289) both delete through here, so the key asks exactly where the item does.
+ * The block is looked up again by its id each time: the dialog was open for as
+ * long as it took to read, and a collaborator may have moved it meanwhile.
+ */
+export function useRemoveBlock(editor: Editor): (block: BlockTarget) => void {
+  const confirmDestructive = useDestructiveConfirm();
+  const removalWarning = useBlockRemovalWarning();
+  return React.useCallback(
+    (block: BlockTarget): void => {
+      const removal = describeBlockRemoval(block.node);
+      if (removal === null) {
+        const range = currentRangeOf(editor, block);
+        if (range !== null) deleteBlockRange(editor, range);
+        return;
+      }
+      void confirmDestructive(removalWarning(removal)).then((confirmed) => {
+        if (!confirmed) return;
+        const range = currentRangeOf(editor, block);
+        if (range !== null) deleteBlockRange(editor, range);
+      });
+    },
+    [editor, confirmDestructive, removalWarning],
+  );
+}
+
+/**
  * Turn into, colour, move, sort (a list), duplicate, copy-link and delete for
  * one block.
  *
@@ -88,8 +119,6 @@ export function BlockActionItems({
 }) {
   const t = useTranslations('editor.blockActions');
   const locale = useLocale();
-  const confirmDestructive = useDestructiveConfirm();
-  const removalWarning = useBlockRemovalWarning();
   const resolve = (): BlockTarget | null => target ?? blockTargetFromSelection(editor);
 
   const duplicate = (): void => {
@@ -102,28 +131,10 @@ export function BlockActionItems({
       .run();
   };
 
-  /**
-   * Deletion, with a question in front of the blocks that are worth one.
-   *
-   * `describeBlockRemoval` decides which those are; a short paragraph is deleted
-   * straight away, because a dialog on every block is a dialog nobody reads
-   * (issue #91).
-   */
+  const removeBlock = useRemoveBlock(editor);
   const remove = (): void => {
     const block = resolve();
-    if (block === null) return;
-    const removal = describeBlockRemoval(block.node);
-    if (removal === null) {
-      deleteBlockRange(editor, { from: block.pos, to: block.pos + block.node.nodeSize });
-      return;
-    }
-    void confirmDestructive(removalWarning(removal)).then((confirmed) => {
-      if (!confirmed) return;
-      // The dialog was open for as long as it took to read: a collaborator may
-      // have moved this block in the meantime, so it is looked up again.
-      const range = currentRangeOf(editor, block);
-      if (range !== null) deleteBlockRange(editor, range);
-    });
+    if (block !== null) removeBlock(block);
   };
 
   /**
@@ -239,6 +250,7 @@ export function BlockActionItems({
       <DropdownMenuSeparator />
       <DropdownMenuItem variant="destructive" data-testid="block-delete" onClick={remove}>
         <Trash2Icon /> {t('delete')}
+        <DropdownMenuShortcut>{t('deleteShortcut')}</DropdownMenuShortcut>
       </DropdownMenuItem>
     </>
   );

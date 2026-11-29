@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 import { Editor } from '@tiptap/core';
+import { NodeRangeSelection } from '@tiptap/extension-node-range';
 import { type Node as PmNode } from '@tiptap/pm/model';
-import { TextSelection } from '@tiptap/pm/state';
+import { NodeSelection, TextSelection } from '@tiptap/pm/state';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { buildEditorExtensions } from '@exocortex/editor';
 
-import { deleteBlockRange } from './block-target';
+import { blockSelectionAt, deleteBlockRange } from './block-target';
 
 /**
  * Issue #285: deleting a block from the handle's menu put the caret back where
@@ -65,5 +66,50 @@ describe('deleteBlockRange (issue #285)', () => {
     const { selection } = instance.state;
     expect(selection.$from.parent.textContent).toBe('Erster');
     expect(selection.$from.parentOffset).toBe('Erster'.length);
+  });
+});
+
+describe('blockSelectionAt (issue #289)', () => {
+  it('selects a text block as a range over exactly that block', () => {
+    const instance = createEditor('<p>Eins</p><p>Zwei</p><p>Drei</p>');
+    const { from, to } = blockAt(instance.state.doc, 'Zwei');
+
+    const selection = blockSelectionAt(instance.state.doc, from);
+
+    expect(selection).toBeInstanceOf(NodeRangeSelection);
+    expect(selection?.ranges.map((range) => [range.$from.pos, range.$to.pos])).toEqual([
+      [from, to],
+    ]);
+  });
+
+  it('selects a divider, which has no text, as a node', () => {
+    const instance = createEditor('<p>Eins</p><hr><p>Drei</p>');
+    let at = -1;
+    instance.state.doc.forEach((node, offset) => {
+      if (node.type.name === 'horizontalRule') at = offset;
+    });
+
+    const selection = blockSelectionAt(instance.state.doc, at);
+
+    expect(selection).toBeInstanceOf(NodeSelection);
+    expect(selection?.from).toBe(at);
+  });
+
+  it('takes one list point, not its whole list, and keeps that level when mapped', () => {
+    const instance = createEditor('<ul><li><p>A</p></li><li><p>B</p></li></ul><p>Danach</p>');
+    const list = instance.state.doc.child(0);
+    const second = 1 + list.child(0).nodeSize;
+
+    const selection = blockSelectionAt(instance.state.doc, second);
+    expect(selection).toBeInstanceOf(NodeRangeSelection);
+    const range = selection?.ranges[0];
+    expect(range?.$from.pos).toBe(second);
+    expect(range?.$to.pos).toBe(second + list.child(1).nodeSize);
+
+    // Somebody types in the paragraph below: the selection stays on the point.
+    const tr = instance.state.tr.setSelection(selection as NodeRangeSelection);
+    tr.insertText('x', instance.state.doc.content.size - 1);
+    expect(tr.selection.ranges).toHaveLength(1);
+    expect(tr.selection.ranges[0]?.$from.pos).toBe(second);
   });
 });

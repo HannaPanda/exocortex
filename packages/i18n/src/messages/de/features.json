@@ -111,6 +111,15 @@
     },
     "where": "Im Editor am Griff links neben einem Block ziehen, oder Strg+Umschalt+Pfeil hoch und runter."
   },
+  "block-am-griff-markieren": {
+    "title": "Einen Block am Griff markieren und löschen",
+    "summary": "Ein Klick auf den Griff mit den sechs Punkten markiert den Block daneben sichtbar, und Entf löscht ihn sofort, auch während das Menü noch offen ist. Bilder, Formeln, PDFs und Datenbanken zeigen ihre Markierung genauso deutlich.",
+    "details": {
+      "p1": "Der markierte Block bekommt dieselbe amberfarbene Fläche wie Blöcke, die du mit einem Rahmen im Rand markierst. So siehst du, auf welchen Block das Menü wirkt. Ein Bild, eine Formel, ein PDF, eine Datenbank oder eine Trennlinie, die du anklickst, wird genauso hervorgehoben: um ein Bild herum erscheint ein amberfarbener Rahmen.",
+      "p2": "Entf oder die Rücktaste löscht den markierten Block, ob das Menü offen ist oder nicht. Escape schließt nur das Menü, die Markierung bleibt stehen, und der nächste Druck auf Entf löscht den Block. Bei einer Tabelle, einer Liste oder einem langen Text fragt eine kurze Rückfrage nach, wie beim Löschen über das Menü. Strg+Z holt den Block zurück."
+    },
+    "where": "Im Seiten-Editor auf den Griff links neben einem Block klicken."
+  },
   "bloecke-mit-rahmen-markieren": {
     "title": "Blöcke mit einem Rahmen markieren",
     "summary": "Drück im leeren Rand links oder rechts neben dem Text die Maustaste und zieh: ein Rahmen erscheint, und alle Blöcke, die er berührt, werden markiert. Die markierten Blöcke kannst du dann löschen, kopieren, verschieben oder in eine andere Blockart umwandeln.",

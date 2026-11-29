@@ -11,8 +11,8 @@ import * as React from 'react';
 import { type BlockCatalogEntry } from '@exocortex/editor';
 import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@exocortex/ui';
 
-import { BlockActionItems } from './block-actions';
-import { type BlockTarget } from './block-target';
+import { BlockActionItems, useRemoveBlock } from './block-actions';
+import { blockSelectionAt, type BlockTarget, currentRangeOf } from './block-target';
 import { NESTED_TARGETS, noteHandleTarget, trackHandleHover } from './handle-hover';
 
 /**
@@ -61,6 +61,12 @@ interface BlockHandleProps {
 export function BlockHandle({ editor, catalog }: BlockHandleProps) {
   const t = useTranslations('editor.blockHandle');
   const [target, setTarget] = React.useState<BlockTarget | null>(null);
+  /** `target`, for the callbacks that must keep their identity. */
+  const targetRef = React.useRef<BlockTarget | null>(null);
+  React.useEffect(() => {
+    targetRef.current = target;
+  }, [target]);
+  const removeBlock = useRemoveBlock(editor);
   /**
    * True while the actions menu is open.
    *
@@ -98,10 +104,46 @@ export function BlockHandle({ editor, catalog }: BlockHandleProps) {
         details.cancel();
         return;
       }
+      if (next && !menuOpen.current) selectTarget(editor, targetRef.current);
       menuOpen.current = next;
       setOpen(next);
     },
-    [],
+    [editor],
+  );
+
+  /**
+   * `Entf` and the backspace key on the open menu delete its block (issue
+   * #289), the way they would delete the selection the handle just made if
+   * the editor had the focus. The menu closes first; the block goes through
+   * the menu's own deletion, so a table still asks, and `Strg+Z` in the
+   * editor, which has the focus again afterwards, brings it back.
+   */
+  const deleteOnKey = (event: React.KeyboardEvent<HTMLDivElement>): void => {
+    if (event.key !== 'Delete' && event.key !== 'Backspace') return;
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    const block = targetRef.current;
+    if (block === null) return;
+    event.preventDefault();
+    event.stopPropagation();
+    changeOpen(false);
+    removeBlock(block);
+  };
+
+  /**
+   * Where the focus goes when the menu closes.
+   *
+   * Closed from the keyboard (`Escape`), into the editor, without moving its
+   * selection: the block the handle selected stays selected, and the next
+   * `Entf` deletes it (issue #289). Closed by the pointer, the default, which
+   * the click that closed it decides anyway.
+   */
+  const finalFocus = React.useCallback(
+    (closeType: string): boolean => {
+      if (closeType !== 'keyboard' || editor.isDestroyed) return true;
+      editor.commands.focus(undefined, { scrollIntoView: false });
+      return false;
+    },
+    [editor],
   );
 
   /**
@@ -211,10 +253,28 @@ export function BlockHandle({ editor, catalog }: BlockHandleProps) {
             </Button>
           }
         />
-        <DropdownMenuContent align="start">
+        <DropdownMenuContent align="start" finalFocus={finalFocus} onKeyDown={deleteOnKey}>
           <BlockActionItems editor={editor} catalog={catalog} target={target} />
         </DropdownMenuContent>
       </DropdownMenu>
     </DragHandle>
   );
+}
+
+/**
+ * Selects the handle's block when its menu opens (issue #289).
+ *
+ * The click on the handle says "this block", so the block shows it is the
+ * one the menu acts on, in the same field a frame in the margin paints
+ * (issue #270). The editor is not focused: the menu has the focus, and a
+ * focused editor would scroll. Only the selection moves, so nothing enters
+ * the undo history.
+ */
+function selectTarget(editor: Editor, target: BlockTarget | null): void {
+  if (target === null || editor.isDestroyed) return;
+  const range = currentRangeOf(editor, target);
+  if (range === null) return;
+  const selection = blockSelectionAt(editor.state.doc, range.from);
+  if (selection === null || selection.eq(editor.state.selection)) return;
+  editor.view.dispatch(editor.state.tr.setSelection(selection));
 }

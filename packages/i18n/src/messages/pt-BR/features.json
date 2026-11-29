@@ -111,6 +111,15 @@
     },
     "where": "No editor, arraste pela alça à esquerda de um bloco, ou use Strg+Umschalt+Pfeil hoch e runter."
   },
+  "block-am-griff-markieren": {
+    "title": "Selecionar e excluir um bloco pela alça",
+    "summary": "Um clique na alça de seis pontos seleciona visivelmente o bloco ao lado, e Delete o exclui na hora, mesmo enquanto o menu ainda estiver aberto. Imagens, fórmulas, PDFs e bancos de dados mostram a seleção com a mesma clareza.",
+    "details": {
+      "p1": "O bloco selecionado ganha o mesmo fundo âmbar que os blocos selecionados ao arrastar uma caixa na margem. Assim você vê exatamente em qual bloco o menu atua. Uma imagem, fórmula, PDF, banco de dados ou linha divisória que você clica fica em destaque da mesma forma: ao redor de uma imagem, surge uma borda âmbar.",
+      "p2": "Delete ou Backspace exclui o bloco selecionado, esteja o menu aberto ou não. Escape apenas fecha o menu, a seleção permanece e o próximo toque em Delete exclui o bloco. Em tabelas, listas ou textos longos, surge uma confirmação rápida, assim como na exclusão pelo menu. Strg+Z restaura o bloco."
+    },
+    "where": "No editor de páginas, clique na alça à esquerda de um bloco."
+  },
   "bloecke-mit-rahmen-markieren": {
     "title": "Selecionar blocos com uma caixa de seleção",
     "summary": "Pressione e arraste o mouse na margem vazia à esquerda ou à direita do texto: uma caixa aparece e todos os blocos que ela tocar são selecionados. Você pode então excluir, copiar, mover ou transformar os blocos selecionados em outro tipo de bloco.",

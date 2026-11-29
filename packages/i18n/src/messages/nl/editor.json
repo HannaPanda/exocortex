@@ -154,6 +154,7 @@
     "moveDown": "Omlaag verplaatsen",
     "moveUpShortcut": "Ctrl+Shift+↑",
     "moveDownShortcut": "Ctrl+Shift+↓",
+    "deleteShortcut": "Del",
     "sort": "Lijst sorteren",
     "sortChecked": "Voltooide naar beneden",
     "sortAlphabetical": "Alfabetisch",

@@ -9512,6 +9512,10 @@
       "source": "6c2d352161df5809",
       "output": "e2d0a54968ead24e"
     },
+    "editor.blockActions.deleteShortcut": {
+      "source": "6e6abbc556fa623e",
+      "output": "730ead39c4cd4aaa"
+    },
     "editor.blockActions.duplicate": {
       "source": "9d400c3de6767a46",
       "output": "02cdaabfca805d6a"
@@ -13735,6 +13739,26 @@
     "features.bilder-verstehen.where": {
       "source": "1196095f393aadcb",
       "output": "6fe03ddbae1bce4e"
+    },
+    "features.block-am-griff-markieren.details.p1": {
+      "source": "7af285b5bbfb59c5",
+      "output": "1f6fc7ffa4cf317b"
+    },
+    "features.block-am-griff-markieren.details.p2": {
+      "source": "b4acd3940a593983",
+      "output": "baf0c20da0bbd2b3"
+    },
+    "features.block-am-griff-markieren.summary": {
+      "source": "ff731f9a341833ab",
+      "output": "ca7dd51a38bdc56e"
+    },
+    "features.block-am-griff-markieren.title": {
+      "source": "93b18968a95d791f",
+      "output": "8c225e40ce7d7150"
+    },
+    "features.block-am-griff-markieren.where": {
+      "source": "f49f2804e3ca64c7",
+      "output": "b43ff9c973b0ff63"
     },
     "features.bloecke-mit-rahmen-markieren.details.p1": {
       "source": "97313122157d1098",
@@ -36782,6 +36806,10 @@
       "source": "6c2d352161df5809",
       "output": "c9894cf002f90bd0"
     },
+    "editor.blockActions.deleteShortcut": {
+      "source": "6e6abbc556fa623e",
+      "output": "ca7da1c066eb32e7"
+    },
     "editor.blockActions.duplicate": {
       "source": "9d400c3de6767a46",
       "output": "88f77287cbdba827"
@@ -41005,6 +41033,26 @@
     "features.bilder-verstehen.where": {
       "source": "1196095f393aadcb",
       "output": "510c52afecc754d9"
+    },
+    "features.block-am-griff-markieren.details.p1": {
+      "source": "7af285b5bbfb59c5",
+      "output": "76b6e9a1260b32a2"
+    },
+    "features.block-am-griff-markieren.details.p2": {
+      "source": "b4acd3940a593983",
+      "output": "e342ffc1858108fe"
+    },
+    "features.block-am-griff-markieren.summary": {
+      "source": "ff731f9a341833ab",
+      "output": "668365b30cf76d97"
+    },
+    "features.block-am-griff-markieren.title": {
+      "source": "93b18968a95d791f",
+      "output": "a0398cf0cc5edca6"
+    },
+    "features.block-am-griff-markieren.where": {
+      "source": "f49f2804e3ca64c7",
+      "output": "90aeb5847d80b881"
     },
     "features.bloecke-mit-rahmen-markieren.details.p1": {
       "source": "97313122157d1098",
@@ -64052,6 +64100,10 @@
       "source": "6c2d352161df5809",
       "output": "5e5d0216ce0b5b9e"
     },
+    "editor.blockActions.deleteShortcut": {
+      "source": "6e6abbc556fa623e",
+      "output": "d75883e0cf1e7055"
+    },
     "editor.blockActions.duplicate": {
       "source": "9d400c3de6767a46",
       "output": "9d726e2b316de2ac"
@@ -68275,6 +68327,26 @@
     "features.bilder-verstehen.where": {
       "source": "1196095f393aadcb",
       "output": "6162f4dfd4c90ed4"
+    },
+    "features.block-am-griff-markieren.details.p1": {
+      "source": "7af285b5bbfb59c5",
+      "output": "1369b7e35ac98c18"
+    },
+    "features.block-am-griff-markieren.details.p2": {
+      "source": "b4acd3940a593983",
+      "output": "03e73527ba4674be"
+    },
+    "features.block-am-griff-markieren.summary": {
+      "source": "ff731f9a341833ab",
+      "output": "e62e3da91634961a"
+    },
+    "features.block-am-griff-markieren.title": {
+      "source": "93b18968a95d791f",
+      "output": "be9cc3e85eaaef23"
+    },
+    "features.block-am-griff-markieren.where": {
+      "source": "f49f2804e3ca64c7",
+      "output": "d7a3889c995bcb29"
     },
     "features.bloecke-mit-rahmen-markieren.details.p1": {
       "source": "97313122157d1098",
@@ -91322,6 +91394,10 @@
       "source": "6c2d352161df5809",
       "output": "7efe336bd548c1eb"
     },
+    "editor.blockActions.deleteShortcut": {
+      "source": "6e6abbc556fa623e",
+      "output": "680d71caceff70e8"
+    },
     "editor.blockActions.duplicate": {
       "source": "9d400c3de6767a46",
       "output": "3b30f34b8e9b7d0d"
@@ -95545,6 +95621,26 @@
     "features.bilder-verstehen.where": {
       "source": "1196095f393aadcb",
       "output": "1338ca4263ec6474"
+    },
+    "features.block-am-griff-markieren.details.p1": {
+      "source": "7af285b5bbfb59c5",
+      "output": "2fda9bd7c6501f16"
+    },
+    "features.block-am-griff-markieren.details.p2": {
+      "source": "b4acd3940a593983",
+      "output": "ce9c854fe61e1a89"
+    },
+    "features.block-am-griff-markieren.summary": {
+      "source": "ff731f9a341833ab",
+      "output": "9809dc77b0de577b"
+    },
+    "features.block-am-griff-markieren.title": {
+      "source": "93b18968a95d791f",
+      "output": "d03be73d3a465009"
+    },
+    "features.block-am-griff-markieren.where": {
+      "source": "f49f2804e3ca64c7",
+      "output": "f393f4e2cd8a61da"
     },
     "features.bloecke-mit-rahmen-markieren.details.p1": {
       "source": "97313122157d1098",
@@ -118592,6 +118688,10 @@
       "source": "6c2d352161df5809",
       "output": "d6c44c3e95df5008"
     },
+    "editor.blockActions.deleteShortcut": {
+      "source": "6e6abbc556fa623e",
+      "output": "730ead39c4cd4aaa"
+    },
     "editor.blockActions.duplicate": {
       "source": "9d400c3de6767a46",
       "output": "92b14b074d5dc6a2"
@@ -122815,6 +122915,26 @@
     "features.bilder-verstehen.where": {
       "source": "1196095f393aadcb",
       "output": "e87f24cfd57f8b74"
+    },
+    "features.block-am-griff-markieren.details.p1": {
+      "source": "7af285b5bbfb59c5",
+      "output": "63efdbc329e8871a"
+    },
+    "features.block-am-griff-markieren.details.p2": {
+      "source": "b4acd3940a593983",
+      "output": "05f4800684faa08f"
+    },
+    "features.block-am-griff-markieren.summary": {
+      "source": "ff731f9a341833ab",
+      "output": "dc9295a6353c34ec"
+    },
+    "features.block-am-griff-markieren.title": {
+      "source": "93b18968a95d791f",
+      "output": "460de6caf3768089"
+    },
+    "features.block-am-griff-markieren.where": {
+      "source": "f49f2804e3ca64c7",
+      "output": "3b34aaf543459b52"
     },
     "features.bloecke-mit-rahmen-markieren.details.p1": {
       "source": "97313122157d1098",
@@ -145862,6 +145982,10 @@
       "source": "6c2d352161df5809",
       "output": "ae2d7e6c046a5b00"
     },
+    "editor.blockActions.deleteShortcut": {
+      "source": "6e6abbc556fa623e",
+      "output": "e2d0a54968ead24e"
+    },
     "editor.blockActions.duplicate": {
       "source": "9d400c3de6767a46",
       "output": "a79453e5df831ab7"
@@ -150085,6 +150209,26 @@
     "features.bilder-verstehen.where": {
       "source": "1196095f393aadcb",
       "output": "ccdbe41d093961b5"
+    },
+    "features.block-am-griff-markieren.details.p1": {
+      "source": "7af285b5bbfb59c5",
+      "output": "44da265e2363cd40"
+    },
+    "features.block-am-griff-markieren.details.p2": {
+      "source": "b4acd3940a593983",
+      "output": "6b10fe248475cfcb"
+    },
+    "features.block-am-griff-markieren.summary": {
+      "source": "ff731f9a341833ab",
+      "output": "f1f29a35bfe77912"
+    },
+    "features.block-am-griff-markieren.title": {
+      "source": "93b18968a95d791f",
+      "output": "9613c9c4cc74a2e2"
+    },
+    "features.block-am-griff-markieren.where": {
+      "source": "f49f2804e3ca64c7",
+      "output": "32bec74e69b19e72"
     },
     "features.bloecke-mit-rahmen-markieren.details.p1": {
       "source": "97313122157d1098",
@@ -173132,6 +173276,10 @@
       "source": "6c2d352161df5809",
       "output": "8b19518ff49b2e29"
     },
+    "editor.blockActions.deleteShortcut": {
+      "source": "6e6abbc556fa623e",
+      "output": "730ead39c4cd4aaa"
+    },
     "editor.blockActions.duplicate": {
       "source": "9d400c3de6767a46",
       "output": "88f77287cbdba827"
@@ -177355,6 +177503,26 @@
     "features.bilder-verstehen.where": {
       "source": "1196095f393aadcb",
       "output": "02a5696ba603563b"
+    },
+    "features.block-am-griff-markieren.details.p1": {
+      "source": "7af285b5bbfb59c5",
+      "output": "f15e014fcc558509"
+    },
+    "features.block-am-griff-markieren.details.p2": {
+      "source": "b4acd3940a593983",
+      "output": "fb2fa91f72a2dc2e"
+    },
+    "features.block-am-griff-markieren.summary": {
+      "source": "ff731f9a341833ab",
+      "output": "9a949bb1c4bf24c8"
+    },
+    "features.block-am-griff-markieren.title": {
+      "source": "93b18968a95d791f",
+      "output": "d604ebbbb8dc408e"
+    },
+    "features.block-am-griff-markieren.where": {
+      "source": "f49f2804e3ca64c7",
+      "output": "ac556ba4192a5b14"
     },
     "features.bloecke-mit-rahmen-markieren.details.p1": {
       "source": "97313122157d1098",
