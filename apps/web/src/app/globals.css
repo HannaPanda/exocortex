@@ -351,8 +351,14 @@
      text, and spread past the block, so neighbouring blocks in a run read as
      one field across the gap between them. The text keeps its colour:
      foreground on `accent-strong` is 4.9:1. While a frame is being drawn
-     only what it touches is marked, never an older selection under it. */
-  .exocortex-editor .ProseMirror .ProseMirror-selectednoderange {
+     only what it touches is marked, never an older selection under it.
+     A block selected on its own (issue #289: a click on its handle, a click
+     on a picture, a formula, a PDF or a database) is the same field, not a
+     second look: a picture's pixels cover the inset part, so it shows as an
+     amber frame around it. An inline node (a formula in a line, a mention)
+     is a `span` and keeps the plain wash further down. */
+  .exocortex-editor .ProseMirror .ProseMirror-selectednoderange,
+  .exocortex-editor .ProseMirror .ProseMirror-selectednode:not(span, a) {
     @apply rounded-sm;
     /* Half the gap between two blocks (`mt-3`), so neighbours meet. Opaque,
        so where nested blocks sit closer the fields overlap without
@@ -362,7 +368,8 @@
       inset 0 0 0 100vmax var(--accent-strong);
   }
 
-  [data-block-marquee] .ProseMirror .ProseMirror-selectednoderange:not([data-marquee-hit]) {
+  [data-block-marquee] .ProseMirror .ProseMirror-selectednoderange:not([data-marquee-hit]),
+  [data-block-marquee] .ProseMirror .ProseMirror-selectednode:not([data-marquee-hit]) {
     box-shadow: none;
   }
 
@@ -384,7 +391,8 @@
   }
 
   @media print {
-    .exocortex-editor .ProseMirror .ProseMirror-selectednoderange {
+    .exocortex-editor .ProseMirror .ProseMirror-selectednoderange,
+    .exocortex-editor .ProseMirror .ProseMirror-selectednode {
       box-shadow: none;
     }
   }
@@ -1132,7 +1140,8 @@
   }
 
   /* Mathematics. KaTeX brings its own typography; only the block spacing and the
-     selected state belong to us. */
+     selected state of a formula in a line belong to us (a selected block
+     formula is a block selection, issue #289). */
   .exocortex-editor [data-type='block-math'] {
     @apply my-4 overflow-x-auto text-center;
   }
@@ -1141,8 +1150,7 @@
     @apply rounded-sm px-0.5;
   }
 
-  .exocortex-editor [data-type='inline-math'].ProseMirror-selectednode,
-  .exocortex-editor [data-type='block-math'].ProseMirror-selectednode {
+  .exocortex-editor [data-type='inline-math'].ProseMirror-selectednode {
     @apply bg-accent-strong;
   }
 

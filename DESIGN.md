@@ -928,6 +928,13 @@ block's well, a callout's frame) and stays under its text, and the text keeps
 its colour (foreground on `accent-strong` is 4.9:1).
 No border and no accent edge: the field is the state, and it is not an
 agent's change (a wash and a tab) or a comment (a wash and a count).
+A block selected on its own wears the same field (issue #289): a click on its
+handle, or a click on a picture, a formula, a PDF, a database or a divider.
+On a picture the pixels cover the inset part, so what shows is the spread: an
+`accent-strong` frame around it. A formula or a mention inside a line is not a
+block and keeps the plain `accent-strong` wash behind its glyphs. The caret's
+mark (#238) stays a thin `primary` line in the margin, so the block being
+written in and the block being acted on never look alike.
 
 The frame itself is live while the button is held, so it wears `primary`: a
 1px line around a 10% wash of the same, square but for `rounded-xs`, drawn
