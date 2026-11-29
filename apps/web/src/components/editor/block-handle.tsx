@@ -12,6 +12,7 @@ import { type BlockCatalogEntry } from '@exocortex/editor';
 import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@exocortex/ui';
 
 import { BlockActionItems, useRemoveBlock } from './block-actions';
+import { describeBlockRemoval } from './block-removal';
 import { blockSelectionAt, type BlockTarget, currentRangeOf } from './block-target';
 import { NESTED_TARGETS, noteHandleTarget, trackHandleHover } from './handle-hover';
 
