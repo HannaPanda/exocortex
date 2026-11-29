@@ -118,6 +118,12 @@ export function BlockHandle({ editor, catalog }: BlockHandleProps) {
    * the menu's own deletion, so a table still asks, and `Strg+Z` in the
    * editor, which has the focus again afterwards, brings it back.
    */
+  /**
+   * Set by the delete key: the menu is closed by code then, which Base UI
+   * does not count as a keyboard close, and its default would hand the focus
+   * to the handle, where `Strg+Z` reaches no editor.
+   */
+  const focusEditorOnClose = React.useRef(false);
   const deleteOnKey = (event: React.KeyboardEvent<HTMLDivElement>): void => {
     if (event.key !== 'Delete' && event.key !== 'Backspace') return;
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
@@ -125,6 +131,8 @@ export function BlockHandle({ editor, catalog }: BlockHandleProps) {
     if (block === null) return;
     event.preventDefault();
     event.stopPropagation();
+    // A block that asks first leaves the focus to its dialog.
+    focusEditorOnClose.current = describeBlockRemoval(block.node) === null;
     changeOpen(false);
     removeBlock(block);
   };
@@ -139,7 +147,9 @@ export function BlockHandle({ editor, catalog }: BlockHandleProps) {
    */
   const finalFocus = React.useCallback(
     (closeType: string): boolean => {
-      if (closeType !== 'keyboard' || editor.isDestroyed) return true;
+      const deleted = focusEditorOnClose.current;
+      focusEditorOnClose.current = false;
+      if ((closeType !== 'keyboard' && !deleted) || editor.isDestroyed) return true;
       editor.commands.focus(undefined, { scrollIntoView: false });
       return false;
     },
