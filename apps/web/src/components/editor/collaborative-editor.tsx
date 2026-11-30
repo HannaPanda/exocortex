@@ -69,13 +69,13 @@ import {
   createMentionKeyboard,
   MentionMenu,
 } from '@/components/editor/mention-menu';
+import { PageJumps } from '@/components/editor/page-jumps';
 import {
   type AskPageLink,
   PageLinkPromptContext,
   type PageLinkSelection,
 } from '@/components/editor/page-link-context';
 import { PageLinkNodeView } from '@/components/editor/page-link-node-view';
-import { PageJumps } from '@/components/editor/page-jumps';
 import { PageOutline } from '@/components/editor/page-outline/page-outline';
 import { SelectionToolbar } from '@/components/editor/selection-toolbar';
 import {
