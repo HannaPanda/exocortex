@@ -343,6 +343,33 @@
     }
   }
 
+  /* The heading a jump landed on (issue #290, `jump-target.ts`): from the
+     outline, a table of contents or a section link. The "you are here" step
+     of the amber scale (`accent-strong`, the selection's field, spread the
+     same half block gap), because it marks a place, not an event: it holds
+     at full strength until the page has arrived, then lets go over
+     duration-settle, about a second in all, and reduced motion drops the
+     fade. Drawn into the editor's positioned parent above the text, so it
+     is blended with `lighten`: on the dark page the field shows where the
+     ground is and the lighter text stays as it was, as if it lay under it. */
+  .exocortex-jump-target {
+    @apply pointer-events-none absolute rounded-sm opacity-100;
+    background-color: var(--accent-strong);
+    box-shadow: 0 0 0 0.375rem var(--accent-strong);
+    mix-blend-mode: lighten;
+    transition: opacity var(--duration-settle) var(--ease-out-quint);
+  }
+
+  .exocortex-jump-target[data-state='settling'] {
+    @apply opacity-0;
+  }
+
+  @media print {
+    .exocortex-jump-target {
+      display: none;
+    }
+  }
+
   /* A block selection (issue #270): the blocks the drag handle, `Strg` with
      a mouse drag or a frame in the margin selected, as one field each in the
      selection's own step of the amber scale (`accent-strong`, the token for

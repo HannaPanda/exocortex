@@ -5,6 +5,8 @@ import * as React from 'react';
 
 import { type PageOutlineEntry, readPageOutline, sameOutline } from '@exocortex/editor';
 
+import { flashJumpTarget } from '../jump-target';
+
 import {
   activeHeadingIndex,
   canPinOutline,
@@ -271,7 +273,8 @@ export function useOutlineTracking(editor: Editor, pinRequested: boolean): Outli
    * Scrolls the page so the heading sits just below the reading line's top
    * band. Selection, focus and history stay as they were: this moves the
    * scroll container and nothing else, and a heading in a collapsed section
-   * lands on the heading that hides it rather than unfolding it.
+   * lands on the heading that hides it rather than unfolding it. The heading
+   * it lands on is lit for a moment (issue #290, `jump-target.ts`).
    */
   const jump = React.useCallback(
     (entry: PageOutlineEntry, index: number) => {
@@ -299,6 +302,8 @@ export function useOutlineTracking(editor: Editor, pinRequested: boolean): Outli
         holdRef.current = { index: targetIndex, until: performance.now() + JUMP_HOLD_MS };
         setActiveIndex(targetIndex);
       }
+      // Lit before the scroll starts, so the field hears the scroll arrive.
+      flashJumpTarget(element, scroller);
       scroller.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
     },
     [editor, elements],

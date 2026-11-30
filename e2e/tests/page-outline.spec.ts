@@ -116,8 +116,20 @@ test.describe('page outline', () => {
     await rail.click();
     await popover.getByRole('button', { name: `Sicherheit ${marker}` }).click();
     await expect(popover).toBeHidden();
+    // The heading it lands on is lit (issue #290), over the heading itself.
+    const lit = page.getByTestId('jump-target');
+    await expect(lit).toHaveCount(1);
+    await expect(lit).toHaveAttribute('data-state', 'fired');
     await expect.poll(() => headingOffset(page, `Sicherheit ${marker}`)).toBeLessThan(60);
     await expect.poll(() => headingOffset(page, `Sicherheit ${marker}`)).toBeGreaterThan(0);
+    const field = await lit.boundingBox();
+    const heading = await page
+      .locator('.ProseMirror h2', { hasText: `Sicherheit ${marker}` })
+      .boundingBox();
+    expect(field === null || heading === null).toBe(false);
+    expect(Math.abs((field?.y ?? 0) - (heading?.y ?? 0))).toBeLessThan(2);
+    // And lets go again, about a second after the page has arrived.
+    await expect(lit).toHaveCount(0, { timeout: 4000 });
 
     await rail.click();
     await expect(popover.locator('[aria-current="location"]')).toContainText(

@@ -263,6 +263,9 @@ test.describe('editor', () => {
     await expect(link).toHaveAttribute('href', /^#[a-z0-9]{12}$/);
     await link.click();
     await expect(surface.locator('h3')).toBeInViewport();
+    // The heading it lands on is lit for a moment (issue #290).
+    await expect(page.getByTestId('jump-target')).toHaveCount(1);
+    await expect(page.getByTestId('jump-target')).toHaveCount(0, { timeout: 4000 });
 
     const granted = await page.request.post(`/api/documents/${documentId}/shares`, {
       data: { kind: 'PUBLIC_LINK', scope: 'PAGE_ONLY' },

@@ -27,6 +27,7 @@ import { useWorkspaces } from '@/lib/api/workspace-queries';
 import { useDocumentHrefs } from '@/lib/document-href-context';
 
 import { type FollowLink, type FollowLinkOptions } from './follow-link-context';
+import { flashJumpTarget } from './jump-target';
 
 type PendingDialog =
   | { mode: 'ambiguous'; title: string; matches: readonly DocumentLinkMatch[] }
@@ -144,13 +145,20 @@ export function useLinkNavigation({
         case 'route':
           goTo(target.path, options.newTab);
           return;
-        case 'anchor':
-          document
-            // Escaped: the href is whatever the Markdown said, and a quote in it
-            // would otherwise throw out of the selector.
-            .querySelector(`[data-block-id="${CSS.escape(target.blockId)}"]`)
-            ?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        case 'anchor': {
+          // Escaped: the href is whatever the Markdown said, and a quote in it
+          // would otherwise throw out of the selector.
+          const block = document.querySelector<HTMLElement>(
+            `[data-block-id="${CSS.escape(target.blockId)}"]`,
+          );
+          if (block === null) return;
+          // The heading is lit where it lands (issue #290), before the scroll
+          // starts so the field hears it arrive.
+          flashJumpTarget(block, block.closest<HTMLElement>('.exocortex-page-scroll'));
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          block.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
           return;
+        }
         case 'wiki':
           void followWiki(
             { title: target.title, documentId: target.documentId ?? null },
