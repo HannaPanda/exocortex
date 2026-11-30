@@ -27,7 +27,8 @@ export const searchTool: AnyToolDefinition = defineTool({
     'Seite zu laden und darin zu suchen. Steht das Wort in einer angehängten Datei, nennt der ' +
     'Treffer den Anhang mit attachmentId; dessen Text liest exo_attachment_read_text. ' +
     'Eine Suche zeigt nur Treffer zum Begriff, nie die ' +
-    'Struktur: was unter einer Seite hängt, beantwortet exo_page_tree mit deren parentId.',
+    'Struktur: was unter einer Seite hängt, beantwortet exo_page_tree mit deren parentId. ' +
+    'Frühere KI-Unterhaltungen durchsucht exo_chat_search, nicht diese Suche.',
   inputSchema: searchInputSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'core',
@@ -108,7 +109,8 @@ export const contextCompileTool: AnyToolDefinition = defineTool({
     'exo_search und mehrerer exo_page_read. Es wird nichts zusammengefasst, jede Passage steht so ' +
     'auf ihrer Seite. Eine Seite im Ganzen lädt weiter exo_page_read, einen genannten Abschnitt ' +
     'exo_page_block_read. Der Gedächtnisbereich der Agenten wird nur durchsucht, wenn er in ' +
-    'workspaceIds steht.',
+    'workspaceIds steht. Frühere KI-Unterhaltungen sind nicht dabei: was in einem Chat ' +
+    'besprochen wurde, findet exo_chat_search.',
   inputSchema: z.object({
     q: z.string().trim().min(1).max(500).describe('Die Frage oder das Thema, in eigenen Worten.'),
     workspaceIds: z

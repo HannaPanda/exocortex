@@ -317,11 +317,15 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
     ],
   },
   chats: {
-    label: 'Frühere Unterhaltungen, KI-Läufe und ihr Verbrauch.',
+    label:
+      'Frühere Unterhaltungen (was in einem Chat schon besprochen wurde), KI-Läufe und ihr Verbrauch.',
     keywords: [
       'unterhaltung',
       'konversation',
       'chatverlauf',
+      'besprochen',
+      'gesprochen',
+      'im chat',
       'ki-lauf',
       'ai run',
       'verbrauch',

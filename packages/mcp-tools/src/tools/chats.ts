@@ -103,7 +103,11 @@ export const chatSearchTool: AnyToolDefinition = defineTool({
   description:
     'Durchsucht den Verlauf der eigenen KI-Unterhaltungen im Volltext und antwortet je ' +
     'Unterhaltung mit der passendsten Stelle. Damit lässt sich ein Chat von vor Wochen über ' +
-    'ein Stichwort wiederfinden, statt die Frage neu zu stellen.',
+    'ein Stichwort wiederfinden, statt die Frage neu zu stellen. Der richtige erste Schritt, ' +
+    'wenn die Person auf ein früheres Gespräch mit dir verweist ("was hatten wir zu X ' +
+    'besprochen", "worüber haben wir letzte Woche geredet", "du hattest mir mal erklärt"): ' +
+    'exo_search und exo_context_compile durchsuchen nur Seiten, keine Chats. Mit der id eines ' +
+    'Treffers liest exo_chat_read den ganzen Verlauf; nenne in der Antwort den Titel des Chats.',
   inputSchema: z.object({
     query: z.string().trim().min(1).max(200).describe('Suchbegriffe'),
     workspaceId: idSchema.optional().describe('Nur in diesem Arbeitsbereich suchen.'),
