@@ -836,6 +836,40 @@ the right edge. The caret's mark has neither, only the caret's amber at half
 strength (DESIGN.md, "The caret's mark"). Unit tests:
 `active-block-marker.test.ts`; the browser: `e2e/tests/active-block-marker.spec.ts`.
 
+## To the end of a long page and back
+
+A page clearly longer than the screen gets two round buttons at the bottom
+right of the document area, "Zum Seitenende" and "Zum Seitenanfang" (issue
+#292, `page-jumps.tsx`). Editor chrome, like the outline: portalled into the
+`data-outline-host` area, never into the document.
+
+- **When.** `page-jumps-geometry.ts`: from a page of three screens on
+  (`LONG_PAGE_SCREENS`, measured on the scroll container, the room past the
+  end included), and each only towards an end more than a screen away, so
+  neither flickers with every line scrolled.
+- **Where.** `globals.css`, beside the outline's lane rule: above the phone's
+  outline button and left of a pinned list, read from
+  `data-outline-placement`, which `PageOutline` writes on the host. Where the
+  margin cannot hold them (`jumpsFitBeside`) they step aside while the editor
+  has focus, like the phone's outline button.
+- **What a jump does.** It scrolls the container, and with a fine pointer on
+  an editable page also puts the caret at the end (or the start) through
+  `focus('end', { scrollIntoView: false })`: a selection, never a paragraph,
+  so the line after the last block (#257) stays drawn only. A touch screen
+  only scrolls, because a caret there opens the keyboard over the end the
+  reader wanted; without a caret the scroll container (`tabIndex={-1}`) takes
+  the focus.
+- **Palette.** "Zum Seitenende springen" and "Zum Seitenanfang springen" while
+  the page is long, contributed by the same component. Strg + Ende and
+  Strg + Pos1 already do it inside the text, so there is no new shortcut.
+- **No tool.** Pure navigation: nothing on the page changes and no route is
+  behind it. An agent reaches a page's end through the map of `exo_page_read`
+  (ADR-056).
+
+The buttons are `FloatingJumpButton`, the chat's jump button (#242) moved out
+of the panel so both look the same. Unit tests: `page-jumps-geometry.test.ts`;
+the browser: `e2e/tests/page-jumps.spec.ts`.
+
 ## The heading a jump landed on
 
 A jump from the outline (`use-outline-tracking.ts`, `jump`) or a click on a

@@ -198,6 +198,16 @@
     },
     "where": "Sur une page avec des titres, clique sur l’échelle située sur le bord droit, ou fais Strg + K puis « Aller à la section »."
   },
+  "seitenende-springen": {
+    "title": "Aller en bas de page et revenir",
+    "summary": "Sur une page longue, un bouton rond avec une flèche vers le bas s’affiche en bas à droite : un geste, et te voilà au bout de la page. Si tu as fait défiler assez loin, un second bouton avec une flèche vers le haut s’y ajoute pour revenir au début. C’est particulièrement pratique sur mobile pour éviter de longs balayages.",
+    "details": {
+      "p1": "Les boutons n’apparaissent que lorsque la page fait au moins trois fois la hauteur de l’écran, et uniquement dans la direction où il reste plus d’un écran à parcourir. Ils ressemblent aux boutons de défilement rapide du chat IA et se trouvent au-dessus du bouton du plan, à côté d’un plan épinglé. Là où ils recouvriraient le texte, comme sur mobile, ils s’effacent sur le côté dès que tu écris.",
+      "p2": "À la souris ou au clavier, le curseur se place après le saut juste après le dernier caractère de la page, sans créer de ligne vide ; vers le haut, il se place au début du texte. Sur mobile, le bouton fait simplement défiler la page pour éviter que le clavier virtuel ne masque la fin que tu voulais voir. Si tu touches ensuite sous le dernier paragraphe, tu continues à écrire à cet endroit.",
+      "p3": "Via la palette de commandes, cela fonctionne sans souris : « Aller en bas de page » et « Aller en haut de page ». Dans le texte même, Ctrl + Fin et Ctrl + Début font la même chose. Les agents n’ont pas besoin de sauter : ils lisent une longue page grâce à sa carte et accèdent directement à la section dont ils ont besoin."
+    },
+    "where": "En bas à droite sur chaque longue page, ou Ctrl + K et « Aller en bas de page »."
+  },
   "gliederung-ueber-dem-text": {
     "title": "Plan épinglé au-dessus du texte",
     "summary": "Au lieu de décaler le texte lorsque le plan est épinglé, celui-ci peut se superposer au texte. Sur un écran large, le texte reste à sa place ; lorsque la marge ne suffit pas, le plan en masque une partie, avec un effet de transparence au choix.",

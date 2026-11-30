@@ -499,6 +499,12 @@
       "jumpToSection": "Naar sectie springen",
       "jumpToSectionPlaceholder": "Welke sectie?",
       "jumpToSectionKeywords": "overzicht inhoudsopgave inhoud kop sectie springen hoofdstuk toc",
+      "jumpToEnd": "Naar pagina-einde springen",
+      "jumpToEndHint": "In tekst: Ctrl + End",
+      "jumpToEndKeywords": "einde onderaan slot laatste regel pagina-einde omlaag springen",
+      "jumpToStart": "Naar paginabegin springen",
+      "jumpToStartHint": "In tekst: Ctrl + Home",
+      "jumpToStartKeywords": "begin bovenaan start eerste regel paginabegin omhoog naar boven springen",
       "headingLevel": "Niveau {level}"
     },
     "database": {

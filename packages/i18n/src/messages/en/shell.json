@@ -499,6 +499,12 @@
       "jumpToSection": "Jump to section",
       "jumpToSectionPlaceholder": "Which section?",
       "jumpToSectionKeywords": "outline table of contents contents heading section jump chapter toc",
+      "jumpToEnd": "Jump to end of page",
+      "jumpToEndHint": "In text: Ctrl + End",
+      "jumpToEndKeywords": "end bottom finish last line end of page down jump",
+      "jumpToStart": "Jump to start of page",
+      "jumpToStartHint": "In text: Ctrl + Home",
+      "jumpToStartKeywords": "start top beginning first line start of page up jump",
       "headingLevel": "Level {level}"
     },
     "database": {

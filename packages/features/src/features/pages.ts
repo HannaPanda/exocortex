@@ -156,6 +156,14 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     shortcuts: ['Pfeiltasten wandern durch die Gliederung, Enter springt, Escape schließt'],
   }),
   defineFeature({
+    id: 'seitenende-springen',
+    area: 'seiten',
+    since: '2026-11-30',
+    references: ['#292', '#242'],
+    ui: {},
+    shortcuts: ['Strg + Ende und Strg + Pos1 im Text springen ans Ende und an den Anfang'],
+  }),
+  defineFeature({
     id: 'gliederung-ueber-dem-text',
     area: 'seiten',
     since: '2026-11-27',

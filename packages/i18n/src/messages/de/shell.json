@@ -499,6 +499,12 @@
       "jumpToSection": "Zu Abschnitt springen",
       "jumpToSectionPlaceholder": "Welcher Abschnitt?",
       "jumpToSectionKeywords": "gliederung inhaltsverzeichnis inhalt überschrift abschnitt springen kapitel toc",
+      "jumpToEnd": "Zum Seitenende springen",
+      "jumpToEndHint": "Im Text: Strg + Ende",
+      "jumpToEndKeywords": "ende unten schluss letzte zeile seitenende runter springen",
+      "jumpToStart": "Zum Seitenanfang springen",
+      "jumpToStartHint": "Im Text: Strg + Pos1",
+      "jumpToStartKeywords": "anfang oben beginn erste zeile seitenanfang hoch nach oben springen",
       "headingLevel": "Ebene {level}"
     },
     "database": {

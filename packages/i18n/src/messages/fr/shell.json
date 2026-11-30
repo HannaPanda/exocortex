@@ -499,6 +499,12 @@
       "jumpToSection": "Aller à la section",
       "jumpToSectionPlaceholder": "Quelle section ?",
       "jumpToSectionKeywords": "plan sommaire table des matières titre section aller sauter chapitre toc",
+      "jumpToEnd": "Aller en bas de la page",
+      "jumpToEndHint": "Dans le texte : Ctrl + Fin",
+      "jumpToEndKeywords": "fin bas fin dernière ligne bas de page descendre aller sauter",
+      "jumpToStart": "Aller en haut de la page",
+      "jumpToStartHint": "Dans le texte : Ctrl + Début",
+      "jumpToStartKeywords": "début haut début première ligne haut de page monter vers le haut aller sauter",
       "headingLevel": "Niveau {level}"
     },
     "database": {

@@ -198,6 +198,16 @@
     },
     "where": "On a page with headings, click the scale on the right edge, or press Strg + K and “Jump to section”."
   },
+  "seitenende-springen": {
+    "title": "Jump to bottom of page and back",
+    "summary": "On a long page, a round button with a down arrow sits at the bottom right: one tap, and you are at the end of the page. Once you have scrolled far enough, a second one with an up arrow appears that takes you back to the top. Especially on a mobile phone, this saves a lot of swiping.",
+    "details": {
+      "p1": "The buttons only appear once the page is at least three times as long as the screen, and only in the direction where more than one screenful lies ahead of you. They look like the jump buttons in the AI chat and sit above the outline button, next to a pinned outline. Where they would overlap the text, such as on a mobile phone, they move aside while typing.",
+      "p2": "With a mouse and keyboard, the cursor sits behind the last character of the page after jumping, without creating an empty line; jumping to the top places it at the beginning of the text. On a mobile phone, the button only scrolls so that the on-screen keyboard doesn’t cover the end you wanted to see. Tapping below the last paragraph lets you continue writing there.",
+      "p3": "You can do it without a mouse via the command palette: “Jump to bottom of page” and “Jump to top of page”. Within the text itself, Ctrl + End and Ctrl + Home do the same. Agents do not need to jump: they read a long page via its map and navigate straight to the section they need."
+    },
+    "where": "Bottom right on any long page, or Ctrl + K and “Jump to bottom of page”."
+  },
   "gliederung-ueber-dem-text": {
     "title": "Pinned outline over text",
     "summary": "Instead of having the text shift aside for the pinned outline, it can float over the text. On a wide screen, the text stays right where it is; where the margin is not wide enough, the outline covers part of it, translucent if desired.",

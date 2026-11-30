@@ -509,5 +509,10 @@
     "pinUnavailable": "A janela é estreita demais para fixar: quando fixado, o índice precisa de uma coluna própria ao lado do texto.",
     "untitled": "Título sem texto",
     "collapsed": "{count, plural, =0 {recolhido} one {recolhido, # título dentro} many {recolhido, # títulos dentro} other {recolhido, # títulos dentro}}"
+  },
+  "pageJumps": {
+    "label": "Pular nesta página",
+    "toEnd": "Para o fim da página",
+    "toStart": "Para o início da página"
   }
 }

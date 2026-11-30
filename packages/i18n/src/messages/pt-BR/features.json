@@ -198,6 +198,16 @@
     },
     "where": "Em uma página com títulos, clique na escala na borda direita, ou pressione Strg + K e selecione “Ir para a seção”."
   },
+  "seitenende-springen": {
+    "title": "Para o fim da página e de volta",
+    "summary": "Em uma página longa, há um botão redondo com uma seta para baixo no canto inferior direito: um toque e você está no final da página. Se você tiver rolado o suficiente, surge um segundo botão com uma seta para cima, que leva de volta ao início. Isso economiza muito deslizar de tela, especialmente no celular.",
+    "details": {
+      "p1": "Os botões só aparecem quando a página tem pelo menos três vezes a altura da tela, e apenas na direção em que ainda houver mais de uma tela pela frente. Eles se parecem com os botões de salto do chat de IA e ficam acima do botão do índice, ao lado de um índice fixado. Onde ficariam sobre o texto, como no celular, eles se afastam enquanto você escreve.",
+      "p2": "Com mouse e teclado, o cursor fica posicionado após o salto logo depois do último caractere da página, sem criar uma linha em branco; para cima, ele fica no início do texto. No celular, o botão apenas rola a tela para que o teclado virtual não cubra o final que você queria ver. Se você tocar abaixo do último parágrafo, continuará escrevendo dali.",
+      "p3": "Pela paleta de comandos, funciona sem mouse: „Ir para o fim da página“ e „Ir para o início da página“. No próprio texto, Ctrl + End e Ctrl + Home fazem o mesmo. Agentes não precisam de salto: eles leem uma página longa pelo seu mapa e vão direto para a seção de que precisam."
+    },
+    "where": "No canto inferior direito de qualquer página longa, ou Strg + K e „Ir para o fim da página“."
+  },
   "gliederung-ueber-dem-text": {
     "title": "Sumário fixado sobre o texto",
     "summary": "Em vez de deslocar o texto para o lado ao fixar o sumário, ele pode ficar sobreposto ao texto. Em telas largas, o texto permanece onde está; onde a margem não for suficiente, o sumário cobre parte dele, com transparência opcional.",

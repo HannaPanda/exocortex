@@ -198,6 +198,16 @@
     },
     "where": "Auf einer Seite mit Überschriften die Skala am rechten Rand anklicken, oder Strg + K und „Zu Abschnitt springen“."
   },
+  "seitenende-springen": {
+    "title": "Zum Seitenende und zurück",
+    "summary": "Auf einer langen Seite steht unten rechts ein runder Knopf mit Pfeil nach unten: ein Tipp, und du bist am Ende der Seite. Hast du weit genug gescrollt, kommt ein zweiter mit Pfeil nach oben dazu, der zurück an den Anfang führt. Gerade auf dem Handy spart das viel Wischen.",
+    "details": {
+      "p1": "Die Knöpfe erscheinen erst, wenn die Seite mindestens dreimal so lang ist wie der Bildschirm, und nur in die Richtung, in der noch mehr als ein Bildschirm vor dir liegt. Sie sehen aus wie die Sprungknöpfe im KI-Chat und stehen über dem Knopf der Gliederung, neben einer angepinnten Gliederung. Wo sie auf dem Text stehen würden, etwa auf dem Handy, treten sie beim Schreiben zur Seite.",
+      "p2": "Mit Maus und Tastatur steht der Cursor nach dem Sprung hinter dem letzten Zeichen der Seite, ohne dass eine leere Zeile angelegt wird; nach oben steht er am Anfang des Textes. Auf dem Handy scrollt der Knopf nur, damit die Bildschirmtastatur nicht das Ende verdeckt, das du sehen wolltest. Tippst du dann unter den letzten Absatz, schreibst du dort weiter.",
+      "p3": "Über die Befehlspalette geht es ohne Maus: „Zum Seitenende springen“ und „Zum Seitenanfang springen“. Im Text selbst tun Strg + Ende und Strg + Pos1 dasselbe. Agenten brauchen keinen Sprung: sie lesen eine lange Seite über ihre Karte und gehen direkt zum Abschnitt, den sie brauchen."
+    },
+    "where": "Unten rechts auf jeder langen Seite, oder Strg + K und „Zum Seitenende springen“."
+  },
   "gliederung-ueber-dem-text": {
     "title": "Angepinnte Gliederung über dem Text",
     "summary": "Statt dass der Text für die angepinnte Gliederung zur Seite rückt, kann sie über dem Text liegen. Auf einem breiten Bildschirm bleibt der Text dann, wo er ist; wo der Rand nicht reicht, verdeckt die Gliederung ein Stück davon, auf Wunsch durchscheinend.",

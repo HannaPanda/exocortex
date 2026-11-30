@@ -198,6 +198,16 @@
     },
     "where": "Su una pagina con intestazioni fai clic sulla scala sul bordo destro, oppure premi Strg + K e seleziona «Vai alla sezione»."
   },
+  "seitenende-springen": {
+    "title": "A fine pagina e ritorno",
+    "summary": "Su una pagina lunga, in basso a destra trovi un pulsante rotondo con una freccia verso il basso: basta un tocco e sei alla fine della pagina. Se scorri abbastanza in basso, ne compare un secondo con una freccia verso l’alto per tornare all’inizio. Soprattutto sullo smartphone, fa risparmiare un sacco di scorrimenti.",
+    "details": {
+      "p1": "I pulsanti compaiono solo se la pagina è lunga almeno il triplo dello schermo, e solo nella direzione in cui resta più di una schermata da percorrere. Hanno lo stesso aspetto dei pulsanti di salto nella chat IA e si trovano sopra il pulsante della struttura, accanto a una struttura fissata. Dove andrebbero a sovrapporsi al testo, ad esempio sullo smartphone, si spostano di lato durante la digitazione.",
+      "p2": "Con mouse e tastiera, dopo il salto il cursore si posiziona dietro l’ultimo carattere della pagina senza creare una riga vuota; saltando verso l’alto, si posiziona all’inizio del testo. Sullo smartphone il pulsante si limita a scorrere la visuale, evitando che la tastiera a schermo copra la fine che volevi guardare. Se poi tocchi sotto l’ultimo paragrafo, continui a scrivere da lì.",
+      "p3": "Dalla tavolozza dei comandi puoi fare tutto senza mouse: «Vai a fine pagina» e «Vai a inizio pagina». Nel testo stesso, Ctrl + Fine e Ctrl + Inizio fanno la stessa cosa. Gli agenti non hanno bisogno di saltare: leggono una pagina lunga tramite la loro mappa e vanno direttamente alla sezione di cui hanno bisogno."
+    },
+    "where": "In basso a destra su ogni pagina lunga, oppure Ctrl + K e «Vai a fine pagina»."
+  },
   "gliederung-ueber-dem-text": {
     "title": "Struttura fissata sovrapposta al testo",
     "summary": "Invece di far spostare il testo per fare spazio alla struttura fissata, questa può sovrapporsi al testo. Su uno schermo largo il testo rimane al suo posto; dove il margine non basta, la struttura ne copre una parte, se vuoi anche in semitrasparenza.",

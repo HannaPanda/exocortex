@@ -143,7 +143,13 @@ export function PageSurface({
     // page outline floats in (`data-outline-host`, issue #194). Beside and
     // not inside, so the outline stays where it is while the page scrolls.
     <div className={cn('relative flex min-h-0 flex-1 flex-col', className)} data-outline-host="">
-      <div className="exocortex-page-scroll group/page min-h-0 flex-1 overflow-y-auto">
+      {/* Focusable from script only: a jump to the page's end or start that
+          places no caret hands the focus here, so the keyboard scrolls on
+          from where it landed (issue #292). */}
+      <div
+        tabIndex={-1}
+        className="exocortex-page-scroll group/page min-h-0 flex-1 overflow-y-auto outline-none"
+      >
         <PageCoverBand workspaceId={workspaceId} detail={detail} readOnly={readOnly} />
         {/* Width comes from `Document.layout`; the padding comes from the
           `.exocortex-page` rule in globals.css, because on a page with an

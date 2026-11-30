@@ -198,6 +198,16 @@
     },
     "where": "En una página con encabezados, haz clic en la escala del borde derecho, o usa Strg + K y «Ir a sección»."
   },
+  "seitenende-springen": {
+    "title": "Ir al final de la página y volver",
+    "summary": "En una página larga, abajo a la derecha aparece un botón redondo con una flecha hacia abajo: un toque y estás al final de la página. Si has hecho suficiente scroll, se añade un segundo botón con una flecha hacia arriba que te lleva de vuelta al principio. En el móvil, esto ahorra deslizar el dedo una y otra vez.",
+    "details": {
+      "p1": "Los botones solo aparecen cuando la página mide al menos el triple de la pantalla, y únicamente en la dirección en la que aún queda más de una pantalla por recorrer. Se parecen a los botones de salto del chat con IA y se sitúan sobre el botón del esquema, junto a un esquema fijado. Si coinciden sobre el texto, por ejemplo en el móvil, se apartan a un lado al escribir.",
+      "p2": "Con ratón y teclado, tras el salto el cursor se sitúa detrás del último carácter de la página, sin crear una línea vacía; hacia arriba, se sitúa al principio del texto. En el móvil, el botón solo se desplaza para que el teclado en pantalla no tape el final que querías ver. Si luego tocas debajo del último párrafo, sigues escribiendo allí.",
+      "p3": "A través de la paleta de comandos puedes hacerlo sin ratón: «Ir al final de la página» e «Ir al principio de la página». En el propio texto, Ctrl + Fin y Ctrl + Inicio hacen lo mismo. Los agentes no necesitan saltar: leen una página larga a través de su mapa y van directamente a la sección que necesitan."
+    },
+    "where": "Abajo a la derecha en cualquier página larga, o con Strg + K y «Ir al final de la página»."
+  },
   "gliederung-ueber-dem-text": {
     "title": "Esquema fijado sobre el texto",
     "summary": "En lugar de desplazar el texto para hacer hueco al esquema fijado, este puede situarse sobre el texto. En una pantalla ancha, el texto se queda donde está; si el margen no basta, el esquema cubre una parte, de forma traslúcida si lo deseas.",

@@ -509,5 +509,10 @@
     "pinUnavailable": "La fenêtre est trop étroite pour épingler le plan : une fois épinglé, il a besoin de sa propre colonne à côté du texte.",
     "untitled": "Titre sans texte",
     "collapsed": "{count, plural, =0 {replié} one {replié, # titre dedans} many {replié, # de titres dedans} other {replié, # titres dedans}}"
+  },
+  "pageJumps": {
+    "label": "Aller à un endroit de la page",
+    "toEnd": "En bas de la page",
+    "toStart": "En haut de la page"
   }
 }

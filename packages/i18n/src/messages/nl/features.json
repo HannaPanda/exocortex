@@ -198,6 +198,16 @@
     },
     "where": "Klik op een pagina met koppen op de schaal aan de rechterrand, of gebruik Strg + K en „Naar sectie springen”."
   },
+  "seitenende-springen": {
+    "title": "Naar het einde van de pagina en terug",
+    "summary": "Op een lange pagina staat rechtsonder een ronde knop met een pijl naar beneden: één tik en je bent aan het einde van de pagina. Heb je ver genoeg gescrold, dan verschijnt er een tweede knop met een pijl omhoog om terug naar het begin te gaan. Zeker op je telefoon bespaart dat veel veegbewegingen.",
+    "details": {
+      "p1": "De knoppen verschijnen pas wanneer de pagina minstens drie keer zo lang is als het scherm, en alleen in de richting waarin nog meer dan één schermlengte voor je ligt. Ze zien eruit als de sprongknoppen in de AI-chat en staan boven de knop voor het overzicht, naast een vastgezet overzicht. Waar ze over de tekst zouden staan, zoals op een mobiel, wijken ze tijdens het typen naar de zijkant.",
+      "p2": "Met muis en toetsenbord staat de cursor na de sprong achter het laatste teken van de pagina, zonder dat er een lege regel wordt aangemaakt; naar boven staat hij aan het begin van de tekst. Op de mobiel scrolt de knop alleen, zodat het schermtoetsenbord niet het einde bedekt dat je juist wilde zien. Tik je vervolgens onder de laatste alinea, dan typ je daar verder.",
+      "p3": "Via het opdrachtpalet kan het zonder muis: „Naar het einde van de pagina springen” en „Naar het begin van de pagina springen”. In de tekst zelf doen Ctrl + End en Ctrl + Home hetzelfde. Agenten hebben geen sprong nodig: zij lezen een lange pagina via hun overzicht en gaan direct naar het gedeelte dat ze nodig hebben."
+    },
+    "where": "Rechtsonder op elke lange pagina, of Ctrl + K en „Naar het einde van de pagina springen”."
+  },
   "gliederung-ueber-dem-text": {
     "title": "Vastgepind overzicht over de tekst",
     "summary": "In plaats van dat de tekst opzijschuift voor het vastgepinde overzicht, kan het over de tekst heen liggen. Op een breed scherm blijft de tekst dan waar hij is; waar de marge niet breed genoeg is, bedekt het overzicht een stukje ervan, desgewenst doorschijnend.",

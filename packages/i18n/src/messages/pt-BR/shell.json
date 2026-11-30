@@ -499,6 +499,12 @@
       "jumpToSection": "Pular para seção",
       "jumpToSectionPlaceholder": "Qual seção?",
       "jumpToSectionKeywords": "estrutura sumário índice conteúdo cabeçalho seção pular capítulo toc",
+      "jumpToEnd": "Ir para o fim da página",
+      "jumpToEndHint": "No texto: Ctrl + End",
+      "jumpToEndKeywords": "fim baixo final última linha final da página descer ir",
+      "jumpToStart": "Ir para o início da página",
+      "jumpToStartHint": "No texto: Ctrl + Home",
+      "jumpToStartKeywords": "início topo começo primeira linha início da página subir ir para cima ir",
       "headingLevel": "Nível {level}"
     },
     "database": {

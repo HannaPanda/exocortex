@@ -55,6 +55,27 @@
     margin-right: calc(-1 * var(--outline-lane, 0px));
   }
 
+  /*
+   * A long page's jump buttons (issue #292) stand at the bottom right of the
+   * document area, clear of the outline: above the phone's outline button
+   * (2.75rem, 1rem from the bottom) and left of a pinned list, in either of
+   * its modes. The outline says which shape it has on the host
+   * (`data-outline-placement`, `page-outline.tsx`); `--page-jumps-edge` is
+   * the scrollbar and the gap, measured by `page-jumps.tsx`.
+   */
+  [data-outline-host] > .exocortex-page-jumps {
+    right: calc(var(--page-jumps-edge, 0.5rem) + var(--page-jumps-lane, 0px));
+    bottom: 1rem;
+  }
+
+  [data-outline-host][data-outline-placement='compact'] > .exocortex-page-jumps {
+    bottom: 4.25rem;
+  }
+
+  [data-outline-host][data-outline-placement='pinned'] > .exocortex-page-jumps {
+    --page-jumps-lane: 16rem;
+  }
+
   .exocortex-page {
     /* 68ch is the reading measure from DESIGN.md; max-w-3xl ran ~85ch. */
     --page-measure: 68ch;

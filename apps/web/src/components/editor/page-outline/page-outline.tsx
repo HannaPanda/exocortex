@@ -9,6 +9,7 @@ import { createPortal } from 'react-dom';
 import { type OutlineTransparency } from '@exocortex/contracts';
 import { cn, Popover, PopoverContent, PopoverTrigger } from '@exocortex/ui';
 
+import { useEditorFocused } from '@/components/editor/use-editor-focused';
 import { useLatest, usePaletteContribution } from '@/components/palette/contributions';
 import { keywordsOf, type PaletteCommand } from '@/components/palette/palette-command';
 import { useOutlinePreferences } from '@/lib/api/preferences-queries';
@@ -16,6 +17,7 @@ import { useOutlinePreferences } from '@/lib/api/preferences-queries';
 import {
   activeTickIndex,
   OUTLINE_GAP,
+  type OutlinePlacement,
   overlayCovers,
   PINNED_LANE,
   railTicks,
@@ -96,6 +98,7 @@ export const PageOutline = React.memo(function PageOutline({ editor }: { editor:
   const activeRow = rows.find((row) => row.index === activeIndex) ?? null;
 
   useOutlineCommands(rows, jump);
+  usePlacementMark(host, wanted ? placement : null);
 
   const setPinned = (pinned: boolean): void => {
     writePinned(pinned);
@@ -295,19 +298,20 @@ function useOutlineLane(host: HTMLElement | null, pinned: boolean): void {
   }, [host, pinned]);
 }
 
-function useEditorFocused(editor: Editor): boolean {
-  const [focused, setFocused] = React.useState(() => editor.isFocused);
-  React.useEffect(() => {
-    const onFocus = (): void => setFocused(true);
-    const onBlur = (): void => setFocused(false);
-    editor.on('focus', onFocus);
-    editor.on('blur', onBlur);
+/**
+ * Says on the host how the outline is offered (`data-outline-placement`), so
+ * the other controls floating in the same area make room for it in CSS: the
+ * page's jump buttons stand above the phone's outline button and beside a
+ * pinned list (issue #292, globals.css). Nothing while there is no outline.
+ */
+function usePlacementMark(host: HTMLElement | null, placement: OutlinePlacement | null): void {
+  React.useLayoutEffect(() => {
+    if (host === null || placement === null) return;
+    host.setAttribute('data-outline-placement', placement);
     return () => {
-      editor.off('focus', onFocus);
-      editor.off('blur', onBlur);
+      host.removeAttribute('data-outline-placement');
     };
-  }, [editor]);
-  return focused;
+  }, [host, placement]);
 }
 
 const LEVEL_ICONS = [Heading1, Heading2, Heading3] as const;

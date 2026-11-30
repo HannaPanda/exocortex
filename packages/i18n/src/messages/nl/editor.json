@@ -509,5 +509,10 @@
     "pinUnavailable": "Het venster is te smal om vast te pinnen: vastgepind heeft het overzicht een eigen kolom naast de tekst nodig.",
     "untitled": "Kop zonder tekst",
     "collapsed": "{count, plural, =0 {ingeklapt} one {ingeklapt, # kop erin} other {ingeklapt, # koppen erin}}"
+  },
+  "pageJumps": {
+    "label": "Springen op deze pagina",
+    "toEnd": "Naar het einde van de pagina",
+    "toStart": "Naar het begin van de pagina"
   }
 }

@@ -509,5 +509,10 @@
     "pinUnavailable": "The window is too narrow to pin: when pinned, the outline needs its own column next to the text.",
     "untitled": "Untitled heading",
     "collapsed": "{count, plural, =0 {collapsed} one {collapsed, # heading inside} other {collapsed, # headings inside}}"
+  },
+  "pageJumps": {
+    "label": "Jump on this page",
+    "toEnd": "To bottom of page",
+    "toStart": "To top of page"
   }
 }

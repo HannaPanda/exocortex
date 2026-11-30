@@ -75,6 +75,7 @@ import {
   type PageLinkSelection,
 } from '@/components/editor/page-link-context';
 import { PageLinkNodeView } from '@/components/editor/page-link-node-view';
+import { PageJumps } from '@/components/editor/page-jumps';
 import { PageOutline } from '@/components/editor/page-outline/page-outline';
 import { SelectionToolbar } from '@/components/editor/selection-toolbar';
 import {
@@ -808,6 +809,9 @@ function EditorChrome({
       {/* Draws into the document area beside the scroll container, not here,
           and only on a long page (issue #194). */}
       <PageOutline editor={editor} />
+      {/* The same area's other floating controls: to the end of a long page
+          and back to its start (issue #292). */}
+      <PageJumps editor={editor} />
       {prompt.element}
       {linkNavigation.element}
     </>

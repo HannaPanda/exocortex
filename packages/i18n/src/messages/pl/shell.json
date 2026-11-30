@@ -499,6 +499,12 @@
       "jumpToSection": "Przejdź do sekcji",
       "jumpToSectionPlaceholder": "Do której sekcji?",
       "jumpToSectionKeywords": "konspekt spis treści treść nagłówek sekcja przejdź rozdział toc",
+      "jumpToEnd": "Przejdź na koniec strony",
+      "jumpToEndHint": "W tekście: Ctrl + End",
+      "jumpToEndKeywords": "koniec dół ostatnia linia koniec strony w dół skocz przejść",
+      "jumpToStart": "Przejdź na początek strony",
+      "jumpToStartHint": "W tekście: Ctrl + Home",
+      "jumpToStartKeywords": "początek góra start pierwsza linia początek strony w górę do góry skocz przejść",
       "headingLevel": "Poziom {level}"
     },
     "database": {

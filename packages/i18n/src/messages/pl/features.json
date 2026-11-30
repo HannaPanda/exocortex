@@ -198,6 +198,16 @@
     },
     "where": "Na stronie z nagłówkami kliknij podziałkę przy prawej krawędzi albo naciśnij Strg + K i wybierz „Przejdź do sekcji”."
   },
+  "seitenende-springen": {
+    "title": "Na koniec strony i z powrotem",
+    "summary": "Na długiej stronie w prawym dolnym rogu znajduje się okrągły przycisk ze strzałką w dół: jedno dotknięcie i jesteś na końcu strony. Gdy przewiniesz wystarczająco daleko, pojawia się drugi przycisk ze strzałką w górę, który przenosi z powrotem na początek. Oszczędza to mnóstwo przewijania, zwłaszcza na telefonie.",
+    "details": {
+      "p1": "Przyciski pojawiają się dopiero wtedy, gdy strona jest co najmniej trzy razy dłuższa niż ekran, i tylko w kierunku, w którym pozostał jeszcze ponad jeden ekran treści. Wyglądają jak przyciski przewijania w czacie AI i znajdują się nad przyciskiem spisu treści, obok przypiętego spisu treści. Gdyby miały zasłaniać tekst, na przykład na telefonie, odsuwają się na bok podczas pisania.",
+      "p2": "W przypadku myszy i klawiatury kursor po skoku znajduje się za ostatnim znakiem na stronie, bez tworzenia pustego wiersza; po skoku w górę trafia na początek tekstu. Na telefonie przycisk tylko przewija widok, aby klawiatura ekranowa nie zasłaniała końca, który chcesz zobaczyć. Jeśli dotkniesz miejsca pod ostatnim akapitem, możesz pisać dalej.",
+      "p3": "Za pomocą palety poleceń można to zrobić bez myszy: „Przejdź na koniec strony” i „Przejdź na początek strony”. W samym tekście to samo robią klawisze Strg + Ende i Strg + Pos1. Agenci nie potrzebują przewijania: odczytują długą stronę za pośrednictwem swojej mapy i przechodzą bezpośrednio do potrzebnej sekcji."
+    },
+    "where": "W prawym dolnym rogu każdej długiej strony lub za pomocą Strg + K i „Przejdź na koniec strony”."
+  },
   "gliederung-ueber-dem-text": {
     "title": "Przypięty spis treści nad tekstem",
     "summary": "Zamiast przesuwać tekst w bok dla przypiętego spisu treści, może on unosić się nad tekstem. Na szerokim ekranie tekst pozostaje wtedy na swoim miejscu; tam, gdzie margines nie wystarcza, spis treści zasłania jego fragment – opcjonalnie z przezroczystością.",

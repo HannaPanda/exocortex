@@ -509,5 +509,10 @@
     "pinUnavailable": "Okno jest zbyt wąskie, aby przypiąć: przypięty spis treści wymaga osobnej kolumny obok tekstu.",
     "untitled": "Nagłówek bez tekstu",
     "collapsed": "{count, plural, =0 {zwinięte} one {zwinięte, # nagłówek wewnątrz} few {zwinięte, # nagłówki wewnątrz} many {zwinięte, # nagłówków wewnątrz} other {zwinięte, # nagłówka wewnątrz}}"
+  },
+  "pageJumps": {
+    "label": "Przejdź na tej stronie",
+    "toEnd": "Na koniec strony",
+    "toStart": "Na początek strony"
   }
 }

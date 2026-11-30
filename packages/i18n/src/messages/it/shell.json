@@ -499,6 +499,12 @@
       "jumpToSection": "Vai alla sezione",
       "jumpToSectionPlaceholder": "Quale sezione?",
       "jumpToSectionKeywords": "struttura sommario indice intestazione sezione vai capitolo toc",
+      "jumpToEnd": "Vai a fine pagina",
+      "jumpToEndHint": "Nel testo: Ctrl + Fine",
+      "jumpToEndKeywords": "fine sotto termine ultima riga fine pagina giù vai salta",
+      "jumpToStart": "Vai a inizio pagina",
+      "jumpToStartHint": "Nel testo: Ctrl + Home",
+      "jumpToStartKeywords": "inizio sopra inizio prima riga inizio pagina su in alto vai salta",
       "headingLevel": "Livello {level}"
     },
     "database": {
