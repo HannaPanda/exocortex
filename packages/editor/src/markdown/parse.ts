@@ -14,6 +14,7 @@ import {
   type ProseMirrorNode,
 } from '../contract';
 import { buildMarkdownRegistry, type MarkdownRegistry } from '../extensions';
+import { parseImageAttributes } from '../image';
 import { MARKDOWN_HIGHLIGHT_BACKGROUND } from '../inline-styling';
 import { getExocortexSchema } from '../schema';
 
@@ -23,6 +24,7 @@ import { type Frontmatter, parseFrontmatter } from './frontmatter';
 import {
   applyExocortexInlineRules,
   EXOCORTEX_INLINE_MARK_TOKENS,
+  IMAGE_ATTRIBUTES_TOKEN,
   type MarkdownItInstance,
 } from './inline-rules';
 
@@ -343,6 +345,11 @@ function appendInlineTokens(
       case 'link_close':
         builder.activeMarks = builder.activeMarks.filter((mark) => mark.type !== 'link');
         break;
+      case IMAGE_ATTRIBUTES_TOKEN: {
+        const parsed = parseImageAttributes(child.content, 0);
+        if (parsed !== null) builder.amendPendingImage(parsed.change);
+        break;
+      }
       case 'image':
         builder.addPendingImage({
           type: 'image',

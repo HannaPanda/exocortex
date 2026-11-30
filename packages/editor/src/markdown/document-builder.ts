@@ -5,6 +5,7 @@ import {
   type ProseMirrorMark,
   type ProseMirrorNode,
 } from '../contract';
+import { type ImageAppearanceChange } from '../image';
 import { WIKI_LINK_IDENTITY_ATTRIBUTE } from '../link-target';
 import { repairProseMirrorDocument } from '../schema';
 
@@ -117,6 +118,20 @@ export class DocumentBuilder {
 
   addPendingImage(node: ProseMirrorNode): void {
     this.pendingImages.push(node);
+  }
+
+  /** Size, caption and frame from the attribute block behind the last image (#291). */
+  amendPendingImage(change: ImageAppearanceChange): void {
+    const image = this.pendingImages[this.pendingImages.length - 1];
+    if (image === undefined) return;
+    const attrs: Record<string, unknown> = { ...image.attrs };
+    for (const [key, value] of Object.entries(change)) {
+      // `null` and `false` are the defaults; leaving them out keeps the JSON
+      // of a picture shown as it is identical to what it always was.
+      if (value === null || value === false || value === undefined) delete attrs[key];
+      else attrs[key] = value;
+    }
+    image.attrs = attrs;
   }
 
   pushText(text: string, marks: readonly ProseMirrorMark[]): void {

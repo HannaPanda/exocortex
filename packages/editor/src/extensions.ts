@@ -11,7 +11,6 @@ import { Document } from '@tiptap/extension-document';
 import { HardBreak } from '@tiptap/extension-hard-break';
 import { Heading } from '@tiptap/extension-heading';
 import { HorizontalRule } from '@tiptap/extension-horizontal-rule';
-import { Image } from '@tiptap/extension-image';
 import { Italic } from '@tiptap/extension-italic';
 import { Link } from '@tiptap/extension-link';
 import { BulletList, ListItem, OrderedList, TaskItem, TaskList } from '@tiptap/extension-list';
@@ -70,6 +69,7 @@ import {
   embedMarkdownAdapter,
   embedPlainTextAdapter,
 } from './embed';
+import { ExocortexImage } from './image';
 import { INLINE_STYLING_EXTENSIONS, inlineStylingMarkdownAdapter } from './inline-styling';
 import {
   WIKI_LINK_IDENTITY_ATTRIBUTE,
@@ -113,6 +113,7 @@ import { SCHEMA_V4_MIGRATION } from './schema-v4';
 import { SCHEMA_V5_MIGRATION } from './schema-v5';
 import { SCHEMA_V6_MIGRATION } from './schema-v6';
 import { SCHEMA_V7_MIGRATION } from './schema-v7';
+import { SCHEMA_V8_MIGRATION } from './schema-v8';
 import { ScopedSelectAll } from './scoped-select-all';
 import { ShiftArrowSelection } from './shift-arrow-selection';
 import { TABLE_CELL_CONTENT, TableCellBlocks } from './table-cell-blocks';
@@ -356,17 +357,19 @@ export const EXOCORTEX_EDITOR_EXTENSIONS: readonly ExocortexEditorExtension[] = 
   },
   {
     name: 'media',
-    schemaVersion: 1,
+    // Introduced in 1, changed in 8: size, caption and frame (issue #291).
+    schemaVersion: 8,
     // `data-zoomable` is only drawn, never stored: it is what the web app's
-    // lightbox listens for (issue #134), so the schema stays unchanged.
+    // lightbox listens for (issue #134).
     extensions: [
-      Image.configure({
+      ExocortexImage.configure({
         inline: false,
         allowBase64: false,
         HTMLAttributes: { 'data-zoomable': '' },
       }),
     ],
     blocks: imageBlocks,
+    migrations: [SCHEMA_V8_MIGRATION],
   },
   {
     name: 'media-blocks',

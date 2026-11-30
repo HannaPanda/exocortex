@@ -139,7 +139,8 @@ describe('schema 7', () => {
 
   it('is the migration from version 6', () => {
     const { document, applied } = migrateDocument(IN_QUOTE_IN_CELL, 6);
-    expect(applied).toHaveLength(1);
+    // Schema 7, then the identity step of schema 8 (issue #291).
+    expect(applied[0]).toContain('schema 7');
     expect(findBlocksInTableCells(document)).toEqual([]);
     expect(validateProseMirrorDocument(document).valid).toBe(true);
   });

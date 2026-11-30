@@ -1,4 +1,5 @@
 import { type PlainTextAdapter, type ProseMirrorNode } from './contract';
+import { normalizeImageCaption } from './image';
 
 /**
  * Plain-text adapters for the built-in nodes.
@@ -12,9 +13,12 @@ export const corePlainTextAdapter: PlainTextAdapter = {
     heading: (node, renderChildren) => renderChildren(node),
     codeBlock: (node, renderChildren) => renderChildren(node),
     horizontalRule: () => '',
+    // The caption is what a reader sees under the picture, so it is found by
+    // a search like any other text on the page (issue #291).
     image: (node) => {
       const alt = typeof node.attrs?.alt === 'string' ? node.attrs.alt : '';
-      return alt;
+      const caption = normalizeImageCaption(node.attrs?.caption);
+      return [alt, caption ?? ''].filter((part) => part.length > 0).join('\n');
     },
     table: (node, renderChildren) => renderChildren(node),
     callout: (node, renderChildren) => {

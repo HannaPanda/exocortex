@@ -1,5 +1,7 @@
 import type MarkdownIt from 'markdown-it';
 
+import { parseImageAttributes } from '../image';
+
 /**
  * markdown-it ships a class merged with a namespace, and the CommonJS typings
  * only re-export the constructor. Every other type is therefore derived from the
@@ -162,6 +164,26 @@ const mentionRule: InlineRule = (state: InlineState, silent: boolean): boolean =
   return false;
 };
 
+/** Token type of the attribute block behind an image; `content` is its source. */
+export const IMAGE_ATTRIBUTES_TOKEN = 'exocortex_image_attributes';
+
+/**
+ * `{size=small border=true caption="Text"}` directly behind an image (issue
+ * #291). A rule rather than a pattern over the parsed text, so the caption is
+ * taken verbatim: an asterisk or a `[[` in it stays a character instead of
+ * becoming emphasis or a link. Anywhere else a brace is ordinary text.
+ */
+const imageAttributesRule: InlineRule = (state: InlineState, silent: boolean): boolean => {
+  if (silent || state.src[state.pos] !== '{' || state.pending.length > 0) return false;
+  if (state.tokens[state.tokens.length - 1]?.type !== 'image') return false;
+  const parsed = parseImageAttributes(state.src, state.pos, state.posMax);
+  if (parsed === null) return false;
+  const token = state.push(IMAGE_ATTRIBUTES_TOKEN, '', 0);
+  token.content = state.src.slice(state.pos, parsed.end);
+  state.pos = parsed.end;
+  return true;
+};
+
 /**
  * Registers the Exocortex inline rules on a markdown-it instance.
  *
@@ -178,4 +200,5 @@ export function applyExocortexInlineRules(md: MarkdownItInstance): void {
   }
   // Before `link`, so `@[Name]` is a mention and not a link label.
   md.inline.ruler.before('link', MENTION_TOKEN, mentionRule);
+  md.inline.ruler.before('link', IMAGE_ATTRIBUTES_TOKEN, imageAttributesRule);
 }

@@ -4,6 +4,7 @@ import {
   type MarkdownSerializerContext,
   type ProseMirrorNode,
 } from '../contract';
+import { imageAttributesToMarkdown } from '../image';
 
 /**
  * Markdown serializers for the built-in Exocortex nodes and marks.
@@ -116,7 +117,10 @@ function image(node: ProseMirrorNode, context: MarkdownSerializerContext): strin
     typeof node.attrs?.title === 'string' && node.attrs.title.length > 0
       ? ` "${node.attrs.title}"`
       : '';
-  return `![${alt}](${src}${title})${context.blockIdSuffix(node)}\n\n`;
+  // Size, caption and frame follow the image directly (issue #291); a picture
+  // shown as it is writes nothing extra, so its Markdown is unchanged.
+  const appearance = imageAttributesToMarkdown(node.attrs);
+  return `![${alt}](${src}${title})${appearance}${context.blockIdSuffix(node)}\n\n`;
 }
 
 function cellText(node: ProseMirrorNode, context: MarkdownSerializerContext): string {
