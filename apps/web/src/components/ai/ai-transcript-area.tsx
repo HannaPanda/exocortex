@@ -9,16 +9,10 @@ import {
   type AiRunChecklist,
   type AiRunWrittenPages,
 } from '@exocortex/contracts';
-import {
-  Button,
-  ErrorState,
-  LoadingState,
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '@exocortex/ui';
+import { ErrorState, LoadingState } from '@exocortex/ui';
 
 import { ConversationCheckpoints } from '@/components/attention/conversation-checkpoints';
+import { FloatingJumpButton } from '@/components/floating-jump-button';
 
 import { ChatMessage } from './chat-message';
 import { Transcript, type TranscriptTrace } from './transcript';
@@ -188,53 +182,23 @@ function TranscriptJumps({
       className="pointer-events-none absolute right-3 bottom-3 flex flex-col gap-1.5"
     >
       {showStart ? (
-        <JumpButton
+        <FloatingJumpButton
           label={t('jumpToAnswerStart')}
           testId="ai-jump-answer-start"
           onClick={jump(follow.jumpToAnswerStart)}
         >
           <ArrowUpIcon />
-        </JumpButton>
+        </FloatingJumpButton>
       ) : null}
       {showEnd ? (
-        <JumpButton label={t('jumpToEnd')} testId="ai-jump-end" onClick={jump(follow.jumpToEnd)}>
+        <FloatingJumpButton
+          label={t('jumpToEnd')}
+          testId="ai-jump-end"
+          onClick={jump(follow.jumpToEnd)}
+        >
           <ArrowDownIcon />
-        </JumpButton>
+        </FloatingJumpButton>
       ) : null}
     </div>
-  );
-}
-
-function JumpButton({
-  label,
-  testId,
-  onClick,
-  children,
-}: {
-  label: string;
-  testId: string;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <Button
-            variant="outline"
-            size="icon"
-            aria-label={label}
-            data-testid={testId}
-            onClick={onClick}
-            // Floating over the text, so it is drawn like the other floating
-            // controls (DESIGN.md §4): popover surface, strong outline, shadow.
-            className="pointer-events-auto rounded-full border-border-strong bg-popover text-foreground shadow-md hover:bg-accent-solid"
-          >
-            {children}
-          </Button>
-        }
-      />
-      <TooltipContent side="left">{label}</TooltipContent>
-    </Tooltip>
   );
 }
