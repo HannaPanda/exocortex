@@ -138,6 +138,16 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     shortcuts: ['+ und - zoomen, 0 passt das Bild ein, Pfeiltasten verschieben, Escape schließt'],
   }),
   defineFeature({
+    id: 'bilder-gestalten',
+    area: 'seiten',
+    since: '2026-11-30',
+    references: ['#291'],
+    ui: {},
+    shortcuts: [
+      'Tab auf einem ausgewählten Bild springt in sein Menü, Pfeiltasten wandern darin, Escape geht zurück zum Bild',
+    ],
+  }),
+  defineFeature({
     id: 'seitengliederung',
     area: 'seiten',
     since: '2026-10-13',

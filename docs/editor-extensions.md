@@ -266,7 +266,7 @@ requested once a shortcode is being typed.
 Every addressable block carries a `blockId` attribute (rendered as
 `data-block-id`). `ADDRESSABLE_BLOCK_TYPES` lists them. A node that stands at
 the top level of a document belongs on that list, whatever it is called
-elsewhere: an image is a block here (`Image.configure({ inline: false })`), and
+elsewhere: an image is a block here (`ExocortexImage.configure({ inline: false })`), and
 while it was treated as inline it was a block nothing could name, so a section
 ending in a picture could not be moved at all.
 
@@ -1021,6 +1021,38 @@ rules, hard breaks, callouts, optional block ids, the inline styling marks
 (`@[[Seite]]`, `@[Person]`, `@(2026-08-04)`), mathematics (`$inline$` and `$$block$$`)
 and the container blocks below.
 
+### An image's size, caption and frame
+
+An image carries three attributes beside `src`, `alt` and `title` (issue #291,
+`packages/editor/src/image.ts`): `size` (`small`, `medium`, `large`, or `null`
+for the picture's own size, never wider than the column), `caption` (one line
+of plain text, or `null`) and `border` (a hairline frame). In Markdown they
+follow the image directly as one attribute block, `key=value` pairs as in
+Pandoc's attribute syntax, and a picture with none of them is written exactly
+as before:
+
+```markdown
+![Plan](/api/attachments/<id>/download){size=small border=true caption="Abb. 1: \"Plan\""} ^blockid
+```
+
+The block is read by an inline rule (`imageAttributesRule` in
+`markdown/inline-rules.ts`) only directly behind an image, so the caption is
+taken verbatim and an asterisk or `[[` in it stays a character; a brace
+anywhere else is text. Unknown keys are skipped, an unterminated quote is no
+block at all. The caption goes into the search projection; the render worker
+(`captionImages` in `apps/worker/src/processors/render/prepare.ts`) prints it
+in italics under the picture and drops size and frame, which GFM cannot say.
+
+The node draws a `figure.exocortex-image[data-image]` with `data-size`,
+`data-border`, the `img` (which keeps `data-zoomable` for the lightbox) and a
+`figcaption`; the figure is the block, so it carries the block id and the
+selection, and pasted HTML is read back from it. `ReadingMarkdown` draws the
+same figure on a shared page. In the editor the menu at a selected picture
+(`apps/web/src/components/editor/image-menu.tsx`) writes all three through
+`updateImageAt`, attribute steps that keep the node selection; `Tab` on a
+selected picture goes into it, `Escape` back. Agents write the notation
+above, through `exo_page_write` or, for one picture, `exo_page_block_update`.
+
 ### Container syntax
 
 Blocks CommonMark has no notation for use a generic directive
@@ -1231,10 +1263,12 @@ to the caret. Inside code the paste is left alone.
 ## Document migrations
 
 `EXOCORTEX_SCHEMA_VERSION` is stored on every `DocumentContent` and
-`DocumentSnapshot` row. It is at **7**: version 2 added the full block set,
+`DocumentSnapshot` row. It is at **8**: version 2 added the full block set,
 version 3 the database embed, version 4 the page link's identity, version 5 the
 link mark's, version 6 the callout's symbol, heading and colour, version 7 took
-databases out of table cells.
+databases out of table cells, version 8 gave the image its size, caption and
+frame (an identity migration like 2 and 3: the defaults are how every picture
+already looked).
 
 `SCHEMA_V2_MIGRATION` and `SCHEMA_V3_MIGRATION` are identity migrations — those
 steps were purely additive. They exist because `migrateDocument` requires
