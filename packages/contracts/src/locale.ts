@@ -140,10 +140,48 @@ export type TimeFormat = z.infer<typeof timeFormatSchema>;
 export const DEFAULT_TIME_FORMAT: TimeFormat = 'auto';
 
 /**
+ * The browser's spell check in the editor, the page title and the AI chat's
+ * input (issue #294).
+ *
+ * eXocortex checks nothing itself and sends no text anywhere: it only tells
+ * the browser whether to check (`spellcheck`) and in which language the text
+ * is written (`lang`). Which words are marked, and what the context menu
+ * suggests, is the browser's own dictionary. Firefox picks its dictionary
+ * from `lang`; Chrome and Edge check against the languages enabled in their
+ * own settings and largely ignore it; Safari follows the operating system.
+ *
+ * On by default, which is what the browser did before anyone asked. The
+ * language list is BCP 47 tags with a region where the spelling differs by
+ * region (de-CH writes no ß, en-GB colour). `null` follows the interface
+ * language, so somebody who never chose writes in the language they read.
+ */
+export const DEFAULT_SPELLCHECK = true;
+export const SPELLCHECK_LANGUAGES = [
+  'de-DE',
+  'de-AT',
+  'de-CH',
+  'en-US',
+  'en-GB',
+  'es',
+  'fr',
+  'it',
+  'nl',
+  'pl',
+  'pt-BR',
+  'pt-PT',
+] as const;
+export const spellcheckLanguageSchema = z.enum(SPELLCHECK_LANGUAGES);
+export type SpellcheckLanguage = z.infer<typeof spellcheckLanguageSchema>;
+
+export function isSpellcheckLanguage(value: unknown): value is SpellcheckLanguage {
+  return typeof value === 'string' && (SPELLCHECK_LANGUAGES as readonly string[]).includes(value);
+}
+
+/**
  * The account's own settings that belong to the person rather than to a
  * workspace or a device: the interface language, how a time of day is
- * written, how the AI chat scrolls and which models its menu offers, and how
- * a pinned page outline behaves.
+ * written, how the AI chat scrolls and which models its menu offers, how
+ * a pinned page outline behaves, and the browser's spell check.
  *
  * `locale: null` means the account never chose. It is a different answer from
  * `'de'`: an undecided account follows its browser, a decided one does not.
@@ -157,6 +195,9 @@ export const userPreferencesSchema = z.object({
   outlineHoverExpand: z.boolean(),
   activeBlockMarker: z.boolean(),
   timeFormat: timeFormatSchema,
+  spellcheck: z.boolean(),
+  /** `null` follows the interface language. */
+  spellcheckLanguage: spellcheckLanguageSchema.nullable(),
   /** Slugs, as stored: may name a model the registry no longer offers. */
   chatModels: z.array(z.string()),
 });
@@ -178,6 +219,9 @@ export const updateUserPreferencesRequestSchema = z
     outlineHoverExpand: z.boolean().optional(),
     activeBlockMarker: z.boolean().optional(),
     timeFormat: timeFormatSchema.optional(),
+    spellcheck: z.boolean().optional(),
+    /** `null` clears the choice and follows the interface language again. */
+    spellcheckLanguage: spellcheckLanguageSchema.nullable().optional(),
     /** Replaces the whole list; `[]` clears the choice and shows every model again. */
     chatModels: chatModelsSchema.optional(),
   })

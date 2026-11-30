@@ -12,6 +12,7 @@ import {
   LOCALE_ENDONYMS,
   type OutlinePinnedMode,
   type OutlineTransparency,
+  SPELLCHECK_LANGUAGES,
   type TimeFormat,
   updateUserPreferencesRequestSchema,
   type UserPreferences,
@@ -24,7 +25,8 @@ import { type AnyToolDefinition, defineTool } from '../tool.js';
  * The account's personal settings: the interface language (issue #98), how
  * the AI chat scrolls while an answer arrives (issue #282), how a pinned page
  * outline behaves (issue #283), whether the editor marks the block the caret
- * is in (issue #238), which models the chat's model menu offers (issue #271),
+ * is in (issue #238), the browser's spell check (issue #294), which models the
+ * chat's model menu offers (issue #271),
  * and how the knowledge map looks (issue #189).
  *
  * On both agent surfaces like everything a person can set in the browser
@@ -85,6 +87,13 @@ const TRANSPARENCY_WORDS: Record<OutlineTransparency, string> = {
   strong: 'stark durchscheinend (strong)',
 };
 
+function describeSpellcheck(result: UserPreferences): string {
+  if (!result.spellcheck) return 'aus, der Browser markiert nichts';
+  return result.spellcheckLanguage === null
+    ? 'an, in der Sprache der Oberfläche'
+    : `an, Sprache ${result.spellcheckLanguage}`;
+}
+
 function renderPreferences(result: UserPreferences): string {
   return [
     `Sprache der Oberfläche: ${describeLocale(result.locale)}.`,
@@ -98,6 +107,7 @@ function renderPreferences(result: UserPreferences): string {
       (result.outlinePinned === 'overlay' ? '.' : ', wirkt nur beim Überlagern.'),
     `Gliederung beim Überfahren aufklappen: ${result.outlineHoverExpand ? 'an' : 'aus'}.`,
     `Markierung des Blocks mit dem Cursor am linken Rand: ${result.activeBlockMarker ? 'an' : 'aus'}.`,
+    `Rechtschreibprüfung des Browsers: ${describeSpellcheck(result)}.`,
   ].join('\n');
 }
 
@@ -108,7 +118,9 @@ export const userPreferencesTool: AnyToolDefinition = defineTool({
     'Sprache der Oberfläche, wie Uhrzeiten geschrieben werden, wie der KI-Chat scrollt, während eine Antwort entsteht, ' +
     'welche Modelle das Auswahlmenü des KI-Chats anbietet, und wie ' +
     'sich die angepinnte Gliederung einer Seite verhält, und ob der Editor den Block mit dem ' +
-    'Cursor am linken Rand markiert. locale null heißt, dass nie eine ' +
+    'Cursor am linken Rand markiert, und die Rechtschreibprüfung des Browsers (spellcheck true ' +
+    'oder false, spellcheckLanguage ein Sprachkürzel oder null für die Sprache der ' +
+    'Oberfläche). locale null heißt, dass nie eine ' +
     'gewählt wurde; dann richtet sich die Oberfläche nach dem Browser. timeFormat ist auto ' +
     '(wie die Sprache es schreibt, Standard), 24h oder 12h. chatScroll ist follow ' +
     '(mitlaufen, Standard) oder answerStart (am Antwortanfang bleiben). outlinePinned ist ' +
@@ -166,7 +178,14 @@ export const userPreferencesSetTool: AnyToolDefinition = defineTool({
     'das Modellmenü im KI-Chat anbieten soll (ersetzt die ganze Liste; die Slugs nennt ' +
     'exo_me_preferences, ein Slug, den es nicht gibt, wird abgelehnt); das Modell des offenen ' +
     'Chats und das Standardmodell bleiben immer sichtbar, und im Menü führt „Alle Modelle ' +
-    'anzeigen“ zum Rest. [] löscht die Auswahl, dann zeigt das Menü wieder alle Modelle.',
+    'anzeigen“ zum Rest. [] löscht die Auswahl, dann zeigt das Menü wieder alle Modelle. ' +
+    'spellcheck: true (Standard) lässt den Browser im Editor, im Seitentitel und im ' +
+    'Eingabefeld des KI-Chats Rechtschreibfehler unterstreichen, false schaltet das ab. ' +
+    `spellcheckLanguage: ${SPELLCHECK_LANGUAGES.join(', ')} oder null (Standard: die Sprache ` +
+    'der Oberfläche); sagt dem Browser, in welcher Sprache geschrieben wird. Geprüft wird nur ' +
+    'im Browser mit dessen Wörterbüchern, eXocortex schickt keinen Text irgendwohin. Firefox ' +
+    'richtet sich nach dieser Sprache, Chrome und Edge prüfen mit den Sprachen aus ihren ' +
+    'eigenen Einstellungen.',
   inputSchema: updateUserPreferencesRequestSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'notifications',

@@ -15,6 +15,8 @@ const ROW = {
   outlineHoverExpand: false,
   activeBlockMarker: true,
   timeFormat: 'AUTO',
+  spellcheck: true,
+  spellcheckLanguage: null as string | null,
   chatModels: [] as string[],
 };
 
@@ -63,5 +65,19 @@ describe('PreferencesService chat models (issue #271)', () => {
     const { preferences } = service([]);
     const result = await preferences.update('user-1', { chatModels: [] });
     expect(result.chatModels).toEqual([]);
+  });
+});
+
+describe('PreferencesService spell check (issue #294)', () => {
+  it('follows the interface language until a language is chosen, and back', async () => {
+    const { preferences } = service([]);
+    expect((await preferences.get('user-1')).spellcheckLanguage).toBeNull();
+    const chosen = await preferences.update('user-1', {
+      spellcheck: false,
+      spellcheckLanguage: 'de-CH',
+    });
+    expect(chosen).toMatchObject({ spellcheck: false, spellcheckLanguage: 'de-CH' });
+    const cleared = await preferences.update('user-1', { spellcheckLanguage: null });
+    expect(cleared).toMatchObject({ spellcheck: false, spellcheckLanguage: null });
   });
 });

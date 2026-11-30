@@ -87,6 +87,14 @@ model User {
   /// on a 24-hour (`H24`) or 12-hour (`H12`) clock. Only the rendering:
   /// every stored instant stays UTC.
   timeFormat             TimeFormat          @default(AUTO)
+  /// Whether the browser's spell check marks words in the editor, the page
+  /// title and the AI chat's input (issue #294). eXocortex checks nothing
+  /// itself; it only sets `spellcheck` and `lang` on those fields.
+  spellcheck             Boolean             @default(true)
+  /// The language that spell check is told the text is in, a BCP 47 tag from
+  /// `SPELLCHECK_LANGUAGES` in the contracts. `NULL` follows the interface
+  /// language; a tag the list no longer has is read as `NULL`.
+  spellcheckLanguage     String?
   createdAt              DateTime            @default(now())
   updatedAt              DateTime            @updatedAt
 

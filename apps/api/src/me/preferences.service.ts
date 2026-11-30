@@ -3,6 +3,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import {
   type ChatScrollMode,
   isLocale,
+  isSpellcheckLanguage,
   type OutlinePinnedMode,
   type OutlineTransparency,
   type TimeFormat,
@@ -67,7 +68,8 @@ const TIME_FORMAT_TO_ROW: Record<TimeFormat, StoredTimeFormat> = {
  * interface language (issue #98), the clock a time is written on (issue
  * #255), how the AI chat scrolls while an answer arrives (issue #282), how a
  * pinned page outline behaves (issue #283), whether the editor marks the
- * block the caret is in (issue #238) and which models the chat's model menu
+ * block the caret is in (issue #238), the browser's spell check (issue #294)
+ * and which models the chat's model menu
  * offers (issue #271). The row they live on is the account itself, because a
  * preference that belongs to the person has no better owner.
  */
@@ -87,6 +89,8 @@ export class PreferencesService {
         outlineHoverExpand: true,
         activeBlockMarker: true,
         timeFormat: true,
+        spellcheck: true,
+        spellcheckLanguage: true,
         chatModels: true,
       },
     });
@@ -101,6 +105,10 @@ export class PreferencesService {
       outlineHoverExpand: user.outlineHoverExpand,
       activeBlockMarker: user.activeBlockMarker,
       timeFormat: TIME_FORMAT_FROM_ROW[user.timeFormat],
+      spellcheck: user.spellcheck,
+      spellcheckLanguage: isSpellcheckLanguage(user.spellcheckLanguage)
+        ? user.spellcheckLanguage
+        : null,
       chatModels: user.chatModels,
     };
   }
@@ -131,6 +139,10 @@ export class PreferencesService {
         ...(body.timeFormat === undefined
           ? {}
           : { timeFormat: TIME_FORMAT_TO_ROW[body.timeFormat] }),
+        ...(body.spellcheck === undefined ? {} : { spellcheck: body.spellcheck }),
+        ...(body.spellcheckLanguage === undefined
+          ? {}
+          : { spellcheckLanguage: body.spellcheckLanguage }),
         ...(body.chatModels === undefined ? {} : { chatModels: body.chatModels }),
       },
     });

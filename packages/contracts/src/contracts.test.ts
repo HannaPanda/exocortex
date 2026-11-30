@@ -231,6 +231,8 @@ describe('user preferences contract (issue #282)', () => {
         outlineHoverExpand: false,
         activeBlockMarker: true,
         timeFormat: 'auto',
+        spellcheck: true,
+        spellcheckLanguage: null,
         chatModels: [],
       }).chatScroll,
     ).toBe('follow');
@@ -305,6 +307,24 @@ describe('time format preference contract (issue #255)', () => {
     }
     expect(() => updateUserPreferencesRequestSchema.parse({ timeFormat: 'h23' })).toThrow();
     expect(() => updateUserPreferencesRequestSchema.parse({ timeFormat: 24 })).toThrow();
+  });
+});
+
+describe('spell check preference contract (issue #294)', () => {
+  it('takes a listed language, null for the interface language, and nothing else', () => {
+    expect(updateUserPreferencesRequestSchema.parse({ spellcheckLanguage: 'de-CH' })).toEqual({
+      spellcheckLanguage: 'de-CH',
+    });
+    expect(updateUserPreferencesRequestSchema.parse({ spellcheckLanguage: null })).toEqual({
+      spellcheckLanguage: null,
+    });
+    expect(updateUserPreferencesRequestSchema.parse({ spellcheck: false })).toEqual({
+      spellcheck: false,
+    });
+    expect(() =>
+      updateUserPreferencesRequestSchema.parse({ spellcheckLanguage: 'de_CH' }),
+    ).toThrow();
+    expect(() => updateUserPreferencesRequestSchema.parse({ spellcheck: 'off' })).toThrow();
   });
 });
 
