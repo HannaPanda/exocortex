@@ -77,7 +77,10 @@ export function LinkBubble({ editor, workspaceId }: LinkBubbleProps) {
   // The bar stays mounted once it has been shown (the bubble hides it), so
   // the link editor inside it is there when the hover menu asks for it.
   const [caretLink, setCaretLink] = React.useState<LinkAt | null>(null);
-  if (currentCaretLink !== null && currentCaretLink !== caretLink) setCaretLink(currentCaretLink);
+  // Compared by value: the selector hands out a new object on every read.
+  if (currentCaretLink !== null && !sameLink(currentCaretLink, caretLink)) {
+    setCaretLink(currentCaretLink);
+  }
 
   // `Tab` in a link goes into its menu. Registered after ProseMirror's own
   // handler, so anything that already took the key (a list item sinking) wins.
@@ -208,6 +211,16 @@ export function LinkBubble({ editor, workspaceId }: LinkBubbleProps) {
         </PopoverContent>
       </Popover>
     </>
+  );
+}
+
+function sameLink(a: LinkAt, b: LinkAt | null): boolean {
+  return (
+    b !== null &&
+    a.href === b.href &&
+    a.documentId === b.documentId &&
+    a.from === b.from &&
+    a.to === b.to
   );
 }
 
