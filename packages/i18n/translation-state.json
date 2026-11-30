@@ -10092,6 +10092,18 @@
       "source": "d3e963a0a44e2bb5",
       "output": "5263293fc202649b"
     },
+    "editor.linkBubble.copied": {
+      "source": "c2756e0294f8cf4c",
+      "output": "8d525e5f158b9afe"
+    },
+    "editor.linkBubble.copy": {
+      "source": "472050b730a60f23",
+      "output": "e21f935f11d7e966"
+    },
+    "editor.linkBubble.copyFailed": {
+      "source": "a6b7500c22eabf46",
+      "output": "0cf23c448974220c"
+    },
     "editor.linkBubble.edit": {
       "source": "84e45ee7341134db",
       "output": "464c4ffd019e1e96"
@@ -15307,6 +15319,30 @@
     "features.lauf-inspektor.where": {
       "source": "768ea6d753d698ec",
       "output": "b6d00427a5e6479e"
+    },
+    "features.link-menue.details.p1": {
+      "source": "d762781e69c13f6b",
+      "output": "f790d8c879196e82"
+    },
+    "features.link-menue.details.p2": {
+      "source": "17870be36cb1cdf1",
+      "output": "8ad14bda30ca6f83"
+    },
+    "features.link-menue.details.p3": {
+      "source": "60398eb36e7ab490",
+      "output": "c6aec78eac1c2761"
+    },
+    "features.link-menue.summary": {
+      "source": "3bc938d1c5f56578",
+      "output": "568d0ebdb84979d1"
+    },
+    "features.link-menue.title": {
+      "source": "327656d826b00dee",
+      "output": "ea067fd6e59aa188"
+    },
+    "features.link-menue.where": {
+      "source": "b9dc55f411d06494",
+      "output": "dee7b7f6d751745a"
     },
     "features.listen-ebenen.details.p1": {
       "source": "06acb7e9ea861ae0",
@@ -37506,6 +37542,18 @@
       "source": "d3e963a0a44e2bb5",
       "output": "53a5305b621d5830"
     },
+    "editor.linkBubble.copied": {
+      "source": "c2756e0294f8cf4c",
+      "output": "d8dd878fb14359e9"
+    },
+    "editor.linkBubble.copy": {
+      "source": "472050b730a60f23",
+      "output": "39dcf1cbeb5adbd0"
+    },
+    "editor.linkBubble.copyFailed": {
+      "source": "a6b7500c22eabf46",
+      "output": "2af3009605d0a4d7"
+    },
     "editor.linkBubble.edit": {
       "source": "84e45ee7341134db",
       "output": "2eba946b2e1ee4b6"
@@ -42721,6 +42769,30 @@
     "features.lauf-inspektor.where": {
       "source": "768ea6d753d698ec",
       "output": "d14dff14927f2c7d"
+    },
+    "features.link-menue.details.p1": {
+      "source": "d762781e69c13f6b",
+      "output": "1f51362dbb525bad"
+    },
+    "features.link-menue.details.p2": {
+      "source": "17870be36cb1cdf1",
+      "output": "4586d38a10e4f7fb"
+    },
+    "features.link-menue.details.p3": {
+      "source": "60398eb36e7ab490",
+      "output": "522ff7a6bb434702"
+    },
+    "features.link-menue.summary": {
+      "source": "3bc938d1c5f56578",
+      "output": "78fe7d85ea7abc0b"
+    },
+    "features.link-menue.title": {
+      "source": "327656d826b00dee",
+      "output": "5ce2969ba9d23200"
+    },
+    "features.link-menue.where": {
+      "source": "b9dc55f411d06494",
+      "output": "57f5b4f1414ada29"
     },
     "features.listen-ebenen.details.p1": {
       "source": "06acb7e9ea861ae0",
@@ -64920,6 +64992,18 @@
       "source": "d3e963a0a44e2bb5",
       "output": "1c6640670091e800"
     },
+    "editor.linkBubble.copied": {
+      "source": "c2756e0294f8cf4c",
+      "output": "00181a49f63e44b6"
+    },
+    "editor.linkBubble.copy": {
+      "source": "472050b730a60f23",
+      "output": "84b03702780e4858"
+    },
+    "editor.linkBubble.copyFailed": {
+      "source": "a6b7500c22eabf46",
+      "output": "b98e66a32c77dd6d"
+    },
     "editor.linkBubble.edit": {
       "source": "84e45ee7341134db",
       "output": "42e37604b638b627"
@@ -70135,6 +70219,30 @@
     "features.lauf-inspektor.where": {
       "source": "768ea6d753d698ec",
       "output": "256dd9390338e1b5"
+    },
+    "features.link-menue.details.p1": {
+      "source": "d762781e69c13f6b",
+      "output": "f8ed8da9af5f7f5a"
+    },
+    "features.link-menue.details.p2": {
+      "source": "17870be36cb1cdf1",
+      "output": "9c8afe501b903b46"
+    },
+    "features.link-menue.details.p3": {
+      "source": "60398eb36e7ab490",
+      "output": "25d17cc18793fff3"
+    },
+    "features.link-menue.summary": {
+      "source": "3bc938d1c5f56578",
+      "output": "49c8a3cae804708d"
+    },
+    "features.link-menue.title": {
+      "source": "327656d826b00dee",
+      "output": "7be718095037ad12"
+    },
+    "features.link-menue.where": {
+      "source": "b9dc55f411d06494",
+      "output": "c46adeb5d46db83a"
     },
     "features.listen-ebenen.details.p1": {
       "source": "06acb7e9ea861ae0",
@@ -92334,6 +92442,18 @@
       "source": "d3e963a0a44e2bb5",
       "output": "796232adbf3ca765"
     },
+    "editor.linkBubble.copied": {
+      "source": "c2756e0294f8cf4c",
+      "output": "284895bd60e03eb6"
+    },
+    "editor.linkBubble.copy": {
+      "source": "472050b730a60f23",
+      "output": "ebd162e1c0531e20"
+    },
+    "editor.linkBubble.copyFailed": {
+      "source": "a6b7500c22eabf46",
+      "output": "de1f9ec9978fd03a"
+    },
     "editor.linkBubble.edit": {
       "source": "84e45ee7341134db",
       "output": "49e493ba9d9cdaee"
@@ -97549,6 +97669,30 @@
     "features.lauf-inspektor.where": {
       "source": "768ea6d753d698ec",
       "output": "0cad2249eeb172b4"
+    },
+    "features.link-menue.details.p1": {
+      "source": "d762781e69c13f6b",
+      "output": "6b6f42ae3f0b84f5"
+    },
+    "features.link-menue.details.p2": {
+      "source": "17870be36cb1cdf1",
+      "output": "acaec65dd469e57a"
+    },
+    "features.link-menue.details.p3": {
+      "source": "60398eb36e7ab490",
+      "output": "05994a84d6ba1cc8"
+    },
+    "features.link-menue.summary": {
+      "source": "3bc938d1c5f56578",
+      "output": "3f60c8e68b8534a6"
+    },
+    "features.link-menue.title": {
+      "source": "327656d826b00dee",
+      "output": "4a5f557e4af6a121"
+    },
+    "features.link-menue.where": {
+      "source": "b9dc55f411d06494",
+      "output": "3ac8a0e15dde2846"
     },
     "features.listen-ebenen.details.p1": {
       "source": "06acb7e9ea861ae0",
@@ -119748,6 +119892,18 @@
       "source": "d3e963a0a44e2bb5",
       "output": "d3e963a0a44e2bb5"
     },
+    "editor.linkBubble.copied": {
+      "source": "c2756e0294f8cf4c",
+      "output": "c3103636b4ebac8e"
+    },
+    "editor.linkBubble.copy": {
+      "source": "472050b730a60f23",
+      "output": "0a42fc138a08ed9c"
+    },
+    "editor.linkBubble.copyFailed": {
+      "source": "a6b7500c22eabf46",
+      "output": "37039512ba61f8dd"
+    },
     "editor.linkBubble.edit": {
       "source": "84e45ee7341134db",
       "output": "ea89b5636546c3cc"
@@ -124963,6 +125119,30 @@
     "features.lauf-inspektor.where": {
       "source": "768ea6d753d698ec",
       "output": "2f23ba3f979b1593"
+    },
+    "features.link-menue.details.p1": {
+      "source": "d762781e69c13f6b",
+      "output": "4e20fa930b17ab88"
+    },
+    "features.link-menue.details.p2": {
+      "source": "17870be36cb1cdf1",
+      "output": "ed004a95d00952a1"
+    },
+    "features.link-menue.details.p3": {
+      "source": "60398eb36e7ab490",
+      "output": "e5ffea97567ce5c6"
+    },
+    "features.link-menue.summary": {
+      "source": "3bc938d1c5f56578",
+      "output": "e613b6a503b9d185"
+    },
+    "features.link-menue.title": {
+      "source": "327656d826b00dee",
+      "output": "252bbb1b585865fe"
+    },
+    "features.link-menue.where": {
+      "source": "b9dc55f411d06494",
+      "output": "e738ded83aaf0045"
     },
     "features.listen-ebenen.details.p1": {
       "source": "06acb7e9ea861ae0",
@@ -147162,6 +147342,18 @@
       "source": "d3e963a0a44e2bb5",
       "output": "ccc9d6496d3fb39a"
     },
+    "editor.linkBubble.copied": {
+      "source": "c2756e0294f8cf4c",
+      "output": "76f317523aac7bcf"
+    },
+    "editor.linkBubble.copy": {
+      "source": "472050b730a60f23",
+      "output": "8af76074739c6428"
+    },
+    "editor.linkBubble.copyFailed": {
+      "source": "a6b7500c22eabf46",
+      "output": "861a544b4e9e77be"
+    },
     "editor.linkBubble.edit": {
       "source": "84e45ee7341134db",
       "output": "6ebdce7fbd01f5e9"
@@ -152377,6 +152569,30 @@
     "features.lauf-inspektor.where": {
       "source": "768ea6d753d698ec",
       "output": "bb0d980d0f5d9c40"
+    },
+    "features.link-menue.details.p1": {
+      "source": "d762781e69c13f6b",
+      "output": "ad432c97accae7c9"
+    },
+    "features.link-menue.details.p2": {
+      "source": "17870be36cb1cdf1",
+      "output": "a714acd1fc559ee4"
+    },
+    "features.link-menue.details.p3": {
+      "source": "60398eb36e7ab490",
+      "output": "fa1bd8b963763118"
+    },
+    "features.link-menue.summary": {
+      "source": "3bc938d1c5f56578",
+      "output": "a218bf9dcdcb9b08"
+    },
+    "features.link-menue.title": {
+      "source": "327656d826b00dee",
+      "output": "8712716640821dc0"
+    },
+    "features.link-menue.where": {
+      "source": "b9dc55f411d06494",
+      "output": "e1b5c3864b459619"
     },
     "features.listen-ebenen.details.p1": {
       "source": "06acb7e9ea861ae0",
@@ -174576,6 +174792,18 @@
       "source": "d3e963a0a44e2bb5",
       "output": "4671fcf0c3c7d2d9"
     },
+    "editor.linkBubble.copied": {
+      "source": "c2756e0294f8cf4c",
+      "output": "d8dd878fb14359e9"
+    },
+    "editor.linkBubble.copy": {
+      "source": "472050b730a60f23",
+      "output": "39dcf1cbeb5adbd0"
+    },
+    "editor.linkBubble.copyFailed": {
+      "source": "a6b7500c22eabf46",
+      "output": "25a622a3a1a3004b"
+    },
     "editor.linkBubble.edit": {
       "source": "84e45ee7341134db",
       "output": "2eba946b2e1ee4b6"
@@ -179791,6 +180019,30 @@
     "features.lauf-inspektor.where": {
       "source": "768ea6d753d698ec",
       "output": "319e0a1d0f642355"
+    },
+    "features.link-menue.details.p1": {
+      "source": "d762781e69c13f6b",
+      "output": "78e10df6deaa8a82"
+    },
+    "features.link-menue.details.p2": {
+      "source": "17870be36cb1cdf1",
+      "output": "20f4e640aea7126b"
+    },
+    "features.link-menue.details.p3": {
+      "source": "60398eb36e7ab490",
+      "output": "52b8a1e29b6aa4d4"
+    },
+    "features.link-menue.summary": {
+      "source": "3bc938d1c5f56578",
+      "output": "a7f21ed7af68fed7"
+    },
+    "features.link-menue.title": {
+      "source": "327656d826b00dee",
+      "output": "f7a3e87d8847bb24"
+    },
+    "features.link-menue.where": {
+      "source": "b9dc55f411d06494",
+      "output": "a123a6f66e216a80"
     },
     "features.listen-ebenen.details.p1": {
       "source": "06acb7e9ea861ae0",

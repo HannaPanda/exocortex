@@ -5,8 +5,6 @@ import { type NodeViewProps } from '@tiptap/core';
 import { Collaboration } from '@tiptap/extension-collaboration';
 import { CollaborationCaret } from '@tiptap/extension-collaboration-caret';
 import { FileHandler } from '@tiptap/extension-file-handler';
-import { type Mark as PmMark, type Node as PmNode } from '@tiptap/pm/model';
-import { type EditorView } from '@tiptap/pm/view';
 import { type Editor, EditorContent, ReactNodeViewRenderer, useEditor } from '@tiptap/react';
 import { useLocale, useMessages, useTimeZone, useTranslations } from 'next-intl';
 import * as React from 'react';
@@ -23,8 +21,6 @@ import {
   type BreadcrumbCrumb,
   buildEditorExtensions,
   LinePlaceholder,
-  type LinkTarget,
-  parseLinkHref,
   YJS_DOCUMENT_FIELD,
 } from '@exocortex/editor';
 import { ErrorState, LoadingState } from '@exocortex/ui';
@@ -63,6 +59,7 @@ import {
 import { type FollowLink, FollowLinkContext } from '@/components/editor/follow-link-context';
 import { ImageMenu } from '@/components/editor/image-menu';
 import { LinkBubble } from '@/components/editor/link-bubble';
+import { followFromEvent, notePointerType } from '@/components/editor/link-click';
 import { useLinkNavigation } from '@/components/editor/link-navigation';
 import {
   createMentionExtension,
@@ -150,93 +147,6 @@ function mediaNodeFor(
     return { type: 'pdf', attrs: { src: uploaded.src, name: uploaded.name } };
   }
   return { type: 'fileAttachment', attrs: { src: uploaded.src, name: uploaded.name } };
-}
-
-/**
- * Puts the identity a `[[Titel]]` mark carries back onto the parsed target.
- *
- * `parseLinkHref` only ever sees the address, and a wiki address is a title
- * (issue #24 keeps it that way: an exported file contains no internal ids).
- * The identity lives next to it, in the mark's `documentId` attribute — or, on
- * the paths that have no mark to read (middle click arrives as a DOM event, and
- * a read-only page is rendered HTML), in the anchor's `data-document-id`.
- */
-function withLinkIdentity(
-  target: LinkTarget,
-  mark: PmMark | undefined,
-  anchor: HTMLAnchorElement | null,
-): LinkTarget {
-  if (target.kind !== 'wiki') return target;
-  const fromMark = mark?.attrs.documentId;
-  const documentId =
-    typeof fromMark === 'string' && fromMark.length > 0
-      ? fromMark
-      : (anchor?.getAttribute('data-document-id') ?? null);
-  return documentId === null || documentId.length === 0 ? target : { ...target, documentId };
-}
-
-/**
- * Decides whether a click follows a link, and if so, does it.
- *
- * Wired into `editorProps.handleClickOn` (mouse), `handleDOMEvents.click` with
- * `event.detail === 0` (keyboard-activated click) and `handleDOMEvents.auxclick`
- * (middle click, which never produces a `click` event and therefore never
- * reaches `handleClickOn`). See the docstring on `EditorSurface` for why this
- * has to be a plain module function rather than something that closes over
- * component state: `useEditor`'s dependency array must not grow.
- */
-function ignoresClick(
-  view: EditorView,
-  event: MouseEvent,
-  anchor: HTMLAnchorElement | null,
-): boolean {
-  // Left and middle button only: the right button belongs to the context menu,
-  // where "Link in neuem Tab öffnen" is the browser's own affair.
-  if (event.button !== 0 && event.button !== 1) return true;
-  // Alt holds the link still: the caret is meant to land next to it instead.
-  if (event.altKey && view.editable) return true;
-
-  const element = event.target instanceof HTMLElement ? event.target : null;
-  // The page-link block brings its own click handling (a node view).
-  if (element?.closest('[data-page-link]') != null) return true;
-  return anchor !== null && !view.dom.contains(anchor);
-}
-
-/**
- * Whether this click means "somewhere else", the way it does on every other
- * anchor in the browser: middle click, Strg-/Cmd-click, or an anchor that says
- * `_blank` itself (every external link does, see the Link extension).
- */
-function opensInNewTab(event: MouseEvent, anchor: HTMLAnchorElement | null): boolean {
-  return event.button === 1 || event.ctrlKey || event.metaKey || anchor?.target === '_blank';
-}
-
-function followFromEvent(
-  view: EditorView,
-  node: PmNode | null,
-  event: MouseEvent,
-  ref: React.RefObject<FollowLink | null>,
-): boolean {
-  const element = event.target instanceof HTMLElement ? event.target : null;
-  const anchor = element?.closest('a') ?? null;
-  if (ignoresClick(view, event, anchor)) return false;
-
-  // Prefers the mark on the clicked text node, falling back to the DOM anchor
-  // (table of contents, breadcrumb and media blocks render their own anchors
-  // without a `link` mark).
-  const mark = node?.marks.find((candidate) => candidate.type.name === 'link');
-  const markHref = mark?.attrs.href;
-  const href = typeof markHref === 'string' ? markHref : (anchor?.getAttribute('href') ?? null);
-
-  const target = parseLinkHref(href);
-  if (target.kind === 'unknown') return false;
-
-  event.preventDefault();
-  ref.current?.(withLinkIdentity(target, mark, anchor), {
-    download: anchor?.hasAttribute('download') === true,
-    newTab: opensInNewTab(event, anchor),
-  });
-  return true;
 }
 
 /**
@@ -561,6 +471,7 @@ function EditorSurface({
           // available here; the DOM anchor carries everything needed.
           auxclick: (view, event) =>
             event.button === 1 ? followFromEvent(view, null, event, followLinkRef) : false,
+          pointerdown: notePointerType,
           // Stops the middle button from starting autoscroll (or pasting the
           // X11 selection) on the link the `auxclick` above is about to open.
           mousedown: (_view, event) => {
@@ -773,7 +684,6 @@ function EditorChrome({
             documentId={documentId}
             workspaceId={workspaceId}
           />
-          <LinkBubble editor={editor} workspaceId={workspaceId} />
           <CodeBlockToolbar editor={editor} />
           <CalloutMenu editor={editor} />
           <TableToolbar editor={editor} />
@@ -785,6 +695,9 @@ function EditorChrome({
           {destructive.element}
         </DestructiveConfirmProvider>
       ) : null}
+      {/* Outside the editable branch: on a page this reader may not change,
+          the menu at a link still opens and copies it (issue #293). */}
+      <LinkBubble editor={editor} workspaceId={workspaceId} />
       <SlashMenu editor={editor} keyboard={slashKeyboard} catalog={catalog} execute={runEntry} />
       <MentionMenu
         editor={editor}

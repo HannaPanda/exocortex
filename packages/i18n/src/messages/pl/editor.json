@@ -344,6 +344,9 @@
   "linkBubble": {
     "label": "Odnośnik",
     "open": "Otwórz",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "copyFailed": "Nie skopiowano",
     "edit": "Edytuj",
     "remove": "Usuń"
   },

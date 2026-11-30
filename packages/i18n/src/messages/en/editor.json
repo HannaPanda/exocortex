@@ -344,6 +344,9 @@
   "linkBubble": {
     "label": "Link",
     "open": "Open",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Failed to copy",
     "edit": "Edit",
     "remove": "Remove"
   },

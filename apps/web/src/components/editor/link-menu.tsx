@@ -23,6 +23,12 @@ interface LinkMenuProps {
   editor: Editor;
   workspaceId: string;
   trigger: React.ReactElement<Record<string, unknown>>;
+  /**
+   * Opens the menu from outside whenever it changes to a new number: the
+   * link's hover menu asks for it after it put the caret into the link
+   * (issue #293). Absent or `0` means only the trigger opens it.
+   */
+  openRequest?: number;
 }
 
 /** How many pages the suggestion list offers at once. */
@@ -49,7 +55,7 @@ function flattenTree(nodes: readonly DocumentTreeNode[]): DocumentSummary[] {
  * is looked up over the network for that — the page tree is already in the
  * cache, the same source the `@` menu reads.
  */
-export function LinkMenu({ editor, workspaceId, trigger }: LinkMenuProps) {
+export function LinkMenu({ editor, workspaceId, trigger, openRequest = 0 }: LinkMenuProps) {
   const t = useTranslations('editor.linkMenu');
   const [open, setOpen] = React.useState(false);
   const [value, setValue] = React.useState('');
@@ -73,6 +79,16 @@ export function LinkMenu({ editor, workspaceId, trigger }: LinkMenuProps) {
     setOpen(next);
   };
 
+  // A request from outside opens it the way the trigger does, seeded alike.
+  // Only a new number is a request, never the one it was mounted with.
+  const seenRequest = React.useRef(openRequest);
+  const seedAndOpen = React.useEffectEvent(() => onOpenChange(true));
+  React.useEffect(() => {
+    if (openRequest === seenRequest.current) return;
+    seenRequest.current = openRequest;
+    seedAndOpen();
+  }, [openRequest]);
+
   /**
    * Sets the link, with the identity of its target when one is known.
    *
@@ -88,7 +104,23 @@ export function LinkMenu({ editor, workspaceId, trigger }: LinkMenuProps) {
       editor.chain().focus().unsetLink().run();
     } else {
       const attributes = { href, [WIKI_LINK_IDENTITY_ATTRIBUTE]: documentId };
-      editor.chain().focus().setLink(attributes).run();
+      // With only a caret in the link, `setLink` would set a stored mark for
+      // the next typed character and leave the link itself as it was; the
+      // whole link is what "Bearbeiten" in its menu means (issue #293).
+      const { empty, from } = editor.state.selection;
+      if (empty) {
+        // The caret goes back where it stood, rather than leaving the whole
+        // link selected under the formatting bar.
+        editor
+          .chain()
+          .focus()
+          .extendMarkRange('link')
+          .setLink(attributes)
+          .setTextSelection(from)
+          .run();
+      } else {
+        editor.chain().focus().setLink(attributes).run();
+      }
     }
     setOpen(false);
   };
