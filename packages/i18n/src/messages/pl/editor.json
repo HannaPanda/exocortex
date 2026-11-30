@@ -328,6 +328,19 @@
     "deleteColumn": "Usuń kolumnę",
     "deleteTable": "Usuń tabelę"
   },
+  "image": {
+    "label": "Obraz",
+    "size": "Rozmiar",
+    "sizes": {
+      "small": "Mały",
+      "medium": "Średni",
+      "large": "Duży",
+      "original": "Oryginalny"
+    },
+    "border": "Obramowanie",
+    "caption": "Podpis",
+    "captionPlaceholder": "Dodaj podpis"
+  },
   "linkBubble": {
     "label": "Odnośnik",
     "open": "Otwórz",

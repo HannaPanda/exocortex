@@ -178,6 +178,16 @@
     },
     "where": "Haz clic en una imagen dentro de una página."
   },
+  "bilder-gestalten": {
+    "title": "Tamaño de imagen, pie de foto y marco",
+    "summary": "Al hacer clic en una imagen de una página, se abre un pequeño menú sobre ella. Allí puedes ajustar el tamaño (pequeño, mediano, grande u original), escribir un pie de foto y activar un marco fino que destaque la imagen sobre el fondo de la página.",
+    "details": {
+      "p1": "Pequeño, mediano y grande corresponden a un tercio, la mitad y tres cuartos de la columna de texto. Original muestra la imagen en su propio tamaño, como máximo tan ancha como la columna; así se muestra cada imagen hasta que elijas otra opción. El pie de foto aparece en pequeño debajo de la imagen y se incluye en las búsquedas.",
+      "p2": "Cada cambio se aplica de inmediato para cualquier persona que tenga la página abierta, y Strg+Z lo deshace. Sin ratón: selecciona la imagen con las teclas de flecha, Tab salta al menú, y Escape o Intro vuelven a la imagen.",
+      "p3": "En la exportación a Markdown, las tres indicaciones van entre llaves justo detrás de la imagen: size con small, medium o large, border=true para el borde y caption con el pie de foto entre comillas. Para la importación y para los agentes se aplica la misma sintaxis, y las páginas compartidas muestran la imagen de la misma forma. En el PDF, el pie de foto aparece en cursiva debajo de la imagen."
+    },
+    "where": "Haz clic en una imagen en el editor; el menú aparece sobre la imagen."
+  },
   "seitengliederung": {
     "title": "Esquema de encabezados",
     "summary": "En cuanto una página tiene un encabezado, aparece una escala estrecha en el borde derecho, con una línea por cada encabezado. Al hacer clic en ella se abre el esquema, al hacer clic en un encabezado se salta a él y se ilumina brevemente, y la sección que estás leyendo queda resaltada.",

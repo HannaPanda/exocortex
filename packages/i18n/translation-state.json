@@ -10056,6 +10056,42 @@
       "source": "750c322a8a670e33",
       "output": "774fd8a2ae887434"
     },
+    "editor.image.border": {
+      "source": "923377084e8f6680",
+      "output": "3b4bdff339e94fdc"
+    },
+    "editor.image.caption": {
+      "source": "356047ec6965d041",
+      "output": "87d296ec94898c86"
+    },
+    "editor.image.captionPlaceholder": {
+      "source": "e6583d7de1800b57",
+      "output": "d2f462a5c4a082e7"
+    },
+    "editor.image.label": {
+      "source": "375e84034b8ff2d6",
+      "output": "1aa4cb0bcca76e92"
+    },
+    "editor.image.size": {
+      "source": "aedc3f80989a6546",
+      "output": "1af851907331c0ed"
+    },
+    "editor.image.sizes.large": {
+      "source": "251097f33d8d4df0",
+      "output": "ab80540d98d27456"
+    },
+    "editor.image.sizes.medium": {
+      "source": "6604277e642c958b",
+      "output": "8e588cd187741f1c"
+    },
+    "editor.image.sizes.original": {
+      "source": "88d759ea02cef4b8",
+      "output": "88d759ea02cef4b8"
+    },
+    "editor.image.sizes.small": {
+      "source": "d3e963a0a44e2bb5",
+      "output": "5263293fc202649b"
+    },
     "editor.linkBubble.edit": {
       "source": "84e45ee7341134db",
       "output": "464c4ffd019e1e96"
@@ -13691,6 +13727,30 @@
     "features.bild-vergroessern.where": {
       "source": "af26927d5433b140",
       "output": "58e55afd839361c8"
+    },
+    "features.bilder-gestalten.details.p1": {
+      "source": "53a557bf1f5cc880",
+      "output": "9bfb2cef44e42184"
+    },
+    "features.bilder-gestalten.details.p2": {
+      "source": "6938a94ac6ac7668",
+      "output": "8119bb1f9403aae6"
+    },
+    "features.bilder-gestalten.details.p3": {
+      "source": "152d982981592fb8",
+      "output": "f627884bd16bad54"
+    },
+    "features.bilder-gestalten.summary": {
+      "source": "466ce559c96e9fc2",
+      "output": "a2ec4424084dcadb"
+    },
+    "features.bilder-gestalten.title": {
+      "source": "48651d6ae2b8a161",
+      "output": "bff00039f1425643"
+    },
+    "features.bilder-gestalten.where": {
+      "source": "72dd52fe3c2500f8",
+      "output": "b697124fb601e439"
     },
     "features.bilder-im-chat.details.p1": {
       "source": "0f8d7b650e2b3706",
@@ -37350,6 +37410,42 @@
       "source": "750c322a8a670e33",
       "output": "c92b9e5f8bf34e2b"
     },
+    "editor.image.border": {
+      "source": "923377084e8f6680",
+      "output": "bdf37479b03ee506"
+    },
+    "editor.image.caption": {
+      "source": "356047ec6965d041",
+      "output": "2818afc22e0886f1"
+    },
+    "editor.image.captionPlaceholder": {
+      "source": "e6583d7de1800b57",
+      "output": "b549a9f572d8a3ca"
+    },
+    "editor.image.label": {
+      "source": "375e84034b8ff2d6",
+      "output": "58d6f29b06337069"
+    },
+    "editor.image.size": {
+      "source": "aedc3f80989a6546",
+      "output": "59b73925d8a0504a"
+    },
+    "editor.image.sizes.large": {
+      "source": "251097f33d8d4df0",
+      "output": "45fbe99b103ce035"
+    },
+    "editor.image.sizes.medium": {
+      "source": "6604277e642c958b",
+      "output": "cd98149a405da5e5"
+    },
+    "editor.image.sizes.original": {
+      "source": "88d759ea02cef4b8",
+      "output": "88d759ea02cef4b8"
+    },
+    "editor.image.sizes.small": {
+      "source": "d3e963a0a44e2bb5",
+      "output": "53a5305b621d5830"
+    },
     "editor.linkBubble.edit": {
       "source": "84e45ee7341134db",
       "output": "2eba946b2e1ee4b6"
@@ -40985,6 +41081,30 @@
     "features.bild-vergroessern.where": {
       "source": "af26927d5433b140",
       "output": "fda04ffb20b48130"
+    },
+    "features.bilder-gestalten.details.p1": {
+      "source": "53a557bf1f5cc880",
+      "output": "8c89a95b3b2c9306"
+    },
+    "features.bilder-gestalten.details.p2": {
+      "source": "6938a94ac6ac7668",
+      "output": "bb74e0bd91be6e01"
+    },
+    "features.bilder-gestalten.details.p3": {
+      "source": "152d982981592fb8",
+      "output": "76a700b4f8ee84ab"
+    },
+    "features.bilder-gestalten.summary": {
+      "source": "466ce559c96e9fc2",
+      "output": "7f69c24355d93b8f"
+    },
+    "features.bilder-gestalten.title": {
+      "source": "48651d6ae2b8a161",
+      "output": "e6738518ca2ee69c"
+    },
+    "features.bilder-gestalten.where": {
+      "source": "72dd52fe3c2500f8",
+      "output": "4c37ed9f923935e5"
     },
     "features.bilder-im-chat.details.p1": {
       "source": "0f8d7b650e2b3706",
@@ -64644,6 +64764,42 @@
       "source": "750c322a8a670e33",
       "output": "d89fe205fc80f0d9"
     },
+    "editor.image.border": {
+      "source": "923377084e8f6680",
+      "output": "a1c736f60a470d39"
+    },
+    "editor.image.caption": {
+      "source": "356047ec6965d041",
+      "output": "00738344a3d68928"
+    },
+    "editor.image.captionPlaceholder": {
+      "source": "e6583d7de1800b57",
+      "output": "64707788fb7cf7c3"
+    },
+    "editor.image.label": {
+      "source": "375e84034b8ff2d6",
+      "output": "1aa4cb0bcca76e92"
+    },
+    "editor.image.size": {
+      "source": "aedc3f80989a6546",
+      "output": "77093e0c33ff0d37"
+    },
+    "editor.image.sizes.large": {
+      "source": "251097f33d8d4df0",
+      "output": "45fbe99b103ce035"
+    },
+    "editor.image.sizes.medium": {
+      "source": "6604277e642c958b",
+      "output": "2aefe19b768a574b"
+    },
+    "editor.image.sizes.original": {
+      "source": "88d759ea02cef4b8",
+      "output": "14722dfbb52e7684"
+    },
+    "editor.image.sizes.small": {
+      "source": "d3e963a0a44e2bb5",
+      "output": "1c6640670091e800"
+    },
     "editor.linkBubble.edit": {
       "source": "84e45ee7341134db",
       "output": "42e37604b638b627"
@@ -68279,6 +68435,30 @@
     "features.bild-vergroessern.where": {
       "source": "af26927d5433b140",
       "output": "22103b9a1ee5c175"
+    },
+    "features.bilder-gestalten.details.p1": {
+      "source": "53a557bf1f5cc880",
+      "output": "32f09403949b7385"
+    },
+    "features.bilder-gestalten.details.p2": {
+      "source": "6938a94ac6ac7668",
+      "output": "1cdd6abfd4fdb3e9"
+    },
+    "features.bilder-gestalten.details.p3": {
+      "source": "152d982981592fb8",
+      "output": "d1eabd96cde6d58a"
+    },
+    "features.bilder-gestalten.summary": {
+      "source": "466ce559c96e9fc2",
+      "output": "cd77f5c0a53d2c11"
+    },
+    "features.bilder-gestalten.title": {
+      "source": "48651d6ae2b8a161",
+      "output": "b0c6e6b0a9440f99"
+    },
+    "features.bilder-gestalten.where": {
+      "source": "72dd52fe3c2500f8",
+      "output": "aa5ea5e2a1ba5798"
     },
     "features.bilder-im-chat.details.p1": {
       "source": "0f8d7b650e2b3706",
@@ -91938,6 +92118,42 @@
       "source": "750c322a8a670e33",
       "output": "1d05372fa7e1d17a"
     },
+    "editor.image.border": {
+      "source": "923377084e8f6680",
+      "output": "57fab08d077ad981"
+    },
+    "editor.image.caption": {
+      "source": "356047ec6965d041",
+      "output": "8c934a0212bdf760"
+    },
+    "editor.image.captionPlaceholder": {
+      "source": "e6583d7de1800b57",
+      "output": "5e4fb7e25ac9f1c5"
+    },
+    "editor.image.label": {
+      "source": "375e84034b8ff2d6",
+      "output": "850b6f31035433ae"
+    },
+    "editor.image.size": {
+      "source": "aedc3f80989a6546",
+      "output": "4d6b7c73e36ffc33"
+    },
+    "editor.image.sizes.large": {
+      "source": "251097f33d8d4df0",
+      "output": "45fbe99b103ce035"
+    },
+    "editor.image.sizes.medium": {
+      "source": "6604277e642c958b",
+      "output": "d357175cfe8978d3"
+    },
+    "editor.image.sizes.original": {
+      "source": "88d759ea02cef4b8",
+      "output": "69946e554343dc92"
+    },
+    "editor.image.sizes.small": {
+      "source": "d3e963a0a44e2bb5",
+      "output": "796232adbf3ca765"
+    },
     "editor.linkBubble.edit": {
       "source": "84e45ee7341134db",
       "output": "49e493ba9d9cdaee"
@@ -95573,6 +95789,30 @@
     "features.bild-vergroessern.where": {
       "source": "af26927d5433b140",
       "output": "3190d484f8b08637"
+    },
+    "features.bilder-gestalten.details.p1": {
+      "source": "53a557bf1f5cc880",
+      "output": "9e59a35726a2d447"
+    },
+    "features.bilder-gestalten.details.p2": {
+      "source": "6938a94ac6ac7668",
+      "output": "51cd37fce82bc1f3"
+    },
+    "features.bilder-gestalten.details.p3": {
+      "source": "152d982981592fb8",
+      "output": "ec28ec1e060916b7"
+    },
+    "features.bilder-gestalten.summary": {
+      "source": "466ce559c96e9fc2",
+      "output": "7dfc944d63259986"
+    },
+    "features.bilder-gestalten.title": {
+      "source": "48651d6ae2b8a161",
+      "output": "20a86b8c1470a7d7"
+    },
+    "features.bilder-gestalten.where": {
+      "source": "72dd52fe3c2500f8",
+      "output": "2986d02b92c47422"
     },
     "features.bilder-im-chat.details.p1": {
       "source": "0f8d7b650e2b3706",
@@ -119232,6 +119472,42 @@
       "source": "750c322a8a670e33",
       "output": "389e330602f26dc5"
     },
+    "editor.image.border": {
+      "source": "923377084e8f6680",
+      "output": "044dcfaf9b32a308"
+    },
+    "editor.image.caption": {
+      "source": "356047ec6965d041",
+      "output": "c40957594d93ece3"
+    },
+    "editor.image.captionPlaceholder": {
+      "source": "e6583d7de1800b57",
+      "output": "e11371a60842e9d8"
+    },
+    "editor.image.label": {
+      "source": "375e84034b8ff2d6",
+      "output": "b68d3009a8a88535"
+    },
+    "editor.image.size": {
+      "source": "aedc3f80989a6546",
+      "output": "955211b59713bf57"
+    },
+    "editor.image.sizes.large": {
+      "source": "251097f33d8d4df0",
+      "output": "77662d227ab29421"
+    },
+    "editor.image.sizes.medium": {
+      "source": "6604277e642c958b",
+      "output": "e5a4e9245dada34d"
+    },
+    "editor.image.sizes.original": {
+      "source": "88d759ea02cef4b8",
+      "output": "2e11435d56a718e3"
+    },
+    "editor.image.sizes.small": {
+      "source": "d3e963a0a44e2bb5",
+      "output": "d3e963a0a44e2bb5"
+    },
     "editor.linkBubble.edit": {
       "source": "84e45ee7341134db",
       "output": "ea89b5636546c3cc"
@@ -122867,6 +123143,30 @@
     "features.bild-vergroessern.where": {
       "source": "af26927d5433b140",
       "output": "cbfc5fb94fc3c226"
+    },
+    "features.bilder-gestalten.details.p1": {
+      "source": "53a557bf1f5cc880",
+      "output": "cf3fda4a1de0f4e4"
+    },
+    "features.bilder-gestalten.details.p2": {
+      "source": "6938a94ac6ac7668",
+      "output": "b029d71de031fbca"
+    },
+    "features.bilder-gestalten.details.p3": {
+      "source": "152d982981592fb8",
+      "output": "f1d960bb7d0fd0c0"
+    },
+    "features.bilder-gestalten.summary": {
+      "source": "466ce559c96e9fc2",
+      "output": "d7cdcc19c3575e97"
+    },
+    "features.bilder-gestalten.title": {
+      "source": "48651d6ae2b8a161",
+      "output": "9513a5d0231ab0ab"
+    },
+    "features.bilder-gestalten.where": {
+      "source": "72dd52fe3c2500f8",
+      "output": "b14ed22c007d1b48"
     },
     "features.bilder-im-chat.details.p1": {
       "source": "0f8d7b650e2b3706",
@@ -146526,6 +146826,42 @@
       "source": "750c322a8a670e33",
       "output": "62f8c230e78c16f5"
     },
+    "editor.image.border": {
+      "source": "923377084e8f6680",
+      "output": "21482f12a8f6888d"
+    },
+    "editor.image.caption": {
+      "source": "356047ec6965d041",
+      "output": "de2e7813bf392fcf"
+    },
+    "editor.image.captionPlaceholder": {
+      "source": "e6583d7de1800b57",
+      "output": "a5816bb20740e228"
+    },
+    "editor.image.label": {
+      "source": "375e84034b8ff2d6",
+      "output": "98732be95aba0405"
+    },
+    "editor.image.size": {
+      "source": "aedc3f80989a6546",
+      "output": "8b6be74a336a8737"
+    },
+    "editor.image.sizes.large": {
+      "source": "251097f33d8d4df0",
+      "output": "4e4add427a017768"
+    },
+    "editor.image.sizes.medium": {
+      "source": "6604277e642c958b",
+      "output": "94522685f766b1cc"
+    },
+    "editor.image.sizes.original": {
+      "source": "88d759ea02cef4b8",
+      "output": "d3d4abf076f075cc"
+    },
+    "editor.image.sizes.small": {
+      "source": "d3e963a0a44e2bb5",
+      "output": "ccc9d6496d3fb39a"
+    },
     "editor.linkBubble.edit": {
       "source": "84e45ee7341134db",
       "output": "6ebdce7fbd01f5e9"
@@ -150161,6 +150497,30 @@
     "features.bild-vergroessern.where": {
       "source": "af26927d5433b140",
       "output": "90aa0bd79242383b"
+    },
+    "features.bilder-gestalten.details.p1": {
+      "source": "53a557bf1f5cc880",
+      "output": "d4ac890a67e82e93"
+    },
+    "features.bilder-gestalten.details.p2": {
+      "source": "6938a94ac6ac7668",
+      "output": "4c92e2f4c6a8bf94"
+    },
+    "features.bilder-gestalten.details.p3": {
+      "source": "152d982981592fb8",
+      "output": "8107462231eb27f1"
+    },
+    "features.bilder-gestalten.summary": {
+      "source": "466ce559c96e9fc2",
+      "output": "25fd0cbcb07f98d5"
+    },
+    "features.bilder-gestalten.title": {
+      "source": "48651d6ae2b8a161",
+      "output": "b8df74c5243c670c"
+    },
+    "features.bilder-gestalten.where": {
+      "source": "72dd52fe3c2500f8",
+      "output": "964ca349de018938"
     },
     "features.bilder-im-chat.details.p1": {
       "source": "0f8d7b650e2b3706",
@@ -173820,6 +174180,42 @@
       "source": "750c322a8a670e33",
       "output": "0527f6cf6ffde893"
     },
+    "editor.image.border": {
+      "source": "923377084e8f6680",
+      "output": "0af1535629cacea1"
+    },
+    "editor.image.caption": {
+      "source": "356047ec6965d041",
+      "output": "61154f2a8bab2dfc"
+    },
+    "editor.image.captionPlaceholder": {
+      "source": "e6583d7de1800b57",
+      "output": "b9a919b8d3a90327"
+    },
+    "editor.image.label": {
+      "source": "375e84034b8ff2d6",
+      "output": "8fc6b8b69804d942"
+    },
+    "editor.image.size": {
+      "source": "aedc3f80989a6546",
+      "output": "21bed0eaf1e59c19"
+    },
+    "editor.image.sizes.large": {
+      "source": "251097f33d8d4df0",
+      "output": "45fbe99b103ce035"
+    },
+    "editor.image.sizes.medium": {
+      "source": "6604277e642c958b",
+      "output": "151c296c50988948"
+    },
+    "editor.image.sizes.original": {
+      "source": "88d759ea02cef4b8",
+      "output": "88d759ea02cef4b8"
+    },
+    "editor.image.sizes.small": {
+      "source": "d3e963a0a44e2bb5",
+      "output": "4671fcf0c3c7d2d9"
+    },
     "editor.linkBubble.edit": {
       "source": "84e45ee7341134db",
       "output": "2eba946b2e1ee4b6"
@@ -177455,6 +177851,30 @@
     "features.bild-vergroessern.where": {
       "source": "af26927d5433b140",
       "output": "60304a7d44c28cdb"
+    },
+    "features.bilder-gestalten.details.p1": {
+      "source": "53a557bf1f5cc880",
+      "output": "aa0d35d7eb82f21d"
+    },
+    "features.bilder-gestalten.details.p2": {
+      "source": "6938a94ac6ac7668",
+      "output": "4d126afa7c5ce336"
+    },
+    "features.bilder-gestalten.details.p3": {
+      "source": "152d982981592fb8",
+      "output": "53a91bec2288b6a7"
+    },
+    "features.bilder-gestalten.summary": {
+      "source": "466ce559c96e9fc2",
+      "output": "0c192f63a2c313a2"
+    },
+    "features.bilder-gestalten.title": {
+      "source": "48651d6ae2b8a161",
+      "output": "03b4b8e67ea9dda7"
+    },
+    "features.bilder-gestalten.where": {
+      "source": "72dd52fe3c2500f8",
+      "output": "b5cb60c8d5dce652"
     },
     "features.bilder-im-chat.details.p1": {
       "source": "0f8d7b650e2b3706",

@@ -328,6 +328,19 @@
     "deleteColumn": "Eliminar columna",
     "deleteTable": "Eliminar tabla"
   },
+  "image": {
+    "label": "Imagen",
+    "size": "Tamaño",
+    "sizes": {
+      "small": "Pequeño",
+      "medium": "Mediano",
+      "large": "Grande",
+      "original": "Original"
+    },
+    "border": "Borde",
+    "caption": "Pie de foto",
+    "captionPlaceholder": "Añadir un pie de foto"
+  },
   "linkBubble": {
     "label": "Enlace",
     "open": "Abrir",

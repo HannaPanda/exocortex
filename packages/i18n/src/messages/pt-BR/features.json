@@ -178,6 +178,16 @@
     },
     "where": "Clicar em uma imagem dentro de uma página."
   },
+  "bilder-gestalten": {
+    "title": "Tamanho da imagem, legenda e borda",
+    "summary": "Clicar em uma imagem em uma página abre um pequeno menu acima dela. Ali você define o tamanho (pequeno, médio, grande ou original), adiciona uma legenda e ativa uma borda fina que destaca a imagem do fundo da página.",
+    "details": {
+      "p1": "Pequeno, Médio e Grande equivalem a um terço, metade e três quartos da coluna de texto. Original exibe a imagem em seu tamanho real, no máximo com a largura da coluna; é assim que cada imagem é exibida até você escolher outra opção. A legenda aparece pequena abaixo da imagem e é encontrada na busca.",
+      "p2": "Cada alteração é aplicada imediatamente para todos que estiverem com a página aberta, e Strg+Z a desfaz. Sem o mouse: selecione a imagem com as teclas de seta, use Tab para acessar o menu e Escape ou Enter para voltar à imagem.",
+      "p3": "Na exportação em Markdown, as três informações ficam entre chaves logo após a imagem: size com small, medium ou large, border=true para a borda e caption com a legenda entre aspas. A mesma sintaxe se aplica à importação e para agentes, e as páginas compartilhadas exibem a imagem da mesma forma. No PDF, a legenda aparece em itálico abaixo da imagem."
+    },
+    "where": "No editor, clique em uma imagem; o menu aparece acima da imagem."
+  },
   "seitengliederung": {
     "title": "Estrutura de títulos",
     "summary": "Assim que uma página tem um título, uma régua estreita aparece na borda direita, com um traço para cada título. Clicar nela abre a estrutura de tópicos, clicar em um título leva até ele e o destaca brevemente, e a seção que você está lendo no momento fica marcada.",

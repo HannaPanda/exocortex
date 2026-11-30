@@ -178,6 +178,16 @@
     },
     "where": "Auf ein Bild in einer Seite klicken."
   },
+  "bilder-gestalten": {
+    "title": "Bildgröße, Bildunterschrift und Rahmen",
+    "summary": "Ein Klick auf ein Bild in einer Seite öffnet darüber ein kleines Menü. Dort stellst du die Größe ein (klein, mittel, groß oder Original), schreibst eine Bildunterschrift und schaltest einen dünnen Rahmen ein, der das Bild vom Seitenhintergrund abhebt.",
+    "details": {
+      "p1": "Klein, Mittel und Groß sind ein Drittel, die Hälfte und drei Viertel der Textspalte. Original zeigt das Bild in seiner eigenen Größe, höchstens so breit wie die Spalte; so steht jedes Bild da, bis du etwas anderes wählst. Die Bildunterschrift steht klein unter dem Bild und wird bei der Suche gefunden.",
+      "p2": "Jede Änderung gilt sofort für alle, die die Seite offen haben, und Strg+Z nimmt sie zurück. Ohne Maus: Bild mit den Pfeiltasten auswählen, Tab springt ins Menü, Escape oder Eingabe führen zurück zum Bild.",
+      "p3": "Im Markdown-Export stehen die drei Angaben in geschweiften Klammern direkt hinter dem Bild: size mit small, medium oder large, border=true für den Rahmen und caption mit der Bildunterschrift in Anführungszeichen. Beim Import und für Agenten gilt dieselbe Schreibweise, und geteilte Seiten zeigen das Bild genauso. Im PDF steht die Bildunterschrift kursiv unter dem Bild."
+    },
+    "where": "Im Editor auf ein Bild klicken; das Menü erscheint über dem Bild."
+  },
   "seitengliederung": {
     "title": "Gliederung der Überschriften",
     "summary": "Sobald eine Seite eine Überschrift hat, steht am rechten Rand eine schmale Skala, ein Strich je Überschrift. Ein Klick darauf öffnet die Gliederung, ein Klick auf eine Überschrift springt dorthin und lässt sie kurz aufleuchten, und der Abschnitt, den du gerade liest, ist markiert.",

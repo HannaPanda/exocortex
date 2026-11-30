@@ -328,6 +328,19 @@
     "deleteColumn": "Supprimer la colonne",
     "deleteTable": "Supprimer le tableau"
   },
+  "image": {
+    "label": "Image",
+    "size": "Taille",
+    "sizes": {
+      "small": "Petite",
+      "medium": "Moyenne",
+      "large": "Grande",
+      "original": "D’origine"
+    },
+    "border": "Bordure",
+    "caption": "Légende",
+    "captionPlaceholder": "Ajouter une légende"
+  },
   "linkBubble": {
     "label": "Lien",
     "open": "Ouvrir",

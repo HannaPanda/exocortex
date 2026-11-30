@@ -17,6 +17,7 @@ import {
   CardTitle,
   ExocortexLogo,
   ExocortexWordmark,
+  Input,
   Leader,
   Progress,
   Readout,
@@ -34,6 +35,7 @@ import {
   Toggle,
   Toolbar,
   ToolbarButton,
+  ToolbarInput,
   ToolbarSeparator,
   TruncatedText,
 } from '@exocortex/ui';
@@ -238,7 +240,7 @@ export function MiscSection() {
         id="werkzeugleiste"
         title="Werkzeugleiste"
         source="packages/ui/src/components/ui/toolbar.tsx"
-        note="Ein Tabstopp für die ganze Leiste, die Pfeiltasten wandern darin."
+        note="Ein Tabstopp für die ganze Leiste, die Pfeiltasten wandern darin. Ein Textfeld darin (ToolbarInput, etwa die Bildunterschrift im Bildmenü) gibt die Pfeiltasten erst an seinen Enden an die Leiste ab."
         stageClassName="flex"
       >
         <Toolbar aria-label="Formatierung">
@@ -253,6 +255,16 @@ export function MiscSection() {
             <LinkIcon />
             Link
           </ToolbarButton>
+          <ToolbarSeparator />
+          <ToolbarInput
+            render={
+              <Input
+                aria-label="Bildunterschrift"
+                placeholder="Bildunterschrift"
+                className="h-7 w-44"
+              />
+            }
+          />
         </Toolbar>
       </DsExample>
 

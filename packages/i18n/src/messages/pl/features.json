@@ -178,6 +178,16 @@
     },
     "where": "Kliknij obraz na stronie."
   },
+  "bilder-gestalten": {
+    "title": "Rozmiar obrazu, podpis i ramka",
+    "summary": "Kliknięcie obrazu na stronie otwiera nad nim małe menu. Możesz tam ustawić rozmiar (mały, średni, duży lub oryginalny), dodać podpis i włączyć cienką ramkę, która wyróżnia obraz z tła strony.",
+    "details": {
+      "p1": "Rozmiary mały, średni i duży to odpowiednio jedna trzecia, połowa i trzy czwarte szerokości kolumny tekstu. Rozmiar oryginalny wyświetla obraz w jego własnych wymiarach, maksymalnie na szerokość kolumny; tak wygląda każdy obraz, dopóki nie wybierzesz inaczej. Podpis wyświetla się drobnym drukiem pod obrazem i jest uwzględniany podczas wyszukiwania.",
+      "p2": "Każda zmiana jest natychmiast widoczna dla wszystkich osób mających otwartą stronę, a skrót Strg+Z pozwala ją cofnąć. Bez użycia myszy: zaznacz obraz klawiszami strzałek, klawisz Tab przenosi do menu, a Escape lub Enter pozwala wrócić do obrazu.",
+      "p3": "W eksporcie Markdown te trzy informacje znajdują się w nawiasach klamrowych bezpośrednio za obrazem: size z small, medium lub large, border=true dla ramki oraz caption z podpisem pod obrazem w cudzysłowie. Przy imporcie i dla agentów obowiązuje ten sam zapis, a udostępnione strony wyświetlają obraz dokładnie tak samo. W formacie PDF podpis pod obrazem umieszczony jest kursywą pod obrazem."
+    },
+    "where": "W edytorze kliknij obraz; menu pojawi się nad obrazem."
+  },
   "seitengliederung": {
     "title": "Spis nagłówków",
     "summary": "Gdy tylko strona ma nagłówek, na prawym marginesie pojawia się wąska podziałka – po jednej kresce na nagłówek. Kliknięcie jej otwiera spis treści, kliknięcie nagłówka przenosi do niego i krótko go podświetla, a aktualnie czytana sekcja jest zaznaczona.",

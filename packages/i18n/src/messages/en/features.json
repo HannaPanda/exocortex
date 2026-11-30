@@ -178,6 +178,16 @@
     },
     "where": "Click an image on a page."
   },
+  "bilder-gestalten": {
+    "title": "Image size, caption, and border",
+    "summary": "Clicking an image on a page opens a small menu above it. There you can set the size (small, medium, large, or original), write a caption, and enable a subtle border that separates the image from the page background.",
+    "details": {
+      "p1": "Small, medium, and large correspond to one-third, half, and three-quarters of the text column. Original displays the image at its native size, at most as wide as the column; that is how every image starts out until you choose otherwise. The caption appears in small print below the image and is indexed in search.",
+      "p2": "Every change takes effect immediately for everyone viewing the page, and Strg+Z undoes it. Without a mouse: select the image using the arrow keys, press Tab to move into the menu, and press Escape or Enter to return to the image.",
+      "p3": "In the Markdown export, the three details appear in curly braces directly after the image: size with small, medium, or large; border=true for the border; and caption with the caption in quotation marks. The same notation applies to imports and for agents, and shared pages display the image the same way. In the PDF, the caption appears in italics below the image."
+    },
+    "where": "Click an image in the editor; the menu appears above the image."
+  },
   "seitengliederung": {
     "title": "Heading outline",
     "summary": "As soon as a page has a heading, a narrow scale appears on the right edge, with one tick per heading. Clicking it opens the outline, clicking a heading jumps there and briefly highlights it, and the section you are currently reading is highlighted.",

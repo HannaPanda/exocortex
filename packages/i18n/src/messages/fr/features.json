@@ -178,6 +178,16 @@
     },
     "where": "Cliquer sur une image dans une page."
   },
+  "bilder-gestalten": {
+    "title": "Taille d’image, légende et bordure",
+    "summary": "Un clic sur une image dans une page ouvre un petit menu juste au-dessus. Tu peux y régler la taille (petite, moyenne, grande ou originale), ajouter une légende et activer une fine bordure pour détacher l’image du fond de la page.",
+    "details": {
+      "p1": "Petit, Moyen et Grand correspondent à un tiers, la moitié et trois quarts de la colonne de texte. Original affiche l’image à sa taille réelle, sans dépasser la largeur de la colonne ; chaque image reste ainsi jusqu’à ce que tu choisisses autre chose. La légende s’affiche discrètement sous l’image et est prise en compte dans la recherche.",
+      "p2": "Chaque modification s’applique immédiatement pour toutes les personnes ayant la page ouverte, et Strg+Z l’annule. Sans souris : sélectionne l’image avec les touches fléchées, Tab permet d’accéder au menu, Échap ou Entrée te ramènent à l’image.",
+      "p3": "Dans l’export Markdown, les trois indications figurent entre accolades directement après l’image : size avec small, medium ou large, border=true pour la bordure et caption avec la légende entre guillemets. La même syntaxe s’applique lors de l’importation et pour les agents, et les pages partagées affichent l’image à l’identique. Dans le PDF, la légende apparaît en italique sous l’image."
+    },
+    "where": "Dans l’éditeur, clique sur une image ; le menu apparaît au-dessus de l’image."
+  },
   "seitengliederung": {
     "title": "Plan des titres",
     "summary": "Dès qu’une page comporte un titre, une fine échelle apparaît sur le bord droit, avec un trait par titre. Un clic dessus ouvre le plan, un clic sur un titre y amène directement en le mettant brièvement en surbrillance, et la section que tu es en train de lire est mise en évidence.",

@@ -328,6 +328,19 @@
     "deleteColumn": "Excluir coluna",
     "deleteTable": "Excluir tabela"
   },
+  "image": {
+    "label": "Imagem",
+    "size": "Tamanho",
+    "sizes": {
+      "small": "Pequeno",
+      "medium": "Médio",
+      "large": "Grande",
+      "original": "Original"
+    },
+    "border": "Borda",
+    "caption": "Legenda",
+    "captionPlaceholder": "Adicionar legenda"
+  },
   "linkBubble": {
     "label": "Link",
     "open": "Abrir",

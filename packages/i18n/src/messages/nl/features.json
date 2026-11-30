@@ -178,6 +178,16 @@
     },
     "where": "Op een afbeelding in een pagina klikken."
   },
+  "bilder-gestalten": {
+    "title": "Afbeeldingsgrootte, bijschrift en kader",
+    "summary": "Een klik op een afbeelding op een pagina opent daarboven een klein menu. Daar stel je de grootte in (klein, middel, groot of origineel), schrijf je een bijschrift en schakel je een dun kader in dat de afbeelding van de achtergrond van de pagina onderscheidt.",
+    "details": {
+      "p1": "Klein, Middel en Groot zijn een derde, de helft en drie vierde van de tekstkolom. Origineel toont de afbeelding op haar eigen grootte, hoogstens zo breed als de kolom; zo wordt elke afbeelding weergegeven tot je iets anders kiest. Het bijschrift staat klein onder de afbeelding en wordt meegenomen in de zoekfunctie.",
+      "p2": "Elke wijziging geldt direct voor iedereen die de pagina open heeft staan, en met Strg+Z maak je haar ongedaan. Zonder muis: selecteer de afbeelding met de pijltoetsen, Tab springt naar het menu, Escape of Enter brengt je terug naar de afbeelding.",
+      "p3": "In de Markdown-export staan de drie gegevens tussen accolades direct achter de afbeelding: size met small, medium of large, border=true voor het kader en caption met het bijschrift tussen aanhalingstekens. Bij het importeren en voor agents geldt dezelfde notatie, en gedeelde pagina’s tonen de afbeelding op precies dezelfde manier. In de pdf staat het bijschrift cursief onder de afbeelding."
+    },
+    "where": "Klik in de editor op een afbeelding; het menu verschijnt boven de afbeelding."
+  },
   "seitengliederung": {
     "title": "Overzicht van koppen",
     "summary": "Zodra een pagina een kop heeft, verschijnt er aan de rechterrand een smalle schaalverdeling, met één streepje per kop. Een klik erop opent het overzicht, een klik op een kop springt ernaartoe en laat deze kort oplichten, en de sectie die je op dat moment leest, is gemarkeerd.",

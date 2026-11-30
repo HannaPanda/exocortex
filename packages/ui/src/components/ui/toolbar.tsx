@@ -90,6 +90,12 @@ function Toolbar({
 
 const ToolbarGroup = ToolbarPrimitive.Group;
 const ToolbarButton = ToolbarPrimitive.Button;
+/**
+ * A text field in the roving order (issue #291: the image menu's caption).
+ * Rendered through `Input` with `render`, so it looks like every other field;
+ * the arrow keys move the caret inside it and only leave it at either end.
+ */
+const ToolbarInput = ToolbarPrimitive.Input;
 
 function ToolbarSeparator({
   className,
@@ -104,4 +110,4 @@ function ToolbarSeparator({
   );
 }
 
-export { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator };
+export { Toolbar, ToolbarButton, ToolbarGroup, ToolbarInput, ToolbarSeparator };

@@ -328,6 +328,19 @@
     "deleteColumn": "Elimina colonna",
     "deleteTable": "Elimina tabella"
   },
+  "image": {
+    "label": "Immagine",
+    "size": "Dimensioni",
+    "sizes": {
+      "small": "Piccola",
+      "medium": "Media",
+      "large": "Grande",
+      "original": "Originale"
+    },
+    "border": "Bordo",
+    "caption": "Didascalia",
+    "captionPlaceholder": "Aggiungi una didascalia"
+  },
   "linkBubble": {
     "label": "Collegamento",
     "open": "Apri",

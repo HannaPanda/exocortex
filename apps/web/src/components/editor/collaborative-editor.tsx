@@ -61,6 +61,7 @@ import {
   EmojiShortcodeMenu,
 } from '@/components/editor/emoji-shortcode-menu';
 import { type FollowLink, FollowLinkContext } from '@/components/editor/follow-link-context';
+import { ImageMenu } from '@/components/editor/image-menu';
 import { LinkBubble } from '@/components/editor/link-bubble';
 import { useLinkNavigation } from '@/components/editor/link-navigation';
 import {
@@ -775,6 +776,7 @@ function EditorChrome({
           <CodeBlockToolbar editor={editor} />
           <CalloutMenu editor={editor} />
           <TableToolbar editor={editor} />
+          <ImageMenu editor={editor} />
           <BlockHandle editor={editor} catalog={catalog} />
           {/* Renders nothing: it hands the reader's choice to the line beside
               the caret's block (#238). */}

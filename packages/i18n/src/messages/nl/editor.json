@@ -328,6 +328,19 @@
     "deleteColumn": "Kolom verwijderen",
     "deleteTable": "Tabel verwijderen"
   },
+  "image": {
+    "label": "Afbeelding",
+    "size": "Grootte",
+    "sizes": {
+      "small": "Klein",
+      "medium": "Normaal",
+      "large": "Groot",
+      "original": "Origineel"
+    },
+    "border": "Rand",
+    "caption": "Bijschrift",
+    "captionPlaceholder": "Bijschrift toevoegen"
+  },
   "linkBubble": {
     "label": "Link",
     "open": "Openen",

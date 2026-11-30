@@ -328,6 +328,19 @@
     "deleteColumn": "Spalte löschen",
     "deleteTable": "Tabelle löschen"
   },
+  "image": {
+    "label": "Bild",
+    "size": "Größe",
+    "sizes": {
+      "small": "Klein",
+      "medium": "Mittel",
+      "large": "Groß",
+      "original": "Original"
+    },
+    "border": "Rahmen",
+    "caption": "Bildunterschrift",
+    "captionPlaceholder": "Bildunterschrift hinzufügen"
+  },
   "linkBubble": {
     "label": "Verweis",
     "open": "Öffnen",
