@@ -776,11 +776,12 @@
   },
   "chat-archiv": {
     "title": "Find past conversations",
-    "summary": "Every conversation is preserved and searchable, including by an agent. This makes a chat a source you can refer back to later, rather than a disposable product.",
+    "summary": "Every conversation is preserved and searchable—by you, by the AI in chat, and by an agent. If you ask the AI “What did we discuss about X?”, it searches your past chats itself. This turns a chat from a disposable interaction into a source you can reference later.",
     "details": {
       "p1": "On the left side of the Chats page lie all conversations, sorted by last activity and named after what they were about. You can pick one back up, even weeks later, with the full history.",
       "p2": "Search runs across the content of conversations, not just their titles. That lets you rediscover an answer you only remember seeing once, without having to ask the same question a second time.",
-      "p3": "A conversation belongs to you and not to a workspace, which is why the list lives outside of workspaces. Agents can list, read, and search conversations, but cannot continue writing on your behalf."
+      "p3": "You can also ask the AI directly, such as “What did we discuss about irrigation last week?” or “Search our old chats for the lease agreement”. It will then search your past conversations, review the relevant details, and mention in its answer which chat it came from.",
+      "p4": "A conversation belongs to you and not to a workspace, which is why the list is located outside the workspaces. Agents can list, read, and search conversations, but cannot continue writing on your behalf."
     },
     "where": "The list on the left side of the Chats page."
   },

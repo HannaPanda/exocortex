@@ -776,11 +776,12 @@
   },
   "chat-archiv": {
     "title": "Retrouver d’anciennes conversations",
-    "summary": "Chaque conversation est conservée et peut faire l’objet d’une recherche, y compris par un agent. Un chat n’est donc pas un élément jetable, mais une source à laquelle on peut se référer plus tard.",
+    "summary": "Chaque conversation est conservée et peut être recherchée par toi, par l’IA dans le chat et par un agent. Si tu demandes à l’IA « Qu’avions-nous abordé au sujet de X ? », elle cherche elle-même dans tes anciens chats. Un chat n’est donc pas éphémère, mais une source à laquelle se référer ultérieurement.",
     "details": {
       "p1": "À gauche de la page des chats se trouvent toutes les conversations, triées par dernière activité et nommées d’après leur sujet. Tu peux en reprendre une, même des semaines plus tard, avec tout son historique.",
       "p2": "La recherche s’effectue sur le contenu des conversations, pas seulement sur leurs titres. Tu retrouves ainsi cette réponse dont tu te souviens de l’existence, sans avoir à poser la même question une deuxième fois.",
-      "p3": "Une conversation t’appartient et n’est pas liée à un espace de travail ; la liste se trouve donc en dehors des espaces de travail. Les agents peuvent lister, lire et rechercher des conversations, mais pas continuer à écrire en ton nom."
+      "p3": "Tu peux aussi demander directement à l’IA, par exemple « Qu’avions-nous dit la semaine dernière sur l’arrosage ? » ou « Cherche le contrat de bail dans nos anciens chats ». Elle parcourt alors tes conversations passées, consulte le passage pertinent et indique dans sa réponse de quel chat cela provient.",
+      "p4": "Une conversation t’appartient et n’est pas liée à un espace de travail, c’est pourquoi la liste se trouve en dehors des espaces de travail. Les agents peuvent lister, lire et explorer les conversations, mais ne peuvent pas écrire en ton nom."
     },
     "where": "La liste à gauche sur la page des chats."
   },

@@ -776,11 +776,12 @@
   },
   "chat-archiv": {
     "title": "Ritrovare vecchie conversazioni",
-    "summary": "Ogni conversazione viene conservata ed è ricercabile, anche da un agente. In questo modo una chat non è un prodotto usa e getta, ma una fonte a cui fare riferimento in seguito.",
+    "summary": "Ogni conversazione viene conservata ed è ricercabile da te, dall’IA nella chat e da un agente. Se chiedi all’IA «Cosa avevamo deciso su X?», cercherà autonomamente nelle tue chat precedenti. In questo modo una chat non è un prodotto usa e getta, ma una fonte a cui fare riferimento in seguito.",
     "details": {
       "p1": "A sinistra nella pagina delle chat si trovano tutte le conversazioni, ordinate in base all’ultima attività e intitolate in base all’argomento trattato. Puoi riprenderne una, anche a distanza di settimane, con l’intera cronologia.",
       "p2": "La ricerca viene effettuata sul contenuto delle conversazioni, non solo sui loro titoli. In questo modo ritrovi la risposta di cui ricordi solo l’esistenza passata, senza dover porre la stessa domanda una seconda volta.",
-      "p3": "Una conversazione appartiene a te e non a un’area di lavoro, quindi l’elenco si trova al di fuori delle aree di lavoro. Gli agenti possono elencare, leggere e cercare tra le conversazioni, ma non possono continuare a scrivere a tuo nome."
+      "p3": "Puoi anche chiedere direttamente all’IA, ad esempio «Cosa avevamo discusso la settimana scorsa sull’irrigazione?» o «Cerca il contratto di locazione nelle nostre vecchie chat». L’IA cercherà nelle tue conversazioni precedenti, leggerà le parti pertinenti e indicherà nella risposta da quale chat provengono.",
+      "p4": "Una conversazione appartiene a te e non a un’area di lavoro, motivo per cui l’elenco si trova al di fuori delle aree di lavoro. Gli agenti possono elencare, leggere e cercare nelle conversazioni, ma non possono continuare a scrivere a tuo nome."
     },
     "where": "L’elenco a sinistra nella pagina delle chat."
   },

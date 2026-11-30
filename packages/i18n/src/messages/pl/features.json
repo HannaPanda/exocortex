@@ -776,11 +776,12 @@
   },
   "chat-archiv": {
     "title": "Odnajdywanie dawnych rozmów",
-    "summary": "Każda rozmowa jest zachowywana i można ją przeszukiwać, również z poziomu agenta. Dzięki temu czat nie jest produktem jednorazowym, lecz źródłem, do którego można się później odwołać.",
+    "summary": "Każda rozmowa jest zachowywana i można ją przeszukiwać – możesz to robić ty, AI na czacie oraz agent. Gdy zapytasz AI „Co ustaliliśmy w sprawie X?”, sama przeszuka twoje wcześniejsze czaty. Dzięki temu czat nie jest rzeczą jednorazowego użytku, lecz źródłem, do którego można wrócić w przyszłości.",
     "details": {
       "p1": "Po lewej stronie na karcie Czatów znajdują się wszystkie rozmowy, posortowane według ostatniej aktywności i nazwane zgodnie z tym, czego dotyczyły. Możesz powrócić do dowolnej z nich, nawet po wielu tygodniach, zachowując pełną historię.",
       "p2": "Wyszukiwanie obejmuje zawartość rozmów, a nie tylko ich tytuły. Pozwala to odnaleźć odpowiedź, o której wiesz tylko tyle, że kiedyś padła, bez konieczności ponownego zadawania tego samego pytania.",
-      "p3": "Rozmowa należy do ciebie, a nie do obszaru roboczego, dlatego lista znajduje się poza obszarami roboczymi. Agenci mogą wyświetlać, czytać i przeszukiwać rozmowy, ale nie mogą pisać dalej w twoim imieniu."
+      "p3": "Możesz też zapytać samą AI, na przykład „Co ustaliliśmy w zeszłym tygodniu w sprawie nawadniania?” lub „Poszukaj w naszych starych czatach umowy najmu”. Przeszuka ona wtedy twoje wcześniejsze rozmowy, sprawdzi odpowiednie fragmenty i wskaże w odpowiedzi, z którego czatu pochodzą.",
+      "p4": "Rozmowa należy do ciebie, a nie do obszaru roboczego, dlatego ich lista znajduje się poza obszarami roboczymi. Agenci mogą wyświetlać, czytać i przeszukiwać rozmowy, ale nie mogą pisać w twoim imieniu."
     },
     "where": "Lista po lewej stronie na karcie Czatów."
   },

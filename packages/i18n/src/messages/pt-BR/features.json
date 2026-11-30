@@ -776,11 +776,12 @@
   },
   "chat-archiv": {
     "title": "Reencontrar conversas antigas",
-    "summary": "Cada conversa é preservada e pode ser pesquisada, inclusive a partir de um agente. Assim, um chat não é um produto descartável, mas uma fonte consultável posteriormente.",
+    "summary": "Cada conversa é preservada e pode ser pesquisada por você, pela IA no chat e por um agente. Se você perguntar à IA „O que tínhamos combinado sobre X?“, ela mesma busca nos seus chats anteriores. Assim, uma conversa não é descartável, mas sim uma fonte que pode ser consultada mais tarde.",
     "details": {
       "p1": "À esquerda na página de chats ficam todas as conversas, ordenadas pela última atividade e com nomes que refletem o assunto tratado. Você pode retomar uma conversa, mesmo semanas depois, com todo o histórico.",
       "p2": "A busca é feita pelo conteúdo das conversas, não apenas pelos títulos. Assim, você reencontra a resposta que apenas lembrava ter existido um dia, sem precisar fazer a mesma pergunta uma segunda vez.",
-      "p3": "Uma conversa pertence a você e não a um espaço de trabalho; por isso, a lista fica fora dos espaços de trabalho. Agentes podem listar, ler e pesquisar conversas, mas não continuar escrevendo em seu nome."
+      "p3": "Você também pode perguntar diretamente à IA, como „O que tínhamos combinado na semana passada sobre a irrigação?“ ou „Procure nos nossos chats antigos pelo contrato de aluguel“. Ela então pesquisa suas conversas anteriores, lê o conteúdo relevante e indica na resposta de qual chat aquilo veio.",
+      "p4": "Uma conversa pertence a você e não a um espaço de trabalho; por isso, a lista fica fora dos espaços de trabalho. Agentes podem listar, ler e pesquisar conversas, mas não podem continuar escrevendo em seu nome."
     },
     "where": "A lista à esquerda na página de chats."
   },

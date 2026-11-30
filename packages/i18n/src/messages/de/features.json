@@ -776,11 +776,12 @@
   },
   "chat-archiv": {
     "title": "Alte Gespräche wiederfinden",
-    "summary": "Jedes Gespräch bleibt erhalten und ist durchsuchbar, auch von einem Agenten aus. Damit ist ein Chat kein Wegwerfprodukt, sondern eine Quelle, auf die sich später verweisen lässt.",
+    "summary": "Jedes Gespräch bleibt erhalten und ist durchsuchbar, von dir, von der KI im Chat und von einem Agenten aus. Fragst du die KI „Was hatten wir zu X besprochen?“, sucht sie selbst in deinen früheren Chats. Damit ist ein Chat kein Wegwerfprodukt, sondern eine Quelle, auf die sich später verweisen lässt.",
     "details": {
       "p1": "Links auf der Chats-Seite liegen alle Gespräche, nach letzter Aktivität sortiert und benannt nach dem, worum es ging. Du kannst eines wieder aufnehmen, auch Wochen später, mit dem vollen Verlauf.",
       "p2": "Gesucht wird über den Inhalt der Gespräche, nicht nur über ihre Titel. Damit findest du die Antwort wieder, von der du nur noch weißt, dass sie einmal da war, und musst dieselbe Frage nicht ein zweites Mal stellen.",
-      "p3": "Ein Gespräch gehört zu dir und nicht zu einem Arbeitsbereich, deshalb liegt die Liste außerhalb der Arbeitsbereiche. Agenten können Gespräche auflisten, lesen und durchsuchen, aber nicht in deinem Namen weiterschreiben."
+      "p3": "Du kannst auch die KI selbst fragen, etwa „Was hatten wir letzte Woche zur Bewässerung besprochen?“ oder „Such in unseren alten Chats nach dem Mietvertrag“. Sie durchsucht dann deine früheren Gespräche, liest das passende nach und nennt in der Antwort, aus welchem Chat es stammt.",
+      "p4": "Ein Gespräch gehört zu dir und nicht zu einem Arbeitsbereich, deshalb liegt die Liste außerhalb der Arbeitsbereiche. Agenten können Gespräche auflisten, lesen und durchsuchen, aber nicht in deinem Namen weiterschreiben."
     },
     "where": "Die Liste links auf der Chats-Seite."
   },

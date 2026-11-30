@@ -776,11 +776,12 @@
   },
   "chat-archiv": {
     "title": "Oude gesprekken terugvinden",
-    "summary": "Elk gesprek blijft bewaard en is doorzoekbaar, ook vanuit een agent. Daarmee is een chat geen wegwerpproduct, maar een bron waarnaar later kan worden verwezen.",
+    "summary": "Elk gesprek blijft bewaard en is doorzoekbaar, door jou, door de AI in de chat en door een agent. Vraag je de AI „Wat hadden we over X besproken?”, dan zoekt deze zelf in je eerdere chats. Daardoor is een chat geen wegwerpproduct, maar een bron waar je later naar kunt verwijzen.",
     "details": {
       "p1": "Aan de linkerkant op de Chats-pagina staan alle gesprekken, gesorteerd op laatste activiteit en vernoemd naar waar het over ging. Je kunt er altijd weer eentje oppakken, ook weken later, met de volledige geschiedenis.",
       "p2": "Er wordt gezocht op de inhoud van de gesprekken, niet alleen op hun titels. Daarmee vind je het antwoord terug waarvan je alleen nog weet dat het er ooit was, en hoef je dezelfde vraag niet een tweede keer te stellen.",
-      "p3": "Een gesprek is van jou en niet van een werkruimte, daarom staat de lijst buiten de werkruimtes. Agenten kunnen gesprekken tonen, lezen en doorzoeken, maar niet namens jou verder schrijven."
+      "p3": "Je kunt het ook aan de AI zelf vragen, zoals „Wat hadden we vorige week over de bewatering besproken?” of „Zoek in onze oude chats naar het huurcontract”. Die doorzoekt dan je eerdere gesprekken, leest het relevante stuk door en vermeldt in het antwoord uit welke chat het komt.",
+      "p4": "Een gesprek is van jou en hoort niet bij een werkruimte; daarom staat de lijst buiten de werkruimtes. Agenten kunnen gesprekken tonen, lezen en doorzoeken, maar niet namens jou verder schrijven."
     },
     "where": "De lijst links op de Chats-pagina."
   },
