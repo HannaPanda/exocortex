@@ -5,6 +5,7 @@ import { createTar } from '../tar';
 import {
   bindAssetName,
   buildMetadataYaml,
+  captionImages,
   collectAttachmentImages,
   dropAsset,
   flattenWikiLinks,
@@ -63,6 +64,22 @@ describe('bindAssetName and dropAsset', () => {
 
   it('removes an unfetchable picture that had nothing to say', () => {
     expect(dropAsset('![](assets/abc123)\n', 'abc123')).toBe('\n');
+  });
+});
+
+describe('captionImages', () => {
+  it('drops size and frame and prints the caption under the image (issue #291)', () => {
+    expect(
+      captionImages(
+        'Vorher\n\n![Plan](/api/attachments/a1/download){size=small border=true caption="Abb. *1*"}\n\nNachher',
+      ),
+    ).toBe('Vorher\n\n![Plan](/api/attachments/a1/download)\n\n_Abb. \\*1\\*_\n\nNachher');
+    expect(captionImages('![x](/a.png){size=large}')).toBe('![x](/a.png)');
+  });
+
+  it('leaves an image without an attribute block and other braces alone', () => {
+    const markdown = '![x](/a.png)\n\nMengen {a} und ![y](/b.png){kein Block}';
+    expect(captionImages(markdown)).toBe(markdown);
   });
 });
 

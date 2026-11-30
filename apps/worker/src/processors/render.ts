@@ -13,6 +13,7 @@ import { type LatexRunResult, runLatexPdf } from './render/latex-runner';
 import {
   bindAssetName,
   buildMetadataYaml,
+  captionImages,
   collectAttachmentImages,
   dropAsset,
   flattenWikiLinks,
@@ -394,7 +395,7 @@ async function prepareDocument(input: {
   workspaceId: string;
   markdown: string;
 }): Promise<PreparedDocument> {
-  const collected = collectAttachmentImages(input.markdown);
+  const collected = collectAttachmentImages(captionImages(input.markdown));
   let markdown = collected.markdown;
   const assets: { name: string; bytes: Uint8Array }[] = [];
   const notes: string[] = [];

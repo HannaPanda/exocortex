@@ -1,7 +1,9 @@
+import { parseImageAttributes } from '@exocortex/editor';
+
 /**
  * Turning eXocortex Markdown into something Pandoc can read (issue #44).
  *
- * Four small transformations, and each of them exists because leaving the text
+ * Five small transformations, and each of them exists because leaving the text
  * alone produces a visibly wrong PDF rather than an error:
  *
  * - an image points at `/api/attachments/<id>/download`, which means nothing
@@ -11,6 +13,8 @@
  * - `@[[Seite]]` and `@(Person)` mentions are the same problem one level in
  * - the table of contents block is `:::toc` and `:::` on two lines, which
  *   Pandoc's GFM reader has no notation for and would print as colons
+ * - an image's size, frame and caption (`{size=small caption="…"}`, issue
+ *   #291) are an attribute block GFM does not know and would print verbatim
  *
  * Everything else -- headings, lists, tables, code, footnotes, quotes -- is
  * Pandoc's job, and deliberately not touched here (ADR-026).
@@ -44,6 +48,37 @@ export function collectAttachmentImages(markdown: string): PreparedMarkdown {
     return `![${alt}](assets/${id})`;
   });
   return { markdown: rewritten, attachmentIds };
+}
+
+/** The end of an image reference, where an attribute block may follow. */
+const IMAGE_END = /!\[[^\]]*\]\([^)]*\)\{/g;
+
+/** Characters Pandoc's Markdown would read as syntax inside a caption. */
+const MARKDOWN_SYNTAX = /[\\`*_{}[\]<>#|~^$!]/g;
+
+/**
+ * Takes the attribute block off every image and prints its caption as an
+ * italic line under it (issue #291).
+ *
+ * The size and the frame have no place in the PDF's layout yet and are
+ * dropped; the caption is text the author wrote for the reader, so it stays.
+ */
+export function captionImages(markdown: string): string {
+  let result = '';
+  let last = 0;
+  for (const match of markdown.matchAll(IMAGE_END)) {
+    const brace = match.index + match[0].length - 1;
+    if (brace < last) continue;
+    const parsed = parseImageAttributes(markdown, brace);
+    if (parsed === null) continue;
+    result += markdown.slice(last, brace);
+    const caption = parsed.change.caption;
+    if (typeof caption === 'string') {
+      result += `\n\n_${caption.replace(MARKDOWN_SYNTAX, '\\$&')}_`;
+    }
+    last = parsed.end;
+  }
+  return result + markdown.slice(last);
 }
 
 /** Points an image at the real file name once its type is known. */
