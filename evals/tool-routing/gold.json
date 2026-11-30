@@ -558,6 +558,27 @@
       }
     },
     {
+      "id": "chat-discussed-topic",
+      "split": "dev",
+      "kind": "indirect",
+      "expected": ["chats"],
+      "acceptable": ["memory"],
+      "source": "Issue #295: Stefans Frage, ob die KI alte Chats durchsucht",
+      "texts": {
+        "de": "Was hatten wir neulich zur Gehaltsverhandlung besprochen?",
+        "en": "What did we discuss the other day about the salary negotiation?",
+        "fr": "Qu'est-ce qu'on s'était dit l'autre jour sur la négociation salariale ?",
+        "es": "¿Qué habíamos hablado el otro día sobre la negociación del sueldo?",
+        "it": "Cosa ci eravamo detti l'altro giorno sulla trattativa per lo stipendio?",
+        "nl": "Wat hadden we laatst besproken over de salarisonderhandeling?",
+        "pl": "Co ustaliliśmy ostatnio w sprawie negocjacji pensji?",
+        "pt-BR": "O que tínhamos conversado outro dia sobre a negociação de salário?",
+        "zh": "我们前几天关于薪资谈判聊了些什么？",
+        "ja": "この前、給与交渉について何を話し合いましたっけ？",
+        "ar": "ماذا ناقشنا قبل أيام بخصوص التفاوض على الراتب؟"
+      }
+    },
+    {
       "id": "chat-usage-cost",
       "split": "dev",
       "kind": "direct",
