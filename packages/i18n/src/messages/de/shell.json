@@ -210,6 +210,12 @@
       "hint": "Gilt für dein Konto",
       "keywords": "cursor markierung rand strich aktiver block zeile schreiben wo bin ich finden hervorheben linker rand gutter"
     },
+    "spellcheck": {
+      "on": "Rechtschreibprüfung einschalten",
+      "off": "Rechtschreibprüfung ausschalten",
+      "hint": "Gilt für dein Konto",
+      "keywords": "rechtschreibung rechtschreibprüfung tippfehler fehler unterstreichen wörterbuch korrektur spellcheck orthografie rot unterstrichen"
+    },
     "timeFormat": {
       "auto": "Uhrzeit wie die Sprache schreiben ({example})",
       "h24": "Uhrzeit mit 24 Stunden schreiben ({example})",
@@ -370,7 +376,7 @@
       },
       "editor": {
         "label": "Editor-Einstellungen",
-        "keywords": "editor einstellungen gliederung inhaltsverzeichnis anpinnen überlagern transparenz durchscheinend ausweichen aufklappen überfahren skala cursor markierung rand strich aktiver block"
+        "keywords": "editor einstellungen gliederung inhaltsverzeichnis anpinnen überlagern transparenz durchscheinend ausweichen aufklappen überfahren skala cursor markierung rand strich aktiver block rechtschreibung rechtschreibprüfung wörterbuch tippfehler sprache spellcheck"
       },
       "chat": {
         "label": "KI-Chat-Einstellungen",

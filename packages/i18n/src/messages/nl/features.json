@@ -248,6 +248,16 @@
     },
     "where": "In de editor tijdens het schrijven. Uitschakelen via Instellingen, Editor, of in het opdrachtpalet."
   },
+  "rechtschreibpruefung": {
+    "title": "Spellingcontrole in je eigen taal",
+    "summary": "Je browser onderstreept typefouten in de tekst van een pagina, in de paginatitel en in het invoerveld van de AI-chat. Onder Instellingen → Editor stel je in welke taal je schrijft, of schakel je de controle uit. Zonder eigen keuze geldt de taal van de interface.",
+    "details": {
+      "p1": "De controle vindt uitsluitend plaats in je browser, met diens eigen woordenboeken. eXocortex stuurt hiervoor geen tekst naar een andere dienst. Een onderstreept woord corrigeer je met een rechtermuisklik: daar vind je de suggesties en kun je het woord ook toevoegen aan het woordenboek.",
+      "p2": "Hoe goed de taalkeuze werkt, hangt af van de browser. Firefox controleert in de gekozen taal zodra het bijbehorende woordenboek is geïnstalleerd (rechtermuisklik, Talen, Woordenboeken toevoegen). Chrome en Edge controleren met de talen die in hun eigen instellingen zijn ingeschakeld, en houden nauwelijks rekening met deze keuze. Safari volgt het besturingssysteem. Je kunt ook kiezen voor varianten zoals Duits (Zwitserland) zonder ß of Engels (Verenigd Koninkrijk).",
+      "p3": "De keuze is gekoppeld aan je account en geldt op elk apparaat. Met Strg + K schakel je de controle eveneens in en uit („Spellingcontrole uitschakelen”). Agenten lezen en wijzigen dit via exo_me_preferences en exo_me_preferences_set, als spellcheck (true of false) en spellcheckLanguage (een taalcode zoals de-CH, of null voor de interfacetaal)."
+    },
+    "where": "In de editor, in de paginatitel en in de AI-chat. Aan te passen via Instellingen, Editor of in het opdrachtpalet."
+  },
   "seiten-editor": {
     "title": "Pagina’s schrijven, tegelijkertijd met twee personen",
     "summary": "Elke pagina is een blokiseditor waarin meerdere mensen tegelijkertijd kunnen werken. De tekst wordt doorlopend opgeslagen, ook als de verbinding even wegvalt, en synchroniseert daarna vanzelf weer.",

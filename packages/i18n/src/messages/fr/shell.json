@@ -210,6 +210,12 @@
       "hint": "S’applique à ton compte",
       "keywords": "curseur repère marge trait bloc actif ligne écrire où suis-je trouver surbrillance marge gauche gouttière gutter"
     },
+    "spellcheck": {
+      "on": "Activer le correcteur orthographique",
+      "off": "Désactiver le correcteur orthographique",
+      "hint": "S’applique à ton compte",
+      "keywords": "orthographe vérification correction fautes souligner dictionnaire spellcheck orthographique souligné rouge coquilles"
+    },
     "timeFormat": {
       "auto": "Format d’heure selon la langue ({example})",
       "h24": "Format d’heure sur 24 heures ({example})",
@@ -370,7 +376,7 @@
       },
       "editor": {
         "label": "Paramètres de l’éditeur",
-        "keywords": "éditeur paramètres plan table des matières épingler superposer transparence translucide esquiver déplier survol échelle curseur repère marge trait bloc actif"
+        "keywords": "éditeur paramètres plan table des matières épingler superposition transparence translucide esquiver déplier survol échelle curseur sélection marge trait bloc actif orthographe vérification dictionnaire fautes langue spellcheck"
       },
       "chat": {
         "label": "Paramètres du chat IA",

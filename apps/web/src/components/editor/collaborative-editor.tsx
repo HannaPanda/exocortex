@@ -80,6 +80,7 @@ import {
   createSlashKeyboard,
   SlashMenu,
 } from '@/components/editor/slash-menu';
+import { SpellcheckSync } from '@/components/editor/spellcheck-sync';
 import { type SuggestionKeyboard } from '@/components/editor/suggestion-menu';
 import { TableToolbar } from '@/components/editor/table-toolbar';
 import { TransclusionNodeView } from '@/components/editor/transclusion-node-view';
@@ -106,6 +107,7 @@ import {
   SavedQueryEmbedPromptContext,
   type SavedQueryEmbedSelection,
 } from './saved-query-embed-context';
+import { Spellcheck } from './spellcheck';
 import { WritingRoom } from './writing-room';
 
 interface CollaborativeEditorProps {
@@ -435,6 +437,9 @@ function EditorSurface({
           // (issue #238). Only while writing; `ActiveBlockMarkerSync` in the
           // chrome switches it off for a reader who chose that.
           ActiveBlockMarker,
+          // `spellcheck` and `lang` from the reader's setting (issue #294),
+          // handed in by `SpellcheckSync` in the chrome.
+          Spellcheck,
           // Drag-and-drop and paste. The block type is chosen from the MIME type,
           // so dropping a video produces a player and not a broken image.
           FileHandler.configure({
@@ -692,6 +697,7 @@ function EditorChrome({
           {/* Renders nothing: it hands the reader's choice to the line beside
               the caret's block (#238). */}
           <ActiveBlockMarkerSync editor={editor} />
+          <SpellcheckSync editor={editor} />
           {destructive.element}
         </DestructiveConfirmProvider>
       ) : null}

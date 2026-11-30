@@ -7,6 +7,8 @@ import * as React from 'react';
 import { CHAT_COMMANDS } from '@exocortex/contracts';
 import { Button, Textarea, Tooltip, TooltipContent, TooltipTrigger } from '@exocortex/ui';
 
+import { useSpellcheckAttributes } from '@/lib/api/preferences-queries';
+
 import { CommandHint } from './command-hint';
 import { CHAT_FILE_INPUT_ACCEPT } from './use-chat-attachments';
 import { useComposerEmoji } from './use-composer-emoji';
@@ -108,6 +110,7 @@ export function ChatComposer({
 }: ChatComposerProps) {
   const t = useTranslations('ai.composer');
   const look = VARIANTS[variant];
+  const spellcheck = useSpellcheckAttributes();
   const [value, setValue] = React.useState('');
   const [sending, setSending] = React.useState(false);
   const [hintIndex, setHintIndex] = React.useState(0);
@@ -198,6 +201,8 @@ export function ChatComposer({
           value={value}
           placeholder={variant === 'start' ? t('startPlaceholder') : t('placeholder')}
           data-testid={look.inputTestId}
+          // The browser's spell check, as the reader set it (issue #294).
+          {...spellcheck}
           {...emoji.fieldProps}
           onChange={(event) => {
             setValue(event.target.value);

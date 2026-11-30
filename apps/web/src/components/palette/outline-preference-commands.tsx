@@ -5,6 +5,7 @@ import {
   LayersIcon,
   MousePointerClickIcon,
   PointerIcon,
+  SpellCheckIcon,
   TextCursorIcon,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -13,6 +14,7 @@ import * as React from 'react';
 import {
   useActiveBlockMarkerPreference,
   useOutlinePreferences,
+  useSpellcheckPreference,
 } from '@/lib/api/preferences-queries';
 
 import { useLatest } from './contributions';
@@ -29,7 +31,8 @@ const ICON = 'size-4 text-muted-foreground';
  * lassen" while the list lies over it. Offered everywhere, because the
  * choice is the person's and not the open page's. Opening the scale on hover
  * is a toggle of the same kind, and so is the line in the left margin beside
- * the caret's block (issue #238). The transparency and stepping aside are
+ * the caret's block (issue #238), and so is the browser's spell check (issue
+ * #294). The transparency and stepping aside are
  * finer choices and live on the settings page the palette also opens.
  */
 export function useOutlinePreferenceCommands(): PaletteCommand[] {
@@ -43,6 +46,10 @@ export function useOutlinePreferenceCommands(): PaletteCommand[] {
   const marker = useActiveBlockMarkerPreference();
   const latestMarker = useLatest(marker);
   const markerOn = marker.enabled;
+  const tSpellcheck = useTranslations('shell.paletteCommands.spellcheck');
+  const spellcheck = useSpellcheckPreference();
+  const latestSpellcheck = useLatest(spellcheck);
+  const spellcheckOn = spellcheck.enabled;
 
   return React.useMemo(() => {
     const next = pinned === 'column' ? 'overlay' : 'column';
@@ -79,6 +86,27 @@ export function useOutlinePreferenceCommands(): PaletteCommand[] {
         keywords: keywordsOf(tMarker('keywords')),
         run: () => latestMarker.current.change(!markerOn),
       },
+      {
+        id: 'command-spellcheck',
+        group: 'settings',
+        label: spellcheckOn ? tSpellcheck('off') : tSpellcheck('on'),
+        hint: tSpellcheck('hint'),
+        icon: <SpellCheckIcon className={ICON} />,
+        keywords: keywordsOf(tSpellcheck('keywords')),
+        run: () => latestSpellcheck.current.change({ spellcheck: !spellcheckOn }),
+      },
     ];
-  }, [pinned, hoverExpand, markerOn, t, tHover, tMarker, latest, latestMarker]);
+  }, [
+    pinned,
+    hoverExpand,
+    markerOn,
+    spellcheckOn,
+    t,
+    tHover,
+    tMarker,
+    tSpellcheck,
+    latest,
+    latestMarker,
+    latestSpellcheck,
+  ]);
 }

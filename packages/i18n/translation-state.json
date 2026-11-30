@@ -15732,6 +15732,30 @@
       "source": "f9c4c7c8c95ada87",
       "output": "3f0d158c69786cff"
     },
+    "features.rechtschreibpruefung.details.p1": {
+      "source": "1abf1d367d51bae4",
+      "output": "5272e2cc0cc1a1d7"
+    },
+    "features.rechtschreibpruefung.details.p2": {
+      "source": "9f5c40416d0c1057",
+      "output": "45d8e77862393853"
+    },
+    "features.rechtschreibpruefung.details.p3": {
+      "source": "ffb8de4374524ef3",
+      "output": "9a97f03b66497299"
+    },
+    "features.rechtschreibpruefung.summary": {
+      "source": "b2c1a42893b344b6",
+      "output": "cef558e48ef5e88a"
+    },
+    "features.rechtschreibpruefung.title": {
+      "source": "0c5a81147323cb30",
+      "output": "76f2c65f9bbec40a"
+    },
+    "features.rechtschreibpruefung.where": {
+      "source": "7ef97661d0747d63",
+      "output": "a86433f3dfa5b69a"
+    },
     "features.render-vorlagen.details.p1": {
       "source": "5b351ffc30882f9e",
       "output": "ecf64c5623eb841b"
@@ -20204,6 +20228,38 @@
       "source": "f29d447180c12903",
       "output": "61f18f9731fc0fee"
     },
+    "settings.editor.spellcheckHeading": {
+      "source": "78cb83e04782fdef",
+      "output": "c75049813154b37b"
+    },
+    "settings.editor.spellcheckHint": {
+      "source": "d29d32e0fb491eaf",
+      "output": "149d782f21800141"
+    },
+    "settings.editor.spellcheckIntro": {
+      "source": "0e419ff871eb4c38",
+      "output": "1ed236fd2f2f4a7a"
+    },
+    "settings.editor.spellcheckLabel": {
+      "source": "b7685b90cfaf0d0a",
+      "output": "fddbff7292454f65"
+    },
+    "settings.editor.spellcheckLanguageAuto": {
+      "source": "90ebf5f0aa001509",
+      "output": "11c837986913c773"
+    },
+    "settings.editor.spellcheckLanguageHint": {
+      "source": "bd710b94d7771d0b",
+      "output": "59aa069a89f98919"
+    },
+    "settings.editor.spellcheckLanguageLabel": {
+      "source": "f0bd1ac0a811a5cf",
+      "output": "fc239f4d2dff45e5"
+    },
+    "settings.editor.spellcheckOffHint": {
+      "source": "291ef2ccd743d0a9",
+      "output": "75f03d6b395bd857"
+    },
     "settings.editor.transparencyColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "105c8fea2e3719a5"
@@ -24265,8 +24321,8 @@
       "output": "93a2bb5ea7c4ca68"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "b209b49f7a48be9e",
-      "output": "63039c9e59078592"
+      "source": "b6a755473e847e36",
+      "output": "8ddd878a110be6c2"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -24359,6 +24415,22 @@
     "shell.paletteCommands.sidebarKeywords": {
       "source": "3eb7a5cd97807449",
       "output": "169d12bf7fb13c9c"
+    },
+    "shell.paletteCommands.spellcheck.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8e5b5eef50045f96"
+    },
+    "shell.paletteCommands.spellcheck.keywords": {
+      "source": "e2f504df395659f5",
+      "output": "60f93c134714122b"
+    },
+    "shell.paletteCommands.spellcheck.off": {
+      "source": "b4466da267e9f412",
+      "output": "a759098014a8adfb"
+    },
+    "shell.paletteCommands.spellcheck.on": {
+      "source": "52fb5743efd870db",
+      "output": "d67e59c59d71a5cf"
     },
     "shell.paletteCommands.timeFormat.auto": {
       "source": "fbb52a2fbbcb56cc",
@@ -43182,6 +43254,30 @@
       "source": "f9c4c7c8c95ada87",
       "output": "cb56bf7fee52f466"
     },
+    "features.rechtschreibpruefung.details.p1": {
+      "source": "1abf1d367d51bae4",
+      "output": "639ba06206c5435d"
+    },
+    "features.rechtschreibpruefung.details.p2": {
+      "source": "9f5c40416d0c1057",
+      "output": "6931f883aa5f3f21"
+    },
+    "features.rechtschreibpruefung.details.p3": {
+      "source": "ffb8de4374524ef3",
+      "output": "c9b265c692a534fc"
+    },
+    "features.rechtschreibpruefung.summary": {
+      "source": "b2c1a42893b344b6",
+      "output": "c5f3fc669ae68901"
+    },
+    "features.rechtschreibpruefung.title": {
+      "source": "0c5a81147323cb30",
+      "output": "f6554a411a0b81cb"
+    },
+    "features.rechtschreibpruefung.where": {
+      "source": "7ef97661d0747d63",
+      "output": "4f093ea77e1171c4"
+    },
     "features.render-vorlagen.details.p1": {
       "source": "5b351ffc30882f9e",
       "output": "d9c4494d2b5f2087"
@@ -47654,6 +47750,38 @@
       "source": "f29d447180c12903",
       "output": "d18f4c6288ea7d28"
     },
+    "settings.editor.spellcheckHeading": {
+      "source": "78cb83e04782fdef",
+      "output": "109720a471bcf98c"
+    },
+    "settings.editor.spellcheckHint": {
+      "source": "d29d32e0fb491eaf",
+      "output": "1f59c3efc54570b3"
+    },
+    "settings.editor.spellcheckIntro": {
+      "source": "0e419ff871eb4c38",
+      "output": "1a76347a222ff309"
+    },
+    "settings.editor.spellcheckLabel": {
+      "source": "b7685b90cfaf0d0a",
+      "output": "77ca4d1e4eaff461"
+    },
+    "settings.editor.spellcheckLanguageAuto": {
+      "source": "90ebf5f0aa001509",
+      "output": "836fe8b08ca9d659"
+    },
+    "settings.editor.spellcheckLanguageHint": {
+      "source": "bd710b94d7771d0b",
+      "output": "a7beab86c5b4ce84"
+    },
+    "settings.editor.spellcheckLanguageLabel": {
+      "source": "f0bd1ac0a811a5cf",
+      "output": "2f18d9893f6d1985"
+    },
+    "settings.editor.spellcheckOffHint": {
+      "source": "291ef2ccd743d0a9",
+      "output": "7bd80f96d0daf034"
+    },
     "settings.editor.transparencyColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "6ade8b6682428b28"
@@ -51715,8 +51843,8 @@
       "output": "2ec808844f0baa8d"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "b209b49f7a48be9e",
-      "output": "67607235ed40824d"
+      "source": "b6a755473e847e36",
+      "output": "b927109201e42401"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -51809,6 +51937,22 @@
     "shell.paletteCommands.sidebarKeywords": {
       "source": "3eb7a5cd97807449",
       "output": "a9f7cdc8f5dfc702"
+    },
+    "shell.paletteCommands.spellcheck.hint": {
+      "source": "56e2496e102d9000",
+      "output": "e7a13ba480ac5fbf"
+    },
+    "shell.paletteCommands.spellcheck.keywords": {
+      "source": "e2f504df395659f5",
+      "output": "55ac142def8148dc"
+    },
+    "shell.paletteCommands.spellcheck.off": {
+      "source": "b4466da267e9f412",
+      "output": "200da8dd8f00fd84"
+    },
+    "shell.paletteCommands.spellcheck.on": {
+      "source": "52fb5743efd870db",
+      "output": "be35396a86978134"
     },
     "shell.paletteCommands.timeFormat.auto": {
       "source": "fbb52a2fbbcb56cc",
@@ -70632,6 +70776,30 @@
       "source": "f9c4c7c8c95ada87",
       "output": "5d17a74f91134647"
     },
+    "features.rechtschreibpruefung.details.p1": {
+      "source": "1abf1d367d51bae4",
+      "output": "4407755bffee930a"
+    },
+    "features.rechtschreibpruefung.details.p2": {
+      "source": "9f5c40416d0c1057",
+      "output": "2cddf6ec9082a390"
+    },
+    "features.rechtschreibpruefung.details.p3": {
+      "source": "ffb8de4374524ef3",
+      "output": "081043e858282910"
+    },
+    "features.rechtschreibpruefung.summary": {
+      "source": "b2c1a42893b344b6",
+      "output": "8aa530f0fbf8a808"
+    },
+    "features.rechtschreibpruefung.title": {
+      "source": "0c5a81147323cb30",
+      "output": "cc4c1c17eb8a3c23"
+    },
+    "features.rechtschreibpruefung.where": {
+      "source": "7ef97661d0747d63",
+      "output": "804eaf68a503646f"
+    },
     "features.render-vorlagen.details.p1": {
       "source": "5b351ffc30882f9e",
       "output": "28d0f146bc95ad57"
@@ -75104,6 +75272,38 @@
       "source": "f29d447180c12903",
       "output": "f1a83d5e2dddadf8"
     },
+    "settings.editor.spellcheckHeading": {
+      "source": "78cb83e04782fdef",
+      "output": "01cebefddadc5766"
+    },
+    "settings.editor.spellcheckHint": {
+      "source": "d29d32e0fb491eaf",
+      "output": "8b33a7e2ec7ae9a9"
+    },
+    "settings.editor.spellcheckIntro": {
+      "source": "0e419ff871eb4c38",
+      "output": "0666afcb8c2e1b47"
+    },
+    "settings.editor.spellcheckLabel": {
+      "source": "b7685b90cfaf0d0a",
+      "output": "d44d8a188c9af9bc"
+    },
+    "settings.editor.spellcheckLanguageAuto": {
+      "source": "90ebf5f0aa001509",
+      "output": "3170af57eb89d1a6"
+    },
+    "settings.editor.spellcheckLanguageHint": {
+      "source": "bd710b94d7771d0b",
+      "output": "9b40446ac89684f7"
+    },
+    "settings.editor.spellcheckLanguageLabel": {
+      "source": "f0bd1ac0a811a5cf",
+      "output": "11ba1c6f63b2d177"
+    },
+    "settings.editor.spellcheckOffHint": {
+      "source": "291ef2ccd743d0a9",
+      "output": "69a295fbb466c7d8"
+    },
     "settings.editor.transparencyColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "4d82d1100e893cbe"
@@ -79165,8 +79365,8 @@
       "output": "4efa16cfa54b4b2b"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "b209b49f7a48be9e",
-      "output": "4f4072b5ce3fdd51"
+      "source": "b6a755473e847e36",
+      "output": "260b3ebd19870061"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -79259,6 +79459,22 @@
     "shell.paletteCommands.sidebarKeywords": {
       "source": "3eb7a5cd97807449",
       "output": "ea41d8d0987e22e3"
+    },
+    "shell.paletteCommands.spellcheck.hint": {
+      "source": "56e2496e102d9000",
+      "output": "5f89ef44e6192639"
+    },
+    "shell.paletteCommands.spellcheck.keywords": {
+      "source": "e2f504df395659f5",
+      "output": "0452c9ad2a3e592a"
+    },
+    "shell.paletteCommands.spellcheck.off": {
+      "source": "b4466da267e9f412",
+      "output": "90b5a16a121663cc"
+    },
+    "shell.paletteCommands.spellcheck.on": {
+      "source": "52fb5743efd870db",
+      "output": "1351b07879f1d287"
     },
     "shell.paletteCommands.timeFormat.auto": {
       "source": "fbb52a2fbbcb56cc",
@@ -98082,6 +98298,30 @@
       "source": "f9c4c7c8c95ada87",
       "output": "6a7b3160f6936e1d"
     },
+    "features.rechtschreibpruefung.details.p1": {
+      "source": "1abf1d367d51bae4",
+      "output": "9b75870e48203706"
+    },
+    "features.rechtschreibpruefung.details.p2": {
+      "source": "9f5c40416d0c1057",
+      "output": "b34a95f2dcb87596"
+    },
+    "features.rechtschreibpruefung.details.p3": {
+      "source": "ffb8de4374524ef3",
+      "output": "b6b58f658e0d41a8"
+    },
+    "features.rechtschreibpruefung.summary": {
+      "source": "b2c1a42893b344b6",
+      "output": "d4fac0eaff87fb45"
+    },
+    "features.rechtschreibpruefung.title": {
+      "source": "0c5a81147323cb30",
+      "output": "0d7a91960a8b7431"
+    },
+    "features.rechtschreibpruefung.where": {
+      "source": "7ef97661d0747d63",
+      "output": "a19c3843e5c82aac"
+    },
     "features.render-vorlagen.details.p1": {
       "source": "5b351ffc30882f9e",
       "output": "db87e4a7f99ad063"
@@ -102554,6 +102794,38 @@
       "source": "f29d447180c12903",
       "output": "3567dd1095b210d7"
     },
+    "settings.editor.spellcheckHeading": {
+      "source": "78cb83e04782fdef",
+      "output": "8df1248598a0e0f9"
+    },
+    "settings.editor.spellcheckHint": {
+      "source": "d29d32e0fb491eaf",
+      "output": "03e0c2f32422fd92"
+    },
+    "settings.editor.spellcheckIntro": {
+      "source": "0e419ff871eb4c38",
+      "output": "35c74de82b8d06b4"
+    },
+    "settings.editor.spellcheckLabel": {
+      "source": "b7685b90cfaf0d0a",
+      "output": "67993bcc9de0df8e"
+    },
+    "settings.editor.spellcheckLanguageAuto": {
+      "source": "90ebf5f0aa001509",
+      "output": "a1146ebe25efc129"
+    },
+    "settings.editor.spellcheckLanguageHint": {
+      "source": "bd710b94d7771d0b",
+      "output": "e425f36b3d8176bd"
+    },
+    "settings.editor.spellcheckLanguageLabel": {
+      "source": "f0bd1ac0a811a5cf",
+      "output": "201dd29a33f2a228"
+    },
+    "settings.editor.spellcheckOffHint": {
+      "source": "291ef2ccd743d0a9",
+      "output": "ae442d5c4ec6e68f"
+    },
     "settings.editor.transparencyColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "5ec982193d63ca6c"
@@ -106615,8 +106887,8 @@
       "output": "a1afbd06a20b98c5"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "b209b49f7a48be9e",
-      "output": "354edf925db0d3fa"
+      "source": "b6a755473e847e36",
+      "output": "4b4a05f88fa55be7"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -106709,6 +106981,22 @@
     "shell.paletteCommands.sidebarKeywords": {
       "source": "3eb7a5cd97807449",
       "output": "ad6963f7e575f7ba"
+    },
+    "shell.paletteCommands.spellcheck.hint": {
+      "source": "56e2496e102d9000",
+      "output": "57e5cbbb32b3a0d4"
+    },
+    "shell.paletteCommands.spellcheck.keywords": {
+      "source": "e2f504df395659f5",
+      "output": "46c039ad8bdb8602"
+    },
+    "shell.paletteCommands.spellcheck.off": {
+      "source": "b4466da267e9f412",
+      "output": "17e4852846bac030"
+    },
+    "shell.paletteCommands.spellcheck.on": {
+      "source": "52fb5743efd870db",
+      "output": "32b001551a655ddb"
     },
     "shell.paletteCommands.timeFormat.auto": {
       "source": "fbb52a2fbbcb56cc",
@@ -125532,6 +125820,30 @@
       "source": "f9c4c7c8c95ada87",
       "output": "71106c8fe1614439"
     },
+    "features.rechtschreibpruefung.details.p1": {
+      "source": "1abf1d367d51bae4",
+      "output": "ac834f8b92ec25e9"
+    },
+    "features.rechtschreibpruefung.details.p2": {
+      "source": "9f5c40416d0c1057",
+      "output": "ef188ad4382250c8"
+    },
+    "features.rechtschreibpruefung.details.p3": {
+      "source": "ffb8de4374524ef3",
+      "output": "64fcd316da701b98"
+    },
+    "features.rechtschreibpruefung.summary": {
+      "source": "b2c1a42893b344b6",
+      "output": "d9309ecbcd3db69d"
+    },
+    "features.rechtschreibpruefung.title": {
+      "source": "0c5a81147323cb30",
+      "output": "a6c1f7775786810d"
+    },
+    "features.rechtschreibpruefung.where": {
+      "source": "7ef97661d0747d63",
+      "output": "6cf99fd74c4960e4"
+    },
     "features.render-vorlagen.details.p1": {
       "source": "5b351ffc30882f9e",
       "output": "5408cb8c58373a32"
@@ -130004,6 +130316,38 @@
       "source": "f29d447180c12903",
       "output": "3b6a1166b7cd7f31"
     },
+    "settings.editor.spellcheckHeading": {
+      "source": "78cb83e04782fdef",
+      "output": "36292fbb8673dc04"
+    },
+    "settings.editor.spellcheckHint": {
+      "source": "d29d32e0fb491eaf",
+      "output": "55982fbbd4e87ec3"
+    },
+    "settings.editor.spellcheckIntro": {
+      "source": "0e419ff871eb4c38",
+      "output": "e958a8ccd7f62b7b"
+    },
+    "settings.editor.spellcheckLabel": {
+      "source": "b7685b90cfaf0d0a",
+      "output": "fa90d62aab4a01bf"
+    },
+    "settings.editor.spellcheckLanguageAuto": {
+      "source": "90ebf5f0aa001509",
+      "output": "fa3b5f5c3423f98b"
+    },
+    "settings.editor.spellcheckLanguageHint": {
+      "source": "bd710b94d7771d0b",
+      "output": "13f5e2d888404ed4"
+    },
+    "settings.editor.spellcheckLanguageLabel": {
+      "source": "f0bd1ac0a811a5cf",
+      "output": "ceddf8f361c33977"
+    },
+    "settings.editor.spellcheckOffHint": {
+      "source": "291ef2ccd743d0a9",
+      "output": "48abcef7bbd97133"
+    },
     "settings.editor.transparencyColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "cad861a4b2d800b7"
@@ -134065,8 +134409,8 @@
       "output": "aadaa0e2c459f6ca"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "b209b49f7a48be9e",
-      "output": "6c6eeb31279467bb"
+      "source": "b6a755473e847e36",
+      "output": "0ff1c353ca591f68"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -134159,6 +134503,22 @@
     "shell.paletteCommands.sidebarKeywords": {
       "source": "3eb7a5cd97807449",
       "output": "e09b9ccb93a87bea"
+    },
+    "shell.paletteCommands.spellcheck.hint": {
+      "source": "56e2496e102d9000",
+      "output": "14b5cab44361344a"
+    },
+    "shell.paletteCommands.spellcheck.keywords": {
+      "source": "e2f504df395659f5",
+      "output": "73ca36ec9adc044b"
+    },
+    "shell.paletteCommands.spellcheck.off": {
+      "source": "b4466da267e9f412",
+      "output": "8e1ae792136dbdb0"
+    },
+    "shell.paletteCommands.spellcheck.on": {
+      "source": "52fb5743efd870db",
+      "output": "235be8363175e645"
     },
     "shell.paletteCommands.timeFormat.auto": {
       "source": "fbb52a2fbbcb56cc",
@@ -152982,6 +153342,30 @@
       "source": "f9c4c7c8c95ada87",
       "output": "c724338490cb4dd2"
     },
+    "features.rechtschreibpruefung.details.p1": {
+      "source": "1abf1d367d51bae4",
+      "output": "3be865f19a5a0ff3"
+    },
+    "features.rechtschreibpruefung.details.p2": {
+      "source": "9f5c40416d0c1057",
+      "output": "11da5de867dd5751"
+    },
+    "features.rechtschreibpruefung.details.p3": {
+      "source": "ffb8de4374524ef3",
+      "output": "1a24be3e49ce78ac"
+    },
+    "features.rechtschreibpruefung.summary": {
+      "source": "b2c1a42893b344b6",
+      "output": "185fadb460c4e9de"
+    },
+    "features.rechtschreibpruefung.title": {
+      "source": "0c5a81147323cb30",
+      "output": "b08e509e73bb7351"
+    },
+    "features.rechtschreibpruefung.where": {
+      "source": "7ef97661d0747d63",
+      "output": "92a86f74a3ac2628"
+    },
     "features.render-vorlagen.details.p1": {
       "source": "5b351ffc30882f9e",
       "output": "f7f6ae86a1f9fbef"
@@ -157454,6 +157838,38 @@
       "source": "f29d447180c12903",
       "output": "4b93f69b213c8df0"
     },
+    "settings.editor.spellcheckHeading": {
+      "source": "78cb83e04782fdef",
+      "output": "09c7e414825ddd5b"
+    },
+    "settings.editor.spellcheckHint": {
+      "source": "d29d32e0fb491eaf",
+      "output": "0f64d698170bbedd"
+    },
+    "settings.editor.spellcheckIntro": {
+      "source": "0e419ff871eb4c38",
+      "output": "1c4a7563403e1ad8"
+    },
+    "settings.editor.spellcheckLabel": {
+      "source": "b7685b90cfaf0d0a",
+      "output": "cdc227ab7b1f8d21"
+    },
+    "settings.editor.spellcheckLanguageAuto": {
+      "source": "90ebf5f0aa001509",
+      "output": "c6593fc5cfaca6c4"
+    },
+    "settings.editor.spellcheckLanguageHint": {
+      "source": "bd710b94d7771d0b",
+      "output": "596910c47a8e5e64"
+    },
+    "settings.editor.spellcheckLanguageLabel": {
+      "source": "f0bd1ac0a811a5cf",
+      "output": "f19e990d1042f2d0"
+    },
+    "settings.editor.spellcheckOffHint": {
+      "source": "291ef2ccd743d0a9",
+      "output": "81285b0e7c91919e"
+    },
     "settings.editor.transparencyColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "52a2ceffb64b3e63"
@@ -161515,8 +161931,8 @@
       "output": "7c9ec315ee5c45ea"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "b209b49f7a48be9e",
-      "output": "b10dbec6521467d4"
+      "source": "b6a755473e847e36",
+      "output": "8682708315de4fa7"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -161609,6 +162025,22 @@
     "shell.paletteCommands.sidebarKeywords": {
       "source": "3eb7a5cd97807449",
       "output": "03f31bc720241ed4"
+    },
+    "shell.paletteCommands.spellcheck.hint": {
+      "source": "56e2496e102d9000",
+      "output": "d1dc37c0683ad734"
+    },
+    "shell.paletteCommands.spellcheck.keywords": {
+      "source": "e2f504df395659f5",
+      "output": "9c42526aa32bd7a0"
+    },
+    "shell.paletteCommands.spellcheck.off": {
+      "source": "b4466da267e9f412",
+      "output": "4cf621923a9f4406"
+    },
+    "shell.paletteCommands.spellcheck.on": {
+      "source": "52fb5743efd870db",
+      "output": "8f3198b0638e82bb"
     },
     "shell.paletteCommands.timeFormat.auto": {
       "source": "fbb52a2fbbcb56cc",
@@ -180432,6 +180864,30 @@
       "source": "f9c4c7c8c95ada87",
       "output": "6678c478a863b940"
     },
+    "features.rechtschreibpruefung.details.p1": {
+      "source": "1abf1d367d51bae4",
+      "output": "486dea22c1a12267"
+    },
+    "features.rechtschreibpruefung.details.p2": {
+      "source": "9f5c40416d0c1057",
+      "output": "a0c85fee73d29764"
+    },
+    "features.rechtschreibpruefung.details.p3": {
+      "source": "ffb8de4374524ef3",
+      "output": "46c5a36da17f4bee"
+    },
+    "features.rechtschreibpruefung.summary": {
+      "source": "b2c1a42893b344b6",
+      "output": "f9d4ef3b5e04eef5"
+    },
+    "features.rechtschreibpruefung.title": {
+      "source": "0c5a81147323cb30",
+      "output": "7ffc2adc9db03848"
+    },
+    "features.rechtschreibpruefung.where": {
+      "source": "7ef97661d0747d63",
+      "output": "773b427d7e204c83"
+    },
     "features.render-vorlagen.details.p1": {
       "source": "5b351ffc30882f9e",
       "output": "1048f4b7383b58b5"
@@ -184904,6 +185360,38 @@
       "source": "f29d447180c12903",
       "output": "3e1f2d029e8e872e"
     },
+    "settings.editor.spellcheckHeading": {
+      "source": "78cb83e04782fdef",
+      "output": "8df1248598a0e0f9"
+    },
+    "settings.editor.spellcheckHint": {
+      "source": "d29d32e0fb491eaf",
+      "output": "86bca371de8019e9"
+    },
+    "settings.editor.spellcheckIntro": {
+      "source": "0e419ff871eb4c38",
+      "output": "a05cb373a43d513e"
+    },
+    "settings.editor.spellcheckLabel": {
+      "source": "b7685b90cfaf0d0a",
+      "output": "73d047d78fd0d221"
+    },
+    "settings.editor.spellcheckLanguageAuto": {
+      "source": "90ebf5f0aa001509",
+      "output": "498f54c09c8350c5"
+    },
+    "settings.editor.spellcheckLanguageHint": {
+      "source": "bd710b94d7771d0b",
+      "output": "854e94d41c73ae2c"
+    },
+    "settings.editor.spellcheckLanguageLabel": {
+      "source": "f0bd1ac0a811a5cf",
+      "output": "b8a68dc9023a5c67"
+    },
+    "settings.editor.spellcheckOffHint": {
+      "source": "291ef2ccd743d0a9",
+      "output": "4ec250ba87abfd9d"
+    },
     "settings.editor.transparencyColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "e5eb764e5ebc81d6"
@@ -188965,8 +189453,8 @@
       "output": "8f06c78ab582ee5a"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "b209b49f7a48be9e",
-      "output": "ed8696bf9d10ccda"
+      "source": "b6a755473e847e36",
+      "output": "ee1b6e5b27acb7d1"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -189059,6 +189547,22 @@
     "shell.paletteCommands.sidebarKeywords": {
       "source": "3eb7a5cd97807449",
       "output": "a796ff20a44a3078"
+    },
+    "shell.paletteCommands.spellcheck.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8bc2aceb9451cc2a"
+    },
+    "shell.paletteCommands.spellcheck.keywords": {
+      "source": "e2f504df395659f5",
+      "output": "b2e285e1744a9f22"
+    },
+    "shell.paletteCommands.spellcheck.off": {
+      "source": "b4466da267e9f412",
+      "output": "14373e118abe345b"
+    },
+    "shell.paletteCommands.spellcheck.on": {
+      "source": "52fb5743efd870db",
+      "output": "cdcb5b52895edae4"
     },
     "shell.paletteCommands.timeFormat.auto": {
       "source": "fbb52a2fbbcb56cc",

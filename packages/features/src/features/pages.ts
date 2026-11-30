@@ -196,6 +196,13 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     ui: { path: '/arbeitsbereich?einstellungen=editor' },
   }),
   defineFeature({
+    id: 'rechtschreibpruefung',
+    area: 'seiten',
+    since: '2026-11-30',
+    references: ['#294', 'ADR-062'],
+    ui: { path: '/arbeitsbereich?einstellungen=editor' },
+  }),
+  defineFeature({
     id: 'seiten-layout',
     area: 'seiten',
     since: '2026-08-05',

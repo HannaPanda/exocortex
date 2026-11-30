@@ -1,0 +1,52 @@
+import { Extension } from '@tiptap/core';
+import { Plugin, PluginKey } from '@tiptap/pm/state';
+import { type EditorView } from '@tiptap/pm/view';
+
+/**
+ * The browser's spell check on the page's text (issue #294).
+ *
+ * eXocortex checks nothing itself: the editable element carries `spellcheck`
+ * and `lang`, and the browser underlines with its own dictionary and offers
+ * suggestions in its context menu. Both come from the reader's preference,
+ * fed in through `setEditorSpellcheck` as a meta transaction, so changing the
+ * setting never rebuilds the running editor.
+ */
+interface SpellcheckState {
+  enabled: boolean;
+  /** `null` until the preference is known: the element inherits `<html lang>`. */
+  lang: string | null;
+}
+
+export const spellcheckKey = new PluginKey<SpellcheckState>('spellcheck');
+
+export function setEditorSpellcheck(view: EditorView, next: SpellcheckState): void {
+  const current = spellcheckKey.getState(view.state);
+  if (current?.enabled === next.enabled && current.lang === next.lang) return;
+  view.dispatch(view.state.tr.setMeta(spellcheckKey, next));
+}
+
+export const Spellcheck = Extension.create({
+  name: 'spellcheck',
+
+  addProseMirrorPlugins() {
+    return [
+      new Plugin<SpellcheckState>({
+        key: spellcheckKey,
+        state: {
+          init: () => ({ enabled: true, lang: null }),
+          apply: (tr, value) => (tr.getMeta(spellcheckKey) as SpellcheckState | undefined) ?? value,
+        },
+        props: {
+          attributes: (state): Record<string, string> => {
+            const value = spellcheckKey.getState(state);
+            if (value === undefined) return {};
+            return {
+              spellcheck: value.enabled ? 'true' : 'false',
+              ...(value.lang === null ? {} : { lang: value.lang }),
+            };
+          },
+        },
+      }),
+    ];
+  },
+});

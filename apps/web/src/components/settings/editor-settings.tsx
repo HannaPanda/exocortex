@@ -1,13 +1,15 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import {
+  isSpellcheckLanguage,
   OUTLINE_PINNED_MODES,
   OUTLINE_TRANSPARENCIES,
   type OutlinePinnedMode,
   type OutlineTransparency,
+  SPELLCHECK_LANGUAGES,
 } from '@exocortex/contracts';
 import {
   Alert,
@@ -26,10 +28,29 @@ import {
 
 import {
   type OutlinePreferenceChange,
+  type SpellcheckChange,
   useActiveBlockMarkerPreference,
   useOutlinePreferences,
+  useSpellcheckPreference,
   useUserPreferences,
 } from '@/lib/api/preferences-queries';
+
+/** The interface's own language, chosen by `null` in the select. */
+const AUTO_LANGUAGE = 'auto';
+
+/**
+ * A language in its own words, the way the language picker beside this
+ * group names them: "Deutsch (Schweiz)", "English (United Kingdom)". Not a
+ * message, because the list has to be readable whatever the interface
+ * speaks; `Intl` knows every tag on the list.
+ */
+function languageName(tag: string): string {
+  try {
+    return new Intl.DisplayNames([tag], { type: 'language' }).of(tag) ?? tag;
+  } catch {
+    return tag;
+  }
+}
 
 function isOutlinePinnedMode(value: unknown): value is OutlinePinnedMode {
   return typeof value === 'string' && (OUTLINE_PINNED_MODES as readonly string[]).includes(value);
@@ -44,7 +65,8 @@ function isOutlineTransparency(value: unknown): value is OutlineTransparency {
  * for now, how a pinned page outline sits beside the text, and whether a list
  * laid over the text steps aside for the line being written on, and whether
  * the scale opens its list on hover; and whether the block the caret is in is
- * marked in the left margin (issue #238).
+ * marked in the left margin (issue #238); and the browser's spell check, on
+ * or off and in which language (issue #294).
  *
  * Selects like the language and chat pages beside it, each with the chosen
  * option explained underneath, because "über dem Text liegen" only says what
@@ -58,6 +80,8 @@ export function EditorSettings() {
   const query = useUserPreferences();
   const outline = useOutlinePreferences();
   const activeBlock = useActiveBlockMarkerPreference();
+  const spellcheck = useSpellcheckPreference();
+  const interfaceLocale = useLocale();
   const [failed, setFailed] = React.useState(false);
 
   const change = (value: OutlinePreferenceChange) => {
@@ -69,6 +93,15 @@ export function EditorSettings() {
     setFailed(false);
     activeBlock.change(enabled, { onError: () => setFailed(true) });
   };
+
+  const changeSpellcheck = (value: SpellcheckChange) => {
+    setFailed(false);
+    spellcheck.change(value, { onError: () => setFailed(true) });
+  };
+  const spellcheckLanguageLabel = (value: string) =>
+    value === AUTO_LANGUAGE
+      ? t('spellcheckLanguageAuto', { language: languageName(interfaceLocale) })
+      : languageName(value);
 
   const pinnedLabel = (mode: OutlinePinnedMode) =>
     mode === 'column' ? t('pinnedColumn') : t('pinnedOverlay');
@@ -120,6 +153,72 @@ export function EditorSettings() {
                 {t('activeBlockHint')}
               </p>
             </div>
+          </div>
+        </section>
+      )}
+      {query.isPending || query.isError ? null : (
+        <section className="flex flex-col gap-5" aria-labelledby="editor-spellcheck-heading">
+          <div className="flex flex-col gap-1">
+            <SectionRule as="h2" id="editor-spellcheck-heading">
+              {t('spellcheckHeading')}
+            </SectionRule>
+            <p className="max-w-measure text-sm text-muted-foreground">{t('spellcheckIntro')}</p>
+          </div>
+          <div className="flex items-start gap-3">
+            <Switch
+              id="spellcheck"
+              checked={spellcheck.enabled}
+              onCheckedChange={(checked) => changeSpellcheck({ spellcheck: checked })}
+              aria-describedby="spellcheck-hint"
+              data-testid="spellcheck-setting"
+              className="mt-0.5"
+            />
+            <div className="flex flex-col gap-1">
+              <Label htmlFor="spellcheck">{t('spellcheckLabel')}</Label>
+              <p id="spellcheck-hint" className="max-w-measure text-xs text-muted-foreground">
+                {t('spellcheckHint')}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="spellcheck-language">{t('spellcheckLanguageLabel')}</Label>
+            <Select
+              value={spellcheck.language ?? AUTO_LANGUAGE}
+              disabled={!spellcheck.enabled}
+              onValueChange={(value) => {
+                if (value === AUTO_LANGUAGE) changeSpellcheck({ spellcheckLanguage: null });
+                else if (isSpellcheckLanguage(value)) {
+                  changeSpellcheck({ spellcheckLanguage: value });
+                }
+              }}
+            >
+              <SelectTrigger
+                id="spellcheck-language"
+                className="w-full sm:w-72"
+                data-testid="spellcheck-language"
+                aria-describedby="spellcheck-language-hint"
+              >
+                <SelectValue>
+                  {() => spellcheckLanguageLabel(spellcheck.language ?? AUTO_LANGUAGE)}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={AUTO_LANGUAGE}>
+                  {spellcheckLanguageLabel(AUTO_LANGUAGE)}
+                </SelectItem>
+                {SPELLCHECK_LANGUAGES.map((tag) => (
+                  <SelectItem key={tag} value={tag} lang={tag}>
+                    {languageName(tag)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p
+              id="spellcheck-language-hint"
+              className="max-w-measure text-xs text-muted-foreground"
+            >
+              {spellcheck.enabled ? t('spellcheckLanguageHint') : t('spellcheckOffHint')}
+            </p>
           </div>
         </section>
       )}

@@ -210,6 +210,12 @@
       "hint": "Aplica-se à sua conta",
       "keywords": "cursor marcador margem traço bloco ativo linha escrever onde estou encontrar destacar margem esquerda calha gutter"
     },
+    "spellcheck": {
+      "on": "Ativar verificação ortográfica",
+      "off": "Desativar verificação ortográfica",
+      "hint": "Aplica-se à sua conta",
+      "keywords": "ortografia verificação ortográfica erro de digitação erros sublinhado dicionário correção spellcheck ortográfica sublinhado vermelho"
+    },
     "timeFormat": {
       "auto": "Formato de hora de acordo com o idioma ({example})",
       "h24": "Formato de hora em 24 horas ({example})",
@@ -370,7 +376,7 @@
       },
       "editor": {
         "label": "Configurações do editor",
-        "keywords": "editor configurações sumário índice fixar sobrepor transparência translúcido desviar expandir passar o mouse escala cursor marcador margem traço bloco ativo"
+        "keywords": "editor configurações estrutura sumário fixar sobrepor transparência translúcido desviar expandir passar o cursor escala cursor seleção borda traço bloco ativo ortografia verificação ortográfica dicionário erro de digitação idioma spellcheck"
       },
       "chat": {
         "label": "Configurações do chat de IA",

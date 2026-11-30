@@ -28,6 +28,10 @@ What is deliberately still missing is listed under
 - times shown in the reader's zone and on their clock: the language's, or a
   24- or 12-hour clock chosen per account; stored instants stay UTC and a
   whole day never moves (issue #255)
+- the browser's spell check in the editor, the page title and the AI chat,
+  switchable per account and told the language the person writes in (the
+  interface language unless chosen); nothing is checked or sent by eXocortex
+  itself (issue #294)
 - multiple workspaces with `OWNER` / `ADMIN` / `MEMBER` / `GUEST` roles; adding
   and removing members takes effect in open browser tabs, not only on the next
   request (ADR-029)

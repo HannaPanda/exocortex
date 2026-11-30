@@ -248,6 +248,16 @@
     },
     "where": "Im Editor beim Schreiben. Abschalten unter Einstellungen, Editor, oder in der Befehlspalette."
   },
+  "rechtschreibpruefung": {
+    "title": "Rechtschreibprüfung in deiner Sprache",
+    "summary": "Dein Browser unterstreicht Tippfehler im Text einer Seite, im Seitentitel und im Eingabefeld des KI-Chats. Unter Einstellungen → Editor legst du fest, in welcher Sprache du schreibst, oder schaltest die Prüfung ab. Ohne eigene Wahl gilt die Sprache der Oberfläche.",
+    "details": {
+      "p1": "Geprüft wird nur in deinem Browser, mit dessen eigenen Wörterbüchern. eXocortex schickt dafür keinen Text an einen anderen Dienst. Ein unterstrichenes Wort korrigierst du per Rechtsklick: dort stehen die Vorschläge, und du kannst das Wort auch ins Wörterbuch aufnehmen.",
+      "p2": "Wie gut die Sprachwahl greift, hängt vom Browser ab. Firefox prüft in der gewählten Sprache, sobald ihr Wörterbuch installiert ist (Rechtsklick, Sprachen, Wörterbücher hinzufügen). Chrome und Edge prüfen mit den Sprachen, die in ihren eigenen Einstellungen eingeschaltet sind, und richten sich kaum nach dieser Wahl. Safari folgt dem Betriebssystem. Zur Auswahl stehen auch Varianten wie Deutsch (Schweiz) ohne ß oder Englisch (Vereinigtes Königreich).",
+      "p3": "Die Wahl gehört zu deinem Konto und gilt auf jedem Gerät. Mit Strg + K schaltest du die Prüfung ebenfalls ab und an („Rechtschreibprüfung ausschalten“). Agenten lesen und setzen sie über exo_me_preferences und exo_me_preferences_set, als spellcheck (true oder false) und spellcheckLanguage (ein Sprachkürzel wie de-CH, oder null für die Sprache der Oberfläche)."
+    },
+    "where": "Im Editor, im Seitentitel und im KI-Chat. Einstellen unter Einstellungen, Editor, oder in der Befehlspalette."
+  },
   "seiten-editor": {
     "title": "Seiten schreiben, zu zweit gleichzeitig",
     "summary": "Jede Seite ist ein Blockeditor, den mehrere Leute gleichzeitig bearbeiten können. Der Text wird laufend gespeichert, auch wenn die Verbindung kurz weg ist, und läuft danach von selbst wieder zusammen.",

@@ -210,6 +210,12 @@
       "hint": "Dotyczy twojego konta",
       "keywords": "kursor znacznik margines kreska aktywny blok wiersz pisanie gdzie jestem znajdź wyróżnienie lewy margines gutter"
     },
+    "spellcheck": {
+      "on": "Włącz sprawdzanie pisowni",
+      "off": "Wyłącz sprawdzanie pisowni",
+      "hint": "Dotyczy twojego konta",
+      "keywords": "pisownia sprawdzanie pisowni literówka błąd podkreślenie słownik korekta spellcheck ortografia czerwona linia"
+    },
     "timeFormat": {
       "auto": "Zapisuj czas zgodnie z językiem ({example})",
       "h24": "Zapisuj czas w formacie 24-godzinnym ({example})",
@@ -370,7 +376,7 @@
       },
       "editor": {
         "label": "Ustawienia edytora",
-        "keywords": "edytor ustawienia konspekt spis treści przypnij nakładanie przezroczystość prześwitujący omijanie rozwiń najechanie skala kursor znacznik margines kreska aktywny blok"
+        "keywords": "edytor ustawienia konspekt spis treści przypnij nakładka przezroczystość prześwitywanie omijanie rozwiń najechanie skala kursor zaznaczenie krawędź kreska aktywny blok pisownia sprawdzanie pisowni słownik literówka język spellcheck"
       },
       "chat": {
         "label": "Ustawienia czatu AI",

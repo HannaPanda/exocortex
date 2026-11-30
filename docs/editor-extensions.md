@@ -839,6 +839,32 @@ the right edge. The caret's mark has neither, only the caret's amber at half
 strength (DESIGN.md, "The caret's mark"). Unit tests:
 `active-block-marker.test.ts`; the browser: `e2e/tests/active-block-marker.spec.ts`.
 
+## Spell check
+
+The browser checks spelling; eXocortex only tells it whether to and in which
+language the text is written (issue #294). No engine of our own and no text
+to another service: what is underlined and what the context menu suggests is
+the browser's dictionary.
+
+- **Where.** The page's text (the `Spellcheck` extension in
+  `editor/spellcheck.ts` sets `spellcheck` and `lang` on the editable element
+  through ProseMirror's `attributes` prop), the page title
+  (`document-title-input.tsx`) and the AI chat's input (`chat-composer.tsx`);
+  both textareas spread `useSpellcheckAttributes()`.
+- **The setting.** `spellcheck` (on by default) and `spellcheckLanguage`
+  (`null` follows the interface language, otherwise a tag from
+  `SPELLCHECK_LANGUAGES` in `packages/contracts/src/locale.ts`, with regions
+  where spelling differs, de-CH or en-GB) on the account:
+  `/api/me/preferences`, `exo_me_preferences_set`, the editor group of the
+  settings dialog, and the palette for on and off. `SpellcheckSync` hands it
+  to the running editor as a meta transaction, like the caret's mark.
+- **What the browser does with it.** Firefox picks the dictionary from
+  `lang` when one is installed; Chrome and Edge check against the languages
+  enabled in their own settings and largely ignore `lang`; Safari follows the
+  operating system. The settings dialog and the feature entry say so.
+- **Not built.** A language per page: it would need a field on the document,
+  a route and a tool for something `lang` only half decides in most browsers.
+
 ## To the end of a long page and back
 
 A page clearly longer than the screen gets two round buttons at the bottom

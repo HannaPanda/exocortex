@@ -248,6 +248,16 @@
     },
     "where": "No editor ao escrever. Desative em Configurações, Editor ou na paleta de comandos."
   },
+  "rechtschreibpruefung": {
+    "title": "Verificação ortográfica no seu idioma",
+    "summary": "Seu navegador sublinha erros de digitação no texto de uma página, no título da página e no campo de entrada do chat de IA. Em Configurações → Editor, você define em qual idioma escreve ou desativa a verificação. Se nenhuma escolha for feita, vale o idioma da interface.",
+    "details": {
+      "p1": "A verificação é feita apenas no seu navegador, com os dicionários próprios dele. O eXocortex não envia nenhum texto para outro serviço para isso. Você corrige uma palavra sublinhada com um clique com o botão direito: lá estão as sugestões, e você também pode adicionar a palavra ao dicionário.",
+      "p2": "A eficácia da escolha de idioma depende do navegador. O Firefox faz a verificação no idioma selecionado assim que o dicionário correspondente estiver instalado (botão direito, Idiomas, Adicionar dicionários). O Chrome e o Edge verificam com os idiomas ativados nas configurações próprias deles e quase não seguem essa escolha. O Safari segue o sistema operacional. Variantes como Alemão (Suíça) sem ß ou Inglês (Reino Unido) também estão disponíveis para seleção.",
+      "p3": "A escolha está vinculada à sua conta e vale em qualquer dispositivo. Com Strg + K, você também ativa e desativa a verificação („Desativar verificação ortográfica“). Agentes leem e definem essa opção via exo_me_preferences e exo_me_preferences_set, como spellcheck (true ou false) e spellcheckLanguage (um código de idioma como de-CH, ou null para o idioma da interface)."
+    },
+    "where": "No editor, no título da página e no chat de IA. Configure em Configurações, Editor, ou na paleta de comandos."
+  },
   "seiten-editor": {
     "title": "Escrever páginas em colaboração simultânea",
     "summary": "Cada página é um editor em blocos que várias pessoas podem editar ao mesmo tempo. O texto é salvo continuamente, mesmo se a conexão cair por instantes, e sincroniza automaticamente depois.",

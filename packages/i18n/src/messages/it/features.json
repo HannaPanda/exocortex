@@ -248,6 +248,16 @@
     },
     "where": "Nell’editor durante la scrittura. Si disattiva in Impostazioni, Editor o nella tavolozza dei comandi."
   },
+  "rechtschreibpruefung": {
+    "title": "Controllo ortografico nella tua lingua",
+    "summary": "Il tuo browser sottolinea gli errori di battitura nel testo di una pagina, nel titolo della pagina e nel campo di input della chat IA. In Impostazioni → Editor puoi scegliere in quale lingua scrivi oppure disattivare il controllo. Senza una scelta specifica, viene usata la lingua dell’interfaccia.",
+    "details": {
+      "p1": "Il controllo avviene solo nel tuo browser, con i suoi dizionari interni. eXocortex non invia alcun testo a servizi esterni a questo scopo. Puoi correggere una parola sottolineata facendo clic con il tasto destro: lì troverai i suggerimenti e potrai anche aggiungere la parola al dizionario.",
+      "p2": "L’efficacia della selezione della lingua dipende dal browser. Firefox esegue il controllo nella lingua selezionata non appena il relativo dizionario è installato (tasto destro, Lingue, Aggiungi dizionari). Chrome ed Edge controllano con le lingue attivate nelle loro impostazioni e raramente seguono questa selezione. Safari segue il sistema operativo. Sono disponibili anche varianti come tedesco (Svizzera) senza ß o inglese (Regno Unito).",
+      "p3": "La scelta è legata al tuo account e vale su qualsiasi dispositivo. Con Strg + K puoi anche attivare e disattivare il controllo („Disattiva controllo ortografico“). Gli agenti possono leggerla e impostarla tramite exo_me_preferences ed exo_me_preferences_set, come spellcheck (true o false) e spellcheckLanguage (un codice lingua come de-CH, oppure null per la lingua dell’interfaccia)."
+    },
+    "where": "Nell’editor, nel titolo della pagina e nella chat IA. Si configura in Impostazioni, Editor, o nella tavolozza dei comandi."
+  },
   "seiten-editor": {
     "title": "Scrivere pagine, a quattro mani in contemporanea",
     "summary": "Ogni pagina è un editor a blocchi a cui più persone possono lavorare contemporaneamente. Il testo viene salvato continuamente, anche in caso di breve disconnessione, e si riconcilia poi automaticamente.",

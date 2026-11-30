@@ -210,6 +210,12 @@
       "hint": "Geldt voor je account",
       "keywords": "cursor markering marge streepje actief blok regel schrijven waar ben ik vinden accentueren linkermarge gutter"
     },
+    "spellcheck": {
+      "on": "Spellingcontrole inschakelen",
+      "off": "Spellingcontrole uitschakelen",
+      "hint": "Geldt voor je account",
+      "keywords": "spelling spellingcontrole typfouten fouten onderstrepen woordenboek correctie spellcheck orthografie rood onderstreept"
+    },
     "timeFormat": {
       "auto": "Tijd volgens de taal noteren ({example})",
       "h24": "Tijd in 24 uur noteren ({example})",
@@ -370,7 +376,7 @@
       },
       "editor": {
         "label": "Editor-instellingen",
-        "keywords": "editor instellingen overzicht inhoudsopgave vastpinnen overlappen transparantie doorschijnend uitwijken uitvouwen hoveren schaal cursor markering marge streepje actief blok"
+        "keywords": "editor instellingen overzicht inhoudsopgave vastpinnen overlappen transparantie doorschijnend ontwijken uitvouwen hoveren schaal cursor markering rand streep actieve blok spelling spellingcontrole woordenboek typfouten taal spellcheck"
       },
       "chat": {
         "label": "AI-chatinstellingen",

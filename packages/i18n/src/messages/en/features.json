@@ -248,6 +248,16 @@
     },
     "where": "In the editor while writing. Turn off under Settings, Editor, or in the command palette."
   },
+  "rechtschreibpruefung": {
+    "title": "Spell check in your language",
+    "summary": "Your browser underlines typos in the text of a page, in the page title, and in the AI chat input field. Under Settings → Editor, you choose which language you write in, or turn off the check. Without your own choice, the interface language applies.",
+    "details": {
+      "p1": "Checking happens solely in your browser, using its own dictionaries. eXocortex does not send any text to another service for this. You can correct an underlined word by right-clicking it: suggestions appear there, and you can also add the word to the dictionary.",
+      "p2": "How well the language choice works depends on your browser. Firefox checks in the chosen language once its dictionary is installed (right-click, Languages, Add dictionaries). Chrome and Edge check with the languages enabled in their own settings, and barely follow this choice. Safari follows the operating system. Variants such as German (Switzerland) without ß or English (United Kingdom) are also available.",
+      "p3": "The setting belongs to your account and applies on every device. With Strg + K, you can also toggle the check on and off (“Disable spell check”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as spellcheck (true or false) and spellcheckLanguage (a language code like de-CH, or null for the interface language)."
+    },
+    "where": "In the editor, in the page title, and in the AI chat. Configure under Settings, Editor, or in the command palette."
+  },
   "seiten-editor": {
     "title": "Write pages, collaboratively in real time",
     "summary": "Every page is a block editor that multiple people can edit at the same time. Text is saved continuously, even if the connection briefly drops, and merges back together automatically afterwards.",

@@ -210,6 +210,12 @@
       "hint": "Applies to your account",
       "keywords": "cursor marker margin gutter line active block line writing where am i find highlight left margin"
     },
+    "spellcheck": {
+      "on": "Turn spell check on",
+      "off": "Turn spell check off",
+      "hint": "Applies to your account",
+      "keywords": "spelling spellcheck typo typos error errors underline dictionary correction spell check orthography red underline"
+    },
     "timeFormat": {
       "auto": "Format time based on language ({example})",
       "h24": "Format time using 24 hours ({example})",
@@ -370,7 +376,7 @@
       },
       "editor": {
         "label": "Editor settings",
-        "keywords": "editor settings outline table of contents pin overlay transparency translucent dodge expand hover scale cursor marker margin gutter line active block"
+        "keywords": "editor settings outline table of contents pin overlay transparency translucent avoid expand hover scale cursor selection margin border line active block spelling spellcheck dictionary typo typos language spell check"
       },
       "chat": {
         "label": "AI chat settings",

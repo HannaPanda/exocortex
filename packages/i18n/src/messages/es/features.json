@@ -248,6 +248,16 @@
     },
     "where": "En el editor al escribir. Se desactiva en Ajustes, Editor o en la paleta de comandos."
   },
+  "rechtschreibpruefung": {
+    "title": "Corrector ortográfico en tu idioma",
+    "summary": "Tu navegador subraya los errores tipográficos en el texto de una página, en el título de la página y en el campo de entrada del chat con IA. En Ajustes → Editor puedes definir en qué idioma escribes o desactivar la comprobación. Si no eliges ninguno, se aplica el idioma de la interfaz.",
+    "details": {
+      "p1": "La revisión se realiza únicamente en tu navegador, utilizando sus propios diccionarios. eXocortex no envía texto a ningún otro servicio para ello. Puedes corregir una palabra subrayada haciendo clic derecho: allí verás las sugerencias y también podrás añadir la palabra al diccionario.",
+      "p2": "La efectividad de la selección de idioma depende del navegador. Firefox revisa en el idioma seleccionado tan pronto como su diccionario esté instalado (clic derecho, Idiomas, Añadir diccionarios). Chrome y Edge revisan con los idiomas activados en sus propios ajustes y apenas tienen en cuenta esta elección. Safari sigue al sistema operativo. También se pueden elegir variantes como alemán (Suiza) sin ß o inglés (Reino Unido).",
+      "p3": "La selección está asociada a tu cuenta y se aplica en cualquier dispositivo. Con Strg + K también puedes activar y desactivar la revisión («Desactivar corrector ortográfico»). Los agentes la consultan y configuran mediante exo_me_preferences y exo_me_preferences_set, como spellcheck (true o false) y spellcheckLanguage (un código de idioma como de-CH, o null para el idioma de la interfaz)."
+    },
+    "where": "En el editor, en el título de la página y en el chat con IA. Se configura en Ajustes, Editor, o en la paleta de comandos."
+  },
   "seiten-editor": {
     "title": "Escribir páginas, entre dos a la vez",
     "summary": "Cada página es un editor de bloques que varias personas pueden editar simultáneamente. El texto se guarda continuamente, incluso si la conexión se interrumpe un momento, y después se sincroniza de nuevo por sí solo.",

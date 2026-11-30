@@ -248,6 +248,16 @@
     },
     "where": "W edytorze podczas pisania. Do wyłączenia w Ustawieniach, w sekcji Edytor lub w palecie poleceń."
   },
+  "rechtschreibpruefung": {
+    "title": "Sprawdzanie pisowni w twoim języku",
+    "summary": "Twoja przeglądarka podkreśla literówki w tekście strony, w tytule strony oraz w polu wprowadzania czatu SI. W Ustawienia → Edytor możesz określić język, w którym piszesz, lub wyłączyć sprawdzanie. Jeśli nie dokonasz wyboru, używany jest język interfejsu.",
+    "details": {
+      "p1": "Sprawdzanie odbywa się wyłącznie w twojej przeglądarce, z użyciem jej własnych słowników. eXocortex nie wysyła w tym celu żadnego tekstu do innych usług. Podkreślone słowo poprawisz prawym przyciskiem myszy: tam pojawią się sugestie i możesz też dodać słowo do słownika.",
+      "p2": "To, jak dobrze działa wybór języka, zależy od przeglądarki. Firefox sprawdza w wybranym języku, gdy tylko zainstalowany jest jego słownik (prawy przycisk myszy, Języki, Dodaj słowniki). Chrome i Edge sprawdzają w językach włączonych w ich własnych ustawieniach i rzadko uwzględniają ten wybór. Safari opiera się na systemie operacyjnym. Do wyboru są także warianty, takie jak niemiecki (Szwajcaria) bez ß czy angielski (Wielka Brytania).",
+      "p3": "Ten wybór jest przypisany do twojego konta i obowiązuje na każdym urządzeniu. Za pomocą Strg + K możesz również włączać i wyłączać sprawdzanie („Wyłącz sprawdzanie pisowni”). Agenci odczytują i ustawiają je przez exo_me_preferences i exo_me_preferences_set, jako spellcheck (true lub false) oraz spellcheckLanguage (kod języka, np. de-CH, lub null dla języka interfejsu)."
+    },
+    "where": "W edytorze, w tytule strony i na czacie SI. Konfiguracja w Ustawienia, Edytor lub w palecie poleceń."
+  },
   "seiten-editor": {
     "title": "Pisanie stron wspólnie w tym samym czasie",
     "summary": "Każda strona jest edytorem blokowym, nad którym może jednocześnie pracować kilka osób. Tekst jest zapisywany na bieżąco, nawet przy chwilowej utracie połączenia, a po jego przywróceniu zmiany samoczynnie się synchronizują.",

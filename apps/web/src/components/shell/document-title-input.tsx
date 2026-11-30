@@ -6,6 +6,7 @@ import * as React from 'react';
 import { cn } from '@exocortex/ui';
 
 import { usePaletteRequest } from '@/components/palette/palette-requests';
+import { useSpellcheckAttributes } from '@/lib/api/preferences-queries';
 
 interface DocumentTitleInputProps {
   initialTitle: string;
@@ -29,6 +30,7 @@ export function DocumentTitleInput({
   selectOnMount = false,
 }: DocumentTitleInputProps) {
   const t = useTranslations('shell.documentTitleInput');
+  const spellcheck = useSpellcheckAttributes();
   const [value, setValue] = React.useState(initialTitle);
   const field = React.useRef<HTMLTextAreaElement>(null);
 
@@ -82,6 +84,8 @@ export function DocumentTitleInput({
         rows={1}
         aria-label={t('label')}
         data-testid="document-title"
+        // The browser's spell check, as the reader set it (issue #294).
+        {...spellcheck}
         readOnly={readOnly}
         onChange={(event) => setValue(event.target.value.replace(/[\r\n]+/g, ' '))}
         onBlur={commit}

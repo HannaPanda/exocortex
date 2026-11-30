@@ -248,6 +248,16 @@
     },
     "where": "Dans l’éditeur pendant l’écriture. Désactivable dans Paramètres, Éditeur, ou depuis la palette de commandes."
   },
+  "rechtschreibpruefung": {
+    "title": "Correcteur orthographique dans ta langue",
+    "summary": "Ton navigateur souligne les fautes de frappe dans le texte d’une page, dans le titre de la page et dans le champ de saisie du chat IA. Dans Paramètres → Éditeur, tu définis la langue dans laquelle tu écris ou tu désactives le correcteur. Sans choix spécifique, c’est la langue de l’interface qui s’applique.",
+    "details": {
+      "p1": "La vérification s’effectue uniquement dans ton navigateur, avec ses propres dictionnaires. Pour cela, eXocortex n’envoie aucun texte à un service externe. Tu corriges un mot souligné d’un clic droit : tu y trouveras les suggestions et tu pourras aussi ajouter le mot au dictionnaire.",
+      "p2": "L’efficacité du choix de langue dépend du navigateur. Firefox effectue la vérification dans la langue sélectionnée dès que son dictionnaire est installé (clic droit, Langues, Ajouter des dictionnaires). Chrome et Edge utilisent les langues activées dans leurs propres paramètres et tiennent à peine compte de ce choix. Safari suit le système d’exploitation. Des variantes comme l’anglais (Royaume-Uni) ou l’allemand (Suisse) sans ß sont également disponibles.",
+      "p3": "Ce choix est lié à ton compte et s’applique sur chaque appareil. Avec Strg + K, tu peux aussi activer ou désactiver la vérification (« Désactiver le correcteur orthographique »). Les agents le lisent et le modifient via exo_me_preferences et exo_me_preferences_set, sous la forme spellcheck (true ou false) et spellcheckLanguage (un code de langue comme de-CH, ou null pour la langue de l’interface)."
+    },
+    "where": "Dans l’éditeur, dans le titre de la page et dans le chat IA. À configurer sous Paramètres, Éditeur, ou dans la palette de commandes."
+  },
   "seiten-editor": {
     "title": "Rédiger des pages, à deux en simultané",
     "summary": "Chaque page est un éditeur de blocs que plusieurs personnes peuvent modifier en même temps. Le texte est enregistré en continu, même en cas de brève coupure de connexion, puis synchronisé automatiquement par la suite.",

@@ -1,6 +1,7 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
+import { useLocale } from 'next-intl';
 
 import {
   type ChatScrollMode,
@@ -10,9 +11,11 @@ import {
   DEFAULT_OUTLINE_HOVER_EXPAND,
   DEFAULT_OUTLINE_PINNED_MODE,
   DEFAULT_OUTLINE_TRANSPARENCY,
+  DEFAULT_SPELLCHECK,
   DEFAULT_TIME_FORMAT,
   type OutlinePinnedMode,
   type OutlineTransparency,
+  type SpellcheckLanguage,
   type TimeFormat,
   type UpdateUserPreferencesRequest,
   type UserPreferences,
@@ -24,7 +27,7 @@ import { queryKeys } from './query-keys';
 /**
  * The account's personal settings: language (#98), the clock (#255), chat
  * scrolling (#282), the outline (#283), the line beside the caret's block
- * (#238), the models the chat's menu offers (#271).
+ * (#238), the models the chat's menu offers (#271), the spell check (#294).
  */
 export const preferenceKeys = {
   preferences: ['me', 'preferences'] as const,
@@ -322,5 +325,80 @@ export function useChatModelsPreference(): ChatModelsPreference {
     slugs: query.data?.chatModels ?? NO_CHAT_MODELS,
     change: (slugs, options) => mutation.mutate([...slugs], { onError: options?.onError }),
     pending: mutation.isPending,
+  };
+}
+
+export type SpellcheckChange = Pick<
+  UpdateUserPreferencesRequest,
+  'spellcheck' | 'spellcheckLanguage'
+>;
+
+export interface SpellcheckPreference {
+  enabled: boolean;
+  /** The chosen language, `null` for the interface language. */
+  language: SpellcheckLanguage | null;
+  /** What `lang` says: the chosen language, or the interface's. */
+  lang: string;
+  change: (change: SpellcheckChange, options?: { onError?: () => void }) => void;
+  pending: boolean;
+}
+
+/**
+ * The browser's spell check (issue #294): whether it marks words, and the
+ * language the text is declared to be in. Read by the editor, the page title
+ * and the chat's input; changed from the settings dialog and the palette.
+ * Optimistic like the other switches here, and the default (on, in the
+ * interface language) until the preferences have loaded.
+ */
+export function useSpellcheckPreference(): SpellcheckPreference {
+  const client = useQueryClient();
+  const query = useUserPreferences();
+  const interfaceLocale = useLocale();
+  const mutation = useMutation({
+    mutationFn: (change: SpellcheckChange) =>
+      apiRequest<UserPreferences>('/api/me/preferences', {
+        method: 'PATCH',
+        body: change satisfies UpdateUserPreferencesRequest,
+      }),
+    onMutate: async (change) => {
+      await client.cancelQueries({ queryKey: preferenceKeys.preferences });
+      const before = client.getQueryData<UserPreferences>(preferenceKeys.preferences);
+      if (before !== undefined) {
+        client.setQueryData<UserPreferences>(preferenceKeys.preferences, {
+          ...before,
+          ...change,
+        });
+      }
+      return { before };
+    },
+    onError: (_error, _change, context) => {
+      if (context?.before !== undefined) {
+        client.setQueryData(preferenceKeys.preferences, context.before);
+      }
+    },
+    onSuccess: (result) => {
+      client.setQueryData(preferenceKeys.preferences, result);
+    },
+  });
+  const language = query.data?.spellcheckLanguage ?? null;
+  return {
+    enabled: query.data?.spellcheck ?? DEFAULT_SPELLCHECK,
+    language,
+    lang: language ?? interfaceLocale,
+    change: (change, options) => mutation.mutate(change, { onError: options?.onError }),
+    pending: mutation.isPending,
+  };
+}
+
+/**
+ * The two attributes a text field needs to follow the spell check setting,
+ * to spread onto a `<textarea>` (issue #294).
+ */
+export function useSpellcheckAttributes(): { spellCheck: boolean; lang: string } {
+  const query = useUserPreferences();
+  const interfaceLocale = useLocale();
+  return {
+    spellCheck: query.data?.spellcheck ?? DEFAULT_SPELLCHECK,
+    lang: query.data?.spellcheckLanguage ?? interfaceLocale,
   };
 }
