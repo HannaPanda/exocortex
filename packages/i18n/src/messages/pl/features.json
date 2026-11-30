@@ -188,6 +188,16 @@
     },
     "where": "W edytorze kliknij obraz; menu pojawi się nad obrazem."
   },
+  "link-menue": {
+    "title": "Menu przy linku: otwieranie, kopiowanie, edycja",
+    "summary": "Gdy najedziesz myszą na link w tekście i chwilę przytrzymasz kursor, pod spodem pojawi się małe menu. Pokazuje ono adres i pozwala na otwarcie, skopiowanie, edycję oraz usunięcie – zarówno w przypadku linków internetowych, jak i odnośników do stron oraz sekcji.",
+    "details": {
+      "p1": "To samo menu pojawia się przy linku także wtedy, gdy znajduje się w nim kursor tekstowy, na przykład po użyciu klawiszy strzałek. Kliknięcie linku otwiera go tak jak dotychczas (z klawiszem Strg w nowej karcie) – menu stanowi dodatkową możliwość i niczego nie odbiera.",
+      "p2": "Kopiowanie zapisuje w schowku adres, który działa również poza eXocortex: w przypadku odnośnika do strony jest to jej adres, a w przypadku sekcji – adres strony wraz z sekcją. Jeśli wkleisz taki adres z powrotem na stronę, znów przekształci się on w odnośnik.",
+      "p3": "Bez myszy: umieść kursor w linku za pomocą strzałek, klawisz Tab przenosi do menu, strzałki umożliwiają nawigację w nim, a Escape powoduje powrót do tekstu. Na telefonie dotknięcie linku umieszcza w nim kursor, po czym pojawia się menu z opcją otwarcia. Na stronie z uprawnieniami tylko do odczytu menu oferuje otwarcie i skopiowanie."
+    },
+    "where": "W edytorze: zatrzymaj kursor myszy na linku lub umieść w nim kursor tekstowy."
+  },
   "seitengliederung": {
     "title": "Spis nagłówków",
     "summary": "Gdy tylko strona ma nagłówek, na prawym marginesie pojawia się wąska podziałka – po jednej kresce na nagłówek. Kliknięcie jej otwiera spis treści, kliknięcie nagłówka przenosi do niego i krótko go podświetla, a aktualnie czytana sekcja jest zaznaczona.",

@@ -188,6 +188,16 @@
     },
     "where": "No editor, clique em uma imagem; o menu aparece acima da imagem."
   },
+  "link-menue": {
+    "title": "Menu em um link: abrir, copiar, alterar",
+    "summary": "Se o mouse parar brevemente sobre um link no texto, um pequeno menu aparece logo abaixo. Ele mostra o endereço e permite abrir, copiar, editar e remover, tanto para links da web quanto para referências a páginas e seções.",
+    "details": {
+      "p1": "O mesmo menu também aparece junto ao link quando o cursor está posicionado nele, por exemplo, após usar as teclas de seta. Clicar em um link o abre como antes, com Strg em uma nova aba; o menu é um caminho adicional e não remove nada.",
+      "p2": "Copiar coloca na área de transferência um endereço que também funciona fora do eXocortex: no caso de uma referência a uma página, o endereço dela; em uma seção, o endereço da página com a seção. Se você colar esse endereço novamente em uma página, ele voltará a ser uma referência.",
+      "p3": "Sem mouse: posicione o cursor no link com as teclas de seta, Tab pula para o menu, as teclas de seta navegam por ele e Escape volta ao texto. No celular, tocar no link posiciona o cursor nele, e o menu aparece com a opção de abrir. Em uma página que você só pode ler, o menu oferece abrir e copiar."
+    },
+    "where": "No editor, pare com o mouse sobre um link ou posicione o cursor dentro de um link."
+  },
   "seitengliederung": {
     "title": "Estrutura de títulos",
     "summary": "Assim que uma página tem um título, uma régua estreita aparece na borda direita, com um traço para cada título. Clicar nela abre a estrutura de tópicos, clicar em um título leva até ele e o destaca brevemente, e a seção que você está lendo no momento fica marcada.",

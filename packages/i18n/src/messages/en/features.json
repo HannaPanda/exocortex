@@ -188,6 +188,16 @@
     },
     "where": "Click an image in the editor; the menu appears above the image."
   },
+  "link-menue": {
+    "title": "Link menu: open, copy, edit",
+    "summary": "If you hover over a link in the text, a small menu appears below it. It displays the address and offers open, copy, edit, and remove options—both for web links and for references to pages and sections.",
+    "details": {
+      "p1": "The same menu also appears at the link when the cursor is inside it, for instance after using the arrow keys. Clicking a link opens it as before, or in a new tab with Ctrl; the menu is an additional way and doesn’t replace anything.",
+      "p2": "Copying puts an address on the clipboard that also works outside of eXocortex: for a link to a page, its address; for a section, the page’s address with the section anchor. If you paste such an address back into a page, it turns back into a reference.",
+      "p3": "Without a mouse: move the cursor into the link using the arrow keys, Tab jumps into the menu, the arrow keys navigate inside it, and Escape returns to the text. On mobile, tapping the link places the cursor inside it, and the menu appears with an open option. On a page where you only have read access, the menu offers open and copy."
+    },
+    "where": "In the editor, hover over a link with the mouse or place the cursor inside a link."
+  },
   "seitengliederung": {
     "title": "Heading outline",
     "summary": "As soon as a page has a heading, a narrow scale appears on the right edge, with one tick per heading. Clicking it opens the outline, clicking a heading jumps there and briefly highlights it, and the section you are currently reading is highlighted.",

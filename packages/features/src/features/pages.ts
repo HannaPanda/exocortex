@@ -148,6 +148,16 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     ],
   }),
   defineFeature({
+    id: 'link-menue',
+    area: 'seiten',
+    since: '2026-11-30',
+    references: ['#293'],
+    ui: {},
+    shortcuts: [
+      'Tab in einem Link springt in sein Menü, Pfeiltasten wandern darin, Escape geht zurück in den Text',
+    ],
+  }),
+  defineFeature({
     id: 'seitengliederung',
     area: 'seiten',
     since: '2026-10-13',

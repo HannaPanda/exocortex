@@ -188,6 +188,16 @@
     },
     "where": "Nell’editor fai clic su un’immagine; il menu compare sopra l’immagine."
   },
+  "link-menue": {
+    "title": "Menu su un link: apri, copia, modifica",
+    "summary": "Se il mouse si ferma brevemente su un link nel testo, sotto appare un piccolo menu. Mostra l’indirizzo e offre le opzioni per aprire, copiare, modificare e rimuovere, sia per i link web che per i riferimenti a pagine e sezioni.",
+    "details": {
+      "p1": "Lo stesso menu compare sul link anche quando il cursore si trova al suo interno, ad esempio dopo aver usato i tasti freccia. Un clic su un link lo apre come sempre, con Strg in una nuova scheda; il menu è una possibilità in più e non toglie nulla a quelle esistenti.",
+      "p2": "L’opzione Copia inserisce negli appunti un indirizzo che funziona anche all’esterno di eXocortex: per un riferimento a una pagina il suo indirizzo, per una sezione l’indirizzo della pagina con la sezione. Se incolli di nuovo un tale indirizzo in una pagina, ridiventa automaticamente un riferimento.",
+      "p3": "Senza mouse: posiziona il cursore nel link con i tasti freccia, Tab salta nel menu, le frecce si spostano al suo interno, Escape torna al testo. Sullo smartphone, un tocco sul link posiziona il cursore al suo interno e il menu appare con l’opzione Apri. Su una pagina che puoi solo leggere, il menu offre Apri e Copia."
+    },
+    "where": "Nell’editor, fermati con il mouse su un link oppure posiziona il cursore all’interno di un link."
+  },
   "seitengliederung": {
     "title": "Struttura delle intestazioni",
     "summary": "Non appena una pagina ha un’intestazione, sul bordo destro compare una scala sottile, con un trattino per ciascuna intestazione. Un clic sulla scala apre la struttura, un clic su un’intestazione ti ci porta facendola illuminare per un attimo, e la sezione che stai leggendo viene evidenziata.",

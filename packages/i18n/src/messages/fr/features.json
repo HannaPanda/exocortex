@@ -188,6 +188,16 @@
     },
     "where": "Dans l’éditeur, clique sur une image ; le menu apparaît au-dessus de l’image."
   },
+  "link-menue": {
+    "title": "Menu sur un lien : ouvrir, copier, modifier",
+    "summary": "Si la souris s’arrête un instant sur un lien dans le texte, un petit menu apparaît en dessous. Il affiche l’adresse et permet d’ouvrir, copier, modifier et supprimer, aussi bien pour les liens vers le web que pour les renvois vers des pages et des sections.",
+    "details": {
+      "p1": "Le même menu s’affiche aussi sur le lien quand le curseur se trouve dedans, par exemple après avoir utilisé les touches fléchées. Cliquer sur un lien l’ouvre comme d’habitude, avec Strg dans un nouvel onglet ; le menu est une possibilité supplémentaire et n’en retire aucune.",
+      "p2": "Copier place dans le presse-papiers une adresse qui fonctionne aussi en dehors d’eXocortex : pour un renvoi vers une page, son adresse ; pour une section, l’adresse de la page avec la section. Si tu colles à nouveau une telle adresse dans une page, elle redevient un renvoi.",
+      "p3": "Sans souris : place le curseur dans le lien avec les touches fléchées, Tab saute dans le menu, les touches fléchées y naviguent, Échap revient dans le texte. Sur mobile, toucher le lien y place le curseur, et le menu apparaît avec l’option Ouvrir. Sur une page où tu as seulement le droit de lecture, le menu propose Ouvrir et Copier."
+    },
+    "where": "Dans l’éditeur, survoler un lien avec la souris ou placer le curseur dans un lien."
+  },
   "seitengliederung": {
     "title": "Plan des titres",
     "summary": "Dès qu’une page comporte un titre, une fine échelle apparaît sur le bord droit, avec un trait par titre. Un clic dessus ouvre le plan, un clic sur un titre y amène directement en le mettant brièvement en surbrillance, et la section que tu es en train de lire est mise en évidence.",

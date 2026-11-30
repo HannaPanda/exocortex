@@ -188,6 +188,16 @@
     },
     "where": "Klik in de editor op een afbeelding; het menu verschijnt boven de afbeelding."
   },
+  "link-menue": {
+    "title": "Menu bij een link: openen, kopiëren, bewerken",
+    "summary": "Als de muis even stilstaat op een link in de tekst, verschijnt daaronder een klein menu. Het toont het adres en biedt Openen, Kopiëren, Bewerken en Verwijderen, zowel voor links naar het internet als voor verwijzingen naar pagina’s en secties.",
+    "details": {
+      "p1": "Hetzelfde menu verschijnt ook bij de link wanneer de cursor erin staat, bijvoorbeeld na het gebruik van de pijltjestoetsen. Een klik op een link opent deze zoals voorheen, met Strg in een nieuw tabblad; het menu is een extra mogelijkheid en vervangt niets.",
+      "p2": "Kopiëren plaatst een adres op het klembord dat ook buiten eXocortex werkt: bij een verwijzing naar een pagina het adres daarvan, bij een sectie het adres van de pagina met de sectie. Plak je zo’n adres weer in een pagina, dan wordt het automatisch weer een verwijzing.",
+      "p3": "Zonder muis: plaats de cursor met de pijltjestoetsen in de link, Tab springt naar het menu, de pijltjestoetsen navigeren daarbinnen en Escape keert terug naar de tekst. Op een telefoon plaatst aantikken van de link de cursor erin, en het menu verschijnt met daarin Openen. Op een pagina die je alleen mag lezen, biedt het menu Openen en Kopiëren."
+    },
+    "where": "In de editor met de muis op een link blijven staan, of de cursor in een link plaatsen."
+  },
   "seitengliederung": {
     "title": "Overzicht van koppen",
     "summary": "Zodra een pagina een kop heeft, verschijnt er aan de rechterrand een smalle schaalverdeling, met één streepje per kop. Een klik erop opent het overzicht, een klik op een kop springt ernaartoe en laat deze kort oplichten, en de sectie die je op dat moment leest, is gemarkeerd.",
