@@ -46,7 +46,14 @@ const AUTO_LANGUAGE = 'auto';
  */
 function languageName(tag: string): string {
   try {
-    return new Intl.DisplayNames([tag], { type: 'language' }).of(tag) ?? tag;
+    // `standard` writes "Deutsch (Schweiz)" rather than "Schweizer
+    // Hochdeutsch", so the variants of one language sit together; the first
+    // letter is raised because a list item starts like a sentence, and
+    // `Intl` writes "español" the way it stands inside one.
+    const name =
+      new Intl.DisplayNames([tag], { type: 'language', languageDisplay: 'standard' }).of(tag) ??
+      tag;
+    return name.charAt(0).toLocaleUpperCase(tag) + name.slice(1);
   } catch {
     return tag;
   }
