@@ -14,6 +14,7 @@ import {
   pruneForChat,
   pruneForReading,
   readOutlineFromJson,
+  resolveImageAppearance,
   WIKI_LINK_SCHEME,
 } from '@exocortex/editor';
 import {
@@ -426,7 +427,20 @@ function renderReadingBlock(node: ProseMirrorNode, key: string): React.ReactNode
   const src = typeof node.attrs?.src === 'string' ? node.attrs.src : '';
   const alt = typeof node.attrs?.alt === 'string' ? node.attrs.alt : '';
   if (src.length === 0) return null;
-  return <ZoomableImage key={key} src={src} alt={alt} />;
+  const { size, caption, border } = resolveImageAppearance(node.attrs);
+  // The same figure the editor draws (issue #291), so a shared page shows a
+  // picture at the size, with the frame and the caption its author chose.
+  return (
+    <figure
+      key={key}
+      className="exocortex-image mb-3"
+      data-size={size ?? undefined}
+      data-border={border ? '' : undefined}
+    >
+      <ZoomableImage src={src} alt={alt} fill={size !== null} />
+      {caption === null ? null : <figcaption>{caption}</figcaption>}
+    </figure>
+  );
 }
 
 /** The heading attribute that carries a reading anchor; see `withReadingAnchors`. */
@@ -500,14 +514,17 @@ function ReadingTableOfContents() {
  * reachable by keyboard; the click itself is handled by `ImageLightboxArea`
  * around the page, which is why there is no handler here.
  */
-function ZoomableImage({ src, alt }: { src: string; alt: string }) {
+function ZoomableImage({ src, alt, fill }: { src: string; alt: string; fill: boolean }) {
   const t = useTranslations('ui.imageLightbox');
   return (
     <button
       type="button"
       data-zoomable-trigger=""
       aria-label={alt.trim().length > 0 ? t('open', { alt }) : t('openUntitled')}
-      className="mb-3 block max-w-full cursor-zoom-in rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      className={cn(
+        'block max-w-full cursor-zoom-in rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        fill && 'w-full',
+      )}
     >
       {/* oxlint-disable-next-line nextjs/no-img-element --
           the address comes out of a page's content at runtime, so no loader

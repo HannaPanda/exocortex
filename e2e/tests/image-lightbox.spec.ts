@@ -75,6 +75,8 @@ test.describe('image lightbox', () => {
     await page.setInputFiles('[data-testid="block-file-input"]', path);
 
     const embedded = surface.locator('img[data-zoomable]');
+    // The figure around the picture is the block a click selects (issue #291).
+    const figure = surface.locator('figure[data-image]');
     await expect(embedded).toBeVisible({ timeout: 30_000 });
     await expect.poll(() => embedded.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
 
@@ -85,11 +87,11 @@ test.describe('image lightbox', () => {
     // so the next click is a first click on an unselected image.
     await surface.focus();
     await page.keyboard.press('ArrowUp');
-    await expect(embedded).not.toHaveClass(/ProseMirror-selectednode/);
+    await expect(figure).not.toHaveClass(/ProseMirror-selectednode/);
 
     // The first click selects the image, as it always did; it opens nothing.
     await embedded.click();
-    await expect(embedded).toHaveClass(/ProseMirror-selectednode/);
+    await expect(figure).toHaveClass(/ProseMirror-selectednode/);
     await expect(lightbox).toBeHidden();
 
     // The second click on the selected image opens it.

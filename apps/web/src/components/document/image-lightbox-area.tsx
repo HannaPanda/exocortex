@@ -39,7 +39,10 @@ export function ImageLightboxArea({
 
   const onPointerDownCapture = (event: React.PointerEvent) => {
     const img = zoomableImage(event.target);
-    selectedOnPress.current = img?.classList.contains('ProseMirror-selectednode') ? img : null;
+    // The editor draws a picture as a figure (issue #291), and the figure is
+    // the selected node; a picture drawn on its own carries the class itself.
+    selectedOnPress.current =
+      img?.closest('.ProseMirror-selectednode') === null ? null : (img ?? null);
   };
 
   const onClick = (event: React.MouseEvent) => {

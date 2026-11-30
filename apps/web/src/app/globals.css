@@ -158,8 +158,45 @@
    * selected image says it can be enlarged (`image-lightbox-area.tsx`).
    */
   .exocortex-editor .ProseMirror[contenteditable='false'] img[data-zoomable],
-  .exocortex-editor .ProseMirror img[data-zoomable].ProseMirror-selectednode {
+  .exocortex-editor .ProseMirror .ProseMirror-selectednode > img[data-zoomable] {
     cursor: zoom-in;
+  }
+
+  /* A picture with its size, frame and caption (issue #291, `image.ts` in
+     `packages/editor`). The figure is the block: it is as wide as the picture
+     ("Original": its own size, never wider than the column) or a share of the
+     column, so a selection frames the picture and not the empty line beside
+     it. The caption never widens the figure (`width: 0; min-width: 100%`),
+     it wraps under the picture instead. The frame is the hairline every
+     surface here is set off with. */
+  .exocortex-image {
+    @apply m-0 w-fit max-w-full;
+  }
+
+  .exocortex-image[data-size] img {
+    @apply w-full;
+  }
+
+  .exocortex-image[data-size='small'] {
+    width: max(33%, 10rem);
+  }
+
+  .exocortex-image[data-size='medium'] {
+    width: max(50%, 14rem);
+  }
+
+  .exocortex-image[data-size='large'] {
+    width: 75%;
+  }
+
+  .exocortex-image[data-border] img {
+    @apply rounded-sm border border-border;
+  }
+
+  .exocortex-image figcaption {
+    @apply mt-1.5 text-meta text-muted-foreground;
+    width: 0;
+    min-width: 100%;
   }
 
   .exocortex-editor .ProseMirror > * + * {
