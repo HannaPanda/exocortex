@@ -847,7 +847,9 @@ section link or a table of contents entry (`link-navigation.tsx`, the
 - **Drawn like the caret's mark.** One element (`.exocortex-jump-target`,
   `data-testid="jump-target"`, `aria-hidden`) in the editor's positioned
   parent, placed over the heading's box in that parent's coordinates, so it
-  scrolls with the text. Never a class or a decoration on the heading: a jump
+  scrolls with the text, at `z-index: -1` under the text; the parent is
+  `isolation: isolate` only while a field is in it, so the field cannot sink
+  below the page. Never a class or a decoration on the heading: a jump
   is reading, and the editor's DOM observer must see no change it could parse.
   A second jump in the same editor replaces the field.
 - **When it goes.** `data-state="fired"` at once; once no scroll event has

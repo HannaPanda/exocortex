@@ -13,7 +13,8 @@
  *
  * How it is drawn: one element in the editor's positioned parent, the way the
  * caret's mark (`active-block-marker.ts`) and the drop line are, never a class
- * or a decoration on the heading. The jump is reading, not editing: nothing
+ * or a decoration on the heading, laid under the text like a block
+ * selection's field. The jump is reading, not editing: nothing
  * reaches the document, its history or the selection, and the editor's DOM
  * observer never sees a change it could parse. `globals.css` paints it.
  */
@@ -92,6 +93,12 @@ export function flashJumpTarget(element: HTMLElement, scroller: HTMLElement | nu
   field.style.left = `${String(box.left)}px`;
   field.style.width = `${String(box.width)}px`;
   field.style.height = `${String(box.height)}px`;
+  // The field lies under the text (`z-index: -1`), which only stays inside
+  // the editor while the parent is a stacking context of its own. Isolated
+  // only while the field is there, so nothing else in the editor ever stacks
+  // differently for longer than a jump.
+  const isolated = parent.style.isolation === 'isolate';
+  if (!isolated) parent.style.isolation = 'isolate';
   parent.appendChild(field);
 
   const timers = new Set<number>();
@@ -117,6 +124,7 @@ export function flashJumpTarget(element: HTMLElement, scroller: HTMLElement | nu
     clearTimers();
     if (quiet !== null) view.clearTimeout(quiet);
     field.remove();
+    if (!isolated) parent.style.removeProperty('isolation');
     if (current.get(parent) === remove) current.delete(parent);
   };
   const settle = (): void => {

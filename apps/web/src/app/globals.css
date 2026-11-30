@@ -349,14 +349,13 @@
      same half block gap), because it marks a place, not an event: it holds
      at full strength until the page has arrived, then lets go over
      duration-settle, about a second in all, and reduced motion drops the
-     fade. Drawn into the editor's positioned parent above the text, so it
-     is blended with `lighten`: on the dark page the field shows where the
-     ground is and the lighter text stays as it was, as if it lay under it. */
+     fade. Drawn into the editor's positioned parent at `z-index: -1`, under
+     the text, while that parent is isolated for the moment it is there; the
+     text keeps its colour (foreground on `accent-strong` is 4.9:1). */
   .exocortex-jump-target {
-    @apply pointer-events-none absolute rounded-sm opacity-100;
+    @apply pointer-events-none absolute -z-1 rounded-sm opacity-100;
     background-color: var(--accent-strong);
     box-shadow: 0 0 0 0.375rem var(--accent-strong);
-    mix-blend-mode: lighten;
     transition: opacity var(--duration-settle) var(--ease-out-quint);
   }
 

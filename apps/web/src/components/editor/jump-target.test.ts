@@ -81,6 +81,8 @@ describe('flashJumpTarget', () => {
     expect(lit?.style.left).toBe('24px');
     expect(lit?.style.width).toBe('640px');
     expect(lit?.style.height).toBe('32px');
+    // Under the text, inside the editor: isolated only while it is there.
+    expect(parent.style.isolation).toBe('isolate');
   });
 
   it('holds while the page scrolls, then fades and goes', () => {
@@ -97,6 +99,7 @@ describe('flashJumpTarget', () => {
     expect(field(parent)?.dataset.state).toBe('settling');
     vi.advanceTimersByTime(600);
     expect(field(parent)).toBeNull();
+    expect(parent.style.isolation).toBe('');
   });
 
   it('lets go even while the reader keeps scrolling', () => {

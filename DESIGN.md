@@ -911,9 +911,8 @@ Motion-Is-State, the fade reports that the arrival is over, and nothing moves
 while it is there. Under `prefers-reduced-motion` the page jumps instead of
 gliding and the field goes without a fade after about a second. It is drawn
 beside the editor, not into it (a jump writes nothing, the Outline-Is-Chrome
-Rule), so it lies above the text and is blended with `lighten`: on the dark
-page the amber shows where the ground is and the lighter text keeps its
-colour. A second jump replaces the field, it never stacks, and print never
+Rule), and laid under the text, so the text keeps its colour (foreground on
+`accent-strong` is 4.9:1). A second jump replaces the field, it never stacks, and print never
 shows it. It is not a block selection: it goes by itself, takes no keyboard
 and changes nothing a key would act on.
 
