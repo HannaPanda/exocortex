@@ -180,7 +180,7 @@
   },
   "seitengliederung": {
     "title": "Spis nagłówków",
-    "summary": "Gdy tylko strona zawiera nagłówek, przy prawej krawędzi pojawia się wąska podziałka – jedna kreska na nagłówek. Kliknięcie jej otwiera spis treści, kliknięcie nagłówka przenosi do niego, a sekcja, którą aktualnie czytasz, jest wyróżniona.",
+    "summary": "Gdy tylko strona ma nagłówek, na prawym marginesie pojawia się wąska podziałka – po jednej kresce na nagłówek. Kliknięcie jej otwiera spis treści, kliknięcie nagłówka przenosi do niego i krótko go podświetla, a aktualnie czytana sekcja jest zaznaczona.",
     "details": {
       "p1": "Podziałka pokazuje strukturę strony: dłuższe kreski oznaczają wyższe poziomy nagłówków. Bursztynowa kreska wskazuje sekcję, w której aktualnie się znajdujesz, i przesuwa się wraz z przewijaniem. Strona bez nagłówków nie ma spisu.",
       "p2": "Zwinięta sekcja pojawia się w spisie treści raz, z liczbą zawartych w niej nagłówków. Przejście do niej nie powoduje jej rozwinięcia: to, czy sekcja jest zwinięta, jest częścią strony, a nawigacja nie zmienia zawartości strony.",

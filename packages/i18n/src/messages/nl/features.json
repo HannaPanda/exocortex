@@ -180,7 +180,7 @@
   },
   "seitengliederung": {
     "title": "Overzicht van koppen",
-    "summary": "Zodra een pagina een kop heeft, verschijnt er aan de rechterrand een smalle schaal met een streepje per kop. Een klik hierop opent het overzicht, een klik op een kop brengt je ernaartoe en het gedeelte dat je momenteel leest is gemarkeerd.",
+    "summary": "Zodra een pagina een kop heeft, verschijnt er aan de rechterrand een smalle schaalverdeling, met één streepje per kop. Een klik erop opent het overzicht, een klik op een kop springt ernaartoe en laat deze kort oplichten, en de sectie die je op dat moment leest, is gemarkeerd.",
     "details": {
       "p1": "De schaal toont de structuur van de pagina, met langere streepjes voor hogere niveaus. Het amberkleurige streepje geeft het gedeelte aan waar je je nu bevindt en beweegt mee tijdens het scrollen. Een pagina zonder koppen heeft geen overzicht.",
       "p2": "Een ingeklapte sectie staat eenmaal in het overzicht, met het aantal koppen erin. Ernaartoe springen klapt de sectie niet uit: of een sectie ingeklapt is, hoort bij de pagina, en navigeren verandert niets aan de pagina.",

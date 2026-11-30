@@ -180,7 +180,7 @@
   },
   "seitengliederung": {
     "title": "Heading outline",
-    "summary": "As soon as a page has a heading, a narrow scale appears on the right edge, one tick per heading. Clicking it opens the outline, clicking a heading jumps there, and the section you are currently reading is highlighted.",
+    "summary": "As soon as a page has a heading, a narrow scale appears on the right edge, with one tick per heading. Clicking it opens the outline, clicking a heading jumps there and briefly highlights it, and the section you are currently reading is highlighted.",
     "details": {
       "p1": "The scale shows the structure of the page, with longer ticks for higher heading levels. The amber tick is the section you are currently in, moving along as you scroll. A page without headings has no outline.",
       "p2": "A collapsed section appears once in the outline, showing the number of headings inside it. Jumping there does not expand it: whether a section is collapsed belongs to the page, and navigating does not change the page.",

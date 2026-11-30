@@ -836,6 +836,33 @@ the right edge. The caret's mark has neither, only the caret's amber at half
 strength (DESIGN.md, "The caret's mark"). Unit tests:
 `active-block-marker.test.ts`; the browser: `e2e/tests/active-block-marker.spec.ts`.
 
+## The heading a jump landed on
+
+A jump from the outline (`use-outline-tracking.ts`, `jump`) or a click on a
+section link or a table of contents entry (`link-navigation.tsx`, the
+`anchor` target) calls `flashJumpTarget(element, scroller)` from
+`apps/web/src/components/editor/jump-target.ts` before it scrolls (issue
+#290). The heading is lit and let go again; nothing is stored:
+
+- **Drawn like the caret's mark.** One element (`.exocortex-jump-target`,
+  `data-testid="jump-target"`, `aria-hidden`) in the editor's positioned
+  parent, placed over the heading's box in that parent's coordinates, so it
+  scrolls with the text. Never a class or a decoration on the heading: a jump
+  is reading, and the editor's DOM observer must see no change it could parse.
+  A second jump in the same editor replaces the field.
+- **When it goes.** `data-state="fired"` at once; once no scroll event has
+  arrived for 140 ms (or after 1.6 s whatever the reader does), it holds for
+  520 ms and turns `settling`, which `globals.css` fades over
+  `duration-settle` before the element is removed. With reduced motion the
+  scroll is `auto`, the hold is 900 ms and the element simply goes.
+- **No tool.** It is a picture of where the scroll arrived, in the reader's
+  browser: no agent scrolls anybody's page, so there is nothing for the MCP
+  catalogue to mirror (rule 11 covers capabilities, and this adds none).
+
+Unit tests: `jump-target.test.ts`; the browser: the outline test in
+`e2e/tests/page-outline.spec.ts` and the table of contents test in
+`e2e/tests/editor.spec.ts`.
+
 ## Where a new code block goes
 
 The catalog's "Codeblock" (slash menu, selection toolbar), `Mod-Alt-c` and a

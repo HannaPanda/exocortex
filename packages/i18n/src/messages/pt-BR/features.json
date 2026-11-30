@@ -180,7 +180,7 @@
   },
   "seitengliederung": {
     "title": "Estrutura de títulos",
-    "summary": "Assim que uma página tiver um título, uma escala estreita aparece na borda direita, com um traço para cada título. Clicar nela abre o índice, clicar em um título leva até ele, e a seção que você está lendo no momento fica destacada.",
+    "summary": "Assim que uma página tem um título, uma régua estreita aparece na borda direita, com um traço para cada título. Clicar nela abre a estrutura de tópicos, clicar em um título leva até ele e o destaca brevemente, e a seção que você está lendo no momento fica marcada.",
     "details": {
       "p1": "A escala mostra a estrutura da página, com traços mais longos para níveis superiores. O traço âmbar indica a seção onde você está agora e acompanha a rolagem. Uma página sem títulos não tem estrutura.",
       "p2": "Uma seção recolhida aparece uma vez na estrutura, acompanhada da contagem de títulos contidos nela. Pular para ela não a expande: o recolhimento de uma seção faz parte da página, e navegar por ela não altera a página.",

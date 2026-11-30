@@ -141,7 +141,7 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     id: 'seitengliederung',
     area: 'seiten',
     since: '2026-10-13',
-    references: ['#194'],
+    references: ['#194', '#290'],
     ui: {},
     shortcuts: ['Pfeiltasten wandern durch die Gliederung, Enter springt, Escape schließt'],
   }),

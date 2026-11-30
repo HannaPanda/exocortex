@@ -180,7 +180,7 @@
   },
   "seitengliederung": {
     "title": "Gliederung der Überschriften",
-    "summary": "Sobald eine Seite eine Überschrift hat, steht am rechten Rand eine schmale Skala, ein Strich je Überschrift. Ein Klick darauf öffnet die Gliederung, ein Klick auf eine Überschrift springt dorthin, und der Abschnitt, den du gerade liest, ist markiert.",
+    "summary": "Sobald eine Seite eine Überschrift hat, steht am rechten Rand eine schmale Skala, ein Strich je Überschrift. Ein Klick darauf öffnet die Gliederung, ein Klick auf eine Überschrift springt dorthin und lässt sie kurz aufleuchten, und der Abschnitt, den du gerade liest, ist markiert.",
     "details": {
       "p1": "Die Skala zeigt die Struktur der Seite, längere Striche für höhere Ebenen. Der amberfarbene Strich ist der Abschnitt, in dem du gerade bist, und wandert beim Scrollen mit. Eine Seite ohne Überschrift hat keine Gliederung.",
       "p2": "Ein eingeklappter Abschnitt steht einmal in der Gliederung, mit der Zahl der Überschriften darin. Ein Sprung dorthin klappt ihn nicht auf: ob ein Abschnitt eingeklappt ist, gehört zur Seite, und Navigieren ändert an der Seite nichts.",

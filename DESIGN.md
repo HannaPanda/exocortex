@@ -898,6 +898,25 @@ reads the document and writes nothing, so a jump changes the scroll position
 and nothing else: not the selection, not the focus inside the editor, not the
 history.
 
+### Where a jump lands
+
+A jump from the outline, from a table of contents or from a section link
+(`#blockId`) lights the heading it lands on (issue #290): a field in
+`accent-strong` over the heading, spread the half block gap a block
+selection spreads, because it says "you are here" and that step of the amber
+scale already means it. It is at full strength the moment the heading is
+chosen, holds until the page has stopped scrolling and about half a second
+longer, then lets go over `duration-settle`: about a second in all. That is
+Motion-Is-State, the fade reports that the arrival is over, and nothing moves
+while it is there. Under `prefers-reduced-motion` the page jumps instead of
+gliding and the field goes without a fade after about a second. It is drawn
+beside the editor, not into it (a jump writes nothing, the Outline-Is-Chrome
+Rule), so it lies above the text and is blended with `lighten`: on the dark
+page the amber shows where the ground is and the lighter text keeps its
+colour. A second jump replaces the field, it never stacks, and print never
+shows it. It is not a block selection: it goes by itself, takes no keyboard
+and changes nothing a key would act on.
+
 ### The caret's mark
 
 While the editor has the focus, a 2px hairline in the left margin stands

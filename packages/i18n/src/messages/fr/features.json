@@ -180,7 +180,7 @@
   },
   "seitengliederung": {
     "title": "Plan des titres",
-    "summary": "Dès qu’une page comporte un titre, une fine échelle apparaît sur le bord droit, avec un trait pour chaque titre. Un clic dessus ouvre le plan, un clic sur un titre y mène directement, et la section que tu es en train de lire est mise en surbrillance.",
+    "summary": "Dès qu’une page comporte un titre, une fine échelle apparaît sur le bord droit, avec un trait par titre. Un clic dessus ouvre le plan, un clic sur un titre y amène directement en le mettant brièvement en surbrillance, et la section que tu es en train de lire est mise en évidence.",
     "details": {
       "p1": "L’échelle affiche la structure de la page, avec des traits plus longs pour les niveaux supérieurs. Le trait ambré correspond à la section où tu te trouves actuellement et se déplace lors du défilement. Une page sans titre n’a pas de plan.",
       "p2": "Une section repliée apparaît une seule fois dans le plan, accompagnée du nombre de titres qu’elle contient. Y accéder ne la déplie pas : l’état replié d’une section fait partie intégrante de la page, et naviguer ne modifie rien à la page.",
