@@ -10,6 +10,7 @@ import { Badge, Tooltip, TooltipContent, TooltipTrigger } from '@exocortex/ui';
 
 import { runInspectorShortHref } from '@/components/runs/run-links';
 
+import { AnswerActions } from './answer-actions';
 import { ChatMarkdown, CopyMarkdownButton } from './chat-markdown';
 import { ChatMessagePictures } from './chat-message-pictures';
 import { QUESTION_ATTRIBUTE } from './use-transcript-follow';
@@ -91,11 +92,11 @@ function ChatMessageBody({ message, streaming, markdown }: ChatMessageProps) {
               ) : null}
             </div>
             {message.content.length > 0 ? (
-              <div className="flex items-center gap-2 opacity-0 transition-opacity focus-within:opacity-100 group-hover/message:opacity-100 pointer-coarse:opacity-100">
+              <AnswerActions markdown={message.content} finished={!streaming}>
                 <CopyMarkdownButton markdown={message.content} />
                 {/* The run behind the answer (issue #145), once it is one. */}
                 {message.runId === null || streaming ? null : <RunLink runId={message.runId} />}
-              </div>
+              </AnswerActions>
             ) : null}
           </div>
         </div>

@@ -1046,6 +1046,16 @@
     },
     "where": "O campo de entrada na página inicial de cada espaço de trabalho e o botão com as duas setas no topo da área de IA."
   },
+  "ki-antwort-in-seite": {
+    "title": "Inserir uma resposta da IA na página",
+    "summary": "Abaixo de cada resposta concluída no chat da IA há um botão de mais. Ele insere a resposta com sua formatação na página ao lado do chat, onde estiver o seu cursor. Se não houver uma página aberta, uma nova página será criada a partir dela.",
+    "details": {
+      "p1": "Passe o cursor sobre uma resposta para que as opções de copiar e o botão de mais apareçam embaixo. Um clique no botão de mais insere a resposta como conteúdo real da página, com títulos, listas e tabelas. Ela é colocada após o parágrafo onde está o seu cursor, ou no final da página se você ainda não tiver clicado no texto. Com Strg + Z você desfaz a ação como qualquer outra edição.",
+      "p2": "Se o chat estiver sem uma página aberta, como após uma pergunta feita na página inicial, o botão de mais cria uma nova página no topo do espaço de trabalho do chat e exibe o link para ela logo abaixo. Se a resposta começar com um título, ele se tornará o título da página; caso contrário, a página receberá o título do chat.",
+      "p3": "Em uma página compartilhada com você apenas para leitura, o botão de mais fica esmaecido e explica o motivo. Por meio de Strg + K, você encontra a mesma ação para a resposta mais recente como „Inserir última resposta da IA na página“."
+    },
+    "where": "O botão de mais abaixo de cada resposta no chat da IA e Strg + K."
+  },
   "chat-breiter-ziehen": {
     "title": "Alargar o chat com IA",
     "summary": "O painel de contexto à direita, onde fica o chat com IA, pode ser alargado pela borda esquerda – em telas largas, bem além do limite anterior. Este navegador lembra a largura definida.",

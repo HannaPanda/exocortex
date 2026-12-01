@@ -1046,6 +1046,16 @@
     },
     "where": "Pole wprowadzania na stronie startowej każdego obszaru roboczego oraz przycisk z dwiema strzałkami na górze panelu AI."
   },
+  "ki-antwort-in-seite": {
+    "title": "Przenoszenie odpowiedzi AI na stronę",
+    "summary": "Pod każdą gotową odpowiedzią na czacie AI znajduje się przycisk z plusem. Wstawia on odpowiedź z jej formatowaniem na stronę obok czatu, w miejscu, gdzie stoi kursor. Bez otwartej strony tworzy z niej nową stronę.",
+    "details": {
+      "p1": "Najedź kursorem na odpowiedź, a pod nią pojawią się opcje kopiowania i plus. Kliknięcie plusa wstawia odpowiedź jako rzeczywistą treść strony – z nagłówkami, listami i tabelami. Trafia ona za akapit, w którym znajduje się twój kursor, lub na koniec strony, jeśli nie kliknięto jeszcze w tekst. Za pomocą Ctrl + Z cofniesz to jak każdą inną edycję.",
+      "p2": "Jeśli czat jest otwarty bez strony, na przykład po pytaniu ze strony głównej, plus tworzy nową stronę na samej górze w obszarze roboczym czatu i wyświetla poniżej link do niej. Jeśli odpowiedź zaczyna się od nagłówka, staje się on tytułem, w przeciwnym razie strona otrzymuje tytuł czatu.",
+      "p3": "Na stronie udostępnionej tylko do odczytu plus pozostaje wyszarzony i informuje o przyczynie. W menu pod Ctrl + K znajdziesz tę samą opcję dla najnowszej odpowiedzi jako „Wstaw ostatnią odpowiedź AI na stronę”."
+    },
+    "where": "Plus pod każdą odpowiedzią na czacie AI oraz Ctrl + K."
+  },
   "chat-breiter-ziehen": {
     "title": "Rozszerzanie czatu SI",
     "summary": "Panel boczny po prawej stronie, w którym znajduje się czat SI, można rozszerzyć, przeciągając jego lewą krawędź – na szerokim ekranie znacznie poza wcześniejszy limit. Ta przeglądarka zapamiętuje ustawioną szerokość.",

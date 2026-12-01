@@ -527,7 +527,10 @@
       "jumpToStart": "Aller en haut de la page",
       "jumpToStartHint": "Dans le texte : Ctrl + Début",
       "jumpToStartKeywords": "début haut début première ligne haut de page monter vers le haut aller sauter",
-      "headingLevel": "Niveau {level}"
+      "headingLevel": "Niveau {level}",
+      "answerToPage": "Insérer la dernière réponse de l’IA dans la page",
+      "answerToNewPage": "Créer une nouvelle page avec la dernière réponse de l’IA",
+      "answerToPageKeywords": "ia chat réponse insérer intégrer page plus nouvelle page"
     },
     "database": {
       "newRow": "Nouvelle ligne",

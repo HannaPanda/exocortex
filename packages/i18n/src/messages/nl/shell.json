@@ -527,7 +527,10 @@
       "jumpToStart": "Naar paginabegin springen",
       "jumpToStartHint": "In tekst: Ctrl + Home",
       "jumpToStartKeywords": "begin bovenaan start eerste regel paginabegin omhoog naar boven springen",
-      "headingLevel": "Niveau {level}"
+      "headingLevel": "Niveau {level}",
+      "answerToPage": "Laatste AI-antwoord in de pagina invoegen",
+      "answerToNewPage": "Laatste AI-antwoord als nieuwe pagina aanmaken",
+      "answerToPageKeywords": "ai chat antwoord invoegen overnemen pagina plus nieuwe pagina"
     },
     "database": {
       "newRow": "Nieuwe rij",

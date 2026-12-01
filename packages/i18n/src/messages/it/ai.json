@@ -11,7 +11,8 @@
     "stayAtAnswerStartHint": "La tua domanda scorre verso l’alto una volta sola, poi la vista si ferma e la risposta continua a svilupparsi verso il basso.",
     "chatScrollFailed": "Impossibile salvare l’impostazione. Riprova tra poco.",
     "expand": "Mostra chat a schermo intero",
-    "collapse": "Riduci chat"
+    "collapse": "Riduci chat",
+    "answerPageTitle": "Risposta dell’IA"
   },
   "transcript": {
     "unavailableTitle": "Chat non disponibile",
@@ -54,7 +55,14 @@
     "documentPending": "Lettura del testo di {name} in corso…",
     "documentUnreadable": "Impossibile leggere il testo di {name}. L’IA conosce solo il nome del file.",
     "documentFlagged": "Il file è stato segnalato durante la verifica perché sembra contenere istruzioni per un’IA. Dopo averlo letto, l’IA non può apportare modifiche in questa esecuzione.",
-    "documentUnscreened": "Impossibile verificare se il file contiene istruzioni per un’IA. Dopo averlo letto, l’IA non può apportare modifiche in questa esecuzione."
+    "documentUnscreened": "Impossibile verificare se il file contiene istruzioni per un’IA. Dopo averlo letto, l’IA non può apportare modifiche in questa esecuzione.",
+    "insertIntoPage": "Inserisci la risposta nella pagina",
+    "insertAsNewPage": "Crea la risposta come nuova pagina",
+    "insertReadOnly": "Puoi solo leggere questa pagina, quindi la risposta non può essere inserita qui.",
+    "insertNoText": "Questa pagina non contiene testo in cui inserire la risposta.",
+    "inserted": "Inserita",
+    "insertCreated": "Creata come nuova pagina <link>{title}</link>.",
+    "insertFailed": "Impossibile inserire la risposta."
   },
   "composer": {
     "label": "Messaggio per l’IA",

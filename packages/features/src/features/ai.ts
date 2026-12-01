@@ -47,6 +47,13 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     ui: {},
   }),
   defineFeature({
+    id: 'ki-antwort-in-seite',
+    area: 'ki',
+    since: '2026-12-01',
+    references: ['#308', 'ADR-016', 'ADR-092'],
+    ui: {},
+  }),
+  defineFeature({
     id: 'chat-breiter-ziehen',
     area: 'ki',
     since: '2026-11-28',

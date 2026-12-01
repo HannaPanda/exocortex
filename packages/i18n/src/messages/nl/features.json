@@ -1046,6 +1046,16 @@
     },
     "where": "Het invoerveld op de startpagina van elke werkruimte, en de knop met de twee pijlen bovenin het AI-gedeelte."
   },
+  "ki-antwort-in-seite": {
+    "title": "Een AI-antwoord overnemen in de pagina",
+    "summary": "Onder elk voltooid antwoord in de AI-chat staat een plusknop. Deze voegt het antwoord met behoud van opmaak in de pagina naast de chat in, op de plek waar je cursor staat. Zonder geopende pagina wordt het een nieuwe pagina.",
+    "details": {
+      "p1": "Beweeg je muis over een antwoord, dan verschijnen daaronder Kopiëren en de plus. Een klik op de plus voegt het antwoord in als echte pagina-inhoud, inclusief koppen, lijsten en tabellen. Het komt achter de alinea waarin je cursor staat, of aan het einde van de pagina als je nog niet in de tekst hebt geklikt. Met Strg + Z maak je het net als elke andere bewerking ongedaan.",
+      "p2": "Staat de chat open zonder pagina, bijvoorbeeld na een vraag vanaf de startpagina, dan maakt de plus een nieuwe pagina aan bovenaan in de werkruimte van de chat en toont daaronder de link ernaartoe. Begint het antwoord met een kop, dan wordt dat de titel; anders krijgt de pagina de titel van de chat.",
+      "p3": "Op een pagina die alleen-lezen met je is gedeeld, blijft de plus lichtgrijs en legt uit waarom. Via Strg + K vind je hetzelfde voor het nieuwste antwoord als „Laatste AI-antwoord in de pagina invoegen”."
+    },
+    "where": "De plus onder elk antwoord in de AI-chat, en Strg + K."
+  },
   "chat-breiter-ziehen": {
     "title": "De AI-chat breder maken",
     "summary": "Het contextgebied aan de rechterkant, waarin de AI-chat staat, kan aan de linkerrand breder worden gesleept, op een breed scherm ver voorbij de vroegere limiet. Deze browser onthoudt de breedte.",

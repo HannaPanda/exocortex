@@ -11,7 +11,8 @@
     "stayAtAnswerStartHint": "Ta question remonte une fois, puis la vue reste fixe et la réponse continue de se développer vers le bas.",
     "chatScrollFailed": "Impossible d’enregistrer le paramètre. Réessaie dans un instant.",
     "expand": "Afficher le chat en plein écran",
-    "collapse": "Réduire le chat"
+    "collapse": "Réduire le chat",
+    "answerPageTitle": "Réponse de l’IA"
   },
   "transcript": {
     "unavailableTitle": "Chat indisponible",
@@ -54,7 +55,14 @@
     "documentPending": "Lecture du texte de {name} en cours…",
     "documentUnreadable": "Impossible de lire le texte de {name}. L’IA ne connaît que le nom du fichier.",
     "documentFlagged": "Lors de la vérification, le fichier a été signalé car il semble contenir des instructions destinées à une IA. Après l’avoir lu, l’IA ne pourra rien modifier au cours de cette exécution.",
-    "documentUnscreened": "Impossible de vérifier si le fichier contient des instructions pour une IA. Après l’avoir lu, l’IA ne pourra rien modifier au cours de cette exécution."
+    "documentUnscreened": "Impossible de vérifier si le fichier contient des instructions pour une IA. Après l’avoir lu, l’IA ne pourra rien modifier au cours de cette exécution.",
+    "insertIntoPage": "Insérer la réponse dans la page",
+    "insertAsNewPage": "Créer une nouvelle page avec la réponse",
+    "insertReadOnly": "Tu as cette page en lecture seule, impossible d’y insérer la réponse.",
+    "insertNoText": "Cette page ne contient aucun texte où insérer la réponse.",
+    "inserted": "Inséré",
+    "insertCreated": "Créée en tant que nouvelle page <link>{title}</link>.",
+    "insertFailed": "Impossible d’insérer la réponse."
   },
   "composer": {
     "label": "Message à l’IA",

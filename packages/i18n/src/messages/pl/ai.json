@@ -11,7 +11,8 @@
     "stayAtAnswerStartHint": "Twoje pytanie przesunie się raz w górę, a potem widok pozostanie w miejscu, podczas gdy odpowiedź będzie rozwijać się w dół.",
     "chatScrollFailed": "Nie udało się zapisać tego ustawienia. Spróbuj ponownie za chwilę.",
     "expand": "Pokaż czat na pełnym ekranie",
-    "collapse": "Zmniejsz czat"
+    "collapse": "Zmniejsz czat",
+    "answerPageTitle": "Odpowiedź AI"
   },
   "transcript": {
     "unavailableTitle": "Czat niedostępny",
@@ -54,7 +55,14 @@
     "documentPending": "Treść pliku {name} jest jeszcze odczytywana.",
     "documentUnreadable": "Nie udało się odczytać treści pliku {name}. AI zna tylko nazwę pliku.",
     "documentFlagged": "Podczas sprawdzania plik zwrócił uwagę, ponieważ wydaje się zawierać instrukcje dla AI. Po odczytaniu AI nie może niczego zmieniać w tym przebiegu.",
-    "documentUnscreened": "Nie udało się sprawdzić pliku pod kątem instrukcji dla AI. Po odczytaniu AI nie może niczego zmieniać w tym przebiegu."
+    "documentUnscreened": "Nie udało się sprawdzić pliku pod kątem instrukcji dla AI. Po odczytaniu AI nie może niczego zmieniać w tym przebiegu.",
+    "insertIntoPage": "Wstaw odpowiedź do strony",
+    "insertAsNewPage": "Utwórz odpowiedź jako nową stronę",
+    "insertReadOnly": "Masz dostęp do tej strony tylko do odczytu, dlatego nie można tutaj wstawić odpowiedzi.",
+    "insertNoText": "Ta strona nie zawiera tekstu, w który można by wstawić odpowiedź.",
+    "inserted": "Wstawiono",
+    "insertCreated": "Utworzono jako nową stronę <link>{title}</link>.",
+    "insertFailed": "Nie udało się wstawić odpowiedzi."
   },
   "composer": {
     "label": "Wiadomość do AI",

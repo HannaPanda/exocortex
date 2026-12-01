@@ -1046,6 +1046,16 @@
     },
     "where": "Le champ de saisie sur la page d’accueil de chaque espace de travail, et le bouton avec deux flèches en haut du volet IA."
   },
+  "ki-antwort-in-seite": {
+    "title": "Insérer une réponse de l’IA dans la page",
+    "summary": "Sous chaque réponse terminée dans le chat IA se trouve un bouton « + ». Il insère la réponse avec sa mise en forme dans la page à côté du chat, là où se trouve ton curseur. Si aucune page n’est ouverte, cela crée une nouvelle page.",
+    "details": {
+      "p1": "Survole une réponse avec la souris pour faire apparaître les options de copie et le bouton « + ». Un clic sur le « + » insère la réponse en tant que véritable contenu de page, avec ses titres, listes et tableaux. Elle se place après le paragraphe où se trouve ton curseur, ou à la fin de la page si tu n’as pas encore cliqué dans le texte. Tu peux l’annuler comme n’importe quelle autre modification avec Strg + Z.",
+      "p2": "Si le chat est ouvert sans page associée, par exemple après une question posée depuis la page d’accueil, le « + » crée une nouvelle page tout en haut dans l’espace de travail du chat et affiche en dessous le lien vers celle-ci. Si la réponse commence par un titre, il devient le titre de la page ; sinon, la page reprend le titre du chat.",
+      "p3": "Sur une page partagée avec toi en lecture seule, le « + » reste grisé et t’explique pourquoi. Tu peux aussi retrouver cette action pour la dernière réponse via Strg + K sous l’intitulé « Insérer la dernière réponse de l’IA dans la page »."
+    },
+    "where": "Le bouton « + » sous chaque réponse dans le chat IA, et Strg + K."
+  },
   "chat-breiter-ziehen": {
     "title": "Élargir le chat IA",
     "summary": "Le panneau contextuel à droite, où se trouve le chat IA, peut être élargi depuis son bord gauche, bien au-delà de l’ancienne limite sur un écran large. Ce navigateur mémorise la largeur.",

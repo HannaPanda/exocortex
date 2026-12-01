@@ -30,6 +30,7 @@ import { ImageLightboxArea } from '@/components/document/image-lightbox-area';
 import { ActiveBlockMarkerSync } from '@/components/editor/active-block-marker-sync';
 import { AgentEditMarkers, createAgentEditMarkers } from '@/components/editor/agent-edit-markers';
 import { AiSelectionReporter } from '@/components/editor/ai-selection-reporter';
+import { AnswerInsertTarget } from '@/components/editor/answer-insert-target';
 import { BlockHandle } from '@/components/editor/block-handle';
 import { useLocalizedBlockCatalog } from '@/components/editor/block-labels';
 import { useBlockPrompt } from '@/components/editor/block-prompt';
@@ -720,6 +721,9 @@ function EditorChrome({
       {/* Renders nothing: it offers what is marked to the AI chat (#249), on
           read-only pages too, where the bubble menu is not there. */}
       <AiSelectionReporter editor={editor} documentId={documentId} />
+      {/* Renders nothing: it offers this page to the chat as the place an
+          answer can be inserted (#308), as read-only where it is. */}
+      <AnswerInsertTarget editor={editor} documentId={documentId} editable={editable} />
       {/* Renders nothing either: it tells the text which of its `[[Titel]]`
           references point at a page that exists (issue #24). */}
       <WikiLinkMarkers editor={editor} workspaceId={workspaceId} />

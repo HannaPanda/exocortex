@@ -11,7 +11,8 @@
     "stayAtAnswerStartHint": "Tu pregunta subirá una vez; después, la vista se mantendrá fija y la respuesta seguirá creciendo hacia abajo.",
     "chatScrollFailed": "No se pudo guardar el ajuste. Inténtalo de nuevo en un momento.",
     "expand": "Mostrar el chat a pantalla completa",
-    "collapse": "Reducir el chat"
+    "collapse": "Reducir el chat",
+    "answerPageTitle": "Respuesta de la IA"
   },
   "transcript": {
     "unavailableTitle": "Chat no disponible",
@@ -54,7 +55,14 @@
     "documentPending": "Aún se está leyendo el texto de {name}.",
     "documentUnreadable": "No se ha podido leer el texto de {name}. La IA solo conoce el nombre del archivo.",
     "documentFlagged": "Al revisarlo, el archivo llamó la atención porque parece contener instrucciones para una IA. Tras leerlo, la IA no puede modificar nada en esta ejecución.",
-    "documentUnscreened": "No se pudo comprobar si el archivo contenía instrucciones para una IA. Tras leerlo, la IA no puede modificar nada en esta ejecución."
+    "documentUnscreened": "No se pudo comprobar si el archivo contenía instrucciones para una IA. Tras leerlo, la IA no puede modificar nada en esta ejecución.",
+    "insertIntoPage": "Insertar respuesta en la página",
+    "insertAsNewPage": "Crear respuesta como página nueva",
+    "insertReadOnly": "Solo tienes permiso de lectura en esta página, por lo que no es posible insertar la respuesta aquí.",
+    "insertNoText": "Esta página no tiene texto donde quepa la respuesta.",
+    "inserted": "Insertada",
+    "insertCreated": "Creada como página nueva <link>{title}</link>.",
+    "insertFailed": "No se pudo insertar la respuesta."
   },
   "composer": {
     "label": "Mensaje a la IA",

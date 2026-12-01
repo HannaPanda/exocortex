@@ -527,7 +527,10 @@
       "jumpToStart": "Jump to start of page",
       "jumpToStartHint": "In text: Ctrl + Home",
       "jumpToStartKeywords": "start top beginning first line start of page up jump",
-      "headingLevel": "Level {level}"
+      "headingLevel": "Level {level}",
+      "answerToPage": "Insert last AI response into page",
+      "answerToNewPage": "Create last AI response as new page",
+      "answerToPageKeywords": "ai chat answer response insert paste page plus new page"
     },
     "database": {
       "newRow": "New row",

@@ -22,6 +22,7 @@ import {
 } from '@exocortex/ui';
 
 import { AiSelectionProvider, useAiSelection } from '@/components/ai/ai-selection';
+import { PageInsertTargetsProvider } from '@/components/ai/page-insert';
 import { ChatStartProvider } from '@/components/ai/chat-start';
 import { CommentAnchorProvider, useCommentAnchor } from '@/components/comments/comment-anchor';
 import { LocaleSync } from '@/components/locale-sync';
@@ -86,18 +87,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <AccountHourCycle>
       <DocumentSessionProvider>
         <AiSelectionProvider>
-          <CommentAnchorProvider>
-            <PaletteRequestsProvider>
-              <PaletteContributionsProvider>
-                <SettingsDialogProvider>
-                  <GrantsRefresh />
-                  <ShellDocumentHrefs>
-                    <AppShellInner>{children}</AppShellInner>
-                  </ShellDocumentHrefs>
-                </SettingsDialogProvider>
-              </PaletteContributionsProvider>
-            </PaletteRequestsProvider>
-          </CommentAnchorProvider>
+          <PageInsertTargetsProvider>
+            <CommentAnchorProvider>
+              <PaletteRequestsProvider>
+                <PaletteContributionsProvider>
+                  <SettingsDialogProvider>
+                    <GrantsRefresh />
+                    <ShellDocumentHrefs>
+                      <AppShellInner>{children}</AppShellInner>
+                    </ShellDocumentHrefs>
+                  </SettingsDialogProvider>
+                </PaletteContributionsProvider>
+              </PaletteRequestsProvider>
+            </CommentAnchorProvider>
+          </PageInsertTargetsProvider>
         </AiSelectionProvider>
       </DocumentSessionProvider>
     </AccountHourCycle>

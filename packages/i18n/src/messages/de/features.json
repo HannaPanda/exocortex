@@ -1046,6 +1046,16 @@
     },
     "where": "Das Eingabefeld auf der Startseite jedes Arbeitsbereichs, und der Knopf mit den zwei Pfeilen oben im KI-Bereich."
   },
+  "ki-antwort-in-seite": {
+    "title": "Eine KI-Antwort in die Seite übernehmen",
+    "summary": "Unter jeder fertigen Antwort im KI-Chat steht ein Plus-Knopf. Er setzt die Antwort mit ihrer Formatierung in die Seite neben dem Chat ein, dort wo dein Cursor steht. Ohne offene Seite wird daraus eine neue Seite.",
+    "details": {
+      "p1": "Fahr mit der Maus über eine Antwort, dann erscheinen darunter Kopieren und das Plus. Ein Klick auf das Plus setzt die Antwort als echten Seiteninhalt ein, mit Überschriften, Listen und Tabellen. Sie kommt hinter den Absatz, in dem dein Cursor steht, oder an das Ende der Seite, wenn du noch nicht in den Text geklickt hast. Mit Strg + Z nimmst du es wie jede andere Bearbeitung zurück.",
+      "p2": "Steht der Chat ohne Seite da, etwa nach einer Frage von der Startseite, legt das Plus eine neue Seite oben im Arbeitsbereich des Chats an und zeigt dir darunter den Link dorthin. Beginnt die Antwort mit einer Überschrift, wird sie zum Titel, sonst trägt die Seite den Titel des Chats.",
+      "p3": "Auf einer Seite, die mit dir nur zum Lesen geteilt ist, bleibt das Plus blass und sagt dir, warum. Über Strg + K findest du dasselbe für die neueste Antwort als „Letzte KI-Antwort in die Seite einfügen“."
+    },
+    "where": "Das Plus unter jeder Antwort im KI-Chat, und Strg + K."
+  },
   "chat-breiter-ziehen": {
     "title": "Den KI-Chat breiter ziehen",
     "summary": "Der Kontextbereich rechts, in dem der KI-Chat steht, lässt sich am linken Rand breiter ziehen, auf einem breiten Bildschirm weit über die frühere Grenze hinaus. Dieser Browser merkt sich die Breite.",

@@ -25,6 +25,7 @@ import { usePersistentState } from '@/lib/use-persistent-state';
 import { AiPanelFooter, AiPanelHeader, AiPanelModelBar } from './ai-panel-chrome';
 import { useAiSelection, useLiveSelection } from './ai-selection';
 import { AiTranscriptArea } from './ai-transcript-area';
+import { AnswerInsertScope } from './answer-actions';
 import { useStartedChat } from './chat-start';
 import {
   parseWorkspaceId,
@@ -460,31 +461,39 @@ function AiPanelBody({
         onVisionCompanionChange={settings.changeVisionCompanion}
       />
 
-      <AiTranscriptArea
-        scrollRef={scrollRef}
-        errored={transcript.errored}
-        loading={transcript.loading}
-        onRetry={() => void conversationQuery.refetch()}
-        showIntro={transcript.showIntro}
+      <AnswerInsertScope
+        documentId={documentId}
+        workspaceId={workspaceId}
+        conversation={conversation}
         messages={messages}
-        commandNotice={commandNotice}
-        trace={trace}
-        streamingMessages={streamingMessages}
-        streaming={activeRunId !== null}
-        notice={notice}
-        error={shownError}
-        conversationId={activeConversationId}
-        follow={follow}
-        {...runRecords(conversationQuery.data)}
-        activeRunId={activeRunId}
-        onQuestionAnswered={(runId) => {
-          // The answer went into this chat and started its next run (issue
-          // #275): follow it as if it had been typed here.
-          if (runId === null) return;
-          run.beginRun(runId);
-          follow.sent(null);
-        }}
-      />
+        running={activeRunId !== null}
+      >
+        <AiTranscriptArea
+          scrollRef={scrollRef}
+          errored={transcript.errored}
+          loading={transcript.loading}
+          onRetry={() => void conversationQuery.refetch()}
+          showIntro={transcript.showIntro}
+          messages={messages}
+          commandNotice={commandNotice}
+          trace={trace}
+          streamingMessages={streamingMessages}
+          streaming={activeRunId !== null}
+          notice={notice}
+          error={shownError}
+          conversationId={activeConversationId}
+          follow={follow}
+          {...runRecords(conversationQuery.data)}
+          activeRunId={activeRunId}
+          onQuestionAnswered={(runId) => {
+            // The answer went into this chat and started its next run (issue
+            // #275): follow it as if it had been typed here.
+            if (runId === null) return;
+            run.beginRun(runId);
+            follow.sent(null);
+          }}
+        />
+      </AnswerInsertScope>
 
       {activeRunId !== null ? (
         <RunActivity

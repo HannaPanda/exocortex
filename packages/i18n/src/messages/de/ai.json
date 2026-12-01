@@ -11,7 +11,8 @@
     "stayAtAnswerStartHint": "Deine Frage rückt einmal nach oben, danach bleibt die Ansicht stehen und die Antwort wächst nach unten weiter.",
     "chatScrollFailed": "Die Einstellung konnte nicht gespeichert werden. Versuch es gleich noch einmal.",
     "expand": "Chat bildschirmfüllend zeigen",
-    "collapse": "Chat verkleinern"
+    "collapse": "Chat verkleinern",
+    "answerPageTitle": "Antwort der KI"
   },
   "transcript": {
     "unavailableTitle": "Chat nicht verfügbar",
@@ -54,7 +55,14 @@
     "documentPending": "Der Text von {name} wird noch gelesen.",
     "documentUnreadable": "Der Text von {name} ließ sich nicht lesen. Die KI kennt nur den Dateinamen.",
     "documentFlagged": "Bei der Prüfung fiel die Datei auf, weil sie Anweisungen an eine KI zu enthalten scheint. Nach dem Lesen darf die KI in diesem Lauf nichts verändern.",
-    "documentUnscreened": "Die Datei konnte nicht auf Anweisungen an eine KI geprüft werden. Nach dem Lesen darf die KI in diesem Lauf nichts verändern."
+    "documentUnscreened": "Die Datei konnte nicht auf Anweisungen an eine KI geprüft werden. Nach dem Lesen darf die KI in diesem Lauf nichts verändern.",
+    "insertIntoPage": "Antwort in die Seite einfügen",
+    "insertAsNewPage": "Antwort als neue Seite anlegen",
+    "insertReadOnly": "Du kannst diese Seite nur lesen, deshalb lässt sich die Antwort hier nicht einfügen.",
+    "insertNoText": "Diese Seite hat keinen Text, in den die Antwort passt.",
+    "inserted": "Eingefügt",
+    "insertCreated": "Als neue Seite <link>{title}</link> angelegt.",
+    "insertFailed": "Die Antwort ließ sich nicht einfügen."
   },
   "composer": {
     "label": "Nachricht an die KI",

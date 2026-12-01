@@ -527,7 +527,10 @@
       "jumpToStart": "Przejdź na początek strony",
       "jumpToStartHint": "W tekście: Ctrl + Home",
       "jumpToStartKeywords": "początek góra start pierwsza linia początek strony w górę do góry skocz przejść",
-      "headingLevel": "Poziom {level}"
+      "headingLevel": "Poziom {level}",
+      "answerToPage": "Wstaw ostatnią odpowiedź AI do strony",
+      "answerToNewPage": "Utwórz nową stronę z ostatniej odpowiedzi AI",
+      "answerToPageKeywords": "ai czat odpowiedź wstaw przejmij strona plus nowa strona"
     },
     "database": {
       "newRow": "Nowy wiersz",

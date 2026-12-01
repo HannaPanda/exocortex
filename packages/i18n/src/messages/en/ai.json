@@ -11,7 +11,8 @@
     "stayAtAnswerStartHint": "Your question moves up once, then the view stays in place and the answer keeps growing downward.",
     "chatScrollFailed": "Could not save the setting. Try again in a moment.",
     "expand": "Expand chat to full screen",
-    "collapse": "Collapse chat"
+    "collapse": "Collapse chat",
+    "answerPageTitle": "AI response"
   },
   "transcript": {
     "unavailableTitle": "Chat unavailable",
@@ -54,7 +55,14 @@
     "documentPending": "The text of {name} is still being read.",
     "documentUnreadable": "The text of {name} could not be read. The AI only knows the file name.",
     "documentFlagged": "The file was flagged during screening because it appears to contain instructions for an AI. After reading it, the AI is not allowed to make changes in this run.",
-    "documentUnscreened": "The file could not be screened for instructions for an AI. After reading it, the AI is not allowed to make changes in this run."
+    "documentUnscreened": "The file could not be screened for instructions for an AI. After reading it, the AI is not allowed to make changes in this run.",
+    "insertIntoPage": "Insert response into page",
+    "insertAsNewPage": "Create response as new page",
+    "insertReadOnly": "You can only read this page, so the response cannot be inserted here.",
+    "insertNoText": "This page does not have any text where the response would fit.",
+    "inserted": "Inserted",
+    "insertCreated": "Created as new page <link>{title}</link>.",
+    "insertFailed": "The response could not be inserted."
   },
   "composer": {
     "label": "Message to AI",

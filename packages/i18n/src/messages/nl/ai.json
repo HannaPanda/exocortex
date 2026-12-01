@@ -11,7 +11,8 @@
     "stayAtAnswerStartHint": "Je vraag schuift eenmalig omhoog; daarna blijft het scherm staan en groeit het antwoord naar beneden verder.",
     "chatScrollFailed": "De instelling kon niet worden opgeslagen. Probeer het zo nog een keer.",
     "expand": "Chat schermvullend weergeven",
-    "collapse": "Chat verkleinen"
+    "collapse": "Chat verkleinen",
+    "answerPageTitle": "Antwoord van de AI"
   },
   "transcript": {
     "unavailableTitle": "Chat niet beschikbaar",
@@ -54,7 +55,14 @@
     "documentPending": "De tekst van {name} wordt nog gelezen.",
     "documentUnreadable": "De tekst van {name} kon niet worden gelezen. De AI kent alleen de bestandsnaam.",
     "documentFlagged": "Bij de controle viel het bestand op omdat het instructies voor een AI lijkt te bevatten. Na het lezen mag de AI tijdens deze sessie niets wijzigen.",
-    "documentUnscreened": "Het bestand kon niet worden gecontroleerd op instructies voor een AI. Na het lezen mag de AI tijdens deze sessie niets wijzigen."
+    "documentUnscreened": "Het bestand kon niet worden gecontroleerd op instructies voor een AI. Na het lezen mag de AI tijdens deze sessie niets wijzigen.",
+    "insertIntoPage": "Antwoord in de pagina invoegen",
+    "insertAsNewPage": "Antwoord als nieuwe pagina aanmaken",
+    "insertReadOnly": "Je kunt deze pagina alleen lezen, daarom kan het antwoord hier niet worden ingevoegd.",
+    "insertNoText": "Deze pagina bevat geen tekst waar het antwoord in past.",
+    "inserted": "Ingevoegd",
+    "insertCreated": "Als nieuwe pagina <link>{title}</link> aangemaakt.",
+    "insertFailed": "Het antwoord kon niet worden ingevoegd."
   },
   "composer": {
     "label": "Bericht aan de AI",

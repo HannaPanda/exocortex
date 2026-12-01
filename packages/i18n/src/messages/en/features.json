@@ -1046,6 +1046,16 @@
     },
     "where": "The input field on the home page of each workspace, and the button with the two arrows at the top of the AI pane."
   },
+  "ki-antwort-in-seite": {
+    "title": "Insert an AI response into the page",
+    "summary": "Beneath every completed response in the AI chat is a plus button. It inserts the response with its formatting into the page next to the chat, wherever your cursor is. If no page is open, it creates a new page instead.",
+    "details": {
+      "p1": "Hover over a response, and copy and the plus icon will appear below it. Clicking the plus inserts the response as actual page content, complete with headings, lists, and tables. It is placed after the paragraph where your cursor is positioned, or at the end of the page if you haven’t clicked into the text yet. You can undo it just like any other edit using Ctrl + Z.",
+      "p2": "If the chat is open without a page, such as after a question from the home page, the plus creates a new page at the top level of the chat’s workspace and shows you a link to it below. If the response starts with a heading, that becomes the title; otherwise, the page takes the title of the chat.",
+      "p3": "On a page that has been shared with you as read-only, the plus stays dimmed and tells you why. In Ctrl + K, you will find the same action for the latest response as “Insert last AI response into page”."
+    },
+    "where": "The plus icon under every response in the AI chat, and Ctrl + K."
+  },
   "chat-breiter-ziehen": {
     "title": "Resizing the AI chat wider",
     "summary": "The context panel on the right, which holds the AI chat, can be dragged wider at its left edge—well beyond the former limit on a wide screen. This browser remembers the width.",
