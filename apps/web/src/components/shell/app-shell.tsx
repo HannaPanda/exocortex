@@ -22,8 +22,8 @@ import {
 } from '@exocortex/ui';
 
 import { AiSelectionProvider, useAiSelection } from '@/components/ai/ai-selection';
-import { PageInsertTargetsProvider } from '@/components/ai/page-insert';
 import { ChatStartProvider } from '@/components/ai/chat-start';
+import { PageInsertTargetsProvider } from '@/components/ai/page-insert';
 import { CommentAnchorProvider, useCommentAnchor } from '@/components/comments/comment-anchor';
 import { LocaleSync } from '@/components/locale-sync';
 import { PaletteContributionsProvider } from '@/components/palette/contributions';
