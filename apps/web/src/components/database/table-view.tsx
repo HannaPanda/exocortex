@@ -40,7 +40,8 @@ import {
 import { useDocumentHrefs } from '@/lib/document-href-context';
 
 import { AddPropertyButton } from './add-property-button';
-import { AiCellMark, useAiFillControls } from './ai-fill';
+import { AiCellMark } from './ai-cell-mark';
+import { useAiFillControls } from './ai-fill';
 import { AiFillProgress } from './ai-fill-progress';
 import { PropertyCell } from './cells';
 import { COLUMN_KEY_ATTRIBUTE, fittedColumnWidth, measureColumnCells } from './column-fit';
@@ -397,7 +398,7 @@ export function TableView({
                         property={property}
                         empty={isEmptyCellValue(cellValue)}
                         readOnly={readOnly}
-                        onFill={() => ai.fillCells(property, [row.document.id])}
+                        onFill={(callbacks) => ai.fillCells(property, [row.document.id], callbacks)}
                       />
                       <PropertyCell
                         property={property}

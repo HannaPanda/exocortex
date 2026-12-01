@@ -434,6 +434,9 @@
       "on_change": "En filas nuevas y cuando cambie su contenido"
     },
     "autoFillHint": "Por sí sola, la IA solo rellena celdas vacías y sus propios valores, nunca un valor introducido manualmente. Cada pasada consume como una ejecución de IA.",
+    "model": "Modelo",
+    "modelHint": "Con este modelo la IA rellena la columna, incluso cuando se rellena sola. Puedes elegir entre los modelos disponibles en el chat de IA.",
+    "modelDefault": "Modelo predeterminado del espacio de trabajo",
     "problems": {
       "type_unsupported": "La IA no puede rellenar este tipo de columna.",
       "preset_type": "Esta plantilla no es compatible con este tipo de columna.",
@@ -465,20 +468,31 @@
     "previewKept": "{count, plural, one {Una celda con valor se mantendrá como está.} many {# celdas con valor se mantendrán como están.} other {# celdas con valor se mantendrán como están.}}",
     "previewForbidden": "{count, plural, one {No tienes permiso para modificar una fila.} many {No tienes permiso para modificar # filas.} other {No tienes permiso para modificar # filas.}}",
     "costHint": "Cada celda supone una llamada al modelo y aparecerá en el informe de uso.",
+    "fillModel": "Modelo",
+    "fillModelHint": "Se aplica a esta ejecución. El modelo que rellena habitualmente la columna se define en sus instrucciones de IA.",
     "start": "{count, plural, =0 {Rellenar} one {Rellenar una celda} many {Rellenar # celdas} other {Rellenar # celdas}}",
     "markPending": "La IA está rellenando esta celda.",
+    "markStarting": "Iniciando la IA…",
+    "startFailed": "No se pudo iniciar la IA: {reason}",
+    "nothing": {
+      "active": "Esta celda ya se está rellenando ahora mismo.",
+      "forbidden": "No tienes permiso para modificar esta fila.",
+      "notAiValue": "La celda tiene un valor introducido manualmente que la IA no sobrescribe. Vacía la celda o rellena la columna con «Todas las celdas, incluidos los valores introducidos».",
+      "other": "No había nada que rellenar aquí."
+    },
     "markFilled": "Rellenado por la IA el {when}.",
     "markFailed": "La IA no pudo rellenar esta celda el {when}: {reason}",
     "markEmpty": "La IA no encontró nada adecuado el {when}.",
     "fillCell": "Rellenar con IA",
     "fillAgain": "Haz clic para volver a rellenar.",
-    "progress": "{name}: {done} de {total} celdas",
+    "progress": "{name}: {done} de {total} celdas, con {model}",
     "progressLabel": "Progreso al rellenar {name}",
     "cancelRun": "Cancelar",
     "errors": {
       "model_failed": "La llamada al modelo ha fallado.",
       "key_refused": "El proveedor ha rechazado la clave que paga la ejecución.",
       "key_unreadable": "No se puede leer la clave de este espacio de trabajo.",
+      "model_refused": "El proveedor no ofrece este modelo, por lo general porque la configuración de la cuenta de OpenRouter lo excluye (barreras de seguridad o política de datos). Puedes elegir otro modelo en las instrucciones de IA de la columna.",
       "answer_unreadable": "La respuesta del modelo no era legible.",
       "answer_invalid": "La respuesta no coincide con el tipo de columna.",
       "option_unknown": "La respuesta indica una opción que no existe.",
@@ -493,7 +507,7 @@
       "timed_out": "Se agotó el tiempo de la ejecución.",
       "run_ended": "La ejecución finalizó antes."
     },
-    "openCells": "{name}: {count, plural, one {No se ha rellenado una celda.} many {No se han rellenado # celdas.} other {No se han rellenado # celdas.}}",
+    "openCells": "{name}: {count, plural, one {Una celda no se rellenó.} many {# celdas no se rellenaron.} other {# celdas no se rellenaron.}} Modelo: {model}",
     "retryRun": "Reintentar",
     "dismiss": "Ocultar"
   }

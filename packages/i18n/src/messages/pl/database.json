@@ -434,6 +434,9 @@
       "on_change": "Dla nowych wierszy i przy zmianie ich zawartości"
     },
     "autoFillHint": "Automatycznie AI uzupełnia tylko puste komórki oraz własne wartości — nigdy wartości wpisanych ręcznie. Każde wykonanie zużywa limit zapytań AI.",
+    "model": "Model",
+    "modelHint": "Tym modelem AI wypełnia kolumnę, nawet gdy wypełnia się automatycznie. Do wyboru są modele oferowane również na czacie AI.",
+    "modelDefault": "Domyślny model obszaru roboczego",
     "problems": {
       "type_unsupported": "AI nie może wypełnić tego typu kolumny.",
       "preset_type": "Ten szablon nie pasuje do tego typu kolumny.",
@@ -465,20 +468,31 @@
     "previewKept": "{count, plural, one {Jedna komórka z wartością pozostanie bez zmian.} few {# komórki z wartością pozostaną bez zmian.} many {# komórek z wartością pozostanie bez zmian.} other {# komórki z wartością pozostanie bez zmian.}}",
     "previewForbidden": "{count, plural, one {Nie masz uprawnień do edycji jednego wiersza.} few {Nie masz uprawnień do edycji # wierszy.} many {Nie masz uprawnień do edycji # wierszy.} other {Nie masz uprawnień do edycji # wiersza.}}",
     "costHint": "Każda komórka to jedno wywołanie modelu, które pojawi się w raporcie użycia.",
+    "fillModel": "Model",
+    "fillModelHint": "Dotyczy tego uruchomienia. To, jaki model wypełnia kolumnę zazwyczaj, określa jej instrukcja AI.",
     "start": "{count, plural, =0 {Wypełnij} one {Wypełnij jedną komórkę} few {Wypełnij # komórki} many {Wypełnij # komórek} other {Wypełnij # komórki}}",
     "markPending": "AI wypełnia właśnie tę komórkę.",
+    "markStarting": "Uruchamianie AI…",
+    "startFailed": "Nie udało się uruchomić AI: {reason}",
+    "nothing": {
+      "active": "Ta komórka jest już właśnie wypełniana.",
+      "forbidden": "Nie masz uprawnień do edycji tego wiersza.",
+      "notAiValue": "Komórka zawiera wprowadzoną wartość, której AI nie zastępuje. Opróżnij komórkę lub wypełnij kolumnę opcją „Wszystkie komórki, w tym wprowadzone wartości”.",
+      "other": "Nie było tu nic do wypełnienia."
+    },
     "markFilled": "Wypełnione przez AI w dniu {when}.",
     "markFailed": "AI nie mogła wypełnić tej komórki w dniu {when}: {reason}",
     "markEmpty": "W dniu {when} AI nie znalazła nic pasującego.",
     "fillCell": "Wypełnij za pomocą AI",
     "fillAgain": "Kliknij, aby wypełnić ponownie.",
-    "progress": "{name}: {done} z {total} komórek",
+    "progress": "{name}: {done} z {total} komórek, model: {model}",
     "progressLabel": "Postęp wypełniania {name}",
     "cancelRun": "Anuluj",
     "errors": {
       "model_failed": "Wywołanie modelu nie powiodło się.",
       "key_refused": "Dostawca odrzucił klucz używany do opłacenia tego przebiegu.",
       "key_unreadable": "Nie można odczytać klucza tego obszaru roboczego.",
+      "model_refused": "Dostawca nie udostępnia tego modelu, najczęściej ze względu na ustawienia konta OpenRouter (guardrails lub zasady przetwarzania danych). Inny model wybierzesz w instrukcji AI kolumny.",
       "answer_unreadable": "Odpowiedź modelu była nieczytelna.",
       "answer_invalid": "Odpowiedź nie pasuje do typu kolumny.",
       "option_unknown": "Odpowiedź wskazuje opcję, która nie istnieje.",
@@ -493,7 +507,7 @@
       "timed_out": "Upłynął limit czasu dla tego przebiegu.",
       "run_ended": "Przebieg zakończył się wcześniej."
     },
-    "openCells": "{name}: {count, plural, one {Jedna komórka nie została wypełniona.} few {# komórki nie zostały wypełnione.} many {# komórek nie zostało wypełnionych.} other {# komórki nie zostało wypełnionych.}}",
+    "openCells": "{name}: {count, plural, one {Jedna komórka nie została wypełniona.} few {# komórki nie zostały wypełnione.} many {# komórek nie zostało wypełnionych.} other {# komórki nie zostało wypełnionych.}} Model: {model}",
     "retryRun": "Spróbuj ponownie",
     "dismiss": "Ukryj"
   }

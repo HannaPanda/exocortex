@@ -434,6 +434,9 @@
       "on_change": "Em novas linhas e quando o conteúdo for alterado"
     },
     "autoFillHint": "Automaticamente, a IA preenche apenas células vazias ou valores gerados por ela mesma, nunca um valor inserido manualmente. Cada execução consome o equivalente a uma consulta de IA.",
+    "model": "Modelo",
+    "modelHint": "A IA usa este modelo para preencher a coluna, mesmo no preenchimento automático. As opções disponíveis são os modelos que o chat de IA também oferece.",
+    "modelDefault": "Modelo padrão do espaço de trabalho",
     "problems": {
       "type_unsupported": "A IA não pode preencher este tipo de coluna.",
       "preset_type": "Este modelo não é compatível com este tipo de coluna.",
@@ -465,20 +468,31 @@
     "previewKept": "{count, plural, one {Uma célula com valor permanece como está.} many {# células com valor permanecem como estão.} other {# células com valor permanecem como estão.}}",
     "previewForbidden": "{count, plural, one {Você não tem permissão para alterar uma linha.} many {Você não tem permissão para alterar # linhas.} other {Você não tem permissão para alterar # linhas.}}",
     "costHint": "Cada célula é uma chamada ao modelo e aparece no relatório de uso.",
+    "fillModel": "Modelo",
+    "fillModelHint": "Válido para esta execução. O modelo normalmente usado para preencher a coluna é definido nas instruções de IA dela.",
     "start": "{count, plural, =0 {Preencher} one {Preencher uma célula} many {Preencher # células} other {Preencher # células}}",
     "markPending": "A IA está preenchendo esta célula agora.",
+    "markStarting": "Iniciando a IA…",
+    "startFailed": "Não foi possível iniciar a IA: {reason}",
+    "nothing": {
+      "active": "Esta célula já está sendo preenchida agora.",
+      "forbidden": "Você não tem permissão para alterar esta linha.",
+      "notAiValue": "A célula contém um valor inserido manualmente que a IA não substitui. Limpe a célula ou preencha a coluna com “Todas as células, incluindo valores inseridos”.",
+      "other": "Não havia nada para preencher aqui."
+    },
     "markFilled": "Preenchido pela IA em {when}.",
     "markFailed": "A IA não conseguiu preencher esta célula em {when}: {reason}",
     "markEmpty": "A IA não encontrou nada correspondente em {when}.",
     "fillCell": "Preencher com IA",
     "fillAgain": "Clique para preencher novamente.",
-    "progress": "{name}: {done} de {total} células",
+    "progress": "{name}: {done} de {total} células, com {model}",
     "progressLabel": "Progresso do preenchimento de {name}",
     "cancelRun": "Cancelar",
     "errors": {
       "model_failed": "A chamada ao modelo falhou.",
       "key_refused": "O provedor recusou a chave usada para custear a execução.",
       "key_unreadable": "Não é possível ler a chave deste espaço de trabalho.",
+      "model_refused": "O provedor não disponibiliza este modelo, geralmente porque as configurações da conta do OpenRouter o excluem (guardrails ou política de dados). Você pode escolher outro modelo nas instruções de IA da coluna.",
       "answer_unreadable": "A resposta do modelo não pôde ser lida.",
       "answer_invalid": "A resposta não é compatível com o tipo da coluna.",
       "option_unknown": "A resposta indica uma opção que não existe.",
@@ -493,7 +507,7 @@
       "timed_out": "O tempo da execução acabou.",
       "run_ended": "A execução terminou antes."
     },
-    "openCells": "{name}: {count, plural, one {Uma célula não foi preenchida.} many {# de células não foram preenchidas.} other {# células não foram preenchidas.}}",
+    "openCells": "{name}: {count, plural, one {Uma célula não foi preenchida.} many {# células não foram preenchidas.} other {# células não foram preenchidas.}} Modelo: {model}",
     "retryRun": "Tentar novamente",
     "dismiss": "Ocultar"
   }

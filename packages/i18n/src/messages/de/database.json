@@ -434,6 +434,9 @@
       "on_change": "Bei neuen Zeilen und wenn sich ihr Inhalt ändert"
     },
     "autoFillHint": "Von selbst füllt die KI nur leere Zellen und ihre eigenen Werte, nie einen Wert, den jemand eingetragen hat. Jeder Durchgang kostet wie ein KI-Lauf.",
+    "model": "Modell",
+    "modelHint": "Mit diesem Modell füllt die KI die Spalte, auch wenn sie sich selbst füllt. Zur Wahl stehen die Modelle, die dir auch der KI-Chat anbietet.",
+    "modelDefault": "Standardmodell des Arbeitsbereichs",
     "problems": {
       "type_unsupported": "Diese Art von Spalte kann die KI nicht ausfüllen.",
       "preset_type": "Diese Vorlage passt nicht zu dieser Art von Spalte.",
@@ -465,20 +468,31 @@
     "previewKept": "{count, plural, one {Eine Zelle mit Wert bleibt, wie sie ist.} other {# Zellen mit Wert bleiben, wie sie sind.}}",
     "previewForbidden": "{count, plural, one {Eine Zeile darfst du nicht ändern.} other {# Zeilen darfst du nicht ändern.}}",
     "costHint": "Jede Zelle ist ein Aufruf des Modells und erscheint im Nutzungsbericht.",
+    "fillModel": "Modell",
+    "fillModelHint": "Gilt für diesen Durchgang. Welches Modell die Spalte sonst füllt, steht in ihrer KI-Anweisung.",
     "start": "{count, plural, =0 {Ausfüllen} one {Eine Zelle ausfüllen} other {# Zellen ausfüllen}}",
     "markPending": "Die KI füllt diese Zelle gerade aus.",
+    "markStarting": "Die KI wird gestartet …",
+    "startFailed": "Die KI konnte nicht starten: {reason}",
+    "nothing": {
+      "active": "Diese Zelle wird gerade schon ausgefüllt.",
+      "forbidden": "Diese Zeile darfst du nicht ändern.",
+      "notAiValue": "Die Zelle hat einen eingetragenen Wert, den die KI nicht ersetzt. Leere die Zelle oder fülle die Spalte mit „Alle Zellen, auch eingetragene Werte“ aus.",
+      "other": "Hier gab es nichts auszufüllen."
+    },
     "markFilled": "Von der KI ausgefüllt am {when}.",
     "markFailed": "Die KI konnte diese Zelle am {when} nicht ausfüllen: {reason}",
     "markEmpty": "Die KI hat am {when} nichts Passendes gefunden.",
     "fillCell": "Mit KI ausfüllen",
     "fillAgain": "Klicke, um neu auszufüllen.",
-    "progress": "{name}: {done} von {total} Zellen",
+    "progress": "{name}: {done} von {total} Zellen, mit {model}",
     "progressLabel": "Fortschritt beim Ausfüllen von {name}",
     "cancelRun": "Abbrechen",
     "errors": {
       "model_failed": "Der Aufruf des Modells ist fehlgeschlagen.",
       "key_refused": "Der Anbieter hat den Schlüssel abgelehnt, der den Lauf bezahlt.",
       "key_unreadable": "Der Schlüssel dieses Arbeitsbereichs lässt sich nicht lesen.",
+      "model_refused": "Der Anbieter liefert dieses Modell nicht aus, meist weil die Einstellungen des OpenRouter-Kontos es ausschließen (Guardrails oder Datenrichtlinie). Ein anderes Modell wählst du in der KI-Anweisung der Spalte.",
       "answer_unreadable": "Die Antwort des Modells war nicht lesbar.",
       "answer_invalid": "Die Antwort passt nicht zur Art der Spalte.",
       "option_unknown": "Die Antwort nennt eine Option, die es nicht gibt.",
@@ -493,7 +507,7 @@
       "timed_out": "Die Zeit für den Durchgang war um.",
       "run_ended": "Der Durchgang endete vorher."
     },
-    "openCells": "{name}: {count, plural, one {Eine Zelle wurde nicht ausgefüllt.} other {# Zellen wurden nicht ausgefüllt.}}",
+    "openCells": "{name}: {count, plural, one {Eine Zelle wurde nicht ausgefüllt.} other {# Zellen wurden nicht ausgefüllt.}} Modell: {model}",
     "retryRun": "Noch einmal versuchen",
     "dismiss": "Ausblenden"
   }

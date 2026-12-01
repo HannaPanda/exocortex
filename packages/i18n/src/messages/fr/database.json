@@ -434,6 +434,9 @@
       "on_change": "Pour les nouvelles lignes et lorsque leur contenu change"
     },
     "autoFillHint": "Automatiquement, l’IA ne remplit que les cellules vides et ses propres valeurs, jamais une valeur saisie manuellement. Chaque passage est facturé comme une exécution d’IA.",
+    "model": "Modèle",
+    "modelHint": "L’IA utilise ce modèle pour remplir la colonne, y compris lors du remplissage automatique. Tu as le choix entre les modèles également proposés dans le chat IA.",
+    "modelDefault": "Modèle par défaut de l’espace de travail",
     "problems": {
       "type_unsupported": "L’IA ne peut pas remplir ce type de colonne.",
       "preset_type": "Ce modèle ne convient pas à ce type de colonne.",
@@ -465,20 +468,31 @@
     "previewKept": "{count, plural, one {Une cellule déjà remplie reste inchangée.} many {# cellules déjà remplies restent inchangées.} other {# cellules déjà remplies restent inchangées.}}",
     "previewForbidden": "{count, plural, one {Tu ne peux pas modifier une ligne.} many {Tu ne peux pas modifier # lignes.} other {Tu ne peux pas modifier # lignes.}}",
     "costHint": "Chaque cellule correspond à un appel au modèle et apparaît dans le rapport d’utilisation.",
+    "fillModel": "Modèle",
+    "fillModelHint": "S’applique à ce passage. Le modèle qui remplit habituellement la colonne est défini dans son instruction IA.",
     "start": "{count, plural, =0 {Remplir} one {Remplir une cellule} many {Remplir # cellules} other {Remplir # cellules}}",
     "markPending": "L’IA remplit cette cellule en ce moment.",
+    "markStarting": "Démarrage de l’IA…",
+    "startFailed": "L’IA n’a pas pu démarrer : {reason}",
+    "nothing": {
+      "active": "Cette cellule est déjà en cours de remplissage.",
+      "forbidden": "Tu n’as pas le droit de modifier cette ligne.",
+      "notAiValue": "La cellule contient une valeur saisie que l’IA ne remplace pas. Vide la cellule ou remplis la colonne avec « Toutes les cellules, y compris les valeurs saisies ».",
+      "other": "Il n’y avait rien à remplir ici."
+    },
     "markFilled": "Rempli par l’IA le {when}.",
     "markFailed": "L’IA n’a pas pu remplir cette cellule le {when} : {reason}",
     "markEmpty": "L’IA n’a rien trouvé de pertinent le {when}.",
     "fillCell": "Remplir avec l’IA",
     "fillAgain": "Clique pour remplir à nouveau.",
-    "progress": "{name} : {done} sur {total} cellules",
+    "progress": "{name} : {done} sur {total} cellules, avec {model}",
     "progressLabel": "Progression du remplissage de {name}",
     "cancelRun": "Annuler",
     "errors": {
       "model_failed": "L’appel au modèle a échoué.",
       "key_refused": "Le fournisseur a refusé la clé qui finance l’exécution.",
       "key_unreadable": "Impossible de lire la clé de cet espace de travail.",
+      "model_refused": "Le fournisseur ne fournit pas ce modèle, le plus souvent parce que les paramètres du compte OpenRouter l’excluent (garde-fous ou politique de données). Tu peux choisir un autre modèle dans l’instruction IA de la colonne.",
       "answer_unreadable": "La réponse du modèle est illisible.",
       "answer_invalid": "La réponse ne correspond pas au type de colonne.",
       "option_unknown": "La réponse mentionne une option inexistante.",
@@ -493,7 +507,7 @@
       "timed_out": "Le délai imparti pour l’exécution est écoulé.",
       "run_ended": "L’exécution s’est arrêtée prématurément."
     },
-    "openCells": "{name} : {count, plural, one {Une cellule n’a pas été remplie.} many {# de cellules n’ont pas été remplies.} other {# cellules n’ont pas été remplies.}}",
+    "openCells": "{name} : {count, plural, one {Une cellule n’a pas été remplie.} many {# de cellules n’ont pas été remplies.} other {# cellules n’ont pas été remplies.}} Modèle : {model}",
     "retryRun": "Réessayer",
     "dismiss": "Masquer"
   }

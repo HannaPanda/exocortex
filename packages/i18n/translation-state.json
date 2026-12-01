@@ -5584,6 +5584,10 @@
       "source": "8d736d5a997ecfdc",
       "output": "8816a6540df0521e"
     },
+    "database.aiFill.errors.model_refused": {
+      "source": "2bab5226b49f12fe",
+      "output": "4d0bc465323c564e"
+    },
     "database.aiFill.errors.not_ai_value": {
       "source": "515ecfed7c96e50c",
       "output": "2db86f9dcd3f8900"
@@ -5636,6 +5640,14 @@
       "source": "13ed559575bd03d7",
       "output": "f3b08ac9aea597ae"
     },
+    "database.aiFill.fillModel": {
+      "source": "ff461e69984d7e2f",
+      "output": "5e2c614c23f02239"
+    },
+    "database.aiFill.fillModelHint": {
+      "source": "eac55b4de23e42fe",
+      "output": "ebf5af6404bcebd9"
+    },
     "database.aiFill.fillTitle": {
       "source": "0daeb9e06471f530",
       "output": "e95a648c410ab600"
@@ -5668,6 +5680,10 @@
       "source": "8068dc4d004d6a28",
       "output": "fbf53b6e59d074de"
     },
+    "database.aiFill.markStarting": {
+      "source": "0c4e95a5219dd71f",
+      "output": "e71996ae0d445ee8"
+    },
     "database.aiFill.mode": {
       "source": "43578f91c932ba27",
       "output": "9f35fd784947997b"
@@ -5684,6 +5700,18 @@
       "source": "49646787d0b069f5",
       "output": "9f7a060b0613b735"
     },
+    "database.aiFill.model": {
+      "source": "ff461e69984d7e2f",
+      "output": "5e2c614c23f02239"
+    },
+    "database.aiFill.modelDefault": {
+      "source": "83726b3478d48993",
+      "output": "f55b1af2c0b4518c"
+    },
+    "database.aiFill.modelHint": {
+      "source": "5318bdd5ef867adc",
+      "output": "b91ce3d85cd41588"
+    },
     "database.aiFill.modes.empty_only": {
       "source": "16fcf5a03d2e26d9",
       "output": "31146bb1f9fefe01"
@@ -5696,9 +5724,25 @@
       "source": "465481ce851b1c5a",
       "output": "13b458c58259e424"
     },
+    "database.aiFill.nothing.active": {
+      "source": "ead7b5086fdff13d",
+      "output": "604ba6874c6a98b5"
+    },
+    "database.aiFill.nothing.forbidden": {
+      "source": "b10096a6f50a4042",
+      "output": "0f4946a91acefc4f"
+    },
+    "database.aiFill.nothing.notAiValue": {
+      "source": "3c4b6a9ec7aaef64",
+      "output": "c1fe27207187a020"
+    },
+    "database.aiFill.nothing.other": {
+      "source": "9b8061239b23987c",
+      "output": "1cb9babf0769798a"
+    },
     "database.aiFill.openCells": {
-      "source": "df9b037f0eb17f13",
-      "output": "2265cbc5e92eaa7f"
+      "source": "3ae02ad707b50f2a",
+      "output": "d3372239702b64f2"
     },
     "database.aiFill.preset": {
       "source": "697cf59a6265909a",
@@ -5777,8 +5821,8 @@
       "output": "00afcf45af5696bd"
     },
     "database.aiFill.progress": {
-      "source": "2f800f0400b785de",
-      "output": "f127df3cc2f6a765"
+      "source": "2badc71507a8b377",
+      "output": "8cc396e794e00e78"
     },
     "database.aiFill.progressLabel": {
       "source": "e314a3de2c02fcee",
@@ -5803,6 +5847,10 @@
     "database.aiFill.start": {
       "source": "59bb1d26aa76c8fb",
       "output": "5670d86f37b345ce"
+    },
+    "database.aiFill.startFailed": {
+      "source": "251b8207010ca25c",
+      "output": "aadb4bafdf584960"
     },
     "database.aiFill.targetLanguage": {
       "source": "adadf8178c43b100",
@@ -14233,8 +14281,8 @@
       "output": "eb76b9a952676b9d"
     },
     "features.datenbank-ki-spalten.details.p3": {
-      "source": "2f37fa50412342ac",
-      "output": "61c8def890882c19"
+      "source": "1f9697a5ec05ec48",
+      "output": "0fa4a3223fff02fe"
     },
     "features.datenbank-ki-spalten.details.p4": {
       "source": "89bc8af9a3f85b99",
@@ -33194,6 +33242,10 @@
       "source": "8d736d5a997ecfdc",
       "output": "d85207cce785c132"
     },
+    "database.aiFill.errors.model_refused": {
+      "source": "2bab5226b49f12fe",
+      "output": "3fdfeba1e0ccfa5f"
+    },
     "database.aiFill.errors.not_ai_value": {
       "source": "515ecfed7c96e50c",
       "output": "2ef7f1eb8004c31d"
@@ -33246,6 +33298,14 @@
       "source": "13ed559575bd03d7",
       "output": "980eff9bd494ffaf"
     },
+    "database.aiFill.fillModel": {
+      "source": "ff461e69984d7e2f",
+      "output": "a5ab3212dad17406"
+    },
+    "database.aiFill.fillModelHint": {
+      "source": "eac55b4de23e42fe",
+      "output": "64d5b59bdda2a67d"
+    },
     "database.aiFill.fillTitle": {
       "source": "0daeb9e06471f530",
       "output": "27b2178e7c7be3cc"
@@ -33278,6 +33338,10 @@
       "source": "8068dc4d004d6a28",
       "output": "a4df16d65b41ef0a"
     },
+    "database.aiFill.markStarting": {
+      "source": "0c4e95a5219dd71f",
+      "output": "98d53e0fadf1fad8"
+    },
     "database.aiFill.mode": {
       "source": "43578f91c932ba27",
       "output": "ba424b3b68174294"
@@ -33294,6 +33358,18 @@
       "source": "49646787d0b069f5",
       "output": "1075cb8d738ec1d6"
     },
+    "database.aiFill.model": {
+      "source": "ff461e69984d7e2f",
+      "output": "a5ab3212dad17406"
+    },
+    "database.aiFill.modelDefault": {
+      "source": "83726b3478d48993",
+      "output": "e07cd884e58d62f9"
+    },
+    "database.aiFill.modelHint": {
+      "source": "5318bdd5ef867adc",
+      "output": "daf057da20597c55"
+    },
     "database.aiFill.modes.empty_only": {
       "source": "16fcf5a03d2e26d9",
       "output": "1db6370b4dab6092"
@@ -33306,9 +33382,25 @@
       "source": "465481ce851b1c5a",
       "output": "4b2d9d4a4015348a"
     },
+    "database.aiFill.nothing.active": {
+      "source": "ead7b5086fdff13d",
+      "output": "2e31ebaa08c70b9b"
+    },
+    "database.aiFill.nothing.forbidden": {
+      "source": "b10096a6f50a4042",
+      "output": "ecd8a28b98fe53f8"
+    },
+    "database.aiFill.nothing.notAiValue": {
+      "source": "3c4b6a9ec7aaef64",
+      "output": "6a7f9810baf694b8"
+    },
+    "database.aiFill.nothing.other": {
+      "source": "9b8061239b23987c",
+      "output": "78352c775da69d6f"
+    },
     "database.aiFill.openCells": {
-      "source": "df9b037f0eb17f13",
-      "output": "5ec919e50bf56809"
+      "source": "3ae02ad707b50f2a",
+      "output": "ea89d2b5a1c051a1"
     },
     "database.aiFill.preset": {
       "source": "697cf59a6265909a",
@@ -33387,8 +33479,8 @@
       "output": "234d32f9ac063c7b"
     },
     "database.aiFill.progress": {
-      "source": "2f800f0400b785de",
-      "output": "aaaf32fe587d9ef1"
+      "source": "2badc71507a8b377",
+      "output": "7aae2b2a5af27b0e"
     },
     "database.aiFill.progressLabel": {
       "source": "e314a3de2c02fcee",
@@ -33413,6 +33505,10 @@
     "database.aiFill.start": {
       "source": "59bb1d26aa76c8fb",
       "output": "8aa81f3b4fb542f7"
+    },
+    "database.aiFill.startFailed": {
+      "source": "251b8207010ca25c",
+      "output": "757071fed31cbd25"
     },
     "database.aiFill.targetLanguage": {
       "source": "adadf8178c43b100",
@@ -41843,8 +41939,8 @@
       "output": "a9ac82d9691b462b"
     },
     "features.datenbank-ki-spalten.details.p3": {
-      "source": "2f37fa50412342ac",
-      "output": "92aece56d38ac505"
+      "source": "1f9697a5ec05ec48",
+      "output": "46d4856a174fb219"
     },
     "features.datenbank-ki-spalten.details.p4": {
       "source": "89bc8af9a3f85b99",
@@ -60804,6 +60900,10 @@
       "source": "8d736d5a997ecfdc",
       "output": "099772fd8d2b8d71"
     },
+    "database.aiFill.errors.model_refused": {
+      "source": "2bab5226b49f12fe",
+      "output": "7ddb0ec37faf9b3f"
+    },
     "database.aiFill.errors.not_ai_value": {
       "source": "515ecfed7c96e50c",
       "output": "bd56398202614cae"
@@ -60856,6 +60956,14 @@
       "source": "13ed559575bd03d7",
       "output": "0e6f92756e08fcc3"
     },
+    "database.aiFill.fillModel": {
+      "source": "ff461e69984d7e2f",
+      "output": "e61bbb839ef8d8cb"
+    },
+    "database.aiFill.fillModelHint": {
+      "source": "eac55b4de23e42fe",
+      "output": "5370bb5a770d1737"
+    },
     "database.aiFill.fillTitle": {
       "source": "0daeb9e06471f530",
       "output": "6796f221b34e2144"
@@ -60888,6 +60996,10 @@
       "source": "8068dc4d004d6a28",
       "output": "b28fd1422ca997a2"
     },
+    "database.aiFill.markStarting": {
+      "source": "0c4e95a5219dd71f",
+      "output": "14439dc55cef5042"
+    },
     "database.aiFill.mode": {
       "source": "43578f91c932ba27",
       "output": "a155db412f459f31"
@@ -60904,6 +61016,18 @@
       "source": "49646787d0b069f5",
       "output": "1ed06ef22cec12cf"
     },
+    "database.aiFill.model": {
+      "source": "ff461e69984d7e2f",
+      "output": "e61bbb839ef8d8cb"
+    },
+    "database.aiFill.modelDefault": {
+      "source": "83726b3478d48993",
+      "output": "f72106b0f942bb08"
+    },
+    "database.aiFill.modelHint": {
+      "source": "5318bdd5ef867adc",
+      "output": "4b08b88f1c541016"
+    },
     "database.aiFill.modes.empty_only": {
       "source": "16fcf5a03d2e26d9",
       "output": "9f821d3ceb5b38dd"
@@ -60916,9 +61040,25 @@
       "source": "465481ce851b1c5a",
       "output": "196a7462020b364c"
     },
+    "database.aiFill.nothing.active": {
+      "source": "ead7b5086fdff13d",
+      "output": "1bf21cbd9daa0f35"
+    },
+    "database.aiFill.nothing.forbidden": {
+      "source": "b10096a6f50a4042",
+      "output": "27fbe3cdbfdf43dc"
+    },
+    "database.aiFill.nothing.notAiValue": {
+      "source": "3c4b6a9ec7aaef64",
+      "output": "a21200107dbcc5eb"
+    },
+    "database.aiFill.nothing.other": {
+      "source": "9b8061239b23987c",
+      "output": "012639dc17dbeaf7"
+    },
     "database.aiFill.openCells": {
-      "source": "df9b037f0eb17f13",
-      "output": "75683e8726c9dde4"
+      "source": "3ae02ad707b50f2a",
+      "output": "0e946e75c967b307"
     },
     "database.aiFill.preset": {
       "source": "697cf59a6265909a",
@@ -60997,8 +61137,8 @@
       "output": "a098f272d8d0e0d2"
     },
     "database.aiFill.progress": {
-      "source": "2f800f0400b785de",
-      "output": "f9165127668cce10"
+      "source": "2badc71507a8b377",
+      "output": "24947a90e0d4bc34"
     },
     "database.aiFill.progressLabel": {
       "source": "e314a3de2c02fcee",
@@ -61023,6 +61163,10 @@
     "database.aiFill.start": {
       "source": "59bb1d26aa76c8fb",
       "output": "cebaecb9fbc15789"
+    },
+    "database.aiFill.startFailed": {
+      "source": "251b8207010ca25c",
+      "output": "e485a96aeaf7e102"
     },
     "database.aiFill.targetLanguage": {
       "source": "adadf8178c43b100",
@@ -69453,8 +69597,8 @@
       "output": "5cf53353634cb703"
     },
     "features.datenbank-ki-spalten.details.p3": {
-      "source": "2f37fa50412342ac",
-      "output": "f7c86cb6eebaaa28"
+      "source": "1f9697a5ec05ec48",
+      "output": "44fcd27cc6a4e94a"
     },
     "features.datenbank-ki-spalten.details.p4": {
       "source": "89bc8af9a3f85b99",
@@ -88414,6 +88558,10 @@
       "source": "8d736d5a997ecfdc",
       "output": "cd4e60b894a9c827"
     },
+    "database.aiFill.errors.model_refused": {
+      "source": "2bab5226b49f12fe",
+      "output": "47aef627cbfb4a88"
+    },
     "database.aiFill.errors.not_ai_value": {
       "source": "515ecfed7c96e50c",
       "output": "e60ee9ff44d6f4ee"
@@ -88466,6 +88614,14 @@
       "source": "13ed559575bd03d7",
       "output": "e85f1dab3bac1bb9"
     },
+    "database.aiFill.fillModel": {
+      "source": "ff461e69984d7e2f",
+      "output": "90c2d339a9d57c99"
+    },
+    "database.aiFill.fillModelHint": {
+      "source": "eac55b4de23e42fe",
+      "output": "992d453f568f6d0d"
+    },
     "database.aiFill.fillTitle": {
       "source": "0daeb9e06471f530",
       "output": "103acf83f5181803"
@@ -88498,6 +88654,10 @@
       "source": "8068dc4d004d6a28",
       "output": "55729195fba5f41a"
     },
+    "database.aiFill.markStarting": {
+      "source": "0c4e95a5219dd71f",
+      "output": "8185b36c521c60c5"
+    },
     "database.aiFill.mode": {
       "source": "43578f91c932ba27",
       "output": "e067c21796bfbf3d"
@@ -88514,6 +88674,18 @@
       "source": "49646787d0b069f5",
       "output": "8cff8a944613f677"
     },
+    "database.aiFill.model": {
+      "source": "ff461e69984d7e2f",
+      "output": "90c2d339a9d57c99"
+    },
+    "database.aiFill.modelDefault": {
+      "source": "83726b3478d48993",
+      "output": "b782a5db1572a223"
+    },
+    "database.aiFill.modelHint": {
+      "source": "5318bdd5ef867adc",
+      "output": "f7c57512e92b7317"
+    },
     "database.aiFill.modes.empty_only": {
       "source": "16fcf5a03d2e26d9",
       "output": "6b180df3f384d41a"
@@ -88526,9 +88698,25 @@
       "source": "465481ce851b1c5a",
       "output": "fac83d9979ed19da"
     },
+    "database.aiFill.nothing.active": {
+      "source": "ead7b5086fdff13d",
+      "output": "4f745267ef35e085"
+    },
+    "database.aiFill.nothing.forbidden": {
+      "source": "b10096a6f50a4042",
+      "output": "f4c15b1807643299"
+    },
+    "database.aiFill.nothing.notAiValue": {
+      "source": "3c4b6a9ec7aaef64",
+      "output": "dc10a420bbe9b003"
+    },
+    "database.aiFill.nothing.other": {
+      "source": "9b8061239b23987c",
+      "output": "89a83827b51f76af"
+    },
     "database.aiFill.openCells": {
-      "source": "df9b037f0eb17f13",
-      "output": "797d4e015205f49d"
+      "source": "3ae02ad707b50f2a",
+      "output": "1f4cb43e23f3c3ae"
     },
     "database.aiFill.preset": {
       "source": "697cf59a6265909a",
@@ -88607,8 +88795,8 @@
       "output": "e80d3009853c4b23"
     },
     "database.aiFill.progress": {
-      "source": "2f800f0400b785de",
-      "output": "94e97301a6421140"
+      "source": "2badc71507a8b377",
+      "output": "7a44f7071b43133b"
     },
     "database.aiFill.progressLabel": {
       "source": "e314a3de2c02fcee",
@@ -88633,6 +88821,10 @@
     "database.aiFill.start": {
       "source": "59bb1d26aa76c8fb",
       "output": "81623963dd574dff"
+    },
+    "database.aiFill.startFailed": {
+      "source": "251b8207010ca25c",
+      "output": "64162c1ec00675b6"
     },
     "database.aiFill.targetLanguage": {
       "source": "adadf8178c43b100",
@@ -97063,8 +97255,8 @@
       "output": "cc868a6d953a3080"
     },
     "features.datenbank-ki-spalten.details.p3": {
-      "source": "2f37fa50412342ac",
-      "output": "1c5a28dc5ff44d00"
+      "source": "1f9697a5ec05ec48",
+      "output": "f553469f378cae0a"
     },
     "features.datenbank-ki-spalten.details.p4": {
       "source": "89bc8af9a3f85b99",
@@ -116024,6 +116216,10 @@
       "source": "8d736d5a997ecfdc",
       "output": "b8efc936a04ada06"
     },
+    "database.aiFill.errors.model_refused": {
+      "source": "2bab5226b49f12fe",
+      "output": "08248377ab10fbec"
+    },
     "database.aiFill.errors.not_ai_value": {
       "source": "515ecfed7c96e50c",
       "output": "cf91e48acf463340"
@@ -116076,6 +116272,14 @@
       "source": "13ed559575bd03d7",
       "output": "bca9d3b13887a27f"
     },
+    "database.aiFill.fillModel": {
+      "source": "ff461e69984d7e2f",
+      "output": "5e2c614c23f02239"
+    },
+    "database.aiFill.fillModelHint": {
+      "source": "eac55b4de23e42fe",
+      "output": "2e58ee6c997ddbf8"
+    },
     "database.aiFill.fillTitle": {
       "source": "0daeb9e06471f530",
       "output": "e5677f79eb25291e"
@@ -116108,6 +116312,10 @@
       "source": "8068dc4d004d6a28",
       "output": "3ad65b2f0f2be7d4"
     },
+    "database.aiFill.markStarting": {
+      "source": "0c4e95a5219dd71f",
+      "output": "9774cf9e887c9aba"
+    },
     "database.aiFill.mode": {
       "source": "43578f91c932ba27",
       "output": "8ebb0f29dc68f494"
@@ -116124,6 +116332,18 @@
       "source": "49646787d0b069f5",
       "output": "05ac7180ebf6ef92"
     },
+    "database.aiFill.model": {
+      "source": "ff461e69984d7e2f",
+      "output": "5e2c614c23f02239"
+    },
+    "database.aiFill.modelDefault": {
+      "source": "83726b3478d48993",
+      "output": "908aec039f44c0e2"
+    },
+    "database.aiFill.modelHint": {
+      "source": "5318bdd5ef867adc",
+      "output": "9fef1db1d436ff0f"
+    },
     "database.aiFill.modes.empty_only": {
       "source": "16fcf5a03d2e26d9",
       "output": "7628ca4690837ecf"
@@ -116136,9 +116356,25 @@
       "source": "465481ce851b1c5a",
       "output": "0c1b52d7b036ac24"
     },
+    "database.aiFill.nothing.active": {
+      "source": "ead7b5086fdff13d",
+      "output": "37b5d4e2c339b864"
+    },
+    "database.aiFill.nothing.forbidden": {
+      "source": "b10096a6f50a4042",
+      "output": "2de49acd770f9498"
+    },
+    "database.aiFill.nothing.notAiValue": {
+      "source": "3c4b6a9ec7aaef64",
+      "output": "3c4f7ea7a68c8357"
+    },
+    "database.aiFill.nothing.other": {
+      "source": "9b8061239b23987c",
+      "output": "c48b97a65a289e5e"
+    },
     "database.aiFill.openCells": {
-      "source": "df9b037f0eb17f13",
-      "output": "9883c44c5d14c357"
+      "source": "3ae02ad707b50f2a",
+      "output": "78859c0a1da1c1b0"
     },
     "database.aiFill.preset": {
       "source": "697cf59a6265909a",
@@ -116217,8 +116453,8 @@
       "output": "84f2fd6d341d8dd7"
     },
     "database.aiFill.progress": {
-      "source": "2f800f0400b785de",
-      "output": "b7ac344c38e6ad50"
+      "source": "2badc71507a8b377",
+      "output": "1cbca3fb769415a1"
     },
     "database.aiFill.progressLabel": {
       "source": "e314a3de2c02fcee",
@@ -116243,6 +116479,10 @@
     "database.aiFill.start": {
       "source": "59bb1d26aa76c8fb",
       "output": "e828b84e0b31b7a6"
+    },
+    "database.aiFill.startFailed": {
+      "source": "251b8207010ca25c",
+      "output": "9c32a510403b88ba"
     },
     "database.aiFill.targetLanguage": {
       "source": "adadf8178c43b100",
@@ -124673,8 +124913,8 @@
       "output": "85acbbb4321328f1"
     },
     "features.datenbank-ki-spalten.details.p3": {
-      "source": "2f37fa50412342ac",
-      "output": "92f8658d163c708a"
+      "source": "1f9697a5ec05ec48",
+      "output": "d6a407052bc07b67"
     },
     "features.datenbank-ki-spalten.details.p4": {
       "source": "89bc8af9a3f85b99",
@@ -143634,6 +143874,10 @@
       "source": "8d736d5a997ecfdc",
       "output": "7889e404d5754045"
     },
+    "database.aiFill.errors.model_refused": {
+      "source": "2bab5226b49f12fe",
+      "output": "9509ac288ef3e7dd"
+    },
     "database.aiFill.errors.not_ai_value": {
       "source": "515ecfed7c96e50c",
       "output": "a71e2ea826c210e7"
@@ -143686,6 +143930,14 @@
       "source": "13ed559575bd03d7",
       "output": "08561c7918c00d90"
     },
+    "database.aiFill.fillModel": {
+      "source": "ff461e69984d7e2f",
+      "output": "5e2c614c23f02239"
+    },
+    "database.aiFill.fillModelHint": {
+      "source": "eac55b4de23e42fe",
+      "output": "2e4809259d174993"
+    },
     "database.aiFill.fillTitle": {
       "source": "0daeb9e06471f530",
       "output": "1818d6802c40f86a"
@@ -143718,6 +143970,10 @@
       "source": "8068dc4d004d6a28",
       "output": "44b1d36c0d3e5d29"
     },
+    "database.aiFill.markStarting": {
+      "source": "0c4e95a5219dd71f",
+      "output": "2e5682ec867443e6"
+    },
     "database.aiFill.mode": {
       "source": "43578f91c932ba27",
       "output": "9f2ae362652a6144"
@@ -143734,6 +143990,18 @@
       "source": "49646787d0b069f5",
       "output": "62de4513a73fdc1d"
     },
+    "database.aiFill.model": {
+      "source": "ff461e69984d7e2f",
+      "output": "5e2c614c23f02239"
+    },
+    "database.aiFill.modelDefault": {
+      "source": "83726b3478d48993",
+      "output": "3482f9403bbca68d"
+    },
+    "database.aiFill.modelHint": {
+      "source": "5318bdd5ef867adc",
+      "output": "3d1584d30cacea8e"
+    },
     "database.aiFill.modes.empty_only": {
       "source": "16fcf5a03d2e26d9",
       "output": "7ccd62658fbd5053"
@@ -143746,9 +144014,25 @@
       "source": "465481ce851b1c5a",
       "output": "c19ad1bebfcebffd"
     },
+    "database.aiFill.nothing.active": {
+      "source": "ead7b5086fdff13d",
+      "output": "edd30b09a3714dc6"
+    },
+    "database.aiFill.nothing.forbidden": {
+      "source": "b10096a6f50a4042",
+      "output": "b44effdf4a1e3f54"
+    },
+    "database.aiFill.nothing.notAiValue": {
+      "source": "3c4b6a9ec7aaef64",
+      "output": "5c122295fc4add1b"
+    },
+    "database.aiFill.nothing.other": {
+      "source": "9b8061239b23987c",
+      "output": "76028284c9a6f9ac"
+    },
     "database.aiFill.openCells": {
-      "source": "df9b037f0eb17f13",
-      "output": "8d57f5ec6be26df2"
+      "source": "3ae02ad707b50f2a",
+      "output": "4e57f8e0590e2558"
     },
     "database.aiFill.preset": {
       "source": "697cf59a6265909a",
@@ -143827,8 +144111,8 @@
       "output": "bb616d038c4b0756"
     },
     "database.aiFill.progress": {
-      "source": "2f800f0400b785de",
-      "output": "26229f4afc378212"
+      "source": "2badc71507a8b377",
+      "output": "8153638013d5c158"
     },
     "database.aiFill.progressLabel": {
       "source": "e314a3de2c02fcee",
@@ -143853,6 +144137,10 @@
     "database.aiFill.start": {
       "source": "59bb1d26aa76c8fb",
       "output": "4b9b16eae5220a88"
+    },
+    "database.aiFill.startFailed": {
+      "source": "251b8207010ca25c",
+      "output": "08ae19acba193aac"
     },
     "database.aiFill.targetLanguage": {
       "source": "adadf8178c43b100",
@@ -152283,8 +152571,8 @@
       "output": "c9cad9a21aa17653"
     },
     "features.datenbank-ki-spalten.details.p3": {
-      "source": "2f37fa50412342ac",
-      "output": "13a17a2bf8630125"
+      "source": "1f9697a5ec05ec48",
+      "output": "885c7b7bfb2812ea"
     },
     "features.datenbank-ki-spalten.details.p4": {
       "source": "89bc8af9a3f85b99",
@@ -171244,6 +171532,10 @@
       "source": "8d736d5a997ecfdc",
       "output": "f9829e49ec23affc"
     },
+    "database.aiFill.errors.model_refused": {
+      "source": "2bab5226b49f12fe",
+      "output": "237ce399b4d49a3a"
+    },
     "database.aiFill.errors.not_ai_value": {
       "source": "515ecfed7c96e50c",
       "output": "fe7251122804a0a3"
@@ -171296,6 +171588,14 @@
       "source": "13ed559575bd03d7",
       "output": "3f0882b430e518a9"
     },
+    "database.aiFill.fillModel": {
+      "source": "ff461e69984d7e2f",
+      "output": "a5ab3212dad17406"
+    },
+    "database.aiFill.fillModelHint": {
+      "source": "eac55b4de23e42fe",
+      "output": "c42825c267c2d363"
+    },
     "database.aiFill.fillTitle": {
       "source": "0daeb9e06471f530",
       "output": "0fda0ee8c882fb61"
@@ -171328,6 +171628,10 @@
       "source": "8068dc4d004d6a28",
       "output": "1d6cbdf6aa72dc65"
     },
+    "database.aiFill.markStarting": {
+      "source": "0c4e95a5219dd71f",
+      "output": "f0ab25f5120984b3"
+    },
     "database.aiFill.mode": {
       "source": "43578f91c932ba27",
       "output": "04546183096d27e7"
@@ -171344,6 +171648,18 @@
       "source": "49646787d0b069f5",
       "output": "0067e73b58618879"
     },
+    "database.aiFill.model": {
+      "source": "ff461e69984d7e2f",
+      "output": "a5ab3212dad17406"
+    },
+    "database.aiFill.modelDefault": {
+      "source": "83726b3478d48993",
+      "output": "f51cabd9129a53c3"
+    },
+    "database.aiFill.modelHint": {
+      "source": "5318bdd5ef867adc",
+      "output": "ec8eaf95b5b9f0c0"
+    },
     "database.aiFill.modes.empty_only": {
       "source": "16fcf5a03d2e26d9",
       "output": "f1fc3ec5a8054029"
@@ -171356,9 +171672,25 @@
       "source": "465481ce851b1c5a",
       "output": "678e070ebb96283b"
     },
+    "database.aiFill.nothing.active": {
+      "source": "ead7b5086fdff13d",
+      "output": "1c7ba51d2f2eecd6"
+    },
+    "database.aiFill.nothing.forbidden": {
+      "source": "b10096a6f50a4042",
+      "output": "0b94946553603a02"
+    },
+    "database.aiFill.nothing.notAiValue": {
+      "source": "3c4b6a9ec7aaef64",
+      "output": "99851a39d9cc221d"
+    },
+    "database.aiFill.nothing.other": {
+      "source": "9b8061239b23987c",
+      "output": "a70c948337533629"
+    },
     "database.aiFill.openCells": {
-      "source": "df9b037f0eb17f13",
-      "output": "11803bcb9ef9e27d"
+      "source": "3ae02ad707b50f2a",
+      "output": "f9e0c74aefbd69e7"
     },
     "database.aiFill.preset": {
       "source": "697cf59a6265909a",
@@ -171437,8 +171769,8 @@
       "output": "436f4771466c6cc1"
     },
     "database.aiFill.progress": {
-      "source": "2f800f0400b785de",
-      "output": "2a5b769f95001051"
+      "source": "2badc71507a8b377",
+      "output": "7bfe13df1e7f09a3"
     },
     "database.aiFill.progressLabel": {
       "source": "e314a3de2c02fcee",
@@ -171463,6 +171795,10 @@
     "database.aiFill.start": {
       "source": "59bb1d26aa76c8fb",
       "output": "eb5fef401adc0ccf"
+    },
+    "database.aiFill.startFailed": {
+      "source": "251b8207010ca25c",
+      "output": "c5df06b2e26250df"
     },
     "database.aiFill.targetLanguage": {
       "source": "adadf8178c43b100",
@@ -179893,8 +180229,8 @@
       "output": "96000f498db81a97"
     },
     "features.datenbank-ki-spalten.details.p3": {
-      "source": "2f37fa50412342ac",
-      "output": "eed51fdaba4c4718"
+      "source": "1f9697a5ec05ec48",
+      "output": "7b9b441fe23d2772"
     },
     "features.datenbank-ki-spalten.details.p4": {
       "source": "89bc8af9a3f85b99",

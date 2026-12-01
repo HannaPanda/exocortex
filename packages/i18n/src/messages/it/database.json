@@ -434,6 +434,9 @@
       "on_change": "Per le nuove righe e quando il loro contenuto cambia"
     },
     "autoFillHint": "In automatico l’IA compila solo le celle vuote o i valori generati da essa, mai i valori inseriti manualmente. Ogni esecuzione consuma crediti IA.",
+    "model": "Modello",
+    "modelHint": "Con questo modello l’IA compila la colonna, anche quando si compila da sola. Puoi scegliere tra i modelli disponibili anche nella chat IA.",
+    "modelDefault": "Modello predefinito dell’area di lavoro",
     "problems": {
       "type_unsupported": "L’IA non può compilare questo tipo di colonna.",
       "preset_type": "Questo modello non è compatibile con questo tipo di colonna.",
@@ -465,20 +468,31 @@
     "previewKept": "{count, plural, one {Una cella con un valore rimane invariata.} many {# celle con un valore rimangono invariate.} other {# celle con un valore rimangono invariate.}}",
     "previewForbidden": "{count, plural, one {Non puoi modificare una riga.} many {Non puoi modificare # righe.} other {Non puoi modificare # righe.}}",
     "costHint": "Ogni cella corrisponde a una chiamata al modello e compare nel resoconto sull’utilizzo.",
+    "fillModel": "Modello",
+    "fillModelHint": "Si applica a questo passaggio. Il modello usato di solito per compilare la colonna è indicato nelle sue istruzioni IA.",
     "start": "{count, plural, =0 {Compila} one {Compila una cella} many {Compila # celle} other {Compila # celle}}",
     "markPending": "L’IA sta compilando questa cella.",
+    "markStarting": "Avvio dell’IA in corso…",
+    "startFailed": "Impossibile avviare l’IA: {reason}",
+    "nothing": {
+      "active": "Questa cella è già in fase di compilazione.",
+      "forbidden": "Non puoi modificare questa riga.",
+      "notAiValue": "La cella contiene un valore inserito che l’IA non sostituisce. Svuota la cella o compila la colonna selezionando „Tutte le celle, anche i valori inseriti“.",
+      "other": "Non c’era nulla da compilare qui."
+    },
     "markFilled": "Compilato dall’IA il {when}.",
     "markFailed": "Il {when} l’IA non è riuscita a compilare questa cella: {reason}",
     "markEmpty": "Il {when} l’IA non ha trovato nulla di adatto.",
     "fillCell": "Compila con l’IA",
     "fillAgain": "Fai clic per compilare di nuovo.",
-    "progress": "{name}: {done} di {total} celle",
+    "progress": "{name}: {done} di {total} celle, con {model}",
     "progressLabel": "Avanzamento della compilazione di {name}",
     "cancelRun": "Annulla",
     "errors": {
       "model_failed": "La chiamata al modello non è riuscita.",
       "key_refused": "Il fornitore ha rifiutato la chiave con cui viene pagata l’esecuzione.",
       "key_unreadable": "Impossibile leggere la chiave di questa area di lavoro.",
+      "model_refused": "Il provider non fornisce questo modello, di solito perché le impostazioni dell’account OpenRouter lo escludono (guardrail o informativa sui dati). Puoi scegliere un altro modello nelle istruzioni IA della colonna.",
       "answer_unreadable": "La risposta del modello non era leggibile.",
       "answer_invalid": "La risposta non corrisponde al tipo di colonna.",
       "option_unknown": "La risposta indica un’opzione inesistente.",
@@ -493,7 +507,7 @@
       "timed_out": "Il tempo a disposizione per l’esecuzione è scaduto.",
       "run_ended": "L’esecuzione si è interrotta prima."
     },
-    "openCells": "{name}: {count, plural, one {Una cella non è stata compilata.} many {# celle non sono state compilate.} other {# celle non sono state compilate.}}",
+    "openCells": "{name}: {count, plural, one {Una cella non è stata compilata.} many {# celle non sono state compilate.} other {# celle non sono state compilate.}} Modello: {model}",
     "retryRun": "Riprova",
     "dismiss": "Ignora"
   }

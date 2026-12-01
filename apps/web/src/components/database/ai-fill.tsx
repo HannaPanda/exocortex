@@ -1,35 +1,24 @@
 'use client';
 
-import {
-  AlertCircleIcon,
-  CircleDashedIcon,
-  Loader2Icon,
-  RotateCwIcon,
-  SparklesIcon,
-} from 'lucide-react';
+import { SparklesIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import {
   AI_AUTO_FILL,
-  AI_FILL_CELL_ERROR_CODES,
   AI_FILL_MODES,
   type AiAutoFill,
-  type AiFillCellErrorCode,
   aiFillConfigProblems,
   type AiFillMode,
   type AiFillPreset,
   type AiFillStartResponse,
   type DatabaseProperty,
-  type DatabaseRow,
-  type DatabaseRowAiCell,
   isAiFillableType,
   presetsForType,
   type SetDatabasePropertyAiRequest,
 } from '@exocortex/contracts';
 import {
   Button,
-  cn,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -45,9 +34,6 @@ import {
   SelectValue,
   Switch,
   Textarea,
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
 } from '@exocortex/ui';
 
 import {
@@ -55,16 +41,18 @@ import {
   useSetPropertyAi,
   useStartAiFill,
 } from '@/lib/api/database-ai-fill-queries';
-import { useFormatter } from '@/lib/formatter';
 
-import { CELL_MARK_ATTRIBUTE } from './column-fit';
+import { type FillCallbacks } from './ai-cell-mark';
+import { AiModelField } from './ai-fill-model';
 
 /**
  * The AI fill of database columns in the browser (issue #237, ADR-099): the
- * dialog that gives a column its instruction, the dialog that fills a column
- * or a selection, the mark a cell carries, and the strip that shows a batch
- * working. `useAiFillControls` holds the two dialogs, so the column header,
- * a cell, the selection bar and the palette all open the same ones.
+ * dialog that gives a column its instruction and the dialog that fills a
+ * column or a selection. The mark a cell carries is `ai-cell-mark.tsx`, the
+ * model field `ai-fill-model.tsx`, the strip that shows a batch working
+ * `ai-fill-progress.tsx`. `useAiFillControls` holds the two dialogs, so the
+ * column header, a cell, the selection bar and the palette all open the same
+ * ones.
  */
 
 export interface AiFillControls {
@@ -72,8 +60,16 @@ export interface AiFillControls {
   configure: (property: DatabaseProperty) => void;
   /** Opens the confirmation for filling a column, or the named rows of it. */
   fill: (property: DatabaseProperty, rowIds?: readonly string[]) => void;
-  /** Fills these cells straight away, keeping every value a person wrote. */
-  fillCells: (property: DatabaseProperty, rowIds: readonly string[]) => void;
+  /**
+   * Fills these cells straight away, keeping every value a person wrote.
+   * `onStarted` hears what the request answered, `onError` why it was refused,
+   * so the cell that asked can say so (issue #331).
+   */
+  fillCells: (
+    property: DatabaseProperty,
+    rowIds: readonly string[],
+    callbacks?: FillCallbacks,
+  ) => void;
   /** Whether this column may be given an instruction at all. */
   canConfigure: (property: DatabaseProperty) => boolean;
   dialogs: React.ReactNode;
@@ -90,8 +86,11 @@ export function useAiFillControls(documentId: string): AiFillControls {
   return {
     configure: setConfiguring,
     fill: (property, rowIds) => setFilling({ property, rowIds }),
-    fillCells: (property, rowIds) =>
-      start.mutate({ propertyId: property.id, rowIds: [...rowIds], mode: 'replace_ai' }),
+    fillCells: (property, rowIds, callbacks) =>
+      start.mutate(
+        { propertyId: property.id, rowIds: [...rowIds], mode: 'replace_ai' },
+        { onSuccess: callbacks?.onStarted, onError: callbacks?.onError },
+      ),
     canConfigure: (property) => isAiFillableType(property.type),
     dialogs: (
       <>
@@ -128,6 +127,8 @@ interface AiConfigDraft {
   useProperties: boolean;
   useAttachments: boolean;
   autoFill: AiAutoFill;
+  /** A registry slug, or null for the workspace's default model. */
+  model: string | null;
 }
 
 function draftOf(property: DatabaseProperty): AiConfigDraft {
@@ -142,6 +143,7 @@ function draftOf(property: DatabaseProperty): AiConfigDraft {
       useProperties: true,
       useAttachments: true,
       autoFill: 'off',
+      model: null,
     };
   }
   return {
@@ -153,6 +155,7 @@ function draftOf(property: DatabaseProperty): AiConfigDraft {
     useProperties: current.useProperties,
     useAttachments: current.useAttachments,
     autoFill: current.autoFill,
+    model: current.model,
   };
 }
 
@@ -228,6 +231,14 @@ function AiConfigDialog({
             />
           ) : null}
           <AiAutoFillField value={draft.autoFill} onChange={(autoFill) => change({ autoFill })} />
+          <AiModelField
+            id="ai-config-model"
+            label={t('model')}
+            hint={t('modelHint')}
+            value={draft.model}
+            defaultLabel={t('modelDefault')}
+            onChange={(model) => change({ model })}
+          />
           {problems[0] === undefined ? null : (
             <p className="text-sm text-muted-foreground" data-testid="ai-config-problem">
               {t(`problems.${problems[0]}`)}
@@ -407,15 +418,28 @@ function AiFillDialog({
 }) {
   const t = useTranslations('database.aiFill');
   const [mode, setMode] = React.useState<AiFillMode>('empty_only');
-  const [preview, setPreview] = React.useState<AiFillStartResponse | null>(null);
+  // Undefined until somebody picks one: then the column's model, or the
+  // workspace's default, is what the count names (issue #331).
+  const [model, setModel] = React.useState<string | undefined>(undefined);
+  // The count belongs to the mode and model it was made for, so a change
+  // shows "counting" until its own answer is in.
+  const asked = `${mode}:${model ?? ''}`;
+  const [counted, setCounted] = React.useState<{
+    asked: string;
+    result: AiFillStartResponse;
+  } | null>(null);
+  const preview = counted?.asked === asked ? counted.result : null;
   const dry = useStartAiFill(documentId);
   const start = useStartAiFill(documentId);
   const ids = React.useMemo(() => (rowIds === undefined ? undefined : [...rowIds]), [rowIds]);
   const { mutate: count } = dry;
 
   React.useEffect(() => {
-    count({ propertyId: property.id, rowIds: ids, mode, dryRun: true }, { onSuccess: setPreview });
-  }, [count, ids, mode, property.id]);
+    count(
+      { propertyId: property.id, rowIds: ids, mode, model, dryRun: true },
+      { onSuccess: (result) => setCounted({ asked, result }) },
+    );
+  }, [asked, count, ids, mode, model, property.id]);
 
   const error = start.error ?? dry.error;
   return (
@@ -445,17 +469,16 @@ function AiFillDialog({
           </Select>
           <p className="text-xs text-muted-foreground">{t(`modeHints.${mode}`)}</p>
         </div>
+        <AiModelField
+          id="ai-fill-model"
+          label={t('fillModel')}
+          hint={t('fillModelHint')}
+          value={model ?? preview?.model ?? property.ai?.model ?? null}
+          defaultLabel={model === undefined && preview === null ? t('counting') : undefined}
+          onChange={(next) => setModel(next ?? undefined)}
+        />
         <p className="text-sm" aria-live="polite" data-testid="ai-fill-preview">
-          {preview === null ? t('counting') : t('preview', { count: preview.queued })}
-          {preview !== null && preview.remaining > 0
-            ? ` ${t('previewRemaining', { count: preview.remaining, limit: preview.limit })}`
-            : null}
-          {preview !== null && preview.skippedNotEmpty > 0
-            ? ` ${t('previewKept', { count: preview.skippedNotEmpty })}`
-            : null}
-          {preview !== null && preview.skippedForbidden > 0
-            ? ` ${t('previewForbidden', { count: preview.skippedForbidden })}`
-            : null}
+          {previewText(t, preview)}
         </p>
         <p className="text-xs text-muted-foreground">{t('costHint')}</p>
         {error === null ? null : (
@@ -472,7 +495,10 @@ function AiFillDialog({
             variant={mode === 'replace_all' ? 'destructive' : 'default'}
             disabled={preview === null || preview.queued === 0 || start.isPending}
             onClick={() =>
-              start.mutate({ propertyId: property.id, rowIds: ids, mode }, { onSuccess: onClose })
+              start.mutate(
+                { propertyId: property.id, rowIds: ids, mode, model },
+                { onSuccess: onClose },
+              )
             }
           >
             <SparklesIcon /> {t('start', { count: preview?.queued ?? 0 })}
@@ -483,114 +509,23 @@ function AiFillDialog({
   );
 }
 
-// ---------------------------------------------------------------------------
-// A cell's mark
-// ---------------------------------------------------------------------------
-
-/**
- * What a cell says about the AI (issue #237): its value is the AI's (with the
- * time), a batch is filling it, or the last attempt failed or found nothing,
- * with a way to try again. A column with an instruction offers to fill an
- * empty cell on hover. Drawn in the corner, over the cell's own editor.
- */
-export function AiCellMark({
-  row,
-  property,
-  empty,
-  readOnly,
-  onFill,
-}: {
-  row: DatabaseRow;
-  property: DatabaseProperty;
-  empty: boolean;
-  readOnly: boolean;
-  onFill: () => void;
-}) {
-  const t = useTranslations('database.aiFill');
-  const format = useFormatter();
-  const mark = row.aiCells?.find((entry) => entry.propertyId === property.id);
-  const configured = property.ai !== null && property.ai !== undefined;
-  if (mark === undefined && (!configured || readOnly || !empty)) return null;
-
-  const when =
-    typeof mark?.at === 'string'
-      ? format.dateTime(new Date(mark.at), { dateStyle: 'short', timeStyle: 'short' })
-      : '';
-  const { icon, label, retry } = markLook(t, mark, when, readOnly);
-  const again = retry && mark !== undefined;
-
-  const hoverOnly = mark === undefined;
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <button
-            type="button"
-            aria-label={again ? `${label} ${t('fillAgain')}` : label}
-            data-testid={`ai-cell-${row.document.id}-${property.id}`}
-            data-state={mark?.state ?? 'offer'}
-            {...{ [CELL_MARK_ATTRIBUTE]: '' }}
-            disabled={!retry}
-            onClick={(event) => {
-              event.stopPropagation();
-              if (retry) onFill();
-            }}
-            className={cn(
-              'absolute right-0.5 top-0.5 z-10 inline-flex size-5 items-center justify-center rounded-sm text-muted-foreground',
-              'bg-background/80 hover:bg-accent hover:text-foreground disabled:cursor-default [&_svg]:size-3.5',
-              hoverOnly
-                ? 'opacity-0 focus-visible:opacity-100 group-hover/cell:opacity-100 pointer-coarse:opacity-100'
-                : null,
-            )}
-          >
-            {again && mark.state !== 'filled' ? <RotateCwIcon /> : icon}
-          </button>
-        }
-      />
-      <TooltipContent>
-        {label}
-        {again ? ` ${t('fillAgain')}` : null}
-      </TooltipContent>
-    </Tooltip>
-  );
-}
-
 type AiFillT = ReturnType<typeof useTranslations<'database.aiFill'>>;
 
-/** How a cell's mark looks and whether pressing it fills the cell again. */
-function markLook(
-  t: AiFillT,
-  mark: DatabaseRowAiCell | undefined,
-  when: string,
-  readOnly: boolean,
-): { icon: React.ReactNode; label: string; retry: boolean } {
-  switch (mark?.state) {
-    case 'pending':
-      return {
-        icon: <Loader2Icon className="animate-spin" />,
-        label: t('markPending'),
-        retry: false,
-      };
-    case 'filled':
-      return { icon: <SparklesIcon />, label: t('markFilled', { when }), retry: !readOnly };
-    case 'failed':
-      return {
-        icon: <AlertCircleIcon className="text-destructive-text" />,
-        label: t('markFailed', { when, reason: t(`errors.${cellErrorCode(mark.errorCode)}`) }),
-        retry: !readOnly,
-      };
-    case 'empty':
-      return { icon: <CircleDashedIcon />, label: t('markEmpty', { when }), retry: !readOnly };
-    default:
-      return { icon: <SparklesIcon />, label: t('fillCell'), retry: true };
-  }
-}
-
-/** A row's error code as one the catalogue words; anything unknown reads as a failed call. */
-function cellErrorCode(code: string | null): AiFillCellErrorCode {
-  return (AI_FILL_CELL_ERROR_CODES as readonly string[]).includes(code ?? '')
-    ? (code as AiFillCellErrorCode)
-    : 'model_failed';
+/** What a dry run says the batch would do, in one sentence per fact. */
+function previewText(t: AiFillT, preview: AiFillStartResponse | null): string {
+  if (preview === null) return t('counting');
+  return [
+    t('preview', { count: preview.queued }),
+    preview.remaining > 0
+      ? t('previewRemaining', { count: preview.remaining, limit: preview.limit })
+      : null,
+    preview.skippedNotEmpty > 0 ? t('previewKept', { count: preview.skippedNotEmpty }) : null,
+    preview.skippedForbidden > 0
+      ? t('previewForbidden', { count: preview.skippedForbidden })
+      : null,
+  ]
+    .filter((part): part is string => part !== null)
+    .join(' ');
 }
 
 /** The columns of a table that carry an instruction, for the selection bar and the palette. */

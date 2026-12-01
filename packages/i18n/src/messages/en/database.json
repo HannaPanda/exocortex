@@ -434,6 +434,9 @@
       "on_change": "For new rows and whenever their content changes"
     },
     "autoFillHint": "On its own, the AI only fills empty cells and its own values—never a value entered by a person. Each run is charged like an AI run.",
+    "model": "Model",
+    "modelHint": "The AI uses this model to fill the column, even when it fills automatically. You can choose from the models available in the AI chat.",
+    "modelDefault": "Workspace default model",
     "problems": {
       "type_unsupported": "The AI cannot fill this kind of column.",
       "preset_type": "This template does not match this kind of column.",
@@ -465,20 +468,31 @@
     "previewKept": "{count, plural, one {1 cell with a value remains as is.} other {# cells with values remain as they are.}}",
     "previewForbidden": "{count, plural, one {You cannot edit 1 row.} other {You cannot edit # rows.}}",
     "costHint": "Each cell is a model call and appears in the usage report.",
+    "fillModel": "Model",
+    "fillModelHint": "Applies to this run. The model usually used to fill the column is specified in its AI prompt.",
     "start": "{count, plural, =0 {Fill} one {Fill 1 cell} other {Fill # cells}}",
     "markPending": "The AI is currently filling this cell.",
+    "markStarting": "Starting AI…",
+    "startFailed": "The AI could not start: {reason}",
+    "nothing": {
+      "active": "This cell is already being filled.",
+      "forbidden": "You are not allowed to edit this row.",
+      "notAiValue": "This cell has an entered value that the AI will not overwrite. Clear the cell or fill the column using “All cells, including entered values”.",
+      "other": "There was nothing to fill here."
+    },
     "markFilled": "Filled by AI on {when}.",
     "markFailed": "The AI could not fill this cell on {when}: {reason}",
     "markEmpty": "The AI found nothing suitable on {when}.",
     "fillCell": "Fill with AI",
     "fillAgain": "Click to fill again.",
-    "progress": "{name}: {done} of {total} cells",
+    "progress": "{name}: {done} of {total} cells, with {model}",
     "progressLabel": "Progress filling {name}",
     "cancelRun": "Cancel",
     "errors": {
       "model_failed": "The model call failed.",
       "key_refused": "The provider rejected the key paying for this run.",
       "key_unreadable": "The key for this workspace cannot be read.",
+      "model_refused": "The provider does not serve this model, usually because OpenRouter account settings exclude it (guardrails or data policy). You can choose a different model in the column’s AI prompt.",
       "answer_unreadable": "The model’s response was unreadable.",
       "answer_invalid": "The response does not match the column type.",
       "option_unknown": "The response mentions an option that does not exist.",
@@ -493,7 +507,7 @@
       "timed_out": "The run timed out.",
       "run_ended": "The run ended early."
     },
-    "openCells": "{name}: {count, plural, one {One cell wasn’t filled.} other {# cells weren’t filled.}}",
+    "openCells": "{name}: {count, plural, one {One cell was not filled.} other {# cells were not filled.}} Model: {model}",
     "retryRun": "Try again",
     "dismiss": "Dismiss"
   }

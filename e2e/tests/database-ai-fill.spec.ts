@@ -59,6 +59,10 @@ test.describe('AI columns (issue #237)', () => {
     const config = page.getByTestId('ai-config-dialog');
     await expect(config.getByTestId('ai-config-preset')).toHaveText(/Zusammenfassung/);
     await expect(config.getByTestId('ai-config-auto')).toHaveText(/Nie, nur auf Anfrage/);
+    // Which model fills is part of the instruction; none named is the workspace's default (#331).
+    await expect(config.getByTestId('ai-config-model')).toHaveText(
+      /Standardmodell des Arbeitsbereichs/,
+    );
 
     // An own instruction without words cannot be saved.
     await config.getByTestId('ai-config-preset').click();
@@ -82,6 +86,9 @@ test.describe('AI columns (issue #237)', () => {
       timeout: 15_000,
     });
     await expect(fill.getByTestId('ai-fill-preview')).toContainText('Eine Zelle mit Wert bleibt');
+    // The dialog names the model before anything starts (#331).
+    await expect(fill.getByTestId('ai-fill-model')).toHaveText(/\S/);
+    await expect(fill.getByTestId('ai-fill-model')).not.toHaveText(/gezählt/);
     await fill.getByTestId('ai-fill-mode').click();
     await page.getByTestId('ai-fill-mode-replace_all').click();
     await expect(fill.getByTestId('ai-fill-preview')).toContainText('2 Zellen werden ausgefüllt', {

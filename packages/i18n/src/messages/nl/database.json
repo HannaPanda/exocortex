@@ -434,6 +434,9 @@
       "on_change": "Bij nieuwe rijen en wanneer de inhoud ervan verandert"
     },
     "autoFillHint": "Automatisch vult de AI alleen lege cellen en eigen waarden in, nooit een waarde die iemand zelf heeft ingevoerd. Elke beurt kost evenveel als een AI-uitvoering.",
+    "model": "Model",
+    "modelHint": "Met dit model vult de AI de kolom in, ook wanneer deze zichzelf automatisch vult. Je kunt kiezen uit de modellen die de AI-chat ook aanbiedt.",
+    "modelDefault": "Standaardmodel van de werkruimte",
     "problems": {
       "type_unsupported": "Dit type kolom kan de AI niet invullen.",
       "preset_type": "Dit sjabloon past niet bij dit type kolom.",
@@ -465,20 +468,31 @@
     "previewKept": "{count, plural, one {Eén cel met waarde blijft zoals deze is.} other {# cellen met waarde blijven zoals ze zijn.}}",
     "previewForbidden": "{count, plural, one {Eén rij mag je niet bewerken.} other {# rijen mag je niet bewerken.}}",
     "costHint": "Elke cel is een aanroep van het model en verschijnt in het gebruiksrapport.",
+    "fillModel": "Model",
+    "fillModelHint": "Geldt voor deze sessie. Welk model de kolom normaal gesproken vult, staat in de bijbehorende AI-instructie.",
     "start": "{count, plural, =0 {Invullen} one {Eén cel invullen} other {# cellen invullen}}",
     "markPending": "De AI is deze cel nu aan het invullen.",
+    "markStarting": "AI wordt gestart …",
+    "startFailed": "De AI kon niet starten: {reason}",
+    "nothing": {
+      "active": "Deze cel wordt op dit moment al ingevuld.",
+      "forbidden": "Je mag deze rij niet bewerken.",
+      "notAiValue": "De cel bevat een ingevoerde waarde die de AI niet vervangt. Maak de cel leeg of vul de kolom in met „Alle cellen, ook ingevoerde waarden”.",
+      "other": "Er viel hier niets in te vullen."
+    },
     "markFilled": "Door de AI ingevuld op {when}.",
     "markFailed": "De AI kon deze cel op {when} niet invullen: {reason}",
     "markEmpty": "De AI heeft op {when} niets passends gevonden.",
     "fillCell": "Met AI invullen",
     "fillAgain": "Klik om opnieuw in te vullen.",
-    "progress": "{name}: {done} van {total} cellen",
+    "progress": "{name}: {done} van {total} cellen, met {model}",
     "progressLabel": "Voortgang bij het invullen van {name}",
     "cancelRun": "Annuleren",
     "errors": {
       "model_failed": "De aanroep van het model is mislukt.",
       "key_refused": "De provider heeft de sleutel geweigerd die voor de uitvoering betaalt.",
       "key_unreadable": "De sleutel van deze werkruimte kan niet worden gelezen.",
+      "model_refused": "De aanbieder levert dit model niet, meestal omdat de instellingen van het OpenRouter-account het uitsluiten (guardrails of gegevensbeleid). Je kunt een ander model kiezen in de AI-instructie van de kolom.",
       "answer_unreadable": "Het antwoord van het model was niet leesbaar.",
       "answer_invalid": "Het antwoord past niet bij het type kolom.",
       "option_unknown": "Het antwoord bevat een optie die niet bestaat.",
@@ -493,7 +507,7 @@
       "timed_out": "De tijd voor de run was om.",
       "run_ended": "De run is voortijdig beëindigd."
     },
-    "openCells": "{name}: {count, plural, one {Eén cel is niet ingevuld.} other {# cellen zijn niet ingevuld.}}",
+    "openCells": "{name}: {count, plural, one {Eén cel is niet ingevuld.} other {# cellen zijn niet ingevuld.}} Model: {model}",
     "retryRun": "Opnieuw proberen",
     "dismiss": "Verbergen"
   }
