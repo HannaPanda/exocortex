@@ -171,6 +171,7 @@ model User {
   workflowRunsStarted         WorkflowRun[]              @relation("WorkflowRunStartedBy")
   workflowsEnabled            Workflow[]                 @relation("WorkflowEnabledBy")
   changeDecisions             ChangesetChange[]          @relation("ChangesetChangeDecidedBy")
+  favorites                   DocumentFavorite[]         @relation("DocumentFavoriteOwner")
 
   @@map("user")
 }
@@ -1121,6 +1122,8 @@ model Document {
   tokenScopes             ApiTokenPageScope[]       @relation("ApiTokenPageScopeDocument")
   /// Work items that were handed this page or produced it (issue #138).
   workItemRefs            WorkItemRef[]             @relation("WorkItemRefs")
+  /// People who keep this page among their favourites (issue #309).
+  favoritedBy             DocumentFavorite[]        @relation("DocumentFavoriteDocument")
 
   @@index([workspaceId, parentId, orderKey])
   @@index([workspaceId, archivedAt])
@@ -5358,4 +5361,26 @@ model WorkflowRunEvent {
 
   @@unique([runId, sequence])
   @@map("workflow_run_event")
+}
+
+/// A page a person keeps at hand (issue #309).
+///
+/// Belongs to the person, not to a workspace: the list crosses every workspace
+/// the person can read, shared pages included. Nothing here is a permission.
+/// Whether the page may still be shown is asked again on every read, so a
+/// withdrawn grant or a lost membership hides the row without anybody having
+/// to clean it up, and the row comes back if the access does.
+model DocumentFavorite {
+  id         String   @id @default(cuid(2))
+  userId     String
+  user       User     @relation("DocumentFavoriteOwner", fields: [userId], references: [id], onDelete: Cascade)
+  documentId String
+  document   Document @relation("DocumentFavoriteDocument", fields: [documentId], references: [id], onDelete: Cascade)
+  /// Fractional index (base62) among this person's favourites, like `Document.orderKey`.
+  orderKey   String
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, documentId])
+  @@index([userId, orderKey])
+  @@map("document_favorite")
 }
