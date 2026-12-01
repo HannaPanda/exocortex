@@ -1633,11 +1633,12 @@
   },
   "grosse-suche": {
     "title": "Búsqueda avanzada con filtros, ordenación y búsqueda solo en el título",
-    "summary": "Si Strg+K no te basta, la búsqueda avanzada aprovecha tus términos y te permite acotar: solo en el título, solo páginas de una persona específica, solo debajo de una página, por período de tiempo y con ordenación por relevancia, fecha o título.",
+    "summary": "Si Strg+K ya no te basta, la búsqueda avanzada se lleva tus términos y te permite acotar: solo en el título, solo páginas de una persona concreta, solo debajo de una página, por período o con orden por relevancia, fecha o título. Un conmutador pasa a tus chats antiguos de IA manteniendo los mismos términos.",
     "details": {
       "p1": "Al escribir algo en Strg+K, debajo de los resultados aparece la línea «abrir en la búsqueda avanzada». Esta abre el panel de búsqueda con esas mismas palabras. Allí eliges dónde buscar: en el contenido también por significado, en el contenido solo por coincidencia literal o solo en el título. Solo en el título significa que cada palabra debe aparecer en el título de la página, incluso como parte de una palabra más larga, ignorando lo que haya en el texto de la página.",
       "p2": "Además, «Creado por» acota a las páginas que ha creado una persona específica, «Solo debajo de» a una parte del árbol de páginas, y «Modificado» y «Creado» a un período de tiempo. Puedes configurar el orden justo debajo. Todo esto se puede guardar como búsqueda guardada, de modo que los filtros se conserven después de esta sesión.",
-      "p3": "La búsqueda recuerda lo que has preguntado. Si abres un resultado y vuelves atrás, ya sea con el botón Atrás del navegador o el botón Atrás del ratón, el término de búsqueda y los filtros siguen ahí, y el último resultado abierto queda marcado como «abierto recientemente». Esto se aplica a cada pestaña del navegador; una pestaña nueva empieza con una búsqueda vacía."
+      "p3": "La búsqueda recuerda lo que has preguntado. Si abres un resultado y vuelves atrás, ya sea con el botón Atrás del navegador o el botón Atrás del ratón, el término de búsqueda y los filtros siguen ahí, y el último resultado abierto queda marcado como «abierto recientemente». Esto se aplica a cada pestaña del navegador; una pestaña nueva empieza con una búsqueda vacía.",
+      "p4": "En la parte superior de la búsqueda puedes alternar entre «Páginas» y «Chats». Los términos se conservan: «Chats» abre la vista general de chats y busca en el historial de tus conversaciones con la IA, incluidas las archivadas, mientras que «Páginas» te devuelve desde allí manteniendo los mismos términos. En Strg+K, ambas opciones aparecen como las últimas líneas bajo los resultados."
     },
     "where": "Strg+K, escribe términos y pulsa «abrir en la búsqueda avanzada»; o bien en la parte inferior de la navegación en «Búsqueda»."
   }

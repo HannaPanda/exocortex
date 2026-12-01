@@ -53,6 +53,7 @@ import {
 import { SavedQueryBuilder } from './saved-query-builder';
 import { SavedQueryResults } from './saved-query-results';
 import { useSearchMemory } from './search-memory';
+import { chatsSearchHref, pagesSearchHref, SearchScopeSwitch } from './search-scope-switch';
 
 /**
  * The search area (issue #74).
@@ -150,6 +151,11 @@ export function SavedQueryPage({ workspaceId, savedQueryId }: SavedQueryPageProp
             {savedQuery?.description ??
               (savedQueryId === undefined ? t('introFresh') : t('introStored'))}
           </p>
+          <ScopeRow
+            stored={savedQueryId !== undefined}
+            workspaceId={workspaceId}
+            text={definition.text}
+          />
         </div>
         <div className="flex shrink-0 gap-2">
           {savedQueryId === undefined ? (
@@ -265,6 +271,28 @@ export function SavedQueryPage({ workspaceId, savedQueryId }: SavedQueryPageProp
         </DialogContent>
       </Dialog>
     </AppPage>
+  );
+}
+
+/** Pages or chats, only above a question nobody has stored yet (issue #298). */
+function ScopeRow({
+  stored,
+  workspaceId,
+  text,
+}: {
+  stored: boolean;
+  workspaceId: string;
+  text: string | null;
+}) {
+  if (stored) return null;
+  return (
+    <div className="mt-3">
+      <SearchScopeSwitch
+        current="pages"
+        pagesHref={pagesSearchHref(workspaceId, text ?? '')}
+        chatsHref={chatsSearchHref(text ?? '')}
+      />
+    </div>
   );
 }
 

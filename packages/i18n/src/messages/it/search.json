@@ -137,6 +137,13 @@
     "menuHint": "Backspace nel campo vuoto: torna indietro di un livello",
     "inAttachment": "Allegato {filename}",
     "openSearchArea": "Apri «{query}» nella ricerca avanzata",
-    "openSearchAreaHint": "Con filtri, ordinamento e ricerca solo per titolo"
+    "openSearchAreaHint": "Con filtri, ordinamento e ricerca solo per titolo",
+    "openChatSearch": "Cerca «{query}» nelle vecchie chat",
+    "openChatSearchHint": "Nella cronologia delle tue conversazioni con l’IA"
+  },
+  "scope": {
+    "label": "Cosa cercare",
+    "pages": "Pagine",
+    "chats": "Chat"
   }
 }

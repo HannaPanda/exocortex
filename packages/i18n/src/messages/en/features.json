@@ -1633,11 +1633,12 @@
   },
   "grosse-suche": {
     "title": "Full search with filters, sorting, and title-only search",
-    "summary": "When Strg+K isn’t enough, full search carries your terms over and lets you narrow things down: only in titles, only pages by a specific person, only beneath a certain page, by date range, and sorted by relevance, date, or title.",
+    "summary": "When Strg+K is no longer enough, advanced search carries your words over and lets you narrow things down: title only, only pages by a specific person, only below a page, by time period, sorted by relevance, date, or title. A toggle switches to your old AI chats using the same words.",
     "details": {
       "p1": "When you type something in Strg+K, the line “open in full search” appears below the results. It opens the search area with those exact terms. There, you choose what to search in: in content including by meaning, in content by exact wording only, or only in the title. Title-only means every word must appear in the page title—even as part of a longer word—and anything in the page’s body text doesn’t count.",
       "p2": "In addition, “Created by” narrows down to pages created by a specific person, “Only beneath” to a part of the page tree, and “Modified” and “Created” to a time range. You configure the order below. You can save everything together as a saved search so your filters stay preserved beyond this session.",
-      "p3": "Search remembers what you asked. If you open a result and go back, using the browser’s back button or the back button on your mouse, your search terms and filters are still there, and the most recently opened result is marked as “recently opened”. This applies to the respective browser tab; a new tab starts with a blank search."
+      "p3": "Search remembers what you asked. If you open a result and go back, using the browser’s back button or the back button on your mouse, your search terms and filters are still there, and the most recently opened result is marked as “recently opened”. This applies to the respective browser tab; a new tab starts with a blank search.",
+      "p4": "At the top of the search, you toggle between “Pages” and “Chats”. The words carry over: “Chats” opens the chat overview and searches the history of your AI conversations there, including archived ones, while “Pages” brings you back from there with the same words. In Strg+K, both paths appear as the last lines beneath the results."
     },
     "where": "Strg+K, type words, then “open in full search”; or in the navigation at the bottom under “Search”."
   }

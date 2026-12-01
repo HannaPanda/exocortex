@@ -137,6 +137,13 @@
     "menuHint": "Touche Retour arrière dans un champ vide : revenir d’un niveau",
     "inAttachment": "Pièce jointe {filename}",
     "openSearchArea": "Ouvrir « {query} » dans la recherche avancée",
-    "openSearchAreaHint": "Avec filtres, tri et recherche dans le titre uniquement"
+    "openSearchAreaHint": "Avec filtres, tri et recherche dans le titre uniquement",
+    "openChatSearch": "Rechercher « {query} » dans les anciens chats",
+    "openChatSearchHint": "Dans l’historique de tes conversations IA"
+  },
+  "scope": {
+    "label": "Périmètre de recherche",
+    "pages": "Pages",
+    "chats": "Chats"
   }
 }

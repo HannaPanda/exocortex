@@ -15016,9 +15016,13 @@
       "source": "6fed19a2405ad422",
       "output": "acec2694eb4200c9"
     },
+    "features.grosse-suche.details.p4": {
+      "source": "5bb84152ff333d06",
+      "output": "7ec77b3661b2b943"
+    },
     "features.grosse-suche.summary": {
-      "source": "46e48452fd12537d",
-      "output": "d8d91cac9021a707"
+      "source": "6d4432b6c87b5e9d",
+      "output": "764d8631dbb51b86"
     },
     "features.grosse-suche.title": {
       "source": "da239b7851d9a1b3",
@@ -19808,6 +19812,14 @@
       "source": "cd154eac0eef4ced",
       "output": "e8a2c9dcf687d0a9"
     },
+    "search.command.openChatSearch": {
+      "source": "f8b372e31d3e4793",
+      "output": "b37c48a88efde52f"
+    },
+    "search.command.openChatSearchHint": {
+      "source": "5e9ab63c68af1eff",
+      "output": "e17045aaa44d5704"
+    },
     "search.command.openSearchArea": {
       "source": "3f20258ef75352cc",
       "output": "685619f580066ef0"
@@ -20019,6 +20031,18 @@
     "search.route.searchTitle": {
       "source": "a4f2922e2d958e6a",
       "output": "49c266baaaa70981"
+    },
+    "search.scope.chats": {
+      "source": "ef5b4049bb367b05",
+      "output": "ef5b4049bb367b05"
+    },
+    "search.scope.label": {
+      "source": "2d26161b9e1f886d",
+      "output": "b91683b0e65bd156"
+    },
+    "search.scope.pages": {
+      "source": "d79c018994cab0f5",
+      "output": "9046da16aea909ba"
     },
     "settings.adminForm.ignoredDescription": {
       "source": "7ff79ebccc946274",
@@ -42858,9 +42882,13 @@
       "source": "6fed19a2405ad422",
       "output": "3378febd4b772e16"
     },
+    "features.grosse-suche.details.p4": {
+      "source": "5bb84152ff333d06",
+      "output": "ca2c86ee207a99cb"
+    },
     "features.grosse-suche.summary": {
-      "source": "46e48452fd12537d",
-      "output": "c8402523dcd6634d"
+      "source": "6d4432b6c87b5e9d",
+      "output": "4c0fadd3556265f4"
     },
     "features.grosse-suche.title": {
       "source": "da239b7851d9a1b3",
@@ -47650,6 +47678,14 @@
       "source": "cd154eac0eef4ced",
       "output": "f42585f318134d1d"
     },
+    "search.command.openChatSearch": {
+      "source": "f8b372e31d3e4793",
+      "output": "2688a2cf2ae9b78d"
+    },
+    "search.command.openChatSearchHint": {
+      "source": "5e9ab63c68af1eff",
+      "output": "111ad63a6126787b"
+    },
     "search.command.openSearchArea": {
       "source": "3f20258ef75352cc",
       "output": "291d7193d30c2537"
@@ -47861,6 +47897,18 @@
     "search.route.searchTitle": {
       "source": "a4f2922e2d958e6a",
       "output": "d6f7feda7a7e2af7"
+    },
+    "search.scope.chats": {
+      "source": "ef5b4049bb367b05",
+      "output": "ef5b4049bb367b05"
+    },
+    "search.scope.label": {
+      "source": "2d26161b9e1f886d",
+      "output": "faeffdd727574f09"
+    },
+    "search.scope.pages": {
+      "source": "d79c018994cab0f5",
+      "output": "4a8f019db62a49de"
     },
     "settings.adminForm.ignoredDescription": {
       "source": "7ff79ebccc946274",
@@ -70700,9 +70748,13 @@
       "source": "6fed19a2405ad422",
       "output": "025f189a9d569f1d"
     },
+    "features.grosse-suche.details.p4": {
+      "source": "5bb84152ff333d06",
+      "output": "1fa0e69292ae8ecc"
+    },
     "features.grosse-suche.summary": {
-      "source": "46e48452fd12537d",
-      "output": "4f2c0c78a9fc43dd"
+      "source": "6d4432b6c87b5e9d",
+      "output": "ab6f68bddc9b00ce"
     },
     "features.grosse-suche.title": {
       "source": "da239b7851d9a1b3",
@@ -75492,6 +75544,14 @@
       "source": "cd154eac0eef4ced",
       "output": "134b4e017fe5250f"
     },
+    "search.command.openChatSearch": {
+      "source": "f8b372e31d3e4793",
+      "output": "60492624d8aa4894"
+    },
+    "search.command.openChatSearchHint": {
+      "source": "5e9ab63c68af1eff",
+      "output": "2e2bf93f3b773719"
+    },
     "search.command.openSearchArea": {
       "source": "3f20258ef75352cc",
       "output": "c82f383b8003b015"
@@ -75703,6 +75763,18 @@
     "search.route.searchTitle": {
       "source": "a4f2922e2d958e6a",
       "output": "a12b73cf58da594f"
+    },
+    "search.scope.chats": {
+      "source": "ef5b4049bb367b05",
+      "output": "ef5b4049bb367b05"
+    },
+    "search.scope.label": {
+      "source": "2d26161b9e1f886d",
+      "output": "e4cf3d7aa46af8ed"
+    },
+    "search.scope.pages": {
+      "source": "d79c018994cab0f5",
+      "output": "9046da16aea909ba"
     },
     "settings.adminForm.ignoredDescription": {
       "source": "7ff79ebccc946274",
@@ -98542,9 +98614,13 @@
       "source": "6fed19a2405ad422",
       "output": "9fb15a922121c9ed"
     },
+    "features.grosse-suche.details.p4": {
+      "source": "5bb84152ff333d06",
+      "output": "123eefbfe4fbc781"
+    },
     "features.grosse-suche.summary": {
-      "source": "46e48452fd12537d",
-      "output": "d3db729f953bc2c5"
+      "source": "6d4432b6c87b5e9d",
+      "output": "3c1c8427bf2c3f83"
     },
     "features.grosse-suche.title": {
       "source": "da239b7851d9a1b3",
@@ -103334,6 +103410,14 @@
       "source": "cd154eac0eef4ced",
       "output": "ce0abad6fd78f7fc"
     },
+    "search.command.openChatSearch": {
+      "source": "f8b372e31d3e4793",
+      "output": "626ae81fddb75568"
+    },
+    "search.command.openChatSearchHint": {
+      "source": "5e9ab63c68af1eff",
+      "output": "abcaca9004d6f123"
+    },
     "search.command.openSearchArea": {
       "source": "3f20258ef75352cc",
       "output": "66d72941eab20dd1"
@@ -103545,6 +103629,18 @@
     "search.route.searchTitle": {
       "source": "a4f2922e2d958e6a",
       "output": "152c39591d41248d"
+    },
+    "search.scope.chats": {
+      "source": "ef5b4049bb367b05",
+      "output": "460b3a7da007b7af"
+    },
+    "search.scope.label": {
+      "source": "2d26161b9e1f886d",
+      "output": "112453fce30519f7"
+    },
+    "search.scope.pages": {
+      "source": "d79c018994cab0f5",
+      "output": "07b2af022c387c91"
     },
     "settings.adminForm.ignoredDescription": {
       "source": "7ff79ebccc946274",
@@ -126384,9 +126480,13 @@
       "source": "6fed19a2405ad422",
       "output": "f7a12131fb1dc4ea"
     },
+    "features.grosse-suche.details.p4": {
+      "source": "5bb84152ff333d06",
+      "output": "62343f841b749a08"
+    },
     "features.grosse-suche.summary": {
-      "source": "46e48452fd12537d",
-      "output": "b5ebf13f5fe9b405"
+      "source": "6d4432b6c87b5e9d",
+      "output": "ab26d8466c46d1be"
     },
     "features.grosse-suche.title": {
       "source": "da239b7851d9a1b3",
@@ -131176,6 +131276,14 @@
       "source": "cd154eac0eef4ced",
       "output": "2b43a66796dd93ac"
     },
+    "search.command.openChatSearch": {
+      "source": "f8b372e31d3e4793",
+      "output": "d5c2882c32b3fc66"
+    },
+    "search.command.openChatSearchHint": {
+      "source": "5e9ab63c68af1eff",
+      "output": "7c308d6610a1de3a"
+    },
     "search.command.openSearchArea": {
       "source": "3f20258ef75352cc",
       "output": "669d4ba0a5eddd0b"
@@ -131387,6 +131495,18 @@
     "search.route.searchTitle": {
       "source": "a4f2922e2d958e6a",
       "output": "5d33a9ac30b91d99"
+    },
+    "search.scope.chats": {
+      "source": "ef5b4049bb367b05",
+      "output": "ef5b4049bb367b05"
+    },
+    "search.scope.label": {
+      "source": "2d26161b9e1f886d",
+      "output": "c390eb7caea14077"
+    },
+    "search.scope.pages": {
+      "source": "d79c018994cab0f5",
+      "output": "b8aea21445fdf8d5"
     },
     "settings.adminForm.ignoredDescription": {
       "source": "7ff79ebccc946274",
@@ -154226,9 +154346,13 @@
       "source": "6fed19a2405ad422",
       "output": "6e1ab3592405dc9f"
     },
+    "features.grosse-suche.details.p4": {
+      "source": "5bb84152ff333d06",
+      "output": "837d5297a3aa0ab5"
+    },
     "features.grosse-suche.summary": {
-      "source": "46e48452fd12537d",
-      "output": "ed1b157c1ac8752a"
+      "source": "6d4432b6c87b5e9d",
+      "output": "3a1894741c8975ba"
     },
     "features.grosse-suche.title": {
       "source": "da239b7851d9a1b3",
@@ -159018,6 +159142,14 @@
       "source": "cd154eac0eef4ced",
       "output": "0b255478cb6db653"
     },
+    "search.command.openChatSearch": {
+      "source": "f8b372e31d3e4793",
+      "output": "766999a4b0367a7a"
+    },
+    "search.command.openChatSearchHint": {
+      "source": "5e9ab63c68af1eff",
+      "output": "b057a6461c25e7b3"
+    },
     "search.command.openSearchArea": {
       "source": "3f20258ef75352cc",
       "output": "41f8dda2fdbb1cc6"
@@ -159229,6 +159361,18 @@
     "search.route.searchTitle": {
       "source": "a4f2922e2d958e6a",
       "output": "e73da6141da5c1dd"
+    },
+    "search.scope.chats": {
+      "source": "ef5b4049bb367b05",
+      "output": "751205c0b70a1a77"
+    },
+    "search.scope.label": {
+      "source": "2d26161b9e1f886d",
+      "output": "ad58dcd82459f76a"
+    },
+    "search.scope.pages": {
+      "source": "d79c018994cab0f5",
+      "output": "e66c63fd62197177"
     },
     "settings.adminForm.ignoredDescription": {
       "source": "7ff79ebccc946274",
@@ -182068,9 +182212,13 @@
       "source": "6fed19a2405ad422",
       "output": "cb3ed5e10aa585f8"
     },
+    "features.grosse-suche.details.p4": {
+      "source": "5bb84152ff333d06",
+      "output": "1e0d5d45e14206f0"
+    },
     "features.grosse-suche.summary": {
-      "source": "46e48452fd12537d",
-      "output": "c867018c7dcb9e46"
+      "source": "6d4432b6c87b5e9d",
+      "output": "e20fec3a477b84f1"
     },
     "features.grosse-suche.title": {
       "source": "da239b7851d9a1b3",
@@ -186860,6 +187008,14 @@
       "source": "cd154eac0eef4ced",
       "output": "912d5ec027fac8fc"
     },
+    "search.command.openChatSearch": {
+      "source": "f8b372e31d3e4793",
+      "output": "d1b495309e815406"
+    },
+    "search.command.openChatSearchHint": {
+      "source": "5e9ab63c68af1eff",
+      "output": "3f6c44f4e607c7b3"
+    },
     "search.command.openSearchArea": {
       "source": "3f20258ef75352cc",
       "output": "617f95b541a38290"
@@ -187071,6 +187227,18 @@
     "search.route.searchTitle": {
       "source": "a4f2922e2d958e6a",
       "output": "6894441b3fa528b2"
+    },
+    "search.scope.chats": {
+      "source": "ef5b4049bb367b05",
+      "output": "071f649adb472b88"
+    },
+    "search.scope.label": {
+      "source": "2d26161b9e1f886d",
+      "output": "03456698d6710e90"
+    },
+    "search.scope.pages": {
+      "source": "d79c018994cab0f5",
+      "output": "4a8f019db62a49de"
     },
     "settings.adminForm.ignoredDescription": {
       "source": "7ff79ebccc946274",

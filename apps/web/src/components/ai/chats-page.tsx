@@ -30,6 +30,11 @@ import {
 } from '@exocortex/ui';
 
 import {
+  chatsSearchHref,
+  pagesSearchHref,
+  SearchScopeSwitch,
+} from '@/components/search/search-scope-switch';
+import {
   CONTEXT_DEFAULT,
   CONTEXT_STORAGE_KEY,
   parsePanelPreference,
@@ -72,8 +77,9 @@ export function ChatsPage() {
   const router = useRouter();
   const params = useSearchParams();
 
-  const [query, setQuery] = React.useState('');
-  const [debouncedQuery, setDebouncedQuery] = React.useState('');
+  // `?q=` carries the words over from the search area or the palette (#298).
+  const [query, setQuery] = React.useState(() => params.get('q') ?? '');
+  const [debouncedQuery, setDebouncedQuery] = React.useState(query);
   const [archived, setArchived] = React.useState<AiConversationArchivedFilter>('open');
   const [workspaceId, setWorkspaceId] = React.useState<string | null>(null);
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
@@ -87,6 +93,9 @@ export function ChatsPage() {
   }, [query]);
 
   const workspaces = useWorkspaces();
+  // Pages are searched in one workspace: the one the filter names, else the
+  // first of the reader's own.
+  const pagesWorkspace = workspaceId ?? workspaces.data?.[0]?.id;
   const workspaceNames = React.useMemo(
     () => new Map((workspaces.data ?? []).map((workspace) => [workspace.id, workspace.name])),
     [workspaces.data],
@@ -201,6 +210,13 @@ export function ChatsPage() {
       <div>
         <h1 className="exocortex-page-title">{t('title')}</h1>
         <p className="mt-1 max-w-measure text-sm text-muted-foreground">{t('intro')}</p>
+        <div className="mt-3">
+          <SearchScopeSwitch
+            current="chats"
+            pagesHref={pagesWorkspace === undefined ? null : pagesSearchHref(pagesWorkspace, query)}
+            chatsHref={chatsSearchHref(query)}
+          />
+        </div>
       </div>
 
       <ChatFilters

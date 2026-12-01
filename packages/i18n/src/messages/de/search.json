@@ -137,6 +137,13 @@
     "menuHint": "Rücktaste im leeren Feld: eine Ebene zurück",
     "inAttachment": "Anhang {filename}",
     "openSearchArea": "„{query}“ in der großen Suche öffnen",
-    "openSearchAreaHint": "Mit Filtern, Sortierung und Nur-Titel-Suche"
+    "openSearchAreaHint": "Mit Filtern, Sortierung und Nur-Titel-Suche",
+    "openChatSearch": "„{query}“ in alten Chats suchen",
+    "openChatSearchHint": "Im Verlauf deiner KI-Unterhaltungen"
+  },
+  "scope": {
+    "label": "Was durchsucht wird",
+    "pages": "Seiten",
+    "chats": "Chats"
   }
 }

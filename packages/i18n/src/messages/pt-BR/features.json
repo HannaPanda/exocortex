@@ -1633,11 +1633,12 @@
   },
   "grosse-suche": {
     "title": "Busca avançada com filtros, ordenação e busca apenas no título",
-    "summary": "Se Strg+K não for suficiente, a busca avançada leva as suas palavras e permite refinar: apenas no título, apenas páginas de uma pessoa específica, apenas abaixo de uma página, por período, e com ordenação por relevância, data ou título.",
+    "summary": "Quando o Strg+K não for suficiente, a busca avançada leva as suas palavras e permite filtrar: apenas no título, apenas páginas de uma pessoa específica, apenas abaixo de uma página, por período, com ordenação por relevância, data ou título. Um botão alterna com as mesmas palavras para os seus chats de IA antigos.",
     "details": {
       "p1": "Ao digitar algo no Strg+K, você verá abaixo dos resultados a linha „abrir na busca avançada“. Ela abre a área de busca exatamente com essas palavras. Nela, você escolhe onde buscar: no conteúdo também por significado, no conteúdo apenas pelo texto exato, ou apenas no título. Apenas no título significa: cada palavra deve estar no título da página, inclusive como parte de uma palavra mais longa, e o conteúdo do texto da página é ignorado.",
       "p2": "Além disso, „Criado por“ restringe às páginas criadas por uma pessoa específica, „Apenas abaixo de“ a uma parte da árvore de páginas, e „Modificado“ e „Criado“ a um período. A ordem dos resultados você define logo abaixo. Tudo isso pode ser guardado como uma busca salva, mantendo os filtros mesmo após o término desta sessão.",
-      "p3": "A busca lembra o que você pesquisou. Se você abrir um resultado e voltar, usando o botão Voltar do navegador ou o botão Voltar do mouse, o termo pesquisado e os filtros continuam lá, e o último resultado aberto fica marcado como „aberto recentemente“. Isso vale para a respectiva aba do navegador; uma nova aba começa com uma busca vazia."
+      "p3": "A busca lembra o que você pesquisou. Se você abrir um resultado e voltar, usando o botão Voltar do navegador ou o botão Voltar do mouse, o termo pesquisado e os filtros continuam lá, e o último resultado aberto fica marcado como „aberto recentemente“. Isso vale para a respectiva aba do navegador; uma nova aba começa com uma busca vazia.",
+      "p4": "No topo da busca, você alterna entre „Páginas“ e „Chats“. Os termos de busca acompanham: „Chats“ abre a visão geral de chats e busca no histórico das suas conversas com IA, inclusive as arquivadas, e „Páginas“ leva você de volta de lá com as mesmas palavras. No Strg+K, ambos os caminhos aparecem como as últimas linhas abaixo dos resultados."
     },
     "where": "Strg+K, digite as palavras e clique em „abrir na busca avançada“; ou em „Busca“ na parte inferior da navegação."
   }

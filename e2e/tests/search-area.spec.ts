@@ -61,4 +61,21 @@ test.describe('search area', () => {
     await expect(hit).toHaveAttribute('data-last-opened', 'true');
     await expect(hit).toContainText('zuletzt geöffnet');
   });
+
+  test('switches between pages and chats with the same words', async ({ page }) => {
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    const workspaceId = workspaceIdFrom(page);
+    const marker = `umschalter${Date.now().toString(36)}`;
+
+    await page.goto(`/arbeitsbereich/${workspaceId}/suche`);
+    await page.getByTestId('saved-query-text').fill(marker);
+    await page.getByTestId('search-scope-chats').click();
+    await page.waitForURL(new RegExp(`/chats\\?q=${marker}$`));
+    await expect(page.getByTestId('chat-search')).toHaveValue(marker);
+
+    await page.getByTestId('search-scope-pages').click();
+    await page.waitForURL(new RegExp(`/suche\\?q=${marker}$`));
+    await expect(page.getByTestId('saved-query-text')).toHaveValue(marker);
+  });
 });

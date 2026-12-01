@@ -113,7 +113,11 @@ every page view.
 - The navigation lists the smart views under the page tree
   (`apps/web/src/components/shell/smart-views.tsx`).
 - `Strg+K` lists them by name and offers the search area; with words typed,
-  its last row opens the search area with them as `?q=` (#298).
+  its last rows open the search area or the chat search with them as `?q=`
+  (#298).
+- A pages/chats switch (`search-scope-switch.tsx`) sits above an unsaved
+  search and on `/chats`; it carries the words across and builds neither
+  search twice (#298).
 - The slash menu's "Gespeicherte Suche einbetten" inserts the block; its node
   view is `apps/web/src/components/search/saved-query-node-view.tsx`.
 

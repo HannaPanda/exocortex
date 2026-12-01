@@ -1,6 +1,6 @@
 'use client';
 
-import { ClockIcon, ListFilterIcon, SlidersHorizontalIcon } from 'lucide-react';
+import { ClockIcon, ListFilterIcon, MessagesSquareIcon, SlidersHorizontalIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -25,6 +25,8 @@ import { useSavedQueries } from '@/lib/api/saved-query-queries';
 import { useSearch } from '@/lib/api/search-queries';
 import { useWorkspaceOverview } from '@/lib/api/workspace-queries';
 import { documentHref } from '@/lib/document-href';
+
+import { chatsSearchHref, pagesSearchHref } from './search-scope-switch';
 
 export interface SearchCommandProps {
   workspaceId: string | null;
@@ -61,28 +63,40 @@ function searchAreaItems(
   query: string,
   go: (href: string) => void,
   close: () => void,
-  words: { group: string; label: string; hint: string },
+  words: { group: string; area: string; areaHint: string; chats: string; chatsHint: string },
 ): CommandItem[] {
-  if (workspaceId === null || query.length === 0) return [];
-  const href = `/arbeitsbereich/${workspaceId}/suche?q=${encodeURIComponent(query)}`;
+  if (query.length === 0) return [];
+  // A modified click opens a background tab and leaves the palette open.
+  const closeUnlessModified = (event: React.MouseEvent): void => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    close();
+  };
+  const row = (id: string, href: string, label: string, hint: string, icon: React.ReactNode) => ({
+    id,
+    group: words.group,
+    label,
+    hint,
+    icon,
+    link: <Link href={href} data-testid={id} onClick={closeUnlessModified} />,
+    onSelect: () => go(href),
+  });
+  const chats = row(
+    'search-open-chats',
+    chatsSearchHref(query),
+    words.chats,
+    words.chatsHint,
+    <MessagesSquareIcon className="size-4 text-muted-foreground" />,
+  );
+  if (workspaceId === null) return [chats];
   return [
-    {
-      id: 'search-area-with-query',
-      ...words,
-      icon: <SlidersHorizontalIcon className="size-4 text-muted-foreground" />,
-      link: (
-        <Link
-          href={href}
-          data-testid="search-open-area"
-          onClick={(event) => {
-            // A modified click opens a background tab and leaves the palette.
-            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-            close();
-          }}
-        />
-      ),
-      onSelect: () => go(href),
-    },
+    row(
+      'search-open-area',
+      pagesSearchHref(workspaceId, query),
+      words.area,
+      words.areaHint,
+      <SlidersHorizontalIcon className="size-4 text-muted-foreground" />,
+    ),
+    chats,
   ];
 }
 
@@ -301,8 +315,10 @@ export function SearchCommand({ workspaceId, open, onOpenChange, commands }: Sea
 
     const widen = searchAreaItems(workspaceId, query.trim(), go, () => onOpenChange(false), {
       group: t('groupPages'),
-      label: t('openSearchArea', { query: query.trim() }),
-      hint: t('openSearchAreaHint'),
+      area: t('openSearchArea', { query: query.trim() }),
+      areaHint: t('openSearchAreaHint'),
+      chats: t('openChatSearch', { query: query.trim() }),
+      chatsHint: t('openChatSearchHint'),
     });
 
     // Enter lands on the first row: carry on where you were when nothing is

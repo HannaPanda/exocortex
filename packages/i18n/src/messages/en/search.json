@@ -137,6 +137,13 @@
     "menuHint": "Backspace in an empty field: go back one level",
     "inAttachment": "Attachment {filename}",
     "openSearchArea": "Open “{query}” in full search",
-    "openSearchAreaHint": "With filters, sorting, and title-only search"
+    "openSearchAreaHint": "With filters, sorting, and title-only search",
+    "openChatSearch": "Search “{query}” in past chats",
+    "openChatSearchHint": "In the history of your AI conversations"
+  },
+  "scope": {
+    "label": "What to search",
+    "pages": "Pages",
+    "chats": "Chats"
   }
 }

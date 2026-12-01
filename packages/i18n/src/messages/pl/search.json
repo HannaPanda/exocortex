@@ -137,6 +137,13 @@
     "menuHint": "Backspace w pustym polu: jeden poziom wstecz",
     "inAttachment": "Załącznik {filename}",
     "openSearchArea": "Otwórz „{query}” w pełnym wyszukiwaniu",
-    "openSearchAreaHint": "Z filtrami, sortowaniem i szukaniem tylko w tytułach"
+    "openSearchAreaHint": "Z filtrami, sortowaniem i szukaniem tylko w tytułach",
+    "openChatSearch": "Szukaj „{query}” w dawnych czatach",
+    "openChatSearchHint": "W historii twoich rozmów z AI"
+  },
+  "scope": {
+    "label": "Gdzie szukać",
+    "pages": "Strony",
+    "chats": "Czaty"
   }
 }

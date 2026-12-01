@@ -137,6 +137,13 @@
     "menuHint": "Backspace in een leeg veld: één niveau terug",
     "inAttachment": "Bijlage {filename}",
     "openSearchArea": "„{query}” in de uitgebreide zoekfunctie openen",
-    "openSearchAreaHint": "Met filters, sortering en zoeken op alleen titel"
+    "openSearchAreaHint": "Met filters, sortering en zoeken op alleen titel",
+    "openChatSearch": "„{query}” in eerdere chats zoeken",
+    "openChatSearchHint": "In de geschiedenis van je AI-gesprekken"
+  },
+  "scope": {
+    "label": "Waar wordt gezocht",
+    "pages": "Pagina’s",
+    "chats": "Chats"
   }
 }

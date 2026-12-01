@@ -137,6 +137,13 @@
     "menuHint": "Retroceso en un campo vacío: un nivel hacia atrás",
     "inAttachment": "Archivo adjunto {filename}",
     "openSearchArea": "Abrir «{query}» en la búsqueda completa",
-    "openSearchAreaHint": "Con filtros, ordenación y búsqueda solo en títulos"
+    "openSearchAreaHint": "Con filtros, ordenación y búsqueda solo en títulos",
+    "openChatSearch": "Buscar «{query}» en chats antiguos",
+    "openChatSearchHint": "En el historial de tus conversaciones con la IA"
+  },
+  "scope": {
+    "label": "Dónde buscar",
+    "pages": "Páginas",
+    "chats": "Chats"
   }
 }

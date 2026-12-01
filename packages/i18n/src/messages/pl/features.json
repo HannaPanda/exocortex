@@ -1633,11 +1633,12 @@
   },
   "grosse-suche": {
     "title": "Zaawansowane wyszukiwanie z filtrami, sortowaniem i szukaniem tylko w tytule",
-    "summary": "Gdy Strg+K już nie wystarcza, zaawansowane wyszukiwanie przejmuje wpisane słowa i pozwala zawęzić wyniki: tylko w tytule, tylko strony określonej osoby, tylko poniżej danej strony, według przedziału czasu oraz z sortowaniem według trafności, daty lub tytułu.",
+    "summary": "Gdy Strg+K już nie wystarcza, zaawansowane wyszukiwanie przenosi twoje słowa kluczowe i pozwala zawęzić wyniki: tylko w tytule, tylko strony określonej osoby, tylko poniżej danej strony, według zakresu dat, z sortowaniem po trafności, dacie lub tytule. Jeden przełącznik pozwala przejść z tymi samymi słowami do twoich wcześniejszych czatów z AI.",
     "details": {
       "p1": "Gdy wpisujesz coś w Strg+K, pod wynikami pojawia się wiersz „Otwórz w zaawansowanym wyszukiwaniu”. Otwiera on panel wyszukiwania z dokładnie tymi słowami. Tam wybierasz zakres wyszukiwania: w treści także według znaczenia, w treści tylko według dosłownego brzmienia lub tylko w tytule. „Tylko w tytule” oznacza: każde słowo musi znajdować się w tytule strony, również jako część dłuższego słowa, a treść strony nie jest brana pod uwagę.",
       "p2": "Oprócz tego opcja „Utworzone przez” zawęża wyniki do stron utworzonych przez konkretną osobę, „Tylko poniżej” do określonej części drzewa stron, a „Zmodyfikowano” i „Utworzono” do wybranego przedziału czasu. Kolejność sortowania ustawiasz poniżej. Wszystko to można zachować jako zapisane wyszukiwanie, dzięki czemu filtry pozostaną dostępne również po zakończeniu tej sesji.",
-      "p3": "Wyszukiwanie pamięta twoje zapytanie. Jeśli otworzysz wynik i wrócisz przyciskiem wstecz w przeglądarce lub na myszy, wyszukiwane hasło i filtry nadal tam będą, a ostatnio otwarty wynik zostanie oznaczony jako „ostatnio otwarty”. Dotyczy to danej karty przeglądarki; nowa karta zaczyna się od pustego wyszukiwania."
+      "p3": "Wyszukiwanie pamięta twoje zapytanie. Jeśli otworzysz wynik i wrócisz przyciskiem wstecz w przeglądarce lub na myszy, wyszukiwane hasło i filtry nadal tam będą, a ostatnio otwarty wynik zostanie oznaczony jako „ostatnio otwarty”. Dotyczy to danej karty przeglądarki; nowa karta zaczyna się od pustego wyszukiwania.",
+      "p4": "U góry wyszukiwarki możesz przełączać się między „Strony” a „Czaty”. Wpisywane słowa przechodzą razem z tobą: „Czaty” otwiera przegląd czatów i przeszukuje historię twoich rozmów z AI, w tym zarchiwizowane, a „Strony” prowadzi stamtąd z powrotem z tymi samymi słowami. W Strg+K obie te ścieżki są widoczne jako ostatnie wiersze pod wynikami."
     },
     "where": "Strg+K, wpisz słowa, a następnie „Otwórz w zaawansowanym wyszukiwaniu”; lub w dolnej części nawigacji „Szukaj”."
   }
