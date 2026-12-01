@@ -19,6 +19,53 @@ export const COLUMN_KEY_ATTRIBUTE = 'data-column-key';
  */
 export const CELL_MARK_ATTRIBUTE = 'data-cell-mark';
 
+/**
+ * Marks the `<table>` of a table view with its view id, and the database's
+ * frame around it, so a control outside the table (the view menu, issue
+ * #333) finds the table of its own database rather than another one on the
+ * page.
+ */
+export const TABLE_VIEW_ATTRIBUTE = 'data-table-view';
+export const DATABASE_FRAME_ATTRIBUTE = 'data-database-frame';
+
+/**
+ * The rendered table of `viewId` inside `scope`: the database frame a control
+ * stands in, or the whole document for the palette, which only serves the
+ * database that is the page.
+ */
+export function findViewTable(scope: ParentNode | null, viewId: string): HTMLTableElement | null {
+  return (
+    scope?.querySelector<HTMLTableElement>(
+      `table[${TABLE_VIEW_ATTRIBUTE}="${CSS.escape(viewId)}"]`,
+    ) ?? null
+  );
+}
+
+/** The database frame `element` stands in, the scope for `findViewTable`. */
+export function databaseFrameOf(element: Element | null): Element | null {
+  return element?.closest(`[${DATABASE_FRAME_ATTRIBUTE}]`) ?? null;
+}
+
+/**
+ * Every column the table shows, fitted at once (issue #333): the view's width
+ * map with each shown column replaced by its fitted width and the others kept,
+ * so a hidden column keeps the width it had.
+ */
+export function fitAllColumnWidths(
+  table: HTMLTableElement,
+  current: Readonly<Record<string, number>>,
+): Record<string, number> {
+  const next: Record<string, number> = { ...current };
+  const heads = table.querySelectorAll<HTMLElement>(
+    `:scope > thead > tr > [${COLUMN_KEY_ATTRIBUTE}]`,
+  );
+  for (const head of heads) {
+    const key = head.getAttribute(COLUMN_KEY_ATTRIBUTE);
+    if (key !== null) next[key] = fittedColumnWidth(measureColumnCells(table, key));
+  }
+  return next;
+}
+
 /** The widest of the measured cells, rounded up, within the column limits. */
 export function fittedColumnWidth(cellWidths: readonly number[]): number {
   return clampColumnWidth(Math.ceil(Math.max(0, ...cellWidths)));

@@ -1,12 +1,17 @@
 'use client';
 
-import { EyeIcon, LayoutListIcon, PlusIcon } from 'lucide-react';
+import { EyeIcon, LayoutListIcon, MoveHorizontalIcon, PlusIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import { type DatabaseView, type DatabaseViewType } from '@exocortex/contracts';
 
-import { useCreateDatabaseRow, useCreateDatabaseView } from '@/lib/api/database-queries';
+import { findViewTable, fitAllColumnWidths } from '@/components/database/column-fit';
+import {
+  useCreateDatabaseRow,
+  useCreateDatabaseView,
+  useUpdateDatabaseViewColumnWidths,
+} from '@/lib/api/database-queries';
 
 import { useLatest, usePaletteContribution } from './contributions';
 import { keywordsOf, type PaletteCommand } from './palette-command';
@@ -17,7 +22,8 @@ const NONE: readonly PaletteCommand[] = [];
 
 /**
  * What the palette offers on an open database (issue #148): a new row,
- * "Neue Ansicht → Board", and "Ansicht wechseln → <name>".
+ * "Neue Ansicht → Board", "Ansicht wechseln → <name>", and on a table view
+ * "Spaltenbreiten an Inhalt anpassen" (issue #333).
  *
  * Only for the database that is the page. An embedded one is a block inside
  * somebody's text, and a page with three of them would offer three "Neue
@@ -43,7 +49,8 @@ export function useDatabaseCommands({
   const tRows = useTranslations('database.rows');
   const createRow = useCreateDatabaseRow(documentId);
   const createView = useCreateDatabaseView(documentId);
-  const latest = useLatest({ createRow, createView, onSelectView });
+  const updateColumnWidths = useUpdateDatabaseViewColumnWidths(documentId, activeViewId ?? '');
+  const latest = useLatest({ createRow, createView, onSelectView, updateColumnWidths });
 
   const commands = React.useMemo(() => {
     if (!enabled || views === undefined) return NONE;
@@ -106,6 +113,25 @@ export function useDatabaseCommands({
         children: () => kinds,
       },
     );
+    const active = views.find((view) => view.id === activeViewId);
+    if (active?.type === 'TABLE') {
+      list.push({
+        id: 'database-fit-column-widths',
+        group: 'page',
+        label: t('fitColumnWidths'),
+        icon: <MoveHorizontalIcon className={ICON} />,
+        keywords: keywordsOf(t('fitColumnWidthsKeywords')),
+        run: () => {
+          // Only the database that is the page offers commands, so its table
+          // is the one in the document.
+          const table = findViewTable(document, active.id);
+          if (table === null) return;
+          latest.current.updateColumnWidths(
+            fitAllColumnWidths(table, active.config.columnWidths ?? {}),
+          );
+        },
+      });
+    }
     return list;
   }, [activeViewId, enabled, latest, readOnly, t, tRows, tViewTypes, views]);
 

@@ -146,4 +146,68 @@ test.describe('fitting a table column to its content (issue #277)', () => {
       headers: { origin: baseURL ?? '' },
     });
   });
+
+  test('the view menu fits every shown column at once (issue #333)', async ({ page, baseURL }) => {
+    const { databaseId, numberId, noteId } = await databaseWithContent(page, baseURL);
+
+    await page.getByTestId('view-options').click();
+    await page.getByTestId('fit-all-column-widths').click();
+
+    await expect
+      .poll(() => storedWidth(page, databaseId, noteId), { timeout: 15_000 })
+      .toBe(MAX_WIDTH);
+    expect((await storedWidth(page, databaseId, 'title')) ?? 0).toBeGreaterThan(DEFAULT_WIDTH);
+    expect((await storedWidth(page, databaseId, numberId)) ?? 0).toBeLessThan(DEFAULT_WIDTH);
+
+    await page.request.delete(`/api/documents/${databaseId}`, {
+      headers: { origin: baseURL ?? '' },
+    });
+  });
+
+  test('a dragged column stays where it was let go (issue #333)', async ({ page, baseURL }) => {
+    const { databaseId, numberId } = await databaseWithContent(page, baseURL);
+    const column = header(page, numberId);
+    await column.hover();
+    const handle = await column.getByTestId('column-resize').boundingBox();
+    if (handle === null) throw new Error('no divider');
+    const x = handle.x + handle.width / 2;
+    const y = handle.y + handle.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 60, y, { steps: 6 });
+    await expect
+      .poll(async () => Math.round((await column.boundingBox())?.width ?? 0))
+      .toBe(DEFAULT_WIDTH + 60);
+
+    // Every frame from the release on: the column never shows its old width.
+    await column.evaluate((element) => {
+      // The e2e workspace has no DOM library; the browser has these.
+      const frames = globalThis as unknown as {
+        requestAnimationFrame: (callback: () => void) => void;
+        columnSamples: number[];
+      };
+      const samples: number[] = [];
+      frames.columnSamples = samples;
+      const until = performance.now() + 2000;
+      const sample = (): void => {
+        samples.push(Math.round(element.getBoundingClientRect().width));
+        if (performance.now() < until) frames.requestAnimationFrame(sample);
+      };
+      frames.requestAnimationFrame(sample);
+    });
+    await page.mouse.up();
+    await expect
+      .poll(() => storedWidth(page, databaseId, numberId), { timeout: 15_000 })
+      .toBe(DEFAULT_WIDTH + 60);
+    await page.waitForTimeout(2100);
+    const samples = await page.evaluate(
+      () => (globalThis as unknown as { columnSamples: number[] }).columnSamples,
+    );
+    expect(samples.length).toBeGreaterThan(10);
+    expect(samples.filter((width) => width !== DEFAULT_WIDTH + 60)).toEqual([]);
+
+    await page.request.delete(`/api/documents/${databaseId}`, {
+      headers: { origin: baseURL ?? '' },
+    });
+  });
 });

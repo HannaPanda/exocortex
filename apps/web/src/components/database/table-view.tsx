@@ -34,7 +34,7 @@ import {
   useCreateDatabaseRow,
   useDatabaseRows,
   useUpdateDatabaseRowValues,
-  useUpdateDatabaseView,
+  useUpdateDatabaseViewColumnWidths,
   useUpdateDatabaseViewSorts,
 } from '@/lib/api/database-queries';
 import { useDocumentHrefs } from '@/lib/document-href-context';
@@ -44,7 +44,12 @@ import { AiCellMark } from './ai-cell-mark';
 import { useAiFillControls } from './ai-fill';
 import { AiFillProgress } from './ai-fill-progress';
 import { PropertyCell } from './cells';
-import { COLUMN_KEY_ATTRIBUTE, fittedColumnWidth, measureColumnCells } from './column-fit';
+import {
+  COLUMN_KEY_ATTRIBUTE,
+  fittedColumnWidth,
+  measureColumnCells,
+  TABLE_VIEW_ATTRIBUTE,
+} from './column-fit';
 import { type ColumnSortControls, TitleColumnHeader } from './column-sort';
 import { PropertyMenu } from './property-menu';
 import { RowHandle, type RowHandleActions } from './row-handle';
@@ -127,7 +132,6 @@ export function TableView({
   const rowsQuery = useDatabaseRows(documentId, { viewId: view.id, limit: 100 });
   const createRow = useCreateDatabaseRow(documentId);
   const updateValues = useUpdateDatabaseRowValues(documentId);
-  const updateView = useUpdateDatabaseView(documentId);
 
   const router = useRouter();
   const hrefs = useDocumentHrefs();
@@ -147,15 +151,6 @@ export function TableView({
     },
     [hrefs, peek, router, workspaceId],
   );
-  /**
-   * Width being dragged right now. Kept here rather than in the handle so the
-   * `<col>` follows the pointer without a round-trip to the server; the commit
-   * happens once, on pointer release.
-   */
-  const [draggedWidth, setDraggedWidth] = React.useState<{ key: string; width: number } | null>(
-    null,
-  );
-
   const ai = useAiFillControls(documentId);
   const updateSorts = useUpdateDatabaseViewSorts(documentId, view.id);
   const sort: ColumnSortControls = { sorts: view.sorts, onChange: updateSorts };
@@ -178,19 +173,7 @@ export function TableView({
     [properties],
   );
 
-  const widthOf = (key: string): number =>
-    draggedWidth !== null && draggedWidth.key === key
-      ? draggedWidth.width
-      : columnWidthOf(view, key);
-
-  const commitWidth = (key: string, width: number): void => {
-    setDraggedWidth(null);
-    if (width === columnWidthOf(view, key)) return;
-    updateView.mutate({
-      viewId: view.id,
-      request: { config: { columnWidths: { ...view.config.columnWidths, [key]: width } } },
-    });
-  };
+  const { widthOf, dragWidth, commitWidth } = useColumnWidths(documentId, view);
 
   /**
    * A column as wide as its widest content (issue #277), stored like a
@@ -239,6 +222,7 @@ export function TableView({
       <div className="min-h-0 flex-1 overflow-auto" data-testid="table-scroll">
         <Table
           ref={tableRef}
+          {...{ [TABLE_VIEW_ATTRIBUTE]: view.id }}
           containerClassName="overflow-visible"
           // `border-separate` so the sticky header and title column paint their
           // own borders: with `border-collapse` a shared border belongs to the
@@ -285,7 +269,7 @@ export function TableView({
                       width={widthOf(DATABASE_TITLE_COLUMN_KEY)}
                       label={t('resizeColumn', { name: t('nameColumn') })}
                       hint={t('resizeHint')}
-                      onDrag={(width) => setDraggedWidth({ key: DATABASE_TITLE_COLUMN_KEY, width })}
+                      onDrag={(width) => dragWidth(DATABASE_TITLE_COLUMN_KEY, width)}
                       onCommit={(width) => commitWidth(DATABASE_TITLE_COLUMN_KEY, width)}
                       onFit={() => fitWidth(DATABASE_TITLE_COLUMN_KEY)}
                     />
@@ -315,7 +299,7 @@ export function TableView({
                         width={widthOf(property.id)}
                         label={t('resizeColumn', { name: property.name })}
                         hint={t('resizeHint')}
-                        onDrag={(width) => setDraggedWidth({ key: property.id, width })}
+                        onDrag={(width) => dragWidth(property.id, width)}
                         onCommit={(width) => commitWidth(property.id, width)}
                         onFit={() => fitWidth(property.id)}
                       />
@@ -450,6 +434,45 @@ export function TableView({
       </div>
     </>
   );
+}
+
+/**
+ * The widths of a table's columns while one is dragged and after.
+ *
+ * The dragged width is kept here rather than in the handle so the `<col>`
+ * follows the pointer without a round-trip to the server; the commit happens
+ * once, on pointer release. It remembers the width map it was dragged over
+ * (`basis`) and only counts while the view still has that map. Letting go
+ * writes the new map into the cache before the request leaves (issue #333),
+ * so the dragged width hands over to the stored one in the same frame;
+ * clearing it on release instead drew the old stored width for a moment, and
+ * the column jumped.
+ */
+function useColumnWidths(documentId: string, view: DatabaseView) {
+  const updateColumnWidths = useUpdateDatabaseViewColumnWidths(documentId, view.id);
+  const [draggedWidth, setDraggedWidth] = React.useState<{
+    key: string;
+    width: number;
+    basis: DatabaseView['config']['columnWidths'];
+  } | null>(null);
+
+  const widthOf = (key: string): number =>
+    draggedWidth !== null &&
+    draggedWidth.key === key &&
+    draggedWidth.basis === view.config.columnWidths
+      ? draggedWidth.width
+      : columnWidthOf(view, key);
+  const dragWidth = (key: string, width: number): void =>
+    setDraggedWidth({ key, width, basis: view.config.columnWidths });
+
+  const commitWidth = (key: string, width: number): void => {
+    if (width === columnWidthOf(view, key)) {
+      setDraggedWidth(null);
+      return;
+    }
+    updateColumnWidths({ ...view.config.columnWidths, [key]: width });
+  };
+  return { widthOf, dragWidth, commitWidth };
 }
 
 /**

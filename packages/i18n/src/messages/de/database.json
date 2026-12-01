@@ -64,7 +64,9 @@
       "tall": "Hoch"
     },
     "columns": "Spalten",
-    "noProperties": "Noch keine Eigenschaften."
+    "noProperties": "Noch keine Eigenschaften.",
+    "fitAllWidths": "Spaltenbreiten an Inhalt anpassen",
+    "fitAllWidthsHint": "Jede sichtbare Spalte wird so breit wie ihr breitester Inhalt."
   },
   "filters": {
     "operators": {

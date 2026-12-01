@@ -438,7 +438,10 @@ export const databaseViewUpdateTool: AnyToolDefinition = defineTool({
     'Ändert Name, Filter, Sortierung oder Konfiguration einer Ansicht. sorts ersetzt die ganze ' +
     'Liste und ist nach Priorität geordnet: die erste Regel entscheidet, jede weitere nur bei ' +
     'Gleichstand. propertyId ist eine Spalte der Datenbank oder "title" für den Zeilennamen, ' +
-    'z. B. [{propertyId:<Datum>,direction:"desc"},{propertyId:"title",direction:"asc"}].',
+    'z. B. [{propertyId:<Datum>,direction:"desc"},{propertyId:"title",direction:"asc"}]. ' +
+    'config.columnWidths ersetzt die Spaltenbreiten der Tabelle (Pixel, 80 bis 720, Schlüssel ' +
+    'ist die Spalten-id oder "title"); so lassen sich auch alle Spalten auf einmal an ihren ' +
+    'Inhalt anpassen, wie es der Knopf im Ansichtsmenü tut.',
   inputSchema: databaseViewUpdateInputSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'databases',

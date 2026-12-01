@@ -522,7 +522,9 @@
       "newViewKeywords": "view new table board gallery calendar",
       "showView": "Switch view",
       "showViewPlaceholder": "Which view?",
-      "showViewKeywords": "view switch show"
+      "showViewKeywords": "view switch show",
+      "fitColumnWidths": "Fit column widths to content",
+      "fitColumnWidthsKeywords": "columns width widths fit content table auto autofit"
     },
     "rowSelection": {
       "selectAll": "Select all rows",

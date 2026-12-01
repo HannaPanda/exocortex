@@ -522,7 +522,9 @@
       "newViewKeywords": "vue view nouveau tableau tableau blanc galerie calendrier",
       "showView": "Changer de vue",
       "showViewPlaceholder": "Quelle vue ?",
-      "showViewKeywords": "vue view changer afficher"
+      "showViewKeywords": "vue view changer afficher",
+      "fitColumnWidths": "Ajuster la largeur des colonnes au contenu",
+      "fitColumnWidthsKeywords": "colonnes largeur largeurs ajuster adapter contenu tableau automatique taille"
     },
     "rowSelection": {
       "selectAll": "Sélectionner toutes les lignes",

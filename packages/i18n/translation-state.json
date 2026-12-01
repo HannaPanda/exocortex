@@ -7072,6 +7072,14 @@
       "source": "b9d473f90e0b9347",
       "output": "53aade77cd69a77b"
     },
+    "database.viewOptions.fitAllWidths": {
+      "source": "80c1392e1d0e788e",
+      "output": "751d4f8ed7064436"
+    },
+    "database.viewOptions.fitAllWidthsHint": {
+      "source": "a2be8ecef5e21a8e",
+      "output": "0e3625c6b70daa2c"
+    },
     "database.viewOptions.noProperties": {
       "source": "84f56d677026ef81",
       "output": "651c0a925aa4fafc"
@@ -14189,8 +14197,8 @@
       "output": "a737c103b840068e"
     },
     "features.datenbank-ansichten.details.p4": {
-      "source": "c61e739af66ee853",
-      "output": "2d755be306ce469f"
+      "source": "6147a199c8ac64e4",
+      "output": "81fd97c8f28cff9f"
     },
     "features.datenbank-ansichten.summary": {
       "source": "8ae9f10ffc140c7f",
@@ -23643,6 +23651,14 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "81ff77afd99abbed"
+    },
+    "shell.paletteCommands.database.fitColumnWidths": {
+      "source": "80c1392e1d0e788e",
+      "output": "751d4f8ed7064436"
+    },
+    "shell.paletteCommands.database.fitColumnWidthsKeywords": {
+      "source": "bab48a653f2fd550",
+      "output": "db6946470f92c38f"
     },
     "shell.paletteCommands.database.newRow": {
       "source": "14c24c82f1fd3059",
@@ -34766,6 +34782,14 @@
       "source": "b9d473f90e0b9347",
       "output": "0be97d4a1a6b18c4"
     },
+    "database.viewOptions.fitAllWidths": {
+      "source": "80c1392e1d0e788e",
+      "output": "de9a56ba218ea057"
+    },
+    "database.viewOptions.fitAllWidthsHint": {
+      "source": "a2be8ecef5e21a8e",
+      "output": "b97cb3442778a54b"
+    },
     "database.viewOptions.noProperties": {
       "source": "84f56d677026ef81",
       "output": "59652aa04a2b5047"
@@ -41883,8 +41907,8 @@
       "output": "f036f808bf3c1611"
     },
     "features.datenbank-ansichten.details.p4": {
-      "source": "c61e739af66ee853",
-      "output": "0791ec9a9fcadf30"
+      "source": "6147a199c8ac64e4",
+      "output": "d58c473fa045794a"
     },
     "features.datenbank-ansichten.summary": {
       "source": "8ae9f10ffc140c7f",
@@ -51337,6 +51361,14 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "fc9983784ce33215"
+    },
+    "shell.paletteCommands.database.fitColumnWidths": {
+      "source": "80c1392e1d0e788e",
+      "output": "de9a56ba218ea057"
+    },
+    "shell.paletteCommands.database.fitColumnWidthsKeywords": {
+      "source": "bab48a653f2fd550",
+      "output": "17379d3955434164"
     },
     "shell.paletteCommands.database.newRow": {
       "source": "14c24c82f1fd3059",
@@ -62460,6 +62492,14 @@
       "source": "b9d473f90e0b9347",
       "output": "bd9a317f77ed0076"
     },
+    "database.viewOptions.fitAllWidths": {
+      "source": "80c1392e1d0e788e",
+      "output": "225ea8280da58892"
+    },
+    "database.viewOptions.fitAllWidthsHint": {
+      "source": "a2be8ecef5e21a8e",
+      "output": "518d2da2ca854216"
+    },
     "database.viewOptions.noProperties": {
       "source": "84f56d677026ef81",
       "output": "27270328f32fc1ad"
@@ -69577,8 +69617,8 @@
       "output": "9996b19d9505acb9"
     },
     "features.datenbank-ansichten.details.p4": {
-      "source": "c61e739af66ee853",
-      "output": "f9eca343450621de"
+      "source": "6147a199c8ac64e4",
+      "output": "ef131cfb2c04e3cf"
     },
     "features.datenbank-ansichten.summary": {
       "source": "8ae9f10ffc140c7f",
@@ -79031,6 +79071,14 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "940b0026f20055c4"
+    },
+    "shell.paletteCommands.database.fitColumnWidths": {
+      "source": "80c1392e1d0e788e",
+      "output": "225ea8280da58892"
+    },
+    "shell.paletteCommands.database.fitColumnWidthsKeywords": {
+      "source": "bab48a653f2fd550",
+      "output": "bdb2df4e686bea15"
     },
     "shell.paletteCommands.database.newRow": {
       "source": "14c24c82f1fd3059",
@@ -90154,6 +90202,14 @@
       "source": "b9d473f90e0b9347",
       "output": "543718c57fac927d"
     },
+    "database.viewOptions.fitAllWidths": {
+      "source": "80c1392e1d0e788e",
+      "output": "732eed94c8e4d936"
+    },
+    "database.viewOptions.fitAllWidthsHint": {
+      "source": "a2be8ecef5e21a8e",
+      "output": "b7c92717f37ac58e"
+    },
     "database.viewOptions.noProperties": {
       "source": "84f56d677026ef81",
       "output": "08f397fb0f220283"
@@ -97271,8 +97327,8 @@
       "output": "bc33d7a9454297b0"
     },
     "features.datenbank-ansichten.details.p4": {
-      "source": "c61e739af66ee853",
-      "output": "be7f83c03196ee1b"
+      "source": "6147a199c8ac64e4",
+      "output": "3b1bc68a2919cd17"
     },
     "features.datenbank-ansichten.summary": {
       "source": "8ae9f10ffc140c7f",
@@ -106725,6 +106781,14 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "694cff7f8bbcff06"
+    },
+    "shell.paletteCommands.database.fitColumnWidths": {
+      "source": "80c1392e1d0e788e",
+      "output": "b4915d02361f3e12"
+    },
+    "shell.paletteCommands.database.fitColumnWidthsKeywords": {
+      "source": "bab48a653f2fd550",
+      "output": "79f505473e54e690"
     },
     "shell.paletteCommands.database.newRow": {
       "source": "14c24c82f1fd3059",
@@ -117848,6 +117912,14 @@
       "source": "b9d473f90e0b9347",
       "output": "5e7279c175fc671c"
     },
+    "database.viewOptions.fitAllWidths": {
+      "source": "80c1392e1d0e788e",
+      "output": "c35ae8da8c06dc08"
+    },
+    "database.viewOptions.fitAllWidthsHint": {
+      "source": "a2be8ecef5e21a8e",
+      "output": "c935d5079c0906fd"
+    },
     "database.viewOptions.noProperties": {
       "source": "84f56d677026ef81",
       "output": "c816723530b23b1b"
@@ -124965,8 +125037,8 @@
       "output": "1f21ba3dcd313648"
     },
     "features.datenbank-ansichten.details.p4": {
-      "source": "c61e739af66ee853",
-      "output": "8b0644540f322e82"
+      "source": "6147a199c8ac64e4",
+      "output": "13554eba745e42e4"
     },
     "features.datenbank-ansichten.summary": {
       "source": "8ae9f10ffc140c7f",
@@ -134419,6 +134491,14 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "fd28f670eaaeb502"
+    },
+    "shell.paletteCommands.database.fitColumnWidths": {
+      "source": "80c1392e1d0e788e",
+      "output": "c35ae8da8c06dc08"
+    },
+    "shell.paletteCommands.database.fitColumnWidthsKeywords": {
+      "source": "bab48a653f2fd550",
+      "output": "5df7b87552eb5d3c"
     },
     "shell.paletteCommands.database.newRow": {
       "source": "14c24c82f1fd3059",
@@ -145542,6 +145622,14 @@
       "source": "b9d473f90e0b9347",
       "output": "c59dc403f6ca9737"
     },
+    "database.viewOptions.fitAllWidths": {
+      "source": "80c1392e1d0e788e",
+      "output": "1e5442d2ed6c8f2a"
+    },
+    "database.viewOptions.fitAllWidthsHint": {
+      "source": "a2be8ecef5e21a8e",
+      "output": "ca4778589206e5a9"
+    },
     "database.viewOptions.noProperties": {
       "source": "84f56d677026ef81",
       "output": "a634bc799411a374"
@@ -152659,8 +152747,8 @@
       "output": "d62df5c4c5fad259"
     },
     "features.datenbank-ansichten.details.p4": {
-      "source": "c61e739af66ee853",
-      "output": "66f999280457a64d"
+      "source": "6147a199c8ac64e4",
+      "output": "7805744b51c2dc78"
     },
     "features.datenbank-ansichten.summary": {
       "source": "8ae9f10ffc140c7f",
@@ -162113,6 +162201,14 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "9651c4df9445d8b1"
+    },
+    "shell.paletteCommands.database.fitColumnWidths": {
+      "source": "80c1392e1d0e788e",
+      "output": "ac14c3e12893e551"
+    },
+    "shell.paletteCommands.database.fitColumnWidthsKeywords": {
+      "source": "bab48a653f2fd550",
+      "output": "6afee5220039a26b"
     },
     "shell.paletteCommands.database.newRow": {
       "source": "14c24c82f1fd3059",
@@ -173236,6 +173332,14 @@
       "source": "b9d473f90e0b9347",
       "output": "dbcb93af7bcc8b96"
     },
+    "database.viewOptions.fitAllWidths": {
+      "source": "80c1392e1d0e788e",
+      "output": "e42fa46625462974"
+    },
+    "database.viewOptions.fitAllWidthsHint": {
+      "source": "a2be8ecef5e21a8e",
+      "output": "dc0f716835881aba"
+    },
     "database.viewOptions.noProperties": {
       "source": "84f56d677026ef81",
       "output": "a6e014b2c3ade179"
@@ -180353,8 +180457,8 @@
       "output": "675876eb0ec4a126"
     },
     "features.datenbank-ansichten.details.p4": {
-      "source": "c61e739af66ee853",
-      "output": "6e644b319c6c4009"
+      "source": "6147a199c8ac64e4",
+      "output": "546e490807ae7c0e"
     },
     "features.datenbank-ansichten.summary": {
       "source": "8ae9f10ffc140c7f",
@@ -189807,6 +189911,14 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "efdc2f4b4439354a"
+    },
+    "shell.paletteCommands.database.fitColumnWidths": {
+      "source": "80c1392e1d0e788e",
+      "output": "ec38be884ee99d54"
+    },
+    "shell.paletteCommands.database.fitColumnWidthsKeywords": {
+      "source": "bab48a653f2fd550",
+      "output": "d72c72fc2fe5fbd9"
     },
     "shell.paletteCommands.database.newRow": {
       "source": "14c24c82f1fd3059",

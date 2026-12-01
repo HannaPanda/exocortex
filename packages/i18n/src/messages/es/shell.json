@@ -522,7 +522,9 @@
       "newViewKeywords": "vista view nueva tabla tablero galería calendario",
       "showView": "Cambiar de vista",
       "showViewPlaceholder": "¿Qué vista?",
-      "showViewKeywords": "vista view cambiar mostrar"
+      "showViewKeywords": "vista view cambiar mostrar",
+      "fitColumnWidths": "Ajustar ancho de columnas al contenido",
+      "fitColumnWidthsKeywords": "columnas ancho anchura ajustar contenido tabla automático adecuado"
     },
     "rowSelection": {
       "selectAll": "Seleccionar todas las filas",

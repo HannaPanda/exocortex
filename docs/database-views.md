@@ -276,8 +276,22 @@ and stored in `columnWidths` like a dragged width. It measures the rows the
 table has loaded, the view's first page, and not rows it never fetched. Note
 that the double-click differs from the panel dividers (`ResizeHandle`), where
 it resets to the default width: a column follows the spreadsheet convention.
-Agents set the same field through `exo_database_view_update`; the fit itself
-needs a rendered table and is a gesture, not a capability of its own.
+"Spaltenbreiten an Inhalt anpassen" in the "Ansicht" popover fits every
+visible column at once (issue #333): the popover finds its own table through
+`findViewTable` (the table carries `data-table-view`, the database shell
+`data-database-frame`) and writes one map through `fitColumnWidths`; hidden
+columns keep their widths. It is a one-off, like the double-click: a column
+does not keep following its content afterwards.
+Agents set the same field through `exo_database_view_update`, whose
+description says so; the measuring needs a rendered table and is a gesture,
+not a capability of its own.
+
+Widths are written optimistically (`useUpdateDatabaseViewColumnWidths`, issue
+#333): the new map goes into the views cache before the request leaves, and
+the dragged width only counts while the view still has the map it was dragged
+over. Clearing the dragged width on release instead drew the stored, old
+width until the write and the read after it had returned, which was the
+column jumping back after a drag.
 
 Moving a column one step is in the column header menu ("Nach links" / "Nach
 rechts"), and it writes to one of two places, which is the part worth knowing:

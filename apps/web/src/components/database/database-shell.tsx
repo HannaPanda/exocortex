@@ -14,6 +14,7 @@ import {
 
 import { BoardView } from './board-view';
 import { CalendarView } from './calendar-view';
+import { DATABASE_FRAME_ATTRIBUTE } from './column-fit';
 import { FilterSortBar } from './filter-sort-bar';
 import { GalleryView } from './gallery-view';
 import { TableView } from './table-view';
@@ -124,7 +125,11 @@ export function DatabaseShell({
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col" data-testid="database-shell">
+    <div
+      className="flex min-h-0 flex-1 flex-col"
+      data-testid="database-shell"
+      {...{ [DATABASE_FRAME_ATTRIBUTE]: '' }}
+    >
       <ViewTabs
         documentId={documentId}
         views={views.data}

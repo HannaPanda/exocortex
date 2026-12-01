@@ -522,7 +522,9 @@
       "newViewKeywords": "weergave view nieuw tabel bord galerij kalender",
       "showView": "Weergave wisselen",
       "showViewPlaceholder": "Welke weergave?",
-      "showViewKeywords": "weergave view wisselen tonen"
+      "showViewKeywords": "weergave view wisselen tonen",
+      "fitColumnWidths": "Kolombreedtes aanpassen aan inhoud",
+      "fitColumnWidthsKeywords": "kolommen breedte breedtes aanpassen inhoud tabel automatisch passend"
     },
     "rowSelection": {
       "selectAll": "Alle rijen selecteren",

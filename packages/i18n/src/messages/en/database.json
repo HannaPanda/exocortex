@@ -64,7 +64,9 @@
       "tall": "Tall"
     },
     "columns": "Columns",
-    "noProperties": "No properties yet."
+    "noProperties": "No properties yet.",
+    "fitAllWidths": "Fit column widths to content",
+    "fitAllWidthsHint": "Every visible column becomes as wide as its widest content."
   },
   "filters": {
     "operators": {

@@ -64,7 +64,9 @@
       "tall": "Hoog"
     },
     "columns": "Kolommen",
-    "noProperties": "Nog geen eigenschappen."
+    "noProperties": "Nog geen eigenschappen.",
+    "fitAllWidths": "Kolombreedtes aanpassen aan inhoud",
+    "fitAllWidthsHint": "Elke zichtbare kolom wordt zo breed als de breedste inhoud."
   },
   "filters": {
     "operators": {

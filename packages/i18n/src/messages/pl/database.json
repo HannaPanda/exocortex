@@ -64,7 +64,9 @@
       "tall": "Wysoka"
     },
     "columns": "Kolumny",
-    "noProperties": "Nie ma jeszcze właściwości."
+    "noProperties": "Nie ma jeszcze właściwości.",
+    "fitAllWidths": "Dopasuj szerokość kolumn do zawartości",
+    "fitAllWidthsHint": "Każda widoczna kolumna dopasuje szerokość do swojej najszerszej zawartości."
   },
   "filters": {
     "operators": {

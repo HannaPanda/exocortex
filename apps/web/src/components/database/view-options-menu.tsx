@@ -1,6 +1,6 @@
 'use client';
 
-import { Settings2Icon } from 'lucide-react';
+import { MoveHorizontalIcon, Settings2Icon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
@@ -15,8 +15,12 @@ import {
   PopoverTrigger,
 } from '@exocortex/ui';
 
-import { useUpdateDatabaseView } from '@/lib/api/database-queries';
+import {
+  useUpdateDatabaseView,
+  useUpdateDatabaseViewColumnWidths,
+} from '@/lib/api/database-queries';
 
+import { databaseFrameOf, findViewTable, fitAllColumnWidths } from './column-fit';
 import {
   ROW_HEIGHTS,
   rowHeightOf,
@@ -36,18 +40,31 @@ interface ViewOptionsMenuProps {
  * Both settings live in `view.config`, so two views of the same database can
  * disagree: a wide working table with every column, and a compact overview
  * with four. Hiding a column never touches the property or its values.
+ *
+ * Fitting every column (issue #333) is the column menu's "fit width" for all
+ * visible columns at once, measured on the table as it is rendered and stored
+ * like dragged widths. It is a one-off: a column does not keep following its
+ * content afterwards, exactly as after a double-click on its divider.
  */
 export function ViewOptionsMenu({ documentId, view, properties }: ViewOptionsMenuProps) {
   const t = useTranslations('database.viewOptions');
   const updateView = useUpdateDatabaseView(documentId);
   const rowHeight = rowHeightOf(view);
   const visibleIds = new Set(visibleTableProperties(view, properties).map((entry) => entry.id));
+  const updateColumnWidths = useUpdateDatabaseViewColumnWidths(documentId, view.id);
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+
+  const fitAllWidths = (): void => {
+    const table = findViewTable(databaseFrameOf(triggerRef.current), view.id);
+    if (table === null) return;
+    updateColumnWidths(fitAllColumnWidths(table, view.config.columnWidths ?? {}));
+  };
 
   return (
     <Popover>
       <PopoverTrigger
         render={
-          <Button variant="ghost" size="sm" data-testid="view-options">
+          <Button ref={triggerRef} variant="ghost" size="sm" data-testid="view-options">
             <Settings2Icon /> {t('trigger')}
           </Button>
         }
@@ -70,6 +87,17 @@ export function ViewOptionsMenu({ documentId, view, properties }: ViewOptionsMen
             </Button>
           ))}
         </div>
+
+        <Button
+          variant="ghost"
+          size="sm"
+          className="mt-2 w-full justify-start"
+          title={t('fitAllWidthsHint')}
+          data-testid="fit-all-column-widths"
+          onClick={fitAllWidths}
+        >
+          <MoveHorizontalIcon /> {t('fitAllWidths')}
+        </Button>
 
         <p className="px-1 pt-3 pb-1 text-xs font-medium text-muted-foreground">{t('columns')}</p>
         <div className="flex max-h-64 flex-col gap-0.5 overflow-y-auto">

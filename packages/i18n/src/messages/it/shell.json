@@ -522,7 +522,9 @@
       "newViewKeywords": "vista view nuova tabella board galleria calendario",
       "showView": "Cambia vista",
       "showViewPlaceholder": "Quale vista?",
-      "showViewKeywords": "vista view cambia mostra"
+      "showViewKeywords": "vista view cambia mostra",
+      "fitColumnWidths": "Adatta larghezza colonne al contenuto",
+      "fitColumnWidthsKeywords": "colonne larghezza larghezze adatta contenuto tabella automatico adatta"
     },
     "rowSelection": {
       "selectAll": "Seleziona tutte le righe",

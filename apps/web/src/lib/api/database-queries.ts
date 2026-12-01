@@ -239,6 +239,44 @@ export function useUpdateDatabaseViewSorts(documentId: string, viewId: string) {
   };
 }
 
+/**
+ * A table view's column widths, shown the moment they change (issue #333).
+ *
+ * Optimistic for the same reason the sorts are: a column let go after a drag
+ * has to stay where it was dropped. Without it the table drew the stored
+ * width again for as long as the write and the read after it took, and the
+ * column jumped back and forth. Each write carries the whole map, so the
+ * writes of one view run in order and only the last to settle reads back.
+ */
+export function useUpdateDatabaseViewColumnWidths(documentId: string, viewId: string) {
+  const client = useQueryClient();
+  const viewsKey = databaseQueryKeys.views(documentId);
+  const mutationKey = ['database', documentId, 'view-column-widths', viewId];
+  const mutation = useMutation({
+    mutationKey,
+    scope: { id: `database-view-column-widths-${viewId}` },
+    mutationFn: (columnWidths: Record<string, number>) =>
+      apiRequest<DatabaseView>(`/api/documents/${documentId}/views/${viewId}`, {
+        method: 'PATCH',
+        body: { config: { columnWidths } },
+      }),
+    onSettled: () => {
+      if (client.isMutating({ mutationKey }) > 1) return;
+      void client.invalidateQueries({ queryKey: viewsKey });
+    },
+  });
+
+  return (columnWidths: Record<string, number>) => {
+    void client.cancelQueries({ queryKey: viewsKey });
+    client.setQueryData<DatabaseView[]>(viewsKey, (views) =>
+      views?.map((entry) =>
+        entry.id === viewId ? { ...entry, config: { ...entry.config, columnWidths } } : entry,
+      ),
+    );
+    mutation.mutate(columnWidths);
+  };
+}
+
 export function useReorderDatabaseView(documentId: string) {
   const client = useQueryClient();
   return useMutation({

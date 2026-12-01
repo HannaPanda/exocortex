@@ -522,7 +522,9 @@
       "newViewKeywords": "ansicht view neu tabelle board galerie kalender",
       "showView": "Ansicht wechseln",
       "showViewPlaceholder": "Welche Ansicht?",
-      "showViewKeywords": "ansicht view wechseln zeigen"
+      "showViewKeywords": "ansicht view wechseln zeigen",
+      "fitColumnWidths": "Spaltenbreiten an Inhalt anpassen",
+      "fitColumnWidthsKeywords": "spalten breite breiten anpassen inhalt tabelle automatisch passend"
     },
     "rowSelection": {
       "selectAll": "Alle Zeilen auswählen",

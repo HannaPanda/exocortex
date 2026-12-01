@@ -522,7 +522,9 @@
       "newViewKeywords": "visualização view nova tabela quadro galeria calendário",
       "showView": "Alternar visualização",
       "showViewPlaceholder": "Qual visualização?",
-      "showViewKeywords": "visualização view alternar mostrar"
+      "showViewKeywords": "visualização view alternar mostrar",
+      "fitColumnWidths": "Ajustar largura das colunas ao conteúdo",
+      "fitColumnWidthsKeywords": "colunas largura larguras ajustar conteudo tabela automaticamente caber"
     },
     "rowSelection": {
       "selectAll": "Selecionar todas as linhas",

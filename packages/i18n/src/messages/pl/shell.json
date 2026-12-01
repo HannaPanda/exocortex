@@ -522,7 +522,9 @@
       "newViewKeywords": "widok view nowy tabela tablica galeria kalendarz",
       "showView": "Przełącz widok",
       "showViewPlaceholder": "Który widok?",
-      "showViewKeywords": "widok view przełącz pokaż"
+      "showViewKeywords": "widok view przełącz pokaż",
+      "fitColumnWidths": "Dopasuj szerokości kolumn do zawartości",
+      "fitColumnWidthsKeywords": "kolumny szerokość szerokości dopasuj zawartość tabela automatycznie dopasowanie"
     },
     "rowSelection": {
       "selectAll": "Zaznacz wszystkie wiersze",
