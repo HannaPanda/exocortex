@@ -133,6 +133,14 @@
     "openWorkItems": "Work items",
     "openChangesets": "Suggestions"
   },
+  "favorites": {
+    "title": "Favorites",
+    "listLabel": "Your favorites",
+    "shared": "shared · {workspace}",
+    "moveUp": "Move “{title}” up",
+    "moveDown": "Move “{title}” down",
+    "remove": "Remove “{title}” from favorites"
+  },
   "sharedWithMe": {
     "title": "Shared with me",
     "listLabel": "Pages shared with me",
@@ -594,6 +602,15 @@
       "origin": "by {name} · {workspace}",
       "empty": "Nothing has been shared with you yet."
     },
+    "favorites": {
+      "menu": "Open favorite",
+      "placeholder": "Which favorite?",
+      "keywords": "favorite favorites bookmark star mark pinned quick access",
+      "empty": "You don’t have any favorites yet.",
+      "add": "Add to favorites",
+      "remove": "Remove from favorites",
+      "toggleKeywords": "favorite favorites bookmark star mark pin quick access"
+    },
     "chatModels": {
       "choose": "AI chat: Choose models in dropdown menu",
       "reset": "AI chat: Show all models in dropdown menu again",
@@ -614,6 +631,8 @@
     "copyLink": "Copy link",
     "linkCopied": "Link copied",
     "linkCopyFailed": "Could not copy link",
+    "favoriteAdd": "Add to favorites",
+    "favoriteRemove": "Remove from favorites",
     "properties": "Page properties …",
     "template": "Template …",
     "share": "Share …",

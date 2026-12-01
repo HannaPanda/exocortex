@@ -133,6 +133,14 @@
     "openWorkItems": "Tareas",
     "openChangesets": "Sugerencias"
   },
+  "favorites": {
+    "title": "Favoritos",
+    "listLabel": "Tus favoritos",
+    "shared": "compartido · {workspace}",
+    "moveUp": "Subir «{title}»",
+    "moveDown": "Bajar «{title}»",
+    "remove": "Eliminar «{title}» de favoritos"
+  },
   "sharedWithMe": {
     "title": "Compartido conmigo",
     "listLabel": "Páginas compartidas conmigo",
@@ -594,6 +602,15 @@
       "origin": "de {name} · {workspace}",
       "empty": "Todavía no han compartido nada contigo."
     },
+    "favorites": {
+      "menu": "Abrir favorito",
+      "placeholder": "¿Qué favorito?",
+      "keywords": "favorito favoritos marcador estrella guardar fijado acceso rapido",
+      "empty": "Aún no tienes favoritos.",
+      "add": "Añadir a favoritos",
+      "remove": "Eliminar de favoritos",
+      "toggleKeywords": "favorito favoritos marcador estrella guardar fijar acceso rapido"
+    },
     "chatModels": {
       "choose": "Chat con IA: elegir modelos en el menú desplegable",
       "reset": "Chat con IA: volver a mostrar todos los modelos en el menú desplegable",
@@ -614,6 +631,8 @@
     "copyLink": "Copiar enlace",
     "linkCopied": "Enlace copiado",
     "linkCopyFailed": "No se ha podido copiar",
+    "favoriteAdd": "Añadir a favoritos",
+    "favoriteRemove": "Eliminar de favoritos",
     "properties": "Propiedades de la página …",
     "template": "Plantilla …",
     "share": "Compartir …",

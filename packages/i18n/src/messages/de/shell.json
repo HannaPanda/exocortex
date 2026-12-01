@@ -133,6 +133,14 @@
     "openWorkItems": "Aufträge",
     "openChangesets": "Vorschläge"
   },
+  "favorites": {
+    "title": "Favoriten",
+    "listLabel": "Deine Favoriten",
+    "shared": "geteilt · {workspace}",
+    "moveUp": "„{title}“ nach oben",
+    "moveDown": "„{title}“ nach unten",
+    "remove": "„{title}“ aus den Favoriten entfernen"
+  },
   "sharedWithMe": {
     "title": "Mit mir geteilt",
     "listLabel": "Seiten, die mit mir geteilt sind",
@@ -594,6 +602,15 @@
       "origin": "von {name} · {workspace}",
       "empty": "Mit dir ist noch nichts geteilt."
     },
+    "favorites": {
+      "menu": "Favorit öffnen",
+      "placeholder": "Welcher Favorit?",
+      "keywords": "favorit favoriten lesezeichen stern merken angeheftet schnellzugriff",
+      "empty": "Du hast noch keine Favoriten.",
+      "add": "Zu Favoriten hinzufügen",
+      "remove": "Aus Favoriten entfernen",
+      "toggleKeywords": "favorit favoriten lesezeichen stern merken anheften schnellzugriff"
+    },
     "chatModels": {
       "choose": "KI-Chat: Modelle im Auswahlmenü wählen",
       "reset": "KI-Chat: wieder alle Modelle im Auswahlmenü zeigen",
@@ -614,6 +631,8 @@
     "copyLink": "Link kopieren",
     "linkCopied": "Link kopiert",
     "linkCopyFailed": "Kopieren nicht möglich",
+    "favoriteAdd": "Zu Favoriten hinzufügen",
+    "favoriteRemove": "Aus Favoriten entfernen",
     "properties": "Seiteneigenschaften …",
     "template": "Vorlage …",
     "share": "Teilen …",

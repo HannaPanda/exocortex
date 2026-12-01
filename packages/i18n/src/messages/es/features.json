@@ -1652,5 +1652,15 @@
       "p5": "En pantallas anchas, a la derecha de los resultados aparece una vista previa. Si pasas el ratón por encima de un resultado o te desplazas hasta él con el tabulador, se muestra la página completa para que puedas hacer scroll, con las opciones «Abrir» y «Copiar enlace» arriba. En la vista previa no se puede modificar nada, y no muestra bases de datos ni proyectos. El botón «Vista previa» situado sobre los resultados permite ocultarla o mostrarla, y el navegador recordará tu preferencia."
     },
     "where": "Strg+K, escribe términos y pulsa «abrir en la búsqueda avanzada»; o bien en la parte inferior de la navegación en «Búsqueda»."
+  },
+  "favoriten": {
+    "title": "Favoritos",
+    "summary": "Añade a favoritos las páginas que usas a menudo. Aparecerán arriba del todo en la barra lateral izquierda, reuniendo las de todos tus espacios de trabajo en una sola lista y en el orden que elijas.",
+    "details": {
+      "p1": "En el menú de página de arriba a la derecha (los tres puntos) encontrarás «Añadir a favoritos» y, si la página ya lo es, «Quitar de favoritos». También puedes hacerlo desde la paleta de comandos (Strg+K) con la página abierta. Los favoritos son solo para ti: nadie más puede verlos, ni siquiera dentro del mismo espacio de trabajo.",
+      "p2": "La sección «Favoritos» se muestra en la parte superior de la barra izquierda, encima del árbol de páginas, y únicamente si tienes al menos un favorito. Muestra tus favoritos de cualquier espacio de trabajo; si una página pertenece a un espacio distinto al actual, su nombre aparece debajo. Al pasar el cursor sobre un elemento, puedes moverlo hacia arriba o hacia abajo con las flechas, o quitarlo con el icono de la estrella. En la paleta de comandos, «Abrir favorito» te permite acceder a cualquiera de estas páginas.",
+      "p3": "Las páginas que alguien haya compartido contigo también pueden ser favoritas. Si se revoca el uso compartido, el elemento desaparecerá de la lista sin avisos; las páginas de la papelera tampoco se muestran. Si recuperas el acceso, el favorito volverá a aparecer."
+    },
+    "where": "Menú de página arriba a la derecha: «Añadir a favoritos»; los propios favoritos arriba en la barra lateral izquierda; en la paleta de comandos: «Abrir favorito»."
   }
 }

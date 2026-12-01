@@ -24,6 +24,7 @@ import { documentHref } from '@/lib/document-href';
 import { usePersistentState } from '@/lib/use-persistent-state';
 
 import { useArchiveConfirm } from './archive-confirm';
+import { FavoritesSection } from './favorites-nav';
 import { MoveWorkspaceDialog } from './move-workspace-dialog';
 import { PageTreeHeader } from './page-tree-header';
 import { PageTreeRow, type PageTreeRowContext } from './page-tree-row';
@@ -265,6 +266,9 @@ export function PageTree({ workspaceId, onOpenTrash }: PageTreeProps) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
+      {/* The person's favourites (issue #309), above everything a workspace
+          has: they cross every workspace, and they are the shortcut. */}
+      <FavoritesSection className="mb-1" />
       <PageTreeHeader
         onCreatePage={() => void createChild(null)}
         onCreateFromTemplate={() => setTemplatePicker(true)}

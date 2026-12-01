@@ -133,6 +133,14 @@
     "openWorkItems": "Incarichi",
     "openChangesets": "Proposte"
   },
+  "favorites": {
+    "title": "Preferiti",
+    "listLabel": "I tuoi preferiti",
+    "shared": "condiviso · {workspace}",
+    "moveUp": "Sposta su „{title}“",
+    "moveDown": "Sposta giù „{title}“",
+    "remove": "Rimuovi „{title}“ dai preferiti"
+  },
   "sharedWithMe": {
     "title": "Condivisi con me",
     "listLabel": "Pagine condivise con me",
@@ -594,6 +602,15 @@
       "origin": "da {name} · {workspace}",
       "empty": "Non c’è ancora nulla di condiviso con te."
     },
+    "favorites": {
+      "menu": "Apri preferito",
+      "placeholder": "Quale preferito?",
+      "keywords": "preferito preferiti segnalibro stella memorizza fissato accesso rapido",
+      "empty": "Non hai ancora nessun preferito.",
+      "add": "Aggiungi ai preferiti",
+      "remove": "Rimuovi dai preferiti",
+      "toggleKeywords": "preferito preferiti segnalibro stella memorizza fissa accesso rapido"
+    },
     "chatModels": {
       "choose": "Chat IA: scegli i modelli nel menu di selezione",
       "reset": "Chat IA: mostra di nuovo tutti i modelli nel menu di selezione",
@@ -614,6 +631,8 @@
     "copyLink": "Copia link",
     "linkCopied": "Link copiato",
     "linkCopyFailed": "Impossibile copiare",
+    "favoriteAdd": "Aggiungi ai preferiti",
+    "favoriteRemove": "Rimuovi dai preferiti",
     "properties": "Proprietà della pagina …",
     "template": "Modello …",
     "share": "Condividi …",

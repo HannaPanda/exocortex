@@ -1652,5 +1652,15 @@
       "p5": "Auf einem breiten Bildschirm steht rechts neben den Treffern eine Vorschau. Fährst du mit der Maus über einen Treffer oder springst mit der Tabulatortaste hin, zeigt sie die ganze Seite zum Durchscrollen, mit „Öffnen“ und „Link kopieren“ obendrüber. In der Vorschau lässt sich nichts ändern, und Datenbanken und Projekte zeigt sie nicht. Der Schalter „Vorschau“ über den Treffern blendet sie aus und ein, und das merkt sich der Browser."
     },
     "where": "Strg+K, Wörter tippen, dann „in der großen Suche öffnen“; oder in der Navigation unten „Suche“."
+  },
+  "favoriten": {
+    "title": "Favoriten",
+    "summary": "Seiten, die du oft brauchst, machst du zu Favoriten. Sie stehen dann ganz oben in der linken Leiste, aus allen deinen Arbeitsbereichen in einer Liste und in deiner eigenen Reihenfolge.",
+    "details": {
+      "p1": "Im Seitenmenü oben rechts (die drei Punkte) steht „Zu Favoriten hinzufügen“, und auf einer Seite, die schon ein Favorit ist, „Aus Favoriten entfernen“. Dasselbe geht in der Befehlspalette (Strg+K), wenn die Seite offen ist. Die Favoriten gehören dir allein: niemand sonst sieht sie, auch nicht im selben Arbeitsbereich.",
+      "p2": "Der Abschnitt „Favoriten“ steht oben in der linken Leiste, über dem Seitenbaum, und nur dann, wenn du mindestens einen Favoriten hast. Er zeigt deine Favoriten aus jedem Arbeitsbereich; liegt eine Seite in einem anderen Bereich als dem, in dem du gerade bist, steht dessen Name darunter. Fährst du über einen Eintrag, kannst du ihn mit den Pfeilen nach oben oder unten schieben oder mit dem Stern-Symbol wieder entfernen. In der Befehlspalette öffnet „Favorit öffnen“ jede dieser Seiten.",
+      "p3": "Auch Seiten, die jemand mit dir geteilt hat, können Favoriten sein. Wird die Freigabe zurückgezogen, verschwindet der Eintrag still aus der Liste; Seiten im Papierkorb stehen ebenfalls nicht darin. Kommt der Zugang zurück, ist auch der Favorit wieder da."
+    },
+    "where": "Seitenmenü oben rechts: „Zu Favoriten hinzufügen“; die Favoriten selbst oben in der linken Leiste; in der Befehlspalette „Favorit öffnen“."
   }
 }

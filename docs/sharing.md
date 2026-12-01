@@ -65,6 +65,13 @@ checklist rather than a paragraph. Pick the one that fits and the rest follows.
    that makes a new page: a page below this one is a page the grant never
    named.
 
+A list a person keeps that names pages from anywhere, the favourites (issue
+#309, `GET /api/me/favorites`), is point 1 once per row: every read asks
+`findDocumentContext` for each page and leaves out the rows that answer
+`null` or sit in the trash, without saying so. The row itself grants nothing
+and is never deleted for a lost access, so a grant that comes back brings
+the favourite back. Removing one needs no access to the page.
+
 One page-level answer carries a little of what sits above the page: a row of a
 database (`GET /api/documents/:id/row`, `exo_database_row_get`) comes with the
 columns of its database, names, types and options, because a value is

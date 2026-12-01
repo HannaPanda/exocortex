@@ -14740,6 +14740,30 @@
       "source": "69ca3d38e89f4c12",
       "output": "306137c29f934136"
     },
+    "features.favoriten.details.p1": {
+      "source": "b0ac7e7604126579",
+      "output": "c583ffa57a03edf4"
+    },
+    "features.favoriten.details.p2": {
+      "source": "3efe0fffeab389a6",
+      "output": "a9886e0f305a7a89"
+    },
+    "features.favoriten.details.p3": {
+      "source": "52f06bb12b946ef9",
+      "output": "abf253b5fa1c785c"
+    },
+    "features.favoriten.summary": {
+      "source": "916ad2b131e7ff94",
+      "output": "e50329d2f43cedcb"
+    },
+    "features.favoriten.title": {
+      "source": "b4f83e2e6b86f646",
+      "output": "7a1f2a83aca9a081"
+    },
+    "features.favoriten.where": {
+      "source": "7427baa951f3af65",
+      "output": "34fbbb94363aa2ce"
+    },
     "features.freigaben-uebersicht.details.p1": {
       "source": "ce8d644150448170",
       "output": "101aa2a4638442ac"
@@ -23364,6 +23388,14 @@
       "source": "6eac2786da2a5b6b",
       "output": "7248228e5e31d3d6"
     },
+    "shell.documentTopBar.favoriteAdd": {
+      "source": "61192ecb61425fe7",
+      "output": "7f3c0782afd7e955"
+    },
+    "shell.documentTopBar.favoriteRemove": {
+      "source": "5469c8b9e358947f",
+      "output": "18720329ca307c79"
+    },
     "shell.documentTopBar.file": {
       "source": "3d36e0e2c60ec0eb",
       "output": "c021b9d372e5b106"
@@ -23411,6 +23443,30 @@
     "shell.documentTopBar.untitled": {
       "source": "b6cdf93125700c82",
       "output": "f59ab8d1331b7b16"
+    },
+    "shell.favorites.listLabel": {
+      "source": "6427fed854ea5e5b",
+      "output": "e4ea678c2861fb73"
+    },
+    "shell.favorites.moveDown": {
+      "source": "660175a86dec67b0",
+      "output": "3c6ab980f55eb9de"
+    },
+    "shell.favorites.moveUp": {
+      "source": "3871f42e6e5fb9cb",
+      "output": "21f1d9a56b56c854"
+    },
+    "shell.favorites.remove": {
+      "source": "693c8cc323f2f0f6",
+      "output": "30e0369957d5e783"
+    },
+    "shell.favorites.shared": {
+      "source": "37a8527f1eea9239",
+      "output": "df114580b7aab2a6"
+    },
+    "shell.favorites.title": {
+      "source": "b4f83e2e6b86f646",
+      "output": "7a1f2a83aca9a081"
     },
     "shell.globalLinks.admin": {
       "source": "2456bb8ed72ffaa4",
@@ -23899,6 +23955,34 @@
     "shell.paletteCommands.database.showViewPlaceholder": {
       "source": "afb251cd98e27b82",
       "output": "01bcb0e4768432a6"
+    },
+    "shell.paletteCommands.favorites.add": {
+      "source": "61192ecb61425fe7",
+      "output": "7f3c0782afd7e955"
+    },
+    "shell.paletteCommands.favorites.empty": {
+      "source": "f7560faeb6b95dd4",
+      "output": "a394cbf0642fe8f4"
+    },
+    "shell.paletteCommands.favorites.keywords": {
+      "source": "6d5eb2967b4735dc",
+      "output": "c39ba0c44f82d0c0"
+    },
+    "shell.paletteCommands.favorites.menu": {
+      "source": "5388cb468c9358bb",
+      "output": "0428dc1030061f51"
+    },
+    "shell.paletteCommands.favorites.placeholder": {
+      "source": "83f154965fc88d27",
+      "output": "ad52d1962737dca6"
+    },
+    "shell.paletteCommands.favorites.remove": {
+      "source": "5469c8b9e358947f",
+      "output": "18720329ca307c79"
+    },
+    "shell.paletteCommands.favorites.toggleKeywords": {
+      "source": "93e15c46da001cdb",
+      "output": "e55f7381830ede06"
     },
     "shell.paletteCommands.focus": {
       "source": "10527e92430c9d00",
@@ -42714,6 +42798,30 @@
       "source": "69ca3d38e89f4c12",
       "output": "136c8b107e0432fa"
     },
+    "features.favoriten.details.p1": {
+      "source": "b0ac7e7604126579",
+      "output": "441df21502900d17"
+    },
+    "features.favoriten.details.p2": {
+      "source": "3efe0fffeab389a6",
+      "output": "5cc9c34c74bcf287"
+    },
+    "features.favoriten.details.p3": {
+      "source": "52f06bb12b946ef9",
+      "output": "76f21d3f441e5c9f"
+    },
+    "features.favoriten.summary": {
+      "source": "916ad2b131e7ff94",
+      "output": "d5d424ec7c79cc50"
+    },
+    "features.favoriten.title": {
+      "source": "b4f83e2e6b86f646",
+      "output": "ad2c8ba9ac94925f"
+    },
+    "features.favoriten.where": {
+      "source": "7427baa951f3af65",
+      "output": "80eb834ba2dcb557"
+    },
     "features.freigaben-uebersicht.details.p1": {
       "source": "ce8d644150448170",
       "output": "c2f7ef3ceb8633cb"
@@ -51338,6 +51446,14 @@
       "source": "6eac2786da2a5b6b",
       "output": "5dacd5ebe77a4e2b"
     },
+    "shell.documentTopBar.favoriteAdd": {
+      "source": "61192ecb61425fe7",
+      "output": "cd2319d6f377b649"
+    },
+    "shell.documentTopBar.favoriteRemove": {
+      "source": "5469c8b9e358947f",
+      "output": "546fa14c9998e595"
+    },
     "shell.documentTopBar.file": {
       "source": "3d36e0e2c60ec0eb",
       "output": "690b189f5e065ad7"
@@ -51385,6 +51501,30 @@
     "shell.documentTopBar.untitled": {
       "source": "b6cdf93125700c82",
       "output": "30d1a8cd45b235e9"
+    },
+    "shell.favorites.listLabel": {
+      "source": "6427fed854ea5e5b",
+      "output": "64af16c72bf050c1"
+    },
+    "shell.favorites.moveDown": {
+      "source": "660175a86dec67b0",
+      "output": "f335d334dc65aef1"
+    },
+    "shell.favorites.moveUp": {
+      "source": "3871f42e6e5fb9cb",
+      "output": "4dcef07523cdde5a"
+    },
+    "shell.favorites.remove": {
+      "source": "693c8cc323f2f0f6",
+      "output": "63e33d924dd83830"
+    },
+    "shell.favorites.shared": {
+      "source": "37a8527f1eea9239",
+      "output": "827648b749b53e43"
+    },
+    "shell.favorites.title": {
+      "source": "b4f83e2e6b86f646",
+      "output": "ad2c8ba9ac94925f"
     },
     "shell.globalLinks.admin": {
       "source": "2456bb8ed72ffaa4",
@@ -51873,6 +52013,34 @@
     "shell.paletteCommands.database.showViewPlaceholder": {
       "source": "afb251cd98e27b82",
       "output": "ec253e1476b5f2ae"
+    },
+    "shell.paletteCommands.favorites.add": {
+      "source": "61192ecb61425fe7",
+      "output": "cd2319d6f377b649"
+    },
+    "shell.paletteCommands.favorites.empty": {
+      "source": "f7560faeb6b95dd4",
+      "output": "ce33c5b0954128d1"
+    },
+    "shell.paletteCommands.favorites.keywords": {
+      "source": "6d5eb2967b4735dc",
+      "output": "80a229666ce84c34"
+    },
+    "shell.paletteCommands.favorites.menu": {
+      "source": "5388cb468c9358bb",
+      "output": "4a2df5c5704abdaa"
+    },
+    "shell.paletteCommands.favorites.placeholder": {
+      "source": "83f154965fc88d27",
+      "output": "1052982952aeabb0"
+    },
+    "shell.paletteCommands.favorites.remove": {
+      "source": "5469c8b9e358947f",
+      "output": "546fa14c9998e595"
+    },
+    "shell.paletteCommands.favorites.toggleKeywords": {
+      "source": "93e15c46da001cdb",
+      "output": "eaebafea962b57c6"
     },
     "shell.paletteCommands.focus": {
       "source": "10527e92430c9d00",
@@ -70688,6 +70856,30 @@
       "source": "69ca3d38e89f4c12",
       "output": "30bcdb09730869c4"
     },
+    "features.favoriten.details.p1": {
+      "source": "b0ac7e7604126579",
+      "output": "644eff1d3c621098"
+    },
+    "features.favoriten.details.p2": {
+      "source": "3efe0fffeab389a6",
+      "output": "1b376da31c15af48"
+    },
+    "features.favoriten.details.p3": {
+      "source": "52f06bb12b946ef9",
+      "output": "b0da4693b70c6ca9"
+    },
+    "features.favoriten.summary": {
+      "source": "916ad2b131e7ff94",
+      "output": "9c403436b5676b30"
+    },
+    "features.favoriten.title": {
+      "source": "b4f83e2e6b86f646",
+      "output": "a938830a5cb44159"
+    },
+    "features.favoriten.where": {
+      "source": "7427baa951f3af65",
+      "output": "f572a6d30882ed51"
+    },
     "features.freigaben-uebersicht.details.p1": {
       "source": "ce8d644150448170",
       "output": "608320b43fa0030e"
@@ -79312,6 +79504,14 @@
       "source": "6eac2786da2a5b6b",
       "output": "6f6a07d51c97a0a6"
     },
+    "shell.documentTopBar.favoriteAdd": {
+      "source": "61192ecb61425fe7",
+      "output": "7b2afe7ef699c8a8"
+    },
+    "shell.documentTopBar.favoriteRemove": {
+      "source": "5469c8b9e358947f",
+      "output": "2fbf144bbfe34956"
+    },
     "shell.documentTopBar.file": {
       "source": "3d36e0e2c60ec0eb",
       "output": "6f8fc5b5a845fc4b"
@@ -79359,6 +79559,30 @@
     "shell.documentTopBar.untitled": {
       "source": "b6cdf93125700c82",
       "output": "2c847c1c25d59e21"
+    },
+    "shell.favorites.listLabel": {
+      "source": "6427fed854ea5e5b",
+      "output": "65e48f3445ca3f50"
+    },
+    "shell.favorites.moveDown": {
+      "source": "660175a86dec67b0",
+      "output": "c1e632de6dd093a9"
+    },
+    "shell.favorites.moveUp": {
+      "source": "3871f42e6e5fb9cb",
+      "output": "5a6e1dddcbeea76d"
+    },
+    "shell.favorites.remove": {
+      "source": "693c8cc323f2f0f6",
+      "output": "4dd567cad9b4e89b"
+    },
+    "shell.favorites.shared": {
+      "source": "37a8527f1eea9239",
+      "output": "fc114277297e2f09"
+    },
+    "shell.favorites.title": {
+      "source": "b4f83e2e6b86f646",
+      "output": "a938830a5cb44159"
     },
     "shell.globalLinks.admin": {
       "source": "2456bb8ed72ffaa4",
@@ -79847,6 +80071,34 @@
     "shell.paletteCommands.database.showViewPlaceholder": {
       "source": "afb251cd98e27b82",
       "output": "309ebf1872830688"
+    },
+    "shell.paletteCommands.favorites.add": {
+      "source": "61192ecb61425fe7",
+      "output": "7b2afe7ef699c8a8"
+    },
+    "shell.paletteCommands.favorites.empty": {
+      "source": "f7560faeb6b95dd4",
+      "output": "de835f4735d95ad9"
+    },
+    "shell.paletteCommands.favorites.keywords": {
+      "source": "6d5eb2967b4735dc",
+      "output": "a0fdcf76dc83846b"
+    },
+    "shell.paletteCommands.favorites.menu": {
+      "source": "5388cb468c9358bb",
+      "output": "91cb21fdadd71bbc"
+    },
+    "shell.paletteCommands.favorites.placeholder": {
+      "source": "83f154965fc88d27",
+      "output": "96838f6cf6063c43"
+    },
+    "shell.paletteCommands.favorites.remove": {
+      "source": "5469c8b9e358947f",
+      "output": "2fbf144bbfe34956"
+    },
+    "shell.paletteCommands.favorites.toggleKeywords": {
+      "source": "93e15c46da001cdb",
+      "output": "03fd104042ef0ae4"
     },
     "shell.paletteCommands.focus": {
       "source": "10527e92430c9d00",
@@ -98662,6 +98914,30 @@
       "source": "69ca3d38e89f4c12",
       "output": "92c45b5d1aa41e83"
     },
+    "features.favoriten.details.p1": {
+      "source": "b0ac7e7604126579",
+      "output": "b724fe62ba0d7fe1"
+    },
+    "features.favoriten.details.p2": {
+      "source": "3efe0fffeab389a6",
+      "output": "db757943149192d4"
+    },
+    "features.favoriten.details.p3": {
+      "source": "52f06bb12b946ef9",
+      "output": "bff0db9ef1366ea6"
+    },
+    "features.favoriten.summary": {
+      "source": "916ad2b131e7ff94",
+      "output": "e2b0e827e04e2df8"
+    },
+    "features.favoriten.title": {
+      "source": "b4f83e2e6b86f646",
+      "output": "d1d566528ae66ea6"
+    },
+    "features.favoriten.where": {
+      "source": "7427baa951f3af65",
+      "output": "e88c47dd18291148"
+    },
     "features.freigaben-uebersicht.details.p1": {
       "source": "ce8d644150448170",
       "output": "38aa14d1ff7afcd0"
@@ -107286,6 +107562,14 @@
       "source": "6eac2786da2a5b6b",
       "output": "d95deeb108ea396c"
     },
+    "shell.documentTopBar.favoriteAdd": {
+      "source": "61192ecb61425fe7",
+      "output": "63ce2891e5604ac4"
+    },
+    "shell.documentTopBar.favoriteRemove": {
+      "source": "5469c8b9e358947f",
+      "output": "6556ffcfca59d6a8"
+    },
     "shell.documentTopBar.file": {
       "source": "3d36e0e2c60ec0eb",
       "output": "bca298dc96ebc959"
@@ -107333,6 +107617,30 @@
     "shell.documentTopBar.untitled": {
       "source": "b6cdf93125700c82",
       "output": "bc0274205537c131"
+    },
+    "shell.favorites.listLabel": {
+      "source": "6427fed854ea5e5b",
+      "output": "9544ee44b868ba37"
+    },
+    "shell.favorites.moveDown": {
+      "source": "660175a86dec67b0",
+      "output": "989c1b3fb58cdaab"
+    },
+    "shell.favorites.moveUp": {
+      "source": "3871f42e6e5fb9cb",
+      "output": "cd3207302e0b64bd"
+    },
+    "shell.favorites.remove": {
+      "source": "693c8cc323f2f0f6",
+      "output": "59b64db3d2f9dba2"
+    },
+    "shell.favorites.shared": {
+      "source": "37a8527f1eea9239",
+      "output": "a0870306bf724885"
+    },
+    "shell.favorites.title": {
+      "source": "b4f83e2e6b86f646",
+      "output": "d1d566528ae66ea6"
     },
     "shell.globalLinks.admin": {
       "source": "2456bb8ed72ffaa4",
@@ -107821,6 +108129,34 @@
     "shell.paletteCommands.database.showViewPlaceholder": {
       "source": "afb251cd98e27b82",
       "output": "59884980845df3a3"
+    },
+    "shell.paletteCommands.favorites.add": {
+      "source": "61192ecb61425fe7",
+      "output": "63ce2891e5604ac4"
+    },
+    "shell.paletteCommands.favorites.empty": {
+      "source": "f7560faeb6b95dd4",
+      "output": "2c912fb843fa01f0"
+    },
+    "shell.paletteCommands.favorites.keywords": {
+      "source": "6d5eb2967b4735dc",
+      "output": "05e199d31e717f94"
+    },
+    "shell.paletteCommands.favorites.menu": {
+      "source": "5388cb468c9358bb",
+      "output": "90ef5bb102c06a21"
+    },
+    "shell.paletteCommands.favorites.placeholder": {
+      "source": "83f154965fc88d27",
+      "output": "5caf0b80f34c6153"
+    },
+    "shell.paletteCommands.favorites.remove": {
+      "source": "5469c8b9e358947f",
+      "output": "6556ffcfca59d6a8"
+    },
+    "shell.paletteCommands.favorites.toggleKeywords": {
+      "source": "93e15c46da001cdb",
+      "output": "ccace9c1770f54bb"
     },
     "shell.paletteCommands.focus": {
       "source": "10527e92430c9d00",
@@ -126636,6 +126972,30 @@
       "source": "69ca3d38e89f4c12",
       "output": "50783bb63dc2570d"
     },
+    "features.favoriten.details.p1": {
+      "source": "b0ac7e7604126579",
+      "output": "790dbf70360242e1"
+    },
+    "features.favoriten.details.p2": {
+      "source": "3efe0fffeab389a6",
+      "output": "9043a042ca6af1f6"
+    },
+    "features.favoriten.details.p3": {
+      "source": "52f06bb12b946ef9",
+      "output": "ea6924b34a02b923"
+    },
+    "features.favoriten.summary": {
+      "source": "916ad2b131e7ff94",
+      "output": "f1e1d69050924ae7"
+    },
+    "features.favoriten.title": {
+      "source": "b4f83e2e6b86f646",
+      "output": "9fa4b41616435711"
+    },
+    "features.favoriten.where": {
+      "source": "7427baa951f3af65",
+      "output": "10a2a132165a472f"
+    },
     "features.freigaben-uebersicht.details.p1": {
       "source": "ce8d644150448170",
       "output": "606ad7cfb0bc098f"
@@ -135260,6 +135620,14 @@
       "source": "6eac2786da2a5b6b",
       "output": "71e3b972ee907764"
     },
+    "shell.documentTopBar.favoriteAdd": {
+      "source": "61192ecb61425fe7",
+      "output": "347eaf75e0e58c5d"
+    },
+    "shell.documentTopBar.favoriteRemove": {
+      "source": "5469c8b9e358947f",
+      "output": "dc7cacf56993b63d"
+    },
     "shell.documentTopBar.file": {
       "source": "3d36e0e2c60ec0eb",
       "output": "6ed991d2341e2c05"
@@ -135307,6 +135675,30 @@
     "shell.documentTopBar.untitled": {
       "source": "b6cdf93125700c82",
       "output": "c8cede0af6281136"
+    },
+    "shell.favorites.listLabel": {
+      "source": "6427fed854ea5e5b",
+      "output": "4deae50e41109847"
+    },
+    "shell.favorites.moveDown": {
+      "source": "660175a86dec67b0",
+      "output": "e6ea44d53d3842b2"
+    },
+    "shell.favorites.moveUp": {
+      "source": "3871f42e6e5fb9cb",
+      "output": "c5e2c31e13dd27bd"
+    },
+    "shell.favorites.remove": {
+      "source": "693c8cc323f2f0f6",
+      "output": "d08291c95ac960e9"
+    },
+    "shell.favorites.shared": {
+      "source": "37a8527f1eea9239",
+      "output": "a0826259dea3bc30"
+    },
+    "shell.favorites.title": {
+      "source": "b4f83e2e6b86f646",
+      "output": "9fa4b41616435711"
     },
     "shell.globalLinks.admin": {
       "source": "2456bb8ed72ffaa4",
@@ -135795,6 +136187,34 @@
     "shell.paletteCommands.database.showViewPlaceholder": {
       "source": "afb251cd98e27b82",
       "output": "a40615ab4f2ac88a"
+    },
+    "shell.paletteCommands.favorites.add": {
+      "source": "61192ecb61425fe7",
+      "output": "347eaf75e0e58c5d"
+    },
+    "shell.paletteCommands.favorites.empty": {
+      "source": "f7560faeb6b95dd4",
+      "output": "fac8fc80ccf76cff"
+    },
+    "shell.paletteCommands.favorites.keywords": {
+      "source": "6d5eb2967b4735dc",
+      "output": "8a9c547e97186e05"
+    },
+    "shell.paletteCommands.favorites.menu": {
+      "source": "5388cb468c9358bb",
+      "output": "f1fe869d53715afe"
+    },
+    "shell.paletteCommands.favorites.placeholder": {
+      "source": "83f154965fc88d27",
+      "output": "6a5cb6fa21d7584a"
+    },
+    "shell.paletteCommands.favorites.remove": {
+      "source": "5469c8b9e358947f",
+      "output": "dc7cacf56993b63d"
+    },
+    "shell.paletteCommands.favorites.toggleKeywords": {
+      "source": "93e15c46da001cdb",
+      "output": "121f13ed9a3f521d"
     },
     "shell.paletteCommands.focus": {
       "source": "10527e92430c9d00",
@@ -154610,6 +155030,30 @@
       "source": "69ca3d38e89f4c12",
       "output": "54f15546e3b56e78"
     },
+    "features.favoriten.details.p1": {
+      "source": "b0ac7e7604126579",
+      "output": "07c32bb47cbfa841"
+    },
+    "features.favoriten.details.p2": {
+      "source": "3efe0fffeab389a6",
+      "output": "91260ea9702a1bdd"
+    },
+    "features.favoriten.details.p3": {
+      "source": "52f06bb12b946ef9",
+      "output": "9adeab6d0b5d8a72"
+    },
+    "features.favoriten.summary": {
+      "source": "916ad2b131e7ff94",
+      "output": "1e465c1464562f65"
+    },
+    "features.favoriten.title": {
+      "source": "b4f83e2e6b86f646",
+      "output": "ee4d3fb383d2ed79"
+    },
+    "features.favoriten.where": {
+      "source": "7427baa951f3af65",
+      "output": "ba5371054357c8be"
+    },
     "features.freigaben-uebersicht.details.p1": {
       "source": "ce8d644150448170",
       "output": "9949d21082a1c3df"
@@ -163234,6 +163678,14 @@
       "source": "6eac2786da2a5b6b",
       "output": "7b311679a9c958b8"
     },
+    "shell.documentTopBar.favoriteAdd": {
+      "source": "61192ecb61425fe7",
+      "output": "c4611f962d5b23d6"
+    },
+    "shell.documentTopBar.favoriteRemove": {
+      "source": "5469c8b9e358947f",
+      "output": "d527311bf993028a"
+    },
     "shell.documentTopBar.file": {
       "source": "3d36e0e2c60ec0eb",
       "output": "e3e4d1ee98eb3f5e"
@@ -163281,6 +163733,30 @@
     "shell.documentTopBar.untitled": {
       "source": "b6cdf93125700c82",
       "output": "5604e5096a53eba8"
+    },
+    "shell.favorites.listLabel": {
+      "source": "6427fed854ea5e5b",
+      "output": "fb4bd5357b867bab"
+    },
+    "shell.favorites.moveDown": {
+      "source": "660175a86dec67b0",
+      "output": "5c33c87fceb509c0"
+    },
+    "shell.favorites.moveUp": {
+      "source": "3871f42e6e5fb9cb",
+      "output": "d07233b48131b11a"
+    },
+    "shell.favorites.remove": {
+      "source": "693c8cc323f2f0f6",
+      "output": "5ea33e184f38fa7a"
+    },
+    "shell.favorites.shared": {
+      "source": "37a8527f1eea9239",
+      "output": "078dec0d6dfbde1a"
+    },
+    "shell.favorites.title": {
+      "source": "b4f83e2e6b86f646",
+      "output": "ee4d3fb383d2ed79"
     },
     "shell.globalLinks.admin": {
       "source": "2456bb8ed72ffaa4",
@@ -163769,6 +164245,34 @@
     "shell.paletteCommands.database.showViewPlaceholder": {
       "source": "afb251cd98e27b82",
       "output": "2e0c8104f1f06bc4"
+    },
+    "shell.paletteCommands.favorites.add": {
+      "source": "61192ecb61425fe7",
+      "output": "c4611f962d5b23d6"
+    },
+    "shell.paletteCommands.favorites.empty": {
+      "source": "f7560faeb6b95dd4",
+      "output": "4407af76270f54db"
+    },
+    "shell.paletteCommands.favorites.keywords": {
+      "source": "6d5eb2967b4735dc",
+      "output": "f51be0820fd21a03"
+    },
+    "shell.paletteCommands.favorites.menu": {
+      "source": "5388cb468c9358bb",
+      "output": "50c917cbac0f6d65"
+    },
+    "shell.paletteCommands.favorites.placeholder": {
+      "source": "83f154965fc88d27",
+      "output": "3f3fa686ad676b80"
+    },
+    "shell.paletteCommands.favorites.remove": {
+      "source": "5469c8b9e358947f",
+      "output": "d527311bf993028a"
+    },
+    "shell.paletteCommands.favorites.toggleKeywords": {
+      "source": "93e15c46da001cdb",
+      "output": "f19de60b04f31228"
     },
     "shell.paletteCommands.focus": {
       "source": "10527e92430c9d00",
@@ -182584,6 +183088,30 @@
       "source": "69ca3d38e89f4c12",
       "output": "1d971dd5eacf7639"
     },
+    "features.favoriten.details.p1": {
+      "source": "b0ac7e7604126579",
+      "output": "0fa331d934ebc7b9"
+    },
+    "features.favoriten.details.p2": {
+      "source": "3efe0fffeab389a6",
+      "output": "1100f33b79a3d563"
+    },
+    "features.favoriten.details.p3": {
+      "source": "52f06bb12b946ef9",
+      "output": "754a2985bfbf45e9"
+    },
+    "features.favoriten.summary": {
+      "source": "916ad2b131e7ff94",
+      "output": "df9357446f472870"
+    },
+    "features.favoriten.title": {
+      "source": "b4f83e2e6b86f646",
+      "output": "ad2c8ba9ac94925f"
+    },
+    "features.favoriten.where": {
+      "source": "7427baa951f3af65",
+      "output": "858c1787c68936fb"
+    },
     "features.freigaben-uebersicht.details.p1": {
       "source": "ce8d644150448170",
       "output": "75fa82c9d981f754"
@@ -191208,6 +191736,14 @@
       "source": "6eac2786da2a5b6b",
       "output": "5dacd5ebe77a4e2b"
     },
+    "shell.documentTopBar.favoriteAdd": {
+      "source": "61192ecb61425fe7",
+      "output": "5eb5aff51b27df3d"
+    },
+    "shell.documentTopBar.favoriteRemove": {
+      "source": "5469c8b9e358947f",
+      "output": "9033705b99bcc5eb"
+    },
     "shell.documentTopBar.file": {
       "source": "3d36e0e2c60ec0eb",
       "output": "9b387a2d51489b3d"
@@ -191255,6 +191791,30 @@
     "shell.documentTopBar.untitled": {
       "source": "b6cdf93125700c82",
       "output": "9469c6553b7543ea"
+    },
+    "shell.favorites.listLabel": {
+      "source": "6427fed854ea5e5b",
+      "output": "78adbf905929c0f6"
+    },
+    "shell.favorites.moveDown": {
+      "source": "660175a86dec67b0",
+      "output": "174a75caa61294f8"
+    },
+    "shell.favorites.moveUp": {
+      "source": "3871f42e6e5fb9cb",
+      "output": "4caebacbad10fa0f"
+    },
+    "shell.favorites.remove": {
+      "source": "693c8cc323f2f0f6",
+      "output": "ab510c415edca7a5"
+    },
+    "shell.favorites.shared": {
+      "source": "37a8527f1eea9239",
+      "output": "e4bb3eba83928f3b"
+    },
+    "shell.favorites.title": {
+      "source": "b4f83e2e6b86f646",
+      "output": "ad2c8ba9ac94925f"
     },
     "shell.globalLinks.admin": {
       "source": "2456bb8ed72ffaa4",
@@ -191743,6 +192303,34 @@
     "shell.paletteCommands.database.showViewPlaceholder": {
       "source": "afb251cd98e27b82",
       "output": "b38b36ce7e0f7c4d"
+    },
+    "shell.paletteCommands.favorites.add": {
+      "source": "61192ecb61425fe7",
+      "output": "5eb5aff51b27df3d"
+    },
+    "shell.paletteCommands.favorites.empty": {
+      "source": "f7560faeb6b95dd4",
+      "output": "3b7611df862bf314"
+    },
+    "shell.paletteCommands.favorites.keywords": {
+      "source": "6d5eb2967b4735dc",
+      "output": "df71544eb77a10aa"
+    },
+    "shell.paletteCommands.favorites.menu": {
+      "source": "5388cb468c9358bb",
+      "output": "4a2df5c5704abdaa"
+    },
+    "shell.paletteCommands.favorites.placeholder": {
+      "source": "83f154965fc88d27",
+      "output": "b64a24b7ced9c6b9"
+    },
+    "shell.paletteCommands.favorites.remove": {
+      "source": "5469c8b9e358947f",
+      "output": "9033705b99bcc5eb"
+    },
+    "shell.paletteCommands.favorites.toggleKeywords": {
+      "source": "93e15c46da001cdb",
+      "output": "9256ccbe6e238c9f"
     },
     "shell.paletteCommands.focus": {
       "source": "10527e92430c9d00",

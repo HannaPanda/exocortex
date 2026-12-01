@@ -133,6 +133,14 @@
     "openWorkItems": "Tâches",
     "openChangesets": "Suggestions"
   },
+  "favorites": {
+    "title": "Favoris",
+    "listLabel": "Tes favoris",
+    "shared": "partagé · {workspace}",
+    "moveUp": "Monter « {title} »",
+    "moveDown": "Descendre « {title} »",
+    "remove": "Retirer « {title} » des favoris"
+  },
   "sharedWithMe": {
     "title": "Partagés avec moi",
     "listLabel": "Pages partagées avec moi",
@@ -594,6 +602,15 @@
       "origin": "de {name} · {workspace}",
       "empty": "Rien n’est encore partagé avec toi."
     },
+    "favorites": {
+      "menu": "Ouvrir un favori",
+      "placeholder": "Quel favori ?",
+      "keywords": "favori favoris signet étoile mémoriser épinglé accès rapide",
+      "empty": "Tu n’as pas encore de favoris.",
+      "add": "Ajouter aux favoris",
+      "remove": "Retirer des favoris",
+      "toggleKeywords": "favori favoris signet étoile mémoriser épingler accès rapide"
+    },
     "chatModels": {
       "choose": "Chat IA : choisir les modèles du menu",
       "reset": "Chat IA : réafficher tous les modèles dans le menu",
@@ -614,6 +631,8 @@
     "copyLink": "Copier le lien",
     "linkCopied": "Lien copié",
     "linkCopyFailed": "Impossible de copier",
+    "favoriteAdd": "Ajouter aux favoris",
+    "favoriteRemove": "Retirer des favoris",
     "properties": "Propriétés de la page…",
     "template": "Modèle…",
     "share": "Partager…",

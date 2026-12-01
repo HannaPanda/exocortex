@@ -1652,5 +1652,15 @@
       "p5": "Em uma tela ampla, uma pré-visualização aparece à direita dos resultados. Ao passar o mouse sobre um resultado ou navegar até ele com a tecla Tab, ela mostra a página inteira para rolagem, com „Abrir“ e „Copiar link“ na parte superior. Nada pode ser alterado na pré-visualização, e ela não exibe bancos de dados nem projetos. O botão „Pré-visualização“ acima dos resultados a oculta e exibe, e o navegador memoriza essa escolha."
     },
     "where": "Strg+K, digite as palavras e clique em „abrir na busca avançada“; ou em „Busca“ na parte inferior da navegação."
+  },
+  "favoriten": {
+    "title": "Favoritos",
+    "summary": "Transforme em favoritas as páginas de que você precisa com frequência. Elas ficam bem no topo da barra lateral esquerda, reunidas em uma única lista de todos os seus espaços de trabalho e na sua própria ordem.",
+    "details": {
+      "p1": "No menu da página no canto superior direito (os três pontos), selecione „Adicionar aos favoritos“ e, em uma página que já seja favorita, „Remover dos favoritos“. O mesmo pode ser feito na paleta de comandos (Strg+K) quando a página estiver aberta. Os favoritos pertencem apenas a você: ninguém mais os vê, mesmo dentro do mesmo espaço de trabalho.",
+      "p2": "A seção „Favoritos“ aparece no topo da barra lateral esquerda, acima da árvore de páginas, e apenas quando você tem pelo menos um favorito. Ela mostra seus favoritos de qualquer espaço de trabalho; se uma página estiver em um espaço diferente daquele em que você está no momento, o nome dele será exibido abaixo dela. Ao passar o mouse sobre um item, você pode movê-lo para cima ou para baixo com as setas ou removê-lo usando o ícone de estrela. Na paleta de comandos, „Abrir favorito“ abre qualquer uma dessas páginas.",
+      "p3": "Páginas que alguém compartilhou com você também podem ser favoritas. Se o compartilhamento for revogado, o item desaparece discretamente da lista; páginas na lixeira também não aparecem ali. Se o acesso for restaurado, o favorito reaparece."
+    },
+    "where": "Menu da página no canto superior direito: „Adicionar aos favoritos“; os favoritos em si no topo da barra lateral esquerda; na paleta de comandos: „Abrir favorito“."
   }
 }

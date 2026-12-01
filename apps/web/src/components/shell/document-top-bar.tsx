@@ -11,6 +11,8 @@ import {
   RotateCcwIcon,
   Share2Icon,
   SlidersHorizontalIcon,
+  StarIcon,
+  StarOffIcon,
   TrashIcon,
   UploadIcon,
 } from 'lucide-react';
@@ -31,12 +33,14 @@ import {
   DropdownMenuTrigger,
 } from '@exocortex/ui';
 
+import { useFavoriteToggleCommand } from '@/components/palette/favorite-commands';
 import { usePageMenuCommands } from '@/components/palette/page-commands';
 import {
   useArchiveDocument,
   useDocumentTree,
   useRestoreDocument,
 } from '@/lib/api/document-queries';
+import { useIsFavorite, useToggleFavorite } from '@/lib/api/favorite-queries';
 import { useInbox } from '@/lib/api/inbox-queries';
 import { useDocumentShares } from '@/lib/api/share-queries';
 import { useWorkspaces } from '@/lib/api/workspace-queries';
@@ -142,6 +146,7 @@ export function DocumentTopBar({
     },
     tree.data?.nodes,
   );
+  useFavoriteToggleCommand(documentId, archived);
 
   return (
     <div className="flex items-center gap-2 border-b border-border px-6 py-2">
@@ -188,6 +193,7 @@ export function DocumentTopBar({
         <CopyPageLinkStatus state={pageLink.state} />
 
         <PageActionsMenu
+          documentId={documentId}
           title={detail.title}
           isDatabase={detail.type === 'COLLECTION'}
           canShare={detail.canShare}
@@ -243,6 +249,7 @@ export function DocumentTopBar({
  * knows nothing about workspaces.
  */
 function PageActionsMenu({
+  documentId,
   title,
   isDatabase,
   canShare,
@@ -257,6 +264,7 @@ function PageActionsMenu({
   onOpenImport,
   onArchive,
 }: {
+  documentId: string;
   title: string;
   /**
    * A database's menu says so (issue #330): with one of its rows open in the
@@ -304,6 +312,7 @@ function PageActionsMenu({
         <DropdownMenuItem data-testid="copy-page-link" onClick={onCopyLink}>
           <LinkIcon /> {t('copyLink')}
         </DropdownMenuItem>
+        {archived ? null : <FavoriteMenuItem documentId={documentId} />}
         <DropdownMenuSeparator />
         <DropdownMenuItem data-testid="open-page-properties" onClick={onOpenProperties}>
           <SlidersHorizontalIcon /> {t('properties')}
@@ -357,4 +366,25 @@ function useIsShared(documentId: string, viaShare: boolean): boolean {
   const shares = useDocumentShares(documentId, { enabled: !viaShare });
   const live = (shares.data?.shares ?? []).filter((share) => share.revokedAt === null);
   return live.length + (shares.data?.inherited ?? []).length > 0;
+}
+
+/**
+ * "Zu Favoriten hinzufügen" or "Aus Favoriten entfernen" (issue #309). Its
+ * own component so the menu above stays a list of callbacks: the state is
+ * the person's favourites, not the page's.
+ */
+function FavoriteMenuItem({ documentId }: { documentId: string }) {
+  const t = useTranslations('shell.documentTopBar');
+  const favorite = useIsFavorite(documentId);
+  const toggle = useToggleFavorite();
+  return (
+    <DropdownMenuItem
+      data-testid="toggle-favorite"
+      disabled={toggle.isPending}
+      onClick={() => void toggle.mutateAsync({ documentId, favorite: !favorite })}
+    >
+      {favorite ? <StarOffIcon /> : <StarIcon />}{' '}
+      {favorite ? t('favoriteRemove') : t('favoriteAdd')}
+    </DropdownMenuItem>
+  );
 }

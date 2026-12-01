@@ -133,6 +133,14 @@
     "openWorkItems": "Zadania",
     "openChangesets": "Propozycje"
   },
+  "favorites": {
+    "title": "Ulubione",
+    "listLabel": "Twoje ulubione",
+    "shared": "udostępnione · {workspace}",
+    "moveUp": "Przenieś „{title}” w górę",
+    "moveDown": "Przenieś „{title}” w dół",
+    "remove": "Usuń „{title}” z ulubionych"
+  },
   "sharedWithMe": {
     "title": "Udostępnione dla mnie",
     "listLabel": "Strony udostępnione dla mnie",
@@ -594,6 +602,15 @@
       "origin": "od {name} · {workspace}",
       "empty": "Nic jeszcze ci nie udostępniono."
     },
+    "favorites": {
+      "menu": "Otwórz element z ulubionych",
+      "placeholder": "Który element z ulubionych?",
+      "keywords": "ulubione ulubiony zakładka gwiazdka zapisz przypięte szybki dostęp",
+      "empty": "Nie masz jeszcze ulubionych.",
+      "add": "Dodaj do ulubionych",
+      "remove": "Usuń z ulubionych",
+      "toggleKeywords": "ulubione ulubiony zakładka gwiazdka zapisz przypnij szybki dostęp"
+    },
     "chatModels": {
       "choose": "Czat AI: wybierz modele w menu wyboru",
       "reset": "Czat AI: ponownie pokazuj wszystkie modele w menu wyboru",
@@ -614,6 +631,8 @@
     "copyLink": "Kopiuj link",
     "linkCopied": "Skopiowano link",
     "linkCopyFailed": "Nie udało się skopiować",
+    "favoriteAdd": "Dodaj do ulubionych",
+    "favoriteRemove": "Usuń z ulubionych",
     "properties": "Właściwości strony …",
     "template": "Szablon …",
     "share": "Udostępnij …",

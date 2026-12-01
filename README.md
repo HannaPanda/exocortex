@@ -157,6 +157,10 @@ What is deliberately still missing is listed under
   from where, and leave it the moment the grant is withdrawn. The KI chat works
   on a page shared with you (ADR-092): it runs in your own workspace, on its
   key and budget, and may do on the page exactly what the grant allows
+- favourite pages (issue #309): a person's own list across every workspace,
+  shared pages included, at the top of the navigation and only while it has
+  an entry, ordered by hand; marked from the page menu or `Strg + K`, and a
+  page whose grant was withdrawn or that went to the trash drops out silently
 - API tokens confined to a page or a branch: such a token reaches nothing else,
   not through search, references, listings or the trash, and a workspace-wide
   request is refused rather than filtered (ADR-044)

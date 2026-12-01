@@ -1652,5 +1652,15 @@
       "p5": "Na szerokim ekranie po prawej stronie wyników wyświetla się podgląd. Gdy najedziesz kursorem myszy na wynik lub przejdziesz do niego klawiszem Tab, zobaczysz całą stronę do przewijania, z opcjami „Otwórz” i „Kopiuj link” u góry. W podglądzie nie można niczego edytować; nie pokazuje on także baz danych ani projektów. Przełącznik „Podgląd” nad wynikami pozwala go ukryć i pokazać, a przeglądarka zapamiętuje ten wybór."
     },
     "where": "Strg+K, wpisz słowa, a następnie „Otwórz w zaawansowanym wyszukiwaniu”; lub w dolnej części nawigacji „Szukaj”."
+  },
+  "favoriten": {
+    "title": "Ulubione",
+    "summary": "Strony, których często używasz, możesz dodać do ulubionych. Znajdą się one wtedy na samej górze lewego paska – ze wszystkich twoich obszarów roboczych na jednej liście i w wybranej przez ciebie kolejności.",
+    "details": {
+      "p1": "W menu strony w prawym górnym rogu (trzy kropki) znajduje się opcja „Dodaj do ulubionych”, a na stronie będącej już ulubioną – „Usuń z ulubionych”. To samo można zrobić w palecie poleceń (Strg+K), gdy strona jest otwarta. Ulubione należą tylko do ciebie: nikt inny ich nie widzi, nawet w tym samym obszarze roboczym.",
+      "p2": "Sekcja „Ulubione” znajduje się na górze lewego paska, nad drzewem stron, i pojawia się tylko wtedy, gdy masz co najmniej jeden ulubiony element. Pokazuje twoje ulubione ze wszystkich obszarów roboczych; jeśli strona znajduje się w innym obszarze niż ten, w którym aktualnie jesteś, pod spodem wyświetla się jego nazwa. Po najechaniu kursorem na wpis możesz przesunąć go w górę lub w dół za pomocą strzałek albo usunąć go ikoną gwiazdki. W palecie poleceń polecenie „Otwórz ulubioną” otwiera każdą z tych stron.",
+      "p3": "Ulubionymi mogą być także strony udostępnione ci przez kogoś innego. Jeśli udostępnienie zostanie cofnięte, wpis po cichu zniknie z listy; strony w koszu również się na niej nie pojawiają. Gdy dostęp powróci, ulubiona strona znów będzie widoczna."
+    },
+    "where": "Menu strony w prawym górnym rogu: „Dodaj do ulubionych”; same ulubione na górze lewego paska; w palecie poleceń: „Otwórz ulubioną”."
   }
 }

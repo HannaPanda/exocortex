@@ -14,6 +14,7 @@ import { useChatModelCommands } from './chat-model-commands';
 import { useChatScrollCommands } from './chat-scroll-commands';
 import { usePaletteContributions } from './contributions';
 import { useCreateCommands } from './create-commands';
+import { useFavoriteCommands } from './favorite-commands';
 import { navigationCommands } from './navigation-commands';
 import { useOutlinePreferenceCommands } from './outline-preference-commands';
 import { type PaletteCommand, type PaletteContext } from './palette-command';
@@ -68,6 +69,7 @@ export function usePaletteCommands({
   const outline = useOutlinePreferenceCommands();
   const timeFormat = useTimeFormatCommands();
   const sharedWithMe = useSharedWithMeCommands(open);
+  const favorites = useFavoriteCommands(open);
   const contributed = usePaletteContributions();
   const workspaces = useWorkspaces();
   // Usually in the cache already: the workspace switcher and the settings
@@ -88,6 +90,7 @@ export function usePaletteCommands({
       ...shell,
       ...navigation,
       ...workspaceCommands(context, workspaces.data ?? [], tWorkspace),
+      ...favorites,
       ...sharedWithMe,
       ...sections,
       ...settings,
@@ -103,6 +106,7 @@ export function usePaletteCommands({
     contributed,
     create,
     documentId,
+    favorites,
     groupLabel,
     outline,
     pathname,

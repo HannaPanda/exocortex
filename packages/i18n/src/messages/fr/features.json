@@ -1652,5 +1652,15 @@
       "p5": "Sur un écran large, un aperçu s’affiche à droite des résultats. Si tu passes la souris sur un résultat ou si tu t’y déplaces avec la touche Tabulation, il affiche la page entière à faire défiler, avec « Ouvrir » et « Copier le lien » au-dessus. Rien ne peut être modifié dans l’aperçu, et il n’affiche ni les bases de données ni les projets. Le bouton « Aperçu » au-dessus des résultats permet de le masquer ou de l’afficher, et le navigateur s’en souvient."
     },
     "where": "Strg+K, taper des mots, puis « ouvrir dans la recherche avancée » ; ou dans la navigation en bas « Recherche »."
+  },
+  "favoriten": {
+    "title": "Favoris",
+    "summary": "Mets en favoris les pages dont tu as souvent besoin. Elles apparaissent alors tout en haut de la barre latérale gauche, regroupées dans une seule liste issue de tous tes espaces de travail et rangées dans ton propre ordre.",
+    "details": {
+      "p1": "Dans le menu de page en haut à droite (les trois points), tu trouveras « Ajouter aux favoris », et sur une page déjà favorite, « Retirer des favoris ». La même chose est possible depuis la palette de commandes (Strg+K) lorsque la page est ouverte. Les favoris n’appartiennent qu’à toi : personne d’autre ne les voit, même au sein d’un même espace de travail.",
+      "p2": "La section « Favoris » se trouve en haut de la barre latérale gauche, au-dessus de l’arborescence des pages, et uniquement si tu as au moins un favori. Elle affiche tes favoris de chaque espace de travail ; si une page se trouve dans un autre espace que celui où tu te situes actuellement, le nom de cet espace apparaît en dessous. En survolant une entrée, tu peux la déplacer vers le haut ou vers le bas avec les flèches, ou la retirer à l’aide de l’icône d’étoile. Dans la palette de commandes, « Ouvrir le favori » ouvre chacune de ces pages.",
+      "p3": "Les pages partagées avec toi peuvent également être des favoris. Si le partage est révoqué, l’entrée disparaît discrètement de la liste ; les pages placées dans la corbeille n’y figurent pas non plus. Si l’accès est rétabli, le favori réapparaît."
+    },
+    "where": "Menu de page en haut à droite : « Ajouter aux favoris » ; les favoris eux-mêmes en haut de la barre latérale gauche ; dans la palette de commandes : « Ouvrir le favori »."
   }
 }

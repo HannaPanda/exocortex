@@ -26,6 +26,7 @@ import { useIncomingShares, useSharedBranch } from '@/lib/api/share-queries';
 import { useWorkspaces } from '@/lib/api/workspace-queries';
 import { usePersistentState } from '@/lib/use-persistent-state';
 
+import { FavoritesSection } from './favorites-nav';
 import { EMPTY_EXPANDED, type ExpandedState, parseExpanded } from './page-tree-state';
 
 /** How many grants the navigation names before it points at the full list. */
@@ -442,6 +443,7 @@ function NavLink({
 export function SharedNavigation() {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
+      <FavoritesSection className="pt-2" />
       <ScrollArea className="min-h-0 flex-1" viewportClassName="px-1 py-2" clampContentWidth>
         <SharedWithMeSection standalone />
         <OwnWorkspaces />

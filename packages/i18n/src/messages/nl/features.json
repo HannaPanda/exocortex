@@ -1652,5 +1652,15 @@
       "p5": "Op een breed scherm staat rechts naast de resultaten een voorvertoning. Beweeg je met de muis over een resultaat of spring je erheen met de Tab-toets, dan toont deze de hele pagina om doorheen te scrollen, met „Openen” en „Link kopiëren” erboven. In de voorvertoning kun je niets wijzigen, en databases en projecten worden niet getoond. De knop „Voorvertoning” boven de resultaten verbergt en toont deze, en je browser onthoudt dit."
     },
     "where": "Strg+K, zoekwoorden typen, dan „in uitgebreid zoeken openen”; of onderaan in de navigatie op „Zoeken”."
+  },
+  "favoriten": {
+    "title": "Favorieten",
+    "summary": "Pagina’s die je vaak nodig hebt, maak je favoriet. Ze staan dan helemaal bovenaan in de linkerzijbalk, uit al je werkruimtes in één lijst en in je eigen volgorde.",
+    "details": {
+      "p1": "In het paginamenu rechtsboven (de drie puntjes) staat „Aan favorieten toevoegen”, en op een pagina die al een favoriet is, „Uit favorieten verwijderen”. Hetzelfde kan in het opdrachtpalet (Strg+K) als de pagina geopend is. De favorieten zijn van jou alleen: niemand anders ziet ze, ook niet binnen dezelfde werkruimte.",
+      "p2": "Het gedeelte „Favorieten” staat bovenaan in de linkerzijbalk, boven de paginaboom, en alleen als je minstens één favoriet hebt. Het toont je favorieten uit elke werkruimte; bevindt een pagina zich in een andere werkruimte dan die waarin je nu bent, dan staat de naam daarvan eronder. Beweeg je over een item, dan kun je het met de pijlen omhoog of omlaag verplaatsen of met het stersymbool weer verwijderen. In het opdrachtpalet opent „Favoriet openen” elk van deze pagina’s.",
+      "p3": "Ook pagina’s die iemand met jou heeft gedeeld, kunnen favoriet zijn. Wordt de deling ingetrokken, dan verdwijnt het item stilletjes uit de lijst; pagina’s in de prullenbak staan er evenmin in. Krijg je weer toegang, dan is ook de favoriet weer terug."
+    },
+    "where": "Paginamenu rechtsboven: „Aan favorieten toevoegen”; de favorieten zelf bovenaan in de linkerzijbalk; in het opdrachtpalet „Favoriet openen”."
   }
 }

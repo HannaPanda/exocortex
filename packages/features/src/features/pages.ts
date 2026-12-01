@@ -261,6 +261,14 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     tools: ['exo_page_tree', 'exo_page_move'],
   }),
   defineFeature({
+    id: 'favoriten',
+    area: 'struktur',
+    since: '2026-12-01',
+    references: ['#309', 'ADR-044'],
+    ui: {},
+    tools: ['exo_favorites', 'exo_favorite_add', 'exo_favorite_remove', 'exo_favorite_reorder'],
+  }),
+  defineFeature({
     id: 'ablage-vorschlag',
     area: 'struktur',
     since: '2026-09-16',

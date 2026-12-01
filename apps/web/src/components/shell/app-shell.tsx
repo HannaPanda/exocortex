@@ -32,6 +32,7 @@ import { usePaletteCommands } from '@/components/palette/registry';
 import { shellCommands } from '@/components/palette/shell-commands';
 import { SearchCommand } from '@/components/search/search-command';
 import { SettingsDialogProvider } from '@/components/settings-dialog/settings-dialog';
+import { favoriteKeys } from '@/lib/api/favorite-queries';
 import { useTimeFormatPreference } from '@/lib/api/preferences-queries';
 import { queryKeys } from '@/lib/api/query-keys';
 import { useSessionQuery } from '@/lib/api/session-queries';
@@ -756,6 +757,8 @@ function GrantsRefresh(): null {
   useGrantsChanged(() => {
     void queryClient.invalidateQueries({ queryKey: shareKeys.incoming() });
     void queryClient.invalidateQueries({ queryKey: shareKeys.branches() });
+    // A favourite on a page whose grant was withdrawn leaves the list (#309).
+    void queryClient.invalidateQueries({ queryKey: favoriteKeys.list() });
     if (documentId !== null) {
       void queryClient.invalidateQueries({ queryKey: queryKeys.document(documentId) });
     }

@@ -133,6 +133,14 @@
     "openWorkItems": "Opdrachten",
     "openChangesets": "Voorstellen"
   },
+  "favorites": {
+    "title": "Favorieten",
+    "listLabel": "Je favorieten",
+    "shared": "gedeeld · {workspace}",
+    "moveUp": "„{title}” omhoog verplaatsen",
+    "moveDown": "„{title}” omlaag verplaatsen",
+    "remove": "„{title}” uit favorieten verwijderen"
+  },
   "sharedWithMe": {
     "title": "Met mij gedeeld",
     "listLabel": "Pagina’s die met mij zijn gedeeld",
@@ -594,6 +602,15 @@
       "origin": "van {name} · {workspace}",
       "empty": "Er is nog niets met je gedeeld."
     },
+    "favorites": {
+      "menu": "Favoriet openen",
+      "placeholder": "Welke favoriet?",
+      "keywords": "favoriet favorieten bladwijzer ster bewaren vastgemaakt snelle toegang",
+      "empty": "Je hebt nog geen favorieten.",
+      "add": "Aan favorieten toevoegen",
+      "remove": "Uit favorieten verwijderen",
+      "toggleKeywords": "favoriet favorieten bladwijzer ster bewaren vastmaken snelle toegang"
+    },
     "chatModels": {
       "choose": "AI-chat: modellen in keuzemenu kiezen",
       "reset": "AI-chat: weer alle modellen in keuzemenu tonen",
@@ -614,6 +631,8 @@
     "copyLink": "Link kopiëren",
     "linkCopied": "Link gekopieerd",
     "linkCopyFailed": "Kopiëren niet mogelijk",
+    "favoriteAdd": "Aan favorieten toevoegen",
+    "favoriteRemove": "Uit favorieten verwijderen",
     "properties": "Pagina-eigenschappen …",
     "template": "Sjabloon …",
     "share": "Delen …",

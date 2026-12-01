@@ -1652,5 +1652,15 @@
       "p5": "On a wide screen, a preview appears to the right of the results. If you hover over a result with the mouse or navigate to it using the Tab key, it shows the entire page to scroll through, with “Open” and “Copy link” above it. Nothing can be edited in the preview, and it does not show databases or projects. The “Preview” toggle above the results hides and shows it, and your browser remembers this preference."
     },
     "where": "Strg+K, type words, then “open in full search”; or in the navigation at the bottom under “Search”."
+  },
+  "favoriten": {
+    "title": "Favorites",
+    "summary": "Turn pages you need often into favorites. They will appear right at the top of the left sidebar, in a single list across all your workspaces and in your own custom order.",
+    "details": {
+      "p1": "In the page menu in the top right (the three dots), you will find “Add to favorites”, and on a page that is already a favorite, “Remove from favorites”. The same works in the command palette (Strg+K) when the page is open. Favorites belong to you alone: nobody else sees them, not even in the same workspace.",
+      "p2": "The “Favorites” section appears at the top of the left sidebar, above the page tree, and only when you have at least one favorite. It shows your favorites from every workspace; if a page is located in a workspace other than the one you are currently in, its name is shown underneath. Hovering over an entry lets you move it up or down using the arrows, or remove it with the star icon. In the command palette, “Open favorite” opens any of these pages.",
+      "p3": "Pages that someone has shared with you can also be favorites. If the share is revoked, the entry quietly disappears from the list; pages in the trash do not appear there either. If access is restored, the favorite returns as well."
+    },
+    "where": "Page menu in the top right: “Add to favorites”; the favorites themselves at the top of the left sidebar; in the command palette under “Open favorite”."
   }
 }

@@ -24,6 +24,7 @@ apps/web/src/components/palette/
   create-commands.tsx      a new page, database, project, saved search, a page from a template
   workspace-commands.tsx   "Arbeitsbereich wechseln → …" for every other workspace
   shared-with-me-commands.tsx "Mit mir geteilt öffnen → …", the pages other people shared with the reader
+  favorite-commands.tsx    "Favorit öffnen → …" (only while there is one), and the open page's "Zu Favoriten hinzufügen"/"Aus Favoriten entfernen" (#309)
   chat-scroll-commands.tsx switching the AI chat between following an answer and staying at its start
   chat-model-commands.tsx  choosing the models the chat's model menu offers, and showing all of them again (#271)
   outline-preference-commands.tsx switching a pinned outline between its own column and lying over the text, opening the scale on hover, the line beside the caret's block (#238), and the browser's spell check on or off (#294)

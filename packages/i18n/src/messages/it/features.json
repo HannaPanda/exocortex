@@ -1652,5 +1652,15 @@
       "p5": "Su uno schermo largo compare un’anteprima a destra dei risultati. Se passi il mouse sopra un risultato o lo selezioni con il tasto Tab, mostra l’intera pagina da scorrere, con in alto i pulsanti «Apri» e «Copia link». Nell’anteprima non è possibile modificare nulla, e i database e i progetti non vengono mostrati. Il pulsante «Anteprima» sopra i risultati consente di nasconderla e mostrarla, e il browser memorizza questa scelta."
     },
     "where": "Strg+K, digita i termini, poi «apri nella ricerca avanzata»; oppure in basso nella barra di navigazione su «Cerca»."
+  },
+  "favoriten": {
+    "title": "Preferiti",
+    "summary": "Aggiungi ai preferiti le pagine di cui hai spesso bisogno. Compariranno in cima alla barra laterale sinistra, riunite da tutte le tue aree di lavoro in un unico elenco e nell’ordine che preferisci.",
+    "details": {
+      "p1": "Nel menu della pagina in alto a destra (i tre puntini) trovi «Aggiungi ai preferiti» e, su una pagina già inclusa, «Rimuovi dai preferiti». Puoi fare lo stesso nella tavolozza dei comandi (Strg+K) quando la pagina è aperta. I preferiti sono solo tuoi: nessun altro può vederli, nemmeno all’interno della stessa area di lavoro.",
+      "p2": "La sezione «Preferiti» si trova in cima alla barra laterale sinistra, sopra la struttura ad albero delle pagine, e compare solo se hai almeno un preferito. Mostra i tuoi preferiti da ciascuna area di lavoro; se una pagina si trova in un’area diversa da quella in cui ti trovi attualmente, il suo nome compare sotto. Passando il cursore su una voce, puoi spostarla in alto o in basso con le frecce oppure rimuoverla con l’icona a forma di stella. Nella tavolozza dei comandi, «Apri preferito» ti permette di aprire ciascuna di queste pagine.",
+      "p3": "Anche le pagine condivise con te possono diventare preferite. Se la condivisione viene revocata, la voce scompare silenziosamente dall’elenco; anche le pagine nel cestino non compaiono. Se riotterrai l’accesso, ricomparirà anche il preferito."
+    },
+    "where": "Menu della pagina in alto a destra: «Aggiungi ai preferiti»; i preferiti stessi in cima alla barra laterale sinistra; nella tavolozza dei comandi: «Apri preferito»."
   }
 }
