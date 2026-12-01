@@ -2,6 +2,7 @@ import {
   type APIRequestContext,
   type Browser,
   type BrowserContext,
+  type BrowserContextOptions,
   expect,
   type Locator,
   type Page,
@@ -77,8 +78,11 @@ export async function createSignedInContext(
   browser: Browser,
   user: SeedUserKey,
   baseURL: string,
+  /** Device emulation and the like, e.g. a phone's viewport and touch. */
+  options: BrowserContextOptions = {},
 ): Promise<{ context: BrowserContext; page: Page }> {
   const context = await browser.newContext({
+    ...options,
     baseURL,
     storageState: storageStatePath(user),
     httpCredentials: BASIC_AUTH_CREDENTIALS,

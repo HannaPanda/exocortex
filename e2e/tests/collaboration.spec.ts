@@ -20,6 +20,7 @@ const TICKET_TTL_SECONDS = Number(process.env.COLLABORATION_TICKET_TTL_SECONDS ?
  * These are the tests that prove the Yjs/Hocuspocus vertical slice:
  *  * "two browser contexts see each other's edits"     -> live synchronization
  *  * "two browser contexts show live presence"         -> awareness
+ *  * "a second device of your own shows as you"        -> device type (#297)
  *  * "edits survive going offline and reconnecting"    -> y-indexeddb + resync
  *  * "the page tree updates in a second session"       -> application WebSocket
  *  * "an outage longer than the ticket lifetime"       -> ticket renewal
@@ -94,6 +95,57 @@ test.describe('collaborative editing', () => {
     } finally {
       await first.context.close();
       await second.context.close();
+    }
+  });
+
+  test('a second device of your own shows as you, with its device type (issue #297)', async ({
+    browser,
+    baseURL,
+  }) => {
+    const origin = baseURL as string;
+    const desk = await createSignedInContext(browser, 'stefan', origin);
+    // A phone: a finger as the primary pointer, which is what the device
+    // type is read from, never the user agent.
+    const phone = await createSignedInContext(browser, 'stefan', origin, {
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    const setShare = (presenceDeviceType: boolean) =>
+      phone.page.request.patch('/api/me/preferences', { data: { presenceDeviceType } });
+
+    try {
+      expect((await setShare(true)).ok()).toBe(true);
+      const documentId = await createPage(desk.page, `Geräte ${Date.now().toString(36)}`);
+      const workspaceId = workspaceIdFrom(desk.page);
+      // The phone opens the page with the editor settings over it, so the
+      // switch can be pressed without leaving the page's connection.
+      await phone.page.goto(
+        `/arbeitsbereich/${workspaceId}/seite/${documentId}?einstellungen=editor`,
+      );
+      const toggle = phone.page.getByTestId('presence-device-type-setting');
+      await expect(toggle).toBeVisible({ timeout: 30_000 });
+
+      const avatars = desk.page.getByTestId('presence-avatars');
+      await expect(avatars.locator('[data-self="true"]')).toHaveAttribute(
+        'data-device',
+        'desktop',
+        { timeout: 30_000 },
+      );
+      const other = avatars.locator('[data-own-other="true"]');
+      await expect(other).toHaveAttribute('data-device', 'mobile', { timeout: 30_000 });
+      await expect(other).toHaveAttribute('aria-label', /anderen Gerät, Mobil/);
+
+      // Switched off, the type leaves the page's awareness at once, without a
+      // reload; the second device is still recognisably yours.
+      await toggle.click();
+      await expect(toggle).toHaveAttribute('aria-checked', 'false');
+      await expect(other).toHaveAttribute('data-device', 'none', { timeout: 30_000 });
+      await expect(other).toHaveAttribute('aria-label', /anderen Gerät\)/);
+    } finally {
+      await setShare(true);
+      await desk.context.close();
+      await phone.context.close();
     }
   });
 
