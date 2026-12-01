@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { aiRunStatusSchema } from './ai';
+import { aiRunDiagnosisSchema } from './ai-diagnosis';
 import { type DatabasePropertyType, type DatabaseRowPropertyValue } from './database-views';
 import { idSchema, isoDateTimeSchema } from './primitives';
 import { instantFromIsoInput } from './zoned-time';
@@ -124,6 +125,13 @@ export type AiFillOrigin = z.infer<typeof aiFillOriginSchema>;
 /** The longest instruction a column may carry. */
 export const AI_FILL_INSTRUCTION_MAX = 4_000;
 
+/**
+ * A model named for a fill: a slug of the model registry, checked by the API
+ * against the enabled models, the same ones the chat's model menu offers
+ * (issue #331).
+ */
+export const aiFillModelSlugSchema = z.string().trim().min(1).max(200);
+
 /** A column's AI instruction as every reader sees it. */
 export const databasePropertyAiSchema = z.object({
   preset: aiFillPresetSchema,
@@ -137,6 +145,12 @@ export const databasePropertyAiSchema = z.object({
   useProperties: z.boolean(),
   useAttachments: z.boolean(),
   autoFill: aiAutoFillSchema,
+  /**
+   * The model that fills this column, a registry slug; null means the
+   * workspace's default model (`ai.defaultModelSlug`), whichever that is when
+   * a batch starts (issue #331).
+   */
+  model: z.string().nullable(),
   updatedById: idSchema.nullable(),
   updatedAt: isoDateTimeSchema,
 });
@@ -156,6 +170,8 @@ export const setDatabasePropertyAiRequestSchema = z.object({
   useProperties: z.boolean().optional(),
   useAttachments: z.boolean().optional(),
   autoFill: aiAutoFillSchema.optional(),
+  /** A registry slug, or null for the workspace's default model. */
+  model: aiFillModelSlugSchema.nullable().optional(),
 });
 export type SetDatabasePropertyAiRequest = z.infer<typeof setDatabasePropertyAiRequestSchema>;
 
@@ -274,6 +290,12 @@ export const AI_FILL_CELL_ERROR_CODES = [
   'key_refused',
   /** The workspace's own key cannot be read (ADR-091). */
   'key_unreadable',
+  /**
+   * The provider would not serve the model at all: the account's guardrails
+   * or data policy exclude it, or no provider is left (issue #331). The
+   * batch's `diagnosis` says which.
+   */
+  'model_refused',
   /** The answer was not the JSON it was asked for. */
   'answer_unreadable',
   /** The answer does not fit the column's type. */
@@ -309,6 +331,8 @@ export const startAiFillRequestSchema = z.object({
   /** The rows to fill; absent means every row of the database. */
   rowIds: z.array(idSchema).min(1).max(AI_FILL_MAX_ROWS_CEILING).optional(),
   mode: aiFillModeSchema.default('empty_only'),
+  /** The model for this batch only; absent means the column's, then the workspace's default. */
+  model: aiFillModelSlugSchema.optional(),
   /** Counts what would be filled and starts nothing. */
   dryRun: z.boolean().default(false),
 });
@@ -335,6 +359,14 @@ export const aiFillRunSchema = z.object({
   origin: aiFillOriginSchema,
   status: aiRunStatusSchema,
   errorCode: z.string().nullable(),
+  /**
+   * Why the batch failed, as facts every reader words in its own language
+   * (ADR-059): a provider that refused the model (`noEligibleProvider`), a
+   * refused key, an unreadable one. Null when there is nothing to explain.
+   */
+  diagnosis: aiRunDiagnosisSchema.nullable(),
+  /** The diagnosis in the requester's language, for a reader that does not render it. */
+  errorDetail: z.string().nullable(),
   createdById: idSchema,
   model: z.string(),
   createdAt: isoDateTimeSchema,
@@ -366,6 +398,11 @@ export type AiFillRunListResponse = z.infer<typeof aiFillRunListResponseSchema>;
 export const aiFillStartResponseSchema = z.object({
   /** The batch that was started; null for a dry run or when nothing was left to fill. */
   run: aiFillRunSchema.nullable(),
+  /**
+   * The model this batch fills with, or would for a dry run: the request's,
+   * the column's, or the workspace's default (issue #331).
+   */
+  model: z.string(),
   /** Rows the mode lets this batch fill, before the limit. */
   candidates: z.number().int().nonnegative(),
   /** Cells in the batch. */

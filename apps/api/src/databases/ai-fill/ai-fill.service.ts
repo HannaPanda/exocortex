@@ -19,6 +19,7 @@ import {
   type AiFillStartResponse,
   isAiFillableType,
   isEmptyCellValue,
+  type Locale,
   QUEUE_NAMES,
   type StartAiFillRequest,
   startAiFillRequestSchema,
@@ -145,9 +146,17 @@ export class AiFillService {
       remaining: Math.max(0, plan.candidates - plan.queue.length),
       limit,
     };
-    if (request.dryRun || plan.queue.length === 0) return { run: null, ...counts };
+    // The request's model, the column's, or the workspace's default (issue
+    // #331); an unknown or disabled one is refused by name, also for a dry
+    // run, so the dialog says so before anybody presses start.
+    const model = await this.models.resolve({
+      slug: request.model ?? property.ai.model,
+      workspaceId: collection.workspaceId,
+    });
+    if (request.dryRun || plan.queue.length === 0) {
+      return { run: null, model: model.slug, ...counts };
+    }
 
-    const model = await this.models.resolveDefault(collection.workspaceId);
     const ai = property.ai;
     const instruction = aiFillInstructionText({
       preset: presetFromColumn(ai.preset),
@@ -215,7 +224,7 @@ export class AiFillService {
       input.correlationId,
     );
 
-    return { run: await this.summary(runId), ...counts };
+    return { run: await this.summary(runId), model: model.slug, ...counts };
   }
 
   /**
@@ -378,6 +387,7 @@ export class AiFillService {
     collectionDocumentId: string;
     userId: string;
     active: boolean;
+    locale?: Locale;
   }): Promise<AiFillRun[]> {
     const collection = await this.rows.requireCollection(input.collectionDocumentId, input.userId);
     assertPolicy(canReadDocument(collection.role, collection.document, collection.workspaceId));
@@ -390,12 +400,12 @@ export class AiFillService {
       orderBy: { createdAt: 'desc' },
       take: RUN_LIST_LIMIT,
     });
-    return this.withCounts(rows);
+    return this.withCounts(rows, input.locale);
   }
 
-  async get(runId: string, userId: string): Promise<AiFillRunDetail> {
+  async get(runId: string, userId: string, locale?: Locale): Promise<AiFillRunDetail> {
     const row = await this.requireRun(runId, userId, 'read');
-    const [run] = await this.withCounts([row]);
+    const [run] = await this.withCounts([row], locale);
     const cells = await this.prisma.databaseAiFillCell.findMany({
       where: { aiRunId: runId },
       orderBy: { position: 'asc' },
@@ -455,6 +465,7 @@ export class AiFillService {
       const settings = await this.settings.getForWorkspace(await this.workspaceOf(row.databaseId));
       return {
         run: null,
+        model: row.aiRun.model,
         candidates: 0,
         queued: 0,
         skippedNotEmpty: 0,
@@ -487,7 +498,7 @@ export class AiFillService {
     return run;
   }
 
-  private async withCounts(rows: readonly AiFillRunRow[]): Promise<AiFillRun[]> {
+  private async withCounts(rows: readonly AiFillRunRow[], locale?: Locale): Promise<AiFillRun[]> {
     if (rows.length === 0) return [];
     const groups = await this.prisma.databaseAiFillCell.groupBy({
       by: ['aiRunId', 'status'],
@@ -495,7 +506,11 @@ export class AiFillService {
       _count: { _all: true },
     });
     return rows.map((row) =>
-      toAiFillRunResponse(row, countsFrom(groups.filter((group) => group.aiRunId === row.aiRunId))),
+      toAiFillRunResponse(
+        row,
+        countsFrom(groups.filter((group) => group.aiRunId === row.aiRunId)),
+        locale,
+      ),
     );
   }
 

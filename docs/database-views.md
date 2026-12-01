@@ -733,11 +733,16 @@ The value is an ordinary stored value, never a formula (ADR-041).
   `AI_FILL_PRESET_TYPES`, and `aiFillConfigProblems` is the one check the API
   refuses with and the browser warns with. `allowNewOptions` (selects only),
   the three sources (`useContent`, `useProperties`, `useAttachments`) and
-  `autoFill` (`off` by default). Every property answer carries it as `ai`.
+  `autoFill` (`off` by default), and `model` (issue #331): a registry slug,
+  checked against the enabled models through `AiModelResolverService.resolve`,
+  or null for the workspace's default. Every property answer carries it as `ai`.
 - **A batch.** `POST /api/documents/:id/ai-fills` with `propertyId`, optional
   `rowIds` (absent: the whole column, in the database's order, skipping rows
   the requester may not change) and `mode` (`empty_only`, `replace_ai`,
-  `replace_all`); `dryRun` only counts. `AiFillService` writes the `ai_run`
+  `replace_all`); `model` overrides the column's for this batch only, and the
+  answer names the model it fills with (`model`), a dry run included, so the
+  dialog shows it before anything starts; an unknown or disabled model is
+  refused by name rather than swapped. `dryRun` only counts. `AiFillService` writes the `ai_run`
   (kind FILL), its `database_ai_fill_run` and one `database_ai_fill_cell` per
   row in one transaction and queues `database-ai-fill`; at most
   `ai.fillMaxRowsPerRun` cells, and the answer says how many rows were left
@@ -751,7 +756,18 @@ The value is an ordinary stored value, never a formula (ADR-041).
   into the column's value or a code; `writeAiValue` on `DatabaseRowsService`
   writes it like any value, with `aiRunId` set. The mode is checked again
   before the model is asked and when the answer arrives, so a value typed in
-  the meantime is kept.
+  the meantime is kept. That check reads the stored value's own `aiRunId`, never
+  the row's `aiCells`, which say `pending` while this batch holds the cell
+  (before #331 every "fill again" of a filled cell skipped itself that way).
+- **Refusals.** A provider that will serve the model to nobody
+  (`ai_no_eligible_provider`: the OpenRouter account's guardrails or data
+  policy, read from its message by `isAccountRestriction`) stops the batch at
+  once, like a refused key: the cells left are `failed` with `model_refused`
+  (or `key_refused`), and the run carries the chat run's diagnosis
+  (`noEligibleProvider`, `keyRefused`, `keyUnreadable` in `errorDetailKey` and
+  `errorDetailArgs`, ADR-059). Every batch answer carries it as `diagnosis` and
+  as `errorDetail`, rendered in the requester's language, which is what the
+  strip above the table and `exo_database_ai_fill_status` show.
 - **Marks.** `document_property_value.aiRunId` is cleared by every other
   write. Every row answer carries `aiCells` (`aiCellsOfRows` in
   `apps/api/src/databases/ai-fill/ai-cells.ts`): `pending`, `failed` with its
@@ -765,18 +781,23 @@ The value is an ordinary stored value, never a formula (ADR-041).
   row in `replace_ai` with origin `automatic`, so a person's value is never
   overwritten and the author's rights bound what is read and written. Not an
   automation rule: ADR-099 says why.
-- **In the browser.** `apps/web/src/components/database/ai-fill.tsx`.
+- **In the browser.** `apps/web/src/components/database/ai-fill.tsx`, with the cell mark in
+  `ai-cell-mark.tsx` and the model field in `ai-fill-model.tsx`.
   `useAiFillControls` holds the two dialogs the column menu, a cell, the
   selection bar and the palette all open: the instruction (preset, own words,
   sources, new options, automatic filling; `aiFillConfigProblems` disables
-  saving) and the confirmation before a batch, whose count is a `dryRun` of
-  the same request in the chosen mode. `AiCellMark` draws a cell's mark in its
+  saving, the model offered from the chat's own menu, `modelMenu`) and the
+  confirmation before a batch, whose count is a `dryRun` of the same request in
+  the chosen mode and model. `AiCellMark` draws a cell's mark in its
   corner (AI value with time, pending, failed with the reason, nothing found)
   and offers an empty cell of a configured column on hover; pressing it fills
-  that one cell in `replace_ai`, so it never overwrites a person's value.
+  that one cell in `replace_ai`, so it never overwrites a person's value. The
+  button spins from the press until the cell's mark moves on, and says in its
+  tooltip why when the request started nothing or was refused.
   `AiFillProgress` (`ai-fill-progress.tsx`) is the strip above the table for
-  every batch still working, with its cancel, and for the newest batch that
-  ended in the last half hour with failed or cancelled cells, with its retry;
+  every batch still working, with its model and cancel, and for the newest batch
+  that ended in the last half hour with failed or cancelled cells, with its
+  model, its `errorDetail` and its retry;
   `database.ai_fill.changed` invalidates it and the rows, and it polls every
   five seconds while a batch is open in case an event is missed.
   The palette offers "fill column" and, with a selection, "fill selection"

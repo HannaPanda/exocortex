@@ -1,4 +1,15 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Headers,
+  Inject,
+  Param,
+  Patch,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { ApiBody, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 
@@ -27,11 +38,14 @@ import {
   type StartAutoAiFillRequest,
   startAutoAiFillRequestSchema,
 } from '@exocortex/contracts';
+import { type PrismaClient } from '@exocortex/database';
 
 import { CurrentSession } from '../../auth/session.guard';
 import { AppError } from '../../common/app-error';
 import { currentAiRunId, currentCorrelationId } from '../../common/correlation';
+import { readerLocale, type ReaderLocaleHeaders } from '../../common/reader-locale';
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../../common/zod';
+import { PRISMA } from '../../platform/platform.module';
 
 import { AiFillService } from './ai-fill.service';
 import { AiFillConfigService } from './ai-fill-config.service';
@@ -63,6 +77,7 @@ export class AiFillController {
     private readonly config: AiFillConfigService,
     private readonly fills: AiFillService,
     private readonly worker: AiFillWorkerService,
+    @Inject(PRISMA) private readonly prisma: PrismaClient,
   ) {}
 
   @Patch('documents/:documentId/properties/:propertyId/ai')
@@ -144,12 +159,14 @@ export class AiFillController {
     @CurrentSession() session: VerifiedSession,
     @Param('documentId') documentId: string,
     @Query(zodPipe(listQuerySchema)) query: ListQuery,
+    @Headers() headers: ReaderLocaleHeaders,
   ): Promise<AiFillRunListResponse> {
     return {
       runs: await this.fills.list({
         collectionDocumentId: documentId,
         userId: session.userId,
         active: query.active,
+        locale: await readerLocale(this.prisma, session.userId, headers),
       }),
     };
   }
@@ -159,8 +176,13 @@ export class AiFillController {
   async get(
     @CurrentSession() session: VerifiedSession,
     @Param('runId') runId: string,
+    @Headers() headers: ReaderLocaleHeaders,
   ): Promise<AiFillRunDetail> {
-    return this.fills.get(runId, session.userId);
+    return this.fills.get(
+      runId,
+      session.userId,
+      await readerLocale(this.prisma, session.userId, headers),
+    );
   }
 
   @Post('ai-fills/:runId/cancel')

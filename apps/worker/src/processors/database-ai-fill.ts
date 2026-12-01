@@ -1,4 +1,10 @@
-import { AiCancelledError, type AiProvider, AiProviderError } from '@exocortex/ai';
+import {
+  AI_NO_ELIGIBLE_PROVIDER,
+  AiCancelledError,
+  type AiProvider,
+  AiProviderError,
+  isAccountRestriction,
+} from '@exocortex/ai';
 import {
   AI_RUN_HEARTBEAT_INTERVAL_MS,
   type AiFillCellErrorCode,
@@ -7,6 +13,7 @@ import {
   type AiFillMaterial,
   aiFillMaterialSchema,
   aiFillStartResponseSchema,
+  type AiRunDiagnosis,
   type AiRunStatus,
   type AiUsage,
   type DatabaseAiFillJob,
@@ -20,6 +27,7 @@ import { type ExocortexApiClient, ExocortexApiError } from '@exocortex/mcp-tools
 import { type JobHandler, type RedisEventBus } from '@exocortex/queue';
 
 import { type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
+import { germanDiagnosis } from '../diagnosis';
 
 import { estimateCostMicroUsd } from './ai-run/completion';
 import { keyRefusalReason, ownKeyPays } from './ai-run/provider-refusal';
@@ -53,8 +61,16 @@ export interface DatabaseAiFillDependencies {
 /** Why a batch stopped before its last cell, as the cells left over record it. */
 type StopReason = Extract<
   AiFillCellErrorCode,
-  'key_refused' | 'model_failed' | 'budget_exceeded' | 'timed_out' | 'run_ended'
+  'key_refused' | 'model_refused' | 'model_failed' | 'budget_exceeded' | 'timed_out' | 'run_ended'
 >;
+
+/**
+ * Stops that say something about every cell left: the provider refused the
+ * key or the model, so asking the next cell would be refused the same way.
+ * Those cells are recorded as failed with that reason, so the table shows why
+ * instead of an untouched cell (issue #331); any other stop cancels them.
+ */
+const STOPS_FAILING_THE_REST: ReadonlySet<StopReason> = new Set(['key_refused', 'model_refused']);
 
 /**
  * Works through one AI fill of a database column (issue #237, ADR-099).
@@ -171,6 +187,10 @@ class FillBatch {
   private cancelled = false;
   private consecutiveFailures = 0;
   private readonly abort = new AbortController();
+  /** Why the provider refused, as facts for every reader (ADR-059); the first one wins. */
+  private diagnosis: AiRunDiagnosis | null = null;
+  /** Whether the workspace's own key pays, for the diagnosis to say whose settings to change. */
+  private ownKey = false;
 
   constructor(
     private readonly dependencies: DatabaseAiFillDependencies,
@@ -199,8 +219,12 @@ class FillBatch {
         runId: this.batch.id,
         reason: error.reason,
       });
-      return this.failBeforeStart('ai_key_unreadable', 'key_unreadable');
+      return this.failBeforeStart('ai_key_unreadable', 'key_unreadable', {
+        key: 'keyUnreadable',
+        args: { reason: error.reason },
+      });
     }
+    this.ownKey = ownKeyPays(this.batch.provider, resolved.key.usedOwnKey);
 
     const startedAt = new Date();
     const started = await this.prisma.aiRun.updateMany({
@@ -209,7 +233,7 @@ class FillBatch {
         status: 'RUNNING',
         startedAt,
         heartbeatAt: startedAt,
-        usedOwnKey: ownKeyPays(this.batch.provider, resolved.key.usedOwnKey),
+        usedOwnKey: this.ownKey,
       },
     });
     if (started.count === 0) return 'skipped';
@@ -336,7 +360,8 @@ class FillBatch {
     material: Extract<AiFillMaterial, { status: 'ready' }>,
     input: { resolved: Resolved; settings: Settings; tally: UsageTally },
   ): Promise<
-    { ok: true; text: string } | { ok: false; code: 'run_ended' | 'key_refused' | 'model_failed' }
+    | { ok: true; text: string }
+    | { ok: false; code: 'run_ended' | 'key_refused' | 'model_refused' | 'model_failed' }
   > {
     try {
       const result = await input.resolved.provider.generate({
@@ -357,9 +382,38 @@ class FillBatch {
         return { ok: false, code: 'run_ended' };
       }
       const status = error instanceof AiProviderError ? (error.status ?? undefined) : undefined;
-      if (keyRefusalReason(status) !== null) {
+      const keyReason = keyRefusalReason(status);
+      if (keyReason !== null) {
+        this.diagnosis ??= {
+          key: 'keyRefused',
+          args: {
+            reason: keyReason,
+            provider: this.batch.provider,
+            model: this.batch.model,
+            ownKey: this.ownKey,
+          },
+        };
         this.halt('key_refused');
         return { ok: false, code: 'key_refused' };
+      }
+      // Nobody would serve the model: the account's guardrails or data policy
+      // exclude it, which no other cell will change (issue #331). Read from
+      // the provider's own message, like a chat run's (ADR-059).
+      if (error instanceof AiProviderError && error.code === AI_NO_ELIGIBLE_PROVIDER) {
+        this.diagnosis ??= {
+          key: 'noEligibleProvider',
+          args: {
+            cause: isAccountRestriction(error.message) ? 'account' : 'unknown',
+            model: this.batch.model,
+            ownKey: this.ownKey,
+          },
+        };
+        this.logger.warn('AI fill: no provider would serve the model', {
+          runId: this.batch.id,
+          reason: error.message,
+        });
+        this.halt('model_refused');
+        return { ok: false, code: 'model_refused' };
       }
       this.consecutiveFailures += 1;
       this.logger.warn('AI fill: the model call for a cell failed', {
@@ -376,7 +430,11 @@ class FillBatch {
     const reason = this.stop;
     await this.prisma.databaseAiFillCell.updateMany({
       where: { aiRunId: this.batch.id, status: { in: ['QUEUED', 'RUNNING'] } },
-      data: { status: 'CANCELLED', errorCode: reason ?? 'run_ended', finishedAt },
+      data: {
+        status: reason !== null && STOPS_FAILING_THE_REST.has(reason) ? 'FAILED' : 'CANCELLED',
+        errorCode: reason ?? 'run_ended',
+        finishedAt,
+      },
     });
     const { status, errorCode } = this.cancelled
       ? { status: 'CANCELLED' as const, errorCode: null }
@@ -388,9 +446,10 @@ class FillBatch {
       where: { id: this.batch.id },
       data: { ...tally.columns(), durationMs: finishedAt.getTime() - startedAt.getTime() },
     });
+    const explained = status === 'FAILED' ? this.diagnosis : null;
     const closed = await this.prisma.aiRun.updateMany({
       where: { id: this.batch.id, status: 'RUNNING' },
-      data: { status, errorCode, finishedAt },
+      data: { status, errorCode, finishedAt, ...diagnosisColumns(explained) },
     });
     const outcome = closed.count > 0 ? status.toLowerCase() : 'cancelled';
     if (closed.count > 0) await this.announce(outcome as AiRunStatus);
@@ -398,11 +457,15 @@ class FillBatch {
     return outcome;
   }
 
-  private async failBeforeStart(errorCode: string, cellCode: AiFillCellErrorCode): Promise<string> {
+  private async failBeforeStart(
+    errorCode: string,
+    cellCode: AiFillCellErrorCode,
+    diagnosis: AiRunDiagnosis | null = null,
+  ): Promise<string> {
     const now = new Date();
     const closed = await this.prisma.aiRun.updateMany({
       where: { id: this.batch.id, status: 'PENDING' },
-      data: { status: 'FAILED', errorCode, finishedAt: now },
+      data: { status: 'FAILED', errorCode, finishedAt: now, ...diagnosisColumns(diagnosis) },
     });
     await this.prisma.databaseAiFillCell.updateMany({
       where: { aiRunId: this.batch.id, status: { in: ['QUEUED', 'RUNNING'] } },
@@ -430,6 +493,19 @@ class FillBatch {
   }
 }
 
+/**
+ * A diagnosis as the run's columns: key and arguments for every reader, the
+ * German rendering for one that predates them, as a chat run writes them.
+ */
+function diagnosisColumns(diagnosis: AiRunDiagnosis | null): Prisma.AiRunUpdateManyMutationInput {
+  if (diagnosis === null) return {};
+  return {
+    errorDetail: germanDiagnosis(diagnosis),
+    errorDetailKey: diagnosis.key,
+    errorDetailArgs: { ...diagnosis.args } as Prisma.InputJsonObject,
+  };
+}
+
 /** How a batch's row ends for each reason it stopped, or for none. */
 const RUN_END: Record<
   StopReason | 'done',
@@ -439,6 +515,7 @@ const RUN_END: Record<
   run_ended: { status: 'COMPLETED', errorCode: null },
   timed_out: { status: 'TIMED_OUT', errorCode: 'ai_timeout' },
   key_refused: { status: 'FAILED', errorCode: 'ai_key_refused' },
+  model_refused: { status: 'FAILED', errorCode: 'ai_no_eligible_provider' },
   model_failed: { status: 'FAILED', errorCode: 'ai_provider_unavailable' },
   budget_exceeded: { status: 'FAILED', errorCode: 'ai_budget_exceeded' },
 };

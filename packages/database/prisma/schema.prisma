@@ -1679,6 +1679,11 @@ model DatabasePropertyAi {
   useProperties   Boolean              @default(true)
   useAttachments  Boolean              @default(true)
   autoFill        DatabaseAiAutoFill   @default(OFF)
+  /// The registry slug of the model that fills this column; null is the
+  /// workspace's default model when a batch starts (issue #331). Not a
+  /// foreign key: a model removed from the registry is refused when a batch
+  /// starts, by name, instead of the column silently changing model.
+  model           String?
   /// Who wrote the instruction last. An automatic fill runs as this account,
   /// the way an automation runs as its owner: it reads what they may read.
   updatedById     String?

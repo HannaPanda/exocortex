@@ -41,6 +41,8 @@ export const databasePropertyAiSetTool: AnyToolDefinition = defineTool({
     'translate braucht targetLanguage. allowNewOptions erlaubt bei Auswahlspalten neue Optionen. ' +
     'useContent, useProperties und useAttachments wählen, was gelesen wird. autoFill ' +
     '(off, on_create, on_change) lässt die Spalte sich selbst füllen; Standard ist off. ' +
+    'model wählt das Modell, das die Spalte füllt (Slug eines freigegebenen Modells, siehe ' +
+    'exo_me_preferences); null heißt Standardmodell des Arbeitsbereichs. ' +
     'Weggelassene Felder behalten ihren Wert. Braucht das Recht, die Spalten zu ändern.',
   inputSchema: propertyAiInputSchema,
   surfaces: ['mcp', 'ai'],
@@ -62,7 +64,7 @@ export const databasePropertyAiSetTool: AnyToolDefinition = defineTool({
           ? `Spalte „${property.name}“ hat keine KI-Anweisung.`
           : `Spalte „${property.name}“ hat jetzt die KI-Anweisung ${ai.preset}` +
             (ai.instruction === null ? '' : `: ${ai.instruction}`) +
-            ` (automatisch: ${ai.autoFill}).`,
+            ` (automatisch: ${ai.autoFill}, Modell: ${ai.model ?? 'Standard des Arbeitsbereichs'}).`,
       data: property,
     };
   },
@@ -100,7 +102,9 @@ export const databaseAiFillStartTool: AnyToolDefinition = defineTool({
     'geändert hat, replace_all überschreibt auch Werte von Menschen und braucht deren ' +
     'ausdrückliches Einverständnis. Ein Durchgang ist ein KI-Lauf, der Geld kostet, und hält ' +
     'höchstens ai.fillMaxRowsPerRun Zeilen; die Antwort nennt, wie viele übrig sind. dryRun ' +
-    'zählt nur, was gefüllt würde. Der Durchgang läuft im Hintergrund weiter: Stand mit ' +
+    'zählt nur, was gefüllt würde. model nimmt für diesen Durchgang ein anderes freigegebenes ' +
+    'Modell als das der Spalte; die Antwort nennt das Modell, mit dem gefüllt wird. ' +
+    'Der Durchgang läuft im Hintergrund weiter: Stand mit ' +
     'exo_database_ai_fill_status, abbrechen mit exo_database_ai_fill_cancel.',
   inputSchema: startInputSchema,
   surfaces: ['mcp', 'ai'],
@@ -130,19 +134,20 @@ function startText(result: AiFillStartResponse, dryRun: boolean): string {
       : null,
   ].filter((entry): entry is string => entry !== null);
   const rest = left.length === 0 ? '' : ` Ausgelassen: ${left.join(', ')}.`;
-  if (dryRun) return `Würde ${result.queued} Zelle(n) füllen.${rest}`;
+  if (dryRun) return `Würde ${result.queued} Zelle(n) mit ${result.model} füllen.${rest}`;
   if (result.run === null) return `Nichts zu füllen.${rest}`;
-  return `Durchgang ${result.run.id} gestartet: ${result.queued} Zelle(n) in „${result.run.propertyName}“.${rest}`;
+  return `Durchgang ${result.run.id} gestartet: ${result.queued} Zelle(n) in „${result.run.propertyName}“ mit ${result.model}.${rest}`;
 }
 
 function runLine(run: AiFillRun): string {
   const counts = run.counts;
   return (
-    `${run.id}: ${run.propertyName}, ${run.status} (${run.mode}, ${run.origin}), ` +
+    `${run.id}: ${run.propertyName}, ${run.status} (${run.mode}, ${run.origin}, ${run.model}), ` +
     `${counts.filled} gefüllt, ${counts.empty} ohne Ergebnis, ${counts.failed} fehlgeschlagen, ` +
     `${counts.skipped} übersprungen, ${counts.cancelled} abgebrochen, ` +
     `${counts.queued + counts.running} offen von ${counts.total}` +
-    (run.errorCode === null ? '' : `; Fehler: ${run.errorCode}`)
+    (run.errorCode === null ? '' : `; Fehler: ${run.errorCode}`) +
+    (run.errorDetail === null ? '' : `\n  Grund: ${run.errorDetail.replace(/\n/gu, ' ')}`)
   );
 }
 
@@ -175,8 +180,11 @@ export const databaseAiFillsTool: AnyToolDefinition = defineTool({
 export const databaseAiFillStatusTool: AnyToolDefinition = defineTool({
   name: 'exo_database_ai_fill_status',
   description:
-    'Stand eines KI-Ausfülldurchgangs: Status, Kosten und jede Zelle mit ihrem Ergebnis ' +
-    '(filled, empty, skipped, failed mit Fehlercode, cancelled). Die geschriebenen Werte ' +
+    'Stand eines KI-Ausfülldurchgangs: Status, Modell, Kosten und jede Zelle mit ihrem Ergebnis ' +
+    '(filled, empty, skipped, failed mit Fehlercode, cancelled). Ist er gescheitert, nennt ' +
+    'errorDetail den Grund in Worten (etwa: das OpenRouter-Konto schließt das Modell per ' +
+    'Guardrail oder Datenrichtlinie aus, Fehlercode model_refused), diagnosis dasselbe als ' +
+    'Fakten. Die geschriebenen Werte ' +
     'stehen in der Zeile selbst (exo_database_row_get).',
   inputSchema: z.object({ runId: idSchema }),
   surfaces: ['mcp', 'ai'],

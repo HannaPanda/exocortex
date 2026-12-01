@@ -11,8 +11,13 @@ import {
   type AiFillRun,
   type AiRunStatus,
   type DatabasePropertyAi,
+  DEFAULT_LOCALE,
+  type Locale,
+  parseAiRunDiagnosis,
 } from '@exocortex/contracts';
 import { type Prisma } from '@exocortex/database';
+import { aiRunDiagnosisText } from '@exocortex/i18n';
+import { serverTranslator } from '@exocortex/i18n/catalog';
 
 /**
  * The AI fill's rows on the wire (issue #237). Prisma's enums are upper case,
@@ -76,6 +81,7 @@ export function toPropertyAiResponse(
     useProperties: row.useProperties,
     useAttachments: row.useAttachments,
     autoFill: autoFillFromColumn(row.autoFill),
+    model: row.model,
     updatedById: row.updatedById,
     updatedAt: row.updatedAt.toISOString(),
   };
@@ -86,6 +92,9 @@ export const AI_FILL_RUN_INCLUDE = {
     select: {
       status: true,
       errorCode: true,
+      errorDetail: true,
+      errorDetailKey: true,
+      errorDetailArgs: true,
       createdById: true,
       model: true,
       createdAt: true,
@@ -128,8 +137,17 @@ export function countsFrom(
   return counts;
 }
 
-export function toAiFillRunResponse(row: AiFillRunRow, counts: AiFillCounts): AiFillRun {
+/**
+ * A batch on the wire. `locale` is the requester's: the diagnosis is rendered
+ * in it when the row carries one (ADR-062), the stored German otherwise.
+ */
+export function toAiFillRunResponse(
+  row: AiFillRunRow,
+  counts: AiFillCounts,
+  locale: Locale = DEFAULT_LOCALE,
+): AiFillRun {
   const run = row.aiRun;
+  const diagnosis = parseAiRunDiagnosis(run.errorDetailKey, run.errorDetailArgs);
   return {
     id: row.aiRunId,
     databaseId: row.databaseId,
@@ -139,6 +157,12 @@ export function toAiFillRunResponse(row: AiFillRunRow, counts: AiFillCounts): Ai
     origin: row.origin.toLowerCase() as AiFillOrigin,
     status: runStatusFromColumn(run.status),
     errorCode: run.errorCode,
+    diagnosis,
+    errorDetail: aiRunDiagnosisText(serverTranslator(locale, 'diagnostics'), {
+      errorDetail: run.errorDetail,
+      errorDetailKey: run.errorDetailKey,
+      errorDetailArgs: run.errorDetailArgs,
+    }),
     createdById: run.createdById,
     model: run.model,
     createdAt: run.createdAt.toISOString(),

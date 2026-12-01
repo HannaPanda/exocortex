@@ -8,6 +8,7 @@ import {
 } from '@exocortex/contracts';
 import { type Prisma, type PrismaClient } from '@exocortex/database';
 
+import { AiModelResolverService } from '../../ai/ai-model-resolver.service';
 import { AppError } from '../../common/app-error';
 import { PRISMA } from '../../platform/platform.module';
 import { RealtimeService } from '../../realtime/realtime.service';
@@ -35,6 +36,7 @@ export class AiFillConfigService {
     @Inject(PRISMA) private readonly prisma: PrismaClient,
     private readonly access: WorkspaceAccessService,
     private readonly realtime: RealtimeService,
+    private readonly models: AiModelResolverService,
   ) {}
 
   async set(input: {
@@ -58,6 +60,12 @@ export class AiFillConfigService {
         `The AI instruction does not fit this column: ${problems.join(', ')}`,
         { reason: problems[0], problems },
       );
+    }
+
+    // Only an enabled model of the registry, the ones the chat offers too
+    // (issue #331): unknown and disabled are refused by name, never swapped.
+    if (request.model !== undefined && request.model !== null) {
+      await this.models.resolve({ slug: request.model, workspaceId });
     }
 
     const data = {
@@ -161,6 +169,7 @@ function mergeInstruction(
       current === null ? undefined : autoFillFromColumn(current.autoFill),
       'off',
     ),
+    model: request.model === undefined ? (current?.model ?? null) : request.model,
   };
 }
 

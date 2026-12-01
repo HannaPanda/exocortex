@@ -79,8 +79,12 @@ beforeAll(async () => {
   } as unknown as SettingsService;
   const models = {
     resolveDefault: async () => ({ slug: 'mock/fill', provider: 'mock' }),
+    resolve: async (input: { slug?: string | null }) => ({
+      slug: input.slug ?? 'mock/fill',
+      provider: 'mock',
+    }),
   } as unknown as AiModelResolverService;
-  config = new AiFillConfigService(prisma, access, realtime);
+  config = new AiFillConfigService(prisma, access, realtime, models);
   fills = new AiFillService(prisma, queues, access, rows, settings, models, realtime);
   worker = new AiFillWorkerService(prisma, access, rows, properties, fills);
 
@@ -295,6 +299,25 @@ describe('AI fill', () => {
     expect(filledRow.aiCells).toEqual([
       expect.objectContaining({ propertyId: summaryId, state: 'filled', runId }),
     ]);
+
+    // "Fill again" on that cell renews it: while the new batch holds the
+    // cell its mark reads pending, which must not make it skip itself (#331).
+    const again = await fills.start({
+      collectionDocumentId: databaseId,
+      userId: ownerId,
+      request: { propertyId: summaryId, rowIds: [rowIds[0] ?? ''], mode: 'replace_ai' },
+      correlationId,
+    });
+    const againId = again.run?.id ?? '';
+    await prisma.aiRun.update({ where: { id: againId }, data: { status: 'RUNNING' } });
+    const [againCell] = await cellsOf(againId);
+    await expect(
+      asWorker(againId, () => worker.material(againId, againCell?.id ?? '', ownerId)),
+    ).resolves.toMatchObject({ status: 'ready' });
+    const renewed = await asWorker(againId, () =>
+      worker.result(againId, againCell?.id ?? '', ownerId, { outcome: 'answer', value: 'Neu.' }),
+    );
+    expect(renewed).toEqual({ status: 'filled', errorCode: null });
 
     // Somebody types into the last cell while the batch runs: it is kept.
     await rows.updateValues({

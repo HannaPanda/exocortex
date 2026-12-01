@@ -96,7 +96,7 @@ export class AiFillWorkerService {
     if (!isAiFillableType(property.type)) return this.settle(cell, 'FAILED', 'answer_invalid');
 
     const row = await this.rows.toRowResponse(cell.run.databaseId, cell.rowId);
-    const keep = this.modeKeeps(cell, row);
+    const keep = await this.modeKeeps(cell, row);
     if (keep !== null) return this.settle(cell, 'SKIPPED', keep);
 
     await this.prisma.databaseAiFillCell.update({
@@ -174,7 +174,7 @@ export class AiFillWorkerService {
       return this.answer(cell, 'FAILED', 'forbidden');
     }
     const row = await this.rows.toRowResponse(cell.run.databaseId, cell.rowId);
-    const keep = this.modeKeeps(cell, row);
+    const keep = await this.modeKeeps(cell, row);
     if (keep !== null) return this.answer(cell, 'SKIPPED', keep);
 
     const value = await this.valueFor(cell, userId, context.workspaceId, request.value);
@@ -265,15 +265,26 @@ export class AiFillWorkerService {
     };
   }
 
-  /** `not_empty` or `not_ai_value` when the batch's mode keeps the cell as it is now. */
-  private modeKeeps(cell: CellRow, row: DatabaseRow): AiFillCellErrorCode | null {
+  /**
+   * `not_empty` or `not_ai_value` when the batch's mode keeps the cell as it is now.
+   *
+   * Whether the value is the AI's is read from the stored value's own mark,
+   * the same test the planner used (`AiFillService.plan`), never from the
+   * row's `aiCells`: while this very batch holds the cell, that says
+   * `pending`, and reading it made every "fill again" of a filled cell skip
+   * itself (issue #331).
+   */
+  private async modeKeeps(cell: CellRow, row: DatabaseRow): Promise<AiFillCellErrorCode | null> {
     const mode = modeFromColumn(cell.run.mode);
     if (mode === 'replace_all') return null;
     const current = row.values.find((entry) => entry.propertyId === cell.propertyId)?.value;
     if (isEmptyCellValue(current)) return null;
     if (mode === 'empty_only') return 'not_empty';
-    const mark = row.aiCells?.find((entry) => entry.propertyId === cell.propertyId);
-    return mark?.state === 'filled' ? null : 'not_ai_value';
+    const stored = await this.prisma.documentPropertyValue.findUnique({
+      where: { documentId_propertyId: { documentId: cell.rowId, propertyId: cell.propertyId } },
+      select: { aiRunId: true },
+    });
+    return stored?.aiRunId === null || stored?.aiRunId === undefined ? 'not_ai_value' : null;
   }
 
   private async settle(
