@@ -31,6 +31,8 @@ import { MonthView } from './calendar/month-view';
 import { addDays, calendarWindow, queryWindow, startOfWeek } from './calendar/range';
 import { TimeGridView } from './calendar/time-grid-view';
 import { YearView } from './calendar/year-view';
+import { useRowPeekOrder } from './row-peek';
+import { uniqueInOrder } from './row-peek-order';
 
 interface CalendarViewProps {
   workspaceId: string;
@@ -150,6 +152,18 @@ function CalendarBody({
     () => groupEntriesByDay(toCalendarEntries(rowsQuery.data?.rows ?? [], datePropertyId), locale),
     [rowsQuery.data, datePropertyId, locale],
   );
+  // The panel steps through the entries day by day (issue #332); an entry
+  // over several days is passed once, on its first.
+  const rowOrder = React.useMemo(
+    () =>
+      uniqueInOrder(
+        [...entriesByDay.keys()]
+          .toSorted()
+          .flatMap((key) => (entriesByDay.get(key) ?? []).map((entry) => entry.row.document.id)),
+      ),
+    [entriesByDay],
+  );
+  useRowPeekOrder(rowOrder);
 
   function changeMode(next: DatabaseCalendarMode) {
     setMode(next);

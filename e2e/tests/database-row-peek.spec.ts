@@ -356,6 +356,71 @@ test.describe('a row in the side panel (issue #239)', () => {
   });
 });
 
+test.describe('stepping through rows and closing beside the panel (issue #332)', () => {
+  test('steps to the previous and next row by arrows and Alt+K/J, in the view order', async ({
+    page,
+    baseURL,
+  }) => {
+    const { rowIds } = await databaseWithRows(page, baseURL, ['Erste', 'Zweite', 'Dritte']);
+    await openByArrow(page, rowIds.get('Zweite') as string);
+    const peek = page.getByTestId('row-peek');
+    const title = peek.getByTestId('document-title');
+    await expect(title).toHaveValue('Zweite', { timeout: 15_000 });
+
+    await peek.getByTestId('row-peek-previous').click();
+    await expect(title).toHaveValue('Erste', { timeout: 15_000 });
+    await expect(peek.getByTestId('row-peek-previous')).toBeDisabled();
+    await expect(page).toHaveURL(new RegExp(`[?&]p=${rowIds.get('Erste') as string}`));
+
+    await page.keyboard.press('Alt+KeyJ');
+    await expect(title).toHaveValue('Zweite', { timeout: 15_000 });
+    await peek.getByTestId('row-peek-next').click();
+    await expect(title).toHaveValue('Dritte', { timeout: 15_000 });
+    await expect(peek.getByTestId('row-peek-next')).toBeDisabled();
+    await page.keyboard.press('Alt+KeyK');
+    await expect(title).toHaveValue('Zweite', { timeout: 15_000 });
+
+    // The palette offers both while there is a neighbour.
+    await page.keyboard.press('Control+k');
+    await page.keyboard.type('Nächste Zeile in der Seitenleiste');
+    await page.getByRole('option', { name: /Nächste Zeile in der Seitenleiste/ }).click();
+    await expect(title).toHaveValue('Dritte', { timeout: 15_000 });
+  });
+
+  test('closes on a click on free space, not on a row, and leaves the hidden columns in reach', async ({
+    page,
+    baseURL,
+  }) => {
+    const { rowIds } = await databaseWithRows(page, baseURL, ['Links', 'Rechts']);
+    await openByArrow(page, rowIds.get('Links') as string);
+    const peek = page.getByTestId('row-peek');
+    await expect(peek.getByTestId('document-title')).toHaveValue('Links', { timeout: 15_000 });
+    const panel = await peek.boundingBox();
+    if (panel === null) throw new Error('the panel has no box');
+
+    // The last column's "+" scrolls out from under the panel.
+    const addProperty = page.getByTestId('add-property');
+    await addProperty.scrollIntoViewIfNeeded();
+    const button = await addProperty.boundingBox();
+    expect((button?.x ?? Number.POSITIVE_INFINITY) + (button?.width ?? 0)).toBeLessThanOrEqual(
+      panel.x + 1,
+    );
+
+    // A click into another row's title cell is not free space.
+    await rowById(page, rowIds.get('Rechts') as string)
+      .locator('td')
+      .first()
+      .click();
+    await expect(peek).toBeVisible();
+
+    // Empty page below the rows is.
+    const viewport = page.viewportSize();
+    await page.mouse.click(Math.max(panel.x - 60, 10), (viewport?.height ?? 800) - 30);
+    await expect(peek).toHaveCount(0);
+    await expect(page).not.toHaveURL(/[?&]p=/);
+  });
+});
+
 test.describe('a database in the page tree (issue #221)', () => {
   test('shows its row count instead of its rows, and keeps a row that has sub-pages', async ({
     page,

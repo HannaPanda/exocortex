@@ -43,7 +43,7 @@ import { useDocumentHrefs } from '@/lib/document-href-context';
 
 import { PropertyValueDisplay } from './cells';
 import { OPTION_COLOR_BG_CLASS, OPTION_COLOR_TEXT_CLASS } from './property-types';
-import { RowPeekLink, useRowPeek } from './row-peek';
+import { RowPeekLink, useRowPeek, useRowPeekOrder } from './row-peek';
 
 interface BoardViewProps {
   workspaceId: string;
@@ -54,6 +54,21 @@ interface BoardViewProps {
 }
 
 const NO_VALUE_COLUMN = '__no_value__';
+
+/**
+ * The cards in the order the board shows them: column by column, in the
+ * order of the property's options and the column without a value last, and
+ * top to bottom in each.
+ */
+function boardRowOrder(rows: readonly DatabaseRow[], groupProperty: DatabaseProperty): string[] {
+  const valueOf = (row: DatabaseRow): string =>
+    (row.values.find((entry) => entry.propertyId === groupProperty.id)?.value as
+      string | null | undefined) ?? NO_VALUE_COLUMN;
+  const columns = [...groupProperty.options.map((option) => option.id), NO_VALUE_COLUMN];
+  return columns.flatMap((column) =>
+    rows.filter((row) => valueOf(row) === column).map((row) => row.document.id),
+  );
+}
 
 /**
  * Groups rows into columns by a SELECT property's value. Card reorder within
@@ -140,6 +155,13 @@ function BoardColumns({
   const rowsQuery = useDatabaseRows(documentId, { viewId: view.id, limit: 100 });
   const createRow = useCreateDatabaseRow(documentId);
   const peek = useRowPeek();
+  // The panel steps through the cards column by column, top to bottom, the
+  // way the board is read (issue #332).
+  const rowOrder = React.useMemo(
+    () => boardRowOrder(rowsQuery.data?.rows ?? [], groupProperty),
+    [groupProperty, rowsQuery.data],
+  );
+  useRowPeekOrder(rowOrder);
   const updateValues = useUpdateDatabaseRowValues(documentId);
   // The card menu carries the row actions of the table's handle that fit a
   // card (issue #244); selecting several cards is the table's.

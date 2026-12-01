@@ -444,7 +444,13 @@ Strg, Cmd, Shift or the middle button still goes to the row's own page
 - **The table is not touched.** The panel lies over the table rather than
   pushing it aside, and nothing about the table depends on the address, so its
   filters, sort, selection (#244) and scroll position stay as they were through
-  opening, switching and closing. Its width is `clamp(26rem, 48%, 44rem)` of
+  opening, switching and closing. Since issue #332 the page under it gets the
+  panel's width as room on its right: the panel writes `--row-peek-inset` onto
+  the area it lies over (a `ResizeObserver`, straight into the DOM, so nothing
+  underneath re-renders, not even while the width is dragged) and
+  `DocumentView`'s content wrapper reads it as `padding-right`. A wide table
+  then scrolls its last columns out from under the panel, and the toolbar's
+  buttons stay reachable. On a phone the room is zero. Its width is `clamp(26rem, 48%, 44rem)` of
   the page, capped at the whole of it, which is what a phone gets. The
   context panel and the AI chat stay beside it and keep speaking about the page
   the address names.
@@ -473,6 +479,21 @@ Strg, Cmd, Shift or the middle button still goes to the row's own page
   Trashing a database anywhere in the browser (top bar, palette, tree) asks
   first and says how many rows go along (`shell/archive-confirm.tsx`); any
   other page still goes without a question, one click back from the trash.
+- **Stepping and closing beside it (issue #332).** Every mounted view
+  reports its row ids in the order it shows them through `useRowPeekOrder`
+  (table and gallery as listed, the board column by column, the calendar day
+  by day with a long entry once); the provider keeps them in a small store
+  (`row-peek-order.ts`, unit-tested) and steps through the first list that
+  holds the open row. That is the view's own filter and sort, and like the
+  view it ends at the rows it has loaded. Two arrows beside the close button,
+  Alt+K and Alt+J (read from `event.code`, because Option turns J into "∆" on
+  a Mac; no collision with the editor, the browsers' menu keys or the tree's
+  Alt+arrows), and the palette's "Vorige/Nächste Zeile in der Seitenleiste
+  öffnen", offered only where there is a neighbour. Stepping replaces the
+  history step like any switch. A primary pointerdown on free space inside
+  the document view closes the panel; links, buttons, fields, text being
+  written, table rows and every row trigger are not free space, and nothing
+  closes while a menu, listbox or dialog is open.
 - **Live.** A row renamed in the panel reaches the table beside it at once,
   and `useDatabaseRealtime` now also answers `document.updated` by invalidating
   the parent's rows, so a rename elsewhere reaches an open table too.

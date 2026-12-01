@@ -1,6 +1,8 @@
 'use client';
 
 import {
+  ChevronDownIcon,
+  ChevronUpIcon,
   CopyIcon,
   ExternalLinkIcon,
   FolderInputIcon,
@@ -19,23 +21,56 @@ const NONE: readonly PaletteCommand[] = [];
 
 /**
  * What the palette offers while a row is open beside its database (issue
- * #239): closing the side panel, and opening the row as the whole page.
+ * #239): closing the side panel, and opening the row as the whole page; and
+ * stepping to the previous or the next row of the view (issue #332), offered
+ * only where there is one.
  */
 export function useRowPeekCommands({
   open,
   pageHref,
   close,
+  hasPrevious,
+  hasNext,
+  step,
 }: {
   open: boolean;
   pageHref: string | null;
   close: () => void;
+  hasPrevious: boolean;
+  hasNext: boolean;
+  step: (direction: 'previous' | 'next') => void;
 }): void {
   const t = useTranslations('shell.paletteCommands.rowPeek');
   const latest = useLatest(close);
+  const latestStep = useLatest(step);
 
   const commands = React.useMemo((): readonly PaletteCommand[] => {
     if (!open || pageHref === null) return NONE;
+    const steps: PaletteCommand[] = [];
+    if (hasPrevious) {
+      steps.push({
+        id: 'row-peek-previous',
+        group: 'page',
+        label: t('previous'),
+        hint: 'Alt+K',
+        icon: <ChevronUpIcon className={ICON} />,
+        keywords: keywordsOf(t('previousKeywords')),
+        run: () => latestStep.current('previous'),
+      });
+    }
+    if (hasNext) {
+      steps.push({
+        id: 'row-peek-next',
+        group: 'page',
+        label: t('next'),
+        hint: 'Alt+J',
+        icon: <ChevronDownIcon className={ICON} />,
+        keywords: keywordsOf(t('nextKeywords')),
+        run: () => latestStep.current('next'),
+      });
+    }
     return [
+      ...steps,
       {
         id: 'row-peek-open-page',
         group: 'page',
@@ -54,7 +89,7 @@ export function useRowPeekCommands({
         run: () => latest.current(),
       },
     ];
-  }, [latest, open, pageHref, t]);
+  }, [hasNext, hasPrevious, latest, latestStep, open, pageHref, t]);
 
   usePaletteContribution('row-peek', commands);
 }

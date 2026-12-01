@@ -155,7 +155,9 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
           </p>
         ) : null}
 
-        <div className="relative flex min-h-0 flex-1 flex-col">
+        {/* Room on the right for an open row's side panel (issue #332), so
+            nothing under it is out of reach; the panel sets the width. */}
+        <div className="relative flex min-h-0 flex-1 flex-col pr-[var(--row-peek-inset,0px)]">
           {detail.type === 'COLLECTION' ? (
             <div className="exocortex-page-scroll group/page flex min-h-0 flex-1 flex-col overflow-y-auto">
               <PageCoverBand workspaceId={workspaceId} detail={detail} readOnly={readOnly} />

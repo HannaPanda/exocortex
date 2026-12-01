@@ -15,7 +15,7 @@ import { Button, EmptyState, ErrorState, LoadingState } from '@exocortex/ui';
 import { useCreateDatabaseRow, useDatabaseRows } from '@/lib/api/database-queries';
 
 import { PropertyValueDisplay } from './cells';
-import { RowPeekLink, useRowPeek } from './row-peek';
+import { RowPeekLink, useRowPeek, useRowPeekOrder } from './row-peek';
 
 interface GalleryViewProps {
   workspaceId: string;
@@ -57,6 +57,12 @@ export function GalleryView({
   const rowsQuery = useDatabaseRows(documentId, { viewId: view.id, limit: 100 });
   const createRow = useCreateDatabaseRow(documentId);
   const peek = useRowPeek();
+  // The panel steps through the cards in the gallery's order (issue #332).
+  const rowOrder = React.useMemo(
+    () => (rowsQuery.data?.rows ?? []).map((row) => row.document.id),
+    [rowsQuery.data],
+  );
+  useRowPeekOrder(rowOrder);
 
   if (rowsQuery.isPending) return <LoadingState variant="skeleton" rows={4} label={t('loading')} />;
   if (rowsQuery.isError)

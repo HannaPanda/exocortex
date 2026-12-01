@@ -1,6 +1,6 @@
 'use client';
 
-import { Maximize2Icon, PanelRightCloseIcon } from 'lucide-react';
+import { ChevronDownIcon, ChevronUpIcon, Maximize2Icon, PanelRightCloseIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
@@ -55,6 +55,12 @@ import {
  * brings its own actions menu for the row (issue #330): with the database's
  * menu beside it, "In den Papierkorb" at the top right had thrown away the
  * database and every row while the reader meant the one row they had open.
+ *
+ * Two arrows beside the close button step to the previous and the next row
+ * of the view (issue #332), and the page underneath gets the panel's width
+ * as room on its right (`useReservedInset`), so nothing it shows is out of
+ * reach behind the panel. On a phone the panel is the whole screen and the
+ * page underneath stays as it was.
  */
 export function RowPeekPanel() {
   const peek = useRowPeek();
@@ -86,12 +92,18 @@ function PeekFrame({ peek, rowId }: { peek: RowPeek; rowId: string }) {
 
   const isMobile = useIsMobile();
   const [areaWidth, measureArea] = useAreaWidth();
+  const reserveInset = useReservedInset(isMobile);
   const panelRef = React.useCallback(
     (node: HTMLElement | null) => {
       panel.current = node;
-      return measureArea(node);
+      const stopMeasuring = measureArea(node);
+      const stopReserving = reserveInset(node);
+      return () => {
+        stopMeasuring?.();
+        stopReserving?.();
+      };
     },
-    [measureArea],
+    [measureArea, reserveInset],
   );
   const [preference, setPreference] = usePersistentState(
     ROW_PEEK_STORAGE_KEY,
@@ -131,6 +143,28 @@ function PeekFrame({ peek, rowId }: { peek: RowPeek; rowId: string }) {
           onClick={peek.close}
         >
           <PanelRightCloseIcon />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label={t('previous')}
+          title={t('previousHint')}
+          data-testid="row-peek-previous"
+          disabled={peek.previous === null}
+          onClick={() => peek.step('previous')}
+        >
+          <ChevronUpIcon />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label={t('next')}
+          title={t('nextHint')}
+          data-testid="row-peek-next"
+          disabled={peek.next === null}
+          onClick={() => peek.step('next')}
+        >
+          <ChevronDownIcon />
         </Button>
         <Button
           variant="ghost"
@@ -181,6 +215,43 @@ function useAreaWidth(): [number, (node: HTMLElement | null) => (() => void) | u
     return () => observer.disconnect();
   }, []);
   return [width, measure];
+}
+
+/** The custom property the page under the panel reads its right-hand room from. */
+export const ROW_PEEK_INSET_PROPERTY = '--row-peek-inset';
+
+/**
+ * Gives the page under the panel the panel's width as room on its right
+ * (issue #332): the property is set on the area the panel lies over and read
+ * by the page's wrapper in `DocumentView`, so a table scrolls its last
+ * columns out from under the panel and a centred page centres itself in what
+ * is left. Written to the DOM rather than through state: the page underneath,
+ * editor and table included, is not re-rendered for it, not even while the
+ * panel's width is dragged. Nothing on a phone, where the panel covers all.
+ */
+function useReservedInset(
+  isMobile: boolean,
+): (node: HTMLElement | null) => (() => void) | undefined {
+  return React.useCallback(
+    (node: HTMLElement | null) => {
+      const area = node?.parentElement;
+      if (node === null || area === null || area === undefined) return undefined;
+      const update = (): void => {
+        const width = node.offsetWidth;
+        const room = isMobile || width >= area.clientWidth ? 0 : width;
+        area.style.setProperty(ROW_PEEK_INSET_PROPERTY, `${room}px`);
+      };
+      update();
+      const observer = new ResizeObserver(update);
+      observer.observe(node);
+      observer.observe(area);
+      return () => {
+        observer.disconnect();
+        area.style.removeProperty(ROW_PEEK_INSET_PROPERTY);
+      };
+    },
+    [isMobile],
+  );
 }
 
 /**

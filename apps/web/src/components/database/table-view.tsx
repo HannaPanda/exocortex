@@ -48,7 +48,7 @@ import { COLUMN_KEY_ATTRIBUTE, fittedColumnWidth, measureColumnCells } from './c
 import { type ColumnSortControls, TitleColumnHeader } from './column-sort';
 import { PropertyMenu } from './property-menu';
 import { RowHandle, type RowHandleActions } from './row-handle';
-import { PEEK_TRIGGER_ATTRIBUTE, useRowPeek } from './row-peek';
+import { PEEK_TRIGGER_ATTRIBUTE, useRowPeek, useRowPeekOrder } from './row-peek';
 import {
   clampColumnWidth,
   columnWidthOf,
@@ -134,6 +134,12 @@ export function TableView({
   // A row opens beside the table, as its page (issue #239); outside a
   // document view there is no panel, and it opens as the whole page instead.
   const peek = useRowPeek();
+  // The panel steps through the rows as this table lists them (issue #332).
+  const rowOrder = React.useMemo(
+    () => (rowsQuery.data?.rows ?? NO_ROWS).map((row) => row.document.id),
+    [rowsQuery.data],
+  );
+  useRowPeekOrder(rowOrder);
   const openRow = React.useCallback(
     (rowId: string, options?: { selectTitle?: boolean }): void => {
       if (peek !== null) peek.open(rowId, options);
