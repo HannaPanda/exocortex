@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { createPage, requireSeedCredentials } from '../support/fixtures';
+import { createPage, requireSeedCredentials, workspaceIdFrom } from '../support/fixtures';
 import { storageStatePath } from '../support/global-setup';
 
 // Issue #298: the big search behind `Strg+K`.
@@ -36,5 +36,29 @@ test.describe('search area', () => {
     const results = page.getByTestId('saved-query-results');
     await expect(results).toContainText(`Liste ${marker}`, { timeout: 15_000 });
     await expect(results).not.toContainText('Nebenseite');
+  });
+
+  test('keeps the words and marks the hit opened last on the way back', async ({ page }) => {
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    const marker = `zurueck${Date.now().toString(36)}`;
+    const documentId = await createPage(page, `Ziel ${marker}`);
+
+    await page.goto(`/arbeitsbereich/${workspaceIdFrom(page)}/suche`);
+    await page.getByTestId('saved-query-text').fill(marker);
+    await page.getByTestId('saved-query-text-mode').click();
+    await page.getByRole('option', { name: 'nur im Titel' }).click();
+    // The words travel into the address, so the history entry names them.
+    await expect(page).toHaveURL(new RegExp(`\\?q=${marker}$`));
+
+    await page.getByTestId(`saved-query-hit-${documentId}`).click();
+    await page.waitForURL(new RegExp(`/seite/${documentId}$`));
+    await page.goBack();
+
+    await expect(page.getByTestId('saved-query-text')).toHaveValue(marker);
+    await expect(page.getByTestId('saved-query-text-mode')).toContainText('nur im Titel');
+    const hit = page.getByTestId(`saved-query-hit-${documentId}`);
+    await expect(hit).toHaveAttribute('data-last-opened', 'true');
+    await expect(hit).toContainText('zuletzt geöffnet');
   });
 });

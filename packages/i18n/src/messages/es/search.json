@@ -117,7 +117,8 @@
     "inTrash": "en la papelera",
     "columnPage": "Página",
     "columnPath": "Ubicación",
-    "columnUpdated": "Modificado"
+    "columnUpdated": "Modificado",
+    "lastOpened": "abierto recientemente"
   },
   "command": {
     "groupPage": "Esta página",

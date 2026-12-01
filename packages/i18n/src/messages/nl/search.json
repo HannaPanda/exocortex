@@ -117,7 +117,8 @@
     "inTrash": "in de prullenbak",
     "columnPage": "Pagina",
     "columnPath": "Locatie",
-    "columnUpdated": "Gewijzigd"
+    "columnUpdated": "Gewijzigd",
+    "lastOpened": "onlangs geopend"
   },
   "command": {
     "groupPage": "Deze pagina",

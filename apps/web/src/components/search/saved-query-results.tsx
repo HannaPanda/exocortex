@@ -29,6 +29,24 @@ export interface SavedQueryResultsProps {
   /** Shown instead of the list when there is nothing. */
   emptyDescription?: string;
   className?: string;
+  /** The hit opened last from here, marked so the way back finds it (issue #298). */
+  lastOpenedId?: string | null;
+  /** Told which hit is being opened, before the link navigates. */
+  onOpen?: (documentId: string) => void;
+}
+
+interface HitProps {
+  hit: SavedQueryHit;
+  display: SavedQueryDisplay;
+  last: boolean;
+  onOpen?: (documentId: string) => void;
+}
+
+/** The marker on the hit opened last: a word as well as a tint, so it is not colour alone. */
+function LastOpened({ last }: { last: boolean }) {
+  const t = useTranslations('search.results');
+  if (!last) return null;
+  return <span className="text-xs text-muted-foreground">{t('lastOpened')}</span>;
 }
 
 /** The snippet arrives with `<mark>` around what matched; it is rendered as text. */
@@ -54,8 +72,23 @@ export function SavedQueryResults({
   truncated,
   emptyDescription,
   className,
+  lastOpenedId = null,
+  onOpen,
 }: SavedQueryResultsProps) {
   const t = useTranslations('search.results');
+  const container = React.useRef<HTMLDivElement | null>(null);
+  // Brought into view once per hit, so coming back to a long list lands on
+  // the hit and not at its top; a later re-render does not scroll again.
+  const scrolledTo = React.useRef<string | null>(null);
+  const shown = lastOpenedId !== null && hits.some((hit) => hit.documentId === lastOpenedId);
+  React.useEffect(() => {
+    if (!shown || scrolledTo.current === lastOpenedId) return;
+    scrolledTo.current = lastOpenedId;
+    container.current
+      ?.querySelector('[data-last-opened="true"]')
+      ?.scrollIntoView({ block: 'nearest' });
+  }, [lastOpenedId, shown]);
+
   if (hits.length === 0) {
     return (
       <EmptyState title={t('emptyTitle')} description={emptyDescription ?? t('emptyDescription')} />
@@ -63,22 +96,32 @@ export function SavedQueryResults({
   }
 
   return (
-    <div className={className} data-testid="saved-query-results">
+    <div ref={container} className={className} data-testid="saved-query-results">
       {display.layout === 'CARDS' ? (
         <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {hits.map((hit) => (
             <li key={hit.documentId}>
-              <HitCard hit={hit} display={display} />
+              <HitCard
+                hit={hit}
+                display={display}
+                last={hit.documentId === lastOpenedId}
+                onOpen={onOpen}
+              />
             </li>
           ))}
         </ul>
       ) : display.layout === 'TABLE' ? (
-        <HitTable hits={hits} display={display} />
+        <HitTable hits={hits} display={display} lastOpenedId={lastOpenedId} onOpen={onOpen} />
       ) : (
         <ul className="divide-y divide-border">
           {hits.map((hit) => (
             <li key={hit.documentId}>
-              <HitRow hit={hit} display={display} />
+              <HitRow
+                hit={hit}
+                display={display}
+                last={hit.documentId === lastOpenedId}
+                onOpen={onOpen}
+              />
             </li>
           ))}
         </ul>
@@ -91,14 +134,19 @@ export function SavedQueryResults({
   );
 }
 
-function HitRow({ hit, display }: { hit: SavedQueryHit; display: SavedQueryDisplay }) {
+function HitRow({ hit, display, last, onOpen }: HitProps) {
   const t = useTranslations('search.results');
   const updatedLabel = useUpdatedLabel();
   return (
     <Link
       href={documentHref(hit.workspaceId, hit.documentId, hit.type)}
       data-testid={`saved-query-hit-${hit.documentId}`}
-      className="flex items-start gap-2 rounded-md px-2 py-2 hover:bg-accent/60"
+      data-last-opened={last ? 'true' : undefined}
+      onClick={() => onOpen?.(hit.documentId)}
+      className={cn(
+        'flex items-start gap-2 rounded-md px-2 py-2 hover:bg-accent/60',
+        last && 'bg-accent/60',
+      )}
     >
       <DocumentIcon
         icon={hit.icon}
@@ -117,6 +165,7 @@ function HitRow({ hit, display }: { hit: SavedQueryHit; display: SavedQueryDispl
           {hit.archivedAt === null ? null : (
             <span className="text-xs text-muted-foreground">{t('inTrash')}</span>
           )}
+          <LastOpened last={last} />
         </span>
         {display.showPath ? (
           <span className="block truncate text-xs text-muted-foreground">
@@ -133,16 +182,19 @@ function HitRow({ hit, display }: { hit: SavedQueryHit; display: SavedQueryDispl
   );
 }
 
-function HitCard({ hit, display }: { hit: SavedQueryHit; display: SavedQueryDisplay }) {
+function HitCard({ hit, display, last, onOpen }: HitProps) {
   const t = useTranslations('search.results');
   const updatedLabel = useUpdatedLabel();
   return (
     <Link
       href={documentHref(hit.workspaceId, hit.documentId, hit.type)}
       data-testid={`saved-query-hit-${hit.documentId}`}
+      data-last-opened={last ? 'true' : undefined}
+      onClick={() => onOpen?.(hit.documentId)}
       className={cn(
         'flex h-full flex-col gap-1 rounded-md border border-border p-3',
         'hover:border-primary/40 hover:bg-accent/40',
+        last && 'border-primary/40 bg-accent/40',
       )}
     >
       <span className="flex items-center gap-2">
@@ -153,6 +205,7 @@ function HitCard({ hit, display }: { hit: SavedQueryHit; display: SavedQueryDisp
           className="shrink-0 text-muted-foreground"
         />
         <span className="min-w-0 flex-1 truncate font-medium">{hit.title}</span>
+        <LastOpened last={last} />
       </span>
       {display.showPath ? (
         <span className="truncate text-xs text-muted-foreground">
@@ -176,9 +229,13 @@ function HitCard({ hit, display }: { hit: SavedQueryHit; display: SavedQueryDisp
 function HitTable({
   hits,
   display,
+  lastOpenedId,
+  onOpen,
 }: {
   hits: readonly SavedQueryHit[];
   display: SavedQueryDisplay;
+  lastOpenedId: string | null;
+  onOpen?: (documentId: string) => void;
 }) {
   const t = useTranslations('search.results');
   const updatedLabel = useUpdatedLabel();
@@ -204,11 +261,19 @@ function HitTable({
         </thead>
         <tbody className="divide-y divide-border">
           {hits.map((hit) => (
-            <tr key={hit.documentId} className="hover:bg-accent/40">
+            <tr
+              key={hit.documentId}
+              className={cn(
+                'hover:bg-accent/40',
+                hit.documentId === lastOpenedId && 'bg-accent/40',
+              )}
+            >
               <td className="px-3 py-2">
                 <Link
                   href={documentHref(hit.workspaceId, hit.documentId, hit.type)}
                   data-testid={`saved-query-hit-${hit.documentId}`}
+                  data-last-opened={hit.documentId === lastOpenedId ? 'true' : undefined}
+                  onClick={() => onOpen?.(hit.documentId)}
                   className="flex items-center gap-2"
                 >
                   <DocumentIcon
@@ -218,6 +283,7 @@ function HitTable({
                     className="shrink-0 text-muted-foreground"
                   />
                   <span className="min-w-0 truncate">{hit.title}</span>
+                  <LastOpened last={hit.documentId === lastOpenedId} />
                 </Link>
               </td>
               {display.showPath ? (

@@ -52,6 +52,7 @@ import {
 
 import { SavedQueryBuilder } from './saved-query-builder';
 import { SavedQueryResults } from './saved-query-results';
+import { useSearchMemory } from './search-memory';
 
 /**
  * The search area (issue #74).
@@ -93,6 +94,13 @@ export function SavedQueryPage({ workspaceId, savedQueryId }: SavedQueryPageProp
       : EMPTY_SAVED_QUERY_DEFINITION,
   );
   const [display, setDisplay] = React.useState<SavedQueryDisplay>(DEFAULT_SAVED_QUERY_DISPLAY);
+  const { lastOpenedId, markOpened } = useSearchMemory({
+    workspaceId,
+    savedQueryId,
+    carried,
+    definition,
+    setDefinition,
+  });
   const [saveOpen, setSaveOpen] = React.useState(false);
   const [confirmDelete, setConfirmDelete] = React.useState(false);
 
@@ -202,7 +210,13 @@ export function SavedQueryPage({ workspaceId, savedQueryId }: SavedQueryPageProp
         />
       )}
 
-      <ResultsSection preview={preview} display={display} worthRunning={worthRunning} />
+      <ResultsSection
+        preview={preview}
+        display={display}
+        worthRunning={worthRunning}
+        lastOpenedId={lastOpenedId}
+        onOpen={markOpened}
+      />
 
       <SaveDialog
         open={saveOpen}
@@ -308,10 +322,14 @@ function ResultsSection({
   preview,
   display,
   worthRunning,
+  lastOpenedId,
+  onOpen,
 }: {
   preview: UseQueryResult<SavedQueryResultsResponse>;
   display: SavedQueryDisplay;
   worthRunning: boolean;
+  lastOpenedId: string | null;
+  onOpen: (documentId: string) => void;
 }) {
   const t = useTranslations('search.page');
   return (
@@ -342,6 +360,8 @@ function ResultsSection({
           hits={preview.data.results}
           display={display}
           truncated={preview.data.truncated}
+          lastOpenedId={lastOpenedId}
+          onOpen={onOpen}
         />
       )}
     </section>

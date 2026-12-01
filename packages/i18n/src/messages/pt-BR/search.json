@@ -117,7 +117,8 @@
     "inTrash": "na lixeira",
     "columnPage": "Página",
     "columnPath": "Local",
-    "columnUpdated": "Modificado"
+    "columnUpdated": "Modificado",
+    "lastOpened": "aberto recentemente"
   },
   "command": {
     "groupPage": "Esta página",

@@ -117,7 +117,8 @@
     "inTrash": "w koszu",
     "columnPage": "Strona",
     "columnPath": "Lokalizacja",
-    "columnUpdated": "Zmodyfikowano"
+    "columnUpdated": "Zmodyfikowano",
+    "lastOpened": "ostatnio otwarte"
   },
   "command": {
     "groupPage": "Ta strona",

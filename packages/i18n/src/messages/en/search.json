@@ -117,7 +117,8 @@
     "inTrash": "in trash",
     "columnPage": "Page",
     "columnPath": "Location",
-    "columnUpdated": "Updated"
+    "columnUpdated": "Updated",
+    "lastOpened": "last opened"
   },
   "command": {
     "groupPage": "This page",

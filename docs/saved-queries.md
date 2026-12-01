@@ -117,6 +117,12 @@ every page view.
 - The slash menu's "Gespeicherte Suche einbetten" inserts the block; its node
   view is `apps/web/src/components/search/saved-query-node-view.tsx`.
 
+The search area remembers per tab (`search-memory.ts`, `sessionStorage`, #298):
+the unsaved definition and the hit clicked last, restored after mounting and
+mirrored into `?q=`, so going back to it finds the question and marks the hit
+("zuletzt geöffnet"). Words arriving as `?q=` win over a different remembered
+question.
+
 Both pages run the _local_ definition rather than the stored one, so editing a
 filter changes the list under it immediately and "Änderungen speichern" stores
 exactly what is on screen.

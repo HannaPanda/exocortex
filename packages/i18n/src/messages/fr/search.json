@@ -117,7 +117,8 @@
     "inTrash": "dans la corbeille",
     "columnPage": "Page",
     "columnPath": "Emplacement",
-    "columnUpdated": "Modifié"
+    "columnUpdated": "Modifié",
+    "lastOpened": "dernière ouverture"
   },
   "command": {
     "groupPage": "Cette page",

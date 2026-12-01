@@ -117,7 +117,8 @@
     "inTrash": "im Papierkorb",
     "columnPage": "Seite",
     "columnPath": "Ort",
-    "columnUpdated": "Geändert"
+    "columnUpdated": "Geändert",
+    "lastOpened": "zuletzt geöffnet"
   },
   "command": {
     "groupPage": "Diese Seite",
