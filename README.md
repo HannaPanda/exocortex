@@ -269,6 +269,9 @@ What is deliberately still missing is listed under
 - a checklist for big tasks: the built-in AI writes its plan as a short
   list above its answer and ticks the steps off live while it works; the
   list stays in the chat afterwards (`exo_chat_checklist`, ADR-104)
+- an AI answer into a page with one click: the plus under an answer puts it
+  into the page beside the chat at the cursor, formatted and undoable like
+  typing; without a page it becomes a new page (issue #308)
 - working states of delegated work: the plan, what is done and left,
   assumptions, findings and the pages made, recorded by the agent after each
   step and by eXocortex when work waits on a person or a run ends unfinished;

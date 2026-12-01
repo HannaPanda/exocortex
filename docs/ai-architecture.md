@@ -429,6 +429,25 @@ state (ADR-004/005) where a conversation is an append-only list of rows, and
   is closing the panel, as before. No tool comes with it: the start uses
   `POST /api/ai/conversations` and `POST …/messages`, whose exemption below
   still holds, and the layout is not a capability.
+- **An answer into a page (issue #308).** Under each finished answer
+  (`answer-actions.tsx`, beside copying) a plus puts the answer into the page
+  beside the chat. The editor offers itself through
+  `PageInsertTargetsProvider` (`page-insert.tsx`, in the shell, keyed by page
+  so a row opened beside its database never stands in for the route's page);
+  `AnswerInsertTarget` in `components/editor` parses the Markdown with the
+  canonical parser into nodes with fresh block ids and inserts them in one
+  editor transaction, which is one Yjs update of the open session (ADR-016),
+  so Strg+Z takes it back and Markdown never becomes the state (ADR-007). It
+  lands behind the top-level block the cursor stands in (an empty line is
+  taken over), or at the end while the reader has not been in the text. A
+  page the reader may only read (ADR-092) and an open page without text (a
+  database, a project) keep the button, `aria-disabled` with the reason. A
+  chat without a page makes a new page at the top of the chat's workspace
+  through `POST /api/workspaces/:id/import/markdown`, the route
+  `exo_page_create` uses, and shows its link; a leading heading becomes the
+  title, else the chat's. The palette offers the newest answer as "Letzte
+  KI-Antwort in die Seite einfügen". No route and no tool: an agent writes a
+  page itself, and the built-in AI writes with its page tools.
 - **On the agent surfaces.** `exo_chat_list`, `exo_chat_search` and
   `exo_chat_read` (`packages/mcp-tools/src/tools/chats.ts`), all read-only. The
   catalogue's blanket exemption for `/api/ai/conversations*` was narrowed to the
