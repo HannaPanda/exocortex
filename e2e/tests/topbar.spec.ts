@@ -270,6 +270,30 @@ test.describe('Topbar auf breitem Schirm', () => {
   });
 
   /**
+   * Das Logo ist ein echter Link (issue #307): auf die Startseite des
+   * Arbeitsbereichs, in dem man ist, und außerhalb eines Arbeitsbereichs auf
+   * den, in dem dieser Browser zuletzt war. Ein Link, damit Mittelklick und
+   * Strg + Klick einen neuen Tab öffnen.
+   */
+  test('das Logo führt zur Startseite des Arbeitsbereichs', async ({ page }) => {
+    await openWorkspace(page);
+    const workspacePath = new URL(page.url()).pathname.match(/^\/arbeitsbereich\/[a-z0-9]+/)?.[0];
+    expect(workspacePath).toBeDefined();
+
+    const home = page.getByRole('link', { name: 'eXocortex: Startseite des Arbeitsbereichs' });
+    await expect(home).toBeVisible();
+    await expect(home).toHaveAttribute('href', workspacePath ?? '');
+
+    await page.getByTestId('open-global-menu').click();
+    await page.getByTestId('menu-open-features').click();
+    await page.waitForURL(/\/hilfe$/);
+
+    await expect(home).toHaveAttribute('href', '/arbeitsbereich');
+    await home.click();
+    await page.waitForURL((url) => url.pathname === workspacePath, { timeout: 30_000 });
+  });
+
+  /**
    * Die Kopfzeile kostet auf dem Weg in den Text nur noch eine Handvoll
    * Tabstopps. Vorher waren es sechzehn, und jeder davon stand zwischen dem
    * Sprungziel und der Seite.

@@ -47,6 +47,7 @@ import { useDatabaseRealtime } from './database-realtime';
 import { useDelegatedWorkRealtime } from './delegated-work-realtime';
 import { DocumentSessionProvider } from './document-session';
 import { JobProgressIndicator } from './job-progress';
+import { rememberWorkspace } from './last-workspace';
 import { PageTree } from './page-tree';
 import {
   CONTEXT_DEFAULT,
@@ -216,6 +217,11 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     if (workspaceId !== null) subscribe(workspaceId);
   }, [subscribe, workspaceId]);
+
+  // Where the logo and `/arbeitsbereich` lead next time (issue #307).
+  React.useEffect(() => {
+    if (workspaceId !== null) rememberWorkspace(workspaceId);
+  }, [workspaceId]);
 
   useDocumentTreeRealtime(workspaceId);
 

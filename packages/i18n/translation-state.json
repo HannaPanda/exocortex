@@ -24984,6 +24984,10 @@
       "source": "0f147b88be931234",
       "output": "cc125f840e337161"
     },
+    "shell.topbar.home": {
+      "source": "a534f449ff8db20e",
+      "output": "2255b48d05072d45"
+    },
     "shell.topbar.search": {
       "source": "dd097e77dd737a2a",
       "output": "49c266baaaa70981"
@@ -52885,6 +52889,10 @@
     "shell.topbar.captureTooltip": {
       "source": "0f147b88be931234",
       "output": "dc35b9f82499aff4"
+    },
+    "shell.topbar.home": {
+      "source": "a534f449ff8db20e",
+      "output": "daf220fccf87ac3a"
     },
     "shell.topbar.search": {
       "source": "dd097e77dd737a2a",
@@ -80788,6 +80796,10 @@
       "source": "0f147b88be931234",
       "output": "f97d69cf4c94a04b"
     },
+    "shell.topbar.home": {
+      "source": "a534f449ff8db20e",
+      "output": "a8ff5b15b290e7c8"
+    },
     "shell.topbar.search": {
       "source": "dd097e77dd737a2a",
       "output": "733d1c742675f537"
@@ -108689,6 +108701,10 @@
     "shell.topbar.captureTooltip": {
       "source": "0f147b88be931234",
       "output": "ce4d56dbccd8c89e"
+    },
+    "shell.topbar.home": {
+      "source": "a534f449ff8db20e",
+      "output": "6c1771c020980c79"
     },
     "shell.topbar.search": {
       "source": "dd097e77dd737a2a",
@@ -136592,6 +136608,10 @@
       "source": "0f147b88be931234",
       "output": "eafd959f7fa48c55"
     },
+    "shell.topbar.home": {
+      "source": "a534f449ff8db20e",
+      "output": "96d2e71c2d8332ba"
+    },
     "shell.topbar.search": {
       "source": "dd097e77dd737a2a",
       "output": "5d33a9ac30b91d99"
@@ -164494,6 +164514,10 @@
       "source": "0f147b88be931234",
       "output": "2661c96cf9681e4a"
     },
+    "shell.topbar.home": {
+      "source": "a534f449ff8db20e",
+      "output": "869053cc4d15c95e"
+    },
     "shell.topbar.search": {
       "source": "dd097e77dd737a2a",
       "output": "dcef96697b8a7e9d"
@@ -192395,6 +192419,10 @@
     "shell.topbar.captureTooltip": {
       "source": "0f147b88be931234",
       "output": "dc35b9f82499aff4"
+    },
+    "shell.topbar.home": {
+      "source": "a534f449ff8db20e",
+      "output": "6da6b347c2730a19"
     },
     "shell.topbar.search": {
       "source": "dd097e77dd737a2a",

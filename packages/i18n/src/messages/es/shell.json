@@ -11,6 +11,7 @@
     "resizeHint": "Arrastra para cambiar el ancho, haz doble clic para restablecerlo"
   },
   "topbar": {
+    "home": "eXocortex: Inicio del espacio de trabajo",
     "toggleNavigation": "Mostrar u ocultar navegación",
     "toggleNavigationTooltip": "Navegación (Ctrl + B)",
     "search": "Buscar",

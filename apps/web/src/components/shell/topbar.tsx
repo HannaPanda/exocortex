@@ -1,6 +1,7 @@
 'use client';
 
 import { InboxIcon, PanelLeftIcon, PanelRightIcon, SearchIcon } from 'lucide-react';
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
@@ -89,7 +90,19 @@ export function Topbar({
           other item here is either the way into something or a piece of
           state; this one says which application you are in, which the tab
           title already says. So it is the one that waits for room. */}
-      <ExocortexWordmark className="mr-1 hidden h-7 max-h-[28px] shrink-0 lg:block" />
+      {/* A real link to the start page of the workspace this is (issue #307),
+          so a middle click or Strg + click opens it in a new tab. Outside a
+          workspace it goes to `/arbeitsbereich`, which opens the one this
+          browser was in last. The lockup's own text is not readable, so the
+          link carries the name. */}
+      <Link
+        href={workspaceId === null ? '/arbeitsbereich' : `/arbeitsbereich/${workspaceId}`}
+        aria-label={t('home')}
+        data-testid="topbar-home"
+        className="mr-1 hidden shrink-0 rounded-sm focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none lg:block"
+      >
+        <ExocortexWordmark aria-hidden="true" className="h-7 max-h-[28px]" />
+      </Link>
 
       {/* Only where there is a navigation to show. Outside a workspace the
           sidebar is not rendered at all, so the toggle stood there offering

@@ -11,6 +11,7 @@
     "resizeHint": "Glisse pour redimensionner, double-clique pour réinitialiser"
   },
   "topbar": {
+    "home": "eXocortex : Accueil de l’espace de travail",
     "toggleNavigation": "Afficher/masquer la navigation",
     "toggleNavigationTooltip": "Navigation (Ctrl + B)",
     "search": "Rechercher",

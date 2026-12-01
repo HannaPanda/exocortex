@@ -11,6 +11,7 @@
     "resizeHint": "Trascina per modificare la larghezza, fai doppio clic per ripristinarla"
   },
   "topbar": {
+    "home": "eXocortex: Pagina iniziale dell’area di lavoro",
     "toggleNavigation": "Mostra/nascondi navigazione",
     "toggleNavigationTooltip": "Navigazione (Ctrl + B)",
     "search": "Cerca",

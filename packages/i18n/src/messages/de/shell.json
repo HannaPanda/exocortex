@@ -11,6 +11,7 @@
     "resizeHint": "Ziehen ändert die Breite, ein Doppelklick setzt sie zurück"
   },
   "topbar": {
+    "home": "eXocortex: Startseite des Arbeitsbereichs",
     "toggleNavigation": "Navigation ein-/ausblenden",
     "toggleNavigationTooltip": "Navigation (Strg + B)",
     "search": "Suchen",

@@ -11,6 +11,7 @@
     "resizeHint": "Sleep om de breedte aan te passen, dubbelklik om te herstellen"
   },
   "topbar": {
+    "home": "eXocortex: Startpagina van de werkruimte",
     "toggleNavigation": "Navigatie in-/uitklappen",
     "toggleNavigationTooltip": "Navigatie (Ctrl + B)",
     "search": "Zoeken",

@@ -10,6 +10,8 @@ import { Button, EmptyState, ErrorState, LoadingState } from '@exocortex/ui';
 import { settingsAddress, settingsRequestOf } from '@/components/settings-dialog/sections';
 import { useCreateWorkspace, useWorkspaces } from '@/lib/api/workspace-queries';
 
+import { pickLandingWorkspace, rememberedWorkspace } from './last-workspace';
+
 /** Resolves the workspace to open, or offers to create the first one. */
 export function WorkspaceLanding() {
   const t = useTranslations('shell.workspaceLanding');
@@ -21,7 +23,12 @@ export function WorkspaceLanding() {
   const carried = request.open ? (request.section ?? '') : null;
 
   React.useEffect(() => {
-    const first = workspaces.data?.[0];
+    // The one this browser was in last, else the first in the person's own
+    // order (issue #307).
+    const first =
+      workspaces.data === undefined
+        ? undefined
+        : pickLandingWorkspace(workspaces.data, rememberedWorkspace());
     // The settings dialog rides along (issue #279): the old settings pages
     // send a browser here with `?einstellungen=…`, and it should open over
     // the workspace this lands in rather than be dropped on the way.
