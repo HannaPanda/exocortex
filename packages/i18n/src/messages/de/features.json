@@ -1016,6 +1016,15 @@
     },
     "where": "Im KI-Bereich neben jeder Seite. Die beiden Knöpfe erscheinen unten rechts im Chat, sobald du nach oben gescrollt hast."
   },
+  "chat-seitenlinks": {
+    "title": "Eine Seite, die die KI angelegt hat, direkt aus der Antwort öffnen",
+    "summary": "Legt die KI eine Seite an oder schreibt in eine, steht ihr Name in der Antwort als Link. Ein Klick öffnet die Seite gleich hier in eXocortex, ohne neuen Tab.",
+    "details": {
+      "p1": "Die Werkzeuge, mit denen die KI eine Seite oder eine Seite aus einer Vorlage anlegt oder eine Seite schreibt, geben ihr den Link auf diese Seite fertig mit, und die KI übernimmt ihn in ihre Antwort. Der Link führt über die Adresse der Seite, nicht über ihren Titel: zwei Seiten mit demselben Namen werden deshalb nie verwechselt.",
+      "p2": "Ein Link auf eine Seite dieser Installation öffnet sich im selben Tab, so wie ein Klick in der Navigation. Links auf andere Adressen im Netz öffnen weiter einen neuen Tab. Ob du die Seite öffnen darfst, entscheidet wie immer die Seite selbst. Verweise in doppelten eckigen Klammern bleiben im Chat reiner Text."
+    },
+    "where": "In jeder Antwort im KI-Chat, nachdem die KI eine Seite angelegt oder geändert hat."
+  },
   "chat-am-antwortanfang": {
     "title": "Eine Antwort von ihrem Anfang an lesen",
     "summary": "Statt mit der wachsenden Antwort mitzulaufen, kann der KI-Chat am Anfang der Antwort stehen bleiben: deine Frage rückt einmal nach oben, und die Antwort wächst nach unten weiter, ohne dass du zurückscrollen musst.",

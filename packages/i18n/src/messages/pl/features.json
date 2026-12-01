@@ -1016,6 +1016,15 @@
     },
     "where": "W panelu AI obok każdej strony. Oba przyciski pojawiają się w prawym dolnym rogu czatu, gdy tylko przewiniesz w górę."
   },
+  "chat-seitenlinks": {
+    "title": "Otwieranie strony utworzonej przez AI bezpośrednio z odpowiedzi",
+    "summary": "Gdy AI tworzy stronę lub w niej pisze, jej nazwa pojawia się w odpowiedzi jako link. Jedno kliknięcie otwiera stronę od razu tutaj w eXocortex, bez nowej karty.",
+    "details": {
+      "p1": "Narzędzia, za pomocą których AI tworzy stronę lub stronę z szablonu albo pisze stronę, przekazują jej gotowy link do tej strony, a AI umieszcza go w swojej odpowiedzi. Link prowadzi przez adres strony, a nie jej tytuł: dzięki temu dwie strony o tej samej nazwie nigdy nie zostaną pomylone.",
+      "p2": "Link do strony w tej instalacji otwiera się w tej samej karcie, tak jak kliknięcie w nawigacji. Linki do innych adresów w sieci nadal otwierają nową kartę. O tym, czy możesz otworzyć stronę, decyduje jak zwykle sama strona. Odnośniki w podwójnych nawiasach kwadratowych pozostają na czacie zwykłym tekstem."
+    },
+    "where": "W każdej odpowiedzi na czacie AI po tym, jak AI utworzy lub zmieni stronę."
+  },
   "chat-am-antwortanfang": {
     "title": "Czytanie odpowiedzi od samego początku",
     "summary": "Zamiast przewijać ekran wraz z pojawiającym się tekstem, czat AI może pozostać na początku odpowiedzi: twoje pytanie przesuwa się raz na samą górę, a odpowiedź rozwija się w dół, bez konieczności przewijania z powrotem.",

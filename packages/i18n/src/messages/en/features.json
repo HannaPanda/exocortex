@@ -1016,6 +1016,15 @@
     },
     "where": "In the AI pane next to every page. The two buttons appear in the bottom right of the chat as soon as you scroll up."
   },
+  "chat-seitenlinks": {
+    "title": "Open a page created by the AI directly from the response",
+    "summary": "When the AI creates a page or writes to one, its name appears as a link in the response. One click opens the page right here in eXocortex, without a new tab.",
+    "details": {
+      "p1": "The tools the AI uses to create a page, create a page from a template, or write a page provide it with the ready-made link to that page, and the AI includes it in its response. The link points to the page’s address, not its title: two pages with the same name will therefore never be mixed up.",
+      "p2": "A link to a page on this deployment opens in the same tab, just like clicking in the navigation. Links to other addresses on the web still open a new tab. Whether you are allowed to open the page is determined by the page itself, as always. References in double brackets remain plain text in the chat."
+    },
+    "where": "In any response in the AI chat after the AI has created or modified a page."
+  },
   "chat-am-antwortanfang": {
     "title": "Read an answer from its start",
     "summary": "Instead of auto-scrolling with the growing answer, the AI chat can stay at the beginning of the answer: your question moves to the top once, and the answer grows downwards without you having to scroll back.",

@@ -1016,6 +1016,15 @@
     },
     "where": "Dans le panneau de l’IA à côté de chaque page. Les deux boutons apparaissent en bas à droite du chat dès que tu as scrollé vers le haut."
   },
+  "chat-seitenlinks": {
+    "title": "Ouvrir une page créée par l’IA directement depuis la réponse",
+    "summary": "Si l’IA crée une page ou écrit dedans, son nom apparaît sous forme de lien dans la réponse. Un clic ouvre la page directement ici dans eXocortex, sans nouvel onglet.",
+    "details": {
+      "p1": "Les outils permettant à l’IA de créer une page, de créer une page à partir d’un modèle ou d’écrire une page lui fournissent directement le lien vers cette page, et l’IA l’intègre dans sa réponse. Le lien repose sur l’adresse de la page et non sur son titre : deux pages portant le même nom ne sont donc jamais confondues.",
+      "p2": "Un lien vers une page de cette installation s’ouvre dans le même onglet, tout comme un clic dans le menu de navigation. Les liens vers d’autres adresses sur le web continuent d’ouvrir un nouvel onglet. Comme toujours, les droits d’accès de la page déterminent si tu peux l’ouvrir. Les références entre doubles crochets restent quant à elles du texte brut dans le chat."
+    },
+    "where": "Dans chaque réponse du chat de l’IA, après que l’IA a créé ou modifié une page."
+  },
   "chat-am-antwortanfang": {
     "title": "Lire une réponse depuis son début",
     "summary": "Au lieu de défiler avec la réponse en cours de génération, le chat IA peut rester au début de la réponse : ta question remonte une fois vers le haut, et la réponse s’étend vers le bas sans que tu aies besoin de remonter.",

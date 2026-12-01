@@ -1,9 +1,11 @@
 'use client';
 
 import { CheckIcon, CopyIcon } from 'lucide-react';
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
+import { parseDocumentAddress } from '@exocortex/contracts';
 import {
   highlightCode,
   type HighlightNode,
@@ -29,6 +31,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@exocortex/ui';
+
+import { useDocumentHrefs } from '@/lib/document-href-context';
 
 import { splitSettledMarkdown, stabilizeStreamingTail } from './streaming-markdown';
 
@@ -204,8 +208,10 @@ function renderInlineNode(node: ProseMirrorNode, key: string): React.ReactNode {
 /**
  * Renders one text run with its marks. `pruneForChat` already limited the
  * marks to `bold` / `italic` / `code` / `link` and sanitized every `href`, so
- * this only has to decide how a wiki reference (`wiki:`-scheme link) looks:
- * plain, inert text, never a clickable anchor. Making it navigable is #22.
+ * this only has to decide where a link leads: a wiki reference (`wiki:`-scheme
+ * link) stays plain, inert text, because a title is not an address (#22); a
+ * page of this deployment opens inside the application (issue #310); anything
+ * else opens in a new tab.
  */
 function renderText(node: ProseMirrorNode, key: string): React.ReactNode {
   const text = node.text ?? '';
@@ -228,6 +234,13 @@ function renderText(node: ProseMirrorNode, key: string): React.ReactNode {
     const href = typeof link.attrs?.href === 'string' ? link.attrs.href : '';
     if (href.startsWith(WIKI_LINK_SCHEME)) {
       return <WikiReference key={key}>{content}</WikiReference>;
+    }
+    if (parseDocumentAddress(href, null) !== null) {
+      return (
+        <PageLink key={key} href={href}>
+          {content}
+        </PageLink>
+      );
     }
     return (
       <a
@@ -611,6 +624,28 @@ export function ReadingMarkdown({ content, className }: { content: string; class
  * unreachable -- and that source is exactly what one would want to paste
  * onward, so a copy button ships alongside the renderer rather than later.
  */
+/**
+ * A link to a page of this deployment (issue #310): the address the page tools
+ * hand the model, `/arbeitsbereich/<ws>/seite/<id>`, opened in the same tab
+ * like every other page link. Only an in-app path counts (`appOrigin` null),
+ * so the decision is the same on the server and in the browser; an absolute
+ * address stays an external link. Inside the shared view the address is
+ * rewritten to `/geteilt/<id>` (issue #327). Whether the reader may open the
+ * page is the page's own answer, as for any address.
+ */
+function PageLink({ href, children }: { href: string; children: React.ReactNode }) {
+  const { rewrite } = useDocumentHrefs();
+  return (
+    <Link
+      href={rewrite(href)}
+      data-testid="chat-page-link"
+      className="text-primary-text underline underline-offset-2"
+    >
+      {children}
+    </Link>
+  );
+}
+
 /** A `[[page]]` reference: shown, not followed, because the chat has no page routes to resolve it against. */
 function WikiReference({ children }: { children: React.ReactNode }) {
   const t = useTranslations('ai.message');

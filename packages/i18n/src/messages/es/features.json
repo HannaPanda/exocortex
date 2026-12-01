@@ -1016,6 +1016,15 @@
     },
     "where": "En el panel de la IA junto a cada página. Ambos botones aparecen abajo a la derecha en el chat en cuanto te desplazas hacia arriba."
   },
+  "chat-seitenlinks": {
+    "title": "Abrir una página creada por la IA directamente desde la respuesta",
+    "summary": "Si la IA crea una página o escribe en ella, su nombre aparece en la respuesta como enlace. Un clic abre la página directamente aquí en eXocortex, sin abrir una pestaña nueva.",
+    "details": {
+      "p1": "Las herramientas con las que la IA crea una página o una página a partir de una plantilla, o escribe una página, ya le proporcionan el enlace a dicha página, y la IA lo incluye en su respuesta. El enlace funciona a través de la dirección de la página, no de su título: por eso nunca se confunden dos páginas con el mismo nombre.",
+      "p2": "Un enlace a una página de esta instalación se abre en la misma pestaña, igual que un clic en la navegación. Los enlaces a otras direcciones de la web siguen abriéndose en una pestaña nueva. Como siempre, el permiso para abrir la página lo determina la propia página. Las referencias entre corchetes dobles se mantienen como texto sin formato en el chat."
+    },
+    "where": "En cualquier respuesta del chat con la IA, después de que la IA haya creado o modificado una página."
+  },
   "chat-am-antwortanfang": {
     "title": "Leer una respuesta desde el principio",
     "summary": "En lugar de desplazarse con la respuesta a medida que crece, el chat de IA puede quedarse al principio de la respuesta: tu pregunta se desplaza una vez hacia arriba y la respuesta sigue creciendo hacia abajo, sin que tengas que volver a subir.",

@@ -229,3 +229,18 @@ describe('sanitizeLinkHref', () => {
     expect(sanitizeLinkHref('#abschnitt')).toBe('#abschnitt');
   });
 });
+
+describe('pruneForChat and a page address (issue #310)', () => {
+  it('keeps the link a page tool hands the model, title brackets unescaped', () => {
+    const markdown =
+      'Angelegt: [Reiseplan \\[Entwurf\\]](/arbeitsbereich/ws1234567/seite/doc123456).';
+    const pruned = pruneForChat(parseMarkdown(markdown, { assignBlockIds: false }).document);
+    const linked = pruned.content?.[0]?.content?.find((node) =>
+      node.marks?.some((mark) => mark.type === 'link'),
+    );
+    expect(linked?.text).toBe('Reiseplan [Entwurf]');
+    expect(linked?.marks?.find((mark) => mark.type === 'link')?.attrs?.href).toBe(
+      '/arbeitsbereich/ws1234567/seite/doc123456',
+    );
+  });
+});

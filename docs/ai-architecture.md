@@ -663,6 +663,22 @@ on every run, so a withdrawn share takes the page out of the next prompt.
 External agents get the same answer from `exo_page_resolve_link` with
 `address`.
 
+### Page links in an answer (issue #310)
+
+The other direction: when a run names a page it created or wrote, the name
+is a link. `exo_page_create`, `exo_page_write` and `exo_template_use` end
+their result with `pageLinkHint`
+(`packages/mcp-tools/src/tools/page-render.ts`), a ready Markdown link
+`[Titel](/arbeitsbereich/<ws>/seite/<id>)` with the title's brackets escaped;
+the whole-page write answer carries `workspaceId` and `title` for it. The
+chat formatting section of the system prompt tells the model to take that
+link over unchanged. `chat-markdown.tsx` renders a link whose `href` is an
+in-app page path (`parseDocumentAddress(href, null)`, so server and browser
+decide alike) as a `next/link` in the same tab, through `useDocumentHrefs`
+so the shared view rewrites it to `/geteilt/<id>`; every other link still
+opens a new tab, and `[[Titel]]` stays inert text. No title is ever looked
+up in the answer's text.
+
 ## Tool calling
 
 Conversation-backed runs (never the legacy `messages`-only path) can call the

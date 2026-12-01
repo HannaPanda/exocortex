@@ -1016,6 +1016,15 @@
     },
     "where": "In het AI-gedeelte naast elke pagina. De twee knoppen verschijnen rechtsonder in de chat zodra je omhoog hebt gescrold."
   },
+  "chat-seitenlinks": {
+    "title": "Een pagina die door de AI is aangemaakt direct vanuit het antwoord openen",
+    "summary": "Maakt de AI een pagina aan of bewerkt ze er een, dan verschijnt de naam als link in het antwoord. Een klik opent de pagina meteen hier in eXocortex, zonder nieuw tabblad.",
+    "details": {
+      "p1": "De tools waarmee de AI een pagina of een pagina op basis van een sjabloon aanmaakt of een pagina schrijft, geven direct de link naar die pagina mee, en de AI neemt deze over in het antwoord. De link verwijst via het adres van de pagina, niet via de titel: twee pagina’s met dezelfde naam worden daarom nooit met elkaar verward.",
+      "p2": "Een link naar een pagina van deze installatie opent in hetzelfde tabblad, net zoals een klik in de navigatie. Links naar andere adressen op het web openen nog steeds in een nieuw tabblad. Of je de pagina mag openen, bepaalt zoals altijd de pagina zelf. Verwijzingen tussen dubbele rechte haken blijven in de chat gewoon platte tekst."
+    },
+    "where": "In elk antwoord in de AI-chat nadat de AI een pagina heeft aangemaakt of gewijzigd."
+  },
   "chat-am-antwortanfang": {
     "title": "Een antwoord vanaf het begin lezen",
     "summary": "In plaats van mee te scrollen met het groeiende antwoord, kan de AI-chat aan het begin van het antwoord blijven staan: je vraag schuift eenmaal naar boven en het antwoord groeit naar beneden toe verder, zonder dat je terug hoeft te scrollen.",

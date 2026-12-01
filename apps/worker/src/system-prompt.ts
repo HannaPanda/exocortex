@@ -123,12 +123,18 @@ const CHAT_FORMATTING_SECTION = [
   'Antworten in diesem Chat werden als Markdown dargestellt, nicht nur als Klartext. ' +
     'Nutzbar sind: Absätze, **fett** und *kursiv*, `Inline-Code`, Codeblöcke mit ' +
     'Sprachangabe (werden farbig hervorgehoben wie im Editor), Aufzählungen und ' +
-    'nummerierte Listen, kleine Überschriften, Links (öffnen extern), Zitate mit `>` ' +
-    'und Tabellen.',
+    'nummerierte Listen, kleine Überschriften, Links (Adressen im Netz öffnen extern), ' +
+    'Zitate mit `>` und Tabellen.',
+  // Issue #310: the tools that create or write a page hand back this link
+  // ready made, and the chat opens it inside the application.
+  'Nennst du eine Seite, die du angelegt, geschrieben oder gelesen hast, dann als Link ' +
+    '`[Titel](/arbeitsbereich/<workspaceId>/seite/<documentId>)`: der Chat öffnet ihn in ' +
+    'eXocortex. Die Werkzeuge, die eine Seite anlegen oder schreiben, nennen diesen Link ' +
+    'fertig; übernimm ihn unverändert, statt ihn selbst zusammenzusetzen.',
   'Nicht dargestellt werden Bilder, Kästchen von Aufgabenlisten, Farbmarkierung, ' +
     'Unterstreichung, Spaltenlayout, eingebettete Datenbanken und rohes HTML. Verwende ' +
-    'diese hier nicht. Verweise der Form `[[Seite]]` bleiben reiner Text und werden ' +
-    'nicht anklickbar.',
+    'diese hier nicht. Verweise der Form `[[Seite]]` bleiben im Chat reiner Text und ' +
+    'werden nicht anklickbar; für eine Seite nimm den Link oben.',
 ].join('\n');
 
 const DOCUMENT_TYPE_LABEL: Record<DocumentType, string> = {
