@@ -499,6 +499,7 @@
       "suggestParent": "Locatie laten voorstellen",
       "suggestParentKeywords": "locatie voorstel voorstellen indelen waar hoort",
       "archive": "Pagina naar de prullenbak verplaatsen",
+      "archiveDatabase": "Database naar prullenbak verplaatsen",
       "archiveKeywords": "verwijderen archiveren prullenbak weghalen",
       "current": "huidig",
       "untitled": "Naamloos",
@@ -545,7 +546,15 @@
       "openAsPage": "Geopende regel als hele pagina openen",
       "openAsPageKeywords": "regel pagina volledig scherm hele pagina openen zijbalk voorvertoning peek",
       "close": "Zijbalk sluiten",
-      "closeKeywords": "zijbalk voorvertoning peek regel sluiten inklappen verbergen"
+      "closeKeywords": "zijbalk voorvertoning peek regel sluiten inklappen verbergen",
+      "copyLink": "Link naar geopende rij kopiëren",
+      "copyLinkKeywords": "rij link adres url kopiëren delen zijbalk",
+      "duplicate": "Geopende rij dupliceren",
+      "duplicateKeywords": "rij dupliceren kopie kopiëren verdubbelen zijbalk",
+      "move": "Geopende rij verplaatsen",
+      "moveKeywords": "rij verplaatsen verhuizen elders pagina zijbalk",
+      "trash": "Geopende rij naar prullenbak verplaatsen",
+      "trashKeywords": "rij verwijderen wissen prullenbak weggooien zijbalk"
     },
     "knowledgeMap": {
       "appearance": "Uiterlijk van de kenniskaart",
@@ -575,6 +584,9 @@
     "file": "Indelen …",
     "restore": "Herstellen",
     "actions": "Pagina-acties",
+    "databaseActions": "Database-acties",
+    "databaseLabel": "Database „{title}”",
+    "untitled": "Naamloos",
     "copyLink": "Link kopiëren",
     "linkCopied": "Link gekopieerd",
     "linkCopyFailed": "Kopiëren niet mogelijk",
@@ -586,9 +598,17 @@
     "render": "Publiceren als PDF …",
     "importMarkdown": "Markdown importeren",
     "archive": "Naar de prullenbak",
+    "archiveDatabase": "Database naar prullenbak",
     "aiWorking": "AI is hier nu bezig",
     "aiWorkingReading": "Een AI-run leest nu deze pagina. Er is niets vergrendeld, je kunt gewoon verder schrijven.",
     "aiWorkingWriting": "Een AI-run schrijft nu op deze pagina. Er is niets vergrendeld, je kunt gewoon verder schrijven."
+  },
+  "archiveConfirm": {
+    "untitled": "Naamloos",
+    "databaseTitle": "Database „{title}” naar de prullenbak verplaatsen?",
+    "databaseDescription": "{count, plural, =0 {De database heeft geen rijen.} one {De database en zijn # rij worden naar de prullenbak verplaatst.} other {De database en alle # rijen worden naar de prullenbak verplaatst.}} Van daaruit kun je ze herstellen.",
+    "databaseDescriptionUnknown": "De database en alle bijbehorende rijen worden naar de prullenbak verplaatst. Van daaruit kun je ze herstellen.",
+    "databaseConfirm": "Database naar prullenbak"
   },
   "documentTitleInput": {
     "label": "Paginatitel",

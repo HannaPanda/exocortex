@@ -317,6 +317,8 @@
     "resize": "Breedte van zijbalk",
     "resizeHint": "Sleep om de breedte aan te passen, dubbelklik om te herstellen",
     "openAsPage": "Als volledige pagina openen",
+    "menuLabel": "Rij „{title}“",
+    "trash": "Rij naar de prullenbak",
     "loading": "Rij wordt geladen",
     "unavailableTitle": "Rij niet beschikbaar",
     "unavailableDescription": "Deze rij bestaat niet meer of je hebt geen toestemming om hem te openen.",

@@ -317,6 +317,8 @@
     "resize": "Largura da barra lateral",
     "resizeHint": "Arraste para alterar a largura, clique duas vezes para redefinir",
     "openAsPage": "Abrir como página inteira",
+    "menuLabel": "Linha “{title}”",
+    "trash": "Mover linha para a lixeira",
     "loading": "Carregando linha",
     "unavailableTitle": "Linha não disponível",
     "unavailableDescription": "Esta linha não existe mais ou você não tem permissão para abri-la.",

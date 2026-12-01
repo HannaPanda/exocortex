@@ -499,6 +499,7 @@
       "suggestParent": "Sugerir local de destino",
       "suggestParentKeywords": "local de destino sugestão sugerir organizar onde pertence",
       "archive": "Mover página para a lixeira",
+      "archiveDatabase": "Mover banco de dados para a lixeira",
       "archiveKeywords": "excluir arquivar lixeira remover",
       "current": "atual",
       "untitled": "Sem título",
@@ -545,7 +546,15 @@
       "openAsPage": "Abrir linha aberta como página inteira",
       "openAsPageKeywords": "linha página tela cheia página inteira abrir barra lateral pré-visualização espiar peek",
       "close": "Fechar barra lateral",
-      "closeKeywords": "barra lateral pré-visualização espiar peek linha fechar recolher ocultar"
+      "closeKeywords": "barra lateral pré-visualização espiar peek linha fechar recolher ocultar",
+      "copyLink": "Copiar link da linha aberta",
+      "copyLinkKeywords": "linha link endereço url copiar compartilhar barra lateral",
+      "duplicate": "Duplicar linha aberta",
+      "duplicateKeywords": "linha duplicar cópia copiar barra lateral",
+      "move": "Mover linha aberta",
+      "moveKeywords": "linha mover transferir página barra lateral",
+      "trash": "Mover linha aberta para a lixeira",
+      "trashKeywords": "linha excluir remover lixeira descartar barra lateral"
     },
     "knowledgeMap": {
       "appearance": "Aparência do mapa de conhecimento",
@@ -575,6 +584,9 @@
     "file": "Organizar …",
     "restore": "Restaurar",
     "actions": "Ações da página",
+    "databaseActions": "Ações do banco de dados",
+    "databaseLabel": "Banco de dados “{title}”",
+    "untitled": "Sem título",
     "copyLink": "Copiar link",
     "linkCopied": "Link copiado",
     "linkCopyFailed": "Não foi possível copiar",
@@ -586,9 +598,17 @@
     "render": "Publicar como PDF …",
     "importMarkdown": "Importar Markdown",
     "archive": "Mover para a lixeira",
+    "archiveDatabase": "Mover banco de dados para a lixeira",
     "aiWorking": "A IA está trabalhando aqui agora",
     "aiWorkingReading": "Uma execução de IA está lendo esta página. Nada está bloqueado, você pode continuar escrevendo.",
     "aiWorkingWriting": "Uma execução de IA está escrevendo nesta página. Nada está bloqueado, você pode continuar escrevendo."
+  },
+  "archiveConfirm": {
+    "untitled": "Sem título",
+    "databaseTitle": "Mover o banco de dados “{title}” para a lixeira?",
+    "databaseDescription": "{count, plural, =0 {O banco de dados não tem linhas.} one {O banco de dados e sua # linha irão para a lixeira.} many {O banco de dados e todas as suas # linhas irão para a lixeira.} other {O banco de dados e todas as suas # linhas irão para a lixeira.}} Você pode restaurá-los de lá.",
+    "databaseDescriptionUnknown": "O banco de dados e todas as suas linhas irão para a lixeira. Você pode restaurá-los de lá.",
+    "databaseConfirm": "Mover banco de dados para a lixeira"
   },
   "documentTitleInput": {
     "label": "Título da página",

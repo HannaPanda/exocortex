@@ -317,6 +317,8 @@
     "resize": "Szerokość panelu bocznego",
     "resizeHint": "Przeciągnij, aby zmienić szerokość; kliknij dwukrotnie, aby ją zresetować",
     "openAsPage": "Otwórz jako pełną stronę",
+    "menuLabel": "Wiersz „{title}”",
+    "trash": "Przenieś wiersz do kosza",
     "loading": "Wczytywanie wiersza",
     "unavailableTitle": "Wiersz jest niedostępny",
     "unavailableDescription": "Ten wiersz już nie istnieje lub nie masz uprawnień, aby go otworzyć.",

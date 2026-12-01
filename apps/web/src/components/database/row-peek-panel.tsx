@@ -25,6 +25,7 @@ import { useDocumentHrefs } from '@/lib/document-href-context';
 import { usePersistentState } from '@/lib/use-persistent-state';
 
 import { ROW_PEEK_ATTRIBUTE, type RowPeek, useRowPeek } from './row-peek';
+import { RowPeekMenu } from './row-peek-menu';
 import {
   parseRowPeekWidth,
   resolveRowPeekWidth,
@@ -35,7 +36,7 @@ import {
 /**
  * The side panel a row of a database opens in (issue #239).
  *
- * It lies over the right-hand part of the page area, beside the table rather
+ * It lies over the right-hand part of the page, beside the table rather
  * than instead of it, and leaves the context panel and the AI chat where they
  * are: those still speak about the page the address names. The table under it
  * is not re-rendered, so its filters, sort, selection and scroll position are
@@ -49,6 +50,11 @@ import {
  *
  * Its left edge is a handle that sets its width (`row-peek-width.ts`), except
  * on a phone, where the panel always takes the whole page area.
+ *
+ * It reaches over the whole height of the page, the top bar included, and
+ * brings its own actions menu for the row (issue #330): with the database's
+ * menu beside it, "In den Papierkorb" at the top right had thrown away the
+ * database and every row while the reader meant the one row they had open.
  */
 export function RowPeekPanel() {
   const peek = useRowPeek();
@@ -136,6 +142,7 @@ function PeekFrame({ peek, rowId }: { peek: RowPeek; rowId: string }) {
         </Button>
         <span className="flex-1" />
         <SaveIndicator />
+        <RowPeekMenu peek={peek} rowId={rowId} />
       </div>
       <RowPeekContent key={rowId} peek={peek} rowId={rowId} href={href} />
       {sizing === null ? null : (

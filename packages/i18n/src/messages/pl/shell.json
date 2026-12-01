@@ -499,6 +499,7 @@
       "suggestParent": "Zaproponuj miejsce docelowe",
       "suggestParentKeywords": "miejsce docelowe propozycja zaproponuj uporządkuj dokąd należy",
       "archive": "Przenieś stronę do kosza",
+      "archiveDatabase": "Przenieś bazę danych do kosza",
       "archiveKeywords": "usuń archiwizuj kosz skasuj",
       "current": "bieżąca",
       "untitled": "Bez tytułu",
@@ -545,7 +546,15 @@
       "openAsPage": "Otwórz otwarty wiersz jako całą stronę",
       "openAsPageKeywords": "wiersz strona pełny ekran cała strona otwórz panel boczny podgląd peek",
       "close": "Zamknij panel boczny",
-      "closeKeywords": "panel boczny podgląd peek wiersz zamknij zwiń ukryj"
+      "closeKeywords": "panel boczny podgląd peek wiersz zamknij zwiń ukryj",
+      "copyLink": "Kopiuj link do otwartego wiersza",
+      "copyLinkKeywords": "wiersz link adres url kopiuj udostępnij pasek boczny",
+      "duplicate": "Duplikuj otwarty wiersz",
+      "duplicateKeywords": "wiersz duplikuj kopia kopiuj pasek boczny",
+      "move": "Przenieś otwarty wiersz",
+      "moveKeywords": "wiersz przenieś gdzie indziej strona pasek boczny",
+      "trash": "Przenieś otwarty wiersz do kosza",
+      "trashKeywords": "wiersz usuń skasuj kosz wyrzuć pasek boczny"
     },
     "knowledgeMap": {
       "appearance": "Wygląd mapy wiedzy",
@@ -575,6 +584,9 @@
     "file": "Przenieś do …",
     "restore": "Przywróć",
     "actions": "Działania na stronie",
+    "databaseActions": "Działania bazy danych",
+    "databaseLabel": "Baza danych „{title}”",
+    "untitled": "Bez tytułu",
     "copyLink": "Kopiuj link",
     "linkCopied": "Skopiowano link",
     "linkCopyFailed": "Nie udało się skopiować",
@@ -586,9 +598,17 @@
     "render": "Opublikuj jako PDF …",
     "importMarkdown": "Importuj Markdown",
     "archive": "Do kosza",
+    "archiveDatabase": "Baza danych do kosza",
     "aiWorking": "AI teraz tu pracuje",
     "aiWorkingReading": "AI czyta właśnie tę stronę. Nic nie jest zablokowane, możesz pisać dalej.",
     "aiWorkingWriting": "AI pisze właśnie na tej stronie. Nic nie jest zablokowane, możesz pisać dalej."
+  },
+  "archiveConfirm": {
+    "untitled": "Bez tytułu",
+    "databaseTitle": "Przenieść bazę danych „{title}” do kosza?",
+    "databaseDescription": "{count, plural, =0 {Baza danych nie ma żadnych wierszy.} one {Baza danych i jej # wiersz trafią do kosza.} few {Baza danych i wszystkie # wiersze trafią do kosza.} many {Baza danych i wszystkie # wierszy trafią do kosza.} other {Baza danych i wszystkie # wiersza trafią do kosza.}} Stamtąd możesz je przywrócić.",
+    "databaseDescriptionUnknown": "Baza danych i wszystkie jej wiersze trafią do kosza. Stamtąd możesz je przywrócić.",
+    "databaseConfirm": "Przenieś bazę danych do kosza"
   },
   "documentTitleInput": {
     "label": "Tytuł strony",

@@ -499,6 +499,7 @@
       "suggestParent": "Sugerir ubicación",
       "suggestParentKeywords": "ubicación sugerencia sugerir clasificar dónde va",
       "archive": "Mover página a la papelera",
+      "archiveDatabase": "Mover base de datos a la papelera",
       "archiveKeywords": "eliminar borrar archivar papelera quitar",
       "current": "actual",
       "untitled": "Sin título",
@@ -545,7 +546,15 @@
       "openAsPage": "Abrir fila actual como página completa",
       "openAsPageKeywords": "fila página pantalla completa página completa abrir barra lateral vista previa peek",
       "close": "Cerrar barra lateral",
-      "closeKeywords": "barra lateral vista previa peek fila cerrar plegar ocultar"
+      "closeKeywords": "barra lateral vista previa peek fila cerrar plegar ocultar",
+      "copyLink": "Copiar enlace de la fila abierta",
+      "copyLinkKeywords": "fila enlace direccion url copiar compartir barra lateral",
+      "duplicate": "Duplicar fila abierta",
+      "duplicateKeywords": "fila duplicar copia copiar barra lateral",
+      "move": "Mover fila abierta",
+      "moveKeywords": "fila mover trasladar pagina barra lateral",
+      "trash": "Mover fila abierta a la papelera",
+      "trashKeywords": "fila eliminar borrar papelera desechar barra lateral"
     },
     "knowledgeMap": {
       "appearance": "Aspecto del mapa de conocimiento",
@@ -575,6 +584,9 @@
     "file": "Clasificar …",
     "restore": "Restaurar",
     "actions": "Acciones de la página",
+    "databaseActions": "Acciones de la base de datos",
+    "databaseLabel": "Base de datos «{title}»",
+    "untitled": "Sin título",
     "copyLink": "Copiar enlace",
     "linkCopied": "Enlace copiado",
     "linkCopyFailed": "No se ha podido copiar",
@@ -586,9 +598,17 @@
     "render": "Publicar como PDF …",
     "importMarkdown": "Importar Markdown",
     "archive": "Mover a la papelera",
+    "archiveDatabase": "Mover base de datos a la papelera",
     "aiWorking": "La IA está trabajando aquí",
     "aiWorkingReading": "Una ejecución de IA está leyendo esta página. Nada está bloqueado, puedes seguir escribiendo.",
     "aiWorkingWriting": "Una ejecución de IA está escribiendo en esta página. Nada está bloqueado, puedes seguir escribiendo."
+  },
+  "archiveConfirm": {
+    "untitled": "Sin título",
+    "databaseTitle": "¿Mover la base de datos «{title}» a la papelera?",
+    "databaseDescription": "{count, plural, =0 {La base de datos no tiene filas.} one {La base de datos y su # fila se moverán a la papelera.} many {La base de datos y sus # filas se moverán a la papelera.} other {La base de datos y sus # filas se moverán a la papelera.}} Puedes recuperarlas desde allí.",
+    "databaseDescriptionUnknown": "La base de datos y todas sus filas se moverán a la papelera. Puedes recuperarlas desde allí.",
+    "databaseConfirm": "Mover base de datos a la papelera"
   },
   "documentTitleInput": {
     "label": "Título de la página",

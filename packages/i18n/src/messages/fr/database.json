@@ -317,6 +317,8 @@
     "resize": "Largeur du volet latéral",
     "resizeHint": "Glisse pour modifier la largeur, double-clique pour la réinitialiser",
     "openAsPage": "Ouvrir en pleine page",
+    "menuLabel": "Ligne « {title} »",
+    "trash": "Mettre la ligne à la corbeille",
     "loading": "Chargement de la ligne…",
     "unavailableTitle": "Ligne non disponible",
     "unavailableDescription": "Cette ligne n’existe plus ou tu n’as pas l’autorisation de l’ouvrir.",

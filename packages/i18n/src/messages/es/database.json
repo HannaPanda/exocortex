@@ -317,6 +317,8 @@
     "resize": "Ancho de la barra lateral",
     "resizeHint": "Arrastra para cambiar el ancho, haz doble clic para restablecerlo",
     "openAsPage": "Abrir como página completa",
+    "menuLabel": "Fila «{title}»",
+    "trash": "Mover fila a la papelera",
     "loading": "Cargando fila",
     "unavailableTitle": "Fila no disponible",
     "unavailableDescription": "Esta fila ya no existe o no tienes permiso para abrirla.",

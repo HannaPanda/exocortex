@@ -445,7 +445,7 @@ Strg, Cmd, Shift or the middle button still goes to the row's own page
   pushing it aside, and nothing about the table depends on the address, so its
   filters, sort, selection (#244) and scroll position stay as they were through
   opening, switching and closing. Its width is `clamp(26rem, 48%, 44rem)` of
-  the page area, capped at the whole of it, which is what a phone gets. The
+  the page, capped at the whole of it, which is what a phone gets. The
   context panel and the AI chat stay beside it and keep speaking about the page
   the address names.
 - **Switching keeps the text.** Each row is its own Yjs document; switching
@@ -460,6 +460,19 @@ Strg, Cmd, Shift or the middle button still goes to the row's own page
   opener of the row shown last. The palette offers "Seitenleiste schließen"
   and "Offene Zeile als ganze Seite öffnen" while the panel is open
   (`palette/row-peek-commands.tsx`).
+- **Its own menu, over the whole height (issue #330).** The panel lies over
+  the whole `DocumentView`, the top bar included, so the three dots at the
+  top right while a row is open are the row's (`row-peek-menu.tsx`): copy
+  link, duplicate (the copy then opens in the panel), move and "Zeile in den
+  Papierkorb", through the same batch row routes as the table's handle menu.
+  Before this the panel started below the top bar and the database's menu
+  stood beside it; "In den Papierkorb" there took the database and every row
+  while the reader meant the row they had open. The palette offers the same
+  four as "Offene Zeile …" (`useRowPeekRowCommands`), and the page's own
+  commands and menu name the database (`archiveDatabase`, the menu's label).
+  Trashing a database anywhere in the browser (top bar, palette, tree) asks
+  first and says how many rows go along (`shell/archive-confirm.tsx`); any
+  other page still goes without a question, one click back from the trash.
 - **Live.** A row renamed in the panel reaches the table beside it at once,
   and `useDatabaseRealtime` now also answers `document.updated` by invalidating
   the parent's rows, so a rename elsewhere reaches an open table too.

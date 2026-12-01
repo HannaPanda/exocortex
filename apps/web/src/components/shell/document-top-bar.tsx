@@ -24,7 +24,9 @@ import {
   Button,
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@exocortex/ui';
@@ -40,6 +42,7 @@ import { useDocumentShares } from '@/lib/api/share-queries';
 import { useWorkspaces } from '@/lib/api/workspace-queries';
 
 import { AiWorkingHint } from './ai-working-hint';
+import { useArchiveConfirm } from './archive-confirm';
 import { type CopyPageLink, CopyPageLinkStatus } from './copy-page-link';
 import { useGuardedMove } from './guarded-move';
 import { PageBreadcrumb } from './page-breadcrumb';
@@ -108,10 +111,15 @@ export function DocumentTopBar({
   const inInbox =
     detail.parentId !== null && detail.parentId === (inbox.data?.inbox?.id ?? null) && !archived;
 
+  // A database asks first and names its rows (issue #330); the palette's
+  // command runs through here as well.
+  const { confirmArchive, element: archiveConfirm } = useArchiveConfirm();
   const archive = (): void => {
-    void archiveDocument
-      .mutateAsync(documentId)
-      .then(() => router.push(`/arbeitsbereich/${workspaceId}`));
+    void confirmArchive(detail).then(async (confirmed) => {
+      if (!confirmed) return;
+      await archiveDocument.mutateAsync(documentId);
+      router.push(`/arbeitsbereich/${workspaceId}`);
+    });
   };
 
   // The same menu, reachable by name from Strg + K (issue #148), plus
@@ -180,6 +188,8 @@ export function DocumentTopBar({
         <CopyPageLinkStatus state={pageLink.state} />
 
         <PageActionsMenu
+          title={detail.title}
+          isDatabase={detail.type === 'COLLECTION'}
           canShare={detail.canShare}
           archived={archived}
           onOpenProperties={onOpenProperties}
@@ -219,6 +229,7 @@ export function DocumentTopBar({
       />
 
       {history.dialog}
+      {archiveConfirm}
     </div>
   );
 }
@@ -232,6 +243,8 @@ export function DocumentTopBar({
  * knows nothing about workspaces.
  */
 function PageActionsMenu({
+  title,
+  isDatabase,
   canShare,
   archived,
   onOpenProperties,
@@ -244,6 +257,12 @@ function PageActionsMenu({
   onOpenImport,
   onArchive,
 }: {
+  title: string;
+  /**
+   * A database's menu says so (issue #330): with one of its rows open in the
+   * side panel, "the page" is ambiguous, and its trash takes every row along.
+   */
+  isDatabase: boolean;
   canShare: boolean;
   archived: boolean;
   onOpenProperties: () => void;
@@ -264,7 +283,7 @@ function PageActionsMenu({
           <Button
             variant="ghost"
             size="icon-sm"
-            aria-label={t('actions')}
+            aria-label={isDatabase ? t('databaseActions') : t('actions')}
             data-testid="document-actions"
           >
             <MoreHorizontalIcon />
@@ -272,6 +291,16 @@ function PageActionsMenu({
         }
       />
       <DropdownMenuContent align="end">
+        {isDatabase ? (
+          <>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel data-testid="document-actions-label" className="max-w-64 truncate">
+                {t('databaseLabel', { title: title.trim() === '' ? t('untitled') : title })}
+              </DropdownMenuLabel>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+          </>
+        ) : null}
         <DropdownMenuItem data-testid="copy-page-link" onClick={onCopyLink}>
           <LinkIcon /> {t('copyLink')}
         </DropdownMenuItem>
@@ -307,7 +336,7 @@ function PageActionsMenu({
           data-testid="archive-document"
           onClick={onArchive}
         >
-          <TrashIcon /> {t('archive')}
+          <TrashIcon /> {isDatabase ? t('archiveDatabase') : t('archive')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

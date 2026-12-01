@@ -317,6 +317,8 @@
     "resize": "Larghezza del pannello laterale",
     "resizeHint": "Trascina per modificare la larghezza, fai doppio clic per reimpostarla",
     "openAsPage": "Apri come pagina intera",
+    "menuLabel": "Riga «{title}»",
+    "trash": "Sposta riga nel cestino",
     "loading": "Caricamento riga in corso",
     "unavailableTitle": "Riga non disponibile",
     "unavailableDescription": "Questa riga non esiste più o non disponi dei permessi per aprirla.",

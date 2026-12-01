@@ -499,6 +499,7 @@
       "suggestParent": "Suggerisci posizione",
       "suggestParentKeywords": "posizione suggerimento suggerisci organizza dove appartiene",
       "archive": "Sposta pagina nel cestino",
+      "archiveDatabase": "Sposta il database nel cestino",
       "archiveKeywords": "elimina cancella archivia cestino rimuovi",
       "current": "attuale",
       "untitled": "Senza titolo",
@@ -545,7 +546,15 @@
       "openAsPage": "Apri la riga aperta come pagina intera",
       "openAsPageKeywords": "riga pagina schermo intero pagina intera apri barra laterale anteprima peek",
       "close": "Chiudi la barra laterale",
-      "closeKeywords": "barra laterale anteprima peek riga chiudi comprimi nascondi"
+      "closeKeywords": "barra laterale anteprima peek riga chiudi comprimi nascondi",
+      "copyLink": "Copia link della riga aperta",
+      "copyLinkKeywords": "riga link indirizzo url copia condividi barra laterale",
+      "duplicate": "Duplica la riga aperta",
+      "duplicateKeywords": "riga duplica copia raddoppia barra laterale",
+      "move": "Sposta la riga aperta",
+      "moveKeywords": "riga sposta trasferisci altrove pagina barra laterale",
+      "trash": "Sposta la riga aperta nel cestino",
+      "trashKeywords": "riga elimina rimuovi cestino barra laterale"
     },
     "knowledgeMap": {
       "appearance": "Aspetto della mappa della conoscenza",
@@ -575,6 +584,9 @@
     "file": "Sposta …",
     "restore": "Ripristina",
     "actions": "Azioni della pagina",
+    "databaseActions": "Azioni del database",
+    "databaseLabel": "Database «{title}»",
+    "untitled": "Senza titolo",
     "copyLink": "Copia link",
     "linkCopied": "Link copiato",
     "linkCopyFailed": "Impossibile copiare",
@@ -586,9 +598,17 @@
     "render": "Pubblica come PDF …",
     "importMarkdown": "Importa Markdown",
     "archive": "Sposta nel cestino",
+    "archiveDatabase": "Database nel cestino",
     "aiWorking": "L’IA sta lavorando qui",
     "aiWorkingReading": "Un’esecuzione dell’IA sta leggendo questa pagina. Non è bloccato nulla, puoi continuare a scrivere.",
     "aiWorkingWriting": "Un’esecuzione dell’IA sta scrivendo in questa pagina. Non è bloccato nulla, puoi continuare a scrivere."
+  },
+  "archiveConfirm": {
+    "untitled": "Senza titolo",
+    "databaseTitle": "Spostare il database «{title}» nel cestino?",
+    "databaseDescription": "{count, plural, =0 {Il database non contiene righe.} one {Il database e la sua # riga saranno spostati nel cestino.} many {Il database e tutte le # righe saranno spostati nel cestino.} other {Il database e tutte le # righe saranno spostati nel cestino.}} Da lì potrai ripristinarli.",
+    "databaseDescriptionUnknown": "Il database e tutte le sue righe saranno spostati nel cestino. Da lì potrai ripristinarli.",
+    "databaseConfirm": "Database nel cestino"
   },
   "documentTitleInput": {
     "label": "Titolo della pagina",

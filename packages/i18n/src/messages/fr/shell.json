@@ -499,6 +499,7 @@
       "suggestParent": "Suggérer un emplacement",
       "suggestParentKeywords": "emplacement suggestion suggérer classer où ranger",
       "archive": "Mettre la page à la corbeille",
+      "archiveDatabase": "Mettre la base de données à la corbeille",
       "archiveKeywords": "supprimer archiver corbeille retirer",
       "current": "actuelle",
       "untitled": "Sans titre",
@@ -545,7 +546,15 @@
       "openAsPage": "Ouvrir la ligne ouverte en pleine page",
       "openAsPageKeywords": "ligne page plein écran pleine page ouvrir volet latéral aperçu peek",
       "close": "Fermer le volet latéral",
-      "closeKeywords": "volet latéral aperçu peek ligne fermer replier masquer"
+      "closeKeywords": "volet latéral aperçu peek ligne fermer replier masquer",
+      "copyLink": "Copier le lien de la ligne ouverte",
+      "copyLinkKeywords": "ligne lien adresse url copier partager volet panneau",
+      "duplicate": "Dupliquer la ligne ouverte",
+      "duplicateKeywords": "ligne dupliquer copie copier doubler volet panneau",
+      "move": "Déplacer la ligne ouverte",
+      "moveKeywords": "ligne deplacer transferer ailleurs page volet panneau",
+      "trash": "Mettre la ligne ouverte à la corbeille",
+      "trashKeywords": "ligne supprimer effacer corbeille jeter volet panneau"
     },
     "knowledgeMap": {
       "appearance": "Apparence de la carte des connaissances",
@@ -575,6 +584,9 @@
     "file": "Classer…",
     "restore": "Restaurer",
     "actions": "Actions de la page",
+    "databaseActions": "Actions de la base de données",
+    "databaseLabel": "Base de données « {title} »",
+    "untitled": "Sans titre",
     "copyLink": "Copier le lien",
     "linkCopied": "Lien copié",
     "linkCopyFailed": "Impossible de copier",
@@ -586,9 +598,17 @@
     "render": "Publier en PDF…",
     "importMarkdown": "Importer du Markdown",
     "archive": "Mettre à la corbeille",
+    "archiveDatabase": "Mettre la base de données à la corbeille",
     "aiWorking": "L’IA travaille ici en ce moment",
     "aiWorkingReading": "Une exécution de l’IA lit actuellement cette page. Rien n’est verrouillé, tu peux continuer à écrire.",
     "aiWorkingWriting": "Une exécution de l’IA écrit actuellement sur cette page. Rien n’est verrouillé, tu peux continuer à écrire."
+  },
+  "archiveConfirm": {
+    "untitled": "Sans titre",
+    "databaseTitle": "Mettre la base de données « {title} » à la corbeille ?",
+    "databaseDescription": "{count, plural, =0 {La base de données ne contient aucune ligne.} one {La base de données et sa ligne iront dans la corbeille.} many {La base de données et toutes ses # lignes iront dans la corbeille.} other {La base de données et toutes ses # lignes iront dans la corbeille.}} Tu pourras les restaurer depuis là.",
+    "databaseDescriptionUnknown": "La base de données et toutes ses lignes iront dans la corbeille. Tu pourras les restaurer depuis là.",
+    "databaseConfirm": "Mettre la base de données à la corbeille"
   },
   "documentTitleInput": {
     "label": "Titre de la page",

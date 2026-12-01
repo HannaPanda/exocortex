@@ -6536,6 +6536,10 @@
       "source": "1e460f2f03549f37",
       "output": "cc0d69c77442dca3"
     },
+    "database.peek.menuLabel": {
+      "source": "364d71c40955864b",
+      "output": "a84767386926adb6"
+    },
     "database.peek.notAPageDescription": {
       "source": "5e424c77e9df05a1",
       "output": "b57015f534a8eac3"
@@ -6555,6 +6559,10 @@
     "database.peek.resizeHint": {
       "source": "4f6b1214ba5357b9",
       "output": "7e17c73e34d1188c"
+    },
+    "database.peek.trash": {
+      "source": "b82789db9d33e297",
+      "output": "a8105adf40658aba"
     },
     "database.peek.unavailableDescription": {
       "source": "2516775a7676018b",
@@ -16880,6 +16888,10 @@
       "source": "5217a0d0aa6d9a70",
       "output": "2ceb252820e421a2"
     },
+    "features.zeilen-in-der-seitenleiste.details.p5": {
+      "source": "fb6bb5087bd2edef",
+      "output": "db40a5fe39acd32a"
+    },
     "features.zeilen-in-der-seitenleiste.summary": {
       "source": "a786e7cec7b70fa8",
       "output": "851411527f0da6ce"
@@ -22904,6 +22916,26 @@
       "source": "4f6b1214ba5357b9",
       "output": "7e17c73e34d1188c"
     },
+    "shell.archiveConfirm.databaseConfirm": {
+      "source": "2f3f85c6da40ae0e",
+      "output": "e0af2d7ae80ff1ff"
+    },
+    "shell.archiveConfirm.databaseDescription": {
+      "source": "c5d51e6fcc5bd8db",
+      "output": "4109577d488a2d1e"
+    },
+    "shell.archiveConfirm.databaseDescriptionUnknown": {
+      "source": "0cc86b768899b781",
+      "output": "de6c0b0c6a68032e"
+    },
+    "shell.archiveConfirm.databaseTitle": {
+      "source": "7de8313a27922dbe",
+      "output": "7f6989ebb6b5aeda"
+    },
+    "shell.archiveConfirm.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "f59ab8d1331b7b16"
+    },
     "shell.connectionStatus.connected": {
       "source": "0338189c985eee9c",
       "output": "22965568d22a14ee"
@@ -23028,9 +23060,21 @@
       "source": "eca8b731e7cd38c6",
       "output": "b250a454877d44a6"
     },
+    "shell.documentTopBar.archiveDatabase": {
+      "source": "2f3f85c6da40ae0e",
+      "output": "e0af2d7ae80ff1ff"
+    },
     "shell.documentTopBar.copyLink": {
       "source": "6a752b442eff4efe",
       "output": "dbf362d4f210c780"
+    },
+    "shell.documentTopBar.databaseActions": {
+      "source": "83f74c630359a5a3",
+      "output": "955caccac983e193"
+    },
+    "shell.documentTopBar.databaseLabel": {
+      "source": "c125befb1633ebc8",
+      "output": "a71e272048fb0b34"
     },
     "shell.documentTopBar.exportMarkdown": {
       "source": "6eac2786da2a5b6b",
@@ -23079,6 +23123,10 @@
     "shell.documentTopBar.template": {
       "source": "62625609456dd64f",
       "output": "58d0cce25de3d838"
+    },
+    "shell.documentTopBar.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "f59ab8d1331b7b16"
     },
     "shell.globalLinks.admin": {
       "source": "2456bb8ed72ffaa4",
@@ -23860,6 +23908,10 @@
       "source": "f410bbf99a019f0b",
       "output": "abcdc6026e4c0e95"
     },
+    "shell.paletteCommands.page.archiveDatabase": {
+      "source": "962d2ea8f2d55cf2",
+      "output": "e0af2d7ae80ff1ff"
+    },
     "shell.paletteCommands.page.archiveKeywords": {
       "source": "8e5fa2108bd1d32d",
       "output": "cf44203cb179ad8c"
@@ -24128,6 +24180,30 @@
       "source": "409a0494f04c8b54",
       "output": "5141dc31acf10e91"
     },
+    "shell.paletteCommands.rowPeek.copyLink": {
+      "source": "a60c8c2cff99a69b",
+      "output": "50f0065e72e14d11"
+    },
+    "shell.paletteCommands.rowPeek.copyLinkKeywords": {
+      "source": "ac4c6d0fa4345bc4",
+      "output": "f5c6202c0ecc84fc"
+    },
+    "shell.paletteCommands.rowPeek.duplicate": {
+      "source": "7f4236a01fa3a237",
+      "output": "8ba3ab44e6695d8f"
+    },
+    "shell.paletteCommands.rowPeek.duplicateKeywords": {
+      "source": "15009ce72b873807",
+      "output": "9adcde10af96f6d2"
+    },
+    "shell.paletteCommands.rowPeek.move": {
+      "source": "5f02b357ccf7add0",
+      "output": "7dc124ceec6dfcb1"
+    },
+    "shell.paletteCommands.rowPeek.moveKeywords": {
+      "source": "5db229a733398199",
+      "output": "142e29f7d88d86a9"
+    },
     "shell.paletteCommands.rowPeek.openAsPage": {
       "source": "4e9a524c49f06b6c",
       "output": "375e7f5a42005c58"
@@ -24135,6 +24211,14 @@
     "shell.paletteCommands.rowPeek.openAsPageKeywords": {
       "source": "90a7a8715ab690cb",
       "output": "5e86170847cef1ac"
+    },
+    "shell.paletteCommands.rowPeek.trash": {
+      "source": "2ede4252ace85612",
+      "output": "500a5e79bf2164ac"
+    },
+    "shell.paletteCommands.rowPeek.trashKeywords": {
+      "source": "ef8fdadf9851a7df",
+      "output": "b0da5b8a0a2cc194"
     },
     "shell.paletteCommands.rowSelection.aiFill": {
       "source": "39be5c88f2267065",
@@ -34062,6 +34146,10 @@
       "source": "1e460f2f03549f37",
       "output": "68a57c1eea3d8387"
     },
+    "database.peek.menuLabel": {
+      "source": "364d71c40955864b",
+      "output": "23b842c522af3f16"
+    },
     "database.peek.notAPageDescription": {
       "source": "5e424c77e9df05a1",
       "output": "0a6ea98acb6cda20"
@@ -34081,6 +34169,10 @@
     "database.peek.resizeHint": {
       "source": "4f6b1214ba5357b9",
       "output": "cf2197f90c4ee954"
+    },
+    "database.peek.trash": {
+      "source": "b82789db9d33e297",
+      "output": "c13e6f73dc23f3c9"
     },
     "database.peek.unavailableDescription": {
       "source": "2516775a7676018b",
@@ -44406,6 +44498,10 @@
       "source": "5217a0d0aa6d9a70",
       "output": "5146d7720c19c4af"
     },
+    "features.zeilen-in-der-seitenleiste.details.p5": {
+      "source": "fb6bb5087bd2edef",
+      "output": "92aa425f94ac5a1c"
+    },
     "features.zeilen-in-der-seitenleiste.summary": {
       "source": "a786e7cec7b70fa8",
       "output": "5a38dde76e2616df"
@@ -50430,6 +50526,26 @@
       "source": "4f6b1214ba5357b9",
       "output": "cf2197f90c4ee954"
     },
+    "shell.archiveConfirm.databaseConfirm": {
+      "source": "2f3f85c6da40ae0e",
+      "output": "0cc2c13134856fd7"
+    },
+    "shell.archiveConfirm.databaseDescription": {
+      "source": "c5d51e6fcc5bd8db",
+      "output": "847c783dde901925"
+    },
+    "shell.archiveConfirm.databaseDescriptionUnknown": {
+      "source": "0cc86b768899b781",
+      "output": "fba8554f6efccc4e"
+    },
+    "shell.archiveConfirm.databaseTitle": {
+      "source": "7de8313a27922dbe",
+      "output": "d07808c135134285"
+    },
+    "shell.archiveConfirm.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "30d1a8cd45b235e9"
+    },
     "shell.connectionStatus.connected": {
       "source": "0338189c985eee9c",
       "output": "7444e37ea660c24c"
@@ -50554,9 +50670,21 @@
       "source": "eca8b731e7cd38c6",
       "output": "b9a042ebc7a2c4fc"
     },
+    "shell.documentTopBar.archiveDatabase": {
+      "source": "2f3f85c6da40ae0e",
+      "output": "0cc2c13134856fd7"
+    },
     "shell.documentTopBar.copyLink": {
       "source": "6a752b442eff4efe",
       "output": "db164690a5469f43"
+    },
+    "shell.documentTopBar.databaseActions": {
+      "source": "83f74c630359a5a3",
+      "output": "076f6044153ec2af"
+    },
+    "shell.documentTopBar.databaseLabel": {
+      "source": "c125befb1633ebc8",
+      "output": "1301f736290acb8c"
     },
     "shell.documentTopBar.exportMarkdown": {
       "source": "6eac2786da2a5b6b",
@@ -50605,6 +50733,10 @@
     "shell.documentTopBar.template": {
       "source": "62625609456dd64f",
       "output": "b293f47a865becd7"
+    },
+    "shell.documentTopBar.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "30d1a8cd45b235e9"
     },
     "shell.globalLinks.admin": {
       "source": "2456bb8ed72ffaa4",
@@ -51386,6 +51518,10 @@
       "source": "f410bbf99a019f0b",
       "output": "4b31fa966748d79e"
     },
+    "shell.paletteCommands.page.archiveDatabase": {
+      "source": "962d2ea8f2d55cf2",
+      "output": "0cc2c13134856fd7"
+    },
     "shell.paletteCommands.page.archiveKeywords": {
       "source": "8e5fa2108bd1d32d",
       "output": "e4b406488dd5122b"
@@ -51654,6 +51790,30 @@
       "source": "409a0494f04c8b54",
       "output": "bdfde96a20128d02"
     },
+    "shell.paletteCommands.rowPeek.copyLink": {
+      "source": "a60c8c2cff99a69b",
+      "output": "31d118ae309c4ccb"
+    },
+    "shell.paletteCommands.rowPeek.copyLinkKeywords": {
+      "source": "ac4c6d0fa4345bc4",
+      "output": "eadf2812ddb15101"
+    },
+    "shell.paletteCommands.rowPeek.duplicate": {
+      "source": "7f4236a01fa3a237",
+      "output": "d8ea47ff195f087f"
+    },
+    "shell.paletteCommands.rowPeek.duplicateKeywords": {
+      "source": "15009ce72b873807",
+      "output": "7bab1dab9ee2adcf"
+    },
+    "shell.paletteCommands.rowPeek.move": {
+      "source": "5f02b357ccf7add0",
+      "output": "fe1275ab561d53d8"
+    },
+    "shell.paletteCommands.rowPeek.moveKeywords": {
+      "source": "5db229a733398199",
+      "output": "e31b0d0b52ab8192"
+    },
     "shell.paletteCommands.rowPeek.openAsPage": {
       "source": "4e9a524c49f06b6c",
       "output": "aeef8d94c1c9198f"
@@ -51661,6 +51821,14 @@
     "shell.paletteCommands.rowPeek.openAsPageKeywords": {
       "source": "90a7a8715ab690cb",
       "output": "a69ccbfd2ee63321"
+    },
+    "shell.paletteCommands.rowPeek.trash": {
+      "source": "2ede4252ace85612",
+      "output": "ea925a10072e1cac"
+    },
+    "shell.paletteCommands.rowPeek.trashKeywords": {
+      "source": "ef8fdadf9851a7df",
+      "output": "e680b65766fcbb8c"
     },
     "shell.paletteCommands.rowSelection.aiFill": {
       "source": "39be5c88f2267065",
@@ -61588,6 +61756,10 @@
       "source": "1e460f2f03549f37",
       "output": "ff7661111dac1e81"
     },
+    "database.peek.menuLabel": {
+      "source": "364d71c40955864b",
+      "output": "6f576ea27f14ed37"
+    },
     "database.peek.notAPageDescription": {
       "source": "5e424c77e9df05a1",
       "output": "d017624ee51d1eb0"
@@ -61607,6 +61779,10 @@
     "database.peek.resizeHint": {
       "source": "4f6b1214ba5357b9",
       "output": "ae59edfab74126ca"
+    },
+    "database.peek.trash": {
+      "source": "b82789db9d33e297",
+      "output": "ba7cb7df23d64c9a"
     },
     "database.peek.unavailableDescription": {
       "source": "2516775a7676018b",
@@ -71932,6 +72108,10 @@
       "source": "5217a0d0aa6d9a70",
       "output": "cfb17970cc5a9fbb"
     },
+    "features.zeilen-in-der-seitenleiste.details.p5": {
+      "source": "fb6bb5087bd2edef",
+      "output": "5d82af7832170c4d"
+    },
     "features.zeilen-in-der-seitenleiste.summary": {
       "source": "a786e7cec7b70fa8",
       "output": "7d56ad36ea90707d"
@@ -77956,6 +78136,26 @@
       "source": "4f6b1214ba5357b9",
       "output": "217046121add106d"
     },
+    "shell.archiveConfirm.databaseConfirm": {
+      "source": "2f3f85c6da40ae0e",
+      "output": "2fd7d73857d7542e"
+    },
+    "shell.archiveConfirm.databaseDescription": {
+      "source": "c5d51e6fcc5bd8db",
+      "output": "8899a0c374994158"
+    },
+    "shell.archiveConfirm.databaseDescriptionUnknown": {
+      "source": "0cc86b768899b781",
+      "output": "118049e37fbc1185"
+    },
+    "shell.archiveConfirm.databaseTitle": {
+      "source": "7de8313a27922dbe",
+      "output": "992e0374c196f741"
+    },
+    "shell.archiveConfirm.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "2c847c1c25d59e21"
+    },
     "shell.connectionStatus.connected": {
       "source": "0338189c985eee9c",
       "output": "e92b0f99086360d0"
@@ -78080,9 +78280,21 @@
       "source": "eca8b731e7cd38c6",
       "output": "a52f470c90ed05f1"
     },
+    "shell.documentTopBar.archiveDatabase": {
+      "source": "2f3f85c6da40ae0e",
+      "output": "2fd7d73857d7542e"
+    },
     "shell.documentTopBar.copyLink": {
       "source": "6a752b442eff4efe",
       "output": "b17133f7ab04c71b"
+    },
+    "shell.documentTopBar.databaseActions": {
+      "source": "83f74c630359a5a3",
+      "output": "13f27345cb0d0fad"
+    },
+    "shell.documentTopBar.databaseLabel": {
+      "source": "c125befb1633ebc8",
+      "output": "84ae34838b73bef7"
     },
     "shell.documentTopBar.exportMarkdown": {
       "source": "6eac2786da2a5b6b",
@@ -78131,6 +78343,10 @@
     "shell.documentTopBar.template": {
       "source": "62625609456dd64f",
       "output": "5cba00c0566a5693"
+    },
+    "shell.documentTopBar.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "2c847c1c25d59e21"
     },
     "shell.globalLinks.admin": {
       "source": "2456bb8ed72ffaa4",
@@ -78912,6 +79128,10 @@
       "source": "f410bbf99a019f0b",
       "output": "b3928cd9d184d507"
     },
+    "shell.paletteCommands.page.archiveDatabase": {
+      "source": "962d2ea8f2d55cf2",
+      "output": "2fd7d73857d7542e"
+    },
     "shell.paletteCommands.page.archiveKeywords": {
       "source": "8e5fa2108bd1d32d",
       "output": "fc2fd52c7cbcbbf3"
@@ -79180,6 +79400,30 @@
       "source": "409a0494f04c8b54",
       "output": "0c8e3619b37ce4ea"
     },
+    "shell.paletteCommands.rowPeek.copyLink": {
+      "source": "a60c8c2cff99a69b",
+      "output": "444bf7b17b773d15"
+    },
+    "shell.paletteCommands.rowPeek.copyLinkKeywords": {
+      "source": "ac4c6d0fa4345bc4",
+      "output": "ea21c38d0269cc81"
+    },
+    "shell.paletteCommands.rowPeek.duplicate": {
+      "source": "7f4236a01fa3a237",
+      "output": "ea378637b1fbbf28"
+    },
+    "shell.paletteCommands.rowPeek.duplicateKeywords": {
+      "source": "15009ce72b873807",
+      "output": "c48b55e0bcf011be"
+    },
+    "shell.paletteCommands.rowPeek.move": {
+      "source": "5f02b357ccf7add0",
+      "output": "f0bb31fb4f5dbd4e"
+    },
+    "shell.paletteCommands.rowPeek.moveKeywords": {
+      "source": "5db229a733398199",
+      "output": "31fc65a1809908b5"
+    },
     "shell.paletteCommands.rowPeek.openAsPage": {
       "source": "4e9a524c49f06b6c",
       "output": "d622426ca516529c"
@@ -79187,6 +79431,14 @@
     "shell.paletteCommands.rowPeek.openAsPageKeywords": {
       "source": "90a7a8715ab690cb",
       "output": "509275280bf8f738"
+    },
+    "shell.paletteCommands.rowPeek.trash": {
+      "source": "2ede4252ace85612",
+      "output": "66c2b79db19eb42d"
+    },
+    "shell.paletteCommands.rowPeek.trashKeywords": {
+      "source": "ef8fdadf9851a7df",
+      "output": "ca5a4a00ec18f24c"
     },
     "shell.paletteCommands.rowSelection.aiFill": {
       "source": "39be5c88f2267065",
@@ -89114,6 +89366,10 @@
       "source": "1e460f2f03549f37",
       "output": "09c1e005bd33acef"
     },
+    "database.peek.menuLabel": {
+      "source": "364d71c40955864b",
+      "output": "3e2aed1eb69ce543"
+    },
     "database.peek.notAPageDescription": {
       "source": "5e424c77e9df05a1",
       "output": "e21104873928af20"
@@ -89133,6 +89389,10 @@
     "database.peek.resizeHint": {
       "source": "4f6b1214ba5357b9",
       "output": "8bc22f58c5f241b7"
+    },
+    "database.peek.trash": {
+      "source": "b82789db9d33e297",
+      "output": "ad9b4f40bb5c434b"
     },
     "database.peek.unavailableDescription": {
       "source": "2516775a7676018b",
@@ -99458,6 +99718,10 @@
       "source": "5217a0d0aa6d9a70",
       "output": "b8087e1340ca1631"
     },
+    "features.zeilen-in-der-seitenleiste.details.p5": {
+      "source": "fb6bb5087bd2edef",
+      "output": "88b70267ff396481"
+    },
     "features.zeilen-in-der-seitenleiste.summary": {
       "source": "a786e7cec7b70fa8",
       "output": "f2173c9293753b62"
@@ -105482,6 +105746,26 @@
       "source": "4f6b1214ba5357b9",
       "output": "08ce240bd286dcbf"
     },
+    "shell.archiveConfirm.databaseConfirm": {
+      "source": "2f3f85c6da40ae0e",
+      "output": "3f215a8a655709c4"
+    },
+    "shell.archiveConfirm.databaseDescription": {
+      "source": "c5d51e6fcc5bd8db",
+      "output": "4d0662cfedefa5d7"
+    },
+    "shell.archiveConfirm.databaseDescriptionUnknown": {
+      "source": "0cc86b768899b781",
+      "output": "fe6b8d52ef777609"
+    },
+    "shell.archiveConfirm.databaseTitle": {
+      "source": "7de8313a27922dbe",
+      "output": "f477aaa91de19a9c"
+    },
+    "shell.archiveConfirm.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "bc0274205537c131"
+    },
     "shell.connectionStatus.connected": {
       "source": "0338189c985eee9c",
       "output": "075d9e8cef437209"
@@ -105606,9 +105890,21 @@
       "source": "eca8b731e7cd38c6",
       "output": "dd41b3275173bb27"
     },
+    "shell.documentTopBar.archiveDatabase": {
+      "source": "2f3f85c6da40ae0e",
+      "output": "3f215a8a655709c4"
+    },
     "shell.documentTopBar.copyLink": {
       "source": "6a752b442eff4efe",
       "output": "2810a10cf53b87f9"
+    },
+    "shell.documentTopBar.databaseActions": {
+      "source": "83f74c630359a5a3",
+      "output": "2d203456411159de"
+    },
+    "shell.documentTopBar.databaseLabel": {
+      "source": "c125befb1633ebc8",
+      "output": "d5eee66df1a6b3ee"
     },
     "shell.documentTopBar.exportMarkdown": {
       "source": "6eac2786da2a5b6b",
@@ -105657,6 +105953,10 @@
     "shell.documentTopBar.template": {
       "source": "62625609456dd64f",
       "output": "5cf90ef21a5c1984"
+    },
+    "shell.documentTopBar.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "bc0274205537c131"
     },
     "shell.globalLinks.admin": {
       "source": "2456bb8ed72ffaa4",
@@ -106438,6 +106738,10 @@
       "source": "f410bbf99a019f0b",
       "output": "67e9c93bbf421d0b"
     },
+    "shell.paletteCommands.page.archiveDatabase": {
+      "source": "962d2ea8f2d55cf2",
+      "output": "cf129aea1415f4ea"
+    },
     "shell.paletteCommands.page.archiveKeywords": {
       "source": "8e5fa2108bd1d32d",
       "output": "df066bf96ccebfdd"
@@ -106706,6 +107010,30 @@
       "source": "409a0494f04c8b54",
       "output": "ded6dfeb750f89a2"
     },
+    "shell.paletteCommands.rowPeek.copyLink": {
+      "source": "a60c8c2cff99a69b",
+      "output": "3b47f743622446cd"
+    },
+    "shell.paletteCommands.rowPeek.copyLinkKeywords": {
+      "source": "ac4c6d0fa4345bc4",
+      "output": "95c24b82122da1d0"
+    },
+    "shell.paletteCommands.rowPeek.duplicate": {
+      "source": "7f4236a01fa3a237",
+      "output": "643b115c6fcd8166"
+    },
+    "shell.paletteCommands.rowPeek.duplicateKeywords": {
+      "source": "15009ce72b873807",
+      "output": "3c5b8ca32e48ae37"
+    },
+    "shell.paletteCommands.rowPeek.move": {
+      "source": "5f02b357ccf7add0",
+      "output": "48604b81e0953905"
+    },
+    "shell.paletteCommands.rowPeek.moveKeywords": {
+      "source": "5db229a733398199",
+      "output": "759503c969a8145a"
+    },
     "shell.paletteCommands.rowPeek.openAsPage": {
       "source": "4e9a524c49f06b6c",
       "output": "5fd33d4d80cbb6d9"
@@ -106713,6 +107041,14 @@
     "shell.paletteCommands.rowPeek.openAsPageKeywords": {
       "source": "90a7a8715ab690cb",
       "output": "d6f1d37680b0897e"
+    },
+    "shell.paletteCommands.rowPeek.trash": {
+      "source": "2ede4252ace85612",
+      "output": "349e779a3284b281"
+    },
+    "shell.paletteCommands.rowPeek.trashKeywords": {
+      "source": "ef8fdadf9851a7df",
+      "output": "c37f66bec16e66be"
     },
     "shell.paletteCommands.rowSelection.aiFill": {
       "source": "39be5c88f2267065",
@@ -116640,6 +116976,10 @@
       "source": "1e460f2f03549f37",
       "output": "21a6a6393402b6cd"
     },
+    "database.peek.menuLabel": {
+      "source": "364d71c40955864b",
+      "output": "82d34261b704095d"
+    },
     "database.peek.notAPageDescription": {
       "source": "5e424c77e9df05a1",
       "output": "2631de27040862e6"
@@ -116659,6 +116999,10 @@
     "database.peek.resizeHint": {
       "source": "4f6b1214ba5357b9",
       "output": "f2ca03132265452d"
+    },
+    "database.peek.trash": {
+      "source": "b82789db9d33e297",
+      "output": "fc709cfdb2b9ac09"
     },
     "database.peek.unavailableDescription": {
       "source": "2516775a7676018b",
@@ -126984,6 +127328,10 @@
       "source": "5217a0d0aa6d9a70",
       "output": "36207417d41e1f2c"
     },
+    "features.zeilen-in-der-seitenleiste.details.p5": {
+      "source": "fb6bb5087bd2edef",
+      "output": "40314865256a8632"
+    },
     "features.zeilen-in-der-seitenleiste.summary": {
       "source": "a786e7cec7b70fa8",
       "output": "90bc11e744f06cbb"
@@ -133008,6 +133356,26 @@
       "source": "4f6b1214ba5357b9",
       "output": "f2ca03132265452d"
     },
+    "shell.archiveConfirm.databaseConfirm": {
+      "source": "2f3f85c6da40ae0e",
+      "output": "4eefbc62d57db147"
+    },
+    "shell.archiveConfirm.databaseDescription": {
+      "source": "c5d51e6fcc5bd8db",
+      "output": "0a3d6c499a131df5"
+    },
+    "shell.archiveConfirm.databaseDescriptionUnknown": {
+      "source": "0cc86b768899b781",
+      "output": "27aa29d537087fc3"
+    },
+    "shell.archiveConfirm.databaseTitle": {
+      "source": "7de8313a27922dbe",
+      "output": "793409989b470459"
+    },
+    "shell.archiveConfirm.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "c8cede0af6281136"
+    },
     "shell.connectionStatus.connected": {
       "source": "0338189c985eee9c",
       "output": "e9f3d961b3b354ab"
@@ -133132,9 +133500,21 @@
       "source": "eca8b731e7cd38c6",
       "output": "05a1a5c392b344cb"
     },
+    "shell.documentTopBar.archiveDatabase": {
+      "source": "2f3f85c6da40ae0e",
+      "output": "4eefbc62d57db147"
+    },
     "shell.documentTopBar.copyLink": {
       "source": "6a752b442eff4efe",
       "output": "97baac24beb8434c"
+    },
+    "shell.documentTopBar.databaseActions": {
+      "source": "83f74c630359a5a3",
+      "output": "f31cf932ffb4d4c8"
+    },
+    "shell.documentTopBar.databaseLabel": {
+      "source": "c125befb1633ebc8",
+      "output": "6465841514685a76"
     },
     "shell.documentTopBar.exportMarkdown": {
       "source": "6eac2786da2a5b6b",
@@ -133183,6 +133563,10 @@
     "shell.documentTopBar.template": {
       "source": "62625609456dd64f",
       "output": "c0b6efe5d6732d56"
+    },
+    "shell.documentTopBar.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "c8cede0af6281136"
     },
     "shell.globalLinks.admin": {
       "source": "2456bb8ed72ffaa4",
@@ -133964,6 +134348,10 @@
       "source": "f410bbf99a019f0b",
       "output": "15bc491b1424a330"
     },
+    "shell.paletteCommands.page.archiveDatabase": {
+      "source": "962d2ea8f2d55cf2",
+      "output": "affaa74228a50ab2"
+    },
     "shell.paletteCommands.page.archiveKeywords": {
       "source": "8e5fa2108bd1d32d",
       "output": "d4ac81cacf87dd49"
@@ -134232,6 +134620,30 @@
       "source": "409a0494f04c8b54",
       "output": "7b1396ecd52e43e5"
     },
+    "shell.paletteCommands.rowPeek.copyLink": {
+      "source": "a60c8c2cff99a69b",
+      "output": "64f73f6b53d16512"
+    },
+    "shell.paletteCommands.rowPeek.copyLinkKeywords": {
+      "source": "ac4c6d0fa4345bc4",
+      "output": "1443cdd50c561acb"
+    },
+    "shell.paletteCommands.rowPeek.duplicate": {
+      "source": "7f4236a01fa3a237",
+      "output": "fa9cc3a5cfdbb33e"
+    },
+    "shell.paletteCommands.rowPeek.duplicateKeywords": {
+      "source": "15009ce72b873807",
+      "output": "b3bfeeb96fe0aea5"
+    },
+    "shell.paletteCommands.rowPeek.move": {
+      "source": "5f02b357ccf7add0",
+      "output": "db34ad2d21cce00c"
+    },
+    "shell.paletteCommands.rowPeek.moveKeywords": {
+      "source": "5db229a733398199",
+      "output": "06aa36bba2beaf52"
+    },
     "shell.paletteCommands.rowPeek.openAsPage": {
       "source": "4e9a524c49f06b6c",
       "output": "e170261535732621"
@@ -134239,6 +134651,14 @@
     "shell.paletteCommands.rowPeek.openAsPageKeywords": {
       "source": "90a7a8715ab690cb",
       "output": "89663ced05f912eb"
+    },
+    "shell.paletteCommands.rowPeek.trash": {
+      "source": "2ede4252ace85612",
+      "output": "fa64c0fadff3cb5f"
+    },
+    "shell.paletteCommands.rowPeek.trashKeywords": {
+      "source": "ef8fdadf9851a7df",
+      "output": "fcc327e6387bfaa4"
     },
     "shell.paletteCommands.rowSelection.aiFill": {
       "source": "39be5c88f2267065",
@@ -144166,6 +144586,10 @@
       "source": "1e460f2f03549f37",
       "output": "ec2a8afb16e1e051"
     },
+    "database.peek.menuLabel": {
+      "source": "364d71c40955864b",
+      "output": "e8bbad69dbf4d94c"
+    },
     "database.peek.notAPageDescription": {
       "source": "5e424c77e9df05a1",
       "output": "0265d38bc416737c"
@@ -144185,6 +144609,10 @@
     "database.peek.resizeHint": {
       "source": "4f6b1214ba5357b9",
       "output": "207ab19ed1a39e56"
+    },
+    "database.peek.trash": {
+      "source": "b82789db9d33e297",
+      "output": "8a05d5c56f91af03"
     },
     "database.peek.unavailableDescription": {
       "source": "2516775a7676018b",
@@ -154510,6 +154938,10 @@
       "source": "5217a0d0aa6d9a70",
       "output": "8f868227c0ad74cc"
     },
+    "features.zeilen-in-der-seitenleiste.details.p5": {
+      "source": "fb6bb5087bd2edef",
+      "output": "cff4aa8a7cfb174c"
+    },
     "features.zeilen-in-der-seitenleiste.summary": {
       "source": "a786e7cec7b70fa8",
       "output": "a034723617af22a7"
@@ -160534,6 +160966,26 @@
       "source": "4f6b1214ba5357b9",
       "output": "207ab19ed1a39e56"
     },
+    "shell.archiveConfirm.databaseConfirm": {
+      "source": "2f3f85c6da40ae0e",
+      "output": "303b1b21e40bff5a"
+    },
+    "shell.archiveConfirm.databaseDescription": {
+      "source": "c5d51e6fcc5bd8db",
+      "output": "4dddf80020e97f37"
+    },
+    "shell.archiveConfirm.databaseDescriptionUnknown": {
+      "source": "0cc86b768899b781",
+      "output": "5f6b224e3d9cda03"
+    },
+    "shell.archiveConfirm.databaseTitle": {
+      "source": "7de8313a27922dbe",
+      "output": "b8563acb8274c54d"
+    },
+    "shell.archiveConfirm.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "5604e5096a53eba8"
+    },
     "shell.connectionStatus.connected": {
       "source": "0338189c985eee9c",
       "output": "b975a318ec74089c"
@@ -160658,9 +161110,21 @@
       "source": "eca8b731e7cd38c6",
       "output": "d7b372fd3748e2fe"
     },
+    "shell.documentTopBar.archiveDatabase": {
+      "source": "2f3f85c6da40ae0e",
+      "output": "37c23e8880e377d0"
+    },
     "shell.documentTopBar.copyLink": {
       "source": "6a752b442eff4efe",
       "output": "03586b9f754dcda5"
+    },
+    "shell.documentTopBar.databaseActions": {
+      "source": "83f74c630359a5a3",
+      "output": "1b0a40036e31103f"
+    },
+    "shell.documentTopBar.databaseLabel": {
+      "source": "c125befb1633ebc8",
+      "output": "f74810de5d1a9a45"
     },
     "shell.documentTopBar.exportMarkdown": {
       "source": "6eac2786da2a5b6b",
@@ -160709,6 +161173,10 @@
     "shell.documentTopBar.template": {
       "source": "62625609456dd64f",
       "output": "a0258b09710f3007"
+    },
+    "shell.documentTopBar.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "5604e5096a53eba8"
     },
     "shell.globalLinks.admin": {
       "source": "2456bb8ed72ffaa4",
@@ -161490,6 +161958,10 @@
       "source": "f410bbf99a019f0b",
       "output": "0c735e8869f9dc75"
     },
+    "shell.paletteCommands.page.archiveDatabase": {
+      "source": "962d2ea8f2d55cf2",
+      "output": "303b1b21e40bff5a"
+    },
     "shell.paletteCommands.page.archiveKeywords": {
       "source": "8e5fa2108bd1d32d",
       "output": "1521a3039b8364d5"
@@ -161758,6 +162230,30 @@
       "source": "409a0494f04c8b54",
       "output": "42583b25e362515e"
     },
+    "shell.paletteCommands.rowPeek.copyLink": {
+      "source": "a60c8c2cff99a69b",
+      "output": "4e8dcf75016f95c5"
+    },
+    "shell.paletteCommands.rowPeek.copyLinkKeywords": {
+      "source": "ac4c6d0fa4345bc4",
+      "output": "f88c20c9ec601d6f"
+    },
+    "shell.paletteCommands.rowPeek.duplicate": {
+      "source": "7f4236a01fa3a237",
+      "output": "3bfbdac7a384b643"
+    },
+    "shell.paletteCommands.rowPeek.duplicateKeywords": {
+      "source": "15009ce72b873807",
+      "output": "0cc7e7d5f2352f5c"
+    },
+    "shell.paletteCommands.rowPeek.move": {
+      "source": "5f02b357ccf7add0",
+      "output": "18ba5b81e6be9604"
+    },
+    "shell.paletteCommands.rowPeek.moveKeywords": {
+      "source": "5db229a733398199",
+      "output": "aff07975f7abb16f"
+    },
     "shell.paletteCommands.rowPeek.openAsPage": {
       "source": "4e9a524c49f06b6c",
       "output": "5b953a6892be97e3"
@@ -161765,6 +162261,14 @@
     "shell.paletteCommands.rowPeek.openAsPageKeywords": {
       "source": "90a7a8715ab690cb",
       "output": "b150d3b17c5d09f6"
+    },
+    "shell.paletteCommands.rowPeek.trash": {
+      "source": "2ede4252ace85612",
+      "output": "462e0c38c6ec8fb8"
+    },
+    "shell.paletteCommands.rowPeek.trashKeywords": {
+      "source": "ef8fdadf9851a7df",
+      "output": "2a35a043fdfb0b2d"
     },
     "shell.paletteCommands.rowSelection.aiFill": {
       "source": "39be5c88f2267065",
@@ -171692,6 +172196,10 @@
       "source": "1e460f2f03549f37",
       "output": "db11d8d7e73ded36"
     },
+    "database.peek.menuLabel": {
+      "source": "364d71c40955864b",
+      "output": "4cc2da9b426c2d33"
+    },
     "database.peek.notAPageDescription": {
       "source": "5e424c77e9df05a1",
       "output": "e1979dd4b1c96e8f"
@@ -171711,6 +172219,10 @@
     "database.peek.resizeHint": {
       "source": "4f6b1214ba5357b9",
       "output": "8b1677831bcfac46"
+    },
+    "database.peek.trash": {
+      "source": "b82789db9d33e297",
+      "output": "c042688376fdebae"
     },
     "database.peek.unavailableDescription": {
       "source": "2516775a7676018b",
@@ -182036,6 +182548,10 @@
       "source": "5217a0d0aa6d9a70",
       "output": "c05805d03106f493"
     },
+    "features.zeilen-in-der-seitenleiste.details.p5": {
+      "source": "fb6bb5087bd2edef",
+      "output": "fdcf79d07dd1d0c7"
+    },
     "features.zeilen-in-der-seitenleiste.summary": {
       "source": "a786e7cec7b70fa8",
       "output": "ecbfa48ac3fe6391"
@@ -188060,6 +188576,26 @@
       "source": "4f6b1214ba5357b9",
       "output": "97ff37b3068904aa"
     },
+    "shell.archiveConfirm.databaseConfirm": {
+      "source": "2f3f85c6da40ae0e",
+      "output": "c56cbb702be215fb"
+    },
+    "shell.archiveConfirm.databaseDescription": {
+      "source": "c5d51e6fcc5bd8db",
+      "output": "0547fd50ad75218d"
+    },
+    "shell.archiveConfirm.databaseDescriptionUnknown": {
+      "source": "0cc86b768899b781",
+      "output": "5c869bc543f81ded"
+    },
+    "shell.archiveConfirm.databaseTitle": {
+      "source": "7de8313a27922dbe",
+      "output": "b9307cf99a3048cf"
+    },
+    "shell.archiveConfirm.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "9469c6553b7543ea"
+    },
     "shell.connectionStatus.connected": {
       "source": "0338189c985eee9c",
       "output": "7444e37ea660c24c"
@@ -188184,9 +188720,21 @@
       "source": "eca8b731e7cd38c6",
       "output": "a7192ca1ffa6fb16"
     },
+    "shell.documentTopBar.archiveDatabase": {
+      "source": "2f3f85c6da40ae0e",
+      "output": "c56cbb702be215fb"
+    },
     "shell.documentTopBar.copyLink": {
       "source": "6a752b442eff4efe",
       "output": "c19488a055649c41"
+    },
+    "shell.documentTopBar.databaseActions": {
+      "source": "83f74c630359a5a3",
+      "output": "428b93f5eb570fef"
+    },
+    "shell.documentTopBar.databaseLabel": {
+      "source": "c125befb1633ebc8",
+      "output": "e96ebe9f4156003a"
     },
     "shell.documentTopBar.exportMarkdown": {
       "source": "6eac2786da2a5b6b",
@@ -188235,6 +188783,10 @@
     "shell.documentTopBar.template": {
       "source": "62625609456dd64f",
       "output": "80c9253b84d6f9b1"
+    },
+    "shell.documentTopBar.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "9469c6553b7543ea"
     },
     "shell.globalLinks.admin": {
       "source": "2456bb8ed72ffaa4",
@@ -189016,6 +189568,10 @@
       "source": "f410bbf99a019f0b",
       "output": "ac0f6b223b267faf"
     },
+    "shell.paletteCommands.page.archiveDatabase": {
+      "source": "962d2ea8f2d55cf2",
+      "output": "c56cbb702be215fb"
+    },
     "shell.paletteCommands.page.archiveKeywords": {
       "source": "8e5fa2108bd1d32d",
       "output": "80c6deee64426147"
@@ -189284,6 +189840,30 @@
       "source": "409a0494f04c8b54",
       "output": "b65f7dcba08ae5b9"
     },
+    "shell.paletteCommands.rowPeek.copyLink": {
+      "source": "a60c8c2cff99a69b",
+      "output": "fda10ab1dd15f2a8"
+    },
+    "shell.paletteCommands.rowPeek.copyLinkKeywords": {
+      "source": "ac4c6d0fa4345bc4",
+      "output": "96a85d467d2037f2"
+    },
+    "shell.paletteCommands.rowPeek.duplicate": {
+      "source": "7f4236a01fa3a237",
+      "output": "4e80ecdaec7d94c1"
+    },
+    "shell.paletteCommands.rowPeek.duplicateKeywords": {
+      "source": "15009ce72b873807",
+      "output": "49f22ff97235064c"
+    },
+    "shell.paletteCommands.rowPeek.move": {
+      "source": "5f02b357ccf7add0",
+      "output": "267f10b3ee87ddf5"
+    },
+    "shell.paletteCommands.rowPeek.moveKeywords": {
+      "source": "5db229a733398199",
+      "output": "90a70ee2abbe34ef"
+    },
     "shell.paletteCommands.rowPeek.openAsPage": {
       "source": "4e9a524c49f06b6c",
       "output": "c9e50c0df7f2fc12"
@@ -189291,6 +189871,14 @@
     "shell.paletteCommands.rowPeek.openAsPageKeywords": {
       "source": "90a7a8715ab690cb",
       "output": "f0df782aa668393d"
+    },
+    "shell.paletteCommands.rowPeek.trash": {
+      "source": "2ede4252ace85612",
+      "output": "74448776f5b9cb4f"
+    },
+    "shell.paletteCommands.rowPeek.trashKeywords": {
+      "source": "ef8fdadf9851a7df",
+      "output": "39941920771b5a43"
     },
     "shell.paletteCommands.rowSelection.aiFill": {
       "source": "39be5c88f2267065",

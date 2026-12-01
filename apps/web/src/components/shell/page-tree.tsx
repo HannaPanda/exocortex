@@ -23,6 +23,7 @@ import { useCreateProject } from '@/lib/api/project-queries';
 import { documentHref } from '@/lib/document-href';
 import { usePersistentState } from '@/lib/use-persistent-state';
 
+import { useArchiveConfirm } from './archive-confirm';
 import { MoveWorkspaceDialog } from './move-workspace-dialog';
 import { PageTreeHeader } from './page-tree-header';
 import { PageTreeRow, type PageTreeRowContext } from './page-tree-row';
@@ -84,6 +85,7 @@ export function PageTree({ workspaceId, onOpenTrash }: PageTreeProps) {
   const createDocument = useCreateDocument(workspaceId);
   const createProjectMutation = useCreateProject(workspaceId);
   const archiveDocument = useArchiveDocument(workspaceId);
+  const { confirmArchive, element: archiveConfirm } = useArchiveConfirm();
   const updateDocument = useUpdateDocument(workspaceId);
   const moveDocument = useMoveDocument(workspaceId);
   // Per workspace, and persisted: which rows are unfolded is orientation, and
@@ -249,7 +251,11 @@ export function PageTree({ workspaceId, onOpenTrash }: PageTreeProps) {
     setIcon: (documentId, selection) => {
       void updateDocument.mutateAsync({ documentId, request: selection });
     },
-    archive: (documentId) => void archiveDocument.mutateAsync(documentId),
+    archive: (node) => {
+      void confirmArchive(node).then(async (confirmed) => {
+        if (confirmed) await archiveDocument.mutateAsync(node.id);
+      });
+    },
     startWorkspaceMove: (node) => {
       setMoveWorkspaceNode(node);
       setMoveTargetWorkspaceId('');
@@ -324,6 +330,8 @@ export function PageTree({ workspaceId, onOpenTrash }: PageTreeProps) {
           </button>
         </div>
       </ScrollArea>
+
+      {archiveConfirm}
 
       <SuggestParentDialog
         workspaceId={workspaceId}

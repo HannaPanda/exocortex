@@ -317,6 +317,8 @@
     "resize": "Breite der Seitenleiste",
     "resizeHint": "Ziehen ändert die Breite, ein Doppelklick setzt sie zurück",
     "openAsPage": "Als ganze Seite öffnen",
+    "menuLabel": "Zeile „{title}“",
+    "trash": "Zeile in den Papierkorb",
     "loading": "Zeile wird geladen",
     "unavailableTitle": "Zeile nicht verfügbar",
     "unavailableDescription": "Diese Zeile gibt es nicht mehr, oder du darfst sie nicht öffnen.",

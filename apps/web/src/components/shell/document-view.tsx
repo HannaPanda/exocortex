@@ -129,7 +129,11 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
 
   return (
     <RowPeekProvider workspaceId={workspaceId} documentId={documentId}>
-      <div className="flex min-h-0 flex-1 flex-col">
+      {/* Relative for the side panel a row of a database opens in (issue
+          #239). It lies over the whole height, top bar included (issue
+          #330): the menu at the top right is then the row's, and the
+          database's own menu is back once the panel closes. */}
+      <div className="relative flex min-h-0 flex-1 flex-col">
         <DocumentTopBar
           workspaceId={workspaceId}
           documentId={documentId}
@@ -151,8 +155,6 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
           </p>
         ) : null}
 
-        {/* The page area, and over its right-hand part the side panel a row
-            of a database opens in (issue #239). */}
         <div className="relative flex min-h-0 flex-1 flex-col">
           {detail.type === 'COLLECTION' ? (
             <div className="exocortex-page-scroll group/page flex min-h-0 flex-1 flex-col overflow-y-auto">
@@ -181,8 +183,9 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
               user={user}
             />
           )}
-          <RowPeekPanel />
         </div>
+
+        <RowPeekPanel />
 
         <PagePropertiesDialog
           workspaceId={workspaceId}

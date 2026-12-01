@@ -317,6 +317,8 @@
     "resize": "Sidebar width",
     "resizeHint": "Drag to resize, double-click to reset",
     "openAsPage": "Open as full page",
+    "menuLabel": "Row “{title}”",
+    "trash": "Move row to trash",
     "loading": "Loading row",
     "unavailableTitle": "Row unavailable",
     "unavailableDescription": "This row no longer exists, or you don’t have permission to open it.",

@@ -499,6 +499,7 @@
       "suggestParent": "Suggest location",
       "suggestParentKeywords": "location suggestion suggest file sort where belongs",
       "archive": "Move page to trash",
+      "archiveDatabase": "Move database to trash",
       "archiveKeywords": "delete archive trash remove",
       "current": "current",
       "untitled": "Untitled",
@@ -545,7 +546,15 @@
       "openAsPage": "Open open row as full page",
       "openAsPageKeywords": "row page fullscreen full page open sidebar preview peek",
       "close": "Close sidebar",
-      "closeKeywords": "sidebar preview peek row close collapse hide"
+      "closeKeywords": "sidebar preview peek row close collapse hide",
+      "copyLink": "Copy link to open row",
+      "copyLinkKeywords": "row link address url copy share sidebar",
+      "duplicate": "Duplicate open row",
+      "duplicateKeywords": "row duplicate copy clone sidebar",
+      "move": "Move open row",
+      "moveKeywords": "row move relocate elsewhere page sidebar",
+      "trash": "Move open row to trash",
+      "trashKeywords": "row delete remove trash discard sidebar"
     },
     "knowledgeMap": {
       "appearance": "Knowledge map appearance",
@@ -575,6 +584,9 @@
     "file": "File …",
     "restore": "Restore",
     "actions": "Page actions",
+    "databaseActions": "Database actions",
+    "databaseLabel": "Database “{title}”",
+    "untitled": "Untitled",
     "copyLink": "Copy link",
     "linkCopied": "Link copied",
     "linkCopyFailed": "Could not copy link",
@@ -586,9 +598,17 @@
     "render": "Publish as PDF …",
     "importMarkdown": "Import Markdown",
     "archive": "Move to trash",
+    "archiveDatabase": "Move database to trash",
     "aiWorking": "AI is working here",
     "aiWorkingReading": "An AI run is currently reading this page. Nothing is locked, you can keep writing.",
     "aiWorkingWriting": "An AI run is currently writing to this page. Nothing is locked, you can keep writing."
+  },
+  "archiveConfirm": {
+    "untitled": "Untitled",
+    "databaseTitle": "Move database “{title}” to trash?",
+    "databaseDescription": "{count, plural, =0 {The database has no rows.} one {The database and its # row will be moved to the trash.} other {The database and all # rows will be moved to the trash.}} You can restore them from there.",
+    "databaseDescriptionUnknown": "The database and all its rows will be moved to the trash. You can restore them from there.",
+    "databaseConfirm": "Move database to trash"
   },
   "documentTitleInput": {
     "label": "Page title",

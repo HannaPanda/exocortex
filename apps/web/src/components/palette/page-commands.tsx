@@ -292,8 +292,14 @@ export function pageMenuCommands(
       <FolderTreeIcon className={ICON} />,
       () => h().file(),
     ),
-    command('archive', t('archive'), t('archiveKeywords'), <TrashIcon className={ICON} />, () =>
-      h().archive(),
+    // A database says so (issue #330): with one of its rows open beside it,
+    // "the page" could be read as the row, and this takes every row along.
+    command(
+      'archive',
+      detail.type === 'COLLECTION' ? t('archiveDatabase') : t('archive'),
+      t('archiveKeywords'),
+      <TrashIcon className={ICON} />,
+      () => h().archive(),
     ),
   );
   // Choosing the place yourself, by walking the tree. Only with the tree at

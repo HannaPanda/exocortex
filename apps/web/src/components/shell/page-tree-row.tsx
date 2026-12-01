@@ -63,7 +63,8 @@ export interface PageTreeRowContext {
   createChild: (parentId: string, type?: 'PAGE' | 'COLLECTION') => void;
   createProject: (parentId: string) => void;
   setIcon: (documentId: string, selection: PageIconSelection) => void;
-  archive: (documentId: string) => void;
+  /** Asks first for a database, naming its rows (issue #330). */
+  archive: (node: DocumentTreeNode) => void;
   startWorkspaceMove: (node: DocumentTreeNode) => void;
   suggestParent: (node: DocumentTreeNode) => void;
 }
@@ -445,7 +446,7 @@ function PageTreeRowMenu({
         <FolderInputIcon /> {t('moveWorkspace')}
       </Item>
       <Separator />
-      <Item variant="destructive" onClick={() => archive(node.id)}>
+      <Item variant="destructive" onClick={() => archive(node)}>
         <TrashIcon /> {t('archive')}
       </Item>
     </Content>

@@ -499,6 +499,7 @@
       "suggestParent": "Ablageort vorschlagen lassen",
       "suggestParentKeywords": "ablageort vorschlag vorschlagen einsortieren wohin gehört",
       "archive": "Seite in den Papierkorb legen",
+      "archiveDatabase": "Datenbank in den Papierkorb legen",
       "archiveKeywords": "löschen archivieren papierkorb entfernen",
       "current": "aktuell",
       "untitled": "Ohne Titel",
@@ -545,7 +546,15 @@
       "openAsPage": "Offene Zeile als ganze Seite öffnen",
       "openAsPageKeywords": "zeile seite vollbild ganze seite öffnen seitenleiste vorschau peek",
       "close": "Seitenleiste schließen",
-      "closeKeywords": "seitenleiste vorschau peek zeile schließen zuklappen ausblenden"
+      "closeKeywords": "seitenleiste vorschau peek zeile schließen zuklappen ausblenden",
+      "copyLink": "Link der offenen Zeile kopieren",
+      "copyLinkKeywords": "zeile link adresse url kopieren teilen seitenleiste",
+      "duplicate": "Offene Zeile duplizieren",
+      "duplicateKeywords": "zeile duplizieren kopie kopieren verdoppeln seitenleiste",
+      "move": "Offene Zeile verschieben",
+      "moveKeywords": "zeile verschieben umziehen woanders hin seite seitenleiste",
+      "trash": "Offene Zeile in den Papierkorb legen",
+      "trashKeywords": "zeile löschen entfernen papierkorb wegwerfen seitenleiste"
     },
     "knowledgeMap": {
       "appearance": "Aussehen der Wissenskarte",
@@ -575,6 +584,9 @@
     "file": "Einsortieren …",
     "restore": "Wiederherstellen",
     "actions": "Seitenaktionen",
+    "databaseActions": "Aktionen der Datenbank",
+    "databaseLabel": "Datenbank „{title}“",
+    "untitled": "Unbenannt",
     "copyLink": "Link kopieren",
     "linkCopied": "Link kopiert",
     "linkCopyFailed": "Kopieren nicht möglich",
@@ -586,9 +598,17 @@
     "render": "Als PDF veröffentlichen …",
     "importMarkdown": "Markdown importieren",
     "archive": "In den Papierkorb",
+    "archiveDatabase": "Datenbank in den Papierkorb",
     "aiWorking": "KI arbeitet gerade hier",
     "aiWorkingReading": "Ein KI-Lauf liest gerade diese Seite. Gesperrt ist nichts, du kannst weiterschreiben.",
     "aiWorkingWriting": "Ein KI-Lauf schreibt gerade in diese Seite. Gesperrt ist nichts, du kannst weiterschreiben."
+  },
+  "archiveConfirm": {
+    "untitled": "Unbenannt",
+    "databaseTitle": "Datenbank „{title}“ in den Papierkorb legen?",
+    "databaseDescription": "{count, plural, =0 {Die Datenbank hat keine Zeilen.} one {Die Datenbank und ihre # Zeile kommen in den Papierkorb.} other {Die Datenbank und alle # Zeilen kommen in den Papierkorb.}} Von dort kannst du sie wiederherstellen.",
+    "databaseDescriptionUnknown": "Die Datenbank und alle ihre Zeilen kommen in den Papierkorb. Von dort kannst du sie wiederherstellen.",
+    "databaseConfirm": "Datenbank in den Papierkorb"
   },
   "documentTitleInput": {
     "label": "Seitentitel",

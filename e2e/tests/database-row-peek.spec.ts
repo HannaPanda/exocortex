@@ -294,6 +294,66 @@ test.describe('a row in the side panel (issue #239)', () => {
     await page.keyboard.press('Escape');
     await expect(peek).toHaveCount(0);
   });
+
+  test('acts on the open row from its own menu, and asks before the database goes (issue #330)', async ({
+    page,
+    baseURL,
+  }) => {
+    const { databaseId, rowIds } = await databaseWithRows(page, baseURL, [
+      'Bleibt eins',
+      'Weg damit',
+      'Bleibt zwei',
+    ]);
+    const doomed = rowIds.get('Weg damit') as string;
+    await openByArrow(page, doomed);
+    const peek = page.getByTestId('row-peek');
+    await expect(peek.getByTestId('document-title')).toHaveValue('Weg damit', { timeout: 15_000 });
+
+    // The panel reaches over the top bar: the database's menu is under it,
+    // and the three dots at the top right are the row's.
+    const databaseMenu = await page.getByTestId('document-actions').boundingBox();
+    const panel = await peek.boundingBox();
+    expect(panel?.y ?? 999).toBeLessThanOrEqual(databaseMenu?.y ?? 0);
+    expect(panel?.x ?? 999).toBeLessThanOrEqual(databaseMenu?.x ?? 0);
+
+    await peek.getByTestId('row-peek-actions').click();
+    const menu = page.getByTestId('row-peek-menu');
+    await expect(menu).toContainText('Zeile „Weg damit“');
+    await menu.getByTestId('row-peek-trash').click();
+    await expect(peek).toHaveCount(0);
+
+    // Only the row went: the database and the other rows stay.
+    await expect(page.locator('[data-testid^="database-row-"]')).toHaveCount(2, {
+      timeout: 15_000,
+    });
+    await expect(rowById(page, doomed)).toHaveCount(0);
+    const database = await page.request.get(`/api/documents/${databaseId}`);
+    expect(((await database.json()) as { archivedAt: string | null }).archivedAt).toBeNull();
+    const row = await page.request.get(`/api/documents/${doomed}`);
+    expect(((await row.json()) as { archivedAt: string | null }).archivedAt).not.toBeNull();
+
+    // The database's own menu says whose it is, and its trash asks first,
+    // naming the rows that would go along.
+    await page.getByTestId('document-actions').click();
+    await expect(page.getByTestId('document-actions-label')).toContainText(
+      'Datenbank „Seitenleiste',
+    );
+    await page.getByTestId('archive-document').click();
+    const confirm = page.getByTestId('destructive-confirm');
+    await expect(confirm).toContainText('alle 2 Zeilen');
+    await confirm.getByTestId('destructive-cancel').click();
+    await expect(confirm).toHaveCount(0);
+    const kept = await page.request.get(`/api/documents/${databaseId}`);
+    expect(((await kept.json()) as { archivedAt: string | null }).archivedAt).toBeNull();
+
+    // Confirmed, it goes, rows and all, into the trash.
+    await page.getByTestId('document-actions').click();
+    await page.getByTestId('archive-document').click();
+    await page.getByTestId('destructive-confirm-button').click();
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+$/, { timeout: 15_000 });
+    const gone = await page.request.get(`/api/documents/${databaseId}`);
+    expect(((await gone.json()) as { archivedAt: string | null }).archivedAt).not.toBeNull();
+  });
 });
 
 test.describe('a database in the page tree (issue #221)', () => {
