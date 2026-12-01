@@ -96,9 +96,11 @@ test('inserts an answer at the cursor of the open page, and Strg+Z takes it back
   await expect(surface.locator('li', { hasText: 'zwei' })).toBeVisible();
   await expect(surface).not.toContainText('## ');
   const order = await surface.locator(':scope > *').allInnerTexts();
-  const texts = order.map((text) => text.trim()).filter((text) => text.length > 0);
-  expect(texts.indexOf('Oben')).toBeLessThan(texts.indexOf(`Ergebnis ${marker}`));
-  expect(texts.indexOf(`Ergebnis ${marker}`)).toBeLessThan(texts.indexOf('Unten'));
+  // A heading's text carries its decorations too, so blocks are found by containment.
+  const at = (words: string): number => order.findIndex((text) => text.includes(words));
+  expect(at('Oben')).toBeGreaterThanOrEqual(0);
+  expect(at('Oben')).toBeLessThan(at(`Ergebnis ${marker}`));
+  expect(at(`Ergebnis ${marker}`)).toBeLessThan(at('Unten'));
 
   // Undo like any other edit.
   await surface.getByText('Unten', { exact: true }).click();
