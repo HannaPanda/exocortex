@@ -18,6 +18,7 @@ import { DATABASE_ROW_BATCH_TOOLS } from './tools/database-rows-batch.js';
 import { DATABASE_TOOLS } from './tools/databases.js';
 import { ENTITY_TOOLS } from './tools/entities.js';
 import { EVAL_TOOLS } from './tools/evals.js';
+import { FAVORITE_TOOLS } from './tools/favorites.js';
 import { FEATURE_TOOLS } from './tools/features.js';
 import { INBOX_TOOLS } from './tools/inbox.js';
 import { INVITATION_TOOLS } from './tools/invitations.js';
@@ -71,6 +72,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...LINK_TOOLS,
   ...COMMENT_TOOLS,
   ...SHARE_TOOLS,
+  ...FAVORITE_TOOLS,
   ...SEARCH_TOOLS,
   ...SAVED_QUERY_TOOLS,
   ...WORK_ITEM_TOOLS,

@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-326 routes are reachable from at least one client; 192 from all three.
+330 routes are reachable from at least one client; 196 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -46,6 +46,7 @@ reorder routes shipped with no way to them in the browser.
 | `DELETE /api/eval-runs/:x` | ✓ | · | ✓ | `exo_eval_run_delete` |
 | `DELETE /api/me/api-tokens/:x` | ✓ | · | · | — |
 | `DELETE /api/me/connections/:x` | ✓ | · | · | — |
+| `DELETE /api/me/favorites/:x` | ✓ | ✓ | ✓ | `exo_favorite_remove` |
 | `DELETE /api/me/knowledge-map-appearance` | · | ✓ | ✓ | `exo_knowledge_map_appearance_set` |
 | `DELETE /api/me/push/devices/:x` | ✓ | ✓ | ✓ | `exo_push_device_remove` |
 | `DELETE /api/project-builds/:x` | ✓ | ✓ | ✓ | `exo_project_build_delete` |
@@ -119,6 +120,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/mcp/clients/:x` | ✓ | · | · | — |
 | `GET /api/me/api-tokens` | ✓ | · | · | — |
 | `GET /api/me/connections` | ✓ | · | · | — |
+| `GET /api/me/favorites` | ✓ | ✓ | ✓ | `exo_favorites` |
 | `GET /api/me/knowledge-map-appearance` | ✓ | ✓ | ✓ | `exo_knowledge_map_appearance` |
 | `GET /api/me/notification-preferences` | ✓ | ✓ | ✓ | `exo_notification_preferences` |
 | `GET /api/me/outgoing-shares` | ✓ | ✓ | ✓ | `exo_share_mine` |
@@ -290,6 +292,8 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/invitations/accept` | ✓ | · | · | — |
 | `POST /api/invitations/preview` | ✓ | · | · | — |
 | `POST /api/me/api-tokens` | ✓ | · | · | — |
+| `POST /api/me/favorites/:x` | ✓ | ✓ | ✓ | `exo_favorite_add` |
+| `POST /api/me/favorites/:x/reorder` | ✓ | ✓ | ✓ | `exo_favorite_reorder` |
 | `POST /api/me/push/devices` | ✓ | · | · | — |
 | `POST /api/me/push/send` | ✓ | ✓ | ✓ | `exo_push_send` |
 | `POST /api/memory/facts/:x/promote` | ✓ | ✓ | ✓ | `exo_memory_fact_promote` |

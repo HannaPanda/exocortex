@@ -54,7 +54,7 @@ export const ROUTING_QUESTIONS = {
   automations:
     'set up something that happens automatically: on a schedule, when something changes, or as a recurring reminder',
   notifications:
-    "change the user's own settings: interface language, notifications, push to a device, email preferences",
+    "change the user's own settings: interface language, notifications, push to a device, email preferences, or the user's favourite pages",
   projects: 'work on a LaTeX project: its source files, bibliography, compiling it and its errors',
   render: 'turn a page into a PDF or a print-ready document, or manage render templates',
   web: 'search the internet or read a web page, for anything the workspace itself cannot know such as current prices, news or results',

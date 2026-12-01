@@ -349,7 +349,7 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
   },
   notifications: {
     label:
-      'Push-Geräte, Benachrichtigungen, die Sprache der Oberfläche und das Aussehen der Wissenskarte.',
+      'Push-Geräte, Benachrichtigungen, die Sprache der Oberfläche, das Aussehen der Wissenskarte und die eigenen Favoriten.',
     keywords: [
       'benachricht',
       'push',
@@ -362,6 +362,8 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
       'aussehen',
       'bloom',
       'leucht',
+      'favorit',
+      'lesezeichen',
     ],
   },
   projects: {
