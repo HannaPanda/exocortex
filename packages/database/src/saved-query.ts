@@ -183,6 +183,11 @@ export function compileStructuralFilter(
     parts.push(entityCondition(definition.entityIds, definition.entityMatch));
   }
 
+  if (definition.createdByIds.length > 0) {
+    const creators = Prisma.join(definition.createdByIds.map((id) => Prisma.sql`${id}`));
+    parts.push(Prisma.sql`document."createdById" IN (${creators})`);
+  }
+
   for (const [column, range] of [
     ['updatedAt', definition.updated],
     ['createdAt', definition.created],
@@ -295,6 +300,38 @@ function reorder(rows: SavedQueryRow[], sort: SavedQuerySort): SavedQueryRow[] {
   }
 }
 
+/** A word as a literal `ILIKE` pattern: `%` and `_` in it mean themselves. */
+function likeLiteral(word: string): string {
+  return word.replace(/[\\%_]/g, (character) => `\\${character}`);
+}
+
+/**
+ * The words of a title-only query (issue #298), as one predicate.
+ *
+ * Every word has to stand somewhere in the title, in any order and as part of
+ * a longer word, because "steuer 2025" has to find "Steuererklärung 2025".
+ * Bound as values, never concatenated into the statement.
+ */
+export function titleCondition(text: string): Prisma.Sql {
+  const words = text.split(/\s+/).filter((word) => word.length > 0);
+  return Prisma.join(
+    words.map((word) => Prisma.sql`document."title" ILIKE ${`%${likeLiteral(word)}%`}`),
+    ' AND ',
+  );
+}
+
+/**
+ * How a title-only query orders by relevance: the title that is exactly the
+ * words, then one that starts with them, then the most recently changed. The
+ * index has no say here, because it was never asked.
+ */
+function titleRelevance(text: string): Prisma.Sql {
+  const lowered = text.toLowerCase();
+  return Prisma.sql`(lower(document."title") = ${lowered}) DESC,
+    (lower(document."title") LIKE ${`${likeLiteral(lowered)}%`}) DESC,
+    document."updatedAt" DESC`;
+}
+
 export async function runSavedQuery(
   deps: SavedQueryRunDeps,
   input: SavedQueryRunInput,
@@ -319,6 +356,24 @@ export async function runSavedQuery(
       rows: rows.slice(0, limit).map((row) => toRow(row, 0)),
       truncated: rows.length > limit,
       adapter: 'none',
+    };
+  }
+
+  if (definition.textMode === 'TITLE') {
+    // The title alone, in the database: no adapter and no model call, and
+    // the body's words never count (issue #298).
+    const rows = await deps.prisma.$queryRaw<DocumentRow[]>(Prisma.sql`
+      SELECT ${DOCUMENT_COLUMNS}
+      FROM "document" AS document
+      LEFT JOIN "document_search_index" AS index ON index."documentId" = document."id"
+      WHERE ${structural} AND ${titleCondition(text)}
+      ORDER BY ${definition.sort === 'RELEVANCE' ? titleRelevance(text) : orderBy(definition.sort)}
+      LIMIT ${limit + 1}
+    `);
+    return {
+      rows: rows.slice(0, limit).map((row) => toRow(row, 0)),
+      truncated: rows.length > limit,
+      adapter: 'title',
     };
   }
 

@@ -15004,6 +15004,26 @@
       "source": "bd53d92e29279bfd",
       "output": "1727b5f1efb7fc34"
     },
+    "features.grosse-suche.details.p1": {
+      "source": "13f77dd34e363dee",
+      "output": "833c1a64bd57d3ac"
+    },
+    "features.grosse-suche.details.p2": {
+      "source": "05548f62c4cc1069",
+      "output": "d849b491914ac461"
+    },
+    "features.grosse-suche.summary": {
+      "source": "46e48452fd12537d",
+      "output": "d8d91cac9021a707"
+    },
+    "features.grosse-suche.title": {
+      "source": "da239b7851d9a1b3",
+      "output": "2bf1095af754a864"
+    },
+    "features.grosse-suche.where": {
+      "source": "b00d348510c3f7fd",
+      "output": "4802bbaa89556fef"
+    },
     "features.hinweisbox.details.p1": {
       "source": "2caa870b79dc358b",
       "output": "0123499dd91c79d9"
@@ -19556,6 +19576,14 @@
       "source": "23ec7d7e6edfa554",
       "output": "d70b9e24bca26b40"
     },
+    "search.builder.creatorAnybody": {
+      "source": "a6607a0912f35df9",
+      "output": "12ed8d14a55fdb47"
+    },
+    "search.builder.creatorLabel": {
+      "source": "edf061d48d58d2bf",
+      "output": "374cd9d220fbeb7a"
+    },
     "search.builder.entityLabel": {
       "source": "25462e1b26fb685b",
       "output": "be6ad25873bbe08d"
@@ -19600,10 +19628,6 @@
       "source": "2fb0556b006fad01",
       "output": "23c5cdc6269ef451"
     },
-    "search.builder.semantic": {
-      "source": "d41bf35052416852",
-      "output": "a20d8adfcfafeddf"
-    },
     "search.builder.sort.CREATED_ASC": {
       "source": "c9ab0609f6f2e91a",
       "output": "453fd020ef3ebff4"
@@ -19639,6 +19663,22 @@
     "search.builder.textLabel": {
       "source": "aaf6d58fe7992365",
       "output": "c474ada7331d606c"
+    },
+    "search.builder.textMode.HYBRID": {
+      "source": "22bed04fec14e7c6",
+      "output": "3652c70cf1e59ab4"
+    },
+    "search.builder.textMode.KEYWORD": {
+      "source": "5f936c31854551d5",
+      "output": "fc077350311cda55"
+    },
+    "search.builder.textMode.TITLE": {
+      "source": "a4b7130ea5397b3a",
+      "output": "112c7245433d3838"
+    },
+    "search.builder.textModeLabel": {
+      "source": "c84dbf452a47b408",
+      "output": "fa792556a141483d"
     },
     "search.builder.textPlaceholder": {
       "source": "2bcd0cbeeab47bd4",
@@ -19763,6 +19803,14 @@
     "search.command.minimumLength": {
       "source": "cd154eac0eef4ced",
       "output": "e8a2c9dcf687d0a9"
+    },
+    "search.command.openSearchArea": {
+      "source": "3f20258ef75352cc",
+      "output": "685619f580066ef0"
+    },
+    "search.command.openSearchAreaHint": {
+      "source": "f1cef9f352f7ccd3",
+      "output": "fba27f5fca316efd"
     },
     "search.command.readout": {
       "source": "c4bd501449e28ecf",
@@ -42790,6 +42838,26 @@
       "source": "bd53d92e29279bfd",
       "output": "6d89f5e33a1d8a85"
     },
+    "features.grosse-suche.details.p1": {
+      "source": "13f77dd34e363dee",
+      "output": "c980a450bf4ded2f"
+    },
+    "features.grosse-suche.details.p2": {
+      "source": "05548f62c4cc1069",
+      "output": "bf644d39fc565d7f"
+    },
+    "features.grosse-suche.summary": {
+      "source": "46e48452fd12537d",
+      "output": "c8402523dcd6634d"
+    },
+    "features.grosse-suche.title": {
+      "source": "da239b7851d9a1b3",
+      "output": "838bd7472c6b6f01"
+    },
+    "features.grosse-suche.where": {
+      "source": "b00d348510c3f7fd",
+      "output": "acdac022e49d3254"
+    },
     "features.hinweisbox.details.p1": {
       "source": "2caa870b79dc358b",
       "output": "d18895612d8888a0"
@@ -47342,6 +47410,14 @@
       "source": "23ec7d7e6edfa554",
       "output": "1bba71a51144f309"
     },
+    "search.builder.creatorAnybody": {
+      "source": "a6607a0912f35df9",
+      "output": "958b41a7fafe3e10"
+    },
+    "search.builder.creatorLabel": {
+      "source": "edf061d48d58d2bf",
+      "output": "36adeaf8666874ee"
+    },
     "search.builder.entityLabel": {
       "source": "25462e1b26fb685b",
       "output": "71562db24ff8f5cb"
@@ -47386,10 +47462,6 @@
       "source": "2fb0556b006fad01",
       "output": "be8e93de80995655"
     },
-    "search.builder.semantic": {
-      "source": "d41bf35052416852",
-      "output": "4890342bef7057e9"
-    },
     "search.builder.sort.CREATED_ASC": {
       "source": "c9ab0609f6f2e91a",
       "output": "9e9a50616c7acbb2"
@@ -47425,6 +47497,22 @@
     "search.builder.textLabel": {
       "source": "aaf6d58fe7992365",
       "output": "03a01e052caf77c7"
+    },
+    "search.builder.textMode.HYBRID": {
+      "source": "22bed04fec14e7c6",
+      "output": "6a58f99adfd396e0"
+    },
+    "search.builder.textMode.KEYWORD": {
+      "source": "5f936c31854551d5",
+      "output": "df6d77fa8a2574e9"
+    },
+    "search.builder.textMode.TITLE": {
+      "source": "a4b7130ea5397b3a",
+      "output": "a1c45e5e455d965e"
+    },
+    "search.builder.textModeLabel": {
+      "source": "c84dbf452a47b408",
+      "output": "70ede8a548a2062e"
     },
     "search.builder.textPlaceholder": {
       "source": "2bcd0cbeeab47bd4",
@@ -47549,6 +47637,14 @@
     "search.command.minimumLength": {
       "source": "cd154eac0eef4ced",
       "output": "f42585f318134d1d"
+    },
+    "search.command.openSearchArea": {
+      "source": "3f20258ef75352cc",
+      "output": "291d7193d30c2537"
+    },
+    "search.command.openSearchAreaHint": {
+      "source": "f1cef9f352f7ccd3",
+      "output": "90ece0f8f0299221"
     },
     "search.command.readout": {
       "source": "c4bd501449e28ecf",
@@ -70576,6 +70672,26 @@
       "source": "bd53d92e29279bfd",
       "output": "1f96320789a375ec"
     },
+    "features.grosse-suche.details.p1": {
+      "source": "13f77dd34e363dee",
+      "output": "5ff529f39029e7cb"
+    },
+    "features.grosse-suche.details.p2": {
+      "source": "05548f62c4cc1069",
+      "output": "e390de6ffbc97a31"
+    },
+    "features.grosse-suche.summary": {
+      "source": "46e48452fd12537d",
+      "output": "4f2c0c78a9fc43dd"
+    },
+    "features.grosse-suche.title": {
+      "source": "da239b7851d9a1b3",
+      "output": "3ad80a9ae7d77596"
+    },
+    "features.grosse-suche.where": {
+      "source": "b00d348510c3f7fd",
+      "output": "e8b8324ff1290b1a"
+    },
     "features.hinweisbox.details.p1": {
       "source": "2caa870b79dc358b",
       "output": "b23cdf7d16feadc4"
@@ -75128,6 +75244,14 @@
       "source": "23ec7d7e6edfa554",
       "output": "c966b06bc0666aaa"
     },
+    "search.builder.creatorAnybody": {
+      "source": "a6607a0912f35df9",
+      "output": "030b4ab58608f56d"
+    },
+    "search.builder.creatorLabel": {
+      "source": "edf061d48d58d2bf",
+      "output": "dc8805602c345b87"
+    },
     "search.builder.entityLabel": {
       "source": "25462e1b26fb685b",
       "output": "e134941e64206807"
@@ -75172,10 +75296,6 @@
       "source": "2fb0556b006fad01",
       "output": "170701157d8c43e3"
     },
-    "search.builder.semantic": {
-      "source": "d41bf35052416852",
-      "output": "2f45a2678d2bbf9e"
-    },
     "search.builder.sort.CREATED_ASC": {
       "source": "c9ab0609f6f2e91a",
       "output": "dddb0dc1a32fc1c8"
@@ -75211,6 +75331,22 @@
     "search.builder.textLabel": {
       "source": "aaf6d58fe7992365",
       "output": "7427b9db3bb18339"
+    },
+    "search.builder.textMode.HYBRID": {
+      "source": "22bed04fec14e7c6",
+      "output": "77c2e2154c4b59cd"
+    },
+    "search.builder.textMode.KEYWORD": {
+      "source": "5f936c31854551d5",
+      "output": "b33d109274a73c07"
+    },
+    "search.builder.textMode.TITLE": {
+      "source": "a4b7130ea5397b3a",
+      "output": "baf87f2886307c1a"
+    },
+    "search.builder.textModeLabel": {
+      "source": "c84dbf452a47b408",
+      "output": "51a27ec8a7dccb61"
     },
     "search.builder.textPlaceholder": {
       "source": "2bcd0cbeeab47bd4",
@@ -75335,6 +75471,14 @@
     "search.command.minimumLength": {
       "source": "cd154eac0eef4ced",
       "output": "134b4e017fe5250f"
+    },
+    "search.command.openSearchArea": {
+      "source": "3f20258ef75352cc",
+      "output": "c82f383b8003b015"
+    },
+    "search.command.openSearchAreaHint": {
+      "source": "f1cef9f352f7ccd3",
+      "output": "210a5baf3a126d00"
     },
     "search.command.readout": {
       "source": "c4bd501449e28ecf",
@@ -98362,6 +98506,26 @@
       "source": "bd53d92e29279bfd",
       "output": "0c5ae0c161293904"
     },
+    "features.grosse-suche.details.p1": {
+      "source": "13f77dd34e363dee",
+      "output": "39322653ac45b38e"
+    },
+    "features.grosse-suche.details.p2": {
+      "source": "05548f62c4cc1069",
+      "output": "981f052022d6b807"
+    },
+    "features.grosse-suche.summary": {
+      "source": "46e48452fd12537d",
+      "output": "d3db729f953bc2c5"
+    },
+    "features.grosse-suche.title": {
+      "source": "da239b7851d9a1b3",
+      "output": "0591771d80583396"
+    },
+    "features.grosse-suche.where": {
+      "source": "b00d348510c3f7fd",
+      "output": "9e915828e7fff031"
+    },
     "features.hinweisbox.details.p1": {
       "source": "2caa870b79dc358b",
       "output": "3207a9a23c9adf5a"
@@ -102914,6 +103078,14 @@
       "source": "23ec7d7e6edfa554",
       "output": "dbf4899b6e8f7b1c"
     },
+    "search.builder.creatorAnybody": {
+      "source": "a6607a0912f35df9",
+      "output": "f15178e1da56c344"
+    },
+    "search.builder.creatorLabel": {
+      "source": "edf061d48d58d2bf",
+      "output": "92865a6ef1dcd782"
+    },
     "search.builder.entityLabel": {
       "source": "25462e1b26fb685b",
       "output": "f5ed74bc370550c7"
@@ -102958,10 +103130,6 @@
       "source": "2fb0556b006fad01",
       "output": "d45b7cce7f6302a0"
     },
-    "search.builder.semantic": {
-      "source": "d41bf35052416852",
-      "output": "3dd0b5cfbff4184a"
-    },
     "search.builder.sort.CREATED_ASC": {
       "source": "c9ab0609f6f2e91a",
       "output": "63dac3c272967c15"
@@ -102997,6 +103165,22 @@
     "search.builder.textLabel": {
       "source": "aaf6d58fe7992365",
       "output": "15aab807c9255b12"
+    },
+    "search.builder.textMode.HYBRID": {
+      "source": "22bed04fec14e7c6",
+      "output": "6a3a527a12ac211e"
+    },
+    "search.builder.textMode.KEYWORD": {
+      "source": "5f936c31854551d5",
+      "output": "19fdc0cc14c1ae62"
+    },
+    "search.builder.textMode.TITLE": {
+      "source": "a4b7130ea5397b3a",
+      "output": "a33db43865c33cc0"
+    },
+    "search.builder.textModeLabel": {
+      "source": "c84dbf452a47b408",
+      "output": "9fd94fcc933ad0c5"
     },
     "search.builder.textPlaceholder": {
       "source": "2bcd0cbeeab47bd4",
@@ -103121,6 +103305,14 @@
     "search.command.minimumLength": {
       "source": "cd154eac0eef4ced",
       "output": "ce0abad6fd78f7fc"
+    },
+    "search.command.openSearchArea": {
+      "source": "3f20258ef75352cc",
+      "output": "66d72941eab20dd1"
+    },
+    "search.command.openSearchAreaHint": {
+      "source": "f1cef9f352f7ccd3",
+      "output": "b6f114d15405f27b"
     },
     "search.command.readout": {
       "source": "c4bd501449e28ecf",
@@ -126148,6 +126340,26 @@
       "source": "bd53d92e29279bfd",
       "output": "f27897f6d46b04ef"
     },
+    "features.grosse-suche.details.p1": {
+      "source": "13f77dd34e363dee",
+      "output": "1e8780c72478b389"
+    },
+    "features.grosse-suche.details.p2": {
+      "source": "05548f62c4cc1069",
+      "output": "b1e0625fd79ea983"
+    },
+    "features.grosse-suche.summary": {
+      "source": "46e48452fd12537d",
+      "output": "b5ebf13f5fe9b405"
+    },
+    "features.grosse-suche.title": {
+      "source": "da239b7851d9a1b3",
+      "output": "22d1103b90efa96e"
+    },
+    "features.grosse-suche.where": {
+      "source": "b00d348510c3f7fd",
+      "output": "814d40d6badb623e"
+    },
     "features.hinweisbox.details.p1": {
       "source": "2caa870b79dc358b",
       "output": "331952e6c15b142a"
@@ -130700,6 +130912,14 @@
       "source": "23ec7d7e6edfa554",
       "output": "1022499eef434fe4"
     },
+    "search.builder.creatorAnybody": {
+      "source": "a6607a0912f35df9",
+      "output": "3932c574d88fb5f9"
+    },
+    "search.builder.creatorLabel": {
+      "source": "edf061d48d58d2bf",
+      "output": "a5420826eea39c4c"
+    },
     "search.builder.entityLabel": {
       "source": "25462e1b26fb685b",
       "output": "6dac8380163f00a6"
@@ -130744,10 +130964,6 @@
       "source": "2fb0556b006fad01",
       "output": "072b6e5fc6ca39b5"
     },
-    "search.builder.semantic": {
-      "source": "d41bf35052416852",
-      "output": "be3ef3f93b0d38ea"
-    },
     "search.builder.sort.CREATED_ASC": {
       "source": "c9ab0609f6f2e91a",
       "output": "f6d0b8e3d691fd17"
@@ -130783,6 +130999,22 @@
     "search.builder.textLabel": {
       "source": "aaf6d58fe7992365",
       "output": "4b1af079ced26078"
+    },
+    "search.builder.textMode.HYBRID": {
+      "source": "22bed04fec14e7c6",
+      "output": "dd4db0a31e8d4604"
+    },
+    "search.builder.textMode.KEYWORD": {
+      "source": "5f936c31854551d5",
+      "output": "949fbd9e4bda1a85"
+    },
+    "search.builder.textMode.TITLE": {
+      "source": "a4b7130ea5397b3a",
+      "output": "2435dcc61ff77941"
+    },
+    "search.builder.textModeLabel": {
+      "source": "c84dbf452a47b408",
+      "output": "31adfc897e9f0211"
     },
     "search.builder.textPlaceholder": {
       "source": "2bcd0cbeeab47bd4",
@@ -130907,6 +131139,14 @@
     "search.command.minimumLength": {
       "source": "cd154eac0eef4ced",
       "output": "2b43a66796dd93ac"
+    },
+    "search.command.openSearchArea": {
+      "source": "3f20258ef75352cc",
+      "output": "669d4ba0a5eddd0b"
+    },
+    "search.command.openSearchAreaHint": {
+      "source": "f1cef9f352f7ccd3",
+      "output": "8b4608899a217fd6"
     },
     "search.command.readout": {
       "source": "c4bd501449e28ecf",
@@ -153934,6 +154174,26 @@
       "source": "bd53d92e29279bfd",
       "output": "4d0dad6eefd61fbb"
     },
+    "features.grosse-suche.details.p1": {
+      "source": "13f77dd34e363dee",
+      "output": "c5e62156d17590e4"
+    },
+    "features.grosse-suche.details.p2": {
+      "source": "05548f62c4cc1069",
+      "output": "a1e5b38fff63d5c6"
+    },
+    "features.grosse-suche.summary": {
+      "source": "46e48452fd12537d",
+      "output": "ed1b157c1ac8752a"
+    },
+    "features.grosse-suche.title": {
+      "source": "da239b7851d9a1b3",
+      "output": "7cddc2d0c13765ee"
+    },
+    "features.grosse-suche.where": {
+      "source": "b00d348510c3f7fd",
+      "output": "68403910c4761c3a"
+    },
     "features.hinweisbox.details.p1": {
       "source": "2caa870b79dc358b",
       "output": "e5521b7e808b2ded"
@@ -158486,6 +158746,14 @@
       "source": "23ec7d7e6edfa554",
       "output": "83cf305b77469c0c"
     },
+    "search.builder.creatorAnybody": {
+      "source": "a6607a0912f35df9",
+      "output": "a33014ddd6c9c00b"
+    },
+    "search.builder.creatorLabel": {
+      "source": "edf061d48d58d2bf",
+      "output": "2284870167d5d8e5"
+    },
     "search.builder.entityLabel": {
       "source": "25462e1b26fb685b",
       "output": "f45656622d5d1a2b"
@@ -158530,10 +158798,6 @@
       "source": "2fb0556b006fad01",
       "output": "5db59d9a7d16c268"
     },
-    "search.builder.semantic": {
-      "source": "d41bf35052416852",
-      "output": "41d1eb751596522d"
-    },
     "search.builder.sort.CREATED_ASC": {
       "source": "c9ab0609f6f2e91a",
       "output": "12f5eb0c527b2037"
@@ -158569,6 +158833,22 @@
     "search.builder.textLabel": {
       "source": "aaf6d58fe7992365",
       "output": "1cf9481bdc51b264"
+    },
+    "search.builder.textMode.HYBRID": {
+      "source": "22bed04fec14e7c6",
+      "output": "4ae4988c2646c8e4"
+    },
+    "search.builder.textMode.KEYWORD": {
+      "source": "5f936c31854551d5",
+      "output": "9841acd9377cdc9c"
+    },
+    "search.builder.textMode.TITLE": {
+      "source": "a4b7130ea5397b3a",
+      "output": "edbcd73e89a8ac20"
+    },
+    "search.builder.textModeLabel": {
+      "source": "c84dbf452a47b408",
+      "output": "383e225981f269b0"
     },
     "search.builder.textPlaceholder": {
       "source": "2bcd0cbeeab47bd4",
@@ -158693,6 +158973,14 @@
     "search.command.minimumLength": {
       "source": "cd154eac0eef4ced",
       "output": "0b255478cb6db653"
+    },
+    "search.command.openSearchArea": {
+      "source": "3f20258ef75352cc",
+      "output": "41f8dda2fdbb1cc6"
+    },
+    "search.command.openSearchAreaHint": {
+      "source": "f1cef9f352f7ccd3",
+      "output": "69e742ceb868fb1c"
     },
     "search.command.readout": {
       "source": "c4bd501449e28ecf",
@@ -181720,6 +182008,26 @@
       "source": "bd53d92e29279bfd",
       "output": "db12bb1363df5a75"
     },
+    "features.grosse-suche.details.p1": {
+      "source": "13f77dd34e363dee",
+      "output": "593498f639118178"
+    },
+    "features.grosse-suche.details.p2": {
+      "source": "05548f62c4cc1069",
+      "output": "0d333cd7a0c14de1"
+    },
+    "features.grosse-suche.summary": {
+      "source": "46e48452fd12537d",
+      "output": "c867018c7dcb9e46"
+    },
+    "features.grosse-suche.title": {
+      "source": "da239b7851d9a1b3",
+      "output": "3aef5efd580bdf00"
+    },
+    "features.grosse-suche.where": {
+      "source": "b00d348510c3f7fd",
+      "output": "e76ba24713f64559"
+    },
     "features.hinweisbox.details.p1": {
       "source": "2caa870b79dc358b",
       "output": "ba5c51ef730bcd34"
@@ -186272,6 +186580,14 @@
       "source": "23ec7d7e6edfa554",
       "output": "90f238fea1a3cfe5"
     },
+    "search.builder.creatorAnybody": {
+      "source": "a6607a0912f35df9",
+      "output": "fdf558d7cd30066d"
+    },
+    "search.builder.creatorLabel": {
+      "source": "edf061d48d58d2bf",
+      "output": "d47c097c0a3c77b1"
+    },
     "search.builder.entityLabel": {
       "source": "25462e1b26fb685b",
       "output": "0ede0e06c8b92940"
@@ -186316,10 +186632,6 @@
       "source": "2fb0556b006fad01",
       "output": "dca74592532003cf"
     },
-    "search.builder.semantic": {
-      "source": "d41bf35052416852",
-      "output": "2e32ee1570ccda06"
-    },
     "search.builder.sort.CREATED_ASC": {
       "source": "c9ab0609f6f2e91a",
       "output": "a3771e60802700dc"
@@ -186355,6 +186667,22 @@
     "search.builder.textLabel": {
       "source": "aaf6d58fe7992365",
       "output": "e4aef49d081e85ee"
+    },
+    "search.builder.textMode.HYBRID": {
+      "source": "22bed04fec14e7c6",
+      "output": "e7b4172c45c97cda"
+    },
+    "search.builder.textMode.KEYWORD": {
+      "source": "5f936c31854551d5",
+      "output": "5d097d2f1e0e808b"
+    },
+    "search.builder.textMode.TITLE": {
+      "source": "a4b7130ea5397b3a",
+      "output": "2566b08f4aa0c539"
+    },
+    "search.builder.textModeLabel": {
+      "source": "c84dbf452a47b408",
+      "output": "d6b51770a5f9c1d7"
     },
     "search.builder.textPlaceholder": {
       "source": "2bcd0cbeeab47bd4",
@@ -186479,6 +186807,14 @@
     "search.command.minimumLength": {
       "source": "cd154eac0eef4ced",
       "output": "912d5ec027fac8fc"
+    },
+    "search.command.openSearchArea": {
+      "source": "3f20258ef75352cc",
+      "output": "617f95b541a38290"
+    },
+    "search.command.openSearchAreaHint": {
+      "source": "f1cef9f352f7ccd3",
+      "output": "8a19c5271767f978"
     },
     "search.command.readout": {
       "source": "c4bd501449e28ecf",

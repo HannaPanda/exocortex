@@ -1,6 +1,6 @@
 'use client';
 
-import { ClockIcon, ListFilterIcon } from 'lucide-react';
+import { ClockIcon, ListFilterIcon, SlidersHorizontalIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -50,6 +50,29 @@ function withPlace(
   if (result.attachment !== null) return `${inAttachment(result.attachment.filename)} · ${snippet}`;
   const heading = result.section?.path[result.section.path.length - 1];
   return heading === undefined ? snippet : `${heading} · ${snippet}`;
+}
+
+/**
+ * The way out to the big search (issue #298): the same words, with the
+ * filters, the sort and the title-only mode the palette has no room for.
+ */
+function searchAreaItems(
+  workspaceId: string | null,
+  query: string,
+  go: (href: string) => void,
+  words: { group: string; label: string; hint: string },
+): CommandItem[] {
+  if (workspaceId === null || query.length === 0) return [];
+  const href = `/arbeitsbereich/${workspaceId}/suche?q=${encodeURIComponent(query)}`;
+  return [
+    {
+      id: 'search-area-with-query',
+      ...words,
+      icon: <SlidersHorizontalIcon className="size-4 text-muted-foreground" />,
+      link: <Link href={href} data-testid="search-open-area" />,
+      onSelect: () => go(href),
+    },
+  ];
 }
 
 /**
@@ -265,9 +288,17 @@ export function SearchCommand({ workspaceId, open, onOpenChange, commands }: Sea
       };
     });
 
+    const widen = searchAreaItems(workspaceId, query.trim(), go, {
+      group: t('groupPages'),
+      label: t('openSearchArea', { query: query.trim() }),
+      hint: t('openSearchAreaHint'),
+    });
+
     // Enter lands on the first row: carry on where you were when nothing is
     // typed, run the command you named when something is.
-    return typed ? [...actions, ...stored, ...results] : [...recent, ...actions, ...stored];
+    return typed
+      ? [...actions, ...stored, ...results, ...widen]
+      : [...recent, ...actions, ...stored];
   }, [
     commands,
     enter,

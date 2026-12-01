@@ -109,6 +109,16 @@ describe('compileStructuralFilter', () => {
     expect(any.sql).toContain('EXISTS');
   });
 
+  it('binds the creators as values, never as SQL (issue #298)', () => {
+    const sql = compileStructuralFilter(
+      { workspaceId: 'ws1', definition: definition({ createdByIds: ['user_aaaa', 'user_bbbb'] }) },
+      undefined,
+    );
+    expect(sql.sql).toContain('document."createdById" IN (?,?)');
+    expect(sql.values).toEqual(['ws1', 'user_aaaa', 'user_bbbb']);
+    expect(sql.sql).not.toContain('user_aaaa');
+  });
+
   it('turns a relative window into a bound parameter, not into SQL', () => {
     const sql = compileStructuralFilter(
       { workspaceId: 'ws1', definition: definition({ updated: { withinDays: 7 } }), now: NOW },
@@ -251,6 +261,27 @@ describe('runSavedQuery', () => {
     expect(result.adapter).toBe('postgres');
     expect(runDeps.hybrid.search).not.toHaveBeenCalled();
     expect(runDeps.keyword.search).toHaveBeenCalled();
+  });
+
+  it('reads the title alone for TITLE, in SQL and without any adapter (issue #298)', async () => {
+    const runDeps = deps([row('a', '2026-01-01T00:00:00.000Z')]);
+    const result = await runSavedQuery(runDeps, {
+      workspaceId: 'ws1',
+      definition: definition({ text: 'steuer 10%', textMode: 'TITLE' }),
+    });
+    expect(result.adapter).toBe('title');
+    expect(result.rows.map((entry) => entry.documentId)).toEqual(['a']);
+    expect(runDeps.hybrid.search).not.toHaveBeenCalled();
+    expect(runDeps.keyword.search).not.toHaveBeenCalled();
+    const statement = vi.mocked(runDeps.prisma.$queryRaw).mock.calls[0]?.[0] as unknown as {
+      sql: string;
+      values: unknown[];
+    };
+    // Every word its own bound pattern, with a literal percent escaped.
+    expect(statement.sql).toContain('document."title" ILIKE ? AND document."title" ILIKE ?');
+    expect(statement.values).toContain('%steuer%');
+    expect(statement.values).toContain('%10\\%%');
+    expect(statement.sql).not.toContain('steuer');
   });
 
   it('reorders a text query when the reader asked for something other than relevance', async () => {

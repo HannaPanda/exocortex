@@ -13,6 +13,7 @@ import {
   type SavedQueryDateRange,
   type SavedQueryDefinition,
   type SavedQuerySort,
+  type SavedQueryTextMode,
 } from '@exocortex/contracts';
 import {
   Badge,
@@ -37,6 +38,7 @@ import { operatorsForType, useFilterWording } from '@/components/database/proper
 import { useDatabaseProperties } from '@/lib/api/database-queries';
 import { useDocumentTree } from '@/lib/api/document-queries';
 import { useEntities } from '@/lib/api/entity-queries';
+import { useWorkspacePeople } from '@/lib/api/workspace-queries';
 
 /**
  * The query builder (issue #74): one form for the question behind a saved
@@ -69,6 +71,8 @@ const SORTS: readonly SavedQuerySort[] = [
   'TITLE_ASC',
   'TITLE_DESC',
 ];
+
+const TEXT_MODES: readonly SavedQueryTextMode[] = ['HYBRID', 'KEYWORD', 'TITLE'];
 
 const WINDOW_CHOICES = ['any', '7', '30', '90', '365', 'custom'] as const;
 
@@ -105,6 +109,7 @@ export function SavedQueryBuilder({ workspaceId, value, onChange }: SavedQueryBu
   const collections = entries.filter((entry) => entry.node.type === 'COLLECTION');
   const properties = useDatabaseProperties(value.collectionId ?? undefined);
   const entities = useEntities({ q: '', type: null });
+  const people = useWorkspacePeople(workspaceId);
   const t = useTranslations('search.builder');
 
   const patch = (next: Partial<SavedQueryDefinition>): void => onChange({ ...value, ...next });
@@ -122,14 +127,31 @@ export function SavedQueryBuilder({ workspaceId, value, onChange }: SavedQueryBu
             patch({ text: event.target.value.length === 0 ? null : event.target.value })
           }
         />
-        <Label htmlFor="saved-query-semantic" className="gap-2 text-sm font-normal">
-          <Switch
-            id="saved-query-semantic"
-            checked={value.textMode === 'HYBRID'}
-            onCheckedChange={(checked) => patch({ textMode: checked ? 'HYBRID' : 'KEYWORD' })}
-          />
-          {t('semantic')}
-        </Label>
+        <div className="flex flex-wrap items-center gap-2">
+          <Label htmlFor="saved-query-text-mode" className="text-sm font-normal">
+            {t('textModeLabel')}
+          </Label>
+          <Select
+            value={value.textMode}
+            onValueChange={(next) => patch({ textMode: (next ?? 'HYBRID') as SavedQueryTextMode })}
+          >
+            <SelectTrigger
+              id="saved-query-text-mode"
+              data-testid="saved-query-text-mode"
+              size="sm"
+              className="w-auto"
+            >
+              <SelectValue>{() => t(`textMode.${value.textMode}`)}</SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              {TEXT_MODES.map((mode) => (
+                <SelectItem key={mode} value={mode}>
+                  {t(`textMode.${mode}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       <div className="grid gap-1.5">
@@ -224,31 +246,60 @@ export function SavedQueryBuilder({ workspaceId, value, onChange }: SavedQueryBu
         />
       )}
 
-      <div className="grid gap-1.5">
-        <Label htmlFor="saved-query-entity">{t('entityLabel')}</Label>
-        <Select
-          value={value.entityIds[0] ?? NO_VALUE}
-          onValueChange={(next) =>
-            patch({ entityIds: next === NO_VALUE || next === null ? [] : [next] })
-          }
-        >
-          <SelectTrigger id="saved-query-entity" data-testid="saved-query-entity">
-            <SelectValue>
-              {() =>
-                entities.data?.entities.find((entity) => entity.id === value.entityIds[0])?.title ??
-                t('none')
-              }
-            </SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value={NO_VALUE}>{t('none')}</SelectItem>
-            {(entities.data?.entities ?? []).map((entity) => (
-              <SelectItem key={entity.id} value={entity.id}>
-                {entity.title}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-1.5">
+          <Label htmlFor="saved-query-entity">{t('entityLabel')}</Label>
+          <Select
+            value={value.entityIds[0] ?? NO_VALUE}
+            onValueChange={(next) =>
+              patch({ entityIds: next === NO_VALUE || next === null ? [] : [next] })
+            }
+          >
+            <SelectTrigger id="saved-query-entity" data-testid="saved-query-entity">
+              <SelectValue>
+                {() =>
+                  entities.data?.entities.find((entity) => entity.id === value.entityIds[0])
+                    ?.title ?? t('none')
+                }
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={NO_VALUE}>{t('none')}</SelectItem>
+              {(entities.data?.entities ?? []).map((entity) => (
+                <SelectItem key={entity.id} value={entity.id}>
+                  {entity.title}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="grid gap-1.5">
+          <Label htmlFor="saved-query-creator">{t('creatorLabel')}</Label>
+          <Select
+            value={value.createdByIds[0] ?? NO_VALUE}
+            onValueChange={(next) =>
+              patch({ createdByIds: next === NO_VALUE || next === null ? [] : [next] })
+            }
+          >
+            <SelectTrigger id="saved-query-creator" data-testid="saved-query-creator">
+              <SelectValue>
+                {() =>
+                  people.members?.find((person) => person.userId === value.createdByIds[0])?.name ??
+                  t('creatorAnybody')
+                }
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={NO_VALUE}>{t('creatorAnybody')}</SelectItem>
+              {(people.members ?? []).map((person) => (
+                <SelectItem key={person.userId} value={person.userId}>
+                  {person.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">

@@ -1630,5 +1630,14 @@
       "p3": "Lista jest powiązana z czatem: jeśli usuniesz czat, zniknie razem z nim. W archiwum czatów pod /chats wygląda tak samo, a agenci odczytują ją za pomocą exo_chat_read."
     },
     "where": "W sekcji AI oraz pod /chats, nad odpowiedzią przebiegu, gdy tylko AI podzieli zadanie na kroki."
+  },
+  "grosse-suche": {
+    "title": "Zaawansowane wyszukiwanie z filtrami, sortowaniem i szukaniem tylko w tytule",
+    "summary": "Gdy Strg+K już nie wystarcza, zaawansowane wyszukiwanie przejmuje wpisane słowa i pozwala zawęzić wyniki: tylko w tytule, tylko strony określonej osoby, tylko poniżej danej strony, według przedziału czasu oraz z sortowaniem według trafności, daty lub tytułu.",
+    "details": {
+      "p1": "Gdy wpisujesz coś w Strg+K, pod wynikami pojawia się wiersz „Otwórz w zaawansowanym wyszukiwaniu”. Otwiera on panel wyszukiwania z dokładnie tymi słowami. Tam wybierasz zakres wyszukiwania: w treści także według znaczenia, w treści tylko według dosłownego brzmienia lub tylko w tytule. „Tylko w tytule” oznacza: każde słowo musi znajdować się w tytule strony, również jako część dłuższego słowa, a treść strony nie jest brana pod uwagę.",
+      "p2": "Oprócz tego opcja „Utworzone przez” zawęża wyniki do stron utworzonych przez konkretną osobę, „Tylko poniżej” do określonej części drzewa stron, a „Zmodyfikowano” i „Utworzono” do wybranego przedziału czasu. Kolejność sortowania ustawiasz poniżej. Wszystko to można zachować jako zapisane wyszukiwanie, dzięki czemu filtry pozostaną dostępne również po zakończeniu tej sesji."
+    },
+    "where": "Strg+K, wpisz słowa, a następnie „Otwórz w zaawansowanym wyszukiwaniu”; lub w dolnej części nawigacji „Szukaj”."
   }
 }

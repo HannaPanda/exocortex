@@ -1630,5 +1630,14 @@
       "p3": "Die Liste gehört zum Chat: Löschst du den Chat, ist sie mit weg. Im Chat-Archiv unter /chats steht sie genauso, und Agenten lesen sie mit exo_chat_read nach."
     },
     "where": "Im KI-Bereich und unter /chats, über der Antwort eines Laufs, sobald die KI eine Aufgabe in Schritte zerlegt."
+  },
+  "grosse-suche": {
+    "title": "Große Suche mit Filtern, Sortierung und Nur-Titel-Suche",
+    "summary": "Reicht Strg+K nicht mehr, nimmt die große Suche deine Wörter mit und lässt dich eingrenzen: nur im Titel, nur Seiten einer bestimmten Person, nur unterhalb einer Seite, nach Zeitraum, und sortiert nach Relevanz, Datum oder Titel.",
+    "details": {
+      "p1": "Tippst du in Strg+K etwas ein, steht unter den Treffern die Zeile „in der großen Suche öffnen“. Sie öffnet den Suchbereich mit genau diesen Wörtern. Dort wählst du, worin gesucht wird: im Inhalt auch nach Bedeutung, im Inhalt nur nach dem Wortlaut, oder nur im Titel. Nur im Titel heißt: jedes Wort muss im Seitentitel stehen, auch als Teil eines längeren Wortes, und was im Text der Seite steht, zählt nicht.",
+      "p2": "Daneben grenzt „Erstellt von“ auf die Seiten ein, die eine bestimmte Person angelegt hat, „Nur unterhalb von“ auf einen Teil des Seitenbaums, und „Geändert“ und „Angelegt“ auf einen Zeitraum. Die Reihenfolge stellst du darunter ein. Alles zusammen lässt sich als gespeicherte Suche aufheben, so bleiben die Filter auch über diese Sitzung hinaus erhalten."
+    },
+    "where": "Strg+K, Wörter tippen, dann „in der großen Suche öffnen“; oder in der Navigation unten „Suche“."
   }
 }

@@ -10,7 +10,12 @@
   "builder": {
     "textLabel": "Szukana fraza",
     "textPlaceholder": "Pozostaw puste, aby filtrować tylko według miejsca, typu i czasu",
-    "semantic": "Szukaj również według znaczenia, nie tylko dosłownych słów",
+    "textModeLabel": "Szukaj w",
+    "textMode": {
+      "HYBRID": "treści, także według znaczenia",
+      "KEYWORD": "treści, tylko według słów",
+      "TITLE": "tylko w tytule"
+    },
     "typesLabel": "Typ",
     "typesHint": "Brak wyboru oznacza: wszystko.",
     "types": {
@@ -24,6 +29,8 @@
     "collectionLabel": "Tylko wiersze bazy danych",
     "none": "brak",
     "entityLabel": "Wspomina encję",
+    "creatorLabel": "Utworzone przez",
+    "creatorAnybody": "dowolną osobę",
     "updatedLabel": "Zmodyfikowano",
     "createdLabel": "Utworzono",
     "sortLabel": "Kolejność",
@@ -127,6 +134,8 @@
     "readout": "{count, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}} · {tookMs} ms · {adapter}",
     "idleHint": "Ostatnio edytowane lub zacznij pisać, aby przeszukać cały tekst",
     "menuHint": "Backspace w pustym polu: jeden poziom wstecz",
-    "inAttachment": "Załącznik {filename}"
+    "inAttachment": "Załącznik {filename}",
+    "openSearchArea": "Otwórz „{query}” w pełnym wyszukiwaniu",
+    "openSearchAreaHint": "Z filtrami, sortowaniem i szukaniem tylko w tytułach"
   }
 }

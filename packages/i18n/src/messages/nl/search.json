@@ -10,7 +10,12 @@
   "builder": {
     "textLabel": "Zoekterm",
     "textPlaceholder": "Leeg laten om alleen op locatie, type en tijd te filteren",
-    "semantic": "Ook op betekenis zoeken, niet alleen op het woord",
+    "textModeLabel": "Zoeken in",
+    "textMode": {
+      "HYBRID": "inhoud, ook op betekenis",
+      "KEYWORD": "inhoud, alleen op exacte bewoording",
+      "TITLE": "alleen in titel"
+    },
     "typesLabel": "Type",
     "typesHint": "Niets gekozen betekent: alles.",
     "types": {
@@ -24,6 +29,8 @@
     "collectionLabel": "Alleen rijen van de database",
     "none": "geen",
     "entityLabel": "Vermeldt de entiteit",
+    "creatorLabel": "Gemaakt door",
+    "creatorAnybody": "maakt niet uit door wie",
     "updatedLabel": "Gewijzigd",
     "createdLabel": "Aangemaakt",
     "sortLabel": "Volgorde",
@@ -127,6 +134,8 @@
     "readout": "{count, plural, one {# resultaat} other {# resultaten}} · {tookMs} ms · {adapter}",
     "idleHint": "Recent bewerkt, of typ voor zoeken in volledige tekst",
     "menuHint": "Backspace in een leeg veld: één niveau terug",
-    "inAttachment": "Bijlage {filename}"
+    "inAttachment": "Bijlage {filename}",
+    "openSearchArea": "„{query}” in de uitgebreide zoekfunctie openen",
+    "openSearchAreaHint": "Met filters, sortering en zoeken op alleen titel"
   }
 }

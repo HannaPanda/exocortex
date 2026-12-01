@@ -32,16 +32,17 @@ The three surfaces:
 Every field is optional with a neutral default, so `{}` is the valid query
 "everything in this workspace, newest first".
 
-| Field                            | What it narrows                                                           |
-| -------------------------------- | ------------------------------------------------------------------------- |
-| `text`, `textMode`               | The words. `HYBRID` is the search box; `KEYWORD` is full-text alone       |
-| `types`                          | `PAGE`, `COLLECTION`, `PROJECT`. Empty means all                          |
-| `underDocumentId`                | A subtree, walked recursively **when the query runs**                     |
-| `collectionId`, `propertyFilter` | Rows of one database, filtered by the database view's own filter engine   |
-| `entityIds`, `entityMatch`       | Pages mentioning the entities, any of them or all of them                 |
-| `updated`, `created`             | `withinDays` for a window that keeps moving, else `after`/`before`        |
-| `includeArchived`                | Whether the trash counts                                                  |
-| `sort`, `limit`                  | Order and how many. `RELEVANCE` without a text falls back to newest first |
+| Field                            | What it narrows                                                                                                                  |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `text`, `textMode`               | The words. `HYBRID` is the search box; `KEYWORD` is full-text alone; `TITLE` matches every word in the title only, in SQL (#298) |
+| `types`                          | `PAGE`, `COLLECTION`, `PROJECT`. Empty means all                                                                                 |
+| `underDocumentId`                | A subtree, walked recursively **when the query runs**                                                                            |
+| `collectionId`, `propertyFilter` | Rows of one database, filtered by the database view's own filter engine                                                          |
+| `entityIds`, `entityMatch`       | Pages mentioning the entities, any of them or all of them                                                                        |
+| `createdByIds`                   | Pages created by any of these accounts (#298)                                                                                    |
+| `updated`, `created`             | `withinDays` for a window that keeps moving, else `after`/`before`                                                               |
+| `includeArchived`                | Whether the trash counts                                                                                                         |
+| `sort`, `limit`                  | Order and how many. `RELEVANCE` without a text falls back to newest first                                                        |
 
 `propertyFilter` requires `collectionId`; the contract refuses the pair without
 it, because a property id means nothing outside the database that defines it.
@@ -51,7 +52,10 @@ it, because a property id means nothing outside the database that defines it.
 `runSavedQuery` in `packages/database/src/saved-query.ts`. Two halves, in this
 order and not the other one:
 
-1. **The words**, if there are any. The adapter (`HybridSearchAdapter`, or
+1. **The words**, if there are any. `TITLE` never reaches an adapter: every
+   word becomes a bound `ILIKE` on `document."title"` beside the structural
+   predicate, ordered exact title, then prefix, then newest (`adapter: title`).
+   Otherwise the adapter (`HybridSearchAdapter`, or
    `PostgresSearchAdapter` for `KEYWORD`) is asked for `candidateLimit(limit)`
    hits: six times the limit, floor 120, ceiling 400.
 2. **Everything else**, as one SQL predicate over the alias `document`, built
@@ -108,7 +112,8 @@ every page view.
   it, plus the layout picker, the navigation switch and "Löschen".
 - The navigation lists the smart views under the page tree
   (`apps/web/src/components/shell/smart-views.tsx`).
-- `Strg+K` lists them by name and offers the search area.
+- `Strg+K` lists them by name and offers the search area; with words typed,
+  its last row opens the search area with them as `?q=` (#298).
 - The slash menu's "Gespeicherte Suche einbetten" inserts the block; its node
   view is `apps/web/src/components/search/saved-query-node-view.tsx`.
 

@@ -10,7 +10,12 @@
   "builder": {
     "textLabel": "Terme de recherche",
     "textPlaceholder": "Laisser vide pour filtrer uniquement par emplacement, type et date",
-    "semantic": "Chercher aussi par le sens, pas seulement par les mots",
+    "textModeLabel": "Chercher dans",
+    "textMode": {
+      "HYBRID": "contenu, aussi par sens",
+      "KEYWORD": "contenu, mot à mot uniquement",
+      "TITLE": "titre uniquement"
+    },
     "typesLabel": "Type",
     "typesHint": "Ne rien sélectionner signifie : tout.",
     "types": {
@@ -24,6 +29,8 @@
     "collectionLabel": "Uniquement les lignes de la base de données",
     "none": "aucune",
     "entityLabel": "Mentionne l’entité",
+    "creatorLabel": "Créé par",
+    "creatorAnybody": "peu importe l’auteur",
     "updatedLabel": "Modifié",
     "createdLabel": "Créé",
     "sortLabel": "Ordre",
@@ -127,6 +134,8 @@
     "readout": "{count, plural, one {# résultat} many {# de résultats} other {# résultats}} · {tookMs} ms · {adapter}",
     "idleHint": "Récemment modifiées, ou tape du texte pour la recherche en texte intégral",
     "menuHint": "Touche Retour arrière dans un champ vide : revenir d’un niveau",
-    "inAttachment": "Pièce jointe {filename}"
+    "inAttachment": "Pièce jointe {filename}",
+    "openSearchArea": "Ouvrir « {query} » dans la recherche avancée",
+    "openSearchAreaHint": "Avec filtres, tri et recherche dans le titre uniquement"
   }
 }

@@ -2,7 +2,7 @@
 
 import { type UseQueryResult } from '@tanstack/react-query';
 import { BookmarkPlusIcon, SaveIcon, Trash2Icon } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
@@ -83,9 +83,14 @@ export function SavedQueryPage({ workspaceId, savedQueryId }: SavedQueryPageProp
   const createSavedQuery = useCreateSavedQuery(workspaceId);
   const updateSavedQuery = useUpdateSavedQuery(workspaceId);
   const deleteSavedQuery = useDeleteSavedQuery(workspaceId);
+  // `?q=` carries the words over from the palette (issue #298), so a question
+  // that outgrew `Strg+K` does not have to be typed twice.
+  const carried = useSearchParams().get('q');
 
-  const [definition, setDefinition] = React.useState<SavedQueryDefinition>(
-    EMPTY_SAVED_QUERY_DEFINITION,
+  const [definition, setDefinition] = React.useState<SavedQueryDefinition>(() =>
+    savedQueryId === undefined && carried !== null && carried.trim().length > 0
+      ? { ...EMPTY_SAVED_QUERY_DEFINITION, text: carried.slice(0, 200) }
+      : EMPTY_SAVED_QUERY_DEFINITION,
   );
   const [display, setDisplay] = React.useState<SavedQueryDisplay>(DEFAULT_SAVED_QUERY_DISPLAY);
   const [saveOpen, setSaveOpen] = React.useState(false);

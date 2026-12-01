@@ -1630,5 +1630,14 @@
       "p3": "La lista fa parte della chat: se cancelli la chat, viene eliminata anche la lista. Compare allo stesso modo nell’archivio delle chat sotto /chats, e gli agenti la leggono tramite exo_chat_read."
     },
     "where": "Nell’area dell’IA e sotto /chats, sopra la risposta di un’esecuzione, non appena l’IA suddivide un’attività in passaggi."
+  },
+  "grosse-suche": {
+    "title": "Ricerca avanzata con filtri, ordinamento e ricerca solo nel titolo",
+    "summary": "Se Strg+K non basta più, la ricerca avanzata riprende i tuoi termini e ti permette di filtrare: solo nel titolo, solo pagine create da una persona specifica, solo sotto una determinata pagina, per intervallo di tempo e con ordinamento per pertinenza, data o titolo.",
+    "details": {
+      "p1": "Quando digiti qualcosa in Strg+K, sotto i risultati compare la riga «apri nella ricerca avanzata». Facendo clic si apre l’area di ricerca con quegli stessi termini. Lì puoi scegliere dove cercare: nel contenuto anche per significato, nel contenuto solo per corrispondenza esatta, oppure solo nel titolo. «Solo nel titolo» significa che ogni parola deve comparire nel titolo della pagina, anche come parte di una parola più lunga, mentre il testo della pagina viene ignorato.",
+      "p2": "Inoltre, «Creata da» limita i risultati alle pagine create da una persona specifica, «Solo sotto» a un ramo dell’albero delle pagine, e «Modificata» e «Creata» a un intervallo di tempo. Sotto puoi impostare l’ordine dei risultati. È possibile salvare l’intera configurazione come ricerca salvata, così i filtri rimarranno disponibili anche oltre la sessione corrente."
+    },
+    "where": "Strg+K, digita i termini, poi «apri nella ricerca avanzata»; oppure in basso nella barra di navigazione su «Cerca»."
   }
 }

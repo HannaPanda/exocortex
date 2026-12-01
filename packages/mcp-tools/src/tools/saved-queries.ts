@@ -28,10 +28,12 @@ import { type AnyToolDefinition, defineTool } from '../tool.js';
 
 const DEFINITION_HELP =
   'Die Abfrage kombiniert: text (Suchbegriff) mit textMode HYBRID (Volltext plus Bedeutung) ' +
-  'oder KEYWORD (nur Volltext), types (PAGE, COLLECTION, PROJECT), underDocumentId (nur ' +
+  'oder KEYWORD (nur Volltext) oder TITLE (nur im Seitentitel, jedes Wort muss darin stehen), ' +
+  'types (PAGE, COLLECTION, PROJECT), underDocumentId (nur ' +
   'unterhalb dieser Seite, zur Laufzeit aufgelöst), collectionId (nur Zeilen dieser Datenbank) ' +
   'mit propertyFilter (dieselben Filter wie eine Datenbankansicht), entityIds mit entityMatch ' +
-  'ANY oder ALL, updated und created (je withinDays für ein mitwanderndes Fenster, sonst after ' +
+  'ANY oder ALL, createdByIds (nur Seiten, die eines dieser Konten angelegt hat; die Ids ' +
+  'nennt exo_workspace_members), updated und created (je withinDays für ein mitwanderndes Fenster, sonst after ' +
   'und before), includeArchived, sort (RELEVANCE, UPDATED_DESC, UPDATED_ASC, CREATED_DESC, ' +
   'CREATED_ASC, TITLE_ASC, TITLE_DESC) und limit. Alle Felder sind optional.';
 

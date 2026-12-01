@@ -37,9 +37,12 @@ const dateBoundSchema = isoDateTimeSchema.refine(
  * when the deployment has it configured, degrading to full-text alone when it
  * does not (ADR-020). `KEYWORD` asks for full-text only, which is the right
  * answer for a query that is about an exact word rather than about a subject,
- * and which costs no embedding call.
+ * and which costs no embedding call. `TITLE` looks at the title alone (issue
+ * #298): every word has to stand in it, the body is never read, and like
+ * `KEYWORD` it costs no model call. It is the answer to "I know what the page
+ * is called" when the words also stand in fifty bodies.
  */
-export const savedQueryTextModeSchema = z.enum(['HYBRID', 'KEYWORD']);
+export const savedQueryTextModeSchema = z.enum(['HYBRID', 'KEYWORD', 'TITLE']);
 export type SavedQueryTextMode = z.infer<typeof savedQueryTextModeSchema>;
 
 /**
@@ -115,6 +118,11 @@ export const savedQueryDefinitionSchema = z
     /** Pages that mention these entities (issue #47). */
     entityIds: z.array(idSchema).max(20).default([]),
     entityMatch: savedQueryEntityMatchSchema.default('ANY'),
+    /**
+     * Only pages these accounts created (issue #298). Any of them, because
+     * "von Stefan oder mir" is the question; empty means anybody.
+     */
+    createdByIds: z.array(idSchema).max(20).default([]),
     updated: savedQueryDateRangeSchema.default(EMPTY_RANGE),
     created: savedQueryDateRangeSchema.default(EMPTY_RANGE),
     includeArchived: z.boolean().default(false),
@@ -140,6 +148,7 @@ export function isNarrowedSavedQuery(definition: SavedQueryDefinition): boolean 
     definition.underDocumentId !== null ||
     definition.collectionId !== null ||
     definition.entityIds.length > 0 ||
+    definition.createdByIds.length > 0 ||
     definition.updated.withinDays !== null ||
     definition.updated.after !== null ||
     definition.updated.before !== null ||

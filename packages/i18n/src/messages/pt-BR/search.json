@@ -10,7 +10,12 @@
   "builder": {
     "textLabel": "Termo de busca",
     "textPlaceholder": "Deixe em branco para filtrar apenas por local, tipo e período",
-    "semantic": "Buscar também por significado, não apenas pela palavra",
+    "textModeLabel": "Buscar em",
+    "textMode": {
+      "HYBRID": "conteúdo, incluindo por significado",
+      "KEYWORD": "conteúdo, apenas texto exato",
+      "TITLE": "apenas no título"
+    },
     "typesLabel": "Tipo",
     "typesHint": "Nada selecionado significa: tudo.",
     "types": {
@@ -24,6 +29,8 @@
     "collectionLabel": "Apenas linhas do banco de dados",
     "none": "nenhum",
     "entityLabel": "Menciona a entidade",
+    "creatorLabel": "Criado por",
+    "creatorAnybody": "qualquer pessoa",
     "updatedLabel": "Modificado",
     "createdLabel": "Criado",
     "sortLabel": "Ordem",
@@ -127,6 +134,8 @@
     "readout": "{count, plural, one {# resultado} many {# resultados} other {# resultados}} · {tookMs} ms · {adapter}",
     "idleHint": "Editadas recentemente, ou digite para buscar em texto completo",
     "menuHint": "Backspace no campo vazio: volta um nível",
-    "inAttachment": "Anexo {filename}"
+    "inAttachment": "Anexo {filename}",
+    "openSearchArea": "Abrir “{query}” na busca avançada",
+    "openSearchAreaHint": "Com filtros, ordenação e busca apenas por título"
   }
 }

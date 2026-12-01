@@ -201,7 +201,8 @@ export const workspaceMembersTool: AnyToolDefinition = defineTool({
     'Listet die Mitglieder eines Arbeitsbereichs mit Namen und Benutzer-Kennung (userId), ' +
     'nach Namen sortiert. Eine Personen-Spalte (PERSON) einer Datenbank speichert solche ' +
     'Kennungen: geschrieben wird mit exo_database_row_update und einer Liste von userIds, ' +
-    'und eintragen lässt sich nur, wer hier steht.',
+    'und eintragen lässt sich nur, wer hier steht. Dieselben Kennungen filtern eine gespeicherte ' +
+    'Suche nach Ersteller (createdByIds).',
   inputSchema: z.object({ workspaceId: idSchema }),
   surfaces: ['mcp', 'ai'],
   domain: 'databases',

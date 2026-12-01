@@ -1630,5 +1630,14 @@
       "p3": "De lijst hoort bij de chat: verwijder je de chat, dan verdwijnt ze ook. In het chatarchief onder /chats staat ze precies zo, en agenten lezen haar na met exo_chat_read."
     },
     "where": "In het AI-gedeelte en onder /chats, boven het antwoord van een run, zodra de AI een taak in stappen opdeelt."
+  },
+  "grosse-suche": {
+    "title": "Uitgebreid zoeken met filters, sortering en alleen-titel-zoeken",
+    "summary": "Als Strg+K niet meer volstaat, neemt het uitgebreide zoeken je zoektermen over en laat je filteren: alleen in de titel, alleen pagina’s van een bepaalde persoon, alleen onder een pagina, op tijdsperiode, en gesorteerd op relevantie, datum of titel.",
+    "details": {
+      "p1": "Typ je iets in Strg+K, dan staat er onder de resultaten de regel „in uitgebreid zoeken openen”. Deze opent het zoekscherm met precies die woorden. Daar kies je waarin wordt gezocht: in de inhoud ook op betekenis, in de inhoud alleen op exacte bewoording, of alleen in de titel. Alleen in de titel betekent: elk woord moet in de paginatitel staan, ook als deel van een langer woord, en wat er in de tekst van de pagina staat telt niet mee.",
+      "p2": "Daarnaast filtert „Gemaakt door” op de pagina’s die een bepaalde persoon heeft aangemaakt, „Alleen onder” op een deel van de paginaboom, en „Gewijzigd” en „Aangemaakt” op een tijdsperiode. De volgorde stel je daaronder in. Alles samen kun je als opgeslagen zoekopdracht bewaren, zodat de filters ook na deze sessie bewaard blijven."
+    },
+    "where": "Strg+K, zoekwoorden typen, dan „in uitgebreid zoeken openen”; of onderaan in de navigatie op „Zoeken”."
   }
 }

@@ -1630,5 +1630,14 @@
       "p3": "La lista forma parte del chat: si eliminas el chat, también desaparecerá. En el archivo del chat en /chats se muestra igual, y los agentes la consultan con exo_chat_read."
     },
     "where": "En el panel de la IA y en /chats, sobre la respuesta de una ejecución, en cuanto la IA divide una tarea en varios pasos."
+  },
+  "grosse-suche": {
+    "title": "Búsqueda avanzada con filtros, ordenación y búsqueda solo en el título",
+    "summary": "Si Strg+K no te basta, la búsqueda avanzada aprovecha tus términos y te permite acotar: solo en el título, solo páginas de una persona específica, solo debajo de una página, por período de tiempo y con ordenación por relevancia, fecha o título.",
+    "details": {
+      "p1": "Al escribir algo en Strg+K, debajo de los resultados aparece la línea «abrir en la búsqueda avanzada». Esta abre el panel de búsqueda con esas mismas palabras. Allí eliges dónde buscar: en el contenido también por significado, en el contenido solo por coincidencia literal o solo en el título. Solo en el título significa que cada palabra debe aparecer en el título de la página, incluso como parte de una palabra más larga, ignorando lo que haya en el texto de la página.",
+      "p2": "Además, «Creado por» acota a las páginas que ha creado una persona específica, «Solo debajo de» a una parte del árbol de páginas, y «Modificado» y «Creado» a un período de tiempo. Puedes configurar el orden justo debajo. Todo esto se puede guardar como búsqueda guardada, de modo que los filtros se conserven después de esta sesión."
+    },
+    "where": "Strg+K, escribe términos y pulsa «abrir en la búsqueda avanzada»; o bien en la parte inferior de la navegación en «Búsqueda»."
   }
 }

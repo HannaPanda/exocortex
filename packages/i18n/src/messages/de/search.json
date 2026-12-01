@@ -10,7 +10,12 @@
   "builder": {
     "textLabel": "Suchbegriff",
     "textPlaceholder": "Leer lassen, um nur nach Ort, Typ und Zeit zu filtern",
-    "semantic": "Auch nach Bedeutung suchen, nicht nur nach dem Wort",
+    "textModeLabel": "Suchen in",
+    "textMode": {
+      "HYBRID": "Inhalt, auch nach Bedeutung",
+      "KEYWORD": "Inhalt, nur nach dem Wortlaut",
+      "TITLE": "nur im Titel"
+    },
     "typesLabel": "Art",
     "typesHint": "Nichts gewählt heißt: alles.",
     "types": {
@@ -24,6 +29,8 @@
     "collectionLabel": "Nur Zeilen der Datenbank",
     "none": "keine",
     "entityLabel": "Erwähnt die Entität",
+    "creatorLabel": "Erstellt von",
+    "creatorAnybody": "egal von wem",
     "updatedLabel": "Geändert",
     "createdLabel": "Angelegt",
     "sortLabel": "Reihenfolge",
@@ -127,6 +134,8 @@
     "readout": "{count, plural, one {# Treffer} other {# Treffer}} · {tookMs} ms · {adapter}",
     "idleHint": "Zuletzt bearbeitet, oder tippen für die Volltextsuche",
     "menuHint": "Rücktaste im leeren Feld: eine Ebene zurück",
-    "inAttachment": "Anhang {filename}"
+    "inAttachment": "Anhang {filename}",
+    "openSearchArea": "„{query}“ in der großen Suche öffnen",
+    "openSearchAreaHint": "Mit Filtern, Sortierung und Nur-Titel-Suche"
   }
 }

@@ -379,4 +379,14 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     ],
     claims: { screens: ['/arbeitsbereich/:x/suche', '/arbeitsbereich/:x/suche/:x'] },
   }),
+  defineFeature({
+    id: 'grosse-suche',
+    area: 'suche',
+    since: '2026-12-01',
+    references: ['#298', 'ADR-042'],
+    ui: {
+      path: '/arbeitsbereich',
+    },
+    shortcuts: ['Strg+K'],
+  }),
 ];

@@ -10,7 +10,12 @@
   "builder": {
     "textLabel": "Search term",
     "textPlaceholder": "Leave blank to filter only by location, type, and time",
-    "semantic": "Also search by meaning, not just exact words",
+    "textModeLabel": "Search in",
+    "textMode": {
+      "HYBRID": "content, including by meaning",
+      "KEYWORD": "content, exact wording only",
+      "TITLE": "title only"
+    },
     "typesLabel": "Type",
     "typesHint": "Nothing selected means: everything.",
     "types": {
@@ -24,6 +29,8 @@
     "collectionLabel": "Only rows in the database",
     "none": "none",
     "entityLabel": "Mentions the entity",
+    "creatorLabel": "Created by",
+    "creatorAnybody": "anyone",
     "updatedLabel": "Updated",
     "createdLabel": "Created",
     "sortLabel": "Sort order",
@@ -127,6 +134,8 @@
     "readout": "{count, plural, one {# match} other {# matches}} · {tookMs} ms · {adapter}",
     "idleHint": "Recently edited, or type for full-text search",
     "menuHint": "Backspace in an empty field: go back one level",
-    "inAttachment": "Attachment {filename}"
+    "inAttachment": "Attachment {filename}",
+    "openSearchArea": "Open “{query}” in full search",
+    "openSearchAreaHint": "With filters, sorting, and title-only search"
   }
 }
