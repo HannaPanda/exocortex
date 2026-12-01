@@ -1501,6 +1501,33 @@ test.describe('editor', () => {
     await expect(cells).toHaveCount(columnsBefore);
   });
 
+  // Issue #333: the toolbar followed the caret and sat on the lines above it,
+  // in the very cell being written. It is anchored to the cell now.
+  test('keeps the table controls off the cell being written in', async ({ page }) => {
+    await openEditor(page);
+
+    await page.keyboard.type('/tabelle');
+    await page.getByTestId('slash-option-table').click();
+    const cell = page.locator('.exocortex-editor table tr').nth(1).locator('td').first();
+    await cell.click();
+    for (const line of ['erste Zeile', 'zweite Zeile', 'dritte Zeile']) {
+      await page.keyboard.type(line);
+      await page.keyboard.press('Shift+Enter');
+    }
+    await page.keyboard.type('vierte Zeile');
+
+    const toolbar = page.getByTestId('table-toolbar');
+    await expect(toolbar).toBeVisible();
+    await expect
+      .poll(async () => {
+        const [bar, box] = await Promise.all([toolbar.boundingBox(), cell.boundingBox()]);
+        if (bar === null || box === null) return 'unmeasured';
+        const overlaps = bar.y < box.y + box.height && bar.y + bar.height > box.y;
+        return overlaps ? 'over the cell' : 'beside the cell';
+      })
+      .toBe('beside the cell');
+  });
+
   /**
    * Issue #91: the two protections against losing a table by accident.
    *

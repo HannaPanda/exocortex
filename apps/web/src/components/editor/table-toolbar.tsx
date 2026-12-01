@@ -1,6 +1,7 @@
 'use client';
 
 import { type Node as PmNode } from '@tiptap/pm/model';
+import { CellSelection } from '@tiptap/pm/tables';
 import { type Editor } from '@tiptap/react';
 import { BubbleMenu } from '@tiptap/react/menus';
 import {
@@ -103,6 +104,26 @@ function tableAtSelection(editor: Editor): PmNode | null {
   return null;
 }
 
+/**
+ * The cell the cursor writes in, as the toolbar's anchor (issue #333).
+ *
+ * Tiptap anchors a bubble menu to the selection, so in a cell with more than
+ * one line the toolbar sat on the lines above the cursor, in the very cell
+ * being written. Anchored to the whole cell it sits above the cell, or below
+ * it when there is no room above, and never over it. A selection of several
+ * cells keeps Tiptap's own anchor, which already spans those cells. Measured
+ * when floating-ui asks, never while rendering.
+ */
+function cellAnchor(editor: Editor): { getBoundingClientRect: () => DOMRect } | null {
+  const { selection } = editor.state;
+  if (selection instanceof CellSelection) return null;
+  const { node } = editor.view.domAtPos(selection.from);
+  const element = node instanceof Element ? node : node.parentElement;
+  const cell = element?.closest('td, th') ?? null;
+  if (cell === null || !editor.view.dom.contains(cell)) return null;
+  return { getBoundingClientRect: () => cell.getBoundingClientRect() };
+}
+
 /** Controls for the table the cursor is in. */
 export function TableToolbar({ editor }: { editor: Editor }) {
   const t = useTranslations('editor.table');
@@ -132,6 +153,7 @@ export function TableToolbar({ editor }: { editor: Editor }) {
       editor={editor}
       pluginKey="tableToolbar"
       options={{ placement: 'top', offset: 8 }}
+      getReferencedVirtualElement={() => cellAnchor(editor)}
       shouldShow={({ editor: instance }) => instance.isEditable && instance.isActive('table')}
     >
       <Toolbar aria-label={t('label')} data-testid="table-toolbar">
