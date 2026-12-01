@@ -1248,7 +1248,7 @@
   },
   "seiten-teilen": {
     "title": "Share a page externally",
-    "summary": "A page can be shared individually: as a link that anyone who has it can open, or with a specific account to view or edit. Optionally just the page or everything beneath it, optionally with an expiration, revokable at any time.",
+    "summary": "A page can be shared individually: as a link that anyone who has it can open, or with a specific account for reading or editing. Optionally just the page or everything below it, optionally time-limited, revocable at any time. The “Share” dialog shows which shares a page has.",
     "details": {
       "p1": "In the page menu, you find “Share…”. There you first decide on the scope: just this page, or including everything nested beneath it. Then you have two paths. “To an account” gives the page to someone who already has an account here to view or edit; the person does not need to become a member of any workspace and sees nothing else from it. “Create link” produces an address where the page can be read without logging in. The address is then listed with a copy button in the dialog and under “Shares” in the account menu for as long as the link is valid. Anyone who is an admin in the workspace can view it; everyone else sees only its first characters. For links created before 2026-09-24, the address is not stored: there, the row offers to generate a new link with the same scope.",
       "p2": "A link is always read-only. Writing via an address that someone can pass around does not exist here—not as a setting, but not at all. A share to an account can write, because behind it stands a signed-in person who appears in the page history like anyone else.",
