@@ -22,6 +22,44 @@ export function formatDocumentSummary(
 }
 
 /**
+ * A page as a Markdown link the reader of an answer can click (issue #310).
+ *
+ * The address is the in-app path the browser opens a page at
+ * (`documentHref` in `apps/web`), without an origin: the chat renders it as
+ * navigation inside the application, and the tool layer does not know which
+ * origin it is served from. Brackets and backslashes in the title are
+ * escaped, so a title like `[Entwurf]` cannot end the link text early.
+ */
+export function formatPageLink(document: {
+  id: string;
+  workspaceId: string;
+  title: string;
+  type?: DocumentSummary['type'];
+}): string {
+  const segment = document.type === 'PROJECT' ? 'projekt' : 'seite';
+  const title = document.title.trim().length === 0 ? 'Unbenannte Seite' : document.title;
+  const text = title.replace(/[\\[\]]/g, (character) => `\\${character}`);
+  return `[${text}](/arbeitsbereich/${document.workspaceId}/${segment}/${document.id})`;
+}
+
+/**
+ * The sentence after a create or a write that hands the model that link, so
+ * it names the page in its answer as something to click rather than as text.
+ * Empty when the answer did not name workspace and title (a write answered by
+ * an API older than issue #310).
+ */
+export function pageLinkHint(document: {
+  id: string;
+  workspaceId?: string | undefined;
+  title?: string | undefined;
+  type?: DocumentSummary['type'];
+}): string {
+  const { id, workspaceId, title, type } = document;
+  if (workspaceId === undefined || title === undefined) return '';
+  return ` Link für deine Antwort (so übernehmen): ${formatPageLink({ id, workspaceId, title, type })}`;
+}
+
+/**
  * How many pages the tree renders before it stops counting them out.
  *
  * A workspace can hold thousands, and a tool result is not a place to put all

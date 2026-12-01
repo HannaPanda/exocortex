@@ -6,6 +6,7 @@ import { type ExocortexApiClient, ExocortexApiError } from '../client.js';
 import { ToolInputValidationError } from '../tool.js';
 
 import { pageArchiveTool, pageDeleteTool, pageTrashTool } from './page-lifecycle.js';
+import { formatPageLink } from './page-render.js';
 import {
   pageCreateTool,
   pageGenerateCoverTool,
@@ -252,13 +253,15 @@ describe('pageCreateTool', () => {
   it('still posts to the documents endpoint without markdown', async () => {
     const { client, calls } = createFakeClient(summary('lucide:cpu', 'purple'));
 
-    await pageCreateTool.run(client, {
+    const result = await pageCreateTool.run(client, {
       workspaceId: 'ws1234567',
       title: 'Test',
       icon: 'lucide:cpu',
       iconColor: 'purple',
     });
 
+    // The link the answer takes over (issue #310).
+    expect(result.text).toContain('[Test](/arbeitsbereich/ws1234567/seite/doc123456)');
     expect(calls[0]?.path).toBe('/api/workspaces/ws1234567/documents');
     expect(calls[0]?.body).toMatchObject({
       icon: 'lucide:cpu',
@@ -327,6 +330,48 @@ describe('pageWriteTool', () => {
     ]);
     expect(pageWriteTool.targetOf(input)).toBe('document:doc123456');
     expect(result.text).toContain('snap12345');
+    // An answer without workspace and title (an older API) names no link.
+    expect(result.text).not.toContain('/arbeitsbereich/');
+  });
+
+  it('hands back the page as a ready link for the answer (issue #310)', async () => {
+    const { client } = createFakeClient({
+      documentId: 'doc123456',
+      workspaceId: 'ws1234567',
+      title: 'Reiseplan [Entwurf]',
+      snapshotId: 'snap12345',
+      yjsUpdatedAt: new Date().toISOString(),
+      schemaVersion: 1,
+      byteSize: 42,
+      appliedToLiveSession: false,
+      warnings: [],
+    });
+
+    const result = await pageWriteTool.run(client, {
+      documentId: 'doc123456',
+      markdown: 'Hallo',
+      mode: 'append',
+    });
+
+    expect(result.text).toContain(
+      '[Reiseplan \\[Entwurf\\]](/arbeitsbereich/ws1234567/seite/doc123456)',
+    );
+  });
+});
+
+describe('formatPageLink', () => {
+  it('links a project to its own screen and names an untitled page', () => {
+    expect(formatPageLink({ id: 'doc123456', workspaceId: 'ws1234567', title: '' })).toBe(
+      '[Unbenannte Seite](/arbeitsbereich/ws1234567/seite/doc123456)',
+    );
+    expect(
+      formatPageLink({
+        id: 'doc123456',
+        workspaceId: 'ws1234567',
+        title: 'Arbeit',
+        type: 'PROJECT',
+      }),
+    ).toBe('[Arbeit](/arbeitsbereich/ws1234567/projekt/doc123456)');
   });
 });
 

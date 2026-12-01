@@ -15,7 +15,7 @@ import {
 import { type AnyToolDefinition, defineTool } from '../tool.js';
 
 import { copiedFilesText } from './database-rows-batch.js';
-import { formatDocumentSummary } from './page-render.js';
+import { formatDocumentSummary, pageLinkHint } from './page-render.js';
 
 /**
  * Page templates (issue #79, ADR-039).
@@ -179,7 +179,7 @@ export const templateUseTool: AnyToolDefinition = defineTool({
       result.copiedProperties > 0 ? ` ${result.copiedProperties} Eigenschaft(en) übernommen.` : '';
     const warnings = result.warnings.length > 0 ? `\nHinweis: ${result.warnings.join(' ')}` : '';
     return {
-      text: `Aus der Vorlage angelegt ${where}: ${formatDocumentSummary(result.document)}.${properties}${copiedFilesText(result.copiedFiles)}${warnings}`,
+      text: `Aus der Vorlage angelegt ${where}: ${formatDocumentSummary(result.document)}.${properties}${copiedFilesText(result.copiedFiles)}${warnings}${pageLinkHint(result.document)}`,
       data: result,
     };
   },

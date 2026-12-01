@@ -52,7 +52,7 @@ import {
   pageSnapshotsTool,
   pageTrashTool,
 } from './page-lifecycle.js';
-import { formatDocumentSummary, renderTree, summarize } from './page-render.js';
+import { formatDocumentSummary, pageLinkHint, renderTree, summarize } from './page-render.js';
 import { filingHint } from './placement.js';
 
 export { pageGenerateCoverTool } from './page-cover.js';
@@ -333,7 +333,7 @@ export const pageCreateTool: AnyToolDefinition = defineTool({
       const warningsText =
         result.warnings.length > 0 ? ` Warnungen: ${result.warnings.join('; ')}` : '';
       return {
-        text: `Seite erstellt: ${formatDocumentSummary(result.document)}.${importHint}${warningsText}`,
+        text: `Seite erstellt: ${formatDocumentSummary(result.document)}.${importHint}${warningsText}${pageLinkHint(result.document)}`,
         data: result,
       };
     }
@@ -350,7 +350,7 @@ export const pageCreateTool: AnyToolDefinition = defineTool({
       },
       responseSchema: documentSummarySchema,
     });
-    const hint = await filingHint(client, input.workspaceId, input.parentId);
+    const hint = `${await filingHint(client, input.workspaceId, input.parentId)}${pageLinkHint(result)}`;
     return { text: `Seite erstellt: ${formatDocumentSummary(result)}.${hint}`, data: result };
   },
 });
@@ -437,7 +437,7 @@ export const pageWriteTool: AnyToolDefinition = defineTool({
       ? ' Die Seite war geöffnet; die Änderung ist dort sofort sichtbar.'
       : '';
     return {
-      text: `Seite ${documentId} geschrieben (Snapshot ${result.snapshotId} zum Zurückrollen).${liveText}${warningsText}`,
+      text: `Seite ${documentId} geschrieben (Snapshot ${result.snapshotId} zum Zurückrollen).${liveText}${warningsText}${pageLinkHint({ ...result, id: documentId })}`,
       data: result,
     };
   },

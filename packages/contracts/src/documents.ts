@@ -937,6 +937,13 @@ export type DocumentContentWriteRequest = z.infer<typeof documentContentWriteReq
 
 export const documentContentWriteResponseSchema = z.object({
   documentId: idSchema,
+  /**
+   * Where the page lives and what it is called after the write (issue #310),
+   * so a tool can name it back as a link without asking a second time. Only
+   * the whole-page write sets them; the narrow writes share this shape.
+   */
+  workspaceId: idSchema.optional(),
+  title: z.string().optional(),
   /** Snapshot of the state *before* this write. Restore it to undo. */
   snapshotId: idSchema,
   yjsUpdatedAt: isoDateTimeSchema,

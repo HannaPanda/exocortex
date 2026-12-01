@@ -293,6 +293,8 @@ export class DocumentContentService {
 
     return {
       documentId: input.documentId,
+      workspaceId: context.workspaceId,
+      title: incoming.promotedTitle ?? context.document.title,
       snapshotId: committed.snapshotId,
       yjsUpdatedAt: committed.yjsUpdatedAt,
       schemaVersion: EXOCORTEX_SCHEMA_VERSION,
