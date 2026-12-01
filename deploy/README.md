@@ -563,7 +563,7 @@ happened.
 
 | Variable                         | Default | Applies to                                             | Measured peak (2026-11-28)                                 |
 | -------------------------------- | ------- | ------------------------------------------------------ | ---------------------------------------------------------- |
-| `EXOCORTEX_TYPECHECK_MEMORY_MAX` | `4G`    | `pnpm typecheck` (by hand too: `scripts/typecheck.sh`) | 2.7 GB uncached, turbo at a concurrency of four            |
+| `EXOCORTEX_TYPECHECK_MEMORY_MAX` | `4G`    | `pnpm typecheck` (by hand too: `scripts/typecheck.sh`) | 2.6 GB uncached, each tsc admitted by its measured peak    |
 | `EXOCORTEX_BUILD_MEMORY_MAX`     | `5G`    | builds, linters, gate tests, test suites               | oxlint 3.0 GB, cold `next build` 2.8 GB, gate tests 2.7 GB |
 
 Both take a size systemd understands (`6G`, `3500M`) or `off`, in front of the
@@ -578,8 +578,16 @@ lacks makes tsc explain every `t()` against the whole catalogue, and on
 2026-11-27 that took the web typecheck past 5 GB and held this host for most
 of an hour. `check-i18n-keys.mjs` now catches the literal cases in seconds
 before anything type-checks; the limit is for what it cannot see. Turbo runs
-the typecheck at a concurrency of four, measured at the same 30 seconds as its
-default of ten and a third less memory (4.1 GB at ten).
+the typecheck at a concurrency of four, and every tsc goes through
+`scripts/tsc-in-budget.mjs`: TypeScript 7 already checks one project on four
+threads, `apps/api` alone peaks at 1.9 GB, `apps/web` at 1.7 GB, mcp-tools at
+1.1 GB, and whether turbo put them side by side decided whether the same tree
+passed 4G or was killed at it (2026-12-01). Now each project reserves the
+largest of its last twenty measured peaks before it starts and waits while
+that would not fit; the measurements stay in
+`node_modules/.cache/exocortex/typecheck-peaks.json`. Uncached that is 20 to
+37 seconds at a peak of 2.6 GB, against 16 seconds and a peak that depended on
+luck. A run killed anyway has its peak recorded, so the retry plans with it.
 
 A step ended at its limit exits 137 and prints which step, which limit and
 which variable, and the most common cause.

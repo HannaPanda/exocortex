@@ -263,7 +263,8 @@ pnpm lint              # dependency boundaries, then oxlint, then ESLint --
 pnpm lint:fix          # the mechanical half of both
 pnpm format            # Prettier over the tree; format:check is what build.sh runs
 pnpm typecheck         # key gate first, then turbo at concurrency 4, inside
-                       # EXOCORTEX_TYPECHECK_MEMORY_MAX (scripts/typecheck.sh)
+                       # EXOCORTEX_TYPECHECK_MEMORY_MAX, each tsc admitted by
+                       # its measured peak (scripts/typecheck.sh)
 pnpm test:unit         # every test that needs no infrastructure, in every
                        # workspace -- this is what build.sh and CI run, on
                        # half the cores (scripts/run-tests.mjs, issue #313;
@@ -291,9 +292,15 @@ stale `dist/` of `@exocortex/i18n` took it past 6 GB in October, a missing
 `database.aiFill` past 5 GB on 2026-11-27, and both times the live units on
 this host starved. So `pnpm typecheck` first runs `scripts/check-i18n-keys.mjs`
 (three seconds, file and line of every missing namespace or literal key), then
-turbo at a concurrency of four (2.7 GB instead of 4.1 GB, same time) inside
-`EXOCORTEX_TYPECHECK_MEMORY_MAX`, which ends a runaway tsc with a message
-instead of letting it take the host. `pnpm turbo run typecheck` directly gets
+turbo at a concurrency of four inside `EXOCORTEX_TYPECHECK_MEMORY_MAX`, which
+ends a runaway tsc with a message instead of letting it take the host. Every
+workspace calls tsc through `scripts/tsc-in-budget.mjs`: inside that limit a
+project starts only when the peak it needed last time fits beside the ones
+already running, and the peaks are re-measured on every run
+(`node_modules/.cache/exocortex/typecheck-peaks.json`). So the step no longer
+fails because turbo happened to put api, web and mcp-tools side by side, and
+nobody keeps a list of heavy projects; a workspace script that calls a bare
+`tsc` instead loses that. `pnpm turbo run typecheck` directly gets
 neither; do not use it on this host. Add new keys to the German catalogue
 before the component that reads them, and build `@exocortex/i18n` before
 type-checking (`docs/i18n.md`).

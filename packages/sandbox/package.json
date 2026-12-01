@@ -9,10 +9,10 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "node ../../scripts/tsc-in-budget.mjs -p tsconfig.build.json",
     "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
     "start": "node dist/main.js",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "node ../../scripts/tsc-in-budget.mjs -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:unit": "vitest run --exclude '**/*.integration.test.*' --passWithNoTests",
     "test:integration": "vitest run --passWithNoTests integration.test"

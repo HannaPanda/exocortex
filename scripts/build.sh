@@ -219,7 +219,8 @@ else
     "Run 'pnpm format'. If it touches files you did not change, commit that on its own -- a reformat mixed into a real change makes the real change unreadable."
 
   # `pnpm typecheck` is scripts/typecheck.sh: the catalogue keys first, then
-  # turbo at a concurrency of four inside its own, tighter memory limit.
+  # turbo at a concurrency of four inside its own, tighter memory limit, each
+  # tsc admitted by its measured peak (scripts/tsc-in-budget.mjs).
   info "Typecheck …"
   pnpm typecheck || heavy_failed $? "Type errors" "Every TypeScript file in the repository, tests included, is covered by one of these projects; the coverage gate above is what keeps that true."
 

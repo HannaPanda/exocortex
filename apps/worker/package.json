@@ -5,10 +5,10 @@
   "description": "BullMQ worker process: materialization, search indexing, AI runs and maintenance",
   "main": "./dist/main.js",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "node ../../scripts/tsc-in-budget.mjs -p tsconfig.build.json",
     "dev": "tsx watch src/main.ts",
     "start": "node dist/main.js",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "node ../../scripts/tsc-in-budget.mjs -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:unit": "vitest run --exclude '**/*.integration.test.*' --passWithNoTests",
     "test:integration": "vitest run --passWithNoTests integration.test"

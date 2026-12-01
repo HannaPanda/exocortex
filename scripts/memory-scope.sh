@@ -8,9 +8,9 @@
 # The budgets, each a systemd size (4G, 3500M) or `off`:
 #
 #   typecheck   EXOCORTEX_TYPECHECK_MEMORY_MAX, default 4G
-#               `pnpm typecheck`, which runs turbo at a concurrency of four:
-#               measured at 2.7 GB on 2026-11-28, uncached (4.1 GB at turbo's
-#               default of ten, for the same 30 seconds).
+#               `pnpm typecheck`, which runs turbo at a concurrency of four
+#               and admits each tsc by its measured peak
+#               (scripts/tsc-in-budget.mjs): 2.6 GB uncached on 2026-12-01.
 #   build       EXOCORTEX_BUILD_MEMORY_MAX, default 5G
 #               every other heavy step of build.sh: each package's build,
 #               oxlint, ESLint, the gate tests and the test suites. The largest
@@ -97,6 +97,10 @@ if [ "${1:-}" = --inside ]; then
       printf '    whole catalogue and grows past any limit. `node scripts/check-i18n-keys.mjs` names the literal ones with file and\n'
       printf '    line; a key built at run time (t(`errors.${code}`) with code: string) it cannot see. A stale dist of\n'
       printf '    @exocortex/i18n does the same: `pnpm --filter @exocortex/i18n build`.\n'
+      if [ "$variable" = EXOCORTEX_TYPECHECK_MEMORY_MAX ]; then
+        printf '  %b→%b Every tsc here records its peak, also the one that was killed: retry once and the plan makes room for\n' "$YELLOW" "$NC"
+        printf '    it (scripts/tsc-in-budget.mjs). Killed again means one project alone needs more than the limit.\n'
+      fi
       printf '  %b→%b Only if the step really needs more: %s=<size> (or off) in front of the command, e.g.\n' "$YELLOW" "$NC" "$variable"
       if [ "$variable" = EXOCORTEX_TYPECHECK_MEMORY_MAX ]; then
         printf '    %s=6G pnpm typecheck, or the same in front of bash scripts/build.sh\n' "$variable"

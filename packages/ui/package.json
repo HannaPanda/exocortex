@@ -11,7 +11,7 @@
   },
   "scripts": {
     "build": "echo \"@exocortex/ui is consumed as source via Next transpilePackages\"",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "node ../../scripts/tsc-in-budget.mjs -p tsconfig.json --noEmit",
     "test": "echo \"no unit tests: UI is covered by Playwright\""
   },
   "dependencies": {

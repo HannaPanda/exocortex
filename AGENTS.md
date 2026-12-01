@@ -129,7 +129,10 @@ bare `tsc` inside it: turbo builds the packages it depends on first, a bare
 `scripts/check-i18n-keys.mjs`, because a namespace the German catalogue lacks
 costs tsc gigabytes and the gate a few seconds, and then runs turbo inside a
 memory limit (`EXOCORTEX_TYPECHECK_MEMORY_MAX`, default 4G) so a runaway tsc
-ends with a message instead of taking the host (issue #325). `build.sh` puts
+ends with a message instead of taking the host (issue #325). Inside it every
+tsc waits until its measured peak fits (`scripts/tsc-in-budget.mjs`), so a
+workspace's `typecheck` and `build` scripts call tsc through that file, never
+bare. `build.sh` puts
 its other heavy steps in a limit of their own, `EXOCORTEX_BUILD_MEMORY_MAX`
 (default 5G); both accept a size or `off`, and neither applies where there is
 no systemd user session. Write new message keys into the German catalogue
