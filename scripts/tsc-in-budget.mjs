@@ -26,6 +26,7 @@ import {
   readdirSync,
   readFileSync,
   renameSync,
+  rmdirSync,
   rmSync,
   statSync,
   writeFileSync,
@@ -99,6 +100,21 @@ const ledger = join(
   `exocortex-typecheck-${createHash('sha1').update(cgroup.path).digest('hex').slice(0, 12)}`,
 );
 const lock = join(ledger, 'lock');
+
+// A task killed outright (SIGKILL from turbo or the kernel) leaves its ledger
+// behind once its scope is gone, and nothing else would ever enter it again.
+const DAY_MS = 24 * 60 * 60 * 1000;
+for (const entry of readdirSync(tmpdir())) {
+  if (!entry.startsWith('exocortex-typecheck-')) continue;
+  const old = join(tmpdir(), entry);
+  try {
+    if (old !== ledger && Date.now() - statSync(old).mtimeMs > DAY_MS) {
+      rmSync(old, { recursive: true, force: true });
+    }
+  } catch {
+    // Removed by another task first.
+  }
+}
 const slot = join(ledger, `slot-${process.pid}`);
 mkdirSync(ledger, { recursive: true });
 
@@ -157,6 +173,8 @@ function tryLock() {
 
 const need = needMiB(plannedPeak(readPeaks()[key]));
 for (;;) {
+  // Again on every round: the last task of a run removes the empty ledger.
+  mkdirSync(ledger, { recursive: true });
   if (tryLock()) {
     try {
       if (mayStart({ held: heldReservations(), need, limitMiB: cgroup.limitMiB })) {
@@ -170,7 +188,16 @@ for (;;) {
   await new Promise((resolve) => setTimeout(resolve, POLL_MS));
 }
 
-const release = () => rmSync(slot, { force: true });
+const release = () => {
+  rmSync(slot, { force: true });
+  try {
+    // Every scope gets a ledger of its own; the last one out removes it. Fails
+    // harmlessly while another task's slot, peak file or the lock is inside.
+    rmdirSync(ledger);
+  } catch {
+    // Still in use.
+  }
+};
 process.on('exit', release);
 
 let status;
