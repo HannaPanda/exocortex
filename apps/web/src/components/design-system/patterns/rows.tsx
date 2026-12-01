@@ -39,6 +39,7 @@ import {
   FIXTURE_CROWD,
   FIXTURE_PRESENCE,
   FIXTURE_TREE,
+  FIXTURE_TWO_DEVICES,
   FIXTURE_WORKSPACE_ID,
   fixtureHits,
 } from '../fixtures';
@@ -405,7 +406,7 @@ export function PresencePattern() {
     <DsSection
       id="praesenz"
       title="Präsenz"
-      lead="Du bist immer bernsteinfarben, alle anderen bekommen eine der fünf übrigen Präsenzfarben, auf jedem Gerät dieselbe. Die Farbe steht nie allein: Initialen und Name im Tooltip sagen, wer es ist."
+      lead="Du bist immer bernsteinfarben, alle anderen bekommen eine der fünf übrigen Präsenzfarben, auf jedem Gerät dieselbe. Die Farbe steht nie allein: Initialen und Name im Tooltip sagen, wer es ist. Wer den Gerätetyp teilt, trägt unten rechts einen Bildschirm oder ein Handy; dein zweites Gerät ist ebenfalls bernsteinfarben und nur daran zu unterscheiden."
     >
       <DsExample
         id="praesenz-stapel"
@@ -419,6 +420,9 @@ export function PresencePattern() {
           </DsState>
           <DsState label="Sieben Personen">
             <PresenceStack presence={FIXTURE_CROWD} />
+          </DsState>
+          <DsState label="Du auf zwei Geräten">
+            <PresenceStack presence={FIXTURE_TWO_DEVICES} />
           </DsState>
         </DsStates>
       </DsExample>

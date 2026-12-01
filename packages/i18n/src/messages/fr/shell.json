@@ -163,7 +163,15 @@
   },
   "presenceAvatars": {
     "label": "{count, plural, one {# personne modifie cette page} many {# personnes modifient cette page} other {# personnes modifient cette page}}",
-    "self": "{name} (toi)"
+    "self": "{name} (toi)",
+    "selfOn": "{name} (toi, {device})",
+    "ownOther": "{name} (toi sur un autre appareil)",
+    "ownOtherOn": "{name} (toi sur un autre appareil, {device})",
+    "otherOn": "{name} ({device})",
+    "device": {
+      "desktop": "Ordinateur",
+      "mobile": "Mobile"
+    }
   },
   "paletteCommands": {
     "capture": "Capturer quelque chose",
@@ -209,6 +217,12 @@
       "off": "Masquer le repère de curseur dans la marge",
       "hint": "S’applique à ton compte",
       "keywords": "curseur repère marge trait bloc actif ligne écrire où suis-je trouver surbrillance marge gauche gouttière gutter"
+    },
+    "presenceDeviceType": {
+      "on": "Afficher le type d’appareil aux autres",
+      "off": "Masquer le type d’appareil aux autres",
+      "hint": "S’applique à ton compte",
+      "keywords": "appareil type d’appareil ordinateur bureau mobile portable téléphone smartphone présence avatar confidentialité vie privée qui est là voir les autres"
     },
     "spellcheck": {
       "on": "Activer le correcteur orthographique",
@@ -376,7 +390,7 @@
       },
       "editor": {
         "label": "Paramètres de l’éditeur",
-        "keywords": "éditeur paramètres plan table des matières épingler superposition transparence translucide esquiver déplier survol échelle curseur sélection marge trait bloc actif orthographe vérification dictionnaire fautes langue spellcheck"
+        "keywords": "éditeur paramètres plan table des matières épingler superposer transparence translucide esquiver déployer survol échelle curseur sélection bordure trait bloc actif orthographe vérification orthographique dictionnaire fautes frappe langue spellcheck type d’appareil ordinateur mobile portable présence avatar confidentialité"
       },
       "chat": {
         "label": "Paramètres du chat IA",

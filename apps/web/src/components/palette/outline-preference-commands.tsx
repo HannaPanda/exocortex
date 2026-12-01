@@ -3,6 +3,7 @@
 import {
   Columns2Icon,
   LayersIcon,
+  MonitorSmartphoneIcon,
   MousePointerClickIcon,
   PointerIcon,
   SpellCheckIcon,
@@ -14,6 +15,7 @@ import * as React from 'react';
 import {
   useActiveBlockMarkerPreference,
   useOutlinePreferences,
+  usePresenceDevicePreference,
   useSpellcheckPreference,
 } from '@/lib/api/preferences-queries';
 
@@ -32,7 +34,7 @@ const ICON = 'size-4 text-muted-foreground';
  * choice is the person's and not the open page's. Opening the scale on hover
  * is a toggle of the same kind, and so is the line in the left margin beside
  * the caret's block (issue #238), and so is the browser's spell check (issue
- * #294). The transparency and stepping aside are
+ * #294), and so is showing the device type beside one's avatar (issue #297). The transparency and stepping aside are
  * finer choices and live on the settings page the palette also opens.
  */
 export function useOutlinePreferenceCommands(): PaletteCommand[] {
@@ -50,6 +52,10 @@ export function useOutlinePreferenceCommands(): PaletteCommand[] {
   const spellcheck = useSpellcheckPreference();
   const latestSpellcheck = useLatest(spellcheck);
   const spellcheckOn = spellcheck.enabled;
+  const tDevice = useTranslations('shell.paletteCommands.presenceDeviceType');
+  const device = usePresenceDevicePreference();
+  const latestDevice = useLatest(device);
+  const deviceOn = device.enabled;
 
   return React.useMemo(() => {
     const next = pinned === 'column' ? 'overlay' : 'column';
@@ -95,12 +101,22 @@ export function useOutlinePreferenceCommands(): PaletteCommand[] {
         keywords: keywordsOf(tSpellcheck('keywords')),
         run: () => latestSpellcheck.current.change({ spellcheck: !spellcheckOn }),
       },
+      {
+        id: 'command-presence-device-type',
+        group: 'settings',
+        label: deviceOn ? tDevice('off') : tDevice('on'),
+        hint: tDevice('hint'),
+        icon: <MonitorSmartphoneIcon className={ICON} />,
+        keywords: keywordsOf(tDevice('keywords')),
+        run: () => latestDevice.current.change(!deviceOn),
+      },
     ];
   }, [
     pinned,
     hoverExpand,
     markerOn,
     spellcheckOn,
+    deviceOn,
     t,
     tHover,
     tMarker,
@@ -108,5 +124,7 @@ export function useOutlinePreferenceCommands(): PaletteCommand[] {
     latest,
     latestMarker,
     latestSpellcheck,
+    tDevice,
+    latestDevice,
   ]);
 }

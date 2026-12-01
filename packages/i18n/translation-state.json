@@ -14880,6 +14880,30 @@
       "source": "56c4c4708ba8442b",
       "output": "99bfd5d7bb0523ca"
     },
+    "features.geraetetyp-in-der-praesenz.details.p1": {
+      "source": "d349df4e856291d4",
+      "output": "ac2edace6282fb8c"
+    },
+    "features.geraetetyp-in-der-praesenz.details.p2": {
+      "source": "94182302d1a1f34f",
+      "output": "b782960e76f7156e"
+    },
+    "features.geraetetyp-in-der-praesenz.details.p3": {
+      "source": "3e9881d1b8f4c980",
+      "output": "740ad779c289f8e1"
+    },
+    "features.geraetetyp-in-der-praesenz.summary": {
+      "source": "01a0069b2f420bc7",
+      "output": "2eaa6c519f4664bb"
+    },
+    "features.geraetetyp-in-der-praesenz.title": {
+      "source": "1e8ae5a2a4c7e898",
+      "output": "fb4e06d93a966027"
+    },
+    "features.geraetetyp-in-der-praesenz.where": {
+      "source": "f4493ccb318d23c3",
+      "output": "0d3f2528dd5af4eb"
+    },
     "features.gespeicherte-suchen.details.p1": {
       "source": "53af39a26f5134b9",
       "output": "c813aa03f9f29416"
@@ -20308,6 +20332,18 @@
       "source": "0c79e00bc85a987b",
       "output": "29fce7a37bfc9b08"
     },
+    "settings.editor.presenceDeviceHint": {
+      "source": "f43b4e1d30bee2ac",
+      "output": "ef8518c9e496871a"
+    },
+    "settings.editor.presenceDeviceLabel": {
+      "source": "8db93ee1eba9068e",
+      "output": "4bf3239c12adb0be"
+    },
+    "settings.editor.presenceHeading": {
+      "source": "51a00fdcfad1043a",
+      "output": "d6b3e8c828d37420"
+    },
     "settings.editor.saveFailed": {
       "source": "814f2b5217437f82",
       "output": "9036d879833df473"
@@ -24256,6 +24292,22 @@
       "source": "4b392d07c90dbb7d",
       "output": "1378a1f4e54078a7"
     },
+    "shell.paletteCommands.presenceDeviceType.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8e5b5eef50045f96"
+    },
+    "shell.paletteCommands.presenceDeviceType.keywords": {
+      "source": "a2122620e57e87d9",
+      "output": "9a5209afd315db98"
+    },
+    "shell.paletteCommands.presenceDeviceType.off": {
+      "source": "83c5b21df0371580",
+      "output": "a73c27e18324d120"
+    },
+    "shell.paletteCommands.presenceDeviceType.on": {
+      "source": "8db93ee1eba9068e",
+      "output": "4bf3239c12adb0be"
+    },
     "shell.paletteCommands.rowPeek.close": {
       "source": "2d6ac68d056b5d07",
       "output": "17e28e2302175d33"
@@ -24509,8 +24561,8 @@
       "output": "93a2bb5ea7c4ca68"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "b6a755473e847e36",
-      "output": "8ddd878a110be6c2"
+      "source": "2bf1fbec1915bf72",
+      "output": "bc0b07f1af3a554a"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -24664,13 +24716,37 @@
       "source": "2362f6373a056e85",
       "output": "908ce697a6756371"
     },
+    "shell.presenceAvatars.device.desktop": {
+      "source": "9bd88f2485acbb94",
+      "output": "9bd88f2485acbb94"
+    },
+    "shell.presenceAvatars.device.mobile": {
+      "source": "b4964e6e81352bb2",
+      "output": "cbaad3cf4a6507e5"
+    },
     "shell.presenceAvatars.label": {
       "source": "332b120b31602c0a",
       "output": "98ba6ef4730fc609"
     },
+    "shell.presenceAvatars.otherOn": {
+      "source": "95506a2b592fb0e2",
+      "output": "95506a2b592fb0e2"
+    },
+    "shell.presenceAvatars.ownOther": {
+      "source": "d8a3c6851d1f6eb5",
+      "output": "a76a93b80083d90b"
+    },
+    "shell.presenceAvatars.ownOtherOn": {
+      "source": "6e23ffe80b858f17",
+      "output": "202fd1d59c49880a"
+    },
     "shell.presenceAvatars.self": {
       "source": "20b0dddba92afb44",
       "output": "f6bbb21a1ccae104"
+    },
+    "shell.presenceAvatars.selfOn": {
+      "source": "4e5aa93e53d97228",
+      "output": "310cdbcedc6d5aa7"
     },
     "shell.saveIndicator.local": {
       "source": "6988df1e14904d5e",
@@ -42590,6 +42666,30 @@
       "source": "56c4c4708ba8442b",
       "output": "44823a33a32a1546"
     },
+    "features.geraetetyp-in-der-praesenz.details.p1": {
+      "source": "d349df4e856291d4",
+      "output": "7aaf344da1c89a57"
+    },
+    "features.geraetetyp-in-der-praesenz.details.p2": {
+      "source": "94182302d1a1f34f",
+      "output": "3aeafe8388bfc446"
+    },
+    "features.geraetetyp-in-der-praesenz.details.p3": {
+      "source": "3e9881d1b8f4c980",
+      "output": "339a1d35399d2716"
+    },
+    "features.geraetetyp-in-der-praesenz.summary": {
+      "source": "01a0069b2f420bc7",
+      "output": "217fa2f77816e010"
+    },
+    "features.geraetetyp-in-der-praesenz.title": {
+      "source": "1e8ae5a2a4c7e898",
+      "output": "dc01ffe570b9fcd3"
+    },
+    "features.geraetetyp-in-der-praesenz.where": {
+      "source": "f4493ccb318d23c3",
+      "output": "5d5e725e1fd7e7aa"
+    },
     "features.gespeicherte-suchen.details.p1": {
       "source": "53af39a26f5134b9",
       "output": "3b275bda0adc0359"
@@ -48018,6 +48118,18 @@
       "source": "0c79e00bc85a987b",
       "output": "940529f430075d74"
     },
+    "settings.editor.presenceDeviceHint": {
+      "source": "f43b4e1d30bee2ac",
+      "output": "1126d37962e220de"
+    },
+    "settings.editor.presenceDeviceLabel": {
+      "source": "8db93ee1eba9068e",
+      "output": "661ef2820bc150b1"
+    },
+    "settings.editor.presenceHeading": {
+      "source": "51a00fdcfad1043a",
+      "output": "bc1c554fd9444560"
+    },
     "settings.editor.saveFailed": {
       "source": "814f2b5217437f82",
       "output": "5c4ae0f5f1caf5bd"
@@ -51966,6 +52078,22 @@
       "source": "4b392d07c90dbb7d",
       "output": "8dd62bf8245f13c8"
     },
+    "shell.paletteCommands.presenceDeviceType.hint": {
+      "source": "56e2496e102d9000",
+      "output": "e7a13ba480ac5fbf"
+    },
+    "shell.paletteCommands.presenceDeviceType.keywords": {
+      "source": "a2122620e57e87d9",
+      "output": "11005e05259a282f"
+    },
+    "shell.paletteCommands.presenceDeviceType.off": {
+      "source": "83c5b21df0371580",
+      "output": "94331bc16b7440d3"
+    },
+    "shell.paletteCommands.presenceDeviceType.on": {
+      "source": "8db93ee1eba9068e",
+      "output": "77f2586837f709fb"
+    },
     "shell.paletteCommands.rowPeek.close": {
       "source": "2d6ac68d056b5d07",
       "output": "276f0cdb2788eaf5"
@@ -52219,8 +52347,8 @@
       "output": "2ec808844f0baa8d"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "b6a755473e847e36",
-      "output": "b927109201e42401"
+      "source": "2bf1fbec1915bf72",
+      "output": "e2091d51e644bc61"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -52374,13 +52502,37 @@
       "source": "2362f6373a056e85",
       "output": "3542ffc61b9a4cd5"
     },
+    "shell.presenceAvatars.device.desktop": {
+      "source": "9bd88f2485acbb94",
+      "output": "557fb176483405b5"
+    },
+    "shell.presenceAvatars.device.mobile": {
+      "source": "b4964e6e81352bb2",
+      "output": "cac5d3230b6884a2"
+    },
     "shell.presenceAvatars.label": {
       "source": "332b120b31602c0a",
       "output": "5260f524728c26f9"
     },
+    "shell.presenceAvatars.otherOn": {
+      "source": "95506a2b592fb0e2",
+      "output": "95506a2b592fb0e2"
+    },
+    "shell.presenceAvatars.ownOther": {
+      "source": "d8a3c6851d1f6eb5",
+      "output": "7e7c86f47b5e0b5f"
+    },
+    "shell.presenceAvatars.ownOtherOn": {
+      "source": "6e23ffe80b858f17",
+      "output": "40f3f4b6ad44d06c"
+    },
     "shell.presenceAvatars.self": {
       "source": "20b0dddba92afb44",
       "output": "41cb36b2c1485f12"
+    },
+    "shell.presenceAvatars.selfOn": {
+      "source": "4e5aa93e53d97228",
+      "output": "1b07a0b42b953394"
     },
     "shell.saveIndicator.local": {
       "source": "6988df1e14904d5e",
@@ -70300,6 +70452,30 @@
       "source": "56c4c4708ba8442b",
       "output": "d1f8082a31e3bd60"
     },
+    "features.geraetetyp-in-der-praesenz.details.p1": {
+      "source": "d349df4e856291d4",
+      "output": "fbad0bcf4f305d75"
+    },
+    "features.geraetetyp-in-der-praesenz.details.p2": {
+      "source": "94182302d1a1f34f",
+      "output": "e3e057840dcf989e"
+    },
+    "features.geraetetyp-in-der-praesenz.details.p3": {
+      "source": "3e9881d1b8f4c980",
+      "output": "e695c884eb7f8c89"
+    },
+    "features.geraetetyp-in-der-praesenz.summary": {
+      "source": "01a0069b2f420bc7",
+      "output": "27ad7f498cc1091e"
+    },
+    "features.geraetetyp-in-der-praesenz.title": {
+      "source": "1e8ae5a2a4c7e898",
+      "output": "6317c4a475a348c9"
+    },
+    "features.geraetetyp-in-der-praesenz.where": {
+      "source": "f4493ccb318d23c3",
+      "output": "9a84b585640ff642"
+    },
     "features.gespeicherte-suchen.details.p1": {
       "source": "53af39a26f5134b9",
       "output": "2c91dfcc2318fe11"
@@ -75728,6 +75904,18 @@
       "source": "0c79e00bc85a987b",
       "output": "438ec64fffb060ff"
     },
+    "settings.editor.presenceDeviceHint": {
+      "source": "f43b4e1d30bee2ac",
+      "output": "8e365121ba0cc464"
+    },
+    "settings.editor.presenceDeviceLabel": {
+      "source": "8db93ee1eba9068e",
+      "output": "ac8a18adc222bf2c"
+    },
+    "settings.editor.presenceHeading": {
+      "source": "51a00fdcfad1043a",
+      "output": "d95a1270801dc544"
+    },
     "settings.editor.saveFailed": {
       "source": "814f2b5217437f82",
       "output": "141f9b3d1cd5f703"
@@ -79676,6 +79864,22 @@
       "source": "4b392d07c90dbb7d",
       "output": "46058140ce3a5563"
     },
+    "shell.paletteCommands.presenceDeviceType.hint": {
+      "source": "56e2496e102d9000",
+      "output": "5f89ef44e6192639"
+    },
+    "shell.paletteCommands.presenceDeviceType.keywords": {
+      "source": "a2122620e57e87d9",
+      "output": "78616ceae98c673d"
+    },
+    "shell.paletteCommands.presenceDeviceType.off": {
+      "source": "83c5b21df0371580",
+      "output": "a7ada24ec85998b6"
+    },
+    "shell.paletteCommands.presenceDeviceType.on": {
+      "source": "8db93ee1eba9068e",
+      "output": "ac8a18adc222bf2c"
+    },
     "shell.paletteCommands.rowPeek.close": {
       "source": "2d6ac68d056b5d07",
       "output": "dffca7adf28df3f8"
@@ -79929,8 +80133,8 @@
       "output": "4efa16cfa54b4b2b"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "b6a755473e847e36",
-      "output": "260b3ebd19870061"
+      "source": "2bf1fbec1915bf72",
+      "output": "8bd45a458a420527"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -80084,13 +80288,37 @@
       "source": "2362f6373a056e85",
       "output": "6da9deb3886edf15"
     },
+    "shell.presenceAvatars.device.desktop": {
+      "source": "9bd88f2485acbb94",
+      "output": "6874c58b391f6d4d"
+    },
+    "shell.presenceAvatars.device.mobile": {
+      "source": "b4964e6e81352bb2",
+      "output": "cbaad3cf4a6507e5"
+    },
     "shell.presenceAvatars.label": {
       "source": "332b120b31602c0a",
       "output": "267949cd7b30b233"
     },
+    "shell.presenceAvatars.otherOn": {
+      "source": "95506a2b592fb0e2",
+      "output": "95506a2b592fb0e2"
+    },
+    "shell.presenceAvatars.ownOther": {
+      "source": "d8a3c6851d1f6eb5",
+      "output": "0f211996560a8333"
+    },
+    "shell.presenceAvatars.ownOtherOn": {
+      "source": "6e23ffe80b858f17",
+      "output": "16640d7f028ce132"
+    },
     "shell.presenceAvatars.self": {
       "source": "20b0dddba92afb44",
       "output": "530d90f563b357db"
+    },
+    "shell.presenceAvatars.selfOn": {
+      "source": "4e5aa93e53d97228",
+      "output": "ff650c14218da793"
     },
     "shell.saveIndicator.local": {
       "source": "6988df1e14904d5e",
@@ -98010,6 +98238,30 @@
       "source": "56c4c4708ba8442b",
       "output": "783f173108ed498f"
     },
+    "features.geraetetyp-in-der-praesenz.details.p1": {
+      "source": "d349df4e856291d4",
+      "output": "601cabeebbbedea9"
+    },
+    "features.geraetetyp-in-der-praesenz.details.p2": {
+      "source": "94182302d1a1f34f",
+      "output": "8b597b5fce04ab46"
+    },
+    "features.geraetetyp-in-der-praesenz.details.p3": {
+      "source": "3e9881d1b8f4c980",
+      "output": "a16e078c3011d812"
+    },
+    "features.geraetetyp-in-der-praesenz.summary": {
+      "source": "01a0069b2f420bc7",
+      "output": "e679a2036b2116f8"
+    },
+    "features.geraetetyp-in-der-praesenz.title": {
+      "source": "1e8ae5a2a4c7e898",
+      "output": "517a065959564f94"
+    },
+    "features.geraetetyp-in-der-praesenz.where": {
+      "source": "f4493ccb318d23c3",
+      "output": "a2a64180298c4b60"
+    },
     "features.gespeicherte-suchen.details.p1": {
       "source": "53af39a26f5134b9",
       "output": "073dee877489c345"
@@ -103438,6 +103690,18 @@
       "source": "0c79e00bc85a987b",
       "output": "5dab6821fea9fca4"
     },
+    "settings.editor.presenceDeviceHint": {
+      "source": "f43b4e1d30bee2ac",
+      "output": "30121039106e50b0"
+    },
+    "settings.editor.presenceDeviceLabel": {
+      "source": "8db93ee1eba9068e",
+      "output": "d8e20e88049c40ed"
+    },
+    "settings.editor.presenceHeading": {
+      "source": "51a00fdcfad1043a",
+      "output": "097a1a2e8340a181"
+    },
     "settings.editor.saveFailed": {
       "source": "814f2b5217437f82",
       "output": "b45c9c27893d7742"
@@ -107386,6 +107650,22 @@
       "source": "4b392d07c90dbb7d",
       "output": "f865311a4e1906b7"
     },
+    "shell.paletteCommands.presenceDeviceType.hint": {
+      "source": "56e2496e102d9000",
+      "output": "57e5cbbb32b3a0d4"
+    },
+    "shell.paletteCommands.presenceDeviceType.keywords": {
+      "source": "a2122620e57e87d9",
+      "output": "37b2961093b2fa33"
+    },
+    "shell.paletteCommands.presenceDeviceType.off": {
+      "source": "83c5b21df0371580",
+      "output": "f2d72361064821fb"
+    },
+    "shell.paletteCommands.presenceDeviceType.on": {
+      "source": "8db93ee1eba9068e",
+      "output": "d8e20e88049c40ed"
+    },
     "shell.paletteCommands.rowPeek.close": {
       "source": "2d6ac68d056b5d07",
       "output": "0a4db163d9ceefd8"
@@ -107639,8 +107919,8 @@
       "output": "a1afbd06a20b98c5"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "b6a755473e847e36",
-      "output": "4b4a05f88fa55be7"
+      "source": "2bf1fbec1915bf72",
+      "output": "54218bae4b96939b"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -107794,13 +108074,37 @@
       "source": "2362f6373a056e85",
       "output": "9d1c6b7f344eb0cc"
     },
+    "shell.presenceAvatars.device.desktop": {
+      "source": "9bd88f2485acbb94",
+      "output": "9bd88f2485acbb94"
+    },
+    "shell.presenceAvatars.device.mobile": {
+      "source": "b4964e6e81352bb2",
+      "output": "cbaad3cf4a6507e5"
+    },
     "shell.presenceAvatars.label": {
       "source": "332b120b31602c0a",
       "output": "547ce343d9192e0c"
     },
+    "shell.presenceAvatars.otherOn": {
+      "source": "95506a2b592fb0e2",
+      "output": "95506a2b592fb0e2"
+    },
+    "shell.presenceAvatars.ownOther": {
+      "source": "d8a3c6851d1f6eb5",
+      "output": "c1cf22905ac432e2"
+    },
+    "shell.presenceAvatars.ownOtherOn": {
+      "source": "6e23ffe80b858f17",
+      "output": "8e6ba69dc36cc3dd"
+    },
     "shell.presenceAvatars.self": {
       "source": "20b0dddba92afb44",
       "output": "df1c748af02bf683"
+    },
+    "shell.presenceAvatars.selfOn": {
+      "source": "4e5aa93e53d97228",
+      "output": "af441223661dabfd"
     },
     "shell.saveIndicator.local": {
       "source": "6988df1e14904d5e",
@@ -125720,6 +126024,30 @@
       "source": "56c4c4708ba8442b",
       "output": "afaddb4181afd792"
     },
+    "features.geraetetyp-in-der-praesenz.details.p1": {
+      "source": "d349df4e856291d4",
+      "output": "24e008b24a4fe5ff"
+    },
+    "features.geraetetyp-in-der-praesenz.details.p2": {
+      "source": "94182302d1a1f34f",
+      "output": "83cfeed4b701cebc"
+    },
+    "features.geraetetyp-in-der-praesenz.details.p3": {
+      "source": "3e9881d1b8f4c980",
+      "output": "a41b1eaaaf2aa239"
+    },
+    "features.geraetetyp-in-der-praesenz.summary": {
+      "source": "01a0069b2f420bc7",
+      "output": "80c57253addf077c"
+    },
+    "features.geraetetyp-in-der-praesenz.title": {
+      "source": "1e8ae5a2a4c7e898",
+      "output": "de0ed50091ef7dbe"
+    },
+    "features.geraetetyp-in-der-praesenz.where": {
+      "source": "f4493ccb318d23c3",
+      "output": "e4f404aa27adb010"
+    },
     "features.gespeicherte-suchen.details.p1": {
       "source": "53af39a26f5134b9",
       "output": "02ebee30312faca9"
@@ -131148,6 +131476,18 @@
       "source": "0c79e00bc85a987b",
       "output": "e05aa13f3dca196f"
     },
+    "settings.editor.presenceDeviceHint": {
+      "source": "f43b4e1d30bee2ac",
+      "output": "b7750692ac46a3ed"
+    },
+    "settings.editor.presenceDeviceLabel": {
+      "source": "8db93ee1eba9068e",
+      "output": "f5371676389b036d"
+    },
+    "settings.editor.presenceHeading": {
+      "source": "51a00fdcfad1043a",
+      "output": "3bf70e864c92f2ab"
+    },
     "settings.editor.saveFailed": {
       "source": "814f2b5217437f82",
       "output": "82f8dfe926facd9a"
@@ -135096,6 +135436,22 @@
       "source": "4b392d07c90dbb7d",
       "output": "3f2092c037f44693"
     },
+    "shell.paletteCommands.presenceDeviceType.hint": {
+      "source": "56e2496e102d9000",
+      "output": "14b5cab44361344a"
+    },
+    "shell.paletteCommands.presenceDeviceType.keywords": {
+      "source": "a2122620e57e87d9",
+      "output": "21424ccdd9574fe9"
+    },
+    "shell.paletteCommands.presenceDeviceType.off": {
+      "source": "83c5b21df0371580",
+      "output": "d4c0678b5d91daaf"
+    },
+    "shell.paletteCommands.presenceDeviceType.on": {
+      "source": "8db93ee1eba9068e",
+      "output": "0633e8c4dda01906"
+    },
     "shell.paletteCommands.rowPeek.close": {
       "source": "2d6ac68d056b5d07",
       "output": "c93ba889ee3c216e"
@@ -135349,8 +135705,8 @@
       "output": "aadaa0e2c459f6ca"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "b6a755473e847e36",
-      "output": "0ff1c353ca591f68"
+      "source": "2bf1fbec1915bf72",
+      "output": "02bb64de3624bc71"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -135504,13 +135860,37 @@
       "source": "2362f6373a056e85",
       "output": "0a6cca40ee061ff1"
     },
+    "shell.presenceAvatars.device.desktop": {
+      "source": "9bd88f2485acbb94",
+      "output": "9bd88f2485acbb94"
+    },
+    "shell.presenceAvatars.device.mobile": {
+      "source": "b4964e6e81352bb2",
+      "output": "54ac1a8fe9b5ce64"
+    },
     "shell.presenceAvatars.label": {
       "source": "332b120b31602c0a",
       "output": "e0ed6f954e027bde"
     },
+    "shell.presenceAvatars.otherOn": {
+      "source": "95506a2b592fb0e2",
+      "output": "95506a2b592fb0e2"
+    },
+    "shell.presenceAvatars.ownOther": {
+      "source": "d8a3c6851d1f6eb5",
+      "output": "a034ce5bc08d7053"
+    },
+    "shell.presenceAvatars.ownOtherOn": {
+      "source": "6e23ffe80b858f17",
+      "output": "a93b2192f77b3127"
+    },
     "shell.presenceAvatars.self": {
       "source": "20b0dddba92afb44",
       "output": "d62469b4e55554bc"
+    },
+    "shell.presenceAvatars.selfOn": {
+      "source": "4e5aa93e53d97228",
+      "output": "efd2b19c64da1593"
     },
     "shell.saveIndicator.local": {
       "source": "6988df1e14904d5e",
@@ -153430,6 +153810,30 @@
       "source": "56c4c4708ba8442b",
       "output": "25253e42bac93e73"
     },
+    "features.geraetetyp-in-der-praesenz.details.p1": {
+      "source": "d349df4e856291d4",
+      "output": "2b952bd935c1e690"
+    },
+    "features.geraetetyp-in-der-praesenz.details.p2": {
+      "source": "94182302d1a1f34f",
+      "output": "47738d3b0592c4f3"
+    },
+    "features.geraetetyp-in-der-praesenz.details.p3": {
+      "source": "3e9881d1b8f4c980",
+      "output": "eaf2b4e4c0172de3"
+    },
+    "features.geraetetyp-in-der-praesenz.summary": {
+      "source": "01a0069b2f420bc7",
+      "output": "a656bace0c6659fe"
+    },
+    "features.geraetetyp-in-der-praesenz.title": {
+      "source": "1e8ae5a2a4c7e898",
+      "output": "758d799bd701636a"
+    },
+    "features.geraetetyp-in-der-praesenz.where": {
+      "source": "f4493ccb318d23c3",
+      "output": "0d05290b725d7d1f"
+    },
     "features.gespeicherte-suchen.details.p1": {
       "source": "53af39a26f5134b9",
       "output": "350507cbde8820c1"
@@ -158858,6 +159262,18 @@
       "source": "0c79e00bc85a987b",
       "output": "4a1c070fbd29063b"
     },
+    "settings.editor.presenceDeviceHint": {
+      "source": "f43b4e1d30bee2ac",
+      "output": "ed9a84fd00b54bc0"
+    },
+    "settings.editor.presenceDeviceLabel": {
+      "source": "8db93ee1eba9068e",
+      "output": "162bd0908e8a57eb"
+    },
+    "settings.editor.presenceHeading": {
+      "source": "51a00fdcfad1043a",
+      "output": "3ca573d94e98e685"
+    },
     "settings.editor.saveFailed": {
       "source": "814f2b5217437f82",
       "output": "11d340737ec72bae"
@@ -162806,6 +163222,22 @@
       "source": "4b392d07c90dbb7d",
       "output": "a93a709c1fea6fcb"
     },
+    "shell.paletteCommands.presenceDeviceType.hint": {
+      "source": "56e2496e102d9000",
+      "output": "d1dc37c0683ad734"
+    },
+    "shell.paletteCommands.presenceDeviceType.keywords": {
+      "source": "a2122620e57e87d9",
+      "output": "a31c165ce8189828"
+    },
+    "shell.paletteCommands.presenceDeviceType.off": {
+      "source": "83c5b21df0371580",
+      "output": "6b7792350a11a3df"
+    },
+    "shell.paletteCommands.presenceDeviceType.on": {
+      "source": "8db93ee1eba9068e",
+      "output": "bcb8676e91aa158f"
+    },
     "shell.paletteCommands.rowPeek.close": {
       "source": "2d6ac68d056b5d07",
       "output": "a723861ab4fda461"
@@ -163059,8 +163491,8 @@
       "output": "7c9ec315ee5c45ea"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "b6a755473e847e36",
-      "output": "8682708315de4fa7"
+      "source": "2bf1fbec1915bf72",
+      "output": "1342f33064e4bc56"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -163214,13 +163646,37 @@
       "source": "2362f6373a056e85",
       "output": "9b2877cff3f6c417"
     },
+    "shell.presenceAvatars.device.desktop": {
+      "source": "9bd88f2485acbb94",
+      "output": "356f5880c89caa11"
+    },
+    "shell.presenceAvatars.device.mobile": {
+      "source": "b4964e6e81352bb2",
+      "output": "fa6906d76ee94d4e"
+    },
     "shell.presenceAvatars.label": {
       "source": "332b120b31602c0a",
       "output": "c14ce5b88dbf5f6e"
     },
+    "shell.presenceAvatars.otherOn": {
+      "source": "95506a2b592fb0e2",
+      "output": "95506a2b592fb0e2"
+    },
+    "shell.presenceAvatars.ownOther": {
+      "source": "d8a3c6851d1f6eb5",
+      "output": "86fdeb256e11dfe4"
+    },
+    "shell.presenceAvatars.ownOtherOn": {
+      "source": "6e23ffe80b858f17",
+      "output": "ae04336e06611821"
+    },
     "shell.presenceAvatars.self": {
       "source": "20b0dddba92afb44",
       "output": "74f618b2b089bc96"
+    },
+    "shell.presenceAvatars.selfOn": {
+      "source": "4e5aa93e53d97228",
+      "output": "e536e9de24e21a41"
     },
     "shell.saveIndicator.local": {
       "source": "6988df1e14904d5e",
@@ -181140,6 +181596,30 @@
       "source": "56c4c4708ba8442b",
       "output": "77290b836cbd45bc"
     },
+    "features.geraetetyp-in-der-praesenz.details.p1": {
+      "source": "d349df4e856291d4",
+      "output": "6fb95a13b24999c7"
+    },
+    "features.geraetetyp-in-der-praesenz.details.p2": {
+      "source": "94182302d1a1f34f",
+      "output": "ca5794d8be99414d"
+    },
+    "features.geraetetyp-in-der-praesenz.details.p3": {
+      "source": "3e9881d1b8f4c980",
+      "output": "d3d3ca8ef32c43a4"
+    },
+    "features.geraetetyp-in-der-praesenz.summary": {
+      "source": "01a0069b2f420bc7",
+      "output": "73992db977ba911a"
+    },
+    "features.geraetetyp-in-der-praesenz.title": {
+      "source": "1e8ae5a2a4c7e898",
+      "output": "430ce2084bb7a85d"
+    },
+    "features.geraetetyp-in-der-praesenz.where": {
+      "source": "f4493ccb318d23c3",
+      "output": "f59192b3c0cbf00d"
+    },
     "features.gespeicherte-suchen.details.p1": {
       "source": "53af39a26f5134b9",
       "output": "2d4d7b71201d6883"
@@ -186568,6 +187048,18 @@
       "source": "0c79e00bc85a987b",
       "output": "33f7ee23c9c82f24"
     },
+    "settings.editor.presenceDeviceHint": {
+      "source": "f43b4e1d30bee2ac",
+      "output": "26dbf5e98241787d"
+    },
+    "settings.editor.presenceDeviceLabel": {
+      "source": "8db93ee1eba9068e",
+      "output": "c63e43eae16a3cf7"
+    },
+    "settings.editor.presenceHeading": {
+      "source": "51a00fdcfad1043a",
+      "output": "06b4245f9333c183"
+    },
     "settings.editor.saveFailed": {
       "source": "814f2b5217437f82",
       "output": "ac707bf412f6c509"
@@ -190516,6 +191008,22 @@
       "source": "4b392d07c90dbb7d",
       "output": "5e95602e0c5709aa"
     },
+    "shell.paletteCommands.presenceDeviceType.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8bc2aceb9451cc2a"
+    },
+    "shell.paletteCommands.presenceDeviceType.keywords": {
+      "source": "a2122620e57e87d9",
+      "output": "9598c7ce1c014550"
+    },
+    "shell.paletteCommands.presenceDeviceType.off": {
+      "source": "83c5b21df0371580",
+      "output": "6338bfa3d6d16251"
+    },
+    "shell.paletteCommands.presenceDeviceType.on": {
+      "source": "8db93ee1eba9068e",
+      "output": "c63e43eae16a3cf7"
+    },
     "shell.paletteCommands.rowPeek.close": {
       "source": "2d6ac68d056b5d07",
       "output": "ba1225ee0ddfd297"
@@ -190769,8 +191277,8 @@
       "output": "8f06c78ab582ee5a"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "b6a755473e847e36",
-      "output": "ee1b6e5b27acb7d1"
+      "source": "2bf1fbec1915bf72",
+      "output": "02d98aeb2bd7d629"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -190924,13 +191432,37 @@
       "source": "2362f6373a056e85",
       "output": "4c9c7f0269e05747"
     },
+    "shell.presenceAvatars.device.desktop": {
+      "source": "9bd88f2485acbb94",
+      "output": "9bd88f2485acbb94"
+    },
+    "shell.presenceAvatars.device.mobile": {
+      "source": "b4964e6e81352bb2",
+      "output": "f2516d1f2241f0a2"
+    },
     "shell.presenceAvatars.label": {
       "source": "332b120b31602c0a",
       "output": "b4956b66a29dc7e4"
     },
+    "shell.presenceAvatars.otherOn": {
+      "source": "95506a2b592fb0e2",
+      "output": "95506a2b592fb0e2"
+    },
+    "shell.presenceAvatars.ownOther": {
+      "source": "d8a3c6851d1f6eb5",
+      "output": "0c541bba2e866c25"
+    },
+    "shell.presenceAvatars.ownOtherOn": {
+      "source": "6e23ffe80b858f17",
+      "output": "1224b1e8553950dd"
+    },
     "shell.presenceAvatars.self": {
       "source": "20b0dddba92afb44",
       "output": "c66c084a4dbfa66a"
+    },
+    "shell.presenceAvatars.selfOn": {
+      "source": "4e5aa93e53d97228",
+      "output": "1b4a7517e2351431"
     },
     "shell.saveIndicator.local": {
       "source": "6988df1e14904d5e",

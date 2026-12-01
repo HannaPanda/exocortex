@@ -31,6 +31,7 @@ import {
   type SpellcheckChange,
   useActiveBlockMarkerPreference,
   useOutlinePreferences,
+  usePresenceDevicePreference,
   useSpellcheckPreference,
   useUserPreferences,
 } from '@/lib/api/preferences-queries';
@@ -72,8 +73,9 @@ function isOutlineTransparency(value: unknown): value is OutlineTransparency {
  * for now, how a pinned page outline sits beside the text, and whether a list
  * laid over the text steps aside for the line being written on, and whether
  * the scale opens its list on hover; and whether the block the caret is in is
- * marked in the left margin (issue #238); and the browser's spell check, on
- * or off and in which language (issue #294).
+ * marked in the left margin (issue #238); whether the others on a page see
+ * the device type beside one's avatar (issue #297); and the browser's spell
+ * check, on or off and in which language (issue #294).
  *
  * Selects like the language and chat pages beside it, each with the chosen
  * option explained underneath, because "über dem Text liegen" only says what
@@ -88,6 +90,7 @@ export function EditorSettings() {
   const outline = useOutlinePreferences();
   const activeBlock = useActiveBlockMarkerPreference();
   const spellcheck = useSpellcheckPreference();
+  const presenceDevice = usePresenceDevicePreference();
   const interfaceLocale = useLocale();
   const [failed, setFailed] = React.useState(false);
 
@@ -99,6 +102,11 @@ export function EditorSettings() {
   const changeActiveBlock = (enabled: boolean) => {
     setFailed(false);
     activeBlock.change(enabled, { onError: () => setFailed(true) });
+  };
+
+  const changePresenceDevice = (enabled: boolean) => {
+    setFailed(false);
+    presenceDevice.change(enabled, { onError: () => setFailed(true) });
   };
 
   const changeSpellcheck = (value: SpellcheckChange) => {
@@ -158,6 +166,32 @@ export function EditorSettings() {
                 className="max-w-measure text-xs text-muted-foreground"
               >
                 {t('activeBlockHint')}
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+      {query.isPending || query.isError ? null : (
+        <section className="flex flex-col gap-5" aria-labelledby="editor-presence-heading">
+          <SectionRule as="h2" id="editor-presence-heading">
+            {t('presenceHeading')}
+          </SectionRule>
+          <div className="flex items-start gap-3">
+            <Switch
+              id="presence-device-type"
+              checked={presenceDevice.enabled}
+              onCheckedChange={changePresenceDevice}
+              aria-describedby="presence-device-type-hint"
+              data-testid="presence-device-type-setting"
+              className="mt-0.5"
+            />
+            <div className="flex flex-col gap-1">
+              <Label htmlFor="presence-device-type">{t('presenceDeviceLabel')}</Label>
+              <p
+                id="presence-device-type-hint"
+                className="max-w-measure text-xs text-muted-foreground"
+              >
+                {t('presenceDeviceHint')}
               </p>
             </div>
           </div>

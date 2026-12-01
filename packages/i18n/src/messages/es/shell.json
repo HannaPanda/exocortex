@@ -163,7 +163,15 @@
   },
   "presenceAvatars": {
     "label": "{count, plural, one {# persona está editando esta página} many {# personas están editando esta página} other {# personas están editando esta página}}",
-    "self": "{name} (tú)"
+    "self": "{name} (tú)",
+    "selfOn": "{name} (tú, {device})",
+    "ownOther": "{name} (tú en otro dispositivo)",
+    "ownOtherOn": "{name} (tú en otro dispositivo, {device})",
+    "otherOn": "{name} ({device})",
+    "device": {
+      "desktop": "Escritorio",
+      "mobile": "Móvil"
+    }
   },
   "paletteCommands": {
     "capture": "Capturar algo",
@@ -209,6 +217,12 @@
       "off": "Ocultar indicador del cursor en el margen",
       "hint": "Se aplica a tu cuenta",
       "keywords": "cursor indicador marca margen linea trazo bloque activo renglon escribir donde estoy encontrar resaltar margen izquierdo gutter"
+    },
+    "presenceDeviceType": {
+      "on": "Mostrar tipo de dispositivo a los demás",
+      "off": "Ocultar tipo de dispositivo a los demás",
+      "hint": "Se aplica a tu cuenta",
+      "keywords": "dispositivo tipo de dispositivo escritorio móvil teléfono smartphone ordenador presencia avatar privacidad quién está ahí ver a otros"
     },
     "spellcheck": {
       "on": "Activar la corrección ortográfica",
@@ -376,7 +390,7 @@
       },
       "editor": {
         "label": "Ajustes del editor",
-        "keywords": "editor ajustes esquema tabla de contenidos fijar superponer transparencia translúcido apartar desplegar pasar por encima escala cursor selección margen trazo bloque activo ortografía corrección ortográfica diccionario erratas idioma spellcheck"
+        "keywords": "editor ajustes esquema índice de contenidos fijar superponer transparencia translúcido apartar desplegar pasar por encima escala cursor selección margen línea bloque activo ortografía corrección ortográfica diccionario erratas idioma spellcheck tipo de dispositivo escritorio móvil teléfono presencia avatar privacidad"
       },
       "chat": {
         "label": "Ajustes del chat de IA",

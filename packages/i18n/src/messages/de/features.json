@@ -258,6 +258,16 @@
     },
     "where": "Im Editor, im Seitentitel und im KI-Chat. Einstellen unter Einstellungen, Editor, oder in der Befehlspalette."
   },
+  "geraetetyp-in-der-praesenz": {
+    "title": "Desktop oder Mobil neben dem Avatar",
+    "summary": "Oben rechts siehst du, wer eine Seite gerade offen hat. Ein kleiner Bildschirm oder ein Handy am Avatar zeigt jetzt, ob jemand am Desktop sitzt oder mobil mitliest. Bist du selbst auf zwei Geräten da, erkennst du dein zweites Gerät daran.",
+    "details": {
+      "p1": "Dein eigenes zweites Gerät ist wie du bernsteinfarben, und der Tooltip sagt „du auf einem anderen Gerät“. Das Zeichen am Avatar unterscheidet die beiden: der Bildschirm für Desktop, das Handy für Mobil.",
+      "p2": "Übertragen wird nur eines von zwei Wörtern, Desktop oder Mobil. Dein Browser leitet es aus der Art der Bedienung ab (Finger oder Maus, dazu die Bildschirmbreite), nie aus der genauen Browser- oder Gerätekennung. Es geht nur an die, die dieselbe Seite im selben Moment offen haben, und wird nirgends gespeichert.",
+      "p3": "Standardmäßig an. Unter Einstellungen → Editor („Gerätetyp anderen zeigen“) oder mit Strg + K schaltest du es ab; dann sendet dein Browser keinen Gerätetyp mehr, und andere sehen nur noch deinen Avatar. Agenten lesen und setzen die Einstellung über exo_me_preferences und exo_me_preferences_set, als presenceDeviceType (true oder false)."
+    },
+    "where": "Oben rechts in der Kopfzeile einer offenen Seite. Abschalten unter Einstellungen, Editor, oder in der Befehlspalette."
+  },
   "seiten-editor": {
     "title": "Seiten schreiben, zu zweit gleichzeitig",
     "summary": "Jede Seite ist ein Blockeditor, den mehrere Leute gleichzeitig bearbeiten können. Der Text wird laufend gespeichert, auch wenn die Verbindung kurz weg ist, und läuft danach von selbst wieder zusammen.",

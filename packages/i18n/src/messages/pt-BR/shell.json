@@ -163,7 +163,15 @@
   },
   "presenceAvatars": {
     "label": "{count, plural, one {# pessoa editando esta página} many {# pessoas editando esta página} other {# pessoas editando esta página}}",
-    "self": "{name} (você)"
+    "self": "{name} (você)",
+    "selfOn": "{name} (você, {device})",
+    "ownOther": "{name} (você em outro dispositivo)",
+    "ownOtherOn": "{name} (você em outro dispositivo, {device})",
+    "otherOn": "{name} ({device})",
+    "device": {
+      "desktop": "Desktop",
+      "mobile": "Celular"
+    }
   },
   "paletteCommands": {
     "capture": "Capturar algo",
@@ -209,6 +217,12 @@
       "off": "Ocultar marcador do cursor na margem",
       "hint": "Aplica-se à sua conta",
       "keywords": "cursor marcador margem traço bloco ativo linha escrever onde estou encontrar destacar margem esquerda calha gutter"
+    },
+    "presenceDeviceType": {
+      "on": "Mostrar tipo de dispositivo para outras pessoas",
+      "off": "Ocultar tipo de dispositivo de outras pessoas",
+      "hint": "Aplica-se à sua conta",
+      "keywords": "dispositivo tipo de dispositivo desktop celular mobile telefone smartphone computador presença status avatar privacidade quem está online outros ver"
     },
     "spellcheck": {
       "on": "Ativar verificação ortográfica",
@@ -376,7 +390,7 @@
       },
       "editor": {
         "label": "Configurações do editor",
-        "keywords": "editor configurações estrutura sumário fixar sobrepor transparência translúcido desviar expandir passar o cursor escala cursor seleção borda traço bloco ativo ortografia verificação ortográfica dicionário erro de digitação idioma spellcheck"
+        "keywords": "editor configurações sumário índice fixar sobrepor transparência translúcido desviar expandir passar o mouse escala cursor seleção borda traço bloco ativo ortografia verificação ortográfica dicionário erros de digitação idioma spellcheck tipo de dispositivo desktop celular mobile presença avatar privacidade"
       },
       "chat": {
         "label": "Configurações do chat de IA",

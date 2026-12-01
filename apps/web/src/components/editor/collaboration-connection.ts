@@ -15,7 +15,14 @@ import {
   SELF_PRESENCE_COLOR,
   useDocumentSession,
 } from '@/components/shell/document-session';
+import {
+  detectPresenceDevice,
+  isPresenceDevice,
+  PRESENCE_ACCOUNT_FIELD,
+  PRESENCE_DEVICE_FIELD,
+} from '@/components/shell/presence-device';
 import { fetchCollaborationTicket } from '@/lib/api/document-queries';
+import { usePresenceDevicePreference } from '@/lib/api/preferences-queries';
 import { type ConnectionDetailValue, logConnection } from '@/lib/connection-log';
 import { onWakeSignals, type WakeReason } from '@/lib/wake-signals';
 
@@ -109,15 +116,25 @@ function attachPresence(
     name: currentUser.name,
     color: presenceColor(currentUser.id),
   });
+  // A field of its own rather than inside `user`: the caret extension sets
+  // `user` again with its own two keys and would drop a third. The account
+  // id is what lets a second device of the same person read as "you"
+  // (issue #297); the people on the page already see who is there.
+  provider.awareness?.setLocalStateField(PRESENCE_ACCOUNT_FIELD, currentUser.id);
 
   const readPresence = (): void => {
     const states = provider.awareness?.getStates();
     if (states === undefined) return;
     const users: PresenceUser[] = [];
     for (const [clientId, state] of states) {
-      const user = (state as { user?: { name?: string; color?: string } }).user;
+      const peer = state as Record<string, unknown> & {
+        user?: { name?: string; color?: string };
+      };
+      const user = peer.user;
       if (user === undefined) continue;
       const self = clientId === provider.awareness?.clientID;
+      const ownOther = !self && peer[PRESENCE_ACCOUNT_FIELD] === currentUser.id;
+      const device = peer[PRESENCE_DEVICE_FIELD];
       users.push({
         clientId,
         name: user.name ?? unknownName(),
@@ -125,9 +142,15 @@ function attachPresence(
         // out. The colour in awareness is what everyone else has to see you as,
         // so it stays the hashed one; amber is a local reading of the same
         // state, and it is applied here so there is exactly one place that
-        // decides it (see SELF_PRESENCE_COLOR).
-        color: self ? SELF_PRESENCE_COLOR : (user.color ?? presenceColor(String(clientId))),
+        // decides it (see SELF_PRESENCE_COLOR). A second device of your own
+        // is you as well, so it is amber too; its device type tells it apart.
+        color:
+          self || ownOther ? SELF_PRESENCE_COLOR : (user.color ?? presenceColor(String(clientId))),
         self,
+        ownOther,
+        // Only the two known words are taken from a peer, never whatever
+        // else a client might put there.
+        device: isPresenceDevice(device) ? device : null,
       });
     }
     publish({ presence: users });
@@ -135,6 +158,22 @@ function attachPresence(
 
   provider.awareness?.on('change', readPresence);
   readPresence();
+}
+
+/**
+ * Tells the others on the page which kind of device this is (issue #297),
+ * while the account's preference allows it and only once it is known: until
+ * the preferences have loaded nothing is sent, so somebody who switched it
+ * off never shares the type for the first second of a page either.
+ */
+function usePresenceDeviceShare(connection: Connection | null): void {
+  const preference = usePresenceDevicePreference();
+  const share = preference.loaded && preference.enabled;
+  React.useEffect(() => {
+    const awareness = connection?.provider.awareness;
+    if (awareness === undefined || awareness === null) return;
+    awareness.setLocalStateField(PRESENCE_DEVICE_FIELD, share ? detectPresenceDevice() : null);
+  }, [connection, share]);
 }
 
 /**
@@ -629,5 +668,7 @@ export function useCollaborationConnection({
   }, [attempt, documentId, retry, unknownUser, update, userId, userName]);
 
   const error = failed ? startFailed : null;
+  usePresenceDeviceShare(connection);
+
   return { connection, error, synced, ready, retry };
 }

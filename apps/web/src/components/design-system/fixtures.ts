@@ -83,17 +83,57 @@ export const FIXTURE_TREE: DocumentTreeNode[] = [
 export const FIXTURE_ACTIVE_ID = 'dskap2';
 
 export const FIXTURE_PRESENCE: PresenceUser[] = [
-  { clientId: 1, name: 'Du Selbst', color: SELF_PRESENCE_COLOR, self: true },
-  { clientId: 2, name: 'Mira Albers', color: presenceColor('mira'), self: false },
-  { clientId: 3, name: 'Jonas Keller', color: presenceColor('jonas'), self: false },
+  {
+    clientId: 1,
+    name: 'Du Selbst',
+    color: SELF_PRESENCE_COLOR,
+    self: true,
+    ownOther: false,
+    device: 'desktop',
+  },
+  {
+    clientId: 2,
+    name: 'Mira Albers',
+    color: presenceColor('mira'),
+    self: false,
+    ownOther: false,
+    device: 'mobile',
+  },
+  // Jonas has switched sharing his device type off (issue #297).
+  {
+    clientId: 3,
+    name: 'Jonas Keller',
+    color: presenceColor('jonas'),
+    self: false,
+    ownOther: false,
+    device: null,
+  },
 ];
+
+/** You at the desk and on the phone at once (issue #297). */
+export const FIXTURE_TWO_DEVICES: PresenceUser[] = [
+  FIXTURE_PRESENCE[0]!,
+  {
+    clientId: 8,
+    name: 'Du Selbst',
+    color: SELF_PRESENCE_COLOR,
+    self: false,
+    ownOther: true,
+    device: 'mobile',
+  },
+  FIXTURE_PRESENCE[1]!,
+];
+
+function guest(clientId: number, name: string, seed: string): PresenceUser {
+  return { clientId, name, color: presenceColor(seed), self: false, ownOther: false, device: null };
+}
 
 export const FIXTURE_CROWD: PresenceUser[] = [
   ...FIXTURE_PRESENCE,
-  { clientId: 4, name: 'Aylin Demir', color: presenceColor('aylin'), self: false },
-  { clientId: 5, name: 'Ben Okafor', color: presenceColor('ben'), self: false },
-  { clientId: 6, name: 'Clara Weiß', color: presenceColor('clara'), self: false },
-  { clientId: 7, name: 'David Ruiz', color: presenceColor('david'), self: false },
+  guest(4, 'Aylin Demir', 'aylin'),
+  guest(5, 'Ben Okafor', 'ben'),
+  guest(6, 'Clara Weiß', 'clara'),
+  guest(7, 'David Ruiz', 'david'),
 ];
 
 function hit(

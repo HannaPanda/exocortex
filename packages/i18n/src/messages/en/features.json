@@ -258,6 +258,16 @@
     },
     "where": "In the editor, in the page title, and in the AI chat. Configure under Settings, Editor, or in the command palette."
   },
+  "geraetetyp-in-der-praesenz": {
+    "title": "Desktop or mobile next to the avatar",
+    "summary": "In the top right, you can see who currently has a page open. A small screen or mobile phone on the avatar now shows whether someone is on a desktop or reading along on mobile. If you are there on two devices yourself, you will recognize your second device by this.",
+    "details": {
+      "p1": "Your own second device is amber like you, and the tooltip says “you on another device”. The badge on the avatar distinguishes between the two: the screen for desktop, the mobile phone for mobile.",
+      "p2": "Only one of two words is transmitted: desktop or mobile. Your browser derives it from the input method (touch or mouse, plus the screen width), never from the precise browser or device identifier. It is only sent to those who have the same page open at the exact same moment, and is not stored anywhere.",
+      "p3": "Enabled by default. You can turn it off under Settings → Editor (“Show device type to others”) or with Strg + K; then your browser no longer sends any device type, and others only see your avatar. Agents read and set the preference via exo_me_preferences and exo_me_preferences_set, as presenceDeviceType (true or false)."
+    },
+    "where": "Top right in the header of an open page. Turn it off under Settings, Editor, or in the command palette."
+  },
   "seiten-editor": {
     "title": "Write pages, collaboratively in real time",
     "summary": "Every page is a block editor that multiple people can edit at the same time. Text is saved continuously, even if the connection briefly drops, and merges back together automatically afterwards.",

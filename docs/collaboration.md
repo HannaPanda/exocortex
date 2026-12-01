@@ -100,10 +100,22 @@ handler as an unhandled rejection.
 
 ## Presence and awareness
 
-Awareness carries `{ user: { name, color } }` and is **never persisted**. Colours
-come from `presenceColor(userId)`, a deterministic pick from `--presence-1…6`, so a
-person keeps the same colour everywhere. The header shows avatars with initials; the
-editor renders remote carets via `CollaborationCaret`.
+Awareness carries `{ user: { name, color }, account, device }` and is **never
+persisted**. Colours come from `presenceColor(userId)`, a deterministic pick from
+`--presence-1…6`, so a person keeps the same colour everywhere. The header shows
+avatars with initials; the editor renders remote carets via `CollaborationCaret`.
+
+`account` and `device` are fields of their own because the caret extension sets
+`user` again with exactly its two keys (issue #297). `account` is the user id,
+which is how a second connection of the reader's own account (a phone beside the
+desk) is read as "you on another device" and drawn amber too. `device` is
+`desktop` or `mobile` and nothing finer, worked out in the browser by
+`presenceDeviceFrom` (`shell/presence-device.ts`) from `(pointer: coarse)`,
+`(hover: none)` and the width, never from the user agent; a peer's value is only
+accepted if it is one of those two words. It is sent only while the account
+preference `presenceDeviceType` is on (default on, `exo_me_preferences_set`) and
+only once the preferences have loaded, so somebody who switched it off never
+sends it, not even for the first second of a page. Off sets the field to `null`.
 
 ## Offline behaviour
 

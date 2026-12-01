@@ -163,7 +163,15 @@
   },
   "presenceAvatars": {
     "label": "{count, plural, one {# osoba edytuje tę stronę} few {# osoby edytują tę stronę} many {# osób edytuje tę stronę} other {# osoby edytuje tę stronę}}",
-    "self": "{name} (ty)"
+    "self": "{name} (ty)",
+    "selfOn": "{name} (ty, {device})",
+    "ownOther": "{name} (ty na innym urządzeniu)",
+    "ownOtherOn": "{name} (ty na innym urządzeniu, {device})",
+    "otherOn": "{name} ({device})",
+    "device": {
+      "desktop": "Komputer",
+      "mobile": "Telefon"
+    }
   },
   "paletteCommands": {
     "capture": "Zanotuj coś",
@@ -209,6 +217,12 @@
       "off": "Ukryj znacznik kursora na marginesie",
       "hint": "Dotyczy twojego konta",
       "keywords": "kursor znacznik margines kreska aktywny blok wiersz pisanie gdzie jestem znajdź wyróżnienie lewy margines gutter"
+    },
+    "presenceDeviceType": {
+      "on": "Pokazuj typ urządzenia innym",
+      "off": "Ukrywaj typ urządzenia przed innymi",
+      "hint": "Dotyczy twojego konta",
+      "keywords": "urządzenie typ urządzenia komputer mobilny telefon smartfon obecność status avatar awatar prywatność kto jest widoczność"
     },
     "spellcheck": {
       "on": "Włącz sprawdzanie pisowni",
@@ -376,7 +390,7 @@
       },
       "editor": {
         "label": "Ustawienia edytora",
-        "keywords": "edytor ustawienia konspekt spis treści przypnij nakładka przezroczystość prześwitywanie omijanie rozwiń najechanie skala kursor zaznaczenie krawędź kreska aktywny blok pisownia sprawdzanie pisowni słownik literówka język spellcheck"
+        "keywords": "edytor ustawienia konspekt spis treści przypnij nakładka przezroczystość prześwitywanie omijanie rozwiń najechanie skala kursor zaznaczenie margines kreska aktywny blok pisownia sprawdzanie pisowni słownik literówki język spellcheck typ urządzenia komputer mobilny telefon obecność status awatar prywatność"
       },
       "chat": {
         "label": "Ustawienia czatu AI",

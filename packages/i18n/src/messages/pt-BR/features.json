@@ -258,6 +258,16 @@
     },
     "where": "No editor, no título da página e no chat de IA. Configure em Configurações, Editor, ou na paleta de comandos."
   },
+  "geraetetyp-in-der-praesenz": {
+    "title": "Desktop ou celular ao lado do avatar",
+    "summary": "No canto superior direito, você vê quem está com uma página aberta no momento. Uma pequena tela ou celular junto ao avatar agora mostra se a pessoa está no computador ou lendo pelo celular. Se você estiver conectado em dois dispositivos, poderá reconhecer o seu segundo dispositivo por ali.",
+    "details": {
+      "p1": "O seu próprio segundo dispositivo fica na cor âmbar como você, e a dica de contexto diz “você em outro dispositivo”. O ícone no avatar diferencia os dois: a tela para desktop, o celular para dispositivos móveis.",
+      "p2": "Apenas uma de duas palavras é transmitida: desktop ou celular. O seu navegador a deduz pelo tipo de interação (toque ou mouse, além da largura da tela), e nunca pela identificação exata do navegador ou dispositivo. A informação vai apenas para quem estiver com a mesma página aberta no mesmo momento e não fica salva em lugar nenhum.",
+      "p3": "Ativado por padrão. Em Configurações → Editor (“Mostrar tipo de dispositivo para outras pessoas”) ou com Strg + K, você pode desativar essa opção; assim, o seu navegador deixará de enviar o tipo de dispositivo, e as outras pessoas verão apenas o seu avatar. Agentes leem e definem essa configuração por meio de exo_me_preferences e exo_me_preferences_set, como presenceDeviceType (true ou false)."
+    },
+    "where": "No canto superior direito do cabeçalho de uma página aberta. Desative em Configurações, Editor, ou na paleta de comandos."
+  },
   "seiten-editor": {
     "title": "Escrever páginas em colaboração simultânea",
     "summary": "Cada página é um editor em blocos que várias pessoas podem editar ao mesmo tempo. O texto é salvo continuamente, mesmo se a conexão cair por instantes, e sincroniza automaticamente depois.",

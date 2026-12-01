@@ -163,7 +163,15 @@
   },
   "presenceAvatars": {
     "label": "{count, plural, one {# Person bearbeitet diese Seite} other {# Personen bearbeiten diese Seite}}",
-    "self": "{name} (du)"
+    "self": "{name} (du)",
+    "selfOn": "{name} (du, {device})",
+    "ownOther": "{name} (du auf einem anderen Gerät)",
+    "ownOtherOn": "{name} (du auf einem anderen Gerät, {device})",
+    "otherOn": "{name} ({device})",
+    "device": {
+      "desktop": "Desktop",
+      "mobile": "Mobil"
+    }
   },
   "paletteCommands": {
     "capture": "Etwas erfassen",
@@ -209,6 +217,12 @@
       "off": "Cursor-Markierung am Rand ausblenden",
       "hint": "Gilt für dein Konto",
       "keywords": "cursor markierung rand strich aktiver block zeile schreiben wo bin ich finden hervorheben linker rand gutter"
+    },
+    "presenceDeviceType": {
+      "on": "Gerätetyp anderen zeigen",
+      "off": "Gerätetyp vor anderen verbergen",
+      "hint": "Gilt für dein Konto",
+      "keywords": "gerät gerätetyp desktop mobil handy telefon smartphone computer präsenz anwesenheit avatar datenschutz privatsphäre wer ist da andere sehen"
     },
     "spellcheck": {
       "on": "Rechtschreibprüfung einschalten",
@@ -376,7 +390,7 @@
       },
       "editor": {
         "label": "Editor-Einstellungen",
-        "keywords": "editor einstellungen gliederung inhaltsverzeichnis anpinnen überlagern transparenz durchscheinend ausweichen aufklappen überfahren skala cursor markierung rand strich aktiver block rechtschreibung rechtschreibprüfung wörterbuch tippfehler sprache spellcheck"
+        "keywords": "editor einstellungen gliederung inhaltsverzeichnis anpinnen überlagern transparenz durchscheinend ausweichen aufklappen überfahren skala cursor markierung rand strich aktiver block rechtschreibung rechtschreibprüfung wörterbuch tippfehler sprache spellcheck gerätetyp desktop mobil handy präsenz anwesenheit avatar datenschutz"
       },
       "chat": {
         "label": "KI-Chat-Einstellungen",

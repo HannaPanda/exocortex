@@ -4,6 +4,8 @@ import * as React from 'react';
 
 import { useIsOffline } from '@/lib/use-persistent-state';
 
+import { type PresenceDevice } from './presence-device';
+
 /**
  * Shared state between the editor and the application shell.
  *
@@ -18,6 +20,13 @@ export interface PresenceUser {
   color: string;
   /** `true` for the local user. */
   self: boolean;
+  /**
+   * `true` for another connection of the same account: the person reading,
+   * on a second device or in a second browser (issue #297).
+   */
+  ownOther: boolean;
+  /** "Desktop" or "Mobil", `null` when that connection does not share it. */
+  device: PresenceDevice | null;
 }
 
 export type CollaborationStatus = 'connecting' | 'connected' | 'disconnected' | 'read-only';

@@ -163,7 +163,15 @@
   },
   "presenceAvatars": {
     "label": "{count, plural, one {# persoon bewerkt deze pagina} other {# personen bewerken deze pagina}}",
-    "self": "{name} (jij)"
+    "self": "{name} (jij)",
+    "selfOn": "{name} (jij, {device})",
+    "ownOther": "{name} (jij op een ander apparaat)",
+    "ownOtherOn": "{name} (jij op een ander apparaat, {device})",
+    "otherOn": "{name} ({device})",
+    "device": {
+      "desktop": "Desktop",
+      "mobile": "Mobiel"
+    }
   },
   "paletteCommands": {
     "capture": "Iets vastleggen",
@@ -209,6 +217,12 @@
       "off": "Cursormarkering in de marge verbergen",
       "hint": "Geldt voor je account",
       "keywords": "cursor markering marge streepje actief blok regel schrijven waar ben ik vinden accentueren linkermarge gutter"
+    },
+    "presenceDeviceType": {
+      "on": "Apparaattype tonen aan anderen",
+      "off": "Apparaattype verbergen voor anderen",
+      "hint": "Geldt voor je account",
+      "keywords": "apparaat apparaattype desktop mobiel mobieltje telefoon smartphone computer aanwezigheid avatar privacy wie is er anderen zien"
     },
     "spellcheck": {
       "on": "Spellingcontrole inschakelen",
@@ -376,7 +390,7 @@
       },
       "editor": {
         "label": "Editor-instellingen",
-        "keywords": "editor instellingen overzicht inhoudsopgave vastpinnen overlappen transparantie doorschijnend ontwijken uitvouwen hoveren schaal cursor markering rand streep actieve blok spelling spellingcontrole woordenboek typfouten taal spellcheck"
+        "keywords": "editor instellingen overzicht inhoudsopgave vastpinnen overlay transparantie doorschijnend uitwijken uitklappen hoveren schaal cursor markering rand streep actieve blok spelling spellingscontrole woordenboek typefout taal spellcheck apparaattype desktop mobiel mobieltje aanwezigheid avatar privacy"
       },
       "chat": {
         "label": "AI-chatinstellingen",

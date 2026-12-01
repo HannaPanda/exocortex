@@ -1103,6 +1103,13 @@ where the awareness states are read rather than where they are written
 (`collaboration-connection.ts`), which keeps it to one line and one place: amber
 is you, everywhere you look, in every workspace and on every account.
 
+A second device of your own is you as well, so it is amber too (issue #297).
+What tells the two apart is the device badge: a 12px disc in `background` with a
+`border` ring at the avatar's lower right, holding a monitor or a phone in
+`muted-foreground`. The badge never takes the person's colour, so the colour
+still names the person and the badge only says where they sit; the tooltip and
+the accessible name say it in words ("du auf einem anderen Gerät, Mobil").
+
 ## 6. Do's and Don'ts
 
 ### Do:

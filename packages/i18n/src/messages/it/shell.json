@@ -163,7 +163,15 @@
   },
   "presenceAvatars": {
     "label": "{count, plural, one {# persona sta modificando questa pagina} many {# persone stanno modificando questa pagina} other {# persone stanno modificando questa pagina}}",
-    "self": "{name} (tu)"
+    "self": "{name} (tu)",
+    "selfOn": "{name} (tu, {device})",
+    "ownOther": "{name} (tu su un altro dispositivo)",
+    "ownOtherOn": "{name} (tu su un altro dispositivo, {device})",
+    "otherOn": "{name} ({device})",
+    "device": {
+      "desktop": "Desktop",
+      "mobile": "Mobile"
+    }
   },
   "paletteCommands": {
     "capture": "Cattura qualcosa",
@@ -209,6 +217,12 @@
       "off": "Nascondi indicatore del cursore a margine",
       "hint": "Vale per il tuo account",
       "keywords": "cursore indicatore margine linea blocco attivo riga scrittura dove sono trovare evidenziare margine sinistro gutter"
+    },
+    "presenceDeviceType": {
+      "on": "Mostra il tipo di dispositivo agli altri",
+      "off": "Nascondi il tipo di dispositivo agli altri",
+      "hint": "Vale per il tuo account",
+      "keywords": "dispositivo tipo di dispositivo desktop mobile cellulare telefono smartphone computer presenza avatar privacy chi c’è vedere gli altri"
     },
     "spellcheck": {
       "on": "Attiva controllo ortografico",
@@ -376,7 +390,7 @@
       },
       "editor": {
         "label": "Impostazioni dell’editor",
-        "keywords": "editor impostazioni struttura sommario fissa sovrapponi trasparenza semitrasparente scansa espandi passaggio cursore evidenziazione bordo linea blocco attivo ortografia controllo ortografico dizionario refusi lingua spellcheck"
+        "keywords": "editor impostazioni struttura sommario fissa sovrapponi trasparenza traslucido scostamento espandi passaggio del mouse scala cursore selezione bordo linea blocco attivo ortografia correttore ortografico dizionario refuso lingua spellcheck tipo di dispositivo desktop mobile cellulare presenza avatar privacy"
       },
       "chat": {
         "label": "Impostazioni chat IA",

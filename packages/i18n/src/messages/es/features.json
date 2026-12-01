@@ -258,6 +258,16 @@
     },
     "where": "En el editor, en el título de la página y en el chat con IA. Se configura en Ajustes, Editor, o en la paleta de comandos."
   },
+  "geraetetyp-in-der-praesenz": {
+    "title": "Escritorio o móvil junto al avatar",
+    "summary": "Arriba a la derecha puedes ver quién tiene una página abierta ahora mismo. Una pequeña pantalla o un móvil junto al avatar indica si alguien está en un ordenador de escritorio o leyendo desde el móvil. Si estás en dos dispositivos a la vez, así puedes reconocer tu segundo dispositivo.",
+    "details": {
+      "p1": "Tu propio segundo dispositivo aparece de color ámbar como tú, y la descripción emergente dice «tú en otro dispositivo». El icono junto al avatar distingue ambos: la pantalla para escritorio, el móvil para móvil.",
+      "p2": "Solo se transmite una de dos palabras: escritorio o móvil. Tu navegador lo deduce del tipo de interacción (táctil o ratón, además del ancho de pantalla), nunca de la identificación exacta de tu navegador o dispositivo. Solo se envía a quienes tienen la misma página abierta en ese mismo instante y no se guarda en ningún sitio.",
+      "p3": "Activado por defecto. Puedes desactivarlo en Ajustes → Editor («Mostrar tipo de dispositivo a otras personas») o con Strg + K; así tu navegador ya no enviará el tipo de dispositivo y los demás solo verán tu avatar. Los agentes consultan y cambian este ajuste con exo_me_preferences y exo_me_preferences_set mediante presenceDeviceType (true o false)."
+    },
+    "where": "Arriba a la derecha en la cabecera de una página abierta. Se desactiva en Ajustes, Editor, o en la paleta de comandos."
+  },
   "seiten-editor": {
     "title": "Escribir páginas, entre dos a la vez",
     "summary": "Cada página es un editor de bloques que varias personas pueden editar simultáneamente. El texto se guarda continuamente, incluso si la conexión se interrumpe un momento, y después se sincroniza de nuevo por sí solo.",

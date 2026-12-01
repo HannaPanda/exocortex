@@ -11,6 +11,7 @@ import {
   DEFAULT_OUTLINE_HOVER_EXPAND,
   DEFAULT_OUTLINE_PINNED_MODE,
   DEFAULT_OUTLINE_TRANSPARENCY,
+  DEFAULT_PRESENCE_DEVICE_TYPE,
   DEFAULT_SPELLCHECK,
   DEFAULT_TIME_FORMAT,
   type OutlinePinnedMode,
@@ -27,7 +28,8 @@ import { queryKeys } from './query-keys';
 /**
  * The account's personal settings: language (#98), the clock (#255), chat
  * scrolling (#282), the outline (#283), the line beside the caret's block
- * (#238), the models the chat's menu offers (#271), the spell check (#294).
+ * (#238), the models the chat's menu offers (#271), the spell check (#294),
+ * the device type beside one's avatar (#297).
  */
 export const preferenceKeys = {
   preferences: ['me', 'preferences'] as const,
@@ -270,6 +272,59 @@ export function useActiveBlockMarkerPreference(): ActiveBlockMarkerPreference {
   });
   return {
     enabled: query.data?.activeBlockMarker ?? DEFAULT_ACTIVE_BLOCK_MARKER,
+    change: (enabled, options) => mutation.mutate(enabled, { onError: options?.onError }),
+    pending: mutation.isPending,
+  };
+}
+
+export interface PresenceDevicePreference {
+  enabled: boolean;
+  /** `false` until the account's answer is known; nothing is shared before. */
+  loaded: boolean;
+  change: (enabled: boolean, options?: { onError?: () => void }) => void;
+  pending: boolean;
+}
+
+/**
+ * Whether the others on a page see "Desktop" or "Mobil" beside this
+ * person's avatar (issue #297), read by the collaboration connection and
+ * changed from the settings dialog and the palette.
+ *
+ * Optimistic like the others: the type leaves the page's awareness the
+ * moment the switch is pressed, and comes back if saving fails.
+ */
+export function usePresenceDevicePreference(): PresenceDevicePreference {
+  const client = useQueryClient();
+  const query = useUserPreferences();
+  const mutation = useMutation({
+    mutationFn: (presenceDeviceType: boolean) =>
+      apiRequest<UserPreferences>('/api/me/preferences', {
+        method: 'PATCH',
+        body: { presenceDeviceType } satisfies UpdateUserPreferencesRequest,
+      }),
+    onMutate: async (presenceDeviceType) => {
+      await client.cancelQueries({ queryKey: preferenceKeys.preferences });
+      const before = client.getQueryData<UserPreferences>(preferenceKeys.preferences);
+      if (before !== undefined) {
+        client.setQueryData<UserPreferences>(preferenceKeys.preferences, {
+          ...before,
+          presenceDeviceType,
+        });
+      }
+      return { before };
+    },
+    onError: (_error, _enabled, context) => {
+      if (context?.before !== undefined) {
+        client.setQueryData(preferenceKeys.preferences, context.before);
+      }
+    },
+    onSuccess: (result) => {
+      client.setQueryData(preferenceKeys.preferences, result);
+    },
+  });
+  return {
+    enabled: query.data?.presenceDeviceType ?? DEFAULT_PRESENCE_DEVICE_TYPE,
+    loaded: query.data !== undefined,
     change: (enabled, options) => mutation.mutate(enabled, { onError: options?.onError }),
     pending: mutation.isPending,
   };

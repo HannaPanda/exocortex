@@ -203,6 +203,13 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     ui: { path: '/arbeitsbereich?einstellungen=editor' },
   }),
   defineFeature({
+    id: 'geraetetyp-in-der-praesenz',
+    area: 'seiten',
+    since: '2026-12-01',
+    references: ['#297'],
+    ui: { path: '/arbeitsbereich?einstellungen=editor' },
+  }),
+  defineFeature({
     id: 'seiten-layout',
     area: 'seiten',
     since: '2026-08-05',

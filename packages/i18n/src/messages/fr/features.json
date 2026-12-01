@@ -258,6 +258,16 @@
     },
     "where": "Dans l’éditeur, dans le titre de la page et dans le chat IA. À configurer sous Paramètres, Éditeur, ou dans la palette de commandes."
   },
+  "geraetetyp-in-der-praesenz": {
+    "title": "Ordinateur ou mobile à côté de l’avatar",
+    "summary": "En haut à droite, tu vois qui a ouvert une page en ce moment. Un petit écran ou un téléphone sur l’avatar indique désormais si une personne est sur ordinateur ou consulte depuis un mobile. Si tu es connecté·e sur deux appareils, tu reconnais ton second appareil grâce à cela.",
+    "details": {
+      "p1": "Ton propre second appareil est ambré, tout comme toi, et l’infobulle indique « toi sur un autre appareil ». Le symbole sur l’avatar distingue les deux : l’écran pour un ordinateur, le téléphone pour un mobile.",
+      "p2": "Seul un des deux mots est transmis : Desktop ou Mobil. Ton navigateur le déduit du mode d’utilisation (doigt ou souris, ainsi que la largeur de l’écran), jamais de l’identifiant exact du navigateur ou de l’appareil. L’information n’est transmise qu’aux personnes ayant la même page ouverte au même moment, et n’est enregistrée nulle part.",
+      "p3": "Activé par défaut. Tu peux le désactiver sous Paramètres → Éditeur (« Afficher le type d’appareil aux autres ») ou avec Ctrl + K ; ton navigateur n’enverra alors plus aucun type d’appareil, et les autres ne verront que ton avatar. Les agents lisent et modifient ce paramètre via exo_me_preferences et exo_me_preferences_set, sous le nom presenceDeviceType (true ou false)."
+    },
+    "where": "En haut à droite dans l’en-tête d’une page ouverte. À désactiver sous Paramètres, Éditeur, ou dans la palette de commandes."
+  },
   "seiten-editor": {
     "title": "Rédiger des pages, à deux en simultané",
     "summary": "Chaque page est un éditeur de blocs que plusieurs personnes peuvent modifier en même temps. Le texte est enregistré en continu, même en cas de brève coupure de connexion, puis synchronisé automatiquement par la suite.",

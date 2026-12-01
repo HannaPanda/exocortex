@@ -163,7 +163,15 @@
   },
   "presenceAvatars": {
     "label": "{count, plural, one {# person is editing this page} other {# people are editing this page}}",
-    "self": "{name} (you)"
+    "self": "{name} (you)",
+    "selfOn": "{name} (you, {device})",
+    "ownOther": "{name} (you on another device)",
+    "ownOtherOn": "{name} (you on another device, {device})",
+    "otherOn": "{name} ({device})",
+    "device": {
+      "desktop": "Desktop",
+      "mobile": "Mobile"
+    }
   },
   "paletteCommands": {
     "capture": "Capture something",
@@ -209,6 +217,12 @@
       "off": "Hide cursor gutter marker",
       "hint": "Applies to your account",
       "keywords": "cursor marker margin gutter line active block line writing where am i find highlight left margin"
+    },
+    "presenceDeviceType": {
+      "on": "Show device type to others",
+      "off": "Hide device type from others",
+      "hint": "Applies to your account",
+      "keywords": "device device type desktop mobile phone smartphone computer presence avatar privacy who is here others see"
     },
     "spellcheck": {
       "on": "Turn spell check on",
@@ -376,7 +390,7 @@
       },
       "editor": {
         "label": "Editor settings",
-        "keywords": "editor settings outline table of contents pin overlay transparency translucent avoid expand hover scale cursor selection margin border line active block spelling spellcheck dictionary typo typos language spell check"
+        "keywords": "editor settings outline table of contents pin overlay transparency translucent avoid expand hover scale cursor selection margin line active block spelling spellcheck dictionary typo language device type desktop mobile phone presence avatar privacy"
       },
       "chat": {
         "label": "AI chat settings",

@@ -258,6 +258,16 @@
     },
     "where": "Nell’editor, nel titolo della pagina e nella chat IA. Si configura in Impostazioni, Editor, o nella tavolozza dei comandi."
   },
+  "geraetetyp-in-der-praesenz": {
+    "title": "Desktop o mobile accanto all’avatar",
+    "summary": "In alto a destra vedi chi ha aperto una pagina in questo momento. Un piccolo schermo o uno smartphone accanto all’avatar mostra ora se una persona è al desktop o legge da mobile. Se hai effettuato l’accesso da due dispositivi, puoi riconoscere il tuo secondo dispositivo in questo modo.",
+    "details": {
+      "p1": "Il tuo secondo dispositivo è color ambra proprio come te, e il tooltip indica «tu su un altro dispositivo». Il simbolo accanto all’avatar distingue i due: lo schermo per il desktop, lo smartphone per il mobile.",
+      "p2": "Viene trasmessa solo una di due parole, Desktop o Mobil. Il tuo browser la ricava dal tipo di interazione (touch o mouse, oltre alla larghezza dello schermo), mai dall’identificatore esatto del browser o del dispositivo. Viene inviata solo a chi ha aperta la stessa pagina nello stesso momento e non viene salvata da nessuna parte.",
+      "p3": "Attivo per impostazione predefinita. Puoi disattivarlo in Impostazioni → Editor («Mostra il tipo di dispositivo agli altri») o con Strg + K; in questo modo il tuo browser non invierà più il tipo di dispositivo e gli altri vedranno solo il tuo avatar. Gli agenti leggono e modificano questa impostazione tramite exo_me_preferences ed exo_me_preferences_set, come presenceDeviceType (true o false)."
+    },
+    "where": "In alto a destra nell’intestazione di una pagina aperta. Puoi disattivarlo in Impostazioni, Editor, o nella tavolozza dei comandi."
+  },
   "seiten-editor": {
     "title": "Scrivere pagine, a quattro mani in contemporanea",
     "summary": "Ogni pagina è un editor a blocchi a cui più persone possono lavorare contemporaneamente. Il testo viene salvato continuamente, anche in caso di breve disconnessione, e si riconcilia poi automaticamente.",

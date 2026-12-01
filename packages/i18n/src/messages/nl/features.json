@@ -258,6 +258,16 @@
     },
     "where": "In de editor, in de paginatitel en in de AI-chat. Aan te passen via Instellingen, Editor of in het opdrachtpalet."
   },
+  "geraetetyp-in-der-praesenz": {
+    "title": "Desktop of mobiel naast de avatar",
+    "summary": "Rechtsboven zie je wie een pagina op dit moment geopend heeft. Een klein scherm of een mobiele telefoon bij de avatar laat nu zien of iemand achter een desktop zit of mobiel meeleest. Als je er zelf op twee apparaten bent, herken je je tweede apparaat daaraan.",
+    "details": {
+      "p1": "Je eigen tweede apparaat is net als jij barnsteenkleurig en de tooltip zegt „jij op een ander apparaat”. Het pictogram bij de avatar onderscheidt de twee: het beeldscherm voor desktop, de telefoon voor mobiel.",
+      "p2": "Er wordt slechts een van twee woorden verstuurd: desktop of mobiel. Je browser leidt dit af uit de manier van bedienen (vinger of muis, plus de schermbreedte), nooit uit de exacte browser- of apparaat-id. Het gaat alleen naar degenen die dezelfde pagina op hetzelfde moment geopend hebben en wordt nergens opgeslagen.",
+      "p3": "Standaard ingeschakeld. Onder Instellingen → Editor („Apparaattype aan anderen tonen”) of met Strg + K schakel je het uit; je browser verzendt dan geen apparaattype meer en anderen zien alleen nog je avatar. Agenten lezen en wijzigen de instelling via exo_me_preferences en exo_me_preferences_set, als presenceDeviceType (true of false)."
+    },
+    "where": "Rechtsboven in de koptekst van een geopende pagina. Uitschakelen onder Instellingen, Editor, of in het opdrachtpalet."
+  },
   "seiten-editor": {
     "title": "Pagina’s schrijven, tegelijkertijd met twee personen",
     "summary": "Elke pagina is een blokiseditor waarin meerdere mensen tegelijkertijd kunnen werken. De tekst wordt doorlopend opgeslagen, ook als de verbinding even wegvalt, en synchroniseert daarna vanzelf weer.",

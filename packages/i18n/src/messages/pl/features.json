@@ -258,6 +258,16 @@
     },
     "where": "W edytorze, w tytule strony i na czacie SI. Konfiguracja w Ustawienia, Edytor lub w palecie poleceń."
   },
+  "geraetetyp-in-der-praesenz": {
+    "title": "Komputer lub telefon obok awatara",
+    "summary": "W prawym górnym rogu widzisz, kto ma aktualnie otwartą stronę. Mały ekran lub telefon przy awatarze pokazuje teraz, czy ktoś korzysta z komputera, czy czyta na telefonie. Gdy masz otwartą stronę na dwóch urządzeniach, łatwo rozpoznasz to drugie.",
+    "details": {
+      "p1": "Twoje drugie urządzenie ma bursztynowy kolor, tak jak twoje obecne, a podpowiedź mówi „ty na innym urządzeniu”. Ikona przy awatarze rozróżnia oba urządzenia: ekran oznacza komputer, a telefon urządzenie mobilne.",
+      "p2": "Przesyłane jest tylko jedno z dwóch słów: komputer lub telefon. Twoja przeglądarka określa to na podstawie sposobu obsługi (dotyk czy mysz oraz szerokość ekranu), nigdy na podstawie dokładnego identyfikatora przeglądarki ani urządzenia. Informacja ta trafia tylko do osób, które w tej samej chwili mają otwartą tę samą stronę, i nie jest nigdzie zapisywana.",
+      "p3": "Domyślnie włączone. W Ustawienia → Edytor („Pokazuj typ urządzenia innym”) lub za pomocą Strg + K możesz to wyłączyć; wtedy twoja przeglądarka nie wysyła już typu urządzenia, a inni widzą wyłącznie twój awatar. Agenci odczytują i zmieniają to ustawienie za pomocą exo_me_preferences i exo_me_preferences_set jako presenceDeviceType (true lub false)."
+    },
+    "where": "W prawym górnym rogu w nagłówku otwartej strony. Możesz to wyłączyć w Ustawieniach, w sekcji Edytor lub w palecie poleceń."
+  },
   "seiten-editor": {
     "title": "Pisanie stron wspólnie w tym samym czasie",
     "summary": "Każda strona jest edytorem blokowym, nad którym może jednocześnie pracować kilka osób. Tekst jest zapisywany na bieżąco, nawet przy chwilowej utracie połączenia, a po jego przywróceniu zmiany samoczynnie się synchronizują.",
