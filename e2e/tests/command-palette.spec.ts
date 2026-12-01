@@ -44,9 +44,10 @@ test.describe('Kommandopalette', () => {
     await expect(list).toBeVisible();
     // Die zuletzt bearbeiteten Seiten zuerst: die eine Liste, die kein
     // Erinnern verlangt, und damit das, was die Eingabetaste trifft.
-    await expect
-      .poll(() => groups(page), { timeout: 15_000 })
-      .toEqual(['Zuletzt bearbeitet', 'Aktionen']);
+    // Darunter die wenigen Befehle, die schon ohne Eingabe gelten, unter ihren
+    // eigenen Überschriften (Erstellen, Ansicht, Gehe zu kamen mit #148/#189).
+    await expect.poll(() => groups(page), { timeout: 15_000 }).toContain('Aktionen');
+    expect((await groups(page))[0]).toBe('Zuletzt bearbeitet');
     await expect(list.getByRole('option').first()).toHaveAttribute('aria-selected', 'true');
 
     // Und die Befehle, die es vorher nur als Tastenkürzel gab.
@@ -86,7 +87,7 @@ test.describe('Kommandopalette', () => {
     await page.getByTestId('open-search').click();
     await expect(page.getByRole('combobox')).toHaveValue('');
     await expect
-      .poll(() => groups(page), { timeout: 15_000 })
-      .toEqual(['Zuletzt bearbeitet', 'Aktionen']);
+      .poll(async () => (await groups(page))[0], { timeout: 15_000 })
+      .toBe('Zuletzt bearbeitet');
   });
 });
