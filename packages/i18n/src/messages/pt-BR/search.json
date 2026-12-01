@@ -95,7 +95,9 @@
       "descriptionPlaceholder": "Opcional: para que serve esta busca",
       "inSidebar": "Adicionar à navegação como Smart View",
       "submit": "Salvar"
-    }
+    },
+    "previewSwitch": "Pré-visualização",
+    "previewLabel": "Pré-visualização do resultado"
   },
   "nodeView": {
     "fallbackName": "Busca salva",
@@ -145,5 +147,13 @@
     "label": "O que pesquisar",
     "pages": "Páginas",
     "chats": "Conversas"
+  },
+  "preview": {
+    "idle": "Passe o cursor sobre um resultado para ver a página aqui.",
+    "open": "Abrir",
+    "copyLink": "Copiar link",
+    "loading": "Carregando página",
+    "failed": "Não foi possível carregar a página",
+    "notAPage": "A pré-visualização não exibe bancos de dados nem projetos. Abra-os para ver o conteúdo."
   }
 }

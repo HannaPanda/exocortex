@@ -95,7 +95,9 @@
       "descriptionPlaceholder": "Optioneel: waar deze zoekopdracht voor dient",
       "inSidebar": "Als Smart View opnemen in de navigatie",
       "submit": "Opslaan"
-    }
+    },
+    "previewSwitch": "Voorbeeld",
+    "previewLabel": "Voorbeeld van het resultaat"
   },
   "nodeView": {
     "fallbackName": "Opgeslagen zoekopdracht",
@@ -145,5 +147,13 @@
     "label": "Waar wordt gezocht",
     "pages": "Pagina’s",
     "chats": "Chats"
+  },
+  "preview": {
+    "idle": "Beweeg over een resultaat om de pagina hier te bekijken.",
+    "open": "Openen",
+    "copyLink": "Link kopiëren",
+    "loading": "Pagina wordt geladen",
+    "failed": "Pagina niet geladen",
+    "notAPage": "Databases en projecten worden niet getoond in het voorbeeld. Open ze om ze te bekijken."
   }
 }

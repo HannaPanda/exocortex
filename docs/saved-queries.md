@@ -118,6 +118,10 @@ every page view.
 - A pages/chats switch (`search-scope-switch.tsx`) sits above an unsaved
   search and on `/chats`; it carries the words across and builds neither
   search twice (#298).
+- Beside the list, on a desk, the hit under the pointer or focus is previewed
+  whole (`search-preview.tsx`): the fragment route a transclusion uses, drawn
+  by `ReadOnlyDocument`, so no collaboration session opens. The switch is kept
+  in `localStorage` as `exocortex.search.preview` (#298).
 - The slash menu's "Gespeicherte Suche einbetten" inserts the block; its node
   view is `apps/web/src/components/search/saved-query-node-view.tsx`.
 

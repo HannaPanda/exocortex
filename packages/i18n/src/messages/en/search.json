@@ -95,7 +95,9 @@
       "descriptionPlaceholder": "Optional: what this search is for",
       "inSidebar": "Add to navigation as smart view",
       "submit": "Save"
-    }
+    },
+    "previewSwitch": "Preview",
+    "previewLabel": "Result preview"
   },
   "nodeView": {
     "fallbackName": "Saved search",
@@ -145,5 +147,13 @@
     "label": "What to search",
     "pages": "Pages",
     "chats": "Chats"
+  },
+  "preview": {
+    "idle": "Hover over a result to see the page here.",
+    "open": "Open",
+    "copyLink": "Copy link",
+    "loading": "Loading page",
+    "failed": "Page not loaded",
+    "notAPage": "The preview does not show databases and projects. Open them to look inside."
   }
 }

@@ -95,7 +95,9 @@
       "descriptionPlaceholder": "Optional: wofür diese Suche da ist",
       "inSidebar": "Als Smart View in die Navigation aufnehmen",
       "submit": "Speichern"
-    }
+    },
+    "previewSwitch": "Vorschau",
+    "previewLabel": "Vorschau des Treffers"
   },
   "nodeView": {
     "fallbackName": "Gespeicherte Suche",
@@ -145,5 +147,13 @@
     "label": "Was durchsucht wird",
     "pages": "Seiten",
     "chats": "Chats"
+  },
+  "preview": {
+    "idle": "Fahre über einen Treffer, um die Seite hier zu sehen.",
+    "open": "Öffnen",
+    "copyLink": "Link kopieren",
+    "loading": "Seite wird geladen",
+    "failed": "Seite nicht geladen",
+    "notAPage": "Datenbanken und Projekte zeigt die Vorschau nicht. Öffne sie, um hineinzusehen."
   }
 }

@@ -1,6 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-import { createPage, requireSeedCredentials, workspaceIdFrom } from '../support/fixtures';
+import {
+  createPage,
+  requireSeedCredentials,
+  waitForMaterialization,
+  workspaceIdFrom,
+} from '../support/fixtures';
 import { storageStatePath } from '../support/global-setup';
 
 // Issue #298: the big search behind `Strg+K`.
@@ -77,5 +82,32 @@ test.describe('search area', () => {
     await page.getByTestId('search-scope-pages').click();
     await page.waitForURL(new RegExp(`/suche\\?q=${marker}$`));
     await expect(page.getByTestId('saved-query-text')).toHaveValue(marker);
+  });
+
+  test('previews the whole page beside the list, and hides it on request', async ({ page }) => {
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    const marker = `vorschau${Date.now().toString(36)}`;
+    const documentId = await createPage(page, `Vorschau ${marker}`);
+    await page.getByTestId('editor-surface').click();
+    await page.keyboard.type('Der ganze Text steht in der Vorschau.');
+    await waitForMaterialization(page, documentId, 'Der ganze Text steht in der Vorschau.');
+
+    await page.goto(`/arbeitsbereich/${workspaceIdFrom(page)}/suche?q=${marker}`);
+    await page.getByTestId('saved-query-text-mode').click();
+    await page.getByRole('option', { name: 'nur im Titel' }).click();
+    await page.getByTestId(`saved-query-hit-${documentId}`).hover();
+
+    const preview = page.getByTestId('search-preview');
+    await expect(preview).toContainText('Der ganze Text steht in der Vorschau.');
+    await expect(page.getByTestId('search-preview-open')).toHaveAttribute(
+      'href',
+      new RegExp(`/seite/${documentId}$`),
+    );
+
+    await page.getByTestId('search-preview-switch').click();
+    await expect(preview).toHaveCount(0);
+    await page.getByTestId('search-preview-switch').click();
+    await expect(preview).toBeVisible();
   });
 });

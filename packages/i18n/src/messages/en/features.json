@@ -1632,13 +1632,14 @@
     "where": "In the AI area and under /chats, above the response of a run, as soon as the AI breaks down a task into steps."
   },
   "grosse-suche": {
-    "title": "Full search with filters, sorting, and title-only search",
+    "title": "Full search with filters, preview, and title-only search",
     "summary": "When Strg+K is no longer enough, advanced search carries your words over and lets you narrow things down: title only, only pages by a specific person, only below a page, by time period, sorted by relevance, date, or title. A toggle switches to your old AI chats using the same words.",
     "details": {
       "p1": "When you type something in Strg+K, the line “open in full search” appears below the results. It opens the search area with those exact terms. There, you choose what to search in: in content including by meaning, in content by exact wording only, or only in the title. Title-only means every word must appear in the page title—even as part of a longer word—and anything in the page’s body text doesn’t count.",
       "p2": "In addition, “Created by” narrows down to pages created by a specific person, “Only beneath” to a part of the page tree, and “Modified” and “Created” to a time range. You configure the order below. You can save everything together as a saved search so your filters stay preserved beyond this session.",
       "p3": "Search remembers what you asked. If you open a result and go back, using the browser’s back button or the back button on your mouse, your search terms and filters are still there, and the most recently opened result is marked as “recently opened”. This applies to the respective browser tab; a new tab starts with a blank search.",
-      "p4": "At the top of the search, you toggle between “Pages” and “Chats”. The words carry over: “Chats” opens the chat overview and searches the history of your AI conversations there, including archived ones, while “Pages” brings you back from there with the same words. In Strg+K, both paths appear as the last lines beneath the results."
+      "p4": "At the top of the search, you toggle between “Pages” and “Chats”. The words carry over: “Chats” opens the chat overview and searches the history of your AI conversations there, including archived ones, while “Pages” brings you back from there with the same words. In Strg+K, both paths appear as the last lines beneath the results.",
+      "p5": "On a wide screen, a preview appears to the right of the results. If you hover over a result with the mouse or navigate to it using the Tab key, it shows the entire page to scroll through, with “Open” and “Copy link” above it. Nothing can be edited in the preview, and it does not show databases or projects. The “Preview” toggle above the results hides and shows it, and your browser remembers this preference."
     },
     "where": "Strg+K, type words, then “open in full search”; or in the navigation at the bottom under “Search”."
   }

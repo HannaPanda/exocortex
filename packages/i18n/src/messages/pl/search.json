@@ -95,7 +95,9 @@
       "descriptionPlaceholder": "Opcjonalnie: do czego służy to wyszukiwanie",
       "inSidebar": "Dodaj do nawigacji jako Smart View",
       "submit": "Zapisz"
-    }
+    },
+    "previewSwitch": "Podgląd",
+    "previewLabel": "Podgląd wyniku"
   },
   "nodeView": {
     "fallbackName": "Zapisane wyszukiwanie",
@@ -145,5 +147,13 @@
     "label": "Gdzie szukać",
     "pages": "Strony",
     "chats": "Czaty"
+  },
+  "preview": {
+    "idle": "Najedź kursorem na wynik, aby zobaczyć stronę w tym miejscu.",
+    "open": "Otwórz",
+    "copyLink": "Kopiuj link",
+    "loading": "Wczytywanie strony",
+    "failed": "Nie udało się wczytać strony",
+    "notAPage": "Podgląd nie obsługuje baz danych ani projektów. Otwórz je, aby zajrzeć do środka."
   }
 }

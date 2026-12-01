@@ -49,10 +49,12 @@ import {
   useSavedQueryPreview,
   useUpdateSavedQuery,
 } from '@/lib/api/saved-query-queries';
+import { usePersistentState } from '@/lib/use-persistent-state';
 
 import { SavedQueryBuilder } from './saved-query-builder';
 import { SavedQueryResults } from './saved-query-results';
 import { useSearchMemory } from './search-memory';
+import { SearchPreview } from './search-preview';
 import { chatsSearchHref, pagesSearchHref, SearchScopeSwitch } from './search-scope-switch';
 
 /**
@@ -69,6 +71,16 @@ import { chatsSearchHref, pagesSearchHref, SearchScopeSwitch } from './search-sc
  * after a save. That is also what makes "Änderungen speichern" honest: what is
  * on screen is exactly what will be stored.
  */
+
+/** The preview switch as stored: anything but `false` keeps it on. */
+function parsePreviewPreference(raw: string): boolean {
+  return JSON.parse(raw) !== false;
+}
+
+/** Wider with the preview beside the list, which needs the room on a desk. */
+function pageWidth(previewOn: boolean): string {
+  return previewOn ? 'max-w-6xl' : 'max-w-4xl';
+}
 
 const LAYOUTS: readonly SavedQueryLayout[] = ['LIST', 'TABLE', 'CARDS'];
 
@@ -95,6 +107,11 @@ export function SavedQueryPage({ workspaceId, savedQueryId }: SavedQueryPageProp
       : EMPTY_SAVED_QUERY_DEFINITION,
   );
   const [display, setDisplay] = React.useState<SavedQueryDisplay>(DEFAULT_SAVED_QUERY_DISPLAY);
+  const [previewOn, setPreviewOn] = usePersistentState(
+    'exocortex.search.preview',
+    true,
+    parsePreviewPreference,
+  );
   const { lastOpenedId, markOpened } = useSearchMemory({
     workspaceId,
     savedQueryId,
@@ -143,7 +160,7 @@ export function SavedQueryPage({ workspaceId, savedQueryId }: SavedQueryPageProp
   }
 
   return (
-    <AppPage maxWidth="max-w-4xl" className="flex flex-col gap-6">
+    <AppPage maxWidth={pageWidth(previewOn)} className="flex flex-col gap-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="exocortex-page-title">{savedQuery?.name ?? t('title')}</h1>
@@ -222,6 +239,8 @@ export function SavedQueryPage({ workspaceId, savedQueryId }: SavedQueryPageProp
         worthRunning={worthRunning}
         lastOpenedId={lastOpenedId}
         onOpen={markOpened}
+        previewOn={previewOn}
+        onPreviewChange={setPreviewOn}
       />
 
       <SaveDialog
@@ -345,54 +364,135 @@ function DisplayOptions({
   );
 }
 
-/** The live answer, with the readout the search palette also carries. */
+/**
+ * The live answer, with the readout the search palette also carries, and the
+ * preview of the hit the pointer or the focus rests on beside it (issue #298).
+ * The preview is for a desk: below `lg` there is no room beside the list, and
+ * the hit opens as it always did.
+ */
 function ResultsSection({
   preview,
   display,
   worthRunning,
   lastOpenedId,
   onOpen,
+  previewOn,
+  onPreviewChange,
 }: {
   preview: UseQueryResult<SavedQueryResultsResponse>;
   display: SavedQueryDisplay;
   worthRunning: boolean;
   lastOpenedId: string | null;
   onOpen: (documentId: string) => void;
+  previewOn: boolean;
+  onPreviewChange: (next: boolean) => void;
 }) {
   const t = useTranslations('search.page');
+  const [previewId, setPreviewId] = React.useState<string | null>(null);
+  const hits = preview.data?.results ?? [];
+  // The hit pointed at, else the one opened last, else the first: the pane is
+  // never empty while there is something to show.
+  const previewHit =
+    hits.find((hit) => hit.documentId === previewId) ??
+    hits.find((hit) => hit.documentId === lastOpenedId) ??
+    hits[0] ??
+    null;
+  const showPreview = previewOn && worthRunning && hits.length > 0;
+
   return (
     <section className="flex flex-col gap-2 border-t border-border pt-4">
-      <div className="flex items-baseline justify-between">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="text-sm font-medium">{t('resultsHeading')}</h2>
-        {preview.data === undefined ? null : (
-          <span className="exocortex-numeric text-xs text-muted-foreground">
-            {`${preview.data.results.length} · ${preview.data.tookMs} ms · ${preview.data.adapter}`}
-          </span>
-        )}
+        <div className="flex items-center gap-4">
+          {preview.data === undefined ? null : (
+            <span className="exocortex-numeric text-xs text-muted-foreground">
+              {`${preview.data.results.length} · ${preview.data.tookMs} ms · ${preview.data.adapter}`}
+            </span>
+          )}
+          <Label
+            htmlFor="search-preview-switch"
+            className="hidden gap-2 text-xs font-normal lg:flex"
+          >
+            <Switch
+              id="search-preview-switch"
+              data-testid="search-preview-switch"
+              checked={previewOn}
+              onCheckedChange={onPreviewChange}
+            />
+            {t('previewSwitch')}
+          </Label>
+        </div>
       </div>
 
-      {!worthRunning ? (
-        <EmptyState title={t('noQueryTitle')} description={t('noQueryDescription')} />
-      ) : preview.isPending ? (
-        <LoadingState variant="skeleton" rows={5} label={t('resultsLoading')} />
-      ) : preview.isError ? (
-        <ErrorState
-          title={t('queryFailed')}
-          description={
-            preview.error instanceof ApiError ? messageForCode(preview.error.code) : undefined
-          }
-          onRetry={() => void preview.refetch()}
-        />
-      ) : (
-        <SavedQueryResults
-          hits={preview.data.results}
+      <div
+        className={
+          showPreview ? 'grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]' : 'flex flex-col'
+        }
+      >
+        <ResultsBody
+          preview={preview}
           display={display}
-          truncated={preview.data.truncated}
+          worthRunning={worthRunning}
           lastOpenedId={lastOpenedId}
           onOpen={onOpen}
+          onPreview={setPreviewId}
         />
-      )}
+        {showPreview ? (
+          <aside
+            aria-label={t('previewLabel')}
+            className="sticky top-4 hidden max-h-[calc(100dvh-6rem)] min-h-[20rem] flex-col self-start overflow-hidden rounded-md border border-border lg:flex"
+          >
+            <SearchPreview hit={previewHit} />
+          </aside>
+        ) : null}
+      </div>
     </section>
+  );
+}
+
+function ResultsBody({
+  preview,
+  display,
+  worthRunning,
+  lastOpenedId,
+  onOpen,
+  onPreview,
+}: {
+  preview: UseQueryResult<SavedQueryResultsResponse>;
+  display: SavedQueryDisplay;
+  worthRunning: boolean;
+  lastOpenedId: string | null;
+  onOpen: (documentId: string) => void;
+  onPreview: (documentId: string) => void;
+}) {
+  const t = useTranslations('search.page');
+  if (!worthRunning) {
+    return <EmptyState title={t('noQueryTitle')} description={t('noQueryDescription')} />;
+  }
+  if (preview.isPending) {
+    return <LoadingState variant="skeleton" rows={5} label={t('resultsLoading')} />;
+  }
+  if (preview.isError) {
+    return (
+      <ErrorState
+        title={t('queryFailed')}
+        description={
+          preview.error instanceof ApiError ? messageForCode(preview.error.code) : undefined
+        }
+        onRetry={() => void preview.refetch()}
+      />
+    );
+  }
+  return (
+    <SavedQueryResults
+      hits={preview.data.results}
+      display={display}
+      truncated={preview.data.truncated}
+      lastOpenedId={lastOpenedId}
+      onOpen={onOpen}
+      onPreview={onPreview}
+      className="min-w-0"
+    />
   );
 }
 

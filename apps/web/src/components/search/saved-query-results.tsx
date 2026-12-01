@@ -33,6 +33,8 @@ export interface SavedQueryResultsProps {
   lastOpenedId?: string | null;
   /** Told which hit is being opened, before the link navigates. */
   onOpen?: (documentId: string) => void;
+  /** Told which hit the pointer or the focus rests on, for the preview beside the list. */
+  onPreview?: (documentId: string) => void;
 }
 
 interface HitProps {
@@ -40,6 +42,7 @@ interface HitProps {
   display: SavedQueryDisplay;
   last: boolean;
   onOpen?: (documentId: string) => void;
+  onPreview?: (documentId: string) => void;
 }
 
 /** The marker on the hit opened last: a word as well as a tint, so it is not colour alone. */
@@ -74,6 +77,7 @@ export function SavedQueryResults({
   className,
   lastOpenedId = null,
   onOpen,
+  onPreview,
 }: SavedQueryResultsProps) {
   const t = useTranslations('search.results');
   const container = React.useRef<HTMLDivElement | null>(null);
@@ -106,12 +110,19 @@ export function SavedQueryResults({
                 display={display}
                 last={hit.documentId === lastOpenedId}
                 onOpen={onOpen}
+                onPreview={onPreview}
               />
             </li>
           ))}
         </ul>
       ) : display.layout === 'TABLE' ? (
-        <HitTable hits={hits} display={display} lastOpenedId={lastOpenedId} onOpen={onOpen} />
+        <HitTable
+          hits={hits}
+          display={display}
+          lastOpenedId={lastOpenedId}
+          onOpen={onOpen}
+          onPreview={onPreview}
+        />
       ) : (
         <ul className="divide-y divide-border">
           {hits.map((hit) => (
@@ -121,6 +132,7 @@ export function SavedQueryResults({
                 display={display}
                 last={hit.documentId === lastOpenedId}
                 onOpen={onOpen}
+                onPreview={onPreview}
               />
             </li>
           ))}
@@ -134,7 +146,7 @@ export function SavedQueryResults({
   );
 }
 
-function HitRow({ hit, display, last, onOpen }: HitProps) {
+function HitRow({ hit, display, last, onOpen, onPreview }: HitProps) {
   const t = useTranslations('search.results');
   const updatedLabel = useUpdatedLabel();
   return (
@@ -143,6 +155,8 @@ function HitRow({ hit, display, last, onOpen }: HitProps) {
       data-testid={`saved-query-hit-${hit.documentId}`}
       data-last-opened={last ? 'true' : undefined}
       onClick={() => onOpen?.(hit.documentId)}
+      onMouseEnter={() => onPreview?.(hit.documentId)}
+      onFocus={() => onPreview?.(hit.documentId)}
       className={cn(
         'flex items-start gap-2 rounded-md px-2 py-2 hover:bg-accent/60',
         last && 'bg-accent/60',
@@ -182,7 +196,7 @@ function HitRow({ hit, display, last, onOpen }: HitProps) {
   );
 }
 
-function HitCard({ hit, display, last, onOpen }: HitProps) {
+function HitCard({ hit, display, last, onOpen, onPreview }: HitProps) {
   const t = useTranslations('search.results');
   const updatedLabel = useUpdatedLabel();
   return (
@@ -191,6 +205,8 @@ function HitCard({ hit, display, last, onOpen }: HitProps) {
       data-testid={`saved-query-hit-${hit.documentId}`}
       data-last-opened={last ? 'true' : undefined}
       onClick={() => onOpen?.(hit.documentId)}
+      onMouseEnter={() => onPreview?.(hit.documentId)}
+      onFocus={() => onPreview?.(hit.documentId)}
       className={cn(
         'flex h-full flex-col gap-1 rounded-md border border-border p-3',
         'hover:border-primary/40 hover:bg-accent/40',
@@ -231,11 +247,13 @@ function HitTable({
   display,
   lastOpenedId,
   onOpen,
+  onPreview,
 }: {
   hits: readonly SavedQueryHit[];
   display: SavedQueryDisplay;
   lastOpenedId: string | null;
   onOpen?: (documentId: string) => void;
+  onPreview?: (documentId: string) => void;
 }) {
   const t = useTranslations('search.results');
   const updatedLabel = useUpdatedLabel();
@@ -274,6 +292,8 @@ function HitTable({
                   data-testid={`saved-query-hit-${hit.documentId}`}
                   data-last-opened={hit.documentId === lastOpenedId ? 'true' : undefined}
                   onClick={() => onOpen?.(hit.documentId)}
+                  onMouseEnter={() => onPreview?.(hit.documentId)}
+                  onFocus={() => onPreview?.(hit.documentId)}
                   className="flex items-center gap-2"
                 >
                   <DocumentIcon

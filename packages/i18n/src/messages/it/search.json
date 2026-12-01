@@ -95,7 +95,9 @@
       "descriptionPlaceholder": "Facoltativo: a cosa serve questa ricerca",
       "inSidebar": "Aggiungi alla navigazione come Smart View",
       "submit": "Salva"
-    }
+    },
+    "previewSwitch": "Anteprima",
+    "previewLabel": "Anteprima del risultato"
   },
   "nodeView": {
     "fallbackName": "Ricerca salvata",
@@ -145,5 +147,13 @@
     "label": "Cosa cercare",
     "pages": "Pagine",
     "chats": "Chat"
+  },
+  "preview": {
+    "idle": "Passa sopra a un risultato per vedere la pagina qui.",
+    "open": "Apri",
+    "copyLink": "Copia link",
+    "loading": "Caricamento della pagina in corso",
+    "failed": "Pagina non caricata",
+    "notAPage": "L’anteprima non mostra database e progetti. Aprila per guardarci dentro."
   }
 }

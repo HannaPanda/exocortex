@@ -1632,13 +1632,14 @@
     "where": "Nell’area dell’IA e sotto /chats, sopra la risposta di un’esecuzione, non appena l’IA suddivide un’attività in passaggi."
   },
   "grosse-suche": {
-    "title": "Ricerca avanzata con filtri, ordinamento e ricerca solo nel titolo",
+    "title": "Ricerca avanzata con filtri, anteprima e ricerca solo nei titoli",
     "summary": "Se Strg+K non basta più, la ricerca avanzata riprende le tue parole e ti consente di restringere il campo: solo nel titolo, solo pagine di una determinata persona, solo sotto una pagina specifica, per intervallo di date, con ordinamento per rilevanza, data o titolo. Un selettore ti permette di passare alle tue vecchie chat con l’IA mantenendo le stesse parole cercate.",
     "details": {
       "p1": "Quando digiti qualcosa in Strg+K, sotto i risultati compare la riga «apri nella ricerca avanzata». Facendo clic si apre l’area di ricerca con quegli stessi termini. Lì puoi scegliere dove cercare: nel contenuto anche per significato, nel contenuto solo per corrispondenza esatta, oppure solo nel titolo. «Solo nel titolo» significa che ogni parola deve comparire nel titolo della pagina, anche come parte di una parola più lunga, mentre il testo della pagina viene ignorato.",
       "p2": "Inoltre, «Creata da» limita i risultati alle pagine create da una persona specifica, «Solo sotto» a un ramo dell’albero delle pagine, e «Modificata» e «Creata» a un intervallo di tempo. Sotto puoi impostare l’ordine dei risultati. È possibile salvare l’intera configurazione come ricerca salvata, così i filtri rimarranno disponibili anche oltre la sessione corrente.",
       "p3": "La ricerca ricorda ciò che hai chiesto. Se apri un risultato e torni indietro, usando il pulsante Indietro del browser o il tasto Indietro del mouse, il termine di ricerca e i filtri rimangono lì, e l’ultimo risultato aperto viene contrassegnato come «aperto di recente». Questo vale per la specifica scheda del browser; una nuova scheda inizia con una ricerca vuota.",
-      "p4": "In alto nella ricerca puoi passare da «Pagine» a «Chat». I termini di ricerca vengono mantenuti: «Chat» apre la panoramica delle chat e cerca nella cronologia delle tue conversazioni con l’IA, comprese quelle archiviate, mentre «Pagine» ti riporta indietro con le stesse parole. In Strg+K entrambi i percorsi compaiono come ultime righe sotto i risultati."
+      "p4": "In alto nella ricerca puoi passare da «Pagine» a «Chat». I termini di ricerca vengono mantenuti: «Chat» apre la panoramica delle chat e cerca nella cronologia delle tue conversazioni con l’IA, comprese quelle archiviate, mentre «Pagine» ti riporta indietro con le stesse parole. In Strg+K entrambi i percorsi compaiono come ultime righe sotto i risultati.",
+      "p5": "Su uno schermo largo compare un’anteprima a destra dei risultati. Se passi il mouse sopra un risultato o lo selezioni con il tasto Tab, mostra l’intera pagina da scorrere, con in alto i pulsanti «Apri» e «Copia link». Nell’anteprima non è possibile modificare nulla, e i database e i progetti non vengono mostrati. Il pulsante «Anteprima» sopra i risultati consente di nasconderla e mostrarla, e il browser memorizza questa scelta."
     },
     "where": "Strg+K, digita i termini, poi «apri nella ricerca avanzata»; oppure in basso nella barra di navigazione su «Cerca»."
   }

@@ -95,7 +95,9 @@
       "descriptionPlaceholder": "Optionnel : à quoi sert cette recherche",
       "inSidebar": "Ajouter à la navigation comme Smart View",
       "submit": "Enregistrer"
-    }
+    },
+    "previewSwitch": "Aperçu",
+    "previewLabel": "Aperçu du résultat"
   },
   "nodeView": {
     "fallbackName": "Recherche enregistrée",
@@ -145,5 +147,13 @@
     "label": "Périmètre de recherche",
     "pages": "Pages",
     "chats": "Chats"
+  },
+  "preview": {
+    "idle": "Survole un résultat pour voir la page ici.",
+    "open": "Ouvrir",
+    "copyLink": "Copier le lien",
+    "loading": "Chargement de la page",
+    "failed": "Page non chargée",
+    "notAPage": "L’aperçu n’affiche pas les bases de données ni les projets. Ouvre-les pour voir leur contenu."
   }
 }
