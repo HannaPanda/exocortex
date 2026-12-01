@@ -60,6 +60,7 @@ function searchAreaItems(
   workspaceId: string | null,
   query: string,
   go: (href: string) => void,
+  close: () => void,
   words: { group: string; label: string; hint: string },
 ): CommandItem[] {
   if (workspaceId === null || query.length === 0) return [];
@@ -69,7 +70,17 @@ function searchAreaItems(
       id: 'search-area-with-query',
       ...words,
       icon: <SlidersHorizontalIcon className="size-4 text-muted-foreground" />,
-      link: <Link href={href} data-testid="search-open-area" />,
+      link: (
+        <Link
+          href={href}
+          data-testid="search-open-area"
+          onClick={(event) => {
+            // A modified click opens a background tab and leaves the palette.
+            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+            close();
+          }}
+        />
+      ),
       onSelect: () => go(href),
     },
   ];
@@ -288,7 +299,7 @@ export function SearchCommand({ workspaceId, open, onOpenChange, commands }: Sea
       };
     });
 
-    const widen = searchAreaItems(workspaceId, query.trim(), go, {
+    const widen = searchAreaItems(workspaceId, query.trim(), go, () => onOpenChange(false), {
       group: t('groupPages'),
       label: t('openSearchArea', { query: query.trim() }),
       hint: t('openSearchAreaHint'),
