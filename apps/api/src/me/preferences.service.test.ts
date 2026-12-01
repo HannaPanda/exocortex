@@ -14,6 +14,7 @@ const ROW = {
   outlineDodge: true,
   outlineHoverExpand: false,
   activeBlockMarker: true,
+  presenceDeviceType: true,
   timeFormat: 'AUTO',
   spellcheck: true,
   spellcheckLanguage: null as string | null,

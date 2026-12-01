@@ -77,6 +77,10 @@ model User {
   /// Whether the editor marks the block the caret is in with a short line in
   /// the left margin (issue #238).
   activeBlockMarker      Boolean             @default(true)
+  /// Whether the others on a page see "Desktop" or "Mobil" beside this
+  /// person's avatar (issue #297). Only a preference: the type itself is
+  /// worked out in the browser and travels over awareness, never stored.
+  presenceDeviceType     Boolean             @default(true)
   /// Which registry models the AI chat's model menu offers this person
   /// (issue #271), as slugs. Empty means no choice made: the menu shows every
   /// enabled model, as before. A slug the registry no longer has is ignored

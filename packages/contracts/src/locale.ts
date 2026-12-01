@@ -107,6 +107,20 @@ export const DEFAULT_OUTLINE_HOVER_EXPAND = false;
 export const DEFAULT_ACTIVE_BLOCK_MARKER = true;
 
 /**
+ * Whether the others on a page see which kind of device this person is on,
+ * "Desktop" or "Mobil", beside their avatar (issue #297).
+ *
+ * On by default. The type is coarse (two values, worked out in the browser
+ * from the pointer and the screen width, never from the user agent), it
+ * travels only over the page's awareness to the people who have the page
+ * open at that moment, and nothing stores it. What it answers is the
+ * question a second avatar of one's own raises: which of these is me on the
+ * phone. Off sends no device type at all; the own other connection is still
+ * recognisable as one's own, just without the type.
+ */
+export const DEFAULT_PRESENCE_DEVICE_TYPE = true;
+
+/**
  * Which models the AI chat's model menu offers this person (issue #271), as
  * registry slugs.
  *
@@ -181,7 +195,8 @@ export function isSpellcheckLanguage(value: unknown): value is SpellcheckLanguag
  * The account's own settings that belong to the person rather than to a
  * workspace or a device: the interface language, how a time of day is
  * written, how the AI chat scrolls and which models its menu offers, how
- * a pinned page outline behaves, and the browser's spell check.
+ * a pinned page outline behaves, the browser's spell check, and whether the
+ * others on a page see the kind of device one is on.
  *
  * `locale: null` means the account never chose. It is a different answer from
  * `'de'`: an undecided account follows its browser, a decided one does not.
@@ -194,6 +209,7 @@ export const userPreferencesSchema = z.object({
   outlineDodge: z.boolean(),
   outlineHoverExpand: z.boolean(),
   activeBlockMarker: z.boolean(),
+  presenceDeviceType: z.boolean(),
   timeFormat: timeFormatSchema,
   spellcheck: z.boolean(),
   /** `null` follows the interface language. */
@@ -218,6 +234,7 @@ export const updateUserPreferencesRequestSchema = z
     outlineDodge: z.boolean().optional(),
     outlineHoverExpand: z.boolean().optional(),
     activeBlockMarker: z.boolean().optional(),
+    presenceDeviceType: z.boolean().optional(),
     timeFormat: timeFormatSchema.optional(),
     spellcheck: z.boolean().optional(),
     /** `null` clears the choice and follows the interface language again. */

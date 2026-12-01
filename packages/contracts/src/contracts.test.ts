@@ -230,6 +230,7 @@ describe('user preferences contract (issue #282)', () => {
         outlineDodge: true,
         outlineHoverExpand: false,
         activeBlockMarker: true,
+        presenceDeviceType: true,
         timeFormat: 'auto',
         spellcheck: true,
         spellcheckLanguage: null,
@@ -272,6 +273,17 @@ describe('active block marker contract (issue #238)', () => {
       activeBlockMarker: false,
     });
     expect(() => updateUserPreferencesRequestSchema.parse({ activeBlockMarker: 'on' })).toThrow();
+  });
+});
+
+describe('presence device type contract (issue #297)', () => {
+  it('switches showing the device type to the others on and off, and nothing else', () => {
+    expect(updateUserPreferencesRequestSchema.parse({ presenceDeviceType: false })).toEqual({
+      presenceDeviceType: false,
+    });
+    expect(() =>
+      updateUserPreferencesRequestSchema.parse({ presenceDeviceType: 'mobile' }),
+    ).toThrow();
   });
 });
 
