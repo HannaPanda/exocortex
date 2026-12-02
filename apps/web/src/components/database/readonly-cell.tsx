@@ -2,7 +2,12 @@
 
 import { useTranslations } from 'next-intl';
 
-import { type DatabaseProperty, type DatabaseRowHeight } from '@exocortex/contracts';
+import {
+  type DatabaseProperty,
+  type DatabaseRowHeight,
+  formatUniqueId,
+  parseUniqueIdPropertyConfig,
+} from '@exocortex/contracts';
 import { cn } from '@exocortex/ui';
 
 import { useFormatter } from '@/lib/formatter';
@@ -30,6 +35,10 @@ function formatComputed(
   format: Formatter,
 ): string {
   if (value === null) return '–';
+  // "DA-123": the number as it is quoted, without a thousands separator.
+  if (property.type === 'UNIQUE_ID' && typeof value === 'number') {
+    return formatUniqueId(parseUniqueIdPropertyConfig(property.config).prefix, value);
+  }
   if (property.type === 'CREATED_TIME' || property.type === 'UPDATED_TIME') {
     return formatInstant(String(value), format);
   }

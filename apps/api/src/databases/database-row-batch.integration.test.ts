@@ -401,6 +401,29 @@ describe('duplicate', () => {
     expect(unnamed.map((file) => file.id)).toEqual([read.id]);
   });
 
+  it('gives a copy a new number, never the source one (issue #339)', async () => {
+    const db = await database();
+    const id = await properties.create({
+      collectionDocumentId: db.id,
+      userId: ownerId,
+      request: { type: 'UNIQUE_ID', name: 'ID', config: { prefix: 'DA' } },
+      correlationId,
+    });
+    const source = await row(db.id, 'Quelle', db.note);
+    const later = await row(db.id, 'Später');
+
+    const result = await actions.duplicate({
+      collectionDocumentId: db.id,
+      userId: ownerId,
+      request: { rowIds: [source] },
+      correlationId,
+    });
+    expect(valueOf((await rows.getForDocument(source, ownerId))!, id.id)).toBe(1);
+    expect(valueOf((await rows.getForDocument(later, ownerId))!, id.id)).toBe(2);
+    expect(valueOf(result.rows[0]!, id.id)).toBe(3);
+    expect(valueOf(result.rows[0]!, db.note)).toBe('Quelle Notiz');
+  });
+
   it('refuses a reader, who may not create rows', async () => {
     const db = await database();
     const id = await row(db.id, 'Vorlage');

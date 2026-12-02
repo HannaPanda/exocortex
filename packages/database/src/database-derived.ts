@@ -210,6 +210,7 @@ export type ValueColumn = 'textValue' | 'numberValue' | 'dateValue' | 'boolValue
 export function columnForType(type: DatabasePropertyType): ValueColumn {
   switch (type) {
     case 'NUMBER':
+    case 'UNIQUE_ID':
       return 'numberValue';
     case 'DATE':
       return 'dateValue';
@@ -457,6 +458,7 @@ export function formulaTypeOf(
   const label = property.name ?? property.id;
   switch (property.type) {
     case 'NUMBER':
+    case 'UNIQUE_ID':
       return 'number';
     case 'CHECKBOX':
       return 'boolean';

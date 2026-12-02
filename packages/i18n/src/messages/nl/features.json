@@ -737,6 +737,17 @@
     },
     "where": "Een cel van een personenkolom, in de tabel of bovenaan de pagina van een rij."
   },
+  "datenbank-eindeutige-id": {
+    "title": "Rijen van een database opeenvolgend nummeren",
+    "summary": "Een kolom van het type „Unieke ID” geeft elke rij automatisch het volgende nummer, desgewenst met een voorvoegsel zoals „DA-123”. Het nummer kan niet handmatig worden gewijzigd, en via de zoekfunctie vind je de rij ermee terug.",
+    "details": {
+      "p1": "Voeg in de tabelkop via „+” een kolom „Unieke ID” toe. De rijen die er al zijn, krijgen nummers in de volgorde waarin ze zijn aangemaakt; elke nieuwe rij krijgt het volgende nummer. Zelfs als er meerdere rijen tegelijkertijd ontstaan, krijgt nooit meer dan één rij hetzelfde nummer, omdat de database zelf telt.",
+      "p2": "In het menu van de kolom stel je onder „Voorvoegsel en nummer” een voorvoegsel in (bijvoorbeeld „DA”, weergegeven als „DA-123”) en het nummer waarmee het verdergaat. Dit wordt nooit lager dan het hoogste al toegekende nummer plus één. Een gekopieerde rij en een rij uit een sjabloon krijgen een nieuw nummer, nooit het oude. Als een rij naar een andere database wordt verplaatst, krijgt deze daar het eerstvolgende nummer; het oude nummer wordt niet opnieuw toegekend.",
+      "p3": "De kolom kan worden gesorteerd (bijvoorbeeld nieuwe items bovenaan) en gefilterd, en de zoekfunctie vindt een rij als je de ID invoert, zoals „DA-123”.",
+      "p4": "Agents maken de kolom aan met exo_database_property_create (type UNIQUE_ID, config met prefix en startAt) en passen deze aan met exo_database_property_update. Bij het importeren geeft exo_database_row_create het bestaande nummer mee; een al toegekend nummer wordt geweigerd zonder dat er een rij ontstaat, en de teller loopt daarna verder na het hoogste nummer."
+    },
+    "where": "In de tabelkop van een database via „+”, daarna in het menu van de kolom."
+  },
   "agenten-bilder-ansehen": {
     "title": "Agents bekijken afbeeldingen en halen bestanden op",
     "summary": "Een agent kan een afbeeldingsbijlage als echte afbeelding ophalen en bekijken, bijvoorbeeld een screenshot of een voor-en-na-vergelijking. Andere bestanden zoals pdf’s haalt hij op via een download-URL die tien minuten en precies één keer geldig is.",

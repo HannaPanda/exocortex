@@ -737,6 +737,17 @@
     },
     "where": "Una celda de una columna de personas, en la tabla o en la parte superior de la página de una fila."
   },
+  "datenbank-eindeutige-id": {
+    "title": "Numerar filas consecutivamente en una base de datos",
+    "summary": "Una columna de tipo «ID único» asigna automáticamente a cada fila el siguiente número, si se desea con un prefijo como «DA-123». El número no se puede cambiar a mano y la búsqueda permite encontrar la fila mediante él.",
+    "details": {
+      "p1": "Añade en el encabezado de la tabla una columna «ID único» mediante «+». Las filas ya existentes recibirán números en el orden en que se crearon, y cada fila nueva obtendrá el siguiente. Aunque se creen varias filas en el mismo momento, ningún número se asignará a dos filas, ya que la propia base de datos lleva la cuenta.",
+      "p2": "En el menú de la columna, en «Prefijo y número», puedes configurar un prefijo (como «DA», mostrado como «DA-123») y el número por el que continuará. Nunca será menor que el número más alto ya asignado más uno. Una fila copiada o creada a partir de una plantilla recibirá un número nuevo, nunca el anterior. Si se mueve una fila a otra base de datos, recibirá allí su siguiente número y el anterior no se volverá a asignar.",
+      "p3": "La columna se puede ordenar (por ejemplo, las entradas nuevas arriba) y filtrar, y la búsqueda encuentra una fila si introduces su ID, como «DA-123».",
+      "p4": "Los agentes crean la columna con exo_database_property_create (tipo UNIQUE_ID, config con prefix y startAt) y la modifican con exo_database_property_update. Al importar, exo_database_row_create transmite el número anterior; si ya está asignado, se rechazará sin crear la fila, y el contador continuará a partir del número más alto."
+    },
+    "where": "En el encabezado de la tabla de una base de datos mediante «+», y después en el menú de la columna."
+  },
   "agenten-bilder-ansehen": {
     "title": "Los agentes ven imágenes y descargan archivos",
     "summary": "Un agente puede obtener un archivo adjunto de imagen como una imagen real y verla, por ejemplo una captura de pantalla o una comparación del antes y el después. Otros archivos, como los PDF, los descarga a través de una dirección de descarga válida durante diez minutos y de un solo uso.",

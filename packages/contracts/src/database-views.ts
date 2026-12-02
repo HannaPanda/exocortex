@@ -31,6 +31,7 @@ export const databasePropertyTypeSchema = z.enum([
   'RELATION',
   'ROLLUP',
   'FORMULA',
+  'UNIQUE_ID',
 ]);
 export type DatabasePropertyType = z.infer<typeof databasePropertyTypeSchema>;
 
@@ -54,6 +55,7 @@ export const IMPLEMENTED_PROPERTY_TYPES = [
   'RELATION',
   'ROLLUP',
   'FORMULA',
+  'UNIQUE_ID',
 ] as const satisfies readonly DatabasePropertyType[];
 
 /** Property types computed from the row `Document` itself, never stored. */
@@ -179,6 +181,90 @@ export function parseDatePropertyConfig(
   return parsed.success ? parsed.data : databaseDatePropertyConfigSchema.parse({});
 }
 
+// ---------------------------------------------------------------------------
+// UNIQUE_ID property configuration (issue #339)
+// ---------------------------------------------------------------------------
+
+/**
+ * A UNIQUE_ID column's prefix: letters, digits, `_` and `.`, no dash, because
+ * the dash is what joins it to the number ("DA-123") and what a search for an
+ * id is split at.
+ */
+export const databaseUniqueIdPrefixSchema = z
+  .string()
+  .trim()
+  .max(20)
+  .regex(/^[\p{Letter}\p{Number}_.]*$/u);
+
+/**
+ * What a UNIQUE_ID column's `config` holds: the prefix, nothing else. The
+ * counter is `nextNumber` on the property, because it moves with every row
+ * and a config is what a person sets.
+ *
+ * On a create or an update the request may also carry `startAt`, the number
+ * the next row is to get. It is an instruction, never stored: the counter
+ * takes it, but never below the highest number already given plus one, so a
+ * number can never be handed out twice.
+ */
+export const databaseUniqueIdPropertyConfigSchema = z.object({
+  prefix: databaseUniqueIdPrefixSchema.nullable().default(null),
+});
+export type DatabaseUniqueIdPropertyConfig = z.infer<typeof databaseUniqueIdPropertyConfigSchema>;
+
+/** What a request may send: an absent prefix keeps the stored one. */
+export const databaseUniqueIdConfigRequestSchema = z
+  .object({
+    prefix: databaseUniqueIdPrefixSchema.nullable().optional(),
+    startAt: z.number().int().min(0).max(2_000_000_000).optional(),
+  })
+  .strict();
+
+/** Reads a UNIQUE_ID column's config; never throws. */
+export function parseUniqueIdPropertyConfig(
+  config: Record<string, unknown> | null | undefined,
+): DatabaseUniqueIdPropertyConfig {
+  const parsed = databaseUniqueIdPropertyConfigSchema.safeParse(config ?? {});
+  const prefix = parsed.success ? parsed.data.prefix : null;
+  return { prefix: prefix === null || prefix === '' ? null : prefix };
+}
+
+/** How a number of a UNIQUE_ID column reads: "DA-123", or "123" without a prefix. */
+export function formatUniqueId(prefix: string | null, value: number): string {
+  return prefix === null || prefix === '' ? String(value) : `${prefix}-${value}`;
+}
+
+/**
+ * The number a written UNIQUE_ID value names: a number, or the id as it
+ * reads ("DA-123"), whose prefix has to be the column's. Null when it names
+ * none, which the caller refuses.
+ */
+export function parseUniqueIdValue(prefix: string | null, value: unknown): number | null {
+  if (typeof value === 'number') {
+    return Number.isInteger(value) && value >= 0 && value <= 2_000_000_000 ? value : null;
+  }
+  if (typeof value !== 'string') return null;
+  const id = parseUniqueIdQuery(value);
+  if (id === null) return null;
+  if (id.prefix !== '' && id.prefix !== (prefix ?? '').toLowerCase()) return null;
+  return parseUniqueIdValue(prefix, id.value);
+}
+
+/**
+ * What a search for an id asks for: "DA-123", "da 123" or "DA123" name the
+ * prefix "da" and the number 123, a bare "123" names a column without prefix.
+ * Null for anything else, which is then no id search at all.
+ */
+export function parseUniqueIdQuery(query: string): { prefix: string; value: number } | null {
+  // The prefix is everything before the trailing digits, less one dash or
+  // space joining them; a lazy prefix inside an optional group would take the
+  // first digit for itself.
+  const match = /^\s*(.*?)(\d{1,10})\s*$/u.exec(query);
+  if (match === null) return null;
+  const prefix = (match[1] ?? '').replace(/[-\s]$/u, '');
+  if (!/^[\p{Letter}\p{Number}_.]*$/u.test(prefix)) return null;
+  return { prefix: prefix.toLowerCase(), value: Number(match[2]) };
+}
+
 export const databasePropertySchema = z.object({
   id: idSchema,
   documentId: idSchema,
@@ -192,6 +278,11 @@ export const databasePropertySchema = z.object({
    * Absent where a property is answered by something older than the field.
    */
   ai: databasePropertyAiSchema.nullable().optional(),
+  /**
+   * UNIQUE_ID only (issue #339): the number the next row will get. Absent
+   * for every other type.
+   */
+  nextNumber: z.number().int().optional(),
   createdAt: isoDateTimeSchema,
   updatedAt: isoDateTimeSchema,
 });

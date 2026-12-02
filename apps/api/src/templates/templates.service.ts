@@ -363,8 +363,10 @@ export class TemplatesService {
     const none = { copiedProperties: 0, copiedFiles: [] };
     if (input.parent === null || input.parent.type !== 'COLLECTION') return none;
 
+    // A UNIQUE_ID value stays the template's: the new row got its own number
+    // from the database when it was created (issue #339).
     const values = await this.prisma.documentPropertyValue.findMany({
-      where: { documentId: input.templateId },
+      where: { documentId: input.templateId, property: { type: { not: 'UNIQUE_ID' } } },
     });
     if (values.length === 0) return none;
 

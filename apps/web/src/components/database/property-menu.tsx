@@ -17,7 +17,9 @@ import {
   type DatabaseDatePropertyConfig,
   type DatabaseProperty,
   type DatabaseView,
+  formatUniqueId,
   parseDatePropertyConfig,
+  parseUniqueIdPropertyConfig,
 } from '@exocortex/contracts';
 import {
   Badge,
@@ -110,6 +112,7 @@ export function PropertyMenu({
   const [renaming, setRenaming] = React.useState(false);
   const [managingOptions, setManagingOptions] = React.useState(false);
   const [editingDateFormat, setEditingDateFormat] = React.useState(false);
+  const [editingUniqueId, setEditingUniqueId] = React.useState(false);
   const [editingConfig, setEditingConfig] = React.useState(false);
   const [confirmingDelete, setConfirmingDelete] = React.useState(false);
   const [name, setName] = React.useState(property.name);
@@ -193,6 +196,14 @@ export function PropertyMenu({
               <SettingsIcon /> {t('dateFormat')}
             </DropdownMenuItem>
           ) : null}
+          {property.type === 'UNIQUE_ID' ? (
+            <DropdownMenuItem
+              onClick={() => setEditingUniqueId(true)}
+              data-testid={`property-unique-id-${property.id}`}
+            >
+              <SettingsIcon /> {t('uniqueIdSettings')}
+            </DropdownMenuItem>
+          ) : null}
           {hasConfig ? (
             <DropdownMenuItem
               onClick={() => setEditingConfig(true)}
@@ -267,6 +278,18 @@ export function PropertyMenu({
         <PopoverTrigger render={<span />} nativeButton={false} />
         <PopoverContent align="start" className="w-72">
           <DateFormatEditor documentId={documentId} property={property} />
+        </PopoverContent>
+      </Popover>
+
+      <Popover open={editingUniqueId} onOpenChange={setEditingUniqueId}>
+        {/* Same programmatic-anchor pattern as the popovers above. */}
+        <PopoverTrigger render={<span />} nativeButton={false} />
+        <PopoverContent align="start" className="w-72">
+          <UniqueIdEditor
+            documentId={documentId}
+            property={property}
+            onDone={() => setEditingUniqueId(false)}
+          />
         </PopoverContent>
       </Popover>
 
@@ -402,6 +425,91 @@ function DateFormatEditor({
         </p>
       ) : null}
     </div>
+  );
+}
+
+/**
+ * A UNIQUE_ID column's prefix and the number its next row gets (issue #339).
+ * The server never sets the counter below the highest number already given
+ * plus one, so asking for less shows the number it actually kept.
+ */
+function UniqueIdEditor({
+  documentId,
+  property,
+  onDone,
+}: {
+  documentId: string;
+  property: DatabaseProperty;
+  onDone: () => void;
+}) {
+  const t = useTranslations('database.propertyMenu');
+  const updateProperty = useUpdateDatabaseProperty(documentId);
+  const current = parseUniqueIdPropertyConfig(property.config).prefix ?? '';
+  const [prefix, setPrefix] = React.useState(current);
+  const [next, setNext] = React.useState(String(property.nextNumber ?? 1));
+  const startAt = Number(next);
+  const valid = /^[\p{Letter}\p{Number}_.]{0,20}$/u.test(prefix.trim()) && /^\d{1,10}$/.test(next);
+
+  return (
+    <form
+      className="flex flex-col gap-3"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (!valid) return;
+        updateProperty.mutate(
+          {
+            propertyId: property.id,
+            request: {
+              config: {
+                prefix: prefix.trim() === '' ? null : prefix.trim(),
+                ...(startAt === property.nextNumber ? {} : { startAt }),
+              },
+            },
+          },
+          { onSuccess: onDone },
+        );
+      }}
+    >
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor={`unique-id-prefix-${property.id}`} className="text-sm font-normal">
+          {t('uniqueIdPrefix')}
+        </Label>
+        <Input
+          id={`unique-id-prefix-${property.id}`}
+          autoFocus
+          value={prefix}
+          maxLength={20}
+          placeholder={t('uniqueIdPrefixPlaceholder')}
+          onChange={(event) => setPrefix(event.target.value)}
+          data-testid="unique-id-prefix"
+        />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor={`unique-id-next-${property.id}`} className="text-sm font-normal">
+          {t('uniqueIdNext')}
+        </Label>
+        <Input
+          id={`unique-id-next-${property.id}`}
+          inputMode="numeric"
+          value={next}
+          onChange={(event) => setNext(event.target.value.replace(/\D/g, ''))}
+          data-testid="unique-id-next"
+        />
+      </div>
+      <p className="text-xs text-muted-foreground">
+        {t('uniqueIdHint', {
+          example: formatUniqueId(prefix.trim() === '' ? null : prefix.trim(), startAt),
+        })}
+      </p>
+      {updateProperty.isError ? (
+        <p role="alert" className="text-xs text-destructive-text">
+          {updateProperty.error.message}
+        </p>
+      ) : null}
+      <Button type="submit" size="sm" disabled={!valid || updateProperty.isPending}>
+        {t('save')}
+      </Button>
+    </form>
   );
 }
 

@@ -737,6 +737,17 @@
     },
     "where": "A cell in a person column, in the table or at the top of a row’s page."
   },
+  "datenbank-eindeutige-id": {
+    "title": "Sequentially numbering database rows",
+    "summary": "A column of type “Unique ID” automatically assigns the next number to each row, optionally with a prefix like “DA-123”. The number cannot be changed manually, and search finds the row by it.",
+    "details": {
+      "p1": "Add a “Unique ID” column in the table header via “+”. Existing rows receive numbers in the order they were created, and every new row gets the next one. Even if multiple rows are created at the exact same moment, no number is assigned twice, because the database itself does the counting.",
+      "p2": "In the column menu under “Prefix and number”, you can configure a prefix (such as “DA”, displayed as “DA-123”) and the number to continue with. It can never be lower than the highest already assigned number plus one. A copied row and a row created from a template receive a new number, never the old one. If a row is moved to another database, it receives that database’s next number there, and its old one is not reassigned.",
+      "p3": "The column can be sorted (for example, newest entries at the top) and filtered, and search finds a row when you enter its ID, such as “DA-123”.",
+      "p4": "Agents create the column using exo_database_property_create (type UNIQUE_ID, config with prefix and startAt) and update it using exo_database_property_update. During import, exo_database_row_create passes along the existing number; an already assigned number is rejected without creating a row, and the counter subsequently continues after the highest number."
+    },
+    "where": "In the table header of a database via “+”, then in the column menu."
+  },
   "agenten-bilder-ansehen": {
     "title": "Agents view images and retrieve files",
     "summary": "An agent can retrieve an image attachment as an actual image and view it, such as a screenshot or a before-and-after comparison. For other files like PDFs, it retrieves them via a download address that is valid for ten minutes and exactly once.",

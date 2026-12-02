@@ -2,7 +2,9 @@ import {
   type DatabaseProperty,
   type DatabaseRow,
   type DatabaseRowPropertyValue,
+  formatUniqueId,
   parseDatePropertyConfig,
+  parseUniqueIdPropertyConfig,
 } from '@exocortex/contracts';
 
 /**
@@ -97,6 +99,8 @@ export interface CellColumns {
   files: ReadonlySet<string>;
   /** PERSON, CREATED_BY and UPDATED_BY columns, shown by name. */
   people: ReadonlySet<string>;
+  /** UNIQUE_ID columns and their prefix, shown as "DA-123" (issue #339). */
+  uniqueIds?: ReadonlyMap<string, string | null>;
 }
 
 export function cellColumnsOf(properties: readonly DatabaseProperty[]): CellColumns {
@@ -107,6 +111,11 @@ export function cellColumnsOf(properties: readonly DatabaseProperty[]): CellColu
       properties
         .filter((p) => p.type === 'PERSON' || p.type === 'CREATED_BY' || p.type === 'UPDATED_BY')
         .map((p) => p.id),
+    ),
+    uniqueIds: new Map(
+      properties
+        .filter((p) => p.type === 'UNIQUE_ID')
+        .map((p) => [p.id, parseUniqueIdPropertyConfig(p.config).prefix] as const),
     ),
   };
 }
@@ -120,6 +129,8 @@ export function formatRowCell(
 ): string {
   if (columns.files.has(propertyId)) return formatFiles(value, row) ?? formatCell(value);
   if (columns.people.has(propertyId)) return formatPeople(value, row) ?? formatCell(value);
+  const prefix = columns.uniqueIds?.get(propertyId);
+  if (prefix !== undefined && typeof value === 'number') return formatUniqueId(prefix, value);
   return formatCell(value, columns.wholeDays.has(propertyId));
 }
 
@@ -128,4 +139,21 @@ export function formatRow(row: DatabaseRow, columns: CellColumns): string[] {
     row.document.title,
     ...row.values.map((v) => formatRowCell(row, v.propertyId, v.value, columns)),
   ];
+}
+
+/**
+ * One column as `exo_database_schema` lists it. A column with an AI
+ * instruction says so (issue #237): it is what exo_database_ai_fill_start can
+ * fill. A UNIQUE_ID column names its prefix and next number (issue #339).
+ */
+export function describeProperty(p: DatabaseProperty): string {
+  const uniqueId =
+    p.nextNumber === undefined
+      ? ''
+      : `, Präfix: ${parseUniqueIdPropertyConfig(p.config).prefix ?? 'keins'}, nächste Nummer: ${p.nextNumber}`;
+  const ai =
+    p.ai === null || p.ai === undefined
+      ? ''
+      : `, KI-Anweisung: ${p.ai.preset}, automatisch: ${p.ai.autoFill}`;
+  return `- ${p.name} (${p.type}, id: ${p.id})${uniqueId}${ai}`;
 }

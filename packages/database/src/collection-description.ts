@@ -6,7 +6,9 @@ import {
   type DatabaseSort,
   databaseSortSchema,
   databaseViewConfigSchema,
+  formatUniqueId,
   parseDatePropertyConfig,
+  parseUniqueIdPropertyConfig,
 } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 
@@ -51,6 +53,7 @@ const PROPERTY_TYPE_LABEL: Record<DatabasePropertyType, string> = {
   RELATION: 'Verknüpfung',
   ROLLUP: 'Rollup',
   FORMULA: 'Formel',
+  UNIQUE_ID: 'Eindeutige ID',
 };
 
 const VIEW_TYPE_LABEL: Record<DatabaseViewType, string> = {
@@ -453,6 +456,13 @@ function renderDerivedValue(value: unknown): string {
   return String(value);
 }
 
+/** A NUMBER as written, a UNIQUE_ID as it is quoted: "DA-123" (issue #339). */
+function renderNumber(property: PropertyRow, value: unknown): string {
+  if (value === null || value === undefined) return '';
+  if (property.type !== 'UNIQUE_ID') return String(value);
+  return formatUniqueId(parseUniqueIdPropertyConfig(property.config).prefix, Number(value));
+}
+
 /** One cell as text. Option ids become their labels; everything else stays literal. */
 function renderValue(
   property: PropertyRow,
@@ -474,10 +484,8 @@ function renderValue(
 
   if (stored === undefined) return '';
 
-  if (property.type === 'NUMBER') {
-    return stored.numberValue === null || stored.numberValue === undefined
-      ? ''
-      : String(stored.numberValue);
+  if (property.type === 'NUMBER' || property.type === 'UNIQUE_ID') {
+    return renderNumber(property, stored.numberValue);
   }
   if (property.type === 'CHECKBOX') {
     return stored.boolValue === null ? '' : stored.boolValue ? 'ja' : 'nein';

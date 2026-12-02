@@ -8,12 +8,17 @@ import {
   type FormulaValueType,
   instantFromIsoInput,
   parseDatePropertyConfig,
+  parseUniqueIdPropertyConfig,
+  parseUniqueIdValue,
 } from '@exocortex/contracts';
 import {
   type DatabasePropertyRef,
   type DatabaseQueryRowRecord,
   type DatabaseQueryScope,
+  DerivedPropertyError,
+  InvalidDatabaseFilterError,
   Prisma,
+  UnknownDatabasePropertyError,
 } from '@exocortex/database';
 
 import { AppError } from '../common/app-error';
@@ -112,7 +117,7 @@ export function storedToResponseValue(
   stored: StoredValueRow | undefined,
 ): DatabaseRowPropertyValue['value'] {
   if (stored === undefined) return null;
-  if (property.type === 'NUMBER')
+  if (property.type === 'NUMBER' || property.type === 'UNIQUE_ID')
     return stored.numberValue === null ? null : Number(stored.numberValue);
   if (property.type === 'CHECKBOX') return stored.boolValue;
   if (property.type === 'DATE') return storedToDateResponseValue(property, stored);
@@ -195,6 +200,16 @@ export function toColumnData(
   };
   if (value === null) return empty;
 
+  if (property.type === 'UNIQUE_ID') {
+    const number = parseUniqueIdValue(parseUniqueIdPropertyConfig(property.config).prefix, value);
+    if (number === null) {
+      throw new AppError(
+        'database_unique_id_invalid',
+        `Property ${property.id} expects a whole number or an id with this column's prefix`,
+      );
+    }
+    return { ...empty, numberValue: number };
+  }
   if (property.type === 'NUMBER') {
     if (typeof value !== 'number')
       throw AppError.validation(`Property ${property.id} expects a number`);
@@ -300,4 +315,18 @@ export function decodeCursor(cursor: string | undefined): number {
   if (cursor === undefined) return 0;
   const parsed = Number.parseInt(Buffer.from(cursor, 'base64url').toString('utf8'), 10);
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+}
+
+/** A failure of the query engine as the API answers it. */
+export function toQueryError(error: unknown): unknown {
+  if (
+    error instanceof UnknownDatabasePropertyError ||
+    error instanceof InvalidDatabaseFilterError
+  ) {
+    return AppError.validation(error.message);
+  }
+  if (error instanceof DerivedPropertyError) {
+    return new AppError('database_property_config_invalid', error.message);
+  }
+  return error;
 }

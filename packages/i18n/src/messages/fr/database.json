@@ -17,7 +17,8 @@
     "UPDATED_BY": "Dernière modification par",
     "RELATION": "Relation",
     "ROLLUP": "Rollup",
-    "FORMULA": "Formule"
+    "FORMULA": "Formule",
+    "UNIQUE_ID": "Identifiant unique"
   },
   "optionColors": {
     "gray": "Gris",
@@ -213,11 +214,17 @@
       "UPDATED_BY": "Modifié en dernier par",
       "RELATION": "Relation",
       "ROLLUP": "Rollup",
-      "FORMULA": "Formule"
+      "FORMULA": "Formule",
+      "UNIQUE_ID": "ID"
     },
     "numberedName": "{name} {number}"
   },
   "propertyMenu": {
+    "uniqueIdSettings": "Préfixe et numéro",
+    "uniqueIdPrefix": "Préfixe",
+    "uniqueIdPrefixPlaceholder": "p. ex. DA",
+    "uniqueIdNext": "Numéro suivant",
+    "uniqueIdHint": "La prochaine ligne recevra {example}. Le numéro reste toujours supérieur au plus grand déjà attribué.",
     "rename": "Renommer",
     "moveLeft": "Vers la gauche",
     "moveRight": "Vers la droite",

@@ -17,7 +17,8 @@
     "UPDATED_BY": "Last edited by",
     "RELATION": "Relation",
     "ROLLUP": "Rollup",
-    "FORMULA": "Formula"
+    "FORMULA": "Formula",
+    "UNIQUE_ID": "Unique ID"
   },
   "optionColors": {
     "gray": "Gray",
@@ -213,11 +214,17 @@
       "UPDATED_BY": "Last edited by",
       "RELATION": "Relation",
       "ROLLUP": "Rollup",
-      "FORMULA": "Formula"
+      "FORMULA": "Formula",
+      "UNIQUE_ID": "ID"
     },
     "numberedName": "{name} {number}"
   },
   "propertyMenu": {
+    "uniqueIdSettings": "Prefix and number",
+    "uniqueIdPrefix": "Prefix",
+    "uniqueIdPrefixPlaceholder": "e.g. DA",
+    "uniqueIdNext": "Next number",
+    "uniqueIdHint": "The next row gets {example}. The number always stays above the highest one already assigned.",
     "rename": "Rename",
     "moveLeft": "Move left",
     "moveRight": "Move right",

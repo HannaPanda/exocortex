@@ -35,13 +35,11 @@ import {
   derivedPropertiesOf,
   DerivedPropertyError,
   formulaTypeOf,
-  InvalidDatabaseFilterError,
   isDerivedColumn,
   loadDatabaseScope,
   type PrismaClient,
   queryDatabaseRows,
   queryDerivedValues,
-  UnknownDatabasePropertyError,
 } from '@exocortex/database';
 
 import { AppError } from '../common/app-error';
@@ -66,7 +64,9 @@ import {
   storedToResponseValue,
   type StoredValueRow,
   toColumnData,
+  toQueryError,
 } from './row-values';
+import { assertImportedUniqueIdsFree, claimUniqueIds, uniqueIdChecked } from './unique-ids';
 
 const sortsArraySchema = z.array(databaseSortSchema);
 
@@ -116,7 +116,7 @@ export class DatabaseRowsService {
         offset,
       });
     } catch (error) {
-      throw this.toQueryError(error);
+      throw toQueryError(error);
     }
 
     const rowIds = rows.map((row) => row.id);
@@ -220,19 +220,6 @@ export class DatabaseRowsService {
     }
   }
 
-  private toQueryError(error: unknown): unknown {
-    if (
-      error instanceof UnknownDatabasePropertyError ||
-      error instanceof InvalidDatabaseFilterError
-    ) {
-      return AppError.validation(error.message);
-    }
-    if (error instanceof DerivedPropertyError) {
-      return new AppError('database_property_config_invalid', error.message);
-    }
-    return error;
-  }
-
   async create(input: {
     collectionDocumentId: string;
     userId: string;
@@ -241,6 +228,7 @@ export class DatabaseRowsService {
   }): Promise<DatabaseRow> {
     const context = await this.requireCollection(input.collectionDocumentId, input.userId);
     assertPolicy(canCreateDocument(context.role));
+    await assertImportedUniqueIdsFree(this.prisma, input.collectionDocumentId, input.request);
 
     const row = await this.documents.create({
       workspaceId: context.workspaceId,
@@ -261,6 +249,7 @@ export class DatabaseRowsService {
         values: input.request.values,
         workspaceId: context.workspaceId,
         correlationId: input.correlationId,
+        uniqueIds: 'import', // an import's own numbers (issue #339)
       });
     }
 
@@ -460,6 +449,8 @@ export class DatabaseRowsService {
      * touches the cell.
      */
     aiRunId?: string;
+    /** Whether a UNIQUE_ID value may be written (`uniqueIdChecked`, issue #339). */
+    uniqueIds?: 'import';
   }): Promise<void> {
     const scope = await loadDatabaseScope(this.prisma, input.collectionDocumentId);
 
@@ -473,13 +464,16 @@ export class DatabaseRowsService {
       input.rowIds.map(async (rowId) => ({
         rowId,
         columns: await Promise.all(
-          input.values.map((entry) => this.prepareWrite(scope, rowId, entry, input.workspaceId)),
+          uniqueIdChecked(scope, input.values, input.uniqueIds).map((entry) =>
+            this.prepareWrite(scope, rowId, entry, input.workspaceId),
+          ),
         ),
       })),
     );
 
     await this.prisma.$transaction(async (tx) => {
       for (const row of writes) {
+        await claimUniqueIds(tx, scope, row.rowId, row.columns);
         for (const write of row.columns) {
           const columns = { ...write.columns, aiRunId: input.aiRunId ?? null };
           await tx.documentPropertyValue.upsert({

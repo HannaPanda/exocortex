@@ -17,7 +17,8 @@
     "UPDATED_BY": "Laatst bewerkt door",
     "RELATION": "Relatie",
     "ROLLUP": "Rollup",
-    "FORMULA": "Formule"
+    "FORMULA": "Formule",
+    "UNIQUE_ID": "Unieke ID"
   },
   "optionColors": {
     "gray": "Grijs",
@@ -213,11 +214,17 @@
       "UPDATED_BY": "Laatst bewerkt door",
       "RELATION": "Relatie",
       "ROLLUP": "Rollup",
-      "FORMULA": "Formule"
+      "FORMULA": "Formule",
+      "UNIQUE_ID": "ID"
     },
     "numberedName": "{name} {number}"
   },
   "propertyMenu": {
+    "uniqueIdSettings": "Voorvoegsel en nummer",
+    "uniqueIdPrefix": "Voorvoegsel",
+    "uniqueIdPrefixPlaceholder": "bijv. DA",
+    "uniqueIdNext": "Volgend nummer",
+    "uniqueIdHint": "De volgende rij krijgt {example}. Het nummer blijft altijd hoger dan het hoogste nummer dat al is toegekend.",
     "rename": "Naam wijzigen",
     "moveLeft": "Naar links",
     "moveRight": "Naar rechts",

@@ -1,4 +1,4 @@
-import { type SearchResult } from '@exocortex/contracts';
+import { parseUniqueIdQuery, type SearchResult } from '@exocortex/contracts';
 
 import { type PassageAnchor } from './chunking';
 import { Prisma, type PrismaClient } from './client';
@@ -113,11 +113,13 @@ export function buildTsQuery(input: string): string {
 export function keywordMatchSql(query: string): { predicate: Prisma.Sql; rank: Prisma.Sql } {
   const tsQuery = buildTsQuery(query);
   const like = `%${query.trim().toLowerCase()}%`;
+  const id = uniqueIdMatchSql(query);
   return {
     predicate: Prisma.sql`(
       (${tsQuery} <> '' AND index."searchVector" @@ to_tsquery('simple', ${tsQuery}))
       OR lower(index."title") LIKE ${like}
       OR similarity(lower(index."title"), lower(${query})) > 0.25
+      OR ${id}
     )`,
     rank: Prisma.sql`(
       CASE
@@ -125,8 +127,30 @@ export function keywordMatchSql(query: string): { predicate: Prisma.Sql; rank: P
         ELSE ts_rank_cd(index."searchVector", to_tsquery('simple', ${tsQuery}))
       END
       + similarity(lower(index."title"), lower(${query})) * 0.5
+      + CASE WHEN ${id} THEN 2 ELSE 0 END
     )`,
   };
+}
+
+/**
+ * Whether the row is the one a search for its id means (issue #339): "DA-123"
+ * finds the row whose UNIQUE_ID column with the prefix "DA" holds 123, a bare
+ * "123" the row numbered 123 in a column without prefix. The number is not in
+ * the page's text, so the full-text half cannot find it; asked of the value
+ * table instead, through its (propertyId, numberValue) index. A query that
+ * names no id is `FALSE` and costs nothing.
+ */
+function uniqueIdMatchSql(query: string): Prisma.Sql {
+  const id = parseUniqueIdQuery(query);
+  if (id === null) return Prisma.sql`FALSE`;
+  return Prisma.sql`index."documentId" IN (
+    SELECT value."documentId"
+    FROM "document_property_value" AS value
+    JOIN "database_property" AS property ON property."id" = value."propertyId"
+    WHERE property."type" = 'UNIQUE_ID'
+      AND lower(coalesce(property."config"->>'prefix', '')) = ${id.prefix}
+      AND value."numberValue" = ${id.value}
+  )`;
 }
 
 /**

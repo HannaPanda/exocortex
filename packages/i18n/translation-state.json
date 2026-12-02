@@ -5504,6 +5504,10 @@
       "source": "71988c4d8e0803ba",
       "output": "71988c4d8e0803ba"
     },
+    "database.addProperty.defaultNames.UNIQUE_ID": {
+      "source": "3843971dcfdee508",
+      "output": "3843971dcfdee508"
+    },
     "database.addProperty.defaultNames.UPDATED_BY": {
       "source": "ea4381fc2fb9f0c1",
       "output": "435a7cbf5ad4247e"
@@ -6764,6 +6768,26 @@
       "source": "f6b2ff39f540eb81",
       "output": "1509f561f2416598"
     },
+    "database.propertyMenu.uniqueIdHint": {
+      "source": "01cb9c5439e3a08f",
+      "output": "a4977c5984b63d10"
+    },
+    "database.propertyMenu.uniqueIdNext": {
+      "source": "1671b5b1f1b54ec5",
+      "output": "a12c8065beb38367"
+    },
+    "database.propertyMenu.uniqueIdPrefix": {
+      "source": "2d6e8f51097c4fde",
+      "output": "74feac5eb8d98c34"
+    },
+    "database.propertyMenu.uniqueIdPrefixPlaceholder": {
+      "source": "814c7e518a651a21",
+      "output": "b18f6dbf152ed2c2"
+    },
+    "database.propertyMenu.uniqueIdSettings": {
+      "source": "e7103af4089650af",
+      "output": "bfc55fbd51847d81"
+    },
     "database.propertyTypes.CHECKBOX": {
       "source": "d8624ded712e9b2e",
       "output": "d103a1380b8c77c3"
@@ -6823,6 +6847,10 @@
     "database.propertyTypes.TEXT": {
       "source": "71988c4d8e0803ba",
       "output": "71988c4d8e0803ba"
+    },
+    "database.propertyTypes.UNIQUE_ID": {
+      "source": "648c360bfd72ea60",
+      "output": "6cf73991a7325c0a"
     },
     "database.propertyTypes.UPDATED_BY": {
       "source": "ea4381fc2fb9f0c1",
@@ -11508,6 +11536,18 @@
       "source": "3812bc57fe08f67b",
       "output": "51dd9f9bc12bce8e"
     },
+    "errors.codes.database_unique_id_invalid": {
+      "source": "43033f3c62f3ef3a",
+      "output": "f104cfeda034466d"
+    },
+    "errors.codes.database_unique_id_read_only": {
+      "source": "9e9c49c130474d54",
+      "output": "4c184b15152918f0"
+    },
+    "errors.codes.database_unique_id_taken": {
+      "source": "754ac463eeb71f9d",
+      "output": "4d933c67990706df"
+    },
     "errors.codes.document_access_denied": {
       "source": "e84c5c50ecd18c20",
       "output": "aade821c5b78c199"
@@ -14347,6 +14387,34 @@
     "features.datenbank-einbettung.where": {
       "source": "e456b1328b880365",
       "output": "033ca3c06a36415c"
+    },
+    "features.datenbank-eindeutige-id.details.p1": {
+      "source": "82ca3f6e756f1aca",
+      "output": "179e1697b4b1ac98"
+    },
+    "features.datenbank-eindeutige-id.details.p2": {
+      "source": "0e5f6a732836ff77",
+      "output": "6be465ed0bbf422d"
+    },
+    "features.datenbank-eindeutige-id.details.p3": {
+      "source": "f033d5a91cdec4b1",
+      "output": "a5615cf93f8da3b0"
+    },
+    "features.datenbank-eindeutige-id.details.p4": {
+      "source": "b187a44806558e01",
+      "output": "7718c04bd713820f"
+    },
+    "features.datenbank-eindeutige-id.summary": {
+      "source": "f037009aeebe7e34",
+      "output": "fd84f1f94570ccd9"
+    },
+    "features.datenbank-eindeutige-id.title": {
+      "source": "683c1a18ab8f3f5d",
+      "output": "cf5d14b3129037a9"
+    },
+    "features.datenbank-eindeutige-id.where": {
+      "source": "45567d1dc1e08aab",
+      "output": "31e3162f2f72ca2d"
     },
     "features.datenbank-ki-spalten.details.p1": {
       "source": "27900abfd706a78b",
@@ -33582,6 +33650,10 @@
       "source": "71988c4d8e0803ba",
       "output": "6df3d6661c095ce7"
     },
+    "database.addProperty.defaultNames.UNIQUE_ID": {
+      "source": "3843971dcfdee508",
+      "output": "3843971dcfdee508"
+    },
     "database.addProperty.defaultNames.UPDATED_BY": {
       "source": "ea4381fc2fb9f0c1",
       "output": "49b60ac77291a643"
@@ -34842,6 +34914,26 @@
       "source": "f6b2ff39f540eb81",
       "output": "13e51a210f45ed1b"
     },
+    "database.propertyMenu.uniqueIdHint": {
+      "source": "01cb9c5439e3a08f",
+      "output": "a4d93b3d1f449a4a"
+    },
+    "database.propertyMenu.uniqueIdNext": {
+      "source": "1671b5b1f1b54ec5",
+      "output": "f67889708ce2eec3"
+    },
+    "database.propertyMenu.uniqueIdPrefix": {
+      "source": "2d6e8f51097c4fde",
+      "output": "d29456b42978d80a"
+    },
+    "database.propertyMenu.uniqueIdPrefixPlaceholder": {
+      "source": "814c7e518a651a21",
+      "output": "5bbc79e947b16ef0"
+    },
+    "database.propertyMenu.uniqueIdSettings": {
+      "source": "e7103af4089650af",
+      "output": "7d736cfa0a0fbe88"
+    },
     "database.propertyTypes.CHECKBOX": {
       "source": "d8624ded712e9b2e",
       "output": "efecee523c3c2e4c"
@@ -34901,6 +34993,10 @@
     "database.propertyTypes.TEXT": {
       "source": "71988c4d8e0803ba",
       "output": "6df3d6661c095ce7"
+    },
+    "database.propertyTypes.UNIQUE_ID": {
+      "source": "648c360bfd72ea60",
+      "output": "6ea9dcef6185db15"
     },
     "database.propertyTypes.UPDATED_BY": {
       "source": "ea4381fc2fb9f0c1",
@@ -39586,6 +39682,18 @@
       "source": "3812bc57fe08f67b",
       "output": "e201576ed2bd761b"
     },
+    "errors.codes.database_unique_id_invalid": {
+      "source": "43033f3c62f3ef3a",
+      "output": "f5e6da896b3e5108"
+    },
+    "errors.codes.database_unique_id_read_only": {
+      "source": "9e9c49c130474d54",
+      "output": "f9ced74653b28e7c"
+    },
+    "errors.codes.database_unique_id_taken": {
+      "source": "754ac463eeb71f9d",
+      "output": "0acc5a7c8d09daea"
+    },
     "errors.codes.document_access_denied": {
       "source": "e84c5c50ecd18c20",
       "output": "5b0896ed7b8a4d1c"
@@ -42425,6 +42533,34 @@
     "features.datenbank-einbettung.where": {
       "source": "e456b1328b880365",
       "output": "754f3542bbab2c23"
+    },
+    "features.datenbank-eindeutige-id.details.p1": {
+      "source": "82ca3f6e756f1aca",
+      "output": "b02f6dd9592dce5d"
+    },
+    "features.datenbank-eindeutige-id.details.p2": {
+      "source": "0e5f6a732836ff77",
+      "output": "1000af1c51cb7f05"
+    },
+    "features.datenbank-eindeutige-id.details.p3": {
+      "source": "f033d5a91cdec4b1",
+      "output": "e96edc0c4f4c8fbd"
+    },
+    "features.datenbank-eindeutige-id.details.p4": {
+      "source": "b187a44806558e01",
+      "output": "3a506364e5f11626"
+    },
+    "features.datenbank-eindeutige-id.summary": {
+      "source": "f037009aeebe7e34",
+      "output": "3819aaf6e4983940"
+    },
+    "features.datenbank-eindeutige-id.title": {
+      "source": "683c1a18ab8f3f5d",
+      "output": "dd2ee1583a3429df"
+    },
+    "features.datenbank-eindeutige-id.where": {
+      "source": "45567d1dc1e08aab",
+      "output": "c8fe0de1b86b2778"
     },
     "features.datenbank-ki-spalten.details.p1": {
       "source": "27900abfd706a78b",
@@ -61660,6 +61796,10 @@
       "source": "71988c4d8e0803ba",
       "output": "bbb0bd5ff551e76b"
     },
+    "database.addProperty.defaultNames.UNIQUE_ID": {
+      "source": "3843971dcfdee508",
+      "output": "3843971dcfdee508"
+    },
     "database.addProperty.defaultNames.UPDATED_BY": {
       "source": "ea4381fc2fb9f0c1",
       "output": "78173f75ab057cca"
@@ -62920,6 +63060,26 @@
       "source": "f6b2ff39f540eb81",
       "output": "71dc74873e23107d"
     },
+    "database.propertyMenu.uniqueIdHint": {
+      "source": "01cb9c5439e3a08f",
+      "output": "04c0575f153f71e8"
+    },
+    "database.propertyMenu.uniqueIdNext": {
+      "source": "1671b5b1f1b54ec5",
+      "output": "d3ae9a59520e7de5"
+    },
+    "database.propertyMenu.uniqueIdPrefix": {
+      "source": "2d6e8f51097c4fde",
+      "output": "9c605754518469e1"
+    },
+    "database.propertyMenu.uniqueIdPrefixPlaceholder": {
+      "source": "814c7e518a651a21",
+      "output": "e25928be27c17962"
+    },
+    "database.propertyMenu.uniqueIdSettings": {
+      "source": "e7103af4089650af",
+      "output": "e787cd45ab3eaa7c"
+    },
     "database.propertyTypes.CHECKBOX": {
       "source": "d8624ded712e9b2e",
       "output": "04a65049814d5414"
@@ -62979,6 +63139,10 @@
     "database.propertyTypes.TEXT": {
       "source": "71988c4d8e0803ba",
       "output": "bbb0bd5ff551e76b"
+    },
+    "database.propertyTypes.UNIQUE_ID": {
+      "source": "648c360bfd72ea60",
+      "output": "4b3f7f940aac810f"
     },
     "database.propertyTypes.UPDATED_BY": {
       "source": "ea4381fc2fb9f0c1",
@@ -67664,6 +67828,18 @@
       "source": "3812bc57fe08f67b",
       "output": "8fd8f3cfca2928fe"
     },
+    "errors.codes.database_unique_id_invalid": {
+      "source": "43033f3c62f3ef3a",
+      "output": "d98c71afba00a94e"
+    },
+    "errors.codes.database_unique_id_read_only": {
+      "source": "9e9c49c130474d54",
+      "output": "d636a0d2d9cc29ca"
+    },
+    "errors.codes.database_unique_id_taken": {
+      "source": "754ac463eeb71f9d",
+      "output": "705f3cd6126cff9b"
+    },
     "errors.codes.document_access_denied": {
       "source": "e84c5c50ecd18c20",
       "output": "64283bb303bbd279"
@@ -70503,6 +70679,34 @@
     "features.datenbank-einbettung.where": {
       "source": "e456b1328b880365",
       "output": "4daf6f45bfe38508"
+    },
+    "features.datenbank-eindeutige-id.details.p1": {
+      "source": "82ca3f6e756f1aca",
+      "output": "281b623d8ef45a37"
+    },
+    "features.datenbank-eindeutige-id.details.p2": {
+      "source": "0e5f6a732836ff77",
+      "output": "d4a1e14b7c72a54b"
+    },
+    "features.datenbank-eindeutige-id.details.p3": {
+      "source": "f033d5a91cdec4b1",
+      "output": "613fbecbc81a9288"
+    },
+    "features.datenbank-eindeutige-id.details.p4": {
+      "source": "b187a44806558e01",
+      "output": "c20116a593b01d48"
+    },
+    "features.datenbank-eindeutige-id.summary": {
+      "source": "f037009aeebe7e34",
+      "output": "5615f4f7d40b66d0"
+    },
+    "features.datenbank-eindeutige-id.title": {
+      "source": "683c1a18ab8f3f5d",
+      "output": "5ce3e3b70f6672fb"
+    },
+    "features.datenbank-eindeutige-id.where": {
+      "source": "45567d1dc1e08aab",
+      "output": "235b8a4f42227e4a"
     },
     "features.datenbank-ki-spalten.details.p1": {
       "source": "27900abfd706a78b",
@@ -89738,6 +89942,10 @@
       "source": "71988c4d8e0803ba",
       "output": "ebb9e60cfec069e7"
     },
+    "database.addProperty.defaultNames.UNIQUE_ID": {
+      "source": "3843971dcfdee508",
+      "output": "3843971dcfdee508"
+    },
     "database.addProperty.defaultNames.UPDATED_BY": {
       "source": "ea4381fc2fb9f0c1",
       "output": "01c79ed60f813a61"
@@ -90998,6 +91206,26 @@
       "source": "f6b2ff39f540eb81",
       "output": "c5997e85ae513c07"
     },
+    "database.propertyMenu.uniqueIdHint": {
+      "source": "01cb9c5439e3a08f",
+      "output": "06c449282186a16a"
+    },
+    "database.propertyMenu.uniqueIdNext": {
+      "source": "1671b5b1f1b54ec5",
+      "output": "c0805efdc4a15fdc"
+    },
+    "database.propertyMenu.uniqueIdPrefix": {
+      "source": "2d6e8f51097c4fde",
+      "output": "134e74928d43b987"
+    },
+    "database.propertyMenu.uniqueIdPrefixPlaceholder": {
+      "source": "814c7e518a651a21",
+      "output": "cc7dd032e9e3e22a"
+    },
+    "database.propertyMenu.uniqueIdSettings": {
+      "source": "e7103af4089650af",
+      "output": "46596e9635b997f5"
+    },
     "database.propertyTypes.CHECKBOX": {
       "source": "d8624ded712e9b2e",
       "output": "47bb8d467238ce25"
@@ -91057,6 +91285,10 @@
     "database.propertyTypes.TEXT": {
       "source": "71988c4d8e0803ba",
       "output": "ebb9e60cfec069e7"
+    },
+    "database.propertyTypes.UNIQUE_ID": {
+      "source": "648c360bfd72ea60",
+      "output": "e8dfdecce6306974"
     },
     "database.propertyTypes.UPDATED_BY": {
       "source": "ea4381fc2fb9f0c1",
@@ -95742,6 +95974,18 @@
       "source": "3812bc57fe08f67b",
       "output": "ba76c49351ef5bd0"
     },
+    "errors.codes.database_unique_id_invalid": {
+      "source": "43033f3c62f3ef3a",
+      "output": "03282e62b4630539"
+    },
+    "errors.codes.database_unique_id_read_only": {
+      "source": "9e9c49c130474d54",
+      "output": "1cdb1c66c43bade8"
+    },
+    "errors.codes.database_unique_id_taken": {
+      "source": "754ac463eeb71f9d",
+      "output": "a9f97cd865c98770"
+    },
     "errors.codes.document_access_denied": {
       "source": "e84c5c50ecd18c20",
       "output": "231828bfcdbf58f9"
@@ -98581,6 +98825,34 @@
     "features.datenbank-einbettung.where": {
       "source": "e456b1328b880365",
       "output": "5c99f79a5f2fadd6"
+    },
+    "features.datenbank-eindeutige-id.details.p1": {
+      "source": "82ca3f6e756f1aca",
+      "output": "11769f4830c1bea2"
+    },
+    "features.datenbank-eindeutige-id.details.p2": {
+      "source": "0e5f6a732836ff77",
+      "output": "d8ec7412dde029a3"
+    },
+    "features.datenbank-eindeutige-id.details.p3": {
+      "source": "f033d5a91cdec4b1",
+      "output": "56ba0fa81ca4bb68"
+    },
+    "features.datenbank-eindeutige-id.details.p4": {
+      "source": "b187a44806558e01",
+      "output": "736a3f7fc43e66f0"
+    },
+    "features.datenbank-eindeutige-id.summary": {
+      "source": "f037009aeebe7e34",
+      "output": "21d7b26784751b48"
+    },
+    "features.datenbank-eindeutige-id.title": {
+      "source": "683c1a18ab8f3f5d",
+      "output": "4cf4ac27305fc42c"
+    },
+    "features.datenbank-eindeutige-id.where": {
+      "source": "45567d1dc1e08aab",
+      "output": "02a40aa95a46e963"
     },
     "features.datenbank-ki-spalten.details.p1": {
       "source": "27900abfd706a78b",
@@ -117816,6 +118088,10 @@
       "source": "71988c4d8e0803ba",
       "output": "5d07abcd8c8c6459"
     },
+    "database.addProperty.defaultNames.UNIQUE_ID": {
+      "source": "3843971dcfdee508",
+      "output": "3843971dcfdee508"
+    },
     "database.addProperty.defaultNames.UPDATED_BY": {
       "source": "ea4381fc2fb9f0c1",
       "output": "fdd75cf492e18d4d"
@@ -119076,6 +119352,26 @@
       "source": "f6b2ff39f540eb81",
       "output": "3caa6d88a258af55"
     },
+    "database.propertyMenu.uniqueIdHint": {
+      "source": "01cb9c5439e3a08f",
+      "output": "c9528ca829054682"
+    },
+    "database.propertyMenu.uniqueIdNext": {
+      "source": "1671b5b1f1b54ec5",
+      "output": "912cab3a5508988e"
+    },
+    "database.propertyMenu.uniqueIdPrefix": {
+      "source": "2d6e8f51097c4fde",
+      "output": "9f1d674f93c38d01"
+    },
+    "database.propertyMenu.uniqueIdPrefixPlaceholder": {
+      "source": "814c7e518a651a21",
+      "output": "09781644212b4c8d"
+    },
+    "database.propertyMenu.uniqueIdSettings": {
+      "source": "e7103af4089650af",
+      "output": "7cacfc645f3044ff"
+    },
     "database.propertyTypes.CHECKBOX": {
       "source": "d8624ded712e9b2e",
       "output": "29c556a4ec1d8334"
@@ -119135,6 +119431,10 @@
     "database.propertyTypes.TEXT": {
       "source": "71988c4d8e0803ba",
       "output": "5d07abcd8c8c6459"
+    },
+    "database.propertyTypes.UNIQUE_ID": {
+      "source": "648c360bfd72ea60",
+      "output": "8f6f7528e91df4f6"
     },
     "database.propertyTypes.UPDATED_BY": {
       "source": "ea4381fc2fb9f0c1",
@@ -123820,6 +124120,18 @@
       "source": "3812bc57fe08f67b",
       "output": "8a7afa1f0c0822f7"
     },
+    "errors.codes.database_unique_id_invalid": {
+      "source": "43033f3c62f3ef3a",
+      "output": "80ed9e100f0b75c3"
+    },
+    "errors.codes.database_unique_id_read_only": {
+      "source": "9e9c49c130474d54",
+      "output": "709fadbe4ab80c8c"
+    },
+    "errors.codes.database_unique_id_taken": {
+      "source": "754ac463eeb71f9d",
+      "output": "f784b58d17e01eca"
+    },
     "errors.codes.document_access_denied": {
       "source": "e84c5c50ecd18c20",
       "output": "e80f84b540028d89"
@@ -126659,6 +126971,34 @@
     "features.datenbank-einbettung.where": {
       "source": "e456b1328b880365",
       "output": "3d7eef33886ee100"
+    },
+    "features.datenbank-eindeutige-id.details.p1": {
+      "source": "82ca3f6e756f1aca",
+      "output": "7a63cd540e170ea4"
+    },
+    "features.datenbank-eindeutige-id.details.p2": {
+      "source": "0e5f6a732836ff77",
+      "output": "5ed7c456fd218975"
+    },
+    "features.datenbank-eindeutige-id.details.p3": {
+      "source": "f033d5a91cdec4b1",
+      "output": "daa042e1ae2f4261"
+    },
+    "features.datenbank-eindeutige-id.details.p4": {
+      "source": "b187a44806558e01",
+      "output": "ccd613847253a585"
+    },
+    "features.datenbank-eindeutige-id.summary": {
+      "source": "f037009aeebe7e34",
+      "output": "3dbea6f0c9b02c0c"
+    },
+    "features.datenbank-eindeutige-id.title": {
+      "source": "683c1a18ab8f3f5d",
+      "output": "7488d1cc841dd5c7"
+    },
+    "features.datenbank-eindeutige-id.where": {
+      "source": "45567d1dc1e08aab",
+      "output": "e229232ef4e0680d"
     },
     "features.datenbank-ki-spalten.details.p1": {
       "source": "27900abfd706a78b",
@@ -145894,6 +146234,10 @@
       "source": "71988c4d8e0803ba",
       "output": "5d07abcd8c8c6459"
     },
+    "database.addProperty.defaultNames.UNIQUE_ID": {
+      "source": "3843971dcfdee508",
+      "output": "3843971dcfdee508"
+    },
     "database.addProperty.defaultNames.UPDATED_BY": {
       "source": "ea4381fc2fb9f0c1",
       "output": "7745661055b3942c"
@@ -147154,6 +147498,26 @@
       "source": "f6b2ff39f540eb81",
       "output": "b6a0c0c469c5b62d"
     },
+    "database.propertyMenu.uniqueIdHint": {
+      "source": "01cb9c5439e3a08f",
+      "output": "e7336fcbf882ea21"
+    },
+    "database.propertyMenu.uniqueIdNext": {
+      "source": "1671b5b1f1b54ec5",
+      "output": "f6bd9d0bed61dada"
+    },
+    "database.propertyMenu.uniqueIdPrefix": {
+      "source": "2d6e8f51097c4fde",
+      "output": "fe7e9b75436a419e"
+    },
+    "database.propertyMenu.uniqueIdPrefixPlaceholder": {
+      "source": "814c7e518a651a21",
+      "output": "820b739c32ebfd2c"
+    },
+    "database.propertyMenu.uniqueIdSettings": {
+      "source": "e7103af4089650af",
+      "output": "44aa179f6a772b50"
+    },
     "database.propertyTypes.CHECKBOX": {
       "source": "d8624ded712e9b2e",
       "output": "c1155404fe3bcef3"
@@ -147213,6 +147577,10 @@
     "database.propertyTypes.TEXT": {
       "source": "71988c4d8e0803ba",
       "output": "5d07abcd8c8c6459"
+    },
+    "database.propertyTypes.UNIQUE_ID": {
+      "source": "648c360bfd72ea60",
+      "output": "9688f86361ebe4a2"
     },
     "database.propertyTypes.UPDATED_BY": {
       "source": "ea4381fc2fb9f0c1",
@@ -151898,6 +152266,18 @@
       "source": "3812bc57fe08f67b",
       "output": "21d287b8b14bb0bf"
     },
+    "errors.codes.database_unique_id_invalid": {
+      "source": "43033f3c62f3ef3a",
+      "output": "711238525ba7216b"
+    },
+    "errors.codes.database_unique_id_read_only": {
+      "source": "9e9c49c130474d54",
+      "output": "f56f8f7f061e36e0"
+    },
+    "errors.codes.database_unique_id_taken": {
+      "source": "754ac463eeb71f9d",
+      "output": "5a0d36c8619bf0cf"
+    },
     "errors.codes.document_access_denied": {
       "source": "e84c5c50ecd18c20",
       "output": "f90a1d8f361f6d97"
@@ -154737,6 +155117,34 @@
     "features.datenbank-einbettung.where": {
       "source": "e456b1328b880365",
       "output": "2cfbb7859739244f"
+    },
+    "features.datenbank-eindeutige-id.details.p1": {
+      "source": "82ca3f6e756f1aca",
+      "output": "1c29873e02fb4a61"
+    },
+    "features.datenbank-eindeutige-id.details.p2": {
+      "source": "0e5f6a732836ff77",
+      "output": "5272cea64a4b30f8"
+    },
+    "features.datenbank-eindeutige-id.details.p3": {
+      "source": "f033d5a91cdec4b1",
+      "output": "171f2ded4fe82864"
+    },
+    "features.datenbank-eindeutige-id.details.p4": {
+      "source": "b187a44806558e01",
+      "output": "b2c24f26d8123758"
+    },
+    "features.datenbank-eindeutige-id.summary": {
+      "source": "f037009aeebe7e34",
+      "output": "4c38f03dfdef7e28"
+    },
+    "features.datenbank-eindeutige-id.title": {
+      "source": "683c1a18ab8f3f5d",
+      "output": "a79ec315ac011e51"
+    },
+    "features.datenbank-eindeutige-id.where": {
+      "source": "45567d1dc1e08aab",
+      "output": "9369ec25f46fe5ac"
     },
     "features.datenbank-ki-spalten.details.p1": {
       "source": "27900abfd706a78b",
@@ -173972,6 +174380,10 @@
       "source": "71988c4d8e0803ba",
       "output": "6df3d6661c095ce7"
     },
+    "database.addProperty.defaultNames.UNIQUE_ID": {
+      "source": "3843971dcfdee508",
+      "output": "3843971dcfdee508"
+    },
     "database.addProperty.defaultNames.UPDATED_BY": {
       "source": "ea4381fc2fb9f0c1",
       "output": "416f8b3f3eaa70a4"
@@ -175232,6 +175644,26 @@
       "source": "f6b2ff39f540eb81",
       "output": "aef7cd5b2081351d"
     },
+    "database.propertyMenu.uniqueIdHint": {
+      "source": "01cb9c5439e3a08f",
+      "output": "9a1ccd867089b292"
+    },
+    "database.propertyMenu.uniqueIdNext": {
+      "source": "1671b5b1f1b54ec5",
+      "output": "f2e16aecb5ddd4b6"
+    },
+    "database.propertyMenu.uniqueIdPrefix": {
+      "source": "2d6e8f51097c4fde",
+      "output": "aa3156956c89b464"
+    },
+    "database.propertyMenu.uniqueIdPrefixPlaceholder": {
+      "source": "814c7e518a651a21",
+      "output": "471d5484ab02d133"
+    },
+    "database.propertyMenu.uniqueIdSettings": {
+      "source": "e7103af4089650af",
+      "output": "28009efbd7999fa9"
+    },
     "database.propertyTypes.CHECKBOX": {
       "source": "d8624ded712e9b2e",
       "output": "577731f8d7513360"
@@ -175291,6 +175723,10 @@
     "database.propertyTypes.TEXT": {
       "source": "71988c4d8e0803ba",
       "output": "6df3d6661c095ce7"
+    },
+    "database.propertyTypes.UNIQUE_ID": {
+      "source": "648c360bfd72ea60",
+      "output": "00a8ac9efe27381b"
     },
     "database.propertyTypes.UPDATED_BY": {
       "source": "ea4381fc2fb9f0c1",
@@ -179976,6 +180412,18 @@
       "source": "3812bc57fe08f67b",
       "output": "5ff598464567990c"
     },
+    "errors.codes.database_unique_id_invalid": {
+      "source": "43033f3c62f3ef3a",
+      "output": "099db94130090af3"
+    },
+    "errors.codes.database_unique_id_read_only": {
+      "source": "9e9c49c130474d54",
+      "output": "ed68f8556e924f07"
+    },
+    "errors.codes.database_unique_id_taken": {
+      "source": "754ac463eeb71f9d",
+      "output": "7dacffe822b89a1a"
+    },
     "errors.codes.document_access_denied": {
       "source": "e84c5c50ecd18c20",
       "output": "18797b037c2ca31a"
@@ -182815,6 +183263,34 @@
     "features.datenbank-einbettung.where": {
       "source": "e456b1328b880365",
       "output": "cbed23dfcb5e947f"
+    },
+    "features.datenbank-eindeutige-id.details.p1": {
+      "source": "82ca3f6e756f1aca",
+      "output": "091e90094cecf693"
+    },
+    "features.datenbank-eindeutige-id.details.p2": {
+      "source": "0e5f6a732836ff77",
+      "output": "64ea3ad9514375a9"
+    },
+    "features.datenbank-eindeutige-id.details.p3": {
+      "source": "f033d5a91cdec4b1",
+      "output": "e90289cdce9d8593"
+    },
+    "features.datenbank-eindeutige-id.details.p4": {
+      "source": "b187a44806558e01",
+      "output": "5d222e07ddd82be9"
+    },
+    "features.datenbank-eindeutige-id.summary": {
+      "source": "f037009aeebe7e34",
+      "output": "799b8e14435629ab"
+    },
+    "features.datenbank-eindeutige-id.title": {
+      "source": "683c1a18ab8f3f5d",
+      "output": "4ea4a6ae789f9b61"
+    },
+    "features.datenbank-eindeutige-id.where": {
+      "source": "45567d1dc1e08aab",
+      "output": "b39ecec8d91c3a6b"
     },
     "features.datenbank-ki-spalten.details.p1": {
       "source": "27900abfd706a78b",

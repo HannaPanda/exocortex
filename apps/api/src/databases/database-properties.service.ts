@@ -48,6 +48,12 @@ import {
   PENDING_PROPERTY_ID,
   toDerivedRef,
 } from './derived-properties';
+import {
+  numberExistingRows,
+  parseUniqueIdConfigRequest,
+  setNextUniqueId,
+  storedUniqueIdConfig,
+} from './unique-ids';
 
 const PROPERTY_INCLUDE = { options: true, ai: true } as const;
 
@@ -89,6 +95,7 @@ function toResponse(row: PropertyWithOptions): DatabaseProperty {
       .sort((a, b) => (a.orderKey < b.orderKey ? -1 : 1))
       .map(toOptionResponse),
     ai: row.ai === null ? null : toPropertyAiResponse(row.ai),
+    ...(row.type === 'UNIQUE_ID' ? { nextNumber: row.nextUniqueId ?? 1 } : {}),
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
   };
@@ -140,12 +147,17 @@ export class DatabasePropertiesService {
     const context = await this.requireCollection(input.collectionDocumentId, input.userId);
     assertPolicy(canManageDatabaseSchema(context.role, context.document));
 
-    const config = await this.resolveConfigForType({
-      type: input.request.type,
-      config: input.request.config,
-      collectionDocumentId: input.collectionDocumentId,
-      workspaceId: context.workspaceId,
-    });
+    const uniqueId =
+      input.request.type === 'UNIQUE_ID' ? parseUniqueIdConfigRequest(input.request.config) : null;
+    const config =
+      uniqueId === null
+        ? await this.resolveConfigForType({
+            type: input.request.type,
+            config: input.request.config,
+            collectionDocumentId: input.collectionDocumentId,
+            workspaceId: context.workspaceId,
+          })
+        : storedUniqueIdConfig(null, uniqueId);
 
     // Validated as if it already existed, so a formula that does not compile
     // is a refused request rather than a column the table cannot render.
@@ -167,16 +179,32 @@ export class DatabasePropertiesService {
       nullMeans: 'end',
     });
 
-    const created = await this.prisma.databaseProperty.create({
-      data: {
-        documentId: input.collectionDocumentId,
-        type: input.request.type,
-        name: input.request.name,
-        orderKey,
-        ...(config === null ? {} : { config: config as Prisma.InputJsonValue }),
-      },
-      include: PROPERTY_INCLUDE,
-    });
+    const data = {
+      documentId: input.collectionDocumentId,
+      type: input.request.type,
+      name: input.request.name,
+      orderKey,
+      ...(config === null ? {} : { config: config as Prisma.InputJsonValue }),
+    };
+    const created =
+      uniqueId === null
+        ? await this.prisma.databaseProperty.create({ data, include: PROPERTY_INCLUDE })
+        : await this.prisma.$transaction(async (tx) => {
+            // The rows the database already has are numbered in the order they
+            // were created (issue #339), in the transaction that adds the column.
+            const property = await tx.databaseProperty.create({
+              data: { ...data, nextUniqueId: uniqueId.startAt ?? 1 },
+            });
+            await numberExistingRows(tx, {
+              collectionDocumentId: input.collectionDocumentId,
+              propertyId: property.id,
+              startAt: uniqueId.startAt ?? 1,
+            });
+            return tx.databaseProperty.findUniqueOrThrow({
+              where: { id: property.id },
+              include: PROPERTY_INCLUDE,
+            });
+          });
 
     await this.realtime.emit(
       'database.property.changed',
@@ -207,15 +235,23 @@ export class DatabasePropertiesService {
       );
     }
 
+    // A UNIQUE_ID column's config is its prefix, and a `startAt` beside it
+    // moves the counter (issue #339).
+    const uniqueId =
+      property.type === 'UNIQUE_ID' && input.request.config !== undefined
+        ? parseUniqueIdConfigRequest(input.request.config)
+        : null;
     const nextConfig =
       input.request.config === undefined
         ? (property.config as Record<string, unknown> | null)
-        : await this.resolveConfigForType({
-            type: property.type,
-            config: input.request.config,
-            collectionDocumentId: property.documentId,
-            workspaceId: context.workspaceId,
-          });
+        : uniqueId !== null
+          ? { ...storedUniqueIdConfig(property.config as Record<string, unknown> | null, uniqueId) }
+          : await this.resolveConfigForType({
+              type: property.type,
+              config: input.request.config,
+              collectionDocumentId: property.documentId,
+              workspaceId: context.workspaceId,
+            });
     const nextName = input.request.name ?? property.name;
 
     // A rename reaches the formulas that spell the old name out, before the
@@ -244,6 +280,9 @@ export class DatabasePropertiesService {
           where: { id: rewrite.id },
           data: { config: (rewrite.config ?? {}) as Prisma.InputJsonValue },
         });
+      }
+      if (uniqueId?.startAt !== undefined) {
+        await setNextUniqueId(tx, { propertyId: input.propertyId, startAt: uniqueId.startAt });
       }
       return tx.databaseProperty.update({
         where: { id: input.propertyId },

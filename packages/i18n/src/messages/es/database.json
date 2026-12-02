@@ -17,7 +17,8 @@
     "UPDATED_BY": "Editado por última vez por",
     "RELATION": "Relación",
     "ROLLUP": "Rollup",
-    "FORMULA": "Fórmula"
+    "FORMULA": "Fórmula",
+    "UNIQUE_ID": "ID única"
   },
   "optionColors": {
     "gray": "Gris",
@@ -213,11 +214,17 @@
       "UPDATED_BY": "Editado por última vez por",
       "RELATION": "Relación",
       "ROLLUP": "Rollup",
-      "FORMULA": "Fórmula"
+      "FORMULA": "Fórmula",
+      "UNIQUE_ID": "ID"
     },
     "numberedName": "{name} {number}"
   },
   "propertyMenu": {
+    "uniqueIdSettings": "Prefijo y número",
+    "uniqueIdPrefix": "Prefijo",
+    "uniqueIdPrefixPlaceholder": "p. ej., DA",
+    "uniqueIdNext": "Siguiente número",
+    "uniqueIdHint": "La siguiente fila recibirá {example}. El número se mantendrá siempre por encima del valor más alto ya asignado.",
     "rename": "Cambiar nombre",
     "moveLeft": "Mover a la izquierda",
     "moveRight": "Mover a la derecha",

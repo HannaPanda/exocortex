@@ -170,6 +170,13 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
     tools: ['exo_workspace_members'],
   }),
   defineFeature({
+    id: 'datenbank-eindeutige-id',
+    area: 'datenbanken',
+    since: '2026-12-02',
+    references: ['#339'],
+    ui: {},
+  }),
+  defineFeature({
     id: 'agenten-datei-hochladen',
     area: 'dateien',
     since: '2026-09-25',

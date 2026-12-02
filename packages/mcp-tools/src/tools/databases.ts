@@ -39,7 +39,7 @@ import {
 } from '../local-schemas.js';
 import { type AnyToolDefinition, defineTool } from '../tool.js';
 
-import { cellColumnsOf, formatRow, formatRowCell } from './database-cells.js';
+import { cellColumnsOf, describeProperty, formatRow, formatRowCell } from './database-cells.js';
 import { ICON_COLOR_DESCRIPTION, ICON_DESCRIPTION } from './pages.js';
 
 /**
@@ -65,6 +65,7 @@ const PROPERTY_CONFIG_DESCRIPTION = [
   'ROLLUP: { "relationPropertyId": "<id der Verknüpfungsspalte>", "targetPropertyId": "<id einer Spalte der Ziel-Datenbank oder null>", "aggregate": "count|count_unique|count_not_empty|sum|average|min|max|earliest|latest" }.',
   "FORMULA: { \"expression\": \"if(prop('Menge') > 0; prop('Preis') * prop('Menge'); 0)\" }.",
   'DATE: { "includeTime": false, "isRange": false, "timeZone": null }.',
+  'UNIQUE_ID (fortlaufende Nummer je Zeile, vergibt die Datenbank selbst): { "prefix": "DA", "startAt": 1 }. prefix ohne Bindestrich, Anzeige "DA-123"; startAt ist die Nummer der nächsten Zeile und wird nie unter die höchste vergebene Nummer plus eins gesetzt, bestehende Zeilen werden beim Anlegen der Spalte in Anlage-Reihenfolge nummeriert.',
   'Bei allen anderen Typen weglassen.',
 ].join(' ');
 
@@ -168,15 +169,7 @@ export const databaseSchemaTool: AnyToolDefinition = defineTool({
         responseSchema: databaseViewListResponseSchema,
       }),
     ]);
-    // A column with an AI instruction says so (issue #237): it is what
-    // exo_database_ai_fill_start can fill.
-    const propertyLines = properties.properties.map(
-      (p) =>
-        `- ${p.name} (${p.type}, id: ${p.id})` +
-        (p.ai === null || p.ai === undefined
-          ? ''
-          : `, KI-Anweisung: ${p.ai.preset}, automatisch: ${p.ai.autoFill}`),
-    );
+    const propertyLines = properties.properties.map(describeProperty);
     const viewLines = views.views.map((v) => `- ${v.name} (${v.type}, id: ${v.id})`);
     const text = [
       `Zeilen: ${detail.rowCount ?? 0}`,
@@ -604,7 +597,7 @@ const databaseRowCreateInputSchema = z
 export const databaseRowCreateTool: AnyToolDefinition = defineTool({
   name: 'exo_database_row_create',
   description:
-    'Legt eine neue Zeile in einer Datenbank an. Ein Datumswert ist normalerweise ein ISO-String; ist die Eigenschaft ein Zeitraum (isRange), dann { start, end, allDay }. Ein ganzer Tag ist "2026-11-26", ein Zeitpunkt trägt seine Zone: "2026-11-26T12:00:00+01:00" oder "2026-11-26T11:00:00Z". Ohne Zone gilt die Zeitzone der Spalte (config.timeZone), und hat die Spalte keine, UTC.',
+    'Legt eine neue Zeile in einer Datenbank an. Eine Eindeutige-ID-Spalte (UNIQUE_ID) bekommt automatisch die nächste Nummer; beim Import lässt sich die bisherige Nummer mitgeben (Zahl oder "DA-123" mit dem Präfix der Spalte), eine schon vergebene wird mit database_unique_id_taken abgelehnt, ohne dass eine Zeile entsteht. Ein Datumswert ist normalerweise ein ISO-String; ist die Eigenschaft ein Zeitraum (isRange), dann { start, end, allDay }. Ein ganzer Tag ist "2026-11-26", ein Zeitpunkt trägt seine Zone: "2026-11-26T12:00:00+01:00" oder "2026-11-26T11:00:00Z". Ohne Zone gilt die Zeitzone der Spalte (config.timeZone), und hat die Spalte keine, UTC.',
   inputSchema: databaseRowCreateInputSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'databases',
@@ -632,7 +625,7 @@ const databaseRowUpdateInputSchema = z
 export const databaseRowUpdateTool: AnyToolDefinition = defineTool({
   name: 'exo_database_row_update',
   description:
-    'Aktualisiert einzelne Spaltenwerte einer Zeile. Eine Personen-Spalte (PERSON) ist eine Liste von userIds ' +
+    'Aktualisiert einzelne Spaltenwerte einer Zeile. Eine Eindeutige-ID-Spalte (UNIQUE_ID) ist hier nicht schreibbar. Eine Personen-Spalte (PERSON) ist eine Liste von userIds ' +
     'aus exo_workspace_members; hinzufügen lassen sich nur Mitglieder, wer schon drinsteht, darf bleiben. ' +
     'Eine Dateien-Spalte (FILES) ist eine Liste von Anhangs-Kennungen: ' +
     'entfernen und umsortieren geht hier, eine neue Datei kommt mit exo_attachment_upload, ' +

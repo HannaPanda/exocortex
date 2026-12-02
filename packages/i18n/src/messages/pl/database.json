@@ -17,7 +17,8 @@
     "UPDATED_BY": "Ostatnio edytowane przez",
     "RELATION": "Relacja",
     "ROLLUP": "Rollup",
-    "FORMULA": "Formuła"
+    "FORMULA": "Formuła",
+    "UNIQUE_ID": "Unikalny identyfikator"
   },
   "optionColors": {
     "gray": "Szary",
@@ -213,11 +214,17 @@
       "UPDATED_BY": "Ostatnio zmodyfikowane przez",
       "RELATION": "Relacja",
       "ROLLUP": "Rollup",
-      "FORMULA": "Formuła"
+      "FORMULA": "Formuła",
+      "UNIQUE_ID": "ID"
     },
     "numberedName": "{name} {number}"
   },
   "propertyMenu": {
+    "uniqueIdSettings": "Prefiks i numer",
+    "uniqueIdPrefix": "Prefiks",
+    "uniqueIdPrefixPlaceholder": "np. DA",
+    "uniqueIdNext": "Następny numer",
+    "uniqueIdHint": "Następny wiersz otrzyma {example}. Ten numer zawsze pozostaje wyższy niż najwyższy dotychczas nadany.",
     "rename": "Zmień nazwę",
     "moveLeft": "W lewo",
     "moveRight": "W prawo",

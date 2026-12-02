@@ -5,6 +5,8 @@ import {
   type DatabaseFilterGroup,
   type DatabasePropertyType,
   type DatabaseSort,
+  parseUniqueIdPropertyConfig,
+  parseUniqueIdValue,
 } from '@exocortex/contracts';
 
 import { Prisma, type PrismaClient } from './client';
@@ -159,11 +161,35 @@ function compileOverlapsCondition(property: DatabasePropertyRef, value: unknown)
   )`;
 }
 
-function compileCondition(
+/**
+ * A UNIQUE_ID condition names its number, or the id as it reads ("DA-123"),
+ * which is turned into the number here (issue #339): the column compares
+ * numbers, so `greater_than` and the sort agree.
+ */
+function uniqueIdCondition(
   condition: DatabaseFilterCondition,
+  property: DatabasePropertyRef,
+): DatabaseFilterCondition {
+  if (condition.value === undefined || typeof condition.value === 'number') return condition;
+  const value = parseUniqueIdValue(
+    parseUniqueIdPropertyConfig(property.config).prefix,
+    condition.value,
+  );
+  if (value === null) {
+    throw new InvalidDatabaseFilterError(
+      `A UNIQUE_ID condition expects a number or an id like "PREFIX-123"`,
+    );
+  }
+  return { ...condition, value };
+}
+
+function compileCondition(
+  rawCondition: DatabaseFilterCondition,
   scope: DatabaseQueryScope,
 ): Prisma.Sql {
-  const property = resolveProperty(condition.propertyId, scope);
+  const property = resolveProperty(rawCondition.propertyId, scope);
+  const condition =
+    property.type === 'UNIQUE_ID' ? uniqueIdCondition(rawCondition, property) : rawCondition;
   const valueRef = valueExpressionFor(property, scope);
   const isArrayValued = ARRAY_VALUED_TYPES.has(property.type);
 

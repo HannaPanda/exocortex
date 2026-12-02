@@ -9,7 +9,7 @@ import {
   type DatabasePropertyType,
   IMPLEMENTED_PROPERTY_TYPES,
 } from '@exocortex/contracts';
-import { createPrismaClient, type PrismaClient } from '@exocortex/database';
+import { createPrismaClient, PostgresSearchAdapter, type PrismaClient } from '@exocortex/database';
 import { findUnreferencedPropertyFiles } from '@exocortex/database';
 import { createLogger, type Logger } from '@exocortex/logger';
 import { QueueRegistry, testQueuePrefix } from '@exocortex/queue';
@@ -1889,5 +1889,177 @@ describe('people in a PERSON cell (issue #314)', () => {
     });
     // "Guest" before "Owner".
     expect(sorted.rows.map((row) => row.document.id)).toEqual([second.document.id, rowId]);
+  });
+});
+
+describe('numbering rows in a UNIQUE_ID column (issue #339)', () => {
+  async function numbers(propertyId: string): Promise<Map<string, number>> {
+    const values = await prisma.documentPropertyValue.findMany({ where: { propertyId } });
+    return new Map(values.map((value) => [value.documentId, Number(value.numberValue)]));
+  }
+
+  async function createRow(collectionId: string, title: string) {
+    return rows.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: { title, values: [] },
+      correlationId,
+    });
+  }
+
+  it('numbers the rows already there in creation order, then every new one', async () => {
+    const collectionId = await createCollection('Archiv');
+    const first = await createRow(collectionId, 'Erste');
+    const second = await createRow(collectionId, 'Zweite');
+    const property = await properties.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: { type: 'UNIQUE_ID', name: 'ID', config: { prefix: 'DA', startAt: 100 } },
+      correlationId,
+    });
+    expect(property.config).toEqual({ prefix: 'DA' });
+    expect(property.nextNumber).toBe(102);
+
+    const given = await numbers(property.id);
+    expect(given.get(first.document.id)).toBe(100);
+    expect(given.get(second.document.id)).toBe(101);
+
+    // Created at the same moment, still no number twice.
+    const burst = await Promise.all(
+      Array.from({ length: 8 }, (_, index) => createRow(collectionId, `Schnell ${index}`)),
+    );
+    const burstNumbers = burst.map(
+      (row) => row.values.find((value) => value.propertyId === property.id)?.value,
+    );
+    expect(new Set(burstNumbers).size).toBe(8);
+    expect([...burstNumbers].sort((a, b) => Number(a) - Number(b))).toEqual([
+      102, 103, 104, 105, 106, 107, 108, 109,
+    ]);
+  });
+
+  it('is read-only, except for an import naming a number nobody holds', async () => {
+    const collectionId = await createCollection('Import');
+    const propertyId = await createProperty(collectionId, 'UNIQUE_ID', 'ID', { prefix: 'DA' });
+    const row = await createRow(collectionId, 'Neu');
+    expect(row.values.find((value) => value.propertyId === propertyId)?.value).toBe(1);
+
+    await expect(
+      rows.updateValues({
+        rowId: row.document.id,
+        userId: ownerId,
+        request: { values: [{ propertyId, value: 5 }] },
+        correlationId,
+      }),
+    ).rejects.toMatchObject({ code: 'database_unique_id_read_only' });
+
+    const imported = await rows.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: { title: 'Alt', values: [{ propertyId, value: 'DA-500' }] },
+      correlationId,
+    });
+    expect(imported.values.find((value) => value.propertyId === propertyId)?.value).toBe(500);
+
+    const before = await prisma.document.count({ where: { parentId: collectionId } });
+    await expect(
+      rows.create({
+        collectionDocumentId: collectionId,
+        userId: ownerId,
+        request: { title: 'Doppelt', values: [{ propertyId, value: 500 }] },
+        correlationId,
+      }),
+    ).rejects.toMatchObject({ code: 'database_unique_id_taken' });
+    expect(await prisma.document.count({ where: { parentId: collectionId } })).toBe(before);
+
+    await expect(
+      rows.create({
+        collectionDocumentId: collectionId,
+        userId: ownerId,
+        request: { title: 'Falsch', values: [{ propertyId, value: 'XY-7' }] },
+        correlationId,
+      }),
+    ).rejects.toMatchObject({ code: 'database_unique_id_invalid' });
+
+    // The counter runs on behind the highest number.
+    const next = await createRow(collectionId, 'Danach');
+    expect(next.values.find((value) => value.propertyId === propertyId)?.value).toBe(501);
+
+    // A start below what is given is lifted above it.
+    const updated = await properties.update({
+      propertyId,
+      userId: ownerId,
+      request: { config: { startAt: 10 } },
+      correlationId,
+    });
+    expect(updated.nextNumber).toBe(502);
+    expect(updated.config).toEqual({ prefix: 'DA' });
+  });
+
+  it('sorts and filters by number, and the search finds "DA-123"', async () => {
+    const collectionId = await createCollection('Sortiert');
+    const propertyId = await createProperty(collectionId, 'UNIQUE_ID', 'ID', {
+      prefix: 'DA',
+      startAt: 122,
+    });
+    const rowsCreated = [];
+    for (const title of ['A', 'B', 'C']) rowsCreated.push(await createRow(collectionId, title));
+    const target = rowsCreated[1]!;
+
+    const sorted = await rows.query({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: { sorts: [{ propertyId, direction: 'desc' }], limit: 20 },
+    });
+    expect(sorted.rows.map((row) => row.document.title)).toEqual(['C', 'B', 'A']);
+
+    const filtered = await rows.query({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: {
+        filters: {
+          combinator: 'and',
+          conditions: [{ propertyId, operator: 'equals', value: 'DA-123' }],
+        },
+        limit: 20,
+      },
+    });
+    expect(filtered.rows.map((row) => row.document.id)).toEqual([target.document.id]);
+
+    await prisma.documentSearchIndex.create({
+      data: {
+        documentId: target.document.id,
+        workspaceId,
+        title: target.document.title,
+        plainText: '',
+      },
+    });
+    const search = new PostgresSearchAdapter(prisma);
+    for (const query of ['DA-123', 'da 123', 'da123']) {
+      const hits = await search.search({ workspaceId, query, limit: 10, includeArchived: false });
+      expect(hits[0]?.documentId).toBe(target.document.id);
+    }
+    const none = await search.search({
+      workspaceId,
+      query: 'XY-123',
+      limit: 10,
+      includeArchived: false,
+    });
+    expect(none.map((hit) => hit.documentId)).not.toContain(target.document.id);
+  });
+
+  it('gives a row moved into another database the next number there', async () => {
+    const from = await createCollection('Von');
+    const to = await createCollection('Nach');
+    const fromId = await createProperty(from, 'UNIQUE_ID', 'ID');
+    const toId = await createProperty(to, 'UNIQUE_ID', 'Nr', { startAt: 40 });
+    const row = await createRow(from, 'Wandert');
+    await documents.move({
+      documentId: row.document.id,
+      userId: ownerId,
+      request: { parentId: to },
+      correlationId,
+    });
+    expect((await numbers(toId)).get(row.document.id)).toBe(40);
+    expect((await numbers(fromId)).get(row.document.id)).toBe(1);
   });
 });

@@ -737,6 +737,17 @@
     },
     "where": "Komórka kolumny osób, w tabeli lub u góry strony wiersza."
   },
+  "datenbank-eindeutige-id": {
+    "title": "Kolejne numerowanie wierszy w bazie danych",
+    "summary": "Kolumna typu „Unikalny identyfikator” automatycznie nadaje każdemu wierszowi kolejny numer, opcjonalnie z prefiksem, np. „DA-123”. Numeru nie da się zmienić ręcznie, a wyszukiwarka pozwala odnaleźć wiersz za jego pomocą.",
+    "details": {
+      "p1": "Dodaj w nagłówku tabeli kolumnę „Unikalny identyfikator”, klikając „+”. Istniejące wiersze otrzymają numery w kolejności ich utworzenia, a każdy nowy wiersz – kolejny. Nawet jeśli kilka wierszy powstanie w tym samym momencie, żaden numer nie przypada dwóm wierszom, ponieważ licznikiem zarządza sama baza danych.",
+      "p2": "W menu kolumny w sekcji „Prefiks i numer” możesz ustawić prefiks (np. „DA”, wyświetlany jako „DA-123”) oraz kolejny numer startowy. Nie może być on mniejszy niż najwyższy dotychczas nadany numer powiększony o jeden. Skopiowany wiersz oraz wiersz utworzony z szablonu otrzymują nowy numer, nigdy stary. Po przeniesieniu wiersza do innej bazy danych otrzymuje on w niej kolejny numer, a jego stary numer nie jest nadawany ponownie.",
+      "p3": "Kolumnę można sortować (na przykład nowe wpisy na górze) i filtrować, a wyszukiwarka znajdzie wiersz po wpisaniu jego identyfikatora, na przykład „DA-123”.",
+      "p4": "Agenci tworzą kolumnę za pomocą exo_database_property_create (typ UNIQUE_ID, config z prefix i startAt) i modyfikują ją za pomocą exo_database_property_update. Podczas importu exo_database_row_create przekazuje dotychczasowy numer; już przypisany numer zostanie odrzucony bez utworzenia wiersza, a licznik będzie kontynuować od wartości wyższej niż najwyższy numer."
+    },
+    "where": "W nagłówku tabeli w bazie danych za pomocą „+”, a potem w menu kolumny."
+  },
   "agenten-bilder-ansehen": {
     "title": "Agenci przeglądają obrazy i pobierają pliki",
     "summary": "Agent może pobrać załącznik graficzny jako prawdziwy obraz i go obejrzeć, na przykład zrzut ekranu lub porównanie przed i po. Inne pliki, takie jak PDF-y, pobiera przez adres URL ważny przez dziesięć minut i dokładnie na jedno użycie.",

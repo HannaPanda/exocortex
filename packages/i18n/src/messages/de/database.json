@@ -17,7 +17,8 @@
     "UPDATED_BY": "Zuletzt bearbeitet von",
     "RELATION": "Verknüpfung",
     "ROLLUP": "Rollup",
-    "FORMULA": "Formel"
+    "FORMULA": "Formel",
+    "UNIQUE_ID": "Eindeutige ID"
   },
   "optionColors": {
     "gray": "Grau",
@@ -213,11 +214,17 @@
       "UPDATED_BY": "Zuletzt bearbeitet von",
       "RELATION": "Verknüpfung",
       "ROLLUP": "Rollup",
-      "FORMULA": "Formel"
+      "FORMULA": "Formel",
+      "UNIQUE_ID": "ID"
     },
     "numberedName": "{name} {number}"
   },
   "propertyMenu": {
+    "uniqueIdSettings": "Präfix und Nummer",
+    "uniqueIdPrefix": "Präfix",
+    "uniqueIdPrefixPlaceholder": "z. B. DA",
+    "uniqueIdNext": "Nächste Nummer",
+    "uniqueIdHint": "Die nächste Zeile bekommt {example}. Die Nummer bleibt immer über der höchsten schon vergebenen.",
     "rename": "Umbenennen",
     "moveLeft": "Nach links",
     "moveRight": "Nach rechts",

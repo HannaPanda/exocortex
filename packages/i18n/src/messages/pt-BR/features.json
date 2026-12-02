@@ -737,6 +737,17 @@
     },
     "where": "Uma célula de uma coluna de pessoas, na tabela ou no topo da página de uma linha."
   },
+  "datenbank-eindeutige-id": {
+    "title": "Numerar linhas de um banco de dados sequencialmente",
+    "summary": "Uma coluna do tipo „ID exclusivo” atribui automaticamente o próximo número a cada linha, opcionalmente com um prefixo como „DA-123”. O número não pode ser alterado manualmente e a busca encontra a linha através dele.",
+    "details": {
+      "p1": "Adicione uma coluna „ID exclusivo” no cabeçalho da tabela pelo „+”. As linhas já existentes recebem números na ordem em que foram criadas, e cada nova linha recebe o próximo. Mesmo que várias linhas sejam criadas no mesmo momento, nenhum número é atribuído a duas linhas, pois o próprio banco de dados faz a contagem.",
+      "p2": "No menu da coluna, em „Prefixo e número”, você define um prefixo (como „DA”, exibido como „DA-123”) e o número com o qual continuar. Ele nunca será menor que o maior número já atribuído mais um. Uma linha copiada e uma linha criada a partir de um modelo recebem um novo número, nunca o antigo. Se uma linha for movida para outro banco de dados, ela receberá o próximo número de lá, e seu número antigo não será reutilizado.",
+      "p3": "A coluna pode ser ordenada (por exemplo, novos registros no topo) e filtrada, e a busca encontra uma linha quando você digita seu ID, como „DA-123”.",
+      "p4": "Agentes criam a coluna com exo_database_property_create (tipo UNIQUE_ID, config com prefix e startAt) e a alteram com exo_database_property_update. Na importação, exo_database_row_create envia o número anterior; um número já atribuído é rejeitado sem que a linha seja criada, e o contador continua a partir do maior número."
+    },
+    "where": "No cabeçalho da tabela de um banco de dados pelo „+”, e depois no menu da coluna."
+  },
   "agenten-bilder-ansehen": {
     "title": "Agentes visualizam imagens e baixam arquivos",
     "summary": "Um agente pode obter um anexo de imagem como uma imagem real e visualizá-lo, por exemplo, uma captura de tela ou uma comparação de antes e depois. Outros arquivos, como PDFs, ele baixa por meio de um endereço de download que vale por dez minutos e apenas uma vez.",

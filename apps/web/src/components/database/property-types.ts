@@ -65,11 +65,16 @@ export function useDefaultPropertyName(): (
 /** Property types a user can add today. */
 export const CREATABLE_PROPERTY_TYPES = IMPLEMENTED_PROPERTY_TYPES;
 
+/**
+ * Shown and never edited in a cell. A UNIQUE_ID is stored, but its number is
+ * given by the database (issue #339), so for a person it reads like these.
+ */
 export const COMPUTED_PROPERTY_TYPES = new Set<DatabasePropertyType>([
   'CREATED_TIME',
   'UPDATED_TIME',
   'CREATED_BY',
   'UPDATED_BY',
+  'UNIQUE_ID',
 ]);
 
 /** Computed by the query engine from other rows: shown, never edited in a cell. */
@@ -169,7 +174,7 @@ export function useFilterWording(people: readonly WorkspacePerson[] | null = nul
 
 /** Which filter operators make sense for a given property type, in menu order. */
 export function operatorsForType(type: DatabasePropertyType): DatabaseFilterOperator[] {
-  if (type === 'NUMBER' || type === 'ROLLUP')
+  if (type === 'NUMBER' || type === 'ROLLUP' || type === 'UNIQUE_ID')
     return ['equals', 'not_equals', 'greater_than', 'less_than', 'is_empty', 'is_not_empty'];
   // A formula answers a number, a text, a date or a yes/no depending on what
   // it says, and only the server knows which. The full list is offered rather

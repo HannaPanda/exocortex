@@ -737,6 +737,17 @@
     },
     "where": "Una cella di una colonna di tipo persona, nella tabella o in cima alla pagina di una riga."
   },
+  "datenbank-eindeutige-id": {
+    "title": "Numerare in sequenza le righe di un database",
+    "summary": "Una colonna di tipo «ID univoco» assegna automaticamente a ogni riga il numero successivo, se desideri con un prefisso come «DA-123». Il numero non può essere modificato manualmente e la ricerca trova la riga tramite di esso.",
+    "details": {
+      "p1": "Aggiungi nell’intestazione della tabella una colonna «ID univoco» tramite «+». Le righe già esistenti ricevono i numeri nell’ordine in cui sono state create, e ogni nuova riga riceve quello successivo. Anche se vengono create più righe nello stesso momento, nessun numero viene assegnato a due righe, poiché è il database stesso a tenere il conteggio.",
+      "p2": "Nel menu della colonna puoi impostare, sotto «Prefisso e numero», un prefisso (ad esempio «DA», visualizzato come «DA-123») e il numero da cui proseguire. Non potrà mai essere inferiore al numero più alto già assegnato più uno. Una riga copiata e una riga creata da un modello ricevono un nuovo numero, mai quello precedente. Se una riga viene spostata in un altro database, riceve il numero successivo di quest’ultimo e il suo vecchio numero non viene riassegnato.",
+      "p3": "La colonna può essere ordinata (ad esempio per mostrare le nuove voci in alto) e filtrata, e la ricerca trova una riga se ne inserisci l’ID, come «DA-123».",
+      "p4": "Gli agenti creano la colonna con exo_database_property_create (tipo UNIQUE_ID, config con prefix e startAt) e la modificano con exo_database_property_update. Durante l’importazione, exo_database_row_create include il numero precedente; se è già stato assegnato viene rifiutato senza creare la riga, e il contatore prosegue poi oltre il numero più alto."
+    },
+    "where": "Nell’intestazione della tabella di un database tramite «+», successivamente nel menu della colonna."
+  },
   "agenten-bilder-ansehen": {
     "title": "Gli agenti guardano le immagini e scaricano i file",
     "summary": "Un agente può recuperare un allegato immagine come immagine reale e visualizzarlo, ad esempio uno screenshot o un confronto prima e dopo. Altri file, come i PDF, vengono recuperati tramite un indirizzo di download valido per dieci minuti e utilizzabile una sola volta.",

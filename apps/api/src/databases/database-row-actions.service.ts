@@ -139,7 +139,11 @@ export class DatabaseRowActionsService {
         where: { documentId: input.rowId },
         select: { yjsState: true },
       }),
-      this.prisma.documentPropertyValue.findMany({ where: { documentId: input.rowId } }),
+      // Never a UNIQUE_ID value: the copy got its own number from the
+      // database when it was created (issue #339).
+      this.prisma.documentPropertyValue.findMany({
+        where: { documentId: input.rowId, property: { type: { not: 'UNIQUE_ID' } } },
+      }),
     ]);
     if (content === null) throw AppError.notFound('Document content');
 

@@ -737,6 +737,17 @@
     },
     "where": "Une cellule d’une colonne Personnes, dans le tableau ou en haut de la page d’une ligne."
   },
+  "datenbank-eindeutige-id": {
+    "title": "Numéroter les lignes d’une base de données de manière séquentielle",
+    "summary": "Une colonne de type « Identifiant unique » attribue automatiquement à chaque ligne le numéro suivant, avec un préfixe facultatif comme « DA-123 ». Ce numéro ne peut pas être modifié manuellement, et la recherche permet de retrouver la ligne grâce à lui.",
+    "details": {
+      "p1": "Ajoute une colonne « Identifiant unique » dans l’en-tête du tableau via « + ». Les lignes existantes reçoivent des numéros dans leur ordre de création, et chaque nouvelle ligne obtient le suivant. Même si plusieurs lignes sont créées au même instant, aucun numéro n’est attribué à deux lignes, car la base de données assure elle-même le décompte.",
+      "p2": "Dans le menu de la colonne, sous « Préfixe et numéro », définis un préfixe (par exemple « DA », affiché sous la forme « DA-123 ») ainsi que le numéro suivant. Ce numéro ne peut jamais être inférieur au numéro le plus élevé déjà attribué plus un. Une ligne dupliquée ou issue d’un modèle reçoit un nouveau numéro, jamais l’ancien. Si une ligne est déplacée vers une autre base de données, elle y reçoit le numéro suivant de celle-ci, et son ancien numéro n’est pas réattribué.",
+      "p3": "La colonne peut être triée (par exemple pour afficher les nouvelles entrées en haut) et filtrée, et la recherche retrouve une ligne si tu saisis son identifiant, comme « DA-123 ».",
+      "p4": "Les agents créent la colonne avec exo_database_property_create (type UNIQUE_ID, config avec prefix et startAt) et la modifient avec exo_database_property_update. Lors d’un import, exo_database_row_create transmet le numéro existant ; un numéro déjà attribué est rejeté sans créer de ligne, et le compteur continue ensuite après le numéro le plus élevé."
+    },
+    "where": "Dans l’en-tête de tableau d’une base de données via « + », puis dans le menu de la colonne."
+  },
   "agenten-bilder-ansehen": {
     "title": "Les agents examinent des images et récupèrent des fichiers",
     "summary": "Un agent peut récupérer une pièce jointe image sous forme d’image réelle et la regarder, par exemple une capture d’écran ou une comparaison avant/après. Il récupère les autres fichiers tels que les PDF via une URL de téléchargement valable dix minutes et une seule fois.",

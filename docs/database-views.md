@@ -752,6 +752,49 @@ created or last changed a row, read-only.
   name for `contains`/`not_contains` and names the person on the chip; the
   stored condition is still the user id.
 
+## Numbering rows: UNIQUE_ID
+
+Issue #339. A UNIQUE_ID column gives every row of its database the next
+number, shown with an optional prefix as "DA-123" (`formatUniqueId` in
+`packages/contracts/src/database-views.ts`). The number is stored in
+`numberValue`, so sorting, the numeric filter operators and a formula's
+`prop()` treat it as a number; the prefix is the column's whole `config`.
+
+- **The database hands the numbers out.** The trigger
+  `document_assign_unique_ids` (migration `20261202000000_database_unique_id`)
+  fires when a `PAGE` is inserted under a database or its `parentId` changes,
+  and for each UNIQUE_ID column the row holds no value of yet it advances
+  `database_property.nextUniqueId` with an UPDATE and stores the old value.
+  That UPDATE holds the column's row, so it is the lock every number is given
+  under: rows created at the same moment never share one, whichever path
+  created them (row create, duplicate, template, move).
+- **Adding the column numbers the rows already there**, in creation order
+  from `startAt` (default 1), inside the transaction that creates it, with the
+  database row locked `FOR UPDATE` so a row created meanwhile waits on its
+  foreign key and then finds the column (`numberExistingRows` in
+  `apps/api/src/databases/unique-ids.ts`).
+- **The counter never goes back.** `config.startAt` on a create or update is
+  an instruction, not stored: the counter becomes the larger of it and the
+  highest number given plus one. The response carries the counter as
+  `nextNumber`. Deleted and trashed rows keep their numbers, so a number is
+  never given twice.
+- **Read-only, except for an import.** `PATCH …/values` and the batch route
+  refuse a UNIQUE_ID value (`database_unique_id_read_only`). Creating a row
+  may name one (a number or "DA-123"), which replaces the number the trigger
+  just gave; a number another row holds is refused
+  (`database_unique_id_taken`) before the row is created, and again under the
+  counter's lock. The counter then moves behind it.
+- **Copies get a new number.** Duplicating a row and using a template copy
+  every value except UNIQUE_ID ones; the trigger has numbered the copy.
+- **Moving a row** into another database gives it that database's next
+  number; the number it had in the old one stays on the row (a value of a
+  column it no longer belongs to) and is not reused, so moving it back brings
+  the old number back.
+- **Search.** `keywordMatchSql` in `packages/database/src/search.ts` reads a
+  query shaped like an id ("DA-123", "da 123", or a bare "123" for a column
+  without prefix) and also matches the row holding it, ranked first. The
+  number is not in the page text, so the full-text half alone cannot find it.
+
 ## Columns the AI fills
 
 Issue #237, [ADR-099](adr/ADR-099-an-ai-column-is-a-stored-value-a-batch-is-a-run.md).

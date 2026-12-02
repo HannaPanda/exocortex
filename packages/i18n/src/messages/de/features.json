@@ -737,6 +737,17 @@
     },
     "where": "Eine Zelle einer Personen-Spalte, in der Tabelle oder oben auf der Seite einer Zeile."
   },
+  "datenbank-eindeutige-id": {
+    "title": "Zeilen einer Datenbank fortlaufend nummerieren",
+    "summary": "Eine Spalte vom Typ „Eindeutige ID“ gibt jeder Zeile von selbst die nächste Nummer, auf Wunsch mit Präfix wie „DA-123“. Die Nummer lässt sich nicht von Hand ändern, und die Suche findet die Zeile über sie.",
+    "details": {
+      "p1": "Füge im Tabellenkopf über „+“ eine Spalte „Eindeutige ID“ hinzu. Die Zeilen, die es schon gibt, bekommen Nummern in der Reihenfolge, in der sie angelegt wurden, jede neue Zeile die nächste. Auch wenn mehrere Zeilen im selben Moment entstehen, bekommt keine Nummer zwei Zeilen, denn die Datenbank selbst zählt.",
+      "p2": "Im Menü der Spalte stellst du unter „Präfix und Nummer“ ein Präfix ein (etwa „DA“, angezeigt als „DA-123“) und die Nummer, mit der es weitergeht. Kleiner als die höchste schon vergebene Nummer plus eins wird sie nie. Eine kopierte Zeile und eine Zeile aus einer Vorlage bekommen eine neue Nummer, nie die alte. Wird eine Zeile in eine andere Datenbank verschoben, bekommt sie dort deren nächste Nummer, ihre alte wird nicht neu vergeben.",
+      "p3": "Die Spalte lässt sich sortieren (zum Beispiel neue Einträge oben) und filtern, und die Suche findet eine Zeile, wenn du ihre ID eingibst, etwa „DA-123“.",
+      "p4": "Agenten legen die Spalte mit exo_database_property_create an (Typ UNIQUE_ID, config mit prefix und startAt) und stellen sie mit exo_database_property_update um. Beim Import gibt exo_database_row_create die bisherige Nummer mit; eine schon vergebene wird abgelehnt, ohne dass eine Zeile entsteht, und der Zähler läuft danach hinter der höchsten Nummer weiter."
+    },
+    "where": "Im Tabellenkopf einer Datenbank über „+“, danach im Menü der Spalte."
+  },
   "agenten-bilder-ansehen": {
     "title": "Agenten sehen sich Bilder an und holen Dateien ab",
     "summary": "Ein Agent kann einen Bildanhang als echtes Bild abrufen und ihn ansehen, zum Beispiel einen Screenshot oder einen Vorher-nachher-Vergleich. Andere Dateien wie PDFs holt er sich über eine Download-Adresse, die zehn Minuten und genau einmal gilt.",
