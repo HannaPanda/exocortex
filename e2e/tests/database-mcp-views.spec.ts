@@ -1,0 +1,172 @@
+import { type APIRequestContext, expect, test } from '@playwright/test';
+
+import { requireSeedCredentials, workspaceIdFrom } from '../support/fixtures';
+import { storageStatePath } from '../support/global-setup';
+
+// Reuse the session created by the global setup instead of logging in again:
+// sign-in is rate limited by design.
+test.use({ storageState: storageStatePath('johanna') });
+
+test.beforeAll(() => {
+  requireSeedCredentials();
+});
+
+interface ToolResult {
+  content: { type: string; text: string }[];
+  structuredContent?: Record<string, unknown>;
+  isError?: boolean;
+}
+
+/**
+ * One tool call over the HTTP transport. A mutating tool may ask for the same
+ * call a second time as its confirmation; that second call is sent here.
+ */
+async function callTool(
+  request: APIRequestContext,
+  secret: string,
+  name: string,
+  args: Record<string, unknown>,
+): Promise<ToolResult> {
+  let result: ToolResult | null = null;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const response = await request.post('/api/mcp', {
+      headers: { authorization: `Bearer ${secret}` },
+      data: {
+        jsonrpc: '2.0',
+        id: attempt + 1,
+        method: 'tools/call',
+        params: { name, arguments: args },
+      },
+    });
+    expect(response.status(), await response.text()).toBe(200);
+    result = ((await response.json()) as { result: ToolResult }).result;
+    const text = result.content.map((part) => part.text).join('\n');
+    if (!/bestätig/i.test(text)) return result;
+  }
+  return result!;
+}
+
+function textOf(result: ToolResult): string {
+  return result.content.map((part) => part.text).join('\n');
+}
+
+test.describe('building a database through MCP (issue #340)', () => {
+  test('creates a choice column with its options, sets a view and reads it back', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    const workspaceId = workspaceIdFrom(page);
+    const origin = new URL(page.url()).origin;
+
+    const tokenResponse = await page.request.post('/api/me/api-tokens', {
+      data: {
+        name: `MCP Ansicht ${Date.now().toString(36)}`,
+        scopes: ['read', 'write'],
+        expiresInDays: 1,
+      },
+      headers: { origin },
+    });
+    expect(tokenResponse.status(), await tokenResponse.text()).toBe(201);
+    const { secret, token } = (await tokenResponse.json()) as {
+      secret: string;
+      token: { id: string };
+    };
+
+    let databaseId: string | null = null;
+    try {
+      const created = await callTool(page.request, secret, 'exo_database_create', {
+        workspaceId,
+        title: `MCP Ansicht ${Date.now().toString(36)}`,
+        properties: [{ type: 'TEXT', name: 'Notiz' }],
+      });
+      expect(created.isError ?? false, textOf(created)).toBe(false);
+      databaseId = (created.structuredContent as { document: { id: string } }).document.id;
+
+      // The options come with the column, in one call and in order.
+      const column = await callTool(page.request, secret, 'exo_database_property_create', {
+        documentId: databaseId,
+        type: 'SELECT',
+        name: 'Status',
+        options: [
+          { label: 'Offen', color: 'gray' },
+          { label: 'Erledigt', color: 'green' },
+        ],
+      });
+      expect(column.isError ?? false, textOf(column)).toBe(false);
+      const status = column.structuredContent as {
+        id: string;
+        options: { id: string; label: string }[];
+      };
+      expect(status.options.map((option) => option.label)).toEqual(['Offen', 'Erledigt']);
+
+      const schema = await callTool(page.request, secret, 'exo_database_schema', {
+        documentId: databaseId,
+      });
+      expect(textOf(schema)).toContain('Optionen: Offen (gray');
+      const schemaData = schema.structuredContent as {
+        properties: { id: string; name: string }[];
+        views: { id: string }[];
+      };
+      const notizId = schemaData.properties.find((property) => property.name === 'Notiz')!.id;
+      // A database made through the API has no view until somebody makes one.
+      expect(schemaData.views).toHaveLength(0);
+      const view = await callTool(page.request, secret, 'exo_database_view_create', {
+        documentId: databaseId,
+        type: 'TABLE',
+        name: 'Offen',
+      });
+      const viewId = (view.structuredContent as { id: string }).id;
+
+      // Status first, Notiz hidden, without inventing an orderKey.
+      const updated = await callTool(page.request, secret, 'exo_database_view_update', {
+        documentId: databaseId,
+        viewId,
+        sorts: [{ propertyId: 'title', direction: 'asc' }],
+        filters: {
+          combinator: 'and',
+          conditions: [{ propertyId: status.id, operator: 'equals', value: status.options[0]!.id }],
+        },
+        config: {
+          rowHeight: 'medium',
+          visibleProperties: [
+            { propertyId: status.id, visible: true },
+            { propertyId: notizId, visible: false },
+          ],
+        },
+      });
+      expect(updated.isError ?? false, textOf(updated)).toBe(false);
+
+      const read = await callTool(page.request, secret, 'exo_database_view_get', {
+        documentId: databaseId,
+        viewId,
+      });
+      expect(read.isError ?? false, textOf(read)).toBe(false);
+      const settings = read.structuredContent as {
+        settings: {
+          sorts: unknown;
+          filters: { conditions: unknown[] };
+          config: { rowHeight: string; visibleProperties: unknown };
+        };
+        columns: { name: string; visible: boolean }[];
+      };
+      expect(settings.settings.sorts).toEqual([{ propertyId: 'title', direction: 'asc' }]);
+      expect(settings.settings.filters.conditions).toHaveLength(1);
+      expect(settings.settings.config.rowHeight).toBe('medium');
+      expect(settings.settings.config.visibleProperties).toEqual([
+        { propertyId: status.id, visible: true, orderKey: '0000' },
+        { propertyId: notizId, visible: false, orderKey: '0001' },
+      ]);
+      expect(settings.columns).toEqual([
+        expect.objectContaining({ name: 'Status', visible: true }),
+        expect.objectContaining({ name: 'Notiz', visible: false }),
+      ]);
+    } finally {
+      if (databaseId !== null) {
+        await page.request.delete(`/api/documents/${databaseId}`, { headers: { origin } });
+      }
+      await page.request.delete(`/api/me/api-tokens/${token.id}`, { headers: { origin } });
+    }
+  });
+});
