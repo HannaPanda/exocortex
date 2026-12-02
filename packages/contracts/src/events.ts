@@ -621,6 +621,46 @@ export type SubscribeWorkspaceMessage = z.infer<typeof subscribeWorkspaceMessage
 export const unsubscribeWorkspaceMessageSchema = subscribeWorkspaceMessageSchema;
 export type UnsubscribeWorkspaceMessage = z.infer<typeof unsubscribeWorkspaceMessageSchema>;
 
+/**
+ * Asks for the events of one page, for a reader who is no member of its
+ * workspace and reached the page through a grant (issue #315, ADR-044).
+ *
+ * The workspace room is refused to such a reader, because it carries every
+ * page's events. This subscription carries a short list of event types, and
+ * only for a page the grant reaches; the gateway asks the database again
+ * before every delivery, so a withdrawn grant stops the next event rather
+ * than the next connection.
+ */
+export const subscribePageMessageSchema = z.object({
+  documentId: idSchema,
+});
+export type SubscribePageMessage = z.infer<typeof subscribePageMessageSchema>;
+
+/**
+ * The pages an event is about, for delivery to page subscriptions (issue
+ * #315). An event type absent here is never delivered to one, whatever page
+ * it names: the list is an allowlist on purpose, because a type added later
+ * (a page created below, a comment, a run) may carry titles or text of pages
+ * a grant does not reach, and has to be judged before it travels this way.
+ *
+ * The three database events carry ids and nothing else. A row's values reach
+ * whoever may read the database, `PAGE_ONLY` included (issue #264), and
+ * whoever may read the row page itself, which is why a row change names both.
+ * A column or a view names its database alone: a reader holding only a row
+ * learns of a new column on the next read.
+ */
+export function pageSubscriptionSubjects(event: ApplicationEvent): string[] {
+  switch (event.type) {
+    case 'database.row.updated':
+      return [event.payload.documentId, event.payload.rowId];
+    case 'database.property.changed':
+    case 'database.view.changed':
+      return [event.payload.documentId];
+    default:
+      return [];
+  }
+}
+
 export const subscriptionAckSchema = z.object({
   ok: z.literal(true),
   room: z.string(),

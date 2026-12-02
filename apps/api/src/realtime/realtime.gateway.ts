@@ -15,10 +15,12 @@ import { type ApiEnv } from '@exocortex/config';
 import {
   type ApplicationEvent,
   type AuthorizationRevocation,
+  pageSubscriptionSubjects,
   REALTIME_EVENT_NAME,
   REALTIME_GRANTS_CHANGED_EVENT_NAME,
   REALTIME_REVOCATION_EVENT_NAME,
   REALTIME_SOCKET_PATH,
+  subscribePageMessageSchema,
   subscribeWorkspaceMessageSchema,
   type SubscriptionResult,
   userRoom,
@@ -47,6 +49,12 @@ interface SocketData {
    */
   authenticated?: Promise<void>;
   subscribedWorkspaces: Set<string>;
+  /**
+   * Pages this socket asked to hear about one by one (issue #315), because
+   * its account reaches them through a grant rather than a membership. Being
+   * in this set authorizes nothing: every delivery asks the database again.
+   */
+  watchedPages: Set<string>;
 }
 
 function socketData(client: Socket): SocketData {
@@ -54,7 +62,35 @@ function socketData(client: Socket): SocketData {
   if (existing.subscribedWorkspaces === undefined) {
     existing.subscribedWorkspaces = new Set<string>();
   }
+  if (existing.watchedPages === undefined) {
+    existing.watchedPages = new Set<string>();
+  }
   return existing as SocketData;
+}
+
+/**
+ * How long one answer to "may this account still read this page" is reused
+ * for page subscriptions (issue #315).
+ *
+ * A burst of cell edits sends one event per cell, and asking the database for
+ * each would cost three queries a cell per reader. Two seconds is the whole
+ * window in which an answer can be stale: a withdrawn grant also clears every
+ * answer about its account the moment the revocation arrives, so the window
+ * only matters when that message is lost or a page was moved out of a shared
+ * branch, which publishes none.
+ */
+const PAGE_DECISION_TTL_MS = 2_000;
+
+/**
+ * How many pages one socket may follow at once. A shared view shows a page,
+ * the databases on it and a row beside them; a socket asking for more than
+ * this is not a browser showing pages.
+ */
+const MAX_WATCHED_PAGES_PER_SOCKET = 32;
+
+/** The label a page subscription is acknowledged with; no Socket.IO room. */
+function pageSubscriptionLabel(documentId: string): string {
+  return `page:${documentId}`;
 }
 
 /**
@@ -79,6 +115,9 @@ const SUBSCRIPTION_RECHECK_INTERVAL_MS = 60_000;
  *    sockets are disconnected immediately
  *  * clients never send raw room names, only a `workspaceId`
  *  * every subscription re-checks workspace membership on the server
+ *  * a reader holding only a page grant follows single pages instead
+ *    (`page.subscribe`, issue #315): a short allowlist of event types, each
+ *    delivery re-authorized against the database
  */
 @Injectable()
 @WebSocketGateway({
@@ -103,6 +142,19 @@ export class RealtimeGateway
    * sockets that never authenticated never appear here.
    */
   private readonly socketsByUser = new Map<string, Set<Socket>>();
+
+  /** Local sockets per page they follow (issue #315). */
+  private readonly watchersByPage = new Map<string, Set<Socket>>();
+
+  /**
+   * Recent answers to "which workspace does this page belong to, if this
+   * account may read it", keyed by account and page. `null` is a refusal.
+   * See `PAGE_DECISION_TTL_MS`.
+   */
+  private readonly pageDecisions = new Map<
+    string,
+    { expiresAt: number; workspaceId: Promise<string | null> }
+  >();
 
   private recheckTimer: NodeJS.Timeout | null = null;
 
@@ -158,6 +210,117 @@ export class RealtimeGateway
       return;
     }
     this.server?.to(workspaceRoom(event.workspaceId)).emit(REALTIME_EVENT_NAME, event);
+    this.deliverToPageWatchers(event);
+  }
+
+  /**
+   * Delivers an event to the sockets following one of the pages it is about
+   * (issue #315), each only after the database confirmed that its account may
+   * still read that page, in the event's workspace.
+   *
+   * Never through a Socket.IO room: a room is a list decided when somebody
+   * joined it, and a grant can be withdrawn, narrowed or moved away from under
+   * a page while the socket stays open. A socket that already has the event
+   * through its workspace room is skipped, so a member never hears it twice.
+   * A failed lookup delivers nothing; a missed event costs a reader a reload,
+   * a wrong one costs the owner a page.
+   */
+  private deliverToPageWatchers(event: ApplicationEvent): void {
+    const subjects = pageSubscriptionSubjects(event);
+    if (subjects.length === 0 || this.watchersByPage.size === 0) return;
+
+    const candidates = new Map<Socket, string[]>();
+    for (const pageId of new Set(subjects)) {
+      for (const socket of this.watchersByPage.get(pageId) ?? []) {
+        if (socketData(socket).subscribedWorkspaces.has(event.workspaceId)) continue;
+        const pages = candidates.get(socket);
+        if (pages === undefined) candidates.set(socket, [pageId]);
+        else pages.push(pageId);
+      }
+    }
+    for (const [socket, pages] of candidates) {
+      void this.deliverIfAuthorized(socket, pages, event);
+    }
+  }
+
+  private async deliverIfAuthorized(
+    socket: Socket,
+    pages: readonly string[],
+    event: ApplicationEvent,
+  ): Promise<void> {
+    const data = socketData(socket);
+    const userId = data.userId;
+    if (userId === undefined) return;
+    try {
+      for (const pageId of pages) {
+        const workspaceId = await this.pageWorkspaceFor(userId, pageId);
+        if (workspaceId !== event.workspaceId) continue;
+        // The socket may have let go of the page, or closed, while the
+        // database was being asked.
+        if (!data.watchedPages.has(pageId) || data.userId !== userId) return;
+        socket.emit(REALTIME_EVENT_NAME, event);
+        return;
+      }
+    } catch (error) {
+      this.logger.error('Page subscription delivery check failed', error, {
+        socketId: socket.id,
+        userId,
+        type: event.type,
+      });
+    }
+  }
+
+  /**
+   * The workspace of a page this account may read, or `null`. Answers from
+   * `pageDecisions` while fresh; the lookup itself is the one every route
+   * takes (`findDocumentContext`), so a grant, its scope and the hierarchy
+   * are decided exactly as they are for an HTTP read of the page.
+   */
+  private pageWorkspaceFor(userId: string, pageId: string): Promise<string | null> {
+    const key = `${userId}\u0000${pageId}`;
+    const now = Date.now();
+    const cached = this.pageDecisions.get(key);
+    if (cached !== undefined && cached.expiresAt > now) return cached.workspaceId;
+
+    const workspaceId = this.access
+      .findDocumentContext(pageId, userId)
+      .then((context) => context?.workspaceId ?? null);
+    this.pageDecisions.set(key, { expiresAt: now + PAGE_DECISION_TTL_MS, workspaceId });
+    // A failed lookup is not remembered; the next event asks again.
+    workspaceId.catch(() => {
+      if (this.pageDecisions.get(key)?.workspaceId === workspaceId) this.pageDecisions.delete(key);
+    });
+    return workspaceId;
+  }
+
+  /** Drops every remembered page answer about one account. */
+  private forgetPageDecisions(userId: string): void {
+    const prefix = `${userId}\u0000`;
+    for (const key of [...this.pageDecisions.keys()]) {
+      if (key.startsWith(prefix)) this.pageDecisions.delete(key);
+    }
+  }
+
+  private prunePageDecisions(): void {
+    const now = Date.now();
+    for (const [key, entry] of [...this.pageDecisions]) {
+      if (entry.expiresAt <= now) this.pageDecisions.delete(key);
+    }
+  }
+
+  private watchPage(client: Socket, documentId: string): void {
+    socketData(client).watchedPages.add(documentId);
+    const existing = this.watchersByPage.get(documentId);
+    if (existing === undefined) this.watchersByPage.set(documentId, new Set([client]));
+    else existing.add(client);
+  }
+
+  private unwatchPage(client: Socket, documentId: string): void {
+    socketData(client).watchedPages.delete(documentId);
+    const existing = this.watchersByPage.get(documentId);
+    if (existing === undefined) return;
+    existing.delete(client);
+    if (existing.size === 0) this.watchersByPage.delete(documentId);
   }
 
   /**
@@ -214,8 +377,9 @@ export class RealtimeGateway
   }
 
   handleDisconnect(client: Socket): void {
-    const { userId } = socketData(client);
+    const { userId, watchedPages } = socketData(client);
     if (userId !== undefined) this.forget(userId, client);
+    for (const documentId of [...watchedPages]) this.unwatchPage(client, documentId);
     this.logger.info('Realtime connection closed', {
       socketId: client.id,
       userId,
@@ -252,6 +416,9 @@ export class RealtimeGateway
    * socket to be right about, and its session row is already gone.
    */
   private applyRevocation(revocation: AuthorizationRevocation): void {
+    // Whatever changed, an answer about this account's pages given before it
+    // is no answer any more (issue #315).
+    this.forgetPageDecisions(revocation.userId);
     const sockets = this.socketsByUser.get(revocation.userId);
     if (sockets === undefined) return;
 
@@ -303,6 +470,7 @@ export class RealtimeGateway
    * while this process was not listening still takes effect, just later.
    */
   private async recheckSubscriptions(): Promise<void> {
+    this.prunePageDecisions();
     if (this.socketsByUser.size === 0) return;
 
     try {
@@ -338,6 +506,14 @@ export class RealtimeGateway
       const role = await this.access.findMembershipRole(workspaceId, userId);
       if (canSubscribeToWorkspaceRoom(role).allowed) continue;
       this.dropSubscription(socket, workspaceId, 'workspace_membership_removed');
+    }
+    // Followed pages are asked about again on every delivery anyway; letting
+    // go of the ones no longer readable keeps the lists from growing. Silent,
+    // because a grant that changes announces itself (`grants.changed`) and
+    // the browser asks again then.
+    for (const documentId of [...socketData(socket).watchedPages]) {
+      const context = await this.access.findDocumentContext(documentId, userId);
+      if (context === null) this.unwatchPage(socket, documentId);
     }
   }
 
@@ -375,6 +551,79 @@ export class RealtimeGateway
     await client.join(room);
     data.subscribedWorkspaces.add(parsed.data.workspaceId);
     return { ok: true, room };
+  }
+
+  /**
+   * Follows one page's events without joining its workspace (issue #315).
+   *
+   * For a reader who reached the page through a grant: the workspace room is
+   * refused to them, and with it every live change of a database value. The
+   * page has to be one the account may read now (`findDocumentContext`, the
+   * same question an HTTP read asks), and a missing page and a forbidden one
+   * answer alike. A member may ask too and gains nothing, because delivery
+   * skips a socket that has the event through its room.
+   */
+  @SubscribeMessage('page.subscribe')
+  async subscribePage(
+    @ConnectedSocket() client: Socket,
+    @MessageBody() body: unknown,
+  ): Promise<SubscriptionResult> {
+    const parsed = subscribePageMessageSchema.safeParse(body);
+    if (!parsed.success) {
+      return { ok: false, code: 'validation_failed', message: 'Invalid subscription payload' };
+    }
+    const { documentId } = parsed.data;
+
+    const data = socketData(client);
+    await data.authenticated;
+    const userId = data.userId;
+    if (userId === undefined) {
+      return { ok: false, code: 'unauthenticated', message: 'Socket is not authenticated' };
+    }
+    if (
+      !data.watchedPages.has(documentId) &&
+      data.watchedPages.size >= MAX_WATCHED_PAGES_PER_SOCKET
+    ) {
+      return {
+        ok: false,
+        code: 'too_many_subscriptions',
+        message: 'This socket follows too many pages already',
+      };
+    }
+
+    const context = await this.access.findDocumentContext(documentId, userId).catch(() => null);
+    if (context === null) {
+      this.logger.warn('Rejected realtime page subscription', {
+        socketId: client.id,
+        userId,
+        documentId,
+      });
+      return {
+        ok: false,
+        code: 'document_access_denied',
+        message: 'Document does not exist or is not visible to this user',
+      };
+    }
+    // The socket may have closed while the database was being asked.
+    if (client.disconnected === true) {
+      return { ok: false, code: 'unauthenticated', message: 'Socket is not connected' };
+    }
+
+    this.watchPage(client, documentId);
+    return { ok: true, room: pageSubscriptionLabel(documentId) };
+  }
+
+  @SubscribeMessage('page.unsubscribe')
+  unsubscribePage(
+    @ConnectedSocket() client: Socket,
+    @MessageBody() body: unknown,
+  ): SubscriptionResult {
+    const parsed = subscribePageMessageSchema.safeParse(body);
+    if (!parsed.success) {
+      return { ok: false, code: 'validation_failed', message: 'Invalid subscription payload' };
+    }
+    this.unwatchPage(client, parsed.data.documentId);
+    return { ok: true, room: pageSubscriptionLabel(parsed.data.documentId) };
   }
 
   @SubscribeMessage('workspace.unsubscribe')

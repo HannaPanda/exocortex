@@ -1,5 +1,5 @@
 import { type Socket } from 'socket.io';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { type WorkspaceAccessService } from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
@@ -307,6 +307,290 @@ describe('RealtimeGateway', () => {
       expect(eventsEmitted(clients.other!)).toEqual([]);
       expect(eventsEmitted(clients.elsewhere!)).toEqual([]);
       expect(to).not.toHaveBeenCalled();
+    });
+  });
+
+  /**
+   * Issue #315: a reader who holds only a page grant follows single pages.
+   * Every case that must deliver nothing is here, because that is the half a
+   * browser cannot show: a missing event looks exactly like a quiet page.
+   */
+  describe('page subscriptions', () => {
+    /**
+     * A workspace of five pages and the access rules of ADR-044 over it:
+     * `page-above` holds the shared page `page-shared`, which holds the row `page-row` and a
+     * database `page-inner`; `page-beside` is its sibling. The grantee's grant can be
+     * changed or withdrawn while the sockets stay open, like the row in the
+     * database it stands for.
+     */
+    const parents: Record<string, string | null> = {
+      'page-above': null,
+      'page-shared': 'page-above',
+      'page-row': 'page-shared',
+      'page-inner': 'page-shared',
+      'page-beside': 'page-above',
+    };
+    let grant: { rootId: string; scope: 'SUBTREE' | 'PAGE_ONLY' } | null;
+    const findDocumentContext = vi.fn(async (pageId: string, userId: string) => {
+      if (!(pageId in parents)) return null;
+      const found = { workspaceId: 'workspace-1' };
+      if (userId === 'member') return found;
+      if (userId !== 'grantee' || grant === null) return null;
+      if (pageId === grant.rootId) return found;
+      if (grant.scope === 'PAGE_ONLY') return null;
+      for (let at = parents[pageId] ?? null; at !== null; at = parents[at] ?? null) {
+        if (at === grant.rootId) return found;
+      }
+      return null;
+    });
+
+    function rowChanged(databaseId: string, rowId: string, workspaceId = 'workspace-1') {
+      return {
+        type: 'database.row.updated',
+        workspaceId,
+        emittedAt: new Date().toISOString(),
+        correlationId: 'test',
+        payload: { documentId: databaseId, rowId },
+      } as ApplicationEvent;
+    }
+
+    function columnChanged(databaseId: string): ApplicationEvent {
+      return {
+        type: 'database.property.changed',
+        workspaceId: 'workspace-1',
+        emittedAt: new Date().toISOString(),
+        correlationId: 'test',
+        payload: { documentId: databaseId },
+      };
+    }
+
+    async function connect(
+      userId: string,
+    ): Promise<{ gateway: RealtimeGateway; client: Socket; roomEmit: ReturnType<typeof vi.fn> }> {
+      const gateway = createGateway(async () => ({ userId }), {
+        findDocumentContext:
+          findDocumentContext as unknown as WorkspaceAccessService['findDocumentContext'],
+        findMembershipRole: async () => (userId === 'member' ? 'MEMBER' : null),
+      });
+      const client = createSocket(userId);
+      await gateway.handleConnection(client);
+      const roomEmit = vi.fn();
+      (gateway as unknown as { server: { to: () => { emit: typeof roomEmit } } }).server = {
+        to: () => ({ emit: roomEmit }),
+      };
+      return { gateway, client, roomEmit };
+    }
+
+    async function deliver(gateway: RealtimeGateway, event: ApplicationEvent): Promise<void> {
+      (
+        gateway as unknown as { broadcastLocally: (input: ApplicationEvent) => void }
+      ).broadcastLocally(event);
+      // Delivery asks the database first; let those answers land.
+      for (let round = 0; round < 5; round += 1) {
+        await new Promise((resolve) => setImmediate(resolve));
+      }
+    }
+
+    function received(client: Socket): unknown[] {
+      return vi
+        .mocked(client.emit)
+        .mock.calls.filter(([name]) => name === 'exocortex.event')
+        .map(([, event]) => event);
+    }
+
+    beforeEach(() => {
+      grant = { rootId: 'page-shared', scope: 'SUBTREE' };
+      findDocumentContext.mockClear();
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('brings a value changed in a shared database to its reader, without the room', async () => {
+      const { gateway, client } = await connect('grantee');
+      expect(await gateway.subscribePage(client, { documentId: 'page-shared' })).toEqual({
+        ok: true,
+        room: 'page:page-shared',
+      });
+      // The workspace room stays closed to a grantee, as before.
+      expect(
+        await gateway.subscribeWorkspace(client, { workspaceId: 'workspace-1' }),
+      ).toMatchObject({ ok: false });
+
+      const event = rowChanged('page-shared', 'page-row');
+      await deliver(gateway, event);
+
+      expect(received(client)).toEqual([event]);
+    });
+
+    it('reaches a reader following the row page itself', async () => {
+      const { gateway, client } = await connect('grantee');
+      await gateway.subscribePage(client, { documentId: 'page-row' });
+
+      const event = rowChanged('page-shared', 'page-row');
+      await deliver(gateway, event);
+
+      expect(received(client)).toEqual([event]);
+    });
+
+    it('refuses a page beside the grant and delivers nothing about it', async () => {
+      const { gateway, client } = await connect('grantee');
+      await gateway.subscribePage(client, { documentId: 'page-shared' });
+
+      expect(await gateway.subscribePage(client, { documentId: 'page-beside' })).toMatchObject({
+        ok: false,
+        code: 'document_access_denied',
+      });
+      await deliver(gateway, rowChanged('page-beside', 'beside-row'));
+      await deliver(gateway, columnChanged('page-beside'));
+
+      expect(received(client)).toEqual([]);
+    });
+
+    it('refuses the page above the grant and delivers nothing about it', async () => {
+      const { gateway, client } = await connect('grantee');
+      await gateway.subscribePage(client, { documentId: 'page-shared' });
+
+      expect(await gateway.subscribePage(client, { documentId: 'page-above' })).toMatchObject({
+        ok: false,
+        code: 'document_access_denied',
+      });
+      await deliver(gateway, columnChanged('page-above'));
+
+      expect(received(client)).toEqual([]);
+    });
+
+    it('answers a missing page exactly like a forbidden one', async () => {
+      const { gateway, client } = await connect('grantee');
+
+      const missing = await gateway.subscribePage(client, { documentId: 'page-nowhere' });
+      const forbidden = await gateway.subscribePage(client, { documentId: 'page-beside' });
+
+      expect(missing).toEqual(forbidden);
+    });
+
+    it('gives a grant on one page nothing below it', async () => {
+      grant = { rootId: 'page-shared', scope: 'PAGE_ONLY' };
+      const { gateway, client } = await connect('grantee');
+      await gateway.subscribePage(client, { documentId: 'page-shared' });
+
+      expect(await gateway.subscribePage(client, { documentId: 'page-row' })).toMatchObject({
+        ok: false,
+      });
+      expect(await gateway.subscribePage(client, { documentId: 'page-inner' })).toMatchObject({
+        ok: false,
+      });
+      await deliver(gateway, columnChanged('page-inner'));
+      await deliver(gateway, rowChanged('page-inner', 'inner-row'));
+
+      expect(received(client)).toEqual([]);
+    });
+
+    it('stops on a socket that is already open once the grant is withdrawn', async () => {
+      const { gateway, client } = await connect('grantee');
+      await gateway.subscribePage(client, { documentId: 'page-shared' });
+      await deliver(gateway, rowChanged('page-shared', 'page-row'));
+      expect(received(client)).toHaveLength(1);
+
+      grant = null;
+      revoke(gateway, revocation({ userId: 'grantee', reason: 'document_share_changed' }));
+      await deliver(gateway, rowChanged('page-shared', 'page-row'));
+
+      expect(received(client)).toHaveLength(1);
+      expect(client.disconnect).not.toHaveBeenCalled();
+    });
+
+    it('asks the database again when the revocation message never arrives', async () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      const { gateway, client } = await connect('grantee');
+      await gateway.subscribePage(client, { documentId: 'page-shared' });
+      await deliver(gateway, rowChanged('page-shared', 'page-row'));
+      expect(received(client)).toHaveLength(1);
+
+      grant = null;
+      vi.setSystemTime(Date.now() + 2_001);
+      await deliver(gateway, rowChanged('page-shared', 'page-row'));
+
+      expect(received(client)).toHaveLength(1);
+    });
+
+    it('asks the database once for a burst rather than once per event', async () => {
+      const { gateway, client } = await connect('grantee');
+      await gateway.subscribePage(client, { documentId: 'page-shared' });
+      findDocumentContext.mockClear();
+
+      for (let cell = 0; cell < 5; cell += 1)
+        await deliver(gateway, rowChanged('page-shared', 'page-row'));
+
+      expect(received(client)).toHaveLength(5);
+      expect(findDocumentContext).toHaveBeenCalledTimes(1);
+    });
+
+    it('carries only the database events, nothing else about the page', async () => {
+      const { gateway, client } = await connect('grantee');
+      await gateway.subscribePage(client, { documentId: 'page-shared' });
+
+      await deliver(gateway, {
+        type: 'document.materialized',
+        workspaceId: 'workspace-1',
+        emittedAt: new Date().toISOString(),
+        correlationId: 'test',
+        payload: {
+          documentId: 'page-shared',
+          schemaVersion: 1,
+          materializedAt: new Date().toISOString(),
+          plainTextLength: 1,
+        },
+      });
+
+      expect(received(client)).toEqual([]);
+    });
+
+    it('delivers nothing when the event names another workspace than the page', async () => {
+      const { gateway, client } = await connect('grantee');
+      await gateway.subscribePage(client, { documentId: 'page-shared' });
+
+      await deliver(gateway, rowChanged('page-shared', 'page-row', 'workspace-2'));
+
+      expect(received(client)).toEqual([]);
+    });
+
+    it('stops after the page is let go of, and after the socket closed', async () => {
+      const { gateway, client } = await connect('grantee');
+      await gateway.subscribePage(client, { documentId: 'page-shared' });
+      gateway.unsubscribePage(client, { documentId: 'page-shared' });
+      await deliver(gateway, rowChanged('page-shared', 'page-row'));
+      expect(received(client)).toEqual([]);
+
+      await gateway.subscribePage(client, { documentId: 'page-shared' });
+      gateway.handleDisconnect(client);
+      await deliver(gateway, rowChanged('page-shared', 'page-row'));
+      expect(received(client)).toEqual([]);
+    });
+
+    it('leaves members to their room and never sends them an event twice', async () => {
+      const { gateway, client, roomEmit } = await connect('member');
+      await gateway.subscribeWorkspace(client, { workspaceId: 'workspace-1' });
+      await gateway.subscribePage(client, { documentId: 'page-shared' });
+
+      const event = rowChanged('page-shared', 'page-row');
+      await deliver(gateway, event);
+
+      expect(roomEmit).toHaveBeenCalledWith('exocortex.event', event);
+      expect(received(client)).toEqual([]);
+    });
+
+    it('lets go of a followed page the sweep finds unreadable', async () => {
+      const { gateway, client } = await connect('grantee');
+      await gateway.subscribePage(client, { documentId: 'page-shared' });
+
+      grant = null;
+      await (
+        gateway as unknown as { recheckSubscriptions: () => Promise<void> }
+      ).recheckSubscriptions();
+
+      expect((client.data as { watchedPages: Set<string> }).watchedPages.size).toBe(0);
     });
   });
 });
