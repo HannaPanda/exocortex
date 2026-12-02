@@ -48,6 +48,9 @@ async function databaseWithRow(
     type: 'TEXT',
     name: 'Notiz',
   });
+  // A database made through the API has no view yet, and a reader who may
+  // not write cannot have the browser make one.
+  await post(`/api/documents/${databaseId}/views`, { type: 'TABLE', name: 'Tabelle' });
   const row = await johannaApi.post(`${origin}/api/documents/${databaseId}/rows`, {
     data: { title: 'Zeile', values: [{ propertyId, value }] },
     headers: { origin },

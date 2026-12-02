@@ -383,7 +383,7 @@ test.describe('stepping through rows and closing beside the panel (issue #332)',
     // The palette offers both while there is a neighbour.
     await page.keyboard.press('Control+k');
     await page.keyboard.type('Nächste Zeile in der Seitenleiste');
-    await page.getByRole('option', { name: /Nächste Zeile in der Seitenleiste/ }).click();
+    await page.getByRole('option', { name: /^Nächste Zeile in der Seitenleiste öffnen/ }).click();
     await expect(title).toHaveValue('Dritte', { timeout: 15_000 });
   });
 
