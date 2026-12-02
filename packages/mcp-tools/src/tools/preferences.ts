@@ -105,6 +105,7 @@ function renderPreferences(result: UserPreferences): string {
   return [
     `Sprache der Oberfläche: ${describeLocale(result.locale)}.`,
     `Uhrzeit: ${TIME_FORMAT_WORDS[result.timeFormat]}.`,
+    `Zeitzone: ${result.timeZone === null ? 'wie das Gerät (null), also die Zeitzone des Browsers' : result.timeZone}.`,
     `Scrollen im KI-Chat: ${describeChatScroll(result.chatScroll)}.`,
     `Modelle im Auswahlmenü des KI-Chats: ${describeChatModels(result.chatModels)}.`,
     `Angepinnte Gliederung: ${describeOutlinePinned(result.outlinePinned)}.`,
@@ -136,7 +137,9 @@ export const userPreferencesTool: AnyToolDefinition = defineTool({
     'oder false, spellcheckLanguage ein Sprachkürzel oder null für die Sprache der ' +
     'Oberfläche). locale null heißt, dass nie eine ' +
     'gewählt wurde; dann richtet sich die Oberfläche nach dem Browser. timeFormat ist auto ' +
-    '(wie die Sprache es schreibt, Standard), 24h oder 12h. chatScroll ist follow ' +
+    '(wie die Sprache es schreibt, Standard), 24h oder 12h. timeZone ist eine IANA-Zeitzone ' +
+    'wie Europe/Berlin, in der Zeiten in der Oberfläche, in Mails und Push genannt werden, oder ' +
+    'null (Standard: wie das Gerät, also die Zeitzone des Browsers). chatScroll ist follow ' +
     '(mitlaufen, Standard) oder answerStart (am Antwortanfang bleiben). outlinePinned ist ' +
     'column (eigene Spalte, der Text weicht aus, Standard) oder overlay (über dem Text), ' +
     'outlineTransparency none, light oder strong, outlineDodge, outlineHoverExpand und ' +
@@ -175,7 +178,11 @@ export const userPreferencesSetTool: AnyToolDefinition = defineTool({
     'löschen und wieder dem Browser zu folgen; übersetzt wird nur die Oberfläche, nie die ' +
     'Inhalte der Seiten. timeFormat: auto (Uhrzeiten so, wie die Sprache der Oberfläche sie ' +
     'schreibt, Standard), 24h (immer 14:30) oder 12h (immer 2:30 PM); gespeicherte Zeitpunkte ' +
-    'bleiben UTC, ein Datum ohne Uhrzeit hat keine. chatScroll: follow (der KI-Chat läuft mit der wachsenden Antwort mit, ' +
+    'bleiben UTC, ein Datum ohne Uhrzeit hat keine. timeZone: eine IANA-Zeitzone wie ' +
+    'Europe/Berlin oder America/New_York, in der die Oberfläche auf jedem Gerät Uhrzeiten ' +
+    'zeigt und Mails und Push an dieses Konto Zeiten nennen; eine unbekannte wird abgelehnt. ' +
+    'null (Standard) folgt dem Gerät, also der Zeitzone des Browsers. Gespeicherte Zeitpunkte ' +
+    'bleiben UTC. chatScroll: follow (der KI-Chat läuft mit der wachsenden Antwort mit, ' +
     'Standard) oder answerStart (die Frage rückt beim Start einer Antwort einmal nach oben, ' +
     'danach bleibt die Ansicht stehen und die Antwort wächst nach unten weiter). ' +
     'outlinePinned: column (die angepinnte Gliederung bekommt eine eigene Spalte, der Text ' +

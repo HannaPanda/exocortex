@@ -18,6 +18,7 @@ const ROW = {
   chatDoneNotification: true,
   codeLineNumbers: 'HOVER',
   timeFormat: 'AUTO',
+  timeZone: null as string | null,
   spellcheck: true,
   spellcheckLanguage: null as string | null,
   chatModels: [] as string[],
@@ -92,5 +93,22 @@ describe('PreferencesService code line numbers (issue #321)', () => {
     const result = await preferences.update('user-1', { codeLineNumbers: 'always' });
     expect(writes).toEqual([{ codeLineNumbers: 'ALWAYS' }]);
     expect(result.codeLineNumbers).toBe('always');
+  });
+});
+
+describe('PreferencesService time zone (issue #328)', () => {
+  it('follows the device until a zone is chosen, and back', async () => {
+    const { preferences } = service([]);
+    expect((await preferences.get('user-1')).timeZone).toBeNull();
+    expect((await preferences.update('user-1', { timeZone: 'Asia/Tokyo' })).timeZone).toBe(
+      'Asia/Tokyo',
+    );
+    expect((await preferences.update('user-1', { timeZone: null })).timeZone).toBeNull();
+  });
+
+  it('reads a stored zone the runtime no longer knows as the device', async () => {
+    const { preferences } = service([]);
+    await preferences.update('user-1', { timeZone: 'Mars/Olympus_Mons' });
+    expect((await preferences.get('user-1')).timeZone).toBeNull();
   });
 });

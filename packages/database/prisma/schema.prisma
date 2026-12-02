@@ -101,6 +101,11 @@ model User {
   /// on a 24-hour (`H24`) or 12-hour (`H12`) clock. Only the rendering:
   /// every stored instant stays UTC.
   timeFormat             TimeFormat          @default(AUTO)
+  /// The IANA zone this person reads times in (issue #328). `NULL` follows
+  /// the device, which is the behaviour before. Mails and pushes to this
+  /// person name times in it too (ADR-062). Only the rendering: every stored
+  /// instant stays UTC.
+  timeZone               String?
   /// Whether the browser's spell check marks words in the editor, the page
   /// title and the AI chat's input (issue #294). eXocortex checks nothing
   /// itself; it only sets `spellcheck` and `lang` on those fields.

@@ -5,6 +5,7 @@ import {
   type CodeLineNumbers,
   isLocale,
   isSpellcheckLanguage,
+  isUsableTimeZone,
   type OutlinePinnedMode,
   type OutlineTransparency,
   type TimeFormat,
@@ -109,6 +110,7 @@ export class PreferencesService {
         chatDoneNotification: true,
         codeLineNumbers: true,
         timeFormat: true,
+        timeZone: true,
         spellcheck: true,
         spellcheckLanguage: true,
         chatModels: true,
@@ -128,6 +130,8 @@ export class PreferencesService {
       chatDoneNotification: user.chatDoneNotification,
       codeLineNumbers: CODE_LINE_NUMBERS_FROM_ROW[user.codeLineNumbers],
       timeFormat: TIME_FORMAT_FROM_ROW[user.timeFormat],
+      // A zone a newer runtime dropped reads as the device's, never an error.
+      timeZone: user.timeZone !== null && isUsableTimeZone(user.timeZone) ? user.timeZone : null,
       spellcheck: user.spellcheck,
       spellcheckLanguage: isSpellcheckLanguage(user.spellcheckLanguage)
         ? user.spellcheckLanguage
@@ -171,6 +175,7 @@ export class PreferencesService {
         ...(body.timeFormat === undefined
           ? {}
           : { timeFormat: TIME_FORMAT_TO_ROW[body.timeFormat] }),
+        ...(body.timeZone === undefined ? {} : { timeZone: body.timeZone }),
         ...(body.spellcheck === undefined ? {} : { spellcheck: body.spellcheck }),
         ...(body.spellcheckLanguage === undefined
           ? {}

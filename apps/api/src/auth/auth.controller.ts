@@ -7,6 +7,7 @@ import {
   type CurrentSessionResponse,
   currentSessionResponseSchema,
   isLocale,
+  isUsableTimeZone,
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 
@@ -101,6 +102,7 @@ export class SessionController {
         createdAt: true,
         role: true,
         locale: true,
+        timeZone: true,
       },
     });
     if (user === null) {
@@ -122,6 +124,8 @@ export class SessionController {
         // A tag this deployment no longer speaks reads as "never chose", so
         // the client falls back to its browser instead of a dead catalogue.
         locale: isLocale(user.locale) ? user.locale : null,
+        // Like the language: a zone this runtime no longer knows is the device's.
+        timeZone: user.timeZone !== null && isUsableTimeZone(user.timeZone) ? user.timeZone : null,
       },
     };
   }

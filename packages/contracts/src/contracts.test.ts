@@ -234,6 +234,7 @@ describe('user preferences contract (issue #282)', () => {
         chatDoneNotification: true,
         codeLineNumbers: 'hover',
         timeFormat: 'auto',
+        timeZone: null,
         spellcheck: true,
         spellcheckLanguage: null,
         chatModels: [],
@@ -362,6 +363,22 @@ describe('spell check preference contract (issue #294)', () => {
       updateUserPreferencesRequestSchema.parse({ spellcheckLanguage: 'de_CH' }),
     ).toThrow();
     expect(() => updateUserPreferencesRequestSchema.parse({ spellcheck: 'off' })).toThrow();
+  });
+});
+
+describe('time zone preference contract (issue #328)', () => {
+  it('takes an IANA zone the runtime knows, or null for the device, and nothing else', () => {
+    expect(updateUserPreferencesRequestSchema.parse({ timeZone: 'Europe/Berlin' })).toEqual({
+      timeZone: 'Europe/Berlin',
+    });
+    expect(updateUserPreferencesRequestSchema.parse({ timeZone: null })).toEqual({
+      timeZone: null,
+    });
+    expect(() =>
+      updateUserPreferencesRequestSchema.parse({ timeZone: 'Europe/Atlantis' }),
+    ).toThrow();
+    expect(() => updateUserPreferencesRequestSchema.parse({ timeZone: '' })).toThrow();
+    expect(() => updateUserPreferencesRequestSchema.parse({ timeZone: 2 })).toThrow();
   });
 });
 

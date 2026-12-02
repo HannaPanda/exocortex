@@ -48,6 +48,12 @@ export const sessionUserSchema = z.object({
    * how a choice made on one device reaches the next.
    */
   locale: localeSchema.nullable(),
+  /**
+   * The IANA zone this account reads times in, or `null` (and absent, from an
+   * older API) while it follows the device (issue #328). The client moves its
+   * `exocortex.tz` cookie to this value the way it moves the locale.
+   */
+  timeZone: z.string().nullable().optional(),
 });
 export type SessionUser = z.infer<typeof sessionUserSchema>;
 

@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { isUsableTimeZone } from './zoned-time';
+
 /**
  * The interface languages this deployment speaks (issue #98, ADR-062).
  *
@@ -198,6 +200,20 @@ export type TimeFormat = z.infer<typeof timeFormatSchema>;
 export const DEFAULT_TIME_FORMAT: TimeFormat = 'auto';
 
 /**
+ * The zone this person reads times in (issue #328), an IANA id such as
+ * `Europe/Berlin`. `null` follows the device: the browser's own zone, which
+ * is what everybody read before the choice existed. Kept as written, the
+ * way `validTimeZone` keeps it, and refused when the runtime does not know
+ * it, because a zone that cannot be formatted in would only fail later, on
+ * every screen. Only the rendering: an instant is stored and exchanged as UTC.
+ */
+export const timeZoneIdSchema = z
+  .string()
+  .min(1)
+  .max(64)
+  .refine(isUsableTimeZone, { message: 'Unknown time zone' });
+
+/**
  * The browser's spell check in the editor, the page title and the AI chat's
  * input (issue #294).
  *
@@ -238,7 +254,7 @@ export function isSpellcheckLanguage(value: unknown): value is SpellcheckLanguag
 /**
  * The account's own settings that belong to the person rather than to a
  * workspace or a device: the interface language, how a time of day is
- * written, how the AI chat scrolls and which models its menu offers, how
+ * written and in which zone, how the AI chat scrolls and which models its menu offers, how
  * a pinned page outline behaves, the browser's spell check, whether the
  * others on a page see the kind of device one is on, and the line numbers of
  * code blocks.
@@ -258,6 +274,8 @@ export const userPreferencesSchema = z.object({
   chatDoneNotification: z.boolean(),
   codeLineNumbers: codeLineNumbersSchema,
   timeFormat: timeFormatSchema,
+  /** `null` follows the device's own zone. */
+  timeZone: z.string().nullable(),
   spellcheck: z.boolean(),
   /** `null` follows the interface language. */
   spellcheckLanguage: spellcheckLanguageSchema.nullable(),
@@ -285,6 +303,8 @@ export const updateUserPreferencesRequestSchema = z
     chatDoneNotification: z.boolean().optional(),
     codeLineNumbers: codeLineNumbersSchema.optional(),
     timeFormat: timeFormatSchema.optional(),
+    /** `null` clears the choice and follows the device's zone again. */
+    timeZone: timeZoneIdSchema.nullable().optional(),
     spellcheck: z.boolean().optional(),
     /** `null` clears the choice and follows the interface language again. */
     spellcheckLanguage: spellcheckLanguageSchema.nullable().optional(),
