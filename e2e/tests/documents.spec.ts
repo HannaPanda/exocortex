@@ -240,13 +240,20 @@ test.describe('documents', () => {
     const prompt = page.getByTestId('cover-prompt-input');
     const context = page.getByTestId('cover-page-context');
 
+    // "Mit KI erzeugen" sits in the cover's menu behind "Ändern" (issue #335).
+    const openPrompt = async (): Promise<void> => {
+      await page.getByTestId('page-cover').hover();
+      await page.getByTestId('replace-cover').click();
+      await page.getByTestId('generate-cover').click();
+    };
+
     // Typed, ticked and closed without sending: both are still there.
-    await page.getByTestId('generate-cover').click();
+    await openPrompt();
     await prompt.fill('Sonnenaufgang am See');
     await context.click();
     await expect(context).toBeChecked();
     await page.getByRole('dialog').getByRole('button', { name: 'Abbrechen' }).click();
-    await page.getByTestId('generate-cover').click();
+    await openPrompt();
     await expect(prompt).toHaveValue('Sonnenaufgang am See');
     await expect(context).toBeChecked();
     await page.keyboard.press('Escape');
@@ -254,7 +261,7 @@ test.describe('documents', () => {
     // And after a reload, because the draft is kept per page in this browser.
     await page.reload();
     await expect(page.getByTestId('page-cover-image')).toBeVisible({ timeout: 30_000 });
-    await page.getByTestId('generate-cover').click();
+    await openPrompt();
     await expect(prompt).toHaveValue('Sonnenaufgang am See');
     await expect(context).toBeChecked();
 
@@ -276,7 +283,7 @@ test.describe('documents', () => {
     await page.getByTestId('cover-prompt-submit').click();
     await expect(page.getByTestId('page-cover').getByRole('alert')).toBeVisible();
     await expect(page.getByTestId('page-cover-image')).toBeVisible();
-    await page.getByTestId('generate-cover').click();
+    await openPrompt();
     await expect(prompt).toHaveValue('Sonnenaufgang am See');
 
     // While a picture is drawn, the old one stays and says it is about to change.
@@ -292,6 +299,70 @@ test.describe('documents', () => {
     await expect(page.getByTestId('cover-generating')).toBeVisible();
     await expect(page.getByTestId('page-cover-image')).toBeVisible();
     await expect(page.getByTestId('page-cover').getByRole('alert')).toHaveCount(0);
+  });
+
+  /**
+   * Issue #335: one button, one menu. The gallery needs no file and no
+   * network; the link is answered in the browser as a refusal, so the test
+   * proves the dialog keeps the address and says why without fetching
+   * anything from the web.
+   */
+  test('chooses a cover from the gallery and keeps a refused link in its dialog', async ({
+    page,
+  }) => {
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    await createPage(page, `Galerie ${Date.now().toString(36)}`);
+
+    // One button for a page without a cover; the AI is a way in the menu.
+    await expect(page.getByTestId('generate-cover')).toHaveCount(0);
+    await page.getByTestId('add-cover').click();
+    await expect(page.getByTestId('cover-menu-upload')).toBeVisible();
+    await expect(page.getByTestId('cover-menu-link')).toBeVisible();
+    await expect(page.getByTestId('generate-cover')).toBeVisible();
+    await page.getByTestId('cover-menu-gallery').click();
+    await page.getByTestId('cover-preset-lagoon').click();
+
+    const preset = page.getByTestId('page-cover-preset');
+    await expect(preset).toHaveAttribute('data-preset', 'lagoon');
+    // A colour has nothing to crop.
+    await expect(page.getByTestId('reposition-cover')).toHaveCount(0);
+
+    await page.reload();
+    await expect(preset).toHaveAttribute('data-preset', 'lagoon');
+
+    // Changing it goes through the same menu, which marks the current one.
+    await page.getByTestId('page-cover').hover();
+    await page.getByTestId('replace-cover').click();
+    await page.getByTestId('cover-menu-gallery').click();
+    await expect(page.getByTestId('cover-preset-lagoon')).toContainText('aktuell');
+    await page.getByTestId('cover-preset-dusk').click();
+    await expect(preset).toHaveAttribute('data-preset', 'dusk');
+
+    // A link the API refuses leaves the cover alone and the dialog open.
+    await page.route('**/cover/from-url', (route) =>
+      route.fulfill({
+        status: 400,
+        contentType: 'application/json',
+        body: JSON.stringify({ code: 'validation_failed', message: 'Kein Bild' }),
+      }),
+    );
+    await page.getByTestId('page-cover').hover();
+    await page.getByTestId('replace-cover').click();
+    await page.getByTestId('cover-menu-link').click();
+    const link = page.getByTestId('cover-link-input');
+    await expect(page.getByTestId('cover-link-submit')).toBeDisabled();
+    await link.fill('https://example.org/kein-bild.pdf');
+    await page.getByTestId('cover-link-submit').click();
+    await expect(page.getByRole('dialog').getByRole('alert')).toBeVisible();
+    await expect(link).toHaveValue('https://example.org/kein-bild.pdf');
+    await page.keyboard.press('Escape');
+    await expect(preset).toHaveAttribute('data-preset', 'dusk');
+
+    await page.getByTestId('page-cover').hover();
+    await page.getByTestId('remove-cover').click();
+    await expect(page.getByTestId('page-cover')).toHaveCount(0);
+    await expect(page.getByTestId('add-cover')).toBeAttached();
   });
 
   test('gives a page a coloured symbol, an emoji, and takes it away again', async ({ page }) => {

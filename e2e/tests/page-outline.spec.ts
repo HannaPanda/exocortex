@@ -50,7 +50,8 @@ const PIXEL_PNG = Buffer.from(
 );
 
 /** The cover's menu, every control of it. */
-const COVER_CONTROLS = ['reposition-cover', 'replace-cover', 'generate-cover', 'remove-cover'];
+// The AI sits in the menu behind "Ändern" since issue #335.
+const COVER_CONTROLS = ['reposition-cover', 'replace-cover', 'remove-cover'];
 
 async function setCover(page: Page, id: string): Promise<void> {
   const upload = await page.request.post(`/api/workspaces/${workspaceIdFrom(page)}/attachments`, {
