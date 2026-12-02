@@ -84,7 +84,9 @@ export function DatabaseEmbedNodeView({
           action={editable ? { label: t('choose'), onClick: () => void pickDatabase() } : undefined}
         />
       ) : doc.isPending ? (
-        <LoadingState variant="skeleton" rows={3} label={t('loading')} />
+        // As many rows as the shell's own loading state, which follows this
+        // one: the held space then does not change between the two (#336).
+        <LoadingState variant="skeleton" rows={5} label={t('loading')} />
       ) : (
         <DatabaseShell
           workspaceId={workspaceId}

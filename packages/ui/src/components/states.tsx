@@ -17,6 +17,15 @@ import { Skeleton } from './ui/skeleton';
  * stay out of the UI.
  */
 
+/**
+ * A loading state waits before it shows itself (issue #336). It is in the
+ * layout from the first frame, so its space is held, but it stays transparent
+ * for `duration-settle` and then fades in over `duration-fast`
+ * (`.exocortex-loading-state` in styles.css). A load that is over sooner shows
+ * nothing at all instead of a skeleton that flashes for a quarter of a second
+ * and reads as a rendering fault. Reduced motion keeps the wait and drops the
+ * fade, because the wait is not movement.
+ */
 export interface LoadingStateProps extends React.ComponentPropsWithoutRef<'div'> {
   label?: string;
   /** Renders skeleton rows instead of a spinner. */
@@ -36,7 +45,7 @@ export function LoadingState({
   if (variant === 'skeleton') {
     return (
       <div
-        className={cn('flex flex-col gap-2 p-3', className)}
+        className={cn('exocortex-loading-state flex flex-col gap-2 p-3', className)}
         role="status"
         aria-label={label}
         {...props}
@@ -51,7 +60,7 @@ export function LoadingState({
   return (
     <div
       className={cn(
-        'flex items-center justify-center gap-2 p-6 text-sm text-muted-foreground',
+        'exocortex-loading-state flex items-center justify-center gap-2 p-6 text-sm text-muted-foreground',
         className,
       )}
       role="status"

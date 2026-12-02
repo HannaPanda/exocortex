@@ -584,6 +584,19 @@ appeared, something was pressed, something was saved. Nothing moves to look
 alive. There are no entrance choreographies and no scroll effects; the product
 opens into a task.
 
+**The Loading-Waits Rule.** A loading state is a state only once it lasts.
+`LoadingState` (spinner and skeleton alike) holds its space from the first
+frame but stays transparent for `duration-settle`, then fades in over
+`duration-fast` (`.exocortex-loading-state`, issue #336). Most loads on a page
+(an embedded database, a transclusion, a page link) are over in 20 to 300 ms,
+and a skeleton shown for that long and then replaced reads as a rendering
+fault, not as progress. Two loading states that follow each other in one
+place carry the same number of rows, so the held space does not jump between
+them. Under `prefers-reduced-motion` the wait stays and the fade goes: the
+state appears at once after the delay, because waiting is not movement. A
+loader that is not a `LoadingState` (a spinner in a pressed button) answers a
+click and shows at once.
+
 **The One-Pixel-Press Rule.** Buttons drop one pixel on `:active`. That is the
 entire press vocabulary. A control that does not move under the pointer feels
 like a picture of a control.

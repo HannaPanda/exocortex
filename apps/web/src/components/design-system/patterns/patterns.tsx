@@ -47,7 +47,7 @@ export function StatesPattern() {
         id="zustand-laden"
         title="Laden"
         source="packages/ui/src/components/states.tsx"
-        note="Skelettzeilen, wo die Form des Inhalts bekannt ist, sonst der Kreisel. Beide melden sich als role=status."
+        note="Skelettzeilen, wo die Form des Inhalts bekannt ist, sonst der Kreisel. Beide melden sich als role=status, halten ihren Platz vom ersten Bild an und zeigen sich erst nach 480 ms (#336): ein kurzes Laden blitzt so nicht auf."
       >
         <div className="grid gap-6 md:grid-cols-2">
           <DsState label="Kreisel">
