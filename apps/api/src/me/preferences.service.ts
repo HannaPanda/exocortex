@@ -69,7 +69,8 @@ const TIME_FORMAT_TO_ROW: Record<TimeFormat, StoredTimeFormat> = {
  * #255), how the AI chat scrolls while an answer arrives (issue #282), how a
  * pinned page outline behaves (issue #283), whether the editor marks the
  * block the caret is in (issue #238), the browser's spell check (issue #294),
- * whether the others on a page see one's device type (issue #297)
+ * whether the others on a page see one's device type (issue #297),
+ * whether an open tab announces a finished chat answer (issue #320)
  * and which models the chat's model menu
  * offers (issue #271). The row they live on is the account itself, because a
  * preference that belongs to the person has no better owner.
@@ -90,6 +91,7 @@ export class PreferencesService {
         outlineHoverExpand: true,
         activeBlockMarker: true,
         presenceDeviceType: true,
+        chatDoneNotification: true,
         timeFormat: true,
         spellcheck: true,
         spellcheckLanguage: true,
@@ -107,6 +109,7 @@ export class PreferencesService {
       outlineHoverExpand: user.outlineHoverExpand,
       activeBlockMarker: user.activeBlockMarker,
       presenceDeviceType: user.presenceDeviceType,
+      chatDoneNotification: user.chatDoneNotification,
       timeFormat: TIME_FORMAT_FROM_ROW[user.timeFormat],
       spellcheck: user.spellcheck,
       spellcheckLanguage: isSpellcheckLanguage(user.spellcheckLanguage)
@@ -142,6 +145,9 @@ export class PreferencesService {
         ...(body.presenceDeviceType === undefined
           ? {}
           : { presenceDeviceType: body.presenceDeviceType }),
+        ...(body.chatDoneNotification === undefined
+          ? {}
+          : { chatDoneNotification: body.chatDoneNotification }),
         ...(body.timeFormat === undefined
           ? {}
           : { timeFormat: TIME_FORMAT_TO_ROW[body.timeFormat] }),

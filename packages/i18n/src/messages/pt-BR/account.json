@@ -171,6 +171,10 @@
       "FAILURE": {
         "label": "Automações com falha",
         "description": "Uma das suas automações foi desativada após falhas repetidas ou uma execução agendada falhou."
+      },
+      "AI_RUN": {
+        "label": "Respostas no chat de IA",
+        "description": "Uma resposta pela qual você esperou pelo menos 20 segundos está pronta, falhou ou termina com uma pergunta. Menciona apenas o chat, nunca a resposta, e permanece em silêncio enquanto o eXocortex estiver visivelmente aberto neste dispositivo."
       }
     }
   },

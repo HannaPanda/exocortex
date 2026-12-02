@@ -171,6 +171,10 @@
       "FAILURE": {
         "label": "Fehlgeschlagene Automationen",
         "description": "Eine deiner Automationen hat sich nach wiederholten Fehlern abgeschaltet, oder ein geplanter Lauf ist gescheitert."
+      },
+      "AI_RUN": {
+        "label": "Antworten im KI-Chat",
+        "description": "Eine Antwort, auf die du mindestens 20 Sekunden gewartet hast, ist fertig, fehlgeschlagen oder endet mit einer Rückfrage. Nennt nur den Chat, nie die Antwort, und bleibt still, solange eXocortex auf diesem Gerät sichtbar offen ist."
       }
     }
   },

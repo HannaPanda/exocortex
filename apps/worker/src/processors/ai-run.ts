@@ -34,9 +34,9 @@ import {
 } from './ai-run/agent-profile';
 import { type ChatImagePixels, type RunPromptMessage } from './ai-run/chat-images';
 import { prepareChatPictures } from './ai-run/chat-pictures';
-import { writeOutcome } from './ai-run/completion';
 import { contextEvent } from './ai-run/context-record';
 import { type ResolvedModelRow } from './ai-run/contract';
+import { endRun } from './ai-run/done-notification';
 import {
   type EvalHold,
   evalLimits,
@@ -746,6 +746,6 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
     // Every step is written before the terminal status, so a client that
     // reloads on the status change never sees a timeline that is still growing.
     await timeline.flush();
-    await writeOutcome({ prisma, bus, run, payload, logger, reportProgress, outcome, modelRow });
+    await endRun({ dependencies, run, payload, logger, reportProgress, outcome, modelRow });
   };
 }

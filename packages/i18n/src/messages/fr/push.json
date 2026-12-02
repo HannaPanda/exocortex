@@ -20,5 +20,10 @@
       "timeRange": "De {from} à {to}",
       "timeRangeAcrossDays": "Du {from} au {toDate} à {to}"
     }
+  },
+  "aiRun": {
+    "doneTitle": "Ta réponse dans le chat IA est prête",
+    "failedTitle": "Ta réponse dans le chat IA n’a pas pu aboutir",
+    "untitled": "Chat IA"
   }
 }

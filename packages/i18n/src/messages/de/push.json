@@ -20,5 +20,10 @@
       "timeRange": "{from} bis {to} Uhr",
       "timeRangeAcrossDays": "{from} Uhr bis {toDate}, {to} Uhr"
     }
+  },
+  "aiRun": {
+    "doneTitle": "Deine Antwort im KI-Chat ist da",
+    "failedTitle": "Deine Antwort im KI-Chat ist nicht fertig geworden",
+    "untitled": "KI-Chat"
   }
 }

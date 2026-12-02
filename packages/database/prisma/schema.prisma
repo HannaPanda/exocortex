@@ -81,6 +81,11 @@ model User {
   /// person's avatar (issue #297). Only a preference: the type itself is
   /// worked out in the browser and travels over awareness, never stored.
   presenceDeviceType     Boolean             @default(true)
+  /// Whether an open eXocortex tab announces a finished AI chat answer through
+  /// the browser's own notification while the tab is out of sight (issue
+  /// #320). Only the wish: the browser's permission is asked for separately,
+  /// on a deliberate click, and stays with the browser.
+  chatDoneNotification   Boolean             @default(true)
   /// Which registry models the AI chat's model menu offers this person
   /// (issue #271), as slugs. Empty means no choice made: the menu shows every
   /// enabled model, as before. A slug the registry no longer has is ignored
@@ -4069,6 +4074,10 @@ enum NotificationKind {
   /// One of this person's automations switched itself off after repeated
   /// failures, or a scheduled run of it failed (issue #107). Mail only.
   FAILURE
+  /// An AI chat answer this person asked for is ready, failed or ended on a
+  /// question, after a wait long enough to have looked away (issue #320).
+  /// Push only, and only to devices that switched it on.
+  AI_RUN
 }
 
 /// How a notification reaches somebody.

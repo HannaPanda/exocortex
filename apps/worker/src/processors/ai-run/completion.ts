@@ -122,7 +122,7 @@ export async function writeFailure(input: {
   failure: RunFailure;
   outcome: RunOutcome;
   modelRow: ResolvedModelRow;
-}): Promise<void> {
+}): Promise<'CANCELLED' | 'TIMED_OUT' | 'FAILED' | null> {
   const { prisma, bus, run, payload, logger, failure, outcome } = input;
   // Facts for every reader to render in its own language, plus the German
   // rendering for a reader that predates the columns (issue #98, ADR-059).
@@ -152,7 +152,7 @@ export async function writeFailure(input: {
   });
   if (written.count === 0) {
     logger.warn('AI run already ended elsewhere; discarding this result', { runId: run.id });
-    return;
+    return null;
   }
   await bus.publish({
     type: 'ai.run.failed',
@@ -175,6 +175,7 @@ export async function writeFailure(input: {
     },
   });
   logger.warn('AI run failed', { runId: run.id, code: failure.code });
+  return terminalStatus;
 }
 
 /**
@@ -193,7 +194,7 @@ export async function writeSuccess(input: {
   reportProgress: AiJob['reportProgress'];
   outcome: RunOutcome;
   modelRow: ResolvedModelRow;
-}): Promise<void> {
+}): Promise<'COMPLETED' | null> {
   const { prisma, bus, run, payload, logger, reportProgress, outcome } = input;
   const written = await prisma.aiRun.updateMany({
     where: { id: run.id, status: { in: ['PENDING', 'RUNNING'] } },
@@ -207,7 +208,7 @@ export async function writeSuccess(input: {
   });
   if (written.count === 0) {
     logger.warn('AI run already ended elsewhere; discarding a completed result', { runId: run.id });
-    return;
+    return null;
   }
 
   if (run.conversationId !== null) {
@@ -255,18 +256,20 @@ export async function writeSuccess(input: {
     toolDomains: outcome.toolContext?.domains ?? [],
     imageInputs: outcome.imageInputs ?? 0,
   });
+  return 'COMPLETED';
 }
 
-/** The terminal write: the failure the run ended on, or its answer. */
+/**
+ * The terminal write: the failure the run ended on, or its answer. Answers
+ * the status this write set, or null when the run had already ended
+ * elsewhere and nothing was written.
+ */
 export async function writeOutcome(
   input: Omit<Parameters<typeof writeSuccess>[0], 'outcome'> & {
     outcome: RunOutcome & { failure: RunFailure | null };
   },
-): Promise<void> {
+): Promise<'COMPLETED' | 'CANCELLED' | 'TIMED_OUT' | 'FAILED' | null> {
   const { outcome } = input;
-  if (outcome.failure !== null) {
-    await writeFailure({ ...input, failure: outcome.failure });
-    return;
-  }
-  await writeSuccess(input);
+  if (outcome.failure !== null) return writeFailure({ ...input, failure: outcome.failure });
+  return writeSuccess(input);
 }

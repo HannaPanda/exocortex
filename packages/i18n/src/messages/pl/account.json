@@ -171,6 +171,10 @@
       "FAILURE": {
         "label": "Nieudane automatyzacje",
         "description": "Jedna z twoich automatyzacji wyłączyła się po powtarzających się błędach lub zaplanowane uruchomienie zakończyło się niepowodzeniem."
+      },
+      "AI_RUN": {
+        "label": "Odpowiedzi na czacie AI",
+        "description": "Odpowiedź, na którą czekasz co najmniej 20 sekund, jest gotowa, nie powiodła się lub wymaga doprecyzowania. Wskazuje tylko czat, nigdy samą treść odpowiedzi, i nie wyświetla powiadomień, gdy eXocortex jest widoczny na tym urządzeniu."
       }
     }
   },

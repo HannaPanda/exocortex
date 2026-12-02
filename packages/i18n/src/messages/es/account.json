@@ -171,6 +171,10 @@
       "FAILURE": {
         "label": "Automatizaciones fallidas",
         "description": "Una de tus automatizaciones se ha desactivado tras repetidos errores o una ejecución programada ha fallado."
+      },
+      "AI_RUN": {
+        "label": "Respuestas en el chat de IA",
+        "description": "Una respuesta que has estado esperando al menos 20 segundos está lista, ha fallado o termina con una pregunta. Solo indica el chat, nunca la respuesta, y no emite avisos mientras eXocortex esté visiblemente abierto en este dispositivo."
       }
     }
   },

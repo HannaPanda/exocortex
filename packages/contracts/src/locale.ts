@@ -121,6 +121,28 @@ export const DEFAULT_ACTIVE_BLOCK_MARKER = true;
 export const DEFAULT_PRESENCE_DEVICE_TYPE = true;
 
 /**
+ * Whether an open tab announces a finished AI chat answer with the browser's
+ * own notification while the tab is out of sight (issue #320).
+ *
+ * On by default, because the wish alone shows nothing: the browser's
+ * permission is the second half, asked for only on a deliberate click in the
+ * settings or the palette, never when a page loads. A person who already
+ * allowed notifications for push has said yes to being nudged by this site.
+ */
+export const DEFAULT_CHAT_DONE_NOTIFICATION = true;
+
+/**
+ * How long an AI chat run has to have taken before its end is announced
+ * (issue #320), in milliseconds, counted from when the message was sent.
+ *
+ * Twenty seconds: a short answer is usually over before somebody has settled
+ * into another tab, and a notification for it would arrive while they are
+ * still glancing back. A run that searches, reads pages or writes is
+ * typically well beyond it, and those are the waits worth leaving.
+ */
+export const AI_RUN_NOTIFY_AFTER_MS = 20_000;
+
+/**
  * Which models the AI chat's model menu offers this person (issue #271), as
  * registry slugs.
  *
@@ -210,6 +232,7 @@ export const userPreferencesSchema = z.object({
   outlineHoverExpand: z.boolean(),
   activeBlockMarker: z.boolean(),
   presenceDeviceType: z.boolean(),
+  chatDoneNotification: z.boolean(),
   timeFormat: timeFormatSchema,
   spellcheck: z.boolean(),
   /** `null` follows the interface language. */
@@ -235,6 +258,7 @@ export const updateUserPreferencesRequestSchema = z
     outlineHoverExpand: z.boolean().optional(),
     activeBlockMarker: z.boolean().optional(),
     presenceDeviceType: z.boolean().optional(),
+    chatDoneNotification: z.boolean().optional(),
     timeFormat: timeFormatSchema.optional(),
     spellcheck: z.boolean().optional(),
     /** `null` clears the choice and follows the interface language again. */

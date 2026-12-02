@@ -171,6 +171,10 @@
       "FAILURE": {
         "label": "Automatisations en échec",
         "description": "L’une de tes automatisations s’est désactivée après des erreurs répétées, ou une exécution planifiée a échoué."
+      },
+      "AI_RUN": {
+        "label": "Réponses dans le chat IA",
+        "description": "Une réponse que tu as attendue pendant au moins 20 secondes est prête, a échoué ou se termine par une question. Ne mentionne que le chat, jamais la réponse, et reste discret tant qu’eXocortex est visiblement ouvert sur cet appareil."
       }
     }
   },

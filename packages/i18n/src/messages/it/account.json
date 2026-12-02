@@ -171,6 +171,10 @@
       "FAILURE": {
         "label": "Automazioni non riuscite",
         "description": "Una delle tue automazioni si è disattivata dopo ripetuti errori, oppure un’esecuzione programmata non è riuscita."
+      },
+      "AI_RUN": {
+        "label": "Risposte nella chat IA",
+        "description": "Una risposta che hai atteso per almeno 20 secondi è pronta, non è andata a buon fine o richiede un tuo chiarimento. Menziona solo la chat, mai la risposta, e resta silenziosa finché eXocortex è visibile e aperto su questo dispositivo."
       }
     }
   },

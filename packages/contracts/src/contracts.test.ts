@@ -231,6 +231,7 @@ describe('user preferences contract (issue #282)', () => {
         outlineHoverExpand: false,
         activeBlockMarker: true,
         presenceDeviceType: true,
+        chatDoneNotification: true,
         timeFormat: 'auto',
         spellcheck: true,
         spellcheckLanguage: null,
@@ -283,6 +284,17 @@ describe('presence device type contract (issue #297)', () => {
     });
     expect(() =>
       updateUserPreferencesRequestSchema.parse({ presenceDeviceType: 'mobile' }),
+    ).toThrow();
+  });
+});
+
+describe('chat done notification contract (issue #320)', () => {
+  it('switches the open tab announcing a finished answer on and off, and nothing else', () => {
+    expect(updateUserPreferencesRequestSchema.parse({ chatDoneNotification: false })).toEqual({
+      chatDoneNotification: false,
+    });
+    expect(() =>
+      updateUserPreferencesRequestSchema.parse({ chatDoneNotification: 'always' }),
     ).toThrow();
   });
 });

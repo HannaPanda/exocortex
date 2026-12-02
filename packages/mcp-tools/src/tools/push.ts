@@ -79,7 +79,11 @@ export const pushDeviceUpdateTool: AnyToolDefinition = defineTool({
     'Ändert, was ein angemeldetes Gerät hören soll, oder benennt es um. "kinds" ersetzt die ' +
     'Liste vollständig; eine leere Liste lässt das Gerät angemeldet, aber still. Die möglichen ' +
     'Arten sind CALENDAR (kurz vor einem Termin), COMMENT (Kommentar an einer eigenen ' +
-    'Seite oder Antwort im eigenen Gesprächsfaden) und AGENT (was exo_push_send schickt). ' +
+    'Seite oder Antwort im eigenen Gesprächsfaden), AGENT (was exo_push_send schickt) und ' +
+    'AI_RUN (eine eigene KI-Chat-Antwort ist nach mindestens 20 Sekunden fertig, ' +
+    'fehlgeschlagen oder endet mit einer Rückfrage; nennt nur den Chat, nicht die Antwort, und ' +
+    'bleibt still, solange eXocortex auf dem Gerät sichtbar offen ist). Geräte, die vor dieser ' +
+    'Art angemeldet wurden, haben sie nicht und bekommen sie nur, wenn man sie einschaltet. ' +
     'Die Geräte-Kennung steht in exo_push_devices.',
   inputSchema: z.object({
     deviceId: idSchema,

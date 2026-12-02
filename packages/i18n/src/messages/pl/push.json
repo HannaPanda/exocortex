@@ -20,5 +20,10 @@
       "timeRange": "od {from} do {to}",
       "timeRangeAcrossDays": "od {from} do {toDate}, {to}"
     }
+  },
+  "aiRun": {
+    "doneTitle": "Twoja odpowiedź na czacie SI jest gotowa",
+    "failedTitle": "Twoja odpowiedź na czacie SI nie została ukończona",
+    "untitled": "Czat SI"
   }
 }

@@ -15,6 +15,7 @@ const ROW = {
   outlineHoverExpand: false,
   activeBlockMarker: true,
   presenceDeviceType: true,
+  chatDoneNotification: true,
   timeFormat: 'AUTO',
   spellcheck: true,
   spellcheckLanguage: null as string | null,

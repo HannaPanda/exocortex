@@ -11,7 +11,7 @@ encrypted to.
 ## The two axes
 
 An **occasion** is what happened: `SHARE`, `COMMENT`, `CALENDAR`, `AGENT`,
-`FAILURE`. A
+`FAILURE`, `AI_RUN`. A
 **channel** is how it travels: `PUSH` or `EMAIL`. They are separate on purpose.
 Before issue #105 they were not — push knew three kinds on a device, mail knew
 six template names, and the same event was called different things on each
@@ -36,6 +36,7 @@ requester's language (ADR-062).
 | `CALENDAR` | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
 | `AGENT`    | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
 | `FAILURE`  | `EMAIL` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
+| `AI_RUN`   | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
 
 `SHARE` has no push row because a share is not a moment: the person it concerns
 is usually not here when it happens, and may have no device registered at all.
@@ -57,6 +58,21 @@ It has no push row because what it reports is still true tomorrow. It is not
 a channel for background faults in general: a failed queue job, an index that
 could not be rebuilt or a lost worker belongs to the logs and the alerts,
 because the person reading such a mail is not the person who could fix it.
+
+`AI_RUN` is an AI chat answer the person asked for, ready, failed or ended on
+a question after at least 20 seconds (`AI_RUN_NOTIFY_AFTER_MS`, issue #320).
+The worker queues it after the run's terminal write
+(`apps/worker/src/processors/ai-run/done-notification.ts`), only for a chat
+run that is no work item's, no eval's and was not cancelled, and only when a
+device of the requester lists the kind. It names the chat (or its page),
+never the answer, and opens `/chats?fortsetzen=<conversationId>`. The
+service worker shows nothing while a window of the app is visible on that
+device, because somebody looking needs no nudge. The migration that added it
+left every existing device's `kinds` alone: a phone registered before does
+not start buzzing about chats until somebody switches it on. The open tab
+announces the same run itself with the browser's Notification API
+(`chatDoneNotification` on the account, `docs/ai-architecture.md`), under the
+same tag, so the two replace each other rather than stacking.
 
 **The mail an automation sends is not in this table, on purpose** (issue #104,
 ADR-054). Everything here is an occasion somebody is _told_ about, where a

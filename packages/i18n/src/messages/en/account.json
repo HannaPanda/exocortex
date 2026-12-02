@@ -171,6 +171,10 @@
       "FAILURE": {
         "label": "Failed automations",
         "description": "One of your automations turned itself off after repeated errors, or a scheduled run failed."
+      },
+      "AI_RUN": {
+        "label": "Replies in AI chat",
+        "description": "A reply you have been waiting on for at least 20 seconds is ready, failed, or ends with a follow-up question. Mentions only the chat, never the reply, and stays quiet as long as eXocortex is visibly open on this device."
       }
     }
   },

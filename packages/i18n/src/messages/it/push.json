@@ -20,5 +20,10 @@
       "timeRange": "Dalle {from} alle {to}",
       "timeRangeAcrossDays": "Dalle {from} fino al {toDate}, {to}"
     }
+  },
+  "aiRun": {
+    "doneTitle": "La tua risposta nella chat IA è pronta",
+    "failedTitle": "La tua risposta nella chat IA non è stata completata",
+    "untitled": "Chat IA"
   }
 }

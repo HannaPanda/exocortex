@@ -21,7 +21,14 @@ import { z } from 'zod';
  * promise the deployment does not keep.
  */
 
-export const notificationKinds = ['SHARE', 'COMMENT', 'CALENDAR', 'AGENT', 'FAILURE'] as const;
+export const notificationKinds = [
+  'SHARE',
+  'COMMENT',
+  'CALENDAR',
+  'AGENT',
+  'FAILURE',
+  'AI_RUN',
+] as const;
 export const notificationKindSchema = z.enum(notificationKinds);
 export type NotificationKind = z.infer<typeof notificationKindSchema>;
 
@@ -143,6 +150,19 @@ export const NOTIFICATION_CATALOG: Readonly<Record<NotificationKind, Notificatio
        * concerns is by definition not watching the rule when it fails.
        */
       EMAIL: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'account' },
+    },
+  },
+  AI_RUN: {
+    channels: {
+      /**
+       * An AI chat answer is ready after a wait long enough to have looked
+       * away (issue #320). Push only: an answer is news for the minute it
+       * arrives, and a mail about it would be read after the person already
+       * went back to the chat. Existing devices do not gain it (the migration
+       * leaves their `kinds` alone); a device registered later starts with
+       * everything, like for every other kind.
+       */
+      PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
     },
   },
 };

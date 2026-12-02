@@ -171,6 +171,10 @@
       "FAILURE": {
         "label": "Mislukte automatiseringen",
         "description": "Een van je automatiseringen is na herhaalde fouten uitgeschakeld, of een geplande uitvoering is mislukt."
+      },
+      "AI_RUN": {
+        "label": "Antwoorden in de AI-chat",
+        "description": "Een antwoord waarop je minstens 20 seconden hebt gewacht, is klaar, mislukt of eindigt met een vraag. Noemt alleen de chat, nooit het antwoord, en blijft stil zolang eXocortex zichtbaar geopend is op dit apparaat."
       }
     }
   },

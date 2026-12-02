@@ -108,6 +108,7 @@ function renderPreferences(result: UserPreferences): string {
     `Gliederung beim Überfahren aufklappen: ${result.outlineHoverExpand ? 'an' : 'aus'}.`,
     `Markierung des Blocks mit dem Cursor am linken Rand: ${result.activeBlockMarker ? 'an' : 'aus'}.`,
     `Gerätetyp (Desktop oder Mobil) anderen auf derselben Seite zeigen: ${result.presenceDeviceType ? 'an' : 'aus'}.`,
+    `Browser-Benachrichtigung, wenn eine längere KI-Antwort fertig ist und der Tab nicht im Blick ist: ${result.chatDoneNotification ? 'an' : 'aus'}.`,
     `Rechtschreibprüfung des Browsers: ${describeSpellcheck(result)}.`,
   ].join('\n');
 }
@@ -120,7 +121,9 @@ export const userPreferencesTool: AnyToolDefinition = defineTool({
     'welche Modelle das Auswahlmenü des KI-Chats anbietet, und wie ' +
     'sich die angepinnte Gliederung einer Seite verhält, und ob der Editor den Block mit dem ' +
     'Cursor am linken Rand markiert, ob andere auf derselben Seite neben deinem Avatar sehen, ' +
-    'ob du am Desktop oder mobil bist (presenceDeviceType), und die Rechtschreibprüfung des Browsers (spellcheck true ' +
+    'ob du am Desktop oder mobil bist (presenceDeviceType), ob ein offener Tab sich mit einer ' +
+    'Browser-Benachrichtigung meldet, wenn eine längere KI-Antwort fertig ist ' +
+    '(chatDoneNotification), und die Rechtschreibprüfung des Browsers (spellcheck true ' +
     'oder false, spellcheckLanguage ein Sprachkürzel oder null für die Sprache der ' +
     'Oberfläche). locale null heißt, dass nie eine ' +
     'gewählt wurde; dann richtet sich die Oberfläche nach dem Browser. timeFormat ist auto ' +
@@ -128,7 +131,7 @@ export const userPreferencesTool: AnyToolDefinition = defineTool({
     '(mitlaufen, Standard) oder answerStart (am Antwortanfang bleiben). outlinePinned ist ' +
     'column (eigene Spalte, der Text weicht aus, Standard) oder overlay (über dem Text), ' +
     'outlineTransparency none, light oder strong, outlineDodge, outlineHoverExpand und ' +
-    'activeBlockMarker und presenceDeviceType true oder false. chatModels ist die Liste der Modell-Slugs, die das ' +
+    'activeBlockMarker, presenceDeviceType und chatDoneNotification true oder false. chatModels ist die Liste der Modell-Slugs, die das ' +
     'Modellmenü im KI-Chat zeigt; leer heißt keine Auswahl, dann zeigt es alle. Darunter ' +
     'stehen alle freigeschalteten Modelle mit ihrem Slug, damit sich chatModels setzen lässt.',
   inputSchema: z.object({}),
@@ -179,7 +182,14 @@ export const userPreferencesSetTool: AnyToolDefinition = defineTool({
     'dem der Cursor steht; false lässt ihn weg. presenceDeviceType: true (Standard) lässt ' +
     'die anderen, die dieselbe Seite gerade offen haben, neben deinem Avatar „Desktop“ oder ' +
     '„Mobil“ sehen (grob, im Browser aus Zeiger und Bildschirmbreite bestimmt, nie aus dem ' +
-    'User-Agent, nirgends gespeichert); false sendet keinen Gerätetyp. chatModels: die Liste der Modell-Slugs, die ' +
+    'User-Agent, nirgends gespeichert); false sendet keinen Gerätetyp. chatDoneNotification: ' +
+    'true (Standard) lässt einen offenen eXocortex-Tab eine Benachrichtigung von Browser bzw. ' +
+    'Betriebssystem zeigen, sobald eine KI-Antwort fertig ist, fehlschlägt oder mit einer ' +
+    'Rückfrage endet, die mindestens 20 Sekunden gebraucht hat, und nur, wenn der Tab gerade ' +
+    'nicht sichtbar ist; sie nennt nur den Chat, nie die Antwort. Wirkt erst, wenn der Browser ' +
+    'die Erlaubnis hat (die fragt nur die Person selbst in den Einstellungen ab, ein Agent kann ' +
+    'sie nicht erteilen); false schaltet es ab. Für geschlossene Tabs und andere Geräte ist ' +
+    'das die Push-Art AI_RUN, pro Gerät über exo_push_device_update. chatModels: die Liste der Modell-Slugs, die ' +
     'das Modellmenü im KI-Chat anbieten soll (ersetzt die ganze Liste; die Slugs nennt ' +
     'exo_me_preferences, ein Slug, den es nicht gibt, wird abgelehnt); das Modell des offenen ' +
     'Chats und das Standardmodell bleiben immer sichtbar, und im Menü führt „Alle Modelle ' +
