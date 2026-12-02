@@ -68,6 +68,7 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
     ui: {},
     tools: [
       'exo_database_view_create',
+      'exo_database_view_get',
       'exo_database_view_update',
       'exo_database_view_delete',
       'exo_database_view_reorder',

@@ -194,6 +194,44 @@ describe('database properties', () => {
     }
   });
 
+  it('creates a choice column with its options in order (issue #340)', async () => {
+    const collectionId = await createCollection('Mit Optionen');
+    const property = await properties.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: {
+        type: 'MULTI_SELECT',
+        name: 'Schlagworte',
+        options: [
+          { label: 'Rot', color: 'red' },
+          { label: 'Grün', color: 'green' },
+          { label: 'Blau', color: 'blue' },
+        ],
+      },
+      correlationId,
+    });
+    expect(property.options.map((option) => [option.label, option.color])).toEqual([
+      ['Rot', 'red'],
+      ['Grün', 'green'],
+      ['Blau', 'blue'],
+    ]);
+    const [listed] = await properties.list(collectionId, ownerId);
+    expect(listed?.options.map((option) => option.label)).toEqual(['Rot', 'Grün', 'Blau']);
+  });
+
+  it('refuses options on a column that is not a choice', async () => {
+    const collectionId = await createCollection('Text mit Optionen');
+    await expect(
+      properties.create({
+        collectionDocumentId: collectionId,
+        userId: ownerId,
+        request: { type: 'TEXT', name: 'Notiz', options: [{ label: 'A', color: 'gray' }] },
+        correlationId,
+      }),
+    ).rejects.toMatchObject({ code: 'validation_failed' });
+    expect(await properties.list(collectionId, ownerId)).toHaveLength(0);
+  });
+
   it('rejects a relation without a configuration', async () => {
     const collectionId = await createCollection('Ohne Konfiguration');
     await expect(

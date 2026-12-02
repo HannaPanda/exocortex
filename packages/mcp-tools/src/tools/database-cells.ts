@@ -2,6 +2,7 @@ import {
   type DatabaseProperty,
   type DatabaseRow,
   type DatabaseRowPropertyValue,
+  type DatabaseView,
   formatUniqueId,
   parseDatePropertyConfig,
   parseUniqueIdPropertyConfig,
@@ -144,7 +145,8 @@ export function formatRow(row: DatabaseRow, columns: CellColumns): string[] {
 /**
  * One column as `exo_database_schema` lists it. A column with an AI
  * instruction says so (issue #237): it is what exo_database_ai_fill_start can
- * fill. A UNIQUE_ID column names its prefix and next number (issue #339).
+ * fill. A UNIQUE_ID column names its prefix and next number (issue #339), a
+ * choice column its options (issue #340).
  */
 export function describeProperty(p: DatabaseProperty): string {
   const uniqueId =
@@ -155,5 +157,27 @@ export function describeProperty(p: DatabaseProperty): string {
     p.ai === null || p.ai === undefined
       ? ''
       : `, KI-Anweisung: ${p.ai.preset}, automatisch: ${p.ai.autoFill}`;
-  return `- ${p.name} (${p.type}, id: ${p.id})${uniqueId}${ai}`;
+  const options = p.options.length === 0 ? '' : `, Optionen: ${describeOptions(p)}`;
+  return `- ${p.name} (${p.type}, id: ${p.id})${uniqueId}${options}${ai}`;
+}
+
+/** A choice column's options in their order, with the id a write needs. */
+export function describeOptions(p: DatabaseProperty): string {
+  return p.options
+    .map((option) => `${option.label} (${option.color}, id: ${option.id})`)
+    .join('; ');
+}
+
+/**
+ * One view as `exo_database_schema` lists it: enough to see that a view has
+ * settings at all (issue #340); `exo_database_view_get` reads them in full.
+ */
+export function describeViewLine(view: DatabaseView): string {
+  const parts = [`${view.type}, id: ${view.id}`];
+  if (view.filters.conditions.length > 0) parts.push(`Filter: ${view.filters.conditions.length}`);
+  if (view.sorts.length > 0) parts.push(`Sortierung: ${view.sorts.length}`);
+  if (view.groupByPropertyId !== null) parts.push(`gruppiert nach: ${view.groupByPropertyId}`);
+  const hidden = view.config.visibleProperties.filter((entry) => !entry.visible).length;
+  if (hidden > 0) parts.push(`ausgeblendete Spalten: ${hidden}`);
+  return `- ${view.name} (${parts.join(', ')})`;
 }

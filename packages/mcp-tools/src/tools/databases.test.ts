@@ -4,14 +4,20 @@ import { type ExocortexApiClient } from '../client.js';
 import { ToolInputValidationError } from '../tool.js';
 
 import {
+  databaseViewGetTool,
+  databaseViewReorderTool,
+  databaseViewUpdateTool,
+  withOrderKeys,
+} from './database-views.js';
+import {
   databaseCreateTool,
   databaseOptionDeleteTool,
   databaseOptionUpdateTool,
+  databasePropertyCreateTool,
   databasePropertyReorderTool,
   databaseQueryTool,
   databaseRowGetTool,
   databaseSchemaTool,
-  databaseViewReorderTool,
 } from './databases.js';
 
 interface RecordedCall {
@@ -502,5 +508,174 @@ describe('databaseQueryTool (issue #255)', () => {
     expect(result.text).not.toContain('2026-02-27T00:00:00.000Z');
     // The data stays exactly what the API answered.
     expect(JSON.stringify(result.data)).toContain('2026-02-27T00:00:00.000Z');
+  });
+});
+
+/**
+ * Issue #340: an agent building a database could set a view but not read it
+ * back, needed a call per select option, and had to guess the `orderKey`
+ * format of a view's column list.
+ */
+describe('reading a view back and the column list of a view (issue #340)', () => {
+  const now = new Date().toISOString();
+  const property = (id: string, name: string, extra: Record<string, unknown> = {}) => ({
+    id,
+    documentId: 'col1234567',
+    type: 'TEXT',
+    name,
+    orderKey: 'a0',
+    config: null,
+    options: [],
+    createdAt: now,
+    updatedAt: now,
+    ...extra,
+  });
+  const view = {
+    id: 'view1234567',
+    documentId: 'col1234567',
+    type: 'TABLE',
+    name: 'Offen',
+    orderKey: 'a0',
+    filters: {
+      combinator: 'and',
+      conditions: [{ propertyId: 'propstatus1', operator: 'equals', value: 'opt1234567' }],
+    },
+    sorts: [{ propertyId: 'title', direction: 'asc' }],
+    groupByPropertyId: null,
+    config: {
+      visibleProperties: [
+        { propertyId: 'propnummer1', visible: true, orderKey: '0000' },
+        { propertyId: 'propstatus1', visible: false, orderKey: '0001' },
+      ],
+      columnWidths: { title: 240 },
+    },
+    createdAt: now,
+    updatedAt: now,
+  };
+  const responsesByPath: Record<string, unknown> = {
+    '/api/documents/col1234567/properties': {
+      properties: [
+        property('propstatus1', 'Status', {
+          type: 'SELECT',
+          options: [{ id: 'opt1234567', label: 'Offen', color: 'gray', orderKey: 'a0' }],
+        }),
+        property('propnotiz11', 'Notiz'),
+        property('propnummer1', 'Nummer', {
+          type: 'UNIQUE_ID',
+          config: { prefix: 'DA' },
+          nextNumber: 43,
+        }),
+      ],
+    },
+    '/api/documents/col1234567/views': { views: [view] },
+  };
+  const client: ExocortexApiClient = {
+    async request(input) {
+      return input.responseSchema.parse(responsesByPath[input.path]);
+    },
+    async upload() {
+      throw new Error('not used');
+    },
+  };
+
+  it('answers with the settings in the shape exo_database_view_update takes', async () => {
+    const result = await databaseViewGetTool.run(client, { documentId: 'col1234567' });
+    const data = result.data as {
+      settings: { filters: unknown; sorts: unknown; config: { columnWidths: unknown } };
+      columns: { name: string; visible: boolean }[];
+    };
+
+    expect(data.settings.filters).toEqual(view.filters);
+    expect(data.settings.sorts).toEqual(view.sorts);
+    expect(data.settings.config.columnWidths).toEqual({ title: 240 });
+    // Listed columns by key, the unlisted one behind them and visible.
+    expect(data.columns).toEqual([
+      expect.objectContaining({ name: 'Nummer', visible: true }),
+      expect.objectContaining({ name: 'Status', visible: false }),
+      expect.objectContaining({ name: 'Notiz', visible: true }),
+    ]);
+    // A UNIQUE_ID column names its settings (issue #339), a choice its options.
+    expect(result.text).toContain('Präfix: DA, nächste Nummer: 43');
+    expect(result.text).toContain('Optionen: Offen (gray, id: opt1234567)');
+    expect(result.text).toContain('ausgeblendet');
+    expect(result.text).toContain('"columnWidths"');
+  });
+
+  it('names the views there are when the one asked for is not one of them', async () => {
+    const result = await databaseViewGetTool.run(client, {
+      documentId: 'col1234567',
+      viewId: 'viewmissing',
+    });
+    expect(result.isError).toBe(true);
+    expect(result.text).toContain('Offen (id: view1234567)');
+  });
+
+  it('works the order keys out from the list order when one is missing', () => {
+    expect(
+      withOrderKeys([
+        { propertyId: 'propnotiz11', visible: true },
+        { propertyId: 'propstatus1', visible: false, orderKey: 'zz' },
+      ]),
+    ).toEqual([
+      { propertyId: 'propnotiz11', visible: true, orderKey: '0000' },
+      { propertyId: 'propstatus1', visible: false, orderKey: '0001' },
+    ]);
+    expect(withOrderKeys([{ propertyId: 'propnotiz11', visible: true, orderKey: 'b' }])).toEqual([
+      { propertyId: 'propnotiz11', visible: true, orderKey: 'b' },
+    ]);
+  });
+
+  it('sends the keyed list to the view endpoint', async () => {
+    const { client: fake, calls } = createFakeClient(view);
+    await databaseViewUpdateTool.run(fake, {
+      documentId: 'col1234567',
+      viewId: 'view1234567',
+      config: {
+        rowHeight: 'tall',
+        visibleProperties: [
+          { propertyId: 'propstatus1', visible: true },
+          { propertyId: 'propnotiz11', visible: false },
+        ],
+      },
+    });
+    expect(calls[0]?.path).toBe('/api/documents/col1234567/views/view1234567');
+    expect(calls[0]?.body).toEqual({
+      config: {
+        rowHeight: 'tall',
+        visibleProperties: [
+          { propertyId: 'propstatus1', visible: true, orderKey: '0000' },
+          { propertyId: 'propnotiz11', visible: false, orderKey: '0001' },
+        ],
+      },
+    });
+  });
+
+  it('creates a choice column with its options in one call', async () => {
+    const { client: fake, calls } = createFakeClient(
+      property('propstatus1', 'Status', {
+        type: 'SELECT',
+        options: [
+          { id: 'opt1234567', label: 'Offen', color: 'gray', orderKey: 'a0' },
+          { id: 'opt7654321', label: 'Erledigt', color: 'green', orderKey: 'a1' },
+        ],
+      }),
+    );
+    const result = await databasePropertyCreateTool.run(fake, {
+      documentId: 'col1234567',
+      type: 'SELECT',
+      name: 'Status',
+      options: [
+        { label: 'Offen', color: 'gray' },
+        { label: 'Erledigt', color: 'green' },
+      ],
+    });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.body).toMatchObject({
+      options: [
+        { label: 'Offen', color: 'gray' },
+        { label: 'Erledigt', color: 'green' },
+      ],
+    });
+    expect(result.text).toContain('mit 2 Option(en)');
   });
 });

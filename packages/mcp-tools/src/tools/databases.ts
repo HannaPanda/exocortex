@@ -4,14 +4,12 @@ import {
   createDatabasePropertyOptionRequestSchema,
   createDatabasePropertyRequestSchema,
   createDatabaseRowRequestSchema,
-  createDatabaseViewRequestSchema,
   type DatabaseProperty,
   databasePropertyOptionSchema,
   databasePropertySchema,
   type DatabasePropertyType,
   type DatabaseRow,
   databaseRowSchema,
-  databaseViewSchema,
   documentDetailSchema,
   documentIconColorSchema,
   documentIconSchema,
@@ -21,14 +19,13 @@ import {
   documentTitleSchema,
   idSchema,
   IMPLEMENTED_PROPERTY_TYPES,
+  MAX_INITIAL_PROPERTY_OPTIONS,
   queryDatabaseRowsRequestSchema,
   queryDatabaseRowsResponseSchema,
   reorderDatabasePropertyRequestSchema,
-  reorderDatabaseViewRequestSchema,
   updateDatabasePropertyOptionRequestSchema,
   updateDatabasePropertyRequestSchema,
   updateDatabaseRowValuesRequestSchema,
-  updateDatabaseViewRequestSchema,
 } from '@exocortex/contracts';
 
 import { renderMarkdownTable } from '../format.js';
@@ -39,7 +36,15 @@ import {
 } from '../local-schemas.js';
 import { type AnyToolDefinition, defineTool } from '../tool.js';
 
-import { cellColumnsOf, describeProperty, formatRow, formatRowCell } from './database-cells.js';
+import {
+  cellColumnsOf,
+  describeOptions,
+  describeProperty,
+  describeViewLine,
+  formatRow,
+  formatRowCell,
+} from './database-cells.js';
+import { DATABASE_VIEW_TOOLS } from './database-views.js';
 import { ICON_COLOR_DESCRIPTION, ICON_DESCRIPTION } from './pages.js';
 
 /**
@@ -75,10 +80,25 @@ const propertyConfigSchema = z
   .optional()
   .describe(PROPERTY_CONFIG_DESCRIPTION);
 
+/**
+ * A choice column's options, given with the column (issue #340) instead of one
+ * exo_database_option_create call each.
+ */
+const initialOptionsSchema = z
+  .array(createDatabasePropertyOptionRequestSchema)
+  .max(MAX_INITIAL_PROPERTY_OPTIONS)
+  .optional()
+  .describe(
+    'Nur SELECT und MULTI_SELECT: die Optionen, mit denen die Spalte startet, in dieser ' +
+      'Reihenfolge, z. B. [{"label":"Offen","color":"gray"},{"label":"Erledigt","color":"green"}]. ' +
+      'Bei anderen Typen weglassen.',
+  );
+
 const createDatabaseRequestPropertySchema = z.object({
   type: implementedPropertyTypeSchema,
   name: z.string().trim().min(1).max(100),
   config: propertyConfigSchema,
+  options: initialOptionsSchema,
 });
 
 const databaseCreateInputSchema = z.object({
@@ -129,7 +149,12 @@ export const databaseCreateTool: AnyToolDefinition = defineTool({
       const created = await client.request({
         method: 'POST',
         path: `/api/documents/${document.id}/properties`,
-        body: { type: property.type, name: property.name, config: property.config },
+        body: {
+          type: property.type,
+          name: property.name,
+          config: property.config,
+          options: property.options,
+        },
         responseSchema: databasePropertySchema,
       });
       properties.push(created);
@@ -145,8 +170,9 @@ export const databaseCreateTool: AnyToolDefinition = defineTool({
 export const databaseSchemaTool: AnyToolDefinition = defineTool({
   name: 'exo_database_schema',
   description:
-    'Liest Zeilenanzahl, Spalten und Ansichten einer Datenbank. Eine Spalte mit KI-Anweisung ' +
-    'nennt ihre Vorlage; sie lässt sich mit exo_database_ai_fill_start ausfüllen.',
+    'Liest Zeilenanzahl, Spalten (samt Optionen) und Ansichten einer Datenbank. Eine Spalte mit ' +
+    'KI-Anweisung nennt ihre Vorlage; sie lässt sich mit exo_database_ai_fill_start ausfüllen. ' +
+    'Filter, Sortierung, Spaltenreihenfolge und Breiten einer Ansicht liest exo_database_view_get.',
   inputSchema: z.object({ documentId: idSchema }),
   surfaces: ['mcp', 'ai'],
   domain: 'databases',
@@ -170,7 +196,7 @@ export const databaseSchemaTool: AnyToolDefinition = defineTool({
       }),
     ]);
     const propertyLines = properties.properties.map(describeProperty);
-    const viewLines = views.views.map((v) => `- ${v.name} (${v.type}, id: ${v.id})`);
+    const viewLines = views.views.map(describeViewLine);
     const text = [
       `Zeilen: ${detail.rowCount ?? 0}`,
       `Spalten (${properties.properties.length}):`,
@@ -188,11 +214,18 @@ export const databaseSchemaTool: AnyToolDefinition = defineTool({
 const databasePropertyCreateInputSchema = z
   .object({ documentId: idSchema })
   .extend(createDatabasePropertyRequestSchema.shape)
-  .extend({ type: implementedPropertyTypeSchema, config: propertyConfigSchema });
+  .extend({
+    type: implementedPropertyTypeSchema,
+    config: propertyConfigSchema,
+    options: initialOptionsSchema,
+  });
 
 export const databasePropertyCreateTool: AnyToolDefinition = defineTool({
   name: 'exo_database_property_create',
-  description: 'Fügt einer Datenbank eine neue Spalte hinzu.',
+  description:
+    'Fügt einer Datenbank eine neue Spalte hinzu. Eine Auswahlspalte (SELECT/MULTI_SELECT) ' +
+    'bekommt ihre Optionen gleich mit (options); weitere kommen später mit ' +
+    'exo_database_option_create dazu.',
   inputSchema: databasePropertyCreateInputSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'databases',
@@ -206,8 +239,12 @@ export const databasePropertyCreateTool: AnyToolDefinition = defineTool({
       body,
       responseSchema: databasePropertySchema,
     });
+    const options =
+      result.options.length === 0
+        ? ''
+        : ` mit ${result.options.length} Option(en): ${describeOptions(result)}`;
     return {
-      text: `Spalte erstellt: ${result.name} (${result.type}, id: ${result.id})`,
+      text: `Spalte erstellt: ${result.name} (${result.type}, id: ${result.id})${options}`,
       data: result,
     };
   },
@@ -383,122 +420,6 @@ export const databasePropertyReorderTool: AnyToolDefinition = defineTool({
   },
 });
 
-const databaseViewCreateInputSchema = z
-  .object({ documentId: idSchema })
-  .extend(createDatabaseViewRequestSchema.shape);
-
-export const databaseViewCreateTool: AnyToolDefinition = defineTool({
-  name: 'exo_database_view_create',
-  description:
-    'Legt eine neue Ansicht (Tabelle, Board, Galerie oder Kalender) für eine Datenbank an.',
-  inputSchema: databaseViewCreateInputSchema,
-  surfaces: ['mcp', 'ai'],
-  domain: 'databases',
-  mutating: true,
-  target: (input) => `document:${input.documentId}`,
-  async execute(client, input) {
-    const { documentId, ...body } = input;
-    const result = await client.request({
-      method: 'POST',
-      path: `/api/documents/${documentId}/views`,
-      body,
-      responseSchema: databaseViewSchema,
-    });
-    return {
-      text: `Ansicht erstellt: ${result.name} (${result.type}, id: ${result.id})`,
-      data: result,
-    };
-  },
-});
-
-/** See the comment on `databasePropertyUpdateInputSchema` about re-applying the refine. */
-const databaseViewUpdateInputSchema = z
-  .object({ documentId: idSchema, viewId: idSchema })
-  .extend(updateDatabaseViewRequestSchema.shape)
-  .refine(
-    (value) =>
-      value.name !== undefined ||
-      value.filters !== undefined ||
-      value.sorts !== undefined ||
-      value.groupByPropertyId !== undefined ||
-      value.config !== undefined,
-    { message: 'At least one field must be provided' },
-  );
-
-export const databaseViewUpdateTool: AnyToolDefinition = defineTool({
-  name: 'exo_database_view_update',
-  description:
-    'Ändert Name, Filter, Sortierung oder Konfiguration einer Ansicht. sorts ersetzt die ganze ' +
-    'Liste und ist nach Priorität geordnet: die erste Regel entscheidet, jede weitere nur bei ' +
-    'Gleichstand. propertyId ist eine Spalte der Datenbank oder "title" für den Zeilennamen, ' +
-    'z. B. [{propertyId:<Datum>,direction:"desc"},{propertyId:"title",direction:"asc"}]. ' +
-    'config.columnWidths ersetzt die Spaltenbreiten der Tabelle (Pixel, 80 bis 720, Schlüssel ' +
-    'ist die Spalten-id oder "title"); so lassen sich auch alle Spalten auf einmal an ihren ' +
-    'Inhalt anpassen, wie es der Knopf im Ansichtsmenü tut.',
-  inputSchema: databaseViewUpdateInputSchema,
-  surfaces: ['mcp', 'ai'],
-  domain: 'databases',
-  mutating: true,
-  destructive: true,
-  target: (input) => `document:${input.documentId}`,
-  async execute(client, input) {
-    const { documentId, viewId, ...body } = input;
-    const result = await client.request({
-      method: 'PATCH',
-      path: `/api/documents/${documentId}/views/${viewId}`,
-      body,
-      responseSchema: databaseViewSchema,
-    });
-    return { text: `Ansicht aktualisiert: ${result.name} (id: ${result.id})`, data: result };
-  },
-});
-
-const databaseViewReorderInputSchema = z
-  .object({ documentId: idSchema, viewId: idSchema })
-  .extend(reorderDatabaseViewRequestSchema.shape);
-
-export const databaseViewReorderTool: AnyToolDefinition = defineTool({
-  name: 'exo_database_view_reorder',
-  description:
-    'Verschiebt eine Ansicht in der Leiste über der Datenbank. afterViewId ist die Ansicht, ' +
-    'hinter die sie rutscht, oder null für ganz nach vorne. Die erste Ansicht ist die, die ' +
-    'beim Öffnen der Datenbank gezeigt wird.',
-  inputSchema: databaseViewReorderInputSchema,
-  surfaces: ['mcp', 'ai'],
-  domain: 'databases',
-  mutating: true,
-  target: (input) => `document:${input.documentId}`,
-  async execute(client, input) {
-    const { documentId, viewId, ...body } = input;
-    const result = await client.request({
-      method: 'POST',
-      path: `/api/documents/${documentId}/views/${viewId}/reorder`,
-      body,
-      responseSchema: databaseViewSchema,
-    });
-    return { text: `Ansicht verschoben: ${result.name} (id: ${result.id})`, data: result };
-  },
-});
-
-export const databaseViewDeleteTool: AnyToolDefinition = defineTool({
-  name: 'exo_database_view_delete',
-  description: 'Löscht eine Ansicht einer Datenbank.',
-  inputSchema: z.object({ documentId: idSchema, viewId: idSchema }),
-  surfaces: ['mcp', 'ai'],
-  domain: 'databases',
-  mutating: true,
-  destructive: true,
-  target: (input) => `document:${input.documentId}`,
-  async execute(client, input) {
-    const result = await client.request({
-      method: 'DELETE',
-      path: `/api/documents/${input.documentId}/views/${input.viewId}`,
-      responseSchema: deletedResultSchema,
-    });
-    return { text: `Ansicht ${input.viewId} gelöscht.`, data: result };
-  },
-});
-
 const MAX_QUERY_ROWS = 50;
 
 function propertyLabelsFor(rows: readonly DatabaseRow[]): string[] {
@@ -662,10 +583,7 @@ export const DATABASE_TOOLS: readonly AnyToolDefinition[] = [
   databaseOptionCreateTool,
   databaseOptionUpdateTool,
   databaseOptionDeleteTool,
-  databaseViewCreateTool,
-  databaseViewUpdateTool,
-  databaseViewReorderTool,
-  databaseViewDeleteTool,
+  ...DATABASE_VIEW_TOOLS,
   databaseQueryTool,
   databaseRowGetTool,
   databaseRowCreateTool,

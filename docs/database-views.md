@@ -264,6 +264,14 @@ handles in the header, all read through
 | `rowHeight`         | `short`/`medium`/`tall` = 1/3/6 lines per cell. A clamp, never a data limit: the full value is always reachable in the cell overlay and in the row's page header (also in the side panel).                        |
 | `visibleProperties` | Which columns are shown, and in which order. A property **missing** from the list counts as visible, so a newly created property appears without the view having to be updated.                                   |
 
+Each `visibleProperties` entry is `{ propertyId, visible, orderKey }`, and
+`orderKey` is compared as a plain string. The browser always rewrites the
+whole list with fixed-width position keys (`"0000"`, `"0001"`, ...).
+`exo_database_view_update` takes the list in display order and fills those
+same keys itself when an entry leaves `orderKey` out, and
+`exo_database_view_get` reads a view back in the shape the update takes,
+with its columns in display order by the rule above (issue #340).
+
 A column's width is dragged at the divider on the right edge of its header,
 and fitted to its content by a double-click on that divider, Enter on it, or
 "Breite an Inhalt anpassen" in the column menu (issue #277). The fit is

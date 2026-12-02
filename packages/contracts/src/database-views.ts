@@ -132,6 +132,9 @@ export type CreateDatabasePropertyOptionRequest = z.infer<
   typeof createDatabasePropertyOptionRequestSchema
 >;
 
+/** How many options a column may be created with in one request (issue #340). */
+export const MAX_INITIAL_PROPERTY_OPTIONS = 100;
+
 export const updateDatabasePropertyOptionRequestSchema = z.object({
   label: z.string().trim().min(1).max(100).optional(),
   color: databaseOptionColorSchema.optional(),
@@ -299,6 +302,15 @@ export const createDatabasePropertyRequestSchema = z.object({
    * those three carry their whole meaning in it.
    */
   config: z.record(z.string(), z.unknown()).nullable().optional(),
+  /**
+   * SELECT and MULTI_SELECT only: the options the column starts with, in
+   * order, created in the same transaction as the column (issue #340). Any
+   * other type refuses a non-empty list rather than dropping it.
+   */
+  options: z
+    .array(createDatabasePropertyOptionRequestSchema)
+    .max(MAX_INITIAL_PROPERTY_OPTIONS)
+    .optional(),
 });
 export type CreateDatabasePropertyRequest = z.infer<typeof createDatabasePropertyRequestSchema>;
 

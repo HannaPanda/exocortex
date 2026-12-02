@@ -147,6 +147,23 @@ export class DatabasePropertiesService {
     const context = await this.requireCollection(input.collectionDocumentId, input.userId);
     assertPolicy(canManageDatabaseSchema(context.role, context.document));
 
+    // Options travel with the column so an agent does not need a call per
+    // option (issue #340). Only a choice column has any; a list given to
+    // another type is refused rather than silently dropped.
+    const initialOptions = input.request.options ?? [];
+    if (
+      initialOptions.length > 0 &&
+      input.request.type !== 'SELECT' &&
+      input.request.type !== 'MULTI_SELECT'
+    ) {
+      throw AppError.validation('Only SELECT and MULTI_SELECT properties take options');
+    }
+    let optionKey: string | null = null;
+    const optionRows = initialOptions.map((option) => {
+      optionKey = generateOrderKey(optionKey, null);
+      return { label: option.label, color: option.color, orderKey: optionKey };
+    });
+
     const uniqueId =
       input.request.type === 'UNIQUE_ID' ? parseUniqueIdConfigRequest(input.request.config) : null;
     const config =
@@ -185,6 +202,7 @@ export class DatabasePropertiesService {
       name: input.request.name,
       orderKey,
       ...(config === null ? {} : { config: config as Prisma.InputJsonValue }),
+      ...(optionRows.length === 0 ? {} : { options: { create: optionRows } }),
     };
     const created =
       uniqueId === null
