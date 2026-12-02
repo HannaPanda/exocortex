@@ -82,6 +82,18 @@ const WORKFLOW_DRAFT_ROUTES: readonly [string, RegExp][] = [
   ['POST', /^\/api\/workflows\/[^/]+\/duplicate$/],
 ];
 
+/**
+ * POSTs that are reads by class. A download ticket (issue #204) is a POST
+ * only because it stores the hash of a secret; what it hands out is a read of
+ * one file the caller may read, so a read-only token and a run held to
+ * `read_only` can mint one. A link's title (issue #322) is a POST only so the
+ * address stays out of access logs; it stores and changes nothing.
+ */
+const READ_POST_ROUTES: readonly [string, RegExp][] = [
+  ['POST', /^\/api\/attachments\/[^/]+\/download-tickets$/u],
+  ['POST', /^\/api\/workspaces\/[^/]+\/research\/link-title$/u],
+];
+
 function matches(routes: readonly [string, RegExp][], method: string, path: string): boolean {
   return routes.some(([verb, pattern]) => verb === method && pattern.test(path));
 }
@@ -151,12 +163,7 @@ export function requestClassFor(method: string, path: string): RequestClass {
     return 'admin';
   }
   if (SAFE_METHODS.has(verb)) return 'read';
-  // A download ticket (issue #204) is a POST only because it stores the hash
-  // of a secret; what it hands out is a read of one file the caller may read,
-  // so a read-only token and a run held to `read_only` can mint one.
-  if (verb === 'POST' && /^\/api\/attachments\/[^/]+\/download-tickets$/u.test(path)) {
-    return 'read';
-  }
+  if (matches(READ_POST_ROUTES, verb, path)) return 'read';
   if (matches(REPORT_ROUTES, verb, path)) return 'report';
   if (matches(PROPOSE_ROUTES, verb, path)) return 'propose';
   return 'write';

@@ -21,8 +21,9 @@ import { isPublicAddress, PrivateAddressError, publicOnlyLookup } from './public
  * - **A literal address is judged here.** Node never calls a `lookup` for
  *   `https://127.0.0.1/`, so the socket-level guard would wave it through.
  * - **Plain `http` is refused** unless the caller says otherwise. A bearer
- *   token sent in the clear is a token for whoever is on the path; the only
- *   caller that turns this off is a test talking to its own loopback server.
+ *   token sent in the clear is a token for whoever is on the path; the
+ *   callers that turn this off are a test talking to its own loopback server
+ *   and the link title reader, which sends no credential (`allowHttp`).
  * - **Nothing is followed.** A redirect comes back as the 3xx it is, and the
  *   SDK decides whether to ask again (it only does so within the origin). The
  *   next request passes through here again, so a redirect into the host's own
@@ -43,6 +44,12 @@ export interface GuardedFetchOptions {
    * the whole operation instead.
    */
   onResponseTooLarge?: (error: ResponseTooLargeError) => void;
+  /**
+   * Allow plain `http:` as well. Only for a caller that sends no credential:
+   * reading a page's title for a pasted link (issue #322) has nothing to leak
+   * on the path, and refusing `http` would leave every such address bare.
+   */
+  allowHttp?: boolean;
   /** Only for tests: allow `http:` and use this lookup instead of the public-only one. */
   insecureForTests?: {
     lookup: LookupFunction;
@@ -156,7 +163,10 @@ function cappedStream(
 export function createGuardedFetch(options: GuardedFetchOptions): GuardedFetch {
   const lookup = options.insecureForTests?.lookup ?? publicOnlyLookup();
   const allowLiteral = options.insecureForTests?.allowLiteral ?? isPublicAddress;
-  const allowedProtocols = options.insecureForTests ? ['https:', 'http:'] : ['https:'];
+  const allowedProtocols =
+    options.insecureForTests !== undefined || options.allowHttp === true
+      ? ['https:', 'http:']
+      : ['https:'];
 
   return (input, init) =>
     new Promise<Response>((resolve, reject) => {

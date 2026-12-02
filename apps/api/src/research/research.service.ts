@@ -3,11 +3,14 @@ import { Inject, Injectable } from '@nestjs/common';
 import {
   AiProviderError,
   checkPublicAddress,
+  readLinkTitle,
   type WebFetcher,
   type WebSearcher,
 } from '@exocortex/ai';
 import { assertPolicy, canReadWorkspace, WorkspaceAccessService } from '@exocortex/auth';
 import {
+  type LinkTitleRequest,
+  type LinkTitleResponse,
   type WebFetchRequest,
   type WebFetchResponse,
   type WebSearchRequest,
@@ -144,6 +147,33 @@ export class ResearchService {
   }
 
   /**
+   * The title of a web page, for a link pasted into a page (issue #322).
+   *
+   * Membership only, no AI switch: a person pasting an address is not asking
+   * the AI anything. The read itself is `readLinkTitle`, which goes through
+   * the guarded fetch (public addresses only, judged at the socket) and never
+   * through Steel. The log names the host and the outcome, not the path, which
+   * can carry somebody's query.
+   */
+  async linkTitle(input: {
+    workspaceId: string;
+    userId: string;
+    request: LinkTitleRequest;
+  }): Promise<LinkTitleResponse> {
+    const role = await this.access.findRole(input.workspaceId, input.userId);
+    assertPolicy(canReadWorkspace(role));
+    const startedAt = Date.now();
+    const result = await readLinkTitle(input.request.url);
+    this.logger.info('Read a link title', {
+      workspaceId: input.workspaceId,
+      host: hostOf(result.url),
+      outcome: result.outcome,
+      tookMs: Date.now() - startedAt,
+    });
+    return result;
+  }
+
+  /**
    * Membership, then the switch.
    *
    * `canReadWorkspace` rather than something stricter: reading a public web
@@ -165,6 +195,14 @@ export class ResearchService {
       maxChars: settings['ai.webResearchMaxChars'],
       maxResults: settings['ai.webSearchMaxResults'],
     };
+  }
+}
+
+function hostOf(address: string): string | null {
+  try {
+    return new URL(address).host;
+  } catch {
+    return null;
   }
 }
 

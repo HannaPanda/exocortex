@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-331 routes are reachable from at least one client; 197 from all three.
+332 routes are reachable from at least one client; 198 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -346,6 +346,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/workspaces/:x/projects` | ✓ | ✓ | ✓ | `exo_project_create` |
 | `POST /api/workspaces/:x/render/templates` | ✓ | ✓ | ✓ | `exo_render_template_create` |
 | `POST /api/workspaces/:x/research/fetch` | · | ✓ | ✓ | `exo_web_fetch` |
+| `POST /api/workspaces/:x/research/link-title` | ✓ | ✓ | ✓ | `exo_link_title` |
 | `POST /api/workspaces/:x/research/search` | · | ✓ | ✓ | `exo_web_search` |
 | `POST /api/workspaces/:x/saved-queries` | ✓ | ✓ | ✓ | `exo_saved_query_create` |
 | `POST /api/workspaces/:x/saved-queries/preview` | ✓ | ✓ | ✓ | `exo_saved_query_preview` |

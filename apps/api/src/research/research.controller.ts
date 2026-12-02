@@ -1,8 +1,13 @@
 import { Body, Controller, Param, Post } from '@nestjs/common';
 import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 
 import { type VerifiedSession } from '@exocortex/auth';
 import {
+  type LinkTitleRequest,
+  linkTitleRequestSchema,
+  type LinkTitleResponse,
+  linkTitleResponseSchema,
   type WebFetchRequest,
   webFetchRequestSchema,
   type WebFetchResponse,
@@ -50,5 +55,21 @@ export class ResearchController {
     @Body(zodPipe(webFetchRequestSchema)) request: WebFetchRequest,
   ): Promise<WebFetchResponse> {
     return this.research.fetch({ workspaceId, userId: session.userId, request });
+  }
+
+  /**
+   * The title of a web page, for a pasted link (issue #322). A member's read,
+   * not web research: it answers whether or not the AI may use the web.
+   * Throttled, because every paste of an address asks it.
+   */
+  @Post('link-title')
+  @Throttle({ default: { limit: 60, ttl: 60_000 } })
+  @ApiOkResponse({ schema: openApiResponseSchema(linkTitleResponseSchema) })
+  async linkTitle(
+    @CurrentSession() session: VerifiedSession,
+    @Param('workspaceId') workspaceId: string,
+    @Body(zodPipe(linkTitleRequestSchema)) request: LinkTitleRequest,
+  ): Promise<LinkTitleResponse> {
+    return this.research.linkTitle({ workspaceId, userId: session.userId, request });
   }
 }

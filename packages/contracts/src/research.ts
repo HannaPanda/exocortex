@@ -82,3 +82,26 @@ export const webFetchResponseSchema = z.object({
   tookMs: z.number().int().nonnegative(),
 });
 export type WebFetchResponse = z.infer<typeof webFetchResponseSchema>;
+
+/**
+ * The title of a web page, for a pasted link (issue #322).
+ *
+ * Not part of web research: no AI switch governs it, nothing is rendered and
+ * only the title comes back. The outcome is one of four words and never a
+ * network message, so it says nothing about what this host can reach.
+ */
+export const linkTitleRequestSchema = z.object({
+  url: z.string().trim().min(1).max(2_000),
+});
+export type LinkTitleRequest = z.infer<typeof linkTitleRequestSchema>;
+
+export const LINK_TITLE_OUTCOMES = ['found', 'no_title', 'refused', 'failed'] as const;
+
+export const linkTitleResponseSchema = z.object({
+  /** The address as asked for, normalized. */
+  url: z.string(),
+  /** One line of plain text; `null` unless `outcome` is `found`. */
+  title: z.string().nullable(),
+  outcome: z.enum(LINK_TITLE_OUTCOMES),
+});
+export type LinkTitleResponse = z.infer<typeof linkTitleResponseSchema>;

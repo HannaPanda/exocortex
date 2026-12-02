@@ -154,6 +154,11 @@ describe('request classes (issue #141)', () => {
     expect(requestClassFor('POST', '/api/workspaces/w1/attachments/upload-tickets')).toBe('write');
   });
 
+  it("counts reading a link's title as a read, and web research beside it not (issue #322)", () => {
+    expect(requestClassFor('POST', '/api/workspaces/w1/research/link-title')).toBe('read');
+    expect(requestClassFor('POST', '/api/workspaces/w1/research/fetch')).toBe('write');
+  });
+
   it('lets a propose token report on work and propose, and nothing else', () => {
     expect(requestClassFor('PATCH', '/api/work-items/abc123')).toBe('report');
     expect(requestClassFor('POST', '/api/work-items/abc123/notes')).toBe('report');
