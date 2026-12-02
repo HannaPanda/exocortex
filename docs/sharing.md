@@ -231,6 +231,21 @@ Two things to keep in mind when changing this feature:
   `/geteilt/<id>`, so a click on a page of the same share stays in the shared
   view; a link to a page outside it gets the same refusal there as anywhere.
   `exocortex.grants.changed` also drops the cached branches.
+- **A shared database updates live for its reader, through its page alone**
+  (issue #315). A grantee is in no workspace room, so the shared view follows
+  single pages: `DatabaseShell` and `RowPropertiesHeader` call
+  `usePageRealtime` with `useInSharedView()`, which sends `page.subscribe` for
+  the database or the row. The gateway answers only a page
+  `findDocumentContext` lets the account read, and asks again before every
+  delivery (two seconds of reuse at most, cleared by any revocation about the
+  account), so a withdrawn grant stops the next event on an open socket. Only
+  `database.row.updated`, `database.property.changed` and
+  `database.view.changed` travel this way (`pageSubscriptionSubjects`), all of
+  them ids only; a row change reaches whoever follows its database or the row.
+  Rows created, renamed or trashed (page events, which carry titles), a
+  column changed under a row shared on its own, and comments are not on the
+  list: they arrive on the next read. A new event type joins the list only
+  after somebody has checked that it names nothing outside the page.
 - **A shared row names its people, and lists nobody else.** A row answer
   carries the names of the accounts its Person and created-by cells name
   (`people`, issue #314), so a guest reads the same names a member does. The

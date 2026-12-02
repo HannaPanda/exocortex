@@ -208,6 +208,17 @@ The mechanism is a Redis channel of its own, `exocortex:revocations`, carrying
   on the very next message, before any close can be acknowledged — and then
   closes the socket, so the client reconnects with a fresh ticket.
 
+A reader who holds only a page grant is in no workspace room, and follows
+single pages instead (`page.subscribe`, issue #315). That subscription is not
+a room: the gateway asks `findDocumentContext` again before every delivery
+(an answer is reused for at most two seconds, and every revocation about the
+account clears it at once), carries only the three database events of
+`pageSubscriptionSubjects` in `packages/contracts/src/events.ts`, and skips a
+socket that already has the event through its room. A grant that is withdrawn,
+narrowed or moved away from under the page therefore stops the next event on
+a socket that stays open; `realtime.gateway.test.ts` → "page subscriptions"
+holds the cases that must deliver nothing.
+
 Nothing is ever _granted_ into a live connection: a promotion publishes a
 revocation exactly like a demotion does, and the wider rights arrive through the
 new handshake. A server that quietly upgraded an open connection would be an
