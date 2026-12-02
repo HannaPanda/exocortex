@@ -139,6 +139,8 @@ test.describe('image menu', () => {
     const surface = page.getByTestId('editor-surface');
     await expect(surface).toBeVisible();
     await surface.click();
+    await page.keyboard.type('Oben');
+    await page.keyboard.press('Enter');
     await page.keyboard.type('/bild');
     await expect(page.getByTestId('slash-option-image')).toBeVisible();
     await page.getByTestId('slash-option-image').click();
@@ -150,6 +152,10 @@ test.describe('image menu', () => {
     await expect.poll(() => picture.evaluate((img) => img.naturalWidth)).toBe(1200);
     const original = await picture.getAttribute('src');
 
+    // The upload leaves the picture selected, where a click opens the
+    // lightbox: away to the line above and back, as a person would.
+    await surface.focus();
+    await page.keyboard.press('ArrowUp');
     await picture.click();
     await expect(figure).toHaveClass(/ProseMirror-selectednode/);
     await page.getByTestId('image-edit').click();
