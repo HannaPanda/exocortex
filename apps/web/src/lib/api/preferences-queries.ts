@@ -5,9 +5,11 @@ import { useLocale } from 'next-intl';
 
 import {
   type ChatScrollMode,
+  type CodeLineNumbers,
   DEFAULT_ACTIVE_BLOCK_MARKER,
   DEFAULT_CHAT_DONE_NOTIFICATION,
   DEFAULT_CHAT_SCROLL_MODE,
+  DEFAULT_CODE_LINE_NUMBERS,
   DEFAULT_OUTLINE_DODGE,
   DEFAULT_OUTLINE_HOVER_EXPAND,
   DEFAULT_OUTLINE_PINNED_MODE,
@@ -31,7 +33,7 @@ import { queryKeys } from './query-keys';
  * scrolling (#282), the outline (#283), the line beside the caret's block
  * (#238), the models the chat's menu offers (#271), the spell check (#294),
  * the device type beside one's avatar (#297), the notification for a finished
- * chat answer (#320).
+ * chat answer (#320), the line numbers of code blocks (#321).
  */
 export const preferenceKeys = {
   preferences: ['me', 'preferences'] as const,
@@ -375,6 +377,54 @@ export function useChatDoneNotificationPreference(): ChatDoneNotificationPrefere
   return {
     enabled: query.data?.chatDoneNotification ?? DEFAULT_CHAT_DONE_NOTIFICATION,
     change: (enabled, options) => mutation.mutate(enabled, { onError: options?.onError }),
+    pending: mutation.isPending,
+  };
+}
+
+export interface CodeLineNumbersPreference {
+  mode: CodeLineNumbers;
+  change: (mode: CodeLineNumbers, options?: { onError?: () => void }) => void;
+  pending: boolean;
+}
+
+/**
+ * Whether a page's code blocks show line numbers: never, while the pointer
+ * rests on the block, or always (issue #321). Read by the editor and changed
+ * from the settings dialog and the palette. Optimistic like the others; until
+ * the preferences have loaded it is the default, on hover.
+ */
+export function useCodeLineNumbersPreference(): CodeLineNumbersPreference {
+  const client = useQueryClient();
+  const query = useUserPreferences();
+  const mutation = useMutation({
+    mutationFn: (codeLineNumbers: CodeLineNumbers) =>
+      apiRequest<UserPreferences>('/api/me/preferences', {
+        method: 'PATCH',
+        body: { codeLineNumbers } satisfies UpdateUserPreferencesRequest,
+      }),
+    onMutate: async (codeLineNumbers) => {
+      await client.cancelQueries({ queryKey: preferenceKeys.preferences });
+      const before = client.getQueryData<UserPreferences>(preferenceKeys.preferences);
+      if (before !== undefined) {
+        client.setQueryData<UserPreferences>(preferenceKeys.preferences, {
+          ...before,
+          codeLineNumbers,
+        });
+      }
+      return { before };
+    },
+    onError: (_error, _mode, context) => {
+      if (context?.before !== undefined) {
+        client.setQueryData(preferenceKeys.preferences, context.before);
+      }
+    },
+    onSuccess: (result) => {
+      client.setQueryData(preferenceKeys.preferences, result);
+    },
+  });
+  return {
+    mode: query.data?.codeLineNumbers ?? DEFAULT_CODE_LINE_NUMBERS,
+    change: (mode, options) => mutation.mutate(mode, { onError: options?.onError }),
     pending: mutation.isPending,
   };
 }

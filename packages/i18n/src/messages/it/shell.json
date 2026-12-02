@@ -233,6 +233,13 @@
       "hint": "Vale per il tuo account",
       "keywords": "cursore indicatore margine linea blocco attivo riga scrittura dove sono trovare evidenziare margine sinistro gutter"
     },
+    "codeLineNumbers": {
+      "off": "Nascondi i numeri di riga nei blocchi di codice",
+      "hover": "Mostra i numeri di riga nei blocchi di codice al passaggio del mouse",
+      "always": "Mostra sempre i numeri di riga nei blocchi di codice",
+      "hint": "Vale per il tuo account",
+      "keywords": "numeri di riga numero di riga numeri righe codice blocco di codice sorgente codice sorgente margine sinistro gutter line numbers contare"
+    },
     "presenceDeviceType": {
       "on": "Mostra il tipo di dispositivo agli altri",
       "off": "Nascondi il tipo di dispositivo agli altri",
@@ -405,7 +412,7 @@
       },
       "editor": {
         "label": "Impostazioni dell’editor",
-        "keywords": "editor impostazioni struttura sommario fissa sovrapponi trasparenza traslucido scostamento espandi passaggio del mouse scala cursore selezione bordo linea blocco attivo ortografia correttore ortografico dizionario refuso lingua spellcheck tipo di dispositivo desktop mobile cellulare presenza avatar privacy"
+        "keywords": "editor impostazioni sommario indice blocca sovrapponi trasparenza traslucido evita espandi passaggio del mouse scala cursore evidenziazione margine linea blocco attivo ortografia correttore ortografico dizionario refusi lingua spellcheck tipo di dispositivo desktop mobile cellulare presenza avatar privacy blocco di codice codice numeri di riga"
       },
       "chat": {
         "label": "Impostazioni chat IA",

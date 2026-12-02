@@ -36,6 +36,7 @@ import { useLocalizedBlockCatalog } from '@/components/editor/block-labels';
 import { useBlockPrompt } from '@/components/editor/block-prompt';
 import { CalloutMenu } from '@/components/editor/callout-menu';
 import { CodeBlockToolbar } from '@/components/editor/code-block-toolbar';
+import { CodeLineNumbersSync } from '@/components/editor/code-line-numbers-sync';
 import { renderCaret, renderCaretSelection } from '@/components/editor/collaboration-caret-render';
 import {
   type Connection,
@@ -710,6 +711,9 @@ function EditorChrome({
       {/* Outside the editable branch: on a page this reader may not change,
           the menu at a link still opens and copies it (issue #293). */}
       <LinkBubble editor={editor} workspaceId={workspaceId} />
+      {/* Renders nothing: the code blocks' line numbers follow the reader's
+          setting on a page they only read as well (issue #321). */}
+      <CodeLineNumbersSync editor={editor} />
       <SlashMenu editor={editor} keyboard={slashKeyboard} catalog={catalog} execute={runEntry} />
       <MentionMenu
         editor={editor}

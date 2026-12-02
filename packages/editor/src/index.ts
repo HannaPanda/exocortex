@@ -10,6 +10,7 @@ export * from './callout';
 export * from './callout-yjs';
 export * from './changed-blocks';
 export * from './code-block';
+export * from './code-line-numbers';
 export * from './collapsible-heading';
 export * from './columns';
 export * from './contract';

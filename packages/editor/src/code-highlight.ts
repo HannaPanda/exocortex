@@ -19,7 +19,7 @@ interface CodeHighlightState {
 export const codeHighlightKey = new PluginKey<CodeHighlightState>('codeHighlight');
 
 /** Every node named `name`, in document order, with its position. */
-function codeBlocksOf(
+export function codeBlocksOf(
   doc: ProseMirrorNode,
   name: string,
 ): { node: ProseMirrorNode; pos: number }[] {
@@ -35,7 +35,8 @@ function codeBlocksOf(
   return found;
 }
 
-function sameBlocks(
+/** Whether `next` holds the very same block nodes as `previous`, in order. */
+export function sameBlocks(
   previous: readonly ProseMirrorNode[],
   next: readonly { node: ProseMirrorNode }[],
 ): boolean {

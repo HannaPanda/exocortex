@@ -233,6 +233,13 @@
       "hint": "Aplica-se à sua conta",
       "keywords": "cursor marcador margem traço bloco ativo linha escrever onde estou encontrar destacar margem esquerda calha gutter"
     },
+    "codeLineNumbers": {
+      "off": "Ocultar números de linha em blocos de código",
+      "hover": "Mostrar números de linha em blocos de código ao passar o mouse",
+      "always": "Sempre mostrar números de linha em blocos de código",
+      "hint": "Aplica-se à sua conta",
+      "keywords": "números de linha número de linha números linhas código bloco de código código-fonte margem esquerda gutter line numbers contar"
+    },
     "presenceDeviceType": {
       "on": "Mostrar tipo de dispositivo para outras pessoas",
       "off": "Ocultar tipo de dispositivo de outras pessoas",
@@ -405,7 +412,7 @@
       },
       "editor": {
         "label": "Configurações do editor",
-        "keywords": "editor configurações sumário índice fixar sobrepor transparência translúcido desviar expandir passar o mouse escala cursor seleção borda traço bloco ativo ortografia verificação ortográfica dicionário erros de digitação idioma spellcheck tipo de dispositivo desktop celular mobile presença avatar privacidade"
+        "keywords": "editor configurações estrutura sumário fixar sobrepor transparência translúcido desviar expandir passar o mouse escala cursor seleção margem traço bloco ativo ortografia verificação ortográfica dicionário erros de digitação idioma spellcheck tipo de dispositivo desktop celular presença avatar privacidade bloco de código código números de linha"
       },
       "chat": {
         "label": "Configurações do chat de IA",

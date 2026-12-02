@@ -268,6 +268,16 @@
     },
     "where": "En el editor, en el título de la página y en el chat con IA. Se configura en Ajustes, Editor, o en la paleta de comandos."
   },
+  "zeilennummern-im-codeblock": {
+    "title": "Números de línea en bloques de código",
+    "summary": "Si pasas el ratón por encima de un bloque de código, aparecen números de línea tenues a la izquierda. Así puedes hablar de la «línea 12» sin ponerte a contar. En Ajustes → Editor puedes hacer que se muestren siempre o desactivarlos.",
+    "details": {
+      "p1": "Los números no forman parte del código: al copiar, exportar a Markdown o PDF y para los agentes nunca se incluyen, y el código se guarda exactamente como estaba. El espacio del margen izquierdo se mantiene reservado mientras los números estén activados, para que el código no dé saltos al aparecer.",
+      "p2": "Una línea larga que se divide en varias solo tiene un número, en su primera parte. Con «Siempre», los números también aparecen en una página impresa; con «Al pasar el ratón», la página se imprime sin ellos. En el móvil no se puede pasar el ratón por encima, así que ahí solo sirve «Siempre».",
+      "p3": "La opción se guarda en tu cuenta y se aplica en cualquier dispositivo y bloque de código. Con Strg + K también puedes cambiarla («Mostrar siempre números de línea en bloques de código»). Los agentes la leen y configuran mediante exo_me_preferences y exo_me_preferences_set, como codeLineNumbers (off, hover o always)."
+    },
+    "where": "En cada bloque de código de una página. Configurable en Ajustes, Editor, o en la paleta de comandos."
+  },
   "geraetetyp-in-der-praesenz": {
     "title": "Escritorio o móvil junto al avatar",
     "summary": "Arriba a la derecha puedes ver quién tiene una página abierta ahora mismo. Una pequeña pantalla o un móvil junto al avatar indica si alguien está en un ordenador de escritorio o leyendo desde el móvil. Si estás en dos dispositivos a la vez, así puedes reconocer tu segundo dispositivo.",

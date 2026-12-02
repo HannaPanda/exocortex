@@ -268,6 +268,16 @@
     },
     "where": "Nell’editor, nel titolo della pagina e nella chat IA. Si configura in Impostazioni, Editor, o nella tavolozza dei comandi."
   },
+  "zeilennummern-im-codeblock": {
+    "title": "Numeri di riga nei blocchi di codice",
+    "summary": "Se passi il mouse sopra un blocco di codice, a sinistra compaiono numeri di riga tenui. In questo modo puoi fare riferimento alla „riga 12“ senza dover contare. In Impostazioni → Editor puoi impostarli su sempre visibili o disattivarli.",
+    "details": {
+      "p1": "I numeri non fanno parte del codice: quando copi, esporti in Markdown o PDF, o per gli agenti, non vengono mai inclusi e il codice rimane salvato esattamente com’era. Lo spazio sul margine sinistro rimane riservato finché i numeri sono attivati, così il codice non salta quando compaiono.",
+      "p2": "Una riga lunga che va a capo ha un solo numero, sulla sua prima riga parziale. Con „Sempre“, i numeri compaiono anche sulle pagine stampate; con „Al passaggio del mouse“, la pagina viene stampata senza di essi. Su smartphone non esiste il passaggio del mouse, lì serve l’opzione „Sempre“.",
+      "p3": "La scelta è legata al tuo account e si applica su qualsiasi dispositivo e in ogni blocco di codice. Puoi cambiarla anche con Strg + K („Mostra sempre i numeri di riga nei blocchi di codice“). Gli agenti la leggono e la impostano tramite exo_me_preferences ed exo_me_preferences_set, come codeLineNumbers (off, hover o always)."
+    },
+    "where": "In ogni blocco di codice di una pagina. Si imposta in Impostazioni, Editor, oppure nella tavolozza dei comandi."
+  },
   "geraetetyp-in-der-praesenz": {
     "title": "Desktop o mobile accanto all’avatar",
     "summary": "In alto a destra vedi chi ha aperto una pagina in questo momento. Un piccolo schermo o uno smartphone accanto all’avatar mostra ora se una persona è al desktop o legge da mobile. Se hai effettuato l’accesso da due dispositivi, puoi riconoscere il tuo secondo dispositivo in questo modo.",

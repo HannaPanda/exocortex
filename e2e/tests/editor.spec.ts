@@ -643,6 +643,69 @@ test.describe('editor', () => {
   });
 
   /**
+   * Issue #321: pale line numbers in a code block's left margin, on hover by
+   * default. What only a browser proves: a wrapped line has one number, the
+   * code does not move when they appear, and a copy carries none of them.
+   */
+  test('a code block numbers its lines on hover and copies none of them', async ({ page }) => {
+    await openEditor(page);
+    await page.keyboard.type('Davor');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('``` ');
+    await page.keyboard.insertText('eins');
+    await page.keyboard.press('Enter');
+    await page.keyboard.insertText(`zwei ${'lang '.repeat(80)}`.trim());
+    await page.keyboard.press('Enter');
+    await page.keyboard.insertText('drei');
+
+    const pre = page.locator('.exocortex-editor pre');
+    const numbers = pre.locator('.exocortex-code-line-number');
+    await expect(numbers).toHaveCount(3);
+    const lines = await numbers.evaluateAll((elements) =>
+      elements.map((element) => element.getAttribute('data-line')),
+    );
+    expect(lines).toEqual(['1', '2', '3']);
+
+    // Hidden until the pointer rests on the block, and the code stays put.
+    await page.mouse.move(5, 5);
+    await expect(numbers.first()).toHaveCSS('opacity', '0');
+    const textBox = async (): Promise<Box> => {
+      const box = await pre.locator('code').boundingBox();
+      if (box === null) throw new Error('the code has no layout');
+      return box;
+    };
+    const before = await textBox();
+    await pre.hover({ position: { x: 200, y: 60 } });
+    await expect(numbers.first()).toHaveCSS('opacity', '1');
+    expect(await textBox()).toEqual(before);
+
+    // The wrapped second line: one number, at its first row, left of the code.
+    const second = await numbers.nth(1).boundingBox();
+    const third = await numbers.nth(2).boundingBox();
+    if (second === null || third === null) throw new Error('a number has no layout');
+    expect(third.y - second.y).toBeGreaterThan(second.height * 1.5);
+    expect(second.x + second.width).toBeLessThanOrEqual(before.x);
+
+    // A copy of the whole block carries the code and no number.
+    await pre.locator('code').click();
+    await page.keyboard.press('ControlOrMeta+a');
+    const copied = await page.locator('.exocortex-editor').evaluate((element) => {
+      const browser = globalThis as unknown as ClipboardBrowser;
+      const data = new browser.DataTransfer();
+      element.dispatchEvent(
+        new browser.ClipboardEvent('copy', {
+          clipboardData: data,
+          bubbles: true,
+          cancelable: true,
+        }) as Event,
+      );
+      return data.getData('text/plain');
+    });
+    expect(copied.startsWith('eins\nzwei lang')).toBe(true);
+    expect(copied.endsWith('\ndrei')).toBe(true);
+  });
+
+  /**
    * Issue #261: `Strg+A` in a code block selected the whole page, so the next
    * keystroke replaced it. The keymap is unit-tested in `packages/editor`; what
    * only a browser proves is the rest of the promise: the native selection,

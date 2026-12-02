@@ -233,6 +233,13 @@
       "hint": "S’applique à ton compte",
       "keywords": "curseur repère marge trait bloc actif ligne écrire où suis-je trouver surbrillance marge gauche gouttière gutter"
     },
+    "codeLineNumbers": {
+      "off": "Masquer les numéros de ligne dans les blocs de code",
+      "hover": "Afficher les numéros de ligne dans les blocs de code au survol",
+      "always": "Toujours afficher les numéros de ligne dans les blocs de code",
+      "hint": "S’applique à ton compte",
+      "keywords": "numéros de ligne numéro de ligne numéros lignes code bloc de code code source marge gauche gutter line numbers compter"
+    },
     "presenceDeviceType": {
       "on": "Afficher le type d’appareil aux autres",
       "off": "Masquer le type d’appareil aux autres",
@@ -405,7 +412,7 @@
       },
       "editor": {
         "label": "Paramètres de l’éditeur",
-        "keywords": "éditeur paramètres plan table des matières épingler superposer transparence translucide esquiver déployer survol échelle curseur sélection bordure trait bloc actif orthographe vérification orthographique dictionnaire fautes frappe langue spellcheck type d’appareil ordinateur mobile portable présence avatar confidentialité"
+        "keywords": "éditeur paramètres plan table des matières épingler superposition transparence transparent esquiver déplier survol échelle curseur sélection marge trait bloc actif orthographe vérification orthographique dictionnaire faute langue spellcheck type d’appareil bureau mobile portable présence avatar confidentialité bloc de code code numéros de ligne"
       },
       "chat": {
         "label": "Paramètres du chat IA",

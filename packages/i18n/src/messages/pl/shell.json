@@ -233,6 +233,13 @@
       "hint": "Dotyczy twojego konta",
       "keywords": "kursor znacznik margines kreska aktywny blok wiersz pisanie gdzie jestem znajdź wyróżnienie lewy margines gutter"
     },
+    "codeLineNumbers": {
+      "off": "Ukryj numery wierszy w blokach kodu",
+      "hover": "Pokazuj numery wierszy w blokach kodu po najechaniu",
+      "always": "Zawsze pokazuj numery wierszy w blokach kodu",
+      "hint": "Dotyczy twojego konta",
+      "keywords": "numery wierszy numer wiersza numery linie kod blok kodu kod źródłowy lewy margines gutter line numbers liczenie"
+    },
     "presenceDeviceType": {
       "on": "Pokazuj typ urządzenia innym",
       "off": "Ukrywaj typ urządzenia przed innymi",
@@ -405,7 +412,7 @@
       },
       "editor": {
         "label": "Ustawienia edytora",
-        "keywords": "edytor ustawienia konspekt spis treści przypnij nakładka przezroczystość prześwitywanie omijanie rozwiń najechanie skala kursor zaznaczenie margines kreska aktywny blok pisownia sprawdzanie pisowni słownik literówki język spellcheck typ urządzenia komputer mobilny telefon obecność status awatar prywatność"
+        "keywords": "edytor ustawienia konspekt spis treści przypnij nakładanie przezroczystość prześwitujący omijanie rozwiń najechanie skala kursor zaznaczenie margines kreska aktywny blok pisownia sprawdzanie pisowni słownik literówki język spellcheck typ urządzenia pulpit mobilny telefon obecność awatar prywatność blok kodu kod numery wierszy"
       },
       "chat": {
         "label": "Ustawienia czatu AI",

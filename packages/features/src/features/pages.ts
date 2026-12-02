@@ -214,6 +214,13 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     ui: { path: '/arbeitsbereich?einstellungen=editor' },
   }),
   defineFeature({
+    id: 'zeilennummern-im-codeblock',
+    area: 'seiten',
+    since: '2026-12-02',
+    references: ['#321'],
+    ui: { path: '/arbeitsbereich?einstellungen=editor' },
+  }),
+  defineFeature({
     id: 'geraetetyp-in-der-praesenz',
     area: 'seiten',
     since: '2026-12-01',

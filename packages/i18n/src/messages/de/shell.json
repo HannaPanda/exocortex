@@ -233,6 +233,13 @@
       "hint": "Gilt für dein Konto",
       "keywords": "cursor markierung rand strich aktiver block zeile schreiben wo bin ich finden hervorheben linker rand gutter"
     },
+    "codeLineNumbers": {
+      "off": "Zeilennummern in Codeblöcken ausblenden",
+      "hover": "Zeilennummern in Codeblöcken beim Überfahren zeigen",
+      "always": "Zeilennummern in Codeblöcken immer zeigen",
+      "hint": "Gilt für dein Konto",
+      "keywords": "zeilennummern zeilennummer nummern zeilen code codeblock quelltext programmcode linker rand gutter line numbers zählen"
+    },
     "presenceDeviceType": {
       "on": "Gerätetyp anderen zeigen",
       "off": "Gerätetyp vor anderen verbergen",
@@ -405,7 +412,7 @@
       },
       "editor": {
         "label": "Editor-Einstellungen",
-        "keywords": "editor einstellungen gliederung inhaltsverzeichnis anpinnen überlagern transparenz durchscheinend ausweichen aufklappen überfahren skala cursor markierung rand strich aktiver block rechtschreibung rechtschreibprüfung wörterbuch tippfehler sprache spellcheck gerätetyp desktop mobil handy präsenz anwesenheit avatar datenschutz"
+        "keywords": "editor einstellungen gliederung inhaltsverzeichnis anpinnen überlagern transparenz durchscheinend ausweichen aufklappen überfahren skala cursor markierung rand strich aktiver block rechtschreibung rechtschreibprüfung wörterbuch tippfehler sprache spellcheck gerätetyp desktop mobil handy präsenz anwesenheit avatar datenschutz codeblock code zeilennummern"
       },
       "chat": {
         "label": "KI-Chat-Einstellungen",

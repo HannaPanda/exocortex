@@ -268,6 +268,16 @@
     },
     "where": "In de editor, in de paginatitel en in de AI-chat. Aan te passen via Instellingen, Editor of in het opdrachtpalet."
   },
+  "zeilennummern-im-codeblock": {
+    "title": "Regelnummers in codeblok",
+    "summary": "Beweeg je met de muis over een codeblok, dan verschijnen links subtiele regelnummers. Zo kun je over „regel 12” praten zonder te hoeven tellen. Onder Instellingen → Editor stel je ze in op altijd of schakel je ze uit.",
+    "details": {
+      "p1": "De nummers maken geen deel uit van de code: bij het kopiëren, bij de export als Markdown of pdf en voor agents worden ze nooit meegenomen, en de code blijft precies zo opgeslagen als hij was. De ruimte aan de linkerrand blijft vrij zolang de nummers zijn ingeschakeld, zodat de code niet verspringt zodra ze verschijnen.",
+      "p2": "Een lange regel die doorloopt, heeft slechts één nummer, bij de eerste regelregel. Met „Altijd” staan de nummers ook op een afgedrukte pagina; met „Bij aanwijzen” print de pagina zonder regelnummers. Op mobiel kun je niet aanwijzen met een cursor, daar helpt alleen „Altijd”.",
+      "p3": "De keuze hoort bij je account en geldt op elk apparaat en in elk codeblok. Met Strg + K wissel je eveneens („Regelnummers in codeblokken altijd tonen”). Agents lezen en wijzigen dit via exo_me_preferences en exo_me_preferences_set, als codeLineNumbers (off, hover of always)."
+    },
+    "where": "In elk codeblok van een pagina. In te stellen onder Instellingen, Editor, of in het opdrachtpalet."
+  },
   "geraetetyp-in-der-praesenz": {
     "title": "Desktop of mobiel naast de avatar",
     "summary": "Rechtsboven zie je wie een pagina op dit moment geopend heeft. Een klein scherm of een mobiele telefoon bij de avatar laat nu zien of iemand achter een desktop zit of mobiel meeleest. Als je er zelf op twee apparaten bent, herken je je tweede apparaat daaraan.",

@@ -233,6 +233,13 @@
       "hint": "Geldt voor je account",
       "keywords": "cursor markering marge streepje actief blok regel schrijven waar ben ik vinden accentueren linkermarge gutter"
     },
+    "codeLineNumbers": {
+      "off": "Regelnummers in codeblokken verbergen",
+      "hover": "Regelnummers in codeblokken tonen bij aanwijzen",
+      "always": "Regelnummers in codeblokken altijd tonen",
+      "hint": "Geldt voor je account",
+      "keywords": "regelnummers regelnummer nummers regels code codeblok broncode programmacode linkermarge gutter line numbers tellen"
+    },
     "presenceDeviceType": {
       "on": "Apparaattype tonen aan anderen",
       "off": "Apparaattype verbergen voor anderen",
@@ -405,7 +412,7 @@
       },
       "editor": {
         "label": "Editor-instellingen",
-        "keywords": "editor instellingen overzicht inhoudsopgave vastpinnen overlay transparantie doorschijnend uitwijken uitklappen hoveren schaal cursor markering rand streep actieve blok spelling spellingscontrole woordenboek typefout taal spellcheck apparaattype desktop mobiel mobieltje aanwezigheid avatar privacy"
+        "keywords": "editor instellingen overzicht inhoudsopgave vastpinnen overlappen transparantie doorschijnend ontwijken uitvouwen aanwijzen schaal cursor markering marge streep actief blok spelling spellingcontrole woordenboek typefout taal spellcheck apparaattype desktop mobiel telefoon aanwezigheid avatar privacy codeblok code regelnummers"
       },
       "chat": {
         "label": "AI-chatinstellingen",

@@ -17412,6 +17412,30 @@
       "source": "afb6b3aced8efef8",
       "output": "46c00df4b955f5c7"
     },
+    "features.zeilennummern-im-codeblock.details.p1": {
+      "source": "7b9d20eafbfedb54",
+      "output": "6c0a39b4479fc339"
+    },
+    "features.zeilennummern-im-codeblock.details.p2": {
+      "source": "cd6e4476548b5c51",
+      "output": "e51e5014d17fe1a9"
+    },
+    "features.zeilennummern-im-codeblock.details.p3": {
+      "source": "03de9bc8fdef3f62",
+      "output": "8afd9c21dc279da6"
+    },
+    "features.zeilennummern-im-codeblock.summary": {
+      "source": "713676431283a1e3",
+      "output": "77a4ed5ed5efac15"
+    },
+    "features.zeilennummern-im-codeblock.title": {
+      "source": "207f4801be744791",
+      "output": "d4a085790c321d8a"
+    },
+    "features.zeilennummern-im-codeblock.where": {
+      "source": "77505241fa5c036e",
+      "output": "ec102de71f2fd140"
+    },
     "features.zeitplaene.details.p1": {
       "source": "b38b40f592f8800e",
       "output": "9b0f866325acd49e"
@@ -20812,6 +20836,38 @@
       "source": "d514f37e7268edcb",
       "output": "f2f7ddfcecd33a8e"
     },
+    "settings.editor.codeHeading": {
+      "source": "a5cef42246150ab2",
+      "output": "ea9255d5c74dbc57"
+    },
+    "settings.editor.codeLineNumbersAlways": {
+      "source": "8939b820b1859772",
+      "output": "de9f057a471cdb8d"
+    },
+    "settings.editor.codeLineNumbersAlwaysHint": {
+      "source": "f6a2fcf0ed002362",
+      "output": "c42d0b64b07ed88c"
+    },
+    "settings.editor.codeLineNumbersHover": {
+      "source": "7933c30e45ac3bb6",
+      "output": "df56b6f9757c48ff"
+    },
+    "settings.editor.codeLineNumbersHoverHint": {
+      "source": "73504a463048f81d",
+      "output": "1d81259dde3e126e"
+    },
+    "settings.editor.codeLineNumbersLegend": {
+      "source": "3fb080e5238f52c3",
+      "output": "72f6d5c4e0c48a19"
+    },
+    "settings.editor.codeLineNumbersOff": {
+      "source": "f0ce94502ed90ac3",
+      "output": "ca7981b46ecf2c17"
+    },
+    "settings.editor.codeLineNumbersOffHint": {
+      "source": "b0f9814f15440587",
+      "output": "21268a39991352a6"
+    },
     "settings.editor.dodgeColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "23fe6dc3dc01f2ca"
@@ -24132,6 +24188,26 @@
       "source": "8d6a550c0b5a2502",
       "output": "08f70dcc7e48e4a6"
     },
+    "shell.paletteCommands.codeLineNumbers.always": {
+      "source": "28c432ab98be31b1",
+      "output": "6e1121d65458be19"
+    },
+    "shell.paletteCommands.codeLineNumbers.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8e5b5eef50045f96"
+    },
+    "shell.paletteCommands.codeLineNumbers.hover": {
+      "source": "94230debad0c62e6",
+      "output": "cd5e90cfbe36f45b"
+    },
+    "shell.paletteCommands.codeLineNumbers.keywords": {
+      "source": "0f4c46b9d1d21f60",
+      "output": "52498ce4b59248a8"
+    },
+    "shell.paletteCommands.codeLineNumbers.off": {
+      "source": "87033cf59ce25c93",
+      "output": "8b596da5e716b44d"
+    },
     "shell.paletteCommands.contextActivity": {
       "source": "94425f37f5c47ff6",
       "output": "0ab115a5c8c0feee"
@@ -25205,8 +25281,8 @@
       "output": "93a2bb5ea7c4ca68"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "2bf1fbec1915bf72",
-      "output": "bc0b07f1af3a554a"
+      "source": "a07d916d7c30ed95",
+      "output": "2421f8dc30f46b4d"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -45846,6 +45922,30 @@
       "source": "afb6b3aced8efef8",
       "output": "22c8ca583b6ed68b"
     },
+    "features.zeilennummern-im-codeblock.details.p1": {
+      "source": "7b9d20eafbfedb54",
+      "output": "c47b864cf84bc3d2"
+    },
+    "features.zeilennummern-im-codeblock.details.p2": {
+      "source": "cd6e4476548b5c51",
+      "output": "403f92a4098f41e7"
+    },
+    "features.zeilennummern-im-codeblock.details.p3": {
+      "source": "03de9bc8fdef3f62",
+      "output": "9b809514a5585ac9"
+    },
+    "features.zeilennummern-im-codeblock.summary": {
+      "source": "713676431283a1e3",
+      "output": "9375cbc1bba0ff17"
+    },
+    "features.zeilennummern-im-codeblock.title": {
+      "source": "207f4801be744791",
+      "output": "1b582cb4fc022241"
+    },
+    "features.zeilennummern-im-codeblock.where": {
+      "source": "77505241fa5c036e",
+      "output": "98d31d431af3882a"
+    },
     "features.zeitplaene.details.p1": {
       "source": "b38b40f592f8800e",
       "output": "bf9a255c4fcbe446"
@@ -49246,6 +49346,38 @@
       "source": "d514f37e7268edcb",
       "output": "b4101bba113f4b2d"
     },
+    "settings.editor.codeHeading": {
+      "source": "a5cef42246150ab2",
+      "output": "f2d3baecfb28ba03"
+    },
+    "settings.editor.codeLineNumbersAlways": {
+      "source": "8939b820b1859772",
+      "output": "9b5259e6a492967e"
+    },
+    "settings.editor.codeLineNumbersAlwaysHint": {
+      "source": "f6a2fcf0ed002362",
+      "output": "bc633f9dfbf619d6"
+    },
+    "settings.editor.codeLineNumbersHover": {
+      "source": "7933c30e45ac3bb6",
+      "output": "a16b1424a02b2a89"
+    },
+    "settings.editor.codeLineNumbersHoverHint": {
+      "source": "73504a463048f81d",
+      "output": "3d490c5d6753c6c0"
+    },
+    "settings.editor.codeLineNumbersLegend": {
+      "source": "3fb080e5238f52c3",
+      "output": "e52d2d70d99f9b19"
+    },
+    "settings.editor.codeLineNumbersOff": {
+      "source": "f0ce94502ed90ac3",
+      "output": "1b70e48efeecced4"
+    },
+    "settings.editor.codeLineNumbersOffHint": {
+      "source": "b0f9814f15440587",
+      "output": "ab3c7630d38dbd5a"
+    },
     "settings.editor.dodgeColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "3798a4e23ec37cae"
@@ -52566,6 +52698,26 @@
       "source": "8d6a550c0b5a2502",
       "output": "80ded2611fb53808"
     },
+    "shell.paletteCommands.codeLineNumbers.always": {
+      "source": "28c432ab98be31b1",
+      "output": "850a7bd4a425c719"
+    },
+    "shell.paletteCommands.codeLineNumbers.hint": {
+      "source": "56e2496e102d9000",
+      "output": "e7a13ba480ac5fbf"
+    },
+    "shell.paletteCommands.codeLineNumbers.hover": {
+      "source": "94230debad0c62e6",
+      "output": "cfc38fc9ab9548ef"
+    },
+    "shell.paletteCommands.codeLineNumbers.keywords": {
+      "source": "0f4c46b9d1d21f60",
+      "output": "dfed30b524e4bba0"
+    },
+    "shell.paletteCommands.codeLineNumbers.off": {
+      "source": "87033cf59ce25c93",
+      "output": "8df918fd9c5d3f34"
+    },
     "shell.paletteCommands.contextActivity": {
       "source": "94425f37f5c47ff6",
       "output": "fb3ebbde9bfded76"
@@ -53639,8 +53791,8 @@
       "output": "2ec808844f0baa8d"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "2bf1fbec1915bf72",
-      "output": "e2091d51e644bc61"
+      "source": "a07d916d7c30ed95",
+      "output": "eac11a3138d4b96c"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -74280,6 +74432,30 @@
       "source": "afb6b3aced8efef8",
       "output": "fdabaa60d9f32d1d"
     },
+    "features.zeilennummern-im-codeblock.details.p1": {
+      "source": "7b9d20eafbfedb54",
+      "output": "da36ae3ef88971d2"
+    },
+    "features.zeilennummern-im-codeblock.details.p2": {
+      "source": "cd6e4476548b5c51",
+      "output": "f574342edb58082e"
+    },
+    "features.zeilennummern-im-codeblock.details.p3": {
+      "source": "03de9bc8fdef3f62",
+      "output": "3c6917d21b28135b"
+    },
+    "features.zeilennummern-im-codeblock.summary": {
+      "source": "713676431283a1e3",
+      "output": "b60d7aaafcfe299f"
+    },
+    "features.zeilennummern-im-codeblock.title": {
+      "source": "207f4801be744791",
+      "output": "103814dd3ee9bfc8"
+    },
+    "features.zeilennummern-im-codeblock.where": {
+      "source": "77505241fa5c036e",
+      "output": "d50e470f74636328"
+    },
     "features.zeitplaene.details.p1": {
       "source": "b38b40f592f8800e",
       "output": "62b0a7da01afbeb9"
@@ -77680,6 +77856,38 @@
       "source": "d514f37e7268edcb",
       "output": "1a1f47c2517451a6"
     },
+    "settings.editor.codeHeading": {
+      "source": "a5cef42246150ab2",
+      "output": "35748ea0db3a4880"
+    },
+    "settings.editor.codeLineNumbersAlways": {
+      "source": "8939b820b1859772",
+      "output": "f2cd7e892ac239df"
+    },
+    "settings.editor.codeLineNumbersAlwaysHint": {
+      "source": "f6a2fcf0ed002362",
+      "output": "cb0bde110f0d0fd7"
+    },
+    "settings.editor.codeLineNumbersHover": {
+      "source": "7933c30e45ac3bb6",
+      "output": "f3aebc9ed3c31750"
+    },
+    "settings.editor.codeLineNumbersHoverHint": {
+      "source": "73504a463048f81d",
+      "output": "8655ea93b85b8336"
+    },
+    "settings.editor.codeLineNumbersLegend": {
+      "source": "3fb080e5238f52c3",
+      "output": "301cc289f66916a4"
+    },
+    "settings.editor.codeLineNumbersOff": {
+      "source": "f0ce94502ed90ac3",
+      "output": "da60ff35b212a8aa"
+    },
+    "settings.editor.codeLineNumbersOffHint": {
+      "source": "b0f9814f15440587",
+      "output": "e2e5a68fbbe2b981"
+    },
     "settings.editor.dodgeColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "0dae925284072411"
@@ -81000,6 +81208,26 @@
       "source": "8d6a550c0b5a2502",
       "output": "93e3ebb7875adb44"
     },
+    "shell.paletteCommands.codeLineNumbers.always": {
+      "source": "28c432ab98be31b1",
+      "output": "47b5a11be7ea3e82"
+    },
+    "shell.paletteCommands.codeLineNumbers.hint": {
+      "source": "56e2496e102d9000",
+      "output": "5f89ef44e6192639"
+    },
+    "shell.paletteCommands.codeLineNumbers.hover": {
+      "source": "94230debad0c62e6",
+      "output": "18d1cc329a26491c"
+    },
+    "shell.paletteCommands.codeLineNumbers.keywords": {
+      "source": "0f4c46b9d1d21f60",
+      "output": "58b08af66bf1265c"
+    },
+    "shell.paletteCommands.codeLineNumbers.off": {
+      "source": "87033cf59ce25c93",
+      "output": "3c02d3ed591d2eab"
+    },
     "shell.paletteCommands.contextActivity": {
       "source": "94425f37f5c47ff6",
       "output": "17a7f24c23813893"
@@ -82073,8 +82301,8 @@
       "output": "4efa16cfa54b4b2b"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "2bf1fbec1915bf72",
-      "output": "8bd45a458a420527"
+      "source": "a07d916d7c30ed95",
+      "output": "e5b01d1546201d6f"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -102714,6 +102942,30 @@
       "source": "afb6b3aced8efef8",
       "output": "0cbadaa260961fae"
     },
+    "features.zeilennummern-im-codeblock.details.p1": {
+      "source": "7b9d20eafbfedb54",
+      "output": "bd3e864a055f4da3"
+    },
+    "features.zeilennummern-im-codeblock.details.p2": {
+      "source": "cd6e4476548b5c51",
+      "output": "84d05442a1a2f9e5"
+    },
+    "features.zeilennummern-im-codeblock.details.p3": {
+      "source": "03de9bc8fdef3f62",
+      "output": "cf090594128e196e"
+    },
+    "features.zeilennummern-im-codeblock.summary": {
+      "source": "713676431283a1e3",
+      "output": "286b4a5b3d0ab0e1"
+    },
+    "features.zeilennummern-im-codeblock.title": {
+      "source": "207f4801be744791",
+      "output": "77ff04323df3d57d"
+    },
+    "features.zeilennummern-im-codeblock.where": {
+      "source": "77505241fa5c036e",
+      "output": "81e7fdf54a20f9e2"
+    },
     "features.zeitplaene.details.p1": {
       "source": "b38b40f592f8800e",
       "output": "8fdd8e041b5f8b3d"
@@ -106114,6 +106366,38 @@
       "source": "d514f37e7268edcb",
       "output": "4cac7632e70385a5"
     },
+    "settings.editor.codeHeading": {
+      "source": "a5cef42246150ab2",
+      "output": "2931730362d19bd4"
+    },
+    "settings.editor.codeLineNumbersAlways": {
+      "source": "8939b820b1859772",
+      "output": "dd0ab3e4c0ecd7d5"
+    },
+    "settings.editor.codeLineNumbersAlwaysHint": {
+      "source": "f6a2fcf0ed002362",
+      "output": "04268e291362eb71"
+    },
+    "settings.editor.codeLineNumbersHover": {
+      "source": "7933c30e45ac3bb6",
+      "output": "6e15eed397228731"
+    },
+    "settings.editor.codeLineNumbersHoverHint": {
+      "source": "73504a463048f81d",
+      "output": "aa5ac1fda8ea6f78"
+    },
+    "settings.editor.codeLineNumbersLegend": {
+      "source": "3fb080e5238f52c3",
+      "output": "84a12e831e82ce5a"
+    },
+    "settings.editor.codeLineNumbersOff": {
+      "source": "f0ce94502ed90ac3",
+      "output": "49958c59660ae350"
+    },
+    "settings.editor.codeLineNumbersOffHint": {
+      "source": "b0f9814f15440587",
+      "output": "e84eea558aaff348"
+    },
     "settings.editor.dodgeColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "5ec982193d63ca6c"
@@ -109434,6 +109718,26 @@
       "source": "8d6a550c0b5a2502",
       "output": "8c0a903df1a29e24"
     },
+    "shell.paletteCommands.codeLineNumbers.always": {
+      "source": "28c432ab98be31b1",
+      "output": "bb6ece08d3e24f06"
+    },
+    "shell.paletteCommands.codeLineNumbers.hint": {
+      "source": "56e2496e102d9000",
+      "output": "57e5cbbb32b3a0d4"
+    },
+    "shell.paletteCommands.codeLineNumbers.hover": {
+      "source": "94230debad0c62e6",
+      "output": "1e1327e177e65843"
+    },
+    "shell.paletteCommands.codeLineNumbers.keywords": {
+      "source": "0f4c46b9d1d21f60",
+      "output": "78ad10d69de50132"
+    },
+    "shell.paletteCommands.codeLineNumbers.off": {
+      "source": "87033cf59ce25c93",
+      "output": "91cc678e53d58120"
+    },
     "shell.paletteCommands.contextActivity": {
       "source": "94425f37f5c47ff6",
       "output": "b67beddb74f3a368"
@@ -110507,8 +110811,8 @@
       "output": "a1afbd06a20b98c5"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "2bf1fbec1915bf72",
-      "output": "54218bae4b96939b"
+      "source": "a07d916d7c30ed95",
+      "output": "92d7e555867798f9"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -131148,6 +131452,30 @@
       "source": "afb6b3aced8efef8",
       "output": "972ca2ca38306903"
     },
+    "features.zeilennummern-im-codeblock.details.p1": {
+      "source": "7b9d20eafbfedb54",
+      "output": "ae0dcfd88ad644b4"
+    },
+    "features.zeilennummern-im-codeblock.details.p2": {
+      "source": "cd6e4476548b5c51",
+      "output": "e7da99e791474f58"
+    },
+    "features.zeilennummern-im-codeblock.details.p3": {
+      "source": "03de9bc8fdef3f62",
+      "output": "024246bce4e55d8f"
+    },
+    "features.zeilennummern-im-codeblock.summary": {
+      "source": "713676431283a1e3",
+      "output": "6766ee7cf0b3bc7c"
+    },
+    "features.zeilennummern-im-codeblock.title": {
+      "source": "207f4801be744791",
+      "output": "1067d2981ac60b74"
+    },
+    "features.zeilennummern-im-codeblock.where": {
+      "source": "77505241fa5c036e",
+      "output": "11f451093e6ec0ac"
+    },
     "features.zeitplaene.details.p1": {
       "source": "b38b40f592f8800e",
       "output": "f524d6b909ea8836"
@@ -134548,6 +134876,38 @@
       "source": "d514f37e7268edcb",
       "output": "34c7cfea9d8422a7"
     },
+    "settings.editor.codeHeading": {
+      "source": "a5cef42246150ab2",
+      "output": "c347736000f86ef4"
+    },
+    "settings.editor.codeLineNumbersAlways": {
+      "source": "8939b820b1859772",
+      "output": "0729f5a882e14dbf"
+    },
+    "settings.editor.codeLineNumbersAlwaysHint": {
+      "source": "f6a2fcf0ed002362",
+      "output": "4e2de87cab6d8b29"
+    },
+    "settings.editor.codeLineNumbersHover": {
+      "source": "7933c30e45ac3bb6",
+      "output": "85995f1fc4125a4a"
+    },
+    "settings.editor.codeLineNumbersHoverHint": {
+      "source": "73504a463048f81d",
+      "output": "10da6cb0e19788d8"
+    },
+    "settings.editor.codeLineNumbersLegend": {
+      "source": "3fb080e5238f52c3",
+      "output": "c7b0561ba46707aa"
+    },
+    "settings.editor.codeLineNumbersOff": {
+      "source": "f0ce94502ed90ac3",
+      "output": "688cdb6b57bf19c4"
+    },
+    "settings.editor.codeLineNumbersOffHint": {
+      "source": "b0f9814f15440587",
+      "output": "568d91aae0e3ec82"
+    },
     "settings.editor.dodgeColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "f48f3f081a7d17b9"
@@ -137868,6 +138228,26 @@
       "source": "8d6a550c0b5a2502",
       "output": "aaa979d23492cebe"
     },
+    "shell.paletteCommands.codeLineNumbers.always": {
+      "source": "28c432ab98be31b1",
+      "output": "83a47c02c92c087f"
+    },
+    "shell.paletteCommands.codeLineNumbers.hint": {
+      "source": "56e2496e102d9000",
+      "output": "14b5cab44361344a"
+    },
+    "shell.paletteCommands.codeLineNumbers.hover": {
+      "source": "94230debad0c62e6",
+      "output": "a3880fe2c94b71d7"
+    },
+    "shell.paletteCommands.codeLineNumbers.keywords": {
+      "source": "0f4c46b9d1d21f60",
+      "output": "9fd36b2dae633f59"
+    },
+    "shell.paletteCommands.codeLineNumbers.off": {
+      "source": "87033cf59ce25c93",
+      "output": "10dc41d74f58bd93"
+    },
     "shell.paletteCommands.contextActivity": {
       "source": "94425f37f5c47ff6",
       "output": "97c5a40ee27fb2b1"
@@ -138941,8 +139321,8 @@
       "output": "aadaa0e2c459f6ca"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "2bf1fbec1915bf72",
-      "output": "02bb64de3624bc71"
+      "source": "a07d916d7c30ed95",
+      "output": "fd8cd8bf72dbde7d"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -159582,6 +159962,30 @@
       "source": "afb6b3aced8efef8",
       "output": "18732d784720bc84"
     },
+    "features.zeilennummern-im-codeblock.details.p1": {
+      "source": "7b9d20eafbfedb54",
+      "output": "9d415dd8018b416e"
+    },
+    "features.zeilennummern-im-codeblock.details.p2": {
+      "source": "cd6e4476548b5c51",
+      "output": "73298061111512de"
+    },
+    "features.zeilennummern-im-codeblock.details.p3": {
+      "source": "03de9bc8fdef3f62",
+      "output": "34bceee37caa17bb"
+    },
+    "features.zeilennummern-im-codeblock.summary": {
+      "source": "713676431283a1e3",
+      "output": "afc1138b629376c1"
+    },
+    "features.zeilennummern-im-codeblock.title": {
+      "source": "207f4801be744791",
+      "output": "728181ece82c1da0"
+    },
+    "features.zeilennummern-im-codeblock.where": {
+      "source": "77505241fa5c036e",
+      "output": "d944bc21ecd36ba1"
+    },
     "features.zeitplaene.details.p1": {
       "source": "b38b40f592f8800e",
       "output": "58ee3e77d74deea6"
@@ -162982,6 +163386,38 @@
       "source": "d514f37e7268edcb",
       "output": "784fe203245d3fdc"
     },
+    "settings.editor.codeHeading": {
+      "source": "a5cef42246150ab2",
+      "output": "b0f6f1e6a3510420"
+    },
+    "settings.editor.codeLineNumbersAlways": {
+      "source": "8939b820b1859772",
+      "output": "939c34035297d615"
+    },
+    "settings.editor.codeLineNumbersAlwaysHint": {
+      "source": "f6a2fcf0ed002362",
+      "output": "7225ad799d7f8f36"
+    },
+    "settings.editor.codeLineNumbersHover": {
+      "source": "7933c30e45ac3bb6",
+      "output": "a92d44840f63e42e"
+    },
+    "settings.editor.codeLineNumbersHoverHint": {
+      "source": "73504a463048f81d",
+      "output": "f503d540b679842e"
+    },
+    "settings.editor.codeLineNumbersLegend": {
+      "source": "3fb080e5238f52c3",
+      "output": "f2a6fc31e1e26b79"
+    },
+    "settings.editor.codeLineNumbersOff": {
+      "source": "f0ce94502ed90ac3",
+      "output": "b193b1fb34cf2398"
+    },
+    "settings.editor.codeLineNumbersOffHint": {
+      "source": "b0f9814f15440587",
+      "output": "18e43f6e6ebe48d8"
+    },
     "settings.editor.dodgeColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "739c4a16dc381acd"
@@ -166302,6 +166738,26 @@
       "source": "8d6a550c0b5a2502",
       "output": "276a0b1f8d0441b0"
     },
+    "shell.paletteCommands.codeLineNumbers.always": {
+      "source": "28c432ab98be31b1",
+      "output": "5f32aa2fbed992af"
+    },
+    "shell.paletteCommands.codeLineNumbers.hint": {
+      "source": "56e2496e102d9000",
+      "output": "d1dc37c0683ad734"
+    },
+    "shell.paletteCommands.codeLineNumbers.hover": {
+      "source": "94230debad0c62e6",
+      "output": "0177b60f8c794685"
+    },
+    "shell.paletteCommands.codeLineNumbers.keywords": {
+      "source": "0f4c46b9d1d21f60",
+      "output": "086bfd53fe67be6b"
+    },
+    "shell.paletteCommands.codeLineNumbers.off": {
+      "source": "87033cf59ce25c93",
+      "output": "5ca91ecc76d58411"
+    },
     "shell.paletteCommands.contextActivity": {
       "source": "94425f37f5c47ff6",
       "output": "a82146888f8cdd35"
@@ -167375,8 +167831,8 @@
       "output": "7c9ec315ee5c45ea"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "2bf1fbec1915bf72",
-      "output": "1342f33064e4bc56"
+      "source": "a07d916d7c30ed95",
+      "output": "7e04f745e7aea90a"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -188016,6 +188472,30 @@
       "source": "afb6b3aced8efef8",
       "output": "41b2c2f58d5ed263"
     },
+    "features.zeilennummern-im-codeblock.details.p1": {
+      "source": "7b9d20eafbfedb54",
+      "output": "e93a1446b3f62b14"
+    },
+    "features.zeilennummern-im-codeblock.details.p2": {
+      "source": "cd6e4476548b5c51",
+      "output": "db57fe9535a3c16b"
+    },
+    "features.zeilennummern-im-codeblock.details.p3": {
+      "source": "03de9bc8fdef3f62",
+      "output": "054ded3a50f4df3e"
+    },
+    "features.zeilennummern-im-codeblock.summary": {
+      "source": "713676431283a1e3",
+      "output": "ed45dcfc3e295b5f"
+    },
+    "features.zeilennummern-im-codeblock.title": {
+      "source": "207f4801be744791",
+      "output": "1e1a5afdf57e575a"
+    },
+    "features.zeilennummern-im-codeblock.where": {
+      "source": "77505241fa5c036e",
+      "output": "c07e91e588ac8bb0"
+    },
     "features.zeitplaene.details.p1": {
       "source": "b38b40f592f8800e",
       "output": "599e355eec66cbb5"
@@ -191416,6 +191896,38 @@
       "source": "d514f37e7268edcb",
       "output": "313e23b1afb0c2be"
     },
+    "settings.editor.codeHeading": {
+      "source": "a5cef42246150ab2",
+      "output": "cca90d6c25a4605b"
+    },
+    "settings.editor.codeLineNumbersAlways": {
+      "source": "8939b820b1859772",
+      "output": "dd0ab3e4c0ecd7d5"
+    },
+    "settings.editor.codeLineNumbersAlwaysHint": {
+      "source": "f6a2fcf0ed002362",
+      "output": "1700445e434eb145"
+    },
+    "settings.editor.codeLineNumbersHover": {
+      "source": "7933c30e45ac3bb6",
+      "output": "19f2a459266b6698"
+    },
+    "settings.editor.codeLineNumbersHoverHint": {
+      "source": "73504a463048f81d",
+      "output": "c69190392d467334"
+    },
+    "settings.editor.codeLineNumbersLegend": {
+      "source": "3fb080e5238f52c3",
+      "output": "68353920b5792506"
+    },
+    "settings.editor.codeLineNumbersOff": {
+      "source": "f0ce94502ed90ac3",
+      "output": "f47dfde9cb6fd44e"
+    },
+    "settings.editor.codeLineNumbersOffHint": {
+      "source": "b0f9814f15440587",
+      "output": "5e518bf28fa0555e"
+    },
     "settings.editor.dodgeColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "a670762964786b8c"
@@ -194736,6 +195248,26 @@
       "source": "8d6a550c0b5a2502",
       "output": "bf5f7bb874b6e418"
     },
+    "shell.paletteCommands.codeLineNumbers.always": {
+      "source": "28c432ab98be31b1",
+      "output": "e1512aa19c39d5a2"
+    },
+    "shell.paletteCommands.codeLineNumbers.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8bc2aceb9451cc2a"
+    },
+    "shell.paletteCommands.codeLineNumbers.hover": {
+      "source": "94230debad0c62e6",
+      "output": "fadf8a0fad9287de"
+    },
+    "shell.paletteCommands.codeLineNumbers.keywords": {
+      "source": "0f4c46b9d1d21f60",
+      "output": "92d31e69cc283317"
+    },
+    "shell.paletteCommands.codeLineNumbers.off": {
+      "source": "87033cf59ce25c93",
+      "output": "985e004794086eaa"
+    },
     "shell.paletteCommands.contextActivity": {
       "source": "94425f37f5c47ff6",
       "output": "3cea977ec295ac88"
@@ -195809,8 +196341,8 @@
       "output": "8f06c78ab582ee5a"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "2bf1fbec1915bf72",
-      "output": "02d98aeb2bd7d629"
+      "source": "a07d916d7c30ed95",
+      "output": "ac8546e5ecb312a2"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",

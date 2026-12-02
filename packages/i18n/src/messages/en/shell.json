@@ -233,6 +233,13 @@
       "hint": "Applies to your account",
       "keywords": "cursor marker margin gutter line active block line writing where am i find highlight left margin"
     },
+    "codeLineNumbers": {
+      "off": "Hide line numbers in code blocks",
+      "hover": "Show line numbers in code blocks on hover",
+      "always": "Always show line numbers in code blocks",
+      "hint": "Applies to your account",
+      "keywords": "line numbers line number numbers lines code code block source code program code left margin gutter line numbers count"
+    },
     "presenceDeviceType": {
       "on": "Show device type to others",
       "off": "Hide device type from others",
@@ -405,7 +412,7 @@
       },
       "editor": {
         "label": "Editor settings",
-        "keywords": "editor settings outline table of contents pin overlay transparency translucent avoid expand hover scale cursor selection margin line active block spelling spellcheck dictionary typo language device type desktop mobile phone presence avatar privacy"
+        "keywords": "editor settings outline table of contents pin overlay transparency translucent dodge expand hover scale cursor selection margin line active block spelling spellcheck dictionary typo language spell check device type desktop mobile phone presence avatar privacy code block code line numbers"
       },
       "chat": {
         "label": "AI chat settings",

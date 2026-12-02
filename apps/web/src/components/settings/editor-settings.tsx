@@ -4,6 +4,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import {
+  CODE_LINE_NUMBER_MODES,
+  type CodeLineNumbers,
   isSpellcheckLanguage,
   OUTLINE_PINNED_MODES,
   OUTLINE_TRANSPARENCIES,
@@ -30,6 +32,7 @@ import {
   type OutlinePreferenceChange,
   type SpellcheckChange,
   useActiveBlockMarkerPreference,
+  useCodeLineNumbersPreference,
   useOutlinePreferences,
   usePresenceDevicePreference,
   useSpellcheckPreference,
@@ -64,6 +67,10 @@ function isOutlinePinnedMode(value: unknown): value is OutlinePinnedMode {
   return typeof value === 'string' && (OUTLINE_PINNED_MODES as readonly string[]).includes(value);
 }
 
+function isCodeLineNumbers(value: unknown): value is CodeLineNumbers {
+  return typeof value === 'string' && (CODE_LINE_NUMBER_MODES as readonly string[]).includes(value);
+}
+
 function isOutlineTransparency(value: unknown): value is OutlineTransparency {
   return typeof value === 'string' && (OUTLINE_TRANSPARENCIES as readonly string[]).includes(value);
 }
@@ -75,7 +82,8 @@ function isOutlineTransparency(value: unknown): value is OutlineTransparency {
  * the scale opens its list on hover; and whether the block the caret is in is
  * marked in the left margin (issue #238); whether the others on a page see
  * the device type beside one's avatar (issue #297); and the browser's spell
- * check, on or off and in which language (issue #294).
+ * check, on or off and in which language (issue #294); and whether code
+ * blocks show line numbers (issue #321).
  *
  * Selects like the language and chat pages beside it, each with the chosen
  * option explained underneath, because "über dem Text liegen" only says what
@@ -170,6 +178,12 @@ export function EditorSettings() {
             </div>
           </div>
         </section>
+      )}
+      {query.isPending || query.isError ? null : (
+        <CodeLineNumbersSetting
+          onSaving={() => setFailed(false)}
+          onFailed={() => setFailed(true)}
+        />
       )}
       {query.isPending || query.isError ? null : (
         <section className="flex flex-col gap-5" aria-labelledby="editor-presence-heading">
@@ -382,5 +396,73 @@ export function EditorSettings() {
         </section>
       )}
     </div>
+  );
+}
+
+/**
+ * Whether code blocks show line numbers: off, on hover or always (issue
+ * #321). A select with the chosen mode explained underneath, like the
+ * outline's place.
+ */
+function CodeLineNumbersSetting({
+  onSaving,
+  onFailed,
+}: {
+  onSaving: () => void;
+  onFailed: () => void;
+}) {
+  const t = useTranslations('settings.editor');
+  const codeLines = useCodeLineNumbersPreference();
+  const changeCodeLines = (mode: CodeLineNumbers) => {
+    onSaving();
+    codeLines.change(mode, { onError: onFailed });
+  };
+  const codeLinesLabel = (mode: CodeLineNumbers) =>
+    mode === 'off'
+      ? t('codeLineNumbersOff')
+      : mode === 'hover'
+        ? t('codeLineNumbersHover')
+        : t('codeLineNumbersAlways');
+  const codeLinesHint =
+    codeLines.mode === 'off'
+      ? t('codeLineNumbersOffHint')
+      : codeLines.mode === 'hover'
+        ? t('codeLineNumbersHoverHint')
+        : t('codeLineNumbersAlwaysHint');
+
+  return (
+    <section className="flex flex-col gap-5" aria-labelledby="editor-code-heading">
+      <SectionRule as="h2" id="editor-code-heading">
+        {t('codeHeading')}
+      </SectionRule>
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="code-line-numbers">{t('codeLineNumbersLegend')}</Label>
+        <Select
+          value={codeLines.mode}
+          onValueChange={(value) => {
+            if (isCodeLineNumbers(value)) changeCodeLines(value);
+          }}
+        >
+          <SelectTrigger
+            id="code-line-numbers"
+            className="w-full sm:w-72"
+            data-testid="code-line-numbers"
+            aria-describedby="code-line-numbers-hint"
+          >
+            <SelectValue>{() => codeLinesLabel(codeLines.mode)}</SelectValue>
+          </SelectTrigger>
+          <SelectContent>
+            {CODE_LINE_NUMBER_MODES.map((mode) => (
+              <SelectItem key={mode} value={mode}>
+                {codeLinesLabel(mode)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <p id="code-line-numbers-hint" className="max-w-measure text-xs text-muted-foreground">
+          {codeLinesHint}
+        </p>
+      </div>
+    </section>
   );
 }

@@ -32,6 +32,9 @@ What is deliberately still missing is listed under
   switchable per account and told the language the person writes in (the
   interface language unless chosen); nothing is checked or sent by eXocortex
   itself (issue #294)
+- pale line numbers beside a page's code blocks, off, on hover (default) or
+  always per account; drawn by the editor, never copied, exported or stored
+  (issue #321)
 - multiple workspaces with `OWNER` / `ADMIN` / `MEMBER` / `GUEST` roles; adding
   and removing members takes effect in open browser tabs, not only on the next
   request (ADR-029)

@@ -3,6 +3,7 @@
 import {
   Columns2Icon,
   LayersIcon,
+  ListOrderedIcon,
   MonitorSmartphoneIcon,
   MousePointerClickIcon,
   PointerIcon,
@@ -12,8 +13,11 @@ import {
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
+import { CODE_LINE_NUMBER_MODES } from '@exocortex/contracts';
+
 import {
   useActiveBlockMarkerPreference,
+  useCodeLineNumbersPreference,
   useOutlinePreferences,
   usePresenceDevicePreference,
   useSpellcheckPreference,
@@ -34,7 +38,9 @@ const ICON = 'size-4 text-muted-foreground';
  * choice is the person's and not the open page's. Opening the scale on hover
  * is a toggle of the same kind, and so is the line in the left margin beside
  * the caret's block (issue #238), and so is the browser's spell check (issue
- * #294), and so is showing the device type beside one's avatar (issue #297). The transparency and stepping aside are
+ * #294), and so is showing the device type beside one's avatar (issue #297).
+ * A code block's line numbers have three modes (issue #321), so the palette
+ * offers the two that are not the current one. The transparency and stepping aside are
  * finer choices and live on the settings page the palette also opens.
  */
 export function useOutlinePreferenceCommands(): PaletteCommand[] {
@@ -56,6 +62,10 @@ export function useOutlinePreferenceCommands(): PaletteCommand[] {
   const device = usePresenceDevicePreference();
   const latestDevice = useLatest(device);
   const deviceOn = device.enabled;
+  const tLines = useTranslations('shell.paletteCommands.codeLineNumbers');
+  const lines = useCodeLineNumbersPreference();
+  const latestLines = useLatest(lines);
+  const linesMode = lines.mode;
 
   return React.useMemo(() => {
     const next = pinned === 'column' ? 'overlay' : 'column';
@@ -110,8 +120,22 @@ export function useOutlinePreferenceCommands(): PaletteCommand[] {
         keywords: keywordsOf(tDevice('keywords')),
         run: () => latestDevice.current.change(!deviceOn),
       },
+      ...CODE_LINE_NUMBER_MODES.filter((mode) => mode !== linesMode).map(
+        (mode): PaletteCommand => ({
+          id: `command-code-line-numbers-${mode}`,
+          group: 'settings',
+          label: tLines(mode),
+          hint: tLines('hint'),
+          icon: <ListOrderedIcon className={ICON} />,
+          keywords: keywordsOf(tLines('keywords')),
+          run: () => latestLines.current.change(mode),
+        }),
+      ),
     ];
   }, [
+    linesMode,
+    tLines,
+    latestLines,
     pinned,
     hoverExpand,
     markerOn,

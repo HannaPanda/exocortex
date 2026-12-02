@@ -26,6 +26,7 @@ import { neighbourCodeLanguage } from './code-block-language';
 import { placeCodeBlock, planCodeBlock } from './code-block-placement';
 import { looksLikeSession, shellScript, terminalSession } from './code-grammars';
 import { codeHighlightPlugin, type HighlightSpan } from './code-highlight';
+import { codeLineNumbersPlugin } from './code-line-numbers';
 
 /**
  * Syntax highlighting for code blocks.
@@ -322,6 +323,8 @@ export const ExocortexCodeBlock = CodeBlock.extend({
         name: this.name,
         spansFor: (node: ProseMirrorNode) => highlightSpans(node.textContent, node.attrs.language),
       }),
+      // Pale numbers in the left margin, drawn and never stored (issue #321).
+      codeLineNumbersPlugin({ name: this.name }),
     ];
   },
 }).configure({

@@ -268,6 +268,16 @@
     },
     "where": "Im Editor, im Seitentitel und im KI-Chat. Einstellen unter Einstellungen, Editor, oder in der Befehlspalette."
   },
+  "zeilennummern-im-codeblock": {
+    "title": "Zeilennummern im Codeblock",
+    "summary": "Zeigst du mit der Maus auf einen Codeblock, stehen links blasse Zeilennummern. So kannst du über „Zeile 12“ reden, ohne zu zählen. Unter Einstellungen → Editor stellst du sie auf immer oder schaltest sie ab.",
+    "details": {
+      "p1": "Die Nummern gehören nicht zum Code: Beim Kopieren, beim Export als Markdown oder PDF und für Agenten kommen sie nie mit, und der Code bleibt genau so gespeichert, wie er war. Der Platz am linken Rand bleibt frei, solange die Nummern eingeschaltet sind, damit der Code nicht springt, wenn sie erscheinen.",
+      "p2": "Eine lange Zeile, die umbricht, hat nur eine Nummer, an ihrer ersten Teilzeile. Mit „Immer“ stehen die Nummern auch auf einer gedruckten Seite; mit „Beim Überfahren“ druckt die Seite ohne sie. Auf dem Handy gibt es kein Überfahren, dort hilft nur „Immer“.",
+      "p3": "Die Wahl gehört zu deinem Konto und gilt auf jedem Gerät und in jedem Codeblock. Mit Strg + K wechselst du ebenfalls („Zeilennummern in Codeblöcken immer zeigen“). Agenten lesen und setzen sie über exo_me_preferences und exo_me_preferences_set, als codeLineNumbers (off, hover oder always)."
+    },
+    "where": "In jedem Codeblock einer Seite. Einstellen unter Einstellungen, Editor, oder in der Befehlspalette."
+  },
   "geraetetyp-in-der-praesenz": {
     "title": "Desktop oder Mobil neben dem Avatar",
     "summary": "Oben rechts siehst du, wer eine Seite gerade offen hat. Ein kleiner Bildschirm oder ein Handy am Avatar zeigt jetzt, ob jemand am Desktop sitzt oder mobil mitliest. Bist du selbst auf zwei Geräten da, erkennst du dein zweites Gerät daran.",

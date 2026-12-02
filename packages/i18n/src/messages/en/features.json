@@ -268,6 +268,16 @@
     },
     "where": "In the editor, in the page title, and in the AI chat. Configure under Settings, Editor, or in the command palette."
   },
+  "zeilennummern-im-codeblock": {
+    "title": "Line numbers in code blocks",
+    "summary": "When you hover over a code block, faint line numbers appear on the left. This lets you refer to “line 12” without counting. Under Settings → Editor, you can set them to always show or turn them off.",
+    "details": {
+      "p1": "The numbers are not part of the code: they are never included when copying, exporting as Markdown or PDF, or for agents, and the code remains saved exactly as it was. The space on the left margin stays reserved as long as line numbers are enabled, so the code does not jump when they appear.",
+      "p2": "A long line that wraps has only one number, on its first line segment. With “Always”, the numbers also appear on a printed page; with “On hover”, the page prints without them. There is no hover on mobile phones, so only “Always” helps there.",
+      "p3": "The setting belongs to your account and applies across every device and code block. You can also toggle it with Ctrl + K (“Always show line numbers in code blocks”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as codeLineNumbers (off, hover, or always)."
+    },
+    "where": "In every code block on a page. Configure under Settings, Editor, or in the command palette."
+  },
   "geraetetyp-in-der-praesenz": {
     "title": "Desktop or mobile next to the avatar",
     "summary": "In the top right, you can see who currently has a page open. A small screen or mobile phone on the avatar now shows whether someone is on a desktop or reading along on mobile. If you are there on two devices yourself, you will recognize your second device by this.",

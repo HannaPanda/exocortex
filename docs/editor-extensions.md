@@ -1070,6 +1070,39 @@ A new language is an import and a line in `lowlight.register`, plus an entry in
 `CODE_BLOCK_LANGUAGES` if the picker should offer it. Covered by
 `code-block.test.ts` and `e2e/tests/editor.spec.ts`.
 
+## Line numbers in a code block
+
+Pale numbers in a code block's left margin (issue #321), drawn by the editor
+and never part of the text.
+
+- **How.** `code-line-numbers.ts` puts a widget decoration at the start of
+  every line (`codeLineStarts`: offset 0 and after each `\n`, so a trailing
+  newline has its empty last line numbered). Being at the line's start, a
+  number stands at the first row of a line that wraps and at no other. The
+  widget is an empty `contenteditable=false` span; CSS draws the figure from
+  `data-line`, positions it absolutely into the block's left padding and
+  widens that padding by the block's `--code-line-digits` (a node decoration
+  on the `pre`). Rebuilt like the highlighting, from node identity.
+- **Never content.** Not in the document, so not in the clipboard
+  (ProseMirror serialises the slice, and the span has no text a native
+  selection could take), not in Markdown, PDF or the Yjs state.
+- **The setting is the person's, not the block's.** `codeLineNumbers` on the
+  account: `off`, `hover` (default) or `always`, through
+  `/api/me/preferences`, `exo_me_preferences_set`, the editor group of the
+  settings dialog and the palette (the two modes that are not current).
+  `CodeLineNumbersSync` hands it to the editor as a meta transaction, on a
+  page the reader writes on and on one they only read; the plugin writes
+  `data-code-line-numbers` on the editor element and the stylesheet reads it.
+  Whether one reads code with numbers is a habit, the same on every page; a
+  switch per block would ask every writer to decide for every reader.
+- **The margin never moves the code.** In `hover` and `always` the padding is
+  reserved, and `hover` only fades the numbers in while the pointer rests on
+  the block. `off` hands the margin back and builds no widgets. Printing
+  keeps the numbers for `always` only.
+- **Not built.** Numbers in the AI chat's fenced code and the public
+  Markdown reader: both render outside the editor, and a chat answer's code
+  is short.
+
 ## Markdown
 
 - import: `parseMarkdown(markdown)` → ProseMirror JSON (markdown-it token walker)

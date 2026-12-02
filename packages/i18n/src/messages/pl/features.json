@@ -268,6 +268,16 @@
     },
     "where": "W edytorze, w tytule strony i na czacie SI. Konfiguracja w Ustawienia, Edytor lub w palecie poleceń."
   },
+  "zeilennummern-im-codeblock": {
+    "title": "Numery wierszy w bloku kodu",
+    "summary": "Gdy najedziesz kursorem myszy na blok kodu, po lewej stronie pojawią się wyblakłe numery wierszy. Dzięki temu możesz odwołać się do „wiersza 12” bez liczenia. W sekcji Ustawienia → Edytor możesz ustawić ich wyświetlanie na zawsze lub całkowicie je wyłączyć.",
+    "details": {
+      "p1": "Numery nie są częścią kodu: podczas kopiowania, eksportu do formatu Markdown lub PDF oraz dla agentów nigdy nie są dołączane, a kod pozostaje zapisany dokładnie tak, jak był. Miejsce przy lewej krawędzi pozostaje zarezerwowane, dopóki numery są włączone, aby kod nie przeskakiwał, gdy się pojawią.",
+      "p2": "Długi wiersz, który zawija się do następnej linii, ma tylko jeden numer – przy swojej pierwszej części. Przy ustawieniu „Zawsze” numery pojawiają się także na wydrukowanej stronie; przy opcji „Po najechaniu kursorem” strona drukuje się bez nich. Na telefonie nie ma najeżdżania kursorem, więc tam sprawdza się tylko opcja „Zawsze”.",
+      "p3": "Ten wybór jest przypisany do twojego konta i obowiązuje na każdym urządzeniu oraz w każdym bloku kodu. Opcję możesz również zmienić za pomocą skrótu Strg + K („Zawsze pokazuj numery wierszy w blokach kodu”). Agenci odczytują i ustawiają ją za pomocą narzędzi exo_me_preferences i exo_me_preferences_set jako parametr codeLineNumbers (off, hover lub always)."
+    },
+    "where": "W każdym bloku kodu na stronie. Możesz to dostosować w Ustawienia → Edytor lub w palecie poleceń."
+  },
   "geraetetyp-in-der-praesenz": {
     "title": "Komputer lub telefon obok awatara",
     "summary": "W prawym górnym rogu widzisz, kto ma aktualnie otwartą stronę. Mały ekran lub telefon przy awatarze pokazuje teraz, czy ktoś korzysta z komputera, czy czyta na telefonie. Gdy masz otwartą stronę na dwóch urządzeniach, łatwo rozpoznasz to drugie.",

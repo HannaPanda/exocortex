@@ -552,6 +552,48 @@
     @apply pt-9;
   }
 
+  /* Line numbers (issue #321). Each number is a widget at the start of its
+     line (`code-line-numbers.ts` in packages/editor), so it stands at the
+     first row of a line that wraps. It is taken out of the line and pushed
+     into the block's left padding, which is widened to hold the largest
+     number (`--code-line-digits`, set on the block): the code never moves,
+     neither when a number appears under the pointer nor when it goes. The
+     element holds no text, the figure is drawn from `data-line`, so a
+     selection cannot carry it into the clipboard. */
+  .exocortex-editor :is([data-code-line-numbers='hover'], [data-code-line-numbers='always']) pre {
+    @apply relative;
+    padding-left: calc(var(--code-line-digits, 1) * 1ch + 1.5rem);
+  }
+
+  .exocortex-editor .exocortex-code-line-number {
+    @apply pointer-events-none absolute text-muted-foreground/60 tabular-nums select-none;
+    transform: translateX(calc(-100% - 0.75rem));
+  }
+
+  .exocortex-editor .exocortex-code-line-number::before {
+    content: attr(data-line);
+  }
+
+  .exocortex-editor [data-code-line-numbers='hover'] .exocortex-code-line-number {
+    @apply opacity-0 transition-opacity duration-150 motion-reduce:transition-none;
+  }
+
+  .exocortex-editor [data-code-line-numbers='hover'] pre:hover .exocortex-code-line-number {
+    @apply opacity-100;
+  }
+
+  /* Paper has no pointer: a printed page keeps the numbers only for a reader
+     who shows them always, and hands the margin back otherwise. */
+  @media print {
+    .exocortex-editor [data-code-line-numbers='hover'] pre {
+      @apply pl-3;
+    }
+
+    .exocortex-editor [data-code-line-numbers='hover'] .exocortex-code-line-number {
+      @apply hidden;
+    }
+  }
+
   /*
    * Syntax highlighting theme for highlight.js, built from the syntax tokens
    * (`--syntax-*` in tokens.css) rather than from a downloaded theme file: a

@@ -268,6 +268,16 @@
     },
     "where": "Dans l’éditeur, dans le titre de la page et dans le chat IA. À configurer sous Paramètres, Éditeur, ou dans la palette de commandes."
   },
+  "zeilennummern-im-codeblock": {
+    "title": "Numéros de ligne dans les blocs de code",
+    "summary": "Lorsque tu survoles un bloc de code avec la souris, de discrets numéros de ligne s’affichent à gauche. Tu peux ainsi parler de la « ligne 12 » sans avoir à compter. Dans Paramètres → Éditeur, tu peux choisir de les afficher en permanence ou de les désactiver.",
+    "details": {
+      "p1": "Les numéros ne font pas partie du code : lors d’une copie, d’un export au format Markdown ou PDF et pour les agents, ils ne sont jamais inclus, et le code reste enregistré exactement tel quel. L’espace dans la marge de gauche reste réservé tant que les numéros sont activés, afin d’éviter que le code ne saute quand ils apparaissent.",
+      "p2": "Une longue ligne qui revient à la ligne n’a qu’un seul numéro, sur sa première ligne visuelle. Avec l’option « Toujours », les numéros apparaissent également sur une page imprimée ; avec « Au survol », la page s’imprime sans eux. Sur mobile, le survol n’existant pas, seule l’option « Toujours » fonctionne.",
+      "p3": "Ce réglage est associé à ton compte et s’applique sur chaque appareil et dans chaque bloc de code. Tu peux aussi basculer d’un mode à l’autre avec Strg + K (« Toujours afficher les numéros de ligne dans les blocs de code »). Les agents peuvent lire et modifier ce réglage via exo_me_preferences et exo_me_preferences_set, sous la clé codeLineNumbers (off, hover ou always)."
+    },
+    "where": "Dans chaque bloc de code d’une page. À configurer dans Paramètres, Éditeur, ou depuis la palette de commandes."
+  },
   "geraetetyp-in-der-praesenz": {
     "title": "Ordinateur ou mobile à côté de l’avatar",
     "summary": "En haut à droite, tu vois qui a ouvert une page en ce moment. Un petit écran ou un téléphone sur l’avatar indique désormais si une personne est sur ordinateur ou consulte depuis un mobile. Si tu es connecté·e sur deux appareils, tu reconnais ton second appareil grâce à cela.",
