@@ -151,7 +151,7 @@ test.describe('option colours (issue #334)', () => {
     await firstRow.locator('td').first().hover();
     await firstRow.getByTestId('open-row-peek').click();
     const panel = page.getByTestId('row-peek');
-    await expect(panel).toBeVisible();
+    await expect(panel.locator('[data-slot="badge"]', { hasText: 'Wert gray' })).toBeVisible();
     const inPanel = await badgeColours(panel);
     expect(inPanel.length).toBeGreaterThan(0);
     for (const { label, fill, ink } of inPanel) {
@@ -175,10 +175,11 @@ test.describe('option colours (issue #334)', () => {
     expect(grouped.ok(), await grouped.text()).toBe(true);
     await page.reload();
     await page.getByTestId(`view-tab-${viewId}`).click();
-    await expect(page.getByTestId('board-group-by')).toBeVisible({ timeout: 15_000 });
     const board = page.locator('main');
-    // Each column heading and each card carry the option once.
-    await expect(board.locator('[data-slot="badge"]', { hasText: 'Wert red' })).not.toHaveCount(0);
+    // Grouped by Status, every option heads a column of its own.
+    await expect(board.locator('[data-slot="badge"]', { hasText: 'Wert red' })).toHaveCount(1, {
+      timeout: 15_000,
+    });
     const onBoard = await badgeColours(board);
     for (const { label, fill, ink } of onBoard) {
       if (!label.startsWith('Wert ')) continue;
