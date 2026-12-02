@@ -5,7 +5,7 @@ import {
   type Settings,
 } from '@exocortex/contracts';
 import { type PrismaClient, resolveNotificationMode } from '@exocortex/database';
-import { resolveLocale } from '@exocortex/i18n';
+import { resolveLocale, validTimeZone } from '@exocortex/i18n';
 import { serverTranslator } from '@exocortex/i18n/catalog';
 import { type QueueRegistry } from '@exocortex/queue';
 
@@ -70,7 +70,9 @@ export async function scheduleFailureNotifications(
       name: true,
       enabled: true,
       workspaceId: true,
-      createdBy: { select: { id: true, email: true, disabledAt: true, locale: true } },
+      createdBy: {
+        select: { id: true, email: true, disabledAt: true, locale: true, timeZone: true },
+      },
     },
   });
   // Deleted in between. A rule nobody has any more is nothing to repair.
@@ -102,7 +104,9 @@ export async function scheduleFailureNotifications(
     ruleName: nameOf(rule.name, serverTranslator(locale, 'mail')('common.unnamedRule')),
     reason,
     occurredAt: event.createdAt.toISOString(),
-    timeZone: settings['notifications.digestTimeZone'],
+    // The owner's own zone when they chose one (issue #328, ADR-062: text for
+    // somebody follows the reader), the deployment's digest zone otherwise.
+    timeZone: validTimeZone(owner.timeZone) ?? settings['notifications.digestTimeZone'],
     url: `${base}/arbeitsbereich/${rule.workspaceId}/automationen`,
   };
   const mail: MailMessage =

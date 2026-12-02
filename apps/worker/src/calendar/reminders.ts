@@ -1,6 +1,6 @@
 import { type CalendarLinkPropertyMap, parseCalendarLinkPropertyMap } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
-import { resolveLocale } from '@exocortex/i18n';
+import { resolveLocale, validTimeZone } from '@exocortex/i18n';
 import { type Logger } from '@exocortex/logger';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 
@@ -99,7 +99,11 @@ export async function sendDueReminders(input: SendRemindersInput): Promise<SendR
       link: {
         include: {
           account: {
-            select: { userId: true, workspaceId: true, user: { select: { locale: true } } },
+            select: {
+              userId: true,
+              workspaceId: true,
+              user: { select: { locale: true, timeZone: true } },
+            },
           },
         },
       },
@@ -167,7 +171,10 @@ export async function sendDueReminders(input: SendRemindersInput): Promise<SendR
       title: row.document.title,
       location: readText(valueOf(row, map.location)),
       url,
-      timeZone: schedule.timeZone,
+      // When the reminder is due stays the workspace's calendar zone; the
+      // times it names are in the owner's own zone when they chose one
+      // (issue #328, ADR-062).
+      timeZone: validTimeZone(state.link.account.user.timeZone) ?? schedule.timeZone,
       // The owner's language, on both channels: the deployment-wide one names
       // no account of its own, and the appointment is the owner's (issue #98).
       locale: resolveLocale({ preference: state.link.account.user.locale }),
