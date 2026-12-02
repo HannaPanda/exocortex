@@ -545,7 +545,9 @@ editor has the focus. On this canvas the muted ink is 0.832 against the text's
 0.933, close enough that a muted sentence after a bullet read as a real point
 (issue #227); the slant is the second carrier, so the two never look alike.
 It is a decoration and never content, so it cannot be selected, copied or
-saved.
+saved. The same holds for the marker a list continuation draws in front of its
+hint: it stands in parentheses, `(•)` or `(3.)`, and a task's box has a dashed
+outline, because a pale bullet alone read as one more real point (issue #323).
 
 **The Marker-Is-Depth Rule.** A nested list says how deep it stands through
 its marker, never through its colour: bullets go disc, circle, square, numbers

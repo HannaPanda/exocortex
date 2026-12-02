@@ -1314,9 +1314,15 @@
   /* The marker is the one its level will carry (issue #250, the depth table
      above the lists), and like a browser's own marker it ends a little before
      the text, so a long one („12.“, „viii.“) grows towards the margin rather
-     than into the line. */
+     than into the line.
+
+     It stands in parentheses, „(•)“ and „(3.)“ (issue #323): the pale colour
+     alone read as one more real point, because the muted ink is close to the
+     text's own on this canvas. The brackets are the second carrier, the shape
+     rather than the colour, so the offer and a point never look alike, in
+     either theme (DESIGN.md, the Hint-Is-Not-Ink Rule). */
   .exocortex-editor .ProseMirror .exocortex-list-ghost::after {
-    content: attr(data-list-ghost-marker);
+    content: '(' attr(data-list-ghost-marker) ')';
     position: absolute;
     inset-block-start: 0;
     inset-inline-end: calc(100% - var(--exocortex-list-ghost-indent) + 0.375rem);
@@ -1329,7 +1335,9 @@
     inset-block-start: calc((1lh - 1rem) / 2);
     inset-inline-start: calc(var(--exocortex-list-ghost-indent) - 1.5rem);
     inset-inline-end: auto;
-    @apply size-4 rounded-sm border border-current;
+    /* A task's box has no brackets to stand in: its outline is dashed
+       instead, where the real checkbox draws a solid one. */
+    @apply size-4 rounded-sm border border-dashed border-current;
   }
 
   /* Remote collaboration cursors (Tiptap CollaborationCaret). */

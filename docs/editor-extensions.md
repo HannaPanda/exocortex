@@ -691,8 +691,10 @@ answers two things from one function, `findListContinuation`:
 
 - **The preview.** While the caret stands in such a line, a node decoration
   (`.exocortex-list-ghost`) indents it to where the new point's text will be,
-  draws the point's marker pale in front of it (the bullet or the next number
-  of its level, an empty task box) and replaces the placeholder with the `Tab` hint from
+  draws the point's marker pale and in parentheses in front of it (`(•)` or
+  the next number of its level, `(3.)`; for a task an empty box with a dashed
+  outline, issue #323, so the offer is told from a real point by its shape and
+  not only by its colour) and replaces the placeholder with the `Tab` hint from
   `EditorWords.listContinuation`. It is a decoration only: nothing reaches the
   Yjs state, and the first character typed removes it, so the line stays a
   paragraph. The look lives in `globals.css` and uses the placeholder's token.

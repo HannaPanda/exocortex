@@ -194,6 +194,40 @@ const PARAGRAPH_SELECTED = [
 const TRANSCLUDED =
   'Vor jeder Messung wird die Waage mit dem 100-Gramm-Prüfgewicht kalibriert. Weicht die Anzeige um mehr als 0,02 Gramm ab, wird die Messung nicht begonnen.';
 
+const LIST_GHOST_HINT = 'Tab: Aufzählung fortsetzen, oder tippe „/“ für Befehle …';
+const LIST_GHOST_TASK_HINT = 'Tab: Aufgabenliste fortsetzen, oder tippe „/“ für Befehle …';
+
+/**
+ * The empty line a list continuation previews (issues #240, #323): the
+ * decoration's markup from `list-continuation.ts`, drawn by React, one list
+ * deep.
+ */
+function ListGhost({
+  marker,
+  kind,
+  hint,
+}: {
+  marker: string;
+  kind: 'bullet' | 'ordered' | 'task';
+  hint: string;
+}) {
+  const style = {
+    '--exocortex-list-ghost-lists': kind === 'task' ? 0 : 1,
+    '--exocortex-list-ghost-tasks': kind === 'task' ? 1 : 0,
+  } as React.CSSProperties;
+  return (
+    <p
+      className="exocortex-list-ghost is-empty"
+      data-list-ghost={kind}
+      data-list-ghost-marker={marker}
+      data-list-ghost-hint={hint}
+      style={style}
+    >
+      <br />
+    </p>
+  );
+}
+
 /**
  * Blocks the editor marks (P13, decided 2026-09-24), with the product's own
  * classes and without an editor. The count is a ProseMirror widget in the
@@ -265,6 +299,46 @@ export function MarkedBlocksPattern() {
               aria-hidden
               style={{ left: '-1.75rem', top: '2.25rem', width: '5rem', height: '5.5rem' }}
             />
+          </div>
+        </div>
+      </DsExample>
+
+      <DsExample
+        id="block-listenfortsetzung"
+        title="Aufzählung fortsetzen"
+        source="packages/editor/src/list-continuation.ts"
+        note="In der leeren Zeile unter einem Bild in einer Liste bietet der Editor den nächsten Punkt an. Das Zeichen steht blass und in Klammern, bei Aufgaben ein gestrichelter Kasten: so liest sich das Angebot nie als echter Punkt, auch ohne die Farbe. Tab macht daraus den Punkt."
+      >
+        <div className="exocortex-editor max-w-measure pl-8">
+          {/* `ProseMirror` for the preview's own rules; an editor's minimum height does not apply here. */}
+          <div className="ProseMirror relative" style={{ minHeight: 0 }}>
+            <ul>
+              <li>
+                <p>Prüfgewicht aus der Kalibrierung holen</p>
+              </li>
+            </ul>
+            <ListGhost marker="•" kind="bullet" hint={LIST_GHOST_HINT} />
+            <ol>
+              <li>
+                <p>Waage einschalten und warten</p>
+              </li>
+              <li>
+                <p>Nullpunkt prüfen</p>
+              </li>
+            </ol>
+            <ListGhost marker="3." kind="ordered" hint={LIST_GHOST_HINT} />
+            <ul data-type="taskList">
+              <li data-checked="false">
+                <label>
+                  <input type="checkbox" tabIndex={-1} aria-label="Erledigt" readOnly />
+                  <span />
+                </label>
+                <div>
+                  <p>Messreihe drei eintragen</p>
+                </div>
+              </li>
+            </ul>
+            <ListGhost marker="" kind="task" hint={LIST_GHOST_TASK_HINT} />
           </div>
         </div>
       </DsExample>
