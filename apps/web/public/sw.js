@@ -152,22 +152,37 @@ self.addEventListener('push', (event) => {
   const body = payload && payload.body ? payload.body : 'Es gibt etwas Neues.';
 
   event.waitUntil(
-    self.registration.showNotification(title, {
-      body,
-      icon: '/icons/icon-192.png',
-      // The small monochrome mark Android puts in the status bar. The maskable
-      // icon is the closest thing we have to one; Android silhouettes it.
-      badge: '/icons/icon-maskable-512.png',
-      // A tag replaces the previous notification carrying it, which is how
-      // three replies to the same page stay one line on a lock screen.
-      tag: (payload && payload.tag) || undefined,
-      // Never re-alert for a replacement: the phone buzzes for the first
-      // comment on a page and updates quietly for the rest.
-      renotify: false,
-      data: { url: (payload && payload.url) || '/' },
-    }),
+    (async () => {
+      // A finished chat answer is news only for somebody who is not looking
+      // (issue #320). While a window of the app is visible on this device the
+      // person is either watching the chat or will see it; a browser does not
+      // demand a notification for a push while one of the site's pages is
+      // visible, so staying quiet here costs no permission.
+      if (payload && payload.kind === 'AI_RUN') {
+        const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+        if (windows.some((client) => client.visibilityState === 'visible')) return;
+      }
+      await showPushNotification(title, body, payload);
+    })(),
   );
 });
+
+function showPushNotification(title, body, payload) {
+  return self.registration.showNotification(title, {
+    body,
+    icon: '/icons/icon-192.png',
+    // The small monochrome mark Android puts in the status bar. The maskable
+    // icon is the closest thing we have to one; Android silhouettes it.
+    badge: '/icons/icon-maskable-512.png',
+    // A tag replaces the previous notification carrying it, which is how
+    // three replies to the same page stay one line on a lock screen.
+    tag: (payload && payload.tag) || undefined,
+    // Never re-alert for a replacement: the phone buzzes for the first
+    // comment on a page and updates quietly for the rest.
+    renotify: false,
+    data: { url: (payload && payload.url) || '/' },
+  });
+}
 
 /*
  * Tapping a notification.
@@ -183,6 +198,14 @@ self.addEventListener('notificationclick', (event) => {
   event.waitUntil(
     (async () => {
       const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      // A window already showing the address only needs the focus: steering
+      // it there again would reload the page it is on, chat and all.
+      const absolute = new URL(target, self.location.origin).href;
+      const showing = windows.find((client) => client.url === absolute && 'focus' in client);
+      if (showing) {
+        await showing.focus();
+        return;
+      }
       for (const client of windows) {
         // Same origin is guaranteed: the API refuses a notification pointing
         // anywhere else. So any open window of this app can serve.

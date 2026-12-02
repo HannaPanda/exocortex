@@ -209,6 +209,12 @@
       "hint": "Se aplica a tu cuenta",
       "keywords": "ia chat desplazar desplazamiento seguir respuesta inicio leer detenerse autoscroll"
     },
+    "chatDone": {
+      "on": "Chat de IA: avisar cuando haya una respuesta lista",
+      "off": "Chat de IA: no avisar cuando haya una respuesta lista",
+      "hint": "Notificación del navegador, se aplica a tu cuenta",
+      "keywords": "ia chat notificacion notificaciones avisar aviso lista respuesta segundo plano pestana navegador campana"
+    },
     "outlinePinned": {
       "overlay": "Esquema fijado: superponer al texto",
       "column": "Esquema fijado: desplazar el texto",
@@ -403,11 +409,11 @@
       },
       "chat": {
         "label": "Ajustes del chat de IA",
-        "keywords": "ia chat asistente ajustes configuración desplazamiento automático inicio de respuesta modelo modelos menú desplegable visible ocultar"
+        "keywords": "ia chat asistente ajustes configuracion desplazamiento scroll seguir inicio de respuesta modelo modelos menu desplegable visible ocultar notificacion avisar lista"
       },
       "notifications": {
         "label": "Configurar notificaciones",
-        "keywords": "notificación correo push aviso ajustes dispositivo dispositivos móvil dispositivo push comentario cita recordatorio"
+        "keywords": "notificacion notificaciones correo push aviso ajustes configuracion dispositivo dispositivos movil comentario cita recordatorio ia chat respuesta lista"
       },
       "connections": {
         "label": "Abrir conexiones",

@@ -385,5 +385,10 @@
     "empty": "Geen pagina is als regel gemarkeerd. Dit doe je in de eigenschappen van een pagina, onder „AI-regel”.",
     "trigger": "Trigger: {trigger}",
     "rank": "Rang {rank}"
+  },
+  "runNotification": {
+    "doneTitle": "Je antwoord in de AI-chat is klaar",
+    "failedTitle": "Je antwoord in de AI-chat kon niet worden voltooid",
+    "untitled": "AI-chat"
   }
 }

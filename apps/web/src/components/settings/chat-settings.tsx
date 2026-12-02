@@ -25,10 +25,17 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Switch,
 } from '@exocortex/ui';
 
+import {
+  type NotificationAccess,
+  notificationAccess,
+  requestNotificationPermission,
+} from '@/components/ai/run-end-notification';
 import { useAiModels } from '@/lib/api/ai-queries';
 import {
+  useChatDoneNotificationPreference,
   useChatModelsPreference,
   useChatScrollPreference,
   useUserPreferences,
@@ -93,8 +100,83 @@ export function ChatSettings() {
           </p>
         </div>
       )}
+      {query.isPending || query.isError ? null : <ChatDoneSection onFailed={setFailed} />}
       {query.isPending || query.isError ? null : <ChatModelsSection onFailed={setFailed} />}
     </div>
+  );
+}
+
+const subscribeNever = (): (() => void) => () => undefined;
+
+/**
+ * The browser notification for a finished answer (issue #320): the account's
+ * wish as a switch, and beside it what this browser allows. The permission is
+ * asked for only here and in the palette, on a click, never when a page loads.
+ */
+function ChatDoneSection({ onFailed }: { onFailed: (failed: boolean) => void }) {
+  const t = useTranslations('settings.chat');
+  const preference = useChatDoneNotificationPreference();
+  // Read from the browser while rendering; the server has none to ask.
+  const current = React.useSyncExternalStore(subscribeNever, notificationAccess, () => null);
+  const [answered, setAnswered] = React.useState<NotificationAccess | null>(null);
+  const access = answered ?? current;
+
+  const ask = async () => setAnswered(await requestNotificationPermission());
+  const change = (enabled: boolean) => {
+    onFailed(false);
+    preference.change(enabled, { onError: () => onFailed(true) });
+    // Switching it on is the deliberate act a browser wants to see.
+    if (enabled && access === 'default') void ask();
+  };
+
+  return (
+    <section className="flex flex-col gap-4" aria-labelledby="chat-done-heading">
+      <SectionRule as="h2" id="chat-done-heading">
+        {t('doneHeading')}
+      </SectionRule>
+      <div className="flex items-start gap-3">
+        <Switch
+          id="chat-done-notification"
+          checked={preference.enabled}
+          onCheckedChange={change}
+          aria-describedby="chat-done-notification-hint"
+          data-testid="chat-done-notification-setting"
+          className="mt-0.5"
+        />
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="chat-done-notification">{t('doneLabel')}</Label>
+          <p
+            id="chat-done-notification-hint"
+            className="max-w-measure text-xs text-muted-foreground"
+          >
+            {t('doneHint')}
+          </p>
+        </div>
+      </div>
+      {preference.enabled && access !== null ? (
+        <div className="flex flex-wrap items-center gap-3" data-testid="chat-done-access">
+          <p className="max-w-measure text-sm" aria-live="polite">
+            {access === 'granted'
+              ? t('doneGranted')
+              : access === 'denied'
+                ? t('doneDenied')
+                : access === 'unsupported'
+                  ? t('doneUnsupported')
+                  : t('doneAsk')}
+          </p>
+          {access === 'default' ? (
+            <Button
+              variant="outline"
+              size="sm"
+              data-testid="chat-done-allow"
+              onClick={() => void ask()}
+            >
+              {t('doneAllow')}
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+    </section>
   );
 }
 

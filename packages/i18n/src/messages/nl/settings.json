@@ -100,7 +100,15 @@
     "modelsReset": "Selectie opheffen",
     "modelsDefault": "Standaard, altijd zichtbaar",
     "modelsLoadError": "De modellen konden niet worden geladen.",
-    "modelsEmpty": "Er is nog geen model vrijgegeven in het modelregister."
+    "modelsEmpty": "Er is nog geen model vrijgegeven in het modelregister.",
+    "doneHeading": "Wanneer een antwoord klaar is",
+    "doneLabel": "Melden met een browsermelding",
+    "doneHint": "Heeft een antwoord minstens 20 seconden geduurd en is eXocortex niet in beeld (een ander tabblad of venster op de voorgrond), dan toont de browser een melding. Deze noemt alleen de chat, nooit het antwoord, en een klik brengt je terug. Dit geldt zolang eXocortex in een tabblad openstaat; voor gesloten tabbladen en andere apparaten schakel je onder „Meldingen” per apparaat „Antwoorden in AI-chat” in.",
+    "doneGranted": "Deze browser mag meldingen tonen.",
+    "doneAsk": "Deze browser heeft nog geen toestemming gegeven.",
+    "doneAllow": "Toestaan in browser",
+    "doneDenied": "Deze browser heeft meldingen voor eXocortex geblokkeerd. Dit kan alleen worden gewijzigd in de website-instellingen van de browser (meestal via het slotje naast het adres).",
+    "doneUnsupported": "Deze browser kan geen meldingen tonen."
   },
   "editor": {
     "outlineHeading": "Vastgezette inhoudsopgave",

@@ -100,7 +100,15 @@
     "modelsReset": "Limpar seleção",
     "modelsDefault": "Padrão, sempre visível",
     "modelsLoadError": "Não foi possível carregar os modelos.",
-    "modelsEmpty": "Nenhum modelo foi liberado ainda no registro de modelos."
+    "modelsEmpty": "Nenhum modelo foi liberado ainda no registro de modelos.",
+    "doneHeading": "Quando uma resposta estiver pronta",
+    "doneLabel": "Avisar com uma notificação do navegador",
+    "doneHint": "Se uma resposta demorar pelo menos 20 segundos e o eXocortex não estiver visível no momento (outra aba ou outra janela em primeiro plano), o navegador exibirá uma notificação. Ela menciona apenas o chat, nunca a resposta, e um clique traz você de volta. Isso vale enquanto o eXocortex estiver aberto em uma aba; para abas fechadas e outros dispositivos, ative „Respostas no chat com IA” por dispositivo em „Notificações”.",
+    "doneGranted": "Este navegador tem permissão para exibir notificações.",
+    "doneAsk": "Este navegador ainda não concedeu permissão.",
+    "doneAllow": "Permitir no navegador",
+    "doneDenied": "Este navegador bloqueou as notificações do eXocortex. Isso só pode ser alterado nas configurações de site do navegador (geralmente pelo cadeado ao lado do endereço).",
+    "doneUnsupported": "Este navegador não suporta notificações."
   },
   "editor": {
     "outlineHeading": "Estrutura fixada",

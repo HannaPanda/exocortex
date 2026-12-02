@@ -209,6 +209,12 @@
       "hint": "Aplica-se à sua conta",
       "keywords": "ia chat rolar acompanhar seguir resposta início ler ficar parado rolagem automática autoscroll"
     },
+    "chatDone": {
+      "on": "Chat com IA: avisar quando uma resposta estiver pronta",
+      "off": "Chat com IA: não avisar mais quando uma resposta estiver pronta",
+      "hint": "Notificação do navegador, válida para a sua conta",
+      "keywords": "ia chat notificação notificar aviso avisar pronta resposta segundo plano aba navegador sino"
+    },
     "outlinePinned": {
       "overlay": "Sumário fixado: sobrepor ao texto",
       "column": "Sumário fixado: ajustar texto ao lado",
@@ -403,11 +409,11 @@
       },
       "chat": {
         "label": "Configurações do chat de IA",
-        "keywords": "ia chat assistente configurações rolar rolagem início da resposta modelo modelos menu suspenso visível ocultar"
+        "keywords": "ia chat assistente configurações rolar rolagem início da resposta modelo modelos menu suspenso visível ocultar notificação notificar pronta avisar"
       },
       "notifications": {
         "label": "Configurar notificações",
-        "keywords": "notificação email push aviso configurações dispositivo dispositivos celular dispositivo push comentário compromisso lembrete"
+        "keywords": "notificação e-mail push aviso configurações dispositivo dispositivos celular dispositivo push comentário compromisso lembrete ia chat resposta pronta"
       },
       "connections": {
         "label": "Abrir conexões",

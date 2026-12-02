@@ -209,6 +209,12 @@
       "hint": "Dotyczy twojego konta",
       "keywords": "ai czat przewijanie śledzenie odpowiedź początek czytanie autoscroll"
     },
+    "chatDone": {
+      "on": "Czat AI: powiadamiaj, gdy odpowiedź będzie gotowa",
+      "off": "Czat AI: nie powiadamiaj, gdy odpowiedź będzie gotowa",
+      "hint": "Powiadomienie w przeglądarce, dotyczy twojego konta",
+      "keywords": "ai czat powiadomienie powiadom notification komunikat zgłoś gotowe odpowiedź tło karta przeglądarka dzwonek"
+    },
     "outlinePinned": {
       "overlay": "Przypięty spis treści: nachodzenie na tekst",
       "column": "Przypięty spis treści: odsuwanie tekstu",
@@ -403,11 +409,11 @@
       },
       "chat": {
         "label": "Ustawienia czatu AI",
-        "keywords": "ai chat asystent ustawienia przewijanie podążanie początek odpowiedzi model modele menu wyboru widoczne ukryj"
+        "keywords": "ai czat asystent ustawienia przewijanie podążanie początek odpowiedzi model modele menu wyboru widoczny ukryj powiadomienie powiadom gotowe zgłoś"
       },
       "notifications": {
         "label": "Ustaw powiadomienia",
-        "keywords": "powiadomienie mail push alert ustawienia urządzenie urządzenia telefon powiadomienie push komentarz termin przypomnienie"
+        "keywords": "powiadomienie e-mail push uwaga ustawienia urządzenie urządzenia telefon urządzenie push komentarz termin przypomnienie ai czat odpowiedź gotowe"
       },
       "connections": {
         "label": "Otwórz połączenia",

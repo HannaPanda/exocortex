@@ -209,6 +209,12 @@
       "hint": "Applies to your account",
       "keywords": "ai chat scroll follow response answer start read stay autoscroll"
     },
+    "chatDone": {
+      "on": "AI chat: notify when a reply is ready",
+      "off": "AI chat: stop notifying when a reply is ready",
+      "hint": "Browser notification, applies to your account",
+      "keywords": "ai chat notification notify alert ready reply background tab browser bell"
+    },
     "outlinePinned": {
       "overlay": "Pinned outline: overlay text",
       "column": "Pinned outline: shift text aside",
@@ -403,11 +409,11 @@
       },
       "chat": {
         "label": "AI chat settings",
-        "keywords": "ai chat assistant settings scroll autoscroll follow response top model models dropdown menu visible hide"
+        "keywords": "ai chat assistant settings scroll autoscroll reply start model models dropdown visible hide notification notify ready"
       },
       "notifications": {
         "label": "Set up notifications",
-        "keywords": "notification mail push alert settings device devices phone mobile push device comment event reminder"
+        "keywords": "notification mail push alert settings device devices phone push device comment event reminder ai chat reply ready"
       },
       "connections": {
         "label": "Open connections",

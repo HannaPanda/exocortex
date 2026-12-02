@@ -6,6 +6,7 @@ import { useLocale } from 'next-intl';
 import {
   type ChatScrollMode,
   DEFAULT_ACTIVE_BLOCK_MARKER,
+  DEFAULT_CHAT_DONE_NOTIFICATION,
   DEFAULT_CHAT_SCROLL_MODE,
   DEFAULT_OUTLINE_DODGE,
   DEFAULT_OUTLINE_HOVER_EXPAND,
@@ -29,7 +30,8 @@ import { queryKeys } from './query-keys';
  * The account's personal settings: language (#98), the clock (#255), chat
  * scrolling (#282), the outline (#283), the line beside the caret's block
  * (#238), the models the chat's menu offers (#271), the spell check (#294),
- * the device type beside one's avatar (#297).
+ * the device type beside one's avatar (#297), the notification for a finished
+ * chat answer (#320).
  */
 export const preferenceKeys = {
   preferences: ['me', 'preferences'] as const,
@@ -325,6 +327,53 @@ export function usePresenceDevicePreference(): PresenceDevicePreference {
   return {
     enabled: query.data?.presenceDeviceType ?? DEFAULT_PRESENCE_DEVICE_TYPE,
     loaded: query.data !== undefined,
+    change: (enabled, options) => mutation.mutate(enabled, { onError: options?.onError }),
+    pending: mutation.isPending,
+  };
+}
+
+export interface ChatDoneNotificationPreference {
+  enabled: boolean;
+  change: (enabled: boolean, options?: { onError?: () => void }) => void;
+  pending: boolean;
+}
+
+/**
+ * Whether an open tab announces a finished AI chat answer while it is out of
+ * sight (issue #320). Optimistic like the others. The browser's permission
+ * is the other half and is not stored here: it belongs to the browser.
+ */
+export function useChatDoneNotificationPreference(): ChatDoneNotificationPreference {
+  const client = useQueryClient();
+  const query = useUserPreferences();
+  const mutation = useMutation({
+    mutationFn: (chatDoneNotification: boolean) =>
+      apiRequest<UserPreferences>('/api/me/preferences', {
+        method: 'PATCH',
+        body: { chatDoneNotification } satisfies UpdateUserPreferencesRequest,
+      }),
+    onMutate: async (chatDoneNotification) => {
+      await client.cancelQueries({ queryKey: preferenceKeys.preferences });
+      const before = client.getQueryData<UserPreferences>(preferenceKeys.preferences);
+      if (before !== undefined) {
+        client.setQueryData<UserPreferences>(preferenceKeys.preferences, {
+          ...before,
+          chatDoneNotification,
+        });
+      }
+      return { before };
+    },
+    onError: (_error, _enabled, context) => {
+      if (context?.before !== undefined) {
+        client.setQueryData(preferenceKeys.preferences, context.before);
+      }
+    },
+    onSuccess: (result) => {
+      client.setQueryData(preferenceKeys.preferences, result);
+    },
+  });
+  return {
+    enabled: query.data?.chatDoneNotification ?? DEFAULT_CHAT_DONE_NOTIFICATION,
     change: (enabled, options) => mutation.mutate(enabled, { onError: options?.onError }),
     pending: mutation.isPending,
   };

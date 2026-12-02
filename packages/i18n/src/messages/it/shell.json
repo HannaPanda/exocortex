@@ -209,6 +209,12 @@
       "hint": "Vale per il tuo account",
       "keywords": "ia chat scorrere seguire risposta inizio leggere fermo autoscroll"
     },
+    "chatDone": {
+      "on": "Chat IA: avvisa quando una risposta è pronta",
+      "off": "Chat IA: non avvisare più quando una risposta è pronta",
+      "hint": "Notifica del browser, valida per il tuo account",
+      "keywords": "ia chat notifica avviso avvisare pronta risposta sfondo scheda browser campanella"
+    },
     "outlinePinned": {
       "overlay": "Struttura fissata: sovrapponi al testo",
       "column": "Struttura fissata: sposta il testo",
@@ -403,11 +409,11 @@
       },
       "chat": {
         "label": "Impostazioni chat IA",
-        "keywords": "ia chat assistente impostazioni scorrimento segui inizio risposta modello modelli menu selezione visibile nascondi"
+        "keywords": "ia chat assistente impostazioni scorrimento inizio risposta modello modelli menu a discesa visibile nascondi notifica avvisare pronta avvisa"
       },
       "notifications": {
         "label": "Imposta le notifiche",
-        "keywords": "notifica email push avviso impostazioni dispositivo dispositivi smartphone dispositivo push commento scadenza promemoria"
+        "keywords": "notifica email push avviso impostazioni dispositivo dispositivi smartphone dispositivo push commento scadenza promemoria ia chat risposta pronta"
       },
       "connections": {
         "label": "Apri le connessioni",

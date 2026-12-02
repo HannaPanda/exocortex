@@ -385,5 +385,10 @@
     "empty": "Ninguna página está marcada como regla. Puedes hacerlo en las propiedades de una página, en «Regla de IA».",
     "trigger": "Activador: {trigger}",
     "rank": "Rango {rank}"
+  },
+  "runNotification": {
+    "doneTitle": "Tu respuesta en el chat de IA está lista",
+    "failedTitle": "Tu respuesta en el chat de IA no se ha podido completar",
+    "untitled": "Chat de IA"
   }
 }

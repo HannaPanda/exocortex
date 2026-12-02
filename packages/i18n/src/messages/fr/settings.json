@@ -100,7 +100,15 @@
     "modelsReset": "Réinitialiser la sélection",
     "modelsDefault": "Par défaut, toujours visible",
     "modelsLoadError": "Impossible de charger les modèles.",
-    "modelsEmpty": "Aucun modèle n’est encore activé dans le registre des modèles."
+    "modelsEmpty": "Aucun modèle n’est encore activé dans le registre des modèles.",
+    "doneHeading": "Lorsqu’une réponse est prête",
+    "doneLabel": "Prévenir par une notification du navigateur",
+    "doneHint": "Si une réponse a pris au moins 20 secondes et qu’eXocortex n’est pas visible au premier plan (un autre onglet ou une autre fenêtre est actif), le navigateur affiche une notification. Elle indique seulement le chat, jamais la réponse, et un clic te ramène dessus. Cela fonctionne tant qu’eXocortex est ouvert dans un onglet ; pour les onglets fermés et les autres appareils, active « Réponses dans le chat IA » par appareil sous « Notifications ».",
+    "doneGranted": "Ce navigateur est autorisé à afficher des notifications.",
+    "doneAsk": "Ce navigateur n’a pas encore donné son accord.",
+    "doneAllow": "Autoriser dans le navigateur",
+    "doneDenied": "Ce navigateur a bloqué les notifications pour eXocortex. Tu ne peux modifier cela que dans les paramètres de site du navigateur (généralement via le cadenas près de l’adresse).",
+    "doneUnsupported": "Ce navigateur ne prend pas en charge les notifications."
   },
   "editor": {
     "outlineHeading": "Plan épinglé",

@@ -1066,6 +1066,16 @@
     },
     "where": "Settings, AI chat. Also in the AI panel menu and in the command palette."
   },
+  "chat-fertig-melden": {
+    "title": "Get notified when a reply is ready",
+    "summary": "If a reply in AI chat takes longer, you can switch to another tab: when it is done, has failed, or ends with a follow-up question, your browser or operating system sends a notification. One click brings you back to the chat.",
+    "details": {
+      "p1": "You are only notified about runs that took at least 20 seconds, and only when eXocortex is not currently visible. If you are watching anyway, it stays quiet. The notification states the title of the chat, never the text of the reply.",
+      "p2": "Turn it on under Settings → AI Chat or with Strg + K. The browser asks for permission once; never on its own when loading a page. This applies as long as an eXocortex tab is open. For closed tabs and other devices, Settings → Notifications offers the “AI chat replies” type per device; devices registered beforehand will only receive them once you turn them on there.",
+      "p3": "Agents read and set the toggle via exo_me_preferences and exo_me_preferences_set as chatDoneNotification, and the type for a device via exo_push_device_update as AI_RUN. Only the person themselves can grant the browser’s permission."
+    },
+    "where": "Settings, AI Chat, and in the command palette. For other devices: Settings, Notifications."
+  },
   "chat-modelle-auswaehlen": {
     "title": "Only see the AI models in chat that you use",
     "summary": "Under Settings → AI Chat, check the models you want to use in AI chat. The selection menu in chat will then only show those, instead of overwhelming you with all models.",

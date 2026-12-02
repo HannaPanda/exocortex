@@ -1066,6 +1066,16 @@
     },
     "where": "Paramètres, Chat IA. Également dans le menu de la zone IA et dans la palette de commandes."
   },
+  "chat-fertig-melden": {
+    "title": "Recevoir une notification lorsqu’une réponse est prête",
+    "summary": "Si une réponse dans le chat IA prend du temps, tu peux passer à un autre onglet : lorsqu’elle est prête, échoue ou se termine par une question, ton navigateur ou ton système d’exploitation t’en informe par une notification. Un clic te ramène au chat.",
+    "details": {
+      "p1": "Seules les requêtes ayant duré au moins 20 secondes font l’objet d’une notification, et uniquement si eXocortex n’est pas visible actuellement. Si tu regardes déjà la page, rien ne s’affiche. La notification indique le titre du chat, jamais le texte de la réponse.",
+      "p2": "À activer sous Paramètres → Chat IA ou avec Strg + K. Le navigateur demande alors une autorisation unique ; jamais de son propre chef au chargement d’une page. Cela s’applique tant qu’un onglet eXocortex reste ouvert. Pour les onglets fermés et les autres appareils, il existe sous Paramètres → Notifications le type « Réponses dans le chat IA » par appareil ; les appareils enregistrés auparavant ne la reçoivent qu’une fois activée à cet endroit.",
+      "p3": "Les agents lisent et définissent cette option via exo_me_preferences et exo_me_preferences_set sous la clé chatDoneNotification, et le type pour un appareil via exo_push_device_update sous AI_RUN. L’autorisation du navigateur ne peut être accordée que par la personne elle-même."
+    },
+    "where": "Paramètres, Chat IA, et dans la palette de commandes. Pour les autres appareils : Paramètres, Notifications."
+  },
   "chat-modelle-auswaehlen": {
     "title": "Ne voir dans le chat que les modèles d’IA que tu utilises",
     "summary": "Dans Paramètres → Chat IA, coche les modèles que tu souhaites utiliser dans le chat IA. Le menu de sélection du chat n’affiche alors plus que ceux-ci, au lieu de te submerger avec tous les modèles.",

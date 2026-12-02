@@ -209,6 +209,12 @@
       "hint": "Gilt für dein Konto",
       "keywords": "ki chat scrollen mitlaufen folgen antwort anfang lesen stehen bleiben autoscroll"
     },
+    "chatDone": {
+      "on": "KI-Chat: melden, wenn eine Antwort fertig ist",
+      "off": "KI-Chat: nicht mehr melden, wenn eine Antwort fertig ist",
+      "hint": "Browser-Benachrichtigung, gilt für dein Konto",
+      "keywords": "ki chat benachrichtigung benachrichtigen notification mitteilung melden fertig antwort hintergrund tab browser glocke"
+    },
     "outlinePinned": {
       "overlay": "Angepinnte Gliederung: über dem Text liegen",
       "column": "Angepinnte Gliederung: Text ausweichen lassen",
@@ -403,11 +409,11 @@
       },
       "chat": {
         "label": "KI-Chat-Einstellungen",
-        "keywords": "ki chat assistent einstellungen scrollen mitlaufen antwortanfang modell modelle auswahlmenü sichtbar ausblenden"
+        "keywords": "ki chat assistent einstellungen scrollen mitlaufen antwortanfang modell modelle auswahlmenü sichtbar ausblenden benachrichtigung benachrichtigen fertig melden"
       },
       "notifications": {
         "label": "Benachrichtigungen einstellen",
-        "keywords": "benachrichtigung mail push hinweis einstellungen gerät geräte handy push-gerät kommentar termin erinnerung"
+        "keywords": "benachrichtigung mail push hinweis einstellungen gerät geräte handy push-gerät kommentar termin erinnerung ki chat antwort fertig"
       },
       "connections": {
         "label": "Verbindungen öffnen",

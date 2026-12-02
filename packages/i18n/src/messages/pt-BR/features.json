@@ -1066,6 +1066,16 @@
     },
     "where": "Configurações, Chat de IA. Também no menu da área de IA e na paleta de comandos."
   },
+  "chat-fertig-melden": {
+    "title": "Receber notificações quando uma resposta estiver pronta",
+    "summary": "Se uma resposta no chat de IA demorar, você pode mudar para outra aba: quando ela terminar, falhar ou fizer uma pergunta, o seu navegador ou sistema operacional avisa com uma notificação. Um clique leva você de volta ao chat.",
+    "details": {
+      "p1": "Você só recebe avisos para o que demorou pelo menos 20 segundos e somente quando o eXocortex não estiver visível. Se você já estiver olhando, nada acontece. A notificação mostra o título do chat, nunca o texto da resposta.",
+      "p2": "Ative em Configurações → Chat de IA ou com Strg + K. O navegador pede permissão uma única vez; nunca espontaneamente ao carregar uma página. Isso vale enquanto uma aba do eXocortex estiver aberta. Para abas fechadas e outros dispositivos, há em Configurações → Notificações por dispositivo o tipo „Respostas no chat de IA”; dispositivos já conectados anteriormente só passam a recebê-las depois que você as ativar por lá.",
+      "p3": "Agentes leem e definem essa opção via exo_me_preferences e exo_me_preferences_set como chatDoneNotification, e o tipo para um dispositivo via exo_push_device_update como AI_RUN. A permissão do navegador só pode ser concedida pela própria pessoa."
+    },
+    "where": "Configurações, Chat de IA e na paleta de comandos. Para outros dispositivos: Configurações, Notificações."
+  },
   "chat-modelle-auswaehlen": {
     "title": "Ver no chat apenas os modelos de IA que você usa",
     "summary": "Em Configurações → Chat de IA, você marca os modelos que quer usar no chat de IA. O menu de seleção no chat passa a mostrar apenas esses, em vez de sobrecarregar você com todos os modelos.",

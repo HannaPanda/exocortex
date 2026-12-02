@@ -385,5 +385,10 @@
     "empty": "Żadna strona nie jest oznaczona jako reguła. Możesz to zrobić we właściwościach strony, w sekcji „Reguła AI”.",
     "trigger": "Wyzwalacz: {trigger}",
     "rank": "Ranga {rank}"
+  },
+  "runNotification": {
+    "doneTitle": "Twoja odpowiedź na czacie z AI jest gotowa",
+    "failedTitle": "Twoja odpowiedź na czacie z AI nie mogła zostać ukończona",
+    "untitled": "Czat z AI"
   }
 }

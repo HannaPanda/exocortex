@@ -100,7 +100,15 @@
     "modelsReset": "Wyczyść wybór",
     "modelsDefault": "Domyślny, zawsze widoczny",
     "modelsLoadError": "Nie udało się załadować modeli.",
-    "modelsEmpty": "W rejestrze modeli żaden model nie jest jeszcze udostępniony."
+    "modelsEmpty": "W rejestrze modeli żaden model nie jest jeszcze udostępniony.",
+    "doneHeading": "Gdy odpowiedź jest gotowa",
+    "doneLabel": "Powiadamiaj powiadomieniem w przeglądarce",
+    "doneHint": "Jeśli generowanie odpowiedzi trwało co najmniej 20 sekund, a eXocortex nie znajduje się akurat na pierwszym planie (otwarta jest inna karta lub inne okno), przeglądarka wyświetli powiadomienie. Wskazuje ono tylko czat, nigdy samą treść odpowiedzi, a kliknięcie przenosi cię z powrotem. Działa to tak długo, jak długo eXocortex jest otwarty w karcie; dla zamkniętych kart i innych urządzeń możesz włączyć opcję „Odpowiedzi na czacie AI” w sekcji „Powiadomienia” na każdym urządzeniu.",
+    "doneGranted": "Ta przeglądarka może wyświetlać powiadomienia.",
+    "doneAsk": "W tej przeglądarce nie udzielono jeszcze zgody.",
+    "doneAllow": "Zezwól w przeglądarce",
+    "doneDenied": "Ta przeglądarka zablokowała powiadomienia dla eXocortex. Można to zmienić tylko w ustawieniach witryny w przeglądarce (najczęściej pod ikoną kłódki obok adresu).",
+    "doneUnsupported": "Ta przeglądarka nie obsługuje powiadomień."
   },
   "editor": {
     "outlineHeading": "Przypięty spis treści",

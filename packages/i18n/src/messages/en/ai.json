@@ -385,5 +385,10 @@
     "empty": "No page is marked as a rule. You can do this in a page’s properties under “AI rule”.",
     "trigger": "Trigger: {trigger}",
     "rank": "Rank {rank}"
+  },
+  "runNotification": {
+    "doneTitle": "Your answer in the AI chat is ready",
+    "failedTitle": "Your answer in the AI chat couldn’t be completed",
+    "untitled": "AI chat"
   }
 }

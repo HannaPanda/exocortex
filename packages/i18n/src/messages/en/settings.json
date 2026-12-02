@@ -100,7 +100,15 @@
     "modelsReset": "Clear selection",
     "modelsDefault": "Default, always visible",
     "modelsLoadError": "Could not load models.",
-    "modelsEmpty": "No models have been enabled in the model registry yet."
+    "modelsEmpty": "No models have been enabled in the model registry yet.",
+    "doneHeading": "When a response is ready",
+    "doneLabel": "Notify with a browser notification",
+    "doneHint": "If a response took at least 20 seconds and eXocortex is not currently in view (another tab or window is in the foreground), the browser shows a notification. It only names the chat, never the response, and a click brings you back. This applies as long as eXocortex is open in a tab; for closed tabs and other devices, turn on “AI chat responses” per device under “Notifications”.",
+    "doneGranted": "This browser is allowed to show notifications.",
+    "doneAsk": "This browser has not granted permission yet.",
+    "doneAllow": "Allow in browser",
+    "doneDenied": "This browser has blocked notifications for eXocortex. This can only be changed in the browser’s site settings (usually via the lock icon next to the address).",
+    "doneUnsupported": "This browser cannot show notifications."
   },
   "editor": {
     "outlineHeading": "Pinned outline",

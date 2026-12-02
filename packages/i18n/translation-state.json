@@ -128,6 +128,14 @@
       "source": "77089daa2bf43199",
       "output": "ec8d155ea1201a88"
     },
+    "account.notifications.kinds.AI_RUN.description": {
+      "source": "412d8ac640de0f8d",
+      "output": "9e5ef329bd37d4ba"
+    },
+    "account.notifications.kinds.AI_RUN.label": {
+      "source": "427b4e8d143082e1",
+      "output": "16fec1d423b7606c"
+    },
     "account.notifications.kinds.CALENDAR.description": {
       "source": "5b5c580841c2497b",
       "output": "2fcff8aa1720a486"
@@ -3563,6 +3571,18 @@
     "ai.runChanges.untitled": {
       "source": "949deca14afa4fa6",
       "output": "f59ab8d1331b7b16"
+    },
+    "ai.runNotification.doneTitle": {
+      "source": "59d4c8d4c5e898d5",
+      "output": "576443922e93313a"
+    },
+    "ai.runNotification.failedTitle": {
+      "source": "bfccd33e1ac0bfbf",
+      "output": "c65eecc7ad73b230"
+    },
+    "ai.runNotification.untitled": {
+      "source": "13fcece1cf40aafc",
+      "output": "5a3fb0f77198d732"
     },
     "ai.saveDialog.cancel": {
       "source": "f7ff1178af202f6f",
@@ -14284,6 +14304,30 @@
       "source": "e9979fba75280664",
       "output": "befef9826d7ed916"
     },
+    "features.chat-fertig-melden.details.p1": {
+      "source": "0818c0666615a0be",
+      "output": "0b666264d12692e3"
+    },
+    "features.chat-fertig-melden.details.p2": {
+      "source": "db2e14b315d35eb6",
+      "output": "a13e8fc03ec0a098"
+    },
+    "features.chat-fertig-melden.details.p3": {
+      "source": "85864bcaccb19485",
+      "output": "6dc0411c4083c8ab"
+    },
+    "features.chat-fertig-melden.summary": {
+      "source": "f375af34e75846ac",
+      "output": "762aafead5b815e1"
+    },
+    "features.chat-fertig-melden.title": {
+      "source": "cb45704a513640af",
+      "output": "f04fe2b0abf22368"
+    },
+    "features.chat-fertig-melden.where": {
+      "source": "bb27495505e46d28",
+      "output": "f319da7ddb2f737f"
+    },
     "features.chat-je-tab.details.p1": {
       "source": "b104c341b44c453d",
       "output": "4a8029e94e966751"
@@ -19056,6 +19100,18 @@
       "source": "67d6f019a7f1da16",
       "output": "758e8416eb8a3588"
     },
+    "push.aiRun.doneTitle": {
+      "source": "59d4c8d4c5e898d5",
+      "output": "5196c0914894fd94"
+    },
+    "push.aiRun.failedTitle": {
+      "source": "bfccd33e1ac0bfbf",
+      "output": "9d753a87bbe7f979"
+    },
+    "push.aiRun.untitled": {
+      "source": "13fcece1cf40aafc",
+      "output": "5a3fb0f77198d732"
+    },
     "push.calendar.emptyBody": {
       "source": "83f07dc6e90d3766",
       "output": "4e1f49a9c8ae8a15"
@@ -20431,6 +20487,38 @@
     "settings.chat.answerStartHint": {
       "source": "c45acb26ff8d790a",
       "output": "20dfaec71159160f"
+    },
+    "settings.chat.doneAllow": {
+      "source": "36528b3c9764621b",
+      "output": "0360b6faef48ad65"
+    },
+    "settings.chat.doneAsk": {
+      "source": "66853fe9d3217938",
+      "output": "fc15d29f5b82b3ee"
+    },
+    "settings.chat.doneDenied": {
+      "source": "8e4874aaf4ebd3c2",
+      "output": "9787a2cdcf3708c1"
+    },
+    "settings.chat.doneGranted": {
+      "source": "f630e35925bfa66e",
+      "output": "ebf41ebaf2405b09"
+    },
+    "settings.chat.doneHeading": {
+      "source": "bfb7008a57f9f447",
+      "output": "e084ef80c3fdb6bc"
+    },
+    "settings.chat.doneHint": {
+      "source": "644ea19a36cde976",
+      "output": "7327f5d0a8ee3296"
+    },
+    "settings.chat.doneLabel": {
+      "source": "b6ceba4259921d52",
+      "output": "aa21025704f1d90a"
+    },
+    "settings.chat.doneUnsupported": {
+      "source": "f96e24ddaea82fcb",
+      "output": "32b588bf9a9ecda0"
     },
     "settings.chat.follow": {
       "source": "da1050308aa2bfee",
@@ -23988,6 +24076,22 @@
       "source": "10ffb81297016b05",
       "output": "3d28f5c7f6168531"
     },
+    "shell.paletteCommands.chatDone.hint": {
+      "source": "5df0f2a09ca89e8c",
+      "output": "27d65054de7f227c"
+    },
+    "shell.paletteCommands.chatDone.keywords": {
+      "source": "696f5b0f895b10b5",
+      "output": "adc28bf49f34239f"
+    },
+    "shell.paletteCommands.chatDone.off": {
+      "source": "75b31b0230630ab1",
+      "output": "db51330ef57bc7a1"
+    },
+    "shell.paletteCommands.chatDone.on": {
+      "source": "8183701dab7b74ae",
+      "output": "c530a7ebb016d00d"
+    },
     "shell.paletteCommands.chatExpand": {
       "source": "a6e4ab5588dc497b",
       "output": "4c3f461b1332472c"
@@ -25085,8 +25189,8 @@
       "output": "592fa572a4edc20d"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "8c8ae0e14e41412d",
-      "output": "c7c40e4d1b3cfea7"
+      "source": "b8a7fd86ac6a7467",
+      "output": "b509b8a6fdc898dc"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -25125,8 +25229,8 @@
       "output": "7ce24d6867042bc3"
     },
     "shell.paletteCommands.settingsSections.notifications.keywords": {
-      "source": "de36e9e8911e7c53",
-      "output": "d15e994cee34575c"
+      "source": "0a5f0d4460371d21",
+      "output": "97d7770d6e83e50c"
     },
     "shell.paletteCommands.settingsSections.notifications.label": {
       "source": "7a0d5403f1575530",
@@ -28457,6 +28561,14 @@
     "account.notifications.kinds.AGENT.label": {
       "source": "77089daa2bf43199",
       "output": "cedfce49618472b9"
+    },
+    "account.notifications.kinds.AI_RUN.description": {
+      "source": "412d8ac640de0f8d",
+      "output": "1424b7cac17cf664"
+    },
+    "account.notifications.kinds.AI_RUN.label": {
+      "source": "427b4e8d143082e1",
+      "output": "3df8ea3e1cde8c78"
     },
     "account.notifications.kinds.CALENDAR.description": {
       "source": "5b5c580841c2497b",
@@ -31893,6 +32005,18 @@
     "ai.runChanges.untitled": {
       "source": "949deca14afa4fa6",
       "output": "30d1a8cd45b235e9"
+    },
+    "ai.runNotification.doneTitle": {
+      "source": "59d4c8d4c5e898d5",
+      "output": "0edb0c4578d74e61"
+    },
+    "ai.runNotification.failedTitle": {
+      "source": "bfccd33e1ac0bfbf",
+      "output": "96b5b9008b44b3c4"
+    },
+    "ai.runNotification.untitled": {
+      "source": "13fcece1cf40aafc",
+      "output": "5062e3f24cd8bc3a"
     },
     "ai.saveDialog.cancel": {
       "source": "f7ff1178af202f6f",
@@ -42614,6 +42738,30 @@
       "source": "e9979fba75280664",
       "output": "ff3f30763a6647a4"
     },
+    "features.chat-fertig-melden.details.p1": {
+      "source": "0818c0666615a0be",
+      "output": "6731adaed2c2fed4"
+    },
+    "features.chat-fertig-melden.details.p2": {
+      "source": "db2e14b315d35eb6",
+      "output": "9c351c9690a7c1b9"
+    },
+    "features.chat-fertig-melden.details.p3": {
+      "source": "85864bcaccb19485",
+      "output": "78573d03b57648ec"
+    },
+    "features.chat-fertig-melden.summary": {
+      "source": "f375af34e75846ac",
+      "output": "f19742495c2d6eef"
+    },
+    "features.chat-fertig-melden.title": {
+      "source": "cb45704a513640af",
+      "output": "29bc07b656fedd7c"
+    },
+    "features.chat-fertig-melden.where": {
+      "source": "bb27495505e46d28",
+      "output": "d286d87daef41af2"
+    },
     "features.chat-je-tab.details.p1": {
       "source": "b104c341b44c453d",
       "output": "5ba9f619f88315f3"
@@ -47386,6 +47534,18 @@
       "source": "67d6f019a7f1da16",
       "output": "957d48bed12b0aad"
     },
+    "push.aiRun.doneTitle": {
+      "source": "59d4c8d4c5e898d5",
+      "output": "be15e054f6aed1cd"
+    },
+    "push.aiRun.failedTitle": {
+      "source": "bfccd33e1ac0bfbf",
+      "output": "96b5b9008b44b3c4"
+    },
+    "push.aiRun.untitled": {
+      "source": "13fcece1cf40aafc",
+      "output": "5062e3f24cd8bc3a"
+    },
     "push.calendar.emptyBody": {
       "source": "83f07dc6e90d3766",
       "output": "43f6698cdd8189a3"
@@ -48761,6 +48921,38 @@
     "settings.chat.answerStartHint": {
       "source": "c45acb26ff8d790a",
       "output": "a070f4c7779fcda3"
+    },
+    "settings.chat.doneAllow": {
+      "source": "36528b3c9764621b",
+      "output": "1f644a658976c6fe"
+    },
+    "settings.chat.doneAsk": {
+      "source": "66853fe9d3217938",
+      "output": "2af7ded8b30c5814"
+    },
+    "settings.chat.doneDenied": {
+      "source": "8e4874aaf4ebd3c2",
+      "output": "e938972b38aad48c"
+    },
+    "settings.chat.doneGranted": {
+      "source": "f630e35925bfa66e",
+      "output": "285cee78d77ebf99"
+    },
+    "settings.chat.doneHeading": {
+      "source": "bfb7008a57f9f447",
+      "output": "20e7f00c11bbdda6"
+    },
+    "settings.chat.doneHint": {
+      "source": "644ea19a36cde976",
+      "output": "43440b0cdf47e8cc"
+    },
+    "settings.chat.doneLabel": {
+      "source": "b6ceba4259921d52",
+      "output": "02261660c6f0c4e3"
+    },
+    "settings.chat.doneUnsupported": {
+      "source": "f96e24ddaea82fcb",
+      "output": "adbc8929f22c361d"
     },
     "settings.chat.follow": {
       "source": "da1050308aa2bfee",
@@ -52318,6 +52510,22 @@
       "source": "10ffb81297016b05",
       "output": "839b4ced79dd8292"
     },
+    "shell.paletteCommands.chatDone.hint": {
+      "source": "5df0f2a09ca89e8c",
+      "output": "c573591370471da8"
+    },
+    "shell.paletteCommands.chatDone.keywords": {
+      "source": "696f5b0f895b10b5",
+      "output": "996eaab81c995db6"
+    },
+    "shell.paletteCommands.chatDone.off": {
+      "source": "75b31b0230630ab1",
+      "output": "94f91416df5c08e2"
+    },
+    "shell.paletteCommands.chatDone.on": {
+      "source": "8183701dab7b74ae",
+      "output": "2bb29b0d5af45a93"
+    },
     "shell.paletteCommands.chatExpand": {
       "source": "a6e4ab5588dc497b",
       "output": "7d30e9718b3181ba"
@@ -53415,8 +53623,8 @@
       "output": "e70f16b9741043a9"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "8c8ae0e14e41412d",
-      "output": "bfaa235cf17790f3"
+      "source": "b8a7fd86ac6a7467",
+      "output": "a96c36cf8814be51"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -53455,8 +53663,8 @@
       "output": "623b6cb35a843c2a"
     },
     "shell.paletteCommands.settingsSections.notifications.keywords": {
-      "source": "de36e9e8911e7c53",
-      "output": "c22f281ea8e2a5eb"
+      "source": "0a5f0d4460371d21",
+      "output": "b28a5a6b8138d707"
     },
     "shell.paletteCommands.settingsSections.notifications.label": {
       "source": "7a0d5403f1575530",
@@ -56787,6 +56995,14 @@
     "account.notifications.kinds.AGENT.label": {
       "source": "77089daa2bf43199",
       "output": "51cdc69c5139a618"
+    },
+    "account.notifications.kinds.AI_RUN.description": {
+      "source": "412d8ac640de0f8d",
+      "output": "d3167678dcb56eda"
+    },
+    "account.notifications.kinds.AI_RUN.label": {
+      "source": "427b4e8d143082e1",
+      "output": "5b6f2ab68e159943"
     },
     "account.notifications.kinds.CALENDAR.description": {
       "source": "5b5c580841c2497b",
@@ -60223,6 +60439,18 @@
     "ai.runChanges.untitled": {
       "source": "949deca14afa4fa6",
       "output": "2c847c1c25d59e21"
+    },
+    "ai.runNotification.doneTitle": {
+      "source": "59d4c8d4c5e898d5",
+      "output": "aef904b307d978a8"
+    },
+    "ai.runNotification.failedTitle": {
+      "source": "bfccd33e1ac0bfbf",
+      "output": "223733412cd8f53c"
+    },
+    "ai.runNotification.untitled": {
+      "source": "13fcece1cf40aafc",
+      "output": "8f23316a7119c5d2"
     },
     "ai.saveDialog.cancel": {
       "source": "f7ff1178af202f6f",
@@ -70944,6 +71172,30 @@
       "source": "e9979fba75280664",
       "output": "68961f6c9aec369f"
     },
+    "features.chat-fertig-melden.details.p1": {
+      "source": "0818c0666615a0be",
+      "output": "6d90ee75e2bb333b"
+    },
+    "features.chat-fertig-melden.details.p2": {
+      "source": "db2e14b315d35eb6",
+      "output": "9cb7defe92c0e2f9"
+    },
+    "features.chat-fertig-melden.details.p3": {
+      "source": "85864bcaccb19485",
+      "output": "506c806786866494"
+    },
+    "features.chat-fertig-melden.summary": {
+      "source": "f375af34e75846ac",
+      "output": "d980ece797a8d0b4"
+    },
+    "features.chat-fertig-melden.title": {
+      "source": "cb45704a513640af",
+      "output": "422754c7517eee01"
+    },
+    "features.chat-fertig-melden.where": {
+      "source": "bb27495505e46d28",
+      "output": "564fbd64bee76cd1"
+    },
     "features.chat-je-tab.details.p1": {
       "source": "b104c341b44c453d",
       "output": "07e9d30736acb34f"
@@ -75716,6 +75968,18 @@
       "source": "67d6f019a7f1da16",
       "output": "f11f43ee080fb8ae"
     },
+    "push.aiRun.doneTitle": {
+      "source": "59d4c8d4c5e898d5",
+      "output": "aef904b307d978a8"
+    },
+    "push.aiRun.failedTitle": {
+      "source": "bfccd33e1ac0bfbf",
+      "output": "223733412cd8f53c"
+    },
+    "push.aiRun.untitled": {
+      "source": "13fcece1cf40aafc",
+      "output": "8f23316a7119c5d2"
+    },
     "push.calendar.emptyBody": {
       "source": "83f07dc6e90d3766",
       "output": "81c7cdb0866e3539"
@@ -77091,6 +77355,38 @@
     "settings.chat.answerStartHint": {
       "source": "c45acb26ff8d790a",
       "output": "768a7672845c8638"
+    },
+    "settings.chat.doneAllow": {
+      "source": "36528b3c9764621b",
+      "output": "654ff6f9af57e60e"
+    },
+    "settings.chat.doneAsk": {
+      "source": "66853fe9d3217938",
+      "output": "eab0a66d91b9d59f"
+    },
+    "settings.chat.doneDenied": {
+      "source": "8e4874aaf4ebd3c2",
+      "output": "cee6baea11c002bd"
+    },
+    "settings.chat.doneGranted": {
+      "source": "f630e35925bfa66e",
+      "output": "87272ba6b6be3d15"
+    },
+    "settings.chat.doneHeading": {
+      "source": "bfb7008a57f9f447",
+      "output": "a110c3dbd3f40b2d"
+    },
+    "settings.chat.doneHint": {
+      "source": "644ea19a36cde976",
+      "output": "cac20b7e0f06a3a8"
+    },
+    "settings.chat.doneLabel": {
+      "source": "b6ceba4259921d52",
+      "output": "3df528e974dfeb25"
+    },
+    "settings.chat.doneUnsupported": {
+      "source": "f96e24ddaea82fcb",
+      "output": "1f9df19b95fd2bba"
     },
     "settings.chat.follow": {
       "source": "da1050308aa2bfee",
@@ -80648,6 +80944,22 @@
       "source": "10ffb81297016b05",
       "output": "130eaadd74d8f2cf"
     },
+    "shell.paletteCommands.chatDone.hint": {
+      "source": "5df0f2a09ca89e8c",
+      "output": "35d08d25c1b2a2b4"
+    },
+    "shell.paletteCommands.chatDone.keywords": {
+      "source": "696f5b0f895b10b5",
+      "output": "a9453daa5f544751"
+    },
+    "shell.paletteCommands.chatDone.off": {
+      "source": "75b31b0230630ab1",
+      "output": "1a380b68df2b63f8"
+    },
+    "shell.paletteCommands.chatDone.on": {
+      "source": "8183701dab7b74ae",
+      "output": "34ac072d48137573"
+    },
     "shell.paletteCommands.chatExpand": {
       "source": "a6e4ab5588dc497b",
       "output": "c8e52403550e757c"
@@ -81745,8 +82057,8 @@
       "output": "2434dc8fd4ae53e7"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "8c8ae0e14e41412d",
-      "output": "6f8756e60db9c3e0"
+      "source": "b8a7fd86ac6a7467",
+      "output": "da1077deb2351b32"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -81785,8 +82097,8 @@
       "output": "339359c892a595e6"
     },
     "shell.paletteCommands.settingsSections.notifications.keywords": {
-      "source": "de36e9e8911e7c53",
-      "output": "e6a7eedd3db53e22"
+      "source": "0a5f0d4460371d21",
+      "output": "708dcae46d77114a"
     },
     "shell.paletteCommands.settingsSections.notifications.label": {
       "source": "7a0d5403f1575530",
@@ -85117,6 +85429,14 @@
     "account.notifications.kinds.AGENT.label": {
       "source": "77089daa2bf43199",
       "output": "5a2b9cc6f81bf68f"
+    },
+    "account.notifications.kinds.AI_RUN.description": {
+      "source": "412d8ac640de0f8d",
+      "output": "81eca25afa06dd9e"
+    },
+    "account.notifications.kinds.AI_RUN.label": {
+      "source": "427b4e8d143082e1",
+      "output": "1f52851ed98f58c5"
     },
     "account.notifications.kinds.CALENDAR.description": {
       "source": "5b5c580841c2497b",
@@ -88553,6 +88873,18 @@
     "ai.runChanges.untitled": {
       "source": "949deca14afa4fa6",
       "output": "bc0274205537c131"
+    },
+    "ai.runNotification.doneTitle": {
+      "source": "59d4c8d4c5e898d5",
+      "output": "f6e8209dfe8ca9d4"
+    },
+    "ai.runNotification.failedTitle": {
+      "source": "bfccd33e1ac0bfbf",
+      "output": "b00531b089066552"
+    },
+    "ai.runNotification.untitled": {
+      "source": "13fcece1cf40aafc",
+      "output": "8f23316a7119c5d2"
     },
     "ai.saveDialog.cancel": {
       "source": "f7ff1178af202f6f",
@@ -99274,6 +99606,30 @@
       "source": "e9979fba75280664",
       "output": "9872901f9565b699"
     },
+    "features.chat-fertig-melden.details.p1": {
+      "source": "0818c0666615a0be",
+      "output": "9ae18b64aa6dd049"
+    },
+    "features.chat-fertig-melden.details.p2": {
+      "source": "db2e14b315d35eb6",
+      "output": "a4630d387c57bbc2"
+    },
+    "features.chat-fertig-melden.details.p3": {
+      "source": "85864bcaccb19485",
+      "output": "56992e6b673b2bb7"
+    },
+    "features.chat-fertig-melden.summary": {
+      "source": "f375af34e75846ac",
+      "output": "3f57c914ea3d6805"
+    },
+    "features.chat-fertig-melden.title": {
+      "source": "cb45704a513640af",
+      "output": "e9453eab30474d6d"
+    },
+    "features.chat-fertig-melden.where": {
+      "source": "bb27495505e46d28",
+      "output": "2bb9704dbd5210e0"
+    },
     "features.chat-je-tab.details.p1": {
       "source": "b104c341b44c453d",
       "output": "dbbe0e205b7cd82c"
@@ -104046,6 +104402,18 @@
       "source": "67d6f019a7f1da16",
       "output": "84de3236a6b6784a"
     },
+    "push.aiRun.doneTitle": {
+      "source": "59d4c8d4c5e898d5",
+      "output": "f6e8209dfe8ca9d4"
+    },
+    "push.aiRun.failedTitle": {
+      "source": "bfccd33e1ac0bfbf",
+      "output": "1fa3b9b6f733ac99"
+    },
+    "push.aiRun.untitled": {
+      "source": "13fcece1cf40aafc",
+      "output": "8f23316a7119c5d2"
+    },
     "push.calendar.emptyBody": {
       "source": "83f07dc6e90d3766",
       "output": "43f6698cdd8189a3"
@@ -105421,6 +105789,38 @@
     "settings.chat.answerStartHint": {
       "source": "c45acb26ff8d790a",
       "output": "941f8880ee5f5a7f"
+    },
+    "settings.chat.doneAllow": {
+      "source": "36528b3c9764621b",
+      "output": "3f42f45c79f17482"
+    },
+    "settings.chat.doneAsk": {
+      "source": "66853fe9d3217938",
+      "output": "00f0f91ed5771d55"
+    },
+    "settings.chat.doneDenied": {
+      "source": "8e4874aaf4ebd3c2",
+      "output": "8a2bd20317b5dc58"
+    },
+    "settings.chat.doneGranted": {
+      "source": "f630e35925bfa66e",
+      "output": "9f23d5cb38eccaa3"
+    },
+    "settings.chat.doneHeading": {
+      "source": "bfb7008a57f9f447",
+      "output": "7e4dd992aa67bb60"
+    },
+    "settings.chat.doneHint": {
+      "source": "644ea19a36cde976",
+      "output": "f4a24bb16c130af6"
+    },
+    "settings.chat.doneLabel": {
+      "source": "b6ceba4259921d52",
+      "output": "97ca8d7e00c0cddd"
+    },
+    "settings.chat.doneUnsupported": {
+      "source": "f96e24ddaea82fcb",
+      "output": "898b1bb2f97164d8"
     },
     "settings.chat.follow": {
       "source": "da1050308aa2bfee",
@@ -108978,6 +109378,22 @@
       "source": "10ffb81297016b05",
       "output": "b8d6d8cfa461e8bd"
     },
+    "shell.paletteCommands.chatDone.hint": {
+      "source": "5df0f2a09ca89e8c",
+      "output": "594fc9c672c259a0"
+    },
+    "shell.paletteCommands.chatDone.keywords": {
+      "source": "696f5b0f895b10b5",
+      "output": "8ac53b5122f8ffda"
+    },
+    "shell.paletteCommands.chatDone.off": {
+      "source": "75b31b0230630ab1",
+      "output": "a1dcdb1fdc4d7fcd"
+    },
+    "shell.paletteCommands.chatDone.on": {
+      "source": "8183701dab7b74ae",
+      "output": "e5fa80832c5562a2"
+    },
     "shell.paletteCommands.chatExpand": {
       "source": "a6e4ab5588dc497b",
       "output": "a16d281b6e2f8fa6"
@@ -110075,8 +110491,8 @@
       "output": "5091e364318e5e1c"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "8c8ae0e14e41412d",
-      "output": "59dca2c59b0d5489"
+      "source": "b8a7fd86ac6a7467",
+      "output": "8dc47e3924975fe3"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -110115,8 +110531,8 @@
       "output": "965948a0f2c1df72"
     },
     "shell.paletteCommands.settingsSections.notifications.keywords": {
-      "source": "de36e9e8911e7c53",
-      "output": "5741b083cb8cda45"
+      "source": "0a5f0d4460371d21",
+      "output": "cbfc650bac7a6345"
     },
     "shell.paletteCommands.settingsSections.notifications.label": {
       "source": "7a0d5403f1575530",
@@ -113447,6 +113863,14 @@
     "account.notifications.kinds.AGENT.label": {
       "source": "77089daa2bf43199",
       "output": "55adc12040b94667"
+    },
+    "account.notifications.kinds.AI_RUN.description": {
+      "source": "412d8ac640de0f8d",
+      "output": "f57cb75417f88a99"
+    },
+    "account.notifications.kinds.AI_RUN.label": {
+      "source": "427b4e8d143082e1",
+      "output": "7f58d055252c1f88"
     },
     "account.notifications.kinds.CALENDAR.description": {
       "source": "5b5c580841c2497b",
@@ -116883,6 +117307,18 @@
     "ai.runChanges.untitled": {
       "source": "949deca14afa4fa6",
       "output": "e4c05c374f48dca6"
+    },
+    "ai.runNotification.doneTitle": {
+      "source": "59d4c8d4c5e898d5",
+      "output": "128a512f7d69190f"
+    },
+    "ai.runNotification.failedTitle": {
+      "source": "bfccd33e1ac0bfbf",
+      "output": "fab43c325e5b89aa"
+    },
+    "ai.runNotification.untitled": {
+      "source": "13fcece1cf40aafc",
+      "output": "4af888d54043d1d1"
     },
     "ai.saveDialog.cancel": {
       "source": "f7ff1178af202f6f",
@@ -127604,6 +128040,30 @@
       "source": "e9979fba75280664",
       "output": "20c5b0197eea1c09"
     },
+    "features.chat-fertig-melden.details.p1": {
+      "source": "0818c0666615a0be",
+      "output": "9a4a46e8bdc86128"
+    },
+    "features.chat-fertig-melden.details.p2": {
+      "source": "db2e14b315d35eb6",
+      "output": "972d6f548c754a28"
+    },
+    "features.chat-fertig-melden.details.p3": {
+      "source": "85864bcaccb19485",
+      "output": "77d38d0a189ae1d6"
+    },
+    "features.chat-fertig-melden.summary": {
+      "source": "f375af34e75846ac",
+      "output": "4b70e449947d350b"
+    },
+    "features.chat-fertig-melden.title": {
+      "source": "cb45704a513640af",
+      "output": "1b991a4b74495f3c"
+    },
+    "features.chat-fertig-melden.where": {
+      "source": "bb27495505e46d28",
+      "output": "743f51ddb5ffeeeb"
+    },
     "features.chat-je-tab.details.p1": {
       "source": "b104c341b44c453d",
       "output": "5127a874dd5bd8e8"
@@ -132376,6 +132836,18 @@
       "source": "67d6f019a7f1da16",
       "output": "afc5ad4695db0e92"
     },
+    "push.aiRun.doneTitle": {
+      "source": "59d4c8d4c5e898d5",
+      "output": "fc12c369b94b1f36"
+    },
+    "push.aiRun.failedTitle": {
+      "source": "bfccd33e1ac0bfbf",
+      "output": "3ae48a2603974249"
+    },
+    "push.aiRun.untitled": {
+      "source": "13fcece1cf40aafc",
+      "output": "4af888d54043d1d1"
+    },
     "push.calendar.emptyBody": {
       "source": "83f07dc6e90d3766",
       "output": "2ae3b3194182ffad"
@@ -133751,6 +134223,38 @@
     "settings.chat.answerStartHint": {
       "source": "c45acb26ff8d790a",
       "output": "d803209fea98dad8"
+    },
+    "settings.chat.doneAllow": {
+      "source": "36528b3c9764621b",
+      "output": "7c85d370bd3f2503"
+    },
+    "settings.chat.doneAsk": {
+      "source": "66853fe9d3217938",
+      "output": "c3b176e72e0b8f08"
+    },
+    "settings.chat.doneDenied": {
+      "source": "8e4874aaf4ebd3c2",
+      "output": "7371b2e32695a6b8"
+    },
+    "settings.chat.doneGranted": {
+      "source": "f630e35925bfa66e",
+      "output": "1adb74d7d8e0a837"
+    },
+    "settings.chat.doneHeading": {
+      "source": "bfb7008a57f9f447",
+      "output": "d20e52a491127415"
+    },
+    "settings.chat.doneHint": {
+      "source": "644ea19a36cde976",
+      "output": "e92068d59c1fe794"
+    },
+    "settings.chat.doneLabel": {
+      "source": "b6ceba4259921d52",
+      "output": "10c4a0fa9befbad6"
+    },
+    "settings.chat.doneUnsupported": {
+      "source": "f96e24ddaea82fcb",
+      "output": "5cf0ba6f8a92fb56"
     },
     "settings.chat.follow": {
       "source": "da1050308aa2bfee",
@@ -137308,6 +137812,22 @@
       "source": "10ffb81297016b05",
       "output": "23b91745cb27ec89"
     },
+    "shell.paletteCommands.chatDone.hint": {
+      "source": "5df0f2a09ca89e8c",
+      "output": "289520d38bf5ce70"
+    },
+    "shell.paletteCommands.chatDone.keywords": {
+      "source": "696f5b0f895b10b5",
+      "output": "a86445956d82589b"
+    },
+    "shell.paletteCommands.chatDone.off": {
+      "source": "75b31b0230630ab1",
+      "output": "6e42151ed1a4b4ba"
+    },
+    "shell.paletteCommands.chatDone.on": {
+      "source": "8183701dab7b74ae",
+      "output": "ec7428181d548914"
+    },
     "shell.paletteCommands.chatExpand": {
       "source": "a6e4ab5588dc497b",
       "output": "7925ad44db417f13"
@@ -138405,8 +138925,8 @@
       "output": "a14505d655d3da55"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "8c8ae0e14e41412d",
-      "output": "3fb9f132ad076077"
+      "source": "b8a7fd86ac6a7467",
+      "output": "971c399c77f105fd"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -138445,8 +138965,8 @@
       "output": "eab1d2ab4107017d"
     },
     "shell.paletteCommands.settingsSections.notifications.keywords": {
-      "source": "de36e9e8911e7c53",
-      "output": "4739ce07a9ea2abd"
+      "source": "0a5f0d4460371d21",
+      "output": "423d514cb90ba873"
     },
     "shell.paletteCommands.settingsSections.notifications.label": {
       "source": "7a0d5403f1575530",
@@ -141777,6 +142297,14 @@
     "account.notifications.kinds.AGENT.label": {
       "source": "77089daa2bf43199",
       "output": "f7b019c07dbac48c"
+    },
+    "account.notifications.kinds.AI_RUN.description": {
+      "source": "412d8ac640de0f8d",
+      "output": "148469e5f71c62d7"
+    },
+    "account.notifications.kinds.AI_RUN.label": {
+      "source": "427b4e8d143082e1",
+      "output": "015d432c682fad69"
     },
     "account.notifications.kinds.CALENDAR.description": {
       "source": "5b5c580841c2497b",
@@ -145213,6 +145741,18 @@
     "ai.runChanges.untitled": {
       "source": "949deca14afa4fa6",
       "output": "5604e5096a53eba8"
+    },
+    "ai.runNotification.doneTitle": {
+      "source": "59d4c8d4c5e898d5",
+      "output": "05de93ff705d9041"
+    },
+    "ai.runNotification.failedTitle": {
+      "source": "bfccd33e1ac0bfbf",
+      "output": "4cd2dd44c00c6732"
+    },
+    "ai.runNotification.untitled": {
+      "source": "13fcece1cf40aafc",
+      "output": "23f8b501454c923c"
     },
     "ai.saveDialog.cancel": {
       "source": "f7ff1178af202f6f",
@@ -155934,6 +156474,30 @@
       "source": "e9979fba75280664",
       "output": "b6124d8a579fe745"
     },
+    "features.chat-fertig-melden.details.p1": {
+      "source": "0818c0666615a0be",
+      "output": "a5b053132139490b"
+    },
+    "features.chat-fertig-melden.details.p2": {
+      "source": "db2e14b315d35eb6",
+      "output": "bc51edfa059c32dc"
+    },
+    "features.chat-fertig-melden.details.p3": {
+      "source": "85864bcaccb19485",
+      "output": "e882482ebc52c951"
+    },
+    "features.chat-fertig-melden.summary": {
+      "source": "f375af34e75846ac",
+      "output": "552aad6d59ffc814"
+    },
+    "features.chat-fertig-melden.title": {
+      "source": "cb45704a513640af",
+      "output": "0c88e34af5981239"
+    },
+    "features.chat-fertig-melden.where": {
+      "source": "bb27495505e46d28",
+      "output": "e2ab509aff295863"
+    },
     "features.chat-je-tab.details.p1": {
       "source": "b104c341b44c453d",
       "output": "96aa7689f3c588ec"
@@ -160706,6 +161270,18 @@
       "source": "67d6f019a7f1da16",
       "output": "79974d84611b59da"
     },
+    "push.aiRun.doneTitle": {
+      "source": "59d4c8d4c5e898d5",
+      "output": "35418862f320e4ed"
+    },
+    "push.aiRun.failedTitle": {
+      "source": "bfccd33e1ac0bfbf",
+      "output": "6d599e2f0b1f3280"
+    },
+    "push.aiRun.untitled": {
+      "source": "13fcece1cf40aafc",
+      "output": "d9cca169e5ef6ad7"
+    },
     "push.calendar.emptyBody": {
       "source": "83f07dc6e90d3766",
       "output": "8c8dff62c2591bf9"
@@ -162081,6 +162657,38 @@
     "settings.chat.answerStartHint": {
       "source": "c45acb26ff8d790a",
       "output": "1223849b54d94998"
+    },
+    "settings.chat.doneAllow": {
+      "source": "36528b3c9764621b",
+      "output": "27524e827e30ee46"
+    },
+    "settings.chat.doneAsk": {
+      "source": "66853fe9d3217938",
+      "output": "d799c8e1c2500c68"
+    },
+    "settings.chat.doneDenied": {
+      "source": "8e4874aaf4ebd3c2",
+      "output": "a1c33afdab55fd94"
+    },
+    "settings.chat.doneGranted": {
+      "source": "f630e35925bfa66e",
+      "output": "7bd254b9596cffb3"
+    },
+    "settings.chat.doneHeading": {
+      "source": "bfb7008a57f9f447",
+      "output": "c21cf18126ee18fd"
+    },
+    "settings.chat.doneHint": {
+      "source": "644ea19a36cde976",
+      "output": "f2811e2167d3e648"
+    },
+    "settings.chat.doneLabel": {
+      "source": "b6ceba4259921d52",
+      "output": "752d967a5dca7e54"
+    },
+    "settings.chat.doneUnsupported": {
+      "source": "f96e24ddaea82fcb",
+      "output": "1325e9200e9b23dc"
     },
     "settings.chat.follow": {
       "source": "da1050308aa2bfee",
@@ -165638,6 +166246,22 @@
       "source": "10ffb81297016b05",
       "output": "5b5b2e659c91b7cb"
     },
+    "shell.paletteCommands.chatDone.hint": {
+      "source": "5df0f2a09ca89e8c",
+      "output": "b14509128d46f904"
+    },
+    "shell.paletteCommands.chatDone.keywords": {
+      "source": "696f5b0f895b10b5",
+      "output": "5ba7791e63baaf94"
+    },
+    "shell.paletteCommands.chatDone.off": {
+      "source": "75b31b0230630ab1",
+      "output": "b169a7bbe7993289"
+    },
+    "shell.paletteCommands.chatDone.on": {
+      "source": "8183701dab7b74ae",
+      "output": "c6fa874ada52c014"
+    },
     "shell.paletteCommands.chatExpand": {
       "source": "a6e4ab5588dc497b",
       "output": "72d69cddfbc3237e"
@@ -166735,8 +167359,8 @@
       "output": "3dd7b88e5200cfbc"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "8c8ae0e14e41412d",
-      "output": "24d44d1f92850faf"
+      "source": "b8a7fd86ac6a7467",
+      "output": "2a0683aab8533243"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -166775,8 +167399,8 @@
       "output": "a58421b4d9b24269"
     },
     "shell.paletteCommands.settingsSections.notifications.keywords": {
-      "source": "de36e9e8911e7c53",
-      "output": "db4f66c96c107af5"
+      "source": "0a5f0d4460371d21",
+      "output": "c5d3f9e95a43021f"
     },
     "shell.paletteCommands.settingsSections.notifications.label": {
       "source": "7a0d5403f1575530",
@@ -170107,6 +170731,14 @@
     "account.notifications.kinds.AGENT.label": {
       "source": "77089daa2bf43199",
       "output": "5e5ca015a7a218c9"
+    },
+    "account.notifications.kinds.AI_RUN.description": {
+      "source": "412d8ac640de0f8d",
+      "output": "9cc46d4c8ea8bf2f"
+    },
+    "account.notifications.kinds.AI_RUN.label": {
+      "source": "427b4e8d143082e1",
+      "output": "b90c2b85d7ca93c1"
     },
     "account.notifications.kinds.CALENDAR.description": {
       "source": "5b5c580841c2497b",
@@ -173543,6 +174175,18 @@
     "ai.runChanges.untitled": {
       "source": "949deca14afa4fa6",
       "output": "9469c6553b7543ea"
+    },
+    "ai.runNotification.doneTitle": {
+      "source": "59d4c8d4c5e898d5",
+      "output": "61a058d109013c05"
+    },
+    "ai.runNotification.failedTitle": {
+      "source": "bfccd33e1ac0bfbf",
+      "output": "edcdfb43f3fa50fd"
+    },
+    "ai.runNotification.untitled": {
+      "source": "13fcece1cf40aafc",
+      "output": "5062e3f24cd8bc3a"
     },
     "ai.saveDialog.cancel": {
       "source": "f7ff1178af202f6f",
@@ -184264,6 +184908,30 @@
       "source": "e9979fba75280664",
       "output": "245f12ffb82c0171"
     },
+    "features.chat-fertig-melden.details.p1": {
+      "source": "0818c0666615a0be",
+      "output": "97dbc58aa5b33fea"
+    },
+    "features.chat-fertig-melden.details.p2": {
+      "source": "db2e14b315d35eb6",
+      "output": "a0265e0672a60c72"
+    },
+    "features.chat-fertig-melden.details.p3": {
+      "source": "85864bcaccb19485",
+      "output": "1ec41bad44925386"
+    },
+    "features.chat-fertig-melden.summary": {
+      "source": "f375af34e75846ac",
+      "output": "f9a53b2b3e56b100"
+    },
+    "features.chat-fertig-melden.title": {
+      "source": "cb45704a513640af",
+      "output": "6bc17c55a6f33965"
+    },
+    "features.chat-fertig-melden.where": {
+      "source": "bb27495505e46d28",
+      "output": "582b2aca85f55aab"
+    },
     "features.chat-je-tab.details.p1": {
       "source": "b104c341b44c453d",
       "output": "39d304025d50a394"
@@ -189036,6 +189704,18 @@
       "source": "67d6f019a7f1da16",
       "output": "0d5e13d7ed8674ae"
     },
+    "push.aiRun.doneTitle": {
+      "source": "59d4c8d4c5e898d5",
+      "output": "61a058d109013c05"
+    },
+    "push.aiRun.failedTitle": {
+      "source": "bfccd33e1ac0bfbf",
+      "output": "edcdfb43f3fa50fd"
+    },
+    "push.aiRun.untitled": {
+      "source": "13fcece1cf40aafc",
+      "output": "5062e3f24cd8bc3a"
+    },
     "push.calendar.emptyBody": {
       "source": "83f07dc6e90d3766",
       "output": "621d068822c6296a"
@@ -190411,6 +191091,38 @@
     "settings.chat.answerStartHint": {
       "source": "c45acb26ff8d790a",
       "output": "ac4b8d8225e05576"
+    },
+    "settings.chat.doneAllow": {
+      "source": "36528b3c9764621b",
+      "output": "6753a7ff7859b6df"
+    },
+    "settings.chat.doneAsk": {
+      "source": "66853fe9d3217938",
+      "output": "3e2e8133a5a04c61"
+    },
+    "settings.chat.doneDenied": {
+      "source": "8e4874aaf4ebd3c2",
+      "output": "d6a031ec010ea487"
+    },
+    "settings.chat.doneGranted": {
+      "source": "f630e35925bfa66e",
+      "output": "305f78370250846a"
+    },
+    "settings.chat.doneHeading": {
+      "source": "bfb7008a57f9f447",
+      "output": "246c006d13d52575"
+    },
+    "settings.chat.doneHint": {
+      "source": "644ea19a36cde976",
+      "output": "faf97e36f412467e"
+    },
+    "settings.chat.doneLabel": {
+      "source": "b6ceba4259921d52",
+      "output": "d47c49e7eba49c41"
+    },
+    "settings.chat.doneUnsupported": {
+      "source": "f96e24ddaea82fcb",
+      "output": "11381c7e9d0fd8a5"
     },
     "settings.chat.follow": {
       "source": "da1050308aa2bfee",
@@ -193968,6 +194680,22 @@
       "source": "10ffb81297016b05",
       "output": "a4ab54ba55cebbd8"
     },
+    "shell.paletteCommands.chatDone.hint": {
+      "source": "5df0f2a09ca89e8c",
+      "output": "bed8e36c693e6308"
+    },
+    "shell.paletteCommands.chatDone.keywords": {
+      "source": "696f5b0f895b10b5",
+      "output": "32081224ed39499f"
+    },
+    "shell.paletteCommands.chatDone.off": {
+      "source": "75b31b0230630ab1",
+      "output": "4cfe2eda0b523e65"
+    },
+    "shell.paletteCommands.chatDone.on": {
+      "source": "8183701dab7b74ae",
+      "output": "e9fe27cd884d35ae"
+    },
     "shell.paletteCommands.chatExpand": {
       "source": "a6e4ab5588dc497b",
       "output": "50f99e60dabe1ee9"
@@ -195065,8 +195793,8 @@
       "output": "0a8a9ff9b9a20ecd"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "8c8ae0e14e41412d",
-      "output": "b1ce287b8a3f9088"
+      "source": "b8a7fd86ac6a7467",
+      "output": "c7f244888964056b"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -195105,8 +195833,8 @@
       "output": "9be3ba7d73efc6c2"
     },
     "shell.paletteCommands.settingsSections.notifications.keywords": {
-      "source": "de36e9e8911e7c53",
-      "output": "748cf59a8077b59f"
+      "source": "0a5f0d4460371d21",
+      "output": "63525a0fb4cf0e29"
     },
     "shell.paletteCommands.settingsSections.notifications.label": {
       "source": "7a0d5403f1575530",

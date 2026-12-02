@@ -40,6 +40,13 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     claims: { screens: ['/einstellungen/ki-chat'] },
   }),
   defineFeature({
+    id: 'chat-fertig-melden',
+    area: 'ki',
+    since: '2026-12-02',
+    references: ['#320', 'ADR-048', 'ADR-052'],
+    ui: { path: '/arbeitsbereich?einstellungen=chat' },
+  }),
+  defineFeature({
     id: 'chat-modelle-auswaehlen',
     area: 'ki',
     since: '2026-11-28',

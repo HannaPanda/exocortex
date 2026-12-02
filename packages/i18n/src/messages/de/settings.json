@@ -100,7 +100,15 @@
     "modelsReset": "Auswahl aufheben",
     "modelsDefault": "Standard, immer sichtbar",
     "modelsLoadError": "Die Modelle konnten nicht geladen werden.",
-    "modelsEmpty": "Im Modellregister ist noch kein Modell freigeschaltet."
+    "modelsEmpty": "Im Modellregister ist noch kein Modell freigeschaltet.",
+    "doneHeading": "Wenn eine Antwort fertig ist",
+    "doneLabel": "Mit einer Browser-Benachrichtigung melden",
+    "doneHint": "Hat eine Antwort mindestens 20 Sekunden gebraucht und ist eXocortex gerade nicht im Blick (ein anderer Tab, ein anderes Fenster vorne), zeigt der Browser eine Benachrichtigung. Sie nennt nur den Chat, nie die Antwort, und ein Klick holt dich zurück. Das gilt, solange eXocortex in einem Tab offen ist; für geschlossene Tabs und andere Geräte schaltest du unter „Benachrichtigungen“ pro Gerät „Antworten im KI-Chat“ ein.",
+    "doneGranted": "Dieser Browser darf Benachrichtigungen zeigen.",
+    "doneAsk": "Dieser Browser hat noch nicht zugestimmt.",
+    "doneAllow": "Im Browser erlauben",
+    "doneDenied": "Dieser Browser hat Benachrichtigungen für eXocortex blockiert. Ändern lässt sich das nur in den Website-Einstellungen des Browsers (meist über das Schloss neben der Adresse).",
+    "doneUnsupported": "Dieser Browser kann keine Benachrichtigungen zeigen."
   },
   "editor": {
     "outlineHeading": "Angepinnte Gliederung",

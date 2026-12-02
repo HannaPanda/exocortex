@@ -385,5 +385,10 @@
     "empty": "Keine Seite ist als Regel markiert. Das geht in den Eigenschaften einer Seite, unter „KI-Regel“.",
     "trigger": "Auslöser: {trigger}",
     "rank": "Rang {rank}"
+  },
+  "runNotification": {
+    "doneTitle": "Deine Antwort im KI-Chat ist da",
+    "failedTitle": "Deine Antwort im KI-Chat ist nicht fertig geworden",
+    "untitled": "KI-Chat"
   }
 }

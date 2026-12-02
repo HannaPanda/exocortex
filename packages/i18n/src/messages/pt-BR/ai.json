@@ -385,5 +385,10 @@
     "empty": "Nenhuma página está marcada como regra. Isso pode ser feito nas propriedades de uma página, em “Regra de IA”.",
     "trigger": "Gatilho: {trigger}",
     "rank": "Posição {rank}"
+  },
+  "runNotification": {
+    "doneTitle": "Sua resposta no chat de IA está pronta",
+    "failedTitle": "Sua resposta no chat de IA não pôde ser concluída",
+    "untitled": "Chat de IA"
   }
 }

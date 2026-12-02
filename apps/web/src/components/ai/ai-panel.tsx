@@ -44,6 +44,7 @@ import {
   resolveTranscriptTrace,
 } from './panel-view';
 import { RunActivity } from './run-activity';
+import { useRunEndNotification } from './run-end-notification';
 import { currentToolPage, phaseWithoutPage, useRunLabels } from './run-labels';
 import { type RunTraceStep } from './run-trace';
 import { SharedChatNote } from './shared-chat-note';
@@ -225,6 +226,7 @@ function AiPanelBody({
   } = run;
 
   const conversation = conversationQuery.data?.conversation ?? null;
+  useRunEndNotification(run.lastEnded, conversation);
   // A run is answering, or a summary somebody asked for with `/compact` is
   // being written (issue #287): either way the composer waits.
   const busy = composerBusy(activeRunId, conversation);

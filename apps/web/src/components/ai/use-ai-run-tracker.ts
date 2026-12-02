@@ -221,6 +221,17 @@ export interface AiRunTracker {
   beginRun: (runId: string) => void;
   cancel: () => Promise<void>;
   cancelling: boolean;
+  /** The run this panel saw end last, for the browser notification (issue #320). */
+  lastEnded: EndedRun | null;
+}
+
+/** How a run this panel tracked came to an end, and how long it took. */
+export interface EndedRun {
+  runId: string;
+  conversationId: string | null;
+  status: AiRunStatus;
+  startedAtMs: number;
+  endedAtMs: number;
 }
 
 /**
@@ -290,6 +301,7 @@ export function useAiRunTracker(activeConversationId: string | null): AiRunTrack
   const [sequenceState, setSequenceState] = React.useState(INITIAL_AI_RUN_SEQUENCE_STATE);
   // What the worker last said it is busy with. Null until it says anything.
   const [runPhase, setRunPhase] = React.useState<AiRunPhase | null>(null);
+  const [lastEnded, setLastEnded] = React.useState<EndedRun | null>(null);
   const cancelRun = useCancelAiRun();
 
   // Switching conversations must not carry the previous one's transient state
@@ -324,6 +336,17 @@ export function useAiRunTracker(activeConversationId: string | null): AiRunTrack
       // The trace outlives the run, folded, beside the answer it led to: the
       // thinking is not stored anywhere, so this is the last chance to read it.
       if (activeRunId !== null) setFinishedTrace({ runId: activeRunId, steps: trace });
+      // Recorded rather than announced here: this runs during render on the
+      // poll's path, and a notification is a side effect (issue #320).
+      if (activeRunId !== null && runStartedAt !== null) {
+        setLastEnded({
+          runId: activeRunId,
+          conversationId: activeConversationId,
+          status,
+          startedAtMs: runStartedAt,
+          endedAtMs: Date.now(),
+        });
+      }
       setActiveRunId(null);
       setTrace([]);
       setRunStartedAt(null);
@@ -354,7 +377,7 @@ export function useAiRunTracker(activeConversationId: string | null): AiRunTrack
       // says what to try instead.
       setError(runFailureText(t, tDiagnostics, errorCode, diagnosis));
     },
-    [activeConversationId, activeRunId, trace, queryClient, t, tDiagnostics],
+    [activeConversationId, activeRunId, runStartedAt, trace, queryClient, t, tDiagnostics],
   );
 
   // Applies a terminal status the poll (or a focus/reconnect refetch)
@@ -528,5 +551,6 @@ export function useAiRunTracker(activeConversationId: string | null): AiRunTrack
     beginRun,
     cancel: handleCancelRun,
     cancelling: cancelRun.isPending,
+    lastEnded,
   };
 }

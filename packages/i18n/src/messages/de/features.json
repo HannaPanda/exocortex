@@ -1066,6 +1066,16 @@
     },
     "where": "Einstellungen, KI-Chat. Außerdem im Menü des KI-Bereichs und in der Befehlspalette."
   },
+  "chat-fertig-melden": {
+    "title": "Benachrichtigt werden, wenn eine Antwort fertig ist",
+    "summary": "Braucht eine Antwort im KI-Chat länger, kannst du in einen anderen Tab wechseln: ist sie fertig, fehlgeschlagen oder endet sie mit einer Rückfrage, meldet sich dein Browser oder Betriebssystem mit einer Benachrichtigung. Ein Klick bringt dich zurück zum Chat.",
+    "details": {
+      "p1": "Gemeldet wird nur, was mindestens 20 Sekunden gedauert hat, und nur, wenn eXocortex gerade nicht sichtbar ist. Schaust du ohnehin zu, bleibt es still. Die Meldung nennt den Titel des Chats, nie den Text der Antwort.",
+      "p2": "Einschalten unter Einstellungen → KI-Chat oder mit Strg + K. Der Browser fragt dabei einmal um Erlaubnis; nie von selbst beim Laden einer Seite. Das gilt, solange ein eXocortex-Tab offen ist. Für geschlossene Tabs und andere Geräte gibt es unter Einstellungen → Benachrichtigungen pro Gerät die Art „Antworten im KI-Chat“; Geräte, die schon vorher angemeldet waren, bekommen sie erst, wenn du sie dort einschaltest.",
+      "p3": "Agenten lesen und setzen den Schalter über exo_me_preferences und exo_me_preferences_set als chatDoneNotification, die Art für ein Gerät über exo_push_device_update als AI_RUN. Die Erlaubnis des Browsers kann nur die Person selbst geben."
+    },
+    "where": "Einstellungen, KI-Chat, und in der Befehlspalette. Für andere Geräte: Einstellungen, Benachrichtigungen."
+  },
   "chat-modelle-auswaehlen": {
     "title": "Nur die KI-Modelle im Chat sehen, die du nutzt",
     "summary": "Unter Einstellungen → KI-Chat hakst du die Modelle an, die du im KI-Chat nutzen willst. Das Auswahlmenü im Chat zeigt dann nur noch diese, statt dich mit allen Modellen zu erschlagen.",

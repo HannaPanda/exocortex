@@ -1516,6 +1516,22 @@ screen has to be taken back once it is over (issue #242):
   the reader went there, because the room ends exactly where the view does.
   The jump buttons stay; "Zum Ende des Chats" hides while there is nothing
   below.
+- **A finished answer announces itself while nobody looks (issue #320).**
+  `useRunEndNotification` (`run-end-notification.ts`) reads the run the
+  tracker saw end last (`lastEnded`, recorded in `applyTerminalRunState`
+  rather than announced there, because the poll's path runs it during
+  render) and shows the browser's own notification when the run completed,
+  failed or timed out, took at least `AI_RUN_NOTIFY_AFTER_MS` (20 s, from the
+  message being sent), the tab is `hidden`, the account's
+  `chatDoneNotification` is on (default on, `exo_me_preferences_set`) and the
+  browser has granted permission. A cancellation is never announced. The
+  permission is requested only on a click: the switch in `?einstellungen=chat`
+  and its "Im Browser erlauben" button, and the palette command "KI-Chat:
+  melden, wenn eine Antwort fertig ist". The notification names the chat's
+  title, never the answer; a click focuses the tab. A closed tab and other
+  devices get the same from the worker as push kind `AI_RUN`
+  (`done-notification.ts`, `docs/notifications.md`), with the same tag
+  (`ai-run:<conversationId>`), so a device that hears both shows one line.
 - **The cursor stays where the next question goes (issue #301).** The
   composer (`chat-composer.tsx`) is never disabled while a run answers or a
   `/compact` summary is written: a disabled field drops its focus, which is

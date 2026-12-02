@@ -100,7 +100,15 @@
     "modelsReset": "Annulla selezione",
     "modelsDefault": "Predefinito, sempre visibile",
     "modelsLoadError": "Impossibile caricare i modelli.",
-    "modelsEmpty": "Nessun modello è ancora abilitato nel registro dei modelli."
+    "modelsEmpty": "Nessun modello è ancora abilitato nel registro dei modelli.",
+    "doneHeading": "Quando una risposta è pronta",
+    "doneLabel": "Avvisa con una notifica del browser",
+    "doneHint": "Se una risposta ha richiesto almeno 20 secondi ed eXocortex non è attualmente in primo piano (un’altra scheda o un’altra finestra attiva), il browser mostrerà una notifica. Riporta solo la chat, mai la risposta, e un clic ti riporta qui. Questo vale finché eXocortex rimane aperto in una scheda; per le schede chiuse e altri dispositivi, attiva „Risposte nella chat IA” su ciascun dispositivo sotto „Notifiche”.",
+    "doneGranted": "Questo browser può mostrare notifiche.",
+    "doneAsk": "Questo browser non ha ancora fornito l’autorizzazione.",
+    "doneAllow": "Consenti nel browser",
+    "doneDenied": "Questo browser ha bloccato le notifiche per eXocortex. Puoi modificare questa opzione solo nelle impostazioni del sito del browser (di solito tramite l’icona del lucchetto accanto all’indirizzo).",
+    "doneUnsupported": "Questo browser non supporta le notifiche."
   },
   "editor": {
     "outlineHeading": "Struttura appuntata",

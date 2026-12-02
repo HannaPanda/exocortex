@@ -1066,6 +1066,16 @@
     },
     "where": "Ustawienia, Czat AI. Ponadto w menu panelu AI i w palecie poleceń."
   },
+  "chat-fertig-melden": {
+    "title": "Powiadomienia o gotowej odpowiedzi",
+    "summary": "Jeśli odpowiedź na czacie AI zajmuje więcej czasu, możesz przejść do innej karty: gdy będzie gotowa, zakończy się błędem lub pytaniem do ciebie, przeglądarka lub system operacyjny wyświetli powiadomienie. Jedno kliknięcie przeniesie cię z powrotem do czatu.",
+    "details": {
+      "p1": "Powiadomienie pojawia się tylko wtedy, gdy generowanie trwało co najmniej 20 sekund i eXocortex nie jest w danej chwili widoczny. Jeśli i tak patrzysz na ekran, nic się nie wyświetla. Powiadomienie zawiera tytuł czatu, nigdy treść odpowiedzi.",
+      "p2": "Funkcję włączysz w sekcji Ustawienia → Czat AI lub za pomocą Strg + K. Przeglądarka poprosi wtedy raz o zgodę – nigdy nie robi tego sama przy ładowaniu strony. Działa to tak długo, jak otwarta jest karta eXocortex. Dla zamkniętych kart i innych urządzeń w sekcji Ustawienia → Powiadomienia dostępny jest dla każdego urządzenia typ „Odpowiedzi na czacie AI”; urządzenia zarejestrowane wcześniej zaczną je otrzymywać dopiero po włączeniu tej opcji.",
+      "p3": "Agenci odczytują i zmieniają to ustawienie za pomocą exo_me_preferences i exo_me_preferences_set jako chatDoneNotification, a typ dla urządzenia za pomocą exo_push_device_update jako AI_RUN. Zgody przeglądarki może udzielić wyłącznie sam użytkownik."
+    },
+    "where": "Ustawienia, Czat AI oraz w palecie poleceń. Dla innych urządzeń: Ustawienia, Powiadomienia."
+  },
   "chat-modelle-auswaehlen": {
     "title": "Widoczność tylko tych modeli AI w czacie, z których korzystasz",
     "summary": "W sekcji Ustawienia → Czat AI zaznaczasz modele, z których chcesz korzystać na czacie AI. Menu wyboru na czacie wyświetla wtedy tylko te modele, zamiast przytłaczać cię pełną listą.",

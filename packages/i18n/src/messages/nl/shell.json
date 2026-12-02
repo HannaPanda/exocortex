@@ -209,6 +209,12 @@
       "hint": "Geldt voor je account",
       "keywords": "ai chat scrollen meescrollen volgen antwoord begin lezen blijven staan autoscroll"
     },
+    "chatDone": {
+      "on": "AI-chat: melden wanneer een antwoord klaar is",
+      "off": "AI-chat: niet meer melden wanneer een antwoord klaar is",
+      "hint": "Browsernotificatie, geldt voor je account",
+      "keywords": "ai chat notificatie melding melden klaar antwoord achtergrond tab browser bel"
+    },
     "outlinePinned": {
       "overlay": "Vastgezette overzichtsweergave: over de tekst heen",
       "column": "Vastgezette overzichtsweergave: tekst laten wijken",
@@ -403,11 +409,11 @@
       },
       "chat": {
         "label": "AI-chatinstellingen",
-        "keywords": "ai chat assistent instellingen scrollen meelopen antwoordbegin model modellen keuzemenu zichtbaar verbergen"
+        "keywords": "ai chat assistent instellingen scrollen meelopen antwoordbegin model modellen selectiemenu zichtbaar verbergen notificatie melding klaar melden"
       },
       "notifications": {
         "label": "Meldingen instellen",
-        "keywords": "melding e-mail push notificatie instellingen apparaat apparaten mobiel push-apparaat reactie afspraak herinnering"
+        "keywords": "notificatie mail push melding instellingen apparaat apparaten telefoon push-apparaat reactie afspraak herinnering ai chat antwoord klaar"
       },
       "connections": {
         "label": "Verbindingen openen",

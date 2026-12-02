@@ -1066,6 +1066,16 @@
     },
     "where": "Instellingen, AI-chat. Ook in het menu van het AI-gedeelte en in het opdrachtpalet."
   },
+  "chat-fertig-melden": {
+    "title": "Melding ontvangen wanneer een antwoord klaar is",
+    "summary": "Duurt een antwoord in de AI-chat wat langer, dan kun je naar een ander tabblad overschakelen: is het klaar, mislukt of eindigt het met een wedervraag, dan meldt je browser of besturingssysteem zich met een notificatie. Eén klik brengt je terug naar de chat.",
+    "details": {
+      "p1": "Er wordt alleen een melding gegeven als het minstens 20 seconden heeft geduurd, en alleen als eXocortex op dat moment niet zichtbaar is. Als je toch al meekijkt, blijft het stil. De melding vermeldt de titel van de chat, nooit de tekst van het antwoord.",
+      "p2": "Inschakelen onder Instellingen → AI-chat of met Strg + K. De browser vraagt daarbij eenmalig om toestemming; nooit uit zichzelf bij het laden van een pagina. Dit geldt zolang er een tabblad van eXocortex geopend is. Voor gesloten tabbladen en andere apparaten is er onder Instellingen → Notificaties per apparaat het type „Antwoorden in AI-chat”; apparaten die al eerder waren aangemeld, ontvangen dit pas zodra je het daar aanzet.",
+      "p3": "Agenten lezen en wijzigen de schakelaar via exo_me_preferences en exo_me_preferences_set als chatDoneNotification, het type voor een apparaat via exo_push_device_update als AI_RUN. De toestemming van de browser kan alleen de persoon zelf geven."
+    },
+    "where": "Instellingen, AI-chat, en in het opdrachtpalet. Voor andere apparaten: Instellingen, Notificaties."
+  },
   "chat-modelle-auswaehlen": {
     "title": "Alleen de AI-modellen in de chat zien die je gebruikt",
     "summary": "Onder Instellingen → AI-chat vink je de modellen aan die je in de AI-chat wilt gebruiken. Het keuzemenu in de chat toont dan alleen nog deze modellen, in plaats van je te overweldigen met alle opties.",

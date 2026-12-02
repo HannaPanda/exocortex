@@ -385,5 +385,10 @@
     "empty": "Aucune page n’est marquée comme règle. Tu peux le faire dans les propriétés d’une page, sous « Règle IA ».",
     "trigger": "Déclencheur : {trigger}",
     "rank": "Rang {rank}"
+  },
+  "runNotification": {
+    "doneTitle": "Ta réponse dans le chat IA est prête",
+    "failedTitle": "Ta réponse dans le chat IA n’a pas pu aboutir",
+    "untitled": "Chat IA"
   }
 }

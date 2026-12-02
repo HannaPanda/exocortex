@@ -209,6 +209,12 @@
       "hint": "S’applique à ton compte",
       "keywords": "ia chat défilement suivre réponse début lire rester autoscroll"
     },
+    "chatDone": {
+      "on": "Chat IA : avertir lorsqu’une réponse est prête",
+      "off": "Chat IA : ne plus avertir lorsqu’une réponse est prête",
+      "hint": "Notification de navigateur, s’applique à ton compte",
+      "keywords": "ia chat notification avertir message alerte pret fini réponse arriere-plan onglet navigateur cloche"
+    },
     "outlinePinned": {
       "overlay": "Plan épinglé : superposer au texte",
       "column": "Plan épinglé : décaler le texte",
@@ -403,11 +409,11 @@
       },
       "chat": {
         "label": "Paramètres du chat IA",
-        "keywords": "ia chat assistant paramètres défilement suivre début réponse modèle modèles menu sélection visible masquer"
+        "keywords": "ia chat assistant paramètres défilement suivre début réponse modèle modèles menu sélection visible masquer notification avertir pret alerte"
       },
       "notifications": {
         "label": "Régler les notifications",
-        "keywords": "notification e-mail push alerte paramètres appareil appareils mobile appareil push commentaire rendez-vous rappel"
+        "keywords": "notification mail push alerte paramètres appareil appareils smartphone push appareil commentaire échéance rappel ia chat réponse pret"
       },
       "connections": {
         "label": "Ouvrir les connexions",
