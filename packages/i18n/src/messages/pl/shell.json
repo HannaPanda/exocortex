@@ -259,6 +259,12 @@
       "hint": "Dotyczy twojego konta",
       "keywords": "godzina czas format czasu 24 godziny 12 godzin am pm rano po południu zegar format ustawienia"
     },
+    "timeZone": {
+      "keep": "Zachowaj strefę czasową {zone} dla swojego konta",
+      "device": "Ustaw strefę czasową tak jak w urządzeniu ({zone})",
+      "hint": "Dotyczy twojego konta",
+      "keywords": "strefa czasowa strefy przesunięcie czasowe podróż podróże zagranica godzina urządzenie utc gmt ustawienia"
+    },
     "contextOpen": "Otwórz panel kontekstowy",
     "contextOpenPlaceholder": "Która zakładka?",
     "contextOpenKeywords": "kontekst panel kontekstowy zakładka tab panel pasek boczny po prawej",

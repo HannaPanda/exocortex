@@ -16,10 +16,21 @@
     "summary": "eXocortex scrive gli orari secondo la tua lingua: in tedesco 14:30, in inglese 2:30 PM. In Impostazioni → Lingua e ora puoi invece stabilire che gli orari appaiano sempre nel formato a 24 ore o sempre a 12 ore, indipendentemente dalla lingua.",
     "details": {
       "p1": "La scelta si applica ovunque compaia un orario: nei database (anche negli intervalli di tempo e nel calendario), nei commenti, nella cronologia e nelle impostazioni. Anche il campo in cui inserisci un orario la segue. Lì puoi digitare 14:30, 1430, 2:30 pm o semplicemente 9; con i tasti freccia puoi avanzare di un quarto d’ora alla volta (con Maiusc di ore intere).",
-      "p2": "Gli orari vengono mostrati nel fuso orario del tuo dispositivo. Nel sistema un momento temporale viene salvato sempre in modo univoco in UTC, così chi si trova in un altro fuso orario vedrà lo stesso appuntamento al proprio orario locale. Una data senza orario, come un appuntamento che dura tutto il giorno, non viene mai spostata.",
+      "p2": "Gli orari vengono mostrati nel fuso orario del tuo dispositivo o nel tuo fuso orario personalizzato, se ne hai scelto uno. Un momento temporale viene sempre memorizzato in modo univoco in UTC; per questo motivo, chiunque si trovi in un altro fuso orario vede lo stesso appuntamento nella propria ora locale. Una data senza orario, come un evento dell’intera giornata, non viene mai spostata.",
       "p3": "La scelta è associata al tuo account ed è valida su qualsiasi dispositivo. Puoi modificarla anche con Strg + K („Usa formato orario a 24 ore”). Gli agenti la leggono e la impostano tramite exo_me_preferences ed exo_me_preferences_set, con il parametro timeFormat (auto, 24h o 12h)."
     },
     "where": "Impostazioni, Lingua e ora. Anche nella tavolozza dei comandi."
+  },
+  "eigene-zeitzone": {
+    "title": "Fuso orario personalizzato",
+    "summary": "Gli orari si basano sul fuso orario del tuo dispositivo. In Impostazioni → Lingua e ora puoi invece impostare un fuso orario personalizzato per il tuo account, ad esempio per evitare che gli appuntamenti cambino quando viaggi, o per visualizzare l’ora di un altro luogo.",
+    "details": {
+      "p1": "Puoi cercare il fuso orario in un elenco per località o identificatore, ad esempio „Berlin“ o „America/New_York“. Questo fuso orario vale su ciascuno dei tuoi dispositivi per ogni orario in eXocortex: nei database e nei rispettivi campi di input, nel calendario, nella cronologia e nelle attività. „Come il dispositivo“ è l’opzione predefinita e segue il dispositivo che stai usando.",
+      "p2": "Anche le email e le notifiche push inviate a te indicano gli orari nel tuo fuso orario, ad esempio il promemoria di un appuntamento o l’avviso del fallimento di un’automazione. Il momento in cui arriva un promemoria continua a basarsi sul calendario dell’area di lavoro.",
+      "p3": "Ogni momento temporale viene memorizzato in modo univoco in UTC; il fuso orario modifica solo il modo in cui ti viene mostrato. Una data senza orario non viene mai spostata.",
+      "p4": "Con Strg + K puoi impostare il fuso orario del tuo dispositivo per il tuo account o tornare a „Come il dispositivo“. Gli agenti possono leggerlo e impostarlo tramite exo_me_preferences ed exo_me_preferences_set, come timeZone (un fuso orario IANA o null per il dispositivo)."
+    },
+    "where": "Impostazioni, Lingua e ora. Inoltre nella tavolozza dei comandi."
   },
   "funktionsuebersicht": {
     "title": "Questa panoramica e le novità dalla tua ultima visita",

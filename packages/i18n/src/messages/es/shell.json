@@ -259,6 +259,12 @@
       "hint": "Se aplica a tu cuenta",
       "keywords": "hora tiempo formato de hora 24 horas 12 horas am pm mañana tarde reloj formato ajustes configuración"
     },
+    "timeZone": {
+      "keep": "Mantener la zona horaria {zone} para tu cuenta",
+      "device": "Usar de nuevo la zona horaria del dispositivo ({zone})",
+      "hint": "Se aplica a tu cuenta",
+      "keywords": "zona horaria franja horaria huso horario viaje viajar extranjero hora dispositivo utc gmt ajustes configuracion"
+    },
     "contextOpen": "Abrir panel de contexto",
     "contextOpenPlaceholder": "¿Qué pestaña?",
     "contextOpenKeywords": "contexto panel pestaña tab barra lateral derecha",

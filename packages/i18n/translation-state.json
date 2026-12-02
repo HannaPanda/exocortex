@@ -14884,6 +14884,34 @@
       "source": "63ba3d4a4264beaa",
       "output": "a1f8b1e4bb27fa91"
     },
+    "features.eigene-zeitzone.details.p1": {
+      "source": "4e0b66d085980e79",
+      "output": "b203582754259e2c"
+    },
+    "features.eigene-zeitzone.details.p2": {
+      "source": "64f62e592a40390c",
+      "output": "e9c2c45fcc9b901c"
+    },
+    "features.eigene-zeitzone.details.p3": {
+      "source": "76be930f74bcb535",
+      "output": "f7be414135d1379c"
+    },
+    "features.eigene-zeitzone.details.p4": {
+      "source": "19e2704e81bfd44d",
+      "output": "959c89442ccbb086"
+    },
+    "features.eigene-zeitzone.summary": {
+      "source": "e3a4f324f07ecde2",
+      "output": "e464689c9f76d764"
+    },
+    "features.eigene-zeitzone.title": {
+      "source": "122cfdb29059dd18",
+      "output": "5d1ca4e514e4522e"
+    },
+    "features.eigene-zeitzone.where": {
+      "source": "bc7190ade1b187af",
+      "output": "7ac6dd342c77fcdc"
+    },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
       "output": "62a7c74a1e382b52"
@@ -16869,8 +16897,8 @@
       "output": "dbb23eeb4827f937"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p2": {
-      "source": "902eb6fbb5d7750b",
-      "output": "7498b9c219afd65c"
+      "source": "7aff037a542f3845",
+      "output": "489297925ee929fb"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p3": {
       "source": "ffd4d86b7a8bcecb",
@@ -22525,12 +22553,32 @@
       "output": "e15a955581221669"
     },
     "settings.language.timeFormatHint": {
-      "source": "31492299cbec0cd7",
-      "output": "41806c29ec256cc8"
+      "source": "006d9f4f88c0cefa",
+      "output": "0cf8f3f2a5e1161a"
     },
     "settings.language.timeFormatLegend": {
       "source": "317f0a69e9cc6367",
       "output": "80d7dcf227479382"
+    },
+    "settings.language.timeZoneDevice": {
+      "source": "655cf5bb952f8241",
+      "output": "21b35673b98c58fa"
+    },
+    "settings.language.timeZoneHint": {
+      "source": "bc4fb1db780c15c3",
+      "output": "c9eeee1249e369ce"
+    },
+    "settings.language.timeZoneLegend": {
+      "source": "00507b23a11ba675",
+      "output": "b9fe1464783e1c0d"
+    },
+    "settings.language.timeZoneOwn": {
+      "source": "122cfdb29059dd18",
+      "output": "5d1ca4e514e4522e"
+    },
+    "settings.language.timeZonePickerLabel": {
+      "source": "29d2948865f20c8e",
+      "output": "a7daec03863141ca"
     },
     "settings.providerRouting.chips.add": {
       "source": "bdbf1e35649298c8",
@@ -25499,6 +25547,22 @@
     "shell.paletteCommands.timeFormat.keywords": {
       "source": "2fddfaac667eadf8",
       "output": "aaa2b9d27eb12cd7"
+    },
+    "shell.paletteCommands.timeZone.device": {
+      "source": "0081def198233973",
+      "output": "9dba43b38fba0629"
+    },
+    "shell.paletteCommands.timeZone.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8e5b5eef50045f96"
+    },
+    "shell.paletteCommands.timeZone.keep": {
+      "source": "46f09432dc96dcb9",
+      "output": "3cae63019a5e70a9"
+    },
+    "shell.paletteCommands.timeZone.keywords": {
+      "source": "39c8d288588c59d1",
+      "output": "f2de9b05d6ae7bed"
     },
     "shell.paletteCommands.trashKeywords": {
       "source": "d3008fc851072093",
@@ -43482,6 +43546,34 @@
       "source": "63ba3d4a4264beaa",
       "output": "ab7980faaa031991"
     },
+    "features.eigene-zeitzone.details.p1": {
+      "source": "4e0b66d085980e79",
+      "output": "67181512338042b6"
+    },
+    "features.eigene-zeitzone.details.p2": {
+      "source": "64f62e592a40390c",
+      "output": "b0db93914c65aa15"
+    },
+    "features.eigene-zeitzone.details.p3": {
+      "source": "76be930f74bcb535",
+      "output": "7f9647970f867b5c"
+    },
+    "features.eigene-zeitzone.details.p4": {
+      "source": "19e2704e81bfd44d",
+      "output": "81ad7b0084e26f62"
+    },
+    "features.eigene-zeitzone.summary": {
+      "source": "e3a4f324f07ecde2",
+      "output": "c41d310dc5fc2ae8"
+    },
+    "features.eigene-zeitzone.title": {
+      "source": "122cfdb29059dd18",
+      "output": "5fb7e71d4e83d9bb"
+    },
+    "features.eigene-zeitzone.where": {
+      "source": "bc7190ade1b187af",
+      "output": "1ce8f2479a0f9236"
+    },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
       "output": "0dd8b10d01347fcf"
@@ -45467,8 +45559,8 @@
       "output": "0208794e0945015b"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p2": {
-      "source": "902eb6fbb5d7750b",
-      "output": "5031ffb1478de6dd"
+      "source": "7aff037a542f3845",
+      "output": "d9b4273f362f3f08"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p3": {
       "source": "ffd4d86b7a8bcecb",
@@ -51123,12 +51215,32 @@
       "output": "d622af4cc230a3cc"
     },
     "settings.language.timeFormatHint": {
-      "source": "31492299cbec0cd7",
-      "output": "687d3ba9c72a22d2"
+      "source": "006d9f4f88c0cefa",
+      "output": "8ca1bf70a92835b0"
     },
     "settings.language.timeFormatLegend": {
       "source": "317f0a69e9cc6367",
       "output": "503f312cde03e217"
+    },
+    "settings.language.timeZoneDevice": {
+      "source": "655cf5bb952f8241",
+      "output": "48427d1fe823ce8b"
+    },
+    "settings.language.timeZoneHint": {
+      "source": "bc4fb1db780c15c3",
+      "output": "fd4ddabdc951779e"
+    },
+    "settings.language.timeZoneLegend": {
+      "source": "00507b23a11ba675",
+      "output": "43b228654bb9f7ec"
+    },
+    "settings.language.timeZoneOwn": {
+      "source": "122cfdb29059dd18",
+      "output": "7e955aa29b9a7c39"
+    },
+    "settings.language.timeZonePickerLabel": {
+      "source": "29d2948865f20c8e",
+      "output": "512eb8961dcf735a"
     },
     "settings.providerRouting.chips.add": {
       "source": "bdbf1e35649298c8",
@@ -54097,6 +54209,22 @@
     "shell.paletteCommands.timeFormat.keywords": {
       "source": "2fddfaac667eadf8",
       "output": "afca6bcd2feb3d49"
+    },
+    "shell.paletteCommands.timeZone.device": {
+      "source": "0081def198233973",
+      "output": "ed6ddb626bd4ee04"
+    },
+    "shell.paletteCommands.timeZone.hint": {
+      "source": "56e2496e102d9000",
+      "output": "e7a13ba480ac5fbf"
+    },
+    "shell.paletteCommands.timeZone.keep": {
+      "source": "46f09432dc96dcb9",
+      "output": "1bca1b4b5d840a00"
+    },
+    "shell.paletteCommands.timeZone.keywords": {
+      "source": "39c8d288588c59d1",
+      "output": "bde7ffa73a9a686e"
     },
     "shell.paletteCommands.trashKeywords": {
       "source": "d3008fc851072093",
@@ -72080,6 +72208,34 @@
       "source": "63ba3d4a4264beaa",
       "output": "f78a986056169c52"
     },
+    "features.eigene-zeitzone.details.p1": {
+      "source": "4e0b66d085980e79",
+      "output": "ee7d438b4580b977"
+    },
+    "features.eigene-zeitzone.details.p2": {
+      "source": "64f62e592a40390c",
+      "output": "3a183def40569b5c"
+    },
+    "features.eigene-zeitzone.details.p3": {
+      "source": "76be930f74bcb535",
+      "output": "26438ff8b6da1586"
+    },
+    "features.eigene-zeitzone.details.p4": {
+      "source": "19e2704e81bfd44d",
+      "output": "b09f3a5b8bad8746"
+    },
+    "features.eigene-zeitzone.summary": {
+      "source": "e3a4f324f07ecde2",
+      "output": "9fec57d1a7f1faac"
+    },
+    "features.eigene-zeitzone.title": {
+      "source": "122cfdb29059dd18",
+      "output": "3879fb7c9e2a2a4a"
+    },
+    "features.eigene-zeitzone.where": {
+      "source": "bc7190ade1b187af",
+      "output": "a2c8ba093bf276ec"
+    },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
       "output": "e3f7ad6e3b3bee06"
@@ -74065,8 +74221,8 @@
       "output": "6da116a187bdf3f7"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p2": {
-      "source": "902eb6fbb5d7750b",
-      "output": "d125207a6e7895e1"
+      "source": "7aff037a542f3845",
+      "output": "8cc21f1a68ac5193"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p3": {
       "source": "ffd4d86b7a8bcecb",
@@ -79721,12 +79877,32 @@
       "output": "86b322e76cd62a2f"
     },
     "settings.language.timeFormatHint": {
-      "source": "31492299cbec0cd7",
-      "output": "bc559ddac87b3658"
+      "source": "006d9f4f88c0cefa",
+      "output": "71966fbf5e281925"
     },
     "settings.language.timeFormatLegend": {
       "source": "317f0a69e9cc6367",
       "output": "eef6e93550f264d5"
+    },
+    "settings.language.timeZoneDevice": {
+      "source": "655cf5bb952f8241",
+      "output": "9549764a78d8b7cd"
+    },
+    "settings.language.timeZoneHint": {
+      "source": "bc4fb1db780c15c3",
+      "output": "b59af16945fc41b1"
+    },
+    "settings.language.timeZoneLegend": {
+      "source": "00507b23a11ba675",
+      "output": "d32a29719827bbbc"
+    },
+    "settings.language.timeZoneOwn": {
+      "source": "122cfdb29059dd18",
+      "output": "3879fb7c9e2a2a4a"
+    },
+    "settings.language.timeZonePickerLabel": {
+      "source": "29d2948865f20c8e",
+      "output": "100b33593db6afbc"
     },
     "settings.providerRouting.chips.add": {
       "source": "bdbf1e35649298c8",
@@ -82695,6 +82871,22 @@
     "shell.paletteCommands.timeFormat.keywords": {
       "source": "2fddfaac667eadf8",
       "output": "b215307e0bb91edf"
+    },
+    "shell.paletteCommands.timeZone.device": {
+      "source": "0081def198233973",
+      "output": "cbae2f3d198adc44"
+    },
+    "shell.paletteCommands.timeZone.hint": {
+      "source": "56e2496e102d9000",
+      "output": "5f89ef44e6192639"
+    },
+    "shell.paletteCommands.timeZone.keep": {
+      "source": "46f09432dc96dcb9",
+      "output": "8b0d2381ab02498a"
+    },
+    "shell.paletteCommands.timeZone.keywords": {
+      "source": "39c8d288588c59d1",
+      "output": "f182029ec0d0f999"
     },
     "shell.paletteCommands.trashKeywords": {
       "source": "d3008fc851072093",
@@ -100678,6 +100870,34 @@
       "source": "63ba3d4a4264beaa",
       "output": "cbf40b235743a28c"
     },
+    "features.eigene-zeitzone.details.p1": {
+      "source": "4e0b66d085980e79",
+      "output": "8475e5dbace1314c"
+    },
+    "features.eigene-zeitzone.details.p2": {
+      "source": "64f62e592a40390c",
+      "output": "52bc7828320aa569"
+    },
+    "features.eigene-zeitzone.details.p3": {
+      "source": "76be930f74bcb535",
+      "output": "97ff57adbfd33cdc"
+    },
+    "features.eigene-zeitzone.details.p4": {
+      "source": "19e2704e81bfd44d",
+      "output": "9ffca8c46891dd03"
+    },
+    "features.eigene-zeitzone.summary": {
+      "source": "e3a4f324f07ecde2",
+      "output": "fa1baeefc20e9114"
+    },
+    "features.eigene-zeitzone.title": {
+      "source": "122cfdb29059dd18",
+      "output": "fbd89ed5401f2fc0"
+    },
+    "features.eigene-zeitzone.where": {
+      "source": "bc7190ade1b187af",
+      "output": "338eeb35530329bb"
+    },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
       "output": "ac121ee0d3a77b62"
@@ -102663,8 +102883,8 @@
       "output": "f6030426e19f98a6"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p2": {
-      "source": "902eb6fbb5d7750b",
-      "output": "4ba61d6d400d552c"
+      "source": "7aff037a542f3845",
+      "output": "927527c218616170"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p3": {
       "source": "ffd4d86b7a8bcecb",
@@ -108319,12 +108539,32 @@
       "output": "29f101d6a3d046d2"
     },
     "settings.language.timeFormatHint": {
-      "source": "31492299cbec0cd7",
-      "output": "1dda369ebeec46e2"
+      "source": "006d9f4f88c0cefa",
+      "output": "18649f9459fc3cce"
     },
     "settings.language.timeFormatLegend": {
       "source": "317f0a69e9cc6367",
       "output": "ae89c1f2c1781e29"
+    },
+    "settings.language.timeZoneDevice": {
+      "source": "655cf5bb952f8241",
+      "output": "163aba8cf6a2ed85"
+    },
+    "settings.language.timeZoneHint": {
+      "source": "bc4fb1db780c15c3",
+      "output": "0119d4cc0a45182d"
+    },
+    "settings.language.timeZoneLegend": {
+      "source": "00507b23a11ba675",
+      "output": "fb8bc4e335c4ffdb"
+    },
+    "settings.language.timeZoneOwn": {
+      "source": "122cfdb29059dd18",
+      "output": "fbd89ed5401f2fc0"
+    },
+    "settings.language.timeZonePickerLabel": {
+      "source": "29d2948865f20c8e",
+      "output": "5e90f304d4b93dca"
     },
     "settings.providerRouting.chips.add": {
       "source": "bdbf1e35649298c8",
@@ -111293,6 +111533,22 @@
     "shell.paletteCommands.timeFormat.keywords": {
       "source": "2fddfaac667eadf8",
       "output": "1f89cb28cb7ef32a"
+    },
+    "shell.paletteCommands.timeZone.device": {
+      "source": "0081def198233973",
+      "output": "3dc375435a54bc6d"
+    },
+    "shell.paletteCommands.timeZone.hint": {
+      "source": "56e2496e102d9000",
+      "output": "57e5cbbb32b3a0d4"
+    },
+    "shell.paletteCommands.timeZone.keep": {
+      "source": "46f09432dc96dcb9",
+      "output": "932664d1577e596f"
+    },
+    "shell.paletteCommands.timeZone.keywords": {
+      "source": "39c8d288588c59d1",
+      "output": "0c7c574befa99d7a"
     },
     "shell.paletteCommands.trashKeywords": {
       "source": "d3008fc851072093",
@@ -129276,6 +129532,34 @@
       "source": "63ba3d4a4264beaa",
       "output": "08a69710d3460733"
     },
+    "features.eigene-zeitzone.details.p1": {
+      "source": "4e0b66d085980e79",
+      "output": "0e2a1a5458befe96"
+    },
+    "features.eigene-zeitzone.details.p2": {
+      "source": "64f62e592a40390c",
+      "output": "2f0ebf0609da891e"
+    },
+    "features.eigene-zeitzone.details.p3": {
+      "source": "76be930f74bcb535",
+      "output": "604ca1016ef7aa67"
+    },
+    "features.eigene-zeitzone.details.p4": {
+      "source": "19e2704e81bfd44d",
+      "output": "cf8e91d789674128"
+    },
+    "features.eigene-zeitzone.summary": {
+      "source": "e3a4f324f07ecde2",
+      "output": "6e7729a4f0d16e74"
+    },
+    "features.eigene-zeitzone.title": {
+      "source": "122cfdb29059dd18",
+      "output": "5d873c1c848c22db"
+    },
+    "features.eigene-zeitzone.where": {
+      "source": "bc7190ade1b187af",
+      "output": "1b21ee621f8cbf14"
+    },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
       "output": "5b26811e435612b1"
@@ -131261,8 +131545,8 @@
       "output": "12266ace7c5dd963"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p2": {
-      "source": "902eb6fbb5d7750b",
-      "output": "8692ea852cafa85f"
+      "source": "7aff037a542f3845",
+      "output": "73a1229a28d51a1d"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p3": {
       "source": "ffd4d86b7a8bcecb",
@@ -136917,12 +137201,32 @@
       "output": "dd9bb12605e4fc15"
     },
     "settings.language.timeFormatHint": {
-      "source": "31492299cbec0cd7",
-      "output": "ef39312fc1fa42e2"
+      "source": "006d9f4f88c0cefa",
+      "output": "9379476e7f8a0379"
     },
     "settings.language.timeFormatLegend": {
       "source": "317f0a69e9cc6367",
       "output": "7f45f58e8654aae3"
+    },
+    "settings.language.timeZoneDevice": {
+      "source": "655cf5bb952f8241",
+      "output": "9da661293151683a"
+    },
+    "settings.language.timeZoneHint": {
+      "source": "bc4fb1db780c15c3",
+      "output": "a5572a93c9ac0eaa"
+    },
+    "settings.language.timeZoneLegend": {
+      "source": "00507b23a11ba675",
+      "output": "07175713db139680"
+    },
+    "settings.language.timeZoneOwn": {
+      "source": "122cfdb29059dd18",
+      "output": "5d873c1c848c22db"
+    },
+    "settings.language.timeZonePickerLabel": {
+      "source": "29d2948865f20c8e",
+      "output": "ad4dd564d93282cd"
     },
     "settings.providerRouting.chips.add": {
       "source": "bdbf1e35649298c8",
@@ -139891,6 +140195,22 @@
     "shell.paletteCommands.timeFormat.keywords": {
       "source": "2fddfaac667eadf8",
       "output": "de94f8e569a811f7"
+    },
+    "shell.paletteCommands.timeZone.device": {
+      "source": "0081def198233973",
+      "output": "47cbc5fb5c7d4b15"
+    },
+    "shell.paletteCommands.timeZone.hint": {
+      "source": "56e2496e102d9000",
+      "output": "14b5cab44361344a"
+    },
+    "shell.paletteCommands.timeZone.keep": {
+      "source": "46f09432dc96dcb9",
+      "output": "2749276a1de45c57"
+    },
+    "shell.paletteCommands.timeZone.keywords": {
+      "source": "39c8d288588c59d1",
+      "output": "13b04cde659f13ea"
     },
     "shell.paletteCommands.trashKeywords": {
       "source": "d3008fc851072093",
@@ -157874,6 +158194,34 @@
       "source": "63ba3d4a4264beaa",
       "output": "7bd6e55849957e1e"
     },
+    "features.eigene-zeitzone.details.p1": {
+      "source": "4e0b66d085980e79",
+      "output": "1f4baa9511b8e546"
+    },
+    "features.eigene-zeitzone.details.p2": {
+      "source": "64f62e592a40390c",
+      "output": "8be204e4817595f6"
+    },
+    "features.eigene-zeitzone.details.p3": {
+      "source": "76be930f74bcb535",
+      "output": "ee4171e5033169fd"
+    },
+    "features.eigene-zeitzone.details.p4": {
+      "source": "19e2704e81bfd44d",
+      "output": "71fbc6cc1ce1a943"
+    },
+    "features.eigene-zeitzone.summary": {
+      "source": "e3a4f324f07ecde2",
+      "output": "df29edbfa72200a4"
+    },
+    "features.eigene-zeitzone.title": {
+      "source": "122cfdb29059dd18",
+      "output": "3d4fec34f26b087d"
+    },
+    "features.eigene-zeitzone.where": {
+      "source": "bc7190ade1b187af",
+      "output": "8757c1086e946bef"
+    },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
       "output": "d1f18549dc62943c"
@@ -159859,8 +160207,8 @@
       "output": "813052165646fc4a"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p2": {
-      "source": "902eb6fbb5d7750b",
-      "output": "d2b51d55d1f93509"
+      "source": "7aff037a542f3845",
+      "output": "7c03c70741027f2e"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p3": {
       "source": "ffd4d86b7a8bcecb",
@@ -165515,12 +165863,32 @@
       "output": "a819c37bf78026ea"
     },
     "settings.language.timeFormatHint": {
-      "source": "31492299cbec0cd7",
-      "output": "358926e6a6f56864"
+      "source": "006d9f4f88c0cefa",
+      "output": "79e77900fdf81206"
     },
     "settings.language.timeFormatLegend": {
       "source": "317f0a69e9cc6367",
       "output": "5d8cc42fc574aa8f"
+    },
+    "settings.language.timeZoneDevice": {
+      "source": "655cf5bb952f8241",
+      "output": "11167c5c5c09f6f9"
+    },
+    "settings.language.timeZoneHint": {
+      "source": "bc4fb1db780c15c3",
+      "output": "4ad8539b6008e668"
+    },
+    "settings.language.timeZoneLegend": {
+      "source": "00507b23a11ba675",
+      "output": "6135eda1faf28299"
+    },
+    "settings.language.timeZoneOwn": {
+      "source": "122cfdb29059dd18",
+      "output": "3d4fec34f26b087d"
+    },
+    "settings.language.timeZonePickerLabel": {
+      "source": "29d2948865f20c8e",
+      "output": "fb5b59cdb0eb7daf"
     },
     "settings.providerRouting.chips.add": {
       "source": "bdbf1e35649298c8",
@@ -168489,6 +168857,22 @@
     "shell.paletteCommands.timeFormat.keywords": {
       "source": "2fddfaac667eadf8",
       "output": "4585c482c035c3e0"
+    },
+    "shell.paletteCommands.timeZone.device": {
+      "source": "0081def198233973",
+      "output": "839bca695e698ce5"
+    },
+    "shell.paletteCommands.timeZone.hint": {
+      "source": "56e2496e102d9000",
+      "output": "d1dc37c0683ad734"
+    },
+    "shell.paletteCommands.timeZone.keep": {
+      "source": "46f09432dc96dcb9",
+      "output": "73b4cb3dc3ac4a5b"
+    },
+    "shell.paletteCommands.timeZone.keywords": {
+      "source": "39c8d288588c59d1",
+      "output": "a9c92240cfeffbe4"
     },
     "shell.paletteCommands.trashKeywords": {
       "source": "d3008fc851072093",
@@ -186472,6 +186856,34 @@
       "source": "63ba3d4a4264beaa",
       "output": "eb95412eba8ac55c"
     },
+    "features.eigene-zeitzone.details.p1": {
+      "source": "4e0b66d085980e79",
+      "output": "87acf1ced2bbb382"
+    },
+    "features.eigene-zeitzone.details.p2": {
+      "source": "64f62e592a40390c",
+      "output": "85e672dff474e450"
+    },
+    "features.eigene-zeitzone.details.p3": {
+      "source": "76be930f74bcb535",
+      "output": "fb9647a49fa2f43f"
+    },
+    "features.eigene-zeitzone.details.p4": {
+      "source": "19e2704e81bfd44d",
+      "output": "0b50c0a91fbba42a"
+    },
+    "features.eigene-zeitzone.summary": {
+      "source": "e3a4f324f07ecde2",
+      "output": "a20f3bc7e79b43c7"
+    },
+    "features.eigene-zeitzone.title": {
+      "source": "122cfdb29059dd18",
+      "output": "9f2b6e900f515ae2"
+    },
+    "features.eigene-zeitzone.where": {
+      "source": "bc7190ade1b187af",
+      "output": "1ff95ef927aae0e0"
+    },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
       "output": "e81509f9619b56d5"
@@ -188457,8 +188869,8 @@
       "output": "e781691e7332f04e"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p2": {
-      "source": "902eb6fbb5d7750b",
-      "output": "8a70c60a9fe02584"
+      "source": "7aff037a542f3845",
+      "output": "cf3f107c2635abf1"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p3": {
       "source": "ffd4d86b7a8bcecb",
@@ -194113,12 +194525,32 @@
       "output": "b8f0bd5b14e36805"
     },
     "settings.language.timeFormatHint": {
-      "source": "31492299cbec0cd7",
-      "output": "0f2a3245c9ffb500"
+      "source": "006d9f4f88c0cefa",
+      "output": "92338ceb9bac1804"
     },
     "settings.language.timeFormatLegend": {
       "source": "317f0a69e9cc6367",
       "output": "9e7e28fffd0d3aee"
+    },
+    "settings.language.timeZoneDevice": {
+      "source": "655cf5bb952f8241",
+      "output": "72acffa4c1426826"
+    },
+    "settings.language.timeZoneHint": {
+      "source": "bc4fb1db780c15c3",
+      "output": "c8aa75ce6596b62d"
+    },
+    "settings.language.timeZoneLegend": {
+      "source": "00507b23a11ba675",
+      "output": "e87f8d91b2b2724b"
+    },
+    "settings.language.timeZoneOwn": {
+      "source": "122cfdb29059dd18",
+      "output": "a5daadb2e219073e"
+    },
+    "settings.language.timeZonePickerLabel": {
+      "source": "29d2948865f20c8e",
+      "output": "c6c58300fc8cf24f"
     },
     "settings.providerRouting.chips.add": {
       "source": "bdbf1e35649298c8",
@@ -197087,6 +197519,22 @@
     "shell.paletteCommands.timeFormat.keywords": {
       "source": "2fddfaac667eadf8",
       "output": "56f29b827de4fd44"
+    },
+    "shell.paletteCommands.timeZone.device": {
+      "source": "0081def198233973",
+      "output": "cf7fa8b02eedeab9"
+    },
+    "shell.paletteCommands.timeZone.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8bc2aceb9451cc2a"
+    },
+    "shell.paletteCommands.timeZone.keep": {
+      "source": "46f09432dc96dcb9",
+      "output": "8263864a6c035f95"
+    },
+    "shell.paletteCommands.timeZone.keywords": {
+      "source": "39c8d288588c59d1",
+      "output": "79528b9239de3f44"
     },
     "shell.paletteCommands.trashKeywords": {
       "source": "d3008fc851072093",

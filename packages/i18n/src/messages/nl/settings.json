@@ -82,7 +82,12 @@
     "timeFormatAuto": "Volgens de taal ({example})",
     "timeFormat24h": "24 uur ({example})",
     "timeFormat12h": "12 uur ({example})",
-    "timeFormatHint": "Geldt voor elke tijd in eXocortex, ook in databases en in de agenda. Een datum zonder tijd blijft zoals hij is. Tijden worden weergegeven in de tijdzone van je apparaat, momenteel {zone}."
+    "timeFormatHint": "Geldt voor elke tijd in eXocortex, ook in databases en in de agenda. Een datum zonder tijd blijft zoals hij is.",
+    "timeZoneLegend": "Tijdzone",
+    "timeZoneDevice": "Zoals het apparaat ({zone})",
+    "timeZoneOwn": "Eigen tijdzone",
+    "timeZonePickerLabel": "Eigen tijdzone kiezen",
+    "timeZoneHint": "In deze tijdzone toont eXocortex elke tijd, op elk van je apparaten, en vermeldt tijden in e-mails en pushmeldingen aan jou. „Zoals het apparaat” volgt het apparaat waarop je op dat moment actief bent. Opgeslagen tijdstippen veranderen hierdoor niet."
   },
   "chat": {
     "scrollLegend": "Terwijl een antwoord wordt gegenereerd",

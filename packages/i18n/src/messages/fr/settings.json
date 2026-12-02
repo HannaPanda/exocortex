@@ -82,7 +82,12 @@
     "timeFormatAuto": "Identique à la langue ({example})",
     "timeFormat24h": "24 heures ({example})",
     "timeFormat12h": "12 heures ({example})",
-    "timeFormatHint": "S’applique à toutes les heures dans eXocortex, y compris dans les bases de données et l’agenda. Une date sans heure reste inchangée. Les heures s’affichent dans le fuseau horaire de ton appareil, actuellement {zone}."
+    "timeFormatHint": "S’applique à toutes les heures dans eXocortex, y compris dans les bases de données et le calendrier. Une date sans heure reste telle quelle.",
+    "timeZoneLegend": "Fuseau horaire",
+    "timeZoneDevice": "Comme l’appareil ({zone})",
+    "timeZoneOwn": "Fuseau horaire personnalisé",
+    "timeZonePickerLabel": "Choisir son propre fuseau horaire",
+    "timeZoneHint": "eXocortex affiche toutes les heures dans ce fuseau horaire, sur chacun de tes appareils, et indique les heures dans les e-mails et les notifications push qui te sont envoyés. « Comme l’appareil » s’adapte à l’appareil que tu utilises actuellement. Les dates et heures enregistrées ne sont pas modifiées pour autant."
   },
   "chat": {
     "scrollLegend": "Pendant qu’une réponse se génère",

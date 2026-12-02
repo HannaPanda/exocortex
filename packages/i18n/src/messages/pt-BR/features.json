@@ -16,8 +16,19 @@
     "summary": "O eXocortex exibe cada horário conforme o seu idioma: em alemão 14:30, em inglês 2:30 PM. Em Configurações → Idioma e horário, você pode definir para que os horários sempre apareçam em 24 ou sempre em 12 horas, independentemente do idioma.",
     "details": {
       "p1": "A opção se aplica a qualquer lugar onde haja um horário: em bancos de dados (inclusive em intervalos de tempo e no calendário), em comentários, no histórico e nas configurações. O campo onde você digita um horário também segue essa preferência. Você pode digitar 14:30, 1430, 2:30 pm ou apenas 9, e avançar em intervalos de 15 minutos com as teclas de seta (com Shift, de hora em hora).",
-      "p2": "Os horários são exibidos no fuso horário do seu dispositivo. Um momento no tempo é sempre salvo de forma inequívoca em UTC; assim, alguém em outro fuso horário vê o mesmo compromisso no seu próprio horário local. Uma data sem horário, como um evento de dia inteiro, nunca é deslocada.",
+      "p2": "Os horários são exibidos no fuso horário do seu dispositivo ou no seu próprio fuso horário, caso você tenha escolhido um. Um momento é sempre salvo de forma inequívoca em UTC, de modo que alguém em outro fuso horário vê o mesmo compromisso no seu próprio horário local. Uma data sem horário, como um compromisso de dia inteiro, nunca é deslocada.",
       "p3": "Essa escolha pertence à sua conta e vale para qualquer dispositivo. Você também pode alterná-la com Strg + K („Exibir horário em 24 horas”). Agentes leem e definem essa configuração por meio de exo_me_preferences e exo_me_preferences_set, como timeFormat (auto, 24h ou 12h)."
+    },
+    "where": "Configurações, Idioma e horário. Também na paleta de comandos."
+  },
+  "eigene-zeitzone": {
+    "title": "Fuso horário próprio",
+    "summary": "Os horários seguem o fuso horário do seu dispositivo. Em Configurações → Idioma e horário, você pode definir um fuso horário próprio para a sua conta, para evitar que seus compromissos mudem de horário durante viagens ou para acompanhar a hora de outro local.",
+    "details": {
+      "p1": "Você busca o fuso horário em uma lista por local ou identificador, como „Berlin“ ou „America/New_York“. Ele é válido em todos os seus dispositivos para qualquer horário no eXocortex: em bancos de dados e seus campos de entrada, no calendário, no histórico e na atividade. „Igual ao dispositivo“ é o padrão e segue o dispositivo em que você está no momento.",
+      "p2": "E-mails e notificações push enviados a você também exibem os horários no seu fuso horário, como o lembrete de um compromisso ou a mensagem informando que uma automação falhou. O momento em que um lembrete chega continua seguindo o calendário do espaço de trabalho.",
+      "p3": "Cada momento é salvo de forma inequívoca em UTC; o fuso horário altera apenas como ele é exibido para você. Uma data sem horário nunca é deslocada.",
+      "p4": "Com Strg + K, você fixa o fuso horário do seu dispositivo na sua conta ou volta para „Igual ao dispositivo“. Agentes leem e definem o fuso através de exo_me_preferences e exo_me_preferences_set, como timeZone (um fuso horário IANA ou null para o dispositivo)."
     },
     "where": "Configurações, Idioma e horário. Também na paleta de comandos."
   },

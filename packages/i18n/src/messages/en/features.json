@@ -16,8 +16,19 @@
     "summary": "eXocortex formats every time the way your language does: in German 14:30, in English 2:30 PM. Under Settings → Language and time, you can specify instead that times always appear in 24-hour or always in 12-hour format, regardless of the language.",
     "details": {
       "p1": "Your choice applies everywhere a time appears: in databases (including date ranges and the calendar), in comments, in history, and in settings. The field where you type a time follows it too. You can enter 14:30, 1430, 2:30 pm, or just 9 there, and use the arrow keys to jump in 15-minute steps (with Shift in whole hours).",
-      "p2": "Times appear in your device’s time zone. A point in time is always saved unambiguously in UTC, so someone in another time zone sees the same event at their own local time. A date without a time, such as an all-day event, is never shifted.",
+      "p2": "Times appear in your device’s time zone, or in your own if you have chosen one. A point in time is always stored unambiguously in UTC, which is why someone in another time zone sees the same event at their own local time. A date without a time, such as an all-day event, is never shifted.",
       "p3": "Your choice belongs to your account and applies across every device. You can also toggle it with Strg+K (“Show times in 24-hour format”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as timeFormat (auto, 24h, or 12h)."
+    },
+    "where": "Settings, Language and time. Also in the command palette."
+  },
+  "eigene-zeitzone": {
+    "title": "Custom time zone",
+    "summary": "Times are based on your device’s time zone. Under Settings → Language and time, you can set a custom time zone for your account instead—for example, so events don’t shift while traveling, or so you can read the time of another location.",
+    "details": {
+      "p1": "You search for the time zone in a list by location or identifier, such as “Berlin” or “America/New_York”. It applies on all of your devices to every time in eXocortex: in databases and their input fields, in the calendar, in history, and in activity. “Match device” is the default and follows the device you are currently on.",
+      "p2": "Emails and push notifications sent to you also state times in your time zone, such as an event reminder or a notification that an automation has failed. When a reminder arrives continues to follow the workspace’s calendar.",
+      "p3": "Every point in time is stored unambiguously in UTC; the time zone only changes how it is displayed to you. A date without a time is never shifted.",
+      "p4": "Press Strg+K to pin your device’s time zone to your account or return to “Match device”. Agents read and set it via exo_me_preferences and exo_me_preferences_set, as timeZone (an IANA time zone or null for the device)."
     },
     "where": "Settings, Language and time. Also in the command palette."
   },

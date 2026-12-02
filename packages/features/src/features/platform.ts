@@ -112,6 +112,14 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     ui: { path: '/arbeitsbereich?einstellungen=language' },
   }),
   defineFeature({
+    id: 'eigene-zeitzone',
+    area: 'hilfe',
+    since: '2026-12-02',
+    references: ['#328', 'ADR-062'],
+    ui: { path: '/arbeitsbereich?einstellungen=language' },
+    shortcuts: ['Strg+K, dann „Zeitzone“'],
+  }),
+  defineFeature({
     id: 'verbindungen',
     area: 'agenten',
     since: '2026-08-12',

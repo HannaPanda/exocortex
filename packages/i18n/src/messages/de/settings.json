@@ -82,7 +82,12 @@
     "timeFormatAuto": "Wie die Sprache ({example})",
     "timeFormat24h": "24 Stunden ({example})",
     "timeFormat12h": "12 Stunden ({example})",
-    "timeFormatHint": "Gilt für jede Uhrzeit in eXocortex, auch in Datenbanken und im Kalender. Ein Datum ohne Uhrzeit bleibt, wie es ist. Uhrzeiten stehen in der Zeitzone deines Geräts, gerade {zone}."
+    "timeFormatHint": "Gilt für jede Uhrzeit in eXocortex, auch in Datenbanken und im Kalender. Ein Datum ohne Uhrzeit bleibt, wie es ist.",
+    "timeZoneLegend": "Zeitzone",
+    "timeZoneDevice": "Wie das Gerät ({zone})",
+    "timeZoneOwn": "Eigene Zeitzone",
+    "timeZonePickerLabel": "Eigene Zeitzone wählen",
+    "timeZoneHint": "In dieser Zeitzone zeigt eXocortex jede Uhrzeit, auf jedem deiner Geräte, und nennt Zeiten in Mails und Push-Benachrichtigungen an dich. „Wie das Gerät“ folgt dem Gerät, auf dem du gerade bist. Gespeicherte Zeitpunkte ändern sich dadurch nicht."
   },
   "chat": {
     "scrollLegend": "Während eine Antwort entsteht",

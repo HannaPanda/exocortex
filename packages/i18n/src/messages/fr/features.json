@@ -16,8 +16,19 @@
     "summary": "eXocortex affiche chaque heure selon les conventions de ta langue : 14:30 en français, 2:30 PM en anglais. Sous Paramètres → Langue et heure, tu peux choisir à la place d’afficher toujours les heures au format 24 h ou 12 h, quelle que soit la langue.",
     "details": {
       "p1": "Ce choix s’applique partout où figure une heure : dans les bases de données (y compris pour les plages horaires et dans le calendrier), dans les commentaires, dans l’historique et dans les paramètres. Le champ où tu saisis une heure s’y conforme également. Tu peux y taper 14:30, 1430, 2:30 pm ou simplement 9 ; les touches fléchées permettent d’avancer par quart d’heure (ou d’heure en heure avec Maj).",
-      "p2": "Les heures s’affichent dans le fuseau horaire de ton appareil. Une date et heure précise est toujours enregistrée sans ambiguïté en UTC, si bien qu’une personne située dans un autre fuseau horaire verra le même événement à sa propre heure locale. Une date sans heure, comme un événement sur toute la journée, n’est jamais décalée.",
+      "p2": "Les heures s’affichent dans le fuseau horaire de ton appareil, ou dans le tien si tu en as choisi un. Les moments précis sont toujours enregistrés sans ambiguïté en UTC ; une personne dans un autre fuseau horaire voit donc le même rendez-vous à sa propre heure locale. Une date sans heure, comme un événement sur toute la journée, n’est jamais décalée.",
       "p3": "Ce choix est lié à ton compte et s’applique sur chaque appareil. Tu peux aussi en changer via Strg + K (« Afficher l’heure au format 24 heures »). Les agents le consultent et le modifient via exo_me_preferences et exo_me_preferences_set, sous la clé timeFormat (auto, 24h ou 12h)."
+    },
+    "where": "Paramètres, Langue et heure. Également dans la palette de commandes."
+  },
+  "eigene-zeitzone": {
+    "title": "Fuseau horaire personnalisé",
+    "summary": "Les heures s’adaptent au fuseau horaire de ton appareil. Dans Paramètres → Langue et heure, tu peux plutôt définir un fuseau horaire spécifique pour ton compte, par exemple pour éviter que tes rendez-vous ne se décalent en voyage, ou pour consulter l’heure d’un autre endroit.",
+    "details": {
+      "p1": "Tu cherches le fuseau horaire dans une liste par lieu ou par identifiant, par exemple « Berlin » ou « America/New_York ». Il s’applique sur chacun de tes appareils pour toutes les heures dans eXocortex : dans les bases de données et leurs champs de saisie, dans le calendrier, dans l’historique et dans l’activité. « Comme l’appareil » est la valeur par défaut et suit l’appareil sur lequel tu te trouves.",
+      "p2": "Les e-mails et les notifications push qui te sont envoyés indiquent aussi les heures dans ton fuseau horaire, par exemple le rappel d’un rendez-vous ou l’avis d’échec d’une automatisation. Le moment d’envoi d’un rappel continue de dépendre du calendrier de l’espace de travail.",
+      "p3": "Chaque instant précis est enregistré sans ambiguïté en UTC, le fuseau horaire modifie seulement la façon dont il t’est présenté. Une date sans heure n’est jamais décalée.",
+      "p4": "Avec Strg + K, tu peux figer le fuseau horaire de ton appareil pour ton compte ou revenir à « Comme l’appareil ». Les agents le lisent et le modifient via exo_me_preferences et exo_me_preferences_set, sous la clé timeZone (un fuseau IANA ou null pour l’appareil)."
     },
     "where": "Paramètres, Langue et heure. Également dans la palette de commandes."
   },

@@ -259,6 +259,12 @@
       "hint": "Vale per il tuo account",
       "keywords": "ora orario formato ora 24 ore 12 ore am pm mattina pomeriggio orologio formato impostazioni"
     },
+    "timeZone": {
+      "keep": "Mantieni il fuso orario {zone} per il tuo account",
+      "device": "Usa di nuovo il fuso orario del dispositivo ({zone})",
+      "hint": "Vale per il tuo account",
+      "keywords": "fuso orario zona fuso viaggio viaggi estero ora orario dispositivo utc gmt impostazioni"
+    },
     "contextOpen": "Apri pannello contestuale",
     "contextOpenPlaceholder": "Quale scheda?",
     "contextOpenKeywords": "contesto pannello contestuale scheda tab pannello barra laterale destra",

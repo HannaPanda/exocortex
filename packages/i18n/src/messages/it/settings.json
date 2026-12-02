@@ -82,7 +82,12 @@
     "timeFormatAuto": "Come la lingua ({example})",
     "timeFormat24h": "24 ore ({example})",
     "timeFormat12h": "12 ore ({example})",
-    "timeFormatHint": "Vale per tutti gli orari in eXocortex, compresi i database e il calendario. Le date senza orario non subiscono modifiche. Gli orari sono mostrati nel fuso orario del tuo dispositivo, attualmente {zone}."
+    "timeFormatHint": "Vale per qualsiasi orario in eXocortex, anche nei database e nel calendario. Una data senza orario rimane invariata.",
+    "timeZoneLegend": "Fuso orario",
+    "timeZoneDevice": "Come il dispositivo ({zone})",
+    "timeZoneOwn": "Fuso orario personalizzato",
+    "timeZonePickerLabel": "Scegli il tuo fuso orario",
+    "timeZoneHint": "eXocortex mostra ogni orario in questo fuso orario, su tutti i tuoi dispositivi, e lo usa per indicare le ore nelle email e nelle notifiche push che ricevi. «Come il dispositivo» segue il dispositivo che stai usando al momento. Gli orari salvati non vengono modificati."
   },
   "chat": {
     "scrollLegend": "Mentre viene generata una risposta",

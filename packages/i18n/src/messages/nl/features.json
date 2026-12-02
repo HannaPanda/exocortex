@@ -16,8 +16,19 @@
     "summary": "eXocortex schrijft elke tijd zoals jouw taal dat doet: in het Nederlands 14:30, in het Engels 2:30 PM. Onder Instellingen → Taal en tijd stel je in plaats daarvan in dat tijden altijd met 24 of altijd met 12 uur worden weergegeven, ongeacht de taal.",
     "details": {
       "p1": "Deze keuze geldt overal waar een tijd staat: in databases (ook in perioden en in de kalender), in reacties, in de geschiedenis en in de instellingen. Ook het veld waarin je een tijd typt, volgt deze instelling. Je kunt daar 14:30, 1430, 2:30 pm of gewoon 9 invoeren; met de pijltjestoetsen spring je in kwartieren vooruit of achteruit (met Shift in hele uren).",
-      "p2": "Tijden worden weergegeven in de tijdzone van je apparaat. Een tijdstip wordt altijd eenduidig in UTC opgeslagen, waardoor iemand in een andere tijdzone dezelfde afspraak op diens eigen lokale tijd ziet. Een datum zonder tijd, zoals een activiteit die de hele dag duurt, verschuift nooit.",
+      "p2": "Tijden worden weergegeven in de tijdzone van je apparaat, of in je eigen tijdzone als je er een hebt gekozen. Een tijdstip wordt altijd eenduidig in UTC opgeslagen, waardoor iemand in een andere tijdzone dezelfde afspraak op hun eigen tijd ziet. Een datum zonder tijd, zoals een afspraak die de hele dag duurt, verschuift nooit.",
       "p3": "De keuze hoort bij je account en geldt op elk apparaat. Met Strg + K wissel je deze instelling ook („Tijd met 24 uur weergeven”). Agents lezen en wijzigen dit via exo_me_preferences en exo_me_preferences_set, als timeFormat (auto, 24h of 12h)."
+    },
+    "where": "Instellingen, Taal en tijd. Ook in het opdrachtpalet."
+  },
+  "eigene-zeitzone": {
+    "title": "Eigen tijdzone",
+    "summary": "Tijden worden afgestemd op de tijdzone van je apparaat. Onder Instellingen → Taal en tijd kun je in plaats daarvan een eigen tijdzone voor je account instellen, bijvoorbeeld zodat tijdens het reizen niet elke afspraak verschuift, of zodat je de tijd van een andere plek ziet.",
+    "details": {
+      "p1": "Je zoekt de tijdzone in een lijst op plaats of identificatie, zoals „Berlijn” of „America/New_York”. Deze geldt op al je apparaten voor elke tijd in eXocortex: in databases en hun invoervelden, in de agenda, in de geschiedenis en in de activiteit. „Zoals het apparaat” is de standaard en volgt het apparaat waarop je op dat moment werkt.",
+      "p2": "E-mails en pushmeldingen aan jou vermelden tijden ook in jouw tijdzone, zoals de herinnering voor een afspraak of het bericht dat een automatisering is mislukt. Wanneer een herinnering verschijnt, blijft afhangen van de agenda van de werkruimte.",
+      "p3": "Elk tijdstip wordt eenduidig opgeslagen in UTC; de tijdzone verandert alleen hoe het aan jou wordt getoond. Een datum zonder tijd verschuift nooit.",
+      "p4": "Met Strg + K stel je de tijdzone van je apparaat vast voor je account of keer je terug naar „Zoals het apparaat”. Agents lezen en wijzigen deze via exo_me_preferences en exo_me_preferences_set, als timeZone (een IANA-tijdzone of null voor het apparaat)."
     },
     "where": "Instellingen, Taal en tijd. Ook in het opdrachtpalet."
   },

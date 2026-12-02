@@ -82,7 +82,12 @@
     "timeFormatAuto": "Same as language ({example})",
     "timeFormat24h": "24 hours ({example})",
     "timeFormat12h": "12 hours ({example})",
-    "timeFormatHint": "Applies to every time in eXocortex, including in databases and in the calendar. A date without a time stays as it is. Times are shown in your device’s time zone, currently {zone}."
+    "timeFormatHint": "Applies to every time in eXocortex, including in databases and the calendar. A date without a time stays as it is.",
+    "timeZoneLegend": "Time zone",
+    "timeZoneDevice": "Same as device ({zone})",
+    "timeZoneOwn": "Custom time zone",
+    "timeZonePickerLabel": "Choose custom time zone",
+    "timeZoneHint": "eXocortex shows every time in this time zone across all your devices, and uses it for times mentioned in emails and push notifications sent to you. “Same as device” follows the device you are currently on. Saved timestamps do not change."
   },
   "chat": {
     "scrollLegend": "While a response is generating",

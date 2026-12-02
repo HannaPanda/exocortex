@@ -259,6 +259,12 @@
       "hint": "Gilt für dein Konto",
       "keywords": "uhrzeit zeit zeitformat 24 stunden 12 stunden am pm vormittag nachmittag uhr format einstellungen"
     },
+    "timeZone": {
+      "keep": "Zeitzone {zone} für dein Konto festhalten",
+      "device": "Zeitzone wieder wie das Gerät ({zone})",
+      "hint": "Gilt für dein Konto",
+      "keywords": "zeitzone zone zeitverschiebung reise reisen ausland uhrzeit gerät utc gmt einstellungen"
+    },
     "contextOpen": "Kontextbereich öffnen",
     "contextOpenPlaceholder": "Welcher Reiter?",
     "contextOpenKeywords": "kontext kontextbereich reiter tab panel seitenleiste rechts",

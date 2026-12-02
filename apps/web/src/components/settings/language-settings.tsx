@@ -28,6 +28,7 @@ import { useSetUserPreferences, useUserPreferences } from '@/lib/api/preferences
 import { clearLocaleCookie, writeLocaleCookie } from '@/lib/locale-cookie';
 
 import { TimeFormatField } from './time-format-field';
+import { TimeZoneField } from './time-zone-field';
 
 /** The select's value for "no choice of my own". Not a locale, never sent. */
 const FOLLOW_BROWSER = 'browser';
@@ -42,9 +43,9 @@ function browserLanguageName(): string {
 const noSubscription = () => () => {};
 
 /**
- * The interface language of this account (issue #98, ADR-062), and the clock
+ * The interface language of this account (issue #98, ADR-062), the clock
  * its times are written on (issue #255), because the second follows the first
- * until a person chooses otherwise.
+ * until a person chooses otherwise, and the zone they are read in (issue #328).
  *
  * One select rather than a list of radio buttons: nine entries are a scan,
  * and each language is named in its own words so a person who landed in the
@@ -127,6 +128,7 @@ export function LanguageSettings() {
             ) : null}
           </div>
           <TimeFormatField onFailed={() => setFailed(true)} />
+          <TimeZoneField onFailed={() => setFailed(true)} />
         </div>
       )}
     </div>

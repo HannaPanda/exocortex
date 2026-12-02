@@ -1,6 +1,6 @@
 'use client';
 
-import { useLocale, useTimeZone, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import { TIME_FORMATS, type TimeFormat } from '@exocortex/contracts';
@@ -30,13 +30,11 @@ const SAMPLE = '14:30';
  * Each option carries its own example in the interface language, so the
  * choice is read rather than imagined: "Wie die Sprache (14:30)" says what
  * `auto` means today, and changes its example when the language changes.
- * The zone is named underneath, because "which clock" and "which zone" are
- * the two questions a wrong-looking time raises, and the zone is the device's.
+ * The zone has its own field below it (issue #328).
  */
 export function TimeFormatField({ onFailed }: { onFailed: () => void }) {
   const t = useTranslations('settings.language');
   const locale = useLocale();
-  const timeZone = useTimeZone();
   const preference = useTimeFormatPreference();
 
   const labelOf = (format: TimeFormat) => {
@@ -66,9 +64,7 @@ export function TimeFormatField({ onFailed }: { onFailed: () => void }) {
           ))}
         </SelectContent>
       </Select>
-      <p className="max-w-measure text-xs text-muted-foreground">
-        {t('timeFormatHint', { zone: timeZone ?? '' })}
-      </p>
+      <p className="max-w-measure text-xs text-muted-foreground">{t('timeFormatHint')}</p>
     </div>
   );
 }

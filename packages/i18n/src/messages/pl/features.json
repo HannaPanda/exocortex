@@ -16,10 +16,21 @@
     "summary": "eXocortex zapisuje każdą godzinę zgodnie z twoim językiem: po niemiecku 14:30, po angielsku 2:30 PM. W sekcji Ustawienia → Język i godzina możesz zamiast tego ustalić, aby godziny zawsze wyświetlały się w formacie 24- lub 12-godzinnym, niezależnie od języka.",
     "details": {
       "p1": "Wybór ten obowiązuje wszędzie tam, gdzie pojawia się godzina: w bazach danych (również w przedziałach czasowych i w kalendarzu), w komentarzach, w historii i w ustawieniach. Stosuje się do niego także pole, w którym wpisujesz godzinę. Możesz tam wpisać 14:30, 1430, 2:30 pm lub po prostu 9; klawisze strzałek pozwalają przeskakiwać o kwadrans (z klawiszem Shift o pełne godziny).",
-      "p2": "Godziny są wyświetlane w strefie czasowej twojego urządzenia. Dokładny punkt w czasie jest zawsze zapisywany jednoznacznie w UTC, dlatego osoba w innej strefie czasowej widzi to samo wydarzenie w swoim lokalnym czasie. Data bez godziny, na przykład całodzienne wydarzenie, nigdy nie jest przesuwana.",
+      "p2": "Godziny są wyświetlane w strefie czasowej twojego urządzenia lub w twojej własnej, jeśli została wybrana. Każdy punkt w czasie jest zawsze zapisywany jednoznacznie w UTC, dlatego osoba w innej strefie czasowej widzi to samo wydarzenie w swoim lokalnym czasie. Data bez godziny, na przykład wydarzenie całodniowe, nigdy nie ulega przesunięciu.",
       "p3": "Wybór ten jest powiązany z twoim kontem i działa na każdym urządzeniu. Możesz go również zmienić za pomocą Strg + K („Używaj 24-godzinnego formatu czasu”). Agenci odczytują i ustawiają go za pomocą exo_me_preferences i exo_me_preferences_set, jako timeFormat (auto, 24h lub 12h)."
     },
     "where": "Ustawienia, Język i godzina. Dodatkowo w palecie poleceń."
+  },
+  "eigene-zeitzone": {
+    "title": "Własna strefa czasowa",
+    "summary": "Godziny domyślnie dostosowują się do strefy czasowej twojego urządzenia. W sekcji Ustawienia → Język i czas możesz zamiast tego ustawić stałą strefę czasową dla swojego konta – na przykład po to, aby podczas podróży terminy nie przesuwały się, lub aby widzieć czas z innej lokalizacji.",
+    "details": {
+      "p1": "Strefę czasową wyszukasz na liście według miejscowości lub identyfikatora, na przykład „Berlin” lub „America/New_York”. Obowiązuje ona na każdym twoim urządzeniu dla wszystkich godzin w eXocortex: w bazach danych i ich polach wprowadzania, w kalendarzu, w historii oraz w aktywności. Opcja „Taka jak w urządzeniu” jest domyślna i podąża za urządzeniem, z którego aktualnie korzystasz.",
+      "p2": "Wiadomości e-mail oraz powiadomienia push wysyłane do ciebie również podają godziny w twojej strefie czasowej, na przykład przypomnienie o terminie lub informację o niepowodzeniu automatyzacji. To, kiedy przypomnienie nadejdzie, nadal zależy od kalendarza obszaru roboczego.",
+      "p3": "Każdy punkt w czasie jest zapisywany jednoznacznie w UTC – strefa czasowa zmienia jedynie sposób jego wyświetlania. Data bez godziny nigdy nie ulega przesunięciu.",
+      "p4": "Za pomocą Strg + K możesz zapisać strefę czasową swojego urządzenia na stałe dla konta lub powrócić do opcji „Taka jak w urządzeniu”. Agenci odczytują i ustawiają ją przez exo_me_preferences oraz exo_me_preferences_set jako timeZone (strefa czasowa IANA lub null dla urządzenia)."
+    },
+    "where": "Ustawienia, Język i czas. Także w palecie poleceń."
   },
   "funktionsuebersicht": {
     "title": "Ten przegląd i nowości od twojej ostatniej wizyty",

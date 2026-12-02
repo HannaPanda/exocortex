@@ -259,6 +259,12 @@
       "hint": "Geldt voor je account",
       "keywords": "tijd tijdnotatie tijdsindeling 24 uur 12 uur am pm ochtend middag klok notatie instellingen"
     },
+    "timeZone": {
+      "keep": "Tijdzone {zone} voor je account behouden",
+      "device": "Tijdzone weer zoals het apparaat ({zone})",
+      "hint": "Geldt voor je account",
+      "keywords": "tijdzone zone tijdsverschil reis reizen buitenland klok tijd apparaat utc gmt instellingen"
+    },
     "contextOpen": "Contextpaneel openen",
     "contextOpenPlaceholder": "Welk tabblad?",
     "contextOpenKeywords": "context contextpaneel tabblad tab paneel zijbalk rechts",

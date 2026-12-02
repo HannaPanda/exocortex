@@ -259,6 +259,12 @@
       "hint": "S’applique à ton compte",
       "keywords": "heure temps format d’heure 24 heures 12 heures am pm matin après-midi horloge format paramètres réglages"
     },
+    "timeZone": {
+      "keep": "Conserver le fuseau horaire {zone} pour ton compte",
+      "device": "Revenir au fuseau horaire de l’appareil ({zone})",
+      "hint": "S’applique à ton compte",
+      "keywords": "fuseau horaire zone décalage voyage voyages étranger heure appareil utc gmt paramètres réglages"
+    },
     "contextOpen": "Ouvrir le panneau contextuel",
     "contextOpenPlaceholder": "Quel onglet ?",
     "contextOpenKeywords": "contexte panneau onglet volet barre latérale droite",

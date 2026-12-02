@@ -259,6 +259,12 @@
       "hint": "Applies to your account",
       "keywords": "time time format 24-hour 12-hour am pm morning afternoon clock format settings"
     },
+    "timeZone": {
+      "keep": "Keep time zone {zone} for your account",
+      "device": "Match device time zone again ({zone})",
+      "hint": "Applies to your account",
+      "keywords": "timezone time zone time difference travel abroad time clock device utc gmt settings"
+    },
     "contextOpen": "Open context panel",
     "contextOpenPlaceholder": "Which tab?",
     "contextOpenKeywords": "context context panel tab tab panel sidebar right",

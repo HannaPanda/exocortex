@@ -21,6 +21,7 @@ import { type PaletteCommand, type PaletteContext } from './palette-command';
 import { settingsCommands, settingsMenu, settingsSectionCommands } from './settings-commands';
 import { useSharedWithMeCommands } from './shared-with-me-commands';
 import { useTimeFormatCommands } from './time-format-commands';
+import { useTimeZoneCommands } from './time-zone-commands';
 import { workspaceCommands } from './workspace-commands';
 
 /**
@@ -68,6 +69,7 @@ export function usePaletteCommands({
   const chatModels = useChatModelCommands();
   const outline = useOutlinePreferenceCommands();
   const timeFormat = useTimeFormatCommands();
+  const timeZone = useTimeZoneCommands();
   const sharedWithMe = useSharedWithMeCommands(open);
   const favorites = useFavoriteCommands(open);
   const contributed = usePaletteContributions();
@@ -98,6 +100,7 @@ export function usePaletteCommands({
       ...chatModels,
       ...outline,
       ...timeFormat,
+      ...timeZone,
       ...settingsMenu(navigation, sections, settings, tSettings, groupLabel),
     ];
   }, [
@@ -119,6 +122,7 @@ export function usePaletteCommands({
     tSettings,
     tWorkspace,
     timeFormat,
+    timeZone,
     workspaceId,
     workspaceRole,
     workspaces.data,

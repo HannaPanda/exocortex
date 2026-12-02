@@ -82,7 +82,12 @@
     "timeFormatAuto": "Zgodnie z językiem ({example})",
     "timeFormat24h": "24-godzinny ({example})",
     "timeFormat12h": "12-godzinny ({example})",
-    "timeFormatHint": "Dotyczy każdej godziny w eXocortex, także w bazach danych i w kalendarzu. Data bez godziny pozostaje bez zmian. Godziny są wyświetlane w strefie czasowej twojego urządzenia, obecnie {zone}."
+    "timeFormatHint": "Dotyczy każdej godziny w eXocortex, także w bazach danych i w kalendarzu. Data bez godziny pozostaje bez zmian.",
+    "timeZoneLegend": "Strefa czasowa",
+    "timeZoneDevice": "Taka jak na urządzeniu ({zone})",
+    "timeZoneOwn": "Własna strefa czasowa",
+    "timeZonePickerLabel": "Wybierz własną strefę czasową",
+    "timeZoneHint": "W tej strefie czasowej eXocortex wyświetla każdą godzinę na wszystkich twoich urządzeniach oraz podaje godziny w wysyłanych do ciebie mailach i powiadomieniach push. Opcja „Taka jak na urządzeniu” dopasowuje się do urządzenia, z którego akurat korzystasz. Zapisane punkty w czasie nie ulegają przez to zmianie."
   },
   "chat": {
     "scrollLegend": "Podczas generowania odpowiedzi",

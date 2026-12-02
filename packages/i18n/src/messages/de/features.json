@@ -16,8 +16,19 @@
     "summary": "eXocortex schreibt jede Uhrzeit so, wie deine Sprache es tut: auf Deutsch 14:30, auf Englisch 2:30 PM. Unter Einstellungen → Sprache und Uhrzeit legst du stattdessen fest, dass Uhrzeiten immer mit 24 oder immer mit 12 Stunden erscheinen, egal in welcher Sprache.",
     "details": {
       "p1": "Die Wahl gilt überall, wo eine Uhrzeit steht: in Datenbanken (auch in Zeiträumen und im Kalender), in Kommentaren, im Verlauf und in den Einstellungen. Auch das Feld, in das du eine Uhrzeit tippst, folgt ihr. Du kannst dort 14:30, 1430, 2:30 pm oder nur 9 eingeben, mit den Pfeiltasten springst du in Viertelstunden weiter (mit Umschalt in ganzen Stunden).",
-      "p2": "Uhrzeiten stehen in der Zeitzone deines Geräts. Gespeichert wird ein Zeitpunkt immer eindeutig in UTC, deshalb sieht jemand in einer anderen Zeitzone denselben Termin zu seiner eigenen Uhrzeit. Ein Datum ohne Uhrzeit, etwa ein ganztägiger Termin, wird nie verschoben.",
+      "p2": "Uhrzeiten stehen in der Zeitzone deines Geräts, oder in deiner eigenen, wenn du eine gewählt hast. Gespeichert wird ein Zeitpunkt immer eindeutig in UTC, deshalb sieht jemand in einer anderen Zeitzone denselben Termin zu seiner eigenen Uhrzeit. Ein Datum ohne Uhrzeit, etwa ein ganztägiger Termin, wird nie verschoben.",
       "p3": "Die Wahl gehört zu deinem Konto und gilt auf jedem Gerät. Mit Strg + K wechselst du sie ebenfalls („Uhrzeit mit 24 Stunden schreiben“). Agenten lesen und setzen sie über exo_me_preferences und exo_me_preferences_set, als timeFormat (auto, 24h oder 12h)."
+    },
+    "where": "Einstellungen, Sprache und Uhrzeit. Außerdem in der Befehlspalette."
+  },
+  "eigene-zeitzone": {
+    "title": "Eigene Zeitzone",
+    "summary": "Uhrzeiten richten sich nach der Zeitzone deines Geräts. Unter Einstellungen → Sprache und Uhrzeit legst du stattdessen eine eigene Zeitzone für dein Konto fest, etwa damit sich auf Reisen nicht jeder Termin verschiebt, oder damit du die Zeit eines anderen Ortes liest.",
+    "details": {
+      "p1": "Die Zeitzone suchst du in einer Liste nach Ort oder Kennung, etwa „Berlin“ oder „America/New_York“. Sie gilt auf jedem deiner Geräte für jede Uhrzeit in eXocortex: in Datenbanken und ihren Eingabefeldern, im Kalender, im Verlauf und in der Aktivität. „Wie das Gerät“ ist der Standard und folgt dem Gerät, auf dem du gerade bist.",
+      "p2": "Mails und Push-Benachrichtigungen an dich nennen Uhrzeiten ebenfalls in deiner Zeitzone, etwa die Erinnerung an einen Termin oder die Nachricht, dass eine Automation gescheitert ist. Wann eine Erinnerung kommt, richtet sich weiter nach dem Kalender des Arbeitsbereichs.",
+      "p3": "Gespeichert wird jeder Zeitpunkt eindeutig in UTC, die Zeitzone ändert nur, wie er dir gezeigt wird. Ein Datum ohne Uhrzeit wird nie verschoben.",
+      "p4": "Mit Strg + K hältst du die Zeitzone deines Geräts für dein Konto fest oder kehrst zu „Wie das Gerät“ zurück. Agenten lesen und setzen sie über exo_me_preferences und exo_me_preferences_set, als timeZone (eine IANA-Zeitzone oder null für das Gerät)."
     },
     "where": "Einstellungen, Sprache und Uhrzeit. Außerdem in der Befehlspalette."
   },
