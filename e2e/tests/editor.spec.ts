@@ -649,14 +649,14 @@ test.describe('editor', () => {
     // The palette, with the caret still in the block.
     await page.keyboard.press('Control+k');
     await page.keyboard.type('Code aufräumen');
-    await page.getByRole('option', { name: /Code aufräumen/ }).click();
+    await page.getByRole('option', { name: 'Code aufräumen', exact: true }).click();
     await expect.poll(code).toBe('let a = 1;\n  let b = 2;');
 
     // Outside a code block the palette does not offer it.
     await page.locator('.exocortex-editor p').first().click();
     await page.keyboard.press('Control+k');
     await page.keyboard.type('Code aufräumen');
-    await expect(page.getByRole('option', { name: /Code aufräumen/ })).toHaveCount(0);
+    await expect(page.getByRole('option', { name: 'Code aufräumen', exact: true })).toHaveCount(0);
   });
 
   /**
