@@ -64,6 +64,7 @@
     "attachment_text_unavailable": "The text of this file is not yet available.",
     "attachment_text_range_invalid": "This range doesn’t exist in this file’s text. The outline of the full text shows which ranges can be read.",
     "attachment_not_image": "This file is not an image that can be read as an image. You can download it using a download ticket.",
+    "attachment_not_editable": "This image can’t be edited here. Cropping and rotating work with PNG, JPEG, WebP, and AVIF, but not with animated images.",
     "attachment_image_unreadable": "This image couldn’t be read or couldn’t be made small enough. Try again with smaller dimensions.",
     "setting_unknown": "This setting does not exist.",
     "setting_not_overridable": "This setting applies to the entire installation and cannot be set per workspace.",

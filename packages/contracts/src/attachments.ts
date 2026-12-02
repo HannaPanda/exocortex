@@ -578,3 +578,87 @@ export const attachmentTextCorrectionInputSchema = z.object({
   text: z.string().max(ATTACHMENT_TEXT_MAX_CHARS).nullable(),
 });
 export type AttachmentTextCorrectionInput = z.infer<typeof attachmentTextCorrectionInputSchema>;
+
+/**
+ * Images that can be cropped, turned and mirrored (issue #311). GIF is absent
+ * because a single-frame edit would quietly drop an animation, SVG because it
+ * is a document rather than pixels (issue #177).
+ */
+export const EDITABLE_IMAGE_MIME_TYPES = [
+  'image/png',
+  'image/jpeg',
+  'image/webp',
+  'image/avif',
+] as const;
+
+export function isEditableImage(mimeType: string): boolean {
+  return (EDITABLE_IMAGE_MIME_TYPES as readonly string[]).includes(mimeType);
+}
+
+/** Quarter turns clockwise; anything else would need a background colour. */
+export const IMAGE_EDIT_ROTATIONS = [0, 90, 180, 270] as const;
+export type ImageEditRotation = (typeof IMAGE_EDIT_ROTATIONS)[number];
+
+/** Rounding slack for a crop whose edges were computed in floating point. */
+const CROP_EPSILON = 1e-6;
+
+/**
+ * A crop as fractions of the turned and mirrored picture, so one rectangle
+ * means the same on the 2048-pixel preview the browser shows, the scaled copy
+ * an agent looked at and the original the server cuts.
+ */
+export const imageEditCropSchema = z
+  .object({
+    x: z.number().min(0).max(1).describe('Linker Rand, Anteil der Bildbreite (0 bis 1).'),
+    y: z.number().min(0).max(1).describe('Oberer Rand, Anteil der Bildhöhe (0 bis 1).'),
+    width: z.number().gt(0).max(1).describe('Breite als Anteil der Bildbreite.'),
+    height: z.number().gt(0).max(1).describe('Höhe als Anteil der Bildhöhe.'),
+  })
+  .refine((crop) => crop.x + crop.width <= 1 + CROP_EPSILON, {
+    message: 'The crop reaches past the right edge',
+    path: ['width'],
+  })
+  .refine((crop) => crop.y + crop.height <= 1 + CROP_EPSILON, {
+    message: 'The crop reaches past the bottom edge',
+    path: ['height'],
+  });
+export type ImageEditCrop = z.infer<typeof imageEditCropSchema>;
+
+/**
+ * Body of `POST /api/attachments/:attachmentId/edit` (issue #311).
+ *
+ * Applied in one fixed order, which is the order a person sees them in: turn
+ * clockwise, then mirror, then cut. The original stays as it is; the answer
+ * is a new attachment on the same page.
+ */
+export const editImageFieldsSchema = z.object({
+  rotate: z
+    .union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)])
+    .default(0)
+    .describe('Drehung im Uhrzeigersinn in Grad: 0, 90, 180 oder 270.'),
+  flipHorizontal: z.boolean().default(false).describe('Links und rechts spiegeln.'),
+  flipVertical: z.boolean().default(false).describe('Oben und unten spiegeln.'),
+  crop: imageEditCropSchema
+    .nullable()
+    .default(null)
+    .describe('Ausschnitt nach Drehen und Spiegeln; null behält das ganze Bild.'),
+});
+
+/** An edit that changes nothing would store a second copy of the same picture. */
+export function changesImage(edit: z.output<typeof editImageFieldsSchema>): boolean {
+  return edit.rotate !== 0 || edit.flipHorizontal || edit.flipVertical || edit.crop !== null;
+}
+
+export const editImageRequestSchema = editImageFieldsSchema.refine(changesImage, {
+  message: 'Nothing to change: name a rotation, a mirror or a crop',
+});
+export type EditImageRequest = z.infer<typeof editImageRequestSchema>;
+export type EditImageRequestInput = z.input<typeof editImageRequestSchema>;
+
+/** The new attachment, plus where it came from and how large it turned out. */
+export const editImageResponseSchema = uploadAttachmentResponseSchema.extend({
+  sourceAttachmentId: idSchema,
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
+export type EditImageResponse = z.infer<typeof editImageResponseSchema>;

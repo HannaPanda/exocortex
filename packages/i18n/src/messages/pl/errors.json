@@ -64,6 +64,7 @@
     "attachment_text_unavailable": "Tekst tego pliku nie jest jeszcze dostępny.",
     "attachment_text_range_invalid": "Ten zakres nie istnieje w tekście tego pliku. Struktura całego tekstu określa zakresy, które można odczytać.",
     "attachment_not_image": "Ten plik nie jest obrazem, który można odczytać jako obraz. Pobieranie jest możliwe za pomocą biletu pobierania.",
+    "attachment_not_editable": "Tego obrazu nie można tutaj edytować. Przycinanie i obracanie są obsługiwane dla formatów PNG, JPEG, WebP i AVIF, ale nie dla obrazów animowanych.",
     "attachment_image_unreadable": "Tego obrazu nie udało się odczytać lub zmniejszyć w wystarczającym stopniu. Spróbuj użyć mniejszej rozdzielczości.",
     "setting_unknown": "Takie ustawienie nie istnieje.",
     "setting_not_overridable": "To ustawienie dotyczy całej instalacji i nie można go ustawić dla pojedynczego obszaru roboczego.",

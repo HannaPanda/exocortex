@@ -64,6 +64,7 @@
     "attachment_text_unavailable": "O texto deste arquivo ainda não está disponível.",
     "attachment_text_range_invalid": "Esse intervalo não existe no texto deste arquivo. A estrutura de tópicos de todo o texto indica os intervalos que podem ser lidos.",
     "attachment_not_image": "Este arquivo não é uma imagem que possa ser lida como tal. Para baixar, use um ticket de download.",
+    "attachment_not_editable": "Não é possível editar esta imagem aqui. O corte e a rotação funcionam com PNG, JPEG, WebP e AVIF, mas não com imagens animadas.",
     "attachment_image_unreadable": "Não foi possível ler esta imagem ou reduzi-la o suficiente. Tente com dimensões menores.",
     "setting_unknown": "Esta configuração não existe.",
     "setting_not_overridable": "Esta configuração se aplica a toda a instalação e não pode ser definida por espaço de trabalho.",

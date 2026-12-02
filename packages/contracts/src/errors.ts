@@ -141,6 +141,11 @@ export const API_ERROR_CODES = [
    */
   'attachment_not_image',
   /**
+   * The picture cannot be cropped or turned (issue #311): not a PNG, JPEG,
+   * WebP or AVIF, animated, undecodable, or a chat picture on no page.
+   */
+  'attachment_not_editable',
+  /**
    * The image could not be brought under the per-image byte limit, or not
    * decoded at all (issue #204). A smaller `maxEdge` is the first thing to try.
    */
@@ -442,6 +447,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   // 422: the request is well formed, the file is simply not something the
   // image read can turn into pixels, and asking again will not change that.
   attachment_not_image: 422,
+  attachment_not_editable: 422,
   attachment_image_unreadable: 422,
   setting_unknown: 400,
   // A deployment-wide key arrived in a workspace patch (ADR-023). 400 rather

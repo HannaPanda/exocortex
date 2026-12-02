@@ -9,6 +9,7 @@ import { CellFileCopyService } from './cell-file-copy.service';
 import { CellFilesService } from './cell-files.service';
 import { DownloadTicketsController } from './download-tickets.controller';
 import { DownloadTicketsService } from './download-tickets.service';
+import { ImageEditService } from './image-edit.service';
 import { UploadTicketsController } from './upload-tickets.controller';
 import { UploadTicketsService } from './upload-tickets.service';
 
@@ -18,6 +19,7 @@ import { UploadTicketsService } from './upload-tickets.service';
   controllers: [AttachmentsController, UploadTicketsController, DownloadTicketsController],
   providers: [
     AttachmentsService,
+    ImageEditService,
     CellFilesService,
     CellFileCopyService,
     UploadTicketsService,

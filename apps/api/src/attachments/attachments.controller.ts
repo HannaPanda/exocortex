@@ -32,6 +32,10 @@ import {
   attachmentTextReadResponseSchema,
   type AttachmentTextResponse,
   attachmentTextResponseSchema,
+  type EditImageRequest,
+  editImageRequestSchema,
+  type EditImageResponse,
+  editImageResponseSchema,
   type UploadAttachmentFromUrlRequest,
   uploadAttachmentFromUrlRequestSchema,
   type UploadAttachmentResponse,
@@ -46,6 +50,7 @@ import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
 
 import { AttachmentsService } from './attachments.service';
 import { fileResponseHeaders } from './file-response-headers';
+import { ImageEditService } from './image-edit.service';
 
 /**
  * Multipart uploads are read through `@fastify/multipart`, which enforces the
@@ -56,6 +61,7 @@ import { fileResponseHeaders } from './file-response-headers';
 export class AttachmentsController {
   constructor(
     private readonly attachments: AttachmentsService,
+    private readonly imageEdits: ImageEditService,
     @Inject(API_ENV) private readonly env: ApiEnv,
   ) {}
 
@@ -150,6 +156,26 @@ export class AttachmentsController {
     @Query(zodPipe(attachmentImageQuerySchema)) query: AttachmentImageQuery,
   ): Promise<AttachmentImageResponse> {
     return this.attachments.readImage(attachmentId, session.userId, query.maxEdge);
+  }
+
+  /**
+   * A cropped, turned or mirrored copy of a picture, stored as a new
+   * attachment on the same page (issue #311). The original is left as it is.
+   */
+  @Post('attachments/:attachmentId/edit')
+  @ApiBody({ schema: openApiSchema(editImageRequestSchema) })
+  @ApiOkResponse({ schema: openApiResponseSchema(editImageResponseSchema) })
+  async editImage(
+    @CurrentSession() session: VerifiedSession,
+    @Param('attachmentId') attachmentId: string,
+    @Body(zodPipe(editImageRequestSchema)) body: EditImageRequest,
+  ): Promise<EditImageResponse> {
+    return this.imageEdits.editImage({
+      attachmentId,
+      userId: session.userId,
+      edit: body,
+      correlationId: currentCorrelationId(),
+    });
   }
 
   @Delete('attachments/:attachmentId')

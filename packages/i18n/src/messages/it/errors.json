@@ -64,6 +64,7 @@
     "attachment_text_unavailable": "Il testo di questo file non è ancora disponibile.",
     "attachment_text_range_invalid": "Questo intervallo non esiste nel testo di questo file. La struttura dell’intero testo indica gli intervalli che è possibile leggere.",
     "attachment_not_image": "Questo file non è un’immagine leggibile come tale. Per scaricarlo puoi usare un ticket di download.",
+    "attachment_not_editable": "Questa immagine non può essere modificata qui. Il ritaglio e la rotazione sono supportati per PNG, JPEG, WebP e AVIF, ma non per le immagini animate.",
     "attachment_image_unreadable": "Impossibile leggere quest’immagine o ridurne a sufficienza le dimensioni. Prova con una risoluzione inferiore.",
     "setting_unknown": "Questa impostazione non esiste.",
     "setting_not_overridable": "Questa impostazione si applica all’intera installazione e non può essere definita per singola area di lavoro.",
