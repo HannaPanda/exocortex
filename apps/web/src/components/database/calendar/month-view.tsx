@@ -1,7 +1,9 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTimeZone, useTranslations } from 'next-intl';
 import * as React from 'react';
+
+import { toWallClock } from '@/lib/wall-clock';
 
 import { type CalendarEntry, dayKey } from './entries';
 import { CalendarEntryLink } from './entry-link';
@@ -20,6 +22,7 @@ interface MonthViewProps {
 export function MonthView({ workspaceId, anchor, entriesByDay, onOpenDay }: MonthViewProps) {
   const t = useTranslations('calendar.month');
   const locale = useLocale();
+  const timeZone = useTimeZone();
   const weekdays = React.useMemo(() => weekdayNames(locale, 'weekdayShort'), [locale]);
   const month = anchor.getMonth();
   const start = monthGridStart(anchor.getFullYear(), month, locale);
@@ -27,7 +30,7 @@ export function MonthView({ workspaceId, anchor, entriesByDay, onOpenDay }: Mont
     () => Array.from({ length: MONTH_GRID_DAYS }, (_, index) => addDays(start, index)),
     [start],
   );
-  const todayKey = dayKey(new Date());
+  const todayKey = dayKey(toWallClock(new Date(), timeZone));
 
   return (
     <div

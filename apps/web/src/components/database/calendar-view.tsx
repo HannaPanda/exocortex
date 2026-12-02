@@ -1,7 +1,7 @@
 'use client';
 
 import { CalendarDaysIcon } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTimeZone, useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import {
@@ -23,6 +23,7 @@ import {
 } from '@exocortex/ui';
 
 import { useDatabaseCalendarRows, useUpdateDatabaseView } from '@/lib/api/database-queries';
+import { fromWallClock, isoToWallClock, toWallClock } from '@/lib/wall-clock';
 
 import { AgendaView } from './calendar/agenda-view';
 import { CalendarToolbar } from './calendar/calendar-toolbar';
@@ -134,12 +135,22 @@ function CalendarBody({
   // The stored mode is the starting point, not a controlled value: the switch
   // has to answer immediately, and the view's own refetch arrives later.
   const [mode, setMode] = React.useState<DatabaseCalendarMode>(view.config.calendarMode);
-  const [anchor, setAnchor] = React.useState(() => new Date());
+  // The calendar works on the wall clock of the zone the reader reads times
+  // in (issue #328): every entry and "now" are shifted into it once, here and
+  // in the views, and the query window is taken back to real instants.
+  const timeZone = useTimeZone();
+  const [anchor, setAnchor] = React.useState(() => toWallClock(new Date(), timeZone));
 
   // Named `period`, not `window`: the global of that name is what a browser
   // file reaches for by reflex, and shadowing it reads as a bug later.
   const period = React.useMemo(() => calendarWindow(mode, anchor, locale), [mode, anchor, locale]);
-  const range = React.useMemo(() => queryWindow(period), [period]);
+  const range = React.useMemo(() => {
+    const local = queryWindow(period);
+    return {
+      from: fromWallClock(new Date(local.from), timeZone).toISOString(),
+      to: fromWallClock(new Date(local.to), timeZone).toISOString(),
+    };
+  }, [period, timeZone]);
   const rowsQuery = useDatabaseCalendarRows({
     documentId,
     viewId: view.id,
@@ -149,8 +160,20 @@ function CalendarBody({
   });
 
   const entriesByDay = React.useMemo(
-    () => groupEntriesByDay(toCalendarEntries(rowsQuery.data?.rows ?? [], datePropertyId), locale),
-    [rowsQuery.data, datePropertyId, locale],
+    () =>
+      groupEntriesByDay(
+        toCalendarEntries(rowsQuery.data?.rows ?? [], datePropertyId).map((entry) =>
+          entry.allDay
+            ? entry
+            : {
+                ...entry,
+                start: isoToWallClock(entry.start, timeZone),
+                end: entry.end === null ? null : isoToWallClock(entry.end, timeZone),
+              },
+        ),
+        locale,
+      ),
+    [rowsQuery.data, datePropertyId, locale, timeZone],
   );
   // The panel steps through the entries day by day (issue #332); an entry
   // over several days is passed once, on its first.

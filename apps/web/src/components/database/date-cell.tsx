@@ -1,11 +1,14 @@
-import { useTranslations } from 'next-intl';
+import { useTimeZone, useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import {
   type DatabaseProperty,
   type DatabaseRowPropertyValue,
+  instantFromIsoInput,
+  localTimeParts,
   parseDatePropertyConfig,
 } from '@exocortex/contracts';
+import { DEFAULT_TIME_ZONE } from '@exocortex/i18n';
 import { DatePicker, DateTimePicker } from '@exocortex/ui';
 
 import { useFormatter } from '@/lib/formatter';
@@ -28,25 +31,28 @@ type CellValue = DatabaseRowPropertyValue['value'];
  *   `slice(0, 10)` of the ISO string, which is the convention every DATE value
  *   in this codebase already followed.
  * - **Times** (`includeTime: true`) use `DateTimePicker`, whose value is the
- *   `datetime-local` string and speaks the viewer's wall clock. `new Date(localString)` parses it as local
- *   and `toISOString()` hands back the UTC instant, so the round-trip is exact.
+ *   `datetime-local` string and speaks the reader's wall clock: in the zone
+ *   the page is rendered in (the account's own since issue #328, the device's
+ *   otherwise), the same one the cell's text is formatted in. It is read in
+ *   that zone and handed back as the UTC instant, so the round-trip is exact.
  */
 function isoDateOnly(iso: string | null): string {
   return iso === null ? '' : iso.slice(0, 10);
 }
 
-function isoToDateTimeLocal(iso: string | null): string {
+function isoToDateTimeLocal(iso: string | null, timeZone: string): string {
   if (iso === null) return '';
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '';
+  const parts = localTimeParts(date, timeZone);
   const pad = (part: number) => String(part).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  return `${parts.year}-${pad(parts.month)}-${pad(parts.day)}T${pad(parts.hour)}:${pad(parts.minute)}`;
 }
 
-function inputToIso(raw: string, includeTime: boolean): string | null {
+function inputToIso(raw: string, includeTime: boolean, timeZone: string): string | null {
   if (raw.length === 0) return null;
-  const date = includeTime ? new Date(raw) : new Date(`${raw}T00:00:00.000Z`);
-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+  const date = includeTime ? instantFromIsoInput(raw, timeZone) : new Date(`${raw}T00:00:00.000Z`);
+  return date === null || Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
 
 /** Reads either DATE response shape into one internal form. */
@@ -123,14 +129,16 @@ function DateField({
   label?: string;
   onPick: (iso: string | null) => void;
 }) {
-  const pick = (raw: string | null) => onPick(raw === null ? null : inputToIso(raw, includeTime));
+  const timeZone = useTimeZone() ?? DEFAULT_TIME_ZONE;
+  const pick = (raw: string | null) =>
+    onPick(raw === null ? null : inputToIso(raw, includeTime, timeZone));
   if (includeTime) {
     return (
       <DateTimePicker
         variant="ghost"
         size="sm"
         clearable
-        value={isoToDateTimeLocal(iso) || null}
+        value={isoToDateTimeLocal(iso, timeZone) || null}
         readOnly={readOnly}
         aria-label={label}
         onChange={pick}

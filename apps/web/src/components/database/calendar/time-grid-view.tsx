@@ -1,9 +1,11 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTimeZone, useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import { useHourCycle } from '@exocortex/ui';
+
+import { toWallClock } from '@/lib/wall-clock';
 
 import { type CalendarEntry, dayKey } from './entries';
 import { CalendarEntryLink } from './entry-link';
@@ -37,8 +39,11 @@ export function TimeGridView({ workspaceId, days, entriesByDay }: TimeGridViewPr
   const locale = useLocale();
   const cycle = useHourCycle();
   const scrollRef = React.useRef<HTMLDivElement>(null);
-  const now = useNow();
-  const todayKey = dayKey(now ?? new Date());
+  // The axis reads the clock in the zone the reader reads times in (#328).
+  const timeZone = useTimeZone();
+  const minute = useNow();
+  const now = minute === null ? null : toWallClock(minute, timeZone);
+  const todayKey = dayKey(now ?? toWallClock(new Date(), timeZone));
   const todayIndex = days.findIndex((day) => dayKey(day) === todayKey);
 
   // Once, on the first render that knows the time: an appointment at 09:00 is

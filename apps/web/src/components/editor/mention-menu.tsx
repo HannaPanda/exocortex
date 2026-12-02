@@ -5,7 +5,7 @@ import { PluginKey } from '@tiptap/pm/state';
 import { type Editor } from '@tiptap/react';
 import Suggestion, { type SuggestionKeyDownProps } from '@tiptap/suggestion';
 import { AtSignIcon, CalendarIcon, FileTextIcon } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTimeZone, useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import { type DocumentSummary } from '@exocortex/contracts';
@@ -13,6 +13,7 @@ import { type MentionKind } from '@exocortex/editor';
 import { cn } from '@exocortex/ui';
 
 import { useSearch } from '@/lib/api/search-queries';
+import { toWallClock } from '@/lib/wall-clock';
 
 import {
   SuggestionKeyboard,
@@ -89,8 +90,13 @@ interface DateHints {
  * document read next month would otherwise mean the wrong day. The hint is also
  * what a typed word is matched against, so a reader finds today by their own word.
  */
-function dateCandidates(query: string, hints: DateHints): MentionCandidate[] {
-  const now = new Date();
+function dateCandidates(
+  query: string,
+  hints: DateHints,
+  timeZone: string | undefined,
+): MentionCandidate[] {
+  // Today in the zone the reader reads times in (issue #328), not the device's.
+  const now = toWallClock(new Date(), timeZone);
   const shift = (days: number): Date => new Date(now.getTime() + days * 86_400_000);
 
   const options: MentionCandidate[] = [
@@ -135,6 +141,7 @@ export function MentionMenu({
   users: readonly { id: string; name: string }[];
 }) {
   const t = useTranslations('editor.mentionMenu');
+  const timeZone = useTimeZone();
   const snapshot = useSuggestionSnapshot(editor, MentionPluginKey);
   const anchor = useSuggestionAnchor(editor, snapshot);
   const { index, setIndex } = useSuggestionHighlight(snapshot?.query ?? null);
@@ -178,14 +185,18 @@ export function MentionMenu({
         .filter((user) => matches(user.name))
         .slice(0, 4)
         .map<MentionCandidate>((user) => ({ kind: 'user', label: user.name, hint: t('person') })),
-      ...dateCandidates(needle, {
-        today: t('today'),
-        tomorrow: t('tomorrow'),
-        yesterday: t('yesterday'),
-        typed: t('typedDate'),
-      }),
+      ...dateCandidates(
+        needle,
+        {
+          today: t('today'),
+          tomorrow: t('tomorrow'),
+          yesterday: t('yesterday'),
+          typed: t('typedDate'),
+        },
+        timeZone,
+      ),
     ];
-  }, [needle, pageTitles, snapshot, t, users]);
+  }, [needle, pageTitles, snapshot, t, users, timeZone]);
 
   const choose = React.useCallback(
     (chosen: number): void => {

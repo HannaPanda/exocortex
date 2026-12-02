@@ -1,11 +1,13 @@
 'use client';
 
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTimeZone, useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import { type DatabaseCalendarMode } from '@exocortex/contracts';
 import { Button, DatePicker, Toggle, ToggleGroup } from '@exocortex/ui';
+
+import { toWallClock } from '@/lib/wall-clock';
 
 import {
   CALENDAR_MODES,
@@ -39,6 +41,7 @@ export function CalendarToolbar({
   const tModes = useTranslations('calendar.modes');
   const tSteps = useTranslations('calendar.steps');
   const locale = useLocale();
+  const timeZone = useTimeZone();
   const period = calendarLabel(mode, anchor, locale, {
     withinMonth: (fromDay, to) => t('weekWithinMonth', { fromDay, to }),
     range: (from, to) => t('weekRange', { from, to }),
@@ -47,7 +50,11 @@ export function CalendarToolbar({
   return (
     <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
       <div className="flex items-center gap-1">
-        <Button variant="outline" size="sm" onClick={() => onAnchorChange(new Date())}>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => onAnchorChange(toWallClock(new Date(), timeZone))}
+        >
           {t('today')}
         </Button>
         <Button

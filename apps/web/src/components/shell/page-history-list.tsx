@@ -11,13 +11,14 @@ import {
   SparklesIcon,
   UploadIcon,
 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTimeZone, useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import { type PageHistoryAuthor, type PageHistoryGroup } from '@exocortex/contracts';
 import { Button, cn, sectionLabelClassName, TruncatedText } from '@exocortex/ui';
 
 import { useFormatter } from '@/lib/formatter';
+import { wallClockDayKey } from '@/lib/wall-clock';
 
 type Translate = ReturnType<typeof useTranslations<'document.pageHistory'>>;
 type Formatter = ReturnType<typeof useFormatter>;
@@ -103,10 +104,12 @@ function groupMeta(group: PageHistoryGroup, t: Translate, format: Formatter): st
   return parts.join(' · ');
 }
 
-/** Local calendar day, which is what a reader means by "the same day". */
-function dayKey(iso: string): string {
-  const date = new Date(iso);
-  return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+/**
+ * The calendar day in the zone the reader reads times in (issue #328), which
+ * is what a reader means by "the same day".
+ */
+function dayKey(iso: string, timeZone: string | undefined): string {
+  return wallClockDayKey(new Date(iso), timeZone);
 }
 
 function dayHeading(iso: string, format: Formatter): string {
@@ -216,9 +219,10 @@ export function PageHistoryList({
 }) {
   const t = useTranslations('document.pageHistory');
   const format = useFormatter();
+  const timeZone = useTimeZone();
   const days: { key: string; heading: string; groups: PageHistoryGroup[] }[] = [];
   for (const group of groups) {
-    const key = dayKey(group.endedAt);
+    const key = dayKey(group.endedAt, timeZone);
     const last = days[days.length - 1];
     if (last?.key === key) last.groups.push(group);
     else days.push({ key, heading: dayHeading(group.endedAt, format), groups: [group] });

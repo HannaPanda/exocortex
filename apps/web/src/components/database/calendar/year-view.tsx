@@ -1,7 +1,9 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTimeZone, useTranslations } from 'next-intl';
 import * as React from 'react';
+
+import { toWallClock } from '@/lib/wall-clock';
 
 import { type CalendarEntry, dayKey } from './entries';
 import { addDays, MONTH_GRID_DAYS, monthGridStart, monthName, weekdayNames } from './range';
@@ -19,8 +21,9 @@ interface YearViewProps {
  * this size a title is unreadable, and a dot per day is not.
  */
 export function YearView({ anchor, entriesByDay, onOpenDay, onOpenMonth }: YearViewProps) {
+  const timeZone = useTimeZone();
   const year = anchor.getFullYear();
-  const todayKey = dayKey(new Date());
+  const todayKey = dayKey(toWallClock(new Date(), timeZone));
 
   return (
     <div

@@ -128,8 +128,14 @@ Every stored instant stays UTC, on the wire and in SQL: filters, sorting,
 formulas and rollups compute in UTC (ADR-041), and `data` on the MCP surface
 is the ISO string the API answered. Only the rendering is the reader's:
 
-- a time is shown in the zone of the reader's device (the `exocortex.tz`
-  cookie on the server, the browser's own zone in the client) and on the
+- a time is shown in the reader's zone (issue #328): the one the account
+  chose (`User.timeZone`), the device's otherwise. The server renders in the
+  zone of the `exocortex.tz` cookie, which `TimeZoneSync` keeps on that
+  answer, and next-intl hands the same zone to the client. Client code that
+  asks a `Date` for its day or hour goes through `apps/web/src/lib/wall-clock.ts`
+  (`toWallClock`, `fromWallClock`), because `Date` only knows the device's
+  zone: the date cell's input, the calendar's grid and "today", the day
+  headings of the history and the activity. Shown on the
   reader's clock: the interface language's, or the 24- or 12-hour clock the
   account chose (`User.timeFormat`, `?einstellungen=language`,
   `exo_me_preferences_set`). `useFormatter` from `apps/web/src/lib/formatter.ts`

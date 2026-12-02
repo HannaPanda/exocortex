@@ -1,8 +1,10 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTimeZone, useTranslations } from 'next-intl';
 
 import { EmptyState, type HourCycle, useHourCycle } from '@exocortex/ui';
+
+import { toWallClock } from '@/lib/wall-clock';
 
 import { type CalendarEntry, dayKey } from './entries';
 import { CalendarEntryLink } from './entry-link';
@@ -25,6 +27,7 @@ interface AgendaViewProps {
 export function AgendaView({ workspaceId, from, to, entriesByDay }: AgendaViewProps) {
   const t = useTranslations('calendar.agenda');
   const locale = useLocale();
+  const timeZone = useTimeZone();
   const cycle = useHourCycle();
   const days: { day: Date; entries: CalendarEntry[] }[] = [];
   for (let cursor = from; cursor < to; cursor = addDays(cursor, 1)) {
@@ -36,7 +39,7 @@ export function AgendaView({ workspaceId, from, to, entriesByDay }: AgendaViewPr
     return <EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />;
   }
 
-  const todayKey = dayKey(new Date());
+  const todayKey = dayKey(toWallClock(new Date(), timeZone));
 
   return (
     <div className="flex flex-col gap-4" data-testid="calendar-agenda">

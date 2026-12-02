@@ -14,7 +14,7 @@ import {
   Share2Icon,
   Undo2Icon,
 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useTimeZone, useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import { type DocumentActivityEntry } from '@exocortex/contracts';
@@ -42,6 +42,7 @@ import {
 import { useDocument } from '@/lib/api/document-queries';
 import { useDocumentActivity, useRestoreSnapshot } from '@/lib/api/snapshot-queries';
 import { useFormatter } from '@/lib/formatter';
+import { wallClockDayKey } from '@/lib/wall-clock';
 
 import { PageHistoryDialog } from './page-history-dialog';
 import { type DiffableSnapshot, SnapshotDiffDialog } from './snapshot-diff-dialog';
@@ -56,10 +57,12 @@ function formatTime(format: Formatter, iso: string): string {
   return format.dateTime(new Date(iso), { timeStyle: 'short' });
 }
 
-/** Local calendar day, which is what a reader means by "the same day". */
-function dayKey(iso: string): string {
-  const date = new Date(iso);
-  return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+/**
+ * The calendar day in the zone the reader reads times in (issue #328), which
+ * is what a reader means by "the same day".
+ */
+function dayKey(iso: string, timeZone: string | undefined): string {
+  return wallClockDayKey(new Date(iso), timeZone);
 }
 
 /**
@@ -70,11 +73,17 @@ function dayKey(iso: string): string {
  * "Mittwoch" places a change in memory in a way "17.09." does not. Only once
  * the year differs does the year become worth its width.
  */
-function dayHeading(iso: string, now: Date, t: Translate, format: Formatter): string {
+function dayHeading(
+  iso: string,
+  now: Date,
+  t: Translate,
+  format: Formatter,
+  timeZone: string | undefined,
+): string {
   const date = new Date(iso);
-  if (dayKey(iso) === dayKey(now.toISOString())) return t('today');
+  if (dayKey(iso, timeZone) === dayKey(now.toISOString(), timeZone)) return t('today');
   const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
-  if (dayKey(iso) === dayKey(yesterday.toISOString())) return t('yesterday');
+  if (dayKey(iso, timeZone) === dayKey(yesterday.toISOString(), timeZone)) return t('yesterday');
   if (date.getFullYear() !== now.getFullYear()) {
     return format.dateTime(date, { dateStyle: 'long' });
   }
@@ -344,11 +353,12 @@ function groupByDay(
   entries: DocumentActivityEntry[],
   now: Date,
   heading: (iso: string, now: Date) => string,
+  timeZone: string | undefined,
 ): DayGroup[] {
   const groups: DayGroup[] = [];
   for (const entry of entries) {
     const timestamp = entryTimestamp(entry);
-    const key = dayKey(timestamp);
+    const key = dayKey(timestamp, timeZone);
     const last = groups[groups.length - 1];
     if (last !== undefined && last.key === key) last.entries.push(entry);
     else groups.push({ key, heading: heading(timestamp, now), entries: [entry] });
@@ -377,6 +387,7 @@ export interface ActivityPanelProps {
 export function ActivityPanel({ workspaceId, documentId }: ActivityPanelProps) {
   const t = useTranslations('dialogs.activity');
   const format = useFormatter();
+  const timeZone = useTimeZone();
   const document = useDocument(documentId ?? undefined);
   const activity = useDocumentActivity(documentId ?? undefined);
   const restoreSnapshot = useRestoreSnapshot(documentId ?? undefined);
@@ -424,7 +435,12 @@ export function ActivityPanel({ workspaceId, documentId }: ActivityPanelProps) {
   const snapshots: DiffableSnapshot[] = entries
     .filter((entry): entry is SnapshotEntry => entry.type === 'snapshot')
     .map((entry) => ({ id: entry.id, createdAt: entry.occurredAt }));
-  const groups = groupByDay(entries, new Date(), (iso, now) => dayHeading(iso, now, t, format));
+  const groups = groupByDay(
+    entries,
+    new Date(),
+    (iso, now) => dayHeading(iso, now, t, format, timeZone),
+    timeZone,
+  );
 
   return (
     <div className="flex flex-col gap-3" data-testid="activity-panel">
