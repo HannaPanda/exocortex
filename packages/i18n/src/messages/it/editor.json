@@ -339,7 +339,26 @@
     },
     "border": "Bordo",
     "caption": "Didascalia",
-    "captionPlaceholder": "Aggiungi una didascalia"
+    "captionPlaceholder": "Aggiungi una didascalia",
+    "edit": {
+      "open": "Modifica",
+      "title": "Modifica immagine",
+      "description": "Ritaglia, ruota o rifletti. Il risultato verrà salvato come nuova immagine, l’originale rimarrà intatto e potrai ripristinarlo con Ctrl+Z.",
+      "rotateLeft": "Ruota a sinistra",
+      "rotateRight": "Ruota a destra",
+      "flipHorizontal": "Rifletti in orizzontale",
+      "flipVertical": "Rifletti in verticale",
+      "resetCrop": "Immagine intera",
+      "cropArea": "Ritaglio",
+      "cropHint": "Trascina il riquadro o i suoi angoli. Da tastiera: i tasti freccia spostano il ritaglio, con Maiusc ne modificano le dimensioni.",
+      "corner": "Trascina l’angolo",
+      "loading": "Caricamento immagine in corso…",
+      "loadFailed": "Impossibile caricare l’immagine.",
+      "cancel": "Annulla",
+      "apply": "Applica",
+      "applying": "Salvataggio in corso…",
+      "gone": "L’immagine non si trova più qui. La versione modificata è stata salvata, ma non inserita."
+    }
   },
   "linkBubble": {
     "label": "Collegamento",

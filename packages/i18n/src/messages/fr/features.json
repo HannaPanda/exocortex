@@ -188,6 +188,16 @@
     },
     "where": "Dans l’éditeur, clique sur une image ; le menu apparaît au-dessus de l’image."
   },
+  "bilder-bearbeiten": {
+    "title": "Recadrer, faire pivoter et retourner des images",
+    "summary": "Une image sur une page peut être recadrée, pivotée de 90 degrés et retournée directement dans l’éditeur, sans avoir à la télécharger puis à la téléverser à nouveau. L’image modifiée remplace l’ancienne sur la page, tandis que l’originale est conservée.",
+    "details": {
+      "p1": "Clique sur l’image puis sur Modifier dans le menu situé au-dessus. Dans la fenêtre, tu peux la faire pivoter vers la gauche ou la droite, la retourner horizontalement ou verticalement, et ajuster le cadre de recadrage par ses coins ou en le déplaçant en entier. Appliquer insère le résultat dans la page.",
+      "p2": "Le recadrage est effectué sur le serveur à partir de l’original en pleine résolution, et non depuis l’aperçu réduit. Le résultat est un nouveau fichier sur la même page, dans le même format ; l’original reste intact. Strg+Z permet de rétablir immédiatement l’ancienne image, et elle reste accessible dans l’historique de la page.",
+      "p3": "Les agents peuvent faire de même avec exo_attachment_edit_image : rotation, retournement et zone de recadrage exprimée en proportions de l’image. Ils insèrent ensuite la nouvelle adresse d’image dans le bloc image. Les flèches, numéros et floutages de zones ne sont pas encore disponibles."
+    },
+    "where": "Dans l’éditeur, cliquer sur une image, puis sur Modifier dans le menu au-dessus de l’image."
+  },
   "link-menue": {
     "title": "Menu sur un lien : ouvrir, copier, modifier",
     "summary": "Si la souris s’arrête un instant sur un lien dans le texte, un petit menu apparaît en dessous. Il affiche l’adresse et permet d’ouvrir, copier, modifier et supprimer, aussi bien pour les liens vers le web que pour les renvois vers des pages et des sections.",

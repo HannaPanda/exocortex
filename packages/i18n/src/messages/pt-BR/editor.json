@@ -339,7 +339,26 @@
     },
     "border": "Borda",
     "caption": "Legenda",
-    "captionPlaceholder": "Adicionar legenda"
+    "captionPlaceholder": "Adicionar legenda",
+    "edit": {
+      "open": "Editar",
+      "title": "Editar imagem",
+      "description": "Corte, gire ou inverta. O resultado é salvo como uma nova imagem, o original é mantido e Ctrl+Z o recupera.",
+      "rotateLeft": "Girar para a esquerda",
+      "rotateRight": "Girar para a direita",
+      "flipHorizontal": "Inverter horizontalmente",
+      "flipVertical": "Inverter verticalmente",
+      "resetCrop": "Imagem inteira",
+      "cropArea": "Recorte",
+      "cropHint": "Arraste a moldura ou seus cantos. No teclado: as teclas de seta movem o recorte; com Shift, alteram o tamanho.",
+      "corner": "Arrastar canto",
+      "loading": "Carregando imagem…",
+      "loadFailed": "Não foi possível carregar a imagem.",
+      "cancel": "Cancelar",
+      "apply": "Aplicar",
+      "applying": "Salvando…",
+      "gone": "A imagem não está mais aqui. A versão editada foi salva, mas não foi inserida."
+    }
   },
   "linkBubble": {
     "label": "Link",

@@ -188,6 +188,16 @@
     },
     "where": "Im Editor auf ein Bild klicken; das Menü erscheint über dem Bild."
   },
+  "bilder-bearbeiten": {
+    "title": "Bilder zuschneiden, drehen und spiegeln",
+    "summary": "Ein Bild auf einer Seite lässt sich direkt im Editor zuschneiden, um 90 Grad drehen und spiegeln, ohne es herunterzuladen und neu hochzuladen. Das bearbeitete Bild ersetzt das alte auf der Seite, das Original bleibt erhalten.",
+    "details": {
+      "p1": "Klick auf das Bild und im Menü darüber auf Bearbeiten. Im Fenster drehst du nach links oder rechts, spiegelst waagerecht oder senkrecht und ziehst den Rahmen für den Ausschnitt an seinen Ecken oder als Ganzes an die richtige Stelle. Übernehmen setzt das Ergebnis in die Seite ein.",
+      "p2": "Geschnitten wird auf dem Server aus dem Original in voller Auflösung, nicht aus der verkleinerten Vorschau. Das Ergebnis ist eine neue Datei auf derselben Seite im selben Format; das Original wird nicht verändert. Strg+Z holt das alte Bild sofort zurück, und im Seitenverlauf steht es weiter.",
+      "p3": "Agenten können dasselbe mit exo_attachment_edit_image: Drehung, Spiegelung und ein Ausschnitt in Anteilen des Bilds. Danach setzen sie die neue Bildadresse in den Bildblock ein. Pfeile, Nummern und das Unkenntlichmachen von Stellen gibt es noch nicht."
+    },
+    "where": "Im Editor auf ein Bild klicken, dann im Menü über dem Bild auf Bearbeiten."
+  },
   "link-menue": {
     "title": "Menü an einem Link: öffnen, kopieren, ändern",
     "summary": "Bleibt die Maus kurz auf einem Link im Text stehen, erscheint darunter ein kleines Menü. Es zeigt die Adresse und bietet Öffnen, Kopieren, Bearbeiten und Entfernen, für Links ins Netz genauso wie für Verweise auf Seiten und Abschnitte.",

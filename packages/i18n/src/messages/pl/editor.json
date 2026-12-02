@@ -339,7 +339,26 @@
     },
     "border": "Obramowanie",
     "caption": "Podpis",
-    "captionPlaceholder": "Dodaj podpis"
+    "captionPlaceholder": "Dodaj podpis",
+    "edit": {
+      "open": "Edytuj",
+      "title": "Edytuj obraz",
+      "description": "Przytnij, obróć lub odbij. Wynik zostanie zapisany jako nowy obraz, oryginał pozostanie nienaruszony, a Ctrl+Z pozwoli go przywrócić.",
+      "rotateLeft": "Obróć w lewo",
+      "rotateRight": "Obróć w prawo",
+      "flipHorizontal": "Odbij w poziomie",
+      "flipVertical": "Odbij w pionie",
+      "resetCrop": "Cały obraz",
+      "cropArea": "Kadr",
+      "cropHint": "Przeciągaj ramkę lub jej narożniki. Na klawiaturze: klawisze strzałek przesuwają kadr, a z klawiszem Shift zmieniają jego rozmiar.",
+      "corner": "Przeciągnij narożnik",
+      "loading": "Wczytywanie obrazu…",
+      "loadFailed": "Nie udało się wczytać obrazu.",
+      "cancel": "Anuluj",
+      "apply": "Zastosuj",
+      "applying": "Zapisywanie…",
+      "gone": "Obrazu nie ma już w tym miejscu. Edytowana wersja została zapisana, ale nie wstawiona."
+    }
   },
   "linkBubble": {
     "label": "Odnośnik",

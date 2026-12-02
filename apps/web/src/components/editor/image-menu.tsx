@@ -3,7 +3,7 @@
 import { type EditorState, NodeSelection } from '@tiptap/pm/state';
 import { type Editor, useEditorState } from '@tiptap/react';
 import { BubbleMenu } from '@tiptap/react/menus';
-import { SquareIcon } from 'lucide-react';
+import { CropIcon, SquareIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
@@ -27,6 +27,7 @@ import {
 } from '@exocortex/ui';
 
 import { useMountedView } from './code-block-toolbar';
+import { attachmentIdOfImage, useOpenImageEdit } from './image-edit-dialog';
 
 /** The four sizes offered, "Original" last: it is what a picture has until one is chosen. */
 const SIZE_CHOICES: readonly (ImageSize | 'original')[] = [...IMAGE_SIZES, 'original'];
@@ -55,6 +56,7 @@ export function ImageMenu({ editor }: { editor: Editor }) {
   const view = useMountedView(editor);
   const toolbarRef = React.useRef<HTMLDivElement>(null);
   const captionRef = React.useRef<HTMLInputElement>(null);
+  const openEdit = useOpenImageEdit();
 
   const current = useEditorState({
     editor,
@@ -62,7 +64,11 @@ export function ImageMenu({ editor }: { editor: Editor }) {
       const pos = selectedImage(instance.state);
       if (pos === null) return null;
       const node = instance.state.doc.nodeAt(pos);
-      return { pos, ...resolveImageAppearance(node?.attrs) };
+      return {
+        pos,
+        editable: attachmentIdOfImage(node?.attrs.src) !== null,
+        ...resolveImageAppearance(node?.attrs),
+      };
     },
   });
 
@@ -176,6 +182,30 @@ export function ImageMenu({ editor }: { editor: Editor }) {
           >
             <SquareIcon /> {t('border')}
           </ToolbarButton>
+
+          {/* Crop and turn (issue #311): only a picture stored here, because the
+              edit is a new attachment beside the original. */}
+          {openEdit !== null && current?.editable === true ? (
+            <>
+              <ToolbarSeparator />
+              <ToolbarButton
+                render={
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    data-testid="image-edit"
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => {
+                      const at = selectedImage(editor.state);
+                      if (at !== null) openEdit(at);
+                    }}
+                  />
+                }
+              >
+                <CropIcon /> {t('edit.open')}
+              </ToolbarButton>
+            </>
+          ) : null}
 
           <ToolbarSeparator />
 

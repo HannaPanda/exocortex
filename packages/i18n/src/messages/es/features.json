@@ -188,6 +188,16 @@
     },
     "where": "Haz clic en una imagen en el editor; el menú aparece sobre la imagen."
   },
+  "bilder-bearbeiten": {
+    "title": "Recortar, girar y voltear imágenes",
+    "summary": "Una imagen en una página se puede recortar, girar 90 grados y voltear directamente en el editor, sin necesidad de descargarla y volver a subirla. La imagen editada sustituye a la anterior en la página, y el original se conserva.",
+    "details": {
+      "p1": "Haz clic en la imagen y, en el menú que aparece encima, en Editar. En la ventana puedes girar a la izquierda o a la derecha, voltear en horizontal o en vertical y arrastrar el marco de recorte por sus esquinas o moverlo entero hasta la posición correcta. Aplicar inserta el resultado en la página.",
+      "p2": "El recorte se realiza en el servidor a partir del original a resolución completa, no de la vista previa reducida. El resultado es un archivo nuevo en la misma página con el mismo formato; el original no se modifica. Con Strg+Z recuperas de inmediato la imagen anterior, y sigue disponible en el historial de la página.",
+      "p3": "Los agentes pueden hacer lo mismo con exo_attachment_edit_image: rotación, volteo y un recorte expresado en proporciones de la imagen. Después, insertan la nueva dirección de la imagen en el bloque de imagen. Todavía no se pueden añadir flechas ni números ni pixelar zonas."
+    },
+    "where": "Haz clic en una imagen en el editor y luego en Editar en el menú situado sobre ella."
+  },
   "link-menue": {
     "title": "Menú en un enlace: abrir, copiar, modificar",
     "summary": "Si el ratón se detiene brevemente sobre un enlace en el texto, aparece un pequeño menú debajo. Muestra la dirección y permite abrir, copiar, editar y eliminar, tanto para enlaces a la web como para referencias a páginas y secciones.",

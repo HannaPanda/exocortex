@@ -339,7 +339,26 @@
     },
     "border": "Border",
     "caption": "Caption",
-    "captionPlaceholder": "Add a caption"
+    "captionPlaceholder": "Add a caption",
+    "edit": {
+      "open": "Edit",
+      "title": "Edit image",
+      "description": "Crop, rotate, or flip. The result is saved as a new image, the original remains intact, and Ctrl+Z brings it back.",
+      "rotateLeft": "Rotate left",
+      "rotateRight": "Rotate right",
+      "flipHorizontal": "Flip horizontally",
+      "flipVertical": "Flip vertically",
+      "resetCrop": "Entire image",
+      "cropArea": "Crop area",
+      "cropHint": "Drag the frame or its corners. Using the keyboard: arrow keys move the selection, and with Shift they resize it.",
+      "corner": "Drag corner",
+      "loading": "Loading image…",
+      "loadFailed": "Could not load the image.",
+      "cancel": "Cancel",
+      "apply": "Apply",
+      "applying": "Saving…",
+      "gone": "The image is no longer in this place. The edited version is saved, but not inserted."
+    }
   },
   "linkBubble": {
     "label": "Link",

@@ -58,6 +58,7 @@ import {
   EmojiShortcodeMenu,
 } from '@/components/editor/emoji-shortcode-menu';
 import { type FollowLink, FollowLinkContext } from '@/components/editor/follow-link-context';
+import { ImageEditProvider, useImageEditDialog } from '@/components/editor/image-edit-dialog';
 import { ImageMenu } from '@/components/editor/image-menu';
 import { LinkBubble } from '@/components/editor/link-bubble';
 import { followFromEvent, notePointerType } from '@/components/editor/link-click';
@@ -626,6 +627,7 @@ function EditorChrome({
   // Asked before a table or another compound block is thrown away (issue #91).
   // It belongs here, not in the toolbars: they unmount when the text loses focus.
   const destructive = useDestructiveConfirmDialog();
+  const imageEdit = useImageEditDialog(editor);
 
   // Lets the database embed node view reopen this same picker ("Datenbank
   // wechseln") through the ref `EditorSurface` handed down; see
@@ -693,13 +695,16 @@ function EditorChrome({
           <CodeBlockToolbar editor={editor} />
           <CalloutMenu editor={editor} />
           <TableToolbar editor={editor} />
-          <ImageMenu editor={editor} />
+          <ImageEditProvider value={imageEdit.open}>
+            <ImageMenu editor={editor} />
+          </ImageEditProvider>
           <BlockHandle editor={editor} catalog={catalog} />
           {/* Renders nothing: it hands the reader's choice to the line beside
               the caret's block (#238). */}
           <ActiveBlockMarkerSync editor={editor} />
           <SpellcheckSync editor={editor} />
           {destructive.element}
+          {imageEdit.element}
         </DestructiveConfirmProvider>
       ) : null}
       {/* Outside the editable branch: on a page this reader may not change,

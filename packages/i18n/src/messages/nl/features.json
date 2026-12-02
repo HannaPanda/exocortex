@@ -188,6 +188,16 @@
     },
     "where": "Klik in de editor op een afbeelding; het menu verschijnt boven de afbeelding."
   },
+  "bilder-bearbeiten": {
+    "title": "Afbeeldingen bijsnijden, draaien en spiegelen",
+    "summary": "Een afbeelding op een pagina kun je direct in de editor bijsnijden, 90 graden draaien en spiegelen, zonder deze eerst te downloaden en opnieuw te uploaden. De bewerkte afbeelding vervangt de oude op de pagina; het origineel blijft bewaard.",
+    "details": {
+      "p1": "Klik op de afbeelding en in het menu erboven op Bewerken. In het venster draai je naar links of rechts, spiegel je horizontaal of verticaal en versleep je het uitsnedekader aan de hoeken of in zijn geheel naar de juiste plek. Toepassen plaatst het resultaat op de pagina.",
+      "p2": "Het bijsnijden gebeurt op de server vanuit het origineel in volledige resolutie, niet vanuit de verkleinde voorvertoning. Het resultaat is een nieuw bestand op dezelfde pagina in hetzelfde formaat; het origineel wordt niet gewijzigd. Met Strg+Z haal je de oude afbeelding meteen terug, en in de paginageschiedenis blijft deze gewoon bewaard.",
+      "p3": "Agents kunnen hetzelfde doen met exo_attachment_edit_image: rotatie, spiegeling en een uitsnede in fracties van de afbeelding. Daarna plaatsen ze het nieuwe afbeeldingsadres in het afbeeldingsblok. Pijlen, nummers en het onherkenbaar maken van delen zijn er nu nog niet."
+    },
+    "where": "Klik in de editor op een afbeelding en kies vervolgens in het menu boven de afbeelding voor Bewerken."
+  },
   "link-menue": {
     "title": "Menu bij een link: openen, kopiëren, bewerken",
     "summary": "Als de muis even stilstaat op een link in de tekst, verschijnt daaronder een klein menu. Het toont het adres en biedt Openen, Kopiëren, Bewerken en Verwijderen, zowel voor links naar het internet als voor verwijzingen naar pagina’s en secties.",

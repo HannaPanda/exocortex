@@ -339,7 +339,26 @@
     },
     "border": "Rahmen",
     "caption": "Bildunterschrift",
-    "captionPlaceholder": "Bildunterschrift hinzufügen"
+    "captionPlaceholder": "Bildunterschrift hinzufügen",
+    "edit": {
+      "open": "Bearbeiten",
+      "title": "Bild bearbeiten",
+      "description": "Zuschneiden, drehen oder spiegeln. Das Ergebnis wird als neues Bild gespeichert, das Original bleibt erhalten, und Strg+Z holt es zurück.",
+      "rotateLeft": "Nach links drehen",
+      "rotateRight": "Nach rechts drehen",
+      "flipHorizontal": "Waagerecht spiegeln",
+      "flipVertical": "Senkrecht spiegeln",
+      "resetCrop": "Ganzes Bild",
+      "cropArea": "Ausschnitt",
+      "cropHint": "Ziehe den Rahmen oder seine Ecken. Mit der Tastatur: Pfeiltasten verschieben den Ausschnitt, mit Umschalt ändern sie seine Größe.",
+      "corner": "Ecke ziehen",
+      "loading": "Bild wird geladen …",
+      "loadFailed": "Das Bild ließ sich nicht laden.",
+      "cancel": "Abbrechen",
+      "apply": "Übernehmen",
+      "applying": "Wird gespeichert …",
+      "gone": "Das Bild steht nicht mehr an dieser Stelle. Die bearbeitete Fassung ist gespeichert, aber nicht eingesetzt."
+    }
   },
   "linkBubble": {
     "label": "Verweis",

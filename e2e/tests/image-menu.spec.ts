@@ -124,4 +124,68 @@ test.describe('image menu', () => {
     await expect(reloaded).toHaveAttribute('data-border', '');
     await expect(reloaded.locator('figcaption')).toHaveText('Abb. 1: Grundriss');
   });
+
+  /**
+   * Crop and turn (issue #311): the edit becomes a new attachment, the page
+   * shows it, Strg+Z brings the original back, and the result is stored.
+   */
+  test('crops and turns a picture into a new file, and Strg+Z takes it back', async ({ page }) => {
+    const path = join(mkdtempSync(join(tmpdir(), 'exo-image-')), 'quer.png');
+    writeFileSync(path, png(1200, 600));
+
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    await createPage(page, `Bild bearbeiten ${Date.now().toString(36)}`);
+    const surface = page.getByTestId('editor-surface');
+    await expect(surface).toBeVisible();
+    await surface.click();
+    await page.keyboard.type('/bild');
+    await expect(page.getByTestId('slash-option-image')).toBeVisible();
+    await page.getByTestId('slash-option-image').click();
+    await page.setInputFiles('[data-testid="block-file-input"]', path);
+
+    const figure = surface.locator('figure[data-image]');
+    const picture = figure.locator('img[data-zoomable]');
+    await expect(picture).toBeVisible({ timeout: 30_000 });
+    await expect.poll(() => picture.evaluate((img) => img.naturalWidth)).toBe(1200);
+    const original = await picture.getAttribute('src');
+
+    await picture.click();
+    await expect(figure).toHaveClass(/ProseMirror-selectednode/);
+    await page.getByTestId('image-edit').click();
+    const dialog = page.getByTestId('image-edit-dialog');
+    await expect(dialog).toBeVisible();
+    const preview = dialog.getByTestId('image-edit-preview');
+    await expect.poll(() => preview.evaluate((canvas) => canvas.width)).toBe(1200);
+
+    // A turn to the right makes it upright, and the frame follows.
+    await dialog.getByTestId('image-edit-rotate-right').click();
+    await expect.poll(() => preview.evaluate((canvas) => canvas.width)).toBe(600);
+
+    // Ten steps narrower from the keyboard: 90 per cent of the width.
+    const crop = dialog.getByTestId('image-edit-crop');
+    await crop.focus();
+    for (let step = 0; step < 10; step += 1) await page.keyboard.press('Shift+ArrowLeft');
+    await dialog.getByTestId('image-edit-apply').click();
+    await expect(dialog).toBeHidden({ timeout: 30_000 });
+
+    await expect(picture).not.toHaveAttribute('src', original ?? '');
+    const edited = await picture.getAttribute('src');
+    expect(edited).toMatch(/^\/api\/attachments\/[A-Za-z0-9_-]+\/download$/);
+    await expect.poll(() => picture.evaluate((img) => img.naturalWidth)).toBe(540);
+    expect(await picture.evaluate((img) => img.naturalHeight)).toBe(1200);
+
+    // The original is untouched and comes back with Strg+Z.
+    await surface.focus();
+    await page.keyboard.press('ControlOrMeta+z');
+    await expect(picture).toHaveAttribute('src', original ?? '');
+    await expect.poll(() => picture.evaluate((img) => img.naturalWidth)).toBe(1200);
+    await page.keyboard.press('ControlOrMeta+Shift+z');
+    await expect(picture).toHaveAttribute('src', edited ?? '');
+
+    await page.waitForTimeout(1500);
+    await page.reload();
+    const reloaded = page.getByTestId('editor-surface').locator('figure[data-image] img');
+    await expect(reloaded).toHaveAttribute('src', edited ?? '', { timeout: 30_000 });
+  });
 });

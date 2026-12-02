@@ -188,6 +188,16 @@
     },
     "where": "No editor, clique em uma imagem; o menu aparece acima da imagem."
   },
+  "bilder-bearbeiten": {
+    "title": "Recortar, girar e espelhar imagens",
+    "summary": "Uma imagem em uma página pode ser recortada, girada em 90 graus e espelhada diretamente no editor, sem precisar baixar e enviar novamente. A imagem editada substitui a antiga na página, mantendo o original intacto.",
+    "details": {
+      "p1": "Clique na imagem e, no menu acima dela, em Editar. Na janela, você pode girar para a esquerda ou direita, espelhar na horizontal ou vertical e arrastar a moldura de recorte pelos cantos ou inteira até a posição correta. Aplicar insere o resultado na página.",
+      "p2": "O recorte é feito no servidor a partir do original em resolução total, não da pré-visualização reduzida. O resultado é um novo arquivo na mesma página e no mesmo formato; o original não é modificado. Strg+Z restaura a imagem antiga na hora, e ela continua disponível no histórico da página.",
+      "p3": "Agentes podem fazer o mesmo com exo_attachment_edit_image: rotação, espelhamento e uma área de recorte em proporções da imagem. Em seguida, eles inserem o novo endereço da imagem no bloco de imagem. Setas, numeração e desfoque de áreas ainda não estão disponíveis."
+    },
+    "where": "No editor, clique em uma imagem e, no menu acima dela, em Editar."
+  },
   "link-menue": {
     "title": "Menu em um link: abrir, copiar, alterar",
     "summary": "Se o mouse parar brevemente sobre um link no texto, um pequeno menu aparece logo abaixo. Ele mostra o endereço e permite abrir, copiar, editar e remover, tanto para links da web quanto para referências a páginas e seções.",

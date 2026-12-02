@@ -188,6 +188,16 @@
     },
     "where": "Click an image in the editor; the menu appears above the image."
   },
+  "bilder-bearbeiten": {
+    "title": "Crop, rotate, and flip images",
+    "summary": "An image on a page can be cropped, rotated by 90 degrees, and flipped directly in the editor without downloading and re-uploading it. The edited image replaces the old one on the page, while the original is kept.",
+    "details": {
+      "p1": "Click on the image and then on Edit in the menu above it. In the window, you can rotate left or right, flip horizontally or vertically, and drag the crop frame by its corners or move it as a whole to the right spot. Apply inserts the result into the page.",
+      "p2": "Cropping is performed on the server using the full-resolution original, not the downscaled preview. The result is a new file on the same page in the same format; the original remains unchanged. Ctrl+Z instantly restores the old image, and it remains available in the page history.",
+      "p3": "Agents can do the same with exo_attachment_edit_image: rotation, flipping, and a crop specified in fractions of the image. Afterwards, they insert the new image URL into the image block. Arrows, numbering, and blurring areas are not yet supported."
+    },
+    "where": "In the editor, click on an image, then click Edit in the menu above the image."
+  },
   "link-menue": {
     "title": "Link menu: open, copy, edit",
     "summary": "If you hover over a link in the text, a small menu appears below it. It displays the address and offers open, copy, edit, and remove options—both for web links and for references to pages and sections.",

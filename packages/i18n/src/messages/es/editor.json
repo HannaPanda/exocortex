@@ -339,7 +339,26 @@
     },
     "border": "Borde",
     "caption": "Pie de foto",
-    "captionPlaceholder": "Añadir un pie de foto"
+    "captionPlaceholder": "Añadir un pie de foto",
+    "edit": {
+      "open": "Editar",
+      "title": "Editar imagen",
+      "description": "Recorta, gira o voltea la imagen. El resultado se guardará como una imagen nueva, el original se conservará y podrás recuperarlo con Ctrl+Z.",
+      "rotateLeft": "Girar a la izquierda",
+      "rotateRight": "Girar a la derecha",
+      "flipHorizontal": "Voltear horizontalmente",
+      "flipVertical": "Voltear verticalmente",
+      "resetCrop": "Imagen completa",
+      "cropArea": "Recorte",
+      "cropHint": "Arrastra el marco o sus esquinas. Con el teclado: usa las teclas de flecha para mover el recorte o pulsa Mayús para cambiar su tamaño.",
+      "corner": "Arrastrar esquina",
+      "loading": "Cargando imagen…",
+      "loadFailed": "No se ha podido cargar la imagen.",
+      "cancel": "Cancelar",
+      "apply": "Aplicar",
+      "applying": "Guardando…",
+      "gone": "La imagen ya no está en este lugar. La versión editada se ha guardado, pero no se ha insertado."
+    }
   },
   "linkBubble": {
     "label": "Enlace",

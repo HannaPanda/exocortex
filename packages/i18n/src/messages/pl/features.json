@@ -188,6 +188,16 @@
     },
     "where": "W edytorze kliknij obraz; menu pojawi się nad obrazem."
   },
+  "bilder-bearbeiten": {
+    "title": "Przycinanie, obracanie i odbijanie obrazów",
+    "summary": "Obraz na stronie można przyciąć, obrócić o 90 stopni i odbić lustrzanie bezpośrednio w edytorze, bez konieczności pobierania i ponownego przesyłania. Edytowany obraz zastępuje poprzedni na stronie, a oryginał zostaje zachowany.",
+    "details": {
+      "p1": "Kliknij obraz, a w menu nad nim wybierz „Edytuj”. W oknie możesz obrócić obraz w lewo lub w prawo, odbić go w poziomie lub w pionie oraz przeciągnąć ramkę kadrowania za rogi lub w całości w odpowiednie miejsce. Przycisk „Zastosuj” wstawia wynik na stronę.",
+      "p2": "Kadrowanie odbywa się na serwerze na podstawie oryginału w pełnej rozdzielczości, a nie pomniejszonego podglądu. Wynikiem jest nowy plik na tej samej stronie w tym samym formacie; oryginał pozostaje bez zmian. Skrót Strg+Z natychmiast przywraca stary obraz, a w historii strony jest on nadal dostępny.",
+      "p3": "Agenci mogą zrobić to samo za pomocą narzędzia exo_attachment_edit_image: obrót, odbicie i kadrowanie jako ułamek wymiarów obrazu. Następnie wstawiają nowy adres obrazu do bloku obrazu. Strzałki, numeracja i zamazywanie fragmentów nie są jeszcze dostępne."
+    },
+    "where": "W edytorze kliknij obraz, a następnie w menu nad obrazem kliknij „Edytuj”."
+  },
   "link-menue": {
     "title": "Menu przy linku: otwieranie, kopiowanie, edycja",
     "summary": "Gdy najedziesz myszą na link w tekście i chwilę przytrzymasz kursor, pod spodem pojawi się małe menu. Pokazuje ono adres i pozwala na otwarcie, skopiowanie, edycję oraz usunięcie – zarówno w przypadku linków internetowych, jak i odnośników do stron oraz sekcji.",

@@ -339,7 +339,26 @@
     },
     "border": "Bordure",
     "caption": "Légende",
-    "captionPlaceholder": "Ajouter une légende"
+    "captionPlaceholder": "Ajouter une légende",
+    "edit": {
+      "open": "Modifier",
+      "title": "Modifier l’image",
+      "description": "Recadre, fais pivoter ou retourne l’image. Le résultat est enregistré comme une nouvelle image, l’originale est conservée et Ctrl+Z permet de la rétablir.",
+      "rotateLeft": "Faire pivoter vers la gauche",
+      "rotateRight": "Faire pivoter vers la droite",
+      "flipHorizontal": "Retourner horizontalement",
+      "flipVertical": "Retourner verticalement",
+      "resetCrop": "Image entière",
+      "cropArea": "Zone de recadrage",
+      "cropHint": "Fais glisser le cadre ou ses coins. Au clavier : les touches fléchées déplacent la zone, et avec Maj elles modifient sa taille.",
+      "corner": "Glisser le coin",
+      "loading": "Chargement de l’image…",
+      "loadFailed": "Impossible de charger l’image.",
+      "cancel": "Annuler",
+      "apply": "Appliquer",
+      "applying": "Enregistrement…",
+      "gone": "L’image n’est plus à cet endroit. La version modifiée est enregistrée, mais n’a pas été insérée."
+    }
   },
   "linkBubble": {
     "label": "Lien",

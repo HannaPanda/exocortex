@@ -148,6 +148,17 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     ],
   }),
   defineFeature({
+    id: 'bilder-bearbeiten',
+    area: 'seiten',
+    since: '2026-12-02',
+    references: ['#311'],
+    ui: {},
+    tools: ['exo_attachment_edit_image'],
+    shortcuts: [
+      'Im Bearbeiten-Fenster verschieben die Pfeiltasten den Ausschnitt, mit Umschalt ändern sie seine Größe',
+    ],
+  }),
+  defineFeature({
     id: 'link-menue',
     area: 'seiten',
     since: '2026-11-30',

@@ -188,6 +188,16 @@
     },
     "where": "Nell’editor fai clic su un’immagine; il menu compare sopra l’immagine."
   },
+  "bilder-bearbeiten": {
+    "title": "Ritagliare, ruotare e specchiare le immagini",
+    "summary": "Un’immagine su una pagina può essere ritagliata, ruotata di 90 gradi e specchiata direttamente nell’editor, senza doverla scaricare e ricaricare. L’immagine modificata sostituisce quella precedente sulla pagina, mentre l’originale viene conservato.",
+    "details": {
+      "p1": "Fai clic sull’immagine e seleziona Modifica nel menu sovrastante. Nella finestra puoi ruotarla a sinistra o a destra, specchiarla in orizzontale o in verticale e trascinare la cornice di ritaglio dagli angoli o per intero nella posizione desiderata. Applica inserisce il risultato nella pagina.",
+      "p2": "Il ritaglio viene eseguito sul server a partire dall’originale a piena risoluzione, non dall’anteprima rimpicciolita. Il risultato è un nuovo file sulla stessa pagina nello stesso formato; l’originale non viene modificato. Con Strg+Z puoi ripristinare subito la vecchia immagine, che resta comunque disponibile nella cronologia della pagina.",
+      "p3": "Gli agenti possono fare lo stesso con exo_attachment_edit_image: rotazione, specchiatura e un ritaglio specificato in proporzioni dell’immagine. Successivamente inseriscono il nuovo indirizzo dell’immagine nel blocco immagine. Frecce, numeri e l’oscuramento di aree non sono ancora disponibili."
+    },
+    "where": "Nell’editor fai clic su un’immagine, poi su Modifica nel menu sopra l’immagine."
+  },
   "link-menue": {
     "title": "Menu su un link: apri, copia, modifica",
     "summary": "Se il mouse si ferma brevemente su un link nel testo, sotto appare un piccolo menu. Mostra l’indirizzo e offre le opzioni per aprire, copiare, modificare e rimuovere, sia per i link web che per i riferimenti a pagine e sezioni.",

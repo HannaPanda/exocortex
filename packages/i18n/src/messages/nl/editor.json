@@ -339,7 +339,26 @@
     },
     "border": "Rand",
     "caption": "Bijschrift",
-    "captionPlaceholder": "Bijschrift toevoegen"
+    "captionPlaceholder": "Bijschrift toevoegen",
+    "edit": {
+      "open": "Bewerken",
+      "title": "Afbeelding bewerken",
+      "description": "Bijsnijden, draaien of spiegelen. Het resultaat wordt opgeslagen als een nieuwe afbeelding, het origineel blijft behouden en met Ctrl+Z zet je het terug.",
+      "rotateLeft": "Naar links draaien",
+      "rotateRight": "Naar rechts draaien",
+      "flipHorizontal": "Horizontaal spiegelen",
+      "flipVertical": "Verticaal spiegelen",
+      "resetCrop": "Volledige afbeelding",
+      "cropArea": "Uitsnede",
+      "cropHint": "Sleep het kader of de hoeken ervan. Met het toetsenbord: pijltjestoetsen verplaatsen de uitsnede, met Shift pas je het formaat aan.",
+      "corner": "Hoek verslepen",
+      "loading": "Afbeelding laden …",
+      "loadFailed": "De afbeelding kon niet worden geladen.",
+      "cancel": "Annuleren",
+      "apply": "Toepassen",
+      "applying": "Opslaan …",
+      "gone": "De afbeelding staat niet meer op deze plek. De bewerkte versie is opgeslagen, maar niet ingevoegd."
+    }
   },
   "linkBubble": {
     "label": "Link",
