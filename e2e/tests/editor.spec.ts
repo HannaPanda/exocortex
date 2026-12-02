@@ -687,9 +687,9 @@ test.describe('editor', () => {
     expect(second.x + second.width).toBeLessThanOrEqual(before.x);
 
     // A copy of the whole block carries the code and no number.
-    await pre.locator('code').click();
+    await pre.click({ position: { x: 200, y: 50 } });
     await page.keyboard.press('ControlOrMeta+a');
-    const copied = await page.locator('.exocortex-editor').evaluate((element) => {
+    const copied = await page.getByTestId('editor-surface').evaluate((element) => {
       const browser = globalThis as unknown as ClipboardBrowser;
       const data = new browser.DataTransfer();
       element.dispatchEvent(
