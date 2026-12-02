@@ -1,16 +1,26 @@
 // @vitest-environment jsdom
 import { Editor } from '@tiptap/core';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 import { buildEditorExtensions } from '@exocortex/editor';
 
 import { linkAtCaret, linkAtPosition } from './link-hover';
 
+const editors: Editor[] = [];
+
+// An editor left standing keeps its DOM observer's timer, which can fire after
+// jsdom has been torn down and fail the run with "document is not defined".
+afterEach(() => {
+  for (const editor of editors.splice(0)) editor.destroy();
+});
+
 function editorWithLink(): Editor {
-  return new Editor({
+  const editor = new Editor({
     extensions: buildEditorExtensions(),
     content: '<p>Siehe <a href="https://example.com/">Beispiel</a> und mehr</p>',
   });
+  editors.push(editor);
+  return editor;
 }
 
 describe('linkAtCaret', () => {
