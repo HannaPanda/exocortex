@@ -1451,7 +1451,8 @@ test.describe('editor', () => {
     expect(write.ok(), await write.text()).toBe(true);
     await page.reload();
     const surface = page.getByTestId('editor-surface');
-    const image = surface.locator(':scope > img');
+    // A picture is drawn as a figure since #291; the line follows the figure.
+    const image = surface.locator(':scope > figure[data-image] > img');
     await expect(image).toBeVisible({ timeout: 30_000 });
     await expect.poll(() => image.evaluate((img) => img.naturalHeight)).toBeGreaterThan(0);
 
@@ -1464,7 +1465,7 @@ test.describe('editor', () => {
     const box = await image.boundingBox();
     if (box === null) throw new Error('image has no layout');
     await page.mouse.click(box.x + 24, box.y + box.height + 16);
-    const line = surface.locator(':scope > img + p');
+    const line = surface.locator(':scope > figure[data-image] + p');
     await expect(line).toHaveCount(1);
     await expect(surface).not.toHaveAttribute('data-trailing-line');
     await expect(line).toHaveClass(/exocortex-list-ghost/);
