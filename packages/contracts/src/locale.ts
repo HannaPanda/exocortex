@@ -132,6 +132,28 @@ export const DEFAULT_PRESENCE_DEVICE_TYPE = true;
 export const DEFAULT_CHAT_DONE_NOTIFICATION = true;
 
 /**
+ * Pale line numbers in the left margin of a page's code blocks (issue #321).
+ *
+ * `off` shows none, `hover` shows them while the pointer rests on the block,
+ * `always` shows them all the time. Only the rendering: a number is drawn by
+ * the editor beside the code and is never part of the text, so it is not
+ * copied, not exported and not stored.
+ *
+ * `hover` by default. Most code on a page is read as a whole, and a column of
+ * numbers beside every snippet is noise; the moment one points at a block to
+ * talk about line twelve, they are there. The margin they stand in is kept in
+ * every mode but `off`, so their coming and going never moves the code.
+ *
+ * A setting of the person rather than of the block: whether one reads with
+ * numbers is a habit, the same on every page, and a per-block switch would be
+ * a decision every writer has to make for every reader.
+ */
+export const CODE_LINE_NUMBER_MODES = ['off', 'hover', 'always'] as const;
+export const codeLineNumbersSchema = z.enum(CODE_LINE_NUMBER_MODES);
+export type CodeLineNumbers = z.infer<typeof codeLineNumbersSchema>;
+export const DEFAULT_CODE_LINE_NUMBERS: CodeLineNumbers = 'hover';
+
+/**
  * How long an AI chat run has to have taken before its end is announced
  * (issue #320), in milliseconds, counted from when the message was sent.
  *
@@ -217,8 +239,9 @@ export function isSpellcheckLanguage(value: unknown): value is SpellcheckLanguag
  * The account's own settings that belong to the person rather than to a
  * workspace or a device: the interface language, how a time of day is
  * written, how the AI chat scrolls and which models its menu offers, how
- * a pinned page outline behaves, the browser's spell check, and whether the
- * others on a page see the kind of device one is on.
+ * a pinned page outline behaves, the browser's spell check, whether the
+ * others on a page see the kind of device one is on, and the line numbers of
+ * code blocks.
  *
  * `locale: null` means the account never chose. It is a different answer from
  * `'de'`: an undecided account follows its browser, a decided one does not.
@@ -233,6 +256,7 @@ export const userPreferencesSchema = z.object({
   activeBlockMarker: z.boolean(),
   presenceDeviceType: z.boolean(),
   chatDoneNotification: z.boolean(),
+  codeLineNumbers: codeLineNumbersSchema,
   timeFormat: timeFormatSchema,
   spellcheck: z.boolean(),
   /** `null` follows the interface language. */
@@ -259,6 +283,7 @@ export const updateUserPreferencesRequestSchema = z
     activeBlockMarker: z.boolean().optional(),
     presenceDeviceType: z.boolean().optional(),
     chatDoneNotification: z.boolean().optional(),
+    codeLineNumbers: codeLineNumbersSchema.optional(),
     timeFormat: timeFormatSchema.optional(),
     spellcheck: z.boolean().optional(),
     /** `null` clears the choice and follows the interface language again. */

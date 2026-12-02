@@ -2,6 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 
 import {
   type ChatScrollMode,
+  type CodeLineNumbers,
   isLocale,
   isSpellcheckLanguage,
   type OutlinePinnedMode,
@@ -12,6 +13,7 @@ import {
 } from '@exocortex/contracts';
 import {
   type ChatScrollMode as StoredChatScrollMode,
+  type CodeLineNumbers as StoredCodeLineNumbers,
   type OutlinePinnedMode as StoredOutlinePinnedMode,
   type OutlineTransparency as StoredOutlineTransparency,
   type PrismaClient,
@@ -51,6 +53,18 @@ const OUTLINE_TRANSPARENCY_TO_ROW: Record<OutlineTransparency, StoredOutlineTran
   strong: 'STRONG',
 };
 
+/** The line numbers of code blocks (issue #321). */
+const CODE_LINE_NUMBERS_FROM_ROW: Record<StoredCodeLineNumbers, CodeLineNumbers> = {
+  OFF: 'off',
+  HOVER: 'hover',
+  ALWAYS: 'always',
+};
+const CODE_LINE_NUMBERS_TO_ROW: Record<CodeLineNumbers, StoredCodeLineNumbers> = {
+  off: 'OFF',
+  hover: 'HOVER',
+  always: 'ALWAYS',
+};
+
 /** The clock a time of day is written on (issue #255). */
 const TIME_FORMAT_FROM_ROW: Record<StoredTimeFormat, TimeFormat> = {
   AUTO: 'auto',
@@ -70,7 +84,8 @@ const TIME_FORMAT_TO_ROW: Record<TimeFormat, StoredTimeFormat> = {
  * pinned page outline behaves (issue #283), whether the editor marks the
  * block the caret is in (issue #238), the browser's spell check (issue #294),
  * whether the others on a page see one's device type (issue #297),
- * whether an open tab announces a finished chat answer (issue #320)
+ * whether an open tab announces a finished chat answer (issue #320),
+ * the line numbers of code blocks (issue #321)
  * and which models the chat's model menu
  * offers (issue #271). The row they live on is the account itself, because a
  * preference that belongs to the person has no better owner.
@@ -92,6 +107,7 @@ export class PreferencesService {
         activeBlockMarker: true,
         presenceDeviceType: true,
         chatDoneNotification: true,
+        codeLineNumbers: true,
         timeFormat: true,
         spellcheck: true,
         spellcheckLanguage: true,
@@ -110,6 +126,7 @@ export class PreferencesService {
       activeBlockMarker: user.activeBlockMarker,
       presenceDeviceType: user.presenceDeviceType,
       chatDoneNotification: user.chatDoneNotification,
+      codeLineNumbers: CODE_LINE_NUMBERS_FROM_ROW[user.codeLineNumbers],
       timeFormat: TIME_FORMAT_FROM_ROW[user.timeFormat],
       spellcheck: user.spellcheck,
       spellcheckLanguage: isSpellcheckLanguage(user.spellcheckLanguage)
@@ -148,6 +165,9 @@ export class PreferencesService {
         ...(body.chatDoneNotification === undefined
           ? {}
           : { chatDoneNotification: body.chatDoneNotification }),
+        ...(body.codeLineNumbers === undefined
+          ? {}
+          : { codeLineNumbers: CODE_LINE_NUMBERS_TO_ROW[body.codeLineNumbers] }),
         ...(body.timeFormat === undefined
           ? {}
           : { timeFormat: TIME_FORMAT_TO_ROW[body.timeFormat] }),

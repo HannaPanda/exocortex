@@ -4,6 +4,7 @@ import {
   type AiModelListResponse,
   aiModelListResponseSchema,
   type ChatScrollMode,
+  type CodeLineNumbers,
   KNOWLEDGE_MAP_POINT_COLOURS,
   KNOWLEDGE_MAP_PULSE_COLOURS,
   knowledgeMapAppearancePatchSchema,
@@ -94,6 +95,12 @@ function describeSpellcheck(result: UserPreferences): string {
     : `an, Sprache ${result.spellcheckLanguage}`;
 }
 
+const CODE_LINE_NUMBER_WORDS: Record<CodeLineNumbers, string> = {
+  off: 'aus (off)',
+  hover: 'beim Überfahren mit der Maus (hover)',
+  always: 'immer (always)',
+};
+
 function renderPreferences(result: UserPreferences): string {
   return [
     `Sprache der Oberfläche: ${describeLocale(result.locale)}.`,
@@ -110,6 +117,7 @@ function renderPreferences(result: UserPreferences): string {
     `Gerätetyp (Desktop oder Mobil) anderen auf derselben Seite zeigen: ${result.presenceDeviceType ? 'an' : 'aus'}.`,
     `Browser-Benachrichtigung, wenn eine längere KI-Antwort fertig ist und der Tab nicht im Blick ist: ${result.chatDoneNotification ? 'an' : 'aus'}.`,
     `Rechtschreibprüfung des Browsers: ${describeSpellcheck(result)}.`,
+    `Zeilennummern in Codeblöcken: ${CODE_LINE_NUMBER_WORDS[result.codeLineNumbers]}.`,
   ].join('\n');
 }
 
@@ -123,7 +131,8 @@ export const userPreferencesTool: AnyToolDefinition = defineTool({
     'Cursor am linken Rand markiert, ob andere auf derselben Seite neben deinem Avatar sehen, ' +
     'ob du am Desktop oder mobil bist (presenceDeviceType), ob ein offener Tab sich mit einer ' +
     'Browser-Benachrichtigung meldet, wenn eine längere KI-Antwort fertig ist ' +
-    '(chatDoneNotification), und die Rechtschreibprüfung des Browsers (spellcheck true ' +
+    '(chatDoneNotification), ob Codeblöcke blasse Zeilennummern zeigen (codeLineNumbers off, ' +
+    'hover oder always), und die Rechtschreibprüfung des Browsers (spellcheck true ' +
     'oder false, spellcheckLanguage ein Sprachkürzel oder null für die Sprache der ' +
     'Oberfläche). locale null heißt, dass nie eine ' +
     'gewählt wurde; dann richtet sich die Oberfläche nach dem Browser. timeFormat ist auto ' +
@@ -189,7 +198,10 @@ export const userPreferencesSetTool: AnyToolDefinition = defineTool({
     'nicht sichtbar ist; sie nennt nur den Chat, nie die Antwort. Wirkt erst, wenn der Browser ' +
     'die Erlaubnis hat (die fragt nur die Person selbst in den Einstellungen ab, ein Agent kann ' +
     'sie nicht erteilen); false schaltet es ab. Für geschlossene Tabs und andere Geräte ist ' +
-    'das die Push-Art AI_RUN, pro Gerät über exo_push_device_update. chatModels: die Liste der Modell-Slugs, die ' +
+    'das die Push-Art AI_RUN, pro Gerät über exo_push_device_update. codeLineNumbers: off ' +
+    '(keine Zeilennummern), hover (Standard: blasse Nummern am linken Rand eines Codeblocks, ' +
+    'solange die Maus auf ihm ruht) oder always (immer); nur die Anzeige im Editor, die Nummern ' +
+    'sind nie Teil des Codes und werden nicht mitkopiert oder exportiert. chatModels: die Liste der Modell-Slugs, die ' +
     'das Modellmenü im KI-Chat anbieten soll (ersetzt die ganze Liste; die Slugs nennt ' +
     'exo_me_preferences, ein Slug, den es nicht gibt, wird abgelehnt); das Modell des offenen ' +
     'Chats und das Standardmodell bleiben immer sichtbar, und im Menü führt „Alle Modelle ' +

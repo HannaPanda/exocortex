@@ -86,6 +86,11 @@ model User {
   /// #320). Only the wish: the browser's permission is asked for separately,
   /// on a deliberate click, and stays with the browser.
   chatDoneNotification   Boolean             @default(true)
+  /// Whether a page's code blocks show pale line numbers in their left
+  /// margin (issue #321): never (`OFF`), while the pointer rests on the
+  /// block (`HOVER`) or always (`ALWAYS`). Drawn by the editor, never stored
+  /// in a document.
+  codeLineNumbers        CodeLineNumbers     @default(HOVER)
   /// Which registry models the AI chat's model menu offers this person
   /// (issue #271), as slugs. Empty means no choice made: the menu shows every
   /// enabled model, as before. A slug the registry no longer has is ignored
@@ -205,6 +210,13 @@ enum TimeFormat {
   AUTO
   H24
   H12
+}
+
+/// See `User.codeLineNumbers` (issue #321).
+enum CodeLineNumbers {
+  OFF
+  HOVER
+  ALWAYS
 }
 
 /// See `User.outlineTransparency` (issue #283).

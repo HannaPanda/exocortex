@@ -232,6 +232,7 @@ describe('user preferences contract (issue #282)', () => {
         activeBlockMarker: true,
         presenceDeviceType: true,
         chatDoneNotification: true,
+        codeLineNumbers: 'hover',
         timeFormat: 'auto',
         spellcheck: true,
         spellcheckLanguage: null,
@@ -285,6 +286,18 @@ describe('presence device type contract (issue #297)', () => {
     expect(() =>
       updateUserPreferencesRequestSchema.parse({ presenceDeviceType: 'mobile' }),
     ).toThrow();
+  });
+});
+
+describe('code line numbers contract (issue #321)', () => {
+  it('takes off, hover or always and nothing else', () => {
+    for (const codeLineNumbers of ['off', 'hover', 'always'] as const) {
+      expect(updateUserPreferencesRequestSchema.parse({ codeLineNumbers })).toEqual({
+        codeLineNumbers,
+      });
+    }
+    expect(() => updateUserPreferencesRequestSchema.parse({ codeLineNumbers: true })).toThrow();
+    expect(() => updateUserPreferencesRequestSchema.parse({ codeLineNumbers: 'focus' })).toThrow();
   });
 });
 

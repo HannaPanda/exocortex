@@ -16,6 +16,7 @@ const ROW = {
   activeBlockMarker: true,
   presenceDeviceType: true,
   chatDoneNotification: true,
+  codeLineNumbers: 'HOVER',
   timeFormat: 'AUTO',
   spellcheck: true,
   spellcheckLanguage: null as string | null,
@@ -81,5 +82,15 @@ describe('PreferencesService spell check (issue #294)', () => {
     expect(chosen).toMatchObject({ spellcheck: false, spellcheckLanguage: 'de-CH' });
     const cleared = await preferences.update('user-1', { spellcheckLanguage: null });
     expect(cleared).toMatchObject({ spellcheck: false, spellcheckLanguage: null });
+  });
+});
+
+describe('PreferencesService code line numbers (issue #321)', () => {
+  it('reads hover by default and stores the wire spelling as the row enum', async () => {
+    const { preferences, writes } = service([]);
+    expect((await preferences.get('user-1')).codeLineNumbers).toBe('hover');
+    const result = await preferences.update('user-1', { codeLineNumbers: 'always' });
+    expect(writes).toEqual([{ codeLineNumbers: 'ALWAYS' }]);
+    expect(result.codeLineNumbers).toBe('always');
   });
 });
