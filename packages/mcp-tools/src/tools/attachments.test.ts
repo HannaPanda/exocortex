@@ -4,6 +4,7 @@ import { type ExocortexApiClient } from '../client.js';
 import { toMcpResult } from '../protocol.js';
 import { ToolInputValidationError } from '../tool.js';
 
+import { attachmentEditImageTool } from './attachment-edit.js';
 import {
   attachmentCorrectTextTool,
   attachmentDownloadTicketTool,
@@ -590,5 +591,64 @@ describe('exo_attachment_download_ticket (issue #204)', () => {
     );
     expect(attachmentDownloadTicketTool.mutating).toBe(false);
     expect(attachmentDownloadTicketTool.surfaces).toEqual(['mcp']);
+  });
+});
+
+describe('exo_attachment_edit_image (issue #311)', () => {
+  const edited = {
+    attachment: {
+      id: 'edited001',
+      workspaceId: 'workspace1',
+      documentId: 'doc123456',
+      filename: 'foto.png',
+      mimeType: 'image/png',
+      byteSize: 1_200,
+      createdById: 'user12345',
+      createdAt: '2026-12-02T00:00:00.000Z',
+    },
+    downloadUrl: 'https://storage.example/presigned',
+    embedUrl: '/api/attachments/edited001/download',
+    sourceAttachmentId: 'image0001',
+    width: 300,
+    height: 400,
+  };
+
+  it('posts the edit without the id and names the address to swap in', async () => {
+    const { client, calls } = createFakeClient(edited);
+    const result = await attachmentEditImageTool.run(client, {
+      attachmentId: 'image0001',
+      rotate: 90,
+      crop: { x: 0.1, y: 0, width: 0.5, height: 1 },
+    });
+
+    expect(calls).toEqual([
+      {
+        method: 'POST',
+        path: '/api/attachments/image0001/edit',
+        query: undefined,
+        body: {
+          rotate: 90,
+          flipHorizontal: false,
+          flipVertical: false,
+          crop: { x: 0.1, y: 0, width: 0.5, height: 1 },
+        },
+      },
+    ]);
+    expect(result.text).toContain('/api/attachments/edited001/download');
+    expect(result.text).toContain('300 × 400');
+    expect(result.text).not.toContain('presigned');
+  });
+
+  it('refuses an edit that changes nothing and a crop past the edge', async () => {
+    const { client } = createFakeClient(edited);
+    await expect(
+      attachmentEditImageTool.run(client, { attachmentId: 'image0001' }),
+    ).rejects.toBeInstanceOf(ToolInputValidationError);
+    await expect(
+      attachmentEditImageTool.run(client, {
+        attachmentId: 'image0001',
+        crop: { x: 0.6, y: 0, width: 0.5, height: 1 },
+      }),
+    ).rejects.toBeInstanceOf(ToolInputValidationError);
   });
 });

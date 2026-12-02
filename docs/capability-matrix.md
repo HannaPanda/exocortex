@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-330 routes are reachable from at least one client; 196 from all three.
+331 routes are reachable from at least one client; 197 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -245,6 +245,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/ai/runs/:x/eval-case` | ✓ | · | ✓ | `exo_eval_case_from_run` |
 | `POST /api/ai/runs/:x/revert` | ✓ | · | · | — |
 | `POST /api/attachments/:x/download-tickets` | · | · | ✓ | `exo_attachment_download_ticket` |
+| `POST /api/attachments/:x/edit` | ✓ | ✓ | ✓ | `exo_attachment_edit_image` |
 | `POST /api/attachments/:x/text/reextract` | ✓ | ✓ | ✓ | `exo_attachment_reextract_text` |
 | `POST /api/attention/:x/resolve` | ✓ | ✓ | ✓ | `exo_attention_resolve` |
 | `POST /api/attention/:x/withdraw` | · | ✓ | ✓ | `exo_attention_withdraw` |

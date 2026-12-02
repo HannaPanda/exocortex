@@ -40,6 +40,7 @@ const PINNED = [
   'exo_agent_session_get',
   'exo_agent_session_list',
   'exo_ai_run_changes',
+  'exo_attachment_edit_image',
   'exo_attachment_read_image',
   'exo_attachment_read_text',
   'exo_attachment_upload',

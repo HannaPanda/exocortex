@@ -32,6 +32,8 @@ import {
 } from '../format.js';
 import { type AnyToolDefinition, defineTool } from '../tool.js';
 
+import { attachmentEditImageTool } from './attachment-edit.js';
+
 /**
  * `apps/api/src/attachments/attachments.controller.ts` has no
  * `GET /api/workspaces/:workspaceId/attachments` list route (checked against
@@ -751,6 +753,7 @@ export const ATTACHMENT_TOOLS: readonly AnyToolDefinition[] = [
   attachmentUploadTicketGetTool,
   attachmentReadTextTool,
   attachmentReadImageTool,
+  attachmentEditImageTool,
   attachmentDownloadTicketTool,
   attachmentReextractTextTool,
   attachmentCorrectTextTool,
