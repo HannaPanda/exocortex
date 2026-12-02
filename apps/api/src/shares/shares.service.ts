@@ -720,6 +720,7 @@ export class SharesService {
             overviewMode: true,
             coverAttachmentId: true,
             coverPosition: true,
+            coverPreset: true,
             orderKey: true,
             createdById: true,
             updatedById: true,

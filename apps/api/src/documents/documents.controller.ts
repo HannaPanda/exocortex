@@ -43,6 +43,8 @@ import {
   documentContentWriteRequestSchema,
   type DocumentContentWriteResponse,
   documentContentWriteResponseSchema,
+  type DocumentCoverFromUrlRequest,
+  documentCoverFromUrlRequestSchema,
   type DocumentDeletionPreview,
   documentDeletionPreviewSchema,
   type DocumentDeletionPreviewsResponse,
@@ -300,6 +302,26 @@ export class DocumentsController {
       filename: file.filename,
       declaredMimeType: file.declaredMimeType,
       body: file.body,
+      correlationId: currentCorrelationId(),
+    });
+  }
+
+  /**
+   * Fetches a picture from an address and makes it this page's cover (issue
+   * #335), through the same address check as every other import.
+   */
+  @Post(':documentId/cover/from-url')
+  @ApiBody({ schema: openApiSchema(documentCoverFromUrlRequestSchema) })
+  @ApiCreatedResponse({ schema: openApiResponseSchema(documentSummarySchema) })
+  async coverFromUrl(
+    @CurrentSession() session: VerifiedSession,
+    @Param('documentId') documentId: string,
+    @Body(zodPipe(documentCoverFromUrlRequestSchema)) body: DocumentCoverFromUrlRequest,
+  ): Promise<DocumentSummary> {
+    return this.cover.importAndSet({
+      documentId,
+      userId: session.userId,
+      url: body.url,
       correlationId: currentCorrelationId(),
     });
   }

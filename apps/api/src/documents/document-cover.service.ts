@@ -65,12 +65,43 @@ export class DocumentCoverService {
       correlationId: input.correlationId,
     });
 
+    return this.makeCover(uploaded.attachment, input);
+  }
+
+  /**
+   * The same, from an address on the web (issue #335): the API fetches the
+   * picture through the address check every other import uses (#212), and
+   * the browser never loads the foreign address itself.
+   */
+  async importAndSet(input: {
+    documentId: string;
+    userId: string;
+    url: string;
+    correlationId: string;
+  }): Promise<DocumentSummary> {
+    const context = await this.access.requireDocumentContext(input.documentId, input.userId);
+    assertPolicy(canEditDocument(context.role, context.document));
+
+    const imported = await this.attachments.uploadFromUrl({
+      workspaceId: context.workspaceId,
+      userId: input.userId,
+      request: { url: input.url, documentId: input.documentId, filename: null, propertyId: null },
+      correlationId: input.correlationId,
+    });
+    return this.makeCover(imported.attachment, input);
+  }
+
+  /** What makes a stored file a cover: an image, marked as cover-only, pointed at. */
+  private async makeCover(
+    attachment: { id: string; mimeType: string },
+    input: { documentId: string; userId: string; correlationId: string },
+  ): Promise<DocumentSummary> {
     // The upload accepts every allowed type; a cover is narrower than that. The
     // file is already stored at this point, so a wrong one is removed again
     // rather than left behind as an attachment nobody asked for.
-    if (!uploaded.attachment.mimeType.startsWith('image/')) {
+    if (!attachment.mimeType.startsWith('image/')) {
       await this.attachments.delete({
-        attachmentId: uploaded.attachment.id,
+        attachmentId: attachment.id,
         userId: input.userId,
         correlationId: input.correlationId,
       });
@@ -78,7 +109,7 @@ export class DocumentCoverService {
     }
 
     await this.prisma.attachment.update({
-      where: { id: uploaded.attachment.id },
+      where: { id: attachment.id },
       data: { isCover: true },
     });
 
@@ -87,7 +118,7 @@ export class DocumentCoverService {
     return this.documents.update({
       documentId: input.documentId,
       userId: input.userId,
-      request: { coverAttachmentId: uploaded.attachment.id, coverPosition: 50 },
+      request: { coverAttachmentId: attachment.id, coverPosition: 50 },
       correlationId: input.correlationId,
     });
   }

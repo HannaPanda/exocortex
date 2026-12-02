@@ -1045,6 +1045,10 @@ model Document {
   /// top edge, 100 the bottom, 50 the middle. The cover is always full width
   /// at a fixed height, so this is the only framing decision there is.
   coverPosition     Float       @default(50)
+  /// A cover from the gallery instead of a picture (issue #335): only the
+  /// name, from `DOCUMENT_COVER_PRESETS`; the colours come from the design
+  /// tokens in the browser. Never set together with `coverAttachmentId`.
+  coverPreset       String?
   /// Fractional index (base62). Lets a document be inserted between two
   /// siblings without renumbering the rest of the tree.
   ///

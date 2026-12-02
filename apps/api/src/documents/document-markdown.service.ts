@@ -46,6 +46,7 @@ import { RealtimeService } from '../realtime/realtime.service';
 
 import { foreignMediaWarnings, sectionLinkWarnings } from './document-content.service';
 import { DocumentFragmentService } from './document-fragment.service';
+import { toCoverPreset } from './document-shape';
 import { DOCUMENT_SELECT, toSummary } from './documents.service';
 import { PageLinkIdentityService } from './page-link-identity.service';
 import { applyResponseBudget } from './response-budget';
@@ -114,6 +115,7 @@ export class DocumentMarkdownService {
           type: true,
           coverAttachmentId: true,
           coverPosition: true,
+          coverPreset: true,
           createdAt: true,
           updatedAt: true,
         },
@@ -161,6 +163,7 @@ export class DocumentMarkdownService {
         // to crop, so it is written alongside it or not at all.
         cover: document.coverAttachmentId,
         coverPosition: document.coverAttachmentId === null ? undefined : document.coverPosition,
+        coverPreset: document.coverPreset,
         exocortexId: documentId,
         exocortexSchemaVersion: content.schemaVersion,
         type: document.type,
@@ -417,11 +420,20 @@ export class DocumentMarkdownService {
    * the page arrives without a cover.
    */
   private async resolveImportedCover(
-    frontmatter: { cover?: string | null; coverPosition?: number },
+    frontmatter: { cover?: string | null; coverPosition?: number; coverPreset?: string | null },
     workspaceId: string,
-  ): Promise<{ coverAttachmentId: string; coverPosition: number } | Record<string, never>> {
+  ): Promise<
+    | { coverAttachmentId: string; coverPosition: number }
+    | { coverPreset: string }
+    | Record<string, never>
+  > {
     const cover = frontmatter.cover;
-    if (typeof cover !== 'string' || cover.length === 0) return {};
+    // A gallery cover is only a name (issue #335): one this build knows
+    // arrives, any other is dropped like an unknown picture.
+    const preset = toCoverPreset(frontmatter.coverPreset ?? null);
+    if (typeof cover !== 'string' || cover.length === 0) {
+      return preset === null ? {} : { coverPreset: preset };
+    }
 
     const attachment = await this.prisma.attachment.findUnique({
       where: { id: cover },

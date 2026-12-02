@@ -3059,6 +3059,7 @@ describe('cover generation', () => {
           layout: 'narrow',
           coverAttachmentId: 'att1234567',
           coverPosition: 50,
+          coverPreset: null,
           overviewMode: 'off',
           orderKey: 'a0',
           createdById: 'user1234',

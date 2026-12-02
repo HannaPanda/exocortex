@@ -1,5 +1,7 @@
 import {
+  DOCUMENT_COVER_PRESETS,
   DOCUMENT_ICON_COLORS,
+  type DocumentCoverPreset,
   type DocumentIconColor,
   type DocumentLinkMatch,
   type DocumentSummary,
@@ -26,6 +28,8 @@ export interface DocumentRow {
   overviewMode: 'OFF' | 'AUTO';
   coverAttachmentId: string | null;
   coverPosition: number;
+  /** Validated by the contract, so the column is a plain string here. */
+  coverPreset: string | null;
   orderKey: string;
   createdById: string;
   updatedById: string;
@@ -58,6 +62,7 @@ export const DOCUMENT_SELECT = {
   overviewMode: true,
   coverAttachmentId: true,
   coverPosition: true,
+  coverPreset: true,
   orderKey: true,
   createdById: true,
   updatedById: true,
@@ -115,6 +120,14 @@ export function toIconColor(value: string | null): DocumentIconColor | null {
     : null;
 }
 
+/** A gallery name this build no longer knows reads as no cover, not as an error. */
+export function toCoverPreset(value: string | null): DocumentCoverPreset | null {
+  if (value === null) return null;
+  return (DOCUMENT_COVER_PRESETS as readonly string[]).includes(value)
+    ? (value as DocumentCoverPreset)
+    : null;
+}
+
 export function toSummary(row: DocumentRow): DocumentSummary {
   return {
     id: row.id,
@@ -128,6 +141,7 @@ export function toSummary(row: DocumentRow): DocumentSummary {
     overviewMode: OVERVIEW_MODE_TO_CONTRACT[row.overviewMode],
     coverAttachmentId: row.coverAttachmentId,
     coverPosition: row.coverPosition,
+    coverPreset: toCoverPreset(row.coverPreset),
     orderKey: row.orderKey,
     createdById: row.createdById,
     updatedById: row.updatedById,

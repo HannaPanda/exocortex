@@ -44,6 +44,7 @@ export async function readOverviewPage(
       parentId: true,
       overviewMode: true,
       coverAttachmentId: true,
+      coverPreset: true,
       updatedById: true,
       archivedAt: true,
       parent: { select: { title: true, overviewMode: true } },
@@ -72,7 +73,9 @@ export async function readOverviewPage(
     isOverview: row.overviewMode === 'AUTO',
     parentIsOverview: row.parent?.overviewMode === 'AUTO',
     ownText: (row.content?.markdown ?? '').slice(0, maxPageChars),
-    hasCover: row.coverAttachmentId !== null,
+    // A gallery cover is a cover somebody chose (issue #335): drawing a
+    // picture over it would take that choice away.
+    hasCover: row.coverAttachmentId !== null || row.coverPreset !== null,
     updatedById: row.updatedById,
     summary: row.digest?.summary ?? null,
     summaryInputHash: row.digest?.summaryInputHash ?? null,

@@ -185,7 +185,15 @@ tested (26 tests in `packages/auth/src/policies.test.ts`).
   `coverPosition`) because it is page metadata and not a block (ADR-007).
   `POST /api/documents/:id/cover` uploads and sets in one call and marks the
   file cover-only; the `collect-orphaned-covers` maintenance task deletes such
-  a file once nothing points at it any more.
+  a file once nothing points at it any more. `POST /api/documents/:id/cover/from-url`
+  does the same with an address, fetched through the address check of the
+  remote-file import (#212; `exo_page_cover_from_url`, web-fenced like
+  `exo_attachment_upload_url`). `coverPreset` is the third kind (issue #335):
+  the name of a gallery cover (`DOCUMENT_COVER_PRESETS`), drawn in the browser
+  from the design tokens (`cover-gallery.tsx`), never a file. A page has a
+  picture or a preset, never both: the update service clears the other one,
+  and a preset counts as a cover for the overview job, so no picture is drawn
+  over it. It travels as `coverPreset` in the frontmatter.
   `POST /api/documents/:id/cover/generate` is the other way to get one: it
   queues a `document-cover` job that draws the picture from a prompt (and, on
   request, from the page's title, headings and summary; issue #224) and then

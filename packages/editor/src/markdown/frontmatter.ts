@@ -13,6 +13,7 @@ export const EXOCORTEX_FRONTMATTER_KEYS = [
   'iconColor',
   'cover',
   'coverPosition',
+  'coverPreset',
   'exocortexId',
   'exocortexSchemaVersion',
   'type',
@@ -32,6 +33,8 @@ export interface Frontmatter {
   cover?: string | null;
   /** Vertical crop of the cover, in percent of its height. */
   coverPosition?: number;
+  /** A cover from the gallery instead of a picture (issue #335): only its name. */
+  coverPreset?: string | null;
   exocortexId?: string;
   exocortexSchemaVersion?: number;
   type?: string;
@@ -91,6 +94,9 @@ const FRONTMATTER_READERS: Readonly<Record<string, FrontmatterReader>> = {
     if (typeof value === 'number' && Number.isFinite(value)) {
       frontmatter.coverPosition = Math.min(100, Math.max(0, value));
     }
+  },
+  coverPreset: (frontmatter, value) => {
+    if (typeof value === 'string' || value === null) frontmatter.coverPreset = value;
   },
   exocortexId: (frontmatter, value) => {
     if (typeof value === 'string') frontmatter.exocortexId = value;

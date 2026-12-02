@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { coverPositionSchema, documentCoverPresetSchema } from './document-cover';
 import {
   collaborationAccessSchema,
   creatableDocumentTypeSchema,
@@ -55,56 +56,6 @@ export type AiRuleMode = z.infer<typeof aiRuleModeSchema>;
 export const overviewModeSchema = z.enum(['off', 'auto']);
 export type OverviewMode = z.infer<typeof overviewModeSchema>;
 
-/**
- * Vertical crop of the cover image, in percent of its height: 0 shows the top
- * edge, 100 the bottom, 50 the middle. The cover is always full width at a
- * fixed height, so this is the only framing decision a page offers.
- */
-export const coverPositionSchema = z.number().min(0).max(100);
-
-/**
- * Asking the AI to draw a cover.
- *
- * Answered before the picture exists: drawing takes tens of seconds, so the
- * request only enqueues the work and the page learns the outcome from the
- * `document.cover.generated` event.
- */
-export const generateDocumentCoverRequestSchema = z
-  .object({
-    /** What to draw. May stay empty when the page's own context is asked for. */
-    prompt: z.string().trim().max(1_000).default(''),
-    /**
-     * Whether the picture may also be drawn from the page itself (issue #224):
-     * its title, its headings as topics and its summary or opening, cut short.
-     * Off unless chosen, because it sends page text to the image model.
-     */
-    pageContext: z.boolean().default(false),
-  })
-  .refine((value) => value.pageContext || value.prompt.length >= 3, {
-    message: 'A prompt of at least three characters, or the page context, is required.',
-    path: ['prompt'],
-  });
-export type GenerateDocumentCoverRequest = z.infer<typeof generateDocumentCoverRequestSchema>;
-
-/** What of the page went to the image model, so a caller can see it (issue #224). */
-export const documentCoverContextSchema = z.object({
-  /** The page title the prompt named. */
-  title: z.string(),
-  /** The headings handed over as the page's main topics, at most ten. */
-  topics: z.array(z.string()),
-  /** Where the sentence about the page came from: its digest summary, its opening, or nothing. */
-  source: z.enum(['summary', 'opening', 'none']),
-});
-export type DocumentCoverContext = z.infer<typeof documentCoverContextSchema>;
-
-export const generateDocumentCoverResponseSchema = z.object({
-  status: z.literal('pending'),
-  documentId: idSchema,
-  /** `null` unless the page context was asked for. */
-  pageContext: documentCoverContextSchema.nullable().default(null),
-});
-export type GenerateDocumentCoverResponse = z.infer<typeof generateDocumentCoverResponseSchema>;
-
 /** The longest description a database may carry under its title (issue #341). */
 export const DATABASE_DESCRIPTION_MAX = 2000;
 
@@ -116,6 +67,12 @@ const updateDocumentFieldsSchema = z.object({
   /** An image attachment of the same workspace, or `null` to remove the cover. */
   coverAttachmentId: idSchema.nullable().optional(),
   coverPosition: coverPositionSchema.optional(),
+  /**
+   * A cover from the gallery (issue #335), or `null` to remove it. Setting it
+   * clears a picture, and setting a picture clears it; naming both at once
+   * with two values is refused.
+   */
+  coverPreset: documentCoverPresetSchema.nullable().optional(),
   aiRuleMode: aiRuleModeSchema.optional(),
   aiRuleTrigger: z.string().trim().max(300).nullable().optional(),
   aiRulePriority: z.number().int().optional(),
@@ -128,22 +85,32 @@ const updateDocumentFieldsSchema = z.object({
   /** COLLECTION only: folds a written description away, or shows it again. */
   databaseDescriptionHidden: z.boolean().optional(),
 });
-export const updateDocumentRequestSchema = updateDocumentFieldsSchema.refine(
-  (value) =>
-    value.title !== undefined ||
-    value.icon !== undefined ||
-    value.iconColor !== undefined ||
-    value.layout !== undefined ||
-    value.coverAttachmentId !== undefined ||
-    value.coverPosition !== undefined ||
-    value.aiRuleMode !== undefined ||
-    value.aiRuleTrigger !== undefined ||
-    value.aiRulePriority !== undefined ||
-    value.overviewMode !== undefined ||
-    value.databaseDescription !== undefined ||
-    value.databaseDescriptionHidden !== undefined,
-  { message: 'At least one field must be provided' },
-);
+export const updateDocumentRequestSchema = updateDocumentFieldsSchema
+  .refine(
+    (value) =>
+      value.title !== undefined ||
+      value.icon !== undefined ||
+      value.iconColor !== undefined ||
+      value.layout !== undefined ||
+      value.coverAttachmentId !== undefined ||
+      value.coverPosition !== undefined ||
+      value.coverPreset !== undefined ||
+      value.aiRuleMode !== undefined ||
+      value.aiRuleTrigger !== undefined ||
+      value.aiRulePriority !== undefined ||
+      value.overviewMode !== undefined ||
+      value.databaseDescription !== undefined ||
+      value.databaseDescriptionHidden !== undefined,
+    { message: 'At least one field must be provided' },
+  )
+  .refine(
+    (value) =>
+      value.coverAttachmentId === undefined ||
+      value.coverAttachmentId === null ||
+      value.coverPreset === undefined ||
+      value.coverPreset === null,
+    { message: 'A page has a cover picture or a gallery cover, not both' },
+  );
 export type UpdateDocumentRequest = z.infer<typeof updateDocumentRequestSchema>;
 
 export const moveDocumentRequestSchema = z.object({
@@ -174,6 +141,8 @@ export const documentSummarySchema = z.object({
   overviewMode: overviewModeSchema,
   coverAttachmentId: idSchema.nullable(),
   coverPosition: coverPositionSchema,
+  /** A cover from the gallery; `null` when the page has a picture or none. */
+  coverPreset: documentCoverPresetSchema.nullable().default(null),
   orderKey: z.string(),
   createdById: idSchema,
   updatedById: idSchema,

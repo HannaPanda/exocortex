@@ -673,6 +673,24 @@ describe('page covers', () => {
     expect(updated.coverAttachmentId).toBeNull();
     expect(updated.coverPosition).toBe(80);
   });
+
+  it('keeps a picture or a gallery cover, never both (issue #335)', async () => {
+    const documentId = await createPage('Galerie oder Bild');
+    const attachmentId = await createAttachment({ workspace: workspaceId, mimeType: 'image/png' });
+    const update = (request: Parameters<typeof service.update>[0]['request']) =>
+      service.update({ documentId, userId: ownerId, request, correlationId });
+
+    await update({ coverAttachmentId: attachmentId });
+    const preset = await update({ coverPreset: 'lagoon' });
+    expect(preset).toMatchObject({ coverPreset: 'lagoon', coverAttachmentId: null });
+
+    const picture = await update({ coverAttachmentId: attachmentId });
+    expect(picture).toMatchObject({ coverPreset: null, coverAttachmentId: attachmentId });
+
+    await update({ coverPreset: 'dusk' });
+    const removed = await update({ coverAttachmentId: null });
+    expect(removed).toMatchObject({ coverPreset: null, coverAttachmentId: null });
+  });
 });
 
 describe('generating a cover', () => {

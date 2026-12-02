@@ -134,6 +134,7 @@ function documentSummary(id: string, title: string) {
     layout: 'narrow',
     coverAttachmentId: null,
     coverPosition: 50,
+    coverPreset: null,
     overviewMode: 'off',
     orderKey: 'a0',
     createdById: userId,

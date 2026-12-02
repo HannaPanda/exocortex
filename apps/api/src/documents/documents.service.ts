@@ -471,6 +471,16 @@ export class DocumentsService {
         ? {}
         : { coverAttachmentId: request.coverAttachmentId }),
       ...(request.coverPosition === undefined ? {} : { coverPosition: request.coverPosition }),
+      // A page wears a picture or a gallery cover, never both (issue #335):
+      // choosing one takes the other away, and removing a picture removes
+      // whatever cover the page had.
+      ...(request.coverPreset === undefined ? {} : { coverPreset: request.coverPreset }),
+      ...(request.coverPreset !== undefined && request.coverPreset !== null
+        ? { coverAttachmentId: null }
+        : {}),
+      ...(request.coverAttachmentId !== undefined && request.coverPreset === undefined
+        ? { coverPreset: null }
+        : {}),
       ...(request.aiRuleMode === undefined
         ? {}
         : { aiRuleMode: AI_RULE_MODE_TO_DB[request.aiRuleMode] }),

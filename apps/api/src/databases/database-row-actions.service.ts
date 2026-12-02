@@ -18,7 +18,7 @@ import {
 import { CellFileCopyService, copiedValue } from '../attachments/cell-file-copy.service';
 import { AppError } from '../common/app-error';
 import { OutboxService } from '../common/outbox.service';
-import { DOCUMENT_SELECT, toIconColor } from '../documents/document-shape';
+import { DOCUMENT_SELECT, toCoverPreset, toIconColor } from '../documents/document-shape';
 import { DocumentsService } from '../documents/documents.service';
 import { PRISMA } from '../platform/platform.module';
 
@@ -174,6 +174,17 @@ export class DatabaseRowActionsService {
           coverAttachmentId: source.coverAttachmentId,
           coverPosition: source.coverPosition,
         },
+        correlationId: input.correlationId,
+      });
+    }
+
+    // A gallery cover is only a name, so it carries over as one (issue #335).
+    const coverPreset = toCoverPreset(source.coverPreset);
+    if (source.coverAttachmentId === null && coverPreset !== null) {
+      await this.documents.update({
+        documentId: created.id,
+        userId: input.userId,
+        request: { coverPreset },
         correlationId: input.correlationId,
       });
     }

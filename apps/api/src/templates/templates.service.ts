@@ -33,6 +33,7 @@ import { LOGGER } from '../common/logger.provider';
 import {
   DOCUMENT_SELECT,
   type DocumentRow,
+  toCoverPreset,
   toIconColor,
   toSummary,
 } from '../documents/document-shape';
@@ -297,6 +298,17 @@ export class TemplatesService {
           coverAttachmentId: template.document.coverAttachmentId,
           coverPosition: template.document.coverPosition,
         },
+        correlationId: input.correlationId,
+      });
+    }
+
+    // A gallery cover is only a name, so it carries over as one (issue #335).
+    const coverPreset = toCoverPreset(template.document.coverPreset);
+    if (template.document.coverAttachmentId === null && coverPreset !== null) {
+      await this.documents.update({
+        documentId: created.id,
+        userId: input.userId,
+        request: { coverPreset },
         correlationId: input.correlationId,
       });
     }
