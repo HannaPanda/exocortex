@@ -319,6 +319,17 @@
     },
     "where": "Seitenmenü oben rechts (die drei Punkte), „Link kopieren“."
   },
+  "linktitel-beim-einfuegen": {
+    "title": "Eingefügte Webadressen zeigen den Titel der Seite",
+    "summary": "Fügst du eine Webadresse in eine Seite ein, steht dort nach einem Moment der Titel der Webseite als Link statt der langen Adresse. Mit Strg+Z hast du wieder die Adresse, und im Menü am Link wechselst du jederzeit zwischen Titel und Adresse.",
+    "details": {
+      "p1": "Die Adresse wird sofort als Link eingefügt. eXocortex liest dann den Titel der Webseite, und sobald er da ist, wird er zum Text des Links; das Ziel bleibt die Adresse. Ein Strg+Z danach nimmt nur den Titel zurück und lässt die Adresse stehen.",
+      "p2": "Gibt es keinen Titel, antwortet die Seite nicht innerhalb von fünf Sekunden oder hast du den Link inzwischen schon verändert, bleibt die Adresse, wie sie ist. Hattest du vor dem Einfügen Text markiert, wird dein Text zum Link und bleibt stehen.",
+      "p3": "Im Menü am Link (Maus kurz darauf ruhen lassen oder den Cursor hineinsetzen) steht „Titel als Text“ oder „Adresse als Text“, je nachdem, was der Link gerade zeigt. Adressen von eXocortex selbst werden weiter zu Verweisen auf die Seite.",
+      "p4": "Den Titel liest der Server, nie dein Browser, und nur von öffentlich erreichbaren Adressen; er holt nur den Kopf der Seite und sonst nichts. Agenten bekommen denselben Titel mit dem Werkzeug exo_link_title."
+    },
+    "where": "Beim Einfügen einer Webadresse in eine Seite, und im Menü an jedem Link."
+  },
   "titelbild-aus-der-seite": {
     "title": "Titelbild aus dem Thema der Seite, mit gemerkter Beschreibung",
     "summary": "Beim Erzeugen eines Titelbilds kannst du „Kontext aus der Seite“ ankreuzen: dann malt das Bildmodell passend zu dem, worum es auf der Seite geht, auch ohne eigene Beschreibung. Deine Beschreibung bleibt für die Seite gespeichert, und ein vorhandenes Bild bleibt stehen, bis das neue da ist.",

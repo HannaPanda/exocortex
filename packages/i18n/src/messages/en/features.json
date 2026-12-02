@@ -319,6 +319,17 @@
     },
     "where": "Page menu at the top right (the three dots), “Copy link”."
   },
+  "linktitel-beim-einfuegen": {
+    "title": "Pasted web addresses show the page title",
+    "summary": "When you paste a web address into a page, after a moment the title of the website appears as the link instead of the long address. With Strg+Z you get the address back, and you can switch between title and address at any time in the link menu.",
+    "details": {
+      "p1": "The address is pasted immediately as a link. eXocortex then reads the title of the website, and as soon as it is available, it becomes the link text; the destination remains the address. A subsequent Strg+Z only undoes the title and leaves the address in place.",
+      "p2": "If there is no title, the page does not respond within five seconds, or you have already modified the link in the meantime, the address remains as it is. If you had selected text before pasting, your text becomes the link and stays.",
+      "p3": "In the menu on the link (hover with the mouse or place the cursor inside), you will see “Title as text” or “Address as text”, depending on what the link is currently showing. Addresses from eXocortex itself continue to turn into references to the page.",
+      "p4": "The server reads the title, never your browser, and only from publicly accessible addresses; it fetches only the head of the page and nothing else. Agents get the same title using the exo_link_title tool."
+    },
+    "where": "When pasting a web address into a page, and in the menu on any link."
+  },
   "titelbild-aus-der-seite": {
     "title": "Cover image from the page topic, with remembered description",
     "summary": "When generating a cover image, you can check “Context from page”: the image model then paints something fitting what the page is about, even without your own description. Your description stays saved for the page, and an existing image remains in place until the new one is ready.",

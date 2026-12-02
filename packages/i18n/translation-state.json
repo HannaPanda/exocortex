@@ -10384,6 +10384,10 @@
       "source": "fb9dfc581693d5fa",
       "output": "a6a32dbc5618ea39"
     },
+    "editor.linkBubble.noTitle": {
+      "source": "92ba36529351cd43",
+      "output": "03e45b2041a34924"
+    },
     "editor.linkBubble.open": {
       "source": "bc385a30b5378841",
       "output": "ed077f3d8125d60d"
@@ -10391,6 +10395,18 @@
     "editor.linkBubble.remove": {
       "source": "3828375a2d45384b",
       "output": "c3812fc4acb861d5"
+    },
+    "editor.linkBubble.titleLoading": {
+      "source": "f533ff08cb2f761f",
+      "output": "5c74eaa22fac01f9"
+    },
+    "editor.linkBubble.useAddress": {
+      "source": "c6af94909f3c2ace",
+      "output": "cc10f9cb86ffabbe"
+    },
+    "editor.linkBubble.useTitle": {
+      "source": "b81246dca7922e82",
+      "output": "d253703e3faebed5"
     },
     "editor.linkMenu.apply": {
       "source": "43e093ed8706917e",
@@ -15859,6 +15875,34 @@
     "features.link-menue.where": {
       "source": "b9dc55f411d06494",
       "output": "dee7b7f6d751745a"
+    },
+    "features.linktitel-beim-einfuegen.details.p1": {
+      "source": "67c2ccf7f3d5e221",
+      "output": "01b5950e30df34bb"
+    },
+    "features.linktitel-beim-einfuegen.details.p2": {
+      "source": "da2825fb1a426cb5",
+      "output": "12afecf0bcb97410"
+    },
+    "features.linktitel-beim-einfuegen.details.p3": {
+      "source": "5a7fc5fa7e2ebbb2",
+      "output": "81f139af5cdcf34c"
+    },
+    "features.linktitel-beim-einfuegen.details.p4": {
+      "source": "d59d6c7586929cc4",
+      "output": "ab4c5813ef4b31a7"
+    },
+    "features.linktitel-beim-einfuegen.summary": {
+      "source": "108fa00225650dfe",
+      "output": "d7ce0bac27c2b355"
+    },
+    "features.linktitel-beim-einfuegen.title": {
+      "source": "f35106e7ec3789ff",
+      "output": "fb70399889b3905c"
+    },
+    "features.linktitel-beim-einfuegen.where": {
+      "source": "d1c57728531250dc",
+      "output": "d48a90ea11e1145d"
     },
     "features.listen-ebenen.details.p1": {
       "source": "06acb7e9ea861ae0",
@@ -38894,6 +38938,10 @@
       "source": "fb9dfc581693d5fa",
       "output": "08dab6446d0e6fae"
     },
+    "editor.linkBubble.noTitle": {
+      "source": "92ba36529351cd43",
+      "output": "23d67dc7301c1c43"
+    },
     "editor.linkBubble.open": {
       "source": "bc385a30b5378841",
       "output": "a01a5fce396edb61"
@@ -38901,6 +38949,18 @@
     "editor.linkBubble.remove": {
       "source": "3828375a2d45384b",
       "output": "c9894cf002f90bd0"
+    },
+    "editor.linkBubble.titleLoading": {
+      "source": "f533ff08cb2f761f",
+      "output": "7517d57dc6fe86fc"
+    },
+    "editor.linkBubble.useAddress": {
+      "source": "c6af94909f3c2ace",
+      "output": "e73c6e01f47a3845"
+    },
+    "editor.linkBubble.useTitle": {
+      "source": "b81246dca7922e82",
+      "output": "6992d6a04589d4e9"
     },
     "editor.linkMenu.apply": {
       "source": "43e093ed8706917e",
@@ -44369,6 +44429,34 @@
     "features.link-menue.where": {
       "source": "b9dc55f411d06494",
       "output": "57f5b4f1414ada29"
+    },
+    "features.linktitel-beim-einfuegen.details.p1": {
+      "source": "67c2ccf7f3d5e221",
+      "output": "8f6fe52abdb5c4c2"
+    },
+    "features.linktitel-beim-einfuegen.details.p2": {
+      "source": "da2825fb1a426cb5",
+      "output": "c1bd294748327b46"
+    },
+    "features.linktitel-beim-einfuegen.details.p3": {
+      "source": "5a7fc5fa7e2ebbb2",
+      "output": "36c143d0937c08a3"
+    },
+    "features.linktitel-beim-einfuegen.details.p4": {
+      "source": "d59d6c7586929cc4",
+      "output": "cff23de782ae96b0"
+    },
+    "features.linktitel-beim-einfuegen.summary": {
+      "source": "108fa00225650dfe",
+      "output": "4790032588751217"
+    },
+    "features.linktitel-beim-einfuegen.title": {
+      "source": "f35106e7ec3789ff",
+      "output": "a232a7d1cde3a46a"
+    },
+    "features.linktitel-beim-einfuegen.where": {
+      "source": "d1c57728531250dc",
+      "output": "36439def92b5efa7"
     },
     "features.listen-ebenen.details.p1": {
       "source": "06acb7e9ea861ae0",
@@ -67404,6 +67492,10 @@
       "source": "fb9dfc581693d5fa",
       "output": "58ac5bd8e15c56f0"
     },
+    "editor.linkBubble.noTitle": {
+      "source": "92ba36529351cd43",
+      "output": "b05fa8a2dc8bac29"
+    },
     "editor.linkBubble.open": {
       "source": "bc385a30b5378841",
       "output": "9fb440435a046647"
@@ -67411,6 +67503,18 @@
     "editor.linkBubble.remove": {
       "source": "3828375a2d45384b",
       "output": "5e5d0216ce0b5b9e"
+    },
+    "editor.linkBubble.titleLoading": {
+      "source": "f533ff08cb2f761f",
+      "output": "e451055c34803cba"
+    },
+    "editor.linkBubble.useAddress": {
+      "source": "c6af94909f3c2ace",
+      "output": "03cf310816351150"
+    },
+    "editor.linkBubble.useTitle": {
+      "source": "b81246dca7922e82",
+      "output": "9ba7beac6565c25e"
     },
     "editor.linkMenu.apply": {
       "source": "43e093ed8706917e",
@@ -72879,6 +72983,34 @@
     "features.link-menue.where": {
       "source": "b9dc55f411d06494",
       "output": "c46adeb5d46db83a"
+    },
+    "features.linktitel-beim-einfuegen.details.p1": {
+      "source": "67c2ccf7f3d5e221",
+      "output": "3e3eb46aa2fca46d"
+    },
+    "features.linktitel-beim-einfuegen.details.p2": {
+      "source": "da2825fb1a426cb5",
+      "output": "0d31bda7654bd6f8"
+    },
+    "features.linktitel-beim-einfuegen.details.p3": {
+      "source": "5a7fc5fa7e2ebbb2",
+      "output": "391d9a8cbd9b0dfb"
+    },
+    "features.linktitel-beim-einfuegen.details.p4": {
+      "source": "d59d6c7586929cc4",
+      "output": "cc5553c31eb96003"
+    },
+    "features.linktitel-beim-einfuegen.summary": {
+      "source": "108fa00225650dfe",
+      "output": "ce14db8bc35173d4"
+    },
+    "features.linktitel-beim-einfuegen.title": {
+      "source": "f35106e7ec3789ff",
+      "output": "d0ef60fed4ef2ef5"
+    },
+    "features.linktitel-beim-einfuegen.where": {
+      "source": "d1c57728531250dc",
+      "output": "a3404888b67311df"
     },
     "features.listen-ebenen.details.p1": {
       "source": "06acb7e9ea861ae0",
@@ -95914,6 +96046,10 @@
       "source": "fb9dfc581693d5fa",
       "output": "ebd7dc0ecbbde14a"
     },
+    "editor.linkBubble.noTitle": {
+      "source": "92ba36529351cd43",
+      "output": "afe8fa7b946c8894"
+    },
     "editor.linkBubble.open": {
       "source": "bc385a30b5378841",
       "output": "12abcf9ee7d648df"
@@ -95921,6 +96057,18 @@
     "editor.linkBubble.remove": {
       "source": "3828375a2d45384b",
       "output": "fd69f0d7f2635fc3"
+    },
+    "editor.linkBubble.titleLoading": {
+      "source": "f533ff08cb2f761f",
+      "output": "3e5334bcf3e04978"
+    },
+    "editor.linkBubble.useAddress": {
+      "source": "c6af94909f3c2ace",
+      "output": "42349476d03b9869"
+    },
+    "editor.linkBubble.useTitle": {
+      "source": "b81246dca7922e82",
+      "output": "90b9685cdb292716"
     },
     "editor.linkMenu.apply": {
       "source": "43e093ed8706917e",
@@ -101389,6 +101537,34 @@
     "features.link-menue.where": {
       "source": "b9dc55f411d06494",
       "output": "3ac8a0e15dde2846"
+    },
+    "features.linktitel-beim-einfuegen.details.p1": {
+      "source": "67c2ccf7f3d5e221",
+      "output": "0d9ee870bcabe7c1"
+    },
+    "features.linktitel-beim-einfuegen.details.p2": {
+      "source": "da2825fb1a426cb5",
+      "output": "2469dc28e6599530"
+    },
+    "features.linktitel-beim-einfuegen.details.p3": {
+      "source": "5a7fc5fa7e2ebbb2",
+      "output": "c98056996e5637d7"
+    },
+    "features.linktitel-beim-einfuegen.details.p4": {
+      "source": "d59d6c7586929cc4",
+      "output": "76a1706425b9bd56"
+    },
+    "features.linktitel-beim-einfuegen.summary": {
+      "source": "108fa00225650dfe",
+      "output": "690fe380236e4bf8"
+    },
+    "features.linktitel-beim-einfuegen.title": {
+      "source": "f35106e7ec3789ff",
+      "output": "46b08bf7327af5eb"
+    },
+    "features.linktitel-beim-einfuegen.where": {
+      "source": "d1c57728531250dc",
+      "output": "59162a7aa30a74d8"
     },
     "features.listen-ebenen.details.p1": {
       "source": "06acb7e9ea861ae0",
@@ -124424,6 +124600,10 @@
       "source": "fb9dfc581693d5fa",
       "output": "a6a32dbc5618ea39"
     },
+    "editor.linkBubble.noTitle": {
+      "source": "92ba36529351cd43",
+      "output": "a3c50735a16beb74"
+    },
     "editor.linkBubble.open": {
       "source": "bc385a30b5378841",
       "output": "5b1e5c22784e131f"
@@ -124431,6 +124611,18 @@
     "editor.linkBubble.remove": {
       "source": "3828375a2d45384b",
       "output": "d6c44c3e95df5008"
+    },
+    "editor.linkBubble.titleLoading": {
+      "source": "f533ff08cb2f761f",
+      "output": "a00c6a418f1ad77c"
+    },
+    "editor.linkBubble.useAddress": {
+      "source": "c6af94909f3c2ace",
+      "output": "96663ee216b2b85c"
+    },
+    "editor.linkBubble.useTitle": {
+      "source": "b81246dca7922e82",
+      "output": "35dbfdec705498ac"
     },
     "editor.linkMenu.apply": {
       "source": "43e093ed8706917e",
@@ -129899,6 +130091,34 @@
     "features.link-menue.where": {
       "source": "b9dc55f411d06494",
       "output": "e738ded83aaf0045"
+    },
+    "features.linktitel-beim-einfuegen.details.p1": {
+      "source": "67c2ccf7f3d5e221",
+      "output": "164e41d8af13fec1"
+    },
+    "features.linktitel-beim-einfuegen.details.p2": {
+      "source": "da2825fb1a426cb5",
+      "output": "250adf8570c2209d"
+    },
+    "features.linktitel-beim-einfuegen.details.p3": {
+      "source": "5a7fc5fa7e2ebbb2",
+      "output": "b6985670c5e94f76"
+    },
+    "features.linktitel-beim-einfuegen.details.p4": {
+      "source": "d59d6c7586929cc4",
+      "output": "a1bd6d4d9fd6d209"
+    },
+    "features.linktitel-beim-einfuegen.summary": {
+      "source": "108fa00225650dfe",
+      "output": "e218864525658450"
+    },
+    "features.linktitel-beim-einfuegen.title": {
+      "source": "f35106e7ec3789ff",
+      "output": "7cd09ab8f99c2a3f"
+    },
+    "features.linktitel-beim-einfuegen.where": {
+      "source": "d1c57728531250dc",
+      "output": "912604bf0ce41ed9"
     },
     "features.listen-ebenen.details.p1": {
       "source": "06acb7e9ea861ae0",
@@ -152934,6 +153154,10 @@
       "source": "fb9dfc581693d5fa",
       "output": "a8e9df835c52d797"
     },
+    "editor.linkBubble.noTitle": {
+      "source": "92ba36529351cd43",
+      "output": "bec1ca5b1327cd07"
+    },
     "editor.linkBubble.open": {
       "source": "bc385a30b5378841",
       "output": "9488448fb288dbe9"
@@ -152941,6 +153165,18 @@
     "editor.linkBubble.remove": {
       "source": "3828375a2d45384b",
       "output": "ae2d7e6c046a5b00"
+    },
+    "editor.linkBubble.titleLoading": {
+      "source": "f533ff08cb2f761f",
+      "output": "e69d1640b0ddc06e"
+    },
+    "editor.linkBubble.useAddress": {
+      "source": "c6af94909f3c2ace",
+      "output": "113d15c6d174a67b"
+    },
+    "editor.linkBubble.useTitle": {
+      "source": "b81246dca7922e82",
+      "output": "6b6c83b996b2f2fe"
     },
     "editor.linkMenu.apply": {
       "source": "43e093ed8706917e",
@@ -158409,6 +158645,34 @@
     "features.link-menue.where": {
       "source": "b9dc55f411d06494",
       "output": "e1b5c3864b459619"
+    },
+    "features.linktitel-beim-einfuegen.details.p1": {
+      "source": "67c2ccf7f3d5e221",
+      "output": "5500d81c0487845d"
+    },
+    "features.linktitel-beim-einfuegen.details.p2": {
+      "source": "da2825fb1a426cb5",
+      "output": "457d23247b332c21"
+    },
+    "features.linktitel-beim-einfuegen.details.p3": {
+      "source": "5a7fc5fa7e2ebbb2",
+      "output": "1d2be470e6f9eac8"
+    },
+    "features.linktitel-beim-einfuegen.details.p4": {
+      "source": "d59d6c7586929cc4",
+      "output": "15e8c80eaf6df482"
+    },
+    "features.linktitel-beim-einfuegen.summary": {
+      "source": "108fa00225650dfe",
+      "output": "d877016be159bc99"
+    },
+    "features.linktitel-beim-einfuegen.title": {
+      "source": "f35106e7ec3789ff",
+      "output": "5ac3642968c48bf2"
+    },
+    "features.linktitel-beim-einfuegen.where": {
+      "source": "d1c57728531250dc",
+      "output": "63ca66dc38d4bbea"
     },
     "features.listen-ebenen.details.p1": {
       "source": "06acb7e9ea861ae0",
@@ -181444,6 +181708,10 @@
       "source": "fb9dfc581693d5fa",
       "output": "a6a32dbc5618ea39"
     },
+    "editor.linkBubble.noTitle": {
+      "source": "92ba36529351cd43",
+      "output": "fe6df52e576aad15"
+    },
     "editor.linkBubble.open": {
       "source": "bc385a30b5378841",
       "output": "a01a5fce396edb61"
@@ -181451,6 +181719,18 @@
     "editor.linkBubble.remove": {
       "source": "3828375a2d45384b",
       "output": "a3037dc71a43fa40"
+    },
+    "editor.linkBubble.titleLoading": {
+      "source": "f533ff08cb2f761f",
+      "output": "2b74207389f7b162"
+    },
+    "editor.linkBubble.useAddress": {
+      "source": "c6af94909f3c2ace",
+      "output": "82eaa0b5cced76bf"
+    },
+    "editor.linkBubble.useTitle": {
+      "source": "b81246dca7922e82",
+      "output": "6992d6a04589d4e9"
     },
     "editor.linkMenu.apply": {
       "source": "43e093ed8706917e",
@@ -186919,6 +187199,34 @@
     "features.link-menue.where": {
       "source": "b9dc55f411d06494",
       "output": "a123a6f66e216a80"
+    },
+    "features.linktitel-beim-einfuegen.details.p1": {
+      "source": "67c2ccf7f3d5e221",
+      "output": "159505d78df8e112"
+    },
+    "features.linktitel-beim-einfuegen.details.p2": {
+      "source": "da2825fb1a426cb5",
+      "output": "003f2802c2c7bdc3"
+    },
+    "features.linktitel-beim-einfuegen.details.p3": {
+      "source": "5a7fc5fa7e2ebbb2",
+      "output": "2ea65875e1044982"
+    },
+    "features.linktitel-beim-einfuegen.details.p4": {
+      "source": "d59d6c7586929cc4",
+      "output": "41166299de5eb4c9"
+    },
+    "features.linktitel-beim-einfuegen.summary": {
+      "source": "108fa00225650dfe",
+      "output": "121cb4cfad380b9a"
+    },
+    "features.linktitel-beim-einfuegen.title": {
+      "source": "f35106e7ec3789ff",
+      "output": "6cea633bb614d76f"
+    },
+    "features.linktitel-beim-einfuegen.where": {
+      "source": "d1c57728531250dc",
+      "output": "d4139f34eca80a5a"
     },
     "features.listen-ebenen.details.p1": {
       "source": "06acb7e9ea861ae0",

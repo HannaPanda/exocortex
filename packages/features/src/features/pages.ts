@@ -244,6 +244,15 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     shortcuts: ['Strg+K, dann „Link zur Seite kopieren“'],
   }),
   defineFeature({
+    id: 'linktitel-beim-einfuegen',
+    area: 'seiten',
+    since: '2026-12-02',
+    references: ['#322'],
+    ui: {},
+    shortcuts: ['Strg+Z nach dem Einfügen: Adresse statt Titel'],
+    tools: ['exo_link_title'],
+  }),
+  defineFeature({
     id: 'titelbild-aus-der-seite',
     area: 'seiten',
     since: '2026-11-28',

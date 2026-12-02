@@ -319,6 +319,17 @@
     },
     "where": "Paginamenu rechtsboven (de drie puntjes), „Link kopiëren”."
   },
+  "linktitel-beim-einfuegen": {
+    "title": "Geplakte webadressen tonen de titel van de pagina",
+    "summary": "Plak je een webadres in een pagina, dan verschijnt daar na een ogenblik de titel van de webpagina als link in plaats van het lange adres. Met Strg+Z heb je weer het adres terug, en via het menu bij de link wissel je op elk moment tussen titel en adres.",
+    "details": {
+      "p1": "Het adres wordt meteen als link ingevoegd. eXocortex leest vervolgens de titel van de webpagina en zodra die er is, wordt die de tekst van de link; de bestemming blijft het adres. Met Strg+Z maak je daarna alleen de titel ongedaan en blijft het adres staan.",
+      "p2": "Is er geen titel, reageert de pagina niet binnen vijf seconden of heb je de link intussen al bewerkt, dan blijft het adres zoals het is. Had je vóór het plakken al tekst geselecteerd, dan wordt jouw tekst de link en blijft die staan.",
+      "p3": "In het menu bij de link (de muisaanwijzer er even op laten rusten of de cursor erin plaatsen) staat „Titel als tekst” of „Adres als tekst”, afhankelijk van wat de link momenteel toont. Adressen van eXocortex zelf worden gewoon verwijzingen naar de pagina.",
+      "p4": "De server leest de titel, nooit je browser, en alleen van openbaar bereikbare adressen; hij haalt alleen de kop van de pagina op en verder niets. Agenten krijgen dezelfde titel met de tool exo_link_title."
+    },
+    "where": "Bij het plakken van een webadres in een pagina, en in het menu bij elke link."
+  },
   "titelbild-aus-der-seite": {
     "title": "Omslagafbeelding op basis van het paginathema, met onthouden beschrijving",
     "summary": "Bij het genereren van een omslagafbeelding kun je „Context uit de pagina” aanvinken: dan tekent het beeldmodel passend bij waar de pagina over gaat, ook zonder eigen beschrijving. Je beschrijving blijft voor de pagina bewaard en een bestaande afbeelding blijft staan tot de nieuwe er is.",

@@ -67,6 +67,9 @@ What is deliberately still missing is listed under
   rename or a move keeps it intact; it is read as the reader, so the source's
   permissions apply where it is shown; and it expands one level, which is what
   makes a cycle impossible rather than detectable (ADR-045)
+- a pasted web address shows its page's title as the link's words, read by
+  the server through the address guard, never by the browser; `Strg + Z`
+  gives the bare address back (issue #322)
 - deterministic Markdown export and import (frontmatter, task lists, tables,
   wiki links, callouts, stable block ids), with the choice of exporting a
   transclusion as the reference or as the text it shows

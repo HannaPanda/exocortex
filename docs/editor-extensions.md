@@ -1356,6 +1356,29 @@ belongs is kept in plugin state and mapped through every transaction in
 between, and a collaborator's sync that replaces the whole stretch falls back
 to the caret. Inside code the paste is left alone.
 
+### A pasted web address shows its page's title
+
+Any other single `http(s)` address pasted onto nothing selected is handled by
+`WebAddressPaste` (`apps/web/src/components/editor/web-address-paste.ts`,
+issue #322), priority 1050: after `PageAddressPaste`, ahead of the link
+extension. It writes the address at once, linked, exactly as the link
+extension would, then asks `POST /api/workspaces/:x/research/link-title` for
+the page's title. The browser never talks to the pasted host: the API reads
+it with `readLinkTitle` (`packages/ai/src/link-title.ts`), one GET through
+`createGuardedFetch` with `allowHttp`, every redirect through the guard again,
+only the head, five seconds for everything, no AI switch.
+
+When the title arrives the link's words are replaced, but only while the
+stretch is still the address, linked to itself (`stillAsPasted`); typing into
+it, re-linking it or a collaborator replacing it means somebody decided. The
+replacement is a step of its own in the collaborative history: the Yjs undo
+manager merges changes within 500 ms, so `stopUndoCapturing` ends the step
+before and after it (that is why `apps/web` depends on `@tiptap/y-tiptap`
+directly, the same copy the collaboration extension uses). `Strg + Z` then
+takes the title back and leaves the bare address. The link's menu offers
+"Titel als Text" or "Adresse als Text" for any web link later
+(`link-bubble.tsx`).
+
 ## Document migrations
 
 `EXOCORTEX_SCHEMA_VERSION` is stored on every `DocumentContent` and

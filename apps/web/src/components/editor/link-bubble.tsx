@@ -3,7 +3,15 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { type Editor, useEditorState } from '@tiptap/react';
 import { BubbleMenu } from '@tiptap/react/menus';
-import { CheckIcon, CopyIcon, ExternalLinkIcon, PencilIcon, UnlinkIcon } from 'lucide-react';
+import {
+  CheckIcon,
+  CopyIcon,
+  ExternalLinkIcon,
+  LinkIcon,
+  PencilIcon,
+  TypeIcon,
+  UnlinkIcon,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
@@ -17,6 +25,7 @@ import {
   ToolbarSeparator,
 } from '@exocortex/ui';
 
+import { useLinkTitleLookup } from '@/lib/api/link-title-queries';
 import { pageLinkQueryOptions } from '@/lib/api/page-link-queries';
 import { useDocumentHrefs } from '@/lib/document-href-context';
 
@@ -25,6 +34,7 @@ import { FollowLinkContext } from './follow-link-context';
 import { linkAddressFor } from './link-address';
 import { type LinkAt, linkAtCaret, useLinkHover } from './link-hover';
 import { displayValue, LinkMenu } from './link-menu';
+import { pastedWebAddress } from './web-address-paste';
 
 interface LinkBubbleProps {
   editor: Editor;
@@ -134,6 +144,8 @@ export function LinkBubble({ editor, workspaceId }: LinkBubbleProps) {
               onOpen={() => actions.open(caretLink)}
               onCopy={() => actions.copy(caretLink)}
               onRemove={() => editor.chain().focus().extendMarkRange('link').unsetLink().run()}
+              words={actions.wordsFor(caretLink)}
+              onWords={() => actions.switchWords(caretLink)}
               onEscape={() => editor.commands.focus()}
               edit={
                 <LinkMenu
@@ -188,6 +200,8 @@ export function LinkBubble({ editor, workspaceId }: LinkBubbleProps) {
                     }
                   : null
               }
+              words={actions.wordsFor(hovered)}
+              onWords={() => actions.switchWords(hovered)}
               onEscape={hover.close}
               edit={
                 editor.isEditable ? (
@@ -233,6 +247,9 @@ interface LinkToolbarProps {
   onCopy: () => void;
   /** `null` where the reader may not change the page. */
   onRemove: (() => void) | null;
+  /** What the words button offers for this link, `null` for no button. */
+  words: LinkWords | null;
+  onWords: () => void;
   onEscape: () => void;
   edit: React.ReactNode;
 }
@@ -246,6 +263,8 @@ function LinkToolbar({
   onOpen,
   onCopy,
   onRemove,
+  words,
+  onWords,
   onEscape,
   edit,
 }: LinkToolbarProps) {
@@ -305,6 +324,25 @@ function LinkToolbar({
 
       {edit}
 
+      {words === null ? null : (
+        <ToolbarButton
+          render={
+            <Button
+              variant="ghost"
+              size="sm"
+              data-testid="link-bubble-words"
+              data-state={words}
+              disabled={words === 'loading'}
+              onMouseDown={keepCaret}
+              onClick={onWords}
+            />
+          }
+        >
+          {words === 'address' ? <LinkIcon /> : <TypeIcon />}
+          <span aria-live="polite">{t(WORDS_LABEL[words])}</span>
+        </ToolbarButton>
+      )}
+
       {onRemove === null ? null : (
         <ToolbarButton
           render={
@@ -324,12 +362,38 @@ function LinkToolbar({
   );
 }
 
-/** Open, copy and remove, for a link wherever the menu stands. */
+/**
+ * What the words button of a web link offers (issue #322): its page's title
+ * while the link reads as its address, the address once it reads otherwise.
+ * `loading` while the title is read, `none` when there was none to read.
+ */
+type LinkWords = 'title' | 'address' | 'loading' | 'none';
+
+const WORDS_LABEL = {
+  title: 'useTitle',
+  address: 'useAddress',
+  loading: 'titleLoading',
+  none: 'noTitle',
+} as const;
+
+/** The words a link stands on, as the document holds them now. */
+function wordsOf(editor: Editor, link: LinkAt): string {
+  const size = editor.state.doc.content.size;
+  if (link.from < 0 || link.to > size || link.from >= link.to) return '';
+  return editor.state.doc.textBetween(link.from, link.to);
+}
+
+/** Open, copy, remove and reword, for a link wherever the menu stands. */
 function useLinkActions(editor: Editor, workspaceId: string) {
   const followLinkRef = React.useContext(FollowLinkContext);
   const queryClient = useQueryClient();
   const hrefs = useDocumentHrefs();
   const [copyState, setCopyState] = React.useState<CopyState>('idle');
+  const lookupTitle = useLinkTitleLookup(workspaceId);
+  const [titleState, setTitleState] = React.useState<{
+    href: string;
+    state: 'loading' | 'none';
+  } | null>(null);
   const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   React.useEffect(
@@ -402,5 +466,55 @@ function useLinkActions(editor: Editor, workspaceId: string) {
       .run();
   };
 
-  return { open, copy, removeAt, copyState };
+  /** `null` where the link is not a web address of another site, or the page cannot change. */
+  const wordsFor = (link: LinkAt): LinkWords | null => {
+    if (!editor.isEditable || link.documentId !== null) return null;
+    if (pastedWebAddress(link.href, window.location.origin) === null) return null;
+    if (wordsOf(editor, link) !== link.href) return 'address';
+    return titleState?.href === link.href ? titleState.state : 'title';
+  };
+
+  /**
+   * Writes the link's words anew, keeping the link and every other mark on
+   * them, as one step `Strg + Z` takes back. Only while the link still
+   * stands where and as it was asked about.
+   */
+  const rewordAt = (link: LinkAt, words: string): void => {
+    const type = editor.schema.marks.link;
+    if (type === undefined || words.length === 0) return;
+    editor
+      .chain()
+      .command(({ tr, state }) => {
+        if (link.to > state.doc.content.size) return false;
+        const mark = type.isInSet(state.doc.resolve(link.from + 1).marks());
+        if (mark?.attrs.href !== link.href) return false;
+        tr.replaceWith(
+          link.from,
+          link.to,
+          state.schema.text(words, state.doc.resolve(link.from + 1).marks()),
+        );
+        return true;
+      })
+      .run();
+  };
+
+  const switchWords = (link: LinkAt): void => {
+    const offer = wordsFor(link);
+    if (offer === 'address') {
+      rewordAt(link, link.href);
+      return;
+    }
+    if (offer !== 'title' && offer !== 'none') return;
+    setTitleState({ href: link.href, state: 'loading' });
+    void lookupTitle(link.href).then((title) => {
+      if (title === null || title === link.href || wordsOf(editor, link) !== link.href) {
+        setTitleState({ href: link.href, state: 'none' });
+        return;
+      }
+      setTitleState(null);
+      rewordAt(link, title);
+    });
+  };
+
+  return { open, copy, removeAt, copyState, wordsFor, switchWords };
 }

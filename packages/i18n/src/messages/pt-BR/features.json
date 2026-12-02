@@ -319,6 +319,17 @@
     },
     "where": "Menu da página no canto superior direito (os três pontos), „Copiar link“."
   },
+  "linktitel-beim-einfuegen": {
+    "title": "Endereços da web colados mostram o título da página",
+    "summary": "Se você colar um endereço da web em uma página, após um instante o título da página da web aparecerá como link em vez do endereço longo. Com Strg+Z você volta para o endereço, e no menu do link você pode alternar a qualquer momento entre o título e o endereço.",
+    "details": {
+      "p1": "O endereço é inserido imediatamente como um link. O eXocortex lê então o título da página da web e, assim que ele estiver disponível, ele se torna o texto do link; o destino continua sendo o endereço. Pressionar Strg+Z logo em seguida desfaz apenas o título, mantendo o endereço.",
+      "p2": "Se não houver título, se a página não responder em até cinco segundos ou se você já tiver alterado o link nesse meio-tempo, o endereço permanecerá como está. Se você tinha selecionado um texto antes de colar, o seu texto se tornará o link e será mantido.",
+      "p3": "No menu do link (ao passar o mouse brevemente sobre ele ou posicionar o cursor nele) é exibido „Título como texto” ou „Endereço como texto”, dependendo do que o link estiver mostrando no momento. Endereços do próprio eXocortex continuam sendo transformados em links para a página.",
+      "p4": "O título é lido pelo servidor, nunca pelo seu navegador, e apenas a partir de endereços publicamente acessíveis; ele busca apenas o cabeçalho da página e nada mais. Os agentes recebem o mesmo título com a ferramenta exo_link_title."
+    },
+    "where": "Ao colar um endereço da web em uma página e no menu de qualquer link."
+  },
   "titelbild-aus-der-seite": {
     "title": "Imagem de capa a partir do tema da página, com descrição salva",
     "summary": "Ao gerar uma imagem de capa, você pode marcar „Contexto da página”: assim, o modelo de imagem cria uma ilustração adequada ao tema da página, mesmo sem uma descrição própria. A sua descrição fica salva para a página, e a imagem existente permanece visível até que a nova esteja pronta.",

@@ -319,6 +319,17 @@
     },
     "where": "Menu della pagina in alto a destra (i tre punti), „Copia link“."
   },
+  "linktitel-beim-einfuegen": {
+    "title": "Gli indirizzi web incollati mostrano il titolo della pagina",
+    "summary": "Se incolli un indirizzo web in una pagina, dopo un istante comparirà il titolo del sito web come link anziché il lungo indirizzo. Con Strg+Z torni all’indirizzo, e nel menu del link puoi passare in qualsiasi momento da titolo a indirizzo e viceversa.",
+    "details": {
+      "p1": "L’indirizzo viene inserito subito come link. eXocortex legge quindi il titolo del sito web e, non appena è disponibile, lo imposta come testo del link; la destinazione resta l’indirizzo. Premendo Strg+Z subito dopo annulli solo il titolo, lasciando l’indirizzo.",
+      "p2": "Se non c’è alcun titolo, se la pagina non risponde entro cinque secondi o se nel frattempo hai già modificato il link, l’indirizzo rimane invariato. Se prima di incollare avevi selezionato del testo, quel testo diventa il link e non cambia.",
+      "p3": "Nel menu del link (passandoci sopra con il mouse o posizionandovi il cursore) trovi «Titolo come testo» o «Indirizzo come testo», a seconda di cosa mostra attualmente il link. Gli indirizzi interni di eXocortex continuano a trasformarsi in collegamenti alla pagina.",
+      "p4": "Il titolo viene letto dal server, mai dal tuo browser, e solo per indirizzi pubblicamente accessibili; recupera solo l’intestazione della pagina e nient’altro. Gli agenti ottengono lo stesso titolo con lo strumento exo_link_title."
+    },
+    "where": "Quando incolli un indirizzo web in una pagina, e nel menu di ogni link."
+  },
   "titelbild-aus-der-seite": {
     "title": "Immagine di copertina dal tema della pagina, con descrizione memorizzata",
     "summary": "Quando generi un’immagine di copertina puoi spuntare «Contesto dalla pagina»: il modello di immagini creerà qualcosa di adatto al tema della pagina, anche senza una descrizione da parte tua. La tua descrizione rimane salvata per la pagina, e l’immagine attuale rimane visibile finché la nuova non è pronta.",

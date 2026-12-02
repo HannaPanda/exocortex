@@ -98,6 +98,7 @@ import { attachmentMediaInfoResolverFor } from '@/lib/api/attachment-info';
 import { uploadAttachment } from '@/lib/api/attachment-queries';
 import { apiRequest } from '@/lib/api/client';
 import { useDocumentTree } from '@/lib/api/document-queries';
+import { useLinkTitleLookup } from '@/lib/api/link-title-queries';
 import { queryKeys } from '@/lib/api/query-keys';
 
 import { ActiveBlockMarker } from './active-block-marker';
@@ -111,6 +112,7 @@ import {
   type SavedQueryEmbedSelection,
 } from './saved-query-embed-context';
 import { Spellcheck } from './spellcheck';
+import { WebAddressPaste } from './web-address-paste';
 import { WritingRoom } from './writing-room';
 
 interface CollaborativeEditorProps {
@@ -310,6 +312,17 @@ function EditorSurface({
       }),
     [documentId, queryClient, untitledPage, workspaceId],
   );
+  // Any other pasted web address shows its page's title once the API has
+  // read it (issue #322); `Strg + Z` gives the bare address back.
+  const lookupLinkTitle = useLinkTitleLookup(workspaceId);
+  const webAddressPaste = React.useMemo(
+    () =>
+      WebAddressPaste.configure({
+        origin: () => window.location.origin,
+        lookup: lookupLinkTitle,
+      }),
+    [lookupLinkTitle],
+  );
 
   /**
    * Dropped and pasted files. Kept here rather than in the chrome because the
@@ -424,6 +437,7 @@ function EditorSurface({
           wikiLinkMarkers,
           agentEditMarkers,
           pageAddressPaste,
+          webAddressPaste,
           // A peer requirement of the drag handle: dragging selects a whole node
           // range. Without it the handle is registered but never becomes visible,
           // because the plugin cannot resolve a range to grab. The wrapper keeps
@@ -506,6 +520,7 @@ function EditorSurface({
       wikiLinkMarkers,
       agentEditMarkers,
       pageAddressPaste,
+      webAddressPaste,
       placeholder,
       contentLabel,
       words,

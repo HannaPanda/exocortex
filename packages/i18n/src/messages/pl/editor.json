@@ -367,7 +367,11 @@
     "copied": "Skopiowano",
     "copyFailed": "Nie skopiowano",
     "edit": "Edytuj",
-    "remove": "Usuń"
+    "remove": "Usuń",
+    "useTitle": "Tytuł jako tekst",
+    "useAddress": "Adres jako tekst",
+    "titleLoading": "Wczytywanie tytułu…",
+    "noTitle": "Nie znaleziono tytułu"
   },
   "linkMenu": {
     "inputLabel": "Adres lub tytuł strony",

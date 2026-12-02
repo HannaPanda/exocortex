@@ -319,6 +319,17 @@
     },
     "where": "Menu de la page en haut à droite (les trois points), « Copier le lien »."
   },
+  "linktitel-beim-einfuegen": {
+    "title": "Les adresses web collées affichent le titre de la page",
+    "summary": "Si tu colles une adresse web dans une page, le titre de la page web apparaît après un instant sous forme de lien au lieu de la longue adresse. Avec Strg+Z, tu retrouves l’adresse, et dans le menu du lien, tu peux basculer à tout moment entre le titre et l’adresse.",
+    "details": {
+      "p1": "L’adresse est immédiatement insérée sous forme de lien. eXocortex lit ensuite le titre de la page web, et dès qu’il est disponible, il devient le texte du lien ; la cible reste l’adresse. Un Strg+Z juste après annule uniquement le titre et laisse l’adresse en place.",
+      "p2": "S’il n’y a pas de titre, si la page ne répond pas dans les cinq secondes ou si tu as déjà modifié le lien entre-temps, l’adresse reste telle quelle. Si tu avais sélectionné du texte avant de coller, ton texte devient le lien et reste en place.",
+      "p3": "Dans le menu du lien (en survolant brièvement avec la souris ou en plaçant le curseur dedans), il est indiqué « Titre comme texte » ou « Adresse comme texte », selon ce que le lien affiche actuellement. Les adresses d’eXocortex lui-même continuent d’être converties en références vers la page.",
+      "p4": "Le titre est lu par le serveur, jamais par ton navigateur, et uniquement pour les adresses accessibles publiquement ; il ne récupère que l’en-tête de la page et rien d’autre. Les agents obtiennent le même titre avec l’outil exo_link_title."
+    },
+    "where": "Lors du collage d’une adresse web dans une page, et dans le menu de chaque lien."
+  },
   "titelbild-aus-der-seite": {
     "title": "Image de couverture d’après le sujet de la page, avec description mémorisée",
     "summary": "Lors de la création d’une image de couverture, tu peux cocher « Contexte de la page » : le modèle d’image génère alors une illustration adaptée au sujet de la page, même sans description de ta part. Ta description reste enregistrée pour cette page, et l’image existante reste affichée jusqu’à ce que la nouvelle soit prête.",

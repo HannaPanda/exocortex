@@ -367,7 +367,11 @@
     "copied": "Copiado",
     "copyFailed": "Falha ao copiar",
     "edit": "Editar",
-    "remove": "Remover"
+    "remove": "Remover",
+    "useTitle": "Título como texto",
+    "useAddress": "Endereço como texto",
+    "titleLoading": "Carregando título…",
+    "noTitle": "Nenhum título encontrado"
   },
   "linkMenu": {
     "inputLabel": "Endereço ou título da página",

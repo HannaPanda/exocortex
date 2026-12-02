@@ -367,7 +367,11 @@
     "copied": "Copiado",
     "copyFailed": "No se pudo copiar",
     "edit": "Editar",
-    "remove": "Eliminar"
+    "remove": "Eliminar",
+    "useTitle": "Título como texto",
+    "useAddress": "Dirección como texto",
+    "titleLoading": "Leyendo el título…",
+    "noTitle": "No se encontró ningún título"
   },
   "linkMenu": {
     "inputLabel": "Dirección o título de la página",

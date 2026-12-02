@@ -319,6 +319,17 @@
     },
     "where": "Menú de la página arriba a la derecha (los tres puntos), «Copiar enlace»."
   },
+  "linktitel-beim-einfuegen": {
+    "title": "Las direcciones web pegadas muestran el título de la página",
+    "summary": "Si pegas una dirección web en una página, tras un instante aparecerá el título del sitio web como enlace en lugar de la dirección larga. Con Strg+Z recuperas la dirección, y en el menú del enlace puedes alternar en cualquier momento entre el título y la dirección.",
+    "details": {
+      "p1": "La dirección se pega de inmediato como enlace. A continuación, eXocortex lee el título del sitio web y, en cuanto lo obtiene, pasa a ser el texto del enlace; el destino sigue siendo la dirección. Si pulsas Strg+Z justo después, solo se deshace el título y se mantiene la dirección.",
+      "p2": "Si no hay título, la página no responde en cinco segundos o ya has modificado el enlace entretanto, la dirección se queda tal cual. Si habías seleccionado texto antes de pegar, tu texto se convierte en el enlace y se conserva.",
+      "p3": "En el menú del enlace (al pasar el ratón por encima un momento o situar el cursor dentro) aparece «Título como texto» o «Dirección como texto», según lo que muestre el enlace en ese momento. Las direcciones de eXocortex mismo siguen transformándose en enlaces a la página correspondiente.",
+      "p4": "El título lo lee el servidor, nunca tu navegador, y solo desde direcciones accesibles públicamente; únicamente descarga la cabecera de la página y nada más. Los agentes obtienen el mismo título mediante la herramienta exo_link_title."
+    },
+    "where": "Al pegar una dirección web en una página y en el menú de cada enlace."
+  },
   "titelbild-aus-der-seite": {
     "title": "Imagen de portada a partir del tema de la página, con descripción recordada",
     "summary": "Al generar una imagen de portada, puedes marcar «Contexto de la página»: el modelo de imagen creará algo adecuado al contenido de la página, incluso sin descripción propia. Tu descripción se guarda para la página, y la imagen actual se mantiene visible hasta que la nueva esté lista.",

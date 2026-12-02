@@ -367,7 +367,11 @@
     "copied": "Gekopieerd",
     "copyFailed": "Niet gekopieerd",
     "edit": "Bewerken",
-    "remove": "Verwijderen"
+    "remove": "Verwijderen",
+    "useTitle": "Titel als tekst",
+    "useAddress": "Adres als tekst",
+    "titleLoading": "Titel laden …",
+    "noTitle": "Geen titel gevonden"
   },
   "linkMenu": {
     "inputLabel": "Adres of paginatitel",
