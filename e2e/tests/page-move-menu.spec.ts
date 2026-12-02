@@ -43,7 +43,10 @@ test.describe('moving the open page from its menu', () => {
 
     // Still the same page, now with its new parent in the path.
     await expect(page).toHaveURL(new RegExp(`/seite/${movingId}`));
-    await expect(page.locator(`nav a[href*="${parentId}"]`)).toContainText(parentTitle);
+    // The breadcrumb's link, not the sidebar's (whose links carry a test id).
+    await expect(
+      page.locator(`nav a[href$="/seite/${parentId}"]:not([data-testid])`),
+    ).toContainText(parentTitle);
 
     // Still writable: the editor takes text straight away.
     await waitForCollaboration(page);

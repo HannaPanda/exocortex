@@ -146,7 +146,11 @@ export function useMovePagePicker({
   };
 
   if (query.trim() === '') {
-    for (const suggestion of (suggestions.data?.suggestions ?? []).slice(0, SUGGESTIONS)) {
+    // Where the page already is answers nothing; it stays findable below.
+    const useful = (suggestions.data?.suggestions ?? [])
+      .filter((suggestion) => suggestion.parentId !== detail.parentId)
+      .slice(0, SUGGESTIONS);
+    for (const suggestion of useful) {
       push(
         {
           id: `move-suggestion-${suggestion.parentId ?? 'root'}`,
