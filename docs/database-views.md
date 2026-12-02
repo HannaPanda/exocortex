@@ -279,8 +279,8 @@ and fitted to its content by a double-click on that divider, Enter on it, or
 cell's content is laid out once more at `max-content` inside the cell (so a
 wrapping title counts as one line, a list of chips as one row), the cell's
 padding and a visible AI mark (`data-cell-mark`) are added, and the widest
-result is clamped to `DATABASE_COLUMN_MIN_WIDTH`..`DATABASE_COLUMN_MAX_WIDTH`
-and stored in `columnWidths` like a dragged width. It measures the rows the
+result is clamped to `DATABASE_COLUMN_MIN_WIDTH`..`DATABASE_COLUMN_FIT_MAX_WIDTH`
+(80..720) and stored in `columnWidths` like a dragged width. It measures the rows the
 table has loaded, the view's first page, and not rows it never fetched. Note
 that the double-click differs from the panel dividers (`ResizeHandle`), where
 it resets to the default width: a column follows the spreadsheet convention.
@@ -290,6 +290,10 @@ visible column at once (issue #333): the popover finds its own table through
 `data-database-frame`) and writes one map through `fitColumnWidths`; hidden
 columns keep their widths. It is a one-off, like the double-click: a column
 does not keep following its content afterwards.
+A dragged or stored width may go up to `DATABASE_COLUMN_MAX_WIDTH` (1600,
+raised from 720 in issue #341 for long text columns); a fit stops at 720 on
+purpose, because it measures one unbroken line and fitting every column at
+once would otherwise turn each text column into a 1600 px strip.
 Agents set the same field through `exo_database_view_update`, whose
 description says so; the measuring needs a rendered table and is a gesture,
 not a capability of its own.

@@ -1,3 +1,5 @@
+import { DATABASE_COLUMN_FIT_MAX_WIDTH } from '@exocortex/contracts';
+
 import { clampColumnWidth } from './table-columns';
 
 /**
@@ -66,9 +68,14 @@ export function fitAllColumnWidths(
   return next;
 }
 
-/** The widest of the measured cells, rounded up, within the column limits. */
+/**
+ * The widest of the measured cells, rounded up, within the column limits and
+ * never wider than `DATABASE_COLUMN_FIT_MAX_WIDTH` (issue #341).
+ */
 export function fittedColumnWidth(cellWidths: readonly number[]): number {
-  return clampColumnWidth(Math.ceil(Math.max(0, ...cellWidths)));
+  return clampColumnWidth(
+    Math.min(DATABASE_COLUMN_FIT_MAX_WIDTH, Math.ceil(Math.max(0, ...cellWidths))),
+  );
 }
 
 /**

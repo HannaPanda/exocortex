@@ -13,8 +13,10 @@ test.beforeAll(() => {
 
 const LONG_TITLE = 'Steuerbescheid 2025 mit Anlage Kinderbetreuung und Belegen';
 const MIN_WIDTH = 80;
-const MAX_WIDTH = 720;
+const FIT_MAX_WIDTH = 720;
 const DEFAULT_WIDTH = 180;
+/** The widest a column may be dragged since issue #341. */
+const MAX_WIDTH = 1600;
 
 interface Columns {
   databaseId: string;
@@ -110,7 +112,7 @@ test.describe('fitting a table column to its content (issue #277)', () => {
       .poll(() => storedWidth(page, databaseId, 'title'), { timeout: 15_000 })
       .toBeGreaterThan(DEFAULT_WIDTH);
     const titleWidth = (await storedWidth(page, databaseId, 'title')) ?? 0;
-    expect(titleWidth).toBeLessThan(MAX_WIDTH);
+    expect(titleWidth).toBeLessThan(FIT_MAX_WIDTH);
     await expect.poll(() => lineCount(longTitle), { timeout: 15_000 }).toBe(1);
     await expect
       .poll(async () => Math.round((await header(page, 'title').boundingBox())?.width ?? 0))
@@ -130,7 +132,7 @@ test.describe('fitting a table column to its content (issue #277)', () => {
     await page.getByTestId(`column-fit-${noteId}`).click();
     await expect
       .poll(() => storedWidth(page, databaseId, noteId), { timeout: 15_000 })
-      .toBe(MAX_WIDTH);
+      .toBe(FIT_MAX_WIDTH);
 
     // Stored like a dragged width: a reload shows the same columns.
     await page.reload();
@@ -139,7 +141,7 @@ test.describe('fitting a table column to its content (issue #277)', () => {
     });
     await expect
       .poll(async () => Math.round((await header(page, noteId).boundingBox())?.width ?? 0))
-      .toBe(MAX_WIDTH);
+      .toBe(FIT_MAX_WIDTH);
     expect(await lineCount(page.getByRole('link', { name: LONG_TITLE, exact: true }))).toBe(1);
 
     await page.request.delete(`/api/documents/${databaseId}`, {
@@ -155,7 +157,7 @@ test.describe('fitting a table column to its content (issue #277)', () => {
 
     await expect
       .poll(() => storedWidth(page, databaseId, noteId), { timeout: 15_000 })
-      .toBe(MAX_WIDTH);
+      .toBe(FIT_MAX_WIDTH);
     expect((await storedWidth(page, databaseId, 'title')) ?? 0).toBeGreaterThan(DEFAULT_WIDTH);
     expect((await storedWidth(page, databaseId, numberId)) ?? 0).toBeLessThan(DEFAULT_WIDTH);
 
@@ -205,6 +207,46 @@ test.describe('fitting a table column to its content (issue #277)', () => {
     );
     expect(samples.length).toBeGreaterThan(10);
     expect(samples.filter((width) => width !== DEFAULT_WIDTH + 60)).toEqual([]);
+
+    await page.request.delete(`/api/documents/${databaseId}`, {
+      headers: { origin: baseURL ?? '' },
+    });
+  });
+
+  test('a column drags wider than the fit bound and keeps it after a reload (issue #341)', async ({
+    page,
+    baseURL,
+  }) => {
+    // Room to drag past 720 px without leaving the window.
+    await page.setViewportSize({ width: 1920, height: 1000 });
+    const { databaseId, noteId } = await databaseWithContent(page, baseURL);
+    const column = header(page, noteId);
+    await column.hover();
+    const handle = await column.getByTestId('column-resize').boundingBox();
+    if (handle === null) throw new Error('no divider');
+    const x = handle.x + handle.width / 2;
+    const y = handle.y + handle.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 600, y, { steps: 10 });
+    await page.mouse.up();
+    await expect
+      .poll(() => storedWidth(page, databaseId, noteId), { timeout: 15_000 })
+      .toBe(DEFAULT_WIDTH + 600);
+
+    await page.reload();
+    await expect
+      .poll(async () => Math.round((await header(page, noteId).boundingBox())?.width ?? 0), {
+        timeout: 15_000,
+      })
+      .toBe(DEFAULT_WIDTH + 600);
+
+    // End on the focused divider goes to the widest a column may be.
+    await header(page, noteId).getByTestId('column-resize').focus();
+    await page.keyboard.press('End');
+    await expect
+      .poll(() => storedWidth(page, databaseId, noteId), { timeout: 15_000 })
+      .toBe(MAX_WIDTH);
 
     await page.request.delete(`/api/documents/${databaseId}`, {
       headers: { origin: baseURL ?? '' },

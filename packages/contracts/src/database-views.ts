@@ -436,11 +436,21 @@ export type DatabaseRowHeight = z.infer<typeof databaseRowHeightSchema>;
 
 /**
  * Column-width bounds in CSS pixels. The lower bound keeps a column wide
- * enough for its header menu, the upper one keeps a single column from
- * pushing every other one off screen.
+ * enough for its header menu. The upper one was 720 until issue #341: a long
+ * text column ("Zusammenfassung") wants most of a full-width page, which on a
+ * 1920 px screen is about 1600 px of table, so that is the bound now. Wider
+ * than that, one column would push every other one out of any screen.
  */
 export const DATABASE_COLUMN_MIN_WIDTH = 80;
-export const DATABASE_COLUMN_MAX_WIDTH = 720;
+export const DATABASE_COLUMN_MAX_WIDTH = 1600;
+/**
+ * The widest a column becomes by fitting it to its content (issue #277). It
+ * stays at the old bound on purpose: a fit measures one unbroken line, and a
+ * long text measured that way is wider than anybody reads in one line, so
+ * fitting every column at once would turn each text column into a 1600 px
+ * strip. Wider than this is a deliberate drag.
+ */
+export const DATABASE_COLUMN_FIT_MAX_WIDTH = 720;
 export const DATABASE_COLUMN_DEFAULT_WIDTH = 180;
 /**
  * CALENDAR only: which projection of the same rows the view draws.
