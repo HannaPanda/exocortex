@@ -24,6 +24,18 @@ async function setTimeFormat(
   expect(response.ok(), await response.text()).toBe(true);
 }
 
+async function setTimeZone(
+  request: APIRequestContext,
+  baseURL: string | undefined,
+  timeZone: string | null,
+): Promise<void> {
+  const response = await request.patch('/api/me/preferences', {
+    data: { timeZone },
+    headers: { origin: baseURL ?? '' },
+  });
+  expect(response.ok(), await response.text()).toBe(true);
+}
+
 /** `Intl` writes a narrow no-break space before "PM"; the test reads plain spaces. */
 function spaced(text: string): string {
   return text.replace(/[  ]/g, ' ');
@@ -101,6 +113,7 @@ async function storedStart(page: Page, rowId: string, propertyId: string): Promi
 test.describe('times in a database (issue #255)', () => {
   test.afterEach(async ({ request, baseURL }) => {
     await setTimeFormat(request, baseURL, 'auto');
+    await setTimeZone(request, baseURL, null);
   });
 
   test('reads a time on the reader clock and stores what was typed as UTC', async ({
@@ -175,5 +188,50 @@ test.describe('times in a database (issue #255)', () => {
     expect(spaced((await page.getByTestId('time-format').textContent()) ?? '')).toContain(
       '12 Stunden (02:30 PM)',
     );
+  });
+
+  test('reads and writes a time in the account zone instead of the device zone (issue #328)', async ({
+    page,
+    baseURL,
+  }) => {
+    const fixture = await buildFixture(page, baseURL);
+    // The browser stays in Berlin; the account reads New York (UTC-5 in November).
+    await setTimeZone(page.request, baseURL, 'America/New_York');
+    await page.reload();
+    const winter = page.locator('[data-testid^="database-row-"]').filter({ hasText: 'A Winter' });
+    const winterStart = winter.getByRole('textbox', { name: 'Beginn, Uhrzeit' });
+    await expect(winterStart).toHaveValue('06:00', { timeout: 15_000 });
+    await winterStart.fill('08:15');
+    await winterStart.press('Enter');
+    await expect
+      .poll(() => storedStart(page, fixture.winterRowId, fixture.meetingId))
+      .toBe('2026-11-26T13:15:00.000Z');
+
+    // Back to the device: the same instant reads 14:15 in Berlin.
+    await setTimeZone(page.request, baseURL, null);
+    await page.reload();
+    await expect(winterStart).toHaveValue('14:15', { timeout: 15_000 });
+  });
+
+  test('chooses its own zone in the settings, searching the list (issue #328)', async ({
+    page,
+  }) => {
+    await page.goto('/arbeitsbereich?einstellungen=language');
+    await page.getByTestId('time-zone-mode').click();
+    await page.getByRole('option', { name: 'Eigene Zeitzone' }).click();
+    const picker = page.getByTestId('time-zone');
+    await expect(picker).toBeVisible();
+    await picker.click();
+    await picker.fill('Tokyo');
+    await page.getByRole('option', { name: /Asia\/Tokyo/ }).click();
+    await expect
+      .poll(async () => (await page.request.get('/api/me/preferences')).json())
+      .toMatchObject({ timeZone: 'Asia/Tokyo' });
+    await page.getByTestId('time-zone-mode').click();
+    await page.getByRole('option', { name: /^Wie das Gerät/ }).click();
+    await expect
+      .poll(async () => (await page.request.get('/api/me/preferences')).json())
+      .toMatchObject({ timeZone: null });
+    await expect(picker).toBeHidden();
   });
 });
