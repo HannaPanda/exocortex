@@ -550,7 +550,12 @@
       "showViewPlaceholder": "Welche Ansicht?",
       "showViewKeywords": "ansicht view wechseln zeigen",
       "fitColumnWidths": "Spaltenbreiten an Inhalt anpassen",
-      "fitColumnWidthsKeywords": "spalten breite breiten anpassen inhalt tabelle automatisch passend"
+      "fitColumnWidthsKeywords": "spalten breite breiten anpassen inhalt tabelle automatisch passend",
+      "editDescription": "Datenbankbeschreibung bearbeiten",
+      "editDescriptionKeywords": "beschreibung datenbank text erklärung untertitel hinzufügen bearbeiten",
+      "hideDescription": "Datenbankbeschreibung ausblenden",
+      "showDescription": "Datenbankbeschreibung anzeigen",
+      "toggleDescriptionKeywords": "beschreibung datenbank ein aus blenden zeigen verstecken"
     },
     "rowSelection": {
       "selectAll": "Alle Zeilen auswählen",

@@ -90,7 +90,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/attention/:x` | · | ✓ | ✓ | `exo_attention_get` |
 | `GET /api/changesets/:x` | ✓ | ✓ | ✓ | `exo_changeset_get` |
 | `GET /api/context` | · | ✓ | ✓ | `exo_context_compile` |
-| `GET /api/documents/:x` | ✓ | ✓ | ✓ | `exo_database_schema`, `fetch` |
+| `GET /api/documents/:x` | ✓ | ✓ | ✓ | `exo_database_description_set`, `exo_database_schema`, `fetch` |
 | `GET /api/documents/:x/activity` | ✓ | ✓ | ✓ | `exo_page_activity` |
 | `GET /api/documents/:x/ai-fills` | ✓ | ✓ | ✓ | `exo_database_ai_fills` |
 | `GET /api/documents/:x/comments` | ✓ | ✓ | ✓ | `exo_comment_list` |
@@ -197,7 +197,7 @@ reorder routes shipped with no way to them in the browser.
 | `PATCH /api/attachments/:x/text` | ✓ | ✓ | ✓ | `exo_attachment_correct_text` |
 | `PATCH /api/automations/:x` | ✓ | ✓ | ✓ | `exo_automation_update` |
 | `PATCH /api/comments/:x` | ✓ | ✓ | ✓ | `exo_comment_update` |
-| `PATCH /api/documents/:x` | ✓ | ✓ | ✓ | `exo_page_rename`, `exo_page_set_ai_rule`, `exo_page_set_cover`, `exo_page_set_layout`, `exo_page_set_overview` |
+| `PATCH /api/documents/:x` | ✓ | ✓ | ✓ | `exo_database_description_set`, `exo_page_rename`, `exo_page_set_ai_rule`, `exo_page_set_cover`, `exo_page_set_layout`, `exo_page_set_overview` |
 | `PATCH /api/documents/:x/properties/:x` | ✓ | ✓ | ✓ | `exo_database_property_update` |
 | `PATCH /api/documents/:x/properties/:x/ai` | ✓ | ✓ | ✓ | `exo_database_property_ai_set` |
 | `PATCH /api/documents/:x/properties/:x/options/:x` | ✓ | ✓ | ✓ | `exo_database_option_update` |

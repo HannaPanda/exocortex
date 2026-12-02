@@ -56,6 +56,15 @@
     "add": "Weergave toevoegen",
     "numberedName": "{type} {number}"
   },
+  "description": {
+    "add": "Beschrijving toevoegen",
+    "edit": "Beschrijving bewerken",
+    "hide": "Beschrijving verbergen",
+    "show": "Beschrijving tonen",
+    "label": "Beschrijving van de database",
+    "placeholder": "Waar dient deze database voor?",
+    "editHint": "Slaat op bij verlaten of met Ctrl+Enter, Esc annuleert."
+  },
   "viewOptions": {
     "trigger": "Weergave",
     "rowHeight": "Rijhoogte",

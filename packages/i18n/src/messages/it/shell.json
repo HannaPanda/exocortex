@@ -550,7 +550,12 @@
       "showViewPlaceholder": "Quale vista?",
       "showViewKeywords": "vista view cambia mostra",
       "fitColumnWidths": "Adatta larghezza colonne al contenuto",
-      "fitColumnWidthsKeywords": "colonne larghezza larghezze adatta contenuto tabella automatico adatta"
+      "fitColumnWidthsKeywords": "colonne larghezza larghezze adatta contenuto tabella automatico adatta",
+      "editDescription": "Modifica descrizione database",
+      "editDescriptionKeywords": "descrizione database testo spiegazione sottotitolo aggiungi modifica",
+      "hideDescription": "Nascondi descrizione database",
+      "showDescription": "Mostra descrizione database",
+      "toggleDescriptionKeywords": "descrizione database attiva disattiva mostra nascondi"
     },
     "rowSelection": {
       "selectAll": "Seleziona tutte le righe",

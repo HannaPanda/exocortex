@@ -550,7 +550,12 @@
       "showViewPlaceholder": "Który widok?",
       "showViewKeywords": "widok view przełącz pokaż",
       "fitColumnWidths": "Dopasuj szerokości kolumn do zawartości",
-      "fitColumnWidthsKeywords": "kolumny szerokość szerokości dopasuj zawartość tabela automatycznie dopasowanie"
+      "fitColumnWidthsKeywords": "kolumny szerokość szerokości dopasuj zawartość tabela automatycznie dopasowanie",
+      "editDescription": "Edytuj opis bazy danych",
+      "editDescriptionKeywords": "opis baza danych tekst wyjaśnienie podtytuł dodaj edytuj",
+      "hideDescription": "Ukryj opis bazy danych",
+      "showDescription": "Pokaż opis bazy danych",
+      "toggleDescriptionKeywords": "opis baza danych włącz wyłącz przełącz pokaż ukryj"
     },
     "rowSelection": {
       "selectAll": "Zaznacz wszystkie wiersze",

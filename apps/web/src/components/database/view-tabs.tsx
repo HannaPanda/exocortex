@@ -37,6 +37,10 @@ import {
   useReorderDatabaseView,
 } from '@/lib/api/database-queries';
 
+import {
+  DatabaseDescriptionMenuItems,
+  type DatabaseDescriptionState,
+} from './database-description';
 import { type MoveDirection } from './table-columns';
 
 /**
@@ -63,9 +67,18 @@ interface ViewTabsProps {
   activeViewId: string | undefined;
   onSelect: (viewId: string) => void;
   readOnly: boolean;
+  /** The database's own description (issue #341), offered in the ⋯ menu. */
+  description: DatabaseDescriptionState;
 }
 
-export function ViewTabs({ documentId, views, activeViewId, onSelect, readOnly }: ViewTabsProps) {
+export function ViewTabs({
+  documentId,
+  views,
+  activeViewId,
+  onSelect,
+  readOnly,
+  description,
+}: ViewTabsProps) {
   const createView = useCreateDatabaseView(documentId);
   const deleteView = useDeleteDatabaseView(documentId);
   const reorderView = useReorderDatabaseView(documentId);
@@ -134,6 +147,8 @@ export function ViewTabs({ documentId, views, activeViewId, onSelect, readOnly }
       run: () => void removeView(view),
     },
   ];
+  // The ⋯ menu is the database's menu as well (issue #341): with one view it
+  // has no view to move or delete, but the description is still edited there.
   const editable = !readOnly && views.length > 1;
   const activeIndex = views.findIndex((view) => view.id === activeViewId);
   const activeView = views[activeIndex];
@@ -189,7 +204,7 @@ export function ViewTabs({ documentId, views, activeViewId, onSelect, readOnly }
           );
         })}
       </div>
-      {editable && activeView !== undefined ? (
+      {!readOnly && activeView !== undefined ? (
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
@@ -204,18 +219,21 @@ export function ViewTabs({ documentId, views, activeViewId, onSelect, readOnly }
             }
           />
           <DropdownMenuContent align="start">
-            {actionsOf(activeView, activeIndex).map((action) => (
-              <React.Fragment key={action.key}>
-                {action.destructive ? <DropdownMenuSeparator /> : null}
-                <DropdownMenuItem
-                  disabled={action.disabled}
-                  variant={action.destructive ? 'destructive' : 'default'}
-                  onClick={action.run}
-                >
-                  <action.icon /> {action.label}
-                </DropdownMenuItem>
-              </React.Fragment>
-            ))}
+            <DatabaseDescriptionMenuItems state={description} />
+            {editable
+              ? actionsOf(activeView, activeIndex).map((action, index) => (
+                  <React.Fragment key={action.key}>
+                    {action.destructive || index === 0 ? <DropdownMenuSeparator /> : null}
+                    <DropdownMenuItem
+                      disabled={action.disabled}
+                      variant={action.destructive ? 'destructive' : 'default'}
+                      onClick={action.run}
+                    >
+                      <action.icon /> {action.label}
+                    </DropdownMenuItem>
+                  </React.Fragment>
+                ))
+              : null}
           </DropdownMenuContent>
         </DropdownMenu>
       ) : null}

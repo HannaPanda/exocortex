@@ -56,6 +56,15 @@
     "add": "Aggiungi vista",
     "numberedName": "{type} {number}"
   },
+  "description": {
+    "add": "Aggiungi descrizione",
+    "edit": "Modifica descrizione",
+    "hide": "Nascondi descrizione",
+    "show": "Mostra descrizione",
+    "label": "Descrizione del database",
+    "placeholder": "A cosa serve questo database?",
+    "editHint": "Salva quando esci o con Ctrl+Invio, Esc per annullare."
+  },
   "viewOptions": {
     "trigger": "Vista",
     "rowHeight": "Altezza riga",

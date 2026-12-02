@@ -540,13 +540,14 @@
     "where": "Click the column header in the table view."
   },
   "datenbank-beschreibungen": {
-    "title": "Descriptions for columns",
-    "summary": "A column can have a description explaining what it is for. It appears as a tooltip when you hover over the column header, and at the top of the column’s menu.",
+    "title": "Descriptions for columns and for the database",
+    "summary": "A column can have a description explaining what it is for; it appears as a hint on the column header. The database itself also gets a description that appears under its title above the views and can be shown or hidden.",
     "details": {
       "p1": "In the column header menu, choose “Add description” and write a sentence or two, such as what belongs in “Summary”. A small info icon next to the name shows that a description exists. If you clear the field, it is removed.",
-      "p2": "An agent reads the descriptions with exo_database_schema and sets them with exo_database_property_create or exo_database_property_update (description), so it knows what a column means before filling it."
+      "p2": "You describe the database in the ⋯ menu next to the views using “Add description”. The text then appears above the tabs, on the database page, and anywhere it is embedded. You can hide and show it again in the same menu; it stays saved while hidden. In the command palette (Strg+K), the two steps are called “Edit database description” and “Hide” or “Show”.",
+      "p3": "An agent reads both descriptions with exo_database_schema. It sets a column’s description with exo_database_property_create or exo_database_property_update (description), and the database description with exo_database_description_set, which also hides and shows it. That way, it knows what a column means before filling it."
     },
-    "where": "In the column header menu: “Add description”."
+    "where": "Column: in the column header menu. Database: in the ⋯ menu next to the views."
   },
   "zeilen-auswaehlen-und-bearbeiten": {
     "title": "Select, duplicate, and bulk edit rows",

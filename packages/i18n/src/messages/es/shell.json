@@ -550,7 +550,12 @@
       "showViewPlaceholder": "¿Qué vista?",
       "showViewKeywords": "vista view cambiar mostrar",
       "fitColumnWidths": "Ajustar ancho de columnas al contenido",
-      "fitColumnWidthsKeywords": "columnas ancho anchura ajustar contenido tabla automático adecuado"
+      "fitColumnWidthsKeywords": "columnas ancho anchura ajustar contenido tabla automático adecuado",
+      "editDescription": "Editar descripción de la base de datos",
+      "editDescriptionKeywords": "descripción base de datos texto explicación subtítulo añadir editar",
+      "hideDescription": "Ocultar descripción de la base de datos",
+      "showDescription": "Mostrar descripción de la base de datos",
+      "toggleDescriptionKeywords": "descripción base de datos activar desactivar alternar mostrar ocultar"
     },
     "rowSelection": {
       "selectAll": "Seleccionar todas las filas",

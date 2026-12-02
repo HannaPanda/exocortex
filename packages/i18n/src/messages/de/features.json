@@ -540,13 +540,14 @@
     "where": "In der Tabellenansicht auf den Spaltenkopf klicken."
   },
   "datenbank-beschreibungen": {
-    "title": "Beschreibung für Spalten",
-    "summary": "Eine Spalte kann eine Beschreibung haben, die sagt, wofür sie da ist. Sie erscheint als Hinweis, wenn du mit der Maus über den Spaltenkopf fährst, und oben im Menü der Spalte.",
+    "title": "Beschreibung für Spalten und für die Datenbank",
+    "summary": "Eine Spalte kann eine Beschreibung haben, die sagt, wofür sie da ist; sie erscheint als Hinweis am Spaltenkopf. Auch die Datenbank selbst bekommt eine Beschreibung, die unter ihrem Titel über den Ansichten steht und sich ein- und ausblenden lässt.",
     "details": {
       "p1": "Im Menü des Spaltenkopfs wählst du „Beschreibung hinzufügen“ und schreibst ein, zwei Sätze, etwa was in „Zusammenfassung“ stehen soll. Ein kleines Info-Zeichen neben dem Namen zeigt, dass es eine Beschreibung gibt. Leerst du das Feld, ist sie wieder weg.",
-      "p2": "Ein Agent liest die Beschreibungen mit exo_database_schema und setzt sie mit exo_database_property_create oder exo_database_property_update (description), sodass er weiß, was eine Spalte meint, bevor er sie füllt."
+      "p2": "Die Datenbank beschreibst du im Menü ⋯ neben den Ansichten mit „Beschreibung hinzufügen“. Der Text steht dann über den Reitern, auf der Seite der Datenbank und überall, wo sie eingebettet ist. Im selben Menü blendest du ihn aus und wieder ein; ausgeblendet bleibt er gespeichert. In der Befehlspalette (Strg+K) heißen die beiden Schritte „Datenbankbeschreibung bearbeiten“ und „ausblenden“ bzw. „anzeigen“.",
+      "p3": "Ein Agent liest beide Beschreibungen mit exo_database_schema. Die einer Spalte setzt er mit exo_database_property_create oder exo_database_property_update (description), die der Datenbank mit exo_database_description_set, das sie auch aus- und einblendet. So weiß er, was eine Spalte meint, bevor er sie füllt."
     },
-    "where": "Im Menü des Spaltenkopfs: „Beschreibung hinzufügen“."
+    "where": "Spalte: im Menü des Spaltenkopfs. Datenbank: im Menü ⋯ neben den Ansichten."
   },
   "zeilen-auswaehlen-und-bearbeiten": {
     "title": "Zeilen auswählen, duplizieren und gemeinsam ändern",

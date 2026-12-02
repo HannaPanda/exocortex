@@ -56,6 +56,15 @@
     "add": "Add view",
     "numberedName": "{type} {number}"
   },
+  "description": {
+    "add": "Add description",
+    "edit": "Edit description",
+    "hide": "Hide description",
+    "show": "Show description",
+    "label": "Database description",
+    "placeholder": "What is this database for?",
+    "editHint": "Saves when leaving or with Ctrl+Enter, Esc cancels."
+  },
   "viewOptions": {
     "trigger": "View",
     "rowHeight": "Row height",

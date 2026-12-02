@@ -540,13 +540,14 @@
     "where": "Fai clic sull’intestazione della colonna nella vista tabella."
   },
   "datenbank-beschreibungen": {
-    "title": "Descrizione per le colonne",
-    "summary": "Una colonna può avere una descrizione che ne spiega lo scopo. Appare come suggerimento quando passi il mouse sull’intestazione della colonna e in alto nel menu della colonna.",
+    "title": "Descrizione per le colonne e per il database",
+    "summary": "Una colonna può avere una descrizione che ne spiega lo scopo; appare come suggerimento nell’intestazione della colonna. Anche il database stesso ha una descrizione, visualizzata sotto il titolo sopra le viste e che può essere mostrata o nascosta.",
     "details": {
       "p1": "Nel menu dell’intestazione della colonna scegli «Aggiungi descrizione» e scrivi una o due frasi, ad esempio cosa dovrebbe contenere «Riepilogo». Una piccola icona informativa accanto al nome indica che è presente una descrizione. Se svuoti il campo, la descrizione viene rimossa.",
-      "p2": "Un agente legge le descrizioni con exo_database_schema e le imposta con exo_database_property_create o exo_database_property_update (description), in modo da sapere cosa intende una colonna prima di compilarla."
+      "p2": "Puoi descrivere il database tramite il menu ⋯ accanto alle viste con „Aggiungi descrizione”. Il testo apparirà sopra le schede, nella pagina del database e ovunque sia incorporato. Nello stesso menu puoi nasconderlo e visualizzarlo di nuovo; anche da nascosto rimane salvato. Nella tavolozza dei comandi (Strg+K) i due passaggi si chiamano „Modifica descrizione del database” e „Nascondi” o „Mostra”.",
+      "p3": "Un agente legge entrambe le descrizioni con exo_database_schema. Imposta quella di una colonna con exo_database_property_create o exo_database_property_update (description), e quella del database con exo_database_description_set, che permette anche di nasconderla e mostrarla. In questo modo sa cosa significa una colonna prima di compilarla."
     },
-    "where": "Nel menu dell’intestazione della colonna: «Aggiungi descrizione»."
+    "where": "Colonna: nel menu dell’intestazione di colonna. Database: nel menu ⋯ accanto alle viste."
   },
   "zeilen-auswaehlen-und-bearbeiten": {
     "title": "Selezionare, duplicare e modificare righe insieme",

@@ -550,7 +550,12 @@
       "showViewPlaceholder": "Which view?",
       "showViewKeywords": "view switch show",
       "fitColumnWidths": "Fit column widths to content",
-      "fitColumnWidthsKeywords": "columns width widths fit content table auto autofit"
+      "fitColumnWidthsKeywords": "columns width widths fit content table auto autofit",
+      "editDescription": "Edit database description",
+      "editDescriptionKeywords": "description database text explanation subtitle add edit",
+      "hideDescription": "Hide database description",
+      "showDescription": "Show database description",
+      "toggleDescriptionKeywords": "description database on off toggle show hide"
     },
     "rowSelection": {
       "selectAll": "Select all rows",

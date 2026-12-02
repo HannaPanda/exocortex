@@ -56,6 +56,15 @@
     "add": "Ansicht hinzufügen",
     "numberedName": "{type} {number}"
   },
+  "description": {
+    "add": "Beschreibung hinzufügen",
+    "edit": "Beschreibung bearbeiten",
+    "hide": "Beschreibung ausblenden",
+    "show": "Beschreibung anzeigen",
+    "label": "Beschreibung der Datenbank",
+    "placeholder": "Wofür ist diese Datenbank da?",
+    "editHint": "Speichert beim Verlassen oder mit Strg+Enter, Esc bricht ab."
+  },
   "viewOptions": {
     "trigger": "Ansicht",
     "rowHeight": "Zeilenhöhe",

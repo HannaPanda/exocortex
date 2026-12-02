@@ -56,6 +56,15 @@
     "add": "Adicionar visualização",
     "numberedName": "{type} {number}"
   },
+  "description": {
+    "add": "Adicionar descrição",
+    "edit": "Editar descrição",
+    "hide": "Ocultar descrição",
+    "show": "Mostrar descrição",
+    "label": "Descrição do banco de dados",
+    "placeholder": "Para que serve este banco de dados?",
+    "editHint": "Salva ao sair ou com Ctrl+Enter; Esc cancela."
+  },
   "viewOptions": {
     "trigger": "Visualização",
     "rowHeight": "Altura da linha",

@@ -350,6 +350,20 @@ Agents set it with `description` on `exo_database_property_create`,
 `exo_database_property_update` and the columns of `exo_database_create`, and
 read it in `exo_database_schema`.
 
+The database itself carries `Document.databaseDescription` and
+`databaseDescriptionHidden` (COLLECTION only; `PATCH /api/documents/:id`
+refuses both fields on any other page, and the detail answers `null`/`false`
+there). The shell draws the text above the view tabs, on the database's own
+page and in every embed, whenever one is written and not hidden; a database
+nobody described shows nothing, not a placeholder. The ⋯ menu beside the
+tabs is therefore shown to every writer now, not only with two views: it
+carries "Beschreibung hinzufügen/bearbeiten" (an inline textarea, saved on
+blur or Ctrl+Enter, Esc cancels) and, once there is text, "ausblenden" or
+"anzeigen". The palette offers the same two on the database's page
+(`database-edit-description`, `database-toggle-description`). Agents read
+it in `exo_database_schema` and write both fields with
+`exo_database_description_set`.
+
 ## A row's page header
 
 A row opened as a page shows its values under its title (issue #254,

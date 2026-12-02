@@ -56,6 +56,15 @@
     "add": "Dodaj widok",
     "numberedName": "{type} {number}"
   },
+  "description": {
+    "add": "Dodaj opis",
+    "edit": "Edytuj opis",
+    "hide": "Ukryj opis",
+    "show": "Pokaż opis",
+    "label": "Opis bazy danych",
+    "placeholder": "Do czego służy ta baza danych?",
+    "editHint": "Zapisuje po wyjściu lub naciśnięciu Ctrl+Enter, Esc anuluje."
+  },
   "viewOptions": {
     "trigger": "Widok",
     "rowHeight": "Wysokość wiersza",

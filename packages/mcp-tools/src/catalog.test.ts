@@ -115,6 +115,8 @@ describe('EXOCORTEX_TOOLS', () => {
       // person's value; each value stays editable and a retry is a new batch.
       'exo_database_ai_fill_retry',
       'exo_database_ai_fill_start',
+      // Replaces the database's description; the old text is not kept.
+      'exo_database_description_set',
       'exo_database_option_delete',
       'exo_database_option_update',
       'exo_database_property_delete',

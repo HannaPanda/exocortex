@@ -140,6 +140,8 @@ export class DocumentsService {
           aiRuleMode: true,
           aiRuleTrigger: true,
           aiRulePriority: true,
+          databaseDescription: true,
+          databaseDescriptionHidden: true,
           createdBy: { select: { name: true } },
           updatedBy: { select: { name: true } },
         },
@@ -198,6 +200,8 @@ export class DocumentsService {
       updatedByName: row.updatedBy.name,
       parentType,
       rowCount,
+      databaseDescription: row.type === 'COLLECTION' ? row.databaseDescription : null,
+      databaseDescriptionHidden: row.type === 'COLLECTION' && row.databaseDescriptionHidden,
       // A share cannot be passed on (issue #83, ADR-044), and handing a page
       // outward is the ADMIN bar rather than the writing one.
       canShare:
@@ -343,6 +347,13 @@ export class DocumentsService {
   }): Promise<DocumentSummary> {
     const context = await this.access.requireDocumentContext(input.documentId, input.userId);
     assertPolicy(canEditDocument(context.role, context.document));
+    if (
+      context.document.type !== 'COLLECTION' &&
+      (input.request.databaseDescription !== undefined ||
+        input.request.databaseDescriptionHidden !== undefined)
+    ) {
+      throw AppError.validation('Only a database has a database description');
+    }
 
     if (input.request.aiRuleMode === 'on_demand') {
       const effectiveTrigger =
@@ -468,6 +479,17 @@ export class DocumentsService {
       ...(request.overviewMode === undefined
         ? {}
         : { overviewMode: OVERVIEW_MODE_TO_DB[request.overviewMode] }),
+      ...(request.databaseDescription === undefined
+        ? {}
+        : {
+            databaseDescription:
+              request.databaseDescription === null || request.databaseDescription === ''
+                ? null
+                : request.databaseDescription,
+          }),
+      ...(request.databaseDescriptionHidden === undefined
+        ? {}
+        : { databaseDescriptionHidden: request.databaseDescriptionHidden }),
       updatedById: userId,
     };
   }

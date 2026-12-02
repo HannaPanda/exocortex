@@ -1,12 +1,20 @@
 'use client';
 
-import { EyeIcon, LayoutListIcon, MoveHorizontalIcon, PlusIcon } from 'lucide-react';
+import {
+  EyeIcon,
+  EyeOffIcon,
+  LayoutListIcon,
+  MoveHorizontalIcon,
+  PlusIcon,
+  TextIcon,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import { type DatabaseView, type DatabaseViewType } from '@exocortex/contracts';
 
 import { findViewTable, fitAllColumnWidths } from '@/components/database/column-fit';
+import { type DatabaseDescriptionState } from '@/components/database/database-description';
 import {
   useCreateDatabaseRow,
   useCreateDatabaseView,
@@ -36,6 +44,7 @@ export function useDatabaseCommands({
   onSelectView,
   readOnly,
   enabled,
+  description,
 }: {
   documentId: string;
   views: readonly DatabaseView[] | undefined;
@@ -43,6 +52,8 @@ export function useDatabaseCommands({
   onSelectView: (viewId: string) => void;
   readOnly: boolean;
   enabled: boolean;
+  /** The database's description (issue #341): edit it, fold it away or back. */
+  description: DatabaseDescriptionState;
 }): void {
   const t = useTranslations('shell.paletteCommands.database');
   const tViewTypes = useTranslations('database.viewTypes');
@@ -50,7 +61,15 @@ export function useDatabaseCommands({
   const createRow = useCreateDatabaseRow(documentId);
   const createView = useCreateDatabaseView(documentId);
   const updateColumnWidths = useUpdateDatabaseViewColumnWidths(documentId, activeViewId ?? '');
-  const latest = useLatest({ createRow, createView, onSelectView, updateColumnWidths });
+  const latest = useLatest({
+    createRow,
+    createView,
+    onSelectView,
+    updateColumnWidths,
+    description,
+  });
+  const descriptionWritten = description.description !== null;
+  const descriptionHidden = description.hidden;
 
   const commands = React.useMemo(() => {
     if (!enabled || views === undefined) return NONE;
@@ -113,6 +132,24 @@ export function useDatabaseCommands({
         children: () => kinds,
       },
     );
+    list.push({
+      id: 'database-edit-description',
+      group: 'page',
+      label: t('editDescription'),
+      icon: <TextIcon className={ICON} />,
+      keywords: keywordsOf(t('editDescriptionKeywords')),
+      run: () => latest.current.description.startEditing(),
+    });
+    if (descriptionWritten) {
+      list.push({
+        id: 'database-toggle-description',
+        group: 'page',
+        label: descriptionHidden ? t('showDescription') : t('hideDescription'),
+        icon: descriptionHidden ? <EyeIcon className={ICON} /> : <EyeOffIcon className={ICON} />,
+        keywords: keywordsOf(t('toggleDescriptionKeywords')),
+        run: () => latest.current.description.toggleHidden(),
+      });
+    }
     const active = views.find((view) => view.id === activeViewId);
     if (active?.type === 'TABLE') {
       list.push({
@@ -133,7 +170,18 @@ export function useDatabaseCommands({
       });
     }
     return list;
-  }, [activeViewId, enabled, latest, readOnly, t, tRows, tViewTypes, views]);
+  }, [
+    activeViewId,
+    descriptionHidden,
+    descriptionWritten,
+    enabled,
+    latest,
+    readOnly,
+    t,
+    tRows,
+    tViewTypes,
+    views,
+  ]);
 
   usePaletteContribution('database', commands);
 }

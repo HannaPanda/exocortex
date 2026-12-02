@@ -550,7 +550,12 @@
       "showViewPlaceholder": "Quelle vue ?",
       "showViewKeywords": "vue view changer afficher",
       "fitColumnWidths": "Ajuster la largeur des colonnes au contenu",
-      "fitColumnWidthsKeywords": "colonnes largeur largeurs ajuster adapter contenu tableau automatique taille"
+      "fitColumnWidthsKeywords": "colonnes largeur largeurs ajuster adapter contenu tableau automatique taille",
+      "editDescription": "Modifier la description de la base de données",
+      "editDescriptionKeywords": "description base de données texte explication sous-titre ajouter modifier",
+      "hideDescription": "Masquer la description de la base de données",
+      "showDescription": "Afficher la description de la base de données",
+      "toggleDescriptionKeywords": "description base de données afficher masquer montrer cacher basculer"
     },
     "rowSelection": {
       "selectAll": "Sélectionner toutes les lignes",

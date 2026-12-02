@@ -550,7 +550,12 @@
       "showViewPlaceholder": "Welke weergave?",
       "showViewKeywords": "weergave view wisselen tonen",
       "fitColumnWidths": "Kolombreedtes aanpassen aan inhoud",
-      "fitColumnWidthsKeywords": "kolommen breedte breedtes aanpassen inhoud tabel automatisch passend"
+      "fitColumnWidthsKeywords": "kolommen breedte breedtes aanpassen inhoud tabel automatisch passend",
+      "editDescription": "Databasebeschrijving bewerken",
+      "editDescriptionKeywords": "beschrijving database tekst uitleg ondertitel toevoegen bewerken",
+      "hideDescription": "Databasebeschrijving verbergen",
+      "showDescription": "Databasebeschrijving weergeven",
+      "toggleDescriptionKeywords": "beschrijving database aan uit schakelen tonen verbergen"
     },
     "rowSelection": {
       "selectAll": "Alle rijen selecteren",

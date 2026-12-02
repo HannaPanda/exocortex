@@ -105,6 +105,9 @@ export const generateDocumentCoverResponseSchema = z.object({
 });
 export type GenerateDocumentCoverResponse = z.infer<typeof generateDocumentCoverResponseSchema>;
 
+/** The longest description a database may carry under its title (issue #341). */
+export const DATABASE_DESCRIPTION_MAX = 2000;
+
 const updateDocumentFieldsSchema = z.object({
   title: documentTitleSchema.optional(),
   icon: documentIconSchema,
@@ -117,6 +120,13 @@ const updateDocumentFieldsSchema = z.object({
   aiRuleTrigger: z.string().trim().max(300).nullable().optional(),
   aiRulePriority: z.number().int().optional(),
   overviewMode: overviewModeSchema.optional(),
+  /**
+   * COLLECTION only (issue #341): what the database is for. Empty or null
+   * removes it; any other page refuses the field.
+   */
+  databaseDescription: z.string().trim().max(DATABASE_DESCRIPTION_MAX).nullable().optional(),
+  /** COLLECTION only: folds a written description away, or shows it again. */
+  databaseDescriptionHidden: z.boolean().optional(),
 });
 export const updateDocumentRequestSchema = updateDocumentFieldsSchema.refine(
   (value) =>
@@ -129,7 +139,9 @@ export const updateDocumentRequestSchema = updateDocumentFieldsSchema.refine(
     value.aiRuleMode !== undefined ||
     value.aiRuleTrigger !== undefined ||
     value.aiRulePriority !== undefined ||
-    value.overviewMode !== undefined,
+    value.overviewMode !== undefined ||
+    value.databaseDescription !== undefined ||
+    value.databaseDescriptionHidden !== undefined,
   { message: 'At least one field must be provided' },
 );
 export type UpdateDocumentRequest = z.infer<typeof updateDocumentRequestSchema>;
@@ -554,6 +566,13 @@ export const documentDetailSchema = documentSummarySchema.extend({
    * (ADR-011: a row is a `PAGE` whose parent is a `COLLECTION`).
    */
   parentType: documentTypeSchema.nullable(),
+  /**
+   * COLLECTION only (issue #341): what the database is for, null when nobody
+   * wrote it and on every other page. Absent from an older answer.
+   */
+  databaseDescription: z.string().nullable().optional(),
+  /** COLLECTION only: whether the written description is folded away. */
+  databaseDescriptionHidden: z.boolean().optional(),
   /**
    * Number of active (non-archived) rows, when this document is itself a
    * database (`type: 'COLLECTION'`); `null` for a plain page, for which the

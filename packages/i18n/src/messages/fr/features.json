@@ -540,13 +540,14 @@
     "where": "Dans la vue en tableau, cliquer sur l’en-tête de colonne."
   },
   "datenbank-beschreibungen": {
-    "title": "Description des colonnes",
-    "summary": "Une colonne peut avoir une description expliquant son rôle. Elle apparaît sous forme d’infobulle lorsque tu survoles l’en-tête de la colonne avec la souris, ainsi qu’en haut du menu de la colonne.",
+    "title": "Description pour les colonnes et pour la base de données",
+    "summary": "Une colonne peut avoir une description qui explique à quoi elle sert ; elle apparaît sous forme d’infobulle sur l’en-tête de colonne. La base de données elle-même peut aussi recevoir une description, qui se trouve sous son titre au-dessus des vues et peut être affichée ou masquée.",
     "details": {
       "p1": "Dans le menu de l’en-tête de colonne, choisis « Ajouter une description » et écris une ou deux phrases, par exemple ce que doit contenir « Résumé ». Une petite icône d’information à côté du nom indique qu’une description existe. Si tu vides le champ, elle disparaît.",
-      "p2": "Un agent lit les descriptions avec exo_database_schema et les définit avec exo_database_property_create ou exo_database_property_update (description), afin de comprendre la signification d’une colonne avant de la remplir."
+      "p2": "Tu peux décrire la base de données dans le menu ⋯ à côté des vues avec « Ajouter une description ». Le texte s’affiche alors au-dessus des onglets, sur la page de la base de données et partout où elle est intégrée. Dans ce même menu, tu peux la masquer et la réafficher ; une fois masquée, elle reste enregistrée. Dans la palette de commandes (Strg+K), les deux actions s’appellent « Modifier la description de la base de données » et « Masquer » ou « Afficher ».",
+      "p3": "Un agent lit les deux descriptions avec exo_database_schema. Il définit celle d’une colonne avec exo_database_property_create ou exo_database_property_update (description), et celle de la base de données avec exo_database_description_set, qui permet aussi de la masquer et de l’afficher. De cette façon, il sait ce que signifie une colonne avant de la remplir."
     },
-    "where": "Dans le menu de l’en-tête de colonne : « Ajouter une description »."
+    "where": "Colonne : dans le menu de l’en-tête de colonne. Base de données : dans le menu ⋯ à côté des vues."
   },
   "zeilen-auswaehlen-und-bearbeiten": {
     "title": "Sélectionner, dupliquer et modifier des lignes ensemble",

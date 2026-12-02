@@ -1005,6 +1005,14 @@ model Document {
   /// Body width of the page. See `DocumentLayout`.
   layout      DocumentLayout @default(NARROW)
 
+  /// COLLECTION only (issue #341): what the database is for, shown under its
+  /// title above the views. Null on every other page and on a database
+  /// nobody described.
+  databaseDescription       String?
+  /// Whether a written description is folded away. Hidden rather than shown,
+  /// so a database without a description has nothing to show either way.
+  databaseDescriptionHidden Boolean @default(false)
+
   /// Cover image shown above the title. An ordinary image attachment, so the
   /// upload, the magic-byte check and the access control are the ones the
   /// attachment module already owns. Hard-deleting the attachment clears the

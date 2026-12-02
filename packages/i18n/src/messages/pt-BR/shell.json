@@ -550,7 +550,12 @@
       "showViewPlaceholder": "Qual visualização?",
       "showViewKeywords": "visualização view alternar mostrar",
       "fitColumnWidths": "Ajustar largura das colunas ao conteúdo",
-      "fitColumnWidthsKeywords": "colunas largura larguras ajustar conteudo tabela automaticamente caber"
+      "fitColumnWidthsKeywords": "colunas largura larguras ajustar conteudo tabela automaticamente caber",
+      "editDescription": "Editar descrição do banco de dados",
+      "editDescriptionKeywords": "descrição banco de dados texto explicação subtítulo adicionar editar",
+      "hideDescription": "Ocultar descrição do banco de dados",
+      "showDescription": "Mostrar descrição do banco de dados",
+      "toggleDescriptionKeywords": "descrição banco de dados ativar desativar mostrar ocultar esconder"
     },
     "rowSelection": {
       "selectAll": "Selecionar todas as linhas",

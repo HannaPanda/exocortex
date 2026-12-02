@@ -4,6 +4,7 @@ import {
   createDatabasePropertyOptionRequestSchema,
   createDatabasePropertyRequestSchema,
   createDatabaseRowRequestSchema,
+  DATABASE_DESCRIPTION_MAX,
   type DatabaseProperty,
   databasePropertyDescriptionSchema,
   databasePropertyOptionSchema,
@@ -176,7 +177,8 @@ export const databaseCreateTool: AnyToolDefinition = defineTool({
 export const databaseSchemaTool: AnyToolDefinition = defineTool({
   name: 'exo_database_schema',
   description:
-    'Liest Zeilenanzahl, Spalten (samt Optionen und Beschreibung) und Ansichten einer Datenbank. Eine Spalte mit ' +
+    'Liest Beschreibung, Zeilenanzahl, Spalten (samt Optionen und Beschreibung) und Ansichten einer ' +
+    'Datenbank. Eine Spalte mit ' +
     'KI-Anweisung nennt ihre Vorlage; sie lässt sich mit exo_database_ai_fill_start ausfüllen. ' +
     'Filter, Sortierung, Spaltenreihenfolge und Breiten einer Ansicht liest exo_database_view_get.',
   inputSchema: z.object({ documentId: idSchema }),
@@ -203,7 +205,12 @@ export const databaseSchemaTool: AnyToolDefinition = defineTool({
     ]);
     const propertyLines = properties.properties.map(describeProperty);
     const viewLines = views.views.map(describeViewLine);
+    const description = detail.databaseDescription ?? null;
+    const hidden = detail.databaseDescriptionHidden === true;
     const text = [
+      ...(description === null
+        ? []
+        : [`Beschreibung${hidden ? ' (ausgeblendet)' : ''}: ${description}`]),
       `Zeilen: ${detail.rowCount ?? 0}`,
       `Spalten (${properties.properties.length}):`,
       ...propertyLines,
@@ -212,7 +219,70 @@ export const databaseSchemaTool: AnyToolDefinition = defineTool({
     ].join('\n');
     return {
       text,
-      data: { rowCount: detail.rowCount, properties: properties.properties, views: views.views },
+      data: {
+        description,
+        descriptionHidden: hidden,
+        rowCount: detail.rowCount,
+        properties: properties.properties,
+        views: views.views,
+      },
+    };
+  },
+});
+
+const databaseDescriptionSetInputSchema = z
+  .object({
+    documentId: idSchema,
+    description: z
+      .string()
+      .trim()
+      .max(DATABASE_DESCRIPTION_MAX)
+      .nullable()
+      .optional()
+      .describe('Wofür die Datenbank da ist; leer oder null entfernt die Beschreibung.'),
+    hidden: z
+      .boolean()
+      .optional()
+      .describe('true klappt eine geschriebene Beschreibung weg, false zeigt sie wieder.'),
+  })
+  .refine((value) => value.description !== undefined || value.hidden !== undefined, {
+    message: 'At least one of "description" or "hidden" must be provided',
+  });
+
+export const databaseDescriptionSetTool: AnyToolDefinition = defineTool({
+  name: 'exo_database_description_set',
+  description:
+    'Setzt die Beschreibung einer Datenbank, die unter ihrem Titel über den Ansichten steht, ' +
+    'oder blendet sie aus und wieder ein (hidden). Lesen: exo_database_schema.',
+  inputSchema: databaseDescriptionSetInputSchema,
+  surfaces: ['mcp', 'ai'],
+  domain: 'databases',
+  mutating: true,
+  destructive: true,
+  target: (input) => `document:${input.documentId}`,
+  async execute(client, input) {
+    await client.request({
+      method: 'PATCH',
+      path: `/api/documents/${input.documentId}`,
+      body: {
+        ...(input.description === undefined ? {} : { databaseDescription: input.description }),
+        ...(input.hidden === undefined ? {} : { databaseDescriptionHidden: input.hidden }),
+      },
+      responseSchema: documentSummarySchema,
+    });
+    const detail = await client.request({
+      method: 'GET',
+      path: `/api/documents/${input.documentId}`,
+      responseSchema: documentDetailSchema,
+    });
+    const description = detail.databaseDescription ?? null;
+    const hidden = detail.databaseDescriptionHidden === true;
+    return {
+      text:
+        description === null
+          ? 'Die Datenbank hat jetzt keine Beschreibung.'
+          : `Beschreibung${hidden ? ' (ausgeblendet)' : ''}: ${description}`,
+      data: { documentId: input.documentId, description, hidden },
     };
   },
 });
@@ -587,6 +657,7 @@ export const databaseRowUpdateTool: AnyToolDefinition = defineTool({
 export const DATABASE_TOOLS: readonly AnyToolDefinition[] = [
   databaseCreateTool,
   databaseSchemaTool,
+  databaseDescriptionSetTool,
   databasePropertyCreateTool,
   databasePropertyUpdateTool,
   databasePropertyDeleteTool,

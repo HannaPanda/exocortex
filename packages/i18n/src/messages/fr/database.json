@@ -56,6 +56,15 @@
     "add": "Ajouter une vue",
     "numberedName": "{type} {number}"
   },
+  "description": {
+    "add": "Ajouter une description",
+    "edit": "Modifier la description",
+    "hide": "Masquer la description",
+    "show": "Afficher la description",
+    "label": "Description de la base de données",
+    "placeholder": "À quoi sert cette base de données ?",
+    "editHint": "Enregistre en quittant ou avec Ctrl+Entrée, Échap pour annuler."
+  },
   "viewOptions": {
     "trigger": "Vue",
     "rowHeight": "Hauteur de ligne",

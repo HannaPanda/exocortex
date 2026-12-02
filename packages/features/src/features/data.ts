@@ -38,6 +38,7 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
     since: '2026-12-02',
     references: ['#341'],
     ui: {},
+    tools: ['exo_database_description_set'],
   }),
   defineFeature({
     id: 'zeilen-auswaehlen-und-bearbeiten',

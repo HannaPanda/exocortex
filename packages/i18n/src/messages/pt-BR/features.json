@@ -540,13 +540,14 @@
     "where": "Clicar no cabeçalho da coluna na visualização em tabela."
   },
   "datenbank-beschreibungen": {
-    "title": "Descrição para colunas",
-    "summary": "Uma coluna pode ter uma descrição explicando para que serve. Ela aparece como uma dica ao passar o mouse sobre o cabeçalho da coluna e no topo do menu da coluna.",
+    "title": "Descrição para colunas e para o banco de dados",
+    "summary": "Uma coluna pode ter uma descrição que explica para que ela serve; ela aparece como uma dica no cabeçalho da coluna. O próprio banco de dados também recebe uma descrição, que fica abaixo do título dele, acima das visualizações, e pode ser ocultada ou exibida.",
     "details": {
       "p1": "No menu do cabeçalho da coluna, selecione „Adicionar descrição“ e escreva uma ou duas frases, como o que deve constar em „Resumo“. Um pequeno ícone de informação ao lado do nome indica que há uma descrição. Se você esvaziar o campo, ela é removida.",
-      "p2": "Um agente lê as descrições com exo_database_schema e as define com exo_database_property_create ou exo_database_property_update (description), para que saiba o que uma coluna significa antes de preenchê-la."
+      "p2": "Você descreve o banco de dados no menu ⋯ ao lado das visualizações com „Adicionar descrição“. O texto fica visível acima das abas, na página do banco de dados e onde quer que ele esteja incorporado. No mesmo menu, você pode ocultá-lo e exibi-lo novamente; mesmo oculto, ele continua salvo. Na paleta de comandos (Strg+K), essas ações se chamam „Editar descrição do banco de dados“ e „ocultar“ ou „exibir“.",
+      "p3": "Um agente lê ambas as descrições com exo_database_schema. Ele define a descrição de uma coluna com exo_database_property_create ou exo_database_property_update (description), e a do banco de dados com exo_database_description_set, que também serve para ocultá-la e exibi-la. Assim, ele sabe o que uma coluna significa antes de preenchê-la."
     },
-    "where": "No menu do cabeçalho da coluna: „Adicionar descrição“."
+    "where": "Coluna: no menu do cabeçalho da coluna. Banco de dados: no menu ⋯ ao lado das visualizações."
   },
   "zeilen-auswaehlen-und-bearbeiten": {
     "title": "Selecionar, duplicar e editar linhas em conjunto",

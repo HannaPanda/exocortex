@@ -15,6 +15,7 @@ import {
 import { BoardView } from './board-view';
 import { CalendarView } from './calendar-view';
 import { DATABASE_FRAME_ATTRIBUTE } from './column-fit';
+import { DatabaseDescription, useDatabaseDescription } from './database-description';
 import { FilterSortBar } from './filter-sort-bar';
 import { GalleryView } from './gallery-view';
 import { TableView } from './table-view';
@@ -60,6 +61,7 @@ export function DatabaseShell({
   const properties = useDatabaseProperties(documentId);
   const views = useDatabaseViews(documentId);
   const createView = useCreateDatabaseView(documentId);
+  const description = useDatabaseDescription(workspaceId, documentId);
   const [uncontrolledActiveViewId, setUncontrolledActiveViewId] = React.useState<
     string | undefined
   >(undefined);
@@ -95,6 +97,7 @@ export function DatabaseShell({
     onSelectView: setActiveViewId,
     readOnly,
     enabled: onActiveViewResolved !== undefined,
+    description,
   });
 
   if (properties.isPending || views.isPending) {
@@ -130,12 +133,14 @@ export function DatabaseShell({
       data-testid="database-shell"
       {...{ [DATABASE_FRAME_ATTRIBUTE]: '' }}
     >
+      <DatabaseDescription state={description} />
       <ViewTabs
         documentId={documentId}
         views={views.data}
         activeViewId={activeView.id}
         onSelect={setActiveViewId}
         readOnly={readOnly}
+        description={description}
       />
       <FilterSortBar
         documentId={documentId}

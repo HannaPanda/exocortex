@@ -540,13 +540,14 @@
     "where": "In de tabelweergave op de kolomkop klikken."
   },
   "datenbank-beschreibungen": {
-    "title": "Beschrijving voor kolommen",
-    "summary": "Een kolom kan een beschrijving hebben die uitlegt waarvoor deze dient. Deze verschijnt als tooltip wanneer je met de muis over de kolomkop beweegt, en bovenaan in het menu van de kolom.",
+    "title": "Beschrijving voor kolommen en voor de database",
+    "summary": "Een kolom kan een beschrijving hebben die uitlegt waarvoor hij dient; deze verschijnt als tooltip bij de kolomkop. Ook de database zelf kan een beschrijving krijgen, die onder de titel boven de weergaven staat en kan worden in- of uitgevouwen.",
     "details": {
       "p1": "Kies in het menu van de kolomkop „Beschrijving toevoegen” en schrijf een of twee zinnen, bijvoorbeeld wat er in „Samenvatting” moet staan. Een klein info-icoontje naast de naam laat zien dat er een beschrijving is. Maak je het veld leeg, dan is deze weer verdwenen.",
-      "p2": "Een agent leest de beschrijvingen met exo_database_schema en stelt ze in met exo_database_property_create of exo_database_property_update (description), zodat deze weet wat een kolom betekent voordat die gevuld wordt."
+      "p2": "De database beschrijf je via het menu ⋯ naast de weergaven met „Beschrijving toevoegen”. De tekst staat dan boven de tabbladen, op de pagina van de database en overal waar deze is ingebed. In hetzelfde menu verberg je hem weer of maak je hem zichtbaar; verborgen blijft de tekst bewaard. In het opdrachtpalet (Strg+K) heten deze stappen „Databasebeschrijving bewerken” en „verbergen” resp. „weergeven”.",
+      "p3": "Een agent leest beide beschrijvingen met exo_database_schema. Die van een kolom stelt deze in met exo_database_property_create of exo_database_property_update (description), en die van de database met exo_database_description_set, waarmee deze ook wordt in- of uitgeschakeld. Zo weet de agent wat een kolom betekent voordat deze wordt gevuld."
     },
-    "where": "In het menu van de kolomkop: „Beschrijving toevoegen”."
+    "where": "Kolom: in het menu van de kolomkop. Database: in het menu ⋯ naast de weergaven."
   },
   "zeilen-auswaehlen-und-bearbeiten": {
     "title": "Rijen selecteren, dupliceren en samen bewerken",

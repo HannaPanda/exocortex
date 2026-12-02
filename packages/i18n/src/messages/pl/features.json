@@ -540,13 +540,14 @@
     "where": "W widoku tabeli kliknij nagłówek kolumny."
   },
   "datenbank-beschreibungen": {
-    "title": "Opis kolumn",
-    "summary": "Kolumna może mieć opis wyjaśniający jej przeznaczenie. Pojawia się on jako wskazówka po najechaniu kursorem na nagłówek kolumny oraz u góry menu kolumny.",
+    "title": "Opis kolumn i bazy danych",
+    "summary": "Kolumna może mieć opis wyjaśniający jej przeznaczenie; pojawia się on jako wskazówka w nagłówku kolumny. Baza danych również może mieć własny opis, który wyświetla się pod jej tytułem nad widokami oraz daje się ukrywać i pokazywać.",
     "details": {
       "p1": "W menu nagłówka kolumny wybierasz „Dodaj opis” i wpisujesz jedno lub dwa zdania, na przykład co powinno znaleźć się w polu „Podsumowanie”. Mała ikona informacji obok nazwy wskazuje, że kolumna ma opis. Jeśli wyczyścisz to pole, opis zniknie.",
-      "p2": "Agent odczytuje opisy za pomocą exo_database_schema i ustawia je za pomocą exo_database_property_create lub exo_database_property_update (description), dzięki czemu wie, co oznacza dana kolumna, zanim ją wypełni."
+      "p2": "Opis bazy danych dodasz w menu ⋯ obok widoków, wybierając „Dodaj opis”. Tekst pojawia się wtedy nad zakładkami, na stronie bazy danych i wszędzie tam, gdzie jest osadzona. W tym samym menu możesz go ukryć i ponownie pokazać; po ukryciu opis pozostaje zapisany. W palecie poleceń (Strg+K) te czynności to odpowiednio „Edytuj opis bazy danych” oraz „Ukryj” lub „Pokaż”.",
+      "p3": "Agent odczytuje oba opisy za pomocą exo_database_schema. Opis kolumny ustawia przez exo_database_property_create lub exo_database_property_update (description), a opis bazy danych przez exo_database_description_set, który pozwala go także ukrywać i pokazywać. Dzięki temu wie, co oznacza dana kolumna, zanim ją uzupełni."
     },
-    "where": "W menu nagłówka kolumny: „Dodaj opis”."
+    "where": "Kolumna: w menu nagłówka kolumny. Baza danych: w menu ⋯ obok widoków."
   },
   "zeilen-auswaehlen-und-bearbeiten": {
     "title": "Zaznaczanie, duplikowanie i wspólna edycja wierszy",
