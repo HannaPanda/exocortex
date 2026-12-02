@@ -142,6 +142,7 @@ function documentDetail(overrides: Record<string, unknown> = {}) {
     layout: 'narrow' as const,
     coverAttachmentId: null,
     coverPosition: 50,
+    coverPreset: null,
     orderKey: 'a0',
     createdById: 'user111111',
     updatedById: 'user111111',

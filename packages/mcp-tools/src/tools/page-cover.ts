@@ -1,12 +1,18 @@
 import { z } from 'zod';
 
 import {
+  coverPositionSchema,
   type DocumentCoverContext,
+  documentCoverFromUrlRequestSchema,
+  documentCoverPresetSchema,
+  documentSummarySchema,
   generateDocumentCoverResponseSchema,
   idSchema,
 } from '@exocortex/contracts';
 
 import { type AnyToolDefinition, defineTool } from '../tool.js';
+
+import { formatDocumentSummary } from './page-render.js';
 
 /**
  * Drawing a page cover (ADR-090), split from `pages.ts` when the page context
@@ -68,5 +74,113 @@ export const pageGenerateCoverTool: AnyToolDefinition = defineTool({
         coverContextLine(result.pageContext),
       data: result,
     };
+  },
+});
+
+/**
+ * A cover picture from an address (issue #335), the browser's "Link" in the
+ * cover menu. A tool of its own rather than a `url` on `exo_page_set_cover`
+ * for the reason `exo_attachment_upload_url` is one: `untrustedOutput` is
+ * declared per tool, and fencing every cover change because one of them
+ * fetches from the web would end a run for choosing a colour.
+ */
+export const pageCoverFromUrlTool: AnyToolDefinition = defineTool({
+  name: 'exo_page_cover_from_url',
+  description:
+    'Setzt ein Bild aus dem Netz als Titelbild einer Seite: eXocortex holt die Adresse selbst ' +
+    '(öffentlich erreichbar, kein localhost, keine internen Netze; Weiterleitungen werden neu ' +
+    'geprüft), behält die Datei nur, wenn sie ein Bild ist, und setzt sie mit dem Ausschnitt ' +
+    'in der Mitte. Ein vorhandenes Titelbild (auch eines aus der Galerie) wird ersetzt.',
+  inputSchema: z.object({ documentId: idSchema }).extend(documentCoverFromUrlRequestSchema.shape),
+  surfaces: ['mcp', 'ai'],
+  domain: 'appearance',
+  mutating: true,
+  // The picture comes from outside this deployment, exactly as with
+  // `exo_attachment_upload_url` (ADR-030).
+  untrustedOutput: 'web',
+  target: (input) => `document:${input.documentId}`,
+  async execute(client, input) {
+    const result = await client.request({
+      method: 'POST',
+      path: `/api/documents/${input.documentId}/cover/from-url`,
+      body: { url: input.url },
+      responseSchema: documentSummarySchema,
+    });
+    return {
+      text: `Titelbild aus dem Netz gesetzt: ${formatDocumentSummary(result)}`,
+      data: result,
+    };
+  },
+});
+
+const pageSetCoverInputSchema = z
+  .object({
+    documentId: idSchema,
+    /**
+     * An image attachment of the same workspace — upload one with
+     * `exo_attachment_upload` first — or `null` to remove the cover.
+     */
+    attachmentId: idSchema
+      .nullable()
+      .optional()
+      .describe(
+        'Bild-Anhang desselben Arbeitsbereichs als Titelbild, oder null, um das Titelbild ' +
+          '(auch ein Galerie-Titelbild) zu entfernen.',
+      ),
+    /** A cover from the gallery instead of a picture (issue #335). */
+    preset: documentCoverPresetSchema
+      .optional()
+      .describe(
+        'Titelbild aus der Galerie statt eines Bildes: ruhige Farben (gray, brown, green, blue, ' +
+          'purple) und Verläufe (sunrise, lagoon, dusk). Ersetzt ein vorhandenes Bild.',
+      ),
+    position: coverPositionSchema.optional(),
+  })
+  .refine((input) => (input.attachmentId === undefined) !== (input.preset === undefined), {
+    message: 'Genau eines von attachmentId und preset angeben.',
+  });
+
+export const pageSetCoverTool: AnyToolDefinition = defineTool({
+  name: 'exo_page_set_cover',
+  description:
+    'Setzt das Titelbild einer Seite oder entfernt es (attachmentId null). Drei Wege: ein ' +
+    'Bild-Anhang desselben Workspace (hochzuladen mit exo_attachment_upload_ticket oder ' +
+    'exo_attachment_upload und dieser Seite als documentId) oder preset, ein Titelbild aus ' +
+    'der Galerie ohne Datei. Ein Bild aus dem Netz setzt exo_page_cover_from_url, ein neues ' +
+    'zeichnen lässt exo_page_generate_cover. ' +
+    'position ist der senkrechte Bildausschnitt in Prozent: 0 zeigt die Oberkante, 100 die ' +
+    'Unterkante, 50 die Mitte; für ein Galerie-Titelbild bedeutungslos.',
+  inputSchema: pageSetCoverInputSchema,
+  surfaces: ['mcp', 'ai'],
+  domain: 'appearance',
+  mutating: true,
+  target: (input) => `document:${input.documentId}`,
+  async execute(client, input) {
+    const preset = input.preset;
+    const attachmentId = input.attachmentId ?? null;
+    const result = await client.request({
+      method: 'PATCH',
+      path: `/api/documents/${input.documentId}`,
+      body:
+        preset !== undefined
+          ? // A gallery cover replaces a picture; the API clears it.
+            { coverPreset: preset }
+          : {
+              coverAttachmentId: attachmentId,
+              // Removing the cover leaves the crop alone: it means nothing
+              // without an image, and the next one starts in the middle anyway.
+              ...(attachmentId === null || input.position === undefined
+                ? {}
+                : { coverPosition: input.position }),
+            },
+      responseSchema: documentSummarySchema,
+    });
+    const text =
+      preset !== undefined
+        ? `Titelbild aus der Galerie (${preset}) gesetzt: ${formatDocumentSummary(result)}`
+        : attachmentId === null
+          ? `Titelbild entfernt: ${formatDocumentSummary(result)}`
+          : `Titelbild gesetzt: ${formatDocumentSummary(result)}`;
+    return { text, data: result };
   },
 });

@@ -24,6 +24,7 @@ function summary(overrides: Partial<DocumentSummary> = {}): DocumentSummary {
     overviewMode: 'off',
     coverAttachmentId: null,
     coverPosition: 50,
+    coverPreset: null,
     orderKey: 'a0',
     createdById: 'user_1',
     updatedById: 'user_1',

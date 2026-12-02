@@ -2,7 +2,6 @@ import { z } from 'zod';
 
 import {
   aiRuleModeSchema,
-  coverPositionSchema,
   DOCUMENT_ICON_COLORS,
   DOCUMENT_ICON_NAMES,
   documentContentWriteRequestSchema,
@@ -34,7 +33,7 @@ import {
 import { type AnyToolDefinition, defineTool } from '../tool.js';
 
 import { resolvePageAddress } from './page-address.js';
-import { pageGenerateCoverTool } from './page-cover.js';
+import { pageCoverFromUrlTool, pageGenerateCoverTool, pageSetCoverTool } from './page-cover.js';
 import {
   HOW_TO_LINK_A_SECTION,
   HOW_TO_PLACE_A_TABLE_OF_CONTENTS,
@@ -55,7 +54,7 @@ import {
 import { formatDocumentSummary, pageLinkHint, renderTree, summarize } from './page-render.js';
 import { filingHint } from './placement.js';
 
-export { pageGenerateCoverTool } from './page-cover.js';
+export { pageCoverFromUrlTool, pageGenerateCoverTool, pageSetCoverTool } from './page-cover.js';
 
 const MAX_PAGE_READ_CHARS = 60_000;
 
@@ -545,51 +544,6 @@ export const pageSetLayoutTool: AnyToolDefinition = defineTool({
   },
 });
 
-const pageSetCoverInputSchema = z.object({
-  documentId: idSchema,
-  /**
-   * An image attachment of the same workspace — upload one with
-   * `exo_attachment_upload` first — or `null` to remove the cover.
-   */
-  attachmentId: idSchema.nullable(),
-  position: coverPositionSchema.optional(),
-});
-
-export const pageSetCoverTool: AnyToolDefinition = defineTool({
-  name: 'exo_page_set_cover',
-  description:
-    'Setzt das Titelbild einer Seite oder entfernt es (attachmentId null). Das Bild muss ein ' +
-    'Bild-Anhang desselben Workspace sein, hochzuladen mit exo_attachment_upload_ticket (oder ' +
-    'exo_attachment_upload) und dieser Seite als documentId. ' +
-    'position ist der senkrechte Bildausschnitt in Prozent: 0 zeigt die Oberkante, 100 die ' +
-    'Unterkante, 50 die Mitte.',
-  inputSchema: pageSetCoverInputSchema,
-  surfaces: ['mcp', 'ai'],
-  domain: 'appearance',
-  mutating: true,
-  target: (input) => `document:${input.documentId}`,
-  async execute(client, input) {
-    const result = await client.request({
-      method: 'PATCH',
-      path: `/api/documents/${input.documentId}`,
-      body: {
-        coverAttachmentId: input.attachmentId,
-        // Removing the cover leaves the crop alone: it means nothing without an
-        // image, and the next one starts in the middle anyway.
-        ...(input.attachmentId === null || input.position === undefined
-          ? {}
-          : { coverPosition: input.position }),
-      },
-      responseSchema: documentSummarySchema,
-    });
-    const text =
-      input.attachmentId === null
-        ? `Titelbild entfernt: ${formatDocumentSummary(result)}`
-        : `Titelbild gesetzt: ${formatDocumentSummary(result)}`;
-    return { text, data: result };
-  },
-});
-
 const resolveLinkInputSchema = z
   .object({
     workspaceId: idSchema
@@ -693,5 +647,6 @@ export const PAGE_TOOLS: readonly AnyToolDefinition[] = [
   pageSetLayoutTool,
   pageSetCoverTool,
   pageGenerateCoverTool,
+  pageCoverFromUrlTool,
   pageResolveLinkTool,
 ];

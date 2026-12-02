@@ -30,6 +30,7 @@ function node(id: string, title: string, children: unknown[] = []): Record<strin
     layout: 'narrow',
     coverAttachmentId: null,
     coverPosition: 50,
+    coverPreset: null,
     orderKey: 'a0',
     createdById: 'user1234',
     updatedById: 'user1234',

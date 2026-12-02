@@ -147,6 +147,7 @@ describe('pageReadTool', () => {
           layout: 'narrow' as const,
           coverAttachmentId: null,
           coverPosition: 50,
+          coverPreset: null,
           orderKey: 'a0',
           createdById: 'user1234',
           updatedById: 'user1234',
@@ -179,6 +180,7 @@ describe('pageCreateTool', () => {
     layout: 'narrow' as const,
     coverAttachmentId: null,
     coverPosition: 50,
+    coverPreset: null,
     orderKey: 'a0',
     createdById: 'user1234',
     updatedById: 'user1234',
@@ -388,6 +390,7 @@ describe('pageArchiveTool', () => {
     layout: 'narrow' as const,
     coverAttachmentId: null,
     coverPosition: 50,
+    coverPreset: null,
     orderKey: 'a0',
     createdById: 'user1234',
     updatedById: 'user1234',
@@ -448,6 +451,7 @@ describe('pageSetCoverTool', () => {
     layout: 'narrow' as const,
     coverAttachmentId: 'att1234567',
     coverPosition: 20,
+    coverPreset: null,
     orderKey: 'a0',
     createdById: 'user1234',
     updatedById: 'user1234',
@@ -481,6 +485,7 @@ describe('pageSetCoverTool', () => {
       ...summary,
       coverAttachmentId: null,
       coverPosition: 50,
+      coverPreset: null,
     });
 
     const result = await pageSetCoverTool.run(client, {
@@ -498,6 +503,41 @@ describe('pageSetCoverTool', () => {
       },
     ]);
     expect(result.text).toContain('Titelbild entfernt');
+  });
+
+  it('sets a cover from the gallery without naming a picture (issue #335)', async () => {
+    const { client, calls } = createFakeClient({
+      ...summary,
+      coverAttachmentId: null,
+      coverPreset: 'lagoon',
+    });
+
+    const result = await pageSetCoverTool.run(client, {
+      documentId: 'doc123456',
+      preset: 'lagoon',
+    });
+
+    expect(calls).toEqual([
+      {
+        kind: 'request',
+        method: 'PATCH',
+        path: '/api/documents/doc123456',
+        body: { coverPreset: 'lagoon' },
+      },
+    ]);
+    expect(result.text).toContain('Galerie (lagoon)');
+  });
+
+  it('refuses a picture and a gallery cover at once, and neither', async () => {
+    const { client } = createFakeClient(summary);
+    await expect(
+      pageSetCoverTool.run(client, {
+        documentId: 'doc123456',
+        attachmentId: 'att1234567',
+        preset: 'dusk',
+      }),
+    ).rejects.toThrow();
+    await expect(pageSetCoverTool.run(client, { documentId: 'doc123456' })).rejects.toThrow();
   });
 });
 
@@ -736,6 +776,7 @@ describe('pageTreeTool', () => {
       layout: 'narrow',
       coverAttachmentId: null,
       coverPosition: 50,
+      coverPreset: null,
       orderKey: 'V',
       createdById: 'uuuuuuuu1111uuuu',
       updatedById: 'uuuuuuuu1111uuuu',
@@ -1113,6 +1154,7 @@ describe('pageTrashTool', () => {
       layout: 'narrow' as const,
       coverAttachmentId: null,
       coverPosition: 50,
+      coverPreset: null,
       orderKey: 'V',
       createdById: 'uuuuuuuu1111uuuu',
       updatedById: 'uuuuuuuu1111uuuu',
@@ -1168,6 +1210,7 @@ describe('pageDeleteTool', () => {
       layout: 'narrow' as const,
       coverAttachmentId: null,
       coverPosition: 50,
+      coverPreset: null,
       orderKey: 'V',
       createdById: 'uuuuuuuu1111uuuu',
       updatedById: 'uuuuuuuu1111uuuu',
@@ -1269,6 +1312,7 @@ describe('exo_page_resolve_link with an address', () => {
     layout: 'narrow' as const,
     coverAttachmentId: null,
     coverPosition: 50,
+    coverPreset: null,
     orderKey: 'a0',
     createdById: 'user111111',
     updatedById: 'user111111',

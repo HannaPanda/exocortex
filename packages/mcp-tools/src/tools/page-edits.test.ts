@@ -26,6 +26,7 @@ const RESPONSE = {
     iconColor: null,
     coverAttachmentId: null,
     coverPosition: 50,
+    coverPreset: null,
     layout: 'narrow' as const,
     overviewMode: 'off' as const,
     orderKey: 'a0',

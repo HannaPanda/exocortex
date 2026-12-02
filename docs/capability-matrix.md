@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-332 routes are reachable from at least one client; 198 from all three.
+333 routes are reachable from at least one client; 199 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -266,6 +266,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/documents/:x/content/patch` | · | ✓ | ✓ | `exo_page_patch` |
 | `POST /api/documents/:x/content/section` | · | ✓ | ✓ | `exo_page_section_write` |
 | `POST /api/documents/:x/cover` | ✓ | · | · | — |
+| `POST /api/documents/:x/cover/from-url` | ✓ | ✓ | ✓ | `exo_page_cover_from_url` |
 | `POST /api/documents/:x/cover/generate` | ✓ | ✓ | ✓ | `exo_page_generate_cover` |
 | `POST /api/documents/:x/move` | ✓ | ✓ | ✓ | `exo_page_move` |
 | `POST /api/documents/:x/overview/refresh` | ✓ | ✓ | ✓ | `exo_page_overview_refresh` |
