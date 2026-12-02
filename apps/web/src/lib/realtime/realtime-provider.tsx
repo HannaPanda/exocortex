@@ -29,6 +29,12 @@ interface RealtimeContextValue {
   status: RealtimeStatus;
   /** Subscribes to a workspace room. The server authorizes the subscription. */
   subscribe: (workspaceId: string) => void;
+  /**
+   * Follows one page's database events without a workspace room, for a page
+   * reached through a grant (issue #315). Returns the function that lets go.
+   * The server authorizes the subscription and every delivery.
+   */
+  watchPage: (documentId: string) => () => void;
   /** Registers a listener for one event type. Returns an unsubscribe function. */
   on: <TType extends ApplicationEventType>(
     type: TType,
@@ -90,6 +96,8 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
   const listeners = React.useRef(new Map<string, Set<Listener>>());
   const subscribed = React.useRef(new Set<string>());
   const grantsListeners = React.useRef(new Set<GrantsListener>());
+  /** Followed pages and how many components follow each (issue #315). */
+  const watchedPages = React.useRef(new Map<string, number>());
 
   React.useEffect(() => {
     installConnectionDiagnostics();
@@ -145,6 +153,9 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
         socket.emit('workspace.subscribe', { workspaceId }, (result: SubscriptionResult) => {
           if (!result.ok) setLastError(result.code);
         });
+      }
+      for (const documentId of watchedPages.current.keys()) {
+        socket.emit('page.subscribe', { documentId });
       }
     });
     socket.on('disconnect', (reason) => {
@@ -219,6 +230,11 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
     socket.on(REALTIME_GRANTS_CHANGED_EVENT_NAME, (message: GrantsChanged) => {
       logConnection('app', 'grants.changed', { workspaceId: message.workspaceId });
       for (const listener of grantsListeners.current) listener(message);
+      // A followed page the server let go of, or refused, may be readable
+      // again under the changed grant; asking again is how to find out.
+      for (const documentId of watchedPages.current.keys()) {
+        socket.emit('page.subscribe', { documentId });
+      }
     });
 
     /**
@@ -265,6 +281,30 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const watchPage = React.useCallback((documentId: string): (() => void) => {
+    const count = watchedPages.current.get(documentId) ?? 0;
+    watchedPages.current.set(documentId, count + 1);
+    const socket = socketRef.current;
+    // A refusal needs no answer here: a page outside every grant simply
+    // stays quiet, and its own read says why.
+    if (count === 0 && socket !== null && socket.connected) {
+      socket.emit('page.subscribe', { documentId });
+    }
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+      const remaining = (watchedPages.current.get(documentId) ?? 1) - 1;
+      if (remaining > 0) {
+        watchedPages.current.set(documentId, remaining);
+        return;
+      }
+      watchedPages.current.delete(documentId);
+      const current = socketRef.current;
+      if (current !== null && current.connected) current.emit('page.unsubscribe', { documentId });
+    };
+  }, []);
+
   const on = React.useCallback(
     <TType extends ApplicationEventType>(
       type: TType,
@@ -289,8 +329,8 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = React.useMemo<RealtimeContextValue>(
-    () => ({ status, subscribe, on, onGrantsChanged, lastError }),
-    [status, subscribe, on, onGrantsChanged, lastError],
+    () => ({ status, subscribe, watchPage, on, onGrantsChanged, lastError }),
+    [status, subscribe, watchPage, on, onGrantsChanged, lastError],
   );
 
   return <RealtimeContext.Provider value={value}>{children}</RealtimeContext.Provider>;
@@ -331,4 +371,17 @@ export function useGrantsChanged(listener: (message: GrantsChanged) => void): vo
   }, [listener]);
 
   React.useEffect(() => onGrantsChanged((message) => stable.current(message)), [onGrantsChanged]);
+}
+
+/**
+ * Follows a page's database events while the component is mounted, when the
+ * reader reached it through a grant (issue #315). A member hears them through
+ * the workspace room already, so `enabled` is false outside the shared view.
+ */
+export function usePageRealtime(documentId: string | undefined, enabled: boolean): void {
+  const { watchPage } = useRealtime();
+  React.useEffect(() => {
+    if (!enabled || documentId === undefined) return undefined;
+    return watchPage(documentId);
+  }, [watchPage, documentId, enabled]);
 }

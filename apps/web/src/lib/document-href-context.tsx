@@ -68,3 +68,12 @@ export function SharedDocumentHrefs({ children }: { children: React.ReactNode })
 export function useDocumentHrefs(): DocumentHrefs {
   return React.useContext(DocumentHrefContext);
 }
+
+/**
+ * Whether the page is read in the shared view, through a grant rather than a
+ * membership. What follows from it is the realtime path (issue #315): the
+ * shared view follows single pages, a member's view the workspace room.
+ */
+export function useInSharedView(): boolean {
+  return React.useContext(DocumentHrefContext) === SHARED_HREFS;
+}

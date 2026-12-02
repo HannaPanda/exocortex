@@ -11,6 +11,8 @@ import {
   useDatabaseProperties,
   useDatabaseViews,
 } from '@/lib/api/database-queries';
+import { useInSharedView } from '@/lib/document-href-context';
+import { usePageRealtime } from '@/lib/realtime/realtime-provider';
 
 import { BoardView } from './board-view';
 import { CalendarView } from './calendar-view';
@@ -58,6 +60,9 @@ export function DatabaseShell({
 }: DatabaseShellProps) {
   const t = useTranslations('database.shell');
   const tViewTypes = useTranslations('database.viewTypes');
+  // A reader through a grant hears this database's changes page by page,
+  // since the workspace room is closed to them (issue #315).
+  usePageRealtime(documentId, useInSharedView());
   const properties = useDatabaseProperties(documentId);
   const views = useDatabaseViews(documentId);
   const createView = useCreateDatabaseView(documentId);

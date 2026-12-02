@@ -8,6 +8,8 @@ import { type DatabaseProperty, type DatabaseRow } from '@exocortex/contracts';
 import { Button, cn } from '@exocortex/ui';
 
 import { useDocumentRow, useUpdateDatabaseRowValues } from '@/lib/api/database-queries';
+import { useInSharedView } from '@/lib/document-href-context';
+import { usePageRealtime } from '@/lib/realtime/realtime-provider';
 import { usePersistentState } from '@/lib/use-persistent-state';
 
 import { type CellValue, PropertyCell } from './cells';
@@ -47,6 +49,8 @@ export function RowPropertiesHeader({
 }: RowPropertiesHeaderProps) {
   const t = useTranslations('database.rowHeader');
   const row = useDocumentRow(rowId);
+  // A row shared on its own reaches its reader through its own page (#315).
+  usePageRealtime(rowId, useInSharedView());
   // A failed refetch keeps the values it already has; only a first load that
   // failed says so, in one quiet line rather than a block above the text.
   if (row.isError && row.data === undefined) {
