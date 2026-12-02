@@ -70,7 +70,19 @@
   },
   "guardedMove": {
     "title": "Mover para um espaço compartilhado?",
-    "failedTitle": "Página não movida"
+    "failedTitle": "Página não movida",
+    "workspaceTitle": "Mover para outro espaço de trabalho?"
+  },
+  "movePage": {
+    "trail": "Mover",
+    "placeholder": "Para onde mover „{title}“? Pesquisar página ou espaço de trabalho",
+    "groupSuggestions": "Sugestões",
+    "groupHere": "{name} (aqui)",
+    "topLevel": "Nível superior",
+    "current": "local atual",
+    "untitled": "Sem título",
+    "loading": "Carregando páginas…",
+    "empty": "Nenhum local correspondente"
   },
   "templatePicker": {
     "title": "Nova página a partir de modelo",

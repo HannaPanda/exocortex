@@ -70,7 +70,19 @@
   },
   "guardedMove": {
     "title": "Przenieść do udostępnionego obszaru?",
-    "failedTitle": "Strona nie została przeniesiona"
+    "failedTitle": "Strona nie została przeniesiona",
+    "workspaceTitle": "Przenieść do innego obszaru roboczego?"
+  },
+  "movePage": {
+    "trail": "Przenieś",
+    "placeholder": "Gdzie przenieść „{title}”? Szukaj strony lub obszaru roboczego",
+    "groupSuggestions": "Sugestie",
+    "groupHere": "{name} (tutaj)",
+    "topLevel": "Poziom główny",
+    "current": "bieżąca lokalizacja",
+    "untitled": "Bez tytułu",
+    "loading": "Ładowanie stron…",
+    "empty": "Brak pasującej lokalizacji"
   },
   "templatePicker": {
     "title": "Nowa strona z szablonu",

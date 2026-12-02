@@ -70,7 +70,19 @@
   },
   "guardedMove": {
     "title": "Déplacer vers un espace partagé ?",
-    "failedTitle": "Page non déplacée"
+    "failedTitle": "Page non déplacée",
+    "workspaceTitle": "Déplacer vers un autre espace de travail ?"
+  },
+  "movePage": {
+    "trail": "Déplacer",
+    "placeholder": "Où déplacer « {title} » ? Rechercher une page ou un espace de travail",
+    "groupSuggestions": "Suggestions",
+    "groupHere": "{name} (ici)",
+    "topLevel": "Niveau supérieur",
+    "current": "emplacement actuel",
+    "untitled": "Sans titre",
+    "loading": "Chargement des pages…",
+    "empty": "Aucun emplacement correspondant"
   },
   "templatePicker": {
     "title": "Nouvelle page à partir d’un modèle",

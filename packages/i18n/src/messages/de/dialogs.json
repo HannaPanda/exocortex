@@ -70,7 +70,19 @@
   },
   "guardedMove": {
     "title": "In einen freigegebenen Bereich verschieben?",
-    "failedTitle": "Seite nicht verschoben"
+    "failedTitle": "Seite nicht verschoben",
+    "workspaceTitle": "In anderen Arbeitsbereich verschieben?"
+  },
+  "movePage": {
+    "trail": "Verschieben",
+    "placeholder": "Wohin mit „{title}“? Seite oder Arbeitsbereich suchen",
+    "groupSuggestions": "Vorschläge",
+    "groupHere": "{name} (hier)",
+    "topLevel": "Oberste Ebene",
+    "current": "aktueller Ort",
+    "untitled": "Unbenannt",
+    "loading": "Lädt die Seiten …",
+    "empty": "Kein passender Ort"
   },
   "templatePicker": {
     "title": "Neue Seite aus Vorlage",

@@ -441,6 +441,16 @@
     },
     "where": "La navigation à gauche, à la souris."
   },
+  "seite-verschieben": {
+    "title": "Déplacer la page via le menu de page",
+    "summary": "Dans le menu à trois points en haut à droite d’une page se trouve « Déplacer la page… ». Cela ouvre une recherche compacte parmi tous les emplacements possibles pour la page : des suggestions, les pages de cet espace de travail et celles d’autres espaces de travail. La page reste ouverte ensuite, et tu continues simplement à écrire.",
+    "details": {
+      "p1": "Tout en haut s’affichent jusqu’à trois suggestions, déduites des pages qui s’y trouvent déjà. En dessous figurent le niveau supérieur et les pages de cet espace de travail, puis chaque autre espace de travail dans lequel tu as le droit d’écrire. La saisie filtre le titre et le chemin, ainsi « projets arch » trouve « Architecture » sous « Projets ».",
+      "p2": "La page elle-même et tous ses éléments enfants n’apparaissent pas comme destinations, car une page ne peut pas être imbriquée sous elle-même. Les bases de données et les projets sont également absents, leurs entrées étant des lignes et des fichiers. Si la destination se situe dans une zone partagée, eXocortex te demande confirmation au préalable, car la page sera alors partagée aussi. Un autre espace de travail demande toujours confirmation : ses membres verront ensuite la page ainsi que toutes ses sous-pages.",
+      "p3": "Tu accèdes à cette même recherche avec Strg+K via « Déplacer la page », puis « Rechercher une destination… ». Les agents effectuent les déplacements avec exo_page_move et recherchent l’emplacement adéquat avec exo_page_suggest_parent."
+    },
+    "where": "Le menu à trois points en haut à droite de la page ouverte, ou Strg+K puis « Déplacer la page »."
+  },
   "kontext-zusammenstellen": {
     "title": "Rassembler le contexte pour une question, pour l’IA et les agents",
     "summary": "L’IA intégrée et les agents connectés peuvent obtenir en un seul appel les passages pertinents issus de nombreuses pages pour répondre à une question, textuellement et avec leur source, au lieu de chercher d’abord puis de lire page par page.",

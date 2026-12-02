@@ -441,6 +441,16 @@
     },
     "where": "A navegação à esquerda, com o mouse."
   },
+  "seite-verschieben": {
+    "title": "Mover página pelo menu da página",
+    "summary": "No menu de três pontos no canto superior direito de uma página, há a opção “Mover página…”. Ela abre uma busca rápida por todos os locais adequados para a página: sugestões, páginas deste espaço de trabalho e de outros espaços de trabalho. A página continua aberta depois disso, e você pode simplesmente continuar escrevendo.",
+    "details": {
+      "p1": "No topo, aparecem até três sugestões, baseadas nas páginas que já estão em um local. Abaixo, vêm o nível superior e as páginas deste espaço de trabalho, seguidos por qualquer outro espaço de trabalho no qual você tenha permissão para escrever. Ao digitar, a busca analisa o título e o caminho; assim, “projetos arq” encontra “Arquitetura” em “Projetos”.",
+      "p2": "A própria página e tudo o que estiver abaixo dela não aparecem como destino, pois uma página não pode ficar abaixo de si mesma. Bancos de dados e projetos também não são listados, pois suas entradas são linhas e arquivos. Se o destino estiver em uma área compartilhada, o eXocortex pedirá confirmação antes, porque a página também passará a ser compartilhada. Para outro espaço de trabalho, a confirmação é sempre solicitada: seus membros verão a página e todas as suas subpáginas a partir de então.",
+      "p3": "Você acessa a mesma busca com Strg+K através de “Mover página” e, em seguida, “Buscar destino…”. Agentes realizam a mudança com exo_page_move e consultam o local apropriado com exo_page_suggest_parent."
+    },
+    "where": "No menu de três pontos no canto superior direito da página aberta, ou via Strg+K e “Mover página”."
+  },
   "kontext-zusammenstellen": {
     "title": "Reunir contexto para uma pergunta, para IA e agentes",
     "summary": "A IA integrada e os agentes conectados podem obter, com uma única chamada, os trechos relevantes de várias páginas para uma pergunta, de forma literal e com a fonte indicada, em vez de primeiro pesquisar e depois ler página por página.",

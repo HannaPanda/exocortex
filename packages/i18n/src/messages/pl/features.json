@@ -441,6 +441,16 @@
     },
     "where": "Nawigacja po lewej stronie, za pomocą myszy."
   },
+  "seite-verschieben": {
+    "title": "Przenoszenie strony z menu strony",
+    "summary": "W menu z trzema kropkami w prawym górnym rogu strony znajduje się opcja „Przenieś stronę…”. Otwiera ona proste wyszukiwanie wszystkich miejsc, do których strona pasuje: sugestie, strony tego obszaru roboczego oraz innych obszarów roboczych. Strona pozostaje po tym otwarta i możesz po prostu pisać dalej.",
+    "details": {
+      "p1": "Na samej górze wyświetlane są maksymalnie trzy sugestie, wygenerowane na podstawie stron, które już znajdują się w danym miejscu. Poniżej znajduje się najwyższy poziom oraz strony tego obszaru roboczego, a dalej każdy inny obszar roboczy, w którym masz uprawnienia do edycji. Wpisywanie tekstu przeszukuje tytuł oraz ścieżkę – wpisanie „projekty arch” znajdzie więc stronę „Architektura” pod „Projekty”.",
+      "p2": "Sama strona oraz wszystko pod nią nie pojawiają się jako cel, ponieważ strona nie może być zagnieżdżona pod samą sobą. Brakuje również baz danych i projektów, gdyż ich wpisy to wiersze i pliki. Jeśli cel znajduje się w udostępnionym obszarze, eXocortex najpierw zapyta o potwierdzenie, ponieważ strona również zostanie udostępniona. Inny obszar roboczy pyta zawsze: jego członkowie zobaczą potem tę stronę wraz ze wszystkimi podstronami.",
+      "p3": "To samo wyszukiwanie jest dostępne po naciśnięciu Strg+K w opcji „Przenieś stronę”, a następnie „Szukaj celu…”. Agenci przenoszą za pomocą exo_page_move i pytają o odpowiednie miejsce przez exo_page_suggest_parent."
+    },
+    "where": "Menu z trzema kropkami w prawym górnym rogu otwartej strony lub Strg+K i „Przenieś stronę”."
+  },
   "kontext-zusammenstellen": {
     "title": "Zestawianie kontekstu do pytania, dla AI i agentów",
     "summary": "Wbudowana AI i podłączone agenty mogą w ramach jednego wywołania pobrać do zadanego pytania pasujące fragmenty z wielu stron, dosłownie i ze źródłem, zamiast najpierw szukać, a potem czytać stronę po stronie.",

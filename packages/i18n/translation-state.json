@@ -7800,6 +7800,10 @@
       "source": "72138c57c06d6161",
       "output": "89fa5e0ee9c19024"
     },
+    "dialogs.guardedMove.workspaceTitle": {
+      "source": "9caf4e3b8c843bef",
+      "output": "10f041a588a79b46"
+    },
     "dialogs.markdownImport.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "19766ed6ccb2f4a3"
@@ -7819,6 +7823,42 @@
     "dialogs.markdownImport.title": {
       "source": "c4037f1709ee6bf3",
       "output": "9430b1911debeb19"
+    },
+    "dialogs.movePage.current": {
+      "source": "2fffe5c2760e9c1f",
+      "output": "45f3f009bd999f61"
+    },
+    "dialogs.movePage.empty": {
+      "source": "c291cbb343d1434c",
+      "output": "ea08fc54c622c16f"
+    },
+    "dialogs.movePage.groupHere": {
+      "source": "027aa38b5c21e7cb",
+      "output": "aa47072befd39ecc"
+    },
+    "dialogs.movePage.groupSuggestions": {
+      "source": "4238ec18355e579f",
+      "output": "16c1d601fc669504"
+    },
+    "dialogs.movePage.loading": {
+      "source": "bcf322b7cb4d2f00",
+      "output": "b703d4e30767f4c1"
+    },
+    "dialogs.movePage.placeholder": {
+      "source": "8e52274b06ea9994",
+      "output": "7d2d172030f1fe05"
+    },
+    "dialogs.movePage.topLevel": {
+      "source": "51f098354394bd37",
+      "output": "f61dd2542ac99ed5"
+    },
+    "dialogs.movePage.trail": {
+      "source": "22f50c5a8ee454ec",
+      "output": "6ecc3df6bffdd06c"
+    },
+    "dialogs.movePage.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "f59ab8d1331b7b16"
     },
     "dialogs.moveWorkspace.cancel": {
       "source": "f7ff1178af202f6f",
@@ -16476,6 +16516,30 @@
       "source": "b90fa000955f0b12",
       "output": "5684f297dfd6c011"
     },
+    "features.seite-verschieben.details.p1": {
+      "source": "b43e360fa7daec51",
+      "output": "8f04ebaee6d8da4a"
+    },
+    "features.seite-verschieben.details.p2": {
+      "source": "c63650d3b8b8774f",
+      "output": "b13602a61a970786"
+    },
+    "features.seite-verschieben.details.p3": {
+      "source": "2f325689f41e3321",
+      "output": "47aed1f25e0deda9"
+    },
+    "features.seite-verschieben.summary": {
+      "source": "22ec1047d7f70015",
+      "output": "e809f52e980c3d5a"
+    },
+    "features.seite-verschieben.title": {
+      "source": "f72a2571ca1dd409",
+      "output": "4840da5617176b36"
+    },
+    "features.seite-verschieben.where": {
+      "source": "73400c6dad66276e",
+      "output": "9e08e8d888dd2f46"
+    },
     "features.seiten-editor.details.p1": {
       "source": "e3e7306c2763e749",
       "output": "89d23780a62139fd"
@@ -24036,6 +24100,14 @@
       "source": "a5862fd140c13777",
       "output": "fa46ef7689ff79f2"
     },
+    "shell.documentTopBar.move": {
+      "source": "b9f45718003507ca",
+      "output": "50360725fbc64335"
+    },
+    "shell.documentTopBar.moveDatabase": {
+      "source": "8fbcbc617b581ce0",
+      "output": "1d0b39cbd9693a03"
+    },
     "shell.documentTopBar.properties": {
       "source": "3ace4a48373db9fa",
       "output": "c4dda72f6d7c9757"
@@ -25203,6 +25275,18 @@
     "shell.paletteCommands.page.moveRootHint": {
       "source": "37c878e836cf7b72",
       "output": "b706f7e6b240dcc7"
+    },
+    "shell.paletteCommands.page.moveSearch": {
+      "source": "5e9bbe1cbe7e085f",
+      "output": "14c4c4a2f77e30be"
+    },
+    "shell.paletteCommands.page.moveSearchHint": {
+      "source": "6a9d1c527943bacd",
+      "output": "7cbaad07feda0f58"
+    },
+    "shell.paletteCommands.page.moveSearchKeywords": {
+      "source": "4055e8c6f5797948",
+      "output": "ae19dc595c49f1ed"
     },
     "shell.paletteCommands.page.overviewKeywords": {
       "source": "6647efb06716f89c",
@@ -36610,6 +36694,10 @@
       "source": "72138c57c06d6161",
       "output": "1d8625c87b21fd56"
     },
+    "dialogs.guardedMove.workspaceTitle": {
+      "source": "9caf4e3b8c843bef",
+      "output": "1c67fc7c9573e741"
+    },
     "dialogs.markdownImport.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "bb9dbb406dcbd524"
@@ -36629,6 +36717,42 @@
     "dialogs.markdownImport.title": {
       "source": "c4037f1709ee6bf3",
       "output": "27841c5e60790d88"
+    },
+    "dialogs.movePage.current": {
+      "source": "2fffe5c2760e9c1f",
+      "output": "d43ea1d7657d3cba"
+    },
+    "dialogs.movePage.empty": {
+      "source": "c291cbb343d1434c",
+      "output": "10f4507673bc72d9"
+    },
+    "dialogs.movePage.groupHere": {
+      "source": "027aa38b5c21e7cb",
+      "output": "649617b0f4737848"
+    },
+    "dialogs.movePage.groupSuggestions": {
+      "source": "4238ec18355e579f",
+      "output": "70cf296fe178d5d4"
+    },
+    "dialogs.movePage.loading": {
+      "source": "bcf322b7cb4d2f00",
+      "output": "85fc1d269e371e2d"
+    },
+    "dialogs.movePage.placeholder": {
+      "source": "8e52274b06ea9994",
+      "output": "03a53befdd2b7c09"
+    },
+    "dialogs.movePage.topLevel": {
+      "source": "51f098354394bd37",
+      "output": "11c0f83df624cec1"
+    },
+    "dialogs.movePage.trail": {
+      "source": "22f50c5a8ee454ec",
+      "output": "6624c0d31888ecac"
+    },
+    "dialogs.movePage.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "30d1a8cd45b235e9"
     },
     "dialogs.moveWorkspace.cancel": {
       "source": "f7ff1178af202f6f",
@@ -45286,6 +45410,30 @@
       "source": "b90fa000955f0b12",
       "output": "b2c9ab0e42786ebc"
     },
+    "features.seite-verschieben.details.p1": {
+      "source": "b43e360fa7daec51",
+      "output": "0e23b11ee140770a"
+    },
+    "features.seite-verschieben.details.p2": {
+      "source": "c63650d3b8b8774f",
+      "output": "67cd39b836b8d5a1"
+    },
+    "features.seite-verschieben.details.p3": {
+      "source": "2f325689f41e3321",
+      "output": "bc2f53298f029553"
+    },
+    "features.seite-verschieben.summary": {
+      "source": "22ec1047d7f70015",
+      "output": "395db40955446667"
+    },
+    "features.seite-verschieben.title": {
+      "source": "f72a2571ca1dd409",
+      "output": "67a0fc7cc966afcc"
+    },
+    "features.seite-verschieben.where": {
+      "source": "73400c6dad66276e",
+      "output": "043264fd8b22a103"
+    },
     "features.seiten-editor.details.p1": {
       "source": "e3e7306c2763e749",
       "output": "904a8a8cab5d45d5"
@@ -52846,6 +52994,14 @@
       "source": "a5862fd140c13777",
       "output": "5a77ac4cf5edd6a5"
     },
+    "shell.documentTopBar.move": {
+      "source": "b9f45718003507ca",
+      "output": "aed25fc78c1d4630"
+    },
+    "shell.documentTopBar.moveDatabase": {
+      "source": "8fbcbc617b581ce0",
+      "output": "063afa2b83eee615"
+    },
     "shell.documentTopBar.properties": {
       "source": "3ace4a48373db9fa",
       "output": "343171fbb3b6528e"
@@ -54013,6 +54169,18 @@
     "shell.paletteCommands.page.moveRootHint": {
       "source": "37c878e836cf7b72",
       "output": "b1c2e866cce77dfa"
+    },
+    "shell.paletteCommands.page.moveSearch": {
+      "source": "5e9bbe1cbe7e085f",
+      "output": "e8af794adbb7c443"
+    },
+    "shell.paletteCommands.page.moveSearchHint": {
+      "source": "6a9d1c527943bacd",
+      "output": "11ba0253efb617f3"
+    },
+    "shell.paletteCommands.page.moveSearchKeywords": {
+      "source": "4055e8c6f5797948",
+      "output": "3809b113a77ace49"
     },
     "shell.paletteCommands.page.overviewKeywords": {
       "source": "6647efb06716f89c",
@@ -65420,6 +65588,10 @@
       "source": "72138c57c06d6161",
       "output": "4f01a5db7b2ddefb"
     },
+    "dialogs.guardedMove.workspaceTitle": {
+      "source": "9caf4e3b8c843bef",
+      "output": "e2b239b3e2121d73"
+    },
     "dialogs.markdownImport.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "46ad3916f6a09798"
@@ -65439,6 +65611,42 @@
     "dialogs.markdownImport.title": {
       "source": "c4037f1709ee6bf3",
       "output": "067743b82c12134b"
+    },
+    "dialogs.movePage.current": {
+      "source": "2fffe5c2760e9c1f",
+      "output": "b4f1f2a8ea9d98e0"
+    },
+    "dialogs.movePage.empty": {
+      "source": "c291cbb343d1434c",
+      "output": "7cb4ac567c3f9d85"
+    },
+    "dialogs.movePage.groupHere": {
+      "source": "027aa38b5c21e7cb",
+      "output": "f4ea0d754a683233"
+    },
+    "dialogs.movePage.groupSuggestions": {
+      "source": "4238ec18355e579f",
+      "output": "16c1d601fc669504"
+    },
+    "dialogs.movePage.loading": {
+      "source": "bcf322b7cb4d2f00",
+      "output": "a36ed737526129d2"
+    },
+    "dialogs.movePage.placeholder": {
+      "source": "8e52274b06ea9994",
+      "output": "ee0d1057ed03eca7"
+    },
+    "dialogs.movePage.topLevel": {
+      "source": "51f098354394bd37",
+      "output": "9014f6e872570628"
+    },
+    "dialogs.movePage.trail": {
+      "source": "22f50c5a8ee454ec",
+      "output": "96d83ee0e0803450"
+    },
+    "dialogs.movePage.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "2c847c1c25d59e21"
     },
     "dialogs.moveWorkspace.cancel": {
       "source": "f7ff1178af202f6f",
@@ -74096,6 +74304,30 @@
       "source": "b90fa000955f0b12",
       "output": "9e4b4e2aa431819b"
     },
+    "features.seite-verschieben.details.p1": {
+      "source": "b43e360fa7daec51",
+      "output": "241dfe883bb36169"
+    },
+    "features.seite-verschieben.details.p2": {
+      "source": "c63650d3b8b8774f",
+      "output": "04cca6f18629796e"
+    },
+    "features.seite-verschieben.details.p3": {
+      "source": "2f325689f41e3321",
+      "output": "00154e3c460ba107"
+    },
+    "features.seite-verschieben.summary": {
+      "source": "22ec1047d7f70015",
+      "output": "18e89f78aa0e4dbc"
+    },
+    "features.seite-verschieben.title": {
+      "source": "f72a2571ca1dd409",
+      "output": "9c546de3cbbfa1e7"
+    },
+    "features.seite-verschieben.where": {
+      "source": "73400c6dad66276e",
+      "output": "8d5c539f4a1bc61d"
+    },
     "features.seiten-editor.details.p1": {
       "source": "e3e7306c2763e749",
       "output": "639427b2ea77abd8"
@@ -81656,6 +81888,14 @@
       "source": "a5862fd140c13777",
       "output": "c6b37c49e812da06"
     },
+    "shell.documentTopBar.move": {
+      "source": "b9f45718003507ca",
+      "output": "04c83ef1972a2766"
+    },
+    "shell.documentTopBar.moveDatabase": {
+      "source": "8fbcbc617b581ce0",
+      "output": "a68ff2110569eaf0"
+    },
     "shell.documentTopBar.properties": {
       "source": "3ace4a48373db9fa",
       "output": "07edb844942259df"
@@ -82823,6 +83063,18 @@
     "shell.paletteCommands.page.moveRootHint": {
       "source": "37c878e836cf7b72",
       "output": "3127b5e985c835d6"
+    },
+    "shell.paletteCommands.page.moveSearch": {
+      "source": "5e9bbe1cbe7e085f",
+      "output": "a0a9240eff6946ff"
+    },
+    "shell.paletteCommands.page.moveSearchHint": {
+      "source": "6a9d1c527943bacd",
+      "output": "a9bb47d51183d64b"
+    },
+    "shell.paletteCommands.page.moveSearchKeywords": {
+      "source": "4055e8c6f5797948",
+      "output": "6881913a0d8ec4e7"
     },
     "shell.paletteCommands.page.overviewKeywords": {
       "source": "6647efb06716f89c",
@@ -94230,6 +94482,10 @@
       "source": "72138c57c06d6161",
       "output": "6c13f4aba0f98808"
     },
+    "dialogs.guardedMove.workspaceTitle": {
+      "source": "9caf4e3b8c843bef",
+      "output": "a0ecfcf6487602ff"
+    },
     "dialogs.markdownImport.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "18c9d912a21072dd"
@@ -94249,6 +94505,42 @@
     "dialogs.markdownImport.title": {
       "source": "c4037f1709ee6bf3",
       "output": "9030037489ab3b7a"
+    },
+    "dialogs.movePage.current": {
+      "source": "2fffe5c2760e9c1f",
+      "output": "e2619beaaec9df31"
+    },
+    "dialogs.movePage.empty": {
+      "source": "c291cbb343d1434c",
+      "output": "ec644d4a8ff96531"
+    },
+    "dialogs.movePage.groupHere": {
+      "source": "027aa38b5c21e7cb",
+      "output": "88c2887d64f62bfd"
+    },
+    "dialogs.movePage.groupSuggestions": {
+      "source": "4238ec18355e579f",
+      "output": "682ad8cec952c851"
+    },
+    "dialogs.movePage.loading": {
+      "source": "bcf322b7cb4d2f00",
+      "output": "5f9040ba5da3d947"
+    },
+    "dialogs.movePage.placeholder": {
+      "source": "8e52274b06ea9994",
+      "output": "a35d47d5ff042d51"
+    },
+    "dialogs.movePage.topLevel": {
+      "source": "51f098354394bd37",
+      "output": "1b387a37fcf079b3"
+    },
+    "dialogs.movePage.trail": {
+      "source": "22f50c5a8ee454ec",
+      "output": "f44eb94f05e000af"
+    },
+    "dialogs.movePage.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "bc0274205537c131"
     },
     "dialogs.moveWorkspace.cancel": {
       "source": "f7ff1178af202f6f",
@@ -102906,6 +103198,30 @@
       "source": "b90fa000955f0b12",
       "output": "4d012366346fb291"
     },
+    "features.seite-verschieben.details.p1": {
+      "source": "b43e360fa7daec51",
+      "output": "6bb67ff14348ee52"
+    },
+    "features.seite-verschieben.details.p2": {
+      "source": "c63650d3b8b8774f",
+      "output": "e7f3d1af146b58ba"
+    },
+    "features.seite-verschieben.details.p3": {
+      "source": "2f325689f41e3321",
+      "output": "eb4e22f25bae08f5"
+    },
+    "features.seite-verschieben.summary": {
+      "source": "22ec1047d7f70015",
+      "output": "21bf2f09ae2394f9"
+    },
+    "features.seite-verschieben.title": {
+      "source": "f72a2571ca1dd409",
+      "output": "aef11897dc15b742"
+    },
+    "features.seite-verschieben.where": {
+      "source": "73400c6dad66276e",
+      "output": "aa42fec632974b53"
+    },
     "features.seiten-editor.details.p1": {
       "source": "e3e7306c2763e749",
       "output": "a95d6535b5bb9eef"
@@ -110466,6 +110782,14 @@
       "source": "a5862fd140c13777",
       "output": "87ad04f79ecbf76a"
     },
+    "shell.documentTopBar.move": {
+      "source": "b9f45718003507ca",
+      "output": "2c71e267b7f0b85e"
+    },
+    "shell.documentTopBar.moveDatabase": {
+      "source": "8fbcbc617b581ce0",
+      "output": "fbbc5abfe1ab3e43"
+    },
     "shell.documentTopBar.properties": {
       "source": "3ace4a48373db9fa",
       "output": "1a20d598cac43c13"
@@ -111633,6 +111957,18 @@
     "shell.paletteCommands.page.moveRootHint": {
       "source": "37c878e836cf7b72",
       "output": "744eb929d0e9a8c4"
+    },
+    "shell.paletteCommands.page.moveSearch": {
+      "source": "5e9bbe1cbe7e085f",
+      "output": "f1d3c55b6c79503f"
+    },
+    "shell.paletteCommands.page.moveSearchHint": {
+      "source": "6a9d1c527943bacd",
+      "output": "2fbe170314b342a1"
+    },
+    "shell.paletteCommands.page.moveSearchKeywords": {
+      "source": "4055e8c6f5797948",
+      "output": "cc66c6ae74a0852c"
     },
     "shell.paletteCommands.page.overviewKeywords": {
       "source": "6647efb06716f89c",
@@ -123040,6 +123376,10 @@
       "source": "72138c57c06d6161",
       "output": "aed9bc9a14a6b45a"
     },
+    "dialogs.guardedMove.workspaceTitle": {
+      "source": "9caf4e3b8c843bef",
+      "output": "2ed61473d9c1fa53"
+    },
     "dialogs.markdownImport.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "c6a8d25fe37a7cc5"
@@ -123059,6 +123399,42 @@
     "dialogs.markdownImport.title": {
       "source": "c4037f1709ee6bf3",
       "output": "d2207532ef1b4086"
+    },
+    "dialogs.movePage.current": {
+      "source": "2fffe5c2760e9c1f",
+      "output": "75c34e459fa14d9b"
+    },
+    "dialogs.movePage.empty": {
+      "source": "c291cbb343d1434c",
+      "output": "2007956b622d830b"
+    },
+    "dialogs.movePage.groupHere": {
+      "source": "027aa38b5c21e7cb",
+      "output": "027aa38b5c21e7cb"
+    },
+    "dialogs.movePage.groupSuggestions": {
+      "source": "4238ec18355e579f",
+      "output": "d9c8d3f42426cfe5"
+    },
+    "dialogs.movePage.loading": {
+      "source": "bcf322b7cb4d2f00",
+      "output": "541ab159fbbcb952"
+    },
+    "dialogs.movePage.placeholder": {
+      "source": "8e52274b06ea9994",
+      "output": "cf41a85daff96058"
+    },
+    "dialogs.movePage.topLevel": {
+      "source": "51f098354394bd37",
+      "output": "9e6cf2aced4cc73d"
+    },
+    "dialogs.movePage.trail": {
+      "source": "22f50c5a8ee454ec",
+      "output": "879660784e0160b7"
+    },
+    "dialogs.movePage.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "e4c05c374f48dca6"
     },
     "dialogs.moveWorkspace.cancel": {
       "source": "f7ff1178af202f6f",
@@ -131716,6 +132092,30 @@
       "source": "b90fa000955f0b12",
       "output": "5d55df16de67476e"
     },
+    "features.seite-verschieben.details.p1": {
+      "source": "b43e360fa7daec51",
+      "output": "05368eb4d67987bc"
+    },
+    "features.seite-verschieben.details.p2": {
+      "source": "c63650d3b8b8774f",
+      "output": "19054a9c064b6cc4"
+    },
+    "features.seite-verschieben.details.p3": {
+      "source": "2f325689f41e3321",
+      "output": "1ec73d74128ca417"
+    },
+    "features.seite-verschieben.summary": {
+      "source": "22ec1047d7f70015",
+      "output": "6b78e5ebb6be7341"
+    },
+    "features.seite-verschieben.title": {
+      "source": "f72a2571ca1dd409",
+      "output": "f267985b10566144"
+    },
+    "features.seite-verschieben.where": {
+      "source": "73400c6dad66276e",
+      "output": "76211c06c418114a"
+    },
     "features.seiten-editor.details.p1": {
       "source": "e3e7306c2763e749",
       "output": "f29665795fcb90e9"
@@ -139276,6 +139676,14 @@
       "source": "a5862fd140c13777",
       "output": "cc4f72784a149965"
     },
+    "shell.documentTopBar.move": {
+      "source": "b9f45718003507ca",
+      "output": "bf8fdd9a9f7cb1fe"
+    },
+    "shell.documentTopBar.moveDatabase": {
+      "source": "8fbcbc617b581ce0",
+      "output": "0b2686f30a57a5d1"
+    },
     "shell.documentTopBar.properties": {
       "source": "3ace4a48373db9fa",
       "output": "661ae2549e99f06e"
@@ -140443,6 +140851,18 @@
     "shell.paletteCommands.page.moveRootHint": {
       "source": "37c878e836cf7b72",
       "output": "3eb4d80016a0c597"
+    },
+    "shell.paletteCommands.page.moveSearch": {
+      "source": "5e9bbe1cbe7e085f",
+      "output": "d80687281cbaad84"
+    },
+    "shell.paletteCommands.page.moveSearchHint": {
+      "source": "6a9d1c527943bacd",
+      "output": "caa0454551b0d17e"
+    },
+    "shell.paletteCommands.page.moveSearchKeywords": {
+      "source": "4055e8c6f5797948",
+      "output": "42fee5d3ef3f3ebd"
     },
     "shell.paletteCommands.page.overviewKeywords": {
       "source": "6647efb06716f89c",
@@ -151850,6 +152270,10 @@
       "source": "72138c57c06d6161",
       "output": "73869d547fdfa342"
     },
+    "dialogs.guardedMove.workspaceTitle": {
+      "source": "9caf4e3b8c843bef",
+      "output": "b30ed8bee327912c"
+    },
     "dialogs.markdownImport.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "49285f0029725b67"
@@ -151869,6 +152293,42 @@
     "dialogs.markdownImport.title": {
       "source": "c4037f1709ee6bf3",
       "output": "a15e508455dca9e4"
+    },
+    "dialogs.movePage.current": {
+      "source": "2fffe5c2760e9c1f",
+      "output": "a6cd667809c3f961"
+    },
+    "dialogs.movePage.empty": {
+      "source": "c291cbb343d1434c",
+      "output": "497c78504be192ca"
+    },
+    "dialogs.movePage.groupHere": {
+      "source": "027aa38b5c21e7cb",
+      "output": "c327e1e07d7cefea"
+    },
+    "dialogs.movePage.groupSuggestions": {
+      "source": "4238ec18355e579f",
+      "output": "f72cef9845010121"
+    },
+    "dialogs.movePage.loading": {
+      "source": "bcf322b7cb4d2f00",
+      "output": "06c43e1125a42aa5"
+    },
+    "dialogs.movePage.placeholder": {
+      "source": "8e52274b06ea9994",
+      "output": "f1c4eb8a5d66b482"
+    },
+    "dialogs.movePage.topLevel": {
+      "source": "51f098354394bd37",
+      "output": "ac834375a54c6c4a"
+    },
+    "dialogs.movePage.trail": {
+      "source": "22f50c5a8ee454ec",
+      "output": "6777507fecba8221"
+    },
+    "dialogs.movePage.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "5604e5096a53eba8"
     },
     "dialogs.moveWorkspace.cancel": {
       "source": "f7ff1178af202f6f",
@@ -160526,6 +160986,30 @@
       "source": "b90fa000955f0b12",
       "output": "a64df14b9e047ecc"
     },
+    "features.seite-verschieben.details.p1": {
+      "source": "b43e360fa7daec51",
+      "output": "f0ff13fa6b03c737"
+    },
+    "features.seite-verschieben.details.p2": {
+      "source": "c63650d3b8b8774f",
+      "output": "f39bb721d5cd5bde"
+    },
+    "features.seite-verschieben.details.p3": {
+      "source": "2f325689f41e3321",
+      "output": "dc732ee417b2d308"
+    },
+    "features.seite-verschieben.summary": {
+      "source": "22ec1047d7f70015",
+      "output": "1afae21c8ef7ff95"
+    },
+    "features.seite-verschieben.title": {
+      "source": "f72a2571ca1dd409",
+      "output": "a2fa0d13ca93c645"
+    },
+    "features.seite-verschieben.where": {
+      "source": "73400c6dad66276e",
+      "output": "cdbfb8ec7f3917c3"
+    },
     "features.seiten-editor.details.p1": {
       "source": "e3e7306c2763e749",
       "output": "3b8bef22aff7fd22"
@@ -168086,6 +168570,14 @@
       "source": "a5862fd140c13777",
       "output": "7827999dbefbb3c4"
     },
+    "shell.documentTopBar.move": {
+      "source": "b9f45718003507ca",
+      "output": "bae23a9a7607fbb5"
+    },
+    "shell.documentTopBar.moveDatabase": {
+      "source": "8fbcbc617b581ce0",
+      "output": "8363e96f3616bc85"
+    },
     "shell.documentTopBar.properties": {
       "source": "3ace4a48373db9fa",
       "output": "2b8e8dc9cf06982c"
@@ -169253,6 +169745,18 @@
     "shell.paletteCommands.page.moveRootHint": {
       "source": "37c878e836cf7b72",
       "output": "718caba017e9e925"
+    },
+    "shell.paletteCommands.page.moveSearch": {
+      "source": "5e9bbe1cbe7e085f",
+      "output": "72af831376842e27"
+    },
+    "shell.paletteCommands.page.moveSearchHint": {
+      "source": "6a9d1c527943bacd",
+      "output": "a3a84073789cd1ed"
+    },
+    "shell.paletteCommands.page.moveSearchKeywords": {
+      "source": "4055e8c6f5797948",
+      "output": "30828fe4ae397222"
     },
     "shell.paletteCommands.page.overviewKeywords": {
       "source": "6647efb06716f89c",
@@ -180660,6 +181164,10 @@
       "source": "72138c57c06d6161",
       "output": "d2d28c145a2834f8"
     },
+    "dialogs.guardedMove.workspaceTitle": {
+      "source": "9caf4e3b8c843bef",
+      "output": "16dc24632d1b737f"
+    },
     "dialogs.markdownImport.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "bb9dbb406dcbd524"
@@ -180679,6 +181187,42 @@
     "dialogs.markdownImport.title": {
       "source": "c4037f1709ee6bf3",
       "output": "27841c5e60790d88"
+    },
+    "dialogs.movePage.current": {
+      "source": "2fffe5c2760e9c1f",
+      "output": "492554bbf3bb7d85"
+    },
+    "dialogs.movePage.empty": {
+      "source": "c291cbb343d1434c",
+      "output": "f416f1fafacd6cd5"
+    },
+    "dialogs.movePage.groupHere": {
+      "source": "027aa38b5c21e7cb",
+      "output": "c08fd25dca41ea68"
+    },
+    "dialogs.movePage.groupSuggestions": {
+      "source": "4238ec18355e579f",
+      "output": "74ca271fc5c1b4ad"
+    },
+    "dialogs.movePage.loading": {
+      "source": "bcf322b7cb4d2f00",
+      "output": "bc1fec27d8c0ea0b"
+    },
+    "dialogs.movePage.placeholder": {
+      "source": "8e52274b06ea9994",
+      "output": "22e0a3edc362644d"
+    },
+    "dialogs.movePage.topLevel": {
+      "source": "51f098354394bd37",
+      "output": "b73c847dd24825d4"
+    },
+    "dialogs.movePage.trail": {
+      "source": "22f50c5a8ee454ec",
+      "output": "6624c0d31888ecac"
+    },
+    "dialogs.movePage.untitled": {
+      "source": "b6cdf93125700c82",
+      "output": "9469c6553b7543ea"
     },
     "dialogs.moveWorkspace.cancel": {
       "source": "f7ff1178af202f6f",
@@ -189336,6 +189880,30 @@
       "source": "b90fa000955f0b12",
       "output": "bf6986ea23665ce7"
     },
+    "features.seite-verschieben.details.p1": {
+      "source": "b43e360fa7daec51",
+      "output": "9888e3f24d3e8878"
+    },
+    "features.seite-verschieben.details.p2": {
+      "source": "c63650d3b8b8774f",
+      "output": "cf949b85e5a82ad3"
+    },
+    "features.seite-verschieben.details.p3": {
+      "source": "2f325689f41e3321",
+      "output": "b2e5258257a8b061"
+    },
+    "features.seite-verschieben.summary": {
+      "source": "22ec1047d7f70015",
+      "output": "7e6af97ff8f57cec"
+    },
+    "features.seite-verschieben.title": {
+      "source": "f72a2571ca1dd409",
+      "output": "70986e2f337f92fd"
+    },
+    "features.seite-verschieben.where": {
+      "source": "73400c6dad66276e",
+      "output": "485a2a1de839b86c"
+    },
     "features.seiten-editor.details.p1": {
       "source": "e3e7306c2763e749",
       "output": "1cbab82dd1220e36"
@@ -196896,6 +197464,14 @@
       "source": "a5862fd140c13777",
       "output": "974a74a3ea07e8e4"
     },
+    "shell.documentTopBar.move": {
+      "source": "b9f45718003507ca",
+      "output": "aed25fc78c1d4630"
+    },
+    "shell.documentTopBar.moveDatabase": {
+      "source": "8fbcbc617b581ce0",
+      "output": "4d1027f8c8389728"
+    },
     "shell.documentTopBar.properties": {
       "source": "3ace4a48373db9fa",
       "output": "696d6bc4ca366bf3"
@@ -198063,6 +198639,18 @@
     "shell.paletteCommands.page.moveRootHint": {
       "source": "37c878e836cf7b72",
       "output": "9a09e59ce51d8ec1"
+    },
+    "shell.paletteCommands.page.moveSearch": {
+      "source": "5e9bbe1cbe7e085f",
+      "output": "e8af794adbb7c443"
+    },
+    "shell.paletteCommands.page.moveSearchHint": {
+      "source": "6a9d1c527943bacd",
+      "output": "c82e1eb7f9600c49"
+    },
+    "shell.paletteCommands.page.moveSearchKeywords": {
+      "source": "4055e8c6f5797948",
+      "output": "df4e44772f28b22b"
     },
     "shell.paletteCommands.page.overviewKeywords": {
       "source": "6647efb06716f89c",

@@ -17,6 +17,7 @@ import {
   PencilIcon,
   RotateCcwIcon,
   RulerIcon,
+  SearchIcon,
   Share2Icon,
   SlidersHorizontalIcon,
   SmileIcon,
@@ -265,6 +266,8 @@ export interface PageMenuHandlers {
   openHistory: () => void;
   file: () => void;
   moveTo: (target: { parentId: string | null; title: string }) => void;
+  /** The search over every target, the page menu's "Seite verschieben …" (issue #337). */
+  openMove: () => void;
   archive: () => void;
   restore: () => void;
 }
@@ -410,6 +413,15 @@ function moveMenu(
     icon: <FolderInputIcon className={ICON} />,
     keywords: keywordsOf(t('moveKeywords')),
     children: () => [
+      {
+        id: 'page-move-search',
+        group: 'page',
+        label: t('moveSearch'),
+        hint: t('moveSearchHint'),
+        icon: <SearchIcon className={ICON} />,
+        keywords: keywordsOf(t('moveSearchKeywords')),
+        run: () => h().openMove(),
+      },
       {
         id: 'page-move-root',
         group: 'page',

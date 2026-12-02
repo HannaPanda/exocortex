@@ -441,6 +441,16 @@
     },
     "where": "The navigation on the left, using the mouse."
   },
+  "seite-verschieben": {
+    "title": "Move page via the page menu",
+    "summary": "In the three-dot menu at the top right of a page, you’ll find “Move page …”. It opens a quick search across all locations where the page fits: suggestions, pages in this workspace, and those in other workspaces. The page stays open afterward, and you simply continue writing.",
+    "details": {
+      "p1": "At the very top are up to three suggestions, derived from the pages already in a location. Below that are the top level and the pages in this workspace, followed by every other workspace where you have write access. Typing searches in both the title and the path, so “projekte arch” finds “Architecture” under “Projects”.",
+      "p2": "The page itself and everything beneath it do not appear as targets, since a page cannot be placed under itself. Databases and projects are also excluded, as their entries are rows and files. If the destination is in a shared area, eXocortex asks beforehand because the page will then be shared as well. Another workspace always prompts for confirmation: its members will see the page along with all subpages afterward.",
+      "p3": "You can reach the same search via Ctrl+K under “Move page” and then “Search destination …”. Agents move pages using exo_page_move and ask for suitable locations using exo_page_suggest_parent."
+    },
+    "where": "The three-dot menu at the top right of the open page, or Strg+K and “Move page”."
+  },
   "kontext-zusammenstellen": {
     "title": "Assemble context for a question, for AI and agents",
     "summary": "The built-in AI and connected agents can retrieve relevant passages from many pages for a question in a single call, verbatim and with sources, instead of first searching and then reading page by page.",

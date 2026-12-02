@@ -70,7 +70,19 @@
   },
   "guardedMove": {
     "title": "Spostare in uno spazio condiviso?",
-    "failedTitle": "Pagina non spostata"
+    "failedTitle": "Pagina non spostata",
+    "workspaceTitle": "Spostare in un’altra area di lavoro?"
+  },
+  "movePage": {
+    "trail": "Sposta",
+    "placeholder": "Dove spostare «{title}»? Cerca pagina o area di lavoro",
+    "groupSuggestions": "Suggerimenti",
+    "groupHere": "{name} (qui)",
+    "topLevel": "Livello principale",
+    "current": "posizione attuale",
+    "untitled": "Senza titolo",
+    "loading": "Caricamento delle pagine…",
+    "empty": "Nessuna posizione corrispondente"
   },
   "templatePicker": {
     "title": "Nuova pagina da modello",

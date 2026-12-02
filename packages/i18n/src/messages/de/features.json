@@ -441,6 +441,16 @@
     },
     "where": "Die Navigation links, mit der Maus."
   },
+  "seite-verschieben": {
+    "title": "Seite verschieben über das Seitenmenü",
+    "summary": "Im Drei-Punkte-Menü oben rechts auf einer Seite steht „Seite verschieben …“. Es öffnet eine kleine Suche über alle Orte, an die die Seite passt: Vorschläge, die Seiten dieses Arbeitsbereichs und die anderer Arbeitsbereiche. Die Seite bleibt danach offen, und du schreibst einfach weiter.",
+    "details": {
+      "p1": "Ganz oben stehen bis zu drei Vorschläge, abgeleitet aus den Seiten, die schon an einem Ort liegen. Darunter kommen die oberste Ebene und die Seiten dieses Arbeitsbereichs, danach jeder andere Arbeitsbereich, in dem du schreiben darfst. Tippen sucht im Titel und im Pfad, „projekte arch“ findet also „Architektur“ unter „Projekte“.",
+      "p2": "Die Seite selbst und alles unter ihr tauchen nicht als Ziel auf, denn eine Seite kann nicht unter sich selbst hängen. Datenbanken und Projekte fehlen ebenfalls, ihre Einträge sind Zeilen und Dateien. Liegt das Ziel in einem freigegebenen Bereich, fragt eXocortex vorher nach, weil die Seite dann mit freigegeben wird. Ein anderer Arbeitsbereich fragt immer: dessen Mitglieder sehen die Seite danach samt allen Unterseiten.",
+      "p3": "Dieselbe Suche erreichst du mit Strg+K über „Seite verschieben“ und dort „Ziel suchen …“. Agenten verschieben mit exo_page_move und fragen mit exo_page_suggest_parent nach dem passenden Ort."
+    },
+    "where": "Das Drei-Punkte-Menü oben rechts auf der offenen Seite, oder Strg+K und „Seite verschieben“."
+  },
   "kontext-zusammenstellen": {
     "title": "Kontext zu einer Frage zusammenstellen, für KI und Agenten",
     "summary": "Die eingebaute KI und angebundene Agenten können zu einer Frage mit einem Aufruf die passenden Stellen aus vielen Seiten bekommen, wörtlich und mit Quelle, statt erst zu suchen und dann Seite um Seite zu lesen.",

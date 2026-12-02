@@ -129,6 +129,7 @@ describe('pageMenuCommands', () => {
       openHistory: vi.fn(),
       file: vi.fn(),
       moveTo: vi.fn(),
+      openMove: vi.fn(),
       archive: vi.fn(),
       restore: vi.fn(),
     },
@@ -142,8 +143,11 @@ describe('pageMenuCommands', () => {
   it('walks the tree one level at a time, each level its own first answer', () => {
     const commands = pageMenuCommands(moving, false, menu, tPage, tree);
     const top = childrenOf(commands, 'page-move');
-    // The root, and the one page; the database takes no pages.
-    expect(ids(top)).toEqual(['page-move-root', 'page-move-into-projekte']);
+    // The search over every target first (issue #337), then the root and the
+    // one page; the database takes no pages.
+    expect(ids(top)).toEqual(['page-move-search', 'page-move-root', 'page-move-into-projekte']);
+    run(top, 'page-move-search');
+    expect(menu.current.openMove).toHaveBeenCalled();
     const projekte = childrenOf(top, 'page-move-into-projekte');
     // The page being moved and what hangs under it are no target.
     expect(ids(projekte)).toEqual(['page-move-to-projekte', 'page-move-into-exocortex']);

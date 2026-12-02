@@ -1,6 +1,7 @@
 'use client';
 
 import { useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
@@ -22,9 +23,15 @@ import { useMoveDocument } from '@/lib/api/document-queries';
 import { messageForCode } from '@/lib/api/error-messages';
 import { shareKeys } from '@/lib/api/share-queries';
 
-interface Target {
+export interface MoveTarget {
   parentId: string | null;
   title: string;
+  /**
+   * Another workspace (issue #337). Absent or the page's own means a move
+   * inside it; a different one carries the whole subtree across, which the
+   * API allows only where the caller may write in both.
+   */
+  workspaceId?: string;
 }
 
 /**
@@ -36,6 +43,11 @@ interface Target {
  * nothing moves straight away and no dialog appears; one that does stops and
  * says what it would hand over. A move the server refuses says why here too,
  * because the palette that started it has closed.
+ *
+ * A move into another workspace (issue #337) always asks first, with the
+ * sentence the tree's workspace dialog uses: its members see the page and
+ * everything under it afterwards. The open page then follows it to its new
+ * address, so it stays open and editable.
  */
 export function useGuardedMove({
   workspaceId,
@@ -45,32 +57,50 @@ export function useGuardedMove({
   workspaceId: string;
   documentId: string;
   title: string;
-}): { propose: (target: Target) => void; dialog: React.ReactNode } {
+}): { propose: (target: MoveTarget) => void; dialog: React.ReactNode } {
   const t = useTranslations('dialogs.suggestParent');
   const tMove = useTranslations('dialogs.guardedMove');
+  const tWorkspace = useTranslations('dialogs.moveWorkspace');
+  const router = useRouter();
   const queryClient = useQueryClient();
   const moveDocument = useMoveDocument(workspaceId);
   const [warning, setWarning] = React.useState<{
-    target: Target;
+    target: MoveTarget;
     shares: DocumentShare[];
   } | null>(null);
   const [failed, setFailed] = React.useState(false);
 
-  const move = (parentId: string | null): void => {
+  const isForeign = (target: MoveTarget): target is MoveTarget & { workspaceId: string } =>
+    target.workspaceId !== undefined && target.workspaceId !== workspaceId;
+
+  const move = (target: MoveTarget): void => {
     setFailed(false);
+    const foreign = isForeign(target) ? target.workspaceId : undefined;
     void moveDocument
-      .mutateAsync({ documentId, request: { parentId } })
+      .mutateAsync({
+        documentId,
+        request:
+          foreign === undefined
+            ? { parentId: target.parentId }
+            : { parentId: target.parentId, workspaceId: foreign },
+      })
+      .then(() => {
+        // The page can no longer be shown under its old workspace's address.
+        if (foreign !== undefined) router.push(`/arbeitsbereich/${foreign}/seite/${documentId}`);
+      })
       .catch(() => setFailed(true));
   };
 
-  const propose = (target: Target): void => {
+  const propose = (target: MoveTarget): void => {
     setWarning(null);
-    // The workspace root inherits nothing by definition, so it never waits.
-    if (target.parentId === null) {
-      move(null);
+    const parentId = target.parentId;
+    // The workspace root inherits nothing by definition, so it never waits --
+    // unless it is another workspace's, whose members are the question.
+    if (parentId === null) {
+      if (isForeign(target)) setWarning({ target, shares: [] });
+      else move(target);
       return;
     }
-    const parentId = target.parentId;
     void queryClient
       .fetchQuery({
         queryKey: shareKeys.inherited(parentId),
@@ -78,7 +108,7 @@ export function useGuardedMove({
         staleTime: 0,
       })
       .then((inherited) => {
-        if (inherited.inherited.length === 0) move(parentId);
+        if (inherited.inherited.length === 0 && !isForeign(target)) move(target);
         else setWarning({ target, shares: inherited.inherited });
       })
       .catch(() => setFailed(true));
@@ -98,17 +128,30 @@ export function useGuardedMove({
     >
       <DialogContent data-testid="guarded-move-dialog">
         <DialogHeader>
-          <DialogTitle>{failed ? tMove('failedTitle') : tMove('title')}</DialogTitle>
+          <DialogTitle>
+            {failed
+              ? tMove('failedTitle')
+              : warning !== null && isForeign(warning.target)
+                ? tMove('workspaceTitle')
+                : tMove('title')}
+          </DialogTitle>
           <DialogDescription>
-            {warning !== null
-              ? t('shareWarning', { target: warning.target.title, title })
-              : messageForCode(
-                  moveDocument.error instanceof ApiError ? moveDocument.error.code : undefined,
-                )}
+            {warning !== null && isForeign(warning.target)
+              ? tWorkspace('description', { title })
+              : warning !== null
+                ? t('shareWarning', { target: warning.target.title, title })
+                : messageForCode(
+                    moveDocument.error instanceof ApiError ? moveDocument.error.code : undefined,
+                  )}
           </DialogDescription>
         </DialogHeader>
-        {warning !== null ? (
+        {warning !== null && warning.shares.length > 0 ? (
           <Alert>
+            {isForeign(warning.target) ? (
+              <AlertDescription>
+                {t('shareWarning', { target: warning.target.title, title })}
+              </AlertDescription>
+            ) : null}
             <AlertDescription>
               <ul className="list-disc pl-4">
                 {warning.shares.map((share) => (
@@ -133,12 +176,14 @@ export function useGuardedMove({
               variant="destructive"
               data-testid="guarded-move-confirm"
               onClick={() => {
-                const parentId = warning.target.parentId;
+                const target = warning.target;
                 setWarning(null);
-                move(parentId);
+                move(target);
               }}
             >
-              {t('moveAnyway')}
+              {isForeign(warning.target) && warning.shares.length === 0
+                ? tWorkspace('submit')
+                : t('moveAnyway')}
             </Button>
           ) : null}
         </DialogFooter>

@@ -441,6 +441,16 @@
     },
     "where": "De navigatie links, met de muis."
   },
+  "seite-verschieben": {
+    "title": "Pagina verplaatsen via het paginamenu",
+    "summary": "In het menu met de drie puntjes rechtsboven op een pagina vind je „Pagina verplaatsen …”. Dit opent een compacte zoekfunctie voor alle geschikte bestemmingen: suggesties, pagina’s binnen deze werkruimte en die van andere werkruimtes. De pagina blijft daarna geopend en je typt gewoon verder.",
+    "details": {
+      "p1": "Bovenaan staan maximaal drie suggesties, gebaseerd op de pagina’s die zich al op een locatie bevinden. Daaronder staan het hoogste niveau en de pagina’s van deze werkruimte, gevolgd door elke andere werkruimte waarin je mag schrijven. Typen zoekt in zowel titel als pad; „projecten arch” vindt dus „Architectuur” onder „Projecten”.",
+      "p2": "De pagina zelf en alles eronder verschijnen niet als mogelijke bestemming, want een pagina kan niet onder zichzelf hangen. Databases en projecten ontbreken eveneens; hun items zijn rijen en bestanden. Ligt de bestemming in een gedeelde omgeving, dan vraagt eXocortex vooraf om bevestiging, omdat de pagina dan ook wordt gedeeld. Bij een andere werkruimte wordt altijd om bevestiging gevraagd: de leden daarvan zien de pagina daarna inclusief alle subpagina’s.",
+      "p3": "Dezelfde zoekfunctie bereik je via Strg+K met „Pagina verplaatsen” en vervolgens „Doel zoeken …”. Agenten verplaatsen pagina’s met exo_page_move en vragen met exo_page_suggest_parent om een geschikte locatie."
+    },
+    "where": "Het menu met de drie puntjes rechtsboven op de geopende pagina, of via Strg+K en „Pagina verplaatsen”."
+  },
   "kontext-zusammenstellen": {
     "title": "Context bij een vraag samenstellen, voor AI en agenten",
     "summary": "De ingebouwde AI en gekoppelde agenten kunnen bij een vraag met één aanroep de passende passages uit vele pagina’s ophalen, letterlijk en met bronvermelding, in plaats van eerst te zoeken en dan pagina voor pagina te lezen.",

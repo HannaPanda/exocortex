@@ -70,7 +70,19 @@
   },
   "guardedMove": {
     "title": "Naar een gedeelde ruimte verplaatsen?",
-    "failedTitle": "Pagina niet verplaatst"
+    "failedTitle": "Pagina niet verplaatst",
+    "workspaceTitle": "Naar andere werkruimte verplaatsen?"
+  },
+  "movePage": {
+    "trail": "Verplaatsen",
+    "placeholder": "Waarheen met „{title}”? Zoek pagina of werkruimte",
+    "groupSuggestions": "Suggesties",
+    "groupHere": "{name} (hier)",
+    "topLevel": "Bovenste niveau",
+    "current": "huidige locatie",
+    "untitled": "Zonder titel",
+    "loading": "Pagina’s laden …",
+    "empty": "Geen passende locatie"
   },
   "templatePicker": {
     "title": "Nieuwe pagina uit sjabloon",

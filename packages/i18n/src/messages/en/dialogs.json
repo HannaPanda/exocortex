@@ -70,7 +70,19 @@
   },
   "guardedMove": {
     "title": "Move to a shared space?",
-    "failedTitle": "Page not moved"
+    "failedTitle": "Page not moved",
+    "workspaceTitle": "Move to another workspace?"
+  },
+  "movePage": {
+    "trail": "Move",
+    "placeholder": "Where should “{title}” go? Search page or workspace",
+    "groupSuggestions": "Suggestions",
+    "groupHere": "{name} (here)",
+    "topLevel": "Top level",
+    "current": "current location",
+    "untitled": "Untitled",
+    "loading": "Loading pages…",
+    "empty": "No matching location"
   },
   "templatePicker": {
     "title": "New page from template",

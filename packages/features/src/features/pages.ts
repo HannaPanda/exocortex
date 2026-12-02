@@ -304,6 +304,13 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     tools: ['exo_page_tree', 'exo_page_move'],
   }),
   defineFeature({
+    id: 'seite-verschieben',
+    area: 'struktur',
+    since: '2026-12-02',
+    references: ['#337', '#148', 'ADR-044'],
+    ui: {},
+  }),
+  defineFeature({
     id: 'favoriten',
     area: 'struktur',
     since: '2026-12-01',

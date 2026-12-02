@@ -119,6 +119,9 @@ export function useMoveDocument(workspaceId: string | undefined) {
       if (workspaceId !== undefined) {
         void client.invalidateQueries({ queryKey: queryKeys.documentTree(workspaceId) });
       }
+      // The open page's breadcrumb is read from its detail, and a page moved
+      // from its own menu stays open (issue #337).
+      void client.invalidateQueries({ queryKey: queryKeys.document(variables.documentId) });
       // A move across workspaces empties the current tree and fills a
       // different one; that target workspace's own tree query needs the same
       // invalidation, whether or not anyone has it open right now.

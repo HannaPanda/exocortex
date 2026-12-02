@@ -3,6 +3,7 @@
 import {
   DownloadIcon,
   FileTextIcon,
+  FolderInputIcon,
   FolderTreeIcon,
   HistoryIcon,
   LayoutTemplateIcon,
@@ -49,6 +50,7 @@ import { AiWorkingHint } from './ai-working-hint';
 import { useArchiveConfirm } from './archive-confirm';
 import { type CopyPageLink, CopyPageLinkStatus } from './copy-page-link';
 import { useGuardedMove } from './guarded-move';
+import { useMovePagePicker } from './move-page-picker';
 import { PageBreadcrumb } from './page-breadcrumb';
 import { usePageHistoryDialog } from './page-history-dialog';
 import { SaveIndicator } from './save-indicator';
@@ -132,6 +134,13 @@ export function DocumentTopBar({
   // place to move a page to anyway.
   const tree = useDocumentTree(detail.viaShare ? undefined : workspaceId, { rows: 'count' });
   const guardedMove = useGuardedMove({ workspaceId, documentId, title: detail.title });
+  // Choosing the place by searching, from the page's own menu (issue #337).
+  const movePicker = useMovePagePicker({
+    workspaceId,
+    detail,
+    archived,
+    onMove: guardedMove.propose,
+  });
   usePageMenuCommands(
     detail,
     archived,
@@ -141,6 +150,7 @@ export function DocumentTopBar({
       openHistory: history.open,
       file: () => setFiling(true),
       moveTo: guardedMove.propose,
+      openMove: () => movePicker.open?.(),
       archive,
       restore: () => void restoreDocument.mutateAsync(documentId),
     },
@@ -202,6 +212,7 @@ export function DocumentTopBar({
           onOpenTemplateSettings={() => setTemplateSettings(true)}
           onOpenShare={() => setSharing(true)}
           onOpenHistory={history.open}
+          onMove={movePicker.open}
           onCopyLink={pageLink.copy}
           onExport={onExport}
           onOpenRender={onOpenRender}
@@ -217,6 +228,7 @@ export function DocumentTopBar({
       />
 
       {guardedMove.dialog}
+      {movePicker.element}
 
       <TemplateSettingsDialog
         workspaceId={workspaceId}
@@ -258,6 +270,7 @@ function PageActionsMenu({
   onOpenTemplateSettings,
   onOpenShare,
   onOpenHistory,
+  onMove,
   onCopyLink,
   onExport,
   onOpenRender,
@@ -277,6 +290,8 @@ function PageActionsMenu({
   onOpenTemplateSettings: () => void;
   onOpenShare: () => void;
   onOpenHistory: () => void;
+  /** Absent where the page cannot be moved (read only, archived, reached through a share). */
+  onMove: (() => void) | undefined;
   onCopyLink: () => void;
   onExport: () => void;
   onOpenRender: () => void;
@@ -328,6 +343,11 @@ function PageActionsMenu({
         <DropdownMenuItem data-testid="open-page-history" onClick={onOpenHistory}>
           <HistoryIcon /> {t('history')}
         </DropdownMenuItem>
+        {onMove === undefined ? null : (
+          <DropdownMenuItem data-testid="open-move-page" onClick={onMove}>
+            <FolderInputIcon /> {isDatabase ? t('moveDatabase') : t('move')}
+          </DropdownMenuItem>
+        )}
         <DropdownMenuSeparator />
         <DropdownMenuItem data-testid="export-markdown" onClick={onExport}>
           <DownloadIcon /> {t('exportMarkdown')}

@@ -441,6 +441,16 @@
     },
     "where": "La navegación a la izquierda, con el ratón."
   },
+  "seite-verschieben": {
+    "title": "Mover página desde el menú de página",
+    "summary": "En el menú de tres puntos arriba a la derecha de una página encontrarás «Mover página…». Abre una pequeña búsqueda con todas las ubicaciones donde encaja la página: sugerencias, las páginas de este espacio de trabajo y las de otros espacios de trabajo. La página permanece abierta después para que sigas escribiendo.",
+    "details": {
+      "p1": "Arriba del todo aparecen hasta tres sugerencias, deducidas a partir de las páginas que ya están en una ubicación. Debajo se muestran el nivel superior y las páginas de este espacio de trabajo, y después cualquier otro espacio de trabajo en el que tengas permisos de escritura. Al teclear se busca en el título y en la ruta; por ejemplo, «proyectos arqu» encuentra «Arquitectura» dentro de «Proyectos».",
+      "p2": "La propia página y todo lo que esté debajo de ella no aparecen como destino, ya que una página no puede colgar de sí misma. Las bases de datos y los proyectos tampoco se muestran, ya que sus entradas son filas y archivos. Si el destino está en una zona compartida, eXocortex te pedirá confirmación antes, porque la página pasará a estar compartida también. Mover a otro espacio de trabajo siempre pide confirmación: sus miembros verán la página a partir de ese momento junto con todas sus subpáginas.",
+      "p3": "Puedes acceder a esta misma búsqueda con Strg+K a través de «Mover página» y luego «Buscar destino…». Los agentes mueven páginas con exo_page_move y consultan la ubicación adecuada con exo_page_suggest_parent."
+    },
+    "where": "El menú de tres puntos arriba a la derecha de la página abierta, o Strg+K y «Mover página»."
+  },
   "kontext-zusammenstellen": {
     "title": "Recopilar contexto para una pregunta, para IA y agentes",
     "summary": "La IA integrada y los agentes conectados pueden obtener, con una sola llamada, los fragmentos pertinentes de muchas páginas para una pregunta, de forma literal y con su fuente, en lugar de tener que buscar primero y leer página por página después.",

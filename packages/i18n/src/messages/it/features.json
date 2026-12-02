@@ -441,6 +441,16 @@
     },
     "where": "La navigazione a sinistra, con il mouse."
   },
+  "seite-verschieben": {
+    "title": "Spostare una pagina tramite il menu della pagina",
+    "summary": "Nel menu con i tre puntini in alto a destra su una pagina trovi «Sposta pagina…». Apre una piccola ricerca tra tutte le posizioni adatte alla pagina: suggerimenti, le pagine di quest’area di lavoro e quelle di altre aree di lavoro. La pagina rimane aperta subito dopo e puoi semplicemente continuare a scrivere.",
+    "details": {
+      "p1": "In cima compaiono fino a tre suggerimenti, ricavati dalle pagine che si trovano già in una determinata posizione. Sotto trovi il livello principale e le pagine di quest’area di lavoro, seguiti da ogni altra area di lavoro in cui hai i permessi di scrittura. Digitando cerchi nel titolo e nel percorso, quindi «progetti arch» trova «Architettura» sotto «Progetti».",
+      "p2": "La pagina stessa e tutti i suoi elementi secondari non compaiono come destinazione, poiché una pagina non può trovarsi sotto se stessa. Mancano anche database e progetti, dato che le loro voci sono righe e file. Se la destinazione si trova in un’area condivisa, eXocortex chiede conferma prima di procedere, perché la pagina verrebbe condivisa a sua volta. Un’altra area di lavoro chiede sempre conferma: chi ne fa parte vedrà la pagina insieme a tutte le sottopagine.",
+      "p3": "Raggiungi la stessa ricerca con Strg+K tramite «Sposta pagina» e selezionando «Cerca destinazione…». Gli agenti usano exo_page_move per spostare e chiedono la posizione più adatta con exo_page_suggest_parent."
+    },
+    "where": "Il menu con i tre puntini in alto a destra nella pagina aperta, oppure Strg+K e «Sposta pagina»."
+  },
   "kontext-zusammenstellen": {
     "title": "Raccogliere il contesto per una domanda, per IA e agenti",
     "summary": "L’IA integrata e gli agenti collegati possono ottenere con una sola chiamata i passaggi pertinenti da molte pagine per rispondere a una domanda, testualmente e con la fonte, invece di dover prima cercare e poi leggere pagina per pagina.",
