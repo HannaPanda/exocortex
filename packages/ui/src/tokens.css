@@ -278,6 +278,27 @@
   --content-bg-pink: oklch(0.285 0.055 342);
   --content-bg-red: oklch(0.285 0.06 25);
 
+  /* Option colours (issue #334): the nine names a database SELECT or
+     MULTI_SELECT option stores, drawn as a filled badge. They are not the
+     content colours above: those are inked into the sheet (0.285) so that the
+     page's text stays readable on top, and on a dark page nine fills that dark
+     all read as the same near-black. An option's colour is the thing a reader
+     sorts by at a glance, so here the fill carries the hue: lightness
+     0.51-0.53, above every surface it sits on (--popover 1.9:1, --card 1.4:1),
+     chroma up to 0.17 and every one inside sRGB, with --option-foreground on
+     top at 5.2:1 (green) to 5.5:1 (pink, red), WCAG AA for the 12px label.
+     Brown and gray keep a low chroma so they stay the quiet two. */
+  --option-gray: oklch(0.52 0.015 240);
+  --option-brown: oklch(0.52 0.07 55);
+  --option-orange: oklch(0.53 0.14 48);
+  --option-yellow: oklch(0.52 0.105 90);
+  --option-green: oklch(0.51 0.12 152);
+  --option-blue: oklch(0.52 0.14 250);
+  --option-purple: oklch(0.53 0.15 300);
+  --option-pink: oklch(0.53 0.16 350);
+  --option-red: oklch(0.53 0.17 25);
+  --option-foreground: oklch(0.985 0.003 248);
+
   /* Syntax colours (issue #317): what a code block's grammar found, on --sunken,
      the one surface code sits on (the Code-Is-A-Well Rule). They are not the
      content colours above: those sit at one lightness on purpose, so that no

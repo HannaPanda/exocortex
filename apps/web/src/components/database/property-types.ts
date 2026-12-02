@@ -200,7 +200,7 @@ export function operatorsForType(type: DatabasePropertyType): DatabaseFilterOper
   return ['equals', 'not_equals', 'contains', 'not_contains', 'is_empty', 'is_not_empty'];
 }
 
-/** The nine `--content-*` token colours from packages/ui/src/tokens.css, never a hex value. */
+/** The nine `--option-*` token colours from packages/ui/src/tokens.css, never a hex value. */
 export const OPTION_COLORS: DatabaseOptionColor[] = [
   'gray',
   'brown',
@@ -223,27 +223,24 @@ export function useOptionColorLabel(): (color: DatabaseOptionColor) => string {
  * Tailwind classes per option colour, written out rather than interpolated:
  * Tailwind only emits classes it can see literally in the source (same
  * approach as `apps/web/src/components/editor/color-menu.tsx`).
+ *
+ * The fill carries the hue and the label is always `--option-foreground`
+ * (issue #334): a coloured fill with light text, which every option colour
+ * measures at 5.2:1 or better.
  */
-export const OPTION_COLOR_TEXT_CLASS: Record<DatabaseOptionColor, string> = {
-  gray: 'text-content-gray',
-  brown: 'text-content-brown',
-  orange: 'text-content-orange',
-  yellow: 'text-content-yellow',
-  green: 'text-content-green',
-  blue: 'text-content-blue',
-  purple: 'text-content-purple',
-  pink: 'text-content-pink',
-  red: 'text-content-red',
+export const OPTION_COLOR_BG_CLASS: Record<DatabaseOptionColor, string> = {
+  gray: 'bg-option-gray',
+  brown: 'bg-option-brown',
+  orange: 'bg-option-orange',
+  yellow: 'bg-option-yellow',
+  green: 'bg-option-green',
+  blue: 'bg-option-blue',
+  purple: 'bg-option-purple',
+  pink: 'bg-option-pink',
+  red: 'bg-option-red',
 };
 
-export const OPTION_COLOR_BG_CLASS: Record<DatabaseOptionColor, string> = {
-  gray: 'bg-content-bg-gray',
-  brown: 'bg-content-bg-brown',
-  orange: 'bg-content-bg-orange',
-  yellow: 'bg-content-bg-yellow',
-  green: 'bg-content-bg-green',
-  blue: 'bg-content-bg-blue',
-  purple: 'bg-content-bg-purple',
-  pink: 'bg-content-bg-pink',
-  red: 'bg-content-bg-red',
-};
+/** The classes of an option drawn as a badge: its fill, the light label, no border. */
+export function optionBadgeClass(color: DatabaseOptionColor): string {
+  return `border-transparent text-option-foreground ${OPTION_COLOR_BG_CLASS[color]}`;
+}

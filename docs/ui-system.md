@@ -93,6 +93,12 @@ Rules that fall out of the system:
   mark). They sit outside the amber signal system because the author chooses them,
   and a document only ever stores the colour _name_, never a value, so it stays
   theme-independent. The syntax highlighting theme is built from the same tokens.
+- **Option colours are filled.** `--option-*` are the same nine names as a
+  database option's colour, drawn as a coloured fill under `--option-foreground`
+  (issue #334). `optionBadgeClass(color)` in
+  `apps/web/src/components/database/property-types.ts` is the one place that
+  turns a stored option colour into classes; the table, the board, the row's
+  side panel and the column menu all use it.
 - `--presence-1…6` are the collaboration cursor colours, spread across both hue
   _and_ lightness (0.775…0.915) so they stay distinguishable under deuteranopia
   and protanopia, where hue alone collapses. The band sits high because every one

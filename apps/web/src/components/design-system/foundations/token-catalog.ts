@@ -158,6 +158,17 @@ export const TOKEN_GROUPS: readonly TokenGroup[] = [
     },
   },
   {
+    id: 'auswahlfarben',
+    title: 'Auswahlfarben',
+    kind: 'colour',
+    description:
+      'Die Werte einer Auswahl oder Mehrfachauswahl in einer Datenbank: kräftige Fläche, helle Schrift, mindestens 5,2:1. Gespeichert wird nur der Name, wie bei den Inhaltsfarben.',
+    tokens: {
+      ...contentTokens('--option-', 'Fläche'),
+      '--option-foreground': 'Beschriftung auf allen neun',
+    },
+  },
+  {
     id: 'syntax',
     title: 'Syntaxfarben',
     kind: 'colour',

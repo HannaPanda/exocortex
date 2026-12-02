@@ -106,6 +106,18 @@
   --color-content-bg-pink: var(--content-bg-pink);
   --color-content-bg-red: var(--content-bg-red);
 
+  /* A database option's filled badge (issue #334). */
+  --color-option-gray: var(--option-gray);
+  --color-option-brown: var(--option-brown);
+  --color-option-orange: var(--option-orange);
+  --color-option-yellow: var(--option-yellow);
+  --color-option-green: var(--option-green);
+  --color-option-blue: var(--option-blue);
+  --color-option-purple: var(--option-purple);
+  --color-option-pink: var(--option-pink);
+  --color-option-red: var(--option-red);
+  --color-option-foreground: var(--option-foreground);
+
   --radius-xs: var(--radius-xs);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius);

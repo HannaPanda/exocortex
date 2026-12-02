@@ -71,9 +71,9 @@ import {
 import {
   CONFIGURED_PROPERTY_TYPE_SET,
   OPTION_COLOR_BG_CLASS,
-  OPTION_COLOR_TEXT_CLASS,
   OPTION_COLORS,
   OPTION_PROPERTY_TYPES,
+  optionBadgeClass,
   useOptionColorLabel,
   usePropertyTypeLabel,
 } from './property-types';
@@ -531,11 +531,7 @@ function OptionsManager({
           <li key={option.id} className="flex items-center gap-1">
             <Badge
               variant="outline"
-              className={cn(
-                'flex-1 justify-start border-transparent',
-                OPTION_COLOR_BG_CLASS[option.color],
-                OPTION_COLOR_TEXT_CLASS[option.color],
-              )}
+              className={cn('flex-1 justify-start', optionBadgeClass(option.color))}
             >
               {option.label}
             </Badge>

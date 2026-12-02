@@ -2,6 +2,7 @@
 
 import { BoldIcon, ItalicIcon, LinkIcon } from 'lucide-react';
 
+import { type DatabaseOptionColor } from '@exocortex/contracts';
 import {
   Alert,
   AlertDescription,
@@ -40,6 +41,8 @@ import {
   TruncatedText,
 } from '@exocortex/ui';
 
+import { OPTION_COLORS, optionBadgeClass } from '@/components/database/property-types';
+
 import { DsNarrowFrame } from '../narrow/narrow-frame';
 import { NARROW_PROBE_TITLES } from '../narrow/probes';
 import { DsExample, DsSection, DsState, DsStates } from '../showcase';
@@ -51,6 +54,19 @@ const MEMBERS = [
   { name: 'Stefan', role: 'Mitarbeit', since: '12.08.2026', selected: true },
   { name: 'Agenten-Gedächtnis', role: 'Nur lesen', since: '12.08.2026', selected: false },
 ];
+
+/** One value per option colour, as a status column would carry them. */
+const OPTION_EXAMPLES: Record<DatabaseOptionColor, string> = {
+  gray: 'Offen',
+  brown: 'Geparkt',
+  orange: 'In Arbeit',
+  yellow: 'Wartet',
+  green: 'Erledigt',
+  blue: 'Geplant',
+  purple: 'Idee',
+  pink: 'Wichtig',
+  red: 'Blockiert',
+};
 
 export function TablesSection() {
   return (
@@ -159,6 +175,27 @@ export function FeedbackSection() {
             <Badge variant="destructive">Fehlgeschlagen</Badge>
           </DsState>
         </DsStates>
+      </DsExample>
+
+      <DsExample
+        id="auswahlwerte"
+        title="Auswahlwerte einer Datenbank"
+        source="apps/web/src/components/database/property-types.ts"
+      >
+        <div className="flex max-w-measure flex-col gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {OPTION_COLORS.map((color) => (
+              <Badge key={color} variant="outline" className={optionBadgeClass(color)}>
+                {OPTION_EXAMPLES[color]}
+              </Badge>
+            ))}
+          </div>
+          <p className="text-meta text-muted-foreground">
+            Kräftige Fläche, helle Schrift: die Farbe sagt auf einen Blick, welcher Wert es ist, und
+            jede Beschriftung hält mindestens 5,2:1 (Issue #334). Dieselbe Marke steht in der
+            Tabelle, auf der Tafel, in der Seitenleiste einer Zeile und im Spaltenmenü.
+          </p>
+        </div>
       </DsExample>
 
       <DsExample

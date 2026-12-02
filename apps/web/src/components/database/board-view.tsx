@@ -15,7 +15,6 @@ import { type DatabaseProperty, type DatabaseRow, type DatabaseView } from '@exo
 import {
   Badge,
   Button,
-  cn,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -42,7 +41,7 @@ import {
 import { useDocumentHrefs } from '@/lib/document-href-context';
 
 import { PropertyValueDisplay } from './cells';
-import { OPTION_COLOR_BG_CLASS, OPTION_COLOR_TEXT_CLASS } from './property-types';
+import { optionBadgeClass } from './property-types';
 import { RowPeekLink, useRowPeek, useRowPeekOrder } from './row-peek';
 
 interface BoardViewProps {
@@ -233,14 +232,7 @@ function BoardColumns({
               {column.id === NO_VALUE_COLUMN ? (
                 <span className="text-xs font-medium text-muted-foreground">{column.label}</span>
               ) : (
-                <Badge
-                  variant="outline"
-                  className={cn(
-                    'border-transparent',
-                    OPTION_COLOR_BG_CLASS[column.color],
-                    OPTION_COLOR_TEXT_CLASS[column.color],
-                  )}
-                >
+                <Badge variant="outline" className={optionBadgeClass(column.color)}>
                   {column.label}
                 </Badge>
               )}

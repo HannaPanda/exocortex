@@ -8,7 +8,7 @@ import { type DatabaseProperty, type DatabasePropertyOption } from '@exocortex/c
 import { Badge, cn, Popover, PopoverContent, PopoverTrigger } from '@exocortex/ui';
 
 import { type PropertyCellProps } from './cells';
-import { OPTION_COLOR_BG_CLASS, OPTION_COLOR_TEXT_CLASS } from './property-types';
+import { optionBadgeClass } from './property-types';
 import { ROW_HEIGHT_BOX_CLAMP } from './table-columns';
 
 /**
@@ -19,14 +19,7 @@ import { ROW_HEIGHT_BOX_CLAMP } from './table-columns';
 /** One option in its colour. */
 function OptionColorBadge({ option }: { option: DatabasePropertyOption }) {
   return (
-    <Badge
-      variant="outline"
-      className={cn(
-        'border-transparent',
-        OPTION_COLOR_BG_CLASS[option.color],
-        OPTION_COLOR_TEXT_CLASS[option.color],
-      )}
-    >
+    <Badge variant="outline" className={optionBadgeClass(option.color)}>
       {option.label}
     </Badge>
   );

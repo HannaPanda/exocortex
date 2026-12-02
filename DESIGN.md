@@ -330,6 +330,28 @@ desktop has drawn one for thirty years.
 all at a single 0.865. On a near-black background those values would have been
 glare. On this one they are the floor.
 
+### Option colours
+
+Nine `option-*` fills and one `option-foreground` paint a database option, the
+value of a SELECT or MULTI_SELECT cell (issue #334). They are a group of their
+own for the opposite reason to the syntax colours: the content backgrounds sit
+at 0.285, inked into the sheet so the page's own text stays readable on them,
+and nine fills that dark on a slate page all read as the same near-black. An
+option's colour is what a reader sorts a table by at a glance, so the fill
+carries the hue and the label is always the same light ink:
+
+- **fills** at lightness 0.51 to 0.53, chroma up to 0.17, every one inside sRGB;
+  gray (0.015) and brown (0.07) keep a low chroma and stay the quiet two;
+- **`option-foreground`** `oklch(0.985 0.003 248)` on top measures 5.2:1 on
+  green, the darkest fill, up to 5.5:1 on pink and red, so the 12px label
+  clears WCAG AA everywhere;
+- the fill sits above every surface it lands on (1.9:1 on `popover`, 1.4:1 on
+  `card`), which is what makes the badge a shape and not a stain.
+
+A stored option keeps only the name (`gray` … `red`), never a value, so the same
+database reads alike in every theme the tokens will ever get. The application
+has one theme today; a light one overrides these ten with the rest.
+
 ### Syntax
 
 Eight `syntax-*` tokens colour what a code block's grammar finds (issue #317).
