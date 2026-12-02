@@ -509,6 +509,8 @@
       "aiRuleKeywords": "ia regra prompt de sistema instrução sempre solicitação",
       "selectionToAi": "Enviar seleção para o chat de IA",
       "selectionToAiKeywords": "ia chat marcação seleção selecionado texto pergunta contexto",
+      "codeTidy": "Organizar código",
+      "codeTidyKeywords": "bloco de código espaços quebra de linha linhas em branco limpar formatar whitespace espaçamento",
       "importMarkdown": "Importar Markdown",
       "importMarkdownKeywords": "importar importação markdown carregar",
       "createChild": "Criar subpágina",

@@ -287,6 +287,9 @@
     "language": "Język",
     "noHighlighting": "Bez wyróżniania",
     "terminalSession": "Sesja terminala",
+    "tidy": "Uporządkuj kod",
+    "tidied": "Uporządkowano kod",
+    "alreadyTidy": "Kod był już uporządkowany",
     "copy": "Kopiuj kod",
     "copied": "Skopiowano kod"
   },

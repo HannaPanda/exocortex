@@ -278,6 +278,16 @@
     },
     "where": "In jedem Codeblock einer Seite. Einstellen unter Einstellungen, Editor, oder in der Befehlspalette."
   },
+  "code-aufraeumen": {
+    "title": "Code aufräumen",
+    "summary": "Der Pinsel im Menü oben rechts im Codeblock räumt den Code auf: Leerzeichen und Tabs am Zeilenende verschwinden, ebenso leere Zeilen am Anfang und am Ende des Blocks. Strg + Z holt alles in einem Schritt zurück.",
+    "details": {
+      "p1": "Aufgeräumt wird nur, was in keiner Sprache etwas bedeutet. Die Einrückung bleibt genau, wie sie ist, auch Tabs und Leerzeichen, weil Python, YAML oder ein Makefile sie als Struktur lesen. Leere Zeilen zwischen dem Code bleiben ebenfalls stehen. Windows-Zeilenenden werden zu normalen.",
+      "p2": "Zwei Sprachen behalten etwas mehr: In Markdown bleiben zwei Leerzeichen am Zeilenende stehen, weil sie dort einen Zeilenumbruch machen. Ein Diff bleibt bis auf ganz leere Zeilen am Rand unverändert, weil dort jedes Zeichen am Zeilenende zum Patch gehört.",
+      "p3": "Es wirkt nur auf den einen Block. Mit Strg + K geht es auch, solange der Cursor im Codeblock steht („Code aufräumen“). War nichts zu tun, sagt der Knopf das kurz. Agenten schreiben den aufgeräumten Code über die üblichen Schreibwerkzeuge, etwa exo_page_block_update für genau diesen Block."
+    },
+    "where": "Im Menü oben rechts in jedem Codeblock einer Seite, das beim Überfahren oder mit dem Cursor im Block erscheint, und in der Befehlspalette."
+  },
   "geraetetyp-in-der-praesenz": {
     "title": "Desktop oder Mobil neben dem Avatar",
     "summary": "Oben rechts siehst du, wer eine Seite gerade offen hat. Ein kleiner Bildschirm oder ein Handy am Avatar zeigt jetzt, ob jemand am Desktop sitzt oder mobil mitliest. Bist du selbst auf zwei Geräten da, erkennst du dein zweites Gerät daran.",

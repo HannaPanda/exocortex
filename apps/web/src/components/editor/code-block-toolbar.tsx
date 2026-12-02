@@ -3,12 +3,12 @@
 import { autoUpdate, computePosition, type ComputePositionConfig, offset } from '@floating-ui/dom';
 import { type EditorView } from '@tiptap/pm/view';
 import { type Editor, type EditorEvents, useEditorState } from '@tiptap/react';
-import { CheckIcon, CopyIcon } from 'lucide-react';
+import { BrushCleaningIcon, CheckIcon, CopyIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 
-import { CODE_BLOCK_LANGUAGES } from '@exocortex/editor';
+import { CODE_BLOCK_LANGUAGES, tidyCodeBlockAt } from '@exocortex/editor';
 import {
   Button,
   Select,
@@ -20,6 +20,11 @@ import {
   Toolbar,
   ToolbarButton,
 } from '@exocortex/ui';
+
+import { useLatest, usePaletteContribution } from '@/components/palette/contributions';
+import { keywordsOf, type PaletteCommand } from '@/components/palette/palette-command';
+
+import { stopUndoCapturing } from './web-address-paste';
 
 /** How long the copy button stays in its confirmed state. */
 const COPIED_FEEDBACK_MS = 1_500;
@@ -49,6 +54,35 @@ const BAR_POSITION: ComputePositionConfig = {
     offset(({ rects }) => ({ mainAxis: -(rects.floating.height + INSET), crossAxis: -INSET })),
   ],
 };
+
+/**
+ * "Code aufräumen" on the code block at `pos` (issue #324), as one step of
+ * the history: the step before it and the typing after it stay their own, so
+ * `Strg + Z` takes back exactly the tidying. Returns whether anything changed.
+ */
+function tidyBlock(editor: Editor, pos: number, focus: boolean): boolean {
+  let changed = false;
+  stopUndoCapturing(editor.state);
+  const chain = editor.chain();
+  if (focus) chain.focus();
+  chain
+    .command(({ tr }) => {
+      changed = tidyCodeBlockAt(tr, pos);
+      return changed;
+    })
+    .run();
+  if (changed) stopUndoCapturing(editor.state);
+  return changed;
+}
+
+/** The position of the code block the selection stands in, or `null`. */
+function selectedCodeBlock(editor: Editor): number | null {
+  const { $from } = editor.state.selection;
+  for (let depth = $from.depth; depth > 0; depth -= 1) {
+    if ($from.node(depth).type.name === 'codeBlock') return $from.before(depth);
+  }
+  return null;
+}
 
 /** The position of the code block `element` is the DOM of, or `null`. */
 function codeBlockPosOf(view: EditorView, element: Element): number | null {
@@ -141,7 +175,7 @@ function useHoveredCodeBlock(
 }
 
 /**
- * Controls for one code block: language and copy.
+ * Controls for one code block: language, tidying (issue #324) and copy.
  *
  * A separate bar from the selection toolbar because it applies to the *block*,
  * not to a selection, and because inside a code block no inline mark applies
@@ -164,6 +198,15 @@ export function CodeBlockToolbar({ editor }: { editor: Editor }) {
   const languageLabel = (entry: (typeof CODE_BLOCK_LANGUAGES)[number]): string =>
     'labelKey' in entry ? t(entry.labelKey) : entry.label;
   const [copied, setCopied] = React.useState(false);
+  /** What the last "Code aufräumen" did, shown for a moment like the copy. */
+  const [tidied, setTidied] = React.useState<'changed' | 'unchanged' | null>(null);
+  const tidiedTimer = React.useRef<number | null>(null);
+  React.useEffect(
+    () => () => {
+      if (tidiedTimer.current !== null) window.clearTimeout(tidiedTimer.current);
+    },
+    [],
+  );
 
   const barRef = React.useRef<HTMLDivElement>(null);
   const view = useMountedView(editor);
@@ -222,6 +265,41 @@ export function CodeBlockToolbar({ editor }: { editor: Editor }) {
   }, [editor, setHovered]);
 
   const anchor = editable ? (held ?? hovered ?? caret) : null;
+
+  // "Code aufräumen" in the palette (rule 16), while the selection stands in a
+  // code block of an editable page. Read from the selection, not the focus:
+  // opening the palette takes the focus from the text, and the command has to
+  // stay offered while the palette is open.
+  const inCodeBlock = useEditorState({
+    editor,
+    selector: ({ editor: instance }) => instance.isEditable && selectedCodeBlock(instance) !== null,
+  });
+  const paletteT = useTranslations('shell.paletteCommands.page');
+  const handlers = useLatest({ editor });
+  const commands = React.useMemo<readonly PaletteCommand[]>(
+    () =>
+      inCodeBlock
+        ? [
+            {
+              id: 'page-code-tidy',
+              group: 'page',
+              label: paletteT('codeTidy'),
+              icon: <BrushCleaningIcon className="size-4 text-muted-foreground" />,
+              keywords: keywordsOf(paletteT('codeTidyKeywords')),
+              run: () => {
+                const current = handlers.current.editor;
+                const pos = selectedCodeBlock(current);
+                if (pos !== null) tidyBlock(current, pos, true);
+              },
+            },
+          ]
+        : [],
+    [inCodeBlock, handlers, paletteT],
+  );
+  // One source per editor: a page and a row opened beside it each have a bar,
+  // and one offering nothing must not replace the other's command.
+  const source = `code-block-${React.useId()}`;
+  usePaletteContribution(source, commands);
 
   /** Directly after the editor's element, so it is the next stop for `Tab`. */
   const [host] = React.useState<HTMLElement | null>(() =>
@@ -331,6 +409,15 @@ export function CodeBlockToolbar({ editor }: { editor: Editor }) {
     window.setTimeout(() => setCopied(false), COPIED_FEEDBACK_MS);
   };
 
+  const tidy = (): void => {
+    const changed = tidyBlock(editor, anchor, caretInBlock());
+    setTidied(changed ? 'changed' : 'unchanged');
+    if (tidiedTimer.current !== null) window.clearTimeout(tidiedTimer.current);
+    tidiedTimer.current = window.setTimeout(() => setTidied(null), COPIED_FEEDBACK_MS);
+  };
+  const tidyLabel =
+    tidied === 'changed' ? t('tidied') : tidied === 'unchanged' ? t('alreadyTidy') : t('tidy');
+
   return createPortal(
     <Toolbar
       ref={barRef}
@@ -412,6 +499,23 @@ export function CodeBlockToolbar({ editor }: { editor: Editor }) {
           <Button
             variant="ghost"
             size="icon-sm"
+            aria-label={tidyLabel}
+            title={tidyLabel}
+            data-testid="code-tidy"
+            className="text-muted-foreground hover:text-foreground"
+            // Keeps the caret where it is, like the copy button beside it.
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={tidy}
+          />
+        }
+      >
+        {tidied === null ? <BrushCleaningIcon /> : <CheckIcon />}
+      </ToolbarButton>
+      <ToolbarButton
+        render={
+          <Button
+            variant="ghost"
+            size="icon-sm"
             aria-label={copied ? t('copied') : t('copy')}
             title={copied ? t('copied') : t('copy')}
             data-testid="code-copy"
@@ -427,7 +531,13 @@ export function CodeBlockToolbar({ editor }: { editor: Editor }) {
       </ToolbarButton>
       {/* The changed name of the button is not announced by itself. */}
       <span className="sr-only" aria-live="polite">
-        {copied ? t('copied') : ''}
+        {copied
+          ? t('copied')
+          : tidied === 'changed'
+            ? t('tidied')
+            : tidied === 'unchanged'
+              ? t('alreadyTidy')
+              : ''}
       </span>
     </Toolbar>,
     host,

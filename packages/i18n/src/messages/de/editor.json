@@ -287,6 +287,9 @@
     "language": "Sprache",
     "noHighlighting": "Ohne Hervorhebung",
     "terminalSession": "Terminal-Sitzung",
+    "tidy": "Code aufräumen",
+    "tidied": "Code aufgeräumt",
+    "alreadyTidy": "Code war schon aufgeräumt",
     "copy": "Code kopieren",
     "copied": "Code kopiert"
   },

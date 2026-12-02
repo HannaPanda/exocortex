@@ -509,6 +509,8 @@
       "aiRuleKeywords": "ai reguła prompt systemowy instrukcja zawsze zapytanie",
       "selectionToAi": "Przekaż zaznaczenie do czatu AI",
       "selectionToAiKeywords": "ai sztuczna inteligencja czat zaznaczenie wybrano tekst pytanie kontekst",
+      "codeTidy": "Uporządkuj kod",
+      "codeTidyKeywords": "blok kodu spacje koniec linii puste linie wyczyść uporządkuj formatuj białe znaki whitespace",
       "importMarkdown": "Importuj Markdown",
       "importMarkdownKeywords": "import importuj markdown prześlij wgraj",
       "createChild": "Utwórz podstronę",

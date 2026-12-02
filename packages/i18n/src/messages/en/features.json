@@ -278,6 +278,16 @@
     },
     "where": "In every code block on a page. Configure under Settings, Editor, or in the command palette."
   },
+  "code-aufraeumen": {
+    "title": "Clean up code",
+    "summary": "The brush icon in the top-right menu of a code block cleans up your code: trailing spaces and tabs are removed, as are blank lines at the beginning and end of the block. Ctrl + Z undoes everything in a single step.",
+    "details": {
+      "p1": "Only things that carry no meaning in any language are cleaned up. Indentation remains exactly as it is, including tabs and spaces, because Python, YAML, or a Makefile read them as structure. Blank lines within the code also remain untouched. Windows line endings are converted to standard ones.",
+      "p2": "Two languages preserve a bit more: In Markdown, two trailing spaces remain intact because they create a line break. A diff remains unchanged except for completely blank lines at the edges, because every character at the end of a line belongs to the patch.",
+      "p3": "It only affects that single block. You can also use Ctrl + K as long as the cursor is inside the code block (“Clean up code”). If there was nothing to do, the button briefly lets you know. Agents write the cleaned-up code using the usual writing tools, such as exo_page_block_update for that exact block."
+    },
+    "where": "In the top-right menu of every code block on a page, which appears on hover or when the cursor is inside the block, and in the command palette."
+  },
   "geraetetyp-in-der-praesenz": {
     "title": "Desktop or mobile next to the avatar",
     "summary": "In the top right, you can see who currently has a page open. A small screen or mobile phone on the avatar now shows whether someone is on a desktop or reading along on mobile. If you are there on two devices yourself, you will recognize your second device by this.",

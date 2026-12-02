@@ -278,6 +278,16 @@
     },
     "where": "Em qualquer bloco de código de uma página. Configure em Configurações, Editor, ou na paleta de comandos."
   },
+  "code-aufraeumen": {
+    "title": "Limpar código",
+    "summary": "O pincel no menu superior direito do bloco de código limpa o código: espaços e tabulações no final das linhas desaparecem, assim como linhas vazias no início e no fim do bloco. Strg + Z desfaz tudo em uma única etapa.",
+    "details": {
+      "p1": "Apenas o que não tem significado em nenhuma linguagem é limpo. A indentação permanece exatamente como está, inclusive tabulações e espaços, já que Python, YAML ou um Makefile os leem como estrutura. Linhas vazias no meio do código também são mantidas. Quebras de linha do Windows são convertidas para o padrão normal.",
+      "p2": "Duas linguagens mantêm um pouco mais: no Markdown, dois espaços no final da linha são mantidos, pois indicam uma quebra de linha. Um diff permanece inalterado, exceto por linhas totalmente vazias no início e no fim, pois ali qualquer caractere no final da linha faz parte do patch.",
+      "p3": "Afeta apenas este bloco específico. Também funciona com Strg + K, desde que o cursor esteja dentro do bloco de código („Limpar código”). Se não havia nada a fazer, o botão avisa brevemente. Agentes escrevem o código limpo por meio das ferramentas de escrita usuais, como exo_page_block_update para este bloco específico."
+    },
+    "where": "No menu superior direito de cada bloco de código de uma página, que aparece ao passar o mouse ou com o cursor no bloco, e na paleta de comandos."
+  },
   "geraetetyp-in-der-praesenz": {
     "title": "Desktop ou celular ao lado do avatar",
     "summary": "No canto superior direito, você vê quem está com uma página aberta no momento. Uma pequena tela ou celular junto ao avatar agora mostra se a pessoa está no computador ou lendo pelo celular. Se você estiver conectado em dois dispositivos, poderá reconhecer o seu segundo dispositivo por ali.",

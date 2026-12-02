@@ -278,6 +278,16 @@
     },
     "where": "In ogni blocco di codice di una pagina. Si imposta in Impostazioni, Editor, oppure nella tavolozza dei comandi."
   },
+  "code-aufraeumen": {
+    "title": "Ripulisci codice",
+    "summary": "Il pennello nel menu in alto a destra del blocco di codice ripulisce il codice: spazi e tabulazioni a fine riga scompaiono, così come le righe vuote all’inizio e alla fine del blocco. Con Strg + Z annulli tutto in un solo passaggio.",
+    "details": {
+      "p1": "Viene ripulito solo ciò che non ha significato in alcun linguaggio. Il rientro rimane esattamente com’è, inclusi tabulazioni e spazi, poiché Python, YAML o un Makefile li interpretano come struttura. Anche le righe vuote all’interno del codice rimangono intatte. I caratteri di fine riga di Windows vengono convertiti in normali.",
+      "p2": "Due linguaggi conservano qualcosa in più: in Markdown rimangono due spazi a fine riga, poiché lì creano un’interruzione di riga. Un diff rimane invariato tranne che per le righe completamente vuote ai margini, poiché ogni carattere a fine riga fa parte della patch.",
+      "p3": "Agisce solo sul singolo blocco. Funziona anche con Strg + K, purché il cursore si trovi all’interno del blocco di codice («Ripulisci codice»). Se non c’era nulla da fare, il pulsante lo segnala brevemente. Gli agenti scrivono il codice ripulito tramite i consueti strumenti di scrittura, come exo_page_block_update per questo specifico blocco."
+    },
+    "where": "Nel menu in alto a destra di ciascun blocco di codice in una pagina, che compare al passaggio del mouse o quando il cursore è nel blocco, e nella tavolozza dei comandi."
+  },
   "geraetetyp-in-der-praesenz": {
     "title": "Desktop o mobile accanto all’avatar",
     "summary": "In alto a destra vedi chi ha aperto una pagina in questo momento. Un piccolo schermo o uno smartphone accanto all’avatar mostra ora se una persona è al desktop o legge da mobile. Se hai effettuato l’accesso da due dispositivi, puoi riconoscere il tuo secondo dispositivo in questo modo.",

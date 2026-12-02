@@ -287,6 +287,9 @@
     "language": "Langage",
     "noHighlighting": "Sans coloration",
     "terminalSession": "Session de terminal",
+    "tidy": "Nettoyer le code",
+    "tidied": "Code nettoyé",
+    "alreadyTidy": "Le code était déjà propre",
     "copy": "Copier le code",
     "copied": "Code copié"
   },

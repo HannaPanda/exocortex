@@ -140,7 +140,7 @@ All of it lives in `apps/web/src/components/editor` and contributes **no** schem
 | `destructive-confirm.tsx`       | the confirmation dialog itself. Rendered by `EditorChrome` and reached through a context, because every caller is a bubble menu or a drag handle that unmounts as soon as the text loses focus                                                                                                    |
 | `suggestion-menu.tsx`           | shared state-driven machinery for `/`, `@` and `:`, including where the popup goes and how far its list may grow                                                                                                                                                                                  |
 | `callout-menu.tsx`              | symbol, heading and frame colour of a callout, opened from its symbol or heading, or with `Tab` from its text (issue #306)                                                                                                                                                                        |
-| `code-block-toolbar.tsx`        | language picker and copy, in the block's top right corner while the pointer rests on it or the caret is in it, one `Tab` stop after the text (issue #304)                                                                                                                                         |
+| `code-block-toolbar.tsx`        | language picker, tidy (issue #324) and copy, in the block's top right corner while the pointer rests on it or the caret is in it, one `Tab` stop after the text (issue #304)                                                                                                                      |
 | `table-toolbar.tsx`             | rows, columns, header, merge, and the confirmed "Tabelle löschen"; anchored to the cell the caret is in, not the caret, so it sits above or below that cell and never over it (issue #333). Document tables have fixed, equal columns (`resizable: false`), so there is no divider to drag or fit |
 | `block-prompt.tsx`              | value and file collection for catalog entries                                                                                                                                                                                                                                                     |
 | `comment-markers.tsx`           | ProseMirror **decorations** on the blocks that carry an open comment thread, plus the two-way wiring to the Kommentare panel. Never a mark: a comment is not document content, so it must leave no trace in the Yjs state (issue #18)                                                             |
@@ -1071,6 +1071,30 @@ so nothing about highlighting is ever written to the Yjs state (issue #317).
 A new language is an import and a line in `lowlight.register`, plus an entry in
 `CODE_BLOCK_LANGUAGES` if the picker should offer it. Covered by
 `code-block.test.ts` and `e2e/tests/editor.spec.ts`.
+
+## Tidying a code block
+
+"Code aufräumen" (issue #324) is a button in the code block's bar and a
+palette command while the selection stands in a code block. `tidyCode` in
+`code-tidy.ts` holds the rule, `tidyCodeBlockAt` applies it to one block by
+replacing only the stretch that differs, as one transaction; the bar ends the
+collaborative history's capture before and after it, so `Strg + Z` takes back
+exactly the tidying.
+
+Only what cannot change the code's meaning in any language: `\r\n` becomes
+`\n`, spaces and tabs at a line's end go, and blank lines at the start and
+end of the block go. Indentation is never touched (a tab width is nowhere
+stated, a Makefile needs its tabs, Python and YAML read it as structure, and
+removing a shared indent changes a here-document or a multi-line string), and
+empty lines between the code stay. Markdown keeps two or more spaces after
+text (a hard break); a diff keeps every line as it is and loses only truly
+empty edge lines, because a context line for an empty line is a single
+space. A new language-specific step belongs here only if it is just as safe.
+
+Agents have no tool of their own for it: the block's code is text they read
+and write with `exo_page_block_read` and `exo_page_block_update` already, so
+tidying it is an edit, not a capability. Covered by `code-tidy.test.ts` and
+`e2e/tests/editor.spec.ts`.
 
 ## Line numbers in a code block
 

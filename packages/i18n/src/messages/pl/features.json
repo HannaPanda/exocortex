@@ -278,6 +278,16 @@
     },
     "where": "W każdym bloku kodu na stronie. Możesz to dostosować w Ustawienia → Edytor lub w palecie poleceń."
   },
+  "code-aufraeumen": {
+    "title": "Uporządkuj kod",
+    "summary": "Pędzel w menu w prawym górnym rogu bloku kodu porządkuje kod: spacje i tabulatory na końcach wierszy znikają, podobnie jak puste wiersze na początku i końcu bloku. Strg + Z cofa wszystko w jednym kroku.",
+    "details": {
+      "p1": "Usuwane jest tylko to, co w żadnym języku nie ma znaczenia. Wcięcia pozostają dokładnie takie, jakie są – w tym tabulatory i spacje – ponieważ Python, YAML czy Makefile traktują je jako strukturę. Puste wiersze wewnątrz kodu również pozostają nienaruszone. Znaki końca wiersza Windows są zamieniane na standardowe.",
+      "p2": "Dwa języki zachowują nieco więcej: w Markdown dwie spacje na końcu wiersza pozostają, ponieważ oznaczają podział wiersza. Format diff pozostaje niezmieniony, z wyjątkiem całkowicie pustych wierszy na krawędziach, ponieważ tam każdy znak na końcu wiersza należy do łatki.",
+      "p3": "Działa to tylko na ten jeden blok. Możesz tego użyć również za pomocą Strg + K, o ile kursor znajduje się w bloku kodu („Uporządkuj kod”). Jeśli nie było nic do zrobienia, przycisk wyświetli krótką informację. Agenci zapisują uporządkowany kod za pomocą zwykłych narzędzi do edycji, takich jak exo_page_block_update dla tego konkretnego bloku."
+    },
+    "where": "W menu w prawym górnym rogu każdego bloku kodu na stronie – które pojawia się po najechaniu kursorem lub po umieszczeniu kursora w bloku – oraz w palecie poleceń."
+  },
   "geraetetyp-in-der-praesenz": {
     "title": "Komputer lub telefon obok awatara",
     "summary": "W prawym górnym rogu widzisz, kto ma aktualnie otwartą stronę. Mały ekran lub telefon przy awatarze pokazuje teraz, czy ktoś korzysta z komputera, czy czyta na telefonie. Gdy masz otwartą stronę na dwóch urządzeniach, łatwo rozpoznasz to drugie.",

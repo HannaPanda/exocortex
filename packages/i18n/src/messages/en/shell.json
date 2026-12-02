@@ -509,6 +509,8 @@
       "aiRuleKeywords": "ai rule system prompt instruction always prompt",
       "selectionToAi": "Send selection to AI chat",
       "selectionToAiKeywords": "ai chat selection selected text question context",
+      "codeTidy": "Tidy code",
+      "codeTidyKeywords": "codeblock spaces end of line blank lines clean tidy format whitespace",
       "importMarkdown": "Import Markdown",
       "importMarkdownKeywords": "import import markdown upload",
       "createChild": "Create subpage",

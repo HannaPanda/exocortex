@@ -509,6 +509,8 @@
       "aiRuleKeywords": "ia règle prompt système consigne toujours requête",
       "selectionToAi": "Envoyer la sélection au chat IA",
       "selectionToAiKeywords": "ia chat marquage selection selectionne texte question contexte",
+      "codeTidy": "Nettoyer le code",
+      "codeTidyKeywords": "blocdecode espaces findeligne lignesvides assainir nettoyer formater whitespace",
       "importMarkdown": "Importer du Markdown",
       "importMarkdownKeywords": "import importer markdown téléverser",
       "createChild": "Créer une sous-page",

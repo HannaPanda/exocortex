@@ -10136,6 +10136,10 @@
       "source": "480d864163236a15",
       "output": "30a3b02cbee402e6"
     },
+    "editor.codeBlock.alreadyTidy": {
+      "source": "0d1f85c653687b18",
+      "output": "62b9ca96a3769664"
+    },
     "editor.codeBlock.copied": {
       "source": "9d6c69d0ce47f683",
       "output": "39868c869677162c"
@@ -10159,6 +10163,14 @@
     "editor.codeBlock.terminalSession": {
       "source": "596786292b1e7965",
       "output": "01c0279651f4efce"
+    },
+    "editor.codeBlock.tidied": {
+      "source": "29496f77562cdd38",
+      "output": "e0a1378c80c2ae43"
+    },
+    "editor.codeBlock.tidy": {
+      "source": "95385944c19afbdc",
+      "output": "fdc662104e43eecd"
     },
     "editor.colors.background": {
       "source": "204b70a7dc3f37ba",
@@ -14475,6 +14487,30 @@
     "features.chat-titel-vorschlagen.where": {
       "source": "021b730121681a45",
       "output": "d4731bc2bbd1de47"
+    },
+    "features.code-aufraeumen.details.p1": {
+      "source": "0a054a2c7e524775",
+      "output": "63743a6c9168cb4a"
+    },
+    "features.code-aufraeumen.details.p2": {
+      "source": "8bc34fa190830d44",
+      "output": "4a07b55fb51e5ebb"
+    },
+    "features.code-aufraeumen.details.p3": {
+      "source": "edd3027a72ef7509",
+      "output": "3013e39b6f2908c1"
+    },
+    "features.code-aufraeumen.summary": {
+      "source": "e43ec033728b1a59",
+      "output": "57a8ff9a4b19d724"
+    },
+    "features.code-aufraeumen.title": {
+      "source": "95385944c19afbdc",
+      "output": "ee098d130d1c3e9d"
+    },
+    "features.code-aufraeumen.where": {
+      "source": "e35bafa8e266f9ca",
+      "output": "b411b33b4d9e0636"
     },
     "features.datenbank-ansichten.details.p1": {
       "source": "61f186f4936dfc85",
@@ -24807,6 +24843,14 @@
     "shell.paletteCommands.page.changeIconKeywords": {
       "source": "e8ded883a95b3052",
       "output": "7625b86c6681896b"
+    },
+    "shell.paletteCommands.page.codeTidy": {
+      "source": "95385944c19afbdc",
+      "output": "fdc662104e43eecd"
+    },
+    "shell.paletteCommands.page.codeTidyKeywords": {
+      "source": "d1ac98ba096493d7",
+      "output": "7771832b02299151"
     },
     "shell.paletteCommands.page.copyLink": {
       "source": "4569c2731a2af214",
@@ -38690,6 +38734,10 @@
       "source": "480d864163236a15",
       "output": "30d1a8cd45b235e9"
     },
+    "editor.codeBlock.alreadyTidy": {
+      "source": "0d1f85c653687b18",
+      "output": "bd989732d9eef3d0"
+    },
     "editor.codeBlock.copied": {
       "source": "9d6c69d0ce47f683",
       "output": "8ef745e3e4963d6b"
@@ -38713,6 +38761,14 @@
     "editor.codeBlock.terminalSession": {
       "source": "596786292b1e7965",
       "output": "e17fb9ae4b3f6e4b"
+    },
+    "editor.codeBlock.tidied": {
+      "source": "29496f77562cdd38",
+      "output": "f7be467ea14dd8ef"
+    },
+    "editor.codeBlock.tidy": {
+      "source": "95385944c19afbdc",
+      "output": "3559ed12ad7b64b8"
     },
     "editor.colors.background": {
       "source": "204b70a7dc3f37ba",
@@ -43029,6 +43085,30 @@
     "features.chat-titel-vorschlagen.where": {
       "source": "021b730121681a45",
       "output": "5bd7a98f8514eb90"
+    },
+    "features.code-aufraeumen.details.p1": {
+      "source": "0a054a2c7e524775",
+      "output": "27e10f74963d0919"
+    },
+    "features.code-aufraeumen.details.p2": {
+      "source": "8bc34fa190830d44",
+      "output": "5f72c4141f51eada"
+    },
+    "features.code-aufraeumen.details.p3": {
+      "source": "edd3027a72ef7509",
+      "output": "4e149422b0c2f712"
+    },
+    "features.code-aufraeumen.summary": {
+      "source": "e43ec033728b1a59",
+      "output": "73d69a9462dfc67a"
+    },
+    "features.code-aufraeumen.title": {
+      "source": "95385944c19afbdc",
+      "output": "598c6b2502d63f39"
+    },
+    "features.code-aufraeumen.where": {
+      "source": "e35bafa8e266f9ca",
+      "output": "c23d36ede4be936f"
     },
     "features.datenbank-ansichten.details.p1": {
       "source": "61f186f4936dfc85",
@@ -53361,6 +53441,14 @@
     "shell.paletteCommands.page.changeIconKeywords": {
       "source": "e8ded883a95b3052",
       "output": "f364c0fe5cac7195"
+    },
+    "shell.paletteCommands.page.codeTidy": {
+      "source": "95385944c19afbdc",
+      "output": "598c6b2502d63f39"
+    },
+    "shell.paletteCommands.page.codeTidyKeywords": {
+      "source": "d1ac98ba096493d7",
+      "output": "9d70882cfd13a683"
     },
     "shell.paletteCommands.page.copyLink": {
       "source": "4569c2731a2af214",
@@ -67244,6 +67332,10 @@
       "source": "480d864163236a15",
       "output": "2c847c1c25d59e21"
     },
+    "editor.codeBlock.alreadyTidy": {
+      "source": "0d1f85c653687b18",
+      "output": "2d6272a4c77bc764"
+    },
     "editor.codeBlock.copied": {
       "source": "9d6c69d0ce47f683",
       "output": "ef3281d87f03ddff"
@@ -67267,6 +67359,14 @@
     "editor.codeBlock.terminalSession": {
       "source": "596786292b1e7965",
       "output": "592afb8a8aba5999"
+    },
+    "editor.codeBlock.tidied": {
+      "source": "29496f77562cdd38",
+      "output": "f4f7289a64621e00"
+    },
+    "editor.codeBlock.tidy": {
+      "source": "95385944c19afbdc",
+      "output": "9739143af3ba65e4"
     },
     "editor.colors.background": {
       "source": "204b70a7dc3f37ba",
@@ -71583,6 +71683,30 @@
     "features.chat-titel-vorschlagen.where": {
       "source": "021b730121681a45",
       "output": "be321d58c66481ec"
+    },
+    "features.code-aufraeumen.details.p1": {
+      "source": "0a054a2c7e524775",
+      "output": "4c0e2ca847cf857b"
+    },
+    "features.code-aufraeumen.details.p2": {
+      "source": "8bc34fa190830d44",
+      "output": "ac79a91f40ab3b8f"
+    },
+    "features.code-aufraeumen.details.p3": {
+      "source": "edd3027a72ef7509",
+      "output": "58d875d198e02fef"
+    },
+    "features.code-aufraeumen.summary": {
+      "source": "e43ec033728b1a59",
+      "output": "54ad016b9e9bc630"
+    },
+    "features.code-aufraeumen.title": {
+      "source": "95385944c19afbdc",
+      "output": "9739143af3ba65e4"
+    },
+    "features.code-aufraeumen.where": {
+      "source": "e35bafa8e266f9ca",
+      "output": "56a1da336ccdee93"
     },
     "features.datenbank-ansichten.details.p1": {
       "source": "61f186f4936dfc85",
@@ -81915,6 +82039,14 @@
     "shell.paletteCommands.page.changeIconKeywords": {
       "source": "e8ded883a95b3052",
       "output": "1ec9473515c5f116"
+    },
+    "shell.paletteCommands.page.codeTidy": {
+      "source": "95385944c19afbdc",
+      "output": "9739143af3ba65e4"
+    },
+    "shell.paletteCommands.page.codeTidyKeywords": {
+      "source": "d1ac98ba096493d7",
+      "output": "dab7712ffd4cc661"
     },
     "shell.paletteCommands.page.copyLink": {
       "source": "4569c2731a2af214",
@@ -95798,6 +95930,10 @@
       "source": "480d864163236a15",
       "output": "83d73b84023600c3"
     },
+    "editor.codeBlock.alreadyTidy": {
+      "source": "0d1f85c653687b18",
+      "output": "830c3a3a2491e196"
+    },
     "editor.codeBlock.copied": {
       "source": "9d6c69d0ce47f683",
       "output": "b97062740f5a2caf"
@@ -95821,6 +95957,14 @@
     "editor.codeBlock.terminalSession": {
       "source": "596786292b1e7965",
       "output": "609754ecb36c9c77"
+    },
+    "editor.codeBlock.tidied": {
+      "source": "29496f77562cdd38",
+      "output": "00a2af2de69d8598"
+    },
+    "editor.codeBlock.tidy": {
+      "source": "95385944c19afbdc",
+      "output": "fe0bd5c0055841f2"
     },
     "editor.colors.background": {
       "source": "204b70a7dc3f37ba",
@@ -100137,6 +100281,30 @@
     "features.chat-titel-vorschlagen.where": {
       "source": "021b730121681a45",
       "output": "4e8445b3f0d7171f"
+    },
+    "features.code-aufraeumen.details.p1": {
+      "source": "0a054a2c7e524775",
+      "output": "1dbc48bb429b0e3f"
+    },
+    "features.code-aufraeumen.details.p2": {
+      "source": "8bc34fa190830d44",
+      "output": "0e6f783c59fc36e8"
+    },
+    "features.code-aufraeumen.details.p3": {
+      "source": "edd3027a72ef7509",
+      "output": "ad7ecd661ebb1991"
+    },
+    "features.code-aufraeumen.summary": {
+      "source": "e43ec033728b1a59",
+      "output": "95a71f56388e4780"
+    },
+    "features.code-aufraeumen.title": {
+      "source": "95385944c19afbdc",
+      "output": "9d8cdebd4355945e"
+    },
+    "features.code-aufraeumen.where": {
+      "source": "e35bafa8e266f9ca",
+      "output": "c071d664fe6d356d"
     },
     "features.datenbank-ansichten.details.p1": {
       "source": "61f186f4936dfc85",
@@ -110469,6 +110637,14 @@
     "shell.paletteCommands.page.changeIconKeywords": {
       "source": "e8ded883a95b3052",
       "output": "cd8766ac2bb3c248"
+    },
+    "shell.paletteCommands.page.codeTidy": {
+      "source": "95385944c19afbdc",
+      "output": "9d8cdebd4355945e"
+    },
+    "shell.paletteCommands.page.codeTidyKeywords": {
+      "source": "d1ac98ba096493d7",
+      "output": "d8dc878ab8e045a3"
     },
     "shell.paletteCommands.page.copyLink": {
       "source": "4569c2731a2af214",
@@ -124352,6 +124528,10 @@
       "source": "480d864163236a15",
       "output": "6925853d78f1441b"
     },
+    "editor.codeBlock.alreadyTidy": {
+      "source": "0d1f85c653687b18",
+      "output": "b7ad2a00336bb686"
+    },
     "editor.codeBlock.copied": {
       "source": "9d6c69d0ce47f683",
       "output": "b604f10f860b8bfc"
@@ -124375,6 +124555,14 @@
     "editor.codeBlock.terminalSession": {
       "source": "596786292b1e7965",
       "output": "be8146de3aca8f09"
+    },
+    "editor.codeBlock.tidied": {
+      "source": "29496f77562cdd38",
+      "output": "563a87efcda011cf"
+    },
+    "editor.codeBlock.tidy": {
+      "source": "95385944c19afbdc",
+      "output": "b206fa0ee7cf81a4"
     },
     "editor.colors.background": {
       "source": "204b70a7dc3f37ba",
@@ -128691,6 +128879,30 @@
     "features.chat-titel-vorschlagen.where": {
       "source": "021b730121681a45",
       "output": "593e94703f84fc03"
+    },
+    "features.code-aufraeumen.details.p1": {
+      "source": "0a054a2c7e524775",
+      "output": "fc8ffc9e97f213dd"
+    },
+    "features.code-aufraeumen.details.p2": {
+      "source": "8bc34fa190830d44",
+      "output": "103ea60a318acbec"
+    },
+    "features.code-aufraeumen.details.p3": {
+      "source": "edd3027a72ef7509",
+      "output": "fe8ed1f8fc2de090"
+    },
+    "features.code-aufraeumen.summary": {
+      "source": "e43ec033728b1a59",
+      "output": "f899087e411f3f51"
+    },
+    "features.code-aufraeumen.title": {
+      "source": "95385944c19afbdc",
+      "output": "7aa56e4a89eb77b2"
+    },
+    "features.code-aufraeumen.where": {
+      "source": "e35bafa8e266f9ca",
+      "output": "4839d3ab2a5f96bd"
     },
     "features.datenbank-ansichten.details.p1": {
       "source": "61f186f4936dfc85",
@@ -139023,6 +139235,14 @@
     "shell.paletteCommands.page.changeIconKeywords": {
       "source": "e8ded883a95b3052",
       "output": "46254f1c239c5a29"
+    },
+    "shell.paletteCommands.page.codeTidy": {
+      "source": "95385944c19afbdc",
+      "output": "7aa56e4a89eb77b2"
+    },
+    "shell.paletteCommands.page.codeTidyKeywords": {
+      "source": "d1ac98ba096493d7",
+      "output": "cf92dba946c66a7d"
     },
     "shell.paletteCommands.page.copyLink": {
       "source": "4569c2731a2af214",
@@ -152906,6 +153126,10 @@
       "source": "480d864163236a15",
       "output": "88eefd1921d09966"
     },
+    "editor.codeBlock.alreadyTidy": {
+      "source": "0d1f85c653687b18",
+      "output": "966649bd70a56b21"
+    },
     "editor.codeBlock.copied": {
       "source": "9d6c69d0ce47f683",
       "output": "0785c28da0fcd162"
@@ -152929,6 +153153,14 @@
     "editor.codeBlock.terminalSession": {
       "source": "596786292b1e7965",
       "output": "2f0ccf18dd40b465"
+    },
+    "editor.codeBlock.tidied": {
+      "source": "29496f77562cdd38",
+      "output": "ad98aeacda30a104"
+    },
+    "editor.codeBlock.tidy": {
+      "source": "95385944c19afbdc",
+      "output": "9cadfac952ae46e2"
     },
     "editor.colors.background": {
       "source": "204b70a7dc3f37ba",
@@ -157245,6 +157477,30 @@
     "features.chat-titel-vorschlagen.where": {
       "source": "021b730121681a45",
       "output": "5a7f8b9d4c2f313c"
+    },
+    "features.code-aufraeumen.details.p1": {
+      "source": "0a054a2c7e524775",
+      "output": "eb5f808df0a9cdb1"
+    },
+    "features.code-aufraeumen.details.p2": {
+      "source": "8bc34fa190830d44",
+      "output": "460fc9eee19cdeab"
+    },
+    "features.code-aufraeumen.details.p3": {
+      "source": "edd3027a72ef7509",
+      "output": "7c7c3b0c95052b3b"
+    },
+    "features.code-aufraeumen.summary": {
+      "source": "e43ec033728b1a59",
+      "output": "8d8549f3ec828052"
+    },
+    "features.code-aufraeumen.title": {
+      "source": "95385944c19afbdc",
+      "output": "9cadfac952ae46e2"
+    },
+    "features.code-aufraeumen.where": {
+      "source": "e35bafa8e266f9ca",
+      "output": "b690eb314abc2b85"
     },
     "features.datenbank-ansichten.details.p1": {
       "source": "61f186f4936dfc85",
@@ -167577,6 +167833,14 @@
     "shell.paletteCommands.page.changeIconKeywords": {
       "source": "e8ded883a95b3052",
       "output": "66a8633429c55147"
+    },
+    "shell.paletteCommands.page.codeTidy": {
+      "source": "95385944c19afbdc",
+      "output": "9cadfac952ae46e2"
+    },
+    "shell.paletteCommands.page.codeTidyKeywords": {
+      "source": "d1ac98ba096493d7",
+      "output": "a9a1abb27ced2275"
     },
     "shell.paletteCommands.page.copyLink": {
       "source": "4569c2731a2af214",
@@ -181460,6 +181724,10 @@
       "source": "480d864163236a15",
       "output": "9469c6553b7543ea"
     },
+    "editor.codeBlock.alreadyTidy": {
+      "source": "0d1f85c653687b18",
+      "output": "57dcbfa6dae0b6bd"
+    },
     "editor.codeBlock.copied": {
       "source": "9d6c69d0ce47f683",
       "output": "8ef745e3e4963d6b"
@@ -181483,6 +181751,14 @@
     "editor.codeBlock.terminalSession": {
       "source": "596786292b1e7965",
       "output": "f0f5c09476447b89"
+    },
+    "editor.codeBlock.tidied": {
+      "source": "29496f77562cdd38",
+      "output": "f7be467ea14dd8ef"
+    },
+    "editor.codeBlock.tidy": {
+      "source": "95385944c19afbdc",
+      "output": "3559ed12ad7b64b8"
     },
     "editor.colors.background": {
       "source": "204b70a7dc3f37ba",
@@ -185799,6 +186075,30 @@
     "features.chat-titel-vorschlagen.where": {
       "source": "021b730121681a45",
       "output": "cc0fd5f105c7cc1f"
+    },
+    "features.code-aufraeumen.details.p1": {
+      "source": "0a054a2c7e524775",
+      "output": "697b6e1af5f979c6"
+    },
+    "features.code-aufraeumen.details.p2": {
+      "source": "8bc34fa190830d44",
+      "output": "3bd6ec4e810a2bd5"
+    },
+    "features.code-aufraeumen.details.p3": {
+      "source": "edd3027a72ef7509",
+      "output": "157fe781b744e130"
+    },
+    "features.code-aufraeumen.summary": {
+      "source": "e43ec033728b1a59",
+      "output": "5617f5525b49da56"
+    },
+    "features.code-aufraeumen.title": {
+      "source": "95385944c19afbdc",
+      "output": "bbdf4d17cc67a81c"
+    },
+    "features.code-aufraeumen.where": {
+      "source": "e35bafa8e266f9ca",
+      "output": "439c899b77b723dc"
     },
     "features.datenbank-ansichten.details.p1": {
       "source": "61f186f4936dfc85",
@@ -196131,6 +196431,14 @@
     "shell.paletteCommands.page.changeIconKeywords": {
       "source": "e8ded883a95b3052",
       "output": "ab200ff0d61a618a"
+    },
+    "shell.paletteCommands.page.codeTidy": {
+      "source": "95385944c19afbdc",
+      "output": "3559ed12ad7b64b8"
+    },
+    "shell.paletteCommands.page.codeTidyKeywords": {
+      "source": "d1ac98ba096493d7",
+      "output": "6c88d1b186bb13df"
     },
     "shell.paletteCommands.page.copyLink": {
       "source": "4569c2731a2af214",

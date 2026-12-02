@@ -509,6 +509,8 @@
       "aiRuleKeywords": "ai regel systeemprompt instructie altijd prompt",
       "selectionToAi": "Selectie naar de AI-chat sturen",
       "selectionToAiKeywords": "ai chat selectie gemarkeerd tekst vraag context",
+      "codeTidy": "Code opruimen",
+      "codeTidyKeywords": "codeblok spaties regeleinde witregels opschonen zuiveren formatteren whitespace",
       "importMarkdown": "Markdown importeren",
       "importMarkdownKeywords": "import importeren markdown uploaden",
       "createChild": "Subpagina maken",

@@ -278,6 +278,16 @@
     },
     "where": "In elk codeblok van een pagina. In te stellen onder Instellingen, Editor, of in het opdrachtpalet."
   },
+  "code-aufraeumen": {
+    "title": "Code opruimen",
+    "summary": "Het penseel in het menu rechtsboven in het codeblok ruimt de code op: spaties en tabs aan het einde van regels verdwijnen, net als lege regels aan het begin en einde van het blok. Met Strg + Z haal je alles in één stap terug.",
+    "details": {
+      "p1": "Alleen dingen die in geen enkele taal betekenis hebben, worden opgeruimd. De inspringing blijft precies zoals die is, inclusief tabs en spaties, omdat Python, YAML of een Makefile deze als structuur lezen. Lege regels tussen de code blijven ook gewoon staan. Windows-regeleinden worden omgezet naar normale regeleinden.",
+      "p2": "Twee talen behouden iets meer: in Markdown blijven twee spaties aan het einde van een regel staan, omdat ze daar voor een regeleinde zorgen. Een diff blijft, afgezien van volledig lege regels aan de randen, ongewijzigd, omdat daar elk teken aan het einde van een regel bij de patch hoort.",
+      "p3": "Het heeft alleen effect op dit ene blok. Met Strg + K kan het ook, zolang de cursor in het codeblok staat („Code opruimen”). Als er niets te doen was, geeft de knop dat kort aan. Agents schrijven de opgeruimde code via de gebruikelijke schrijfhulpmiddelen, zoals exo_page_block_update voor precies dit blok."
+    },
+    "where": "In het menu rechtsboven in elk codeblok van een pagina, dat verschijnt wanneer je eroverheen beweegt of wanneer de cursor in het blok staat, en in het opdrachtpalet."
+  },
   "geraetetyp-in-der-praesenz": {
     "title": "Desktop of mobiel naast de avatar",
     "summary": "Rechtsboven zie je wie een pagina op dit moment geopend heeft. Een klein scherm of een mobiele telefoon bij de avatar laat nu zien of iemand achter een desktop zit of mobiel meeleest. Als je er zelf op twee apparaten bent, herken je je tweede apparaat daaraan.",

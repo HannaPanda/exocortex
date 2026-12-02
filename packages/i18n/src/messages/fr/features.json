@@ -278,6 +278,16 @@
     },
     "where": "Dans chaque bloc de code d’une page. À configurer dans Paramètres, Éditeur, ou depuis la palette de commandes."
   },
+  "code-aufraeumen": {
+    "title": "Nettoyer le code",
+    "summary": "Le pinceau dans le menu en haut à droite du bloc de code nettoie le code : les espaces et tabulations en fin de ligne disparaissent, tout comme les lignes vides au début et à la fin du bloc. Strg + Z permet de tout annuler en une seule étape.",
+    "details": {
+      "p1": "Seul ce qui n’a de sens dans aucun langage est nettoyé. L’indentation reste exactement telle quelle, y compris les tabulations et les espaces, car Python, YAML ou un Makefile les interprètent comme de la structure. Les lignes vides au milieu du code sont également conservées. Les fins de ligne Windows sont converties au format standard.",
+      "p2": "Deux langages conservent un peu plus d’éléments : en Markdown, deux espaces en fin de ligne sont préservés car ils créent un saut de ligne. Un diff reste inchangé, à l’exception des lignes entièrement vides en début ou en fin de bloc, car chaque caractère en fin de ligne y fait partie du patch.",
+      "p3": "L’action ne s’applique qu’à ce bloc précis. Elle fonctionne aussi avec Strg + K tant que le curseur se trouve dans le bloc de code (« Nettoyer le code »). S’il n’y avait rien à faire, le bouton l’indique brièvement. Les agents écrivent le code nettoyé via les outils d’écriture habituels, comme exo_page_block_update pour ce bloc spécifique."
+    },
+    "where": "Dans le menu en haut à droite de chaque bloc de code d’une page, qui apparaît au survol ou lorsque le curseur s’y trouve, ainsi que dans la palette de commandes."
+  },
   "geraetetyp-in-der-praesenz": {
     "title": "Ordinateur ou mobile à côté de l’avatar",
     "summary": "En haut à droite, tu vois qui a ouvert une page en ce moment. Un petit écran ou un téléphone sur l’avatar indique désormais si une personne est sur ordinateur ou consulte depuis un mobile. Si tu es connecté·e sur deux appareils, tu reconnais ton second appareil grâce à cela.",

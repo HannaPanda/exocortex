@@ -278,6 +278,16 @@
     },
     "where": "En cada bloque de código de una página. Configurable en Ajustes, Editor, o en la paleta de comandos."
   },
+  "code-aufraeumen": {
+    "title": "Limpiar código",
+    "summary": "El pincel en el menú superior derecho del bloque de código limpia el código: desaparecen los espacios y tabulaciones al final de la línea, así como las líneas vacías al principio y al final del bloque. Con Ctrl + Z lo recuperas todo en un solo paso.",
+    "details": {
+      "p1": "Solo se limpia lo que no tiene significado en ningún lenguaje. La sangría se mantiene exactamente como está, incluidos tabuladores y espacios, porque Python, YAML o un Makefile los interpretan como estructura. Las líneas vacías en medio del código también se conservan. Los saltos de línea de Windows pasan a ser normales.",
+      "p2": "Dos lenguajes conservan algo más: en Markdown se mantienen dos espacios al final de la línea, porque allí crean un salto de línea. Un diff permanece inalterado excepto por las líneas completamente vacías en los extremos, ya que en él cada carácter al final de la línea forma parte del parche.",
+      "p3": "Solo afecta a ese bloque en concreto. También funciona con Ctrl + K mientras el cursor esté dentro del bloque de código («Limpiar código»). Si no había nada que hacer, el botón te lo indica brevemente. Los agentes escriben el código limpio mediante las herramientas de escritura habituales, como exo_page_block_update para ese bloque exacto."
+    },
+    "where": "En el menú superior derecho de cada bloque de código de una página, que aparece al pasar el cursor por encima o al situarlo dentro del bloque, y en la paleta de comandos."
+  },
   "geraetetyp-in-der-praesenz": {
     "title": "Escritorio o móvil junto al avatar",
     "summary": "Arriba a la derecha puedes ver quién tiene una página abierta ahora mismo. Una pequeña pantalla o un móvil junto al avatar indica si alguien está en un ordenador de escritorio o leyendo desde el móvil. Si estás en dos dispositivos a la vez, así puedes reconocer tu segundo dispositivo.",

@@ -287,6 +287,9 @@
     "language": "Taal",
     "noHighlighting": "Zonder markering",
     "terminalSession": "Terminalsessie",
+    "tidy": "Code opschonen",
+    "tidied": "Code opgeschoond",
+    "alreadyTidy": "Code was al opgeschoond",
     "copy": "Code kopiëren",
     "copied": "Code gekopieerd"
   },

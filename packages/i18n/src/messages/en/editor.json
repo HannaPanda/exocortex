@@ -287,6 +287,9 @@
     "language": "Language",
     "noHighlighting": "No highlighting",
     "terminalSession": "Terminal session",
+    "tidy": "Tidy code",
+    "tidied": "Code tidied",
+    "alreadyTidy": "Code was already tidy",
     "copy": "Copy code",
     "copied": "Code copied"
   },

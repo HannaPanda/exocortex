@@ -106,7 +106,7 @@ export function stillAsPasted(state: EditorState, entry: PendingTitle): boolean 
  * its own. Without it a title that arrives within the undo manager's capture
  * window (500 ms) would merge with the paste, and `Strg + Z` would take both.
  */
-function stopUndoCapturing(state: EditorState): void {
+export function stopUndoCapturing(state: EditorState): void {
   const undo: unknown = yUndoPluginKey.getState(state);
   if (typeof undo !== 'object' || undo === null || !('undoManager' in undo)) return;
   const manager = undo.undoManager;

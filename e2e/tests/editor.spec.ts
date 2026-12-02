@@ -591,10 +591,72 @@ test.describe('editor', () => {
     await page.keyboard.press('Tab');
     await expect(page.getByTestId('code-language-trigger')).toBeFocused();
     await page.keyboard.press('ArrowRight');
+    await expect(page.getByTestId('code-tidy')).toBeFocused();
+    await page.keyboard.press('ArrowRight');
     await expect(page.getByTestId('code-copy')).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(page.locator('.ProseMirror.exocortex-editor-canvas')).toBeFocused();
     await expect(bar).toBeVisible();
+  });
+
+  /**
+   * Issue #324: "Code aufräumen" takes the whitespace at line ends and the
+   * blank lines at the block's edges, keeps the indentation, and is one step
+   * for Strg+Z; the palette offers it while the caret is in the block.
+   */
+  test('tidies a code block in one step, from its bar and from the palette', async ({ page }) => {
+    await openEditor(page);
+    await page.keyboard.type('Davor');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('``` ');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('let a = 1;   ');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('  let b = 2; ');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter');
+    // Typing and tidying must be two steps; the history merges what arrives
+    // within its capture window.
+    await page.waitForTimeout(800);
+
+    const code = (): Promise<string> =>
+      page.locator('.ProseMirror.exocortex-editor-canvas').evaluate((element) => {
+        const handle = element as unknown as {
+          editor: { state: { doc: { descendants: (f: (node: TidyNode) => boolean) => void } } };
+        };
+        interface TidyNode {
+          type: { name: string };
+          textContent: string;
+        }
+        let text = '';
+        handle.editor.state.doc.descendants((node) => {
+          if (node.type.name === 'codeBlock') text = node.textContent;
+          return node.type.name !== 'codeBlock';
+        });
+        return text;
+      });
+    const messy = '\nlet a = 1;   \n  let b = 2; \n\n';
+    await expect.poll(code).toBe(messy);
+
+    await page.getByTestId('code-tidy').click();
+    await expect.poll(code).toBe('let a = 1;\n  let b = 2;');
+    await expect(page.getByTestId('code-tidy')).toHaveAttribute('aria-label', 'Code aufgeräumt');
+
+    await page.keyboard.press('Control+z');
+    await expect.poll(code).toBe(messy);
+    await expect(page.locator('.exocortex-editor p').first()).toHaveText('Davor');
+
+    // The palette, with the caret still in the block.
+    await page.keyboard.press('Control+k');
+    await page.keyboard.type('Code aufräumen');
+    await page.getByRole('option', { name: /Code aufräumen/ }).click();
+    await expect.poll(code).toBe('let a = 1;\n  let b = 2;');
+
+    // Outside a code block the palette does not offer it.
+    await page.locator('.exocortex-editor p').first().click();
+    await page.keyboard.press('Control+k');
+    await page.keyboard.type('Code aufräumen');
+    await expect(page.getByRole('option', { name: /Code aufräumen/ })).toHaveCount(0);
   });
 
   /**
