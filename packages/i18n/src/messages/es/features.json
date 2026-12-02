@@ -325,7 +325,7 @@
     "details": {
       "p1": "Pasa el ratón sobre el área situada encima del título de la página: allí aparecen los botones para icono, imagen de portada y ancho. El icono es un emoji de la selección o una imagen subida, y vuelve a aparecer en todos los lugares donde se mencione la página, como en la navegación, en la búsqueda y en las referencias. Para una página que buscas a diario, un icono es más rápido que su título.",
       "p2": "El ancho tiene dos niveles: estrecho mantiene las líneas lo bastante cortas como para que el texto continuo se lea bien; ancho aprovecha la ventana y está pensado para tablas, calendarios y bases de datos. El ajuste pertenece a la página, no a ti, por lo que todo el mundo lo ve igual.",
-      "p3": "Si hay un modelo de imagen configurado, «Generar con IA» crea una imagen de portada a partir de tu descripción o, si lo prefieres, basándose en el contenido de la página, sin que tengas que buscar una. Sin un modelo configurado, solo falta este botón; puedes seguir subiendo imágenes."
+      "p3": "Si hay configurado un modelo de imagen, «Generar con IA» dibuja una imagen de portada según tu descripción o, si lo prefieres, a partir del tema de la página, para que no tengas que buscar ninguna. Sin un modelo configurado solo falta esta opción; la galería, la subida y el enlace siguen disponibles."
     },
     "where": "Los botones aparecen al pasar el ratón por encima del título de la página."
   },
@@ -359,7 +359,17 @@
       "p2": "Tu descripción y la casilla se guardan para esta página en este navegador, incluso tras cerrar, enviar o recargar. Si no te gusta una imagen, solo tienes que cambiar una palabra y volver a generarla. La descripción se olvida si vacías el campo; en otro dispositivo o en otro navegador empezarás desde cero.",
       "p3": "Mientras se crea la nueva imagen, la anterior sigue visible con el aviso «Generando nueva imagen de portada». Solo se sustituye cuando la nueva está lista; si falla, la imagen y la descripción se quedan como estaban y debajo se muestra el motivo. Los agentes eligen lo mismo mediante exo_page_generate_cover con pageContext: true, y la respuesta indica qué parte de la página se envió."
     },
-    "where": "Encima del título de la página en «Generar con IA», o sobre una imagen de portada en «Regenerar»."
+    "where": "Encima del título de la página en «Añadir portada», o sobre una portada existente en «Cambiar», en ambos casos dentro de «Generar con IA»."
+  },
+  "titelbild-menue": {
+    "title": "Portada desde galería, archivo, enlace o IA",
+    "summary": "Un botón «Añadir portada» (o «Cambiar» si ya hay una portada) abre un pequeño menú con cuatro opciones: un color sobrio o un degradado de la galería, una imagen de tu dispositivo, una imagen mediante enlace web o una creada por la IA.",
+    "details": {
+      "p1": "La galería incluye cinco colores sobrios y tres degradados. Proceden de los colores de la interfaz, no ocupan archivo y se adaptan si cambia el tema visual. Las portadas de galería no tienen recorte, por lo que no aparece «Cambiar posición».",
+      "p2": "Con «Enlace» pegas la dirección de una imagen. eXocortex la descarga por sí mismo mediante el mismo flujo verificado que «Imagen de la web» en el editor: solo direcciones públicas, cada redirección comprobada de nuevo y el archivo solo se conserva si es realmente una imagen. Tu navegador nunca carga la dirección externa.",
+      "p3": "Una página solo puede tener una cosa: una imagen o un color de galería. Al elegir uno se sustituye el otro, y «Eliminar» quita ambos. Los agentes configuran la galería con exo_page_set_cover y preset, y una imagen mediante dirección con exo_page_cover_from_url. En Strg + K tienes «Portada de la galería» y «Portada mediante enlace»."
+    },
+    "where": "Encima del título de la página al pasar el cursor en «Añadir portada», o sobre una portada existente en «Cambiar»."
   },
   "vorlagen": {
     "title": "Plantillas de página",

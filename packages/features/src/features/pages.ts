@@ -268,6 +268,15 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     settings: ['ai.imageGenerationEnabled', 'ai.imageModelSlug'],
   }),
   defineFeature({
+    id: 'titelbild-menue',
+    area: 'seiten',
+    since: '2026-12-02',
+    references: ['#335', '#212'],
+    ui: {},
+    shortcuts: ['Strg+K, dann „Titelbild aus der Galerie“ oder „Titelbild per Link“'],
+    tools: ['exo_page_cover_from_url'],
+  }),
+  defineFeature({
     id: 'arbeitsbereiche',
     area: 'struktur',
     since: '2026-08-05',

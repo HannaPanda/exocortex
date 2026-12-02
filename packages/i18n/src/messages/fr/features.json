@@ -325,7 +325,7 @@
     "details": {
       "p1": "Survole la zone située au-dessus du titre de la page : les boutons pour l’icône, l’image de couverture et la largeur y apparaissent. L’icône est un émoji issu de la sélection ou une image importée, et réapparaît partout où la page est mentionnée, c’est-à-dire dans la navigation, la recherche et les liens. Pour une page que tu cherches tous les jours, une icône est plus rapide que son titre.",
       "p2": "La largeur propose deux niveaux : étroite garde les lignes assez courtes pour faciliter la lecture du texte courant, large exploite toute la fenêtre et convient aux tableaux, calendriers et bases de données. Ce réglage appartient à la page, pas à toi : tout le monde la voit donc de la même manière.",
-      "p3": "Si un modèle d’image est configuré, « Générer avec l’IA » crée une image de couverture d’après ta description, ou même à partir du sujet de la page si tu le souhaites, sans que tu aies besoin d’en chercher une. Sans modèle configuré, seul ce bouton disparaît ; tu peux toujours téléverser une image."
+      "p3": "Si un modèle d’image est configuré, « Générer avec l’IA » peint une image de couverture d’après ta description, ou même à partir du sujet de la page si tu le souhaites, plutôt que de devoir en chercher une. Sans modèle configuré, seule cette option manque ; la galerie, le téléversement et le lien restent disponibles."
     },
     "where": "Les boutons apparaissent au survol au-dessus du titre de la page."
   },
@@ -359,7 +359,17 @@
       "p2": "Ta description et l’état de la case restent enregistrés pour cette page dans ce navigateur, même après fermeture, envoi ou rechargement. Si une image ne te convient pas, il te suffit de modifier un mot et de relancer la génération. La description est oubliée si tu vides le champ ; sur un autre appareil ou dans un autre navigateur, tu repars de zéro.",
       "p3": "Pendant la génération de la nouvelle image, l’ancienne reste visible avec la mention « Nouvelle image de couverture en cours de génération ». Elle n’est remplacée que lorsque la nouvelle est prête ; en cas d’échec, l’image et la description restent inchangées, et la raison s’affiche en dessous. Les agents utilisent la même fonction via exo_page_generate_cover avec pageContext: true, et la réponse précise ce qui a été transmis depuis la page."
     },
-    "where": "Au-dessus du titre de la page sous « Générer avec l’IA », ou sur une image de couverture sous « Régénérer »."
+    "where": "Au-dessus du titre de la page sous « Ajouter une image de couverture », ou sur une image de couverture sous « Modifier », à chaque fois via « Générer avec l’IA »."
+  },
+  "titelbild-menue": {
+    "title": "Image de couverture depuis la galerie, un fichier, un lien ou l’IA",
+    "summary": "Un bouton « Ajouter une image de couverture » (ou « Modifier » sur une image existante) ouvre un petit menu avec quatre options : une couleur sobre ou un dégradé de la galerie, une image depuis ton appareil, une image du web via un lien, ou une image peinte par l’IA.",
+    "details": {
+      "p1": "La galerie propose cinq couleurs sobres et trois dégradés. Issus des teintes de l’interface, ils n’utilisent aucun fichier et s’adaptent automatiquement aux changements de thème. Une image de couverture de la galerie n’a pas de cadrage, c’est pourquoi « Repositionner » n’y figure pas.",
+      "p2": "Avec « Lien », tu colles l’adresse d’une image. eXocortex la récupère directement via le même circuit vérifié que « Image depuis le Web » dans l’éditeur : adresses publiques uniquement, chaque redirection revérifiée, et le fichier n’est conservé que s’il s’agit bien d’une image. Ton navigateur ne charge jamais l’adresse tierce.",
+      "p3": "Une page n’a toujours qu’un seul élément : une image ou une couleur de la galerie. Choisir l’un remplace l’autre, et « Supprimer » retire les deux. Les agents appliquent la galerie avec exo_page_set_cover et preset, ou une image par adresse avec exo_page_cover_from_url. Dans Strg + K se trouvent « Image de couverture de la galerie » et « Image de couverture via un lien »."
+    },
+    "where": "Au survol au-dessus du titre de la page via « Ajouter une image de couverture », ou sur une image de couverture via « Modifier »."
   },
   "vorlagen": {
     "title": "Modèles de page",

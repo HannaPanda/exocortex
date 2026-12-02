@@ -55,6 +55,7 @@ function page(
     overviewMode: 'off',
     coverAttachmentId: null,
     coverPosition: 50,
+    coverPreset: null,
     orderKey: id,
     createdById: 'dsuser',
     updatedById: 'dsuser',

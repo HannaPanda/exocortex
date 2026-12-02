@@ -9,6 +9,7 @@ import { cn, LoadingState } from '@exocortex/ui';
 
 import { rowCollectionIdOf } from '@/components/database/row-header-layout';
 import { RowPropertiesHeader } from '@/components/database/row-properties-header';
+import { hasPageCover } from '@/components/document/cover-gallery';
 import { PageCover, PageCoverAddButton } from '@/components/document/page-cover';
 import { PageIconAddButton, PageIconButton } from '@/components/document/page-icon-picker';
 import { PageOverview } from '@/components/document/page-overview';
@@ -93,12 +94,13 @@ export function PageCoverBand({
   detail: DocumentDetail;
   readOnly: boolean;
 }) {
-  if (detail.coverAttachmentId === null) return null;
+  if (!hasPageCover(detail)) return null;
   return (
     <PageCover
       workspaceId={workspaceId}
       documentId={detail.id}
       attachmentId={detail.coverAttachmentId}
+      preset={detail.coverPreset}
       position={detail.coverPosition}
       readOnly={readOnly}
     />
@@ -135,7 +137,7 @@ export function PageSurface({
 }: PageSurfaceProps) {
   const t = useTranslations('document.view');
   const rowCollectionId = rowCollectionIdOf(detail);
-  const hasCover = detail.coverAttachmentId !== null;
+  const hasCover = hasPageCover(detail);
   const hrefs = useDocumentHrefs();
 
   return (
@@ -225,15 +227,15 @@ function PageDecorations({
   readOnly: boolean;
 }) {
   if (readOnly) return null;
-  if (detail.icon !== null && detail.coverAttachmentId !== null) return null;
+  if (detail.icon !== null && hasPageCover(detail)) return null;
   return (
     <div className="-ml-3 mb-1 flex flex-wrap items-center">
       {detail.icon === null ? (
         <PageIconAddButton workspaceId={workspaceId} document={detail} />
       ) : null}
-      {detail.coverAttachmentId === null ? (
+      {hasPageCover(detail) ? null : (
         <PageCoverAddButton workspaceId={workspaceId} documentId={documentId} />
-      ) : null}
+      )}
     </div>
   );
 }

@@ -325,7 +325,7 @@
     "details": {
       "p1": "Hover over the area above the page title: the buttons for icon, cover image, and width appear there. The icon is an emoji from the picker or an uploaded image, and reappears wherever the page is referenced—in the navigation, search, and links. For a page you look up every day, an icon is faster than its title.",
       "p2": "Width has two settings: narrow keeps lines short enough for running text to read comfortably; wide uses the full window and is intended for tables, calendars, and databases. The setting belongs to the page, not to you, so everyone sees it the same way.",
-      "p3": "If an image model is configured, “Generate with AI” paints a cover image according to your description—optionally also based on what the page is about—instead of you having to search for one. Without a configured model, only this one button is missing; you can still upload images."
+      "p3": "If an image model is configured, “Generate with AI” paints a cover image based on your description—or optionally from what the page is about—instead of you having to search for one. Without a configured model, only this single option is missing; gallery, upload, and link remain available."
     },
     "where": "Buttons appear above the page title on hover."
   },
@@ -359,7 +359,17 @@
       "p2": "Your description and the checkbox state stay saved for this page in this browser, even across closing, sending, and reloading. If you do not like an image, you only need to change a single word and generate it again. The description is forgotten when you clear the field; on another device or in another browser, you start blank.",
       "p3": "While the new image is being generated, the old one remains visible and displays the note “Generating new cover image”. It is only replaced once the new one is finished; if it fails, the image and description stay as they were, and the reason is shown underneath. Agents choose the same via exo_page_generate_cover with pageContext: true, and the response mentions what was included from the page."
     },
-    "where": "Above the page title under “Generate with AI”, or on a cover image under “Regenerate”."
+    "where": "Above the page title under “Add cover”, on an existing cover image under “Change”, each under “Generate with AI”."
+  },
+  "titelbild-menue": {
+    "title": "Cover image from gallery, file, link, or AI",
+    "summary": "An “Add cover” button (on a cover image: “Change”) opens a small menu with four options: a calm color or gradient from the gallery, an image from your device, an image via web link, or one painted by AI.",
+    "details": {
+      "p1": "The gallery offers five muted colors and three gradients. They are drawn from the interface’s colors, require no file, and adapt whenever the theme changes. A gallery cover image has no crop area, so “Reposition” is not available there.",
+      "p2": "With “Link”, you paste the URL of an image. eXocortex fetches it directly using the same verified route as “Image from the web” in the editor: public addresses only, every redirect re-verified, and the file is kept only if it is genuinely an image. Your browser never contacts the external address directly.",
+      "p3": "A page holds only one at a time: an image or a gallery color. Choosing one replaces the other, and “Remove” clears both. Agents set the gallery using exo_page_set_cover and preset, or an image by URL using exo_page_cover_from_url. In Strg + K, you’ll find “Cover image from gallery” and “Cover image via link”."
+    },
+    "where": "Above the page title on hover under “Add cover”, or on a cover image under “Change”."
   },
   "vorlagen": {
     "title": "Page templates",

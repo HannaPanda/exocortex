@@ -325,7 +325,7 @@
     "details": {
       "p1": "Passa con il cursore sull’area sopra il titolo della pagina: lì compaiono i pulsanti per l’icona, l’immagine di copertina e la larghezza. L’icona è un’emoji scelta dalla selezione o un’immagine caricata e riappare ovunque venga menzionata la pagina, quindi nella navigazione, nella ricerca e nei collegamenti. Per una pagina che cerchi ogni giorno, un’icona è più veloce del suo titolo.",
       "p2": "La larghezza ha due livelli: stretta mantiene le righe abbastanza corte per leggere bene il testo continuo, larga sfrutta tutta la finestra ed è pensata per tabelle, calendari e database. L’impostazione appartiene alla pagina, non a te, quindi tutti la vedono nello stesso modo.",
-      "p3": "Se è configurato un modello di immagini, «Genera con IA» crea un’immagine di copertina in base alla tua descrizione o, se vuoi, a partire dall’argomento della pagina, senza doverne cercare una. Senza un modello configurato manca solo questo pulsante; puoi comunque caricare immagini."
+      "p3": "Se è configurato un modello di immagini, „Genera con l’IA“ crea un’immagine di copertina in base alla tua descrizione, su richiesta anche a partire dal contenuto della pagina, invece di doverne cercare una. Senza un modello configurato manca solo questa opzione; galleria, caricamento e link restano disponibili."
     },
     "where": "I pulsanti compaiono passando con il cursore sopra il titolo della pagina."
   },
@@ -359,7 +359,17 @@
       "p2": "La tua descrizione e la spunta rimangono salvate per questa pagina in questo browser, anche chiudendo, inviando o ricaricando. Se un’immagine non ti piace, basta cambiare una parola e rigenerarla. La descrizione viene dimenticata solo se svuoti il campo; su un altro dispositivo o in un altro browser ricomincerai da capo.",
       "p3": "Mentre la nuova immagine viene generata, quella precedente rimane visibile con l’avviso «Generazione della nuova immagine di copertina in corso». Solo quando la nuova è pronta viene sostituita; se l’operazione fallisce, l’immagine e la descrizione restano invariate e sotto ne viene mostrato il motivo. Gli agenti ottengono lo stesso risultato tramite exo_page_generate_cover con pageContext: true, e la risposta indica quali parti della pagina sono state inviate."
     },
-    "where": "Sopra il titolo della pagina sotto «Genera con IA», oppure su un’immagine di copertina sotto «Rigenera»."
+    "where": "Sopra il titolo della pagina sotto „Aggiungi copertina“, su un’immagine di copertina sotto „Modifica“, in entrambi i casi „Genera con l’IA“."
+  },
+  "titelbild-menue": {
+    "title": "Immagine di copertina da galleria, file, link o IA",
+    "summary": "Un pulsante „Aggiungi copertina“ (su un’immagine di copertina „Modifica“) apre un piccolo menu con quattro opzioni: un colore tenue o una sfumatura dalla galleria, un’immagine dal tuo dispositivo, un’immagine tramite link dal web o una creata dall’IA.",
+    "details": {
+      "p1": "La galleria include cinque colori tenui e tre sfumature. Derivano dai colori dell’interfaccia, non richiedono alcun file e si adattano alle modifiche dell’aspetto. Un’immagine di copertina della galleria non ha ritaglio, quindi lì manca „Modifica posizione“.",
+      "p2": "Con „Link“ inserisci l’indirizzo di un’immagine. eXocortex la scarica direttamente seguendo lo stesso percorso verificato di „Immagine dal web“ nell’editor: solo indirizzi pubblici, ogni reindirizzamento viene riverificato e il file viene conservato solo se si tratta effettivamente di un’immagine. Il tuo browser non carica mai l’indirizzo esterno.",
+      "p3": "Una pagina ha sempre una sola opzione: un’immagine o un colore della galleria. Scegliendo l’uno si sostituisce l’altro, e „Rimuovi“ elimina entrambi. Gli agenti impostano la galleria con exo_page_set_cover e preset, un’immagine tramite indirizzo con exo_page_cover_from_url. In Strg + K trovi „Immagine di copertina dalla galleria“ e „Immagine di copertina tramite link“."
+    },
+    "where": "Sopra il titolo della pagina al passaggio del cursore „Aggiungi copertina“, su un’immagine di copertina „Modifica“."
   },
   "vorlagen": {
     "title": "Modelli di pagina",

@@ -12,6 +12,7 @@ import {
   LayoutDashboardIcon,
   LayoutTemplateIcon,
   LinkIcon,
+  PaletteIcon,
   PaperclipIcon,
   PencilIcon,
   RotateCcwIcon,
@@ -28,11 +29,14 @@ import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import {
+  DOCUMENT_COVER_PRESETS,
+  type DocumentCoverPreset,
   type DocumentDetail,
   type DocumentLayout,
   type DocumentTreeNode,
 } from '@exocortex/contracts';
 
+import { hasPageCover } from '@/components/document/cover-gallery';
 import { DocumentIcon } from '@/components/document/document-icon';
 
 import { useLatest, usePaletteContribution } from './contributions';
@@ -52,6 +56,8 @@ const LAYOUTS: readonly { layout: DocumentLayout; key: 'Narrow' | 'Wide' | 'Full
 export interface PageBodyHandlers {
   ask: (request: PaletteRequest) => void;
   setLayout: (layout: DocumentLayout) => void;
+  /** A cover from the gallery (issue #335). */
+  setCoverPreset: (preset: DocumentCoverPreset) => void;
   setOverview: (on: boolean) => void;
   openProperties: () => void;
   createChild: (type: 'PAGE' | 'COLLECTION') => void;
@@ -125,10 +131,17 @@ export function pageBodyCommands(
     ),
     command(
       'cover-upload',
-      detail.coverAttachmentId === null ? t('addCover') : t('replaceCover'),
+      hasPageCover(detail) ? t('replaceCover') : t('addCover'),
       t('coverKeywords'),
       <ImageIcon className={ICON} />,
       () => h().ask('upload-cover'),
+    ),
+    command(
+      'cover-link',
+      t('coverFromUrl'),
+      t('coverFromUrlKeywords'),
+      <LinkIcon className={ICON} />,
+      () => h().ask('cover-from-url'),
     ),
     command(
       'cover-generate',
@@ -138,6 +151,31 @@ export function pageBodyCommands(
       () => h().ask('generate-cover'),
     ),
   );
+
+  // "Titelbild aus der Galerie → Lagune" (issue #335). The one the page wears
+  // is marked, so the menu answers "which is it now" as well.
+  const presets = DOCUMENT_COVER_PRESETS.map((preset) => ({
+    ...command(
+      `cover-preset-${preset}`,
+      t(`coverPresets.${preset}`),
+      t('coverGalleryKeywords'),
+      <PaletteIcon className={ICON} />,
+      () => {
+        if (preset !== detail.coverPreset) h().setCoverPreset(preset);
+      },
+    ),
+    hint: preset === detail.coverPreset ? t('current') : undefined,
+  }));
+  commands.push({
+    id: 'page-cover-gallery',
+    group: 'page',
+    label: t('coverGallery'),
+    placeholder: t('coverGalleryPlaceholder'),
+    icon: <PaletteIcon className={ICON} />,
+    keywords: keywordsOf(t('coverGalleryKeywords')),
+    searchable: true,
+    children: () => presets,
+  });
 
   // "Layout ändern → Breit". The width the page has is listed as the current
   // one, so the menu answers "which is it now" as well.

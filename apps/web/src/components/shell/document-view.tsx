@@ -9,6 +9,7 @@ import { cn, ErrorState, LoadingState } from '@exocortex/ui';
 import { DatabaseShell } from '@/components/database/database-shell';
 import { RowPeekProvider } from '@/components/database/row-peek';
 import { RowPeekPanel } from '@/components/database/row-peek-panel';
+import { hasPageCover } from '@/components/document/cover-gallery';
 import { PagePropertiesDialog } from '@/components/document/page-properties-dialog';
 import { usePageBodyCommands } from '@/components/palette/page-commands';
 import { useAskPalette } from '@/components/palette/palette-requests';
@@ -72,6 +73,8 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
   usePageBodyCommands(document.data, {
     ask: askPalette,
     setLayout: (layout) => void updateDocument.mutateAsync({ documentId, request: { layout } }),
+    setCoverPreset: (coverPreset) =>
+      void updateDocument.mutateAsync({ documentId, request: { coverPreset } }),
     setOverview: (on) =>
       void updateDocument.mutateAsync({
         documentId,
@@ -164,7 +167,7 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
               <div
                 className={cn(
                   'exocortex-page flex min-h-0 flex-1 flex-col',
-                  detail.coverAttachmentId === null ? 'pt-8' : 'pt-5',
+                  hasPageCover(detail) ? 'pt-5' : 'pt-8',
                 )}
                 data-layout={detail.layout}
               >

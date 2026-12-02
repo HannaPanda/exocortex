@@ -325,7 +325,7 @@
     "details": {
       "p1": "Passe o cursor sobre a área acima do título da página: ali surgem os botões para ícone, imagem de capa e largura. O ícone é um emoji da seleção ou uma imagem enviada e reaparece em todos os lugares onde a página for citada, como na navegação, na busca e nas referências. Para uma página que você busca diariamente, um ícone é mais rápido do que o título.",
       "p2": "A largura tem dois níveis: estreita mantém as linhas curtas o bastante para uma boa leitura do texto corrido; ampla aproveita a janela e é pensada para tabelas, calendários e bancos de dados. Essa configuração pertence à página, não a você, então todos a veem da mesma forma.",
-      "p3": "Se houver um modelo de imagem configurado, a opção „Gerar com IA” cria uma imagem de capa de acordo com a sua descrição ou, se desejar, a partir do tema da página, sem que você precise procurar uma. Sem um modelo configurado, apenas esse botão fica indisponível; você ainda pode fazer upload normalmente."
+      "p3": "Se houver um modelo de imagem configurado, „Gerar com IA“ cria uma imagem de capa a partir da sua descrição e, se você quiser, também com base no tema da página, sem que você precise procurar uma. Sem um modelo configurado, apenas esse caminho fica indisponível; galeria, envio e link continuam disponíveis."
     },
     "where": "Os botões surgem ao passar o cursor sobre o título da página."
   },
@@ -359,7 +359,17 @@
       "p2": "A sua descrição e a seleção da caixa ficam salvas para esta página neste navegador, mesmo após fechar, enviar ou recarregar. Se não gostar da imagem, basta alterar uma palavra e gerar novamente. A descrição é esquecida quando você limpa o campo; em outro dispositivo ou navegador, você começa do zero.",
       "p3": "Enquanto a nova imagem está sendo gerada, a antiga continua visível com o aviso „Gerando nova imagem de capa”. Ela só é substituída quando a nova estiver pronta; se falhar, a imagem e a descrição permanecem como estavam, e o motivo é exibido abaixo. Agentes escolhem o mesmo comportamento via exo_page_generate_cover com pageContext: true, e a resposta informa o que foi enviado da página."
     },
-    "where": "Acima do título da página em „Gerar com IA”, ou sobre uma imagem de capa em „Gerar novamente”."
+    "where": "Acima do título da página em „Adicionar imagem de capa“, ou sobre uma imagem de capa em „Alterar“, em ambos os casos escolhendo „Gerar com IA“."
+  },
+  "titelbild-menue": {
+    "title": "Imagem de capa da galeria, arquivo, link ou IA",
+    "summary": "O botão „Adicionar imagem de capa“ (ou „Alterar“ sobre uma imagem existente) abre um pequeno menu com quatro opções: uma cor suave ou degradê da galeria, uma imagem do seu dispositivo, uma imagem via link da web ou uma criada por IA.",
+    "details": {
+      "p1": "A galeria oferece cinco cores suaves e três degradês. Eles vêm das cores da interface, não ocupam espaço de arquivo e se adaptam caso o tema mude. Imagens de capa da galeria não têm recorte; por isso, a opção „Reposicionar“ não aparece ali.",
+      "p2": "Em „Link“, você cola o endereço de uma imagem. O eXocortex a busca por conta própria pelo mesmo caminho validado de „Imagem da web“ do editor: apenas endereços públicos, com cada redirecionamento verificado novamente, e o arquivo só é mantido se for de fato uma imagem. O seu navegador nunca carrega o endereço externo diretamente.",
+      "p3": "Uma página tem sempre apenas uma opção: uma imagem ou uma cor da galeria. Escolher uma substitui a outra, e „Remover“ apaga ambas. Agentes definem a galeria com exo_page_set_cover e preset, e uma imagem via endereço com exo_page_cover_from_url. Em Strg+K, você encontra „Imagem de capa da galeria“ e „Imagem de capa via link“."
+    },
+    "where": "Acima do título da página ao passar o mouse em „Adicionar imagem de capa“, ou sobre uma imagem de capa em „Alterar“."
   },
   "vorlagen": {
     "title": "Modelos de página",

@@ -21,6 +21,7 @@ import { PropertyCell } from '@/components/database/cells';
 import { usePropertyTypeLabel } from '@/components/database/property-types';
 import { rowCollectionIdOf } from '@/components/database/row-header-layout';
 import { useViewTypeLabel } from '@/components/database/view-tabs';
+import { CoverPresetSurface, hasPageCover } from '@/components/document/cover-gallery';
 import { DocumentIcon } from '@/components/document/document-icon';
 import { PageIconPicker } from '@/components/document/page-icon-picker';
 import { PagePropertiesDialog } from '@/components/document/page-properties-dialog';
@@ -117,20 +118,27 @@ function CoverSection({
   const [repositioning, setRepositioning] = React.useState(false);
   const [draft, setDraft] = React.useState(detail.coverPosition);
 
-  if (detail.coverAttachmentId === null) return null;
+  if (!hasPageCover(detail)) return null;
   const attachmentId = detail.coverAttachmentId;
 
   return (
     <section className="flex flex-col gap-1.5" data-testid="properties-cover">
       <SectionRule as="h3">{t('cover')}</SectionRule>
       <div className="h-16 w-full overflow-hidden rounded-md bg-surface">
-        {/* oxlint-disable-next-line nextjs/no-img-element -- attachment ids are arbitrary user uploads, not build-time-known assets next/image can optimize. */}
-        <img
-          src={`/api/attachments/${attachmentId}/download?variant=preview`}
-          alt=""
-          className="size-full object-cover"
-          style={{ objectPosition: `50% ${draft}%` }}
-        />
+        {attachmentId === null ? (
+          // A gallery cover (issue #335): nothing to crop, nothing to move.
+          detail.coverPreset === null ? null : (
+            <CoverPresetSurface preset={detail.coverPreset} className="size-full" />
+          )
+        ) : (
+          // oxlint-disable-next-line nextjs/no-img-element -- attachment ids are arbitrary user uploads, not build-time-known assets next/image can optimize.
+          <img
+            src={`/api/attachments/${attachmentId}/download?variant=preview`}
+            alt=""
+            className="size-full object-cover"
+            style={{ objectPosition: `50% ${draft}%` }}
+          />
+        )}
       </div>
       {readOnly ? null : repositioning ? (
         <div className="flex flex-col gap-1.5">
@@ -170,14 +178,16 @@ function CoverSection({
         </div>
       ) : (
         <div className="flex gap-1.5">
-          <Button
-            variant="ghost"
-            size="sm"
-            data-testid="properties-cover-reposition"
-            onClick={() => setRepositioning(true)}
-          >
-            <MoveVerticalIcon /> {t('reposition')}
-          </Button>
+          {attachmentId === null ? null : (
+            <Button
+              variant="ghost"
+              size="sm"
+              data-testid="properties-cover-reposition"
+              onClick={() => setRepositioning(true)}
+            >
+              <MoveVerticalIcon /> {t('reposition')}
+            </Button>
+          )}
           <Button
             variant="ghost"
             size="sm"

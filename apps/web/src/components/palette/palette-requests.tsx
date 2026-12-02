@@ -18,6 +18,7 @@ export type PaletteRequest =
   | 'change-icon'
   | 'upload-cover'
   | 'generate-cover'
+  | 'cover-from-url'
   | 'upload-file'
   | 'new-chat'
   | 'undo-last-run';

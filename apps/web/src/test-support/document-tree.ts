@@ -25,6 +25,7 @@ export function treeNode(
     overviewMode: 'off',
     coverAttachmentId: null,
     coverPosition: 50,
+    coverPreset: null,
     orderKey: id,
     createdById: 'user',
     updatedById: 'user',

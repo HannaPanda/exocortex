@@ -26,6 +26,27 @@ export function useUploadDocumentCover(workspaceId: string | undefined) {
 }
 
 /**
+ * Makes a picture from an address the page's cover (issue #335). The API
+ * fetches it through its address check; the browser never loads it itself.
+ */
+export function useImportDocumentCoverFromUrl(workspaceId: string | undefined) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { documentId: string; url: string }) =>
+      apiRequest<DocumentSummary>(`/api/documents/${input.documentId}/cover/from-url`, {
+        method: 'POST',
+        body: { url: input.url },
+      }),
+    onSuccess: (document) => {
+      void client.invalidateQueries({ queryKey: queryKeys.document(document.id) });
+      if (workspaceId !== undefined) {
+        void client.invalidateQueries({ queryKey: queryKeys.documentTree(workspaceId) });
+      }
+    },
+  });
+}
+
+/**
  * Asks the AI to draw the page's cover.
  *
  * Resolves as soon as the job is queued, not when the picture exists. Nothing

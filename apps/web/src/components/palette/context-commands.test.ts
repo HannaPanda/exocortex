@@ -38,6 +38,7 @@ const handlers = (): { current: PageBodyHandlers } => ({
   current: {
     ask: vi.fn(),
     setLayout: vi.fn(),
+    setCoverPreset: vi.fn(),
     setOverview: vi.fn(),
     openProperties: vi.fn(),
     createChild: vi.fn(),

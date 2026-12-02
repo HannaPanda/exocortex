@@ -2,36 +2,43 @@
 
 import {
   CheckIcon,
+  ChevronRightIcon,
   ImageIcon,
+  LinkIcon,
   LoaderCircleIcon,
   MoveVerticalIcon,
+  PaletteIcon,
   SparklesIcon,
   Trash2Icon,
+  UploadIcon,
   XIcon,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import { type DocumentCoverErrorDetail } from '@exocortex/contracts';
+import { type DocumentCoverErrorDetail, type DocumentCoverPreset } from '@exocortex/contracts';
 import {
   Button,
-  Checkbox,
   cn,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  Label,
-  Textarea,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
 } from '@exocortex/ui';
 
 import { usePaletteRequest } from '@/components/palette/palette-requests';
-import { useGenerateDocumentCover, useUploadDocumentCover } from '@/lib/api/cover-queries';
+import {
+  useGenerateDocumentCover,
+  useImportDocumentCoverFromUrl,
+  useUploadDocumentCover,
+} from '@/lib/api/cover-queries';
 import { useUpdateDocument } from '@/lib/api/document-queries';
 import { useRealtimeEvent } from '@/lib/realtime/realtime-provider';
-import { usePersistentState } from '@/lib/use-persistent-state';
+
+import { type CoverDraft, CoverLinkDialog, CoverPromptDialog } from './cover-dialogs';
+import { CoverGalleryItems, CoverPresetSurface } from './cover-gallery';
 
 /**
  * The `accept` filter is the image half of `ALLOWED_ATTACHMENT_MIME_TYPES`. It
@@ -80,15 +87,6 @@ function useCoverPicker(workspaceId: string, documentId: string) {
   );
 
   return { input, choose: () => inputRef.current?.click(), upload };
-}
-
-/**
- * "Titelbild hochladen" and "Titelbild erzeugen" from the palette reach the
- * same file input and prompt dialog as the buttons.
- */
-function useCoverRequests(choose: () => void, openPrompt: () => void, enabled: boolean): void {
-  usePaletteRequest('upload-cover', choose, enabled);
-  usePaletteRequest('generate-cover', openPrompt, enabled);
 }
 
 /** A failed cover in the reader's language, from the worker's code (issue #98). */
@@ -163,116 +161,98 @@ function useCoverGeneration(documentId: string) {
   return { pending, error, start };
 }
 
-/** What the prompt dialog remembers for a page (issue #224). */
-interface CoverDraft {
-  prompt: string;
-  /** "Kontext aus der Seite": title, headings and summary go to the model too. */
-  pageContext: boolean;
-}
-
-const EMPTY_DRAFT: CoverDraft = { prompt: '', pageContext: false };
-
-function parseDraft(raw: string): CoverDraft {
-  const value: unknown = JSON.parse(raw);
-  if (typeof value !== 'object' || value === null) return EMPTY_DRAFT;
-  const { prompt, pageContext } = value as Record<string, unknown>;
-  return {
-    prompt: typeof prompt === 'string' ? prompt.slice(0, 1_000) : '',
-    pageContext: pageContext === true,
-  };
-}
-
 /**
- * The prompt and the context choice, kept per page in this browser (issue
- * #224). A prompt survives closing the dialog, sending it, a failed picture,
- * the swap from "add" to "regenerate" once the first cover is there, and a
- * reload, so trying a variation means changing a word rather than retyping
- * the idea. It stays on the device and never reaches the server until it is
- * sent; where the browser refuses storage, it lives for the tab
- * (`usePersistentState`). An empty field is how a person forgets it.
+ * The four ways a cover gets onto a page (issue #335): the gallery, an upload,
+ * a link and the AI. One hook, so the button on a page without a cover and
+ * the menu on a cover offer exactly the same, and the palette's requests
+ * reach the same file input and dialogs as the menu.
  */
-function useCoverDraft(documentId: string): [CoverDraft, (draft: CoverDraft) => void] {
-  return usePersistentState(`exocortex.cover.draft.${documentId}`, EMPTY_DRAFT, parseDraft);
-}
-
-/** The shortest prompt the API accepts on its own, without the page context. */
-const MIN_PROMPT_CHARS = 3;
-
-interface CoverPromptDialogProps {
-  documentId: string;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  onSubmit: (draft: CoverDraft) => void;
-}
-
-/**
- * Asks what the picture should show: in the person's words, from the page
- * itself, or both. The page context is a choice made each time it is wanted
- * and remembered with the prompt, never a default, because it sends page text
- * to the image model.
- */
-function CoverPromptDialog({ documentId, open, onOpenChange, onSubmit }: CoverPromptDialogProps) {
+function useCoverWays(workspaceId: string, documentId: string, enabled: boolean) {
   const t = useTranslations('document.cover');
-  const [draft, setDraft] = useCoverDraft(documentId);
-  const ready = draft.pageContext || draft.prompt.trim().length >= MIN_PROMPT_CHARS;
+  const { input, choose, upload } = useCoverPicker(workspaceId, documentId);
+  const generation = useCoverGeneration(documentId);
+  const importUrl = useImportDocumentCoverFromUrl(workspaceId);
+  const updateDocument = useUpdateDocument(workspaceId);
+  const [promptOpen, setPromptOpen] = React.useState(false);
+  const [linkOpen, setLinkOpen] = React.useState(false);
 
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t('promptTitle')}</DialogTitle>
-          <DialogDescription>{t('promptDescription')}</DialogDescription>
-        </DialogHeader>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="cover-prompt">
-            {draft.pageContext ? t('promptLabelOptional') : t('promptLabel')}
-          </Label>
-          <Textarea
-            id="cover-prompt"
-            rows={4}
-            maxLength={1_000}
-            data-testid="cover-prompt-input"
-            placeholder={t('promptPlaceholder')}
-            value={draft.prompt}
-            onChange={(event) => setDraft({ ...draft, prompt: event.target.value })}
-          />
-        </div>
-        {/* One label around box and words, so the whole line is the hit target. */}
-        <label className="flex items-start gap-2">
-          <Checkbox
-            className="mt-0.5"
-            checked={draft.pageContext}
-            data-testid="cover-page-context"
-            aria-describedby="cover-page-context-hint"
-            onCheckedChange={(checked) => setDraft({ ...draft, pageContext: checked === true })}
-          />
-          <span className="flex flex-col gap-1">
-            <span className="text-sm leading-none font-medium">{t('pageContextLabel')}</span>
-            <span id="cover-page-context-hint" className="text-xs text-muted-foreground">
-              {t('pageContextHint')}
-            </span>
-          </span>
-        </label>
-        <DialogFooter>
-          <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            {t('cancel')}
-          </Button>
-          <Button
-            disabled={!ready}
-            data-testid="cover-prompt-submit"
-            onClick={() => {
-              // The draft stays: a picture that did not turn out is retried by
-              // changing a word, not by typing the idea again.
-              onSubmit(draft);
-              onOpenChange(false);
-            }}
-          >
-            <SparklesIcon /> {t('generate')}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+  const openLink = (): void => {
+    importUrl.reset();
+    setLinkOpen(true);
+  };
+  usePaletteRequest('upload-cover', choose, enabled);
+  usePaletteRequest('generate-cover', () => setPromptOpen(true), enabled);
+  usePaletteRequest('cover-from-url', openLink, enabled);
+
+  const choosePreset = (preset: DocumentCoverPreset): void => {
+    void updateDocument.mutateAsync({ documentId, request: { coverPreset: preset } }).catch(() => {
+      // Reported through `updateDocument.error` below.
+    });
+  };
+
+  const dialogs = (
+    <>
+      {input}
+      <CoverPromptDialog
+        documentId={documentId}
+        open={promptOpen}
+        onOpenChange={setPromptOpen}
+        onSubmit={(draft) => void generation.start(draft)}
+      />
+      <CoverLinkDialog
+        open={linkOpen}
+        onOpenChange={setLinkOpen}
+        pending={importUrl.isPending}
+        error={importUrl.error === null ? null : importUrl.error.message || t('requestFailed')}
+        onSubmit={(url) => {
+          void importUrl
+            .mutateAsync({ documentId, url })
+            .then(() => setLinkOpen(false))
+            .catch(() => {
+              // Shown in the dialog, which stays open so the address can be fixed.
+            });
+        }}
+      />
+    </>
   );
+
+  /** The menu's entries, under whatever trigger the caller gives it. */
+  const menu = (
+    trigger: React.ReactElement<Record<string, unknown>>,
+    current: DocumentCoverPreset | null,
+  ) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger render={trigger} />
+      <DropdownMenuContent align="end" className="min-w-48">
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger data-testid="cover-menu-gallery">
+            <PaletteIcon className="size-4" /> {t('menuGallery')}
+            <ChevronRightIcon className="ml-auto size-3.5 opacity-60" />
+          </DropdownMenuSubTrigger>
+          <DropdownMenuContent align="start" className="min-w-48">
+            <CoverGalleryItems current={current} onChoose={choosePreset} />
+          </DropdownMenuContent>
+        </DropdownMenuSub>
+        <DropdownMenuItem data-testid="cover-menu-upload" onClick={choose}>
+          <UploadIcon /> {t('menuUpload')}
+        </DropdownMenuItem>
+        <DropdownMenuItem data-testid="cover-menu-link" onClick={openLink}>
+          <LinkIcon /> {t('menuLink')}
+        </DropdownMenuItem>
+        <DropdownMenuItem data-testid="generate-cover" onClick={() => setPromptOpen(true)}>
+          <SparklesIcon /> {t('generateWithAi')}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+
+  const busy = upload.isPending || generation.pending || updateDocument.isPending;
+  const error =
+    generation.error ??
+    (upload.error === null ? null : upload.error.message) ??
+    (updateDocument.error === null ? null : updateDocument.error.message);
+
+  return { dialogs, menu, busy, error, upload, generation, updateDocument };
 }
 
 export interface PageCoverAddButtonProps {
@@ -282,9 +262,10 @@ export interface PageCoverAddButtonProps {
 }
 
 /**
- * "Titelbild hinzufügen" for a page that has none. It stays invisible until the
- * page is hovered or the button is focused, so an empty page does not carry a
- * control for something it does not have.
+ * "Titelbild hinzufügen" for a page that has none: one button, and the four
+ * ways in behind it (issue #335). It stays invisible until the page is
+ * hovered or the button is focused, so an empty page does not carry a control
+ * for something it does not have.
  */
 export function PageCoverAddButton({
   workspaceId,
@@ -292,54 +273,48 @@ export function PageCoverAddButton({
   className,
 }: PageCoverAddButtonProps) {
   const t = useTranslations('document.cover');
-  const { input, choose, upload } = useCoverPicker(workspaceId, documentId);
-  const generation = useCoverGeneration(documentId);
-  const [promptOpen, setPromptOpen] = React.useState(false);
-  useCoverRequests(choose, () => setPromptOpen(true), true);
+  const ways = useCoverWays(workspaceId, documentId, true);
 
   // Hidden until the page is hovered, so an empty page carries no control for
   // something it does not have. A touch device has no hover to give, so there
-  // the buttons simply stay visible — and while a picture is being drawn they
-  // stay visible for everyone, because that is the state being reported.
-  const revealed = generation.pending
+  // the button simply stays visible, and while a picture is being drawn it
+  // stays visible for everyone, because that is the state being reported. An
+  // open menu keeps it too (`data-popup-open`), or it would fade under the
+  // pointer's way into the menu.
+  const revealed = ways.generation.pending
     ? ''
-    : 'opacity-0 group-hover/page:opacity-100 pointer-coarse:opacity-100 focus-visible:opacity-100';
-  const busy = upload.isPending || generation.pending;
+    : 'opacity-0 group-hover/page:opacity-100 pointer-coarse:opacity-100 focus-visible:opacity-100 data-popup-open:opacity-100';
+  const label = ways.upload.isPending
+    ? t('uploading')
+    : ways.generation.pending
+      ? t('generating')
+      : t('add');
 
   return (
     <div className={cn('flex h-8 items-center gap-2', className)}>
-      {input}
-      <Button
-        variant="ghost"
-        size="sm"
-        disabled={busy}
-        data-testid="add-cover"
-        className={cn('text-muted-foreground transition-opacity', revealed)}
-        onClick={choose}
-      >
-        <ImageIcon /> {upload.isPending ? t('uploading') : t('add')}
-      </Button>
-      <Button
-        variant="ghost"
-        size="sm"
-        disabled={busy}
-        data-testid="generate-cover"
-        className={cn('text-muted-foreground transition-opacity', revealed)}
-        onClick={() => setPromptOpen(true)}
-      >
-        <SparklesIcon /> {generation.pending ? t('generating') : t('generateWithAi')}
-      </Button>
-      <CoverPromptDialog
-        documentId={documentId}
-        open={promptOpen}
-        onOpenChange={setPromptOpen}
-        onSubmit={(draft) => void generation.start(draft)}
-      />
-      {upload.isError || generation.error !== null ? (
+      {ways.dialogs}
+      {ways.menu(
+        <Button
+          variant="ghost"
+          size="sm"
+          disabled={ways.busy}
+          data-testid="add-cover"
+          className={cn('text-muted-foreground transition-opacity', revealed)}
+        >
+          {ways.generation.pending ? (
+            <LoaderCircleIcon className="motion-safe:animate-spin" />
+          ) : (
+            <ImageIcon />
+          )}{' '}
+          {label}
+        </Button>,
+        null,
+      )}
+      {ways.error === null ? null : (
         <span role="alert" className="text-xs text-destructive-text">
-          {generation.error ?? upload.error?.message}
+          {ways.error}
         </span>
-      ) : null}
+      )}
     </div>
   );
 }
@@ -347,7 +322,10 @@ export function PageCoverAddButton({
 export interface PageCoverProps {
   workspaceId: string;
   documentId: string;
-  attachmentId: string;
+  /** The picture, or `null` for a cover from the gallery. */
+  attachmentId: string | null;
+  /** The gallery cover, when the page wears one instead of a picture (issue #335). */
+  preset: DocumentCoverPreset | null;
   position: number;
   readOnly: boolean;
 }
@@ -380,15 +358,13 @@ export function PageCover({
   workspaceId,
   documentId,
   attachmentId,
+  preset,
   position,
   readOnly,
 }: PageCoverProps) {
   const t = useTranslations('document.cover');
-  const { input, choose, upload } = useCoverPicker(workspaceId, documentId);
-  const updateDocument = useUpdateDocument(workspaceId);
-  const generation = useCoverGeneration(documentId);
-  const [promptOpen, setPromptOpen] = React.useState(false);
-  useCoverRequests(choose, () => setPromptOpen(true), !readOnly);
+  const ways = useCoverWays(workspaceId, documentId, !readOnly);
+  const { upload, generation, updateDocument } = ways;
 
   // Non-null means "repositioning": the draft is what the page shows, and the
   // stored position is what it falls back to on cancel.
@@ -465,7 +441,7 @@ export function PageCover({
     }
   };
 
-  const busy = upload.isPending || updateDocument.isPending || generation.pending;
+  const busy = ways.busy;
 
   return (
     // A container, so the menu can ask how wide the cover is rather than the
@@ -477,7 +453,7 @@ export function PageCover({
       className="exocortex-page-cover group/cover @container/cover relative"
       data-testid="page-cover"
     >
-      {input}
+      {readOnly ? null : ways.dialogs}
       <div
         ref={frameRef}
         // Notion's ~30vh, kept inside a range so the cover neither disappears on
@@ -504,18 +480,25 @@ export function PageCover({
         onPointerCancel={endDrag}
         onKeyDown={onKeyDown}
       >
-        {/* oxlint-disable-next-line nextjs/no-img-element -- attachment ids are arbitrary user uploads, not build-time-known assets next/image can optimize. */}
-        <img
-          // The downscaled copy, which the route falls back to the original for
-          // when there is none. A cover is never drawn larger than a wide
-          // screen, so the full-size upload is only ever wasted bandwidth here.
-          src={`/api/attachments/${attachmentId}/download?variant=preview`}
-          alt=""
-          draggable={false}
-          data-testid="page-cover-image"
-          className="size-full touch-none object-cover select-none"
-          style={{ objectPosition: `50% ${shown}%` }}
-        />
+        {attachmentId === null ? (
+          // A gallery cover has nothing to crop: it is drawn to the frame.
+          preset === null ? null : (
+            <CoverPresetSurface preset={preset} className="size-full" />
+          )
+        ) : (
+          // oxlint-disable-next-line nextjs/no-img-element -- attachment ids are arbitrary user uploads, not build-time-known assets next/image can optimize.
+          <img
+            // The downscaled copy, which the route falls back to the original for
+            // when there is none. A cover is never drawn larger than a wide
+            // screen, so the full-size upload is only ever wasted bandwidth here.
+            src={`/api/attachments/${attachmentId}/download?variant=preview`}
+            alt=""
+            draggable={false}
+            data-testid="page-cover-image"
+            className="size-full touch-none object-cover select-none"
+            style={{ objectPosition: `50% ${shown}%` }}
+          />
+        )}
         {/* Always mounted, so a screen reader hears the text arrive in it. */}
         <span role="status" className="sr-only">
           {generation.pending ? t('generatingOverlay') : ''}
@@ -542,7 +525,9 @@ export function PageCover({
         <div
           className={cn(
             'absolute right-4 bottom-3 flex max-w-[calc(100%-2rem)] flex-wrap items-center justify-end gap-1 rounded-md bg-card/90 p-1 shadow-sm backdrop-blur transition-opacity',
-            'focus-within:opacity-100',
+            // An open cover menu lives in a portal, so neither hover nor focus
+            // stays here while it is used; the open trigger keeps the bar up.
+            'focus-within:opacity-100 has-data-popup-open:opacity-100',
             repositioning
               ? 'opacity-100'
               : 'opacity-0 group-hover/cover:opacity-100 pointer-coarse:opacity-100',
@@ -566,38 +551,41 @@ export function PageCover({
             </>
           ) : (
             <>
-              <Button
-                variant="ghost"
-                size="sm"
-                disabled={busy}
-                title={t('reposition')}
-                data-testid="reposition-cover"
-                onClick={() => setDraft(position)}
-              >
-                <MoveVerticalIcon /> <CoverLabel>{t('reposition')}</CoverLabel>
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                disabled={busy}
-                title={upload.isPending ? t('uploading') : t('replace')}
-                data-testid="replace-cover"
-                onClick={choose}
-              >
-                <ImageIcon />{' '}
-                <CoverLabel>{upload.isPending ? t('uploading') : t('replace')}</CoverLabel>
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                disabled={busy}
-                title={generation.pending ? t('generating') : t('regenerate')}
-                data-testid="generate-cover"
-                onClick={() => setPromptOpen(true)}
-              >
-                <SparklesIcon />{' '}
-                <CoverLabel>{generation.pending ? t('generating') : t('regenerate')}</CoverLabel>
-              </Button>
+              {attachmentId === null ? null : (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={busy}
+                  title={t('reposition')}
+                  data-testid="reposition-cover"
+                  onClick={() => setDraft(position)}
+                >
+                  <MoveVerticalIcon /> <CoverLabel>{t('reposition')}</CoverLabel>
+                </Button>
+              )}
+              {ways.menu(
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={busy}
+                  title={t('change')}
+                  data-testid="replace-cover"
+                >
+                  {generation.pending ? (
+                    <LoaderCircleIcon className="motion-safe:animate-spin" />
+                  ) : (
+                    <ImageIcon />
+                  )}{' '}
+                  <CoverLabel>
+                    {upload.isPending
+                      ? t('uploading')
+                      : generation.pending
+                        ? t('generating')
+                        : t('replace')}
+                  </CoverLabel>
+                </Button>,
+                preset,
+              )}
               <Button
                 variant="ghost"
                 size="sm"
@@ -613,18 +601,11 @@ export function PageCover({
         </div>
       )}
 
-      <CoverPromptDialog
-        documentId={documentId}
-        open={promptOpen}
-        onOpenChange={setPromptOpen}
-        onSubmit={(draft) => void generation.start(draft)}
-      />
-
-      {upload.isError || generation.error !== null ? (
+      {ways.error === null ? null : (
         <p role="alert" className="px-6 pt-2 text-xs text-destructive-text">
-          {generation.error ?? upload.error?.message}
+          {ways.error}
         </p>
-      ) : null}
+      )}
     </div>
   );
 }
