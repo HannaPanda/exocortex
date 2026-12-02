@@ -539,6 +539,15 @@
     },
     "where": "Dans la vue en tableau, cliquer sur l’en-tête de colonne."
   },
+  "datenbank-beschreibungen": {
+    "title": "Description des colonnes",
+    "summary": "Une colonne peut avoir une description expliquant son rôle. Elle apparaît sous forme d’infobulle lorsque tu survoles l’en-tête de la colonne avec la souris, ainsi qu’en haut du menu de la colonne.",
+    "details": {
+      "p1": "Dans le menu de l’en-tête de colonne, choisis « Ajouter une description » et écris une ou deux phrases, par exemple ce que doit contenir « Résumé ». Une petite icône d’information à côté du nom indique qu’une description existe. Si tu vides le champ, elle disparaît.",
+      "p2": "Un agent lit les descriptions avec exo_database_schema et les définit avec exo_database_property_create ou exo_database_property_update (description), afin de comprendre la signification d’une colonne avant de la remplir."
+    },
+    "where": "Dans le menu de l’en-tête de colonne : « Ajouter une description »."
+  },
   "zeilen-auswaehlen-und-bearbeiten": {
     "title": "Sélectionner, dupliquer et modifier des lignes ensemble",
     "summary": "Lorsque tu survoles une ligne dans un tableau, une poignée et une case à cocher apparaissent sur la gauche. La poignée ouvre un menu avec Ouvrir, Dupliquer, Copier le lien, Déplacer et Corbeille. Avec les cases à cocher, tu sélectionnes plusieurs lignes pour définir une propriété pour toutes à la fois, les dupliquer ou les mettre à la corbeille.",

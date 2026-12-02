@@ -220,6 +220,10 @@
     "numberedName": "{name} {number}"
   },
   "propertyMenu": {
+    "addDescription": "Beschrijving toevoegen",
+    "editDescription": "Beschrijving bewerken",
+    "descriptionLabel": "Waar dient deze kolom voor?",
+    "descriptionPlaceholder": "bijv. Korte samenvatting van het document in twee zinnen",
     "uniqueIdSettings": "Voorvoegsel en nummer",
     "uniqueIdPrefix": "Voorvoegsel",
     "uniqueIdPrefixPlaceholder": "bijv. DA",

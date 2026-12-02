@@ -5,6 +5,7 @@ import {
   createDatabasePropertyRequestSchema,
   createDatabaseRowRequestSchema,
   type DatabaseProperty,
+  databasePropertyDescriptionSchema,
   databasePropertyOptionSchema,
   databasePropertySchema,
   type DatabasePropertyType,
@@ -99,6 +100,10 @@ const createDatabaseRequestPropertySchema = z.object({
   name: z.string().trim().min(1).max(100),
   config: propertyConfigSchema,
   options: initialOptionsSchema,
+  description: databasePropertyDescriptionSchema
+    .nullable()
+    .optional()
+    .describe('Wofür die Spalte da ist; erscheint als Hinweis am Spaltenkopf.'),
 });
 
 const databaseCreateInputSchema = z.object({
@@ -154,6 +159,7 @@ export const databaseCreateTool: AnyToolDefinition = defineTool({
           name: property.name,
           config: property.config,
           options: property.options,
+          description: property.description,
         },
         responseSchema: databasePropertySchema,
       });
@@ -170,7 +176,7 @@ export const databaseCreateTool: AnyToolDefinition = defineTool({
 export const databaseSchemaTool: AnyToolDefinition = defineTool({
   name: 'exo_database_schema',
   description:
-    'Liest Zeilenanzahl, Spalten (samt Optionen) und Ansichten einer Datenbank. Eine Spalte mit ' +
+    'Liest Zeilenanzahl, Spalten (samt Optionen und Beschreibung) und Ansichten einer Datenbank. Eine Spalte mit ' +
     'KI-Anweisung nennt ihre Vorlage; sie lässt sich mit exo_database_ai_fill_start ausfüllen. ' +
     'Filter, Sortierung, Spaltenreihenfolge und Breiten einer Ansicht liest exo_database_view_get.',
   inputSchema: z.object({ documentId: idSchema }),
@@ -225,7 +231,7 @@ export const databasePropertyCreateTool: AnyToolDefinition = defineTool({
   description:
     'Fügt einer Datenbank eine neue Spalte hinzu. Eine Auswahlspalte (SELECT/MULTI_SELECT) ' +
     'bekommt ihre Optionen gleich mit (options); weitere kommen später mit ' +
-    'exo_database_option_create dazu.',
+    'exo_database_option_create dazu. description sagt, wofür die Spalte da ist.',
   inputSchema: databasePropertyCreateInputSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'databases',
@@ -259,13 +265,18 @@ const databasePropertyUpdateInputSchema = z
   .object({ documentId: idSchema, propertyId: idSchema })
   .extend(updateDatabasePropertyRequestSchema.shape)
   .extend({ config: propertyConfigSchema })
-  .refine((value) => value.name !== undefined || value.config !== undefined, {
-    message: 'At least one of "name" or "config" must be provided',
-  });
+  .refine(
+    (value) =>
+      value.name !== undefined || value.config !== undefined || value.description !== undefined,
+    { message: 'At least one of "name", "config" or "description" must be provided' },
+  );
 
 export const databasePropertyUpdateTool: AnyToolDefinition = defineTool({
   name: 'exo_database_property_update',
-  description: 'Ändert Name oder Konfiguration einer Datenbankspalte.',
+  description:
+    'Ändert Name, Konfiguration oder Beschreibung einer Datenbankspalte. Die Beschreibung ' +
+    '(description) sagt, wofür die Spalte da ist, und erscheint als Hinweis am Spaltenkopf; ' +
+    'leer oder null entfernt sie.',
   inputSchema: databasePropertyUpdateInputSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'databases',

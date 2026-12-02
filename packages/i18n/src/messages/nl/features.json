@@ -539,6 +539,15 @@
     },
     "where": "In de tabelweergave op de kolomkop klikken."
   },
+  "datenbank-beschreibungen": {
+    "title": "Beschrijving voor kolommen",
+    "summary": "Een kolom kan een beschrijving hebben die uitlegt waarvoor deze dient. Deze verschijnt als tooltip wanneer je met de muis over de kolomkop beweegt, en bovenaan in het menu van de kolom.",
+    "details": {
+      "p1": "Kies in het menu van de kolomkop „Beschrijving toevoegen” en schrijf een of twee zinnen, bijvoorbeeld wat er in „Samenvatting” moet staan. Een klein info-icoontje naast de naam laat zien dat er een beschrijving is. Maak je het veld leeg, dan is deze weer verdwenen.",
+      "p2": "Een agent leest de beschrijvingen met exo_database_schema en stelt ze in met exo_database_property_create of exo_database_property_update (description), zodat deze weet wat een kolom betekent voordat die gevuld wordt."
+    },
+    "where": "In het menu van de kolomkop: „Beschrijving toevoegen”."
+  },
   "zeilen-auswaehlen-und-bearbeiten": {
     "title": "Rijen selecteren, dupliceren en samen bewerken",
     "summary": "Beweeg je in een tabel over een rij, dan verschijnen links een handgreep en een selectievakje. De handgreep opent een menu met Openen, Dupliceren, Link kopiëren, Verplaatsen en Prullenbak. Met de selectievakjes selecteer je meerdere rijen en stel je voor alle rijen tegelijk een eigenschap in, dupliceer je ze of verplaats je ze naar de prullenbak.",

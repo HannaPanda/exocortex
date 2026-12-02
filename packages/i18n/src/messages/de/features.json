@@ -539,6 +539,15 @@
     },
     "where": "In der Tabellenansicht auf den Spaltenkopf klicken."
   },
+  "datenbank-beschreibungen": {
+    "title": "Beschreibung für Spalten",
+    "summary": "Eine Spalte kann eine Beschreibung haben, die sagt, wofür sie da ist. Sie erscheint als Hinweis, wenn du mit der Maus über den Spaltenkopf fährst, und oben im Menü der Spalte.",
+    "details": {
+      "p1": "Im Menü des Spaltenkopfs wählst du „Beschreibung hinzufügen“ und schreibst ein, zwei Sätze, etwa was in „Zusammenfassung“ stehen soll. Ein kleines Info-Zeichen neben dem Namen zeigt, dass es eine Beschreibung gibt. Leerst du das Feld, ist sie wieder weg.",
+      "p2": "Ein Agent liest die Beschreibungen mit exo_database_schema und setzt sie mit exo_database_property_create oder exo_database_property_update (description), sodass er weiß, was eine Spalte meint, bevor er sie füllt."
+    },
+    "where": "Im Menü des Spaltenkopfs: „Beschreibung hinzufügen“."
+  },
   "zeilen-auswaehlen-und-bearbeiten": {
     "title": "Zeilen auswählen, duplizieren und gemeinsam ändern",
     "summary": "Fährst du in einer Tabelle über eine Zeile, erscheinen links ein Griff und ein Kästchen. Der Griff öffnet ein Menü mit Öffnen, Duplizieren, Link kopieren, Verschieben und Papierkorb. Mit den Kästchen wählst du mehrere Zeilen aus und setzt für alle auf einmal eine Eigenschaft, duplizierst sie oder legst sie in den Papierkorb.",

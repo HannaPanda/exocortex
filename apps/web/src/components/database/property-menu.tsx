@@ -3,6 +3,7 @@
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
+  InfoIcon,
   MoreVerticalIcon,
   PlusIcon,
   SettingsIcon,
@@ -48,10 +49,8 @@ import {
   useCreateDatabasePropertyOption,
   useDeleteDatabaseProperty,
   useDeleteDatabasePropertyOption,
-  useReorderDatabaseProperty,
   useUpdateDatabaseProperty,
   useUpdateDatabasePropertyOption,
-  useUpdateDatabaseView,
 } from '@/lib/api/database-queries';
 
 import { type AiFillControls } from './ai-fill';
@@ -64,6 +63,12 @@ import {
   PropertyConfigErrorMessage,
 } from './property-config-editor';
 import {
+  PropertyDescriptionMark,
+  PropertyDescriptionMenuText,
+  PropertyDescriptionPopover,
+  WithPropertyDescription,
+} from './property-description';
+import {
   CONFIGURED_PROPERTY_TYPE_SET,
   OPTION_COLOR_BG_CLASS,
   OPTION_COLOR_TEXT_CLASS,
@@ -72,12 +77,7 @@ import {
   useOptionColorLabel,
   usePropertyTypeLabel,
 } from './property-types';
-import {
-  columnMoveAfter,
-  hasOwnColumnOrder,
-  moveColumnInView,
-  type MoveDirection,
-} from './table-columns';
+import { useColumnMove } from './use-column-move';
 
 interface PropertyMenuProps {
   documentId: string;
@@ -114,6 +114,7 @@ export function PropertyMenu({
   const [editingDateFormat, setEditingDateFormat] = React.useState(false);
   const [editingUniqueId, setEditingUniqueId] = React.useState(false);
   const [editingConfig, setEditingConfig] = React.useState(false);
+  const [editingDescription, setEditingDescription] = React.useState(false);
   const [confirmingDelete, setConfirmingDelete] = React.useState(false);
   const [name, setName] = React.useState(property.name);
 
@@ -133,42 +134,65 @@ export function PropertyMenu({
     />
   ) : null;
 
+  // What the column is for (issue #341): the header's tooltip, and the first
+  // line of its menu, which is where a touch screen reads it.
+  const description = property.description ?? null;
+  const descriptionMark =
+    description === null ? null : <PropertyDescriptionMark propertyId={property.id} />;
+
   if (readOnly) {
     return (
-      <span
-        className="flex min-w-0 items-center gap-1 truncate text-xs font-medium text-muted-foreground"
-        title={typeLabel(property.type)}
-      >
-        <span className="truncate">{property.name}</span>
-        {aiMarker}
-        <ColumnSortIndicator sorts={sort.sorts} columnKey={property.id} />
-      </span>
+      <WithPropertyDescription description={description} propertyId={property.id}>
+        <span
+          className="flex min-w-0 items-center gap-1 truncate text-xs font-medium text-muted-foreground"
+          title={description === null ? typeLabel(property.type) : undefined}
+        >
+          <span className="truncate">{property.name}</span>
+          {aiMarker}
+          {descriptionMark}
+          <ColumnSortIndicator sorts={sort.sorts} columnKey={property.id} />
+        </span>
+      </WithPropertyDescription>
     );
   }
+
+  const trigger = (
+    <DropdownMenuTrigger
+      render={
+        <button
+          type="button"
+          className="flex min-w-0 flex-1 items-center justify-between gap-1 rounded-sm px-1 py-0.5 hover:bg-accent"
+          data-testid={`property-menu-${property.id}`}
+        >
+          <span className="flex min-w-0 items-center gap-1">
+            <span className="truncate">{property.name}</span>
+            {aiMarker}
+            {descriptionMark}
+            <ColumnSortIndicator sorts={sort.sorts} columnKey={property.id} />
+          </span>
+          <MoreVerticalIcon className="size-3.5 shrink-0 text-muted-foreground" />
+        </button>
+      }
+    />
+  );
 
   return (
     <>
       <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <button
-              type="button"
-              className="flex min-w-0 flex-1 items-center justify-between gap-1 rounded-sm px-1 py-0.5 hover:bg-accent"
-              data-testid={`property-menu-${property.id}`}
-            >
-              <span className="flex min-w-0 items-center gap-1">
-                <span className="truncate">{property.name}</span>
-                {aiMarker}
-                <ColumnSortIndicator sorts={sort.sorts} columnKey={property.id} />
-              </span>
-              <MoreVerticalIcon className="size-3.5 shrink-0 text-muted-foreground" />
-            </button>
-          }
-        />
+        <WithPropertyDescription description={description} propertyId={property.id}>
+          {trigger}
+        </WithPropertyDescription>
         <DropdownMenuContent align="start">
+          <PropertyDescriptionMenuText description={description} propertyId={property.id} />
           <ColumnSortItems controls={sort} columnKey={property.id} />
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setRenaming(true)}>{t('rename')}</DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() => setEditingDescription(true)}
+            data-testid={`property-description-edit-${property.id}`}
+          >
+            <InfoIcon /> {t(description === null ? 'addDescription' : 'editDescription')}
+          </DropdownMenuItem>
           <DropdownMenuItem
             disabled={!move.can(property.id, 'left')}
             onClick={() => move.run(property.id, 'left')}
@@ -263,6 +287,13 @@ export function PropertyMenu({
         </PopoverContent>
       </Popover>
 
+      <PropertyDescriptionPopover
+        documentId={documentId}
+        property={property}
+        open={editingDescription}
+        onOpenChange={setEditingDescription}
+      />
+
       <Popover open={managingOptions} onOpenChange={setManagingOptions}>
         {/* Opened programmatically from the dropdown menu above, never clicked
             directly: a plain span anchor, so `nativeButton={false}` tells Base UI
@@ -330,41 +361,6 @@ export function PropertyMenu({
       </Dialog>
     </>
   );
-}
-
-/**
- * Moving a column one step, through whichever order actually decides this view.
- *
- * Two routes, one gesture: a view that has its own column order (hiding a
- * column writes one) is rewritten in place, and a view that has none follows
- * the database's property order, so the property itself moves. Picking the
- * wrong one of the two is not a failure anybody would see -- the click would
- * simply do nothing -- which is why the choice is made here and not by the
- * reader.
- */
-function useColumnMove(documentId: string, view: DatabaseView, columns: DatabaseProperty[]) {
-  const reorderProperty = useReorderDatabaseProperty(documentId);
-  const updateView = useUpdateDatabaseView(documentId);
-  const ownOrder = hasOwnColumnOrder(view);
-
-  const can = (propertyId: string, direction: MoveDirection): boolean =>
-    ownOrder
-      ? moveColumnInView(view, columns, propertyId, direction) !== null
-      : columnMoveAfter(columns, propertyId, direction) !== null;
-
-  const run = (propertyId: string, direction: MoveDirection): void => {
-    if (ownOrder) {
-      const visibleProperties = moveColumnInView(view, columns, propertyId, direction);
-      if (visibleProperties === null) return;
-      updateView.mutate({ viewId: view.id, request: { config: { visibleProperties } } });
-      return;
-    }
-    const target = columnMoveAfter(columns, propertyId, direction);
-    if (target === null) return;
-    reorderProperty.mutate({ propertyId, request: target });
-  };
-
-  return { can, run };
 }
 
 /**

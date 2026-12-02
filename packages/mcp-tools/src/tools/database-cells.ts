@@ -158,7 +158,9 @@ export function describeProperty(p: DatabaseProperty): string {
       ? ''
       : `, KI-Anweisung: ${p.ai.preset}, automatisch: ${p.ai.autoFill}`;
   const options = p.options.length === 0 ? '' : `, Optionen: ${describeOptions(p)}`;
-  return `- ${p.name} (${p.type}, id: ${p.id})${uniqueId}${options}${ai}`;
+  const description =
+    p.description === null || p.description === undefined ? '' : `, Beschreibung: ${p.description}`;
+  return `- ${p.name} (${p.type}, id: ${p.id})${uniqueId}${options}${ai}${description}`;
 }
 
 /** A choice column's options in their order, with the id a write needs. */

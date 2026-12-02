@@ -539,6 +539,15 @@
     },
     "where": "En la vista de tabla, haz clic en el encabezado de la columna."
   },
+  "datenbank-beschreibungen": {
+    "title": "Descripción de columnas",
+    "summary": "Una columna puede tener una descripción que explique para qué sirve. Aparece como sugerencia al pasar el cursor sobre el encabezado de la columna y en la parte superior de su menú.",
+    "details": {
+      "p1": "En el menú del encabezado de la columna, selecciona «Añadir descripción» y escribe una o dos frases, por ejemplo, qué debe contener «Resumen». Un pequeño icono de información junto al nombre indica que hay una descripción. Si vacías el campo, desaparecerá.",
+      "p2": "Un agente lee las descripciones con exo_database_schema y las define con exo_database_property_create o exo_database_property_update (description), de modo que sabe qué significa una columna antes de rellenarla."
+    },
+    "where": "En el menú del encabezado de la columna: «Añadir descripción»."
+  },
   "zeilen-auswaehlen-und-bearbeiten": {
     "title": "Seleccionar, duplicar y modificar filas de forma conjunta",
     "summary": "Al pasar el cursor sobre una fila en una tabla, aparecen a la izquierda un controlador y una casilla. El controlador abre un menú con Abrir, Duplicar, Copiar enlace, Mover y Papelera. Con las casillas seleccionas varias filas y defines una propiedad para todas a la vez, las duplicas o las envías a la papelera.",

@@ -539,6 +539,15 @@
     },
     "where": "Click the column header in the table view."
   },
+  "datenbank-beschreibungen": {
+    "title": "Descriptions for columns",
+    "summary": "A column can have a description explaining what it is for. It appears as a tooltip when you hover over the column header, and at the top of the column’s menu.",
+    "details": {
+      "p1": "In the column header menu, choose “Add description” and write a sentence or two, such as what belongs in “Summary”. A small info icon next to the name shows that a description exists. If you clear the field, it is removed.",
+      "p2": "An agent reads the descriptions with exo_database_schema and sets them with exo_database_property_create or exo_database_property_update (description), so it knows what a column means before filling it."
+    },
+    "where": "In the column header menu: “Add description”."
+  },
   "zeilen-auswaehlen-und-bearbeiten": {
     "title": "Select, duplicate, and bulk edit rows",
     "summary": "When you hover over a row in a table, a handle and a checkbox appear on the left. The handle opens a menu with Open, Duplicate, Copy link, Move, and Trash. With the checkboxes, you select multiple rows to set a property for all of them at once, duplicate them, or move them to the trash.",

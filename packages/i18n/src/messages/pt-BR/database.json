@@ -220,6 +220,10 @@
     "numberedName": "{name} {number}"
   },
   "propertyMenu": {
+    "addDescription": "Adicionar descrição",
+    "editDescription": "Editar descrição",
+    "descriptionLabel": "Para que serve esta coluna?",
+    "descriptionPlaceholder": "ex.: Breve resumo do documento em duas frases",
     "uniqueIdSettings": "Prefixo e número",
     "uniqueIdPrefix": "Prefixo",
     "uniqueIdPrefixPlaceholder": "ex.: DA",

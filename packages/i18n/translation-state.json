@@ -6672,6 +6672,10 @@
       "source": "4b9c780583cf6c09",
       "output": "4522f544cd8a7417"
     },
+    "database.propertyMenu.addDescription": {
+      "source": "a996e84f64489131",
+      "output": "99613497a305e67c"
+    },
     "database.propertyMenu.addOption": {
       "source": "f95c8f4fc95f757c",
       "output": "ffbcabd155ad0e68"
@@ -6727,6 +6731,18 @@
     "database.propertyMenu.deleteTitle": {
       "source": "0bdd38ceb8950f4d",
       "output": "ee61b9551decab79"
+    },
+    "database.propertyMenu.descriptionLabel": {
+      "source": "06edaedf0b2482d1",
+      "output": "7a52dd08a528f75c"
+    },
+    "database.propertyMenu.descriptionPlaceholder": {
+      "source": "3b442b0b7ac2ef44",
+      "output": "51c6a0cfcfb530bd"
+    },
+    "database.propertyMenu.editDescription": {
+      "source": "e6bb545e88477652",
+      "output": "3495f1b0ea9d5ce1"
     },
     "database.propertyMenu.includeTime": {
       "source": "317f0a69e9cc6367",
@@ -14303,6 +14319,26 @@
     "features.datenbank-ansichten.where": {
       "source": "eb9752b4090c7a01",
       "output": "f502ff890a38de4a"
+    },
+    "features.datenbank-beschreibungen.details.p1": {
+      "source": "1d91858ecd272ecb",
+      "output": "919a422d60881308"
+    },
+    "features.datenbank-beschreibungen.details.p2": {
+      "source": "437a18e3c51a91cc",
+      "output": "f37ea062567b7256"
+    },
+    "features.datenbank-beschreibungen.summary": {
+      "source": "fc37883024eec075",
+      "output": "0514ef5baa3a4cfb"
+    },
+    "features.datenbank-beschreibungen.title": {
+      "source": "c6e1fe9f80c038b2",
+      "output": "e60242abf5242d87"
+    },
+    "features.datenbank-beschreibungen.where": {
+      "source": "7baff02a3eee2df0",
+      "output": "516054e5a9392ae0"
     },
     "features.datenbank-dateien.details.p1": {
       "source": "f677e5ccd43b4ce2",
@@ -34818,6 +34854,10 @@
       "source": "4b9c780583cf6c09",
       "output": "030871c1cefdebde"
     },
+    "database.propertyMenu.addDescription": {
+      "source": "a996e84f64489131",
+      "output": "ce3c07db32731434"
+    },
     "database.propertyMenu.addOption": {
       "source": "f95c8f4fc95f757c",
       "output": "7dd7985291ca12fc"
@@ -34873,6 +34913,18 @@
     "database.propertyMenu.deleteTitle": {
       "source": "0bdd38ceb8950f4d",
       "output": "0270d5f7cf208171"
+    },
+    "database.propertyMenu.descriptionLabel": {
+      "source": "06edaedf0b2482d1",
+      "output": "312e19256c630d62"
+    },
+    "database.propertyMenu.descriptionPlaceholder": {
+      "source": "3b442b0b7ac2ef44",
+      "output": "7d2dbe3aa0e096c1"
+    },
+    "database.propertyMenu.editDescription": {
+      "source": "e6bb545e88477652",
+      "output": "337c8785c24a13fd"
     },
     "database.propertyMenu.includeTime": {
       "source": "317f0a69e9cc6367",
@@ -42449,6 +42501,26 @@
     "features.datenbank-ansichten.where": {
       "source": "eb9752b4090c7a01",
       "output": "c844036035bbe030"
+    },
+    "features.datenbank-beschreibungen.details.p1": {
+      "source": "1d91858ecd272ecb",
+      "output": "72c79521f4a18bff"
+    },
+    "features.datenbank-beschreibungen.details.p2": {
+      "source": "437a18e3c51a91cc",
+      "output": "5f28c200d1b05aa5"
+    },
+    "features.datenbank-beschreibungen.summary": {
+      "source": "fc37883024eec075",
+      "output": "f2f15fc54b82b185"
+    },
+    "features.datenbank-beschreibungen.title": {
+      "source": "c6e1fe9f80c038b2",
+      "output": "2cbb50d40c85feb1"
+    },
+    "features.datenbank-beschreibungen.where": {
+      "source": "7baff02a3eee2df0",
+      "output": "9aab49b98e049345"
     },
     "features.datenbank-dateien.details.p1": {
       "source": "f677e5ccd43b4ce2",
@@ -62964,6 +63036,10 @@
       "source": "4b9c780583cf6c09",
       "output": "0cb95795cfc54a21"
     },
+    "database.propertyMenu.addDescription": {
+      "source": "a996e84f64489131",
+      "output": "07b9c632d9dcc7c1"
+    },
     "database.propertyMenu.addOption": {
       "source": "f95c8f4fc95f757c",
       "output": "fe53de84368498d3"
@@ -63019,6 +63095,18 @@
     "database.propertyMenu.deleteTitle": {
       "source": "0bdd38ceb8950f4d",
       "output": "6e19d3e4ce450f2a"
+    },
+    "database.propertyMenu.descriptionLabel": {
+      "source": "06edaedf0b2482d1",
+      "output": "9c671242838dcae6"
+    },
+    "database.propertyMenu.descriptionPlaceholder": {
+      "source": "3b442b0b7ac2ef44",
+      "output": "d02743429a149a47"
+    },
+    "database.propertyMenu.editDescription": {
+      "source": "e6bb545e88477652",
+      "output": "0d7f141c20c51d72"
     },
     "database.propertyMenu.includeTime": {
       "source": "317f0a69e9cc6367",
@@ -70595,6 +70683,26 @@
     "features.datenbank-ansichten.where": {
       "source": "eb9752b4090c7a01",
       "output": "2b31ab4be8c99cd4"
+    },
+    "features.datenbank-beschreibungen.details.p1": {
+      "source": "1d91858ecd272ecb",
+      "output": "8eb01a999a26d5ae"
+    },
+    "features.datenbank-beschreibungen.details.p2": {
+      "source": "437a18e3c51a91cc",
+      "output": "667a77031c302faf"
+    },
+    "features.datenbank-beschreibungen.summary": {
+      "source": "fc37883024eec075",
+      "output": "f23919b838842582"
+    },
+    "features.datenbank-beschreibungen.title": {
+      "source": "c6e1fe9f80c038b2",
+      "output": "50d8a3072e7db2d1"
+    },
+    "features.datenbank-beschreibungen.where": {
+      "source": "7baff02a3eee2df0",
+      "output": "17cc53d24eea502d"
     },
     "features.datenbank-dateien.details.p1": {
       "source": "f677e5ccd43b4ce2",
@@ -91110,6 +91218,10 @@
       "source": "4b9c780583cf6c09",
       "output": "ab48efbff0739839"
     },
+    "database.propertyMenu.addDescription": {
+      "source": "a996e84f64489131",
+      "output": "b78f2b57bcf35364"
+    },
     "database.propertyMenu.addOption": {
       "source": "f95c8f4fc95f757c",
       "output": "0c9b551b15a6111e"
@@ -91165,6 +91277,18 @@
     "database.propertyMenu.deleteTitle": {
       "source": "0bdd38ceb8950f4d",
       "output": "98c7469a50ec1a20"
+    },
+    "database.propertyMenu.descriptionLabel": {
+      "source": "06edaedf0b2482d1",
+      "output": "3be2bbbf88405b14"
+    },
+    "database.propertyMenu.descriptionPlaceholder": {
+      "source": "3b442b0b7ac2ef44",
+      "output": "48b4e2a46d2fbaee"
+    },
+    "database.propertyMenu.editDescription": {
+      "source": "e6bb545e88477652",
+      "output": "1fb81c0ba33fd4bc"
     },
     "database.propertyMenu.includeTime": {
       "source": "317f0a69e9cc6367",
@@ -98741,6 +98865,26 @@
     "features.datenbank-ansichten.where": {
       "source": "eb9752b4090c7a01",
       "output": "39f397bcc0dadad1"
+    },
+    "features.datenbank-beschreibungen.details.p1": {
+      "source": "1d91858ecd272ecb",
+      "output": "6a95406ada0af202"
+    },
+    "features.datenbank-beschreibungen.details.p2": {
+      "source": "437a18e3c51a91cc",
+      "output": "3b6ca23bd95569db"
+    },
+    "features.datenbank-beschreibungen.summary": {
+      "source": "fc37883024eec075",
+      "output": "b779eb54b88e4b02"
+    },
+    "features.datenbank-beschreibungen.title": {
+      "source": "c6e1fe9f80c038b2",
+      "output": "dd3eaab21ab5995d"
+    },
+    "features.datenbank-beschreibungen.where": {
+      "source": "7baff02a3eee2df0",
+      "output": "32679e3361f2fff3"
     },
     "features.datenbank-dateien.details.p1": {
       "source": "f677e5ccd43b4ce2",
@@ -119256,6 +119400,10 @@
       "source": "4b9c780583cf6c09",
       "output": "032418ffe209e0fb"
     },
+    "database.propertyMenu.addDescription": {
+      "source": "a996e84f64489131",
+      "output": "b0adcd2a870edc91"
+    },
     "database.propertyMenu.addOption": {
       "source": "f95c8f4fc95f757c",
       "output": "afd62fd4cc4eb5aa"
@@ -119311,6 +119459,18 @@
     "database.propertyMenu.deleteTitle": {
       "source": "0bdd38ceb8950f4d",
       "output": "6668026b67109094"
+    },
+    "database.propertyMenu.descriptionLabel": {
+      "source": "06edaedf0b2482d1",
+      "output": "5024011f8e2c3b1b"
+    },
+    "database.propertyMenu.descriptionPlaceholder": {
+      "source": "3b442b0b7ac2ef44",
+      "output": "775d9b48476e51b3"
+    },
+    "database.propertyMenu.editDescription": {
+      "source": "e6bb545e88477652",
+      "output": "41df7b224862c6a2"
     },
     "database.propertyMenu.includeTime": {
       "source": "317f0a69e9cc6367",
@@ -126887,6 +127047,26 @@
     "features.datenbank-ansichten.where": {
       "source": "eb9752b4090c7a01",
       "output": "73c3b7a2ab34a3c8"
+    },
+    "features.datenbank-beschreibungen.details.p1": {
+      "source": "1d91858ecd272ecb",
+      "output": "dc9e8e908e9adcf6"
+    },
+    "features.datenbank-beschreibungen.details.p2": {
+      "source": "437a18e3c51a91cc",
+      "output": "c0b2604b3f997d28"
+    },
+    "features.datenbank-beschreibungen.summary": {
+      "source": "fc37883024eec075",
+      "output": "44ce74f70c50b977"
+    },
+    "features.datenbank-beschreibungen.title": {
+      "source": "c6e1fe9f80c038b2",
+      "output": "c3fcd1a7223571d5"
+    },
+    "features.datenbank-beschreibungen.where": {
+      "source": "7baff02a3eee2df0",
+      "output": "83402ee3b7e00d22"
     },
     "features.datenbank-dateien.details.p1": {
       "source": "f677e5ccd43b4ce2",
@@ -147402,6 +147582,10 @@
       "source": "4b9c780583cf6c09",
       "output": "9c890c7ea459deed"
     },
+    "database.propertyMenu.addDescription": {
+      "source": "a996e84f64489131",
+      "output": "ca6d4e30fe9c5d2a"
+    },
     "database.propertyMenu.addOption": {
       "source": "f95c8f4fc95f757c",
       "output": "505b5ded059fe76d"
@@ -147457,6 +147641,18 @@
     "database.propertyMenu.deleteTitle": {
       "source": "0bdd38ceb8950f4d",
       "output": "9ac621c5da8e3c85"
+    },
+    "database.propertyMenu.descriptionLabel": {
+      "source": "06edaedf0b2482d1",
+      "output": "0c0bd2b87520357e"
+    },
+    "database.propertyMenu.descriptionPlaceholder": {
+      "source": "3b442b0b7ac2ef44",
+      "output": "bb2aae7df48e8e51"
+    },
+    "database.propertyMenu.editDescription": {
+      "source": "e6bb545e88477652",
+      "output": "f90ac15856213731"
     },
     "database.propertyMenu.includeTime": {
       "source": "317f0a69e9cc6367",
@@ -155033,6 +155229,26 @@
     "features.datenbank-ansichten.where": {
       "source": "eb9752b4090c7a01",
       "output": "d2678b6a436b504d"
+    },
+    "features.datenbank-beschreibungen.details.p1": {
+      "source": "1d91858ecd272ecb",
+      "output": "de8cef7332372a25"
+    },
+    "features.datenbank-beschreibungen.details.p2": {
+      "source": "437a18e3c51a91cc",
+      "output": "83ed54e2a753f35e"
+    },
+    "features.datenbank-beschreibungen.summary": {
+      "source": "fc37883024eec075",
+      "output": "c213a66a890661ca"
+    },
+    "features.datenbank-beschreibungen.title": {
+      "source": "c6e1fe9f80c038b2",
+      "output": "33f43f181c26cff1"
+    },
+    "features.datenbank-beschreibungen.where": {
+      "source": "7baff02a3eee2df0",
+      "output": "a66d898dc5bd26f0"
     },
     "features.datenbank-dateien.details.p1": {
       "source": "f677e5ccd43b4ce2",
@@ -175548,6 +175764,10 @@
       "source": "4b9c780583cf6c09",
       "output": "d91005559b8ca2a2"
     },
+    "database.propertyMenu.addDescription": {
+      "source": "a996e84f64489131",
+      "output": "653ac5de0602b64c"
+    },
     "database.propertyMenu.addOption": {
       "source": "f95c8f4fc95f757c",
       "output": "a3c8b441e95771f6"
@@ -175603,6 +175823,18 @@
     "database.propertyMenu.deleteTitle": {
       "source": "0bdd38ceb8950f4d",
       "output": "1098c9130ec05d54"
+    },
+    "database.propertyMenu.descriptionLabel": {
+      "source": "06edaedf0b2482d1",
+      "output": "266fc53207667e16"
+    },
+    "database.propertyMenu.descriptionPlaceholder": {
+      "source": "3b442b0b7ac2ef44",
+      "output": "4bcade2aabb3a026"
+    },
+    "database.propertyMenu.editDescription": {
+      "source": "e6bb545e88477652",
+      "output": "159aaef9934519b9"
     },
     "database.propertyMenu.includeTime": {
       "source": "317f0a69e9cc6367",
@@ -183179,6 +183411,26 @@
     "features.datenbank-ansichten.where": {
       "source": "eb9752b4090c7a01",
       "output": "fbda716d7cc06740"
+    },
+    "features.datenbank-beschreibungen.details.p1": {
+      "source": "1d91858ecd272ecb",
+      "output": "f81cf08f1ccac3eb"
+    },
+    "features.datenbank-beschreibungen.details.p2": {
+      "source": "437a18e3c51a91cc",
+      "output": "11a88ad9d3a005df"
+    },
+    "features.datenbank-beschreibungen.summary": {
+      "source": "fc37883024eec075",
+      "output": "9c5b496ae1892095"
+    },
+    "features.datenbank-beschreibungen.title": {
+      "source": "c6e1fe9f80c038b2",
+      "output": "6e38fcb025b0082a"
+    },
+    "features.datenbank-beschreibungen.where": {
+      "source": "7baff02a3eee2df0",
+      "output": "65ea445adb1cdd36"
     },
     "features.datenbank-dateien.details.p1": {
       "source": "f677e5ccd43b4ce2",

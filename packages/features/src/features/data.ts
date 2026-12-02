@@ -33,6 +33,13 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
     ],
   }),
   defineFeature({
+    id: 'datenbank-beschreibungen',
+    area: 'datenbanken',
+    since: '2026-12-02',
+    references: ['#341'],
+    ui: {},
+  }),
+  defineFeature({
     id: 'zeilen-auswaehlen-und-bearbeiten',
     area: 'datenbanken',
     since: '2026-11-27',

@@ -268,6 +268,16 @@ export function parseUniqueIdQuery(query: string): { prefix: string; value: numb
   return { prefix: prefix.toLowerCase(), value: Number(match[2]) };
 }
 
+/**
+ * What a column is for (issue #341): shown as the tooltip of its header and
+ * edited in its menu. Plain text, trimmed; an empty one is stored as none.
+ */
+export const DATABASE_PROPERTY_DESCRIPTION_MAX = 1000;
+export const databasePropertyDescriptionSchema = z
+  .string()
+  .trim()
+  .max(DATABASE_PROPERTY_DESCRIPTION_MAX);
+
 export const databasePropertySchema = z.object({
   id: idSchema,
   documentId: idSchema,
@@ -275,6 +285,11 @@ export const databasePropertySchema = z.object({
   name: z.string().trim().min(1).max(100),
   orderKey: z.string(),
   config: z.record(z.string(), z.unknown()).nullable(),
+  /**
+   * What the column is for (issue #341), null when nobody wrote it. Absent
+   * where a property is answered by something older than the field.
+   */
+  description: z.string().nullable().optional(),
   options: z.array(databasePropertyOptionSchema),
   /**
    * The column's AI instruction (issue #237, ADR-099), null when it has none.
@@ -302,6 +317,8 @@ export const createDatabasePropertyRequestSchema = z.object({
    * those three carry their whole meaning in it.
    */
   config: z.record(z.string(), z.unknown()).nullable().optional(),
+  /** What the column is for (issue #341). Empty or null leaves it without one. */
+  description: databasePropertyDescriptionSchema.nullable().optional(),
   /**
    * SELECT and MULTI_SELECT only: the options the column starts with, in
    * order, created in the same transaction as the column (issue #340). Any
@@ -318,10 +335,14 @@ export const updateDatabasePropertyRequestSchema = z
   .object({
     name: z.string().trim().min(1).max(100).optional(),
     config: z.record(z.string(), z.unknown()).nullable().optional(),
+    /** Empty or null removes the description (issue #341). */
+    description: databasePropertyDescriptionSchema.nullable().optional(),
   })
-  .refine((value) => value.name !== undefined || value.config !== undefined, {
-    message: 'At least one of "name" or "config" must be provided',
-  });
+  .refine(
+    (value) =>
+      value.name !== undefined || value.config !== undefined || value.description !== undefined,
+    { message: 'At least one of "name", "config" or "description" must be provided' },
+  );
 export type UpdateDatabasePropertyRequest = z.infer<typeof updateDatabasePropertyRequestSchema>;
 
 export const reorderDatabasePropertyRequestSchema = z.object({

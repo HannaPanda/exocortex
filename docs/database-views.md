@@ -337,6 +337,19 @@ neighbours. The pinned title cell is opaque in every state, hover and an open
 cell menu included, with the row's tint mixed into the page colour, because
 the columns scroll underneath it.
 
+## Describing a column and the database (issue #341)
+
+A column carries an optional `description` on `database_property` (plain
+text, trimmed, at most `DATABASE_PROPERTY_DESCRIPTION_MAX` characters; an
+empty one is stored as `NULL`). The header shows a small info mark beside
+the name, the description as a `Tooltip` composed onto the same button as
+the column menu's trigger (hover and focus show it, a click still opens the
+menu), and again as the first line of the menu, which is where a touch
+screen reads it; "Beschreibung hinzufügen/bearbeiten" in the menu edits it.
+Agents set it with `description` on `exo_database_property_create`,
+`exo_database_property_update` and the columns of `exo_database_create`, and
+read it in `exo_database_schema`.
+
 ## A row's page header
 
 A row opened as a page shows its values under its title (issue #254,

@@ -82,6 +82,13 @@ function toOptionResponse(option: OptionRow): DatabasePropertyOption {
   };
 }
 
+/** An empty description is no description (issue #341). */
+function storedDescription(description: string | null | undefined): string | null {
+  return description === undefined || description === null || description === ''
+    ? null
+    : description;
+}
+
 function toResponse(row: PropertyWithOptions): DatabaseProperty {
   return {
     id: row.id,
@@ -90,6 +97,7 @@ function toResponse(row: PropertyWithOptions): DatabaseProperty {
     name: row.name,
     orderKey: row.orderKey,
     config: row.config as Record<string, unknown> | null,
+    description: row.description,
     options: row.options
       .slice()
       .sort((a, b) => (a.orderKey < b.orderKey ? -1 : 1))
@@ -201,6 +209,7 @@ export class DatabasePropertiesService {
       type: input.request.type,
       name: input.request.name,
       orderKey,
+      description: storedDescription(input.request.description),
       ...(config === null ? {} : { config: config as Prisma.InputJsonValue }),
       ...(optionRows.length === 0 ? {} : { options: { create: optionRows } }),
     };
@@ -306,6 +315,9 @@ export class DatabasePropertiesService {
         where: { id: input.propertyId },
         data: {
           ...(input.request.name === undefined ? {} : { name: input.request.name }),
+          ...(input.request.description === undefined
+            ? {}
+            : { description: storedDescription(input.request.description) }),
           ...(input.request.config === undefined
             ? {}
             : {

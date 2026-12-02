@@ -1605,6 +1605,9 @@ model DatabaseProperty {
   /// SELECT/MULTI_SELECT options — those are DatabasePropertyOption rows so
   /// renaming an option never rewrites every row's value.
   config       Json?
+  /// What the column is for, in the words of whoever set it up (issue #341).
+  /// Shown as the header's tooltip; null when nobody wrote one.
+  description  String?
   /// UNIQUE_ID only (issue #339): the number the next row gets. Advanced by
   /// the trigger `document_assign_unique_ids` and by an import naming its own
   /// number, always with an UPDATE that holds this row, so two rows created
