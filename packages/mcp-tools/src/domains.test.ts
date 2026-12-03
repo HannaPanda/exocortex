@@ -115,6 +115,7 @@ describe('toolOfferNote', () => {
     expect(note).toContain('- attachments: ');
     expect(note).toContain('exo_toolbox (domain: <Bereich>)');
     expect(note).toContain('bevor du es mit einem Werkzeug nachgesehen hast');
+    expect(note).toContain('ist das deine Antwort');
   });
 
   it('says nothing when nothing is left to open', () => {

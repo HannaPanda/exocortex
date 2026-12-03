@@ -26,6 +26,11 @@ export interface LedgerVerdict {
    * arguments and got the same answer, this call included. 0 for a read.
    */
   sameWrites: number;
+  /**
+   * For a search that answered something new: how many searches this run has
+   * made, this one included. 0 for every other call.
+   */
+  searches: number;
 }
 
 /**
@@ -38,6 +43,30 @@ export interface LedgerVerdict {
  * twice more.
  */
 export const WRITE_REPEAT_HINT_AT = 2;
+
+/**
+ * The tools that look for something rather than read something named
+ * (issue #216). A run that asks them over and over in different words is
+ * looking for a thing that is not there, and ADR-059's comparison of answers
+ * never sees it, because every reworded search answers differently.
+ */
+export const SEARCH_TOOLS: ReadonlySet<string> = new Set([
+  'exo_search',
+  'exo_chat_search',
+  'exo_context_compile',
+]);
+
+/**
+ * The search at which the run is told to answer with what it has (issue
+ * #216). Whether a search found something *relevant* cannot be judged from
+ * its answer: a semantic search always returns its nearest pages, so "no new
+ * hit" would almost never be true. The count is the signal that can be read.
+ * Four, because the runs that named this answered well after one or two
+ * searches and went on to eight or more when they did not stop by the third;
+ * a research run that has a reason to search on still can, the hint is
+ * appended and refuses nothing.
+ */
+export const SEARCH_STREAK_HINT_AT = 4;
 
 interface AnsweredCall {
   call: number;
@@ -73,6 +102,7 @@ export class ToolCallLedger {
   private readonly writes = new Map<string, { hash: string; times: number }>();
   private readonly counters = new Map<string, Counter>();
   private callCount = 0;
+  private searchCount = 0;
 
   /**
    * Books one finished call and says whether its answer is one the run has.
@@ -103,23 +133,25 @@ export class ToolCallLedger {
     const hash = createHash('sha256').update(input.resultText).digest('hex');
 
     if (!input.comparable) {
-      if (input.write !== true) return { call, repeatOf: null, sameWrites: 0 };
+      if (input.write !== true) return { call, repeatOf: null, sameWrites: 0, searches: 0 };
       const before = this.writes.get(key);
       const times = before !== undefined && before.hash === hash ? before.times + 1 : 1;
       this.writes.set(key, { hash, times });
       if (times >= WRITE_REPEAT_HINT_AT) counter.repeats += 1;
-      return { call, repeatOf: null, sameWrites: times };
+      return { call, repeatOf: null, sameWrites: times, searches: 0 };
     }
 
     const earlier = this.answered.get(key);
     if (earlier !== undefined && earlier.hash === hash) {
       counter.repeats += 1;
-      return { call, repeatOf: earlier.call, sameWrites: 0 };
+      return { call, repeatOf: earlier.call, sameWrites: 0, searches: 0 };
     }
 
     this.answered.set(key, { call, hash });
     counter.chars += input.resultText.length;
-    return { call, repeatOf: null, sameWrites: 0 };
+    if (!SEARCH_TOOLS.has(input.name)) return { call, repeatOf: null, sameWrites: 0, searches: 0 };
+    this.searchCount += 1;
+    return { call, repeatOf: null, sameWrites: 0, searches: this.searchCount };
   }
 
   /** The most-used tools first, so the diagnosis leads with what the run spent itself on. */
@@ -204,6 +236,29 @@ export function writeRepeatHint(input: { name: string; times: number }): string 
     'Willst du eigentlich etwas anderes erreichen, nimm das Werkzeug dafür: eine Seite ' +
       'wegräumen exo_page_archive (Papierkorb), verschieben exo_page_move. Fehlt es in deinem ' +
       'Angebot, schaltet exo_toolbox den Bereich frei.',
+  ].join('\n');
+}
+
+/**
+ * What a search is told on top of its answer once the run has searched
+ * {@link SEARCH_STREAK_HINT_AT} times (issue #216).
+ *
+ * Appended, never instead, like the write hint: the answer may hold the one
+ * thing the run was looking for. The run that named this had been told by
+ * the list that owns the thing (`exo_workflow_list`: no workflows) and then
+ * searched pages, chats, tasks and evals in ever new words until the limit
+ * ended it without an answer. So the hint says what an empty list means and
+ * what to answer, and leaves one way on: a concrete lead the run has found.
+ */
+export function searchStreakHint(input: { searches: number }): string {
+  return [
+    `Hinweis: Das war die ${String(input.searches)}. Suche in diesem Lauf. Hat keine davon ` +
+      'gezeigt, wonach gefragt ist, gibt es es hier sehr wahrscheinlich nicht, und weitere ' +
+      'Suchen mit anderen Worten ändern das nicht.',
+    'Antworte jetzt: sag ehrlich, dass du es nicht gefunden hast, nenne, wo du nachgesehen ' +
+      'hast, und frag höchstens einmal nach, ob etwas anderes gemeint ist. Such nur weiter, ' +
+      'wenn ein Treffer dir einen konkreten neuen Anhaltspunkt gegeben hat (einen Titel, eine ' +
+      'Kennung), und lies dann genau den.',
   ].join('\n');
 }
 

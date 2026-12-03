@@ -37,6 +37,8 @@ import {
 import { describeToolImages, type ToolImageDescriber } from './tool-images';
 import {
   repeatHint,
+  SEARCH_STREAK_HINT_AT,
+  searchStreakHint,
   ToolCallLedger,
   type ToolCallTally,
   WRITE_REPEAT_HINT_AT,
@@ -410,6 +412,17 @@ function bookCall(
       ...result,
       text: `${result.text}\n\n${writeRepeatHint({ name, times: verdict.sameWrites })}`,
       repeated: true,
+    };
+  }
+  if (verdict.searches >= SEARCH_STREAK_HINT_AT) {
+    logger.info('Told a run that keeps searching to answer with what it has', {
+      tool: name,
+      call: verdict.call,
+      searches: verdict.searches,
+    });
+    return {
+      ...result,
+      text: `${result.text}\n\n${searchStreakHint({ searches: verdict.searches })}`,
     };
   }
   if (verdict.repeatOf === null) return result;

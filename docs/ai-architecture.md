@@ -771,6 +771,18 @@ same `exo_*` tool catalogue the external MCP server serves
   offer. A rename to the title a page already has is answered by the API as
   `unchanged` without writing anything, and `exo_page_rename` says so and
   names the archive (issue #217).
+- **A run that keeps searching is told to answer.** Reworded searches never
+  repeat an answer, so the comparison above cannot see them (issue #216). The
+  ledger numbers every successful call of `SEARCH_TOOLS` (`exo_search`,
+  `exo_chat_search`, `exo_context_compile`), and from the
+  `SEARCH_STREAK_HINT_AT`th (four) on, each answer carries `searchStreakHint`:
+  say honestly that it was not found and where the run looked, ask at most
+  once, search on only from a concrete lead. Appended, never instead, and
+  nothing is refused. Whether a search found something _relevant_ cannot be
+  read from its answer (a semantic search always returns its nearest pages),
+  so the count is the signal. The tool offer note carries the matching rule:
+  when the list that owns the thing (`exo_workflow_list`, say) answered
+  without it, that is the answer.
 - **The abort says what the run did.** The ledger also tallies calls,
   characters and repeats per tool, and `ai_tool_limit_exceeded` reads that
   tally out instead of restating the limit. The diagnosis is stored as facts,

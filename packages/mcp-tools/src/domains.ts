@@ -525,7 +525,7 @@ export function toolOfferNote(input: {
       'exo_toolbox (domain: <Bereich>) ab dem nächsten Schritt verfügbar:',
     ...input.closed.map((domain) => `- ${domain}: ${domainLabel(domain)}`),
     '',
-    'Zwei Regeln dazu:',
+    'Drei Regeln dazu:',
     '- Brauchst du eine Fähigkeit, für die dir kein passendes Werkzeug vorliegt (zum Beispiel ' +
       'archivieren, löschen, ein Bild ansehen, einen Vorschlag prüfen), schalte zuerst ihren ' +
       'Bereich mit exo_toolbox frei. Weiche nie auf ein Werkzeug aus, das etwas anderes tut, ' +
@@ -533,5 +533,13 @@ export function toolOfferNote(input: {
     '- Behaupte nie, etwas fehle, sei leer oder existiere nicht (kein Bild, nichts offen, keine ' +
       'Einträge), bevor du es mit einem Werkzeug nachgesehen hast. Fehlt dir das Werkzeug zum ' +
       'Nachsehen, schalte seinen Bereich frei und sieh dann nach.',
+    // Issue #216: told by exo_workflow_list that there are no workflows, a
+    // run searched pages, chats and tasks in new words until the limit ended
+    // it without an answer. The list that owns a thing is the answer to it.
+    '- Hat das Werkzeug, das für das Gesuchte zuständig ist, nachgesehen und es nicht ' +
+      'gefunden (eine leere Liste, kein Eintrag dieses Namens), ist das deine Antwort: sag, dass ' +
+      'es das hier nicht gibt, und nenne, wo du nachgesehen hast. Durchsuch dann nicht andere ' +
+      'Bereiche mit immer neuen Suchbegriffen; frag höchstens einmal nach, ob etwas anderes ' +
+      'gemeint ist.',
   ].join('\n');
 }

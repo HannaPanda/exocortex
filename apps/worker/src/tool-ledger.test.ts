@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import {
   describeToolLoop,
   repeatHint,
+  SEARCH_STREAK_HINT_AT,
+  searchStreakHint,
   ToolCallLedger,
   WRITE_REPEAT_HINT_AT,
   writeRepeatHint,
@@ -25,7 +27,7 @@ describe('ToolCallLedger', () => {
     book(ledger, 'exo_page_read', '{"documentId":"a"}', 'Eine Seite');
     const third = book(ledger, 'exo_search', '{"q":"Tumorambulanz"}', 'Ein Treffer');
 
-    expect(third).toEqual({ call: 3, repeatOf: 1, sameWrites: 0 });
+    expect(third).toEqual({ call: 3, repeatOf: 1, sameWrites: 0, searches: 0 });
   });
 
   it('lets the same question through once its answer has changed', () => {
@@ -109,6 +111,40 @@ describe('ToolCallLedger', () => {
       { name: 'exo_search', calls: 3, repeats: 1, chars: 300 },
       { name: 'exo_page_read', calls: 1, repeats: 0, chars: 50 },
     ]);
+  });
+});
+
+describe('search streak (#216)', () => {
+  it('numbers every search that answered something new, across the search tools', () => {
+    const ledger = new ToolCallLedger();
+    const counts = [
+      book(ledger, 'exo_search', '{"q":"Rechnungsablauf"}', 'Treffer A'),
+      book(ledger, 'exo_workflow_list', '{}', 'Dieser Arbeitsbereich hat noch keine Workflows.'),
+      book(ledger, 'exo_chat_search', '{"q":"Rechnung"}', 'Treffer B'),
+      book(ledger, 'exo_search', '{"q":"Rechnungsablauf"}', 'Treffer A'),
+      book(ledger, 'exo_context_compile', '{"q":"Rechnungen"}', 'Treffer C'),
+      book(ledger, 'exo_search', '{"q":"Invoice"}', 'Treffer D'),
+    ].map((verdict) => verdict.searches);
+
+    // The list is no search, and the repeat is answered by its own hint.
+    expect(counts).toEqual([1, 0, 2, 0, 3, SEARCH_STREAK_HINT_AT]);
+  });
+
+  it('does not count a failed search', () => {
+    const ledger = new ToolCallLedger();
+    const failed = book(ledger, 'exo_search', '{"q":"x"}', 'Fehler', false);
+    const next = book(ledger, 'exo_search', '{"q":"y"}', 'Treffer');
+
+    expect([failed.searches, next.searches]).toEqual([0, 1]);
+  });
+
+  it('tells the run to answer honestly and leaves one way on', () => {
+    const hint = searchStreakHint({ searches: 4 });
+
+    expect(hint).toContain('4. Suche');
+    expect(hint).toContain('nicht gefunden');
+    expect(hint).toContain('höchstens einmal nach');
+    expect(hint).toContain('konkreten neuen Anhaltspunkt');
   });
 });
 
