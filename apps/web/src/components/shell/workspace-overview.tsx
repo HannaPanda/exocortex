@@ -23,6 +23,7 @@ import type {
 import {
   AppPage,
   Button,
+  cn,
   EmptyState,
   ErrorState,
   Leader,
@@ -391,11 +392,15 @@ function WorkspaceOverviewBody({
     <div className="flex flex-col gap-10">
       {/* Two columns only when the second one has something in it. An empty
           column would leave the recency list stopping halfway across the page
-          while every rule below it runs the full width. */}
+          while every rule below it runs the full width. The one column of a
+          phone is `minmax(0,1fr)` rather than the implicit `auto`, which
+          widens to the longest title's row and pushed the whole list past
+          the right edge of a 360 px screen (issue #354). */}
       <div
-        className={
-          hasAttention ? 'grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]' : 'grid gap-10'
-        }
+        className={cn(
+          'grid grid-cols-[minmax(0,1fr)] gap-10',
+          hasAttention && 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]',
+        )}
       >
         <section className="flex flex-col gap-3" aria-labelledby="overview-recent">
           <SectionRule>

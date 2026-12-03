@@ -161,8 +161,10 @@ export function SavedQueryPage({ workspaceId, savedQueryId }: SavedQueryPageProp
 
   return (
     <AppPage maxWidth={pageWidth(previewOn)} className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-4">
-        <div>
+      {/* Wraps: on a phone the save button gets a line of its own instead
+          of being pressed against the screen's edge (issue #354). */}
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0">
           <h1 className="exocortex-page-title">{savedQuery?.name ?? t('title')}</h1>
           <p className="mt-1 max-w-measure text-sm text-muted-foreground">
             {savedQuery?.description ??

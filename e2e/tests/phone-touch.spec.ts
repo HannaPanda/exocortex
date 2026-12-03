@@ -39,6 +39,15 @@ interface HitTesting {
   document: { elementFromPoint: (x: number, y: number) => TaggedElement | null };
 }
 
+interface ScrollingElement {
+  scrollWidth: number;
+  clientWidth: number;
+}
+interface Scrolling {
+  document: { querySelectorAll: (selector: string) => Iterable<ScrollingElement> };
+  getComputedStyle: (element: ScrollingElement) => { overflowX: string };
+}
+
 /** Asserts the control lies wholly inside the viewport, left and right. */
 async function expectOnScreen(page: Page, control: Locator): Promise<void> {
   const box = await control.boundingBox();
@@ -120,4 +129,46 @@ test('the top bar answers a finger over 44 px while its buttons stay small', asy
       expect(hit, `${testId} answers at y = ${Math.round(y)}`).toBe(testId);
     }
   }
+});
+
+test('the start page does not scroll sideways under a long title', async ({ page, baseURL }) => {
+  await page.goto('/arbeitsbereich');
+  await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+  const workspaceId = workspaceIdFrom(page);
+  const response = await page.request.post(`/api/workspaces/${workspaceId}/documents`, {
+    headers: { origin: baseURL as string },
+    data: {
+      title: `Eine Seite mit einem recht langen Titel für die Startseite ${Date.now().toString(36)}`,
+      type: 'PAGE',
+    },
+  });
+  expect(response.ok(), await response.text()).toBe(true);
+  const { id } = (await response.json()) as { id: string };
+
+  await page.goto(`/arbeitsbereich/${workspaceId}`);
+  await expect(page.getByTestId(`overview-page-${id}`)).toBeVisible({ timeout: 30_000 });
+  const sideways = await page.evaluate(() => {
+    const browser = globalThis as unknown as Scrolling;
+    return Array.from(browser.document.querySelectorAll('*'))
+      .filter((element) => {
+        const overflow = browser.getComputedStyle(element).overflowX;
+        return (
+          (overflow === 'auto' || overflow === 'scroll') &&
+          element.scrollWidth > element.clientWidth + 1
+        );
+      })
+      .map((element) => `${element.scrollWidth}/${element.clientWidth}`);
+  });
+  expect(sideways, 'no container scrolls sideways').toEqual([]);
+});
+
+test('the search keeps its save button inside the page margin', async ({ page }) => {
+  await page.goto('/arbeitsbereich');
+  await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+  await page.goto(`/arbeitsbereich/${workspaceIdFrom(page)}/suche`);
+  const save = page.getByTestId('saved-query-save');
+  await expect(save).toBeVisible({ timeout: 30_000 });
+  const box = (await save.boundingBox())!;
+  // The page keeps a margin of 1.5rem on either side.
+  expect(box.x + box.width).toBeLessThanOrEqual(360 - 16);
 });
