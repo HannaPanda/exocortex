@@ -117,7 +117,7 @@ export const clipTool: AnyToolDefinition = defineTool({
   name: 'exo_clip',
   description:
     'Hebt eine Webseite auf: Adresse, Titel und der markierte Text werden zu einer gewöhnlichen ' +
-    'Seite im Eingang, mit der Herkunft in der ersten Zeile. Mit fetchPage: true wird die Seite ' +
+    'Seite im Eingang, mit der Herkunft in der ersten Zeile und dem Globus als Seitensymbol. Mit fetchPage: true wird die Seite ' +
     'zusätzlich im Browser geladen und ihr Text mitgeschrieben; nur öffentlich erreichbare ' +
     'http- und https-Adressen. Danach schreibt dieser Lauf nichts mehr, denn der Inhalt kommt ' +
     'aus dem Web: brauchst du nur die Adresse und deinen eigenen Text, nimm exo_capture mit ' +

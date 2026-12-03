@@ -92,3 +92,23 @@ call to use when only the address is wanted, which keeps a run writing.
   configuring anything.
 - An article that opens with its own headline loses it when the headline is the
   page's title, so the title is not on the page twice.
+
+## Addendum (issue #347): the icon of a clip
+
+A clipped page carries `lucide:globe` as its page icon, the same globe for every
+site (`CLIP_ICON` in `apps/api/src/inbox/clip.service.ts`), so a clip is told
+apart from a typed capture in the inbox and the tree.
+
+The site's own favicon was asked for and is deliberately not taken. A page icon
+is an emoji or a Lucide name (`documentIconSchema`), never a picture: a favicon
+would be a new kind of icon that every surface drawing one (tree, tabs, links,
+the palette, shares, exports) would have to learn to fetch, and that a copied
+page or a template would carry as a reference to another page's file. And it
+would undo the decision above that a clip without `fetchPage` makes no request
+at all. Picture icons are a product decision of their own, not a clipper
+detail.
+
+The bookmarklet has no icon in the bookmarks menu, and none can be given to it:
+a browser stores a bookmark's icon for the page it loaded, and a `javascript:`
+bookmark loads no page (Firefox excludes such addresses from its history and
+with it from its favicon store). What tells it apart is its name.

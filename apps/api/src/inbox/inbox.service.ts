@@ -89,12 +89,16 @@ export class InboxService {
    * The inbox is created on the first capture rather than with the workspace,
    * so a deployment that never captures anything never grows the page, and an
    * existing workspace needs no migration to gain one.
+   *
+   * `icon` is the caller's, not the request's: a clip marks its page as coming
+   * from the web (issue #347), a typed capture keeps the default page icon.
    */
   async capture(input: {
     workspaceId: string;
     userId: string;
     request: CaptureRequest;
     correlationId: string;
+    icon?: string;
   }): Promise<CaptureResponse> {
     const now = new Date();
     const note = buildCaptureNote(input.request, now);
@@ -104,7 +108,12 @@ export class InboxService {
     const created = await this.documents.create({
       workspaceId: input.workspaceId,
       userId: input.userId,
-      request: { type: 'PAGE', title: note.title, parentId: target.parent?.id ?? null },
+      request: {
+        type: 'PAGE',
+        title: note.title,
+        parentId: target.parent?.id ?? null,
+        ...(input.icon === undefined ? {} : { icon: input.icon }),
+      },
       correlationId: input.correlationId,
     });
 

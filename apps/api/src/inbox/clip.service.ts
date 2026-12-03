@@ -11,6 +11,20 @@ import { buildClipNote, MAX_ARTICLE_CHARS } from './clip-note';
 import { InboxService } from './inbox.service';
 
 /**
+ * The page icon of every clip (issue #347): a globe, the same symbol for every
+ * site.
+ *
+ * The site's own favicon was asked for and is deliberately not taken. A page
+ * icon is an emoji or a Lucide name (`documentIconSchema`), never a picture, so
+ * a favicon would need a new kind of icon that every surface drawing one
+ * (tree, tabs, links, palette, shares, exports) learns to fetch and that a
+ * copied page would carry as a reference to another page's file. And a clip
+ * without `fetchPage` makes no request at all (ADR-037); fetching the favicon
+ * would make every clip reach the web.
+ */
+export const CLIP_ICON = 'lucide:globe';
+
+/**
  * Clipping a web page (issue #72).
  *
  * Everything this service does is already built somewhere else, and that is the
@@ -47,6 +61,7 @@ export class ClipService {
       workspaceId: input.workspaceId,
       userId: input.userId,
       correlationId: input.correlationId,
+      icon: CLIP_ICON,
       request: {
         text: note.markdown,
         // The title is handed over rather than derived, so the provenance line
