@@ -122,7 +122,19 @@
     "allSymbolsLoading": "Alle symbolen worden geladen …",
     "remove": "Symbool verwijderen",
     "change": "Symbool wijzigen",
-    "add": "Symbool toevoegen"
+    "add": "Symbool toevoegen",
+    "suggest": "Voorstellen op basis van inhoud",
+    "suggesting": "Suggesties zoeken …",
+    "suggestedGroup": "Voorgestelde iconen",
+    "suggestedHint": "Passend bij de inhoud. Klik om het icoon in te stellen.",
+    "suggestFailed": {
+      "nothing_to_suggest": "De pagina heeft nog geen titel of tekst waaruit iets kan worden voorgesteld.",
+      "ai_unavailable": "Suggesties vereisen AI, en die is hier uitgeschakeld of heeft geen model.",
+      "provider_failed": "Het model heeft geen bruikbare suggestie opgeleverd. Probeer het nog eens.",
+      "key_unreadable": "De eigen AI-sleutel van deze werkruimte is niet leesbaar. Voer deze opnieuw in bij de instellingen.",
+      "timed_out": "De suggestie duurde te lang. Probeer het nog eens.",
+      "error": "Het verzoek is mislukt."
+    }
   },
   "cover": {
     "requestFailed": "Het verzoek is mislukt.",

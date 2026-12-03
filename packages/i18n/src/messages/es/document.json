@@ -122,7 +122,19 @@
     "allSymbolsLoading": "Cargando todos los símbolos…",
     "remove": "Quitar símbolo",
     "change": "Cambiar símbolo",
-    "add": "Añadir símbolo"
+    "add": "Añadir símbolo",
+    "suggest": "Sugerir a partir del contenido",
+    "suggesting": "Buscando sugerencias…",
+    "suggestedGroup": "Iconos sugeridos",
+    "suggestedHint": "Acorde al contenido. Haz clic para asignar el icono.",
+    "suggestFailed": {
+      "nothing_to_suggest": "La página aún no tiene título ni texto a partir de los cuales hacer sugerencias.",
+      "ai_unavailable": "Las sugerencias requieren IA, y aquí está desactivada o no tiene un modelo asignado.",
+      "provider_failed": "El modelo no ha devuelto ninguna sugerencia útil. Inténtalo de nuevo.",
+      "key_unreadable": "No se puede leer la clave de IA propia de este espacio de trabajo. Vuelve a introducirla en los ajustes.",
+      "timed_out": "La sugerencia ha tardado demasiado. Inténtalo de nuevo.",
+      "error": "La solicitud ha fallado."
+    }
   },
   "cover": {
     "requestFailed": "La solicitud ha fallado.",

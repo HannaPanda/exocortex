@@ -164,6 +164,7 @@ export function PagePropertiesDialog({
                 icon={icon}
                 iconColor={iconColor}
                 type={detail.type}
+                documentId={detail.id}
                 onSelect={(selection) => {
                   setIcon(selection.icon);
                   setIconColor(selection.iconColor);

@@ -1584,6 +1584,10 @@
       "source": "cb38fdcf29e8ecb7",
       "output": "bbb2d27a28a888bc"
     },
+    "admin.usage.modelTable.kindSuggestion": {
+      "source": "4238ec18355e579f",
+      "output": "16c1d601fc669504"
+    },
     "admin.usage.modelTable.median": {
       "source": "daab7c435134742a",
       "output": "daab7c435134742a"
@@ -8603,6 +8607,46 @@
     "document.iconPicker.searchPlaceholder": {
       "source": "51942c20d177a28d",
       "output": "bb2f797862833d57"
+    },
+    "document.iconPicker.suggest": {
+      "source": "796eea9f17b30d8f",
+      "output": "84c0fe6f0e0d4318"
+    },
+    "document.iconPicker.suggestFailed.ai_unavailable": {
+      "source": "6be9c0d8eccd2ce1",
+      "output": "1fc0f53b1cef84d9"
+    },
+    "document.iconPicker.suggestFailed.error": {
+      "source": "93ca2efd2192125e",
+      "output": "db4fb44737e74f1b"
+    },
+    "document.iconPicker.suggestFailed.key_unreadable": {
+      "source": "11d96f6ee3fcf24a",
+      "output": "d9fac5afd7de04ed"
+    },
+    "document.iconPicker.suggestFailed.nothing_to_suggest": {
+      "source": "bafafa061fb591c1",
+      "output": "cfc4410c804e2a40"
+    },
+    "document.iconPicker.suggestFailed.provider_failed": {
+      "source": "ee74ccdfebe21b04",
+      "output": "f73c7b86147f6256"
+    },
+    "document.iconPicker.suggestFailed.timed_out": {
+      "source": "688c6c2919d4cd49",
+      "output": "0519eafae5419902"
+    },
+    "document.iconPicker.suggestedGroup": {
+      "source": "f74fecf1751b2ff4",
+      "output": "85e9460647a41d01"
+    },
+    "document.iconPicker.suggestedHint": {
+      "source": "df28f16b51406259",
+      "output": "5eed8df1b6e9084f"
+    },
+    "document.iconPicker.suggesting": {
+      "source": "396cc9d77975d86b",
+      "output": "f4ae3ab2321c2643"
     },
     "document.iconPicker.tabEmoji": {
       "source": "61ad8976e650e153",
@@ -16831,6 +16875,26 @@
     "features.seitenlink-kopieren.where": {
       "source": "c0a9e2c2054d85fe",
       "output": "ee65ebe8038e2465"
+    },
+    "features.seitensymbol-vorschlagen.details.p1": {
+      "source": "a73fe582ee000d76",
+      "output": "25ef5855e11f2ef6"
+    },
+    "features.seitensymbol-vorschlagen.details.p2": {
+      "source": "d8d9a63313185569",
+      "output": "447db3b725c26872"
+    },
+    "features.seitensymbol-vorschlagen.summary": {
+      "source": "abdd757ad5ea5af0",
+      "output": "20fd05af792c1c3f"
+    },
+    "features.seitensymbol-vorschlagen.title": {
+      "source": "abbb8d30ba701531",
+      "output": "4f6afd5477194d1a"
+    },
+    "features.seitensymbol-vorschlagen.where": {
+      "source": "9e67e061751d3b73",
+      "output": "7d0c93d3a1d958ad"
     },
     "features.seitenverlauf.details.p1": {
       "source": "60908ce43c38f03f",
@@ -25253,8 +25317,8 @@
       "output": "87f2c4e6223c2e8d"
     },
     "shell.paletteCommands.page.changeIconKeywords": {
-      "source": "e8ded883a95b3052",
-      "output": "7625b86c6681896b"
+      "source": "67241b8aab0c2d8b",
+      "output": "391cb78bb4ccd92e"
     },
     "shell.paletteCommands.page.codeTidy": {
       "source": "95385944c19afbdc",
@@ -30681,6 +30745,10 @@
     "admin.usage.modelTable.kindImage": {
       "source": "cb38fdcf29e8ecb7",
       "output": "2b822cd63d938eb8"
+    },
+    "admin.usage.modelTable.kindSuggestion": {
+      "source": "4238ec18355e579f",
+      "output": "70cf296fe178d5d4"
     },
     "admin.usage.modelTable.median": {
       "source": "daab7c435134742a",
@@ -37701,6 +37769,46 @@
     "document.iconPicker.searchPlaceholder": {
       "source": "51942c20d177a28d",
       "output": "9120df43bebb82c8"
+    },
+    "document.iconPicker.suggest": {
+      "source": "796eea9f17b30d8f",
+      "output": "386454dcb0c76a09"
+    },
+    "document.iconPicker.suggestFailed.ai_unavailable": {
+      "source": "6be9c0d8eccd2ce1",
+      "output": "492d7ff8b7216ce4"
+    },
+    "document.iconPicker.suggestFailed.error": {
+      "source": "93ca2efd2192125e",
+      "output": "bfb07365a19e6608"
+    },
+    "document.iconPicker.suggestFailed.key_unreadable": {
+      "source": "11d96f6ee3fcf24a",
+      "output": "e8fc9daf94126b53"
+    },
+    "document.iconPicker.suggestFailed.nothing_to_suggest": {
+      "source": "bafafa061fb591c1",
+      "output": "2f731ec5d1bc43ca"
+    },
+    "document.iconPicker.suggestFailed.provider_failed": {
+      "source": "ee74ccdfebe21b04",
+      "output": "7f1dab6141551228"
+    },
+    "document.iconPicker.suggestFailed.timed_out": {
+      "source": "688c6c2919d4cd49",
+      "output": "697cf179c0eab957"
+    },
+    "document.iconPicker.suggestedGroup": {
+      "source": "f74fecf1751b2ff4",
+      "output": "e1f35d958f76f8ab"
+    },
+    "document.iconPicker.suggestedHint": {
+      "source": "df28f16b51406259",
+      "output": "8803210c4c8ad465"
+    },
+    "document.iconPicker.suggesting": {
+      "source": "396cc9d77975d86b",
+      "output": "d5b1e4740d1f2f82"
     },
     "document.iconPicker.tabEmoji": {
       "source": "61ad8976e650e153",
@@ -45929,6 +46037,26 @@
     "features.seitenlink-kopieren.where": {
       "source": "c0a9e2c2054d85fe",
       "output": "5c09125103d4b690"
+    },
+    "features.seitensymbol-vorschlagen.details.p1": {
+      "source": "a73fe582ee000d76",
+      "output": "380945be70920029"
+    },
+    "features.seitensymbol-vorschlagen.details.p2": {
+      "source": "d8d9a63313185569",
+      "output": "beab859134d74f4e"
+    },
+    "features.seitensymbol-vorschlagen.summary": {
+      "source": "abdd757ad5ea5af0",
+      "output": "390579db3d793709"
+    },
+    "features.seitensymbol-vorschlagen.title": {
+      "source": "abbb8d30ba701531",
+      "output": "a5d5260efe87228f"
+    },
+    "features.seitensymbol-vorschlagen.where": {
+      "source": "9e67e061751d3b73",
+      "output": "8b8d8b13ac66142c"
     },
     "features.seitenverlauf.details.p1": {
       "source": "60908ce43c38f03f",
@@ -54351,8 +54479,8 @@
       "output": "162314527e090c48"
     },
     "shell.paletteCommands.page.changeIconKeywords": {
-      "source": "e8ded883a95b3052",
-      "output": "f364c0fe5cac7195"
+      "source": "67241b8aab0c2d8b",
+      "output": "1b6448d68c598671"
     },
     "shell.paletteCommands.page.codeTidy": {
       "source": "95385944c19afbdc",
@@ -59779,6 +59907,10 @@
     "admin.usage.modelTable.kindImage": {
       "source": "cb38fdcf29e8ecb7",
       "output": "92a9950eec19b299"
+    },
+    "admin.usage.modelTable.kindSuggestion": {
+      "source": "4238ec18355e579f",
+      "output": "16c1d601fc669504"
     },
     "admin.usage.modelTable.median": {
       "source": "daab7c435134742a",
@@ -66799,6 +66931,46 @@
     "document.iconPicker.searchPlaceholder": {
       "source": "51942c20d177a28d",
       "output": "2bd604574ca4590d"
+    },
+    "document.iconPicker.suggest": {
+      "source": "796eea9f17b30d8f",
+      "output": "d65512b00436c9d1"
+    },
+    "document.iconPicker.suggestFailed.ai_unavailable": {
+      "source": "6be9c0d8eccd2ce1",
+      "output": "bb34ed80f03024aa"
+    },
+    "document.iconPicker.suggestFailed.error": {
+      "source": "93ca2efd2192125e",
+      "output": "07d22b6cc65c09b8"
+    },
+    "document.iconPicker.suggestFailed.key_unreadable": {
+      "source": "11d96f6ee3fcf24a",
+      "output": "9af7557bd3b73a53"
+    },
+    "document.iconPicker.suggestFailed.nothing_to_suggest": {
+      "source": "bafafa061fb591c1",
+      "output": "248e4f2b5717382d"
+    },
+    "document.iconPicker.suggestFailed.provider_failed": {
+      "source": "ee74ccdfebe21b04",
+      "output": "3d252817072ecf0e"
+    },
+    "document.iconPicker.suggestFailed.timed_out": {
+      "source": "688c6c2919d4cd49",
+      "output": "de62e8eca68df04e"
+    },
+    "document.iconPicker.suggestedGroup": {
+      "source": "f74fecf1751b2ff4",
+      "output": "cfb04f05864ca2ee"
+    },
+    "document.iconPicker.suggestedHint": {
+      "source": "df28f16b51406259",
+      "output": "4eb0b4860ba6c40f"
+    },
+    "document.iconPicker.suggesting": {
+      "source": "396cc9d77975d86b",
+      "output": "75b07f94376757a3"
     },
     "document.iconPicker.tabEmoji": {
       "source": "61ad8976e650e153",
@@ -75027,6 +75199,26 @@
     "features.seitenlink-kopieren.where": {
       "source": "c0a9e2c2054d85fe",
       "output": "f3df6adcbdd80e92"
+    },
+    "features.seitensymbol-vorschlagen.details.p1": {
+      "source": "a73fe582ee000d76",
+      "output": "433e03240205c755"
+    },
+    "features.seitensymbol-vorschlagen.details.p2": {
+      "source": "d8d9a63313185569",
+      "output": "8cf2289fe858f241"
+    },
+    "features.seitensymbol-vorschlagen.summary": {
+      "source": "abdd757ad5ea5af0",
+      "output": "a4095786a520dc4c"
+    },
+    "features.seitensymbol-vorschlagen.title": {
+      "source": "abbb8d30ba701531",
+      "output": "43aca6f2c35f5fd1"
+    },
+    "features.seitensymbol-vorschlagen.where": {
+      "source": "9e67e061751d3b73",
+      "output": "d0180771012f632b"
     },
     "features.seitenverlauf.details.p1": {
       "source": "60908ce43c38f03f",
@@ -83449,8 +83641,8 @@
       "output": "2f697582bb2a06aa"
     },
     "shell.paletteCommands.page.changeIconKeywords": {
-      "source": "e8ded883a95b3052",
-      "output": "1ec9473515c5f116"
+      "source": "67241b8aab0c2d8b",
+      "output": "8cdd877a86658771"
     },
     "shell.paletteCommands.page.codeTidy": {
       "source": "95385944c19afbdc",
@@ -88877,6 +89069,10 @@
     "admin.usage.modelTable.kindImage": {
       "source": "cb38fdcf29e8ecb7",
       "output": "716c2a73567e896e"
+    },
+    "admin.usage.modelTable.kindSuggestion": {
+      "source": "4238ec18355e579f",
+      "output": "682ad8cec952c851"
     },
     "admin.usage.modelTable.median": {
       "source": "daab7c435134742a",
@@ -95897,6 +96093,46 @@
     "document.iconPicker.searchPlaceholder": {
       "source": "51942c20d177a28d",
       "output": "ba1c69bc6f11c346"
+    },
+    "document.iconPicker.suggest": {
+      "source": "796eea9f17b30d8f",
+      "output": "6b42a77b3e6b0d5e"
+    },
+    "document.iconPicker.suggestFailed.ai_unavailable": {
+      "source": "6be9c0d8eccd2ce1",
+      "output": "5a85c15f7f8a9988"
+    },
+    "document.iconPicker.suggestFailed.error": {
+      "source": "93ca2efd2192125e",
+      "output": "11de956393f1ee1e"
+    },
+    "document.iconPicker.suggestFailed.key_unreadable": {
+      "source": "11d96f6ee3fcf24a",
+      "output": "ea331a6dfbca9d8c"
+    },
+    "document.iconPicker.suggestFailed.nothing_to_suggest": {
+      "source": "bafafa061fb591c1",
+      "output": "5f3b3b00f5b04bb4"
+    },
+    "document.iconPicker.suggestFailed.provider_failed": {
+      "source": "ee74ccdfebe21b04",
+      "output": "29f0ffade44bc78f"
+    },
+    "document.iconPicker.suggestFailed.timed_out": {
+      "source": "688c6c2919d4cd49",
+      "output": "98de155588e10ff3"
+    },
+    "document.iconPicker.suggestedGroup": {
+      "source": "f74fecf1751b2ff4",
+      "output": "15228cca01b1fa1c"
+    },
+    "document.iconPicker.suggestedHint": {
+      "source": "df28f16b51406259",
+      "output": "c507115dd36c7db4"
+    },
+    "document.iconPicker.suggesting": {
+      "source": "396cc9d77975d86b",
+      "output": "7992b81e8e223d54"
     },
     "document.iconPicker.tabEmoji": {
       "source": "61ad8976e650e153",
@@ -104125,6 +104361,26 @@
     "features.seitenlink-kopieren.where": {
       "source": "c0a9e2c2054d85fe",
       "output": "a1c88a2dc1a94cf8"
+    },
+    "features.seitensymbol-vorschlagen.details.p1": {
+      "source": "a73fe582ee000d76",
+      "output": "5e9b914fee8ead61"
+    },
+    "features.seitensymbol-vorschlagen.details.p2": {
+      "source": "d8d9a63313185569",
+      "output": "5e54574446e1cc1f"
+    },
+    "features.seitensymbol-vorschlagen.summary": {
+      "source": "abdd757ad5ea5af0",
+      "output": "ef6872c23862f718"
+    },
+    "features.seitensymbol-vorschlagen.title": {
+      "source": "abbb8d30ba701531",
+      "output": "aa42db368d8658c3"
+    },
+    "features.seitensymbol-vorschlagen.where": {
+      "source": "9e67e061751d3b73",
+      "output": "3ec057fbc97cf479"
     },
     "features.seitenverlauf.details.p1": {
       "source": "60908ce43c38f03f",
@@ -112547,8 +112803,8 @@
       "output": "1d35044ee85e7d70"
     },
     "shell.paletteCommands.page.changeIconKeywords": {
-      "source": "e8ded883a95b3052",
-      "output": "cd8766ac2bb3c248"
+      "source": "67241b8aab0c2d8b",
+      "output": "c2a9092623b91db8"
     },
     "shell.paletteCommands.page.codeTidy": {
       "source": "95385944c19afbdc",
@@ -117975,6 +118231,10 @@
     "admin.usage.modelTable.kindImage": {
       "source": "cb38fdcf29e8ecb7",
       "output": "21eeba1e53e98cbb"
+    },
+    "admin.usage.modelTable.kindSuggestion": {
+      "source": "4238ec18355e579f",
+      "output": "d9c8d3f42426cfe5"
     },
     "admin.usage.modelTable.median": {
       "source": "daab7c435134742a",
@@ -124995,6 +125255,46 @@
     "document.iconPicker.searchPlaceholder": {
       "source": "51942c20d177a28d",
       "output": "39d8ad97a3791a78"
+    },
+    "document.iconPicker.suggest": {
+      "source": "796eea9f17b30d8f",
+      "output": "81910d6e818da293"
+    },
+    "document.iconPicker.suggestFailed.ai_unavailable": {
+      "source": "6be9c0d8eccd2ce1",
+      "output": "c915049c2d97e20e"
+    },
+    "document.iconPicker.suggestFailed.error": {
+      "source": "93ca2efd2192125e",
+      "output": "3befe9e8008f213d"
+    },
+    "document.iconPicker.suggestFailed.key_unreadable": {
+      "source": "11d96f6ee3fcf24a",
+      "output": "f17eb4c3db94f0a2"
+    },
+    "document.iconPicker.suggestFailed.nothing_to_suggest": {
+      "source": "bafafa061fb591c1",
+      "output": "f6906ff0564d933e"
+    },
+    "document.iconPicker.suggestFailed.provider_failed": {
+      "source": "ee74ccdfebe21b04",
+      "output": "c30f081193dc29ce"
+    },
+    "document.iconPicker.suggestFailed.timed_out": {
+      "source": "688c6c2919d4cd49",
+      "output": "e45e2e67fb6f0a5f"
+    },
+    "document.iconPicker.suggestedGroup": {
+      "source": "f74fecf1751b2ff4",
+      "output": "94d3786c510ebb93"
+    },
+    "document.iconPicker.suggestedHint": {
+      "source": "df28f16b51406259",
+      "output": "b075076abce1690d"
+    },
+    "document.iconPicker.suggesting": {
+      "source": "396cc9d77975d86b",
+      "output": "3413b36e1c81abba"
     },
     "document.iconPicker.tabEmoji": {
       "source": "61ad8976e650e153",
@@ -133223,6 +133523,26 @@
     "features.seitenlink-kopieren.where": {
       "source": "c0a9e2c2054d85fe",
       "output": "a1b10889b7e4d7b8"
+    },
+    "features.seitensymbol-vorschlagen.details.p1": {
+      "source": "a73fe582ee000d76",
+      "output": "21be8ae8944b8e6b"
+    },
+    "features.seitensymbol-vorschlagen.details.p2": {
+      "source": "d8d9a63313185569",
+      "output": "a6c6732d493487b3"
+    },
+    "features.seitensymbol-vorschlagen.summary": {
+      "source": "abdd757ad5ea5af0",
+      "output": "0d04f787f405ca4e"
+    },
+    "features.seitensymbol-vorschlagen.title": {
+      "source": "abbb8d30ba701531",
+      "output": "b7eb45fad8a927a7"
+    },
+    "features.seitensymbol-vorschlagen.where": {
+      "source": "9e67e061751d3b73",
+      "output": "14e7a0ac8f133039"
     },
     "features.seitenverlauf.details.p1": {
       "source": "60908ce43c38f03f",
@@ -141645,8 +141965,8 @@
       "output": "80164c80f0f7de05"
     },
     "shell.paletteCommands.page.changeIconKeywords": {
-      "source": "e8ded883a95b3052",
-      "output": "46254f1c239c5a29"
+      "source": "67241b8aab0c2d8b",
+      "output": "0a86d91e3aeb0fa1"
     },
     "shell.paletteCommands.page.codeTidy": {
       "source": "95385944c19afbdc",
@@ -147073,6 +147393,10 @@
     "admin.usage.modelTable.kindImage": {
       "source": "cb38fdcf29e8ecb7",
       "output": "5a917208b6ccbd7f"
+    },
+    "admin.usage.modelTable.kindSuggestion": {
+      "source": "4238ec18355e579f",
+      "output": "f72cef9845010121"
     },
     "admin.usage.modelTable.median": {
       "source": "daab7c435134742a",
@@ -154093,6 +154417,46 @@
     "document.iconPicker.searchPlaceholder": {
       "source": "51942c20d177a28d",
       "output": "efd3944b073965a6"
+    },
+    "document.iconPicker.suggest": {
+      "source": "796eea9f17b30d8f",
+      "output": "0281aaee1eac708b"
+    },
+    "document.iconPicker.suggestFailed.ai_unavailable": {
+      "source": "6be9c0d8eccd2ce1",
+      "output": "9a384c7ce9a09949"
+    },
+    "document.iconPicker.suggestFailed.error": {
+      "source": "93ca2efd2192125e",
+      "output": "e8d0746c91002b1d"
+    },
+    "document.iconPicker.suggestFailed.key_unreadable": {
+      "source": "11d96f6ee3fcf24a",
+      "output": "a4dca6410d13b487"
+    },
+    "document.iconPicker.suggestFailed.nothing_to_suggest": {
+      "source": "bafafa061fb591c1",
+      "output": "9baee1aa2f064024"
+    },
+    "document.iconPicker.suggestFailed.provider_failed": {
+      "source": "ee74ccdfebe21b04",
+      "output": "ef7f5b6afee7c091"
+    },
+    "document.iconPicker.suggestFailed.timed_out": {
+      "source": "688c6c2919d4cd49",
+      "output": "cacc26af4786c92b"
+    },
+    "document.iconPicker.suggestedGroup": {
+      "source": "f74fecf1751b2ff4",
+      "output": "81164a71d83ebed2"
+    },
+    "document.iconPicker.suggestedHint": {
+      "source": "df28f16b51406259",
+      "output": "609ec90e8c31ac9b"
+    },
+    "document.iconPicker.suggesting": {
+      "source": "396cc9d77975d86b",
+      "output": "0a8e11f9c091ca7b"
     },
     "document.iconPicker.tabEmoji": {
       "source": "61ad8976e650e153",
@@ -162321,6 +162685,26 @@
     "features.seitenlink-kopieren.where": {
       "source": "c0a9e2c2054d85fe",
       "output": "5d8072799fa1fe2c"
+    },
+    "features.seitensymbol-vorschlagen.details.p1": {
+      "source": "a73fe582ee000d76",
+      "output": "ea228b4d128737e4"
+    },
+    "features.seitensymbol-vorschlagen.details.p2": {
+      "source": "d8d9a63313185569",
+      "output": "7cc9d806df80ed93"
+    },
+    "features.seitensymbol-vorschlagen.summary": {
+      "source": "abdd757ad5ea5af0",
+      "output": "14e15af470e7fd3e"
+    },
+    "features.seitensymbol-vorschlagen.title": {
+      "source": "abbb8d30ba701531",
+      "output": "477f88450bb8a838"
+    },
+    "features.seitensymbol-vorschlagen.where": {
+      "source": "9e67e061751d3b73",
+      "output": "87cf021d374f220e"
     },
     "features.seitenverlauf.details.p1": {
       "source": "60908ce43c38f03f",
@@ -170743,8 +171127,8 @@
       "output": "cc33fba9abdcbf4a"
     },
     "shell.paletteCommands.page.changeIconKeywords": {
-      "source": "e8ded883a95b3052",
-      "output": "66a8633429c55147"
+      "source": "67241b8aab0c2d8b",
+      "output": "2322bdb13d9c128d"
     },
     "shell.paletteCommands.page.codeTidy": {
       "source": "95385944c19afbdc",
@@ -176171,6 +176555,10 @@
     "admin.usage.modelTable.kindImage": {
       "source": "cb38fdcf29e8ecb7",
       "output": "8c34452a60d4c119"
+    },
+    "admin.usage.modelTable.kindSuggestion": {
+      "source": "4238ec18355e579f",
+      "output": "74ca271fc5c1b4ad"
     },
     "admin.usage.modelTable.median": {
       "source": "daab7c435134742a",
@@ -183191,6 +183579,46 @@
     "document.iconPicker.searchPlaceholder": {
       "source": "51942c20d177a28d",
       "output": "89395221d8a262c6"
+    },
+    "document.iconPicker.suggest": {
+      "source": "796eea9f17b30d8f",
+      "output": "cf9d69f04a801ffe"
+    },
+    "document.iconPicker.suggestFailed.ai_unavailable": {
+      "source": "6be9c0d8eccd2ce1",
+      "output": "6bcef5203c8ea962"
+    },
+    "document.iconPicker.suggestFailed.error": {
+      "source": "93ca2efd2192125e",
+      "output": "50516d913a125496"
+    },
+    "document.iconPicker.suggestFailed.key_unreadable": {
+      "source": "11d96f6ee3fcf24a",
+      "output": "a133c16c1240f1d3"
+    },
+    "document.iconPicker.suggestFailed.nothing_to_suggest": {
+      "source": "bafafa061fb591c1",
+      "output": "0cbf4cbb61bb5122"
+    },
+    "document.iconPicker.suggestFailed.provider_failed": {
+      "source": "ee74ccdfebe21b04",
+      "output": "c3c4ee3082620874"
+    },
+    "document.iconPicker.suggestFailed.timed_out": {
+      "source": "688c6c2919d4cd49",
+      "output": "222a0e81cd5412df"
+    },
+    "document.iconPicker.suggestedGroup": {
+      "source": "f74fecf1751b2ff4",
+      "output": "96da179eab0ef49e"
+    },
+    "document.iconPicker.suggestedHint": {
+      "source": "df28f16b51406259",
+      "output": "91744286a248a27d"
+    },
+    "document.iconPicker.suggesting": {
+      "source": "396cc9d77975d86b",
+      "output": "cdfce7b3b0b42de2"
     },
     "document.iconPicker.tabEmoji": {
       "source": "61ad8976e650e153",
@@ -191419,6 +191847,26 @@
     "features.seitenlink-kopieren.where": {
       "source": "c0a9e2c2054d85fe",
       "output": "8d688f86931e9b51"
+    },
+    "features.seitensymbol-vorschlagen.details.p1": {
+      "source": "a73fe582ee000d76",
+      "output": "db7870831f54d456"
+    },
+    "features.seitensymbol-vorschlagen.details.p2": {
+      "source": "d8d9a63313185569",
+      "output": "bd6b48bbe4f0ef47"
+    },
+    "features.seitensymbol-vorschlagen.summary": {
+      "source": "abdd757ad5ea5af0",
+      "output": "30e385755508dbba"
+    },
+    "features.seitensymbol-vorschlagen.title": {
+      "source": "abbb8d30ba701531",
+      "output": "69e09b817fde741a"
+    },
+    "features.seitensymbol-vorschlagen.where": {
+      "source": "9e67e061751d3b73",
+      "output": "1628dc73696b0144"
     },
     "features.seitenverlauf.details.p1": {
       "source": "60908ce43c38f03f",
@@ -199841,8 +200289,8 @@
       "output": "5d059853bc4d580c"
     },
     "shell.paletteCommands.page.changeIconKeywords": {
-      "source": "e8ded883a95b3052",
-      "output": "ab200ff0d61a618a"
+      "source": "67241b8aab0c2d8b",
+      "output": "a95b6b9566b324f0"
     },
     "shell.paletteCommands.page.codeTidy": {
       "source": "95385944c19afbdc",

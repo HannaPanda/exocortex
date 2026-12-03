@@ -41,6 +41,7 @@ import {
 import { EmojiPalette } from './emoji-palette';
 import { searchIconNames } from './icon-search';
 import { useLucideIconData } from './lucide-icon-store';
+import { PageIconSuggestions } from './page-icon-suggestions';
 import { useRecentSymbols } from './recent-symbols';
 
 export interface PageIconSelection {
@@ -55,6 +56,11 @@ export interface PageIconPickerProps {
   type: DocumentType;
   onSelect: (selection: PageIconSelection) => void;
   trigger: React.ReactElement<Record<string, unknown>>;
+  /**
+   * The page the symbol is for. When given, the picker offers symbols
+   * suggested from the page's content (issue #351).
+   */
+  documentId?: string;
   /**
    * Optional control from outside. The page tree needs it: its context menu has
    * to open the picker that belongs to a row, and the popover still has to be
@@ -153,12 +159,14 @@ function PageIconPickerBody({
   type,
   onSelect,
   close,
+  documentId,
 }: {
   icon: string | null;
   iconColor: DocumentIconColor | null;
   type: DocumentType;
   onSelect: (selection: PageIconSelection) => void;
   close: () => void;
+  documentId: string | undefined;
 }) {
   const t = useTranslations('document.iconPicker');
   const tIcons = useTranslations('document.icons');
@@ -233,6 +241,20 @@ function PageIconPickerBody({
           setVisibleIcons(ICON_PAGE_SIZE);
         }}
       />
+
+      {documentId !== undefined ? (
+        <PageIconSuggestions
+          documentId={documentId}
+          type={type}
+          color={color}
+          selected={icon}
+          onPickIcon={pickIcon}
+          onPickEmoji={(char) => {
+            onSelect({ icon: char, iconColor: null });
+            close();
+          }}
+        />
+      ) : null}
 
       <Tabs defaultValue="symbols" className="mt-2">
         <TabsList>
@@ -403,6 +425,7 @@ export function PageIconPicker({
   trigger,
   open: controlledOpen,
   onOpenChange,
+  documentId,
 }: PageIconPickerProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(false);
 
@@ -426,6 +449,7 @@ export function PageIconPicker({
             type={type}
             onSelect={onSelect}
             close={() => setOpen(false)}
+            documentId={documentId}
           />
         ) : null}
       </PopoverContent>
@@ -476,6 +500,7 @@ export function PageIconButton({
         type={document.type}
         open={open}
         onOpenChange={setOpen}
+        documentId={document.id}
         onSelect={(selection) => {
           void updateDocument.mutateAsync({ documentId: document.id, request: selection });
         }}
@@ -512,6 +537,7 @@ export function PageIconAddButton({ workspaceId, document }: PageIconControlProp
       type={document.type}
       open={open}
       onOpenChange={setOpen}
+      documentId={document.id}
       onSelect={(selection) => {
         void updateDocument.mutateAsync({ documentId: document.id, request: selection });
       }}

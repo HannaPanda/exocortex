@@ -122,7 +122,19 @@
     "allSymbolsLoading": "Chargement de tous les symboles…",
     "remove": "Supprimer le symbole",
     "change": "Modifier le symbole",
-    "add": "Ajouter un symbole"
+    "add": "Ajouter un symbole",
+    "suggest": "Suggérer d’après le contenu",
+    "suggesting": "Recherche de suggestions…",
+    "suggestedGroup": "Icônes suggérées",
+    "suggestedHint": "En lien avec le contenu. Un clic applique l’icône.",
+    "suggestFailed": {
+      "nothing_to_suggest": "La page n’a pas encore de titre ni de texte pour formuler une suggestion.",
+      "ai_unavailable": "Les suggestions nécessitent l’IA, et celle-ci est désactivée ou sans modèle configuré ici.",
+      "provider_failed": "Le modèle n’a renvoyé aucune suggestion exploitable. Réessaie.",
+      "key_unreadable": "La clé d’IA propre à cet espace de travail est illisible. Merci de la saisir à nouveau dans les paramètres.",
+      "timed_out": "La suggestion a pris trop de temps. Réessaie.",
+      "error": "La requête a échoué."
+    }
   },
   "cover": {
     "requestFailed": "La requête a échoué.",

@@ -361,6 +361,15 @@
     },
     "where": "Acima do título da página em „Adicionar imagem de capa“, ou sobre uma imagem de capa em „Alterar“, em ambos os casos escolhendo „Gerar com IA“."
   },
+  "seitensymbol-vorschlagen": {
+    "title": "Sugerir ícone da página a partir do conteúdo",
+    "summary": "No seletor de ícones de uma página, “Sugerir a partir do conteúdo” propõe alguns ícones adequados, combinando emojis e ícones desenhados. Um clique define um deles; antes disso, nada muda.",
+    "details": {
+      "p1": "Um modelo leve lê de forma resumida o tema da página: o título, os cabeçalhos como tópicos principais e o resumo ou o início. Códigos, fórmulas e anexos nunca são enviados. A sugestão custa pouco e conta na visão geral de uso sob “Sugestões”, paga pelo espaço de trabalho da página (ou pelo seu próprio, se for em uma página apenas compartilhada).",
+      "p2": "Se a IA estiver desativada, faltar um modelo ou ele não responder, uma frase abaixo do botão explicará o motivo. Ícones desenhados recebem a cor selecionada na parte superior do seletor. Agentes consultam o mesmo com exo_page_icon_suggest e definem o ícone com exo_page_set_layout."
+    },
+    "where": "No seletor de ícones: clique no ícone da página ou em “Adicionar ícone” acima do título, no ícone na árvore de páginas ou nas propriedades da página."
+  },
   "titelbild-menue": {
     "title": "Imagem de capa da galeria, arquivo, link ou IA",
     "summary": "O botão „Adicionar imagem de capa“ (ou „Alterar“ sobre uma imagem existente) abre um pequeno menu com quatro opções: uma cor suave ou degradê da galeria, uma imagem do seu dispositivo, uma imagem via link da web ou uma criada por IA.",

@@ -122,7 +122,19 @@
     "allSymbolsLoading": "Ładowanie wszystkich symboli…",
     "remove": "Usuń symbol",
     "change": "Zmień symbol",
-    "add": "Dodaj symbol"
+    "add": "Dodaj symbol",
+    "suggest": "Zaproponuj na podstawie treści",
+    "suggesting": "Szukanie propozycji…",
+    "suggestedGroup": "Sugerowane ikony",
+    "suggestedHint": "Dopasowane do treści. Kliknięcie ustawia ikonę.",
+    "suggestFailed": {
+      "nothing_to_suggest": "Strona nie ma jeszcze tytułu ani tekstu, na podstawie których można by coś zaproponować.",
+      "ai_unavailable": "Sugestie wymagają AI, a ta funkcja jest tutaj wyłączona lub nie ma skonfigurowanego modelu.",
+      "provider_failed": "Model nie zwrócił odpowiedniej propozycji. Spróbuj jeszcze raz.",
+      "key_unreadable": "Własny klucz AI tego obszaru roboczego jest nieczytelny. Wprowadź go ponownie w ustawieniach.",
+      "timed_out": "Generowanie propozycji trwało zbyt długo. Spróbuj jeszcze raz.",
+      "error": "Żądanie się nie powiodło."
+    }
   },
   "cover": {
     "requestFailed": "Żądanie się nie powiodło.",

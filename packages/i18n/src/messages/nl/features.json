@@ -361,6 +361,15 @@
     },
     "where": "Boven de paginatitel onder „Omslagafbeelding toevoegen”, op een omslagafbeelding onder „Wijzigen”, telkens „Met AI genereren”."
   },
+  "seitensymbol-vorschlagen": {
+    "title": "Paginasymbool voorstellen op basis van de inhoud",
+    "summary": "In de symboolkiezer van een pagina stelt „Voorstellen op basis van inhoud” enkele passende symbolen voor, een mix van emoji’s en getekende symbolen. Eén klik stelt er een in, daarvoor verandert er niets.",
+    "details": {
+      "p1": "Een klein model leest in het kort waar de pagina over gaat: de titel, de koppen als hoofdonderwerpen en de samenvatting of het begin. Code, formules en bijlagen worden nooit meegestuurd. Het voorstel kost weinig en telt in het gebruiksoverzicht onder „Voorstellen”, betaald door de werkruimte van de pagina (bij een alleen gedeelde pagina vanuit die van jezelf).",
+      "p2": "Als de AI is uitgeschakeld, er een model ontbreekt of het niet reageert, staat onder de knop in één zin wat de reden is. Getekende symbolen krijgen de kleur die bovenaan in de kiezer is geselecteerd. Agenten vragen hetzelfde op met exo_page_icon_suggest en stellen het symbool in met exo_page_set_layout."
+    },
+    "where": "In de symboolkiezer: klik op het paginasymbool of „Symbool toevoegen” boven de titel, het symbool in de paginaboom, de pagina-eigenschappen."
+  },
   "titelbild-menue": {
     "title": "Omslagafbeelding uit galerij, bestand, link of AI",
     "summary": "Een knop „Omslagafbeelding toevoegen” (op een omslagafbeelding „Wijzigen”) opent een klein menu met vier opties: een rustige kleur of kleurverloop uit de galerij, een afbeelding van je apparaat, een afbeelding via een link van het web of eentje die de AI maakt.",

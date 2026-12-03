@@ -9,6 +9,7 @@ import {
   type DocumentSummary,
   type DocumentTreeResponse,
   type MoveDocumentRequest,
+  type PageIconSuggestionResponse,
   type UpdateDocumentRequest,
 } from '@exocortex/contracts';
 
@@ -185,4 +186,21 @@ export async function fetchCollaborationTicket(
     `/api/documents/${documentId}/collaboration-ticket`,
     { method: 'POST' },
   );
+}
+
+/**
+ * Page symbols suggested from the page's content (issue #351). A mutation
+ * because it is a paid model call somebody asked for, not a read to cache:
+ * the picker shows the answer, and only a click sets a symbol.
+ */
+export function useSuggestPageIcons() {
+  return useMutation({
+    mutationFn: (input: { documentId: string }) =>
+      apiRequest<PageIconSuggestionResponse>(
+        `/api/documents/${input.documentId}/icon/suggestions`,
+        {
+          method: 'POST',
+        },
+      ),
+  });
 }

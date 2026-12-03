@@ -361,6 +361,15 @@
     },
     "where": "Sopra il titolo della pagina sotto „Aggiungi copertina“, su un’immagine di copertina sotto „Modifica“, in entrambi i casi „Genera con l’IA“."
   },
+  "seitensymbol-vorschlagen": {
+    "title": "Suggerisci icona della pagina dal contenuto",
+    "summary": "Nel selettore di icone di una pagina, «Suggerisci dal contenuto» propone alcune icone adatte, combinando emoji e icone disegnate. Un clic ne imposta una, prima di allora non cambia nulla.",
+    "details": {
+      "p1": "Un piccolo modello legge in forma abbreviata l’argomento della pagina: il titolo, le intestazioni come argomenti principali e il riassunto o l’inizio. Codice, formule e allegati non vengono mai inclusi. Il suggerimento costa poco e compare nel riepilogo dell’utilizzo sotto «Suggerimenti», a carico dell’area di lavoro della pagina (su una pagina solo condivisa, della tua).",
+      "p2": "Se l’IA è disattivata, manca un modello o questo non risponde, una frase sotto il pulsante spiega il motivo. Le icone disegnate assumono il colore selezionato in alto nel selettore. Gli agenti richiedono la stessa operazione con exo_page_icon_suggest e impostano l’icona con exo_page_set_layout."
+    },
+    "where": "Nel selettore di icone: clic sull’icona della pagina o su «Aggiungi icona» sopra il titolo, sull’icona nell’albero delle pagine, nelle proprietà della pagina."
+  },
   "titelbild-menue": {
     "title": "Immagine di copertina da galleria, file, link o IA",
     "summary": "Un pulsante „Aggiungi copertina“ (su un’immagine di copertina „Modifica“) apre un piccolo menu con quattro opzioni: un colore tenue o una sfumatura dalla galleria, un’immagine dal tuo dispositivo, un’immagine tramite link dal web o una creata dall’IA.",

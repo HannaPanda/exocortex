@@ -361,6 +361,15 @@
     },
     "where": "Nad tytułem strony pod „Dodaj obraz nagłówka”, na obrazie nagłówka pod „Zmień”, w obu przypadkach: „Wygeneruj za pomocą AI”."
   },
+  "seitensymbol-vorschlagen": {
+    "title": "Zaproponuj ikonę strony na podstawie treści",
+    "summary": "W selektorze ikon strony opcja „Zaproponuj na podstawie treści” proponuje kilka pasujących ikon, łącząc emoji i ikony wektorowe. Kliknięcie ustawia wybraną ikonę; wcześniej nic się nie zmienia.",
+    "details": {
+      "p1": "Mały model czyta skróconą treść strony: tytuł, nagłówki jako główne wątki oraz podsumowanie lub początek. Kod, formuły i załączniki nigdy nie są przesyłane. Propozycja kosztuje niewiele i w zestawieniu użycia wlicza się do „Propozycji”, a opłacana jest przez obszar roboczy strony (w przypadku strony tylko udostępnionej – z twojego własnego).",
+      "p2": "Jeśli sztuczna inteligencja jest wyłączona, brakuje modelu lub nie odpowiada, pod przyciskiem pojawi się jednozdaniowe wyjaśnienie przyczyny. Rysowane ikony przyjmują kolor wybrany na górze selektora. Agenci odpytują o to samo za pomocą exo_page_icon_suggest i ustawiają ikonę za pomocą exo_page_set_layout."
+    },
+    "where": "W selektorze ikon: kliknięcie ikony strony lub opcji „Dodaj ikonę” nad tytułem, ikona w drzewie stron, właściwości strony."
+  },
   "titelbild-menue": {
     "title": "Obraz nagłówka z galerii, pliku, linku lub AI",
     "summary": "Przycisk „Dodaj obraz nagłówka” (na istniejącym obrazie: „Zmień”) otwiera menu z czterema możliwościami: stonowany kolor lub gradient z galerii, obraz z twojego urządzenia, obraz z linku internetowego albo wygenerowany przez AI.",

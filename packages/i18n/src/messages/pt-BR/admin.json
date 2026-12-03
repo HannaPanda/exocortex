@@ -343,7 +343,8 @@
       "median": "Median",
       "estimated": "estimado",
       "kindImage": "Imagens de capa",
-      "kindFill": "Colunas de IA"
+      "kindFill": "Colunas de IA",
+      "kindSuggestion": "Sugestões"
     },
     "noRunsTitle": "Nenhuma execução neste período",
     "noRunsDescription": "Assim que a IA for usada, você verá aqui quanto custou cada modelo.",

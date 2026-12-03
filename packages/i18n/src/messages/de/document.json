@@ -122,7 +122,19 @@
     "allSymbolsLoading": "Alle Symbole werden geladen …",
     "remove": "Symbol entfernen",
     "change": "Symbol ändern",
-    "add": "Symbol hinzufügen"
+    "add": "Symbol hinzufügen",
+    "suggest": "Aus dem Inhalt vorschlagen",
+    "suggesting": "Vorschläge werden gesucht …",
+    "suggestedGroup": "Vorgeschlagene Symbole",
+    "suggestedHint": "Passend zum Inhalt. Ein Klick setzt das Symbol.",
+    "suggestFailed": {
+      "nothing_to_suggest": "Die Seite hat noch keinen Titel und keinen Text, aus dem sich etwas vorschlagen ließe.",
+      "ai_unavailable": "Vorschläge brauchen die KI, und die ist hier ausgeschaltet oder ohne Modell.",
+      "provider_failed": "Das Modell hat keinen brauchbaren Vorschlag geliefert. Versuch es noch einmal.",
+      "key_unreadable": "Der eigene KI-Schlüssel dieses Arbeitsbereichs ist nicht lesbar. Bitte in den Einstellungen neu eintragen.",
+      "timed_out": "Der Vorschlag hat zu lange gedauert. Versuch es noch einmal.",
+      "error": "Die Anfrage ist fehlgeschlagen."
+    }
   },
   "cover": {
     "requestFailed": "Die Anfrage ist fehlgeschlagen.",

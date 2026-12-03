@@ -361,6 +361,15 @@
     },
     "where": "Above the page title under “Add cover”, on an existing cover image under “Change”, each under “Generate with AI”."
   },
+  "seitensymbol-vorschlagen": {
+    "title": "Suggest page icon from content",
+    "summary": "In a page’s icon picker, “Suggest from content” suggests a few fitting icons, mixing emoji and drawn icons. Clicking one sets it; nothing changes beforehand.",
+    "details": {
+      "p1": "A small model reads a condensed overview of what the page is about: the title, the headings as main topics, and the summary or the beginning. Code, formulas, and attachments are never included. The suggestion costs little and counts under “Suggestions” in the usage overview, paid for by the page’s workspace (on a shared-only page, by your own).",
+      "p2": "If AI is turned off, a model is missing, or it does not respond, a single sentence below the button explains why. Drawn icons take the color selected at the top of the picker. Agents request the same using exo_page_icon_suggest and set the icon with exo_page_set_layout."
+    },
+    "where": "In the icon picker: click the page icon or “Add icon” above the title, the icon in the page tree, or the page properties."
+  },
   "titelbild-menue": {
     "title": "Cover image from gallery, file, link, or AI",
     "summary": "An “Add cover” button (on a cover image: “Change”) opens a small menu with four options: a calm color or gradient from the gallery, an image from your device, an image via web link, or one painted by AI.",

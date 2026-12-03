@@ -338,6 +338,7 @@ function PageProperties({ workspaceId, detail }: { workspaceId: string; detail: 
           icon={detail.icon}
           iconColor={detail.iconColor}
           type={detail.type}
+          documentId={detail.id}
           onSelect={(selection) => {
             void updateDocument.mutateAsync({ documentId: detail.id, request: selection });
           }}

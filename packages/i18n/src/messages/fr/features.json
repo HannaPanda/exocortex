@@ -361,6 +361,15 @@
     },
     "where": "Au-dessus du titre de la page sous « Ajouter une image de couverture », ou sur une image de couverture sous « Modifier », à chaque fois via « Générer avec l’IA »."
   },
+  "seitensymbol-vorschlagen": {
+    "title": "Suggérer une icône de page à partir du contenu",
+    "summary": "Dans le sélecteur d’icône d’une page, « Suggérer à partir du contenu » propose quelques icônes adaptées, mélangeant émojis et symboles dessinés. Un clic en applique une, rien ne change auparavant.",
+    "details": {
+      "p1": "Un petit modèle lit une version abrégée du contenu de la page : le titre, les sous-titres comme thèmes principaux et le résumé ou le début. Le code, les formules et les pièces jointes ne sont jamais transmis. La suggestion coûte peu et est comptabilisée dans l’aperçu de l’utilisation sous « Suggestions », financée par l’espace de travail de la page (sur une page simplement partagée, par le tien).",
+      "p2": "Si l’IA est désactivée, qu’un modèle manque ou ne répond pas, une phrase sous le bouton explique pourquoi. Les symboles dessinés prennent la couleur sélectionnée en haut du sélecteur. Les agents demandent la même chose avec exo_page_icon_suggest et appliquent l’icône avec exo_page_set_layout."
+    },
+    "where": "Dans le sélecteur d’icône : clique sur l’icône de la page ou sur « Ajouter une icône » au-dessus du titre, sur l’icône dans l’arborescence des pages, ou dans les propriétés de la page."
+  },
   "titelbild-menue": {
     "title": "Image de couverture depuis la galerie, un fichier, un lien ou l’IA",
     "summary": "Un bouton « Ajouter une image de couverture » (ou « Modifier » sur une image existante) ouvre un petit menu avec quatre options : une couleur sobre ou un dégradé de la galerie, une image depuis ton appareil, une image du web via un lien, ou une image peinte par l’IA.",

@@ -122,7 +122,19 @@
     "allSymbolsLoading": "Caricamento di tutti i simboli …",
     "remove": "Rimuovi simbolo",
     "change": "Cambia simbolo",
-    "add": "Aggiungi simbolo"
+    "add": "Aggiungi simbolo",
+    "suggest": "Suggerisci dal contenuto",
+    "suggesting": "Ricerca dei suggerimenti…",
+    "suggestedGroup": "Simboli suggeriti",
+    "suggestedHint": "In linea con il contenuto. Fai clic per impostare il simbolo.",
+    "suggestFailed": {
+      "nothing_to_suggest": "La pagina non ha ancora un titolo né un testo da cui ricavare suggerimenti.",
+      "ai_unavailable": "I suggerimenti richiedono l’IA, che al momento è disattivata o priva di modello.",
+      "provider_failed": "Il modello non ha fornito alcun suggerimento utile. Riprova.",
+      "key_unreadable": "La chiave IA personalizzata di questa area di lavoro non è leggibile. Inseriscila di nuovo nelle impostazioni.",
+      "timed_out": "La richiesta del suggerimento ha impiegato troppo tempo. Riprova.",
+      "error": "La richiesta non è andata a buon fine."
+    }
   },
   "cover": {
     "requestFailed": "La richiesta non è andata a buon fine.",

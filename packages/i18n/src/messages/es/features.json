@@ -361,6 +361,15 @@
     },
     "where": "Encima del título de la página en «Añadir portada», o sobre una portada existente en «Cambiar», en ambos casos dentro de «Generar con IA»."
   },
+  "seitensymbol-vorschlagen": {
+    "title": "Sugerir icono de página a partir del contenido",
+    "summary": "En el selector de iconos de una página, «Sugerir a partir del contenido» propone varios iconos adecuados, combinando emojis e iconos vectoriales. Un clic aplica uno; hasta entonces, nada cambia.",
+    "details": {
+      "p1": "Un modelo pequeño lee de forma resumida de qué trata la página: el título, los encabezados como temas principales y el resumen o el principio. El código, las fórmulas y los adjuntos nunca se envían. La sugerencia cuesta poco y se contabiliza en el resumen de uso dentro de «Sugerencias», pagada por el espacio de trabajo de la página (en una página compartida contigo, por el tuyo propio).",
+      "p2": "Si la IA está desactivada, falta un modelo o este no responde, una frase debajo del botón explica el motivo. Los iconos vectoriales adoptan el color seleccionado en la parte superior del selector. Los agentes pueden consultar lo mismo mediante exo_page_icon_suggest y aplicar el icono con exo_page_set_layout."
+    },
+    "where": "En el selector de iconos: haz clic en el icono de la página o en «Añadir icono» sobre el título, en el icono del árbol de páginas o en las propiedades de la página."
+  },
   "titelbild-menue": {
     "title": "Portada desde galería, archivo, enlace o IA",
     "summary": "Un botón «Añadir portada» (o «Cambiar» si ya hay una portada) abre un pequeño menú con cuatro opciones: un color sobrio o un degradado de la galería, una imagen de tu dispositivo, una imagen mediante enlace web o una creada por la IA.",

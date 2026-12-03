@@ -231,6 +231,7 @@ export function PageTreeRow({
                 icon={node.icon}
                 iconColor={node.iconColor}
                 type={node.type}
+                documentId={node.id}
                 open={iconPickerFor === node.id}
                 onOpenChange={(next) => setIconPickerFor(next ? node.id : null)}
                 onSelect={(selection) => setIcon(node.id, selection)}

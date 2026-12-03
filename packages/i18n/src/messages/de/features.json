@@ -361,6 +361,15 @@
     },
     "where": "Über dem Seitentitel unter „Titelbild hinzufügen“, auf einem Titelbild unter „Ändern“, jeweils „Mit KI erzeugen“."
   },
+  "seitensymbol-vorschlagen": {
+    "title": "Seitensymbol aus dem Inhalt vorschlagen",
+    "summary": "Im Symbolwähler einer Seite schlägt „Aus dem Inhalt vorschlagen“ einige passende Symbole vor, Emoji und gezeichnete Symbole gemischt. Ein Klick setzt eines, vorher ändert sich nichts.",
+    "details": {
+      "p1": "Ein kleines Modell liest gekürzt, worum es auf der Seite geht: den Titel, die Überschriften als Hauptthemen und die Zusammenfassung oder den Anfang. Code, Formeln und Anhänge gehen nie mit. Der Vorschlag kostet wenig und zählt in der Nutzungsübersicht unter „Vorschläge“, bezahlt vom Arbeitsbereich der Seite (auf einer nur geteilten Seite von deinem eigenen).",
+      "p2": "Ist die KI ausgeschaltet, fehlt ein Modell oder antwortet es nicht, steht unter dem Knopf in einem Satz, woran es liegt. Gezeichnete Symbole bekommen die Farbe, die oben im Wähler gewählt ist. Agenten fragen dasselbe mit exo_page_icon_suggest und setzen das Symbol mit exo_page_set_layout."
+    },
+    "where": "Im Symbolwähler: Klick auf das Seitensymbol oder „Symbol hinzufügen“ über dem Titel, das Symbol im Seitenbaum, die Seiteneigenschaften."
+  },
   "titelbild-menue": {
     "title": "Titelbild aus Galerie, Datei, Link oder KI",
     "summary": "Ein Knopf „Titelbild hinzufügen“ (auf einem Titelbild „Ändern“) öffnet ein kleines Menü mit vier Wegen: eine ruhige Farbe oder ein Verlauf aus der Galerie, ein Bild von deinem Gerät, ein Bild per Link aus dem Netz oder eines, das die KI malt.",

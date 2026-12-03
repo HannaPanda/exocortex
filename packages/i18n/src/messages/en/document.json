@@ -122,7 +122,19 @@
     "allSymbolsLoading": "Loading all symbols …",
     "remove": "Remove symbol",
     "change": "Change symbol",
-    "add": "Add symbol"
+    "add": "Add symbol",
+    "suggest": "Suggest from content",
+    "suggesting": "Looking for suggestions …",
+    "suggestedGroup": "Suggested symbols",
+    "suggestedHint": "Matches the content. Click to set the symbol.",
+    "suggestFailed": {
+      "nothing_to_suggest": "The page doesn’t have a title or text to base suggestions on yet.",
+      "ai_unavailable": "Suggestions require AI, which is turned off here or missing a model.",
+      "provider_failed": "The model didn’t return a usable suggestion. Try again.",
+      "key_unreadable": "This workspace’s own AI key can’t be read. Please enter it again in the settings.",
+      "timed_out": "The suggestion took too long. Try again.",
+      "error": "The request failed."
+    }
   },
   "cover": {
     "requestFailed": "The request failed.",

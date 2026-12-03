@@ -343,7 +343,8 @@
       "median": "Mediaan",
       "estimated": "geschat",
       "kindImage": "Omslagafbeeldingen",
-      "kindFill": "AI-kolommen"
+      "kindFill": "AI-kolommen",
+      "kindSuggestion": "Suggesties"
     },
     "noRunsTitle": "Geen runs in deze periode",
     "noRunsDescription": "Zodra de AI wordt gebruikt, zie je hier welk model wat heeft gekost.",

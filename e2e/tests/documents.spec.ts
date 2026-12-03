@@ -405,6 +405,45 @@ test.describe('documents', () => {
   });
 
   /**
+   * "Aus dem Inhalt vorschlagen" (issue #351). The model call is answered by
+   * the test, so no suggestion is paid for; what is proved is the picker's
+   * half: a failure is said in a sentence, the suggested symbols are drawn,
+   * and a click sets one through the ordinary page update.
+   */
+  test('suggests symbols from the content and sets the one clicked', async ({ page }) => {
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    const documentId = await createPage(page, `Vorschlag ${Date.now().toString(36)}`);
+    const treeIcon = page.getByTestId(`tree-icon-${documentId}`).locator('[data-icon]');
+
+    let answer: unknown = {
+      documentId,
+      suggestion: { outcome: 'failed', reason: 'ai_unavailable' },
+    };
+    await page.route('**/icon/suggestions', (route) =>
+      route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify(answer) }),
+    );
+
+    await page.getByTestId('add-page-icon').click();
+    await page.getByTestId('page-icon-suggest').click();
+    await expect(page.getByTestId('page-icon-suggest-note')).toContainText('KI');
+
+    answer = {
+      documentId,
+      suggestion: { outcome: 'suggested', icons: ['🏔️', 'lucide:mountain', 'lucide:map'] },
+    };
+    await page.getByTestId('page-icon-suggest').click();
+    await expect(page.getByTestId('page-icon-suggested-🏔️')).toBeVisible();
+    await page.getByTestId('page-icon-suggested-lucide:mountain').click();
+    await expect(treeIcon).toHaveAttribute('data-icon', 'lucide:mountain');
+
+    await page.getByTestId('page-icon-button').click();
+    await page.getByTestId('page-icon-suggest').click();
+    await page.getByTestId('page-icon-suggested-🏔️').click();
+    await expect(treeIcon).toHaveAttribute('data-icon', '🏔️');
+  });
+
+  /**
    * The picker offers every Lucide icon and every emoji, not the curated
    * shortlist it opens on. Both sets arrive in a chunk of their own, so this also
    * covers that the chunk is actually fetched when the picker is opened.

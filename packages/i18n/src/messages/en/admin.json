@@ -343,7 +343,8 @@
       "median": "Median",
       "estimated": "estimated",
       "kindImage": "Cover images",
-      "kindFill": "AI columns"
+      "kindFill": "AI columns",
+      "kindSuggestion": "Suggestions"
     },
     "noRunsTitle": "No runs in this period",
     "noRunsDescription": "As soon as the AI is used, you’ll see here which model cost what.",
