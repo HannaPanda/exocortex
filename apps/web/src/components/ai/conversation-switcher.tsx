@@ -88,7 +88,10 @@ export function ConversationSwitcher({
             <Button
               variant="ghost"
               size="sm"
-              className="min-w-0 gap-1"
+              // `shrink`: a button keeps its width by default, and a long
+              // title would push the header's other buttons off a phone's
+              // screen (issue #354).
+              className="min-w-0 shrink gap-1"
               data-testid="ai-conversation-switcher"
             >
               <span className="max-w-[14rem] truncate">{active?.title ?? t('newChat')}</span>
