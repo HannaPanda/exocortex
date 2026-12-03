@@ -227,7 +227,7 @@ function PushHint() {
 /**
  * "Demnächst fällig": nothing at all while no calendar view has anything
  * ahead, so a workspace without dates never learns the block exists, and a
- * button in its rule to put it away, which the appearance settings and the
+ * button under it to put it away, which the appearance settings and the
  * palette bring back.
  */
 export function UpcomingSection({
@@ -242,26 +242,7 @@ export function UpcomingSection({
   if (entries.length === 0) return null;
   return (
     <section className="flex flex-col gap-3" aria-labelledby="overview-upcoming">
-      <SectionRule
-        action={
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <button
-                  type="button"
-                  data-testid="overview-upcoming-hide"
-                  disabled={preference.pending}
-                  onClick={() => preference.change(false)}
-                  className="rounded-sm text-xs text-muted-foreground underline-offset-2 transition-colors hover:text-foreground hover:underline"
-                >
-                  {t('upcomingHide')}
-                </button>
-              }
-            />
-            <TooltipContent>{t('upcomingHideHint')}</TooltipContent>
-          </Tooltip>
-        }
-      >
+      <SectionRule>
         <span id="overview-upcoming">{t('upcoming')}</span>
       </SectionRule>
       <ul className="flex flex-col">
@@ -270,6 +251,24 @@ export function UpcomingSection({
         ))}
       </ul>
       <PushHint />
+      {/* Under the list rather than in the rule: the side column is narrow,
+          and an action beside the heading cut "Demnächst fällig" short. */}
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <button
+              type="button"
+              data-testid="overview-upcoming-hide"
+              disabled={preference.pending}
+              onClick={() => preference.change(false)}
+              className="self-start rounded-sm text-xs text-muted-foreground underline-offset-2 transition-colors hover:text-foreground hover:underline"
+            >
+              {t('upcomingHide')}
+            </button>
+          }
+        />
+        <TooltipContent>{t('upcomingHideHint')}</TooltipContent>
+      </Tooltip>
     </section>
   );
 }
