@@ -2514,6 +2514,9 @@ enum AiRunKind {
   /// One batch of database cells filled by a column's AI instruction (issue
   /// #237, ADR-099): one row per batch, its cells in `database_ai_fill_cell`.
   FILL
+  /// One short suggestion a person asked for, such as page symbols (issue
+  /// #351): written once when the call is over, like a picture.
+  SUGGESTION
 }
 
 model AiRun {

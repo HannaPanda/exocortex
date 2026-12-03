@@ -131,33 +131,47 @@ export interface CoverPrompt {
   context: DocumentCoverContext;
 }
 
+/** What a page is about, cut short: the same material a cover and a symbol suggestion read. */
+export interface PageAbout {
+  title: string;
+  topics: string[];
+  passage: string;
+  source: DocumentCoverContext['source'];
+}
+
 /**
- * The prompt the image model receives when the page context was asked for.
- * `null` when the page offers nothing to draw from and the person wrote
- * nothing either: an empty page has no theme to guess.
+ * The title, the topics and the summary or opening of a page, each cut
+ * short. Shared by the cover prompt and the page symbol suggestion (issue
+ * #351), so both say the same about a page and neither reads code, formulas
+ * or attachment text.
  */
-export function composeCoverPrompt(input: CoverPromptInput): CoverPrompt | null {
+export function readPageAbout(input: Omit<CoverPromptInput, 'prompt'>): PageAbout {
   const material = readCoverMaterial(input.document);
   const title = clip(input.title, MAX_TITLE_CHARS);
   const summary = input.summary === null ? '' : clip(input.summary, MAX_COVER_PASSAGE_CHARS);
   const passage = summary.length > 0 ? summary : material.opening;
   const source: DocumentCoverContext['source'] =
     summary.length > 0 ? 'summary' : material.opening.length > 0 ? 'opening' : 'none';
+  return { title, topics: material.topics, passage, source };
+}
+
+/**
+ * The prompt the image model receives when the page context was asked for.
+ * `null` when the page offers nothing to draw from and the person wrote
+ * nothing either: an empty page has no theme to guess.
+ */
+export function composeCoverPrompt(input: CoverPromptInput): CoverPrompt | null {
+  const { title, topics, passage, source } = readPageAbout(input);
   const own = input.prompt.trim();
 
-  if (
-    own.length === 0 &&
-    title.length === 0 &&
-    material.topics.length === 0 &&
-    passage.length === 0
-  ) {
+  if (own.length === 0 && title.length === 0 && topics.length === 0 && passage.length === 0) {
     return null;
   }
 
   const about = [
     title.length > 0 ? `Die Seite heißt „${title}".` : null,
     passage.length > 0 ? `Worum es geht: ${passage}` : null,
-    material.topics.length > 0 ? `Hauptthemen: ${material.topics.join(', ')}.` : null,
+    topics.length > 0 ? `Hauptthemen: ${topics.join(', ')}.` : null,
   ].filter((line): line is string => line !== null);
 
   const prompt =
@@ -176,5 +190,15 @@ export function composeCoverPrompt(input: CoverPromptInput): CoverPrompt | null 
           'Zeige eine Szene oder einen Gegenstand, der dieses Thema verkörpert.',
         ];
 
-  return { prompt: prompt.join('\n'), context: { title, topics: material.topics, source } };
+  return { prompt: prompt.join('\n'), context: { title, topics, source } };
+}
+
+/** Materialized JSON is written by the editor package; anything else reads as no content. */
+export function isProseMirrorNode(value: unknown): value is ProseMirrorNode {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'type' in value &&
+    typeof (value as { type: unknown }).type === 'string'
+  );
 }

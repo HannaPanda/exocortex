@@ -53,6 +53,7 @@ export * from './memory-facts';
 export * from './notifications';
 export * from './overviews';
 export * from './page-history';
+export * from './page-icon-suggestion';
 export * from './primitives';
 export * from './projects';
 export * from './provider-routing';

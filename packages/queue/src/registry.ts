@@ -81,6 +81,12 @@ export const QUEUE_JOB_OPTIONS: Partial<Record<QueueName, JobsOptions>> = {
     removeOnComplete: { age: 300, count: 200 },
     removeOnFail: { age: 3_600, count: 200 },
   },
+  // Page symbols (issue #351) are waited on like a title: no retry, kept briefly.
+  [QUEUE_NAMES.pageIconSuggestion]: {
+    attempts: 1,
+    removeOnComplete: { age: 300, count: 200 },
+    removeOnFail: { age: 3_600, count: 200 },
+  },
   // An AI fill settles its own cells (issue #237): a second attempt would ask
   // the model again for cells the first one paid for. Asking again is a retry
   // somebody starts, which is a new batch.

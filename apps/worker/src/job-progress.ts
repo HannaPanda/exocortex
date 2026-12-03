@@ -57,6 +57,8 @@ export interface JobProgressEvent {
     // Nor does a title suggestion: the request that asked for it is still
     // open and receives the answer itself (issue #233).
     | typeof QUEUE_NAMES.conversationTitle
+    // Nor do page symbols: the picker's request receives them itself (issue #351).
+    | typeof QUEUE_NAMES.pageIconSuggestion
     // Nor does an AI fill: its cells are its progress, and each one reports
     // as `database.ai_fill.changed` or as the row it wrote (issue #237).
     | typeof QUEUE_NAMES.databaseAiFill

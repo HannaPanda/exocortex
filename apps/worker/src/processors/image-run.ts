@@ -18,6 +18,12 @@ import { estimateCostMicroUsd } from './ai-run/completion';
  * right.
  */
 export interface ImageRunRecord {
+  /**
+   * `SUGGESTION` for a short suggestion a person asked for, such as page
+   * symbols (issue #351): one call, written once when it is over, exactly
+   * like a picture, so it shares this row and this recorder.
+   */
+  kind?: 'IMAGE' | 'SUGGESTION';
   workspaceId: string;
   documentId: string;
   userId: string;
@@ -58,7 +64,7 @@ export function imageRunData(
   const { usage, diagnosis } = record;
   const reported = usage?.providerCostMicroUsd ?? null;
   return {
-    kind: 'IMAGE',
+    kind: record.kind ?? 'IMAGE',
     workspaceId: record.workspaceId,
     documentId: record.documentId,
     createdById: record.userId,

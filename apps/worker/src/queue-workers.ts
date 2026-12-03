@@ -33,6 +33,7 @@ import { createMaintenanceProcessor } from './processors/maintenance';
 import { createMaterializeDocumentProcessor } from './processors/materialize-document';
 import { createMemoryCaptureProcessor } from './processors/memory-capture';
 import { createMemoryConsolidateProcessor } from './processors/memory-consolidate';
+import { createPageIconSuggestionProcessor } from './processors/page-icon-suggestion';
 import { createProjectBuildProcessor } from './processors/project-build';
 import { createPushDeliveryProcessor } from './processors/push-delivery';
 import { createRenderProcessor } from './processors/render';
@@ -66,6 +67,7 @@ export function startQueueWorkers(
     ...startCoreWorkers(env, runtime, logger),
     ...startMediaWorkers(env, runtime, logger),
     ...startDeliveryWorkers(env, runtime, logger),
+    startPageIconSuggestionWorker(env, runtime, logger),
   ];
 }
 
@@ -316,6 +318,32 @@ function startCoreWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger
     conversationTitle,
     databaseAiFill,
   ];
+}
+
+/**
+ * Page symbols somebody asked for in the picker (issue #351): one short
+ * model call answered to the waiting request, like a title, and recorded as
+ * an `ai_run` of kind SUGGESTION. Concurrency 2 and one attempt, for the same
+ * reasons as the title. Its own function because `startCoreWorkers` is at
+ * the length limit.
+ */
+function startPageIconSuggestionWorker(
+  env: WorkerEnv,
+  runtime: WorkerRuntime,
+  logger: Logger,
+): QueueWorker {
+  const { prisma, providerFor, readSettings } = runtime;
+  return createTypedWorker({
+    name: QUEUE_NAMES.pageIconSuggestion,
+    redisUrl: env.REDIS_URL,
+    logger,
+    concurrency: 2,
+    handler: createPageIconSuggestionProcessor({
+      settings: readSettings,
+      providerFor,
+      recordRun: createImageRunRecorder({ prisma, logger }),
+    }),
+  });
 }
 
 /** Everything that turns a file, a page or a calendar into something else. */

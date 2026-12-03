@@ -7,18 +7,17 @@ import {
   QUEUE_NAMES,
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
-import { type ProseMirrorNode } from '@exocortex/editor';
 import { QueueRegistry } from '@exocortex/queue';
 
 import { AttachmentsService } from '../attachments/attachments.service';
 import { requireUploadRole } from '../attachments/upload-access';
 import { AppError } from '../common/app-error';
-import { confinedMembershipWhere, currentAiRunId } from '../common/correlation';
+import { currentAiRunId } from '../common/correlation';
 import { PRISMA, QUEUES } from '../platform/platform.module';
 import { SettingsService } from '../platform/settings.service';
 
-import { composeCoverPrompt } from './cover-context';
-import { type CoverPayer, resolveCoverPayer } from './cover-payer';
+import { composeCoverPrompt, isProseMirrorNode } from './cover-context';
+import { type CoverPayer, coverPayerLookups, resolveCoverPayer } from './cover-payer';
 import { DocumentsService } from './documents.service';
 
 /**
@@ -244,37 +243,7 @@ export class DocumentCoverService {
   ): Promise<CoverPayer> {
     return resolveCoverPayer(
       { context, userId, runId: currentAiRunId() },
-      {
-        runWorkspace: (runId) =>
-          this.prisma.aiRun.findUnique({
-            where: { id: runId },
-            select: { workspaceId: true, createdById: true },
-          }),
-        firstOwnWorkspace: async (ownerId) => {
-          // The order of the reader's own list, as `listForUser` keeps it, so
-          // this is the workspace the chat panel offers first on a shared page.
-          const membership = await this.prisma.workspaceMember.findFirst({
-            where: {
-              userId: ownerId,
-              workspace: { archivedAt: null, isMemory: false },
-              ...confinedMembershipWhere(),
-            },
-            orderBy: [{ position: { sort: 'asc', nulls: 'last' } }, { createdAt: 'asc' }],
-            select: { workspaceId: true },
-          });
-          return membership?.workspaceId ?? null;
-        },
-      },
+      coverPayerLookups(this.prisma),
     );
   }
-}
-
-/** Materialized JSON is written by the editor package; anything else reads as no content. */
-function isProseMirrorNode(value: unknown): value is ProseMirrorNode {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'type' in value &&
-    typeof (value as { type: unknown }).type === 'string'
-  );
 }

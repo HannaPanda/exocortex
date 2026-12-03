@@ -1,6 +1,8 @@
 import { type DocumentGrant } from '@exocortex/auth';
+import { type PrismaClient } from '@exocortex/database';
 
 import { AppError } from '../common/app-error';
+import { confinedMembershipWhere } from '../common/correlation';
 
 /**
  * Which workspace pays for a cover the AI draws (issue #264, ADR-090, ADR-092).
@@ -67,4 +69,32 @@ export async function resolveCoverPayer(
     );
   }
   return { workspaceId: own, source: 'own_workspace' };
+}
+
+/**
+ * The two lookups over the database. Shared by the cover and the page symbol
+ * suggestion (issue #351), which is paid for by the same rule.
+ */
+export function coverPayerLookups(prisma: PrismaClient): CoverPayerLookups {
+  return {
+    runWorkspace: (runId) =>
+      prisma.aiRun.findUnique({
+        where: { id: runId },
+        select: { workspaceId: true, createdById: true },
+      }),
+    firstOwnWorkspace: async (ownerId) => {
+      // The order of the reader's own list, as `listForUser` keeps it, so
+      // this is the workspace the chat panel offers first on a shared page.
+      const membership = await prisma.workspaceMember.findFirst({
+        where: {
+          userId: ownerId,
+          workspace: { archivedAt: null, isMemory: false },
+          ...confinedMembershipWhere(),
+        },
+        orderBy: [{ position: { sort: 'asc', nulls: 'last' } }, { createdAt: 'asc' }],
+        select: { workspaceId: true },
+      });
+      return membership?.workspaceId ?? null;
+    },
+  };
 }

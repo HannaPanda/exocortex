@@ -287,6 +287,7 @@ function ModelTable({ usage }: { usage: AiUsageResponse }) {
                   {row.model} · {row.provider}
                   {row.kind === 'image' ? ` · ${t('kindImage')}` : null}
                   {row.kind === 'fill' ? ` · ${t('kindFill')}` : null}
+                  {row.kind === 'suggestion' ? ` · ${t('kindSuggestion')}` : null}
                 </div>
               </TableCell>
               <TableCell label={t('runs')} className="text-right tabular-nums">

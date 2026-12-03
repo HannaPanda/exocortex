@@ -31,6 +31,7 @@ export const QUEUE_NAMES = {
   workflow: 'workflow',
   conversationCompaction: 'conversation-compaction',
   conversationTitle: 'conversation-title',
+  pageIconSuggestion: 'page-icon-suggestion',
   databaseAiFill: 'database-ai-fill',
 } as const;
 
@@ -54,6 +55,7 @@ export const queueNameSchema = z.enum([
   QUEUE_NAMES.workflow,
   QUEUE_NAMES.conversationCompaction,
   QUEUE_NAMES.conversationTitle,
+  QUEUE_NAMES.pageIconSuggestion,
   QUEUE_NAMES.databaseAiFill,
 ]);
 export type QueueName = z.infer<typeof queueNameSchema>;
@@ -746,6 +748,32 @@ export const conversationTitleJobSchema = jobBase.extend({
 export type ConversationTitleJob = z.infer<typeof conversationTitleJobSchema>;
 
 /**
+ * A person asked for page symbols that fit a page (issue #351).
+ *
+ * Waited on like a title suggestion (`QueueRegistry.enqueueAndWait`), and run
+ * in the worker for the same reason: only the worker reads a workspace's own
+ * key (ADR-090, ADR-091). The API read the page as the person and hands over
+ * what the model may know, cut short: the title, the headings as topics and
+ * the summary or opening. The worker reads no page. It writes one `ai_run`
+ * of kind SUGGESTION for the usage report and returns a `PageIconSuggestion`;
+ * setting a symbol is the person's click.
+ */
+export const pageIconSuggestionJobSchema = jobBase.extend({
+  documentId: idSchema,
+  /** The workspace that pays: the page's, or a share reader's own (issue #264). */
+  workspaceId: idSchema,
+  userId: idSchema,
+  /** The workspace's default model; the compaction model setting still wins. */
+  model: z.string().min(1).max(200),
+  /** That model's `provider` column: a subscription preset or OpenRouter (issue #187). */
+  provider: z.string().min(1).max(64),
+  title: z.string().max(400),
+  topics: z.array(z.string().max(200)).max(20),
+  passage: z.string().max(1_000),
+});
+export type PageIconSuggestionJob = z.infer<typeof pageIconSuggestionJobSchema>;
+
+/**
  * A database column filled by its AI instruction (issue #237, ADR-099).
  *
  * - `run` works through one batch the API created: an `ai_run` of kind FILL
@@ -788,6 +816,7 @@ export const JOB_SCHEMAS = {
   [QUEUE_NAMES.workflow]: workflowJobSchema,
   [QUEUE_NAMES.conversationCompaction]: conversationCompactionJobSchema,
   [QUEUE_NAMES.conversationTitle]: conversationTitleJobSchema,
+  [QUEUE_NAMES.pageIconSuggestion]: pageIconSuggestionJobSchema,
   [QUEUE_NAMES.databaseAiFill]: databaseAiFillJobSchema,
 } as const;
 
@@ -811,5 +840,6 @@ export type JobPayloadMap = {
   [QUEUE_NAMES.workflow]: WorkflowJob;
   [QUEUE_NAMES.conversationCompaction]: ConversationCompactionJob;
   [QUEUE_NAMES.conversationTitle]: ConversationTitleJob;
+  [QUEUE_NAMES.pageIconSuggestion]: PageIconSuggestionJob;
   [QUEUE_NAMES.databaseAiFill]: DatabaseAiFillJob;
 };

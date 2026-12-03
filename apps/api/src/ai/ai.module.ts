@@ -15,6 +15,8 @@ import { ConversationSearchService } from './conversation-search';
 import { ConversationSourcesService } from './conversation-sources.service';
 import { ConversationsController } from './conversations.controller';
 import { ConversationsService } from './conversations.service';
+import { PageIconSuggestionController } from './page-icon-suggestion.controller';
+import { PageIconSuggestionService } from './page-icon-suggestion.service';
 import { RunChangesService } from './run-changes.service';
 import { RunInspectionService } from './run-inspection.service';
 
@@ -26,7 +28,12 @@ import { RunInspectionService } from './run-inspection.service';
   // `AttachmentsModule` for the upload a chat file goes through (issue #223).
   // `RealtimeModule` to say a chat's questions were overtaken (issue #275).
   imports: [DocumentsModule, SearchModule, AttachmentsModule, RealtimeModule],
-  controllers: [AiController, PublicAiModelsController, ConversationsController],
+  controllers: [
+    AiController,
+    PublicAiModelsController,
+    ConversationsController,
+    PageIconSuggestionController,
+  ],
   providers: [
     AiService,
     AiModelResolverService,
@@ -37,6 +44,7 @@ import { RunInspectionService } from './run-inspection.service';
     ConversationSourcesService,
     RunInspectionService,
     RunChangesService,
+    PageIconSuggestionService,
   ],
   exports: [
     AiService,

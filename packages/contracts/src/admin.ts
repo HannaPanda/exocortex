@@ -164,9 +164,11 @@ export const aiUsageModelRowSchema = z.object({
   provider: z.string(),
   /**
    * What the rows were (issue #252, ADR-090): runs of the built-in AI, or
-   * pictures drawn for page covers. A model that did both has a row of each.
+   * pictures drawn for page covers, database cells filled, or short
+   * suggestions such as page symbols (issue #351). A model that did several
+   * has a row of each.
    */
-  kind: z.enum(['chat', 'image', 'fill']).default('chat'),
+  kind: z.enum(['chat', 'image', 'fill', 'suggestion']).default('chat'),
   /** The registry's display name, or null for a model the registry no longer holds. */
   displayName: z.string().nullable(),
   runs: z.number().int().nonnegative(),
