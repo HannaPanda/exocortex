@@ -282,17 +282,39 @@ test.describe('AI side panel', () => {
     await expect(blue).toBeVisible();
     await expect(question.getByTestId('chat-question-free')).toBeVisible();
 
+    // The same chat open in a second tab (or on the phone) follows the run
+    // the answer starts as well, without a reload (issue #345).
+    const workspaceId = /\/arbeitsbereich\/([a-z0-9]+)/.exec(page.url())?.[1] ?? '';
+    await page.evaluate((key) => {
+      const current = sessionStorage.getItem(key);
+      if (current !== null) localStorage.setItem(key, current);
+    }, `exocortex.ai.conversation.${workspaceId}`);
+    const other = await page.context().newPage();
+    await other.goto(page.url());
+    await other.getByTestId('context-tab-ai').click();
+    await expect(other.getByTestId('chat-question')).toContainText('Welche Farbe?', {
+      timeout: 30_000,
+    });
+
+    const answersBefore = await page.getByTestId('ai-answer').count();
     await blue.click();
     await expect(question).toHaveCount(0, { timeout: 30_000 });
-    // The answer is the person's message now, under a line naming the question.
-    await expect(page.getByTestId('ai-question').last()).toHaveText('Blau', { timeout: 30_000 });
-    await expect(page.getByTestId('ai-transcript')).toContainText(
-      'Antwort auf die Rückfrage „Welche Farbe?“',
-    );
-    await expect(page.getByTestId('ai-run-activity')).toBeHidden({
-      timeout: AI_RUN_FINISH_TIMEOUT_MS,
-    });
-    await expect(page.getByTestId('ai-answer').last()).toContainText(/blau/i);
+    for (const view of [page, other]) {
+      // The answer is the person's message now, under a line naming the question.
+      await expect(view.getByTestId('ai-question').last()).toHaveText('Blau', { timeout: 30_000 });
+      await expect(view.getByTestId('ai-transcript')).toContainText(
+        'Antwort auf die Rückfrage „Welche Farbe?“',
+      );
+      // The run the answer started is followed, and its answer arrives live.
+      await expect
+        .poll(() => view.getByTestId('ai-answer').count(), { timeout: AI_RUN_FINISH_TIMEOUT_MS })
+        .toBeGreaterThan(answersBefore);
+      await expect(view.getByTestId('ai-run-activity')).toBeHidden({
+        timeout: AI_RUN_FINISH_TIMEOUT_MS,
+      });
+      await expect(view.getByTestId('ai-answer').last()).toContainText(/blau/i);
+    }
+    await other.close();
   });
 
   /**
