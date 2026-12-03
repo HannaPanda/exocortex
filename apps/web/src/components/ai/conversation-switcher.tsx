@@ -1,6 +1,13 @@
 'use client';
 
-import { ArchiveIcon, ChevronDownIcon, ListIcon, PencilIcon, PlusIcon } from 'lucide-react';
+import {
+  ArchiveIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ListIcon,
+  PencilIcon,
+  PlusIcon,
+} from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
@@ -8,6 +15,7 @@ import * as React from 'react';
 import { type AiConversation } from '@exocortex/contracts';
 import {
   Button,
+  cn,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -39,6 +47,10 @@ export interface ConversationSwitcherProps {
  * was never a way to find a conversation from three weeks ago, and pretending
  * otherwise is what kept the chat history unreachable. Everything past the last
  * few lives in `/chats`, which this menu links to.
+ *
+ * The open chat is marked the way every "you are here" is (issue #349):
+ * `accent-strong` that a hover does not wash out, full weight, a check mark so
+ * it does not rest on colour alone, and `aria-current` for a screen reader.
  */
 export function ConversationSwitcher({
   workspaceId,
@@ -102,44 +114,59 @@ export function ConversationSwitcher({
             <ListIcon /> {t('allChats')}
           </DropdownMenuItem>
           {visible.length > 0 ? <DropdownMenuSeparator /> : null}
-          {visible.map((conversation) => (
-            <div key={conversation.id} className="flex items-center gap-0.5">
-              <DropdownMenuItem
-                className="min-w-0 flex-1"
-                onClick={() => {
-                  setMenuOpen(false);
-                  onSelect(conversation.id);
-                }}
-              >
-                <span className="min-w-0 flex-1 truncate">{conversation.title}</span>
-                <span className="shrink-0 text-xs text-muted-foreground">
-                  {formatRelativeTime(conversation.lastMessageAt)}
-                </span>
-              </DropdownMenuItem>
-              <button
-                type="button"
-                aria-label={t('rename')}
-                className="shrink-0 rounded-sm p-1 text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  setRenaming(conversation);
-                }}
-              >
-                <PencilIcon className="size-3.5" />
-              </button>
-              <button
-                type="button"
-                aria-label={t('archive')}
-                className="shrink-0 rounded-sm p-1 text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  void archive(conversation);
-                }}
-              >
-                <ArchiveIcon className="size-3.5" />
-              </button>
-            </div>
-          ))}
+          {visible.map((conversation) => {
+            const current = conversation.id === activeConversationId;
+            return (
+              <div key={conversation.id} className="flex items-center gap-0.5">
+                <DropdownMenuItem
+                  className={cn(
+                    'min-w-0 flex-1',
+                    current &&
+                      'bg-accent-strong font-medium text-foreground data-highlighted:bg-accent-strong data-highlighted:text-foreground',
+                  )}
+                  aria-current={current ? 'true' : undefined}
+                  data-testid="ai-conversation-option"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onSelect(conversation.id);
+                  }}
+                >
+                  <span className="min-w-0 flex-1 truncate">{conversation.title}</span>
+                  <span
+                    className={cn(
+                      'shrink-0 text-xs',
+                      current ? 'text-foreground' : 'text-muted-foreground',
+                    )}
+                  >
+                    {formatRelativeTime(conversation.lastMessageAt)}
+                  </span>
+                  {current ? <CheckIcon aria-hidden /> : null}
+                </DropdownMenuItem>
+                <button
+                  type="button"
+                  aria-label={t('rename')}
+                  className="shrink-0 rounded-sm p-1 text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setRenaming(conversation);
+                  }}
+                >
+                  <PencilIcon className="size-3.5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label={t('archive')}
+                  className="shrink-0 rounded-sm p-1 text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    void archive(conversation);
+                  }}
+                >
+                  <ArchiveIcon className="size-3.5" />
+                </button>
+              </div>
+            );
+          })}
         </DropdownMenuContent>
       </DropdownMenu>
 

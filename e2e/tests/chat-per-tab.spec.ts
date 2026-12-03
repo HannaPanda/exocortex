@@ -36,6 +36,20 @@ async function choose(page: Page, title: string): Promise<void> {
   await expect(page.getByTestId('ai-conversation-switcher')).toContainText(title);
 }
 
+/**
+ * Opens the switcher and checks that exactly the named chat is marked as the
+ * open one (issue #349), then closes the menu by choosing that chat again.
+ */
+async function expectMarked(page: Page, title: string): Promise<void> {
+  await page.getByTestId('ai-conversation-switcher').click();
+  const options = page.getByRole('menu').getByTestId('ai-conversation-option');
+  const marked = options.and(page.locator('[aria-current="true"]'));
+  await expect(marked).toHaveCount(1);
+  await expect(marked).toContainText(title);
+  await marked.click();
+  await expect(page.getByRole('menu')).toBeHidden();
+}
+
 async function openPanel(page: Page): Promise<void> {
   await page.getByTestId('context-tab-ai').click();
   await expect(page.getByTestId('ai-conversation-switcher')).toBeVisible({ timeout: 30_000 });
@@ -77,6 +91,7 @@ test('keeps a chat chosen in one tab out of the other, and each page keeps its o
 
   // ... and goes its own way from then on.
   await choose(other, titles.second);
+  await expectMarked(other, titles.second);
   await page.bringToFront();
   await expect(page.getByTestId('ai-conversation-switcher')).toContainText(titles.first);
   await page.reload();
@@ -99,4 +114,55 @@ test('keeps a chat chosen in one tab out of the other, and each page keeps its o
   await openPanel(other);
   await expect(other.getByTestId('ai-conversation-switcher')).toContainText(titles.first);
   await other.close();
+});
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('marks the open chat in the switcher', async ({ page, baseURL }) => {
+    const origin = baseURL as string;
+    page.on('response', (response) => {
+      if (response.request().method() !== 'POST') return;
+      if (new URL(response.url()).pathname !== '/api/ai/conversations') return;
+      void response
+        .json()
+        .then((body: { conversation?: { id: string } }) => {
+          if (body.conversation !== undefined && !created.includes(body.conversation.id)) {
+            created.push(body.conversation.id);
+          }
+        })
+        .catch(() => undefined);
+    });
+
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+$/, { timeout: 60_000 });
+    const workspaceId = workspaceIdFrom(page);
+    const title = `Handychat ${Date.now().toString(36)}`;
+    const response = await page.request.post('/api/ai/conversations', {
+      data: { workspaceId, title },
+      headers: { origin },
+    });
+    expect(response.ok(), await response.text()).toBe(true);
+    await page.reload();
+
+    // `/help` is answered by the API itself; no model is asked.
+    await expect(page.getByTestId('chat-start-input')).toBeVisible({ timeout: 30_000 });
+    await page.getByTestId('chat-start-input').fill('/help ');
+    await page.getByTestId('chat-start-send').tap();
+    await expect(page.getByTestId('ai-command-answer')).toBeVisible({ timeout: 30_000 });
+
+    // The chat just started is the marked one, the older one is not ...
+    await page.getByTestId('ai-conversation-switcher').tap();
+    const options = page.getByRole('menu').getByTestId('ai-conversation-option');
+    const marked = options.and(page.locator('[aria-current="true"]'));
+    await expect(marked).toHaveCount(1);
+    await expect(marked).not.toContainText(title);
+
+    // ... until the older one is chosen.
+    await options.filter({ hasText: title }).tap();
+    await expect(page.getByTestId('ai-conversation-switcher')).toContainText(title);
+    await page.getByTestId('ai-conversation-switcher').tap();
+    await expect(marked).toHaveCount(1);
+    await expect(marked).toContainText(title);
+  });
 });
