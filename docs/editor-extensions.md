@@ -838,7 +838,12 @@ moves:
 - **When.** Only while the editor is editable and focused: it goes with the
   focus (a menu, the sidebar, another window) and is never there on a page
   that is only read or in print. It jumps from block to block; only appearing
-  and going fade, over `duration-fast`.
+  and going fade, over `duration-fast`. Once the fade is over, a hidden line
+  is parked at the top with no height (`PARK_AFTER_MS`): an absolutely placed
+  box lengthens the scroll area wherever it stands, and nothing measures it
+  while it is hidden, so after a rewrap that shortened the page its old place
+  kept the page as long as before, and the reader stood in empty space behind
+  the end (issue #344).
 - **Switched off** by the account preference `activeBlockMarker` (on by
   default; `/api/me/preferences`, `exo_me_preferences_set`, the editor group of
   the settings dialog, the palette). `ActiveBlockMarkerSync` in the editor
@@ -911,6 +916,34 @@ right of the document area, "Zum Seitenende" and "Zum Seitenanfang" (issue
 The buttons are `FloatingJumpButton`, the chat's jump button (#242) moved out
 of the panel so both look the same. Unit tests: `page-jumps-geometry.test.ts`;
 the browser: `e2e/tests/page-jumps.spec.ts`.
+
+## The reader's place across a change of width
+
+A page that changes its width (`Document.layout` from the palette or the
+properties dialog, a pinned outline taking its column, a resized window or
+side bar) rewraps, and a long page gets hundreds of lines shorter or longer
+while `scrollTop` stays the same number of pixels. The browser's scroll
+anchoring does not step in: a width change on the anchor's ancestors is what
+suppresses it. `ReadingPointKeeper`
+(`apps/web/src/components/editor/reading-point.ts`, page editor only) keeps
+the place itself (issue #344):
+
+- **What the place is** (`readingPointOf`): at the end of the scroll range,
+  the end; else the caret, while it is in view, at its height on the screen,
+  focused or not (the palette and the dialog hold the focus while the width
+  is chosen); else the first block reaching into the screen, with the share
+  of its height already scrolled past. At the very top there is nothing to
+  keep.
+- **When it is taken:** in the frame after a scroll or a transaction, with
+  the editor's width it was taken at.
+- **When it is put back** (`readingPointShift`): when a `ResizeObserver` on
+  the editor reports a width other than that one. The end is scrolled to; the
+  caret and the block are scrolled by the difference. A place taken after the
+  rewrap already (same width) moves nothing.
+
+Unit tests: `reading-point.test.ts`; the browser, from the end of the page,
+in the middle, with a caret and with the outline pinned:
+`e2e/tests/page-width-switch.spec.ts`.
 
 ## The heading a jump landed on
 

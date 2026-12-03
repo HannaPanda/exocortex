@@ -113,6 +113,7 @@ import {
 } from './saved-query-embed-context';
 import { Spellcheck } from './spellcheck';
 import { WebAddressPaste } from './web-address-paste';
+import { ReadingPointKeeper } from './reading-point';
 import { WritingRoom } from './writing-room';
 
 interface CollaborativeEditorProps {
@@ -450,6 +451,9 @@ function EditorSurface({
           // room past the end of the page that `globals.css` gives it
           // (issue #281).
           WritingRoom,
+          // The reader's place survives a change of the page's width: the
+          // end stays the end, the caret or the top block stays put (#344).
+          ReadingPointKeeper,
           // A short line in the left margin beside the block the caret is in
           // (issue #238). Only while writing; `ActiveBlockMarkerSync` in the
           // chrome switches it off for a reader who chose that.
