@@ -156,6 +156,26 @@ export type CodeLineNumbers = z.infer<typeof codeLineNumbersSchema>;
 export const DEFAULT_CODE_LINE_NUMBERS: CodeLineNumbers = 'hover';
 
 /**
+ * How much the interface moves for this person (issue #299).
+ *
+ * `off` stills every transition and animation, as `prefers-reduced-motion`
+ * does: a menu appears, a loading state appears after its wait, nothing
+ * glides. `subtle` is the vocabulary DESIGN.md describes ("Motion"): one
+ * curve, `duration-fast` for every transition. `more` lets the same
+ * transitions run longer and adds the ones that are only worth having when
+ * somebody asked for them (a menu growing out of its trigger, the AI's text
+ * fading in as it arrives). Every one of them still reports a state change
+ * (the Motion-Is-State Rule); `more` is never decoration.
+ *
+ * The operating system's `prefers-reduced-motion` wins over every choice
+ * here: it is a need, this is a taste.
+ */
+export const MOTION_LEVELS = ['off', 'subtle', 'more'] as const;
+export const motionLevelSchema = z.enum(MOTION_LEVELS);
+export type MotionLevel = z.infer<typeof motionLevelSchema>;
+export const DEFAULT_MOTION_LEVEL: MotionLevel = 'subtle';
+
+/**
  * How long an AI chat run has to have taken before its end is announced
  * (issue #320), in milliseconds, counted from when the message was sent.
  *
@@ -256,8 +276,8 @@ export function isSpellcheckLanguage(value: unknown): value is SpellcheckLanguag
  * workspace or a device: the interface language, how a time of day is
  * written and in which zone, how the AI chat scrolls and which models its menu offers, how
  * a pinned page outline behaves, the browser's spell check, whether the
- * others on a page see the kind of device one is on, and the line numbers of
- * code blocks.
+ * others on a page see the kind of device one is on, the line numbers of
+ * code blocks and how much the interface moves.
  *
  * `locale: null` means the account never chose. It is a different answer from
  * `'de'`: an undecided account follows its browser, a decided one does not.
@@ -273,6 +293,7 @@ export const userPreferencesSchema = z.object({
   presenceDeviceType: z.boolean(),
   chatDoneNotification: z.boolean(),
   codeLineNumbers: codeLineNumbersSchema,
+  motion: motionLevelSchema,
   timeFormat: timeFormatSchema,
   /** `null` follows the device's own zone. */
   timeZone: z.string().nullable(),
@@ -302,6 +323,7 @@ export const updateUserPreferencesRequestSchema = z
     presenceDeviceType: z.boolean().optional(),
     chatDoneNotification: z.boolean().optional(),
     codeLineNumbers: codeLineNumbersSchema.optional(),
+    motion: motionLevelSchema.optional(),
     timeFormat: timeFormatSchema.optional(),
     /** `null` clears the choice and follows the device's zone again. */
     timeZone: timeZoneIdSchema.nullable().optional(),

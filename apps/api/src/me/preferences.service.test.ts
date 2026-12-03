@@ -17,6 +17,7 @@ const ROW = {
   presenceDeviceType: true,
   chatDoneNotification: true,
   codeLineNumbers: 'HOVER',
+  motion: 'SUBTLE',
   timeFormat: 'AUTO',
   timeZone: null as string | null,
   spellcheck: true,
@@ -93,6 +94,16 @@ describe('PreferencesService code line numbers (issue #321)', () => {
     const result = await preferences.update('user-1', { codeLineNumbers: 'always' });
     expect(writes).toEqual([{ codeLineNumbers: 'ALWAYS' }]);
     expect(result.codeLineNumbers).toBe('always');
+  });
+});
+
+describe('PreferencesService motion (issue #299)', () => {
+  it('reads subtle by default and stores the wire spelling as the row enum', async () => {
+    const { preferences, writes } = service([]);
+    expect((await preferences.get('user-1')).motion).toBe('subtle');
+    const result = await preferences.update('user-1', { motion: 'off' });
+    expect(writes).toEqual([{ motion: 'OFF' }]);
+    expect(result.motion).toBe('off');
   });
 });
 

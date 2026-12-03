@@ -91,6 +91,12 @@ model User {
   /// block (`HOVER`) or always (`ALWAYS`). Drawn by the editor, never stored
   /// in a document.
   codeLineNumbers        CodeLineNumbers     @default(HOVER)
+  /// How much the interface moves for this person (issue #299): not at all
+  /// (`OFF`, like the operating system's reduced motion), the product's own
+  /// short transitions (`SUBTLE`, the behaviour before) or longer ones plus
+  /// a few that only report state when asked for (`MORE`). The system's
+  /// `prefers-reduced-motion` wins over every value.
+  motion                 MotionLevel         @default(SUBTLE)
   /// Which registry models the AI chat's model menu offers this person
   /// (issue #271), as slugs. Empty means no choice made: the menu shows every
   /// enabled model, as before. A slug the registry no longer has is ignored
@@ -215,6 +221,13 @@ enum TimeFormat {
   AUTO
   H24
   H12
+}
+
+/// See `User.motion` (issue #299).
+enum MotionLevel {
+  OFF
+  SUBTLE
+  MORE
 }
 
 /// See `User.codeLineNumbers` (issue #321).

@@ -3,6 +3,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import {
   type ChatScrollMode,
   type CodeLineNumbers,
+  type MotionLevel,
   isLocale,
   isSpellcheckLanguage,
   isUsableTimeZone,
@@ -15,6 +16,7 @@ import {
 import {
   type ChatScrollMode as StoredChatScrollMode,
   type CodeLineNumbers as StoredCodeLineNumbers,
+  type MotionLevel as StoredMotionLevel,
   type OutlinePinnedMode as StoredOutlinePinnedMode,
   type OutlineTransparency as StoredOutlineTransparency,
   type PrismaClient,
@@ -55,6 +57,18 @@ const OUTLINE_TRANSPARENCY_TO_ROW: Record<OutlineTransparency, StoredOutlineTran
 };
 
 /** The line numbers of code blocks (issue #321). */
+/** How much the interface moves (issue #299). */
+const MOTION_FROM_ROW: Record<StoredMotionLevel, MotionLevel> = {
+  OFF: 'off',
+  SUBTLE: 'subtle',
+  MORE: 'more',
+};
+const MOTION_TO_ROW: Record<MotionLevel, StoredMotionLevel> = {
+  off: 'OFF',
+  subtle: 'SUBTLE',
+  more: 'MORE',
+};
+
 const CODE_LINE_NUMBERS_FROM_ROW: Record<StoredCodeLineNumbers, CodeLineNumbers> = {
   OFF: 'off',
   HOVER: 'hover',
@@ -86,7 +100,8 @@ const TIME_FORMAT_TO_ROW: Record<TimeFormat, StoredTimeFormat> = {
  * block the caret is in (issue #238), the browser's spell check (issue #294),
  * whether the others on a page see one's device type (issue #297),
  * whether an open tab announces a finished chat answer (issue #320),
- * the line numbers of code blocks (issue #321)
+ * the line numbers of code blocks (issue #321), how much the interface
+ * moves (issue #299)
  * and which models the chat's model menu
  * offers (issue #271). The row they live on is the account itself, because a
  * preference that belongs to the person has no better owner.
@@ -109,6 +124,7 @@ export class PreferencesService {
         presenceDeviceType: true,
         chatDoneNotification: true,
         codeLineNumbers: true,
+        motion: true,
         timeFormat: true,
         timeZone: true,
         spellcheck: true,
@@ -129,6 +145,7 @@ export class PreferencesService {
       presenceDeviceType: user.presenceDeviceType,
       chatDoneNotification: user.chatDoneNotification,
       codeLineNumbers: CODE_LINE_NUMBERS_FROM_ROW[user.codeLineNumbers],
+      motion: MOTION_FROM_ROW[user.motion],
       timeFormat: TIME_FORMAT_FROM_ROW[user.timeFormat],
       // A zone a newer runtime dropped reads as the device's, never an error.
       timeZone: user.timeZone !== null && isUsableTimeZone(user.timeZone) ? user.timeZone : null,
@@ -172,6 +189,7 @@ export class PreferencesService {
         ...(body.codeLineNumbers === undefined
           ? {}
           : { codeLineNumbers: CODE_LINE_NUMBERS_TO_ROW[body.codeLineNumbers] }),
+        ...(body.motion === undefined ? {} : { motion: MOTION_TO_ROW[body.motion] }),
         ...(body.timeFormat === undefined
           ? {}
           : { timeFormat: TIME_FORMAT_TO_ROW[body.timeFormat] }),

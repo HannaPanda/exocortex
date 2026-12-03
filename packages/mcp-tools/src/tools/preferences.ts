@@ -5,6 +5,7 @@ import {
   aiModelListResponseSchema,
   type ChatScrollMode,
   type CodeLineNumbers,
+  type MotionLevel,
   KNOWLEDGE_MAP_POINT_COLOURS,
   KNOWLEDGE_MAP_PULSE_COLOURS,
   knowledgeMapAppearancePatchSchema,
@@ -101,6 +102,12 @@ const CODE_LINE_NUMBER_WORDS: Record<CodeLineNumbers, string> = {
   always: 'immer (always)',
 };
 
+const MOTION_WORDS: Record<MotionLevel, string> = {
+  off: 'aus (off): nichts gleitet oder blendet, wie bei reduzierter Bewegung des Systems',
+  subtle: 'dezent (subtle): kurze Übergänge, Standard',
+  more: 'mehr (more): längere Übergänge, Menüs wachsen aus ihrem Auslöser, KI-Text blendet ein',
+};
+
 function renderPreferences(result: UserPreferences): string {
   return [
     `Sprache der Oberfläche: ${describeLocale(result.locale)}.`,
@@ -119,6 +126,7 @@ function renderPreferences(result: UserPreferences): string {
     `Browser-Benachrichtigung, wenn eine längere KI-Antwort fertig ist und der Tab nicht im Blick ist: ${result.chatDoneNotification ? 'an' : 'aus'}.`,
     `Rechtschreibprüfung des Browsers: ${describeSpellcheck(result)}.`,
     `Zeilennummern in Codeblöcken: ${CODE_LINE_NUMBER_WORDS[result.codeLineNumbers]}.`,
+    `Animationen: ${MOTION_WORDS[result.motion]}; reduzierte Bewegung im Betriebssystem geht immer vor.`,
   ].join('\n');
 }
 
@@ -133,7 +141,8 @@ export const userPreferencesTool: AnyToolDefinition = defineTool({
     'ob du am Desktop oder mobil bist (presenceDeviceType), ob ein offener Tab sich mit einer ' +
     'Browser-Benachrichtigung meldet, wenn eine längere KI-Antwort fertig ist ' +
     '(chatDoneNotification), ob Codeblöcke blasse Zeilennummern zeigen (codeLineNumbers off, ' +
-    'hover oder always), und die Rechtschreibprüfung des Browsers (spellcheck true ' +
+    'hover oder always), wie viel sich die Oberfläche bewegt (motion off, subtle oder more), ' +
+    'und die Rechtschreibprüfung des Browsers (spellcheck true ' +
     'oder false, spellcheckLanguage ein Sprachkürzel oder null für die Sprache der ' +
     'Oberfläche). locale null heißt, dass nie eine ' +
     'gewählt wurde; dann richtet sich die Oberfläche nach dem Browser. timeFormat ist auto ' +
@@ -208,7 +217,12 @@ export const userPreferencesSetTool: AnyToolDefinition = defineTool({
     'das die Push-Art AI_RUN, pro Gerät über exo_push_device_update. codeLineNumbers: off ' +
     '(keine Zeilennummern), hover (Standard: blasse Nummern am linken Rand eines Codeblocks, ' +
     'solange die Maus auf ihm ruht) oder always (immer); nur die Anzeige im Editor, die Nummern ' +
-    'sind nie Teil des Codes und werden nicht mitkopiert oder exportiert. chatModels: die Liste der Modell-Slugs, die ' +
+    'sind nie Teil des Codes und werden nicht mitkopiert oder exportiert. motion: off ' +
+    '(keine Übergänge und Animationen, Menüs und Ladezustände erscheinen einfach), subtle ' +
+    '(Standard: die kurzen Übergänge der Oberfläche) oder more (längere Übergänge, Menüs ' +
+    'wachsen aus ihrem Auslöser, der Text der KI blendet beim Entstehen ein); jede Bewegung ' +
+    'zeigt einen Zustand, keine ist Dekoration. Hat das Betriebssystem reduzierte Bewegung ' +
+    'eingestellt, gilt immer off. chatModels: die Liste der Modell-Slugs, die ' +
     'das Modellmenü im KI-Chat anbieten soll (ersetzt die ganze Liste; die Slugs nennt ' +
     'exo_me_preferences, ein Slug, den es nicht gibt, wird abgelehnt); das Modell des offenen ' +
     'Chats und das Standardmodell bleiben immer sichtbar, und im Menü führt „Alle Modelle ' +

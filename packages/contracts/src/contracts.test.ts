@@ -233,6 +233,7 @@ describe('user preferences contract (issue #282)', () => {
         presenceDeviceType: true,
         chatDoneNotification: true,
         codeLineNumbers: 'hover',
+        motion: 'subtle',
         timeFormat: 'auto',
         timeZone: null,
         spellcheck: true,
@@ -299,6 +300,16 @@ describe('code line numbers contract (issue #321)', () => {
     }
     expect(() => updateUserPreferencesRequestSchema.parse({ codeLineNumbers: true })).toThrow();
     expect(() => updateUserPreferencesRequestSchema.parse({ codeLineNumbers: 'focus' })).toThrow();
+  });
+});
+
+describe('motion contract (issue #299)', () => {
+  it('takes off, subtle or more and nothing else', () => {
+    for (const motion of ['off', 'subtle', 'more'] as const) {
+      expect(updateUserPreferencesRequestSchema.parse({ motion })).toEqual({ motion });
+    }
+    expect(() => updateUserPreferencesRequestSchema.parse({ motion: false })).toThrow();
+    expect(() => updateUserPreferencesRequestSchema.parse({ motion: 'reduce' })).toThrow();
   });
 });
 
