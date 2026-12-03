@@ -1164,6 +1164,12 @@ answers with the address to embed. `POST /api/attachments/:id/copy`
 (`exo_attachment_copy`) copies a chat picture onto a page; the chat's
 "In die Seite" does that and inserts it at the cursor.
 
+With `sourceAttachmentId` the same tool changes a picture instead of drawing
+one: the worker reads it as the person and sends it to the image model beside
+the words. A model that draws but cannot edit refuses the request, which the
+tool reports as `edit_unsupported`. The chat names the ids of a message's
+pictures for this, outside the attachment fence.
+
 The tool is in `core`, so the router (ADR-089) never has to foresee it, and
 mutating, so a fenced run (ADR-030) or one under `propose` (ADR-070) draws
 nothing.

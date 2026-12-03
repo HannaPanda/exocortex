@@ -932,12 +932,12 @@
     "where": "Im KI-Bereich und im Feld auf der Startseite, über die Büroklammer neben dem Senden-Knopf, per Einfügen ins Eingabefeld oder durch Hineinziehen."
   },
   "bilder-erzeugen-im-chat": {
-    "title": "Die KI im Chat ein Bild malen lassen",
-    "summary": "Bitte die KI im Chat um ein Bild, etwa „Mal mir einen Fuchs im Schnee als Aquarell“: ein Bildmodell malt es, und es erscheint unter der Antwort. Dort siehst du es groß an, lädst es herunter oder übernimmst es mit einem Klick in die offene Seite.",
+    "title": "Die KI im Chat ein Bild malen oder bearbeiten lassen",
+    "summary": "Bitte die KI im Chat um ein Bild, etwa „Mal mir einen Fuchs im Schnee als Aquarell“, oder häng ein Bild an und sag, was sich ändern soll, etwa „Entferne den Fleck auf meinem Porträt“. Ein Bildmodell malt es, und es erscheint unter der Antwort. Dort siehst du es groß an, lädst es herunter oder übernimmst es mit einem Klick in die offene Seite.",
     "details": {
-      "p1": "Das Bild gehört zum Chat, wie ein Bild, das du selbst anhängst: es bleibt, solange es den Chat gibt, und geht mit ihm. „In die Seite“ legt eine Kopie als Bild der offenen Seite an und setzt sie an die Schreibmarke; Strg + Z nimmt das zurück. Bittest du die KI, das Bild gleich in die Seite zu setzen, malt sie es direkt als Datei der Seite.",
-      "p2": "Jedes Bild kostet Geld und zählt in der Nutzung wie ein Titelbild: bezahlt mit dem eigenen Schlüssel des Arbeitsbereichs, wenn er einen hat, sonst mit dem der Installation. Wird ein Schlüssel abgelehnt, sagt die KI das, statt es auf anderem Weg zu versuchen. Welches Bildmodell malt, stellt die Verwaltung bei den Titelbildern ein.",
-      "p3": "Agenten erreichen dasselbe über exo_image_generate mit der Seite, zu der das Bild gehören soll, und kopieren ein Bild aus einem Chat mit exo_attachment_copy auf eine Seite."
+      "p1": "Das Bild gehört zum Chat, wie ein Bild, das du selbst anhängst: es bleibt, solange es den Chat gibt, und geht mit ihm. Beim Bearbeiten entsteht immer ein neues Bild, das Original bleibt, wie es war; ein erzeugtes Bild lässt sich genauso weiter ändern. „In die Seite“ legt eine Kopie als Bild der offenen Seite an und setzt sie an die Schreibmarke; Strg + Z nimmt das zurück. Bittest du die KI, das Bild gleich in die Seite zu setzen, malt sie es direkt als Datei der Seite.",
+      "p2": "Jedes Bild kostet Geld und zählt in der Nutzung wie ein Titelbild: bezahlt mit dem eigenen Schlüssel des Arbeitsbereichs, wenn er einen hat, sonst mit dem der Installation. Wird ein Schlüssel abgelehnt, sagt die KI das, statt es auf anderem Weg zu versuchen. Welches Bildmodell malt, stellt die Verwaltung bei den Titelbildern ein; kann es nur malen und keine Bilder bearbeiten, sagt die KI genau das.",
+      "p3": "Agenten erreichen dasselbe über exo_image_generate (mit sourceAttachmentId für das Bild, das sich ändern soll, und mit der Seite, zu der das Ergebnis gehören soll) und kopieren ein Bild aus einem Chat mit exo_attachment_copy auf eine Seite."
     },
     "where": "Im KI-Chat neben einer Seite oder auf der Startseite"
   },

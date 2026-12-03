@@ -221,11 +221,11 @@ What is deliberately still missing is listed under
 - the open page's pictures reach every model: each is described once and the
   description kept, and a model that sees also gets the pictures themselves
   on the question, within the same limit as the chat's own (ADR-102)
-- pictures drawn in the chat: asked for a picture, the built-in AI has the
-  image model draw it, and it appears under the answer to view large,
-  download or put into the open page at the cursor; paid and counted like a
-  cover, and it leaves with the chat (`exo_image_generate`,
-  `exo_attachment_copy`, ADR-106)
+- pictures drawn and changed in the chat: asked for a picture, the built-in
+  AI has the image model draw it, or change one attached to the message, and
+  it appears under the answer to view large, download or put into the open
+  page at the cursor; paid and counted like a cover, and it leaves with the
+  chat (`exo_image_generate`, `exo_attachment_copy`, ADR-106)
 - a person's own uploads are theirs to work with: a file somebody uploaded
   themselves is screened once for instructions addressed to an AI, and when
   the screening finds nothing, reading it no longer stops that person's AI run

@@ -932,12 +932,12 @@
     "where": "In the AI pane and in the field on the home page, via the paperclip next to the send button, by pasting into the input field, or by dragging and dropping."
   },
   "bilder-erzeugen-im-chat": {
-    "title": "Have the AI generate an image in chat",
-    "summary": "Ask the AI in chat for an image, such as “Paint me a fox in the snow in watercolor”: an image model generates it, and it appears below the response. There you can view it full-size, download it, or add it to the open page with one click.",
+    "title": "Have the AI generate or edit an image in chat",
+    "summary": "Ask the AI in chat for an image, such as “Paint a fox in the snow in watercolor”, or attach an image and describe what should change, like “Remove the spot from my portrait”. An image model generates it, and it appears below the response. There you can view it full-size, download it, or add it to the open page with a single click.",
     "details": {
-      "p1": "The image belongs to the chat, just like an image you attach yourself: it stays as long as the chat exists, and is deleted with it. “Add to page” saves a copy as an image of the open page and places it at the cursor; Ctrl + Z undoes this. If you ask the AI to put the image directly on the page, it generates it directly as a file of the page.",
-      "p2": "Each image costs money and counts toward usage like a cover image: paid with the workspace’s own key if it has one, otherwise with the installation’s key. If a key is rejected, the AI says so instead of trying another route. Which image model generates it is configured by the administration under cover images.",
-      "p3": "Agents achieve the same via exo_image_generate with the page the image should belong to, and copy an image from a chat to a page with exo_attachment_copy."
+      "p1": "The image belongs to the chat, just like an image you attach yourself: it stays as long as the chat exists and is deleted with it. Editing always creates a new image, while the original remains unchanged; a generated image can be modified further in the same way. “Add to page” creates a copy as an image on the open page and inserts it at the cursor; Ctrl + Z undoes this. If you ask the AI to place the image directly onto the page, it generates it directly as a file on that page.",
+      "p2": "Each image incurs costs and counts towards usage just like a cover image: paid for with the workspace’s own key if configured, otherwise with the installation’s key. If a key is rejected, the AI lets you know instead of trying another route. Which image model generates images is configured by the administration under cover images; if it can only generate but not edit images, the AI tells you exactly that.",
+      "p3": "Agents achieve the same via exo_image_generate (using sourceAttachmentId for the image to be changed, and specifying the page the result should belong to) and copy an image from a chat to a page with exo_attachment_copy."
     },
     "where": "In the AI chat next to a page or on the home page"
   },

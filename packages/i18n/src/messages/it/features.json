@@ -932,12 +932,12 @@
     "where": "Nell’area IA e nel campo sulla pagina iniziale, tramite la graffetta accanto al pulsante di invio, incollando nel campo di inserimento o trascinandovi dentro il file."
   },
   "bilder-erzeugen-im-chat": {
-    "title": "Chiedere all’IA di generare un’immagine nella chat",
-    "summary": "Chiedi un’immagine all’IA nella chat, ad esempio «Dipingimi una volpe nella neve come acquerello»: un modello di generazione immagini la crea e compare sotto la risposta. Lì puoi ingrandirla, scaricarla o inserirla nella pagina aperta con un clic.",
+    "title": "Chiedere all’IA di creare o modificare un’immagine nella chat",
+    "summary": "Chiedi un’immagine all’IA nella chat, ad esempio «Dipingimi una volpe nella neve come acquerello», oppure allega un’immagine e spiega cosa modificare, come «Rimuovi la macchia dal mio ritratto». Un modello di immagini la creerà e apparirà sotto la risposta. Da lì puoi ingrandirla, scaricarla o inserirla con un clic nella pagina aperta.",
     "details": {
-      "p1": "L’immagine appartiene alla chat, proprio come un’immagine che alleghi tu: rimane finché esiste la chat e scompare con essa. «Nella pagina» crea una copia come immagine della pagina aperta e la inserisce nel punto in cui si trova il cursore; Ctrl + Z annulla l’operazione. Se chiedi all’IA di inserire l’immagine direttamente nella pagina, la genera direttamente come file della pagina.",
-      "p2": "Ogni immagine ha un costo e viene conteggiata nell’utilizzo come un’immagine di copertina: pagata con la chiave personale dell’area di lavoro, se presente, altrimenti con quella dell’installazione. Se una chiave viene rifiutata, l’IA lo segnala invece di tentare per un’altra via. Il modello di generazione immagini utilizzato viene impostato dall’amministrazione nelle opzioni delle immagini di copertina.",
-      "p3": "Gli agenti ottengono lo stesso risultato tramite exo_image_generate specificando la pagina a cui deve appartenere l’immagine, e copiano un’immagine da una chat a una pagina con exo_attachment_copy."
+      "p1": "L’immagine appartiene alla chat, proprio come un’immagine allegata da te: rimane finché esiste la chat e viene eliminata insieme ad essa. Quando la modifichi, viene sempre creata una nuova immagine lasciando intatto l’originale; un’immagine generata può essere ulteriormente modificata allo stesso modo. «Nella pagina» salva una copia come immagine della pagina aperta e la inserisce in corrispondenza del cursore; Strg + Z annulla l’operazione. Se chiedi all’IA di inserire direttamente l’immagine nella pagina, la genererà direttamente come file della pagina.",
+      "p2": "Ogni immagine ha un costo e viene conteggiata nell’utilizzo come un’immagine di copertina: pagata con la chiave dell’area di lavoro, se presente, altrimenti con quella dell’installazione. Se una chiave viene rifiutata, l’IA lo segnala invece di riprovare per altre vie. Il modello utilizzato per la generazione viene configurato dall’amministrazione nelle impostazioni delle immagini di copertina; se supporta solo la generazione ma non la modifica di immagini, l’IA lo specificherà chiaramente.",
+      "p3": "Gli agenti ottengono lo stesso risultato tramite exo_image_generate (indicando sourceAttachmentId per l’immagine da modificare e la pagina a cui associare il risultato) e copiano un’immagine da una chat a una pagina con exo_attachment_copy."
     },
     "where": "Nella chat IA accanto a una pagina o nella pagina iniziale"
   },

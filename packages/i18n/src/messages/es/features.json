@@ -932,12 +932,12 @@
     "where": "En el panel de la IA y en el campo de la página de inicio, mediante el clip junto al botón de enviar, pegando en el campo de entrada o arrastrando hacia adentro."
   },
   "bilder-erzeugen-im-chat": {
-    "title": "Pedir a la IA que cree una imagen en el chat",
-    "summary": "Pide una imagen a la IA en el chat, por ejemplo «Píntame un zorro en la nieve en acuarela»: un modelo de imagen la creará y aparecerá debajo de la respuesta. Allí podrás verla en grande, descargarla o añadirla a la página abierta con un solo clic.",
+    "title": "Pedir a la IA en el chat que dibuje o edite una imagen",
+    "summary": "Pide una imagen a la IA en el chat, por ejemplo «Píntame un zorro en la nieve en acuarela», o adjunta una imagen y di qué debería cambiar, como «Quita la mancha de mi retrato». Un modelo de imagen la creará y aparecerá debajo de la respuesta. Allí podrás verla en grande, descargarla o insertarla con un clic en la página abierta.",
     "details": {
-      "p1": "La imagen pertenece al chat, igual que una imagen que adjuntes tú: permanece mientras exista el chat y desaparece con él. «Añadir a la página» crea una copia como imagen de la página abierta y la inserta donde esté el cursor; Ctrl + Z deshace la acción. Si pides a la IA que inserte la imagen directamente en la página, la creará directamente como archivo de la página.",
-      "p2": "Cada imagen tiene un coste y computa en el uso como una imagen de portada: se paga con la clave propia del espacio de trabajo, si tiene una, o con la de la instalación en caso contrario. Si se rechaza una clave, la IA te avisará en lugar de intentarlo por otra vía. Qué modelo de imagen se utiliza se configura en la administración, en las imágenes de portada.",
-      "p3": "Los agentes consiguen lo mismo mediante exo_image_generate indicando la página a la que debe pertenecer la imagen, y copian una imagen de un chat a una página con exo_attachment_copy."
+      "p1": "La imagen pertenece al chat, igual que una imagen que adjuntes tú: permanece mientras exista el chat y desaparece con él. Al editarla se genera siempre una imagen nueva; la original se mantiene intacta. Del mismo modo, cualquier imagen generada se puede seguir modificando. «A la página» crea una copia como imagen de la página abierta y la inserta en la posición del cursor; Ctrl + Z deshace la acción. Si pides a la IA que inserte la imagen directamente en la página, la creará directamente como archivo de la página.",
+      "p2": "Cada imagen tiene un coste y computa en el consumo como una imagen de portada: se paga con la clave propia del espacio de trabajo si dispone de una, o con la de la instalación en caso contrario. Si se rechaza una clave, la IA te avisará en lugar de intentarlo por otra vía. El modelo de imagen utilizado lo configura la administración en las imágenes de portada; si solo puede generar imágenes pero no editarlas, la IA te lo indicará con claridad.",
+      "p3": "Los agentes hacen lo mismo mediante exo_image_generate (con sourceAttachmentId para la imagen que se desea cambiar y con la página a la que deba pertenecer el resultado) y copian una imagen de un chat a una página con exo_attachment_copy."
     },
     "where": "En el chat de IA junto a una página o en la página de inicio"
   },

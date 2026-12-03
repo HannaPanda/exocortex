@@ -932,12 +932,12 @@
     "where": "In het AI-gedeelte en in het veld op de startpagina, via de paperclip naast de verzendknop, door in het invoerveld te plakken of door erin te slepen."
   },
   "bilder-erzeugen-im-chat": {
-    "title": "De AI in de chat een afbeelding laten maken",
-    "summary": "Vraag de AI in de chat om een afbeelding, zoals „Schilder een vos in de sneeuw als aquarel”: een afbeeldingsmodel maakt hem, en hij verschijnt onder het antwoord. Daar bekijk je hem op groot formaat, download je hem of voeg je hem met één klik toe aan de geopende pagina.",
+    "title": "De AI in de chat een afbeelding laten maken of bewerken",
+    "summary": "Vraag de AI in de chat om een afbeelding, zoals „Schilder een vos in de sneeuw als aquarel”, of voeg een afbeelding toe en vertel wat er moet veranderen, zoals „Verwijder de vlek op mijn portret”. Een afbeeldingsmodel genereert de afbeelding en deze verschijnt onder het antwoord. Daar kun je hem op groot formaat bekijken, downloaden of met één klik toevoegen aan de geopende pagina.",
     "details": {
-      "p1": "De afbeelding hoort bij de chat, net als een afbeelding die je zelf bijvoegt: hij blijft zolang de chat bestaat en verdwijnt ermee. „Naar de pagina” maakt een kopie als afbeelding van de geopende pagina en plaatst deze bij de cursor; met Strg + Z maak je dit ongedaan. Vraag je de AI om de afbeelding meteen op de pagina te zetten, dan maakt hij deze direct aan als bestand van de pagina.",
-      "p2": "Elke afbeelding kost geld en telt in het verbruik mee zoals een omslagafbeelding: betaald met de eigen sleutel van de werkruimte, als die er een heeft, anders met die van de installatie. Wordt een sleutel geweigerd, dan meldt de AI dit in plaats van het via een andere weg te proberen. Welk afbeeldingsmodel genereert, stelt het beheer in bij de omslagafbeeldingen.",
-      "p3": "Agenten bereiken hetzelfde via exo_image_generate met de pagina waar de afbeelding bij moet horen, en kopiëren een afbeelding uit een chat naar een pagina met exo_attachment_copy."
+      "p1": "De afbeelding hoort bij de chat, net als een afbeelding die je zelf toevoegt: hij blijft bewaard zolang de chat bestaat en verdwijnt ermee. Bij het bewerken ontstaat altijd een nieuwe afbeelding; het origineel blijft zoals het was. Een gegenereerde afbeelding kun je op dezelfde manier verder aanpassen. „Naar pagina” maakt een kopie aan als afbeelding van de geopende pagina en plaatst deze bij de cursor; met Strg + Z maak je dit ongedaan. Vraag je de AI om de afbeelding direct op de pagina te plaatsen, dan maakt deze hem direct als bestand van de pagina aan.",
+      "p2": "Elke afbeelding kost geld en telt qua verbruik net als een omslagafbeelding: betaald met de eigen sleutel van de werkruimte, als deze er een heeft, en anders met die van de installatie. Wordt een sleutel geweigerd, dan geeft de AI dat aan in plaats van het op een andere manier te proberen. Welk afbeeldingsmodel wordt gebruikt, stelt het beheer in bij de omslagafbeeldingen; kan het model alleen afbeeldingen maken en niet bewerken, dan geeft de AI precies dat aan.",
+      "p3": "Agenten bereiken hetzelfde via exo_image_generate (met sourceAttachmentId voor de afbeelding die moet veranderen, en met de pagina waar het resultaat bij moet horen) en kopiëren een afbeelding uit een chat met exo_attachment_copy naar een pagina."
     },
     "where": "In de AI-chat naast een pagina of op de startpagina"
   },

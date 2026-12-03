@@ -1081,8 +1081,11 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   conversation (signed `runId`), marked `generatedByRunId` and never bound
   to a message, so it never reaches a prompt as the person's picture; the
   chat shows it as `runPictures` under the run. With a page it is a file of
-  that page. `POST /api/attachments/:id/copy` (`exo_attachment_copy`) puts
-  a chat picture onto a page. Full list: `docs/adr/`.
+  that page. `sourceAttachmentId` changes a readable picture instead (read
+  as the person, sent beside the words; a refusing model is
+  `edit_unsupported`). `POST /api/attachments/:id/copy`
+  (`exo_attachment_copy`) puts a chat picture onto a page. Full list:
+  `docs/adr/`.
 
 ## How to extend the system
 

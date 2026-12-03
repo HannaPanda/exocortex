@@ -334,7 +334,7 @@ the picker sets the symbol through the ordinary page update.
 ### `image-generation`: a picture drawn on request
 
 `imageGenerationJobSchema`: `{ correlationId, workspaceId, userId, prompt,
-target }`, where `target` is `{ kind: 'page', documentId, workspaceId }` or
+sourceAttachmentId, target }`, where `target` is `{ kind: 'page', documentId, workspaceId }` or
 `{ kind: 'conversation', conversationId, runId, documentId }`. Queued by
 `POST /api/ai/images` (`ImageGenerationService`, issue #350, ADR-106), the
 route behind `exo_image_generate`, and waited on (`enqueueAndWait`, 150 s,
@@ -349,7 +349,11 @@ AI or image generation switched off.
 (`apps/worker/src/processors/image-generation.ts`, concurrency 2, one
 attempt) resolves the key like a cover (`aiKeyFor`, ADR-090/091), asks
 `ai.imageModelSlug` with the words alone (`framing: 'free'`, at most two
-minutes) and uploads the picture as the asker: onto the page through
+minutes). With `sourceAttachmentId` it first reads that picture as the asker
+(`GET /api/attachments/:id/image`) and sends it beside the words as an edit;
+an unreadable one answers `source_unreadable` before anything is paid, and a
+provider refusing the picture (400, 404, 415, 422) answers `edit_unsupported`.
+It uploads the result as the asker: onto the page through
 `POST /api/workspaces/:id/attachments`, or into the chat through
 `POST /api/ai/conversations/:id/attachments` with `generatedByRunId`. Every
 call is one `ai_run` of kind IMAGE through `createImageRunRecorder`. It

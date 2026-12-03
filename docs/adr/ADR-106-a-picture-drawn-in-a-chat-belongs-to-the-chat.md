@@ -58,6 +58,21 @@ shows it, and how an agent outside the chat reaches the same thing.
    can read onto a page they can change, which is how a chat picture
    becomes part of a page from outside the browser.
 
+6. **Changing a picture is drawing with a picture beside the words.**
+   `sourceAttachmentId` names a picture the caller can read (one attached
+   in the chat, one a run drew, one on a page). The API refuses one that is
+   not a raster picture; the worker reads it again as the person, through
+   the same image read an agent gets (`GET /api/attachments/:id/image`,
+   at most 1568 pixels), and sends it to the image model as an image part
+   beside the words and a sentence asking for an edit. A picture that
+   cannot be read ends the request before anything is paid. A provider that
+   refuses the request before answering (400, 404, 415, 422) is an image
+   model that draws but cannot edit, and the answer says exactly that
+   (`edit_unsupported`) instead of "failed". The original is never touched:
+   the result is a new picture under the same rules as a drawn one. The
+   chat names the ids of the pictures attached to a message, outside the
+   fence, so the assistant can name the one to change.
+
 ## Consequences
 
 - A chat picture is deliberately not part of the chat's context: the run
