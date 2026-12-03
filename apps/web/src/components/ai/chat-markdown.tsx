@@ -563,8 +563,13 @@ export interface ChatMarkdownProps {
  */
 export function ChatMarkdown({ content, streaming = false, className }: ChatMarkdownProps) {
   const blocks = useChatMarkdownBlocks(content, streaming);
+  // While the answer is still arriving, every block that mounts fades in
+  // (issue #299): a new paragraph is a state change, the one the reader is
+  // waiting for. Blocks keep their key by position, so a block that is
+  // already there is never mounted again and never fades twice; an answer
+  // read back from history mounts without the class and simply stands.
   return (
-    <div className={className}>
+    <div className={cn(className, streaming && 'exocortex-stream-in')}>
       {blocks.map((node, index) => {
         const key = `block-${String(index)}`;
         return <ChatBlock key={key} node={node} blockKey={key} />;

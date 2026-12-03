@@ -189,7 +189,7 @@ export function CollaborativeEditor({
   // not arrived yet leaves an empty paragraph behind on every visit. See
   // `CollaborationConnectionState.ready`.
   if (connection === null || !ready) {
-    return <LoadingState label={t('connecting')} />;
+    return <LoadingState label={t('connecting')} variant="skeleton" rows={5} />;
   }
 
   return (

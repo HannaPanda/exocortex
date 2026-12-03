@@ -236,7 +236,9 @@ test.describe('collaborative editing', () => {
       // The editor does not even mount in that state -- it waits for the stored
       // document rather than building itself over an empty one, which is what
       // used to leave a stray paragraph behind on every visit.
-      await expect(first.page.getByText('Editor wird verbunden')).toBeVisible({ timeout: 30_000 });
+      await expect(first.page.getByRole('status', { name: /Editor wird verbunden/ })).toBeVisible({
+        timeout: 30_000,
+      });
       await expect(first.page.getByTestId('editor-surface')).toHaveCount(0);
 
       await first.page.waitForTimeout((TICKET_TTL_SECONDS + 15) * 1_000);

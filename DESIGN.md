@@ -593,6 +593,15 @@ root element as `data-motion`:
   (`--transform-origin`, from 94%) instead of fading in place. That value is a
   property of the setting, not a third token.
 
+Three movements report state at every level but `off` (issue #299): a
+block of an AI answer that is still being written fades in as it mounts
+(`.exocortex-stream-in`, over `duration-fast`, `duration-settle` at `more`),
+never a whole answer read back from history; the selection toolbar glides to
+its new place while Shift + arrow changes the selection, after its first
+placement has been taken at once; and a page that is still loading shows the
+shape of a page, five pulsing lines, rather than a spinner, as the editor
+does while it connects.
+
 The operating system's `prefers-reduced-motion` wins over every value: it is
 a need, the setting is a taste. Every rule below holds at every level; `more`
 never adds decoration.

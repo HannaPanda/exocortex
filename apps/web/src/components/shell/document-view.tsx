@@ -126,8 +126,11 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
     [documentId, updateSession],
   );
 
+  // A page loads as the shape of a page rather than a spinner (issue #299):
+  // five pulsing lines, the same count the editor's own wait and an embedded
+  // database show, so nothing jumps when one wait hands over to the next.
   if (document.isPending || session.isPending) {
-    return <LoadingState label={t('loading')} />;
+    return <LoadingState label={t('loading')} variant="skeleton" rows={5} className="p-6" />;
   }
   if (document.isError && replacesPageOnError(document.error, document.data !== undefined)) {
     return (
@@ -142,7 +145,9 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
   // A failed refetch keeps the page it already has (see above), so the data is
   // read rather than assumed; without any there is nothing to show yet.
   const detail = document.data;
-  if (detail === undefined) return <LoadingState label={t('loading')} />;
+  if (detail === undefined) {
+    return <LoadingState label={t('loading')} variant="skeleton" rows={5} className="p-6" />;
+  }
   const user = session.data?.user;
   const archived = detail.archivedAt !== null;
   const readOnly = archived || detail.access === 'read';

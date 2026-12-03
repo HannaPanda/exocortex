@@ -493,6 +493,18 @@
       var(--duration-settle) both;
   }
 
+  /* Text the AI is still writing (issue #299): each block fades in as it
+     mounts, over `duration-fast`, and over `duration-settle` for a person
+     who asked for more motion. Stillness (reduced motion or "aus") lets it
+     simply appear, like every other animation. */
+  .exocortex-stream-in > * {
+    animation: exocortex-loading-appear var(--duration-fast) var(--ease-out-quint) both;
+  }
+
+  :root[data-motion='more'] .exocortex-stream-in > * {
+    animation-duration: var(--duration-settle);
+  }
+
   /*
    * Instrument typography for values: monospace with tabular figures, so a
    * count or a clock keeps its width while it changes and nothing jitters.
