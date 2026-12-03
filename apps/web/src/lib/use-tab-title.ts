@@ -15,16 +15,32 @@ import { tabTitle } from './tab-title';
  * (the application events invalidate it), so another person's or the AI's
  * rename renames the tab too.
  *
- * On leaving, the title is put back only while it is still ours: when the next
- * route has already rendered its own title, that one stays.
+ * The route's own title can land after the name: Next streams metadata, so
+ * on a page whose data was already cached the generic "Seite · eXocortex"
+ * arrives once the name is set and would replace it. A watch on `<head>` puts
+ * the name back while the address is still this screen's. Once the address
+ * has moved on, the next route's title is left alone, and on leaving the
+ * title is put back only while it is still ours.
  */
 export function useTabTitle(label: string | undefined): void {
   React.useEffect(() => {
     if (label === undefined) return undefined;
     const previous = window.document.title;
     const ours = tabTitle(label);
+    const path = window.location.pathname;
     window.document.title = ours;
+    const observer = new MutationObserver(() => {
+      if (window.document.title !== ours && window.location.pathname === path) {
+        window.document.title = ours;
+      }
+    });
+    observer.observe(window.document.head, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
     return () => {
+      observer.disconnect();
       if (window.document.title === ours) window.document.title = previous;
     };
   }, [label]);
