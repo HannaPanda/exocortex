@@ -9,6 +9,7 @@ import {
   describeTranscript,
   liveSelectionOffer,
   resolvePageHandover,
+  runToFollow,
   summaryFollows,
 } from './panel-view';
 import { appendDelta, EMPTY_STREAM, endTurn, startStream } from './stream-segments';
@@ -216,5 +217,42 @@ describe('summaryFollows', () => {
   it('stops at the next boundary instead of borrowing a later summary', () => {
     const messages = [row(true), row(false), row(true), row(false, true)];
     expect(summaryFollows(messages, 1)).toBe(false);
+  });
+});
+
+describe('runToFollow', () => {
+  const run = (status: 'pending' | 'running' | 'completed' | 'failed', id = 'run-2') => ({
+    id,
+    status,
+    conversationId: 'chat-1',
+    createdAt: '2026-12-03T10:00:00.000Z',
+    startedAt: status === 'pending' ? null : '2026-12-03T10:00:02.000Z',
+  });
+  const idle = { conversationId: 'chat-1', activeRunId: null, endedRunId: null };
+
+  it('follows the run an answered question started, which this panel never sent', () => {
+    expect(runToFollow({ ...idle, lastRun: run('pending') })).toEqual({
+      runId: 'run-2',
+      startedAtMs: Date.parse('2026-12-03T10:00:00.000Z'),
+    });
+    expect(runToFollow({ ...idle, lastRun: run('running') })).toEqual({
+      runId: 'run-2',
+      startedAtMs: Date.parse('2026-12-03T10:00:02.000Z'),
+    });
+  });
+
+  it('leaves a run that is over to the transcript', () => {
+    expect(runToFollow({ ...idle, lastRun: run('completed') })).toBeNull();
+    expect(runToFollow({ ...idle, lastRun: run('failed') })).toBeNull();
+  });
+
+  it('does not take the run it just saw end back from a transcript read before the end', () => {
+    expect(runToFollow({ ...idle, endedRunId: 'run-2', lastRun: run('running') })).toBeNull();
+  });
+
+  it('keeps the run it follows, and ignores another conversation', () => {
+    expect(runToFollow({ ...idle, activeRunId: 'run-1', lastRun: run('running') })).toBeNull();
+    expect(runToFollow({ ...idle, conversationId: 'chat-2', lastRun: run('running') })).toBeNull();
+    expect(runToFollow({ ...idle, conversationId: null, lastRun: run('running') })).toBeNull();
   });
 });

@@ -19,6 +19,7 @@ import { aiQueryKeys, useAiRun, useCancelAiRun } from '@/lib/api/ai-queries';
 import { ApiError } from '@/lib/api/client';
 import { useRealtime, useRealtimeEvent } from '@/lib/realtime/realtime-provider';
 
+import { runToFollow } from './panel-view';
 import {
   appendReasoning,
   appendToolEvent,
@@ -190,6 +191,41 @@ function useTurnBoundary(
   };
 }
 
+/**
+ * A gap in `ai.run.progress` means the locally stitched preview is missing
+ * something, and no amount of further deltas repairs it. So the answer is
+ * reloaded from the run itself, which the worker keeps current with every
+ * heartbeat, instead of quietly showing an incomplete text (issue #6,
+ * point 6). Repeated on every poll for as long as the gap flag stands, so
+ * the preview keeps catching up while the run continues. A run this panel
+ * joined late starts with such a gap (issue #345).
+ */
+function useStreamRepair(
+  gapDetected: boolean,
+  activeRunId: string | null,
+  runQuery: ReturnType<typeof useAiRun>,
+  setStream: React.Dispatch<React.SetStateAction<StreamSegments>>,
+): void {
+  const [repairedTextKey, setRepairedTextKey] = React.useState<string | null>(null);
+  const repairKey =
+    gapDetected && activeRunId !== null && runQuery.data?.id === activeRunId
+      ? `${activeRunId}:${String(runQuery.dataUpdatedAt)}`
+      : null;
+  if (repairKey !== null && repairKey !== repairedTextKey) {
+    setRepairedTextKey(repairKey);
+    const reported = runQuery.data?.resultText ?? '';
+    setStream((current) => replaceCurrentTurn(current, reported));
+  }
+
+  // ... and ask for it right away rather than waiting out the poll interval.
+  React.useEffect(() => {
+    if (gapDetected && activeRunId !== null) void runQuery.refetch();
+    // `runQuery` is deliberately not a dependency: including it would refetch
+    // on every poll result, not on the gap being noticed.
+    // oxlint-disable-next-line react/exhaustive-deps
+  }, [gapDetected, activeRunId]);
+}
+
 const NO_DIAGNOSIS: RunDiagnosisFields = {
   errorDetail: null,
   errorDetailKey: null,
@@ -218,7 +254,8 @@ export interface AiRunTracker {
   setError: (value: string | null) => void;
   commandNotice: AiConversationMessage | null;
   setCommandNotice: (value: AiConversationMessage | null) => void;
-  beginRun: (runId: string) => void;
+  /** Follows a run from `startedAt` (ms), unless it already does. */
+  beginRun: (runId: string, startedAt: number) => void;
   cancel: () => Promise<void>;
   cancelling: boolean;
   /** The run this panel saw end last, for the browser notification (issue #320). */
@@ -235,12 +272,13 @@ export interface EndedRun {
 }
 
 /**
- * What a compaction says about itself once it is over: the automatic one
- * before a turn, and the one somebody asked for with `/compact` (issue #287),
- * which may also end without a summary. Either way the transcript is read
- * again, because a summary or a freed composer is in it.
+ * The events after which the transcript is read again. What a compaction says
+ * about itself once it is over: the automatic one before a turn, and the one
+ * somebody asked for with `/compact` (issue #287), which may also end without
+ * a summary; either way a summary or a freed composer is in the transcript.
+ * And an answered chat question, whose answer and next run are (issue #345).
  */
-function useCompactionEvents(
+function useConversationRereads(
   activeConversationId: string | null,
   setNotice: (notice: string | null) => void,
 ): void {
@@ -262,6 +300,18 @@ function useCompactionEvents(
       queryKey: aiQueryKeys.conversation(event.payload.conversationId),
     });
   });
+
+  // An answered chat question carries the chat on with a run nobody started
+  // from this panel (issue #345, ADR-103): the answer is posted on the
+  // server, and this tab may not be the one that answered at all. Once the
+  // item is settled the transcript is read again, which brings the answer
+  // and the run it started for `runToFollow` to take up.
+  useRealtimeEvent('attention.changed', (event) => {
+    if (event.payload.action !== 'settled' || activeConversationId === null) return;
+    void queryClient.invalidateQueries({
+      queryKey: aiQueryKeys.conversation(activeConversationId),
+    });
+  });
 }
 
 /**
@@ -272,7 +322,11 @@ function useCompactionEvents(
  * reconciles whatever the socket dropped, and the repair path for a gap in the
  * delta sequence. The panel only needs to know what to show.
  */
-export function useAiRunTracker(activeConversationId: string | null): AiRunTracker {
+export function useAiRunTracker(
+  activeConversationId: string | null,
+  /** The conversation's newest run as the transcript last read it (issue #345). */
+  lastRun: AiRun | null,
+): AiRunTracker {
   const t = useTranslations('ai.run');
   const tDiagnostics = useTranslations('diagnostics');
   const queryClient = useQueryClient();
@@ -302,6 +356,8 @@ export function useAiRunTracker(activeConversationId: string | null): AiRunTrack
   // What the worker last said it is busy with. Null until it says anything.
   const [runPhase, setRunPhase] = React.useState<AiRunPhase | null>(null);
   const [lastEnded, setLastEnded] = React.useState<EndedRun | null>(null);
+  // The run this panel saw end last, for `runToFollow` (issue #345).
+  const [endedRunId, setEndedRunId] = React.useState<string | null>(null);
   const cancelRun = useCancelAiRun();
 
   // Switching conversations must not carry the previous one's transient state
@@ -335,7 +391,10 @@ export function useAiRunTracker(activeConversationId: string | null): AiRunTrack
     (status: AiRunStatus, errorCode: string | null, diagnosis: RunDiagnosisFields): void => {
       // The trace outlives the run, folded, beside the answer it led to: the
       // thinking is not stored anywhere, so this is the last chance to read it.
-      if (activeRunId !== null) setFinishedTrace({ runId: activeRunId, steps: trace });
+      if (activeRunId !== null) {
+        setFinishedTrace({ runId: activeRunId, steps: trace });
+        setEndedRunId(activeRunId);
+      }
       // Recorded rather than announced here: this runs during render on the
       // poll's path, and a notification is a side effect (issue #320).
       if (activeRunId !== null && runStartedAt !== null) {
@@ -451,7 +510,7 @@ export function useAiRunTracker(activeConversationId: string | null): AiRunTrack
     });
   });
 
-  useCompactionEvents(activeConversationId, setNotice);
+  useConversationRereads(activeConversationId, setNotice);
 
   // Elapsed time counts from the latest confirmed sign of life: the run's
   // own start, the last realtime event this panel received, or -- covering a
@@ -475,31 +534,8 @@ export function useAiRunTracker(activeConversationId: string | null): AiRunTrack
   const runQuiet = isAiRunQuiet(elapsedMs);
   const toolActivity = React.useMemo(() => toolEntries(trace), [trace]);
 
-  // A gap in `ai.run.progress` means the locally stitched preview is missing
-  // something, and no amount of further deltas repairs it. So the answer is
-  // reloaded from the run itself, which the worker keeps current with every
-  // heartbeat, instead of quietly showing an incomplete text (issue #6,
-  // point 6). Repeated on every poll for as long as the gap flag stands, so
-  // the preview keeps catching up while the run continues.
-  const [repairedTextKey, setRepairedTextKey] = React.useState<string | null>(null);
-  const repairKey =
-    sequenceState.gap && activeRunId !== null && runQuery.data?.id === activeRunId
-      ? `${activeRunId}:${String(runQuery.dataUpdatedAt)}`
-      : null;
-  if (repairKey !== null && repairKey !== repairedTextKey) {
-    setRepairedTextKey(repairKey);
-    const reported = runQuery.data?.resultText ?? '';
-    setStream((current) => replaceCurrentTurn(current, reported));
-  }
-
-  // ... and ask for it right away rather than waiting out the poll interval.
   const gapDetected = sequenceState.gap;
-  React.useEffect(() => {
-    if (gapDetected && activeRunId !== null) void runQuery.refetch();
-    // `runQuery` is deliberately not a dependency: including it would refetch
-    // on every poll result, not on the gap being noticed.
-    // oxlint-disable-next-line react/exhaustive-deps
-  }, [gapDetected, activeRunId]);
+  useStreamRepair(gapDetected, activeRunId, runQuery, setStream);
 
   const handleCancelRun = async (): Promise<void> => {
     if (activeRunId === null) return;
@@ -518,18 +554,23 @@ export function useAiRunTracker(activeConversationId: string | null): AiRunTrack
       setError(caught instanceof ApiError ? caught.message : t('cancelFailed'));
     }
   };
-  /** Starts tracking a run the panel just created. */
-  const beginRun = (runId: string): void => {
+  const beginRun = (runId: string, startedAt: number): void => {
+    if (runId === activeRunId) return;
     setStream(startStream(runId));
     setTrace([]);
     setFinishedTrace(null);
     setSequenceState(INITIAL_AI_RUN_SEQUENCE_STATE);
     setRunPhase(null);
-    const startedAt = Date.now();
     setRunStartedAt(startedAt);
     setLastActivityAt(startedAt);
     setActiveRunId(runId);
   };
+
+  // A run in flight this panel did not start, taken up during render like the
+  // reconciliation above (issue #345); its first delta here is a gap, repaired.
+  const conversationId = activeConversationId;
+  const adopt = runToFollow({ conversationId, activeRunId, lastRun, endedRunId });
+  if (adopt !== null) beginRun(adopt.runId, adopt.startedAtMs);
 
   return {
     activeRunId,

@@ -166,6 +166,11 @@ export function AiPanel({ workspaceId: routeWorkspaceId, documentId, layout }: A
   );
 }
 
+/** The conversation's newest run, for the tracker to follow while it runs (issue #345). */
+function lastRunOf(detail: AiConversationDetailResponse | undefined) {
+  return detail?.lastRun ?? null;
+}
+
 /** What each run left on the conversation: the pages it wrote, its checklist (issue #275). */
 function runRecords(detail: AiConversationDetailResponse | undefined) {
   return { runWrites: detail?.runWrites, runChecklists: detail?.runChecklists };
@@ -212,7 +217,7 @@ function AiPanelBody({
 
   const [sourcePickerOpen, setSourcePickerOpen] = React.useState(false);
 
-  const run = useAiRunTracker(activeConversationId);
+  const run = useAiRunTracker(activeConversationId, lastRunOf(conversationQuery.data));
   const {
     activeRunId,
     streamText,
@@ -404,7 +409,7 @@ function AiPanelBody({
       }
 
       if (response.run !== null) {
-        run.beginRun(response.run.id);
+        run.beginRun(response.run.id, Date.now());
         // Whoever asks wants to see the answer arrive, wherever they were
         // reading: at the end, or from its start (issue #282).
         follow.sent(response.userMessage?.id ?? null);
@@ -491,7 +496,7 @@ function AiPanelBody({
             // The answer went into this chat and started its next run (issue
             // #275): follow it as if it had been typed here.
             if (runId === null) return;
-            run.beginRun(runId);
+            run.beginRun(runId, Date.now());
             follow.sent(null);
           }}
         />

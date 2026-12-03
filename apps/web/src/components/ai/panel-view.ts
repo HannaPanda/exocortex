@@ -1,7 +1,9 @@
 import {
   type AiConversation,
   type AiConversationMessage,
+  type AiRun,
   type ChatCommandName,
+  isAiRunTerminalStatus,
 } from '@exocortex/contracts';
 
 import { type FinishedRunTrace, type RunTraceStep } from './run-trace';
@@ -200,4 +202,27 @@ export function composerBusy(
   conversation: Pick<AiConversation, 'compactRequestedAt'> | null,
 ): boolean {
   return activeRunId !== null || (conversation?.compactRequestedAt ?? null) !== null;
+}
+
+/**
+ * The run of this conversation the panel should follow although it did not
+ * start it (issue #345): the one an answered chat question started, the one
+ * another tab or the phone sent, the one still running when the page was
+ * reloaded. Only the conversation's newest run, only while it is in flight,
+ * never while the panel already follows one, and never the run this panel
+ * just saw end, because the transcript read before that ending can still call
+ * it running for a moment.
+ */
+export function runToFollow(input: {
+  conversationId: string | null;
+  activeRunId: string | null;
+  lastRun: Pick<AiRun, 'id' | 'status' | 'conversationId' | 'createdAt' | 'startedAt'> | null;
+  endedRunId: string | null;
+}): { runId: string; startedAtMs: number } | null {
+  const { lastRun } = input;
+  if (input.activeRunId !== null || lastRun === null) return null;
+  if (input.conversationId === null || lastRun.conversationId !== input.conversationId) return null;
+  if (lastRun.id === input.endedRunId || isAiRunTerminalStatus(lastRun.status)) return null;
+  // Its clock runs from the run's own start, not from when this panel joined.
+  return { runId: lastRun.id, startedAtMs: Date.parse(lastRun.startedAt ?? lastRun.createdAt) };
 }

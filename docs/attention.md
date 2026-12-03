@@ -69,7 +69,13 @@ dich"), one list across every workspace.
   goes into the chat through `ConversationsService.postMessage` with
   `answer.prelude`, never as a command, and `postMessage` settles the open
   ones when the person types instead. An agent's item with options also
-  takes a note alone as a free answer; a system item never does.
+  takes a note alone as a free answer; a system item never does. Once the
+  answer is posted, `attention.changed` goes out a second time, because the
+  first one left before the next run existed: every open view of the chat
+  (another tab, the phone) reads its transcript again on it, and the panel
+  follows the conversation's newest run while it is in flight, whoever
+  started it (`runToFollow` in `apps/web/src/components/ai/panel-view.ts`,
+  issue #345).
 - **System options have effects, agent options do not.** The effect table is
   `SYSTEM_EFFECTS` in `attention.service.ts`; a new system option needs an
   entry there, a word in `attention.option`, and a line in `OPTION_HELP` in the
