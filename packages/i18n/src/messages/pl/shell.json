@@ -81,7 +81,17 @@
     "stalledAttachments": "{count, plural, one {<number>#</number> tekst jeszcze nieodczytany} few {<number>#</number> teksty jeszcze nieodczytane} many {<number>#</number> tekstów jeszcze nieodczytanych} other {<number>#</number> tekstów jeszcze nieodczytanych}}",
     "duplicateTitleHeadings": "{count, plural, one {<number>#</number> tytuł powtórzony jako nagłówek} few {<number>#</number> tytuły powtórzone jako nagłówki} many {<number>#</number> tytułów powtórzonych jako nagłówki} other {<number>#</number> tytułów powtórzonych jako nagłówki}}",
     "databases": "Bazy danych",
-    "sections": "Sekcje"
+    "sections": "Sekcje",
+    "chats": "Ostatnie czaty z AI",
+    "chatsAll": "Wszystkie czaty",
+    "upcoming": "Nadchodzące",
+    "upcomingToday": "Dzisiaj",
+    "upcomingTomorrow": "Jutro",
+    "upcomingAt": "{day}, {time}",
+    "upcomingUntil": "do {day}",
+    "upcomingHide": "Ukryj",
+    "upcomingHideHint": "Wpisy z widoków kalendarza na najbliższe siedem dni. Możesz włączyć ponownie w Ustawienia, Wygląd.",
+    "upcomingPushHint": "Wydarzenia z połączonego kalendarza mogą przypominać ci powiadomieniami push, nawet gdy eXocortex jest zamknięty. Zarejestruj to urządzenie w sekcji <link>Ustawienia, Powiadomienia</link>."
   },
   "pageTreeHeader": {
     "title": "Strony",
@@ -273,7 +283,10 @@
       "keywords": "animacje animacja ruch przejścia efekty zredukowany ruch spokojny cichy wygląd ustawienia",
       "focusOn": "Włącz tryb skupienia: ukrywaj podczas pisania",
       "focusOff": "Wyłącz tryb skupienia",
-      "focusKeywords": "fokus tryb skupienie tryb skupienia bez rozpraszania pisanie pisz ukryj zen koncentracja elementy sterujące pasek boczny nagłówek wygląd"
+      "focusKeywords": "fokus tryb skupienie tryb skupienia bez rozpraszania pisanie pisz ukryj zen koncentracja elementy sterujące pasek boczny nagłówek wygląd",
+      "upcomingOn": "Pokaż „Nadchodzące” na stronie głównej",
+      "upcomingOff": "Ukryj „Nadchodzące” na stronie głównej",
+      "upcomingKeywords": "nadchodzące terminy kalendarz terminy wkrótce dzisiaj jutro strona główna przegląd ukryj pokaż wygląd"
     },
     "contextOpen": "Otwórz panel kontekstowy",
     "contextOpenPlaceholder": "Która zakładka?",
@@ -432,7 +445,7 @@
       },
       "appearance": {
         "label": "Dostosuj wygląd",
-        "keywords": "wygląd animacje animacja ruch przejścia zredukowany ruch spokojny cichy efekty pojawianie się znikanie fokus tryb skupienia bez rozpraszania pisanie"
+        "keywords": "wygląd motyw animacje animacja ruch przejścia zredukowany ruch spokojny cichy efekty pokaż ukryj fokus tryb skupienia bez rozpraszania pisanie strona główna nadchodzące terminy"
       },
       "chat": {
         "label": "Ustawienia czatu AI",

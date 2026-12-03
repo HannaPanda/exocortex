@@ -81,7 +81,17 @@
     "stalledAttachments": "{count, plural, one {<number>#</number> texte pas encore lu} many {<number>#</number> textes pas encore lus} other {<number>#</number> textes pas encore lus}}",
     "duplicateTitleHeadings": "{count, plural, one {<number>#</number> titre répété en en-tête} many {<number>#</number> titres répétés en en-tête} other {<number>#</number> titres répétés en en-tête}}",
     "databases": "Bases de données",
-    "sections": "Sections"
+    "sections": "Sections",
+    "chats": "Derniers chats IA",
+    "chatsAll": "Tous les chats",
+    "upcoming": "Échéances proches",
+    "upcomingToday": "Aujourd’hui",
+    "upcomingTomorrow": "Demain",
+    "upcomingAt": "{day}, {time}",
+    "upcomingUntil": "jusqu’au {day}",
+    "upcomingHide": "Masquer",
+    "upcomingHideHint": "Éléments des vues Calendrier pour les sept prochains jours. Réactive-les dans Paramètres, Apparence.",
+    "upcomingPushHint": "Les événements d’un calendrier connecté peuvent t’envoyer un rappel push à l’avance, même si eXocortex n’est pas ouvert. Pour cela, enregistre cet appareil sous <link>Paramètres, Notifications</link>."
   },
   "pageTreeHeader": {
     "title": "Pages",
@@ -273,7 +283,10 @@
       "keywords": "animations animation mouvement transitions effets mouvement réduit calme immobile apparence paramètres",
       "focusOn": "Activer le mode focus : masquer pendant la saisie",
       "focusOff": "Désactiver le mode focus",
-      "focusKeywords": "focus mode modefocus sans distraction écrire rédiger taper masquer zen concentration commandes barre latérale en-tête apparence"
+      "focusKeywords": "focus mode modefocus sans distraction écrire rédiger taper masquer zen concentration commandes barre latérale en-tête apparence",
+      "upcomingOn": "Afficher « Échéances proches » sur la page d’accueil",
+      "upcomingOff": "Masquer « Échéances proches » sur la page d’accueil",
+      "upcomingKeywords": "échéances proches rendez-vous calendrier délais bientôt aujourd’hui demain page d’accueil aperçu masquer afficher apparence"
     },
     "contextOpen": "Ouvrir le panneau contextuel",
     "contextOpenPlaceholder": "Quel onglet ?",
@@ -432,7 +445,7 @@
       },
       "appearance": {
         "label": "Régler l’apparence",
-        "keywords": "apparence aspect animations animation mouvement transitions mouvements réduits calme effets apparition disparition focus mode focus sans distraction taper"
+        "keywords": "apparence look animations animation mouvement transitions mouvements réduits calme silencieux effets afficher masquer focus mode focus sans distraction saisie page d’accueil échéances proches rendez-vous"
       },
       "chat": {
         "label": "Paramètres du chat IA",

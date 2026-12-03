@@ -81,7 +81,17 @@
     "stalledAttachments": "{count, plural, one {<number>#</number> texto aún no leído} many {<number>#</number> textos aún no leídos} other {<number>#</number> textos aún no leídos}}",
     "duplicateTitleHeadings": "{count, plural, one {<number>#</number> título repetido como encabezado} many {<number>#</number> títulos repetidos como encabezados} other {<number>#</number> títulos repetidos como encabezados}}",
     "databases": "Bases de datos",
-    "sections": "Secciones"
+    "sections": "Secciones",
+    "chats": "Últimos chats de IA",
+    "chatsAll": "Todos los chats",
+    "upcoming": "Próximos vencimientos",
+    "upcomingToday": "Hoy",
+    "upcomingTomorrow": "Mañana",
+    "upcomingAt": "{day}, {time}",
+    "upcomingUntil": "hasta el {day}",
+    "upcomingHide": "Ocultar",
+    "upcomingHideHint": "Entradas de vistas de calendario de los próximos siete días. Vuelve a activarlo en Ajustes, Apariencia.",
+    "upcomingPushHint": "Los eventos de un calendario conectado pueden avisarte antes mediante notificaciones push, incluso si eXocortex no está abierto. Registra este dispositivo en <link>Ajustes, Notificaciones</link>."
   },
   "pageTreeHeader": {
     "title": "Páginas",
@@ -273,7 +283,10 @@
       "keywords": "animaciones animación movimiento transiciones efectos movimiento reducido quieto estático apariencia ajustes",
       "focusOn": "Activar modo concentración: ocultar al escribir",
       "focusOff": "Desactivar modo concentración",
-      "focusKeywords": "enfoque modo concentración modo de concentración sin distracciones escribir teclear ocultar zen controles barra lateral barra superior apariencia"
+      "focusKeywords": "enfoque modo concentración modo de concentración sin distracciones escribir teclear ocultar zen controles barra lateral barra superior apariencia",
+      "upcomingOn": "Mostrar «Próximos vencimientos» en la página de inicio",
+      "upcomingOff": "Ocultar «Próximos vencimientos» en la página de inicio",
+      "upcomingKeywords": "próximos vencimientos citas calendario plazos pronto hoy mañana inicio resumen ocultar mostrar apariencia"
     },
     "contextOpen": "Abrir panel de contexto",
     "contextOpenPlaceholder": "¿Qué pestaña?",
@@ -432,7 +445,7 @@
       },
       "appearance": {
         "label": "Configurar apariencia",
-        "keywords": "apariencia aspecto animaciones animación movimiento transiciones movimiento reducido quieto estático efectos mostrar ocultar enfoque concentración modo concentración sin distracciones teclear"
+        "keywords": "apariencia aspecto animaciones animación movimiento transiciones movimiento reducido calma estático efectos mostrar ocultar foco modo concentración sin distracciones escribir inicio próximos vencimientos eventos citas"
       },
       "chat": {
         "label": "Ajustes del chat de IA",

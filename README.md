@@ -35,6 +35,12 @@ What is deliberately still missing is listed under
 - pale line numbers beside a page's code blocks, off, on hover (default) or
   always per account; drawn by the editor, never copied, exported or stored
   (issue #321)
+- a start page per workspace: recently edited pages, the reader's latest AI
+  chats (a click continues one in the panel), "Demnächst fällig" with the
+  rows of every calendar view starting in the next seven days or still
+  running (hideable per account, `overviewUpcoming`), loose ends, databases
+  and sections; one `GET /api/workspaces/:id/overview`, read by
+  `exo_workspace_overview` too (issue #353)
 - multiple workspaces with `OWNER` / `ADMIN` / `MEMBER` / `GUEST` roles; adding
   and removing members takes effect in open browser tabs, not only on the next
   request (ADR-029)

@@ -20,7 +20,7 @@
       },
       "appearance": {
         "label": "Aspecto",
-        "intro": "Cómo se ve eXocortex para ti, cuánto movimiento tiene y si se desvanece al escribir. Tu elección se aplica a tu cuenta, por lo que afectará a cualquier dispositivo donde hayas iniciado sesión."
+        "intro": "Cómo ves eXocortex, cuánto movimiento tiene, si se oculta al escribir y qué muestra la página de inicio. La opción elegida se aplica a tu cuenta, es decir, en cualquier dispositivo donde hayas iniciado sesión."
       },
       "chat": {
         "label": "Chat de IA",
@@ -182,7 +182,10 @@
     "loadError": "No se pudieron cargar los ajustes",
     "focusHeading": "Modo de enfoque",
     "focusLabel": "Ocultar controles al escribir",
-    "focusHint": "En cuanto empiezas a escribir en una página, la navegación, la barra superior y el panel de contexto se desvanecen suavemente; al mover el ratón vuelven a aparecer. Nada cambia de lugar: tu línea se queda exactamente donde está."
+    "focusHint": "En cuanto empiezas a escribir en una página, la navegación, la barra superior y el panel de contexto se desvanecen suavemente; al mover el ratón vuelven a aparecer. Nada cambia de lugar: tu línea se queda exactamente donde está.",
+    "startHeading": "Página de inicio",
+    "upcomingLabel": "Mostrar «Vence pronto»",
+    "upcomingHint": "La página de inicio de un espacio de trabajo muestra elementos de las vistas de calendario cuya fecha esté dentro de los próximos siete días. Si no hay nada previsto en ninguna vista de calendario, esta sección no se mostrará."
   },
   "groups": {
     "ai": "IA",

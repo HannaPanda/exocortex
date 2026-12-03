@@ -81,7 +81,17 @@
     "stalledAttachments": "{count, plural, one {<number>#</number> texto ainda não lido} many {<number>#</number> textos ainda não lidos} other {<number>#</number> textos ainda não lidos}}",
     "duplicateTitleHeadings": "{count, plural, one {<number>#</number> título repetido como cabeçalho} many {<number>#</number> títulos repetidos como cabeçalho} other {<number>#</number> títulos repetidos como cabeçalho}}",
     "databases": "Bancos de dados",
-    "sections": "Seções"
+    "sections": "Seções",
+    "chats": "Chats recentes com IA",
+    "chatsAll": "Todos os chats",
+    "upcoming": "Em breve",
+    "upcomingToday": "Hoje",
+    "upcomingTomorrow": "Amanhã",
+    "upcomingAt": "{day}, {time}",
+    "upcomingUntil": "até {day}",
+    "upcomingHide": "Ocultar",
+    "upcomingHideHint": "Entradas de visualizações de calendário dos próximos sete dias. Reative em Configurações, Aparência.",
+    "upcomingPushHint": "Eventos de um calendário conectado podem enviar lembretes por notificação push com antecedência, mesmo se o eXocortex não estiver aberto. Para isso, registre este dispositivo em <link>Configurações, Notificações</link>."
   },
   "pageTreeHeader": {
     "title": "Páginas",
@@ -273,7 +283,10 @@
       "keywords": "animações animação movimento transições efeitos movimento reduzido calma estático aparência configurações",
       "focusOn": "Ativar modo de foco: ocultar ao escrever",
       "focusOff": "Desativar modo de foco",
-      "focusKeywords": "foco modo mododefoco semdistrações escrever digitar ocultar zen concentração controles barra lateral cabeçalho aparência"
+      "focusKeywords": "foco modo mododefoco semdistrações escrever digitar ocultar zen concentração controles barra lateral cabeçalho aparência",
+      "upcomingOn": "Mostrar „Em breve“ na página inicial",
+      "upcomingOff": "Ocultar „Em breve“ na página inicial",
+      "upcomingKeywords": "em breve compromissos prazos calendário hoje amanhã página inicial visão geral ocultar mostrar aparência"
     },
     "contextOpen": "Abrir painel de contexto",
     "contextOpenPlaceholder": "Qual aba?",
@@ -432,7 +445,7 @@
       },
       "appearance": {
         "label": "Configurar aparência",
-        "keywords": "aparência visual animações animação movimento transições movimento reduzido calmo estático efeitos esmaecer ocultar foco mododefoco semdistrações digitar"
+        "keywords": "aparência aspecto animações animação movimento transições movimento reduzido calmo silencioso efeitos mostrar ocultar foco modo foco sem distrações digitação página inicial em breve compromissos"
       },
       "chat": {
         "label": "Configurações do chat de IA",

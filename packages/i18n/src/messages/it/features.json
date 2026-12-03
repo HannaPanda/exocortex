@@ -430,6 +430,16 @@
     },
     "where": "Il selettore in alto a sinistra nella navigazione."
   },
+  "startseite-chats-und-faelliges": {
+    "title": "Pagina iniziale: ultime chat IA e „In scadenza a breve“",
+    "summary": "La pagina iniziale di un’area di lavoro mostra sotto „Continua“ le tue ultime chat IA; un clic riapre la chat nel pannello contestuale. Accanto, „In scadenza a breve“ elenca le voci delle viste calendario la cui data ricade nei prossimi sette giorni o è ancora in corso.",
+    "details": {
+      "p1": "Una chat condotta su una pagina si apre su quella pagina, mentre una senza pagina si apre direttamente sulla pagina iniziale. „Tutte le chat“ porta all’elenco completo sotto /chats.",
+      "p2": "„In scadenza a breve“ controlla ogni vista calendario dell’area di lavoro e usa la colonna della data con cui ordina le voci; i filtri delle singole viste qui non si applicano. Se non c’è nulla in programma, la sezione non compare affatto. Con „Nascondi“, sotto Impostazioni, Aspetto o con Strg + K puoi nasconderla e mostrarla di nuovo per te.",
+      "p3": "Se il tuo account non ha ancora registrato alcun dispositivo per le notifiche push, sotto viene spiegato come ricevere promemoria per gli appuntamenti da un calendario collegato. Gli agenti leggono le stesse informazioni tramite exo_workspace_overview ed exo_chat_list e disattivano la sezione con exo_me_preferences_set (overviewUpcoming)."
+    },
+    "where": "Pagina iniziale di un’area di lavoro. L’opzione si trova sotto Impostazioni, Aspetto e nella tavolozza dei comandi."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Riordinare le aree di lavoro",
     "summary": "Decidi tu in quale ordine mostrare le tue aree di lavoro nel selettore. La prima si apre all’avvio di eXocortex.",

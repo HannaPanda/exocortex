@@ -81,7 +81,17 @@
     "stalledAttachments": "{count, plural, one {<number>#</number> text not yet read} other {<number>#</number> texts not yet read}}",
     "duplicateTitleHeadings": "{count, plural, one {<number>#</number> title repeated as heading} other {<number>#</number> titles repeated as heading}}",
     "databases": "Databases",
-    "sections": "Sections"
+    "sections": "Sections",
+    "chats": "Recent AI chats",
+    "chatsAll": "All chats",
+    "upcoming": "Upcoming",
+    "upcomingToday": "Today",
+    "upcomingTomorrow": "Tomorrow",
+    "upcomingAt": "{day}, {time}",
+    "upcomingUntil": "until {day}",
+    "upcomingHide": "Hide",
+    "upcomingHideHint": "Entries from calendar views over the next seven days. Turn back on under Settings, Appearance.",
+    "upcomingPushHint": "Events from a connected calendar can remind you beforehand via push, even when eXocortex isn’t open. To do this, register this device under <link>Settings, Notifications</link>."
   },
   "pageTreeHeader": {
     "title": "Pages",
@@ -273,7 +283,10 @@
       "keywords": "animations animation motion transitions effects reduced motion calm quiet appearance settings",
       "focusOn": "Turn on focus mode: hide while typing",
       "focusOff": "Turn off focus mode",
-      "focusKeywords": "focus mode focusmode distraction-free write typing hide zen concentration controls sidebar top bar appearance"
+      "focusKeywords": "focus mode focusmode distraction-free write typing hide zen concentration controls sidebar top bar appearance",
+      "upcomingOn": "Show “Upcoming” on the home page",
+      "upcomingOff": "Hide “Upcoming” on the home page",
+      "upcomingKeywords": "upcoming due dates events calendar deadlines soon today tomorrow home overview hide show appearance"
     },
     "contextOpen": "Open context panel",
     "contextOpenPlaceholder": "Which tab?",
@@ -432,7 +445,7 @@
       },
       "appearance": {
         "label": "Configure appearance",
-        "keywords": "appearance look animations animation motion transitions reduced motion calm quiet effects fade in fade out focus focus mode distraction-free typing"
+        "keywords": "appearance look animations animation motion transitions reduced motion calm still effects show hide focus focus mode distraction-free typing home upcoming due dates events"
       },
       "chat": {
         "label": "AI chat settings",

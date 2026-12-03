@@ -430,6 +430,16 @@
     },
     "where": "El selector arriba a la izquierda en la navegación."
   },
+  "startseite-chats-und-faelliges": {
+    "title": "Página de inicio: últimos chats de IA y «Próximos vencimientos»",
+    "summary": "La página de inicio de un espacio de trabajo muestra bajo «Continuar» tus últimos chats de IA; un clic vuelve a abrir el chat en el panel de contexto. Al lado, «Próximos vencimientos» lista entradas de vistas de calendario cuya fecha cae en los próximos siete días o aún sigue en curso.",
+    "details": {
+      "p1": "Un chat mantenido en una página se abre en esa página; uno sin página, directamente en la página de inicio. «Todos los chats» lleva a la lista completa en /chats.",
+      "p2": "«Próximos vencimientos» consulta cada vista de calendario del espacio de trabajo y toma la columna de fecha por la que ordena sus entradas; los filtros de las vistas individuales no se aplican aquí. Si no hay nada pendiente, la sección ni siquiera aparece. Con «Ocultar», en Ajustes, Apariencia o con Strg + K puedes ocultarla y volver a mostrarla solo para ti.",
+      "p3": "Si tu cuenta aún no tiene ningún dispositivo registrado para notificaciones push, debajo se explica cómo recibir recordatorios de citas de un calendario vinculado. Los agentes leen lo mismo a través de exo_workspace_overview y exo_chat_list, y desactivan la sección con exo_me_preferences_set (overviewUpcoming)."
+    },
+    "where": "Página de inicio de un espacio de trabajo. El interruptor se encuentra en Ajustes, Apariencia y en la paleta de comandos."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Reordenar espacios de trabajo",
     "summary": "Tú decides el orden de tus espacios de trabajo en el selector. El primero se abrirá cada vez que accedas a eXocortex.",

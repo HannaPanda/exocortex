@@ -81,7 +81,17 @@
     "stalledAttachments": "{count, plural, one {<number>#</number> testo non ancora letto} many {<number>#</number> testi non ancora letti} other {<number>#</number> testi non ancora letti}}",
     "duplicateTitleHeadings": "{count, plural, one {<number>#</number> titolo ripetuto come intestazione} many {<number>#</number> titoli ripetuti come intestazione} other {<number>#</number> titoli ripetuti come intestazione}}",
     "databases": "Database",
-    "sections": "Sezioni"
+    "sections": "Sezioni",
+    "chats": "Chat IA recenti",
+    "chatsAll": "Tutte le chat",
+    "upcoming": "In scadenza",
+    "upcomingToday": "Oggi",
+    "upcomingTomorrow": "Domani",
+    "upcomingAt": "{day}, {time}",
+    "upcomingUntil": "fino a {day}",
+    "upcomingHide": "Nascondi",
+    "upcomingHideHint": "Voci dalle viste calendario per i prossimi sette giorni. Riattiva in Impostazioni, Aspetto.",
+    "upcomingPushHint": "Gli eventi da un calendario collegato possono ricordarti le scadenze via push, anche se eXocortex non è aperto. Registra questo dispositivo in <link>Impostazioni, Notifiche</link>."
   },
   "pageTreeHeader": {
     "title": "Pagine",
@@ -273,7 +283,10 @@
       "keywords": "animazioni animazione movimento transizioni effetti movimento ridotto calmo fermo aspetto impostazioni",
       "focusOn": "Attiva modalità concentrazione: nascondi durante la scrittura",
       "focusOff": "Disattiva modalità concentrazione",
-      "focusKeywords": "focus concentrazione modalita modalitaconcentrazione senza distrazioni scrivere digitare nascondere zen controlli barra laterale barra superiore aspetto"
+      "focusKeywords": "focus concentrazione modalita modalitaconcentrazione senza distrazioni scrivere digitare nascondere zen controlli barra laterale barra superiore aspetto",
+      "upcomingOn": "Mostra „In scadenza“ nella pagina iniziale",
+      "upcomingOff": "Nascondi „In scadenza“ dalla pagina iniziale",
+      "upcomingKeywords": "in scadenza impegni calendario scadenze presto oggi domani pagina iniziale panoramica nascondi mostra aspetto"
     },
     "contextOpen": "Apri pannello contestuale",
     "contextOpenPlaceholder": "Quale scheda?",
@@ -432,7 +445,7 @@
       },
       "appearance": {
         "label": "Imposta aspetto",
-        "keywords": "aspetto animazioni animazione movimento transizioni movimento ridotto tranquillo effetti dissolvenza nascondere focus concentrazione senza distrazioni digitare"
+        "keywords": "aspetto stile animazioni animazione movimento transizioni movimento ridotto calmo fermo effetti mostra nascondi focus modalità focus senza distrazioni digitazione pagina iniziale in scadenza impegni"
       },
       "chat": {
         "label": "Impostazioni chat IA",

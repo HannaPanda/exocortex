@@ -15,6 +15,7 @@ import {
   DEFAULT_OUTLINE_HOVER_EXPAND,
   DEFAULT_OUTLINE_PINNED_MODE,
   DEFAULT_OUTLINE_TRANSPARENCY,
+  DEFAULT_OVERVIEW_UPCOMING,
   DEFAULT_PRESENCE_DEVICE_TYPE,
   DEFAULT_SPELLCHECK,
   DEFAULT_TIME_FORMAT,
@@ -653,5 +654,55 @@ export function useSpellcheckAttributes(): { spellCheck: boolean; lang: string }
   return {
     spellCheck: query.data?.spellcheck ?? DEFAULT_SPELLCHECK,
     lang: query.data?.spellcheckLanguage ?? interfaceLocale,
+  };
+}
+
+export interface OverviewUpcomingPreference {
+  enabled: boolean;
+  change: (enabled: boolean, options?: { onError?: () => void }) => void;
+  pending: boolean;
+}
+
+/**
+ * Whether the start page shows "Demnächst fällig" (issue #353). Optimistic
+ * like the other switches; the overview is fetched again afterwards, because
+ * the API skips the dates entirely while this is off.
+ */
+export function useOverviewUpcomingPreference(): OverviewUpcomingPreference {
+  const client = useQueryClient();
+  const query = useUserPreferences();
+  const mutation = useMutation({
+    mutationFn: (overviewUpcoming: boolean) =>
+      apiRequest<UserPreferences>('/api/me/preferences', {
+        method: 'PATCH',
+        body: { overviewUpcoming } satisfies UpdateUserPreferencesRequest,
+      }),
+    onMutate: async (overviewUpcoming) => {
+      await client.cancelQueries({ queryKey: preferenceKeys.preferences });
+      const before = client.getQueryData<UserPreferences>(preferenceKeys.preferences);
+      if (before !== undefined) {
+        client.setQueryData<UserPreferences>(preferenceKeys.preferences, {
+          ...before,
+          overviewUpcoming,
+        });
+      }
+      return { before };
+    },
+    onError: (_error, _enabled, context) => {
+      if (context?.before !== undefined) {
+        client.setQueryData(preferenceKeys.preferences, context.before);
+      }
+    },
+    onSuccess: (result) => {
+      client.setQueryData(preferenceKeys.preferences, result);
+      void client.invalidateQueries({
+        predicate: (entry) => entry.queryKey[0] === 'workspace' && entry.queryKey[2] === 'overview',
+      });
+    },
+  });
+  return {
+    enabled: query.data?.overviewUpcoming ?? DEFAULT_OVERVIEW_UPCOMING,
+    change: (enabled, options) => mutation.mutate(enabled, { onError: options?.onError }),
+    pending: mutation.isPending,
   };
 }

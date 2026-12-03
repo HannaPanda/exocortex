@@ -17020,6 +17020,30 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "74767ccc6e68739b"
     },
+    "features.startseite-chats-und-faelliges.details.p1": {
+      "source": "fe0d759bd786aa5e",
+      "output": "b59f4912108cb208"
+    },
+    "features.startseite-chats-und-faelliges.details.p2": {
+      "source": "7e0a85203acbe190",
+      "output": "dd4b5b3cc544fe83"
+    },
+    "features.startseite-chats-und-faelliges.details.p3": {
+      "source": "e9c9699df9318449",
+      "output": "d790d9fbba535cf0"
+    },
+    "features.startseite-chats-und-faelliges.summary": {
+      "source": "8ab3bdf6ea6e60ff",
+      "output": "8cd298ddc3d892fd"
+    },
+    "features.startseite-chats-und-faelliges.title": {
+      "source": "ba4fa76dc23882e1",
+      "output": "727601b3f2f244dd"
+    },
+    "features.startseite-chats-und-faelliges.where": {
+      "source": "c3d6c2ef640cae55",
+      "output": "da80f191b809ca8a"
+    },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
       "output": "96df468ea948aabe"
@@ -21048,6 +21072,18 @@
       "source": "814f2b5217437f82",
       "output": "f60b4c091f4f1736"
     },
+    "settings.appearance.startHeading": {
+      "source": "e04d24c52b3d2893",
+      "output": "11d58b08de98e059"
+    },
+    "settings.appearance.upcomingHint": {
+      "source": "d74a591f4f4cb29c",
+      "output": "b4d3f115e7989131"
+    },
+    "settings.appearance.upcomingLabel": {
+      "source": "4240f149e721081a",
+      "output": "74fb8a4c69d5bc35"
+    },
     "settings.chat.answerStart": {
       "source": "699b831993b47696",
       "output": "1b17cc9180aa7799"
@@ -21293,8 +21329,8 @@
       "output": "11fb682be0a0233d"
     },
     "settings.dialog.sections.appearance.intro": {
-      "source": "2d91dd9ed10dec0e",
-      "output": "ce6cc9321e2945fc"
+      "source": "0300e115de7bc50d",
+      "output": "0a16aafb6da4ad7b"
     },
     "settings.dialog.sections.appearance.label": {
       "source": "1da7a3b4eea2f86e",
@@ -25100,6 +25136,18 @@
       "source": "feed024d57f5ff4f",
       "output": "028271940a0e6526"
     },
+    "shell.paletteCommands.motion.upcomingKeywords": {
+      "source": "ecc070e0fbebd269",
+      "output": "3ce5ebdccd90fd66"
+    },
+    "shell.paletteCommands.motion.upcomingOff": {
+      "source": "82ce3cefcb319be2",
+      "output": "5c98d6a8a9216ba1"
+    },
+    "shell.paletteCommands.motion.upcomingOn": {
+      "source": "55ed6a17a8f1744f",
+      "output": "bcbf9dab4e512cd9"
+    },
     "shell.paletteCommands.navigation.admin.keywords": {
       "source": "c3980a4c4ac75abe",
       "output": "a54027b7b8a3a89c"
@@ -25961,8 +26009,8 @@
       "output": "592fa572a4edc20d"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "635984b0f200d647",
-      "output": "8f1a39aae5335221"
+      "source": "b7f7e9bce6f6ee41",
+      "output": "9445250a9a6732dc"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -26376,6 +26424,14 @@
       "source": "a731e0d3b5b5a5fb",
       "output": "5b24ffdfeb3d0934"
     },
+    "shell.workspaceOverview.chats": {
+      "source": "40f7f7ef695b8f5a",
+      "output": "96bb980cbdd230b2"
+    },
+    "shell.workspaceOverview.chatsAll": {
+      "source": "6ec36057a55fe4ad",
+      "output": "53dbee7aa310a880"
+    },
     "shell.workspaceOverview.createPage": {
       "source": "561543dd929630dc",
       "output": "40126b0e9d2e5f2f"
@@ -26451,6 +26507,38 @@
     "shell.workspaceOverview.untitledPage": {
       "source": "e67ee93ae0b127cd",
       "output": "037c426c05970681"
+    },
+    "shell.workspaceOverview.upcoming": {
+      "source": "9a3bc4723bd1ecbd",
+      "output": "5f1a2542e4e4ca5e"
+    },
+    "shell.workspaceOverview.upcomingAt": {
+      "source": "6602a88969da8e4d",
+      "output": "6602a88969da8e4d"
+    },
+    "shell.workspaceOverview.upcomingHide": {
+      "source": "042fae8a9e4a74b8",
+      "output": "ac20a57bfde0bbc4"
+    },
+    "shell.workspaceOverview.upcomingHideHint": {
+      "source": "7b79f6b370e53ef0",
+      "output": "e17aa9a25edca9f4"
+    },
+    "shell.workspaceOverview.upcomingPushHint": {
+      "source": "a69a1f4620b78d78",
+      "output": "f005b1294063fdd3"
+    },
+    "shell.workspaceOverview.upcomingToday": {
+      "source": "46ea2fff7a5bad32",
+      "output": "2b065c7c9ce466e5"
+    },
+    "shell.workspaceOverview.upcomingTomorrow": {
+      "source": "c4785ba17e12c3aa",
+      "output": "456a73bbcefb1def"
+    },
+    "shell.workspaceOverview.upcomingUntil": {
+      "source": "aabd5310e4bd24c5",
+      "output": "a384ea8479f623d8"
     },
     "shell.workspaceSwitcher.cancel": {
       "source": "f7ff1178af202f6f",
@@ -46250,6 +46338,30 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "c1cceee4f5040f33"
     },
+    "features.startseite-chats-und-faelliges.details.p1": {
+      "source": "fe0d759bd786aa5e",
+      "output": "eca66f81e9acb7cf"
+    },
+    "features.startseite-chats-und-faelliges.details.p2": {
+      "source": "7e0a85203acbe190",
+      "output": "b911455402895262"
+    },
+    "features.startseite-chats-und-faelliges.details.p3": {
+      "source": "e9c9699df9318449",
+      "output": "d19467ac99e47f04"
+    },
+    "features.startseite-chats-und-faelliges.summary": {
+      "source": "8ab3bdf6ea6e60ff",
+      "output": "82d27c085d07924d"
+    },
+    "features.startseite-chats-und-faelliges.title": {
+      "source": "ba4fa76dc23882e1",
+      "output": "b66b6487f1a2429b"
+    },
+    "features.startseite-chats-und-faelliges.where": {
+      "source": "c3d6c2ef640cae55",
+      "output": "8ae3dc037e41c8d8"
+    },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
       "output": "fb9d4aef1d516ff5"
@@ -50278,6 +50390,18 @@
       "source": "814f2b5217437f82",
       "output": "60d0d2cc2b5bcc92"
     },
+    "settings.appearance.startHeading": {
+      "source": "e04d24c52b3d2893",
+      "output": "becdf9a85ca77f12"
+    },
+    "settings.appearance.upcomingHint": {
+      "source": "d74a591f4f4cb29c",
+      "output": "b140a984dda69da2"
+    },
+    "settings.appearance.upcomingLabel": {
+      "source": "4240f149e721081a",
+      "output": "660437834c72006a"
+    },
     "settings.chat.answerStart": {
       "source": "699b831993b47696",
       "output": "94f82c865e04f0fa"
@@ -50523,8 +50647,8 @@
       "output": "a75d067fa44bca81"
     },
     "settings.dialog.sections.appearance.intro": {
-      "source": "2d91dd9ed10dec0e",
-      "output": "0ff27c5106f4a307"
+      "source": "0300e115de7bc50d",
+      "output": "5da285aac6f3ce7a"
     },
     "settings.dialog.sections.appearance.label": {
       "source": "1da7a3b4eea2f86e",
@@ -54330,6 +54454,18 @@
       "source": "feed024d57f5ff4f",
       "output": "d46a92916bcfa7e6"
     },
+    "shell.paletteCommands.motion.upcomingKeywords": {
+      "source": "ecc070e0fbebd269",
+      "output": "8dc88a4ff678922a"
+    },
+    "shell.paletteCommands.motion.upcomingOff": {
+      "source": "82ce3cefcb319be2",
+      "output": "5d5398c2dfe4ac51"
+    },
+    "shell.paletteCommands.motion.upcomingOn": {
+      "source": "55ed6a17a8f1744f",
+      "output": "da5ead4b08e40ee6"
+    },
     "shell.paletteCommands.navigation.admin.keywords": {
       "source": "c3980a4c4ac75abe",
       "output": "dbd5c6f4aeeff1cc"
@@ -55191,8 +55327,8 @@
       "output": "e70f16b9741043a9"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "635984b0f200d647",
-      "output": "57f8d99de69ad244"
+      "source": "b7f7e9bce6f6ee41",
+      "output": "b377919fd1fda3a4"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -55606,6 +55742,14 @@
       "source": "a731e0d3b5b5a5fb",
       "output": "f7a91223120942d2"
     },
+    "shell.workspaceOverview.chats": {
+      "source": "40f7f7ef695b8f5a",
+      "output": "5f3784d5cf8cfb61"
+    },
+    "shell.workspaceOverview.chatsAll": {
+      "source": "6ec36057a55fe4ad",
+      "output": "cd8e4e7bcb8fbec4"
+    },
     "shell.workspaceOverview.createPage": {
       "source": "561543dd929630dc",
       "output": "d08c77f8c699a7a9"
@@ -55681,6 +55825,38 @@
     "shell.workspaceOverview.untitledPage": {
       "source": "e67ee93ae0b127cd",
       "output": "d5f064af5325adc9"
+    },
+    "shell.workspaceOverview.upcoming": {
+      "source": "9a3bc4723bd1ecbd",
+      "output": "de3924d29eb131a8"
+    },
+    "shell.workspaceOverview.upcomingAt": {
+      "source": "6602a88969da8e4d",
+      "output": "6602a88969da8e4d"
+    },
+    "shell.workspaceOverview.upcomingHide": {
+      "source": "042fae8a9e4a74b8",
+      "output": "dd680772877e1917"
+    },
+    "shell.workspaceOverview.upcomingHideHint": {
+      "source": "7b79f6b370e53ef0",
+      "output": "ea586cee16daacba"
+    },
+    "shell.workspaceOverview.upcomingPushHint": {
+      "source": "a69a1f4620b78d78",
+      "output": "e41ae90cb3f11683"
+    },
+    "shell.workspaceOverview.upcomingToday": {
+      "source": "46ea2fff7a5bad32",
+      "output": "55133d4e6eb6172a"
+    },
+    "shell.workspaceOverview.upcomingTomorrow": {
+      "source": "c4785ba17e12c3aa",
+      "output": "63d2779423702e65"
+    },
+    "shell.workspaceOverview.upcomingUntil": {
+      "source": "aabd5310e4bd24c5",
+      "output": "df41b61fa99cb5b0"
     },
     "shell.workspaceSwitcher.cancel": {
       "source": "f7ff1178af202f6f",
@@ -75480,6 +75656,30 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "2b49deef7bf02408"
     },
+    "features.startseite-chats-und-faelliges.details.p1": {
+      "source": "fe0d759bd786aa5e",
+      "output": "bf1fd51bca82518a"
+    },
+    "features.startseite-chats-und-faelliges.details.p2": {
+      "source": "7e0a85203acbe190",
+      "output": "c687171b471c9071"
+    },
+    "features.startseite-chats-und-faelliges.details.p3": {
+      "source": "e9c9699df9318449",
+      "output": "b61e682252e77c45"
+    },
+    "features.startseite-chats-und-faelliges.summary": {
+      "source": "8ab3bdf6ea6e60ff",
+      "output": "b8fa46bd0824db09"
+    },
+    "features.startseite-chats-und-faelliges.title": {
+      "source": "ba4fa76dc23882e1",
+      "output": "194a68d7f7c756e2"
+    },
+    "features.startseite-chats-und-faelliges.where": {
+      "source": "c3d6c2ef640cae55",
+      "output": "d11415ab2d1e4dd1"
+    },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
       "output": "00f13891c8ad9962"
@@ -79508,6 +79708,18 @@
       "source": "814f2b5217437f82",
       "output": "c7b7996551cb6642"
     },
+    "settings.appearance.startHeading": {
+      "source": "e04d24c52b3d2893",
+      "output": "9b87f4b259535810"
+    },
+    "settings.appearance.upcomingHint": {
+      "source": "d74a591f4f4cb29c",
+      "output": "6afd2c4a4a9b218e"
+    },
+    "settings.appearance.upcomingLabel": {
+      "source": "4240f149e721081a",
+      "output": "8deb53d1f23d60b9"
+    },
     "settings.chat.answerStart": {
       "source": "699b831993b47696",
       "output": "42d0f8812d8bf4a4"
@@ -79753,8 +79965,8 @@
       "output": "a75d067fa44bca81"
     },
     "settings.dialog.sections.appearance.intro": {
-      "source": "2d91dd9ed10dec0e",
-      "output": "79449bceff115db3"
+      "source": "0300e115de7bc50d",
+      "output": "9935dbe1bd0e6f48"
     },
     "settings.dialog.sections.appearance.label": {
       "source": "1da7a3b4eea2f86e",
@@ -83560,6 +83772,18 @@
       "source": "feed024d57f5ff4f",
       "output": "3f37aa198ce7ac95"
     },
+    "shell.paletteCommands.motion.upcomingKeywords": {
+      "source": "ecc070e0fbebd269",
+      "output": "43d8ac225ee8f260"
+    },
+    "shell.paletteCommands.motion.upcomingOff": {
+      "source": "82ce3cefcb319be2",
+      "output": "f2c641033a7d162f"
+    },
+    "shell.paletteCommands.motion.upcomingOn": {
+      "source": "55ed6a17a8f1744f",
+      "output": "f780a1238b74c94f"
+    },
     "shell.paletteCommands.navigation.admin.keywords": {
       "source": "c3980a4c4ac75abe",
       "output": "35be0ed120ca54ed"
@@ -84421,8 +84645,8 @@
       "output": "2434dc8fd4ae53e7"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "635984b0f200d647",
-      "output": "ba44853d4d1f5cc3"
+      "source": "b7f7e9bce6f6ee41",
+      "output": "b24b22fc1edc29d5"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -84836,6 +85060,14 @@
       "source": "a731e0d3b5b5a5fb",
       "output": "2b37b3b9be8004b6"
     },
+    "shell.workspaceOverview.chats": {
+      "source": "40f7f7ef695b8f5a",
+      "output": "bea67bf6ba009d81"
+    },
+    "shell.workspaceOverview.chatsAll": {
+      "source": "6ec36057a55fe4ad",
+      "output": "64da4bef9e5669d8"
+    },
     "shell.workspaceOverview.createPage": {
       "source": "561543dd929630dc",
       "output": "a5c1a2ad0a9a056b"
@@ -84911,6 +85143,38 @@
     "shell.workspaceOverview.untitledPage": {
       "source": "e67ee93ae0b127cd",
       "output": "f4e81b7c1979874d"
+    },
+    "shell.workspaceOverview.upcoming": {
+      "source": "9a3bc4723bd1ecbd",
+      "output": "d8b76b3bf271b2f5"
+    },
+    "shell.workspaceOverview.upcomingAt": {
+      "source": "6602a88969da8e4d",
+      "output": "6602a88969da8e4d"
+    },
+    "shell.workspaceOverview.upcomingHide": {
+      "source": "042fae8a9e4a74b8",
+      "output": "04ae28b7f7cc7536"
+    },
+    "shell.workspaceOverview.upcomingHideHint": {
+      "source": "7b79f6b370e53ef0",
+      "output": "358cb0504dd7576a"
+    },
+    "shell.workspaceOverview.upcomingPushHint": {
+      "source": "a69a1f4620b78d78",
+      "output": "c0f41bbab111ecd2"
+    },
+    "shell.workspaceOverview.upcomingToday": {
+      "source": "46ea2fff7a5bad32",
+      "output": "f2de9e072a83f7c9"
+    },
+    "shell.workspaceOverview.upcomingTomorrow": {
+      "source": "c4785ba17e12c3aa",
+      "output": "e4c15e0b197d58c4"
+    },
+    "shell.workspaceOverview.upcomingUntil": {
+      "source": "aabd5310e4bd24c5",
+      "output": "11e3cb69ca590689"
     },
     "shell.workspaceSwitcher.cancel": {
       "source": "f7ff1178af202f6f",
@@ -104710,6 +104974,30 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "d2993f2c7cb3164c"
     },
+    "features.startseite-chats-und-faelliges.details.p1": {
+      "source": "fe0d759bd786aa5e",
+      "output": "a0d1fbf344c210cb"
+    },
+    "features.startseite-chats-und-faelliges.details.p2": {
+      "source": "7e0a85203acbe190",
+      "output": "399ba34411af983f"
+    },
+    "features.startseite-chats-und-faelliges.details.p3": {
+      "source": "e9c9699df9318449",
+      "output": "6d81c1b398f83eed"
+    },
+    "features.startseite-chats-und-faelliges.summary": {
+      "source": "8ab3bdf6ea6e60ff",
+      "output": "8a9986aa6b5d6f98"
+    },
+    "features.startseite-chats-und-faelliges.title": {
+      "source": "ba4fa76dc23882e1",
+      "output": "f0780b06782566dd"
+    },
+    "features.startseite-chats-und-faelliges.where": {
+      "source": "c3d6c2ef640cae55",
+      "output": "b86a2c52eaca65ab"
+    },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
       "output": "aaf71741c1c61be3"
@@ -108738,6 +109026,18 @@
       "source": "814f2b5217437f82",
       "output": "b45c9c27893d7742"
     },
+    "settings.appearance.startHeading": {
+      "source": "e04d24c52b3d2893",
+      "output": "63ef33abe4d975e7"
+    },
+    "settings.appearance.upcomingHint": {
+      "source": "d74a591f4f4cb29c",
+      "output": "38815af5dba08207"
+    },
+    "settings.appearance.upcomingLabel": {
+      "source": "4240f149e721081a",
+      "output": "7e9e1397f1f15b6d"
+    },
     "settings.chat.answerStart": {
       "source": "699b831993b47696",
       "output": "22915f5cb92a5722"
@@ -108983,8 +109283,8 @@
       "output": "a75d067fa44bca81"
     },
     "settings.dialog.sections.appearance.intro": {
-      "source": "2d91dd9ed10dec0e",
-      "output": "ff4624973953e2a1"
+      "source": "0300e115de7bc50d",
+      "output": "3be3b865e9a22007"
     },
     "settings.dialog.sections.appearance.label": {
       "source": "1da7a3b4eea2f86e",
@@ -112790,6 +113090,18 @@
       "source": "feed024d57f5ff4f",
       "output": "9b46303b60a06bbd"
     },
+    "shell.paletteCommands.motion.upcomingKeywords": {
+      "source": "ecc070e0fbebd269",
+      "output": "93f493aac1f98ed7"
+    },
+    "shell.paletteCommands.motion.upcomingOff": {
+      "source": "82ce3cefcb319be2",
+      "output": "12a68155d2021817"
+    },
+    "shell.paletteCommands.motion.upcomingOn": {
+      "source": "55ed6a17a8f1744f",
+      "output": "c0298d795932bdf3"
+    },
     "shell.paletteCommands.navigation.admin.keywords": {
       "source": "c3980a4c4ac75abe",
       "output": "fb58cca3a7215e90"
@@ -113651,8 +113963,8 @@
       "output": "5091e364318e5e1c"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "635984b0f200d647",
-      "output": "800eae8f76477830"
+      "source": "b7f7e9bce6f6ee41",
+      "output": "9e73f28c9aa2b734"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -114066,6 +114378,14 @@
       "source": "a731e0d3b5b5a5fb",
       "output": "9d9644085d8deb62"
     },
+    "shell.workspaceOverview.chats": {
+      "source": "40f7f7ef695b8f5a",
+      "output": "599394c4c9436eb4"
+    },
+    "shell.workspaceOverview.chatsAll": {
+      "source": "6ec36057a55fe4ad",
+      "output": "ba31c422b8a861aa"
+    },
     "shell.workspaceOverview.createPage": {
       "source": "561543dd929630dc",
       "output": "cb6df28e8a83a283"
@@ -114141,6 +114461,38 @@
     "shell.workspaceOverview.untitledPage": {
       "source": "e67ee93ae0b127cd",
       "output": "d5fd599d30859ab6"
+    },
+    "shell.workspaceOverview.upcoming": {
+      "source": "9a3bc4723bd1ecbd",
+      "output": "3cc1a8c043df7e59"
+    },
+    "shell.workspaceOverview.upcomingAt": {
+      "source": "6602a88969da8e4d",
+      "output": "6602a88969da8e4d"
+    },
+    "shell.workspaceOverview.upcomingHide": {
+      "source": "042fae8a9e4a74b8",
+      "output": "12292af0c960f053"
+    },
+    "shell.workspaceOverview.upcomingHideHint": {
+      "source": "7b79f6b370e53ef0",
+      "output": "7d3f30b4f59465ea"
+    },
+    "shell.workspaceOverview.upcomingPushHint": {
+      "source": "a69a1f4620b78d78",
+      "output": "9bf63628b32a90d7"
+    },
+    "shell.workspaceOverview.upcomingToday": {
+      "source": "46ea2fff7a5bad32",
+      "output": "1ad94eb3285832fe"
+    },
+    "shell.workspaceOverview.upcomingTomorrow": {
+      "source": "c4785ba17e12c3aa",
+      "output": "9562e5a8a40bab56"
+    },
+    "shell.workspaceOverview.upcomingUntil": {
+      "source": "aabd5310e4bd24c5",
+      "output": "7b649ebbc5f943cf"
     },
     "shell.workspaceSwitcher.cancel": {
       "source": "f7ff1178af202f6f",
@@ -133940,6 +134292,30 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "0e2eec718c18476a"
     },
+    "features.startseite-chats-und-faelliges.details.p1": {
+      "source": "fe0d759bd786aa5e",
+      "output": "21e9b6534ddbc3b6"
+    },
+    "features.startseite-chats-und-faelliges.details.p2": {
+      "source": "7e0a85203acbe190",
+      "output": "69657138103d9e64"
+    },
+    "features.startseite-chats-und-faelliges.details.p3": {
+      "source": "e9c9699df9318449",
+      "output": "af5dd67f0b478ac3"
+    },
+    "features.startseite-chats-und-faelliges.summary": {
+      "source": "8ab3bdf6ea6e60ff",
+      "output": "e1d4027953257b20"
+    },
+    "features.startseite-chats-und-faelliges.title": {
+      "source": "ba4fa76dc23882e1",
+      "output": "865b7d0e6756b89a"
+    },
+    "features.startseite-chats-und-faelliges.where": {
+      "source": "c3d6c2ef640cae55",
+      "output": "3f09c0a63d14aa9b"
+    },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
       "output": "d616d91fdb10eb28"
@@ -137968,6 +138344,18 @@
       "source": "814f2b5217437f82",
       "output": "82f8dfe926facd9a"
     },
+    "settings.appearance.startHeading": {
+      "source": "e04d24c52b3d2893",
+      "output": "a582ebfd17f5615f"
+    },
+    "settings.appearance.upcomingHint": {
+      "source": "d74a591f4f4cb29c",
+      "output": "b7e958356ac61b2a"
+    },
+    "settings.appearance.upcomingLabel": {
+      "source": "4240f149e721081a",
+      "output": "90b080f112433837"
+    },
     "settings.chat.answerStart": {
       "source": "699b831993b47696",
       "output": "44432a930a7d9d0f"
@@ -138213,8 +138601,8 @@
       "output": "11fb682be0a0233d"
     },
     "settings.dialog.sections.appearance.intro": {
-      "source": "2d91dd9ed10dec0e",
-      "output": "990577ce83ef03bb"
+      "source": "0300e115de7bc50d",
+      "output": "897ea012c2640a34"
     },
     "settings.dialog.sections.appearance.label": {
       "source": "1da7a3b4eea2f86e",
@@ -142020,6 +142408,18 @@
       "source": "feed024d57f5ff4f",
       "output": "d0215d9a7bcc22d7"
     },
+    "shell.paletteCommands.motion.upcomingKeywords": {
+      "source": "ecc070e0fbebd269",
+      "output": "fd90d6dcadfb915d"
+    },
+    "shell.paletteCommands.motion.upcomingOff": {
+      "source": "82ce3cefcb319be2",
+      "output": "e89d8b9950468a41"
+    },
+    "shell.paletteCommands.motion.upcomingOn": {
+      "source": "55ed6a17a8f1744f",
+      "output": "b14aff1897f07ed7"
+    },
     "shell.paletteCommands.navigation.admin.keywords": {
       "source": "c3980a4c4ac75abe",
       "output": "9733d901d32279b3"
@@ -142881,8 +143281,8 @@
       "output": "a14505d655d3da55"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "635984b0f200d647",
-      "output": "f4fc5f9df9167c55"
+      "source": "b7f7e9bce6f6ee41",
+      "output": "0f4180699b808aca"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -143296,6 +143696,14 @@
       "source": "a731e0d3b5b5a5fb",
       "output": "0935c501c51a2556"
     },
+    "shell.workspaceOverview.chats": {
+      "source": "40f7f7ef695b8f5a",
+      "output": "ea3718700e412573"
+    },
+    "shell.workspaceOverview.chatsAll": {
+      "source": "6ec36057a55fe4ad",
+      "output": "32014386eb9e6b37"
+    },
     "shell.workspaceOverview.createPage": {
       "source": "561543dd929630dc",
       "output": "0b60fef36dc6276d"
@@ -143371,6 +143779,38 @@
     "shell.workspaceOverview.untitledPage": {
       "source": "e67ee93ae0b127cd",
       "output": "af43c47ec9984f2f"
+    },
+    "shell.workspaceOverview.upcoming": {
+      "source": "9a3bc4723bd1ecbd",
+      "output": "ebcf2a748b41de8e"
+    },
+    "shell.workspaceOverview.upcomingAt": {
+      "source": "6602a88969da8e4d",
+      "output": "6602a88969da8e4d"
+    },
+    "shell.workspaceOverview.upcomingHide": {
+      "source": "042fae8a9e4a74b8",
+      "output": "a710cb328fd47770"
+    },
+    "shell.workspaceOverview.upcomingHideHint": {
+      "source": "7b79f6b370e53ef0",
+      "output": "3e597c7bd808e874"
+    },
+    "shell.workspaceOverview.upcomingPushHint": {
+      "source": "a69a1f4620b78d78",
+      "output": "c3e0cbe24a341f44"
+    },
+    "shell.workspaceOverview.upcomingToday": {
+      "source": "46ea2fff7a5bad32",
+      "output": "45b2178cf6e1e33e"
+    },
+    "shell.workspaceOverview.upcomingTomorrow": {
+      "source": "c4785ba17e12c3aa",
+      "output": "c4785ba17e12c3aa"
+    },
+    "shell.workspaceOverview.upcomingUntil": {
+      "source": "aabd5310e4bd24c5",
+      "output": "96c2587739976849"
     },
     "shell.workspaceSwitcher.cancel": {
       "source": "f7ff1178af202f6f",
@@ -163170,6 +163610,30 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "2f03ffc9fbed0dd2"
     },
+    "features.startseite-chats-und-faelliges.details.p1": {
+      "source": "fe0d759bd786aa5e",
+      "output": "bf50df2d2e6b127a"
+    },
+    "features.startseite-chats-und-faelliges.details.p2": {
+      "source": "7e0a85203acbe190",
+      "output": "f34277bfe84bddef"
+    },
+    "features.startseite-chats-und-faelliges.details.p3": {
+      "source": "e9c9699df9318449",
+      "output": "3afc2f3e68cd9907"
+    },
+    "features.startseite-chats-und-faelliges.summary": {
+      "source": "8ab3bdf6ea6e60ff",
+      "output": "328c7cfb3e91352f"
+    },
+    "features.startseite-chats-und-faelliges.title": {
+      "source": "ba4fa76dc23882e1",
+      "output": "42a0b008c3a3588b"
+    },
+    "features.startseite-chats-und-faelliges.where": {
+      "source": "c3d6c2ef640cae55",
+      "output": "5b227e0469645a16"
+    },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
       "output": "16a3d8e127840cc4"
@@ -167198,6 +167662,18 @@
       "source": "814f2b5217437f82",
       "output": "11d340737ec72bae"
     },
+    "settings.appearance.startHeading": {
+      "source": "e04d24c52b3d2893",
+      "output": "0b28cbf32176ba4d"
+    },
+    "settings.appearance.upcomingHint": {
+      "source": "d74a591f4f4cb29c",
+      "output": "45590db328135306"
+    },
+    "settings.appearance.upcomingLabel": {
+      "source": "4240f149e721081a",
+      "output": "8b56670bfd7f4d9e"
+    },
     "settings.chat.answerStart": {
       "source": "699b831993b47696",
       "output": "6dca55e14c4feeb5"
@@ -167443,8 +167919,8 @@
       "output": "1b127c358de26517"
     },
     "settings.dialog.sections.appearance.intro": {
-      "source": "2d91dd9ed10dec0e",
-      "output": "14e6d5167c253827"
+      "source": "0300e115de7bc50d",
+      "output": "997434b2410c631c"
     },
     "settings.dialog.sections.appearance.label": {
       "source": "1da7a3b4eea2f86e",
@@ -171250,6 +171726,18 @@
       "source": "feed024d57f5ff4f",
       "output": "45349d4f29d28260"
     },
+    "shell.paletteCommands.motion.upcomingKeywords": {
+      "source": "ecc070e0fbebd269",
+      "output": "837f91514cd13806"
+    },
+    "shell.paletteCommands.motion.upcomingOff": {
+      "source": "82ce3cefcb319be2",
+      "output": "cabda6ba5c267b00"
+    },
+    "shell.paletteCommands.motion.upcomingOn": {
+      "source": "55ed6a17a8f1744f",
+      "output": "c248bee6d806fbd5"
+    },
     "shell.paletteCommands.navigation.admin.keywords": {
       "source": "c3980a4c4ac75abe",
       "output": "31dcfbdf43ead2a0"
@@ -172111,8 +172599,8 @@
       "output": "3dd7b88e5200cfbc"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "635984b0f200d647",
-      "output": "66feb54060d9ed1a"
+      "source": "b7f7e9bce6f6ee41",
+      "output": "8f8953976ae8f108"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -172526,6 +173014,14 @@
       "source": "a731e0d3b5b5a5fb",
       "output": "385ce0508c5a25e4"
     },
+    "shell.workspaceOverview.chats": {
+      "source": "40f7f7ef695b8f5a",
+      "output": "295219a6bc3ccfb2"
+    },
+    "shell.workspaceOverview.chatsAll": {
+      "source": "6ec36057a55fe4ad",
+      "output": "6ac94bc98f4a780d"
+    },
     "shell.workspaceOverview.createPage": {
       "source": "561543dd929630dc",
       "output": "950b93ceb4c560ed"
@@ -172601,6 +173097,38 @@
     "shell.workspaceOverview.untitledPage": {
       "source": "e67ee93ae0b127cd",
       "output": "a9413e7ab24472d0"
+    },
+    "shell.workspaceOverview.upcoming": {
+      "source": "9a3bc4723bd1ecbd",
+      "output": "4a701f8157d372e9"
+    },
+    "shell.workspaceOverview.upcomingAt": {
+      "source": "6602a88969da8e4d",
+      "output": "6602a88969da8e4d"
+    },
+    "shell.workspaceOverview.upcomingHide": {
+      "source": "042fae8a9e4a74b8",
+      "output": "80d6332fb80aa55f"
+    },
+    "shell.workspaceOverview.upcomingHideHint": {
+      "source": "7b79f6b370e53ef0",
+      "output": "4e17956929bedab3"
+    },
+    "shell.workspaceOverview.upcomingPushHint": {
+      "source": "a69a1f4620b78d78",
+      "output": "712097a84ecd7181"
+    },
+    "shell.workspaceOverview.upcomingToday": {
+      "source": "46ea2fff7a5bad32",
+      "output": "99abf2c2397d64b7"
+    },
+    "shell.workspaceOverview.upcomingTomorrow": {
+      "source": "c4785ba17e12c3aa",
+      "output": "59a30b74e6127c66"
+    },
+    "shell.workspaceOverview.upcomingUntil": {
+      "source": "aabd5310e4bd24c5",
+      "output": "8a8ab47441d37417"
     },
     "shell.workspaceSwitcher.cancel": {
       "source": "f7ff1178af202f6f",
@@ -192400,6 +192928,30 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "b0c64a4d3aec7c8a"
     },
+    "features.startseite-chats-und-faelliges.details.p1": {
+      "source": "fe0d759bd786aa5e",
+      "output": "0da879269dc4ffd2"
+    },
+    "features.startseite-chats-und-faelliges.details.p2": {
+      "source": "7e0a85203acbe190",
+      "output": "521bee5669f48b02"
+    },
+    "features.startseite-chats-und-faelliges.details.p3": {
+      "source": "e9c9699df9318449",
+      "output": "39450d6e5dc08bca"
+    },
+    "features.startseite-chats-und-faelliges.summary": {
+      "source": "8ab3bdf6ea6e60ff",
+      "output": "1faf1eaa77d404e4"
+    },
+    "features.startseite-chats-und-faelliges.title": {
+      "source": "ba4fa76dc23882e1",
+      "output": "72dd65cd3774a43d"
+    },
+    "features.startseite-chats-und-faelliges.where": {
+      "source": "c3d6c2ef640cae55",
+      "output": "8e2cbb4443ee4839"
+    },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
       "output": "11fc514e36e49590"
@@ -196428,6 +196980,18 @@
       "source": "814f2b5217437f82",
       "output": "ac707bf412f6c509"
     },
+    "settings.appearance.startHeading": {
+      "source": "e04d24c52b3d2893",
+      "output": "e455b80ec4b86298"
+    },
+    "settings.appearance.upcomingHint": {
+      "source": "d74a591f4f4cb29c",
+      "output": "bd6cd5825ef771d0"
+    },
+    "settings.appearance.upcomingLabel": {
+      "source": "4240f149e721081a",
+      "output": "633d2fb9df791515"
+    },
     "settings.chat.answerStart": {
       "source": "699b831993b47696",
       "output": "08434871e0a8f56b"
@@ -196673,8 +197237,8 @@
       "output": "a75d067fa44bca81"
     },
     "settings.dialog.sections.appearance.intro": {
-      "source": "2d91dd9ed10dec0e",
-      "output": "3493acbe9b8d02b4"
+      "source": "0300e115de7bc50d",
+      "output": "303b5606375d15fd"
     },
     "settings.dialog.sections.appearance.label": {
       "source": "1da7a3b4eea2f86e",
@@ -200480,6 +201044,18 @@
       "source": "feed024d57f5ff4f",
       "output": "83e1f031a7a042a4"
     },
+    "shell.paletteCommands.motion.upcomingKeywords": {
+      "source": "ecc070e0fbebd269",
+      "output": "e8cb01827643bd6b"
+    },
+    "shell.paletteCommands.motion.upcomingOff": {
+      "source": "82ce3cefcb319be2",
+      "output": "86e4cbefa8921acf"
+    },
+    "shell.paletteCommands.motion.upcomingOn": {
+      "source": "55ed6a17a8f1744f",
+      "output": "25d0f18705470937"
+    },
     "shell.paletteCommands.navigation.admin.keywords": {
       "source": "c3980a4c4ac75abe",
       "output": "29235390acfb39d4"
@@ -201341,8 +201917,8 @@
       "output": "0a8a9ff9b9a20ecd"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "635984b0f200d647",
-      "output": "799490fb86e115bc"
+      "source": "b7f7e9bce6f6ee41",
+      "output": "a1c440ea3bcf7343"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -201756,6 +202332,14 @@
       "source": "a731e0d3b5b5a5fb",
       "output": "ec0177c51355df89"
     },
+    "shell.workspaceOverview.chats": {
+      "source": "40f7f7ef695b8f5a",
+      "output": "dc7bd7b01619304d"
+    },
+    "shell.workspaceOverview.chatsAll": {
+      "source": "6ec36057a55fe4ad",
+      "output": "b6f4723003a49f82"
+    },
     "shell.workspaceOverview.createPage": {
       "source": "561543dd929630dc",
       "output": "71bed7d578c49012"
@@ -201831,6 +202415,38 @@
     "shell.workspaceOverview.untitledPage": {
       "source": "e67ee93ae0b127cd",
       "output": "2ba6ee89dd169b4f"
+    },
+    "shell.workspaceOverview.upcoming": {
+      "source": "9a3bc4723bd1ecbd",
+      "output": "25d3f4bfac7b32d4"
+    },
+    "shell.workspaceOverview.upcomingAt": {
+      "source": "6602a88969da8e4d",
+      "output": "6602a88969da8e4d"
+    },
+    "shell.workspaceOverview.upcomingHide": {
+      "source": "042fae8a9e4a74b8",
+      "output": "dd680772877e1917"
+    },
+    "shell.workspaceOverview.upcomingHideHint": {
+      "source": "7b79f6b370e53ef0",
+      "output": "6803c4685b694f3a"
+    },
+    "shell.workspaceOverview.upcomingPushHint": {
+      "source": "a69a1f4620b78d78",
+      "output": "b8baee730cc4241b"
+    },
+    "shell.workspaceOverview.upcomingToday": {
+      "source": "46ea2fff7a5bad32",
+      "output": "a46d7cd01bd9005a"
+    },
+    "shell.workspaceOverview.upcomingTomorrow": {
+      "source": "c4785ba17e12c3aa",
+      "output": "51eb9d17be2a400d"
+    },
+    "shell.workspaceOverview.upcomingUntil": {
+      "source": "aabd5310e4bd24c5",
+      "output": "946acc2d5189f666"
     },
     "shell.workspaceSwitcher.cancel": {
       "source": "f7ff1178af202f6f",

@@ -293,6 +293,15 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     claims: { screens: ['/arbeitsbereich', '/arbeitsbereich/:x'] },
   }),
   defineFeature({
+    id: 'startseite-chats-und-faelliges',
+    area: 'struktur',
+    since: '2026-12-03',
+    references: ['#353'],
+    ui: { path: '/arbeitsbereich' },
+    shortcuts: ['Strg+K, dann „Demnächst fällig“'],
+    tools: ['exo_workspace_overview', 'exo_chat_list', 'exo_me_preferences_set'],
+  }),
+  defineFeature({
     id: 'arbeitsbereiche-sortieren',
     area: 'struktur',
     since: '2026-09-25',

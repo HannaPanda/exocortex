@@ -430,6 +430,16 @@
     },
     "where": "Przełącznik w lewym górnym rogu nawigacji."
   },
+  "startseite-chats-und-faelliges": {
+    "title": "Strona główna: ostatnie czaty z AI i „Wkrótce upływa termin”",
+    "summary": "Strona główna obszaru roboczego pokazuje w sekcji „Kontynuuj” twoje ostatnie czaty z AI – kliknięcie otwiera czat ponownie w panelu bocznym. Obok sekcja „Wkrótce upływa termin” wyświetla wpisy z widoków kalendarza, których data przypada w ciągu najbliższych siedmiu dni lub jeszcze trwa.",
+    "details": {
+      "p1": "Czat prowadzony na stronie otwiera się na tej stronie, a czat bez przypisanej strony – bezpośrednio na stronie głównej. „Wszystkie czaty” prowadzi do pełnej listy pod adresem /chats.",
+      "p2": "Sekcja „Wkrótce upływa termin” sprawdza każdy widok kalendarza w obszarze roboczym i pobiera kolumnę daty, według której są uporządkowane wpisy; filtry poszczególnych widoków tutaj nie obowiązują. Jeśli nic nie zaplanowano, sekcja w ogóle się nie pojawia. Za pomocą „Ukryj”, w Ustawieniach pod Wygląd lub skrótem Strg + K możesz ją ukryć i ponownie włączyć dla siebie.",
+      "p3": "Jeśli do twojego konta nie jest jeszcze zarejestrowane żadne urządzenie do powiadomień push, poniżej znajdziesz informację, jak włączyć przypomnienia o terminach z połączonego kalendarza. Agenci odczytują to samo przez exo_workspace_overview i exo_chat_list oraz wyłączają tę sekcję za pomocą exo_me_preferences_set (overviewUpcoming)."
+    },
+    "where": "Strona główna obszaru roboczego. Przełącznik znajduje się w Ustawieniach pod Wygląd oraz w palecie poleceń."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Zmienianie kolejności obszarów roboczych",
     "summary": "Możesz samodzielnie zdecydować, w jakiej kolejności twoje obszary robocze pojawiają się w przełączniku. Pierwszy z nich otwiera się po uruchomieniu eXocortex.",

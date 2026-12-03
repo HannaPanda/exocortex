@@ -81,7 +81,17 @@
     "stalledAttachments": "{count, plural, one {<number>#</number> Text noch nicht gelesen} other {<number>#</number> Texte noch nicht gelesen}}",
     "duplicateTitleHeadings": "{count, plural, one {<number>#</number> Titel gleich nochmal als Überschrift} other {<number>#</number> Titel gleich nochmal als Überschrift}}",
     "databases": "Datenbanken",
-    "sections": "Bereiche"
+    "sections": "Bereiche",
+    "chats": "Letzte KI-Chats",
+    "chatsAll": "Alle Chats",
+    "upcoming": "Demnächst fällig",
+    "upcomingToday": "Heute",
+    "upcomingTomorrow": "Morgen",
+    "upcomingAt": "{day}, {time}",
+    "upcomingUntil": "bis {day}",
+    "upcomingHide": "Ausblenden",
+    "upcomingHideHint": "Einträge aus Kalender-Ansichten der nächsten sieben Tage. Wieder einschalten unter Einstellungen, Darstellung.",
+    "upcomingPushHint": "Termine aus einem verbundenen Kalender können dich vorher per Push erinnern, auch wenn eXocortex nicht offen ist. Dafür dieses Gerät unter <link>Einstellungen, Benachrichtigungen</link> anmelden."
   },
   "pageTreeHeader": {
     "title": "Seiten",
@@ -273,7 +283,10 @@
       "keywords": "animationen animation bewegung übergänge effekte reduzierte bewegung ruhig still darstellung einstellungen",
       "focusOn": "Fokus-Modus einschalten: beim Schreiben ausblenden",
       "focusOff": "Fokus-Modus ausschalten",
-      "focusKeywords": "fokus modus fokusmodus ablenkungsfrei schreiben tippen ausblenden zen konzentration bedienelemente seitenleiste kopfleiste darstellung"
+      "focusKeywords": "fokus modus fokusmodus ablenkungsfrei schreiben tippen ausblenden zen konzentration bedienelemente seitenleiste kopfleiste darstellung",
+      "upcomingOn": "„Demnächst fällig“ auf der Startseite zeigen",
+      "upcomingOff": "„Demnächst fällig“ auf der Startseite ausblenden",
+      "upcomingKeywords": "demnächst fällig termine kalender fristen bald heute morgen startseite übersicht ausblenden einblenden darstellung"
     },
     "contextOpen": "Kontextbereich öffnen",
     "contextOpenPlaceholder": "Welcher Reiter?",
@@ -432,7 +445,7 @@
       },
       "appearance": {
         "label": "Darstellung einstellen",
-        "keywords": "darstellung aussehen animationen animation bewegung übergänge reduzierte bewegung ruhig still effekte einblenden ausblenden fokus fokusmodus ablenkungsfrei tippen"
+        "keywords": "darstellung aussehen animationen animation bewegung übergänge reduzierte bewegung ruhig still effekte einblenden ausblenden fokus fokusmodus ablenkungsfrei tippen startseite demnächst fällig termine"
       },
       "chat": {
         "label": "KI-Chat-Einstellungen",

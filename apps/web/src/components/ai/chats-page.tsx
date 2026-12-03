@@ -1,6 +1,6 @@
 'use client';
 
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
@@ -35,11 +35,6 @@ import {
   SearchScopeSwitch,
 } from '@/components/search/search-scope-switch';
 import {
-  CONTEXT_DEFAULT,
-  CONTEXT_STORAGE_KEY,
-  parsePanelPreference,
-} from '@/components/shell/panel-preferences';
-import {
   useAiConversation,
   useArchiveAiConversation,
   useChats,
@@ -48,13 +43,12 @@ import {
   useUpdateAiConversation,
 } from '@/lib/api/ai-queries';
 import { useWorkspaces } from '@/lib/api/workspace-queries';
-import { usePersistentState } from '@/lib/use-persistent-state';
 
 import { ChatList } from './chat-list';
 import { ChatReader } from './chat-reader';
 import { ChatSaveDialog } from './chat-save-dialog';
+import { useContinueInPanel } from './continue-in-panel';
 import { ConversationRenameDialog } from './conversation-rename-dialog';
-import { chooseConversationForPage } from './use-active-conversation';
 
 /**
  * `/chats`: the place a conversation can be found again (issue #69).
@@ -74,7 +68,6 @@ const SEARCH_DEBOUNCE_MS = 300;
 
 export function ChatsPage() {
   const t = useTranslations('ai.chats');
-  const router = useRouter();
   const params = useSearchParams();
 
   // `?q=` carries the words over from the search area or the palette (#298).
@@ -125,34 +118,7 @@ export function ChatsPage() {
     [searching, search.data],
   );
 
-  const [context, setContext] = usePersistentState(
-    CONTEXT_STORAGE_KEY,
-    CONTEXT_DEFAULT,
-    parsePanelPreference,
-  );
-
-  /**
-   * Hands a conversation back to the panel and goes where it can be seen.
-   *
-   * Three steps, and all three are needed: the panel reads its active
-   * conversation per tab and per page (issue #231), so it is handed over for
-   * the page the conversation is about to open on; the context panel has to
-   * be open for it to be on screen at all, and the panel only renders inside a
-   * workspace route -- on the page the conversation was standing on, when it
-   * still has one.
-   */
-  const continueInPanel = React.useCallback(
-    (conversation: AiConversation): void => {
-      chooseConversationForPage(conversation.workspaceId, conversation.documentId, conversation.id);
-      if (!context.open) setContext({ ...context, open: true });
-      router.push(
-        conversation.documentId === null
-          ? `/arbeitsbereich/${conversation.workspaceId}`
-          : `/arbeitsbereich/${conversation.workspaceId}/seite/${conversation.documentId}`,
-      );
-    },
-    [context, router, setContext],
-  );
+  const continueInPanel = useContinueInPanel();
 
   /**
    * `/chats?fortsetzen=<id>` is the same action as the button, as a link.

@@ -20,7 +20,7 @@
       },
       "appearance": {
         "label": "Aspetto",
-        "intro": "L’aspetto di eXocortex per te, il livello di animazioni e se farsi da parte mentre scrivi. La scelta vale per il tuo account, quindi su ogni dispositivo a cui hai effettuato l’accesso."
+        "intro": "L’aspetto di eXocortex per te, il livello di animazioni, la discrezione dell’interfaccia durante la scrittura e i contenuti della pagina iniziale. La scelta vale per il tuo account, quindi su ogni dispositivo su cui hai effettuato l’accesso."
       },
       "chat": {
         "label": "Chat IA",
@@ -182,7 +182,10 @@
     "loadError": "Impossibile caricare le impostazioni",
     "focusHeading": "Modalità concentrazione",
     "focusLabel": "Nascondi gli elementi di controllo durante la scrittura",
-    "focusHint": "Non appena inizi a digitare in una pagina, la navigazione, l’intestazione e l’area di contesto sfumano delicatamente; al primo movimento del mouse riappaiono. Nulla si sposta: la tua riga resta esattamente dov’è."
+    "focusHint": "Non appena inizi a digitare in una pagina, la navigazione, l’intestazione e l’area di contesto sfumano delicatamente; al primo movimento del mouse riappaiono. Nulla si sposta: la tua riga resta esattamente dov’è.",
+    "startHeading": "Pagina iniziale",
+    "upcomingLabel": "Mostra «In scadenza»",
+    "upcomingHint": "La pagina iniziale di un’area di lavoro elenca le voci delle viste calendario la cui data ricade nei prossimi sette giorni. Se non ci sono scadenze in nessuna vista calendario, la sezione non viene comunque mostrata."
   },
   "groups": {
     "ai": "IA",

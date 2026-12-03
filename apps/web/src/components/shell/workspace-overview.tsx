@@ -42,6 +42,8 @@ import { useWorkspaceOverview } from '@/lib/api/workspace-queries';
 import { useFormatter } from '@/lib/formatter';
 import { isPlainClick } from '@/lib/plain-click';
 
+import { RecentChatsSection, UpcomingSection } from './workspace-overview-extras';
+
 /**
  * The landing view of a workspace.
  *
@@ -356,7 +358,7 @@ export function WorkspaceOverview({ workspaceId }: { workspaceId: string }) {
 }
 
 /**
- * The four blocks. Split out from the shell above so the loading and error
+ * The blocks. Split out from the shell above so the loading and error
  * paths stay readable, and so this half never renders without data.
  */
 function WorkspaceOverviewBody({
@@ -372,7 +374,9 @@ function WorkspaceOverviewBody({
   const hasAttention =
     data.attention.openComments.count > 0 ||
     data.attention.brokenLinks.count > 0 ||
-    data.attention.stalledAttachments.count > 0;
+    data.attention.stalledAttachments.count > 0 ||
+    data.attention.duplicateTitleHeadings.count > 0;
+  const hasSideColumn = hasAttention || data.upcoming.entries.length > 0;
 
   if (data.recentlyEdited.length === 0) {
     return (
@@ -395,56 +399,66 @@ function WorkspaceOverviewBody({
           while every rule below it runs the full width. The one column of a
           phone is `minmax(0,1fr)` rather than the implicit `auto`, which
           widens to the longest title's row and pushed the whole list past
-          the right edge of a 360 px screen (issue #354). */}
+          the right edge of a 360 px screen (issue #354). The left column is
+          where the reader was (pages, then chats), the right one what is
+          coming or waiting (dates, then loose ends; issue #353). */}
       <div
         className={cn(
           'grid grid-cols-[minmax(0,1fr)] gap-10',
-          hasAttention && 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]',
+          hasSideColumn && 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]',
         )}
       >
-        <section className="flex flex-col gap-3" aria-labelledby="overview-recent">
-          <SectionRule>
-            <span id="overview-recent">{t('recent')}</span>
-          </SectionRule>
-          <ul className="flex flex-col">
-            {data.recentlyEdited.map((document) => (
-              <RecentRow key={document.id} workspaceId={workspaceId} document={document} />
-            ))}
-          </ul>
-        </section>
-
-        {hasAttention ? (
-          <section className="flex flex-col gap-3" aria-labelledby="overview-attention">
+        <div className="flex min-w-0 flex-col gap-10">
+          <section className="flex flex-col gap-3" aria-labelledby="overview-recent">
             <SectionRule>
-              <span id="overview-attention">{t('attention')}</span>
+              <span id="overview-recent">{t('recent')}</span>
             </SectionRule>
-            <ul className="flex flex-col gap-3">
-              <AttentionRow
-                workspaceId={workspaceId}
-                icon={MessageSquareIcon}
-                labelKey="openComments"
-                item={data.attention.openComments}
-              />
-              <AttentionRow
-                workspaceId={workspaceId}
-                icon={Link2OffIcon}
-                labelKey="brokenLinks"
-                item={data.attention.brokenLinks}
-              />
-              <AttentionRow
-                workspaceId={workspaceId}
-                icon={PaperclipIcon}
-                labelKey="stalledAttachments"
-                item={data.attention.stalledAttachments}
-              />
-              <AttentionRow
-                workspaceId={workspaceId}
-                icon={Heading1Icon}
-                labelKey="duplicateTitleHeadings"
-                item={data.attention.duplicateTitleHeadings}
-              />
+            <ul className="flex flex-col">
+              {data.recentlyEdited.map((document) => (
+                <RecentRow key={document.id} workspaceId={workspaceId} document={document} />
+              ))}
             </ul>
           </section>
+          <RecentChatsSection workspaceId={workspaceId} />
+        </div>
+
+        {hasSideColumn ? (
+          <div className="flex min-w-0 flex-col gap-10">
+            <UpcomingSection workspaceId={workspaceId} entries={data.upcoming.entries} />
+            {hasAttention ? (
+              <section className="flex flex-col gap-3" aria-labelledby="overview-attention">
+                <SectionRule>
+                  <span id="overview-attention">{t('attention')}</span>
+                </SectionRule>
+                <ul className="flex flex-col gap-3">
+                  <AttentionRow
+                    workspaceId={workspaceId}
+                    icon={MessageSquareIcon}
+                    labelKey="openComments"
+                    item={data.attention.openComments}
+                  />
+                  <AttentionRow
+                    workspaceId={workspaceId}
+                    icon={Link2OffIcon}
+                    labelKey="brokenLinks"
+                    item={data.attention.brokenLinks}
+                  />
+                  <AttentionRow
+                    workspaceId={workspaceId}
+                    icon={PaperclipIcon}
+                    labelKey="stalledAttachments"
+                    item={data.attention.stalledAttachments}
+                  />
+                  <AttentionRow
+                    workspaceId={workspaceId}
+                    icon={Heading1Icon}
+                    labelKey="duplicateTitleHeadings"
+                    item={data.attention.duplicateTitleHeadings}
+                  />
+                </ul>
+              </section>
+            ) : null}
+          </div>
         ) : null}
       </div>
 

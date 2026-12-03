@@ -430,6 +430,16 @@
     },
     "where": "O alternador no canto superior esquerdo da navegação."
   },
+  "startseite-chats-und-faelliges": {
+    "title": "Página inicial: chats recentes de IA e „A vencer em breve”",
+    "summary": "A página inicial de um espaço de trabalho exibe em „Continuar” seus chats de IA recentes; um clique reabre o chat no painel de contexto. Ao lado, „A vencer em breve” lista entradas de visualizações de calendário cuja data esteja nos próximos sete dias ou ainda em andamento.",
+    "details": {
+      "p1": "Um chat realizado em uma página é aberto nessa mesma página; já um chat sem página associada abre diretamente na página inicial. „Todos os chats” leva à lista completa em /chats.",
+      "p2": "„A vencer em breve” examina cada visualização de calendário do espaço de trabalho e usa a coluna de data pela qual as entradas são ordenadas; os filtros de visualizações individuais não se aplicam aqui. Se não houver nada agendado, a seção nem sequer aparece. Em „Ocultar”, em Configurações, Aparência ou com Strg + K, você pode ocultá-la e reexibi-la para você.",
+      "p3": "Se a sua conta ainda não tiver nenhum dispositivo cadastrado para notificações push, abaixo é explicado como receber lembretes de compromissos de um calendário conectado. Agentes leem as mesmas informações via exo_workspace_overview e exo_chat_list e desativam a seção com exo_me_preferences_set (overviewUpcoming)."
+    },
+    "where": "Página inicial de um espaço de trabalho. O controle fica em Configurações, Aparência e na paleta de comandos."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Reordenar espaços de trabalho",
     "summary": "Você define a ordem em que seus espaços de trabalho aparecem no seletor. O primeiro é aberto quando você acessa o eXocortex.",

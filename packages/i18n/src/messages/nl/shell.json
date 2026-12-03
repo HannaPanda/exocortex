@@ -81,7 +81,17 @@
     "stalledAttachments": "{count, plural, one {<number>#</number> tekst nog niet gelezen} other {<number>#</number> teksten nog niet gelezen}}",
     "duplicateTitleHeadings": "{count, plural, one {<number>#</number> titel nogmaals als kop} other {<number>#</number> titels nogmaals als kop}}",
     "databases": "Databases",
-    "sections": "Secties"
+    "sections": "Secties",
+    "chats": "Recente AI-chats",
+    "chatsAll": "Alle chats",
+    "upcoming": "Binnenkort verwacht",
+    "upcomingToday": "Vandaag",
+    "upcomingTomorrow": "Morgen",
+    "upcomingAt": "{day}, {time}",
+    "upcomingUntil": "tot {day}",
+    "upcomingHide": "Verbergen",
+    "upcomingHideHint": "Items uit agendaweergaven voor de komende zeven dagen. Schakel dit weer in via Instellingen, Weergave.",
+    "upcomingPushHint": "Afspraken uit een gekoppelde agenda kunnen je vooraf via pushberichten herinneren, zelfs als eXocortex niet geopend is. Meld dit apparaat daarvoor aan via <link>Instellingen, Meldingen</link>."
   },
   "pageTreeHeader": {
     "title": "Pagina’s",
@@ -273,7 +283,10 @@
       "keywords": "animaties animatie beweging overgangen effecten verminderde beweging rustig stil weergave instellingen",
       "focusOn": "Focusmodus inschakelen: verbergen tijdens het schrijven",
       "focusOff": "Focusmodus uitschakelen",
-      "focusKeywords": "focus modus focusmodus afleidingsvrij schrijven typen verbergen zen concentratie bedieningselementen zijbalk kopbalk weergave"
+      "focusKeywords": "focus modus focusmodus afleidingsvrij schrijven typen verbergen zen concentratie bedieningselementen zijbalk kopbalk weergave",
+      "upcomingOn": "„Binnenkort verwacht” op de startpagina tonen",
+      "upcomingOff": "„Binnenkort verwacht” op de startpagina verbergen",
+      "upcomingKeywords": "binnenkort verwacht afspraken agenda deadlines gauw vandaag morgen startpagina overzicht verbergen tonen weergave"
     },
     "contextOpen": "Contextpaneel openen",
     "contextOpenPlaceholder": "Welk tabblad?",
@@ -432,7 +445,7 @@
       },
       "appearance": {
         "label": "Weergave aanpassen",
-        "keywords": "weergave uiterlijk animaties animatie beweging overgangen minder beweging rustig stil effecten infaden uitfaden focus focusmodus afleidingsvrij typen"
+        "keywords": "weergave uiterlijk animaties animatie beweging overgangen verminderde beweging rustig stil effecten tonen verbergen focus focusmodus afleidingsvrij typen startpagina binnenkort verwacht afspraken"
       },
       "chat": {
         "label": "AI-chatinstellingen",

@@ -430,6 +430,16 @@
     },
     "where": "Le sélecteur en haut à gauche dans la navigation."
   },
+  "startseite-chats-und-faelliges": {
+    "title": "Page d’accueil : derniers chats IA et « Échéances proches »",
+    "summary": "La page d’accueil d’un espace de travail affiche tes derniers chats IA sous « Continuer », un clic rouvre le chat dans le panneau contextuel. À côté, « Échéances proches » liste les entrées des vues Calendrier dont la date se situe dans les sept prochains jours ou est encore en cours.",
+    "details": {
+      "p1": "Un chat mené sur une page s’ouvre sur cette page, un chat sans page directement sur la page d’accueil. « Tous les chats » mène à la liste complète sous /chats.",
+      "p2": "« Échéances proches » consulte chaque vue Calendrier de l’espace de travail et retient la colonne de date selon laquelle elle organise ses entrées ; les filtres des différentes vues ne s’appliquent pas ici. Si rien n’est prévu, la section n’apparaît pas du tout. Avec « Masquer », sous Paramètres, Apparence ou avec Strg + K, tu peux la masquer et la réafficher pour toi.",
+      "p3": "Si ton compte n’a pas encore enregistré d’appareil pour les notifications push, des explications indiquent juste en dessous comment recevoir des rappels pour les rendez-vous d’un calendrier connecté. Les agents lisent les mêmes informations via exo_workspace_overview et exo_chat_list, et désactivent la section avec exo_me_preferences_set (overviewUpcoming)."
+    },
+    "where": "Page d’accueil d’un espace de travail. Le commutateur se trouve sous Paramètres, Apparence et dans la palette de commandes."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Réorganiser les espaces de travail",
     "summary": "Tu choisis toi-même l’ordre dans lequel tes espaces de travail apparaissent dans le sélecteur. Le premier s’ouvre dès que tu accèdes à eXocortex.",

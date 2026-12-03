@@ -20,7 +20,7 @@
       },
       "appearance": {
         "label": "Wygląd",
-        "intro": "Jak eXocortex wygląda dla ciebie, jak bardzo jest dynamiczny i czy usuwa się w cień podczas pisania. Wybór dotyczy twojego konta, a więc każdego urządzenia, na którym się logujesz."
+        "intro": "Jak eXocortex wygląda dla ciebie, ile w nim animacji, czy wygasza się podczas pisania i co pokazuje strona startowa. Wybór dotyczy twojego konta, a więc każdego urządzenia, na którym się logujesz."
       },
       "chat": {
         "label": "Czat AI",
@@ -182,7 +182,10 @@
     "loadError": "Nie udało się załadować ustawień",
     "focusHeading": "Tryb skupienia",
     "focusLabel": "Ukrywaj elementy sterujące podczas pisania",
-    "focusHint": "Gdy tylko zaczniesz pisać na stronie, nawigacja, nagłówek i panel kontekstowy płynnie znikną; powrócą przy pierwszym ruchu myszą. Nic się przy tym nie przesuwa – twój wiersz pozostaje dokładnie tam, gdzie jest."
+    "focusHint": "Gdy tylko zaczniesz pisać na stronie, nawigacja, nagłówek i panel kontekstowy płynnie znikną; powrócą przy pierwszym ruchu myszą. Nic się przy tym nie przesuwa – twój wiersz pozostaje dokładnie tam, gdzie jest.",
+    "startHeading": "Strona startowa",
+    "upcomingLabel": "Pokaż „Wkrótce upływające”",
+    "upcomingHint": "Strona startowa obszaru roboczego wyświetla wpisy z widoków kalendarza, których data przypada w ciągu najbliższych siedmiu dni. Jeśli w żadnym widoku kalendarza nic nie zaplanowano, sekcja i tak się nie pojawi."
   },
   "groups": {
     "ai": "AI",

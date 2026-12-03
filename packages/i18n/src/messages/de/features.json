@@ -430,6 +430,16 @@
     },
     "where": "Der Umschalter oben links in der Navigation."
   },
+  "startseite-chats-und-faelliges": {
+    "title": "Startseite: letzte KI-Chats und „Demnächst fällig“",
+    "summary": "Die Startseite eines Arbeitsbereichs zeigt unter „Weitermachen“ deine letzten KI-Chats, ein Klick öffnet den Chat wieder im Kontextbereich. Daneben listet „Demnächst fällig“ Einträge aus Kalender-Ansichten, deren Datum in den nächsten sieben Tagen liegt oder noch läuft.",
+    "details": {
+      "p1": "Ein Chat, der auf einer Seite geführt wurde, öffnet sich auf dieser Seite, einer ohne Seite direkt auf der Startseite. „Alle Chats“ führt zur ganzen Liste unter /chats.",
+      "p2": "„Demnächst fällig“ schaut in jede Kalender-Ansicht des Arbeitsbereichs und nimmt die Datumsspalte, nach der sie ihre Einträge anordnet; die Filter einzelner Ansichten gelten hier nicht. Steht nichts an, erscheint der Bereich gar nicht. Mit „Ausblenden“, unter Einstellungen, Darstellung oder mit Strg + K blendest du ihn für dich aus und wieder ein.",
+      "p3": "Hat dein Konto noch kein Gerät für Push angemeldet, steht darunter, wie du dich an Termine aus einem verbundenen Kalender erinnern lässt. Agenten lesen dasselbe über exo_workspace_overview und exo_chat_list und schalten den Bereich mit exo_me_preferences_set (overviewUpcoming) aus."
+    },
+    "where": "Startseite eines Arbeitsbereichs. Der Schalter liegt unter Einstellungen, Darstellung und in der Befehlspalette."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Arbeitsbereiche umsortieren",
     "summary": "Du legst selbst fest, in welcher Reihenfolge deine Arbeitsbereiche im Umschalter stehen. Der erste öffnet sich, wenn du eXocortex aufrufst.",

@@ -430,6 +430,16 @@
     },
     "where": "De schakelaar linksboven in de navigatie."
   },
+  "startseite-chats-und-faelliges": {
+    "title": "Startpagina: recente AI-chats en „Binnenkort verwacht”",
+    "summary": "De startpagina van een werkruimte toont onder „Verdergaan” je recente AI-chats; een klik opent de chat weer in het contextpaneel. Daarnaast toont „Binnenkort verwacht” items uit kalenderweergaven waarvan de datum in de komende zeven dagen ligt of nog loopt.",
+    "details": {
+      "p1": "Een chat die op een pagina is gevoerd, opent op die pagina; een chat zonder pagina direct op de startpagina. „Alle chats” leidt naar de volledige lijst onder /chats.",
+      "p2": "„Binnenkort verwacht” kijkt in elke kalenderweergave van de werkruimte en gebruikt de datumkolom waarop de items zijn geordend; filters van individuele weergaven gelden hier niet. Als er niets gepland staat, verschijnt het gedeelte helemaal niet. Met „Verbergen”, onder Instellingen, Weergave of met Strg + K kun je het voor jezelf verbergen en weer tonen.",
+      "p3": "Als je account nog geen apparaat voor pushmeldingen heeft geregistreerd, staat eronder hoe je je kunt laten herinneren aan afspraken uit een gekoppelde kalender. Agents lezen hetzelfde via exo_workspace_overview en exo_chat_list en schakelen het gedeelte uit met exo_me_preferences_set (overviewUpcoming)."
+    },
+    "where": "Startpagina van een werkruimte. De schakelaar bevindt zich onder Instellingen, Weergave en in het opdrachtenpalet."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Werkruimtes herschikken",
     "summary": "Je bepaalt zelf in welke volgorde je werkruimtes in de schakelaar staan. De eerste opent wanneer je eXocortex start.",

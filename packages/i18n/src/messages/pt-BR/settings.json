@@ -20,7 +20,7 @@
       },
       "appearance": {
         "label": "Aparência",
-        "intro": "A aparência do eXocortex para você, a intensidade dos movimentos e se a interface se recolhe enquanto você escreve. A escolha vale para a sua conta, ou seja, em qualquer dispositivo em que você estiver conectado."
+        "intro": "Como o eXocortex aparece para você, o quanto ele se move, se ele sai do caminho enquanto você escreve e o que a página inicial mostra. A escolha vale para a sua conta, ou seja, em qualquer dispositivo onde você estiver conectado."
       },
       "chat": {
         "label": "Chat com IA",
@@ -182,7 +182,10 @@
     "loadError": "Não foi possível carregar as configurações",
     "focusHeading": "Modo de foco",
     "focusLabel": "Ocultar elementos de controle ao escrever",
-    "focusHint": "Assim que você começa a digitar em uma página, a navegação, a barra de cabeçalho e a área de contexto desaparecem suavemente; ao primeiro movimento do mouse, elas voltam. Nada se desloca com isso, a sua linha permanece onde está."
+    "focusHint": "Assim que você começa a digitar em uma página, a navegação, a barra de cabeçalho e a área de contexto desaparecem suavemente; ao primeiro movimento do mouse, elas voltam. Nada se desloca com isso, a sua linha permanece onde está.",
+    "startHeading": "Página inicial",
+    "upcomingLabel": "Mostrar “Em breve”",
+    "upcomingHint": "A página inicial de um espaço de trabalho lista entradas de visualizações de calendário cuja data esteja nos próximos sete dias. Se não houver nada agendado em nenhuma visualização de calendário, essa seção simplesmente não aparece."
   },
   "groups": {
     "ai": "IA",

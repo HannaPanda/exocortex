@@ -430,6 +430,16 @@
     },
     "where": "The switcher at the top left of the navigation."
   },
+  "startseite-chats-und-faelliges": {
+    "title": "Home: recent AI chats and “Due soon”",
+    "summary": "Under “Continue”, the workspace home shows your recent AI chats; clicking one reopens the chat in the context panel. Next to it, “Due soon” lists items from calendar views whose date falls within the next seven days or is still ongoing.",
+    "details": {
+      "p1": "A chat conducted on a page opens on that page; one without a page opens directly on the home page. “All chats” takes you to the full list at /chats.",
+      "p2": "“Due soon” looks into every calendar view in the workspace and takes the date column by which it orders its entries; filters from individual views do not apply here. If nothing is coming up, the section does not appear at all. You can hide and show it for yourself via “Hide”, under Settings, Appearance, or with Strg + K.",
+      "p3": "If your account does not have a device registered for push notifications yet, it explains underneath how to get reminders for events from a connected calendar. Agents read the same information via exo_workspace_overview and exo_chat_list, and disable the section with exo_me_preferences_set (overviewUpcoming)."
+    },
+    "where": "Workspace home page. The toggle is located under Settings, Appearance, and in the command palette."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Reorder workspaces",
     "summary": "You decide the order in which your workspaces appear in the switcher. The first one opens when you launch eXocortex.",

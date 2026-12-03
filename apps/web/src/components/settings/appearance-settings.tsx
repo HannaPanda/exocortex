@@ -21,6 +21,7 @@ import {
 
 import {
   useMotionPreference,
+  useOverviewUpcomingPreference,
   useTypingFocusPreference,
   useUserPreferences,
 } from '@/lib/api/preferences-queries';
@@ -50,7 +51,8 @@ function isMotionLevel(value: unknown): value is MotionLevel {
  * How the interface looks and moves for this account (issue #299): for now,
  * how much it moves, and whether the chrome steps back while one writes (the
  * focus mode). A select like the editor's, with the chosen level
- * explained underneath, and a line saying so when the operating system has
+ * explained underneath, whether the start page shows what is due soon
+ * (issue #353), and a line saying so when the operating system has
  * asked for reduced motion, because then this choice has no effect and a
  * person trying "mehr" would otherwise wonder why nothing changes.
  */
@@ -59,6 +61,7 @@ export function AppearanceSettings() {
   const query = useUserPreferences();
   const motion = useMotionPreference();
   const typingFocus = useTypingFocusPreference();
+  const upcoming = useOverviewUpcomingPreference();
   const systemReduced = useSystemReducedMotion();
   const [failed, setFailed] = React.useState(false);
 
@@ -148,6 +151,33 @@ export function AppearanceSettings() {
                 <Label htmlFor="typing-focus">{t('focusLabel')}</Label>
                 <p id="typing-focus-hint" className="max-w-measure text-xs text-muted-foreground">
                   {t('focusHint')}
+                </p>
+              </div>
+            </div>
+          </section>
+          <section className="flex flex-col gap-5" aria-labelledby="appearance-start-heading">
+            <SectionRule as="h2" id="appearance-start-heading">
+              {t('startHeading')}
+            </SectionRule>
+            <div className="flex items-start gap-3">
+              <Switch
+                id="overview-upcoming"
+                checked={upcoming.enabled}
+                onCheckedChange={(enabled: boolean) => {
+                  setFailed(false);
+                  upcoming.change(enabled, { onError: () => setFailed(true) });
+                }}
+                aria-describedby="overview-upcoming-hint"
+                data-testid="overview-upcoming-setting"
+                className="mt-0.5"
+              />
+              <div className="flex flex-col gap-1">
+                <Label htmlFor="overview-upcoming">{t('upcomingLabel')}</Label>
+                <p
+                  id="overview-upcoming-hint"
+                  className="max-w-measure text-xs text-muted-foreground"
+                >
+                  {t('upcomingHint')}
                 </p>
               </div>
             </div>
