@@ -96,6 +96,9 @@ async function collectUnsentChatAttachments(context: MaintenanceContext): Promis
     where: {
       conversationId: { not: null },
       conversationMessageId: null,
+      // A picture a run drew (issue #350) waits for no message; it stays
+      // until its conversation goes.
+      generatedByRunId: null,
       deletedAt: null,
       createdAt: { lt: new Date(Date.now() - UNSENT_CHAT_ATTACHMENT_GRACE_MS) },
       ...(payload.workspaceId === null ? {} : { workspaceId: payload.workspaceId }),

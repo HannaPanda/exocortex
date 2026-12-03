@@ -32,6 +32,8 @@ import {
   attachmentTextReadResponseSchema,
   type AttachmentTextResponse,
   attachmentTextResponseSchema,
+  type CopyAttachmentRequest,
+  copyAttachmentRequestSchema,
   type EditImageRequest,
   editImageRequestSchema,
   type EditImageResponse,
@@ -174,6 +176,26 @@ export class AttachmentsController {
       attachmentId,
       userId: session.userId,
       edit: body,
+      correlationId: currentCorrelationId(),
+    });
+  }
+
+  /**
+   * A copy of a file onto a page (issue #350): a chat picture becomes part of
+   * a page this way. The original is left as it is.
+   */
+  @Post('attachments/:attachmentId/copy')
+  @ApiBody({ schema: openApiSchema(copyAttachmentRequestSchema) })
+  @ApiOkResponse({ schema: openApiResponseSchema(uploadAttachmentResponseSchema) })
+  async copy(
+    @CurrentSession() session: VerifiedSession,
+    @Param('attachmentId') attachmentId: string,
+    @Body(zodPipe(copyAttachmentRequestSchema)) body: CopyAttachmentRequest,
+  ): Promise<UploadAttachmentResponse> {
+    return this.imageEdits.copyToPage({
+      attachmentId,
+      documentId: body.documentId,
+      userId: session.userId,
       correlationId: currentCorrelationId(),
     });
   }

@@ -285,6 +285,16 @@ export const aiConversationListResponseSchema = z.object({
 });
 export type AiConversationListResponse = z.infer<typeof aiConversationListResponseSchema>;
 
+/**
+ * The pictures one chat run drew with `exo_image_generate` (issue #350,
+ * ADR-106), for the chat to show under that run's answer.
+ */
+export const aiRunPicturesSchema = z.object({
+  runId: idSchema,
+  pictures: z.array(aiChatAttachmentSchema),
+});
+export type AiRunPictures = z.infer<typeof aiRunPicturesSchema>;
+
 export const aiConversationDetailResponseSchema = z.object({
   conversation: aiConversationSchema,
   messages: z.array(aiConversationMessageSchema),
@@ -307,6 +317,11 @@ export const aiConversationDetailResponseSchema = z.object({
    * absent.
    */
   runChecklists: z.array(aiRunChecklistSchema).default([]),
+  /**
+   * The pictures each run drew (issue #350), in transcript order. Runs that
+   * drew none are absent.
+   */
+  runPictures: z.array(aiRunPicturesSchema).default([]),
 });
 export type AiConversationDetailResponse = z.infer<typeof aiConversationDetailResponseSchema>;
 

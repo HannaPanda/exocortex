@@ -1,10 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
 
-import { assertPolicy, canDownloadAttachment, WorkspaceAccessService } from '@exocortex/auth';
+import {
+  assertPolicy,
+  canDownloadAttachment,
+  canEditDocument,
+  WorkspaceAccessService,
+} from '@exocortex/auth';
 import {
   type EditImageRequest,
   type EditImageResponse,
   isEditableImage,
+  type UploadAttachmentResponse,
 } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 import { editImage, ImageEditError, type ObjectStorage } from '@exocortex/storage';
@@ -101,5 +107,53 @@ export class ImageEditService {
       width: edited.width,
       height: edited.height,
     };
+  }
+
+  /**
+   * A file the caller can read, copied onto a page they can change (issue
+   * #350): how a picture drawn in a chat, which belongs to its conversation
+   * and is shown nowhere else (ADR-095), becomes part of a page. The copy is
+   * an ordinary upload onto that page, with the same checks and preview, and
+   * keeps nothing of the original; the original stays where it was. Placing
+   * it in the text is the caller's next step, as after any upload.
+   */
+  async copyToPage(input: {
+    attachmentId: string;
+    documentId: string;
+    userId: string;
+    correlationId: string;
+  }): Promise<UploadAttachmentResponse> {
+    const context = await this.access.findAttachmentContext(input.attachmentId, input.userId);
+    if (context === null) {
+      throw new AppError(
+        'attachment_access_denied',
+        'Attachment does not exist or is not visible to this user',
+      );
+    }
+    const { attachment } = context;
+    assertPolicy(canDownloadAttachment(context.role, attachment, attachment.workspaceId));
+    const page = await this.access.requireDocumentContext(input.documentId, input.userId);
+    assertPolicy(canEditDocument(page.role, page.document));
+
+    const stream = await this.storage.getObject({ key: attachment.storageKey });
+    const chunks: Buffer[] = [];
+    for await (const chunk of stream) chunks.push(chunk as Buffer);
+
+    const uploaded = await this.attachments.upload({
+      workspaceId: page.workspaceId,
+      userId: input.userId,
+      documentId: input.documentId,
+      filename: attachment.filename,
+      declaredMimeType: attachment.mimeType,
+      body: Buffer.concat(chunks),
+      correlationId: input.correlationId,
+    });
+    this.logger.info('Attachment copied onto a page', {
+      sourceAttachmentId: attachment.id,
+      attachmentId: uploaded.attachment.id,
+      documentId: input.documentId,
+      correlationId: input.correlationId,
+    });
+    return uploaded;
   }
 }

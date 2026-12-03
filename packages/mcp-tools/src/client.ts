@@ -19,6 +19,11 @@ export interface ExocortexApiClient {
     body?: unknown;
     /** Parses and validates the response. */
     responseSchema: z.ZodType<T>;
+    /**
+     * Longer than the client's default for the one call that waits on a model
+     * while the request is open, such as drawing a picture (issue #350).
+     */
+    timeoutMs?: number;
   }): Promise<T>;
   /**
    * Where a human reads this deployment, e.g. `https://exocortex.app`. Only
@@ -195,6 +200,7 @@ export function createFetchApiClient(options: FetchClientOptions): ExocortexApiC
       query?: Readonly<Record<string, string | number | boolean | undefined>>;
       body?: unknown;
       responseSchema: z.ZodType<T>;
+      timeoutMs?: number;
     }): Promise<T> {
       const url = buildUrl(options.baseUrl, input.path, input.query);
       const hasBody = input.body !== undefined;
@@ -206,7 +212,7 @@ export function createFetchApiClient(options: FetchClientOptions): ExocortexApiC
           ...(hasBody ? { 'content-type': 'application/json' } : {}),
         },
         body: hasBody ? JSON.stringify(input.body) : undefined,
-        signal: AbortSignal.timeout(timeoutMs),
+        signal: AbortSignal.timeout(input.timeoutMs ?? timeoutMs),
       });
 
       if (!response.ok) {

@@ -2059,9 +2059,18 @@ model Attachment {
   /// column, which is exactly when its files have to go.
   propertyId String?
 
+  /// Set when an image model drew this picture into a chat (issue #350,
+  /// ADR-106): the AI run whose tool call asked for it. The chat shows it
+  /// under that run's answer; it is never bound to a message, so it never
+  /// reaches a prompt as a picture the person sent, and the sweep for unsent
+  /// chat files leaves it alone. A plain column like `propertyId`: the
+  /// conversation owns the file, the run only says where it is shown.
+  generatedByRunId String?
+
   @@index([workspaceId, createdAt])
   @@index([documentId])
   @@index([propertyId])
+  @@index([generatedByRunId])
   @@index([conversationId])
   @@index([conversationMessageId])
   /// Covers are a small minority of all attachments, and the maintenance sweep

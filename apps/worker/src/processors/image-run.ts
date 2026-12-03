@@ -25,7 +25,12 @@ export interface ImageRunRecord {
    */
   kind?: 'IMAGE' | 'SUGGESTION';
   workspaceId: string;
-  documentId: string;
+  /**
+   * The page the picture was drawn for, or the page a chat stands on; null
+   * for a chat picture without a page (issue #350). Never the conversation:
+   * the chat reads its newest run from `ai_run`, and a picture is not one.
+   */
+  documentId: string | null;
   userId: string;
   /** What the picture was drawn from, kept like a run's prompt until retention empties it. */
   prompt: string;
@@ -118,7 +123,7 @@ export function createImageRunRecorder(input: {
       });
     } catch (error: unknown) {
       logger.error('Could not record the usage of a drawn picture', error, {
-        documentId: record.documentId,
+        documentId: record.documentId ?? undefined,
         workspaceId: record.workspaceId,
         model: record.model,
       });

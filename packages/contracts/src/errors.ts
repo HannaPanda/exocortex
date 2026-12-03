@@ -91,6 +91,11 @@ export const API_ERROR_CODES = [
    * reader's own workspaces, and the reader has none (issue #264).
    */
   'ai_image_no_own_workspace',
+  /**
+   * A picture asked for without a page, from outside an AI run in a chat
+   * (issue #350): there is no conversation it could go into.
+   */
+  'ai_image_target_required',
   'ai_tool_limit_exceeded',
   'ai_conversation_locked',
   /** The conversation's history is being summarised on request (issue #287). */
@@ -421,6 +426,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   ai_tools_unavailable: 503,
   ai_image_unavailable: 503,
   ai_image_no_own_workspace: 409,
+  ai_image_target_required: 400,
   ai_tool_limit_exceeded: 429,
   ai_conversation_locked: 409,
   ai_conversation_compacting: 409,

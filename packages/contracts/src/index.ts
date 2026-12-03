@@ -39,6 +39,7 @@ export * from './events';
 export * from './external-mcp';
 export * from './favorites';
 export * from './features';
+export * from './image-generation';
 export * from './inbox';
 export * from './invitations';
 export * from './jobs';

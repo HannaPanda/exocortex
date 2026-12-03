@@ -20,6 +20,12 @@ import { AiProviderError } from './provider';
 export interface GenerateImageInput {
   /** What to draw, in the user's own words. Passed through, never rewritten. */
   prompt: string;
+  /**
+   * `cover` frames the prompt as a wide banner without text, the page cover's
+   * shape; `free` sends the words alone (issue #350), because a picture asked
+   * for in a chat has no shape anybody decided for it.
+   */
+  framing?: 'cover' | 'free';
   signal?: AbortSignal;
   timeoutMs?: number;
   correlationId: string;
@@ -79,6 +85,12 @@ const COVER_STYLE_HINT =
   'Wide banner image for the top of a document page, 16:5 aspect ratio. ' +
   'Atmospheric and uncluttered, with no text, no letters and no watermarks, ' +
   'and nothing important near the edges: a page title is drawn over it.';
+
+/** The text the image model reads: the asker's words, and the cover's frame for a cover. */
+export function framedPrompt(input: Pick<GenerateImageInput, 'prompt' | 'framing'>): string {
+  const prompt = input.prompt.slice(0, MAX_IMAGE_PROMPT_CHARS);
+  return (input.framing ?? 'cover') === 'cover' ? `${prompt}\n\n${COVER_STYLE_HINT}` : prompt;
+}
 
 // ---------------------------------------------------------------------------
 // OpenRouter
@@ -140,7 +152,7 @@ export class OpenRouterImageGenerator implements ImageGenerator {
           messages: [
             {
               role: 'user',
-              content: `${input.prompt.slice(0, MAX_IMAGE_PROMPT_CHARS)}\n\n${COVER_STYLE_HINT}`,
+              content: framedPrompt(input),
             },
           ],
           // The price of the picture comes back in the answer, so the usage

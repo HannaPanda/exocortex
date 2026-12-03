@@ -46,6 +46,7 @@
     "ai_tools_unavailable": "Gli strumenti non sono al momento disponibili per l’IA.",
     "ai_image_unavailable": "La generazione di immagini non è configurata per questa istanza. È possibile impostare un modello di immagini nell’area di amministrazione.",
     "ai_image_no_own_workspace": "Un’immagine di copertina su una pagina condivisa è a carico di un’area di lavoro propria, e tu non ne hai ancora una.",
+    "ai_image_target_required": "Un’immagine deve appartenere a una pagina. Solo l’IA nella chat può disegnare un’immagine direttamente nella chat.",
     "ai_tool_limit_exceeded": "L’IA ha eseguito troppe chiamate di strumenti.",
     "ai_conversation_locked": "Una risposta è ancora in corso in questa chat.",
     "ai_conversation_compacting": "La cronologia di questa chat è in fase di compressione. Tra poco potrai continuare a scrivere.",

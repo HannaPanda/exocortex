@@ -5,6 +5,7 @@ import { createLogger } from '@exocortex/logger';
 import {
   AiImageEmptyError,
   createSolidPng,
+  framedPrompt,
   MockImageGenerator,
   OpenRouterImageGenerator,
 } from './image-generator';
@@ -14,6 +15,13 @@ import { createImageGenerator } from './registry';
 const logger = createLogger({ name: 'test', level: 'silent' });
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+describe('framedPrompt (issue #350)', () => {
+  it('frames a cover as a banner and leaves a free picture to its words', () => {
+    expect(framedPrompt({ prompt: 'Berge' })).toMatch(/^Berge\n\nWide banner image/);
+    expect(framedPrompt({ prompt: 'Ein Fuchs', framing: 'free' })).toBe('Ein Fuchs');
+  });
+});
 
 describe('createSolidPng', () => {
   it('writes a file that starts with the PNG signature and ends with IEND', () => {

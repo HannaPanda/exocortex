@@ -188,7 +188,7 @@ export const chatReadTool: AnyToolDefinition = defineTool({
         ? `\n\n_${String(result.messages.length - MAX_TRANSCRIPT_MESSAGES)} weitere Nachrichten nicht gezeigt._`
         : '';
     return {
-      text: `${header}\n\n${body}${cut}${checklistLines(result)}${lastRunLine(result.lastRun)}`,
+      text: `${header}\n\n${body}${cut}${checklistLines(result)}${pictureLines(result)}${lastRunLine(result.lastRun)}`,
       data: result,
     };
   },
@@ -203,6 +203,22 @@ function checklistLines(result: AiConversationDetailResponse): string {
       (list) =>
         `\n\n**Checkliste von Lauf ${list.runId}**\n` +
         list.steps.map((step) => `${CHECKLIST_MARK[step.status]} ${step.text}`).join('\n'),
+    )
+    .join('');
+}
+
+/**
+ * The pictures each run drew (issue #350), named with their id so one is an
+ * `exo_attachment_read_image` or an `exo_attachment_copy` away.
+ */
+function pictureLines(result: AiConversationDetailResponse): string {
+  return result.runPictures
+    .map(
+      (run) =>
+        `\n\n**Bilder von Lauf ${run.runId}**` +
+        run.pictures
+          .map((file) => `\n- ${file.filename} (${file.mimeType}, id ${file.id})`)
+          .join(''),
     )
     .join('');
 }

@@ -1,5 +1,6 @@
 import {
   type AiChatAttachment,
+  type AiRunPictures,
   chatAttachmentTextStateOf,
   screeningFromColumn,
 } from '@exocortex/contracts';
@@ -71,4 +72,32 @@ export async function loadMessageAttachments(
     byMessage.set(row.conversationMessageId, list);
   }
   return byMessage;
+}
+
+/**
+ * The pictures each of these runs drew into its chat (issue #350, ADR-106),
+ * oldest first, runs in the order given. Runs that drew none are left out.
+ */
+export async function loadRunPictures(
+  prisma: PrismaClient,
+  conversationId: string,
+  runIds: readonly string[],
+): Promise<AiRunPictures[]> {
+  if (runIds.length === 0) return [];
+  const rows = await prisma.attachment.findMany({
+    where: { conversationId, generatedByRunId: { in: [...runIds] }, deletedAt: null },
+    orderBy: { createdAt: 'asc' },
+    select: { ...CHAT_ATTACHMENT_SELECT, generatedByRunId: true },
+  });
+  const byRun = new Map<string, AiChatAttachment[]>();
+  for (const row of rows) {
+    if (row.generatedByRunId === null) continue;
+    const list = byRun.get(row.generatedByRunId) ?? [];
+    list.push(chatAttachmentToContract(row));
+    byRun.set(row.generatedByRunId, list);
+  }
+  return runIds.flatMap((runId) => {
+    const pictures = byRun.get(runId);
+    return pictures === undefined ? [] : [{ runId, pictures }];
+  });
 }

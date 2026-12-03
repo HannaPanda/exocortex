@@ -41,7 +41,7 @@ import {
   REASONING_LEVEL_TO_CONTRACT,
   REASONING_LEVEL_TO_PRISMA,
 } from './ai-model-resolver.service';
-import { loadMessageAttachments } from './chat-attachments';
+import { loadMessageAttachments, loadRunPictures } from './chat-attachments';
 import { ChatAttachmentsService } from './chat-attachments.service';
 import { runChatCommand } from './chat-command-runner';
 import { parseChatCommand, type ParsedChatCommand } from './chat-commands';
@@ -222,12 +222,13 @@ export class ConversationsService {
     const runIds = [
       ...new Set(messages.flatMap((message) => (message.runId === null ? [] : [message.runId]))),
     ];
-    const [runWrites, attachments] = await Promise.all([
+    const [runWrites, attachments, runPictures] = await Promise.all([
       readRunWrites(this.prisma, userId, runIds),
       loadMessageAttachments(
         this.prisma,
         messages.filter((message) => message.role === 'USER').map((message) => message.id),
       ),
+      loadRunPictures(this.prisma, conversation.id, runIds),
     ]);
 
     const fallbackContextWindow = await this.resolveFallbackContextWindow();
@@ -249,6 +250,7 @@ export class ConversationsService {
           : mapAiRunRow(lastRun, await readerLocale(this.prisma, userId, headers)),
       runWrites,
       runChecklists: runChecklists(messages),
+      runPictures,
     };
   }
 

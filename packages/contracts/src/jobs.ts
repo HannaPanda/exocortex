@@ -32,6 +32,7 @@ export const QUEUE_NAMES = {
   conversationCompaction: 'conversation-compaction',
   conversationTitle: 'conversation-title',
   pageIconSuggestion: 'page-icon-suggestion',
+  imageGeneration: 'image-generation',
   databaseAiFill: 'database-ai-fill',
 } as const;
 
@@ -56,6 +57,7 @@ export const queueNameSchema = z.enum([
   QUEUE_NAMES.conversationCompaction,
   QUEUE_NAMES.conversationTitle,
   QUEUE_NAMES.pageIconSuggestion,
+  QUEUE_NAMES.imageGeneration,
   QUEUE_NAMES.databaseAiFill,
 ]);
 export type QueueName = z.infer<typeof queueNameSchema>;
@@ -774,6 +776,34 @@ export const pageIconSuggestionJobSchema = jobBase.extend({
 export type PageIconSuggestionJob = z.infer<typeof pageIconSuggestionJobSchema>;
 
 /**
+ * A picture asked for outside a page cover (issue #350, ADR-106).
+ *
+ * Waited on like a title suggestion (`QueueRegistry.enqueueAndWait`), and run
+ * in the worker because only the worker reads a workspace's own key (ADR-090,
+ * ADR-091). The API decided where the picture goes and who pays; the worker
+ * draws it, hands it to the API as the person who asked (ADR-014), writes one
+ * `ai_run` of kind IMAGE and returns an `ImageGenerationResult`.
+ */
+export const imageGenerationJobSchema = jobBase.extend({
+  /** The workspace that pays: the conversation's, the page's, or a share reader's own (issue #264). */
+  workspaceId: idSchema,
+  userId: idSchema,
+  prompt: z.string().min(1).max(2_000),
+  target: z.discriminatedUnion('kind', [
+    z.object({ kind: z.literal('page'), documentId: idSchema, workspaceId: idSchema }),
+    z.object({
+      kind: z.literal('conversation'),
+      conversationId: idSchema,
+      /** The chat run that asked; the picture is shown under its answer. */
+      runId: idSchema,
+      /** The page the conversation stands on, for the usage report. */
+      documentId: idSchema.nullable(),
+    }),
+  ]),
+});
+export type ImageGenerationJob = z.infer<typeof imageGenerationJobSchema>;
+
+/**
  * A database column filled by its AI instruction (issue #237, ADR-099).
  *
  * - `run` works through one batch the API created: an `ai_run` of kind FILL
@@ -817,6 +847,7 @@ export const JOB_SCHEMAS = {
   [QUEUE_NAMES.conversationCompaction]: conversationCompactionJobSchema,
   [QUEUE_NAMES.conversationTitle]: conversationTitleJobSchema,
   [QUEUE_NAMES.pageIconSuggestion]: pageIconSuggestionJobSchema,
+  [QUEUE_NAMES.imageGeneration]: imageGenerationJobSchema,
   [QUEUE_NAMES.databaseAiFill]: databaseAiFillJobSchema,
 } as const;
 
@@ -841,5 +872,6 @@ export type JobPayloadMap = {
   [QUEUE_NAMES.conversationCompaction]: ConversationCompactionJob;
   [QUEUE_NAMES.conversationTitle]: ConversationTitleJob;
   [QUEUE_NAMES.pageIconSuggestion]: PageIconSuggestionJob;
+  [QUEUE_NAMES.imageGeneration]: ImageGenerationJob;
   [QUEUE_NAMES.databaseAiFill]: DatabaseAiFillJob;
 };

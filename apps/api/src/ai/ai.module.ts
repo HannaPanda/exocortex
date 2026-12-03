@@ -15,6 +15,8 @@ import { ConversationSearchService } from './conversation-search';
 import { ConversationSourcesService } from './conversation-sources.service';
 import { ConversationsController } from './conversations.controller';
 import { ConversationsService } from './conversations.service';
+import { ImageGenerationController } from './image-generation.controller';
+import { ImageGenerationService } from './image-generation.service';
 import { PageIconSuggestionController } from './page-icon-suggestion.controller';
 import { PageIconSuggestionService } from './page-icon-suggestion.service';
 import { RunChangesService } from './run-changes.service';
@@ -33,6 +35,7 @@ import { RunInspectionService } from './run-inspection.service';
     PublicAiModelsController,
     ConversationsController,
     PageIconSuggestionController,
+    ImageGenerationController,
   ],
   providers: [
     AiService,
@@ -45,6 +48,7 @@ import { RunInspectionService } from './run-inspection.service';
     RunInspectionService,
     RunChangesService,
     PageIconSuggestionService,
+    ImageGenerationService,
   ],
   exports: [
     AiService,

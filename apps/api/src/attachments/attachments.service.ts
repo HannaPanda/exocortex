@@ -88,6 +88,12 @@ export interface UploadInput {
    * names it any more.
    */
   propertyId?: string | null;
+  /**
+   * The chat run whose tool call drew this picture (issue #350, ADR-106).
+   * Only with `conversationId`, and only after the caller proved the run is
+   * the conversation's and the uploader's.
+   */
+  generatedByRunId?: string | null;
 }
 
 /**
@@ -173,6 +179,7 @@ export class AttachmentsService {
         conversationId: input.conversationId ?? null,
         fetchedFromUrl: input.fetchedFromUrl ?? false,
         propertyId: cell?.propertyId ?? null,
+        generatedByRunId: input.generatedByRunId,
         ...(extractionEnabled ? { textStatus: 'PENDING' } : {}),
       },
     });

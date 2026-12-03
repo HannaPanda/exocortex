@@ -59,6 +59,12 @@ export class ChatAttachmentsService {
     declaredMimeType: string | undefined;
     body: Buffer;
     correlationId: string;
+    /**
+     * The run of this conversation whose tool call drew the picture (issue
+     * #350, ADR-106). Such a picture waits for no message, so it counts
+     * against no message's limit.
+     */
+    generatedByRunId?: string | null;
   }): Promise<UploadChatAttachmentResponse> {
     const conversation = await loadOwnedConversation(
       this.prisma,
@@ -67,22 +73,43 @@ export class ChatAttachmentsService {
       input.userId,
     );
 
-    const limit = await this.limitFor(conversation.workspaceId);
-    const waiting = await this.prisma.attachment.count({
-      where: {
-        conversationId: conversation.id,
-        createdById: input.userId,
-        conversationMessageId: null,
-        deletedAt: null,
-      },
-    });
-    if (waiting >= limit) throw limitError(limit);
+    const generatedByRunId = input.generatedByRunId ?? null;
+    if (generatedByRunId !== null) {
+      const run = await this.prisma.aiRun.findFirst({
+        where: {
+          id: generatedByRunId,
+          conversationId: conversation.id,
+          createdById: input.userId,
+        },
+        select: { id: true },
+      });
+      if (run === null) {
+        throw new AppError(
+          'ai_chat_attachment_invalid',
+          'The run named for a generated picture is not a run of this conversation',
+          { runId: generatedByRunId },
+        );
+      }
+    } else {
+      const limit = await this.limitFor(conversation.workspaceId);
+      const waiting = await this.prisma.attachment.count({
+        where: {
+          conversationId: conversation.id,
+          createdById: input.userId,
+          conversationMessageId: null,
+          generatedByRunId: null,
+          deletedAt: null,
+        },
+      });
+      if (waiting >= limit) throw limitError(limit);
+    }
 
     const uploaded = await this.attachments.upload({
       workspaceId: conversation.workspaceId,
       userId: input.userId,
       documentId: null,
       conversationId: conversation.id,
+      generatedByRunId,
       filename: input.filename,
       declaredMimeType: chatAttachmentDeclaredType(input.filename, input.declaredMimeType),
       body: input.body,

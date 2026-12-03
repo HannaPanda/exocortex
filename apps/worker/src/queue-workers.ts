@@ -26,6 +26,7 @@ import { createDatabaseAiFillProcessor } from './processors/database-ai-fill';
 import { createDocumentCoverProcessor } from './processors/document-cover';
 import { createDocumentOverviewProcessor } from './processors/document-overview';
 import { createEntityRescanProcessor } from './processors/entity-rescan';
+import { createImageGenerationProcessor } from './processors/image-generation';
 import { createImageRunRecorder } from './processors/image-run';
 import { createIndexDocumentProcessor } from './processors/index-document';
 import { createMailDeliveryProcessor } from './processors/mail-delivery';
@@ -68,6 +69,7 @@ export function startQueueWorkers(
     ...startMediaWorkers(env, runtime, logger),
     ...startDeliveryWorkers(env, runtime, logger),
     startPageIconSuggestionWorker(env, runtime, logger),
+    startImageGenerationWorker(env, runtime, logger),
   ];
 }
 
@@ -342,6 +344,34 @@ function startPageIconSuggestionWorker(
       settings: readSettings,
       providerFor,
       recordRun: createImageRunRecorder({ prisma, logger }),
+    }),
+  });
+}
+
+/**
+ * A picture somebody waits for (issue #350, ADR-106): one image model call
+ * answered to the waiting request and recorded as an `ai_run` of kind IMAGE.
+ * Concurrency 2, like a title: a request is open behind every job, and one
+ * slow picture should not make the next person's run out of time. Its own
+ * function because `startMediaWorkers` is at the length limit.
+ */
+function startImageGenerationWorker(
+  env: WorkerEnv,
+  runtime: WorkerRuntime,
+  logger: Logger,
+): QueueWorker {
+  const { prisma, imageGeneratorFor, aiKeyFor, apiClientFor, readSettings } = runtime;
+  return createTypedWorker({
+    name: QUEUE_NAMES.imageGeneration,
+    redisUrl: env.REDIS_URL,
+    logger,
+    concurrency: 2,
+    handler: createImageGenerationProcessor({
+      imageGeneratorFor,
+      aiKeyFor,
+      recordImageRun: createImageRunRecorder({ prisma, logger }),
+      apiClientFor,
+      settings: readSettings,
     }),
   });
 }

@@ -344,9 +344,13 @@ export class ConversationsController {
     @Req() request: FastifyRequest,
   ): Promise<UploadChatAttachmentResponse> {
     const file = await readUploadedFile(request, this.env.MAX_UPLOAD_BYTES);
+    // A picture an image model drew for a run of this conversation (issue
+    // #350): the worker names the run, a form field before the file part.
+    const generatedByRunId = file.fields.generatedByRunId ?? '';
     return this.chatAttachments.upload({
       conversationId,
       userId: session.userId,
+      generatedByRunId: generatedByRunId.length > 0 ? generatedByRunId : null,
       filename: file.filename,
       declaredMimeType: file.declaredMimeType,
       body: file.body,
