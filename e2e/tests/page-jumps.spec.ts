@@ -137,7 +137,9 @@ test.describe('page jumps', () => {
     await expect(page.getByTestId('page-jumps')).toHaveCount(0);
     await page.keyboard.press('Control+k');
     await page.keyboard.type('Zum Seitenende springen');
-    await expect(page.getByRole('option', { name: /Zum Seitenende springen/ })).toHaveCount(0);
+    // The words still offer a search in the big search and in old chats
+    // (#298); only the command itself must be missing.
+    await expect(page.getByRole('option', { name: /^Zum Seitenende springen/ })).toHaveCount(0);
   });
 
   test('the palette jumps to the end and back to the start', async ({ page }) => {
