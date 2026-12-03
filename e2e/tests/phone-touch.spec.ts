@@ -30,6 +30,15 @@ test.afterEach(async ({ request, baseURL }) => {
   }
 });
 
+/** The slice of the DOM library the hit test uses; the e2e project compiles without it. */
+interface TaggedElement {
+  closest: (selector: string) => TaggedElement | null;
+  dataset: { testid?: string };
+}
+interface HitTesting {
+  document: { elementFromPoint: (x: number, y: number) => TaggedElement | null };
+}
+
 /** Asserts the control lies wholly inside the viewport, left and right. */
 async function expectOnScreen(page: Page, control: Locator): Promise<void> {
   const box = await control.boundingBox();
@@ -84,4 +93,31 @@ test('a long chat title leaves the chat buttons on the screen', async ({ page, b
   await expectOnScreen(page, page.getByTestId('ai-expand'));
   await page.getByTestId('ai-expand').tap();
   await expect(page.getByTestId('ai-expand')).toHaveAccessibleName('Chat bildschirmfüllend zeigen');
+});
+
+test('the top bar answers a finger over 44 px while its buttons stay small', async ({ page }) => {
+  await page.goto('/arbeitsbereich');
+  await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+  const topbar = page.getByTestId('topbar');
+  await expect(topbar.getByTestId('toggle-context')).toBeVisible();
+
+  for (const testId of ['toggle-sidebar', 'open-search-compact', 'toggle-context']) {
+    const button = topbar.getByTestId(testId);
+    const box = (await button.boundingBox())!;
+    // Drawn at its own size: the top bar still fits one line at 360 px ...
+    expect(box.height).toBeLessThan(44);
+    // ... and a tap 21 px below or above its centre still lands on it.
+    const centreX = box.x + box.width / 2;
+    const centreY = box.y + box.height / 2;
+    for (const y of [centreY - 21, centreY + 21]) {
+      const hit = await page.evaluate(
+        ([x, at]) => {
+          const browser = globalThis as unknown as HitTesting;
+          return browser.document.elementFromPoint(x, at)?.closest('[data-testid]')?.dataset.testid;
+        },
+        [centreX, y] as const,
+      );
+      expect(hit, `${testId} answers at y = ${Math.round(y)}`).toBe(testId);
+    }
+  }
 });

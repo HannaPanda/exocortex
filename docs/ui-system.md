@@ -463,6 +463,11 @@ pointer-coarse:opacity-100`, never `invisible`: `visibility: hidden` takes the
   phone alike. The one exception is a control inside a composite widget, where
   the widget owns the tab stop and the command has a second way in — see the
   tree below
+- **a finger gets 44 px.** An icon button (`size="icon"`, `size="icon-sm"`) and
+  the close button of `Sheet` and `Dialog` carry `exocortex-touch-target`: on a
+  coarse pointer an invisible box of at least 2.75rem, centred on the control,
+  answers the tap, while the control keeps its drawn size (issue #354). A
+  small control of your own that a finger has to hit takes the same class
 - **a composite widget hands out one tab stop.** The page tree is a WAI-ARIA
   `tree`: `role="tree"` on the list, `role="treeitem"` on each `<li>` (which is
   what owns the nested `role="group"`), one item with `tabIndex={0}` and the

@@ -484,6 +484,28 @@
 }
 
 @layer components {
+  /* A finger needs 44 px (issue #354), a pointer does not, and a toolbar of
+     44 px icon buttons does not fit a phone's top bar. So on a coarse pointer
+     the control keeps the size it is drawn at and only the area that answers
+     a tap grows: an invisible box of at least 2.75rem centred on it. A tap on
+     the pseudo-element is a tap on the control. `position: relative` sits in
+     this layer so that an `absolute` utility on the same control still wins,
+     and the box is then anchored to the control either way. */
+  @media (pointer: coarse) {
+    .exocortex-touch-target {
+      position: relative;
+    }
+    .exocortex-touch-target::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 2.75rem);
+      height: max(100%, 2.75rem);
+      transform: translate(-50%, -50%);
+    }
+  }
+
   .exocortex-beat {
     animation: exocortex-beat var(--duration-settle) var(--ease-out-quint) forwards;
   }

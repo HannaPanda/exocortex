@@ -770,6 +770,13 @@ shadcn registry and adapted. One primitive library, no exceptions.
 Sizes: `sm` 2rem, default 2.25rem, `lg` 2.5rem, `icon` 2.25rem square, `icon-sm`
 1.75rem square.
 
+**The Finger Rule.** On a coarse pointer an icon button, and the close button of
+a sheet or a dialog, answers a tap over at least 2.75rem (44 px) while it is
+still drawn at its own size: `exocortex-touch-target` puts an invisible box of
+that size centred on it (issue #354). The control does not grow, because six
+44 px buttons do not fit a 360 px top bar beside the workspace name; the area
+that hears the finger does. A pointer at a desk never sees the difference.
+
 ### Focus
 
 One ring, everywhere: 3px `ring-ring/50`, and no outline (P11, decided
