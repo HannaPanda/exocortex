@@ -26,6 +26,7 @@ import { pageLinkQueryOptions } from '@/lib/api/page-link-queries';
 import { queryKeys } from '@/lib/api/query-keys';
 import { useWorkspaces } from '@/lib/api/workspace-queries';
 import { useDocumentHrefs } from '@/lib/document-href-context';
+import { openInNewTab } from '@/lib/external-links';
 
 import { type FollowLink, type FollowLinkOptions } from './follow-link-context';
 import { flashJumpTarget } from './jump-target';
@@ -78,7 +79,7 @@ export function useLinkNavigation({
   const goTo = React.useCallback(
     (path: string, newTab: boolean): void => {
       const target = hrefs.rewrite(path);
-      if (newTab) window.open(target, '_blank', 'noopener');
+      if (newTab) openInNewTab(target, 'noopener');
       else router.push(target);
     },
     [hrefs, router],
@@ -120,8 +121,9 @@ export function useLinkNavigation({
           // house rule: every external link the schema renders carries
           // `target="_blank"`, so the usual case is unchanged, but a link that
           // does not — and a plain click on one — now stays in this tab
-          // (issue #29).
-          if (options.newTab) window.open(target.url, '_blank', 'noopener,noreferrer');
+          // (issue #29). In an installed app on Firefox for Android a new tab
+          // is dropped, so there it is this window (issue #352).
+          if (options.newTab) openInNewTab(target.url);
           else window.location.assign(target.url);
           return;
         case 'mailto':
@@ -140,7 +142,7 @@ export function useLinkNavigation({
             anchor.download = '';
             anchor.click();
           } else {
-            window.open(target.path, '_blank', 'noopener');
+            openInNewTab(target.path, 'noopener');
           }
           return;
         case 'route':

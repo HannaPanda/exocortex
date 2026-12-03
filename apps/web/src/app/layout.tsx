@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 
 import { DEFAULT_MOTION_LEVEL } from '@exocortex/contracts';
 
+import { ExternalLinkFallback } from '@/components/external-link-fallback';
 import { Providers } from '@/components/providers';
 import { ServiceWorkerRegistration } from '@/components/service-worker-registration';
 import { MOTION_COOKIE, motionFromCookie } from '@/lib/motion-cookie';
@@ -64,6 +65,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Providers>{children}</Providers>
         </NextIntlClientProvider>
         <ServiceWorkerRegistration />
+        <ExternalLinkFallback />
       </body>
     </html>
   );
