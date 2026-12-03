@@ -235,6 +235,7 @@ describe('user preferences contract (issue #282)', () => {
         codeLineNumbers: 'hover',
         motion: 'subtle',
         typingFocus: false,
+        overviewUpcoming: true,
         timeFormat: 'auto',
         timeZone: null,
         spellcheck: true,

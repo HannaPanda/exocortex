@@ -19,6 +19,7 @@ const ROW = {
   codeLineNumbers: 'HOVER',
   motion: 'SUBTLE',
   typingFocus: false,
+  overviewUpcoming: true,
   timeFormat: 'AUTO',
   timeZone: null as string | null,
   spellcheck: true,

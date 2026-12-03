@@ -101,7 +101,8 @@ const TIME_FORMAT_TO_ROW: Record<TimeFormat, StoredTimeFormat> = {
  * whether the others on a page see one's device type (issue #297),
  * whether an open tab announces a finished chat answer (issue #320),
  * the line numbers of code blocks (issue #321), how much the interface
- * moves and whether its chrome steps back while one writes (issue #299)
+ * moves and whether its chrome steps back while one writes (issue #299),
+ * whether the start page shows what is due soon (issue #353)
  * and which models the chat's model menu
  * offers (issue #271). The row they live on is the account itself, because a
  * preference that belongs to the person has no better owner.
@@ -126,6 +127,7 @@ export class PreferencesService {
         codeLineNumbers: true,
         motion: true,
         typingFocus: true,
+        overviewUpcoming: true,
         timeFormat: true,
         timeZone: true,
         spellcheck: true,
@@ -148,6 +150,7 @@ export class PreferencesService {
       codeLineNumbers: CODE_LINE_NUMBERS_FROM_ROW[user.codeLineNumbers],
       motion: MOTION_FROM_ROW[user.motion],
       typingFocus: user.typingFocus,
+      overviewUpcoming: user.overviewUpcoming,
       timeFormat: TIME_FORMAT_FROM_ROW[user.timeFormat],
       // A zone a newer runtime dropped reads as the device's, never an error.
       timeZone: user.timeZone !== null && isUsableTimeZone(user.timeZone) ? user.timeZone : null,
@@ -193,6 +196,7 @@ export class PreferencesService {
           : { codeLineNumbers: CODE_LINE_NUMBERS_TO_ROW[body.codeLineNumbers] }),
         ...(body.motion === undefined ? {} : { motion: MOTION_TO_ROW[body.motion] }),
         ...(body.typingFocus === undefined ? {} : { typingFocus: body.typingFocus }),
+        ...(body.overviewUpcoming === undefined ? {} : { overviewUpcoming: body.overviewUpcoming }),
         ...(body.timeFormat === undefined
           ? {}
           : { timeFormat: TIME_FORMAT_TO_ROW[body.timeFormat] }),

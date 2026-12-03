@@ -84,6 +84,44 @@ export const workspaceAttentionSchema = z.object({
 });
 export type WorkspaceAttention = z.infer<typeof workspaceAttentionSchema>;
 
+/**
+ * How far ahead "Demnächst fällig" looks, in days, and how many rows it draws.
+ * Exported so the browser and the tool can name the window in words.
+ */
+export const OVERVIEW_UPCOMING_DAYS = 7;
+export const OVERVIEW_UPCOMING_LIMIT = 8;
+
+/**
+ * A dated row of a calendar view that has not ended yet and starts within
+ * `OVERVIEW_UPCOMING_DAYS` (issue #353).
+ *
+ * The row is an ordinary page, so it is an `OverviewDocument` whose path ends
+ * at its database. The date is the cell the calendar view plots it on, read
+ * from the stored value: an all-day span is a UTC calendar date, a timed one
+ * an instant. `endsAt` is the exclusive end and null when the span states none.
+ */
+export const overviewUpcomingEntrySchema = overviewDocumentSchema.extend({
+  startsAt: isoDateTimeSchema,
+  endsAt: isoDateTimeSchema.nullable(),
+  allDay: z.boolean(),
+  /** The database the row belongs to, which is also the last entry of `path`. */
+  databaseId: idSchema,
+  /** The DATE column the calendar view plots, by name, for a database with two. */
+  propertyName: z.string(),
+});
+export type OverviewUpcomingEntry = z.infer<typeof overviewUpcomingEntrySchema>;
+
+/**
+ * "Demnächst fällig". `enabled` is the reader's own preference
+ * (`overviewUpcoming`); when it is off nothing is looked up and `entries` is
+ * empty, which is a different answer from an empty calendar.
+ */
+export const overviewUpcomingSchema = z.object({
+  enabled: z.boolean(),
+  entries: z.array(overviewUpcomingEntrySchema),
+});
+export type OverviewUpcoming = z.infer<typeof overviewUpcomingSchema>;
+
 export const workspaceOverviewStatsSchema = z.object({
   pageCount: z.number().int().nonnegative(),
   databaseCount: z.number().int().nonnegative(),
@@ -109,5 +147,6 @@ export const workspaceOverviewResponseSchema = z.object({
   databases: z.array(overviewDatabaseSchema),
   sections: z.array(overviewSectionSchema),
   attention: workspaceAttentionSchema,
+  upcoming: overviewUpcomingSchema,
 });
 export type WorkspaceOverviewResponse = z.infer<typeof workspaceOverviewResponseSchema>;

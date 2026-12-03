@@ -115,7 +115,10 @@ export const workspaceOverviewTool: AnyToolDefinition = defineTool({
   description:
     'Zeigt den Einstieg in einen Arbeitsbereich: zuletzt bearbeitete Seiten, Datenbanken, ' +
     'die obersten Bereiche und was liegen geblieben ist (offene Kommentare, ins Leere ' +
-    'zeigende Verweise, hängende Textextraktionen, Seiten mit dem Titel doppelt im Text). ' +
+    'zeigende Verweise, hängende Textextraktionen, Seiten mit dem Titel doppelt im Text), ' +
+    'dazu „Demnächst fällig“: Zeilen aus Kalender-Ansichten, deren Datum in den nächsten ' +
+    'sieben Tagen beginnt oder noch läuft (nur, wenn die Person das nicht in ' +
+    'exo_me_preferences_set mit overviewUpcoming false abgeschaltet hat). ' +
     'Gut als erster Aufruf, um zu sehen, ' +
     'woran zuletzt gearbeitet wurde, ohne den ganzen Seitenbaum zu laden.',
   inputSchema: z.object({ workspaceId: idSchema }),
@@ -165,6 +168,23 @@ export const workspaceOverviewTool: AnyToolDefinition = defineTool({
               (section) =>
                 `- ${section.title} [id: ${section.id}], ` +
                 `${section.descendantCount} Unterseiten`,
+            ),
+          )
+          .join('\n'),
+      );
+    }
+
+    if (!result.upcoming.enabled) {
+      sections.push('Demnächst fällig: von dieser Person ausgeblendet (overviewUpcoming false).');
+    } else if (result.upcoming.entries.length > 0) {
+      sections.push(
+        ['Demnächst fällig:']
+          .concat(
+            result.upcoming.entries.map(
+              (entry) =>
+                `- ${formatDocumentLine(entry)} — ${entry.propertyName}: ` +
+                `${entry.allDay ? `${entry.startsAt.slice(0, 10)} (ganztägig)` : entry.startsAt}` +
+                (entry.endsAt === null ? '' : ` bis ${entry.endsAt}`),
             ),
           )
           .join('\n'),

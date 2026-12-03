@@ -4,8 +4,12 @@ import { WorkspaceAccessService } from '@exocortex/auth';
 import {
   type DocumentPathEntry,
   type DocumentType,
+  OVERVIEW_UPCOMING_DAYS,
+  OVERVIEW_UPCOMING_LIMIT,
   type OverviewAttention,
   type OverviewDocument,
+  type OverviewUpcoming,
+  type OverviewUpcomingEntry,
   type WorkspaceOverviewResponse,
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
@@ -17,7 +21,14 @@ import { PRISMA } from '../platform/platform.module';
 /** How many rows each list of the landing view is allowed to draw. */
 const RECENT_LIMIT = 6;
 const ATTENTION_LIMIT = 4;
-const WEEK_IN_MS = 7 * 24 * 60 * 60 * 1000;
+const DAY_IN_MS = 24 * 60 * 60 * 1000;
+const WEEK_IN_MS = 7 * DAY_IN_MS;
+/**
+ * How many date cells are read before the ones already over are dropped. A
+ * span that started before today and runs on is the only kind the SQL cannot
+ * rule out by its start, so the margin is for those.
+ */
+const UPCOMING_SCAN = 60;
 
 interface DocumentRow {
   id: string;
@@ -121,13 +132,14 @@ export class WorkspaceOverviewService {
       else siblings.push(row.id);
     }
 
-    const [attachments, attention] = await Promise.all([
+    const [attachments, attention, upcoming] = await Promise.all([
       this.prisma.attachment.aggregate({
         where: { workspaceId, deletedAt: null },
         _count: { _all: true },
         _sum: { byteSize: true },
       }),
       this.loadAttention(workspaceId, byId),
+      this.loadUpcoming(workspaceId, userId, byId, new Date()),
     ]);
 
     const since = Date.now() - WEEK_IN_MS;
@@ -171,7 +183,97 @@ export class WorkspaceOverviewService {
           descendantCount: countDescendants(row.id, children),
         })),
       attention,
+      upcoming,
     };
+  }
+
+  /**
+   * "Demnächst fällig" (issue #353): the rows of every calendar view in the
+   * workspace whose date has not ended yet and starts within the next
+   * `OVERVIEW_UPCOMING_DAYS`, soonest first.
+   *
+   * A calendar view names its DATE column in `config.datePropertyId`, so the
+   * set of columns is read from the views and a database with two calendars
+   * on one column is asked once. The views' own filters are not applied:
+   * this is a look across every calendar, and a filter that hides done tasks
+   * in one view is that view's way of reading the rows, not a statement that
+   * they are not due. Nothing is read while the reader switched it off.
+   */
+  private async loadUpcoming(
+    workspaceId: string,
+    userId: string,
+    byId: Map<string, DocumentRow>,
+    now: Date,
+  ): Promise<OverviewUpcoming> {
+    const reader = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { overviewUpcoming: true },
+    });
+    if (reader !== null && !reader.overviewUpcoming) return { enabled: false, entries: [] };
+
+    const views = await this.prisma.databaseView.findMany({
+      where: { type: 'CALENDAR', document: { workspaceId, archivedAt: null } },
+      select: { documentId: true, config: true },
+    });
+    const propertyIds = new Set<string>();
+    for (const view of views) {
+      const config = view.config as { datePropertyId?: unknown } | null;
+      if (typeof config?.datePropertyId === 'string') propertyIds.add(config.datePropertyId);
+    }
+    if (propertyIds.size === 0) return { enabled: true, entries: [] };
+
+    const horizon = new Date(now.getTime() + OVERVIEW_UPCOMING_DAYS * DAY_IN_MS);
+    const values = await this.prisma.documentPropertyValue.findMany({
+      where: {
+        propertyId: { in: [...propertyIds] },
+        property: { type: 'DATE' },
+        dateValue: { lt: horizon },
+        // Started within the last day (an all-day date of today, a meeting
+        // this morning), or a span still running. Which of those is over is
+        // decided below, where the span's kind is known.
+        OR: [
+          { dateValue: { gte: new Date(now.getTime() - DAY_IN_MS) } },
+          { dateEndValue: { gt: now } },
+        ],
+      },
+      orderBy: { dateValue: 'asc' },
+      take: UPCOMING_SCAN,
+      select: {
+        documentId: true,
+        dateValue: true,
+        dateEndValue: true,
+        dateAllDay: true,
+        property: { select: { documentId: true, name: true } },
+      },
+    });
+
+    const entries: OverviewUpcomingEntry[] = [];
+    const seen = new Set<string>();
+    for (const value of values) {
+      if (entries.length >= OVERVIEW_UPCOMING_LIMIT) break;
+      const start = value.dateValue;
+      if (start === null) continue;
+      const row = byId.get(value.documentId);
+      // Only a live row of that very database: an archived row is absent from
+      // `byId`, and a page that merely carries a stale value is not a row.
+      if (row === undefined || row.parentId !== value.property.documentId) continue;
+      const allDay = value.dateAllDay === true;
+      const end = value.dateEndValue ?? (allDay ? new Date(start.getTime() + DAY_IN_MS) : start);
+      if (end.getTime() <= now.getTime()) continue;
+      // A row plotted by two calendars on two columns is listed once, at its
+      // earlier date, which is the one the ascending order reaches first.
+      if (seen.has(row.id)) continue;
+      seen.add(row.id);
+      entries.push({
+        ...toOverviewDocument(row, byId),
+        startsAt: start.toISOString(),
+        endsAt: value.dateEndValue === null ? null : value.dateEndValue.toISOString(),
+        allDay,
+        databaseId: value.property.documentId,
+        propertyName: value.property.name,
+      });
+    }
+    return { enabled: true, entries };
   }
 
   /** A row of a database is a `PAGE` whose parent is the `COLLECTION`. */

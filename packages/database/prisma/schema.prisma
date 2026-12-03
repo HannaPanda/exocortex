@@ -101,6 +101,10 @@ model User {
   /// the context panel fade away while this person writes into a page, until
   /// the pointer moves. Off by default.
   typingFocus            Boolean             @default(false)
+  /// Whether a workspace's start page shows "Demnächst fällig", the dated
+  /// rows of its calendar views over the next days (issue #353). On by
+  /// default; the overview skips the query entirely when it is off.
+  overviewUpcoming       Boolean             @default(true)
   /// Which registry models the AI chat's model menu offers this person
   /// (issue #271), as slugs. Empty means no choice made: the menu shows every
   /// enabled model, as before. A slug the registry no longer has is ignored

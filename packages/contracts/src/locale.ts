@@ -186,6 +186,13 @@ export const DEFAULT_MOTION_LEVEL: MotionLevel = 'subtle';
 export const DEFAULT_TYPING_FOCUS = false;
 
 /**
+ * Whether a workspace's start page shows "Demnächst fällig" (issue #353). On
+ * by default: the section only appears while a calendar view has something
+ * ahead, so it costs nobody without one a line.
+ */
+export const DEFAULT_OVERVIEW_UPCOMING = true;
+
+/**
  * How long an AI chat run has to have taken before its end is announced
  * (issue #320), in milliseconds, counted from when the message was sent.
  *
@@ -287,8 +294,8 @@ export function isSpellcheckLanguage(value: unknown): value is SpellcheckLanguag
  * written and in which zone, how the AI chat scrolls and which models its menu offers, how
  * a pinned page outline behaves, the browser's spell check, whether the
  * others on a page see the kind of device one is on, the line numbers of
- * code blocks, how much the interface moves and whether its chrome steps back
- * while one writes.
+ * code blocks, how much the interface moves, whether its chrome steps back
+ * while one writes, and whether the start page shows what is due soon.
  *
  * `locale: null` means the account never chose. It is a different answer from
  * `'de'`: an undecided account follows its browser, a decided one does not.
@@ -306,6 +313,8 @@ export const userPreferencesSchema = z.object({
   codeLineNumbers: codeLineNumbersSchema,
   motion: motionLevelSchema,
   typingFocus: z.boolean(),
+  /** Whether the start page shows the calendar views' next dated rows (issue #353). */
+  overviewUpcoming: z.boolean(),
   timeFormat: timeFormatSchema,
   /** `null` follows the device's own zone. */
   timeZone: z.string().nullable(),
@@ -337,6 +346,7 @@ export const updateUserPreferencesRequestSchema = z
     codeLineNumbers: codeLineNumbersSchema.optional(),
     motion: motionLevelSchema.optional(),
     typingFocus: z.boolean().optional(),
+    overviewUpcoming: z.boolean().optional(),
     timeFormat: timeFormatSchema.optional(),
     /** `null` clears the choice and follows the device's zone again. */
     timeZone: timeZoneIdSchema.nullable().optional(),

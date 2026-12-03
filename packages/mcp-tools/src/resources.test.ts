@@ -54,6 +54,7 @@ function overview(workspaceId: string, workspaceName: string, documents: unknown
       stalledAttachments: { count: 0, documents: [] },
       duplicateTitleHeadings: { count: 0, documents: [] },
     },
+    upcoming: { enabled: true, entries: [] },
   };
 }
 

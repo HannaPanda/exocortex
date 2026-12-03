@@ -194,6 +194,18 @@ Two consequences worth knowing before changing any of it:
   one `and`. The other way round, a client that named a view could read the rows
   the view was set up to hide.
 
+### "Demnächst fällig" on the start page
+
+The workspace overview (`WorkspaceOverviewService.loadUpcoming`, issue #353)
+reads every CALENDAR view's `datePropertyId` and lists the rows whose span has
+not ended and starts within `OVERVIEW_UPCOMING_DAYS` (7), at most
+`OVERVIEW_UPCOMING_LIMIT` (8), soonest first. It is a look across all calendars,
+so a view's saved filters do not apply there; a row two calendars plot on two
+columns appears once, at its earlier date. An all-day value is read as a UTC
+calendar date in the browser (`components/shell/upcoming-day.ts`), like
+everywhere else. The account preference `overviewUpcoming` (default on,
+`exo_me_preferences_set`) hides it, and the API then skips the query.
+
 ### The `overlaps` filter operator
 
 `overlaps` takes `value: [fromIso, toIso]` and matches every row whose span
