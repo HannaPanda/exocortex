@@ -204,7 +204,13 @@ export const workflowListTool: AnyToolDefinition = defineTool({
     return {
       text:
         result.workflows.length === 0
-          ? 'Dieser Arbeitsbereich hat noch keine Workflows.'
+          ? // Issue #216: told only "no workflows", a run asked where its
+            // invoice workflow got stuck searched pages, chats and tasks until
+            // the limit ended it. So the empty list says it is the answer.
+            'Dieser Arbeitsbereich hat noch keine Workflows, also auch keine Workflow-Läufe. ' +
+            'Die Liste ist vollständig: wird nach einem Ablauf oder seinem Lauf gefragt, ist das ' +
+            'die Antwort. Die einzige andere Art von Ablauf mit Läufen sind Automationen ' +
+            '(exo_automation_list); Seiten und Chats zu durchsuchen findet keinen Lauf.'
           : result.workflows.map(formatSummary).join('\n'),
       data: result,
     };

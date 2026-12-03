@@ -226,7 +226,11 @@ export const automationListTool: AnyToolDefinition = defineTool({
       ? `Automationen sind eingeschaltet. Erlaubte Webhook-Hosts: ${result.allowedWebhookHosts.length === 0 ? 'keine' : result.allowedWebhookHosts.join(', ')}.`
       : 'Automationen sind für diesen Arbeitsbereich ABGESCHALTET. Keine Regel läuft, egal wie sie eingestellt ist.';
     if (result.rules.length === 0) {
-      return { text: `${header}\n\nKeine Regeln.`, data: result };
+      // Issue #216: the empty list is the whole answer, not a reason to search on.
+      return {
+        text: `${header}\n\nKeine Regeln, also auch keine Automationsläufe. Die Liste ist vollständig.`,
+        data: result,
+      };
     }
     const body = result.rules
       .map((rule, index) => `${index + 1}. ${describeRule(rule)}`)

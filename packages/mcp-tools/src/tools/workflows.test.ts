@@ -76,6 +76,14 @@ describe('workflow tools', () => {
     expect(tool('exo_workflow_validate').description).toContain('Reparieren');
   });
 
+  it('says an empty list is the whole answer and names the only other kind of run (#216)', async () => {
+    const { client } = fakeClient({ workflows: [] });
+    const result = await tool('exo_workflow_list').run(client, { workspaceId: 'ws12345678' });
+    expect(result.text).toContain('keine Workflow-Läufe');
+    expect(result.text).toContain('ist das die Antwort');
+    expect(result.text).toContain('exo_automation_list');
+  });
+
   it('copies a draft and says who wrote it', async () => {
     const { client, calls } = fakeClient({
       workflow: { ...summary, name: 'Sonntagsrunde (Kopie)' },

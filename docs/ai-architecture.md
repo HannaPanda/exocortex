@@ -782,7 +782,9 @@ same `exo_*` tool catalogue the external MCP server serves
   read from its answer (a semantic search always returns its nearest pages),
   so the count is the signal. The tool offer note carries the matching rule:
   when the list that owns the thing (`exo_workflow_list`, say) answered
-  without it, that is the answer.
+  without it, that is the answer. The empty answers of `exo_workflow_list`
+  and `exo_automation_list` say the same in place: the list is complete, and
+  the workflow list names automations as the only other kind of run.
 - **The abort says what the run did.** The ledger also tallies calls,
   characters and repeats per tool, and `ai_tool_limit_exceeded` reads that
   tally out instead of restating the limit. The diagnosis is stored as facts,
