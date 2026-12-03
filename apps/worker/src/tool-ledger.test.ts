@@ -62,7 +62,7 @@ describe('ToolCallLedger', () => {
     expect(second.repeatOf).toBeNull();
   });
 
-  it('counts the same write with the same answer, from the third time on as a repeat (#206)', () => {
+  it('counts the same write with the same answer, from the second time on as a repeat (#217)', () => {
     const ledger = new ToolCallLedger();
     const rename = (): ReturnType<ToolCallLedger['record']> =>
       ledger.record({
@@ -74,12 +74,12 @@ describe('ToolCallLedger', () => {
       });
 
     expect(rename().sameWrites).toBe(1);
-    expect(rename().sameWrites).toBe(2);
-    const third = rename();
-    expect(third.sameWrites).toBe(WRITE_REPEAT_HINT_AT);
+    const second = rename();
+    expect(second.sameWrites).toBe(WRITE_REPEAT_HINT_AT);
     // Reported, never swapped for a hint: the write did happen.
-    expect(third.repeatOf).toBeNull();
-    expect(ledger.tallies()).toEqual([{ name: 'exo_page_rename', calls: 3, repeats: 1, chars: 0 }]);
+    expect(second.repeatOf).toBeNull();
+    expect(rename().sameWrites).toBe(3);
+    expect(ledger.tallies()).toEqual([{ name: 'exo_page_rename', calls: 3, repeats: 2, chars: 0 }]);
   });
 
   it('starts counting again when the same write answers something else', () => {
@@ -113,10 +113,11 @@ describe('ToolCallLedger', () => {
 });
 
 describe('writeRepeatHint', () => {
-  it('says the write changed nothing and names the toolbox', () => {
-    const hint = writeRepeatHint({ name: 'exo_page_rename', times: 3 });
+  it('says the write changes nothing and names the archive tool and the toolbox', () => {
+    const hint = writeRepeatHint({ name: 'exo_page_rename', times: 2 });
 
-    expect(hint).toContain('3-mal');
+    expect(hint).toContain('2-mal');
+    expect(hint).toContain('exo_page_archive');
     expect(hint).toContain('exo_toolbox');
   });
 });

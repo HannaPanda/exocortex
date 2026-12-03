@@ -755,12 +755,17 @@ same `exo_*` tool catalogue the external MCP server serves
   Answers are compared rather than arguments on purpose: a run polling a
   build or a render is never refused, because an answer that changed is
   handed through untouched. Refusals and errors are never booked as repeats,
-  and a write is never replaced, because the confirmation gate asks for every
-  write twice. A write is still counted: from the third time the same write
-  answers the same thing, its answer carries a hint that the call changed
-  nothing and that `exo_toolbox` opens the other domains (issue #206). The run
-  that named this renamed a page fifteen times to its own title because it had
-  no archive tool.
+  and a write is never replaced: whatever it did, the model has to read it.
+  A write is still counted: from the second time the same write answers the
+  same thing, its answer carries a hint to stop, naming `exo_page_archive`,
+  `exo_page_move` and `exo_toolbox` (issues #206, #217). This loop has no
+  confirmation gate, and the MCP one refuses its first call, which is never
+  booked as a write, so the second identical write is already the loop. The
+  run that named this renamed a page fifteen times to its own title because it
+  had no archive tool; a later one did it five times with the archive on
+  offer. A rename to the title a page already has is answered by the API as
+  `unchanged` without writing anything, and `exo_page_rename` says so and
+  names the archive (issue #217).
 - **The abort says what the run did.** The ledger also tallies calls,
   characters and repeats per tool, and `ai_tool_limit_exceeded` reads that
   tally out instead of restating the limit. The diagnosis is stored as facts,

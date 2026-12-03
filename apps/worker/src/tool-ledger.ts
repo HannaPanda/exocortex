@@ -30,10 +30,14 @@ export interface LedgerVerdict {
 
 /**
  * The identical write at which the run is told it is going in circles
- * (issue #206). Not the second: the confirmation gate asks for every write
- * twice, so two identical writes are the gate working.
+ * (issue #206, moved forward by #217). The second already: this loop has no
+ * confirmation gate (that lives in the MCP protocol layer, and its first call
+ * is a refusal, which is never booked as a write here anyway), so a second
+ * write with the same arguments and the same answer is the loop starting.
+ * In the run that moved this, the hint at the third rename was passed over
+ * twice more.
  */
-export const WRITE_REPEAT_HINT_AT = 3;
+export const WRITE_REPEAT_HINT_AT = 2;
 
 interface AnsweredCall {
   call: number;
@@ -184,21 +188,22 @@ export function repeatHint(input: { name: string; repeatOf: number }): string {
 
 /**
  * What a write is told on top of its answer once it has made the same change
- * with the same answer three times (issue #206).
+ * with the same answer a second time (issues #206, #217).
  *
- * Appended, never instead: the change happened, and the model has to read
- * that it did. The point is the second half, because the run that named this
- * did not loop for want of trying. It wanted to archive, had no archive tool
- * and reached for the closest thing it had.
+ * Appended, never instead: whatever happened, the model has to read it. The
+ * point is the second half, because the runs that named this did not loop for
+ * want of trying. They wanted a page gone and reached for the closest tool in
+ * hand, once without an archive tool and once with one on offer, so the hint
+ * names the tools for the likely intent instead of only the toolbox.
  */
 export function writeRepeatHint(input: { name: string; times: number }): string {
   return [
-    `Hinweis: ${input.name} ist jetzt ${String(input.times)}-mal mit denselben ` +
-      'Argumenten aufgerufen worden und hat jedes Mal dasselbe geantwortet. Ein weiterer gleicher ' +
-      'Aufruf ändert nichts.',
-    'Willst du eigentlich etwas anderes erreichen (zum Beispiel archivieren, löschen oder ' +
-      'verschieben), fehlt dir wahrscheinlich das passende Werkzeug: exo_toolbox nennt die ' +
-      'übrigen Bereiche und schaltet einen davon frei.',
+    `Stopp: ${input.name} ist jetzt ${String(input.times)}-mal mit denselben ` +
+      'Argumenten aufgerufen worden und hat jedes Mal dasselbe geantwortet. Wiederhole diesen ' +
+      'Aufruf nicht, er ändert nichts mehr.',
+    'Willst du eigentlich etwas anderes erreichen, nimm das Werkzeug dafür: eine Seite ' +
+      'wegräumen exo_page_archive (Papierkorb), verschieben exo_page_move. Fehlt es in deinem ' +
+      'Angebot, schaltet exo_toolbox den Bereich frei.',
   ].join('\n');
 }
 
