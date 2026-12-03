@@ -133,45 +133,91 @@ export function useMountedView(editor: Editor): EditorView | null {
   return view;
 }
 
+/** The code block of this view that `element` belongs to, or `null`. */
+function codeBlockOfElement(view: EditorView, element: Element): number | null {
+  const pre = element.closest('pre');
+  // A transcluded section renders its own editor inside this one; its code
+  // blocks belong to that view.
+  if (pre === null || pre.closest('.ProseMirror') !== view.dom) return null;
+  return codeBlockPosOf(view, pre);
+}
+
+/**
+ * Where a block position stands after `transaction`, or `null` when the
+ * mapping lost it.
+ *
+ * Losing it does not mean the block is gone. A change that arrives from
+ * another session (another tab, a collaborator, an agent) reaches this editor
+ * as one replacement of the whole document, so the mapping calls every
+ * position deleted, while the block, and usually its very element, stands
+ * where it stood (issue #342). `recover` then finds it again from the DOM.
+ */
+function followBlock(
+  pos: number | null,
+  transaction: EditorEvents['transaction']['transaction'],
+  recover: () => number | null,
+): number | null {
+  if (pos === null) return null;
+  const result = transaction.mapping.mapResult(pos);
+  return result.deleted ? recover() : result.pos;
+}
+
 /**
  * The code block under the pointer, as a position kept in step with the
  * document. Only a mouse hovers: a finger's `pointerover` arrives with the tap
  * that also moves the caret, and the caret already shows the bar there.
+ *
+ * Returns the position, its setter, and `underPointer`, which reads the block
+ * from where the pointer last was: the answer for a change that lost the
+ * position while the pointer rests on the block. Without it the bar went away
+ * under a still pointer and came back only when the pointer crossed into
+ * another element (issue #342), which inside a block of plain code can take a
+ * long way.
  */
 function useHoveredCodeBlock(
   view: EditorView | null,
   bar: React.RefObject<HTMLDivElement | null>,
-): [number | null, React.Dispatch<React.SetStateAction<number | null>>] {
+): [number | null, React.Dispatch<React.SetStateAction<number | null>>, () => number | null] {
   const [hovered, setHovered] = React.useState<number | null>(null);
+  /** Where the mouse last was over this editor, `null` once it left. */
+  const point = React.useRef<{ x: number; y: number } | null>(null);
 
   React.useEffect(() => {
     if (view === null) return undefined;
     const over = (event: PointerEvent): void => {
       if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return;
-      const pre = event.target.closest('pre');
-      // A transcluded section renders its own editor inside this one; its code
-      // blocks belong to that view.
-      if (pre === null || pre.closest('.ProseMirror') !== view.dom) {
-        setHovered(null);
-        return;
-      }
-      setHovered(codeBlockPosOf(view, pre));
+      point.current = { x: event.clientX, y: event.clientY };
+      setHovered(codeBlockOfElement(view, event.target));
+    };
+    const move = (event: PointerEvent): void => {
+      if (event.pointerType !== 'mouse') return;
+      point.current = { x: event.clientX, y: event.clientY };
     };
     const leave = (event: PointerEvent): void => {
       if (event.pointerType !== 'mouse') return;
       const into = event.relatedTarget;
       if (into instanceof Node && bar.current?.contains(into) === true) return;
+      point.current = null;
       setHovered(null);
     };
     view.dom.addEventListener('pointerover', over, { passive: true });
+    view.dom.addEventListener('pointermove', move, { passive: true });
     view.dom.addEventListener('pointerleave', leave, { passive: true });
     return () => {
       view.dom.removeEventListener('pointerover', over);
+      view.dom.removeEventListener('pointermove', move);
       view.dom.removeEventListener('pointerleave', leave);
     };
   }, [view, bar]);
 
-  return [hovered, setHovered];
+  const underPointer = React.useCallback((): number | null => {
+    const at = point.current;
+    if (view === null || at === null) return null;
+    const element = document.elementFromPoint(at.x, at.y);
+    return element === null ? null : codeBlockOfElement(view, element);
+  }, [view]);
+
+  return [hovered, setHovered, underPointer];
 }
 
 /**
@@ -210,7 +256,9 @@ export function CodeBlockToolbar({ editor }: { editor: Editor }) {
 
   const barRef = React.useRef<HTMLDivElement>(null);
   const view = useMountedView(editor);
-  const [hovered, setHovered] = useHoveredCodeBlock(view, barRef);
+  const [hovered, setHovered, underPointer] = useHoveredCodeBlock(view, barRef);
+  /** The element of the block the bar stands on, read by `follow` below. */
+  const shownBlock = React.useRef<HTMLElement | null>(null);
   /**
    * The block the bar stays on while it is being used: from a press on it, a
    * focus in it, or its language list being open, until the focus or the
@@ -250,19 +298,21 @@ export function CodeBlockToolbar({ editor }: { editor: Editor }) {
         setHeld(null);
       }
       if (!transaction.docChanged) return;
-      const map = (pos: number | null): number | null => {
-        if (pos === null) return null;
-        const result = transaction.mapping.mapResult(pos);
-        return result.deleted ? null : result.pos;
+      // The block the bar stands on, found again by its element when the
+      // change kept it (the pointer may rest on the bar, outside the text).
+      const shown = (): number | null => {
+        const element = shownBlock.current;
+        if (view === null || element === null || !view.dom.contains(element)) return null;
+        return codeBlockPosOf(view, element);
       };
-      setHovered(map);
-      setHeld(map);
+      setHovered((pos) => followBlock(pos, transaction, () => underPointer() ?? shown()));
+      setHeld((pos) => followBlock(pos, transaction, shown));
     };
     editor.on('transaction', follow);
     return () => {
       editor.off('transaction', follow);
     };
-  }, [editor, setHovered]);
+  }, [editor, view, setHovered, underPointer]);
 
   const anchor = editable ? (held ?? hovered ?? caret) : null;
 
@@ -342,6 +392,9 @@ export function CodeBlockToolbar({ editor }: { editor: Editor }) {
   }, [held]);
 
   const block = anchor === null || view === null ? null : codeBlockElementAt(view, anchor);
+  React.useEffect(() => {
+    shownBlock.current = block;
+  }, [block]);
 
   React.useLayoutEffect(() => {
     const bar = barRef.current;

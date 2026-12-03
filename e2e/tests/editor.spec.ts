@@ -610,6 +610,54 @@ test.describe('editor', () => {
   });
 
   /**
+   * Issue #342: the bar went away under a pointer resting on the block as soon
+   * as a change arrived from another session, and came back only once the
+   * pointer crossed into another element. Such a change replaces the whole
+   * document, so mapping the hovered position through it called the block
+   * deleted although it still stood under the pointer.
+   */
+  test('the code block bar stays under a resting pointer while another session writes', async ({
+    page,
+    browser,
+  }) => {
+    await openEditor(page);
+    await page.keyboard.type('Davor');
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('``` ');
+    await page.keyboard.type('echo eins');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.type('Danach');
+    await page.locator('.exocortex-editor p').first().click();
+
+    const bar = page.getByTestId('code-block-toolbar');
+    const pre = page.locator('.exocortex-editor pre');
+    await expect(bar).toHaveCount(0);
+    const box = await pre.boundingBox();
+    if (box === null) throw new Error('the code block has no layout');
+    // Straight onto the code, in one jump, the way a quick hand arrives.
+    await page.mouse.move(5, 5);
+    await page.mouse.move(box.x + 60, box.y + box.height / 2);
+    await expect(bar).toBeVisible();
+
+    const other = await browser.newContext({ storageState: storageStatePath('johanna') });
+    try {
+      const second = await other.newPage();
+      await second.goto(page.url());
+      await second.locator('.exocortex-editor p').last().click();
+      await second.keyboard.press('End');
+      await second.keyboard.type(' und mehr');
+      await expect(page.locator('.exocortex-editor p').last()).toHaveText('Danach und mehr');
+    } finally {
+      await other.close();
+    }
+    await expect(bar).toBeVisible();
+    // A step within the same line, crossing no element, keeps it as well.
+    await page.mouse.move(box.x + 64, box.y + box.height / 2);
+    await expect(bar).toBeVisible();
+  });
+
+  /**
    * Issue #324: "Code aufräumen" takes the whitespace at line ends and the
    * blank lines at the block's edges, keeps the indentation, and is one step
    * for Strg+Z; the palette offers it while the caret is in the block.
