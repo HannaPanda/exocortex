@@ -75,7 +75,11 @@ export const ROUTING_PRODUCT =
  * every domain they needed), so it is a measured number, not a default.
  * Remeasured on 2026-11-30 after the `chats` question learnt "what did we
  * discuss" (issue #295): dev 99.6 %, holdout 98.8 %, with fewer unnecessary
- * `chats` offers than before on both splits.
+ * `chats` offers than before on both splits. Remeasured on 2026-12-03 after
+ * `notifications` learnt the favourite pages (issue #309) and the gold
+ * standard a group for them: dev 100 %, holdout 98.4 %.
+ * `apps/worker/src/tool-routing-gold.test.ts` fails while a question here has
+ * no committed measurement.
  */
 export const ROUTING_THRESHOLD = 0.5;
 

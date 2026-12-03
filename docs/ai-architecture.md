@@ -96,11 +96,18 @@ words; the wire format stays in the adapter.
   nobody offered is refused (`ai_decision_invalid`), never defaulted.
   `JEV_DECISION_MODEL` pins `typesafe/jev-1.13`.
 
-Nothing in the product calls it yet. It is measured first: issue #206 against
-the keyword tool routing (`scripts/tool-routing-eval.mjs` on the gold standard
-in `evals/tool-routing/`), issue #108 against search reranking and the memory
-capture gate. Whoever wires a caller up owes it a fallback, because an
-unreachable decision engine must never stop a run.
+Two callers use it. The tool routing of every run of the built-in AI asks it
+which domains to offer (`apps/worker/src/tool-routing.ts`, ADR-089, issue
+#206), and the screening of an upload for instructions aimed at the AI asks it
+one question per slice (`packages/ai/src/injection-screen.ts`, ADR-096). Each
+has a fallback, because an unreachable decision engine must never stop a run:
+the routing falls back to the keywords, the screening records `FAILED`, which
+reads as foreign. The routing is measured on the gold standard in
+`evals/tool-routing/` (`scripts/tool-routing-eval.mjs`), and
+`apps/worker/src/tool-routing-gold.test.ts` goes red when a routing question,
+a gold case or the model pin changes without a new measurement committed
+beside it. Issue #108's other two candidates, search reranking and the memory
+capture gate, are not wired up.
 
 ## Vision preprocessing
 

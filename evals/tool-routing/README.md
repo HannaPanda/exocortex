@@ -31,3 +31,19 @@ eine Sprache spricht und eine Fassung unnatürlich findet: korrigieren, die
 Gruppe bleibt dieselbe.
 
 Ausführen: `node scripts/tool-routing-eval.mjs --help`.
+
+## Wer eine Routing-Frage ändert, misst neu
+
+Die Fragen in `packages/mcp-tools/src/tool-routing.ts` sind der gemessene
+Router. `apps/worker/src/tool-routing-gold.test.ts` liest `gold.json` und die
+versionierten Antworten in `results/jev-answers.json` und wird rot, sobald ein
+Satz unter den aktuellen Fragen und dem gepinnten Modell keine Antwort hat
+(Frage umformuliert, neue Gruppe, neues Modell) oder die Abdeckung bei der
+produktiven Schwelle unter 98 % (dev) bzw. 97 % (holdout) fällt. Grün wird er
+mit einer neuen Messung, beide Läufe kosten zusammen etwa 0,05 $:
+
+    node scripts/tool-routing-eval.mjs --router jev+context --split dev
+    node scripts/tool-routing-eval.mjs --router jev+context --split holdout
+
+Die neuen Antworten in `results/jev-answers.json` gehören in denselben Commit
+wie die geänderte Frage, die Zahlen in dessen Nachricht.

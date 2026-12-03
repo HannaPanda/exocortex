@@ -97,6 +97,12 @@ extension of ADR-059 that still never refuses a write); and the keywords learnt
   and is adopted the way this one was: measured on the gold standard first.
 - Rewording a domain question is a change to a measured router. The cached
   answers in `evals/tool-routing/results/jev-answers.json` are keyed by the
-  question, so a reworded one shows up as uncached in the next measurement.
+  question, so a reworded one shows up as uncached in the next measurement,
+  and `apps/worker/src/tool-routing-gold.test.ts` holds the build to it: it
+  fails while a gold sentence has no committed answer under the current
+  questions and model pin, or while the committed answers cover fewer than
+  98 % of the dev and 97 % of the holdout cases at the production threshold.
+  (Added 2026-12-03, after a reworded `notifications` question had gone live
+  unmeasured for two days.)
 - The toolbox remains, and the measurement says to treat it as a net under a
   good first choice rather than as the way a run finds its tools.
