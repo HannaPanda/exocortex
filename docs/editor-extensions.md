@@ -809,10 +809,21 @@ moves:
 - **Which block.** `activeTextblockPos` in
   `apps/web/src/components/editor/active-block-marker.ts`: the innermost text
   block holding a text caret. In a list that is the point being written, in a
-  table the cell's paragraph, in a quote or callout the paragraph inside it; a
-  code block is one block. A node selection (a picture, a divider), a cell
+  table the cell's paragraph, in a quote or callout the paragraph inside it. A
+  node selection (a picture, a divider), a cell
   selection and Strg+A over the page mark nothing, because each already shows
   itself.
+- **A code block's line** (issue #338). In a code block the line is only as
+  tall as the line the caret is on, because a long block marked whole says
+  nothing about where in it one is writing. A line is what a newline ends
+  (`codeLineAt`), the same line its number counts (`code-line-numbers.ts`), so
+  a line that wraps is marked over all its rows and the mark's top meets the
+  row its number stands at. Its rows are measured with `coordsAtPos` from the
+  line's first character to its last and widened to the block's line height,
+  because a character's box is only as tall as the font; if the browser cannot
+  say, the block is marked whole. The number of the caret's line is left as it
+  is: the mark already names the line, and a number that changed colour would
+  be a second signal for the same thing.
 - **Where it is drawn.** One element (`.exocortex-active-block-marker`,
   `data-testid="active-block-marker"`) in the editor's positioned parent, the
   way the drop line is (`block-drop.ts`), and not a decoration on the block: a

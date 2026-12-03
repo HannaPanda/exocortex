@@ -7,9 +7,9 @@ import { storageStatePath } from '../support/global-setup';
  * Issue #238: a hairline in the left margin beside the block the caret is in.
  *
  * What only a browser shows: the line stands beside the innermost text block
- * (a nested point, a table cell's paragraph, a code block), follows the caret
- * when it moves by keyboard, goes with the focus, moves no text, stays in the
- * margin on a phone, is absent on a page that is only read, and goes when the
+ * (a nested point, a table cell's paragraph, a code block's line, #338),
+ * follows the caret when it moves by keyboard, goes with the focus, moves no
+ * text, stays in the margin on a phone, is absent on a page that is only read, and goes when the
  * reader switches it off. Which block counts is unit-tested in
  * `active-block-marker.test.ts`.
  */
@@ -88,6 +88,23 @@ async function box(locator: Locator): Promise<Box> {
   return measured;
 }
 
+/** Where `needle` is drawn inside `block`, in page pixels. */
+async function textBox(block: Locator, needle: string): Promise<Box> {
+  return block.evaluate((element, text) => {
+    const walker = element.ownerDocument.createTreeWalker(element, 4 /* NodeFilter.SHOW_TEXT */);
+    for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+      const at = node.textContent?.indexOf(text) ?? -1;
+      if (at === -1) continue;
+      const range = element.ownerDocument.createRange();
+      range.setStart(node, at);
+      range.setEnd(node, at + text.length);
+      const rect = range.getBoundingClientRect();
+      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+    }
+    throw new Error(`${text} is not in the block`);
+  }, needle);
+}
+
 /** Waits until the line stands beside `block`: same top, same height. */
 async function expectBeside(page: Page, block: Locator): Promise<void> {
   await expect(marker(page)).toHaveAttribute('data-visible', 'true');
@@ -148,13 +165,34 @@ test.describe('the caret marked in the margin', () => {
     await cell.click();
     await expectBeside(page, cell);
 
-    // A code block as a whole.
-    await page.locator('.exocortex-editor-canvas pre', { hasText: 'const zwei' }).click();
+    // In a code block, the line the caret is on (issue #338), not the block.
+    const code = page.locator('.exocortex-editor-canvas pre', { hasText: 'const zwei' });
+    const zwei = await textBox(code, 'zwei');
+    await page.mouse.click(zwei.x + zwei.width / 2, zwei.y + zwei.height / 2);
     await expect(marker(page)).toHaveAttribute('data-visible', 'true');
-    const code = await box(page.locator('.exocortex-editor-canvas pre', { hasText: 'const zwei' }));
-    const codeLine = await box(marker(page));
-    expect(codeLine.y).toBeLessThanOrEqual(code.y + 1);
-    expect(codeLine.y + codeLine.height).toBeGreaterThanOrEqual(code.y + code.height - 1);
+    const lineHeight = await code.evaluate((element) => {
+      // The e2e project has no DOM library: the browser's globals are typed here.
+      const browser = globalThis as unknown as {
+        getComputedStyle: (target: unknown) => { lineHeight: string };
+      };
+      return Number.parseFloat(browser.getComputedStyle(element).lineHeight);
+    });
+    await expect
+      .poll(async () => {
+        const line = await box(marker(page));
+        return (
+          line.y <= zwei.y + 1 &&
+          line.y + line.height >= zwei.y + zwei.height - 1 &&
+          Math.abs(line.height - lineHeight) <= 1
+        );
+      })
+      .toBe(true);
+    // One line down by keyboard: the mark follows by one line.
+    const onZwei = await box(marker(page));
+    await page.keyboard.press('ArrowDown');
+    await expect
+      .poll(async () => Math.round((await box(marker(page))).y - onZwei.y))
+      .toBe(Math.round(lineHeight));
 
     // A heading.
     const heading = page.locator('.exocortex-editor-canvas h2', {

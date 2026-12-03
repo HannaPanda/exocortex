@@ -12,7 +12,11 @@ import { type EditorView } from '@tiptap/pm/view';
  *
  * Which block: the innermost text block the caret stands in, so in a list it
  * is the point being written, in a table the cell's paragraph, in a quote or a
- * callout the paragraph inside it, and a code block as a whole. Anything that
+ * callout the paragraph inside it. In a code block it is the line the caret
+ * is on (issue #338): a long block marked whole would say nothing about where
+ * in it the caret is. A line is what a newline ends, the same line its number
+ * belongs to (`code-line-numbers.ts`), so a line that wraps is marked over all
+ * its rows and the mark's top meets the row its number stands at. Anything that
  * is not a text caret marks nothing: a selected picture or divider already
  * shows its own frame, a selection of table cells tints the cells, and Strg+A
  * over the page is not a place.
@@ -53,6 +57,19 @@ export function activeTextblockPos(state: EditorState): number | null {
   const { $head } = selection;
   if ($head.depth === 0 || !$head.parent.isTextblock) return null;
   return $head.before();
+}
+
+/**
+ * The line of a code block's `text` that `offset` stands in, as the
+ * characters it runs over: from the character after the newline before it to
+ * the newline that ends it (or the end of the text). A caret right behind a
+ * newline is at the start of the next line, the way it is drawn.
+ */
+export function codeLineAt(text: string, offset: number): { start: number; end: number } {
+  const at = Math.max(0, Math.min(offset, text.length));
+  const start = text.lastIndexOf('\n', at - 1) + 1;
+  const newline = text.indexOf('\n', at);
+  return { start, end: newline === -1 ? text.length : newline };
 }
 
 export interface MarkerBox {
@@ -155,7 +172,34 @@ class ActiveBlockMarkerView {
     // A block that is not laid out (inside a collapsed section) has no place.
     if (rect.height === 0) return null;
     const parentRect = parent.getBoundingClientRect();
-    return markerBox(rect, parentRect.top - parent.scrollTop);
+    const span =
+      view.state.selection.$head.parent.type.spec.code === true ? this.codeLine(pos, block) : rect;
+    return markerBox(span ?? rect, parentRect.top - parent.scrollTop);
+  }
+
+  /**
+   * The rows of the code line the caret is on, in client pixels, or `null`
+   * when the browser cannot say (then the block as a whole is marked). The
+   * characters' own boxes are only as tall as the font; each end is widened
+   * to the block's line height, so the mark is as tall as the rows are.
+   */
+  private codeLine(pos: number, block: HTMLElement): { top: number; bottom: number } | null {
+    const { view } = this;
+    const { $head } = view.state.selection;
+    const line = codeLineAt($head.parent.textContent, $head.parentOffset);
+    const contentStart = pos + 1;
+    try {
+      const first = view.coordsAtPos(contentStart + line.start, 1);
+      const last = line.end > line.start ? view.coordsAtPos(contentStart + line.end, -1) : first;
+      const lineHeight = Number.parseFloat(window.getComputedStyle(block).lineHeight);
+      const pad = (row: { top: number; bottom: number }): number =>
+        Number.isFinite(lineHeight) ? Math.max(0, (lineHeight - (row.bottom - row.top)) / 2) : 0;
+      const top = first.top - pad(first);
+      const bottom = last.bottom + pad(last);
+      return bottom > top ? { top, bottom } : null;
+    } catch {
+      return null;
+    }
   }
 
   private ensureLine(): HTMLElement | null {

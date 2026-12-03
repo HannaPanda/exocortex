@@ -10,6 +10,7 @@ import {
   ACTIVE_BLOCK_MARKER_CLASS,
   ActiveBlockMarker,
   activeTextblockPos,
+  codeLineAt,
   markerBox,
   setActiveBlockMarkerEnabled,
 } from './active-block-marker';
@@ -101,7 +102,7 @@ describe('activeTextblockPos', () => {
     expect(activeBlock(editor)).toEqual({ type: 'paragraph', text: 'Rechts' });
   });
 
-  it('is a code block as a whole', () => {
+  it('is the code block, whose line is then found by codeLineAt', () => {
     const editor = createEditor('<pre><code>eins\nzwei\ndrei</code></pre>');
     caretAt(editor, 'zwei');
     expect(activeBlock(editor)?.type).toBe('codeBlock');
@@ -143,6 +144,31 @@ describe('activeTextblockPos', () => {
     );
     expect(editor.state.selection).toBeInstanceOf(CellSelection);
     expect(activeTextblockPos(editor.state)).toBeNull();
+  });
+});
+
+describe('codeLineAt', () => {
+  const text = 'eins\nzwei zwei\n\ndrei\n';
+
+  it('is the line the offset stands in, without its newline', () => {
+    expect(codeLineAt(text, 0)).toEqual({ start: 0, end: 4 });
+    expect(codeLineAt(text, 2)).toEqual({ start: 0, end: 4 });
+    expect(codeLineAt(text, 7)).toEqual({ start: 5, end: 14 });
+  });
+
+  it('puts a caret behind a newline at the start of the next line', () => {
+    expect(codeLineAt(text, 4)).toEqual({ start: 0, end: 4 });
+    expect(codeLineAt(text, 5)).toEqual({ start: 5, end: 14 });
+  });
+
+  it('knows empty lines, the last one after a closing newline too', () => {
+    expect(codeLineAt(text, 15)).toEqual({ start: 15, end: 15 });
+    expect(codeLineAt(text, text.length)).toEqual({ start: text.length, end: text.length });
+  });
+
+  it('is the whole text of a block with one line, or none', () => {
+    expect(codeLineAt('const a = 1;', 5)).toEqual({ start: 0, end: 12 });
+    expect(codeLineAt('', 0)).toEqual({ start: 0, end: 0 });
   });
 });
 

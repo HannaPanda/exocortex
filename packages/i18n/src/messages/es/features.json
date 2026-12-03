@@ -263,7 +263,7 @@
     "title": "Marca en el margen donde está el cursor",
     "summary": "Al escribir, aparece una línea sutil en el margen izquierdo junto al bloque donde está el cursor. Así puedes reencontrar al instante dónde te encuentras en una página larga o en listas anidadas.",
     "details": {
-      "p1": "La línea tiene la misma altura que el bloque en el que está el cursor: en una lista, el elemento en el que estás escribiendo; en una tabla, el párrafo de la celda; en un bloque de código, el bloque entero. Sigue al cursor incluso al moverte con las teclas de flecha y no desplaza nada en el texto.",
+      "p1": "La barra tiene la misma altura que el bloque donde está el cursor: en una lista, el punto en el que estás escribiendo; en una tabla, el párrafo dentro de la celda; en un bloque de código, solo la línea donde está el cursor (incluso si se divide en varias líneas visuales, abarcando todas ellas, ajustándose al número de línea). Sigue al cursor, incluso cuando te desplazas con las teclas de flecha, y no mueve nada del texto.",
       "p2": "Solo aparece mientras estás escribiendo en el texto. Si haces clic en otro lugar, como en la barra lateral o en un menú, desaparece, y no se muestra en páginas de solo lectura. Su diseño es discreto y se distingue de las áreas coloreadas con las que se marcan los cambios de un agente o los comentarios.",
       "p3": "Puedes activarla o desactivarla en Ajustes → Editor, o con Strg + K («Ocultar marca del cursor en el margen»). Los agentes leen y modifican este ajuste mediante exo_me_preferences y exo_me_preferences_set como activeBlockMarker (true o false)."
     },

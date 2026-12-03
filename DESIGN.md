@@ -958,7 +958,8 @@ and changes nothing a key would act on.
 While the editor has the focus, a 2px hairline in the left margin stands
 beside the block the caret is in, as tall as the block (issue #238): the
 innermost text block, so the point of a nested list, the paragraph of a table
-cell, a code block whole. It is the caret's own amber at half strength
+cell, and in a code block the line the caret is on, over all its rows when it
+wraps (#338), so that its top meets the row the line's number stands at. It is the caret's own amber at half strength
 (`primary` at 50%), because it says where the caret is and nothing else; at
 2px it stays well inside the One Signal Rule. It is not an accent border: it
 stands apart from the block, in the seam between a heading's disclosure lane
