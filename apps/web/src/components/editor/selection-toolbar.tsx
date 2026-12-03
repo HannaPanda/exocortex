@@ -201,6 +201,25 @@ export function SelectionToolbar({
    * pressed states are subscribed explicitly. One selector for the whole bar keeps
    * it to a single re-render per selection change instead of one per button.
    */
+  const toolbarRef = React.useRef<HTMLDivElement>(null);
+  const glideOptions = React.useMemo(
+    () => ({
+      placement: 'top' as const,
+      offset: 8,
+      onShow: () => toolbarRef.current?.removeAttribute('data-glide'),
+      onHide: () => toolbarRef.current?.removeAttribute('data-glide'),
+      onUpdate: () => {
+        const element = toolbarRef.current;
+        if (element === null || element.hasAttribute('data-glide')) return;
+        // After the frame that painted the first position.
+        requestAnimationFrame(() => {
+          if (element.isConnected) element.setAttribute('data-glide', '');
+        });
+      },
+    }),
+    [],
+  );
+
   const active = useEditorState({
     editor,
     selector: ({ editor: instance }) => ({
@@ -214,8 +233,14 @@ export function SelectionToolbar({
 
   return (
     <BubbleMenu
+      ref={toolbarRef}
       editor={editor}
-      options={{ placement: 'top', offset: 8 }}
+      options={glideOptions}
+      // Glides to its new place while the selection grows or shrinks under
+      // Shift + arrow (issue #299), but only once it has been placed: the
+      // first position after showing is taken at once, or the bar would fly
+      // in from wherever it last stood. Stillness drops the glide.
+      className="data-[glide]:transition-[left,top]"
       shouldShow={({ editor: instance, state, from, to }) => {
         if (!instance.isEditable) return false;
         if (from === to) return false;
