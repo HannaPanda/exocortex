@@ -121,15 +121,15 @@ test.describe('on a phone', () => {
 
   test('marks the open chat in the switcher', async ({ page, baseURL }) => {
     const origin = baseURL as string;
+    // The chat `/help` starts is posted by the browser; `page.request` below
+    // is not, so its conversation is recorded from the response it returns.
     page.on('response', (response) => {
       if (response.request().method() !== 'POST') return;
       if (new URL(response.url()).pathname !== '/api/ai/conversations') return;
       void response
         .json()
         .then((body: { conversation?: { id: string } }) => {
-          if (body.conversation !== undefined && !created.includes(body.conversation.id)) {
-            created.push(body.conversation.id);
-          }
+          if (body.conversation !== undefined) created.push(body.conversation.id);
         })
         .catch(() => undefined);
     });
@@ -143,6 +143,7 @@ test.describe('on a phone', () => {
       headers: { origin },
     });
     expect(response.ok(), await response.text()).toBe(true);
+    created.push(((await response.json()) as { conversation: { id: string } }).conversation.id);
     await page.reload();
 
     // `/help` is answered by the API itself; no model is asked.
