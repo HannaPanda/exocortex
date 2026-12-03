@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 
 import { Providers } from '@/components/providers';
 import { ServiceWorkerRegistration } from '@/components/service-worker-registration';
+import { tabTitle } from '@/lib/tab-title';
 
 import './globals.css';
 
@@ -12,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: {
       default: 'eXocortex',
-      template: '%s · eXocortex',
+      template: tabTitle('%s'),
     },
     description: t('description'),
     applicationName: 'eXocortex',

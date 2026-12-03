@@ -451,6 +451,16 @@
     },
     "where": "El menú de tres puntos arriba a la derecha de la página abierta, o Strg+K y «Mover página»."
   },
+  "tab-titel": {
+    "title": "La pestaña del navegador lleva el nombre de la página abierta",
+    "summary": "Cada pestaña recibe el nombre de lo que hay abierto en ella, por ejemplo «Planificación del viaje · eXocortex». Así encuentras la pestaña de eXocortex correcta entre muchas abiertas.",
+    "details": {
+      "p1": "Esto se aplica a páginas, bases de datos, proyectos de LaTeX, encargos y flujos de trabajo. Si una página tiene un emoji como icono, aparece al principio de la pestaña. Una página sin título se muestra como «Página sin título».",
+      "p2": "Si otra persona o la IA cambian el nombre de la página, la pestaña se actualiza de inmediato, sin recargar. Una página que no tienes permiso para leer no muestra ningún nombre en la pestaña.",
+      "p3": "Mientras una página aún se está cargando, la pestaña solo muestra brevemente el tipo de pantalla, por ejemplo, «página · eXocortex». El nombre solo aparece con los datos de la página, y estos solo los recibe quien tiene permiso para leerla. Los marcadores y el historial del navegador también adoptan el nombre, para que luego puedas volver a encontrar la página allí."
+    },
+    "where": "La barra de pestañas de tu navegador."
+  },
   "kontext-zusammenstellen": {
     "title": "Recopilar contexto para una pregunta, para IA y agentes",
     "summary": "La IA integrada y los agentes conectados pueden obtener, con una sola llamada, los fragmentos pertinentes de muchas páginas para una pregunta, de forma literal y con su fuente, en lugar de tener que buscar primero y leer página por página después.",

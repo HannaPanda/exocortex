@@ -451,6 +451,16 @@
     },
     "where": "No menu de três pontos no canto superior direito da página aberta, ou via Strg+K e “Mover página”."
   },
+  "tab-titel": {
+    "title": "A aba do navegador mostra o nome da página aberta",
+    "summary": "Cada aba tem o nome do que está aberto nela, como por exemplo „Planejamento de viagem · eXocortex“. Assim você encontra a aba certa mesmo com muitas abas do eXocortex abertas.",
+    "details": {
+      "p1": "Isso vale para páginas, bancos de dados, projetos LaTeX, tarefas e fluxos de trabalho. Se uma página tiver um emoji como ícone, ele aparece no início da aba. Uma página sem título é chamada de „Página sem título“.",
+      "p2": "Se outra pessoa ou a IA renomear a página, a aba é atualizada na hora, sem precisar recarregar. Uma página que você não tem permissão para ler não exibe o nome na aba.",
+      "p3": "Enquanto uma página ainda está carregando, a aba exibe brevemente apenas o tipo de tela, como „Página · eXocortex”. O nome só aparece junto com os dados da página, e esses dados só são recebidos por quem tem permissão para lê-la. Os favoritos e o histórico do navegador também assumem esse nome, ajudando você a reencontrar a página mais tarde."
+    },
+    "where": "A barra de abas do seu navegador."
+  },
   "kontext-zusammenstellen": {
     "title": "Reunir contexto para uma pergunta, para IA e agentes",
     "summary": "A IA integrada e os agentes conectados podem obter, com uma única chamada, os trechos relevantes de várias páginas para uma pergunta, de forma literal e com a fonte indicada, em vez de primeiro pesquisar e depois ler página por página.",

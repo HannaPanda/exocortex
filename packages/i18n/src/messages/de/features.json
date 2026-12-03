@@ -451,6 +451,16 @@
     },
     "where": "Das Drei-Punkte-Menü oben rechts auf der offenen Seite, oder Strg+K und „Seite verschieben“."
   },
+  "tab-titel": {
+    "title": "Der Browser-Tab trägt den Namen der offenen Seite",
+    "summary": "Jeder Tab heißt wie das, was darin offen ist, zum Beispiel „Reiseplanung · eXocortex“. So findest du unter vielen offenen eXocortex-Tabs den richtigen wieder.",
+    "details": {
+      "p1": "Das gilt für Seiten, Datenbanken, LaTeX-Projekte, Aufträge und Workflows. Hat eine Seite ein Emoji als Symbol, steht es vorne im Tab. Eine Seite ohne Titel heißt dort „Unbenannte Seite“.",
+      "p2": "Benennt jemand anderes oder die KI die Seite um, ändert sich der Tab gleich mit, ohne Neuladen. Eine Seite, die du nicht lesen darfst, nennt im Tab keinen Namen.",
+      "p3": "Solange eine Seite noch lädt, steht im Tab kurz nur die Art des Bildschirms, etwa „Seite · eXocortex“. Der Name kommt erst mit den Daten der Seite, und die bekommt nur, wer sie lesen darf. Auch Lesezeichen und der Browserverlauf übernehmen den Namen, so findest du eine Seite dort später wieder."
+    },
+    "where": "Die Tab-Leiste deines Browsers."
+  },
   "kontext-zusammenstellen": {
     "title": "Kontext zu einer Frage zusammenstellen, für KI und Agenten",
     "summary": "Die eingebaute KI und angebundene Agenten können zu einer Frage mit einem Aufruf die passenden Stellen aus vielen Seiten bekommen, wörtlich und mit Quelle, statt erst zu suchen und dann Seite um Seite zu lesen.",

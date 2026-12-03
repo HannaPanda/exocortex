@@ -13,6 +13,8 @@ import {
 import { ErrorState, LoadingState, Tabs, TabsContent, TabsList, TabsTrigger } from '@exocortex/ui';
 
 import { useUpdateWorkflow, useWorkflow } from '@/lib/api/workflow-queries';
+import { tabTitleLabel } from '@/lib/tab-title';
+import { useTabTitle } from '@/lib/use-tab-title';
 
 import { browserTimeZone } from '../automations/automation-schedule-fields';
 import { useUnsavedChangesGuard } from '../settings/unsaved-changes-guard';
@@ -72,6 +74,10 @@ export function WorkflowEditor({
 }) {
   const t = useTranslations('workflows.editor');
   const workflow = useWorkflow(workflowId);
+  // The tab carries the workflow's saved name (issue #343).
+  const tRoute = useTranslations('workflows.route');
+  const saved = workflow.data?.workflow.name;
+  useTabTitle(saved === undefined ? undefined : tabTitleLabel(saved, tRoute('editorTitle')));
   if (workflow.isPending) {
     return <LoadingState variant="skeleton" rows={6} label={t('loading')} className="p-6" />;
   }

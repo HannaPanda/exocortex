@@ -451,6 +451,16 @@
     },
     "where": "Het menu met de drie puntjes rechtsboven op de geopende pagina, of via Strg+K en „Pagina verplaatsen”."
   },
+  "tab-titel": {
+    "title": "Het browsertabblad heeft de naam van de geopende pagina",
+    "summary": "Elk tabblad heet zoals wat erin geopend is, bijvoorbeeld „Reisplanning · eXocortex”. Zo vind je tussen veel geopende eXocortex-tabbladen de juiste weer terug.",
+    "details": {
+      "p1": "Dit geldt voor pagina’s, databases, LaTeX-projecten, opdrachten en workflows. Heeft een pagina een emoji als symbool, dan staat die vooraan in het tabblad. Een pagina zonder titel heet daar „Naamloze pagina”.",
+      "p2": "Hernoemt iemand anders of de AI de pagina, dan verandert het tabblad meteen mee, zonder opnieuw te laden. Een pagina die je niet mag lezen, toont in het tabblad geen naam.",
+      "p3": "Zolang een pagina nog laadt, staat er in het tabblad kort alleen het type scherm, zoals „Pagina · eXocortex”. De naam verschijnt pas met de gegevens van de pagina, en die krijgt alleen wie deze mag lezen. Ook bladwijzers en de browsergeschiedenis nemen de naam over, zodat je een pagina daar later weer terugvindt."
+    },
+    "where": "De tabbladenbalk van je browser."
+  },
   "kontext-zusammenstellen": {
     "title": "Context bij een vraag samenstellen, voor AI en agenten",
     "summary": "De ingebouwde AI en gekoppelde agenten kunnen bij een vraag met één aanroep de passende passages uit vele pagina’s ophalen, letterlijk en met bronvermelding, in plaats van eerst te zoeken en dan pagina voor pagina te lezen.",

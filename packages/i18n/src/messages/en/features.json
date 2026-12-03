@@ -451,6 +451,16 @@
     },
     "where": "The three-dot menu at the top right of the open page, or Strg+K and “Move page”."
   },
+  "tab-titel": {
+    "title": "The browser tab shows the name of the open page",
+    "summary": "Each tab is named after what is open inside it, for example “Travel planning · eXocortex”. This helps you find the right one among many open eXocortex tabs.",
+    "details": {
+      "p1": "This applies to pages, databases, LaTeX projects, jobs, and workflows. If a page has an emoji as an icon, it appears at the front of the tab. A page without a title is called “Untitled page” there.",
+      "p2": "If someone else or the AI renames the page, the tab updates immediately without reloading. A page you are not allowed to read does not show a name in the tab.",
+      "p3": "While a page is still loading, the tab briefly shows only the screen type, such as “Page · eXocortex”. The name only appears once the page data arrives, and only those who are allowed to read it will receive it. Bookmarks and browser history also adopt the name, making it easy to find a page there later."
+    },
+    "where": "Your browser’s tab bar."
+  },
   "kontext-zusammenstellen": {
     "title": "Assemble context for a question, for AI and agents",
     "summary": "The built-in AI and connected agents can retrieve relevant passages from many pages for a question in a single call, verbatim and with sources, instead of first searching and then reading page by page.",

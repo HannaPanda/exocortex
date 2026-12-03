@@ -61,6 +61,8 @@ import {
   useWorkItem,
 } from '@/lib/api/work-item-queries';
 import { useWorkspaceDetail } from '@/lib/api/workspace-queries';
+import { tabTitleLabel } from '@/lib/tab-title';
+import { useTabTitle } from '@/lib/use-tab-title';
 
 import { WorkItemAiSettings } from './work-item-ai-settings';
 import { CheckpointSection } from './work-item-checkpoint';
@@ -88,6 +90,12 @@ export function WorkItemDetailPage({
   const query = useWorkItem(workItemId);
   const workspace = useWorkspaceDetail(workspaceId);
   const session = useSessionQuery();
+  // The tab carries the work item's title, kept live by `work-item.changed` (issue #343).
+  const tRoute = useTranslations('workItems.route');
+  const loadedTitle = query.isError ? undefined : query.data?.workItem.title;
+  useTabTitle(
+    loadedTitle === undefined ? undefined : tabTitleLabel(loadedTitle, tRoute('detailTitle')),
+  );
 
   if (query.isPending) return <LoadingState variant="skeleton" rows={6} label={t('loading')} />;
   if (query.isError) {

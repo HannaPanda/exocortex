@@ -451,6 +451,16 @@
     },
     "where": "Menu z trzema kropkami w prawym górnym rogu otwartej strony lub Strg+K i „Przenieś stronę”."
   },
+  "tab-titel": {
+    "title": "Karta przeglądarki ma nazwę otwartej strony",
+    "summary": "Każda karta nazywa się tak, jak to, co jest w niej otwarte, na przykład „Plan podróży · eXocortex”. Dzięki temu łatwo odnajdziesz właściwą kartę wśród wielu otwartych kart eXocortex.",
+    "details": {
+      "p1": "Dotyczy to stron, baz danych, projektów LaTeX, zadań i przepływów pracy. Jeśli strona ma emoji jako ikonę, pojawia się ono na początku karty. Strona bez tytułu jest tam oznaczona jako „Strona bez tytułu”.",
+      "p2": "Gdy ktoś inny lub sztuczna inteligencja zmieni nazwę strony, karta zaktualizuje się od razu, bez konieczności odświeżania. Jeśli nie masz uprawnień do odczytu danej strony, jej nazwa nie pojawi się na karcie.",
+      "p3": "Dopóki strona się ładuje, na karcie widoczny jest tylko typ ekranu, na przykład „Strona · eXocortex”. Nazwa pojawia się dopiero wraz z danymi strony, a te otrzymuje tylko osoba, która ma uprawnienia do jej odczytu. Zakładki i historia przeglądarki również przyjmują tę nazwę, dzięki czemu łatwiej znajdziesz stronę później."
+    },
+    "where": "Pasek kart twojej przeglądarki."
+  },
   "kontext-zusammenstellen": {
     "title": "Zestawianie kontekstu do pytania, dla AI i agentów",
     "summary": "Wbudowana AI i podłączone agenty mogą w ramach jednego wywołania pobrać do zadanego pytania pasujące fragmenty z wielu stron, dosłownie i ze źródłem, zamiast najpierw szukać, a potem czytać stronę po stronie.",

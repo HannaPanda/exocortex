@@ -311,6 +311,13 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     ui: {},
   }),
   defineFeature({
+    id: 'tab-titel',
+    area: 'struktur',
+    since: '2026-12-03',
+    references: ['#343'],
+    ui: {},
+  }),
+  defineFeature({
     id: 'favoriten',
     area: 'struktur',
     since: '2026-12-01',

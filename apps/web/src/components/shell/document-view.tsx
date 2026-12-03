@@ -18,6 +18,8 @@ import { useCreateDocument, useDocument, useUpdateDocument } from '@/lib/api/doc
 import { useExportMarkdown } from '@/lib/api/markdown-queries';
 import { useSessionQuery } from '@/lib/api/session-queries';
 import { useDocumentHrefs } from '@/lib/document-href-context';
+import { tabTitleLabel } from '@/lib/tab-title';
+import { useTabTitle } from '@/lib/use-tab-title';
 
 import { useCopyPageLink } from './copy-page-link';
 import { replacesPageOnError } from './document-load-failure';
@@ -95,6 +97,21 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
     openRender: () => setRenderOpen(true),
     openImport: () => setImportOpen(true),
   });
+
+  // The tab carries the page's name (issue #343); the query is kept live by
+  // the application events, so a rename elsewhere renames the tab too. A final
+  // refusal takes the name away with the page.
+  const loaded = document.data;
+  const refused = document.isError && replacesPageOnError(document.error, loaded !== undefined);
+  useTabTitle(
+    loaded === undefined || refused
+      ? undefined
+      : tabTitleLabel(
+          loaded.title,
+          loaded.type === 'COLLECTION' ? tTree('untitledDatabase') : tTree('untitledPage'),
+          loaded.icon,
+        ),
+  );
 
   // Published for the AI panel: a database page means nothing without the view
   // its rows are being read through. Only the full-page database does this; an

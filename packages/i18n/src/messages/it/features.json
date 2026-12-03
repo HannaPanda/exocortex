@@ -451,6 +451,16 @@
     },
     "where": "Il menu con i tre puntini in alto a destra nella pagina aperta, oppure Strg+K e «Sposta pagina»."
   },
+  "tab-titel": {
+    "title": "La scheda del browser mostra il nome della pagina aperta",
+    "summary": "Ogni scheda ha il nome di ciò che contiene, ad esempio „Pianificazione del viaggio · eXocortex“. In questo modo ritrovi facilmente la scheda giusta tra le tante aperte di eXocortex.",
+    "details": {
+      "p1": "Vale per pagine, database, progetti LaTeX, incarichi e workflow. Se una pagina ha un’emoji come icona, questa compare all’inizio della scheda. Una pagina senza titolo viene indicata come „Pagina senza titolo“.",
+      "p2": "Se un’altra persona o l’IA rinomina la pagina, il titolo della scheda si aggiorna all’istante, senza dover ricaricare. Una pagina che non hai il permesso di leggere non mostra alcun nome nella scheda.",
+      "p3": "Finché una pagina è in caricamento, la scheda mostra brevemente solo il tipo di schermata, ad esempio «Pagina · eXocortex». Il nome compare solo con i dati della pagina, e questi vengono mostrati solo a chi ha i permessi di lettura. Anche i segnalibri e la cronologia del browser riprendono il nome, così potrai ritrovare facilmente una pagina in un secondo momento."
+    },
+    "where": "La barra delle schede del tuo browser."
+  },
   "kontext-zusammenstellen": {
     "title": "Raccogliere il contesto per una domanda, per IA e agenti",
     "summary": "L’IA integrata e gli agenti collegati possono ottenere con una sola chiamata i passaggi pertinenti da molte pagine per rispondere a una domanda, testualmente e con la fonte, invece di dover prima cercare e poi leggere pagina per pagina.",

@@ -16,6 +16,8 @@ import {
 } from '@exocortex/ui';
 
 import { type CollaborationConnectionState } from '@/components/editor/collaboration-connection';
+import { tabTitleLabel } from '@/lib/tab-title';
+import { useTabTitle } from '@/lib/use-tab-title';
 
 import { ProjectBuildPanel } from './project-build-panel';
 import { ProjectCodeEditor } from './project-code-editor';
@@ -50,6 +52,13 @@ export function ProjectView({ workspaceId, projectId }: ProjectViewProps) {
   // own, so it opens as a sheet. Without it a file could not be opened on
   // anything narrower than 1024 px (issue #129).
   const [filesOpen, setFilesOpen] = React.useState(false);
+  // The tab carries the project's name (issue #343).
+  const tTree = useTranslations('shell.pageTree');
+  useTabTitle(
+    workspace.project === null
+      ? undefined
+      : tabTitleLabel(workspace.project.title, tTree('untitledProject')),
+  );
 
   if (workspace.notFound) return <ErrorState title={t('notFound')} />;
   if (workspace.project === null) return <LoadingState label={t('loading')} />;

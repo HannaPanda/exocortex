@@ -451,6 +451,16 @@
     },
     "where": "Le menu à trois points en haut à droite de la page ouverte, ou Strg+K puis « Déplacer la page »."
   },
+  "tab-titel": {
+    "title": "L’onglet du navigateur affiche le nom de la page ouverte",
+    "summary": "Chaque onglet porte le nom de ce qui y est ouvert, par exemple « Organisation du voyage · eXocortex ». Tu retrouves ainsi facilement le bon onglet parmi tous tes onglets eXocortex ouverts.",
+    "details": {
+      "p1": "Cela s’applique aux pages, aux bases de données, aux projets LaTeX, aux tâches et aux workflows. Si une page a une icône emoji, celle-ci apparaît au début de l’onglet. Une page sans titre y est nommée « Page sans titre ».",
+      "p2": "Si une autre personne ou l’IA renomme la page, le titre de l’onglet s’adapte aussitôt, sans rechargement. Une page que tu n’as pas le droit de lire n’affiche aucun nom dans l’onglet.",
+      "p3": "Tant qu’une page est en cours de chargement, l’onglet n’affiche brièvement que le type d’écran, par exemple « Page · eXocortex ». Le nom n’apparaît qu’avec les données de la page, et seules les personnes autorisées à la lire y ont accès. Les favoris et l’historique du navigateur reprennent aussi ce nom, ce qui te permet de retrouver facilement une page par la suite."
+    },
+    "where": "La barre d’onglets de ton navigateur."
+  },
   "kontext-zusammenstellen": {
     "title": "Rassembler le contexte pour une question, pour l’IA et les agents",
     "summary": "L’IA intégrée et les agents connectés peuvent obtenir en un seul appel les passages pertinents issus de nombreuses pages pour répondre à une question, textuellement et avec leur source, au lieu de chercher d’abord puis de lire page par page.",
