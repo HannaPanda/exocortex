@@ -8,6 +8,8 @@ import {
   documentSummarySchema,
   generateDocumentCoverResponseSchema,
   idSchema,
+  type PageIconSuggestionFailure,
+  pageIconSuggestionResponseSchema,
 } from '@exocortex/contracts';
 
 import { type AnyToolDefinition, defineTool } from '../tool.js';
@@ -182,5 +184,45 @@ export const pageSetCoverTool: AnyToolDefinition = defineTool({
           ? `Titelbild entfernt: ${formatDocumentSummary(result)}`
           : `Titelbild gesetzt: ${formatDocumentSummary(result)}`;
     return { text, data: result };
+  },
+});
+
+const ICON_SUGGESTION_FAILURE: Record<PageIconSuggestionFailure, string> = {
+  nothing_to_suggest:
+    'Die Seite hat weder Titel noch Text, aus dem sich ein Symbol ableiten ließe.',
+  ai_unavailable: 'Die KI ist für den zahlenden Arbeitsbereich ausgeschaltet oder ohne Modell.',
+  provider_failed: 'Das Modell hat nicht oder ohne brauchbares Symbol geantwortet.',
+  key_unreadable: 'Der eigene KI-Schlüssel des Arbeitsbereichs ist nicht lesbar.',
+  timed_out: 'Der Vorschlag kam nicht rechtzeitig.',
+};
+
+export const pageIconSuggestTool: AnyToolDefinition = defineTool({
+  name: 'exo_page_icon_suggest',
+  description:
+    'Schlägt passende Seitensymbole aus dem Inhalt einer Seite vor (Emoji oder ' +
+    '"lucide:<name>"), wie der Knopf "Aus dem Inhalt vorschlagen" im Symbolwähler. Ein ' +
+    'kleines Modell liest Titel, Überschriften und Zusammenfassung oder Anfang, nie Code ' +
+    'und nie Anhänge; der Aufruf kostet wenig und zählt in der Nutzung wie andere KI-Aufrufe. ' +
+    'Ändert nichts an der Seite: gesetzt wird ein Symbol mit exo_page_set_layout (icon). ' +
+    'Braucht Bearbeitungsrecht an der Seite.',
+  inputSchema: z.object({ documentId: idSchema }),
+  surfaces: ['mcp', 'ai'],
+  domain: 'appearance',
+  mutating: false,
+  target: (input) => `document:${input.documentId}`,
+  async execute(client, input) {
+    const result = await client.request({
+      method: 'POST',
+      path: `/api/documents/${input.documentId}/icon/suggestions`,
+      responseSchema: pageIconSuggestionResponseSchema,
+    });
+    const { suggestion } = result;
+    return {
+      text:
+        suggestion.outcome === 'suggested'
+          ? `Vorschläge für Seite ${result.documentId}: ${suggestion.icons.join(' ')}`
+          : `Kein Vorschlag für Seite ${result.documentId}: ${ICON_SUGGESTION_FAILURE[suggestion.reason]}`,
+      data: result,
+    };
   },
 });

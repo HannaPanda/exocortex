@@ -84,6 +84,7 @@ const PINNED = [
   'exo_notification_preference_set',
   'exo_notification_preferences',
   'exo_page_generate_cover',
+  'exo_page_icon_suggest',
   'exo_page_overview_read',
   'exo_page_overview_refresh',
   'exo_page_set_ai_rule',

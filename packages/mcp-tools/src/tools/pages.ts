@@ -34,7 +34,12 @@ import {
 import { type AnyToolDefinition, defineTool } from '../tool.js';
 
 import { resolvePageAddress } from './page-address.js';
-import { pageCoverFromUrlTool, pageGenerateCoverTool, pageSetCoverTool } from './page-cover.js';
+import {
+  pageCoverFromUrlTool,
+  pageGenerateCoverTool,
+  pageIconSuggestTool,
+  pageSetCoverTool,
+} from './page-cover.js';
 import {
   HOW_TO_LINK_A_SECTION,
   HOW_TO_PLACE_A_TABLE_OF_CONTENTS,
@@ -55,7 +60,12 @@ import {
 import { formatDocumentSummary, pageLinkHint, renderTree, summarize } from './page-render.js';
 import { filingHint } from './placement.js';
 
-export { pageCoverFromUrlTool, pageGenerateCoverTool, pageSetCoverTool } from './page-cover.js';
+export {
+  pageCoverFromUrlTool,
+  pageGenerateCoverTool,
+  pageIconSuggestTool,
+  pageSetCoverTool,
+} from './page-cover.js';
 
 const MAX_PAGE_READ_CHARS = 60_000;
 
@@ -665,5 +675,6 @@ export const PAGE_TOOLS: readonly AnyToolDefinition[] = [
   pageSetCoverTool,
   pageGenerateCoverTool,
   pageCoverFromUrlTool,
+  pageIconSuggestTool,
   pageResolveLinkTool,
 ];

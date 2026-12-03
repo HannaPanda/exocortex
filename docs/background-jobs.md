@@ -25,6 +25,7 @@ BullMQ 6 on Redis. Expensive work never happens inside an API request handler.
 | `workflow`                 | `POST /api/workflows/:id/runs`, outbox dispatch (debounced event triggers), the runtime itself, `sweep-workflow-runs`                                                                    | `createWorkflowProcessor`               | real (advance, execute, resume, start-event; one transition per job, issue #161, ADR-076)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `conversation-compaction`  | `/compact`, `POST /api/ai/conversations/:id/compact` (`exo_chat_compact`)                                                                                                                | `createConversationCompactionProcessor` | real (one summariser call per request, the key a run would use; one attempt, the outcome is written onto the conversation; ADR-093)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `conversation-title`       | `POST /api/ai/conversations/:id/title-suggestion` (the rename dialog's button), which waits for the answer                                                                               | `createConversationTitleProcessor`      | real (one short model call, the key a run would use; one attempt, returns the suggestion and writes nothing; issue #233)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `page-icon-suggestion`     | `POST /api/documents/:id/icon/suggestions` (the symbol picker's button, `exo_page_icon_suggest`), which waits for the answer                                                             | `createPageIconSuggestionProcessor`     | real (one short model call, the key a cover would use; one attempt, writes one `ai_run` of kind SUGGESTION and returns the symbols; issue #351)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `database-ai-fill`         | `POST /api/documents/:id/ai-fills` and `POST /api/ai-fills/:id/retry` (`exo_database_ai_fill_start`, `exo_database_ai_fill_retry`); the outbox dispatcher for a column that fills itself | `createDatabaseAiFillProcessor`         | real (one batch of an AI column, an `ai_run` of kind FILL on the workspace key; one model call per cell, every answer handed back to the API; one attempt, the batch settles its own cells; ADR-099)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 Queue names and payload schemas live in `packages/contracts/src/jobs.ts`, so
@@ -304,6 +305,30 @@ for a compaction. It returns an `AiConversationTitleSuggestion`
 (`suggested` with a title of at most 60 characters, or `failed` with
 `nothing_to_name`, `provider_failed` or `key_unreadable`) and stores nothing:
 the title changes only when the person saves it through the ordinary rename.
+
+### `page-icon-suggestion`: page symbols suggested on request
+
+`pageIconSuggestionJobSchema`: `{ correlationId, documentId, workspaceId,
+userId, model, provider, title, topics, passage }`. Queued by
+`POST /api/documents/:id/icon/suggestions` (`PageIconSuggestionService`,
+issue #351), the button "Aus dem Inhalt vorschlagen" in the symbol picker and
+`exo_page_icon_suggest`, and waited on like a title suggestion
+(`enqueueAndWait`, 30 s, then `timed_out`). The API checks that the caller may
+change the page, reads what the model may know with `readPageAbout` (the
+cover's page context: title, headings as topics, summary or opening, never
+code, formulas or attachment text), decides who pays with the cover's rule
+(`resolveCoverPayer`, issue #264) and answers `ai_unavailable` itself when the
+paying workspace has the AI switched off or no model.
+
+`createPageIconSuggestionProcessor`
+(`apps/worker/src/processors/page-icon-suggestion.ts`, concurrency 2, one
+attempt) asks `ai.compactionModelSlug` when set, the workspace's default model
+otherwise, for eight symbols, and keeps what is one emoji or a name Lucide
+draws (`parseSuggestedIcons`, at most eight). Unlike a title, the call is
+counted: one `ai_run` of kind SUGGESTION through the cover's recorder
+(`createImageRunRecorder`), so the usage report shows it under "Vorschläge".
+It returns a `PageIconSuggestion` and writes nothing to the page; a click in
+the picker sets the symbol through the ordinary page update.
 
 ### `database-ai-fill`: a column filled by its AI instruction
 

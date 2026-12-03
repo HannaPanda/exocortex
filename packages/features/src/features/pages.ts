@@ -268,6 +268,14 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     settings: ['ai.imageGenerationEnabled', 'ai.imageModelSlug'],
   }),
   defineFeature({
+    id: 'seitensymbol-vorschlagen',
+    area: 'seiten',
+    since: '2026-12-03',
+    references: ['#351', 'ADR-090'],
+    ui: {},
+    tools: ['exo_page_icon_suggest'],
+  }),
+  defineFeature({
     id: 'titelbild-menue',
     area: 'seiten',
     since: '2026-12-02',

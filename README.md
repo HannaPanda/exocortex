@@ -39,7 +39,8 @@ What is deliberately still missing is listed under
   and removing members takes effect in open browser tabs, not only on the next
   request (ADR-029)
 - arbitrarily nested pages with stable fractional ordering, trash, permanent
-  deletion, page icons and cover images
+  deletion, page icons (suggested from the page's content on request) and
+  cover images
 - real-time collaborative editing (Tiptap + Yjs + Hocuspocus) with presence,
   remote cursors, offline editing and resynchronization
 - a marker on the blocks an agent just changed, naming the agent, stronger when

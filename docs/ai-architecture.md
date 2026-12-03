@@ -1111,6 +1111,24 @@ itself (issue #233), `POST /api/ai/conversations/:id/title-suggestion`.
   cannot apply, and an agent is a model that can name a transcript it reads
   with `exo_chat_read` itself.
 
+## Suggested page symbols
+
+The symbol picker's "Aus dem Inhalt vorschlagen" (issue #351,
+`POST /api/documents/:id/icon/suggestions`, `exo_page_icon_suggest`) follows
+the title suggestion's path: the request waits for the
+`page-icon-suggestion` job, and the model is `ai.compactionModelSlug` or the
+workspace's default. What differs is the bookkeeping: the call is an
+`ai_run` of kind `SUGGESTION`, written once when it is over like a cover's
+`IMAGE` row (ADR-090), paid by the workspace a cover would be paid by. The
+model reads the cover's page context (`readPageAbout`) and nothing else, and
+only an emoji or a name Lucide draws comes back. Nothing is set until the
+person clicks a symbol.
+
+Setting a symbol together with a drawn cover was considered and left out: a
+cover is drawn in the background from a free description, so the symbol would
+change behind the person's back, possibly over one they chose, for a call they
+did not ask for. The picker's one click is the cheaper and clearer path.
+
 ## Vision companions
 
 A companion model is chosen per run, not fixed at the deployment level

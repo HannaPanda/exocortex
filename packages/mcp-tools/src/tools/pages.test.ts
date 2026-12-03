@@ -10,6 +10,7 @@ import { formatPageLink } from './page-render.js';
 import {
   pageCreateTool,
   pageGenerateCoverTool,
+  pageIconSuggestTool,
   pageReadTool,
   pageRenameTool,
   pageResolveLinkTool,
@@ -762,6 +763,38 @@ describe('pageGenerateCoverTool', () => {
       pageGenerateCoverTool.run(client, { documentId: 'doc123456', prompt: 'x' }),
     ).rejects.toThrow();
     expect(calls).toEqual([]);
+  });
+});
+
+describe('pageIconSuggestTool', () => {
+  it('asks the API for symbols and lists them (#351)', async () => {
+    const { client, calls } = createFakeClient({
+      documentId: 'doc123456',
+      suggestion: { outcome: 'suggested', icons: ['🚀', 'lucide:rocket'] },
+    });
+
+    const result = await pageIconSuggestTool.run(client, { documentId: 'doc123456' });
+
+    expect(calls).toEqual([
+      {
+        kind: 'request',
+        method: 'POST',
+        path: '/api/documents/doc123456/icon/suggestions',
+        body: undefined,
+      },
+    ]);
+    expect(result.text).toContain('🚀 lucide:rocket');
+  });
+
+  it('says why nothing came back', async () => {
+    const { client } = createFakeClient({
+      documentId: 'doc123456',
+      suggestion: { outcome: 'failed', reason: 'ai_unavailable' },
+    });
+
+    const result = await pageIconSuggestTool.run(client, { documentId: 'doc123456' });
+
+    expect(result.text).toContain('Kein Vorschlag');
   });
 });
 
