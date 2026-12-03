@@ -9,6 +9,7 @@ import { type CaptureRequest, type CaptureResponse, type Workspace } from '@exoc
 import {
   Alert,
   AlertDescription,
+  AppPage,
   Button,
   Checkbox,
   ErrorState,
@@ -87,7 +88,10 @@ export function ClipForm({ shared }: { shared: SharedContent }) {
   if (workspaces.isError) return <ErrorState onRetry={() => void workspaces.refetch()} />;
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-4 p-6" data-testid="clip-form">
+    // Its own scroll container, because `AppMain` clips (issue #347): with a long
+    // selection in the bookmarklet's small window the save button was below the
+    // fold with no way to reach it.
+    <AppPage maxWidth="max-w-xl" className="flex flex-col gap-4 py-6" data-testid="clip-form">
       <div className="flex flex-col gap-1">
         <h1 className="exocortex-page-title">{isClip ? t('titleClip') : t('titleCapture')}</h1>
         <p className="text-sm text-muted-foreground">{t('intro')}</p>
@@ -135,7 +139,7 @@ export function ClipForm({ shared }: { shared: SharedContent }) {
       <SavedNotice saved={saved} workspaceId={chosen ?? ''} />
 
       {isClip || shared.text !== null ? null : <BookmarkletCard />}
-    </div>
+    </AppPage>
   );
 }
 
@@ -220,6 +224,9 @@ function ClipFields({
         <Textarea
           id="clip-text"
           rows={8}
+          // The field grows with its text, but only so far: past this it
+          // scrolls inside itself, so the save button below stays in view.
+          className="max-h-80 overflow-y-auto"
           value={text}
           placeholder={isClip ? t('selectionPlaceholder') : t('notePlaceholder')}
           data-testid="clip-text"
