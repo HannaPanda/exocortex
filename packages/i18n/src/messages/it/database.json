@@ -76,7 +76,8 @@
     "columns": "Colonne",
     "noProperties": "Ancora nessuna proprietà.",
     "fitAllWidths": "Adatta larghezze colonne al contenuto",
-    "fitAllWidthsHint": "Ogni colonna visibile diventa larga quanto il suo contenuto più ampio."
+    "fitAllWidthsHint": "Ogni colonna visibile diventa larga quanto il suo contenuto più ampio.",
+    "showRowIcons": "Mostra icona prima del nome"
   },
   "filters": {
     "operators": {
@@ -180,7 +181,9 @@
     "rangeEnd": "Fine",
     "relationNotConfigured": "Questa relazione non è configurata.",
     "relationTargetEmpty": "Il database collegato non ha ancora nessuna riga.",
-    "relationLimit": "Vengono mostrate solo le prime {limit} righe."
+    "relationLimit": "Vengono mostrate solo le prime {limit} righe.",
+    "openUrl": "Apri indirizzo in una nuova scheda",
+    "openUrlHint": "Apri {url} in una nuova scheda"
   },
   "files": {
     "zone": "File in «{column}»",

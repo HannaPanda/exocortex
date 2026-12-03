@@ -38,6 +38,11 @@ export function rowHeightOf(view: DatabaseView): DatabaseRowHeight {
   return view.config.rowHeight ?? 'short';
 }
 
+/** Whether the name column shows a row's own icon (issue #348); on unless switched off. */
+export function showRowIconsOf(view: DatabaseView): boolean {
+  return view.config.showRowIcons ?? true;
+}
+
 export function columnWidthOf(view: DatabaseView, key: string): number {
   return view.config.columnWidths?.[key] ?? DATABASE_COLUMN_DEFAULT_WIDTH;
 }

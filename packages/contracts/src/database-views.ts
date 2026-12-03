@@ -508,6 +508,12 @@ const databaseViewConfigFields = {
   ),
   /** TABLE only: row density. */
   rowHeight: databaseRowHeightSchema,
+  /**
+   * TABLE only: whether the name column shows a row page's own icon in front
+   * of its title (issue #348). Only a row that has an icon shows one; the
+   * default icon is never drawn there. On unless a view switches it off.
+   */
+  showRowIcons: z.boolean(),
 } as const;
 
 /** Read shape: defaults fill in what a view stored before a field existed. */
@@ -519,6 +525,7 @@ export const databaseViewConfigSchema = z.object({
   coverPropertyId: databaseViewConfigFields.coverPropertyId.optional(),
   columnWidths: databaseViewConfigFields.columnWidths.default({}),
   rowHeight: databaseViewConfigFields.rowHeight.default('short'),
+  showRowIcons: databaseViewConfigFields.showRowIcons.default(true),
 });
 export type DatabaseViewConfig = z.infer<typeof databaseViewConfigSchema>;
 
@@ -537,6 +544,7 @@ export const databaseViewConfigUpdateSchema = z.object({
   coverPropertyId: databaseViewConfigFields.coverPropertyId.optional(),
   columnWidths: databaseViewConfigFields.columnWidths.optional(),
   rowHeight: databaseViewConfigFields.rowHeight.optional(),
+  showRowIcons: databaseViewConfigFields.showRowIcons.optional(),
 });
 
 export const databaseViewSchema = z.object({

@@ -45,6 +45,7 @@ export function databaseView(config: Partial<DatabaseViewConfig> = {}): Database
       visibleProperties: [],
       columnWidths: {},
       rowHeight: 'short',
+      showRowIcons: true,
       calendarMode: 'MONTH',
       ...config,
     },

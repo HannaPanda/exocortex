@@ -76,7 +76,8 @@
     "columns": "Kolumny",
     "noProperties": "Nie ma jeszcze właściwości.",
     "fitAllWidths": "Dopasuj szerokość kolumn do zawartości",
-    "fitAllWidthsHint": "Każda widoczna kolumna dopasuje szerokość do swojej najszerszej zawartości."
+    "fitAllWidthsHint": "Każda widoczna kolumna dopasuje szerokość do swojej najszerszej zawartości.",
+    "showRowIcons": "Pokaż ikonę przed nazwą"
   },
   "filters": {
     "operators": {
@@ -180,7 +181,9 @@
     "rangeEnd": "Koniec",
     "relationNotConfigured": "Ta relacja nie jest skonfigurowana.",
     "relationTargetEmpty": "Powiązana baza danych nie ma jeszcze wierszy.",
-    "relationLimit": "Dostępnych jest tylko pierwszych {limit} wierszy."
+    "relationLimit": "Dostępnych jest tylko pierwszych {limit} wierszy.",
+    "openUrl": "Otwórz adres w nowej karcie",
+    "openUrlHint": "Otwórz {url} w nowej karcie"
   },
   "files": {
     "zone": "Pliki w „{column}”",

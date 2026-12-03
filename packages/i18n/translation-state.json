@@ -6000,6 +6000,14 @@
       "source": "146bfc6e39ed61f2",
       "output": "211f6bbe2c56c016"
     },
+    "database.cells.openUrl": {
+      "source": "c7d62360132f5403",
+      "output": "a536d83e87286718"
+    },
+    "database.cells.openUrlHint": {
+      "source": "50dddd2b5f4c84aa",
+      "output": "6b1890b0f226a949"
+    },
     "database.cells.personDeleted": {
       "source": "aabfc4ab86d88f45",
       "output": "efb5b201f3c69933"
@@ -7223,6 +7231,10 @@
     "database.viewOptions.rowHeights.tall": {
       "source": "5f9d45fa2f0b9372",
       "output": "0eeb7800d4d0ed63"
+    },
+    "database.viewOptions.showRowIcons": {
+      "source": "7826a3f27039bf2a",
+      "output": "51b3889b6f04586d"
     },
     "database.viewOptions.trigger": {
       "source": "a6d6105cf99c1b52",
@@ -14660,6 +14672,10 @@
       "source": "c93811ef9fc91727",
       "output": "9c92d4a95cab6c32"
     },
+    "features.datenbank-ansichten.details.p5": {
+      "source": "86de6681c1f90f73",
+      "output": "b824deba3970014c"
+    },
     "features.datenbank-ansichten.summary": {
       "source": "8ae9f10ffc140c7f",
       "output": "3f4b6dc7fd08cab6"
@@ -14735,6 +14751,10 @@
     "features.datenbank-eigenschaften.details.p3": {
       "source": "2f255142fe1a8521",
       "output": "89766c873db49bd3"
+    },
+    "features.datenbank-eigenschaften.details.p4": {
+      "source": "bc9f0eb94ffceeea",
+      "output": "57b7beb91d7730a8"
     },
     "features.datenbank-eigenschaften.summary": {
       "source": "d20f87d088be87d2",
@@ -24796,6 +24816,10 @@
       "source": "b97aff60af257695",
       "output": "32cbd522d90c4368"
     },
+    "shell.paletteCommands.database.hideRowIcons": {
+      "source": "40e505a9b3012c81",
+      "output": "2f5d76a00eaf0250"
+    },
     "shell.paletteCommands.database.newRow": {
       "source": "14c24c82f1fd3059",
       "output": "8ea6cab3dcce54fb"
@@ -24820,6 +24844,10 @@
       "source": "dff9287f323ba5d8",
       "output": "f7be12c4e24444f9"
     },
+    "shell.paletteCommands.database.showRowIcons": {
+      "source": "1ddb4f04d93ddc9c",
+      "output": "15972deccc562b80"
+    },
     "shell.paletteCommands.database.showView": {
       "source": "01ae27094d61fa25",
       "output": "71cdc6fd708a4ed2"
@@ -24835,6 +24863,10 @@
     "shell.paletteCommands.database.toggleDescriptionKeywords": {
       "source": "fb41065451221232",
       "output": "d5629e4cdccbce36"
+    },
+    "shell.paletteCommands.database.toggleRowIconsKeywords": {
+      "source": "d66f1b613fe861ff",
+      "output": "f46c9ab4bb8f341d"
     },
     "shell.paletteCommands.favorites.add": {
       "source": "61192ecb61425fe7",
@@ -35066,6 +35098,14 @@
       "source": "146bfc6e39ed61f2",
       "output": "80c93367384b7ed8"
     },
+    "database.cells.openUrl": {
+      "source": "c7d62360132f5403",
+      "output": "f51af4c74d4c74c7"
+    },
+    "database.cells.openUrlHint": {
+      "source": "50dddd2b5f4c84aa",
+      "output": "93aa551ae8d2c222"
+    },
     "database.cells.personDeleted": {
       "source": "aabfc4ab86d88f45",
       "output": "7ae183d2d1b6805c"
@@ -36289,6 +36329,10 @@
     "database.viewOptions.rowHeights.tall": {
       "source": "5f9d45fa2f0b9372",
       "output": "42719229fd62e2d6"
+    },
+    "database.viewOptions.showRowIcons": {
+      "source": "7826a3f27039bf2a",
+      "output": "9c82a12c41fe9ace"
     },
     "database.viewOptions.trigger": {
       "source": "a6d6105cf99c1b52",
@@ -43726,6 +43770,10 @@
       "source": "c93811ef9fc91727",
       "output": "16419ac943e0858f"
     },
+    "features.datenbank-ansichten.details.p5": {
+      "source": "86de6681c1f90f73",
+      "output": "1c2dc9aa58cbd72b"
+    },
     "features.datenbank-ansichten.summary": {
       "source": "8ae9f10ffc140c7f",
       "output": "6647c40e2ee0d9e1"
@@ -43801,6 +43849,10 @@
     "features.datenbank-eigenschaften.details.p3": {
       "source": "2f255142fe1a8521",
       "output": "a0b14527a046a9fe"
+    },
+    "features.datenbank-eigenschaften.details.p4": {
+      "source": "bc9f0eb94ffceeea",
+      "output": "21cd0ef636072420"
     },
     "features.datenbank-eigenschaften.summary": {
       "source": "d20f87d088be87d2",
@@ -53862,6 +53914,10 @@
       "source": "b97aff60af257695",
       "output": "e5b0ed6fc5bee219"
     },
+    "shell.paletteCommands.database.hideRowIcons": {
+      "source": "40e505a9b3012c81",
+      "output": "774e8f94da2cc6d4"
+    },
     "shell.paletteCommands.database.newRow": {
       "source": "14c24c82f1fd3059",
       "output": "9b7592103f494af5"
@@ -53886,6 +53942,10 @@
       "source": "dff9287f323ba5d8",
       "output": "961f777ee7f62656"
     },
+    "shell.paletteCommands.database.showRowIcons": {
+      "source": "1ddb4f04d93ddc9c",
+      "output": "bdd77bf87de99e6c"
+    },
     "shell.paletteCommands.database.showView": {
       "source": "01ae27094d61fa25",
       "output": "6272706044aa2702"
@@ -53901,6 +53961,10 @@
     "shell.paletteCommands.database.toggleDescriptionKeywords": {
       "source": "fb41065451221232",
       "output": "e164c5473d3cf324"
+    },
+    "shell.paletteCommands.database.toggleRowIconsKeywords": {
+      "source": "d66f1b613fe861ff",
+      "output": "72a334b96e99a0be"
     },
     "shell.paletteCommands.favorites.add": {
       "source": "61192ecb61425fe7",
@@ -64132,6 +64196,14 @@
       "source": "146bfc6e39ed61f2",
       "output": "bc4a551b8d01cc6e"
     },
+    "database.cells.openUrl": {
+      "source": "c7d62360132f5403",
+      "output": "ca69e6de548e84df"
+    },
+    "database.cells.openUrlHint": {
+      "source": "50dddd2b5f4c84aa",
+      "output": "59ff6a3c17d93c00"
+    },
     "database.cells.personDeleted": {
       "source": "aabfc4ab86d88f45",
       "output": "8435ac4fada8d050"
@@ -65355,6 +65427,10 @@
     "database.viewOptions.rowHeights.tall": {
       "source": "5f9d45fa2f0b9372",
       "output": "9c3e565aa2f13df5"
+    },
+    "database.viewOptions.showRowIcons": {
+      "source": "7826a3f27039bf2a",
+      "output": "a632843e458292c1"
     },
     "database.viewOptions.trigger": {
       "source": "a6d6105cf99c1b52",
@@ -72792,6 +72868,10 @@
       "source": "c93811ef9fc91727",
       "output": "034c2d8c0197bbf0"
     },
+    "features.datenbank-ansichten.details.p5": {
+      "source": "86de6681c1f90f73",
+      "output": "71dc5d2828e0f0be"
+    },
     "features.datenbank-ansichten.summary": {
       "source": "8ae9f10ffc140c7f",
       "output": "6e92eab8d6e73021"
@@ -72867,6 +72947,10 @@
     "features.datenbank-eigenschaften.details.p3": {
       "source": "2f255142fe1a8521",
       "output": "63ae958081d88b43"
+    },
+    "features.datenbank-eigenschaften.details.p4": {
+      "source": "bc9f0eb94ffceeea",
+      "output": "ce843b07d39d91e3"
     },
     "features.datenbank-eigenschaften.summary": {
       "source": "d20f87d088be87d2",
@@ -82928,6 +83012,10 @@
       "source": "b97aff60af257695",
       "output": "bb2203ccfe587a31"
     },
+    "shell.paletteCommands.database.hideRowIcons": {
+      "source": "40e505a9b3012c81",
+      "output": "e7fb606f873f5a1d"
+    },
     "shell.paletteCommands.database.newRow": {
       "source": "14c24c82f1fd3059",
       "output": "5466843202a8a661"
@@ -82952,6 +83040,10 @@
       "source": "dff9287f323ba5d8",
       "output": "2b2c85d1dfcbe84c"
     },
+    "shell.paletteCommands.database.showRowIcons": {
+      "source": "1ddb4f04d93ddc9c",
+      "output": "47a30dee2bb48cf2"
+    },
     "shell.paletteCommands.database.showView": {
       "source": "01ae27094d61fa25",
       "output": "06cbc8dac3a78662"
@@ -82967,6 +83059,10 @@
     "shell.paletteCommands.database.toggleDescriptionKeywords": {
       "source": "fb41065451221232",
       "output": "b7f4b7b325959ade"
+    },
+    "shell.paletteCommands.database.toggleRowIconsKeywords": {
+      "source": "d66f1b613fe861ff",
+      "output": "997876c7760c8909"
     },
     "shell.paletteCommands.favorites.add": {
       "source": "61192ecb61425fe7",
@@ -93198,6 +93294,14 @@
       "source": "146bfc6e39ed61f2",
       "output": "401102fe759f1e65"
     },
+    "database.cells.openUrl": {
+      "source": "c7d62360132f5403",
+      "output": "62c7f6e3315a9898"
+    },
+    "database.cells.openUrlHint": {
+      "source": "50dddd2b5f4c84aa",
+      "output": "c8b78719e07d1d24"
+    },
     "database.cells.personDeleted": {
       "source": "aabfc4ab86d88f45",
       "output": "7c59260ebea8c460"
@@ -94421,6 +94525,10 @@
     "database.viewOptions.rowHeights.tall": {
       "source": "5f9d45fa2f0b9372",
       "output": "42719229fd62e2d6"
+    },
+    "database.viewOptions.showRowIcons": {
+      "source": "7826a3f27039bf2a",
+      "output": "41ceb25c261128af"
     },
     "database.viewOptions.trigger": {
       "source": "a6d6105cf99c1b52",
@@ -101858,6 +101966,10 @@
       "source": "c93811ef9fc91727",
       "output": "a389fd53032baadd"
     },
+    "features.datenbank-ansichten.details.p5": {
+      "source": "86de6681c1f90f73",
+      "output": "21c02b69ed01d9e4"
+    },
     "features.datenbank-ansichten.summary": {
       "source": "8ae9f10ffc140c7f",
       "output": "9f324433248fa78a"
@@ -101933,6 +102045,10 @@
     "features.datenbank-eigenschaften.details.p3": {
       "source": "2f255142fe1a8521",
       "output": "4119f747a429c5c6"
+    },
+    "features.datenbank-eigenschaften.details.p4": {
+      "source": "bc9f0eb94ffceeea",
+      "output": "06d8548d98a67548"
     },
     "features.datenbank-eigenschaften.summary": {
       "source": "d20f87d088be87d2",
@@ -111994,6 +112110,10 @@
       "source": "b97aff60af257695",
       "output": "28f60dd17af2016b"
     },
+    "shell.paletteCommands.database.hideRowIcons": {
+      "source": "40e505a9b3012c81",
+      "output": "a26a505003e6869c"
+    },
     "shell.paletteCommands.database.newRow": {
       "source": "14c24c82f1fd3059",
       "output": "394608997440d86d"
@@ -112018,6 +112138,10 @@
       "source": "dff9287f323ba5d8",
       "output": "bacb02dae8452d34"
     },
+    "shell.paletteCommands.database.showRowIcons": {
+      "source": "1ddb4f04d93ddc9c",
+      "output": "d37bf8b8fce19a05"
+    },
     "shell.paletteCommands.database.showView": {
       "source": "01ae27094d61fa25",
       "output": "ed11de3f5a866316"
@@ -112033,6 +112157,10 @@
     "shell.paletteCommands.database.toggleDescriptionKeywords": {
       "source": "fb41065451221232",
       "output": "8e262a6fad9071cc"
+    },
+    "shell.paletteCommands.database.toggleRowIconsKeywords": {
+      "source": "d66f1b613fe861ff",
+      "output": "2514dda60558f643"
     },
     "shell.paletteCommands.favorites.add": {
       "source": "61192ecb61425fe7",
@@ -122264,6 +122392,14 @@
       "source": "146bfc6e39ed61f2",
       "output": "b1b9fdd27a363aec"
     },
+    "database.cells.openUrl": {
+      "source": "c7d62360132f5403",
+      "output": "62c07862cb986cf2"
+    },
+    "database.cells.openUrlHint": {
+      "source": "50dddd2b5f4c84aa",
+      "output": "3532188e0beeb3f6"
+    },
     "database.cells.personDeleted": {
       "source": "aabfc4ab86d88f45",
       "output": "c1c1c44a8f9d620c"
@@ -123487,6 +123623,10 @@
     "database.viewOptions.rowHeights.tall": {
       "source": "5f9d45fa2f0b9372",
       "output": "906360eedddf52fc"
+    },
+    "database.viewOptions.showRowIcons": {
+      "source": "7826a3f27039bf2a",
+      "output": "9bf43c06355e5cee"
     },
     "database.viewOptions.trigger": {
       "source": "a6d6105cf99c1b52",
@@ -130924,6 +131064,10 @@
       "source": "c93811ef9fc91727",
       "output": "eecad8c92c43fd49"
     },
+    "features.datenbank-ansichten.details.p5": {
+      "source": "86de6681c1f90f73",
+      "output": "818a916af350fd0c"
+    },
     "features.datenbank-ansichten.summary": {
       "source": "8ae9f10ffc140c7f",
       "output": "0b6ff72e6e20d672"
@@ -130999,6 +131143,10 @@
     "features.datenbank-eigenschaften.details.p3": {
       "source": "2f255142fe1a8521",
       "output": "839dbf3d4ab526e0"
+    },
+    "features.datenbank-eigenschaften.details.p4": {
+      "source": "bc9f0eb94ffceeea",
+      "output": "8b7d30094eb46647"
     },
     "features.datenbank-eigenschaften.summary": {
       "source": "d20f87d088be87d2",
@@ -141060,6 +141208,10 @@
       "source": "b97aff60af257695",
       "output": "9378f87699311185"
     },
+    "shell.paletteCommands.database.hideRowIcons": {
+      "source": "40e505a9b3012c81",
+      "output": "d51a95fca6ada4db"
+    },
     "shell.paletteCommands.database.newRow": {
       "source": "14c24c82f1fd3059",
       "output": "38c1ad85670b873e"
@@ -141084,6 +141236,10 @@
       "source": "dff9287f323ba5d8",
       "output": "e409aaedcecb401f"
     },
+    "shell.paletteCommands.database.showRowIcons": {
+      "source": "1ddb4f04d93ddc9c",
+      "output": "317dc058e7745b99"
+    },
     "shell.paletteCommands.database.showView": {
       "source": "01ae27094d61fa25",
       "output": "2c23e595f3d5c746"
@@ -141099,6 +141255,10 @@
     "shell.paletteCommands.database.toggleDescriptionKeywords": {
       "source": "fb41065451221232",
       "output": "d4bbc0e5828aaa98"
+    },
+    "shell.paletteCommands.database.toggleRowIconsKeywords": {
+      "source": "d66f1b613fe861ff",
+      "output": "4414776bdd3fd6b4"
     },
     "shell.paletteCommands.favorites.add": {
       "source": "61192ecb61425fe7",
@@ -151330,6 +151490,14 @@
       "source": "146bfc6e39ed61f2",
       "output": "51fb11be957f1dd8"
     },
+    "database.cells.openUrl": {
+      "source": "c7d62360132f5403",
+      "output": "5deac6ac8ab3d6b2"
+    },
+    "database.cells.openUrlHint": {
+      "source": "50dddd2b5f4c84aa",
+      "output": "9040c2e219e10992"
+    },
     "database.cells.personDeleted": {
       "source": "aabfc4ab86d88f45",
       "output": "4641d66f5775a962"
@@ -152553,6 +152721,10 @@
     "database.viewOptions.rowHeights.tall": {
       "source": "5f9d45fa2f0b9372",
       "output": "1e15e3959ebf5c83"
+    },
+    "database.viewOptions.showRowIcons": {
+      "source": "7826a3f27039bf2a",
+      "output": "87dd7cccbb302917"
     },
     "database.viewOptions.trigger": {
       "source": "a6d6105cf99c1b52",
@@ -159990,6 +160162,10 @@
       "source": "c93811ef9fc91727",
       "output": "b28c5662524f68b5"
     },
+    "features.datenbank-ansichten.details.p5": {
+      "source": "86de6681c1f90f73",
+      "output": "9ec357c7c7a9817e"
+    },
     "features.datenbank-ansichten.summary": {
       "source": "8ae9f10ffc140c7f",
       "output": "58ddec84bede71c8"
@@ -160065,6 +160241,10 @@
     "features.datenbank-eigenschaften.details.p3": {
       "source": "2f255142fe1a8521",
       "output": "8bbde2984e7ea625"
+    },
+    "features.datenbank-eigenschaften.details.p4": {
+      "source": "bc9f0eb94ffceeea",
+      "output": "2d08e513f8f0b520"
     },
     "features.datenbank-eigenschaften.summary": {
       "source": "d20f87d088be87d2",
@@ -170126,6 +170306,10 @@
       "source": "b97aff60af257695",
       "output": "50c7f135b9028a06"
     },
+    "shell.paletteCommands.database.hideRowIcons": {
+      "source": "40e505a9b3012c81",
+      "output": "c4cc6cb7e62536a1"
+    },
     "shell.paletteCommands.database.newRow": {
       "source": "14c24c82f1fd3059",
       "output": "236862cc13b3e9c5"
@@ -170150,6 +170334,10 @@
       "source": "dff9287f323ba5d8",
       "output": "0231ce49afdb2b10"
     },
+    "shell.paletteCommands.database.showRowIcons": {
+      "source": "1ddb4f04d93ddc9c",
+      "output": "b6478c63268feb61"
+    },
     "shell.paletteCommands.database.showView": {
       "source": "01ae27094d61fa25",
       "output": "6dca09d9b3efbc60"
@@ -170165,6 +170353,10 @@
     "shell.paletteCommands.database.toggleDescriptionKeywords": {
       "source": "fb41065451221232",
       "output": "15f3503a4dbe52e0"
+    },
+    "shell.paletteCommands.database.toggleRowIconsKeywords": {
+      "source": "d66f1b613fe861ff",
+      "output": "ef1ae7c7719ee259"
     },
     "shell.paletteCommands.favorites.add": {
       "source": "61192ecb61425fe7",
@@ -180396,6 +180588,14 @@
       "source": "146bfc6e39ed61f2",
       "output": "ef5471c38af1b737"
     },
+    "database.cells.openUrl": {
+      "source": "c7d62360132f5403",
+      "output": "8a678991fbcaec3c"
+    },
+    "database.cells.openUrlHint": {
+      "source": "50dddd2b5f4c84aa",
+      "output": "8eb7dff6a5dbe81a"
+    },
     "database.cells.personDeleted": {
       "source": "aabfc4ab86d88f45",
       "output": "56a84683d20de2ad"
@@ -181619,6 +181819,10 @@
     "database.viewOptions.rowHeights.tall": {
       "source": "5f9d45fa2f0b9372",
       "output": "42719229fd62e2d6"
+    },
+    "database.viewOptions.showRowIcons": {
+      "source": "7826a3f27039bf2a",
+      "output": "5b4d48069578aa36"
     },
     "database.viewOptions.trigger": {
       "source": "a6d6105cf99c1b52",
@@ -189056,6 +189260,10 @@
       "source": "c93811ef9fc91727",
       "output": "2dd684659d9d28dc"
     },
+    "features.datenbank-ansichten.details.p5": {
+      "source": "86de6681c1f90f73",
+      "output": "3122f25e45cf4657"
+    },
     "features.datenbank-ansichten.summary": {
       "source": "8ae9f10ffc140c7f",
       "output": "5140f6b4e9ae4bc2"
@@ -189131,6 +189339,10 @@
     "features.datenbank-eigenschaften.details.p3": {
       "source": "2f255142fe1a8521",
       "output": "0fbcfe6cc61d17db"
+    },
+    "features.datenbank-eigenschaften.details.p4": {
+      "source": "bc9f0eb94ffceeea",
+      "output": "dd0e7a7f34b314e5"
     },
     "features.datenbank-eigenschaften.summary": {
       "source": "d20f87d088be87d2",
@@ -199192,6 +199404,10 @@
       "source": "b97aff60af257695",
       "output": "2db67e5b272769e9"
     },
+    "shell.paletteCommands.database.hideRowIcons": {
+      "source": "40e505a9b3012c81",
+      "output": "d19819fd04de9167"
+    },
     "shell.paletteCommands.database.newRow": {
       "source": "14c24c82f1fd3059",
       "output": "e6a8ded996cbf4a2"
@@ -199216,6 +199432,10 @@
       "source": "dff9287f323ba5d8",
       "output": "4b25614dc0d53d81"
     },
+    "shell.paletteCommands.database.showRowIcons": {
+      "source": "1ddb4f04d93ddc9c",
+      "output": "01e7b96e651b8232"
+    },
     "shell.paletteCommands.database.showView": {
       "source": "01ae27094d61fa25",
       "output": "50fe6838c6eb486b"
@@ -199231,6 +199451,10 @@
     "shell.paletteCommands.database.toggleDescriptionKeywords": {
       "source": "fb41065451221232",
       "output": "4d150714090e4656"
+    },
+    "shell.paletteCommands.database.toggleRowIconsKeywords": {
+      "source": "d66f1b613fe861ff",
+      "output": "22b7c803950d7ea6"
     },
     "shell.paletteCommands.favorites.add": {
       "source": "61192ecb61425fe7",

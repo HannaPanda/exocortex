@@ -129,7 +129,9 @@ export const databaseViewUpdateTool: AnyToolDefinition = defineTool({
     'config.columnWidths ersetzt die Spaltenbreiten der Tabelle (Pixel, 80 bis 1600, Schlüssel ' +
     'ist die Spalten-id oder "title"); so lassen sich auch alle Spalten auf einmal an ihren ' +
     'Inhalt anpassen, wie es der Knopf im Ansichtsmenü tut. config.visibleProperties legt ' +
-    'fest, welche Spalten in welcher Reihenfolge erscheinen (siehe dort). Was angekommen ist, ' +
+    'fest, welche Spalten in welcher Reihenfolge erscheinen (siehe dort). ' +
+    'config.showRowIcons (Tabelle, Standard true) zeigt das Symbol einer Zeilenseite vor ihrem ' +
+    'Namen, false blendet es in dieser Ansicht aus. Was angekommen ist, ' +
     'zeigt exo_database_view_get im selben Format.',
   inputSchema: databaseViewUpdateInputSchema,
   surfaces: ['mcp', 'ai'],

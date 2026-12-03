@@ -24,6 +24,7 @@ import { databaseFrameOf, findViewTable, fitAllColumnWidths } from './column-fit
 import {
   ROW_HEIGHTS,
   rowHeightOf,
+  showRowIconsOf,
   toggleColumnVisibility,
   visibleTableProperties,
 } from './table-columns';
@@ -35,7 +36,7 @@ interface ViewOptionsMenuProps {
 }
 
 /**
- * Density and column visibility of a table view.
+ * Density, column visibility and the row icons of a table view.
  *
  * Both settings live in `view.config`, so two views of the same database can
  * disagree: a wide working table with every column, and a compact overview
@@ -53,6 +54,7 @@ export function ViewOptionsMenu({ documentId, view, properties }: ViewOptionsMen
   const visibleIds = new Set(visibleTableProperties(view, properties).map((entry) => entry.id));
   const updateColumnWidths = useUpdateDatabaseViewColumnWidths(documentId, view.id);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const rowIconsId = React.useId();
 
   const fitAllWidths = (): void => {
     const table = findViewTable(databaseFrameOf(triggerRef.current), view.id);
@@ -98,6 +100,23 @@ export function ViewOptionsMenu({ documentId, view, properties }: ViewOptionsMen
         >
           <MoveHorizontalIcon /> {t('fitAllWidths')}
         </Button>
+
+        <div className="mt-1 flex items-center gap-2 rounded-sm px-1 py-1 hover:bg-accent">
+          <Checkbox
+            id={rowIconsId}
+            checked={showRowIconsOf(view)}
+            data-testid="show-row-icons"
+            onCheckedChange={(checked) =>
+              updateView.mutate({
+                viewId: view.id,
+                request: { config: { showRowIcons: checked === true } },
+              })
+            }
+          />
+          <Label htmlFor={rowIconsId} className="min-w-0 flex-1 text-sm font-normal">
+            {t('showRowIcons')}
+          </Label>
+        </div>
 
         <p className="px-1 pt-3 pb-1 text-xs font-medium text-muted-foreground">{t('columns')}</p>
         <div className="flex max-h-64 flex-col gap-0.5 overflow-y-auto">

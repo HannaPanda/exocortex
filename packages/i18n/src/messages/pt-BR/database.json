@@ -76,7 +76,8 @@
     "columns": "Colunas",
     "noProperties": "Nenhuma propriedade ainda.",
     "fitAllWidths": "Ajustar larguras das colunas ao conteúdo",
-    "fitAllWidthsHint": "Cada coluna visível fica tão larga quanto o seu conteúdo mais amplo."
+    "fitAllWidthsHint": "Cada coluna visível fica tão larga quanto o seu conteúdo mais amplo.",
+    "showRowIcons": "Mostrar ícone antes do nome"
   },
   "filters": {
     "operators": {
@@ -180,7 +181,9 @@
     "rangeEnd": "Fim",
     "relationNotConfigured": "Esta relação não está configurada.",
     "relationTargetEmpty": "O banco de dados relacionado ainda não tem linhas.",
-    "relationLimit": "Apenas as primeiras {limit} linhas são exibidas."
+    "relationLimit": "Apenas as primeiras {limit} linhas são exibidas.",
+    "openUrl": "Abrir endereço em uma nova aba",
+    "openUrlHint": "Abrir {url} em uma nova aba"
   },
   "files": {
     "zone": "Arquivos em “{column}”",

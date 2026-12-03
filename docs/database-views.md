@@ -259,7 +259,7 @@ order until the drop: moving the captured grip's node would end the drag.
 
 ## Table density and column layout
 
-Three fields in `view.config` describe how a TABLE view lays itself out, all
+Four fields in `view.config` describe how a TABLE view lays itself out, all
 edited through the "Ansicht" popover (`view-options-menu.tsx`) or the resize
 handles in the header, all read through
 `apps/web/src/components/database/table-columns.ts`:
@@ -269,6 +269,7 @@ handles in the header, all read through
 | `columnWidths`      | Width per property id in CSS pixels, plus the reserved key `title` for the row-title column (a row's title lives on the `Document`, so it has no property id). Missing key means `DATABASE_COLUMN_DEFAULT_WIDTH`. |
 | `rowHeight`         | `short`/`medium`/`tall` = 1/3/6 lines per cell. A clamp, never a data limit: the full value is always reachable in the cell overlay and in the row's page header (also in the side panel).                        |
 | `visibleProperties` | Which columns are shown, and in which order. A property **missing** from the list counts as visible, so a newly created property appears without the view having to be updated.                                   |
+| `showRowIcons`      | Whether the name column draws a row page's own icon in front of its title (issue #348). Default `true`; a row without an icon of its own shows none, never the default page icon. Also a palette command.         |
 
 Each `visibleProperties` entry is `{ propertyId, visible, orderKey }`, and
 `orderKey` is compared as a plain string. The browser always rewrites the
@@ -342,6 +343,18 @@ edges, so at 150 % zoom a line drawn as a box came out twice as thick as its
 neighbours. The pinned title cell is opaque in every state, hover and an open
 cell menu included, with the row's tint mixed into the page colour, because
 the columns scroll underneath it.
+
+## Opening a URL cell (issue #348)
+
+A URL cell (`UrlCell` in `text-cells.tsx`) is the ordinary text cell plus a
+small button beside it that opens the value in a new tab, as an `<a>` with
+`target="_blank"` and `rel="noopener noreferrer"`. The value stays the
+editing button, so a click into the cell edits, in the table, in a row's page
+header and in the side panel alike. Which values get a button is
+`openableUrl` (`url-cell.ts`): http and https only, a bare host such as
+`example.org/x` read as https, every other scheme (`javascript:`, `data:`,
+`file:`, `mailto:` ...) no button at all. The value is free text an agent may
+have written, so the check is on the click target, not on what is stored.
 
 ## Describing a column and the database (issue #341)
 

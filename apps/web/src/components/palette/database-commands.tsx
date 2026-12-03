@@ -15,9 +15,11 @@ import { type DatabaseView, type DatabaseViewType } from '@exocortex/contracts';
 
 import { findViewTable, fitAllColumnWidths } from '@/components/database/column-fit';
 import { type DatabaseDescriptionState } from '@/components/database/database-description';
+import { showRowIconsOf } from '@/components/database/table-columns';
 import {
   useCreateDatabaseRow,
   useCreateDatabaseView,
+  useUpdateDatabaseView,
   useUpdateDatabaseViewColumnWidths,
 } from '@/lib/api/database-queries';
 
@@ -31,7 +33,8 @@ const NONE: readonly PaletteCommand[] = [];
 /**
  * What the palette offers on an open database (issue #148): a new row,
  * "Neue Ansicht → Board", "Ansicht wechseln → <name>", and on a table view
- * "Spaltenbreiten an Inhalt anpassen" (issue #333).
+ * "Spaltenbreiten an Inhalt anpassen" (issue #333) and the row icons in the
+ * name column switched on or off (issue #348).
  *
  * Only for the database that is the page. An embedded one is a block inside
  * somebody's text, and a page with three of them would offer three "Neue
@@ -61,11 +64,13 @@ export function useDatabaseCommands({
   const createRow = useCreateDatabaseRow(documentId);
   const createView = useCreateDatabaseView(documentId);
   const updateColumnWidths = useUpdateDatabaseViewColumnWidths(documentId, activeViewId ?? '');
+  const updateView = useUpdateDatabaseView(documentId);
   const latest = useLatest({
     createRow,
     createView,
     onSelectView,
     updateColumnWidths,
+    updateView,
     description,
   });
   const descriptionWritten = description.description !== null;
@@ -167,6 +172,19 @@ export function useDatabaseCommands({
             fitAllColumnWidths(table, active.config.columnWidths ?? {}),
           );
         },
+      });
+      const iconsShown = showRowIconsOf(active);
+      list.push({
+        id: 'database-toggle-row-icons',
+        group: 'page',
+        label: iconsShown ? t('hideRowIcons') : t('showRowIcons'),
+        icon: iconsShown ? <EyeOffIcon className={ICON} /> : <EyeIcon className={ICON} />,
+        keywords: keywordsOf(t('toggleRowIconsKeywords')),
+        run: () =>
+          latest.current.updateView.mutate({
+            viewId: active.id,
+            request: { config: { showRowIcons: !iconsShown } },
+          }),
       });
     }
     return list;

@@ -76,7 +76,8 @@
     "columns": "Kolommen",
     "noProperties": "Nog geen eigenschappen.",
     "fitAllWidths": "Kolombreedtes aanpassen aan inhoud",
-    "fitAllWidthsHint": "Elke zichtbare kolom wordt zo breed als de breedste inhoud."
+    "fitAllWidthsHint": "Elke zichtbare kolom wordt zo breed als de breedste inhoud.",
+    "showRowIcons": "Pictogram voor de naam tonen"
   },
   "filters": {
     "operators": {
@@ -180,7 +181,9 @@
     "rangeEnd": "Einde",
     "relationNotConfigured": "Deze koppeling is niet ingesteld.",
     "relationTargetEmpty": "De gekoppelde database heeft nog geen rijen.",
-    "relationLimit": "Alleen de eerste {limit} rijen worden getoond."
+    "relationLimit": "Alleen de eerste {limit} rijen worden getoond.",
+    "openUrl": "Adres in nieuw tabblad openen",
+    "openUrlHint": "{url} in nieuw tabblad openen"
   },
   "files": {
     "zone": "Bestanden in „{column}”",

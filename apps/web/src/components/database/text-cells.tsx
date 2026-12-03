@@ -1,12 +1,22 @@
 'use client';
 
+import { ExternalLinkIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import { cn, Input, Popover, PopoverContent, PopoverTrigger, Textarea } from '@exocortex/ui';
+import {
+  Button,
+  cn,
+  Input,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Textarea,
+} from '@exocortex/ui';
 
 import { type CellValue, type PropertyCellProps } from './cells';
 import { ROW_HEIGHT_LINE_CLAMP } from './table-columns';
+import { openableUrl } from './url-cell';
 
 /**
  * The cells whose value is typed as text: free text, URL, e-mail, phone and
@@ -157,6 +167,11 @@ function ExpandableTextCell({
 }
 
 export function TextCell(props: PropertyCellProps) {
+  if (props.property.type === 'URL') return <UrlCell {...props} />;
+  return <PlainTextCell {...props} />;
+}
+
+function PlainTextCell(props: PropertyCellProps) {
   // URL, E-Mail and phone numbers are single-line by nature; only TEXT gets a
   // textarea, so a newline never sneaks into a mailto: link.
   const isFreeText = props.property.type === 'TEXT';
@@ -169,6 +184,39 @@ export function TextCell(props: PropertyCellProps) {
       }
       format={(value) => (typeof value === 'string' ? value : '')}
     />
+  );
+}
+
+/**
+ * A URL value with a button beside it that opens the address in a new tab
+ * (issue #348). The value itself stays the editing button every text cell
+ * is, so a click into the cell still edits; following the link is the
+ * separate, smaller target, which is what Stefan asked for over a clickable
+ * text. Only http(s) gets a button (`openableUrl`), and the tab opens without
+ * an opener or a referrer.
+ */
+function UrlCell(props: PropertyCellProps) {
+  const t = useTranslations('database.cells');
+  const href = openableUrl(props.value);
+  return (
+    <div className="flex w-full items-start">
+      <div className="min-w-0 flex-1">
+        <PlainTextCell {...props} />
+      </div>
+      {href === null ? null : (
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          className="mt-0.5 mr-0.5 shrink-0 text-muted-foreground hover:text-foreground"
+          aria-label={t('openUrl')}
+          title={t('openUrlHint', { url: href })}
+          data-testid="cell-open-url"
+          render={<a href={href} target="_blank" rel="noopener noreferrer" />}
+        >
+          <ExternalLinkIcon />
+        </Button>
+      )}
+    </div>
   );
 }
 

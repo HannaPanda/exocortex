@@ -76,7 +76,8 @@
     "columns": "Spalten",
     "noProperties": "Noch keine Eigenschaften.",
     "fitAllWidths": "Spaltenbreiten an Inhalt anpassen",
-    "fitAllWidthsHint": "Jede sichtbare Spalte wird so breit wie ihr breitester Inhalt."
+    "fitAllWidthsHint": "Jede sichtbare Spalte wird so breit wie ihr breitester Inhalt.",
+    "showRowIcons": "Symbol vor dem Namen zeigen"
   },
   "filters": {
     "operators": {
@@ -180,7 +181,9 @@
     "rangeEnd": "Ende",
     "relationNotConfigured": "Diese Verknüpfung ist nicht eingerichtet.",
     "relationTargetEmpty": "Die verknüpfte Datenbank hat noch keine Zeilen.",
-    "relationLimit": "Nur die ersten {limit} Zeilen werden angeboten."
+    "relationLimit": "Nur die ersten {limit} Zeilen werden angeboten.",
+    "openUrl": "Adresse in neuem Tab öffnen",
+    "openUrlHint": "{url} in neuem Tab öffnen"
   },
   "files": {
     "zone": "Dateien in „{column}“",

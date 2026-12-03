@@ -30,6 +30,7 @@ import {
   TableRow,
 } from '@exocortex/ui';
 
+import { DocumentIcon } from '@/components/document/document-icon';
 import {
   useCreateDatabaseRow,
   useDatabaseRows,
@@ -59,6 +60,7 @@ import {
   columnWidthOf,
   ROW_HEIGHT_LINE_CLAMP,
   rowHeightOf,
+  showRowIconsOf,
   visibleTableProperties,
 } from './table-columns';
 import { useRowActions } from './use-row-actions';
@@ -167,6 +169,7 @@ export function TableView({
   });
 
   const rowHeight = rowHeightOf(view);
+  const showRowIcons = showRowIconsOf(view);
   const columns = visibleTableProperties(view, properties);
   const propertyNames = React.useMemo(
     () => properties.map((property) => property.name),
@@ -343,6 +346,16 @@ export function TableView({
                       onToggle={(range) => rowActions.toggleRow(row.document.id, range)}
                       actions={rowActions.actionsFor(row)}
                     />
+                    {showRowIcons && row.document.icon !== null ? (
+                      // Same box height as one line of the title, so the icon
+                      // sits on the first line however many lines wrap below.
+                      <DocumentIcon
+                        icon={row.document.icon}
+                        iconColor={row.document.iconColor}
+                        type={row.document.type}
+                        className="h-5 text-muted-foreground"
+                      />
+                    ) : null}
                     <Link
                       href={hrefs.href(workspaceId, row.document.id, row.document.type)}
                       title={row.document.title}

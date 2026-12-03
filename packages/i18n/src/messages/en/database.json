@@ -76,7 +76,8 @@
     "columns": "Columns",
     "noProperties": "No properties yet.",
     "fitAllWidths": "Fit column widths to content",
-    "fitAllWidthsHint": "Every visible column becomes as wide as its widest content."
+    "fitAllWidthsHint": "Every visible column becomes as wide as its widest content.",
+    "showRowIcons": "Show icon before name"
   },
   "filters": {
     "operators": {
@@ -180,7 +181,9 @@
     "rangeEnd": "End",
     "relationNotConfigured": "This relation is not configured.",
     "relationTargetEmpty": "The related database has no rows yet.",
-    "relationLimit": "Only the first {limit} rows are shown."
+    "relationLimit": "Only the first {limit} rows are shown.",
+    "openUrl": "Open link in new tab",
+    "openUrlHint": "Open {url} in new tab"
   },
   "files": {
     "zone": "Files in “{column}”",
