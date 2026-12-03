@@ -34,6 +34,18 @@
       "done": "completada"
     }
   },
+  "pictures": {
+    "title": "{count, plural, one {Imagen generada} many {Imágenes generadas} other {Imágenes generadas}}",
+    "open": "Ver {name} en grande",
+    "download": "Descargar",
+    "insert": "En la página",
+    "alt": "Imagen generada",
+    "insertIntoPage": "Insertar imagen en el cursor en la página abierta",
+    "inserted": "Insertada",
+    "insertReadOnly": "Esta página es de solo lectura.",
+    "insertNoText": "Esta página no tiene texto donde quepa una imagen.",
+    "insertFailed": "No se ha podido insertar la imagen en la página."
+  },
   "message": {
     "superseded": "Ya no forma parte del contexto.",
     "summary": "Resumen",

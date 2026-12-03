@@ -3160,6 +3160,46 @@
       "source": "cda04dfa193a7a63",
       "output": "c438e7b5614b9a84"
     },
+    "ai.pictures.alt": {
+      "source": "1b66fa7a3f306c55",
+      "output": "df37e04fda71344a"
+    },
+    "ai.pictures.download": {
+      "source": "b3025b16bfa6b124",
+      "output": "d6eafe8235910042"
+    },
+    "ai.pictures.insert": {
+      "source": "9c4e45dbf98c6cfb",
+      "output": "510259a02df638d7"
+    },
+    "ai.pictures.insertFailed": {
+      "source": "9e243a76aa7c1e90",
+      "output": "8f780b8d5cacef27"
+    },
+    "ai.pictures.insertIntoPage": {
+      "source": "24a037ccfb5127c8",
+      "output": "12662755eaf68cb6"
+    },
+    "ai.pictures.insertNoText": {
+      "source": "12690e584beb9ea0",
+      "output": "513364b78bd097a7"
+    },
+    "ai.pictures.insertReadOnly": {
+      "source": "2cc3e50a013f90d5",
+      "output": "5d41ac714b5b9373"
+    },
+    "ai.pictures.inserted": {
+      "source": "a0a8859cc202ae2e",
+      "output": "5bf6cf33998dba8c"
+    },
+    "ai.pictures.open": {
+      "source": "1a8ba962bbfddcc0",
+      "output": "a9d893904aa9e509"
+    },
+    "ai.pictures.title": {
+      "source": "25f91eed5f634e30",
+      "output": "9debb574466ec155"
+    },
     "ai.reader.archived": {
       "source": "6daf357f6235d9ad",
       "output": "dd9e881230ebf6e0"
@@ -11708,6 +11748,10 @@
       "source": "c0aaddcf26d0fbf5",
       "output": "d141ff3987523642"
     },
+    "errors.codes.ai_image_target_required": {
+      "source": "95fe504045d9696f",
+      "output": "1b16b44af3e5ca0a"
+    },
     "errors.codes.ai_image_unavailable": {
       "source": "393d9985c51d93b0",
       "output": "7f74d28895bda352"
@@ -14279,6 +14323,30 @@
     "features.bilder-bearbeiten.where": {
       "source": "847d2e8f5dd245f8",
       "output": "f01a462054538118"
+    },
+    "features.bilder-erzeugen-im-chat.details.p1": {
+      "source": "e6a4136a0cc3936c",
+      "output": "cadeedeb6a62582d"
+    },
+    "features.bilder-erzeugen-im-chat.details.p2": {
+      "source": "acee7a57cd2a8aa7",
+      "output": "40676322ce35dfdc"
+    },
+    "features.bilder-erzeugen-im-chat.details.p3": {
+      "source": "f2af28090711c11a",
+      "output": "dccbeceaf0ae8ca9"
+    },
+    "features.bilder-erzeugen-im-chat.summary": {
+      "source": "2f9e52f8c5d3e4f7",
+      "output": "3e81f0a8bb4d2ed8"
+    },
+    "features.bilder-erzeugen-im-chat.title": {
+      "source": "55d30ec2d5576d10",
+      "output": "60bbe6f13ef167e0"
+    },
+    "features.bilder-erzeugen-im-chat.where": {
+      "source": "9607aad03877796e",
+      "output": "1a3d0a2befd7664d"
     },
     "features.bilder-gestalten.details.p1": {
       "source": "53a557bf1f5cc880",
@@ -32322,6 +32390,46 @@
       "source": "cda04dfa193a7a63",
       "output": "1408d7b3e09f9114"
     },
+    "ai.pictures.alt": {
+      "source": "1b66fa7a3f306c55",
+      "output": "fede7e138ffdddbd"
+    },
+    "ai.pictures.download": {
+      "source": "b3025b16bfa6b124",
+      "output": "ed3d9c907370d711"
+    },
+    "ai.pictures.insert": {
+      "source": "9c4e45dbf98c6cfb",
+      "output": "a616a441291e9166"
+    },
+    "ai.pictures.insertFailed": {
+      "source": "9e243a76aa7c1e90",
+      "output": "44b0e289c3568492"
+    },
+    "ai.pictures.insertIntoPage": {
+      "source": "24a037ccfb5127c8",
+      "output": "a8bd32d919c1025d"
+    },
+    "ai.pictures.insertNoText": {
+      "source": "12690e584beb9ea0",
+      "output": "aac0984db9618c4c"
+    },
+    "ai.pictures.insertReadOnly": {
+      "source": "2cc3e50a013f90d5",
+      "output": "82ef50c6cd0f58df"
+    },
+    "ai.pictures.inserted": {
+      "source": "a0a8859cc202ae2e",
+      "output": "1d41ba9e1835a652"
+    },
+    "ai.pictures.open": {
+      "source": "1a8ba962bbfddcc0",
+      "output": "d352e766dfe365b4"
+    },
+    "ai.pictures.title": {
+      "source": "25f91eed5f634e30",
+      "output": "41f3ed094a378e3f"
+    },
     "ai.reader.archived": {
       "source": "6daf357f6235d9ad",
       "output": "d25388373c2413d4"
@@ -40870,6 +40978,10 @@
       "source": "c0aaddcf26d0fbf5",
       "output": "151620cadbb957cf"
     },
+    "errors.codes.ai_image_target_required": {
+      "source": "95fe504045d9696f",
+      "output": "f267bf532709e746"
+    },
     "errors.codes.ai_image_unavailable": {
       "source": "393d9985c51d93b0",
       "output": "29584758659ee599"
@@ -43441,6 +43553,30 @@
     "features.bilder-bearbeiten.where": {
       "source": "847d2e8f5dd245f8",
       "output": "3df84fb5abc9f1af"
+    },
+    "features.bilder-erzeugen-im-chat.details.p1": {
+      "source": "e6a4136a0cc3936c",
+      "output": "ad92f4502a91d583"
+    },
+    "features.bilder-erzeugen-im-chat.details.p2": {
+      "source": "acee7a57cd2a8aa7",
+      "output": "67606aa9b9b65d22"
+    },
+    "features.bilder-erzeugen-im-chat.details.p3": {
+      "source": "f2af28090711c11a",
+      "output": "d9e8d74efe06f176"
+    },
+    "features.bilder-erzeugen-im-chat.summary": {
+      "source": "2f9e52f8c5d3e4f7",
+      "output": "4edfd28b18e83f67"
+    },
+    "features.bilder-erzeugen-im-chat.title": {
+      "source": "55d30ec2d5576d10",
+      "output": "837999436221f18c"
+    },
+    "features.bilder-erzeugen-im-chat.where": {
+      "source": "9607aad03877796e",
+      "output": "d81254105d00be47"
     },
     "features.bilder-gestalten.details.p1": {
       "source": "53a557bf1f5cc880",
@@ -61484,6 +61620,46 @@
       "source": "cda04dfa193a7a63",
       "output": "70357cf116a1aa4d"
     },
+    "ai.pictures.alt": {
+      "source": "1b66fa7a3f306c55",
+      "output": "40c233eeee9409dc"
+    },
+    "ai.pictures.download": {
+      "source": "b3025b16bfa6b124",
+      "output": "cdaaab442d264a76"
+    },
+    "ai.pictures.insert": {
+      "source": "9c4e45dbf98c6cfb",
+      "output": "49701478006facb1"
+    },
+    "ai.pictures.insertFailed": {
+      "source": "9e243a76aa7c1e90",
+      "output": "6fda1e6619eb5e89"
+    },
+    "ai.pictures.insertIntoPage": {
+      "source": "24a037ccfb5127c8",
+      "output": "21baf112f3575274"
+    },
+    "ai.pictures.insertNoText": {
+      "source": "12690e584beb9ea0",
+      "output": "89a7259cc6327a22"
+    },
+    "ai.pictures.insertReadOnly": {
+      "source": "2cc3e50a013f90d5",
+      "output": "cb73b6c986026be7"
+    },
+    "ai.pictures.inserted": {
+      "source": "a0a8859cc202ae2e",
+      "output": "5af5d72d185e6e73"
+    },
+    "ai.pictures.open": {
+      "source": "1a8ba962bbfddcc0",
+      "output": "9975d4c5d0125743"
+    },
+    "ai.pictures.title": {
+      "source": "25f91eed5f634e30",
+      "output": "1e3f82926dd485cb"
+    },
     "ai.reader.archived": {
       "source": "6daf357f6235d9ad",
       "output": "fb834a1cee125186"
@@ -70032,6 +70208,10 @@
       "source": "c0aaddcf26d0fbf5",
       "output": "2039d987e18d178c"
     },
+    "errors.codes.ai_image_target_required": {
+      "source": "95fe504045d9696f",
+      "output": "642e184267568970"
+    },
     "errors.codes.ai_image_unavailable": {
       "source": "393d9985c51d93b0",
       "output": "92411cdc9666a2d5"
@@ -72603,6 +72783,30 @@
     "features.bilder-bearbeiten.where": {
       "source": "847d2e8f5dd245f8",
       "output": "78de5b0af8db1a3b"
+    },
+    "features.bilder-erzeugen-im-chat.details.p1": {
+      "source": "e6a4136a0cc3936c",
+      "output": "7eacd2a89a491f4b"
+    },
+    "features.bilder-erzeugen-im-chat.details.p2": {
+      "source": "acee7a57cd2a8aa7",
+      "output": "f223290346817fb3"
+    },
+    "features.bilder-erzeugen-im-chat.details.p3": {
+      "source": "f2af28090711c11a",
+      "output": "5ab0d8b8b0d8205f"
+    },
+    "features.bilder-erzeugen-im-chat.summary": {
+      "source": "2f9e52f8c5d3e4f7",
+      "output": "27f2d922f813f8ef"
+    },
+    "features.bilder-erzeugen-im-chat.title": {
+      "source": "55d30ec2d5576d10",
+      "output": "331d4305a0e91572"
+    },
+    "features.bilder-erzeugen-im-chat.where": {
+      "source": "9607aad03877796e",
+      "output": "e799e342866900d4"
     },
     "features.bilder-gestalten.details.p1": {
       "source": "53a557bf1f5cc880",
@@ -90646,6 +90850,46 @@
       "source": "cda04dfa193a7a63",
       "output": "e484365b81ed1874"
     },
+    "ai.pictures.alt": {
+      "source": "1b66fa7a3f306c55",
+      "output": "478db1e8ac986aae"
+    },
+    "ai.pictures.download": {
+      "source": "b3025b16bfa6b124",
+      "output": "723d32f77a1d7e1d"
+    },
+    "ai.pictures.insert": {
+      "source": "9c4e45dbf98c6cfb",
+      "output": "941857785c630b67"
+    },
+    "ai.pictures.insertFailed": {
+      "source": "9e243a76aa7c1e90",
+      "output": "73d65e18c875c58d"
+    },
+    "ai.pictures.insertIntoPage": {
+      "source": "24a037ccfb5127c8",
+      "output": "5e9f41e59ae08f4b"
+    },
+    "ai.pictures.insertNoText": {
+      "source": "12690e584beb9ea0",
+      "output": "cba1da1b8b1ca439"
+    },
+    "ai.pictures.insertReadOnly": {
+      "source": "2cc3e50a013f90d5",
+      "output": "e364d3cf79bd03ba"
+    },
+    "ai.pictures.inserted": {
+      "source": "a0a8859cc202ae2e",
+      "output": "806c38045d219bc1"
+    },
+    "ai.pictures.open": {
+      "source": "1a8ba962bbfddcc0",
+      "output": "c61c3f5be5d90945"
+    },
+    "ai.pictures.title": {
+      "source": "25f91eed5f634e30",
+      "output": "787c39f571e1dc68"
+    },
     "ai.reader.archived": {
       "source": "6daf357f6235d9ad",
       "output": "85e475670cc12c94"
@@ -99194,6 +99438,10 @@
       "source": "c0aaddcf26d0fbf5",
       "output": "d5e09b13e9909659"
     },
+    "errors.codes.ai_image_target_required": {
+      "source": "95fe504045d9696f",
+      "output": "fda132edc677d0c6"
+    },
     "errors.codes.ai_image_unavailable": {
       "source": "393d9985c51d93b0",
       "output": "80064984f1de552a"
@@ -101765,6 +102013,30 @@
     "features.bilder-bearbeiten.where": {
       "source": "847d2e8f5dd245f8",
       "output": "6a4c68aae5aed2a6"
+    },
+    "features.bilder-erzeugen-im-chat.details.p1": {
+      "source": "e6a4136a0cc3936c",
+      "output": "059a85fcd670a066"
+    },
+    "features.bilder-erzeugen-im-chat.details.p2": {
+      "source": "acee7a57cd2a8aa7",
+      "output": "57007af9d7d56527"
+    },
+    "features.bilder-erzeugen-im-chat.details.p3": {
+      "source": "f2af28090711c11a",
+      "output": "f17efcc623e5bc26"
+    },
+    "features.bilder-erzeugen-im-chat.summary": {
+      "source": "2f9e52f8c5d3e4f7",
+      "output": "750995246a525078"
+    },
+    "features.bilder-erzeugen-im-chat.title": {
+      "source": "55d30ec2d5576d10",
+      "output": "7c72c7b14cc36c2f"
+    },
+    "features.bilder-erzeugen-im-chat.where": {
+      "source": "9607aad03877796e",
+      "output": "002225b7b4a014c8"
     },
     "features.bilder-gestalten.details.p1": {
       "source": "53a557bf1f5cc880",
@@ -119808,6 +120080,46 @@
       "source": "cda04dfa193a7a63",
       "output": "7ee5ff589f2a92aa"
     },
+    "ai.pictures.alt": {
+      "source": "1b66fa7a3f306c55",
+      "output": "73f027e5706e1550"
+    },
+    "ai.pictures.download": {
+      "source": "b3025b16bfa6b124",
+      "output": "3058e748290b6d3f"
+    },
+    "ai.pictures.insert": {
+      "source": "9c4e45dbf98c6cfb",
+      "output": "0a65400d41264c91"
+    },
+    "ai.pictures.insertFailed": {
+      "source": "9e243a76aa7c1e90",
+      "output": "6f8b418f324133e2"
+    },
+    "ai.pictures.insertIntoPage": {
+      "source": "24a037ccfb5127c8",
+      "output": "ea95782d192ca2ab"
+    },
+    "ai.pictures.insertNoText": {
+      "source": "12690e584beb9ea0",
+      "output": "eba93fe0042117c5"
+    },
+    "ai.pictures.insertReadOnly": {
+      "source": "2cc3e50a013f90d5",
+      "output": "349efe0a12fb6f9c"
+    },
+    "ai.pictures.inserted": {
+      "source": "a0a8859cc202ae2e",
+      "output": "6b24273838f24bd6"
+    },
+    "ai.pictures.open": {
+      "source": "1a8ba962bbfddcc0",
+      "output": "6fd19b203b1c2865"
+    },
+    "ai.pictures.title": {
+      "source": "25f91eed5f634e30",
+      "output": "fc09b1c8a8dcc266"
+    },
     "ai.reader.archived": {
       "source": "6daf357f6235d9ad",
       "output": "455a150f59425d98"
@@ -128356,6 +128668,10 @@
       "source": "c0aaddcf26d0fbf5",
       "output": "bbc6481024348f6b"
     },
+    "errors.codes.ai_image_target_required": {
+      "source": "95fe504045d9696f",
+      "output": "3a709a805218df0a"
+    },
     "errors.codes.ai_image_unavailable": {
       "source": "393d9985c51d93b0",
       "output": "1f194176ce74995e"
@@ -130927,6 +131243,30 @@
     "features.bilder-bearbeiten.where": {
       "source": "847d2e8f5dd245f8",
       "output": "d5d05dd2f459bf85"
+    },
+    "features.bilder-erzeugen-im-chat.details.p1": {
+      "source": "e6a4136a0cc3936c",
+      "output": "49e9ec6f48ace1e2"
+    },
+    "features.bilder-erzeugen-im-chat.details.p2": {
+      "source": "acee7a57cd2a8aa7",
+      "output": "6cf4c1ffdaac2bbc"
+    },
+    "features.bilder-erzeugen-im-chat.details.p3": {
+      "source": "f2af28090711c11a",
+      "output": "b6e0627393b8889f"
+    },
+    "features.bilder-erzeugen-im-chat.summary": {
+      "source": "2f9e52f8c5d3e4f7",
+      "output": "761f614230bbea82"
+    },
+    "features.bilder-erzeugen-im-chat.title": {
+      "source": "55d30ec2d5576d10",
+      "output": "630a1f5baccaccc4"
+    },
+    "features.bilder-erzeugen-im-chat.where": {
+      "source": "9607aad03877796e",
+      "output": "48ca2d1f819e6281"
     },
     "features.bilder-gestalten.details.p1": {
       "source": "53a557bf1f5cc880",
@@ -148970,6 +149310,46 @@
       "source": "cda04dfa193a7a63",
       "output": "431a4bf48290ba1b"
     },
+    "ai.pictures.alt": {
+      "source": "1b66fa7a3f306c55",
+      "output": "70eedeb805c5e779"
+    },
+    "ai.pictures.download": {
+      "source": "b3025b16bfa6b124",
+      "output": "7d189330dadca33e"
+    },
+    "ai.pictures.insert": {
+      "source": "9c4e45dbf98c6cfb",
+      "output": "21e7f92b021be704"
+    },
+    "ai.pictures.insertFailed": {
+      "source": "9e243a76aa7c1e90",
+      "output": "d40104cc824ac85e"
+    },
+    "ai.pictures.insertIntoPage": {
+      "source": "24a037ccfb5127c8",
+      "output": "4b8f4270d2a8702c"
+    },
+    "ai.pictures.insertNoText": {
+      "source": "12690e584beb9ea0",
+      "output": "c1661d9a969b46e8"
+    },
+    "ai.pictures.insertReadOnly": {
+      "source": "2cc3e50a013f90d5",
+      "output": "b6943fbc037e30b8"
+    },
+    "ai.pictures.inserted": {
+      "source": "a0a8859cc202ae2e",
+      "output": "1e4b279aab7e5198"
+    },
+    "ai.pictures.open": {
+      "source": "1a8ba962bbfddcc0",
+      "output": "73dea870cb9a5825"
+    },
+    "ai.pictures.title": {
+      "source": "25f91eed5f634e30",
+      "output": "9f5636b29c14f442"
+    },
     "ai.reader.archived": {
       "source": "6daf357f6235d9ad",
       "output": "fc4729795d723c32"
@@ -157518,6 +157898,10 @@
       "source": "c0aaddcf26d0fbf5",
       "output": "da25e5e887617731"
     },
+    "errors.codes.ai_image_target_required": {
+      "source": "95fe504045d9696f",
+      "output": "ece67f861a4b6a40"
+    },
     "errors.codes.ai_image_unavailable": {
       "source": "393d9985c51d93b0",
       "output": "f7c65d241f08fe01"
@@ -160089,6 +160473,30 @@
     "features.bilder-bearbeiten.where": {
       "source": "847d2e8f5dd245f8",
       "output": "2f7441d1b0949ddb"
+    },
+    "features.bilder-erzeugen-im-chat.details.p1": {
+      "source": "e6a4136a0cc3936c",
+      "output": "35ed9ab22795a86f"
+    },
+    "features.bilder-erzeugen-im-chat.details.p2": {
+      "source": "acee7a57cd2a8aa7",
+      "output": "5c627d71a214063a"
+    },
+    "features.bilder-erzeugen-im-chat.details.p3": {
+      "source": "f2af28090711c11a",
+      "output": "543e809046e1f56d"
+    },
+    "features.bilder-erzeugen-im-chat.summary": {
+      "source": "2f9e52f8c5d3e4f7",
+      "output": "57480f671054ecd9"
+    },
+    "features.bilder-erzeugen-im-chat.title": {
+      "source": "55d30ec2d5576d10",
+      "output": "1fe39fa4cdf4deb4"
+    },
+    "features.bilder-erzeugen-im-chat.where": {
+      "source": "9607aad03877796e",
+      "output": "c03e62af4a13b734"
     },
     "features.bilder-gestalten.details.p1": {
       "source": "53a557bf1f5cc880",
@@ -178132,6 +178540,46 @@
       "source": "cda04dfa193a7a63",
       "output": "cb01032c81b8f258"
     },
+    "ai.pictures.alt": {
+      "source": "1b66fa7a3f306c55",
+      "output": "16305592a3723daa"
+    },
+    "ai.pictures.download": {
+      "source": "b3025b16bfa6b124",
+      "output": "b45ae836a031074e"
+    },
+    "ai.pictures.insert": {
+      "source": "9c4e45dbf98c6cfb",
+      "output": "b503200d8cf7e80f"
+    },
+    "ai.pictures.insertFailed": {
+      "source": "9e243a76aa7c1e90",
+      "output": "7b7175de973cb6e7"
+    },
+    "ai.pictures.insertIntoPage": {
+      "source": "24a037ccfb5127c8",
+      "output": "761a4c161b07c4fa"
+    },
+    "ai.pictures.insertNoText": {
+      "source": "12690e584beb9ea0",
+      "output": "5bb5d4bda07a2203"
+    },
+    "ai.pictures.insertReadOnly": {
+      "source": "2cc3e50a013f90d5",
+      "output": "92d6f592e4999759"
+    },
+    "ai.pictures.inserted": {
+      "source": "a0a8859cc202ae2e",
+      "output": "98649c3d6bb75e88"
+    },
+    "ai.pictures.open": {
+      "source": "1a8ba962bbfddcc0",
+      "output": "8c6d682f2c87917b"
+    },
+    "ai.pictures.title": {
+      "source": "25f91eed5f634e30",
+      "output": "2f03ddb1c2694a0d"
+    },
     "ai.reader.archived": {
       "source": "6daf357f6235d9ad",
       "output": "52b0d2b603a868b5"
@@ -186680,6 +187128,10 @@
       "source": "c0aaddcf26d0fbf5",
       "output": "da6d1ab87180fb38"
     },
+    "errors.codes.ai_image_target_required": {
+      "source": "95fe504045d9696f",
+      "output": "010fac01243062ba"
+    },
     "errors.codes.ai_image_unavailable": {
       "source": "393d9985c51d93b0",
       "output": "796417605ebb92e8"
@@ -189251,6 +189703,30 @@
     "features.bilder-bearbeiten.where": {
       "source": "847d2e8f5dd245f8",
       "output": "cef46d0bca37994a"
+    },
+    "features.bilder-erzeugen-im-chat.details.p1": {
+      "source": "e6a4136a0cc3936c",
+      "output": "84e14a5da56d693b"
+    },
+    "features.bilder-erzeugen-im-chat.details.p2": {
+      "source": "acee7a57cd2a8aa7",
+      "output": "235426900939e56e"
+    },
+    "features.bilder-erzeugen-im-chat.details.p3": {
+      "source": "f2af28090711c11a",
+      "output": "d7062641633d94f2"
+    },
+    "features.bilder-erzeugen-im-chat.summary": {
+      "source": "2f9e52f8c5d3e4f7",
+      "output": "cbeeaecc4b827113"
+    },
+    "features.bilder-erzeugen-im-chat.title": {
+      "source": "55d30ec2d5576d10",
+      "output": "844ba240cf98bd09"
+    },
+    "features.bilder-erzeugen-im-chat.where": {
+      "source": "9607aad03877796e",
+      "output": "cb39fd2168975f1a"
     },
     "features.bilder-gestalten.details.p1": {
       "source": "53a557bf1f5cc880",

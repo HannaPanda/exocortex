@@ -931,6 +931,16 @@
     },
     "where": "In the AI pane and in the field on the home page, via the paperclip next to the send button, by pasting into the input field, or by dragging and dropping."
   },
+  "bilder-erzeugen-im-chat": {
+    "title": "Have the AI generate an image in chat",
+    "summary": "Ask the AI in chat for an image, such as “Paint me a fox in the snow in watercolor”: an image model generates it, and it appears below the response. There you can view it full-size, download it, or add it to the open page with one click.",
+    "details": {
+      "p1": "The image belongs to the chat, just like an image you attach yourself: it stays as long as the chat exists, and is deleted with it. “Add to page” saves a copy as an image of the open page and places it at the cursor; Ctrl + Z undoes this. If you ask the AI to put the image directly on the page, it generates it directly as a file of the page.",
+      "p2": "Each image costs money and counts toward usage like a cover image: paid with the workspace’s own key if it has one, otherwise with the installation’s key. If a key is rejected, the AI says so instead of trying another route. Which image model generates it is configured by the administration under cover images.",
+      "p3": "Agents achieve the same via exo_image_generate with the page the image should belong to, and copy an image from a chat to a page with exo_attachment_copy."
+    },
+    "where": "In the AI chat next to a page or on the home page"
+  },
   "ki-regeln": {
     "title": "Persistent instructions as a rule page",
     "summary": "A page can be declared a rule: either it always applies and sits in the system prompt, or it only names its trigger sentence and is loaded on demand. That way, guidelines stay where anyone can read and change them, instead of in a configuration.",

@@ -34,6 +34,18 @@
       "done": "terminé"
     }
   },
+  "pictures": {
+    "title": "{count, plural, one {Image générée} many {Images générées} other {Images générées}}",
+    "open": "Agrandir {name}",
+    "download": "Télécharger",
+    "insert": "Dans la page",
+    "alt": "Image générée",
+    "insertIntoPage": "Insérer l’image au niveau du curseur dans la page ouverte",
+    "inserted": "Insérée",
+    "insertReadOnly": "Tu as cette page uniquement en lecture seule.",
+    "insertNoText": "Cette page ne contient aucun texte pour y insérer une image.",
+    "insertFailed": "Impossible d’insérer l’image dans la page."
+  },
   "message": {
     "superseded": "Ne fait plus partie du contexte.",
     "summary": "Résumé",

@@ -931,6 +931,16 @@
     },
     "where": "Na área da IA e no campo da página inicial, pelo clipe de papel ao lado do botão de envio, colando no campo de entrada ou arrastando para dentro."
   },
+  "bilder-erzeugen-im-chat": {
+    "title": "Pedir para a IA gerar uma imagem no chat",
+    "summary": "Peça uma imagem à IA no chat, como „Pinte uma raposa na neve em aquarela“: um modelo de imagem a gera, e ela aparece abaixo da resposta. Lá você pode vê-la ampliada, baixá-la ou inseri-la na página aberta com um clique.",
+    "details": {
+      "p1": "A imagem pertence ao chat, como uma imagem que você mesmo anexa: ela permanece enquanto o chat existir e se vai com ele. „Na página“ cria uma cópia como imagem da página aberta e a insere na posição do cursor; Ctrl + Z desfaz isso. Se você pedir para a IA colocar a imagem diretamente na página, ela a gera diretamente como um arquivo da página.",
+      "p2": "Cada imagem tem um custo e conta no uso como uma imagem de capa: paga com a chave própria do espaço de trabalho, se houver uma, ou com a da instalação. Se uma chave for recusada, a IA avisa em vez de tentar por outro caminho. O modelo de imagem utilizado é configurado pela administração nas opções de imagem de capa.",
+      "p3": "Agentes fazem o mesmo usando exo_image_generate com a página à qual a imagem deve pertencer, e copiam uma imagem de um chat para uma página com exo_attachment_copy."
+    },
+    "where": "No chat de IA ao lado de uma página ou na página inicial"
+  },
   "ki-regeln": {
     "title": "Instruções permanentes como página de regras",
     "summary": "Uma página pode ser definida como regra: ou ela vale sempre e fica no prompt de sistema, ou informa apenas sua frase de acionamento e é carregada sob demanda. Assim, as diretrizes ficam onde qualquer pessoa pode ler e editar, em vez de presas a uma configuração.",

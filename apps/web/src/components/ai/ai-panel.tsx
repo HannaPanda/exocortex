@@ -171,9 +171,16 @@ function lastRunOf(detail: AiConversationDetailResponse | undefined) {
   return detail?.lastRun ?? null;
 }
 
-/** What each run left on the conversation: the pages it wrote, its checklist (issue #275). */
+/**
+ * What each run left on the conversation: the pages it wrote, its checklist
+ * (issue #275), the pictures it drew (issue #350).
+ */
 function runRecords(detail: AiConversationDetailResponse | undefined) {
-  return { runWrites: detail?.runWrites, runChecklists: detail?.runChecklists };
+  return {
+    runWrites: detail?.runWrites,
+    runChecklists: detail?.runChecklists,
+    runPictures: detail?.runPictures,
+  };
 }
 
 /**

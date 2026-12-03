@@ -6,6 +6,7 @@ import * as React from 'react';
 import {
   type AiConversationMessage,
   type AiRunChecklist,
+  type AiRunPictures,
   type AiRunWrittenPages,
 } from '@exocortex/contracts';
 
@@ -13,6 +14,7 @@ import { ChatMessage } from './chat-message';
 import { summaryFollows } from './panel-view';
 import { RunChangesLine } from './run-changes-line';
 import { RunChecklist } from './run-checklist';
+import { RunPictures } from './run-pictures';
 import { type RunTraceStep, toolResultsByRun } from './run-trace';
 import { RunTraceView } from './run-trace-view';
 
@@ -50,6 +52,11 @@ export interface TranscriptProps {
    * folded section, above its answer.
    */
   checklists?: readonly AiRunChecklist[];
+  /**
+   * The pictures each run drew (issue #350): under its checklist, above its
+   * answer, never folded, because they are what the run was asked for.
+   */
+  pictures?: readonly AiRunPictures[];
 }
 
 /**
@@ -91,9 +98,11 @@ export function Transcript({
   activeRunId = null,
   conversationId = null,
   checklists = [],
+  pictures = [],
 }: TranscriptProps) {
   const items: React.ReactElement[] = [];
   const checklistByRun = new Map(checklists.map((list) => [list.runId, list]));
+  const picturesByRun = new Map(pictures.map((run) => [run.runId, run]));
   const writesByRun = new Map(runWrites.map((writes) => [writes.runId, writes]));
   const resultsByRun = toolResultsByRun(messages);
   const sectionFor = (runId: string): React.ReactElement[] => {
@@ -107,9 +116,14 @@ export function Transcript({
         results={resultsByRun.get(runId)}
       />
     );
-    return checklist === undefined
-      ? [section]
-      : [section, <RunChecklist key={`checklist:${runId}`} checklist={checklist} />];
+    const drawn = picturesByRun.get(runId);
+    return [
+      section,
+      ...(checklist === undefined
+        ? []
+        : [<RunChecklist key={`checklist:${runId}`} checklist={checklist} />]),
+      ...(drawn === undefined ? [] : [<RunPictures key={`pictures:${runId}`} run={drawn} />]),
+    ];
   };
   const placed = new Set<string>();
 

@@ -34,6 +34,18 @@
       "done": "voltooid"
     }
   },
+  "pictures": {
+    "title": "{count, plural, one {Gegenereerde afbeelding} other {Gegenereerde afbeeldingen}}",
+    "open": "{name} groot bekijken",
+    "download": "Downloaden",
+    "insert": "Naar pagina",
+    "alt": "Gegenereerde afbeelding",
+    "insertIntoPage": "Afbeelding invoegen bij de cursor op de geopende pagina",
+    "inserted": "Ingevoegd",
+    "insertReadOnly": "Deze pagina mag je alleen lezen.",
+    "insertNoText": "Deze pagina heeft geen tekst waarin een afbeelding past.",
+    "insertFailed": "De afbeelding kon niet in de pagina worden geplaatst."
+  },
   "message": {
     "superseded": "Geen deel meer van de context.",
     "summary": "Samenvatting",

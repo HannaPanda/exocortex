@@ -931,6 +931,16 @@
     },
     "where": "Dans le panneau de l’IA et dans le champ de la page d’accueil, via le trombone à côté du bouton d’envoi, en collant dans le champ de saisie ou par glisser-déposer."
   },
+  "bilder-erzeugen-im-chat": {
+    "title": "Faire générer une image par l’IA dans le chat",
+    "summary": "Demande une image à l’IA dans le chat, par exemple « Peins-moi un renard dans la neige à l’aquarelle » : un modèle d’image la génère, et elle apparaît sous la réponse. Tu peux alors l’afficher en grand, la télécharger ou l’insérer d’un clic dans la page ouverte.",
+    "details": {
+      "p1": "L’image fait partie du chat, tout comme une image que tu joindrais toi-même : elle subsiste tant que le chat existe et disparaît avec lui. « Dans la page » en crée une copie en tant qu’image de la page ouverte et l’insère au niveau du curseur ; Ctrl + Z annule cette action. Si tu demandes à l’IA d’insérer directement l’image dans la page, elle la génère directement sous forme de fichier de la page.",
+      "p2": "Chaque image a un coût et compte dans l’utilisation comme une image de couverture : payée avec la clé propre à l’espace de travail s’il en a une, sinon avec celle de l’installation. Si une clé est refusée, l’IA te l’indique au lieu d’essayer par un autre moyen. Le choix du modèle d’image qui génère les visuels est configuré par l’administration dans les paramètres des images de couverture.",
+      "p3": "Les agents obtiennent le même résultat via exo_image_generate en précisant la page à laquelle l’image doit appartenir, et copient une image depuis un chat vers une page avec exo_attachment_copy."
+    },
+    "where": "Dans le chat IA à côté d’une page ou sur la page d’accueil"
+  },
   "ki-regeln": {
     "title": "Instructions permanentes sous forme de page de règles",
     "summary": "Une page peut être déclarée comme règle : soit elle s’applique toujours et figure dans le prompt système, soit elle n’indique que sa phrase de déclenchement et se charge à la demande. Les consignes restent ainsi là où tout le monde peut les lire et les modifier, plutôt que dans une configuration.",

@@ -34,6 +34,18 @@
       "done": "erledigt"
     }
   },
+  "pictures": {
+    "title": "{count, plural, one {Erzeugtes Bild} other {Erzeugte Bilder}}",
+    "open": "{name} groß ansehen",
+    "download": "Herunterladen",
+    "insert": "In die Seite",
+    "alt": "Erzeugtes Bild",
+    "insertIntoPage": "Bild an der Schreibmarke in die offene Seite einfügen",
+    "inserted": "Eingefügt",
+    "insertReadOnly": "Diese Seite darfst du nur lesen.",
+    "insertNoText": "Diese Seite hat keinen Text, in den ein Bild passt.",
+    "insertFailed": "Das Bild konnte nicht in die Seite übernommen werden."
+  },
   "message": {
     "superseded": "Nicht mehr Teil des Kontexts.",
     "summary": "Zusammenfassung",

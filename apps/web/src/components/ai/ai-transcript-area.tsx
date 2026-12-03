@@ -7,6 +7,7 @@ import type * as React from 'react';
 import {
   type AiConversationMessage,
   type AiRunChecklist,
+  type AiRunPictures,
   type AiRunWrittenPages,
 } from '@exocortex/contracts';
 import { ErrorState, LoadingState } from '@exocortex/ui';
@@ -45,6 +46,7 @@ export function AiTranscriptArea({
   follow,
   runWrites = [],
   runChecklists = [],
+  runPictures = [],
   activeRunId = null,
   onQuestionAnswered,
 }: {
@@ -69,6 +71,8 @@ export function AiTranscriptArea({
   runWrites?: readonly AiRunWrittenPages[];
   /** Each run's checklist as it last stood (issue #275). */
   runChecklists?: readonly AiRunChecklist[];
+  /** The pictures each run drew (issue #350). */
+  runPictures?: readonly AiRunPictures[];
   activeRunId?: string | null;
   /** The run an answer to this chat's question started (issue #275). */
   onQuestionAnswered?: (runId: string | null) => void;
@@ -127,6 +131,7 @@ export function AiTranscriptArea({
               streamingLive={streaming}
               runWrites={runWrites}
               checklists={runChecklists}
+              pictures={runPictures}
               activeRunId={activeRunId}
               conversationId={conversationId}
             />

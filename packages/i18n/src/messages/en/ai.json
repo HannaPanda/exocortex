@@ -34,6 +34,18 @@
       "done": "completed"
     }
   },
+  "pictures": {
+    "title": "{count, plural, one {Generated image} other {Generated images}}",
+    "open": "View {name} in large",
+    "download": "Download",
+    "insert": "Insert into page",
+    "alt": "Generated image",
+    "insertIntoPage": "Insert image into open page at cursor",
+    "inserted": "Inserted",
+    "insertReadOnly": "You only have read access to this page.",
+    "insertNoText": "This page has no text that can take an image.",
+    "insertFailed": "The image could not be inserted into the page."
+  },
   "message": {
     "superseded": "No longer part of the context.",
     "summary": "Summary",

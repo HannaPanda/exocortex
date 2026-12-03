@@ -931,6 +931,16 @@
     },
     "where": "W panelu AI oraz w polu na stronie głównej: za pomocą spinacza obok przycisku wysyłania, przez wklejenie do pola wprowadzania lub przeciągnięcie do środka."
   },
+  "bilder-erzeugen-im-chat": {
+    "title": "Generowanie obrazów przez AI na czacie",
+    "summary": "Poproś AI na czacie o obraz, na przykład „Namaluj akwarelą lisa na śniegu”: model obrazu go wygeneruje, a wynik pojawi się pod odpowiedzią. Możesz go tam powiększyć, pobrać lub jednym kliknięciem przenieść na otwartą stronę.",
+    "details": {
+      "p1": "Obraz należy do czatu, zupełnie jak załącznik dodany przez ciebie: pozostaje tak długo, jak istnieje czat, i znika wraz z nim. Opcja „Wstaw do strony” tworzy kopię jako plik otwartej strony i umieszcza ją w miejscu kursora; Ctrl + Z cofa tę operację. Jeśli poprosisz AI o wstawienie obrazu bezpośrednio na stronę, zostanie on od razu wygenerowany jako plik tej strony.",
+      "p2": "Każdy obraz kosztuje i wlicza się do limitów tak samo jak zdjęcie tytułowe: opłata pobierana jest z własnego klucza obszaru roboczego (jeśli taki istnieje) albo z klucza instancji. W przypadku odrzucenia klucza AI poinformuje cię o tym, zamiast próbować inną drogą. To, który model generuje obrazy, ustala administracja w ustawieniach zdjęć tytułowych.",
+      "p3": "Agenci uzyskują ten sam efekt za pomocą exo_image_generate ze wskazaniem strony, do której ma należeć obraz, a także kopiują obraz z czatu na stronę za pomocą exo_attachment_copy."
+    },
+    "where": "Na czacie AI obok strony lub na stronie głównej"
+  },
   "ki-regeln": {
     "title": "Stałe instrukcje jako strona reguł",
     "summary": "Stronę można zadeklarować jako regułę: albo obowiązuje zawsze i trafia do promptu systemowego, albo określa tylko frazę wyzwalającą i jest doładowywana w razie potrzeby. Dzięki temu wytyczne pozostają tam, gdzie każdy może je przeczytać i zmienić, zamiast w konfiguracji.",

@@ -931,6 +931,16 @@
     },
     "where": "Nell’area IA e nel campo sulla pagina iniziale, tramite la graffetta accanto al pulsante di invio, incollando nel campo di inserimento o trascinandovi dentro il file."
   },
+  "bilder-erzeugen-im-chat": {
+    "title": "Chiedere all’IA di generare un’immagine nella chat",
+    "summary": "Chiedi un’immagine all’IA nella chat, ad esempio «Dipingimi una volpe nella neve come acquerello»: un modello di generazione immagini la crea e compare sotto la risposta. Lì puoi ingrandirla, scaricarla o inserirla nella pagina aperta con un clic.",
+    "details": {
+      "p1": "L’immagine appartiene alla chat, proprio come un’immagine che alleghi tu: rimane finché esiste la chat e scompare con essa. «Nella pagina» crea una copia come immagine della pagina aperta e la inserisce nel punto in cui si trova il cursore; Ctrl + Z annulla l’operazione. Se chiedi all’IA di inserire l’immagine direttamente nella pagina, la genera direttamente come file della pagina.",
+      "p2": "Ogni immagine ha un costo e viene conteggiata nell’utilizzo come un’immagine di copertina: pagata con la chiave personale dell’area di lavoro, se presente, altrimenti con quella dell’installazione. Se una chiave viene rifiutata, l’IA lo segnala invece di tentare per un’altra via. Il modello di generazione immagini utilizzato viene impostato dall’amministrazione nelle opzioni delle immagini di copertina.",
+      "p3": "Gli agenti ottengono lo stesso risultato tramite exo_image_generate specificando la pagina a cui deve appartenere l’immagine, e copiano un’immagine da una chat a una pagina con exo_attachment_copy."
+    },
+    "where": "Nella chat IA accanto a una pagina o nella pagina iniziale"
+  },
   "ki-regeln": {
     "title": "Istruzioni persistenti sotto forma di pagina di regole",
     "summary": "Una pagina può essere dichiarata come regola: può essere sempre attiva e presente nel prompt di sistema, oppure indicare solo la propria frase di innesco per essere caricata al bisogno. Così le direttive restano dove chiunque può leggerle e modificarle, anziché in un file di configurazione.",

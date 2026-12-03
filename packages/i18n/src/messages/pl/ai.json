@@ -34,6 +34,18 @@
       "done": "zrobione"
     }
   },
+  "pictures": {
+    "title": "{count, plural, one {Wygenerowany obraz} few {Wygenerowane obrazy} many {Wygenerowanych obrazów} other {Wygenerowane obrazy}}",
+    "open": "Powiększ: {name}",
+    "download": "Pobierz",
+    "insert": "Wstaw na stronę",
+    "alt": "Wygenerowany obraz",
+    "insertIntoPage": "Wstaw obraz w miejscu kursora na otwartej stronie",
+    "inserted": "Wstawiono",
+    "insertReadOnly": "Ta strona jest dostępna tylko do odczytu.",
+    "insertNoText": "Ta strona nie zawiera tekstu, w który można wstawić obraz.",
+    "insertFailed": "Nie udało się wstawić obrazu na stronę."
+  },
   "message": {
     "superseded": "Nie jest już częścią kontekstu.",
     "summary": "Podsumowanie",

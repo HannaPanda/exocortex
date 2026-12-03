@@ -931,6 +931,16 @@
     },
     "where": "In het AI-gedeelte en in het veld op de startpagina, via de paperclip naast de verzendknop, door in het invoerveld te plakken of door erin te slepen."
   },
+  "bilder-erzeugen-im-chat": {
+    "title": "De AI in de chat een afbeelding laten maken",
+    "summary": "Vraag de AI in de chat om een afbeelding, zoals „Schilder een vos in de sneeuw als aquarel”: een afbeeldingsmodel maakt hem, en hij verschijnt onder het antwoord. Daar bekijk je hem op groot formaat, download je hem of voeg je hem met één klik toe aan de geopende pagina.",
+    "details": {
+      "p1": "De afbeelding hoort bij de chat, net als een afbeelding die je zelf bijvoegt: hij blijft zolang de chat bestaat en verdwijnt ermee. „Naar de pagina” maakt een kopie als afbeelding van de geopende pagina en plaatst deze bij de cursor; met Strg + Z maak je dit ongedaan. Vraag je de AI om de afbeelding meteen op de pagina te zetten, dan maakt hij deze direct aan als bestand van de pagina.",
+      "p2": "Elke afbeelding kost geld en telt in het verbruik mee zoals een omslagafbeelding: betaald met de eigen sleutel van de werkruimte, als die er een heeft, anders met die van de installatie. Wordt een sleutel geweigerd, dan meldt de AI dit in plaats van het via een andere weg te proberen. Welk afbeeldingsmodel genereert, stelt het beheer in bij de omslagafbeeldingen.",
+      "p3": "Agenten bereiken hetzelfde via exo_image_generate met de pagina waar de afbeelding bij moet horen, en kopiëren een afbeelding uit een chat naar een pagina met exo_attachment_copy."
+    },
+    "where": "In de AI-chat naast een pagina of op de startpagina"
+  },
   "ki-regeln": {
     "title": "Permanente instructies als regelpagina",
     "summary": "Een pagina kan tot regel worden verklaard: hij geldt altijd en staat in de systeemprompt, of hij noemt alleen zijn triggerzin en wordt naar behoefte ingeladen. Zo blijven richtlijnen daar waar iedereen ze kan lezen en wijzigen, in plaats van in een configuratie.",
