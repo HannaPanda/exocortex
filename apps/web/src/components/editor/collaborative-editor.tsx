@@ -702,8 +702,12 @@ function EditorChrome({
     [editor, prompt],
   );
 
+  // The link menus (caret, hover, selection) live here, beside the editor
+  // content rather than under it, and their "Öffnen" follows a link through
+  // the same ref; without the provider here it found none and did nothing
+  // (issue #352).
   return (
-    <>
+    <FollowLinkContext.Provider value={followLinkRef}>
       {editable ? (
         <DestructiveConfirmProvider value={destructive.confirm}>
           <SelectionToolbar
@@ -765,6 +769,6 @@ function EditorChrome({
       <PageJumps editor={editor} />
       {prompt.element}
       {linkNavigation.element}
-    </>
+    </FollowLinkContext.Provider>
   );
 }
