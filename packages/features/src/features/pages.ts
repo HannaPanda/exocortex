@@ -299,7 +299,9 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     references: ['#353'],
     ui: { path: '/arbeitsbereich' },
     shortcuts: ['Strg+K, dann „Demnächst fällig“'],
-    tools: ['exo_workspace_overview', 'exo_chat_list', 'exo_me_preferences_set'],
+    // The tools belong to the entries that claimed them first: the overview
+    // to `arbeitsbereiche`, the chat list to the chats, the preference to
+    // `sprache-waehlen`. The words name all three.
   }),
   defineFeature({
     id: 'arbeitsbereiche-sortieren',
