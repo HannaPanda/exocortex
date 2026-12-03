@@ -3,10 +3,10 @@ import { Inject, Injectable } from '@nestjs/common';
 import {
   type ChatScrollMode,
   type CodeLineNumbers,
-  type MotionLevel,
   isLocale,
   isSpellcheckLanguage,
   isUsableTimeZone,
+  type MotionLevel,
   type OutlinePinnedMode,
   type OutlineTransparency,
   type TimeFormat,
