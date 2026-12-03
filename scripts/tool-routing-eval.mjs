@@ -40,18 +40,14 @@ import { JEV_DECISION_MODEL, OpenRouterDecisionProvider } from '../packages/ai/d
 import { createLogger } from '../packages/logger/dist/index.js';
 import {
   ALWAYS_OFFERED_DOMAINS,
+  routingQuestions,
+  routingState,
   selectToolDomains,
   toolSchemaChars,
   toolsFor,
 } from '../packages/mcp-tools/dist/index.js';
 
-import {
-  DOMAIN_QUESTIONS,
-  loadCases,
-  OPTIONAL_DOMAINS,
-  PRODUCT,
-  UNROUTED,
-} from './lib/tool-routing-gold.mjs';
+import { loadCases, OPTIONAL_DOMAINS, UNROUTED } from './lib/tool-routing-gold.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = join(ROOT, 'evals/tool-routing/results/jev-answers.json');
@@ -105,31 +101,17 @@ function contextRouter(entry) {
 
 // ---------------------------------------------------------------- Jev
 
+/**
+ * The worker's own questions and state (`packages/mcp-tools/src/tool-routing.ts`),
+ * so a measurement is always of the router the product runs, and the cache
+ * key below is the one `apps/worker/src/tool-routing-gold.test.ts` checks.
+ */
 function jevQuestions() {
-  return Object.fromEntries(
-    Object.entries(DOMAIN_QUESTIONS).map(([domain, capability]) => [
-      domain,
-      {
-        kind: 'yesNo',
-        instructions: `Does fulfilling the \`request\` require tools to ${capability}?`,
-      },
-    ]),
-  );
+  return routingQuestions();
 }
 
 function jevState(entry) {
-  const context = {};
-  if (entry.context.databaseViewOpen) context.openPage = 'a database view';
-  if ((entry.context.pageAttachments ?? []).length > 0) {
-    context.pageCarries = entry.context.pageAttachments.map((kind) =>
-      kind === 'image' ? 'pictures' : 'PDF files',
-    );
-  }
-  return {
-    product: PRODUCT,
-    request: entry.text,
-    ...(Object.keys(context).length ? { context } : {}),
-  };
+  return routingState(entry.text, entry.context);
 }
 
 function cacheKey(state, questions) {

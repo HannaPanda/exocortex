@@ -579,6 +579,26 @@
       }
     },
     {
+      "id": "favorite-page-add",
+      "split": "dev",
+      "kind": "direct",
+      "expected": ["notifications"],
+      "source": "Issue #309: Favoriten liegen in der Domäne der eigenen Einstellungen",
+      "texts": {
+        "de": "Pack diese Seite bitte zu meinen Favoriten.",
+        "en": "Please add this page to my favourites.",
+        "fr": "Ajoute cette page à mes favoris, s'il te plaît.",
+        "es": "Añade esta página a mis favoritos, por favor.",
+        "it": "Aggiungi questa pagina ai miei preferiti, per favore.",
+        "nl": "Zet deze pagina alsjeblieft bij mijn favorieten.",
+        "pl": "Dodaj proszę tę stronę do moich ulubionych.",
+        "pt-BR": "Coloque esta página nos meus favoritos, por favor.",
+        "zh": "请把这个页面加到我的收藏夹里。",
+        "ja": "このページをお気に入りに追加してください。",
+        "ar": "أضف هذه الصفحة إلى المفضلة لدي من فضلك."
+      }
+    },
+    {
       "id": "chat-usage-cost",
       "split": "dev",
       "kind": "direct",
