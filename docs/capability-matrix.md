@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-334 routes are reachable from at least one client; 200 from all three.
+336 routes are reachable from at least one client; 201 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -241,9 +241,11 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/ai/conversations/:x/sources` | ✓ | · | · | — |
 | `POST /api/ai/conversations/:x/title-suggestion` | ✓ | · | · | — |
 | `POST /api/ai/conversations/:x/to-page` | ✓ | · | · | — |
+| `POST /api/ai/images` | · | ✓ | ✓ | `exo_image_generate` |
 | `POST /api/ai/runs/:x/cancel` | ✓ | · | ✓ | `exo_ai_run_cancel` |
 | `POST /api/ai/runs/:x/eval-case` | ✓ | · | ✓ | `exo_eval_case_from_run` |
 | `POST /api/ai/runs/:x/revert` | ✓ | · | · | — |
+| `POST /api/attachments/:x/copy` | ✓ | ✓ | ✓ | `exo_attachment_copy` |
 | `POST /api/attachments/:x/download-tickets` | · | · | ✓ | `exo_attachment_download_ticket` |
 | `POST /api/attachments/:x/edit` | ✓ | ✓ | ✓ | `exo_attachment_edit_image` |
 | `POST /api/attachments/:x/text/reextract` | ✓ | ✓ | ✓ | `exo_attachment_reextract_text` |

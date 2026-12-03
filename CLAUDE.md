@@ -1073,8 +1073,16 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   latest messages; the worker resolves each by the open page's rule
   (`resolveOpenPageReach`, ADR-092) and names it in `linked_pages` with title,
   documentId and grant, never its text; a missing and a forbidden page read
-  alike. `exo_page_resolve_link` takes the same `address` for agents. Full
-  list: `docs/adr/`.
+  alike. `exo_page_resolve_link` takes the same `address` for agents.
+- ADR-106: a picture drawn in a chat belongs to the chat. `POST
+/api/ai/images` (`exo_image_generate`, `core`) waits for the
+  `image-generation` job, which follows the cover's key and usage rules
+  (ADR-090/091). Without a page the picture goes into the asking run's
+  conversation (signed `runId`), marked `generatedByRunId` and never bound
+  to a message, so it never reaches a prompt as the person's picture; the
+  chat shows it as `runPictures` under the run. With a page it is a file of
+  that page. `POST /api/attachments/:id/copy` (`exo_attachment_copy`) puts
+  a chat picture onto a page. Full list: `docs/adr/`.
 
 ## How to extend the system
 

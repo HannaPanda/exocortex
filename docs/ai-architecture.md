@@ -1150,6 +1150,24 @@ cover is drawn in the background from a free description, so the symbol would
 change behind the person's back, possibly over one they chose, for a call they
 did not ask for. The picker's one click is the cheaper and clearer path.
 
+## Pictures drawn on request
+
+The chat's assistant draws a picture with `exo_image_generate` (issue #350,
+ADR-106). `POST /api/ai/images` waits for the `image-generation` job, which
+asks `ai.imageModelSlug` on the key a cover would use (ADR-090, ADR-091) and
+records one `ai_run` of kind IMAGE. Without a page the picture goes into the
+asking run's conversation, marked with `Attachment.generatedByRunId`: it is
+never bound to a message, so it never reaches a prompt as a picture the
+person sent, and the chat shows it under the run (`runPictures` on the
+conversation's read). With a page it is a file of that page and the tool
+answers with the address to embed. `POST /api/attachments/:id/copy`
+(`exo_attachment_copy`) copies a chat picture onto a page; the chat's
+"In die Seite" does that and inserts it at the cursor.
+
+The tool is in `core`, so the router (ADR-089) never has to foresee it, and
+mutating, so a fenced run (ADR-030) or one under `propose` (ADR-070) draws
+nothing.
+
 ## Vision companions
 
 A companion model is chosen per run, not fixed at the deployment level

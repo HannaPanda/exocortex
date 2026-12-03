@@ -179,6 +179,15 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     settings: ['ai.visionMaxImagesPerRun', 'ai.sendImagesToModel'],
   }),
   defineFeature({
+    id: 'bilder-erzeugen-im-chat',
+    area: 'ki',
+    since: '2026-12-03',
+    references: ['#350', 'ADR-106', 'ADR-090', 'ADR-095'],
+    ui: {},
+    settings: ['ai.imageGenerationEnabled', 'ai.imageModelSlug'],
+    tools: ['exo_image_generate', 'exo_attachment_copy'],
+  }),
+  defineFeature({
     id: 'web-recherche',
     area: 'ki',
     since: '2026-09-18',

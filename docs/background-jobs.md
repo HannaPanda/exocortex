@@ -26,6 +26,7 @@ BullMQ 6 on Redis. Expensive work never happens inside an API request handler.
 | `conversation-compaction`  | `/compact`, `POST /api/ai/conversations/:id/compact` (`exo_chat_compact`)                                                                                                                | `createConversationCompactionProcessor` | real (one summariser call per request, the key a run would use; one attempt, the outcome is written onto the conversation; ADR-093)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `conversation-title`       | `POST /api/ai/conversations/:id/title-suggestion` (the rename dialog's button), which waits for the answer                                                                               | `createConversationTitleProcessor`      | real (one short model call, the key a run would use; one attempt, returns the suggestion and writes nothing; issue #233)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `page-icon-suggestion`     | `POST /api/documents/:id/icon/suggestions` (the symbol picker's button, `exo_page_icon_suggest`), which waits for the answer                                                             | `createPageIconSuggestionProcessor`     | real (one short model call, the key a cover would use; one attempt, writes one `ai_run` of kind SUGGESTION and returns the symbols; issue #351)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `image-generation`         | `POST /api/ai/images` (`exo_image_generate`: the chat's assistant drawing into its chat, an agent drawing onto a page), which waits for the answer                                       | `createImageGenerationProcessor`        | real (one image model call on the key a cover would use; one attempt, uploads the picture through the API as the asker, writes one `ai_run` of kind IMAGE and returns its attachment id; issue #350, ADR-106)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `database-ai-fill`         | `POST /api/documents/:id/ai-fills` and `POST /api/ai-fills/:id/retry` (`exo_database_ai_fill_start`, `exo_database_ai_fill_retry`); the outbox dispatcher for a column that fills itself | `createDatabaseAiFillProcessor`         | real (one batch of an AI column, an `ai_run` of kind FILL on the workspace key; one model call per cell, every answer handed back to the API; one attempt, the batch settles its own cells; ADR-099)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 Queue names and payload schemas live in `packages/contracts/src/jobs.ts`, so
@@ -329,6 +330,31 @@ counted: one `ai_run` of kind SUGGESTION through the cover's recorder
 (`createImageRunRecorder`), so the usage report shows it under "Vorschläge".
 It returns a `PageIconSuggestion` and writes nothing to the page; a click in
 the picker sets the symbol through the ordinary page update.
+
+### `image-generation`: a picture drawn on request
+
+`imageGenerationJobSchema`: `{ correlationId, workspaceId, userId, prompt,
+target }`, where `target` is `{ kind: 'page', documentId, workspaceId }` or
+`{ kind: 'conversation', conversationId, runId, documentId }`. Queued by
+`POST /api/ai/images` (`ImageGenerationService`, issue #350, ADR-106), the
+route behind `exo_image_generate`, and waited on (`enqueueAndWait`, 150 s,
+then `timed_out`). The API decides the target and who pays: a named page
+needs the right to change it and is paid by the cover's rule
+(`resolveCoverPayer`); without a page the picture goes into the conversation
+of the AI run asking (the token's signed `runId`), paid by that run's
+workspace. It answers `unavailable` itself when the paying workspace has the
+AI or image generation switched off.
+
+`createImageGenerationProcessor`
+(`apps/worker/src/processors/image-generation.ts`, concurrency 2, one
+attempt) resolves the key like a cover (`aiKeyFor`, ADR-090/091), asks
+`ai.imageModelSlug` with the words alone (`framing: 'free'`, at most two
+minutes) and uploads the picture as the asker: onto the page through
+`POST /api/workspaces/:id/attachments`, or into the chat through
+`POST /api/ai/conversations/:id/attachments` with `generatedByRunId`. Every
+call is one `ai_run` of kind IMAGE through `createImageRunRecorder`. It
+returns an `ImageGenerationResult` (the attachment id, or the cover's error
+codes) and never throws.
 
 ### `database-ai-fill`: a column filled by its AI instruction
 
