@@ -48,6 +48,34 @@ test.describe('the share target in the browser', () => {
     await expect(page.getByTestId('document-title')).toHaveValue(marker, { timeout: 30_000 });
   });
 
+  test('reaches the save button in the small bookmarklet window with a long selection', async ({
+    page,
+  }) => {
+    // The bookmarklet opens 540 by 720 pixels (`bookmarkletFor`). Before issue
+    // #347 the form did not scroll there, because `AppMain` clips, and a long
+    // selection pushed the button out of reach.
+    await page.setViewportSize({ width: 540, height: 720 });
+    const long = Array.from({ length: 120 }, (_, index) => `Zeile ${index + 1} der Auswahl.`);
+    const query = new URLSearchParams({ ...SHARED, text: long.join('\n') });
+
+    await page.goto(`/teilen?${query.toString()}`);
+    const form = page.getByTestId('clip-form');
+    await expect(form).toBeVisible({ timeout: 60_000 });
+
+    // Scrolled the way a person scrolls, with the wheel: a programmatic
+    // `scrollIntoView` moves even a container that clips, which is how this
+    // went unnoticed.
+    const submit = page.getByTestId('clip-submit');
+    await page.mouse.move(270, 120);
+    await page.mouse.wheel(0, 4000);
+    await expect(submit).toBeInViewport();
+    // The selection scrolls inside its field rather than stretching the form.
+    const field = await page
+      .getByTestId('clip-text')
+      .evaluate((element) => ({ client: element.clientHeight, scroll: element.scrollHeight }));
+    expect(field.scroll).toBeGreaterThan(field.client);
+  });
+
   test('hands out a bookmarklet when it is opened with nothing to save', async ({ page }) => {
     await page.goto('/teilen');
     const bookmarklet = page.getByTestId('clip-bookmarklet');
@@ -86,12 +114,14 @@ test.describe('clipping over the API', () => {
     });
     expect(response.status(), await response.text()).toBe(201);
     const body = (await response.json()) as {
-      document: { id: string; title: string };
+      document: { id: string; title: string; icon: string | null };
       inboxCreated: boolean;
       fetched: boolean;
       truncated: boolean;
     };
     expect(body.document.title).toBe(SHARED.title);
+    // Every clip carries the globe, the site's favicon is not fetched (#347).
+    expect(body.document.icon).toBe('lucide:globe');
     expect(body.inboxCreated).toBe(true);
     expect(body.fetched).toBe(false);
     expect(body.truncated).toBe(false);
