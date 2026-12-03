@@ -48,14 +48,17 @@ export function ChatQuestion({
   const fieldId = `chat-question-${item.id}-answer`;
   const trimmed = note.trim();
 
-  const answer = (request: { optionId?: string; note?: string }) =>
-    resolve.mutate(
-      { attentionItemId: item.id, request },
-      {
-        onSuccess: (response) =>
-          onAnswered?.(response.attentionItem.resolution?.resumedRunId ?? null),
-      },
-    );
+  // Not `mutate`'s own `onSuccess`: that one is dropped once this card has
+  // unmounted, and it does, because the item is settled (and the list read
+  // again) before the answer has started the next run (issue #345). The
+  // promise still resolves, and the panel that wants the run is still there.
+  // A failure is shown from `resolve.error`, so the rejection is not needed.
+  const answer = (request: { optionId?: string; note?: string }) => {
+    resolve
+      .mutateAsync({ attentionItemId: item.id, request })
+      .then((response) => onAnswered?.(response.attentionItem.resolution?.resumedRunId ?? null))
+      .catch(() => undefined);
+  };
 
   return (
     <article
