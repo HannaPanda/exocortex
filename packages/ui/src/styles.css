@@ -23,6 +23,29 @@
  * `bg-card`, `text-muted-foreground` and friends are the only way components
  * reference colour.
  */
+/*
+ * The two motion variants (issue #299). Tailwind's own answer only the
+ * operating system's `prefers-reduced-motion`; these answer the account's
+ * "Animationen: aus" too, which `MotionSync` writes onto the root element as
+ * `data-motion="off"`. So every `motion-safe:animate-spin` in the repository
+ * stops for a person who chose stillness, without a component knowing why.
+ */
+@custom-variant motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    &:not(:where([data-motion='off'], [data-motion='off'] *)) {
+      @slot;
+    }
+  }
+}
+@custom-variant motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+  &:where([data-motion='off'], [data-motion='off'] *) {
+    @slot;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -279,13 +302,65 @@
     background: var(--border-strong);
   }
 
+  /* Stillness: the operating system's reduced motion, or the account's
+     "Animationen: aus" (issue #299). Every animation and transition reaches
+     its end state at once and runs once, so a pulse or a spinner stands
+     instead of flickering through its frames. A delay stays, because waiting
+     is not movement (the Loading-Waits Rule). */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+
+  :root[data-motion='off'] *,
+  :root[data-motion='off'] *::before,
+  :root[data-motion='off'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * "Animationen: mehr" (issue #299). The same vocabulary, given room: every
+ * transition that takes the default duration runs for 200 ms instead of
+ * 120 ms, and a menu, a popover or a list of choices grows out of the control
+ * that opened it rather than only fading in place, so the eye follows where
+ * it came from. Every one of them still reports a state change (the
+ * Motion-Is-State Rule), and the operating system's reduced motion turns all
+ * of it off. `--duration-settle` stays: it is a wait as much as a decay.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion='more'] {
+    --duration-fast: 200ms;
+  }
+
+  :root[data-motion='more']
+    :is(
+      [data-slot='dropdown-menu-content'],
+      [data-slot='popover-content'],
+      [data-slot='select-content'],
+      [data-slot='combobox-content']
+    ) {
+    transform-origin: var(--transform-origin);
+    transition-duration: var(--duration-fast);
+  }
+
+  :root[data-motion='more']
+    :is(
+      [data-slot='dropdown-menu-content'],
+      [data-slot='popover-content'],
+      [data-slot='select-content'],
+      [data-slot='combobox-content']
+    ):is([data-starting-style], [data-ending-style]) {
+    --tw-scale-x: 94%;
+    --tw-scale-y: 94%;
+    --tw-scale-z: 94%;
   }
 }
 

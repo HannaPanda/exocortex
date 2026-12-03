@@ -2,6 +2,8 @@
 
 import * as React from 'react';
 
+import { prefersReducedMotion } from '@exocortex/ui';
+
 import { anchorTop, spacerHeight } from './transcript-anchor';
 
 /**
@@ -11,9 +13,7 @@ import { anchorTop, spacerHeight } from './transcript-anchor';
  */
 export const QUESTION_ATTRIBUTE = 'data-chat-question';
 
-export function prefersReducedMotion(): boolean {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
+export { prefersReducedMotion };
 
 export function lastQuestion(element: HTMLElement): HTMLElement | null {
   const questions = element.querySelectorAll<HTMLElement>(`[${QUESTION_ATTRIBUTE}]`);

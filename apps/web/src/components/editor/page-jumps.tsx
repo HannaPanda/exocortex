@@ -6,6 +6,8 @@ import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 
+import { prefersReducedMotion } from '@exocortex/ui';
+
 import { useEditorFocused } from '@/components/editor/use-editor-focused';
 import { FloatingJumpButton } from '@/components/floating-jump-button';
 import { useLatest, usePaletteContribution } from '@/components/palette/contributions';
@@ -86,7 +88,7 @@ export const PageJumps = React.memo(function PageJumps({ editor }: { editor: Edi
       } else {
         scroller.focus({ preventScroll: true });
       }
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduced = prefersReducedMotion();
       scroller.scrollTo({
         top: to === 'start' ? 0 : scroller.scrollHeight,
         behavior: reduced ? 'auto' : 'smooth',

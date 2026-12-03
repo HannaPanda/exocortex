@@ -26,6 +26,7 @@ import { ChatStartProvider } from '@/components/ai/chat-start';
 import { PageInsertTargetsProvider } from '@/components/ai/page-insert';
 import { CommentAnchorProvider, useCommentAnchor } from '@/components/comments/comment-anchor';
 import { LocaleSync } from '@/components/locale-sync';
+import { MotionSync } from '@/components/motion-sync';
 import { PaletteContributionsProvider } from '@/components/palette/contributions';
 import { PaletteRequestsProvider, useAskPalette } from '@/components/palette/palette-requests';
 import { usePaletteCommands } from '@/components/palette/registry';
@@ -389,6 +390,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
       <AppShellFrame>
         <SkipToContentLink />
         <LocaleSync />
+        <MotionSync />
 
         <Topbar
           workspaceId={workspaceId}

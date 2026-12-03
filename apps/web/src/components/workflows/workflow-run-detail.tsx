@@ -22,6 +22,7 @@ import {
   LoadingState,
   Readout,
   SectionRule,
+  prefersReducedMotion,
 } from '@exocortex/ui';
 
 import { useCancelWorkflowRun, useWorkflowRun } from '@/lib/api/workflow-queries';
@@ -135,7 +136,7 @@ function LoadedRun({
     if (aside.getBoundingClientRect().top > window.innerHeight - 80) {
       aside.scrollIntoView({
         block: 'start',
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
       });
     }
   }, [selection]);

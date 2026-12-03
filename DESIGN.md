@@ -577,6 +577,26 @@ is short on purpose: "fast" is a claim the product makes about itself.
 `duration-settle` 480ms is the decay of a signal that has fired, long enough to
 catch in peripheral vision and short enough not to linger.
 
+How much of this a person sees is their own choice (issue #299), the
+account's "Animationen" under Einstellungen → Darstellung, written onto the
+root element as `data-motion`:
+
+- `off` stills everything the way `prefers-reduced-motion` does: the base
+  layer collapses every duration and runs every animation once, and the
+  `motion-safe` and `motion-reduce` variants are redefined to answer the
+  account as well as the system, so a spinner behind `motion-safe:` stands
+  still. Code that scrolls or moves by itself asks `prefersReducedMotion()`
+  from `@exocortex/ui`, never `matchMedia` alone.
+- `subtle` is this section as written, and the default.
+- `more` gives the same vocabulary room: `duration-fast` becomes 200ms, and a
+  menu, popover, select or combobox grows out of its trigger
+  (`--transform-origin`, from 94%) instead of fading in place. That value is a
+  property of the setting, not a third token.
+
+The operating system's `prefers-reduced-motion` wins over every value: it is
+a need, the setting is a taste. Every rule below holds at every level; `more`
+never adds decoration.
+
 ### Named Rules
 
 **The Motion-Is-State Rule.** Every animation reports a state change: something

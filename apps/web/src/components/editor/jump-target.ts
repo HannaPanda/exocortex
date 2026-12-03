@@ -1,3 +1,5 @@
+import { prefersReducedMotion } from '@exocortex/ui';
+
 /**
  * The heading a jump landed on, lit for a moment (issue #290).
  *
@@ -77,7 +79,7 @@ export function flashJumpTarget(element: HTMLElement, scroller: HTMLElement | nu
 
   current.get(parent)?.();
   const view = parent.ownerDocument.defaultView ?? window;
-  const reduced = view.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = prefersReducedMotion();
   const parentRect = parent.getBoundingClientRect();
   const box = jumpTargetBox(rect, {
     top: parentRect.top - parent.scrollTop,

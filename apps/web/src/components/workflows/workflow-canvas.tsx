@@ -39,7 +39,7 @@ import {
   type WorkflowNode,
   type WorkflowNodeType,
 } from '@exocortex/contracts';
-import { cn, Popover, PopoverContent, PopoverTrigger } from '@exocortex/ui';
+import { cn, Popover, PopoverContent, PopoverTrigger, prefersReducedMotion } from '@exocortex/ui';
 
 import { NodeTypeMark, WorkflowAddMenu } from './workflow-add-menu';
 import { connect, moveNode } from './workflow-draft';
@@ -102,12 +102,6 @@ const AddFromContext = React.createContext<AddFrom | null>(null);
 
 /** The lowest zoom a whole graph is fitted at; below it the cards stop being readable. */
 const FIT_MIN_ZOOM = 0.7;
-
-export function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
-}
 
 /** A view change that animates, unless the reader asked for no motion. */
 export function viewDuration(ms = 200): number {

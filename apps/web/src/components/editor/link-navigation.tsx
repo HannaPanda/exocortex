@@ -16,6 +16,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  prefersReducedMotion,
 } from '@exocortex/ui';
 
 import { DocumentIcon } from '@/components/document/document-icon';
@@ -155,7 +156,7 @@ export function useLinkNavigation({
           // The heading is lit where it lands (issue #290), before the scroll
           // starts so the field hears it arrive.
           flashJumpTarget(block, block.closest<HTMLElement>('.exocortex-page-scroll'));
-          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const reduced = prefersReducedMotion();
           block.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
           return;
         }

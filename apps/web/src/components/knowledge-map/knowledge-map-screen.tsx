@@ -5,7 +5,14 @@ import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import { type KnowledgeMapEdgeKind } from '@exocortex/contracts';
-import { Button, EmptyState, ErrorState, LoadingState } from '@exocortex/ui';
+import {
+  Button,
+  EmptyState,
+  ErrorState,
+  LoadingState,
+  MOTION_ATTRIBUTE,
+  prefersReducedMotion,
+} from '@exocortex/ui';
 
 import { useKnowledgeMapCommands } from '@/components/palette/knowledge-map-commands';
 import { useKnowledgeMap } from '@/lib/api/knowledge-map-queries';
@@ -25,16 +32,21 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 function subscribeReducedMotion(onChange: () => void): () => void {
   const query = window.matchMedia(REDUCED_MOTION);
   query.addEventListener('change', onChange);
-  return () => query.removeEventListener('change', onChange);
+  // The account's "Animationen: aus" (issue #299) arrives as an attribute.
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributeFilter: [MOTION_ATTRIBUTE] });
+  return () => {
+    query.removeEventListener('change', onChange);
+    observer.disconnect();
+  };
 }
 
-/** The operating system's wish for less motion, read live. False on the server. */
+/**
+ * The wish for less motion, read live: the operating system's or the
+ * account's (issue #299). False on the server.
+ */
 function usePrefersReducedMotion(): boolean {
-  return React.useSyncExternalStore(
-    subscribeReducedMotion,
-    () => window.matchMedia(REDUCED_MOTION).matches,
-    () => false,
-  );
+  return React.useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, () => false);
 }
 
 const DEFAULT_KINDS: readonly KnowledgeMapEdgeKind[] = ['link', 'similar', 'entity'];

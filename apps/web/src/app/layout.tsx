@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from 'next';
+import { cookies } from 'next/headers';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
 
+import { DEFAULT_MOTION_LEVEL } from '@exocortex/contracts';
+
 import { Providers } from '@/components/providers';
 import { ServiceWorkerRegistration } from '@/components/service-worker-registration';
+import { MOTION_COOKIE, motionFromCookie } from '@/lib/motion-cookie';
 import { tabTitle } from '@/lib/tab-title';
 
 import './globals.css';
@@ -45,11 +49,16 @@ export const viewport: Viewport = {
  * reader pronounces the page in the language it is written in and the
  * browser hyphenates and offers translation correctly. The provider hands
  * the client components the messages of that language only.
+ *
+ * `data-motion` is the account's motion choice as this browser last saw it
+ * (issue #299), so the first frame already moves as much as the person
+ * wants; `MotionSync` corrects it once the account's answer is in.
  */
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const locale = await getLocale();
+  const [locale, cookieStore] = await Promise.all([getLocale(), cookies()]);
+  const motion = motionFromCookie(cookieStore.get(MOTION_COOKIE)?.value) ?? DEFAULT_MOTION_LEVEL;
   return (
-    <html lang={locale} data-theme="dark" suppressHydrationWarning>
+    <html lang={locale} data-theme="dark" data-motion={motion} suppressHydrationWarning>
       <body>
         <NextIntlClientProvider>
           <Providers>{children}</Providers>

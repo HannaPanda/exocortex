@@ -4,6 +4,7 @@ import { type Editor } from '@tiptap/react';
 import * as React from 'react';
 
 import { type PageOutlineEntry, readPageOutline, sameOutline } from '@exocortex/editor';
+import { prefersReducedMotion } from '@exocortex/ui';
 
 import { flashJumpTarget } from '../jump-target';
 
@@ -295,7 +296,7 @@ export function useOutlineTracking(editor: Editor, pinRequested: boolean): Outli
         scroller.getBoundingClientRect().top +
         scroller.scrollTop -
         JUMP_OFFSET;
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduced = prefersReducedMotion();
       // The section is current from the moment it is chosen, not once the
       // smooth scroll has passed every heading in between.
       if (targetIndex >= 0) {
