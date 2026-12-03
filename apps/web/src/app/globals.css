@@ -547,9 +547,12 @@
      (language and copy, issue #304): the bar stands in that corner and covers
      no code however long the first line is. The strip stays while the bar is
      hidden, because a padding that came and went with the pointer would make
-     the code jump. A read-only page has no bar and keeps the even padding. */
+     the code jump. The bottom keeps the same space as the top (issue #342), so
+     the code sits in the middle of its block rather than pressed to its foot;
+     the sides keep `p-3`, because width is what a line of code runs short of.
+     A read-only page has no bar and keeps the even padding. */
   .exocortex-editor .ProseMirror[contenteditable='true'] pre {
-    @apply pt-9;
+    @apply py-8;
   }
 
   /* Line numbers (issue #321). Each number is a widget at the start of its

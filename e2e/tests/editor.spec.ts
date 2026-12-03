@@ -563,6 +563,16 @@ test.describe('editor', () => {
     expect(first.bar.x + first.bar.width).toBeGreaterThan(first.pre.x + first.pre.width - 12);
     // ... and above the first line, however far that line runs to the right.
     expect(first.bar.y + first.bar.height).toBeLessThanOrEqual(first.code.y);
+    // The code sits in the middle: as much space below it as above (#342).
+    const top = await pre.evaluate(
+      (element) =>
+        (
+          globalThis as unknown as {
+            getComputedStyle: (target: unknown) => { paddingTop: string };
+          }
+        ).getComputedStyle(element).paddingTop,
+    );
+    await expect(pre).toHaveCSS('padding-bottom', top);
 
     // The caret moving does not move the bar.
     await page.keyboard.press('ArrowUp');
