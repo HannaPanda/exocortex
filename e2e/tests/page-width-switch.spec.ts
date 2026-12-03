@@ -126,7 +126,7 @@ function topOf(page: Page, text: string): Promise<number> {
   return page.locator('.exocortex-page-scroll').evaluate((element, needle) => {
     const scroller = element as unknown as Elementish;
     // Inline: a function passed to `evaluate` runs in the page and sees nothing of this file.
-    const block = Array.from(scroller.querySelectorAll('.ProseMirror > *')).find(
+    const block = Array.from(scroller.querySelectorAll('.ProseMirror h2, .ProseMirror p')).find(
       (candidate) => candidate.textContent?.startsWith(needle) === true,
     );
     if (block === undefined) throw new Error(`no block ${needle}`);
@@ -166,7 +166,7 @@ test.describe('switching the page width', () => {
     await openPage(page);
     await page.locator('.exocortex-page-scroll').evaluate((element, needle) => {
       const scroller = element as unknown as Elementish;
-      const heading = Array.from(scroller.querySelectorAll('.ProseMirror > h2')).find(
+      const heading = Array.from(scroller.querySelectorAll('.ProseMirror h2')).find(
         (candidate) => candidate.textContent?.startsWith(needle) === true,
       );
       if (heading === undefined) throw new Error(`no heading ${needle}`);

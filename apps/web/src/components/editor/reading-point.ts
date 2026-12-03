@@ -24,8 +24,11 @@ import { type EditorView } from '@tiptap/pm/view';
  *   own height, so a long paragraph half scrolled past stays half past.
  *
  * The place is taken while the page is still: after a scroll and after a
- * transaction. It records the width it was taken at, so a place measured
- * after the rewrap (a scroll frame that ran just then) restores nothing.
+ * transaction. Never between a change of width and the resize report about
+ * it: a transaction arrives with the new page width (the document's update
+ * re-renders the page), and a frame measuring then would already see the
+ * rewrapped text and keep that as the place. So a place is only taken in the
+ * width the observer last reported, and the observer puts it back.
  */
 export const readingPointKey = new PluginKey('readingPoint');
 
@@ -100,6 +103,8 @@ class ReadingPointView {
   private point: ReadingPoint | null = null;
   /** The editor's width when `point` was taken. */
   private width = 0;
+  /** The editor's width as the resize observer last reported it. */
+  private observed = 0;
   private frame: number | null = null;
   private readonly resize: ResizeObserver | null;
 
@@ -139,6 +144,10 @@ class ReadingPointView {
     if (this.view.isDestroyed) return;
     const scroller = this.attach();
     if (scroller === null) return;
+    const width = this.view.dom.clientWidth;
+    // A change of width the observer has not reported yet: keep the place
+    // from before it, the observer is about to put it back.
+    if (width !== this.observed) return;
     const viewport = this.viewport(scroller);
     this.point = readingPointOf({
       scrollTop: scroller.scrollTop,
@@ -147,13 +156,14 @@ class ReadingPointView {
       caret: this.caret(),
       topBlock: this.topBlock(viewport),
     });
-    this.width = this.view.dom.clientWidth;
+    this.width = width;
   };
 
   private readonly onResize = (): void => {
     if (this.view.isDestroyed) return;
     const scroller = this.attach();
     const width = this.view.dom.clientWidth;
+    this.observed = width;
     const { point } = this;
     if (scroller === null || point === null || width === this.width || this.width === 0) {
       this.schedule();
