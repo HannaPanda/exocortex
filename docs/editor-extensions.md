@@ -934,8 +934,10 @@ the place itself (issue #344):
   is chosen); else the first block reaching into the screen, with the share
   of its height already scrolled past. At the very top there is nothing to
   keep.
-- **When it is taken:** in the frame after a scroll or a transaction, with
-  the editor's width it was taken at.
+- **When it is taken:** in the frame after a scroll or a transaction, and
+  only in the width the resize observer last reported. The document update
+  that changes the width also dispatches transactions, and a frame measuring
+  before the observer has run would keep the rewrapped page as the place.
 - **When it is put back** (`readingPointShift`): when a `ResizeObserver` on
   the editor reports a width other than that one. The end is scrolled to; the
   caret and the block are scrolled by the difference. A place taken after the
