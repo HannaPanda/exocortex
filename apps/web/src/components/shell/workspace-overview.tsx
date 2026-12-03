@@ -466,7 +466,7 @@ function WorkspaceOverviewBody({
           <SectionRule>
             <span id="overview-sections">{t('sections')}</span>
           </SectionRule>
-          <ul className="grid gap-x-8 sm:grid-cols-2">
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-x-8 sm:grid-cols-2">
             {data.sections.map((section) => (
               <SectionRow key={section.id} workspaceId={workspaceId} section={section} />
             ))}
