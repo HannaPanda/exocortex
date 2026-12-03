@@ -106,6 +106,7 @@ import { BlockMarquee } from './block-marquee';
 import { BlockNodeRange } from './node-range';
 import { PageAddressPaste } from './page-address-paste';
 import { PaletteFileUpload } from './palette-file-upload';
+import { ReadingPointKeeper } from './reading-point';
 import {
   type AskSavedQueryEmbed,
   SavedQueryEmbedPromptContext,
@@ -113,7 +114,6 @@ import {
 } from './saved-query-embed-context';
 import { Spellcheck } from './spellcheck';
 import { WebAddressPaste } from './web-address-paste';
-import { ReadingPointKeeper } from './reading-point';
 import { WritingRoom } from './writing-room';
 
 interface CollaborativeEditorProps {
