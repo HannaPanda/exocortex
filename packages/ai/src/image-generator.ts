@@ -26,6 +26,11 @@ export interface GenerateImageInput {
    * for in a chat has no shape anybody decided for it.
    */
   framing?: 'cover' | 'free';
+  /**
+   * A picture to change instead of drawing from nothing (issue #350): sent
+   * beside the words, which then describe the change.
+   */
+  sourceImage?: { data: Buffer; mimeType: string };
   signal?: AbortSignal;
   timeoutMs?: number;
   correlationId: string;
@@ -86,10 +91,34 @@ const COVER_STYLE_HINT =
   'Atmospheric and uncluttered, with no text, no letters and no watermarks, ' +
   'and nothing important near the edges: a page title is drawn over it.';
 
+/**
+ * Said beside a picture to change, so the model edits it rather than taking
+ * it as inspiration for a new one.
+ */
+const EDIT_HINT =
+  'Edit the attached image as described above. Return the edited image. ' +
+  'Keep everything the description does not mention as it is.';
+
 /** The text the image model reads: the asker's words, and the cover's frame for a cover. */
-export function framedPrompt(input: Pick<GenerateImageInput, 'prompt' | 'framing'>): string {
+export function framedPrompt(
+  input: Pick<GenerateImageInput, 'prompt' | 'framing' | 'sourceImage'>,
+): string {
   const prompt = input.prompt.slice(0, MAX_IMAGE_PROMPT_CHARS);
+  if (input.sourceImage !== undefined) return `${prompt}\n\n${EDIT_HINT}`;
   return (input.framing ?? 'cover') === 'cover' ? `${prompt}\n\n${COVER_STYLE_HINT}` : prompt;
+}
+
+/** The user message: the words alone, or the words and the picture to change. */
+function imageMessageContent(
+  input: GenerateImageInput,
+): string | ({ type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } })[] {
+  const text = framedPrompt(input);
+  if (input.sourceImage === undefined) return text;
+  const { data, mimeType } = input.sourceImage;
+  return [
+    { type: 'text', text },
+    { type: 'image_url', image_url: { url: `data:${mimeType};base64,${data.toString('base64')}` } },
+  ];
 }
 
 // ---------------------------------------------------------------------------
@@ -152,7 +181,7 @@ export class OpenRouterImageGenerator implements ImageGenerator {
           messages: [
             {
               role: 'user',
-              content: framedPrompt(input),
+              content: imageMessageContent(input),
             },
           ],
           // The price of the picture comes back in the answer, so the usage

@@ -53,7 +53,7 @@ describe('exo_image_generate (issue #350)', () => {
       {
         method: 'POST',
         path: '/api/ai/images',
-        body: { prompt: 'Ein Fuchs im Schnee', documentId: null },
+        body: { prompt: 'Ein Fuchs im Schnee', documentId: null, sourceAttachmentId: null },
         timeoutMs: 160_000,
       },
     ]);
@@ -68,7 +68,11 @@ describe('exo_image_generate (issue #350)', () => {
       image: { ...image, documentId: 'pagexxx1', conversationId: null },
     });
     const result = await imageGenerateTool.run(client, { prompt: 'Logo', documentId: 'pagexxx1' });
-    expect(calls[0]?.body).toEqual({ prompt: 'Logo', documentId: 'pagexxx1' });
+    expect(calls[0]?.body).toEqual({
+      prompt: 'Logo',
+      documentId: 'pagexxx1',
+      sourceAttachmentId: null,
+    });
     expect(result.text).toContain('![Beschreibung](/api/attachments/picturex1/download)');
   });
 
@@ -81,6 +85,26 @@ describe('exo_image_generate (issue #350)', () => {
     expect(result.isError).toBe(true);
     expect(result.text).toContain('eigene Schlüssel des Arbeitsbereichs hat kein Guthaben');
     expect(result.text).toContain('Nicht wiederholen');
+  });
+});
+
+describe('exo_image_generate with a picture to change (issue #350)', () => {
+  it('sends the picture and says plainly when the model cannot edit', async () => {
+    const { client, calls } = createFakeClient({
+      outcome: 'failed',
+      error: { code: 'edit_unsupported', model: 'test/draw-only' },
+    });
+    const result = await imageGenerateTool.run(client, {
+      prompt: 'Entferne den Fleck',
+      sourceAttachmentId: 'picturex1',
+    });
+    expect(calls[0]?.body).toEqual({
+      prompt: 'Entferne den Fleck',
+      documentId: null,
+      sourceAttachmentId: 'picturex1',
+    });
+    expect(result.isError).toBe(true);
+    expect(result.text).toContain('kein vorhandenes Bild bearbeiten');
   });
 });
 

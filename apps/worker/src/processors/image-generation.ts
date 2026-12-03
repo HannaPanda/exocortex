@@ -1,6 +1,10 @@
-import { AiImageEmptyError, type ImageGenerator } from '@exocortex/ai';
+import { AiImageEmptyError, AiProviderError, type ImageGenerator } from '@exocortex/ai';
 import {
   type AiUsage,
+  ATTACHMENT_IMAGE_DEFAULT_MAX_EDGE,
+  attachmentImageResponseSchema,
+  type ImageGenerationError,
+  type ImageGenerationJob,
   type ImageGenerationResult,
   type QUEUE_NAMES,
   type Settings,
@@ -36,6 +40,82 @@ type ImageGenerationContext = JobContext<typeof QUEUE_NAMES.imageGeneration>;
 export function generatedImageFilename(mimeType: string): string {
   const extension = mimeType === 'image/jpeg' ? 'jpg' : mimeType === 'image/webp' ? 'webp' : 'png';
   return `ki-bild.${extension}`;
+}
+
+/**
+ * Statuses with which a provider refuses a request it cannot serve before
+ * answering. With a picture to change attached, that is an image model that
+ * draws but does not edit, which is worth saying instead of "failed".
+ */
+const EDIT_REFUSED_STATUSES = new Set([400, 404, 415, 422]);
+
+/** How a failed call ends for the request: the cover's reading, plus the edit refusal. */
+export function imageFailure(
+  error: unknown,
+  model: string,
+  usedOwnKey: boolean,
+  editing: boolean,
+): { error: ImageGenerationError; record: ReturnType<typeof coverFailure> } {
+  const failure = coverFailure(error, model, usedOwnKey);
+  if (
+    editing &&
+    error instanceof AiProviderError &&
+    error.code === 'ai_image_unavailable' &&
+    EDIT_REFUSED_STATUSES.has(error.status ?? 0)
+  ) {
+    return { error: { code: 'edit_unsupported', model }, record: failure };
+  }
+  return {
+    error: failure.status === 'TIMED_OUT' ? { code: 'timed_out' } : failure.detail,
+    record: failure,
+  };
+}
+
+/** The picture to change, read as the person who asked through the ordinary image read. */
+async function readSourceImage(
+  apiClient: ExocortexApiClient,
+  attachmentId: string,
+): Promise<{ data: Buffer; mimeType: string } | null> {
+  try {
+    const image = await apiClient.request({
+      method: 'GET',
+      path: `/api/attachments/${attachmentId}/image`,
+      query: { maxEdge: ATTACHMENT_IMAGE_DEFAULT_MAX_EDGE },
+      responseSchema: attachmentImageResponseSchema,
+    });
+    return { data: Buffer.from(image.data, 'base64'), mimeType: image.mimeType };
+  } catch {
+    return null;
+  }
+}
+
+/** Hands the picture to the API as the asker: onto the page, or into the chat under its run. */
+async function uploadPicture(
+  apiClient: ExocortexApiClient,
+  target: ImageGenerationJob['target'],
+  image: { data: Buffer; mimeType: string },
+): Promise<string> {
+  const file = {
+    filename: generatedImageFilename(image.mimeType),
+    contentType: image.mimeType,
+    bytes: image.data,
+  };
+  if (target.kind === 'page') {
+    const uploaded = await apiClient.upload({
+      ...file,
+      path: `/api/workspaces/${target.workspaceId}/attachments`,
+      fields: { documentId: target.documentId },
+      responseSchema: uploadAttachmentResponseSchema,
+    });
+    return uploaded.attachment.id;
+  }
+  const uploaded = await apiClient.upload({
+    ...file,
+    path: `/api/ai/conversations/${target.conversationId}/attachments`,
+    fields: { generatedByRunId: target.runId },
+    responseSchema: uploadChatAttachmentResponseSchema,
+  });
+  return uploaded.attachment.id;
 }
 
 /**
@@ -87,6 +167,13 @@ export function createImageGenerationProcessor(dependencies: ImageGenerationDepe
 
     const usedOwnKey = key.usedOwnKey && generator.provider === 'openrouter';
     const { target } = payload;
+    const apiClient = dependencies.apiClientFor(payload.userId);
+    // A picture to change is read before anything is paid for; one that
+    // cannot be read ends the request without asking a model.
+    const sourceId = payload.sourceAttachmentId ?? null;
+    const sourceImage = sourceId === null ? undefined : await readSourceImage(apiClient, sourceId);
+    if (sourceImage === null) return { outcome: 'failed', error: { code: 'source_unreadable' } };
+
     const startedAt = new Date();
     let usage: AiUsage | null = null;
     const record = (outcome: Pick<ImageRunRecord, 'status' | 'errorCode' | 'diagnosis'>) =>
@@ -109,38 +196,16 @@ export function createImageGenerationProcessor(dependencies: ImageGenerationDepe
       const image = await generator.generate({
         prompt: payload.prompt,
         framing: 'free',
+        sourceImage,
         timeoutMs: Math.min(settings['ai.timeoutMs'], IMAGE_MODEL_TIMEOUT_MS),
         correlationId: payload.correlationId,
       });
       usage = image.usage;
-
-      const apiClient = dependencies.apiClientFor(payload.userId);
-      const file = {
-        filename: generatedImageFilename(image.mimeType),
-        contentType: image.mimeType,
-        bytes: image.data,
-      };
-      const attachmentId =
-        target.kind === 'page'
-          ? (
-              await apiClient.upload({
-                ...file,
-                path: `/api/workspaces/${target.workspaceId}/attachments`,
-                fields: { documentId: target.documentId },
-                responseSchema: uploadAttachmentResponseSchema,
-              })
-            ).attachment.id
-          : (
-              await apiClient.upload({
-                ...file,
-                path: `/api/ai/conversations/${target.conversationId}/attachments`,
-                fields: { generatedByRunId: target.runId },
-                responseSchema: uploadChatAttachmentResponseSchema,
-              })
-            ).attachment.id;
+      const attachmentId = await uploadPicture(apiClient, target, image);
 
       logger.info('Picture generated', {
         target: target.kind,
+        edited: sourceImage !== undefined,
         model: image.model,
         byteSize: image.data.byteLength,
         attachmentId,
@@ -151,20 +216,18 @@ export function createImageGenerationProcessor(dependencies: ImageGenerationDepe
     } catch (error) {
       logger.error('Picture generation failed', error, {
         target: target.kind,
+        edited: sourceImage !== undefined,
         model: generator.model,
         usedOwnKey,
       });
       if (usage === null && error instanceof AiImageEmptyError) usage = error.usage;
-      const failure = coverFailure(error, generator.model, usedOwnKey);
+      const failure = imageFailure(error, generator.model, usedOwnKey, sourceImage !== undefined);
       await record({
-        status: failure.status,
-        errorCode: failure.errorCode,
-        diagnosis: failure.diagnosis,
+        status: failure.record.status,
+        errorCode: failure.record.errorCode,
+        diagnosis: failure.record.diagnosis,
       });
-      return {
-        outcome: 'failed',
-        error: failure.status === 'TIMED_OUT' ? { code: 'timed_out' } : failure.detail,
-      };
+      return { outcome: 'failed', error: failure.error };
     }
   };
 }

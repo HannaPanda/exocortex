@@ -21,6 +21,16 @@ describe('framedPrompt (issue #350)', () => {
     expect(framedPrompt({ prompt: 'Berge' })).toMatch(/^Berge\n\nWide banner image/);
     expect(framedPrompt({ prompt: 'Ein Fuchs', framing: 'free' })).toBe('Ein Fuchs');
   });
+
+  it('asks for an edit when a picture to change goes along', () => {
+    const text = framedPrompt({
+      prompt: 'Entferne den Fleck',
+      framing: 'free',
+      sourceImage: { data: Buffer.from('x'), mimeType: 'image/png' },
+    });
+    expect(text).toMatch(/^Entferne den Fleck\n\nEdit the attached image/);
+    expect(text).not.toContain('banner');
+  });
 });
 
 describe('createSolidPng', () => {
@@ -106,6 +116,40 @@ describe('OpenRouterImageGenerator', () => {
     expect(result.mimeType).toBe('image/png');
     expect(result.data.equals(png)).toBe(true);
     expect(result.model).toBe('test/image');
+  });
+
+  it('sends a picture to change as an image part beside the words (issue #350)', async () => {
+    const png = createSolidPng(2, 2, [1, 2, 3]);
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          choices: [
+            {
+              message: {
+                images: [{ image_url: { url: `data:image/png;base64,${png.toString('base64')}` } }],
+              },
+            },
+          ],
+        }),
+        { status: 200 },
+      ),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+
+    await generator().generate({
+      prompt: 'Entferne den Fleck',
+      framing: 'free',
+      sourceImage: { data: png, mimeType: 'image/png' },
+      correlationId: 'c1',
+    });
+
+    const init = fetchMock.mock.calls[0]?.[1] as RequestInit;
+    const body = JSON.parse(String(init.body)) as {
+      messages: { content: { type: string; image_url?: { url: string } }[] }[];
+    };
+    const parts = body.messages[0]?.content ?? [];
+    expect(parts.map((part) => part.type)).toEqual(['text', 'image_url']);
+    expect(parts[1]?.image_url?.url).toBe(`data:image/png;base64,${png.toString('base64')}`);
   });
 
   it('reports an answer without a picture instead of returning an empty buffer', async () => {

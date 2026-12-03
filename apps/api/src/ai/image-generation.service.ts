@@ -1,12 +1,18 @@
 import { Inject, Injectable } from '@nestjs/common';
 
-import { assertPolicy, canEditDocument, WorkspaceAccessService } from '@exocortex/auth';
+import {
+  assertPolicy,
+  canDownloadAttachment,
+  canEditDocument,
+  WorkspaceAccessService,
+} from '@exocortex/auth';
 import {
   attachmentDownloadPath,
   type GenerateImageRequest,
   type GenerateImageResponse,
   type ImageGenerationJob,
   imageGenerationResultSchema,
+  isAttachmentImageSource,
   QUEUE_NAMES,
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
@@ -56,6 +62,8 @@ export class ImageGenerationService {
     correlationId: string;
   }): Promise<GenerateImageResponse> {
     const { workspaceId, target } = await this.resolveTarget(input);
+    const sourceAttachmentId = input.request.sourceAttachmentId ?? null;
+    if (sourceAttachmentId !== null) await this.assertSource(sourceAttachmentId, input.userId);
 
     const settings = await this.settings.getForWorkspace(workspaceId);
     if (!settings['ai.enabled'] || !settings['ai.imageGenerationEnabled']) {
@@ -71,6 +79,7 @@ export class ImageGenerationService {
           workspaceId,
           userId: input.userId,
           prompt: input.request.prompt,
+          sourceAttachmentId,
           target,
         },
         { timeoutMs: IMAGE_GENERATION_WAIT_MS },
@@ -103,6 +112,31 @@ export class ImageGenerationService {
         model: result.model,
       },
     };
+  }
+
+  /**
+   * A picture to change has to be one the caller may download, and a raster
+   * picture: the worker reads it again as the caller, so this is the early,
+   * free answer rather than the only check.
+   */
+  private async assertSource(attachmentId: string, userId: string): Promise<void> {
+    const context = await this.access.findAttachmentContext(attachmentId, userId);
+    if (context === null) {
+      throw new AppError(
+        'attachment_access_denied',
+        'Attachment does not exist or is not visible to this user',
+      );
+    }
+    assertPolicy(
+      canDownloadAttachment(context.role, context.attachment, context.attachment.workspaceId),
+    );
+    if (!isAttachmentImageSource(context.attachment.mimeType)) {
+      throw new AppError(
+        'attachment_not_editable',
+        `Attachment is ${context.attachment.mimeType}; only a PNG, JPEG, WebP, GIF or AVIF picture can be changed`,
+        { mimeType: context.attachment.mimeType },
+      );
+    }
   }
 
   private async resolveTarget(input: {

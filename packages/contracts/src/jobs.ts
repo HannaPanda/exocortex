@@ -789,6 +789,8 @@ export const imageGenerationJobSchema = jobBase.extend({
   workspaceId: idSchema,
   userId: idSchema,
   prompt: z.string().min(1).max(2_000),
+  /** A picture to change rather than draw from nothing, read as `userId` (issue #350). */
+  sourceAttachmentId: idSchema.nullable().default(null),
   target: z.discriminatedUnion('kind', [
     z.object({ kind: z.literal('page'), documentId: idSchema, workspaceId: idSchema }),
     z.object({

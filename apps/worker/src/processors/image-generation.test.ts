@@ -42,13 +42,17 @@ const chatTarget: ImageGenerationJob['target'] = {
   documentId: null,
 };
 
-function job(target: ImageGenerationJob['target'] = chatTarget) {
+function job(
+  target: ImageGenerationJob['target'] = chatTarget,
+  sourceAttachmentId: string | null = null,
+) {
   return {
     payload: {
       correlationId: 'c1',
       workspaceId: 'ws000001',
       userId: 'user0001',
       prompt: 'Ein Fuchs im Schnee',
+      sourceAttachmentId,
       target,
     },
     logger,
@@ -59,6 +63,7 @@ function setup(input: {
   key?: ResolvedAiKey | WorkspaceKeyUnreadableError;
   generate?: ImageGenerator['generate'];
   settings?: Settings;
+  readImage?: (input: { method: string; path: string }) => Promise<unknown>;
 }) {
   const records: ImageRunRecord[] = [];
   const generate = vi.fn(
@@ -75,6 +80,24 @@ function setup(input: {
   const upload = vi.fn(async (_input: { path: string; fields?: Record<string, string> }) => ({
     attachment: { id: 'picture1' },
   }));
+  const request = vi.fn(
+    input.readImage ??
+      (async () => ({
+        attachmentId: 'source01',
+        documentId: null,
+        filename: 'portrait.png',
+        sourceMimeType: 'image/png',
+        sourceByteSize: 3,
+        originalWidth: 1,
+        originalHeight: 1,
+        mimeType: 'image/png',
+        byteSize: 3,
+        width: 1,
+        height: 1,
+        resized: false,
+        data: Buffer.from('src').toString('base64'),
+      })),
+  );
   const processor = createImageGenerationProcessor({
     imageGeneratorFor,
     aiKeyFor: vi.fn(async () => {
@@ -85,10 +108,10 @@ function setup(input: {
     recordImageRun: vi.fn(async (record: ImageRunRecord) => {
       records.push(record);
     }),
-    apiClientFor: () => ({ upload }) as unknown as ExocortexApiClient,
+    apiClientFor: () => ({ upload, request }) as unknown as ExocortexApiClient,
     settings: vi.fn(async () => input.settings ?? settings),
   });
-  return { processor, records, upload, generate, imageGeneratorFor };
+  return { processor, records, upload, request, generate, imageGeneratorFor };
 }
 
 describe('createImageGenerationProcessor (issue #350)', () => {
@@ -164,6 +187,47 @@ describe('createImageGenerationProcessor (issue #350)', () => {
       error: { code: 'key_refused', reason: 'credits', ownKey: false },
     });
     expect(upload).not.toHaveBeenCalled();
+    expect(records[0]).toMatchObject({ status: 'FAILED' });
+  });
+
+  it('reads the picture to change as the asker and sends it along', async () => {
+    const { processor, request, generate } = setup({});
+    const result = await processor(job(chatTarget, 'source01'));
+    expect(result).toMatchObject({ outcome: 'ready' });
+    expect(request.mock.calls[0]?.[0]).toMatchObject({
+      method: 'GET',
+      path: '/api/attachments/source01/image',
+    });
+    expect(generate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        sourceImage: { data: Buffer.from('src'), mimeType: 'image/png' },
+      }),
+    );
+  });
+
+  it('pays for nothing when the picture to change cannot be read', async () => {
+    const { processor, records, generate } = setup({
+      readImage: async () => {
+        throw new Error('attachment_access_denied');
+      },
+    });
+    const result = await processor(job(chatTarget, 'source01'));
+    expect(result).toEqual({ outcome: 'failed', error: { code: 'source_unreadable' } });
+    expect(generate).not.toHaveBeenCalled();
+    expect(records).toEqual([]);
+  });
+
+  it('says the model cannot edit when it refuses the picture, and counts the call', async () => {
+    const { processor, records } = setup({
+      generate: async () => {
+        throw new AiProviderError('ai_image_unavailable', 'no image input', { status: 400 });
+      },
+    });
+    const result = await processor(job(chatTarget, 'source01'));
+    expect(result).toEqual({
+      outcome: 'failed',
+      error: { code: 'edit_unsupported', model: 'test/image' },
+    });
     expect(records[0]).toMatchObject({ status: 'FAILED' });
   });
 

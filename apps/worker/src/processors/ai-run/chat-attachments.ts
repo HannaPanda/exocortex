@@ -120,6 +120,13 @@ function contextText(
     const note = file.trust === undefined ? null : attachmentTrustNote(file.trust);
     if (note !== null) parts.push(`${file.filename}: ${note}`);
   }
+  // This deployment's own line, outside the fence: which id names which
+  // picture, so a picture can be changed with `exo_image_generate` (#350).
+  parts.push(
+    `Kennungen der Bilder (für exo_image_generate mit sourceAttachmentId): ${attachments
+      .map((file) => `${file.filename}: ${file.id}`)
+      .join(', ')}`,
+  );
   return parts.join('\n\n');
 }
 

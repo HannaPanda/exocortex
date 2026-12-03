@@ -39,26 +39,38 @@ export function imageErrorText(error: ImageGenerationError): string {
       return 'Das Bild kam nicht rechtzeitig. Die Person kann es noch einmal versuchen lassen; jeder Versuch kostet.';
     case 'failed':
       return 'Das Bild konnte nicht erzeugt werden. Nicht von selbst wiederholen, jeder Versuch kostet.';
+    case 'edit_unsupported':
+      return `Das Bildmodell ${error.model} kann malen, aber kein vorhandenes Bild bearbeiten. Sag der Person, dass Bearbeiten hier nicht geht; ein neues Bild nach Beschreibung geht weiterhin.`;
+    case 'source_unreadable':
+      return 'Das Bild, das geändert werden soll, ließ sich nicht lesen. Prüf die Kennung (sourceAttachmentId).';
   }
 }
 
 export const imageGenerateTool: AnyToolDefinition = defineTool({
   name: 'exo_image_generate',
   description:
-    'Lässt ein Bildmodell ein Bild nach einer Beschreibung malen und wartet darauf (bis zu zwei ' +
-    'Minuten). Jedes Bild kostet Geld und zählt wie ein Titelbild in der Nutzung; frag nicht ' +
-    'mehrmals nach demselben Bild. prompt: was zu sehen sein soll, möglichst konkret (Motiv, ' +
-    'Stil, Format), in der Sprache der Person. Ohne documentId landet das Bild im Chat, unter ' +
-    'deiner Antwort: von dort kann die Person es ansehen, herunterladen und in eine Seite ' +
-    'übernehmen; verlinke es dann nicht zusätzlich. Das geht nur in einem Chat. Mit documentId ' +
-    'wird es eine Datei dieser Seite (Bearbeitungsrecht nötig) und die Antwort nennt die ' +
-    'Adresse zum Einbetten mit exo_page_write; ein Bild, das schon im Chat liegt, kommt mit ' +
-    'exo_attachment_copy auf eine Seite.',
+    'Lässt ein Bildmodell ein Bild nach einer Beschreibung malen oder ein vorhandenes Bild ' +
+    'bearbeiten, und wartet darauf (bis zu zwei Minuten). Jedes Bild kostet Geld und zählt wie ' +
+    'ein Titelbild in der Nutzung; frag nicht mehrmals nach demselben Bild. prompt: was zu sehen ' +
+    'sein soll, möglichst konkret (Motiv, Stil, Format), in der Sprache der Person; beim ' +
+    'Bearbeiten, was sich ändern soll („entferne den Fleck links auf der Wange“). ' +
+    'sourceAttachmentId: das Bild, das geändert werden soll, etwa eines, das die Person im Chat ' +
+    'angehängt hat (seine Kennung steht bei den Bildern zur Nachricht), eines, das du vorher ' +
+    'erzeugt hast (Kennung aus der Antwort dieses Werkzeugs), oder ein Bild einer Seite. Ohne ' +
+    'documentId landet das Bild im Chat, unter deiner Antwort: von dort kann die Person es ' +
+    'ansehen, herunterladen und in eine Seite übernehmen; verlinke es dann nicht zusätzlich. Das ' +
+    'geht nur in einem Chat. Mit documentId wird es eine Datei dieser Seite (Bearbeitungsrecht ' +
+    'nötig) und die Antwort nennt die Adresse zum Einbetten mit exo_page_write; ein Bild, das ' +
+    'schon im Chat liegt, kommt mit exo_attachment_copy auf eine Seite. Das Original bleibt ' +
+    'immer, wie es ist.',
   inputSchema: z.object({
     prompt: z.string().trim().min(1).max(IMAGE_PROMPT_MAX_CHARS),
     documentId: idSchema
       .optional()
       .describe('Die Seite, zu der das Bild gehören soll. Weglassen für ein Bild im Chat.'),
+    sourceAttachmentId: idSchema
+      .optional()
+      .describe('Das Bild, das bearbeitet werden soll. Weglassen für ein neues Bild.'),
   }),
   surfaces: ['mcp', 'ai'],
   domain: 'core',
@@ -69,7 +81,11 @@ export const imageGenerateTool: AnyToolDefinition = defineTool({
     const result = await client.request({
       method: 'POST',
       path: '/api/ai/images',
-      body: { prompt: input.prompt, documentId: input.documentId ?? null },
+      body: {
+        prompt: input.prompt,
+        documentId: input.documentId ?? null,
+        sourceAttachmentId: input.sourceAttachmentId ?? null,
+      },
       responseSchema: generateImageResponseSchema,
       timeoutMs: IMAGE_TOOL_TIMEOUT_MS,
     });

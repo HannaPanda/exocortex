@@ -26,6 +26,12 @@ export const generateImageRequestSchema = z.object({
    * into the conversation of the AI run asking, which only a run has.
    */
   documentId: idSchema.nullable().default(null),
+  /**
+   * A picture the caller can read that the model changes instead of drawing
+   * from nothing (issue #350): a picture attached in the chat, one a run drew,
+   * or one on a page. Its pixels go to the image model with the words.
+   */
+  sourceAttachmentId: idSchema.nullable().default(null),
 });
 export type GenerateImageRequest = z.input<typeof generateImageRequestSchema>;
 
@@ -37,6 +43,10 @@ export type GenerateImageRequest = z.input<typeof generateImageRequestSchema>;
 export const imageGenerationErrorSchema = z.union([
   documentCoverErrorDetailSchema,
   z.object({ code: z.literal('timed_out') }),
+  /** The image model refused a picture to change: it draws, but cannot edit. */
+  z.object({ code: z.literal('edit_unsupported'), model: z.string() }),
+  /** The picture to change could not be read as the person who asked. */
+  z.object({ code: z.literal('source_unreadable') }),
 ]);
 export type ImageGenerationError = z.infer<typeof imageGenerationErrorSchema>;
 
