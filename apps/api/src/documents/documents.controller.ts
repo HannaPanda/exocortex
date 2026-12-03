@@ -89,6 +89,8 @@ import {
   trashResponseSchema,
   type UpdateDocumentRequest,
   updateDocumentRequestSchema,
+  type UpdateDocumentResponse,
+  updateDocumentResponseSchema,
 } from '@exocortex/contracts';
 
 import { CurrentSession } from '../auth/session.guard';
@@ -414,12 +416,12 @@ export class DocumentsController {
 
   @Patch(':documentId')
   @ApiBody({ schema: openApiSchema(updateDocumentRequestSchema) })
-  @ApiOkResponse({ schema: openApiResponseSchema(documentSummarySchema) })
+  @ApiOkResponse({ schema: openApiResponseSchema(updateDocumentResponseSchema) })
   async update(
     @CurrentSession() session: VerifiedSession,
     @Param('documentId') documentId: string,
     @Body(zodPipe(updateDocumentRequestSchema)) body: UpdateDocumentRequest,
-  ): Promise<DocumentSummary> {
+  ): Promise<UpdateDocumentResponse> {
     return this.documents.update({
       documentId,
       userId: session.userId,

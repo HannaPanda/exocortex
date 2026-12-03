@@ -21,6 +21,7 @@ import {
   resolveDocumentLinkRequestSchema,
   resolveDocumentLinkResponseSchema,
   transclusionExportModeSchema,
+  updateDocumentResponseSchema,
 } from '@exocortex/contracts';
 
 import {
@@ -451,7 +452,9 @@ const pageRenameInputSchema = z.object({
 
 export const pageRenameTool: AnyToolDefinition = defineTool({
   name: 'exo_page_rename',
-  description: 'Benennt eine Seite um und/oder ändert ihr Symbol und dessen Farbe.',
+  description:
+    'Benennt eine Seite um und/oder ändert ihr Symbol und dessen Farbe. Zum Wegräumen einer ' +
+    'Seite ist das das falsche Werkzeug: das macht exo_page_archive (Papierkorb).',
   inputSchema: pageRenameInputSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'pages',
@@ -464,8 +467,22 @@ export const pageRenameTool: AnyToolDefinition = defineTool({
       method: 'PATCH',
       path: `/api/documents/${documentId}`,
       body,
-      responseSchema: documentSummarySchema,
+      responseSchema: updateDocumentResponseSchema,
     });
+    if (result.unchanged === true) {
+      // Said plainly, with the way out (issue #217): the run that named this
+      // wanted the page gone and reached for the one tool it had in hand.
+      return {
+        text: [
+          `Nichts geändert: Die Seite hat diesen Titel und dieses Symbol schon ` +
+            `(${formatDocumentSummary(result)}). Es wurde nichts geschrieben, und ein weiterer ` +
+            'gleicher Aufruf ändert auch nichts.',
+          'Soll die Seite weg? exo_page_archive legt sie in den Papierkorb (wiederherstellbar mit ' +
+            'exo_page_restore); erst danach kann sie endgültig gelöscht werden.',
+        ].join('\n'),
+        data: result,
+      };
+    }
     return { text: `Seite umbenannt: ${formatDocumentSummary(result)}`, data: result };
   },
 });

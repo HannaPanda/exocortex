@@ -19,6 +19,7 @@ import {
   type MoveDocumentRequest,
   QUEUE_NAMES,
   type UpdateDocumentRequest,
+  type UpdateDocumentResponse,
 } from '@exocortex/contracts';
 import { collectAncestors, type PrismaClient } from '@exocortex/database';
 import { createEmptyYjsState, EXOCORTEX_SCHEMA_VERSION } from '@exocortex/editor';
@@ -46,6 +47,9 @@ import {
 } from './document-shape';
 import { DocumentTrashService } from './document-trash.service';
 import { visiblePath } from './share-visibility';
+
+/** The fields `exo_page_rename` sends; see `unchangedSummary`. */
+const RENAME_FIELDS: ReadonlySet<string> = new Set(['title', 'icon', 'iconColor']);
 
 /** Re-exported so the many callers that import them from here keep working. */
 export { DOCUMENT_SELECT, toIconColor, toSummary } from './document-shape';
@@ -344,9 +348,11 @@ export class DocumentsService {
     userId: string;
     request: UpdateDocumentRequest;
     correlationId: string;
-  }): Promise<DocumentSummary> {
+  }): Promise<UpdateDocumentResponse> {
     const context = await this.access.requireDocumentContext(input.documentId, input.userId);
     assertPolicy(canEditDocument(context.role, context.document));
+    const unchanged = await this.unchangedSummary(input.documentId, input.request);
+    if (unchanged !== null) return unchanged;
     if (
       context.document.type !== 'COLLECTION' &&
       (input.request.databaseDescription !== undefined ||
@@ -458,6 +464,37 @@ export class DocumentsService {
       });
     }
     return summary;
+  }
+
+  /**
+   * The page as it is, when the request would set nothing it does not already
+   * have (issue #217): a rename to its own title, an icon it already wears.
+   * Answered without writing, so `updatedAt` stays, no `document.updated`
+   * reaches open sessions, the search index is not asked again and the
+   * activity feed and the agent journal stay empty. The built-in AI once
+   * renamed a page fifteen times to the title it had, each one a write.
+   *
+   * Only the fields a rename carries are compared. Anything else in the
+   * request takes the ordinary path, because its mapping is not one-to-one
+   * (a cover preset clears the picture, a description of `''` is `null`).
+   */
+  private async unchangedSummary(
+    documentId: string,
+    request: UpdateDocumentRequest,
+  ): Promise<UpdateDocumentResponse | null> {
+    const named = Object.entries(request).filter(([, value]) => value !== undefined);
+    if (!named.every(([key]) => RENAME_FIELDS.has(key))) return null;
+    const row = await this.prisma.document.findUnique({
+      where: { id: documentId },
+      select: DOCUMENT_SELECT,
+    });
+    if (row === null) return null;
+    const current = toSummary(row);
+    const same =
+      (request.title === undefined || request.title === current.title) &&
+      (request.icon === undefined || request.icon === current.icon) &&
+      (request.iconColor === undefined || request.iconColor === current.iconColor);
+    return same ? { ...current, unchanged: true } : null;
   }
 
   /** Field mapping of `PATCH /documents/:id`. Split out so `update` stays readable. */

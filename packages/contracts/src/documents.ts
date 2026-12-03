@@ -152,6 +152,17 @@ export const documentSummarySchema = z.object({
 });
 export type DocumentSummary = z.infer<typeof documentSummarySchema>;
 
+/**
+ * What `PATCH /documents/:id` answers. `unchanged` is set when the request
+ * named only values the page already has (a rename to its own title): nothing
+ * was written, so there is no event, no history entry and no journal row, and
+ * the caller can say so instead of reporting a change (issue #217).
+ */
+export const updateDocumentResponseSchema = documentSummarySchema.extend({
+  unchanged: z.boolean().optional(),
+});
+export type UpdateDocumentResponse = z.infer<typeof updateDocumentResponseSchema>;
+
 export const documentTreeNodeSchema: z.ZodType<DocumentTreeNode> = z.lazy(() =>
   documentSummarySchema.extend({
     children: z.array(documentTreeNodeSchema),

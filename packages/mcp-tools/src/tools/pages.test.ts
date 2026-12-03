@@ -11,6 +11,7 @@ import {
   pageCreateTool,
   pageGenerateCoverTool,
   pageReadTool,
+  pageRenameTool,
   pageResolveLinkTool,
   pageSetCoverTool,
   pageTreeTool,
@@ -416,6 +417,8 @@ describe('pageArchiveTool', () => {
       },
     ]);
     expect(result.text).toContain('Archivierte Seite');
+    // The interface's word and the API's, so the run reports what happened (#217).
+    expect(result.text).toContain('in den Papierkorb gelegt (archiviert)');
   });
 
   it('names the subpages that went into the trash along with it', async () => {
@@ -1392,5 +1395,50 @@ describe('exo_page_resolve_link with an address', () => {
     await expect(pageResolveLinkTool.run(client, { title: 'Ziel' })).rejects.toBeInstanceOf(
       ToolInputValidationError,
     );
+  });
+});
+
+describe('pageRenameTool', () => {
+  const page = {
+    id: 'doc123456',
+    workspaceId: 'ws1234567',
+    parentId: null,
+    type: 'PAGE' as const,
+    title: 'Unbenannt',
+    icon: null,
+    iconColor: null,
+    overviewMode: 'off',
+    layout: 'narrow' as const,
+    coverAttachmentId: null,
+    coverPosition: 50,
+    coverPreset: null,
+    orderKey: 'a0',
+    createdById: 'user1234',
+    updatedById: 'user1234',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    archivedAt: null,
+  };
+
+  it('reports a rename to the same title as no change and names the archive (#217)', async () => {
+    const { client } = createFakeClient({ ...page, unchanged: true });
+
+    const result = await pageRenameTool.run(client, {
+      documentId: 'doc123456',
+      title: 'Unbenannt',
+    });
+
+    expect(result.text).toMatch(/^Nichts geändert/);
+    expect(result.text).toContain('exo_page_archive');
+    expect(result.text).not.toContain('Seite umbenannt');
+  });
+
+  it('reports a real rename as one', async () => {
+    const { client, calls } = createFakeClient({ ...page, title: 'Kartons' });
+
+    const result = await pageRenameTool.run(client, { documentId: 'doc123456', title: 'Kartons' });
+
+    expect(calls[0]).toMatchObject({ method: 'PATCH', path: '/api/documents/doc123456' });
+    expect(result.text).toMatch(/^Seite umbenannt: Kartons/);
   });
 });

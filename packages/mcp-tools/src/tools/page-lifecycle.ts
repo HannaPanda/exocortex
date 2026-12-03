@@ -55,8 +55,14 @@ export const pageArchiveTool: AnyToolDefinition = defineTool({
             ...result.archivedDescendants.map((child) => `- ${formatDocumentSummary(child)}`),
             'Falls das nicht gewollt war: exo_page_restore holt jede einzeln zurück.',
           ];
+    // Archiving is what the interface calls "In den Papierkorb legen". The
+    // answer names both, so a run reports the action the person knows rather
+    // than guessing which word fits (issue #217).
     return {
-      text: [`Seite archiviert: ${formatDocumentSummary(result)}`, ...cascade].join('\n'),
+      text: [
+        `Seite in den Papierkorb gelegt (archiviert): ${formatDocumentSummary(result)}`,
+        ...cascade,
+      ].join('\n'),
       data: result,
     };
   },

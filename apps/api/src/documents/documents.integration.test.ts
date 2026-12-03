@@ -386,6 +386,44 @@ describe('document detail metadata (issue #17)', () => {
     expect(detail.updatedByName).toBe('Owner');
   });
 
+  it('answers a rename to the title the page has as unchanged, without writing (#217)', async () => {
+    const documentId = await createPage('Unbenannt');
+    const before = await prisma.document.findUniqueOrThrow({
+      where: { id: documentId },
+      select: { updatedAt: true },
+    });
+    const sameCorrelation = `${correlationId}-same-title`;
+
+    const result = await service.update({
+      documentId,
+      userId: ownerId,
+      request: { title: 'Unbenannt' },
+      correlationId: sameCorrelation,
+    });
+
+    expect(result).toMatchObject({ title: 'Unbenannt', unchanged: true });
+    const after = await prisma.document.findUniqueOrThrow({
+      where: { id: documentId },
+      select: { updatedAt: true },
+    });
+    expect(after.updatedAt).toEqual(before.updatedAt);
+    expect(await prisma.outboxEvent.count({ where: { correlationId: sameCorrelation } })).toBe(0);
+    expect(
+      await prisma.auditLog.count({
+        where: { targetId: documentId, action: 'document.renamed' },
+      }),
+    ).toBe(0);
+
+    const renamed = await service.update({
+      documentId,
+      userId: ownerId,
+      request: { title: 'Kartons' },
+      correlationId,
+    });
+    expect(renamed.title).toBe('Kartons');
+    expect(renamed.unchanged).toBeUndefined();
+  });
+
   it('reports parentType null at the workspace root and PAGE under an ordinary page', async () => {
     const root = await createPage('Wurzel für parentType');
     const child = await createPage('Kind für parentType', root);
