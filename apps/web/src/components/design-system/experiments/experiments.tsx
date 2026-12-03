@@ -2,6 +2,8 @@ import { Badge, SectionRule } from '@exocortex/ui';
 
 import { DsSection, DsSource } from '../showcase';
 
+import { HolidayEffectsExperiment } from './holiday-effects';
+
 /**
  * The one part of the styleguide that is not canonical.
  *
@@ -22,8 +24,18 @@ interface OpenDecision {
   experiment?: string;
 }
 
-/** Empty since 2026-09-24: the date entry was the last open one. */
-const OPEN_DECISIONS: readonly OpenDecision[] = [];
+/** Empty from 2026-09-24 until the holiday effects of issue #299. */
+const OPEN_DECISIONS: readonly OpenDecision[] = [
+  {
+    id: 'feiertage',
+    title: 'Feiertagseffekte',
+    question:
+      'Darf eXocortex zu Feiertagen etwas zeigen, das keinen Zustand meldet, etwa leichten Schnee im Dezember? Wenn ja, nur mit einer schriftlichen Ausnahme von Motion-Is-State in DESIGN.md, als eigene Einstellung und standardmäßig aus.',
+    evidence:
+      'Stefans Wunsch in Issue #299. Bis zur Entscheidung gibt es den Schnee nur hier; das Produkt zeigt keinen.',
+    experiment: 'experiment-feiertage',
+  },
+];
 
 /**
  * What happens once a variant is chosen, in German for the person deciding.
@@ -88,6 +100,8 @@ export function ExperimentsSection() {
           Datumseingabe mit dem eigenen Kalender. Sie stehen jetzt in ihren Abschnitten.
         </p>
       </div>
+
+      <HolidayEffectsExperiment />
 
       <div className="flex flex-col gap-3">
         <SectionRule as="h3">Wenn entschieden ist</SectionRule>

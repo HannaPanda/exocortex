@@ -306,7 +306,8 @@ P11 and P13.
 Marked, not answered. P9, P11, P12, P13 and the calendar primitive were drawn
 as experiments on `/design-system` (#126) and decided on 2026-09-24; the
 experiments are deleted and the chosen variants live in their canonical
-sections. Nothing is open; the calendar decision is on trial (#132).
+sections. The calendar decision is on trial (#132). Open since 2026-12-03:
+the holiday effects of #299, drawn as `#experiment-feiertage`.
 
 | Decision                                          | Question                                                                               | Evidence | Outcome                                                                                                                |
 | ------------------------------------------------- | -------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -316,6 +317,7 @@ sections. Nothing is open; the calendar decision is on trial (#132).
 | P13 Left accent borders (decided 2026-09-24)      | keep the comment rule as a stated exception, drop the transclusion one, or change both | F-3      | both gone: a count for comments, the plain frame for transclusion; `#markierte-bloecke`                                |
 | Archive vs trash (decided 2026-09-24: Papierkorb) | one word for the place and the action                                                  | 2.7      | copy decision, no experiment needed                                                                                    |
 | Calendar primitive (decided 2026-09-24)           | adopt `Calendar` for date entry or remove it                                           | 2.2      | adopted on trial: `DatePicker` everywhere a date is entered; `#feld-datum`; review in #132                             |
+| Holiday effects (open, #299)                      | may a December snowfall run as a written exception to Motion-Is-State, off by default  | #299     | open; product shows none, `#experiment-feiertage` shows both                                                           |
 
 ## 6. Proposed navigation for `/design-system`
 
