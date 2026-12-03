@@ -18,6 +18,10 @@
         "label": "Editor",
         "intro": "Hoe pagina’s zich voor jou gedragen tijdens het lezen en schrijven. Deze keuze geldt voor je account, dus op elk apparaat waarop je bent ingelogd."
       },
+      "appearance": {
+        "label": "Weergave",
+        "intro": "Hoe eXocortex er voor jou uitziet en hoeveel er beweegt. Deze keuze geldt voor je account, dus op elk apparaat waarop je bent ingelogd."
+      },
       "chat": {
         "label": "AI-chat",
         "intro": "Hoe de AI-chat zich voor jou gedraagt. Deze keuze geldt voor je account, dus op elk apparaat waarop je bent ingelogd."
@@ -161,6 +165,20 @@
     "spellcheckOffHint": "Heeft alleen effect als spelfouten worden onderstreept.",
     "saveFailed": "De instelling kon niet worden opgeslagen. Probeer het zo nog eens.",
     "loading": "Instellingen laden …",
+    "loadError": "De instellingen konden niet worden geladen"
+  },
+  "appearance": {
+    "motionHeading": "Beweging",
+    "motionLegend": "Animaties",
+    "motionOff": "Uit",
+    "motionSubtle": "Subtiel",
+    "motionMore": "Meer",
+    "motionOffHint": "Niets glijdt en niets vervaagt: menu’s, dialoogvensters en laadindicatoren verschijnen gewoon direct. Laadindicatoren wachten wel even, zodat er niets flikkert.",
+    "motionSubtleHint": "Korte overgangen die laten zien dat er iets is gebeurd: een menu opent zich, iets is opgeslagen. Zoals eXocortex tot nu toe was.",
+    "motionMoreHint": "Overgangen duren iets langer en menu’s vouwen open vanuit de knop die ze opent. Elke beweging toont nog steeds een status; niets beweegt puur ter decoratie.",
+    "motionSystemReduced": "Je besturingssysteem staat ingesteld op verminderde beweging. Dat heeft altijd voorrang, waardoor er in eXocortex nu niets beweegt, ongeacht wat je hier kiest.",
+    "saveFailed": "De instelling kon niet worden opgeslagen. Probeer het zo nog eens.",
+    "loading": "Instellingen worden geladen …",
     "loadError": "De instellingen konden niet worden geladen"
   },
   "groups": {

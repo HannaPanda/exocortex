@@ -265,6 +265,13 @@
       "hint": "Geldt voor je account",
       "keywords": "tijdzone zone tijdsverschil reis reizen buitenland klok tijd apparaat utc gmt instellingen"
     },
+    "motion": {
+      "off": "Animaties uitschakelen",
+      "subtle": "Subtiele animaties",
+      "more": "Meer animaties",
+      "hint": "Geldt voor je account",
+      "keywords": "animaties animatie beweging overgangen effecten verminderde beweging rustig stil weergave instellingen"
+    },
     "contextOpen": "Contextpaneel openen",
     "contextOpenPlaceholder": "Welk tabblad?",
     "contextOpenKeywords": "context contextpaneel tabblad tab paneel zijbalk rechts",
@@ -419,6 +426,10 @@
       "editor": {
         "label": "Editor-instellingen",
         "keywords": "editor instellingen overzicht inhoudsopgave vastpinnen overlappen transparantie doorschijnend ontwijken uitvouwen aanwijzen schaal cursor markering marge streep actief blok spelling spellingcontrole woordenboek typefout taal spellcheck apparaattype desktop mobiel telefoon aanwezigheid avatar privacy codeblok code regelnummers"
+      },
+      "appearance": {
+        "label": "Weergave aanpassen",
+        "keywords": "weergave uiterlijk animaties animatie beweging overgangen verminderde beweging rustig stil effecten infaden uitfaden tonen verbergen"
       },
       "chat": {
         "label": "AI-chatinstellingen",

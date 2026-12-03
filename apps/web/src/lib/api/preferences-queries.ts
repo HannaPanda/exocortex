@@ -10,6 +10,7 @@ import {
   DEFAULT_CHAT_DONE_NOTIFICATION,
   DEFAULT_CHAT_SCROLL_MODE,
   DEFAULT_CODE_LINE_NUMBERS,
+  DEFAULT_MOTION_LEVEL,
   DEFAULT_OUTLINE_DODGE,
   DEFAULT_OUTLINE_HOVER_EXPAND,
   DEFAULT_OUTLINE_PINNED_MODE,
@@ -17,6 +18,7 @@ import {
   DEFAULT_PRESENCE_DEVICE_TYPE,
   DEFAULT_SPELLCHECK,
   DEFAULT_TIME_FORMAT,
+  type MotionLevel,
   type OutlinePinnedMode,
   type OutlineTransparency,
   type SpellcheckLanguage,
@@ -33,7 +35,8 @@ import { queryKeys } from './query-keys';
  * scrolling (#282), the outline (#283), the line beside the caret's block
  * (#238), the models the chat's menu offers (#271), the spell check (#294),
  * the device type beside one's avatar (#297), the notification for a finished
- * chat answer (#320), the line numbers of code blocks (#321).
+ * chat answer (#320), the line numbers of code blocks (#321), how much the
+ * interface moves (#299).
  */
 export const preferenceKeys = {
   preferences: ['me', 'preferences'] as const,
@@ -425,6 +428,54 @@ export function useCodeLineNumbersPreference(): CodeLineNumbersPreference {
   return {
     mode: query.data?.codeLineNumbers ?? DEFAULT_CODE_LINE_NUMBERS,
     change: (mode, options) => mutation.mutate(mode, { onError: options?.onError }),
+    pending: mutation.isPending,
+  };
+}
+
+export interface MotionPreference {
+  level: MotionLevel;
+  /** `false` until the account's answer is known. */
+  loaded: boolean;
+  change: (level: MotionLevel, options?: { onError?: () => void }) => void;
+  pending: boolean;
+}
+
+/**
+ * How much the interface moves (issue #299), applied to the whole page by
+ * `MotionSync` and changed from the settings dialog and the palette.
+ * Optimistic like the others: the page stills or loosens the moment the
+ * choice is made and goes back if saving fails.
+ */
+export function useMotionPreference(): MotionPreference {
+  const client = useQueryClient();
+  const query = useUserPreferences();
+  const mutation = useMutation({
+    mutationFn: (motion: MotionLevel) =>
+      apiRequest<UserPreferences>('/api/me/preferences', {
+        method: 'PATCH',
+        body: { motion } satisfies UpdateUserPreferencesRequest,
+      }),
+    onMutate: async (motion) => {
+      await client.cancelQueries({ queryKey: preferenceKeys.preferences });
+      const before = client.getQueryData<UserPreferences>(preferenceKeys.preferences);
+      if (before !== undefined) {
+        client.setQueryData<UserPreferences>(preferenceKeys.preferences, { ...before, motion });
+      }
+      return { before };
+    },
+    onError: (_error, _motion, context) => {
+      if (context?.before !== undefined) {
+        client.setQueryData(preferenceKeys.preferences, context.before);
+      }
+    },
+    onSuccess: (result) => {
+      client.setQueryData(preferenceKeys.preferences, result);
+    },
+  });
+  return {
+    level: query.data?.motion ?? DEFAULT_MOTION_LEVEL,
+    loaded: query.data !== undefined,
+    change: (level, options) => mutation.mutate(level, { onError: options?.onError }),
     pending: mutation.isPending,
   };
 }

@@ -7,6 +7,7 @@ import * as React from 'react';
 
 import { type WorkspaceDetail } from '@exocortex/contracts';
 
+import { AppearanceSettings } from '@/components/settings/appearance-settings';
 import { ChatSettings } from '@/components/settings/chat-settings';
 import { ConnectionSettings } from '@/components/settings/connection-settings';
 import { EditorSettings } from '@/components/settings/editor-settings';
@@ -51,6 +52,7 @@ export interface SettingsEntry {
 const RENDER: Record<SettingsSectionId, (workspace: WorkspaceDetail | null) => React.ReactNode> = {
   language: () => <LanguageSettings />,
   editor: () => <EditorSettings />,
+  appearance: () => <AppearanceSettings />,
   chat: () => <ChatSettings />,
   notifications: () => <NotificationSettings />,
   connections: () => <ConnectionSettings />,

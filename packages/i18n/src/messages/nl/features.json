@@ -1784,5 +1784,14 @@
       "p3": "Ook pagina’s die iemand met jou heeft gedeeld, kunnen favoriet zijn. Wordt de deling ingetrokken, dan verdwijnt het item stilletjes uit de lijst; pagina’s in de prullenbak staan er evenmin in. Krijg je weer toegang, dan is ook de favoriet weer terug."
     },
     "where": "Paginamenu rechtsboven: „Aan favorieten toevoegen”; de favorieten zelf bovenaan in de linkerzijbalk; in het opdrachtpalet „Favoriet openen”."
+  },
+  "animationen": {
+    "title": "Animaties: uit, subtiel of meer",
+    "summary": "Onder Instellingen → Weergave bepaal je hoeveel eXocortex beweegt: helemaal niet, subtiel (zoals voorheen) of iets meer. Bij „meer” groeien menu’s vanuit de knop die ze opent en duren overgangen iets langer. Heeft je besturingssysteem minder beweging ingesteld, dan staat alles stil, wat je hier ook kiest.",
+    "details": {
+      "p1": "Elke beweging geeft iets aan: een menu opent, er wordt iets geladen, een antwoord ontstaat. Bij „uit” verschijnt dat allemaal gewoon, zonder overgang; laadindicatoren wachten nog steeds even voordat ze tevoorschijn komen, zodat er niets flikkert.",
+      "p2": "De keuze hoort bij je account en geldt op elk apparaat. Met Strg + K wissel je er ook tussen („Animaties uitschakelen”). Agents lezen en wijzigen dit via exo_me_preferences en exo_me_preferences_set, als motion (off, subtle of more)."
+    },
+    "where": "Instellingen, Weergave. Ook in het opdrachtpalet."
   }
 }

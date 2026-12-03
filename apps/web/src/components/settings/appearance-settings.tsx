@@ -1,0 +1,126 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import * as React from 'react';
+
+import { MOTION_LEVELS, type MotionLevel } from '@exocortex/contracts';
+import {
+  Alert,
+  AlertDescription,
+  ErrorState,
+  Label,
+  LoadingState,
+  SectionRule,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@exocortex/ui';
+
+import { useMotionPreference, useUserPreferences } from '@/lib/api/preferences-queries';
+
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+
+function subscribeReducedMotion(onChange: () => void): () => void {
+  const query = window.matchMedia(REDUCED_MOTION);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+/** The operating system's wish for less motion, read live. False on the server. */
+function useSystemReducedMotion(): boolean {
+  return React.useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => false,
+  );
+}
+
+function isMotionLevel(value: unknown): value is MotionLevel {
+  return typeof value === 'string' && (MOTION_LEVELS as readonly string[]).includes(value);
+}
+
+/**
+ * How the interface looks and moves for this account (issue #299): for now,
+ * how much it moves. A select like the editor's, with the chosen level
+ * explained underneath, and a line saying so when the operating system has
+ * asked for reduced motion, because then this choice has no effect and a
+ * person trying "mehr" would otherwise wonder why nothing changes.
+ */
+export function AppearanceSettings() {
+  const t = useTranslations('settings.appearance');
+  const query = useUserPreferences();
+  const motion = useMotionPreference();
+  const systemReduced = useSystemReducedMotion();
+  const [failed, setFailed] = React.useState(false);
+
+  const labelOf = (level: MotionLevel) =>
+    level === 'off' ? t('motionOff') : level === 'subtle' ? t('motionSubtle') : t('motionMore');
+  const hint =
+    motion.level === 'off'
+      ? t('motionOffHint')
+      : motion.level === 'subtle'
+        ? t('motionSubtleHint')
+        : t('motionMoreHint');
+
+  return (
+    <div className="flex flex-col gap-6">
+      {failed ? (
+        <Alert variant="destructive">
+          <AlertDescription>{t('saveFailed')}</AlertDescription>
+        </Alert>
+      ) : null}
+
+      {query.isPending ? (
+        <LoadingState label={t('loading')} variant="skeleton" rows={2} />
+      ) : query.isError ? (
+        <ErrorState title={t('loadError')} onRetry={() => void query.refetch()} />
+      ) : (
+        <section className="flex flex-col gap-5" aria-labelledby="appearance-motion-heading">
+          <SectionRule as="h2" id="appearance-motion-heading">
+            {t('motionHeading')}
+          </SectionRule>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="motion-level">{t('motionLegend')}</Label>
+            <Select
+              value={motion.level}
+              onValueChange={(value) => {
+                if (!isMotionLevel(value)) return;
+                setFailed(false);
+                motion.change(value, { onError: () => setFailed(true) });
+              }}
+            >
+              <SelectTrigger
+                id="motion-level"
+                className="w-full sm:w-72"
+                data-testid="motion-level"
+                aria-describedby="motion-level-hint"
+              >
+                <SelectValue>{() => labelOf(motion.level)}</SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {MOTION_LEVELS.map((level) => (
+                  <SelectItem key={level} value={level}>
+                    {labelOf(level)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p id="motion-level-hint" className="max-w-measure text-xs text-muted-foreground">
+              {hint}
+            </p>
+            {systemReduced ? (
+              <p
+                className="max-w-measure text-xs text-muted-foreground"
+                data-testid="motion-system-reduced"
+              >
+                {t('motionSystemReduced')}
+              </p>
+            ) : null}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

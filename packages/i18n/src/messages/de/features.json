@@ -1784,5 +1784,14 @@
       "p3": "Auch Seiten, die jemand mit dir geteilt hat, können Favoriten sein. Wird die Freigabe zurückgezogen, verschwindet der Eintrag still aus der Liste; Seiten im Papierkorb stehen ebenfalls nicht darin. Kommt der Zugang zurück, ist auch der Favorit wieder da."
     },
     "where": "Seitenmenü oben rechts: „Zu Favoriten hinzufügen“; die Favoriten selbst oben in der linken Leiste; in der Befehlspalette „Favorit öffnen“."
+  },
+  "animationen": {
+    "title": "Animationen: aus, dezent oder mehr",
+    "summary": "Unter Einstellungen → Darstellung legst du fest, wie viel sich eXocortex bewegt: gar nicht, dezent (so wie bisher) oder etwas mehr. Bei „mehr“ wachsen Menüs aus dem Knopf, der sie öffnet, und Übergänge laufen etwas länger. Hat dein Betriebssystem reduzierte Bewegung eingestellt, steht alles still, egal was du hier wählst.",
+    "details": {
+      "p1": "Jede Bewegung zeigt etwas an: ein Menü öffnet sich, etwas wird geladen, eine Antwort entsteht. Bei „aus“ erscheint all das einfach, ohne Übergang; Ladeanzeigen warten trotzdem kurz, bevor sie auftauchen, damit nichts flackert.",
+      "p2": "Die Wahl gehört zu deinem Konto und gilt auf jedem Gerät. Mit Strg + K wechselst du sie ebenfalls („Animationen ausschalten“). Agenten lesen und setzen sie über exo_me_preferences und exo_me_preferences_set, als motion (off, subtle oder more)."
+    },
+    "where": "Einstellungen, Darstellung. Außerdem in der Befehlspalette."
   }
 }

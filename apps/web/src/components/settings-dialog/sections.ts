@@ -42,6 +42,7 @@ export interface SettingsSection {
 export const SETTINGS_SECTIONS = [
   { id: 'language', area: 'account', audience: 'everyone' },
   { id: 'editor', area: 'account', audience: 'everyone' },
+  { id: 'appearance', area: 'account', audience: 'everyone' },
   { id: 'chat', area: 'account', audience: 'everyone' },
   { id: 'notifications', area: 'account', audience: 'everyone' },
   { id: 'connections', area: 'account', audience: 'everyone' },

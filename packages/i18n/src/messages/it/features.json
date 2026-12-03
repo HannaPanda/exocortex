@@ -1784,5 +1784,14 @@
       "p3": "Anche le pagine condivise con te possono diventare preferite. Se la condivisione viene revocata, la voce scompare silenziosamente dall’elenco; anche le pagine nel cestino non compaiono. Se riotterrai l’accesso, ricomparirà anche il preferito."
     },
     "where": "Menu della pagina in alto a destra: «Aggiungi ai preferiti»; i preferiti stessi in cima alla barra laterale sinistra; nella tavolozza dei comandi: «Apri preferito»."
+  },
+  "animationen": {
+    "title": "Animazioni: disattivate, discrete o più evidenti",
+    "summary": "In Impostazioni → Aspetto puoi decidere quanto si muove eXocortex: per niente, in modo discreto (come finora) o un po’ di più. Con «più evidenti», i menu si espandono dal pulsante che li apre e le transizioni durano leggermente più a lungo. Se il tuo sistema operativo ha la riduzione del movimento attiva, tutto rimane fermo, indipendentemente dalla tua scelta qui.",
+    "details": {
+      "p1": "Ogni movimento indica qualcosa: un menu si apre, un contenuto si carica, una risposta prende forma. Con «disattivate», tutto appare direttamente, senza transizione; gli indicatori di caricamento attendono comunque un istante prima di mostrarsi, per evitare sfarfallii.",
+      "p2": "La scelta è legata al tuo account e si applica su ogni dispositivo. Puoi modificarla anche con Strg + K («Disattiva animazioni»). Gli agenti possono leggerla e impostarla tramite exo_me_preferences e exo_me_preferences_set, come motion (off, subtle o more)."
+    },
+    "where": "Impostazioni, Aspetto. Anche nella tavolozza dei comandi."
   }
 }

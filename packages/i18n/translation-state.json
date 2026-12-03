@@ -13756,6 +13756,26 @@
       "source": "029a011d1512d1c1",
       "output": "d5cb1d84a217737f"
     },
+    "features.animationen.details.p1": {
+      "source": "cde9a0e57b4c6c01",
+      "output": "c13937b41c26fe74"
+    },
+    "features.animationen.details.p2": {
+      "source": "3904ce7d5a73bd33",
+      "output": "a4e494815aef31bd"
+    },
+    "features.animationen.summary": {
+      "source": "d3bea789c4eec8d7",
+      "output": "ac0224f02b4b22c8"
+    },
+    "features.animationen.title": {
+      "source": "59265d56bcba3351",
+      "output": "c84b20444634393b"
+    },
+    "features.animationen.where": {
+      "source": "bbec350d61d80314",
+      "output": "107f3a32f609e9b6"
+    },
     "features.anmeldung.details.p1": {
       "source": "1e066fd090b40c2d",
       "output": "026080340d4daa2f"
@@ -20796,6 +20816,54 @@
       "source": "a11a0bd5225429d7",
       "output": "a5af2a9ec78712ac"
     },
+    "settings.appearance.loadError": {
+      "source": "225fbaf819beb633",
+      "output": "ed9c827a46f71f8c"
+    },
+    "settings.appearance.loading": {
+      "source": "1ebc9020723cb349",
+      "output": "04784f27e6548e03"
+    },
+    "settings.appearance.motionHeading": {
+      "source": "1eaa52d0db4d9cea",
+      "output": "8ca344247c18317e"
+    },
+    "settings.appearance.motionLegend": {
+      "source": "a6fae18293d91db7",
+      "output": "7f7c330667649a84"
+    },
+    "settings.appearance.motionMore": {
+      "source": "80dc77bcf4ca38b6",
+      "output": "d47d7cb0e4f8fd2b"
+    },
+    "settings.appearance.motionMoreHint": {
+      "source": "591d5ea9c1e83400",
+      "output": "1d702a5fb7c04f69"
+    },
+    "settings.appearance.motionOff": {
+      "source": "f0ce94502ed90ac3",
+      "output": "ca7981b46ecf2c17"
+    },
+    "settings.appearance.motionOffHint": {
+      "source": "a52f3933ffbd8ad1",
+      "output": "d6d2f32e19a11bec"
+    },
+    "settings.appearance.motionSubtle": {
+      "source": "4e6c38e98f2f337d",
+      "output": "3eadecfbd53379b9"
+    },
+    "settings.appearance.motionSubtleHint": {
+      "source": "e4eb079834c61be7",
+      "output": "bbc56f21906ba225"
+    },
+    "settings.appearance.motionSystemReduced": {
+      "source": "aa90366fd417cdc5",
+      "output": "888033959c9a4ac1"
+    },
+    "settings.appearance.saveFailed": {
+      "source": "814f2b5217437f82",
+      "output": "f60b4c091f4f1736"
+    },
     "settings.chat.answerStart": {
       "source": "699b831993b47696",
       "output": "1b17cc9180aa7799"
@@ -21039,6 +21107,14 @@
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
       "output": "11fb682be0a0233d"
+    },
+    "settings.dialog.sections.appearance.intro": {
+      "source": "0e71340d225ac4ef",
+      "output": "2ef8015415744cc3"
+    },
+    "settings.dialog.sections.appearance.label": {
+      "source": "1da7a3b4eea2f86e",
+      "output": "3907fa7f80722a6f"
     },
     "settings.dialog.sections.chat.intro": {
       "source": "1dd6704bdd317be7",
@@ -24796,6 +24872,26 @@
       "source": "548321ddfc31f54e",
       "output": "184004702f08627b"
     },
+    "shell.paletteCommands.motion.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8e5b5eef50045f96"
+    },
+    "shell.paletteCommands.motion.keywords": {
+      "source": "662b84a938d80d93",
+      "output": "8a7ef955424e8d1e"
+    },
+    "shell.paletteCommands.motion.more": {
+      "source": "1a190bcfbdeea35e",
+      "output": "bad6e82799e8de86"
+    },
+    "shell.paletteCommands.motion.off": {
+      "source": "e8de39259f5c74eb",
+      "output": "e7965020ba6f03b8"
+    },
+    "shell.paletteCommands.motion.subtle": {
+      "source": "feed024d57f5ff4f",
+      "output": "028271940a0e6526"
+    },
     "shell.paletteCommands.navigation.admin.keywords": {
       "source": "c3980a4c4ac75abe",
       "output": "a54027b7b8a3a89c"
@@ -25655,6 +25751,14 @@
     "shell.paletteCommands.settingsSections.ai.label": {
       "source": "8bcea40eef8b74d2",
       "output": "592fa572a4edc20d"
+    },
+    "shell.paletteCommands.settingsSections.appearance.keywords": {
+      "source": "0783374308a95849",
+      "output": "506872da2931fdd7"
+    },
+    "shell.paletteCommands.settingsSections.appearance.label": {
+      "source": "beefae894effa55a",
+      "output": "134ad179f93b7228"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
       "source": "b8a7fd86ac6a7467",
@@ -42674,6 +42778,26 @@
       "source": "029a011d1512d1c1",
       "output": "101e3cb28a2290d4"
     },
+    "features.animationen.details.p1": {
+      "source": "cde9a0e57b4c6c01",
+      "output": "4cc523fbc687c3dc"
+    },
+    "features.animationen.details.p2": {
+      "source": "3904ce7d5a73bd33",
+      "output": "c54e18d69c57e05e"
+    },
+    "features.animationen.summary": {
+      "source": "d3bea789c4eec8d7",
+      "output": "c9b79142e2d2ace2"
+    },
+    "features.animationen.title": {
+      "source": "59265d56bcba3351",
+      "output": "dad01d9860722173"
+    },
+    "features.animationen.where": {
+      "source": "bbec350d61d80314",
+      "output": "dee6f5f30b4b9e54"
+    },
     "features.anmeldung.details.p1": {
       "source": "1e066fd090b40c2d",
       "output": "760c4ebca311587d"
@@ -49714,6 +49838,54 @@
       "source": "a11a0bd5225429d7",
       "output": "65df98803f9e6565"
     },
+    "settings.appearance.loadError": {
+      "source": "225fbaf819beb633",
+      "output": "a5bd3a1579dff2dd"
+    },
+    "settings.appearance.loading": {
+      "source": "1ebc9020723cb349",
+      "output": "229d202a499e609f"
+    },
+    "settings.appearance.motionHeading": {
+      "source": "1eaa52d0db4d9cea",
+      "output": "83fc57feebacbf0a"
+    },
+    "settings.appearance.motionLegend": {
+      "source": "a6fae18293d91db7",
+      "output": "f7e152962b8e0349"
+    },
+    "settings.appearance.motionMore": {
+      "source": "80dc77bcf4ca38b6",
+      "output": "dd7ab474d5a405f1"
+    },
+    "settings.appearance.motionMoreHint": {
+      "source": "591d5ea9c1e83400",
+      "output": "8bf47a56985cb949"
+    },
+    "settings.appearance.motionOff": {
+      "source": "f0ce94502ed90ac3",
+      "output": "5a9c65149cd52378"
+    },
+    "settings.appearance.motionOffHint": {
+      "source": "a52f3933ffbd8ad1",
+      "output": "2cfc3000684250d9"
+    },
+    "settings.appearance.motionSubtle": {
+      "source": "4e6c38e98f2f337d",
+      "output": "e25af8c7903fff35"
+    },
+    "settings.appearance.motionSubtleHint": {
+      "source": "e4eb079834c61be7",
+      "output": "a04f7ac4a5218e3f"
+    },
+    "settings.appearance.motionSystemReduced": {
+      "source": "aa90366fd417cdc5",
+      "output": "9d631423e4896157"
+    },
+    "settings.appearance.saveFailed": {
+      "source": "814f2b5217437f82",
+      "output": "60d0d2cc2b5bcc92"
+    },
     "settings.chat.answerStart": {
       "source": "699b831993b47696",
       "output": "94f82c865e04f0fa"
@@ -49957,6 +50129,14 @@
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
+    },
+    "settings.dialog.sections.appearance.intro": {
+      "source": "0e71340d225ac4ef",
+      "output": "37d09385397bcda0"
+    },
+    "settings.dialog.sections.appearance.label": {
+      "source": "1da7a3b4eea2f86e",
+      "output": "4b70b5b14a98ccb9"
     },
     "settings.dialog.sections.chat.intro": {
       "source": "1dd6704bdd317be7",
@@ -53714,6 +53894,26 @@
       "source": "548321ddfc31f54e",
       "output": "f094de98d325c669"
     },
+    "shell.paletteCommands.motion.hint": {
+      "source": "56e2496e102d9000",
+      "output": "e7a13ba480ac5fbf"
+    },
+    "shell.paletteCommands.motion.keywords": {
+      "source": "662b84a938d80d93",
+      "output": "21a64622c394b486"
+    },
+    "shell.paletteCommands.motion.more": {
+      "source": "1a190bcfbdeea35e",
+      "output": "255e885743d89600"
+    },
+    "shell.paletteCommands.motion.off": {
+      "source": "e8de39259f5c74eb",
+      "output": "72be01a02a4ab5f1"
+    },
+    "shell.paletteCommands.motion.subtle": {
+      "source": "feed024d57f5ff4f",
+      "output": "d46a92916bcfa7e6"
+    },
     "shell.paletteCommands.navigation.admin.keywords": {
       "source": "c3980a4c4ac75abe",
       "output": "dbd5c6f4aeeff1cc"
@@ -54573,6 +54773,14 @@
     "shell.paletteCommands.settingsSections.ai.label": {
       "source": "8bcea40eef8b74d2",
       "output": "e70f16b9741043a9"
+    },
+    "shell.paletteCommands.settingsSections.appearance.keywords": {
+      "source": "0783374308a95849",
+      "output": "fc58a048dfe3f5d9"
+    },
+    "shell.paletteCommands.settingsSections.appearance.label": {
+      "source": "beefae894effa55a",
+      "output": "e693b33d0b2b486a"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
       "source": "b8a7fd86ac6a7467",
@@ -71592,6 +71800,26 @@
       "source": "029a011d1512d1c1",
       "output": "9495a85dfca9f486"
     },
+    "features.animationen.details.p1": {
+      "source": "cde9a0e57b4c6c01",
+      "output": "8dc40c16ba5b51b2"
+    },
+    "features.animationen.details.p2": {
+      "source": "3904ce7d5a73bd33",
+      "output": "af006b317998aaf3"
+    },
+    "features.animationen.summary": {
+      "source": "d3bea789c4eec8d7",
+      "output": "e1b56a40e8c2decb"
+    },
+    "features.animationen.title": {
+      "source": "59265d56bcba3351",
+      "output": "4006adb5fd6d8104"
+    },
+    "features.animationen.where": {
+      "source": "bbec350d61d80314",
+      "output": "d205576cba285558"
+    },
     "features.anmeldung.details.p1": {
       "source": "1e066fd090b40c2d",
       "output": "9a9c25aee22962b6"
@@ -78632,6 +78860,54 @@
       "source": "a11a0bd5225429d7",
       "output": "0feaf6c9b54b471c"
     },
+    "settings.appearance.loadError": {
+      "source": "225fbaf819beb633",
+      "output": "3a1ffabb56c3ec9f"
+    },
+    "settings.appearance.loading": {
+      "source": "1ebc9020723cb349",
+      "output": "fc3ea2a6a5332a31"
+    },
+    "settings.appearance.motionHeading": {
+      "source": "1eaa52d0db4d9cea",
+      "output": "b00eb0764920140d"
+    },
+    "settings.appearance.motionLegend": {
+      "source": "a6fae18293d91db7",
+      "output": "7f7c330667649a84"
+    },
+    "settings.appearance.motionMore": {
+      "source": "80dc77bcf4ca38b6",
+      "output": "8a7843789f8d740a"
+    },
+    "settings.appearance.motionMoreHint": {
+      "source": "591d5ea9c1e83400",
+      "output": "bc161eb5cecb6470"
+    },
+    "settings.appearance.motionOff": {
+      "source": "f0ce94502ed90ac3",
+      "output": "da60ff35b212a8aa"
+    },
+    "settings.appearance.motionOffHint": {
+      "source": "a52f3933ffbd8ad1",
+      "output": "9a9d2957e3ffb722"
+    },
+    "settings.appearance.motionSubtle": {
+      "source": "4e6c38e98f2f337d",
+      "output": "5ae2c0042bd67d95"
+    },
+    "settings.appearance.motionSubtleHint": {
+      "source": "e4eb079834c61be7",
+      "output": "36c3996deab63f82"
+    },
+    "settings.appearance.motionSystemReduced": {
+      "source": "aa90366fd417cdc5",
+      "output": "eb29be67a209079b"
+    },
+    "settings.appearance.saveFailed": {
+      "source": "814f2b5217437f82",
+      "output": "c7b7996551cb6642"
+    },
     "settings.chat.answerStart": {
       "source": "699b831993b47696",
       "output": "42d0f8812d8bf4a4"
@@ -78875,6 +79151,14 @@
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
+    },
+    "settings.dialog.sections.appearance.intro": {
+      "source": "0e71340d225ac4ef",
+      "output": "1afae7eb8d752b7a"
+    },
+    "settings.dialog.sections.appearance.label": {
+      "source": "1da7a3b4eea2f86e",
+      "output": "04140bf2a113078a"
     },
     "settings.dialog.sections.chat.intro": {
       "source": "1dd6704bdd317be7",
@@ -82632,6 +82916,26 @@
       "source": "548321ddfc31f54e",
       "output": "45ca67acf6de9165"
     },
+    "shell.paletteCommands.motion.hint": {
+      "source": "56e2496e102d9000",
+      "output": "5f89ef44e6192639"
+    },
+    "shell.paletteCommands.motion.keywords": {
+      "source": "662b84a938d80d93",
+      "output": "0b46093e485b4190"
+    },
+    "shell.paletteCommands.motion.more": {
+      "source": "1a190bcfbdeea35e",
+      "output": "e02c7cef78755a2d"
+    },
+    "shell.paletteCommands.motion.off": {
+      "source": "e8de39259f5c74eb",
+      "output": "de5b04885135e655"
+    },
+    "shell.paletteCommands.motion.subtle": {
+      "source": "feed024d57f5ff4f",
+      "output": "3f37aa198ce7ac95"
+    },
     "shell.paletteCommands.navigation.admin.keywords": {
       "source": "c3980a4c4ac75abe",
       "output": "35be0ed120ca54ed"
@@ -83491,6 +83795,14 @@
     "shell.paletteCommands.settingsSections.ai.label": {
       "source": "8bcea40eef8b74d2",
       "output": "2434dc8fd4ae53e7"
+    },
+    "shell.paletteCommands.settingsSections.appearance.keywords": {
+      "source": "0783374308a95849",
+      "output": "729a7a4e8f07dd7d"
+    },
+    "shell.paletteCommands.settingsSections.appearance.label": {
+      "source": "beefae894effa55a",
+      "output": "5600715f7717afc0"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
       "source": "b8a7fd86ac6a7467",
@@ -100510,6 +100822,26 @@
       "source": "029a011d1512d1c1",
       "output": "a5703f9704b316f0"
     },
+    "features.animationen.details.p1": {
+      "source": "cde9a0e57b4c6c01",
+      "output": "b6cb817dea2092ed"
+    },
+    "features.animationen.details.p2": {
+      "source": "3904ce7d5a73bd33",
+      "output": "40bc04231e664290"
+    },
+    "features.animationen.summary": {
+      "source": "d3bea789c4eec8d7",
+      "output": "395f36005156274a"
+    },
+    "features.animationen.title": {
+      "source": "59265d56bcba3351",
+      "output": "eac57a1ba7d75baa"
+    },
+    "features.animationen.where": {
+      "source": "bbec350d61d80314",
+      "output": "cc67727aac29bd4d"
+    },
     "features.anmeldung.details.p1": {
       "source": "1e066fd090b40c2d",
       "output": "1fd01fea9af34a7c"
@@ -107550,6 +107882,54 @@
       "source": "a11a0bd5225429d7",
       "output": "da7cb3471f0b9244"
     },
+    "settings.appearance.loadError": {
+      "source": "225fbaf819beb633",
+      "output": "3f4c81a379d136b0"
+    },
+    "settings.appearance.loading": {
+      "source": "1ebc9020723cb349",
+      "output": "70a0029a50f4dfd9"
+    },
+    "settings.appearance.motionHeading": {
+      "source": "1eaa52d0db4d9cea",
+      "output": "d6a1e793bc4c594e"
+    },
+    "settings.appearance.motionLegend": {
+      "source": "a6fae18293d91db7",
+      "output": "32d48c02fad46b7b"
+    },
+    "settings.appearance.motionMore": {
+      "source": "80dc77bcf4ca38b6",
+      "output": "1ff70b0ff2a97c33"
+    },
+    "settings.appearance.motionMoreHint": {
+      "source": "591d5ea9c1e83400",
+      "output": "68c8550ccd7cbbc3"
+    },
+    "settings.appearance.motionOff": {
+      "source": "f0ce94502ed90ac3",
+      "output": "1ea442a134b2a184"
+    },
+    "settings.appearance.motionOffHint": {
+      "source": "a52f3933ffbd8ad1",
+      "output": "49eaa6214fd5635a"
+    },
+    "settings.appearance.motionSubtle": {
+      "source": "4e6c38e98f2f337d",
+      "output": "b0b5b56b841ea8aa"
+    },
+    "settings.appearance.motionSubtleHint": {
+      "source": "e4eb079834c61be7",
+      "output": "c991676805a0fc02"
+    },
+    "settings.appearance.motionSystemReduced": {
+      "source": "aa90366fd417cdc5",
+      "output": "8009cbdce3402472"
+    },
+    "settings.appearance.saveFailed": {
+      "source": "814f2b5217437f82",
+      "output": "b45c9c27893d7742"
+    },
     "settings.chat.answerStart": {
       "source": "699b831993b47696",
       "output": "22915f5cb92a5722"
@@ -107793,6 +108173,14 @@
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
+    },
+    "settings.dialog.sections.appearance.intro": {
+      "source": "0e71340d225ac4ef",
+      "output": "d94f0a2e8c22f083"
+    },
+    "settings.dialog.sections.appearance.label": {
+      "source": "1da7a3b4eea2f86e",
+      "output": "f9ce8fd2b603f6c6"
     },
     "settings.dialog.sections.chat.intro": {
       "source": "1dd6704bdd317be7",
@@ -111550,6 +111938,26 @@
       "source": "548321ddfc31f54e",
       "output": "f88272382c21e2fe"
     },
+    "shell.paletteCommands.motion.hint": {
+      "source": "56e2496e102d9000",
+      "output": "57e5cbbb32b3a0d4"
+    },
+    "shell.paletteCommands.motion.keywords": {
+      "source": "662b84a938d80d93",
+      "output": "b408dc24f3f46375"
+    },
+    "shell.paletteCommands.motion.more": {
+      "source": "1a190bcfbdeea35e",
+      "output": "e0a3f93ede75395d"
+    },
+    "shell.paletteCommands.motion.off": {
+      "source": "e8de39259f5c74eb",
+      "output": "21d5a2588edaa5ef"
+    },
+    "shell.paletteCommands.motion.subtle": {
+      "source": "feed024d57f5ff4f",
+      "output": "9b46303b60a06bbd"
+    },
     "shell.paletteCommands.navigation.admin.keywords": {
       "source": "c3980a4c4ac75abe",
       "output": "fb58cca3a7215e90"
@@ -112409,6 +112817,14 @@
     "shell.paletteCommands.settingsSections.ai.label": {
       "source": "8bcea40eef8b74d2",
       "output": "5091e364318e5e1c"
+    },
+    "shell.paletteCommands.settingsSections.appearance.keywords": {
+      "source": "0783374308a95849",
+      "output": "3bc57026be290ec7"
+    },
+    "shell.paletteCommands.settingsSections.appearance.label": {
+      "source": "beefae894effa55a",
+      "output": "a092aa0b5d3286c9"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
       "source": "b8a7fd86ac6a7467",
@@ -129428,6 +129844,26 @@
       "source": "029a011d1512d1c1",
       "output": "3e879bf7ebec7953"
     },
+    "features.animationen.details.p1": {
+      "source": "cde9a0e57b4c6c01",
+      "output": "8a996560294d0747"
+    },
+    "features.animationen.details.p2": {
+      "source": "3904ce7d5a73bd33",
+      "output": "aa783062473ce73e"
+    },
+    "features.animationen.summary": {
+      "source": "d3bea789c4eec8d7",
+      "output": "c0d5da40f2d8b7ad"
+    },
+    "features.animationen.title": {
+      "source": "59265d56bcba3351",
+      "output": "c729d7822ee44a69"
+    },
+    "features.animationen.where": {
+      "source": "bbec350d61d80314",
+      "output": "053af4e836dbdfa4"
+    },
     "features.anmeldung.details.p1": {
       "source": "1e066fd090b40c2d",
       "output": "3458ab1a96a0b2b2"
@@ -136468,6 +136904,54 @@
       "source": "a11a0bd5225429d7",
       "output": "6265e0019afdca87"
     },
+    "settings.appearance.loadError": {
+      "source": "225fbaf819beb633",
+      "output": "b63920f2cd51372b"
+    },
+    "settings.appearance.loading": {
+      "source": "1ebc9020723cb349",
+      "output": "cf32e3f75aeaa9ed"
+    },
+    "settings.appearance.motionHeading": {
+      "source": "1eaa52d0db4d9cea",
+      "output": "718c673574346d49"
+    },
+    "settings.appearance.motionLegend": {
+      "source": "a6fae18293d91db7",
+      "output": "f2f1e57179886d94"
+    },
+    "settings.appearance.motionMore": {
+      "source": "80dc77bcf4ca38b6",
+      "output": "2aaf74329a61387c"
+    },
+    "settings.appearance.motionMoreHint": {
+      "source": "591d5ea9c1e83400",
+      "output": "692e86929342e4ab"
+    },
+    "settings.appearance.motionOff": {
+      "source": "f0ce94502ed90ac3",
+      "output": "688cdb6b57bf19c4"
+    },
+    "settings.appearance.motionOffHint": {
+      "source": "a52f3933ffbd8ad1",
+      "output": "e68b4cea87f86386"
+    },
+    "settings.appearance.motionSubtle": {
+      "source": "4e6c38e98f2f337d",
+      "output": "9042312d51c831e5"
+    },
+    "settings.appearance.motionSubtleHint": {
+      "source": "e4eb079834c61be7",
+      "output": "f3bff922225c3108"
+    },
+    "settings.appearance.motionSystemReduced": {
+      "source": "aa90366fd417cdc5",
+      "output": "95f0834803cdf975"
+    },
+    "settings.appearance.saveFailed": {
+      "source": "814f2b5217437f82",
+      "output": "82f8dfe926facd9a"
+    },
     "settings.chat.answerStart": {
       "source": "699b831993b47696",
       "output": "44432a930a7d9d0f"
@@ -136711,6 +137195,14 @@
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
       "output": "11fb682be0a0233d"
+    },
+    "settings.dialog.sections.appearance.intro": {
+      "source": "0e71340d225ac4ef",
+      "output": "24991bd9ffb323db"
+    },
+    "settings.dialog.sections.appearance.label": {
+      "source": "1da7a3b4eea2f86e",
+      "output": "f91962419f4ebaae"
     },
     "settings.dialog.sections.chat.intro": {
       "source": "1dd6704bdd317be7",
@@ -140468,6 +140960,26 @@
       "source": "548321ddfc31f54e",
       "output": "7059821e71167d53"
     },
+    "shell.paletteCommands.motion.hint": {
+      "source": "56e2496e102d9000",
+      "output": "14b5cab44361344a"
+    },
+    "shell.paletteCommands.motion.keywords": {
+      "source": "662b84a938d80d93",
+      "output": "c526ec9a0fed5ecb"
+    },
+    "shell.paletteCommands.motion.more": {
+      "source": "1a190bcfbdeea35e",
+      "output": "624742e8d1bde9d9"
+    },
+    "shell.paletteCommands.motion.off": {
+      "source": "e8de39259f5c74eb",
+      "output": "8e8af7ad76971cbd"
+    },
+    "shell.paletteCommands.motion.subtle": {
+      "source": "feed024d57f5ff4f",
+      "output": "d0215d9a7bcc22d7"
+    },
     "shell.paletteCommands.navigation.admin.keywords": {
       "source": "c3980a4c4ac75abe",
       "output": "9733d901d32279b3"
@@ -141327,6 +141839,14 @@
     "shell.paletteCommands.settingsSections.ai.label": {
       "source": "8bcea40eef8b74d2",
       "output": "a14505d655d3da55"
+    },
+    "shell.paletteCommands.settingsSections.appearance.keywords": {
+      "source": "0783374308a95849",
+      "output": "5b55efc26f801e57"
+    },
+    "shell.paletteCommands.settingsSections.appearance.label": {
+      "source": "beefae894effa55a",
+      "output": "9087c49940613436"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
       "source": "b8a7fd86ac6a7467",
@@ -158346,6 +158866,26 @@
       "source": "029a011d1512d1c1",
       "output": "0ecd2a0fa2cced03"
     },
+    "features.animationen.details.p1": {
+      "source": "cde9a0e57b4c6c01",
+      "output": "92db65118009f3af"
+    },
+    "features.animationen.details.p2": {
+      "source": "3904ce7d5a73bd33",
+      "output": "4ba7e76ecb67b167"
+    },
+    "features.animationen.summary": {
+      "source": "d3bea789c4eec8d7",
+      "output": "6b0303367aa1448b"
+    },
+    "features.animationen.title": {
+      "source": "59265d56bcba3351",
+      "output": "e5cec1ca84e1d5f2"
+    },
+    "features.animationen.where": {
+      "source": "bbec350d61d80314",
+      "output": "2ea615e0294df4ce"
+    },
     "features.anmeldung.details.p1": {
       "source": "1e066fd090b40c2d",
       "output": "2bacbb732aefccb7"
@@ -165386,6 +165926,54 @@
       "source": "a11a0bd5225429d7",
       "output": "f9d0dd64efc54c8a"
     },
+    "settings.appearance.loadError": {
+      "source": "225fbaf819beb633",
+      "output": "ac54be04220749d5"
+    },
+    "settings.appearance.loading": {
+      "source": "1ebc9020723cb349",
+      "output": "74d8622d724be568"
+    },
+    "settings.appearance.motionHeading": {
+      "source": "1eaa52d0db4d9cea",
+      "output": "e80e82d04457f388"
+    },
+    "settings.appearance.motionLegend": {
+      "source": "a6fae18293d91db7",
+      "output": "9d5464de09595089"
+    },
+    "settings.appearance.motionMore": {
+      "source": "80dc77bcf4ca38b6",
+      "output": "068c23e9a7630f75"
+    },
+    "settings.appearance.motionMoreHint": {
+      "source": "591d5ea9c1e83400",
+      "output": "faa88299dd58fd1a"
+    },
+    "settings.appearance.motionOff": {
+      "source": "f0ce94502ed90ac3",
+      "output": "b193b1fb34cf2398"
+    },
+    "settings.appearance.motionOffHint": {
+      "source": "a52f3933ffbd8ad1",
+      "output": "d07f5594982dc013"
+    },
+    "settings.appearance.motionSubtle": {
+      "source": "4e6c38e98f2f337d",
+      "output": "23882e21de34d1db"
+    },
+    "settings.appearance.motionSubtleHint": {
+      "source": "e4eb079834c61be7",
+      "output": "31bbcf3e0193b5bc"
+    },
+    "settings.appearance.motionSystemReduced": {
+      "source": "aa90366fd417cdc5",
+      "output": "be9ac8c0e3b3c2c3"
+    },
+    "settings.appearance.saveFailed": {
+      "source": "814f2b5217437f82",
+      "output": "11d340737ec72bae"
+    },
     "settings.chat.answerStart": {
       "source": "699b831993b47696",
       "output": "6dca55e14c4feeb5"
@@ -165629,6 +166217,14 @@
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
       "output": "1b127c358de26517"
+    },
+    "settings.dialog.sections.appearance.intro": {
+      "source": "0e71340d225ac4ef",
+      "output": "a51539ee743b7b35"
+    },
+    "settings.dialog.sections.appearance.label": {
+      "source": "1da7a3b4eea2f86e",
+      "output": "4cdc1e9a89c35591"
     },
     "settings.dialog.sections.chat.intro": {
       "source": "1dd6704bdd317be7",
@@ -169386,6 +169982,26 @@
       "source": "548321ddfc31f54e",
       "output": "3344d524fb0d6861"
     },
+    "shell.paletteCommands.motion.hint": {
+      "source": "56e2496e102d9000",
+      "output": "d1dc37c0683ad734"
+    },
+    "shell.paletteCommands.motion.keywords": {
+      "source": "662b84a938d80d93",
+      "output": "89d36ca645adb61f"
+    },
+    "shell.paletteCommands.motion.more": {
+      "source": "1a190bcfbdeea35e",
+      "output": "3b5f8c278498eee2"
+    },
+    "shell.paletteCommands.motion.off": {
+      "source": "e8de39259f5c74eb",
+      "output": "7c36d1bae1c5260c"
+    },
+    "shell.paletteCommands.motion.subtle": {
+      "source": "feed024d57f5ff4f",
+      "output": "45349d4f29d28260"
+    },
     "shell.paletteCommands.navigation.admin.keywords": {
       "source": "c3980a4c4ac75abe",
       "output": "31dcfbdf43ead2a0"
@@ -170245,6 +170861,14 @@
     "shell.paletteCommands.settingsSections.ai.label": {
       "source": "8bcea40eef8b74d2",
       "output": "3dd7b88e5200cfbc"
+    },
+    "shell.paletteCommands.settingsSections.appearance.keywords": {
+      "source": "0783374308a95849",
+      "output": "859c40592198379d"
+    },
+    "shell.paletteCommands.settingsSections.appearance.label": {
+      "source": "beefae894effa55a",
+      "output": "b602de4e9846946e"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
       "source": "b8a7fd86ac6a7467",
@@ -187264,6 +187888,26 @@
       "source": "029a011d1512d1c1",
       "output": "1f67191f593bc9d8"
     },
+    "features.animationen.details.p1": {
+      "source": "cde9a0e57b4c6c01",
+      "output": "5a7a2b068320c99a"
+    },
+    "features.animationen.details.p2": {
+      "source": "3904ce7d5a73bd33",
+      "output": "8ec5f11901ec44af"
+    },
+    "features.animationen.summary": {
+      "source": "d3bea789c4eec8d7",
+      "output": "b7efbea71ca4a05a"
+    },
+    "features.animationen.title": {
+      "source": "59265d56bcba3351",
+      "output": "cf60bb99bee2b9ac"
+    },
+    "features.animationen.where": {
+      "source": "bbec350d61d80314",
+      "output": "c340c72d525d58f6"
+    },
     "features.anmeldung.details.p1": {
       "source": "1e066fd090b40c2d",
       "output": "ff3e4d52c3eca73f"
@@ -194304,6 +194948,54 @@
       "source": "a11a0bd5225429d7",
       "output": "ff9ae3956ae5f45c"
     },
+    "settings.appearance.loadError": {
+      "source": "225fbaf819beb633",
+      "output": "be50cf1483045522"
+    },
+    "settings.appearance.loading": {
+      "source": "1ebc9020723cb349",
+      "output": "da7acba15f4bbf52"
+    },
+    "settings.appearance.motionHeading": {
+      "source": "1eaa52d0db4d9cea",
+      "output": "d6a1e793bc4c594e"
+    },
+    "settings.appearance.motionLegend": {
+      "source": "a6fae18293d91db7",
+      "output": "d1fa52f0358cd492"
+    },
+    "settings.appearance.motionMore": {
+      "source": "80dc77bcf4ca38b6",
+      "output": "962d86dfa1c5d9b1"
+    },
+    "settings.appearance.motionMoreHint": {
+      "source": "591d5ea9c1e83400",
+      "output": "3a76fe726c1707e8"
+    },
+    "settings.appearance.motionOff": {
+      "source": "f0ce94502ed90ac3",
+      "output": "f47dfde9cb6fd44e"
+    },
+    "settings.appearance.motionOffHint": {
+      "source": "a52f3933ffbd8ad1",
+      "output": "28fc26991ff08db8"
+    },
+    "settings.appearance.motionSubtle": {
+      "source": "4e6c38e98f2f337d",
+      "output": "718c55ccd779213d"
+    },
+    "settings.appearance.motionSubtleHint": {
+      "source": "e4eb079834c61be7",
+      "output": "f4d37b1356891d14"
+    },
+    "settings.appearance.motionSystemReduced": {
+      "source": "aa90366fd417cdc5",
+      "output": "1298212f67bd659e"
+    },
+    "settings.appearance.saveFailed": {
+      "source": "814f2b5217437f82",
+      "output": "ac707bf412f6c509"
+    },
     "settings.chat.answerStart": {
       "source": "699b831993b47696",
       "output": "08434871e0a8f56b"
@@ -194547,6 +195239,14 @@
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
+    },
+    "settings.dialog.sections.appearance.intro": {
+      "source": "0e71340d225ac4ef",
+      "output": "7a9537af64f6f44d"
+    },
+    "settings.dialog.sections.appearance.label": {
+      "source": "1da7a3b4eea2f86e",
+      "output": "04f9f0a78dbe13be"
     },
     "settings.dialog.sections.chat.intro": {
       "source": "1dd6704bdd317be7",
@@ -198304,6 +199004,26 @@
       "source": "548321ddfc31f54e",
       "output": "26f1da351a9c175b"
     },
+    "shell.paletteCommands.motion.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8bc2aceb9451cc2a"
+    },
+    "shell.paletteCommands.motion.keywords": {
+      "source": "662b84a938d80d93",
+      "output": "0fb87a8c887307dc"
+    },
+    "shell.paletteCommands.motion.more": {
+      "source": "1a190bcfbdeea35e",
+      "output": "fde2dfb911d5bcce"
+    },
+    "shell.paletteCommands.motion.off": {
+      "source": "e8de39259f5c74eb",
+      "output": "3c4660e00f3ff41b"
+    },
+    "shell.paletteCommands.motion.subtle": {
+      "source": "feed024d57f5ff4f",
+      "output": "83e1f031a7a042a4"
+    },
     "shell.paletteCommands.navigation.admin.keywords": {
       "source": "c3980a4c4ac75abe",
       "output": "29235390acfb39d4"
@@ -199163,6 +199883,14 @@
     "shell.paletteCommands.settingsSections.ai.label": {
       "source": "8bcea40eef8b74d2",
       "output": "0a8a9ff9b9a20ecd"
+    },
+    "shell.paletteCommands.settingsSections.appearance.keywords": {
+      "source": "0783374308a95849",
+      "output": "887eafe0b26fc5b0"
+    },
+    "shell.paletteCommands.settingsSections.appearance.label": {
+      "source": "beefae894effa55a",
+      "output": "522774ba53231728"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
       "source": "b8a7fd86ac6a7467",

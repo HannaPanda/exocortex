@@ -265,6 +265,13 @@
       "hint": "Dotyczy twojego konta",
       "keywords": "strefa czasowa strefy przesunięcie czasowe podróż podróże zagranica godzina urządzenie utc gmt ustawienia"
     },
+    "motion": {
+      "off": "Wyłącz animacje",
+      "subtle": "Dyskretne animacje",
+      "more": "Więcej animacji",
+      "hint": "Dotyczy twojego konta",
+      "keywords": "animacje animacja ruch przejścia efekty zredukowany ruch spokojny cichy wygląd ustawienia"
+    },
     "contextOpen": "Otwórz panel kontekstowy",
     "contextOpenPlaceholder": "Która zakładka?",
     "contextOpenKeywords": "kontekst panel kontekstowy zakładka tab panel pasek boczny po prawej",
@@ -419,6 +426,10 @@
       "editor": {
         "label": "Ustawienia edytora",
         "keywords": "edytor ustawienia konspekt spis treści przypnij nakładanie przezroczystość prześwitujący omijanie rozwiń najechanie skala kursor zaznaczenie margines kreska aktywny blok pisownia sprawdzanie pisowni słownik literówki język spellcheck typ urządzenia pulpit mobilny telefon obecność awatar prywatność blok kodu kod numery wierszy"
+      },
+      "appearance": {
+        "label": "Dostosuj wygląd",
+        "keywords": "wygląd animacje animacja ruch przejścia zredukowany ruch spokojny cichy efekty pokazywanie ukrywanie"
       },
       "chat": {
         "label": "Ustawienia czatu AI",

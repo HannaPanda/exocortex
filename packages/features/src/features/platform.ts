@@ -112,6 +112,14 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     ui: { path: '/arbeitsbereich?einstellungen=language' },
   }),
   defineFeature({
+    id: 'animationen',
+    area: 'hilfe',
+    since: '2026-12-03',
+    references: ['#299'],
+    ui: { path: '/arbeitsbereich?einstellungen=appearance' },
+    shortcuts: ['Strg+K, dann „Animationen“'],
+  }),
+  defineFeature({
     id: 'eigene-zeitzone',
     area: 'hilfe',
     since: '2026-12-02',

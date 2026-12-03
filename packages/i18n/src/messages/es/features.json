@@ -1784,5 +1784,14 @@
       "p3": "Las páginas que alguien haya compartido contigo también pueden ser favoritas. Si se revoca el uso compartido, el elemento desaparecerá de la lista sin avisos; las páginas de la papelera tampoco se muestran. Si recuperas el acceso, el favorito volverá a aparecer."
     },
     "where": "Menú de página arriba a la derecha: «Añadir a favoritos»; los propios favoritos arriba en la barra lateral izquierda; en la paleta de comandos: «Abrir favorito»."
+  },
+  "animationen": {
+    "title": "Animaciones: desactivadas, discretas o más",
+    "summary": "En Ajustes → Apariencia puedes elegir cuánto movimiento tiene eXocortex: nada, discreto (como hasta ahora) o un poco más. Con «más», los menús se despliegan desde el botón que los abre y las transiciones duran algo más. Si tu sistema operativo tiene activada la reducción de movimiento, todo se queda quieto, elijas lo que elijas aquí.",
+    "details": {
+      "p1": "Cada movimiento indica algo: se abre un menú, algo se carga, se genera una respuesta. Con «desactivadas», todo eso aparece sin más, sin transición; los indicadores de carga siguen esperando un instante antes de mostrarse para evitar parpadeos.",
+      "p2": "La preferencia se guarda en tu cuenta y se aplica en cualquier dispositivo. Con Strg + K también puedes cambiarla («Desactivar animaciones»). Los agentes la leen y configuran mediante exo_me_preferences y exo_me_preferences_set, como motion (off, subtle o more)."
+    },
+    "where": "Ajustes, Apariencia. También en la paleta de comandos."
   }
 }

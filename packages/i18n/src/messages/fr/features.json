@@ -1784,5 +1784,14 @@
       "p3": "Les pages partagées avec toi peuvent également être des favoris. Si le partage est révoqué, l’entrée disparaît discrètement de la liste ; les pages placées dans la corbeille n’y figurent pas non plus. Si l’accès est rétabli, le favori réapparaît."
     },
     "where": "Menu de page en haut à droite : « Ajouter aux favoris » ; les favoris eux-mêmes en haut de la barre latérale gauche ; dans la palette de commandes : « Ouvrir le favori »."
+  },
+  "animationen": {
+    "title": "Animations : désactivées, discrètes ou plus",
+    "summary": "Dans Paramètres → Apparence, tu définis l’intensité des mouvements dans eXocortex : aucun, discret (comme avant) ou un peu plus. Avec « plus », les menus s’étirent depuis le bouton qui les ouvre et les transitions durent un peu plus longtemps. Si ton système d’exploitation a activé la réduction des mouvements, tout reste immobile, peu importe ton choix ici.",
+    "details": {
+      "p1": "Chaque mouvement indique quelque chose : un menu s’ouvre, un contenu se charge, une réponse se génère. Avec « désactivées », tout apparaît instantanément, sans transition ; les indicateurs de chargement attendent tout de même un court instant avant de s’afficher afin d’éviter les clignotements.",
+      "p2": "Ce choix est lié à ton compte et s’applique sur tous tes appareils. Tu peux aussi le modifier avec Strg + K (« Désactiver les animations »). Les agents le lisent et le définissent via exo_me_preferences et exo_me_preferences_set, sous la clé motion (off, subtle ou more)."
+    },
+    "where": "Paramètres, Apparence. Également dans la palette de commandes."
   }
 }

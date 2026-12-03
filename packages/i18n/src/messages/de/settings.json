@@ -18,6 +18,10 @@
         "label": "Editor",
         "intro": "Wie sich Seiten beim Lesen und Schreiben für dich verhalten. Die Wahl gilt für dein Konto, also auf jedem Gerät, auf dem du angemeldet bist."
       },
+      "appearance": {
+        "label": "Darstellung",
+        "intro": "Wie eXocortex für dich aussieht und wie viel es sich bewegt. Die Wahl gilt für dein Konto, also auf jedem Gerät, auf dem du angemeldet bist."
+      },
       "chat": {
         "label": "KI-Chat",
         "intro": "Wie sich der KI-Chat für dich verhält. Die Wahl gilt für dein Konto, also auf jedem Gerät, auf dem du angemeldet bist."
@@ -159,6 +163,20 @@
     "spellcheckLanguageAuto": "Wie die Oberfläche ({language})",
     "spellcheckLanguageHint": "Firefox prüft in dieser Sprache, sobald ihr Wörterbuch installiert ist (Rechtsklick, Sprachen). Chrome und Edge prüfen mit den Sprachen aus ihren eigenen Einstellungen und richten sich kaum nach dieser Wahl; Safari folgt dem System.",
     "spellcheckOffHint": "Wirkt nur, wenn Rechtschreibfehler unterstrichen werden.",
+    "saveFailed": "Die Einstellung konnte nicht gespeichert werden. Versuch es gleich noch einmal.",
+    "loading": "Einstellungen werden geladen …",
+    "loadError": "Die Einstellungen konnten nicht geladen werden"
+  },
+  "appearance": {
+    "motionHeading": "Bewegung",
+    "motionLegend": "Animationen",
+    "motionOff": "Aus",
+    "motionSubtle": "Dezent",
+    "motionMore": "Mehr",
+    "motionOffHint": "Nichts gleitet und nichts blendet: Menüs, Dialoge und Ladeanzeigen erscheinen einfach. Ladeanzeigen warten trotzdem kurz, damit nichts flackert.",
+    "motionSubtleHint": "Kurze Übergänge, die zeigen, dass sich etwas getan hat: ein Menü öffnet sich, etwas wurde gespeichert. So war eXocortex bisher.",
+    "motionMoreHint": "Übergänge laufen etwas länger, und Menüs wachsen aus dem Knopf, der sie öffnet. Jede Bewegung zeigt weiterhin einen Zustand, nichts bewegt sich nur zur Zierde.",
+    "motionSystemReduced": "Dein Betriebssystem hat reduzierte Bewegung eingestellt. Das geht immer vor, deshalb steht in eXocortex gerade alles still, egal was du hier wählst.",
     "saveFailed": "Die Einstellung konnte nicht gespeichert werden. Versuch es gleich noch einmal.",
     "loading": "Einstellungen werden geladen …",
     "loadError": "Die Einstellungen konnten nicht geladen werden"

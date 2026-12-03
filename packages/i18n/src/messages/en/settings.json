@@ -18,6 +18,10 @@
         "label": "Editor",
         "intro": "How pages behave for you when reading and writing. This choice applies to your account, so on every device where you are signed in."
       },
+      "appearance": {
+        "label": "Appearance",
+        "intro": "How eXocortex looks to you and how much motion it uses. Your choice applies to your account, across every device you are signed in on."
+      },
       "chat": {
         "label": "AI chat",
         "intro": "How the AI chat behaves for you. This choice applies to your account, so on every device where you are signed in."
@@ -161,6 +165,20 @@
     "spellcheckOffHint": "Only applies when spelling errors are underlined.",
     "saveFailed": "Could not save setting. Please try again in a moment.",
     "loading": "Loading settings…",
+    "loadError": "Could not load settings"
+  },
+  "appearance": {
+    "motionHeading": "Motion",
+    "motionLegend": "Animations",
+    "motionOff": "Off",
+    "motionSubtle": "Subtle",
+    "motionMore": "More",
+    "motionOffHint": "Nothing slides or fades: menus, dialogs, and loading indicators simply appear. Loading indicators still wait briefly to prevent flickering.",
+    "motionSubtleHint": "Short transitions that show something happened: a menu opens, changes were saved. This is how eXocortex has always been.",
+    "motionMoreHint": "Transitions last a little longer, and menus expand from the button that opens them. Every motion still indicates a state—nothing moves just for show.",
+    "motionSystemReduced": "Your operating system has reduced motion turned on. This always takes precedence, so everything in eXocortex is currently still, no matter what you select here.",
+    "saveFailed": "Could not save the setting. Please try again in a moment.",
+    "loading": "Loading settings …",
     "loadError": "Could not load settings"
   },
   "groups": {

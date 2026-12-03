@@ -18,6 +18,10 @@
         "label": "Editor",
         "intro": "Como as páginas se comportam para você ao ler e escrever. A escolha vale para a sua conta, ou seja, em qualquer dispositivo em que você iniciar sessão."
       },
+      "appearance": {
+        "label": "Aparência",
+        "intro": "Como o eXocortex aparece para você e quanto ele se move. A escolha vale para a sua conta, ou seja, em qualquer dispositivo em que você tiver iniciado sessão."
+      },
       "chat": {
         "label": "Chat com IA",
         "intro": "Como o chat com IA se comporta para você. A escolha vale para a sua conta, ou seja, em qualquer dispositivo em que você iniciar sessão."
@@ -159,6 +163,20 @@
     "spellcheckLanguageAuto": "Igual à interface ({language})",
     "spellcheckLanguageHint": "O Firefox faz a verificação neste idioma assim que o dicionário dele estiver instalado (botão direito, Idiomas). O Chrome e o Edge verificam com os idiomas das próprias configurações e quase não seguem esta escolha; o Safari segue o sistema.",
     "spellcheckOffHint": "Só tem efeito se os erros ortográficos estiverem sublinhados.",
+    "saveFailed": "Não foi possível salvar a configuração. Tente novamente em instantes.",
+    "loading": "Carregando configurações…",
+    "loadError": "Não foi possível carregar as configurações"
+  },
+  "appearance": {
+    "motionHeading": "Movimento",
+    "motionLegend": "Animações",
+    "motionOff": "Desativado",
+    "motionSubtle": "Sutil",
+    "motionMore": "Mais",
+    "motionOffHint": "Nada desliza e nada esmaece: menus, caixas de diálogo e indicadores de carregamento simplesmente aparecem. Os indicadores de carregamento ainda esperam um instante para que nada pisque.",
+    "motionSubtleHint": "Transições curtas que mostram que algo aconteceu: um menu se abre, algo foi salvo. Era assim que o eXocortex funcionava até agora.",
+    "motionMoreHint": "As transições duram um pouco mais e os menus se expandem a partir do botão que os abre. Cada movimento continua indicando um estado; nada se move apenas por enfeite.",
+    "motionSystemReduced": "O seu sistema operacional está configurado para reduzir o movimento. Isso sempre tem prioridade, por isso tudo está parado no eXocortex agora, não importa o que você escolha aqui.",
     "saveFailed": "Não foi possível salvar a configuração. Tente novamente em instantes.",
     "loading": "Carregando configurações…",
     "loadError": "Não foi possível carregar as configurações"

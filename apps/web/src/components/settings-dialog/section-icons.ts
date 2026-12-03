@@ -1,5 +1,6 @@
 import {
   BellIcon,
+  EyeIcon,
   KeyIcon,
   LanguagesIcon,
   type LucideIcon,
@@ -19,6 +20,7 @@ import { type SettingsSectionId } from './sections';
 export const SETTINGS_SECTION_ICONS: Record<SettingsSectionId, LucideIcon> = {
   language: LanguagesIcon,
   editor: PenLineIcon,
+  appearance: EyeIcon,
   chat: MessageSquareTextIcon,
   notifications: BellIcon,
   connections: KeyIcon,

@@ -18,6 +18,10 @@
         "label": "Éditeur",
         "intro": "Le comportement des pages pendant la lecture et l’écriture. Ce choix s’applique à ton compte, donc sur tous les appareils où tu es connecté."
       },
+      "appearance": {
+        "label": "Apparence",
+        "intro": "L’aspect visuel d’eXocortex et l’intensité des animations. Ce choix s’applique à ton compte, sur tous les appareils où tu es connecté."
+      },
       "chat": {
         "label": "Chat IA",
         "intro": "Le comportement du chat IA pour toi. Ce choix s’applique à ton compte, donc sur tous les appareils où tu es connecté."
@@ -160,6 +164,20 @@
     "spellcheckLanguageHint": "Firefox vérifie dans cette langue dès que son dictionnaire est installé (clic droit, Langues). Chrome et Edge vérifient avec les langues de leurs propres paramètres et tiennent à peine compte de ce choix ; Safari suit le système.",
     "spellcheckOffHint": "Ne s’applique que si les fautes d’orthographe sont soulignées.",
     "saveFailed": "Impossible d’enregistrer le paramètre. Réessaie dans un instant.",
+    "loading": "Chargement des paramètres…",
+    "loadError": "Impossible de charger les paramètres"
+  },
+  "appearance": {
+    "motionHeading": "Mouvement",
+    "motionLegend": "Animations",
+    "motionOff": "Désactivé",
+    "motionSubtle": "Discret",
+    "motionMore": "Plus",
+    "motionOffHint": "Aucun glissement ni fondu : les menus, boîtes de dialogue et indicateurs de chargement apparaissent directement. Les indicateurs patientent tout de même un court instant pour éviter tout scintillement.",
+    "motionSubtleHint": "Des transitions courtes pour signaler qu’une action a eu lieu : un menu s’ouvre, un élément a été enregistré. C’est le comportement habituel d’eXocortex.",
+    "motionMoreHint": "Les transitions durent un peu plus longtemps, et les menus se déploient depuis le bouton qui les ouvre. Chaque mouvement traduit un changement d’état, rien n’est purement décoratif.",
+    "motionSystemReduced": "Ton système d’exploitation a activé la réduction des mouvements. Ce réglage reste prioritaire : tout reste donc figé dans eXocortex, quel que soit ton choix ici.",
+    "saveFailed": "Impossible d’enregistrer le réglage. Réessaie dans un instant.",
     "loading": "Chargement des paramètres…",
     "loadError": "Impossible de charger les paramètres"
   },

@@ -18,6 +18,10 @@
         "label": "Editor",
         "intro": "Il comportamento delle pagine durante la lettura e la scrittura. La scelta vale per il tuo account, quindi su ogni dispositivo su cui hai effettuato l’accesso."
       },
+      "appearance": {
+        "label": "Aspetto",
+        "intro": "Come ti appare eXocortex e quanto movimento contiene. Questa scelta vale per il tuo account, quindi su ogni dispositivo su cui hai effettuato l’accesso."
+      },
       "chat": {
         "label": "Chat IA",
         "intro": "Il comportamento della chat IA. La scelta vale per il tuo account, quindi su ogni dispositivo su cui hai effettuato l’accesso."
@@ -159,6 +163,20 @@
     "spellcheckLanguageAuto": "Come l’interfaccia ({language})",
     "spellcheckLanguageHint": "Firefox effettua il controllo in questa lingua non appena il relativo dizionario è installato (clic con il tasto destro, Lingue). Chrome ed Edge controllano con le lingue delle proprie impostazioni e ignorano quasi del tutto questa scelta; Safari segue il sistema.",
     "spellcheckOffHint": "Ha effetto solo se gli errori ortografici vengono sottolineati.",
+    "saveFailed": "Impossibile salvare l’impostazione. Riprova tra poco.",
+    "loading": "Caricamento delle impostazioni…",
+    "loadError": "Impossibile caricare le impostazioni"
+  },
+  "appearance": {
+    "motionHeading": "Movimento",
+    "motionLegend": "Animazioni",
+    "motionOff": "No",
+    "motionSubtle": "Discreto",
+    "motionMore": "Più movimento",
+    "motionOffHint": "Niente scivolamenti o dissolvenze: menu, finestre di dialogo e indicatori di caricamento compaiono semplicemente. Gli indicatori di caricamento attendono comunque un istante per evitare sfarfallii.",
+    "motionSubtleHint": "Transizioni brevi che mostrano un’azione completata: un menu che si apre, qualcosa che è stato salvato. È il comportamento abituale di eXocortex.",
+    "motionMoreHint": "Le transizioni durano un po’ più a lungo e i menu si espandono dal pulsante che li apre. Ogni movimento continua a mostrare uno stato, senza animazioni puramente decorative.",
+    "motionSystemReduced": "Il tuo sistema operativo ha la riduzione del movimento attiva. Ha sempre la precedenza, quindi in eXocortex al momento è tutto fermo, indipendentemente da cosa scegli qui.",
     "saveFailed": "Impossibile salvare l’impostazione. Riprova tra poco.",
     "loading": "Caricamento delle impostazioni…",
     "loadError": "Impossibile caricare le impostazioni"

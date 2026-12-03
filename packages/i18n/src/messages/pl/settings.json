@@ -18,6 +18,10 @@
         "label": "Edytor",
         "intro": "Jak zachowują się strony podczas czytania i pisania. Wybór dotyczy twojego konta, więc każdego urządzenia, na którym się logujesz."
       },
+      "appearance": {
+        "label": "Wygląd",
+        "intro": "Jak wygląda eXocortex i jak dużo się w nim rusza. Wybór dotyczy twojego konta, czyli każdego urządzenia, na którym się logujesz."
+      },
       "chat": {
         "label": "Czat AI",
         "intro": "Jak zachowuje się czat AI. Wybór dotyczy twojego konta, więc każdego urządzenia, na którym się logujesz."
@@ -162,6 +166,20 @@
     "saveFailed": "Nie udało się zapisać ustawienia. Spróbuj ponownie za chwilę.",
     "loading": "Wczytywanie ustawień…",
     "loadError": "Nie udało się wczytać ustawień"
+  },
+  "appearance": {
+    "motionHeading": "Ruch",
+    "motionLegend": "Animacje",
+    "motionOff": "Wyłączone",
+    "motionSubtle": "Dyskretne",
+    "motionMore": "Więcej",
+    "motionOffHint": "Bez przesuwania i przenikania: menu, okna i wskaźniki ładowania po prostu się pojawiają. Wskaźniki ładowania wciąż czekają chwilę, żeby nic nie migało.",
+    "motionSubtleHint": "Krótkie przejścia pokazujące, że coś się zmieniło: menu się otwiera, coś zostało zapisane. Tak było w eXocortex do tej pory.",
+    "motionMoreHint": "Przejścia trwają nieco dłużej, a menu rozwijają się z przycisku, który je otwiera. Każdy ruch nadal sygnalizuje stan, nic nie rusza się tylko dla ozdoby.",
+    "motionSystemReduced": "W twoim systemie operacyjnym włączono ograniczenie ruchu. Ma ono zawsze pierwszeństwo, więc w eXocortex wszystko teraz stoi w miejscu, bez względu na wybór tutaj.",
+    "saveFailed": "Nie udało się zapisać ustawienia. Spróbuj ponownie za chwilę.",
+    "loading": "Ładowanie ustawień…",
+    "loadError": "Nie udało się załadować ustawień"
   },
   "groups": {
     "ai": "AI",

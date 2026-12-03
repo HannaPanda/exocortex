@@ -265,6 +265,13 @@
       "hint": "Applies to your account",
       "keywords": "timezone time zone time difference travel abroad time clock device utc gmt settings"
     },
+    "motion": {
+      "off": "Turn off animations",
+      "subtle": "Subtle animations",
+      "more": "More animations",
+      "hint": "Applies to your account",
+      "keywords": "animations animation motion transitions effects reduced motion calm quiet appearance settings"
+    },
     "contextOpen": "Open context panel",
     "contextOpenPlaceholder": "Which tab?",
     "contextOpenKeywords": "context context panel tab tab panel sidebar right",
@@ -419,6 +426,10 @@
       "editor": {
         "label": "Editor settings",
         "keywords": "editor settings outline table of contents pin overlay transparency translucent dodge expand hover scale cursor selection margin line active block spelling spellcheck dictionary typo language spell check device type desktop mobile phone presence avatar privacy code block code line numbers"
+      },
+      "appearance": {
+        "label": "Configure appearance",
+        "keywords": "appearance look animations animation motion transitions reduced motion calm quiet effects fade in fade out"
       },
       "chat": {
         "label": "AI chat settings",

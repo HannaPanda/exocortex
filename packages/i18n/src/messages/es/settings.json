@@ -18,6 +18,10 @@
         "label": "Editor",
         "intro": "Cómo se comportan las páginas al leer y escribir. La opción se aplica a tu cuenta, es decir, en cualquier dispositivo donde hayas iniciado sesión."
       },
+      "appearance": {
+        "label": "Aspecto",
+        "intro": "Cómo se ve eXocortex y cuánto movimiento tiene. Esta opción se aplica a tu cuenta, por lo que afectará a cualquier dispositivo donde inicies sesión."
+      },
       "chat": {
         "label": "Chat de IA",
         "intro": "Cómo se comporta el chat de IA para ti. La opción se aplica a tu cuenta, es decir, en cualquier dispositivo donde hayas iniciado sesión."
@@ -162,6 +166,20 @@
     "saveFailed": "No se ha podido guardar la preferencia. Inténtalo de nuevo en unos instantes.",
     "loading": "Cargando ajustes…",
     "loadError": "No se han podido cargar los ajustes"
+  },
+  "appearance": {
+    "motionHeading": "Movimiento",
+    "motionLegend": "Animaciones",
+    "motionOff": "Desactivadas",
+    "motionSubtle": "Sutiles",
+    "motionMore": "Más",
+    "motionOffHint": "Sin deslizamientos ni transiciones: los menús, diálogos e indicadores de carga simplemente aparecen. Aun así, los indicadores esperan un instante para evitar parpadeos.",
+    "motionSubtleHint": "Transiciones breves que indican cambios: se abre un menú, se guarda algo. Así funcionaba eXocortex hasta ahora.",
+    "motionMoreHint": "Las transiciones duran un poco más y los menús se expanden desde el botón que los abre. Cada movimiento sigue reflejando un estado; nada se mueve solo como adorno.",
+    "motionSystemReduced": "Tu sistema operativo tiene activada la reducción de movimiento. Esta opción siempre prevalece, por lo que en eXocortex todo permanecerá estático, elijas lo que elijas aquí.",
+    "saveFailed": "No se pudo guardar la configuración. Inténtalo de nuevo en unos instantes.",
+    "loading": "Cargando ajustes…",
+    "loadError": "No se pudieron cargar los ajustes"
   },
   "groups": {
     "ai": "IA",

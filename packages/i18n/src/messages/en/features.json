@@ -1784,5 +1784,14 @@
       "p3": "Pages that someone has shared with you can also be favorites. If the share is revoked, the entry quietly disappears from the list; pages in the trash do not appear there either. If access is restored, the favorite returns as well."
     },
     "where": "Page menu in the top right: “Add to favorites”; the favorites themselves at the top of the left sidebar; in the command palette under “Open favorite”."
+  },
+  "animationen": {
+    "title": "Animations: off, subtle, or more",
+    "summary": "Under Settings → Appearance, you can choose how much eXocortex moves: not at all, subtle (the default so far), or a bit more. With “more”, menus grow out of the button that opens them, and transitions run slightly longer. If your operating system has reduced motion turned on, everything stays still regardless of what you choose here.",
+    "details": {
+      "p1": "Every motion conveys something: a menu opens, something loads, a response takes shape. With “off”, all of this simply appears without any transition; loading indicators still wait briefly before showing up so nothing flickers.",
+      "p2": "Your choice is tied to your account and applies on every device. You can also switch it using Strg + K (“Turn off animations”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as motion (off, subtle, or more)."
+    },
+    "where": "Settings, Appearance. Also in the command palette."
   }
 }

@@ -706,7 +706,7 @@ an audience:
 
 | Area           | Groups (id)                                                                    | Who sees them                                                         |
 | -------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| Konto          | `language`, `editor`, `chat`, `notifications`, `connections`                   | everybody                                                             |
+| Konto          | `language`, `editor`, `appearance`, `chat`, `notifications`, `connections`     | everybody                                                             |
 | Arbeitsbereich | `workspace` (Allgemein), `members`, `ai`, `tools`, `overrides` (Konfiguration) | members; `members` from ADMIN, `tools` OWNER only, as the API decides |
 | Verwaltung     | `admin`                                                                        | a global admin                                                        |
 

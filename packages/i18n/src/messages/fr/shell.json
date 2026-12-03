@@ -265,6 +265,13 @@
       "hint": "S’applique à ton compte",
       "keywords": "fuseau horaire zone décalage voyage voyages étranger heure appareil utc gmt paramètres réglages"
     },
+    "motion": {
+      "off": "Désactiver les animations",
+      "subtle": "Animations discrètes",
+      "more": "Plus d’animations",
+      "hint": "S’applique à ton compte",
+      "keywords": "animations animation mouvement transitions effets mouvement réduit calme immobile apparence paramètres"
+    },
     "contextOpen": "Ouvrir le panneau contextuel",
     "contextOpenPlaceholder": "Quel onglet ?",
     "contextOpenKeywords": "contexte panneau onglet volet barre latérale droite",
@@ -419,6 +426,10 @@
       "editor": {
         "label": "Paramètres de l’éditeur",
         "keywords": "éditeur paramètres plan table des matières épingler superposition transparence transparent esquiver déplier survol échelle curseur sélection marge trait bloc actif orthographe vérification orthographique dictionnaire faute langue spellcheck type d’appareil bureau mobile portable présence avatar confidentialité bloc de code code numéros de ligne"
+      },
+      "appearance": {
+        "label": "Régler l’apparence",
+        "keywords": "apparence aspect animations animation mouvement transitions mouvement réduit calme immobile effets fondu masquer"
       },
       "chat": {
         "label": "Paramètres du chat IA",

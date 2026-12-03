@@ -1784,5 +1784,14 @@
       "p3": "Ulubionymi mogą być także strony udostępnione ci przez kogoś innego. Jeśli udostępnienie zostanie cofnięte, wpis po cichu zniknie z listy; strony w koszu również się na niej nie pojawiają. Gdy dostęp powróci, ulubiona strona znów będzie widoczna."
     },
     "where": "Menu strony w prawym górnym rogu: „Dodaj do ulubionych”; same ulubione na górze lewego paska; w palecie poleceń: „Otwórz ulubioną”."
+  },
+  "animationen": {
+    "title": "Animacje: wyłączone, subtelne lub więcej",
+    "summary": "W sekcji Ustawienia → Wygląd decydujesz, jak bardzo porusza się eXocortex: wcale, subtelnie (tak jak dotychczas) lub nieco więcej. Przy opcji „więcej” menu rozwijają się z przycisku, który je otwiera, a przejścia trwają nieco dłużej. Jeśli w twoim systemie operacyjnym włączono redukcję ruchu, wszystko pozostaje nieruchome, bez względu na wybrany tu wariant.",
+    "details": {
+      "p1": "Każdy ruch coś sygnalizuje: menu się otwiera, coś się ładuje, powstaje odpowiedź. Przy opcji „wyłączone” wszystko po prostu się pojawia, bez przejść; wskaźniki ładowania wciąż czekają jednak chwilę, zanim się ukażą, aby nic nie migotało.",
+      "p2": "Wybór jest przypisany do twojego konta i obowiązuje na każdym urządzeniu. Możesz go zmienić również za pomocą Strg + K („Wyłącz animacje”). Agenci odczytują i ustawiają go za pomocą exo_me_preferences i exo_me_preferences_set jako motion (off, subtle lub more)."
+    },
+    "where": "Ustawienia, Wygląd. Ponadto w palecie poleceń."
   }
 }

@@ -265,6 +265,13 @@
       "hint": "Gilt für dein Konto",
       "keywords": "zeitzone zone zeitverschiebung reise reisen ausland uhrzeit gerät utc gmt einstellungen"
     },
+    "motion": {
+      "off": "Animationen ausschalten",
+      "subtle": "Animationen dezent",
+      "more": "Mehr Animationen",
+      "hint": "Gilt für dein Konto",
+      "keywords": "animationen animation bewegung übergänge effekte reduzierte bewegung ruhig still darstellung einstellungen"
+    },
     "contextOpen": "Kontextbereich öffnen",
     "contextOpenPlaceholder": "Welcher Reiter?",
     "contextOpenKeywords": "kontext kontextbereich reiter tab panel seitenleiste rechts",
@@ -419,6 +426,10 @@
       "editor": {
         "label": "Editor-Einstellungen",
         "keywords": "editor einstellungen gliederung inhaltsverzeichnis anpinnen überlagern transparenz durchscheinend ausweichen aufklappen überfahren skala cursor markierung rand strich aktiver block rechtschreibung rechtschreibprüfung wörterbuch tippfehler sprache spellcheck gerätetyp desktop mobil handy präsenz anwesenheit avatar datenschutz codeblock code zeilennummern"
+      },
+      "appearance": {
+        "label": "Darstellung einstellen",
+        "keywords": "darstellung aussehen animationen animation bewegung übergänge reduzierte bewegung ruhig still effekte einblenden ausblenden"
       },
       "chat": {
         "label": "KI-Chat-Einstellungen",

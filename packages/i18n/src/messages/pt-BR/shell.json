@@ -265,6 +265,13 @@
       "hint": "Aplica-se à sua conta",
       "keywords": "fuso horário zona fuso viagem viagens exterior hora dispositivo utc gmt configurações"
     },
+    "motion": {
+      "off": "Desativar animações",
+      "subtle": "Animações sutis",
+      "more": "Mais animações",
+      "hint": "Aplica-se à sua conta",
+      "keywords": "animações animação movimento transições efeitos movimento reduzido calma estático aparência configurações"
+    },
     "contextOpen": "Abrir painel de contexto",
     "contextOpenPlaceholder": "Qual aba?",
     "contextOpenKeywords": "contexto painel de contexto aba guia painel barra lateral direita",
@@ -419,6 +426,10 @@
       "editor": {
         "label": "Configurações do editor",
         "keywords": "editor configurações estrutura sumário fixar sobrepor transparência translúcido desviar expandir passar o mouse escala cursor seleção margem traço bloco ativo ortografia verificação ortográfica dicionário erros de digitação idioma spellcheck tipo de dispositivo desktop celular presença avatar privacidade bloco de código código números de linha"
+      },
+      "appearance": {
+        "label": "Configurar aparência",
+        "keywords": "aparência visual animações animação movimento transições movimento reduzido calma estático efeitos surgir esmaecer"
       },
       "chat": {
         "label": "Configurações do chat de IA",
