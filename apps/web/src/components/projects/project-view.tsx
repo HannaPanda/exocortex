@@ -1,5 +1,6 @@
 'use client';
 
+import { useQueryClient } from '@tanstack/react-query';
 import { FolderTreeIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
@@ -16,6 +17,8 @@ import {
 } from '@exocortex/ui';
 
 import { type CollaborationConnectionState } from '@/components/editor/collaboration-connection';
+import { projectKeys } from '@/lib/api/project-queries';
+import { useRealtimeEvent } from '@/lib/realtime/realtime-provider';
 import { tabTitleLabel } from '@/lib/tab-title';
 import { useTabTitle } from '@/lib/use-tab-title';
 
@@ -45,6 +48,19 @@ interface ProjectViewProps {
   projectId: string;
 }
 
+/**
+ * A project is a document, so a rename in the page tree, by somebody else or
+ * by the AI arrives as `document.updated`; the project's own query is asked
+ * again so its name (and the tab's, issue #343) follows.
+ */
+function useProjectRenames(projectId: string): void {
+  const queryClient = useQueryClient();
+  useRealtimeEvent('document.updated', (event) => {
+    if (event.payload.document.id !== projectId) return;
+    void queryClient.invalidateQueries({ queryKey: projectKeys.project(projectId), exact: true });
+  });
+}
+
 export function ProjectView({ workspaceId, projectId }: ProjectViewProps) {
   const t = useTranslations('projects.view');
   const workspace = useProjectWorkspace(workspaceId, projectId);
@@ -52,6 +68,7 @@ export function ProjectView({ workspaceId, projectId }: ProjectViewProps) {
   // own, so it opens as a sheet. Without it a file could not be opened on
   // anything narrower than 1024 px (issue #129).
   const [filesOpen, setFilesOpen] = React.useState(false);
+  useProjectRenames(projectId);
   // The tab carries the project's name (issue #343).
   const tTree = useTranslations('shell.pageTree');
   useTabTitle(

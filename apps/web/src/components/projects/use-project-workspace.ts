@@ -30,7 +30,6 @@ import {
   useUpdateProject,
 } from '@/lib/api/project-queries';
 import { useSessionQuery } from '@/lib/api/session-queries';
-import { useRealtimeEvent } from '@/lib/realtime/realtime-provider';
 
 import { type ProjectSourceSync, useProjectSourceSync } from './use-project-source-sync';
 
@@ -132,7 +131,6 @@ export function useProjectWorkspace(workspaceId: string, projectId: string): Pro
   const fileMutation = useProjectFileMutation(projectId);
   const builds = useBuildSelection(workspaceId, projectId);
   const archive = useArchive(workspaceId, projectId);
-  useProjectRenames(projectId);
 
   const [chosenPath, setChosenPath] = React.useState<string | null>(null);
   const [focusLine, setFocusLine] = React.useState<number | null>(null);
@@ -287,19 +285,6 @@ interface BuildSelection {
  * poll of that one build and the invalidation when it settles all belong
  * together, and the screen around them only needs the answer.
  */
-/**
- * A project is a document, so a rename in the page tree, by somebody else or
- * by the AI arrives as `document.updated`; the project's own query is asked
- * again so its name (and the tab's, issue #343) follows.
- */
-function useProjectRenames(projectId: string): void {
-  const queryClient = useQueryClient();
-  useRealtimeEvent('document.updated', (event) => {
-    if (event.payload.document.id !== projectId) return;
-    void queryClient.invalidateQueries({ queryKey: projectKeys.project(projectId), exact: true });
-  });
-}
-
 function useBuildSelection(workspaceId: string, projectId: string): BuildSelection {
   const startBuild = useStartProjectBuild(projectId);
   const cancelBuild = useCancelProjectBuild();
