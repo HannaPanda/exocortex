@@ -12,6 +12,7 @@ import {
   activeTextblockPos,
   codeLineAt,
   markerBox,
+  PARK_AFTER_MS,
   setActiveBlockMarkerEnabled,
 } from './active-block-marker';
 
@@ -228,6 +229,53 @@ describe('ActiveBlockMarker', () => {
     blur(editor);
     await nextFrame();
     expect(line()?.dataset.visible).toBe('false');
+  });
+
+  it('parks a hidden line out of the page once it has faded, and comes back beside the block', async () => {
+    // Issue #344: a hidden line left at its old place kept the page as long as
+    // it was before the text rewrapped shorter.
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      const y = this.tagName === 'P' ? 900 : 100;
+      return DOMRect.fromRect({ x: 0, y, width: 400, height: 24 });
+    });
+    const editor = createEditor('<p>Erster</p><p>Zweiter</p>');
+    caretAt(editor, 'Zweiter');
+    focus(editor);
+    await nextFrame();
+    expect(line()?.style.top).toBe('800px');
+
+    blur(editor);
+    await nextFrame();
+    // It fades where it stood ...
+    expect(line()?.dataset.visible).toBe('false');
+    expect(line()?.style.top).toBe('800px');
+    // ... and then takes no room in the page's length.
+    await new Promise((resolve) => setTimeout(resolve, PARK_AFTER_MS + 50));
+    expect(line()?.style.top).toBe('0px');
+    expect(line()?.style.height).toBe('0px');
+
+    focus(editor);
+    await nextFrame();
+    expect(line()?.dataset.visible).toBe('true');
+    expect(line()?.style.top).toBe('800px');
+    expect(line()?.style.height).toBe('24px');
+  });
+
+  it('keeps its place when the focus comes back before the fade is over', async () => {
+    layOut();
+    const editor = createEditor('<p>Text</p>');
+    caretAt(editor, 'Text');
+    focus(editor);
+    await nextFrame();
+    blur(editor);
+    await nextFrame();
+    focus(editor);
+    await nextFrame();
+    await new Promise((resolve) => setTimeout(resolve, PARK_AFTER_MS + 50));
+    expect(line()?.dataset.visible).toBe('true');
+    expect(line()?.style.height).toBe('24px');
   });
 
   it('is not drawn before the editor has the focus', async () => {

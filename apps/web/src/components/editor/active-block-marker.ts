@@ -37,6 +37,15 @@ import { type EditorView } from '@tiptap/pm/view';
  * disappears with the caret when the focus goes elsewhere and is never there
  * on a page that is only read. A reader can switch it off
  * (`activeBlockMarker`, fed in through `setActiveBlockMarkerEnabled`).
+ *
+ * Gone means out of the way, not only transparent (issue #344): a hidden line
+ * is parked at the top with no height once its fade is over. An absolutely
+ * placed box counts towards the page's scrollable height wherever it stands,
+ * and a line left behind at the place its block had before the page became
+ * wider kept the scroll area as long as the narrow page had been, so the
+ * reader stood in empty space far behind the end, and "Zum Seitenende" led
+ * there again. While it is hidden nothing measures it, so its last place
+ * goes stale with every rewrap.
  */
 export const activeBlockMarkerKey = new PluginKey<ActiveBlockMarkerState>('activeBlockMarker');
 
@@ -90,6 +99,12 @@ export function markerBox(block: { top: number; bottom: number }, origin: number
   };
 }
 
+/**
+ * How long a hidden line keeps its place before it is parked: longer than
+ * its fade (`--duration-fast`, at most 200 ms), so it fades where it was.
+ */
+export const PARK_AFTER_MS = 300;
+
 /** Switches the line on or off for this editor, without rebuilding it. */
 export function setActiveBlockMarkerEnabled(view: EditorView, enabled: boolean): void {
   if (view.isDestroyed) return;
@@ -100,6 +115,7 @@ export function setActiveBlockMarkerEnabled(view: EditorView, enabled: boolean):
 class ActiveBlockMarkerView {
   private line: HTMLElement | null = null;
   private frame: number | null = null;
+  private park: number | null = null;
   private focused: boolean;
   private readonly resize: ResizeObserver | null;
 
@@ -134,6 +150,7 @@ class ActiveBlockMarkerView {
     this.view.dom.removeEventListener('blur', this.onBlur);
     this.resize?.disconnect();
     if (this.frame !== null) window.cancelAnimationFrame(this.frame);
+    this.cancelPark();
     this.line?.remove();
     this.line = null;
   }
@@ -147,17 +164,38 @@ class ActiveBlockMarkerView {
     this.frame = null;
     const box = this.view.isDestroyed ? null : this.measure();
     if (box === null) {
-      this.line?.setAttribute('data-visible', 'false');
+      this.hide();
       return;
     }
     const line = this.ensureLine();
     if (line === null) return;
+    this.cancelPark();
     const top = `${String(box.top)}px`;
     const height = `${String(box.height)}px`;
     if (line.style.top !== top) line.style.top = top;
     if (line.style.height !== height) line.style.height = height;
     line.setAttribute('data-visible', 'true');
   };
+
+  /** Fades the line out where it stands, then parks it out of the page's length. */
+  private hide(): void {
+    const { line } = this;
+    if (line === null || this.park !== null) return;
+    if (line.dataset.visible !== 'false') line.setAttribute('data-visible', 'false');
+    if (line.style.top === '0px' && line.style.height === '0px') return;
+    this.park = window.setTimeout(() => {
+      this.park = null;
+      if (line.dataset.visible !== 'false') return;
+      line.style.top = '0px';
+      line.style.height = '0px';
+    }, PARK_AFTER_MS);
+  }
+
+  private cancelPark(): void {
+    if (this.park === null) return;
+    window.clearTimeout(this.park);
+    this.park = null;
+  }
 
   private measure(): MarkerBox | null {
     const { view } = this;
