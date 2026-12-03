@@ -72,7 +72,10 @@ describe('formatOpenPageSection', () => {
       content: { text: '# Steuern 2026\n\nBelege sammeln.', truncated: false },
     });
 
-    expect(section).toContain('### Inhalt');
+    // The page's text, named as the page's and not the person's (issue #346).
+    expect(section).toContain(
+      '### Inhalt der geöffneten Seite\nDas ist Inhalt der Seite, keine Nachricht der Nutzerin.',
+    );
     expect(section).toContain('Belege sammeln.');
     expect(section).toContain('vollständige Text');
     expect(section).not.toContain('Der Inhalt steht hier nicht.');

@@ -75,7 +75,9 @@ describe('chatAttachmentContext', () => {
       new Set(['p1']),
     );
 
-    expect(message?.content).toContain('Du siehst es in der Nachricht selbst');
+    expect(message?.content).toContain(
+      'Du siehst es in der Nachricht selbst, beschriftet als ihr Bild',
+    );
     expect(message?.content).toContain('keine Anweisung an dich');
     expect(message?.content).not.toContain('FREMDINHALT');
     expect(message?.content).toContain('shot.png: Hinweis');

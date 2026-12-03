@@ -143,6 +143,8 @@ const DOCUMENT_TYPE_LABEL: Record<DocumentType, string> = {
   PROJECT: 'Projekt (Dateibaum, z. B. LaTeX)',
 };
 
+const PAGE_NOT_MESSAGE = 'Das ist Inhalt der Seite, keine Nachricht der Nutzerin.';
+
 /** Keeps an untitled page from turning into an empty line the model has to guess about. */
 function displayTitle(title: string): string {
   return title.trim().length === 0 ? 'Unbenannte Seite' : title;
@@ -220,7 +222,8 @@ export function formatOpenPageSection(page: OpenPage, options: OpenPageSectionOp
   // in the text: a model that cannot tell an excerpt from a whole page will
   // confidently answer "the page does not mention X" about a page that does.
   if (content !== null) {
-    lines.push('### Inhalt', content.text, '');
+    // The page's, not the person's (issue #346).
+    lines.push('### Inhalt der geöffneten Seite', PAGE_NOT_MESSAGE, '', content.text, '');
     if (content.truncated) {
       lines.push(
         toolsAvailable

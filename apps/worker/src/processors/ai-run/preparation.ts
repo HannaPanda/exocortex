@@ -29,6 +29,7 @@ import { type ToolImageDescriber } from '../../tool-images';
 
 import {
   chatAttachmentContext,
+  chatPictureLabel,
   loadCarriedFiles,
   loadChatAttachmentsForPrompt,
 } from './chat-attachments';
@@ -315,7 +316,7 @@ export async function loadConversationMessages(
     const files = byMessage.get(message.id) ?? [];
     const pictures = files.flatMap((file) => {
       const image = images.get(file.id);
-      return image === undefined ? [] : [image];
+      return image === undefined ? [] : [{ ...image, label: chatPictureLabel(file.filename) }];
     });
     const context = chatAttachmentContext(
       files,

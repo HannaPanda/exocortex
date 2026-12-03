@@ -1049,7 +1049,8 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   once by `resolveImageDescriber` (never with a preset's slug) and the text is
   kept on its attachment row; a model that sees gets them as pixels on the
   person's latest message, behind the chat's own and within the same
-  `ai.visionMaxImagesPerRun`; a picture neither seen nor described is named
+  `ai.visionMaxImagesPerRun`, each behind a label naming it the page's and
+  not the person's (#346); a picture neither seen nor described is named
   as unseen. Trust is ADR-096's predicate per picture: the reader's own upload
   on a page of the run's workspace, screened clean, and only those are
   screened.

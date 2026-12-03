@@ -33,7 +33,9 @@ setting **`ai.pageContextEnabled`, default `false`**.
 
 - Off (the default), the block stays a pointer. Nothing changes for anyone who
   does not choose otherwise.
-- On, the block carries `### Inhalt` with the page's materialized
+- On, the block carries `### Inhalt der geöffneten Seite` (since issue #346,
+  with a line saying it is the page's and no message of the person's) with
+  the page's materialized
   `markdown` / `plainText` — the same derived text the ALWAYS rule pages use, so
   there is no second serialization path (ADR-007: Markdown is derived, never
   canonical).

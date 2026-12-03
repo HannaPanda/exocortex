@@ -81,6 +81,13 @@ export interface AiReasoningOptions {
 export interface AiImageInput {
   mimeType: string;
   data: string;
+  /**
+   * Where the picture comes from, sent as a text part right before it
+   * (issue #346): a user message can carry the person's own pictures and the
+   * open page's, and without a line in front the model takes every picture
+   * for one the person sent.
+   */
+  label?: string;
 }
 
 /**

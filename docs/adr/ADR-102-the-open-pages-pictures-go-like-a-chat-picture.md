@@ -7,7 +7,7 @@
   foreign"), ADR-097 (pixels for chat pictures only)
 - Relates to: ADR-030 (foreign content), ADR-083 (subscription presets),
   ADR-088 (the image read and its describer), ADR-092 (shared pages),
-  issue #207
+  issue #207; point 2 amended by issue #346 (labelled pictures)
 
 ## Context
 
@@ -57,6 +57,23 @@ types the image read accepts, so no SVG), and then:
    described form as `withoutImages`, so ADR-097's refusal fallback answers a
    provider that takes no images with the descriptions. A compaction that
    rebuilds the transcript puts the same pixels back on the latest message.
+
+   **Every picture says whose it is (issue #346).** A model read the page's
+   pixels on the person's message as pictures she had sent, and described two
+   screenshots of the open page as her attachments in a chat she had sent no
+   picture to. So `AiImageInput.label` puts a text part right before each
+   picture in the request: the page's read "Bild der geöffneten Seite
+   „<Titel>“, Inhalt der Seite, nicht von der Nutzerin geschickt: <Datei>"
+   (`pagePictureLabel`), the chat's "Bild, das die Nutzerin dieser Nachricht
+   angehängt hat: <Datei>" (`chatPictureLabel`). The note opens with "Inhalt
+   der geöffneten Seite „<Titel>“:", says the person did not send them, and
+   names the label; the fence around the descriptions carries the title too.
+   The page's text under `ai.pageContextEnabled` stands under "### Inhalt der
+   geöffneten Seite" with the line that it is no message of the person's.
+   Labels are request-only like the pixels, and neither the fence nor the
+   trust rule changed: a label is this deployment's sentence about a picture,
+   never the picture's.
+
 3. **Never neither.** A picture that can be neither sent nor described is
    named in the note as unseen, with the instruction to say so rather than
    guess.

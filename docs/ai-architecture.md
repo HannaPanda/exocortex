@@ -129,7 +129,11 @@ which makes them go like a chat picture). `preparePagePictures`
 4. for a run that sends chat pictures as pixels (ADR-097, below), reads the
    page's pictures as pixels too, in the room the chat's pictures leave under
    `ai.visionMaxImagesPerRun`, and `withPagePictures` puts them on the
-   person's latest message after the chat's own.
+   person's latest message after the chat's own. Each picture goes behind a
+   text part (`AiImageInput.label`): the page's say they are the open page's
+   content and not sent by the person (`pagePictureLabel`), the chat's that
+   she attached them (`chatPictureLabel`), so the model never takes the
+   page's pictures for hers (issue #346).
 5. writes one `system` message in front of the conversation
    (`pagePicturesContext`): which pictures are in the latest message, the
    others' descriptions fenced as `attachment` content, a picture neither
@@ -471,7 +475,8 @@ system prompt.
   unrelated turn, and fetching it stays under the user's `ai.toolsEnabled`
   control.
 - **…unless `ai.pageContextEnabled` is on**, which puts the page's materialized
-  Markdown into the block as `### Inhalt`. **Default off**, and the only switch
+  Markdown into the block as `### Inhalt der geöffneten Seite`, named as the
+  page's and not the person's (issue #346). **Default off**, and the only switch
   here that sends document content the user did not ask for in that turn — see
   [ADR-015](adr/ADR-015-page-content-in-the-prompt.md) for why it exists anyway
   (a tool-less model has a pointer it cannot follow). Capped by

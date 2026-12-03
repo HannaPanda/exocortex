@@ -187,15 +187,19 @@ export class ChatCompletionsProvider implements AiProvider {
       }
       if (message.role === 'user' && message.images !== undefined && message.images.length > 0) {
         // The OpenAI-shaped multimodal content (ADR-097): the text first, then
-        // each picture as a data URI. Only a user turn may carry one.
+        // each picture as a data URI, behind its label when it has one
+        // (issue #346). Only a user turn may carry one.
         return {
           role: 'user',
           content: [
             { type: 'text', text: message.content },
-            ...message.images.map((image) => ({
-              type: 'image_url',
-              image_url: { url: `data:${image.mimeType};base64,${image.data}` },
-            })),
+            ...message.images.flatMap((image) => [
+              ...(image.label === undefined ? [] : [{ type: 'text', text: image.label }]),
+              {
+                type: 'image_url',
+                image_url: { url: `data:${image.mimeType};base64,${image.data}` },
+              },
+            ]),
           ],
         };
       }

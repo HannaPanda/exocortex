@@ -3565,9 +3565,10 @@ describe('ai runs', () => {
     const messages = seeing.provider.lastRequest?.messages ?? [];
     const question = messages.findLast((entry) => entry.role === 'user');
     expect(question?.images).toHaveLength(1);
+    expect(question?.images?.[0]?.label).toContain('Bild der geöffneten Seite');
     expect(seeing.imageInputs).toBe(1);
     const note = messages.find((entry) => entry.content.includes('skizze.png'));
-    expect(note?.content).toContain('in der letzten Nachricht der Nutzerin');
+    expect(note?.content).toContain('an der letzten Nachricht der Nutzerin');
     // The preset's own slug never went to the describer: the default companion did.
     expect(asked.length).toBeGreaterThan(0);
     expect(asked.every((slug) => slug === null)).toBe(true);
@@ -3894,6 +3895,9 @@ describe('ai runs', () => {
     expect(await runWith(seeing)).toEqual({ imageInputs: 1, status: 'COMPLETED' });
     expect(question(seeing.lastRequest)?.images).toHaveLength(1);
     expect(question(seeing.lastRequest)?.images?.[0]?.mimeType).toBe('image/png');
+    expect(question(seeing.lastRequest)?.images?.[0]?.label).toBe(
+      'Bild, das die Nutzerin dieser Nachricht angehängt hat: wort.png',
+    );
     const note = (seeing.lastRequest?.messages ?? []).find((entry) =>
       entry.content.includes('wort.png'),
     );

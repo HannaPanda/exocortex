@@ -570,4 +570,47 @@ describe('OpenRouterProvider pictures on a user message', () => {
       },
     ]);
   });
+
+  it('sends a labelled picture behind its label, so the model knows where it comes from', async () => {
+    let sent = '';
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((_url: string, init: RequestInit) => {
+        sent = String(init.body);
+        return Promise.resolve(
+          streamResponse([{ choices: [{ delta: { content: 'ok' }, finish_reason: 'stop' }] }]),
+        );
+      }),
+    );
+
+    await collect(
+      provider().stream({
+        ...request,
+        messages: [
+          {
+            role: 'user',
+            content: 'Was steht da?',
+            images: [
+              { mimeType: 'image/png', data: 'CHAT', label: 'Bild der Nutzerin' },
+              { mimeType: 'image/png', data: 'PAGE', label: 'Bild der Seite' },
+            ],
+          },
+        ],
+      }),
+    );
+
+    const body = JSON.parse(sent) as { messages: unknown[] };
+    expect(body.messages).toEqual([
+      {
+        role: 'user',
+        content: [
+          { type: 'text', text: 'Was steht da?' },
+          { type: 'text', text: 'Bild der Nutzerin' },
+          { type: 'image_url', image_url: { url: 'data:image/png;base64,CHAT' } },
+          { type: 'text', text: 'Bild der Seite' },
+          { type: 'image_url', image_url: { url: 'data:image/png;base64,PAGE' } },
+        ],
+      },
+    ]);
+  });
 });
