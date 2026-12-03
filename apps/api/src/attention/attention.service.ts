@@ -396,6 +396,11 @@ export class AttentionService {
     } else if (row.blocking && row.aiRun.conversationId !== null) {
       // A chat's own question (issue #275): the answer carries the chat on.
       await this.chatAnswers.afterAnswer({ attentionItemId: row.id, correlationId });
+      // Said once more now that the answer is in the chat and its run has
+      // started (or `resumeError` says why not): the first announcement went
+      // out before either, and every open view of the chat, in another tab
+      // or on a phone, reads itself again on this one (issue #345).
+      await this.announce(row.workspaceId, [row.id], 'settled', correlationId);
     }
   }
 
