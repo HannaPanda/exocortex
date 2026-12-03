@@ -127,6 +127,7 @@ function renderPreferences(result: UserPreferences): string {
     `Rechtschreibprüfung des Browsers: ${describeSpellcheck(result)}.`,
     `Zeilennummern in Codeblöcken: ${CODE_LINE_NUMBER_WORDS[result.codeLineNumbers]}.`,
     `Animationen: ${MOTION_WORDS[result.motion]}; reduzierte Bewegung im Betriebssystem geht immer vor.`,
+    `Fokus-Modus (Navigation, Kopfleiste und Kontextbereich blenden beim Schreiben aus): ${result.typingFocus ? 'an' : 'aus'}.`,
   ].join('\n');
 }
 
@@ -142,6 +143,7 @@ export const userPreferencesTool: AnyToolDefinition = defineTool({
     'Browser-Benachrichtigung meldet, wenn eine längere KI-Antwort fertig ist ' +
     '(chatDoneNotification), ob Codeblöcke blasse Zeilennummern zeigen (codeLineNumbers off, ' +
     'hover oder always), wie viel sich die Oberfläche bewegt (motion off, subtle oder more), ' +
+    'ob beim Schreiben der Fokus-Modus die Bedienelemente ausblendet (typingFocus), ' +
     'und die Rechtschreibprüfung des Browsers (spellcheck true ' +
     'oder false, spellcheckLanguage ein Sprachkürzel oder null für die Sprache der ' +
     'Oberfläche). locale null heißt, dass nie eine ' +
@@ -222,7 +224,10 @@ export const userPreferencesSetTool: AnyToolDefinition = defineTool({
     '(Standard: die kurzen Übergänge der Oberfläche) oder more (längere Übergänge, Menüs ' +
     'wachsen aus ihrem Auslöser, der Text der KI blendet beim Entstehen ein); jede Bewegung ' +
     'zeigt einen Zustand, keine ist Dekoration. Hat das Betriebssystem reduzierte Bewegung ' +
-    'eingestellt, gilt immer off. chatModels: die Liste der Modell-Slugs, die ' +
+    'eingestellt, gilt immer off. typingFocus: true blendet Navigation, Kopfleiste und ' +
+    'Kontextbereich aus, sobald im Editor einer Seite getippt wird, und bei der ersten ' +
+    'Mausbewegung wieder ein; nichts verschiebt sich dabei. false (Standard) lässt alles ' +
+    'stehen. chatModels: die Liste der Modell-Slugs, die ' +
     'das Modellmenü im KI-Chat anbieten soll (ersetzt die ganze Liste; die Slugs nennt ' +
     'exo_me_preferences, ein Slug, den es nicht gibt, wird abgelehnt); das Modell des offenen ' +
     'Chats und das Standardmodell bleiben immer sichtbar, und im Menü führt „Alle Modelle ' +

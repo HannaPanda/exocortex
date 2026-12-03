@@ -15272,6 +15272,26 @@
       "source": "7427baa951f3af65",
       "output": "34fbbb94363aa2ce"
     },
+    "features.fokus-modus-beim-schreiben.details.p1": {
+      "source": "91456147c4dc359c",
+      "output": "3792eaf5ee3bb8a5"
+    },
+    "features.fokus-modus-beim-schreiben.details.p2": {
+      "source": "26e64ad335331a78",
+      "output": "cfcfe637b6b61348"
+    },
+    "features.fokus-modus-beim-schreiben.summary": {
+      "source": "4bd2fb3d20943d6e",
+      "output": "d567f37ba1a9e6da"
+    },
+    "features.fokus-modus-beim-schreiben.title": {
+      "source": "94c0677ce6db6bcb",
+      "output": "d3c15d776487aff2"
+    },
+    "features.fokus-modus-beim-schreiben.where": {
+      "source": "bbec350d61d80314",
+      "output": "107f3a32f609e9b6"
+    },
     "features.freigaben-uebersicht.details.p1": {
       "source": "ce8d644150448170",
       "output": "101aa2a4638442ac"
@@ -20816,6 +20836,18 @@
       "source": "a11a0bd5225429d7",
       "output": "a5af2a9ec78712ac"
     },
+    "settings.appearance.focusHeading": {
+      "source": "cddad10bbc24cced",
+      "output": "047cfdebdd839f7b"
+    },
+    "settings.appearance.focusHint": {
+      "source": "423dadd58716105a",
+      "output": "2e9eb2b779d2f3db"
+    },
+    "settings.appearance.focusLabel": {
+      "source": "b7edb5f03c65c79d",
+      "output": "af05e76b000e2fd3"
+    },
     "settings.appearance.loadError": {
       "source": "225fbaf819beb633",
       "output": "ed9c827a46f71f8c"
@@ -21109,8 +21141,8 @@
       "output": "11fb682be0a0233d"
     },
     "settings.dialog.sections.appearance.intro": {
-      "source": "0e71340d225ac4ef",
-      "output": "2ef8015415744cc3"
+      "source": "2d91dd9ed10dec0e",
+      "output": "ce6cc9321e2945fc"
     },
     "settings.dialog.sections.appearance.label": {
       "source": "1da7a3b4eea2f86e",
@@ -24872,6 +24904,18 @@
       "source": "548321ddfc31f54e",
       "output": "184004702f08627b"
     },
+    "shell.paletteCommands.motion.focusKeywords": {
+      "source": "29effc470fa1c350",
+      "output": "ee29608db0215528"
+    },
+    "shell.paletteCommands.motion.focusOff": {
+      "source": "28b0df9b30fcbfa9",
+      "output": "fcbcc40b5b924120"
+    },
+    "shell.paletteCommands.motion.focusOn": {
+      "source": "e25793706c915e56",
+      "output": "719096fee8c62f84"
+    },
     "shell.paletteCommands.motion.hint": {
       "source": "56e2496e102d9000",
       "output": "8e5b5eef50045f96"
@@ -25753,8 +25797,8 @@
       "output": "592fa572a4edc20d"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "0783374308a95849",
-      "output": "506872da2931fdd7"
+      "source": "635984b0f200d647",
+      "output": "8f1a39aae5335221"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -44294,6 +44338,26 @@
       "source": "7427baa951f3af65",
       "output": "80eb834ba2dcb557"
     },
+    "features.fokus-modus-beim-schreiben.details.p1": {
+      "source": "91456147c4dc359c",
+      "output": "1b22df89c724c310"
+    },
+    "features.fokus-modus-beim-schreiben.details.p2": {
+      "source": "26e64ad335331a78",
+      "output": "8e76fba8094cd87d"
+    },
+    "features.fokus-modus-beim-schreiben.summary": {
+      "source": "4bd2fb3d20943d6e",
+      "output": "217ee2c0525a5f99"
+    },
+    "features.fokus-modus-beim-schreiben.title": {
+      "source": "94c0677ce6db6bcb",
+      "output": "07bee9f9cedbb08d"
+    },
+    "features.fokus-modus-beim-schreiben.where": {
+      "source": "bbec350d61d80314",
+      "output": "dee6f5f30b4b9e54"
+    },
     "features.freigaben-uebersicht.details.p1": {
       "source": "ce8d644150448170",
       "output": "c2f7ef3ceb8633cb"
@@ -49838,6 +49902,18 @@
       "source": "a11a0bd5225429d7",
       "output": "65df98803f9e6565"
     },
+    "settings.appearance.focusHeading": {
+      "source": "cddad10bbc24cced",
+      "output": "e5f08b67e7c278ea"
+    },
+    "settings.appearance.focusHint": {
+      "source": "423dadd58716105a",
+      "output": "70eb5f71df5a29c5"
+    },
+    "settings.appearance.focusLabel": {
+      "source": "b7edb5f03c65c79d",
+      "output": "16a6f7f9d502e183"
+    },
     "settings.appearance.loadError": {
       "source": "225fbaf819beb633",
       "output": "a5bd3a1579dff2dd"
@@ -50131,8 +50207,8 @@
       "output": "a75d067fa44bca81"
     },
     "settings.dialog.sections.appearance.intro": {
-      "source": "0e71340d225ac4ef",
-      "output": "37d09385397bcda0"
+      "source": "2d91dd9ed10dec0e",
+      "output": "0ff27c5106f4a307"
     },
     "settings.dialog.sections.appearance.label": {
       "source": "1da7a3b4eea2f86e",
@@ -53894,6 +53970,18 @@
       "source": "548321ddfc31f54e",
       "output": "f094de98d325c669"
     },
+    "shell.paletteCommands.motion.focusKeywords": {
+      "source": "29effc470fa1c350",
+      "output": "fe844f360c696fff"
+    },
+    "shell.paletteCommands.motion.focusOff": {
+      "source": "28b0df9b30fcbfa9",
+      "output": "bf98399d8d3d7a7a"
+    },
+    "shell.paletteCommands.motion.focusOn": {
+      "source": "e25793706c915e56",
+      "output": "f403f9b0abf9ba0b"
+    },
     "shell.paletteCommands.motion.hint": {
       "source": "56e2496e102d9000",
       "output": "e7a13ba480ac5fbf"
@@ -54775,8 +54863,8 @@
       "output": "e70f16b9741043a9"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "0783374308a95849",
-      "output": "fc58a048dfe3f5d9"
+      "source": "635984b0f200d647",
+      "output": "57f8d99de69ad244"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -73316,6 +73404,26 @@
       "source": "7427baa951f3af65",
       "output": "f572a6d30882ed51"
     },
+    "features.fokus-modus-beim-schreiben.details.p1": {
+      "source": "91456147c4dc359c",
+      "output": "4db52f8677f8a21a"
+    },
+    "features.fokus-modus-beim-schreiben.details.p2": {
+      "source": "26e64ad335331a78",
+      "output": "f7338623de8d14bc"
+    },
+    "features.fokus-modus-beim-schreiben.summary": {
+      "source": "4bd2fb3d20943d6e",
+      "output": "6f62c722e20ca062"
+    },
+    "features.fokus-modus-beim-schreiben.title": {
+      "source": "94c0677ce6db6bcb",
+      "output": "6042ec0a699071c1"
+    },
+    "features.fokus-modus-beim-schreiben.where": {
+      "source": "bbec350d61d80314",
+      "output": "d205576cba285558"
+    },
     "features.freigaben-uebersicht.details.p1": {
       "source": "ce8d644150448170",
       "output": "608320b43fa0030e"
@@ -78860,6 +78968,18 @@
       "source": "a11a0bd5225429d7",
       "output": "0feaf6c9b54b471c"
     },
+    "settings.appearance.focusHeading": {
+      "source": "cddad10bbc24cced",
+      "output": "11ad8d3b3f4fb0d9"
+    },
+    "settings.appearance.focusHint": {
+      "source": "423dadd58716105a",
+      "output": "3dcff37db7eec9d7"
+    },
+    "settings.appearance.focusLabel": {
+      "source": "b7edb5f03c65c79d",
+      "output": "6dfd49a7131a655c"
+    },
     "settings.appearance.loadError": {
       "source": "225fbaf819beb633",
       "output": "3a1ffabb56c3ec9f"
@@ -79153,8 +79273,8 @@
       "output": "a75d067fa44bca81"
     },
     "settings.dialog.sections.appearance.intro": {
-      "source": "0e71340d225ac4ef",
-      "output": "1afae7eb8d752b7a"
+      "source": "2d91dd9ed10dec0e",
+      "output": "79449bceff115db3"
     },
     "settings.dialog.sections.appearance.label": {
       "source": "1da7a3b4eea2f86e",
@@ -82916,6 +83036,18 @@
       "source": "548321ddfc31f54e",
       "output": "45ca67acf6de9165"
     },
+    "shell.paletteCommands.motion.focusKeywords": {
+      "source": "29effc470fa1c350",
+      "output": "387b17e731066b23"
+    },
+    "shell.paletteCommands.motion.focusOff": {
+      "source": "28b0df9b30fcbfa9",
+      "output": "160d5a8717c04317"
+    },
+    "shell.paletteCommands.motion.focusOn": {
+      "source": "e25793706c915e56",
+      "output": "29abc43cacd9c9cb"
+    },
     "shell.paletteCommands.motion.hint": {
       "source": "56e2496e102d9000",
       "output": "5f89ef44e6192639"
@@ -83797,8 +83929,8 @@
       "output": "2434dc8fd4ae53e7"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "0783374308a95849",
-      "output": "729a7a4e8f07dd7d"
+      "source": "635984b0f200d647",
+      "output": "ba44853d4d1f5cc3"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -102338,6 +102470,26 @@
       "source": "7427baa951f3af65",
       "output": "e88c47dd18291148"
     },
+    "features.fokus-modus-beim-schreiben.details.p1": {
+      "source": "91456147c4dc359c",
+      "output": "2c7e8511bc6ca2d5"
+    },
+    "features.fokus-modus-beim-schreiben.details.p2": {
+      "source": "26e64ad335331a78",
+      "output": "d9a5ed8de60b0c13"
+    },
+    "features.fokus-modus-beim-schreiben.summary": {
+      "source": "4bd2fb3d20943d6e",
+      "output": "fea383242c2a4e6b"
+    },
+    "features.fokus-modus-beim-schreiben.title": {
+      "source": "94c0677ce6db6bcb",
+      "output": "a9ea798d3eb8e5e8"
+    },
+    "features.fokus-modus-beim-schreiben.where": {
+      "source": "bbec350d61d80314",
+      "output": "cc67727aac29bd4d"
+    },
     "features.freigaben-uebersicht.details.p1": {
       "source": "ce8d644150448170",
       "output": "38aa14d1ff7afcd0"
@@ -107882,6 +108034,18 @@
       "source": "a11a0bd5225429d7",
       "output": "da7cb3471f0b9244"
     },
+    "settings.appearance.focusHeading": {
+      "source": "cddad10bbc24cced",
+      "output": "898ca0addfa51a3f"
+    },
+    "settings.appearance.focusHint": {
+      "source": "423dadd58716105a",
+      "output": "daec1589cde758db"
+    },
+    "settings.appearance.focusLabel": {
+      "source": "b7edb5f03c65c79d",
+      "output": "23897d1731550e48"
+    },
     "settings.appearance.loadError": {
       "source": "225fbaf819beb633",
       "output": "3f4c81a379d136b0"
@@ -108175,8 +108339,8 @@
       "output": "a75d067fa44bca81"
     },
     "settings.dialog.sections.appearance.intro": {
-      "source": "0e71340d225ac4ef",
-      "output": "d94f0a2e8c22f083"
+      "source": "2d91dd9ed10dec0e",
+      "output": "ff4624973953e2a1"
     },
     "settings.dialog.sections.appearance.label": {
       "source": "1da7a3b4eea2f86e",
@@ -111938,6 +112102,18 @@
       "source": "548321ddfc31f54e",
       "output": "f88272382c21e2fe"
     },
+    "shell.paletteCommands.motion.focusKeywords": {
+      "source": "29effc470fa1c350",
+      "output": "c8cc1385163ebd18"
+    },
+    "shell.paletteCommands.motion.focusOff": {
+      "source": "28b0df9b30fcbfa9",
+      "output": "116fc59661c41769"
+    },
+    "shell.paletteCommands.motion.focusOn": {
+      "source": "e25793706c915e56",
+      "output": "e1f153bbe53c0ccc"
+    },
     "shell.paletteCommands.motion.hint": {
       "source": "56e2496e102d9000",
       "output": "57e5cbbb32b3a0d4"
@@ -112819,8 +112995,8 @@
       "output": "5091e364318e5e1c"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "0783374308a95849",
-      "output": "3bc57026be290ec7"
+      "source": "635984b0f200d647",
+      "output": "800eae8f76477830"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -131360,6 +131536,26 @@
       "source": "7427baa951f3af65",
       "output": "10a2a132165a472f"
     },
+    "features.fokus-modus-beim-schreiben.details.p1": {
+      "source": "91456147c4dc359c",
+      "output": "be18f2ae8ffb1af2"
+    },
+    "features.fokus-modus-beim-schreiben.details.p2": {
+      "source": "26e64ad335331a78",
+      "output": "2175481babffa5da"
+    },
+    "features.fokus-modus-beim-schreiben.summary": {
+      "source": "4bd2fb3d20943d6e",
+      "output": "b21d1c630510be6f"
+    },
+    "features.fokus-modus-beim-schreiben.title": {
+      "source": "94c0677ce6db6bcb",
+      "output": "6e53990719dceced"
+    },
+    "features.fokus-modus-beim-schreiben.where": {
+      "source": "bbec350d61d80314",
+      "output": "053af4e836dbdfa4"
+    },
     "features.freigaben-uebersicht.details.p1": {
       "source": "ce8d644150448170",
       "output": "606ad7cfb0bc098f"
@@ -136904,6 +137100,18 @@
       "source": "a11a0bd5225429d7",
       "output": "6265e0019afdca87"
     },
+    "settings.appearance.focusHeading": {
+      "source": "cddad10bbc24cced",
+      "output": "5401c87ac0ab2db1"
+    },
+    "settings.appearance.focusHint": {
+      "source": "423dadd58716105a",
+      "output": "5fec42f21b43a2a4"
+    },
+    "settings.appearance.focusLabel": {
+      "source": "b7edb5f03c65c79d",
+      "output": "633a0f49c0b489ad"
+    },
     "settings.appearance.loadError": {
       "source": "225fbaf819beb633",
       "output": "b63920f2cd51372b"
@@ -137197,8 +137405,8 @@
       "output": "11fb682be0a0233d"
     },
     "settings.dialog.sections.appearance.intro": {
-      "source": "0e71340d225ac4ef",
-      "output": "24991bd9ffb323db"
+      "source": "2d91dd9ed10dec0e",
+      "output": "990577ce83ef03bb"
     },
     "settings.dialog.sections.appearance.label": {
       "source": "1da7a3b4eea2f86e",
@@ -140960,6 +141168,18 @@
       "source": "548321ddfc31f54e",
       "output": "7059821e71167d53"
     },
+    "shell.paletteCommands.motion.focusKeywords": {
+      "source": "29effc470fa1c350",
+      "output": "5cd4d182b438e975"
+    },
+    "shell.paletteCommands.motion.focusOff": {
+      "source": "28b0df9b30fcbfa9",
+      "output": "873e58501e45dfa8"
+    },
+    "shell.paletteCommands.motion.focusOn": {
+      "source": "e25793706c915e56",
+      "output": "c2bab51236051c45"
+    },
     "shell.paletteCommands.motion.hint": {
       "source": "56e2496e102d9000",
       "output": "14b5cab44361344a"
@@ -141841,8 +142061,8 @@
       "output": "a14505d655d3da55"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "0783374308a95849",
-      "output": "5b55efc26f801e57"
+      "source": "635984b0f200d647",
+      "output": "f4fc5f9df9167c55"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -160382,6 +160602,26 @@
       "source": "7427baa951f3af65",
       "output": "ba5371054357c8be"
     },
+    "features.fokus-modus-beim-schreiben.details.p1": {
+      "source": "91456147c4dc359c",
+      "output": "6e982b635c99d9d5"
+    },
+    "features.fokus-modus-beim-schreiben.details.p2": {
+      "source": "26e64ad335331a78",
+      "output": "39b3d574d8e04178"
+    },
+    "features.fokus-modus-beim-schreiben.summary": {
+      "source": "4bd2fb3d20943d6e",
+      "output": "feafeab70676af05"
+    },
+    "features.fokus-modus-beim-schreiben.title": {
+      "source": "94c0677ce6db6bcb",
+      "output": "26010aa7024d32ca"
+    },
+    "features.fokus-modus-beim-schreiben.where": {
+      "source": "bbec350d61d80314",
+      "output": "2ea615e0294df4ce"
+    },
     "features.freigaben-uebersicht.details.p1": {
       "source": "ce8d644150448170",
       "output": "9949d21082a1c3df"
@@ -165926,6 +166166,18 @@
       "source": "a11a0bd5225429d7",
       "output": "f9d0dd64efc54c8a"
     },
+    "settings.appearance.focusHeading": {
+      "source": "cddad10bbc24cced",
+      "output": "fca921765eb1125f"
+    },
+    "settings.appearance.focusHint": {
+      "source": "423dadd58716105a",
+      "output": "3bce63f637f52a1e"
+    },
+    "settings.appearance.focusLabel": {
+      "source": "b7edb5f03c65c79d",
+      "output": "995173da180eb7e3"
+    },
     "settings.appearance.loadError": {
       "source": "225fbaf819beb633",
       "output": "ac54be04220749d5"
@@ -166219,8 +166471,8 @@
       "output": "1b127c358de26517"
     },
     "settings.dialog.sections.appearance.intro": {
-      "source": "0e71340d225ac4ef",
-      "output": "a51539ee743b7b35"
+      "source": "2d91dd9ed10dec0e",
+      "output": "14e6d5167c253827"
     },
     "settings.dialog.sections.appearance.label": {
       "source": "1da7a3b4eea2f86e",
@@ -169982,6 +170234,18 @@
       "source": "548321ddfc31f54e",
       "output": "3344d524fb0d6861"
     },
+    "shell.paletteCommands.motion.focusKeywords": {
+      "source": "29effc470fa1c350",
+      "output": "f401d1637ade4180"
+    },
+    "shell.paletteCommands.motion.focusOff": {
+      "source": "28b0df9b30fcbfa9",
+      "output": "3143ffa2bdadbdbb"
+    },
+    "shell.paletteCommands.motion.focusOn": {
+      "source": "e25793706c915e56",
+      "output": "857770d028575851"
+    },
     "shell.paletteCommands.motion.hint": {
       "source": "56e2496e102d9000",
       "output": "d1dc37c0683ad734"
@@ -170863,8 +171127,8 @@
       "output": "3dd7b88e5200cfbc"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "0783374308a95849",
-      "output": "859c40592198379d"
+      "source": "635984b0f200d647",
+      "output": "66feb54060d9ed1a"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -189404,6 +189668,26 @@
       "source": "7427baa951f3af65",
       "output": "858c1787c68936fb"
     },
+    "features.fokus-modus-beim-schreiben.details.p1": {
+      "source": "91456147c4dc359c",
+      "output": "0d189660d7be4c4c"
+    },
+    "features.fokus-modus-beim-schreiben.details.p2": {
+      "source": "26e64ad335331a78",
+      "output": "3c07380b6c6eb498"
+    },
+    "features.fokus-modus-beim-schreiben.summary": {
+      "source": "4bd2fb3d20943d6e",
+      "output": "9240c60c6850d290"
+    },
+    "features.fokus-modus-beim-schreiben.title": {
+      "source": "94c0677ce6db6bcb",
+      "output": "69e22632c71df0ac"
+    },
+    "features.fokus-modus-beim-schreiben.where": {
+      "source": "bbec350d61d80314",
+      "output": "c340c72d525d58f6"
+    },
     "features.freigaben-uebersicht.details.p1": {
       "source": "ce8d644150448170",
       "output": "75fa82c9d981f754"
@@ -194948,6 +195232,18 @@
       "source": "a11a0bd5225429d7",
       "output": "ff9ae3956ae5f45c"
     },
+    "settings.appearance.focusHeading": {
+      "source": "cddad10bbc24cced",
+      "output": "3b2f19cb43ab23b2"
+    },
+    "settings.appearance.focusHint": {
+      "source": "423dadd58716105a",
+      "output": "c64d097f8478c19d"
+    },
+    "settings.appearance.focusLabel": {
+      "source": "b7edb5f03c65c79d",
+      "output": "804abccaea0a984c"
+    },
     "settings.appearance.loadError": {
       "source": "225fbaf819beb633",
       "output": "be50cf1483045522"
@@ -195241,8 +195537,8 @@
       "output": "a75d067fa44bca81"
     },
     "settings.dialog.sections.appearance.intro": {
-      "source": "0e71340d225ac4ef",
-      "output": "7a9537af64f6f44d"
+      "source": "2d91dd9ed10dec0e",
+      "output": "3493acbe9b8d02b4"
     },
     "settings.dialog.sections.appearance.label": {
       "source": "1da7a3b4eea2f86e",
@@ -199004,6 +199300,18 @@
       "source": "548321ddfc31f54e",
       "output": "26f1da351a9c175b"
     },
+    "shell.paletteCommands.motion.focusKeywords": {
+      "source": "29effc470fa1c350",
+      "output": "6350e3473bdd29f1"
+    },
+    "shell.paletteCommands.motion.focusOff": {
+      "source": "28b0df9b30fcbfa9",
+      "output": "5d9715f566c66541"
+    },
+    "shell.paletteCommands.motion.focusOn": {
+      "source": "e25793706c915e56",
+      "output": "0d2397a2f9770d6b"
+    },
     "shell.paletteCommands.motion.hint": {
       "source": "56e2496e102d9000",
       "output": "8bc2aceb9451cc2a"
@@ -199885,8 +200193,8 @@
       "output": "0a8a9ff9b9a20ecd"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "0783374308a95849",
-      "output": "887eafe0b26fc5b0"
+      "source": "635984b0f200d647",
+      "output": "799490fb86e115bc"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",

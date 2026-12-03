@@ -18,6 +18,7 @@ import {
   DEFAULT_PRESENCE_DEVICE_TYPE,
   DEFAULT_SPELLCHECK,
   DEFAULT_TIME_FORMAT,
+  DEFAULT_TYPING_FOCUS,
   type MotionLevel,
   type OutlinePinnedMode,
   type OutlineTransparency,
@@ -476,6 +477,53 @@ export function useMotionPreference(): MotionPreference {
     level: query.data?.motion ?? DEFAULT_MOTION_LEVEL,
     loaded: query.data !== undefined,
     change: (level, options) => mutation.mutate(level, { onError: options?.onError }),
+    pending: mutation.isPending,
+  };
+}
+
+export interface TypingFocusPreference {
+  enabled: boolean;
+  change: (enabled: boolean, options?: { onError?: () => void }) => void;
+  pending: boolean;
+}
+
+/**
+ * The focus mode (issue #299): whether the chrome fades away while one writes
+ * into a page. Read by the app shell, changed from the settings dialog and
+ * the palette; optimistic like the other switches, off until loaded.
+ */
+export function useTypingFocusPreference(): TypingFocusPreference {
+  const client = useQueryClient();
+  const query = useUserPreferences();
+  const mutation = useMutation({
+    mutationFn: (typingFocus: boolean) =>
+      apiRequest<UserPreferences>('/api/me/preferences', {
+        method: 'PATCH',
+        body: { typingFocus } satisfies UpdateUserPreferencesRequest,
+      }),
+    onMutate: async (typingFocus) => {
+      await client.cancelQueries({ queryKey: preferenceKeys.preferences });
+      const before = client.getQueryData<UserPreferences>(preferenceKeys.preferences);
+      if (before !== undefined) {
+        client.setQueryData<UserPreferences>(preferenceKeys.preferences, {
+          ...before,
+          typingFocus,
+        });
+      }
+      return { before };
+    },
+    onError: (_error, _enabled, context) => {
+      if (context?.before !== undefined) {
+        client.setQueryData(preferenceKeys.preferences, context.before);
+      }
+    },
+    onSuccess: (result) => {
+      client.setQueryData(preferenceKeys.preferences, result);
+    },
+  });
+  return {
+    enabled: query.data?.typingFocus ?? DEFAULT_TYPING_FOCUS,
+    change: (enabled, options) => mutation.mutate(enabled, { onError: options?.onError }),
     pending: mutation.isPending,
   };
 }

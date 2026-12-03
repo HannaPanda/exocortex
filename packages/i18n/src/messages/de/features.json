@@ -1793,5 +1793,14 @@
       "p2": "Die Wahl gehört zu deinem Konto und gilt auf jedem Gerät. Mit Strg + K wechselst du sie ebenfalls („Animationen ausschalten“). Agenten lesen und setzen sie über exo_me_preferences und exo_me_preferences_set, als motion (off, subtle oder more)."
     },
     "where": "Einstellungen, Darstellung. Außerdem in der Befehlspalette."
+  },
+  "fokus-modus-beim-schreiben": {
+    "title": "Fokus-Modus: beim Schreiben alles ausblenden",
+    "summary": "Unter Einstellungen → Darstellung schaltest du den Fokus-Modus ein. Dann blenden Navigation, Kopfleiste und Kontextbereich sanft aus, sobald du in eine Seite tippst, und kommen mit der ersten Mausbewegung zurück.",
+    "details": {
+      "p1": "Nichts verschiebt sich dabei: die Bedienelemente werden nur unsichtbar, deine Zeile bleibt genau, wo sie ist. Was unter der Maus liegt oder den Tastaturfokus hat, bleibt sichtbar. Tippen in anderen Feldern, etwa im KI-Chat oder in der Suche, und Tastenkürzel wie Strg + K blenden nichts aus.",
+      "p2": "Standardmäßig ist er aus. Mit Strg + K schaltest du ihn ebenfalls ein und aus („Fokus-Modus einschalten“). Agenten lesen und setzen ihn über exo_me_preferences und exo_me_preferences_set, als typingFocus (true oder false). Der Befehl „Fokus“, der Navigation und Kontextbereich ganz schließt, bleibt daneben bestehen."
+    },
+    "where": "Einstellungen, Darstellung. Außerdem in der Befehlspalette."
   }
 }

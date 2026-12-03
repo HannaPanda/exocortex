@@ -1793,5 +1793,14 @@
       "p2": "La preferencia se guarda en tu cuenta y se aplica en cualquier dispositivo. Con Strg + K también puedes cambiarla («Desactivar animaciones»). Los agentes la leen y configuran mediante exo_me_preferences y exo_me_preferences_set, como motion (off, subtle o more)."
     },
     "where": "Ajustes, Apariencia. También en la paleta de comandos."
+  },
+  "fokus-modus-beim-schreiben": {
+    "title": "Modo de concentración: ocultar todo al escribir",
+    "summary": "En Ajustes → Apariencia activas el modo de concentración. Al escribir en una página, la navegación, la barra superior y el panel de contexto se desvanecen suavemente y reaparecen con el primer movimiento del ratón.",
+    "details": {
+      "p1": "Nada se desplaza al hacerlo: los controles solo se vuelven invisibles y tu línea permanece exactamente donde está. Lo que esté bajo el ratón o tenga el foco del teclado sigue visible. Escribir en otros campos, como en el chat de IA o en la búsqueda, y los atajos de teclado como Strg + K no ocultan nada.",
+      "p2": "Por defecto está desactivado. También puedes activarlo y desactivarlo con Strg + K („Activar modo de concentración“). Los agentes lo leen y lo configuran a través de exo_me_preferences y exo_me_preferences_set, como typingFocus (true o false). El comando „Concentración“, que cierra por completo la navegación y el panel de contexto, sigue disponible de forma independiente."
+    },
+    "where": "Ajustes, Apariencia. También en la paleta de comandos."
   }
 }

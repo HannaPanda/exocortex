@@ -1793,5 +1793,14 @@
       "p2": "Ce choix est lié à ton compte et s’applique sur tous tes appareils. Tu peux aussi le modifier avec Strg + K (« Désactiver les animations »). Les agents le lisent et le définissent via exo_me_preferences et exo_me_preferences_set, sous la clé motion (off, subtle ou more)."
     },
     "where": "Paramètres, Apparence. Également dans la palette de commandes."
+  },
+  "fokus-modus-beim-schreiben": {
+    "title": "Mode focus : tout masquer pendant la frappe",
+    "summary": "Active le mode focus dans Paramètres → Apparence. La navigation, l’en-tête et le panneau de contexte s’estompent alors en douceur dès que tu écris dans une page, puis réapparaissent au premier mouvement de souris.",
+    "details": {
+      "p1": "Rien ne se déplace : les éléments d’interface deviennent simplement invisibles, ta ligne reste exactement là où elle est. Ce qui se trouve sous le curseur ou possède le focus clavier reste visible. Écrire dans d’autres champs, comme le chat IA ou la recherche, ainsi que les raccourcis comme Strg + K ne masquent rien.",
+      "p2": "Il est désactivé par défaut. Tu peux aussi l’activer et le désactiver avec Strg + K (« Activer le mode focus »). Les agents le consultent et le modifient via exo_me_preferences et exo_me_preferences_set, sous le nom typingFocus (true ou false). La commande « Focus », qui ferme complètement la navigation et le panneau de contexte, reste disponible en parallèle."
+    },
+    "where": "Paramètres, Apparence. Également dans la palette de commandes."
   }
 }

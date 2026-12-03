@@ -34,7 +34,7 @@ import { shellCommands } from '@/components/palette/shell-commands';
 import { SearchCommand } from '@/components/search/search-command';
 import { SettingsDialogProvider } from '@/components/settings-dialog/settings-dialog';
 import { favoriteKeys } from '@/lib/api/favorite-queries';
-import { useTimeFormatPreference } from '@/lib/api/preferences-queries';
+import { useTimeFormatPreference, useTypingFocusPreference } from '@/lib/api/preferences-queries';
 import { queryKeys } from '@/lib/api/query-keys';
 import { useSessionQuery } from '@/lib/api/session-queries';
 import { shareKeys } from '@/lib/api/share-queries';
@@ -66,6 +66,7 @@ import { Topbar } from './topbar';
 import { TrashSheet } from './trash-sheet';
 import { applyRowEvent, type TreeEvent } from './tree-row-events';
 import { useChatScreen } from './use-chat-screen';
+import { useTypingFocus } from './use-typing-focus';
 
 /** How long realtime tree events are gathered before the tree is read again. */
 const TREE_REFRESH_GATHER_MS = 1000;
@@ -130,6 +131,9 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
   // it, so a first-time visitor should not land with one already covering the
   // screen. Returning visitors keep whatever they last chose, on any device.
   const isMobile = useIsMobile();
+  // The focus mode (issue #299): the chrome marked `data-recede` fades while
+  // the page is being written into, and comes back with the pointer.
+  const typingFocus = useTypingFocus(useTypingFocusPreference().enabled);
   const sidebarFallback = React.useMemo<PanelPreference>(
     () => (isMobile ? { ...SIDEBAR_DEFAULT, open: false } : SIDEBAR_DEFAULT),
     [isMobile],
@@ -387,7 +391,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
     // A question typed on the start page: its chat gets the screen, which on
     // a phone is the only size a conversation is comfortable at (issue #288).
     <ChatStartProvider onStart={() => changeChatExpanded(true)}>
-      <AppShellFrame>
+      <AppShellFrame data-typing-focus={typingFocus ? '' : undefined}>
         <SkipToContentLink />
         <LocaleSync />
         <MotionSync />
@@ -429,6 +433,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                 handleTitle={t('resizeHint')}
                 className="border-r border-border bg-surface"
                 data-testid="sidebar"
+                data-recede=""
               >
                 <nav aria-label={t('pageNavigation')} className="flex min-h-0 flex-1 flex-col">
                   <ShellNavigation workspaceId={workspaceId} setTrashOpen={setTrashOpen} />
@@ -557,6 +562,7 @@ function ContextArea({
         chatFillsScreen && 'flex-1 border-l-0 [&>[role=separator]]:hidden',
       )}
       data-testid="context-panel"
+      data-recede={chatFillsScreen ? undefined : ''}
     >
       <aside aria-label={t('contextTitle')} className="flex min-h-0 flex-1 flex-col">
         <ContextPanel {...panel} closeButtonInset={false} />

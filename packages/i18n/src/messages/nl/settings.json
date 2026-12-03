@@ -20,7 +20,7 @@
       },
       "appearance": {
         "label": "Weergave",
-        "intro": "Hoe eXocortex er voor jou uitziet en hoeveel er beweegt. Deze keuze geldt voor je account, dus op elk apparaat waarop je bent ingelogd."
+        "intro": "Hoe eXocortex er voor jou uitziet, hoeveel beweging er is en of het tijdens het schrijven naar de achtergrond verdwijnt. Je keuze geldt voor je account, dus op elk apparaat waarop je bent ingelogd."
       },
       "chat": {
         "label": "AI-chat",
@@ -179,7 +179,10 @@
     "motionSystemReduced": "Je besturingssysteem staat ingesteld op verminderde beweging. Dat heeft altijd voorrang, waardoor er in eXocortex nu niets beweegt, ongeacht wat je hier kiest.",
     "saveFailed": "De instelling kon niet worden opgeslagen. Probeer het zo nog eens.",
     "loading": "Instellingen worden geladen …",
-    "loadError": "De instellingen konden niet worden geladen"
+    "loadError": "De instellingen konden niet worden geladen",
+    "focusHeading": "Focusmodus",
+    "focusLabel": "Bedieningselementen verbergen tijdens het schrijven",
+    "focusHint": "Zodra je op een pagina begint te typen, vervagen de navigatie, kopbalk en het contextpaneel rustig; bij de eerste muisbeweging zijn ze weer terug. Er verschuift niets, je regel blijft precies waar hij is."
   },
   "groups": {
     "ai": "AI",

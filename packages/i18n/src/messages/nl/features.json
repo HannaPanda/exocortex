@@ -1793,5 +1793,14 @@
       "p2": "De keuze hoort bij je account en geldt op elk apparaat. Met Strg + K wissel je er ook tussen („Animaties uitschakelen”). Agents lezen en wijzigen dit via exo_me_preferences en exo_me_preferences_set, als motion (off, subtle of more)."
     },
     "where": "Instellingen, Weergave. Ook in het opdrachtpalet."
+  },
+  "fokus-modus-beim-schreiben": {
+    "title": "Focusmodus: alles verbergen tijdens het schrijven",
+    "summary": "Onder Instellingen → Weergave schakel je de focusmodus in. Dan vervagen de navigatie, kopbalk en het contextpaneel zodra je op een pagina typt, en keren ze terug bij de eerste muisbeweging.",
+    "details": {
+      "p1": "Er verschuift daarbij niets: de bedieningselementen worden enkel onzichtbaar, je regel blijft precies waar hij is. Wat zich onder de muis bevindt of de toetsenbordfocus heeft, blijft zichtbaar. Typen in andere velden, zoals in de AI-chat of in het zoekveld, en sneltoetsen zoals Strg + K verbergen niets.",
+      "p2": "Standaard staat hij uit. Met Strg + K schakel je hem eveneens in en uit („Focusmodus inschakelen”). Agents lezen en wijzigen hem via exo_me_preferences en exo_me_preferences_set, als typingFocus (true of false). De opdracht „Focus”, die de navigatie en het contextpaneel volledig sluit, blijft daarnaast gewoon bestaan."
+    },
+    "where": "Instellingen, Weergave. Ook in het opdrachtpalet."
   }
 }

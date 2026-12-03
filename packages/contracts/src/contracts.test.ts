@@ -234,6 +234,7 @@ describe('user preferences contract (issue #282)', () => {
         chatDoneNotification: true,
         codeLineNumbers: 'hover',
         motion: 'subtle',
+        typingFocus: false,
         timeFormat: 'auto',
         timeZone: null,
         spellcheck: true,

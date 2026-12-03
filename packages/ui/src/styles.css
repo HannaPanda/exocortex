@@ -493,6 +493,21 @@
       var(--duration-settle) both;
   }
 
+  /* The focus mode (issue #299). While the page is being written into, the
+     chrome marked `data-recede` fades out over `duration-settle`, slow
+     enough not to pull the eye from the line, and comes back over
+     `duration-fast` the moment the pointer moves. Only its opacity changes,
+     so nothing beside the text moves; a region under the pointer or holding
+     the keyboard focus stays. Stillness makes both instant. */
+  [data-recede] {
+    transition-property: opacity;
+  }
+
+  [data-typing-focus] [data-recede]:not(:hover, :focus-within) {
+    opacity: 0;
+    transition-duration: var(--duration-settle);
+  }
+
   /* Text the AI is still writing (issue #299): each block fades in as it
      mounts, over `duration-fast`, and over `duration-settle` for a person
      who asked for more motion. Stillness (reduced motion or "aus") lets it

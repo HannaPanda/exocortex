@@ -270,7 +270,10 @@
       "subtle": "Animaciones sutiles",
       "more": "Más animaciones",
       "hint": "Se aplica a tu cuenta",
-      "keywords": "animaciones animación movimiento transiciones efectos movimiento reducido quieto estático apariencia ajustes"
+      "keywords": "animaciones animación movimiento transiciones efectos movimiento reducido quieto estático apariencia ajustes",
+      "focusOn": "Activar modo concentración: ocultar al escribir",
+      "focusOff": "Desactivar modo concentración",
+      "focusKeywords": "enfoque modo concentración modo de concentración sin distracciones escribir teclear ocultar zen controles barra lateral barra superior apariencia"
     },
     "contextOpen": "Abrir panel de contexto",
     "contextOpenPlaceholder": "¿Qué pestaña?",
@@ -429,7 +432,7 @@
       },
       "appearance": {
         "label": "Configurar apariencia",
-        "keywords": "apariencia aspecto animaciones animación movimiento transiciones movimiento reducido quieto estático efectos mostrar ocultar"
+        "keywords": "apariencia aspecto animaciones animación movimiento transiciones movimiento reducido quieto estático efectos mostrar ocultar enfoque concentración modo concentración sin distracciones teclear"
       },
       "chat": {
         "label": "Ajustes del chat de IA",

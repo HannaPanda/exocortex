@@ -270,7 +270,10 @@
       "subtle": "Dyskretne animacje",
       "more": "Więcej animacji",
       "hint": "Dotyczy twojego konta",
-      "keywords": "animacje animacja ruch przejścia efekty zredukowany ruch spokojny cichy wygląd ustawienia"
+      "keywords": "animacje animacja ruch przejścia efekty zredukowany ruch spokojny cichy wygląd ustawienia",
+      "focusOn": "Włącz tryb skupienia: ukrywaj podczas pisania",
+      "focusOff": "Wyłącz tryb skupienia",
+      "focusKeywords": "fokus tryb skupienie tryb skupienia bez rozpraszania pisanie pisz ukryj zen koncentracja elementy sterujące pasek boczny nagłówek wygląd"
     },
     "contextOpen": "Otwórz panel kontekstowy",
     "contextOpenPlaceholder": "Która zakładka?",
@@ -429,7 +432,7 @@
       },
       "appearance": {
         "label": "Dostosuj wygląd",
-        "keywords": "wygląd animacje animacja ruch przejścia zredukowany ruch spokojny cichy efekty pokazywanie ukrywanie"
+        "keywords": "wygląd animacje animacja ruch przejścia zredukowany ruch spokojny cichy efekty pojawianie się znikanie fokus tryb skupienia bez rozpraszania pisanie"
       },
       "chat": {
         "label": "Ustawienia czatu AI",

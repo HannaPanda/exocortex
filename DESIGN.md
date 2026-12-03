@@ -602,6 +602,20 @@ placement has been taken at once; and a page that is still loading shows the
 shape of a page, five pulsing lines, rather than a spinner, as the editor
 does while it connects.
 
+The focus mode is the person's second choice there (`typingFocus`, off by
+default): from the first key that writes into the page editor, the chrome
+marked `data-recede` (the navigation, the top bar, the context panel) fades
+out over `duration-settle`, and the first real pointer movement, a press or
+leaving the window brings it back over `duration-fast`. Only opacity
+changes, so the line being written never moves; a region under the pointer
+or holding the keyboard focus stays. It reports a state (somebody is
+writing), which is why it is not decoration.
+
+Holiday effects (Stefan's snow in December) report nothing and are
+therefore not in the product. They wait as an experiment on `/design-system`
+("Feiertagseffekte") until somebody decides whether they earn a written
+exception here.
+
 The operating system's `prefers-reduced-motion` wins over every value: it is
 a need, the setting is a taste. Every rule below holds at every level; `more`
 never adds decoration.

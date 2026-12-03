@@ -120,6 +120,14 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     shortcuts: ['Strg+K, dann „Animationen“'],
   }),
   defineFeature({
+    id: 'fokus-modus-beim-schreiben',
+    area: 'hilfe',
+    since: '2026-12-03',
+    references: ['#299'],
+    ui: { path: '/arbeitsbereich?einstellungen=appearance' },
+    shortcuts: ['Strg+K, dann „Fokus-Modus“'],
+  }),
+  defineFeature({
     id: 'eigene-zeitzone',
     area: 'hilfe',
     since: '2026-12-02',

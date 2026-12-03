@@ -1793,5 +1793,14 @@
       "p2": "La scelta è legata al tuo account e si applica su ogni dispositivo. Puoi modificarla anche con Strg + K («Disattiva animazioni»). Gli agenti possono leggerla e impostarla tramite exo_me_preferences e exo_me_preferences_set, come motion (off, subtle o more)."
     },
     "where": "Impostazioni, Aspetto. Anche nella tavolozza dei comandi."
+  },
+  "fokus-modus-beim-schreiben": {
+    "title": "Modalità Focus: nascondi tutto mentre Scrivi",
+    "summary": "In Impostazioni → Aspetto puoi attivare la modalità Focus. La navigazione, l’intestazione e l’area di contesto sfumeranno dolcemente appena inizi a digitare in una pagina, per poi riapparire al primo movimento del mouse.",
+    "details": {
+      "p1": "Nulla si sposta: i comandi diventano semplicemente invisibili e la tua riga rimane esattamente dov’è. Ciò che si trova sotto il mouse o ha lo stato attivo della tastiera resta visibile. Digitare in altri campi, come nella chat IA o nella Ricerca, e scorciatoie da tastiera come Strg + K non nascondono nulla.",
+      "p2": "L’opzione è disattivata per impostazione predefinita. Puoi attivarla e disattivarla anche con Strg + K („Attiva modalità Focus“). Gli agenti possono leggerla e impostarla tramite exo_me_preferences ed exo_me_preferences_set, come typingFocus (true o false). Il comando „Focus“, che chiude completamente la navigazione e l’area di contesto, rimane comunque disponibile."
+    },
+    "where": "Impostazioni, Aspetto. Anche nella tavolozza dei comandi."
   }
 }

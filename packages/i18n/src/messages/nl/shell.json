@@ -270,7 +270,10 @@
       "subtle": "Subtiele animaties",
       "more": "Meer animaties",
       "hint": "Geldt voor je account",
-      "keywords": "animaties animatie beweging overgangen effecten verminderde beweging rustig stil weergave instellingen"
+      "keywords": "animaties animatie beweging overgangen effecten verminderde beweging rustig stil weergave instellingen",
+      "focusOn": "Focusmodus inschakelen: verbergen tijdens het schrijven",
+      "focusOff": "Focusmodus uitschakelen",
+      "focusKeywords": "focus modus focusmodus afleidingsvrij schrijven typen verbergen zen concentratie bedieningselementen zijbalk kopbalk weergave"
     },
     "contextOpen": "Contextpaneel openen",
     "contextOpenPlaceholder": "Welk tabblad?",
@@ -429,7 +432,7 @@
       },
       "appearance": {
         "label": "Weergave aanpassen",
-        "keywords": "weergave uiterlijk animaties animatie beweging overgangen verminderde beweging rustig stil effecten infaden uitfaden tonen verbergen"
+        "keywords": "weergave uiterlijk animaties animatie beweging overgangen minder beweging rustig stil effecten infaden uitfaden focus focusmodus afleidingsvrij typen"
       },
       "chat": {
         "label": "AI-chatinstellingen",

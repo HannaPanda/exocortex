@@ -1793,5 +1793,14 @@
       "p2": "A escolha fica salva na sua conta e vale em qualquer dispositivo. Com Strg + K, você também pode alterá-la (“Desativar animações”). Os agentes leem e definem essa opção por meio de exo_me_preferences e exo_me_preferences_set, como motion (off, subtle ou more)."
     },
     "where": "Configurações, Aparência. Também na paleta de comandos."
+  },
+  "fokus-modus-beim-schreiben": {
+    "title": "Modo de foco: ocultar tudo ao escrever",
+    "summary": "Em Configurações → Aparência, você ativa o modo de foco. Assim, a navegação, o cabeçalho e a área de contexto desaparecem suavemente assim que você digita em uma página, e retornam com o primeiro movimento do mouse.",
+    "details": {
+      "p1": "Nada sai do lugar: os elementos de controle apenas ficam invisíveis, sua linha permanece exatamente onde está. O que estiver sob o mouse ou com o foco do teclado continua visível. Digitar em outros campos, como no chat de IA ou na busca, e atalhos de teclado como Strg + K não ocultam nada.",
+      "p2": "Por padrão, ele vem desativado. Com Strg + K, você também pode ativá-lo e desativá-lo („Ativar modo de foco”). Os agentes leem e definem essa opção via exo_me_preferences e exo_me_preferences_set, como typingFocus (true ou false). O comando „Foco”, que fecha completamente a navegação e a área de contexto, continua disponível em paralelo."
+    },
+    "where": "Configurações, Aparência. Também na paleta de comandos."
   }
 }

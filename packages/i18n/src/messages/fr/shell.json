@@ -270,7 +270,10 @@
       "subtle": "Animations discrètes",
       "more": "Plus d’animations",
       "hint": "S’applique à ton compte",
-      "keywords": "animations animation mouvement transitions effets mouvement réduit calme immobile apparence paramètres"
+      "keywords": "animations animation mouvement transitions effets mouvement réduit calme immobile apparence paramètres",
+      "focusOn": "Activer le mode focus : masquer pendant la saisie",
+      "focusOff": "Désactiver le mode focus",
+      "focusKeywords": "focus mode modefocus sans distraction écrire rédiger taper masquer zen concentration commandes barre latérale en-tête apparence"
     },
     "contextOpen": "Ouvrir le panneau contextuel",
     "contextOpenPlaceholder": "Quel onglet ?",
@@ -429,7 +432,7 @@
       },
       "appearance": {
         "label": "Régler l’apparence",
-        "keywords": "apparence aspect animations animation mouvement transitions mouvement réduit calme immobile effets fondu masquer"
+        "keywords": "apparence aspect animations animation mouvement transitions mouvements réduits calme effets apparition disparition focus mode focus sans distraction taper"
       },
       "chat": {
         "label": "Paramètres du chat IA",

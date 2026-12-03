@@ -20,7 +20,7 @@
       },
       "appearance": {
         "label": "Aparência",
-        "intro": "Como o eXocortex aparece para você e quanto ele se move. A escolha vale para a sua conta, ou seja, em qualquer dispositivo em que você tiver iniciado sessão."
+        "intro": "A aparência do eXocortex para você, a intensidade dos movimentos e se a interface se recolhe enquanto você escreve. A escolha vale para a sua conta, ou seja, em qualquer dispositivo em que você estiver conectado."
       },
       "chat": {
         "label": "Chat com IA",
@@ -179,7 +179,10 @@
     "motionSystemReduced": "O seu sistema operacional está configurado para reduzir o movimento. Isso sempre tem prioridade, por isso tudo está parado no eXocortex agora, não importa o que você escolha aqui.",
     "saveFailed": "Não foi possível salvar a configuração. Tente novamente em instantes.",
     "loading": "Carregando configurações…",
-    "loadError": "Não foi possível carregar as configurações"
+    "loadError": "Não foi possível carregar as configurações",
+    "focusHeading": "Modo de foco",
+    "focusLabel": "Ocultar elementos de controle ao escrever",
+    "focusHint": "Assim que você começa a digitar em uma página, a navegação, a barra de cabeçalho e a área de contexto desaparecem suavemente; ao primeiro movimento do mouse, elas voltam. Nada se desloca com isso, a sua linha permanece onde está."
   },
   "groups": {
     "ai": "IA",

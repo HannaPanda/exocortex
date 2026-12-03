@@ -20,7 +20,7 @@
       },
       "appearance": {
         "label": "Wygląd",
-        "intro": "Jak wygląda eXocortex i jak dużo się w nim rusza. Wybór dotyczy twojego konta, czyli każdego urządzenia, na którym się logujesz."
+        "intro": "Jak eXocortex wygląda dla ciebie, jak bardzo jest dynamiczny i czy usuwa się w cień podczas pisania. Wybór dotyczy twojego konta, a więc każdego urządzenia, na którym się logujesz."
       },
       "chat": {
         "label": "Czat AI",
@@ -179,7 +179,10 @@
     "motionSystemReduced": "W twoim systemie operacyjnym włączono ograniczenie ruchu. Ma ono zawsze pierwszeństwo, więc w eXocortex wszystko teraz stoi w miejscu, bez względu na wybór tutaj.",
     "saveFailed": "Nie udało się zapisać ustawienia. Spróbuj ponownie za chwilę.",
     "loading": "Ładowanie ustawień…",
-    "loadError": "Nie udało się załadować ustawień"
+    "loadError": "Nie udało się załadować ustawień",
+    "focusHeading": "Tryb skupienia",
+    "focusLabel": "Ukrywaj elementy sterujące podczas pisania",
+    "focusHint": "Gdy tylko zaczniesz pisać na stronie, nawigacja, nagłówek i panel kontekstowy płynnie znikną; powrócą przy pierwszym ruchu myszą. Nic się przy tym nie przesuwa – twój wiersz pozostaje dokładnie tam, gdzie jest."
   },
   "groups": {
     "ai": "AI",

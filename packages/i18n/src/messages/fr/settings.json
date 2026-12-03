@@ -20,7 +20,7 @@
       },
       "appearance": {
         "label": "Apparence",
-        "intro": "L’aspect visuel d’eXocortex et l’intensité des animations. Ce choix s’applique à ton compte, sur tous les appareils où tu es connecté."
+        "intro": "L’apparence d’eXocortex pour toi, la quantité d’animations et sa discrétion pendant la rédaction. Ce choix s’applique à ton compte, donc sur chaque appareil où tu es connecté."
       },
       "chat": {
         "label": "Chat IA",
@@ -179,7 +179,10 @@
     "motionSystemReduced": "Ton système d’exploitation a activé la réduction des mouvements. Ce réglage reste prioritaire : tout reste donc figé dans eXocortex, quel que soit ton choix ici.",
     "saveFailed": "Impossible d’enregistrer le réglage. Réessaie dans un instant.",
     "loading": "Chargement des paramètres…",
-    "loadError": "Impossible de charger les paramètres"
+    "loadError": "Impossible de charger les paramètres",
+    "focusHeading": "Mode concentration",
+    "focusLabel": "Masquer les éléments d’interface lors de la saisie",
+    "focusHint": "Dès que tu écris dans une page, la navigation, l’en-tête et le volet contextuel s’estompent en douceur ; ils réapparaissent au premier mouvement de souris. Rien ne bouge, ta ligne reste exactement où elle est."
   },
   "groups": {
     "ai": "IA",

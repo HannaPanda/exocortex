@@ -20,7 +20,7 @@
       },
       "appearance": {
         "label": "Appearance",
-        "intro": "How eXocortex looks to you and how much motion it uses. Your choice applies to your account, across every device you are signed in on."
+        "intro": "How eXocortex looks to you, how much it moves, and whether it steps back while writing. Your choice applies to your account, so across every device you are signed in to."
       },
       "chat": {
         "label": "AI chat",
@@ -179,7 +179,10 @@
     "motionSystemReduced": "Your operating system has reduced motion turned on. This always takes precedence, so everything in eXocortex is currently still, no matter what you select here.",
     "saveFailed": "Could not save the setting. Please try again in a moment.",
     "loading": "Loading settings …",
-    "loadError": "Could not load settings"
+    "loadError": "Could not load settings",
+    "focusHeading": "Focus mode",
+    "focusLabel": "Hide controls while writing",
+    "focusHint": "As soon as you type into a page, the navigation, header, and context panel softly fade out; on the first mouse movement, they are back. Nothing shifts in the process; your line stays where it is."
   },
   "groups": {
     "ai": "AI",

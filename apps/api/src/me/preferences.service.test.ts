@@ -18,6 +18,7 @@ const ROW = {
   chatDoneNotification: true,
   codeLineNumbers: 'HOVER',
   motion: 'SUBTLE',
+  typingFocus: false,
   timeFormat: 'AUTO',
   timeZone: null as string | null,
   spellcheck: true,
@@ -104,6 +105,13 @@ describe('PreferencesService motion (issue #299)', () => {
     const result = await preferences.update('user-1', { motion: 'off' });
     expect(writes).toEqual([{ motion: 'OFF' }]);
     expect(result.motion).toBe('off');
+  });
+
+  it('keeps the focus mode off until it is switched on', async () => {
+    const { preferences, writes } = service([]);
+    expect((await preferences.get('user-1')).typingFocus).toBe(false);
+    await preferences.update('user-1', { typingFocus: true });
+    expect(writes).toEqual([{ typingFocus: true }]);
   });
 });
 

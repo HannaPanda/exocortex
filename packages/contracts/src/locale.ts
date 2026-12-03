@@ -176,6 +176,16 @@ export type MotionLevel = z.infer<typeof motionLevelSchema>;
 export const DEFAULT_MOTION_LEVEL: MotionLevel = 'subtle';
 
 /**
+ * The focus mode (issue #299): while somebody writes into a page, the chrome
+ * around it (the navigation, the top bar, the context panel) fades away, and
+ * the first movement of the pointer brings it back. Nothing moves or changes
+ * size, so the line being written stays exactly where it was. Off by
+ * default, because chrome that disappears is a surprise to anybody who did
+ * not ask for it.
+ */
+export const DEFAULT_TYPING_FOCUS = false;
+
+/**
  * How long an AI chat run has to have taken before its end is announced
  * (issue #320), in milliseconds, counted from when the message was sent.
  *
@@ -277,7 +287,8 @@ export function isSpellcheckLanguage(value: unknown): value is SpellcheckLanguag
  * written and in which zone, how the AI chat scrolls and which models its menu offers, how
  * a pinned page outline behaves, the browser's spell check, whether the
  * others on a page see the kind of device one is on, the line numbers of
- * code blocks and how much the interface moves.
+ * code blocks, how much the interface moves and whether its chrome steps back
+ * while one writes.
  *
  * `locale: null` means the account never chose. It is a different answer from
  * `'de'`: an undecided account follows its browser, a decided one does not.
@@ -294,6 +305,7 @@ export const userPreferencesSchema = z.object({
   chatDoneNotification: z.boolean(),
   codeLineNumbers: codeLineNumbersSchema,
   motion: motionLevelSchema,
+  typingFocus: z.boolean(),
   timeFormat: timeFormatSchema,
   /** `null` follows the device's own zone. */
   timeZone: z.string().nullable(),
@@ -324,6 +336,7 @@ export const updateUserPreferencesRequestSchema = z
     chatDoneNotification: z.boolean().optional(),
     codeLineNumbers: codeLineNumbersSchema.optional(),
     motion: motionLevelSchema.optional(),
+    typingFocus: z.boolean().optional(),
     timeFormat: timeFormatSchema.optional(),
     /** `null` clears the choice and follows the device's zone again. */
     timeZone: timeZoneIdSchema.nullable().optional(),

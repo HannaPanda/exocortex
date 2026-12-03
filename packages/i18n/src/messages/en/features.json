@@ -1793,5 +1793,14 @@
       "p2": "Your choice is tied to your account and applies on every device. You can also switch it using Strg + K (“Turn off animations”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as motion (off, subtle, or more)."
     },
     "where": "Settings, Appearance. Also in the command palette."
+  },
+  "fokus-modus-beim-schreiben": {
+    "title": "Focus mode: hide everything while typing",
+    "summary": "Turn on focus mode under Settings → Appearance. Navigation, header, and context panel will gently fade out as soon as you type into a page, and return with the first mouse movement.",
+    "details": {
+      "p1": "Nothing shifts around: the interface elements simply become invisible, while your line stays exactly where it is. Anything under the mouse or with keyboard focus remains visible. Typing in other fields, such as the AI chat or search, and shortcuts like Strg + K do not hide anything.",
+      "p2": "It is turned off by default. You can also toggle it on and off using Strg + K (“Turn on focus mode”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as typingFocus (true or false). The “Focus” command, which closes navigation and the context panel completely, remains available alongside it."
+    },
+    "where": "Settings, Appearance. Also in the command palette."
   }
 }

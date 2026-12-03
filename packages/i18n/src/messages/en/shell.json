@@ -270,7 +270,10 @@
       "subtle": "Subtle animations",
       "more": "More animations",
       "hint": "Applies to your account",
-      "keywords": "animations animation motion transitions effects reduced motion calm quiet appearance settings"
+      "keywords": "animations animation motion transitions effects reduced motion calm quiet appearance settings",
+      "focusOn": "Turn on focus mode: hide while typing",
+      "focusOff": "Turn off focus mode",
+      "focusKeywords": "focus mode focusmode distraction-free write typing hide zen concentration controls sidebar top bar appearance"
     },
     "contextOpen": "Open context panel",
     "contextOpenPlaceholder": "Which tab?",
@@ -429,7 +432,7 @@
       },
       "appearance": {
         "label": "Configure appearance",
-        "keywords": "appearance look animations animation motion transitions reduced motion calm quiet effects fade in fade out"
+        "keywords": "appearance look animations animation motion transitions reduced motion calm quiet effects fade in fade out focus focus mode distraction-free typing"
       },
       "chat": {
         "label": "AI chat settings",

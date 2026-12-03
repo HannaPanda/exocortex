@@ -270,7 +270,10 @@
       "subtle": "Animazioni leggere",
       "more": "Più animazioni",
       "hint": "Vale per il tuo account",
-      "keywords": "animazioni animazione movimento transizioni effetti movimento ridotto calmo fermo aspetto impostazioni"
+      "keywords": "animazioni animazione movimento transizioni effetti movimento ridotto calmo fermo aspetto impostazioni",
+      "focusOn": "Attiva modalità concentrazione: nascondi durante la scrittura",
+      "focusOff": "Disattiva modalità concentrazione",
+      "focusKeywords": "focus concentrazione modalita modalitaconcentrazione senza distrazioni scrivere digitare nascondere zen controlli barra laterale barra superiore aspetto"
     },
     "contextOpen": "Apri pannello contestuale",
     "contextOpenPlaceholder": "Quale scheda?",
@@ -429,7 +432,7 @@
       },
       "appearance": {
         "label": "Imposta aspetto",
-        "keywords": "aspetto visualizzazione animazioni animazione movimento transizioni movimento ridotto calmo fermo effetti dissolvenza mostra nascondi"
+        "keywords": "aspetto animazioni animazione movimento transizioni movimento ridotto tranquillo effetti dissolvenza nascondere focus concentrazione senza distrazioni digitare"
       },
       "chat": {
         "label": "Impostazioni chat IA",

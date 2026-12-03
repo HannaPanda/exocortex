@@ -270,7 +270,10 @@
       "subtle": "Animationen dezent",
       "more": "Mehr Animationen",
       "hint": "Gilt für dein Konto",
-      "keywords": "animationen animation bewegung übergänge effekte reduzierte bewegung ruhig still darstellung einstellungen"
+      "keywords": "animationen animation bewegung übergänge effekte reduzierte bewegung ruhig still darstellung einstellungen",
+      "focusOn": "Fokus-Modus einschalten: beim Schreiben ausblenden",
+      "focusOff": "Fokus-Modus ausschalten",
+      "focusKeywords": "fokus modus fokusmodus ablenkungsfrei schreiben tippen ausblenden zen konzentration bedienelemente seitenleiste kopfleiste darstellung"
     },
     "contextOpen": "Kontextbereich öffnen",
     "contextOpenPlaceholder": "Welcher Reiter?",
@@ -429,7 +432,7 @@
       },
       "appearance": {
         "label": "Darstellung einstellen",
-        "keywords": "darstellung aussehen animationen animation bewegung übergänge reduzierte bewegung ruhig still effekte einblenden ausblenden"
+        "keywords": "darstellung aussehen animationen animation bewegung übergänge reduzierte bewegung ruhig still effekte einblenden ausblenden fokus fokusmodus ablenkungsfrei tippen"
       },
       "chat": {
         "label": "KI-Chat-Einstellungen",

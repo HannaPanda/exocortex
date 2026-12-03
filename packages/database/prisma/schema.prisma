@@ -97,6 +97,10 @@ model User {
   /// a few that only report state when asked for (`MORE`). The system's
   /// `prefers-reduced-motion` wins over every value.
   motion                 MotionLevel         @default(SUBTLE)
+  /// The focus mode (issue #299): whether the navigation, the top bar and
+  /// the context panel fade away while this person writes into a page, until
+  /// the pointer moves. Off by default.
+  typingFocus            Boolean             @default(false)
   /// Which registry models the AI chat's model menu offers this person
   /// (issue #271), as slugs. Empty means no choice made: the menu shows every
   /// enabled model, as before. A slug the registry no longer has is ignored

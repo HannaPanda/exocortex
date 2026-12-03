@@ -16,9 +16,14 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Switch,
 } from '@exocortex/ui';
 
-import { useMotionPreference, useUserPreferences } from '@/lib/api/preferences-queries';
+import {
+  useMotionPreference,
+  useTypingFocusPreference,
+  useUserPreferences,
+} from '@/lib/api/preferences-queries';
 
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
@@ -43,7 +48,8 @@ function isMotionLevel(value: unknown): value is MotionLevel {
 
 /**
  * How the interface looks and moves for this account (issue #299): for now,
- * how much it moves. A select like the editor's, with the chosen level
+ * how much it moves, and whether the chrome steps back while one writes (the
+ * focus mode). A select like the editor's, with the chosen level
  * explained underneath, and a line saying so when the operating system has
  * asked for reduced motion, because then this choice has no effect and a
  * person trying "mehr" would otherwise wonder why nothing changes.
@@ -52,6 +58,7 @@ export function AppearanceSettings() {
   const t = useTranslations('settings.appearance');
   const query = useUserPreferences();
   const motion = useMotionPreference();
+  const typingFocus = useTypingFocusPreference();
   const systemReduced = useSystemReducedMotion();
   const [failed, setFailed] = React.useState(false);
 
@@ -77,49 +84,75 @@ export function AppearanceSettings() {
       ) : query.isError ? (
         <ErrorState title={t('loadError')} onRetry={() => void query.refetch()} />
       ) : (
-        <section className="flex flex-col gap-5" aria-labelledby="appearance-motion-heading">
-          <SectionRule as="h2" id="appearance-motion-heading">
-            {t('motionHeading')}
-          </SectionRule>
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="motion-level">{t('motionLegend')}</Label>
-            <Select
-              value={motion.level}
-              onValueChange={(value) => {
-                if (!isMotionLevel(value)) return;
-                setFailed(false);
-                motion.change(value, { onError: () => setFailed(true) });
-              }}
-            >
-              <SelectTrigger
-                id="motion-level"
-                className="w-full sm:w-72"
-                data-testid="motion-level"
-                aria-describedby="motion-level-hint"
+        <>
+          <section className="flex flex-col gap-5" aria-labelledby="appearance-motion-heading">
+            <SectionRule as="h2" id="appearance-motion-heading">
+              {t('motionHeading')}
+            </SectionRule>
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="motion-level">{t('motionLegend')}</Label>
+              <Select
+                value={motion.level}
+                onValueChange={(value) => {
+                  if (!isMotionLevel(value)) return;
+                  setFailed(false);
+                  motion.change(value, { onError: () => setFailed(true) });
+                }}
               >
-                <SelectValue>{() => labelOf(motion.level)}</SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                {MOTION_LEVELS.map((level) => (
-                  <SelectItem key={level} value={level}>
-                    {labelOf(level)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <p id="motion-level-hint" className="max-w-measure text-xs text-muted-foreground">
-              {hint}
-            </p>
-            {systemReduced ? (
-              <p
-                className="max-w-measure text-xs text-muted-foreground"
-                data-testid="motion-system-reduced"
-              >
-                {t('motionSystemReduced')}
+                <SelectTrigger
+                  id="motion-level"
+                  className="w-full sm:w-72"
+                  data-testid="motion-level"
+                  aria-describedby="motion-level-hint"
+                >
+                  <SelectValue>{() => labelOf(motion.level)}</SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  {MOTION_LEVELS.map((level) => (
+                    <SelectItem key={level} value={level}>
+                      {labelOf(level)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p id="motion-level-hint" className="max-w-measure text-xs text-muted-foreground">
+                {hint}
               </p>
-            ) : null}
-          </div>
-        </section>
+              {systemReduced ? (
+                <p
+                  className="max-w-measure text-xs text-muted-foreground"
+                  data-testid="motion-system-reduced"
+                >
+                  {t('motionSystemReduced')}
+                </p>
+              ) : null}
+            </div>
+          </section>
+          <section className="flex flex-col gap-5" aria-labelledby="appearance-focus-heading">
+            <SectionRule as="h2" id="appearance-focus-heading">
+              {t('focusHeading')}
+            </SectionRule>
+            <div className="flex items-start gap-3">
+              <Switch
+                id="typing-focus"
+                checked={typingFocus.enabled}
+                onCheckedChange={(enabled: boolean) => {
+                  setFailed(false);
+                  typingFocus.change(enabled, { onError: () => setFailed(true) });
+                }}
+                aria-describedby="typing-focus-hint"
+                data-testid="typing-focus-setting"
+                className="mt-0.5"
+              />
+              <div className="flex flex-col gap-1">
+                <Label htmlFor="typing-focus">{t('focusLabel')}</Label>
+                <p id="typing-focus-hint" className="max-w-measure text-xs text-muted-foreground">
+                  {t('focusHint')}
+                </p>
+              </div>
+            </div>
+          </section>
+        </>
       )}
     </div>
   );

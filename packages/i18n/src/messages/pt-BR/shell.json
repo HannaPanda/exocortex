@@ -270,7 +270,10 @@
       "subtle": "Animações sutis",
       "more": "Mais animações",
       "hint": "Aplica-se à sua conta",
-      "keywords": "animações animação movimento transições efeitos movimento reduzido calma estático aparência configurações"
+      "keywords": "animações animação movimento transições efeitos movimento reduzido calma estático aparência configurações",
+      "focusOn": "Ativar modo de foco: ocultar ao escrever",
+      "focusOff": "Desativar modo de foco",
+      "focusKeywords": "foco modo mododefoco semdistrações escrever digitar ocultar zen concentração controles barra lateral cabeçalho aparência"
     },
     "contextOpen": "Abrir painel de contexto",
     "contextOpenPlaceholder": "Qual aba?",
@@ -429,7 +432,7 @@
       },
       "appearance": {
         "label": "Configurar aparência",
-        "keywords": "aparência visual animações animação movimento transições movimento reduzido calma estático efeitos surgir esmaecer"
+        "keywords": "aparência visual animações animação movimento transições movimento reduzido calmo estático efeitos esmaecer ocultar foco mododefoco semdistrações digitar"
       },
       "chat": {
         "label": "Configurações do chat de IA",

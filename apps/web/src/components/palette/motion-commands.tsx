@@ -1,30 +1,34 @@
 'use client';
 
-import { SparklesIcon } from 'lucide-react';
+import { FocusIcon, SparklesIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import { MOTION_LEVELS } from '@exocortex/contracts';
 
-import { useMotionPreference } from '@/lib/api/preferences-queries';
+import { useMotionPreference, useTypingFocusPreference } from '@/lib/api/preferences-queries';
 
 import { useLatest } from './contributions';
 import { keywordsOf, type PaletteCommand } from './palette-command';
 
 /**
  * Choosing how much the interface moves (issue #299): one command for each
- * level the account is not on. Offered everywhere, because the choice is the
- * person's and not the open page's.
+ * level the account is not on, and one switching the focus mode the other
+ * way. Offered everywhere, because the choice is the person's and not the
+ * open page's.
  */
 export function useMotionCommands(): PaletteCommand[] {
   const t = useTranslations('shell.paletteCommands.motion');
   const preference = useMotionPreference();
   const latest = useLatest(preference);
   const current = preference.level;
+  const focus = useTypingFocusPreference();
+  const latestFocus = useLatest(focus);
+  const focusOn = focus.enabled;
 
   return React.useMemo(
-    () =>
-      MOTION_LEVELS.filter((level) => level !== current).map((level) => ({
+    () => [
+      ...MOTION_LEVELS.filter((level) => level !== current).map((level) => ({
         id: `command-motion-${level}`,
         group: 'settings' as const,
         label: level === 'off' ? t('off') : level === 'subtle' ? t('subtle') : t('more'),
@@ -33,6 +37,16 @@ export function useMotionCommands(): PaletteCommand[] {
         keywords: keywordsOf(t('keywords')),
         run: () => latest.current.change(level),
       })),
-    [current, t, latest],
+      {
+        id: 'command-typing-focus',
+        group: 'settings' as const,
+        label: focusOn ? t('focusOff') : t('focusOn'),
+        hint: t('hint'),
+        icon: <FocusIcon className="size-4 text-muted-foreground" />,
+        keywords: keywordsOf(t('focusKeywords')),
+        run: () => latestFocus.current.change(!focusOn),
+      },
+    ],
+    [current, focusOn, t, latest, latestFocus],
   );
 }
