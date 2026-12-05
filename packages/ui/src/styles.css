@@ -684,7 +684,10 @@
     }
   }
 
-  /* Screen-reader-only helper, used by skip links and icon-only buttons. */
+  /* Screen-reader-only helper, used by skip links and icon-only buttons.
+     `clip-path`, not `clip`: Tailwind's `not-sr-only`, which the skip link
+     uses to appear on focus, resets `clip-path` and nothing else, so a
+     `clip` here kept the focused link clipped away to nothing (issue #151). */
   .exocortex-sr-only {
     position: absolute;
     width: 1px;
@@ -692,7 +695,7 @@
     padding: 0;
     margin: -1px;
     overflow: hidden;
-    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
     white-space: nowrap;
     border-width: 0;
   }

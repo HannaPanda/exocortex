@@ -186,7 +186,7 @@ function NavLabel({ area, count }: { area: Selection; count: number }) {
   return (
     <>
       <span>{areaLabel(area)}</span>
-      <span className="shrink-0 text-xs tabular-nums opacity-60">{count}</span>
+      <span className="shrink-0 text-xs tabular-nums">{count}</span>
     </>
   );
 }
