@@ -154,6 +154,7 @@ function hit(
     type: 'PAGE',
     path: path.map((entry, index) => ({ id: `dspath${index}`, title: entry })),
     snippet,
+    snippetAttachmentTrust: null,
     rank: 1,
     archivedAt: null,
     createdAt: STAMP,

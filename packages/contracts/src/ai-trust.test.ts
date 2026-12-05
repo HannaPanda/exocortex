@@ -4,6 +4,7 @@ import {
   type AiMutationPolicy,
   attachmentTrustFor,
   attachmentTrustNote,
+  combineAttachmentTrust,
   decideMutation,
   fenceUntrustedContent,
   isUntrustedOrigin,
@@ -143,5 +144,16 @@ describe('attachmentTrustFor (ADR-096)', () => {
     expect(attachmentTrustNote({ trusted: false, reason: 'not_own' })).toBeNull();
     expect(attachmentTrustNote({ trusted: false, reason: 'flagged' })).toContain('fiel');
     expect(attachmentTrustNote({ trusted: false, reason: 'unscreened' })).toContain('geprüft');
+  });
+});
+
+describe('combineAttachmentTrust (issue #356)', () => {
+  it('trusts several files only when every one of them is trusted', () => {
+    const own = { trusted: true, reason: 'own_screened' } as const;
+    expect(combineAttachmentTrust([own, own])).toEqual(own);
+    expect(combineAttachmentTrust([own, { trusted: false, reason: 'flagged' }])).toEqual({
+      trusted: false,
+      reason: 'flagged',
+    });
   });
 });

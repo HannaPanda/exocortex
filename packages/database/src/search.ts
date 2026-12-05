@@ -58,9 +58,11 @@ export interface IndexDocumentInput {
  *
  * `path` is deliberately not part of it: where a page sits is a property of the
  * document tree, not of the index, and an engine like OpenSearch would have no
- * way to know. The application service fills it in.
+ * way to know. The application service fills it in. So is
+ * `snippetAttachmentTrust` (issue #356): whether a snippet is a file's text
+ * depends on who reads it, and an index knows no reader.
  */
-export type SearchHit = Omit<SearchResult, 'path'>;
+export type SearchHit = Omit<SearchResult, 'path' | 'snippetAttachmentTrust'>;
 
 export interface SearchAdapter {
   /** Identifier reported in the API response, e.g. `postgres`. */

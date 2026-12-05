@@ -9,7 +9,7 @@ import {
   type SearchResult,
 } from '@exocortex/contracts';
 
-import { type AnyToolDefinition, defineTool } from '../tool.js';
+import { type AnyToolDefinition, defineTool, excerptForeignness } from '../tool.js';
 
 const searchInputSchema = z.object({ workspaceId: idSchema }).extend(searchRequestSchema.shape);
 
@@ -56,7 +56,9 @@ export const searchTool: AnyToolDefinition = defineTool({
         return `${i + 1}. ${item.title} (id: ${item.documentId}, in: ${location})${placeOf(item)} — ${item.snippet}`;
       })
       .join('\n');
-    return { text, data: result };
+    // A snippet cut from an attached file is foreign text (issue #356): the
+    // built-in loop fences the answer as it fences the file itself.
+    return { text, data: result, ...excerptForeignness(result.results) };
   },
 });
 

@@ -357,6 +357,69 @@ describe('the tool runner as a duplicate guard', () => {
     const write = await runner.run(A_WRITE);
     expect(write.refused).toBe(true);
   });
+
+  /** A search answer with one hit, as the API answers it for the caller (issue #356). */
+  function searchBody(trust: { trusted: boolean; reason: string } | null): string {
+    return JSON.stringify({
+      query: 'Rechnung',
+      adapter: 'postgres',
+      tookMs: 3,
+      results: [
+        {
+          documentId: 'doc1111111',
+          workspaceId: 'ws11111111',
+          title: 'Ablage',
+          icon: null,
+          iconColor: null,
+          type: 'PAGE',
+          path: [],
+          snippet: 'Die <mark>Rechnung</mark> liegt bei.',
+          snippetAttachmentTrust: trust,
+          section: null,
+          blockId: null,
+          attachment: null,
+          rank: 1,
+          archivedAt: null,
+          updatedAt: '2026-12-05T10:00:00.000Z',
+        },
+      ],
+    });
+  }
+
+  const A_SEARCH = {
+    name: 'exo_search',
+    argumentsJson: JSON.stringify({ workspaceId: 'ws11111111', q: 'Rechnung' }),
+    correlationId: 'corr-1',
+  };
+
+  it("leaves a search of the page's own text unfenced and writing open (issue #356)", async () => {
+    const runner = await servingRunner([searchBody(null)]);
+    const found = await runner.run(A_SEARCH);
+
+    expect(found.text).not.toContain('<<<FREMDINHALT');
+    expect(runner.untrustedOrigins).toEqual([]);
+    expect((await runner.run(A_WRITE)).refused).toBe(false);
+  });
+
+  it('fences a snippet cut from a foreign file and closes writing (issue #356)', async () => {
+    const runner = await servingRunner([searchBody({ trusted: false, reason: 'not_own' })]);
+    const found = await runner.run(A_SEARCH);
+
+    expect(found.text).toContain('<<<FREMDINHALT');
+    expect(found.untrustedOrigin).toBe('attachment');
+    expect(runner.untrustedOrigins).toEqual(['attachment']);
+    expect((await runner.run(A_WRITE)).refused).toBe(true);
+  });
+
+  it("fences a snippet out of the requester's own screened file but keeps writing open", async () => {
+    const runner = await servingRunner([searchBody({ trusted: true, reason: 'own_screened' })]);
+    const found = await runner.run(A_SEARCH);
+
+    expect(found.text).toContain('<<<FREMDINHALT');
+    expect(found.ownScreenedSource).toBe(true);
+    expect(runner.untrustedOrigins).toEqual([]);
+    expect((await runner.run(A_WRITE)).refused).toBe(false);
+  });
 });
 
 /**

@@ -14,6 +14,7 @@ import {
 } from '@exocortex/database';
 
 import { PRISMA } from '../platform/platform.module';
+import { excerptAttachmentTrust } from '../search/excerpt-trust';
 import { SEARCH_ADAPTER } from '../search/search.service';
 
 import { toIconColor } from './documents.service';
@@ -83,7 +84,7 @@ export class RelatedDocumentsService {
     if (hits.length === 0) return { documentId, state: result.state, related: [] };
 
     const neighbourIds = hits.map((hit) => hit.documentId);
-    const [rows, paths, linked] = await Promise.all([
+    const [rows, paths, linked, trust] = await Promise.all([
       this.prisma.document.findMany({
         where: { id: { in: neighbourIds } },
         select: {
@@ -97,7 +98,10 @@ export class RelatedDocumentsService {
       }),
       this.resolvePaths(context.workspaceId, neighbourIds, visible),
       this.linkedNeighbours(documentId, neighbourIds),
+      // The opening of a short page runs on into its files' text (issue #356).
+      excerptAttachmentTrust(this.prisma, userId, hits),
     ]);
+    const trustById = new Map(hits.map((hit, index) => [hit.documentId, trust[index] ?? null]));
     const byId = new Map(rows.map((row) => [row.id, row]));
 
     const related: RelatedDocument[] = [];
@@ -115,6 +119,7 @@ export class RelatedDocumentsService {
         },
         path: paths.get(hit.documentId) ?? [],
         snippet: hit.snippet,
+        snippetAttachmentTrust: trustById.get(hit.documentId) ?? null,
         similarity: hit.rank,
         linked: linked.has(hit.documentId),
       });

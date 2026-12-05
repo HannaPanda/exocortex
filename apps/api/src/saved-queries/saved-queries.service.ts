@@ -35,6 +35,7 @@ import {
 import { AppError } from '../common/app-error';
 import { PRISMA } from '../platform/platform.module';
 import { RealtimeService } from '../realtime/realtime.service';
+import { excerptAttachmentTrust } from '../search/excerpt-trust';
 import { KEYWORD_SEARCH_ADAPTER, SEARCH_ADAPTER } from '../search/search.service';
 
 /**
@@ -227,7 +228,7 @@ export class SavedQueriesService {
   }): Promise<SavedQueryResultsResponse> {
     const row = await this.loadReadable(input.savedQueryId, input.userId);
     const definition = this.parseDefinition(row.definition);
-    const response = await this.execute(row.workspaceId, definition, input.limit);
+    const response = await this.execute(row.workspaceId, input.userId, definition, input.limit);
     return { ...response, savedQueryId: row.id, name: row.name };
   }
 
@@ -238,12 +239,13 @@ export class SavedQueriesService {
     definition: SavedQueryDefinition;
   }): Promise<SavedQueryResultsResponse> {
     await this.access.requireRole(input.workspaceId, input.userId);
-    const response = await this.execute(input.workspaceId, input.definition);
+    const response = await this.execute(input.workspaceId, input.userId, input.definition);
     return { ...response, savedQueryId: null, name: null };
   }
 
   private async execute(
     workspaceId: string,
+    userId: string,
     definition: SavedQueryDefinition,
     limit?: number,
   ): Promise<Omit<SavedQueryResultsResponse, 'savedQueryId' | 'name'>> {
@@ -269,14 +271,21 @@ export class SavedQueriesService {
       throw error;
     }
 
-    const paths = await this.resolvePaths(
-      workspaceId,
-      result.rows.map((row) => row.documentId),
-    );
+    const [paths, trust] = await Promise.all([
+      this.resolvePaths(
+        workspaceId,
+        result.rows.map((row) => row.documentId),
+      ),
+      // A snippet can be a stretch of an attached file (issue #356).
+      excerptAttachmentTrust(this.prisma, userId, result.rows),
+    ]);
 
     return {
       definition,
-      results: result.rows.map((row) => toHit(row, paths.get(row.documentId) ?? [])),
+      results: result.rows.map((row, index) => ({
+        ...toHit(row, paths.get(row.documentId) ?? []),
+        snippetAttachmentTrust: trust[index] ?? null,
+      })),
       truncated: result.truncated,
       adapter: result.adapter,
       tookMs: Date.now() - startedAt,

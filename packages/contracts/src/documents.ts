@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { excerptAttachmentTrustSchema } from './ai-trust';
 import { coverPositionSchema, documentCoverPresetSchema } from './document-cover';
 import {
   collaborationAccessSchema,
@@ -493,6 +494,8 @@ export const relatedDocumentSchema = z.object({
   path: z.array(documentPathEntrySchema),
   /** Opening of the page's text, unhighlighted: there is no query to highlight. */
   snippet: z.string(),
+  /** See `searchResultSchema.snippetAttachmentTrust` (issue #356). */
+  snippetAttachmentTrust: excerptAttachmentTrustSchema,
   similarity: z.number(),
   /** True when this page is already referenced from or to the open one. */
   linked: z.boolean(),

@@ -1,6 +1,13 @@
 import { z } from 'zod';
 
-import { type ToolDomain, type ToolWriteClass, type UntrustedOrigin } from '@exocortex/contracts';
+import {
+  type AttachmentTrust,
+  combineAttachmentTrust,
+  type ExcerptAttachmentTrust,
+  type ToolDomain,
+  type ToolWriteClass,
+  type UntrustedOrigin,
+} from '@exocortex/contracts';
 
 import { type ExocortexApiClient } from './client.js';
 
@@ -174,6 +181,35 @@ export interface ToolResult {
    * input or from the text itself.
    */
   ownScreenedSource?: boolean;
+  /**
+   * Foreign text in this one answer of a tool that otherwise returns this
+   * deployment's own (issue #356): a search hit whose snippet is a stretch of
+   * an attached file. The built-in loop treats it exactly like
+   * `untrustedOutput`, fenced and closing writing unless `ownScreenedSource`.
+   * Per call rather than per tool because the tool is the one every run
+   * starts with, and declaring it foreign would close writing after every
+   * search. Only ever set from what the API answered, like
+   * `ownScreenedSource`.
+   */
+  untrustedOrigin?: UntrustedOrigin;
+}
+
+/**
+ * What a list of hits says about the foreign text in its snippets (issue
+ * #356): nothing when every snippet is a page's own text, otherwise
+ * `attachment`, and the person's own screened files keep writing open
+ * (ADR-096). Read from the API's `snippetAttachmentTrust`, never the text.
+ */
+export function excerptForeignness(
+  hits: readonly { snippetAttachmentTrust: ExcerptAttachmentTrust }[],
+): Pick<ToolResult, 'untrustedOrigin' | 'ownScreenedSource'> {
+  const foreign = hits
+    .map((hit) => hit.snippetAttachmentTrust)
+    .filter((trust): trust is AttachmentTrust => trust !== null);
+  if (foreign.length === 0) return {};
+  return combineAttachmentTrust(foreign).trusted
+    ? { untrustedOrigin: 'attachment', ownScreenedSource: true }
+    : { untrustedOrigin: 'attachment' };
 }
 
 /** Existential wrapper so a heterogeneous catalogue stays typed without `any`. */

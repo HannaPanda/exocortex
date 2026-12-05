@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { excerptAttachmentTrustSchema } from './ai-trust';
 import { databaseFilterGroupSchema } from './database-views';
 import { documentPathEntrySchema } from './documents';
 import {
@@ -249,6 +250,8 @@ export const savedQueryHitSchema = z.object({
   path: z.array(documentPathEntrySchema),
   /** Highlighted fragment, matching passage, or the first lines of the page. */
   snippet: z.string(),
+  /** See `searchResultSchema.snippetAttachmentTrust` (issue #356). */
+  snippetAttachmentTrust: excerptAttachmentTrustSchema,
   /** Fusion score for a text query, 0 for a purely structural one. */
   rank: z.number(),
   archivedAt: isoDateTimeSchema.nullable(),

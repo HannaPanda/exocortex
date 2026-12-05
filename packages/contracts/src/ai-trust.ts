@@ -94,6 +94,28 @@ export const attachmentTrustSchema = z.object({
 export type AttachmentTrust = z.infer<typeof attachmentTrustSchema>;
 
 /**
+ * Whether an excerpt shown beside a page holds text out of the page's
+ * attached files rather than the page's own (issue #356).
+ *
+ * A search snippet, a saved query's hit and a related page's opening are cut
+ * from the search projection, which carries the attachments' text behind the
+ * page's (ADR-050); a semantic passage was embedded from the same projection.
+ * `null` is the page's own text. Otherwise it is the trust of the files behind
+ * it for the reader, combined: trusted only when every one of them is
+ * (`combineAttachmentTrust`), because an excerpt cannot be told apart from the
+ * file next to the one it was cut from. The built-in AI fences an answer that
+ * carries one and, unless it is trusted, closes writing for the run, exactly
+ * as reading the file itself would (ADR-030, ADR-096).
+ */
+export const excerptAttachmentTrustSchema = attachmentTrustSchema.nullable();
+export type ExcerptAttachmentTrust = z.infer<typeof excerptAttachmentTrustSchema>;
+
+/** The trust of several files read as one text: the first that is not trusted, else trusted. */
+export function combineAttachmentTrust(trusts: readonly AttachmentTrust[]): AttachmentTrust {
+  return trusts.find((trust) => !trust.trusted) ?? { trusted: true, reason: 'own_screened' };
+}
+
+/**
  * Whether a file's text may be read by `readerId`'s run without closing
  * writing (ADR-096). Pure, so it is tested as a table and the API, the worker
  * and the chat ask exactly the same question.

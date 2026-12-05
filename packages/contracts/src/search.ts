@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { excerptAttachmentTrustSchema } from './ai-trust';
 import { documentPathEntrySchema } from './documents';
 import {
   DOCUMENT_ICON_COLORS,
@@ -81,6 +82,11 @@ export const searchResultSchema = z.object({
       filename: z.string(),
     })
     .nullable(),
+  /**
+   * `snippet` holds text out of the page's attached files, and how far the
+   * reader may trust it (issue #356); `null` when it is the page's own text.
+   */
+  snippetAttachmentTrust: excerptAttachmentTrustSchema,
   rank: z.number(),
   archivedAt: isoDateTimeSchema.nullable(),
   updatedAt: isoDateTimeSchema,

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import { type SearchResult } from '@exocortex/contracts';
 
+import { excerptForeignness } from '../tool.js';
+
 import { placeOf, searchTool } from './search.js';
 
 function hit(overrides: Partial<SearchResult> = {}): SearchResult {
@@ -14,6 +16,7 @@ function hit(overrides: Partial<SearchResult> = {}): SearchResult {
     type: 'PAGE',
     path: [],
     snippet: '<mark>Quitte</mark> pflücken',
+    snippetAttachmentTrust: null,
     section: null,
     blockId: null,
     attachment: null,
@@ -57,5 +60,29 @@ describe('exo_search', () => {
   it('tells the caller how to read the place it names', () => {
     expect(searchTool.description).toContain('exo_page_block_read');
     expect(searchTool.description).toContain('Listenpunkt');
+  });
+});
+
+describe('foreign text in snippets (issue #356)', () => {
+  it("says nothing while every snippet is a page's own text", () => {
+    expect(excerptForeignness([hit(), hit()])).toEqual({});
+  });
+
+  it('marks the answer foreign when one snippet comes out of a file not vouched for', () => {
+    expect(
+      excerptForeignness([
+        hit(),
+        hit({ snippetAttachmentTrust: { trusted: true, reason: 'own_screened' } }),
+        hit({ snippetAttachmentTrust: { trusted: false, reason: 'not_own' } }),
+      ]),
+    ).toEqual({ untrustedOrigin: 'attachment' });
+  });
+
+  it("keeps writing open when every such snippet is the reader's own screened file", () => {
+    expect(
+      excerptForeignness([
+        hit({ snippetAttachmentTrust: { trusted: true, reason: 'own_screened' } }),
+      ]),
+    ).toEqual({ untrustedOrigin: 'attachment', ownScreenedSource: true });
   });
 });

@@ -110,6 +110,7 @@ function hit(input: {
     type: 'PAGE',
     path: input.path ?? [],
     snippet: `Ausschnitt zu ${input.title}`,
+    snippetAttachmentTrust: null,
     section: null,
     blockId: null,
     attachment: null,

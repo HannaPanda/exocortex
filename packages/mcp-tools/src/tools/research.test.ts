@@ -61,6 +61,7 @@ function hit(overrides: Record<string, unknown> = {}) {
     type: 'PAGE' as const,
     path: [],
     snippet: 'Der <mark>Kalender</mark> läuft über eXocortex.',
+    snippetAttachmentTrust: null,
     section: null,
     blockId: null,
     attachment: null,

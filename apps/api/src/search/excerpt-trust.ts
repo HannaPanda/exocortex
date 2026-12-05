@@ -1,0 +1,119 @@
+import {
+  type AttachmentTrust,
+  attachmentTrustFor,
+  combineAttachmentTrust,
+  type ExcerptAttachmentTrust,
+  screeningFromColumn,
+} from '@exocortex/contracts';
+import { Prisma, type PrismaClient } from '@exocortex/database';
+
+/**
+ * Whether the excerpts shown beside pages hold text out of their attached
+ * files (issue #356, ADR-030, ADR-096).
+ *
+ * The search projection carries a page's attachment text behind the page's
+ * own (ADR-050), so a keyword snippet, a semantic passage and the opening of a
+ * short page can all be a stretch of a PDF. That text is foreign in the sense
+ * of ADR-030 wherever it is read, not only through `exo_attachment_read_text`,
+ * so every answer that shows such an excerpt says so, and the built-in AI's
+ * tool loop fences it and closes writing the same way reading the file does.
+ *
+ * The test is the one the context compiler applies to its passages
+ * (`PostgresPassageSearch`): an excerpt counts as the page's own only when
+ * every fragment of it stands in the page's own text right now. It is asked
+ * only of pages that have a file with text at all, which is most of the
+ * reason it costs nothing on an ordinary search. Whatever cannot be shown to
+ * be the page's own is treated as the files' -- a stale snippet of an edited
+ * page included -- because the mistake in that direction is a refused write,
+ * and the other one is an instruction nobody fenced.
+ */
+
+/** What an answer shows beside a page. */
+export interface PageExcerpt {
+  documentId: string;
+  snippet: string;
+}
+
+/** The fragments of a snippet, without highlighting and with whitespace folded. */
+export function excerptFragments(snippet: string): string[] {
+  return snippet
+    .replace(/<\/?mark>/g, '')
+    .split(' ... ')
+    .map((fragment) => fragment.replace(/\s+/g, ' ').trim())
+    .filter((fragment) => fragment.length > 0);
+}
+
+/** True when every fragment of `snippet` stands in `pageText`; an empty snippet shows nothing. */
+export function excerptStandsInText(snippet: string, pageText: string): boolean {
+  const fragments = excerptFragments(snippet);
+  if (fragments.length === 0) return true;
+  const folded = pageText.replace(/\s+/g, ' ');
+  return fragments.every((fragment) => folded.includes(fragment));
+}
+
+interface FileRow {
+  documentId: string;
+  createdById: string;
+  textCorrectedById: string | null;
+  corrected: boolean;
+  screening: string | null;
+  fetchedFromUrl: boolean;
+}
+
+/**
+ * The trust of each excerpt for `readerId`, in the order given: `null` for
+ * the page's own text, otherwise the combined trust of the page's files.
+ */
+export async function excerptAttachmentTrust(
+  prisma: PrismaClient,
+  readerId: string,
+  excerpts: readonly PageExcerpt[],
+): Promise<ExcerptAttachmentTrust[]> {
+  const pageIds = [
+    ...new Set(
+      excerpts
+        .filter((excerpt) => excerptFragments(excerpt.snippet).length > 0)
+        .map((excerpt) => excerpt.documentId),
+    ),
+  ];
+  if (pageIds.length === 0) return excerpts.map(() => null);
+
+  // Every file with text, not only the ones the projection holds right now:
+  // a deleted or re-extracted file can still be in a projection that has not
+  // been rebuilt yet, and counting one too many only costs a refused write.
+  const files = await prisma.$queryRaw<FileRow[]>(Prisma.sql`
+    SELECT
+      "documentId", "createdById", "textCorrectedById",
+      ("correctedText" IS NOT NULL) AS "corrected",
+      "screening"::text AS "screening", "fetchedFromUrl"
+    FROM "attachment"
+    WHERE "documentId" = ANY(${pageIds}::text[])
+      AND COALESCE("correctedText", "extractedText") IS NOT NULL
+  `);
+  if (files.length === 0) return excerpts.map(() => null);
+
+  const trustByPage = new Map<string, AttachmentTrust[]>();
+  for (const file of files) {
+    const trust = attachmentTrustFor({
+      createdById: file.createdById,
+      readerId,
+      correctedById: file.corrected ? file.textCorrectedById : null,
+      fetchedFromUrl: file.fetchedFromUrl,
+      screening: screeningFromColumn(file.screening),
+    });
+    trustByPage.set(file.documentId, [...(trustByPage.get(file.documentId) ?? []), trust]);
+  }
+
+  const contents = await prisma.documentContent.findMany({
+    where: { documentId: { in: [...trustByPage.keys()] } },
+    select: { documentId: true, plainText: true },
+  });
+  const pageText = new Map(contents.map((row) => [row.documentId, row.plainText ?? '']));
+
+  return excerpts.map((excerpt) => {
+    const trusts = trustByPage.get(excerpt.documentId);
+    if (trusts === undefined) return null;
+    if (excerptStandsInText(excerpt.snippet, pageText.get(excerpt.documentId) ?? '')) return null;
+    return combineAttachmentTrust(trusts);
+  });
+}

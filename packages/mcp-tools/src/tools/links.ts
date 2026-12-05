@@ -14,7 +14,7 @@ import {
 } from '@exocortex/contracts';
 
 import { truncateText } from '../format.js';
-import { type AnyToolDefinition, defineTool } from '../tool.js';
+import { type AnyToolDefinition, defineTool, excerptForeignness } from '../tool.js';
 
 /** Cap on the rendered text, so a heavily linked hub page cannot flood a tool loop. */
 const MAX_LINKS_TEXT_CHARS = 8_000;
@@ -151,7 +151,8 @@ export const pageRelatedTool: AnyToolDefinition = defineTool({
     });
 
     const rendered = truncateText(renderRelated(result), MAX_LINKS_TEXT_CHARS);
-    return { text: rendered.text, data: result };
+    // The opening of a short page runs on into its files' text (issue #356).
+    return { text: rendered.text, data: result, ...excerptForeignness(result.related) };
   },
 });
 

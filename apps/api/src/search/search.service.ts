@@ -25,6 +25,8 @@ import { API_ENV, LOGGER } from '../common/logger.provider';
 import { PRISMA } from '../platform/platform.module';
 import { SettingsService } from '../platform/settings.service';
 
+import { excerptAttachmentTrust } from './excerpt-trust';
+
 export const SEARCH_ADAPTER = Symbol('EXOCORTEX_SEARCH_ADAPTER');
 
 /**
@@ -94,15 +96,24 @@ export class SearchService {
             .filter((hit) => (scoped.documentIds as Set<string>).has(hit.documentId))
             .slice(0, request.limit);
 
-    const paths = await this.resolvePaths(
-      workspaceId,
-      hits.map((hit) => hit.documentId),
-      scoped.documentIds,
-    );
+    const [paths, trust] = await Promise.all([
+      this.resolvePaths(
+        workspaceId,
+        hits.map((hit) => hit.documentId),
+        scoped.documentIds,
+      ),
+      // A snippet can be a stretch of an attached file (issue #356): the
+      // answer says so, for this reader, so the built-in AI can fence it.
+      excerptAttachmentTrust(this.prisma, userId, hits),
+    ]);
 
     return {
       query: request.q,
-      results: hits.map((hit) => ({ ...hit, path: paths.get(hit.documentId) ?? [] })),
+      results: hits.map((hit, index) => ({
+        ...hit,
+        path: paths.get(hit.documentId) ?? [],
+        snippetAttachmentTrust: trust[index] ?? null,
+      })),
       adapter: this.adapter.id,
       tookMs: Date.now() - startedAt,
     };

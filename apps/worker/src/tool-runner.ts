@@ -609,6 +609,18 @@ async function runWithImagesDescribed(
 }
 
 /**
+ * Where a successful answer's foreign text came from, if it carries any.
+ *
+ * A tool declared foreign always is; a tool that usually returns our own text
+ * can still say that this one answer carries foreign text (issue #356,
+ * ADR-107): a search snippet cut from an attached file is the file's text,
+ * and is fenced and counted exactly like reading the file.
+ */
+function foreignOriginOf(tool: AnyToolDefinition, result: ToolResult): UntrustedOrigin | null {
+  return tool.untrustedOutput ?? result.untrustedOrigin ?? null;
+}
+
+/**
  * A foreign answer as the model reads it: cut, then fenced, so the closing
  * marker survives the cap. The person's own upload, screened clean, is still
  * fenced -- it is still a document, not an instruction -- but reading it is
@@ -782,9 +794,10 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
       // carries an error message of ours, not the document, so it is neither
       // fenced nor counted.
       const resultTruncated = result.text.length > MAX_RESULT_CHARS;
-      if (tool.untrustedOutput !== null && !isError) {
+      const origin = isError ? null : foreignOriginOf(tool, result);
+      if (origin !== null) {
         return fencedOutcome({
-          origin: tool.untrustedOutput,
+          origin,
           name,
           result,
           resultTruncated,

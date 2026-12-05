@@ -14,7 +14,7 @@ import {
   updateSavedQueryRequestSchema,
 } from '@exocortex/contracts';
 
-import { type AnyToolDefinition, defineTool } from '../tool.js';
+import { type AnyToolDefinition, defineTool, excerptForeignness } from '../tool.js';
 
 /**
  * Saved searches, smart views and query blocks (issue #74).
@@ -143,7 +143,7 @@ export const savedQueryPreviewTool: AnyToolDefinition = defineTool({
       body: { definition: input.definition },
       responseSchema: savedQueryResultsResponseSchema,
     });
-    return { text: formatResults(result), data: result };
+    return { text: formatResults(result), data: result, ...excerptForeignness(result.results) };
   },
 });
 
@@ -167,7 +167,7 @@ export const savedQueryRunTool: AnyToolDefinition = defineTool({
       query: input.limit === undefined ? undefined : { limit: input.limit },
       responseSchema: savedQueryResultsResponseSchema,
     });
-    return { text: formatResults(result), data: result };
+    return { text: formatResults(result), data: result, ...excerptForeignness(result.results) };
   },
 });
 
