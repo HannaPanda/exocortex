@@ -113,27 +113,51 @@ test.describe('search area', () => {
 });
 
 // Issue #298, the last stage: the short AI answer is off until switched on.
-// Words no page holds answer `nothing_found` without asking any model, so
-// this test costs nothing; the answer itself was verified live by hand.
+// The route is answered here, so the test pays for no model call and does not
+// depend on what a model says; the real answer was verified live by hand.
 test.describe('search area short answer', () => {
-  test('stays off by default and answers words nothing holds without a model', async ({ page }) => {
+  test('stays off by default, then answers once with numbered sources', async ({ page }) => {
     await page.goto('/arbeitsbereich');
     await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
     await page.evaluate(() => localStorage.removeItem('exocortex.search.aiAnswer'));
-    const marker = `kurzantwortleer${Date.now().toString(36)}`;
-    await page.goto(`/arbeitsbereich/${workspaceIdFrom(page)}/suche?q=${marker}`);
+    const workspaceId = workspaceIdFrom(page);
+    const marker = `kurzantwort${Date.now().toString(36)}`;
+    const documentId = await createPage(page, `Quelle ${marker}`);
 
+    let asked = 0;
+    await page.route('**/search/answer', async (route) => {
+      asked += 1;
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          workspaceId,
+          query: marker,
+          answer: {
+            outcome: 'answered',
+            text: `Die Antwort steht auf der Quelle [1].`,
+            sources: [{ number: 1, documentId, title: `Quelle ${marker}` }],
+          },
+        }),
+      });
+    });
+
+    await page.goto(`/arbeitsbereich/${workspaceId}/suche?q=${marker}`);
     const answerSwitch = page.getByTestId('search-answer-switch');
     await expect(answerSwitch).not.toBeChecked();
-    await expect(page.getByTestId('search-answer')).toHaveCount(0);
+    await expect(page.getByTestId('saved-query-results')).toContainText(`Quelle ${marker}`, {
+      timeout: 15_000,
+    });
+    expect(asked).toBe(0);
 
     await answerSwitch.click();
-    const answer = page.getByTestId('search-answer');
-    await expect(answer).toBeVisible();
-    await expect(page.getByTestId('search-answer-failed')).toContainText('Keine Seite passt', {
-      timeout: 20_000,
-    });
+    await expect(page.getByTestId('search-answer-text')).toHaveText(
+      'Die Antwort steht auf der Quelle [1].',
+      { timeout: 10_000 },
+    );
+    await expect(page.getByTestId('search-answer')).toContainText(`[1] Quelle ${marker}`);
     await expect(page.getByTestId('search-answer-chat')).toBeEnabled();
+    expect(asked).toBe(1);
 
     // The choice is the browser's, and it outlives a reload.
     await page.reload();
