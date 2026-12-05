@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 
 import { AttachmentsModule } from '../attachments/attachments.module';
+import { ContextModule } from '../context/context.module';
 import { DocumentsModule } from '../documents/documents.module';
 import { RealtimeModule } from '../realtime/realtime.module';
 import { SearchModule } from '../search/search.module';
@@ -21,6 +22,8 @@ import { PageIconSuggestionController } from './page-icon-suggestion.controller'
 import { PageIconSuggestionService } from './page-icon-suggestion.service';
 import { RunChangesService } from './run-changes.service';
 import { RunInspectionService } from './run-inspection.service';
+import { SearchAnswerController } from './search-answer.controller';
+import { SearchAnswerService } from './search-answer.service';
 
 @Module({
   // `DocumentsModule` so a conversation can be saved as an ordinary page
@@ -29,13 +32,15 @@ import { RunInspectionService } from './run-inspection.service';
   // (issue #75); it exports both providers, nothing else is taken from it.
   // `AttachmentsModule` for the upload a chat file goes through (issue #223).
   // `RealtimeModule` to say a chat's questions were overtaken (issue #275).
-  imports: [DocumentsModule, SearchModule, AttachmentsModule, RealtimeModule],
+  // `ContextModule` for the passages a search's short answer reads (issue #298).
+  imports: [DocumentsModule, SearchModule, AttachmentsModule, RealtimeModule, ContextModule],
   controllers: [
     AiController,
     PublicAiModelsController,
     ConversationsController,
     PageIconSuggestionController,
     ImageGenerationController,
+    SearchAnswerController,
   ],
   providers: [
     AiService,
@@ -49,6 +54,7 @@ import { RunInspectionService } from './run-inspection.service';
     RunChangesService,
     PageIconSuggestionService,
     ImageGenerationService,
+    SearchAnswerService,
   ],
   exports: [
     AiService,

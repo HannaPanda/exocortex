@@ -87,6 +87,12 @@ export const QUEUE_JOB_OPTIONS: Partial<Record<QueueName, JobsOptions>> = {
     removeOnComplete: { age: 300, count: 200 },
     removeOnFail: { age: 3_600, count: 200 },
   },
+  // A search's short answer (issue #298) is waited on like a title: no retry, kept briefly.
+  [QUEUE_NAMES.searchAnswer]: {
+    attempts: 1,
+    removeOnComplete: { age: 300, count: 200 },
+    removeOnFail: { age: 3_600, count: 200 },
+  },
   // A picture (issue #350) is waited on like a title and is a paid call:
   // no retry, kept briefly.
   [QUEUE_NAMES.imageGeneration]: {

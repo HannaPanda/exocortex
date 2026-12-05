@@ -35,6 +35,7 @@ import { createMaterializeDocumentProcessor } from './processors/materialize-doc
 import { createMemoryCaptureProcessor } from './processors/memory-capture';
 import { createMemoryConsolidateProcessor } from './processors/memory-consolidate';
 import { createPageIconSuggestionProcessor } from './processors/page-icon-suggestion';
+import { createSearchAnswerProcessor } from './processors/search-answer';
 import { createProjectBuildProcessor } from './processors/project-build';
 import { createPushDeliveryProcessor } from './processors/push-delivery';
 import { createRenderProcessor } from './processors/render';
@@ -69,6 +70,7 @@ export function startQueueWorkers(
     ...startMediaWorkers(env, runtime, logger),
     ...startDeliveryWorkers(env, runtime, logger),
     startPageIconSuggestionWorker(env, runtime, logger),
+    startSearchAnswerWorker(env, runtime, logger),
     startImageGenerationWorker(env, runtime, logger),
   ];
 }
@@ -341,6 +343,31 @@ function startPageIconSuggestionWorker(
     logger,
     concurrency: 2,
     handler: createPageIconSuggestionProcessor({
+      settings: readSettings,
+      providerFor,
+      recordRun: createImageRunRecorder({ prisma, logger }),
+    }),
+  });
+}
+
+/**
+ * A search's short answer (issue #298): one model call without tools,
+ * answered to the waiting request and recorded as an `ai_run` of kind
+ * SUGGESTION, like page symbols. Concurrency 2 and one attempt, for the same
+ * reasons as the title.
+ */
+function startSearchAnswerWorker(
+  env: WorkerEnv,
+  runtime: WorkerRuntime,
+  logger: Logger,
+): QueueWorker {
+  const { prisma, providerFor, readSettings } = runtime;
+  return createTypedWorker({
+    name: QUEUE_NAMES.searchAnswer,
+    redisUrl: env.REDIS_URL,
+    logger,
+    concurrency: 2,
+    handler: createSearchAnswerProcessor({
       settings: readSettings,
       providerFor,
       recordRun: createImageRunRecorder({ prisma, logger }),

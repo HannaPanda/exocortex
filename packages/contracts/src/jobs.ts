@@ -6,6 +6,7 @@ import { DEFAULT_LOCALE, localeSchema } from './locale';
 import { mailMessageSchema, mailRecipientSchema } from './mail';
 import { idSchema } from './primitives';
 import { pushNotificationKindSchema } from './push';
+import { SEARCH_ANSWER_MAX_CHARS, SEARCH_ANSWER_MAX_SOURCES } from './search-answer';
 
 /**
  * Queue names. Kept in the contracts package so producers (API, collaboration
@@ -32,6 +33,7 @@ export const QUEUE_NAMES = {
   conversationCompaction: 'conversation-compaction',
   conversationTitle: 'conversation-title',
   pageIconSuggestion: 'page-icon-suggestion',
+  searchAnswer: 'search-answer',
   imageGeneration: 'image-generation',
   databaseAiFill: 'database-ai-fill',
 } as const;
@@ -57,6 +59,7 @@ export const queueNameSchema = z.enum([
   QUEUE_NAMES.conversationCompaction,
   QUEUE_NAMES.conversationTitle,
   QUEUE_NAMES.pageIconSuggestion,
+  QUEUE_NAMES.searchAnswer,
   QUEUE_NAMES.imageGeneration,
   QUEUE_NAMES.databaseAiFill,
 ]);
@@ -776,6 +779,38 @@ export const pageIconSuggestionJobSchema = jobBase.extend({
 export type PageIconSuggestionJob = z.infer<typeof pageIconSuggestionJobSchema>;
 
 /**
+ * A person asked the search area for a short answer to their words (issue
+ * #298). Waited on like a page symbol suggestion and run in the worker for the
+ * same reason: only the worker reads a workspace's own key (ADR-090, ADR-091).
+ * The API compiled the passages as the person (ADR-061) and hands them over
+ * numbered; the worker reads no page, asks one model without tools, writes one
+ * `ai_run` of kind SUGGESTION and returns a `SearchAnswer`.
+ */
+export const searchAnswerJobSchema = jobBase.extend({
+  /** The workspace searched, which is also the one that pays. */
+  workspaceId: idSchema,
+  userId: idSchema,
+  /** The workspace's default model; the compaction model setting still wins. */
+  model: z.string().min(1).max(200),
+  /** That model's `provider` column: a subscription preset or OpenRouter (issue #187). */
+  provider: z.string().min(1).max(64),
+  question: z.string().min(1).max(200),
+  sources: z
+    .array(
+      z.object({
+        number: z.number().int().min(1).max(SEARCH_ANSWER_MAX_SOURCES),
+        documentId: idSchema,
+        title: z.string().max(400),
+        /** The page's chosen passages, verbatim, cut to the budget. */
+        text: z.string().max(SEARCH_ANSWER_MAX_CHARS),
+      }),
+    )
+    .min(1)
+    .max(SEARCH_ANSWER_MAX_SOURCES),
+});
+export type SearchAnswerJob = z.infer<typeof searchAnswerJobSchema>;
+
+/**
  * A picture asked for outside a page cover (issue #350, ADR-106).
  *
  * Waited on like a title suggestion (`QueueRegistry.enqueueAndWait`), and run
@@ -849,6 +884,7 @@ export const JOB_SCHEMAS = {
   [QUEUE_NAMES.conversationCompaction]: conversationCompactionJobSchema,
   [QUEUE_NAMES.conversationTitle]: conversationTitleJobSchema,
   [QUEUE_NAMES.pageIconSuggestion]: pageIconSuggestionJobSchema,
+  [QUEUE_NAMES.searchAnswer]: searchAnswerJobSchema,
   [QUEUE_NAMES.imageGeneration]: imageGenerationJobSchema,
   [QUEUE_NAMES.databaseAiFill]: databaseAiFillJobSchema,
 } as const;
@@ -874,6 +910,7 @@ export type JobPayloadMap = {
   [QUEUE_NAMES.conversationCompaction]: ConversationCompactionJob;
   [QUEUE_NAMES.conversationTitle]: ConversationTitleJob;
   [QUEUE_NAMES.pageIconSuggestion]: PageIconSuggestionJob;
+  [QUEUE_NAMES.searchAnswer]: SearchAnswerJob;
   [QUEUE_NAMES.imageGeneration]: ImageGenerationJob;
   [QUEUE_NAMES.databaseAiFill]: DatabaseAiFillJob;
 };

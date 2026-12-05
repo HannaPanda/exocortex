@@ -64,6 +64,7 @@ export * from './research';
 export * from './revocations';
 export * from './saved-queries';
 export * from './search';
+export * from './search-answer';
 export * from './settings';
 export * from './shares';
 export * from './template-title';

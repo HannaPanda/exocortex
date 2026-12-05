@@ -59,6 +59,8 @@ export interface JobProgressEvent {
     | typeof QUEUE_NAMES.conversationTitle
     // Nor do page symbols: the picker's request receives them itself (issue #351).
     | typeof QUEUE_NAMES.pageIconSuggestion
+    // Nor does a search's short answer: the search area's request receives it (issue #298).
+    | typeof QUEUE_NAMES.searchAnswer
     // Nor does a picture: the request that asked for it receives it (issue #350).
     | typeof QUEUE_NAMES.imageGeneration
     // Nor does an AI fill: its cells are its progress, and each one reports

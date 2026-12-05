@@ -1155,6 +1155,28 @@ cover is drawn in the background from a free description, so the symbol would
 change behind the person's back, possibly over one they chose, for a call they
 did not ask for. The picker's one click is the cheaper and clearer path.
 
+## The search's short answer
+
+The search area's "KI-Kurzantwort" (issue #298,
+`POST /api/workspaces/:id/search/answer`, `exo_search_answer`) is off until a
+person switches it on (`localStorage` `exocortex.search.aiAnswer`), because
+every answer is a paid call. It follows the page symbols' path: the request
+waits for the `search-answer` job, the model is `ai.compactionModelSlug` or the
+workspace's default, and the call is one `ai_run` of kind `SUGGESTION` on the
+searched workspace's key. What the model reads is compiled by the context
+compiler as the person (ADR-061), so it is a page's own text and never an
+attached file's (ADR-030, ADR-107); it has no tools, so a passage cannot make
+it change anything, and the passages are fenced as data all the same. The
+browser draws the answer as plain text, not Markdown, so a passage cannot
+smuggle a link or a picture through it. The answer reads the words only, not
+the filters; the browser asks once the words have stood still for 1.2 s and
+keeps each answer for the tab, so going back pays nothing. "Im Chat
+weiterfragen" hands the words to the AI panel the way the start page does
+(`ChatStartProvider`).
+
+Not on the built-in AI's surface (`SURFACE_EXEMPT`): a run is the model
+already, and `exo_context_compile` hands it the same passages.
+
 ## Pictures drawn on request
 
 The chat's assistant draws a picture with `exo_image_generate` (issue #350,
