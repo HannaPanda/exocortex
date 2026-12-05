@@ -35,10 +35,10 @@ import { createMaterializeDocumentProcessor } from './processors/materialize-doc
 import { createMemoryCaptureProcessor } from './processors/memory-capture';
 import { createMemoryConsolidateProcessor } from './processors/memory-consolidate';
 import { createPageIconSuggestionProcessor } from './processors/page-icon-suggestion';
-import { createSearchAnswerProcessor } from './processors/search-answer';
 import { createProjectBuildProcessor } from './processors/project-build';
 import { createPushDeliveryProcessor } from './processors/push-delivery';
 import { createRenderProcessor } from './processors/render';
+import { createSearchAnswerProcessor } from './processors/search-answer';
 import { createWorkflowProcessor } from './processors/workflow';
 import { type WorkerRuntime } from './runtime';
 
