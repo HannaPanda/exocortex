@@ -490,7 +490,19 @@ pointer-coarse:opacity-100`, never `invisible`: `visibility: hidden` takes the
   That pair measures 3.9:1 and fails AA; the tab track, the muted badge, the
   avatar fallback and the embed header all had it until the axe scan found them
 - the command palette is a real `combobox` + `listbox` with
-  `aria-activedescendant`
+  `aria-activedescendant`. The option is the row's own element, the anchor
+  when it has one, never an anchor inside an `option` (a control inside a
+  control). It is mostly opened by a shortcut, so it remembers where the focus
+  was and hands it back on Escape (`finalFocus`)
+- **a `Select` without a visible label carries `aria-label`.** Its trigger is a
+  `combobox`, and a combobox takes no name from its content: the value it shows
+  names nothing. The AI chat's model and reasoning pickers had none until the
+  scan of the real screens found them (issue #151)
+- **Enter in a page title goes on into the page's text**, not to the body: a
+  blur alone made the next Tab start at the skip link again
+- the skip link is the first tab stop of every screen in the shell and becomes
+  visible when it has the focus. `.exocortex-sr-only` hides with `clip-path`,
+  because Tailwind's `not-sr-only` resets `clip-path` and nothing else
 - colour is never the only signal — presence also shows initials, connection state
   also shows text in its tooltip
 
@@ -506,11 +518,47 @@ build:
   decision somebody would be unhappy to lose, not because it exists
 - **axe** against WCAG 2.2 A and AA on the whole page at both widths, on the
   phone-width frames and on an open dialog, with the exceptions listed and
-  reasoned in `a11y.spec.ts`
+  reasoned in `e2e/support/axe.ts`
 - **keyboard smoke tests**: a dialog takes, keeps and returns focus; a menu opens
   from the keyboard and returns focus; the tree keeps one roving tab stop; the
   hover-only row actions open with Shift + F10; every stop of the focus example
   draws the ring
+
+The same scan runs over the real screens (issue #151), in
+`e2e/tests/accessibility.spec.ts`, as part of `pnpm test:e2e` against a
+deployment: sign-in and forgotten password, the workspace start and a page in
+the editor (headings, lists, tasks, a table, code) at 1280 and 390 px, the
+command palette, the share dialog, the four tabs of the side panel (comments,
+AI chat, activity, properties), the settings dialog, a database table, search,
+help, chats, "waiting for you" and the workspace settings. Its keyboard half
+walks the skip link, Enter from the title into the text, the palette by
+Strg + K with the focus handed back, the share and settings dialogs opened from
+their menus with the focus kept and returned, and the side panel's tabs by
+arrow. Both specs import `scan` and the reasoned `EXCEPTIONS` from
+`e2e/support/axe.ts`, so there is one rulebook. The global administration is
+outside it, because the seeded accounts are ordinary users on purpose.
+
+### What only a person can check
+
+axe and Playwright cannot hear a screen reader. Before a release that changes
+one of these surfaces, a person walks them with NVDA on Firefox (Windows) or
+VoiceOver on Safari (macOS, iOS) and notes the combination tested:
+
+- landmarks: the navigation, the main area and the side panel are announced
+  as such, and the skip link lands in the main area
+- the page tree reads as a tree with level, position and expanded state
+- the editor announces headings, list items, task state and table cells, and a
+  block inserted by an agent elsewhere does not move the reading position
+- the command palette reads the active option as the arrows move
+- a dialog announces its title on opening and its description once
+- a refusal in a form is read with the field it belongs to
+- the AI chat announces that an answer is running and when it is finished,
+  without reading every streamed word
+- a picture with alt text reads it, a decorative one is skipped
+- presence and connection state are announced in words, not only in colour
+
+These are a checklist, not a claim of conformance: eXocortex aims at WCAG 2.2
+AA (`PRODUCT.md`) and does not state that it meets it.
 
 A section is shot alone on the page (`isolate-section.css` hides the others)
 and a phone frame as its own page at the size of its window, never as an

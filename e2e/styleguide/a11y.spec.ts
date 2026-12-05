@@ -1,5 +1,6 @@
-import AxeBuilder from '@axe-core/playwright';
-import { expect, type Page, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+
+import { scan } from '../support/axe';
 
 import { DESKTOP, NARROW, openFrame, openStyleguide } from './open';
 
@@ -13,68 +14,6 @@ import { DESKTOP, NARROW, openFrame, openStyleguide } from './open';
  * that looks hover-only). Neither replaces the manual rules in
  * docs/ui-system.md for composite widgets.
  */
-
-const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-
-/**
- * The known exceptions: a rule, the elements it skips, and why. Keep it short.
- * An entry here is a finding somebody decided to live with, not one that went
- * away, and the rule still runs everywhere else.
- */
-const EXCEPTIONS: readonly { rule: string; exclude: string; reason: string }[] = [
-  {
-    rule: 'scrollable-region-focusable',
-    exclude: '[data-slot="app-page"]',
-    // The page scroller. Chromium (since 130) and Firefox make a scroller
-    // without focusable content keyboard-focusable on their own; a tabIndex on
-    // AppPage would add a tab stop and a ring around the whole page on every
-    // screen, for browsers that already do it. Safari is the gap this accepts.
-    reason: 'page scroller, focusable by the browser',
-  },
-  {
-    rule: 'color-contrast',
-    exclude: '[data-transparency]',
-    // A pinned outline laid over the text and let through (issue #283) is a
-    // reader's own choice in their settings, off by default, and comes back
-    // to full contrast under the pointer and with the keyboard focus in it.
-    // Lowering it is what the setting is for.
-    reason: 'translucent outline over the text, chosen by the reader',
-  },
-];
-
-interface Finding {
-  rule: string;
-  impact: string | null | undefined;
-  help: string;
-  nodes: string[];
-}
-
-async function findings(builder: AxeBuilder): Promise<Finding[]> {
-  const result = await builder.analyze();
-  return result.violations.map((violation) => ({
-    rule: violation.id,
-    impact: violation.impact,
-    help: violation.help,
-    // Enough to find the element, not a page of markup.
-    nodes: violation.nodes
-      .slice(0, 5)
-      .map((node) => `${node.target.join(' ')}: ${node.failureSummary ?? ''}`),
-  }));
-}
-
-/** Every WCAG rule, then each excepted rule once more with its exclusion. */
-async function scan(page: Page): Promise<void> {
-  const excepted = EXCEPTIONS.map((exception) => exception.rule);
-  const all = await findings(new AxeBuilder({ page }).withTags(WCAG_TAGS).disableRules(excepted));
-  for (const exception of EXCEPTIONS) {
-    all.push(
-      ...(await findings(
-        new AxeBuilder({ page }).withRules([exception.rule]).exclude(exception.exclude),
-      )),
-    );
-  }
-  expect(all).toEqual([]);
-}
 
 test.describe('styleguide accessibility scan', () => {
   test('the whole page at desktop width', async ({ page }) => {

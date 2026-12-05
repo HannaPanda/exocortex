@@ -215,8 +215,11 @@ A red screenshot is a difference to review, not a verdict. Open the diff in
 `e2e/test-results` (from CI: `gh run download <run-id> -n styleguide-test-results`), then either fix the code or, when the change is meant, run
 `pnpm test:styleguide:update` and commit the new baselines on their own with the
 decision they record. Rewriting baselines to get a build green defeats the
-gate. An axe exception goes into `EXCEPTIONS` in `a11y.spec.ts` with its reason,
-scoped to the elements it covers; the rule keeps running everywhere else.
+gate. An axe exception goes into `EXCEPTIONS` in `e2e/support/axe.ts` with its
+reason, scoped to the elements it covers; the rule keeps running everywhere
+else. The same helper scans the real screens in `e2e/tests/accessibility.spec.ts`
+(issue #151), which runs with the rest of `pnpm test:e2e` against a deployment;
+one file alone is `cd e2e && npx playwright test tests/accessibility.spec.ts`.
 
 ### The Firefox WebSocket harness
 
