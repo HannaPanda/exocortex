@@ -11,12 +11,66 @@ built-in AI and an external MCP client (ADR-025). What a person can do in the
 UI, an agent can do over MCP, and `docs/capability-matrix.md` is generated from
 the source to prove it.
 
+![A page about a rainwater harvesting pilot open in the editor, with a highlighted goal box, collapsible headings and a task list; the page tree with projects, research notes, meetings and a task database is on the left.](docs/images/readme/page-editor.webp)
+
+<sub>Nested pages in the tree, one page open in the collaborative editor.</sub>
+
+**At a glance**
+
+- **Pages that link up.** Nested pages, real-time co-editing, `[[links]]`,
+  backlinks, transclusion, templates and Markdown in and out.
+- **Databases.** Table, board, gallery and calendar views over rows that are
+  ordinary pages, with relations, rollups, formulas and AI-filled columns.
+- **Search that finds the passage.** Full-text and semantic search fused into
+  one list, a command palette on `Ctrl + K`, saved searches and smart views.
+- **An assistant that works in the workspace.** The AI side panel reads and
+  writes pages through the same tool catalogue an external MCP client uses,
+  and an AI run's changes can be reviewed and taken back block by block.
+- **Delegated work.** Work items, human checkpoints, proposed changes,
+  automations and workflows for the jobs an agent does for you.
+- **Your own server.** One host running four application services beside
+  PostgreSQL, Redis and S3-compatible storage; source available under
+  PolyForm Noncommercial.
+
 What is deliberately still missing is listed under
 [Not built](#not-built).
 
+## A look around
+
+These are screenshots of the running application in a throwaway workspace
+filled with made-up English example pages. Parts of the interface are still
+German in every language, which the pictures show as it is (issue #98).
+
+![The task database shown as a board with the columns Backlog, In progress, Review and Done; each card carries a priority tag, a due date and an hour estimate.](docs/images/readme/database-board.webp)
+
+<sub>A database as a board, grouped by its status column. Every card is a page of its own.</sub>
+
+![The AI side panel next to the open page: the question "Which milestones of this pilot are still open, and which task is due next?" answered with the open milestones and a table of the next tasks read from the task database.](docs/images/readme/ai-panel.webp)
+
+<sub>The AI side panel answering about the open page. It looked up the task database with its tools on its own.</sub>
+
+![The knowledge map: the workspace's pages as glowing points on a dark background, joined by lines for references, similarity and the page tree, with a legend, a time slider and a field to ask the map a question.](docs/images/readme/knowledge-map.webp)
+
+<sub>The knowledge map: every page as a point, every reference as a line.</sub>
+
+![The command palette open over the page with the query "rain", listing matching pages with an excerpt of where each one matches, and the search backend named at the bottom.](docs/images/readme/command-palette.webp)
+
+<sub>The command palette searches pages, places and actions from anywhere with <code>Ctrl + K</code>.</sub>
+
+How the pictures are made, and how to make them again, is in
+[`docs/local-development.md`](docs/local-development.md#readme-screenshots).
+
+**Contents:** [What works today](#what-works-today) ·
+[Stack](#stack) · [Quick start](#quick-start) · [Commands](#commands) ·
+[Repository layout](#repository-layout) · [Documentation](#documentation) ·
+[Not built](#not-built) · [Licence](#licence)
+
 ## What works today
 
-**Workspace and pages**
+The complete list, grouped by area. Each entry names the issue or the
+architecture decision behind it, so the details are one search away.
+
+### Workspace and pages
 
 - email/password accounts, sessions, verification and password-reset mail;
   registration is invitation-only
@@ -94,7 +148,7 @@ What is deliberately still missing is listed under
   upload ticket rather than a third host (ADR-064), looks at a picture as
   pixels, and takes any file home through a one-time download ticket (ADR-088)
 
-**Structure**
+### Structure
 
 - Notion-style databases: a database is a page, its rows are pages (ADR-011),
   with typed properties and table, board, gallery and calendar views, inline
@@ -196,7 +250,7 @@ What is deliberately still missing is listed under
   text part, escapes everything a person or a model wrote, and takes its look
   from one mail theme; `pnpm --filter @exocortex/mail preview` shows them all
 
-**Search, AI and automation**
+### Search, AI and automation
 
 - PostgreSQL full-text search with trigram-tolerant titles and highlighted
   snippets, fused by reciprocal rank with `pgvector` nearest neighbours when
@@ -332,7 +386,7 @@ What is deliberately still missing is listed under
   both ways: a click in the PDF opens the source line, the caret marks its place
   on the page
 
-**Operating it**
+### Operating it
 
 - an admin area for settings, AI models, users, agent sessions and usage, with
   deployment-wide keys a workspace may override (ADR-023)
