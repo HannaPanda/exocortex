@@ -38,16 +38,17 @@ export interface CommandItem {
 function CommandItemBody({
   link,
   children,
+  ...props
 }: {
   link?: useRender.RenderProp<React.ComponentPropsWithRef<'a'>>;
   children: React.ReactNode;
-}) {
+} & Omit<React.ComponentPropsWithoutRef<'div'>, 'children'>) {
   return useRender({
     render: link ?? <div />,
     props: {
+      ...props,
       // The input keeps the focus, so the anchor must stay out of the tab order.
       tabIndex: -1,
-      className: 'flex min-w-0 flex-1 items-center gap-2 text-inherit no-underline',
       children,
     },
   });
@@ -117,6 +118,29 @@ export function CommandPalette({
     return [...map.entries()];
   }, [items]);
 
+  // Where the focus was before the palette opened. It is mostly opened by a
+  // shortcut rather than by a trigger, and without a trigger the dialog had
+  // nowhere to return the focus to: Escape left it on the body and the next
+  // Tab started at the top of the page again (issue #151). So the last focus
+  // outside the palette is remembered while it is closed.
+  const returnTo = React.useRef<HTMLElement | null>(null);
+  React.useEffect(() => {
+    if (open) return;
+    const remember = (): void => {
+      const element = document.activeElement;
+      if (!(element instanceof HTMLElement) || element === document.body) return;
+      if (element.closest('[data-command-palette]') !== null) return;
+      returnTo.current = element;
+    };
+    remember();
+    document.addEventListener('focusin', remember);
+    return () => document.removeEventListener('focusin', remember);
+  }, [open]);
+  const finalFocus = React.useCallback((): HTMLElement | true => {
+    const element = returnTo.current;
+    return element !== null && element.isConnected ? element : true;
+  }, []);
+
   const flat = groups.flatMap(([, groupItems]) => groupItems);
   const knownIndex = flat.findIndex((item) => item.id === activeId);
   const activeIndex = knownIndex === -1 ? 0 : knownIndex;
@@ -164,6 +188,8 @@ export function CommandPalette({
       <DialogContent
         className="top-24 max-w-xl translate-y-0 gap-0 overflow-hidden p-0"
         showCloseButton={false}
+        finalFocus={finalFocus}
+        data-command-palette=""
       >
         <DialogTitle className="exocortex-sr-only">{t('title')}</DialogTitle>
         <DialogDescription className="exocortex-sr-only">{t('description')}</DialogDescription>
@@ -227,27 +253,31 @@ export function CommandPalette({
                     const index = flat.indexOf(item);
                     const active = index === activeIndex;
                     return (
-                      <li
-                        key={item.id}
-                        id={`${listId}-${item.id}`}
-                        role="option"
-                        aria-selected={active}
-                        onMouseEnter={() => setActiveId(item.id)}
-                        // An item with an anchor is navigated by the anchor
-                        // itself; a second `onSelect` here would push the route
-                        // a second time and undo the modifier the click carried.
-                        onClick={item.link === undefined ? () => item.onSelect() : undefined}
-                        className={cn(
-                          'flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm',
-                          item.link === undefined ? 'cursor-default' : 'cursor-pointer',
-                          // The palette is driven by arrow keys, so the active row
-                          // has to be findable at a glance, not merely tinted.
-                          active
-                            ? 'bg-accent-strong font-medium text-foreground'
-                            : 'text-muted-foreground',
-                        )}
-                      >
-                        <CommandItemBody link={item.link}>
+                      // The option is the row's own element, the anchor when
+                      // it has one: an anchor inside an option is a control
+                      // inside a control (issue #151), which a screen reader
+                      // can land on apart from the option it belongs to.
+                      <li key={item.id} role="presentation">
+                        <CommandItemBody
+                          link={item.link}
+                          id={`${listId}-${item.id}`}
+                          role="option"
+                          aria-selected={active}
+                          onMouseEnter={() => setActiveId(item.id)}
+                          // An item with an anchor is navigated by the anchor
+                          // itself; a second `onSelect` here would push the route
+                          // a second time and undo the modifier the click carried.
+                          onClick={item.link === undefined ? () => item.onSelect() : undefined}
+                          className={cn(
+                            'flex min-w-0 items-center gap-2 rounded-sm px-2 py-1.5 text-sm no-underline',
+                            item.link === undefined ? 'cursor-default' : 'cursor-pointer',
+                            // The palette is driven by arrow keys, so the active row
+                            // has to be findable at a glance, not merely tinted.
+                            active
+                              ? 'bg-accent-strong font-medium text-foreground'
+                              : 'text-muted-foreground',
+                          )}
+                        >
                           {item.icon}
                           <span className="min-w-0 flex-1 truncate">{item.label}</span>
                           {item.hint !== undefined ? (
