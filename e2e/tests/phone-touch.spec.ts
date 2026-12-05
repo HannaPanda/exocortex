@@ -172,3 +172,122 @@ test('the search keeps its save button inside the page margin', async ({ page })
   // The page keeps a margin of 1.5rem on either side.
   expect(box.x + box.width).toBeLessThanOrEqual(360 - 16);
 });
+
+/** The `data-testid` of the control a tap at this point lands on. */
+async function hitAt(page: Page, x: number, y: number): Promise<string | undefined> {
+  return page.evaluate(
+    ([atX, atY]) => {
+      const browser = globalThis as unknown as HitTesting;
+      return browser.document.elementFromPoint(atX, atY)?.closest('[data-testid]')?.dataset.testid;
+    },
+    [x, y] as const,
+  );
+}
+
+async function boxOf(
+  control: Locator,
+): Promise<{ x: number; y: number; width: number; height: number }> {
+  await expect(control).toBeVisible({ timeout: 30_000 });
+  return (await control.boundingBox())!;
+}
+
+/** Pages this file created, archived again however a test ended. */
+const pages: string[] = [];
+
+test.afterEach(async ({ request, baseURL }) => {
+  for (const id of pages.splice(0)) {
+    await request.post(`/api/documents/${id}/archive`, { headers: { origin: baseURL as string } });
+  }
+});
+
+test('the page tree, the path and the context tabs answer a finger', async ({ page, baseURL }) => {
+  await page.goto('/arbeitsbereich');
+  await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+  const workspaceId = workspaceIdFrom(page);
+  const create = async (data: Record<string, unknown>): Promise<string> => {
+    const response = await page.request.post(`/api/workspaces/${workspaceId}/documents`, {
+      headers: { origin: baseURL as string },
+      data: { type: 'PAGE', ...data },
+    });
+    expect(response.ok(), await response.text()).toBe(true);
+    return ((await response.json()) as { id: string }).id;
+  };
+  const parentId = await create({ title: `Handy-Baum ${Date.now().toString(36)}` });
+  pages.push(parentId);
+  const childId = await create({ title: 'Unterseite', parentId });
+
+  await page.goto(`/arbeitsbereich/${workspaceId}/seite/${childId}`);
+  await waitForCollaboration(page);
+
+  // The path: every step is as tall as its bar and at least 44 px wide.
+  const step = await boxOf(page.getByTestId('breadcrumb-workspace'));
+  expect(step.height).toBeGreaterThanOrEqual(44);
+  expect(step.width).toBeGreaterThanOrEqual(44);
+
+  // The tree: only the chevron and the ⋯, each answering 44 px of the row.
+  await page.getByTestId('toggle-sidebar').tap();
+  const row = await boxOf(page.getByTestId(`tree-item-${parentId}`));
+  await expect(page.getByTestId(`tree-create-child-${parentId}`)).toBeHidden();
+  const middle = row.y + row.height / 2;
+  const toggle = await boxOf(page.getByTestId(`tree-toggle-${parentId}`));
+  const actions = await boxOf(page.getByTestId(`tree-actions-${parentId}`));
+  expect(await hitAt(page, toggle.x - 18, middle)).toBe(`tree-toggle-${parentId}`);
+  expect(await hitAt(page, toggle.x + toggle.width + 2, middle)).toBe(`tree-toggle-${parentId}`);
+  expect(await hitAt(page, actions.x - 18, middle)).toBe(`tree-actions-${parentId}`);
+  // The symbol opens the page, like the rest of the row.
+  const icon = await boxOf(page.getByTestId(`tree-icon-${parentId}`));
+  expect(await hitAt(page, icon.x + icon.width / 2, middle)).toBe(`tree-link-${parentId}`);
+  // "Symbol ändern" and "Unterseite" are in the row's menu.
+  await page.getByTestId(`tree-actions-${parentId}`).tap();
+  await expect(page.getByTestId(`tree-change-icon-${parentId}`)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+
+  // The context panel's tabs are really 44 px tall.
+  await page.getByTestId('toggle-context').tap();
+  const tab = await boxOf(page.getByTestId('context-tab-ai'));
+  expect(tab.height).toBeGreaterThanOrEqual(44);
+
+  // The chat's small controls hear a finger over 44 px as well.
+  const chip = page.getByTestId('ai-context-remove').or(page.getByTestId('ai-context-add'));
+  const control = await boxOf(chip);
+  const testId = await chip.getAttribute('data-testid');
+  const centreX = control.x + control.width / 2;
+  const centreY = control.y + control.height / 2;
+  for (const y of [centreY - 21, centreY + 21]) {
+    expect(await hitAt(page, centreX, y), `${testId} answers at y = ${Math.round(y)}`).toBe(testId);
+  }
+});
+
+test('a database view answers a finger at its tabs and column edges', async ({ page, baseURL }) => {
+  await page.goto('/arbeitsbereich');
+  await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+  const workspaceId = workspaceIdFrom(page);
+  const origin = baseURL as string;
+  const response = await page.request.post(`/api/workspaces/${workspaceId}/documents`, {
+    headers: { origin },
+    data: { title: `Handy-Datenbank ${Date.now().toString(36)}`, type: 'COLLECTION' },
+  });
+  expect(response.ok(), await response.text()).toBe(true);
+  const { id: databaseId } = (await response.json()) as { id: string };
+  pages.push(databaseId);
+  const view = await page.request.post(`/api/documents/${databaseId}/views`, {
+    headers: { origin },
+    data: { type: 'TABLE', name: 'Tabelle' },
+  });
+  expect(view.ok(), await view.text()).toBe(true);
+  const { id: viewId } = (await view.json()) as { id: string };
+
+  await page.goto(`/arbeitsbereich/${workspaceId}/seite/${databaseId}`);
+  const tab = await boxOf(page.getByTestId(`view-tab-${viewId}`));
+  expect(tab.height).toBeGreaterThanOrEqual(44);
+  const head = await boxOf(page.getByTestId('title-column-menu'));
+  expect(head.height).toBeGreaterThanOrEqual(44);
+
+  // The width handle hears 44 px before the column's edge, and the column's
+  // menu keeps its whole name, ⋮ included.
+  const handle = await boxOf(page.getByTestId('column-resize'));
+  const middle = handle.y + handle.height / 2;
+  expect(await hitAt(page, handle.x + handle.width - 43, middle)).toBe('column-resize');
+  expect(await hitAt(page, head.x + head.width - 2, middle)).toBe('title-column-menu');
+});

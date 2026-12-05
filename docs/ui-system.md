@@ -470,7 +470,10 @@ pointer-coarse:opacity-100`, never `invisible`: `visibility: hidden` takes the
   the close button of `Sheet` and `Dialog` carry `exocortex-touch-target`: on a
   coarse pointer an invisible box of at least 2.75rem, centred on the control,
   answers the tap, while the control keeps its drawn size (issue #354). A
-  small control of your own that a finger has to hit takes the same class
+  small control of your own that a finger has to hit takes the same class.
+  When the box would cover a neighbour (a tab above a panel, a row in a
+  dense list), grow the control itself with `pointer-coarse:min-h-11`, or
+  hide what is also in a menu, as the page tree does
 - **a composite widget hands out one tab stop.** The page tree is a WAI-ARIA
   `tree`: `role="tree"` on the list, `role="treeitem"` on each `<li>` (which is
   what owns the nested `role="group"`), one item with `tabIndex={0}` and the

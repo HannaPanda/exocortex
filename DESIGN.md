@@ -785,6 +785,14 @@ still drawn at its own size: `exocortex-touch-target` puts an invisible box of
 that size centred on it (issue #354). The control does not grow, because six
 44 px buttons do not fit a 360 px top bar beside the workspace name; the area
 that hears the finger does. A pointer at a desk never sees the difference.
+Where an invisible box would reach over a neighbour, the control grows for
+real instead: a tab in a row (`TabsList`, a database's view tabs), a column
+header and every step of the page path are 44 px tall on a touch screen. The
+page tree keeps its 28 px rows and shows only the chevron and the ⋯ there,
+each answering over 44 px of the row's width; the symbol becomes part of the
+link and "new sub-page" lives in the row's menu. A column's width handle keeps
+the 44 px before the column's edge to itself, because the next sticky header is
+painted over anything reaching across.
 
 ### Focus
 
