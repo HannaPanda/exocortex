@@ -235,6 +235,46 @@ Redis or bucket. Run it after a change to `collaboration-connection.ts`,
 `e2e/firefox-harness/README.md` has the scenarios, the variants (negative
 control, several tabs, a lowered WebSocket cap) and how to read the results.
 
+### README screenshots
+
+The pictures in `README.md` come from the running application, never from a
+mock-up, and are made by `e2e/readme/screenshots.spec.ts` through its own
+config (issue #190). It is not part of any gate: run it by hand when the
+interface has moved on far enough that the pictures no longer show it.
+
+1. Hand out a throwaway account on `@exocortex.test` with a neutral name and an
+   empty workspace. The script refuses any other domain, so it can never sign
+   in as a real person or fill a real workspace:
+
+   ```bash
+   pnpm db:provision-user --email readme-demo@exocortex.test \
+     --name "Demo User" --workspace "Field Notes"
+   ```
+
+2. Take the pictures (against `E2E_BASE_URL`, default `https://exocortex.app`).
+   The script fills the workspace with made-up English pages, links and a task
+   database, then writes five WebP files of 1600 × 1000 pixels into
+   `docs/images/readme/`. The AI picture costs one real run of the default
+   model; `README_DEMO_AI=0` leaves it out.
+
+   ```bash
+   cd e2e
+   README_DEMO_EMAIL=readme-demo@exocortex.test README_DEMO_PASSWORD=<printed> \
+     npx playwright test -c readme.config.ts
+   ```
+
+3. Look at every picture before committing it: no real name, address, avatar,
+   token, host name or file may be in it. The AI answer is new on every run,
+   so read it too.
+
+4. Remove the account and its workspace again. Both are test data by their
+   domain; `--older-than 0` lifts the sweep's two-hour grace, so run it only
+   while no test suite is running:
+
+   ```bash
+   pnpm --filter @exocortex/api test-data:prune -- --older-than 0
+   ```
+
 ### Which half a test belongs in
 
 The file name decides, and the test-split gate

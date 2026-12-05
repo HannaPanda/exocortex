@@ -7,8 +7,10 @@
   "include": [
     "tests/**/*.ts",
     "styleguide/**/*.ts",
+    "readme/**/*.ts",
     "playwright.config.ts",
     "styleguide.config.ts",
+    "readme.config.ts",
     "support/**/*.ts"
   ]
 }
