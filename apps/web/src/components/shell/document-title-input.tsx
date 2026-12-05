@@ -92,7 +92,12 @@ export function DocumentTitleInput({
         onKeyDown={(event) => {
           if (event.key === 'Enter') {
             event.preventDefault();
-            event.currentTarget.blur();
+            const title = event.currentTarget;
+            title.blur();
+            // The keyboard goes on into the page's own text, not back to the
+            // top of the document (issue #151): a blur alone left the focus on
+            // the body, and the next Tab started again at the skip link.
+            editorAfter(title)?.focus();
           }
         }}
         className={cn(
@@ -110,4 +115,17 @@ export function DocumentTitleInput({
       </span>
     </div>
   );
+}
+
+/**
+ * The editable text belonging to this title: the nearest one found walking up
+ * from the field, so a row opened beside a page finds its own text and not the
+ * page's. A database has none, and then the focus simply leaves the field.
+ */
+function editorAfter(title: HTMLElement): HTMLElement | null {
+  for (let scope = title.parentElement; scope !== null; scope = scope.parentElement) {
+    const editor = scope.querySelector<HTMLElement>('.ProseMirror[contenteditable="true"]');
+    if (editor !== null) return editor;
+  }
+  return null;
 }
