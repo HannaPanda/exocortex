@@ -1,6 +1,7 @@
 import {
   AI_RUN_HEARTBEAT_STALE_MS,
   type AiRunDiagnosis,
+  aiRunRecipient,
   type QUEUE_NAMES,
   type Settings,
 } from '@exocortex/contracts';
@@ -102,6 +103,9 @@ async function handleRunningRun(input: {
         detail: null,
         detailKey: null,
         detailArgs: null,
+        // A fixed English line and no text of the run's, so the room may hear it
+        // (issue #357).
+        recipientUserId: null,
       },
     });
   }
@@ -169,6 +173,7 @@ export async function refuseRun(input: {
       detail,
       detailKey: diagnosis?.key ?? null,
       detailArgs,
+      recipientUserId: aiRunRecipient(run),
     },
   });
   logger.warn('AI run refused before it started', {

@@ -12,6 +12,7 @@ import {
   type AiMessage,
   type AiRunDiagnosis,
   type AiRunIncompleteTurnArgs,
+  aiRunRecipient,
   type AiUsage,
 } from '@exocortex/contracts';
 import { type Prisma } from '@exocortex/database';
@@ -436,6 +437,7 @@ class RunExecution {
                 status: 'running',
                 delta: event.text,
                 sequence: this.sequence,
+                recipientUserId: aiRunRecipient(run),
               },
             });
             break;

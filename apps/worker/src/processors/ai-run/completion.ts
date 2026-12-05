@@ -1,5 +1,5 @@
 import { estimateMessageTokens } from '@exocortex/ai';
-import { type AiUsage, type QUEUE_NAMES } from '@exocortex/contracts';
+import { aiRunRecipient, type AiUsage, type QUEUE_NAMES } from '@exocortex/contracts';
 import { type AiRun, Prisma, type PrismaClient } from '@exocortex/database';
 import { type JobContext, type RedisEventBus } from '@exocortex/queue';
 
@@ -172,6 +172,7 @@ export async function writeFailure(input: {
       detail,
       detailKey: diagnosis?.key ?? null,
       detailArgs,
+      recipientUserId: aiRunRecipient(run),
     },
   });
   logger.warn('AI run failed', { runId: run.id, code: failure.code });
@@ -240,7 +241,13 @@ export async function writeSuccess(input: {
     workspaceId: run.workspaceId,
     correlationId: payload.correlationId,
     emittedAt: new Date().toISOString(),
-    payload: { runId: run.id, status: 'completed', text: outcome.text, usage: outcome.usage },
+    payload: {
+      runId: run.id,
+      status: 'completed',
+      text: outcome.text,
+      usage: outcome.usage,
+      recipientUserId: aiRunRecipient(run),
+    },
   });
 
   await reportProgress(100, 'done');

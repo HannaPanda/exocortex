@@ -236,6 +236,9 @@ function startCoreWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger
             detail: null,
             detailKey: null,
             detailArgs: null,
+            // A fixed English line and no text of the run's, so the room may hear it
+            // (issue #357).
+            recipientUserId: null,
           },
         });
       }

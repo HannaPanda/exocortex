@@ -32,6 +32,8 @@ import { RedisEventBus, RedisRevocationBus } from '@exocortex/queue';
 import { AuthService } from '../auth/auth.service';
 import { API_ENV, LOGGER } from '../common/logger.provider';
 
+import { splitRunEvent } from './run-event-privacy';
+
 interface SocketData {
   userId?: string;
   /**
@@ -207,6 +209,20 @@ export class RealtimeGateway
   private broadcastLocally(event: ApplicationEvent): void {
     if (event.type === 'ai.run.reasoning') {
       this.deliverToRecipient(event, event.payload.recipientUserId);
+      return;
+    }
+    // A requester-only run's text goes to its requester; the room hears that
+    // it is alive and when it ends, without the words (issue #357).
+    const split = splitRunEvent(event);
+    if (split !== null) {
+      this.deliverToRecipient(event, split.recipientUserId);
+      const own = [...(this.socketsByUser.get(split.recipientUserId) ?? [])].map(
+        (socket) => socket.id,
+      );
+      this.server
+        ?.to(workspaceRoom(event.workspaceId))
+        .except(own)
+        .emit(REALTIME_EVENT_NAME, split.forRoom);
       return;
     }
     this.server?.to(workspaceRoom(event.workspaceId)).emit(REALTIME_EVENT_NAME, event);

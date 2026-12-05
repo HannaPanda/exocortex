@@ -232,6 +232,9 @@ export const reapStaleAiRuns: MaintenanceTask = async (context) => {
         detail: null,
         detailKey: null,
         detailArgs: null,
+        // A fixed English line and no text of the run's, so the room may hear it
+        // (issue #357).
+        recipientUserId: null,
       },
     });
     reaped += 1;

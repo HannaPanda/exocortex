@@ -171,6 +171,14 @@ export const aiRunProgressPayloadSchema = z.object({
   delta: z.string().default(''),
   /** Monotonic sequence number so clients can detect gaps. */
   sequence: z.number().int().nonnegative(),
+  /**
+   * The person a requester-only run belongs to (issue #357,
+   * `aiRunIsRequesterOnly`), or `null` for a run the workspace shares. Set,
+   * the gateway hands this event whole to that person's sockets alone and the
+   * rest of the room a copy without its text, which is all the "AI works
+   * here" hint needs (ADR-094).
+   */
+  recipientUserId: idSchema.nullable().default(null),
 });
 
 export const aiRunCompletedPayloadSchema = z.object({
@@ -178,6 +186,8 @@ export const aiRunCompletedPayloadSchema = z.object({
   status: aiRunStatusSchema,
   text: z.string(),
   usage: aiUsageSchema.nullable(),
+  /** As on `ai.run.progress` (issue #357). */
+  recipientUserId: idSchema.nullable().default(null),
 });
 
 export const aiRunFailedPayloadSchema = z.object({
@@ -198,6 +208,8 @@ export const aiRunFailedPayloadSchema = z.object({
    */
   detailKey: z.string().nullable(),
   detailArgs: aiRunDiagnosisArgsSchema.nullable(),
+  /** As on `ai.run.progress` (issue #357). */
+  recipientUserId: idSchema.nullable().default(null),
 });
 
 export const aiConversationCompactedPayloadSchema = z.object({
