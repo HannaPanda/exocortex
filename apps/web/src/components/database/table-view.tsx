@@ -243,7 +243,7 @@ export function TableView({
           <TableHeader>
             <TableRow className="hover:bg-transparent">
               <TableHead
-                className={cn('group/head sticky top-0 left-0 z-30 bg-background', CELL_LINES)}
+                className={headClass('left-0 z-30', readOnly)}
                 {...{ [COLUMN_KEY_ATTRIBUTE]: DATABASE_TITLE_COLUMN_KEY }}
               >
                 <div className="flex items-center justify-between gap-1">
@@ -282,7 +282,7 @@ export function TableView({
               {columns.map((property) => (
                 <TableHead
                   key={property.id}
-                  className={cn('group/head sticky top-0 z-20 bg-background', CELL_LINES)}
+                  className={headClass('z-20', readOnly)}
                   {...{ [COLUMN_KEY_ATTRIBUTE]: property.id }}
                 >
                   <div className="flex items-center justify-between gap-1">
@@ -555,6 +555,22 @@ interface ColumnResizeHandleProps {
  * limits); Enter, the key a button answers to, fits the column, as a
  * double-click does.
  */
+/**
+ * On a touch screen a column header keeps the 44 px before its edge free for
+ * the width handle's finger box, so a tap there resizes and a tap on the
+ * name, ⋮ included, still opens the column menu (issue #354).
+ */
+const HEAD_TOUCH_ROOM = 'pointer-coarse:pr-11';
+
+function headClass(layer: string, readOnly: boolean): string {
+  return cn(
+    'group/head sticky top-0 bg-background',
+    layer,
+    CELL_LINES,
+    readOnly ? null : HEAD_TOUCH_ROOM,
+  );
+}
+
 function ColumnResizeHandle({
   width,
   label,
@@ -576,6 +592,11 @@ function ColumnResizeHandle({
         'absolute inset-y-0 -right-px z-10 w-1.5 cursor-col-resize touch-none rounded-full',
         'opacity-0 transition-opacity hover:bg-primary focus-visible:opacity-100 group-hover/head:opacity-100',
         'hover:opacity-100 pointer-coarse:w-3 pointer-coarse:bg-border pointer-coarse:opacity-100',
+        // A finger needs 44 px (the Finger Rule, issue #354). The box reaches
+        // only to the left, into the strip `HEAD_TOUCH_ROOM` keeps free: the
+        // next column's header is sticky too and is painted over anything
+        // reaching across the line, so a box centred on it would answer half.
+        'pointer-coarse:after:absolute pointer-coarse:after:inset-y-0 pointer-coarse:after:-left-8 pointer-coarse:after:right-0',
       )}
       onPointerDown={(event) => {
         event.preventDefault();

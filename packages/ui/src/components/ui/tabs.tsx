@@ -48,6 +48,10 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
         // row is free to be two lines high, and truncating there would hide
         // the end of "Struktur, Ablage und Vorlagen" for no gain.
         'data-[orientation=horizontal]:truncate',
+        // A finger needs 44 px (the Finger Rule, issue #354). An invisible box
+        // would reach over whatever sits under the list, so on a touch screen
+        // a tab in a row is really that tall.
+        'pointer-coarse:data-[orientation=horizontal]:min-h-11',
         // Not `text-muted-foreground`: on the `bg-muted` track that measures
         // 3.9:1 and fails AA (axe, issue #127). Foreground at 90 % clears 4.5:1
         // and still a clear step below the selected tab.

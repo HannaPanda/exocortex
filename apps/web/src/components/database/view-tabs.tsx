@@ -175,6 +175,8 @@ export function ViewTabs({
                     onClick={() => onSelect(view.id)}
                     className={cn(
                       'flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-accent',
+                      // A finger needs 44 px (the Finger Rule, issue #354).
+                      'pointer-coarse:min-h-11',
                       view.id === activeViewId && 'bg-accent-strong text-foreground',
                     )}
                   >

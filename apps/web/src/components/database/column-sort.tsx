@@ -130,7 +130,7 @@ export function TitleColumnHeader({
         render={
           <button
             type="button"
-            className="flex min-w-0 flex-1 items-center justify-between gap-1 rounded-sm px-1 py-0.5 hover:bg-accent"
+            className="flex min-w-0 flex-1 items-center justify-between gap-1 rounded-sm px-1 py-0.5 hover:bg-accent pointer-coarse:min-h-11"
             data-testid="title-column-menu"
           >
             <span className="flex min-w-0 items-center gap-1">
