@@ -1084,7 +1084,14 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   that page. `sourceAttachmentId` changes a readable picture instead (read
   as the person, sent beside the words; a refusing model is
   `edit_unsupported`). `POST /api/attachments/:id/copy`
-  (`exo_attachment_copy`) puts a chat picture onto a page. Full list:
+  (`exo_attachment_copy`) puts a chat picture onto a page.
+- ADR-107: a file's text is foreign on every path that shows it. A search
+  snippet, a saved query's hit and a related page's opening carry
+  `snippetAttachmentTrust`: `null` when every fragment stands in the page's
+  own text, otherwise the reader's trust of the page's files, combined. A
+  tool reports it per answer as `ToolResult.untrustedOrigin`, read from that
+  field and never from the text, and the tool runner fences and marks it like
+  `untrustedOutput`, an own screened file excepted (ADR-096). Full list:
   `docs/adr/`.
 
 ## How to extend the system

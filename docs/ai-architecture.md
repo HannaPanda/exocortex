@@ -871,9 +871,14 @@ the single funnel every tool call of the built-in loop passes through.
 
 What counts as foreign is declared per tool, as `untrustedOutput` on the
 catalogue entry (`packages/mcp-tools/src/tool.ts`): today
-`exo_attachment_read_text`, `exo_web_search` and `exo_web_fetch`. The search
+`exo_attachment_read_text`, `exo_web_search` and `exo_web_fetch`. A search
 result counts as much as the page does -- a title and a snippet are written by
-whoever owns the page. The vision preprocessor is the one path that
+whoever owns the page -- unless the snippet is a stretch of one of the page's
+files, which the search projection carries behind the page's text (ADR-050).
+Then the API says so in `snippetAttachmentTrust`, and `exo_search`, the saved
+query tools and `exo_page_related` report it per answer as
+`ToolResult.untrustedOrigin`, which the runner fences and marks exactly like
+`untrustedOutput` (ADR-107). The vision preprocessor is the one path that
 bypasses the tool loop: it describes images out of an uploaded file before the
 first turn, so `ai-run.ts` notes the origin on the runner directly and
 `page-pictures.ts` fences the description.
