@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-336 routes are reachable from at least one client; 201 from all three.
+337 routes are reachable from at least one client; 201 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -354,6 +354,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/workspaces/:x/research/search` | · | ✓ | ✓ | `exo_web_search` |
 | `POST /api/workspaces/:x/saved-queries` | ✓ | ✓ | ✓ | `exo_saved_query_create` |
 | `POST /api/workspaces/:x/saved-queries/preview` | ✓ | ✓ | ✓ | `exo_saved_query_preview` |
+| `POST /api/workspaces/:x/search/answer` | ✓ | · | ✓ | `exo_search_answer` |
 | `POST /api/workspaces/:x/templates` | ✓ | ✓ | ✓ | `exo_template_create` |
 | `POST /api/workspaces/:x/trash/delete` | ✓ | · | · | — |
 | `POST /api/workspaces/:x/trash/deletion-preview` | ✓ | · | · | — |
@@ -363,7 +364,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-80 of them. Each is covered by a documented exemption; the reasons
+81 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -443,6 +444,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/workspaces/:x/eval-runs` (reachable from MCP)
 - `POST /api/workspaces/:x/mcp-servers`
 - `POST /api/workspaces/:x/mcp-servers/:x/check`
+- `POST /api/workspaces/:x/search/answer` (reachable from MCP)
 - `POST /api/workspaces/:x/trash/delete`
 - `POST /api/workspaces/:x/trash/deletion-preview`
 - `PUT /api/workspaces/:x/credentials/:x`
@@ -475,6 +477,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_eval_run_start` — mcp: An eval measures the built-in AI (issue #146, ADR-074). A run that could start paid runs of itself would be grading or funding itself; the API refuses every eval write from a run's service token for the same reason.
 - `exo_eval_suite_import` — mcp: An eval measures the built-in AI (issue #146, ADR-074). A run that could replace the cases it is measured by would be grading or funding itself; the API refuses every eval write from a run's service token for the same reason.
 - `exo_page_delete` — mcp: The one operation no snapshot brings back. The built-in AI's loop has no confirmation gate -- it is governed by `ai.mutatingToolsEnabled`, one decision for every write there is -- so this stays with the surfaces that ask twice (`packages/mcp-tools/src/confirm.ts`).
+- `exo_search_answer` — mcp: The search area's short AI answer (issue #298) asks a model to read passages and answer. A run of the built-in AI is that model already: it reads the same passages through exo_context_compile, and a second model call would pay twice for the same reading.
 - `exo_tool_execute` — mcp: The spike's single dispatcher (issue #256), kept callable but unlisted for ChatGPT connectors that cached their tool list before issue #265; it is `exo_tool_write` under its old name, with the same checks. Same reason as the pair: nothing to reach indirectly on any other surface.
 - `exo_tool_read` — mcp: Runs a reading tool `exo_tool_search` found, through the connection's own dispatcher, and only what passes the criteria of `packages/mcp-tools/src/compact-executable.ts` (issue #265). Same reason as the search: a surface that lists everything has nothing to reach indirectly, and the built-in loop calls an opened tool directly. It reaches no route of its own; every call is the target tool's.
 - `exo_tool_search` — mcp: Finds tools the connection was not listed (issue #256). Only `/api/mcp/compact` is listed less than its surface, because ChatGPT refuses the whole catalogue; the full MCP endpoint and stdio list everything and have nothing to find, and the built-in loop opens a missing domain with `exo_toolbox`. It reaches no route and is built per connection, never put in the catalogue.

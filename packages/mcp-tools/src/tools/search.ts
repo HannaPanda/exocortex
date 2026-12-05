@@ -4,6 +4,8 @@ import {
   CONTEXT_MAX_CHARS,
   contextCompileResponseSchema,
   idSchema,
+  type SearchAnswerFailure,
+  searchAnswerResponseSchema,
   searchRequestSchema,
   searchResponseSchema,
   type SearchResult,
@@ -28,7 +30,10 @@ export const searchTool: AnyToolDefinition = defineTool({
     'Treffer den Anhang mit attachmentId; dessen Text liest exo_attachment_read_text. ' +
     'Eine Suche zeigt nur Treffer zum Begriff, nie die ' +
     'Struktur: was unter einer Seite hängt, beantwortet exo_page_tree mit deren parentId. ' +
-    'Frühere KI-Unterhaltungen durchsucht exo_chat_search, nicht diese Suche.',
+    'Frühere KI-Unterhaltungen durchsucht exo_chat_search, nicht diese Suche. Nur im Titel ' +
+    'suchen, nach Ersteller, unterhalb einer Seite, nach Zeitraum filtern oder anders sortieren ' +
+    '(neueste, zuletzt bearbeitet) kann exo_saved_query_preview, dieselbe Abfrage wie die große ' +
+    'Suche der Oberfläche.',
   inputSchema: searchInputSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'core',
@@ -174,4 +179,55 @@ export const contextCompileTool: AnyToolDefinition = defineTool({
   },
 });
 
-export const SEARCH_TOOLS: readonly AnyToolDefinition[] = [searchTool, contextCompileTool];
+const SEARCH_ANSWER_FAILURE: Record<SearchAnswerFailure, string> = {
+  nothing_found: 'Keine Seite passt zu der Frage; es wurde kein Modell gefragt.',
+  ai_unavailable: 'Die KI ist für diesen Arbeitsbereich ausgeschaltet oder ohne Modell.',
+  provider_failed: 'Das Modell hat nicht oder leer geantwortet.',
+  key_unreadable: 'Der eigene KI-Schlüssel des Arbeitsbereichs ist nicht lesbar.',
+  timed_out: 'Die Antwort kam nicht rechtzeitig.',
+};
+
+/**
+ * The search area's short AI answer (issue #298), for an external agent that
+ * wants what the person sees beside their hits. Not on the built-in AI's
+ * surface: a run is itself the model, and asking a second one to summarise
+ * what `exo_context_compile` hands it would pay twice for the same reading.
+ */
+export const searchAnswerTool: AnyToolDefinition = defineTool({
+  name: 'exo_search_answer',
+  description:
+    'Die KI-Kurzantwort der großen Suche: ein kleines Modell beantwortet die Frage in zwei bis ' +
+    'vier Sätzen aus den passenden Abschnitten der Seiten eines Arbeitsbereichs, mit Belegen ' +
+    '[n] und den gelesenen Seiten (documentId). Liest nur Seitentext, keine Anhänge. Kostet ' +
+    'einen KI-Aufruf auf dem Schlüssel des Arbeitsbereichs und zählt in der Nutzung. Wer selbst ' +
+    'ein Modell ist, nimmt meist besser exo_context_compile und liest die Abschnitte selbst.',
+  inputSchema: z.object({
+    workspaceId: idSchema,
+    q: z.string().trim().min(1).max(200).describe('Die Frage oder die Suchwörter.'),
+  }),
+  surfaces: ['mcp'],
+  domain: 'core',
+  mutating: false,
+  async execute(client, input) {
+    const result = await client.request({
+      method: 'POST',
+      path: `/api/workspaces/${input.workspaceId}/search/answer`,
+      body: { q: input.q },
+      responseSchema: searchAnswerResponseSchema,
+    });
+    const { answer } = result;
+    if (answer.outcome === 'failed') {
+      return { text: `Keine Kurzantwort: ${SEARCH_ANSWER_FAILURE[answer.reason]}`, data: result };
+    }
+    const sources = answer.sources
+      .map((source) => `[${source.number}] ${source.title} (id: ${source.documentId})`)
+      .join('\n');
+    return { text: `${answer.text}\n\nGelesen:\n${sources}`, data: result };
+  },
+});
+
+export const SEARCH_TOOLS: readonly AnyToolDefinition[] = [
+  searchTool,
+  contextCompileTool,
+  searchAnswerTool,
+];

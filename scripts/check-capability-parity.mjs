@@ -65,6 +65,11 @@ const MATRIX_PATH = join(repoRoot, 'docs/capability-matrix.md');
  */
 const SURFACE_EXEMPT = [
   {
+    tool: 'exo_search_answer',
+    reason:
+      "The search area's short AI answer (issue #298) asks a model to read passages and answer. A run of the built-in AI is that model already: it reads the same passages through exo_context_compile, and a second model call would pay twice for the same reading.",
+  },
+  {
     tool: 'exo_eval_case_create',
     reason:
       "An eval measures the built-in AI (issue #146, ADR-074). A run that could write the cases it is measured by would be grading or funding itself; the API refuses every eval write from a run's service token for the same reason.",
