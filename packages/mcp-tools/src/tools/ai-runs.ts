@@ -93,7 +93,9 @@ export const aiRunGetTool: AnyToolDefinition = defineTool({
   description:
     'Liest den Zustand eines KI-Laufs: Status, Modell, Startzeit, letztes Lebenszeichen ' +
     '(heartbeatAt), Werkzeugrunden, Fehlercode und die bisher erzeugte Antwort. Damit lässt ' +
-    'sich unterscheiden, ob ein Lauf noch arbeitet oder längst beendet ist.',
+    'sich unterscheiden, ob ein Lauf noch arbeitet oder längst beendet ist. Ein Lauf aus ' +
+    'einem Chat gehört der Person, die gefragt hat; für alle anderen gibt es ihn nicht ' +
+    '(not_found). Läufe von Aufträgen, Evals und KI-Spalten sieht jedes Mitglied.',
   inputSchema: z.object({ runId: idSchema }),
   surfaces: ['mcp'],
   domain: 'chats',

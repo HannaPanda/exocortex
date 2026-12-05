@@ -16,6 +16,45 @@ export const aiRunStatusSchema = z.enum([
 export type AiRunStatus = z.infer<typeof aiRunStatusSchema>;
 
 /**
+ * Whether a run belongs to the person who asked rather than to its workspace
+ * (issue #357).
+ *
+ * A chat is its owner's alone, so a run started from one is too: its status,
+ * answer and controls reach the requester and nobody else, an admin included,
+ * and its live text travels only to them (like the reasoning, ADR-087). The
+ * same holds for what else only a person asks for: a run without a
+ * conversation from the old panel, a picture, a suggestion.
+ *
+ * Three kinds of run stay with the workspace, because the thing they serve is
+ * shared: a work item's run (the item, its result and its checkpoints are read
+ * by every member, ADR-066), an eval attempt's run (an eval is the
+ * workspace's measurement, ADR-074) and a column fill (a batch over a shared
+ * database, ADR-099). A workflow's agent node is a work item, so it is shared
+ * through the first.
+ */
+export function aiRunIsRequesterOnly(run: {
+  kind: string;
+  workItemId: string | null;
+  evalAttemptId: string | null;
+}): boolean {
+  return run.workItemId === null && run.evalAttemptId === null && run.kind !== 'FILL';
+}
+
+/**
+ * Whom a run's live text is addressed to: its requester when the run is
+ * theirs alone, `null` when the workspace shares it (issue #357). What the
+ * worker writes into `recipientUserId` on every event that carries text.
+ */
+export function aiRunRecipient(run: {
+  kind: string;
+  workItemId: string | null;
+  evalAttemptId: string | null;
+  createdById: string;
+}): string | null {
+  return aiRunIsRequesterOnly(run) ? run.createdById : null;
+}
+
+/**
  * What a run is busy with while it produces no text (issue #6).
  *
  * `reasoning` and `compacting` are the two phases that used to look exactly

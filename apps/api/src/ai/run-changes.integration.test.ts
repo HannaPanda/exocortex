@@ -76,9 +76,10 @@ async function asRun<T>(runId: string, operation: () => Promise<T>): Promise<T> 
   );
 }
 
-async function createRun(): Promise<string> {
+async function createRun(kind: 'CHAT' | 'FILL' = 'CHAT'): Promise<string> {
   const run = await prisma.aiRun.create({
     data: {
+      kind,
       workspaceId,
       createdById: requesterId,
       provider: 'mock',
@@ -324,9 +325,23 @@ describe('taking one AI run back', () => {
     expect(text).toContain('Drei');
   });
 
-  it('lets only the person the run worked for take it back', async () => {
+  it('answers anybody but the requester of a chat run as if it did not exist (issue #357)', async () => {
     const documentId = await createPage('Fremd', 'Hallo');
     const runId = await createRun();
+    await asRun(runId, () => patch(documentId, requesterId, 'Hallo', 'Tschüss'));
+
+    await expect(runChanges.changes(runId, otherId)).rejects.toMatchObject({
+      code: 'not_found',
+    });
+    await expect(
+      runChanges.revert({ runId, userId: otherId, correlationId }),
+    ).rejects.toMatchObject({ code: 'not_found' });
+    expect(await textOf(documentId)).toContain('Tschüss');
+  });
+
+  it('shows a shared run to every member and lets only its requester take it back', async () => {
+    const documentId = await createPage('Gemeinsam', 'Hallo');
+    const runId = await createRun('FILL');
     await asRun(runId, () => patch(documentId, requesterId, 'Hallo', 'Tschüss'));
 
     const seen = await runChanges.changes(runId, otherId);

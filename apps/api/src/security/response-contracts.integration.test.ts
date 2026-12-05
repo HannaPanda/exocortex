@@ -108,6 +108,7 @@ interface Fixture {
   secretPageId: string;
   sharedPageId: string;
   runId: string;
+  sharedRunId: string;
   attachmentId: string;
   linkToken: string;
 }
@@ -323,11 +324,36 @@ const ROUTES: readonly RouteCase[] = [
       }
     },
   },
-  {
-    path: '/api/ai/runs/{runId}',
-    url: (f) => `/api/ai/runs/${f.runId}`,
+  // A chat's run belongs to the person who asked (issue #357): every other
+  // member, guest or not, is answered as if it did not exist.
+  ...(
+    [
+      ['/api/ai/runs/{runId}', ''],
+      ['/api/ai/runs/{runId}/inspection', '/inspection'],
+      ['/api/ai/runs/{runId}/changes', '/changes'],
+    ] as const
+  ).map(([path, suffix]): RouteCase => ({
+    path,
+    url: (f) => `/api/ai/runs/${f.runId}${suffix}`,
     expect: {
       owner: 200,
+      member: 404,
+      guest: 404,
+      grantee: 404,
+      stranger: 404,
+      readToken: 200,
+      pageToken: 'denied',
+    },
+  })),
+  // A run the workspace shares (here a column fill) stays readable by its
+  // members, as before.
+  {
+    path: '/api/ai/runs/{runId}',
+    url: (f) => `/api/ai/runs/${f.sharedRunId}`,
+    expect: {
+      owner: 200,
+      member: 200,
+      guest: 200,
       grantee: 'denied',
       stranger: 'denied',
       readToken: 200,
@@ -668,6 +694,18 @@ beforeAll(async () => {
     },
   });
   fixture.runId = run.id;
+  const sharedRun = await prisma.aiRun.create({
+    data: {
+      kind: 'FILL',
+      workspaceId: fixture.workspaceId,
+      createdById: ownerId,
+      status: 'COMPLETED',
+      provider: 'openrouter',
+      model: 'audit/model',
+      messages: [],
+    },
+  });
+  fixture.sharedRunId = sharedRun.id;
 
   const attachment = await prisma.attachment.create({
     data: {

@@ -22,6 +22,7 @@ import { DocumentDiffService } from '../documents/document-diff.service';
 import { DocumentsService } from '../documents/documents.service';
 import { PRISMA } from '../platform/platform.module';
 
+import { requireRunReader, RUN_ACCESS_SELECT } from './run-access';
 import {
   countChanges,
   type CreatedPageFacts,
@@ -273,13 +274,14 @@ export class RunChangesService {
   }
 
   private async loadRun(runId: string, userId: string): Promise<LoadedRun> {
-    const run = await this.prisma.aiRun.findUnique({
-      where: { id: runId },
-      select: { id: true, workspaceId: true, createdById: true, finishedAt: true },
-    });
-    if (run === null) throw AppError.notFound('AI run');
-    await this.access.requireRole(run.workspaceId, userId);
-    return run;
+    return requireRunReader(
+      this.access,
+      await this.prisma.aiRun.findUnique({
+        where: { id: runId },
+        select: { id: true, finishedAt: true, ...RUN_ACCESS_SELECT },
+      }),
+      userId,
+    );
   }
 
   private async journal(run: LoadedRun) {

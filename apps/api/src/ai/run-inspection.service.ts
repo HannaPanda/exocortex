@@ -6,7 +6,6 @@ import { type PrismaClient } from '@exocortex/database';
 
 import { KIND_FROM_PRISMA, STATUS_FROM } from '../attention/attention-mapper';
 import { STATUS_FROM_PRISMA as CHANGESET_STATUS_FROM_PRISMA } from '../changesets/changeset-mapper';
-import { AppError } from '../common/app-error';
 import { readerLocale, type ReaderLocaleHeaders } from '../common/reader-locale';
 import { PRISMA } from '../platform/platform.module';
 
@@ -16,6 +15,7 @@ import {
   referencedIds,
   type RunRelations,
 } from './run-inspection';
+import { requireRunReader } from './run-access';
 import { mapAiRunRow } from './run-mapper';
 
 /**
@@ -39,9 +39,11 @@ export class RunInspectionService {
     userId: string,
     headers: ReaderLocaleHeaders,
   ): Promise<AiRunInspection> {
-    const row = await this.prisma.aiRun.findUnique({ where: { id: runId } });
-    if (row === null) throw AppError.notFound('AI run');
-    await this.access.requireRole(row.workspaceId, userId);
+    const row = await requireRunReader(
+      this.access,
+      await this.prisma.aiRun.findUnique({ where: { id: runId } }),
+      userId,
+    );
 
     const [eventRows, relations] = await Promise.all([
       this.prisma.aiRunEvent.findMany({

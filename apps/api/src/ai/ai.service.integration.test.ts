@@ -117,9 +117,11 @@ afterAll(async () => {
 async function createRun(input: {
   status: 'PENDING' | 'RUNNING' | 'COMPLETED';
   resultText?: string;
+  kind?: 'CHAT' | 'FILL';
 }): Promise<string> {
   const run = await prisma.aiRun.create({
     data: {
+      kind: input.kind ?? 'CHAT',
       workspaceId,
       createdById: ownerId,
       status: input.status,
@@ -153,16 +155,23 @@ describe('AiService.cancelRun', () => {
     expect(cancelled.status).toBe('cancelled');
   });
 
-  it('lets any member of the workspace cancel, not only the run owner', async () => {
-    // The button sits next to a shared conversation; a member watching a run
-    // hang must be able to stop it.
+  it('answers another member about a chat run as if it did not exist (issue #357)', async () => {
     const runId = await createRun({ status: 'RUNNING' });
+
+    await expect(service.cancelRun(runId, memberId)).rejects.toMatchObject({ code: 'not_found' });
+
+    const row = await prisma.aiRun.findUniqueOrThrow({ where: { id: runId } });
+    expect(row.status).toBe('RUNNING');
+  });
+
+  it('lets any member cancel a run the workspace shares', async () => {
+    const runId = await createRun({ status: 'RUNNING', kind: 'FILL' });
     const cancelled = await service.cancelRun(runId, memberId);
     expect(cancelled.status).toBe('cancelled');
   });
 
   it('refuses somebody who is not in the workspace', async () => {
-    const runId = await createRun({ status: 'RUNNING' });
+    const runId = await createRun({ status: 'RUNNING', kind: 'FILL' });
 
     await expect(service.cancelRun(runId, outsiderId)).rejects.toBeInstanceOf(AuthorizationError);
 
@@ -197,9 +206,17 @@ describe('AiService.getRun', () => {
     expect(run.heartbeatAt).not.toBeNull();
   });
 
-  it('refuses somebody who is not in the workspace', async () => {
-    const runId = await createRun({ status: 'RUNNING' });
+  it('answers anybody but the requester of a chat run as if it did not exist (issue #357)', async () => {
+    const runId = await createRun({ status: 'RUNNING', resultText: 'Nur für mich' });
+    for (const userId of [memberId, outsiderId]) {
+      await expect(service.getRun(runId, userId, {})).rejects.toMatchObject({ code: 'not_found' });
+    }
+  });
+
+  it('refuses somebody who is not in the workspace a run the workspace shares', async () => {
+    const runId = await createRun({ status: 'RUNNING', kind: 'FILL' });
     await expect(service.getRun(runId, outsiderId, {})).rejects.toBeInstanceOf(AuthorizationError);
+    expect((await service.getRun(runId, memberId, {})).id).toBe(runId);
   });
 });
 

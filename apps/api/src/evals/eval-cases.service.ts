@@ -25,6 +25,7 @@ import { serializeMarkdown, yjsStateToProseMirrorJson } from '@exocortex/editor'
 
 import { AppError } from '../common/app-error';
 import { currentAiRunId } from '../common/correlation';
+import { requireRunReader } from '../ai/run-access';
 import { PRISMA } from '../platform/platform.module';
 import { RealtimeService } from '../realtime/realtime.service';
 
@@ -198,7 +199,7 @@ export class EvalCasesService {
     request: EvalCaseFromRunRequest;
     correlationId: string;
   }): Promise<EvalCaseResponse> {
-    const run = await this.prisma.aiRun.findUnique({
+    const found = await this.prisma.aiRun.findUnique({
       where: { id: input.runId },
       select: {
         id: true,
@@ -207,10 +208,15 @@ export class EvalCasesService {
         agentProfileId: true,
         messages: true,
         payloadsPrunedAt: true,
+        createdById: true,
+        kind: true,
+        workItemId: true,
+        evalAttemptId: true,
       },
     });
-    if (run === null) throw AppError.notFound('AI run');
-    await this.access.requireRole(run.workspaceId, input.userId);
+    // A chat's run is its requester's (issue #357): nobody else may turn its
+    // prompt into a case.
+    const run = await requireRunReader(this.access, found, input.userId);
     const messages = aiMessageSchema.array().safeParse(run.messages);
     const prompt = messages.success
       ? messages.data.find((message) => message.role === 'user')?.content.trim()

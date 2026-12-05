@@ -23,6 +23,7 @@ import {
   type ResolvedAiModel,
 } from './ai-model-resolver.service';
 import { ConversationsService } from './conversations.service';
+import { requireRunReader } from './run-access';
 import { mapAiRunRow } from './run-mapper';
 
 /**
@@ -162,17 +163,21 @@ export class AiService {
   }
 
   async getRun(runId: string, userId: string, headers: ReaderLocaleHeaders): Promise<AiRun> {
-    const run = await this.prisma.aiRun.findUnique({ where: { id: runId } });
-    if (run === null) throw AppError.notFound('AI run');
-    await this.access.requireRole(run.workspaceId, userId);
+    const run = await requireRunReader(
+      this.access,
+      await this.prisma.aiRun.findUnique({ where: { id: runId } }),
+      userId,
+    );
     return mapAiRunRow(run, await readerLocale(this.prisma, userId, headers));
   }
 
   /** Cancels a pending or running AI run. */
   async cancelRun(runId: string, userId: string): Promise<AiRun> {
-    const run = await this.prisma.aiRun.findUnique({ where: { id: runId } });
-    if (run === null) throw AppError.notFound('AI run');
-    await this.access.requireRole(run.workspaceId, userId);
+    const run = await requireRunReader(
+      this.access,
+      await this.prisma.aiRun.findUnique({ where: { id: runId } }),
+      userId,
+    );
     if (run.status !== 'PENDING' && run.status !== 'RUNNING') {
       throw AppError.conflict('The AI run has already finished');
     }
