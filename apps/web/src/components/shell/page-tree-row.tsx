@@ -217,14 +217,19 @@ export function PageTreeRow({
                 data-testid={`tree-toggle-${node.id}`}
                 onClick={() => toggle(node.id)}
                 className={cn(
-                  'flex size-5 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-transform hover:text-foreground',
+                  'flex size-5 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground',
                   TOUCH_ROW_CONTROL,
-                  'pointer-coarse:after:-left-5 pointer-coarse:after:-right-1',
-                  isOpen && 'rotate-90',
+                  // A top-level row has only 8 px left of the chevron before
+                  // the tree's scroll box clips, so on a touch screen the
+                  // button grows to the right instead and the glyph keeps its
+                  // place over the branch guide.
+                  'pointer-coarse:w-9 pointer-coarse:justify-start pointer-coarse:pl-0.75 pointer-coarse:after:-left-2 pointer-coarse:after:right-0',
                   !hasChildren && 'invisible',
                 )}
               >
-                <ChevronRightIcon className="size-3.5" />
+                <ChevronRightIcon
+                  className={cn('size-3.5 transition-transform', isOpen && 'rotate-90')}
+                />
               </button>
 
               {/* The symbol is its own button and sits outside the link: it is

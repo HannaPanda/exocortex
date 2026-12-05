@@ -231,8 +231,10 @@ test('the page tree, the path and the context tabs answer a finger', async ({ pa
   const middle = row.y + row.height / 2;
   const toggle = await boxOf(page.getByTestId(`tree-toggle-${parentId}`));
   const actions = await boxOf(page.getByTestId(`tree-actions-${parentId}`));
-  expect(await hitAt(page, toggle.x - 18, middle)).toBe(`tree-toggle-${parentId}`);
-  expect(await hitAt(page, toggle.x + toggle.width + 2, middle)).toBe(`tree-toggle-${parentId}`);
+  // 44 px across: 8 px before the drawn chevron and its 36 px.
+  expect(await hitAt(page, toggle.x - 6, middle)).toBe(`tree-toggle-${parentId}`);
+  expect(await hitAt(page, toggle.x + toggle.width - 2, middle)).toBe(`tree-toggle-${parentId}`);
+  expect(toggle.width + 8).toBeGreaterThanOrEqual(44);
   expect(await hitAt(page, actions.x - 18, middle)).toBe(`tree-actions-${parentId}`);
   // The symbol opens the page, like the rest of the row.
   const icon = await boxOf(page.getByTestId(`tree-icon-${parentId}`));

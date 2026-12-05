@@ -560,7 +560,11 @@ interface ColumnResizeHandleProps {
  * the width handle's finger box, so a tap there resizes and a tap on the
  * name, ⋮ included, still opens the column menu (issue #354).
  */
-const HEAD_TOUCH_ROOM = 'pointer-coarse:pr-11';
+const HEAD_TOUCH_ROOM =
+  // Twice, because the title column's header holds a checkbox and
+  // `TableHead` takes its right padding away for that with a selector that
+  // would outrank the plain utility.
+  'pointer-coarse:pr-11 pointer-coarse:[&:has([role=checkbox])]:pr-11';
 
 function headClass(layer: string, readOnly: boolean): string {
   return cn(
