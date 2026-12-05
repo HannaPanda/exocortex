@@ -20,6 +20,9 @@ import { useDocumentHrefs } from '@/lib/document-href-context';
  * #83, ADR-044) -- the API stops it at the shared page -- so nothing here has
  * to know that shares exist.
  */
+const STEP =
+  'flex max-w-32 items-center gap-1 truncate hover:text-foreground pointer-coarse:min-w-11 pointer-coarse:justify-center pointer-coarse:self-stretch';
+
 export function PageBreadcrumb({
   workspaceId,
   workspaceName,
@@ -33,7 +36,9 @@ export function PageBreadcrumb({
   return (
     <nav
       aria-label="Pfad"
-      className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground"
+      // On a touch screen the path fills the height of its bar and every step
+      // is at least 44 px wide, so a finger can hit it (issue #354).
+      className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground pointer-coarse:-my-2 pointer-coarse:self-stretch"
     >
       {/* The workspace starts the path, so its overview is one click away
           instead of two through the switcher. It is skipped while the list
@@ -42,7 +47,7 @@ export function PageBreadcrumb({
         <>
           <Link
             href={`/arbeitsbereich/${workspaceId}`}
-            className="flex max-w-32 items-center gap-1 truncate hover:text-foreground"
+            className={STEP}
             data-testid="breadcrumb-workspace"
           >
             <TruncatedText text={workspaceName} side="bottom" />
@@ -52,10 +57,7 @@ export function PageBreadcrumb({
       )}
       {detail.breadcrumb.map((entry) => (
         <React.Fragment key={entry.id}>
-          <Link
-            href={hrefs.href(workspaceId, entry.id)}
-            className="flex max-w-32 items-center gap-1 truncate hover:text-foreground"
-          >
+          <Link href={hrefs.href(workspaceId, entry.id)} className={STEP}>
             {/* Only a chosen symbol, never the default one: a path is a line
                   of text, and a file icon in front of every step would say
                   nothing the path does not already say. */}

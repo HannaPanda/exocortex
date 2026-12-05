@@ -143,8 +143,12 @@ export function ContextChips({
   const collection = isCollection ? 'yes' : 'no';
 
   return (
+    // On a touch screen every control here answers a finger over 44 px
+    // (issue #354): the small buttons carry `exocortex-touch-target`, the
+    // crosses are drawn at 24 px, and the wider gap keeps two boxes from
+    // claiming the same tap.
     <div
-      className="flex min-w-0 flex-wrap items-center gap-1.5 px-2 pt-2"
+      className="flex min-w-0 flex-wrap items-center gap-1.5 px-2 pt-2 pointer-coarse:gap-2.5"
       data-testid="ai-context-chips"
     >
       {selection === null ? null : (
@@ -172,7 +176,7 @@ export function ContextChips({
                 <Button
                   variant="ghost"
                   size="icon-sm"
-                  className="size-4 shrink-0 rounded-sm"
+                  className="size-4 shrink-0 rounded-sm pointer-coarse:size-6"
                   aria-label={t('pageRemove', { collection })}
                   data-testid="ai-context-remove"
                   disabled={disabled}
@@ -189,7 +193,7 @@ export function ContextChips({
         <Button
           variant="ghost"
           size="sm"
-          className="h-6 gap-1 px-1.5 text-xs text-muted-foreground"
+          className="h-6 gap-1 px-1.5 text-xs text-muted-foreground exocortex-touch-target"
           data-testid="ai-context-add"
           disabled={disabled}
           onClick={() => onEnabledChange(true)}
@@ -233,7 +237,7 @@ export function ContextChips({
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    className="size-4 shrink-0 rounded-sm"
+                    className="size-4 shrink-0 rounded-sm pointer-coarse:size-6"
                     aria-label={t('sourceActions', { label })}
                     data-testid="ai-pinned-menu"
                     disabled={disabled}
@@ -270,7 +274,7 @@ export function ContextChips({
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-6 gap-1 px-1.5 text-xs text-muted-foreground"
+                className="h-6 gap-1 px-1.5 text-xs text-muted-foreground exocortex-touch-target"
                 data-testid="ai-pin-add"
                 disabled={disabled || full}
                 onClick={onPinRequest}
@@ -335,7 +339,7 @@ function SelectionChip({
             <Button
               variant="ghost"
               size="icon-sm"
-              className="size-4 shrink-0 rounded-sm"
+              className="size-4 shrink-0 rounded-sm pointer-coarse:size-6"
               aria-label={t('selectionRemove')}
               data-testid="ai-selection-remove"
               disabled={disabled}
@@ -369,7 +373,7 @@ function SelectionOffer({
           <Button
             variant="ghost"
             size="sm"
-            className="h-6 max-w-full min-w-0 gap-1 px-1.5 text-xs text-muted-foreground"
+            className="h-6 max-w-full min-w-0 gap-1 px-1.5 text-xs text-muted-foreground exocortex-touch-target"
             data-testid="ai-selection-add"
             disabled={disabled}
             onClick={onAdd}
