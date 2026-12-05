@@ -214,9 +214,12 @@ export function PageTreeRow({
                 tabIndex={-1}
                 aria-label={isOpen ? t('collapse') : t('expand')}
                 aria-expanded={isOpen}
+                data-testid={`tree-toggle-${node.id}`}
                 onClick={() => toggle(node.id)}
                 className={cn(
                   'flex size-5 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-transform hover:text-foreground',
+                  TOUCH_ROW_CONTROL,
+                  'pointer-coarse:after:-left-5 pointer-coarse:after:-right-1',
                   isOpen && 'rotate-90',
                   !hasChildren && 'invisible',
                 )}
@@ -241,7 +244,10 @@ export function PageTreeRow({
                     tabIndex={-1}
                     aria-label={t('changeIconOf', { title: node.title })}
                     data-testid={`tree-icon-${node.id}`}
-                    className="grid size-5 shrink-0 place-items-center rounded-sm hover:bg-accent-strong"
+                    // On a touch screen the symbol is part of the link: a
+                    // tap on it opens the page, and "Symbol ändern" is in
+                    // the row's menu (issue #354).
+                    className="grid size-5 shrink-0 place-items-center rounded-sm hover:bg-accent-strong pointer-coarse:pointer-events-none"
                   >
                     <DocumentIcon
                       icon={node.icon}
@@ -264,7 +270,10 @@ export function PageTreeRow({
                 // Clickable, not tabbable: the tree item above it is the tab
                 // stop, and Enter on that item opens this same page.
                 tabIndex={-1}
-                className="flex min-w-0 flex-1 items-center py-1"
+                // On a touch screen the link answers a tap anywhere on the
+                // row, the symbol included; only the chevron and the ⋯ sit
+                // above it (issue #354).
+                className="flex min-w-0 flex-1 items-center py-1 pointer-coarse:after:absolute pointer-coarse:after:inset-0"
                 data-testid={`tree-link-${node.id}`}
               >
                 <TruncatedText text={node.title} side="right" />
@@ -282,7 +291,10 @@ export function PageTreeRow({
                 // It is a pointer shortcut rather than the only way in: the
                 // keyboard reaches the same command in the row's own menu,
                 // which is what the tree pattern trades the tab stop for.
-                className="size-5 shrink-0 rounded-sm text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground pointer-coarse:opacity-100"
+                // A touch screen has no room for it beside a finger-sized ⋯,
+                // so there it is only in the row's menu (issue #354).
+                className="size-5 shrink-0 rounded-sm text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground pointer-coarse:hidden"
+                data-testid={`tree-create-child-${node.id}`}
               >
                 <PlusIcon className="size-3.5" />
               </button>
@@ -298,7 +310,11 @@ export function PageTreeRow({
                       tabIndex={-1}
                       aria-label={t('actionsFor', { title: node.title })}
                       data-testid={`tree-actions-${node.id}`}
-                      className="grid size-5 shrink-0 place-items-center rounded-sm text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground data-popup-open:opacity-100 pointer-coarse:opacity-100"
+                      className={cn(
+                        'grid size-5 shrink-0 place-items-center rounded-sm text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground data-popup-open:opacity-100 pointer-coarse:opacity-100',
+                        TOUCH_ROW_CONTROL,
+                        'pointer-coarse:after:-left-5 pointer-coarse:after:-right-1',
+                      )}
                     >
                       <MoreHorizontalIcon className="size-3.5" />
                     </button>
@@ -333,6 +349,15 @@ export function PageTreeRow({
     </li>
   );
 }
+
+/**
+ * A row control on a touch screen (issue #354): as tall as the row, above the
+ * link that covers the row, and answering a finger over 44 px of width through
+ * an invisible box. The row itself stays 28 px high, so a tree of forty pages
+ * still fits a phone; what a finger needs is width, and a row offers it.
+ */
+const TOUCH_ROW_CONTROL =
+  'pointer-coarse:relative pointer-coarse:z-10 pointer-coarse:h-7 pointer-coarse:after:absolute pointer-coarse:after:inset-y-0';
 
 /** The row's menu is rendered twice, as a context menu and behind the ⋯ button. */
 interface MenuParts {
