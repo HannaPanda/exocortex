@@ -145,8 +145,8 @@ export function ContextChips({
   return (
     // On a touch screen every control here answers a finger over 44 px
     // (issue #354): the small buttons carry `exocortex-touch-target`, the
-    // crosses are drawn at 24 px, and the wider gap keeps two boxes from
-    // claiming the same tap.
+    // crosses are drawn at 24 px, a chip stops clipping their box, and the
+    // wider gap keeps two boxes from claiming the same tap.
     <div
       className="flex min-w-0 flex-wrap items-center gap-1.5 px-2 pt-2 pointer-coarse:gap-2.5"
       data-testid="ai-context-chips"
@@ -165,7 +165,10 @@ export function ContextChips({
       )}
 
       {documentTitle === null ? null : enabled ? (
-        <Badge variant="outline" className="max-w-full gap-1 py-1 pr-1 pl-1.5">
+        <Badge
+          variant="outline"
+          className="max-w-full gap-1 py-1 pr-1 pl-1.5 pointer-coarse:overflow-visible"
+        >
           <Icon aria-hidden />
           <span className="min-w-0 truncate" title={documentTitle}>
             {t('pageChip', { collection, title: documentTitle })}
@@ -211,7 +214,7 @@ export function ContextChips({
           <Badge
             key={source.id}
             variant="outline"
-            className="max-w-full gap-1 py-1 pr-1 pl-1.5"
+            className="max-w-full gap-1 py-1 pr-1 pl-1.5 pointer-coarse:overflow-visible"
             data-testid="ai-pinned-chip"
           >
             <PinIcon aria-hidden className="shrink-0" />
@@ -311,7 +314,7 @@ function SelectionChip({
   return (
     <Badge
       variant="outline"
-      className="max-w-full gap-1 py-1 pr-1 pl-1.5"
+      className="max-w-full gap-1 py-1 pr-1 pl-1.5 pointer-coarse:overflow-visible"
       data-testid="ai-selection-chip"
     >
       <TextQuoteIcon aria-hidden className="shrink-0" />

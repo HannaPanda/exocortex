@@ -226,6 +226,8 @@ test('the page tree, the path and the context tabs answer a finger', async ({ pa
 
   // The tree: only the chevron and the ⋯, each answering 44 px of the row.
   await page.getByTestId('toggle-sidebar').tap();
+  // The workspace's tree may be long; a hit test only sees what is on screen.
+  await page.getByTestId(`tree-item-${parentId}`).scrollIntoViewIfNeeded();
   const row = await boxOf(page.getByTestId(`tree-item-${parentId}`));
   await expect(page.getByTestId(`tree-create-child-${parentId}`)).toBeHidden();
   const middle = row.y + row.height / 2;
