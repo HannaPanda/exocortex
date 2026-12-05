@@ -3024,6 +3024,10 @@
       "source": "8a85fa435d2a97a7",
       "output": "5cda7d2a56098503"
     },
+    "ai.models.companionLabel": {
+      "source": "8a53a5f11926f9e7",
+      "output": "471f60b4d6518a63"
+    },
     "ai.models.companionOff": {
       "source": "f0ce94502ed90ac3",
       "output": "ca7981b46ecf2c17"
@@ -3051,6 +3055,14 @@
     "ai.models.noReasoning": {
       "source": "46d9872e94a1b1fa",
       "output": "6695d879da29583e"
+    },
+    "ai.models.pickerLabel": {
+      "source": "ff461e69984d7e2f",
+      "output": "5e2c614c23f02239"
+    },
+    "ai.models.reasoningLabel": {
+      "source": "3cd6347a7139df89",
+      "output": "96f115b94ed1c3ff"
     },
     "ai.models.reasoningLevels.high": {
       "source": "fc240afbc771dd72",
@@ -32418,6 +32430,10 @@
       "source": "8a85fa435d2a97a7",
       "output": "494e52fdcc649e9a"
     },
+    "ai.models.companionLabel": {
+      "source": "8a53a5f11926f9e7",
+      "output": "7e2ac7cd4cd185e4"
+    },
     "ai.models.companionOff": {
       "source": "f0ce94502ed90ac3",
       "output": "e252efe6974743f6"
@@ -32445,6 +32461,14 @@
     "ai.models.noReasoning": {
       "source": "46d9872e94a1b1fa",
       "output": "bc394c8bd41680df"
+    },
+    "ai.models.pickerLabel": {
+      "source": "ff461e69984d7e2f",
+      "output": "a5ab3212dad17406"
+    },
+    "ai.models.reasoningLabel": {
+      "source": "3cd6347a7139df89",
+      "output": "5fcbc09878388a37"
     },
     "ai.models.reasoningLevels.high": {
       "source": "fc240afbc771dd72",
@@ -61812,6 +61836,10 @@
       "source": "8a85fa435d2a97a7",
       "output": "e1a5a617913161e2"
     },
+    "ai.models.companionLabel": {
+      "source": "8a53a5f11926f9e7",
+      "output": "d5dc4ef508bc69a1"
+    },
     "ai.models.companionOff": {
       "source": "f0ce94502ed90ac3",
       "output": "da60ff35b212a8aa"
@@ -61839,6 +61867,14 @@
     "ai.models.noReasoning": {
       "source": "46d9872e94a1b1fa",
       "output": "ff5db020c1fd5db7"
+    },
+    "ai.models.pickerLabel": {
+      "source": "ff461e69984d7e2f",
+      "output": "e61bbb839ef8d8cb"
+    },
+    "ai.models.reasoningLabel": {
+      "source": "3cd6347a7139df89",
+      "output": "ccb55b1ba36ec884"
     },
     "ai.models.reasoningLevels.high": {
       "source": "fc240afbc771dd72",
@@ -91206,6 +91242,10 @@
       "source": "8a85fa435d2a97a7",
       "output": "ad96a6418eb65655"
     },
+    "ai.models.companionLabel": {
+      "source": "8a53a5f11926f9e7",
+      "output": "a953dc52591bb6d5"
+    },
     "ai.models.companionOff": {
       "source": "f0ce94502ed90ac3",
       "output": "8157ad5d94fe8260"
@@ -91233,6 +91273,14 @@
     "ai.models.noReasoning": {
       "source": "46d9872e94a1b1fa",
       "output": "a4d71088b803d2b2"
+    },
+    "ai.models.pickerLabel": {
+      "source": "ff461e69984d7e2f",
+      "output": "90c2d339a9d57c99"
+    },
+    "ai.models.reasoningLabel": {
+      "source": "3cd6347a7139df89",
+      "output": "d288da056c70e4b9"
     },
     "ai.models.reasoningLevels.high": {
       "source": "fc240afbc771dd72",
@@ -120600,6 +120648,10 @@
       "source": "8a85fa435d2a97a7",
       "output": "8a85fa435d2a97a7"
     },
+    "ai.models.companionLabel": {
+      "source": "8a53a5f11926f9e7",
+      "output": "83978a850497a6af"
+    },
     "ai.models.companionOff": {
       "source": "f0ce94502ed90ac3",
       "output": "688cdb6b57bf19c4"
@@ -120627,6 +120679,14 @@
     "ai.models.noReasoning": {
       "source": "46d9872e94a1b1fa",
       "output": "6a591cf5be14d685"
+    },
+    "ai.models.pickerLabel": {
+      "source": "ff461e69984d7e2f",
+      "output": "5e2c614c23f02239"
+    },
+    "ai.models.reasoningLabel": {
+      "source": "3cd6347a7139df89",
+      "output": "a8ba47dcd5940b31"
     },
     "ai.models.reasoningLevels.high": {
       "source": "fc240afbc771dd72",
@@ -149994,6 +150054,10 @@
       "source": "8a85fa435d2a97a7",
       "output": "ff0539ec6e489fef"
     },
+    "ai.models.companionLabel": {
+      "source": "8a53a5f11926f9e7",
+      "output": "c72cbda3a880c50f"
+    },
     "ai.models.companionOff": {
       "source": "f0ce94502ed90ac3",
       "output": "f2520a2624842deb"
@@ -150021,6 +150085,14 @@
     "ai.models.noReasoning": {
       "source": "46d9872e94a1b1fa",
       "output": "1e5265cf4a558b42"
+    },
+    "ai.models.pickerLabel": {
+      "source": "ff461e69984d7e2f",
+      "output": "5e2c614c23f02239"
+    },
+    "ai.models.reasoningLabel": {
+      "source": "3cd6347a7139df89",
+      "output": "7027ec459e1dcf97"
     },
     "ai.models.reasoningLevels.high": {
       "source": "fc240afbc771dd72",
@@ -179388,6 +179460,10 @@
       "source": "8a85fa435d2a97a7",
       "output": "494e52fdcc649e9a"
     },
+    "ai.models.companionLabel": {
+      "source": "8a53a5f11926f9e7",
+      "output": "cea9d2ead8aabacf"
+    },
     "ai.models.companionOff": {
       "source": "f0ce94502ed90ac3",
       "output": "f47dfde9cb6fd44e"
@@ -179415,6 +179491,14 @@
     "ai.models.noReasoning": {
       "source": "46d9872e94a1b1fa",
       "output": "a0993283e04d9519"
+    },
+    "ai.models.pickerLabel": {
+      "source": "ff461e69984d7e2f",
+      "output": "a5ab3212dad17406"
+    },
+    "ai.models.reasoningLabel": {
+      "source": "3cd6347a7139df89",
+      "output": "7984b6ff9111c2b7"
     },
     "ai.models.reasoningLevels.high": {
       "source": "fc240afbc771dd72",

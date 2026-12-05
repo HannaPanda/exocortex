@@ -276,6 +276,9 @@
     "compactionHint": "Vanaf ongeveer 70 % wordt eerdere geschiedenis automatisch samengevat."
   },
   "models": {
+    "pickerLabel": "Model",
+    "reasoningLabel": "Denkniveau",
+    "companionLabel": "Begeleidend model voor beeldherkenning",
     "choose": "Model kiezen",
     "default": "Standaard",
     "reasoningLevels": {

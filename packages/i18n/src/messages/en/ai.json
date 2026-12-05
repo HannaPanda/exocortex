@@ -276,6 +276,9 @@
     "compactionHint": "Starting around 70%, older history is automatically summarized."
   },
   "models": {
+    "pickerLabel": "Model",
+    "reasoningLabel": "Thinking level",
+    "companionLabel": "Companion model for vision",
     "choose": "Choose model",
     "default": "Default",
     "reasoningLevels": {

@@ -276,6 +276,9 @@
     "compactionHint": "A partir de cerca de 70%, o histórico mais antigo é resumido automaticamente."
   },
   "models": {
+    "pickerLabel": "Modelo",
+    "reasoningLabel": "Nível de raciocínio",
+    "companionLabel": "Modelo complementar para compreensão de imagem",
     "choose": "Escolher modelo",
     "default": "Padrão",
     "reasoningLevels": {

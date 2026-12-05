@@ -276,6 +276,9 @@
     "compactionHint": "À partir d’environ 70 %, l’historique plus ancien est automatiquement résumé."
   },
   "models": {
+    "pickerLabel": "Modèle",
+    "reasoningLabel": "Niveau de réflexion",
+    "companionLabel": "Modèle compagnon pour la vision",
     "choose": "Choisir un modèle",
     "default": "Par défaut",
     "reasoningLevels": {

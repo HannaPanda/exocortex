@@ -276,6 +276,9 @@
     "compactionHint": "A partir de aproximadamente el 70 %, el historial más antiguo se resume automáticamente."
   },
   "models": {
+    "pickerLabel": "Modelo",
+    "reasoningLabel": "Nivel de razonamiento",
+    "companionLabel": "Modelo complementario para visión",
     "choose": "Elegir modelo",
     "default": "Predeterminado",
     "reasoningLevels": {

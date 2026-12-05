@@ -276,6 +276,9 @@
     "compactionHint": "Od około 70 % wcześniejsza historia jest automatycznie podsumowywana."
   },
   "models": {
+    "pickerLabel": "Model",
+    "reasoningLabel": "Poziom myślenia",
+    "companionLabel": "Model pomocniczy do analizy obrazu",
     "choose": "Wybierz model",
     "default": "Domyślny",
     "reasoningLevels": {

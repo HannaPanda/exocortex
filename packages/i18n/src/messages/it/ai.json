@@ -276,6 +276,9 @@
     "compactionHint": "A partire da circa il 70 %, la cronologia precedente viene riassunta automaticamente."
   },
   "models": {
+    "pickerLabel": "Modello",
+    "reasoningLabel": "Livello di riflessione",
+    "companionLabel": "Modello complementare per la comprensione delle immagini",
     "choose": "Scegli modello",
     "default": "Predefinito",
     "reasoningLevels": {

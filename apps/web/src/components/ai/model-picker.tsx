@@ -226,6 +226,9 @@ export function ModelPicker({
                 // Takes what the row has left rather than a fixed cap: it is
                 // the one of the three whose value has no bounded length.
                 className="min-w-0 flex-1 basis-40"
+                // A combobox takes no name from its content, so the value it
+                // shows names nothing; the label says what is being chosen.
+                aria-label={t('pickerLabel')}
                 data-testid="ai-model-picker"
               >
                 <SelectValue>
@@ -280,6 +283,7 @@ export function ModelPicker({
               <SelectTrigger
                 size="sm"
                 className="min-w-0 max-w-[7rem]"
+                aria-label={t('reasoningLabel')}
                 data-testid="ai-reasoning-picker"
               >
                 <SelectValue>{() => t(`reasoningLevels.${reasoningLevel}`)}</SelectValue>
@@ -312,6 +316,7 @@ export function ModelPicker({
                 <SelectTrigger
                   size="sm"
                   className="min-w-0 max-w-[9rem]"
+                  aria-label={t('companionLabel')}
                   data-testid="ai-vision-companion-picker"
                 >
                   <SelectValue>

@@ -276,6 +276,9 @@
     "compactionHint": "Ab etwa 70 % wird älterer Verlauf automatisch zusammengefasst."
   },
   "models": {
+    "pickerLabel": "Modell",
+    "reasoningLabel": "Denkstufe",
+    "companionLabel": "Begleitmodell für Bildverständnis",
     "choose": "Modell wählen",
     "default": "Standard",
     "reasoningLevels": {
