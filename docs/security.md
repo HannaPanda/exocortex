@@ -36,6 +36,7 @@ authorization mechanism.
 | A served file runs no script under our origin              | `fileResponseHeaders`: `nosniff` and a CSP with `default-src 'none'; sandbox` on both download routes (PDF excepted, Chromium will not open a sandboxed one) | "an SVG on a shared page runs no script when opened directly (#177)"                                                     |
 | Rate limiting is enabled                                   | `ThrottlerGuard` (300 req/min) plus explicit Better Auth limits                                                                                              | `x-ratelimit-*` response headers                                                                                         |
 | Secure headers are configured                              | `@fastify/helmet` for the API, `headers()` in `next.config.ts`, plus nginx defaults                                                                          | "security headers and health endpoints are in place"                                                                     |
+| An answer carries its contract and nothing beyond it       | the `@ApiOkResponse` zod contract of each route, rendered closed (`io: 'output'`); `SECRET_KEY` names in the audit                                           | `response-contracts.integration.test.ts` (issue #220, see "Response surfaces" below)                                     |
 
 ## Authentication
 
@@ -560,6 +561,98 @@ interface CollaborationTicketClaims {
 
 Covered by 9 unit tests (`collaboration-ticket.test.ts`) including a tampered
 `access` claim, a foreign document, expiry and malformed input.
+
+## Response surfaces
+
+What the API answers is audited over HTTP, against the running application
+rather than against its types (issue #220).
+`apps/api/src/security/response-contracts.integration.test.ts` builds the API
+through the same `http-app.ts` that `main.ts` listens with (module graph,
+guards, Fastify hooks), injects requests as a set of synthetic callers, and
+asserts four things about every answer:
+
+1. **Who gets what.** Each route in `ROUTES` names the status every caller
+   gets. `denied` means 403 or 404, whichever the route uses. A missing,
+   withdrawn or expired token gets 401 on every route, a switched-off account
+   403 (`account_disabled`).
+2. **Nothing beyond the contract.** A successful answer is compared with the
+   route's `@ApiOkResponse` schema from the OpenAPI document. Those schemas are
+   the zod contracts rendered with `io: 'output'`, so every object in them is
+   closed, and a key the contract does not declare fails the test with its
+   path (`$.items[0].tokenHash`). A route without a declared contract fails too.
+3. **No secret material.** Across every answer the run provoked: no field
+   called like a secret (`password`, `tokenHash`, `*Ciphertext`, `*AuthTag`,
+   `accessToken` and the rest of `SECRET_KEY`), and none of the planted
+   values (each raw `exo_` token and its hash, a stored provider key, a
+   password hash). The same values are searched for in every log line the
+   API wrote, through the real redaction, and so is the public link's token.
+4. **Tampered writes are ignored.** Fields a client adds to a write (a role
+   on the own membership, ownership fields on a page, a wider scope on a new
+   token) change nothing.
+
+Deliberate exceptions, and why they pass:
+
+- A stored provider key answers as `hint`, its last four characters, never
+  the value (`workspaceCredentialSchema`).
+- A public link's address is shown again to the workspace's ADMIN and OWNER
+  (ADR-044 addendum of 2026-09-24) and is `null` for everybody else. The audit
+  holds both halves.
+- An `exo_` token's secret appears once, in the answer that created it.
+- A grantee asking for a page's shares gets an empty list, not a refusal,
+  because the badge asking it runs on every page view.
+
+### The callers
+
+| Caller      | What it is                                                         |
+| ----------- | ------------------------------------------------------------------ |
+| `owner`     | global admin, workspace OWNER, token with `read`, `write`, `admin` |
+| `member`    | workspace MEMBER, token with `read`, `write`                       |
+| `guest`     | workspace GUEST (read only), token with `read`, `write`            |
+| `grantee`   | no membership, a READ share on one page                            |
+| `stranger`  | OWNER of another workspace, token with `read`, `write`, `admin`    |
+| `readToken` | the owner's account through a `read` token                         |
+| `pageToken` | the owner's account through a token confined to the shared page    |
+| `revoked`   | the owner's token, withdrawn                                       |
+| `expired`   | the owner's token, past its expiry                                 |
+| `disabled`  | a MEMBER whose account was switched off                            |
+| `anonymous` | no credential                                                      |
+
+### The inventory
+
+| Surface             | Routes in the audit                                                                                 | Who reads it                                                                    |
+| ------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| User administration | `/api/admin/users`, `/api/admin/invitations`, `/api/admin/settings`, `/api/admin/overview`          | a global admin through an `admin`-scoped credential                             |
+| Workspaces          | `/api/workspaces`, `/api/workspaces/{id}`, `…/members`, `…/settings`, `…/invitations`               | members; the list names only the caller's own workspaces                        |
+| Credentials         | `/api/workspaces/{id}/credentials`, `/api/workspaces/{id}/mcp-servers`                              | the workspace's ADMIN and OWNER                                                 |
+| Shares              | `/api/documents/{id}/shares`, `/api/workspaces/{id}/shares`, `/api/me/shares`, `/api/share/{token}` | members (link address for ADMIN and OWNER); a confined token sees its own pages |
+| Tokens and OAuth    | `/api/me/api-tokens`, `/api/me/connections`                                                         | the account itself, through an `admin`-scoped credential                        |
+| Pages and files     | `/api/documents/{id}`, `/api/workspaces/{id}/documents/tree`, `/api/attachments/{id}/text/info`     | members; a grantee and a confined token only what their grant reaches           |
+| Search              | `/api/workspaces/{id}/search`                                                                       | members; a confined token only within its pages                                 |
+| AI runs             | `/api/ai/runs/{id}`, `/api/ai/conversations`                                                        | members of the run's workspace                                                  |
+| MCP                 | `POST /api/mcp` without a bearer credential                                                         | nobody                                                                          |
+
+MCP has one row because it has one surface of its own: the tools reach the
+domain only through these REST routes (ADR-014, ADR-018), with the caller's
+own credential, so the matrix above is what an MCP client can reach. Realtime
+events are covered by the revocation and room tests named in the table at the
+top.
+
+### Adding a route
+
+A new route that answers with workspace data, credentials, tokens, people or
+files gets a row in `ROUTES`: the path as the OpenAPI document spells it
+(`/api/workspaces/{workspaceId}/…`), how to fill it from the fixture, and the
+status each caller gets. Pin every caller the route has an opinion about; a
+caller left out is still probed and its answer still scanned for secrets and
+undeclared fields, but its status is not asserted. If the route needs data
+the fixture lacks, create it in `beforeAll` through the API as the owner
+where possible, so the write path is exercised too. Run it with
+
+```bash
+bash scripts/test-integration.sh --run 'cd apps/api && npx vitest run src/security/response-contracts.integration.test.ts'
+```
+
+or as part of `bash scripts/test-integration.sh @exocortex/api`.
 
 ## Error responses
 
