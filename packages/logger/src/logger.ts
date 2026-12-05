@@ -36,6 +36,12 @@ export interface CreateLoggerOptions {
   level?: LogLevel;
   /** Pretty-print for local development. JSON is always used in production. */
   pretty?: boolean;
+  /**
+   * Where the JSON lines go instead of stdout. Only tests pass one: the
+   * response audit (issue #220) reads every line the API wrote while it was
+   * being probed, through the same redaction a deployment uses.
+   */
+  destination?: pino.DestinationStream;
 }
 
 function normalizeError(error: unknown): Record<string, unknown> | undefined {
@@ -101,7 +107,9 @@ export function createLogger(options: CreateLoggerOptions): Logger {
     );
   }
 
-  return wrap(pino(pinoOptions));
+  return wrap(
+    options.destination === undefined ? pino(pinoOptions) : pino(pinoOptions, options.destination),
+  );
 }
 
 /** Creates a new correlation identifier. */
