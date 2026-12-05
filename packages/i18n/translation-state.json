@@ -17048,6 +17048,30 @@
       "source": "c3d6c2ef640cae55",
       "output": "da80f191b809ca8a"
     },
+    "features.such-kurzantwort.details.p1": {
+      "source": "bfd26cb011136530",
+      "output": "36ceb329c0680135"
+    },
+    "features.such-kurzantwort.details.p2": {
+      "source": "276efa7714b4d3f8",
+      "output": "70b36d18646edb17"
+    },
+    "features.such-kurzantwort.details.p3": {
+      "source": "4f55035b3b048b66",
+      "output": "db3e54c2ba718582"
+    },
+    "features.such-kurzantwort.summary": {
+      "source": "a621f2b2c8d87c35",
+      "output": "50f2e7b44e03bfb7"
+    },
+    "features.such-kurzantwort.title": {
+      "source": "59a2a948d58b7cf3",
+      "output": "af50fbd033a27889"
+    },
+    "features.such-kurzantwort.where": {
+      "source": "37d17fb3c4943bf4",
+      "output": "c6f929ab39b44a4d"
+    },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
       "output": "96df468ea948aabe"
@@ -20496,6 +20520,50 @@
       "source": "6cdf4afa5ffa6d31",
       "output": "c4cbbc62b68462a0"
     },
+    "search.answer.continueInChat": {
+      "source": "f7788e9c99236bc9",
+      "output": "fc799cfa73e1d8a8"
+    },
+    "search.answer.failure.ai_unavailable": {
+      "source": "2c2479488162455f",
+      "output": "ce0b2db40c94ba8d"
+    },
+    "search.answer.failure.error": {
+      "source": "0ca0f4cd73f4038d",
+      "output": "78926132d407fb32"
+    },
+    "search.answer.failure.key_unreadable": {
+      "source": "8e1ed6ddcb20ed05",
+      "output": "451dfef7b4a05aee"
+    },
+    "search.answer.failure.nothing_found": {
+      "source": "dce8ea1d18a776e1",
+      "output": "c5dba00d2a2d142f"
+    },
+    "search.answer.failure.provider_failed": {
+      "source": "e649fa2ad35e6f0e",
+      "output": "7de46dc63dd866da"
+    },
+    "search.answer.failure.timed_out": {
+      "source": "f3382c537a75b83d",
+      "output": "2718479602270a94"
+    },
+    "search.answer.label": {
+      "source": "6c81c7eb6129452f",
+      "output": "00b8d10ccbeda93e"
+    },
+    "search.answer.loading": {
+      "source": "c23e0085e7d8a3fb",
+      "output": "6e167abe2ab383ec"
+    },
+    "search.answer.note": {
+      "source": "67b65dd2db8be3da",
+      "output": "191ee8a39a4272c2"
+    },
+    "search.answer.untitled": {
+      "source": "949deca14afa4fa6",
+      "output": "f59ab8d1331b7b16"
+    },
     "search.builder.add": {
       "source": "cbb95cf02b7d0216",
       "output": "9fd728c66c9a256b"
@@ -20799,6 +20867,10 @@
     "search.nodeView.resultsLoading": {
       "source": "16d487db50a30d2c",
       "output": "2d6a51687d54b40e"
+    },
+    "search.page.answerSwitch": {
+      "source": "6c81c7eb6129452f",
+      "output": "00b8d10ccbeda93e"
     },
     "search.page.cancel": {
       "source": "f7ff1178af202f6f",
@@ -46370,6 +46442,30 @@
       "source": "c3d6c2ef640cae55",
       "output": "8ae3dc037e41c8d8"
     },
+    "features.such-kurzantwort.details.p1": {
+      "source": "bfd26cb011136530",
+      "output": "c9a815988755bf76"
+    },
+    "features.such-kurzantwort.details.p2": {
+      "source": "276efa7714b4d3f8",
+      "output": "7829f8dc56946f4b"
+    },
+    "features.such-kurzantwort.details.p3": {
+      "source": "4f55035b3b048b66",
+      "output": "25620e60458d072f"
+    },
+    "features.such-kurzantwort.summary": {
+      "source": "a621f2b2c8d87c35",
+      "output": "dd5f1366fbd4339a"
+    },
+    "features.such-kurzantwort.title": {
+      "source": "59a2a948d58b7cf3",
+      "output": "fb3519e270aee075"
+    },
+    "features.such-kurzantwort.where": {
+      "source": "37d17fb3c4943bf4",
+      "output": "79fb5f8c7ed02cf7"
+    },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
       "output": "fb9d4aef1d516ff5"
@@ -49818,6 +49914,50 @@
       "source": "6cdf4afa5ffa6d31",
       "output": "e6ae01f11188ea36"
     },
+    "search.answer.continueInChat": {
+      "source": "f7788e9c99236bc9",
+      "output": "2dbc1920ffe59a68"
+    },
+    "search.answer.failure.ai_unavailable": {
+      "source": "2c2479488162455f",
+      "output": "e38f3c22aaea082a"
+    },
+    "search.answer.failure.error": {
+      "source": "0ca0f4cd73f4038d",
+      "output": "5882214901f96635"
+    },
+    "search.answer.failure.key_unreadable": {
+      "source": "8e1ed6ddcb20ed05",
+      "output": "acb2a432e21b4a0d"
+    },
+    "search.answer.failure.nothing_found": {
+      "source": "dce8ea1d18a776e1",
+      "output": "6ec946901472c502"
+    },
+    "search.answer.failure.provider_failed": {
+      "source": "e649fa2ad35e6f0e",
+      "output": "5a9c0ae0a55ae42e"
+    },
+    "search.answer.failure.timed_out": {
+      "source": "f3382c537a75b83d",
+      "output": "03ae644d5a940032"
+    },
+    "search.answer.label": {
+      "source": "6c81c7eb6129452f",
+      "output": "eb289a3db3e42cd1"
+    },
+    "search.answer.loading": {
+      "source": "c23e0085e7d8a3fb",
+      "output": "09f39f73837a67ff"
+    },
+    "search.answer.note": {
+      "source": "67b65dd2db8be3da",
+      "output": "db5d4cedf79305cd"
+    },
+    "search.answer.untitled": {
+      "source": "949deca14afa4fa6",
+      "output": "30d1a8cd45b235e9"
+    },
     "search.builder.add": {
       "source": "cbb95cf02b7d0216",
       "output": "7542a5e800f9280a"
@@ -50121,6 +50261,10 @@
     "search.nodeView.resultsLoading": {
       "source": "16d487db50a30d2c",
       "output": "2ae47f798ee416e4"
+    },
+    "search.page.answerSwitch": {
+      "source": "6c81c7eb6129452f",
+      "output": "eb289a3db3e42cd1"
     },
     "search.page.cancel": {
       "source": "f7ff1178af202f6f",
@@ -75692,6 +75836,30 @@
       "source": "c3d6c2ef640cae55",
       "output": "d11415ab2d1e4dd1"
     },
+    "features.such-kurzantwort.details.p1": {
+      "source": "bfd26cb011136530",
+      "output": "31d7cbc67893e957"
+    },
+    "features.such-kurzantwort.details.p2": {
+      "source": "276efa7714b4d3f8",
+      "output": "06fd5829e23a9546"
+    },
+    "features.such-kurzantwort.details.p3": {
+      "source": "4f55035b3b048b66",
+      "output": "6b16f277bb6a6bb6"
+    },
+    "features.such-kurzantwort.summary": {
+      "source": "a621f2b2c8d87c35",
+      "output": "ea800432a2e69ba7"
+    },
+    "features.such-kurzantwort.title": {
+      "source": "59a2a948d58b7cf3",
+      "output": "0c91b3064d3e0516"
+    },
+    "features.such-kurzantwort.where": {
+      "source": "37d17fb3c4943bf4",
+      "output": "96ed1e3705682f7d"
+    },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
       "output": "00f13891c8ad9962"
@@ -79140,6 +79308,50 @@
       "source": "6cdf4afa5ffa6d31",
       "output": "55e38f86e87249b9"
     },
+    "search.answer.continueInChat": {
+      "source": "f7788e9c99236bc9",
+      "output": "3fc35945da954573"
+    },
+    "search.answer.failure.ai_unavailable": {
+      "source": "2c2479488162455f",
+      "output": "895592373119e4d2"
+    },
+    "search.answer.failure.error": {
+      "source": "0ca0f4cd73f4038d",
+      "output": "7007a7acaa9ca4df"
+    },
+    "search.answer.failure.key_unreadable": {
+      "source": "8e1ed6ddcb20ed05",
+      "output": "1db216d6741b5434"
+    },
+    "search.answer.failure.nothing_found": {
+      "source": "dce8ea1d18a776e1",
+      "output": "f94f92f570c225a1"
+    },
+    "search.answer.failure.provider_failed": {
+      "source": "e649fa2ad35e6f0e",
+      "output": "97a6805202629ff8"
+    },
+    "search.answer.failure.timed_out": {
+      "source": "f3382c537a75b83d",
+      "output": "605e098b90bdc5d2"
+    },
+    "search.answer.label": {
+      "source": "6c81c7eb6129452f",
+      "output": "1e0ec40e4266a2b7"
+    },
+    "search.answer.loading": {
+      "source": "c23e0085e7d8a3fb",
+      "output": "9e16be2cfe79fdd6"
+    },
+    "search.answer.note": {
+      "source": "67b65dd2db8be3da",
+      "output": "4b27cdd555a59346"
+    },
+    "search.answer.untitled": {
+      "source": "949deca14afa4fa6",
+      "output": "2c847c1c25d59e21"
+    },
     "search.builder.add": {
       "source": "cbb95cf02b7d0216",
       "output": "00f9c5334547a30f"
@@ -79443,6 +79655,10 @@
     "search.nodeView.resultsLoading": {
       "source": "16d487db50a30d2c",
       "output": "2c38734a28265575"
+    },
+    "search.page.answerSwitch": {
+      "source": "6c81c7eb6129452f",
+      "output": "1e0ec40e4266a2b7"
     },
     "search.page.cancel": {
       "source": "f7ff1178af202f6f",
@@ -105014,6 +105230,30 @@
       "source": "c3d6c2ef640cae55",
       "output": "b86a2c52eaca65ab"
     },
+    "features.such-kurzantwort.details.p1": {
+      "source": "bfd26cb011136530",
+      "output": "41b31a1617434f70"
+    },
+    "features.such-kurzantwort.details.p2": {
+      "source": "276efa7714b4d3f8",
+      "output": "265dc22db3a6b68d"
+    },
+    "features.such-kurzantwort.details.p3": {
+      "source": "4f55035b3b048b66",
+      "output": "48b224651e139e2c"
+    },
+    "features.such-kurzantwort.summary": {
+      "source": "a621f2b2c8d87c35",
+      "output": "309ade6270e48a20"
+    },
+    "features.such-kurzantwort.title": {
+      "source": "59a2a948d58b7cf3",
+      "output": "7dd2fec07fdf6c0c"
+    },
+    "features.such-kurzantwort.where": {
+      "source": "37d17fb3c4943bf4",
+      "output": "809534ae240636d3"
+    },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
       "output": "aaf71741c1c61be3"
@@ -108462,6 +108702,50 @@
       "source": "6cdf4afa5ffa6d31",
       "output": "67da46523a377da9"
     },
+    "search.answer.continueInChat": {
+      "source": "f7788e9c99236bc9",
+      "output": "8ffff00f23d681b1"
+    },
+    "search.answer.failure.ai_unavailable": {
+      "source": "2c2479488162455f",
+      "output": "d01ffe7bcad29ffd"
+    },
+    "search.answer.failure.error": {
+      "source": "0ca0f4cd73f4038d",
+      "output": "978e6e03a05fdb32"
+    },
+    "search.answer.failure.key_unreadable": {
+      "source": "8e1ed6ddcb20ed05",
+      "output": "21b60d4523d7192d"
+    },
+    "search.answer.failure.nothing_found": {
+      "source": "dce8ea1d18a776e1",
+      "output": "7451d3e155698d03"
+    },
+    "search.answer.failure.provider_failed": {
+      "source": "e649fa2ad35e6f0e",
+      "output": "3c08cf2d818d593f"
+    },
+    "search.answer.failure.timed_out": {
+      "source": "f3382c537a75b83d",
+      "output": "92a3f9c2a80e6b2b"
+    },
+    "search.answer.label": {
+      "source": "6c81c7eb6129452f",
+      "output": "6150738cd80841ea"
+    },
+    "search.answer.loading": {
+      "source": "c23e0085e7d8a3fb",
+      "output": "2c6bc83317c691b2"
+    },
+    "search.answer.note": {
+      "source": "67b65dd2db8be3da",
+      "output": "99c0241d545f8c58"
+    },
+    "search.answer.untitled": {
+      "source": "949deca14afa4fa6",
+      "output": "bc0274205537c131"
+    },
     "search.builder.add": {
       "source": "cbb95cf02b7d0216",
       "output": "84cbef7b19b823d9"
@@ -108765,6 +109049,10 @@
     "search.nodeView.resultsLoading": {
       "source": "16d487db50a30d2c",
       "output": "4968dd284cad9fc8"
+    },
+    "search.page.answerSwitch": {
+      "source": "6c81c7eb6129452f",
+      "output": "6150738cd80841ea"
     },
     "search.page.cancel": {
       "source": "f7ff1178af202f6f",
@@ -134336,6 +134624,30 @@
       "source": "c3d6c2ef640cae55",
       "output": "3f09c0a63d14aa9b"
     },
+    "features.such-kurzantwort.details.p1": {
+      "source": "bfd26cb011136530",
+      "output": "6e86fb412e81b5f4"
+    },
+    "features.such-kurzantwort.details.p2": {
+      "source": "276efa7714b4d3f8",
+      "output": "950355f3957469e8"
+    },
+    "features.such-kurzantwort.details.p3": {
+      "source": "4f55035b3b048b66",
+      "output": "498eac3ffb048a4e"
+    },
+    "features.such-kurzantwort.summary": {
+      "source": "a621f2b2c8d87c35",
+      "output": "8a251355169258b6"
+    },
+    "features.such-kurzantwort.title": {
+      "source": "59a2a948d58b7cf3",
+      "output": "e80e5e82f1f32365"
+    },
+    "features.such-kurzantwort.where": {
+      "source": "37d17fb3c4943bf4",
+      "output": "9dd215522447e5b4"
+    },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
       "output": "d616d91fdb10eb28"
@@ -137784,6 +138096,50 @@
       "source": "6cdf4afa5ffa6d31",
       "output": "6cdf4afa5ffa6d31"
     },
+    "search.answer.continueInChat": {
+      "source": "f7788e9c99236bc9",
+      "output": "8ab12b93029673de"
+    },
+    "search.answer.failure.ai_unavailable": {
+      "source": "2c2479488162455f",
+      "output": "5973180d69a250b3"
+    },
+    "search.answer.failure.error": {
+      "source": "0ca0f4cd73f4038d",
+      "output": "81f849c00cdf2803"
+    },
+    "search.answer.failure.key_unreadable": {
+      "source": "8e1ed6ddcb20ed05",
+      "output": "1c1e41e662b7b79b"
+    },
+    "search.answer.failure.nothing_found": {
+      "source": "dce8ea1d18a776e1",
+      "output": "9da6f65cd718fcb1"
+    },
+    "search.answer.failure.provider_failed": {
+      "source": "e649fa2ad35e6f0e",
+      "output": "9243c340e5a05335"
+    },
+    "search.answer.failure.timed_out": {
+      "source": "f3382c537a75b83d",
+      "output": "980eab8176be35f0"
+    },
+    "search.answer.label": {
+      "source": "6c81c7eb6129452f",
+      "output": "bf4d37db7ad8c343"
+    },
+    "search.answer.loading": {
+      "source": "c23e0085e7d8a3fb",
+      "output": "5542ec84080e4f0c"
+    },
+    "search.answer.note": {
+      "source": "67b65dd2db8be3da",
+      "output": "11c987f258d71823"
+    },
+    "search.answer.untitled": {
+      "source": "949deca14afa4fa6",
+      "output": "c8cede0af6281136"
+    },
     "search.builder.add": {
       "source": "cbb95cf02b7d0216",
       "output": "f993e2f49b3c68f1"
@@ -138087,6 +138443,10 @@
     "search.nodeView.resultsLoading": {
       "source": "16d487db50a30d2c",
       "output": "c6cc779c51f5d918"
+    },
+    "search.page.answerSwitch": {
+      "source": "6c81c7eb6129452f",
+      "output": "bf4d37db7ad8c343"
     },
     "search.page.cancel": {
       "source": "f7ff1178af202f6f",
@@ -163658,6 +164018,30 @@
       "source": "c3d6c2ef640cae55",
       "output": "5b227e0469645a16"
     },
+    "features.such-kurzantwort.details.p1": {
+      "source": "bfd26cb011136530",
+      "output": "2c2efa20c331d66b"
+    },
+    "features.such-kurzantwort.details.p2": {
+      "source": "276efa7714b4d3f8",
+      "output": "2fb0b7b5342c467b"
+    },
+    "features.such-kurzantwort.details.p3": {
+      "source": "4f55035b3b048b66",
+      "output": "569d3ef3551dc777"
+    },
+    "features.such-kurzantwort.summary": {
+      "source": "a621f2b2c8d87c35",
+      "output": "426deba4de6f0bdf"
+    },
+    "features.such-kurzantwort.title": {
+      "source": "59a2a948d58b7cf3",
+      "output": "e996de4e13f7dd11"
+    },
+    "features.such-kurzantwort.where": {
+      "source": "37d17fb3c4943bf4",
+      "output": "34b0ecceb94c610d"
+    },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
       "output": "16a3d8e127840cc4"
@@ -167106,6 +167490,50 @@
       "source": "6cdf4afa5ffa6d31",
       "output": "bfe7d4b8d76c8271"
     },
+    "search.answer.continueInChat": {
+      "source": "f7788e9c99236bc9",
+      "output": "92ae1c453f6ef666"
+    },
+    "search.answer.failure.ai_unavailable": {
+      "source": "2c2479488162455f",
+      "output": "20b2d7b255cbf0a4"
+    },
+    "search.answer.failure.error": {
+      "source": "0ca0f4cd73f4038d",
+      "output": "978831d431bc6abd"
+    },
+    "search.answer.failure.key_unreadable": {
+      "source": "8e1ed6ddcb20ed05",
+      "output": "6842449f58856ba1"
+    },
+    "search.answer.failure.nothing_found": {
+      "source": "dce8ea1d18a776e1",
+      "output": "7dd2222f42307e78"
+    },
+    "search.answer.failure.provider_failed": {
+      "source": "e649fa2ad35e6f0e",
+      "output": "89a0dc3fdb8ad21f"
+    },
+    "search.answer.failure.timed_out": {
+      "source": "f3382c537a75b83d",
+      "output": "e96f8972a456000d"
+    },
+    "search.answer.label": {
+      "source": "6c81c7eb6129452f",
+      "output": "48444e6a3d443d9a"
+    },
+    "search.answer.loading": {
+      "source": "c23e0085e7d8a3fb",
+      "output": "87444ac8555b21a6"
+    },
+    "search.answer.note": {
+      "source": "67b65dd2db8be3da",
+      "output": "f750ea5d12d8e415"
+    },
+    "search.answer.untitled": {
+      "source": "949deca14afa4fa6",
+      "output": "5604e5096a53eba8"
+    },
     "search.builder.add": {
       "source": "cbb95cf02b7d0216",
       "output": "6caa5f4498e5bfc1"
@@ -167409,6 +167837,10 @@
     "search.nodeView.resultsLoading": {
       "source": "16d487db50a30d2c",
       "output": "8967118b336c9ffd"
+    },
+    "search.page.answerSwitch": {
+      "source": "6c81c7eb6129452f",
+      "output": "48444e6a3d443d9a"
     },
     "search.page.cancel": {
       "source": "f7ff1178af202f6f",
@@ -192980,6 +193412,30 @@
       "source": "c3d6c2ef640cae55",
       "output": "8e2cbb4443ee4839"
     },
+    "features.such-kurzantwort.details.p1": {
+      "source": "bfd26cb011136530",
+      "output": "427ceb0d7efb5a84"
+    },
+    "features.such-kurzantwort.details.p2": {
+      "source": "276efa7714b4d3f8",
+      "output": "7eacc0f8bb2232f0"
+    },
+    "features.such-kurzantwort.details.p3": {
+      "source": "4f55035b3b048b66",
+      "output": "ece653b6a49ec5d6"
+    },
+    "features.such-kurzantwort.summary": {
+      "source": "a621f2b2c8d87c35",
+      "output": "c3b7c0017156f3b0"
+    },
+    "features.such-kurzantwort.title": {
+      "source": "59a2a948d58b7cf3",
+      "output": "03757269c2f06583"
+    },
+    "features.such-kurzantwort.where": {
+      "source": "37d17fb3c4943bf4",
+      "output": "d28f38107eae394c"
+    },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
       "output": "11fc514e36e49590"
@@ -196428,6 +196884,50 @@
       "source": "6cdf4afa5ffa6d31",
       "output": "7c972069fb575610"
     },
+    "search.answer.continueInChat": {
+      "source": "f7788e9c99236bc9",
+      "output": "d9d46c1196bc719d"
+    },
+    "search.answer.failure.ai_unavailable": {
+      "source": "2c2479488162455f",
+      "output": "8e2804a18816fdb8"
+    },
+    "search.answer.failure.error": {
+      "source": "0ca0f4cd73f4038d",
+      "output": "44f6d1f7fbae0f2a"
+    },
+    "search.answer.failure.key_unreadable": {
+      "source": "8e1ed6ddcb20ed05",
+      "output": "e76851627f83c6f6"
+    },
+    "search.answer.failure.nothing_found": {
+      "source": "dce8ea1d18a776e1",
+      "output": "23ff7365d1f47294"
+    },
+    "search.answer.failure.provider_failed": {
+      "source": "e649fa2ad35e6f0e",
+      "output": "ab695490833ec01a"
+    },
+    "search.answer.failure.timed_out": {
+      "source": "f3382c537a75b83d",
+      "output": "298de9a13eec57e8"
+    },
+    "search.answer.label": {
+      "source": "6c81c7eb6129452f",
+      "output": "c19a857aaa68eb72"
+    },
+    "search.answer.loading": {
+      "source": "c23e0085e7d8a3fb",
+      "output": "8fe592872581d51f"
+    },
+    "search.answer.note": {
+      "source": "67b65dd2db8be3da",
+      "output": "3d8f2a90fc4b4058"
+    },
+    "search.answer.untitled": {
+      "source": "949deca14afa4fa6",
+      "output": "9469c6553b7543ea"
+    },
     "search.builder.add": {
       "source": "cbb95cf02b7d0216",
       "output": "967bcf34a9138e10"
@@ -196731,6 +197231,10 @@
     "search.nodeView.resultsLoading": {
       "source": "16d487db50a30d2c",
       "output": "2ae47f798ee416e4"
+    },
+    "search.page.answerSwitch": {
+      "source": "6c81c7eb6129452f",
+      "output": "c19a857aaa68eb72"
     },
     "search.page.cancel": {
       "source": "f7ff1178af202f6f",

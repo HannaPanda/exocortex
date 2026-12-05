@@ -1834,5 +1834,15 @@
       "p2": "Standardmäßig ist er aus. Mit Strg + K schaltest du ihn ebenfalls ein und aus („Fokus-Modus einschalten“). Agenten lesen und setzen ihn über exo_me_preferences und exo_me_preferences_set, als typingFocus (true oder false). Der Befehl „Fokus“, der Navigation und Kontextbereich ganz schließt, bleibt daneben bestehen."
     },
     "where": "Einstellungen, Darstellung. Außerdem in der Befehlspalette."
+  },
+  "such-kurzantwort": {
+    "title": "KI-Kurzantwort in der großen Suche",
+    "summary": "Auf Wunsch beantwortet die KI deine Suchwörter oben über den Treffern in zwei bis vier Sätzen, aus deinen eigenen Seiten und mit Belegen. Standardmäßig ist sie aus; ein Klick führt mit derselben Frage in einen Chat.",
+    "details": {
+      "p1": "In der großen Suche steht über den Treffern der Schalter „KI-Kurzantwort“. Er ist aus, bis du ihn einschaltest, und der Browser merkt sich deine Wahl. Ist er an, liest die KI die Abschnitte deiner Seiten, die am besten zu den Wörtern passen, und blendet über den Treffern eine kurze Antwort ein. Jede Aussage trägt eine Nummer, und darunter stehen die Seiten, aus denen sie stammt, zum Anklicken.",
+      "p2": "Die Antwort beachtet nur die Suchwörter, nicht die Filter darunter. Sie wartet, bis du einen Moment nicht mehr tippst, und dieselben Wörter werden in einem Tab nur einmal gefragt, auch wenn du zurückkommst. Findet sich keine passende Seite, wird gar kein Modell gefragt. Gelesen wird nur der Text deiner Seiten, keine angehängten Dateien, und die KI kann dabei nichts verändern.",
+      "p3": "Jede Antwort ist ein kleiner KI-Aufruf auf dem Schlüssel des Arbeitsbereichs und erscheint in der Nutzungsübersicht wie andere Vorschläge. „Im Chat weiterfragen“ öffnet den KI-Chat mit derselben Frage, dort geht es mit allen Werkzeugen weiter."
+    },
+    "where": "Große Suche (Strg+K, Wörter tippen, „in der großen Suche öffnen“), Schalter „KI-Kurzantwort“ über den Treffern."
   }
 }

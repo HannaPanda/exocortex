@@ -97,7 +97,8 @@
       "submit": "Save"
     },
     "previewSwitch": "Preview",
-    "previewLabel": "Result preview"
+    "previewLabel": "Result preview",
+    "answerSwitch": "AI quick answer"
   },
   "nodeView": {
     "fallbackName": "Saved search",
@@ -155,5 +156,20 @@
     "loading": "Loading page",
     "failed": "Page not loaded",
     "notAPage": "The preview does not show databases and projects. Open them to look inside."
+  },
+  "answer": {
+    "label": "AI quick answer",
+    "loading": "The AI is reading matching pages",
+    "untitled": "Untitled",
+    "note": "Summarized from your pages, without the filters. May be mistaken; references show where it comes from.",
+    "continueInChat": "Ask more in chat",
+    "failure": {
+      "nothing_found": "No page matches well enough for a quick answer.",
+      "ai_unavailable": "AI is turned off in this workspace or has no model configured.",
+      "provider_failed": "The model didn’t respond this time.",
+      "key_unreadable": "This workspace’s custom AI key cannot be read.",
+      "timed_out": "The answer didn’t arrive in time.",
+      "error": "Could not retrieve the quick answer."
+    }
   }
 }

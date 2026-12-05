@@ -1834,5 +1834,15 @@
       "p2": "Domyślnie funkcja ta jest wyłączona. Za pomocą Strg + K możesz ją również włączać i wyłączać („Włącz tryb skupienia”). Agenci odczytują i ustawiają ją przez exo_me_preferences i exo_me_preferences_set jako typingFocus (true lub false). Polecenie „Fokus”, które całkowicie zamyka nawigację i panel kontekstowy, nadal działa niezależnie."
     },
     "where": "Ustawienia, Wygląd. Ponadto w palecie poleceń."
+  },
+  "such-kurzantwort": {
+    "title": "Krótka odpowiedź AI w wyszukiwaniu zaawansowanym",
+    "summary": "Na życzenie AI odpowiada na twoje wyszukiwane słowa w dwóch do czterech zdań nad wynikami, na podstawie twoich własnych stron i ze źródłami. Domyślnie jest wyłączona; jedno kliknięcie przenosi cię z tym samym pytaniem do czatu.",
+    "details": {
+      "p1": "W wyszukiwaniu zaawansowanym nad wynikami znajduje się przełącznik „Krótka odpowiedź AI”. Jest wyłączony, dopóki go nie włączysz, a przeglądarka zapamiętuje twój wybór. Gdy jest włączony, AI czyta fragmenty twoich stron, które najlepiej pasują do słów, i wyświetla nad wynikami krótką odpowiedź. Każde stwierdzenie ma numer, a poniżej znajdują się klikalne strony, z których pochodzi.",
+      "p2": "Odpowiedź uwzględnia tylko wyszukiwane słowa, a nie filtry poniżej. Czeka chwilę po zakończeniu wpisywania, a te same słowa są w danej karcie odpytywane tylko raz, nawet po powrocie. Jeśli nie ma pasującej strony, żaden model nie jest odpytywany. Odczytywany jest tylko tekst twoich stron, bez załączonych plików, a AI nie może przy tym niczego zmienić.",
+      "p3": "Każda odpowiedź to małe wywołanie AI z użyciem klucza obszaru roboczego i pojawia się w przeglądzie użycia tak jak inne sugestie. „Kontynuuj pytanie na czacie” otwiera czat AI z tym samym pytaniem, gdzie możesz kontynuować z użyciem wszystkich narzędzi."
+    },
+    "where": "Wyszukiwanie zaawansowane (Strg+K, wpisz słowa, „otwórz w wyszukiwaniu zaawansowanym”), przełącznik „Krótka odpowiedź AI” nad wynikami."
   }
 }

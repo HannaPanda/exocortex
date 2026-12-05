@@ -111,3 +111,33 @@ test.describe('search area', () => {
     await expect(preview).toBeVisible();
   });
 });
+
+// Issue #298, the last stage: the short AI answer is off until switched on.
+// Words no page holds answer `nothing_found` without asking any model, so
+// this test costs nothing; the answer itself was verified live by hand.
+test.describe('search area short answer', () => {
+  test('stays off by default and answers words nothing holds without a model', async ({ page }) => {
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    await page.evaluate(() => localStorage.removeItem('exocortex.search.aiAnswer'));
+    const marker = `kurzantwortleer${Date.now().toString(36)}`;
+    await page.goto(`/arbeitsbereich/${workspaceIdFrom(page)}/suche?q=${marker}`);
+
+    const answerSwitch = page.getByTestId('search-answer-switch');
+    await expect(answerSwitch).not.toBeChecked();
+    await expect(page.getByTestId('search-answer')).toHaveCount(0);
+
+    await answerSwitch.click();
+    const answer = page.getByTestId('search-answer');
+    await expect(answer).toBeVisible();
+    await expect(page.getByTestId('search-answer-failed')).toContainText('Keine Seite passt', {
+      timeout: 20_000,
+    });
+    await expect(page.getByTestId('search-answer-chat')).toBeEnabled();
+
+    // The choice is the browser's, and it outlives a reload.
+    await page.reload();
+    await expect(page.getByTestId('search-answer-switch')).toBeChecked();
+    await page.evaluate(() => localStorage.removeItem('exocortex.search.aiAnswer'));
+  });
+});

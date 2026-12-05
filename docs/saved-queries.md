@@ -122,6 +122,10 @@ every page view.
   whole (`search-preview.tsx`): the fragment route a transclusion uses, drawn
   by `ReadOnlyDocument`, so no collaboration session opens. The switch is kept
   in `localStorage` as `exocortex.search.preview` (#298).
+- Above the hits, off until switched on, the "KI-Kurzantwort"
+  (`search-answer.tsx`) answers the words, not the filters, from the
+  passages the context compiler finds; see "The search's short answer" in
+  `docs/ai-architecture.md` (#298).
 - The slash menu's "Gespeicherte Suche einbetten" inserts the block; its node
   view is `apps/web/src/components/search/saved-query-node-view.tsx`.
 

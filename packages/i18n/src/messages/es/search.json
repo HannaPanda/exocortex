@@ -97,7 +97,8 @@
       "submit": "Guardar"
     },
     "previewSwitch": "Vista previa",
-    "previewLabel": "Vista previa del resultado"
+    "previewLabel": "Vista previa del resultado",
+    "answerSwitch": "Respuesta rápida de IA"
   },
   "nodeView": {
     "fallbackName": "Búsqueda guardada",
@@ -155,5 +156,20 @@
     "loading": "Cargando página",
     "failed": "No se pudo cargar la página",
     "notAPage": "La vista previa no muestra bases de datos ni proyectos. Ábrelos para ver el contenido."
+  },
+  "answer": {
+    "label": "Respuesta rápida de IA",
+    "loading": "La IA está leyendo las páginas coincidentes",
+    "untitled": "Sin título",
+    "note": "Resumen a partir de tus páginas, sin aplicar los filtros. Puede contener errores; las fuentes indican de dónde procede.",
+    "continueInChat": "Continuar preguntando en el chat",
+    "failure": {
+      "nothing_found": "Ninguna página coincide lo suficiente para una respuesta rápida.",
+      "ai_unavailable": "La IA está desactivada en este espacio de trabajo o no tiene ningún modelo asignado.",
+      "provider_failed": "El modelo no ha respondido esta vez.",
+      "key_unreadable": "No se puede leer la clave de IA propia de este espacio de trabajo.",
+      "timed_out": "La respuesta no ha llegado a tiempo.",
+      "error": "No se ha podido obtener la respuesta rápida."
+    }
   }
 }

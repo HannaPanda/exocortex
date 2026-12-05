@@ -1834,5 +1834,15 @@
       "p2": "Standaard staat hij uit. Met Strg + K schakel je hem eveneens in en uit („Focusmodus inschakelen”). Agents lezen en wijzigen hem via exo_me_preferences en exo_me_preferences_set, als typingFocus (true of false). De opdracht „Focus”, die de navigatie en het contextpaneel volledig sluit, blijft daarnaast gewoon bestaan."
     },
     "where": "Instellingen, Weergave. Ook in het opdrachtpalet."
+  },
+  "such-kurzantwort": {
+    "title": "Kort AI-antwoord in de uitgebreide zoekfunctie",
+    "summary": "Desgewenst beantwoordt de AI je zoektermen bovenaan de resultaten in twee tot vier zinnen, op basis van je eigen pagina’s en met bronvermeldingen. Standaard staat dit uit; één klik leidt je met dezelfde vraag naar een chat.",
+    "details": {
+      "p1": "In de uitgebreide zoekfunctie staat boven de resultaten de schakelaar „Kort AI-antwoord”. Deze staat uit totdat je hem aanzet, en de browser onthoudt je keuze. Als hij aanstaat, leest de AI de gedeelten van je pagina’s die het beste bij de zoektermen passen, en toont een kort antwoord boven de resultaten. Elke bewering heeft een nummer, en daaronder staan de pagina’s waaruit deze afkomstig is, klaar om op te klikken.",
+      "p2": "Het antwoord houdt alleen rekening met de zoektermen, niet met de filters eronder. Er wordt gewacht tot je even stopt met typen, en dezelfde termen worden in een tabblad slechts één keer opgevraagd, zelfs als je terugkeert. Wordt er geen passende pagina gevonden, dan wordt er helemaal geen model geraadpleegd. Alleen de tekst van je pagina’s wordt gelezen, geen bijgevoegde bestanden, en de AI kan daarbij niets wijzigen.",
+      "p3": "Elk antwoord is een kleine AI-aanroep via de sleutel van de werkruimte en verschijnt in het gebruiksoverzicht net zoals andere suggesties. „Verder vragen in chat” opent de AI-chat met dezelfde vraag, waar je verder kunt met alle tools."
+    },
+    "where": "Uitgebreide zoekfunctie (Strg+K, woorden typen, „in uitgebreide zoekfunctie openen”), schakelaar „Kort AI-antwoord” boven de resultaten."
   }
 }

@@ -53,6 +53,7 @@ import { usePersistentState } from '@/lib/use-persistent-state';
 
 import { SavedQueryBuilder } from './saved-query-builder';
 import { SavedQueryResults } from './saved-query-results';
+import { SearchAnswer } from './search-answer';
 import { useSearchMemory } from './search-memory';
 import { SearchPreview } from './search-preview';
 import { chatsSearchHref, pagesSearchHref, SearchScopeSwitch } from './search-scope-switch';
@@ -75,6 +76,14 @@ import { chatsSearchHref, pagesSearchHref, SearchScopeSwitch } from './search-sc
 /** The preview switch as stored: anything but `false` keeps it on. */
 function parsePreviewPreference(raw: string): boolean {
   return JSON.parse(raw) !== false;
+}
+
+/**
+ * The short AI answer's switch as stored (issue #298): off unless somebody
+ * switched it on, because every answer is a paid model call.
+ */
+function parseAnswerPreference(raw: string): boolean {
+  return JSON.parse(raw) === true;
 }
 
 /** Wider with the preview beside the list, which needs the room on a desk. */
@@ -111,6 +120,11 @@ export function SavedQueryPage({ workspaceId, savedQueryId }: SavedQueryPageProp
     'exocortex.search.preview',
     true,
     parsePreviewPreference,
+  );
+  const [answerOn, setAnswerOn] = usePersistentState(
+    'exocortex.search.aiAnswer',
+    false,
+    parseAnswerPreference,
   );
   const { lastOpenedId, markOpened } = useSearchMemory({
     workspaceId,
@@ -236,6 +250,10 @@ export function SavedQueryPage({ workspaceId, savedQueryId }: SavedQueryPageProp
       )}
 
       <ResultsSection
+        workspaceId={workspaceId}
+        text={definition.text ?? ''}
+        answerOn={answerOn}
+        onAnswerChange={setAnswerOn}
         preview={preview}
         display={display}
         worthRunning={worthRunning}
@@ -373,6 +391,10 @@ function DisplayOptions({
  * the hit opens as it always did.
  */
 function ResultsSection({
+  workspaceId,
+  text,
+  answerOn,
+  onAnswerChange,
   preview,
   display,
   worthRunning,
@@ -381,6 +403,10 @@ function ResultsSection({
   previewOn,
   onPreviewChange,
 }: {
+  workspaceId: string;
+  text: string;
+  answerOn: boolean;
+  onAnswerChange: (next: boolean) => void;
   preview: UseQueryResult<SavedQueryResultsResponse>;
   display: SavedQueryDisplay;
   worthRunning: boolean;
@@ -411,6 +437,15 @@ function ResultsSection({
               {`${preview.data.results.length} · ${preview.data.tookMs} ms · ${preview.data.adapter}`}
             </span>
           )}
+          <Label htmlFor="search-answer-switch" className="gap-2 text-xs font-normal">
+            <Switch
+              id="search-answer-switch"
+              data-testid="search-answer-switch"
+              checked={answerOn}
+              onCheckedChange={onAnswerChange}
+            />
+            {t('answerSwitch')}
+          </Label>
           <Label
             htmlFor="search-preview-switch"
             className="hidden gap-2 text-xs font-normal lg:flex"
@@ -425,6 +460,10 @@ function ResultsSection({
           </Label>
         </div>
       </div>
+
+      {answerOn && text.trim().length > 0 ? (
+        <SearchAnswer workspaceId={workspaceId} text={text} />
+      ) : null}
 
       <div
         className={

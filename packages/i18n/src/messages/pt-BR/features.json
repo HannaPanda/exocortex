@@ -1834,5 +1834,15 @@
       "p2": "Por padrão, ele vem desativado. Com Strg + K, você também pode ativá-lo e desativá-lo („Ativar modo de foco”). Os agentes leem e definem essa opção via exo_me_preferences e exo_me_preferences_set, como typingFocus (true ou false). O comando „Foco”, que fecha completamente a navegação e a área de contexto, continua disponível em paralelo."
     },
     "where": "Configurações, Aparência. Também na paleta de comandos."
+  },
+  "such-kurzantwort": {
+    "title": "Resposta rápida da IA na busca expandida",
+    "summary": "Se desejar, a IA responde às suas palavras de busca acima dos resultados em duas a quatro frases, com base nas suas próprias páginas e com referências. Por padrão, fica desativada; um clique leva você para um chat com a mesma pergunta.",
+    "details": {
+      "p1": "Na busca expandida, você encontra a opção „Resposta rápida da IA” acima dos resultados. Ela fica desativada até você ativá-la, e o navegador lembra a sua escolha. Quando ativada, a IA lê os trechos das suas páginas que melhor correspondem aos termos e exibe uma resposta curta acima dos resultados. Cada afirmação recebe um número, e abaixo aparecem as páginas de onde ela veio, prontas para clicar.",
+      "p2": "A resposta considera apenas as palavras de busca, não os filtros abaixo. Ela aguarda você parar de digitar por um instante, e os mesmos termos só são consultados uma vez por aba, mesmo se você voltar. Se nenhuma página correspondente for encontrada, nenhum modelo será consultado. Apenas o texto das suas páginas é lido, sem arquivos anexados, e a IA não pode alterar nada durante o processo.",
+      "p3": "Cada resposta é uma pequena chamada de IA na chave do espaço de trabalho e aparece na visão geral de uso como as outras sugestões. „Continuar no chat” abre o chat de IA com a mesma pergunta, permitindo continuar com todas as ferramentas."
+    },
+    "where": "Busca expandida (Strg+K, digitar palavras, „abrir na busca expandida”), opção „Resposta rápida da IA” acima dos resultados."
   }
 }

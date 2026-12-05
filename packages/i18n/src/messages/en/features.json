@@ -1834,5 +1834,15 @@
       "p2": "It is turned off by default. You can also toggle it on and off using Strg + K (“Turn on focus mode”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as typingFocus (true or false). The “Focus” command, which closes navigation and the context panel completely, remains available alongside it."
     },
     "where": "Settings, Appearance. Also in the command palette."
+  },
+  "such-kurzantwort": {
+    "title": "AI quick answer in full search",
+    "summary": "On request, the AI answers your search terms above the results in two to four sentences, drawn from your own pages and with citations. It is off by default; one click takes you into a chat with the same question.",
+    "details": {
+      "p1": "In full search, the “AI quick answer” toggle sits above the results. It stays off until you turn it on, and your browser remembers your choice. When on, the AI reads the sections of your pages that best match the terms and displays a short answer above the results. Each statement carries a number, and the pages it comes from are listed below for you to click.",
+      "p2": "The answer only considers the search terms, not the filters below. It waits until you pause typing, and the same terms are only queried once per tab, even if you navigate back. If no matching page is found, no model is queried at all. Only the text of your pages is read, no attached files, and the AI cannot change anything.",
+      "p3": "Each answer is a small AI request on the workspace’s key and appears in the usage overview like other suggestions. “Continue in chat” opens the AI chat with the same question, where you can keep going with all tools."
+    },
+    "where": "Full search (Strg+K, type words, “open in full search”), “AI quick answer” toggle above the results."
   }
 }

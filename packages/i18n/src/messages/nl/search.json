@@ -97,7 +97,8 @@
       "submit": "Opslaan"
     },
     "previewSwitch": "Voorbeeld",
-    "previewLabel": "Voorbeeld van het resultaat"
+    "previewLabel": "Voorbeeld van het resultaat",
+    "answerSwitch": "Kort AI-antwoord"
   },
   "nodeView": {
     "fallbackName": "Opgeslagen zoekopdracht",
@@ -155,5 +156,20 @@
     "loading": "Pagina wordt geladen",
     "failed": "Pagina niet geladen",
     "notAPage": "Databases en projecten worden niet getoond in het voorbeeld. Open ze om ze te bekijken."
+  },
+  "answer": {
+    "label": "Kort AI-antwoord",
+    "loading": "De AI leest de passende pagina’s",
+    "untitled": "Naamloos",
+    "note": "Samengevat uit je pagina’s, zonder de filters. Kan fouten bevatten; de bronnen tonen waar het vandaan komt.",
+    "continueInChat": "Verder vragen in de chat",
+    "failure": {
+      "nothing_found": "Geen enkele pagina past goed genoeg voor een kort antwoord.",
+      "ai_unavailable": "De AI is uitgeschakeld in deze werkruimte of heeft geen model.",
+      "provider_failed": "Het model heeft deze keer niet geantwoord.",
+      "key_unreadable": "De eigen AI-sleutel van deze werkruimte kan niet worden gelezen.",
+      "timed_out": "Het antwoord kwam niet op tijd.",
+      "error": "Het korte antwoord kon niet worden opgehaald."
+    }
   }
 }

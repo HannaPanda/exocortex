@@ -11,6 +11,8 @@ import {
   type SavedQueryListResponse,
   type SavedQueryResponse,
   type SavedQueryResultsResponse,
+  type SearchAnswerRequest,
+  type SearchAnswerResponse,
   type UpdateSavedQueryRequest,
 } from '@exocortex/contracts';
 
@@ -158,5 +160,34 @@ export function useDeleteSavedQuery(workspaceId: string) {
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: savedQueryKeys.list(workspaceId) });
     },
+  });
+}
+
+/**
+ * The short AI answer beside a search (issue #298).
+ *
+ * A query rather than a mutation because the same words should not be paid
+ * for twice: going back to the search shows the answer already bought, kept
+ * for the tab's life. The caller decides when the words have settled; nothing
+ * here fires on a keystroke. No retry, because every attempt is a paid call.
+ */
+export function useSearchAnswer(
+  workspaceId: string,
+  question: string | null,
+): UseQueryResult<SearchAnswerResponse> {
+  return useQuery({
+    queryKey: ['search-answer', workspaceId, question ?? ''],
+    queryFn: () => {
+      const body: SearchAnswerRequest = { q: question ?? '' };
+      return apiRequest<SearchAnswerResponse>(`/api/workspaces/${workspaceId}/search/answer`, {
+        method: 'POST',
+        body,
+      });
+    },
+    enabled: question !== null,
+    staleTime: Number.POSITIVE_INFINITY,
+    gcTime: 30 * 60_000,
+    retry: false,
+    refetchOnWindowFocus: false,
   });
 }

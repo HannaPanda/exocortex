@@ -473,4 +473,14 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     },
     shortcuts: ['Strg+K'],
   }),
+  defineFeature({
+    id: 'such-kurzantwort',
+    area: 'suche',
+    since: '2026-12-05',
+    references: ['#298', 'ADR-061', 'ADR-090'],
+    ui: {
+      path: '/arbeitsbereich',
+    },
+    tools: ['exo_search_answer'],
+  }),
 ];

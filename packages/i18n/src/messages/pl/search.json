@@ -97,7 +97,8 @@
       "submit": "Zapisz"
     },
     "previewSwitch": "Podgląd",
-    "previewLabel": "Podgląd wyniku"
+    "previewLabel": "Podgląd wyniku",
+    "answerSwitch": "Szybka odpowiedź SI"
   },
   "nodeView": {
     "fallbackName": "Zapisane wyszukiwanie",
@@ -155,5 +156,20 @@
     "loading": "Wczytywanie strony",
     "failed": "Nie udało się wczytać strony",
     "notAPage": "Podgląd nie obsługuje baz danych ani projektów. Otwórz je, aby zajrzeć do środka."
+  },
+  "answer": {
+    "label": "Szybka odpowiedź SI",
+    "loading": "SI czyta pasujące strony",
+    "untitled": "Bez tytułu",
+    "note": "Podsumowanie z twoich stron, z pominięciem filtrów. Może zawierać błędy; źródła pokazują, skąd pochodzą informacje.",
+    "continueInChat": "Dopytaj na czacie",
+    "failure": {
+      "nothing_found": "Żadna strona nie pasuje wystarczająco dobrze, aby wygenerować szybką odpowiedź.",
+      "ai_unavailable": "Sztuczna inteligencja jest wyłączona w tym obszarze roboczym lub brak przypisanego modelu.",
+      "provider_failed": "Tym razem model nie odpowiedział.",
+      "key_unreadable": "Nie można odczytać własnego klucza SI tego obszaru roboczego.",
+      "timed_out": "Odpowiedź nie nadeszła na czas.",
+      "error": "Nie udało się pobrać szybkiej odpowiedzi."
+    }
   }
 }

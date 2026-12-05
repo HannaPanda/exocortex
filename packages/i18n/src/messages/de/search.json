@@ -97,7 +97,8 @@
       "submit": "Speichern"
     },
     "previewSwitch": "Vorschau",
-    "previewLabel": "Vorschau des Treffers"
+    "previewLabel": "Vorschau des Treffers",
+    "answerSwitch": "KI-Kurzantwort"
   },
   "nodeView": {
     "fallbackName": "Gespeicherte Suche",
@@ -155,5 +156,20 @@
     "loading": "Seite wird geladen",
     "failed": "Seite nicht geladen",
     "notAPage": "Datenbanken und Projekte zeigt die Vorschau nicht. Öffne sie, um hineinzusehen."
+  },
+  "answer": {
+    "label": "KI-Kurzantwort",
+    "loading": "Die KI liest die passenden Seiten",
+    "untitled": "Ohne Titel",
+    "note": "Aus deinen Seiten zusammengefasst, ohne die Filter. Kann irren, die Belege zeigen, woher es stammt.",
+    "continueInChat": "Im Chat weiterfragen",
+    "failure": {
+      "nothing_found": "Keine Seite passt gut genug für eine Kurzantwort.",
+      "ai_unavailable": "Die KI ist in diesem Arbeitsbereich ausgeschaltet oder hat kein Modell.",
+      "provider_failed": "Das Modell hat diesmal nicht geantwortet.",
+      "key_unreadable": "Der eigene KI-Schlüssel dieses Arbeitsbereichs lässt sich nicht lesen.",
+      "timed_out": "Die Antwort kam nicht rechtzeitig.",
+      "error": "Die Kurzantwort ließ sich nicht abrufen."
+    }
   }
 }

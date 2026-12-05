@@ -1834,5 +1834,15 @@
       "p2": "L’opzione è disattivata per impostazione predefinita. Puoi attivarla e disattivarla anche con Strg + K („Attiva modalità Focus“). Gli agenti possono leggerla e impostarla tramite exo_me_preferences ed exo_me_preferences_set, come typingFocus (true o false). Il comando „Focus“, che chiude completamente la navigazione e l’area di contesto, rimane comunque disponibile."
     },
     "where": "Impostazioni, Aspetto. Anche nella tavolozza dei comandi."
+  },
+  "such-kurzantwort": {
+    "title": "Risposta rapida IA nella ricerca avanzata",
+    "summary": "Se lo desideri, l’IA risponde ai tuoi termini di ricerca sopra i risultati in due o quattro frasi, basandosi sulle tue pagine e con fonti verificate. Di default è disattivata; un clic avvia una chat con la stessa domanda.",
+    "details": {
+      "p1": "Nella ricerca avanzata, sopra i risultati, trovi l’interruttore «Risposta rapida IA». Rimane disattivato finché non lo attivi tu, e il browser ricorda la tua scelta. Quando è attivo, l’IA legge le sezioni delle tue pagine che meglio corrispondono ai termini di ricerca e mostra una breve risposta sopra i risultati. Ogni affermazione ha un numero e sotto sono elencate le pagine da cui proviene, pronte da cliccare.",
+      "p2": "La risposta tiene conto solo dei termini di ricerca, non dei filtri sottostanti. Attende finché non smetti di digitare per un istante, e le stesse parole vengono richieste una sola volta per scheda, anche se ci torni in seguito. Se non viene trovata alcuna pagina pertinente, non viene interrogato alcun modello. Viene letto solo il testo delle tue pagine, nessun file allegato, e l’IA non può modificare nulla in questo processo.",
+      "p3": "Ogni risposta è una piccola chiamata all’IA effettuata con la chiave dell’area di lavoro e compare nel riepilogo dei consumi come gli altri suggerimenti. «Continua nella chat» apre la chat IA con la stessa domanda, dove puoi proseguire usando tutti gli strumenti."
+    },
+    "where": "Ricerca avanzata (Strg+K, digita le parole, «apri nella ricerca avanzata»), interruttore «Risposta rapida IA» sopra i risultati."
   }
 }

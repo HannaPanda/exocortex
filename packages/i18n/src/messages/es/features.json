@@ -1834,5 +1834,15 @@
       "p2": "Por defecto está desactivado. También puedes activarlo y desactivarlo con Strg + K („Activar modo de concentración“). Los agentes lo leen y lo configuran a través de exo_me_preferences y exo_me_preferences_set, como typingFocus (true o false). El comando „Concentración“, que cierra por completo la navegación y el panel de contexto, sigue disponible de forma independiente."
     },
     "where": "Ajustes, Apariencia. También en la paleta de comandos."
+  },
+  "such-kurzantwort": {
+    "title": "Respuesta rápida de IA en la búsqueda global",
+    "summary": "Si quieres, la IA responde a tus términos de búsqueda encima de los resultados en dos o cuatro frases, basándose en tus propias páginas y con fuentes. Viene desactivada por defecto; un clic te lleva a un chat con la misma pregunta.",
+    "details": {
+      "p1": "En la búsqueda global, encima de los resultados, verás el interruptor «Respuesta rápida de IA». Está desactivado hasta que lo actives, y el navegador recuerda tu elección. Si está activado, la IA lee las secciones de tus páginas que mejor coinciden con las palabras y muestra una breve respuesta sobre los resultados. Cada afirmación incluye un número, y debajo aparecen las páginas de las que procede para que puedas abrirlas.",
+      "p2": "La respuesta solo tiene en cuenta los términos de búsqueda, no los filtros inferiores. Espera a que dejes de escribir un momento, y las mismas palabras solo se consultan una vez por pestaña, incluso si regresas. Si no se encuentra ninguna página relevante, no se consulta ningún modelo. Solo se lee el texto de tus páginas, no los archivos adjuntos, y la IA no puede modificar nada en este proceso.",
+      "p3": "Cada respuesta es una pequeña llamada de IA vinculada a la clave del espacio de trabajo y aparece en el resumen de uso como otras sugerencias. «Continuar en el chat» abre el chat de IA con la misma pregunta para seguir allí con todas las herramientas."
+    },
+    "where": "Búsqueda global (Strg+K, escribir palabras, «abrir en la búsqueda global»), interruptor «Respuesta rápida de IA» encima de los resultados."
   }
 }

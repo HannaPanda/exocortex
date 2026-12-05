@@ -213,7 +213,10 @@ What is deliberately still missing is listed under
   type, database properties, entities and a time window is stored as a
   question rather than a result list, answered again with the reader's own
   access on every look, and shown in the search area, in the navigation or as
-  a live list inside a page (ADR-042)
+  a live list inside a page (ADR-042). The search area filters by title,
+  creator, place and time, previews the hit beside the list, switches to the
+  chat search with the same words, and on request puts a short AI answer from
+  the matching passages above the hits (`exo_search_answer`, off by default)
 - an AI side panel with conversations, tool calling, page context, vision
   preprocessing and reasoning levels, against OpenRouter models configured in
   the admin area or the deterministic mock provider offline

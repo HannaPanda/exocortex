@@ -97,7 +97,8 @@
       "submit": "Enregistrer"
     },
     "previewSwitch": "Aperçu",
-    "previewLabel": "Aperçu du résultat"
+    "previewLabel": "Aperçu du résultat",
+    "answerSwitch": "Réponse rapide de l’IA"
   },
   "nodeView": {
     "fallbackName": "Recherche enregistrée",
@@ -155,5 +156,20 @@
     "loading": "Chargement de la page",
     "failed": "Page non chargée",
     "notAPage": "L’aperçu n’affiche pas les bases de données ni les projets. Ouvre-les pour voir leur contenu."
+  },
+  "answer": {
+    "label": "Réponse rapide de l’IA",
+    "loading": "L’IA lit les pages correspondantes",
+    "untitled": "Sans titre",
+    "note": "Synthèse issue de tes pages, sans les filtres. Des erreurs sont possibles, les sources indiquent la provenance.",
+    "continueInChat": "Poursuivre dans le chat",
+    "failure": {
+      "nothing_found": "Aucune page ne correspond assez pour fournir une réponse rapide.",
+      "ai_unavailable": "L’IA est désactivée dans cet espace de travail ou ne dispose d’aucun modèle.",
+      "provider_failed": "Le modèle n’a pas répondu cette fois-ci.",
+      "key_unreadable": "Impossible de lire la clé IA personnalisée de cet espace de travail.",
+      "timed_out": "La réponse n’est pas arrivée à temps.",
+      "error": "Impossible de récupérer la réponse rapide."
+    }
   }
 }

@@ -1834,5 +1834,15 @@
       "p2": "Il est désactivé par défaut. Tu peux aussi l’activer et le désactiver avec Strg + K (« Activer le mode focus »). Les agents le consultent et le modifient via exo_me_preferences et exo_me_preferences_set, sous le nom typingFocus (true ou false). La commande « Focus », qui ferme complètement la navigation et le panneau de contexte, reste disponible en parallèle."
     },
     "where": "Paramètres, Apparence. Également dans la palette de commandes."
+  },
+  "such-kurzantwort": {
+    "title": "Réponse rapide par IA dans la recherche globale",
+    "summary": "Si tu le souhaites, l’IA répond à tes termes de recherche au-dessus des résultats en deux à quatre phrases, à partir de tes propres pages et avec des sources. Elle est désactivée par défaut ; un clic te permet de poursuivre avec la même question dans un chat.",
+    "details": {
+      "p1": "Dans la recherche globale, le bouton « Réponse rapide par IA » se trouve au-dessus des résultats. Il reste désactivé jusqu’à ce que tu l’actives, et ton navigateur mémorise ton choix. Lorsqu’il est activé, l’IA lit les sections de tes pages qui correspondent le mieux aux termes et affiche une réponse courte au-dessus des résultats. Chaque affirmation porte un numéro, et les pages dont elle provient sont listées en dessous, prêtes à être cliquées.",
+      "p2": "La réponse ne tient compte que des termes de recherche, pas des filtres situés en dessous. Elle attend un instant que tu aies fini d’écrire, et les mêmes termes ne sont interrogés qu’une seule fois par onglet, même si tu y reviens. Si aucune page correspondante n’est trouvée, aucun modèle n’est sollicité. Seul le texte de tes pages est lu, aucun fichier joint, et l’IA ne peut rien modifier pendant ce processus.",
+      "p3": "Chaque réponse est un petit appel à l’IA utilisant la clé de l’espace de travail et apparaît dans l’aperçu de l’utilisation comme les autres suggestions. « Continuer dans le chat » ouvre le chat IA avec la même question, où tu peux poursuivre avec tous les outils."
+    },
+    "where": "Recherche globale (Strg+K, saisir des termes, « ouvrir dans la recherche globale »), bouton « Réponse rapide par IA » au-dessus des résultats."
   }
 }
