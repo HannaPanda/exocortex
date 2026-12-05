@@ -72,9 +72,14 @@ export class SettingsService {
    * entry is one resolved settings object, there is one per workspace, and a
    * deployment has as many workspaces as a person can name.
    */
+  //
+  // The entry holds the answer beside its expiry rather than spread into it:
+  // `forWorkspace` hands its result straight to a controller, and a spread
+  // entry answered every cache hit with an `expiresAt` the contract does not
+  // have (issue #220).
   private readonly workspaceCache = new Map<
     string,
-    ResolvedWorkspaceSettings & { expiresAt: number }
+    { value: ResolvedWorkspaceSettings; expiresAt: number }
   >();
 
   constructor(
@@ -129,7 +134,7 @@ export class SettingsService {
   async forWorkspace(workspaceId: string): Promise<ResolvedWorkspaceSettings> {
     const now = Date.now();
     const cached = this.workspaceCache.get(workspaceId);
-    if (cached !== undefined && cached.expiresAt > now) return cached;
+    if (cached !== undefined && cached.expiresAt > now) return cached.value;
 
     const base = await this.resolve();
     const workspaceRows = await this.prisma.workspaceSetting.findMany({
@@ -154,7 +159,7 @@ export class SettingsService {
       overriddenKeys,
       invalidKeys,
     };
-    this.workspaceCache.set(workspaceId, { ...resolved, expiresAt: now + CACHE_TTL_MS });
+    this.workspaceCache.set(workspaceId, { value: resolved, expiresAt: now + CACHE_TTL_MS });
     return resolved;
   }
 
