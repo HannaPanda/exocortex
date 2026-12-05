@@ -23,9 +23,9 @@ import {
 import { Prisma, type PrismaClient } from '@exocortex/database';
 import { serializeMarkdown, yjsStateToProseMirrorJson } from '@exocortex/editor';
 
+import { requireRunReader } from '../ai/run-access';
 import { AppError } from '../common/app-error';
 import { currentAiRunId } from '../common/correlation';
-import { requireRunReader } from '../ai/run-access';
 import { PRISMA } from '../platform/platform.module';
 import { RealtimeService } from '../realtime/realtime.service';
 
