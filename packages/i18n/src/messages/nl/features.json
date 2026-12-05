@@ -1827,9 +1827,9 @@
   },
   "fokus-modus-beim-schreiben": {
     "title": "Focusmodus: alles verbergen tijdens het schrijven",
-    "summary": "Onder Instellingen → Weergave schakel je de focusmodus in. Dan vervagen de navigatie, kopbalk en het contextpaneel zodra je op een pagina typt, en keren ze terug bij de eerste muisbeweging.",
+    "summary": "Onder Instellingen → Weergave schakel je de focusmodus in. De navigatie, kopbalk en het contextgebied faden dan soepel uit zodra je op een pagina typt, en keren langzaam terug zodra je de muis een stukje beweegt.",
     "details": {
-      "p1": "Er verschuift daarbij niets: de bedieningselementen worden enkel onzichtbaar, je regel blijft precies waar hij is. Wat zich onder de muis bevindt of de toetsenbordfocus heeft, blijft zichtbaar. Typen in andere velden, zoals in de AI-chat of in het zoekveld, en sneltoetsen zoals Strg + K verbergen niets.",
+      "p1": "Er verschuift daarbij niets: de bedieningselementen worden alleen onzichtbaar, je regel blijft precies waar hij is. Een korte trilling van je hand op het touchpad haalt ze niet terug, pas een echte beweging van ongeveer een centimeter. Wat zich onder de muis bevindt, blijft zichtbaar, en wat je met de Tab-toets bereikt, verschijnt meteen. Typen in andere velden, zoals in de AI-chat of de zoekfunctie, en sneltoetsen zoals Strg + K verbergen niets.",
       "p2": "Standaard staat hij uit. Met Strg + K schakel je hem eveneens in en uit („Focusmodus inschakelen”). Agents lezen en wijzigen hem via exo_me_preferences en exo_me_preferences_set, als typingFocus (true of false). De opdracht „Focus”, die de navigatie en het contextpaneel volledig sluit, blijft daarnaast gewoon bestaan."
     },
     "where": "Instellingen, Weergave. Ook in het opdrachtpalet."

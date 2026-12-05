@@ -182,7 +182,7 @@
     "loadError": "No se pudieron cargar los ajustes",
     "focusHeading": "Modo de enfoque",
     "focusLabel": "Ocultar controles al escribir",
-    "focusHint": "En cuanto empiezas a escribir en una página, la navegación, la barra superior y el panel de contexto se desvanecen suavemente; al mover el ratón vuelven a aparecer. Nada cambia de lugar: tu línea se queda exactamente donde está.",
+    "focusHint": "En cuanto empieces a escribir en una página, la navegación, la cabecera y el panel de contexto se desvanecerán suavemente; si mueves el ratón un poco, reaparecerán poco a poco. Un simple temblor de la mano no basta para que vuelvan. Nada se desplaza durante el proceso, tu línea permanece justo donde está.",
     "startHeading": "Página de inicio",
     "upcomingLabel": "Mostrar «Vence pronto»",
     "upcomingHint": "La página de inicio de un espacio de trabajo muestra elementos de las vistas de calendario cuya fecha esté dentro de los próximos siete días. Si no hay nada previsto en ninguna vista de calendario, esta sección no se mostrará."

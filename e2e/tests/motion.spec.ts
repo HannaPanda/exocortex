@@ -131,7 +131,7 @@ test.describe('motion (issue #299)', () => {
     }
   });
 
-  test('the focus mode fades the chrome while writing and brings it back with the pointer', async ({
+  test('the focus mode fades the chrome while writing and brings it back with a deliberate movement', async ({
     page,
   }) => {
     await setPreferences(page, { typingFocus: true });
@@ -158,9 +158,25 @@ test.describe('motion (issue #299)', () => {
       expect(after?.y).toBe(before?.y);
       expect(after?.x).toBe(before?.x);
 
-      await page.mouse.move(400, 400);
-      await page.mouse.move(420, 430);
+      // Issue #355: a twitch of the pointer is no reach for the chrome.
+      // The click left the pointer at the sentence's centre.
+      const x = (after?.x ?? 0) + (after?.width ?? 0) / 2;
+      const y = (after?.y ?? 0) + (after?.height ?? 0) / 2;
+      await page.mouse.move(x + 3, y + 2);
+      await page.mouse.move(x, y + 4);
+      await page.waitForTimeout(1_000);
+      expect(await opacity()).toBe('0');
+
+      // A deliberate movement brings it back, softly: over duration-settle
+      // on the gentle in-out curve rather than the quint ease-out.
+      await page.mouse.move(x + 200, y + 120, { steps: 12 });
       await expect.poll(opacity, { timeout: 5_000 }).toBe('1');
+      expect(
+        await topbar.evaluate((element) => {
+          const style = element.ownerDocument.defaultView?.getComputedStyle(element);
+          return [style?.transitionDuration, style?.transitionTimingFunction];
+        }),
+      ).toEqual(['0.48s', 'cubic-bezier(0.37, 0, 0.63, 1)']);
     } finally {
       await trash(page, documentId);
     }

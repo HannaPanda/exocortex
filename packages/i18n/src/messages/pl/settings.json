@@ -182,7 +182,7 @@
     "loadError": "Nie udało się załadować ustawień",
     "focusHeading": "Tryb skupienia",
     "focusLabel": "Ukrywaj elementy sterujące podczas pisania",
-    "focusHint": "Gdy tylko zaczniesz pisać na stronie, nawigacja, nagłówek i panel kontekstowy płynnie znikną; powrócą przy pierwszym ruchu myszą. Nic się przy tym nie przesuwa – twój wiersz pozostaje dokładnie tam, gdzie jest.",
+    "focusHint": "Gdy zaczniesz pisać na stronie, nawigacja, pasek górny i panel kontekstowy płynnie znikną; gdy przesuniesz mysz kawałek dalej, powoli powrócą. Krótkie drgnięcie dłoni nie wystarczy. Nic się przy tym nie przesuwa – twój wiersz pozostaje tam, gdzie jest.",
     "startHeading": "Strona startowa",
     "upcomingLabel": "Pokaż „Wkrótce upływające”",
     "upcomingHint": "Strona startowa obszaru roboczego wyświetla wpisy z widoków kalendarza, których data przypada w ciągu najbliższych siedmiu dni. Jeśli w żadnym widoku kalendarza nic nie zaplanowano, sekcja i tak się nie pojawi."

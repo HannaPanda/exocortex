@@ -214,9 +214,10 @@ export const TOKEN_GROUPS: readonly TokenGroup[] = [
     id: 'bewegung',
     title: 'Bewegung',
     kind: 'motion',
-    description: 'Eine Kurve, zwei Dauern. Bewegung meldet eine Zustandsänderung, sonst nichts.',
+    description: 'Zwei Kurven, zwei Dauern. Bewegung meldet eine Zustandsänderung, sonst nichts.',
     tokens: {
-      '--ease-out-quint': 'Die eine Kurve: schnell los, lang ausklingen',
+      '--ease-out-quint': 'Die Kurve für alles: schnell los, lang ausklingen',
+      '--ease-in-out-sine': 'Die Ausnahme für Rückkehr: sanft los, sanft an (Fokus-Modus)',
       '--duration-fast': 'Standard für jeden Übergang',
       '--duration-settle': 'Ausklingen eines Signals, das gefeuert hat',
     },

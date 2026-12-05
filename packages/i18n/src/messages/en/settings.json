@@ -182,7 +182,7 @@
     "loadError": "Could not load settings",
     "focusHeading": "Focus mode",
     "focusLabel": "Hide controls while writing",
-    "focusHint": "As soon as you type into a page, the navigation, header, and context panel softly fade out; on the first mouse movement, they are back. Nothing shifts in the process; your line stays where it is.",
+    "focusHint": "As soon as you type into a page, the navigation, header, and context pane gently fade out; move your mouse a bit, and they slowly return. A quick twitch of your hand won’t trigger this. Nothing shifts in the process; your line stays right where it is.",
     "startHeading": "Home page",
     "upcomingLabel": "Show “Due soon”",
     "upcomingHint": "A workspace’s home page lists entries from calendar views whose date falls within the next seven days. If nothing is due in any calendar view, the section stays hidden anyway."

@@ -182,7 +182,7 @@
     "loadError": "Die Einstellungen konnten nicht geladen werden",
     "focusHeading": "Fokus-Modus",
     "focusLabel": "Beim Schreiben Bedienelemente ausblenden",
-    "focusHint": "Sobald du in eine Seite tippst, blenden Navigation, Kopfleiste und Kontextbereich sanft aus; bei der ersten Mausbewegung sind sie wieder da. Nichts verschiebt sich dabei, deine Zeile bleibt, wo sie ist.",
+    "focusHint": "Sobald du in eine Seite tippst, blenden Navigation, Kopfleiste und Kontextbereich sanft aus; bewegst du die Maus ein Stück, kommen sie langsam zurück. Ein kurzes Zucken der Hand reicht dafür nicht. Nichts verschiebt sich dabei, deine Zeile bleibt, wo sie ist.",
     "startHeading": "Startseite",
     "upcomingLabel": "„Demnächst fällig“ zeigen",
     "upcomingHint": "Die Startseite eines Arbeitsbereichs listet Einträge aus Kalender-Ansichten, deren Datum in den nächsten sieben Tagen liegt. Steht in keiner Kalender-Ansicht etwas an, bleibt der Bereich ohnehin weg."

@@ -1827,9 +1827,9 @@
   },
   "fokus-modus-beim-schreiben": {
     "title": "Modo de foco: ocultar tudo ao escrever",
-    "summary": "Em Configurações → Aparência, você ativa o modo de foco. Assim, a navegação, o cabeçalho e a área de contexto desaparecem suavemente assim que você digita em uma página, e retornam com o primeiro movimento do mouse.",
+    "summary": "Em Configurações → Aparência, você ativa o modo de foco. Assim, a navegação, a barra de cabeçalho e o painel de contexto desaparecem suavemente assim que você começa a digitar em uma página, e retornam aos poucos quando você move o mouse um pouco.",
     "details": {
-      "p1": "Nada sai do lugar: os elementos de controle apenas ficam invisíveis, sua linha permanece exatamente onde está. O que estiver sob o mouse ou com o foco do teclado continua visível. Digitar em outros campos, como no chat de IA ou na busca, e atalhos de teclado como Strg + K não ocultam nada.",
+      "p1": "Nada sai do lugar: os elementos de controle apenas ficam invisíveis, e a sua linha permanece exatamente onde está. Um leve movimento involuntário no touchpad não os traz de volta; é preciso um movimento de verdade de cerca de um centímetro. O que estiver sob o ponteiro do mouse continua visível, e o que você alcançar com a tecla Tab reaparece na hora. Digitar em outros campos, como no chat de IA ou na busca, e usar atalhos de teclado como Strg + K não oculta nada.",
       "p2": "Por padrão, ele vem desativado. Com Strg + K, você também pode ativá-lo e desativá-lo („Ativar modo de foco”). Os agentes leem e definem essa opção via exo_me_preferences e exo_me_preferences_set, como typingFocus (true ou false). O comando „Foco”, que fecha completamente a navegação e a área de contexto, continua disponível em paralelo."
     },
     "where": "Configurações, Aparência. Também na paleta de comandos."

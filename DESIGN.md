@@ -114,6 +114,7 @@ layout:
   reading-measure: '68ch'
 motion:
   ease: 'cubic-bezier(0.22, 1, 0.36, 1)'
+  ease-in-out-sine: 'cubic-bezier(0.37, 0, 0.63, 1)'
   duration-fast: '120ms'
   duration-settle: '480ms'
 components:
@@ -569,7 +570,10 @@ instead of the terminal costume PRODUCT.md rules out.
 
 One curve, `cubic-bezier(0.22, 1, 0.36, 1)`, an exponential ease-out: movement
 leaves fast and settles long, so it reads as arrived rather than slid. No bounce,
-no elastic, no spring.
+no elastic, no spring. The one exception is `ease-in-out-sine`,
+`cubic-bezier(0.37, 0, 0.63, 1)`, for chrome coming back to the edge of vision
+rather than answering a press (the focus mode, issue #355): an ease-out would
+start it with a jump, and nothing pressed asked for that speed.
 
 `duration-fast` 120ms is the project default for every transition, set through
 Tailwind's `--default-transition-*` variables so no component has to opt in. It
@@ -605,11 +609,16 @@ does while it connects.
 The focus mode is the person's second choice there (`typingFocus`, off by
 default): from the first key that writes into the page editor, the chrome
 marked `data-recede` (the navigation, the top bar, the context panel) fades
-out over `duration-settle`, and the first real pointer movement, a press or
-leaving the window brings it back over `duration-fast`. Only opacity
-changes, so the line being written never moves; a region under the pointer
-or holding the keyboard focus stays. It reports a state (somebody is
-writing), which is why it is not decoration.
+out over `duration-settle`. A deliberate pointer movement (48px within one
+movement, travel adding up only while no pause of 250ms breaks it, issue
+#355), a press or leaving the window brings it back, over `duration-settle`
+again but on `ease-in-out-sine`, so the chrome starts back as gently as it
+arrives instead of three quarters of it reappearing in the first hundred
+milliseconds. A twitch of a palm on the trackpad changes nothing. Only
+opacity changes, so the line being written never moves; a region under the
+pointer stays, and a region taking the keyboard focus shows itself over
+`duration-fast`, because a person tabbing into it needs it now. It reports a
+state (somebody is writing), which is why it is not decoration.
 
 Holiday effects (Stefan's snow in December) report nothing and are
 therefore not in the product. They wait as an experiment on `/design-system`

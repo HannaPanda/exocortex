@@ -182,7 +182,7 @@
     "loadError": "Impossible de charger les paramètres",
     "focusHeading": "Mode concentration",
     "focusLabel": "Masquer les éléments d’interface lors de la saisie",
-    "focusHint": "Dès que tu écris dans une page, la navigation, l’en-tête et le volet contextuel s’estompent en douceur ; ils réapparaissent au premier mouvement de souris. Rien ne bouge, ta ligne reste exactement où elle est.",
+    "focusHint": "Dès que tu écris dans une page, la navigation, l’en-tête et le volet de contexte s’estompent doucement ; si tu déplaces un peu la souris, ils réapparaissent lentement. Un simple sursaut de la main ne suffit pas. Rien ne bouge à l’écran, ta ligne reste exactement là où elle est.",
     "startHeading": "Page d’accueil",
     "upcomingLabel": "Afficher « Bientôt à échéance »",
     "upcomingHint": "La page d’accueil d’un espace de travail liste les entrées des vues calendrier dont la date se situe dans les sept prochains jours. Si rien n’est prévu dans aucune vue calendrier, cette section reste de toute façon masquée."

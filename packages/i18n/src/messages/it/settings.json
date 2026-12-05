@@ -182,7 +182,7 @@
     "loadError": "Impossibile caricare le impostazioni",
     "focusHeading": "Modalità concentrazione",
     "focusLabel": "Nascondi gli elementi di controllo durante la scrittura",
-    "focusHint": "Non appena inizi a digitare in una pagina, la navigazione, l’intestazione e l’area di contesto sfumano delicatamente; al primo movimento del mouse riappaiono. Nulla si sposta: la tua riga resta esattamente dov’è.",
+    "focusHint": "Non appena inizi a digitare in una pagina, la navigazione, l’intestazione e l’area contestuale sfumano delicatamente; se sposti un po’ il mouse, ricompaiono lentamente. Un piccolo movimento involontario della mano non basta. Nulla si sposta durante questo processo, la tua riga resta esattamente dov’è.",
     "startHeading": "Pagina iniziale",
     "upcomingLabel": "Mostra «In scadenza»",
     "upcomingHint": "La pagina iniziale di un’area di lavoro elenca le voci delle viste calendario la cui data ricade nei prossimi sette giorni. Se non ci sono scadenze in nessuna vista calendario, la sezione non viene comunque mostrata."

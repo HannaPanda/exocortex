@@ -17,12 +17,55 @@ function inPageEditor(target: EventTarget | null): boolean {
 }
 
 /**
+ * How far the pointer has to travel, in CSS pixels, before the chrome comes
+ * back (issue #355). A palm grazing the trackpad or a nudged desk moves the
+ * pointer by a few pixels, rarely more than twenty; reaching for anything in
+ * the chrome crosses hundreds. 48 sits well clear of the first and is spent
+ * within the first tenth of a second of the second.
+ */
+export const RETURN_DISTANCE = 48;
+
+/**
+ * How long a pause, in milliseconds, ends one movement (issue #355). Travel
+ * only adds up while the pointer keeps moving; after a rest this long it
+ * starts from nothing again, so a few twitches over a minute of writing never
+ * add up to a reach. A deliberate movement sends an event every frame.
+ */
+export const RETURN_PAUSE = 250;
+
+/**
+ * Adds up the pointer's travel into one movement and says when that movement
+ * is a deliberate one. `reset` forgets what has been travelled, which the
+ * hook does whenever the chrome steps back, so movement from before the
+ * writing never counts towards bringing it back.
+ */
+export function createReturnGate(distance = RETURN_DISTANCE, pause = RETURN_PAUSE) {
+  let travelled = 0;
+  let lastAt = Number.NEGATIVE_INFINITY;
+  return {
+    move(dx: number, dy: number, at: number): boolean {
+      if (at - lastAt > pause) travelled = 0;
+      lastAt = at;
+      travelled += Math.hypot(dx, dy);
+      return travelled >= distance;
+    },
+    reset() {
+      travelled = 0;
+      lastAt = Number.NEGATIVE_INFINITY;
+    },
+  };
+}
+
+/**
  * The focus mode (issue #299): whether the chrome around the page should step
  * back right now. It does from the first key that writes into the page
- * editor, and comes back with the first real movement of the pointer, a
+ * editor, and comes back with a deliberate movement of the pointer (issue
+ * #355: `RETURN_DISTANCE` within one movement, see `createReturnGate`), a
  * press anywhere, or the window losing focus. A key in any other field (the
  * chat, the search, a dialog) changes nothing, and neither does a shortcut,
- * because a person reaching for Ctrl + K is about to need the chrome.
+ * because a person reaching for Ctrl + K is about to need the chrome. A
+ * region holding the keyboard focus shows itself at once through the
+ * stylesheet, whatever the pointer does.
  *
  * Movement is read from `movementX`/`movementY`: browsers send a pointer
  * event without movement when the page under a resting pointer changes, and
@@ -34,12 +77,16 @@ export function useTypingFocus(enabled: boolean): boolean {
   React.useEffect(() => {
     // Switched off, the answer is `false` below whatever was last seen.
     if (!enabled) return;
+    const gate = createReturnGate();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.isComposing || !isWritingKey(event)) return;
-      if (inPageEditor(event.target)) setActive(true);
+      if (!inPageEditor(event.target)) return;
+      gate.reset();
+      setActive(true);
     };
     const onPointerMove = (event: PointerEvent) => {
-      if (event.movementX !== 0 || event.movementY !== 0) setActive(false);
+      if (event.movementX === 0 && event.movementY === 0) return;
+      if (gate.move(event.movementX, event.movementY, event.timeStamp)) setActive(false);
     };
     const leave = () => setActive(false);
     window.addEventListener('keydown', onKeyDown, true);

@@ -144,8 +144,11 @@ One curve and two durations live in `tokens.css`: `--ease-out-quint`,
 curve and the fast duration onto Tailwind's `--default-transition-timing-function`
 and `--default-transition-duration`, so **every `transition-*` utility in the
 repository already has them**. Only reach for an explicit `duration-*` when a
-transition genuinely needs a different length, and never introduce a second
-easing curve.
+transition genuinely needs a different length, and never introduce another
+easing curve. The one written exception is `--ease-in-out-sine`, used only for
+the focus mode's chrome coming back (issue #355, DESIGN.md §3a): a return to
+the edge of vision that nothing pressed, where an ease-out would start with a
+jump.
 
 Motion always reports a state change. No entrance choreography, no scroll
 effects, no decorative movement. Reduced motion is handled globally in the base

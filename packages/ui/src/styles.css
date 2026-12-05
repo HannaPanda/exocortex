@@ -517,17 +517,28 @@
 
   /* The focus mode (issue #299). While the page is being written into, the
      chrome marked `data-recede` fades out over `duration-settle`, slow
-     enough not to pull the eye from the line, and comes back over
-     `duration-fast` the moment the pointer moves. Only its opacity changes,
-     so nothing beside the text moves; a region under the pointer or holding
-     the keyboard focus stays. Stillness makes both instant. */
+     enough not to pull the eye from the line. It comes back over the same
+     `duration-settle` on `ease-in-out-sine` (issue #355): a returning
+     sidebar starts as gently as it ends, where the quint curve would put
+     three quarters of it back in the first hundred milliseconds. When it
+     comes back is the hook's (a deliberate pointer movement). Only its
+     opacity changes, so nothing beside the text moves. A region under the
+     pointer stays; a region taking the keyboard focus shows itself over
+     `duration-fast`, because a person tabbing into it needs it now.
+     Stillness makes all of it instant. */
   [data-recede] {
     transition-property: opacity;
+    transition-duration: var(--duration-settle);
+    transition-timing-function: var(--ease-in-out-sine);
   }
 
   [data-typing-focus] [data-recede]:not(:hover, :focus-within) {
     opacity: 0;
-    transition-duration: var(--duration-settle);
+    transition-timing-function: var(--ease-out-quint);
+  }
+
+  [data-typing-focus] [data-recede]:focus-within {
+    transition-duration: var(--duration-fast);
   }
 
   /* Text the AI is still writing (issue #299): each block fades in as it

@@ -211,15 +211,19 @@
   --shadow-lg:
     0 12px 24px -6px oklch(0.16 0.02 234 / 0.44), 0 4px 8px -4px oklch(0.16 0.02 234 / 0.34);
 
-  /* Motion. One curve and two durations are the whole vocabulary.
+  /* Motion. Two curves and two durations are the whole vocabulary.
      The curve is an exponential ease-out: movement leaves fast and settles long,
      which reads as "arrived" rather than "slid". No bounce, no elastic.
+     `--ease-in-out-sine` is the one exception, for something that comes back
+     to the edge of vision rather than answering a press: it starts as gently
+     as it ends, so the focus mode's chrome returns without a jump (#355).
      `--duration-fast` is the default for every transition in the application
      (see styles.css); it is short on purpose, because "fast" is a claim the
      product makes about itself and the interface has to keep it.
      `--duration-settle` is the decay of a signal that has fired: long enough to
      be noticed in peripheral vision, short enough not to linger. */
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1);
   --duration-fast: 120ms;
   --duration-settle: 480ms;
 

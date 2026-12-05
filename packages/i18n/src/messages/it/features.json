@@ -1827,9 +1827,9 @@
   },
   "fokus-modus-beim-schreiben": {
     "title": "Modalità Focus: nascondi tutto mentre Scrivi",
-    "summary": "In Impostazioni → Aspetto puoi attivare la modalità Focus. La navigazione, l’intestazione e l’area di contesto sfumeranno dolcemente appena inizi a digitare in una pagina, per poi riapparire al primo movimento del mouse.",
+    "summary": "In Impostazioni → Aspetto puoi attivare la modalità concentrazione. La navigazione, la barra superiore e l’area contestuale sfumano delicatamente non appena inizi a digitare in una pagina, per poi riapparire lentamente appena muovi il mouse.",
     "details": {
-      "p1": "Nulla si sposta: i comandi diventano semplicemente invisibili e la tua riga rimane esattamente dov’è. Ciò che si trova sotto il mouse o ha lo stato attivo della tastiera resta visibile. Digitare in altri campi, come nella chat IA o nella Ricerca, e scorciatoie da tastiera come Strg + K non nascondono nulla.",
+      "p1": "Nulla si sposta: i comandi diventano solo invisibili, mentre la tua riga resta esattamente dove si trova. Un breve movimento involontario della mano sul touchpad non li fa riapparire; serve un movimento vero e proprio di circa un centimetro. Ciò che si trova sotto il cursore del mouse resta visibile, e ciò che raggiungi con il tasto Tab compare immediatamente. Digitare in altri campi, come nella chat IA o nella ricerca, e scorciatoie da tastiera come Strg + K non nascondono nulla.",
       "p2": "L’opzione è disattivata per impostazione predefinita. Puoi attivarla e disattivarla anche con Strg + K („Attiva modalità Focus“). Gli agenti possono leggerla e impostarla tramite exo_me_preferences ed exo_me_preferences_set, come typingFocus (true o false). Il comando „Focus“, che chiude completamente la navigazione e l’area di contesto, rimane comunque disponibile."
     },
     "where": "Impostazioni, Aspetto. Anche nella tavolozza dei comandi."

@@ -123,7 +123,7 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     id: 'fokus-modus-beim-schreiben',
     area: 'hilfe',
     since: '2026-12-03',
-    references: ['#299'],
+    references: ['#299', '#355'],
     ui: { path: '/arbeitsbereich?einstellungen=appearance' },
     shortcuts: ['Strg+K, dann „Fokus-Modus“'],
   }),

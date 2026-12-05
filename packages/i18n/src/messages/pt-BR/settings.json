@@ -182,7 +182,7 @@
     "loadError": "Não foi possível carregar as configurações",
     "focusHeading": "Modo de foco",
     "focusLabel": "Ocultar elementos de controle ao escrever",
-    "focusHint": "Assim que você começa a digitar em uma página, a navegação, a barra de cabeçalho e a área de contexto desaparecem suavemente; ao primeiro movimento do mouse, elas voltam. Nada se desloca com isso, a sua linha permanece onde está.",
+    "focusHint": "Assim que você digita em uma página, a navegação, o cabeçalho e a área de contexto desaparecem suavemente; ao mover o mouse um pouco, eles voltam devagar. Um leve sobressalto da mão não basta para isso. Nada sai do lugar, a sua linha continua onde está.",
     "startHeading": "Página inicial",
     "upcomingLabel": "Mostrar “Em breve”",
     "upcomingHint": "A página inicial de um espaço de trabalho lista entradas de visualizações de calendário cuja data esteja nos próximos sete dias. Se não houver nada agendado em nenhuma visualização de calendário, essa seção simplesmente não aparece."

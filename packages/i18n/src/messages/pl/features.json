@@ -1827,9 +1827,9 @@
   },
   "fokus-modus-beim-schreiben": {
     "title": "Tryb skupienia: ukrywanie wszystkiego podczas pisania",
-    "summary": "W sekcji Ustawienia → Wygląd możesz włączyć tryb skupienia. Wtedy nawigacja, nagłówek i panel kontekstowy płynnie znikają, gdy tylko zaczniesz pisać na stronie, i wracają przy pierwszym poruszeniu myszą.",
+    "summary": "W sekcji Ustawienia → Wygląd możesz włączyć tryb skupienia. Wtedy nawigacja, pasek nagłówka i panel kontekstowy płynnie zanikają, gdy tylko zaczniesz pisać na stronie, i powoli wracają po przesunięciu myszy o kawałek.",
     "details": {
-      "p1": "Nic się przy tym nie przesuwa: elementy interfejsu stają się po prostu niewidoczne, a twój wiersz tekstu pozostaje dokładnie tam, gdzie jest. To, co znajduje się pod kursorem myszy lub ma fokus klawiatury, pozostaje widoczne. Pisanie w innych polach, na przykład na czacie AI czy w wyszukiwarce, oraz skróty klawiszowe, takie jak Strg + K, niczego nie ukrywają.",
+      "p1": "Nic się przy tym nie przesuwa: elementy interfejsu stają się po prostu niewidoczne, a twój wiersz tekstu pozostaje dokładnie tam, gdzie jest. Krótkie drgnięcie dłoni na touchpadzie ich nie przywróci – dopiero wyraźny ruch o około centymetr. To, co znajduje się pod kursorem myszy, pozostaje widoczne, a elementy zaznaczone klawiszem Tab pojawiają się natychmiast. Pisanie w innych polach, na przykład na czacie AI lub w wyszukiwarce, oraz skróty klawiszowe, takie jak Strg + K, niczego nie ukrywają.",
       "p2": "Domyślnie funkcja ta jest wyłączona. Za pomocą Strg + K możesz ją również włączać i wyłączać („Włącz tryb skupienia”). Agenci odczytują i ustawiają ją przez exo_me_preferences i exo_me_preferences_set jako typingFocus (true lub false). Polecenie „Fokus”, które całkowicie zamyka nawigację i panel kontekstowy, nadal działa niezależnie."
     },
     "where": "Ustawienia, Wygląd. Ponadto w palecie poleceń."
