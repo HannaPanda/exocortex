@@ -1535,9 +1535,13 @@ container.
    same field on OpenRouter and Cline, measured 2026-10-14) and never joins
    the answer. `ReasoningRelay` (`apps/worker/src/processors/ai-run/reasoning-relay.ts`)
    collects the fragments for `REASONING_FLUSH_INTERVAL_MS` and publishes
-   them as `ai.run.reasoning`, the one event addressed to a person: the
+   them as `ai.run.reasoning`, which is addressed to a person alone: the
    gateway hands it to `recipientUserId` (the run's `createdById`) and only
-   on sockets subscribed to the run's workspace. It is never written to the
+   on sockets subscribed to the run's workspace. The answer's own events
+   (`ai.run.progress`, `ai.run.completed`, `ai.run.failed`) carry
+   `recipientUserId` too when the run is its requester's (a chat's,
+   ADR-108); the requester gets them whole and the rest of the room a copy
+   without the text, so a page's "AI works here" hint still hears the run. It is never written to the
    run row, the timeline or a log, and nothing replays it. The panel shows it
    with the tool calls in order as the run's trace (`run-trace-view.tsx`),
    one folded line above the answer, live or not (issue #273): while the run

@@ -1091,8 +1091,16 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   own text, otherwise the reader's trust of the page's files, combined. A
   tool reports it per answer as `ToolResult.untrustedOrigin`, read from that
   field and never from the text, and the tool runner fences and marks it like
-  `untrustedOutput`, an own screened file excepted (ADR-096). Full list:
-  `docs/adr/`.
+  `untrustedOutput`, an own screened file excepted (ADR-096).
+- ADR-108: a chat's run belongs to the person who asked. `aiRunIsRequesterOnly`
+  is true unless the run carries a work item or an eval attempt or fills a
+  column; such a run answers everybody else `not_found` through
+  `requireRunReader`, before membership is asked, on every route taking a
+  run id. The worker addresses its text events (`progress`, `completed`,
+  `failed`) with `recipientUserId`, and the gateway gives the room a copy
+  without delta, answer, usage, reason or diagnosis, which the page's "AI
+  works here" hint still needs. `tool_call` and `phase` stay with the room.
+  Full list: `docs/adr/`.
 
 ## How to extend the system
 

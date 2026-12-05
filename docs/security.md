@@ -36,6 +36,7 @@ authorization mechanism.
 | A served file runs no script under our origin              | `fileResponseHeaders`: `nosniff` and a CSP with `default-src 'none'; sandbox` on both download routes (PDF excepted, Chromium will not open a sandboxed one) | "an SVG on a shared page runs no script when opened directly (#177)"                                                     |
 | Rate limiting is enabled                                   | `ThrottlerGuard` (300 req/min) plus explicit Better Auth limits                                                                                              | `x-ratelimit-*` response headers                                                                                         |
 | Secure headers are configured                              | `@fastify/helmet` for the API, `headers()` in `next.config.ts`, plus nginx defaults                                                                          | "security headers and health endpoints are in place"                                                                     |
+| A chat's run is only its requester's                       | `requireRunReader` on every route taking a run id; `recipientUserId` on the run's text events, split by `splitRunEvent` in the gateway (ADR-108)             | `response-contracts.integration.test.ts` → the run routes; `run-event-privacy.test.ts`                                   |
 | An answer carries its contract and nothing beyond it       | the `@ApiOkResponse` zod contract of each route, rendered closed (`io: 'output'`); `SECRET_KEY` names in the audit                                           | `response-contracts.integration.test.ts` (issue #220, see "Response surfaces" below)                                     |
 
 ## Authentication
@@ -628,7 +629,7 @@ Deliberate exceptions, and why they pass:
 | Tokens and OAuth    | `/api/me/api-tokens`, `/api/me/connections`                                                         | the account itself, through an `admin`-scoped credential                        |
 | Pages and files     | `/api/documents/{id}`, `/api/workspaces/{id}/documents/tree`, `/api/attachments/{id}/text/info`     | members; a grantee and a confined token only what their grant reaches           |
 | Search              | `/api/workspaces/{id}/search`                                                                       | members; a confined token only within its pages                                 |
-| AI runs             | `/api/ai/runs/{id}`, `/api/ai/conversations`                                                        | members of the run's workspace                                                  |
+| AI runs             | `/api/ai/runs/{id}`, `…/inspection`, `…/changes`, `/api/ai/conversations`                           | a chat's run its requester only; a shared run (work item, eval, fill) members   |
 | MCP                 | `POST /api/mcp` without a bearer credential                                                         | nobody                                                                          |
 
 MCP has one row because it has one surface of its own: the tools reach the
