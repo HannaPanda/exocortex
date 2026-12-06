@@ -2363,8 +2363,11 @@ model AiConversation {
   workspace           Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
   createdById         String
   createdBy           User             @relation("AiConversationCreatedBy", fields: [createdById], references: [id], onDelete: Cascade)
-  /// German title, derived from the first user message. Renameable.
-  title               String
+  /// Derived from the first user message, or chosen by a person. Null while
+  /// the conversation has none yet: every reader then shows its own
+  /// placeholder in its reader's language (issue #360, ADR-062), so no
+  /// stored default can be mistaken for a title.
+  title               String?
   /// Page the conversation is currently standing on. Rebound whenever a turn
   /// arrives from a different page, which also writes a marker into the
   /// transcript (see `ConversationsService.postMessage`).

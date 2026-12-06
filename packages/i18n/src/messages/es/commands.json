@@ -3,7 +3,8 @@
     "done": "Contexto vaciado. El historial sigue visible."
   },
   "new": {
-    "started": "Nueva conversación «{title}» iniciada."
+    "started": "Nueva conversación «{title}» iniciada.",
+    "startedUntitled": "Se ha iniciado una nueva conversación."
   },
   "model": {
     "switched": "Modelo cambiado a {model}."

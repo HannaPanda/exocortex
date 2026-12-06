@@ -88,12 +88,12 @@ async function showNotification(title: string, body: string, tag: string): Promi
 /** Announces the run the panel saw end last, once, when it is worth it. */
 export function useRunEndNotification(
   ended: EndedRun | null,
-  conversation: { title: string } | null,
+  conversation: { title: string | null } | null,
 ): void {
   const t = useTranslations('ai.runNotification');
   const preference = useChatDoneNotificationPreference();
   const announced = React.useRef<string | null>(null);
-  const chatTitle = conversation?.title.trim() ?? '';
+  const chatTitle = conversation?.title?.trim() ?? '';
 
   React.useEffect(() => {
     if (ended === null || announced.current === ended.runId) return;

@@ -3,7 +3,8 @@
     "done": "Kontext geleert. Der Verlauf bleibt lesbar."
   },
   "new": {
-    "started": "Neue Unterhaltung „{title}“ gestartet."
+    "started": "Neue Unterhaltung „{title}“ gestartet.",
+    "startedUntitled": "Neue Unterhaltung gestartet."
   },
   "model": {
     "switched": "Modell gewechselt zu {model}."

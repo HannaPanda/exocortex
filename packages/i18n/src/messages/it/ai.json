@@ -309,6 +309,7 @@
   },
   "conversations": {
     "newChat": "Nuova chat",
+    "untitled": "Nuova chat",
     "allChats": "Tutte le chat",
     "rename": "Rinomina",
     "archive": "Archivia",

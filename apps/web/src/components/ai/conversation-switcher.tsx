@@ -31,6 +31,7 @@ import {
 import { useRelativeTime } from '@/lib/relative-time';
 
 import { ConversationRenameDialog } from './conversation-rename-dialog';
+import { useConversationTitle } from './use-conversation-title';
 
 export interface ConversationSwitcherProps {
   workspaceId: string;
@@ -59,6 +60,7 @@ export function ConversationSwitcher({
   onCreateNew,
 }: ConversationSwitcherProps) {
   const t = useTranslations('ai.conversations');
+  const titleOf = useConversationTitle();
   const formatRelativeTime = useRelativeTime();
   const conversations = useAiConversations(workspaceId);
   const archiveConversation = useArchiveAiConversation();
@@ -94,7 +96,9 @@ export function ConversationSwitcher({
               className="min-w-0 shrink gap-1"
               data-testid="ai-conversation-switcher"
             >
-              <span className="max-w-[14rem] truncate">{active?.title ?? t('newChat')}</span>
+              <span className="max-w-[14rem] truncate">
+                {active === null ? t('newChat') : titleOf(active.title)}
+              </span>
               <ChevronDownIcon className="size-3.5 shrink-0 text-muted-foreground" />
             </Button>
           }
@@ -134,7 +138,7 @@ export function ConversationSwitcher({
                     onSelect(conversation.id);
                   }}
                 >
-                  <span className="min-w-0 flex-1 truncate">{conversation.title}</span>
+                  <span className="min-w-0 flex-1 truncate">{titleOf(conversation.title)}</span>
                   <span
                     className={cn(
                       'shrink-0 text-xs',

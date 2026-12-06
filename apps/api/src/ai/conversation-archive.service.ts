@@ -13,10 +13,12 @@ import {
   type ConversationToPageResponse,
 } from '@exocortex/contracts';
 import { type Prisma, type PrismaClient } from '@exocortex/database';
+import { serverTranslator } from '@exocortex/i18n/catalog';
 import { type Logger } from '@exocortex/logger';
 
 import { AppError } from '../common/app-error';
 import { API_ENV, LOGGER } from '../common/logger.provider';
+import { readerLocale, type ReaderLocaleHeaders } from '../common/reader-locale';
 import { DocumentContentService } from '../documents/document-content.service';
 import { DocumentsService } from '../documents/documents.service';
 import { PRISMA } from '../platform/platform.module';
@@ -260,6 +262,7 @@ export class ConversationArchiveService {
     userId: string;
     request: ConversationToPageRequest;
     correlationId: string;
+    headers: ReaderLocaleHeaders;
   }): Promise<ConversationToPageResponse> {
     const conversation = await this.loadOwned(input.conversationId, input.userId);
 
@@ -278,7 +281,15 @@ export class ConversationArchiveService {
       this.prisma,
       messages.map((message) => message.id),
     );
-    const title = input.request.title ?? conversation.title;
+    // An untitled conversation becomes a page named in its reader's
+    // language, never a stored German default (issue #360).
+    const title =
+      input.request.title ??
+      conversation.title ??
+      serverTranslator(
+        await readerLocale(this.prisma, input.userId, input.headers),
+        'ai',
+      )('conversations.untitled');
     const created = await this.documents.create({
       workspaceId: conversation.workspaceId,
       userId: input.userId,

@@ -75,7 +75,7 @@ export async function announceRunEnd(input: {
       }),
     ]);
     const t = serverTranslator(resolveLocale({ preference: user?.locale ?? null }), 'push');
-    const chatTitle = conversation?.title.trim() ?? '';
+    const chatTitle = conversation?.title?.trim() ?? '';
     const pageTitle = conversation?.document?.title.trim() ?? '';
     const base = input.appUrl?.replace(/\/$/, '') ?? null;
 

@@ -3,7 +3,8 @@
     "done": "Contesto svuotato. La cronologia rimane leggibile."
   },
   "new": {
-    "started": "Nuova conversazione «{title}» avviata."
+    "started": "Nuova conversazione «{title}» avviata.",
+    "startedUntitled": "Nuova conversazione avviata."
   },
   "model": {
     "switched": "Modello cambiato in {model}."

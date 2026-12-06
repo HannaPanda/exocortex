@@ -229,12 +229,14 @@ export class ConversationsController {
     @CurrentSession() session: VerifiedSession,
     @Param('conversationId') conversationId: string,
     @Body(zodPipe(conversationToPageRequestSchema)) body: ConversationToPageRequest,
+    @Req() request: FastifyRequest,
   ): Promise<ConversationToPageResponse> {
     return this.conversationArchive.toPage({
       conversationId,
       userId: session.userId,
       request: body,
       correlationId: currentCorrelationId(),
+      headers: request.headers,
     });
   }
 

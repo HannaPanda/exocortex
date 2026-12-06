@@ -309,6 +309,7 @@
   },
   "conversations": {
     "newChat": "Nowy czat",
+    "untitled": "Nowy czat",
     "allChats": "Wszystkie czaty",
     "rename": "Zmień nazwę",
     "archive": "Zarchiwizuj",

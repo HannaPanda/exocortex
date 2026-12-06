@@ -42,6 +42,11 @@ import { type AnyToolDefinition, defineTool } from '../tool.js';
 
 const MAX_LISTED = 40;
 const MAX_TRANSCRIPT_MESSAGES = 200;
+/**
+ * A conversation without a title carries `title: null` (issue #360); the
+ * table names it so, and the structured result keeps the null.
+ */
+const UNTITLED = '(noch ohne Titel)';
 
 const archivedDescription =
   'Welche Hälfte: open (Standard, nur offene), archived (nur archivierte), all.';
@@ -84,7 +89,7 @@ export const chatListTool: AnyToolDefinition = defineTool({
         .slice(0, MAX_LISTED)
         .map((conversation) => [
           conversation.id,
-          conversation.title,
+          conversation.title ?? UNTITLED,
           conversation.preview,
           conversation.documentTitle ?? '—',
           conversation.modelSlug ?? '—',
@@ -141,7 +146,7 @@ export const chatSearchTool: AnyToolDefinition = defineTool({
       ['id', 'Titel', 'Stelle', 'Treffer', 'Zuletzt'],
       result.hits.map((hit) => [
         hit.conversation.id,
-        hit.conversation.title,
+        hit.conversation.title ?? UNTITLED,
         hit.snippet.replace(/\s+/g, ' '),
         String(hit.matchCount),
         hit.conversation.lastMessageAt,
@@ -172,7 +177,7 @@ export const chatReadTool: AnyToolDefinition = defineTool({
       responseSchema: aiConversationDetailResponseSchema,
     });
     const header =
-      `**${result.conversation.title}** · ${String(result.conversation.messageCount)} Nachrichten · ` +
+      `**${result.conversation.title ?? UNTITLED}** · ${String(result.conversation.messageCount)} Nachrichten · ` +
       `zuletzt ${result.conversation.lastMessageAt} · ${contextLine(result.conversation)}` +
       compactionLine(result.conversation);
     const body = result.messages

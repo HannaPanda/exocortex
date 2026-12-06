@@ -62,7 +62,7 @@ beforeAll(async () => {
         data: {
           workspaceId: input.request.workspaceId,
           createdById: input.userId,
-          title: input.request.title ?? 'Neue Unterhaltung',
+          title: input.request.title ?? null,
         },
       });
       return { conversation: { id: conversation.id } };

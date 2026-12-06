@@ -61,7 +61,6 @@ import { readRunWrites } from './run-changes';
 import { runChecklists } from './run-checklists';
 import { mapAiRunRow } from './run-mapper';
 
-const PLACEHOLDER_TITLE = 'Neue Unterhaltung';
 const TITLE_MAX_CHARS = 60;
 
 /** The transcript line that records a page switch. Rendered as a muted system line in the panel. */
@@ -128,10 +127,14 @@ function previewOf(content: string): string {
     : collapsed;
 }
 
-/** Derives a conversation title from the first user message: whitespace-collapsed, capped at 60 characters. */
-function deriveTitle(content: string): string {
+/**
+ * Derives a conversation title from the first user message: whitespace-collapsed,
+ * capped at 60 characters. Null for a message without words (a picture alone),
+ * which leaves the conversation untitled rather than naming it in one language.
+ */
+function deriveTitle(content: string): string | null {
   const collapsed = content.replace(/\s+/g, ' ').trim();
-  if (collapsed.length === 0) return PLACEHOLDER_TITLE;
+  if (collapsed.length === 0) return null;
   return collapsed.length > TITLE_MAX_CHARS ? collapsed.slice(0, TITLE_MAX_CHARS) : collapsed;
 }
 
@@ -288,7 +291,9 @@ export class ConversationsService {
       data: {
         workspaceId: input.request.workspaceId,
         createdById: input.userId,
-        title: input.request.title ?? PLACEHOLDER_TITLE,
+        // No stored placeholder (issue #360): every reader names an untitled
+        // conversation in its own language.
+        title: input.request.title ?? null,
         documentId: input.request.documentId,
         ...(input.request.pageContextEnabled === undefined
           ? {}
@@ -599,14 +604,13 @@ export class ConversationsService {
       userId: input.userId,
     });
 
-    const isPlaceholderTitle =
-      conversation.title.trim().length === 0 || conversation.title === PLACEHOLDER_TITLE;
+    const isUntitled = conversation.title === null || conversation.title.trim().length === 0;
     await this.prisma.aiConversation.update({
       where: { id: conversation.id },
       data: {
         lastMessageAt: new Date(),
         estimatedTokens: { increment: userMessage.estimatedTokens + preludeTokens },
-        ...(isPlaceholderTitle ? { title: deriveTitle(content) } : {}),
+        ...(isUntitled ? { title: deriveTitle(content) } : {}),
         ...(contextSwitched ? { documentId: boundDocumentId } : {}),
       },
     });

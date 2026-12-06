@@ -3,7 +3,8 @@
     "done": "Wyczyszczono kontekst. Historia pozostaje czytelna."
   },
   "new": {
-    "started": "Rozpoczęto nową rozmowę „{title}”."
+    "started": "Rozpoczęto nową rozmowę „{title}”.",
+    "startedUntitled": "Rozpoczęto nową rozmowę."
   },
   "model": {
     "switched": "Przełączono model na {model}."

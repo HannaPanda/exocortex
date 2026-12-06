@@ -9,6 +9,7 @@ import type { AiConversation, OverviewUpcomingEntry } from '@exocortex/contracts
 import { Leader, SectionRule, Tooltip, TooltipContent, TooltipTrigger } from '@exocortex/ui';
 
 import { useContinueInPanel } from '@/components/ai/continue-in-panel';
+import { useConversationTitle } from '@/components/ai/use-conversation-title';
 import { DocumentIcon } from '@/components/document/document-icon';
 import { useSettingsDialog } from '@/components/settings-dialog/settings-dialog-context';
 import { useAiConversations } from '@/lib/api/ai-queries';
@@ -31,6 +32,7 @@ import { upcomingDay } from './upcoming-day';
 const RECENT_CHAT_LIMIT = 4;
 
 function ChatRow({ conversation }: { conversation: AiConversation }) {
+  const titleOf = useConversationTitle();
   const format = useFormatter();
   const now = useNow();
   const continueInPanel = useContinueInPanel();
@@ -55,7 +57,7 @@ function ChatRow({ conversation }: { conversation: AiConversation }) {
         />
         <span className="min-w-0 flex-1">
           <span className="flex items-baseline gap-2">
-            <span className="truncate text-sm font-medium">{conversation.title}</span>
+            <span className="truncate text-sm font-medium">{titleOf(conversation.title)}</span>
             <Leader />
             <time
               dateTime={conversation.lastMessageAt}

@@ -62,7 +62,7 @@ function RenameForm({
   const t = useTranslations('ai.conversations');
   const updateConversation = useUpdateAiConversation();
   const suggestTitle = useSuggestAiConversationTitle();
-  const [value, setValue] = React.useState(conversation.title);
+  const [value, setValue] = React.useState(conversation.title ?? '');
   const [note, setNote] = React.useState<SuggestionNote>({ kind: 'none' });
   const inputRef = React.useRef<HTMLInputElement>(null);
   const inputId = React.useId();

@@ -309,6 +309,7 @@
   },
   "conversations": {
     "newChat": "Nieuwe chat",
+    "untitled": "Nieuwe chat",
     "allChats": "Alle chats",
     "rename": "Hernoemen",
     "archive": "Archiveren",

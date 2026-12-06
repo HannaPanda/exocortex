@@ -11,6 +11,7 @@ import { useAiConversation } from '@/lib/api/ai-queries';
 import { useRelativeTime } from '@/lib/relative-time';
 
 import { Transcript } from './transcript';
+import { useConversationTitle } from './use-conversation-title';
 
 export interface ChatReaderProps {
   conversationId: string | null;
@@ -34,6 +35,7 @@ export function ChatReader({
   onDelete,
 }: ChatReaderProps) {
   const t = useTranslations('ai.reader');
+  const titleOf = useConversationTitle();
   const formatRelativeTime = useRelativeTime();
   const detail = useAiConversation(conversationId);
 
@@ -56,7 +58,9 @@ export function ChatReader({
     <div className="flex min-h-0 flex-1 flex-col" data-testid="chat-reader">
       <header className="flex flex-col gap-2 border-b border-border p-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="min-w-0 flex-1 text-sm font-semibold break-words">{conversation.title}</h2>
+          <h2 className="min-w-0 flex-1 text-sm font-semibold break-words">
+            {titleOf(conversation.title)}
+          </h2>
           {conversation.archivedAt === null ? null : (
             <Badge variant="secondary">{t('archived')}</Badge>
           )}

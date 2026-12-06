@@ -59,7 +59,7 @@ export interface ConversationRow {
   id: string;
   workspaceId: string;
   createdById: string;
-  title: string;
+  title: string | null;
   documentId: string | null;
   pageContextEnabled: boolean;
   modelId: string | null;

@@ -9,6 +9,8 @@ import { Badge, Button, cn } from '@exocortex/ui';
 
 import { useRelativeTime } from '@/lib/relative-time';
 
+import { useConversationTitle } from './use-conversation-title';
+
 export interface ChatListProps {
   conversations: readonly AiConversation[];
   /** Keyed by conversation id when the list is showing search results. */
@@ -73,6 +75,7 @@ function ChatRow({
   onToggleArchived: (conversation: AiConversation) => void;
 }) {
   const t = useTranslations('ai.chatList');
+  const titleOf = useConversationTitle();
   const formatRelativeTime = useRelativeTime();
   const archived = conversation.archivedAt !== null;
   const facts = [
@@ -98,7 +101,7 @@ function ChatRow({
           onClick={() => onSelect(conversation)}
         >
           <span className="flex flex-wrap items-center gap-2">
-            <span className="text-sm font-medium break-words">{conversation.title}</span>
+            <span className="text-sm font-medium break-words">{titleOf(conversation.title)}</span>
             {archived ? <Badge variant="secondary">{t('archived')}</Badge> : null}
             {hit === null || hit.matchCount === 1 ? null : (
               <span className="text-xs text-muted-foreground">

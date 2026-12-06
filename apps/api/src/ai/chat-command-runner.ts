@@ -23,8 +23,6 @@ import {
 } from './ai-model-resolver.service';
 import { type ParsedChatCommand } from './chat-commands';
 
-const PLACEHOLDER_TITLE = 'Neue Unterhaltung';
-
 /** The part of a conversation row a command may look at. */
 export interface ChatCommandConversation {
   id: string;
@@ -106,7 +104,9 @@ const clear: ChatCommandHandler = async (context) => {
 /** Starts a second conversation beside this one, with the same model settings. */
 const startNew: ChatCommandHandler = async (context) => {
   const { prisma, conversation, command } = context;
-  const title = command.argument ?? PLACEHOLDER_TITLE;
+  // Untitled unless named (issue #360): the first message names it, and until
+  // then every reader shows its own placeholder.
+  const title = command.argument ?? null;
   const created = await prisma.aiConversation.create({
     data: {
       workspaceId: conversation.workspaceId,
@@ -118,7 +118,8 @@ const startNew: ChatCommandHandler = async (context) => {
   });
   return {
     command: 'new',
-    message: context.t('new.started', { title }),
+    message:
+      title === null ? context.t('new.startedUntitled') : context.t('new.started', { title }),
     conversationId: created.id,
     conversationChanged: true,
   };

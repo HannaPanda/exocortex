@@ -49,7 +49,12 @@ export const aiConversationSchema = z.object({
   id: idSchema,
   workspaceId: idSchema,
   createdById: idSchema,
-  title: z.string(),
+  /**
+   * Null while the conversation has no title yet (issue #360). A reader shows
+   * its own placeholder in its reader's language; no default is stored,
+   * because a stored one would be German for everybody.
+   */
+  title: z.string().nullable(),
   documentId: idSchema.nullable(),
   /** Title of the page the conversation stands on. Carried along so a list does not have to ask per row. */
   documentTitle: z.string().nullable(),
@@ -622,8 +627,8 @@ export type AiConversationTitleSuggestion = z.infer<typeof aiConversationTitleSu
 
 export const aiConversationTitleSuggestionResponseSchema = z.object({
   conversationId: idSchema,
-  /** The title the conversation has now, so a caller can compare. */
-  currentTitle: z.string(),
+  /** The title the conversation has now, so a caller can compare. Null for none yet. */
+  currentTitle: z.string().nullable(),
   suggestion: aiConversationTitleSuggestionSchema,
 });
 export type AiConversationTitleSuggestionResponse = z.infer<

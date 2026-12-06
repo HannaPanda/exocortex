@@ -191,12 +191,12 @@ async function createForeignDocument(): Promise<string> {
 }
 
 describe('ConversationsService.create / get / list', () => {
-  it('creates a conversation with the placeholder title', async () => {
+  it('creates a conversation without a title rather than a German placeholder (#360)', async () => {
     const { conversation } = await service.create({
       userId: ownerId,
       request: { workspaceId, documentId: null },
     });
-    expect(conversation.title).toBe('Neue Unterhaltung');
+    expect(conversation.title).toBeNull();
     expect(conversation.workspaceId).toBe(workspaceId);
     expect(conversation.messageCount).toBe(0);
   });
@@ -893,6 +893,22 @@ describe('ConversationsService.postMessage', () => {
       });
       expect(created.title).toBe('Mein zweiter Chat');
     });
+
+    it('leaves an unnamed conversation untitled and answers in the reader language (#360)', async () => {
+      const conversationId = await createConversation();
+      const response = await service.postMessage({
+        conversationId,
+        userId: ownerId,
+        request: { content: '/new' },
+        correlationId: 'test-new-untitled',
+        headers: { 'accept-language': 'en' },
+      });
+      expect(response.command?.message).toBe('Started a new conversation.');
+      const created = await prisma.aiConversation.findUniqueOrThrow({
+        where: { id: response.command!.conversationId! },
+      });
+      expect(created.title).toBeNull();
+    });
   });
 
   describe('/model', () => {
@@ -1131,7 +1147,7 @@ describe('ConversationArchiveService', () => {
   /** A conversation with messages written straight in: the posting path is tested above. */
   async function seedConversation(input: {
     workspaceIdOverride?: string;
-    title: string;
+    title: string | null;
     contents: readonly string[];
     archived?: boolean;
     lastMessageAt?: Date;
@@ -1534,6 +1550,7 @@ describe('ConversationArchiveService', () => {
         userId: ownerId,
         request: { parentId: null },
         correlationId: 'test-to-page',
+        headers: {},
       });
       expect(result.workspaceId).toBe(archiveWorkspaceId);
       expect(result.title).toBe('Zum Sichern');
@@ -1544,6 +1561,24 @@ describe('ConversationArchiveService', () => {
       expect(content.markdown).toContain('Was ist ein Reverseproxy?');
       expect(content.markdown).toContain('Ein Dienst davor.');
       expect(content.markdown).toContain('Gesicherter Verlauf');
+
+      await prisma.document.delete({ where: { id: result.documentId } });
+    });
+
+    it('names the page of an untitled conversation in the reader language (#360)', async () => {
+      const conversationId = await seedConversation({
+        title: null,
+        contents: ['What is a reverse proxy?'],
+      });
+
+      const result = await archive.toPage({
+        conversationId,
+        userId: ownerId,
+        request: { parentId: null },
+        correlationId: 'test-to-page-untitled',
+        headers: { 'accept-language': 'en' },
+      });
+      expect(result.title).toBe('New chat');
 
       await prisma.document.delete({ where: { id: result.documentId } });
     });

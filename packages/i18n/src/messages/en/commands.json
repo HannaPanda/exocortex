@@ -3,7 +3,8 @@
     "done": "Context cleared. The history remains readable."
   },
   "new": {
-    "started": "Started new conversation “{title}”."
+    "started": "Started new conversation “{title}”.",
+    "startedUntitled": "Started a new conversation."
   },
   "model": {
     "switched": "Switched model to {model}."

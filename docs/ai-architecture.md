@@ -1111,8 +1111,13 @@ conversation, and that run holds the conversation against the request.
 ## A suggested title
 
 A new conversation is named after the first words of its first message
-(`deriveTitle` in `ConversationsService.postMessage`, only while the title is
-still the placeholder), without a model. Anything after that is the person's:
+(`deriveTitle` in `ConversationsService.postMessage`, only while it has no
+title), without a model. Until then `title` is `null`, never a stored
+placeholder (issue #360): the browser shows `ai.conversations.untitled` in the
+reader's language, a page saved from the chat is named the same way, and
+`exo_chat_list`/`exo_chat_read` carry the null in their data and say
+"(noch ohne Titel)" in their table. A first message without words (a picture
+alone) leaves it untitled. Anything after that is the person's:
 the rename dialog has a button that asks for a title from the conversation
 itself (issue #233), `POST /api/ai/conversations/:id/title-suggestion`.
 

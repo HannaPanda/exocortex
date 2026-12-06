@@ -49,6 +49,7 @@ import { ChatReader } from './chat-reader';
 import { ChatSaveDialog } from './chat-save-dialog';
 import { useContinueInPanel } from './continue-in-panel';
 import { ConversationRenameDialog } from './conversation-rename-dialog';
+import { useConversationTitle } from './use-conversation-title';
 
 /**
  * `/chats`: the place a conversation can be found again (issue #69).
@@ -364,13 +365,14 @@ function DeleteDialog({
 }) {
   const t = useTranslations('ai.chats');
   const common = useTranslations('ai.conversations');
+  const titleOf = useConversationTitle();
   return (
     <Dialog open={conversation !== null} onOpenChange={(next) => !next && onClose()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t('deleteTitle')}</DialogTitle>
           <DialogDescription>
-            {t('deleteDescription', { title: conversation?.title ?? '' })}
+            {t('deleteDescription', { title: titleOf(conversation?.title) })}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>

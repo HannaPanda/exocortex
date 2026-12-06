@@ -3,7 +3,8 @@
     "done": "Context gewist. De geschiedenis blijft leesbaar."
   },
   "new": {
-    "started": "Nieuw gesprek „{title}” gestart."
+    "started": "Nieuw gesprek „{title}” gestart.",
+    "startedUntitled": "Nieuw gesprek gestart."
   },
   "model": {
     "switched": "Model gewijzigd naar {model}."
