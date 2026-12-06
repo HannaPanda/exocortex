@@ -31,12 +31,25 @@ export function appendDelta(stream: StreamSegments, delta: string): StreamSegmen
 
 /**
  * A tool call was made: whatever is written next is the next turn's. Only a
- * turn that wrote something leaves a segment behind.
+ * turn that wrote something visible leaves a segment behind. A turn that
+ * wrote nothing but blank lines, which some models send before every tool
+ * call (issue #358), counts as one that wrote nothing: the next turn starts
+ * in its place instead of leaving an empty bubble above it.
  */
 export function endTurn(stream: StreamSegments): StreamSegments {
   const last = stream.segments[stream.segments.length - 1];
   if (last === undefined || last.length === 0) return stream;
+  if (!hasVisibleText(last)) return { ...stream, segments: [...stream.segments.slice(0, -1), ''] };
   return { ...stream, segments: [...stream.segments, ''] };
+}
+
+/**
+ * Whether a turn's text shows anything at all. Blank lines are what a model
+ * sends before a tool call more often than not (issue #358), and a bubble
+ * for them is an empty pill.
+ */
+export function hasVisibleText(text: string): boolean {
+  return text.trim().length > 0;
 }
 
 /**
@@ -66,25 +79,35 @@ export function currentTurnText(stream: StreamSegments): string {
  * The segments the transcript does not carry yet, each with its position in
  * the run (which keeps its bubble's identity while earlier ones drop away).
  * A segment is taken as stored when the run's next stored answer says the
- * same, in order; the turn being written is kept while the run is live, even
- * empty, because that bubble is where the cursor stands.
+ * same, in order. A segment without visible text has no bubble, not even the
+ * turn being written (issue #358): an empty pill where the cursor stands
+ * reads as an answer that lost its words, and while nothing has arrived the
+ * run's own section already says that it works.
  */
 export function pendingSegments(
   stream: StreamSegments,
   storedTexts: readonly string[],
-  live: boolean,
 ): { index: number; text: string }[] {
   const pending: { index: number; text: string }[] = [];
   let stored = 0;
   stream.segments.forEach((text, index) => {
-    const isCurrent = index === stream.segments.length - 1;
     if (stored < storedTexts.length && text.trim() === storedTexts[stored]!.trim()) {
       stored += 1;
       return;
     }
-    if (text.length === 0 && !(live && isCurrent)) return;
+    if (!hasVisibleText(text)) return;
     pending.push({ index, text });
   });
-  if (live && stream.segments.length === 0) pending.push({ index: 0, text: '' });
   return pending;
+}
+
+/**
+ * Whether the last bubble `pendingSegments` hands out is the turn still being
+ * written, and so carries the cursor. Between two turns the last one shown is
+ * a finished one, and a cursor behind it would say it is still growing.
+ */
+export function currentTurnLive(stream: StreamSegments, activeRunId: string | null): boolean {
+  return (
+    activeRunId !== null && stream.runId === activeRunId && hasVisibleText(currentTurnText(stream))
+  );
 }

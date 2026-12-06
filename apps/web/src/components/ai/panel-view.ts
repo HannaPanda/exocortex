@@ -7,7 +7,7 @@ import {
 } from '@exocortex/contracts';
 
 import { type FinishedRunTrace, type RunTraceStep } from './run-trace';
-import { pendingSegments, type StreamSegments } from './stream-segments';
+import { hasVisibleText, pendingSegments, type StreamSegments } from './stream-segments';
 import { type TranscriptTrace } from './transcript';
 
 /**
@@ -17,10 +17,10 @@ import { type TranscriptTrace } from './transcript';
 
 /**
  * The assistant bubbles for a run whose text the transcript does not carry
- * yet, one per turn that wrote (issue #242), or none when nothing is in
- * flight and nothing is left over from one. While the run is live the last
- * one is the turn being written, empty until its first fragment arrives,
- * because that is where the cursor belongs.
+ * yet, one per turn that wrote something visible (issue #242, #358), or none
+ * when nothing is in flight and nothing is left over from one. A turn that
+ * has not written anything yet has no bubble: the run's section above says
+ * it works, and an empty one would stand there like a lost answer.
  *
  * They carry no `runId`: the link to the run belongs to the stored answer,
  * which takes their place.
@@ -28,21 +28,19 @@ import { type TranscriptTrace } from './transcript';
 export function buildStreamingMessages(input: {
   stream: StreamSegments;
   messages: readonly AiConversationMessage[];
-  activeRunId: string | null;
   conversationId: string | null;
 }): AiConversationMessage[] {
-  const { stream, activeRunId } = input;
+  const { stream } = input;
   if (stream.runId === null) return [];
-  const live = activeRunId !== null && activeRunId === stream.runId;
   const stored = input.messages
     .filter(
       (message) =>
         message.role === 'assistant' &&
         message.runId === stream.runId &&
-        message.content.trim().length > 0,
+        hasVisibleText(message.content),
     )
     .map((message) => message.content);
-  return pendingSegments(stream, stored, live).map(({ index, text }) => ({
+  return pendingSegments(stream, stored).map(({ index, text }) => ({
     id: `streaming-${stream.runId ?? 'done'}-${String(index)}`,
     conversationId: input.conversationId ?? '',
     role: 'assistant',

@@ -41,28 +41,56 @@ describe('buildStreamingMessages', () => {
       buildStreamingMessages({
         stream: EMPTY_STREAM,
         messages: [],
-        activeRunId: null,
         conversationId: 'c',
       }),
     ).toEqual([]);
   });
 
-  it('shows a bubble as soon as a run starts, before any text', () => {
-    const bubbles = buildStreamingMessages({
-      stream: startStream('r1'),
-      messages: [],
-      activeRunId: 'r1',
-      conversationId: 'c',
-    });
-    expect(bubbles).toHaveLength(1);
-    expect(bubbles[0]).toMatchObject({ id: 'streaming-r1-0', role: 'assistant', content: '' });
+  it('shows no bubble before the run wrote a visible word (issue #358)', () => {
+    expect(
+      buildStreamingMessages({ stream: startStream('r1'), messages: [], conversationId: 'c' }),
+    ).toEqual([]);
+    expect(
+      buildStreamingMessages({
+        stream: appendDelta(startStream('r1'), '\n\n'),
+        messages: [],
+        conversationId: 'c',
+      }),
+    ).toEqual([]);
+  });
+
+  /**
+   * Issue #358: two tool calls with a sentence between them, each call
+   * preceded by blank lines the model sends, and the transcript reloaded
+   * after each call stores those blank turns too. No bubble is ever empty.
+   */
+  it('never hands out an empty bubble across two tool calls with blank turns', () => {
+    const live = { conversationId: 'c' };
+    let stream = appendDelta(startStream('r1'), '\n\n');
+    stream = endTurn(stream);
+    const stored = [
+      message('q', 'user', 'Frage', null),
+      message('a1', 'assistant', '\n\n', 'r1'),
+      message('t1', 'tool', 'Ergebnis', 'r1'),
+    ];
+    expect(buildStreamingMessages({ ...live, stream, messages: stored })).toEqual([]);
+    stream = appendDelta(stream, 'Jetzt suche ich nach Beta.\n\n');
+    const shown = buildStreamingMessages({ ...live, stream, messages: stored });
+    expect(shown.map((m) => m.content)).toEqual(['Jetzt suche ich nach Beta.\n\n']);
+    stream = endTurn(stream);
+    const after = [
+      ...stored,
+      message('a2', 'assistant', 'Jetzt suche ich nach Beta.\n\n', 'r1'),
+      message('t2', 'tool', 'Ergebnis', 'r1'),
+    ];
+    expect(buildStreamingMessages({ ...live, stream, messages: after })).toEqual([]);
   });
 
   it('gives every turn its own bubble and drops the ones the transcript carries', () => {
     let stream = appendDelta(startStream('r1'), 'Ich lese nach.');
     stream = endTurn(stream);
     stream = appendDelta(stream, 'Hier ist');
-    const live = { stream, activeRunId: 'r1', conversationId: 'c' };
+    const live = { stream, conversationId: 'c' };
 
     expect(buildStreamingMessages({ ...live, messages: [] }).map((m) => m.content)).toEqual([
       'Ich lese nach.',
@@ -81,7 +109,7 @@ describe('buildStreamingMessages', () => {
 
   it('keeps the finished answer on screen until the transcript has it', () => {
     const stream = appendDelta(startStream('r1'), 'Fertig.');
-    const done = { stream, activeRunId: null, conversationId: 'c' };
+    const done = { stream, conversationId: 'c' };
     expect(buildStreamingMessages({ ...done, messages: [] })).toHaveLength(1);
     expect(
       buildStreamingMessages({ ...done, messages: [message('a', 'assistant', 'Fertig.', 'r1')] }),

@@ -42,9 +42,10 @@ export function ChatMessage({ message, streaming = false, markdown = false }: Ch
   // "the model answered nothing" at the exact moment it was working. What ran
   // is visible in the tool message below it and in `ai-run-activity`.
   //
-  // The bubble that is still being filled is the one exception: it starts out
-  // empty and is where the cursor belongs.
-  if (message.role === 'assistant' && message.content.length === 0 && !streaming) return null;
+  // Blank lines count as no text (issue #358): some models send "\n\n" before
+  // every tool call, and it is stored like that, so the bubble would be an
+  // empty pill live and after a reload alike.
+  if (message.role === 'assistant' && message.content.trim().length === 0) return null;
 
   const body = <ChatMessageBody message={message} streaming={streaming} markdown={markdown} />;
 

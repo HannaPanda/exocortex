@@ -1572,6 +1572,15 @@ screen has to be taken back once it is over (issue #242):
   (`buildStreamingMessages` in `panel-view.ts`). The trace stands once, above
   the run's first stored answer, as a sibling in the transcript's one keyed
   list, so it keeps its state where it stands when the run ends.
+- **No bubble without words (issue #358).** A turn gets its bubble with its
+  first visible character, and the cursor stands only behind the turn that
+  is still writing (`currentTurnLive`); while a tool runs or nothing has
+  arrived yet, the run's section with its loader is what says the run
+  works. A turn of blank lines counts as one that wrote nothing: the model
+  on Cline Pass sends `"\n\n"` before most tool calls, the worker stores it
+  like that (the provider has to get the turn back as it was), and
+  `endTurn`, `pendingSegments` and `ChatMessage` all read it as no text.
+  Before, each such turn stood as an empty pill, live and after a reload.
 - **One folded section per run (issue #273).** A run's stored tool results
   do not stand between the parts of its answer: `toolResultsByRun`
   (`run-trace.ts`) takes every `tool` message with a `runId` out of the

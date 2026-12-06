@@ -49,6 +49,7 @@ import { currentToolPage, phaseWithoutPage, useRunLabels } from './run-labels';
 import { type RunTraceStep } from './run-trace';
 import { SharedChatNote } from './shared-chat-note';
 import { SourcePicker } from './source-picker';
+import { currentTurnLive } from './stream-segments';
 import { useActiveConversation } from './use-active-conversation';
 import { useAiRunTracker, useLastRunFailure } from './use-ai-run-tracker';
 import { useChatAttachments, useChatFileUpload, useFileDrop } from './use-chat-attachments';
@@ -256,7 +257,6 @@ function AiPanelBody({
   const streamingMessages = buildStreamingMessages({
     stream: run.stream,
     messages,
-    activeRunId,
     conversationId: activeConversationId,
   });
   const transcript = describeTranscript({
@@ -493,6 +493,7 @@ function AiPanelBody({
           trace={trace}
           streamingMessages={streamingMessages}
           streaming={activeRunId !== null}
+          streamingTurnLive={currentTurnLive(run.stream, activeRunId)}
           notice={notice}
           error={shownError}
           conversationId={activeConversationId}

@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import {
   AI_RUN_FINISH_TIMEOUT_MS,
+  AI_RUN_START_TIMEOUT_MS,
   AI_TEST_TIMEOUT_MS,
   recordAiRun,
   waitForAiRun,
@@ -253,6 +254,49 @@ test.describe('AI side panel', () => {
     await expect(page.getByTestId('ai-tool-result')).toHaveCount(1);
     // The answer itself is never inside the section.
     await expect(trace.getByTestId('ai-answer')).toHaveCount(0);
+  });
+
+  /**
+   * Issue #358: a sentence between two tool calls stands with its words while
+   * the run works, and no bubble is ever empty: neither the turn that has not
+   * written yet nor the blank lines some models send before every call. What
+   * stood live is what stands after a reload.
+   */
+  test('never shows an empty answer bubble between two tool calls', async ({ page }) => {
+    test.setTimeout(AI_TEST_TIMEOUT_MS);
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    await createPage(page, `Zwischentext ${Date.now().toString(36)}`);
+
+    await page.getByTestId('context-tab-ai').click();
+    await page
+      .getByTestId('ai-input')
+      .fill(
+        'Schreib zuerst den Satz "Ich suche jetzt nach Alpha." und rufe dann exo_search mit "Alpha" auf. Schreib danach den Satz "Jetzt suche ich nach Beta." und rufe exo_search mit "Beta" auf. Antworte zum Schluss in einem Satz.',
+      );
+    await page.getByTestId('ai-send').click();
+    const activity = page.getByTestId('ai-run-activity');
+    await expect(activity).toBeVisible({ timeout: AI_RUN_START_TIMEOUT_MS });
+
+    const answers = page.getByTestId('ai-answer');
+    const deadline = Date.now() + AI_RUN_FINISH_TIMEOUT_MS;
+    let samples = 0;
+    while (Date.now() < deadline && (await activity.isVisible())) {
+      const texts = await answers.allTextContents();
+      expect(texts.filter((text) => text.trim().length === 0)).toEqual([]);
+      samples += 1;
+      await page.waitForTimeout(100);
+    }
+    await expect(activity).toBeHidden({ timeout: AI_RUN_FINISH_TIMEOUT_MS });
+    expect(samples).toBeGreaterThan(0);
+
+    const live = (await answers.allTextContents()).map((text) => text.trim());
+    expect(live.length).toBeGreaterThan(0);
+    expect(live.filter((text) => text.length === 0)).toEqual([]);
+    await page.reload();
+    await page.getByTestId('context-tab-ai').click();
+    await expect(answers).toHaveCount(live.length, { timeout: 30_000 });
+    expect((await answers.allTextContents()).map((text) => text.trim())).toEqual(live);
   });
 
   /**

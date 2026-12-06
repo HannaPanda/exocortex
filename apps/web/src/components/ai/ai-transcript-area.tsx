@@ -40,6 +40,7 @@ export function AiTranscriptArea({
   trace,
   streamingMessages,
   streaming,
+  streamingTurnLive,
   notice,
   error,
   conversationId,
@@ -62,6 +63,8 @@ export function AiTranscriptArea({
   /** The run's turns the transcript does not carry yet (issue #242). */
   streamingMessages: AiConversationMessage[];
   streaming: boolean;
+  /** Whether the last of `streamingMessages` is the turn still being written (#358). */
+  streamingTurnLive: boolean;
   notice: string | null;
   error: string | null;
   /** For the questions this chat's runs wait on (issue #140). */
@@ -128,7 +131,7 @@ export function AiTranscriptArea({
               trace={trace}
               after={after}
               streaming={streamingMessages}
-              streamingLive={streaming}
+              streamingLive={streamingTurnLive}
               runWrites={runWrites}
               checklists={runChecklists}
               pictures={runPictures}
