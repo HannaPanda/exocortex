@@ -392,6 +392,9 @@ an operator tool for the leftovers of the old arrangement, not part of any test
 run: it recognises test data by the accounts, which live at `@exocortex.test`
 (reserved by RFC 6761, so it can never be a real address), and spares any
 workspace with even one real member or anything younger than `--older-than`.
+`--dry-run` only reads: it lists every test signing key, test OAuth client and
+workspace the real run would remove and writes nothing in any step (#359; the
+decisions and their unit test are in `apps/api/scripts/prune-test-data.ts`).
 
 The Playwright suite reads the repository's `.env` itself
 (`e2e/support/env.ts`), so on this host `pnpm test:e2e` needs no preparation at

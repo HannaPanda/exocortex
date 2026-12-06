@@ -26,8 +26,11 @@
  * Usage:
  *   pnpm --filter @exocortex/api test-data:prune -- [--older-than 2] [--dry-run]
  *
- * Wired into the repository's `pnpm test` so it happens on its own, and *before*
- * the suites rather than after: after is the moment a killed run never reaches.
+ * `--dry-run` reads and prints, in every step, and writes nothing (#359). The
+ * decisions live in `prune-test-data.ts`, where a unit test holds them to that.
+ *
+ * No longer part of `pnpm test`: the suites run against a throwaway stack of
+ * their own, so this is an operator tool for leftovers on a real database.
  */
 import { parseArgs } from 'node:util';
 
@@ -36,8 +39,13 @@ import { createPrismaClient } from '@exocortex/database';
 import { createLogger } from '@exocortex/logger';
 import { S3ObjectStorage } from '@exocortex/storage';
 
-/** Reserved by RFC 6761: no real account can ever be here. */
-const TEST_EMAIL_SUFFIX = '@exocortex.test';
+import {
+  pruneTestData,
+  TEST_EMAIL_SUFFIX,
+  TEST_OAUTH_CLIENT_PREFIX,
+  TEST_SIGNING_KEY_PREFIX,
+  type TestDataStore,
+} from './prune-test-data';
 
 const DEFAULT_OLDER_THAN_HOURS = 2;
 
@@ -83,144 +91,125 @@ async function main(): Promise<void> {
 
   const cutoff = new Date(Date.now() - options.olderThanHours * 60 * 60 * 1000);
 
+  /**
+   * Every deletion names the ids the plan listed *and* repeats the
+   * recognition rule and the cutoff, so it can only ever remove a subset of
+   * what a dry run would have shown.
+   */
+  const store: TestDataStore = {
+    /**
+     * The verification keys `mcp.service.integration.test.ts` publishes. Not
+     * a workspace, but a signing key in a shared table is the one leftover
+     * worth being thorough about: minted already expired, its private half
+     * only ever existed in a test process, and still a key nobody can account
+     * for should not outlive the run that made it.
+     */
+    findSigningKeys: async (before) =>
+      (
+        await prisma.jwks.findMany({
+          where: { id: { startsWith: TEST_SIGNING_KEY_PREFIX }, createdAt: { lt: before } },
+          select: { id: true },
+        })
+      ).map((row) => row.id),
+    deleteSigningKeys: async (ids) =>
+      (
+        await prisma.jwks.deleteMany({
+          where: {
+            id: { in: ids, startsWith: TEST_SIGNING_KEY_PREFIX },
+            createdAt: { lt: cutoff },
+          },
+        })
+      ).count,
+
+    /**
+     * The OAuth clients `oauth-connector.spec.ts` registers. Registration is
+     * open by design and the suite uses the real endpoint, so every run
+     * leaves a client behind that the product deliberately cannot delete.
+     * Recognised by the name the suite gives them.
+     */
+    findOauthClients: (before) =>
+      prisma.oauthClient.findMany({
+        where: { name: { startsWith: TEST_OAUTH_CLIENT_PREFIX }, createdAt: { lt: before } },
+        select: { id: true, name: true },
+      }),
+    deleteOauthClients: async (ids) =>
+      (
+        await prisma.oauthClient.deleteMany({
+          where: {
+            id: { in: ids },
+            name: { startsWith: TEST_OAUTH_CLIENT_PREFIX },
+            createdAt: { lt: cutoff },
+          },
+        })
+      ).count,
+
+    findWorkspaceCandidates: async (before) =>
+      (
+        await prisma.workspace.findMany({
+          where: {
+            createdAt: { lt: before },
+            members: { some: { user: { email: { endsWith: TEST_EMAIL_SUFFIX } } } },
+          },
+          select: {
+            id: true,
+            name: true,
+            _count: { select: { documents: true } },
+            members: { select: { user: { select: { email: true } } } },
+          },
+        })
+      ).map((workspace) => ({
+        id: workspace.id,
+        name: workspace.name,
+        documentCount: workspace._count.documents,
+        memberEmails: workspace.members.map((member) => member.user.email),
+      })),
+    findAttachmentKeys: async (workspaceIds) =>
+      (
+        await prisma.attachment.findMany({
+          where: { workspaceId: { in: workspaceIds } },
+          select: { storageKey: true, previewKey: true },
+        })
+      ).flatMap((attachment) =>
+        [attachment.storageKey, attachment.previewKey].filter((key): key is string => key !== null),
+      ),
+    countTestAccounts: (before) =>
+      prisma.user.count({
+        where: { email: { endsWith: TEST_EMAIL_SUFFIX }, createdAt: { lt: before } },
+      }),
+
+    deleteObject: (key) => storage.deleteObject({ key }),
+    deleteWorkspaces: async (ids) =>
+      (
+        await prisma.workspace.deleteMany({
+          where: {
+            id: { in: ids },
+            createdAt: { lt: cutoff },
+            members: { every: { user: { email: { endsWith: TEST_EMAIL_SUFFIX } } } },
+          },
+        })
+      ).count,
+    deleteOrphanTestAccounts: async (before) =>
+      (
+        await prisma.user.deleteMany({
+          where: {
+            email: { endsWith: TEST_EMAIL_SUFFIX },
+            createdAt: { lt: before },
+            memberships: { none: {} },
+            createdDocuments: { none: {} },
+          },
+        })
+      ).count,
+  };
+
   try {
-    /**
-     * The verification keys `mcp.service.integration.test.ts` publishes, first.
-     *
-     * Not a workspace, and the only row this sweep removes that is not reached
-     * through one -- but a signing key in a shared table is the one leftover
-     * worth being thorough about. The rows are minted already expired, so
-     * better-auth never signs with them, and their private half only ever
-     * existed in a test process; still, a key nobody can account for should not
-     * outlive the run that made it.
-     */
-    const staleKeys = await prisma.jwks.deleteMany({
-      where: { id: { startsWith: 'jwks-test-' }, createdAt: { lt: cutoff } },
-    });
-    if (staleKeys.count > 0) {
-      console.log(`${staleKeys.count} leftover test signing keys removed.`);
-    }
-
-    /**
-     * The OAuth clients `oauth-connector.spec.ts` registers.
-     *
-     * Registration is open by design, and the suite uses the real endpoint, so
-     * every run leaves a client row behind. The test disconnects it, which
-     * switches it off but cannot delete it — the product has no such button,
-     * deliberately. Recognised by the name the suite gives them, which is a
-     * name no connector would choose for itself.
-     */
-    const staleClients = await prisma.oauthClient.deleteMany({
-      where: { name: { startsWith: 'E2E Connector' }, createdAt: { lt: cutoff } },
-    });
-    if (staleClients.count > 0) {
-      console.log(`${staleClients.count} leftover test OAuth clients removed.`);
-    }
-
-    const candidates = await prisma.workspace.findMany({
-      where: {
-        createdAt: { lt: cutoff },
-        members: { some: { user: { email: { endsWith: TEST_EMAIL_SUFFIX } } } },
-      },
-      select: {
-        id: true,
-        name: true,
-        _count: { select: { documents: true } },
-        members: { select: { user: { select: { email: true } } } },
-      },
-    });
-
-    // One real member is enough to make a workspace somebody's, whoever else is
-    // in it.
-    const workspaces = candidates.filter((workspace) =>
-      workspace.members.every((member) => member.user.email.endsWith(TEST_EMAIL_SUFFIX)),
-    );
-    const spared = candidates.length - workspaces.length;
-    if (spared > 0) {
-      console.log(`${spared} workspaces have a real member and are left alone.`);
-    }
-    if (workspaces.length === 0) {
-      console.log(`Nothing to prune (test data older than ${cutoff.toISOString()}).`);
-      return;
-    }
-
-    const workspaceIds = workspaces.map((workspace) => workspace.id);
-    const attachments = await prisma.attachment.findMany({
-      where: { workspaceId: { in: workspaceIds } },
-      select: { storageKey: true, previewKey: true },
-    });
-    const keys = attachments.flatMap((attachment) =>
-      [attachment.storageKey, attachment.previewKey].filter((key): key is string => key !== null),
-    );
-
-    for (const workspace of workspaces) {
-      console.log(
-        `${options.dryRun ? 'would prune' : 'prune'} ${workspace.id} "${workspace.name}" ` +
-          `(${workspace._count.documents} pages)`,
-      );
-    }
-
-    if (options.dryRun) {
-      const users = await prisma.user.count({ where: { email: { endsWith: TEST_EMAIL_SUFFIX } } });
-      console.log(
-        `\nDry run: ${workspaces.length} workspaces, ${keys.length} objects, ` +
-          `up to ${users} test accounts. Nothing deleted.`,
-      );
-      return;
-    }
-
-    let objectsRemoved = 0;
-    let objectsFailed = 0;
-    // Objects first, while the rows that name them still exist.
-    for (const key of keys) {
-      try {
-        await storage.deleteObject({ key });
-        objectsRemoved += 1;
-      } catch (error) {
-        objectsFailed += 1;
-        console.warn(`  object ${key}: ${error instanceof Error ? error.message : String(error)}`);
-      }
-    }
-
-    const removed = await prisma.workspace.deleteMany({ where: { id: { in: workspaceIds } } });
-
-    /**
-     * The accounts last, and only the ones that are now unreferenced.
-     *
-     * `Document.createdById` is a required reference, so an account that still
-     * authored something cannot go — and must not: that would mean a real
-     * workspace is holding a page a test account wrote, which is a thing to look
-     * at rather than to delete around.
-     */
-    const orphans = await prisma.user.findMany({
-      where: {
-        email: { endsWith: TEST_EMAIL_SUFFIX },
-        createdAt: { lt: cutoff },
-        memberships: { none: {} },
-        createdDocuments: { none: {} },
-      },
-      select: { id: true },
-    });
-    const removedUsers = await prisma.user.deleteMany({
-      where: { id: { in: orphans.map((user) => user.id) } },
-    });
-    const stubborn = await prisma.user.count({
-      where: { email: { endsWith: TEST_EMAIL_SUFFIX }, createdAt: { lt: cutoff } },
-    });
-
-    console.log(
-      `\n${removed.count} workspaces pruned, ${removedUsers.count} test accounts, ` +
-        `${objectsRemoved} objects removed, ${objectsFailed} objects failed` +
-        (stubborn > 0 ? `, ${stubborn} accounts kept (they still own content)` : ''),
-    );
+    await pruneTestData(store, { cutoff, dryRun: options.dryRun });
   } finally {
     await prisma.$disconnect();
   }
 }
 
 void main().catch((error: unknown) => {
-  // Housekeeping must never be the reason a test run does not start, so this
-  // reports and exits clean. `pnpm test` chains it with `&&`.
+  // Housekeeping reports and exits clean rather than failing whatever called it.
   console.warn(
     'Could not prune test data:',
     error instanceof Error ? error.message : String(error),
