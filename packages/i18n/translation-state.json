@@ -21632,6 +21632,10 @@
       "source": "f29d447180c12903",
       "output": "61f18f9731fc0fee"
     },
+    "settings.editor.spellcheckFirefoxHint": {
+      "source": "b22810f25d765d2c",
+      "output": "74470b10b726b806"
+    },
     "settings.editor.spellcheckHeading": {
       "source": "78cb83e04782fdef",
       "output": "c75049813154b37b"
@@ -21653,8 +21657,8 @@
       "output": "11c837986913c773"
     },
     "settings.editor.spellcheckLanguageHint": {
-      "source": "bd710b94d7771d0b",
-      "output": "59aa069a89f98919"
+      "source": "573f4bbe4927636a",
+      "output": "a9cb993db75c456b"
     },
     "settings.editor.spellcheckLanguageLabel": {
       "source": "f0bd1ac0a811a5cf",
@@ -51046,6 +51050,10 @@
       "source": "f29d447180c12903",
       "output": "d18f4c6288ea7d28"
     },
+    "settings.editor.spellcheckFirefoxHint": {
+      "source": "b22810f25d765d2c",
+      "output": "38d4d96ba557c90e"
+    },
     "settings.editor.spellcheckHeading": {
       "source": "78cb83e04782fdef",
       "output": "109720a471bcf98c"
@@ -51067,8 +51075,8 @@
       "output": "836fe8b08ca9d659"
     },
     "settings.editor.spellcheckLanguageHint": {
-      "source": "bd710b94d7771d0b",
-      "output": "a7beab86c5b4ce84"
+      "source": "573f4bbe4927636a",
+      "output": "b7e1e9bbbfadcc33"
     },
     "settings.editor.spellcheckLanguageLabel": {
       "source": "f0bd1ac0a811a5cf",
@@ -80460,6 +80468,10 @@
       "source": "f29d447180c12903",
       "output": "f1a83d5e2dddadf8"
     },
+    "settings.editor.spellcheckFirefoxHint": {
+      "source": "b22810f25d765d2c",
+      "output": "8a41db7a7fb7e76b"
+    },
     "settings.editor.spellcheckHeading": {
       "source": "78cb83e04782fdef",
       "output": "01cebefddadc5766"
@@ -80481,8 +80493,8 @@
       "output": "3170af57eb89d1a6"
     },
     "settings.editor.spellcheckLanguageHint": {
-      "source": "bd710b94d7771d0b",
-      "output": "9b40446ac89684f7"
+      "source": "573f4bbe4927636a",
+      "output": "ee5f5f5a826aff98"
     },
     "settings.editor.spellcheckLanguageLabel": {
       "source": "f0bd1ac0a811a5cf",
@@ -109874,6 +109886,10 @@
       "source": "f29d447180c12903",
       "output": "3567dd1095b210d7"
     },
+    "settings.editor.spellcheckFirefoxHint": {
+      "source": "b22810f25d765d2c",
+      "output": "9e4d9c82b65194c0"
+    },
     "settings.editor.spellcheckHeading": {
       "source": "78cb83e04782fdef",
       "output": "8df1248598a0e0f9"
@@ -109895,8 +109911,8 @@
       "output": "a1146ebe25efc129"
     },
     "settings.editor.spellcheckLanguageHint": {
-      "source": "bd710b94d7771d0b",
-      "output": "e425f36b3d8176bd"
+      "source": "573f4bbe4927636a",
+      "output": "503f18a5ec1775e7"
     },
     "settings.editor.spellcheckLanguageLabel": {
       "source": "f0bd1ac0a811a5cf",
@@ -139288,6 +139304,10 @@
       "source": "f29d447180c12903",
       "output": "3b6a1166b7cd7f31"
     },
+    "settings.editor.spellcheckFirefoxHint": {
+      "source": "b22810f25d765d2c",
+      "output": "4bc260c7e77c53f4"
+    },
     "settings.editor.spellcheckHeading": {
       "source": "78cb83e04782fdef",
       "output": "36292fbb8673dc04"
@@ -139309,8 +139329,8 @@
       "output": "fa3b5f5c3423f98b"
     },
     "settings.editor.spellcheckLanguageHint": {
-      "source": "bd710b94d7771d0b",
-      "output": "13f5e2d888404ed4"
+      "source": "573f4bbe4927636a",
+      "output": "96d1933fa22705f5"
     },
     "settings.editor.spellcheckLanguageLabel": {
       "source": "f0bd1ac0a811a5cf",
@@ -168702,6 +168722,10 @@
       "source": "f29d447180c12903",
       "output": "4b93f69b213c8df0"
     },
+    "settings.editor.spellcheckFirefoxHint": {
+      "source": "b22810f25d765d2c",
+      "output": "249a266ea3dedfa4"
+    },
     "settings.editor.spellcheckHeading": {
       "source": "78cb83e04782fdef",
       "output": "09c7e414825ddd5b"
@@ -168723,8 +168747,8 @@
       "output": "c6593fc5cfaca6c4"
     },
     "settings.editor.spellcheckLanguageHint": {
-      "source": "bd710b94d7771d0b",
-      "output": "596910c47a8e5e64"
+      "source": "573f4bbe4927636a",
+      "output": "9db51210aae56e0e"
     },
     "settings.editor.spellcheckLanguageLabel": {
       "source": "f0bd1ac0a811a5cf",
@@ -198116,6 +198140,10 @@
       "source": "f29d447180c12903",
       "output": "3e1f2d029e8e872e"
     },
+    "settings.editor.spellcheckFirefoxHint": {
+      "source": "b22810f25d765d2c",
+      "output": "e1fa97fd630f9039"
+    },
     "settings.editor.spellcheckHeading": {
       "source": "78cb83e04782fdef",
       "output": "8df1248598a0e0f9"
@@ -198137,8 +198165,8 @@
       "output": "498f54c09c8350c5"
     },
     "settings.editor.spellcheckLanguageHint": {
-      "source": "bd710b94d7771d0b",
-      "output": "854e94d41c73ae2c"
+      "source": "573f4bbe4927636a",
+      "output": "2075192858a9a12e"
     },
     "settings.editor.spellcheckLanguageLabel": {
       "source": "f0bd1ac0a811a5cf",

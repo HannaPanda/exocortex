@@ -224,7 +224,9 @@ export function EditorSettings() {
               id="spellcheck"
               checked={spellcheck.enabled}
               onCheckedChange={(checked) => changeSpellcheck({ spellcheck: checked })}
-              aria-describedby="spellcheck-hint"
+              aria-describedby={
+                spellcheck.enabled ? 'spellcheck-hint spellcheck-firefox-hint' : 'spellcheck-hint'
+              }
               data-testid="spellcheck-setting"
               className="mt-0.5"
             />
@@ -233,6 +235,14 @@ export function EditorSettings() {
               <p id="spellcheck-hint" className="max-w-measure text-xs text-muted-foreground">
                 {t('spellcheckHint')}
               </p>
+              {spellcheck.enabled ? (
+                <p
+                  id="spellcheck-firefox-hint"
+                  className="max-w-measure text-xs text-muted-foreground"
+                >
+                  {t('spellcheckFirefoxHint')}
+                </p>
+              ) : null}
             </div>
           </div>
           <div className="flex flex-col gap-2">
