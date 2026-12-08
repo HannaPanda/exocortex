@@ -696,9 +696,13 @@ Every setting a person can change lives in one dialog over the page being
 read (issue #279), not on a page of its own. It opens from the account menu
 ("Einstellungen"), from the gear on a workspace's start page, and from one
 palette command per group, and every group has an address:
-`?einstellungen=<group>` appended to whatever page is open. Back closes it,
-Escape closes it (after emptying the search), and on a phone it fills the
-screen, list first, then the group.
+`?einstellungen=<group>` appended to whatever page is open. Escape closes
+it (after emptying the search), and on a phone it fills the screen, list
+first, then the group. Back walks up one level at a time (issue #362): from
+a group to the list of groups (`?einstellungen=`, on a desktop the dialog at
+its first group), and from the list out of the dialog. The dialog marks its
+own history steps in `history.state` (`exocortexSettings`), which is how
+closing knows how many steps lie between it and the page underneath.
 
 The groups are one list, `SETTINGS_SECTIONS` in
 `apps/web/src/components/settings-dialog/sections.ts`, each with an area and

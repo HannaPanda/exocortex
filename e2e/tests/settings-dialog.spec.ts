@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { devices, expect, type Page, test } from '@playwright/test';
 
 import { requireSeedCredentials } from '../support/fixtures';
 import { storageStatePath } from '../support/global-setup';
@@ -35,11 +35,17 @@ test.describe('Einstellungsdialog', () => {
     expect(new URL(page.url()).pathname).toBe(workspacePath);
     await expect(dialog.getByRole('heading', { name: 'Sprache und Uhrzeit' })).toBeVisible();
 
-    // Another group replaces the address instead of adding a step.
+    // A group chosen from the top adds a step, another one replaces it.
+    await dialog.getByTestId('settings-nav-chat').click();
+    await expect(page).toHaveURL(/\?einstellungen=chat$/);
     await dialog.getByTestId('settings-nav-editor').click();
     await expect(page).toHaveURL(/\?einstellungen=editor$/);
     await expect(dialog.getByTestId('outline-pinned')).toBeVisible();
 
+    // Back goes up one level, then closes (issue #362).
+    await page.goBack();
+    await expect(page).toHaveURL(/\?einstellungen=$/);
+    await expect(dialog.getByRole('heading', { name: 'Sprache und Uhrzeit' })).toBeVisible();
     await page.goBack();
     await expect(dialog).toHaveCount(0);
     expect(new URL(page.url()).pathname).toBe(workspacePath);
@@ -92,6 +98,10 @@ test.describe('Einstellungsdialog', () => {
     // What stays a page is linked from here rather than gone.
     await expect(dialog.getByTestId('open-workspace-shares')).toBeVisible();
 
+    // The group was opened on top of the dialog's top level (issue #362).
+    await page.goBack();
+    await expect(page).toHaveURL(/\?einstellungen=$/);
+    await expect(dialog).toBeVisible();
     await page.goBack();
     await expect(dialog).toHaveCount(0);
     expect(new URL(page.url()).pathname).toBe(workspacePath);
@@ -175,6 +185,53 @@ test.describe('Einstellungsdialog', () => {
       await dialog.getByTestId('settings-back-to-list').click();
       await expect(nav).toBeVisible();
       await expect(page).toHaveURL(/\?einstellungen=$/);
+    });
+  });
+
+  test.describe('on an Android phone', () => {
+    const pixel = devices['Pixel 7'];
+    test.use({
+      viewport: pixel.viewport,
+      userAgent: pixel.userAgent,
+      deviceScaleFactor: pixel.deviceScaleFactor,
+      isMobile: true,
+      hasTouch: true,
+    });
+
+    // Android's Back walks up one level at a time: from a group to the list
+    // of groups, and only from the list out of the dialog (issue #362).
+    test('Back goes from a group to the list and only then closes', async ({ page }) => {
+      const workspacePath = await openWorkspace(page);
+      await page.getByTestId('open-workspace-settings').click();
+
+      const dialog = page.getByTestId('settings-dialog');
+      const nav = dialog.getByRole('navigation', { name: 'Bereiche der Einstellungen' });
+      await expect(page).toHaveURL(/\?einstellungen=workspace$/);
+      await expect(dialog.getByTestId('settings-section-workspace')).toBeVisible({
+        timeout: 30_000,
+      });
+      await expect(nav).toBeHidden();
+
+      await page.goBack();
+      await expect(page).toHaveURL(/\?einstellungen=$/);
+      await expect(nav).toBeVisible();
+
+      // A group chosen from the list, and the same way back.
+      await nav.getByTestId('settings-nav-language').tap();
+      await expect(dialog.getByTestId('time-format')).toBeVisible();
+      await page.goBack();
+      await expect(nav).toBeVisible();
+
+      // The back button in the group takes the same step instead of adding one.
+      await nav.getByTestId('settings-nav-language').tap();
+      await dialog.getByTestId('settings-back-to-list').tap();
+      await expect(nav).toBeVisible();
+      await expect(page).toHaveURL(/\?einstellungen=$/);
+
+      await page.goBack();
+      await expect(dialog).toHaveCount(0);
+      expect(new URL(page.url()).pathname).toBe(workspacePath);
+      expect(new URL(page.url()).search).toBe('');
     });
   });
 });

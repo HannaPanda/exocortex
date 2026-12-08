@@ -27,6 +27,43 @@ function plainAddress(location: Location): string {
 }
 
 /**
+ * What the dialog writes beside its own steps of the history (issue #362).
+ * `depth` is how many steps back the page without the dialog lies, `0` when
+ * it is not one of them (an address pasted or redirected to), and
+ * `listBelow` says the step underneath is the list of groups, which is where
+ * Back from a group goes.
+ */
+interface SettingsStep {
+  depth: number;
+  listBelow: boolean;
+}
+
+const STEP_KEY = 'exocortexSettings';
+
+function currentStep(): SettingsStep | null {
+  const state: unknown = window.history.state;
+  if (typeof state !== 'object' || state === null) return null;
+  const step: unknown = (state as Record<string, unknown>)[STEP_KEY];
+  if (typeof step !== 'object' || step === null) return null;
+  const { depth, listBelow } = step as Record<string, unknown>;
+  if (typeof depth !== 'number' || typeof listBelow !== 'boolean') return null;
+  return { depth, listBelow };
+}
+
+/** Writes a step of the dialog; Next.js keeps its own state beside it. */
+function writeStep(mode: 'push' | 'replace', address: string, step: SettingsStep): void {
+  const data = { [STEP_KEY]: step };
+  if (mode === 'push') window.history.pushState(data, '', address);
+  else window.history.replaceState(data, '', address);
+}
+
+/** The group the address names, `null` for the list (or no dialog). */
+function currentSection(): SettingsSectionId | null {
+  const request = settingsRequestOf(new URLSearchParams(window.location.search));
+  return request.open ? request.section : null;
+}
+
+/**
  * The settings dialog and the address it lives at (issue #279).
  *
  * The open group is the address, `?einstellungen=<group>` on whatever page is
@@ -36,11 +73,16 @@ function plainAddress(location: Location): string {
  * folds into its router without a server round trip -- the same arrangement
  * the side peek of a database row uses (issue #239).
  *
- * Opening adds one step to the history and choosing another group replaces
- * it, so Back closes the dialog rather than walking through every group that
- * was looked at. A dialog the browser arrived at directly (a pasted address,
- * a redirect from an old settings page) has no step of its own to go back
- * over, and closing it only removes the parameter.
+ * The history has two levels of the dialog, the way a phone shows it: the
+ * list of groups (`?einstellungen=`) and one group above it (issue #362).
+ * Opening adds the list and, when a group was asked for, the group on top;
+ * choosing a group from the list adds a step, choosing another one while a
+ * group is open replaces it. So Back from a group returns to the list (on a
+ * desktop, the dialog at its first group), and Back from the list closes the
+ * dialog, instead of Android's Back leaving the settings from anywhere. A
+ * dialog the browser arrived at directly (a pasted address, a redirect from
+ * an old settings page) has no page of its own to go back to, and closing it
+ * only removes the parameter.
  */
 export function SettingsDialogProvider({ children }: { children: React.ReactNode }) {
   const search = useSearchParams();
@@ -48,41 +90,63 @@ export function SettingsDialogProvider({ children }: { children: React.ReactNode
   const request = settingsRequestOf(search);
   const isOpen = request.open;
 
-  /** Whether the open dialog added the step Back would remove. */
-  const pushed = React.useRef(false);
   /** The last address seen with the dialog closed. */
   const lastPlain = React.useRef<string | null>(null);
   const wasOpen = React.useRef(isOpen);
   React.useEffect(() => {
     const plain = plainAddress(window.location);
-    if (isOpen && !wasOpen.current && !pushed.current) {
+    if (isOpen && currentStep() === null) {
       // Opened by a link rather than by `open` (the palette, a link in a
-      // panel): it was a step of its own exactly when the page underneath is
-      // the one that was showing a moment ago.
-      pushed.current = lastPlain.current === plain;
+      // panel), or by an address: it was a step of its own exactly when the
+      // page underneath is the one that was showing a moment ago. Such a
+      // step gets the list beneath a group, as if `open` had made it.
+      const linked = !wasOpen.current && lastPlain.current === plain;
+      const section = currentSection();
+      const here = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (linked && section !== null) {
+        writeStep('replace', settingsAddress(window.location, ''), { depth: 1, listBelow: false });
+        writeStep('push', here, { depth: 2, listBelow: true });
+      } else {
+        writeStep('replace', here, { depth: linked ? 1 : 0, listBelow: false });
+      }
     }
-    if (!isOpen) {
-      pushed.current = false;
-      lastPlain.current = plain;
-    }
+    if (!isOpen) lastPlain.current = plain;
     wasOpen.current = isOpen;
   }, [isOpen, pathname, search]);
 
   const open = React.useCallback((section: SettingsSectionId | '') => {
     const address = settingsAddress(window.location, section);
-    if (settingsRequestOf(new URLSearchParams(window.location.search)).open) {
-      window.history.replaceState(null, '', address);
+    const isOpenNow = settingsRequestOf(new URLSearchParams(window.location.search)).open;
+    if (!isOpenNow) {
+      lastPlain.current = plainAddress(window.location);
+      writeStep('push', settingsAddress(window.location, ''), { depth: 1, listBelow: false });
+      if (section !== '') writeStep('push', address, { depth: 2, listBelow: true });
       return;
     }
-    lastPlain.current = plainAddress(window.location);
-    pushed.current = true;
-    window.history.pushState(null, '', address);
+    const step = currentStep() ?? { depth: 0, listBelow: false };
+    const shownSection = currentSection();
+    if (section === '') {
+      if (shownSection === null) return;
+      // Back to the list: the step underneath when it is the list, so the
+      // history does not grow by the way back.
+      if (step.listBelow) window.history.back();
+      else writeStep('replace', address, { depth: step.depth, listBelow: false });
+      return;
+    }
+    if (shownSection === null) {
+      writeStep('push', address, {
+        depth: step.depth > 0 ? step.depth + 1 : 0,
+        listBelow: true,
+      });
+      return;
+    }
+    writeStep('replace', address, step);
   }, []);
 
   const close = React.useCallback(() => {
-    if (pushed.current) {
-      pushed.current = false;
-      window.history.back();
+    const step = currentStep();
+    if (step !== null && step.depth > 0) {
+      window.history.go(-step.depth);
       return;
     }
     window.history.replaceState(null, '', plainAddress(window.location));
