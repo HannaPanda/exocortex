@@ -63,8 +63,14 @@ describe('tab-scoped persistent state (issue #361)', () => {
     expect(readTabScoped('exocortex.context')).toBe('{"open":false}');
   });
 
-  it('reads nothing when nothing was chosen yet', () => {
+  it('reads nothing when nothing was chosen yet, and keeps that for the tab', () => {
+    const first = openTab();
+    globals.window = first;
+    expect(readTabScoped('exocortex.context')).toBeNull();
     globals.window = openTab();
+    writeTabScoped('exocortex.context', '{"open":false}');
+    // The first tab stays on its fallback, also after a reload.
+    globals.window = first;
     expect(readTabScoped('exocortex.context')).toBeNull();
   });
 });

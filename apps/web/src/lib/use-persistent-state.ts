@@ -53,15 +53,22 @@ const local = (): Storage => window.localStorage;
 const session = (): Storage => window.sessionStorage;
 
 /**
+ * Marks a tab that started with nothing stored, so it keeps the fallback. An
+ * empty string is never a stored value: every value is written as JSON.
+ */
+const STARTED_EMPTY = '';
+
+/**
  * A tab's own value first. A tab without one starts from the browser's last
  * choice and keeps it as its own, so a reload later does not pick up what
- * another tab chose in the meantime.
+ * another tab chose in the meantime; a tab that found no choice at all keeps
+ * that too, and stays on the fallback.
  */
 export function readTabScoped(key: string): string | null {
   const own = readStorage(session, key);
-  if (own !== null) return own;
+  if (own !== null) return own === STARTED_EMPTY ? null : own;
   const start = readStorage(local, key);
-  if (start !== null) writeStorage(session, key, start);
+  writeStorage(session, key, start ?? STARTED_EMPTY);
   return start;
 }
 
