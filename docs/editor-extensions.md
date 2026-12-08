@@ -886,12 +886,28 @@ the browser's dictionary.
   `SPELLCHECK_LANGUAGES` in `packages/contracts/src/locale.ts`, with regions
   where spelling differs, de-CH or en-GB) on the account:
   `/api/me/preferences`, `exo_me_preferences_set`, the editor group of the
-  settings dialog, and the palette for on and off. `SpellcheckSync` hands it
-  to the running editor as a meta transaction, like the caret's mark.
+  settings dialog, and the palette for on and off. The editor is built with
+  the setting as it stands (`Spellcheck.configure({ initial })`), so the
+  element carries both attributes from its first frame; `SpellcheckSync`
+  hands later changes to the running editor as a meta transaction, like the
+  caret's mark. The two textareas may start in the interface language for
+  the moment before the preferences arrive.
 - **What the browser does with it.** Firefox picks the dictionary from
   `lang` when one is installed; Chrome and Edge check against the languages
   enabled in their own settings and largely ignore `lang`; Safari follows the
   operating system. The settings dialog and the feature entry say so.
+- **Firefox (issue #364).** Three things in the browser decide more than the
+  attributes, measured with a real Firefox: `layout.spellcheckDefault` at 0
+  (its setting "Rechtschreibung während der Eingabe überprüfen" switched off)
+  checks nothing, `spellcheck="true"` included, and the context menu's tick
+  then lasts one page load, which is the "switch it on again and again" of the
+  report; existing text in a field is underlined only once the field has been
+  focused; and a `lang` without an installed dictionary falls back to another
+  one (`de` reaches a `de-DE` dictionary by its prefix). None of it can be set
+  from a page, so the settings dialog says it. Playwright's own Firefox ships
+  with that preference at 0; the `firefox` project in
+  `e2e/playwright.config.ts` sets it back to 1 and runs `spellcheck.spec.ts`,
+  which records each field's attributes as it is inserted.
 - **Not built.** A language per page: it would need a field on the document,
   a route and a tool for something `lang` only half decides in most browsers.
 

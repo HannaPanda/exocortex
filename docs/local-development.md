@@ -410,7 +410,8 @@ E2E_BASIC_USER=…  E2E_BASIC_PASSWORD=…   # only if that deployment has a bas
 ```
 
 Browsers are installed once with
-`pnpm --filter @exocortex/e2e exec playwright install chromium --with-deps`.
+`pnpm --filter @exocortex/e2e exec playwright install chromium firefox --with-deps`
+(Firefox only for the `firefox` project, which runs `spellcheck.spec.ts`).
 
 The teardown (`e2e/support/global-teardown.ts`) cleans up in two halves, because
 the run leaves two kinds of thing behind:

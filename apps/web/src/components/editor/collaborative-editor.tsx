@@ -88,6 +88,7 @@ import { type SuggestionKeyboard } from '@/components/editor/suggestion-menu';
 import { TableToolbar } from '@/components/editor/table-toolbar';
 import { TransclusionNodeView } from '@/components/editor/transclusion-node-view';
 import { createWikiLinkMarkers, WikiLinkMarkers } from '@/components/editor/wiki-link-markers';
+import { useLatest } from '@/components/palette/contributions';
 import { SavedQueryNodeView } from '@/components/search/saved-query-node-view';
 import {
   presenceColor,
@@ -99,6 +100,7 @@ import { uploadAttachment } from '@/lib/api/attachment-queries';
 import { apiRequest } from '@/lib/api/client';
 import { useDocumentTree } from '@/lib/api/document-queries';
 import { useLinkTitleLookup } from '@/lib/api/link-title-queries';
+import { useSpellcheckAttributes } from '@/lib/api/preferences-queries';
 import { queryKeys } from '@/lib/api/query-keys';
 
 import { ActiveBlockMarker } from './active-block-marker';
@@ -249,6 +251,8 @@ function EditorSurface({
   const locale = useLocale();
   const messages = useMessages();
   const timeZone = useTimeZone();
+  // Read once when the editor is built; `SpellcheckSync` carries later changes.
+  const spellcheckNow = useLatest(useSpellcheckAttributes());
   const mediaInfo = React.useMemo(
     () => attachmentMediaInfoResolverFor({ locale, messages, timeZone }),
     [locale, messages, timeZone],
@@ -458,9 +462,15 @@ function EditorSurface({
           // (issue #238). Only while writing; `ActiveBlockMarkerSync` in the
           // chrome switches it off for a reader who chose that.
           ActiveBlockMarker,
-          // `spellcheck` and `lang` from the reader's setting (issue #294),
-          // handed in by `SpellcheckSync` in the chrome.
-          Spellcheck,
+          // `spellcheck` and `lang` from the reader's setting (issue #294):
+          // present from the first frame (#364), changes handed in by
+          // `SpellcheckSync` in the chrome.
+          Spellcheck.configure({
+            initial: () => ({
+              enabled: spellcheckNow.current.spellCheck,
+              lang: spellcheckNow.current.lang,
+            }),
+          }),
           // Drag-and-drop and paste. The block type is chosen from the MIME type,
           // so dropping a video produces a player and not a broken image.
           FileHandler.configure({

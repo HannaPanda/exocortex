@@ -17,6 +17,16 @@ interface SpellcheckState {
   lang: string | null;
 }
 
+export interface SpellcheckOptions {
+  /**
+   * The setting as it stands when the editor is built, so the editable element
+   * carries both attributes from its first frame rather than only after
+   * `SpellcheckSync` has run (issue #364). Read once, lazily: a later change
+   * arrives through `setEditorSpellcheck`, never by rebuilding the editor.
+   */
+  initial: () => SpellcheckState;
+}
+
 export const spellcheckKey = new PluginKey<SpellcheckState>('spellcheck');
 
 export function setEditorSpellcheck(view: EditorView, next: SpellcheckState): void {
@@ -25,15 +35,20 @@ export function setEditorSpellcheck(view: EditorView, next: SpellcheckState): vo
   view.dispatch(view.state.tr.setMeta(spellcheckKey, next));
 }
 
-export const Spellcheck = Extension.create({
+export const Spellcheck = Extension.create<SpellcheckOptions>({
   name: 'spellcheck',
 
+  addOptions() {
+    return { initial: () => ({ enabled: true, lang: null }) };
+  },
+
   addProseMirrorPlugins() {
+    const { initial } = this.options;
     return [
       new Plugin<SpellcheckState>({
         key: spellcheckKey,
         state: {
-          init: () => ({ enabled: true, lang: null }),
+          init: () => initial(),
           apply: (tr, value) => (tr.getMeta(spellcheckKey) as SpellcheckState | undefined) ?? value,
         },
         props: {
