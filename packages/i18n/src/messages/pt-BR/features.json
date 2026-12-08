@@ -1212,7 +1212,7 @@
   },
   "chat-breiter-ziehen": {
     "title": "Alargar o chat com IA",
-    "summary": "O painel de contexto à direita, onde fica o chat com IA, pode ser alargado pela borda esquerda – em telas largas, bem além do limite anterior. Este navegador lembra a largura definida.",
+    "summary": "A área de contexto à direita, onde fica o chat de IA, pode ser alargada puxando a borda esquerda, indo muito além do limite anterior em telas largas. Cada aba mantém sua própria largura, e o estado aberto ou fechado da área de contexto e da navegação também se aplica apenas à aba na qual você fizer a alteração; uma nova aba começa com a sua última escolha.",
     "details": {
       "p1": "Segure a borda esquerda do painel de contexto com o mouse e arraste-a para a esquerda. Pelo teclado, selecione a borda usando a tecla Tab e utilize as setas direcionais (com Shift para passos maiores); as teclas Home e End vão direto aos limites. Um clique duplo na borda redefine a largura, o que também vale para a navegação à esquerda.",
       "p2": "A largura máxima depende da janela: a página ao lado sempre mantém uma largura confortável para leitura do texto. Se a janela diminuir, o painel se ajusta junto, e a largura escolhida volta assim que houver espaço novamente. O chat em si cresce até uma extensão de linha confortável e então fica centralizado, como no modo de tela cheia; comentários, referências e histórico aproveitam a largura total.",

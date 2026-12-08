@@ -1212,7 +1212,7 @@
   },
   "chat-breiter-ziehen": {
     "title": "Ampliar el chat con IA",
-    "summary": "El panel de contexto de la derecha, donde se encuentra el chat con IA, se puede ensanchar arrastrando su borde izquierdo, llegando mucho más allá del límite anterior en pantallas anchas. Este navegador recuerda el ancho elegido.",
+    "summary": "El panel de contexto de la derecha, donde se encuentra el chat con IA, se puede ensanchar arrastrando su borde izquierdo; en una pantalla ancha, mucho más allá del límite anterior. Cada pestaña conserva su propio ancho, y el hecho de que el panel de contexto y la navegación estén abiertos solo se aplica a la pestaña en la que lo cambies; una pestaña nueva empezará con tu última elección.",
     "details": {
       "p1": "Agarra el borde izquierdo del panel de contexto con el ratón y arrástralo hacia la izquierda. Con el teclado, selecciona el borde con la tecla Tabulador y usa las teclas de flecha (con Mayús para pasos más grandes); Inicio y Fin saltan a los límites. Hacer doble clic en el borde restablece el ancho, lo que también se aplica a la barra de navegación de la izquierda.",
       "p2": "El ancho máximo depende de la ventana: la página que tiene al lado siempre conserva un ancho suficiente para que su texto siga siendo legible. Si la ventana se reduce, el panel se adapta y recupera tu ancho en cuanto vuelve a haber espacio. El chat en sí crece hasta alcanzar una longitud de línea cómoda y luego se mantiene centrado, como en el chat a pantalla completa; los comentarios, las referencias y el historial aprovechan todo el ancho.",

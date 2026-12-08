@@ -1212,7 +1212,7 @@
   },
   "chat-breiter-ziehen": {
     "title": "Élargir le chat IA",
-    "summary": "Le panneau contextuel à droite, où se trouve le chat IA, peut être élargi depuis son bord gauche, bien au-delà de l’ancienne limite sur un écran large. Ce navigateur mémorise la largeur.",
+    "summary": "Le panneau contextuel à droite, où se trouve le chat IA, peut être élargi en étirant son bord gauche, bien au-delà de l’ancienne limite sur un écran large. Chaque onglet conserve sa propre largeur, et le fait que le panneau contextuel et la navigation soient ouverts ne s’applique également qu’à l’onglet où tu le modifies ; un nouvel onglet s’ouvre avec ton dernier choix.",
     "details": {
       "p1": "Saisis le bord gauche du panneau contextuel avec la souris et glisse-le vers la gauche. Au clavier, sélectionne la bordure avec la touche Tab puis utilise les touches fléchées (avec Maj pour de plus grands pas) ; Début et Fin permettent d’atteindre directement les limites. Un double-clic sur le bord réinitialise la largeur, tout comme pour le menu de navigation à gauche.",
       "p2": "La largeur maximale dépend de la fenêtre : la page à côté conserve toujours une largeur suffisante pour que son texte reste lisible. Si la fenêtre rétrécit, le panneau s’adapte, et ta largeur revient dès qu’il y a de nouveau de la place. Le chat lui-même s’élargit jusqu’à une longueur de ligne confortable puis reste centré, comme dans le chat plein écran ; les commentaires, références et l’historique exploitent toute la largeur.",

@@ -1212,7 +1212,7 @@
   },
   "chat-breiter-ziehen": {
     "title": "De AI-chat breder maken",
-    "summary": "Het contextgebied aan de rechterkant, waarin de AI-chat staat, kan aan de linkerrand breder worden gesleept, op een breed scherm ver voorbij de vroegere limiet. Deze browser onthoudt de breedte.",
+    "summary": "Het contextgebied aan de rechterkant, waarin de AI-chat staat, kan aan de linkerrand breder worden gesleept, op een breed scherm ver voorbij de vroegere limiet. Elk tabblad behoudt zijn eigen breedte, en of het contextgebied en de navigatie open zijn, geldt eveneens alleen voor het tabblad waarin je dit wijzigt; een nieuw tabblad begint met je laatste keuze.",
     "details": {
       "p1": "Pak de linkerrand van het contextgebied met de muis en sleep deze naar links. Met het toetsenbord selecteer je de rand met de Tab-toets en gebruik je de pijltjestoetsen (met Shift in grotere stappen); Home en End springen naar de uitersten. Een dubbelklik op de rand herstelt de breedte, net zoals bij de navigatie aan de linkerkant.",
       "p2": "Hoe breed het kan, hangt af van het venster: de pagina ernaast behoudt altijd een breedte waarop de tekst nog goed leesbaar is. Wordt het venster kleiner, dan schuift het gebied mee, en je breedte komt terug zodra er weer ruimte is. De chat zelf groeit mee tot een comfortabele regellengte en staat dan gecentreerd, net als in de schermvullende chat; opmerkingen, verwijzingen en geschiedenis benutten de volledige breedte.",

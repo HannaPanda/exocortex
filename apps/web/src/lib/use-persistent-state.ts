@@ -3,7 +3,7 @@
 import * as React from 'react';
 
 /**
- * `localStorage`-backed state without a hydration mismatch and without calling
+ * Storage-backed state (see `PersistentStateScope`) without a hydration mismatch and without calling
  * `setState` from an effect.
  *
  * `useSyncExternalStore` is exactly the right tool here: the server snapshot is
@@ -16,28 +16,63 @@ interface Store {
   set: (raw: string) => void;
 }
 
+/**
+ * Where a value lives.
+ *
+ * - `browser` (the default): one value for the whole browser. A change in one
+ *   tab reaches every other open tab through the `storage` event.
+ * - `tab`: each tab keeps its own value in `sessionStorage`, so what one tab
+ *   changes never moves another (issue #361, the shape of issue #231). The
+ *   last choice is still written to `localStorage`, but only as the starting
+ *   value of a tab that has none yet, and no `storage` listener is attached:
+ *   that listener is exactly what switched every tab at once.
+ */
+export type PersistentStateScope = 'browser' | 'tab';
+
 const stores = new Map<string, Store>();
 
 // A private window, blocked site data or a full quota make the storage throw.
 // What is kept here is a convenience, so the value then lives for the tab only.
-function readStorage(key: string): string | null {
+function readStorage(storage: () => Storage, key: string): string | null {
   try {
-    return window.localStorage.getItem(key);
+    return storage().getItem(key);
   } catch {
     return null;
   }
 }
 
-function writeStorage(key: string, raw: string): void {
+function writeStorage(storage: () => Storage, key: string, raw: string): void {
   try {
-    window.localStorage.setItem(key, raw);
+    storage().setItem(key, raw);
   } catch {
     // Kept in memory by the store; nothing else to do.
   }
 }
 
-function storeFor(key: string): Store {
-  const existing = stores.get(key);
+const local = (): Storage => window.localStorage;
+const session = (): Storage => window.sessionStorage;
+
+/**
+ * A tab's own value first. A tab without one starts from the browser's last
+ * choice and keeps it as its own, so a reload later does not pick up what
+ * another tab chose in the meantime.
+ */
+export function readTabScoped(key: string): string | null {
+  const own = readStorage(session, key);
+  if (own !== null) return own;
+  const start = readStorage(local, key);
+  if (start !== null) writeStorage(session, key, start);
+  return start;
+}
+
+export function writeTabScoped(key: string, raw: string): void {
+  writeStorage(session, key, raw);
+  writeStorage(local, key, raw);
+}
+
+function storeFor(key: string, scope: PersistentStateScope): Store {
+  const id = `${scope}:${key}`;
+  const existing = stores.get(id);
   if (existing !== undefined) return existing;
 
   const listeners = new Set<() => void>();
@@ -49,6 +84,11 @@ function storeFor(key: string): Store {
   const store: Store = {
     subscribe: (onStoreChange) => {
       listeners.add(onStoreChange);
+      if (scope === 'tab') {
+        // Within the tab every user of the key shares this store; other tabs
+        // are deliberately not listened to.
+        return () => listeners.delete(onStoreChange);
+      }
       const onStorage = (event: StorageEvent): void => {
         if (event.key !== key) return;
         cached = event.newValue;
@@ -62,7 +102,7 @@ function storeFor(key: string): Store {
     },
     getSnapshot: () => {
       if (!initialized) {
-        cached = readStorage(key);
+        cached = scope === 'tab' ? readTabScoped(key) : readStorage(local, key);
         initialized = true;
       }
       return cached;
@@ -70,12 +110,13 @@ function storeFor(key: string): Store {
     set: (raw) => {
       cached = raw;
       initialized = true;
-      writeStorage(key, raw);
+      if (scope === 'tab') writeTabScoped(key, raw);
+      else writeStorage(local, key, raw);
       for (const listener of listeners) listener();
     },
   };
 
-  stores.set(key, store);
+  stores.set(id, store);
   return store;
 }
 
@@ -83,8 +124,9 @@ export function usePersistentState<TValue>(
   key: string,
   fallback: TValue,
   parse: (raw: string) => TValue,
+  scope: PersistentStateScope = 'browser',
 ): [TValue, (value: TValue) => void] {
-  const store = React.useMemo(() => storeFor(key), [key]);
+  const store = React.useMemo(() => storeFor(key, scope), [key, scope]);
   const raw = React.useSyncExternalStore(
     store.subscribe,
     store.getSnapshot,

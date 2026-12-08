@@ -1212,7 +1212,7 @@
   },
   "chat-breiter-ziehen": {
     "title": "Den KI-Chat breiter ziehen",
-    "summary": "Der Kontextbereich rechts, in dem der KI-Chat steht, lässt sich am linken Rand breiter ziehen, auf einem breiten Bildschirm weit über die frühere Grenze hinaus. Dieser Browser merkt sich die Breite.",
+    "summary": "Der Kontextbereich rechts, in dem der KI-Chat steht, lässt sich am linken Rand breiter ziehen, auf einem breiten Bildschirm weit über die frühere Grenze hinaus. Jeder Tab behält seine eigene Breite, und ob Kontextbereich und Navigation offen sind, gilt ebenso nur für den Tab, in dem du es änderst; ein neuer Tab beginnt mit deiner letzten Wahl.",
     "details": {
       "p1": "Fass den linken Rand des Kontextbereichs mit der Maus und zieh ihn nach links. Mit der Tastatur wählst du den Rand mit der Tabulatortaste und nimmst die Pfeiltasten (mit Umschalt in größeren Schritten), Pos1 und Ende springen an die Grenzen. Ein Doppelklick auf den Rand setzt die Breite zurück, das gilt genauso für die Navigation links.",
       "p2": "Wie breit es geht, hängt vom Fenster ab: die Seite daneben behält immer eine Breite, in der sich ihr Text noch lesen lässt. Wird das Fenster kleiner, rückt der Bereich mit, und deine Breite kommt zurück, sobald wieder Platz ist. Der Chat selbst wächst bis zu einer bequemen Zeilenlänge mit und steht dann in der Mitte, wie im bildschirmfüllenden Chat; Kommentare, Verweise und Verlauf nutzen die ganze Breite.",

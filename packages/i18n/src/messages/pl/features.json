@@ -1212,7 +1212,7 @@
   },
   "chat-breiter-ziehen": {
     "title": "Rozszerzanie czatu SI",
-    "summary": "Panel boczny po prawej stronie, w którym znajduje się czat SI, można rozszerzyć, przeciągając jego lewą krawędź – na szerokim ekranie znacznie poza wcześniejszy limit. Ta przeglądarka zapamiętuje ustawioną szerokość.",
+    "summary": "Panel boczny po prawej stronie, w którym znajduje się czat AI, można rozszerzyć, przeciągając jego lewą krawędź – na szerokim ekranie znacznie poza wcześniejszy limit. Każda karta zachowuje własną szerokość, a to, czy panel boczny i nawigacja są otwarte, ma również zastosowanie tylko do karty, w której to zmieniasz; nowa karta rozpoczyna się z twoim ostatnim wyborem.",
     "details": {
       "p1": "Chwyć myszą lewą krawędź panelu bocznego i przeciągnij ją w lewo. Za pomocą klawiatury wybierz krawędź klawiszem Tab i użyj strzałek (z klawiszem Shift w większych krokach); Home i End przesuwają do wartości skrajnych. Dwukrotne kliknięcie krawędzi resetuje szerokość – działa to tak samo w przypadku lewego panelu nawigacji.",
       "p2": "Maksymalna szerokość zależy od okna: strona obok zawsze zachowuje czytelną szerokość tekstu. Gdy okno się zmniejsza, panel dopasowuje się do niego, a wybrana szerokość wraca, gdy tylko zwolni się miejsce. Sam czat rośnie do wygodnej długości linii i pozostaje wyśrodkowany, tak jak w czacie pełnoekranowym; komentarze, odnośniki i historia wykorzystują pełną szerokość.",

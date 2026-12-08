@@ -8,6 +8,7 @@ import type { AiConversation } from '@exocortex/contracts';
 import {
   CONTEXT_DEFAULT,
   CONTEXT_STORAGE_KEY,
+  PANEL_PREFERENCE_SCOPE,
   parsePanelPreference,
 } from '@/components/shell/panel-preferences';
 import { usePersistentState } from '@/lib/use-persistent-state';
@@ -40,6 +41,7 @@ export function useContinueInPanel(): (conversation: AiConversation) => void {
     CONTEXT_STORAGE_KEY,
     CONTEXT_DEFAULT,
     parsePanelPreference,
+    PANEL_PREFERENCE_SCOPE,
   );
   return React.useCallback(
     (conversation: AiConversation): void => {

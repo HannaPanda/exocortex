@@ -10,6 +10,13 @@
 export const SIDEBAR_STORAGE_KEY = 'exocortex.sidebar';
 export const CONTEXT_STORAGE_KEY = 'exocortex.context';
 
+/**
+ * Both panels belong to the tab (issue #361): opening, closing or resizing
+ * one in a tab leaves every other open tab as it was, and a new tab starts
+ * from the last choice. Width and open state share one entry, so both follow.
+ */
+export const PANEL_PREFERENCE_SCOPE = 'tab' as const;
+
 export interface PanelPreference {
   open: boolean;
   width: number;

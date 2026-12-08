@@ -42,7 +42,6 @@ import { signOut } from '@/lib/auth/client';
 import { SharedDocumentHrefs } from '@/lib/document-href-context';
 import { isTypingTarget } from '@/lib/keyboard';
 import { useGrantsChanged, useRealtime, useRealtimeEvent } from '@/lib/realtime/realtime-provider';
-import { usePersistentState } from '@/lib/use-persistent-state';
 
 import { CaptureDialog } from './capture-dialog';
 import { ContextPanel, type ContextPanelProps, type ContextTab } from './context-panel';
@@ -52,20 +51,13 @@ import { DocumentSessionProvider } from './document-session';
 import { JobProgressIndicator } from './job-progress';
 import { rememberWorkspace } from './last-workspace';
 import { PageTree } from './page-tree';
-import {
-  CONTEXT_DEFAULT,
-  CONTEXT_STORAGE_KEY,
-  type PanelPreference,
-  parsePanelPreference,
-  resolveContextWidth,
-  SIDEBAR_DEFAULT,
-  SIDEBAR_STORAGE_KEY,
-} from './panel-preferences';
+import { CONTEXT_DEFAULT, resolveContextWidth, SIDEBAR_DEFAULT } from './panel-preferences';
 import { SharedNavigation } from './shared-with-me-nav';
 import { Topbar } from './topbar';
 import { TrashSheet } from './trash-sheet';
 import { applyRowEvent, type TreeEvent } from './tree-row-events';
 import { useChatScreen } from './use-chat-screen';
+import { usePanelPreferences } from './use-panel-preferences';
 import { useTypingFocus } from './use-typing-focus';
 
 /** How long realtime tree events are gathered before the tree is read again. */
@@ -134,26 +126,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
   // The focus mode (issue #299): the chrome marked `data-recede` fades while
   // the page is being written into, and comes back with the pointer.
   const typingFocus = useTypingFocus(useTypingFocusPreference().enabled);
-  const sidebarFallback = React.useMemo<PanelPreference>(
-    () => (isMobile ? { ...SIDEBAR_DEFAULT, open: false } : SIDEBAR_DEFAULT),
-    [isMobile],
-  );
-  const contextFallback = React.useMemo<PanelPreference>(
-    () => (isMobile ? { ...CONTEXT_DEFAULT, open: false } : CONTEXT_DEFAULT),
-    [isMobile],
-  );
-
-  // Layout preferences are the only persisted client state.
-  const [sidebar, setSidebar] = usePersistentState(
-    SIDEBAR_STORAGE_KEY,
-    sidebarFallback,
-    parsePanelPreference,
-  );
-  const [context, setContext] = usePersistentState(
-    CONTEXT_STORAGE_KEY,
-    contextFallback,
-    parsePanelPreference,
-  );
+  const { sidebar, setSidebar, context, setContext } = usePanelPreferences(isMobile);
   const [searchOpen, setSearchOpen] = React.useState(false);
   const [captureOpen, setCaptureOpen] = React.useState(false);
   // The trash used to live inside the page tree, so it existed only while the
