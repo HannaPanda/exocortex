@@ -844,6 +844,18 @@ moves:
   while it is hidden, so after a rewrap that shortened the page its old place
   kept the page as long as before, and the reader stood in empty space behind
   the end (issue #344).
+- **Beside the other things in the margin** (issue #363). The floating bars
+  over the text (`selection-toolbar.tsx`, `link-bubble.tsx`, `image-menu.tsx`,
+  `table-toolbar.tsx`) carry `z-50`, the stage of every popover, so they stand
+  over the line and over the block handle, whose wrapper the drag-handle plugin
+  gives `z-index: 10`; all three are drawn into the same parent. The line steps
+  back for the handle: `BlockHandle` reports where the handle stands
+  (`noteMarkerHandle`, no transaction), and while that block is the caret's or
+  one around it (`handleCoversCaret`: a list, a table, the code block whose
+  line is marked) the line is hidden like a line without focus. The
+  drag-handle plugin hides the handle on `keydown`, so the line is back with
+  the first key; a lane of its own was the other option, and there is no room
+  for one on a phone, where `shift()` pushes the handle onto the line.
 - **Switched off** by the account preference `activeBlockMarker` (on by
   default; `/api/me/preferences`, `exo_me_preferences_set`, the editor group of
   the settings dialog, the palette). `ActiveBlockMarkerSync` in the editor

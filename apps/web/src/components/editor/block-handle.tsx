@@ -11,6 +11,7 @@ import * as React from 'react';
 import { type BlockCatalogEntry } from '@exocortex/editor';
 import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@exocortex/ui';
 
+import { noteMarkerHandle } from './active-block-marker';
 import { BlockActionItems, useRemoveBlock } from './block-actions';
 import { describeBlockRemoval } from './block-removal';
 import { blockSelectionAt, type BlockTarget, currentRangeOf } from './block-target';
@@ -184,6 +185,8 @@ export function BlockHandle({ editor, catalog }: BlockHandleProps) {
       // pointer travels to it (issue #286). Also while the menu is open: the
       // handle itself still moves with its block.
       noteHandleTarget(owner.view, node === null ? null : pos);
+      // The caret's line steps back while the handle stands at its block (#363).
+      noteMarkerHandle(owner.view, node === null ? null : pos);
       // Freeze the target while the menu is open: the pointer has to leave the
       // block to reach the menu, and the actions must still hit that block.
       if (menuOpen.current) return;

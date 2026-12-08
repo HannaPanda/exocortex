@@ -128,6 +128,8 @@ export function LinkBubble({ editor, workspaceId }: LinkBubbleProps) {
       <BubbleMenu
         editor={editor}
         options={{ placement: 'bottom', offset: 6 }}
+        // Over the block handle and the caret's line, like the selection toolbar (#363).
+        className="z-50"
         shouldShow={({ editor: instance, state }) =>
           instance.isEditable && linkAtCaret(state) !== null
         }

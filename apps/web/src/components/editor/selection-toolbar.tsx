@@ -240,7 +240,11 @@ export function SelectionToolbar({
       // Shift + arrow (issue #299), but only once it has been placed: the
       // first position after showing is taken at once, or the bar would fly
       // in from wherever it last stood. Stillness drops the glide.
-      className="data-[glide]:transition-[left,top]"
+      // `z-50` is the floating stage every popover and menu stands on: the
+      // bar floats over the margin, where the block handle (`z-index: 10`,
+      // set by the drag-handle plugin) and the caret's line are drawn into
+      // the same parent, and neither may show through it (issue #363).
+      className="z-50 data-[glide]:transition-[left,top]"
       shouldShow={({ editor: instance, state, from, to }) => {
         if (!instance.isEditable) return false;
         if (from === to) return false;

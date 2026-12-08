@@ -41,6 +41,8 @@ const MARKDOWN = [
   '',
   'Letzter Absatz unter allem.',
   '',
+  'Ein langer Absatz, der über mehrere Zeilen läuft, damit die Leiste über markiertem Text in seiner letzten Zeile über der Zeile davor und damit über dem Strich im Rand steht, auf jeder Breite.',
+  '',
 ].join('\n');
 
 async function openPage(page: Page): Promise<{ workspaceId: string; documentId: string }> {
@@ -105,6 +107,15 @@ async function textBox(block: Locator, needle: string): Promise<Box> {
   }, needle);
 }
 
+/**
+ * Takes the pointer off the page. A pointer resting on the caret's block shows
+ * the block handle there, and the line steps back for it (issue #363); with
+ * the pointer elsewhere the line is what says where the caret is.
+ */
+async function pointerAway(page: Page): Promise<void> {
+  await page.mouse.move(1, 1);
+}
+
 /** Waits until the line stands beside `block`: same top, same height. */
 async function expectBeside(page: Page, block: Locator): Promise<void> {
   await expect(marker(page)).toHaveAttribute('data-visible', 'true');
@@ -121,6 +132,46 @@ async function expectBeside(page: Page, block: Locator): Promise<void> {
 /** Where the text column starts: the left edge of a top-level paragraph. */
 async function textLeft(page: Page): Promise<number> {
   return (await box(paragraph(page, 'Erster Absatz'))).x;
+}
+
+/**
+ * Issue #363: the text toolbar floats over the line, never under it. Marked by
+ * keyboard at the start of the long paragraph's last line, so the handle is
+ * hidden (a key hides it) and the bar stands over the line above, which the
+ * line runs beside.
+ */
+async function expectToolbarOverLine(page: Page): Promise<void> {
+  const long = paragraph(page, 'Ein langer Absatz');
+  const area = await box(long);
+  await page.mouse.click(area.x + 2, area.y + area.height - 8);
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Shift+End');
+  const toolbar = page.getByTestId('selection-toolbar');
+  await expect(toolbar).toBeVisible();
+  await expect(marker(page)).toHaveAttribute('data-visible', 'true');
+  const bar = await box(toolbar);
+  const line = await box(marker(page));
+  // The two share pixels, or there is nothing to prove.
+  expect(line.x).toBeGreaterThanOrEqual(bar.x);
+  expect(line.x + line.width).toBeLessThanOrEqual(bar.x + bar.width);
+  expect(line.y).toBeLessThan(bar.y + bar.height / 2);
+  const onTop = await page.evaluate(
+    ({ x, y }) => {
+      const doc = (
+        globalThis as unknown as {
+          document: {
+            elementFromPoint: (
+              x: number,
+              y: number,
+            ) => { closest: (selector: string) => unknown } | null;
+          };
+        }
+      ).document;
+      return doc.elementFromPoint(x, y)?.closest('[data-testid="selection-toolbar"]') != null;
+    },
+    { x: line.x + line.width / 2, y: bar.y + bar.height / 2 },
+  );
+  expect(onTop).toBe(true);
 }
 
 test.describe('the caret marked in the margin', () => {
@@ -141,6 +192,7 @@ test.describe('the caret marked in the margin', () => {
     const before = await box(first);
 
     await first.click();
+    await pointerAway(page);
     await expectBeside(page, first);
     // Nothing moved: the line is drawn beside the text, not into it.
     expect(await box(first)).toEqual(before);
@@ -163,12 +215,14 @@ test.describe('the caret marked in the margin', () => {
     // A table cell's paragraph, not the table.
     const cell = paragraph(page, 'Zelle rechts');
     await cell.click();
+    await pointerAway(page);
     await expectBeside(page, cell);
 
     // In a code block, the line the caret is on (issue #338), not the block.
     const code = page.locator('.exocortex-editor-canvas pre', { hasText: 'const zwei' });
     const zwei = await textBox(code, 'zwei');
     await page.mouse.click(zwei.x + zwei.width / 2, zwei.y + zwei.height / 2);
+    await pointerAway(page);
     await expect(marker(page)).toHaveAttribute('data-visible', 'true');
     const lineHeight = await code.evaluate((element) => {
       // The e2e project has no DOM library: the browser's globals are typed here.
@@ -199,6 +253,7 @@ test.describe('the caret marked in the margin', () => {
       hasText: 'Abschnitt mit Cursor',
     });
     await heading.click();
+    await pointerAway(page);
     await expectBeside(page, heading);
 
     // The focus goes elsewhere: so does the line.
@@ -210,7 +265,33 @@ test.describe('the caret marked in the margin', () => {
 
     // And it comes back with it.
     await paragraph(page, 'Letzter Absatz').click();
+    await pointerAway(page);
     await expectBeside(page, paragraph(page, 'Letzter Absatz'));
+  });
+
+  test('lies under the text toolbar and steps back for the block handle', async ({ page }) => {
+    await openPage(page);
+    await expectToolbarOverLine(page);
+
+    // The pointer on the caret's block shows the handle: the line steps back,
+    // so the two never stand in the margin together.
+    const first = paragraph(page, 'Erster Absatz');
+    await first.click();
+    await pointerAway(page);
+    await expectBeside(page, first);
+    const area = await box(first);
+    await page.mouse.move(area.x + 40, area.y + area.height / 2);
+    await expect(page.getByTestId('block-handle')).toBeVisible();
+    await expect(marker(page)).toHaveAttribute('data-visible', 'false');
+    // The handle at another block leaves it alone.
+    const last = await box(paragraph(page, 'Letzter Absatz'));
+    await page.mouse.move(last.x + 40, last.y + last.height / 2);
+    await expect(marker(page)).toHaveAttribute('data-visible', 'true');
+    // A key hides the handle, and the line is back while the reader writes.
+    await page.mouse.move(area.x + 40, area.y + area.height / 2);
+    await expect(marker(page)).toHaveAttribute('data-visible', 'false');
+    await page.keyboard.press('End');
+    await expectBeside(page, first);
   });
 
   test('is gone when the reader switches it off', async ({ page, request, baseURL }) => {
@@ -247,6 +328,7 @@ test.describe('the caret marked in the margin, on a phone', () => {
     await openPage(page);
     const first = paragraph(page, 'Erster Absatz');
     await first.click();
+    await pointerAway(page);
     await expectBeside(page, first);
     const line = await box(marker(page));
     expect(line.x).toBeGreaterThanOrEqual(0);
@@ -258,5 +340,10 @@ test.describe('the caret marked in the margin, on a phone', () => {
       .locator('.exocortex-page-scroll')
       .evaluate((element) => (element as unknown as { clientWidth: number }).clientWidth);
     expect(scrollWidth).toBe(clientWidth);
+  });
+
+  test('lies under the text toolbar', async ({ page }) => {
+    await openPage(page);
+    await expectToolbarOverLine(page);
   });
 });

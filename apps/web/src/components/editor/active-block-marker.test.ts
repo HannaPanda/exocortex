@@ -11,7 +11,9 @@ import {
   ActiveBlockMarker,
   activeTextblockPos,
   codeLineAt,
+  handleCoversCaret,
   markerBox,
+  noteMarkerHandle,
   PARK_AFTER_MS,
   setActiveBlockMarkerEnabled,
 } from './active-block-marker';
@@ -183,6 +185,20 @@ describe('markerBox', () => {
   });
 });
 
+describe('handleCoversCaret', () => {
+  // Issue #363: the line steps back while the handle stands at its block.
+  it('is the caret block itself or a block around it', () => {
+    expect(handleCoversCaret({ pos: 10, nodeSize: 8 }, 10)).toBe(true);
+    expect(handleCoversCaret({ pos: 0, nodeSize: 40 }, 12)).toBe(true);
+  });
+
+  it('is no block before or after it, and no hidden handle', () => {
+    expect(handleCoversCaret({ pos: 0, nodeSize: 10 }, 10)).toBe(false);
+    expect(handleCoversCaret({ pos: 20, nodeSize: 10 }, 10)).toBe(false);
+    expect(handleCoversCaret(null, 10)).toBe(false);
+  });
+});
+
 describe('ActiveBlockMarker', () => {
   /** Lets the plugin's frame run. */
   function nextFrame(): Promise<void> {
@@ -332,5 +348,34 @@ describe('ActiveBlockMarker', () => {
 
     editor.destroy();
     expect(line()).toBeNull();
+  });
+
+  it('steps back while the block handle stands at the caret block or around it', async () => {
+    // Issue #363: the handle and the line share the margin.
+    layOut();
+    const editor = createEditor('<p>Erster</p><ul><li><p>Punkt</p></li></ul>');
+    caretAt(editor, 'Punkt');
+    focus(editor);
+    await nextFrame();
+    expect(line()?.dataset.visible).toBe('true');
+
+    // The handle at the paragraph above leaves the line where it is.
+    noteMarkerHandle(editor.view, 0);
+    await nextFrame();
+    expect(line()?.dataset.visible).toBe('true');
+
+    // At the list around the caret's point, the line steps back ...
+    let list = -1;
+    editor.state.doc.forEach((node, offset) => {
+      if (node.type.name === 'bulletList') list = offset;
+    });
+    noteMarkerHandle(editor.view, list);
+    await nextFrame();
+    expect(line()?.dataset.visible).toBe('false');
+
+    // ... and comes back the moment the handle goes (a key, the pointer leaving).
+    noteMarkerHandle(editor.view, null);
+    await nextFrame();
+    expect(line()?.dataset.visible).toBe('true');
   });
 });

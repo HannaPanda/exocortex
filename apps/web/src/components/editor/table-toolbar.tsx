@@ -152,6 +152,8 @@ export function TableToolbar({ editor }: { editor: Editor }) {
     <BubbleMenu
       editor={editor}
       pluginKey="tableToolbar"
+      // Over the block handle and the caret's line, like the selection toolbar (#363).
+      className="z-50"
       options={{ placement: 'top', offset: 8 }}
       getReferencedVirtualElement={() => cellAnchor(editor)}
       shouldShow={({ editor: instance }) => instance.isEditable && instance.isActive('table')}

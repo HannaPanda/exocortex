@@ -1040,6 +1040,17 @@ goes with the focus, is never on a page that is only read, is gone in print,
 and a reader can switch it off in the editor settings (on by default: a caret
 that is hard to find is the defect, and the mark moves nothing).
 
+It is the lowest thing in the margin (issue #363). Every floating bar over
+the text (the selection toolbar, the link, picture and table bars) stands on
+`z-50`, the stage popovers, menus and tooltips already use, so neither the
+mark nor the block handle (`z-index: 10` from the drag-handle plugin) shows
+through it. And it steps back for the handle: while the handle stands at the
+caret's block or a block around it, the mark fades as it does with the focus,
+and the first key, which hides the handle, brings it back. It gets no lane of
+its own, because there is none to give: on a wide page the gutter is the
+handle's, on a phone it is gone and the handle is pushed onto the mark. The
+pointer resting on the block says where the reader is while the mark is away.
+
 ### A block selection
 
 Blocks selected as blocks (by the handle, by `Strg` with a mouse drag, by a

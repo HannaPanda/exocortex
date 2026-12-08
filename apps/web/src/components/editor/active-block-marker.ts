@@ -46,6 +46,18 @@ import { type EditorView } from '@tiptap/pm/view';
  * reader stood in empty space far behind the end, and "Zum Seitenende" led
  * there again. While it is hidden nothing measures it, so its last place
  * goes stale with every rewrap.
+ *
+ * It steps back for the block handle (issue #363). The handle and the line
+ * share the margin left of the text: on a wide page they stand a hair apart,
+ * on a phone the handle is pushed into the canvas and lands on the line. So
+ * while the handle stands at the caret's block, or at a block around it (a
+ * list, a table, the code block whose line is marked), the line fades as it
+ * does with the focus. Nothing is lost: the pointer resting on that block
+ * already says where the reader is, and the first key pressed hides the
+ * handle (the drag-handle plugin does that on `keydown`), so the line is back
+ * while the reader writes. A place of its own was the other answer, and there
+ * is none: the gutter is all handle on a wide page and gone on a phone.
+ * `BlockHandle` reports where its handle stands through `noteMarkerHandle`.
  */
 export const activeBlockMarkerKey = new PluginKey<ActiveBlockMarkerState>('activeBlockMarker');
 
@@ -100,6 +112,18 @@ export function markerBox(block: { top: number; bottom: number }, origin: number
 }
 
 /**
+ * Whether the handle standing at `handle` (the block's start and size) is at
+ * the caret's text block or at a block around it, so the line steps back.
+ */
+export function handleCoversCaret(
+  handle: { pos: number; nodeSize: number } | null,
+  caretBlockPos: number,
+): boolean {
+  if (handle === null) return false;
+  return caretBlockPos >= handle.pos && caretBlockPos < handle.pos + handle.nodeSize;
+}
+
+/**
  * How long a hidden line keeps its place before it is parked: longer than
  * its fade (`--duration-fast`, at most 200 ms), so it fades where it was.
  */
@@ -112,8 +136,22 @@ export function setActiveBlockMarkerEnabled(view: EditorView, enabled: boolean):
   view.dispatch(view.state.tr.setMeta(activeBlockMarkerKey, { enabled }));
 }
 
+/** The line's view per editor, so the block handle can reach it. */
+const markerViews = new WeakMap<EditorView, ActiveBlockMarkerView>();
+
+/**
+ * Where the block handle stands, `null` when it is hidden: the line steps
+ * back while the handle is at the caret's block (issue #363). Called by
+ * `BlockHandle` whenever its block changes; needs no transaction.
+ */
+export function noteMarkerHandle(view: EditorView, pos: number | null): void {
+  markerViews.get(view)?.setHandle(pos);
+}
+
 class ActiveBlockMarkerView {
   private line: HTMLElement | null = null;
+  /** Where the block handle stands, or `null` while it is hidden. */
+  private handlePos: number | null = null;
   private frame: number | null = null;
   private park: number | null = null;
   private focused: boolean;
@@ -138,6 +176,13 @@ class ActiveBlockMarkerView {
     // transaction; the editor's own size changes with it.
     this.resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(this.schedule);
     this.resize?.observe(view.dom);
+    markerViews.set(view, this);
+    this.schedule();
+  }
+
+  setHandle(pos: number | null): void {
+    if (this.handlePos === pos) return;
+    this.handlePos = pos;
     this.schedule();
   }
 
@@ -149,6 +194,7 @@ class ActiveBlockMarkerView {
     this.view.dom.removeEventListener('focus', this.onFocus);
     this.view.dom.removeEventListener('blur', this.onBlur);
     this.resize?.disconnect();
+    if (markerViews.get(this.view) === this) markerViews.delete(this.view);
     if (this.frame !== null) window.cancelAnimationFrame(this.frame);
     this.cancelPark();
     this.line?.remove();
@@ -203,6 +249,7 @@ class ActiveBlockMarkerView {
     if (activeBlockMarkerKey.getState(view.state)?.enabled === false) return null;
     const pos = activeTextblockPos(view.state);
     if (pos === null) return null;
+    if (handleCoversCaret(this.handleBlock(), pos)) return null;
     const block = view.nodeDOM(pos);
     const parent = view.dom.offsetParent;
     if (!(block instanceof HTMLElement) || !(parent instanceof HTMLElement)) return null;
@@ -213,6 +260,14 @@ class ActiveBlockMarkerView {
     const span =
       view.state.selection.$head.parent.type.spec.code === true ? this.codeLine(pos, block) : rect;
     return markerBox(span ?? rect, parentRect.top - parent.scrollTop);
+  }
+
+  /** The block the handle stands at, if it is still in the document. */
+  private handleBlock(): { pos: number; nodeSize: number } | null {
+    const pos = this.handlePos;
+    if (pos === null || pos < 0 || pos >= this.view.state.doc.content.size) return null;
+    const node = this.view.state.doc.nodeAt(pos);
+    return node === null ? null : { pos, nodeSize: node.nodeSize };
   }
 
   /**

@@ -119,6 +119,8 @@ export function ImageMenu({ editor }: { editor: Editor }) {
     <BubbleMenu
       editor={editor}
       pluginKey="imageMenu"
+      // Over the block handle and the caret's line, like the selection toolbar (#363).
+      className="z-50"
       options={{ placement: 'top', offset: 8 }}
       shouldShow={({ editor: instance, state }) =>
         instance.isEditable && !isCarryingBlock(state) && selectedImage(state) !== null
