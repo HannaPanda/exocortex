@@ -97,9 +97,7 @@ export function EditorSettings() {
   const query = useUserPreferences();
   const outline = useOutlinePreferences();
   const activeBlock = useActiveBlockMarkerPreference();
-  const spellcheck = useSpellcheckPreference();
   const presenceDevice = usePresenceDevicePreference();
-  const interfaceLocale = useLocale();
   const [failed, setFailed] = React.useState(false);
 
   const change = (value: OutlinePreferenceChange) => {
@@ -116,15 +114,6 @@ export function EditorSettings() {
     setFailed(false);
     presenceDevice.change(enabled, { onError: () => setFailed(true) });
   };
-
-  const changeSpellcheck = (value: SpellcheckChange) => {
-    setFailed(false);
-    spellcheck.change(value, { onError: () => setFailed(true) });
-  };
-  const spellcheckLanguageLabel = (value: string) =>
-    value === AUTO_LANGUAGE
-      ? t('spellcheckLanguageAuto', { language: languageName(interfaceLocale) })
-      : languageName(value);
 
   const pinnedLabel = (mode: OutlinePinnedMode) =>
     mode === 'column' ? t('pinnedColumn') : t('pinnedOverlay');
@@ -211,82 +200,7 @@ export function EditorSettings() {
           </div>
         </section>
       )}
-      {query.isPending || query.isError ? null : (
-        <section className="flex flex-col gap-5" aria-labelledby="editor-spellcheck-heading">
-          <div className="flex flex-col gap-1">
-            <SectionRule as="h2" id="editor-spellcheck-heading">
-              {t('spellcheckHeading')}
-            </SectionRule>
-            <p className="max-w-measure text-sm text-muted-foreground">{t('spellcheckIntro')}</p>
-          </div>
-          <div className="flex items-start gap-3">
-            <Switch
-              id="spellcheck"
-              checked={spellcheck.enabled}
-              onCheckedChange={(checked) => changeSpellcheck({ spellcheck: checked })}
-              aria-describedby={
-                spellcheck.enabled ? 'spellcheck-hint spellcheck-firefox-hint' : 'spellcheck-hint'
-              }
-              data-testid="spellcheck-setting"
-              className="mt-0.5"
-            />
-            <div className="flex flex-col gap-1">
-              <Label htmlFor="spellcheck">{t('spellcheckLabel')}</Label>
-              <p id="spellcheck-hint" className="max-w-measure text-xs text-muted-foreground">
-                {t('spellcheckHint')}
-              </p>
-              {spellcheck.enabled ? (
-                <p
-                  id="spellcheck-firefox-hint"
-                  className="max-w-measure text-xs text-muted-foreground"
-                >
-                  {t('spellcheckFirefoxHint')}
-                </p>
-              ) : null}
-            </div>
-          </div>
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="spellcheck-language">{t('spellcheckLanguageLabel')}</Label>
-            <Select
-              value={spellcheck.language ?? AUTO_LANGUAGE}
-              disabled={!spellcheck.enabled}
-              onValueChange={(value) => {
-                if (value === AUTO_LANGUAGE) changeSpellcheck({ spellcheckLanguage: null });
-                else if (isSpellcheckLanguage(value)) {
-                  changeSpellcheck({ spellcheckLanguage: value });
-                }
-              }}
-            >
-              <SelectTrigger
-                id="spellcheck-language"
-                className="w-full sm:w-72"
-                data-testid="spellcheck-language"
-                aria-describedby="spellcheck-language-hint"
-              >
-                <SelectValue>
-                  {() => spellcheckLanguageLabel(spellcheck.language ?? AUTO_LANGUAGE)}
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={AUTO_LANGUAGE}>
-                  {spellcheckLanguageLabel(AUTO_LANGUAGE)}
-                </SelectItem>
-                {SPELLCHECK_LANGUAGES.map((tag) => (
-                  <SelectItem key={tag} value={tag} lang={tag}>
-                    {languageName(tag)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <p
-              id="spellcheck-language-hint"
-              className="max-w-measure text-xs text-muted-foreground"
-            >
-              {spellcheck.enabled ? t('spellcheckLanguageHint') : t('spellcheckOffHint')}
-            </p>
-          </div>
-        </section>
-      )}
+      {query.isPending || query.isError ? null : <SpellcheckSection onFailed={setFailed} />}
       {query.isPending || query.isError ? null : (
         <section className="flex flex-col gap-5" aria-labelledby="editor-outline-heading">
           <div className="flex flex-col gap-1">
@@ -471,6 +385,93 @@ function CodeLineNumbersSetting({
         </Select>
         <p id="code-line-numbers-hint" className="max-w-measure text-xs text-muted-foreground">
           {codeLinesHint}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * The browser's spell check, on or off and in which language (issue #294),
+ * with what Firefox decides about it itself (issue #364).
+ */
+function SpellcheckSection({ onFailed }: { onFailed: (failed: boolean) => void }) {
+  const t = useTranslations('settings.editor');
+  const spellcheck = useSpellcheckPreference();
+  const interfaceLocale = useLocale();
+  const changeSpellcheck = (value: SpellcheckChange) => {
+    onFailed(false);
+    spellcheck.change(value, { onError: () => onFailed(true) });
+  };
+  const spellcheckLanguageLabel = (value: string) =>
+    value === AUTO_LANGUAGE
+      ? t('spellcheckLanguageAuto', { language: languageName(interfaceLocale) })
+      : languageName(value);
+
+  return (
+    <section className="flex flex-col gap-5" aria-labelledby="editor-spellcheck-heading">
+      <div className="flex flex-col gap-1">
+        <SectionRule as="h2" id="editor-spellcheck-heading">
+          {t('spellcheckHeading')}
+        </SectionRule>
+        <p className="max-w-measure text-sm text-muted-foreground">{t('spellcheckIntro')}</p>
+      </div>
+      <div className="flex items-start gap-3">
+        <Switch
+          id="spellcheck"
+          checked={spellcheck.enabled}
+          onCheckedChange={(checked) => changeSpellcheck({ spellcheck: checked })}
+          aria-describedby={
+            spellcheck.enabled ? 'spellcheck-hint spellcheck-firefox-hint' : 'spellcheck-hint'
+          }
+          data-testid="spellcheck-setting"
+          className="mt-0.5"
+        />
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="spellcheck">{t('spellcheckLabel')}</Label>
+          <p id="spellcheck-hint" className="max-w-measure text-xs text-muted-foreground">
+            {t('spellcheckHint')}
+          </p>
+          {spellcheck.enabled ? (
+            <p id="spellcheck-firefox-hint" className="max-w-measure text-xs text-muted-foreground">
+              {t('spellcheckFirefoxHint')}
+            </p>
+          ) : null}
+        </div>
+      </div>
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="spellcheck-language">{t('spellcheckLanguageLabel')}</Label>
+        <Select
+          value={spellcheck.language ?? AUTO_LANGUAGE}
+          disabled={!spellcheck.enabled}
+          onValueChange={(value) => {
+            if (value === AUTO_LANGUAGE) changeSpellcheck({ spellcheckLanguage: null });
+            else if (isSpellcheckLanguage(value)) {
+              changeSpellcheck({ spellcheckLanguage: value });
+            }
+          }}
+        >
+          <SelectTrigger
+            id="spellcheck-language"
+            className="w-full sm:w-72"
+            data-testid="spellcheck-language"
+            aria-describedby="spellcheck-language-hint"
+          >
+            <SelectValue>
+              {() => spellcheckLanguageLabel(spellcheck.language ?? AUTO_LANGUAGE)}
+            </SelectValue>
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={AUTO_LANGUAGE}>{spellcheckLanguageLabel(AUTO_LANGUAGE)}</SelectItem>
+            {SPELLCHECK_LANGUAGES.map((tag) => (
+              <SelectItem key={tag} value={tag} lang={tag}>
+                {languageName(tag)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <p id="spellcheck-language-hint" className="max-w-measure text-xs text-muted-foreground">
+          {spellcheck.enabled ? t('spellcheckLanguageHint') : t('spellcheckOffHint')}
         </p>
       </div>
     </section>
