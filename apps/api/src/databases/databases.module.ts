@@ -17,6 +17,8 @@ import { DatabaseRowsController } from './database-rows.controller';
 import { DatabaseRowsService } from './database-rows.service';
 import { DatabaseViewsController } from './database-views.controller';
 import { DatabaseViewsService } from './database-views.service';
+import { DatabaseDateRemindersController } from './date-reminders/date-reminders.controller';
+import { DatabaseDateRemindersService } from './date-reminders/date-reminders.service';
 
 @Module({
   // `AiModule` for the model a column's AI fill is started with (issue #237),
@@ -27,6 +29,7 @@ import { DatabaseViewsService } from './database-views.service';
     DatabaseViewsController,
     DatabaseRowsController,
     AiFillController,
+    DatabaseDateRemindersController,
   ],
   providers: [
     AiFillConfigService,
@@ -36,6 +39,7 @@ import { DatabaseViewsService } from './database-views.service';
     DatabaseViewsService,
     DatabaseRowsService,
     DatabaseRowActionsService,
+    DatabaseDateRemindersService,
     OutboxService,
   ],
   // The entity layer provisions its own database and its two columns through

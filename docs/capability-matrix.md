@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-337 routes are reachable from at least one client; 201 from all three.
+340 routes are reachable from at least one client; 201 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -40,6 +40,7 @@ reorder routes shipped with no way to them in the browser.
 | `DELETE /api/documents/:x/properties/:x` | ✓ | ✓ | ✓ | `exo_database_property_delete` |
 | `DELETE /api/documents/:x/properties/:x/ai` | ✓ | ✓ | ✓ | `exo_database_property_ai_remove` |
 | `DELETE /api/documents/:x/properties/:x/options/:x` | ✓ | ✓ | ✓ | `exo_database_option_delete` |
+| `DELETE /api/documents/:x/properties/:x/reminder` | · | ✓ | ✓ | `exo_database_reminder_remove` |
 | `DELETE /api/documents/:x/views/:x` | ✓ | ✓ | ✓ | `exo_database_view_delete` |
 | `DELETE /api/entities/:x/pages/:x` | ✓ | ✓ | ✓ | `exo_entity_unlink_page` |
 | `DELETE /api/eval-cases/:x` | ✓ | · | ✓ | `exo_eval_case_delete` |
@@ -94,6 +95,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/documents/:x/activity` | ✓ | ✓ | ✓ | `exo_page_activity` |
 | `GET /api/documents/:x/ai-fills` | ✓ | ✓ | ✓ | `exo_database_ai_fills` |
 | `GET /api/documents/:x/comments` | ✓ | ✓ | ✓ | `exo_comment_list` |
+| `GET /api/documents/:x/date-reminders` | · | ✓ | ✓ | `exo_database_reminders` |
 | `GET /api/documents/:x/deletion-preview` | · | · | ✓ | `exo_page_delete` |
 | `GET /api/documents/:x/export/markdown` | ✓ | ✓ | ✓ | `exo_page_read`, `exo_rules_load`, `fetch` |
 | `GET /api/documents/:x/fragment` | ✓ | ✓ | ✓ | `exo_page_block_read` |
@@ -201,6 +203,7 @@ reorder routes shipped with no way to them in the browser.
 | `PATCH /api/documents/:x/properties/:x` | ✓ | ✓ | ✓ | `exo_database_property_update` |
 | `PATCH /api/documents/:x/properties/:x/ai` | ✓ | ✓ | ✓ | `exo_database_property_ai_set` |
 | `PATCH /api/documents/:x/properties/:x/options/:x` | ✓ | ✓ | ✓ | `exo_database_option_update` |
+| `PATCH /api/documents/:x/properties/:x/reminder` | · | ✓ | ✓ | `exo_database_reminder_set` |
 | `PATCH /api/documents/:x/rows/values` | ✓ | ✓ | ✓ | `exo_database_rows_update` |
 | `PATCH /api/documents/:x/values` | ✓ | ✓ | ✓ | `exo_database_row_update` |
 | `PATCH /api/documents/:x/views/:x` | ✓ | ✓ | ✓ | `exo_database_view_update` |

@@ -26,6 +26,7 @@ export * from './context';
 export * from './database-ai-fill';
 export * from './database-formula';
 export * from './database-relations';
+export * from './database-reminders';
 export * from './database-row-batch';
 export * from './database-view-scrub';
 export * from './database-views';
