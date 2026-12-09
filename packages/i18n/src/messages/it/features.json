@@ -441,6 +441,16 @@
     },
     "where": "Pagina iniziale di un’area di lavoro. L’opzione si trova sotto Impostazioni, Aspetto e nella tavolozza dei comandi."
   },
+  "startseite-anpassen": {
+    "title": "Personalizza la home page",
+    "summary": "Configura tu la home page di un’area di lavoro: sposta le sezioni, nascondile, rendile più larghe o più strette e scegli la larghezza della pagina. Con un clic puoi ripristinare tutto ai valori predefiniti.",
+    "details": {
+      "p1": "In alto a destra nella home page, «Personalizza la home page» apre la modalità di modifica. Ogni sezione presenta quindi una maniglia di trascinamento, frecce per spostarla avanti o indietro con il mouse o la tastiera, quattro larghezze (un terzo, metà, due terzi o l’intera riga) e un occhio per nasconderla o mostrarla. Se una sezione è da sola nella sua riga, si allarga per non lasciare spazi vuoti.",
+      "p2": "Scegli la larghezza della pagina proprio come per una pagina: stretta, larga o a larghezza intera. Tutto viene salvato immediatamente e si applica a te in ogni area di lavoro; gli altri membri mantengono la propria disposizione. Sul telefono le sezioni vengono mostrate sempre una sotto l’altra, secondo il tuo ordine.",
+      "p3": "«Ripristina predefiniti» ristabilisce la disposizione originale e mostra di nuovo «In scadenza a breve». Gli agenti leggono e modificano la stessa disposizione con exo_me_preferences ed exo_me_preferences_set (overviewLayout)."
+    },
+    "where": "Home page di un’area di lavoro, pulsante «Personalizza la home page» in alto a destra, oppure Strg + K e «Personalizza la home page»."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Riordinare le aree di lavoro",
     "summary": "Decidi tu in quale ordine mostrare le tue aree di lavoro nel selettore. La prima si apre all’avvio di eXocortex.",

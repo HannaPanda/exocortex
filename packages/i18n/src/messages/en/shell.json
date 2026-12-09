@@ -91,7 +91,33 @@
     "upcomingUntil": "until {day}",
     "upcomingHide": "Hide",
     "upcomingHideHint": "Entries from calendar views over the next seven days. Turn back on under Settings, Appearance.",
-    "upcomingPushHint": "Events from a connected calendar can remind you beforehand via push, even when eXocortex isn’t open. To do this, register this device under <link>Settings, Notifications</link>."
+    "upcomingPushHint": "Events from a connected calendar can remind you beforehand via push, even when eXocortex isn’t open. To do this, register this device under <link>Settings, Notifications</link>.",
+    "arrangeLabel": "Customize start page",
+    "arrangeHint": "Drag a section by its handle to a different spot or move it with the arrows, choose its width, and hide what you don’t need. The layout applies to you in every workspace and is saved immediately. On mobile, everything is stacked.",
+    "arrangeWidth": "Page width",
+    "arrangeReset": "Reset to default",
+    "arrangeDone": "Done",
+    "arrangeDrag": "Drag to move",
+    "arrangeEarlier": "Move “{block}” earlier",
+    "arrangeEarlierHint": "Move earlier",
+    "arrangeLater": "Move “{block}” later",
+    "arrangeLaterHint": "Move later",
+    "arrangeHide": "Hide “{block}”",
+    "arrangeHideHint": "Hide",
+    "arrangeShow": "Show “{block}”",
+    "arrangeShowHint": "Show",
+    "arrangeSize": "Width of “{block}”",
+    "sizeSmall": "⅓",
+    "sizeSmallLabel": "One third of the row",
+    "sizeMedium": "½",
+    "sizeMediumLabel": "Half the row",
+    "sizeLarge": "⅔",
+    "sizeLargeLabel": "Two thirds of the row",
+    "sizeFull": "Full",
+    "sizeFullLabel": "The full row",
+    "arrangeHidden": "Hidden. Won’t appear again until you show it.",
+    "arrangeEmpty": "Currently empty. This section will appear as soon as there is something to show.",
+    "arrangeMoved": "“{block}” is now at position {position} of {count}."
   },
   "pageTreeHeader": {
     "title": "Pages",
@@ -719,6 +745,14 @@
       "reset": "AI chat: Show all models in dropdown menu again",
       "hint": "Applies to your account",
       "keywords": "ai chat model models selection dropdown menu list visible hide filter fewer overview"
+    },
+    "overview": {
+      "arrange": "Customize start page",
+      "arrangeEnd": "Finish customizing start page",
+      "reset": "Reset start page to default",
+      "hint": "Applies to you in every workspace",
+      "keywords": "start page home overview customize arrange move rearrange sections tiles hide show size width page width layout edit set up",
+      "resetKeywords": "start page home overview reset default arrangement layout original"
     }
   },
   "documentTopBar": {

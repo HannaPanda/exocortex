@@ -3,6 +3,7 @@
 import {
   FileTextIcon,
   Heading1Icon,
+  LayoutDashboardIcon,
   Link2OffIcon,
   type LucideIcon,
   MessageSquareIcon,
@@ -17,13 +18,13 @@ import * as React from 'react';
 
 import type {
   OverviewAttention,
+  OverviewBlock,
   OverviewDocument,
   WorkspaceOverviewResponse,
 } from '@exocortex/contracts';
 import {
   AppPage,
   Button,
-  cn,
   EmptyState,
   ErrorState,
   Leader,
@@ -36,13 +37,23 @@ import {
 
 import { ChatStarter } from '@/components/ai/chat-starter';
 import { DocumentIcon } from '@/components/document/document-icon';
+import { useOverviewCommands } from '@/components/palette/overview-commands';
 import { useSettingsDialog } from '@/components/settings-dialog/settings-dialog-context';
 import { useCreateDocument } from '@/lib/api/document-queries';
+import {
+  type OverviewLayoutPreference,
+  useOverviewLayoutPreference,
+} from '@/lib/api/overview-layout-preference';
 import { useWorkspaceOverview } from '@/lib/api/workspace-queries';
 import { useFormatter } from '@/lib/formatter';
 import { isPlainClick } from '@/lib/plain-click';
 
 import { RecentChatsSection, UpcomingSection } from './workspace-overview-extras';
+import {
+  OVERVIEW_WIDTH_CLASS,
+  OverviewArrangeBar,
+  OverviewBlocks,
+} from './workspace-overview-layout';
 
 /**
  * The landing view of a workspace.
@@ -273,6 +284,9 @@ export function WorkspaceOverview({ workspaceId }: { workspaceId: string }) {
   const router = useRouter();
   const overview = useWorkspaceOverview(workspaceId);
   const createDocument = useCreateDocument(workspaceId);
+  const layout = useOverviewLayoutPreference();
+  const [arranging, setArranging] = React.useState(false);
+  useOverviewCommands({ arranging, onArrange: setArranging, preference: layout });
 
   const createPage = React.useCallback(() => {
     void createDocument
@@ -280,9 +294,13 @@ export function WorkspaceOverview({ workspaceId }: { workspaceId: string }) {
       .then((document) => router.push(documentHref(workspaceId, document.id)));
   }, [createDocument, router, t, workspaceId]);
 
+  // The width class is one of three literals, so the Tailwind scanner sees
+  // each of them in `workspace-overview-layout.tsx`.
+  const maxWidth = OVERVIEW_WIDTH_CLASS[layout.layout.width];
+
   if (overview.isError) {
     return (
-      <AppPage maxWidth="max-w-4xl">
+      <AppPage maxWidth={maxWidth}>
         <ErrorState onRetry={() => void overview.refetch()} />
       </AppPage>
     );
@@ -291,7 +309,7 @@ export function WorkspaceOverview({ workspaceId }: { workspaceId: string }) {
   const data = overview.data;
 
   return (
-    <AppPage maxWidth="max-w-4xl">
+    <AppPage maxWidth={maxWidth}>
       <header className="mb-10 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           {/* No `truncate`: `.exocortex-page-title` already answers a long name
@@ -309,6 +327,23 @@ export function WorkspaceOverview({ workspaceId }: { workspaceId: string }) {
           )}
         </div>
         <div className="flex shrink-0 items-center gap-2">
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={t('arrangeLabel')}
+                  aria-pressed={arranging}
+                  data-testid="overview-arrange"
+                  onClick={() => setArranging((value) => !value)}
+                >
+                  <LayoutDashboardIcon />
+                </Button>
+              }
+            />
+            <TooltipContent>{t('arrangeLabel')}</TooltipContent>
+          </Tooltip>
           <Tooltip>
             <TooltipTrigger
               render={
@@ -340,6 +375,10 @@ export function WorkspaceOverview({ workspaceId }: { workspaceId: string }) {
         </div>
       </header>
 
+      {arranging ? (
+        <OverviewArrangeBar preference={layout} onDone={() => setArranging(false)} />
+      ) : null}
+
       {/* Above "Weitermachen": asking something is as much a way into the
           workspace as going back to a page (issue #288). */}
       <ChatStarter workspaceId={workspaceId} />
@@ -351,34 +390,94 @@ export function WorkspaceOverview({ workspaceId }: { workspaceId: string }) {
           ))}
         </div>
       ) : (
-        <WorkspaceOverviewBody workspaceId={workspaceId} data={data} onCreatePage={createPage} />
+        <WorkspaceOverviewBody
+          workspaceId={workspaceId}
+          data={data}
+          onCreatePage={createPage}
+          preference={layout}
+          arranging={arranging}
+        />
       )}
     </AppPage>
+  );
+}
+
+/** "Liegen geblieben": nothing at all while there is no loose end. */
+function AttentionSection({
+  workspaceId,
+  attention,
+}: {
+  workspaceId: string;
+  attention: WorkspaceOverviewResponse['attention'];
+}) {
+  const t = useTranslations('shell.workspaceOverview');
+  const hasAttention =
+    attention.openComments.count > 0 ||
+    attention.brokenLinks.count > 0 ||
+    attention.stalledAttachments.count > 0 ||
+    attention.duplicateTitleHeadings.count > 0;
+  if (!hasAttention) return null;
+  return (
+    <section className="flex flex-col gap-3" aria-labelledby="overview-attention">
+      <SectionRule>
+        <span id="overview-attention">{t('attention')}</span>
+      </SectionRule>
+      <ul className="flex flex-col gap-3">
+        <AttentionRow
+          workspaceId={workspaceId}
+          icon={MessageSquareIcon}
+          labelKey="openComments"
+          item={attention.openComments}
+        />
+        <AttentionRow
+          workspaceId={workspaceId}
+          icon={Link2OffIcon}
+          labelKey="brokenLinks"
+          item={attention.brokenLinks}
+        />
+        <AttentionRow
+          workspaceId={workspaceId}
+          icon={PaperclipIcon}
+          labelKey="stalledAttachments"
+          item={attention.stalledAttachments}
+        />
+        <AttentionRow
+          workspaceId={workspaceId}
+          icon={Heading1Icon}
+          labelKey="duplicateTitleHeadings"
+          item={attention.duplicateTitleHeadings}
+        />
+      </ul>
+    </section>
   );
 }
 
 /**
  * The blocks. Split out from the shell above so the loading and error
  * paths stay readable, and so this half never renders without data.
+ *
+ * Which block goes where is the reader's (issue #375): this only says what
+ * each one draws, and `OverviewBlocks` lays them out in the reader's order
+ * and sizes. The default keeps the old reading: where the reader was (pages,
+ * then chats) on the left, what is coming or waiting (dates, then loose
+ * ends) beside it, then the databases and the sections across the page.
  */
 function WorkspaceOverviewBody({
   workspaceId,
   data,
   onCreatePage,
+  preference,
+  arranging,
 }: {
   workspaceId: string;
   data: WorkspaceOverviewResponse;
   onCreatePage: () => void;
+  preference: OverviewLayoutPreference;
+  arranging: boolean;
 }) {
   const t = useTranslations('shell.workspaceOverview');
-  const hasAttention =
-    data.attention.openComments.count > 0 ||
-    data.attention.brokenLinks.count > 0 ||
-    data.attention.stalledAttachments.count > 0 ||
-    data.attention.duplicateTitleHeadings.count > 0;
-  const hasSideColumn = hasAttention || data.upcoming.entries.length > 0;
 
-  if (data.recentlyEdited.length === 0) {
+  if (data.recentlyEdited.length === 0 && !arranging) {
     return (
       <EmptyState
         title={t('emptyTitle')}
@@ -389,80 +488,34 @@ function WorkspaceOverviewBody({
     );
   }
 
-  return (
-    /* The rhythm is deliberately uneven: 2.5rem between sections, 0.75rem
-       between a rule and the rows under it. Even spacing reads as a list of
-       equals; this reads as groups (DESIGN.md, Typography). */
-    <div className="flex flex-col gap-10">
-      {/* Two columns only when the second one has something in it. An empty
-          column would leave the recency list stopping halfway across the page
-          while every rule below it runs the full width. The one column of a
-          phone is `minmax(0,1fr)` rather than the implicit `auto`, which
-          widens to the longest title's row and pushed the whole list past
-          the right edge of a 360 px screen (issue #354). The left column is
-          where the reader was (pages, then chats), the right one what is
-          coming or waiting (dates, then loose ends; issue #353). */}
-      <div
-        className={cn(
-          'grid grid-cols-[minmax(0,1fr)] gap-10',
-          hasSideColumn && 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]',
-        )}
-      >
-        <div className="flex min-w-0 flex-col gap-10">
-          <section className="flex flex-col gap-3" aria-labelledby="overview-recent">
-            <SectionRule>
-              <span id="overview-recent">{t('recent')}</span>
-            </SectionRule>
-            <ul className="flex flex-col">
-              {data.recentlyEdited.map((document) => (
-                <RecentRow key={document.id} workspaceId={workspaceId} document={document} />
-              ))}
-            </ul>
-          </section>
-          <RecentChatsSection workspaceId={workspaceId} />
-        </div>
+  const labels: Record<OverviewBlock, string> = {
+    recent: t('recent'),
+    upcoming: t('upcoming'),
+    chats: t('chats'),
+    attention: t('attention'),
+    databases: t('databases'),
+    sections: t('sections'),
+  };
 
-        {hasSideColumn ? (
-          <div className="flex min-w-0 flex-col gap-10">
-            <UpcomingSection workspaceId={workspaceId} entries={data.upcoming.entries} />
-            {hasAttention ? (
-              <section className="flex flex-col gap-3" aria-labelledby="overview-attention">
-                <SectionRule>
-                  <span id="overview-attention">{t('attention')}</span>
-                </SectionRule>
-                <ul className="flex flex-col gap-3">
-                  <AttentionRow
-                    workspaceId={workspaceId}
-                    icon={MessageSquareIcon}
-                    labelKey="openComments"
-                    item={data.attention.openComments}
-                  />
-                  <AttentionRow
-                    workspaceId={workspaceId}
-                    icon={Link2OffIcon}
-                    labelKey="brokenLinks"
-                    item={data.attention.brokenLinks}
-                  />
-                  <AttentionRow
-                    workspaceId={workspaceId}
-                    icon={PaperclipIcon}
-                    labelKey="stalledAttachments"
-                    item={data.attention.stalledAttachments}
-                  />
-                  <AttentionRow
-                    workspaceId={workspaceId}
-                    icon={Heading1Icon}
-                    labelKey="duplicateTitleHeadings"
-                    item={data.attention.duplicateTitleHeadings}
-                  />
-                </ul>
-              </section>
-            ) : null}
-          </div>
-        ) : null}
-      </div>
-
-      {data.databases.length > 0 ? (
+  const content: Record<OverviewBlock, React.ReactNode> = {
+    recent:
+      data.recentlyEdited.length === 0 ? null : (
+        <section className="flex flex-col gap-3" aria-labelledby="overview-recent">
+          <SectionRule>
+            <span id="overview-recent">{t('recent')}</span>
+          </SectionRule>
+          <ul className="flex flex-col">
+            {data.recentlyEdited.map((document) => (
+              <RecentRow key={document.id} workspaceId={workspaceId} document={document} />
+            ))}
+          </ul>
+        </section>
+      ),
+    upcoming: <UpcomingSection workspaceId={workspaceId} entries={data.upcoming.entries} />,
+    chats: <RecentChatsSection workspaceId={workspaceId} />,
+    attention: <AttentionSection workspaceId={workspaceId} attention={data.attention} />,
+    databases:
+      data.databases.length === 0 ? null : (
         <section className="flex flex-col gap-3" aria-labelledby="overview-databases">
           <SectionRule>
             <span id="overview-databases">{t('databases')}</span>
@@ -473,20 +526,32 @@ function WorkspaceOverviewBody({
             ))}
           </div>
         </section>
-      ) : null}
-
-      {data.sections.length > 0 ? (
+      ),
+    sections:
+      data.sections.length === 0 ? null : (
         <section className="flex flex-col gap-3" aria-labelledby="overview-sections">
           <SectionRule>
             <span id="overview-sections">{t('sections')}</span>
           </SectionRule>
-          <ul className="grid grid-cols-[minmax(0,1fr)] gap-x-8 sm:grid-cols-2">
+          {/* Two columns once the block itself is wide enough, whatever the
+              screen: a section block a third wide stays one column. The one
+              column is `minmax(0,1fr)` rather than the implicit `auto`, which
+              widens to the longest title's row (issue #354). */}
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-x-8 @lg:grid-cols-2">
             {data.sections.map((section) => (
               <SectionRow key={section.id} workspaceId={workspaceId} section={section} />
             ))}
           </ul>
         </section>
-      ) : null}
-    </div>
+      ),
+  };
+
+  return (
+    <OverviewBlocks
+      preference={preference}
+      arranging={arranging}
+      labels={labels}
+      content={content}
+    />
   );
 }

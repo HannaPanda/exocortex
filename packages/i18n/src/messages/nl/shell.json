@@ -91,7 +91,33 @@
     "upcomingUntil": "tot {day}",
     "upcomingHide": "Verbergen",
     "upcomingHideHint": "Items uit agendaweergaven voor de komende zeven dagen. Schakel dit weer in via Instellingen, Weergave.",
-    "upcomingPushHint": "Afspraken uit een gekoppelde agenda kunnen je vooraf via pushberichten herinneren, zelfs als eXocortex niet geopend is. Meld dit apparaat daarvoor aan via <link>Instellingen, Meldingen</link>."
+    "upcomingPushHint": "Afspraken uit een gekoppelde agenda kunnen je vooraf via pushberichten herinneren, zelfs als eXocortex niet geopend is. Meld dit apparaat daarvoor aan via <link>Instellingen, Meldingen</link>.",
+    "arrangeLabel": "Startpagina aanpassen",
+    "arrangeHint": "Sleep een sectie aan het handvat naar een andere plek of verplaats deze met de pijlen, kies de breedte en verberg wat je niet nodig hebt. De indeling geldt voor jou in elke werkruimte en wordt direct opgeslagen. Op een telefoon staat alles onder elkaar.",
+    "arrangeWidth": "Paginabreedte",
+    "arrangeReset": "Terugzetten naar standaard",
+    "arrangeDone": "Klaar",
+    "arrangeDrag": "Slepen om te verplaatsen",
+    "arrangeEarlier": "„{block}” naar voren",
+    "arrangeEarlierHint": "Naar voren",
+    "arrangeLater": "„{block}” naar achteren",
+    "arrangeLaterHint": "Naar achteren",
+    "arrangeHide": "„{block}” verbergen",
+    "arrangeHideHint": "Verbergen",
+    "arrangeShow": "„{block}” weergeven",
+    "arrangeShowHint": "Weergeven",
+    "arrangeSize": "Breedte van „{block}”",
+    "sizeSmall": "⅓",
+    "sizeSmallLabel": "Een derde van de regel",
+    "sizeMedium": "½",
+    "sizeMediumLabel": "De halve regel",
+    "sizeLarge": "⅔",
+    "sizeLargeLabel": "Twee derde van de regel",
+    "sizeFull": "Volledig",
+    "sizeFullLabel": "De hele regel",
+    "arrangeHidden": "Verborgen. Verschijnt pas weer als je het weergeeft.",
+    "arrangeEmpty": "Momenteel leeg. De sectie verschijnt zodra er hier iets te tonen is.",
+    "arrangeMoved": "„{block}” staat nu op positie {position} van {count}."
   },
   "pageTreeHeader": {
     "title": "Pagina’s",
@@ -719,6 +745,14 @@
       "reset": "AI-chat: weer alle modellen in keuzemenu tonen",
       "hint": "Geldt voor je account",
       "keywords": "ai chat model modellen keuze keuzemenu menu lijst zichtbaar verbergen filteren minder overzicht"
+    },
+    "overview": {
+      "arrange": "Startpagina aanpassen",
+      "arrangeEnd": "Aanpassen van startpagina voltooien",
+      "reset": "Startpagina terugzetten naar standaard",
+      "hint": "Geldt voor jou in elke werkruimte",
+      "keywords": "startpagina overzicht aanpassen ordenen verplaatsen omzetten secties tegels verbergen weergeven grootte breedte paginabreedte layout bewerken instellen",
+      "resetKeywords": "startpagina overzicht terugzetten standaard indeling layout oorspronkelijk"
     }
   },
   "documentTopBar": {

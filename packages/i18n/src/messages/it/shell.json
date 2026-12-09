@@ -91,7 +91,33 @@
     "upcomingUntil": "fino a {day}",
     "upcomingHide": "Nascondi",
     "upcomingHideHint": "Voci dalle viste calendario per i prossimi sette giorni. Riattiva in Impostazioni, Aspetto.",
-    "upcomingPushHint": "Gli eventi da un calendario collegato possono ricordarti le scadenze via push, anche se eXocortex non è aperto. Registra questo dispositivo in <link>Impostazioni, Notifiche</link>."
+    "upcomingPushHint": "Gli eventi da un calendario collegato possono ricordarti le scadenze via push, anche se eXocortex non è aperto. Registra questo dispositivo in <link>Impostazioni, Notifiche</link>.",
+    "arrangeLabel": "Personalizza pagina iniziale",
+    "arrangeHint": "Trascina una sezione usando la maniglia o spostala con le frecce, scegli la sua larghezza e nascondi ciò che non ti serve. La disposizione vale per te in ogni area di lavoro e viene salvata subito. Su smartphone gli elementi appaiono uno sotto l’altro.",
+    "arrangeWidth": "Larghezza della pagina",
+    "arrangeReset": "Ripristina impostazioni predefinite",
+    "arrangeDone": "Fine",
+    "arrangeDrag": "Trascina per spostare",
+    "arrangeEarlier": "Sposta «{block}» prima",
+    "arrangeEarlierHint": "Sposta prima",
+    "arrangeLater": "Sposta «{block}» dopo",
+    "arrangeLaterHint": "Sposta dopo",
+    "arrangeHide": "Nascondi «{block}»",
+    "arrangeHideHint": "Nascondi",
+    "arrangeShow": "Mostra «{block}»",
+    "arrangeShowHint": "Mostra",
+    "arrangeSize": "Larghezza di «{block}»",
+    "sizeSmall": "⅓",
+    "sizeSmallLabel": "Un terzo della riga",
+    "sizeMedium": "½",
+    "sizeMediumLabel": "Metà riga",
+    "sizeLarge": "⅔",
+    "sizeLargeLabel": "Due terzi della riga",
+    "sizeFull": "Intera",
+    "sizeFullLabel": "L’intera riga",
+    "arrangeHidden": "Nascosto. Riapparirà solo quando deciderai di mostrarlo.",
+    "arrangeEmpty": "Al momento vuoto. La sezione apparirà non appena ci sarà qualcosa da mostrare.",
+    "arrangeMoved": "«{block}» è ora in posizione {position} di {count}."
   },
   "pageTreeHeader": {
     "title": "Pagine",
@@ -719,6 +745,14 @@
       "reset": "Chat IA: mostra di nuovo tutti i modelli nel menu di selezione",
       "hint": "Vale per il tuo account",
       "keywords": "ia chat modello modelli selezione menu selezione menu elenco visibile nascondi filtra meno panoramica"
+    },
+    "overview": {
+      "arrange": "Personalizza pagina iniziale",
+      "arrangeEnd": "Termina personalizzazione della pagina iniziale",
+      "reset": "Ripristina pagina iniziale predefinita",
+      "hint": "Vale per te in ogni area di lavoro",
+      "keywords": "pagina iniziale panoramica personalizza disponi sposta riorganizza sezioni riquadri nascondi mostra dimensione larghezza larghezza pagina layout modifica configura",
+      "resetKeywords": "pagina iniziale panoramica ripristina predefinito disposizione layout originale"
     }
   },
   "documentTopBar": {

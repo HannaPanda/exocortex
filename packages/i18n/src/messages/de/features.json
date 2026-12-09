@@ -441,6 +441,16 @@
     },
     "where": "Startseite eines Arbeitsbereichs. Der Schalter liegt unter Einstellungen, Darstellung und in der Befehlspalette."
   },
+  "startseite-anpassen": {
+    "title": "Startseite anpassen",
+    "summary": "Du richtest die Startseite eines Arbeitsbereichs selbst ein: Bereiche verschieben, ausblenden, breiter oder schmaler machen und die Seitenbreite wählen. Mit einem Klick geht alles wieder auf den Standard zurück.",
+    "details": {
+      "p1": "Oben rechts auf der Startseite öffnet „Startseite anpassen“ den Bearbeiten-Modus. Jeder Bereich hat dann einen Griff zum Ziehen, Pfeile, die ihn mit Maus oder Tastatur nach vorn oder hinten schieben, vier Breiten (ein Drittel, die Hälfte, zwei Drittel oder die ganze Zeile) und ein Auge zum Aus- und Einblenden. Steht ein Bereich allein in seiner Zeile, wird er breiter, damit keine Lücke bleibt.",
+      "p2": "Die Seitenbreite wählst du wie bei einer Seite: schmal, breit oder volle Breite. Alles wird sofort gespeichert und gilt für dich in jedem Arbeitsbereich; die anderen Mitglieder behalten ihre eigene Anordnung. Auf dem Handy stehen die Bereiche immer untereinander, in deiner Reihenfolge.",
+      "p3": "„Auf Standard zurücksetzen“ stellt die ursprüngliche Anordnung wieder her und blendet „Demnächst fällig“ wieder ein. Agenten lesen und ändern dieselbe Anordnung mit exo_me_preferences und exo_me_preferences_set (overviewLayout)."
+    },
+    "where": "Startseite eines Arbeitsbereichs, Knopf „Startseite anpassen“ oben rechts, oder Strg + K und „Startseite anpassen“."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Arbeitsbereiche umsortieren",
     "summary": "Du legst selbst fest, in welcher Reihenfolge deine Arbeitsbereiche im Umschalter stehen. Der erste öffnet sich, wenn du eXocortex aufrufst.",

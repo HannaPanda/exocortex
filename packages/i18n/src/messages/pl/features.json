@@ -441,6 +441,16 @@
     },
     "where": "Strona główna obszaru roboczego. Przełącznik znajduje się w Ustawieniach pod Wygląd oraz w palecie poleceń."
   },
+  "startseite-anpassen": {
+    "title": "Dostosuj stronę główną",
+    "summary": "Możesz samodzielnie skonfigurować stronę główną obszaru roboczego: przesuwać sekcje, ukrywać je, zwężać lub poszerzać oraz wybierać szerokość strony. Jednym kliknięciem przywrócisz wszystko do stanu domyślnego.",
+    "details": {
+      "p1": "W prawym górnym rogu strony głównej przycisk „Dostosuj stronę główną” otwiera tryb edycji. Każda sekcja ma wtedy uchwyt do przeciągania, strzałki do przesuwania jej myszą lub klawiaturą do przodu lub do tyłu, cztery szerokości (jedna trzecia, połowa, dwie trzecie lub cała linia) oraz ikonę oka do ukrywania i pokazywania. Jeśli sekcja znajduje się sama w wierszu, rozszerza się, aby nie zostawiać pustego miejsca.",
+      "p2": "Szerokość strony wybierasz tak jak w przypadku zwykłej strony: wąska, szeroka lub pełna szerokość. Wszystko jest zapisywane natychmiast i obowiązuje u ciebie w każdym obszarze roboczym; pozostali członkowie zachowują swój własny układ. Na telefonie sekcje są zawsze ułożone jedna pod drugą, w twojej kolejności.",
+      "p3": "„Przywróć domyślne” przywraca pierwotny układ i ponownie włącza widok „Termin wkrótce”. Agenci odczytują i modyfikują ten sam układ za pomocą exo_me_preferences i exo_me_preferences_set (overviewLayout)."
+    },
+    "where": "Strona główna obszaru roboczego, przycisk „Dostosuj stronę główną” w prawym górnym rogu lub Strg + K i „Dostosuj stronę główną”."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Zmienianie kolejności obszarów roboczych",
     "summary": "Możesz samodzielnie zdecydować, w jakiej kolejności twoje obszary robocze pojawiają się w przełączniku. Pierwszy z nich otwiera się po uruchomieniu eXocortex.",

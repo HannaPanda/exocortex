@@ -127,8 +127,8 @@ const MOTION_WORDS: Record<MotionLevel, string> = {
 const OVERVIEW_BLOCK_WORDS: Record<OverviewBlock, string> = {
   recent: 'Weitermachen (recent)',
   upcoming: 'Demnächst fällig (upcoming)',
-  chats: 'Letzte Chats (chats)',
-  attention: 'Offene Enden (attention)',
+  chats: 'Letzte KI-Chats (chats)',
+  attention: 'Liegen geblieben (attention)',
   databases: 'Datenbanken (databases)',
   sections: 'Bereiche (sections)',
 };
@@ -293,8 +293,8 @@ export const userPreferencesSetTool: AnyToolDefinition = defineTool({
     'den nächsten sieben Tagen (lesbar über exo_workspace_overview); false blendet den ' +
     'Bereich aus und spart die Abfrage. overviewLayout: wie diese Person die Startseite ' +
     'eines Arbeitsbereichs anordnet, eine Anordnung für alle Arbeitsbereiche. Bereiche ' +
-    '(block): recent (Weitermachen), upcoming (Demnächst fällig), chats (Letzte Chats), ' +
-    'attention (Offene Enden), databases (Datenbanken), sections (Bereiche). width: narrow ' +
+    '(block): recent (Weitermachen), upcoming (Demnächst fällig), chats (Letzte KI-Chats), ' +
+    'attention (Liegen geblieben), databases (Datenbanken), sections (Bereiche). width: narrow ' +
     '(Standard), wide oder full, wie bei Seiten. blocks: Liste von {block, size, hidden}; ' +
     'size small (ein Drittel der Zeile), medium (die Hälfte), large (zwei Drittel) oder full ' +
     '(die ganze Zeile), ein Bereich allein in seiner Zeile wird breiter, auf dem Handy ist ' +

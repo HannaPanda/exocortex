@@ -91,7 +91,33 @@
     "upcomingUntil": "hasta el {day}",
     "upcomingHide": "Ocultar",
     "upcomingHideHint": "Entradas de vistas de calendario de los próximos siete días. Vuelve a activarlo en Ajustes, Apariencia.",
-    "upcomingPushHint": "Los eventos de un calendario conectado pueden avisarte antes mediante notificaciones push, incluso si eXocortex no está abierto. Registra este dispositivo en <link>Ajustes, Notificaciones</link>."
+    "upcomingPushHint": "Los eventos de un calendario conectado pueden avisarte antes mediante notificaciones push, incluso si eXocortex no está abierto. Registra este dispositivo en <link>Ajustes, Notificaciones</link>.",
+    "arrangeLabel": "Personalizar página de inicio",
+    "arrangeHint": "Arrastra una sección desde el tirador a otro lugar o muévela con las flechas, elige su ancho y oculta lo que no necesites. La distribución se aplica a ti en cada espacio de trabajo y se guarda al instante. En el móvil, todo se muestra en columna.",
+    "arrangeWidth": "Ancho de la página",
+    "arrangeReset": "Restablecer valores predeterminados",
+    "arrangeDone": "Listo",
+    "arrangeDrag": "Arrastrar para mover",
+    "arrangeEarlier": "Mover «{block}» hacia delante",
+    "arrangeEarlierHint": "Hacia delante",
+    "arrangeLater": "Mover «{block}» hacia atrás",
+    "arrangeLaterHint": "Hacia atrás",
+    "arrangeHide": "Ocultar «{block}»",
+    "arrangeHideHint": "Ocultar",
+    "arrangeShow": "Mostrar «{block}»",
+    "arrangeShowHint": "Mostrar",
+    "arrangeSize": "Ancho de «{block}»",
+    "sizeSmall": "⅓",
+    "sizeSmallLabel": "Un tercio de la fila",
+    "sizeMedium": "½",
+    "sizeMediumLabel": "Media fila",
+    "sizeLarge": "⅔",
+    "sizeLargeLabel": "Dos tercios de la fila",
+    "sizeFull": "Total",
+    "sizeFullLabel": "Toda la fila",
+    "arrangeHidden": "Oculto. Solo volverá a aparecer cuando lo muestres.",
+    "arrangeEmpty": "Actualmente vacío. Esta sección aparecerá en cuanto haya algo que mostrar.",
+    "arrangeMoved": "«{block}» está ahora en la posición {position} de {count}."
   },
   "pageTreeHeader": {
     "title": "Páginas",
@@ -719,6 +745,14 @@
       "reset": "Chat con IA: volver a mostrar todos los modelos en el menú desplegable",
       "hint": "Se aplica a tu cuenta",
       "keywords": "ia chat modelo modelos selección menú desplegable menú lista visible ocultar filtrar menos resumen"
+    },
+    "overview": {
+      "arrange": "Personalizar página de inicio",
+      "arrangeEnd": "Terminar de personalizar la página de inicio",
+      "reset": "Restablecer página de inicio por defecto",
+      "hint": "Se aplica a ti en cada espacio de trabajo",
+      "keywords": "inicio resumen personalizar organizar mover reordenar secciones tarjetas ocultar mostrar tamaño ancho ancho de página diseño editar configurar",
+      "resetKeywords": "inicio resumen restablecer predeterminado distribución diseño original"
     }
   },
   "documentTopBar": {

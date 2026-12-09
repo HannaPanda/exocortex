@@ -441,6 +441,16 @@
     },
     "where": "Workspace home page. The toggle is located under Settings, Appearance, and in the command palette."
   },
+  "startseite-anpassen": {
+    "title": "Customize home page",
+    "summary": "Customize a workspace’s home page yourself: move, hide, widen or narrow sections, and choose the page width. With one click, everything resets to the default.",
+    "details": {
+      "p1": "At the top right of the home page, “Customize home page” opens edit mode. Each section then has a drag handle, arrows to move it forward or backward with a mouse or keyboard, four widths (one-third, half, two-thirds, or full row), and an eye icon to hide or show it. If a section is alone in its row, it widens so no gap remains.",
+      "p2": "You choose the page width just like on a page: narrow, wide, or full width. Everything saves immediately and applies to you across every workspace; other members keep their own layout. On mobile, sections are always stacked vertically, in your chosen order.",
+      "p3": "“Reset to default” restores the original layout and shows “Due soon” again. Agents read and change the same layout using exo_me_preferences and exo_me_preferences_set (overviewLayout)."
+    },
+    "where": "Workspace home page, “Customize home page” button at the top right, or Strg + K and “Customize home page”."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Reorder workspaces",
     "summary": "You decide the order in which your workspaces appear in the switcher. The first one opens when you launch eXocortex.",

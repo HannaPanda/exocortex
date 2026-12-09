@@ -441,6 +441,16 @@
     },
     "where": "Startpagina van een werkruimte. De schakelaar bevindt zich onder Instellingen, Weergave en in het opdrachtenpalet."
   },
+  "startseite-anpassen": {
+    "title": "Startpagina aanpassen",
+    "summary": "Je richt de startpagina van een werkruimte zelf in: secties verplaatsen, verbergen, breder of smaller maken en de paginabreedte kiezen. Met één klik herstel je alles weer naar de standaard.",
+    "details": {
+      "p1": "Rechtsboven op de startpagina opent „Startpagina aanpassen” de bewerkingsmodus. Elke sectie heeft dan een handvat om te slepen, pijlen om hem met muis of toetsenbord naar voren of achteren te verplaatsen, vier breedtes (een derde, de helft, twee derde of de hele regel) en een oog om te verbergen en weer te geven. Staat een sectie alleen op zijn regel, dan wordt deze breder zodat er geen gat overblijft.",
+      "p2": "De paginabreedte kies je net als bij een pagina: smal, breed of volledige breedte. Alles wordt direct opgeslagen en geldt voor jou in elke werkruimte; de andere leden behouden hun eigen indeling. Op je telefoon staan de secties altijd onder elkaar, in jouw volgorde.",
+      "p3": "„Herstellen naar standaard” zet de oorspronkelijke indeling terug en maakt „Binnenkort te doen” weer zichtbaar. Agenten lezen en wijzigen dezelfde indeling met exo_me_preferences en exo_me_preferences_set (overviewLayout)."
+    },
+    "where": "Startpagina van een werkruimte, knop „Startpagina aanpassen” rechtsboven, of Strg + K en „Startpagina aanpassen”."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Werkruimtes herschikken",
     "summary": "Je bepaalt zelf in welke volgorde je werkruimtes in de schakelaar staan. De eerste opent wanneer je eXocortex start.",

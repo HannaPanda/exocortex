@@ -441,6 +441,16 @@
     },
     "where": "Page d’accueil d’un espace de travail. Le commutateur se trouve sous Paramètres, Apparence et dans la palette de commandes."
   },
+  "startseite-anpassen": {
+    "title": "Personnaliser la page d’accueil",
+    "summary": "Tu organises toi-même la page d’accueil d’un espace de travail : déplacer, masquer, élargir ou rétrécir des sections et choisir la largeur de la page. Tout revient à l’état par défaut en un clic.",
+    "details": {
+      "p1": "En haut à droite de la page d’accueil, « Personnaliser la page d’accueil » ouvre le mode d’édition. Chaque section dispose alors d’une poignée pour glisser-déposer, de flèches pour la déplacer vers l’avant ou l’arrière à la souris ou au clavier, de quatre largeurs (un tiers, moitié, deux tiers ou toute la ligne) et d’un œil pour la masquer ou l’afficher. Si une section se retrouve seule sur sa ligne, elle s’élargit pour ne laisser aucun espace vide.",
+      "p2": "Tu choisis la largeur de la page comme pour une page : étroite, large ou pleine largeur. Tout est enregistré immédiatement et s’applique à toi dans chaque espace de travail ; les autres membres conservent leur propre agencement. Sur mobile, les sections s’affichent toujours les unes en dessous des autres, dans ton ordre.",
+      "p3": "« Rétablir les paramètres par défaut » restaure l’agencement d’origine et réaffiche « À échéance proche ». Les agents lisent et modifient ce même agencement avec exo_me_preferences et exo_me_preferences_set (overviewLayout)."
+    },
+    "where": "Page d’accueil d’un espace de travail, bouton « Personnaliser la page d’accueil » en haut à droite, ou Strg + K et « Personnaliser la page d’accueil »."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Réorganiser les espaces de travail",
     "summary": "Tu choisis toi-même l’ordre dans lequel tes espaces de travail apparaissent dans le sélecteur. Le premier s’ouvre dès que tu accèdes à eXocortex.",

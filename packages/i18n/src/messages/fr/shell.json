@@ -91,7 +91,33 @@
     "upcomingUntil": "jusqu’au {day}",
     "upcomingHide": "Masquer",
     "upcomingHideHint": "Éléments des vues Calendrier pour les sept prochains jours. Réactive-les dans Paramètres, Apparence.",
-    "upcomingPushHint": "Les événements d’un calendrier connecté peuvent t’envoyer un rappel push à l’avance, même si eXocortex n’est pas ouvert. Pour cela, enregistre cet appareil sous <link>Paramètres, Notifications</link>."
+    "upcomingPushHint": "Les événements d’un calendrier connecté peuvent t’envoyer un rappel push à l’avance, même si eXocortex n’est pas ouvert. Pour cela, enregistre cet appareil sous <link>Paramètres, Notifications</link>.",
+    "arrangeLabel": "Personnaliser la page d’accueil",
+    "arrangeHint": "Fais glisser une section par sa poignée ou déplace-la avec les flèches, choisis sa largeur et masque ce dont tu n’as pas besoin. La disposition s’applique pour toi dans chaque espace de travail et est enregistrée immédiatement. Sur mobile, tout s’affiche les uns sous les autres.",
+    "arrangeWidth": "Largeur de la page",
+    "arrangeReset": "Rétablir les valeurs par défaut",
+    "arrangeDone": "Terminé",
+    "arrangeDrag": "Glisser pour déplacer",
+    "arrangeEarlier": "Avancer « {block} »",
+    "arrangeEarlierHint": "Vers l’avant",
+    "arrangeLater": "Reculer « {block} »",
+    "arrangeLaterHint": "Vers l’arrière",
+    "arrangeHide": "Masquer « {block} »",
+    "arrangeHideHint": "Masquer",
+    "arrangeShow": "Afficher « {block} »",
+    "arrangeShowHint": "Afficher",
+    "arrangeSize": "Largeur de « {block} »",
+    "sizeSmall": "⅓",
+    "sizeSmallLabel": "Un tiers de la ligne",
+    "sizeMedium": "½",
+    "sizeMediumLabel": "La moitié de la ligne",
+    "sizeLarge": "⅔",
+    "sizeLargeLabel": "Deux tiers de la ligne",
+    "sizeFull": "Pleine",
+    "sizeFullLabel": "Toute la ligne",
+    "arrangeHidden": "Masqué. Ne réapparaîtra que si tu l’affiches à nouveau.",
+    "arrangeEmpty": "Actuellement vide. La section apparaîtra dès qu’il y aura quelque chose à afficher ici.",
+    "arrangeMoved": "« {block} » est maintenant en position {position} sur {count}."
   },
   "pageTreeHeader": {
     "title": "Pages",
@@ -719,6 +745,14 @@
       "reset": "Chat IA : réafficher tous les modèles dans le menu",
       "hint": "S’applique à ton compte",
       "keywords": "ia chat modèle modèles sélection menu liste visible masquer filtrer moins aperçu"
+    },
+    "overview": {
+      "arrange": "Personnaliser la page d’accueil",
+      "arrangeEnd": "Quitter la personnalisation de la page d’accueil",
+      "reset": "Réinitialiser la page d’accueil aux valeurs par défaut",
+      "hint": "S’applique pour toi dans chaque espace de travail",
+      "keywords": "accueil vue d'ensemble personnaliser réorganiser déplacer réarranger sections tuiles masquer afficher taille largeur largeur de page mise en page modifier configurer",
+      "resetKeywords": "accueil vue d'ensemble réinitialiser par défaut disposition mise en page initial"
     }
   },
   "documentTopBar": {

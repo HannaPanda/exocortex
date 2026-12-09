@@ -32,6 +32,7 @@ apps/web/src/components/palette/
   time-zone-commands.tsx   keeping the device's zone for the account, or following the device again (#328)
   motion-commands.tsx      how much the interface moves: off, subtle or more (#299)
   accent-commands.tsx      the accent colour the interface draws in: amber, red, violet or blue, offering the three that are not current (#371)
+  overview-commands.tsx    on a workspace's start page: arranging it, and going back to the default arrangement (#375)
   contributions.tsx        usePaletteContribution: commands a mounted surface offers
   palette-requests.tsx     usePaletteRequest: asking a control elsewhere to act
   page-commands.tsx        the open page's actions (body and top-bar menu), layout and move menus

@@ -441,6 +441,16 @@
     },
     "where": "Página de inicio de un espacio de trabajo. El interruptor se encuentra en Ajustes, Apariencia y en la paleta de comandos."
   },
+  "startseite-anpassen": {
+    "title": "Personalizar la página de inicio",
+    "summary": "Configura tú la página de inicio de un espacio de trabajo: mueve secciones, ocúltalas, hazlas más anchas o más estrechas y elige el ancho de la página. Con un solo clic, todo vuelve a los valores predeterminados.",
+    "details": {
+      "p1": "En la parte superior derecha de la página de inicio, «Personalizar la página de inicio» abre el modo de edición. Cada sección cuenta entonces con un tirador para arrastrar, flechas para moverla hacia delante o hacia atrás con el ratón o el teclado, cuatro anchos (un tercio, la mitad, dos tercios o toda la fila) y un ojo para ocultarla o mostrarla. Si una sección está sola en su fila, se ensancha para no dejar huecos.",
+      "p2": "Eliges el ancho de la página igual que en cualquier página: estrecho, ancho o ancho completo. Todo se guarda de inmediato y se aplica a ti en cada espacio de trabajo; los demás miembros conservan su propia disposición. En el móvil, las secciones siempre se muestran una debajo de otra, según tu orden.",
+      "p3": "«Restablecer valores predeterminados» recupera la disposición original y vuelve a mostrar «Vencimiento próximo». Los agentes leen y modifican esta misma disposición con exo_me_preferences y exo_me_preferences_set (overviewLayout)."
+    },
+    "where": "Página de inicio de un espacio de trabajo, botón «Personalizar la página de inicio» arriba a la derecha, o Ctrl + K y «Personalizar la página de inicio»."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Reordenar espacios de trabajo",
     "summary": "Tú decides el orden de tus espacios de trabajo en el selector. El primero se abrirá cada vez que accedas a eXocortex.",

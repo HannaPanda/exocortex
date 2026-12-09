@@ -441,6 +441,16 @@
     },
     "where": "Página inicial de um espaço de trabalho. O controle fica em Configurações, Aparência e na paleta de comandos."
   },
+  "startseite-anpassen": {
+    "title": "Personalizar página inicial",
+    "summary": "Você mesmo configura a página inicial de um espaço de trabalho: mova seções, oculte-as, aumente ou diminua a largura e escolha a largura da página. Com um clique, tudo volta ao padrão.",
+    "details": {
+      "p1": "No canto superior direito da página inicial, „Personalizar página inicial“ abre o modo de edição. Cada seção passa a ter uma alça para arrastar, setas para movê-la para frente ou para trás com o mouse ou teclado, quatro opções de largura (um terço, metade, dois terços ou a linha inteira) e um olho para ocultar ou exibir. Se uma seção estiver sozinha na linha, ela se expande para não deixar espaços vazios.",
+      "p2": "Você escolhe a largura da página como em qualquer página: estreita, larga ou largura total. Tudo é salvo imediatamente e vale para você em cada espaço de trabalho; os outros membros mantêm sua própria organização. No celular, as seções ficam sempre empilhadas, na sua ordem.",
+      "p3": "„Redefinir para o padrão“ restaura a organização original e volta a exibir „Vencendo em breve“. Agentes leem e alteram a mesma organização usando exo_me_preferences e exo_me_preferences_set (overviewLayout)."
+    },
+    "where": "Página inicial de um espaço de trabalho, botão „Personalizar página inicial“ no canto superior direito, ou Strg + K e „Personalizar página inicial“."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Reordenar espaços de trabalho",
     "summary": "Você define a ordem em que seus espaços de trabalho aparecem no seletor. O primeiro é aberto quando você acessa o eXocortex.",

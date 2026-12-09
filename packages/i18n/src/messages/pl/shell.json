@@ -91,7 +91,33 @@
     "upcomingUntil": "do {day}",
     "upcomingHide": "Ukryj",
     "upcomingHideHint": "Wpisy z widoków kalendarza na najbliższe siedem dni. Możesz włączyć ponownie w Ustawienia, Wygląd.",
-    "upcomingPushHint": "Wydarzenia z połączonego kalendarza mogą przypominać ci powiadomieniami push, nawet gdy eXocortex jest zamknięty. Zarejestruj to urządzenie w sekcji <link>Ustawienia, Powiadomienia</link>."
+    "upcomingPushHint": "Wydarzenia z połączonego kalendarza mogą przypominać ci powiadomieniami push, nawet gdy eXocortex jest zamknięty. Zarejestruj to urządzenie w sekcji <link>Ustawienia, Powiadomienia</link>.",
+    "arrangeLabel": "Dostosuj stronę główną",
+    "arrangeHint": "Przeciągnij sekcję za uchwyt w inne miejsce lub przesuń ją strzałkami, wybierz jej szerokość i ukryj to, czego nie potrzebujesz. Układ obowiązuje dla ciebie w każdym obszarze roboczym i jest zapisywany od razu. Na telefonie wszystko wyświetla się jedno pod drugim.",
+    "arrangeWidth": "Szerokość strony",
+    "arrangeReset": "Przywróć domyślne",
+    "arrangeDone": "Gotowe",
+    "arrangeDrag": "Przeciągnij, aby przesunąć",
+    "arrangeEarlier": "„{block}” do przodu",
+    "arrangeEarlierHint": "Do przodu",
+    "arrangeLater": "„{block}” do tyłu",
+    "arrangeLaterHint": "Do tyłu",
+    "arrangeHide": "Ukryj „{block}”",
+    "arrangeHideHint": "Ukryj",
+    "arrangeShow": "Pokaż „{block}”",
+    "arrangeShowHint": "Pokaż",
+    "arrangeSize": "Szerokość sekcji „{block}”",
+    "sizeSmall": "⅓",
+    "sizeSmallLabel": "Jedna trzecia wiersza",
+    "sizeMedium": "½",
+    "sizeMediumLabel": "Pół wiersza",
+    "sizeLarge": "⅔",
+    "sizeLargeLabel": "Dwie trzecie wiersza",
+    "sizeFull": "Całość",
+    "sizeFullLabel": "Cały wiersz",
+    "arrangeHidden": "Ukryte. Pojawi się ponownie dopiero wtedy, gdy zostanie włączone.",
+    "arrangeEmpty": "Aktualnie puste. Ta sekcja pojawi się, gdy będzie tu coś do pokazania.",
+    "arrangeMoved": "„{block}” znajduje się teraz na pozycji {position} z {count}."
   },
   "pageTreeHeader": {
     "title": "Strony",
@@ -719,6 +745,14 @@
       "reset": "Czat AI: ponownie pokazuj wszystkie modele w menu wyboru",
       "hint": "Dotyczy twojego konta",
       "keywords": "ai chat model modele wybór menu wyboru menu lista widoczne ukryj filtruj mniej przegląd"
+    },
+    "overview": {
+      "arrange": "Dostosuj stronę główną",
+      "arrangeEnd": "Zakończ dostosowywanie strony głównej",
+      "reset": "Przywróć domyślną stronę główną",
+      "hint": "Obowiązuje dla ciebie w każdym obszarze roboczym",
+      "keywords": "strona główna przegląd dostosuj ułóż przesuń przestaw sekcje kafelki ukryj pokaż rozmiar szerokość szerokość strony układ edytuj konfiguruj",
+      "resetKeywords": "strona główna przegląd przywróć domyślne układ pierwotny"
     }
   },
   "documentTopBar": {

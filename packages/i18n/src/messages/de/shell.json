@@ -91,7 +91,33 @@
     "upcomingUntil": "bis {day}",
     "upcomingHide": "Ausblenden",
     "upcomingHideHint": "Einträge aus Kalender-Ansichten der nächsten sieben Tage. Wieder einschalten unter Einstellungen, Darstellung.",
-    "upcomingPushHint": "Termine aus einem verbundenen Kalender können dich vorher per Push erinnern, auch wenn eXocortex nicht offen ist. Dafür dieses Gerät unter <link>Einstellungen, Benachrichtigungen</link> anmelden."
+    "upcomingPushHint": "Termine aus einem verbundenen Kalender können dich vorher per Push erinnern, auch wenn eXocortex nicht offen ist. Dafür dieses Gerät unter <link>Einstellungen, Benachrichtigungen</link> anmelden.",
+    "arrangeLabel": "Startseite anpassen",
+    "arrangeHint": "Zieh einen Bereich am Griff an eine andere Stelle oder verschieb ihn mit den Pfeilen, wähl seine Breite und blende aus, was du nicht brauchst. Die Anordnung gilt für dich in jedem Arbeitsbereich und wird sofort gespeichert. Auf dem Handy steht alles untereinander.",
+    "arrangeWidth": "Seitenbreite",
+    "arrangeReset": "Auf Standard zurücksetzen",
+    "arrangeDone": "Fertig",
+    "arrangeDrag": "Zum Verschieben ziehen",
+    "arrangeEarlier": "„{block}“ nach vorn",
+    "arrangeEarlierHint": "Nach vorn",
+    "arrangeLater": "„{block}“ nach hinten",
+    "arrangeLaterHint": "Nach hinten",
+    "arrangeHide": "„{block}“ ausblenden",
+    "arrangeHideHint": "Ausblenden",
+    "arrangeShow": "„{block}“ einblenden",
+    "arrangeShowHint": "Einblenden",
+    "arrangeSize": "Breite von „{block}“",
+    "sizeSmall": "⅓",
+    "sizeSmallLabel": "Ein Drittel der Zeile",
+    "sizeMedium": "½",
+    "sizeMediumLabel": "Die halbe Zeile",
+    "sizeLarge": "⅔",
+    "sizeLargeLabel": "Zwei Drittel der Zeile",
+    "sizeFull": "Ganz",
+    "sizeFullLabel": "Die ganze Zeile",
+    "arrangeHidden": "Ausgeblendet. Erscheint erst wieder, wenn du ihn einblendest.",
+    "arrangeEmpty": "Gerade leer. Der Bereich erscheint, sobald es hier etwas zu zeigen gibt.",
+    "arrangeMoved": "„{block}“ steht jetzt an Stelle {position} von {count}."
   },
   "pageTreeHeader": {
     "title": "Seiten",
@@ -719,6 +745,14 @@
       "reset": "KI-Chat: wieder alle Modelle im Auswahlmenü zeigen",
       "hint": "Gilt für dein Konto",
       "keywords": "ki chat modell modelle auswahl auswahlmenü menü liste sichtbar ausblenden filtern weniger übersicht"
+    },
+    "overview": {
+      "arrange": "Startseite anpassen",
+      "arrangeEnd": "Anpassen der Startseite beenden",
+      "reset": "Startseite auf Standard zurücksetzen",
+      "hint": "Gilt für dich in jedem Arbeitsbereich",
+      "keywords": "startseite übersicht anpassen anordnen verschieben umstellen bereiche kacheln ausblenden einblenden größe breite seitenbreite layout bearbeiten einrichten",
+      "resetKeywords": "startseite übersicht zurücksetzen standard anordnung layout ursprünglich"
     }
   },
   "documentTopBar": {

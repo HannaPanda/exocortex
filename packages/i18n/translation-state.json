@@ -17152,6 +17152,30 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "74767ccc6e68739b"
     },
+    "features.startseite-anpassen.details.p1": {
+      "source": "19d7f38d9ef74347",
+      "output": "277f72dd9ad7af16"
+    },
+    "features.startseite-anpassen.details.p2": {
+      "source": "837775589f81e4e7",
+      "output": "1aaa96319373872c"
+    },
+    "features.startseite-anpassen.details.p3": {
+      "source": "1afb895f114977d1",
+      "output": "9265eb4711927beb"
+    },
+    "features.startseite-anpassen.summary": {
+      "source": "7d6e0b7d8dc5088e",
+      "output": "3c2937843108007c"
+    },
+    "features.startseite-anpassen.title": {
+      "source": "26d4d36d1458fd1b",
+      "output": "99be54d5ec067cd8"
+    },
+    "features.startseite-anpassen.where": {
+      "source": "9a11110ccd15fa51",
+      "output": "4a65db1f806e5d91"
+    },
     "features.startseite-chats-und-faelliges.details.p1": {
       "source": "fe0d759bd786aa5e",
       "output": "b59f4912108cb208"
@@ -25780,6 +25804,30 @@
       "source": "09c3c31600567fdf",
       "output": "28796e80964d903a"
     },
+    "shell.paletteCommands.overview.arrange": {
+      "source": "26d4d36d1458fd1b",
+      "output": "2538d2b7369cfe80"
+    },
+    "shell.paletteCommands.overview.arrangeEnd": {
+      "source": "da250ddc19499e5d",
+      "output": "7ac2e14492555f4a"
+    },
+    "shell.paletteCommands.overview.hint": {
+      "source": "f2a712742003fed9",
+      "output": "5986c117d86c2f96"
+    },
+    "shell.paletteCommands.overview.keywords": {
+      "source": "63b487801ae823ab",
+      "output": "cc6a247eca813faa"
+    },
+    "shell.paletteCommands.overview.reset": {
+      "source": "d7853754aba3c322",
+      "output": "aaa1f9aa2592b445"
+    },
+    "shell.paletteCommands.overview.resetKeywords": {
+      "source": "ec5047dc7acfd5ad",
+      "output": "6609d18c93471611"
+    },
     "shell.paletteCommands.page.addCover": {
       "source": "ffe09a42120da7d8",
       "output": "b8884491e491be8e"
@@ -26832,6 +26880,78 @@
       "source": "131ebcf86909cf1b",
       "output": "2a526dfdb2e65b84"
     },
+    "shell.workspaceOverview.arrangeDone": {
+      "source": "25d52d7e86650364",
+      "output": "11a6767d5674c7e4"
+    },
+    "shell.workspaceOverview.arrangeDrag": {
+      "source": "df5e55a066edf12b",
+      "output": "f9408bf8e7a86e7d"
+    },
+    "shell.workspaceOverview.arrangeEarlier": {
+      "source": "263d4dd831fe897a",
+      "output": "b8e16c3ae295c0c3"
+    },
+    "shell.workspaceOverview.arrangeEarlierHint": {
+      "source": "da8c6a8658a7dfcd",
+      "output": "736612d4d0a9ef66"
+    },
+    "shell.workspaceOverview.arrangeEmpty": {
+      "source": "78ebceb984170e26",
+      "output": "31bd4cdc6ca050b0"
+    },
+    "shell.workspaceOverview.arrangeHidden": {
+      "source": "41ae06341eff5992",
+      "output": "0e12c86933a00e4d"
+    },
+    "shell.workspaceOverview.arrangeHide": {
+      "source": "23ab796979146006",
+      "output": "6118928d27fdef9e"
+    },
+    "shell.workspaceOverview.arrangeHideHint": {
+      "source": "042fae8a9e4a74b8",
+      "output": "ac20a57bfde0bbc4"
+    },
+    "shell.workspaceOverview.arrangeHint": {
+      "source": "c6f34868a7c06e11",
+      "output": "12b0da8e16df8fb1"
+    },
+    "shell.workspaceOverview.arrangeLabel": {
+      "source": "26d4d36d1458fd1b",
+      "output": "2538d2b7369cfe80"
+    },
+    "shell.workspaceOverview.arrangeLater": {
+      "source": "ce3c428d4813b741",
+      "output": "51105178eff6d3ea"
+    },
+    "shell.workspaceOverview.arrangeLaterHint": {
+      "source": "7ae2e5c351a57f64",
+      "output": "d6e856081ebea467"
+    },
+    "shell.workspaceOverview.arrangeMoved": {
+      "source": "ad38d7c41739a73f",
+      "output": "d7714823c018541e"
+    },
+    "shell.workspaceOverview.arrangeReset": {
+      "source": "8d3bbffdffcfdd0c",
+      "output": "bc5b45ae7b60692a"
+    },
+    "shell.workspaceOverview.arrangeShow": {
+      "source": "f3dd013c7b675df9",
+      "output": "de7236d9179917d2"
+    },
+    "shell.workspaceOverview.arrangeShowHint": {
+      "source": "aac14035c002dddc",
+      "output": "0df6f1cad36c49da"
+    },
+    "shell.workspaceOverview.arrangeSize": {
+      "source": "b6296f05819a395d",
+      "output": "68bc29d1dc9fad0a"
+    },
+    "shell.workspaceOverview.arrangeWidth": {
+      "source": "26aebce380db0b54",
+      "output": "217fbef16da6e6f7"
+    },
     "shell.workspaceOverview.attention": {
       "source": "2930b01294be92c9",
       "output": "ecf5e347f3693c97"
@@ -26911,6 +27031,38 @@
     "shell.workspaceOverview.settingsLabel": {
       "source": "d06a263d076350da",
       "output": "5ebc59145b59b496"
+    },
+    "shell.workspaceOverview.sizeFull": {
+      "source": "042e8e40f4d427c1",
+      "output": "008dacb6d1e85bd8"
+    },
+    "shell.workspaceOverview.sizeFullLabel": {
+      "source": "dc7620d5dc6edf2c",
+      "output": "7a29e2082b4a8ec5"
+    },
+    "shell.workspaceOverview.sizeLarge": {
+      "source": "9cf2aed53e2d5dd1",
+      "output": "9cf2aed53e2d5dd1"
+    },
+    "shell.workspaceOverview.sizeLargeLabel": {
+      "source": "d6fd144efffc4fb5",
+      "output": "431b4fcfbbd21c47"
+    },
+    "shell.workspaceOverview.sizeMedium": {
+      "source": "83895be7a983fb6e",
+      "output": "83895be7a983fb6e"
+    },
+    "shell.workspaceOverview.sizeMediumLabel": {
+      "source": "38bce10ae9542086",
+      "output": "f40dfe5cae668a22"
+    },
+    "shell.workspaceOverview.sizeSmall": {
+      "source": "ed35d22b98e5d5b4",
+      "output": "ed35d22b98e5d5b4"
+    },
+    "shell.workspaceOverview.sizeSmallLabel": {
+      "source": "ceddf2f6af610582",
+      "output": "804faeaab15a3770"
     },
     "shell.workspaceOverview.stalledAttachments": {
       "source": "d415f195eaeac780",
@@ -46886,6 +47038,30 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "c1cceee4f5040f33"
     },
+    "features.startseite-anpassen.details.p1": {
+      "source": "19d7f38d9ef74347",
+      "output": "1d0880925b9e7ce0"
+    },
+    "features.startseite-anpassen.details.p2": {
+      "source": "837775589f81e4e7",
+      "output": "a28e4d9694fc7264"
+    },
+    "features.startseite-anpassen.details.p3": {
+      "source": "1afb895f114977d1",
+      "output": "c81d5cf59393a019"
+    },
+    "features.startseite-anpassen.summary": {
+      "source": "7d6e0b7d8dc5088e",
+      "output": "753673a4fd46de46"
+    },
+    "features.startseite-anpassen.title": {
+      "source": "26d4d36d1458fd1b",
+      "output": "d8661de8986cc8f4"
+    },
+    "features.startseite-anpassen.where": {
+      "source": "9a11110ccd15fa51",
+      "output": "2746ecea27b434e4"
+    },
     "features.startseite-chats-und-faelliges.details.p1": {
       "source": "fe0d759bd786aa5e",
       "output": "eca66f81e9acb7cf"
@@ -55514,6 +55690,30 @@
       "source": "09c3c31600567fdf",
       "output": "bb492a7df2361907"
     },
+    "shell.paletteCommands.overview.arrange": {
+      "source": "26d4d36d1458fd1b",
+      "output": "4434279b23b516a5"
+    },
+    "shell.paletteCommands.overview.arrangeEnd": {
+      "source": "da250ddc19499e5d",
+      "output": "a0ac56e1bbec4808"
+    },
+    "shell.paletteCommands.overview.hint": {
+      "source": "f2a712742003fed9",
+      "output": "9341ab12476d4d6b"
+    },
+    "shell.paletteCommands.overview.keywords": {
+      "source": "63b487801ae823ab",
+      "output": "2e3215fd2c11e2d5"
+    },
+    "shell.paletteCommands.overview.reset": {
+      "source": "d7853754aba3c322",
+      "output": "28b133b94140f565"
+    },
+    "shell.paletteCommands.overview.resetKeywords": {
+      "source": "ec5047dc7acfd5ad",
+      "output": "4b539ffd87142273"
+    },
     "shell.paletteCommands.page.addCover": {
       "source": "ffe09a42120da7d8",
       "output": "71af29bf6a0f1d49"
@@ -56566,6 +56766,78 @@
       "source": "131ebcf86909cf1b",
       "output": "d06f2ef24ce193e3"
     },
+    "shell.workspaceOverview.arrangeDone": {
+      "source": "25d52d7e86650364",
+      "output": "b5fa51d564a9d880"
+    },
+    "shell.workspaceOverview.arrangeDrag": {
+      "source": "df5e55a066edf12b",
+      "output": "c38244fef1458971"
+    },
+    "shell.workspaceOverview.arrangeEarlier": {
+      "source": "263d4dd831fe897a",
+      "output": "bc334b816a321563"
+    },
+    "shell.workspaceOverview.arrangeEarlierHint": {
+      "source": "da8c6a8658a7dfcd",
+      "output": "04b13413832ec4f6"
+    },
+    "shell.workspaceOverview.arrangeEmpty": {
+      "source": "78ebceb984170e26",
+      "output": "34e79bddbf1a6a30"
+    },
+    "shell.workspaceOverview.arrangeHidden": {
+      "source": "41ae06341eff5992",
+      "output": "57c884b28d014dc9"
+    },
+    "shell.workspaceOverview.arrangeHide": {
+      "source": "23ab796979146006",
+      "output": "b1d95b622db2c150"
+    },
+    "shell.workspaceOverview.arrangeHideHint": {
+      "source": "042fae8a9e4a74b8",
+      "output": "dd680772877e1917"
+    },
+    "shell.workspaceOverview.arrangeHint": {
+      "source": "c6f34868a7c06e11",
+      "output": "0d0d3b37df3f6042"
+    },
+    "shell.workspaceOverview.arrangeLabel": {
+      "source": "26d4d36d1458fd1b",
+      "output": "4434279b23b516a5"
+    },
+    "shell.workspaceOverview.arrangeLater": {
+      "source": "ce3c428d4813b741",
+      "output": "a54e8bc1b2fd7817"
+    },
+    "shell.workspaceOverview.arrangeLaterHint": {
+      "source": "7ae2e5c351a57f64",
+      "output": "f9314da8d124e6a2"
+    },
+    "shell.workspaceOverview.arrangeMoved": {
+      "source": "ad38d7c41739a73f",
+      "output": "943351fc8fb8baa5"
+    },
+    "shell.workspaceOverview.arrangeReset": {
+      "source": "8d3bbffdffcfdd0c",
+      "output": "a6f36ebadda45cce"
+    },
+    "shell.workspaceOverview.arrangeShow": {
+      "source": "f3dd013c7b675df9",
+      "output": "49b74890fa714382"
+    },
+    "shell.workspaceOverview.arrangeShowHint": {
+      "source": "aac14035c002dddc",
+      "output": "5c492f37a63f6e93"
+    },
+    "shell.workspaceOverview.arrangeSize": {
+      "source": "b6296f05819a395d",
+      "output": "3df71435549a043f"
+    },
+    "shell.workspaceOverview.arrangeWidth": {
+      "source": "26aebce380db0b54",
+      "output": "91339ef2770d0805"
+    },
     "shell.workspaceOverview.attention": {
       "source": "2930b01294be92c9",
       "output": "bb6e430ce0a7eb8b"
@@ -56645,6 +56917,38 @@
     "shell.workspaceOverview.settingsLabel": {
       "source": "d06a263d076350da",
       "output": "95fbba600b9552d7"
+    },
+    "shell.workspaceOverview.sizeFull": {
+      "source": "042e8e40f4d427c1",
+      "output": "c9b3c38247f744e1"
+    },
+    "shell.workspaceOverview.sizeFullLabel": {
+      "source": "dc7620d5dc6edf2c",
+      "output": "c92574f498ff1fa3"
+    },
+    "shell.workspaceOverview.sizeLarge": {
+      "source": "9cf2aed53e2d5dd1",
+      "output": "9cf2aed53e2d5dd1"
+    },
+    "shell.workspaceOverview.sizeLargeLabel": {
+      "source": "d6fd144efffc4fb5",
+      "output": "335b0e6450ac88a4"
+    },
+    "shell.workspaceOverview.sizeMedium": {
+      "source": "83895be7a983fb6e",
+      "output": "83895be7a983fb6e"
+    },
+    "shell.workspaceOverview.sizeMediumLabel": {
+      "source": "38bce10ae9542086",
+      "output": "10cd561a069df903"
+    },
+    "shell.workspaceOverview.sizeSmall": {
+      "source": "ed35d22b98e5d5b4",
+      "output": "ed35d22b98e5d5b4"
+    },
+    "shell.workspaceOverview.sizeSmallLabel": {
+      "source": "ceddf2f6af610582",
+      "output": "2390f9fefef7aa54"
     },
     "shell.workspaceOverview.stalledAttachments": {
       "source": "d415f195eaeac780",
@@ -76620,6 +76924,30 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "2b49deef7bf02408"
     },
+    "features.startseite-anpassen.details.p1": {
+      "source": "19d7f38d9ef74347",
+      "output": "00594cd9f24e237d"
+    },
+    "features.startseite-anpassen.details.p2": {
+      "source": "837775589f81e4e7",
+      "output": "20f293cd443a60f6"
+    },
+    "features.startseite-anpassen.details.p3": {
+      "source": "1afb895f114977d1",
+      "output": "41948d5c1e193130"
+    },
+    "features.startseite-anpassen.summary": {
+      "source": "7d6e0b7d8dc5088e",
+      "output": "a522bcf4abc8f0a6"
+    },
+    "features.startseite-anpassen.title": {
+      "source": "26d4d36d1458fd1b",
+      "output": "ec2e6e2885394d3a"
+    },
+    "features.startseite-anpassen.where": {
+      "source": "9a11110ccd15fa51",
+      "output": "ac30cd75af7b54c3"
+    },
     "features.startseite-chats-und-faelliges.details.p1": {
       "source": "fe0d759bd786aa5e",
       "output": "bf1fd51bca82518a"
@@ -85248,6 +85576,30 @@
       "source": "09c3c31600567fdf",
       "output": "328d193726774ada"
     },
+    "shell.paletteCommands.overview.arrange": {
+      "source": "26d4d36d1458fd1b",
+      "output": "ec2e6e2885394d3a"
+    },
+    "shell.paletteCommands.overview.arrangeEnd": {
+      "source": "da250ddc19499e5d",
+      "output": "a28c42a5dd4d3407"
+    },
+    "shell.paletteCommands.overview.hint": {
+      "source": "f2a712742003fed9",
+      "output": "2472cf04b8ac51d5"
+    },
+    "shell.paletteCommands.overview.keywords": {
+      "source": "63b487801ae823ab",
+      "output": "bc02590a30b3e0bd"
+    },
+    "shell.paletteCommands.overview.reset": {
+      "source": "d7853754aba3c322",
+      "output": "09e16dce8b3b89ff"
+    },
+    "shell.paletteCommands.overview.resetKeywords": {
+      "source": "ec5047dc7acfd5ad",
+      "output": "0e2acef181694912"
+    },
     "shell.paletteCommands.page.addCover": {
       "source": "ffe09a42120da7d8",
       "output": "d1f79f72cac6fe17"
@@ -86300,6 +86652,78 @@
       "source": "131ebcf86909cf1b",
       "output": "c6ae1335a1f8ba06"
     },
+    "shell.workspaceOverview.arrangeDone": {
+      "source": "25d52d7e86650364",
+      "output": "f28acc85bfcb0e7d"
+    },
+    "shell.workspaceOverview.arrangeDrag": {
+      "source": "df5e55a066edf12b",
+      "output": "c48b336bdcdb6214"
+    },
+    "shell.workspaceOverview.arrangeEarlier": {
+      "source": "263d4dd831fe897a",
+      "output": "3350d3fe45fcabe1"
+    },
+    "shell.workspaceOverview.arrangeEarlierHint": {
+      "source": "da8c6a8658a7dfcd",
+      "output": "1aa349e812f7b8fb"
+    },
+    "shell.workspaceOverview.arrangeEmpty": {
+      "source": "78ebceb984170e26",
+      "output": "10ac0a56cd31e0d2"
+    },
+    "shell.workspaceOverview.arrangeHidden": {
+      "source": "41ae06341eff5992",
+      "output": "d91b69955e1f39bd"
+    },
+    "shell.workspaceOverview.arrangeHide": {
+      "source": "23ab796979146006",
+      "output": "32dfc63a09082650"
+    },
+    "shell.workspaceOverview.arrangeHideHint": {
+      "source": "042fae8a9e4a74b8",
+      "output": "04ae28b7f7cc7536"
+    },
+    "shell.workspaceOverview.arrangeHint": {
+      "source": "c6f34868a7c06e11",
+      "output": "e8ac5d28472ae0e6"
+    },
+    "shell.workspaceOverview.arrangeLabel": {
+      "source": "26d4d36d1458fd1b",
+      "output": "ec2e6e2885394d3a"
+    },
+    "shell.workspaceOverview.arrangeLater": {
+      "source": "ce3c428d4813b741",
+      "output": "05fa58b05c3d8e86"
+    },
+    "shell.workspaceOverview.arrangeLaterHint": {
+      "source": "7ae2e5c351a57f64",
+      "output": "ae615b18104bd987"
+    },
+    "shell.workspaceOverview.arrangeMoved": {
+      "source": "ad38d7c41739a73f",
+      "output": "3f1ed8ce3f14de12"
+    },
+    "shell.workspaceOverview.arrangeReset": {
+      "source": "8d3bbffdffcfdd0c",
+      "output": "e5b3e6e131f1dc78"
+    },
+    "shell.workspaceOverview.arrangeShow": {
+      "source": "f3dd013c7b675df9",
+      "output": "00f35d95e2ac4ca3"
+    },
+    "shell.workspaceOverview.arrangeShowHint": {
+      "source": "aac14035c002dddc",
+      "output": "e5adbe81e8aaa15d"
+    },
+    "shell.workspaceOverview.arrangeSize": {
+      "source": "b6296f05819a395d",
+      "output": "cf8466a424834d92"
+    },
+    "shell.workspaceOverview.arrangeWidth": {
+      "source": "26aebce380db0b54",
+      "output": "c5e62fc7b5ab40e5"
+    },
     "shell.workspaceOverview.attention": {
       "source": "2930b01294be92c9",
       "output": "d87c356a439b02f4"
@@ -86379,6 +86803,38 @@
     "shell.workspaceOverview.settingsLabel": {
       "source": "d06a263d076350da",
       "output": "c377dc36301095e8"
+    },
+    "shell.workspaceOverview.sizeFull": {
+      "source": "042e8e40f4d427c1",
+      "output": "879f9b84062a668c"
+    },
+    "shell.workspaceOverview.sizeFullLabel": {
+      "source": "dc7620d5dc6edf2c",
+      "output": "52f613291225bdd7"
+    },
+    "shell.workspaceOverview.sizeLarge": {
+      "source": "9cf2aed53e2d5dd1",
+      "output": "9cf2aed53e2d5dd1"
+    },
+    "shell.workspaceOverview.sizeLargeLabel": {
+      "source": "d6fd144efffc4fb5",
+      "output": "29ab0e33051e74ac"
+    },
+    "shell.workspaceOverview.sizeMedium": {
+      "source": "83895be7a983fb6e",
+      "output": "83895be7a983fb6e"
+    },
+    "shell.workspaceOverview.sizeMediumLabel": {
+      "source": "38bce10ae9542086",
+      "output": "81c624fe452cafe7"
+    },
+    "shell.workspaceOverview.sizeSmall": {
+      "source": "ed35d22b98e5d5b4",
+      "output": "ed35d22b98e5d5b4"
+    },
+    "shell.workspaceOverview.sizeSmallLabel": {
+      "source": "ceddf2f6af610582",
+      "output": "2b16bbcf71899b56"
     },
     "shell.workspaceOverview.stalledAttachments": {
       "source": "d415f195eaeac780",
@@ -106354,6 +106810,30 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "d2993f2c7cb3164c"
     },
+    "features.startseite-anpassen.details.p1": {
+      "source": "19d7f38d9ef74347",
+      "output": "fdc17bd5ab2e01c6"
+    },
+    "features.startseite-anpassen.details.p2": {
+      "source": "837775589f81e4e7",
+      "output": "9c8084fba87b8b82"
+    },
+    "features.startseite-anpassen.details.p3": {
+      "source": "1afb895f114977d1",
+      "output": "ad76f2944cda6595"
+    },
+    "features.startseite-anpassen.summary": {
+      "source": "7d6e0b7d8dc5088e",
+      "output": "af2acafd49ca2ef9"
+    },
+    "features.startseite-anpassen.title": {
+      "source": "26d4d36d1458fd1b",
+      "output": "2e517a2747a47c1e"
+    },
+    "features.startseite-anpassen.where": {
+      "source": "9a11110ccd15fa51",
+      "output": "b7c4e446970d411f"
+    },
     "features.startseite-chats-und-faelliges.details.p1": {
       "source": "fe0d759bd786aa5e",
       "output": "a0d1fbf344c210cb"
@@ -114982,6 +115462,30 @@
       "source": "09c3c31600567fdf",
       "output": "64f0738c80695efa"
     },
+    "shell.paletteCommands.overview.arrange": {
+      "source": "26d4d36d1458fd1b",
+      "output": "4cb070fca8bdb429"
+    },
+    "shell.paletteCommands.overview.arrangeEnd": {
+      "source": "da250ddc19499e5d",
+      "output": "185dbc568d1d37b2"
+    },
+    "shell.paletteCommands.overview.hint": {
+      "source": "f2a712742003fed9",
+      "output": "ba94f05d77b4a8b1"
+    },
+    "shell.paletteCommands.overview.keywords": {
+      "source": "63b487801ae823ab",
+      "output": "4e836df9d36879d4"
+    },
+    "shell.paletteCommands.overview.reset": {
+      "source": "d7853754aba3c322",
+      "output": "3432b209878162cd"
+    },
+    "shell.paletteCommands.overview.resetKeywords": {
+      "source": "ec5047dc7acfd5ad",
+      "output": "3a15460ea2959017"
+    },
     "shell.paletteCommands.page.addCover": {
       "source": "ffe09a42120da7d8",
       "output": "c9357d1fed85e5c5"
@@ -116034,6 +116538,78 @@
       "source": "131ebcf86909cf1b",
       "output": "7716cc5c83ef6eb3"
     },
+    "shell.workspaceOverview.arrangeDone": {
+      "source": "25d52d7e86650364",
+      "output": "fa67303aecdafbdd"
+    },
+    "shell.workspaceOverview.arrangeDrag": {
+      "source": "df5e55a066edf12b",
+      "output": "5739fa4aa0dd8e19"
+    },
+    "shell.workspaceOverview.arrangeEarlier": {
+      "source": "263d4dd831fe897a",
+      "output": "66f9bc2dcf59e1a9"
+    },
+    "shell.workspaceOverview.arrangeEarlierHint": {
+      "source": "da8c6a8658a7dfcd",
+      "output": "d94e4d22770e6d91"
+    },
+    "shell.workspaceOverview.arrangeEmpty": {
+      "source": "78ebceb984170e26",
+      "output": "e3aa778c8652f670"
+    },
+    "shell.workspaceOverview.arrangeHidden": {
+      "source": "41ae06341eff5992",
+      "output": "3c0800c11ec47027"
+    },
+    "shell.workspaceOverview.arrangeHide": {
+      "source": "23ab796979146006",
+      "output": "9a665bf45ea1e77c"
+    },
+    "shell.workspaceOverview.arrangeHideHint": {
+      "source": "042fae8a9e4a74b8",
+      "output": "12292af0c960f053"
+    },
+    "shell.workspaceOverview.arrangeHint": {
+      "source": "c6f34868a7c06e11",
+      "output": "b34ba44d3441864f"
+    },
+    "shell.workspaceOverview.arrangeLabel": {
+      "source": "26d4d36d1458fd1b",
+      "output": "4cb070fca8bdb429"
+    },
+    "shell.workspaceOverview.arrangeLater": {
+      "source": "ce3c428d4813b741",
+      "output": "01b040926d8eac03"
+    },
+    "shell.workspaceOverview.arrangeLaterHint": {
+      "source": "7ae2e5c351a57f64",
+      "output": "a6990eae88c4c362"
+    },
+    "shell.workspaceOverview.arrangeMoved": {
+      "source": "ad38d7c41739a73f",
+      "output": "1149c5f2efaec11b"
+    },
+    "shell.workspaceOverview.arrangeReset": {
+      "source": "8d3bbffdffcfdd0c",
+      "output": "8a8590b5c2e38e3f"
+    },
+    "shell.workspaceOverview.arrangeShow": {
+      "source": "f3dd013c7b675df9",
+      "output": "3ec22462e229e1ee"
+    },
+    "shell.workspaceOverview.arrangeShowHint": {
+      "source": "aac14035c002dddc",
+      "output": "1ca58b09d17b64a1"
+    },
+    "shell.workspaceOverview.arrangeSize": {
+      "source": "b6296f05819a395d",
+      "output": "e70beadeecdec324"
+    },
+    "shell.workspaceOverview.arrangeWidth": {
+      "source": "26aebce380db0b54",
+      "output": "3bc6d0f8d9f7fd70"
+    },
     "shell.workspaceOverview.attention": {
       "source": "2930b01294be92c9",
       "output": "ae34470c3aef3ecb"
@@ -116113,6 +116689,38 @@
     "shell.workspaceOverview.settingsLabel": {
       "source": "d06a263d076350da",
       "output": "025f23687cb7e179"
+    },
+    "shell.workspaceOverview.sizeFull": {
+      "source": "042e8e40f4d427c1",
+      "output": "4b19a85694beeba3"
+    },
+    "shell.workspaceOverview.sizeFullLabel": {
+      "source": "dc7620d5dc6edf2c",
+      "output": "a750881cb5e476a7"
+    },
+    "shell.workspaceOverview.sizeLarge": {
+      "source": "9cf2aed53e2d5dd1",
+      "output": "9cf2aed53e2d5dd1"
+    },
+    "shell.workspaceOverview.sizeLargeLabel": {
+      "source": "d6fd144efffc4fb5",
+      "output": "e6c3b823a5731104"
+    },
+    "shell.workspaceOverview.sizeMedium": {
+      "source": "83895be7a983fb6e",
+      "output": "83895be7a983fb6e"
+    },
+    "shell.workspaceOverview.sizeMediumLabel": {
+      "source": "38bce10ae9542086",
+      "output": "84a91103e06df2b1"
+    },
+    "shell.workspaceOverview.sizeSmall": {
+      "source": "ed35d22b98e5d5b4",
+      "output": "ed35d22b98e5d5b4"
+    },
+    "shell.workspaceOverview.sizeSmallLabel": {
+      "source": "ceddf2f6af610582",
+      "output": "ba88a659713c9297"
     },
     "shell.workspaceOverview.stalledAttachments": {
       "source": "d415f195eaeac780",
@@ -136088,6 +136696,30 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "0e2eec718c18476a"
     },
+    "features.startseite-anpassen.details.p1": {
+      "source": "19d7f38d9ef74347",
+      "output": "2c546a0e46012c3b"
+    },
+    "features.startseite-anpassen.details.p2": {
+      "source": "837775589f81e4e7",
+      "output": "ecaa86298c7e11f8"
+    },
+    "features.startseite-anpassen.details.p3": {
+      "source": "1afb895f114977d1",
+      "output": "47e6a7a882a42750"
+    },
+    "features.startseite-anpassen.summary": {
+      "source": "7d6e0b7d8dc5088e",
+      "output": "11658a84f3cf8f16"
+    },
+    "features.startseite-anpassen.title": {
+      "source": "26d4d36d1458fd1b",
+      "output": "e96de8ad31aa88a5"
+    },
+    "features.startseite-anpassen.where": {
+      "source": "9a11110ccd15fa51",
+      "output": "698901042dc50615"
+    },
     "features.startseite-chats-und-faelliges.details.p1": {
       "source": "fe0d759bd786aa5e",
       "output": "21e9b6534ddbc3b6"
@@ -144716,6 +145348,30 @@
       "source": "09c3c31600567fdf",
       "output": "da4f5fe2fcdd81c2"
     },
+    "shell.paletteCommands.overview.arrange": {
+      "source": "26d4d36d1458fd1b",
+      "output": "e96de8ad31aa88a5"
+    },
+    "shell.paletteCommands.overview.arrangeEnd": {
+      "source": "da250ddc19499e5d",
+      "output": "3eb56d374177573c"
+    },
+    "shell.paletteCommands.overview.hint": {
+      "source": "f2a712742003fed9",
+      "output": "60658b58d1faf169"
+    },
+    "shell.paletteCommands.overview.keywords": {
+      "source": "63b487801ae823ab",
+      "output": "4890cd030c15f6e5"
+    },
+    "shell.paletteCommands.overview.reset": {
+      "source": "d7853754aba3c322",
+      "output": "078e084b42a6b436"
+    },
+    "shell.paletteCommands.overview.resetKeywords": {
+      "source": "ec5047dc7acfd5ad",
+      "output": "e9c5ff51cc2551e2"
+    },
     "shell.paletteCommands.page.addCover": {
       "source": "ffe09a42120da7d8",
       "output": "26b3fa2329db045c"
@@ -145768,6 +146424,78 @@
       "source": "131ebcf86909cf1b",
       "output": "bb4a5b03cb4bd95c"
     },
+    "shell.workspaceOverview.arrangeDone": {
+      "source": "25d52d7e86650364",
+      "output": "efddafdbf64a5a57"
+    },
+    "shell.workspaceOverview.arrangeDrag": {
+      "source": "df5e55a066edf12b",
+      "output": "9f594565937a2f5a"
+    },
+    "shell.workspaceOverview.arrangeEarlier": {
+      "source": "263d4dd831fe897a",
+      "output": "83158a4b7c8faf03"
+    },
+    "shell.workspaceOverview.arrangeEarlierHint": {
+      "source": "da8c6a8658a7dfcd",
+      "output": "74fd8817074c713e"
+    },
+    "shell.workspaceOverview.arrangeEmpty": {
+      "source": "78ebceb984170e26",
+      "output": "ad1d146c1c9e0e41"
+    },
+    "shell.workspaceOverview.arrangeHidden": {
+      "source": "41ae06341eff5992",
+      "output": "9fb28f5da06b70ee"
+    },
+    "shell.workspaceOverview.arrangeHide": {
+      "source": "23ab796979146006",
+      "output": "d51df11ec51d6ec3"
+    },
+    "shell.workspaceOverview.arrangeHideHint": {
+      "source": "042fae8a9e4a74b8",
+      "output": "a710cb328fd47770"
+    },
+    "shell.workspaceOverview.arrangeHint": {
+      "source": "c6f34868a7c06e11",
+      "output": "04bf60c80e7a9749"
+    },
+    "shell.workspaceOverview.arrangeLabel": {
+      "source": "26d4d36d1458fd1b",
+      "output": "e96de8ad31aa88a5"
+    },
+    "shell.workspaceOverview.arrangeLater": {
+      "source": "ce3c428d4813b741",
+      "output": "3ea2e7622a4ada34"
+    },
+    "shell.workspaceOverview.arrangeLaterHint": {
+      "source": "7ae2e5c351a57f64",
+      "output": "6054848373224590"
+    },
+    "shell.workspaceOverview.arrangeMoved": {
+      "source": "ad38d7c41739a73f",
+      "output": "578d8f0c18c18ca4"
+    },
+    "shell.workspaceOverview.arrangeReset": {
+      "source": "8d3bbffdffcfdd0c",
+      "output": "244cf57ceea0792d"
+    },
+    "shell.workspaceOverview.arrangeShow": {
+      "source": "f3dd013c7b675df9",
+      "output": "8adf7b413fda3d51"
+    },
+    "shell.workspaceOverview.arrangeShowHint": {
+      "source": "aac14035c002dddc",
+      "output": "6d56240755e58e4b"
+    },
+    "shell.workspaceOverview.arrangeSize": {
+      "source": "b6296f05819a395d",
+      "output": "4bba3c334cdb7353"
+    },
+    "shell.workspaceOverview.arrangeWidth": {
+      "source": "26aebce380db0b54",
+      "output": "9a62c7bd79e59dc8"
+    },
     "shell.workspaceOverview.attention": {
       "source": "2930b01294be92c9",
       "output": "ea85a1f2f1074b90"
@@ -145847,6 +146575,38 @@
     "shell.workspaceOverview.settingsLabel": {
       "source": "d06a263d076350da",
       "output": "16d4bc76b3fe5bc6"
+    },
+    "shell.workspaceOverview.sizeFull": {
+      "source": "042e8e40f4d427c1",
+      "output": "81c8eab8fd0660ba"
+    },
+    "shell.workspaceOverview.sizeFullLabel": {
+      "source": "dc7620d5dc6edf2c",
+      "output": "814782fe5eb90dab"
+    },
+    "shell.workspaceOverview.sizeLarge": {
+      "source": "9cf2aed53e2d5dd1",
+      "output": "9cf2aed53e2d5dd1"
+    },
+    "shell.workspaceOverview.sizeLargeLabel": {
+      "source": "d6fd144efffc4fb5",
+      "output": "843228298b98e071"
+    },
+    "shell.workspaceOverview.sizeMedium": {
+      "source": "83895be7a983fb6e",
+      "output": "83895be7a983fb6e"
+    },
+    "shell.workspaceOverview.sizeMediumLabel": {
+      "source": "38bce10ae9542086",
+      "output": "08e1ecc80fe699c1"
+    },
+    "shell.workspaceOverview.sizeSmall": {
+      "source": "ed35d22b98e5d5b4",
+      "output": "ed35d22b98e5d5b4"
+    },
+    "shell.workspaceOverview.sizeSmallLabel": {
+      "source": "ceddf2f6af610582",
+      "output": "4b31b44f2f30478f"
     },
     "shell.workspaceOverview.stalledAttachments": {
       "source": "d415f195eaeac780",
@@ -165822,6 +166582,30 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "2f03ffc9fbed0dd2"
     },
+    "features.startseite-anpassen.details.p1": {
+      "source": "19d7f38d9ef74347",
+      "output": "d0b66cc32ae2b06b"
+    },
+    "features.startseite-anpassen.details.p2": {
+      "source": "837775589f81e4e7",
+      "output": "efcf8cd84cd2bf5d"
+    },
+    "features.startseite-anpassen.details.p3": {
+      "source": "1afb895f114977d1",
+      "output": "419a67fb677a2df7"
+    },
+    "features.startseite-anpassen.summary": {
+      "source": "7d6e0b7d8dc5088e",
+      "output": "4ad92e19379d5439"
+    },
+    "features.startseite-anpassen.title": {
+      "source": "26d4d36d1458fd1b",
+      "output": "3026132c0d706d29"
+    },
+    "features.startseite-anpassen.where": {
+      "source": "9a11110ccd15fa51",
+      "output": "a1d991d4916de245"
+    },
     "features.startseite-chats-und-faelliges.details.p1": {
       "source": "fe0d759bd786aa5e",
       "output": "bf50df2d2e6b127a"
@@ -174450,6 +175234,30 @@
       "source": "09c3c31600567fdf",
       "output": "7f4ee24a6d65e2bd"
     },
+    "shell.paletteCommands.overview.arrange": {
+      "source": "26d4d36d1458fd1b",
+      "output": "3026132c0d706d29"
+    },
+    "shell.paletteCommands.overview.arrangeEnd": {
+      "source": "da250ddc19499e5d",
+      "output": "d6c58c7343fc9aeb"
+    },
+    "shell.paletteCommands.overview.hint": {
+      "source": "f2a712742003fed9",
+      "output": "2ff84bfd87770f22"
+    },
+    "shell.paletteCommands.overview.keywords": {
+      "source": "63b487801ae823ab",
+      "output": "8b7451b347032552"
+    },
+    "shell.paletteCommands.overview.reset": {
+      "source": "d7853754aba3c322",
+      "output": "d149a30e3fe5ee2e"
+    },
+    "shell.paletteCommands.overview.resetKeywords": {
+      "source": "ec5047dc7acfd5ad",
+      "output": "c6eea097791ed603"
+    },
     "shell.paletteCommands.page.addCover": {
       "source": "ffe09a42120da7d8",
       "output": "af56e1647871e74d"
@@ -175502,6 +176310,78 @@
       "source": "131ebcf86909cf1b",
       "output": "a8f6a709f90af073"
     },
+    "shell.workspaceOverview.arrangeDone": {
+      "source": "25d52d7e86650364",
+      "output": "3d9d03d320f0465a"
+    },
+    "shell.workspaceOverview.arrangeDrag": {
+      "source": "df5e55a066edf12b",
+      "output": "e214651616dbe5be"
+    },
+    "shell.workspaceOverview.arrangeEarlier": {
+      "source": "263d4dd831fe897a",
+      "output": "64b37f4d5f21dd6b"
+    },
+    "shell.workspaceOverview.arrangeEarlierHint": {
+      "source": "da8c6a8658a7dfcd",
+      "output": "deafc84bd183281e"
+    },
+    "shell.workspaceOverview.arrangeEmpty": {
+      "source": "78ebceb984170e26",
+      "output": "7d9e9effc3a8fc2b"
+    },
+    "shell.workspaceOverview.arrangeHidden": {
+      "source": "41ae06341eff5992",
+      "output": "edc29989d2ca94d2"
+    },
+    "shell.workspaceOverview.arrangeHide": {
+      "source": "23ab796979146006",
+      "output": "47e81cfb292780bb"
+    },
+    "shell.workspaceOverview.arrangeHideHint": {
+      "source": "042fae8a9e4a74b8",
+      "output": "80d6332fb80aa55f"
+    },
+    "shell.workspaceOverview.arrangeHint": {
+      "source": "c6f34868a7c06e11",
+      "output": "159e3dff8641e5a5"
+    },
+    "shell.workspaceOverview.arrangeLabel": {
+      "source": "26d4d36d1458fd1b",
+      "output": "3026132c0d706d29"
+    },
+    "shell.workspaceOverview.arrangeLater": {
+      "source": "ce3c428d4813b741",
+      "output": "7e8f8d75a168b0ca"
+    },
+    "shell.workspaceOverview.arrangeLaterHint": {
+      "source": "7ae2e5c351a57f64",
+      "output": "7add55be6df553d0"
+    },
+    "shell.workspaceOverview.arrangeMoved": {
+      "source": "ad38d7c41739a73f",
+      "output": "32cccfcc18c64ae3"
+    },
+    "shell.workspaceOverview.arrangeReset": {
+      "source": "8d3bbffdffcfdd0c",
+      "output": "243b4648cf887037"
+    },
+    "shell.workspaceOverview.arrangeShow": {
+      "source": "f3dd013c7b675df9",
+      "output": "6b21084379824362"
+    },
+    "shell.workspaceOverview.arrangeShowHint": {
+      "source": "aac14035c002dddc",
+      "output": "92302266a0ea7bc4"
+    },
+    "shell.workspaceOverview.arrangeSize": {
+      "source": "b6296f05819a395d",
+      "output": "7020a1946624eade"
+    },
+    "shell.workspaceOverview.arrangeWidth": {
+      "source": "26aebce380db0b54",
+      "output": "3615a42ca0fc9916"
+    },
     "shell.workspaceOverview.attention": {
       "source": "2930b01294be92c9",
       "output": "0148cc0e1e5c1feb"
@@ -175581,6 +176461,38 @@
     "shell.workspaceOverview.settingsLabel": {
       "source": "d06a263d076350da",
       "output": "fc70f20501d5c927"
+    },
+    "shell.workspaceOverview.sizeFull": {
+      "source": "042e8e40f4d427c1",
+      "output": "e68bfa5b0ba0d3cf"
+    },
+    "shell.workspaceOverview.sizeFullLabel": {
+      "source": "dc7620d5dc6edf2c",
+      "output": "f50b0d47bc0cce99"
+    },
+    "shell.workspaceOverview.sizeLarge": {
+      "source": "9cf2aed53e2d5dd1",
+      "output": "9cf2aed53e2d5dd1"
+    },
+    "shell.workspaceOverview.sizeLargeLabel": {
+      "source": "d6fd144efffc4fb5",
+      "output": "9401130fa7c7b181"
+    },
+    "shell.workspaceOverview.sizeMedium": {
+      "source": "83895be7a983fb6e",
+      "output": "83895be7a983fb6e"
+    },
+    "shell.workspaceOverview.sizeMediumLabel": {
+      "source": "38bce10ae9542086",
+      "output": "8b704e7e7a9c8aca"
+    },
+    "shell.workspaceOverview.sizeSmall": {
+      "source": "ed35d22b98e5d5b4",
+      "output": "ed35d22b98e5d5b4"
+    },
+    "shell.workspaceOverview.sizeSmallLabel": {
+      "source": "ceddf2f6af610582",
+      "output": "2e2abb8d3b2d6330"
     },
     "shell.workspaceOverview.stalledAttachments": {
       "source": "d415f195eaeac780",
@@ -195556,6 +196468,30 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "b0c64a4d3aec7c8a"
     },
+    "features.startseite-anpassen.details.p1": {
+      "source": "19d7f38d9ef74347",
+      "output": "cb259da293b77e8a"
+    },
+    "features.startseite-anpassen.details.p2": {
+      "source": "837775589f81e4e7",
+      "output": "dba3c8dd01ac0fb8"
+    },
+    "features.startseite-anpassen.details.p3": {
+      "source": "1afb895f114977d1",
+      "output": "d17e5346fe35ec1e"
+    },
+    "features.startseite-anpassen.summary": {
+      "source": "7d6e0b7d8dc5088e",
+      "output": "cdedc284741cbebf"
+    },
+    "features.startseite-anpassen.title": {
+      "source": "26d4d36d1458fd1b",
+      "output": "b8c0bcca3ebbfb0d"
+    },
+    "features.startseite-anpassen.where": {
+      "source": "9a11110ccd15fa51",
+      "output": "648d16d07d8c178c"
+    },
     "features.startseite-chats-und-faelliges.details.p1": {
       "source": "fe0d759bd786aa5e",
       "output": "0da879269dc4ffd2"
@@ -204184,6 +205120,30 @@
       "source": "09c3c31600567fdf",
       "output": "cd72007407283559"
     },
+    "shell.paletteCommands.overview.arrange": {
+      "source": "26d4d36d1458fd1b",
+      "output": "b8c0bcca3ebbfb0d"
+    },
+    "shell.paletteCommands.overview.arrangeEnd": {
+      "source": "da250ddc19499e5d",
+      "output": "64a33c3c33c28700"
+    },
+    "shell.paletteCommands.overview.hint": {
+      "source": "f2a712742003fed9",
+      "output": "c372caad6d569cfe"
+    },
+    "shell.paletteCommands.overview.keywords": {
+      "source": "63b487801ae823ab",
+      "output": "124c4ab2a10b1c98"
+    },
+    "shell.paletteCommands.overview.reset": {
+      "source": "d7853754aba3c322",
+      "output": "4f2f12dbd829c8fc"
+    },
+    "shell.paletteCommands.overview.resetKeywords": {
+      "source": "ec5047dc7acfd5ad",
+      "output": "a00e22bed2395580"
+    },
     "shell.paletteCommands.page.addCover": {
       "source": "ffe09a42120da7d8",
       "output": "aba6d592eced8594"
@@ -205236,6 +206196,78 @@
       "source": "131ebcf86909cf1b",
       "output": "3e5c936887b25c30"
     },
+    "shell.workspaceOverview.arrangeDone": {
+      "source": "25d52d7e86650364",
+      "output": "2801cb53f1fa6f08"
+    },
+    "shell.workspaceOverview.arrangeDrag": {
+      "source": "df5e55a066edf12b",
+      "output": "9313bd3b6ef918f3"
+    },
+    "shell.workspaceOverview.arrangeEarlier": {
+      "source": "263d4dd831fe897a",
+      "output": "dcec9a7c3a25b9b1"
+    },
+    "shell.workspaceOverview.arrangeEarlierHint": {
+      "source": "da8c6a8658a7dfcd",
+      "output": "77d24101aae0ca72"
+    },
+    "shell.workspaceOverview.arrangeEmpty": {
+      "source": "78ebceb984170e26",
+      "output": "126029fa10fac341"
+    },
+    "shell.workspaceOverview.arrangeHidden": {
+      "source": "41ae06341eff5992",
+      "output": "f8384e26037f381c"
+    },
+    "shell.workspaceOverview.arrangeHide": {
+      "source": "23ab796979146006",
+      "output": "8dfaef350bbceff9"
+    },
+    "shell.workspaceOverview.arrangeHideHint": {
+      "source": "042fae8a9e4a74b8",
+      "output": "dd680772877e1917"
+    },
+    "shell.workspaceOverview.arrangeHint": {
+      "source": "c6f34868a7c06e11",
+      "output": "16ef2dd2d8639973"
+    },
+    "shell.workspaceOverview.arrangeLabel": {
+      "source": "26d4d36d1458fd1b",
+      "output": "b8c0bcca3ebbfb0d"
+    },
+    "shell.workspaceOverview.arrangeLater": {
+      "source": "ce3c428d4813b741",
+      "output": "cd0a738bc700ac72"
+    },
+    "shell.workspaceOverview.arrangeLaterHint": {
+      "source": "7ae2e5c351a57f64",
+      "output": "5d0994e7800d7f62"
+    },
+    "shell.workspaceOverview.arrangeMoved": {
+      "source": "ad38d7c41739a73f",
+      "output": "434fab2675db7ce5"
+    },
+    "shell.workspaceOverview.arrangeReset": {
+      "source": "8d3bbffdffcfdd0c",
+      "output": "ae9f4b2807bc344b"
+    },
+    "shell.workspaceOverview.arrangeShow": {
+      "source": "f3dd013c7b675df9",
+      "output": "4f8083f721b063e7"
+    },
+    "shell.workspaceOverview.arrangeShowHint": {
+      "source": "aac14035c002dddc",
+      "output": "ac39c7f377e1fefc"
+    },
+    "shell.workspaceOverview.arrangeSize": {
+      "source": "b6296f05819a395d",
+      "output": "99f70df08de9bb30"
+    },
+    "shell.workspaceOverview.arrangeWidth": {
+      "source": "26aebce380db0b54",
+      "output": "7a3eb34219d1b7bf"
+    },
     "shell.workspaceOverview.attention": {
       "source": "2930b01294be92c9",
       "output": "6b2ec64a7d2b275f"
@@ -205315,6 +206347,38 @@
     "shell.workspaceOverview.settingsLabel": {
       "source": "d06a263d076350da",
       "output": "92b0145ad93bc15f"
+    },
+    "shell.workspaceOverview.sizeFull": {
+      "source": "042e8e40f4d427c1",
+      "output": "a0581d9087525dc3"
+    },
+    "shell.workspaceOverview.sizeFullLabel": {
+      "source": "dc7620d5dc6edf2c",
+      "output": "afc2f3a2c62c0a61"
+    },
+    "shell.workspaceOverview.sizeLarge": {
+      "source": "9cf2aed53e2d5dd1",
+      "output": "9cf2aed53e2d5dd1"
+    },
+    "shell.workspaceOverview.sizeLargeLabel": {
+      "source": "d6fd144efffc4fb5",
+      "output": "1d781fb956803cb3"
+    },
+    "shell.workspaceOverview.sizeMedium": {
+      "source": "83895be7a983fb6e",
+      "output": "83895be7a983fb6e"
+    },
+    "shell.workspaceOverview.sizeMediumLabel": {
+      "source": "38bce10ae9542086",
+      "output": "56022cba528f5453"
+    },
+    "shell.workspaceOverview.sizeSmall": {
+      "source": "ed35d22b98e5d5b4",
+      "output": "ed35d22b98e5d5b4"
+    },
+    "shell.workspaceOverview.sizeSmallLabel": {
+      "source": "ceddf2f6af610582",
+      "output": "43557cc2316575cb"
     },
     "shell.workspaceOverview.stalledAttachments": {
       "source": "d415f195eaeac780",
