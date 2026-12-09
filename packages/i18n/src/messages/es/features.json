@@ -949,9 +949,10 @@
       "p1": "A la izquierda de la página de chats se encuentran todas las conversaciones, ordenadas por última actividad y tituladas según el tema tratado. Puedes retomar cualquiera de ellas, incluso semanas después, con todo su historial intacto.",
       "p2": "La búsqueda se realiza en el contenido de las conversaciones, no solo en sus títulos. Así encuentras de nuevo esa respuesta que solo recuerdas vagamente haber visto y evitas tener que hacer la misma pregunta una segunda vez.",
       "p3": "También puedes preguntarle a la propia IA, por ejemplo «¿Qué comentamos la semana pasada sobre el riego?» o «Busca el contrato de alquiler en nuestros chats antiguos». Entonces buscará en tus conversaciones anteriores, leerá lo pertinente e indicará en su respuesta de qué chat procede.",
-      "p4": "Una conversación te pertenece a ti y no a un espacio de trabajo; por eso, la lista queda fuera de los espacios de trabajo. Los agentes pueden listar, leer y buscar en conversaciones, pero no continuar escribiendo en tu nombre."
+      "p4": "Una conversación te pertenece a ti y no a un espacio de trabajo; por eso, la lista queda fuera de los espacios de trabajo. Los agentes pueden listar, leer y buscar en conversaciones, pero no continuar escribiendo en tu nombre.",
+      "p5": "El selector de chats en la parte superior del panel de IA también abarca más tiempo: muestra los últimos cinco chats del espacio de trabajo, «Mostrar más» carga los siguientes y el campo de búsqueda situado encima encuentra cualquier chat por su título. El chat que tengas abierto siempre aparece en la lista y está marcado, aunque sea más antiguo."
     },
-    "where": "La lista a la izquierda en la página de chats."
+    "where": "La lista de la izquierda en la página de chats y el selector de chats en la parte superior del panel de IA."
   },
   "bilder-verstehen": {
     "title": "La IA ve las imágenes de la página abierta",

@@ -949,9 +949,10 @@
       "p1": "On the left side of the Chats page lie all conversations, sorted by last activity and named after what they were about. You can pick one back up, even weeks later, with the full history.",
       "p2": "Search runs across the content of conversations, not just their titles. That lets you rediscover an answer you only remember seeing once, without having to ask the same question a second time.",
       "p3": "You can also ask the AI directly, such as “What did we discuss about irrigation last week?” or “Search our old chats for the lease agreement”. It will then search your past conversations, review the relevant details, and mention in its answer which chat it came from.",
-      "p4": "A conversation belongs to you and not to a workspace, which is why the list is located outside the workspaces. Agents can list, read, and search conversations, but cannot continue writing on your behalf."
+      "p4": "A conversation belongs to you and not to a workspace, which is why the list is located outside the workspaces. Agents can list, read, and search conversations, but cannot continue writing on your behalf.",
+      "p5": "The chat selector at the top of the AI panel also reaches further back: it shows the last five chats in the workspace, “Show more” loads the next ones, and the search field above it finds any chat by its title. The chat that is currently open is always in the list and highlighted, even if it is older."
     },
-    "where": "The list on the left side of the Chats page."
+    "where": "The list on the left side of the chats page, and the chat selector at the top of the AI panel."
   },
   "bilder-verstehen": {
     "title": "AI sees the images on the open page",

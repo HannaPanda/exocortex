@@ -160,8 +160,34 @@ export function useAiConversations(workspaceId: string | null): UseQueryResult<A
   });
 }
 
-/** How many conversations the panel's dropdown offers before sending the user to `/chats`. */
+/** How many conversations the panel's dropdown offers at once; "Mehr anzeigen" asks for the next as many. */
 export const PANEL_CONVERSATION_LIMIT = 5;
+
+/**
+ * The panel's dropdown (issue #377): one workspace's open conversations, five
+ * at a time, optionally narrowed to the titles containing `title`.
+ *
+ * Under the `conversations(workspaceId)` key, so every mutation that already
+ * refreshes the short list refreshes this one too.
+ */
+export function usePanelConversations(workspaceId: string, title: string) {
+  const trimmed = title.trim();
+  return useInfiniteQuery({
+    queryKey: [...aiQueryKeys.conversations(workspaceId), 'panel', trimmed] as const,
+    initialPageParam: null as string | null,
+    queryFn: ({ pageParam }) => {
+      const params = new URLSearchParams({
+        workspaceId,
+        limit: String(PANEL_CONVERSATION_LIMIT),
+      });
+      if (trimmed.length > 0) params.set('title', trimmed);
+      if (pageParam !== null) params.set('cursor', pageParam);
+      return apiRequest<AiConversationListResponse>(`/api/ai/conversations?${params.toString()}`);
+    },
+    getNextPageParam: (lastPage) => lastPage.nextCursor,
+    placeholderData: (previous) => previous,
+  });
+}
 
 export interface ChatListFilters {
   workspaceId: string | null;

@@ -949,9 +949,10 @@
       "p1": "Po lewej stronie na karcie Czatów znajdują się wszystkie rozmowy, posortowane według ostatniej aktywności i nazwane zgodnie z tym, czego dotyczyły. Możesz powrócić do dowolnej z nich, nawet po wielu tygodniach, zachowując pełną historię.",
       "p2": "Wyszukiwanie obejmuje zawartość rozmów, a nie tylko ich tytuły. Pozwala to odnaleźć odpowiedź, o której wiesz tylko tyle, że kiedyś padła, bez konieczności ponownego zadawania tego samego pytania.",
       "p3": "Możesz też zapytać samą AI, na przykład „Co ustaliliśmy w zeszłym tygodniu w sprawie nawadniania?” lub „Poszukaj w naszych starych czatach umowy najmu”. Przeszuka ona wtedy twoje wcześniejsze rozmowy, sprawdzi odpowiednie fragmenty i wskaże w odpowiedzi, z którego czatu pochodzą.",
-      "p4": "Rozmowa należy do ciebie, a nie do obszaru roboczego, dlatego ich lista znajduje się poza obszarami roboczymi. Agenci mogą wyświetlać, czytać i przeszukiwać rozmowy, ale nie mogą pisać w twoim imieniu."
+      "p4": "Rozmowa należy do ciebie, a nie do obszaru roboczego, dlatego ich lista znajduje się poza obszarami roboczymi. Agenci mogą wyświetlać, czytać i przeszukiwać rozmowy, ale nie mogą pisać w twoim imieniu.",
+      "p5": "Również selektor czatów u góry panelu SI sięga dalej wstecz: pokazuje pięć ostatnich czatów obszaru roboczego, „Pokaż więcej” wczytuje kolejne, a pole wyszukiwania powyżej pozwala znaleźć dowolny czat po jego tytule. Aktualnie otwarty czat zawsze znajduje się na liście i jest zaznaczony, nawet jeśli jest starszy."
     },
-    "where": "Lista po lewej stronie na karcie Czatów."
+    "where": "Lista po lewej stronie na stronie Czatów oraz selektor czatów u góry panelu SI."
   },
   "bilder-verstehen": {
     "title": "AI widzi obrazy na otwartej stronie",

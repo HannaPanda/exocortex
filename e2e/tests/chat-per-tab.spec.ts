@@ -116,6 +116,74 @@ test('keeps a chat chosen in one tab out of the other, and each page keeps its o
   await other.close();
 });
 
+/**
+ * The switcher reaches past its first five (issue #377): the box at the top
+ * finds a chat by its title, typed into an open menu, the open chat stays
+ * listed and marked although six newer ones push it off the first page, and
+ * "Mehr anzeigen" loads the next five without closing the menu.
+ */
+test('finds an older chat by its title, keeps it marked and loads more', async ({
+  page,
+  baseURL,
+}) => {
+  const origin = baseURL as string;
+  const suffix = Date.now().toString(36);
+
+  await page.goto('/arbeitsbereich');
+  await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+  await createPage(page, `Chatsuche ${suffix}`);
+  const workspaceId = workspaceIdFrom(page);
+
+  const oldTitle = `Alter Suchchat ${suffix}`;
+  const titles = [oldTitle, ...Array.from({ length: 6 }, (_, i) => `Neuer Chat ${i} ${suffix}`)];
+  for (const title of titles) {
+    const response = await page.request.post('/api/ai/conversations', {
+      data: { workspaceId, title },
+      headers: { origin },
+    });
+    expect(response.ok(), await response.text()).toBe(true);
+    created.push(((await response.json()) as { conversation: { id: string } }).conversation.id);
+  }
+  await page.reload();
+  await openPanel(page);
+
+  // Typed straight into the open menu: the box has the focus and keeps the
+  // characters from the menu's typeahead.
+  await page.getByTestId('ai-conversation-switcher').click();
+  const search = page.getByTestId('ai-conversation-search');
+  await expect(search).toBeFocused();
+  await page.keyboard.type(`alter suchchat ${suffix}`);
+  const options = page.getByRole('menu').getByTestId('ai-conversation-option');
+  await expect(options).toHaveCount(1);
+  await expect(options).toContainText(oldTitle);
+  await page.keyboard.press('ArrowDown');
+  await expect(search).not.toBeFocused();
+  await options.click();
+  await expect(page.getByTestId('ai-conversation-switcher')).toContainText(oldTitle);
+
+  // After a reload it is still named and marked, below the five newest.
+  await page.reload();
+  await openPanel(page);
+  await expect(page.getByTestId('ai-conversation-switcher')).toContainText(oldTitle);
+  await page.getByTestId('ai-conversation-switcher').click();
+  const marked = options.and(page.locator('[aria-current="true"]'));
+  await expect(marked).toHaveCount(1);
+  await expect(marked).toContainText(oldTitle);
+  await expect(options).toHaveCount(6);
+
+  // "Mehr anzeigen" brings the next five and leaves the menu open.
+  await page.getByTestId('ai-conversation-more').click();
+  await expect(page.getByRole('menu')).toBeVisible();
+  await expect(options.filter({ hasText: suffix })).toHaveCount(7);
+  await expect(marked).toHaveCount(1);
+
+  // A title nobody has says so.
+  await search.fill(`kein solcher chat ${suffix}`);
+  await expect(page.getByTestId('ai-conversation-search-empty')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('menu')).toBeHidden();
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 

@@ -949,9 +949,10 @@
       "p1": "A sinistra nella pagina delle chat si trovano tutte le conversazioni, ordinate in base all’ultima attività e intitolate in base all’argomento trattato. Puoi riprenderne una, anche a distanza di settimane, con l’intera cronologia.",
       "p2": "La ricerca viene effettuata sul contenuto delle conversazioni, non solo sui loro titoli. In questo modo ritrovi la risposta di cui ricordi solo l’esistenza passata, senza dover porre la stessa domanda una seconda volta.",
       "p3": "Puoi anche chiedere direttamente all’IA, ad esempio «Cosa avevamo discusso la settimana scorsa sull’irrigazione?» o «Cerca il contratto di locazione nelle nostre vecchie chat». L’IA cercherà nelle tue conversazioni precedenti, leggerà le parti pertinenti e indicherà nella risposta da quale chat provengono.",
-      "p4": "Una conversazione appartiene a te e non a un’area di lavoro, motivo per cui l’elenco si trova al di fuori delle aree di lavoro. Gli agenti possono elencare, leggere e cercare nelle conversazioni, ma non possono continuare a scrivere a tuo nome."
+      "p4": "Una conversazione appartiene a te e non a un’area di lavoro, motivo per cui l’elenco si trova al di fuori delle aree di lavoro. Gli agenti possono elencare, leggere e cercare nelle conversazioni, ma non possono continuare a scrivere a tuo nome.",
+      "p5": "Anche il selettore delle chat in alto nel pannello IA va più indietro nel tempo: mostra le ultime cinque chat dell’area di lavoro, „Mostra altro“ recupera le successive e il campo di ricerca sopra trova qualsiasi chat in base al titolo. La chat attualmente aperta è sempre presente nell’elenco ed è evidenziata, anche se è più vecchia."
     },
-    "where": "L’elenco a sinistra nella pagina delle chat."
+    "where": "L’elenco a sinistra nella pagina delle chat e il selettore delle chat in alto nel pannello IA."
   },
   "bilder-verstehen": {
     "title": "L’IA vede le immagini della pagina aperta",

@@ -404,9 +404,15 @@ state (ADR-004/005) where a conversation is an append-only list of rows, and
   open editor through the collaboration server (ADR-016). The parent is chosen
   by the caller, with candidates from the same `suggest-parent` endpoint
   `exo_page_suggest_parent` uses. The conversation itself stays a list of rows.
-- **The panel.** The dropdown now offers the five most recent conversations and
-  a link to `/chats`; `/chats?fortsetzen=<id>` and the "Im Panel fortsetzen"
-  button do the reverse — choose the conversation for the page it is about to
+- **The panel.** The dropdown offers the five most recent conversations of the
+  workspace and a link to `/chats`. Since issue #377 "Mehr anzeigen" pages on
+  by the list route's cursor, a search box narrows it to titles containing the
+  typed words (`GET /api/ai/conversations?title=`, the same filter as
+  `exo_chat_list`'s `title`), and the open conversation is always listed and
+  marked, read from its own detail when it is older than the loaded pages or
+  archived (`conversation-switcher-rows.ts`). The box keeps its keystrokes from
+  the menu's typeahead and hands the arrows, Escape and Tab back to it;
+  `/chats?fortsetzen=<id>` and the "Im Panel fortsetzen" button do the reverse — choose the conversation for the page it is about to
   open on (`chooseConversationForPage`), open the context panel, and navigate
   to the page the conversation was standing on.
 - **Which conversation a tab shows (issue #231).** The active conversation is

@@ -949,9 +949,10 @@
       "p1": "À gauche de la page des chats se trouvent toutes les conversations, triées par dernière activité et nommées d’après leur sujet. Tu peux en reprendre une, même des semaines plus tard, avec tout son historique.",
       "p2": "La recherche s’effectue sur le contenu des conversations, pas seulement sur leurs titres. Tu retrouves ainsi cette réponse dont tu te souviens de l’existence, sans avoir à poser la même question une deuxième fois.",
       "p3": "Tu peux aussi demander directement à l’IA, par exemple « Qu’avions-nous dit la semaine dernière sur l’arrosage ? » ou « Cherche le contrat de bail dans nos anciens chats ». Elle parcourt alors tes conversations passées, consulte le passage pertinent et indique dans sa réponse de quel chat cela provient.",
-      "p4": "Une conversation t’appartient et n’est pas liée à un espace de travail, c’est pourquoi la liste se trouve en dehors des espaces de travail. Les agents peuvent lister, lire et explorer les conversations, mais ne peuvent pas écrire en ton nom."
+      "p4": "Une conversation t’appartient et n’est pas liée à un espace de travail, c’est pourquoi la liste se trouve en dehors des espaces de travail. Les agents peuvent lister, lire et explorer les conversations, mais ne peuvent pas écrire en ton nom.",
+      "p5": "Le sélecteur de chat en haut du panneau IA remonte lui aussi plus loin : il affiche les cinq derniers chats de l’espace de travail, « Afficher plus » permet d’obtenir les suivants, et le champ de recherche situé au-dessus retrouve n’importe quel chat d’après son titre. Le chat actuellement ouvert figure toujours dans la liste et s’y trouve mis en surbrillance, même s’il est plus ancien."
     },
-    "where": "La liste à gauche sur la page des chats."
+    "where": "La liste à gauche sur la page des chats, et le sélecteur de chat en haut du panneau IA."
   },
   "bilder-verstehen": {
     "title": "L’IA voit les images de la page ouverte",

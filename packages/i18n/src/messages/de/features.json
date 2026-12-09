@@ -949,9 +949,10 @@
       "p1": "Links auf der Chats-Seite liegen alle Gespräche, nach letzter Aktivität sortiert und benannt nach dem, worum es ging. Du kannst eines wieder aufnehmen, auch Wochen später, mit dem vollen Verlauf.",
       "p2": "Gesucht wird über den Inhalt der Gespräche, nicht nur über ihre Titel. Damit findest du die Antwort wieder, von der du nur noch weißt, dass sie einmal da war, und musst dieselbe Frage nicht ein zweites Mal stellen.",
       "p3": "Du kannst auch die KI selbst fragen, etwa „Was hatten wir letzte Woche zur Bewässerung besprochen?“ oder „Such in unseren alten Chats nach dem Mietvertrag“. Sie durchsucht dann deine früheren Gespräche, liest das passende nach und nennt in der Antwort, aus welchem Chat es stammt.",
-      "p4": "Ein Gespräch gehört zu dir und nicht zu einem Arbeitsbereich, deshalb liegt die Liste außerhalb der Arbeitsbereiche. Agenten können Gespräche auflisten, lesen und durchsuchen, aber nicht in deinem Namen weiterschreiben."
+      "p4": "Ein Gespräch gehört zu dir und nicht zu einem Arbeitsbereich, deshalb liegt die Liste außerhalb der Arbeitsbereiche. Agenten können Gespräche auflisten, lesen und durchsuchen, aber nicht in deinem Namen weiterschreiben.",
+      "p5": "Auch die Chat-Auswahl oben im KI-Panel reicht weiter zurück: Sie zeigt die letzten fünf Chats des Arbeitsbereichs, „Mehr anzeigen“ holt die nächsten, und das Suchfeld darüber findet jeden Chat nach seinem Titel. Der Chat, der gerade offen ist, steht immer in der Liste und ist markiert, auch wenn er älter ist."
     },
-    "where": "Die Liste links auf der Chats-Seite."
+    "where": "Die Liste links auf der Chats-Seite, und die Chat-Auswahl oben im KI-Panel."
   },
   "bilder-verstehen": {
     "title": "Die KI sieht die Bilder der geöffneten Seite",

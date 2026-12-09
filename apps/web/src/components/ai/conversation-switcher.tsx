@@ -7,6 +7,7 @@ import {
   ListIcon,
   PencilIcon,
   PlusIcon,
+  SearchIcon,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -21,16 +22,18 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  Input,
 } from '@exocortex/ui';
 
 import {
-  PANEL_CONVERSATION_LIMIT,
-  useAiConversations,
+  useAiConversation,
   useArchiveAiConversation,
+  usePanelConversations,
 } from '@/lib/api/ai-queries';
 import { useRelativeTime } from '@/lib/relative-time';
 
 import { ConversationRenameDialog } from './conversation-rename-dialog';
+import { switcherRows } from './conversation-switcher-rows';
 import { useConversationTitle } from './use-conversation-title';
 
 export interface ConversationSwitcherProps {
@@ -40,14 +43,26 @@ export interface ConversationSwitcherProps {
   onCreateNew: () => void;
 }
 
+/** How long the search box waits after the last keystroke before it asks. */
+const SEARCH_DELAY_MS = 250;
+
 /**
- * Dropdown to switch between, rename and archive the most recent conversations,
- * plus start a new one.
+ * Keys the search box keeps for itself. An open Base UI menu consumes every
+ * character key for its typeahead, so without this the box never receives a
+ * keystroke; the arrows, Escape and Tab still go to the menu, which is how the
+ * list is reached from the box and the menu closed.
+ */
+const KEYS_FOR_THE_MENU = new Set(['ArrowDown', 'ArrowUp', 'Escape', 'Tab']);
+
+/**
+ * Dropdown to switch between, rename and archive conversations, plus start a
+ * new one.
  *
- * Five, not twenty (issue #69). A dropdown is for "the one I was just in"; it
- * was never a way to find a conversation from three weeks ago, and pretending
- * otherwise is what kept the chat history unreachable. Everything past the last
- * few lives in `/chats`, which this menu links to.
+ * Five at a time (issue #69): a dropdown is for "the one I was just in", and
+ * `/chats`, which this menu links to, is where the history is read. Since
+ * issue #377 it is no dead end either: "Mehr anzeigen" loads the next five,
+ * the box at the top finds any of the workspace's chats by its title, and the
+ * open chat is always listed, also when it is older than the first five.
  *
  * The open chat is marked the way every "you are here" is (issue #349):
  * `accent-strong` that a hover does not wash out, full weight, a check mark so
@@ -62,29 +77,61 @@ export function ConversationSwitcher({
   const t = useTranslations('ai.conversations');
   const titleOf = useConversationTitle();
   const formatRelativeTime = useRelativeTime();
-  const conversations = useAiConversations(workspaceId);
   const archiveConversation = useArchiveAiConversation();
 
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [renaming, setRenaming] = React.useState<AiConversation | null>(null);
+  const [query, setQuery] = React.useState('');
+  const [title, setTitle] = React.useState('');
+  const searchRef = React.useRef<HTMLInputElement>(null);
 
-  const list = conversations.data ?? [];
-  const visible = list.slice(0, PANEL_CONVERSATION_LIMIT);
-  const active = list.find((conversation) => conversation.id === activeConversationId) ?? null;
+  React.useEffect(() => {
+    const timer = window.setTimeout(() => setTitle(query.trim()), SEARCH_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+
+  const conversations = usePanelConversations(workspaceId, title);
+  // The open chat may be older than anything loaded: the panel reads it
+  // anyway, so this is the cache, not another request.
+  const openConversation = useAiConversation(activeConversationId);
+  const searching = title.length > 0;
+  const loaded = React.useMemo(
+    () => conversations.data?.pages.flatMap((page) => page.conversations) ?? [],
+    [conversations.data],
+  );
+  const activeDetail =
+    openConversation.data?.conversation.id === activeConversationId
+      ? openConversation.data.conversation
+      : null;
+  const active =
+    loaded.find((conversation) => conversation.id === activeConversationId) ?? activeDetail;
+  const rows = switcherRows({ loaded, active, searching });
+
+  const changeOpen = (next: boolean): void => {
+    setMenuOpen(next);
+    if (!next) {
+      setQuery('');
+      setTitle('');
+      return;
+    }
+    // With a mouse or a keyboard the box takes the typing straight away; on a
+    // touch screen it waits for a tap, so opening the list does not throw up
+    // the keyboard over it.
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    window.requestAnimationFrame(() => searchRef.current?.focus());
+  };
 
   const archive = async (conversation: AiConversation): Promise<void> => {
     await archiveConversation.mutateAsync({ conversationId: conversation.id, workspaceId });
     if (conversation.id !== activeConversationId) return;
 
-    const remaining = list
-      .filter((entry) => entry.id !== conversation.id)
-      .sort((a, b) => new Date(b.lastMessageAt).getTime() - new Date(a.lastMessageAt).getTime());
+    const remaining = rows.filter((entry) => entry.id !== conversation.id);
     onSelect(remaining[0]?.id ?? null);
   };
 
   return (
     <>
-      <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
+      <DropdownMenu open={menuOpen} onOpenChange={changeOpen}>
         <DropdownMenuTrigger
           render={
             <Button
@@ -104,6 +151,25 @@ export function ConversationSwitcher({
           }
         />
         <DropdownMenuContent align="start" className="w-72">
+          <div className="relative p-1">
+            <SearchIcon
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground"
+            />
+            <Input
+              ref={searchRef}
+              type="search"
+              value={query}
+              placeholder={t('searchPlaceholder')}
+              aria-label={t('searchLabel')}
+              className="h-8 pl-7"
+              data-testid="ai-conversation-search"
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => {
+                if (!KEYS_FOR_THE_MENU.has(event.key)) event.stopPropagation();
+              }}
+            />
+          </div>
           <DropdownMenuItem
             data-testid="ai-new-conversation"
             onClick={() => {
@@ -120,8 +186,17 @@ export function ConversationSwitcher({
           >
             <ListIcon /> {t('allChats')}
           </DropdownMenuItem>
-          {visible.length > 0 ? <DropdownMenuSeparator /> : null}
-          {visible.map((conversation) => {
+          {rows.length > 0 || searching ? <DropdownMenuSeparator /> : null}
+          {searching && rows.length === 0 && !conversations.isFetching ? (
+            <p
+              role="status"
+              className="px-2 py-1.5 text-sm text-muted-foreground"
+              data-testid="ai-conversation-search-empty"
+            >
+              {t('searchEmpty')}
+            </p>
+          ) : null}
+          {rows.map((conversation) => {
             const current = conversation.id === activeConversationId;
             return (
               <div key={conversation.id} className="flex items-center gap-0.5">
@@ -174,6 +249,17 @@ export function ConversationSwitcher({
               </div>
             );
           })}
+          {conversations.hasNextPage ? (
+            <DropdownMenuItem
+              closeOnClick={false}
+              disabled={conversations.isFetchingNextPage}
+              className="justify-center text-muted-foreground"
+              data-testid="ai-conversation-more"
+              onClick={() => void conversations.fetchNextPage()}
+            >
+              {conversations.isFetchingNextPage ? t('loadingMore') : t('showMore')}
+            </DropdownMenuItem>
+          ) : null}
         </DropdownMenuContent>
       </DropdownMenu>
 
