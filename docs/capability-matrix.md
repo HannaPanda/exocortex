@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-346 routes are reachable from at least one client; 204 from all three.
+346 routes are reachable from at least one client; 207 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -46,7 +46,7 @@ reorder routes shipped with no way to them in the browser.
 | `DELETE /api/eval-cases/:x` | ✓ | · | ✓ | `exo_eval_case_delete` |
 | `DELETE /api/eval-runs/:x` | ✓ | · | ✓ | `exo_eval_run_delete` |
 | `DELETE /api/me/api-tokens/:x` | ✓ | · | · | — |
-| `DELETE /api/me/calendars/:x` | · | ✓ | ✓ | `exo_calendar_account_disconnect` |
+| `DELETE /api/me/calendars/:x` | ✓ | ✓ | ✓ | `exo_calendar_account_disconnect` |
 | `DELETE /api/me/connections/:x` | ✓ | · | · | — |
 | `DELETE /api/me/favorites/:x` | ✓ | ✓ | ✓ | `exo_favorite_remove` |
 | `DELETE /api/me/knowledge-map-appearance` | · | ✓ | ✓ | `exo_knowledge_map_appearance_set` |
@@ -122,7 +122,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/features` | ✓ | ✓ | ✓ | `exo_features` |
 | `GET /api/mcp/clients/:x` | ✓ | · | · | — |
 | `GET /api/me/api-tokens` | ✓ | · | · | — |
-| `GET /api/me/calendars` | · | ✓ | ✓ | `exo_calendar_accounts` |
+| `GET /api/me/calendars` | ✓ | ✓ | ✓ | `exo_calendar_accounts` |
 | `GET /api/me/connections` | ✓ | · | · | — |
 | `GET /api/me/favorites` | ✓ | ✓ | ✓ | `exo_favorites` |
 | `GET /api/me/knowledge-map-appearance` | ✓ | ✓ | ✓ | `exo_knowledge_map_appearance` |
@@ -212,7 +212,7 @@ reorder routes shipped with no way to them in the browser.
 | `PATCH /api/entities/:x` | ✓ | ✓ | ✓ | `exo_entity_update` |
 | `PATCH /api/eval-attempts/:x/review` | ✓ | · | ✓ | `exo_eval_attempt_review` |
 | `PATCH /api/eval-cases/:x` | ✓ | · | ✓ | `exo_eval_case_update` |
-| `PATCH /api/me/calendars/:x` | · | · | ✓ | `exo_calendar_account_update` |
+| `PATCH /api/me/calendars/:x` | ✓ | · | ✓ | `exo_calendar_account_update` |
 | `PATCH /api/me/knowledge-map-appearance` | · | ✓ | ✓ | `exo_knowledge_map_appearance_set` |
 | `PATCH /api/me/notification-preferences` | ✓ | ✓ | ✓ | `exo_notification_preference_set` |
 | `PATCH /api/me/preferences` | ✓ | ✓ | ✓ | `exo_me_preferences_set` |
@@ -303,9 +303,9 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/invitations/accept` | ✓ | · | · | — |
 | `POST /api/invitations/preview` | ✓ | · | · | — |
 | `POST /api/me/api-tokens` | ✓ | · | · | — |
-| `POST /api/me/calendars` | · | · | ✓ | `exo_calendar_account_connect` |
-| `POST /api/me/calendars/:x/sync` | · | ✓ | ✓ | `exo_calendar_account_sync` |
-| `POST /api/me/calendars/test` | · | · | ✓ | `exo_calendar_account_test` |
+| `POST /api/me/calendars` | ✓ | · | ✓ | `exo_calendar_account_connect` |
+| `POST /api/me/calendars/:x/sync` | ✓ | ✓ | ✓ | `exo_calendar_account_sync` |
+| `POST /api/me/calendars/test` | ✓ | · | ✓ | `exo_calendar_account_test` |
 | `POST /api/me/favorites/:x` | ✓ | ✓ | ✓ | `exo_favorite_add` |
 | `POST /api/me/favorites/:x/reorder` | ✓ | ✓ | ✓ | `exo_favorite_reorder` |
 | `POST /api/me/push/devices` | ✓ | · | · | — |
@@ -373,7 +373,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-81 of them. Each is covered by a documented exemption; the reasons
+84 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -414,6 +414,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `PATCH /api/ai/conversations/:x/sources/:x`
 - `PATCH /api/eval-attempts/:x/review` (reachable from MCP)
 - `PATCH /api/eval-cases/:x` (reachable from MCP)
+- `PATCH /api/me/calendars/:x` (reachable from MCP)
 - `PATCH /api/workspaces/:x/mcp-servers/:x`
 - `PATCH /api/workspaces/:x/mcp-servers/:x/tools`
 - `PATCH /api/workspaces/:x/mcp-servers/:x/tools/:x`
@@ -442,6 +443,8 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/invitations/accept`
 - `POST /api/invitations/preview`
 - `POST /api/me/api-tokens`
+- `POST /api/me/calendars` (reachable from MCP)
+- `POST /api/me/calendars/test` (reachable from MCP)
 - `POST /api/me/push/devices`
 - `POST /api/workflow-runs/:x/cancel` (reachable from MCP)
 - `POST /api/workflows/:x/activation`
