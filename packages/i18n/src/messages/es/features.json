@@ -127,7 +127,7 @@
     "summary": "Un clic en el tirador de seis puntos selecciona de forma visible el bloque contiguo, y Supr lo elimina al instante, incluso mientras el menú sigue abierto. Las imágenes, fórmulas, PDF y bases de datos muestran su selección con la misma claridad.",
     "details": {
       "p1": "El bloque seleccionado adopta el mismo fondo ámbar que los bloques seleccionados arrastrando un cuadro en el margen. Así ves claramente sobre qué bloque actúa el menú. Si haces clic en una imagen, una fórmula, un PDF, una base de datos o un separador, se resaltará igual: alrededor de una imagen aparecerá un marco ámbar.",
-      "p2": "Supr o Retroceso elimina el bloque seleccionado, esté o no abierto el menú. Escape solo cierra el menú, manteniendo la selección activa, y la siguiente pulsación de Supr elimina el bloque. En tablas, listas o textos largos, se solicita una breve confirmación, igual que al eliminar desde el menú. Con Strg+Z recuperas el bloque."
+      "p2": "Supr o Retroceso elimina el bloque seleccionado, esté abierto el menú o no. Escape solo cierra el menú; la selección se mantiene y, al volver a pulsar Supr, se elimina el bloque. Esto se aplica a cualquier bloque, incluida una tabla, una lista o un texto largo: no se pide confirmación, igual que al eliminar desde el menú. Strg+Z recupera el bloque por completo."
     },
     "where": "En el editor de páginas, haz clic en el tirador situado a la izquierda de un bloque."
   },

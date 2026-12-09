@@ -127,7 +127,7 @@
     "summary": "Clicking the six-dot handle visibly selects the block next to it, and Delete removes it immediately, even while the menu is still open. Images, formulas, PDFs, and databases show their selection just as clearly.",
     "details": {
       "p1": "The selected block gets the same amber background as blocks you select with a drag box in the margin. This lets you see which block the menu affects. An image, a formula, a PDF, a database, or a divider that you click is highlighted in the same way: an amber border appears around an image.",
-      "p2": "Delete or Backspace deletes the selected block, whether the menu is open or not. Escape only closes the menu, the selection remains, and the next press of Delete deletes the block. For a table, a list, or a long text, a brief confirmation prompt asks, just like when deleting via the menu. Strg+Z brings the block back."
+      "p2": "Delete or Backspace deletes the selected block, whether the menu is open or not. Escape only closes the menu, the selection remains, and the next press of Delete deletes the block. This applies to every block, even a table, a list, or a long text: there is no confirmation prompt, just like when deleting via the menu. Ctrl+Z restores the block completely."
     },
     "where": "In the page editor, click the handle to the left of a block."
   },

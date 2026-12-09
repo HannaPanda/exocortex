@@ -323,9 +323,8 @@ test.describe('editor', () => {
     await page.getByTestId('block-delete').click();
     await expect(page.locator('.exocortex-editor p', { hasText: 'Ein Block' })).toHaveCount(1);
 
-    // A block that holds other blocks asks first (issue #91), and cancelling it
-    // leaves the document untouched -- unlike the paragraph just deleted, which
-    // is a keystroke to retype and therefore stays unprotected.
+    // A block that holds other blocks goes without a question too (issue
+    // #365, which took back the dialog of #91), and Strg+Z brings it back.
     await page.keyboard.press('End');
     await page.keyboard.press('Enter');
     await page.keyboard.type('> Ein Zitat');
@@ -334,9 +333,10 @@ test.describe('editor', () => {
     await page.keyboard.press('Shift+End');
     await page.getByTestId('block-actions-trigger').click();
     await page.getByTestId('block-delete').click();
-    await expect(page.getByTestId('destructive-confirm')).toBeVisible();
-    await page.getByTestId('destructive-cancel').click();
-    await expect(page.locator('.exocortex-editor blockquote')).toHaveCount(1);
+    await expect(page.locator('.exocortex-editor blockquote')).toHaveCount(0);
+    await expect(page.getByTestId('destructive-confirm')).toHaveCount(0);
+    await page.keyboard.press('Control+z');
+    await expect(page.locator('.exocortex-editor blockquote')).toContainText('Ein Zitat');
   });
 
   /*

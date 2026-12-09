@@ -127,7 +127,7 @@
     "summary": "Kliknięcie uchwytu z sześcioma kropkami wyraźnie zaznacza znajdujący się obok blok, a klawisz Delete natychmiast go usuwa, nawet gdy menu jest jeszcze otwarte. Obrazy, formuły, pliki PDF i bazy danych są zaznaczane równie wyraźnie.",
     "details": {
       "p1": "Zaznaczony blok otrzymuje takie samo bursztynowe tło jak bloki zaznaczone za pomocą ramki na marginesie. Dzięki temu widać, na który blok działa menu. Obraz, formuła, plik PDF, baza danych lub separator po kliknięciu zostają wyróżnione w ten sam sposób: wokół obrazu pojawia się bursztynowa ramka.",
-      "p2": "Delete lub Backspace usuwa zaznaczony blok, niezależnie od tego, czy menu jest otwarte, czy nie. Escape zamyka tylko menu – zaznaczenie pozostaje, a kolejne naciśnięcie Delete usuwa blok. W przypadku tabeli, listy lub długiego tekstu pojawia się krótkie potwierdzenie, tak jak przy usuwaniu z poziomu menu. Strg+Z przywraca usunięty blok."
+      "p2": "Klawisz Delete lub Backspace usuwa zaznaczony blok, niezależnie od tego, czy menu jest otwarte. Klawisz Escape zamyka tylko menu – zaznaczenie pozostaje, a kolejne naciśnięcie Delete usuwa blok. Dotyczy to każdego bloku, również tabeli, listy czy długiego tekstu: nie pojawia się żadne pytanie z prośbą o potwierdzenie, dokładnie tak samo jak przy usuwaniu przez menu. Skrót Strg+Z przywraca blok w całości."
     },
     "where": "W edytorze strony kliknij uchwyt po lewej stronie bloku."
   },

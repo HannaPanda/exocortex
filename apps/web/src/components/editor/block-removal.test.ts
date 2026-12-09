@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { getExocortexSchema } from '@exocortex/editor';
 
-import { describeBlockRemoval } from './block-removal';
+import { describeTableRemoval } from './block-removal';
 
 const schema = getExocortexSchema();
 
@@ -16,14 +16,9 @@ function node(type: string, content?: PmNode | readonly PmNode[]): PmNode {
   return built;
 }
 
-/** One block carrying plain text. */
-function block(type: string, text: string): PmNode {
-  return node(type, text.length === 0 ? undefined : schema.text(text));
-}
-
 /** A table of the given shape, filled with one word per cell. */
 function table(rows: number, columns: number): PmNode {
-  const cell = (): PmNode => node('tableCell', block('paragraph', 'Zelle'));
+  const cell = (): PmNode => node('tableCell', node('paragraph', schema.text('Zelle')));
   const row = (): PmNode =>
     node(
       'tableRow',
@@ -35,37 +30,8 @@ function table(rows: number, columns: number): PmNode {
   );
 }
 
-describe('describeBlockRemoval', () => {
-  it('asks before a table goes, and says how big it was', () => {
-    expect(describeBlockRemoval(table(3, 4))).toEqual({
-      kind: 'table',
-      block: 'table',
-      rows: 3,
-      columns: 4,
-    });
-  });
-
-  it('asks before a compound block goes', () => {
-    expect(describeBlockRemoval(block('codeBlock', 'const x = 1;'))).toEqual({
-      kind: 'compound',
-      block: 'codeBlock',
-    });
-    expect(describeBlockRemoval(block('blockquote', ''))).toEqual({
-      kind: 'compound',
-      block: 'blockquote',
-    });
-  });
-
-  it('lets a short paragraph go without a question', () => {
-    expect(describeBlockRemoval(block('paragraph', 'Kurz'))).toBeNull();
-    expect(describeBlockRemoval(block('heading', 'Eine Überschrift'))).toBeNull();
-  });
-
-  it('asks before a long paragraph goes', () => {
-    expect(describeBlockRemoval(block('paragraph', 'a'.repeat(300)))).toEqual({
-      kind: 'text',
-      block: 'paragraph',
-      characters: 300,
-    });
+describe('describeTableRemoval', () => {
+  it('says how big the table was', () => {
+    expect(describeTableRemoval(table(3, 4))).toEqual({ rows: 3, columns: 4 });
   });
 });

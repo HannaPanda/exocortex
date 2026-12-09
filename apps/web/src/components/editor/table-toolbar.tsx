@@ -18,7 +18,7 @@ import * as React from 'react';
 
 import { Button, Toolbar, ToolbarButton, ToolbarSeparator } from '@exocortex/ui';
 
-import { describeBlockRemoval, useBlockRemovalWarning } from './block-removal';
+import { describeTableRemoval, useTableRemovalWarning } from './block-removal';
 import { useDestructiveConfirm } from './destructive-confirm';
 
 interface TableAction {
@@ -128,22 +128,23 @@ function cellAnchor(editor: Editor): { getBoundingClientRect: () => DOMRect } | 
 export function TableToolbar({ editor }: { editor: Editor }) {
   const t = useTranslations('editor.table');
   const confirmDestructive = useDestructiveConfirm();
-  const removalWarning = useBlockRemovalWarning();
+  const removalWarning = useTableRemovalWarning();
 
   /*
    * The one action that loses a whole structure at once, and the one the issue
    * was written about (#91): the button sits a few pixels from "Spalte löschen"
    * and took the table with one click. Undo works again, but a question asked
-   * before the fact is cheaper than a recovery after it.
+   * before the fact is cheaper than a recovery after it. A table marked with
+   * the handle and deleted with `Entf` was chosen on purpose and goes without
+   * one (#365).
    */
   const deleteTable = (): void => {
     const table = tableAtSelection(editor);
-    const removal = table === null ? null : describeBlockRemoval(table);
-    if (removal === null) {
+    if (table === null) {
       editor.chain().focus().deleteTable().run();
       return;
     }
-    void confirmDestructive(removalWarning(removal)).then((confirmed) => {
+    void confirmDestructive(removalWarning(describeTableRemoval(table))).then((confirmed) => {
       if (confirmed) editor.chain().focus().deleteTable().run();
     });
   };

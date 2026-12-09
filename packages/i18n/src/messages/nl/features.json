@@ -127,7 +127,7 @@
     "summary": "Een klik op de greep met de zes stippen selecteert het blok ernaast zichtbaar, en Delete verwijdert het meteen, ook terwijl het menu nog open is. Afbeeldingen, formules, pdf’s en databases tonen hun selectie net zo duidelijk.",
     "details": {
       "p1": "Het geselecteerde blok krijgt hetzelfde amberkleurige vlak als blokken die je met een selectiekader in de marge selecteert. Zo zie je op welk blok het menu betrekking heeft. Een afbeelding, formule, pdf, database of scheidingslijn waarop je klikt, wordt net zo gemarkeerd: om een afbeelding verschijnt een amberkleurige rand.",
-      "p2": "Delete of Backspace verwijdert het geselecteerde blok, of het menu nu open is of niet. Escape sluit alleen het menu, de selectie blijft behouden, en de volgende druk op Delete verwijdert het blok. Bij een tabel, lijst of lange tekst vraagt een korte bevestiging om akkoord, net als bij het verwijderen via het menu. Strg+Z haalt het blok terug."
+      "p2": "Delete of Backspace verwijdert het geselecteerde blok, of het menu nu open is of niet. Escape sluit alleen het menu, de selectie blijft behouden en de volgende druk op Delete verwijdert het blok. Dit geldt voor elk blok, ook voor een tabel, een lijst of een lange tekst: er wordt niet om bevestiging gevraagd, net zoals bij het verwijderen via het menu. Strg+Z herstelt het blok weer volledig."
     },
     "where": "In de pagina-editor op de greep links naast een blok klikken."
   },

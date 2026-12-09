@@ -13,7 +13,6 @@ import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '
 
 import { noteMarkerHandle } from './active-block-marker';
 import { BlockActionItems, useRemoveBlock } from './block-actions';
-import { describeBlockRemoval } from './block-removal';
 import { blockSelectionAt, type BlockTarget, currentRangeOf } from './block-target';
 import { NESTED_TARGETS, noteHandleTarget, trackHandleHover } from './handle-hover';
 
@@ -117,7 +116,7 @@ export function BlockHandle({ editor, catalog }: BlockHandleProps) {
    * `Entf` and the backspace key on the open menu delete its block (issue
    * #289), the way they would delete the selection the handle just made if
    * the editor had the focus. The menu closes first; the block goes through
-   * the menu's own deletion, so a table still asks, and `Strg+Z` in the
+   * the menu's own deletion, without a question (#365), and `Strg+Z` in the
    * editor, which has the focus again afterwards, brings it back.
    */
   /**
@@ -133,8 +132,7 @@ export function BlockHandle({ editor, catalog }: BlockHandleProps) {
     if (block === null) return;
     event.preventDefault();
     event.stopPropagation();
-    // A block that asks first leaves the focus to its dialog.
-    focusEditorOnClose.current = describeBlockRemoval(block.node) === null;
+    focusEditorOnClose.current = true;
     changeOpen(false);
     removeBlock(block);
   };

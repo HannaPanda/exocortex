@@ -10012,73 +10012,13 @@
       "source": "e8e5c0c96b4545e7",
       "output": "de7d74ad60cf87cd"
     },
-    "editor.blockRemoval.compound": {
-      "source": "fc4caa0bc8ab8f05",
-      "output": "03f2773bb9abf047"
-    },
     "editor.blockRemoval.table": {
       "source": "b78a797d80ed7aba",
       "output": "57f941b0d6f507a0"
     },
-    "editor.blockRemoval.text": {
-      "source": "675560c3e992caeb",
-      "output": "3c7a24d01fb89185"
-    },
-    "editor.blockRemoval.title.block": {
-      "source": "1b2d88cc73f370cd",
-      "output": "1301634b98e07455"
-    },
-    "editor.blockRemoval.title.blockquote": {
-      "source": "0f3b6a357b97c95b",
-      "output": "3266bd5c097c42d8"
-    },
-    "editor.blockRemoval.title.bulletList": {
-      "source": "a18fa21b0011bcf5",
-      "output": "5096c4d5f8158632"
-    },
-    "editor.blockRemoval.title.callout": {
-      "source": "73f2fce76c1063b7",
-      "output": "823b6420d7eac67f"
-    },
-    "editor.blockRemoval.title.codeBlock": {
-      "source": "5f8759342e3d6d6d",
-      "output": "8583ef965c85ea9c"
-    },
-    "editor.blockRemoval.title.columnList": {
-      "source": "951e70a6d604445d",
-      "output": "9c01d16152e0fec1"
-    },
-    "editor.blockRemoval.title.databaseEmbed": {
-      "source": "e90055b762893453",
-      "output": "3438da5f7fccf6c3"
-    },
-    "editor.blockRemoval.title.details": {
-      "source": "af1a4fb40ce736ab",
-      "output": "2dfaf66c493f421a"
-    },
-    "editor.blockRemoval.title.heading": {
-      "source": "76f6c88f37b8370a",
-      "output": "08216e8c28a28167"
-    },
-    "editor.blockRemoval.title.orderedList": {
-      "source": "cee598287fbf8ae2",
-      "output": "2a528d71e7502ae0"
-    },
-    "editor.blockRemoval.title.paragraph": {
-      "source": "70098bbb27772e31",
-      "output": "5a940dba0c22b05e"
-    },
-    "editor.blockRemoval.title.savedQueryEmbed": {
-      "source": "57b6511072887a29",
-      "output": "fc68a30100c23aef"
-    },
     "editor.blockRemoval.title.table": {
       "source": "10aee3172072fc21",
       "output": "2069dd104be79513"
-    },
-    "editor.blockRemoval.title.taskList": {
-      "source": "a1ec0538cdfe4e44",
-      "output": "f1027f060f7e444c"
     },
     "editor.blockRemoval.undoHint": {
       "source": "9e4fd41dd6340b13",
@@ -14445,8 +14385,8 @@
       "output": "1f6fc7ffa4cf317b"
     },
     "features.block-am-griff-markieren.details.p2": {
-      "source": "b4acd3940a593983",
-      "output": "baf0c20da0bbd2b3"
+      "source": "cd85c1bb0ba6a30e",
+      "output": "bfd50b979d79b49a"
     },
     "features.block-am-griff-markieren.summary": {
       "source": "ff731f9a341833ab",
@@ -39430,73 +39370,13 @@
       "source": "e8e5c0c96b4545e7",
       "output": "7a706eba09b650bb"
     },
-    "editor.blockRemoval.compound": {
-      "source": "fc4caa0bc8ab8f05",
-      "output": "d81f7e8ae0baec89"
-    },
     "editor.blockRemoval.table": {
       "source": "b78a797d80ed7aba",
       "output": "aa57fe760c28dbcf"
     },
-    "editor.blockRemoval.text": {
-      "source": "675560c3e992caeb",
-      "output": "62c2ba72debda798"
-    },
-    "editor.blockRemoval.title.block": {
-      "source": "1b2d88cc73f370cd",
-      "output": "c3d522e2f6f68a3c"
-    },
-    "editor.blockRemoval.title.blockquote": {
-      "source": "0f3b6a357b97c95b",
-      "output": "95b7159018e963ec"
-    },
-    "editor.blockRemoval.title.bulletList": {
-      "source": "a18fa21b0011bcf5",
-      "output": "0cf17b29e1f3a2ae"
-    },
-    "editor.blockRemoval.title.callout": {
-      "source": "73f2fce76c1063b7",
-      "output": "eaada33767207368"
-    },
-    "editor.blockRemoval.title.codeBlock": {
-      "source": "5f8759342e3d6d6d",
-      "output": "4841594ba6c6581f"
-    },
-    "editor.blockRemoval.title.columnList": {
-      "source": "951e70a6d604445d",
-      "output": "eb6f989871a9fa48"
-    },
-    "editor.blockRemoval.title.databaseEmbed": {
-      "source": "e90055b762893453",
-      "output": "74348aa174c668a3"
-    },
-    "editor.blockRemoval.title.details": {
-      "source": "af1a4fb40ce736ab",
-      "output": "6f61ced567a2a21d"
-    },
-    "editor.blockRemoval.title.heading": {
-      "source": "76f6c88f37b8370a",
-      "output": "df6c0a1bd577e17c"
-    },
-    "editor.blockRemoval.title.orderedList": {
-      "source": "cee598287fbf8ae2",
-      "output": "ee893c4c3016b116"
-    },
-    "editor.blockRemoval.title.paragraph": {
-      "source": "70098bbb27772e31",
-      "output": "ed29f011ab0940b7"
-    },
-    "editor.blockRemoval.title.savedQueryEmbed": {
-      "source": "57b6511072887a29",
-      "output": "de0e8418ab028428"
-    },
     "editor.blockRemoval.title.table": {
       "source": "10aee3172072fc21",
       "output": "04d5660928373374"
-    },
-    "editor.blockRemoval.title.taskList": {
-      "source": "a1ec0538cdfe4e44",
-      "output": "2aed98f100f99cc7"
     },
     "editor.blockRemoval.undoHint": {
       "source": "9e4fd41dd6340b13",
@@ -43863,8 +43743,8 @@
       "output": "76b6e9a1260b32a2"
     },
     "features.block-am-griff-markieren.details.p2": {
-      "source": "b4acd3940a593983",
-      "output": "e342ffc1858108fe"
+      "source": "cd85c1bb0ba6a30e",
+      "output": "a7a4d96316a6a8a4"
     },
     "features.block-am-griff-markieren.summary": {
       "source": "ff731f9a341833ab",
@@ -68848,73 +68728,13 @@
       "source": "e8e5c0c96b4545e7",
       "output": "cf14cdfce4b16f2d"
     },
-    "editor.blockRemoval.compound": {
-      "source": "fc4caa0bc8ab8f05",
-      "output": "a50082d06f86d73e"
-    },
     "editor.blockRemoval.table": {
       "source": "b78a797d80ed7aba",
       "output": "f6fd4ee3fb05b354"
     },
-    "editor.blockRemoval.text": {
-      "source": "675560c3e992caeb",
-      "output": "7a7aff142453b3f6"
-    },
-    "editor.blockRemoval.title.block": {
-      "source": "1b2d88cc73f370cd",
-      "output": "e46c2962d7285a02"
-    },
-    "editor.blockRemoval.title.blockquote": {
-      "source": "0f3b6a357b97c95b",
-      "output": "8a1fd74a76c4acd7"
-    },
-    "editor.blockRemoval.title.bulletList": {
-      "source": "a18fa21b0011bcf5",
-      "output": "c2b9d4b955d4adf4"
-    },
-    "editor.blockRemoval.title.callout": {
-      "source": "73f2fce76c1063b7",
-      "output": "a4453685a6e3d03d"
-    },
-    "editor.blockRemoval.title.codeBlock": {
-      "source": "5f8759342e3d6d6d",
-      "output": "f2281217c363049d"
-    },
-    "editor.blockRemoval.title.columnList": {
-      "source": "951e70a6d604445d",
-      "output": "fcdca056b4148445"
-    },
-    "editor.blockRemoval.title.databaseEmbed": {
-      "source": "e90055b762893453",
-      "output": "809afc99b6c1d360"
-    },
-    "editor.blockRemoval.title.details": {
-      "source": "af1a4fb40ce736ab",
-      "output": "5260d0af727ff751"
-    },
-    "editor.blockRemoval.title.heading": {
-      "source": "76f6c88f37b8370a",
-      "output": "aff2e8998336795d"
-    },
-    "editor.blockRemoval.title.orderedList": {
-      "source": "cee598287fbf8ae2",
-      "output": "0aad582da2c2bafa"
-    },
-    "editor.blockRemoval.title.paragraph": {
-      "source": "70098bbb27772e31",
-      "output": "ec16f563e2752223"
-    },
-    "editor.blockRemoval.title.savedQueryEmbed": {
-      "source": "57b6511072887a29",
-      "output": "b82f0ca6fc12972c"
-    },
     "editor.blockRemoval.title.table": {
       "source": "10aee3172072fc21",
       "output": "5958ce5c7b2fed12"
-    },
-    "editor.blockRemoval.title.taskList": {
-      "source": "a1ec0538cdfe4e44",
-      "output": "8f5f51d61c588d44"
     },
     "editor.blockRemoval.undoHint": {
       "source": "9e4fd41dd6340b13",
@@ -73281,8 +73101,8 @@
       "output": "1369b7e35ac98c18"
     },
     "features.block-am-griff-markieren.details.p2": {
-      "source": "b4acd3940a593983",
-      "output": "03e73527ba4674be"
+      "source": "cd85c1bb0ba6a30e",
+      "output": "0b3832f48e276a1f"
     },
     "features.block-am-griff-markieren.summary": {
       "source": "ff731f9a341833ab",
@@ -98266,73 +98086,13 @@
       "source": "e8e5c0c96b4545e7",
       "output": "5379854ee0c98b6b"
     },
-    "editor.blockRemoval.compound": {
-      "source": "fc4caa0bc8ab8f05",
-      "output": "c41f4f753e575e4c"
-    },
     "editor.blockRemoval.table": {
       "source": "b78a797d80ed7aba",
       "output": "a138a555aba441cd"
     },
-    "editor.blockRemoval.text": {
-      "source": "675560c3e992caeb",
-      "output": "ffe8a7c861ff2afa"
-    },
-    "editor.blockRemoval.title.block": {
-      "source": "1b2d88cc73f370cd",
-      "output": "1dfe47c45d3404e1"
-    },
-    "editor.blockRemoval.title.blockquote": {
-      "source": "0f3b6a357b97c95b",
-      "output": "d302a2690e55741d"
-    },
-    "editor.blockRemoval.title.bulletList": {
-      "source": "a18fa21b0011bcf5",
-      "output": "1be94aaf28ee3e56"
-    },
-    "editor.blockRemoval.title.callout": {
-      "source": "73f2fce76c1063b7",
-      "output": "a660bbe14771eab9"
-    },
-    "editor.blockRemoval.title.codeBlock": {
-      "source": "5f8759342e3d6d6d",
-      "output": "11be05b96a9a5b3e"
-    },
-    "editor.blockRemoval.title.columnList": {
-      "source": "951e70a6d604445d",
-      "output": "f3ee83881ba9e96a"
-    },
-    "editor.blockRemoval.title.databaseEmbed": {
-      "source": "e90055b762893453",
-      "output": "b3e8bda9ed121404"
-    },
-    "editor.blockRemoval.title.details": {
-      "source": "af1a4fb40ce736ab",
-      "output": "1ce9b99cb763a507"
-    },
-    "editor.blockRemoval.title.heading": {
-      "source": "76f6c88f37b8370a",
-      "output": "d15a8ae8b9421c86"
-    },
-    "editor.blockRemoval.title.orderedList": {
-      "source": "cee598287fbf8ae2",
-      "output": "270a7e17e978a2fd"
-    },
-    "editor.blockRemoval.title.paragraph": {
-      "source": "70098bbb27772e31",
-      "output": "6a895f1295c0e8a0"
-    },
-    "editor.blockRemoval.title.savedQueryEmbed": {
-      "source": "57b6511072887a29",
-      "output": "a880d234c308f215"
-    },
     "editor.blockRemoval.title.table": {
       "source": "10aee3172072fc21",
       "output": "7ec89ccc55b54631"
-    },
-    "editor.blockRemoval.title.taskList": {
-      "source": "a1ec0538cdfe4e44",
-      "output": "9e455a7591f33bb5"
     },
     "editor.blockRemoval.undoHint": {
       "source": "9e4fd41dd6340b13",
@@ -102699,8 +102459,8 @@
       "output": "2fda9bd7c6501f16"
     },
     "features.block-am-griff-markieren.details.p2": {
-      "source": "b4acd3940a593983",
-      "output": "ce9c854fe61e1a89"
+      "source": "cd85c1bb0ba6a30e",
+      "output": "b6dc18133b7ec36c"
     },
     "features.block-am-griff-markieren.summary": {
       "source": "ff731f9a341833ab",
@@ -127684,73 +127444,13 @@
       "source": "e8e5c0c96b4545e7",
       "output": "c87b86d7bc204d10"
     },
-    "editor.blockRemoval.compound": {
-      "source": "fc4caa0bc8ab8f05",
-      "output": "3e1612ab8fd5f33a"
-    },
     "editor.blockRemoval.table": {
       "source": "b78a797d80ed7aba",
       "output": "bfa08da42aba2478"
     },
-    "editor.blockRemoval.text": {
-      "source": "675560c3e992caeb",
-      "output": "ab8d82cd0cb29d9d"
-    },
-    "editor.blockRemoval.title.block": {
-      "source": "1b2d88cc73f370cd",
-      "output": "ae9db3a571ea5b3a"
-    },
-    "editor.blockRemoval.title.blockquote": {
-      "source": "0f3b6a357b97c95b",
-      "output": "58f53382d84b4fe3"
-    },
-    "editor.blockRemoval.title.bulletList": {
-      "source": "a18fa21b0011bcf5",
-      "output": "24118b33833929fe"
-    },
-    "editor.blockRemoval.title.callout": {
-      "source": "73f2fce76c1063b7",
-      "output": "18006a8694076eb0"
-    },
-    "editor.blockRemoval.title.codeBlock": {
-      "source": "5f8759342e3d6d6d",
-      "output": "79d8a6c9012e601c"
-    },
-    "editor.blockRemoval.title.columnList": {
-      "source": "951e70a6d604445d",
-      "output": "168480194497faf6"
-    },
-    "editor.blockRemoval.title.databaseEmbed": {
-      "source": "e90055b762893453",
-      "output": "01cf45e4584f706f"
-    },
-    "editor.blockRemoval.title.details": {
-      "source": "af1a4fb40ce736ab",
-      "output": "624375af6cd95590"
-    },
-    "editor.blockRemoval.title.heading": {
-      "source": "76f6c88f37b8370a",
-      "output": "789b4a7c01af1cd8"
-    },
-    "editor.blockRemoval.title.orderedList": {
-      "source": "cee598287fbf8ae2",
-      "output": "4d2acf24092a80dd"
-    },
-    "editor.blockRemoval.title.paragraph": {
-      "source": "70098bbb27772e31",
-      "output": "5de138ed60443267"
-    },
-    "editor.blockRemoval.title.savedQueryEmbed": {
-      "source": "57b6511072887a29",
-      "output": "ec1edf44fea25898"
-    },
     "editor.blockRemoval.title.table": {
       "source": "10aee3172072fc21",
       "output": "89f6bb52623c49f0"
-    },
-    "editor.blockRemoval.title.taskList": {
-      "source": "a1ec0538cdfe4e44",
-      "output": "4fb507afc90bfdc3"
     },
     "editor.blockRemoval.undoHint": {
       "source": "9e4fd41dd6340b13",
@@ -132117,8 +131817,8 @@
       "output": "63efdbc329e8871a"
     },
     "features.block-am-griff-markieren.details.p2": {
-      "source": "b4acd3940a593983",
-      "output": "05f4800684faa08f"
+      "source": "cd85c1bb0ba6a30e",
+      "output": "1e0094370ebfd98d"
     },
     "features.block-am-griff-markieren.summary": {
       "source": "ff731f9a341833ab",
@@ -157102,73 +156802,13 @@
       "source": "e8e5c0c96b4545e7",
       "output": "9591d1e135d9d6b6"
     },
-    "editor.blockRemoval.compound": {
-      "source": "fc4caa0bc8ab8f05",
-      "output": "7ab9336d3fa88734"
-    },
     "editor.blockRemoval.table": {
       "source": "b78a797d80ed7aba",
       "output": "be790125ebaffbaf"
     },
-    "editor.blockRemoval.text": {
-      "source": "675560c3e992caeb",
-      "output": "99a02013bcda48de"
-    },
-    "editor.blockRemoval.title.block": {
-      "source": "1b2d88cc73f370cd",
-      "output": "6cea800aef8fa67e"
-    },
-    "editor.blockRemoval.title.blockquote": {
-      "source": "0f3b6a357b97c95b",
-      "output": "9dc35ecc4aab938d"
-    },
-    "editor.blockRemoval.title.bulletList": {
-      "source": "a18fa21b0011bcf5",
-      "output": "80db73937f1356fc"
-    },
-    "editor.blockRemoval.title.callout": {
-      "source": "73f2fce76c1063b7",
-      "output": "35c07969d18d7f88"
-    },
-    "editor.blockRemoval.title.codeBlock": {
-      "source": "5f8759342e3d6d6d",
-      "output": "4576192337e35457"
-    },
-    "editor.blockRemoval.title.columnList": {
-      "source": "951e70a6d604445d",
-      "output": "bae1b940bb47cef5"
-    },
-    "editor.blockRemoval.title.databaseEmbed": {
-      "source": "e90055b762893453",
-      "output": "683c3d0bf80efe08"
-    },
-    "editor.blockRemoval.title.details": {
-      "source": "af1a4fb40ce736ab",
-      "output": "10403851fc4a8537"
-    },
-    "editor.blockRemoval.title.heading": {
-      "source": "76f6c88f37b8370a",
-      "output": "717e4bc2062e7847"
-    },
-    "editor.blockRemoval.title.orderedList": {
-      "source": "cee598287fbf8ae2",
-      "output": "ff3e8da7b2750451"
-    },
-    "editor.blockRemoval.title.paragraph": {
-      "source": "70098bbb27772e31",
-      "output": "1f44be722fd9db07"
-    },
-    "editor.blockRemoval.title.savedQueryEmbed": {
-      "source": "57b6511072887a29",
-      "output": "4066c9f90851f020"
-    },
     "editor.blockRemoval.title.table": {
       "source": "10aee3172072fc21",
       "output": "ece316a64f8f081c"
-    },
-    "editor.blockRemoval.title.taskList": {
-      "source": "a1ec0538cdfe4e44",
-      "output": "461915e7863ff72f"
     },
     "editor.blockRemoval.undoHint": {
       "source": "9e4fd41dd6340b13",
@@ -161535,8 +161175,8 @@
       "output": "44da265e2363cd40"
     },
     "features.block-am-griff-markieren.details.p2": {
-      "source": "b4acd3940a593983",
-      "output": "6b10fe248475cfcb"
+      "source": "cd85c1bb0ba6a30e",
+      "output": "bbb6c9434158e607"
     },
     "features.block-am-griff-markieren.summary": {
       "source": "ff731f9a341833ab",
@@ -186520,73 +186160,13 @@
       "source": "e8e5c0c96b4545e7",
       "output": "a0794bbb999496f8"
     },
-    "editor.blockRemoval.compound": {
-      "source": "fc4caa0bc8ab8f05",
-      "output": "f8aba7f48536f83b"
-    },
     "editor.blockRemoval.table": {
       "source": "b78a797d80ed7aba",
       "output": "03c67326990a955b"
     },
-    "editor.blockRemoval.text": {
-      "source": "675560c3e992caeb",
-      "output": "5063ab31e50ff15e"
-    },
-    "editor.blockRemoval.title.block": {
-      "source": "1b2d88cc73f370cd",
-      "output": "75f12bacff267d3b"
-    },
-    "editor.blockRemoval.title.blockquote": {
-      "source": "0f3b6a357b97c95b",
-      "output": "76bf6d25466b8649"
-    },
-    "editor.blockRemoval.title.bulletList": {
-      "source": "a18fa21b0011bcf5",
-      "output": "8aecd4bb3bcb5296"
-    },
-    "editor.blockRemoval.title.callout": {
-      "source": "73f2fce76c1063b7",
-      "output": "ceb3501d859557cb"
-    },
-    "editor.blockRemoval.title.codeBlock": {
-      "source": "5f8759342e3d6d6d",
-      "output": "bfab3f7456c877fe"
-    },
-    "editor.blockRemoval.title.columnList": {
-      "source": "951e70a6d604445d",
-      "output": "0d6166d25b990004"
-    },
-    "editor.blockRemoval.title.databaseEmbed": {
-      "source": "e90055b762893453",
-      "output": "ff9863d524b49f3e"
-    },
-    "editor.blockRemoval.title.details": {
-      "source": "af1a4fb40ce736ab",
-      "output": "9b7dd1178cf57681"
-    },
-    "editor.blockRemoval.title.heading": {
-      "source": "76f6c88f37b8370a",
-      "output": "56baa38a4f0906cb"
-    },
-    "editor.blockRemoval.title.orderedList": {
-      "source": "cee598287fbf8ae2",
-      "output": "f343da7eb6e75d2f"
-    },
-    "editor.blockRemoval.title.paragraph": {
-      "source": "70098bbb27772e31",
-      "output": "12b64860103bf818"
-    },
-    "editor.blockRemoval.title.savedQueryEmbed": {
-      "source": "57b6511072887a29",
-      "output": "491acc4914a39f49"
-    },
     "editor.blockRemoval.title.table": {
       "source": "10aee3172072fc21",
       "output": "12c429cb34f10b22"
-    },
-    "editor.blockRemoval.title.taskList": {
-      "source": "a1ec0538cdfe4e44",
-      "output": "1caf747f31498e85"
     },
     "editor.blockRemoval.undoHint": {
       "source": "9e4fd41dd6340b13",
@@ -190953,8 +190533,8 @@
       "output": "f15e014fcc558509"
     },
     "features.block-am-griff-markieren.details.p2": {
-      "source": "b4acd3940a593983",
-      "output": "fb2fa91f72a2dc2e"
+      "source": "cd85c1bb0ba6a30e",
+      "output": "8c476b1204dad18b"
     },
     "features.block-am-griff-markieren.summary": {
       "source": "ff731f9a341833ab",

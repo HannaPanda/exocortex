@@ -162,24 +162,9 @@
   },
   "blockRemoval": {
     "title": {
-      "table": "Eliminare la tabella?",
-      "codeBlock": "Eliminare il blocco di codice?",
-      "blockquote": "Eliminare la citazione?",
-      "bulletList": "Eliminare l’elenco puntato?",
-      "orderedList": "Eliminare l’elenco numerato?",
-      "taskList": "Eliminare l’elenco delle attività?",
-      "details": "Eliminare il blocco comprimibile?",
-      "callout": "Eliminare l’avviso?",
-      "columnList": "Eliminare il layout a colonne?",
-      "databaseEmbed": "Eliminare il database incorporato?",
-      "savedQueryEmbed": "Eliminare il blocco query?",
-      "paragraph": "Eliminare il paragrafo?",
-      "heading": "Eliminare l’intestazione?",
-      "block": "Eliminare il blocco?"
+      "table": "Eliminare la tabella?"
     },
     "table": "La tabella con {rows, plural, one {# riga} many {# righe} other {# righe}} e {columns, plural, one {# colonna} many {# colonne} other {# colonne}} verrà rimossa con tutto il suo contenuto.",
-    "compound": "Il blocco verrà rimosso con tutto il suo contenuto.",
-    "text": "{count, plural, one {Verrà rimosso # carattere.} many {Verranno rimossi # caratteri.} other {Verranno rimossi # caratteri.}}",
     "undoHint": "Con Ctrl+Z puoi annullare l’eliminazione."
   },
   "destructiveConfirm": {

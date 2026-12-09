@@ -36,10 +36,8 @@ import {
   DropdownMenuSubTrigger,
 } from '@exocortex/ui';
 
-import { describeBlockRemoval, useBlockRemovalWarning } from './block-removal';
 import { type BlockTarget, currentRangeOf, deleteBlockRange } from './block-target';
 import { ColorItems } from './color-menu';
-import { useDestructiveConfirm } from './destructive-confirm';
 import { TurnIntoItems } from './turn-into-menu';
 
 const SORT_ICONS: Record<ListSortOrder, typeof ArrowDownAZIcon> = {
@@ -67,33 +65,22 @@ export function blockTargetFromSelection(editor: Editor): BlockTarget | null {
 }
 
 /**
- * Deletes a block, with a question in front of the blocks that are worth one.
+ * Deletes a block straight away, whatever it holds.
  *
- * `describeBlockRemoval` decides which those are; a short paragraph is deleted
- * straight away, because a dialog on every block is a dialog nobody reads
- * (issue #91). The menu's item and the `Entf` key on the open menu (issue
- * #289) both delete through here, so the key asks exactly where the item does.
- * The block is looked up again by its id each time: the dialog was open for as
- * long as it took to read, and a collaborator may have moved it meanwhile.
+ * The menu's item, the selection toolbar's and the `Entf` key on the open menu
+ * (issue #289) all delete through here. Choosing the block was the decision,
+ * so no dialog stands in front of it any more (issue #365): the deletion is
+ * one ordinary undo step, and `Strg+Z` brings the block back with its content
+ * and its block id. The block is looked up again by its id, since a
+ * collaborator may have moved it while the menu was open.
  */
 export function useRemoveBlock(editor: Editor): (block: BlockTarget) => void {
-  const confirmDestructive = useDestructiveConfirm();
-  const removalWarning = useBlockRemovalWarning();
   return React.useCallback(
     (block: BlockTarget): void => {
-      const removal = describeBlockRemoval(block.node);
-      if (removal === null) {
-        const range = currentRangeOf(editor, block);
-        if (range !== null) deleteBlockRange(editor, range);
-        return;
-      }
-      void confirmDestructive(removalWarning(removal)).then((confirmed) => {
-        if (!confirmed) return;
-        const range = currentRangeOf(editor, block);
-        if (range !== null) deleteBlockRange(editor, range);
-      });
+      const range = currentRangeOf(editor, block);
+      if (range !== null) deleteBlockRange(editor, range);
     },
-    [editor, confirmDestructive, removalWarning],
+    [editor],
   );
 }
 

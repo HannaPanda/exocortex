@@ -162,24 +162,9 @@
   },
   "blockRemoval": {
     "title": {
-      "table": "Excluir tabela?",
-      "codeBlock": "Excluir bloco de código?",
-      "blockquote": "Excluir citação?",
-      "bulletList": "Excluir lista com marcadores?",
-      "orderedList": "Excluir lista numerada?",
-      "taskList": "Excluir lista de tarefas?",
-      "details": "Excluir bloco retrátil?",
-      "callout": "Excluir destaque?",
-      "columnList": "Excluir layout de colunas?",
-      "databaseEmbed": "Excluir banco de dados incorporado?",
-      "savedQueryEmbed": "Excluir bloco de consulta?",
-      "paragraph": "Excluir parágrafo?",
-      "heading": "Excluir título?",
-      "block": "Excluir bloco?"
+      "table": "Excluir tabela?"
     },
     "table": "A tabela com {rows, plural, one {# linha} many {# linhas} other {# linhas}} e {columns, plural, one {# coluna} many {# colunas} other {# colunas}} será removida com todo o seu conteúdo.",
-    "compound": "O bloco será removido com todo o seu conteúdo.",
-    "text": "{count, plural, one {# caractere será removido} many {# caracteres serão removidos} other {# caracteres serão removidos}}.",
     "undoHint": "Você pode desfazer a exclusão com Ctrl+Z."
   },
   "destructiveConfirm": {

@@ -162,24 +162,9 @@
   },
   "blockRemoval": {
     "title": {
-      "table": "Tabelle löschen?",
-      "codeBlock": "Codeblock löschen?",
-      "blockquote": "Zitat löschen?",
-      "bulletList": "Liste löschen?",
-      "orderedList": "Nummerierte Liste löschen?",
-      "taskList": "Aufgabenliste löschen?",
-      "details": "Umschaltblock löschen?",
-      "callout": "Hinweis löschen?",
-      "columnList": "Spaltenlayout löschen?",
-      "databaseEmbed": "Eingebettete Datenbank löschen?",
-      "savedQueryEmbed": "Abfrageblock löschen?",
-      "paragraph": "Absatz löschen?",
-      "heading": "Überschrift löschen?",
-      "block": "Block löschen?"
+      "table": "Tabelle löschen?"
     },
     "table": "Die Tabelle mit {rows, plural, one {# Zeile} other {# Zeilen}} und {columns, plural, one {# Spalte} other {# Spalten}} wird mit ihrem gesamten Inhalt entfernt.",
-    "compound": "Der Block wird mit seinem gesamten Inhalt entfernt.",
-    "text": "{count, plural, one {# Zeichen wird} other {# Zeichen werden}} entfernt.",
     "undoHint": "Mit Strg+Z lässt sich das Löschen rückgängig machen."
   },
   "destructiveConfirm": {

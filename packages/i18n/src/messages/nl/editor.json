@@ -162,24 +162,9 @@
   },
   "blockRemoval": {
     "title": {
-      "table": "Tabel verwijderen?",
-      "codeBlock": "Codeblok verwijderen?",
-      "blockquote": "Citaat verwijderen?",
-      "bulletList": "Lijst verwijderen?",
-      "orderedList": "Genummerde lijst verwijderen?",
-      "taskList": "Takenlijst verwijderen?",
-      "details": "Inklapbaar blok verwijderen?",
-      "callout": "Callout verwijderen?",
-      "columnList": "Kolommenindeling verwijderen?",
-      "databaseEmbed": "Ingesloten database verwijderen?",
-      "savedQueryEmbed": "Zoekopdrachtblok verwijderen?",
-      "paragraph": "Alinea verwijderen?",
-      "heading": "Kop verwijderen?",
-      "block": "Blok verwijderen?"
+      "table": "Tabel verwijderen?"
     },
     "table": "De tabel met {rows, plural, one {# rij} other {# rijen}} en {columns, plural, one {# kolom} other {# kolommen}} wordt met de volledige inhoud verwijderd.",
-    "compound": "Het blok wordt met de volledige inhoud verwijderd.",
-    "text": "{count, plural, one {# teken wordt} other {# tekens worden}} verwijderd.",
     "undoHint": "Met Ctrl+Z kun je het verwijderen ongedaan maken."
   },
   "destructiveConfirm": {

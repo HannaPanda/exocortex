@@ -162,24 +162,9 @@
   },
   "blockRemoval": {
     "title": {
-      "table": "Delete table?",
-      "codeBlock": "Delete code block?",
-      "blockquote": "Delete quote?",
-      "bulletList": "Delete list?",
-      "orderedList": "Delete numbered list?",
-      "taskList": "Delete task list?",
-      "details": "Delete toggle block?",
-      "callout": "Delete callout?",
-      "columnList": "Delete column layout?",
-      "databaseEmbed": "Delete embedded database?",
-      "savedQueryEmbed": "Delete query block?",
-      "paragraph": "Delete paragraph?",
-      "heading": "Delete heading?",
-      "block": "Delete block?"
+      "table": "Delete table?"
     },
     "table": "The table with {rows, plural, one {# row} other {# rows}} and {columns, plural, one {# column} other {# columns}} will be removed along with all of its content.",
-    "compound": "The block will be removed along with all of its content.",
-    "text": "{count, plural, one {# character will be} other {# characters will be}} removed.",
     "undoHint": "You can undo the deletion with Ctrl+Z."
   },
   "destructiveConfirm": {

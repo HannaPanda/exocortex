@@ -162,24 +162,9 @@
   },
   "blockRemoval": {
     "title": {
-      "table": "Usunąć tabelę?",
-      "codeBlock": "Usunąć blok kodu?",
-      "blockquote": "Usunąć cytat?",
-      "bulletList": "Usunąć listę?",
-      "orderedList": "Usunąć listę numerowaną?",
-      "taskList": "Usunąć listę zadań?",
-      "details": "Usunąć blok zwijany?",
-      "callout": "Usunąć wyróżnienie?",
-      "columnList": "Usunąć układ kolumn?",
-      "databaseEmbed": "Usunąć osadzoną bazę danych?",
-      "savedQueryEmbed": "Usunąć blok zapytania?",
-      "paragraph": "Usunąć akapit?",
-      "heading": "Usunąć nagłówek?",
-      "block": "Usunąć blok?"
+      "table": "Usunąć tabelę?"
     },
     "table": "Tabela z {rows, plural, one {# wierszem} few {# wierszami} many {# wierszami} other {# wierszami}} i {columns, plural, one {# kolumną} few {# kolumnami} many {# kolumnami} other {# kolumnami}} zostanie usunięta wraz z całą zawartością.",
-    "compound": "Blok zostanie usunięty wraz z całą zawartością.",
-    "text": "{count, plural, one {# znak zostanie usunięty} few {# znaki zostaną usunięte} many {# znaków zostanie usuniętych} other {# znaku zostanie usuniętych}}.",
     "undoHint": "Usunięcie można cofnąć za pomocą Ctrl+Z."
   },
   "destructiveConfirm": {
