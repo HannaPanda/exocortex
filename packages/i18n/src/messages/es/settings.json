@@ -153,6 +153,8 @@
     "activeBlockSpanLine": "Línea con el cursor",
     "activeBlockSpanBlockHint": "La línea tiene la misma altura que todo el párrafo, el encabezado o el elemento de lista en el que estás escribiendo. En un bloque de código, solo aparece junto a la línea de código.",
     "activeBlockSpanLineHint": "La línea solo aparece junto a la línea donde está el cursor, incluso en medio de un párrafo largo. Se va moviendo a medida que escribes o cuando el texto cambia de línea.",
+    "symbolShortcutsLabel": "Convertir atajos en símbolos",
+    "symbolShortcutsHint": "Si escribes (/), se convertirá en ✅ en cuanto cierres el paréntesis, como en Jira. Pulsar Ctrl + Z justo después recupera los paréntesis. En el código o justo detrás de una palabra, como f(x), se mantiene el texto original.",
     "activeBlockSpanOffHint": "Solo tiene efecto si la marca del margen está activada.",
     "codeHeading": "Bloques de código",
     "codeLineNumbersLegend": "Números de línea",

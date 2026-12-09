@@ -280,6 +280,17 @@
     },
     "where": "Dans l’éditeur, dans le titre de la page et dans le chat IA. À configurer sous Paramètres, Éditeur, ou dans la palette de commandes."
   },
+  "kurzzeichen-in-symbole": {
+    "title": "Les raccourcis comme (/) deviennent des symboles",
+    "summary": "Si tu tapes (/) dans le texte d’une page, cela devient ✅ dès que la parenthèse est fermée, comme dans Jira. Strg + Z juste après rétablit les parenthèses. Tu peux désactiver cela sous Paramètres → Éditeur.",
+    "details": {
+      "p1": "L’éditeur reconnaît ces raccourcis : (/) ✅, (x) ❌, (i) ℹ️, (?) ❓, (+) ➕, (-) ➖, (y) 👍, (n) 👎, (!) ⚠️, (*) ⭐, (on) 💡 et (flag) 🚩. Ils ne fonctionnent qu’en minuscules, donc (X) reste inchangé.",
+      "p2": "Seul ce que tu tapes au clavier est converti. Ce que tu colles, ce qu’écrit un agent et tout ce qui se trouve dans un bloc de code ou du code en ligne reste tel quel. De même, un raccourci placé directement après un mot ou un chiffre n’est pas modifié, afin que f(x) reste une fonction. Si tu voulais conserver les parenthèses, appuie tout de suite après sur Strg + Z (ou sur la touche Retour arrière).",
+      "p3": "Rien n’est converti dans le champ de saisie du chat IA : ce que tu y écris est lu par un modèle, qui comprend (x) tout aussi bien que ❌.",
+      "p4": "Si tu écris souvent des énumérations comme (i), (ii) ou des formules avec (x), désactive cette option sous Paramètres → Éditeur, ou avec Strg + K (« Ne plus convertir les raccourcis en symboles »). Ce choix est lié à ton compte et s’applique sur tous tes appareils. Les agents le lisent et le modifient via exo_me_preferences et exo_me_preferences_set, sous la clé symbolShortcuts (true ou false)."
+    },
+    "where": "Dans l’éditeur pendant la frappe. À désactiver sous Paramètres, Éditeur, ou dans la palette de commandes."
+  },
   "zeilennummern-im-codeblock": {
     "title": "Numéros de ligne dans les blocs de code",
     "summary": "Lorsque tu survoles un bloc de code avec la souris, de discrets numéros de ligne s’affichent à gauche. Tu peux ainsi parler de la « ligne 12 » sans avoir à compter. Dans Paramètres → Éditeur, tu peux choisir de les afficher en permanence ou de les désactiver.",

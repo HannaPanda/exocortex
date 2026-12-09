@@ -280,6 +280,17 @@
     },
     "where": "W edytorze, w tytule strony i na czacie SI. Konfiguracja w Ustawienia, Edytor lub w palecie poleceń."
   },
+  "kurzzeichen-in-symbole": {
+    "title": "Skróty takie jak (/) zamieniają się w symbole",
+    "summary": "Gdy wpiszesz (/) w tekście strony, po zamknięciu nawiasu pojawi się ✅, zupełnie jak w Jira. Wciśnięcie Strg + Z zaraz potem przywraca nawiasy. Możesz to wyłączyć w Ustawienia → Edytor.",
+    "details": {
+      "p1": "Edytor rozpoznaje następujące skróty: (/) ✅, (x) ❌, (i) ℹ️, (?) ❓, (+) ➕, (-) ➖, (y) 👍, (n) 👎, (!) ⚠️, (*) ⭐, (on) 💡 oraz (flag) 🚩. Działają tylko pisane małymi literami, więc (X) pozostanie bez zmian.",
+      "p2": "Zamianie podlega tylko to, co wpisujesz z klawiatury. Tekst wklejany, pisany przez agenta oraz wszystko wewnątrz bloku kodu lub w kodzie śródwierszowym pozostaje bez zmian. Skrót wpisany bezpośrednio po słowie lub liczbie również nie ulegnie zamianie, dzięki czemu f(x) pozostaje funkcją. Jeśli chcesz zachować nawiasy, naciśnij od razu Strg + Z (lub klawisz Backspace).",
+      "p3": "W polu wprowadzania czatu SI nic nie jest zamieniane: to, co tam piszesz, czyta model, a on rozumie (x) równie dobrze jak ❌.",
+      "p4": "Jeśli często tworzysz wyliczenia takie jak (i), (ii) lub formuły z (x), wyłącz tę opcję w Ustawienia → Edytor albo za pomocą Strg + K („Nie zamieniaj skrótów w symbole”). Ustawienie jest przypisane do twojego konta i obowiązuje na każdym urządzeniu. Agenci odczytują je i ustawiają za pomocą exo_me_preferences oraz exo_me_preferences_set jako symbolShortcuts (true lub false)."
+    },
+    "where": "W edytorze podczas pisania. Do wyłączenia w Ustawienia, Edytor lub w palecie poleceń."
+  },
   "zeilennummern-im-codeblock": {
     "title": "Numery wierszy w bloku kodu",
     "summary": "Gdy najedziesz kursorem myszy na blok kodu, po lewej stronie pojawią się wyblakłe numery wierszy. Dzięki temu możesz odwołać się do „wiersza 12” bez liczenia. W sekcji Ustawienia → Edytor możesz ustawić ich wyświetlanie na zawsze lub całkowicie je wyłączyć.",

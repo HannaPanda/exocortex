@@ -153,6 +153,8 @@
     "activeBlockSpanLine": "Riga con il cursore",
     "activeBlockSpanBlockHint": "La linea copre l’intera altezza del paragrafo, del titolo o del punto elenco in cui scrivi. In un blocco di codice compare solo accanto alla riga di codice.",
     "activeBlockSpanLineHint": "La linea compare solo accanto alla riga in cui si trova il cursore, anche nel mezzo di un lungo paragrafo. Si sposta mentre digiti o quando il testo va a capo.",
+    "symbolShortcutsLabel": "Converti scorciatoie di caratteri in simboli",
+    "symbolShortcutsHint": "Se digiti (/), diventa ✅ non appena chiudi la parentesi, proprio come in Jira. Premendo Ctrl + Z subito dopo si ripristinano le parentesi. Nel codice e subito dopo una parola, come f(x), non cambia nulla.",
     "activeBlockSpanOffHint": "Ha effetto solo se l’indicatore a margine è attivo.",
     "codeHeading": "Blocchi di codice",
     "codeLineNumbersLegend": "Numeri di riga",

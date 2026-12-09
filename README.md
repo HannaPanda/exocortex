@@ -86,6 +86,9 @@ architecture decision behind it, so the details are one search away.
   switchable per account and told the language the person writes in (the
   interface language unless chosen); nothing is checked or sent by eXocortex
   itself (issue #294)
+- short codes typed in a page, `(/)`, `(x)`, `(i)` and the rest of Jira's,
+  become symbols as the bracket closes; Strg + Z right after brings them
+  back, never in code, switchable per account (issue #380)
 - pale line numbers beside a page's code blocks, off, on hover (default) or
   always per account; drawn by the editor, never copied, exported or stored
   (issue #321)

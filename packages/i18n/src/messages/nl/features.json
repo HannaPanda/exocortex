@@ -280,6 +280,17 @@
     },
     "where": "In de editor, in de paginatitel en in de AI-chat. Aan te passen via Instellingen, Editor of in het opdrachtpalet."
   },
+  "kurzzeichen-in-symbole": {
+    "title": "Afkortingen zoals (/) worden symbolen",
+    "summary": "Typ je in de tekst van een pagina (/), dan verschijnt daar ✅ zodra het haakje sluit, net als in Jira. Ctrl + Z direct daarna brengt de haakjes terug. Onder Instellingen → Editor schakel je het uit.",
+    "details": {
+      "p1": "Deze afkortingen kent de editor: (/) ✅, (x) ❌, (i) ℹ️, (?) ❓, (+) ➕, (-) ➖, (y) 👍, (n) 👎, (!) ⚠️, (*) ⭐, (on) 💡 en (flag) 🚩. Ze werken alleen met kleine letters, dus (X) blijft gewoon staan.",
+      "p2": "Alleen wat je zelf typt, wordt omgezet. Wat je plakt, wat een agent schrijft en alles in een codeblok of in inline-code blijft zoals het is. Een afkorting direct achter een woord of getal blijft dat ook, zodat f(x) een functie blijft. Wilde je de haakjes behouden, druk dan meteen daarna op Ctrl + Z (of Backspace).",
+      "p3": "In het invoerveld van de AI-chat wordt niets omgezet: wat je daar typt, leest een model, en dat begrijpt (x) net zo goed als ❌.",
+      "p4": "Schrijf je vaak opsommingen zoals (i), (ii) of formules met (x), schakel het dan uit onder Instellingen → Editor, of met Ctrl + K („Afkortingen niet meer omzetten naar symbolen”). Deze keuze hoort bij je account en geldt op elk apparaat. Agenten lezen en wijzigen dit via exo_me_preferences en exo_me_preferences_set, als symbolShortcuts (true of false)."
+    },
+    "where": "In de editor tijdens het typen. Uitschakelen onder Instellingen, Editor, of in het opdrachtpalet."
+  },
   "zeilennummern-im-codeblock": {
     "title": "Regelnummers in codeblok",
     "summary": "Beweeg je met de muis over een codeblok, dan verschijnen links subtiele regelnummers. Zo kun je over „regel 12” praten zonder te hoeven tellen. Onder Instellingen → Editor stel je ze in op altijd of schakel je ze uit.",

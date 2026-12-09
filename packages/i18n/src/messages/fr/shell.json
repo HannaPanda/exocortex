@@ -294,6 +294,12 @@
       "hint": "S’applique à ton compte",
       "keywords": "orthographe vérification correction fautes souligner dictionnaire spellcheck orthographique souligné rouge coquilles"
     },
+    "symbolShortcuts": {
+      "on": "Convertir les raccourcis en symboles",
+      "off": "Ne plus convertir les raccourcis en symboles",
+      "hint": "S’applique à ton compte",
+      "keywords": "raccourcis symboles emoji émoticône smiley jira parenthèses coche croix pouce remplacer autocorrection conversion automatique convertir"
+    },
     "timeFormat": {
       "auto": "Format d’heure selon la langue ({example})",
       "h24": "Format d’heure sur 24 heures ({example})",
@@ -482,7 +488,7 @@
       },
       "editor": {
         "label": "Paramètres de l’éditeur",
-        "keywords": "éditeur paramètres plan table des matières épingler superposition transparence transparent esquiver déplier survol échelle curseur sélection marge trait bloc actif orthographe vérification orthographique dictionnaire faute langue spellcheck type d’appareil bureau mobile portable présence avatar confidentialité bloc de code code numéros de ligne"
+        "keywords": "éditeur paramètres plan table des matières épingler superposition transparence transparent esquiver déplier survol échelle curseur sélection bordure trait bloc actif orthographe correction orthographique dictionnaire coquille langue spellcheck type d’appareil bureau mobile téléphone présence avatar confidentialité bloc de code code numéros de ligne raccourcis symboles emoji parenthèses jira"
       },
       "appearance": {
         "label": "Régler l’apparence",

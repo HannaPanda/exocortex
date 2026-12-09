@@ -153,6 +153,8 @@
     "activeBlockSpanLine": "Line with the cursor",
     "activeBlockSpanBlockHint": "The bar spans the full height of the paragraph, heading, or list item you’re typing in. In a code block, it only appears beside the code line.",
     "activeBlockSpanLineHint": "The bar only appears beside the line where the cursor currently is, even in the middle of a long paragraph. It moves along as you type or text wraps.",
+    "symbolShortcutsLabel": "Convert shortcodes to symbols",
+    "symbolShortcutsHint": "Typing (/) turns into ✅ as soon as the bracket closes, just like in Jira. Ctrl + Z right after restores the brackets. Inside code and right after a word, such as f(x), nothing changes.",
     "activeBlockSpanOffHint": "Only applies when the margin indicator is turned on.",
     "codeHeading": "Code blocks",
     "codeLineNumbersLegend": "Line numbers",

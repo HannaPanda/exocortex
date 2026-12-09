@@ -280,6 +280,17 @@
     },
     "where": "En el editor, en el título de la página y en el chat con IA. Se configura en Ajustes, Editor, o en la paleta de comandos."
   },
+  "kurzzeichen-in-symbole": {
+    "title": "Abreviaturas como (/) se convierten en símbolos",
+    "summary": "Si escribes (/) en el texto de una página, aparecerá ✅ en cuanto cierres el paréntesis, como en Jira. Ctrl + Z justo después recupera los paréntesis. Puedes desactivarlo en Ajustes → Editor.",
+    "details": {
+      "p1": "El editor reconoce estas abreviaturas: (/) ✅, (x) ❌, (i) ℹ️, (?) ❓, (+) ➕, (-) ➖, (y) 👍, (n) 👎, (!) ⚠️, (*) ⭐, (on) 💡 y (flag) 🚩. Solo funcionan en minúsculas, por lo que (X) no cambia.",
+      "p2": "Solo se transforma lo que escribes directamente. Lo que pegues, lo que escriba un agente y todo lo que esté dentro de un bloque de código o en código en línea se queda tal cual; también se mantiene cualquier abreviatura pegada a una palabra o número, para que f(x) siga siendo una función. Si querías conservar los paréntesis, pulsa inmediatamente Ctrl + Z (o la tecla de retroceso).",
+      "p3": "En el campo de entrada del chat con IA no se transforma nada: lo que escribes allí lo lee un modelo, y este entiende (x) igual de bien que ❌.",
+      "p4": "Si sueles escribir enumeraciones como (i), (ii) o fórmulas con (x), desactívalo en Ajustes → Editor, o con Ctrl + K («Dejar de convertir abreviaturas en símbolos»). Esta preferencia se guarda en tu cuenta y se aplica en cualquier dispositivo. Los agentes pueden consultarla y modificarla mediante exo_me_preferences y exo_me_preferences_set como symbolShortcuts (true o false)."
+    },
+    "where": "En el editor al escribir. Desactívalo en Ajustes, Editor, o en la paleta de comandos."
+  },
   "zeilennummern-im-codeblock": {
     "title": "Números de línea en bloques de código",
     "summary": "Si pasas el ratón por encima de un bloque de código, aparecen números de línea tenues a la izquierda. Así puedes hablar de la «línea 12» sin ponerte a contar. En Ajustes → Editor puedes hacer que se muestren siempre o desactivarlos.",

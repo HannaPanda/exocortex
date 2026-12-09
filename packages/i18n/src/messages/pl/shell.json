@@ -294,6 +294,12 @@
       "hint": "Dotyczy twojego konta",
       "keywords": "pisownia sprawdzanie pisowni literówka błąd podkreślenie słownik korekta spellcheck ortografia czerwona linia"
     },
+    "symbolShortcuts": {
+      "on": "Zamieniaj skróty na symbole",
+      "off": "Nie zamieniaj skrótów na symbole",
+      "hint": "Dotyczy twojego konta",
+      "keywords": "skróty symbole emoji emotikony jira nawiasy ptaszek haczyk krzyżyk kciuk zastąp autokorekta automatycznie zamień"
+    },
     "timeFormat": {
       "auto": "Zapisuj czas zgodnie z językiem ({example})",
       "h24": "Zapisuj czas w formacie 24-godzinnym ({example})",
@@ -482,7 +488,7 @@
       },
       "editor": {
         "label": "Ustawienia edytora",
-        "keywords": "edytor ustawienia konspekt spis treści przypnij nakładanie przezroczystość prześwitujący omijanie rozwiń najechanie skala kursor zaznaczenie margines kreska aktywny blok pisownia sprawdzanie pisowni słownik literówki język spellcheck typ urządzenia pulpit mobilny telefon obecność awatar prywatność blok kodu kod numery wierszy"
+        "keywords": "edytor ustawienia spis treści konspekt przypnij nakładka przezroczystość prześwitujący omiń rozwiń najechanie skala kursor zaznaczenie margines linia aktywny blok pisownia sprawdzanie pisowni słownik literówki język spellcheck typ urządzenia pulpit telefon komórka obecność awatar prywatność blok kodu kod numery wierszy skróty symbole emoji nawiasy jira"
       },
       "appearance": {
         "label": "Dostosuj wygląd",

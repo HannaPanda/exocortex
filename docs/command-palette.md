@@ -27,7 +27,7 @@ apps/web/src/components/palette/
   favorite-commands.tsx    "Favorit öffnen → …" (only while there is one), and the open page's "Zu Favoriten hinzufügen"/"Aus Favoriten entfernen" (#309)
   chat-scroll-commands.tsx switching the AI chat between following an answer and staying at its start
   chat-model-commands.tsx  choosing the models the chat's model menu offers, and showing all of them again (#271)
-  outline-preference-commands.tsx switching a pinned outline between its own column and lying over the text, opening the scale on hover, the line beside the caret's block (#238), the browser's spell check on or off (#294), and the code blocks' line numbers, offering the two modes that are not current (#321)
+  outline-preference-commands.tsx switching a pinned outline between its own column and lying over the text, opening the scale on hover, the line beside the caret's block (#238), the browser's spell check on or off (#294), short codes becoming symbols on or off (#380), and the code blocks' line numbers, offering the two modes that are not current (#321)
   time-format-commands.tsx the clock every time is written on: as the language does, 24 or 12 hours (#255)
   time-zone-commands.tsx   keeping the device's zone for the account, or following the device again (#328)
   motion-commands.tsx      how much the interface moves: off, subtle or more (#299)

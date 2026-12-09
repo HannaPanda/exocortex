@@ -16264,6 +16264,34 @@
       "source": "0987c0ccbf8d9774",
       "output": "53af93a6d1010a41"
     },
+    "features.kurzzeichen-in-symbole.details.p1": {
+      "source": "253f25746039f776",
+      "output": "6cbaeb4e6eccc719"
+    },
+    "features.kurzzeichen-in-symbole.details.p2": {
+      "source": "e34fcfffa145445d",
+      "output": "622b5fb8f6ddb551"
+    },
+    "features.kurzzeichen-in-symbole.details.p3": {
+      "source": "c26298983e7c72ec",
+      "output": "d503b84856e70042"
+    },
+    "features.kurzzeichen-in-symbole.details.p4": {
+      "source": "12042541d7c71efc",
+      "output": "22d2ce8d97a1e543"
+    },
+    "features.kurzzeichen-in-symbole.summary": {
+      "source": "f0e852dc93a8085c",
+      "output": "4bf67724da86fb30"
+    },
+    "features.kurzzeichen-in-symbole.title": {
+      "source": "287d37077a07629a",
+      "output": "1d3dcc3c0bc5a9e9"
+    },
+    "features.kurzzeichen-in-symbole.where": {
+      "source": "cffc2b6c6dd4abdb",
+      "output": "dfd3903b33930b46"
+    },
     "features.lange-anhaenge-nach-gliederung-lesen.details.p1": {
       "source": "111ac01016b3c578",
       "output": "a6b868da0f79d718"
@@ -21900,6 +21928,14 @@
       "source": "291ef2ccd743d0a9",
       "output": "75f03d6b395bd857"
     },
+    "settings.editor.symbolShortcutsHint": {
+      "source": "bd37a9dbc95dbd84",
+      "output": "6e8d7028f5a7ca9f"
+    },
+    "settings.editor.symbolShortcutsLabel": {
+      "source": "4cdc724ab95ca06c",
+      "output": "851dde6da56ad97f"
+    },
     "settings.editor.transparencyColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "105c8fea2e3719a5"
@@ -26513,8 +26549,8 @@
       "output": "93a2bb5ea7c4ca68"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "a07d916d7c30ed95",
-      "output": "2421f8dc30f46b4d"
+      "source": "ed0ffafbcf30ec3d",
+      "output": "d238721ac6b11303"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -26631,6 +26667,22 @@
     "shell.paletteCommands.spellcheck.on": {
       "source": "52fb5743efd870db",
       "output": "d67e59c59d71a5cf"
+    },
+    "shell.paletteCommands.symbolShortcuts.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8e5b5eef50045f96"
+    },
+    "shell.paletteCommands.symbolShortcuts.keywords": {
+      "source": "4605b7bf1c8ce96e",
+      "output": "d5820fb26aaf1736"
+    },
+    "shell.paletteCommands.symbolShortcuts.off": {
+      "source": "7554856418565c1b",
+      "output": "ef591c33490f8b14"
+    },
+    "shell.paletteCommands.symbolShortcuts.on": {
+      "source": "4cdc724ab95ca06c",
+      "output": "404b2162642d0915"
     },
     "shell.paletteCommands.timeFormat.auto": {
       "source": "fbb52a2fbbcb56cc",
@@ -46174,6 +46226,34 @@
       "source": "0987c0ccbf8d9774",
       "output": "93571eb131463474"
     },
+    "features.kurzzeichen-in-symbole.details.p1": {
+      "source": "253f25746039f776",
+      "output": "ada786143b666eb0"
+    },
+    "features.kurzzeichen-in-symbole.details.p2": {
+      "source": "e34fcfffa145445d",
+      "output": "452c741efb22a2ab"
+    },
+    "features.kurzzeichen-in-symbole.details.p3": {
+      "source": "c26298983e7c72ec",
+      "output": "a27a479ef687cefd"
+    },
+    "features.kurzzeichen-in-symbole.details.p4": {
+      "source": "12042541d7c71efc",
+      "output": "eac5004e56c75f04"
+    },
+    "features.kurzzeichen-in-symbole.summary": {
+      "source": "f0e852dc93a8085c",
+      "output": "8fd4f1be16be7394"
+    },
+    "features.kurzzeichen-in-symbole.title": {
+      "source": "287d37077a07629a",
+      "output": "d30b16e408e001e2"
+    },
+    "features.kurzzeichen-in-symbole.where": {
+      "source": "cffc2b6c6dd4abdb",
+      "output": "ac30c28b0444dcfd"
+    },
     "features.lange-anhaenge-nach-gliederung-lesen.details.p1": {
       "source": "111ac01016b3c578",
       "output": "cdd9bbbd7bd69f65"
@@ -51810,6 +51890,14 @@
       "source": "291ef2ccd743d0a9",
       "output": "7bd80f96d0daf034"
     },
+    "settings.editor.symbolShortcutsHint": {
+      "source": "bd37a9dbc95dbd84",
+      "output": "b01aa650442ecff1"
+    },
+    "settings.editor.symbolShortcutsLabel": {
+      "source": "4cdc724ab95ca06c",
+      "output": "ad81d56350304e4b"
+    },
     "settings.editor.transparencyColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "6ade8b6682428b28"
@@ -56423,8 +56511,8 @@
       "output": "2ec808844f0baa8d"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "a07d916d7c30ed95",
-      "output": "eac11a3138d4b96c"
+      "source": "ed0ffafbcf30ec3d",
+      "output": "7431920da27e051d"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -56541,6 +56629,22 @@
     "shell.paletteCommands.spellcheck.on": {
       "source": "52fb5743efd870db",
       "output": "be35396a86978134"
+    },
+    "shell.paletteCommands.symbolShortcuts.hint": {
+      "source": "56e2496e102d9000",
+      "output": "e7a13ba480ac5fbf"
+    },
+    "shell.paletteCommands.symbolShortcuts.keywords": {
+      "source": "4605b7bf1c8ce96e",
+      "output": "739ecb0fc24ae1a8"
+    },
+    "shell.paletteCommands.symbolShortcuts.off": {
+      "source": "7554856418565c1b",
+      "output": "9223ba665f1612f3"
+    },
+    "shell.paletteCommands.symbolShortcuts.on": {
+      "source": "4cdc724ab95ca06c",
+      "output": "58abd312beb9b083"
     },
     "shell.paletteCommands.timeFormat.auto": {
       "source": "fbb52a2fbbcb56cc",
@@ -76084,6 +76188,34 @@
       "source": "0987c0ccbf8d9774",
       "output": "93c18e1d2582766e"
     },
+    "features.kurzzeichen-in-symbole.details.p1": {
+      "source": "253f25746039f776",
+      "output": "3d56f4c987fe419e"
+    },
+    "features.kurzzeichen-in-symbole.details.p2": {
+      "source": "e34fcfffa145445d",
+      "output": "3afafa58723722c1"
+    },
+    "features.kurzzeichen-in-symbole.details.p3": {
+      "source": "c26298983e7c72ec",
+      "output": "5f51cfd2f8c7eb0b"
+    },
+    "features.kurzzeichen-in-symbole.details.p4": {
+      "source": "12042541d7c71efc",
+      "output": "bc4f02870fe96a5a"
+    },
+    "features.kurzzeichen-in-symbole.summary": {
+      "source": "f0e852dc93a8085c",
+      "output": "ba89dff993681ef1"
+    },
+    "features.kurzzeichen-in-symbole.title": {
+      "source": "287d37077a07629a",
+      "output": "512d51bbc7be5994"
+    },
+    "features.kurzzeichen-in-symbole.where": {
+      "source": "cffc2b6c6dd4abdb",
+      "output": "2918cea1373a5434"
+    },
     "features.lange-anhaenge-nach-gliederung-lesen.details.p1": {
       "source": "111ac01016b3c578",
       "output": "11982c7ad5b1382f"
@@ -81720,6 +81852,14 @@
       "source": "291ef2ccd743d0a9",
       "output": "69a295fbb466c7d8"
     },
+    "settings.editor.symbolShortcutsHint": {
+      "source": "bd37a9dbc95dbd84",
+      "output": "381c62ae0c864df7"
+    },
+    "settings.editor.symbolShortcutsLabel": {
+      "source": "4cdc724ab95ca06c",
+      "output": "45c6dbad35eccc22"
+    },
     "settings.editor.transparencyColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "4d82d1100e893cbe"
@@ -86333,8 +86473,8 @@
       "output": "4efa16cfa54b4b2b"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "a07d916d7c30ed95",
-      "output": "e5b01d1546201d6f"
+      "source": "ed0ffafbcf30ec3d",
+      "output": "8f14064437fc783c"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -86451,6 +86591,22 @@
     "shell.paletteCommands.spellcheck.on": {
       "source": "52fb5743efd870db",
       "output": "1351b07879f1d287"
+    },
+    "shell.paletteCommands.symbolShortcuts.hint": {
+      "source": "56e2496e102d9000",
+      "output": "5f89ef44e6192639"
+    },
+    "shell.paletteCommands.symbolShortcuts.keywords": {
+      "source": "4605b7bf1c8ce96e",
+      "output": "31610cfd8471d960"
+    },
+    "shell.paletteCommands.symbolShortcuts.off": {
+      "source": "7554856418565c1b",
+      "output": "a3df946374987d54"
+    },
+    "shell.paletteCommands.symbolShortcuts.on": {
+      "source": "4cdc724ab95ca06c",
+      "output": "45c6dbad35eccc22"
     },
     "shell.paletteCommands.timeFormat.auto": {
       "source": "fbb52a2fbbcb56cc",
@@ -105994,6 +106150,34 @@
       "source": "0987c0ccbf8d9774",
       "output": "93004ffa3455b700"
     },
+    "features.kurzzeichen-in-symbole.details.p1": {
+      "source": "253f25746039f776",
+      "output": "a0b56072ca0086c0"
+    },
+    "features.kurzzeichen-in-symbole.details.p2": {
+      "source": "e34fcfffa145445d",
+      "output": "f39268c2c6909f4d"
+    },
+    "features.kurzzeichen-in-symbole.details.p3": {
+      "source": "c26298983e7c72ec",
+      "output": "65dac180d3a07c5b"
+    },
+    "features.kurzzeichen-in-symbole.details.p4": {
+      "source": "12042541d7c71efc",
+      "output": "eaf742f74f794336"
+    },
+    "features.kurzzeichen-in-symbole.summary": {
+      "source": "f0e852dc93a8085c",
+      "output": "c258ec26c0c1b271"
+    },
+    "features.kurzzeichen-in-symbole.title": {
+      "source": "287d37077a07629a",
+      "output": "ab98a09764c01eaa"
+    },
+    "features.kurzzeichen-in-symbole.where": {
+      "source": "cffc2b6c6dd4abdb",
+      "output": "e721d1607d4acf23"
+    },
     "features.lange-anhaenge-nach-gliederung-lesen.details.p1": {
       "source": "111ac01016b3c578",
       "output": "3cd59245afaaa566"
@@ -111630,6 +111814,14 @@
       "source": "291ef2ccd743d0a9",
       "output": "ae442d5c4ec6e68f"
     },
+    "settings.editor.symbolShortcutsHint": {
+      "source": "bd37a9dbc95dbd84",
+      "output": "139ce6323fc34421"
+    },
+    "settings.editor.symbolShortcutsLabel": {
+      "source": "4cdc724ab95ca06c",
+      "output": "9f68bb9cd2ffb153"
+    },
     "settings.editor.transparencyColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "5ec982193d63ca6c"
@@ -116243,8 +116435,8 @@
       "output": "a1afbd06a20b98c5"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "a07d916d7c30ed95",
-      "output": "92d7e555867798f9"
+      "source": "ed0ffafbcf30ec3d",
+      "output": "8b8cf01d3238fae1"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -116361,6 +116553,22 @@
     "shell.paletteCommands.spellcheck.on": {
       "source": "52fb5743efd870db",
       "output": "32b001551a655ddb"
+    },
+    "shell.paletteCommands.symbolShortcuts.hint": {
+      "source": "56e2496e102d9000",
+      "output": "57e5cbbb32b3a0d4"
+    },
+    "shell.paletteCommands.symbolShortcuts.keywords": {
+      "source": "4605b7bf1c8ce96e",
+      "output": "49c2633de73ea125"
+    },
+    "shell.paletteCommands.symbolShortcuts.off": {
+      "source": "7554856418565c1b",
+      "output": "d9921bc7eedcec3c"
+    },
+    "shell.paletteCommands.symbolShortcuts.on": {
+      "source": "4cdc724ab95ca06c",
+      "output": "e13c0b96803c5249"
     },
     "shell.paletteCommands.timeFormat.auto": {
       "source": "fbb52a2fbbcb56cc",
@@ -135904,6 +136112,34 @@
       "source": "0987c0ccbf8d9774",
       "output": "f90f0108d6a78de9"
     },
+    "features.kurzzeichen-in-symbole.details.p1": {
+      "source": "253f25746039f776",
+      "output": "e97663543d8a8e3a"
+    },
+    "features.kurzzeichen-in-symbole.details.p2": {
+      "source": "e34fcfffa145445d",
+      "output": "976d2ef5c4cd1ad2"
+    },
+    "features.kurzzeichen-in-symbole.details.p3": {
+      "source": "c26298983e7c72ec",
+      "output": "d45c643acab4be46"
+    },
+    "features.kurzzeichen-in-symbole.details.p4": {
+      "source": "12042541d7c71efc",
+      "output": "e07fa2e9b6f47f22"
+    },
+    "features.kurzzeichen-in-symbole.summary": {
+      "source": "f0e852dc93a8085c",
+      "output": "c275426ecfef1fe1"
+    },
+    "features.kurzzeichen-in-symbole.title": {
+      "source": "287d37077a07629a",
+      "output": "616dd75ecc91ab9a"
+    },
+    "features.kurzzeichen-in-symbole.where": {
+      "source": "cffc2b6c6dd4abdb",
+      "output": "147c34a07744f798"
+    },
     "features.lange-anhaenge-nach-gliederung-lesen.details.p1": {
       "source": "111ac01016b3c578",
       "output": "5b8561259d3274bb"
@@ -141540,6 +141776,14 @@
       "source": "291ef2ccd743d0a9",
       "output": "48abcef7bbd97133"
     },
+    "settings.editor.symbolShortcutsHint": {
+      "source": "bd37a9dbc95dbd84",
+      "output": "0439efe846bca4d3"
+    },
+    "settings.editor.symbolShortcutsLabel": {
+      "source": "4cdc724ab95ca06c",
+      "output": "f14fc8c39f7992df"
+    },
     "settings.editor.transparencyColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "cad861a4b2d800b7"
@@ -146153,8 +146397,8 @@
       "output": "aadaa0e2c459f6ca"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "a07d916d7c30ed95",
-      "output": "fd8cd8bf72dbde7d"
+      "source": "ed0ffafbcf30ec3d",
+      "output": "6933c42b98ead5d4"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -146271,6 +146515,22 @@
     "shell.paletteCommands.spellcheck.on": {
       "source": "52fb5743efd870db",
       "output": "235be8363175e645"
+    },
+    "shell.paletteCommands.symbolShortcuts.hint": {
+      "source": "56e2496e102d9000",
+      "output": "14b5cab44361344a"
+    },
+    "shell.paletteCommands.symbolShortcuts.keywords": {
+      "source": "4605b7bf1c8ce96e",
+      "output": "6cd56f86092ba7b6"
+    },
+    "shell.paletteCommands.symbolShortcuts.off": {
+      "source": "7554856418565c1b",
+      "output": "a88d1ce82b2364dd"
+    },
+    "shell.paletteCommands.symbolShortcuts.on": {
+      "source": "4cdc724ab95ca06c",
+      "output": "0de001a1a7fb026b"
     },
     "shell.paletteCommands.timeFormat.auto": {
       "source": "fbb52a2fbbcb56cc",
@@ -165814,6 +166074,34 @@
       "source": "0987c0ccbf8d9774",
       "output": "137c86e923fa425a"
     },
+    "features.kurzzeichen-in-symbole.details.p1": {
+      "source": "253f25746039f776",
+      "output": "a9f7abdf69e7e3ac"
+    },
+    "features.kurzzeichen-in-symbole.details.p2": {
+      "source": "e34fcfffa145445d",
+      "output": "43b4f1fec51e6ef8"
+    },
+    "features.kurzzeichen-in-symbole.details.p3": {
+      "source": "c26298983e7c72ec",
+      "output": "b193ea8e42f41417"
+    },
+    "features.kurzzeichen-in-symbole.details.p4": {
+      "source": "12042541d7c71efc",
+      "output": "19cd6e46f8a82cd2"
+    },
+    "features.kurzzeichen-in-symbole.summary": {
+      "source": "f0e852dc93a8085c",
+      "output": "1644aa60cf123863"
+    },
+    "features.kurzzeichen-in-symbole.title": {
+      "source": "287d37077a07629a",
+      "output": "afd0289b092a08e7"
+    },
+    "features.kurzzeichen-in-symbole.where": {
+      "source": "cffc2b6c6dd4abdb",
+      "output": "41df8c5d63cce127"
+    },
     "features.lange-anhaenge-nach-gliederung-lesen.details.p1": {
       "source": "111ac01016b3c578",
       "output": "96c4f78adb1cfceb"
@@ -171450,6 +171738,14 @@
       "source": "291ef2ccd743d0a9",
       "output": "81285b0e7c91919e"
     },
+    "settings.editor.symbolShortcutsHint": {
+      "source": "bd37a9dbc95dbd84",
+      "output": "69659fdafcf16e24"
+    },
+    "settings.editor.symbolShortcutsLabel": {
+      "source": "4cdc724ab95ca06c",
+      "output": "2fd1caa5b43cc98c"
+    },
     "settings.editor.transparencyColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "52a2ceffb64b3e63"
@@ -176063,8 +176359,8 @@
       "output": "7c9ec315ee5c45ea"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "a07d916d7c30ed95",
-      "output": "7e04f745e7aea90a"
+      "source": "ed0ffafbcf30ec3d",
+      "output": "0f9cbb0e92d1c51d"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -176181,6 +176477,22 @@
     "shell.paletteCommands.spellcheck.on": {
       "source": "52fb5743efd870db",
       "output": "8f3198b0638e82bb"
+    },
+    "shell.paletteCommands.symbolShortcuts.hint": {
+      "source": "56e2496e102d9000",
+      "output": "d1dc37c0683ad734"
+    },
+    "shell.paletteCommands.symbolShortcuts.keywords": {
+      "source": "4605b7bf1c8ce96e",
+      "output": "3e43e111f2581691"
+    },
+    "shell.paletteCommands.symbolShortcuts.off": {
+      "source": "7554856418565c1b",
+      "output": "d21a53a60cc34bec"
+    },
+    "shell.paletteCommands.symbolShortcuts.on": {
+      "source": "4cdc724ab95ca06c",
+      "output": "2fd1caa5b43cc98c"
     },
     "shell.paletteCommands.timeFormat.auto": {
       "source": "fbb52a2fbbcb56cc",
@@ -195724,6 +196036,34 @@
       "source": "0987c0ccbf8d9774",
       "output": "edeb14681ab7b529"
     },
+    "features.kurzzeichen-in-symbole.details.p1": {
+      "source": "253f25746039f776",
+      "output": "f1f927df953e5144"
+    },
+    "features.kurzzeichen-in-symbole.details.p2": {
+      "source": "e34fcfffa145445d",
+      "output": "df00a678f840f918"
+    },
+    "features.kurzzeichen-in-symbole.details.p3": {
+      "source": "c26298983e7c72ec",
+      "output": "2eb900e0043a1aad"
+    },
+    "features.kurzzeichen-in-symbole.details.p4": {
+      "source": "12042541d7c71efc",
+      "output": "2b7507f90b567931"
+    },
+    "features.kurzzeichen-in-symbole.summary": {
+      "source": "f0e852dc93a8085c",
+      "output": "f58d8bae4455f59e"
+    },
+    "features.kurzzeichen-in-symbole.title": {
+      "source": "287d37077a07629a",
+      "output": "0cf6b7ed10863e7d"
+    },
+    "features.kurzzeichen-in-symbole.where": {
+      "source": "cffc2b6c6dd4abdb",
+      "output": "f325a96898130ddc"
+    },
     "features.lange-anhaenge-nach-gliederung-lesen.details.p1": {
       "source": "111ac01016b3c578",
       "output": "408555277630814b"
@@ -201360,6 +201700,14 @@
       "source": "291ef2ccd743d0a9",
       "output": "4ec250ba87abfd9d"
     },
+    "settings.editor.symbolShortcutsHint": {
+      "source": "bd37a9dbc95dbd84",
+      "output": "5ea37c074fc13f81"
+    },
+    "settings.editor.symbolShortcutsLabel": {
+      "source": "4cdc724ab95ca06c",
+      "output": "f9b544768578308e"
+    },
     "settings.editor.transparencyColumnHint": {
       "source": "1cda1bf03af4544e",
       "output": "e5eb764e5ebc81d6"
@@ -205973,8 +206321,8 @@
       "output": "8f06c78ab582ee5a"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
-      "source": "a07d916d7c30ed95",
-      "output": "ac8546e5ecb312a2"
+      "source": "ed0ffafbcf30ec3d",
+      "output": "e4d5d44607fe8e01"
     },
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
@@ -206091,6 +206439,22 @@
     "shell.paletteCommands.spellcheck.on": {
       "source": "52fb5743efd870db",
       "output": "cdcb5b52895edae4"
+    },
+    "shell.paletteCommands.symbolShortcuts.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8bc2aceb9451cc2a"
+    },
+    "shell.paletteCommands.symbolShortcuts.keywords": {
+      "source": "4605b7bf1c8ce96e",
+      "output": "94b6eff751b64748"
+    },
+    "shell.paletteCommands.symbolShortcuts.off": {
+      "source": "7554856418565c1b",
+      "output": "ba6eb47ccc168755"
+    },
+    "shell.paletteCommands.symbolShortcuts.on": {
+      "source": "4cdc724ab95ca06c",
+      "output": "d971c372fbe324f7"
     },
     "shell.paletteCommands.timeFormat.auto": {
       "source": "fbb52a2fbbcb56cc",

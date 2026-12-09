@@ -294,6 +294,12 @@
       "hint": "Geldt voor je account",
       "keywords": "spelling spellingcontrole typfouten fouten onderstrepen woordenboek correctie spellcheck orthografie rood onderstreept"
     },
+    "symbolShortcuts": {
+      "on": "Sneltoetsen omzetten in symbolen",
+      "off": "Sneltoetsen niet meer omzetten in symbolen",
+      "hint": "Geldt voor je account",
+      "keywords": "sneltoetsen tekens symbolen emoji smiley jira haakjes vinkje vink kruis duim vervangen autocorrectie automatisch omzetten"
+    },
     "timeFormat": {
       "auto": "Tijd volgens de taal noteren ({example})",
       "h24": "Tijd in 24 uur noteren ({example})",
@@ -482,7 +488,7 @@
       },
       "editor": {
         "label": "Editor-instellingen",
-        "keywords": "editor instellingen overzicht inhoudsopgave vastpinnen overlappen transparantie doorschijnend ontwijken uitvouwen aanwijzen schaal cursor markering marge streep actief blok spelling spellingcontrole woordenboek typefout taal spellcheck apparaattype desktop mobiel telefoon aanwezigheid avatar privacy codeblok code regelnummers"
+        "keywords": "editor instellingen overzicht inhoudsopgave vastpinnen overlappen transparantie doorschijnend uitwijken uitklappen zweven schaal cursor markering rand streep actieve blok spelling spellingscontrole woordenboek typefout taal spellcheck apparaattype desktop mobiel telefoon aanwezigheid avatar privacy codeblok code regelnummers sneltoetsen symbolen emoji haakjes jira"
       },
       "appearance": {
         "label": "Weergave aanpassen",

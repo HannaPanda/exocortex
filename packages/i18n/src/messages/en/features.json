@@ -280,6 +280,17 @@
     },
     "where": "In the editor, in the page title, and in the AI chat. Configure under Settings, Editor, or in the command palette."
   },
+  "kurzzeichen-in-symbole": {
+    "title": "Shortcuts like (/) turn into symbols",
+    "summary": "When you type (/) in a page’s text, it turns into ✅ as soon as the bracket closes, just like in Jira. Pressing Strg + Z right after brings the brackets back. You can turn it off under Settings → Editor.",
+    "details": {
+      "p1": "The editor recognizes these shortcuts: (/) ✅, (x) ❌, (i) ℹ️, (?) ❓, (+) ➕, (-) ➖, (y) 👍, (n) 👎, (!) ⚠️, (*) ⭐, (on) 💡, and (flag) 🚩. They only work in lowercase, so (X) remains unchanged.",
+      "p2": "Only what you type is converted. Text you paste, text an agent writes, and anything inside a code block or inline code stays as it is—as does a shortcut immediately following a word or number, so f(x) remains a function. If you wanted to keep the brackets, press Strg + Z (or Backspace) right away.",
+      "p3": "Nothing is converted in the AI chat input field: whatever you write there is read by a model, which understands (x) just as well as ❌.",
+      "p4": "If you often write lists like (i), (ii) or formulas with (x), turn it off under Settings → Editor, or with Strg + K (“Stop converting shortcuts into symbols”). This setting belongs to your account and applies across all devices. Agents read and set it via exo_me_preferences and exo_me_preferences_set, as symbolShortcuts (true or false)."
+    },
+    "where": "In the editor while writing. Turn off under Settings, Editor, or in the command palette."
+  },
   "zeilennummern-im-codeblock": {
     "title": "Line numbers in code blocks",
     "summary": "When you hover over a code block, faint line numbers appear on the left. This lets you refer to “line 12” without counting. Under Settings → Editor, you can set them to always show or turn them off.",

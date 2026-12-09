@@ -153,6 +153,8 @@
     "activeBlockSpanLine": "Wiersz z kursorem",
     "activeBlockSpanBlockHint": "Pasek ma wysokość całego akapitu, nagłówka lub punktu listy, w którym piszesz. W bloku kodu znajduje się tylko obok bieżącego wiersza kodu.",
     "activeBlockSpanLineHint": "Pasek znajduje się tylko obok wiersza, w którym akurat jest kursor, nawet w środku długiego akapitu. Przesuwa się, gdy piszesz lub gdy tekst się zawija.",
+    "symbolShortcutsLabel": "Zamieniaj skróty na symbole",
+    "symbolShortcutsHint": "Gdy wpiszesz (/), zmieni się w ✅ po zamknięciu nawiasu, tak jak w Jirze. Ctrl + Z zaraz potem przywraca nawiasy. W kodzie i bezpośrednio po słowie, np. f(x), nic się nie zmienia.",
     "activeBlockSpanOffHint": "Działa tylko wtedy, gdy wskaźnik na marginesie jest włączony.",
     "codeHeading": "Bloki kodu",
     "codeLineNumbersLegend": "Numery wierszy",

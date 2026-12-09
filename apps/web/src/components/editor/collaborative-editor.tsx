@@ -102,6 +102,7 @@ import { useDocumentTree } from '@/lib/api/document-queries';
 import { useLinkTitleLookup } from '@/lib/api/link-title-queries';
 import { useSpellcheckAttributes } from '@/lib/api/preferences-queries';
 import { queryKeys } from '@/lib/api/query-keys';
+import { useSymbolShortcutsPreference } from '@/lib/api/symbol-shortcuts-preference';
 
 import { ActiveBlockMarker } from './active-block-marker';
 import { BlockMarquee } from './block-marquee';
@@ -115,6 +116,7 @@ import {
   type SavedQueryEmbedSelection,
 } from './saved-query-embed-context';
 import { Spellcheck } from './spellcheck';
+import { SymbolShortcuts } from './symbol-shortcuts';
 import { WebAddressPaste } from './web-address-paste';
 import { WritingRoom } from './writing-room';
 
@@ -253,6 +255,8 @@ function EditorSurface({
   const timeZone = useTimeZone();
   // Read once when the editor is built; `SpellcheckSync` carries later changes.
   const spellcheckNow = useLatest(useSpellcheckAttributes());
+  // Read on every match, so switching it needs no rebuild (issue #380).
+  const symbolShortcutsNow = useLatest(useSymbolShortcutsPreference().enabled);
   const mediaInfo = React.useMemo(
     () => attachmentMediaInfoResolverFor({ locale, messages, timeZone }),
     [locale, messages, timeZone],
@@ -471,6 +475,9 @@ function EditorSurface({
               lang: spellcheckNow.current.lang,
             }),
           }),
+          // `(/)` becomes ✅ as the bracket closes, Strg + Z brings it back
+          // (issue #380), unless the reader switched it off.
+          SymbolShortcuts.configure({ enabled: () => symbolShortcutsNow.current }),
           // Drag-and-drop and paste. The block type is chosen from the MIME type,
           // so dropping a video produces a player and not a broken image.
           FileHandler.configure({

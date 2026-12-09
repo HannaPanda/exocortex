@@ -280,6 +280,17 @@
     },
     "where": "Nell’editor, nel titolo della pagina e nella chat IA. Si configura in Impostazioni, Editor, o nella tavolozza dei comandi."
   },
+  "kurzzeichen-in-symbole": {
+    "title": "Le scorciatoie come (/) diventano simboli",
+    "summary": "Se digiti (/) nel testo di una pagina, compare ✅ appena chiudi la parentesi, proprio come in Jira. Premendo Ctrl + Z subito dopo ripristini le parentesi. Puoi disattivarlo in Impostazioni → Editor.",
+    "details": {
+      "p1": "L’editor riconosce queste scorciatoie: (/) ✅, (x) ❌, (i) ℹ️, (?) ❓, (+) ➕, (-) ➖, (y) 👍, (n) 👎, (!) ⚠️, (*) ⭐, (on) 💡 e (flag) 🚩. Valgono solo in lettere minuscole, quindi (X) non cambia.",
+      "p2": "Viene convertito solo ciò che digiti. Ciò che incolli, ciò che scrive un agente e tutto ciò che si trova in un blocco di codice o nel codice inline rimane invariato, così come una scorciatoia subito dopo una parola o un numero, affinché f(x) rimanga una funzione. Se vuoi mantenere le parentesi, premi subito dopo Ctrl + Z (o il tasto Backspace).",
+      "p3": "Nel campo di inserimento della chat IA non viene convertito nulla: ciò che scrivi lì viene letto da un modello, che comprende (x) tanto bene quanto ❌.",
+      "p4": "Se scrivi spesso elenchi come (i), (ii) o formule con (x), puoi disattivarlo in Impostazioni → Editor, oppure con Ctrl + K («Non convertire più le scorciatoie in simboli»). La preferenza è legata al tuo account e vale su qualsiasi dispositivo. Gli agenti possono leggerla e impostarla tramite exo_me_preferences ed exo_me_preferences_set, come symbolShortcuts (true o false)."
+    },
+    "where": "Nell’editor durante la digitazione. Disattivabile in Impostazioni, Editor, o nella tavolozza dei comandi."
+  },
   "zeilennummern-im-codeblock": {
     "title": "Numeri di riga nei blocchi di codice",
     "summary": "Se passi il mouse sopra un blocco di codice, a sinistra compaiono numeri di riga tenui. In questo modo puoi fare riferimento alla „riga 12“ senza dover contare. In Impostazioni → Editor puoi impostarli su sempre visibili o disattivarli.",

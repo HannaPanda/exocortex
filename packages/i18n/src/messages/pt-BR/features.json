@@ -280,6 +280,17 @@
     },
     "where": "No editor, no título da página e no chat de IA. Configure em Configurações, Editor, ou na paleta de comandos."
   },
+  "kurzzeichen-in-symbole": {
+    "title": "Abreviações como (/) viram símbolos",
+    "summary": "Se você digitar (/) no texto de uma página, vira ✅ assim que fechar os parênteses, como no Jira. Strg + Z logo em seguida desfaz a conversão. Em Configurações → Editor você pode desativar isso.",
+    "details": {
+      "p1": "O editor reconhece estas abreviações: (/) ✅, (x) ❌, (i) ℹ️, (?) ❓, (+) ➕, (-) ➖, (y) 👍, (n) 👎, (!) ⚠️, (*) ⭐, (on) 💡 e (flag) 🚩. Elas funcionam apenas em minúsculas, portanto (X) permanece como está.",
+      "p2": "Apenas o que você digita é transformado. O que você cola, o que um agente escreve e tudo dentro de um bloco de código ou código em linha permanece como está, assim como abreviações coladas a uma palavra ou número, para que f(x) continue sendo uma função. Se quiser manter os parênteses, pressione Strg + Z (ou Backspace) logo em seguida.",
+      "p3": "No campo de entrada do chat de IA, nada é transformado: o que você escreve lá é lido por um modelo, que entende (x) tão bem quanto ❌.",
+      "p4": "Se você costuma escrever listas como (i), (ii) ou fórmulas com (x), desative a opção em Configurações → Editor, ou com Strg + K („Não transformar mais abreviações em símbolos”). A escolha fica salva na sua conta e vale em qualquer dispositivo. Agentes podem ler e definir essa opção por exo_me_preferences e exo_me_preferences_set, como symbolShortcuts (true ou false)."
+    },
+    "where": "No editor ao digitar. Desative em Configurações, Editor, ou na paleta de comandos."
+  },
   "zeilennummern-im-codeblock": {
     "title": "Números de linha em blocos de código",
     "summary": "Ao passar o mouse sobre um bloco de código, números de linha discretos aparecem à esquerda. Assim você pode falar sobre a „linha 12“ sem precisar contar. Em Configurações → Editor, você pode deixá-los sempre visíveis ou desativá-los.",

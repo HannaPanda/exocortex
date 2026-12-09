@@ -8,6 +8,7 @@ import {
   MousePointerClickIcon,
   PilcrowIcon,
   PointerIcon,
+  SmileIcon,
   SpellCheckIcon,
   TextCursorIcon,
   TextCursorInputIcon,
@@ -24,6 +25,7 @@ import {
   usePresenceDevicePreference,
   useSpellcheckPreference,
 } from '@/lib/api/preferences-queries';
+import { useSymbolShortcutsPreference } from '@/lib/api/symbol-shortcuts-preference';
 
 import { useLatest } from './contributions';
 import { keywordsOf, type PaletteCommand } from './palette-command';
@@ -41,7 +43,8 @@ const ICON = 'size-4 text-muted-foreground';
  * is a toggle of the same kind, and so is the line in the left margin beside
  * the caret's block (issue #238) and whether it marks only the caret's line
  * (issue #370), and so is the browser's spell check (issue
- * #294), and so is showing the device type beside one's avatar (issue #297).
+ * #294), and so are the short codes that become symbols while typing
+ * (issue #380), and so is showing the device type beside one's avatar (issue #297).
  * A code block's line numbers have three modes (issue #321), so the palette
  * offers the two that are not the current one. The transparency and stepping aside are
  * finer choices and live on the settings page the palette also opens.
@@ -63,6 +66,10 @@ export function useOutlinePreferenceCommands(): PaletteCommand[] {
   const spellcheck = useSpellcheckPreference();
   const latestSpellcheck = useLatest(spellcheck);
   const spellcheckOn = spellcheck.enabled;
+  const tSymbols = useTranslations('shell.paletteCommands.symbolShortcuts');
+  const symbols = useSymbolShortcutsPreference();
+  const latestSymbols = useLatest(symbols);
+  const symbolsOn = symbols.enabled;
   const tDevice = useTranslations('shell.paletteCommands.presenceDeviceType');
   const device = usePresenceDevicePreference();
   const latestDevice = useLatest(device);
@@ -137,6 +144,15 @@ export function useOutlinePreferenceCommands(): PaletteCommand[] {
         run: () => latestSpellcheck.current.change({ spellcheck: !spellcheckOn }),
       },
       {
+        id: 'command-symbol-shortcuts',
+        group: 'settings',
+        label: symbolsOn ? tSymbols('off') : tSymbols('on'),
+        hint: tSymbols('hint'),
+        icon: <SmileIcon className={ICON} />,
+        keywords: keywordsOf(tSymbols('keywords')),
+        run: () => latestSymbols.current.change(!symbolsOn),
+      },
+      {
         id: 'command-presence-device-type',
         group: 'settings',
         label: deviceOn ? tDevice('off') : tDevice('on'),
@@ -167,6 +183,9 @@ export function useOutlinePreferenceCommands(): PaletteCommand[] {
     markerSpan,
     tSpan,
     spellcheckOn,
+    symbolsOn,
+    tSymbols,
+    latestSymbols,
     deviceOn,
     t,
     tHover,

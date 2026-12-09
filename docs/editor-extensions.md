@@ -952,6 +952,38 @@ the browser's dictionary.
 - **Not built.** A language per page: it would need a field on the document,
   a route and a tool for something `lang` only half decides in most browsers.
 
+## Short codes that become symbols
+
+Typing `(/)` turns into ✅ the moment the bracket closes, the way Jira does it
+(issue #380). The list is `SYMBOL_SHORTCUTS` in
+`packages/contracts/src/locale.ts`: Jira's `(/)`, `(x)`, `(i)`, `(?)`, `(+)`,
+`(-)`, `(y)`, `(n)`, `(!)`, `(*)`, `(on)` and `(flag)`, lower case only. The
+settings dialog, the MCP descriptions and the tests read it from there; the
+feature entry names them in words.
+
+- **An input rule, nothing else.** `SymbolShortcuts` in
+  `editor/symbol-shortcuts.ts` reacts to typed text only, so a paste, an
+  import, Markdown and every agent write keep the brackets, and nothing in the
+  stored document or the API knows the feature exists. Tiptap's input rules
+  already skip code blocks and inline code; the pattern adds that a code
+  glued to a letter or digit stays (`f(x)`).
+- **Taking it back.** Backspace right after is Tiptap's own `undoInputRule`.
+  Strg + Z would be the collaborative history's, which groups keystrokes and
+  would take the word typed before it too, so the extension claims `Mod-z`
+  (priority 1001, above Collaboration's 1000) for exactly the one transaction
+  after its own replacement, tracked by a plugin flag that any later change
+  or caret move clears, and otherwise lets the key through.
+- **The setting.** `symbolShortcuts` on the account, on by default: the codes
+  are rare in prose, one key brings them back, and a shortcut nobody switched
+  on is one nobody finds. The switch is for somebody who numbers with `(i)` or
+  writes `(x)` as a variable: the editor group of the settings dialog, the
+  palette, `exo_me_preferences_set`. The rule reads it on every match through
+  `configure({ enabled })`, so a change needs no rebuild and no sync component.
+- **Not in the AI chat.** Its input is a textarea whose text a model reads,
+  and a model reads `(x)` as well as ❌; an input rule there would only add an
+  undo path the textarea does not have. Nor in the page title, which is a
+  name rather than prose.
+
 ## To the end of a long page and back
 
 A page clearly longer than the screen gets two round buttons at the bottom

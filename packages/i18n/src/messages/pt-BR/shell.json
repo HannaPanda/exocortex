@@ -294,6 +294,12 @@
       "hint": "Aplica-se à sua conta",
       "keywords": "ortografia verificação ortográfica erro de digitação erros sublinhado dicionário correção spellcheck ortográfica sublinhado vermelho"
     },
+    "symbolShortcuts": {
+      "on": "Converter atalhos em símbolos",
+      "off": "Não converter mais atalhos em símbolos",
+      "hint": "Aplica-se à sua conta",
+      "keywords": "atalhos símbolos emoji smiley jira parênteses visto tique cruz polegar substituir autocorreção converter automaticamente"
+    },
     "timeFormat": {
       "auto": "Formato de hora de acordo com o idioma ({example})",
       "h24": "Formato de hora em 24 horas ({example})",
@@ -482,7 +488,7 @@
       },
       "editor": {
         "label": "Configurações do editor",
-        "keywords": "editor configurações estrutura sumário fixar sobrepor transparência translúcido desviar expandir passar o mouse escala cursor seleção margem traço bloco ativo ortografia verificação ortográfica dicionário erros de digitação idioma spellcheck tipo de dispositivo desktop celular presença avatar privacidade bloco de código código números de linha"
+        "keywords": "editor configurações sumário índice fixar sobrepor transparência translúcido desviar expandir passar o mouse escala cursor seleção borda traço bloco ativo ortografia correção ortográfica dicionário erros de digitação idioma spellcheck tipo de dispositivo desktop celular presença avatar privacidade bloco de código código números de linha atalhos símbolos emoji parênteses jira"
       },
       "appearance": {
         "label": "Configurar aparência",

@@ -294,6 +294,12 @@
       "hint": "Gilt für dein Konto",
       "keywords": "rechtschreibung rechtschreibprüfung tippfehler fehler unterstreichen wörterbuch korrektur spellcheck orthografie rot unterstrichen"
     },
+    "symbolShortcuts": {
+      "on": "Kurzzeichen in Symbole verwandeln",
+      "off": "Kurzzeichen nicht mehr in Symbole verwandeln",
+      "hint": "Gilt für dein Konto",
+      "keywords": "kurzzeichen symbole emoji smiley jira klammern häkchen haken kreuz daumen ersetzen autokorrektur automatisch umwandeln"
+    },
     "timeFormat": {
       "auto": "Uhrzeit wie die Sprache schreiben ({example})",
       "h24": "Uhrzeit mit 24 Stunden schreiben ({example})",
@@ -482,7 +488,7 @@
       },
       "editor": {
         "label": "Editor-Einstellungen",
-        "keywords": "editor einstellungen gliederung inhaltsverzeichnis anpinnen überlagern transparenz durchscheinend ausweichen aufklappen überfahren skala cursor markierung rand strich aktiver block rechtschreibung rechtschreibprüfung wörterbuch tippfehler sprache spellcheck gerätetyp desktop mobil handy präsenz anwesenheit avatar datenschutz codeblock code zeilennummern"
+        "keywords": "editor einstellungen gliederung inhaltsverzeichnis anpinnen überlagern transparenz durchscheinend ausweichen aufklappen überfahren skala cursor markierung rand strich aktiver block rechtschreibung rechtschreibprüfung wörterbuch tippfehler sprache spellcheck gerätetyp desktop mobil handy präsenz anwesenheit avatar datenschutz codeblock code zeilennummern kurzzeichen symbole emoji klammern jira"
       },
       "appearance": {
         "label": "Darstellung einstellen",

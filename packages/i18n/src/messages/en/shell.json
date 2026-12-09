@@ -294,6 +294,12 @@
       "hint": "Applies to your account",
       "keywords": "spelling spellcheck typo typos error errors underline dictionary correction spell check orthography red underline"
     },
+    "symbolShortcuts": {
+      "on": "Convert shortcuts into symbols",
+      "off": "Stop converting shortcuts into symbols",
+      "hint": "Applies to your account",
+      "keywords": "shortcuts symbols emoji smiley jira brackets checkmark check cross thumbs replace autocorrect automatically convert"
+    },
     "timeFormat": {
       "auto": "Format time based on language ({example})",
       "h24": "Format time using 24 hours ({example})",
@@ -482,7 +488,7 @@
       },
       "editor": {
         "label": "Editor settings",
-        "keywords": "editor settings outline table of contents pin overlay transparency translucent dodge expand hover scale cursor selection margin line active block spelling spellcheck dictionary typo language spell check device type desktop mobile phone presence avatar privacy code block code line numbers"
+        "keywords": "editor settings outline table of contents pin overlay transparency translucent dodge expand hover scale cursor selection margin border line active block spelling spellcheck dictionary typo language device type desktop mobile presence avatar privacy code block code line numbers shortcuts symbols emoji brackets jira"
       },
       "appearance": {
         "label": "Configure appearance",

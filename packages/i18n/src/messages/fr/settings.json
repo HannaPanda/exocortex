@@ -153,6 +153,8 @@
     "activeBlockSpanLine": "Ligne du curseur",
     "activeBlockSpanBlockHint": "Le trait s’étend sur tout le paragraphe, le titre ou l’élément de liste dans lequel tu écris. Dans un bloc de code, il n’apparaît qu’à côté de la ligne de code.",
     "activeBlockSpanLineHint": "Le trait n’apparaît qu’à côté de la ligne où se trouve le curseur, même au milieu d’un long paragraphe. Il se déplace lorsque tu tapes ou que le texte revient à la ligne.",
+    "symbolShortcutsLabel": "Convertir les raccourcis en symboles",
+    "symbolShortcutsHint": "Si tu tapes (/), cela devient ✅ dès que la parenthèse est fermée, comme dans Jira. Ctrl + Z juste après permet de rétablir les parenthèses. Dans le code ou juste après un mot, comme f(x), rien ne change.",
     "activeBlockSpanOffHint": "Ne s’applique que si le repère dans la marge est activé.",
     "codeHeading": "Blocs de code",
     "codeLineNumbersLegend": "Numéros de ligne",

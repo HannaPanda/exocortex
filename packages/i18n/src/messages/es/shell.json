@@ -294,6 +294,12 @@
       "hint": "Se aplica a tu cuenta",
       "keywords": "ortografía corrección ortográfica erratas errores subrayar diccionario corrección spellcheck ortografia subrayado en rojo"
     },
+    "symbolShortcuts": {
+      "on": "Convertir atajos de texto en símbolos",
+      "off": "Dejar de convertir atajos de texto en símbolos",
+      "hint": "Se aplica a tu cuenta",
+      "keywords": "atajos símbolos emoji emoticono smiley jira corchetes paréntesis verificación tic cruz pulgar reemplazar autocorrección automáticamente transformar convertir"
+    },
     "timeFormat": {
       "auto": "Escribir la hora según el idioma ({example})",
       "h24": "Escribir la hora en formato 24 horas ({example})",
@@ -482,7 +488,7 @@
       },
       "editor": {
         "label": "Ajustes del editor",
-        "keywords": "editor ajustes índice tabla de contenidos fijar superponer transparencia translúcido esquivar desplegar pasar cursor escala cursor selección margen trazo bloque activo ortografía corrector ortográfico diccionario erratas idioma spellcheck tipo de dispositivo escritorio móvil teléfono presencia avatar privacidad bloque de código código números de línea"
+        "keywords": "editor ajustes configuración esquema índice fijar superponer transparencia translúcido esquivar desplegar pasar por encima escala cursor resalte borde línea bloque activo ortografía corrección ortográfica diccionario errata idioma spellcheck tipo de dispositivo escritorio móvil presencia avatar privacidad bloque de código código números de línea atajos símbolos emoji corchetes jira"
       },
       "appearance": {
         "label": "Configurar apariencia",

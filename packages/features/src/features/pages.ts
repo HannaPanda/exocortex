@@ -214,6 +214,13 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     ui: { path: '/arbeitsbereich?einstellungen=editor' },
   }),
   defineFeature({
+    id: 'kurzzeichen-in-symbole',
+    area: 'seiten',
+    since: '2026-12-09',
+    references: ['#380'],
+    ui: { path: '/arbeitsbereich?einstellungen=editor' },
+  }),
+  defineFeature({
     id: 'zeilennummern-im-codeblock',
     area: 'seiten',
     since: '2026-12-02',

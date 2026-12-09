@@ -153,6 +153,8 @@
     "activeBlockSpanLine": "Regel met de cursor",
     "activeBlockSpanBlockHint": "De streep is net zo hoog als de hele alinea, de kop of het lijstitem waarin je schrijft. In een codeblok staat deze alleen naast de coderegel.",
     "activeBlockSpanLineHint": "De streep staat alleen naast de regel waar de cursor zich bevindt, ook midden in een lange alinea. Hij beweegt mee wanneer je typt of de tekst ombreekt.",
+    "symbolShortcutsLabel": "Kortetekens omzetten in symbolen",
+    "symbolShortcutsHint": "Typ je (/), dan wordt dat ✅ zodra het haakje sluit, net als in Jira. Met Ctrl + Z direct erna haal je de haakjes weer terug. In code en direct achter een woord, zoals f(x), blijft alles staan.",
     "activeBlockSpanOffHint": "Werkt alleen als de markering in de marge is ingeschakeld.",
     "codeHeading": "Codeblokken",
     "codeLineNumbersLegend": "Regelnummers",

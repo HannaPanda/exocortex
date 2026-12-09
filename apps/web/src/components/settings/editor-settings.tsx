@@ -14,6 +14,7 @@ import {
   type OutlinePinnedMode,
   type OutlineTransparency,
   SPELLCHECK_LANGUAGES,
+  SYMBOL_SHORTCUTS,
 } from '@exocortex/contracts';
 import {
   Alert,
@@ -40,6 +41,7 @@ import {
   useSpellcheckPreference,
   useUserPreferences,
 } from '@/lib/api/preferences-queries';
+import { useSymbolShortcutsPreference } from '@/lib/api/symbol-shortcuts-preference';
 
 /** The interface's own language, chosen by `null` in the select. */
 const AUTO_LANGUAGE = 'auto';
@@ -106,6 +108,7 @@ export function EditorSettings() {
   const outline = useOutlinePreferences();
   const activeBlock = useActiveBlockMarkerPreference();
   const presenceDevice = usePresenceDevicePreference();
+  const symbolShortcuts = useSymbolShortcutsPreference();
   const [failed, setFailed] = React.useState(false);
 
   const change = (value: OutlinePreferenceChange) => {
@@ -129,6 +132,11 @@ export function EditorSettings() {
     : activeBlock.span === 'block'
       ? t('activeBlockSpanBlockHint')
       : t('activeBlockSpanLineHint');
+
+  const changeSymbolShortcuts = (enabled: boolean) => {
+    setFailed(false);
+    symbolShortcuts.change(enabled, { onError: () => setFailed(true) });
+  };
 
   const changePresenceDevice = (enabled: boolean) => {
     setFailed(false);
@@ -217,6 +225,29 @@ export function EditorSettings() {
             >
               {spanHint}
             </p>
+          </div>
+          <div className="flex items-start gap-3">
+            <Switch
+              id="symbol-shortcuts"
+              checked={symbolShortcuts.enabled}
+              onCheckedChange={changeSymbolShortcuts}
+              aria-describedby="symbol-shortcuts-hint symbol-shortcuts-list"
+              data-testid="symbol-shortcuts-setting"
+              className="mt-0.5"
+            />
+            <div className="flex flex-col gap-1">
+              <Label htmlFor="symbol-shortcuts">{t('symbolShortcutsLabel')}</Label>
+              <p id="symbol-shortcuts-hint" className="max-w-measure text-xs text-muted-foreground">
+                {t('symbolShortcutsHint')}
+              </p>
+              <p
+                id="symbol-shortcuts-list"
+                className="max-w-measure text-xs text-muted-foreground"
+                data-testid="symbol-shortcuts-list"
+              >
+                {SYMBOL_SHORTCUTS.map((entry) => `${entry.code} ${entry.symbol}`).join(' · ')}
+              </p>
+            </div>
           </div>
         </section>
       )}

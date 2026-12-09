@@ -153,6 +153,8 @@
     "activeBlockSpanLine": "Zeile mit dem Cursor",
     "activeBlockSpanBlockHint": "Der Strich ist so hoch wie der ganze Absatz, die Überschrift oder der Listenpunkt, in dem du schreibst. In einem Codeblock steht er nur neben der Codezeile.",
     "activeBlockSpanLineHint": "Der Strich steht nur neben der Zeile, in der der Cursor gerade ist, auch mitten in einem langen Absatz. Er wandert mit, wenn du tippst oder der Text umbricht.",
+    "symbolShortcutsLabel": "Kurzzeichen in Symbole verwandeln",
+    "symbolShortcutsHint": "Tippst du (/), wird daraus ✅, sobald die Klammer zu ist, wie in Jira. Strg + Z direkt danach holt die Klammern zurück. Im Code und direkt hinter einem Wort, etwa f(x), bleibt alles stehen.",
     "activeBlockSpanOffHint": "Wirkt nur, wenn die Markierung am Rand an ist.",
     "codeHeading": "Codeblöcke",
     "codeLineNumbersLegend": "Zeilennummern",

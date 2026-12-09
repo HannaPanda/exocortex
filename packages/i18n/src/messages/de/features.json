@@ -280,6 +280,17 @@
     },
     "where": "Im Editor, im Seitentitel und im KI-Chat. Einstellen unter Einstellungen, Editor, oder in der Befehlspalette."
   },
+  "kurzzeichen-in-symbole": {
+    "title": "Kurzzeichen wie (/) werden zu Symbolen",
+    "summary": "Tippst du im Text einer Seite (/), steht dort ✅, sobald die Klammer zu ist, so wie in Jira. Strg + Z direkt danach holt die Klammern zurück. Unter Einstellungen → Editor schaltest du es ab.",
+    "details": {
+      "p1": "Diese Kurzzeichen kennt der Editor: (/) ✅, (x) ❌, (i) ℹ️, (?) ❓, (+) ➕, (-) ➖, (y) 👍, (n) 👎, (!) ⚠️, (*) ⭐, (on) 💡 und (flag) 🚩. Sie gelten nur kleingeschrieben, (X) bleibt also stehen.",
+      "p2": "Verwandelt wird nur, was du tippst. Was du einfügst, was ein Agent schreibt und alles in einem Codeblock oder in Inline-Code bleibt, wie es ist, und ein Kurzzeichen direkt hinter einem Wort oder einer Zahl auch, damit f(x) eine Funktion bleibt. Wolltest du die Klammern behalten, drück gleich danach Strg + Z (oder die Rücktaste).",
+      "p3": "Im Eingabefeld des KI-Chats wird nichts verwandelt: Was du dort schreibst, liest ein Modell, und das versteht (x) genauso gut wie ❌.",
+      "p4": "Schreibst du oft Aufzählungen wie (i), (ii) oder Formeln mit (x), schalte es unter Einstellungen → Editor ab, oder mit Strg + K („Kurzzeichen nicht mehr in Symbole verwandeln“). Die Wahl gehört zu deinem Konto und gilt auf jedem Gerät. Agenten lesen und setzen sie über exo_me_preferences und exo_me_preferences_set, als symbolShortcuts (true oder false)."
+    },
+    "where": "Im Editor beim Schreiben. Abschalten unter Einstellungen, Editor, oder in der Befehlspalette."
+  },
   "zeilennummern-im-codeblock": {
     "title": "Zeilennummern im Codeblock",
     "summary": "Zeigst du mit der Maus auf einen Codeblock, stehen links blasse Zeilennummern. So kannst du über „Zeile 12“ reden, ohne zu zählen. Unter Einstellungen → Editor stellst du sie auf immer oder schaltest sie ab.",
