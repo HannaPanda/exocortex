@@ -134,11 +134,69 @@
     "basic": "Básico",
     "lists": "Listas",
     "media": "Mídia",
-    "advanced": "Avançado"
+    "advanced": "Avançado",
+    "inline": "No texto"
   },
   "slashMenu": {
-    "label": "Inserir bloco",
-    "empty": "Nenhum bloco corresponde a “{query}”."
+    "label": "Inserir e formatar",
+    "empty": "Nada corresponde a “{query}”."
+  },
+  "slashInline": {
+    "bold": {
+      "label": "Negrito",
+      "description": "O que você digitar a partir daqui ficará em negrito",
+      "keywords": "negrito forte bold strong"
+    },
+    "italic": {
+      "label": "Itálico",
+      "description": "O que você digitar a partir daqui ficará em itálico",
+      "keywords": "itálico italic emphasis"
+    },
+    "underline": {
+      "label": "Sublinhado",
+      "description": "O que você digitar a partir daqui ficará sublinhado",
+      "keywords": "sublinhado sublinhar underline"
+    },
+    "strike": {
+      "label": "Tachado",
+      "description": "O que você digitar a partir daqui ficará tachado",
+      "keywords": "tachado riscado tachar riscar strike strikethrough"
+    },
+    "code": {
+      "label": "Código no texto",
+      "description": "O que você digitar a partir daqui aparecerá como código",
+      "keywords": "código fonte inline monospace"
+    },
+    "superscript": {
+      "label": "Sobrescrito",
+      "description": "O que você digitar a partir daqui ficará sobrescrito",
+      "keywords": "sobrescrito expoente superscript"
+    },
+    "subscript": {
+      "label": "Subscrito",
+      "description": "O que você digitar a partir daqui ficará subscrito",
+      "keywords": "subscrito índice subscript"
+    },
+    "link": {
+      "label": "Link",
+      "description": "Inserir link para uma página ou endereço da web",
+      "keywords": "link vínculo vincular endereço url página site hyperlink"
+    },
+    "color": {
+      "label": "Cor",
+      "description": "Cor do texto ou de fundo para o que você digitar a partir daqui",
+      "keywords": "cor cor do texto fundo realçar destacar color colour highlight"
+    },
+    "emoji": {
+      "label": "Emoji",
+      "description": "Inserir emoji neste local",
+      "keywords": "emoji smiley símbolo"
+    },
+    "comment": {
+      "label": "Comentar",
+      "description": "Escrever um comentário neste bloco",
+      "keywords": "comentário comentar anotação comment"
+    }
   },
   "blockHandle": {
     "insertBelow": "Inserir bloco abaixo",

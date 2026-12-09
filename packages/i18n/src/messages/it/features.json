@@ -82,6 +82,16 @@
     },
     "where": "Nell’editor digita \"/\", oppure apri il menu a sinistra di un blocco."
   },
+  "textmenue-ohne-markierung": {
+    "title": "Grassetto, link, colore ed emoji senza selezione",
+    "summary": "Ciò che il menu contestuale del testo fa su una selezione si può fare anche nella posizione del cursore: nel menu slash trovi sotto «Nel testo» grassetto, corsivo, sottolineato, barrato, codice, apice e pedice, link, colore, emoji e commento.",
+    "details": {
+      "p1": "Il menu di testo mobile appare solo quando qualcosa è selezionato. Se invece vuoi continuare a scrivere in grassetto a partire dal cursore o inserire lì un link, digita «/» e alcune lettere, ad esempio «/grassetto» o «/link», e seleziona premendo Invio. Il grassetto, il corsivo e gli altri formati si applicano a ciò che digiti successivamente, proprio come il pulsante del grassetto in qualsiasi programma di scrittura quando non c’è selezione. Se sposti il cursore altrove, la formattazione si disattiva.",
+      "p2": "«Link» apre nella posizione del cursore lo stesso campo del menu di testo: un indirizzo web o il titolo di una pagina, con suggerimenti per le pagine corrispondenti. Poiché non c’è nulla di selezionato, il link viene inserito con il proprio testo: il titolo della pagina o l’indirizzo digitato. «Colore» apre i colori del testo e dello sfondo per ciò che digiti successivamente, «Emoji» apre il selettore di emoji e «Commenta» avvia un commento per il blocco in cui si trova il cursore.",
+      "p3": "Funziona tutto senza mouse: tasti freccia e Invio nel menu slash, così come nei selettori aperti, mentre Esc ti riporta al testo. Sul telefono digiti «/» sulla tastiera a schermo e selezioni la voce con un tocco. Non sono presenti nel menu slash «Converti in un altro blocco» (sono i blocchi sovrastanti) e «Invia all’IA», che richiede una parte di testo selezionata; la chat dell’IA conosce comunque la pagina aperta."
+    },
+    "where": "Nell’editor digita «/» e scegli sotto «Nel testo», ad esempio «/grassetto», «/link», «/colore» o «/emoji»."
+  },
   "hinweisbox": {
     "title": "Riquadri di avviso con icona, intestazione e colore",
     "summary": "Un avviso è un riquadro con un’icona davanti, una piccola intestazione e un bordo colorato. Il suo significato è indicato dall’icona e dall’intestazione, non solo dal colore, così da rimanere comprensibile anche in caso di daltonismo.",

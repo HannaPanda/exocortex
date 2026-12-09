@@ -82,6 +82,16 @@
     },
     "where": "Dans l’éditeur, taper « / » ou ouvrir le menu à gauche d’un bloc."
   },
+  "textmenue-ohne-markierung": {
+    "title": "Gras, lien, couleur et émoji sans sélection",
+    "summary": "Ce que propose le menu textuel sur une sélection fonctionne aussi à l’emplacement du curseur : dans le menu barre oblique, retrouve sous « Dans le texte » le gras, l’italique, le souligné, le barré, le code, l’exposant, l’indice, le lien, la couleur, l’émoji et les commentaires.",
+    "details": {
+      "p1": "Le menu textuel flottant n’apparaît que si du texte est sélectionné. Si tu veux plutôt continuer à écrire en gras à partir du curseur ou y insérer un lien, tape « / » et quelques lettres, par exemple « /gras » ou « /lien », puis valide avec Entrée. Le gras, l’italique et les autres enrichissements s’appliquent à ce que tu tapes ensuite, exactement comme le bouton gras de n’importe quel traitement de texte sans sélection. Si tu déplaces le curseur, l’enrichissement est désactivé.",
+      "p2": "« Lien » ouvre à l’emplacement du curseur le même champ que dans le menu textuel : saisis une adresse web ou un titre de page, et des suggestions de pages s’affichent. Comme rien n’est sélectionné, le lien s’insère avec son propre texte : le titre de la page ou l’adresse telle que tu l’as tapée. « Couleur » ouvre les couleurs de texte et d’arrière-plan pour ce que tu vas taper ensuite, « Émoji » ouvre le sélecteur d’émojis, et « Commenter » démarre un commentaire sur le bloc où se trouve le curseur.",
+      "p3": "Tout est possible sans souris : touches fléchées et Entrée dans le menu barre oblique ainsi que dans les sélecteurs ouverts, Échap pour revenir au texte. Sur mobile, tape « / » sur le clavier virtuel et sélectionne l’entrée avec le doigt. Ne figurent pas dans le menu barre oblique : « Convertir en un autre bloc » (ce sont les blocs situés au-dessus) et « Envoyer à l’IA », qui nécessite un passage sélectionné ; le chat IA a de toute façon déjà accès à la page ouverte."
+    },
+    "where": "Dans l’éditeur, tape « / » et choisis sous « Dans le texte », par exemple « /gras », « /lien », « /couleur » ou « /émoji »."
+  },
   "hinweisbox": {
     "title": "Encadrés avec symbole, titre et couleur",
     "summary": "Un encadré est un bloc doté d’un symbole au début, d’un petit titre et d’une bordure colorée. Sa signification est donnée par le symbole et le titre, et non par la seule couleur, afin de rester lisible même en cas de daltonisme.",

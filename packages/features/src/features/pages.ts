@@ -39,6 +39,13 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     claims: { screens: ['/arbeitsbereich/:x/seite/:x'] },
   }),
   defineFeature({
+    id: 'textmenue-ohne-markierung',
+    area: 'seiten',
+    since: '2026-12-09',
+    references: ['#382'],
+    ui: {},
+  }),
+  defineFeature({
     id: 'hinweisbox',
     area: 'seiten',
     since: '2026-11-27',

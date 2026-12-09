@@ -134,11 +134,69 @@
     "basic": "Basic",
     "lists": "Lists",
     "media": "Media",
-    "advanced": "Advanced"
+    "advanced": "Advanced",
+    "inline": "Inline"
   },
   "slashMenu": {
-    "label": "Insert block",
-    "empty": "No block matches “{query}”."
+    "label": "Insert and format",
+    "empty": "Nothing matches “{query}”."
+  },
+  "slashInline": {
+    "bold": {
+      "label": "Bold",
+      "description": "What you type from here will be bold",
+      "keywords": "bold strong"
+    },
+    "italic": {
+      "label": "Italic",
+      "description": "What you type from here will be italic",
+      "keywords": "italic emphasis oblique"
+    },
+    "underline": {
+      "label": "Underline",
+      "description": "What you type from here will be underlined",
+      "keywords": "underline underlined"
+    },
+    "strike": {
+      "label": "Strikethrough",
+      "description": "What you type from here will be struck through",
+      "keywords": "strike strikethrough crossed out"
+    },
+    "code": {
+      "label": "Inline code",
+      "description": "What you type from here will appear as code",
+      "keywords": "code inline monospace source"
+    },
+    "superscript": {
+      "label": "Superscript",
+      "description": "What you type from here will be superscript",
+      "keywords": "superscript exponent power"
+    },
+    "subscript": {
+      "label": "Subscript",
+      "description": "What you type from here will be subscript",
+      "keywords": "subscript index"
+    },
+    "link": {
+      "label": "Link",
+      "description": "Insert a link to a page or web address",
+      "keywords": "link url website webpage hyperlink address"
+    },
+    "color": {
+      "label": "Color",
+      "description": "Text or background color for what you type from here",
+      "keywords": "color colour text color background highlight"
+    },
+    "emoji": {
+      "label": "Emoji",
+      "description": "Insert an emoji here",
+      "keywords": "emoji smiley symbol"
+    },
+    "comment": {
+      "label": "Comment",
+      "description": "Write a comment on this block",
+      "keywords": "comment note annotate"
+    }
   },
   "blockHandle": {
     "insertBelow": "Insert block below",

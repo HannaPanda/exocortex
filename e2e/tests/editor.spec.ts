@@ -125,6 +125,71 @@ test.describe('editor', () => {
     );
   });
 
+  /**
+   * The selection toolbar's functions at the caret, with nothing marked
+   * (issue #382): they are in the slash menu, under "Im Text".
+   */
+  test('switches a mark on at the caret through the slash menu', async ({ page }) => {
+    await openEditor(page);
+    await page.keyboard.type('Davor ');
+    await page.keyboard.type('/fett');
+    await expect(page.getByTestId('slash-option-inline-bold')).toBeVisible();
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('stark');
+
+    await expect(page.locator('.exocortex-editor strong')).toHaveText('stark');
+    await expect(page.locator('.exocortex-editor p').first()).toHaveText('Davor stark');
+    // Nothing was marked, so the toolbar has nothing to stand over.
+    await expect(page.getByTestId('selection-toolbar')).toBeHidden();
+  });
+
+  test('colours what follows through the slash menu', async ({ page }) => {
+    await openEditor(page);
+    await page.keyboard.type('/farbe');
+    await page.keyboard.press('Enter');
+
+    const menu = page.getByTestId('caret-color-menu');
+    await expect(menu).toBeVisible();
+    await menu.getByTestId('text-color-red').click();
+    await page.keyboard.type('rot');
+
+    await expect(page.locator('.exocortex-editor [data-text-color="red"]')).toHaveText('rot');
+  });
+
+  test('inserts a link and an emoji at the caret through the slash menu', async ({ page }) => {
+    await openEditor(page);
+    await page.keyboard.type('Siehe ');
+    await page.keyboard.type('/link');
+    await page.keyboard.press('Enter');
+
+    await expect(page.getByTestId('caret-link-menu')).toBeVisible();
+    await expect(page.getByTestId('link-input')).toBeFocused();
+    await page.keyboard.type('example.com');
+    await page.keyboard.press('Enter');
+
+    // The link brings its own words, and what follows is plain text again.
+    const link = page.locator('.exocortex-editor a[href="https://example.com"]');
+    await expect(link).toHaveText('example.com');
+    await page.keyboard.type(' danach ');
+    await expect(link).toHaveText('example.com');
+
+    await page.keyboard.type('/emoji');
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('caret-emoji-menu')).toBeVisible();
+    await expect(page.getByTestId('emoji-search')).toBeFocused();
+    await page.keyboard.type('rakete');
+    await page.getByTestId('emoji-🚀').click();
+
+    await expect(page.locator('.exocortex-editor p').first()).toHaveText(
+      'Siehe example.com danach 🚀',
+    );
+    // Escape-free close: the caret is back in the text, behind the emoji.
+    await page.keyboard.type('!');
+    await expect(page.locator('.exocortex-editor p').first()).toHaveText(
+      'Siehe example.com danach 🚀!',
+    );
+  });
+
   test('inserts a block through the slash menu', async ({ page }) => {
     await openEditor(page);
 

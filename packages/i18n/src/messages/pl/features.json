@@ -82,6 +82,16 @@
     },
     "where": "Wpisz „/” w edytorze lub otwórz menu po lewej stronie bloku."
   },
+  "textmenue-ohne-markierung": {
+    "title": "Pogrubienie, link, kolor i emoji bez zaznaczania",
+    "summary": "To, co potrafi menu tekstowe nad zaznaczeniem, działa też w miejscu kursora: w menu ukośnika w sekcji „W tekście” znajdziesz pogrubienie, kursywę, podkreślenie, przekreślenie, kod, indeks górny i dolny, link, kolor, emoji oraz dodawanie komentarza.",
+    "details": {
+      "p1": "Pływające menu tekstowe pojawia się tylko wtedy, gdy coś jest zaznaczone. Jeśli jednak chcesz pisać dalej pogrubionym tekstem od pozycji kursora lub wstawić tam link, wpisz „/” i kilka liter, na przykład „/pogrubienie” lub „/link”, a następnie zatwierdź Enterem. Pogrubienie, kursywa i inne wyróżnienia obowiązują dla tekstu wpisywanego potem – zupełnie jak przycisk pogrubienia w dowolnym edytorze tekstu bez zaznaczenia. Gdy przesuniesz kursor, formatowanie znowu się wyłącza.",
+      "p2": "„Link” otwiera w miejscu kursora to samo pole, co w menu tekstowym: wpisz adres internetowy lub tytuł strony, a pasujące strony zostaną podpowiedziane. Ponieważ nic nie jest zaznaczone, link pojawi się z własnym tekstem: tytułem strony lub wpisanym przez ciebie adresem. „Kolor” otwiera kolory tekstu i tła dla tego, co wpiszesz dalej, „Emoji” wybór emoji, a „Dodaj komentarz” rozpoczyna komentarz do bloku, w którym stoi kursor.",
+      "p3": "Wszystko działa bez myszy: klawisze strzałek i Enter w menu ukośnika oraz w otwartych oknach wyboru, a Escape cofa cię do tekstu. Na telefonie wpisujesz „/” na klawiaturze ekranowej i wybierasz pozycję palcem. W menu ukośnika nie znajdziesz opcji „Przekształć w inny blok” (to bloki powyżej) ani „Wyślij do AI”, która wymaga zaznaczonego fragmentu; czat AI i tak zna otwartą stronę."
+    },
+    "where": "W edytorze wpisz „/” i wybierz opcję w sekcji „W tekście”, na przykład „/pogrubienie”, „/link”, „/kolor” lub „/emoji”."
+  },
   "hinweisbox": {
     "title": "Wyróżnienia z ikoną, nagłówkiem i kolorem",
     "summary": "Wyróżnienie to ramka z ikoną z przodu, małym nagłówkiem i kolorowym obramowaniem. O jego znaczeniu decydują ikona i nagłówek, a nie sam kolor – dzięki temu pozostaje czytelne także dla osób ze ślepotą barw.",

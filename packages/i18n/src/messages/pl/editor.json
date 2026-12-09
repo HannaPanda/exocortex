@@ -134,11 +134,69 @@
     "basic": "Podstawowe",
     "lists": "Listy",
     "media": "Multimedia",
-    "advanced": "Zaawansowane"
+    "advanced": "Zaawansowane",
+    "inline": "W tekście"
   },
   "slashMenu": {
-    "label": "Wstaw blok",
-    "empty": "Żaden blok nie pasuje do „{query}”."
+    "label": "Wstawianie i formatowanie",
+    "empty": "Nic nie pasuje do „{query}”."
+  },
+  "slashInline": {
+    "bold": {
+      "label": "Pogrubienie",
+      "description": "To, co wpiszesz od tego miejsca, będzie pogrubione",
+      "keywords": "pogrubienie wytłuszczenie bold strong"
+    },
+    "italic": {
+      "label": "Kursywa",
+      "description": "To, co wpiszesz od tego miejsca, będzie kursywą",
+      "keywords": "kursywa pochyły italic emphasis"
+    },
+    "underline": {
+      "label": "Podkreślenie",
+      "description": "To, co wpiszesz od tego miejsca, będzie podkreślone",
+      "keywords": "podkreślenie podkreśl underline"
+    },
+    "strike": {
+      "label": "Przekreślenie",
+      "description": "To, co wpiszesz od tego miejsca, będzie przekreślone",
+      "keywords": "przekreślenie przekreśl strike strikethrough"
+    },
+    "code": {
+      "label": "Kod w tekście",
+      "description": "To, co wpiszesz od tego miejsca, pojawi się jako kod",
+      "keywords": "kod źródłowy inline monospace"
+    },
+    "superscript": {
+      "label": "Indeks górny",
+      "description": "To, co wpiszesz od tego miejsca, będzie indeksem górnym",
+      "keywords": "indeks górny wykładnik superscript"
+    },
+    "subscript": {
+      "label": "Indeks dolny",
+      "description": "To, co wpiszesz od tego miejsca, będzie indeksem dolnym",
+      "keywords": "indeks dolny subscript"
+    },
+    "link": {
+      "label": "Link",
+      "description": "Wstaw link do strony lub adres internetowy",
+      "keywords": "link odnośnik łącze adres url strona www hyperlink"
+    },
+    "color": {
+      "label": "Kolor",
+      "description": "Kolor tekstu lub tła dla tego, co wpiszesz od tego miejsca",
+      "keywords": "kolor kolor tekstu tło wyróżnienie color colour highlight"
+    },
+    "emoji": {
+      "label": "Emoji",
+      "description": "Wstaw emoji w tym miejscu",
+      "keywords": "emoji emotikon buźka symbol"
+    },
+    "comment": {
+      "label": "Dodaj komentarz",
+      "description": "Napisz komentarz do tego bloku",
+      "keywords": "komentarz skomentuj uwaga comment"
+    }
   },
   "blockHandle": {
     "insertBelow": "Wstaw blok poniżej",

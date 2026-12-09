@@ -82,6 +82,16 @@
     },
     "where": "Type “/” in the editor, or open the menu to the left of a block."
   },
+  "textmenue-ohne-markierung": {
+    "title": "Bold, link, color, and emoji without selecting text",
+    "summary": "Everything the floating text menu can do on a selection is also available at the cursor position: under “Inline”, the slash menu offers Bold, Italic, Underline, Strikethrough, Code, Superscript, Subscript, Link, Color, Emoji, and Comment.",
+    "details": {
+      "p1": "The floating text menu only appears when text is selected. If you want to start typing in bold from the cursor or insert a link right there, simply type “/” followed by a few letters—such as “/bold” or “/link”—and press Enter to select it. Bold, italic, and the other styles apply to what you type next, just like pressing the bold button in any word processor without a selection. Once you move the cursor away, the styling turns off again.",
+      "p2": "“Link” opens the same input at the cursor as the text menu: enter a web address or page title, and matching pages are suggested. Because nothing is selected, the link is inserted with its own text: the page’s title or the URL as you typed it. “Color” opens text and background colors for what you type next, “Emoji” opens the emoji picker, and “Comment” starts a comment on the block where your cursor is located.",
+      "p3": "Everything works without a mouse: use arrow keys and Enter in the slash menu and opened pickers; Escape brings you right back to your text. On mobile, type “/” on the on-screen keyboard and tap the item. “Turn into another block” is not in the slash menu (those are the block items above it), nor is “Send to AI”, which requires selected text; the AI chat is already aware of the open page anyway."
+    },
+    "where": "Type “/” in the editor and choose under “Inline”, for example “/bold”, “/link”, “/color”, or “/emoji”."
+  },
   "hinweisbox": {
     "title": "Callout boxes with icon, heading, and color",
     "summary": "A callout is a box with an icon at the front, a small heading, and a colored border. What it means is conveyed by the icon and heading, not color alone, so it stays readable even with color vision deficiency.",

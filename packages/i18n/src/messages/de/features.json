@@ -82,6 +82,16 @@
     },
     "where": "Im Editor \"/\" tippen, oder das Menü links neben einem Block öffnen."
   },
+  "textmenue-ohne-markierung": {
+    "title": "Fett, Link, Farbe und Emoji ohne Markierung",
+    "summary": "Was das Textmenü über einer Markierung kann, geht auch an der Cursorstelle: im Schrägstrich-Menü stehen unter „Im Text“ Fett, Kursiv, Unterstrichen, Durchgestrichen, Code, Hoch- und Tiefgestellt, Link, Farbe, Emoji und Kommentieren.",
+    "details": {
+      "p1": "Das schwebende Textmenü erscheint nur, wenn etwas markiert ist. Willst du dagegen ab der Cursorstelle fett weiterschreiben oder dort einen Link setzen, tippst du „/“ und ein paar Buchstaben, etwa „/fett“ oder „/link“, und wählst mit Eingabe. Fett, Kursiv und die anderen Auszeichnungen gelten für das, was du danach tippst, so wie der Fett-Knopf in jedem Schreibprogramm ohne Markierung. Bewegst du den Cursor weg, ist die Auszeichnung wieder aus.",
+      "p2": "„Link“ öffnet an der Cursorstelle dasselbe Feld wie im Textmenü: eine Webadresse oder ein Seitentitel, und passende Seiten werden vorgeschlagen. Weil nichts markiert ist, kommt der Link mit eigenem Text: dem Titel der Seite oder der Adresse, wie du sie getippt hast. „Farbe“ öffnet die Text- und Hintergrundfarben für das, was du danach tippst, „Emoji“ die Emoji-Auswahl, und „Kommentieren“ beginnt einen Kommentar zu dem Block, in dem der Cursor steht.",
+      "p3": "Alles geht ohne Maus: Pfeiltasten und Eingabe im Schrägstrich-Menü, in den geöffneten Auswahlen ebenso, Escape bringt dich zurück in den Text. Auf dem Handy tippst du „/“ auf der Bildschirmtastatur und wählst den Eintrag mit dem Finger. Nicht im Schrägstrich-Menü stehen „In anderen Block umwandeln“ (das sind die Blöcke darüber) und „An KI schicken“, das eine markierte Stelle braucht; der KI-Chat kennt die offene Seite ohnehin."
+    },
+    "where": "Im Editor „/“ tippen und unter „Im Text“ wählen, zum Beispiel „/fett“, „/link“, „/farbe“ oder „/emoji“."
+  },
   "hinweisbox": {
     "title": "Hinweisboxen mit Symbol, Überschrift und Farbe",
     "summary": "Ein Hinweis ist ein Kasten mit einem Symbol vorne, einer kleinen Überschrift und einem farbigen Rahmen. Was er bedeutet, sagen Symbol und Überschrift, nicht die Farbe allein, damit er auch bei Farbsehschwäche lesbar bleibt.",

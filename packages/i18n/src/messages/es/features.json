@@ -82,6 +82,16 @@
     },
     "where": "En el editor, escribe «/» o abre el menú a la izquierda de un bloque."
   },
+  "textmenue-ohne-markierung": {
+    "title": "Negrita, enlace, color y emoji sin seleccionar texto",
+    "summary": "Lo que ofrece el menú de texto flotante sobre una selección también funciona donde esté el cursor: en el menú de barra inclinada encontrarás, bajo «En el texto», opciones como Negrita, Cursiva, Subrayado, Tachado, Código, Superíndice, Subíndice, Enlace, Color, Emoji y Comentar.",
+    "details": {
+      "p1": "El menú flotante de texto solo aparece cuando hay algo seleccionado. En cambio, si quieres seguir escribiendo en negrita a partir de la posición del cursor o insertar allí un enlace, escribe «/» y unas pocas letras, como «/negrita» o «/enlace», y pulsa Intro. Negrita, cursiva y los demás formatos se aplicarán a lo que escribas a continuación, igual que el botón de negrita de cualquier procesador de textos cuando no hay nada seleccionado. Si mueves el cursor a otro sitio, el formato se desactiva.",
+      "p2": "«Enlace» abre en la posición del cursor el mismo campo que el menú de texto: una dirección web o el título de una página, mostrándote páginas coincidentes como sugerencia. Al no haber texto seleccionado, el enlace se inserta con su propio texto: el título de la página o la dirección tal y como la hayas escrito. «Color» abre las opciones de color de texto y de fondo para lo que escribas a continuación, «Emoji» abre el selector de emojis y «Comentar» inicia un comentario en el bloque donde se encuentra el cursor.",
+      "p3": "Todo se puede hacer sin ratón: usa las teclas de flecha e Intro en el menú de barra inclinada y en los selectores desplegados; Escape te devuelve al texto. En el móvil, escribe «/» en el teclado en pantalla y pulsa la opción con el dedo. En el menú de barra inclinada no encontrarás «Convertir en otro bloque» (esos son los bloques de arriba) ni «Enviar a la IA», ya que este último requiere texto seleccionado; además, el chat de IA ya tiene en cuenta la página abierta."
+    },
+    "where": "En el editor, escribe «/» y elige una opción bajo «En el texto», por ejemplo «/negrita», «/enlace», «/color» o «/emoji»."
+  },
   "hinweisbox": {
     "title": "Cuadros de aviso con icono, encabezado y color",
     "summary": "Un aviso es un cuadro con un icono delante, un encabezado pequeño y un borde de color. Su significado lo transmiten el icono y el encabezado, no solo el color, para que siga siendo legible incluso con daltonismo.",

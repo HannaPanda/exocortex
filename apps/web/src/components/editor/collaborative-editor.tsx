@@ -78,6 +78,7 @@ import {
 import { PageLinkNodeView } from '@/components/editor/page-link-node-view';
 import { PageOutline } from '@/components/editor/page-outline/page-outline';
 import { SelectionToolbar } from '@/components/editor/selection-toolbar';
+import { useSlashInlineActions } from '@/components/editor/slash-inline-actions';
 import {
   createSlashExtension,
   createSlashKeyboard,
@@ -660,6 +661,9 @@ function EditorChrome({
   );
 
   const prompt = useBlockPrompt({ workspaceId, documentId });
+  // The slash menu's entries: the blocks, then the selection toolbar's
+  // functions for the caret (issue #382), whose menus `menu.element` holds.
+  const menu = useSlashInlineActions({ editor, workspaceId, documentId, catalog });
   const linkNavigation = useLinkNavigation({ workspaceId });
   // Asked before a table or another compound block is thrown away (issue #91).
   // It belongs here, not in the toolbars: they unmount when the text loses focus.
@@ -744,6 +748,7 @@ function EditorChrome({
               the caret's block (#238). */}
           <ActiveBlockMarkerSync editor={editor} />
           <SpellcheckSync editor={editor} />
+          {menu.element}
           {destructive.element}
           {imageEdit.element}
         </DestructiveConfirmProvider>
@@ -754,7 +759,7 @@ function EditorChrome({
       {/* Renders nothing: the code blocks' line numbers follow the reader's
           setting on a page they only read as well (issue #321). */}
       <CodeLineNumbersSync editor={editor} />
-      <SlashMenu editor={editor} keyboard={slashKeyboard} catalog={catalog} execute={runEntry} />
+      <SlashMenu editor={editor} keyboard={slashKeyboard} catalog={menu.items} execute={runEntry} />
       <MentionMenu
         editor={editor}
         keyboard={mentionKeyboard}

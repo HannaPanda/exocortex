@@ -134,11 +134,69 @@
     "basic": "Di base",
     "lists": "Elenchi",
     "media": "Elementi multimediali",
-    "advanced": "Avanzate"
+    "advanced": "Avanzate",
+    "inline": "Nel testo"
   },
   "slashMenu": {
-    "label": "Inserisci blocco",
-    "empty": "Nessun blocco corrisponde a „{query}“."
+    "label": "Inserisci e formatta",
+    "empty": "Nessun risultato per «{query}»."
+  },
+  "slashInline": {
+    "bold": {
+      "label": "Grassetto",
+      "description": "Ciò che scrivi da qui in poi sarà in grassetto",
+      "keywords": "grassetto marcato bold strong"
+    },
+    "italic": {
+      "label": "Corsivo",
+      "description": "Ciò che scrivi da qui in poi sarà in corsivo",
+      "keywords": "corsivo inclinato italic emphasis enfasi"
+    },
+    "underline": {
+      "label": "Sottolineato",
+      "description": "Ciò che scrivi da qui in poi sarà sottolineato",
+      "keywords": "sottolineato sottolinea sottolineare underline"
+    },
+    "strike": {
+      "label": "Barrato",
+      "description": "Ciò che scrivi da qui in poi sarà barrato",
+      "keywords": "barrato barra cancellato strike strikethrough"
+    },
+    "code": {
+      "label": "Codice nel testo",
+      "description": "Ciò che scrivi da qui in poi apparirà come codice",
+      "keywords": "codice testo sorgente inline monospace"
+    },
+    "superscript": {
+      "label": "Apice",
+      "description": "Ciò che scrivi da qui in poi apparirà in apice",
+      "keywords": "apice esponente sopra superscript"
+    },
+    "subscript": {
+      "label": "Pedice",
+      "description": "Ciò che scrivi da qui in poi apparirà in pedice",
+      "keywords": "pedice indice sotto subscript"
+    },
+    "link": {
+      "label": "Link",
+      "description": "Inserisci un link a una pagina o a un indirizzo web",
+      "keywords": "link collegamento collega indirizzo url sito web hyperlink"
+    },
+    "color": {
+      "label": "Colore",
+      "description": "Colore del testo o dello sfondo per ciò che scrivi da qui in poi",
+      "keywords": "colore colore testo sfondo evidenzia evidenziare color colour highlight"
+    },
+    "emoji": {
+      "label": "Emoji",
+      "description": "Inserisci un’emoji in questo punto",
+      "keywords": "emoji smiley faccina simbolo"
+    },
+    "comment": {
+      "label": "Commenta",
+      "description": "Scrivi un commento su questo blocco",
+      "keywords": "commento commenta annotazione comment"
+    }
   },
   "blockHandle": {
     "insertBelow": "Inserisci blocco sotto",

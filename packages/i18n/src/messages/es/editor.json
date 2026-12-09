@@ -134,11 +134,69 @@
     "basic": "Básicos",
     "lists": "Listas",
     "media": "Multimedia",
-    "advanced": "Avanzado"
+    "advanced": "Avanzado",
+    "inline": "En el texto"
   },
   "slashMenu": {
-    "label": "Insertar bloque",
-    "empty": "Ningún bloque coincide con «{query}»."
+    "label": "Insertar y dar formato",
+    "empty": "No hay resultados para «{query}»."
+  },
+  "slashInline": {
+    "bold": {
+      "label": "Negrita",
+      "description": "Lo que escribas a partir de aquí estará en negrita",
+      "keywords": "negrita fuerte bold strong"
+    },
+    "italic": {
+      "label": "Cursiva",
+      "description": "Lo que escribas a partir de aquí estará en cursiva",
+      "keywords": "cursiva italica italic emphasis"
+    },
+    "underline": {
+      "label": "Subrayado",
+      "description": "Lo que escribas a partir de aquí estará subrayado",
+      "keywords": "subrayado subrayar underline"
+    },
+    "strike": {
+      "label": "Tachado",
+      "description": "Lo que escribas a partir de aquí estará tachado",
+      "keywords": "tachado tachar strike strikethrough"
+    },
+    "code": {
+      "label": "Código en el texto",
+      "description": "Lo que escribas a partir de aquí aparecerá como código",
+      "keywords": "codigo código inline monospace fuente"
+    },
+    "superscript": {
+      "label": "Superíndice",
+      "description": "Lo que escribas a partir de aquí aparecerá como superíndice",
+      "keywords": "superindice superíndice exponente superscript alto"
+    },
+    "subscript": {
+      "label": "Subíndice",
+      "description": "Lo que escribas a partir de aquí aparecerá como subíndice",
+      "keywords": "subindice subíndice subscript bajo"
+    },
+    "link": {
+      "label": "Enlace",
+      "description": "Insertar un enlace a una página o dirección web",
+      "keywords": "enlace link vincular direccion dirección url pagina página hyperlink"
+    },
+    "color": {
+      "label": "Color",
+      "description": "Color de texto o de fondo para lo que escribas a partir de aquí",
+      "keywords": "color texto fondo resaltar destacar highlight colour"
+    },
+    "emoji": {
+      "label": "Emoji",
+      "description": "Insertar un emoji aquí",
+      "keywords": "emoji emoticono smiley simbolo símbolo"
+    },
+    "comment": {
+      "label": "Comentar",
+      "description": "Escribir un comentario en este bloque",
+      "keywords": "comentario comentar nota comment"
+    }
   },
   "blockHandle": {
     "insertBelow": "Insertar bloque debajo",

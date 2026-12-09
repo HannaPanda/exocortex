@@ -82,6 +82,16 @@
     },
     "where": "Typ in de editor \"/\", of open het menu links naast een blok."
   },
+  "textmenue-ohne-markierung": {
+    "title": "Vetgedrukt, link, kleur en emoji zonder selectie",
+    "summary": "Wat het tekstmenu boven een selectie kan, kan ook op de cursorpositie: in het slash-menu vind je onder „In tekst“ vetgedrukt, cursief, onderstreept, doorgehaald, code, superscript en subscript, link, kleur, emoji en opmerking toevoegen.",
+    "details": {
+      "p1": "Het zwevende tekstmenu verschijnt alleen wanneer er iets geselecteerd is. Wil je daarentegen vanaf de cursorpositie vetgedrukt verder typen of daar een link plaatsen, typ dan „/“ en een paar letters, zoals „/vet“ of „/link“, en bevestig met Enter. Vetgedrukt, cursief en de andere opmaken gelden voor wat je daarna typt, net zoals de vetgedrukt-knop in elk tekstverwerkingsprogramma zonder selectie. Verplaats je de cursor, dan is de opmaak weer uitgeschakeld.",
+      "p2": "„Link“ opent op de cursorpositie hetzelfde veld als in het tekstmenu: een webadres of een paginatitel, en passende pagina’s worden voorgesteld. Omdat er niets geselecteerd is, krijgt de link een eigen tekst: de titel van de pagina of het adres zoals je het hebt getypt. „Kleur“ opent de tekst- en achtergrondkleuren voor wat je daarna typt, „Emoji“ de emoji-kiezer, en „Opmerking toevoegen“ start een opmerking bij het blok waarin de cursor staat.",
+      "p3": "Alles kan zonder muis: pijltjestoetsen en Enter in het slash-menu, evenals in de geopende keuzemenu’s; Escape brengt je terug naar de tekst. Op je telefoon typ je „/“ op het schermtoetsenbord en tik je met je vinger op het item. Niet in het slash-menu staan „Omzetten naar ander blok“ (dat zijn de blokken erboven) en „Naar AI sturen“, waarvoor een selectie nodig is; de AI-chat kent de geopende pagina immers al."
+    },
+    "where": "Typ in de editor „/“ en kies onder „In tekst“, bijvoorbeeld „/vet“, „/link“, „/kleur“ of „/emoji“."
+  },
   "hinweisbox": {
     "title": "Opmerkingvakken met pictogram, kop en kleur",
     "summary": "Een opmerking is een kader met een pictogram vooraan, een kleine kop en een gekleurde rand. Wat het betekent, blijkt uit het pictogram en de kop, niet alleen uit de kleur, zodat het ook bij kleurenblindheid leesbaar blijft.",

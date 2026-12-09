@@ -134,11 +134,69 @@
     "basic": "Grundlagen",
     "lists": "Listen",
     "media": "Medien",
-    "advanced": "Erweitert"
+    "advanced": "Erweitert",
+    "inline": "Im Text"
   },
   "slashMenu": {
-    "label": "Block einfügen",
-    "empty": "Kein Block passt zu „{query}“."
+    "label": "Einfügen und formatieren",
+    "empty": "Nichts passt zu „{query}“."
+  },
+  "slashInline": {
+    "bold": {
+      "label": "Fett",
+      "description": "Was du ab hier tippst, wird fett",
+      "keywords": "fett stark bold strong"
+    },
+    "italic": {
+      "label": "Kursiv",
+      "description": "Was du ab hier tippst, wird kursiv",
+      "keywords": "kursiv schräg italic emphasis"
+    },
+    "underline": {
+      "label": "Unterstrichen",
+      "description": "Was du ab hier tippst, wird unterstrichen",
+      "keywords": "unterstrichen unterstreichen underline"
+    },
+    "strike": {
+      "label": "Durchgestrichen",
+      "description": "Was du ab hier tippst, wird durchgestrichen",
+      "keywords": "durchgestrichen durchstreichen strike strikethrough"
+    },
+    "code": {
+      "label": "Code im Text",
+      "description": "Was du ab hier tippst, erscheint als Code",
+      "keywords": "code quelltext inline monospace"
+    },
+    "superscript": {
+      "label": "Hochgestellt",
+      "description": "Was du ab hier tippst, steht hochgestellt",
+      "keywords": "hochgestellt hoch exponent superscript"
+    },
+    "subscript": {
+      "label": "Tiefgestellt",
+      "description": "Was du ab hier tippst, steht tiefgestellt",
+      "keywords": "tiefgestellt tief index subscript"
+    },
+    "link": {
+      "label": "Link",
+      "description": "Link auf eine Seite oder Webadresse einfügen",
+      "keywords": "link verweis verlinken adresse url webseite hyperlink"
+    },
+    "color": {
+      "label": "Farbe",
+      "description": "Text- oder Hintergrundfarbe für das, was du ab hier tippst",
+      "keywords": "farbe textfarbe hintergrund hervorheben color colour highlight"
+    },
+    "emoji": {
+      "label": "Emoji",
+      "description": "Emoji an dieser Stelle einfügen",
+      "keywords": "emoji smiley symbol"
+    },
+    "comment": {
+      "label": "Kommentieren",
+      "description": "Kommentar zu diesem Block schreiben",
+      "keywords": "kommentar kommentieren anmerkung comment"
+    }
   },
   "blockHandle": {
     "insertBelow": "Block darunter einfügen",

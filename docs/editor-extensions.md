@@ -70,6 +70,21 @@ inserts with `inserts`. The slash menu asks `blockCatalogAllowedAt(catalog,
 $pos)` where the slash was typed, so the database (`inserts: 'databaseEmbed'`)
 is not offered inside a table cell (next section).
 
+The slash menu shows one group after the blocks that holds no block: `inline`
+("Im Text", issue #382), the selection toolbar's functions for a caret with
+nothing marked. Bold, italic, underline, strike, code, superscript and
+subscript switch a stored mark on for what is typed next; "Link", "Farbe" and
+"Emoji" open the toolbar's own `LinkMenu`, `ColorMenu` and `EmojiMenu` at the
+caret (no trigger, opened by `openRequest`, placed by `caret-anchor.ts`); a
+link inserted with nothing marked brings its own words, the page title or the
+address as typed. "Kommentieren" opens a comment on the caret's block. The
+entries are built in `slash-inline-actions.tsx` in the catalog's shape, so the
+menu filters and groups them alike, and their words and search terms are in
+`editor.slashInline`; they never enter the catalog, so the turn-into and block
+menus stay blocks only. Left out on purpose: turning into another block (the
+blocks are the slash menu already), "An KI schicken" (it needs a passage) and
+the block actions (the handle).
+
 ## What a table cell holds
 
 A table cell holds no database, at any depth (issue #312, Johanna's decision
@@ -130,6 +145,8 @@ All of it lives in `apps/web/src/components/editor` and contributes **no** schem
 | `link-navigation.tsx`           | `useLinkNavigation`: what following a resolved link _does_ (new tab, router push, `wiki:` lookup plus its ambiguous/missing/error dialogs). A new tab goes through `openInNewTab` in `lib/external-links.ts`, which uses the same window in an installed app on Firefox for Android, where a new tab is dropped (issue #352); `ExternalLinkFallback` in the root layout does the same for every other `target="_blank"` anchor |
 | `emoji-menu.tsx`                | emoji picker (inserts characters)                                                                                                                                                                                                                                                                                                                                                                                              |
 | `slash-menu.tsx`                | `/` block menu, reads the catalog                                                                                                                                                                                                                                                                                                                                                                                              |
+| `slash-inline-actions.tsx`      | the slash menu's "Im Text" entries (issue #382): marks for what follows, and the link, colour and emoji menus and a comment at the caret                                                                                                                                                                                                                                                                                       |
+| `caret-anchor.ts`               | the caret as a popover anchor, and focus back into the text when a menu opened there closes; `open-request.ts` opens a menu from outside                                                                                                                                                                                                                                                                                       |
 | `mention-menu.tsx`              | `@` menu for pages, people and dates                                                                                                                                                                                                                                                                                                                                                                                           |
 | `emoji-shortcode-menu.tsx`      | `:` menu: emoji by name in the reader's language or by shortcode (`:tada`), inserted as text; where a colon may open it is `lib/emoji-shortcode.ts` (issues #269, #367)                                                                                                                                                                                                                                                        |
 | `block-handle.tsx`              | drag handle in the outer lane of the interaction gutter (docs/ui-system.md, and docs/deviations.md 17)                                                                                                                                                                                                                                                                                                                         |

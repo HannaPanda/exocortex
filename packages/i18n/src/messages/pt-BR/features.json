@@ -82,6 +82,16 @@
     },
     "where": "No editor, digite \"/\" ou abra o menu à esquerda de um bloco."
   },
+  "textmenue-ohne-markierung": {
+    "title": "Negrito, link, cor e emoji sem seleção",
+    "summary": "O que o menu de texto faz sobre uma seleção também funciona na posição do cursor: no menu de barra, você encontra em „No texto“ opções como Negrito, Itálico, Sublinhado, Tachado, Código, Sobrescrito, Subscrito, Link, Cor, Emoji e Comentar.",
+    "details": {
+      "p1": "O menu flutuante de texto só aparece quando algo está selecionado. Se você quiser continuar escrevendo em negrito a partir do cursor ou inserir um link ali, basta digitar „/“ e algumas letras, como „/negrito“ ou „/link“, e confirmar com Enter. Negrito, itálico e as outras formatações valem para o que você digitar em seguida, como o botão de negrito em qualquer editor sem seleção de texto. Se mover o cursor para outro lugar, a formatação é desativada.",
+      "p2": "„Link“ abre na posição do cursor o mesmo campo do menu de texto: um endereço web ou o título de uma página, com sugestões de páginas correspondentes. Como nada está selecionado, o link é inserido com seu próprio texto: o título da página ou o endereço que você digitou. „Cor“ abre as cores de texto e de fundo para o que você digitar a seguir, „Emoji“ abre o seletor de emojis, e „Comentar“ inicia um comentário no bloco em que o cursor está.",
+      "p3": "Tudo funciona sem mouse: teclas de seta e Enter no menu de barra, o mesmo nas opções abertas, e Escape leva você de volta ao texto. No celular, digite „/“ no teclado virtual e toque na opção desejada. Não estão no menu de barra as opções „Transformar em outro bloco“ (que são os próprios blocos acima) e „Enviar para a IA“, que exige um trecho selecionado; de todo modo, o chat de IA já conhece a página aberta."
+    },
+    "where": "No editor, digite „/“ e escolha em „No texto“, por exemplo „/negrito“, „/link“, „/cor“ ou „/emoji“."
+  },
   "hinweisbox": {
     "title": "Caixas de destaque com ícone, título e cor",
     "summary": "Um destaque é uma caixa com um ícone na frente, um pequeno título e uma borda colorida. O significado vem do ícone e do título, não apenas da cor, garantindo que continue legível mesmo para quem tem daltonismo.",

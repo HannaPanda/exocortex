@@ -134,11 +134,69 @@
     "basic": "Basis",
     "lists": "Lijsten",
     "media": "Media",
-    "advanced": "Geavanceerd"
+    "advanced": "Geavanceerd",
+    "inline": "In de tekst"
   },
   "slashMenu": {
-    "label": "Blok invoegen",
-    "empty": "Geen blok past bij “{query}”."
+    "label": "Invoegen en opmaken",
+    "empty": "Niets komt overeen met „{query}”."
+  },
+  "slashInline": {
+    "bold": {
+      "label": "Vet",
+      "description": "Wat je vanaf hier typt, wordt vetgedrukt",
+      "keywords": "vet vetgedrukt bold strong"
+    },
+    "italic": {
+      "label": "Cursief",
+      "description": "Wat je vanaf hier typt, wordt cursief",
+      "keywords": "cursief schuin italic emphasis"
+    },
+    "underline": {
+      "label": "Onderstreept",
+      "description": "Wat je vanaf hier typt, wordt onderstreept",
+      "keywords": "onderstreept onderstrepen underline"
+    },
+    "strike": {
+      "label": "Doorgestreept",
+      "description": "Wat je vanaf hier typt, wordt doorgestreept",
+      "keywords": "doorgestreept doorstrepen strike strikethrough"
+    },
+    "code": {
+      "label": "Code in tekst",
+      "description": "Wat je vanaf hier typt, verschijnt als code",
+      "keywords": "code broncode inline monospace"
+    },
+    "superscript": {
+      "label": "Superscript",
+      "description": "Wat je vanaf hier typt, wordt verhoogd weergegeven",
+      "keywords": "superscript verhoogd exponent"
+    },
+    "subscript": {
+      "label": "Subscript",
+      "description": "Wat je vanaf hier typt, wordt verlaagd weergegeven",
+      "keywords": "subscript verlaagd index"
+    },
+    "link": {
+      "label": "Link",
+      "description": "Link naar een pagina of webadres invoegen",
+      "keywords": "link verwijzing linken koppeling adres url website hyperlink"
+    },
+    "color": {
+      "label": "Kleur",
+      "description": "Tekst- of achtergrondkleur voor wat je vanaf hier typt",
+      "keywords": "kleur tekstkleur achtergrond markeren color colour highlight"
+    },
+    "emoji": {
+      "label": "Emoji",
+      "description": "Emoji op deze plek invoegen",
+      "keywords": "emoji smiley symbool"
+    },
+    "comment": {
+      "label": "Reageren",
+      "description": "Een reactie op dit blok schrijven",
+      "keywords": "opmerking reactie reageren commentaar comment"
+    }
   },
   "blockHandle": {
     "insertBelow": "Blok hieronder invoegen",

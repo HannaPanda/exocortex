@@ -49,12 +49,30 @@ export const BLOCK_ICON_NAMES = [
   'LayoutGrid',
   'ListFilter',
   'Blocks',
+  // The inline entries of the slash menu (issue #382), the same icons the
+  // selection toolbar shows for them.
+  'Bold',
+  'Italic',
+  'Underline',
+  'Strikethrough',
+  'Superscript',
+  'Subscript',
+  'Link',
+  'Baseline',
+  'MessageSquarePlus',
 ] as const;
 
 export type BlockIconName = (typeof BLOCK_ICON_NAMES)[number];
 
-/** Menu sections, in the order they are shown. */
-export const BLOCK_GROUPS = ['basic', 'lists', 'media', 'advanced'] as const;
+/**
+ * Menu sections, in the order they are shown.
+ *
+ * `inline` holds no block: it is the slash menu's share of the selection
+ * toolbar (marks, link, colour, emoji, comment), for the caret where nothing is
+ * marked (issue #382). Its entries are built in `apps/web`, because most of them
+ * open a menu there, and they never reach the turn-into or block menus.
+ */
+export const BLOCK_GROUPS = ['basic', 'lists', 'media', 'advanced', 'inline'] as const;
 
 export type BlockGroup = (typeof BLOCK_GROUPS)[number];
 
@@ -64,6 +82,7 @@ export const BLOCK_GROUP_LABELS: Readonly<Record<BlockGroup, string>> = {
   lists: 'Listen',
   media: 'Medien',
   advanced: 'Erweitert',
+  inline: 'Im Text',
 };
 
 /**

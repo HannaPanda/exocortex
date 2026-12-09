@@ -134,11 +134,69 @@
     "basic": "Éléments de base",
     "lists": "Listes",
     "media": "Médias",
-    "advanced": "Avancé"
+    "advanced": "Avancé",
+    "inline": "Dans le texte"
   },
   "slashMenu": {
-    "label": "Insérer un bloc",
-    "empty": "Aucun bloc ne correspond à « {query} »."
+    "label": "Insérer et formater",
+    "empty": "Aucun résultat pour « {query} »."
+  },
+  "slashInline": {
+    "bold": {
+      "label": "Gras",
+      "description": "Ce que tu écris à partir d’ici sera en gras",
+      "keywords": "gras fort bold strong"
+    },
+    "italic": {
+      "label": "Italique",
+      "description": "Ce que tu écris à partir d’ici sera en italique",
+      "keywords": "italique penché italic emphasis"
+    },
+    "underline": {
+      "label": "Souligné",
+      "description": "Ce que tu écris à partir d’ici sera souligné",
+      "keywords": "souligné souligner underline"
+    },
+    "strike": {
+      "label": "Barré",
+      "description": "Ce que tu écris à partir d’ici sera barré",
+      "keywords": "barré barrer strike strikethrough"
+    },
+    "code": {
+      "label": "Code dans le texte",
+      "description": "Ce que tu écris à partir d’ici apparaîtra sous forme de code",
+      "keywords": "code source inline monospace"
+    },
+    "superscript": {
+      "label": "Exposant",
+      "description": "Ce que tu écris à partir d’ici sera en exposant",
+      "keywords": "exposant haut superscript"
+    },
+    "subscript": {
+      "label": "Indice",
+      "description": "Ce que tu écris à partir d’ici sera en indice",
+      "keywords": "indice bas subscript"
+    },
+    "link": {
+      "label": "Lien",
+      "description": "Insérer un lien vers une page ou une adresse web",
+      "keywords": "lien lier adresse url page web site hyperlink"
+    },
+    "color": {
+      "label": "Couleur",
+      "description": "Couleur du texte ou d’arrière-plan pour ce que tu écris à partir d’ici",
+      "keywords": "couleur texte arrière-plan surligner color colour highlight"
+    },
+    "emoji": {
+      "label": "Émoji",
+      "description": "Insérer un émoji à cet endroit",
+      "keywords": "emoji émoji smiley symbole"
+    },
+    "comment": {
+      "label": "Commenter",
+      "description": "Écrire un commentaire sur ce bloc",
+      "keywords": "commentaire commenter remarque comment"
+    }
   },
   "blockHandle": {
     "insertBelow": "Insérer un bloc en dessous",
