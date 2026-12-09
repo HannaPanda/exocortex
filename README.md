@@ -241,7 +241,10 @@ architecture decision behind it, so the details are one search away.
 - API tokens confined to a page or a branch: such a token reaches nothing else,
   not through search, references, listings or the trash, and a workspace-wide
   request is refused rather than filtered (ADR-044)
-- calendars: iCal import and export, reminders, event pages
+- calendars: iCal import and export, reminders, event pages; a person
+  connects their own CalDAV calendar (address, login, password stored
+  encrypted and never shown again) and gets its appointments as databases
+  and its reminders on their own devices (issue #379, ADR-109)
 - push notifications on the installed app (ADR-048): an appointment about to
   start, a date in a database column one asked to be reminded of (issue #372),
   a comment on one's own page, and an agent that has something to say

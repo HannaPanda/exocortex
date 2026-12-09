@@ -65,6 +65,21 @@ const MATRIX_PATH = join(repoRoot, 'docs/capability-matrix.md');
  */
 const SURFACE_EXEMPT = [
   {
+    tool: 'exo_calendar_account_test',
+    reason:
+      "A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.",
+  },
+  {
+    tool: 'exo_calendar_account_connect',
+    reason:
+      "A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.",
+  },
+  {
+    tool: 'exo_calendar_account_update',
+    reason:
+      "A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.",
+  },
+  {
     tool: 'exo_search_answer',
     reason:
       "The search area's short AI answer (issue #298) asks a model to read passages and answer. A run of the built-in AI is that model already: it reads the same passages through exo_context_compile, and a second model call would pay twice for the same reading.",

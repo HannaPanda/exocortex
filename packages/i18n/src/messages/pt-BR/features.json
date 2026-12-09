@@ -639,6 +639,17 @@
     },
     "where": "Criar uma visualização do tipo calendário e escolher a coluna de data."
   },
+  "eigener-kalender": {
+    "title": "Conectar seu próprio calendário",
+    "summary": "Você conecta seu próprio calendário CalDAV, por exemplo no mailbox.org, Nextcloud ou Posteo, com endereço, nome de usuário e senha. Seus compromissos vão parar como bancos de dados em um espaço de trabalho à sua escolha e te lembram via push.",
+    "details": {
+      "p1": "Antes de salvar, o eXocortex verifica se a conexão funciona e lista os calendários encontrados. Em seguida, a primeira sincronização cria um banco de dados no nível superior do espaço de trabalho escolhido para cada calendário, e tudo o que mudar é atualizado a cada cinco minutos. Os compromissos aparecem lá, na visualização de calendário e em „Vencendo em breve“ na página inicial.",
+      "p2": "Antes de um compromisso, o eXocortex envia uma notificação push para os seus dispositivos, exatamente como você configurou em Configurações → Notificações para compromissos, e apenas para você. A antecedência e o fuso horário vêm das configurações do espaço de trabalho.",
+      "p3": "Sua senha é armazenada de forma criptografada e nunca mais é exibida, nem para agentes nem para tokens. Se o endereço ou o nome de usuário forem alterados, ela deve ser digitada novamente. O envio ocorre apenas via https para endereços públicos, e se o servidor redirecionar para outro computador, isso será recusado para que sua senha não vá parar em outro lugar.",
+      "p4": "Se você desconectar, a senha será apagada e os bancos de dados permanecerão como páginas normais, apenas sem sincronização. Agentes visualizam suas conexões via exo_calendar_accounts, acionam a sincronização com exo_calendar_account_sync e desconectam com exo_calendar_account_disconnect; conectar e alterar é possível via MCP com exo_calendar_account_connect e exo_calendar_account_update, mas nunca pela IA integrada, para que nenhuma senha vá parar em um chat."
+    },
+    "where": "Via MCP com exo_calendar_account_connect."
+  },
   "datenbanken": {
     "title": "Bancos de dados com linhas que são páginas reais",
     "summary": "Um banco de dados é uma página cujas páginas filhas são as linhas. Cada linha é, portanto, uma página completa: pode ter conteúdo, receber links e até ter subpáginas, em vez de ser apenas um registro em uma tabela.",

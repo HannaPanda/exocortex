@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-340 routes are reachable from at least one client; 204 from all three.
+346 routes are reachable from at least one client; 204 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -46,6 +46,7 @@ reorder routes shipped with no way to them in the browser.
 | `DELETE /api/eval-cases/:x` | ✓ | · | ✓ | `exo_eval_case_delete` |
 | `DELETE /api/eval-runs/:x` | ✓ | · | ✓ | `exo_eval_run_delete` |
 | `DELETE /api/me/api-tokens/:x` | ✓ | · | · | — |
+| `DELETE /api/me/calendars/:x` | · | ✓ | ✓ | `exo_calendar_account_disconnect` |
 | `DELETE /api/me/connections/:x` | ✓ | · | · | — |
 | `DELETE /api/me/favorites/:x` | ✓ | ✓ | ✓ | `exo_favorite_remove` |
 | `DELETE /api/me/knowledge-map-appearance` | · | ✓ | ✓ | `exo_knowledge_map_appearance_set` |
@@ -121,6 +122,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/features` | ✓ | ✓ | ✓ | `exo_features` |
 | `GET /api/mcp/clients/:x` | ✓ | · | · | — |
 | `GET /api/me/api-tokens` | ✓ | · | · | — |
+| `GET /api/me/calendars` | · | ✓ | ✓ | `exo_calendar_accounts` |
 | `GET /api/me/connections` | ✓ | · | · | — |
 | `GET /api/me/favorites` | ✓ | ✓ | ✓ | `exo_favorites` |
 | `GET /api/me/knowledge-map-appearance` | ✓ | ✓ | ✓ | `exo_knowledge_map_appearance` |
@@ -210,6 +212,7 @@ reorder routes shipped with no way to them in the browser.
 | `PATCH /api/entities/:x` | ✓ | ✓ | ✓ | `exo_entity_update` |
 | `PATCH /api/eval-attempts/:x/review` | ✓ | · | ✓ | `exo_eval_attempt_review` |
 | `PATCH /api/eval-cases/:x` | ✓ | · | ✓ | `exo_eval_case_update` |
+| `PATCH /api/me/calendars/:x` | · | · | ✓ | `exo_calendar_account_update` |
 | `PATCH /api/me/knowledge-map-appearance` | · | ✓ | ✓ | `exo_knowledge_map_appearance_set` |
 | `PATCH /api/me/notification-preferences` | ✓ | ✓ | ✓ | `exo_notification_preference_set` |
 | `PATCH /api/me/preferences` | ✓ | ✓ | ✓ | `exo_me_preferences_set` |
@@ -300,6 +303,9 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/invitations/accept` | ✓ | · | · | — |
 | `POST /api/invitations/preview` | ✓ | · | · | — |
 | `POST /api/me/api-tokens` | ✓ | · | · | — |
+| `POST /api/me/calendars` | · | · | ✓ | `exo_calendar_account_connect` |
+| `POST /api/me/calendars/:x/sync` | · | ✓ | ✓ | `exo_calendar_account_sync` |
+| `POST /api/me/calendars/test` | · | · | ✓ | `exo_calendar_account_test` |
 | `POST /api/me/favorites/:x` | ✓ | ✓ | ✓ | `exo_favorite_add` |
 | `POST /api/me/favorites/:x/reorder` | ✓ | ✓ | ✓ | `exo_favorite_reorder` |
 | `POST /api/me/push/devices` | ✓ | · | · | — |
@@ -465,6 +471,9 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_attachment_download_ticket` — mcp: Hands out an address a script fetches one file from (issue #204). The built-in AI has no disk and no shell, so the address could not be used by anything on that surface. What it can do with a file, it does through tools: a picture through `exo_attachment_read_image`, a document's text through `exo_attachment_read_text`.
 - `exo_attachment_upload_ticket` — mcp: Hands out an address a script POSTs a local file to (ADR-064). The built-in AI runs in the worker with no files of its own and no shell to run a script in, so on that surface the address could not be used by anything. What it would upload, it can already write with `exo_attachment_upload`.
 - `exo_attachment_upload_ticket_get` — mcp: Reads the state of a ticket from `exo_attachment_upload_ticket`, and only the caller's own. Same reason: the built-in AI can never hold one.
+- `exo_calendar_account_connect` — mcp: A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.
+- `exo_calendar_account_test` — mcp: A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.
+- `exo_calendar_account_update` — mcp: A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.
 - `exo_changeset_apply` — mcp: Applies a proposed changeset (issue #141, ADR-070). Deciding a proposal is a person's; the built-in AI would be approving what it or another run proposed, which is the review the proposal mode exists for.
 - `exo_changeset_reject` — mcp: Rejects a proposed changeset. Same reason: a decision on a proposal, and the built-in AI is never the one who decides.
 - `exo_chat_ask` — ai: The compact form of `exo_attention_request` for the chat a run of the built-in AI belongs to (issue #275, ADR-103): same route, same row, but always offered, because a run decides by itself that it has to ask. An external session has no chat of ours to show the choice in or to pause, and asks the same thing through `exo_attention_request`, which lands in the person's inbox.

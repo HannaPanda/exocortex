@@ -639,6 +639,17 @@
     },
     "where": "Crea una vista de tipo calendario y elige la columna de fecha."
   },
+  "eigener-kalender": {
+    "title": "Conectar tu propio calendario",
+    "summary": "Conecta tu propio calendario CalDAV (por ejemplo, de mailbox.org, Nextcloud o Posteo) con tu dirección, nombre de usuario y contraseña. Tus eventos se guardan como bases de datos en el espacio de trabajo que elijas y te envían recordatorios mediante notificaciones push.",
+    "details": {
+      "p1": "Antes de guardar, eXocortex comprueba si la conexión funciona e indica los calendarios encontrados. A continuación, la primera sincronización crea una base de datos para cada calendario en el nivel superior del espacio de trabajo seleccionado, y cada cinco minutos se actualizan los cambios. Los eventos aparecen allí, en la vista de calendario y en «Vence pronto» en la página de inicio.",
+      "p2": "Antes de un evento, eXocortex te avisa mediante una notificación push en tus dispositivos, según lo que hayas configurado en Ajustes → Notificaciones para eventos, y solo a ti. El tiempo de antelación y la zona horaria proceden de los ajustes del espacio de trabajo.",
+      "p3": "Tu contraseña se guarda cifrada y nunca se vuelve a mostrar, ni siquiera a un agente o token. Si se modifica la dirección o el nombre de usuario, hay que introducirla de nuevo. Solo se envía por https a direcciones públicas; si el servidor redirige a otro equipo, se rechaza para evitar que tu contraseña termine en otro lugar.",
+      "p4": "Si desconectas la cuenta, la contraseña se elimina y las bases de datos permanecen como páginas normales, solo que sin sincronización. Los agentes ven tus conexiones mediante exo_calendar_accounts, inician la sincronización con exo_calendar_account_sync y desconectan con exo_calendar_account_disconnect; conectar y modificar se realiza a través de MCP con exo_calendar_account_connect y exo_calendar_account_update, pero nunca mediante la IA integrada, para que ninguna contraseña termine en un chat."
+    },
+    "where": "A través de MCP con exo_calendar_account_connect."
+  },
   "datenbanken": {
     "title": "Bases de datos con filas que son páginas de verdad",
     "summary": "Una base de datos es una página cuyos elementos secundarios son las filas. Cada fila es, por tanto, una página completa: puede tener contenido, enlazarse y albergar a su vez subpáginas, en lugar de ser un simple registro en una tabla.",

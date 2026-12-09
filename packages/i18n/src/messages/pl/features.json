@@ -639,6 +639,17 @@
     },
     "where": "Utwórz widok typu kalendarz i wybierz kolumnę z datą."
   },
+  "eigener-kalender": {
+    "title": "Połącz swój własny kalendarz",
+    "summary": "Możesz połączyć swój własny kalendarz CalDAV, na przykład w mailbox.org, Nextcloud lub Posteo, podając adres, nazwę użytkownika i hasło. Twoje wydarzenia trafią jako bazy danych do wybranego obszaru roboczego i będą przypominać o sobie powiadomieniami push.",
+    "details": {
+      "p1": "Przed zapisaniem eXocortex sprawdza, czy połączenie działa, i wyświetla znalezione kalendarze. Następnie pierwsza synchronizacja tworzy dla każdego kalendarza bazę danych na najwyższym poziomie wybranego obszaru roboczego, a co pięć minut pobierane są wprowadzone zmiany. Wydarzenia pojawiają się tam, w widoku kalendarza oraz w sekcji „Wkrótce upływające” na stronie głównej.",
+      "p2": "Przed wydarzeniem eXocortex wysyła powiadomienie push na twoje urządzenia zgodnie z twoimi ustawieniami w Ustawienia → Powiadomienia dla wydarzeń – i tylko do ciebie. Czas wyprzedzenia oraz strefa czasowa pochodzą z ustawień obszaru roboczego.",
+      "p3": "Twoje hasło jest przechowywane w postaci zaszyfrowanej i nigdy więcej nie jest wyświetlane – również żadnemu agentowi ani tokenowi. Zmiana adresu lub nazwy użytkownika wymaga ponownego wprowadzenia hasła. Połączenie działa wyłącznie przez HTTPS z adresami publicznymi, a jeśli serwer przekierowuje na inny komputer, żądanie jest odrzucane, aby twoje hasło nie trafiło w niepowołane miejsce.",
+      "p4": "Gdy odłączysz kalendarz, hasło zostanie usunięte, a bazy danych pozostaną jako zwykłe strony, tyle że bez synchronizacji. Agenci widzą twoje połączenia za pomocą exo_calendar_accounts, uruchamiają synchronizację przez exo_calendar_account_sync i odłączają przez exo_calendar_account_disconnect; łączenie i modyfikowanie odbywa się przez MCP za pomocą exo_calendar_account_connect i exo_calendar_account_update, ale nigdy przez wbudowaną AI, aby hasło nie trafiło na czat."
+    },
+    "where": "Przez MCP za pomocą exo_calendar_account_connect."
+  },
   "datenbanken": {
     "title": "Bazy danych z wierszami będącymi pełnoprawnymi stronami",
     "summary": "Baza danych to strona, której elementami podrzędnymi są wiersze. Każdy wiersz jest pełnoprawną stroną: może zawierać treść, być linkowany i mieć własne podstrony, zamiast być zwykłym wpisem w tabeli.",

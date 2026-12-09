@@ -105,6 +105,21 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
     ],
   }),
   defineFeature({
+    id: 'eigener-kalender',
+    area: 'datenbanken',
+    since: '2026-12-09',
+    references: ['#379', 'ADR-109'],
+    ui: {},
+    tools: [
+      'exo_calendar_accounts',
+      'exo_calendar_account_test',
+      'exo_calendar_account_connect',
+      'exo_calendar_account_update',
+      'exo_calendar_account_disconnect',
+      'exo_calendar_account_sync',
+    ],
+  }),
+  defineFeature({
     id: 'datenbank-einbettung',
     area: 'datenbanken',
     since: '2026-08-05',

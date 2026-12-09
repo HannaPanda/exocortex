@@ -639,6 +639,17 @@
     },
     "where": "Een weergave van het type kalender aanmaken en de datumkolom kiezen."
   },
+  "eigener-kalender": {
+    "title": "Je eigen agenda verbinden",
+    "summary": "Je verbindt je eigen CalDAV-agenda, bijvoorbeeld bij mailbox.org, Nextcloud of Posteo, met adres, gebruikersnaam en wachtwoord. Je afspraken komen als databases in een werkruimte naar keuze terecht en herinneren je via pushberichten.",
+    "details": {
+      "p1": "Vóór het opslaan controleert eXocortex of de verbinding lukt en toont welke agenda’s zijn gevonden. Daarna maakt de eerste synchronisatie voor elke agenda een database aan op het hoogste niveau van de gekozen werkruimte, en elke vijf minuten wordt bijgewerkt wat er is veranderd. De afspraken verschijnen daar, in de agendaweergave en onder „Binnenkort verwacht” op de startpagina.",
+      "p2": "Vóór een afspraak meldt eXocortex zich via een pushbericht op je apparaten, precies zoals je dat onder Instellingen → Meldingen voor afspraken hebt ingesteld, en alleen bij jou. Waarschuwingstijd en tijdzone komen uit de instellingen van de werkruimte.",
+      "p3": "Je wachtwoord wordt versleuteld opgeslagen en nooit meer getoond, ook niet aan een agent of token. Wie het adres of de gebruikersnaam wijzigt, voert het opnieuw in. Het verloopt uitsluitend via https naar openbare adressen; als de server doorverwijst naar een andere computer, wordt dat geweigerd zodat je wachtwoord nergens anders terechtkomt.",
+      "p4": "Verbreek je de verbinding, dan is het wachtwoord weg en blijven de databases als gewone pagina’s bewaard, alleen zonder synchronisatie. Agents zien je verbindingen via exo_calendar_accounts, starten de synchronisatie met exo_calendar_account_sync en verbreken de verbinding met exo_calendar_account_disconnect; verbinden en bewerken verloopt via MCP met exo_calendar_account_connect en exo_calendar_account_update, maar nooit via de ingebouwde AI, zodat een wachtwoord nooit in een chat belandt."
+    },
+    "where": "Via MCP met exo_calendar_account_connect."
+  },
   "datenbanken": {
     "title": "Databases met rijen die echte pagina’s zijn",
     "summary": "Een database is een pagina waarvan de onderliggende items de rijen zijn. Elke rij is daarmee een volwaardige pagina: hij kan inhoud bevatten, worden gelinkt en zelf subpagina’s hebben, in plaats van alleen een item in een tabel te zijn.",

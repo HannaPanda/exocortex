@@ -639,6 +639,17 @@
     },
     "where": "Crea una vista di tipo Calendario e scegli la colonna data."
   },
+  "eigener-kalender": {
+    "title": "Connettere il tuo calendario personale",
+    "summary": "Connetti il tuo calendario CalDAV personale, ad esempio su mailbox.org, Nextcloud o Posteo, con indirizzo, nome utente e password. I tuoi eventi finiscono come database in un’area di lavoro a tua scelta e ti inviano promemoria via push.",
+    "details": {
+      "p1": "Prima di salvare, eXocortex verifica se la connessione funziona ed elenca i calendari trovati. Successivamente, la prima sincronizzazione crea un database al livello principale dell’area di lavoro selezionata per ciascun calendario, e ogni cinque minuti vengono recuperate le modifiche. Gli eventi compaiono lì, nella vista calendario e sotto «In scadenza» nella pagina iniziale.",
+      "p2": "Prima di un evento, eXocortex ti avvisa tramite notifica push sui tuoi dispositivi, in base a quanto hai impostato in Impostazioni → Notifiche per gli appuntamenti, e solo a te. L’anticipo e il fuso orario provengono dalle impostazioni dell’area di lavoro.",
+      "p3": "La tua password viene salvata in modo cifrato e non viene mai più mostrata, nemmeno a un agente o a un token. Chi modifica l’indirizzo o il nome utente deve reinserirla. La trasmissione avviene solo via https verso indirizzi pubblici e, se il server reindirizza a un altro computer, la richiesta viene rifiutata affinché la tua password non finisca altrove.",
+      "p4": "Se disconnetti il servizio, la password viene eliminata e i database rimangono come normali pagine, solo senza sincronizzazione. Gli agenti vedono le tue connessioni tramite exo_calendar_accounts, avviano la sincronizzazione con exo_calendar_account_sync e scollegano con exo_calendar_account_disconnect; la connessione e la modifica avvengono tramite MCP con exo_calendar_account_connect ed exo_calendar_account_update, ma mai tramite l’IA integrata, affinché la password non finisca in una chat."
+    },
+    "where": "Tramite MCP con exo_calendar_account_connect."
+  },
   "datenbanken": {
     "title": "Database con record che sono vere e proprie pagine",
     "summary": "Un database è una pagina le cui pagine figlie sono i record. Ogni riga è quindi una pagina a tutti gli effetti: può contenere contenuti, essere collegata e ospitare essa stessa sottopagine, invece di essere solo una voce in una tabella.",

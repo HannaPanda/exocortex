@@ -1100,6 +1100,14 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   `failed`) with `recipientUserId`, and the gateway gives the room a copy
   without delta, answer, usage, reason or diagnosis, which the page's "AI
   works here" hint still needs. `tool_call` and `phase` stay with the room.
+- ADR-109: a person's own calendar password goes one way. `calendar_account`
+  holds either the deployment's `credentialRef` or an AES-256-GCM secret
+  bound to owner, address and login (a check constraint, exactly one); no
+  answer carries it, and a new address or login takes it again. A person's
+  server is reached through the guarded fetch, a redirect is followed only
+  within the origin; its reminders go to its owner's push devices only,
+  past the workspace switch. Test, connect and update are MCP only, because
+  a model never handles a password.
   Full list: `docs/adr/`.
 
 ## How to extend the system

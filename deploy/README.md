@@ -285,6 +285,12 @@ Managed today: `MAILBOX_CALDAV_URL`, `MAILBOX_CALDAV_USERNAME`,
 `BITTE_EINTRAGEN` is skipped rather than written, so a half-configured project
 cannot put that literal string into the environment.
 
+Those three are the deployment's own calendar account. A person connects
+their own calendar (issue #379, ADR-109); its password never reaches the
+environment or Infisical but is stored encrypted under
+`CREDENTIAL_ENCRYPTION_KEY`, so losing that key stops every personal calendar
+until its owner enters the password again.
+
 ```bash
 # What would change, without touching anything
 python3 deploy/infisical-sync-env.py

@@ -8,6 +8,7 @@ import { AI_RUN_TOOLS } from './tools/ai-runs.js';
 import { ATTACHMENT_TOOLS } from './tools/attachments.js';
 import { ATTENTION_TOOLS } from './tools/attention.js';
 import { AUTOMATION_TOOLS } from './tools/automations.js';
+import { CALENDAR_ACCOUNT_TOOLS } from './tools/calendar-accounts.js';
 import { CHANGESET_TOOLS } from './tools/changesets.js';
 import { chatChecklistTool } from './tools/chat-checklist.js';
 import { CHAT_QUESTION_TOOLS } from './tools/chat-questions.js';
@@ -110,6 +111,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...AUTOMATION_TOOLS,
   ...PUSH_TOOLS,
   ...NOTIFICATION_TOOLS,
+  ...CALENDAR_ACCOUNT_TOOLS,
   ...PREFERENCE_TOOLS,
   ...RENDER_TOOLS,
   ...PROJECT_TOOLS,
