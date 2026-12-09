@@ -169,29 +169,32 @@ test.describe('the block menu', () => {
   });
 
   /**
-   * Issue #365: a large block goes without a question, too. The dialog of
-   * #91 stood over the whole page; now `Entf` deletes the marked block at
-   * once, and `Strg+Z` restores it whole, with the same block id.
+   * Issue #365: a long block goes without a question, too. The dialog of #91
+   * stood over the whole page for a text above 280 characters; now `Entf`
+   * deletes the marked block at once, and `Strg+Z` restores it whole, with
+   * the same block id.
    */
-  test('deletes a long quote at once with Entf, and Strg+Z restores it whole', async ({ page }) => {
-    const quote = `Langes Zitat ${'mit viel Text '.repeat(30).trim()}`;
-    await pageWith(page, ['Alpha', `> ${quote}`, 'Gamma'].join('\n\n'));
-    const blockquote = page.locator('.exocortex-editor blockquote');
-    await expect(blockquote).toBeVisible({ timeout: 30_000 });
-    const blockId = await blockquote.getAttribute('data-block-id');
+  test('deletes a long paragraph at once with Entf, and Strg+Z restores it whole', async ({
+    page,
+  }) => {
+    const long = `Langer Absatz ${'mit viel Text '.repeat(30).trim()}`;
+    await pageWith(page, ['Alpha', long, 'Gamma'].join('\n\n'));
+    const paragraph = page.locator('.exocortex-editor p', { hasText: 'Langer Absatz' });
+    await expect(paragraph).toBeVisible({ timeout: 30_000 });
+    const blockId = await paragraph.getAttribute('data-block-id');
     expect(blockId).not.toBeNull();
 
-    await openMenuOf(page, blockquote);
+    await openMenuOf(page, paragraph);
     await page.keyboard.press('Delete');
-    await expect(blockquote).toHaveCount(0);
+    await expect(paragraph).toHaveCount(0);
     await expect(page.getByTestId('destructive-confirm')).toHaveCount(0);
     await expect(textBlock(page, 'Alpha')).toHaveCount(1);
     await expect(textBlock(page, 'Gamma')).toHaveCount(1);
 
     await page.keyboard.press('Control+z');
-    await expect(blockquote).toHaveCount(1);
-    await expect(blockquote).toHaveText(quote);
-    await expect(blockquote).toHaveAttribute('data-block-id', blockId ?? '');
+    await expect(paragraph).toHaveCount(1);
+    await expect(paragraph).toHaveText(long);
+    await expect(paragraph).toHaveAttribute('data-block-id', blockId ?? '');
   });
 
   test('marks a block without text, a divider, in the same field', async ({ page }) => {
