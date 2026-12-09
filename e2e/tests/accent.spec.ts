@@ -74,9 +74,11 @@ test.describe('accent colour (issue #371)', () => {
 
     // The logo is the brand, not the preference: still amber under blue.
     await page.keyboard.press('Escape');
+    // Set through the API, so the cookie still says amber: the first frame
+    // is amber and AccentSync corrects it once the account has answered.
     await setAccent(page, 'blue');
     await page.reload();
-    expect(await rootAccent(page)).toBe('blue');
+    await expect.poll(() => rootAccent(page)).toBe('blue');
     const logoFill = await page
       .locator('svg g[fill]')
       .first()
