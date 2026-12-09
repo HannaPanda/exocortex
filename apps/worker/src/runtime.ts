@@ -160,8 +160,9 @@ export interface WorkerRuntime {
    * The deployment's `CREDENTIAL_ENCRYPTION_KEY`, parsed once at boot, or null
    * when it has none or it is unusable.
    *
-   * Only the automation processor takes it from here; the AI key resolver
-   * parses its own, because it was written before there was a second reader.
+   * The automation processor and the calendar's credential resolver take it
+   * from here; the AI key resolver parses its own, because it was written
+   * before there was a second reader.
    * A malformed key must never stop the worker from booting (R2), so a parse
    * failure is logged and becomes `null`.
    */
@@ -285,6 +286,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
    * leaves push off without stopping the boot.
    */
   const vapidKeys = vapidKeysFromEnv(env);
+  const credentialKey = readCredentialKey(env, logger);
 
   return {
     prisma,
@@ -303,6 +305,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
     resolveCalendarCredentials: createCalendarCredentialResolver({
       environment: process.env,
       defaultBaseUrl: env.MAILBOX_CALDAV_URL,
+      encryptionKey: credentialKey,
       logger,
     }),
     reminderNotifier,
@@ -319,7 +322,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
     ...createMediaFactories(env, logger),
     modelRegistry: (slug) => readModelRow(prisma, slug),
     publishProgress: createProgressPublisher(bus),
-    credentialKey: readCredentialKey(env, logger),
+    credentialKey,
   };
 }
 

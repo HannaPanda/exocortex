@@ -6,6 +6,7 @@ import {
   type DatabaseProperty,
   databasePropertyListResponseSchema,
   databasePropertySchema,
+  databaseViewSchema,
   documentSummarySchema,
   parseCalendarLinkPropertyMap,
 } from '@exocortex/contracts';
@@ -144,28 +145,28 @@ export async function createMirrorDatabase(input: {
 }
 
 /**
- * The collections worth mirroring.
+ * Gives a new appointment mirror a calendar view on its date column.
  *
- * The scheduling inbox and outbox are dropped: they are ITIP transport, not
- * calendars, and their contents are messages about events rather than the events
- * themselves. Anything advertising neither VEVENT nor VTODO is dropped too --
- * mailbox.org's outbox advertises no component at all, and its inbox advertises
- * only VAVAILABILITY.
+ * Without one the appointments are a table, and they never reach "Demnächst
+ * fällig" on the start page, which reads the date column of every calendar
+ * view (issue #353). Only for a mirror created in this pass (issue #379): a
+ * person who deleted the view later deleted it on purpose.
  */
-export function mirrorableCollections(
-  collections: readonly CalendarCollection[],
-): { collection: CalendarCollection; component: CalendarComponent }[] {
-  const result: { collection: CalendarCollection; component: CalendarComponent }[] = [];
-  for (const collection of collections) {
-    if (collection.isScheduleCollection) continue;
-    // A collection advertising both gets one link per component: the rows have
-    // different shapes and belong in different databases.
-    if (collection.components.includes('VEVENT')) {
-      result.push({ collection, component: 'VEVENT' });
-    }
-    if (collection.components.includes('VTODO')) {
-      result.push({ collection, component: 'VTODO' });
-    }
-  }
-  return result;
+export async function addCalendarView(input: {
+  client: ExocortexApiClient;
+  documentId: string;
+  datePropertyId: string;
+}): Promise<void> {
+  const view = await input.client.request({
+    method: 'POST',
+    path: `/api/documents/${input.documentId}/views`,
+    body: { type: 'CALENDAR', name: 'Kalender' },
+    responseSchema: databaseViewSchema,
+  });
+  await input.client.request({
+    method: 'PATCH',
+    path: `/api/documents/${input.documentId}/views/${view.id}`,
+    body: { config: { datePropertyId: input.datePropertyId } },
+    responseSchema: databaseViewSchema,
+  });
 }

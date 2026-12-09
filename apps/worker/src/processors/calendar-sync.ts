@@ -1,4 +1,9 @@
-import { DavClient, discoverCalendars } from '@exocortex/calendar';
+import {
+  DavClient,
+  discoverCalendars,
+  type FetchLike,
+  mirrorableCollections,
+} from '@exocortex/calendar';
 import {
   type CalendarComponent,
   parseCalendarLinkPropertyMap,
@@ -10,12 +15,16 @@ import { type Logger } from '@exocortex/logger';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext } from '@exocortex/queue';
 
+import {
+  type CalendarAccountCredentialsRef,
+  type CalendarCredentials,
+} from '../calendar/credentials';
 import { sendDueDateReminders } from '../calendar/date-reminders';
 import { type ReminderNotifier } from '../calendar/notifier';
 import {
+  addCalendarView,
   createMirrorDatabase,
   ensureMirrorProperties,
-  mirrorableCollections,
 } from '../calendar/provision';
 import { pullLink } from '../calendar/pull';
 import { pushLink } from '../calendar/push';
@@ -31,15 +40,18 @@ export interface CalendarSyncDependencies {
    */
   apiClientFor: ((userId: string) => ExocortexApiClient) | null;
   /**
-   * Resolves an account's credentials from the environment. Returns null when the
-   * referenced key is unset, which is the normal state of a fresh deployment.
+   * Resolves an account's credentials: the deployment's from the environment,
+   * a person's own by decrypting its row. Returns null when the referenced key
+   * is unset, which is the normal state of a fresh deployment, or when a
+   * stored password cannot be read.
    */
-  credentialsFor: (account: {
-    provider: string;
-    username: string;
-    credentialRef: string;
-    baseUrl: string | null;
-  }) => { baseUrl: string; username: string; password: string } | null;
+  credentialsFor: (account: CalendarAccountCredentialsRef) => CalendarCredentials | null;
+  /**
+   * The fetch a person's own account is reached through (issue #379): public
+   * addresses only, judged at the socket, nothing followed. The deployment's
+   * account keeps the global `fetch`, because its address is the operator's.
+   */
+  guardedFetch: FetchLike;
   /**
    * Where a due reminder goes, or null when the deployment configured no sender.
    * Same seam as `apiClientFor`: without it the feature is off rather than
@@ -121,21 +133,31 @@ export function createCalendarSyncProcessor(dependencies: CalendarSyncDependenci
     for (const account of accounts) {
       const credentials = dependencies.credentialsFor(account);
       if (credentials === null) {
-        // Not an error worth retrying: the credential key is simply unset.
+        // Not an error worth retrying: the credential key is simply unset, or
+        // a person's stored password no longer decrypts.
         logger.warn('Calendar account has no usable credentials, skipping', {
           accountId: account.id,
           credentialRef: account.credentialRef,
         });
         await prisma.calendarAccount.update({
           where: { id: account.id },
-          data: { lastError: `Zugangsdaten fehlen (${account.credentialRef})` },
+          data: {
+            lastError:
+              account.credentialRef === null
+                ? 'Zugangsdaten nicht lesbar'
+                : `Zugangsdaten fehlen (${account.credentialRef})`,
+          },
         });
         continue;
       }
 
       // A client per account: each one acts as that account's own owner.
       const client = dependencies.apiClientFor(account.userId);
-      const dav = new DavClient({ credentials, logger });
+      const dav = new DavClient({
+        credentials,
+        logger,
+        ...(credentials.personal ? { fetchImpl: dependencies.guardedFetch } : {}),
+      });
       try {
         if (payload.mode === 'discover') {
           await discoverAndProvision({ prisma, client, dav, logger, account });
@@ -194,9 +216,12 @@ async function runReminders(input: {
     notifier: input.notifier,
     pushTo: input.pushReminder,
     logger: input.logger,
-    scheduleFor: async (workspaceId) => {
+    scheduleFor: async (workspaceId, personal) => {
       const settings = await input.settings(workspaceId);
-      if (!settings['calendar.remindersEnabled']) return null;
+      // A person's own calendar reminds its owner whatever the workspace
+      // decided (issue #379): whether it reaches them is their own push
+      // setting for calendar reminders, per device.
+      if (!personal && !settings['calendar.remindersEnabled']) return null;
       return {
         leadMinutes: settings['calendar.reminderLeadMinutes'],
         allDayHour: settings['calendar.reminderAllDayHour'],
@@ -329,6 +354,13 @@ async function discoverAndProvision(input: {
       timeZone: null,
       logger,
     });
+    if (existing === null && component === 'VEVENT' && propertyMap.date !== null) {
+      await addCalendarView({
+        client,
+        documentId: link.documentId,
+        datePropertyId: propertyMap.date,
+      });
+    }
     await prisma.calendarLink.update({
       where: { id: link.id },
       data: {

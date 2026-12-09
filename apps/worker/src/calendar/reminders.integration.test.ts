@@ -154,6 +154,8 @@ async function scenario(
     remindedFor?: Date | null;
     archived?: boolean;
     location?: string | null;
+    /** A calendar its owner connected (issue #379): an encrypted password, no env key. */
+    personal?: boolean;
   } = {},
 ): Promise<{
   rows: Map<string, TestRow>;
@@ -169,7 +171,16 @@ async function scenario(
       provider: 'CALDAV',
       displayName: 'Test',
       username: `remind+${index}@test.org`,
-      credentialRef: 'TEST_CALDAV_PASSWORD',
+      ...(options.personal === true
+        ? {
+            credentialRef: null,
+            baseUrl: 'https://cloud.test.org/dav/',
+            secretCiphertext: 'x',
+            secretIv: 'x',
+            secretAuthTag: 'x',
+            secretKeyVersion: 1,
+          }
+        : { credentialRef: 'TEST_CALDAV_PASSWORD' }),
     },
   });
   const link = await prisma.calendarLink.create({
@@ -260,6 +271,38 @@ function run(
 }
 
 describe('sendDueReminders', () => {
+  it("reminds a personal calendar on its owner's devices only, whatever the workspace decided (issue #379)", async () => {
+    const { rows, stateId } = await scenario({ personal: true });
+    const notifier = fakeNotifier();
+    const pushed: { userId: string; title: string }[] = [];
+    const asked: boolean[] = [];
+
+    const result = await sendDueReminders({
+      prisma,
+      apiClientFor: fakeApi(rows),
+      notifier,
+      pushTo: async (notification) => {
+        pushed.push({ userId: notification.userId, title: notification.title });
+      },
+      logger,
+      // The workspace switched reminders off: only a personal calendar gets one.
+      scheduleFor: async (_workspaceId, personal) => {
+        asked.push(personal);
+        return personal ? SCHEDULE : null;
+      },
+      appUrl: 'https://exocortex.test',
+      now: NOW,
+    });
+
+    expect(result).toMatchObject({ sent: 1, failed: 0 });
+    expect(asked).toEqual([true]);
+    // The deployment's messenger reaches the operator, who is somebody else.
+    expect(notifier.sent).toEqual([]);
+    expect(pushed).toEqual([{ userId, title: expect.any(String) }]);
+    const state = await prisma.calendarObjectState.findUnique({ where: { id: stateId } });
+    expect(state?.remindedFor?.toISOString()).toBe(START);
+  });
+
   it('sends a due reminder and records which occurrence it announced', async () => {
     const { rows, stateId } = await scenario({ location: 'Praxis Mitte' });
     const notifier = fakeNotifier();

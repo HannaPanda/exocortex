@@ -50,8 +50,11 @@ export interface SendRemindersInput {
    * workspace-scoped keys now, and this sweep spans every account on the
    * deployment. Two people in two time zones would otherwise be reminded on
    * whichever one the administrator happened to type in.
+   *
+   * `personal` says the calendar is one its owner connected themselves (issue
+   * #379), which the workspace's switch does not silence.
    */
-  scheduleFor: (workspaceId: string) => Promise<ReminderSchedule | null>;
+  scheduleFor: (workspaceId: string, personal: boolean) => Promise<ReminderSchedule | null>;
   /** Public base URL, so a reminder can link back to the page. */
   appUrl: string;
   now: Date;
@@ -102,6 +105,7 @@ export async function sendDueReminders(input: SendRemindersInput): Promise<SendR
             select: {
               userId: true,
               workspaceId: true,
+              credentialRef: true,
               user: { select: { locale: true, timeZone: true } },
             },
           },
@@ -159,7 +163,11 @@ export async function sendDueReminders(input: SendRemindersInput): Promise<SendR
     };
     // Null means this workspace has reminders switched off. Skipped silently
     // and not counted as pending: nothing is waiting to happen here.
-    const schedule = await input.scheduleFor(state.link.account.workspaceId);
+    const personal = state.link.account.credentialRef === null;
+    // Only push may carry a personal appointment; without it there is nothing
+    // to send and nothing to retry every minute.
+    if (personal && input.pushTo === null) continue;
+    const schedule = await input.scheduleFor(state.link.account.workspaceId, personal);
     if (schedule === null) continue;
     if (!isDue(reminderWindowFor(span, schedule), input.now)) {
       result.pending += 1;
@@ -184,6 +192,7 @@ export async function sendDueReminders(input: SendRemindersInput): Promise<SendR
     const failures = await deliver(input, {
       span,
       context,
+      personal,
       userId: state.link.account.userId,
       url,
       rowDocumentId: state.rowDocumentId,
@@ -225,6 +234,12 @@ async function deliver(
   event: {
     span: ReminderSpan;
     context: ReminderContext;
+    /**
+     * A calendar its owner connected (issue #379). The command notifier
+     * reaches the one target the operator configured, which is somebody
+     * else; such an appointment goes to its owner's devices and nowhere else.
+     */
+    personal: boolean;
     userId: string;
     url: string;
     rowDocumentId: string;
@@ -233,7 +248,7 @@ async function deliver(
   let delivered = false;
   const failures: string[] = [];
 
-  if (input.notifier !== null) {
+  if (input.notifier !== null && !event.personal) {
     try {
       await input.notifier.send(buildReminderMessage(event.span, event.context));
       delivered = true;

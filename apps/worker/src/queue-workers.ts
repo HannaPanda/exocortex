@@ -1,6 +1,10 @@
 import { randomUUID } from 'node:crypto';
 
-import { type DecisionProvider, OpenRouterDecisionProvider } from '@exocortex/ai';
+import {
+  createGuardedFetch,
+  type DecisionProvider,
+  OpenRouterDecisionProvider,
+} from '@exocortex/ai';
 import { type WorkerEnv } from '@exocortex/config';
 import {
   AI_QUEUE_LOCK_DURATION_MS,
@@ -521,6 +525,8 @@ function startMediaWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logge
       prisma,
       apiClientFor,
       credentialsFor: resolveCalendarCredentials,
+      // A whole calendar's multiget can be large; past this it is not a calendar.
+      guardedFetch: createGuardedFetch({ maxResponseBytes: CALENDAR_RESPONSE_LIMIT }),
       notifier: reminderNotifier,
       // Null when no VAPID pair is configured, so the sweep keeps its old
       // shape on a deployment that sends no push notifications.
@@ -705,6 +711,9 @@ function startDeliveryWorkers(
 
   return [push, mail];
 }
+
+/** Upper bound for one CalDAV answer from a person's own server (issue #379). */
+const CALENDAR_RESPONSE_LIMIT = 32 * 1024 * 1024;
 
 /**
  * Turns a due reminder into a push job for the calendar's owner.
