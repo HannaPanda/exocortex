@@ -144,7 +144,7 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
     since: '2026-11-28',
     references: ['#212', '#117'],
     ui: {},
-    tools: ['exo_attachment_upload_url'],
+    tools: ['exo_attachment_upload_url', 'exo_attachment_embed_urls'],
   }),
   defineFeature({
     id: 'datenbank-ki-spalten',

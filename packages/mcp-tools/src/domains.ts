@@ -82,6 +82,11 @@ export const COMPACT_ENDPOINT_ALSO_LISTED: Readonly<Record<string, string>> = {
     'address, never the bytes, and every write warning about a foreign image names this tool. ' +
     'The fetch is the attachment route’s own (ADR-033 check per hop, the socket pinned to the ' +
     'judged address, a size cap), not the research search or browser.',
+  exo_attachment_embed_urls:
+    'The same import for several pictures, embedded at a named block in the same call (issue ' +
+    '#212): what a chat client asked to show photos from the web on a page needs, in one step. ' +
+    'It composes the import above with the ordinary block or page write, so it reaches nothing ' +
+    'the two do not.',
 };
 
 /** The names of `COMPACT_ENDPOINT_ALSO_LISTED`, for `toolsFor`. */
@@ -193,7 +198,9 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
     ],
   },
   attachments: {
-    label: 'Dateien hochladen, Bilder ansehen, Text lesen und korrigieren, Dateien herunterladen.',
+    label:
+      'Dateien hochladen, Bilder aus dem Netz holen und einbetten, Bilder ansehen, Text lesen und ' +
+      'korrigieren, Dateien herunterladen.',
     keywords: [
       // "Beschreib das Bild" is the whole task, and it names no file (#204).
       'bild',

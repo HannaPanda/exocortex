@@ -215,9 +215,11 @@ describe('the compact endpoint allowlist', () => {
     const extra = [...listed].filter((name) => !domains.has(byName.get(name)?.domain ?? 'admin'));
     expect(extra.sort()).toEqual(Object.keys(COMPACT_ENDPOINT_ALSO_LISTED).sort());
     expect(listed.has('exo_attachment_upload_url')).toBe(true);
-    // The dispatchers still never reach the open web; the listed tool carries
-    // its own `openWorldHint`.
+    expect(listed.has('exo_attachment_embed_urls')).toBe(true);
+    // The dispatchers still never reach the open web; the listed tools carry
+    // their own `openWorldHint`.
     expect(COMPACT_ENDPOINT_EXECUTABLE).not.toContain('exo_attachment_upload_url');
+    expect(COMPACT_ENDPOINT_EXECUTABLE).not.toContain('exo_attachment_embed_urls');
   });
 
   it('names only tools of the mcp surface outside the listed domains beside them', () => {

@@ -33,6 +33,7 @@ import {
 import { type AnyToolDefinition, defineTool } from '../tool.js';
 
 import { attachmentEditImageTool } from './attachment-edit.js';
+import { attachmentEmbedUrlsTool } from './web-images.js';
 
 /**
  * `apps/api/src/attachments/attachments.controller.ts` has no
@@ -199,7 +200,8 @@ export const attachmentUploadUrlTool: AnyToolDefinition = defineTool({
     'Die Adresse muss öffentlich erreichbar sein (kein localhost, keine internen Netze); ' +
     'Weiterleitungen werden gefolgt und jede wird neu geprüft. Angenommen wird, was auch ein ' +
     'Upload annimmt, und entschieden wird nach dem Inhalt, nicht nach Endung oder Angabe des ' +
-    'Servers. Für mehrere Bilder einmal je Adresse aufrufen. Eine Datei, die bei dir lokal liegt, ' +
+    'Servers. Sollen Bilder auf der Seite erscheinen, nimm exo_attachment_embed_urls: das holt ' +
+    'mehrere und bettet sie im selben Aufruf ein. Eine Datei, die bei dir lokal liegt, ' +
     'nicht erst auf einem Server veröffentlichen, um sie hiermit zu holen: dafür ist ' +
     'exo_attachment_upload_ticket da. ' +
     EMBED_RECIPE +
@@ -752,6 +754,7 @@ function shellSafeFilename(filename: string): string {
 export const ATTACHMENT_TOOLS: readonly AnyToolDefinition[] = [
   attachmentUploadTool,
   attachmentUploadUrlTool,
+  attachmentEmbedUrlsTool,
   attachmentUploadTicketTool,
   attachmentUploadTicketGetTool,
   attachmentReadTextTool,

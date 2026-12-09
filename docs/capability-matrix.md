@@ -265,8 +265,8 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/documents/:x/archive` | ✓ | ✓ | ✓ | `exo_page_archive` |
 | `POST /api/documents/:x/collaboration-ticket` | ✓ | · | · | — |
 | `POST /api/documents/:x/comments` | ✓ | ✓ | ✓ | `exo_comment_create` |
-| `POST /api/documents/:x/content` | · | ✓ | ✓ | `exo_page_write` |
-| `POST /api/documents/:x/content/block` | · | ✓ | ✓ | `exo_page_block_update` |
+| `POST /api/documents/:x/content` | · | ✓ | ✓ | `exo_attachment_embed_urls`, `exo_page_write` |
+| `POST /api/documents/:x/content/block` | · | ✓ | ✓ | `exo_attachment_embed_urls`, `exo_page_block_update` |
 | `POST /api/documents/:x/content/extract-section` | · | ✓ | ✓ | `exo_page_extract_section` |
 | `POST /api/documents/:x/content/patch` | · | ✓ | ✓ | `exo_page_patch` |
 | `POST /api/documents/:x/content/section` | · | ✓ | ✓ | `exo_page_section_write` |
@@ -333,7 +333,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/workspaces` | ✓ | · | · | — |
 | `POST /api/workspaces/:x/agent-profiles` | ✓ | · | ✓ | `exo_agent_profile_create` |
 | `POST /api/workspaces/:x/attachments` | ✓ | ✓ | ✓ | `exo_attachment_upload` |
-| `POST /api/workspaces/:x/attachments/from-url` | ✓ | ✓ | ✓ | `exo_attachment_upload_url` |
+| `POST /api/workspaces/:x/attachments/from-url` | ✓ | ✓ | ✓ | `exo_attachment_embed_urls`, `exo_attachment_upload_url` |
 | `POST /api/workspaces/:x/attachments/upload-tickets` | · | · | ✓ | `exo_attachment_upload_ticket` |
 | `POST /api/workspaces/:x/attention` | · | ✓ | ✓ | `exo_attention_request`, `exo_chat_ask` |
 | `POST /api/workspaces/:x/automations` | ✓ | ✓ | ✓ | `exo_automation_create` |

@@ -132,25 +132,29 @@ const MEDIA_TYPE_LABELS: Readonly<Record<string, string>> = {
  * The way in the warning below names, by who is reading it (issue #212).
  *
  * A warning that names a tool the caller cannot see is an instruction it
- * cannot follow, which is how issue #212 began. `exo_attachment_upload_url`
- * is on every agent surface: stdio, `/api/mcp`, listed on `/api/mcp/compact`
- * and on the built-in AI's. The upload ticket is not: the built-in AI holds no
- * files and no shell (`SURFACE_EXEMPT`), so its runs are told about the
- * address import alone. An external agent can hold a file on its own disk,
+ * cannot follow, which is how issue #212 began. `exo_attachment_embed_urls`
+ * and `exo_attachment_upload_url` are on every agent surface: stdio,
+ * `/api/mcp`, listed on `/api/mcp/compact` and on the built-in AI's. The
+ * upload ticket is not: the built-in AI holds no files and no shell
+ * (`SURFACE_EXEMPT`), so its runs are told about the import that embeds in
+ * the same call alone, because the import is web content (ADR-030) and under
+ * `guarded` no second write would follow it. An external agent can hold a file on its own disk,
  * and for that the ticket is the way, or the Base64 upload where a client
  * offers no ticket (a chat connector reaches it through `exo_tool_write`).
  */
 function foreignMediaWayIn(builtInAi: boolean): string {
   if (builtInAi) {
     return (
-      'Übernimm eine öffentlich erreichbare Datei mit exo_attachment_upload_url als Anhang dieser ' +
-      'Seite und verweise dann auf ihre embedUrl (/api/attachments/<id>/download).'
+      'Übernimm öffentlich erreichbare Bilder mit exo_attachment_embed_urls: es holt sie als ' +
+      'Anhänge dieser Seite und bettet sie im selben Aufruf ein, etwa anstelle des Blocks mit ' +
+      'der fremden Adresse (blockId, mode "replace"). Ein zweiter Schreibschritt ist nicht nötig.'
     );
   }
   return (
     'Übernimm die Datei stattdessen als Anhang und verweise auf ihre embedUrl ' +
-    '(/api/attachments/<id>/download): eine, die schon öffentlich im Netz steht, mit ' +
-    'exo_attachment_upload_url (eXocortex holt sie selbst, du brauchst die Bytes nicht); eine, ' +
+    '(/api/attachments/<id>/download): Bilder, die schon öffentlich im Netz stehen, holt und ' +
+    'bettet exo_attachment_embed_urls in einem Aufruf ein (eXocortex holt sie selbst, du ' +
+    'brauchst die Bytes nicht), eine einzelne Datei holt exo_attachment_upload_url; eine, ' +
     'die bei dir lokal liegt, mit exo_attachment_upload_ticket, oder, wo dein Client kein Ticket ' +
     'anbietet, als kleine Datei mit exo_attachment_upload. Lege eine Datei dafür nie auf einem ' +
     'anderen Server ab.'

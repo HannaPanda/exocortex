@@ -37,19 +37,21 @@ describe('the foreign media warning', () => {
     expect(foreignMediaWarnings(own, ORIGIN, false)).toEqual([]);
   });
 
-  it('tells an external agent about the address import first, and only of mcp tools', () => {
+  it('tells an external agent about the import that embeds first, and only of mcp tools', () => {
     const [warning] = foreignMediaWarnings(page, ORIGIN, false);
     expect(warning).toContain('upload.wikimedia.org');
     const names = namedTools(warning ?? '');
-    expect(names[0]).toBe('exo_attachment_upload_url');
+    expect(names.slice(0, 2)).toEqual(['exo_attachment_embed_urls', 'exo_attachment_upload_url']);
     const mcp = new Set(toolsFor('mcp').map((tool) => tool.name));
     for (const name of names) expect(mcp.has(name), name).toBe(true);
   });
 
-  it('tells the built-in AI only of tools its runs are offered', () => {
+  it('tells the built-in AI only of the one call that also embeds (decision on #212)', () => {
     const [warning] = foreignMediaWarnings(page, ORIGIN, true);
     const names = namedTools(warning ?? '');
-    expect(names).toEqual(['exo_attachment_upload_url']);
+    // The single import is web content (ADR-030): under `guarded` the run
+    // could not write the embed afterwards, so it is not offered here.
+    expect(names).toEqual(['exo_attachment_embed_urls']);
     const ai = new Set(toolsFor('ai').map((tool) => tool.name));
     for (const name of names) expect(ai.has(name), name).toBe(true);
   });
