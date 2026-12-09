@@ -4,7 +4,6 @@ import {
   colonMayOpenAfter,
   emojiQueryBefore,
   endsInsideMarkdownCode,
-  enterChoosesEmoji,
   isEmojiQuery,
 } from './emoji-shortcode';
 
@@ -23,9 +22,13 @@ describe('the `:` emoji query (issue #269)', () => {
     expect(queryAtEnd('Ja :über')).toBe('über');
   });
 
-  it('opens nothing for a colon alone or an emoticon', () => {
-    expect(queryAtEnd(':')).toBeNull();
-    expect(queryAtEnd('so :')).toBeNull();
+  it('opens on the colon itself after a space or at the start of a line (#367)', () => {
+    expect(queryAtEnd(':')).toBe('');
+    expect(queryAtEnd('so :')).toBe('');
+    expect(queryAtEnd('erste Zeile\n:')).toBe('');
+  });
+
+  it('closes again for an emoticon or a colon used as punctuation', () => {
     expect(queryAtEnd('so :)')).toBeNull();
     expect(queryAtEnd('so :-(')).toBeNull();
     expect(queryAtEnd('so :1')).toBeNull();
@@ -34,7 +37,10 @@ describe('the `:` emoji query (issue #269)', () => {
 
   it('opens nothing for a colon inside a word, a time, an address or a notation', () => {
     expect(queryAtEnd('um 12:30')).toBeNull();
+    expect(queryAtEnd('um 12:')).toBeNull();
     expect(queryAtEnd('um 12:3')).toBeNull();
+    expect(queryAtEnd('Hinweis:')).toBeNull();
+    expect(queryAtEnd('https:')).toBeNull();
     expect(queryAtEnd('Verhältnis 3:x')).toBeNull();
     expect(queryAtEnd('https://exocortex')).toBeNull();
     expect(queryAtEnd('mailto:jemand')).toBeNull();
@@ -69,7 +75,7 @@ describe('the `:` emoji query (issue #269)', () => {
   it('reads the pieces the editor shares with the chat field', () => {
     expect(isEmojiQuery('herz')).toBe(true);
     expect(isEmojiQuery('-1')).toBe(true);
-    expect(isEmojiQuery('')).toBe(false);
+    expect(isEmojiQuery('')).toBe(true);
     expect(isEmojiQuery('1a')).toBe(false);
     expect(isEmojiQuery('he rz')).toBe(false);
     expect(colonMayOpenAfter('')).toBe(true);
@@ -77,11 +83,5 @@ describe('the `:` emoji query (issue #269)', () => {
     expect(colonMayOpenAfter('2')).toBe(false);
     expect(colonMayOpenAfter('s')).toBe(false);
     expect(endsInsideMarkdownCode('```\n```')).toBe(false);
-  });
-
-  it('lets Enter through after a single letter nobody moved away from', () => {
-    expect(enterChoosesEmoji('D', false)).toBe(false);
-    expect(enterChoosesEmoji('D', true)).toBe(true);
-    expect(enterChoosesEmoji('he', false)).toBe(true);
   });
 });

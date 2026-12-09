@@ -131,7 +131,7 @@ All of it lives in `apps/web/src/components/editor` and contributes **no** schem
 | `emoji-menu.tsx`                | emoji picker (inserts characters)                                                                                                                                                                                                                                                                                                                                                                                              |
 | `slash-menu.tsx`                | `/` block menu, reads the catalog                                                                                                                                                                                                                                                                                                                                                                                              |
 | `mention-menu.tsx`              | `@` menu for pages, people and dates                                                                                                                                                                                                                                                                                                                                                                                           |
-| `emoji-shortcode-menu.tsx`      | `:` menu: emoji by name in the reader's language or by shortcode (`:tada`), inserted as text; where a colon may open it is `lib/emoji-shortcode.ts` (issue #269)                                                                                                                                                                                                                                                               |
+| `emoji-shortcode-menu.tsx`      | `:` menu: emoji by name in the reader's language or by shortcode (`:tada`), inserted as text; where a colon may open it is `lib/emoji-shortcode.ts` (issues #269, #367)                                                                                                                                                                                                                                                        |
 | `block-handle.tsx`              | drag handle in the outer lane of the interaction gutter (docs/ui-system.md, and docs/deviations.md 17)                                                                                                                                                                                                                                                                                                                         |
 | `handle-hover.ts`               | which block the handle belongs to while the pointer moves: a nested block keeps it over its text and on the way to the handle (issue #286)                                                                                                                                                                                                                                                                                     |
 | `block-actions.tsx`             | turn into, colour, move, duplicate, copy link, delete — shared by handle and toolbar; a delete that loses a whole structure is confirmed first and re-finds its block by id afterwards                                                                                                                                                                                                                                         |
@@ -249,20 +249,25 @@ fixed position of its own.
 
 The `:` menu (issue #269) is the one whose trigger is also punctuation, so
 which colon may open it is decided by one rule both the editor and the chat
-field ask (`apps/web/src/lib/emoji-shortcode.ts`): a letter (or `+1`/`-1`)
-right after the colon, and before it nothing that makes the colon part of a
-word, a time, an address or a notation. The plugin therefore runs with
+field ask (`apps/web/src/lib/emoji-shortcode.ts`): before the colon nothing
+that makes it part of a word, a time, an address or a notation, and after it
+nothing or the start of a name (a letter, or `+1`/`-1`). The bare colon opens
+the list at once with the popular symbols (issue #367: this browser's recent
+picks, then the curated shortlist, `popularEmoji`); a `)` or a space after it
+closes the list again. The plugin therefore runs with
 `allowedPrefixes: null` and judges the prefix in `allow`, where it also reads
 the schema: no list in a code block (`spec.code`) or under the `code` mark.
 The chat field has no schema and reads Markdown fences and code spans off the
 text before the caret instead. Two keys differ from the other menus, through
 `SuggestionKeyboardState.intercept`: a closing `:` after a shortcode spelled
-out in full (`:tada:`) inserts its emoji, and Enter after a single character
-nobody moved the highlight from is let through, because `:D` followed by Enter
-is an emoticon and a new line far more often than a search. The data is
+out in full (`:tada:`) inserts its emoji. Enter, as in the other menus,
+belongs to the list while it is open and takes the highlighted entry, the
+first unless an arrow key moved it; until #367 it was let through after a
+single letter (`:D`), which the bare-colon list made inconsistent, so Escape
+is now the way to a new line or a sent message after an emoticon. The data is
 `emoji-catalog.ts`, the same as the palette's, one generated file per
 interface language with GitHub's shortcodes as keywords, and it is only
-requested once a shortcode is being typed.
+requested once the list opens.
 
 ## Stable block identifiers
 

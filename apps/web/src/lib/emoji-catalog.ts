@@ -278,6 +278,38 @@ export function searchEmoji(
 }
 
 /**
+ * What the `:` list shows before a letter is typed (issue #367): this
+ * browser's recent picks, newest first, then the curated shortlist in its
+ * order. Only emoji the catalogue knows are listed, so every row has a name.
+ */
+export function popularEmoji(
+  groups: readonly EmojiGroup[],
+  recent: readonly string[],
+  limit: number,
+): readonly EmojiEntry[] {
+  const byKey = new Map<string, EmojiEntry>();
+  for (const group of groups) {
+    for (const entry of group.emojis) {
+      const key = emojiKey(entry.char);
+      if (!byKey.has(key)) byKey.set(key, entry);
+    }
+  }
+  const curated = groups.filter((group) => group.curated !== undefined);
+  const chars = [...recent, ...curated.flatMap((group) => group.emojis.map((entry) => entry.char))];
+  const seen = new Set<string>();
+  const popular: EmojiEntry[] = [];
+  for (const char of chars) {
+    const key = emojiKey(char);
+    const entry = byKey.get(key);
+    if (entry === undefined || seen.has(key)) continue;
+    seen.add(key);
+    popular.push(entry);
+    if (popular.length === limit) break;
+  }
+  return popular;
+}
+
+/**
  * The emoji a complete shortcode names, for `:tada:` typed out to its closing
  * colon: its name or one of its keywords, spelled exactly. The first in the
  * dataset's order wins, which puts the curated shortlist first.

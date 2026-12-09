@@ -47,10 +47,10 @@ function openQuery(instance: Editor): string | null {
 }
 
 describe('the `:` menu in the editor (issue #269)', () => {
-  it('opens for a colon and a letter, and follows the typing', () => {
+  it('opens on the colon itself and follows the typing (#367)', () => {
     const instance = createEditor();
     type(instance, 'Gut :');
-    expect(openQuery(instance)).toBeNull();
+    expect(openQuery(instance)).toBe('');
     type(instance, 'h');
     expect(openQuery(instance)).toBe('h');
     type(instance, 'erz');
@@ -66,7 +66,7 @@ describe('the `:` menu in the editor (issue #269)', () => {
   });
 
   it('stays closed for a time, an address and an emoticon', () => {
-    for (const text of ['um 12:30', 'https://exocortex', 'Hinweis:text', 'so :)', 'so :-D']) {
+    for (const text of ['um 12:', 'um 12:30', 'https://exocortex', 'Hinweis:', 'so :)', 'so :-D']) {
       const instance = createEditor();
       type(instance, text);
       expect(openQuery(instance), text).toBeNull();

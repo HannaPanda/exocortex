@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest';
 
 import { SUPPORTED_LOCALES } from '@exocortex/contracts';
 
-import { exactEmoji, loadEmojiCatalog, searchEmoji } from './emoji-catalog';
+import {
+  CURATED_EMOJI_GROUPS,
+  exactEmoji,
+  loadEmojiCatalog,
+  popularEmoji,
+  searchEmoji,
+} from './emoji-catalog';
 
 describe('the emoji catalogue (issue #269)', () => {
   it('has the whole set in every interface language', async () => {
@@ -51,5 +57,24 @@ describe('the emoji catalogue (issue #269)', () => {
     expect(exactEmoji('tada', groups)?.char).toBe('🎉');
     expect(exactEmoji('Herz', groups)?.char).toBe('❤️');
     expect(exactEmoji('tad', groups)).toBeNull();
+  });
+
+  it('offers the recent picks, then the shortlist, before a letter is typed (#367)', async () => {
+    const groups = await loadEmojiCatalog('de');
+    const shortlist = popularEmoji(groups, [], 30).map((entry) => entry.char);
+    expect(shortlist.slice(0, 3)).toEqual(['✅', '❌', '⚠️']);
+    expect(shortlist).toHaveLength(30);
+
+    // A recent pick comes first and is not listed twice; one spelled without
+    // its variation selector is still the same emoji.
+    const withRecent = popularEmoji(groups, ['🦊', '🔥', '👍️'], 30).map((entry) => entry.char);
+    expect(withRecent.slice(0, 3)).toEqual(['🦊', '🔥', '👍']);
+    expect(withRecent.filter((char) => char === '🔥')).toHaveLength(1);
+    expect(withRecent.filter((char) => char.startsWith('👍'))).toHaveLength(1);
+  });
+
+  it('offers the shortlist before the full set has loaded, skipping what it cannot name', () => {
+    const popular = popularEmoji(CURATED_EMOJI_GROUPS, ['🦊'], 5).map((entry) => entry.char);
+    expect(popular).toEqual(['✅', '❌', '⚠️', '💡', '📌']);
   });
 });

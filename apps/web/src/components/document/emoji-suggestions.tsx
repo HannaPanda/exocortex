@@ -5,7 +5,13 @@ import * as React from 'react';
 
 import { cn } from '@exocortex/ui';
 
-import { type EmojiEntry, exactEmoji, searchEmoji, useEmojiGroups } from '@/lib/emoji-catalog';
+import {
+  type EmojiEntry,
+  exactEmoji,
+  popularEmoji,
+  searchEmoji,
+  useEmojiGroups,
+} from '@/lib/emoji-catalog';
 
 import { useRecentSymbols } from './recent-symbols';
 
@@ -16,7 +22,10 @@ import { useRecentSymbols } from './recent-symbols';
 const MAX_EMOJI_SUGGESTIONS = 30;
 
 export interface EmojiSuggestions {
-  /** The emoji matching the query, best first; empty while nothing is typed. */
+  /**
+   * The emoji matching the query, best first; the popular ones (recent picks,
+   * then the shortlist) for an empty query, and none while the list is closed.
+   */
   entries: readonly EmojiEntry[];
   /** The emoji a complete shortcode names, for a closing `:`. */
   exact: (query: string) => EmojiEntry | null;
@@ -28,33 +37,20 @@ export interface EmojiSuggestions {
  * The emoji the `:` menus of the editor and the chat field offer (issue #269).
  *
  * The same catalogue, search and recent list as the palette, so a pick here is
- * a pick there. The full set is only requested once a shortcode is being typed
- * (`query` not `null`): both fields mount this with every page and every chat,
- * and most of them never see a colon.
+ * a pick there. The full set is only requested once the list opens (`query`
+ * not `null`): both fields mount this with every page and every chat, and most
+ * of them never see a colon.
  */
 export function useEmojiSuggestions(query: string | null): EmojiSuggestions {
   const groups = useEmojiGroups({ load: query !== null });
-  const [, remember] = useRecentSymbols('emoji');
-  const entries = React.useMemo(
-    () => (query === null ? [] : searchEmoji(query, groups, MAX_EMOJI_SUGGESTIONS)),
-    [groups, query],
-  );
+  const [recent, remember] = useRecentSymbols('emoji');
+  const entries = React.useMemo(() => {
+    if (query === null) return [];
+    if (query.length === 0) return popularEmoji(groups, recent, MAX_EMOJI_SUGGESTIONS);
+    return searchEmoji(query, groups, MAX_EMOJI_SUGGESTIONS);
+  }, [groups, query, recent]);
   const exact = React.useCallback((typed: string) => exactEmoji(typed, groups), [groups]);
   return { entries, exact, remember };
-}
-
-/**
- * Whether the highlight was moved by hand for the current query, reset when
- * the query changes like the highlight itself. Read by `enterChoosesEmoji`.
- */
-export function useHighlightMoved(query: string | null): {
-  moved: boolean;
-  markMoved: () => void;
-} {
-  const [state, setState] = React.useState({ query, moved: false });
-  const moved = state.query === query && state.moved;
-  const markMoved = React.useCallback(() => setState({ query, moved: true }), [query]);
-  return { moved, markMoved };
 }
 
 /** The id of one option, for `aria-activedescendant` and the scroll helper. */

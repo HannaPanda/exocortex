@@ -10,9 +10,8 @@ import {
   emojiOptionId,
   EmojiSuggestionList,
   useEmojiSuggestions,
-  useHighlightMoved,
 } from '@/components/document/emoji-suggestions';
-import { colonMayOpenAfter, enterChoosesEmoji, isEmojiQuery } from '@/lib/emoji-shortcode';
+import { colonMayOpenAfter, isEmojiQuery } from '@/lib/emoji-shortcode';
 
 import {
   SuggestionKeyboard,
@@ -83,8 +82,10 @@ export function createEmojiShortcodeExtension(keyboard: SuggestionKeyboard): Ext
  * The `:` menu: emoji by name, in the reader's language or by shortcode.
  *
  * Inserts the character as text, like the toolbar's emoji picker
- * (`emoji-menu.tsx` says why there is no emoji node). Nothing found shows
- * nothing, so a colon that was punctuation after all costs no popup and no key.
+ * (`emoji-menu.tsx` says why there is no emoji node). The bare colon shows the
+ * popular symbols and Enter takes the first (issue #367); a letter narrows the
+ * list, and nothing found shows nothing, so a colon that was punctuation after
+ * all costs no key once the next character is typed.
  */
 export function EmojiShortcodeMenu({
   editor,
@@ -97,7 +98,6 @@ export function EmojiShortcodeMenu({
   const anchor = useSuggestionAnchor(editor, snapshot);
   const query = snapshot?.query ?? null;
   const { index, setIndex } = useSuggestionHighlight(query);
-  const { moved, markMoved } = useHighlightMoved(query);
   const { entries, exact, remember } = useEmojiSuggestions(query);
   const listRef = React.useRef<HTMLDivElement>(null);
 
@@ -128,27 +128,18 @@ export function EmojiShortcodeMenu({
         insert(named.char);
         return true;
       }
-      if (event.key === 'Enter' && !enterChoosesEmoji(query, moved)) return false;
       return null;
     },
-    [exact, insert, moved, query],
-  );
-
-  const move = React.useCallback(
-    (next: number): void => {
-      markMoved();
-      setIndex(next);
-    },
-    [markMoved, setIndex],
+    [exact, insert, query],
   );
 
   const idPrefix = 'emoji-shortcode-option';
   useActiveOptionInView(listRef, entries.length === 0 ? '' : emojiOptionId(idPrefix, index));
 
   React.useEffect(() => {
-    keyboard.publish({ count: entries.length, index, setIndex: move, choose, intercept });
+    keyboard.publish({ count: entries.length, index, setIndex, choose, intercept });
     return () => keyboard.publish(null);
-  }, [choose, entries.length, index, intercept, keyboard, move]);
+  }, [choose, entries.length, index, intercept, keyboard, setIndex]);
 
   if (snapshot === null || anchor === null || entries.length === 0) return null;
 

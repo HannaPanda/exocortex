@@ -6,10 +6,9 @@ import {
   emojiOptionId,
   EmojiSuggestionList,
   useEmojiSuggestions,
-  useHighlightMoved,
 } from '@/components/document/emoji-suggestions';
 import { useActiveOptionInView, useSuggestionHighlight } from '@/components/editor/suggestion-menu';
-import { emojiQueryBefore, enterChoosesEmoji } from '@/lib/emoji-shortcode';
+import { emojiQueryBefore } from '@/lib/emoji-shortcode';
 
 export interface ComposerEmoji {
   /** The list above the field, or `null` while it is closed. */
@@ -57,7 +56,6 @@ export function useComposerEmoji({
 
   const { entries, exact, remember } = useEmojiSuggestions(query);
   const { index, setIndex } = useSuggestionHighlight(query);
-  const { moved, markMoved } = useHighlightMoved(query);
   const listRef = React.useRef<HTMLDivElement>(null);
   const open = active !== null && entries.length > 0;
 
@@ -86,18 +84,18 @@ export function useComposerEmoji({
     };
     switch (event.key) {
       case 'ArrowDown':
-        markMoved();
         setIndex((index + 1) % entries.length);
         return take();
       case 'ArrowUp':
-        markMoved();
         setIndex((index - 1 + entries.length) % entries.length);
         return take();
       case 'Tab':
         choose(index);
         return take();
       case 'Enter':
-        if (event.shiftKey || !enterChoosesEmoji(active.query, moved)) return false;
+        // While the list is open Enter is the list's, even right after the
+        // colon: it takes the highlighted (at first the top) symbol (#367).
+        if (event.shiftKey) return false;
         choose(index);
         return take();
       case 'Escape':
