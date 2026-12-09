@@ -1282,6 +1282,15 @@ about 18 seconds, and forcing OCR measurably _loses_ text on a document that
 already has a text layer (7 549 vs 9 278 characters over three pages). Verified
 against docling-serve 1.29.0 on 2026-08-06.
 
+The conversion goes through docling-serve's task API (`/v1/convert/source/async`,
+then `/v1/status/poll/:id?wait=30` until the task is done, then
+`/v1/result/:id`), never the synchronous `/v1/convert/source`. The synchronous
+route holds a request for at most `DOCLING_SERVE_MAX_SYNC_WAIT` (120 s in the
+image) and then answers 504 whatever `document_timeout` says; a 55-page PDF on a
+busy host crossed that, fell through to the OpenRouter engine and lost its page
+boundaries (issue #378). The task API's only deadline is the worker's own
+(15 minutes per document).
+
 ### Metadata
 
 `Attachment.textMetadata` caches what is known about the document, shaped by

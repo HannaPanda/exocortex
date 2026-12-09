@@ -111,7 +111,8 @@ export interface DoclingPdfExtractorOptions {
  * Conversion is CPU-bound and slow: roughly 1.5 s per page plus a one-off
  * pipeline warm-up, so a 33-page document took 50 s on eight cores. The
  * `attachment-text` queue runs with concurrency 1, so a long conversion delays
- * only other PDF extractions.
+ * only other PDF extractions. It goes through the task API rather than the
+ * synchronous route, which gives up after two minutes (see `convert`).
  */
 export function createDoclingPdfExtractor(
   options: DoclingPdfExtractorOptions,
@@ -126,10 +127,9 @@ export function createDoclingPdfExtractor(
       const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
       try {
-        const response = await fetch(`${baseUrl}/v1/convert/source`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
+        const payload = await convert({
+          baseUrl,
+          body: {
             options: {
               ...CONVERSION_OPTIONS,
               // Let the server give up before the client does, so a runaway
@@ -143,35 +143,16 @@ export function createDoclingPdfExtractor(
                 base64_string: Buffer.from(input.data).toString('base64'),
               },
             ],
-          }),
+          },
           signal: controller.signal,
+          logger: options.logger,
+          correlationId: input.correlationId,
         });
 
-        if (!response.ok) {
-          const detail = await response.text();
-          options.logger.error('Docling conversion request failed', undefined, {
-            status: response.status,
-            correlationId: input.correlationId,
-          });
-          throw new AiProviderError(
-            'ai_provider_unavailable',
-            `Docling responded with ${response.status}: ${detail.slice(0, 200)}`,
-          );
-        }
-
-        const parsed = doclingResponseSchema.safeParse(await response.json());
-        if (!parsed.success) {
-          throw new AiProviderError(
-            'ai_provider_unavailable',
-            `Docling returned an unexpected response shape: ${parsed.error.message.slice(0, 200)}`,
-          );
-        }
-        const payload = parsed.data;
-
-        // A malformed or unreadable file comes back as HTTP 200 with
-        // `status: 'failure'` and a populated `errors` array (verified with a
-        // non-PDF payload). That will not change on retry, so it is reported as
-        // "no extractable content" rather than raised as a provider error.
+        // A malformed or unreadable file comes back with `status: 'failure'`
+        // and a populated `errors` array (verified with a non-PDF payload).
+        // That will not change on retry, so it is reported as "no extractable
+        // content" rather than raised as a provider error.
         if (payload.status === 'failure' || payload.status === 'skipped') {
           options.logger.info('Docling could not convert the document', {
             correlationId: input.correlationId,
@@ -198,6 +179,103 @@ export function createDoclingPdfExtractor(
       }
     },
   };
+}
+
+/** Seconds one status poll asks the server to hold the request open for a finished task. */
+const POLL_WAIT_SECONDS = 30;
+
+/** The part of docling-serve's `TaskStatusResponse` this reads. */
+const doclingTaskSchema = z.object({
+  task_id: z.string(),
+  task_status: z.enum(['pending', 'started', 'failure', 'success', 'partial_success', 'skipped']),
+  error_message: z.string().nullable().optional(),
+});
+
+async function doclingJson(
+  response: Response,
+  what: string,
+  logger: Logger,
+  correlationId: string,
+): Promise<unknown> {
+  if (!response.ok) {
+    const detail = await response.text();
+    logger.error('Docling conversion request failed', undefined, {
+      status: response.status,
+      step: what,
+      correlationId,
+    });
+    throw new AiProviderError(
+      'ai_provider_unavailable',
+      `Docling responded with ${response.status}: ${detail.slice(0, 200)}`,
+    );
+  }
+  return response.json();
+}
+
+/**
+ * One conversion through docling-serve's task API (issue #378).
+ *
+ * The synchronous `/v1/convert/source` holds the request open for at most
+ * `DOCLING_SERVE_MAX_SYNC_WAIT` (120 s in the image) and then answers 504,
+ * whatever `document_timeout` says. A 55-page PDF on a busy host needed more,
+ * so it fell through to the OpenRouter engine and lost its page boundaries.
+ * The task API has no such ceiling: the conversion is queued, its status is
+ * polled with a server-side wait, and the result fetched once it is done. The
+ * only deadline left is the caller's own abort signal.
+ */
+async function convert(request: {
+  baseUrl: string;
+  body: unknown;
+  signal: AbortSignal;
+  logger: Logger;
+  correlationId: string;
+}): Promise<DoclingResponse> {
+  const { baseUrl, signal, logger, correlationId } = request;
+  const started = await fetch(`${baseUrl}/v1/convert/source/async`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(request.body),
+    signal,
+  });
+  let task = parseTask(await doclingJson(started, 'start', logger, correlationId));
+  while (task.task_status === 'pending' || task.task_status === 'started') {
+    const polled = await fetch(
+      `${baseUrl}/v1/status/poll/${encodeURIComponent(task.task_id)}?wait=${POLL_WAIT_SECONDS}`,
+      { signal },
+    );
+    task = parseTask(await doclingJson(polled, 'poll', logger, correlationId));
+  }
+  const result = await fetch(`${baseUrl}/v1/result/${encodeURIComponent(task.task_id)}`, {
+    signal,
+  });
+  const body = await doclingJson(result, 'result', logger, correlationId);
+  const parsed = doclingResponseSchema.safeParse(body);
+  if (parsed.success) return parsed.data;
+  // A task that failed before it produced a document answers with its failure
+  // alone; that is the same "could not convert" as a document-level failure.
+  if (task.task_status === 'failure' || task.task_status === 'skipped') {
+    return {
+      status: task.task_status,
+      document: { md_content: null, json_content: null },
+      errors: [{ error_message: task.error_message ?? 'unknown', category: '' }],
+      confidence: null,
+    };
+  }
+  throw new AiProviderError(
+    'ai_provider_unavailable',
+    `Docling returned an unexpected response shape: ${parsed.error.message.slice(0, 200)}`,
+  );
+}
+
+function parseTask(body: unknown): z.infer<typeof doclingTaskSchema> {
+  const parsed = doclingTaskSchema.safeParse(body);
+  if (!parsed.success) {
+    throw new AiProviderError(
+      'ai_provider_unavailable',
+      `Docling returned an unexpected task shape: ${parsed.error.message.slice(0, 200)}`,
+    );
+  }
+  return parsed.data;
 }
 
 /** Null when no docling-serve URL is configured (same seam as createPdfTextExtractor). */
