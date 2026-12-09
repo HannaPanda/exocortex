@@ -332,6 +332,9 @@
     "border": "Bordure",
     "caption": "Légende",
     "captionPlaceholder": "Ajouter une légende",
+    "alt": "Texte alternatif",
+    "altPlaceholder": "Texte alternatif (vide : purement décoratif)",
+    "altHint": "Décrit l’image pour les lecteurs d’écran. Si le champ reste vide, l’image est considérée comme décorative et sera ignorée.",
     "edit": {
       "open": "Modifier",
       "title": "Modifier l’image",

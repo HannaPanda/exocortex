@@ -332,6 +332,9 @@
     "border": "Obramowanie",
     "caption": "Podpis",
     "captionPlaceholder": "Dodaj podpis",
+    "alt": "Tekst alternatywny",
+    "altPlaceholder": "Tekst alternatywny (puste: tylko dekoracja)",
+    "altHint": "Opisuje obraz dla czytników ekranu. Jeśli pozostanie puste, obraz zostanie uznany za dekorację i pominięty.",
     "edit": {
       "open": "Edytuj",
       "title": "Edytuj obraz",

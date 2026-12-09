@@ -10456,6 +10456,18 @@
       "source": "750c322a8a670e33",
       "output": "774fd8a2ae887434"
     },
+    "editor.image.alt": {
+      "source": "15a0115c0177cf92",
+      "output": "16f89824f56a6359"
+    },
+    "editor.image.altHint": {
+      "source": "a70148dcf8eff146",
+      "output": "2f359ccdc445c68c"
+    },
+    "editor.image.altPlaceholder": {
+      "source": "9aea9ef6f4dd0bb9",
+      "output": "94c252102957b540"
+    },
     "editor.image.border": {
       "source": "923377084e8f6680",
       "output": "3b4bdff339e94fdc"
@@ -14325,24 +14337,24 @@
       "output": "1a3d0a2befd7664d"
     },
     "features.bilder-gestalten.details.p1": {
-      "source": "53a557bf1f5cc880",
-      "output": "9bfb2cef44e42184"
+      "source": "e84fc469f2fe9624",
+      "output": "b07d8b869fccb1ae"
     },
     "features.bilder-gestalten.details.p2": {
       "source": "6938a94ac6ac7668",
       "output": "8119bb1f9403aae6"
     },
     "features.bilder-gestalten.details.p3": {
-      "source": "152d982981592fb8",
-      "output": "f627884bd16bad54"
+      "source": "ba0f3a9d5e5b9605",
+      "output": "fb405ca415f6b8ee"
     },
     "features.bilder-gestalten.summary": {
-      "source": "466ce559c96e9fc2",
-      "output": "a2ec4424084dcadb"
+      "source": "631dd686ad20f3c9",
+      "output": "1e5812f567534f95"
     },
     "features.bilder-gestalten.title": {
-      "source": "48651d6ae2b8a161",
-      "output": "bff00039f1425643"
+      "source": "fc8ebc0807977442",
+      "output": "4872660084cce07c"
     },
     "features.bilder-gestalten.where": {
       "source": "72dd52fe3c2500f8",
@@ -39830,6 +39842,18 @@
       "source": "750c322a8a670e33",
       "output": "c92b9e5f8bf34e2b"
     },
+    "editor.image.alt": {
+      "source": "15a0115c0177cf92",
+      "output": "7c868e5de15273d1"
+    },
+    "editor.image.altHint": {
+      "source": "a70148dcf8eff146",
+      "output": "304e221ba42cbbbe"
+    },
+    "editor.image.altPlaceholder": {
+      "source": "9aea9ef6f4dd0bb9",
+      "output": "9e1c2b0ead0692a5"
+    },
     "editor.image.border": {
       "source": "923377084e8f6680",
       "output": "bdf37479b03ee506"
@@ -43699,24 +43723,24 @@
       "output": "d81254105d00be47"
     },
     "features.bilder-gestalten.details.p1": {
-      "source": "53a557bf1f5cc880",
-      "output": "8c89a95b3b2c9306"
+      "source": "e84fc469f2fe9624",
+      "output": "2beb1cb6bf2dd7d0"
     },
     "features.bilder-gestalten.details.p2": {
       "source": "6938a94ac6ac7668",
       "output": "bb74e0bd91be6e01"
     },
     "features.bilder-gestalten.details.p3": {
-      "source": "152d982981592fb8",
-      "output": "76a700b4f8ee84ab"
+      "source": "ba0f3a9d5e5b9605",
+      "output": "1c94dc2db0feac4b"
     },
     "features.bilder-gestalten.summary": {
-      "source": "466ce559c96e9fc2",
-      "output": "7f69c24355d93b8f"
+      "source": "631dd686ad20f3c9",
+      "output": "4b9ab207ea01c761"
     },
     "features.bilder-gestalten.title": {
-      "source": "48651d6ae2b8a161",
-      "output": "e6738518ca2ee69c"
+      "source": "fc8ebc0807977442",
+      "output": "6a964b8323c4812f"
     },
     "features.bilder-gestalten.where": {
       "source": "72dd52fe3c2500f8",
@@ -69204,6 +69228,18 @@
       "source": "750c322a8a670e33",
       "output": "d89fe205fc80f0d9"
     },
+    "editor.image.alt": {
+      "source": "15a0115c0177cf92",
+      "output": "1902927a35bc1275"
+    },
+    "editor.image.altHint": {
+      "source": "a70148dcf8eff146",
+      "output": "db4bdd1a677696f6"
+    },
+    "editor.image.altPlaceholder": {
+      "source": "9aea9ef6f4dd0bb9",
+      "output": "a6d143aa4ed2be4e"
+    },
     "editor.image.border": {
       "source": "923377084e8f6680",
       "output": "a1c736f60a470d39"
@@ -73073,24 +73109,24 @@
       "output": "e799e342866900d4"
     },
     "features.bilder-gestalten.details.p1": {
-      "source": "53a557bf1f5cc880",
-      "output": "32f09403949b7385"
+      "source": "e84fc469f2fe9624",
+      "output": "6c7bbd253c94b6f0"
     },
     "features.bilder-gestalten.details.p2": {
       "source": "6938a94ac6ac7668",
       "output": "1cdd6abfd4fdb3e9"
     },
     "features.bilder-gestalten.details.p3": {
-      "source": "152d982981592fb8",
-      "output": "d1eabd96cde6d58a"
+      "source": "ba0f3a9d5e5b9605",
+      "output": "26aaaf5de137330c"
     },
     "features.bilder-gestalten.summary": {
-      "source": "466ce559c96e9fc2",
-      "output": "cd77f5c0a53d2c11"
+      "source": "631dd686ad20f3c9",
+      "output": "f40cc7af616d351c"
     },
     "features.bilder-gestalten.title": {
-      "source": "48651d6ae2b8a161",
-      "output": "b0c6e6b0a9440f99"
+      "source": "fc8ebc0807977442",
+      "output": "d1fa0e1824c7154d"
     },
     "features.bilder-gestalten.where": {
       "source": "72dd52fe3c2500f8",
@@ -98578,6 +98614,18 @@
       "source": "750c322a8a670e33",
       "output": "1d05372fa7e1d17a"
     },
+    "editor.image.alt": {
+      "source": "15a0115c0177cf92",
+      "output": "3af04420424ce276"
+    },
+    "editor.image.altHint": {
+      "source": "a70148dcf8eff146",
+      "output": "184b89041d335f1f"
+    },
+    "editor.image.altPlaceholder": {
+      "source": "9aea9ef6f4dd0bb9",
+      "output": "a0f8d73d7fa892f2"
+    },
     "editor.image.border": {
       "source": "923377084e8f6680",
       "output": "57fab08d077ad981"
@@ -102447,24 +102495,24 @@
       "output": "002225b7b4a014c8"
     },
     "features.bilder-gestalten.details.p1": {
-      "source": "53a557bf1f5cc880",
-      "output": "9e59a35726a2d447"
+      "source": "e84fc469f2fe9624",
+      "output": "c744a5d3b425b5c3"
     },
     "features.bilder-gestalten.details.p2": {
       "source": "6938a94ac6ac7668",
       "output": "51cd37fce82bc1f3"
     },
     "features.bilder-gestalten.details.p3": {
-      "source": "152d982981592fb8",
-      "output": "ec28ec1e060916b7"
+      "source": "ba0f3a9d5e5b9605",
+      "output": "7f4388ff2ba397b7"
     },
     "features.bilder-gestalten.summary": {
-      "source": "466ce559c96e9fc2",
-      "output": "7dfc944d63259986"
+      "source": "631dd686ad20f3c9",
+      "output": "23c3876bf3367e5d"
     },
     "features.bilder-gestalten.title": {
-      "source": "48651d6ae2b8a161",
-      "output": "20a86b8c1470a7d7"
+      "source": "fc8ebc0807977442",
+      "output": "3cb5c9389065114e"
     },
     "features.bilder-gestalten.where": {
       "source": "72dd52fe3c2500f8",
@@ -127952,6 +128000,18 @@
       "source": "750c322a8a670e33",
       "output": "389e330602f26dc5"
     },
+    "editor.image.alt": {
+      "source": "15a0115c0177cf92",
+      "output": "010c41b120343e54"
+    },
+    "editor.image.altHint": {
+      "source": "a70148dcf8eff146",
+      "output": "7093873c0f7fe295"
+    },
+    "editor.image.altPlaceholder": {
+      "source": "9aea9ef6f4dd0bb9",
+      "output": "41dae7f8cf0aef3d"
+    },
     "editor.image.border": {
       "source": "923377084e8f6680",
       "output": "044dcfaf9b32a308"
@@ -131821,24 +131881,24 @@
       "output": "48ca2d1f819e6281"
     },
     "features.bilder-gestalten.details.p1": {
-      "source": "53a557bf1f5cc880",
-      "output": "cf3fda4a1de0f4e4"
+      "source": "e84fc469f2fe9624",
+      "output": "bc9a0bc38f521d8b"
     },
     "features.bilder-gestalten.details.p2": {
       "source": "6938a94ac6ac7668",
       "output": "b029d71de031fbca"
     },
     "features.bilder-gestalten.details.p3": {
-      "source": "152d982981592fb8",
-      "output": "f1d960bb7d0fd0c0"
+      "source": "ba0f3a9d5e5b9605",
+      "output": "acce03abccb145b5"
     },
     "features.bilder-gestalten.summary": {
-      "source": "466ce559c96e9fc2",
-      "output": "d7cdcc19c3575e97"
+      "source": "631dd686ad20f3c9",
+      "output": "2e6ae2c11cf95b0a"
     },
     "features.bilder-gestalten.title": {
-      "source": "48651d6ae2b8a161",
-      "output": "9513a5d0231ab0ab"
+      "source": "fc8ebc0807977442",
+      "output": "16a3edb2cefc98b8"
     },
     "features.bilder-gestalten.where": {
       "source": "72dd52fe3c2500f8",
@@ -157326,6 +157386,18 @@
       "source": "750c322a8a670e33",
       "output": "62f8c230e78c16f5"
     },
+    "editor.image.alt": {
+      "source": "15a0115c0177cf92",
+      "output": "df0b346770ead5d1"
+    },
+    "editor.image.altHint": {
+      "source": "a70148dcf8eff146",
+      "output": "bd7dac7aab4b8463"
+    },
+    "editor.image.altPlaceholder": {
+      "source": "9aea9ef6f4dd0bb9",
+      "output": "854a5996d986dfd0"
+    },
     "editor.image.border": {
       "source": "923377084e8f6680",
       "output": "21482f12a8f6888d"
@@ -161195,24 +161267,24 @@
       "output": "c03e62af4a13b734"
     },
     "features.bilder-gestalten.details.p1": {
-      "source": "53a557bf1f5cc880",
-      "output": "d4ac890a67e82e93"
+      "source": "e84fc469f2fe9624",
+      "output": "484264a15cc6d28b"
     },
     "features.bilder-gestalten.details.p2": {
       "source": "6938a94ac6ac7668",
       "output": "4c92e2f4c6a8bf94"
     },
     "features.bilder-gestalten.details.p3": {
-      "source": "152d982981592fb8",
-      "output": "8107462231eb27f1"
+      "source": "ba0f3a9d5e5b9605",
+      "output": "2396c06d5c24c2d2"
     },
     "features.bilder-gestalten.summary": {
-      "source": "466ce559c96e9fc2",
-      "output": "25fd0cbcb07f98d5"
+      "source": "631dd686ad20f3c9",
+      "output": "245aa0f85049c07c"
     },
     "features.bilder-gestalten.title": {
-      "source": "48651d6ae2b8a161",
-      "output": "b8df74c5243c670c"
+      "source": "fc8ebc0807977442",
+      "output": "76d4e33f505c4df6"
     },
     "features.bilder-gestalten.where": {
       "source": "72dd52fe3c2500f8",
@@ -186700,6 +186772,18 @@
       "source": "750c322a8a670e33",
       "output": "0527f6cf6ffde893"
     },
+    "editor.image.alt": {
+      "source": "15a0115c0177cf92",
+      "output": "7c868e5de15273d1"
+    },
+    "editor.image.altHint": {
+      "source": "a70148dcf8eff146",
+      "output": "f04f0068de1082d2"
+    },
+    "editor.image.altPlaceholder": {
+      "source": "9aea9ef6f4dd0bb9",
+      "output": "1a3d100a97332e6b"
+    },
     "editor.image.border": {
       "source": "923377084e8f6680",
       "output": "0af1535629cacea1"
@@ -190569,24 +190653,24 @@
       "output": "cb39fd2168975f1a"
     },
     "features.bilder-gestalten.details.p1": {
-      "source": "53a557bf1f5cc880",
-      "output": "aa0d35d7eb82f21d"
+      "source": "e84fc469f2fe9624",
+      "output": "48f40dbff1f86d29"
     },
     "features.bilder-gestalten.details.p2": {
       "source": "6938a94ac6ac7668",
       "output": "4d126afa7c5ce336"
     },
     "features.bilder-gestalten.details.p3": {
-      "source": "152d982981592fb8",
-      "output": "53a91bec2288b6a7"
+      "source": "ba0f3a9d5e5b9605",
+      "output": "ba0ed3e80929b112"
     },
     "features.bilder-gestalten.summary": {
-      "source": "466ce559c96e9fc2",
-      "output": "0c192f63a2c313a2"
+      "source": "631dd686ad20f3c9",
+      "output": "3c94bf4e476e4b68"
     },
     "features.bilder-gestalten.title": {
-      "source": "48651d6ae2b8a161",
-      "output": "03b4b8e67ea9dda7"
+      "source": "fc8ebc0807977442",
+      "output": "4e8fa018429f5bb4"
     },
     "features.bilder-gestalten.where": {
       "source": "72dd52fe3c2500f8",

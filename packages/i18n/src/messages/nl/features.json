@@ -190,12 +190,12 @@
     "where": "Op een afbeelding in een pagina klikken."
   },
   "bilder-gestalten": {
-    "title": "Afbeeldingsgrootte, bijschrift en kader",
-    "summary": "Een klik op een afbeelding op een pagina opent daarboven een klein menu. Daar stel je de grootte in (klein, middel, groot of origineel), schrijf je een bijschrift en schakel je een dun kader in dat de afbeelding van de achtergrond van de pagina onderscheidt.",
+    "title": "Afbeeldingsgrootte, bijschrift, rand en alternatieve tekst",
+    "summary": "Een klik op een afbeelding in een pagina opent daarboven een klein menu. Daar stel je het formaat in (klein, gemiddeld, groot of origineel), schrijf je een bijschrift, schakel je een dunne rand in die de afbeelding van de achtergrond van de pagina onderscheidt, en beschrijf je de afbeelding in het veld „Alternatieve tekst” voor mensen die een schermlezer gebruiken.",
     "details": {
-      "p1": "Klein, Middel en Groot zijn een derde, de helft en drie vierde van de tekstkolom. Origineel toont de afbeelding op haar eigen grootte, hoogstens zo breed als de kolom; zo wordt elke afbeelding weergegeven tot je iets anders kiest. Het bijschrift staat klein onder de afbeelding en wordt meegenomen in de zoekfunctie.",
+      "p1": "Klein, Gemiddeld en Groot zijn een derde, de helft en driekwart van de tekstkolom. Origineel toont de afbeelding op haar eigen grootte, hoogstens zo breed als de kolom; zo wordt elke afbeelding weergegeven tot je iets anders kiest. Het bijschrift staat klein onder de afbeelding en wordt meegenomen bij het zoeken. De alternatieve tekst is wat een schermlezer voorleest in plaats van de afbeelding; een geüploade afbeelding krijgt eerst haar bestandsnaam. Laat je het veld leeg, dan geldt de afbeelding als louter decoratief en wordt deze overgeslagen.",
       "p2": "Elke wijziging geldt direct voor iedereen die de pagina open heeft staan, en met Strg+Z maak je haar ongedaan. Zonder muis: selecteer de afbeelding met de pijltoetsen, Tab springt naar het menu, Escape of Enter brengt je terug naar de afbeelding.",
-      "p3": "In de Markdown-export staan de drie gegevens tussen accolades direct achter de afbeelding: size met small, medium of large, border=true voor het kader en caption met het bijschrift tussen aanhalingstekens. Bij het importeren en voor agents geldt dezelfde notatie, en gedeelde pagina’s tonen de afbeelding op precies dezelfde manier. In de pdf staat het bijschrift cursief onder de afbeelding."
+      "p3": "In de Markdown-export staan de drie gegevens tussen accolades direct achter de afbeelding: size met small, medium of large, border=true voor de rand en caption met het bijschrift tussen aanhalingstekens. Bij de import en voor agents geldt dezelfde notatie, en gedeelde pagina’s tonen de afbeelding op dezelfde manier. De alternatieve tekst staat zoals gebruikelijk tussen de rechte haken: ![Plattegrond](…), lege haken betekenen decoratief. In de PDF staat het bijschrift cursief onder de afbeelding."
     },
     "where": "Klik in de editor op een afbeelding; het menu verschijnt boven de afbeelding."
   },

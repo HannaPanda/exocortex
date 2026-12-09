@@ -332,6 +332,9 @@
     "border": "Bordo",
     "caption": "Didascalia",
     "captionPlaceholder": "Aggiungi una didascalia",
+    "alt": "Testo alternativo",
+    "altPlaceholder": "Testo alternativo (vuoto: solo decorativo)",
+    "altHint": "Descrive l’immagine per gli screen reader. Se lasciato vuoto, l’immagine viene considerata decorativa e ignorata.",
     "edit": {
       "open": "Modifica",
       "title": "Modifica immagine",

@@ -41,12 +41,12 @@ function png(width: number, height: number): Buffer {
 }
 
 /**
- * The menu at a selected picture (issue #291): size, frame and caption are
- * set from it, drawn at once, kept after a reload, and the menu is reachable
+ * The menu at a selected picture (issue #291): size, frame, caption and
+ * the text alternative (#368) are set from it, drawn at once, kept after a reload, and the menu is reachable
  * with Tab and left with Escape.
  */
 test.describe('image menu', () => {
-  test('sets size, frame and caption of a picture', async ({ page }) => {
+  test('sets size, frame, caption and text alternative of a picture', async ({ page }) => {
     const path = join(mkdtempSync(join(tmpdir(), 'exo-image-')), 'grundriss.png');
     writeFileSync(path, png(1200, 600));
 
@@ -109,6 +109,19 @@ test.describe('image menu', () => {
     await caption.press('Enter');
     await expect(figure).toHaveClass(/ProseMirror-selectednode/);
 
+    // The text alternative (issue #368): an upload starts with its file name,
+    // an empty field marks the picture as decoration, and Enter goes back.
+    const alt = page.getByTestId('image-alt-input');
+    await expect(alt).toHaveValue('grundriss.png');
+    await expect(picture).toHaveAttribute('alt', 'grundriss.png');
+    await alt.click();
+    await alt.fill('');
+    await expect(picture).toHaveAttribute('alt', '');
+    await alt.fill('Grundriss des Erdgeschosses');
+    await expect(picture).toHaveAttribute('alt', 'Grundriss des Erdgeschosses');
+    await alt.press('Enter');
+    await expect(figure).toHaveClass(/ProseMirror-selectednode/);
+
     // From the keyboard: Tab goes into the menu, Escape back to the picture.
     await page.keyboard.press('Tab');
     await expect(page.getByTestId('image-size-small')).toBeFocused();
@@ -123,6 +136,7 @@ test.describe('image menu', () => {
     await expect(reloaded).toHaveAttribute('data-size', 'small', { timeout: 30_000 });
     await expect(reloaded).toHaveAttribute('data-border', '');
     await expect(reloaded.locator('figcaption')).toHaveText('Abb. 1: Grundriss');
+    await expect(reloaded.locator('img')).toHaveAttribute('alt', 'Grundriss des Erdgeschosses');
   });
 
   /**

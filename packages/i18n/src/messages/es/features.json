@@ -190,12 +190,12 @@
     "where": "Haz clic en una imagen dentro de una página."
   },
   "bilder-gestalten": {
-    "title": "Tamaño de imagen, pie de foto y marco",
-    "summary": "Al hacer clic en una imagen de una página, se abre un pequeño menú sobre ella. Allí puedes ajustar el tamaño (pequeño, mediano, grande u original), escribir un pie de foto y activar un marco fino que destaque la imagen sobre el fondo de la página.",
+    "title": "Tamaño de imagen, pie de foto, borde y texto alternativo",
+    "summary": "Al hacer clic en una imagen de una página, se abre un pequeño menú sobre ella. Allí puedes ajustar el tamaño (pequeño, mediano, grande u original), escribir un pie de foto, activar un borde fino para destacar la imagen del fondo de la página y describirla en el campo «Texto alternativo» para personas que usan un lector de pantalla.",
     "details": {
-      "p1": "Pequeño, mediano y grande corresponden a un tercio, la mitad y tres cuartos de la columna de texto. Original muestra la imagen en su propio tamaño, como máximo tan ancha como la columna; así se muestra cada imagen hasta que elijas otra opción. El pie de foto aparece en pequeño debajo de la imagen y se incluye en las búsquedas.",
+      "p1": "Pequeño, mediano y grande corresponden a un tercio, la mitad y tres cuartos de la columna de texto. Original muestra la imagen en su propio tamaño, como máximo tan ancha como la columna; así se muestra cada imagen hasta que elijas otra opción. El pie de foto aparece en tamaño pequeño debajo de la imagen y se incluye en las búsquedas. El texto alternativo es lo que lee un lector de pantalla en lugar de la imagen; una imagen subida recibe inicialmente su nombre de archivo. Si dejas el campo vacío, la imagen se considera meramente decorativa y se omite.",
       "p2": "Cada cambio se aplica de inmediato para cualquier persona que tenga la página abierta, y Strg+Z lo deshace. Sin ratón: selecciona la imagen con las teclas de flecha, Tab salta al menú, y Escape o Intro vuelven a la imagen.",
-      "p3": "En la exportación a Markdown, las tres indicaciones van entre llaves justo detrás de la imagen: size con small, medium o large, border=true para el borde y caption con el pie de foto entre comillas. Para la importación y para los agentes se aplica la misma sintaxis, y las páginas compartidas muestran la imagen de la misma forma. En el PDF, el pie de foto aparece en cursiva debajo de la imagen."
+      "p3": "En la exportación a Markdown, las tres opciones aparecen entre llaves justo detrás de la imagen: size con small, medium o large, border=true para el borde y caption con el pie de foto entre comillas. En la importación y para agentes se aplica la misma sintaxis, y las páginas compartidas muestran la imagen del mismo modo. El texto alternativo va entre corchetes, como de costumbre: ![Plano](…); los corchetes vacíos indican que es decorativa. En el PDF, el pie de foto aparece en cursiva debajo de la imagen."
     },
     "where": "Haz clic en una imagen en el editor; el menú aparece sobre la imagen."
   },

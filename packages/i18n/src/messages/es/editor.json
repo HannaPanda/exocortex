@@ -332,6 +332,9 @@
     "border": "Borde",
     "caption": "Pie de foto",
     "captionPlaceholder": "Añadir un pie de foto",
+    "alt": "Texto alternativo",
+    "altPlaceholder": "Texto alternativo (en blanco: solo decorativo)",
+    "altHint": "Describe la imagen para lectores de pantalla. Si se deja en blanco, la imagen se considera decorativa y se omite.",
     "edit": {
       "open": "Editar",
       "title": "Editar imagen",

@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import {
+  IMAGE_ALT_MAX_LENGTH,
   IMAGE_CAPTION_MAX_LENGTH,
   IMAGE_SIZES,
   type ImageAppearanceChange,
@@ -41,8 +42,9 @@ function selectedImage(state: EditorState): number | null {
 }
 
 /**
- * The menu at a selected picture (issue #291): its size, a frame and a
- * caption, the way the bar over selected text offers the marks.
+ * The menu at a selected picture (issue #291): its size, a frame, a caption
+ * and its text alternative (#368), the way the bar over selected text offers
+ * the marks.
  *
  * It shows while a picture is selected, which a click on it does, or the
  * arrow keys when they reach it. From the keyboard, `Tab` on a selected
@@ -56,6 +58,8 @@ export function ImageMenu({ editor }: { editor: Editor }) {
   const view = useMountedView(editor);
   const toolbarRef = React.useRef<HTMLDivElement>(null);
   const captionRef = React.useRef<HTMLInputElement>(null);
+  const altRef = React.useRef<HTMLInputElement>(null);
+  const altHintId = React.useId();
   const openEdit = useOpenImageEdit();
 
   const current = useEditorState({
@@ -67,23 +71,30 @@ export function ImageMenu({ editor }: { editor: Editor }) {
       return {
         pos,
         editable: attachmentIdOfImage(node?.attrs.src) !== null,
+        alt: typeof node?.attrs.alt === 'string' ? node.attrs.alt : '',
         ...resolveImageAppearance(node?.attrs),
       };
     },
   });
 
   /**
-   * The caption as it is being typed. The stored one is trimmed, so a field
-   * bound to it would swallow the space between two words while they are
-   * typed. Taken from the picture whenever another one is selected, or a
-   * colleague changes it while this field is not being typed in.
+   * The caption and the text alternative as they are being typed. The stored
+   * ones are trimmed, so a field bound to them would swallow the space
+   * between two words while they are typed. Taken from the picture whenever
+   * another one is selected, or a colleague changes it while this field is
+   * not being typed in.
    */
   const [draft, setDraft] = React.useState('');
+  const [altDraft, setAltDraft] = React.useState('');
   const storedCaption = current?.caption ?? '';
+  const storedAlt = current?.alt ?? '';
   const pos = current?.pos ?? null;
   React.useEffect(() => {
     if (window.document.activeElement !== captionRef.current) setDraft(storedCaption);
   }, [pos, storedCaption]);
+  React.useEffect(() => {
+    if (window.document.activeElement !== altRef.current) setAltDraft(storedAlt);
+  }, [pos, storedAlt]);
 
   // `Tab` on a selected picture goes into its menu. Registered after
   // ProseMirror's own handler, so anything that already took the key wins.
@@ -233,6 +244,35 @@ export function ImageMenu({ editor }: { editor: Editor }) {
               backToPicture();
             }}
           />
+
+          {/* What a screen reader says instead of the picture (#368). Empty is
+              a decision too: the picture only decorates and is passed over. */}
+          <ToolbarInput
+            render={
+              <Input
+                ref={altRef}
+                aria-label={t('alt')}
+                aria-describedby={altHintId}
+                placeholder={t('altPlaceholder')}
+                maxLength={IMAGE_ALT_MAX_LENGTH}
+                data-testid="image-alt-input"
+                className="h-7 w-60"
+              />
+            }
+            value={altDraft}
+            onChange={(event) => {
+              setAltDraft(event.target.value);
+              change({ alt: event.target.value });
+            }}
+            onKeyDown={(event) => {
+              if (event.key !== 'Enter') return;
+              event.preventDefault();
+              backToPicture();
+            }}
+          />
+          <span id={altHintId} className="sr-only">
+            {t('altHint')}
+          </span>
         </Toolbar>
       </div>
     </BubbleMenu>

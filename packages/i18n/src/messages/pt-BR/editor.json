@@ -332,6 +332,9 @@
     "border": "Borda",
     "caption": "Legenda",
     "captionPlaceholder": "Adicionar legenda",
+    "alt": "Texto alternativo",
+    "altPlaceholder": "Texto alternativo (vazio: apenas decorativo)",
+    "altHint": "Descreve a imagem para leitores de tela. Se deixado em branco, a imagem é considerada decorativa e será ignorada.",
     "edit": {
       "open": "Editar",
       "title": "Editar imagem",

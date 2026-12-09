@@ -332,6 +332,9 @@
     "border": "Rand",
     "caption": "Bijschrift",
     "captionPlaceholder": "Bijschrift toevoegen",
+    "alt": "Alt-tekst",
+    "altPlaceholder": "Alt-tekst (leeg: alleen ter decoratie)",
+    "altHint": "Beschrijft de afbeelding voor schermlezers. Als je dit leeg laat, wordt de afbeelding als decoratief beschouwd en overgeslagen.",
     "edit": {
       "open": "Bewerken",
       "title": "Afbeelding bewerken",

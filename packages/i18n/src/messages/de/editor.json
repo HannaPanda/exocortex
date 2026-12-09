@@ -332,6 +332,9 @@
     "border": "Rahmen",
     "caption": "Bildunterschrift",
     "captionPlaceholder": "Bildunterschrift hinzufügen",
+    "alt": "Alternativtext",
+    "altPlaceholder": "Alternativtext (leer: nur Schmuck)",
+    "altHint": "Beschreibt das Bild für Screenreader. Leer gelassen gilt das Bild als Schmuck und wird übergangen.",
     "edit": {
       "open": "Bearbeiten",
       "title": "Bild bearbeiten",

@@ -390,6 +390,8 @@ const WRITE_MARKDOWN_DESCRIPTION =
   // Issue #291: what the image menu sets, in the notation the export writes.
   'Bildgröße, Rahmen, Unterschrift: ![Plan](<adresse>){size=small border=true caption="Text"}, ' +
   'size small|medium|large (ohne = Original), \\" im caption; ein Bild ändert exo_page_block_update. ' +
+  // Issue #368: the text alternative is the one in the brackets.
+  'Alternativtext in den eckigen Klammern (\\[ \\] darin), ![](…) heißt Schmuckbild. ' +
   // The one thing an agent could not know and had no way to find out (issue
   // #117). It belongs in the parameter description rather than only in the
   // attachment tools: the mistake is made while writing Markdown, by a caller

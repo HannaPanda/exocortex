@@ -140,8 +140,8 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
   defineFeature({
     id: 'bilder-gestalten',
     area: 'seiten',
-    since: '2026-11-30',
-    references: ['#291'],
+    since: '2026-12-09',
+    references: ['#291', '#368'],
     ui: {},
     shortcuts: [
       'Tab auf einem ausgewählten Bild springt in sein Menü, Pfeiltasten wandern darin, Escape geht zurück zum Bild',

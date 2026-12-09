@@ -332,6 +332,9 @@
     "border": "Border",
     "caption": "Caption",
     "captionPlaceholder": "Add a caption",
+    "alt": "Alt text",
+    "altPlaceholder": "Alt text (empty: decorative only)",
+    "altHint": "Describes the image for screen readers. Left blank, the image is considered decorative and will be skipped.",
     "edit": {
       "open": "Edit",
       "title": "Edit image",
