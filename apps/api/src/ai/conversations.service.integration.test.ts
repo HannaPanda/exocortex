@@ -1300,6 +1300,35 @@ describe('ConversationArchiveService', () => {
       ).toBe(true);
     });
 
+    it('finds by a part of the title, ignoring case, and pages the matches (issue #377)', async () => {
+      await seedConversation({ title: 'Gießplan Balkon', contents: ['Eins'] });
+      await seedConversation({ title: 'Der gießplan im Winter', contents: ['Zwei'] });
+      await seedConversation({ title: 'Mietvertrag', contents: ['Gießplan steht nur im Text'] });
+
+      const page = (cursor: string | null) =>
+        archive.list({
+          userId: ownerId,
+          workspaceId: archiveWorkspaceId,
+          documentId: null,
+          archived: 'open',
+          limit: 1,
+          cursor,
+          title: 'GIEßPLAN',
+        });
+      const first = await page(null);
+      expect(first.conversations).toHaveLength(1);
+      expect(first.nextCursor).not.toBeNull();
+      const second = await page(first.nextCursor);
+      expect(second.nextCursor).toBeNull();
+
+      const titles = [...first.conversations, ...second.conversations].map(
+        (conversation) => conversation.title,
+      );
+      expect(titles).toHaveLength(2);
+      expect(titles).toContain('Der gießplan im Winter');
+      expect(titles).toContain('Gießplan Balkon');
+    });
+
     it('separates the two halves of the archive, and `all` holds both', async () => {
       await seedConversation({ title: 'Weggelegt', contents: ['Alt'], archived: true });
 

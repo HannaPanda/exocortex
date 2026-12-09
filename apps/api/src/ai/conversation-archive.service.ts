@@ -116,6 +116,13 @@ export class ConversationArchiveService {
     archived: AiConversationArchivedFilter;
     limit: number;
     cursor: string | null;
+    /**
+     * A part of the title, ignoring case (issue #377): the panel's search box.
+     * The title only, because the transcript has its own search with snippets
+     * (`searchMessages`), and a conversation without a title has nothing here
+     * to be found by.
+     */
+    title?: string | null;
   }): Promise<AiConversationListResponse> {
     const workspaceIds = await this.scopeWorkspaces(input.userId, input.workspaceId);
     if (workspaceIds.length === 0) return { conversations: [], nextCursor: null };
@@ -129,6 +136,9 @@ export class ConversationArchiveService {
         createdById: input.userId,
         workspaceId: { in: workspaceIds },
         ...(input.documentId === null ? {} : { documentId: input.documentId }),
+        ...(input.title === undefined || input.title === null
+          ? {}
+          : { title: { contains: input.title, mode: 'insensitive' as const } }),
         ...(archived === null ? {} : { archivedAt: archived }),
         ...(after === null
           ? {}

@@ -97,6 +97,8 @@ const listQuerySchema = z.object({
     .transform((value) => value === 'true'),
   limit: positiveIntFromQuery(AI_CONVERSATION_PAGE_SIZE),
   cursor: z.string().min(1).max(200).optional(),
+  /** Only conversations whose title contains this, ignoring case (issue #377). */
+  title: z.string().trim().min(1).max(200).optional(),
 });
 type ListQuery = z.infer<typeof listQuerySchema>;
 
@@ -134,6 +136,7 @@ export class ConversationsController {
   @ApiQuery({ name: 'includeArchived', required: false })
   @ApiQuery({ name: 'limit', required: false })
   @ApiQuery({ name: 'cursor', required: false })
+  @ApiQuery({ name: 'title', required: false })
   @ApiOkResponse({ schema: openApiResponseSchema(aiConversationListResponseSchema) })
   async list(
     @CurrentSession() session: VerifiedSession,
@@ -146,6 +149,7 @@ export class ConversationsController {
       archived: query.archived ?? (query.includeArchived ? 'all' : 'open'),
       limit: query.limit,
       cursor: query.cursor ?? null,
+      title: query.title ?? null,
     });
   }
 

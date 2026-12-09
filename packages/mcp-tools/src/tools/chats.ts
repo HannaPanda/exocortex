@@ -60,6 +60,16 @@ export const chatListTool: AnyToolDefinition = defineTool({
   inputSchema: z.object({
     workspaceId: idSchema.optional().describe('Nur Unterhaltungen dieses Arbeitsbereichs.'),
     documentId: idSchema.optional().describe('Nur Unterhaltungen zu dieser Seite.'),
+    title: z
+      .string()
+      .trim()
+      .min(1)
+      .max(200)
+      .optional()
+      .describe(
+        'Nur Unterhaltungen, deren Titel dies enthält (ohne Groß- und Kleinschreibung). ' +
+          'Für Inhalte des Verlaufs ist exo_chat_search da.',
+      ),
     archived: z.enum(['open', 'archived', 'all']).optional().describe(archivedDescription),
     limit: z.number().int().min(1).max(100).optional().describe('Höchstzahl der Einträge'),
     cursor: z.string().min(1).max(200).optional().describe('Weiterblättern: nextCursor von zuvor.'),
@@ -74,6 +84,7 @@ export const chatListTool: AnyToolDefinition = defineTool({
       query: {
         ...(input.workspaceId === undefined ? {} : { workspaceId: input.workspaceId }),
         ...(input.documentId === undefined ? {} : { documentId: input.documentId }),
+        ...(input.title === undefined ? {} : { title: input.title }),
         ...(input.archived === undefined ? {} : { archived: input.archived }),
         ...(input.limit === undefined ? {} : { limit: input.limit }),
         ...(input.cursor === undefined ? {} : { cursor: input.cursor }),
