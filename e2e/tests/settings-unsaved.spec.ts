@@ -25,10 +25,10 @@ async function openWorkspaceSettings(page: Page): Promise<void> {
   await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
   const workspaceId = workspaceIdFrom(page);
 
-  // The workspace's configuration is a group of the settings dialog now
-  // (issue #279), opened over the workspace's start page.
-  await page.goto(`/arbeitsbereich/${workspaceId}?einstellungen=overrides`);
-  await expect(page.getByTestId('workspace-setting-group-ai')).toBeVisible({ timeout: 30_000 });
+  // The assistant's settings stand in the dialog's "KI" group (issues #279
+  // and #374), opened over the workspace's start page.
+  await page.goto(`/arbeitsbereich/${workspaceId}?einstellungen=ai`);
+  await expect(page.getByTestId('setting-row-ai.toolsEnabled')).toBeVisible({ timeout: 30_000 });
 }
 
 /** Another group of the dialog, which is the way out of a draft inside it. */
@@ -84,7 +84,7 @@ test.describe('Ungespeicherte Einstellungen', () => {
     // Hier bleiben lässt die Gruppe stehen, und die Änderung steht noch.
     await page.getByTestId('unsaved-changes-stay').click();
     await expect(dialog).toBeHidden();
-    await expect(page).toHaveURL(/einstellungen=overrides$/);
+    await expect(page).toHaveURL(/einstellungen=ai$/);
     await expect(page.getByTestId('workspace-settings-dirty')).not.toBeEmpty();
 
     // Und die Gruppe ist danach noch bedienbar.

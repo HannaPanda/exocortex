@@ -92,10 +92,11 @@ test.describe('Einstellungsdialog', () => {
     );
     // The seed account owns this workspace, so it sees every group of it,
     // the owner-only foreign tools included.
-    for (const group of ['members', 'ai', 'tools', 'overrides']) {
+    for (const group of ['members', 'ai', 'tools', 'memory', 'overrides']) {
       await expect(dialog.getByTestId(`settings-nav-${group}`)).toBeVisible();
     }
-    // What stays a page is linked from here rather than gone.
+    // What stays a page is linked from the left column rather than gone
+    // (issue #374).
     await expect(dialog.getByTestId('open-workspace-shares')).toBeVisible();
 
     // The group was opened on top of the dialog's top level (issue #362).
@@ -141,8 +142,10 @@ test.describe('Einstellungsdialog', () => {
 
     // A word only an option holds finds its group and names the option.
     await search.fill('jev');
-    const overrides = dialog.getByTestId('settings-search-hit-section-overrides');
-    await expect(overrides).toContainText('Werkzeuge mit Jev auswählen');
+    // Since issue #374 the assistant's settings stand in "KI", and only there.
+    const ai = dialog.getByTestId('settings-search-hit-section-ai');
+    await expect(ai).toContainText('Werkzeuge mit Jev auswählen');
+    await expect(dialog.getByTestId('settings-search-hit-section-overrides')).toHaveCount(0);
 
     // The knowledge map's look is set on the map, and the search says where.
     await search.fill('sterne');
@@ -158,7 +161,7 @@ test.describe('Einstellungsdialog', () => {
     // Enter takes the first hit.
     await search.fill('jev');
     await search.press('Enter');
-    await expect(page).toHaveURL(/einstellungen=overrides$/);
+    await expect(page).toHaveURL(/einstellungen=ai$/);
     await expect(page.getByTestId('workspace-setting-group-ai')).toBeVisible({ timeout: 30_000 });
 
     await page.keyboard.press('Escape');

@@ -40,14 +40,12 @@ async function openWorkspaceSettings(page: Page): Promise<void> {
   await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
   const workspaceId = /\/arbeitsbereich\/([a-z0-9]+)/.exec(page.url())?.[1] ?? '';
   // The workspace settings are groups of the settings dialog (issue #279);
-  // their configuration keeps its own row of setting groups.
+  // "Weitere Einstellungen" holds its settings under headings, not tabs
+  // (issue #374).
   await page.goto(`/arbeitsbereich/${workspaceId}?einstellungen=overrides`);
-  await expect(groupList(page)).toBeVisible({ timeout: 30_000 });
-}
-
-/** The row of setting groups inside the workspace's configuration. */
-function groupList(page: Page) {
-  return page.getByRole('tablist').filter({ has: page.getByTestId('workspace-setting-group-ai') });
+  await expect(page.getByTestId('workspace-setting-group-calendar')).toBeVisible({
+    timeout: 30_000,
+  });
 }
 
 /** Jeder Eintrag, der mehr Text hat als Platz, hat seine Beschriftung versteckt. */
@@ -61,27 +59,22 @@ async function clippedLabels(page: Page, selector: string): Promise<string[]> {
   }, selector);
 }
 
-const GROUP_TABS = '[role="tablist"] [role="tab"]';
-const DIALOG_NAV = '[data-testid^="settings-nav-"]';
+/** The dialog's groups and, under the workspace's, the pages of its own. */
+const DIALOG_NAV = '[data-testid^="settings-nav-"], [data-testid="open-workspace-shares"]';
 
 test.describe('Gruppenleiste auf Telefonbreite', () => {
   test.use({ viewport: PHONE });
 
-  test('kein Eintrag versteckt seine Beschriftung, die Leiste bricht stattdessen um', async ({
+  test('kein Eintrag versteckt seine Beschriftung, und in einer Gruppe gibt es keine dritte Ebene', async ({
     page,
   }) => {
     await openWorkspaceSettings(page);
+    await expect(page.getByTestId('settings-dialog').getByRole('tablist')).toHaveCount(0);
 
-    expect(await clippedLabels(page, GROUP_TABS)).toEqual([]);
-
-    // Und der letzte Eintrag ist auch wirklich benutzbar, nicht nur lesbar.
-    const last = groupList(page).getByRole('tab').last();
-    await last.click();
-    await expect(last).toHaveAttribute('aria-selected', 'true');
-
-    // Die Liste der Gruppen des Dialogs, die ein Telefon zuerst zeigt, ebenso.
+    // Die Liste der Gruppen des Dialogs, die ein Telefon zuerst zeigt.
     await page.getByTestId('settings-back-to-list').click();
-    await expect(page.getByTestId('settings-nav-overrides')).toBeVisible();
+    await expect(page.getByTestId('settings-nav-memory')).toBeVisible();
+    await expect(page.getByTestId('open-workspace-shares')).toBeVisible();
     expect(await clippedLabels(page, DIALOG_NAV)).toEqual([]);
   });
 });
@@ -89,9 +82,8 @@ test.describe('Gruppenleiste auf Telefonbreite', () => {
 test.describe('Gruppenleiste auf breitem Schirm', () => {
   test.use({ viewport: { width: 1280, height: 720 } });
 
-  test('schneidet weder im Dialog noch in der Konfiguration etwas ab', async ({ page }) => {
+  test('schneidet im Dialog nichts ab', async ({ page }) => {
     await openWorkspaceSettings(page);
-    expect(await clippedLabels(page, GROUP_TABS)).toEqual([]);
     expect(await clippedLabels(page, DIALOG_NAV)).toEqual([]);
   });
 });

@@ -67,14 +67,23 @@ test.describe('Auswahl und Navigation', () => {
     await expect(allgemein).not.toHaveAttribute('aria-current', 'page');
     await expect(page.getByTestId('workspace-name-input')).toHaveCount(0);
 
-    // The settings themselves arrive one group at a time, and the group list
-    // marks where you are for the same reason the navigation beside it does.
-    const ai = page.getByTestId('workspace-setting-group-ai');
-    const memory = page.getByTestId('workspace-setting-group-memory');
-    await expect(ai).toHaveAttribute('data-active', '', { timeout: 30_000 });
+    // No third level (issue #374): the settings of "Weitere Einstellungen"
+    // are headings under the dialog's group, not a row of tabs, and the
+    // assistant's and the memory's settings are not among them, because they
+    // stand in "KI" and "Gedächtnis".
+    const dialogBody = page.getByTestId('settings-dialog');
+    await expect(page.getByTestId('workspace-setting-group-calendar')).toBeVisible({
+      timeout: 30_000,
+    });
+    await expect(page.getByTestId('workspace-setting-group-workflows')).toBeVisible();
+    await expect(dialogBody.getByRole('tablist')).toHaveCount(0);
+    await expect(page.getByTestId('workspace-setting-group-ai')).toHaveCount(0);
+    await expect(page.getByTestId('workspace-setting-group-memory')).toHaveCount(0);
 
-    await memory.click();
-    await expect(memory).toHaveAttribute('data-active', '');
-    await expect(ai).not.toHaveAttribute('data-active', '');
+    await dialogBody.getByTestId('settings-nav-ai').click();
+    await expect(page.getByTestId('setting-row-ai.toolsEnabled')).toBeVisible({ timeout: 30_000 });
+    await dialogBody.getByTestId('settings-nav-memory').click();
+    await expect(page.getByTestId('workspace-is-memory')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId('workspace-setting-group-memory')).toBeVisible();
   });
 });
