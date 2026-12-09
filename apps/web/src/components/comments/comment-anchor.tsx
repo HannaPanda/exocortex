@@ -88,3 +88,12 @@ export function useCommentAnchor(): CommentAnchorContextValue {
   }
   return context;
 }
+
+/**
+ * The same, or `null` outside a provider: for a component that renders on
+ * surfaces without the comments panel too, such as the slash menu's
+ * "Kommentieren" (issue #382), which is then simply not offered.
+ */
+export function useOptionalCommentAnchor(): CommentAnchorContextValue | null {
+  return React.useContext(CommentAnchorContext);
+}

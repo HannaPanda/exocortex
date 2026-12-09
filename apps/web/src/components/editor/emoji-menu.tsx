@@ -8,6 +8,9 @@ import { Input, Popover, PopoverContent, PopoverTrigger } from '@exocortex/ui';
 
 import { EmojiPalette } from '@/components/document/emoji-palette';
 
+import { caretAnchor, returnFocusToText } from './caret-anchor';
+import { useOpenRequest } from './open-request';
+
 /**
  * Emoji picker.
  *
@@ -19,17 +22,26 @@ import { EmojiPalette } from '@/components/document/emoji-palette';
  *
  * The grid itself is `EmojiPalette`, shared with the page icon picker: the two
  * offer the same emoji, remember the same recent ones, and must not drift apart.
+ *
+ * Without a trigger it opens at the caret whenever `openRequest` changes to a
+ * new number: the slash menu's "Emoji" (issue #382).
  */
 export function EmojiMenu({
   editor,
   trigger,
+  openRequest = 0,
 }: {
   editor: Editor;
-  trigger: React.ReactElement<Record<string, unknown>>;
+  trigger?: React.ReactElement<Record<string, unknown>>;
+  openRequest?: number;
 }) {
   const t = useTranslations('editor.emojiMenu');
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState('');
+  useOpenRequest(openRequest, () => setOpen(true));
+  const atCaret = trigger === undefined;
+  const anchor = React.useMemo(() => caretAnchor(editor), [editor]);
+  const finalFocus = React.useMemo(() => returnFocusToText(editor), [editor]);
 
   const insert = (char: string): void => {
     editor.chain().focus().insertContent(char).run();
@@ -45,8 +57,14 @@ export function EmojiMenu({
         if (!next) setQuery('');
       }}
     >
-      <PopoverTrigger render={trigger} />
-      <PopoverContent align="start" className="w-72">
+      {atCaret ? null : <PopoverTrigger render={trigger} />}
+      <PopoverContent
+        align="start"
+        className="w-72"
+        anchor={atCaret ? anchor : undefined}
+        finalFocus={atCaret ? finalFocus : undefined}
+        data-testid={atCaret ? 'caret-emoji-menu' : undefined}
+      >
         <Input
           autoFocus
           value={query}

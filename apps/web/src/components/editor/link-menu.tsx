@@ -17,16 +17,23 @@ import { Button, Input, Popover, PopoverContent, PopoverTrigger } from '@exocort
 import { DocumentIcon } from '@/components/document/document-icon';
 import { useDocumentTree } from '@/lib/api/document-queries';
 
+import { caretAnchor, returnFocusToText } from './caret-anchor';
 import { FollowLinkContext } from './follow-link-context';
+import { useOpenRequest } from './open-request';
 
 interface LinkMenuProps {
   editor: Editor;
   workspaceId: string;
-  trigger: React.ReactElement<Record<string, unknown>>;
+  /**
+   * Absent, the menu opens at the caret instead, on `openRequest` alone: the
+   * slash menu's "Link" (issue #382).
+   */
+  trigger?: React.ReactElement<Record<string, unknown>>;
   /**
    * Opens the menu from outside whenever it changes to a new number: the
    * link's hover menu asks for it after it put the caret into the link
-   * (issue #293). Absent or `0` means only the trigger opens it.
+   * (issue #293), the slash menu at the caret. Absent or `0` means only the
+   * trigger opens it.
    */
   openRequest?: number;
 }
@@ -80,14 +87,10 @@ export function LinkMenu({ editor, workspaceId, trigger, openRequest = 0 }: Link
   };
 
   // A request from outside opens it the way the trigger does, seeded alike.
-  // Only a new number is a request, never the one it was mounted with.
-  const seenRequest = React.useRef(openRequest);
-  const seedAndOpen = React.useEffectEvent(() => onOpenChange(true));
-  React.useEffect(() => {
-    if (openRequest === seenRequest.current) return;
-    seenRequest.current = openRequest;
-    seedAndOpen();
-  }, [openRequest]);
+  useOpenRequest(openRequest, () => onOpenChange(true));
+  const atCaret = trigger === undefined;
+  const anchor = React.useMemo(() => caretAnchor(editor), [editor]);
+  const finalFocus = React.useMemo(() => returnFocusToText(editor), [editor]);
 
   /**
    * Sets the link, with the identity of its target when one is known.
@@ -98,10 +101,28 @@ export function LinkMenu({ editor, workspaceId, trigger, openRequest = 0 }: Link
    * carries none — and explicitly none: the address changed, so an identity
    * left over from the link that was there before would point somewhere else
    * entirely.
+   *
+   * With nothing marked and no link at the caret there is nothing to put the
+   * link on, so the link arrives with its own words: the page's title, or the
+   * address as it was typed (issue #382). The caret stands behind it, and what
+   * is typed next is plain text again.
    */
-  const applyHref = (href: string | null, documentId: string | null = null): void => {
+  const applyHref = (
+    href: string | null,
+    documentId: string | null = null,
+    words: string | null = null,
+  ): void => {
     if (href === null) {
       editor.chain().focus().unsetLink().run();
+    } else if (editor.state.selection.empty && !editor.isActive('link')) {
+      const attributes = { href, [WIKI_LINK_IDENTITY_ATTRIBUTE]: documentId };
+      const text = words ?? linkWords(href, value);
+      editor
+        .chain()
+        .focus()
+        .insertContent({ type: 'text', text, marks: [{ type: 'link', attrs: attributes }] })
+        .unsetMark('link')
+        .run();
     } else {
       const attributes = { href, [WIKI_LINK_IDENTITY_ATTRIBUTE]: documentId };
       // With only a caret in the link, `setLink` would set a stored mark for
@@ -129,8 +150,14 @@ export function LinkMenu({ editor, workspaceId, trigger, openRequest = 0 }: Link
 
   return (
     <Popover open={open} onOpenChange={onOpenChange}>
-      <PopoverTrigger render={trigger} />
-      <PopoverContent align="start" className="w-80">
+      {atCaret ? null : <PopoverTrigger render={trigger} />}
+      <PopoverContent
+        align="start"
+        className="w-80"
+        anchor={atCaret ? anchor : undefined}
+        finalFocus={atCaret ? finalFocus : undefined}
+        data-testid={atCaret ? 'caret-link-menu' : undefined}
+      >
         <div className="flex items-center gap-1.5">
           <Input
             autoFocus
@@ -166,7 +193,7 @@ export function LinkMenu({ editor, workspaceId, trigger, openRequest = 0 }: Link
                   // The editor loses its selection when a button takes focus,
                   // and the link would then be set on nothing.
                   onMouseDown={(event) => event.preventDefault()}
-                  onClick={() => applyHref(`${WIKI_LINK_SCHEME}${page.title}`, page.id)}
+                  onClick={() => applyHref(`${WIKI_LINK_SCHEME}${page.title}`, page.id, page.title)}
                 >
                   <DocumentIcon icon={page.icon} iconColor={page.iconColor} type={page.type} />
                   <span className="min-w-0 flex-1 truncate">{page.title}</span>
@@ -214,6 +241,16 @@ export function LinkMenu({ editor, workspaceId, trigger, openRequest = 0 }: Link
       </PopoverContent>
     </Popover>
   );
+}
+
+/**
+ * The words a link inserted at the caret carries: a page link its title, an
+ * address what was typed for it, without the brackets.
+ */
+export function linkWords(href: string, typed: string): string {
+  if (href.startsWith(WIKI_LINK_SCHEME)) return href.slice(WIKI_LINK_SCHEME.length);
+  const trimmed = typed.trim();
+  return trimmed.length === 0 ? href : trimmed;
 }
 
 /** Shows an internal link the way it is written in Markdown. */

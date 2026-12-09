@@ -17,6 +17,8 @@ import {
 } from '@exocortex/ui';
 
 import { type BlockTarget, runOnTarget } from './block-target';
+import { caretAnchor, returnFocusToText } from './caret-anchor';
+import { useOpenRequest } from './open-request';
 
 /**
  * Tailwind classes per colour name.
@@ -127,18 +129,37 @@ export function ColorItems({
   );
 }
 
-/** Standalone colour dropdown, used by the selection toolbar. */
+/**
+ * Standalone colour dropdown, used by the selection toolbar.
+ *
+ * Without a trigger it opens at the caret whenever `openRequest` changes to a
+ * new number: the slash menu's "Farbe" (issue #382). A colour chosen there with
+ * nothing marked is a stored mark, so it colours what is typed next.
+ */
 export function ColorMenu({
   editor,
   trigger,
+  openRequest = 0,
 }: {
   editor: Editor;
-  trigger: React.ReactElement<Record<string, unknown>>;
+  trigger?: React.ReactElement<Record<string, unknown>>;
+  openRequest?: number;
 }) {
+  const [open, setOpen] = React.useState(false);
+  useOpenRequest(openRequest, () => setOpen(true));
+  const atCaret = trigger === undefined;
+  const anchor = React.useMemo(() => caretAnchor(editor), [editor]);
+  const finalFocus = React.useMemo(() => returnFocusToText(editor), [editor]);
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger render={trigger} />
-      <DropdownMenuContent align="start" className="max-h-80 w-44 overflow-y-auto">
+    <DropdownMenu open={open} onOpenChange={setOpen}>
+      {atCaret ? null : <DropdownMenuTrigger render={trigger} />}
+      <DropdownMenuContent
+        align="start"
+        className="max-h-80 w-44 overflow-y-auto"
+        anchor={atCaret ? anchor : undefined}
+        finalFocus={atCaret ? finalFocus : undefined}
+        data-testid={atCaret ? 'caret-color-menu' : undefined}
+      >
         <ColorItems editor={editor} />
       </DropdownMenuContent>
     </DropdownMenu>

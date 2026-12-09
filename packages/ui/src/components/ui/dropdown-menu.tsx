@@ -16,14 +16,26 @@ function DropdownMenuContent({
   className,
   align = 'start',
   sideOffset = 6,
+  anchor,
   ...props
 }: React.ComponentProps<typeof Menu.Popup> & {
   align?: 'start' | 'center' | 'end';
   sideOffset?: number;
+  /**
+   * What the menu is placed against when that is not its trigger, as on
+   * `PopoverContent`: the caret in the editor, for a menu the slash menu opens
+   * (issue #382). Passed straight to the positioner.
+   */
+  anchor?: React.ComponentProps<typeof Menu.Positioner>['anchor'];
 }) {
   return (
     <Menu.Portal>
-      <Menu.Positioner align={align} sideOffset={sideOffset} className="z-50 outline-none">
+      <Menu.Positioner
+        align={align}
+        sideOffset={sideOffset}
+        anchor={anchor}
+        className="z-50 outline-none"
+      >
         <Menu.Popup
           data-slot="dropdown-menu-content"
           className={cn(
