@@ -105,6 +105,11 @@ model User {
   /// rows of its calendar views over the next days (issue #353). On by
   /// default; the overview skips the query entirely when it is off.
   overviewUpcoming       Boolean             @default(true)
+  /// Which workspace the logo and `/arbeitsbereich` open (issue #369). Null
+  /// means the one this browser was in last (issue #307). A plain id rather
+  /// than a relation: a workspace left, archived or deleted since is answered
+  /// as null when the preferences are read, so it falls back by itself.
+  homeWorkspaceId        String?
   /// Which registry models the AI chat's model menu offers this person
   /// (issue #271), as slugs. Empty means no choice made: the menu shows every
   /// enabled model, as before. A slug the registry no longer has is ignored

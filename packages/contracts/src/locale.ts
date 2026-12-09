@@ -295,7 +295,8 @@ export function isSpellcheckLanguage(value: unknown): value is SpellcheckLanguag
  * a pinned page outline behaves, the browser's spell check, whether the
  * others on a page see the kind of device one is on, the line numbers of
  * code blocks, how much the interface moves, whether its chrome steps back
- * while one writes, and whether the start page shows what is due soon.
+ * while one writes, whether the start page shows what is due soon, and which
+ * workspace the logo opens.
  *
  * `locale: null` means the account never chose. It is a different answer from
  * `'de'`: an undecided account follows its browser, a decided one does not.
@@ -315,6 +316,13 @@ export const userPreferencesSchema = z.object({
   typingFocus: z.boolean(),
   /** Whether the start page shows the calendar views' next dated rows (issue #353). */
   overviewUpcoming: z.boolean(),
+  /**
+   * The workspace the logo and `/arbeitsbereich` open (issue #369). `null`
+   * opens the one this browser was in last (issue #307), and so does a
+   * chosen workspace the account can no longer reach: the API answers it as
+   * `null` rather than as an id that leads nowhere.
+   */
+  homeWorkspaceId: z.string().nullable(),
   timeFormat: timeFormatSchema,
   /** `null` follows the device's own zone. */
   timeZone: z.string().nullable(),
@@ -347,6 +355,8 @@ export const updateUserPreferencesRequestSchema = z
     motion: motionLevelSchema.optional(),
     typingFocus: z.boolean().optional(),
     overviewUpcoming: z.boolean().optional(),
+    /** A workspace the account is a member of; `null` goes back to "last used". */
+    homeWorkspaceId: z.string().min(1).max(64).nullable().optional(),
     timeFormat: timeFormatSchema.optional(),
     /** `null` clears the choice and follows the device's zone again. */
     timeZone: timeZoneIdSchema.nullable().optional(),

@@ -236,6 +236,7 @@ describe('user preferences contract (issue #282)', () => {
         motion: 'subtle',
         typingFocus: false,
         overviewUpcoming: true,
+        homeWorkspaceId: null,
         timeFormat: 'auto',
         timeZone: null,
         spellcheck: true,

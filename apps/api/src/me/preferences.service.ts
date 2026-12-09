@@ -24,6 +24,7 @@ import {
 } from '@exocortex/database';
 
 import { AppError } from '../common/app-error';
+import { confinedMembershipWhere } from '../common/correlation';
 import { PRISMA } from '../platform/platform-tokens';
 
 /** The wire spelling of the stored enum, and back (issue #282). */
@@ -102,7 +103,8 @@ const TIME_FORMAT_TO_ROW: Record<TimeFormat, StoredTimeFormat> = {
  * whether an open tab announces a finished chat answer (issue #320),
  * the line numbers of code blocks (issue #321), how much the interface
  * moves and whether its chrome steps back while one writes (issue #299),
- * whether the start page shows what is due soon (issue #353)
+ * whether the start page shows what is due soon (issue #353),
+ * which workspace the logo opens (issue #369)
  * and which models the chat's model menu
  * offers (issue #271). The row they live on is the account itself, because a
  * preference that belongs to the person has no better owner.
@@ -128,6 +130,7 @@ export class PreferencesService {
         motion: true,
         typingFocus: true,
         overviewUpcoming: true,
+        homeWorkspaceId: true,
         timeFormat: true,
         timeZone: true,
         spellcheck: true,
@@ -151,6 +154,10 @@ export class PreferencesService {
       motion: MOTION_FROM_ROW[user.motion],
       typingFocus: user.typingFocus,
       overviewUpcoming: user.overviewUpcoming,
+      homeWorkspaceId:
+        user.homeWorkspaceId !== null && (await this.reachesWorkspace(userId, user.homeWorkspaceId))
+          ? user.homeWorkspaceId
+          : null,
       timeFormat: TIME_FORMAT_FROM_ROW[user.timeFormat],
       // A zone a newer runtime dropped reads as the device's, never an error.
       timeZone: user.timeZone !== null && isUsableTimeZone(user.timeZone) ? user.timeZone : null,
@@ -164,7 +171,7 @@ export class PreferencesService {
 
   /** Only what the request names changes; a field left out stays as it is. */
   async update(userId: string, body: UpdateUserPreferencesRequest): Promise<UserPreferences> {
-    if (body.chatModels !== undefined) await this.assertOfferedModels(body.chatModels);
+    await this.assertChoices(userId, body);
     await this.prisma.user.update({
       where: { id: userId },
       data: {
@@ -197,6 +204,7 @@ export class PreferencesService {
         ...(body.motion === undefined ? {} : { motion: MOTION_TO_ROW[body.motion] }),
         ...(body.typingFocus === undefined ? {} : { typingFocus: body.typingFocus }),
         ...(body.overviewUpcoming === undefined ? {} : { overviewUpcoming: body.overviewUpcoming }),
+        ...(body.homeWorkspaceId === undefined ? {} : { homeWorkspaceId: body.homeWorkspaceId }),
         ...(body.timeFormat === undefined
           ? {}
           : { timeFormat: TIME_FORMAT_TO_ROW[body.timeFormat] }),
@@ -209,6 +217,43 @@ export class PreferencesService {
       },
     });
     return this.get(userId);
+  }
+
+  /**
+   * The choices that name something outside the row, checked before anything
+   * is written: the chat's models (issue #271) and the logo's workspace
+   * (issue #369). A workspace the account cannot open gets the answer one
+   * that does not exist gets, so an id is not confirmed to a non-member.
+   */
+  private async assertChoices(userId: string, body: UpdateUserPreferencesRequest): Promise<void> {
+    if (body.chatModels !== undefined) await this.assertOfferedModels(body.chatModels);
+    const home = body.homeWorkspaceId;
+    if (typeof home === 'string' && !(await this.reachesWorkspace(userId, home))) {
+      throw AppError.notFound('Workspace');
+    }
+  }
+
+  /**
+   * Whether the account can open this workspace: a membership of a workspace
+   * that is not archived, as the workspace list counts it (issue #369). A
+   * credential confined to one workspace reaches only that one. Asked on
+   * write and again on every read, because leaving or archiving a workspace
+   * does not touch this row, and the logo must then fall back to the
+   * workspace last used instead of leading nowhere.
+   */
+  private async reachesWorkspace(userId: string, workspaceId: string): Promise<boolean> {
+    const membership = await this.prisma.workspaceMember.findFirst({
+      where: {
+        userId,
+        workspace: { archivedAt: null },
+        ...confinedMembershipWhere(),
+        // After the confinement, so a confined credential naming another
+        // workspace finds nothing rather than its own.
+        AND: [{ workspaceId }],
+      },
+      select: { id: true },
+    });
+    return membership !== null;
   }
 
   /**

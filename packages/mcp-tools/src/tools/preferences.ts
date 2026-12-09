@@ -28,8 +28,8 @@ import { type AnyToolDefinition, defineTool } from '../tool.js';
  * the AI chat scrolls while an answer arrives (issue #282), how a pinned page
  * outline behaves (issue #283), whether the editor marks the block the caret
  * is in (issue #238), the browser's spell check (issue #294), which models the
- * chat's model menu offers (issue #271),
- * and how the knowledge map looks (issue #189).
+ * chat's model menu offers (issue #271), which workspace the logo opens
+ * (issue #369), and how the knowledge map looks (issue #189).
  *
  * On both agent surfaces like everything a person can set in the browser
  * (ADR-025). An agent answering "stell mir die Oberfläche auf Englisch" needs
@@ -129,6 +129,11 @@ function renderPreferences(result: UserPreferences): string {
     `Animationen: ${MOTION_WORDS[result.motion]}; reduzierte Bewegung im Betriebssystem geht immer vor.`,
     `Fokus-Modus (Navigation, Kopfleiste und Kontextbereich blenden beim Schreiben aus): ${result.typingFocus ? 'an' : 'aus'}.`,
     `„Demnächst fällig“ auf der Startseite eines Arbeitsbereichs: ${result.overviewUpcoming ? 'an' : 'aus'}.`,
+    `Logo öffnet: ${
+      result.homeWorkspaceId === null
+        ? 'den zuletzt genutzten Arbeitsbereich (homeWorkspaceId null)'
+        : `den Arbeitsbereich ${result.homeWorkspaceId} (homeWorkspaceId)`
+    }.`,
   ].join('\n');
 }
 
@@ -146,6 +151,7 @@ export const userPreferencesTool: AnyToolDefinition = defineTool({
     'hover oder always), wie viel sich die Oberfläche bewegt (motion off, subtle oder more), ' +
     'ob beim Schreiben der Fokus-Modus die Bedienelemente ausblendet (typingFocus), ' +
     'ob die Startseite eines Arbeitsbereichs „Demnächst fällig“ zeigt (overviewUpcoming), ' +
+    'welchen Arbeitsbereich das Logo öffnet (homeWorkspaceId, null heißt den zuletzt genutzten), ' +
     'und die Rechtschreibprüfung des Browsers (spellcheck true ' +
     'oder false, spellcheckLanguage ein Sprachkürzel oder null für die Sprache der ' +
     'Oberfläche). locale null heißt, dass nie eine ' +
@@ -232,7 +238,13 @@ export const userPreferencesSetTool: AnyToolDefinition = defineTool({
     'stehen. overviewUpcoming: true (Standard) zeigt auf der Startseite jedes ' +
     'Arbeitsbereichs „Demnächst fällig“, die Zeilen aus Kalender-Ansichten mit einem Datum in ' +
     'den nächsten sieben Tagen (lesbar über exo_workspace_overview); false blendet den ' +
-    'Bereich aus und spart die Abfrage. chatModels: die Liste der Modell-Slugs, die ' +
+    'Bereich aus und spart die Abfrage. homeWorkspaceId: die Id eines Arbeitsbereichs, in dem ' +
+    'dieses Konto Mitglied ist (exo_list_workspaces nennt sie); das Logo oben links und der ' +
+    'Einstieg /arbeitsbereich öffnen dann auf jedem Gerät dessen Startseite. null (Standard) ' +
+    'öffnet den Arbeitsbereich, in dem dieser Browser zuletzt war. Ein fremder oder unbekannter ' +
+    'Arbeitsbereich wird abgelehnt; verlässt das Konto den gewählten später oder wird er ' +
+    'archiviert, liest sich die Einstellung als null und das Logo fällt auf den zuletzt ' +
+    'genutzten zurück. chatModels: die Liste der Modell-Slugs, die ' +
     'das Modellmenü im KI-Chat anbieten soll (ersetzt die ganze Liste; die Slugs nennt ' +
     'exo_me_preferences, ein Slug, den es nicht gibt, wird abgelehnt); das Modell des offenen ' +
     'Chats und das Standardmodell bleiben immer sichtbar, und im Menü führt „Alle Modelle ' +
