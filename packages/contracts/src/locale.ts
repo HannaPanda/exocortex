@@ -320,10 +320,40 @@ export function isSpellcheckLanguage(value: unknown): value is SpellcheckLanguag
 }
 
 /**
+ * Short codes in brackets the editor turns into a symbol as they are typed
+ * (issue #380), the way Jira does: `(/)` becomes ✅ the moment the closing
+ * bracket is typed. The first eight are Jira's, `(!)`, `(*)`, `(on)` and
+ * `(flag)` are Jira's too and were added because they read the same way.
+ * Only lower case, so `(X)` or `(N)` in a text stay what they are.
+ *
+ * On by default: the codes are rare in prose, Strg + Z right after a
+ * replacement brings the brackets back, and a shortcut nobody has switched on
+ * is one nobody finds. The switch is the person's, for somebody who numbers
+ * with `(i)` or writes `(x)` as a variable.
+ */
+export const SYMBOL_SHORTCUTS = [
+  { code: '(/)', symbol: '✅' },
+  { code: '(x)', symbol: '❌' },
+  { code: '(i)', symbol: 'ℹ️' },
+  { code: '(?)', symbol: '❓' },
+  { code: '(+)', symbol: '➕' },
+  { code: '(-)', symbol: '➖' },
+  { code: '(y)', symbol: '👍' },
+  { code: '(n)', symbol: '👎' },
+  { code: '(!)', symbol: '⚠️' },
+  { code: '(*)', symbol: '⭐' },
+  { code: '(on)', symbol: '💡' },
+  { code: '(flag)', symbol: '🚩' },
+] as const;
+export type SymbolShortcut = (typeof SYMBOL_SHORTCUTS)[number];
+export const DEFAULT_SYMBOL_SHORTCUTS = true;
+
+/**
  * The account's own settings that belong to the person rather than to a
  * workspace or a device: the interface language, how a time of day is
  * written and in which zone, how the AI chat scrolls and which models its menu offers, how
- * a pinned page outline behaves, the browser's spell check, whether the
+ * a pinned page outline behaves, the browser's spell check, whether typed short codes
+ * become symbols, whether the
  * others on a page see the kind of device one is on, the line numbers of
  * code blocks, how much the interface moves and in which accent colour,
  * whether its chrome steps back
@@ -369,6 +399,8 @@ export const userPreferencesSchema = z.object({
   spellcheck: z.boolean(),
   /** `null` follows the interface language. */
   spellcheckLanguage: spellcheckLanguageSchema.nullable(),
+  /** Whether `(/)`, `(x)` and the others become symbols while typing (issue #380). */
+  symbolShortcuts: z.boolean(),
   /** Slugs, as stored: may name a model the registry no longer offers. */
   chatModels: z.array(z.string()),
 });
@@ -410,6 +442,7 @@ export const updateUserPreferencesRequestSchema = z
     spellcheck: z.boolean().optional(),
     /** `null` clears the choice and follows the interface language again. */
     spellcheckLanguage: spellcheckLanguageSchema.nullable().optional(),
+    symbolShortcuts: z.boolean().optional(),
     /** Replaces the whole list; `[]` clears the choice and shows every model again. */
     chatModels: chatModelsSchema.optional(),
   })

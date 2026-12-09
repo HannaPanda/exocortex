@@ -156,6 +156,7 @@ function storedChoices(body: UpdateUserPreferencesRequest) {
  * #255), how the AI chat scrolls while an answer arrives (issue #282), how a
  * pinned page outline behaves (issue #283), whether the editor marks the
  * block the caret is in and whether only its line (issues #238, #370), the browser's spell check (issue #294),
+ * whether typed short codes become symbols (issue #380),
  * whether the others on a page see one's device type (issue #297),
  * whether an open tab announces a finished chat answer (issue #320),
  * the line numbers of code blocks (issue #321), how much the interface
@@ -196,6 +197,7 @@ export class PreferencesService {
         timeZone: true,
         spellcheck: true,
         spellcheckLanguage: true,
+        symbolShortcuts: true,
         chatModels: true,
       },
     });
@@ -232,6 +234,7 @@ export class PreferencesService {
       spellcheckLanguage: isSpellcheckLanguage(user.spellcheckLanguage)
         ? user.spellcheckLanguage
         : null,
+      symbolShortcuts: user.symbolShortcuts,
       chatModels: user.chatModels,
     };
   }
@@ -267,6 +270,7 @@ export class PreferencesService {
         ...(body.spellcheckLanguage === undefined
           ? {}
           : { spellcheckLanguage: body.spellcheckLanguage }),
+        ...(body.symbolShortcuts === undefined ? {} : { symbolShortcuts: body.symbolShortcuts }),
         ...(body.chatModels === undefined ? {} : { chatModels: body.chatModels }),
       },
     });

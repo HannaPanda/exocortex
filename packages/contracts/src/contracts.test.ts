@@ -17,6 +17,7 @@ import { applicationEventSchema, workspaceRoom } from './events';
 import { JOB_SCHEMAS, QUEUE_NAMES } from './jobs';
 import {
   MAX_CHAT_MODELS,
+  SYMBOL_SHORTCUTS,
   updateUserPreferencesRequestSchema,
   userPreferencesSchema,
 } from './locale';
@@ -245,6 +246,7 @@ describe('user preferences contract (issue #282)', () => {
         timeZone: null,
         spellcheck: true,
         spellcheckLanguage: null,
+        symbolShortcuts: true,
         chatModels: [],
       }).chatScroll,
     ).toBe('follow');
@@ -382,6 +384,18 @@ describe('time format preference contract (issue #255)', () => {
     }
     expect(() => updateUserPreferencesRequestSchema.parse({ timeFormat: 'h23' })).toThrow();
     expect(() => updateUserPreferencesRequestSchema.parse({ timeFormat: 24 })).toThrow();
+  });
+});
+
+describe('symbol shortcuts contract (issue #380)', () => {
+  it('lists every code once, in brackets, and takes a boolean switch', () => {
+    const codes = SYMBOL_SHORTCUTS.map((entry) => entry.code);
+    expect(new Set(codes).size).toBe(codes.length);
+    for (const code of codes) expect(code).toMatch(/^\([a-z/?+\-!*]+\)$/);
+    expect(updateUserPreferencesRequestSchema.parse({ symbolShortcuts: false })).toEqual({
+      symbolShortcuts: false,
+    });
+    expect(() => updateUserPreferencesRequestSchema.parse({ symbolShortcuts: 'off' })).toThrow();
   });
 });
 

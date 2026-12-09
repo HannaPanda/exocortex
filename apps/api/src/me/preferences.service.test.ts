@@ -28,6 +28,7 @@ const ROW = {
   timeZone: null as string | null,
   spellcheck: true,
   spellcheckLanguage: null as string | null,
+  symbolShortcuts: true,
   chatModels: [] as string[],
 };
 
@@ -124,6 +125,15 @@ describe('PreferencesService spell check (issue #294)', () => {
     expect(chosen).toMatchObject({ spellcheck: false, spellcheckLanguage: 'de-CH' });
     const cleared = await preferences.update('user-1', { spellcheckLanguage: null });
     expect(cleared).toMatchObject({ spellcheck: false, spellcheckLanguage: null });
+  });
+});
+
+describe('PreferencesService symbol shortcuts (issue #380)', () => {
+  it('reads the stored switch and changes only it', async () => {
+    const { preferences } = service([]);
+    expect((await preferences.get('user-1')).symbolShortcuts).toBe(true);
+    const off = await preferences.update('user-1', { symbolShortcuts: false });
+    expect(off).toMatchObject({ symbolShortcuts: false, spellcheck: true });
   });
 });
 

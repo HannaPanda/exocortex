@@ -148,6 +148,10 @@ model User {
   /// `SPELLCHECK_LANGUAGES` in the contracts. `NULL` follows the interface
   /// language; a tag the list no longer has is read as `NULL`.
   spellcheckLanguage     String?
+  /// Whether the editor turns short codes like `(/)` or `(x)` into symbols
+  /// while they are typed (issue #380). The list is `SYMBOL_SHORTCUTS` in
+  /// the contracts; Strg + Z right after a replacement brings the code back.
+  symbolShortcuts        Boolean               @default(true)
   createdAt              DateTime              @default(now())
   updatedAt              DateTime              @updatedAt
 

@@ -19,6 +19,7 @@ import {
   type OverviewBlock,
   type OverviewLayout,
   SPELLCHECK_LANGUAGES,
+  SYMBOL_SHORTCUTS,
   type TimeFormat,
   updateUserPreferencesRequestSchema,
   type UserPreferences,
@@ -26,6 +27,11 @@ import {
 } from '@exocortex/contracts';
 
 import { type AnyToolDefinition, defineTool } from '../tool.js';
+
+/** `(/)` ✅, `(x)` ❌, … for the descriptions, from the one list (issue #380). */
+const SYMBOL_SHORTCUT_LIST = SYMBOL_SHORTCUTS.map((entry) => `${entry.code} ${entry.symbol}`).join(
+  ', ',
+);
 
 /**
  * The account's personal settings: the interface language (issue #98), how
@@ -166,6 +172,7 @@ function renderPreferences(result: UserPreferences): string {
     `Gerätetyp (Desktop oder Mobil) anderen auf derselben Seite zeigen: ${result.presenceDeviceType ? 'an' : 'aus'}.`,
     `Browser-Benachrichtigung, wenn eine längere KI-Antwort fertig ist und der Tab nicht im Blick ist: ${result.chatDoneNotification ? 'an' : 'aus'}.`,
     `Rechtschreibprüfung des Browsers: ${describeSpellcheck(result)}.`,
+    `Kurzzeichen beim Tippen in Symbole verwandeln (symbolShortcuts, ${SYMBOL_SHORTCUT_LIST}): ${result.symbolShortcuts ? 'an' : 'aus'}.`,
     `Zeilennummern in Codeblöcken: ${CODE_LINE_NUMBER_WORDS[result.codeLineNumbers]}.`,
     `Animationen: ${MOTION_WORDS[result.motion]}; reduzierte Bewegung im Betriebssystem geht immer vor.`,
     `Akzentfarbe der Oberfläche: ${ACCENT_WORDS[result.accent]}; das Logo bleibt immer Bernstein.`,
@@ -201,7 +208,8 @@ export const userPreferencesTool: AnyToolDefinition = defineTool({
     'welchen Arbeitsbereich das Logo öffnet (homeWorkspaceId, null heißt den zuletzt genutzten), ' +
     'und die Rechtschreibprüfung des Browsers (spellcheck true ' +
     'oder false, spellcheckLanguage ein Sprachkürzel oder null für die Sprache der ' +
-    'Oberfläche). locale null heißt, dass nie eine ' +
+    'Oberfläche), und ob der Editor Kurzzeichen wie (/) beim Tippen in Symbole verwandelt ' +
+    '(symbolShortcuts true oder false). locale null heißt, dass nie eine ' +
     'gewählt wurde; dann richtet sich die Oberfläche nach dem Browser. timeFormat ist auto ' +
     '(wie die Sprache es schreibt, Standard), 24h oder 12h. timeZone ist eine IANA-Zeitzone ' +
     'wie Europe/Berlin, in der Zeiten in der Oberfläche, in Mails und Push genannt werden, oder ' +
@@ -319,7 +327,11 @@ export const userPreferencesSetTool: AnyToolDefinition = defineTool({
     'der Oberfläche); sagt dem Browser, in welcher Sprache geschrieben wird. Geprüft wird nur ' +
     'im Browser mit dessen Wörterbüchern, eXocortex schickt keinen Text irgendwohin. Firefox ' +
     'richtet sich nach dieser Sprache, Chrome und Edge prüfen mit den Sprachen aus ihren ' +
-    'eigenen Einstellungen.',
+    'eigenen Einstellungen. symbolShortcuts: true (Standard) lässt den Editor diese ' +
+    `Kurzzeichen beim Tippen der schließenden Klammer in Symbole verwandeln: ${SYMBOL_SHORTCUT_LIST}; ` +
+    'nur kleingeschrieben, nie im Code, Strg + Z direkt danach holt die Klammern zurück. ' +
+    'false lässt sie stehen. Betrifft nur das Tippen im Browser; was ein Agent schreibt, ' +
+    'wird nie umgewandelt.',
   inputSchema: updateUserPreferencesRequestSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'notifications',
