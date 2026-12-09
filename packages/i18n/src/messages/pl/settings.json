@@ -44,14 +44,18 @@
       },
       "ai": {
         "label": "SI",
-        "intro": "Na jakich warunkach działa SI w tym obszarze roboczym: z jakim kluczem i według jakich reguł."
+        "intro": "Wszystko o SI w tym obszarze roboczym w jednym miejscu: jakiego klucza używa, według jakich reguł działa i jak pracuje."
       },
       "tools": {
         "label": "Narzędzia zewnętrzne",
         "intro": "Tutaj podłączasz zewnętrzne serwery MCP, na przykład aplikację Zdrowie. Każde narzędzie serwera jest początkowo zablokowane. Dopiero po jego przejrzeniu i zatwierdzeniu SI może z niego korzystać. Jeśli serwer zmieni później narzędzie, zostanie ono ponownie zablokowane."
       },
+      "memory": {
+        "label": "Pamięć",
+        "intro": "Czy agenci w tym obszarze roboczym zapisują swoją pamięć oraz co i jak długo zapamiętują. Bez własnej wartości obowiązuje to, co ustawiono dla całej instalacji."
+      },
       "overrides": {
-        "label": "Konfiguracja",
+        "label": "Pozostałe ustawienia",
         "intro": "Bez własnej wartości obowiązują tu ustawienia całej instalacji. To, co ustawisz tutaj, obowiązuje tylko w tym obszarze roboczym."
       },
       "admin": {
@@ -884,12 +888,15 @@
       "title": "Reguły AI",
       "description": "Strony, które AI traktuje jako instrukcje. Ustawia się to we właściwościach danej strony."
     },
+    "aiSettings": {
+      "title": "Jak działa tutaj SI",
+      "description": "Model, prompt systemowy, budżet, narzędzia, obrazy i wyszukiwanie. Bez własnej wartości obowiązuje to, co ustawiono dla całej instalacji. To, co ustawisz tutaj, obowiązuje tylko w tym obszarze roboczym."
+    },
     "more": {
-      "title": "Pozostałe sekcje",
+      "title": "Na osobnej stronie",
       "automations": "Automatyzacje",
       "templates": "Szablony PDF",
       "shares": "Udostępnienia",
-      "description": "Te sekcje należą do obszaru roboczego, ale mają listy, dzienniki lub własny edytor i dlatego stanowią osobne strony.",
       "workflows": "Workflows",
       "agentProfiles": "Profile agentów",
       "evals": "Ewaluacje"

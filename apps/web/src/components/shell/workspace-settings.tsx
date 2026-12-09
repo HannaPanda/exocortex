@@ -1,15 +1,5 @@
 'use client';
 
-import {
-  BotIcon,
-  FlaskConicalIcon,
-  LayoutTemplateIcon,
-  type LucideIcon,
-  Share2Icon,
-  WaypointsIcon,
-  WorkflowIcon,
-} from 'lucide-react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
@@ -71,8 +61,10 @@ const WORKSPACE_ADMIN_ROLES: ReadonlySet<string> = new Set(['OWNER', 'ADMIN']);
  */
 
 /**
- * "Allgemein": the name, the slug, whether agents keep their memory here,
- * and the areas that are pages of their own.
+ * "Allgemein": the name and the slug. The areas that are pages of their own
+ * (automations, workflows, templates, shares ...) stand in the dialog's left
+ * column under the workspace's groups since issue #374, instead of a list
+ * down here that was a third level of the settings.
  */
 export function WorkspaceGeneralSettings({ workspace }: { workspace: WorkspaceDetail }) {
   const canEdit = WORKSPACE_ADMIN_ROLES.has(workspace.role);
@@ -83,21 +75,21 @@ export function WorkspaceGeneralSettings({ workspace }: { workspace: WorkspaceDe
         <>
           <NameSection workspace={workspace} />
           <SlugSection workspace={workspace} />
-          <MemorySection workspace={workspace} />
         </>
       ) : (
         <Alert data-testid="workspace-settings-readonly">
           <AlertDescription>{t('readOnly')}</AlertDescription>
         </Alert>
       )}
-      <MoreSection workspaceId={workspace.id} />
     </div>
   );
 }
 
 /**
- * "KI": the key and the rule pages belong together, because both answer
- * "under what terms does the assistant run here". A key is not a preference
+ * "KI": everything about the assistant in this workspace, in one place
+ * (issue #374). The key and the rule pages answer "under what terms does the
+ * assistant run here", the settings below them "how it works": model,
+ * prompt, budget, tools, pictures, research. A key is not a preference
  * though (ADR-023): it is stored encrypted, in its own table, and it is the
  * owner's to enter because it is the owner who pays.
  */
@@ -122,6 +114,33 @@ export function WorkspaceAiSettings({ workspace }: { workspace: WorkspaceDetail 
         <p className="max-w-measure text-sm text-muted-foreground">{t('aiRules.description')}</p>
         <AiRulesPanel workspaceId={workspace.id} />
       </section>
+      <section className="flex flex-col gap-3" aria-labelledby="workspace-ai-settings-heading">
+        <SectionRule as="h3" id="workspace-ai-settings-heading">
+          {t('aiSettings.title')}
+        </SectionRule>
+        <p className="max-w-measure text-sm text-muted-foreground">{t('aiSettings.description')}</p>
+        <WorkspaceSettingsForm
+          workspaceId={workspace.id}
+          canEdit={WORKSPACE_ADMIN_ROLES.has(workspace.role)}
+          section="ai"
+        />
+      </section>
+    </div>
+  );
+}
+
+/**
+ * "Gedächtnis": whether agents keep their memory in this workspace, and the
+ * settings that memory runs under, side by side (issue #374). The switch sat
+ * under "Allgemein" and the settings two levels down in "Konfiguration"
+ * before; whoever decides one wants to see the other.
+ */
+export function WorkspaceMemorySettings({ workspace }: { workspace: WorkspaceDetail }) {
+  const canEdit = WORKSPACE_ADMIN_ROLES.has(workspace.role);
+  return (
+    <div className="flex flex-col gap-8">
+      {canEdit ? <MemorySection workspace={workspace} /> : null}
+      <WorkspaceSettingsForm workspaceId={workspace.id} canEdit={canEdit} section="memory" />
     </div>
   );
 }
@@ -136,16 +155,19 @@ export function WorkspaceToolsSettings({ workspace }: { workspace: WorkspaceDeta
 }
 
 /**
- * "Konfiguration", shown to every member on purpose: what prompt and what
- * model this workspace runs under is not a secret from the people working in
- * it, and a configuration nobody can see is one nobody can explain. Editing
- * stays behind the same bar as the rest.
+ * "Weitere Einstellungen": every group of overridable settings that is
+ * neither the assistant's nor the memory's (calendar, history, workflows
+ * ...), one heading each. Shown to every member on purpose, like "KI" and
+ * "Gedächtnis": what this workspace runs under is not a secret from the
+ * people working in it, and a configuration nobody can see is one nobody can
+ * explain. Editing stays behind the same bar as the rest.
  */
 export function WorkspaceOverridesSettings({ workspace }: { workspace: WorkspaceDetail }) {
   return (
     <WorkspaceSettingsForm
       workspaceId={workspace.id}
       canEdit={WORKSPACE_ADMIN_ROLES.has(workspace.role)}
+      section="overrides"
     />
   );
 }
@@ -204,58 +226,6 @@ function NameSection({ workspace }: { workspace: WorkspaceDetail }) {
           {t('nameSaved')}
         </p>
       ) : null}
-    </section>
-  );
-}
-
-/** A page of its own that belongs to the workspace's settings by subject. */
-interface WorkspacePage {
-  key: 'automations' | 'workflows' | 'agentProfiles' | 'evals' | 'templates' | 'shares';
-  path: string;
-  icon: LucideIcon;
-  testId?: string;
-}
-
-const WORKSPACE_PAGES: readonly WorkspacePage[] = [
-  { key: 'automations', path: 'automationen', icon: WorkflowIcon },
-  { key: 'workflows', path: 'workflows', icon: WaypointsIcon },
-  { key: 'agentProfiles', path: 'agentenprofile', icon: BotIcon },
-  { key: 'evals', path: 'evals', icon: FlaskConicalIcon },
-  { key: 'templates', path: 'vorlagen', icon: LayoutTemplateIcon },
-  { key: 'shares', path: 'freigaben', icon: Share2Icon, testId: 'open-workspace-shares' },
-];
-
-/**
- * The areas that are pages rather than groups of the dialog.
- *
- * Each has a list, a log or an editor of its own: automations their run log
- * (issue #50), workflows a canvas (issue #198), a PDF template a LaTeX
- * preamble (issue #44), the shares a table of every grant. None of that fits
- * in a dialog over somebody's work, so they stay pages, and this is where the
- * settings point at them, so nothing has to be remembered.
- */
-function MoreSection({ workspaceId }: { workspaceId: string }) {
-  const t = useTranslations('settings.workspace.more');
-  return (
-    <section className="flex flex-col gap-3" aria-labelledby="workspace-more-heading">
-      <SectionRule as="h3" id="workspace-more-heading">
-        {t('title')}
-      </SectionRule>
-      <p className="max-w-measure text-sm text-muted-foreground">{t('description')}</p>
-      <ul className="flex flex-col gap-0.5">
-        {WORKSPACE_PAGES.map((page) => (
-          <li key={page.key}>
-            <Link
-              href={`/arbeitsbereich/${workspaceId}/${page.path}`}
-              data-testid={page.testId}
-              className="flex min-h-9 items-center gap-2 rounded-md px-2 py-1.5 text-sm text-foreground hover:bg-accent max-md:min-h-11"
-            >
-              <page.icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-              <span className="min-w-0 flex-1 truncate">{t(page.key)}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

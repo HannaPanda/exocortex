@@ -53,11 +53,33 @@ export const SETTINGS_SECTIONS = [
   { id: 'members', area: 'workspace', audience: 'workspaceAdmin' },
   { id: 'ai', area: 'workspace', audience: 'workspaceMember' },
   { id: 'tools', area: 'workspace', audience: 'workspaceOwner' },
+  { id: 'memory', area: 'workspace', audience: 'workspaceMember' },
   { id: 'overrides', area: 'workspace', audience: 'workspaceMember' },
   { id: 'admin', area: 'admin', audience: 'admin' },
 ] as const satisfies readonly SettingsSection[];
 
 export type SettingsSectionId = (typeof SETTINGS_SECTIONS)[number]['id'];
+
+/**
+ * Which dialog group shows a group of the workspace's overridable settings
+ * (issue #374). The settings used to sit in one group of their own, with a
+ * row of tabs inside it, one of them called "KI" beside the dialog's own
+ * "KI": a third level, and the assistant's terms in two places. Now the
+ * assistant's settings stand in "KI" beside its key and its rule pages, the
+ * memory's in "Gedächtnis" beside the switch that makes a workspace the
+ * memory, and every other group of settings in "Weitere Einstellungen", one
+ * heading each. A settings group nobody named here lands there too, so a new
+ * one is never without a place.
+ */
+const SETTING_GROUP_SECTIONS: Readonly<Record<string, SettingsSectionId>> = {
+  ai: 'ai',
+  memory: 'memory',
+};
+
+/** The dialog group that shows the workspace settings of `group` (`ai.*` is `ai`). */
+export function settingsSectionOfGroup(group: string): SettingsSectionId {
+  return SETTING_GROUP_SECTIONS[group] ?? 'overrides';
+}
 
 export const SETTINGS_AREAS: readonly SettingsArea[] = ['account', 'workspace', 'admin'];
 

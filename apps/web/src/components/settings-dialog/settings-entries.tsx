@@ -17,6 +17,7 @@ import {
   WorkspaceAiSettings,
   WorkspaceGeneralSettings,
   WorkspaceMembersSettings,
+  WorkspaceMemorySettings,
   WorkspaceOverridesSettings,
   WorkspaceToolsSettings,
 } from '@/components/shell/workspace-settings';
@@ -63,6 +64,8 @@ const RENDER: Record<SettingsSectionId, (workspace: WorkspaceDetail | null) => R
   ai: (workspace) => (workspace === null ? null : <WorkspaceAiSettings workspace={workspace} />),
   tools: (workspace) =>
     workspace === null ? null : <WorkspaceToolsSettings workspace={workspace} />,
+  memory: (workspace) =>
+    workspace === null ? null : <WorkspaceMemorySettings workspace={workspace} />,
   overrides: (workspace) =>
     workspace === null ? null : <WorkspaceOverridesSettings workspace={workspace} />,
   admin: () => <AdminSettings />,

@@ -476,7 +476,7 @@
       },
       "workspace": {
         "label": "Ustawienia obszaru roboczego",
-        "keywords": "obszar roboczy workspace ustawienia zmień nazwę nazwa settings slug pamięć memory automatyzacje szablony udostępnienia"
+        "keywords": "obszar roboczy workspace ustawienia zmień nazwę nazwa settings slug adres"
       },
       "members": {
         "label": "Zarządzaj członkami",
@@ -484,15 +484,19 @@
       },
       "ai": {
         "label": "Ustawienia AI obszaru roboczego",
-        "keywords": "ai sztuczna inteligencja klucz api key własny byok openrouter obszar roboczy workspace reguły reguła"
+        "keywords": "ai ki klucz api key własny byok openrouter obszar roboczy workspace zasady reguła model system prompt prompt budżet narzędzia obrazy wizja vision wyszukiwanie web pdf kompaktowanie kontekst"
       },
       "tools": {
         "label": "Zewnętrzne serwery MCP i ich narzędzia",
         "keywords": "mcp serwer zewnętrzny narzędzia tools zatwierdź health połącz połączenie integracja"
       },
+      "memory": {
+        "label": "Ustawienia pamięci obszaru roboczego",
+        "keywords": "pamięć memory agenci pamiętaj zapamiętaj notatki fakty skrzynka odbiorcza wiadomości przechowywanie konsolidacja recall"
+      },
       "overrides": {
-        "label": "Niestandardowe ustawienia obszaru roboczego",
-        "keywords": "ustawienia nadpisz settings obszar roboczy workspace konfiguracja"
+        "label": "Więcej ustawień obszaru roboczego",
+        "keywords": "ustawienia nadpisania settings obszar roboczy workspace konfiguracja kalendarz przypomnienie strefa czasowa historia migawki snapshots automatyzacje workflows przegląd render projekty rozmiar strony"
       },
       "admin": {
         "label": "Administracja w ustawieniach",

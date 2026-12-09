@@ -107,8 +107,9 @@ first; the admin form and this table follow.
 Every key carries a scope in `SETTING_SCOPES`, and `satisfies` makes a new key
 a type error until somebody classifies it. `deployment` is what this page
 edits. `workspace` means a workspace OWNER or ADMIN may override it for their
-own area, in the settings dialog's Konfiguration group
-(`?einstellungen=overrides`), and resolution becomes
+own area, in the settings dialog's workspace groups (`ai.*` under KI,
+`memory.*` under Gedächtnis, every other group under Weitere Einstellungen,
+`?einstellungen=overrides`; issue #374), and resolution becomes
 four layers: defaults < environment < `setting` < `workspace_setting`.
 
 The line is "who can answer this", not "how risky is it":
@@ -708,11 +709,19 @@ The groups are one list, `SETTINGS_SECTIONS` in
 `apps/web/src/components/settings-dialog/sections.ts`, each with an area and
 an audience:
 
-| Area           | Groups (id)                                                                    | Who sees them                                                         |
-| -------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| Konto          | `language`, `editor`, `appearance`, `chat`, `notifications`, `connections`     | everybody                                                             |
-| Arbeitsbereich | `workspace` (Allgemein), `members`, `ai`, `tools`, `overrides` (Konfiguration) | members; `members` from ADMIN, `tools` OWNER only, as the API decides |
-| Verwaltung     | `admin`                                                                        | a global admin                                                        |
+| Area           | Groups (id)                                                                                                   | Who sees them                                                         |
+| -------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Konto          | `language`, `editor`, `appearance`, `chat`, `notifications`, `connections`                                    | everybody                                                             |
+| Arbeitsbereich | `workspace` (Allgemein), `members`, `ai`, `tools`, `memory` (Gedächtnis), `overrides` (Weitere Einstellungen) | members; `members` from ADMIN, `tools` OWNER only, as the API decides |
+| Verwaltung     | `admin`                                                                                                       | a global admin                                                        |
+
+Two levels and no more (issue #374): the left column chooses a group, and a
+group shows headings, never tabs of its own. Every subject has exactly one
+group: the assistant's key, rule pages and settings are all under KI; the
+memory switch and the `memory.*` settings under Gedächtnis; the workspace's
+pages of their own (automations, workflows, agent profiles, evals, templates,
+shares) are links in the left column under the workspace's groups
+(`settings-dialog/workspace-pages.ts`), not a list inside Allgemein.
 
 The workspace groups are about the workspace the page underneath belongs to,
 or the first one outside every workspace, and a picker in the navigation
@@ -725,9 +734,10 @@ chooses another. The rules for something new:
    and intro under `settings.dialog.sections.<id>` and its palette name and
    search words under `shell.paletteCommands.settingsSections.<id>`. The
    palette command and the search follow from the list.
-2. **A workspace-scoped key** in `SETTING_SCOPES` needs nothing: the
-   Konfiguration group lists every overridable key, and the dialog's search
-   finds it by its label.
+2. **A workspace-scoped key** in `SETTING_SCOPES` needs nothing: its
+   settings group lands in Weitere Einstellungen under its own heading unless
+   `settingsSectionOfGroup` in `sections.ts` names another dialog group for
+   it (`ai` and `memory` do), and the dialog's search finds it by its label.
 3. **A deployment key** goes into the admin form below; the Verwaltung group
    links to its group by name and the search finds it by its label.
 4. **An option that also stays where it acts** (the chat's "Am Antwortanfang
@@ -736,7 +746,8 @@ chooses another. The rules for something new:
 5. **Something with a list, a log or an editor of its own** (automations,
    workflows, agent profiles, evals, templates, shares, the admin pages, the
    knowledge map's look) stays a page, and the dialog links to it from the
-   group it belongs to and its search names it.
+   group it belongs to (a workspace's pages from the left column) and its
+   search names it.
 
 Never a new page under an `einstellungen` address: `check-palette-coverage.mjs`
 refuses one that renders instead of redirecting into the dialog, unless it is
@@ -793,7 +804,7 @@ page at the group the tab became.
    asks a person for micro-dollars; the API and MCP keep them.
 4. Add the row to the table above.
 5. Check where it shows in the settings dialog ("Where a new setting goes"
-   above): a workspace-scoped key appears in Konfiguration by itself; a
+   above): a workspace-scoped key appears in its dialog group by itself; a
    personal preference needs its place in an account group.
 
 No migration is needed: the `setting` table is key/value.

@@ -476,7 +476,7 @@
       },
       "workspace": {
         "label": "Workspace settings",
-        "keywords": "workspace settings rename name slug memory automations templates shares"
+        "keywords": "workspace settings rename name slug address"
       },
       "members": {
         "label": "Manage members",
@@ -484,15 +484,19 @@
       },
       "ai": {
         "label": "Workspace AI settings",
-        "keywords": "ai key api key own byok openrouter workspace rules rule"
+        "keywords": "ai key api key custom byok openrouter workspace rules rule model system prompt prompt budget tools images vision research web pdf compaction context"
       },
       "tools": {
         "label": "External MCP servers and tools",
         "keywords": "mcp server external tools approve share health connect connection integration"
       },
+      "memory": {
+        "label": "Workspace memory settings",
+        "keywords": "memory agents remember retain notes facts inbox messages retention consolidation recall"
+      },
       "overrides": {
-        "label": "Workspace setting overrides",
-        "keywords": "settings override workspace configuration"
+        "label": "Additional workspace settings",
+        "keywords": "settings overrides workspace configuration calendar reminder time zone history snapshots automations workflows overview render projects page size"
       },
       "admin": {
         "label": "Administration in settings",

@@ -1013,7 +1013,7 @@
       "p2": "For this, your latest messages are sent to OpenRouter, nothing else: no page, no attachment. If Jev doesn’t respond within 1.5 seconds or returns an error, the run selects tools by keywords as before and still starts. If the open page has an image or a PDF, attachment tools are included, and whatever the AI used in the latest runs of the same conversation remains available.",
       "p3": "Which method made the selection is shown in the timeline of each run. You can turn it off in the AI settings, either for the entire deployment or just for a single workspace, and with administrator permissions also via MCP. This is not a permission: what the AI is allowed to do is still decided by the tool switches and your own permissions."
     },
-    "where": "In settings under Workspace, Configuration group, AI section: “Select tools with Jev” switch. For the whole installation under Administration. In a run: the timeline in the run inspector."
+    "where": "In Settings under Workspace, AI group, “How the AI works here” section: “Select tools with Jev” toggle. For the entire installation under Administration. During a run: the timeline in the run inspector."
   },
   "kompaktierung": {
     "title": "Long conversations keep going",
@@ -1389,7 +1389,7 @@
       "p2": "The memory is a dedicated workspace designated as such in its settings. The separation is key: curated knowledge is written by a human because it is worth it, while transcripts are created automatically and may be cleaned up or discarded at any time. Automatic transcripts therefore never belong in the curated area.",
       "p3": "What is saved is a condensation, never the raw conversation. Notes are ordinary pages—readable, searchable, editable, and deletable like everything else—and what an agent is allowed to do is determined by its workspace membership, not its token."
     },
-    "where": "A workspace is designated as a memory in Settings under Workspace, General group."
+    "where": "A workspace is designated as a memory in Settings under Workspace, Memory group."
   },
   "mit-mir-geteilt-in-der-seitenleiste": {
     "title": "Pages shared with me in the sidebar",
@@ -1442,7 +1442,7 @@
       "p2": "In the account menu at the top right, “Shares”, on the “Shared with me” tab, shows the opposite direction: pages someone has given you across workspaces. They do not appear in any page tree because you are not a member there; therefore, the same pages are also listed in the sidebar under “Shared with me”. Such a page opens without the navigation of the external workspace: you see the page and, if the section was included, what sits beneath it, but nothing else.",
       "p3": "What you reach via a share, you cannot pass on. A shared page has no “Share” button: who may pass it on is a question for the workspace it comes from."
     },
-    "where": "Account menu at the top right, “Shares”, “Shared with me” tab; in Settings under Workspace, General group, “Shares”."
+    "where": "Account menu at the top right, “Shares”, “Shared with me” tab; in settings on the left under Workspace, On dedicated page, “Shares”."
   },
   "projekt-archive": {
     "title": "Importing and exporting a project as a ZIP",
@@ -1628,7 +1628,7 @@
       "p2": "Not every key can be overridden, and that is deliberate: which model responds in a workspace is its own business; how long logs are kept is not. Which keys belong to which level is fixed.",
       "p3": "Some values have an upper limit that propagates downward: if you lower the budget per run for the installation, all workspaces follow suit, even those that had entered a higher value before. Otherwise, a limit would not be one. Credentials are deliberately not a setting and never appear in this list."
     },
-    "where": "Administration, Settings, or in Settings under Workspace, Configuration group."
+    "where": "Administration, Settings, or in Settings under Workspace, in the AI, Memory, and Other settings groups."
   },
   "nutzerverwaltung": {
     "title": "Accounts and roles",

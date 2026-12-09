@@ -13677,8 +13677,8 @@
       "output": "b2bc6d50d5120d5b"
     },
     "features.agenten-gedaechtnis.where": {
-      "source": "938e54944677896c",
-      "output": "6bc05c429191de2e"
+      "source": "460719463cbd428f",
+      "output": "569c30e3eff61ede"
     },
     "features.agenten-journal.details.p1": {
       "source": "e49f68a3c9ba43f0",
@@ -15357,8 +15357,8 @@
       "output": "8cfb3173c4b08acb"
     },
     "features.einstellungen-geltungsbereiche.where": {
-      "source": "241a4e0b2dbe6543",
-      "output": "6e64c0bcbab05724"
+      "source": "785bc73d73400214",
+      "output": "95eceb2e475c956e"
     },
     "features.emoji-per-doppelpunkt.details.p1": {
       "source": "ef6165a4349307cb",
@@ -15529,8 +15529,8 @@
       "output": "c859d280501ec002"
     },
     "features.freigaben-uebersicht.where": {
-      "source": "cc59267dea7d1768",
-      "output": "907a1911b73088a4"
+      "source": "2f5b0d93f9e22dff",
+      "output": "d528f2463f253751"
     },
     "features.fremdinhalte-sperre.details.p1": {
       "source": "5fc61cc4c3bacc2e",
@@ -17773,8 +17773,8 @@
       "output": "41841db1fc305f06"
     },
     "features.werkzeugauswahl-jev.where": {
-      "source": "7add4037a410d42f",
-      "output": "f2aa1066a734e28d"
+      "source": "f034c012fc1f71b4",
+      "output": "b518e3d97b643cfe"
     },
     "features.werkzeuge-nachschlagen.details.p1": {
       "source": "636a84062f46c525",
@@ -21569,8 +21569,8 @@
       "output": "d4b1ea5708dd5329"
     },
     "settings.dialog.sections.ai.intro": {
-      "source": "2efb9fb15ebd27c4",
-      "output": "56509e127d6fdb71"
+      "source": "a4a2c6c788e85c88",
+      "output": "379347ad2fd3c997"
     },
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
@@ -21624,6 +21624,14 @@
       "source": "bc1679e6cfa31226",
       "output": "1044a4c056d0d685"
     },
+    "settings.dialog.sections.memory.intro": {
+      "source": "b85dfb0ddd8d1fdd",
+      "output": "654631cb27845ee4"
+    },
+    "settings.dialog.sections.memory.label": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "c3963aedaac6c83c"
+    },
     "settings.dialog.sections.notifications.intro": {
       "source": "57c1bbb525280ab0",
       "output": "59549fe293d2034a"
@@ -21637,8 +21645,8 @@
       "output": "f4772b2536453cc4"
     },
     "settings.dialog.sections.overrides.label": {
-      "source": "8df29d8eb5d7843b",
-      "output": "b332c3492d5eb10a"
+      "source": "d20696aefe1191f4",
+      "output": "1e99b90f251bc765"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -23876,6 +23884,14 @@
       "source": "fb1c89824cf78384",
       "output": "61e6df33acc31642"
     },
+    "settings.workspace.aiSettings.description": {
+      "source": "daa0fbbecf358ca6",
+      "output": "9de22eefe9594f16"
+    },
+    "settings.workspace.aiSettings.title": {
+      "source": "f01bacf8a5b123c8",
+      "output": "91d3dfdcf28cdf66"
+    },
     "settings.workspace.loading": {
       "source": "fb1a2c281de388e8",
       "output": "23bec6bcfd17ad26"
@@ -23948,10 +23964,6 @@
       "source": "1a221929d4c59222",
       "output": "ad1fb9ec0cb3c7a4"
     },
-    "settings.workspace.more.description": {
-      "source": "58f7eb28573f00c2",
-      "output": "90e36cec9953e6f3"
-    },
     "settings.workspace.more.evals": {
       "source": "fff553f218c706a6",
       "output": "fff553f218c706a6"
@@ -23965,8 +23977,8 @@
       "output": "ea2cc3808c9e637c"
     },
     "settings.workspace.more.title": {
-      "source": "c6c1ff8662eb66f5",
-      "output": "a8e35e36777214cf"
+      "source": "6f8ab6cee4dc81f7",
+      "output": "ad9a3875068a3779"
     },
     "settings.workspace.more.workflows": {
       "source": "e2073645cb0dbbdd",
@@ -26397,8 +26409,8 @@
       "output": "b174b9279fc8d564"
     },
     "shell.paletteCommands.settingsSections.ai.keywords": {
-      "source": "06ffec4d50e80118",
-      "output": "50d32acb3e319440"
+      "source": "8503f82d51441a10",
+      "output": "e14d33eee0b2e764"
     },
     "shell.paletteCommands.settingsSections.ai.label": {
       "source": "8bcea40eef8b74d2",
@@ -26452,6 +26464,14 @@
       "source": "86b1e1341b307b0b",
       "output": "7ce24d6867042bc3"
     },
+    "shell.paletteCommands.settingsSections.memory.keywords": {
+      "source": "d5ed6a1699034f1e",
+      "output": "81ef55f31dd6437d"
+    },
+    "shell.paletteCommands.settingsSections.memory.label": {
+      "source": "3cd94e05932c2266",
+      "output": "04fcdd05bf79752b"
+    },
     "shell.paletteCommands.settingsSections.notifications.keywords": {
       "source": "0a5f0d4460371d21",
       "output": "97d7770d6e83e50c"
@@ -26461,12 +26481,12 @@
       "output": "4396ad2533a14a00"
     },
     "shell.paletteCommands.settingsSections.overrides.keywords": {
-      "source": "78e5d1180dcae209",
-      "output": "0e7f593b9aca5446"
+      "source": "275f77cef4ce94c7",
+      "output": "d51f2aaf09c3e248"
     },
     "shell.paletteCommands.settingsSections.overrides.label": {
-      "source": "2554339da993e0f8",
-      "output": "3d412fcf6e15c160"
+      "source": "995bd61a78153773",
+      "output": "2fe0277423d7e834"
     },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
@@ -26477,8 +26497,8 @@
       "output": "f51a7a8780984d03"
     },
     "shell.paletteCommands.settingsSections.workspace.keywords": {
-      "source": "bf7ac8d86e624bdb",
-      "output": "b0b1435ecacc0d17"
+      "source": "1bcca902ad43a5a8",
+      "output": "f947abfa81d4a805"
     },
     "shell.paletteCommands.settingsSections.workspace.label": {
       "source": "9a2ef43583063528",
@@ -43391,8 +43411,8 @@
       "output": "5ab1c11c0e597223"
     },
     "features.agenten-gedaechtnis.where": {
-      "source": "938e54944677896c",
-      "output": "273e53eef5a7b885"
+      "source": "460719463cbd428f",
+      "output": "e395fde825c5160d"
     },
     "features.agenten-journal.details.p1": {
       "source": "e49f68a3c9ba43f0",
@@ -45071,8 +45091,8 @@
       "output": "25cc7f5d5d853921"
     },
     "features.einstellungen-geltungsbereiche.where": {
-      "source": "241a4e0b2dbe6543",
-      "output": "08707786e1da79dd"
+      "source": "785bc73d73400214",
+      "output": "b22f134866524933"
     },
     "features.emoji-per-doppelpunkt.details.p1": {
       "source": "ef6165a4349307cb",
@@ -45243,8 +45263,8 @@
       "output": "3cdd97993a31689d"
     },
     "features.freigaben-uebersicht.where": {
-      "source": "cc59267dea7d1768",
-      "output": "ae8c7a94ccee0c2f"
+      "source": "2f5b0d93f9e22dff",
+      "output": "00aa46b80b5d0d32"
     },
     "features.fremdinhalte-sperre.details.p1": {
       "source": "5fc61cc4c3bacc2e",
@@ -47487,8 +47507,8 @@
       "output": "94bc51ff00f68ba9"
     },
     "features.werkzeugauswahl-jev.where": {
-      "source": "7add4037a410d42f",
-      "output": "293d2d9db59a0362"
+      "source": "f034c012fc1f71b4",
+      "output": "0da70449d4dbda5e"
     },
     "features.werkzeuge-nachschlagen.details.p1": {
       "source": "636a84062f46c525",
@@ -51283,8 +51303,8 @@
       "output": "ed7bdc67c84b3ed6"
     },
     "settings.dialog.sections.ai.intro": {
-      "source": "2efb9fb15ebd27c4",
-      "output": "90bb076f14acc72b"
+      "source": "a4a2c6c788e85c88",
+      "output": "2ab6d3f5624ebee3"
     },
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
@@ -51338,6 +51358,14 @@
       "source": "bc1679e6cfa31226",
       "output": "0d00d93befb1818e"
     },
+    "settings.dialog.sections.memory.intro": {
+      "source": "b85dfb0ddd8d1fdd",
+      "output": "52ad2af6e4fe6542"
+    },
+    "settings.dialog.sections.memory.label": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "0316333303fcb29d"
+    },
     "settings.dialog.sections.notifications.intro": {
       "source": "57c1bbb525280ab0",
       "output": "70a869df8715f8d7"
@@ -51351,8 +51379,8 @@
       "output": "7e8b8eb911568408"
     },
     "settings.dialog.sections.overrides.label": {
-      "source": "8df29d8eb5d7843b",
-      "output": "bb507137e3631379"
+      "source": "d20696aefe1191f4",
+      "output": "f7f31ce22fb4695b"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -53590,6 +53618,14 @@
       "source": "fb1c89824cf78384",
       "output": "bdb7a239eb587ac5"
     },
+    "settings.workspace.aiSettings.description": {
+      "source": "daa0fbbecf358ca6",
+      "output": "d00f6872134dba57"
+    },
+    "settings.workspace.aiSettings.title": {
+      "source": "f01bacf8a5b123c8",
+      "output": "8882292029ad8259"
+    },
     "settings.workspace.loading": {
       "source": "fb1a2c281de388e8",
       "output": "0247917eebd2a9fc"
@@ -53662,10 +53698,6 @@
       "source": "1a221929d4c59222",
       "output": "49320c9accf83065"
     },
-    "settings.workspace.more.description": {
-      "source": "58f7eb28573f00c2",
-      "output": "53f761a362d612c1"
-    },
     "settings.workspace.more.evals": {
       "source": "fff553f218c706a6",
       "output": "fff553f218c706a6"
@@ -53679,8 +53711,8 @@
       "output": "a7eb77e66ef0d4db"
     },
     "settings.workspace.more.title": {
-      "source": "c6c1ff8662eb66f5",
-      "output": "aa5952a63bf156f6"
+      "source": "6f8ab6cee4dc81f7",
+      "output": "ef27e4a5d9ada897"
     },
     "settings.workspace.more.workflows": {
       "source": "e2073645cb0dbbdd",
@@ -56111,8 +56143,8 @@
       "output": "0efbc45879577555"
     },
     "shell.paletteCommands.settingsSections.ai.keywords": {
-      "source": "06ffec4d50e80118",
-      "output": "40ce424b6d4fb4f3"
+      "source": "8503f82d51441a10",
+      "output": "23723a804d6b06e3"
     },
     "shell.paletteCommands.settingsSections.ai.label": {
       "source": "8bcea40eef8b74d2",
@@ -56166,6 +56198,14 @@
       "source": "86b1e1341b307b0b",
       "output": "623b6cb35a843c2a"
     },
+    "shell.paletteCommands.settingsSections.memory.keywords": {
+      "source": "d5ed6a1699034f1e",
+      "output": "ae766e452f2e9141"
+    },
+    "shell.paletteCommands.settingsSections.memory.label": {
+      "source": "3cd94e05932c2266",
+      "output": "9536ff06706e9efa"
+    },
     "shell.paletteCommands.settingsSections.notifications.keywords": {
       "source": "0a5f0d4460371d21",
       "output": "b28a5a6b8138d707"
@@ -56175,12 +56215,12 @@
       "output": "5f0dd0f7babad506"
     },
     "shell.paletteCommands.settingsSections.overrides.keywords": {
-      "source": "78e5d1180dcae209",
-      "output": "6df6ab8c3251e6e6"
+      "source": "275f77cef4ce94c7",
+      "output": "43cd008ab82ee350"
     },
     "shell.paletteCommands.settingsSections.overrides.label": {
-      "source": "2554339da993e0f8",
-      "output": "052dd5b5df4292b4"
+      "source": "995bd61a78153773",
+      "output": "cc90434b120f51d9"
     },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
@@ -56191,8 +56231,8 @@
       "output": "3e3ca522cc31c4c3"
     },
     "shell.paletteCommands.settingsSections.workspace.keywords": {
-      "source": "bf7ac8d86e624bdb",
-      "output": "0425c99aca297a04"
+      "source": "1bcca902ad43a5a8",
+      "output": "b27fda641f92404a"
     },
     "shell.paletteCommands.settingsSections.workspace.label": {
       "source": "9a2ef43583063528",
@@ -73105,8 +73145,8 @@
       "output": "1ee08ea3c51c7b52"
     },
     "features.agenten-gedaechtnis.where": {
-      "source": "938e54944677896c",
-      "output": "2602695e2f9bd145"
+      "source": "460719463cbd428f",
+      "output": "3b8a201c22c03db0"
     },
     "features.agenten-journal.details.p1": {
       "source": "e49f68a3c9ba43f0",
@@ -74785,8 +74825,8 @@
       "output": "b96dca805ca6bcdf"
     },
     "features.einstellungen-geltungsbereiche.where": {
-      "source": "241a4e0b2dbe6543",
-      "output": "4509a7958a749a18"
+      "source": "785bc73d73400214",
+      "output": "c6334e4422d9f4a6"
     },
     "features.emoji-per-doppelpunkt.details.p1": {
       "source": "ef6165a4349307cb",
@@ -74957,8 +74997,8 @@
       "output": "d77f079a2e893c7f"
     },
     "features.freigaben-uebersicht.where": {
-      "source": "cc59267dea7d1768",
-      "output": "9b9d68ab6167c4d8"
+      "source": "2f5b0d93f9e22dff",
+      "output": "e32322ba0d4da212"
     },
     "features.fremdinhalte-sperre.details.p1": {
       "source": "5fc61cc4c3bacc2e",
@@ -77201,8 +77241,8 @@
       "output": "ef0db38955cf05be"
     },
     "features.werkzeugauswahl-jev.where": {
-      "source": "7add4037a410d42f",
-      "output": "7b8affd26259c36a"
+      "source": "f034c012fc1f71b4",
+      "output": "4d2238fdc8eb594c"
     },
     "features.werkzeuge-nachschlagen.details.p1": {
       "source": "636a84062f46c525",
@@ -80997,8 +81037,8 @@
       "output": "bb28a9f4a4e34fac"
     },
     "settings.dialog.sections.ai.intro": {
-      "source": "2efb9fb15ebd27c4",
-      "output": "877b1b8452dd6008"
+      "source": "a4a2c6c788e85c88",
+      "output": "d93f332218f5c9a7"
     },
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
@@ -81052,6 +81092,14 @@
       "source": "bc1679e6cfa31226",
       "output": "aa52b1f704b746a8"
     },
+    "settings.dialog.sections.memory.intro": {
+      "source": "b85dfb0ddd8d1fdd",
+      "output": "a1d7aa9e4a42e8a5"
+    },
+    "settings.dialog.sections.memory.label": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "90c30abceeb2f8fe"
+    },
     "settings.dialog.sections.notifications.intro": {
       "source": "57c1bbb525280ab0",
       "output": "19cce400becefeec"
@@ -81065,8 +81113,8 @@
       "output": "6f544ed9e465b3b6"
     },
     "settings.dialog.sections.overrides.label": {
-      "source": "8df29d8eb5d7843b",
-      "output": "b332c3492d5eb10a"
+      "source": "d20696aefe1191f4",
+      "output": "7b21b193d3897fd6"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -83304,6 +83352,14 @@
       "source": "fb1c89824cf78384",
       "output": "9e4b2e686a8dc6b8"
     },
+    "settings.workspace.aiSettings.description": {
+      "source": "daa0fbbecf358ca6",
+      "output": "2a104ec35058210d"
+    },
+    "settings.workspace.aiSettings.title": {
+      "source": "f01bacf8a5b123c8",
+      "output": "80123eca34b754c8"
+    },
     "settings.workspace.loading": {
       "source": "fb1a2c281de388e8",
       "output": "f1bad13c6407393c"
@@ -83376,10 +83432,6 @@
       "source": "1a221929d4c59222",
       "output": "2c5ec11246b50896"
     },
-    "settings.workspace.more.description": {
-      "source": "58f7eb28573f00c2",
-      "output": "6101c445a203e226"
-    },
     "settings.workspace.more.evals": {
       "source": "fff553f218c706a6",
       "output": "fff553f218c706a6"
@@ -83393,8 +83445,8 @@
       "output": "f0f4413649298278"
     },
     "settings.workspace.more.title": {
-      "source": "c6c1ff8662eb66f5",
-      "output": "50f77fe62ca35350"
+      "source": "6f8ab6cee4dc81f7",
+      "output": "8382dbc228a912b8"
     },
     "settings.workspace.more.workflows": {
       "source": "e2073645cb0dbbdd",
@@ -85825,8 +85877,8 @@
       "output": "e2fa9e7d10d3d1bb"
     },
     "shell.paletteCommands.settingsSections.ai.keywords": {
-      "source": "06ffec4d50e80118",
-      "output": "36599b08cf00daf5"
+      "source": "8503f82d51441a10",
+      "output": "b430933dd7dde0e0"
     },
     "shell.paletteCommands.settingsSections.ai.label": {
       "source": "8bcea40eef8b74d2",
@@ -85880,6 +85932,14 @@
       "source": "86b1e1341b307b0b",
       "output": "339359c892a595e6"
     },
+    "shell.paletteCommands.settingsSections.memory.keywords": {
+      "source": "d5ed6a1699034f1e",
+      "output": "efe60a4ce0a8e217"
+    },
+    "shell.paletteCommands.settingsSections.memory.label": {
+      "source": "3cd94e05932c2266",
+      "output": "ddca9f01f2ac644f"
+    },
     "shell.paletteCommands.settingsSections.notifications.keywords": {
       "source": "0a5f0d4460371d21",
       "output": "708dcae46d77114a"
@@ -85889,12 +85949,12 @@
       "output": "634548cd34009238"
     },
     "shell.paletteCommands.settingsSections.overrides.keywords": {
-      "source": "78e5d1180dcae209",
-      "output": "160fbf88c43c6e8a"
+      "source": "275f77cef4ce94c7",
+      "output": "86d1dbbde0dad32d"
     },
     "shell.paletteCommands.settingsSections.overrides.label": {
-      "source": "2554339da993e0f8",
-      "output": "81a1e8e08f86cff4"
+      "source": "995bd61a78153773",
+      "output": "8fd2c3114afb9b36"
     },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
@@ -85905,8 +85965,8 @@
       "output": "7acd8bdc4605e205"
     },
     "shell.paletteCommands.settingsSections.workspace.keywords": {
-      "source": "bf7ac8d86e624bdb",
-      "output": "39c7e2202fd72ebf"
+      "source": "1bcca902ad43a5a8",
+      "output": "c74910921c2d928a"
     },
     "shell.paletteCommands.settingsSections.workspace.label": {
       "source": "9a2ef43583063528",
@@ -102819,8 +102879,8 @@
       "output": "c03f8773ded3878c"
     },
     "features.agenten-gedaechtnis.where": {
-      "source": "938e54944677896c",
-      "output": "8b65af26a14a62c1"
+      "source": "460719463cbd428f",
+      "output": "36f541ac91133c63"
     },
     "features.agenten-journal.details.p1": {
       "source": "e49f68a3c9ba43f0",
@@ -104499,8 +104559,8 @@
       "output": "378292a2fbe8beda"
     },
     "features.einstellungen-geltungsbereiche.where": {
-      "source": "241a4e0b2dbe6543",
-      "output": "6aac669e9f91183c"
+      "source": "785bc73d73400214",
+      "output": "46648e0dccc828d4"
     },
     "features.emoji-per-doppelpunkt.details.p1": {
       "source": "ef6165a4349307cb",
@@ -104671,8 +104731,8 @@
       "output": "ddefdcd8056fcf99"
     },
     "features.freigaben-uebersicht.where": {
-      "source": "cc59267dea7d1768",
-      "output": "932ded5d0ae86546"
+      "source": "2f5b0d93f9e22dff",
+      "output": "cf49f5a6da28cf6a"
     },
     "features.fremdinhalte-sperre.details.p1": {
       "source": "5fc61cc4c3bacc2e",
@@ -106915,8 +106975,8 @@
       "output": "7ce7a89b50d81076"
     },
     "features.werkzeugauswahl-jev.where": {
-      "source": "7add4037a410d42f",
-      "output": "c8618647c79c7ba4"
+      "source": "f034c012fc1f71b4",
+      "output": "202d3f99e76b040a"
     },
     "features.werkzeuge-nachschlagen.details.p1": {
       "source": "636a84062f46c525",
@@ -110711,8 +110771,8 @@
       "output": "5253304749945524"
     },
     "settings.dialog.sections.ai.intro": {
-      "source": "2efb9fb15ebd27c4",
-      "output": "d0a3679ee910477b"
+      "source": "a4a2c6c788e85c88",
+      "output": "d89100207ee9d402"
     },
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
@@ -110766,6 +110826,14 @@
       "source": "bc1679e6cfa31226",
       "output": "5c5d29d2390a12bb"
     },
+    "settings.dialog.sections.memory.intro": {
+      "source": "b85dfb0ddd8d1fdd",
+      "output": "76c3d535593a93bf"
+    },
+    "settings.dialog.sections.memory.label": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "0316333303fcb29d"
+    },
     "settings.dialog.sections.notifications.intro": {
       "source": "57c1bbb525280ab0",
       "output": "ecb1ce15311ddffc"
@@ -110779,8 +110847,8 @@
       "output": "6f1d71e11fe60bbe"
     },
     "settings.dialog.sections.overrides.label": {
-      "source": "8df29d8eb5d7843b",
-      "output": "7c585e06d4ec6429"
+      "source": "d20696aefe1191f4",
+      "output": "9d9be489ea02921e"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -113018,6 +113086,14 @@
       "source": "fb1c89824cf78384",
       "output": "2b8afaa0a8278651"
     },
+    "settings.workspace.aiSettings.description": {
+      "source": "daa0fbbecf358ca6",
+      "output": "8bb7cdf1a8404884"
+    },
+    "settings.workspace.aiSettings.title": {
+      "source": "f01bacf8a5b123c8",
+      "output": "2835a5a0e54e8827"
+    },
     "settings.workspace.loading": {
       "source": "fb1a2c281de388e8",
       "output": "9caaee23050157a0"
@@ -113090,10 +113166,6 @@
       "source": "1a221929d4c59222",
       "output": "a85c1bf7fb61a6ec"
     },
-    "settings.workspace.more.description": {
-      "source": "58f7eb28573f00c2",
-      "output": "e0c735b89f0f7bb2"
-    },
     "settings.workspace.more.evals": {
       "source": "fff553f218c706a6",
       "output": "f7778a51f74055ef"
@@ -113107,8 +113179,8 @@
       "output": "bbe295f1896c21da"
     },
     "settings.workspace.more.title": {
-      "source": "c6c1ff8662eb66f5",
-      "output": "51d0691d792eac54"
+      "source": "6f8ab6cee4dc81f7",
+      "output": "c5ed19ff097b9ccd"
     },
     "settings.workspace.more.workflows": {
       "source": "e2073645cb0dbbdd",
@@ -115539,8 +115611,8 @@
       "output": "59ee045c81953f9b"
     },
     "shell.paletteCommands.settingsSections.ai.keywords": {
-      "source": "06ffec4d50e80118",
-      "output": "90a1adfa26bd5d32"
+      "source": "8503f82d51441a10",
+      "output": "1017ccbd86d80f1f"
     },
     "shell.paletteCommands.settingsSections.ai.label": {
       "source": "8bcea40eef8b74d2",
@@ -115594,6 +115666,14 @@
       "source": "86b1e1341b307b0b",
       "output": "965948a0f2c1df72"
     },
+    "shell.paletteCommands.settingsSections.memory.keywords": {
+      "source": "d5ed6a1699034f1e",
+      "output": "c30ff95d91edf87d"
+    },
+    "shell.paletteCommands.settingsSections.memory.label": {
+      "source": "3cd94e05932c2266",
+      "output": "0aa4ca3d8bdc4385"
+    },
     "shell.paletteCommands.settingsSections.notifications.keywords": {
       "source": "0a5f0d4460371d21",
       "output": "cbfc650bac7a6345"
@@ -115603,12 +115683,12 @@
       "output": "00cf80ad3527723c"
     },
     "shell.paletteCommands.settingsSections.overrides.keywords": {
-      "source": "78e5d1180dcae209",
-      "output": "1b8016830ae3d7b2"
+      "source": "275f77cef4ce94c7",
+      "output": "57e96793324c6e3a"
     },
     "shell.paletteCommands.settingsSections.overrides.label": {
-      "source": "2554339da993e0f8",
-      "output": "c2f6c3a7e2c59f82"
+      "source": "995bd61a78153773",
+      "output": "9ac1d532b71c72e7"
     },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
@@ -115619,8 +115699,8 @@
       "output": "7480c8672235d786"
     },
     "shell.paletteCommands.settingsSections.workspace.keywords": {
-      "source": "bf7ac8d86e624bdb",
-      "output": "c5ba81e820c82a9d"
+      "source": "1bcca902ad43a5a8",
+      "output": "e313da4e8c6a7585"
     },
     "shell.paletteCommands.settingsSections.workspace.label": {
       "source": "9a2ef43583063528",
@@ -132533,8 +132613,8 @@
       "output": "29d9ca1c01fe3975"
     },
     "features.agenten-gedaechtnis.where": {
-      "source": "938e54944677896c",
-      "output": "e299a54cbe448a99"
+      "source": "460719463cbd428f",
+      "output": "1e565bed180ea6ba"
     },
     "features.agenten-journal.details.p1": {
       "source": "e49f68a3c9ba43f0",
@@ -134213,8 +134293,8 @@
       "output": "6341ade21dd1e538"
     },
     "features.einstellungen-geltungsbereiche.where": {
-      "source": "241a4e0b2dbe6543",
-      "output": "b4ce00a7f7c5fb6e"
+      "source": "785bc73d73400214",
+      "output": "b816c7ef0fc60250"
     },
     "features.emoji-per-doppelpunkt.details.p1": {
       "source": "ef6165a4349307cb",
@@ -134385,8 +134465,8 @@
       "output": "5f61a68ce5250474"
     },
     "features.freigaben-uebersicht.where": {
-      "source": "cc59267dea7d1768",
-      "output": "bd2437e742c87246"
+      "source": "2f5b0d93f9e22dff",
+      "output": "63bbd795d99f3ecc"
     },
     "features.fremdinhalte-sperre.details.p1": {
       "source": "5fc61cc4c3bacc2e",
@@ -136629,8 +136709,8 @@
       "output": "3fd4e7a622be2878"
     },
     "features.werkzeugauswahl-jev.where": {
-      "source": "7add4037a410d42f",
-      "output": "75cf1c4d6a1e0573"
+      "source": "f034c012fc1f71b4",
+      "output": "3edcabf51ee5a0dd"
     },
     "features.werkzeuge-nachschlagen.details.p1": {
       "source": "636a84062f46c525",
@@ -140425,8 +140505,8 @@
       "output": "6c20ea442bdde6a2"
     },
     "settings.dialog.sections.ai.intro": {
-      "source": "2efb9fb15ebd27c4",
-      "output": "0962894ade967ac4"
+      "source": "a4a2c6c788e85c88",
+      "output": "9d2a86e6c572f982"
     },
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
@@ -140480,6 +140560,14 @@
       "source": "bc1679e6cfa31226",
       "output": "b79aab4dc026f732"
     },
+    "settings.dialog.sections.memory.intro": {
+      "source": "b85dfb0ddd8d1fdd",
+      "output": "05256acef30a3240"
+    },
+    "settings.dialog.sections.memory.label": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "db01404e10cee67f"
+    },
     "settings.dialog.sections.notifications.intro": {
       "source": "57c1bbb525280ab0",
       "output": "ec8036658e864ed1"
@@ -140493,8 +140581,8 @@
       "output": "edd8faeebac1591d"
     },
     "settings.dialog.sections.overrides.label": {
-      "source": "8df29d8eb5d7843b",
-      "output": "337a4b488ff96944"
+      "source": "d20696aefe1191f4",
+      "output": "897b6da222706f49"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -142732,6 +142820,14 @@
       "source": "fb1c89824cf78384",
       "output": "b2834847163560ce"
     },
+    "settings.workspace.aiSettings.description": {
+      "source": "daa0fbbecf358ca6",
+      "output": "fc1bafd7a954cef0"
+    },
+    "settings.workspace.aiSettings.title": {
+      "source": "f01bacf8a5b123c8",
+      "output": "f7a50ff50357f723"
+    },
     "settings.workspace.loading": {
       "source": "fb1a2c281de388e8",
       "output": "f0f3f4383226998d"
@@ -142804,10 +142900,6 @@
       "source": "1a221929d4c59222",
       "output": "851452b625fd2bb4"
     },
-    "settings.workspace.more.description": {
-      "source": "58f7eb28573f00c2",
-      "output": "a745f777f9ec9c21"
-    },
     "settings.workspace.more.evals": {
       "source": "fff553f218c706a6",
       "output": "fff553f218c706a6"
@@ -142821,8 +142913,8 @@
       "output": "29d11b65faa7bb88"
     },
     "settings.workspace.more.title": {
-      "source": "c6c1ff8662eb66f5",
-      "output": "83762c5824186e64"
+      "source": "6f8ab6cee4dc81f7",
+      "output": "3956f830755765ca"
     },
     "settings.workspace.more.workflows": {
       "source": "e2073645cb0dbbdd",
@@ -145253,8 +145345,8 @@
       "output": "e2296c74febd1fbc"
     },
     "shell.paletteCommands.settingsSections.ai.keywords": {
-      "source": "06ffec4d50e80118",
-      "output": "20b3f03151e16a39"
+      "source": "8503f82d51441a10",
+      "output": "d328bf3d133a6f64"
     },
     "shell.paletteCommands.settingsSections.ai.label": {
       "source": "8bcea40eef8b74d2",
@@ -145308,6 +145400,14 @@
       "source": "86b1e1341b307b0b",
       "output": "eab1d2ab4107017d"
     },
+    "shell.paletteCommands.settingsSections.memory.keywords": {
+      "source": "d5ed6a1699034f1e",
+      "output": "16b2f834ea557520"
+    },
+    "shell.paletteCommands.settingsSections.memory.label": {
+      "source": "3cd94e05932c2266",
+      "output": "473ea0af2d400891"
+    },
     "shell.paletteCommands.settingsSections.notifications.keywords": {
       "source": "0a5f0d4460371d21",
       "output": "423d514cb90ba873"
@@ -145317,12 +145417,12 @@
       "output": "bc48bf6e63c5796c"
     },
     "shell.paletteCommands.settingsSections.overrides.keywords": {
-      "source": "78e5d1180dcae209",
-      "output": "97ec62cc2f29d5a2"
+      "source": "275f77cef4ce94c7",
+      "output": "a5e479e77c620d0d"
     },
     "shell.paletteCommands.settingsSections.overrides.label": {
-      "source": "2554339da993e0f8",
-      "output": "1907f192841a5be3"
+      "source": "995bd61a78153773",
+      "output": "2f63211750b3518c"
     },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
@@ -145333,8 +145433,8 @@
       "output": "68a90d15fedd801a"
     },
     "shell.paletteCommands.settingsSections.workspace.keywords": {
-      "source": "bf7ac8d86e624bdb",
-      "output": "e62da938b7f2e84e"
+      "source": "1bcca902ad43a5a8",
+      "output": "85bac71425ecee39"
     },
     "shell.paletteCommands.settingsSections.workspace.label": {
       "source": "9a2ef43583063528",
@@ -162247,8 +162347,8 @@
       "output": "0c4a0357f4016d99"
     },
     "features.agenten-gedaechtnis.where": {
-      "source": "938e54944677896c",
-      "output": "3b946d30ca971d72"
+      "source": "460719463cbd428f",
+      "output": "6c5c02bdaf03cd0f"
     },
     "features.agenten-journal.details.p1": {
       "source": "e49f68a3c9ba43f0",
@@ -163927,8 +164027,8 @@
       "output": "d071630c295e23a7"
     },
     "features.einstellungen-geltungsbereiche.where": {
-      "source": "241a4e0b2dbe6543",
-      "output": "f330f7fd942e3936"
+      "source": "785bc73d73400214",
+      "output": "86b38992f63abee1"
     },
     "features.emoji-per-doppelpunkt.details.p1": {
       "source": "ef6165a4349307cb",
@@ -164099,8 +164199,8 @@
       "output": "2685adbc3cf97846"
     },
     "features.freigaben-uebersicht.where": {
-      "source": "cc59267dea7d1768",
-      "output": "ea398ff245358dd8"
+      "source": "2f5b0d93f9e22dff",
+      "output": "bb7388acb4c2231c"
     },
     "features.fremdinhalte-sperre.details.p1": {
       "source": "5fc61cc4c3bacc2e",
@@ -166343,8 +166443,8 @@
       "output": "e83c934f505a424d"
     },
     "features.werkzeugauswahl-jev.where": {
-      "source": "7add4037a410d42f",
-      "output": "a984505922887ea4"
+      "source": "f034c012fc1f71b4",
+      "output": "939e99d49f46e90a"
     },
     "features.werkzeuge-nachschlagen.details.p1": {
       "source": "636a84062f46c525",
@@ -170139,8 +170239,8 @@
       "output": "0cbdb06a0d19b253"
     },
     "settings.dialog.sections.ai.intro": {
-      "source": "2efb9fb15ebd27c4",
-      "output": "a6806637f20c05e1"
+      "source": "a4a2c6c788e85c88",
+      "output": "9980c1e85dcac17f"
     },
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
@@ -170194,6 +170294,14 @@
       "source": "bc1679e6cfa31226",
       "output": "4d411956bd040859"
     },
+    "settings.dialog.sections.memory.intro": {
+      "source": "b85dfb0ddd8d1fdd",
+      "output": "32a8b22f563155fc"
+    },
+    "settings.dialog.sections.memory.label": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "b8f8770f3799d273"
+    },
     "settings.dialog.sections.notifications.intro": {
       "source": "57c1bbb525280ab0",
       "output": "777e19d37b15949e"
@@ -170207,8 +170315,8 @@
       "output": "b9d12c929e67ed99"
     },
     "settings.dialog.sections.overrides.label": {
-      "source": "8df29d8eb5d7843b",
-      "output": "29384aae157d3c39"
+      "source": "d20696aefe1191f4",
+      "output": "d1bb9c6be88a3c11"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -172446,6 +172554,14 @@
       "source": "fb1c89824cf78384",
       "output": "6d81dacd30aec000"
     },
+    "settings.workspace.aiSettings.description": {
+      "source": "daa0fbbecf358ca6",
+      "output": "6b8ff0087fa32a06"
+    },
+    "settings.workspace.aiSettings.title": {
+      "source": "f01bacf8a5b123c8",
+      "output": "54d321e430ca7aa6"
+    },
     "settings.workspace.loading": {
       "source": "fb1a2c281de388e8",
       "output": "23e90bcdd96be4b2"
@@ -172518,10 +172634,6 @@
       "source": "1a221929d4c59222",
       "output": "b84e088c3c4781e4"
     },
-    "settings.workspace.more.description": {
-      "source": "58f7eb28573f00c2",
-      "output": "72b4d37eca5fe835"
-    },
     "settings.workspace.more.evals": {
       "source": "fff553f218c706a6",
       "output": "ac009ca1d09138a1"
@@ -172535,8 +172647,8 @@
       "output": "3017a50b5ac7408f"
     },
     "settings.workspace.more.title": {
-      "source": "c6c1ff8662eb66f5",
-      "output": "ce59b5134d8c8b84"
+      "source": "6f8ab6cee4dc81f7",
+      "output": "1237dd2aa7be9648"
     },
     "settings.workspace.more.workflows": {
       "source": "e2073645cb0dbbdd",
@@ -174967,8 +175079,8 @@
       "output": "e1e129ec4ca5ec76"
     },
     "shell.paletteCommands.settingsSections.ai.keywords": {
-      "source": "06ffec4d50e80118",
-      "output": "a2ccf29f23dc0d55"
+      "source": "8503f82d51441a10",
+      "output": "bda4ef08ade2f231"
     },
     "shell.paletteCommands.settingsSections.ai.label": {
       "source": "8bcea40eef8b74d2",
@@ -175022,6 +175134,14 @@
       "source": "86b1e1341b307b0b",
       "output": "a58421b4d9b24269"
     },
+    "shell.paletteCommands.settingsSections.memory.keywords": {
+      "source": "d5ed6a1699034f1e",
+      "output": "b2542928aabdb0ed"
+    },
+    "shell.paletteCommands.settingsSections.memory.label": {
+      "source": "3cd94e05932c2266",
+      "output": "5ae9d267c88b38d5"
+    },
     "shell.paletteCommands.settingsSections.notifications.keywords": {
       "source": "0a5f0d4460371d21",
       "output": "c5d3f9e95a43021f"
@@ -175031,12 +175151,12 @@
       "output": "d092ee8073914df0"
     },
     "shell.paletteCommands.settingsSections.overrides.keywords": {
-      "source": "78e5d1180dcae209",
-      "output": "c52bea023aaa7cca"
+      "source": "275f77cef4ce94c7",
+      "output": "16244a01271afe58"
     },
     "shell.paletteCommands.settingsSections.overrides.label": {
-      "source": "2554339da993e0f8",
-      "output": "e6974bb8a9811f6d"
+      "source": "995bd61a78153773",
+      "output": "1459052e0cef74e6"
     },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
@@ -175047,8 +175167,8 @@
       "output": "e9bb6fff0ffdd865"
     },
     "shell.paletteCommands.settingsSections.workspace.keywords": {
-      "source": "bf7ac8d86e624bdb",
-      "output": "d9b8c6f7498e9e1e"
+      "source": "1bcca902ad43a5a8",
+      "output": "c023f999052fa001"
     },
     "shell.paletteCommands.settingsSections.workspace.label": {
       "source": "9a2ef43583063528",
@@ -191961,8 +192081,8 @@
       "output": "7a0994b6aff5f5bc"
     },
     "features.agenten-gedaechtnis.where": {
-      "source": "938e54944677896c",
-      "output": "4cebcaa11e32d818"
+      "source": "460719463cbd428f",
+      "output": "a4c10f28c993ea26"
     },
     "features.agenten-journal.details.p1": {
       "source": "e49f68a3c9ba43f0",
@@ -193641,8 +193761,8 @@
       "output": "fba0a040ae199932"
     },
     "features.einstellungen-geltungsbereiche.where": {
-      "source": "241a4e0b2dbe6543",
-      "output": "565b99d3cd54d60c"
+      "source": "785bc73d73400214",
+      "output": "24fc4c7174cc046d"
     },
     "features.emoji-per-doppelpunkt.details.p1": {
       "source": "ef6165a4349307cb",
@@ -193813,8 +193933,8 @@
       "output": "1084bc69f6716933"
     },
     "features.freigaben-uebersicht.where": {
-      "source": "cc59267dea7d1768",
-      "output": "798d0d1e980445d6"
+      "source": "2f5b0d93f9e22dff",
+      "output": "1ead4140e0724aea"
     },
     "features.fremdinhalte-sperre.details.p1": {
       "source": "5fc61cc4c3bacc2e",
@@ -196057,8 +196177,8 @@
       "output": "f19075511489b0f2"
     },
     "features.werkzeugauswahl-jev.where": {
-      "source": "7add4037a410d42f",
-      "output": "cf6b828c5f6b05eb"
+      "source": "f034c012fc1f71b4",
+      "output": "a036c0efe0c8cd82"
     },
     "features.werkzeuge-nachschlagen.details.p1": {
       "source": "636a84062f46c525",
@@ -199853,8 +199973,8 @@
       "output": "36664e8242af267c"
     },
     "settings.dialog.sections.ai.intro": {
-      "source": "2efb9fb15ebd27c4",
-      "output": "aeb666fb70f8468d"
+      "source": "a4a2c6c788e85c88",
+      "output": "427713a86928bad1"
     },
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
@@ -199908,6 +200028,14 @@
       "source": "bc1679e6cfa31226",
       "output": "d5fe735083409d04"
     },
+    "settings.dialog.sections.memory.intro": {
+      "source": "b85dfb0ddd8d1fdd",
+      "output": "46e351380958c012"
+    },
+    "settings.dialog.sections.memory.label": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "fcd95b14bedaade7"
+    },
     "settings.dialog.sections.notifications.intro": {
       "source": "57c1bbb525280ab0",
       "output": "809228d22d97a695"
@@ -199921,8 +200049,8 @@
       "output": "79ef401d625b53fb"
     },
     "settings.dialog.sections.overrides.label": {
-      "source": "8df29d8eb5d7843b",
-      "output": "8d60e1df88057e9f"
+      "source": "d20696aefe1191f4",
+      "output": "2d39974739d548a2"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -202160,6 +202288,14 @@
       "source": "fb1c89824cf78384",
       "output": "a6dedf3913fa03a9"
     },
+    "settings.workspace.aiSettings.description": {
+      "source": "daa0fbbecf358ca6",
+      "output": "bd0618ee768df28b"
+    },
+    "settings.workspace.aiSettings.title": {
+      "source": "f01bacf8a5b123c8",
+      "output": "de4346907cf50b76"
+    },
     "settings.workspace.loading": {
       "source": "fb1a2c281de388e8",
       "output": "4a485f6529e661c4"
@@ -202232,10 +202368,6 @@
       "source": "1a221929d4c59222",
       "output": "5fd67a087fa59a5c"
     },
-    "settings.workspace.more.description": {
-      "source": "58f7eb28573f00c2",
-      "output": "0af877eddbacb4d7"
-    },
     "settings.workspace.more.evals": {
       "source": "fff553f218c706a6",
       "output": "fff553f218c706a6"
@@ -202249,8 +202381,8 @@
       "output": "683f2a429cbce729"
     },
     "settings.workspace.more.title": {
-      "source": "c6c1ff8662eb66f5",
-      "output": "e2684d1aa6b4e5a5"
+      "source": "6f8ab6cee4dc81f7",
+      "output": "3d056ad708128470"
     },
     "settings.workspace.more.workflows": {
       "source": "e2073645cb0dbbdd",
@@ -204681,8 +204813,8 @@
       "output": "f9a04ddf7d47cf00"
     },
     "shell.paletteCommands.settingsSections.ai.keywords": {
-      "source": "06ffec4d50e80118",
-      "output": "e2e19c4843a4a627"
+      "source": "8503f82d51441a10",
+      "output": "33bb6391b3436845"
     },
     "shell.paletteCommands.settingsSections.ai.label": {
       "source": "8bcea40eef8b74d2",
@@ -204736,6 +204868,14 @@
       "source": "86b1e1341b307b0b",
       "output": "9be3ba7d73efc6c2"
     },
+    "shell.paletteCommands.settingsSections.memory.keywords": {
+      "source": "d5ed6a1699034f1e",
+      "output": "5de7cb01bcdc1e57"
+    },
+    "shell.paletteCommands.settingsSections.memory.label": {
+      "source": "3cd94e05932c2266",
+      "output": "3f3be6406e92aa8b"
+    },
     "shell.paletteCommands.settingsSections.notifications.keywords": {
       "source": "0a5f0d4460371d21",
       "output": "63525a0fb4cf0e29"
@@ -204745,12 +204885,12 @@
       "output": "e7bad856465ccebe"
     },
     "shell.paletteCommands.settingsSections.overrides.keywords": {
-      "source": "78e5d1180dcae209",
-      "output": "a7e690e66ae8c9f8"
+      "source": "275f77cef4ce94c7",
+      "output": "509cc5c90dbfe537"
     },
     "shell.paletteCommands.settingsSections.overrides.label": {
-      "source": "2554339da993e0f8",
-      "output": "e247492700777089"
+      "source": "995bd61a78153773",
+      "output": "82f259a80a515171"
     },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
@@ -204761,8 +204901,8 @@
       "output": "c0161be867702fb0"
     },
     "shell.paletteCommands.settingsSections.workspace.keywords": {
-      "source": "bf7ac8d86e624bdb",
-      "output": "63cc71bdb73f2090"
+      "source": "1bcca902ad43a5a8",
+      "output": "ef712057c3eb8737"
     },
     "shell.paletteCommands.settingsSections.workspace.label": {
       "source": "9a2ef43583063528",

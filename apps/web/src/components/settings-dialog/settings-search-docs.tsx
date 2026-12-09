@@ -24,7 +24,7 @@ import { SETTING_GROUP_PARAM } from '@/components/palette/settings-addresses';
 import { SETTING_GROUPS, useSettingGroupLabel } from '@/components/settings/setting-copy';
 import { groupOf } from '@/components/settings/setting-row';
 
-import { type SettingsSectionId } from './sections';
+import { type SettingsSectionId, settingsSectionOfGroup } from './sections';
 import { type SettingsEntry } from './settings-entries';
 import { type SettingsSearchDoc } from './settings-search';
 
@@ -106,7 +106,11 @@ export function useSettingsSearchDocs({
       key: `section-${entry.id}`,
       label: entry.label,
       keywords: [tSections(`${entry.id}.label`), ...keywordsOf(tSections(`${entry.id}.keywords`))],
-      options: entry.id === 'overrides' ? WORKSPACE_SETTING_KEYS.map(label) : [],
+      // The single settings a workspace group shows as rows, so "Systemprompt"
+      // finds "KI" and "Zeitzone" finds "Weitere Einstellungen" (issue #374).
+      options: WORKSPACE_SETTING_KEYS.filter(
+        (key) => entry.area === 'workspace' && settingsSectionOfGroup(groupOf(key)) === entry.id,
+      ).map(label),
       target: { kind: 'section', id: entry.id },
       icon: entry.icon,
       hint: null,

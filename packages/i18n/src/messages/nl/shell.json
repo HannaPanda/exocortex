@@ -476,7 +476,7 @@
       },
       "workspace": {
         "label": "Instellingen van de werkruimte",
-        "keywords": "werkruimte workspace instellingen hernoemen naam settings slug geheugen memory automatiseringen sjablonen delingen"
+        "keywords": "werkruimte workspace instellingen hernoemen naam settings slug adres"
       },
       "members": {
         "label": "Leden beheren",
@@ -484,15 +484,19 @@
       },
       "ai": {
         "label": "AI-instellingen van de werkruimte",
-        "keywords": "ai sleutel api key eigen byok openrouter werkruimte workspace regels regel"
+        "keywords": "ai sleutel api key eigen byok openrouter werkruimte workspace regels regel model systeemprompt prompt budget tools afbeeldingen vision research web pdf compactie context"
       },
       "tools": {
         "label": "Externe MCP-servers en hun tools",
         "keywords": "mcp server extern hulpmiddelen tools delen goedkeuren health koppelen verbinding integratie"
       },
+      "memory": {
+        "label": "Geheugeninstellingen van de werkruimte",
+        "keywords": "geheugen memory agenten onthouden notities feiten postvak berichten bewaring consolidatie recall"
+      },
       "overrides": {
-        "label": "Afwijkende instellingen van de werkruimte",
-        "keywords": "instellingen overschrijven settings werkruimte workspace configuratie"
+        "label": "Overige instellingen van de werkruimte",
+        "keywords": "instellingen overschrijven settings werkruimte workspace configuratie kalender herinnering tijdzone geschiedenis snapshots automatiseringen workflows overzicht render projecten paginagrootte"
       },
       "admin": {
         "label": "Beheer in de instellingen",

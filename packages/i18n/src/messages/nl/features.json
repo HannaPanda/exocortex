@@ -1013,7 +1013,7 @@
       "p2": "Hiervoor gaan je laatste berichten naar OpenRouter, verder niets: geen pagina, geen bijlage. Reageert Jev niet binnen 1,5 seconde of met een fout, dan kiest de run net als vroeger op basis van trefwoorden en start alsnog. Bevat de geopende pagina een afbeelding of een pdf, dan worden de bijlagetools meegenomen, en wat de AI in de laatste runs van hetzelfde gesprek heeft gebruikt, blijft aangeboden.",
       "p3": "Welke methode gekozen heeft, staat in de tijdlijn van elke run. Uitschakelen kun je dit in de AI-instellingen, voor de hele installatie of alleen voor een werkruimte, en met beheerdersrechten ook via MCP. Dit is geen machtiging: wat de AI mag, bepalen nog steeds de gereedschapsschakelaars en je eigen rechten."
     },
-    "where": "In de instellingen onder Werkruimte, groep Configuratie, gedeelte AI: schakelaar „Tools selecteren met Jev”. Voor de hele installatie onder Beheer. In de run: de tijdlijn in de run-inspecteur."
+    "where": "In de instellingen onder Werkruimte, groep AI, sectie „Hoe de AI hier werkt”: schakelaar „Tools met Jev selecteren”. Voor de hele installatie onder Beheer. Tijdens een run: de tijdlijn in de run-inspecteur."
   },
   "kompaktierung": {
     "title": "Lange gesprekken gaan gewoon door",
@@ -1389,7 +1389,7 @@
       "p2": "Het geheugen is een eigen werkruimte die je in de instellingen ervan tot zodanig verklaart. De scheiding is de kern: gecureerde kennis wordt geschreven door een mens omdat het de moeite waard is; werkaantekeningen ontstaan automatisch en mogen op elk moment worden opgeruimd of weggegooid. Automatische werkaantekeningen horen daarom nooit thuis in het gecureerde gedeelte.",
       "p3": "Er wordt een samenvatting opgeslagen, nooit het ruwe gesprek. De notities zijn gewone pagina’s, dus leesbaar, doorzoekbaar, aanpasbaar en verwijderbaar zoals al het andere, en wat een agent mag, bepaalt zijn lidmaatschap van de werkruimte en niet zijn token."
     },
-    "where": "Een werkruimte wordt in de instellingen onder Werkruimte, groep Algemeen, tot geheugen gemaakt."
+    "where": "Een werkruimte wordt in de instellingen onder Werkruimte, groep Geheugen, als geheugen ingesteld."
   },
   "mit-mir-geteilt-in-der-seitenleiste": {
     "title": "Met mij gedeelde pagina’s in de zijbalk",
@@ -1442,7 +1442,7 @@
       "p2": "In het accountmenu rechtsboven leidt „Delingen”, tabblad „Met mij gedeeld”, naar de andere kant: pagina’s die iemand met jou heeft gedeeld, over werkruimtes heen. Ze verschijnen in geen enkele paginaboom, omdat je daar geen lid bent; daarom staan dezelfde pagina’s ook in de zijbalk onder „Met mij gedeeld”. Zo’n pagina opent zonder de navigatie van de andere werkruimte: je ziet de pagina en, als het bereik is meegegeven, wat daaronder hangt, verder niets.",
       "p3": "Wat je via een deling bereikt, kun je niet doorgeven. Een gedeelde pagina heeft geen „Delen”-knop: wie hem mag doorgeven, is een vraag voor de werkruimte waar hij vandaan komt."
     },
-    "where": "Accountmenu rechtsboven, „Delingen”, tabblad „Met mij gedeeld”; in de instellingen onder Werkruimte, groep Algemeen, „Delingen”."
+    "where": "Accountmenu rechtsboven, „Delingen”, tabblad „Met mij gedeeld”; in de instellingen links onder Werkruimte, Op eigen pagina, „Delingen”."
   },
   "projekt-archive": {
     "title": "Een project als zip importeren en exporteren",
@@ -1628,7 +1628,7 @@
       "p2": "Niet elke sleutel kan worden overschreven, en dat is opzet: welk model in een werkruimte antwoordt, is een zaak van die werkruimte; hoe lang logs bewaard blijven, is dat niet. Welke sleutels bij welk niveau horen, ligt vast.",
       "p3": "Sommige waarden hebben een limiet die naar beneden doorwerkt: verlaag je voor de installatie het budget per taak, dan gaan alle werkruimtes mee, ook die waar eerder een hogere waarde was ingesteld. Anders zou een limiet geen limiet zijn. Inloggegevens zijn bewust geen instelling en staan nooit in deze lijst."
     },
-    "where": "Beheer, Instellingen, of in de instellingen onder Werkruimte, groep Configuratie."
+    "where": "Beheer, Instellingen, of in de instellingen onder Werkruimte, in de groepen AI, Geheugen en Overige instellingen."
   },
   "nutzerverwaltung": {
     "title": "Accounts en rollen",

@@ -44,14 +44,18 @@
       },
       "ai": {
         "label": "IA",
-        "intro": "En qué condiciones funciona la IA en este espacio de trabajo: con qué clave y bajo qué reglas."
+        "intro": "Todo lo relativo a la IA en este espacio de trabajo en un solo lugar: con qué clave funciona, bajo qué reglas y cómo trabaja."
       },
       "tools": {
         "label": "Herramientas externas",
         "intro": "Aquí conectas servidores MCP externos, por ejemplo la app de Salud. Cada herramienta de un servidor está bloqueada al principio. Solo cuando la revisas y la apruebas, la IA puede usarla. Si el servidor cambia una herramienta más adelante, se bloqueará de nuevo."
       },
+      "memory": {
+        "label": "Memoria",
+        "intro": "Si los agentes guardan su memoria en este espacio de trabajo, y qué recuerdan y durante cuánto tiempo. Si no se especifica un valor propio, se aplica la configuración de toda la instalación."
+      },
       "overrides": {
-        "label": "Configuración",
+        "label": "Otros ajustes",
         "intro": "Si no defines un valor propio, se aplica lo configurado para toda la instalación. Lo que configures aquí solo se aplica a este espacio de trabajo."
       },
       "admin": {
@@ -884,12 +888,15 @@
       "title": "Reglas de IA",
       "description": "Páginas que la IA trata como instrucciones. Se define en las propiedades de cada página."
     },
+    "aiSettings": {
+      "title": "Cómo trabaja la IA aquí",
+      "description": "Modelo, prompt del sistema, presupuesto, herramientas, imágenes y búsqueda. Si no se especifica un valor propio, se aplica la configuración de toda la instalación. Lo que definas aquí solo se aplica a este espacio de trabajo."
+    },
     "more": {
-      "title": "Más secciones",
+      "title": "En su propia página",
       "automations": "Automatizaciones",
       "templates": "Plantillas para PDF",
       "shares": "Uso compartido",
-      "description": "Estas secciones forman parte del espacio de trabajo, pero tienen listas, registros o un editor propio y, por eso, son páginas independientes.",
       "workflows": "Flujos de trabajo",
       "agentProfiles": "Perfiles de agente",
       "evals": "Evals"

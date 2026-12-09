@@ -1013,7 +1013,7 @@
       "p2": "Dafür gehen deine letzten Nachrichten an OpenRouter, sonst nichts: keine Seite, kein Anhang. Antwortet Jev nicht innerhalb von 1,5 Sekunden oder mit einem Fehler, wählt der Lauf wie früher nach Stichwörtern und startet trotzdem. Hat die offene Seite ein Bild oder ein PDF, sind die Anhangwerkzeuge dabei, und was die KI in den letzten Läufen derselben Unterhaltung benutzt hat, bleibt angeboten.",
       "p3": "Welches Verfahren gewählt hat, steht in der Zeitleiste jedes Laufs. Ausschalten kannst du es in den KI-Einstellungen, für die ganze Installation oder nur für einen Arbeitsbereich, und mit Administratorrechten auch über MCP. Das ist keine Berechtigung: was die KI darf, entscheiden weiterhin die Werkzeugschalter und deine eigenen Rechte."
     },
-    "where": "In den Einstellungen unter Arbeitsbereich, Gruppe Konfiguration, Bereich KI: Schalter „Werkzeuge mit Jev auswählen“. Für die ganze Installation unter Verwaltung. Im Lauf: die Zeitleiste im Lauf-Inspektor."
+    "where": "In den Einstellungen unter Arbeitsbereich, Gruppe KI, Abschnitt „Wie die KI hier arbeitet“: Schalter „Werkzeuge mit Jev auswählen“. Für die ganze Installation unter Verwaltung. Im Lauf: die Zeitleiste im Lauf-Inspektor."
   },
   "kompaktierung": {
     "title": "Lange Gespräche laufen weiter",
@@ -1389,7 +1389,7 @@
       "p2": "Das Gedächtnis ist ein eigener Arbeitsbereich, den du in seinen Einstellungen dazu erklärst. Die Trennung ist der Kern: kuratiertes Wissen schreibt ein Mensch, weil es das wert ist, Mitschrieb entsteht automatisch und darf jederzeit aufgeräumt oder weggeworfen werden. Ein automatischer Mitschrieb gehört deshalb nie in den kuratierten Bereich.",
       "p3": "Gespeichert wird eine Verdichtung, nie das rohe Gespräch. Die Notizen sind gewöhnliche Seiten, also lesbar, durchsuchbar, änderbar und löschbar wie alles andere, und was ein Agent darf, entscheidet seine Mitgliedschaft im Arbeitsbereich und nicht sein Token."
     },
-    "where": "Ein Arbeitsbereich wird in den Einstellungen unter Arbeitsbereich, Gruppe Allgemein, zum Gedächtnis erklärt."
+    "where": "Ein Arbeitsbereich wird in den Einstellungen unter Arbeitsbereich, Gruppe Gedächtnis, zum Gedächtnis erklärt."
   },
   "mit-mir-geteilt-in-der-seitenleiste": {
     "title": "Mit mir geteilte Seiten in der Seitenleiste",
@@ -1442,7 +1442,7 @@
       "p2": "Im Kontomenü oben rechts führt „Freigaben“, Reiter „Mit mir geteilt“, auf die Gegenrichtung: Seiten, die jemand dir gegeben hat, über Arbeitsbereiche hinweg. Sie tauchen in keinem Seitenbaum auf, denn du bist dort kein Mitglied; dieselben Seiten stehen deshalb zusätzlich in der Seitenleiste unter „Mit mir geteilt“. Eine solche Seite öffnet sich ohne die Navigation des fremden Arbeitsbereichs: du siehst die Seite und, wenn der Bereich mitgegeben wurde, was darunter hängt, sonst nichts.",
       "p3": "Was du über eine Freigabe erreichst, kannst du nicht weitergeben. Eine geteilte Seite hat keinen „Teilen“-Knopf: wer sie weiterreichen darf, ist eine Frage an den Arbeitsbereich, aus dem sie kommt."
     },
-    "where": "Kontomenü oben rechts, „Freigaben“, Reiter „Mit mir geteilt“; in den Einstellungen unter Arbeitsbereich, Gruppe Allgemein, „Freigaben“."
+    "where": "Kontomenü oben rechts, „Freigaben“, Reiter „Mit mir geteilt“; in den Einstellungen links unter Arbeitsbereich, Auf eigener Seite, „Freigaben“."
   },
   "projekt-archive": {
     "title": "Ein Projekt als ZIP ein- und ausspielen",
@@ -1628,7 +1628,7 @@
       "p2": "Nicht jeder Schlüssel ist überschreibbar, und das ist Absicht: welches Modell in einem Arbeitsbereich antwortet, ist dessen Sache, wie lange Protokolle aufgehoben werden, ist es nicht. Welche Schlüssel welcher Ebene gehören, steht fest.",
       "p3": "Manche Werte haben eine Obergrenze, die nach unten durchwirkt: senkst du für die Installation das Budget pro Lauf, ziehen alle Arbeitsbereiche mit, auch die, die vorher einen höheren Wert eingetragen hatten. Sonst wäre eine Grenze keine. Zugangsdaten sind bewusst keine Einstellung und stehen nie in dieser Liste."
     },
-    "where": "Verwaltung, Einstellungen, oder in den Einstellungen unter Arbeitsbereich, Gruppe Konfiguration."
+    "where": "Verwaltung, Einstellungen, oder in den Einstellungen unter Arbeitsbereich, in den Gruppen KI, Gedächtnis und Weitere Einstellungen."
   },
   "nutzerverwaltung": {
     "title": "Konten und Rollen",

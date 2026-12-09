@@ -476,7 +476,7 @@
       },
       "workspace": {
         "label": "Einstellungen des Arbeitsbereichs",
-        "keywords": "arbeitsbereich workspace einstellungen umbenennen name settings slug gedächtnis memory automationen vorlagen freigaben"
+        "keywords": "arbeitsbereich workspace einstellungen umbenennen name settings slug adresse"
       },
       "members": {
         "label": "Mitglieder verwalten",
@@ -484,15 +484,19 @@
       },
       "ai": {
         "label": "KI-Einstellungen des Arbeitsbereichs",
-        "keywords": "ki schlüssel api key eigener byok openrouter arbeitsbereich workspace regeln regel"
+        "keywords": "ki schlüssel api key eigener byok openrouter arbeitsbereich workspace regeln regel modell systemprompt prompt budget werkzeuge bilder vision recherche web pdf kompaktierung kontext"
       },
       "tools": {
         "label": "Externe MCP-Server und ihre Werkzeuge",
         "keywords": "mcp server extern werkzeuge tools freigeben health anbinden verbindung integration"
       },
+      "memory": {
+        "label": "Gedächtnis-Einstellungen des Arbeitsbereichs",
+        "keywords": "gedächtnis memory agenten erinnern merken notizen fakten postfach nachrichten aufbewahrung konsolidierung recall"
+      },
       "overrides": {
-        "label": "Abweichende Einstellungen des Arbeitsbereichs",
-        "keywords": "einstellungen überschreiben settings arbeitsbereich workspace konfiguration"
+        "label": "Weitere Einstellungen des Arbeitsbereichs",
+        "keywords": "einstellungen überschreiben settings arbeitsbereich workspace konfiguration kalender erinnerung zeitzone verlauf snapshots automationen workflows übersicht render projekte seitengröße"
       },
       "admin": {
         "label": "Verwaltung in den Einstellungen",

@@ -10,23 +10,19 @@ import {
   type WorkspaceSettingKey,
   type WorkspaceSettingsResponse,
 } from '@exocortex/contracts';
-import {
-  Alert,
-  AlertDescription,
-  Badge,
-  Button,
-  LoadingState,
-  Tabs,
-  TabsContent,
-} from '@exocortex/ui';
+import { Alert, AlertDescription, Badge, Button, LoadingState, SectionRule } from '@exocortex/ui';
 
-import { SettingGroupNav } from '@/components/settings/setting-group-nav';
+import { useSettingGroupLabel } from '@/components/settings/setting-copy';
 import { groupOf, SETTING_LIST_CLASS, SettingRow } from '@/components/settings/setting-row';
 import {
   SettingsActionBar,
   UnsavedChangesNotice,
   useUnsavedChangesGuard,
 } from '@/components/settings/unsaved-changes-guard';
+import {
+  type SettingsSectionId,
+  settingsSectionOfGroup,
+} from '@/components/settings-dialog/sections';
 import { useAiModels } from '@/lib/api/ai-queries';
 import { ApiError } from '@/lib/api/client';
 import { messageForCode } from '@/lib/api/error-messages';
@@ -35,16 +31,23 @@ import {
   useWorkspaceSettings,
 } from '@/lib/api/workspace-settings-queries';
 
-/** The workspace form reports refusals as one message, not per field. */
-const NO_INVALID_GROUPS: ReadonlySet<string> = new Set<string>();
+/** The overridable settings `section` of the settings dialog shows. */
+function keysShownIn(
+  stored: WorkspaceSettingsResponse | undefined,
+  section: SettingsSectionId,
+): WorkspaceSettingKey[] {
+  if (stored === undefined) return [];
+  return stored.editableKeys.filter((key) => settingsSectionOfGroup(groupOf(key)) === section);
+}
 
-/** The overridable settings whose draft value differs from the stored one. */
+/** Of `keys`, the ones whose draft value differs from the stored one. */
 function changedOverrides(
   draft: Settings | null,
   stored: WorkspaceSettingsResponse | undefined,
+  keys: readonly WorkspaceSettingKey[],
 ): WorkspaceSettingKey[] {
   if (draft === null || stored === undefined) return [];
-  return stored.editableKeys.filter((key) => draft[key] !== stored.settings[key]);
+  return keys.filter((key) => draft[key] !== stored.settings[key]);
 }
 
 /** What the refusal beside the save button says, given which side refused. */
@@ -64,19 +67,29 @@ function refusalMessage(
  * is this installation configured to do" but "what does this workspace do
  * differently". That is why every row says which of the two it is, and why a
  * row that says nothing is the normal case rather than an empty field.
+ *
+ * It shows the settings of one group of the settings dialog (issue #374):
+ * "KI" holds the assistant's, "Gedächtnis" the memory's, "Weitere
+ * Einstellungen" the rest (`settingsSectionOfGroup`). Inside, a group of
+ * settings is a heading, never a tab: the dialog's own navigation is the
+ * one level of choosing, and a heading that only repeats the dialog group's
+ * name is left out.
  */
 export function WorkspaceSettingsForm({
   workspaceId,
   canEdit,
+  section,
 }: {
   workspaceId: string;
   canEdit: boolean;
+  section: Extract<SettingsSectionId, 'ai' | 'memory' | 'overrides'>;
 }) {
   const query = useWorkspaceSettings(workspaceId);
   const models = useAiModels();
   const update = useUpdateWorkspaceSettings(workspaceId);
   const t = useTranslations('settings.workspaceForm');
   const tForm = useTranslations('settings.form');
+  const groupLabel = useSettingGroupLabel();
 
   const [draft, setDraft] = React.useState<Settings | null>(null);
   const [reset, setReset] = React.useState<WorkspaceSettingKey[]>([]);
@@ -84,10 +97,6 @@ export function WorkspaceSettingsForm({
   // Set when the save was refused before it left the browser. The API's own
   // rejection is reported through `update.error` instead.
   const [invalid, setInvalid] = React.useState(false);
-  // Which group of rows is on screen. Over forty rows in one column is a
-  // scroll no one reads to the end of; the draft lives above this, so
-  // switching groups never loses an edit and one save covers all of them.
-  const [group, setGroup] = React.useState<string | null>(null);
 
   // Same pattern as the admin form: seed the draft during render, once, rather
   // than from an effect.
@@ -96,7 +105,8 @@ export function WorkspaceSettingsForm({
   // Counted before the loading branch, because the guard is a hook and a hook
   // cannot sit after a return. A queued reset counts as a change: it is an
   // edit that has not been sent either.
-  const changedKeys = changedOverrides(draft, query.data);
+  const shownKeys = keysShownIn(query.data, section);
+  const changedKeys = changedOverrides(draft, query.data, shownKeys);
   const guardDialog = useUnsavedChangesGuard(changedKeys.length + reset.length);
 
   if (query.isPending || query.data === undefined || draft === null) {
@@ -106,23 +116,17 @@ export function WorkspaceSettingsForm({
   const data: WorkspaceSettingsResponse = query.data;
   const current: Settings = draft;
   const overridden = new Set<string>(data.overriddenKeys);
-  const editable = data.editableKeys;
 
   const changed = changedKeys;
   const dirty = changed.length > 0 || reset.length > 0;
 
   const groups = new Map<string, WorkspaceSettingKey[]>();
-  for (const key of editable) {
+  for (const key of shownKeys) {
     const list = groups.get(groupOf(key)) ?? [];
     list.push(key);
     groups.set(groupOf(key), list);
   }
-
-  const groupNames = [...groups.keys()];
-  const activeGroup = group !== null && groups.has(group) ? group : (groupNames[0] ?? '');
-  // A pending edit in a group that is not on screen is invisible otherwise, and
-  // the save button below covers every group at once.
-  const pending = new Set([...changed, ...reset].map((key) => groupOf(key)));
+  const headed = groups.size > 1;
 
   function updateField(key: WorkspaceSettingKey, value: Settings[SettingKey]): void {
     setDraft((previous) =>
@@ -185,26 +189,23 @@ export function WorkspaceSettingsForm({
 
   return (
     <div className="flex flex-col gap-6">
-      {/* The groups above the rows rather than beside them: the form lives in
-          the settings dialog (issue #279), whose own navigation already takes
-          the left edge, and a second column there leaves the rows too narrow
-          for a label and a field side by side. */}
-      <Tabs
-        value={activeGroup}
-        onValueChange={(next) => setGroup(typeof next === 'string' ? next : null)}
-        className="flex flex-col gap-6"
+      <fieldset
+        disabled={!canEdit || update.isPending}
+        className="flex min-w-0 flex-col gap-8 border-0 p-0"
       >
-        <SettingGroupNav
-          layout="above"
-          groups={groupNames}
-          pending={pending}
-          invalid={NO_INVALID_GROUPS}
-          testIdPrefix="workspace-setting-group"
-        />
-
-        <fieldset disabled={!canEdit || update.isPending} className="min-w-0 flex-1 border-0 p-0">
-          {[...groups.entries()].map(([name, keys]) => (
-            <TabsContent key={name} value={name} className={SETTING_LIST_CLASS}>
+        {[...groups.entries()].map(([name, keys]) => (
+          <section
+            key={name}
+            className="flex flex-col gap-3"
+            aria-labelledby={headed ? `workspace-setting-group-${name}-heading` : undefined}
+            data-testid={`workspace-setting-group-${name}`}
+          >
+            {headed ? (
+              <SectionRule as="h3" id={`workspace-setting-group-${name}-heading`}>
+                {groupLabel(name)}
+              </SectionRule>
+            ) : null}
+            <div className={SETTING_LIST_CLASS}>
               {keys.map((key) => (
                 <div key={key} className="flex flex-col gap-1 max-sm:py-4">
                   <SettingRow
@@ -236,10 +237,10 @@ export function WorkspaceSettingsForm({
                   </div>
                 </div>
               ))}
-            </TabsContent>
-          ))}
-        </fieldset>
-      </Tabs>
+            </div>
+          </section>
+        ))}
+      </fieldset>
 
       {saved ? (
         <Alert data-testid="workspace-settings-saved">

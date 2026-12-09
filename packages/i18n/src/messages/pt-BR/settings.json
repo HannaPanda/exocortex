@@ -44,14 +44,18 @@
       },
       "ai": {
         "label": "IA",
-        "intro": "Sob quais condições a IA opera neste espaço de trabalho: com qual chave e sob quais regras."
+        "intro": "Tudo sobre a IA neste espaço de trabalho em um só lugar: com qual chave ela funciona, sob quais regras e como ela trabalha."
       },
       "tools": {
         "label": "Ferramentas externas",
         "intro": "Aqui você conecta servidores MCP externos, como o app Saúde. Cada ferramenta de um servidor fica bloqueada no início. A IA só pode usá-la depois que você a avaliar e aprovar. Se o servidor alterar uma ferramenta mais tarde, ela será bloqueada novamente."
       },
+      "memory": {
+        "label": "Memória",
+        "intro": "Se os agentes guardam sua memória neste espaço de trabalho e o que eles lembram por quanto tempo. Sem um valor próprio, vale o que estiver configurado para toda a instalação."
+      },
       "overrides": {
-        "label": "Configuração",
+        "label": "Outras configurações",
         "intro": "Sem um valor próprio, aplica-se o que estiver configurado para toda a instalação. O que você definir aqui vale apenas para este espaço de trabalho."
       },
       "admin": {
@@ -884,12 +888,15 @@
       "title": "Regras de IA",
       "description": "Páginas que a IA trata como instrução. Isso é definido nas propriedades de cada página."
     },
+    "aiSettings": {
+      "title": "Como a IA trabalha aqui",
+      "description": "Modelo, prompt do sistema, orçamento, ferramentas, imagens e pesquisa. Sem um valor próprio, vale o que estiver configurado para toda a instalação. O que você definir aqui vale apenas neste espaço de trabalho."
+    },
     "more": {
-      "title": "Outras seções",
+      "title": "Em página própria",
       "automations": "Automações",
       "templates": "Modelos para PDF",
       "shares": "Compartilhamentos",
-      "description": "Estas áreas pertencem ao espaço de trabalho, mas possuem listas, registros ou um editor próprio e, por isso, são páginas separadas.",
       "workflows": "Fluxos de trabalho",
       "agentProfiles": "Perfis de agente",
       "evals": "Evals"

@@ -476,7 +476,7 @@
       },
       "workspace": {
         "label": "Impostazioni dell’area di lavoro",
-        "keywords": "area di lavoro workspace impostazioni rinomina nome settings slug memoria memory automazioni modelli condivisioni"
+        "keywords": "area di lavoro workspace impostazioni rinominare nome settings slug indirizzo"
       },
       "members": {
         "label": "Gestisci membri",
@@ -484,15 +484,19 @@
       },
       "ai": {
         "label": "Impostazioni IA dell’area di lavoro",
-        "keywords": "ia chiave api key propria byok openrouter area di lavoro workspace regole regola"
+        "keywords": "ia chiave api key propria byok openrouter area di lavoro workspace regole regola modello prompt di sistema prompt budget strumenti immagini visione ricerca web pdf compattazione contesto"
       },
       "tools": {
         "label": "Server MCP esterni e relativi strumenti",
         "keywords": "mcp server esterni strumenti tools approva health collega connessione integrazione"
       },
+      "memory": {
+        "label": "Impostazioni della memoria dell’area di lavoro",
+        "keywords": "memoria memory agenti ricordare annotare note fatti posta in arrivo messaggi conservazione consolidamento recall"
+      },
       "overrides": {
-        "label": "Impostazioni personalizzate dell’area di lavoro",
-        "keywords": "impostazioni sovrascrivi settings area di lavoro workspace configurazione"
+        "label": "Altre impostazioni dell’area di lavoro",
+        "keywords": "impostazioni sovrascrivere settings area di lavoro workspace configurazione calendario promemoria fuso orario cronologia snapshot automazioni workflow panoramica render progetti dimensione pagina"
       },
       "admin": {
         "label": "Amministrazione nelle impostazioni",

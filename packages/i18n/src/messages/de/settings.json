@@ -44,14 +44,18 @@
       },
       "ai": {
         "label": "KI",
-        "intro": "Unter welchen Bedingungen die KI in diesem Arbeitsbereich läuft: mit welchem Schlüssel und nach welchen Regeln."
+        "intro": "Alles zur KI in diesem Arbeitsbereich an einer Stelle: mit welchem Schlüssel sie läuft, nach welchen Regeln und wie sie arbeitet."
       },
       "tools": {
         "label": "Externe Werkzeuge",
         "intro": "Hier bindest du fremde MCP-Server an, zum Beispiel die Health-App. Jedes Werkzeug eines Servers ist zuerst gesperrt. Erst wenn du es dir angesehen und freigegeben hast, darf die KI es benutzen. Ändert der Server ein Werkzeug später, ist es wieder gesperrt."
       },
+      "memory": {
+        "label": "Gedächtnis",
+        "intro": "Ob Agenten in diesem Arbeitsbereich ihr Gedächtnis ablegen, und was sie sich wie lange merken. Ohne eigenen Wert gilt, was für die ganze Installation eingestellt ist."
+      },
       "overrides": {
-        "label": "Konfiguration",
+        "label": "Weitere Einstellungen",
         "intro": "Ohne eigenen Wert gilt hier, was für die ganze Installation eingestellt ist. Was du hier setzt, gilt nur in diesem Arbeitsbereich."
       },
       "admin": {
@@ -884,12 +888,15 @@
       "title": "KI-Regeln",
       "description": "Seiten, die die KI als Anweisung behandelt. Gesetzt wird das in den Eigenschaften der jeweiligen Seite."
     },
+    "aiSettings": {
+      "title": "Wie die KI hier arbeitet",
+      "description": "Modell, Systemprompt, Budget, Werkzeuge, Bilder und Recherche. Ohne eigenen Wert gilt, was für die ganze Installation eingestellt ist. Was du hier setzt, gilt nur in diesem Arbeitsbereich."
+    },
     "more": {
-      "title": "Weitere Bereiche",
+      "title": "Auf eigener Seite",
       "automations": "Automationen",
       "templates": "Vorlagen für PDF",
       "shares": "Freigaben",
-      "description": "Diese Bereiche gehören zum Arbeitsbereich, haben aber Listen, Protokolle oder einen eigenen Editor und sind deshalb eigene Seiten.",
       "workflows": "Workflows",
       "agentProfiles": "Agentenprofile",
       "evals": "Evals"

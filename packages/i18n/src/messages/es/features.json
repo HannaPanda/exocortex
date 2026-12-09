@@ -1013,7 +1013,7 @@
       "p2": "Para ello, tus últimos mensajes se envían a OpenRouter y nada más: ni páginas ni archivos adjuntos. Si Jev no responde en 1,5 segundos o da un error, la ejecución seleccionará las herramientas por palabras clave como antes y se iniciará igualmente. Si la página abierta contiene una imagen o un PDF, se incluirán las herramientas de adjuntos, y todo lo que la IA haya usado en las últimas ejecuciones de la misma conversación se seguirá ofreciendo.",
       "p3": "Qué método se ha elegido figura en el cronograma de cada ejecución. Puedes desactivarlo en los ajustes de IA, para toda la instalación o solo para un espacio de trabajo, y con permisos de administración también a través de MCP. Esto no es un permiso: lo que la IA puede hacer sigue dependiendo de los selectores de herramientas y de tus propios derechos."
     },
-    "where": "En los ajustes dentro de Espacio de trabajo, grupo Configuración, sección IA: interruptor «Seleccionar herramientas con Jev». Para toda la instalación, en Administración. En la ejecución: la línea de tiempo en el inspector de ejecución."
+    "where": "En los ajustes, en Espacio de trabajo, grupo IA, sección «Cómo trabaja la IA aquí»: interruptor «Seleccionar herramientas con Jev». Para toda la instalación, en Administración. Durante la ejecución: la línea de tiempo en el inspector de ejecución."
   },
   "kompaktierung": {
     "title": "Las conversaciones largas siguen adelante",
@@ -1389,7 +1389,7 @@
       "p2": "La memoria es un espacio de trabajo propio que designas como tal en su configuración. Esta separación es la clave: el conocimiento seleccionado lo escribe una persona porque merece la pena; los apuntes se generan automáticamente y pueden limpiarse o descartarse en cualquier momento. Por eso, unos apuntes automáticos nunca deben mezclarse con el área seleccionada.",
       "p3": "Solo se almacena una síntesis, nunca la conversación en bruto. Las notas son páginas comunes: se pueden leer, buscar, editar y eliminar como cualquier otra cosa, y lo que un agente puede hacer depende de su pertenencia al espacio de trabajo, no de su token."
     },
-    "where": "Un espacio de trabajo se define como memoria en los ajustes, en Espacio de trabajo, grupo General."
+    "where": "Un espacio de trabajo se define como memoria en los ajustes, en Espacio de trabajo, grupo Memoria."
   },
   "mit-mir-geteilt-in-der-seitenleiste": {
     "title": "Páginas compartidas conmigo en la barra lateral",
@@ -1442,7 +1442,7 @@
       "p2": "En el menú de la cuenta, arriba a la derecha, «Uso compartido», pestaña «Compartido conmigo», muestra la otra dirección: páginas que alguien ha compartido contigo, a través de diferentes espacios de trabajo. No aparecen en ningún árbol de páginas porque no eres miembro de ellos; por eso, esas mismas páginas se muestran también en la barra lateral bajo «Compartido conmigo». Dicha página se abre sin la navegación del espacio de trabajo ajeno: ves la página y, si se incluyó el ámbito correspondiente, lo que dependa de ella; nada más.",
       "p3": "Lo que alcanzas mediante un uso compartido no lo puedes volver a compartir. Una página compartida no tiene botón «Compartir»: quién puede reenviarla es una cuestión que corresponde al espacio de trabajo de donde procede."
     },
-    "where": "Menú de cuenta arriba a la derecha, «Uso compartido», pestaña «Compartido conmigo»; en los ajustes, en Espacio de trabajo, grupo General, «Uso compartido»."
+    "where": "Menú de la cuenta arriba a la derecha, «Compartido», pestaña «Compartido conmigo»; en los ajustes a la izquierda en Espacio de trabajo, En página propia, «Compartido»."
   },
   "projekt-archive": {
     "title": "Importar y exportar un proyecto como ZIP",
@@ -1628,7 +1628,7 @@
       "p2": "No todas las claves admiten excepciones, y es deliberado: qué modelo responde en un espacio de trabajo es asunto suyo, pero cuánto tiempo se conservan los registros no lo es. El nivel al que pertenece cada clave está estrictamente definido.",
       "p3": "Ciertos valores cuentan con un tope que restringe los niveles inferiores: si reduces el presupuesto por ejecución para la instalación, todos los espacios de trabajo se adaptan, incluso los que tenían fijado un valor más alto. De lo contrario, un límite no sería tal. Las credenciales de acceso no se consideran ajustes y nunca figuran en esta lista."
     },
-    "where": "Administración, Ajustes, o en los ajustes, en Espacio de trabajo, grupo Configuración."
+    "where": "Administración, Ajustes, o en los ajustes, en Espacio de trabajo, en los grupos IA, Memoria y Más ajustes."
   },
   "nutzerverwaltung": {
     "title": "Cuentas y roles",

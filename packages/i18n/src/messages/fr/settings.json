@@ -44,14 +44,18 @@
       },
       "ai": {
         "label": "IA",
-        "intro": "Les conditions dans lesquelles l’IA fonctionne dans cet espace de travail : avec quelle clé et selon quelles règles."
+        "intro": "Tout sur l’IA dans cet espace de travail au même endroit : avec quelle clé elle tourne, selon quelles règles et comment elle fonctionne."
       },
       "tools": {
         "label": "Outils externes",
         "intro": "Connecte ici des serveurs MCP tiers, comme l’application Santé. Chaque outil d’un serveur est d’abord bloqué. L’IA ne peut l’utiliser qu’une fois que tu l’as examiné et approuvé. Si le serveur modifie un outil par la suite, celui-ci est de nouveau bloqué."
       },
+      "memory": {
+        "label": "Mémoire",
+        "intro": "Détermine si les agents enregistrent leur mémoire dans cet espace de travail, et ce dont ils se souviennent ainsi que la durée. Sans valeur personnalisée, la configuration globale de l’installation s’applique."
+      },
       "overrides": {
-        "label": "Configuration",
+        "label": "Autres paramètres",
         "intro": "Sans valeur définie ici, la configuration globale de l’installation s’applique. Ce que tu définis ici ne s’applique qu’à cet espace de travail."
       },
       "admin": {
@@ -884,12 +888,15 @@
       "title": "Règles de l’IA",
       "description": "Pages que l’IA traite comme des instructions. Cela se définit dans les propriétés de chaque page."
     },
+    "aiSettings": {
+      "title": "Comment l’IA fonctionne ici",
+      "description": "Modèle, prompt système, budget, outils, images et recherche. Sans valeur personnalisée, la configuration globale de l’installation s’applique. Ce que tu définis ici ne s’applique qu’à cet espace de travail."
+    },
     "more": {
-      "title": "Autres rubriques",
+      "title": "Sur une page dédiée",
       "automations": "Automatisations",
       "templates": "Modèles pour PDF",
       "shares": "Partages",
-      "description": "Ces sections font partie de l’espace de travail, mais possèdent des listes, des journaux ou leur propre éditeur et constituent donc des pages distinctes.",
       "workflows": "Workflows",
       "agentProfiles": "Profils d’agents",
       "evals": "Evals"

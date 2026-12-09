@@ -44,14 +44,18 @@
       },
       "ai": {
         "label": "AI",
-        "intro": "Onder welke voorwaarden de AI in deze werkruimte draait: met welke sleutel en volgens welke regels."
+        "intro": "Alles over de AI in deze werkruimte op één plek: met welke sleutel hij draait, volgens welke regels en hoe hij werkt."
       },
       "tools": {
         "label": "Externe tools",
         "intro": "Hier koppel je externe MCP-servers, zoals de Gezondheid-app. Elke tool van een server is eerst geblokkeerd. Pas wanneer je deze hebt bekeken en goedgekeurd, mag de AI hem gebruiken. Wijzigt de server later een tool, dan wordt deze weer geblokkeerd."
       },
+      "memory": {
+        "label": "Geheugen",
+        "intro": "Of agenten in deze werkruimte hun geheugen opslaan, en wat ze hoelang onthouden. Zonder eigen waarde geldt wat er voor de hele installatie is ingesteld."
+      },
       "overrides": {
-        "label": "Configuratie",
+        "label": "Overige instellingen",
         "intro": "Zonder eigen waarde geldt hier wat voor de hele installatie is ingesteld. Wat je hier instelt, geldt alleen in deze werkruimte."
       },
       "admin": {
@@ -884,12 +888,15 @@
       "title": "AI-regels",
       "description": "Pagina’s die de AI als instructie behandelt. Dit wordt ingesteld in de eigenschappen van de betreffende pagina."
     },
+    "aiSettings": {
+      "title": "Hoe de AI hier werkt",
+      "description": "Model, systeemprompt, budget, tools, afbeeldingen en research. Zonder eigen waarde geldt wat er voor de hele installatie is ingesteld. Wat je hier instelt, geldt alleen in deze werkruimte."
+    },
     "more": {
-      "title": "Meer onderdelen",
+      "title": "Op aparte pagina",
       "automations": "Automatiseringen",
       "templates": "Sjablonen voor pdf",
       "shares": "Delingen",
-      "description": "Deze onderdelen horen bij de werkruimte, maar hebben lijsten, logboeken of een eigen editor en zijn daarom eigen pagina’s.",
       "workflows": "Workflows",
       "agentProfiles": "Agentprofielen",
       "evals": "Evals"

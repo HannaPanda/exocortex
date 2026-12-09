@@ -6,6 +6,7 @@ import {
   SETTINGS_SECTIONS,
   settingsAddress,
   settingsRequestOf,
+  settingsSectionOfGroup,
   workspaceSettingsRedirect,
 } from './sections';
 
@@ -94,5 +95,15 @@ describe('sectionReaches', () => {
     expect(sectionReaches('workspaceMember', { admin: true, workspaceRole: null })).toBe(false);
     expect(sectionReaches('admin', member)).toBe(false);
     expect(sectionReaches('admin', { ...member, admin: true })).toBe(true);
+  });
+});
+
+describe('settingsSectionOfGroup', () => {
+  it('puts every group of workspace settings in exactly one dialog group (issue #374)', () => {
+    expect(settingsSectionOfGroup('ai')).toBe('ai');
+    expect(settingsSectionOfGroup('memory')).toBe('memory');
+    expect(settingsSectionOfGroup('calendar')).toBe('overrides');
+    // A group nobody placed yet still has a place.
+    expect(settingsSectionOfGroup('somethingNew')).toBe('overrides');
   });
 });

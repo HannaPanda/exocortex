@@ -1013,7 +1013,7 @@
       "p2": "W tym celu twoje ostatnie wiadomości trafiają do OpenRouter i nic więcej: żadna strona, żaden załącznik. Jeśli Jev nie odpowie w ciągu 1,5 sekundy lub zwróci błąd, przebieg wybiera narzędzia na podstawie słów kluczowych tak jak wcześniej i mimo to startuje. Jeśli otwarta strona zawiera obraz lub plik PDF, dołączane są narzędzia do obsługi załączników, a to, z czego sztuczna inteligencja korzystała w ostatnich przebiegach tej samej rozmowy, pozostaje dostępne.",
       "p3": "Informacja o tym, która metoda dokonała wyboru, znajduje się na osi czasu każdego przebiegu. Możesz ją wyłączyć w ustawieniach AI – dla całej instalacji lub tylko dla jednego obszaru roboczego, a z uprawnieniami administratora także przez MCP. To nie jest uprawnienie: o tym, co może robić AI, nadal decydują przełączniki narzędzi i twoje własne uprawnienia."
     },
-    "where": "W ustawieniach w sekcji Obszar roboczy, grupa Konfiguracja, obszar AI: przełącznik „Wybieraj narzędzia za pomocą Jev”. Dla całej instalacji w sekcji Administracja. Podczas uruchomienia: oś czasu w inspektorze uruchomień."
+    "where": "W ustawieniach w sekcji Obszar roboczy, grupa AI, podsekcja „Jak AI tutaj pracuje”: przełącznik „Wybieraj narzędzia za pomocą Jev”. Dla całej instalacji w sekcji Administracja. W trakcie przebiegu: oś czasu w inspektorze przebiegu."
   },
   "kompaktierung": {
     "title": "Długie rozmowy toczą się dalej",
@@ -1389,7 +1389,7 @@
       "p2": "Pamięć to osobny obszar roboczy, który wyznaczasz w jego ustawieniach. Ten podział to sedno: uporządkowaną wiedzę tworzy człowiek, bo jest tego warta, natomiast notatki powstają automatycznie i można je w każdej chwili uporządkować lub wyrzucić. Automatyczne notatki nigdy nie powinny trafiać do uporządkowanej części.",
       "p3": "Zapisywane jest tylko podsumowanie, nigdy surowy zapis rozmowy. Notatki to zwykłe strony – można je czytać, przeszukiwać, zmieniać i usuwać jak wszystko inne, a o uprawnieniach agenta decyduje jego członkostwo w obszarze roboczym, a nie token."
     },
-    "where": "Obszar roboczy oznacza się jako pamięć w ustawieniach w sekcji Obszar roboczy, w grupie Ogólne."
+    "where": "Obszar roboczy można oznaczyć jako pamięć w ustawieniach w sekcji Obszar roboczy, grupa Pamięć."
   },
   "mit-mir-geteilt-in-der-seitenleiste": {
     "title": "Strony udostępnione dla mnie na pasku bocznym",
@@ -1442,7 +1442,7 @@
       "p2": "W menu konta w prawym górnym rogu opcja „Udostępnienia”, zakładka „Udostępnione dla mnie”, prowadzi w drugą stronę: do stron, które ktoś ci udostępnił, ze wszystkich obszarów roboczych. Nie pojawiają się one w żadnym drzewie stron, ponieważ nie należysz do tamtych obszarów; te same strony znajdują się dlatego dodatkowo na pasku bocznym w sekcji „Udostępnione dla mnie”. Taka strona otwiera się bez nawigacji obcego obszaru roboczego: widzisz stronę i – jeśli udostępniono całą gałąź – to, co znajduje się pod nią, nic więcej.",
       "p3": "Tego, do czego uzyskujesz dostęp przez udostępnienie, nie możesz przekazywać dalej. Udostępniona strona nie ma przycisku „Udostępnij”: to, kto może podawać ją dalej, zależy wyłącznie od obszaru roboczego, z którego pochodzi."
     },
-    "where": "Menu konta w prawym górnym rogu, „Udostępnienia”, zakładka „Udostępnione dla mnie”; w ustawieniach w sekcji Obszar roboczy, w grupie Ogólne, „Udostępnienia”."
+    "where": "Menu konta w prawym górnym rogu, „Udostępnienia”, zakładka „Udostępnione dla mnie”; w ustawieniach po lewej stronie w sekcji Obszar roboczy, Na osobnej stronie, „Udostępnienia”."
   },
   "projekt-archive": {
     "title": "Import i eksport projektu jako ZIP",
@@ -1628,7 +1628,7 @@
       "p2": "Nie każdy klucz można nadpisać i jest to zamierzone: to, jaki model odpowiada w obszarze roboczym, jest jego sprawą, ale to, jak długo przechowywane są logi – już nie. Przypisanie kluczy do poszczególnych poziomów jest stałe.",
       "p3": "Niektóre wartości mają górny limit, który działa kaskadowo w dół: jeśli obniżysz budżet na przebieg dla instalacji, zmieni się on we wszystkich obszarach roboczych, nawet w tych z wcześniej ustawioną wyższą wartością. Inaczej limit nie byłby limitem. Dane logowania celowo nie są ustawieniem i nigdy nie pojawiają się na tej liście."
     },
-    "where": "Administracja, Ustawienia lub w ustawieniach w sekcji Obszar roboczy, w grupie Konfiguracja."
+    "where": "Administracja, Ustawienia lub w ustawieniach w sekcji Obszar roboczy, w grupach AI, Pamięć i Dodatkowe ustawienia."
   },
   "nutzerverwaltung": {
     "title": "Konta i role",

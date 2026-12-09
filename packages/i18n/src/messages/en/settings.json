@@ -44,14 +44,18 @@
       },
       "ai": {
         "label": "AI",
-        "intro": "Under what conditions AI runs in this workspace: with which key and according to which rules."
+        "intro": "Everything about AI in this workspace in one place: which key it runs on, following which rules, and how it works."
       },
       "tools": {
         "label": "External tools",
         "intro": "Connect external MCP servers here, such as the Health app. Every tool from a server is initially locked. Only once you have reviewed and approved it can the AI use it. If the server changes a tool later, it is locked again."
       },
+      "memory": {
+        "label": "Memory",
+        "intro": "Whether agents store their memory in this workspace, and what they remember for how long. Without a custom value, the deployment-wide setting applies."
+      },
       "overrides": {
-        "label": "Configuration",
+        "label": "Additional settings",
         "intro": "Without a custom value, the setting for the entire installation applies here. Whatever you set here applies only to this workspace."
       },
       "admin": {
@@ -884,12 +888,15 @@
       "title": "AI rules",
       "description": "Pages that the AI treats as instructions. This is set in the properties of each page."
     },
+    "aiSettings": {
+      "title": "How AI works here",
+      "description": "Model, system prompt, budget, tools, images, and web search. Without a custom value, the deployment-wide setting applies. What you set here only applies to this workspace."
+    },
     "more": {
-      "title": "More sections",
+      "title": "On its own page",
       "automations": "Automations",
       "templates": "Templates for PDF",
       "shares": "Shares",
-      "description": "These sections belong to the workspace, but have lists, logs, or their own editor and are therefore separate pages.",
       "workflows": "Workflows",
       "agentProfiles": "Agent profiles",
       "evals": "Evals"

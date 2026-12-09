@@ -1,6 +1,6 @@
 'use client';
 
-import { SearchIcon } from 'lucide-react';
+import { ArrowUpRightIcon, SearchIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
@@ -15,6 +15,7 @@ import { type SettingsEntry } from './settings-entries';
 import { searchSettings, type SettingsSearchHit } from './settings-search';
 import { type DialogSearchDoc, useSettingsSearchDocs } from './settings-search-docs';
 import { SettingsWorkspacePicker } from './use-settings-workspace';
+import { WORKSPACE_PAGES } from './workspace-pages';
 
 const ITEM_CLASS = cn(
   'flex min-h-8 items-center gap-2 rounded-md px-2 py-1.5 text-sm',
@@ -138,6 +139,9 @@ export function SettingsNav({
                   </li>
                 ))}
               </ul>
+              {area === 'workspace' && workspaceId !== null ? (
+                <WorkspacePageLinks workspaceId={workspaceId} onOpenPage={onOpenPage} />
+              ) : null}
             </div>
           ))
         )}
@@ -202,6 +206,59 @@ function SearchResults({
         );
       })}
     </ul>
+  );
+}
+
+/**
+ * The workspace's areas that are pages of their own, under its groups
+ * (issue #374): one level, where somebody looking for "Automationen" in the
+ * settings looks, and marked with an arrow because they leave the dialog.
+ * An ordinary click goes through the dialog, so an unsaved edit is asked
+ * about first; a middle click opens the page beside it.
+ */
+function WorkspacePageLinks({
+  workspaceId,
+  onOpenPage,
+}: {
+  workspaceId: string;
+  onOpenPage: (href: string) => void;
+}) {
+  const t = useTranslations('settings.workspace.more');
+  return (
+    <div className="mt-2">
+      <p
+        id="settings-nav-workspace-pages"
+        className="px-2 pt-1 pb-0.5 text-xs text-muted-foreground"
+      >
+        {t('title')}
+      </p>
+      <ul aria-labelledby="settings-nav-workspace-pages" className="flex flex-col gap-0.5">
+        {WORKSPACE_PAGES.map((page) => {
+          const target = `/arbeitsbereich/${encodeURIComponent(workspaceId)}/${page.path}`;
+          return (
+            <li key={page.key}>
+              <Link
+                href={target}
+                data-testid={page.testId ?? `settings-nav-page-${page.key}`}
+                onClick={(event) => {
+                  if (!isPlainClick(event)) return;
+                  event.preventDefault();
+                  onOpenPage(target);
+                }}
+                className={cn(
+                  ITEM_CLASS,
+                  'text-muted-foreground hover:bg-accent hover:text-foreground',
+                )}
+              >
+                <page.icon className="size-4 shrink-0" aria-hidden />
+                <span className="min-w-0 flex-1 truncate">{t(page.key)}</span>
+                <ArrowUpRightIcon className="size-3.5 shrink-0" aria-hidden />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 

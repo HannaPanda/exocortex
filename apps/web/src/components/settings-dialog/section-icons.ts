@@ -1,5 +1,6 @@
 import {
   BellIcon,
+  BrainIcon,
   EyeIcon,
   KeyIcon,
   LanguagesIcon,
@@ -28,6 +29,7 @@ export const SETTINGS_SECTION_ICONS: Record<SettingsSectionId, LucideIcon> = {
   members: UsersIcon,
   ai: SparklesIcon,
   tools: PlugIcon,
+  memory: BrainIcon,
   overrides: SlidersHorizontalIcon,
   admin: ShieldIcon,
 };

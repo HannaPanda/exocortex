@@ -1013,7 +1013,7 @@
       "p2": "Para isso, suas últimas mensagens são enviadas ao OpenRouter e nada mais: nenhuma página, nenhum anexo. Se Jev não responder dentro de 1,5 segundo ou retornar um erro, a execução fará a seleção por palavras-chave como antes e iniciará mesmo assim. Se a página aberta tiver uma imagem ou um PDF, as ferramentas de anexo são incluídas, e o que a IA usou nas últimas execuções da mesma conversa continua disponível.",
       "p3": "Qual método fez a escolha aparece na linha do tempo de cada execução. Você pode desativá-lo nas configurações de IA, para toda a instalação ou apenas para um espaço de trabalho, e com privilégios de administrador também via MCP. Isso não é uma permissão: o que a IA pode fazer continua sendo decidido pelos seletores de ferramentas e pelas suas próprias permissões."
     },
-    "where": "Nas configurações em espaço de trabalho, grupo Configuração, seção IA: opção “Selecionar ferramentas com Jev”. Para toda a instalação em administração. Na execução: a linha do tempo no inspetor de execução."
+    "where": "Nas configurações em Espaço de trabalho, grupo IA, seção „Como a IA trabalha aqui“: opção „Selecionar ferramentas com Jev“. Para toda a instalação em Administração. Durante a execução: a linha do tempo no inspetor de execução."
   },
   "kompaktierung": {
     "title": "Conversas longas continuam funcionando",
@@ -1389,7 +1389,7 @@
       "p2": "A memória é um espaço de trabalho próprio que você define como tal nas configurações dele. A separação é a chave: o conhecimento curado é escrito por pessoas porque vale a pena; registros de sessão surgem automaticamente e podem ser limpos ou descartados a qualquer momento. Por isso, um registro automático nunca deve ir para a área curada.",
       "p3": "O que fica salvo é uma síntese, nunca a conversa bruta. As notas são páginas normais, ou seja, legíveis, pesquisáveis, editáveis e excluíveis como qualquer outra coisa, e o que um agente pode fazer depende de sua participação no espaço de trabalho, não de seu token."
     },
-    "where": "Um espaço de trabalho é definido como memória nas configurações em Espaço de trabalho, grupo Geral."
+    "where": "Um espaço de trabalho é definido como memória nas configurações em Espaço de trabalho, grupo Memória."
   },
   "mit-mir-geteilt-in-der-seitenleiste": {
     "title": "Páginas compartilhadas comigo na barra lateral",
@@ -1442,7 +1442,7 @@
       "p2": "No menu da conta, no canto superior direito, a opção „Compartilhamentos”, na aba „Compartilhadas comigo”, mostra o caminho inverso: páginas que alguém deu a você, em diferentes espaços de trabalho. Elas não aparecem em nenhuma árvore de páginas, pois você não é membro de lá; por isso, as mesmas páginas também ficam na barra lateral em „Compartilhadas comigo”. Uma página dessas se abre sem a navegação do outro espaço de trabalho: você vê a página e, se o espaço correspondente tiver sido incluído, o que estiver subordinado a ela, nada mais.",
       "p3": "Você não pode repassar o que acessa por meio de um compartilhamento. Uma página compartilhada não tem botão „Compartilhar“: quem pode repassá-la é uma decisão do espaço de trabalho de onde ela veio."
     },
-    "where": "Menu da conta no canto superior direito, „Compartilhamentos“, aba „Compartilhado comigo“; nas configurações em Espaço de trabalho, grupo Geral, „Compartilhamentos“."
+    "where": "Menu da conta no canto superior direito, “Compartilhamentos”, aba “Compartilhado comigo”; nas configurações à esquerda em Espaço de trabalho, Na própria página, “Compartilhamentos”."
   },
   "projekt-archive": {
     "title": "Importar e exportar um projeto como ZIP",
@@ -1628,7 +1628,7 @@
       "p2": "Nem toda chave pode ser substituída, e isso é intencional: qual modelo responde em um espaço de trabalho é assunto dele; por quanto tempo os logs são mantidos, não é. A qual nível cada chave pertence já está predefinido.",
       "p3": "Certos valores têm um limite superior que se aplica para baixo: se você reduzir o orçamento por execução na instalação, todos os espaços de trabalho acompanham, até mesmo aqueles que antes tinham um valor maior configurado. Do contrário, um limite não seria um limite. Dados de acesso deliberadamente não são uma configuração e nunca aparecem nessa lista."
     },
-    "where": "Administração, Configurações, ou nas configurações em Espaço de trabalho, grupo Configuração."
+    "where": "Administração, Configurações, ou nas configurações em Espaço de trabalho, nos grupos IA, Memória e Mais configurações."
   },
   "nutzerverwaltung": {
     "title": "Contas e funções",

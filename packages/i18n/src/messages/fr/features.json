@@ -1013,7 +1013,7 @@
       "p2": "Pour cela, seuls tes derniers messages sont envoyés à OpenRouter, rien d’autre : aucune page, aucune pièce jointe. Si Jev ne répond pas dans un délai de 1,5 seconde ou renvoie une erreur, l’exécution sélectionne les outils par mots-clés comme auparavant et se lance quand même. Si la page ouverte contient une image ou un PDF, les outils pour pièces jointes sont inclus, et ce que l’IA a utilisé lors des dernières exécutions de la même conversation reste proposé.",
       "p3": "La méthode choisie est indiquée dans la chronologie de chaque exécution. Tu peux la désactiver dans les paramètres d’IA, pour toute l’installation ou seulement pour un espace de travail, et avec des droits d’administrateur également via MCP. Il ne s’agit pas d’une autorisation : ce que l’IA a le droit de faire reste déterminé par les commutateurs d’outils et tes propres autorisations."
     },
-    "where": "Dans les paramètres sous Espace de travail, groupe Configuration, section IA : commutateur « Sélectionner les outils avec Jev ». Pour toute l’installation sous Administration. Pendant l’exécution : la chronologie dans l’inspecteur d’exécution."
+    "where": "Dans les paramètres sous Espace de travail, groupe IA, section « Comment l’IA travaille ici » : interrupteur « Sélectionner les outils avec Jev ». Pour toute l’installation sous Administration. Pendant l’exécution : la chronologie dans l’inspecteur d’exécution."
   },
   "kompaktierung": {
     "title": "Les longues conversations se poursuivent",
@@ -1389,7 +1389,7 @@
       "p2": "La mémoire est un espace de travail dédié, désigné comme tel dans ses paramètres. Cette séparation est essentielle : le savoir curé est rédigé par un humain parce qu’il en vaut la peine ; les notes de travail sont générées automatiquement et peuvent à tout moment être nettoyées ou jetées. Une prise de notes automatique n’a donc jamais sa place dans la section curée.",
       "p3": "Seule une condensation est enregistrée, jamais la conversation brute. Les notes sont des pages ordinaires, donc lisibles, consultables, modifiables et supprimables comme tout le reste, et les droits d’un agent dépendent de son appartenance à l’espace de travail, non de son jeton."
     },
-    "where": "Un espace de travail est désigné comme mémoire dans les paramètres sous Espace de travail, groupe Général."
+    "where": "Un espace de travail est défini comme mémoire dans les paramètres sous Espace de travail, groupe Mémoire."
   },
   "mit-mir-geteilt-in-der-seitenleiste": {
     "title": "Pages partagées avec moi dans la barre latérale",
@@ -1442,7 +1442,7 @@
       "p2": "Dans le menu du compte en haut à droite, « Partages », onglet « Partagé avec moi », mène à la vue inverse : les pages que quelqu’un t’a transmises, tous espaces de travail confondus. Elles n’apparaissent dans aucune arborescence de pages, car tu n’y es pas membre ; ces mêmes pages figurent donc également dans la barre latérale sous « Partagé avec moi ». Une telle page s’ouvre sans la navigation de l’espace de travail distant : tu vois la page et, si l’accès y a été inclus, ce qui en dépend, rien d’autre.",
       "p3": "Ce à quoi tu accèdes via un partage ne peut pas être repartagé par toi. Une page partagée n’a pas de bouton « Partager » : savoir qui peut la transmettre est une décision qui appartient à l’espace de travail dont elle provient."
     },
-    "where": "Menu du compte en haut à droite, « Partages », onglet « Partagés avec moi » ; dans les paramètres sous Espace de travail, groupe Général, « Partages »."
+    "where": "Menu du compte en haut à droite, « Partages », onglet « Partagés avec moi » ; dans les paramètres à gauche sous Espace de travail, Sur sa propre page, « Partages »."
   },
   "projekt-archive": {
     "title": "Importer et exporter un projet au format ZIP",
@@ -1628,7 +1628,7 @@
       "p2": "Toutes les clés ne peuvent pas être surchargées, et c’est intentionnel : déterminer quel modèle répond dans un espace de travail relève de son ressort, mais la durée de conservation des journaux ne l’est pas. L’attribution de chaque clé à son niveau respectif est fixe.",
       "p3": "Certaines valeurs ont une limite supérieure qui s’applique vers le bas : si tu réduis le budget par exécution pour l’installation, tous les espaces de travail s’alignent, même ceux qui avaient renseigné une valeur plus élevée auparavant. Sinon, une limite n’en serait pas une. Les identifiants de connexion ne sont délibérément pas un paramètre et ne figurent jamais dans cette liste."
     },
-    "where": "Administration, Paramètres, ou dans les paramètres sous Espace de travail, groupe Configuration."
+    "where": "Administration, Paramètres, ou dans les paramètres sous Espace de travail, dans les groupes IA, Mémoire et Autres paramètres."
   },
   "nutzerverwaltung": {
     "title": "Comptes et rôles",
