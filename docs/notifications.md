@@ -41,7 +41,12 @@ requester's language (ADR-062).
 `SHARE` has no push row because a share is not a moment: the person it concerns
 is usually not here when it happens, and may have no device registered at all.
 `CALENDAR` has no mail row because a reminder that arrives whenever a mail
-client next polls is a reminder for the wrong minute.
+client next polls is a reminder for the wrong minute. It covers two senders:
+a mirrored appointment, and a date in a database column a person asked to be
+reminded of (issue #372). The second is the same occasion on purpose: to the
+person it is the same nudge about a time, and a new occasion would have reached
+no existing device, because a device's `kinds` are never widened by a
+migration.
 
 `COMMENT` is the only pair with both, and the only one that can collect. It is
 also the only mail row that is `OFF` by default: push already reaches whoever

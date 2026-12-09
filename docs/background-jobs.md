@@ -913,6 +913,18 @@ property's existing parameters and an event authored in a zone came out as
 point: a reminder is a promise about a time, and one that arrives four minutes late
 has broken it. It costs one indexed query per tick while nothing is due.
 
+The same tick also announces the dates of database columns (issue #372,
+`calendar/date-reminders.ts`), so there is no second clock. A
+`database_date_reminder` row names one person and one DATE column, with a lead
+time for a date with a time of day and a local hour for an all-day one, the
+two rules below; the zone is the person's own, else `calendar.timeZone`. The
+row is read through the API as that person before the push is queued (kind
+`CALENDAR`), so a withdrawn grant silences it, and
+`database_date_reminder_delivery.remindedFor` holds the cell's start that was
+announced: equal means done, a moved date is announced again. Push only: the
+command notifier below reaches one fixed target, and a reminder row names a
+person.
+
 It is a sweep, not a delayed job per appointment, and that is a decision rather
 than a shortcut. A delayed job has to be found and cancelled whenever an
 appointment moves, and a mirrored series moves _by itself_ as the clock passes each

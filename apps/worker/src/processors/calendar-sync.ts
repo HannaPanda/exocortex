@@ -10,6 +10,7 @@ import { type Logger } from '@exocortex/logger';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext } from '@exocortex/queue';
 
+import { sendDueDateReminders } from '../calendar/date-reminders';
 import { type ReminderNotifier } from '../calendar/notifier';
 import {
   createMirrorDatabase,
@@ -211,6 +212,28 @@ async function runReminders(input: {
       sent: result.sent,
       failed: result.failed,
       pending: result.pending,
+    });
+  }
+
+  // The dates of database columns somebody asked to be reminded of (issue
+  // #372), on the same tick: no second clock. Push only, because a reminder
+  // row names one person and the command notifier reaches one fixed target.
+  if (input.pushReminder === null) return;
+  const pushTo = input.pushReminder;
+  const dates = await sendDueDateReminders({
+    prisma: input.prisma,
+    apiClientFor: input.apiClientFor,
+    pushTo,
+    timeZoneFor: async (workspaceId) => (await input.settings(workspaceId))['calendar.timeZone'],
+    appUrl: input.appUrl,
+    logger: input.logger,
+    now: new Date(),
+  });
+  if (dates.sent + dates.failed > 0) {
+    input.logger.info('Date column reminders sent', {
+      sent: dates.sent,
+      failed: dates.failed,
+      pending: dates.pending,
     });
   }
 }
