@@ -14,6 +14,8 @@ import {
   Textarea,
 } from '@exocortex/ui';
 
+import { OutboundLink } from '@/components/outbound-link';
+
 import { type CellValue, type PropertyCellProps } from './cells';
 import { ROW_HEIGHT_LINE_CLAMP } from './table-columns';
 import { openableUrl } from './url-cell';
@@ -193,7 +195,8 @@ function PlainTextCell(props: PropertyCellProps) {
  * is, so a click into the cell still edits; following the link is the
  * separate, smaller target, which is what Stefan asked for over a clickable
  * text. Only http(s) gets a button (`openableUrl`), and the tab opens without
- * an opener or a referrer.
+ * an opener or a referrer; an address of this installation stays in this tab
+ * (`OutboundLink`, issue #381).
  */
 function UrlCell(props: PropertyCellProps) {
   const t = useTranslations('database.cells');
@@ -211,7 +214,7 @@ function UrlCell(props: PropertyCellProps) {
           aria-label={t('openUrl')}
           title={t('openUrlHint', { url: href })}
           data-testid="cell-open-url"
-          render={<a href={href} target="_blank" rel="noopener noreferrer" />}
+          render={<OutboundLink href={href} />}
         >
           <ExternalLinkIcon />
         </Button>

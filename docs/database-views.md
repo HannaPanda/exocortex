@@ -378,8 +378,9 @@ the columns scroll underneath it.
 ## Opening a URL cell (issue #348)
 
 A URL cell (`UrlCell` in `text-cells.tsx`) is the ordinary text cell plus a
-small button beside it that opens the value in a new tab, as an `<a>` with
-`target="_blank"` and `rel="noopener noreferrer"`. The value stays the
+small button beside it that opens the value in a new tab, as an
+`OutboundLink` with `target="_blank"` and `rel="noopener noreferrer"` (an
+address of this installation stays in the same tab, issue #381). The value stays the
 editing button, so a click into the cell edits, in the table, in a row's page
 header and in the side panel alike. Which values get a button is
 `openableUrl` (`url-cell.ts`): http and https only, a bare host such as

@@ -88,11 +88,13 @@ function ignoresClick(
 
 /**
  * Whether this click means "somewhere else", the way it does on every other
- * anchor in the browser: middle click, Strg-/Cmd-click, or an anchor that says
- * `_blank` itself (every external link does, see the Link extension).
+ * anchor in the browser: middle click or Strg-/Cmd-click. The anchor's own
+ * `target` is not asked: an address that leaves eXocortex always gets a new
+ * tab in `useLinkNavigation`, and one of this installation stays here even
+ * when it is written out in full and so rendered with `_blank` (issue #381).
  */
-function opensInNewTab(event: MouseEvent, anchor: HTMLAnchorElement | null): boolean {
-  return event.button === 1 || event.ctrlKey || event.metaKey || anchor?.target === '_blank';
+function opensInNewTab(event: MouseEvent): boolean {
+  return event.button === 1 || event.ctrlKey || event.metaKey;
 }
 
 export function followFromEvent(
@@ -118,7 +120,7 @@ export function followFromEvent(
   event.preventDefault();
   ref.current?.(withLinkIdentity(target, mark, anchor), {
     download: anchor?.hasAttribute('download') === true,
-    newTab: opensInNewTab(event, anchor),
+    newTab: opensInNewTab(event),
   });
   return true;
 }

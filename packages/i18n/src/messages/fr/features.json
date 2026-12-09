@@ -213,7 +213,7 @@
     "title": "Menu sur un lien : ouvrir, copier, modifier",
     "summary": "Si la souris s’arrête un instant sur un lien dans le texte, un petit menu apparaît en dessous. Il affiche l’adresse et permet d’ouvrir, copier, modifier et supprimer, aussi bien pour les liens vers le web que pour les renvois vers des pages et des sections.",
     "details": {
-      "p1": "Le même menu s’affiche aussi sur le lien quand le curseur se trouve dedans, par exemple après avoir utilisé les touches fléchées. Cliquer sur un lien l’ouvre comme d’habitude, avec Strg dans un nouvel onglet ; le menu est une possibilité supplémentaire et n’en retire aucune.",
+      "p1": "Le même menu apparaît également sur le lien lorsque le curseur s’y trouve, par exemple après avoir utilisé les touches fléchées. Un lien vers le web s’ouvre toujours dans un nouvel onglet, un renvoi vers une page ici dans le même onglet, et avec Ctrl ou le clic du milieu dans un nouvel onglet. Le menu est un moyen supplémentaire et n’en supprime aucun.",
       "p2": "Copier place dans le presse-papiers une adresse qui fonctionne aussi en dehors d’eXocortex : pour un renvoi vers une page, son adresse ; pour une section, l’adresse de la page avec la section. Si tu colles à nouveau une telle adresse dans une page, elle redevient un renvoi.",
       "p3": "Sans souris : place le curseur dans le lien avec les touches fléchées, Tab saute dans le menu, les touches fléchées y naviguent, Échap revient dans le texte. Sur mobile, toucher le lien y place le curseur, et le menu apparaît avec l’option Ouvrir. Sur une page où tu as seulement le droit de lecture, le menu propose Ouvrir et Copier."
     },

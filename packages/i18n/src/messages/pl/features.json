@@ -213,7 +213,7 @@
     "title": "Menu przy linku: otwieranie, kopiowanie, edycja",
     "summary": "Gdy najedziesz myszą na link w tekście i chwilę przytrzymasz kursor, pod spodem pojawi się małe menu. Pokazuje ono adres i pozwala na otwarcie, skopiowanie, edycję oraz usunięcie – zarówno w przypadku linków internetowych, jak i odnośników do stron oraz sekcji.",
     "details": {
-      "p1": "To samo menu pojawia się przy linku także wtedy, gdy znajduje się w nim kursor tekstowy, na przykład po użyciu klawiszy strzałek. Kliknięcie linku otwiera go tak jak dotychczas (z klawiszem Strg w nowej karcie) – menu stanowi dodatkową możliwość i niczego nie odbiera.",
+      "p1": "To samo menu pojawia się przy linku także wtedy, gdy znajduje się w nim kursor, na przykład po użyciu klawiszy strzałek. Link do sieci otwiera się zawsze w nowej karcie, a odnośnik do tutejszej strony w tej samej karcie (lub w nowej, jeśli użyjesz klawisza Strg albo środkowego przycisku myszy). Menu stanowi dodatkową opcję i niczego ci nie odbiera.",
       "p2": "Kopiowanie zapisuje w schowku adres, który działa również poza eXocortex: w przypadku odnośnika do strony jest to jej adres, a w przypadku sekcji – adres strony wraz z sekcją. Jeśli wkleisz taki adres z powrotem na stronę, znów przekształci się on w odnośnik.",
       "p3": "Bez myszy: umieść kursor w linku za pomocą strzałek, klawisz Tab przenosi do menu, strzałki umożliwiają nawigację w nim, a Escape powoduje powrót do tekstu. Na telefonie dotknięcie linku umieszcza w nim kursor, po czym pojawia się menu z opcją otwarcia. Na stronie z uprawnieniami tylko do odczytu menu oferuje otwarcie i skopiowanie."
     },

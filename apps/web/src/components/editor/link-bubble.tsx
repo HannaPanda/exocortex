@@ -417,12 +417,12 @@ function useLinkActions(editor: Editor, workspaceId: string) {
   };
 
   // An explicit "Öffnen" while editing must not take the editor away: a
-  // target that leaves the application gets its own tab, an internal one is
-  // a normal in-app navigation.
+  // target that leaves the application gets its own tab (`follow` decides
+  // that, issue #381), an internal one is a normal in-app navigation.
   const open = (link: LinkAt): void => {
     const target = targetOf(link);
     if (target.kind === 'unknown') return;
-    followLinkRef?.current?.(target, { download: false, newTab: target.kind === 'external' });
+    followLinkRef?.current?.(target, { download: false, newTab: false });
   };
 
   const copy = (link: LinkAt): void => {

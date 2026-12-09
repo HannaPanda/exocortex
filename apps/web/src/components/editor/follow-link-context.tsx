@@ -9,8 +9,8 @@ export interface FollowLinkOptions {
   /** The anchor had a `download` attribute: force a download instead of a new tab. */
   download: boolean;
   /**
-   * The click asked for a second tab: middle click, Strg-/Cmd-click, or an
-   * anchor that carries `target="_blank"` of its own.
+   * The click asked for a second tab: middle click or Strg-/Cmd-click. An
+   * address that leaves eXocortex gets one regardless (issue #381).
    *
    * A `contenteditable` root does not let the browser follow anchors, so the
    * decision "this tab or a new one" — which belongs to the reader everywhere

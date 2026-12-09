@@ -213,7 +213,7 @@
     "title": "Menú en un enlace: abrir, copiar, modificar",
     "summary": "Si el ratón se detiene brevemente sobre un enlace en el texto, aparece un pequeño menú debajo. Muestra la dirección y permite abrir, copiar, editar y eliminar, tanto para enlaces a la web como para referencias a páginas y secciones.",
     "details": {
-      "p1": "El mismo menú aparece en el enlace cuando el cursor está dentro de él, por ejemplo tras usar las teclas de dirección. Al hacer clic en un enlace, se abre como siempre (con Strg en una pestaña nueva); el menú es una opción adicional y no reemplaza nada.",
+      "p1": "El mismo menú también aparece junto al enlace cuando el cursor está dentro de él, por ejemplo, tras moverte con las teclas de flecha. Un enlace a la web se abre siempre en una pestaña nueva; una referencia a una página de aquí, en la misma pestaña, o en una nueva con Ctrl o el botón central del ratón. El menú es una opción adicional y no sustituye a ninguna otra.",
       "p2": "Al copiar, se guarda en el portapapeles una dirección que también funciona fuera de eXocortex: si es una referencia a una página, su dirección; si es una sección, la dirección de la página con la sección. Si vuelves a pegar una dirección así en una página, se convierte de nuevo en una referencia.",
       "p3": "Sin ratón: coloca el cursor en el enlace con las teclas de dirección, pulsa Tab para saltar al menú, muévete por él con las teclas de dirección y usa Escape para volver al texto. En el móvil, al tocar el enlace se coloca el cursor dentro y aparece el menú con la opción de abrir. En una página donde solo tienes permisos de lectura, el menú ofrece abrir y copiar."
     },

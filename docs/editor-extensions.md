@@ -149,6 +149,23 @@ All of it lives in `apps/web/src/components/editor` and contributes **no** schem
 | `saved-query-embed-context.tsx` | the same ref bridge for the query block, so "Suche wechseln" reaches the picker (issue #74)                                                                                                                                                                                                                                                                                                                                    |
 | `transclusion-node-view.tsx`    | React node view for `transclusion`: the header, the five states a reference can be in, and the read-only editor that renders the fragment (issue #78)                                                                                                                                                                                                                                                                          |
 
+### Which tab a link opens in (issue #381)
+
+One rule for every place that shows an address. A link that leaves
+eXocortex always opens in a new tab without opener or referrer, whatever the
+anchor's `target` or the click said; a page of this installation opens in
+the same tab, and Strg, Cmd or the middle button open it in a new one. "This
+installation" is decided by `sameInstallationTarget` (`link-target.ts`): an
+absolute `https://` address on the reader's origin is followed as the path it
+names, a file on `/api/` keeps its own tab like every file. In the editor the
+decision is made in `useLinkNavigation`'s `external` branch, so a click, the
+link's menu and the link editor's "Öffnen" all go the same way. Outside the
+editor (chat answers, the public page, the URL cell) an address is rendered
+as `OutboundLink` (`components/outbound-link.tsx`): `target="_blank"` on the
+server and in the browser alike, and only a plain click on an address of this
+installation is taken over with a router push. Comments are plain text and
+show no links.
+
 Node views that render _inside_ the document (table of contents, breadcrumb, media,
 the callout) live in `packages/editor` and are plain DOM, not React, so
 `getExocortexSchema()` keeps working without a DOM on the server.

@@ -213,7 +213,7 @@
     "title": "Menü an einem Link: öffnen, kopieren, ändern",
     "summary": "Bleibt die Maus kurz auf einem Link im Text stehen, erscheint darunter ein kleines Menü. Es zeigt die Adresse und bietet Öffnen, Kopieren, Bearbeiten und Entfernen, für Links ins Netz genauso wie für Verweise auf Seiten und Abschnitte.",
     "details": {
-      "p1": "Dasselbe Menü steht auch dann am Link, wenn der Cursor darin steht, etwa nach den Pfeiltasten. Ein Klick auf einen Link öffnet ihn wie bisher, mit Strg in einem neuen Tab; das Menü ist ein zusätzlicher Weg und nimmt keinen weg.",
+      "p1": "Dasselbe Menü steht auch dann am Link, wenn der Cursor darin steht, etwa nach den Pfeiltasten. Ein Link ins Netz öffnet sich immer in einem neuen Tab, ein Verweis auf eine Seite hier im selben Tab, mit Strg oder der mittleren Maustaste in einem neuen. Das Menü ist ein zusätzlicher Weg und nimmt keinen weg.",
       "p2": "Kopieren legt eine Adresse in die Zwischenablage, die auch außerhalb von eXocortex funktioniert: bei einem Verweis auf eine Seite deren Adresse, bei einem Abschnitt die Adresse der Seite mit dem Abschnitt. Fügst du so eine Adresse wieder in eine Seite ein, wird daraus wieder ein Verweis.",
       "p3": "Ohne Maus: Cursor mit den Pfeiltasten in den Link setzen, Tab springt ins Menü, die Pfeiltasten wandern darin, Escape geht zurück in den Text. Auf dem Handy setzt ein Antippen des Links den Cursor hinein, und das Menü erscheint mit Öffnen darin. Auf einer Seite, die du nur lesen darfst, bietet das Menü Öffnen und Kopieren."
     },

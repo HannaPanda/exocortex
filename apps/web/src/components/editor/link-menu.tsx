@@ -189,37 +189,26 @@ export function LinkMenu({ editor, workspaceId, trigger, openRequest = 0 }: Link
             >
               <UnlinkIcon /> {t('remove')}
             </Button>
-            {currentHref.startsWith(WIKI_LINK_SCHEME) ? (
-              <Button
-                variant="ghost"
-                size="sm"
-                data-testid="link-open"
-                onClick={() => {
-                  const parsed = parseLinkHref(currentHref);
-                  const target =
-                    parsed.kind === 'wiki'
-                      ? { ...parsed, documentId: wikiLinkDocumentId(editor.getAttributes('link')) }
-                      : parsed;
-                  if (target.kind !== 'unknown') {
-                    // Only shown for a `wiki:` target, which stays in this tab.
-                    followLinkRef?.current?.(target, { download: false, newTab: false });
-                  }
-                  setOpen(false);
-                }}
-              >
-                <ExternalLinkIcon /> {t('open')}
-              </Button>
-            ) : (
-              <Button
-                variant="ghost"
-                size="sm"
-                render={
-                  <a href={currentHref} target="_blank" rel="noopener noreferrer">
-                    <ExternalLinkIcon /> {t('open')}
-                  </a>
+            <Button
+              variant="ghost"
+              size="sm"
+              data-testid="link-open"
+              onClick={() => {
+                const parsed = parseLinkHref(currentHref);
+                const target =
+                  parsed.kind === 'wiki'
+                    ? { ...parsed, documentId: wikiLinkDocumentId(editor.getAttributes('link')) }
+                    : parsed;
+                if (target.kind !== 'unknown') {
+                  // One way for every kind of address (issue #381): a page of
+                  // this installation stays in this tab, the web gets its own.
+                  followLinkRef?.current?.(target, { download: false, newTab: false });
                 }
-              />
-            )}
+                setOpen(false);
+              }}
+            >
+              <ExternalLinkIcon /> {t('open')}
+            </Button>
           </div>
         ) : null}
       </PopoverContent>

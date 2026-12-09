@@ -32,6 +32,7 @@ import {
   TooltipTrigger,
 } from '@exocortex/ui';
 
+import { OutboundLink } from '@/components/outbound-link';
 import { useDocumentHrefs } from '@/lib/document-href-context';
 
 import { splitSettledMarkdown, stabilizeStreamingTail } from './streaming-markdown';
@@ -243,15 +244,13 @@ function renderText(node: ProseMirrorNode, key: string): React.ReactNode {
       );
     }
     return (
-      <a
+      <OutboundLink
         key={key}
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
         className="text-primary-text underline underline-offset-2"
       >
         {content}
-      </a>
+      </OutboundLink>
     );
   }
 
@@ -634,7 +633,8 @@ export function ReadingMarkdown({ content, className }: { content: string; class
  * hand the model, `/arbeitsbereich/<ws>/seite/<id>`, opened in the same tab
  * like every other page link. Only an in-app path counts (`appOrigin` null),
  * so the decision is the same on the server and in the browser; an absolute
- * address stays an external link. Inside the shared view the address is
+ * address is an `OutboundLink`, which still opens one of this installation in
+ * this tab when it is clicked (issue #381). Inside the shared view the address is
  * rewritten to `/geteilt/<id>` (issue #327). Whether the reader may open the
  * page is the page's own answer, as for any address.
  */

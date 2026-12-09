@@ -137,7 +137,7 @@ export const Embed = Node.create<{ words: EditorWords }>({
               title: this.options.words.embed.frameTitle,
             },
           ]
-        : ['a', { href: src, rel: 'noopener noreferrer' }, src],
+        : ['a', { href: src, rel: 'noopener noreferrer', target: '_blank' }, src],
     ];
   },
 

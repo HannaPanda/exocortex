@@ -693,8 +693,10 @@ chat formatting section of the system prompt tells the model to take that
 link over unchanged. `chat-markdown.tsx` renders a link whose `href` is an
 in-app page path (`parseDocumentAddress(href, null)`, so server and browser
 decide alike) as a `next/link` in the same tab, through `useDocumentHrefs`
-so the shared view rewrites it to `/geteilt/<id>`; every other link still
-opens a new tab, and `[[Titel]]` stays inert text. No title is ever looked
+so the shared view rewrites it to `/geteilt/<id>`; every other link is an
+`OutboundLink` and opens a new tab, unless it is an absolute address of this
+installation, which a plain click follows in the same tab (issue #381), and
+`[[Titel]]` stays inert text. No title is ever looked
 up in the answer's text.
 
 ## Tool calling

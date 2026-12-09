@@ -125,3 +125,30 @@ export function parseLinkHref(href: string | null | undefined): LinkTarget {
 
   return { kind: 'unknown' };
 }
+
+/**
+ * The in-app target an absolute address of this installation stands for, or
+ * `null` when `url` leaves it (issue #381).
+ *
+ * `parseLinkHref` calls every `https://` address external, because it has no
+ * origin to compare with and the schema renders the same HTML for an export.
+ * The reader does: `https://exocortex.app/arbeitsbereich/…` typed into a page
+ * or written by a model is a page of this installation and opens in the same
+ * tab, like a path would. An address on `/api/` is a file and stays one.
+ *
+ * @param url an external target's address
+ * @param appOrigin where the reader is (`window.location.origin`)
+ */
+export function sameInstallationTarget(url: string, appOrigin: string): LinkTarget | null {
+  let parsed: URL;
+  let own: string;
+  try {
+    parsed = new URL(url.trim(), appOrigin);
+    own = new URL(appOrigin).origin;
+  } catch {
+    return null;
+  }
+  if (parsed.origin !== own) return null;
+  const local = parseLinkHref(`${parsed.pathname}${parsed.search}${parsed.hash}`);
+  return local.kind === 'route' || local.kind === 'attachment' ? local : null;
+}

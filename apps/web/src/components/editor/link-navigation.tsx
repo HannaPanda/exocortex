@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import { type DocumentLinkMatch } from '@exocortex/contracts';
-import { type LinkTarget } from '@exocortex/editor';
+import { type LinkTarget, sameInstallationTarget } from '@exocortex/editor';
 import {
   Badge,
   Button,
@@ -114,18 +114,25 @@ export function useLinkNavigation({
   );
 
   const follow = React.useCallback<FollowLink>(
-    (target: LinkTarget, options: FollowLinkOptions) => {
+    function follow(target: LinkTarget, options: FollowLinkOptions): void {
       switch (target.kind) {
-        case 'external':
-          // `newTab` is what the anchor and the click together asked for, not a
-          // house rule: every external link the schema renders carries
-          // `target="_blank"`, so the usual case is unchanged, but a link that
-          // does not — and a plain click on one — now stays in this tab
-          // (issue #29). In an installed app on Firefox for Android a new tab
-          // is dropped, so there it is this window (issue #352).
-          if (options.newTab) openInNewTab(target.url);
-          else window.location.assign(target.url);
+        case 'external': {
+          // An address of this installation is a page here, not the web: it
+          // opens like a path would, in this tab unless the click asked for
+          // another (issue #381).
+          const local = sameInstallationTarget(target.url, window.location.origin);
+          if (local !== null) {
+            follow(local, options);
+            return;
+          }
+          // Everything else leaves eXocortex, and always in a tab of its own
+          // (issue #381), whatever the anchor or the click said: replacing the
+          // workspace with a foreign site is never what a click meant. In an
+          // installed app on Firefox for Android a new tab is dropped, so
+          // there it is this window (issue #352).
+          openInNewTab(target.url);
           return;
+        }
         case 'mailto':
           // A second tab for a `mailto:` would be an empty tab: the handler
           // takes over either way.

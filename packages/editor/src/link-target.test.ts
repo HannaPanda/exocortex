@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { normalizeWikiTitle, parseLinkHref } from './link-target';
+import { normalizeWikiTitle, parseLinkHref, sameInstallationTarget } from './link-target';
 
 describe('parseLinkHref', () => {
   it('parses wiki: links', () => {
@@ -104,5 +104,39 @@ describe('parseLinkHref', () => {
 describe('normalizeWikiTitle', () => {
   it('trims and collapses whitespace runs', () => {
     expect(normalizeWikiTitle('  a   b  c ')).toBe('a b c');
+  });
+});
+
+describe('sameInstallationTarget', () => {
+  const origin = 'https://exocortex.app';
+
+  it('turns an address of this installation into its in-app route', () => {
+    expect(
+      sameInstallationTarget('https://exocortex.app/arbeitsbereich/ws1/seite/doc1?x=1#abc', origin),
+    ).toEqual({ kind: 'route', path: '/arbeitsbereich/ws1/seite/doc1?x=1#abc' });
+  });
+
+  it('keeps a file of this installation a file', () => {
+    expect(
+      sameInstallationTarget('https://exocortex.app/api/attachments/a/download', origin),
+    ).toEqual({ kind: 'attachment', path: '/api/attachments/a/download' });
+  });
+
+  it('resolves a protocol-relative address against the reader', () => {
+    expect(sameInstallationTarget('//exocortex.app/hilfe', origin)).toEqual({
+      kind: 'route',
+      path: '/hilfe',
+    });
+  });
+
+  it('leaves every other origin alone, a different scheme or port included', () => {
+    expect(sameInstallationTarget('https://example.com/arbeitsbereich', origin)).toBeNull();
+    expect(sameInstallationTarget('http://exocortex.app/hilfe', origin)).toBeNull();
+    expect(sameInstallationTarget('https://exocortex.app:8443/hilfe', origin)).toBeNull();
+    expect(sameInstallationTarget('https://sub.exocortex.app/hilfe', origin)).toBeNull();
+  });
+
+  it('answers null for something that is no address', () => {
+    expect(sameInstallationTarget('https://', origin)).toBeNull();
   });
 });
