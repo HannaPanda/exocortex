@@ -74,6 +74,27 @@ test.describe('link menu', () => {
     );
   });
 
+  test('"Öffnen" takes an external address to a new tab and keeps this one', async ({
+    page,
+    context,
+  }) => {
+    await pageWithLink(page);
+    const documentUrl = page.url();
+    await page.locator('.exocortex-editor a[data-link-kind="external"]').hover();
+    const menu = page.getByTestId('link-hover-menu');
+    await expect(menu).toBeVisible();
+
+    const [popup] = await Promise.all([
+      context.waitForEvent('page'),
+      menu.getByTestId('link-bubble-open').click(),
+    ]);
+    await popup.waitForLoadState('domcontentloaded');
+    expect(popup.url()).toContain('example.com');
+    await popup.close();
+    // Issue #381: the workspace is never replaced by the address.
+    expect(page.url()).toBe(documentUrl);
+  });
+
   test('the caret in a link shows it; Tab goes in, Escape back', async ({ page }) => {
     await pageWithLink(page);
     // Back into the link: past " und mehr" and three characters of the address.

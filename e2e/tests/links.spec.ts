@@ -67,10 +67,37 @@ test.describe('links', () => {
     await expect(anchor).toHaveAttribute('target', '_blank');
     await expect(anchor).toHaveAttribute('rel', /noopener/);
 
+    const documentUrl = page.url();
     const [popup] = await Promise.all([context.waitForEvent('page'), anchor.click()]);
     await popup.waitForLoadState('domcontentloaded');
     expect(popup.url()).toContain('example.com');
     await popup.close();
+    // The page stays where it was (issue #381).
+    expect(page.url()).toBe(documentUrl);
+  });
+
+  /**
+   * Issue #381: an address of this installation written out in full is a page
+   * here, not the web. A plain click follows it in this tab, although the
+   * anchor is rendered with `target="_blank"` like every absolute address.
+   */
+  test('a full address of this installation opens in the same tab', async ({ page, context }) => {
+    const marker = Date.now().toString(36);
+    const targetId = await createPageWithTitle(page, `Volle Adresse ${marker}`);
+    const workspaceId = /\/arbeitsbereich\/([a-z0-9]+)\//.exec(page.url())?.[1] as string;
+    const origin = new URL(page.url()).origin;
+
+    await openEditor(page);
+    await waitForCollaboration(page);
+    // The trailing space fires the autolink input rule.
+    await page.keyboard.type(`${origin}/arbeitsbereich/${workspaceId}/seite/${targetId} `);
+    const anchor = page.locator('.exocortex-editor a');
+    await expect(anchor).toHaveCount(1);
+
+    const tabsBefore = context.pages().length;
+    await anchor.click();
+    await page.waitForURL(new RegExp(`/seite/${targetId}$`), { timeout: 30_000 });
+    expect(context.pages()).toHaveLength(tabsBefore);
   });
 
   test('a wiki: link navigates to the exact page it names', async ({ page }) => {
