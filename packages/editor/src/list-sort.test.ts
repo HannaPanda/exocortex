@@ -8,6 +8,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { BLOCK_ID_ATTRIBUTE } from './block-id';
 import { buildEditorExtensions } from './extensions';
 import {
+  leadingDateOf,
   leadingNumberOf,
   type ListSortOrder,
   listSortOrders,
@@ -126,6 +127,59 @@ describe('sorting a list', () => {
     ]);
   });
 
+  it('sorts Z to A and still puts items without text last', () => {
+    const instance = createEditor(bullets('birne', '', 'Äpfel', 'Punkt 9', 'Punkt 10', 'apfel'));
+    expect(sort(instance, 'alphabeticalDesc')).toBe(true);
+    // Equal words keep the order they had, the empty item stays at the end.
+    expect(texts(instance)).toEqual(['Punkt 10', 'Punkt 9', 'birne', 'Äpfel', 'apfel', '']);
+  });
+
+  it('sorts the largest number first and puts items without one last, in their order', () => {
+    const instance = createEditor(
+      bullets('Kapitel 12', 'ohne Zahl', '2,5 kg', 'Version-3', '-4 °C', 'noch eine', 'auch 12'),
+    );
+    expect(sort(instance, 'numericDesc')).toBe(true);
+    expect(texts(instance)).toEqual([
+      'Kapitel 12',
+      'auch 12',
+      'Version-3',
+      '2,5 kg',
+      '-4 °C',
+      'ohne Zahl',
+      'noch eine',
+    ]);
+  });
+
+  it('sorts by the first date both ways and puts items without one last', () => {
+    const items = [
+      'Abgabe 2026-12-09',
+      'Kein Termin',
+      'Start 1.3.2027',
+      'Treffen 09.12.26 um 9 Uhr',
+      'Rückblick 31.12.1999',
+      'Abgabe 2026-12-09 14:30',
+    ];
+    const instance = createEditor(bullets(...items));
+    expect(sort(instance, 'date')).toBe(true);
+    expect(texts(instance)).toEqual([
+      'Rückblick 31.12.1999',
+      'Abgabe 2026-12-09',
+      'Treffen 09.12.26 um 9 Uhr',
+      'Abgabe 2026-12-09 14:30',
+      'Start 1.3.2027',
+      'Kein Termin',
+    ]);
+    expect(sort(instance, 'dateDesc')).toBe(true);
+    expect(texts(instance)).toEqual([
+      'Start 1.3.2027',
+      'Abgabe 2026-12-09 14:30',
+      'Abgabe 2026-12-09',
+      'Treffen 09.12.26 um 9 Uhr',
+      'Rückblick 31.12.1999',
+      'Kein Termin',
+    ]);
+  });
+
   it('puts done tasks below the open ones and keeps the order within both', () => {
     const instance = createEditor(
       `<ul data-type="taskList">${task('A', true)}${task('B')}${task('C', true)}${task('D')}</ul>`,
@@ -195,14 +249,11 @@ describe('sorting a list', () => {
 describe('which list and which orders', () => {
   it('offers "done to the bottom" for task lists only, and nothing for one item', () => {
     const tasks = createEditor(`<ul data-type="taskList">${task('A')}${task('B')}</ul>`);
-    expect(listSortOrders(tasks.state.doc.child(0))).toEqual([
-      'checked',
-      'alphabetical',
-      'numeric',
-    ]);
+    const both = ['alphabetical', 'alphabeticalDesc', 'numeric', 'numericDesc', 'date', 'dateDesc'];
+    expect(listSortOrders(tasks.state.doc.child(0))).toEqual(['checked', ...both]);
     tasks.destroy();
     const plain = createEditor(`${bullets('A', 'B')}${bullets('Allein')}`);
-    expect(listSortOrders(plain.state.doc.child(0))).toEqual(['alphabetical', 'numeric']);
+    expect(listSortOrders(plain.state.doc.child(0))).toEqual(both);
     expect(listSortOrders(plain.state.doc.child(1))).toEqual([]);
     expect(sort(plain, 'checked')).toBe(false);
   });
@@ -229,5 +280,21 @@ describe('which list and which orders', () => {
     expect(leadingNumberOf('-3 °C')).toBe(-3);
     expect(leadingNumberOf('Version-2')).toBe(2);
     expect(leadingNumberOf('keine')).toBeNull();
+  });
+
+  it('reads the first real date of a text', () => {
+    expect(leadingDateOf('Abgabe 2026-12-09')).toBe(Date.UTC(2026, 11, 9));
+    expect(leadingDateOf('am 9.12.2026')).toBe(Date.UTC(2026, 11, 9));
+    expect(leadingDateOf('am 09.12.26')).toBe(Date.UTC(2026, 11, 9));
+    expect(leadingDateOf('am 9. 12. 2026')).toBe(Date.UTC(2026, 11, 9));
+    expect(leadingDateOf('seit 01.01.85')).toBe(Date.UTC(1985, 0, 1));
+    expect(leadingDateOf('2026-12-09T14:30')).toBe(Date.UTC(2026, 11, 9, 14, 30));
+    expect(leadingDateOf('9.12.2026, 08:05 Uhr')).toBe(Date.UTC(2026, 11, 9, 8, 5));
+    // Not a day: skipped, and the next date counts.
+    expect(leadingDateOf('31.02.2026 oder 2026-03-01')).toBe(Date.UTC(2026, 2, 1));
+    // Slash dates and versions are not guessed at.
+    expect(leadingDateOf('03/04/2026')).toBeNull();
+    expect(leadingDateOf('Version 1.2.3')).toBeNull();
+    expect(leadingDateOf('kein Datum, nur 2026')).toBeNull();
   });
 });

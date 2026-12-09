@@ -612,9 +612,18 @@ a transclusion) looks the same.
 (`Intl.Collator` in the reader's interface language, `numeric` and `base`, so
 "Punkt 9" comes before "Punkt 10" and case does not matter), "Nach Zahl" (the
 first number in the item's own text, a comma or a point as the decimal
-separator, no thousands separators guessed), and for a task list "Erledigte
-nach unten". Items without a key (no text, no number) go last; every sort is
-stable, so "done to the bottom" leaves both halves in the order they had.
+separator, no thousands separators guessed), "Nach Datum" (`leadingDateOf`:
+the first real day in the text, ISO `2026-12-09` or German `9.12.2026` and
+`09.12.26`, a two-digit year below 70 being 20xx, with an optional `14:30`
+behind it; slash dates are not guessed at, because `03/04/2026` means a
+different month on either side of the Atlantic, and month names are not
+read), and for a task list "Erledigte nach unten". Text, number and date each
+come both ways round (issue #366, the `…Desc` orders: Z to A, the largest
+number first, the newest date first), as two entries side by side in the
+menu rather than a direction switch, so one click is still one sort. Items
+without a key (no text, no number, no date) go last in either direction; every
+sort is stable, so "done to the bottom" leaves both halves in the order they
+had, and items with the same key keep theirs whichever way round.
 
 - The handle's item sorts the list it stands in, a sub-item its sub-list; from
   the selection toolbar it is the innermost list around the caret
