@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 
 import {
+  type ActiveBlockMarkerSpan,
   type ChatScrollMode,
   type CodeLineNumbers,
   isLocale,
@@ -14,6 +15,7 @@ import {
   type UserPreferences,
 } from '@exocortex/contracts';
 import {
+  type ActiveBlockMarkerSpan as StoredActiveBlockMarkerSpan,
   type ChatScrollMode as StoredChatScrollMode,
   type CodeLineNumbers as StoredCodeLineNumbers,
   type MotionLevel as StoredMotionLevel,
@@ -70,6 +72,16 @@ const MOTION_TO_ROW: Record<MotionLevel, StoredMotionLevel> = {
   more: 'MORE',
 };
 
+/** What the caret's line in the margin runs beside (issue #370). */
+const MARKER_SPAN_FROM_ROW: Record<StoredActiveBlockMarkerSpan, ActiveBlockMarkerSpan> = {
+  BLOCK: 'block',
+  LINE: 'line',
+};
+const MARKER_SPAN_TO_ROW: Record<ActiveBlockMarkerSpan, StoredActiveBlockMarkerSpan> = {
+  block: 'BLOCK',
+  line: 'LINE',
+};
+
 const CODE_LINE_NUMBERS_FROM_ROW: Record<StoredCodeLineNumbers, CodeLineNumbers> = {
   OFF: 'off',
   HOVER: 'hover',
@@ -94,11 +106,35 @@ const TIME_FORMAT_TO_ROW: Record<TimeFormat, StoredTimeFormat> = {
 };
 
 /**
+ * The fields of a change stored under an enum of their own, in the row's
+ * spelling; a field left out stays out.
+ */
+function storedChoices(body: UpdateUserPreferencesRequest) {
+  return {
+    ...(body.chatScroll === undefined ? {} : { chatScroll: CHAT_SCROLL_TO_ROW[body.chatScroll] }),
+    ...(body.outlinePinned === undefined
+      ? {}
+      : { outlinePinned: OUTLINE_PINNED_TO_ROW[body.outlinePinned] }),
+    ...(body.outlineTransparency === undefined
+      ? {}
+      : { outlineTransparency: OUTLINE_TRANSPARENCY_TO_ROW[body.outlineTransparency] }),
+    ...(body.activeBlockMarkerSpan === undefined
+      ? {}
+      : { activeBlockMarkerSpan: MARKER_SPAN_TO_ROW[body.activeBlockMarkerSpan] }),
+    ...(body.codeLineNumbers === undefined
+      ? {}
+      : { codeLineNumbers: CODE_LINE_NUMBERS_TO_ROW[body.codeLineNumbers] }),
+    ...(body.timeFormat === undefined ? {} : { timeFormat: TIME_FORMAT_TO_ROW[body.timeFormat] }),
+    ...(body.motion === undefined ? {} : { motion: MOTION_TO_ROW[body.motion] }),
+  };
+}
+
+/**
  * The person's own settings that follow them from device to device: the
  * interface language (issue #98), the clock a time is written on (issue
  * #255), how the AI chat scrolls while an answer arrives (issue #282), how a
  * pinned page outline behaves (issue #283), whether the editor marks the
- * block the caret is in (issue #238), the browser's spell check (issue #294),
+ * block the caret is in and whether only its line (issues #238, #370), the browser's spell check (issue #294),
  * whether the others on a page see one's device type (issue #297),
  * whether an open tab announces a finished chat answer (issue #320),
  * the line numbers of code blocks (issue #321), how much the interface
@@ -124,6 +160,7 @@ export class PreferencesService {
         outlineDodge: true,
         outlineHoverExpand: true,
         activeBlockMarker: true,
+        activeBlockMarkerSpan: true,
         presenceDeviceType: true,
         chatDoneNotification: true,
         codeLineNumbers: true,
@@ -148,6 +185,7 @@ export class PreferencesService {
       outlineDodge: user.outlineDodge,
       outlineHoverExpand: user.outlineHoverExpand,
       activeBlockMarker: user.activeBlockMarker,
+      activeBlockMarkerSpan: MARKER_SPAN_FROM_ROW[user.activeBlockMarkerSpan],
       presenceDeviceType: user.presenceDeviceType,
       chatDoneNotification: user.chatDoneNotification,
       codeLineNumbers: CODE_LINE_NUMBERS_FROM_ROW[user.codeLineNumbers],
@@ -175,16 +213,8 @@ export class PreferencesService {
     await this.prisma.user.update({
       where: { id: userId },
       data: {
+        ...storedChoices(body),
         ...(body.locale === undefined ? {} : { locale: body.locale }),
-        ...(body.chatScroll === undefined
-          ? {}
-          : { chatScroll: CHAT_SCROLL_TO_ROW[body.chatScroll] }),
-        ...(body.outlinePinned === undefined
-          ? {}
-          : { outlinePinned: OUTLINE_PINNED_TO_ROW[body.outlinePinned] }),
-        ...(body.outlineTransparency === undefined
-          ? {}
-          : { outlineTransparency: OUTLINE_TRANSPARENCY_TO_ROW[body.outlineTransparency] }),
         ...(body.outlineDodge === undefined ? {} : { outlineDodge: body.outlineDodge }),
         ...(body.outlineHoverExpand === undefined
           ? {}
@@ -198,16 +228,9 @@ export class PreferencesService {
         ...(body.chatDoneNotification === undefined
           ? {}
           : { chatDoneNotification: body.chatDoneNotification }),
-        ...(body.codeLineNumbers === undefined
-          ? {}
-          : { codeLineNumbers: CODE_LINE_NUMBERS_TO_ROW[body.codeLineNumbers] }),
-        ...(body.motion === undefined ? {} : { motion: MOTION_TO_ROW[body.motion] }),
         ...(body.typingFocus === undefined ? {} : { typingFocus: body.typingFocus }),
         ...(body.overviewUpcoming === undefined ? {} : { overviewUpcoming: body.overviewUpcoming }),
         ...(body.homeWorkspaceId === undefined ? {} : { homeWorkspaceId: body.homeWorkspaceId }),
-        ...(body.timeFormat === undefined
-          ? {}
-          : { timeFormat: TIME_FORMAT_TO_ROW[body.timeFormat] }),
         ...(body.timeZone === undefined ? {} : { timeZone: body.timeZone }),
         ...(body.spellcheck === undefined ? {} : { spellcheck: body.spellcheck }),
         ...(body.spellcheckLanguage === undefined

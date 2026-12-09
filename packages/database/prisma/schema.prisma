@@ -30,14 +30,14 @@ datasource db {
 // ---------------------------------------------------------------------------
 
 model User {
-  id                     String              @id @default(cuid(2))
+  id                     String                @id @default(cuid(2))
   name                   String
-  email                  String              @unique
-  emailVerified          Boolean             @default(false)
+  email                  String                @unique
+  emailVerified          Boolean               @default(false)
   image                  String?
   /// Global (cross-workspace) role. Distinct from WorkspaceRole: a global admin
   /// administers the deployment, a workspace ADMIN administers one workspace.
-  role                   UserRole            @default(USER)
+  role                   UserRole              @default(USER)
   /// When set, the account exists but may not act: sign-in is refused and every
   /// credential is rejected. Deliberately not a deletion -- documents point at
   /// their author through `createdById`/`updatedById`, so removing the row would
@@ -60,51 +60,55 @@ model User {
   /// it follows the newest line (`FOLLOW`, the behaviour of #242), or it
   /// brings the question to the top once and then stays put
   /// (`ANSWER_START`). The reader's habit, not a workspace's, hence here.
-  chatScroll             ChatScrollMode      @default(FOLLOW)
+  chatScroll             ChatScrollMode        @default(FOLLOW)
   /// Where a pinned page outline sits (issue #283): in a column of its own
   /// with the text moved aside (`COLUMN`, the behaviour of #267), or over the
   /// text (`OVERLAY`). The reader's habit, not a page's, hence here.
-  outlinePinned          OutlinePinnedMode   @default(COLUMN)
+  outlinePinned          OutlinePinnedMode     @default(COLUMN)
   /// How much of the covered text an overlaid outline lets through (issue
   /// #283). Only read while `outlinePinned` is `OVERLAY`.
-  outlineTransparency    OutlineTransparency @default(NONE)
+  outlineTransparency    OutlineTransparency   @default(NONE)
   /// Whether an overlaid outline steps aside for the line being written on
   /// (issue #283). Only read while `outlinePinned` is `OVERLAY`.
-  outlineDodge           Boolean             @default(true)
+  outlineDodge           Boolean               @default(true)
   /// Whether the outline's scale opens its list when the pointer rests on it
   /// (issue #283) rather than on a click.
-  outlineHoverExpand     Boolean             @default(false)
+  outlineHoverExpand     Boolean               @default(false)
   /// Whether the editor marks the block the caret is in with a short line in
   /// the left margin (issue #238).
-  activeBlockMarker      Boolean             @default(true)
+  activeBlockMarker      Boolean               @default(true)
+  /// What that line runs beside (issue #370): the whole block (`BLOCK`) or
+  /// only the row the caret is on (`LINE`). A code block always marks its
+  /// line (issue #338). Only read while `activeBlockMarker` is on.
+  activeBlockMarkerSpan  ActiveBlockMarkerSpan @default(BLOCK)
   /// Whether the others on a page see "Desktop" or "Mobil" beside this
   /// person's avatar (issue #297). Only a preference: the type itself is
   /// worked out in the browser and travels over awareness, never stored.
-  presenceDeviceType     Boolean             @default(true)
+  presenceDeviceType     Boolean               @default(true)
   /// Whether an open eXocortex tab announces a finished AI chat answer through
   /// the browser's own notification while the tab is out of sight (issue
   /// #320). Only the wish: the browser's permission is asked for separately,
   /// on a deliberate click, and stays with the browser.
-  chatDoneNotification   Boolean             @default(true)
+  chatDoneNotification   Boolean               @default(true)
   /// Whether a page's code blocks show pale line numbers in their left
   /// margin (issue #321): never (`OFF`), while the pointer rests on the
   /// block (`HOVER`) or always (`ALWAYS`). Drawn by the editor, never stored
   /// in a document.
-  codeLineNumbers        CodeLineNumbers     @default(HOVER)
+  codeLineNumbers        CodeLineNumbers       @default(HOVER)
   /// How much the interface moves for this person (issue #299): not at all
   /// (`OFF`, like the operating system's reduced motion), the product's own
   /// short transitions (`SUBTLE`, the behaviour before) or longer ones plus
   /// a few that only report state when asked for (`MORE`). The system's
   /// `prefers-reduced-motion` wins over every value.
-  motion                 MotionLevel         @default(SUBTLE)
+  motion                 MotionLevel           @default(SUBTLE)
   /// The focus mode (issue #299): whether the navigation, the top bar and
   /// the context panel fade away while this person writes into a page, until
   /// the pointer moves. Off by default.
-  typingFocus            Boolean             @default(false)
+  typingFocus            Boolean               @default(false)
   /// Whether a workspace's start page shows "Demnächst fällig", the dated
   /// rows of its calendar views over the next days (issue #353). On by
   /// default; the overview skips the query entirely when it is off.
-  overviewUpcoming       Boolean             @default(true)
+  overviewUpcoming       Boolean               @default(true)
   /// Which workspace the logo and `/arbeitsbereich` open (issue #369). Null
   /// means the one this browser was in last (issue #307). A plain id rather
   /// than a relation: a workspace left, archived or deleted since is answered
@@ -114,12 +118,12 @@ model User {
   /// (issue #271), as slugs. Empty means no choice made: the menu shows every
   /// enabled model, as before. A slug the registry no longer has is ignored
   /// when read, never an error, so an admin removing a model breaks nothing.
-  chatModels             String[]            @default([])
+  chatModels             String[]              @default([])
   /// How a time of day is written for this person (issue #255): as their
   /// interface language writes it (`AUTO`, the behaviour before), or always
   /// on a 24-hour (`H24`) or 12-hour (`H12`) clock. Only the rendering:
   /// every stored instant stays UTC.
-  timeFormat             TimeFormat          @default(AUTO)
+  timeFormat             TimeFormat            @default(AUTO)
   /// The IANA zone this person reads times in (issue #328). `NULL` follows
   /// the device, which is the behaviour before. Mails and pushes to this
   /// person name times in it too (ADR-062). Only the rendering: every stored
@@ -128,13 +132,13 @@ model User {
   /// Whether the browser's spell check marks words in the editor, the page
   /// title and the AI chat's input (issue #294). eXocortex checks nothing
   /// itself; it only sets `spellcheck` and `lang` on those fields.
-  spellcheck             Boolean             @default(true)
+  spellcheck             Boolean               @default(true)
   /// The language that spell check is told the text is in, a BCP 47 tag from
   /// `SPELLCHECK_LANGUAGES` in the contracts. `NULL` follows the interface
   /// language; a tag the list no longer has is read as `NULL`.
   spellcheckLanguage     String?
-  createdAt              DateTime            @default(now())
-  updatedAt              DateTime            @updatedAt
+  createdAt              DateTime              @default(now())
+  updatedAt              DateTime              @updatedAt
 
   sessions                    Session[]
   accounts                    Account[]
@@ -241,6 +245,12 @@ enum MotionLevel {
   OFF
   SUBTLE
   MORE
+}
+
+/// See `User.activeBlockMarkerSpan` (issue #370).
+enum ActiveBlockMarkerSpan {
+  BLOCK
+  LINE
 }
 
 /// See `User.codeLineNumbers` (issue #321).

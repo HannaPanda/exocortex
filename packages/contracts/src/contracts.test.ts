@@ -230,6 +230,7 @@ describe('user preferences contract (issue #282)', () => {
         outlineDodge: true,
         outlineHoverExpand: false,
         activeBlockMarker: true,
+        activeBlockMarkerSpan: 'block',
         presenceDeviceType: true,
         chatDoneNotification: true,
         codeLineNumbers: 'hover',
@@ -280,6 +281,15 @@ describe('active block marker contract (issue #238)', () => {
       activeBlockMarker: false,
     });
     expect(() => updateUserPreferencesRequestSchema.parse({ activeBlockMarker: 'on' })).toThrow();
+  });
+
+  it('marks the whole block or only the caret line, and nothing else (issue #370)', () => {
+    expect(updateUserPreferencesRequestSchema.parse({ activeBlockMarkerSpan: 'line' })).toEqual({
+      activeBlockMarkerSpan: 'line',
+    });
+    expect(() =>
+      updateUserPreferencesRequestSchema.parse({ activeBlockMarkerSpan: 'paragraph' }),
+    ).toThrow();
   });
 });
 

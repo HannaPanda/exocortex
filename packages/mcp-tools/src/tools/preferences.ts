@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import {
+  type ActiveBlockMarkerSpan,
   type AiModelListResponse,
   aiModelListResponseSchema,
   type ChatScrollMode,
@@ -27,7 +28,7 @@ import { type AnyToolDefinition, defineTool } from '../tool.js';
  * The account's personal settings: the interface language (issue #98), how
  * the AI chat scrolls while an answer arrives (issue #282), how a pinned page
  * outline behaves (issue #283), whether the editor marks the block the caret
- * is in (issue #238), the browser's spell check (issue #294), which models the
+ * is in (issue #238) and whether only its line (issue #370), the browser's spell check (issue #294), which models the
  * chat's model menu offers (issue #271), which workspace the logo opens
  * (issue #369), and how the knowledge map looks (issue #189).
  *
@@ -96,6 +97,11 @@ function describeSpellcheck(result: UserPreferences): string {
     : `an, Sprache ${result.spellcheckLanguage}`;
 }
 
+const MARKER_SPAN_WORDS: Record<ActiveBlockMarkerSpan, string> = {
+  block: 'den ganzen Block (block, Standard)',
+  line: 'nur die Zeile mit dem Cursor (line)',
+};
+
 const CODE_LINE_NUMBER_WORDS: Record<CodeLineNumbers, string> = {
   off: 'aus (off)',
   hover: 'beim Überfahren mit der Maus (hover)',
@@ -122,6 +128,8 @@ function renderPreferences(result: UserPreferences): string {
       (result.outlinePinned === 'overlay' ? '.' : ', wirkt nur beim Überlagern.'),
     `Gliederung beim Überfahren aufklappen: ${result.outlineHoverExpand ? 'an' : 'aus'}.`,
     `Markierung des Blocks mit dem Cursor am linken Rand: ${result.activeBlockMarker ? 'an' : 'aus'}.`,
+    `Die Markierung reicht über: ${MARKER_SPAN_WORDS[result.activeBlockMarkerSpan]}` +
+      (result.activeBlockMarker ? '.' : ', wirkt nur, wenn die Markierung an ist.'),
     `Gerätetyp (Desktop oder Mobil) anderen auf derselben Seite zeigen: ${result.presenceDeviceType ? 'an' : 'aus'}.`,
     `Browser-Benachrichtigung, wenn eine längere KI-Antwort fertig ist und der Tab nicht im Blick ist: ${result.chatDoneNotification ? 'an' : 'aus'}.`,
     `Rechtschreibprüfung des Browsers: ${describeSpellcheck(result)}.`,
@@ -144,7 +152,8 @@ export const userPreferencesTool: AnyToolDefinition = defineTool({
     'Sprache der Oberfläche, wie Uhrzeiten geschrieben werden, wie der KI-Chat scrollt, während eine Antwort entsteht, ' +
     'welche Modelle das Auswahlmenü des KI-Chats anbietet, und wie ' +
     'sich die angepinnte Gliederung einer Seite verhält, und ob der Editor den Block mit dem ' +
-    'Cursor am linken Rand markiert, ob andere auf derselben Seite neben deinem Avatar sehen, ' +
+    'Cursor am linken Rand markiert und ob nur dessen Zeile (activeBlockMarkerSpan block oder ' +
+    'line), ob andere auf derselben Seite neben deinem Avatar sehen, ' +
     'ob du am Desktop oder mobil bist (presenceDeviceType), ob ein offener Tab sich mit einer ' +
     'Browser-Benachrichtigung meldet, wenn eine längere KI-Antwort fertig ist ' +
     '(chatDoneNotification), ob Codeblöcke blasse Zeilennummern zeigen (codeLineNumbers off, ' +
@@ -214,7 +223,10 @@ export const userPreferencesSetTool: AnyToolDefinition = defineTool({
     'outlineHoverExpand: true öffnet die Liste der Gliederung, sobald die Maus auf der Skala ' +
     'am rechten Rand ruht, false (Standard) erst beim Klick. activeBlockMarker: true ' +
     '(Standard) zeigt beim Schreiben einen feinen Strich im linken Rand neben dem Block, in ' +
-    'dem der Cursor steht; false lässt ihn weg. presenceDeviceType: true (Standard) lässt ' +
+    'dem der Cursor steht; false lässt ihn weg. activeBlockMarkerSpan: block (Standard) lässt ' +
+    'den Strich so hoch sein wie der ganze Block, line nur so hoch wie die Zeile, in der der ' +
+    'Cursor steht, auch in einem umbrechenden Absatz; er folgt dem Cursor beim Tippen und beim ' +
+    'Umbruch. Im Codeblock markiert er in beiden Fällen nur die Codezeile. presenceDeviceType: true (Standard) lässt ' +
     'die anderen, die dieselbe Seite gerade offen haben, neben deinem Avatar „Desktop“ oder ' +
     '„Mobil“ sehen (grob, im Browser aus Zeiger und Bildschirmbreite bestimmt, nie aus dem ' +
     'User-Agent, nirgends gespeichert); false sendet keinen Gerätetyp. chatDoneNotification: ' +

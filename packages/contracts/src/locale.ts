@@ -156,6 +156,21 @@ export type CodeLineNumbers = z.infer<typeof codeLineNumbersSchema>;
 export const DEFAULT_CODE_LINE_NUMBERS: CodeLineNumbers = 'hover';
 
 /**
+ * What the caret's line in the margin runs beside (issue #370). `block`
+ * marks the whole text block the caret is in, top to bottom (issue #238);
+ * `line` only the row the caret stands on, so in a long paragraph the eye
+ * lands on the very line being written. A code block marks the caret's line
+ * in both modes (issue #338): a block of code is read line by line anyway.
+ *
+ * `block` by default: it is what the line has always done, and it is the
+ * calmer of the two, because it moves only when the caret leaves a block.
+ */
+export const ACTIVE_BLOCK_MARKER_SPANS = ['block', 'line'] as const;
+export const activeBlockMarkerSpanSchema = z.enum(ACTIVE_BLOCK_MARKER_SPANS);
+export type ActiveBlockMarkerSpan = z.infer<typeof activeBlockMarkerSpanSchema>;
+export const DEFAULT_ACTIVE_BLOCK_MARKER_SPAN: ActiveBlockMarkerSpan = 'block';
+
+/**
  * How much the interface moves for this person (issue #299).
  *
  * `off` stills every transition and animation, as `prefers-reduced-motion`
@@ -309,6 +324,7 @@ export const userPreferencesSchema = z.object({
   outlineDodge: z.boolean(),
   outlineHoverExpand: z.boolean(),
   activeBlockMarker: z.boolean(),
+  activeBlockMarkerSpan: activeBlockMarkerSpanSchema,
   presenceDeviceType: z.boolean(),
   chatDoneNotification: z.boolean(),
   codeLineNumbers: codeLineNumbersSchema,
@@ -349,6 +365,7 @@ export const updateUserPreferencesRequestSchema = z
     outlineDodge: z.boolean().optional(),
     outlineHoverExpand: z.boolean().optional(),
     activeBlockMarker: z.boolean().optional(),
+    activeBlockMarkerSpan: activeBlockMarkerSpanSchema.optional(),
     presenceDeviceType: z.boolean().optional(),
     chatDoneNotification: z.boolean().optional(),
     codeLineNumbers: codeLineNumbersSchema.optional(),

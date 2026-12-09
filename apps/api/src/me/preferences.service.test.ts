@@ -14,6 +14,7 @@ const ROW = {
   outlineDodge: true,
   outlineHoverExpand: false,
   activeBlockMarker: true,
+  activeBlockMarkerSpan: 'BLOCK',
   presenceDeviceType: true,
   chatDoneNotification: true,
   codeLineNumbers: 'HOVER',
