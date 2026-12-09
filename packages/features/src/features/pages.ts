@@ -304,6 +304,16 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     // `sprache-waehlen`. The words name all three.
   }),
   defineFeature({
+    id: 'startseite-anpassen',
+    area: 'struktur',
+    since: '2026-12-09',
+    references: ['#375'],
+    ui: { path: '/arbeitsbereich' },
+    shortcuts: ['Strg+K, dann „Startseite anpassen“'],
+    // The arrangement is a field of the preference tools, which
+    // `sprache-waehlen` claims; the words name them.
+  }),
+  defineFeature({
     id: 'arbeitsbereiche-sortieren',
     area: 'struktur',
     since: '2026-09-25',
