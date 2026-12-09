@@ -31,6 +31,16 @@ async function openWorkspaceSettings(page: Page): Promise<void> {
   await expect(page.getByTestId('setting-row-ai.toolsEnabled')).toBeVisible({ timeout: 30_000 });
 }
 
+/**
+ * The settings form's own save button. "KI" also holds the key's form, with
+ * a "Speichern" of its own (issue #374).
+ */
+function saveButton(page: Page) {
+  return page
+    .locator('section[aria-labelledby="workspace-ai-settings-heading"]')
+    .getByRole('button', { name: 'Speichern' });
+}
+
 /** Another group of the dialog, which is the way out of a draft inside it. */
 function languageGroup(page: Page) {
   return page.getByTestId('settings-nav-language');
@@ -143,7 +153,7 @@ test.describe('Ungespeicherte Einstellungen', () => {
 
     await toolsSwitch(page).click();
     await expect(notice).not.toBeEmpty();
-    await page.getByRole('button', { name: 'Speichern' }).click();
+    await saveButton(page).click();
     await expect(page.getByTestId('workspace-settings-saved')).toBeVisible({ timeout: 30_000 });
     await expect(notice).toBeEmpty();
 
@@ -156,7 +166,7 @@ test.describe('Ungespeicherte Einstellungen', () => {
     // er war.
     await openWorkspaceSettings(page);
     await page.getByTestId('workspace-setting-reset-ai.toolsEnabled').click();
-    await page.getByRole('button', { name: 'Speichern' }).click();
+    await saveButton(page).click();
     await expect(page.getByTestId('workspace-settings-saved')).toBeVisible({ timeout: 30_000 });
   });
 });
