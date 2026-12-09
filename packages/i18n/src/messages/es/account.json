@@ -162,7 +162,7 @@
       },
       "CALENDAR": {
         "label": "Citas",
-        "description": "Poco antes de que empiece una cita de tu calendario."
+        "description": "Poco antes de que empiece un evento de tu calendario y cuando se alcance una fecha en una columna de base de datos para la que hayas pedido un recordatorio."
       },
       "AGENT": {
         "label": "Mensajes de agentes",

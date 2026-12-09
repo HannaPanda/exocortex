@@ -829,6 +829,16 @@
     },
     "where": "En una base de datos en la vista de tabla: en el menú de una columna, en «Configurar instrucción de IA»."
   },
+  "datenbank-erinnerungen": {
+    "title": "Recibir recordatorios para una fecha de una base de datos",
+    "summary": "Una columna de fecha te envía una notificación al móvil o al ordenador cuando llega la fecha de una fila: en fechas con hora, justo a tiempo o con la antelación que elijas; en fechas de todo el día, el mismo día a la hora que prefieras.",
+    "details": {
+      "p1": "El recordatorio se activa en el menú de la columna, dentro de «Configurar recordatorio». Con antelación puedes elegir 5, 10, 15 o 30 minutos, una o dos horas, o un día; para fechas de todo el día, cualquier hora en punto. Una campana junto al nombre de la columna indica que tienes activos los recordatorios para ella. Cada fecha avisa una sola vez; si la cambias, el recordatorio volverá a sonar en el nuevo momento programado.",
+      "p2": "Solo recibe el recordatorio quien lo haya activado. Si otra persona también quiere recibir avisos de esa columna, debe activarlos por su cuenta, ya que nadie puede activarlos en nombre de otra persona. Las horas se aplican en tu zona horaria. La notificación cuenta como un recordatorio de cita: cualquier dispositivo donde hayas desactivado las citas permanecerá en silencio. Las filas que ya no puedas leer o que estén en la papelera no enviarán avisos.",
+      "p3": "Los agentes consultan los recordatorios propios de una base de datos mediante exo_database_reminders, los activan o modifican con exo_database_reminder_set y los desactivan con exo_database_reminder_remove."
+    },
+    "where": "En una base de datos en la vista de tabla: en el menú de una columna de fecha, dentro de «Configurar recordatorio». Si un dispositivo recibe la notificación se configura en los ajustes, en Notificaciones, bajo «Citas»."
+  },
   "datenbank-dateien": {
     "title": "Subir archivos a una columna de archivos de una base de datos",
     "summary": "Una columna de tipo Archivos admite archivos directamente en la celda: mediante «Añadir archivo», arrastrándolos a la celda o pegándolos con Strg+V. Los archivos pertenecen a esa celda de la fila y no van a parar al texto de la página.",

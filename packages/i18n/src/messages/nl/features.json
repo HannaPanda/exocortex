@@ -829,6 +829,16 @@
     },
     "where": "In een database in de tabelweergave: in het menu van een kolom onder „AI-instructie instellen”."
   },
+  "datenbank-erinnerungen": {
+    "title": "Je laten herinneren aan een datum in een database",
+    "summary": "Een datumkolom stuurt je een melding op je telefoon of computer zodra de datum van een rij is bereikt: bij een datum met tijdstip precies op tijd of een instelbare tijd van tevoren, bij een datum van een hele dag op de dag zelf op een tijdstip dat jij kiest.",
+    "details": {
+      "p1": "Je schakelt de herinnering in via het menu van de kolom onder „Herinnering instellen”. Van tevoren zijn 5, 10, 15 of 30 minuten, een of twee uur of een dag mogelijk; voor datums van een hele dag elk heel uur. Een belletje naast de kolomnaam laat zien dat je aan deze kolom herinnerd wordt. Elke datum meldt zich één keer; verplaats je deze, dan komt de herinnering voor het nieuwe tijdstip opnieuw.",
+      "p2": "Alleen degene die de herinnering heeft ingeschakeld, krijgt een herinnering. Als iemand anders ook aan dezelfde kolom herinnerd wil worden, schakelt diegene dit voor zichzelf in; niemand kan het voor een ander inschakelen. De tijden gelden in jouw tijdzone. De melding telt als afspraakherinnering: een apparaat waarop je afspraken hebt uitgeschakeld, blijft stil. Rijen die je niet meer mag lezen of die in de prullenbak staan, melden zich niet.",
+      "p3": "Agents lezen de eigen herinneringen van een database met exo_database_reminders, schakelen er een in of wijzigen deze met exo_database_reminder_set en zetten hem weer uit met exo_database_reminder_remove."
+    },
+    "where": "In een database in de tabelweergave: in het menu van een datumkolom onder „Herinnering instellen”. Of een apparaat de melding ontvangt, staat in de instellingen onder Meldingen bij „Afspraken”."
+  },
   "datenbank-dateien": {
     "title": "Bestanden uploaden naar een bestandenkolom van een database",
     "summary": "Een kolom van het type Bestanden neemt bestanden direct in de cel op: via „Bestand toevoegen”, door naar de cel te slepen of door te plakken met Strg+V. De bestanden horen bij deze cel van de rij en komen niet in de tekst van de pagina terecht.",

@@ -162,7 +162,7 @@
       },
       "CALENDAR": {
         "label": "Appuntamenti",
-        "description": "Poco prima che inizi un appuntamento del tuo calendario."
+        "description": "Poco prima che inizi un evento del tuo calendario e quando viene raggiunta una data in una colonna di un database per cui hai richiesto un promemoria."
       },
       "AGENT": {
         "label": "Messaggi dagli agenti",

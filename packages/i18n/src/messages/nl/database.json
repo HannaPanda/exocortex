@@ -246,6 +246,8 @@
     "moveRight": "Naar rechts",
     "manageOptions": "Opties beheren",
     "dateFormat": "Datumnotatie",
+    "reminderSetUp": "Herinnering instellen",
+    "reminderEdit": "Herinnering bewerken",
     "configure": "{type} instellen",
     "delete": "Eigenschap verwijderen",
     "save": "Opslaan",
@@ -539,5 +541,17 @@
     "openCells": "{name}: {count, plural, one {Eén cel is niet ingevuld.} other {# cellen zijn niet ingevuld.}} Model: {model}",
     "retryRun": "Opnieuw proberen",
     "dismiss": "Verbergen"
+  },
+  "dateReminder": {
+    "marker": "Je ontvangt herinneringen voor de datums in deze kolom",
+    "enable": "Herinner mij",
+    "leadLabel": "Bij een datum met tijd",
+    "leadOnTime": "Precies op tijd",
+    "leadMinutes": "{minutes} minuten van tevoren",
+    "leadHours": "{hours, plural, one {# uur van tevoren} other {# uur van tevoren}}",
+    "leadDay": "Een dag van tevoren",
+    "hourLabel": "Bij een datum die de hele dag duurt, op de dag om",
+    "hour": "{hour}:00 uur",
+    "hint": "Wanneer de datum van een rij in deze kolom is bereikt, ontvang je een melding op je apparaten die afspraken ontvangen. Alleen jij: iedereen die ook herinnerd wil worden, schakelt dit voor zichzelf in."
   }
 }

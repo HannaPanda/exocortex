@@ -246,6 +246,8 @@
     "moveRight": "Vers la droite",
     "manageOptions": "Gérer les options",
     "dateFormat": "Format de date",
+    "reminderSetUp": "Configurer un rappel",
+    "reminderEdit": "Modifier le rappel",
     "configure": "Configurer {type}",
     "delete": "Supprimer la propriété",
     "save": "Enregistrer",
@@ -539,5 +541,17 @@
     "openCells": "{name} : {count, plural, one {Une cellule n’a pas été remplie.} many {# de cellules n’ont pas été remplies.} other {# cellules n’ont pas été remplies.}} Modèle : {model}",
     "retryRun": "Réessayer",
     "dismiss": "Masquer"
+  },
+  "dateReminder": {
+    "marker": "Tu recevras un rappel pour les dates de cette colonne",
+    "enable": "Me rappeler",
+    "leadLabel": "Pour une date avec heure",
+    "leadOnTime": "À l’heure exacte",
+    "leadMinutes": "{minutes} minutes avant",
+    "leadHours": "{hours, plural, one {# heure avant} many {# d’heures avant} other {# heures avant}}",
+    "leadDay": "Un jour avant",
+    "hourLabel": "Pour une date sur toute la journée, le jour même à",
+    "hour": "{hour} h 00",
+    "hint": "Lorsque la date d’une ligne de cette colonne arrive, tu reçois une notification sur tes appareils connectés. Toi seul·e : les autres personnes qui souhaitent un rappel doivent l’activer pour elles-mêmes."
   }
 }

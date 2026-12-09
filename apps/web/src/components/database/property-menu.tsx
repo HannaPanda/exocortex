@@ -3,6 +3,7 @@
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
+  BellIcon,
   InfoIcon,
   MoreVerticalIcon,
   PlusIcon,
@@ -15,11 +16,9 @@ import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import {
-  type DatabaseDatePropertyConfig,
   type DatabaseProperty,
   type DatabaseView,
   formatUniqueId,
-  parseDatePropertyConfig,
   parseUniqueIdPropertyConfig,
 } from '@exocortex/contracts';
 import {
@@ -42,7 +41,6 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-  Switch,
 } from '@exocortex/ui';
 
 import {
@@ -56,6 +54,8 @@ import {
 import { type AiFillControls } from './ai-fill';
 import { ColumnFitItem } from './column-fit-item';
 import { type ColumnSortControls, ColumnSortIndicator, ColumnSortItems } from './column-sort';
+import { DateFormatEditor } from './date-format-editor';
+import { DateReminderPopover, useColumnReminder } from './date-reminder';
 import {
   isPropertyConfigComplete,
   type PropertyConfig,
@@ -112,6 +112,7 @@ export function PropertyMenu({
   const [renaming, setRenaming] = React.useState(false);
   const [managingOptions, setManagingOptions] = React.useState(false);
   const [editingDateFormat, setEditingDateFormat] = React.useState(false);
+  const [editingReminder, setEditingReminder] = React.useState(false);
   const [editingUniqueId, setEditingUniqueId] = React.useState(false);
   const [editingConfig, setEditingConfig] = React.useState(false);
   const [editingDescription, setEditingDescription] = React.useState(false);
@@ -124,6 +125,8 @@ export function PropertyMenu({
 
   const hasOptions = OPTION_PROPERTY_TYPES.has(property.type);
   const hasConfig = CONFIGURED_PROPERTY_TYPE_SET.has(property.type);
+
+  const { reminder, marker: reminderMarker } = useColumnReminder(documentId, property, readOnly);
 
   const hasAi = property.ai !== null && property.ai !== undefined;
   const aiMarker = hasAi ? (
@@ -167,6 +170,7 @@ export function PropertyMenu({
           <span className="flex min-w-0 items-center gap-1">
             <span className="truncate">{property.name}</span>
             {aiMarker}
+            {reminderMarker}
             {descriptionMark}
             <ColumnSortIndicator sorts={sort.sorts} columnKey={property.id} />
           </span>
@@ -216,9 +220,17 @@ export function PropertyMenu({
             </DropdownMenuItem>
           ) : null}
           {property.type === 'DATE' ? (
-            <DropdownMenuItem onClick={() => setEditingDateFormat(true)}>
-              <SettingsIcon /> {t('dateFormat')}
-            </DropdownMenuItem>
+            <>
+              <DropdownMenuItem onClick={() => setEditingDateFormat(true)}>
+                <SettingsIcon /> {t('dateFormat')}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => setEditingReminder(true)}
+                data-testid={`property-reminder-${property.id}`}
+              >
+                <BellIcon /> {t(reminder === null ? 'reminderSetUp' : 'reminderEdit')}
+              </DropdownMenuItem>
+            </>
           ) : null}
           {property.type === 'UNIQUE_ID' ? (
             <DropdownMenuItem
@@ -312,6 +324,14 @@ export function PropertyMenu({
         </PopoverContent>
       </Popover>
 
+      <DateReminderPopover
+        open={editingReminder}
+        onOpenChange={setEditingReminder}
+        documentId={documentId}
+        property={property}
+        reminder={reminder}
+      />
+
       <Popover open={editingUniqueId} onOpenChange={setEditingUniqueId}>
         {/* Same programmatic-anchor pattern as the popovers above. */}
         <PopoverTrigger render={<span />} nativeButton={false} />
@@ -360,67 +380,6 @@ export function PropertyMenu({
         </DialogContent>
       </Dialog>
     </>
-  );
-}
-
-/**
- * The two switches that turn a plain date into a calendar event: a time of day,
- * and an end. Both live on the property because they decide the shape of every
- * value it holds, so the whole column changes together or not at all.
- *
- * Turning the span off again is refused by the API while rows still carry an
- * end (`database_property_date_range_in_use`), which surfaces here as the
- * mutation's error message rather than as silent data loss.
- */
-function DateFormatEditor({
-  documentId,
-  property,
-}: {
-  documentId: string;
-  property: DatabaseProperty;
-}) {
-  const t = useTranslations('database.propertyMenu');
-  const updateProperty = useUpdateDatabaseProperty(documentId);
-  const config = parseDatePropertyConfig(property.config);
-
-  const submit = (next: Partial<DatabaseDatePropertyConfig>) => {
-    updateProperty.mutate({
-      propertyId: property.id,
-      // The API replaces the whole config bag, so every field is sent, not only
-      // the one that changed.
-      request: { config: { ...config, ...next } },
-    });
-  };
-
-  return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-3">
-        <Label htmlFor={`date-time-${property.id}`} className="text-sm font-normal">
-          {t('includeTime')}
-        </Label>
-        <Switch
-          id={`date-time-${property.id}`}
-          checked={config.includeTime}
-          onCheckedChange={(checked) => submit({ includeTime: checked })}
-        />
-      </div>
-      <div className="flex items-center justify-between gap-3">
-        <Label htmlFor={`date-range-${property.id}`} className="text-sm font-normal">
-          {t('isRange')}
-        </Label>
-        <Switch
-          id={`date-range-${property.id}`}
-          checked={config.isRange}
-          onCheckedChange={(checked) => submit({ isRange: checked })}
-        />
-      </div>
-      <p className="text-xs text-muted-foreground">{t('rangeHint')}</p>
-      {updateProperty.isError ? (
-        <p role="alert" className="text-xs text-destructive-text">
-          {updateProperty.error.message}
-        </p>
-      ) : null}
-    </div>
   );
 }
 

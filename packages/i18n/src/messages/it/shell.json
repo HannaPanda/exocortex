@@ -639,7 +639,12 @@
       "editDescriptionKeywords": "descrizione database testo spiegazione sottotitolo aggiungi modifica",
       "hideDescription": "Nascondi descrizione database",
       "showDescription": "Mostra descrizione database",
-      "toggleDescriptionKeywords": "descrizione database attiva disattiva mostra nascondi"
+      "toggleDescriptionKeywords": "descrizione database attiva disattiva mostra nascondi",
+      "dateReminder": "Ricorda alla data",
+      "dateReminderPlaceholder": "Quale colonna data?",
+      "dateReminderKeywords": "promemoria ricordare data scadenza notifica push campana appuntamento",
+      "dateReminderOn": "Attiva promemoria: {name}",
+      "dateReminderOff": "Disattiva promemoria: {name}"
     },
     "rowSelection": {
       "selectAll": "Seleziona tutte le righe",

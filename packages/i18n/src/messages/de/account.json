@@ -162,7 +162,7 @@
       },
       "CALENDAR": {
         "label": "Termine",
-        "description": "Kurz bevor ein Termin aus deinem Kalender anfängt."
+        "description": "Kurz bevor ein Termin aus deinem Kalender anfängt, und wenn ein Datum in einer Datenbankspalte erreicht ist, an das du dich erinnern lässt."
       },
       "AGENT": {
         "label": "Nachrichten von Agenten",

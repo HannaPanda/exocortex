@@ -639,7 +639,12 @@
       "editDescriptionKeywords": "beschrijving database tekst uitleg ondertitel toevoegen bewerken",
       "hideDescription": "Databasebeschrijving verbergen",
       "showDescription": "Databasebeschrijving weergeven",
-      "toggleDescriptionKeywords": "beschrijving database aan uit schakelen tonen verbergen"
+      "toggleDescriptionKeywords": "beschrijving database aan uit schakelen tonen verbergen",
+      "dateReminder": "Herinneren op datum",
+      "dateReminderPlaceholder": "Welke datumkolom?",
+      "dateReminderKeywords": "herinnering herinneren datum deadline vervaldatum melding notificatie push bel afspraak",
+      "dateReminderOn": "Herinnering inschakelen: {name}",
+      "dateReminderOff": "Herinnering uitschakelen: {name}"
     },
     "rowSelection": {
       "selectAll": "Alle rijen selecteren",

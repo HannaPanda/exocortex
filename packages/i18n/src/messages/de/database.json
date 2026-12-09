@@ -246,6 +246,8 @@
     "moveRight": "Nach rechts",
     "manageOptions": "Optionen verwalten",
     "dateFormat": "Datumsformat",
+    "reminderSetUp": "Erinnerung einrichten",
+    "reminderEdit": "Erinnerung ändern",
     "configure": "{type} einrichten",
     "delete": "Eigenschaft löschen",
     "save": "Speichern",
@@ -539,5 +541,17 @@
     "openCells": "{name}: {count, plural, one {Eine Zelle wurde nicht ausgefüllt.} other {# Zellen wurden nicht ausgefüllt.}} Modell: {model}",
     "retryRun": "Noch einmal versuchen",
     "dismiss": "Ausblenden"
+  },
+  "dateReminder": {
+    "marker": "Du wirst an die Daten dieser Spalte erinnert",
+    "enable": "An mich erinnern",
+    "leadLabel": "Bei einem Datum mit Uhrzeit",
+    "leadOnTime": "Pünktlich zur Uhrzeit",
+    "leadMinutes": "{minutes} Minuten vorher",
+    "leadHours": "{hours, plural, one {# Stunde vorher} other {# Stunden vorher}}",
+    "leadDay": "Einen Tag vorher",
+    "hourLabel": "Bei einem ganztägigen Datum, am Tag um",
+    "hour": "{hour}:00 Uhr",
+    "hint": "Wenn das Datum einer Zeile in dieser Spalte erreicht ist, bekommst du eine Benachrichtigung auf deine Geräte, die Termine hören. Nur du: wer sonst erinnert werden will, schaltet es für sich selbst ein."
   }
 }

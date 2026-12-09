@@ -206,6 +206,22 @@ calendar date in the browser (`components/shell/upcoming-day.ts`), like
 everywhere else. The account preference `overviewUpcoming` (default on,
 `exo_me_preferences_set`) hides it, and the API then skips the query.
 
+### Reminders on a date column (issue #372)
+
+A person can ask to be reminded of the dates in one DATE column: a
+`database_date_reminder` row for that person and column, set in the column's
+menu ("Erinnerung einrichten", `components/database/date-reminder.tsx`) or with
+`exo_database_reminder_set`, read with `exo_database_reminders`, removed with
+`exo_database_reminder_remove` (`PATCH`/`DELETE
+/api/documents/:id/properties/:propertyId/reminder`, `GET
+/api/documents/:id/date-reminders`). Every route acts on the caller's own row;
+none names another person, so nobody receives a push they did not switch on.
+Reading the database is enough to switch one on. A recipient from a PERSON
+column was left out deliberately: it would make one person's setting ring
+somebody else's phone, and the push preference lives on that other person's
+device. The minute sweep of the calendar reminders sends them (see
+`docs/background-jobs.md`, "remind").
+
 ### The `overlaps` filter operator
 
 `overlaps` takes `value: [fromIso, toIso]` and matches every row whose span

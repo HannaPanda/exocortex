@@ -639,7 +639,12 @@
       "editDescriptionKeywords": "beschreibung datenbank text erklärung untertitel hinzufügen bearbeiten",
       "hideDescription": "Datenbankbeschreibung ausblenden",
       "showDescription": "Datenbankbeschreibung anzeigen",
-      "toggleDescriptionKeywords": "beschreibung datenbank ein aus blenden zeigen verstecken"
+      "toggleDescriptionKeywords": "beschreibung datenbank ein aus blenden zeigen verstecken",
+      "dateReminder": "An Datum erinnern",
+      "dateReminderPlaceholder": "Welche Datumsspalte?",
+      "dateReminderKeywords": "erinnerung erinnern datum frist fällig benachrichtigung push glocke termin",
+      "dateReminderOn": "Erinnerung einschalten: {name}",
+      "dateReminderOff": "Erinnerung ausschalten: {name}"
     },
     "rowSelection": {
       "selectAll": "Alle Zeilen auswählen",

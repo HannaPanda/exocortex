@@ -639,7 +639,12 @@
       "editDescriptionKeywords": "descripción base de datos texto explicación subtítulo añadir editar",
       "hideDescription": "Ocultar descripción de la base de datos",
       "showDescription": "Mostrar descripción de la base de datos",
-      "toggleDescriptionKeywords": "descripción base de datos activar desactivar alternar mostrar ocultar"
+      "toggleDescriptionKeywords": "descripción base de datos activar desactivar alternar mostrar ocultar",
+      "dateReminder": "Recordar en fecha",
+      "dateReminderPlaceholder": "¿Qué columna de fecha?",
+      "dateReminderKeywords": "recordatorio recordar fecha plazo vencimiento notificación push campana cita",
+      "dateReminderOn": "Activar recordatorio: {name}",
+      "dateReminderOff": "Desactivar recordatorio: {name}"
     },
     "rowSelection": {
       "selectAll": "Seleccionar todas las filas",

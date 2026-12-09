@@ -237,7 +237,8 @@ architecture decision behind it, so the details are one search away.
   request is refused rather than filtered (ADR-044)
 - calendars: iCal import and export, reminders, event pages
 - push notifications on the installed app (ADR-048): an appointment about to
-  start, a comment on one's own page, and an agent that has something to say
+  start, a date in a database column one asked to be reminded of (issue #372),
+  a comment on one's own page, and an agent that has something to say
   through `exo_push_send`. A subscription is a device rather than a person, so
   the phone and the desktop accept different kinds; the payload is encrypted to
   the device, so the push service in between carries an envelope it cannot

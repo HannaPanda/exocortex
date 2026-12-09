@@ -103,6 +103,7 @@ export function DatabaseShell({
     readOnly,
     enabled: onActiveViewResolved !== undefined,
     description,
+    properties: properties.data,
   });
 
   if (properties.isPending || views.isPending) {

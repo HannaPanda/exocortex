@@ -162,7 +162,7 @@
       },
       "CALENDAR": {
         "label": "Compromissos",
-        "description": "Pouco antes de um compromisso do seu calendário começar."
+        "description": "Pouco antes de um compromisso do seu calendário começar e quando for atingida uma data em uma coluna do banco de dados para a qual você configurou um lembrete."
       },
       "AGENT": {
         "label": "Mensagens de agentes",

@@ -246,6 +246,8 @@
     "moveRight": "Mover para a direita",
     "manageOptions": "Gerenciar opções",
     "dateFormat": "Formato de data",
+    "reminderSetUp": "Configurar lembrete",
+    "reminderEdit": "Alterar lembrete",
     "configure": "Configurar {type}",
     "delete": "Excluir propriedade",
     "save": "Salvar",
@@ -539,5 +541,17 @@
     "openCells": "{name}: {count, plural, one {Uma célula não foi preenchida.} many {# células não foram preenchidas.} other {# células não foram preenchidas.}} Modelo: {model}",
     "retryRun": "Tentar novamente",
     "dismiss": "Ocultar"
+  },
+  "dateReminder": {
+    "marker": "Você receberá lembretes para as datas desta coluna",
+    "enable": "Lembrar de mim",
+    "leadLabel": "Para datas com horário",
+    "leadOnTime": "No horário exato",
+    "leadMinutes": "{minutes} minutos antes",
+    "leadHours": "{hours, plural, one {# hora antes} many {# horas antes} other {# horas antes}}",
+    "leadDay": "1 dia antes",
+    "hourLabel": "Para datas de dia inteiro, no dia às",
+    "hour": "{hour}:00",
+    "hint": "Quando a data de uma linha nesta coluna for atingida, você receberá uma notificação nos seus dispositivos que recebem alertas. Apenas você: quem mais quiser receber lembretes precisa ativar isso por conta própria."
   }
 }

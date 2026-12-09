@@ -639,7 +639,12 @@
       "editDescriptionKeywords": "description database text explanation subtitle add edit",
       "hideDescription": "Hide database description",
       "showDescription": "Show database description",
-      "toggleDescriptionKeywords": "description database on off toggle show hide"
+      "toggleDescriptionKeywords": "description database on off toggle show hide",
+      "dateReminder": "Remind on date",
+      "dateReminderPlaceholder": "Which date column?",
+      "dateReminderKeywords": "reminder remind date deadline due notification push bell appointment",
+      "dateReminderOn": "Turn on reminder: {name}",
+      "dateReminderOff": "Turn off reminder: {name}"
     },
     "rowSelection": {
       "selectAll": "Select all rows",

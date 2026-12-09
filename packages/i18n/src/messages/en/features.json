@@ -829,6 +829,16 @@
     },
     "where": "In a database in table view: in a column’s menu under “Set up AI instruction”."
   },
+  "datenbank-erinnerungen": {
+    "title": "Get reminded about a date in a database",
+    "summary": "A date column sends a notification to your phone or computer when a row’s date is reached: for a date with a time, right on time or a chosen time beforehand; for an all-day date, on the day at a time you choose.",
+    "details": {
+      "p1": "You turn on reminders in the column menu under “Set reminder”. Beforehand options are 5, 10, 15, or 30 minutes, one or two hours, or one day; for all-day dates, any full hour. A bell next to the column name shows that you are being reminded about this column. Each date alerts you once; if you move it, the reminder goes off again for the new time.",
+      "p2": "Only the person who turned on the reminder is reminded. Anyone else who wants to be reminded about the same column turns it on for themselves, and no one can turn it on for anyone else. Times apply in your time zone. The notification counts as an appointment reminder: a device on which you have turned off appointments stays silent. Rows that you can no longer read or that are in the trash do not alert you.",
+      "p3": "Agents read their own reminders for a database with exo_database_reminders, turn one on or change it with exo_database_reminder_set, and turn it off again with exo_database_reminder_remove."
+    },
+    "where": "In a database in the table view: in the menu of a date column under “Set reminder”. Whether a device receives the notification is found in Settings under Notifications next to “Appointments”."
+  },
   "datenbank-dateien": {
     "title": "Upload files into a files column of a database",
     "summary": "A column of type files accepts files directly into the cell: via “Add file”, by dragging onto the cell, or by pasting with Ctrl+V. The files belong to this cell of the row and do not end up in the page text.",

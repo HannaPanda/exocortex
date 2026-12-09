@@ -829,6 +829,16 @@
     },
     "where": "W bazie danych w widoku tabeli: w menu kolumny pod „Skonfiguruj instrukcję AI”."
   },
+  "datenbank-erinnerungen": {
+    "title": "Przypomnienia o dacie w bazie danych",
+    "summary": "Kolumna daty wysyła powiadomienie na twój telefon lub komputer, gdy nadejdzie data z danego wiersza: w przypadku daty z godziną punktualnie lub o wybraną chwilę wcześniej, a przy dacie całodniowej – w wybranym dniu o ustawionej godzinie.",
+    "details": {
+      "p1": "Przypomnienie włączysz w menu kolumny pod „Ustaw przypomnienie”. Wyprzedzenie może wynosić 5, 10, 15 lub 30 minut, jedną lub dwie godziny albo jeden dzień, a dla dat całodniowych dowolną pełną godzinę. Dzwonek obok nazwy kolumny oznacza, że masz włączone przypomnienia dla tej kolumny. Każda data przypomina o sobie raz; po jej przesunięciu przypomnienie pojawi się ponownie w nowym terminie.",
+      "p2": "Przypomnienie otrzymuje tylko osoba, która je włączyła. Inne osoby chcące otrzymywać przypomnienia z tej samej kolumny włączają je same dla siebie – nikt nie może włączyć ich komuś innemu. Godziny obowiązują w twojej strefie czasowej. To powiadomienie liczy się jako przypomnienie o wydarzeniu: urządzenie, na którym masz wyłączone powiadomienia o wydarzeniach, pozostanie wyciszone. Wiersze, do których nie masz już dostępu lub które trafiły do kosza, nie wysyłają powiadomień.",
+      "p3": "Agenci odczytują własne przypomnienia bazy danych za pomocą exo_database_reminders, włączają lub zmieniają je przez exo_database_reminder_set, a wyłączają za pomocą exo_database_reminder_remove."
+    },
+    "where": "W bazie danych w widoku tabeli: w menu kolumny daty pod „Ustaw przypomnienie”. To, czy dane urządzenie odbiera powiadomienia, sprawdzisz w Ustawieniach w sekcji Powiadomienia przy pozycji „Wydarzenia”."
+  },
   "datenbank-dateien": {
     "title": "Przesyłanie plików do kolumny typu Pliki w bazie danych",
     "summary": "Kolumna typu Pliki przyjmuje pliki bezpośrednio w komórce: przez „Dodaj plik”, przeciągając je na komórkę lub wklejając za pomocą Strg+V. Pliki należą do tej komórki wiersza i nie trafiają do tekstu strony.",

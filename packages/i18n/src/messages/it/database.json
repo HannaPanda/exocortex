@@ -246,6 +246,8 @@
     "moveRight": "Sposta a destra",
     "manageOptions": "Gestisci opzioni",
     "dateFormat": "Formato data",
+    "reminderSetUp": "Imposta promemoria",
+    "reminderEdit": "Modifica promemoria",
     "configure": "Configura {type}",
     "delete": "Elimina proprietà",
     "save": "Salva",
@@ -539,5 +541,17 @@
     "openCells": "{name}: {count, plural, one {Una cella non è stata compilata.} many {# celle non sono state compilate.} other {# celle non sono state compilate.}} Modello: {model}",
     "retryRun": "Riprova",
     "dismiss": "Ignora"
+  },
+  "dateReminder": {
+    "marker": "Riceverai un promemoria per le date di questa colonna",
+    "enable": "Ricordamelo",
+    "leadLabel": "Per date con orario",
+    "leadOnTime": "All’orario stabilito",
+    "leadMinutes": "{minutes} minuti prima",
+    "leadHours": "{hours, plural, one {# ora prima} many {# ore prima} other {# ore prima}}",
+    "leadDay": "Un giorno prima",
+    "hourLabel": "Per date dell’intera giornata, alle ore",
+    "hour": "{hour}:00",
+    "hint": "Quando viene raggiunta la data di una riga in questa colonna, riceverai una notifica sui dispositivi che supportano i promemoria. Vale solo per te: chiunque altro desideri un promemoria deve attivarlo autonomamente."
   }
 }

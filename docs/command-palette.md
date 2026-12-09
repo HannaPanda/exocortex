@@ -35,7 +35,7 @@ apps/web/src/components/palette/
   contributions.tsx        usePaletteContribution: commands a mounted surface offers
   palette-requests.tsx     usePaletteRequest: asking a control elsewhere to act
   page-commands.tsx        the open page's actions (body and top-bar menu), layout and move menus
-  database-commands.tsx    the open database's rows and views
+  database-commands.tsx    the open database's rows and views, reminders on its date columns
 ```
 
 A command is a `PaletteCommand`:

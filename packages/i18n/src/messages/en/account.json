@@ -162,7 +162,7 @@
       },
       "CALENDAR": {
         "label": "Events",
-        "description": "Shortly before an event from your calendar starts."
+        "description": "Shortly before an event from your calendar starts, and when a date in a database column is reached that you set a reminder for."
       },
       "AGENT": {
         "label": "Messages from agents",

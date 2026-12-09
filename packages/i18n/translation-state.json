@@ -137,8 +137,8 @@
       "output": "16fec1d423b7606c"
     },
     "account.notifications.kinds.CALENDAR.description": {
-      "source": "5b5c580841c2497b",
-      "output": "2fcff8aa1720a486"
+      "source": "fc9c140bc343d63d",
+      "output": "fb0addf2d6a2f05b"
     },
     "account.notifications.kinds.CALENDAR.label": {
       "source": "b047659c7285e08d",
@@ -6328,6 +6328,46 @@
       "source": "39057052d5912dfc",
       "output": "8444626645fa5275"
     },
+    "database.dateReminder.enable": {
+      "source": "645fc742cbb03907",
+      "output": "4e679adbfcc8b3fc"
+    },
+    "database.dateReminder.hint": {
+      "source": "bafcc4bfd12829bf",
+      "output": "a118a0ed531b0159"
+    },
+    "database.dateReminder.hour": {
+      "source": "731dac1366f92efc",
+      "output": "26851afd0815cad4"
+    },
+    "database.dateReminder.hourLabel": {
+      "source": "5f78ed2ef57d0469",
+      "output": "0321fdb723f1e165"
+    },
+    "database.dateReminder.leadDay": {
+      "source": "4c24c0dd9e35923a",
+      "output": "a8b499336a9ef441"
+    },
+    "database.dateReminder.leadHours": {
+      "source": "0abb4d31df48c784",
+      "output": "3a0cc280301e51de"
+    },
+    "database.dateReminder.leadLabel": {
+      "source": "c35f7d4f83c9d345",
+      "output": "c631c381e567f9a8"
+    },
+    "database.dateReminder.leadMinutes": {
+      "source": "d80d474d5257f87b",
+      "output": "63959d750dce1f8a"
+    },
+    "database.dateReminder.leadOnTime": {
+      "source": "087facf38e8789a0",
+      "output": "744029aae66445a8"
+    },
+    "database.dateReminder.marker": {
+      "source": "1e5184a2ef7370ec",
+      "output": "9c9ef56cb2fec0f6"
+    },
     "database.description.add": {
       "source": "a996e84f64489131",
       "output": "99613497a305e67c"
@@ -6895,6 +6935,14 @@
     "database.propertyMenu.rangeHint": {
       "source": "a7a88c00ee1769b0",
       "output": "6fd33256acfc6cdb"
+    },
+    "database.propertyMenu.reminderEdit": {
+      "source": "23fa71de7c0195d6",
+      "output": "1f1353b055df3e95"
+    },
+    "database.propertyMenu.reminderSetUp": {
+      "source": "af396eac8e02e824",
+      "output": "ff20be3a0d27d170"
     },
     "database.propertyMenu.rename": {
       "source": "83e07ed1f359d9be",
@@ -14951,6 +14999,30 @@
     "features.datenbank-eindeutige-id.where": {
       "source": "45567d1dc1e08aab",
       "output": "31e3162f2f72ca2d"
+    },
+    "features.datenbank-erinnerungen.details.p1": {
+      "source": "bef99f42fd78c85a",
+      "output": "3b456400ba2cea7a"
+    },
+    "features.datenbank-erinnerungen.details.p2": {
+      "source": "825d44f9f29bf60c",
+      "output": "fdeec0c863f63618"
+    },
+    "features.datenbank-erinnerungen.details.p3": {
+      "source": "129117417132c223",
+      "output": "460ef8665a8dde0d"
+    },
+    "features.datenbank-erinnerungen.summary": {
+      "source": "f13320b4fcb6dbc1",
+      "output": "bd0f8c439b3832eb"
+    },
+    "features.datenbank-erinnerungen.title": {
+      "source": "878b98560096f574",
+      "output": "748d4f2bbfed8566"
+    },
+    "features.datenbank-erinnerungen.where": {
+      "source": "aa5789f5f3fe5d19",
+      "output": "6974fc5851c68843"
     },
     "features.datenbank-ki-spalten.details.p1": {
       "source": "27900abfd706a78b",
@@ -25188,6 +25260,26 @@
       "source": "0116521338e49f9c",
       "output": "81ff77afd99abbed"
     },
+    "shell.paletteCommands.database.dateReminder": {
+      "source": "ca3807ce40bfd51d",
+      "output": "1f92235b4fb0cdb3"
+    },
+    "shell.paletteCommands.database.dateReminderKeywords": {
+      "source": "e4fd058d9d706222",
+      "output": "f6cff594499522b1"
+    },
+    "shell.paletteCommands.database.dateReminderOff": {
+      "source": "cc122bdbdfe9f71a",
+      "output": "573a3acbd3af4075"
+    },
+    "shell.paletteCommands.database.dateReminderOn": {
+      "source": "576e3303a748e472",
+      "output": "3b3803f9efb80581"
+    },
+    "shell.paletteCommands.database.dateReminderPlaceholder": {
+      "source": "50c3112a64ae3eae",
+      "output": "871bf16d5b77f93a"
+    },
     "shell.paletteCommands.database.editDescription": {
       "source": "b354630c68492e9d",
       "output": "b40372fc8d0fca37"
@@ -29679,8 +29771,8 @@
       "output": "3df8ea3e1cde8c78"
     },
     "account.notifications.kinds.CALENDAR.description": {
-      "source": "5b5c580841c2497b",
-      "output": "7189f5c2a8351635"
+      "source": "fc9c140bc343d63d",
+      "output": "2e94dcfe729cf3d6"
     },
     "account.notifications.kinds.CALENDAR.label": {
       "source": "b047659c7285e08d",
@@ -35870,6 +35962,46 @@
       "source": "39057052d5912dfc",
       "output": "2fe17e8b13feed58"
     },
+    "database.dateReminder.enable": {
+      "source": "645fc742cbb03907",
+      "output": "b843303f27a8f98e"
+    },
+    "database.dateReminder.hint": {
+      "source": "bafcc4bfd12829bf",
+      "output": "8b5fdc4fa3978bcd"
+    },
+    "database.dateReminder.hour": {
+      "source": "731dac1366f92efc",
+      "output": "26851afd0815cad4"
+    },
+    "database.dateReminder.hourLabel": {
+      "source": "5f78ed2ef57d0469",
+      "output": "886a142f1de5e0a0"
+    },
+    "database.dateReminder.leadDay": {
+      "source": "4c24c0dd9e35923a",
+      "output": "2e86d04d03cbee9a"
+    },
+    "database.dateReminder.leadHours": {
+      "source": "0abb4d31df48c784",
+      "output": "bef0827436a4b134"
+    },
+    "database.dateReminder.leadLabel": {
+      "source": "c35f7d4f83c9d345",
+      "output": "3b849269641ca876"
+    },
+    "database.dateReminder.leadMinutes": {
+      "source": "d80d474d5257f87b",
+      "output": "14a29afc5f78457a"
+    },
+    "database.dateReminder.leadOnTime": {
+      "source": "087facf38e8789a0",
+      "output": "15cbf6dac2c6d1da"
+    },
+    "database.dateReminder.marker": {
+      "source": "1e5184a2ef7370ec",
+      "output": "129f0c3903d7d02d"
+    },
     "database.description.add": {
       "source": "a996e84f64489131",
       "output": "ce3c07db32731434"
@@ -36437,6 +36569,14 @@
     "database.propertyMenu.rangeHint": {
       "source": "a7a88c00ee1769b0",
       "output": "a502b48b34cab240"
+    },
+    "database.propertyMenu.reminderEdit": {
+      "source": "23fa71de7c0195d6",
+      "output": "1b93794361ee2439"
+    },
+    "database.propertyMenu.reminderSetUp": {
+      "source": "af396eac8e02e824",
+      "output": "430fa37e1e6b8c41"
     },
     "database.propertyMenu.rename": {
       "source": "83e07ed1f359d9be",
@@ -44493,6 +44633,30 @@
     "features.datenbank-eindeutige-id.where": {
       "source": "45567d1dc1e08aab",
       "output": "c8fe0de1b86b2778"
+    },
+    "features.datenbank-erinnerungen.details.p1": {
+      "source": "bef99f42fd78c85a",
+      "output": "4ef2c404eea9baaf"
+    },
+    "features.datenbank-erinnerungen.details.p2": {
+      "source": "825d44f9f29bf60c",
+      "output": "101b515210e82f66"
+    },
+    "features.datenbank-erinnerungen.details.p3": {
+      "source": "129117417132c223",
+      "output": "58acfdf32ef0d1ed"
+    },
+    "features.datenbank-erinnerungen.summary": {
+      "source": "f13320b4fcb6dbc1",
+      "output": "8e79e95589f8ac48"
+    },
+    "features.datenbank-erinnerungen.title": {
+      "source": "878b98560096f574",
+      "output": "67ec3405757bafd1"
+    },
+    "features.datenbank-erinnerungen.where": {
+      "source": "aa5789f5f3fe5d19",
+      "output": "43c5322502ce907e"
     },
     "features.datenbank-ki-spalten.details.p1": {
       "source": "27900abfd706a78b",
@@ -54730,6 +54894,26 @@
       "source": "0116521338e49f9c",
       "output": "fc9983784ce33215"
     },
+    "shell.paletteCommands.database.dateReminder": {
+      "source": "ca3807ce40bfd51d",
+      "output": "149a46e1aaa11794"
+    },
+    "shell.paletteCommands.database.dateReminderKeywords": {
+      "source": "e4fd058d9d706222",
+      "output": "19e1882f5825a3d6"
+    },
+    "shell.paletteCommands.database.dateReminderOff": {
+      "source": "cc122bdbdfe9f71a",
+      "output": "fbb1e7ef674df740"
+    },
+    "shell.paletteCommands.database.dateReminderOn": {
+      "source": "576e3303a748e472",
+      "output": "d2b725aed1b9c716"
+    },
+    "shell.paletteCommands.database.dateReminderPlaceholder": {
+      "source": "50c3112a64ae3eae",
+      "output": "b83b48e36d6216a5"
+    },
     "shell.paletteCommands.database.editDescription": {
       "source": "b354630c68492e9d",
       "output": "fd4d3cc318873777"
@@ -59221,8 +59405,8 @@
       "output": "5b6f2ab68e159943"
     },
     "account.notifications.kinds.CALENDAR.description": {
-      "source": "5b5c580841c2497b",
-      "output": "07e9d945b01c6f8a"
+      "source": "fc9c140bc343d63d",
+      "output": "0894011dd3ef5b4d"
     },
     "account.notifications.kinds.CALENDAR.label": {
       "source": "b047659c7285e08d",
@@ -65412,6 +65596,46 @@
       "source": "39057052d5912dfc",
       "output": "1e9f019ac2414d39"
     },
+    "database.dateReminder.enable": {
+      "source": "645fc742cbb03907",
+      "output": "1d56ecba9f6f9d3d"
+    },
+    "database.dateReminder.hint": {
+      "source": "bafcc4bfd12829bf",
+      "output": "897a66f84aa52cee"
+    },
+    "database.dateReminder.hour": {
+      "source": "731dac1366f92efc",
+      "output": "ffad43fedb000436"
+    },
+    "database.dateReminder.hourLabel": {
+      "source": "5f78ed2ef57d0469",
+      "output": "2668c3074e9ef62b"
+    },
+    "database.dateReminder.leadDay": {
+      "source": "4c24c0dd9e35923a",
+      "output": "85a0979067e16034"
+    },
+    "database.dateReminder.leadHours": {
+      "source": "0abb4d31df48c784",
+      "output": "199cc88f80383c9a"
+    },
+    "database.dateReminder.leadLabel": {
+      "source": "c35f7d4f83c9d345",
+      "output": "c7cf592b9df3451e"
+    },
+    "database.dateReminder.leadMinutes": {
+      "source": "d80d474d5257f87b",
+      "output": "7c0827cf092a4b4c"
+    },
+    "database.dateReminder.leadOnTime": {
+      "source": "087facf38e8789a0",
+      "output": "2354176791610103"
+    },
+    "database.dateReminder.marker": {
+      "source": "1e5184a2ef7370ec",
+      "output": "29729963c485bdb6"
+    },
     "database.description.add": {
       "source": "a996e84f64489131",
       "output": "07b9c632d9dcc7c1"
@@ -65979,6 +66203,14 @@
     "database.propertyMenu.rangeHint": {
       "source": "a7a88c00ee1769b0",
       "output": "d3ae1df5eeb440bd"
+    },
+    "database.propertyMenu.reminderEdit": {
+      "source": "23fa71de7c0195d6",
+      "output": "d2d2e66597b4bb40"
+    },
+    "database.propertyMenu.reminderSetUp": {
+      "source": "af396eac8e02e824",
+      "output": "dc6eec6d1a79831a"
     },
     "database.propertyMenu.rename": {
       "source": "83e07ed1f359d9be",
@@ -74035,6 +74267,30 @@
     "features.datenbank-eindeutige-id.where": {
       "source": "45567d1dc1e08aab",
       "output": "235b8a4f42227e4a"
+    },
+    "features.datenbank-erinnerungen.details.p1": {
+      "source": "bef99f42fd78c85a",
+      "output": "0f32fc2879212508"
+    },
+    "features.datenbank-erinnerungen.details.p2": {
+      "source": "825d44f9f29bf60c",
+      "output": "011f50f6f4cfb172"
+    },
+    "features.datenbank-erinnerungen.details.p3": {
+      "source": "129117417132c223",
+      "output": "82177e689a984177"
+    },
+    "features.datenbank-erinnerungen.summary": {
+      "source": "f13320b4fcb6dbc1",
+      "output": "a6788dab6536ffd7"
+    },
+    "features.datenbank-erinnerungen.title": {
+      "source": "878b98560096f574",
+      "output": "d201f73dec152195"
+    },
+    "features.datenbank-erinnerungen.where": {
+      "source": "aa5789f5f3fe5d19",
+      "output": "56399eea70e1d9d8"
     },
     "features.datenbank-ki-spalten.details.p1": {
       "source": "27900abfd706a78b",
@@ -84272,6 +84528,26 @@
       "source": "0116521338e49f9c",
       "output": "940b0026f20055c4"
     },
+    "shell.paletteCommands.database.dateReminder": {
+      "source": "ca3807ce40bfd51d",
+      "output": "5345e761c8ca1d47"
+    },
+    "shell.paletteCommands.database.dateReminderKeywords": {
+      "source": "e4fd058d9d706222",
+      "output": "e50ac374677ce109"
+    },
+    "shell.paletteCommands.database.dateReminderOff": {
+      "source": "cc122bdbdfe9f71a",
+      "output": "0e7c44380595d63b"
+    },
+    "shell.paletteCommands.database.dateReminderOn": {
+      "source": "576e3303a748e472",
+      "output": "194a42b84b402c4b"
+    },
+    "shell.paletteCommands.database.dateReminderPlaceholder": {
+      "source": "50c3112a64ae3eae",
+      "output": "f3aa5ec773fd19fc"
+    },
     "shell.paletteCommands.database.editDescription": {
       "source": "b354630c68492e9d",
       "output": "d9411363ba681bca"
@@ -88763,8 +89039,8 @@
       "output": "1f52851ed98f58c5"
     },
     "account.notifications.kinds.CALENDAR.description": {
-      "source": "5b5c580841c2497b",
-      "output": "d93da16383780045"
+      "source": "fc9c140bc343d63d",
+      "output": "bfaa915f08fb1ff5"
     },
     "account.notifications.kinds.CALENDAR.label": {
       "source": "b047659c7285e08d",
@@ -94954,6 +95230,46 @@
       "source": "39057052d5912dfc",
       "output": "f1002e7200e9ae19"
     },
+    "database.dateReminder.enable": {
+      "source": "645fc742cbb03907",
+      "output": "06cc675767b03357"
+    },
+    "database.dateReminder.hint": {
+      "source": "bafcc4bfd12829bf",
+      "output": "7d5b1861ad89203b"
+    },
+    "database.dateReminder.hour": {
+      "source": "731dac1366f92efc",
+      "output": "26851afd0815cad4"
+    },
+    "database.dateReminder.hourLabel": {
+      "source": "5f78ed2ef57d0469",
+      "output": "db642c51ec5935fe"
+    },
+    "database.dateReminder.leadDay": {
+      "source": "4c24c0dd9e35923a",
+      "output": "980cabd190dfdbb1"
+    },
+    "database.dateReminder.leadHours": {
+      "source": "0abb4d31df48c784",
+      "output": "0abb03f42b8b9ff1"
+    },
+    "database.dateReminder.leadLabel": {
+      "source": "c35f7d4f83c9d345",
+      "output": "9df1e28016106e46"
+    },
+    "database.dateReminder.leadMinutes": {
+      "source": "d80d474d5257f87b",
+      "output": "4804d61291c8d415"
+    },
+    "database.dateReminder.leadOnTime": {
+      "source": "087facf38e8789a0",
+      "output": "1374cd5c2b07347b"
+    },
+    "database.dateReminder.marker": {
+      "source": "1e5184a2ef7370ec",
+      "output": "aaf868224e90a734"
+    },
     "database.description.add": {
       "source": "a996e84f64489131",
       "output": "b78f2b57bcf35364"
@@ -95521,6 +95837,14 @@
     "database.propertyMenu.rangeHint": {
       "source": "a7a88c00ee1769b0",
       "output": "a7899151698a498f"
+    },
+    "database.propertyMenu.reminderEdit": {
+      "source": "23fa71de7c0195d6",
+      "output": "cb1bf775594859c8"
+    },
+    "database.propertyMenu.reminderSetUp": {
+      "source": "af396eac8e02e824",
+      "output": "21a8112325bb5539"
     },
     "database.propertyMenu.rename": {
       "source": "83e07ed1f359d9be",
@@ -103577,6 +103901,30 @@
     "features.datenbank-eindeutige-id.where": {
       "source": "45567d1dc1e08aab",
       "output": "02a40aa95a46e963"
+    },
+    "features.datenbank-erinnerungen.details.p1": {
+      "source": "bef99f42fd78c85a",
+      "output": "5d7e23d319dcc199"
+    },
+    "features.datenbank-erinnerungen.details.p2": {
+      "source": "825d44f9f29bf60c",
+      "output": "cf716560f9110838"
+    },
+    "features.datenbank-erinnerungen.details.p3": {
+      "source": "129117417132c223",
+      "output": "449d5fb2fcdc1303"
+    },
+    "features.datenbank-erinnerungen.summary": {
+      "source": "f13320b4fcb6dbc1",
+      "output": "7ce03ee9f5fe9a1a"
+    },
+    "features.datenbank-erinnerungen.title": {
+      "source": "878b98560096f574",
+      "output": "dbf1fa3529741d32"
+    },
+    "features.datenbank-erinnerungen.where": {
+      "source": "aa5789f5f3fe5d19",
+      "output": "6475463b62cc44f1"
     },
     "features.datenbank-ki-spalten.details.p1": {
       "source": "27900abfd706a78b",
@@ -113814,6 +114162,26 @@
       "source": "0116521338e49f9c",
       "output": "694cff7f8bbcff06"
     },
+    "shell.paletteCommands.database.dateReminder": {
+      "source": "ca3807ce40bfd51d",
+      "output": "e602787d3fc093e2"
+    },
+    "shell.paletteCommands.database.dateReminderKeywords": {
+      "source": "e4fd058d9d706222",
+      "output": "2f24386e3cca75d4"
+    },
+    "shell.paletteCommands.database.dateReminderOff": {
+      "source": "cc122bdbdfe9f71a",
+      "output": "9ced4c050a5a1894"
+    },
+    "shell.paletteCommands.database.dateReminderOn": {
+      "source": "576e3303a748e472",
+      "output": "30ac7191a8f3658b"
+    },
+    "shell.paletteCommands.database.dateReminderPlaceholder": {
+      "source": "50c3112a64ae3eae",
+      "output": "c54215bb48a56af1"
+    },
     "shell.paletteCommands.database.editDescription": {
       "source": "b354630c68492e9d",
       "output": "ba29c5bc66bdcf21"
@@ -118305,8 +118673,8 @@
       "output": "7f58d055252c1f88"
     },
     "account.notifications.kinds.CALENDAR.description": {
-      "source": "5b5c580841c2497b",
-      "output": "f1eea9604e842ae2"
+      "source": "fc9c140bc343d63d",
+      "output": "1b22b403c0a0e872"
     },
     "account.notifications.kinds.CALENDAR.label": {
       "source": "b047659c7285e08d",
@@ -124496,6 +124864,46 @@
       "source": "39057052d5912dfc",
       "output": "c5d6a26c7fabcc7d"
     },
+    "database.dateReminder.enable": {
+      "source": "645fc742cbb03907",
+      "output": "849c9fb6e5f7e09e"
+    },
+    "database.dateReminder.hint": {
+      "source": "bafcc4bfd12829bf",
+      "output": "997e7b21a60104ec"
+    },
+    "database.dateReminder.hour": {
+      "source": "731dac1366f92efc",
+      "output": "7a829b3c05525f12"
+    },
+    "database.dateReminder.hourLabel": {
+      "source": "5f78ed2ef57d0469",
+      "output": "9ce136b1f8785fcf"
+    },
+    "database.dateReminder.leadDay": {
+      "source": "4c24c0dd9e35923a",
+      "output": "f4f489b3ccf1a225"
+    },
+    "database.dateReminder.leadHours": {
+      "source": "0abb4d31df48c784",
+      "output": "6a23a42568db8c13"
+    },
+    "database.dateReminder.leadLabel": {
+      "source": "c35f7d4f83c9d345",
+      "output": "ecc82d82841fd08f"
+    },
+    "database.dateReminder.leadMinutes": {
+      "source": "d80d474d5257f87b",
+      "output": "0eb2ff965a65da21"
+    },
+    "database.dateReminder.leadOnTime": {
+      "source": "087facf38e8789a0",
+      "output": "9d21c35b9563b771"
+    },
+    "database.dateReminder.marker": {
+      "source": "1e5184a2ef7370ec",
+      "output": "b18a20b9c67edb62"
+    },
     "database.description.add": {
       "source": "a996e84f64489131",
       "output": "b0adcd2a870edc91"
@@ -125063,6 +125471,14 @@
     "database.propertyMenu.rangeHint": {
       "source": "a7a88c00ee1769b0",
       "output": "ebae784918d0bc56"
+    },
+    "database.propertyMenu.reminderEdit": {
+      "source": "23fa71de7c0195d6",
+      "output": "c816ff29c9aeda9e"
+    },
+    "database.propertyMenu.reminderSetUp": {
+      "source": "af396eac8e02e824",
+      "output": "dce9596621038a82"
     },
     "database.propertyMenu.rename": {
       "source": "83e07ed1f359d9be",
@@ -133119,6 +133535,30 @@
     "features.datenbank-eindeutige-id.where": {
       "source": "45567d1dc1e08aab",
       "output": "e229232ef4e0680d"
+    },
+    "features.datenbank-erinnerungen.details.p1": {
+      "source": "bef99f42fd78c85a",
+      "output": "7722fa470b895be0"
+    },
+    "features.datenbank-erinnerungen.details.p2": {
+      "source": "825d44f9f29bf60c",
+      "output": "b61d53f6f3730b83"
+    },
+    "features.datenbank-erinnerungen.details.p3": {
+      "source": "129117417132c223",
+      "output": "88adc1f1b678bbfd"
+    },
+    "features.datenbank-erinnerungen.summary": {
+      "source": "f13320b4fcb6dbc1",
+      "output": "ab097e0a4e3bfc18"
+    },
+    "features.datenbank-erinnerungen.title": {
+      "source": "878b98560096f574",
+      "output": "833df86147bfa6ae"
+    },
+    "features.datenbank-erinnerungen.where": {
+      "source": "aa5789f5f3fe5d19",
+      "output": "07c5d035cfb993a0"
     },
     "features.datenbank-ki-spalten.details.p1": {
       "source": "27900abfd706a78b",
@@ -143356,6 +143796,26 @@
       "source": "0116521338e49f9c",
       "output": "fd28f670eaaeb502"
     },
+    "shell.paletteCommands.database.dateReminder": {
+      "source": "ca3807ce40bfd51d",
+      "output": "f6df2c1aecd26d91"
+    },
+    "shell.paletteCommands.database.dateReminderKeywords": {
+      "source": "e4fd058d9d706222",
+      "output": "51278df8de5636ba"
+    },
+    "shell.paletteCommands.database.dateReminderOff": {
+      "source": "cc122bdbdfe9f71a",
+      "output": "4cbc92eb5c77b669"
+    },
+    "shell.paletteCommands.database.dateReminderOn": {
+      "source": "576e3303a748e472",
+      "output": "3992fc625fc712cf"
+    },
+    "shell.paletteCommands.database.dateReminderPlaceholder": {
+      "source": "50c3112a64ae3eae",
+      "output": "054b52da4f18c026"
+    },
     "shell.paletteCommands.database.editDescription": {
       "source": "b354630c68492e9d",
       "output": "7d648bc57c7d3a81"
@@ -147847,8 +148307,8 @@
       "output": "015d432c682fad69"
     },
     "account.notifications.kinds.CALENDAR.description": {
-      "source": "5b5c580841c2497b",
-      "output": "e9f3e973ec8f34c2"
+      "source": "fc9c140bc343d63d",
+      "output": "e6e95e9d78739b81"
     },
     "account.notifications.kinds.CALENDAR.label": {
       "source": "b047659c7285e08d",
@@ -154038,6 +154498,46 @@
       "source": "39057052d5912dfc",
       "output": "81d02908a7e8fabe"
     },
+    "database.dateReminder.enable": {
+      "source": "645fc742cbb03907",
+      "output": "b0756df2c22fddc2"
+    },
+    "database.dateReminder.hint": {
+      "source": "bafcc4bfd12829bf",
+      "output": "c110088c425ef41d"
+    },
+    "database.dateReminder.hour": {
+      "source": "731dac1366f92efc",
+      "output": "26851afd0815cad4"
+    },
+    "database.dateReminder.hourLabel": {
+      "source": "5f78ed2ef57d0469",
+      "output": "9b8276bd323f4689"
+    },
+    "database.dateReminder.leadDay": {
+      "source": "4c24c0dd9e35923a",
+      "output": "fa2a12d241be7a0f"
+    },
+    "database.dateReminder.leadHours": {
+      "source": "0abb4d31df48c784",
+      "output": "c248c9e37cabccfb"
+    },
+    "database.dateReminder.leadLabel": {
+      "source": "c35f7d4f83c9d345",
+      "output": "f08328e6bbcdbdaf"
+    },
+    "database.dateReminder.leadMinutes": {
+      "source": "d80d474d5257f87b",
+      "output": "d1691830cc466ccf"
+    },
+    "database.dateReminder.leadOnTime": {
+      "source": "087facf38e8789a0",
+      "output": "b594fbdff3c37387"
+    },
+    "database.dateReminder.marker": {
+      "source": "1e5184a2ef7370ec",
+      "output": "aaa1f2aaae0937db"
+    },
     "database.description.add": {
       "source": "a996e84f64489131",
       "output": "ca6d4e30fe9c5d2a"
@@ -154605,6 +155105,14 @@
     "database.propertyMenu.rangeHint": {
       "source": "a7a88c00ee1769b0",
       "output": "a72b78a567cef1f6"
+    },
+    "database.propertyMenu.reminderEdit": {
+      "source": "23fa71de7c0195d6",
+      "output": "1fc3c898a07a7094"
+    },
+    "database.propertyMenu.reminderSetUp": {
+      "source": "af396eac8e02e824",
+      "output": "81a856cadbd0820d"
     },
     "database.propertyMenu.rename": {
       "source": "83e07ed1f359d9be",
@@ -162661,6 +163169,30 @@
     "features.datenbank-eindeutige-id.where": {
       "source": "45567d1dc1e08aab",
       "output": "9369ec25f46fe5ac"
+    },
+    "features.datenbank-erinnerungen.details.p1": {
+      "source": "bef99f42fd78c85a",
+      "output": "1afc0562d484ffa0"
+    },
+    "features.datenbank-erinnerungen.details.p2": {
+      "source": "825d44f9f29bf60c",
+      "output": "6289d859a745a0dc"
+    },
+    "features.datenbank-erinnerungen.details.p3": {
+      "source": "129117417132c223",
+      "output": "5a487efd7c57f718"
+    },
+    "features.datenbank-erinnerungen.summary": {
+      "source": "f13320b4fcb6dbc1",
+      "output": "f0c054f38d84ca78"
+    },
+    "features.datenbank-erinnerungen.title": {
+      "source": "878b98560096f574",
+      "output": "0248079d4a39b8c8"
+    },
+    "features.datenbank-erinnerungen.where": {
+      "source": "aa5789f5f3fe5d19",
+      "output": "041319360b3ee093"
     },
     "features.datenbank-ki-spalten.details.p1": {
       "source": "27900abfd706a78b",
@@ -172898,6 +173430,26 @@
       "source": "0116521338e49f9c",
       "output": "9651c4df9445d8b1"
     },
+    "shell.paletteCommands.database.dateReminder": {
+      "source": "ca3807ce40bfd51d",
+      "output": "6b6e0a9cb22f5e25"
+    },
+    "shell.paletteCommands.database.dateReminderKeywords": {
+      "source": "e4fd058d9d706222",
+      "output": "ac21a96b8a484676"
+    },
+    "shell.paletteCommands.database.dateReminderOff": {
+      "source": "cc122bdbdfe9f71a",
+      "output": "c9c840b6f3b2f945"
+    },
+    "shell.paletteCommands.database.dateReminderOn": {
+      "source": "576e3303a748e472",
+      "output": "454130ad937a6531"
+    },
+    "shell.paletteCommands.database.dateReminderPlaceholder": {
+      "source": "50c3112a64ae3eae",
+      "output": "a5248d282d1d2268"
+    },
     "shell.paletteCommands.database.editDescription": {
       "source": "b354630c68492e9d",
       "output": "770d4aa60b49566f"
@@ -177389,8 +177941,8 @@
       "output": "b90c2b85d7ca93c1"
     },
     "account.notifications.kinds.CALENDAR.description": {
-      "source": "5b5c580841c2497b",
-      "output": "6b8d2e60e3825ada"
+      "source": "fc9c140bc343d63d",
+      "output": "5be4af151baf5315"
     },
     "account.notifications.kinds.CALENDAR.label": {
       "source": "b047659c7285e08d",
@@ -183580,6 +184132,46 @@
       "source": "39057052d5912dfc",
       "output": "026b289c783a47a7"
     },
+    "database.dateReminder.enable": {
+      "source": "645fc742cbb03907",
+      "output": "5d9ec3feb891f6b6"
+    },
+    "database.dateReminder.hint": {
+      "source": "bafcc4bfd12829bf",
+      "output": "a59a469bc393b956"
+    },
+    "database.dateReminder.hour": {
+      "source": "731dac1366f92efc",
+      "output": "26851afd0815cad4"
+    },
+    "database.dateReminder.hourLabel": {
+      "source": "5f78ed2ef57d0469",
+      "output": "8f5653ef4616ee13"
+    },
+    "database.dateReminder.leadDay": {
+      "source": "4c24c0dd9e35923a",
+      "output": "d2d9a787a2c891ab"
+    },
+    "database.dateReminder.leadHours": {
+      "source": "0abb4d31df48c784",
+      "output": "bef0827436a4b134"
+    },
+    "database.dateReminder.leadLabel": {
+      "source": "c35f7d4f83c9d345",
+      "output": "e9841fa7905d92f5"
+    },
+    "database.dateReminder.leadMinutes": {
+      "source": "d80d474d5257f87b",
+      "output": "14a29afc5f78457a"
+    },
+    "database.dateReminder.leadOnTime": {
+      "source": "087facf38e8789a0",
+      "output": "7cbd7f85b6e87a9b"
+    },
+    "database.dateReminder.marker": {
+      "source": "1e5184a2ef7370ec",
+      "output": "d42bb319484bcecb"
+    },
     "database.description.add": {
       "source": "a996e84f64489131",
       "output": "653ac5de0602b64c"
@@ -184147,6 +184739,14 @@
     "database.propertyMenu.rangeHint": {
       "source": "a7a88c00ee1769b0",
       "output": "47cb2c70aa8bd571"
+    },
+    "database.propertyMenu.reminderEdit": {
+      "source": "23fa71de7c0195d6",
+      "output": "0e923d1fa24e9bd4"
+    },
+    "database.propertyMenu.reminderSetUp": {
+      "source": "af396eac8e02e824",
+      "output": "18ad9665014761a1"
     },
     "database.propertyMenu.rename": {
       "source": "83e07ed1f359d9be",
@@ -192203,6 +192803,30 @@
     "features.datenbank-eindeutige-id.where": {
       "source": "45567d1dc1e08aab",
       "output": "b39ecec8d91c3a6b"
+    },
+    "features.datenbank-erinnerungen.details.p1": {
+      "source": "bef99f42fd78c85a",
+      "output": "6f93a95e9bfdad63"
+    },
+    "features.datenbank-erinnerungen.details.p2": {
+      "source": "825d44f9f29bf60c",
+      "output": "8f34fb4495322042"
+    },
+    "features.datenbank-erinnerungen.details.p3": {
+      "source": "129117417132c223",
+      "output": "67fc7a2991fa15a5"
+    },
+    "features.datenbank-erinnerungen.summary": {
+      "source": "f13320b4fcb6dbc1",
+      "output": "1672fd2ad87f549d"
+    },
+    "features.datenbank-erinnerungen.title": {
+      "source": "878b98560096f574",
+      "output": "b7483586f5db76e2"
+    },
+    "features.datenbank-erinnerungen.where": {
+      "source": "aa5789f5f3fe5d19",
+      "output": "1cbaad9cfa58e4cb"
     },
     "features.datenbank-ki-spalten.details.p1": {
       "source": "27900abfd706a78b",
@@ -202439,6 +203063,26 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "efdc2f4b4439354a"
+    },
+    "shell.paletteCommands.database.dateReminder": {
+      "source": "ca3807ce40bfd51d",
+      "output": "efc8e27dd8c4210f"
+    },
+    "shell.paletteCommands.database.dateReminderKeywords": {
+      "source": "e4fd058d9d706222",
+      "output": "7755af608ae6a00c"
+    },
+    "shell.paletteCommands.database.dateReminderOff": {
+      "source": "cc122bdbdfe9f71a",
+      "output": "a02f4f7611ce7234"
+    },
+    "shell.paletteCommands.database.dateReminderOn": {
+      "source": "576e3303a748e472",
+      "output": "06d6737c8019cae5"
+    },
+    "shell.paletteCommands.database.dateReminderPlaceholder": {
+      "source": "50c3112a64ae3eae",
+      "output": "4bf171ee83df5089"
     },
     "shell.paletteCommands.database.editDescription": {
       "source": "b354630c68492e9d",

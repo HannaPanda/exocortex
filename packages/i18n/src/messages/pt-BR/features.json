@@ -829,6 +829,16 @@
     },
     "where": "Em um banco de dados na visualização em tabela: no menu de uma coluna, em „Configurar instrução de IA”."
   },
+  "datenbank-erinnerungen": {
+    "title": "Receber lembretes sobre uma data em um banco de dados",
+    "summary": "Uma coluna de data envia uma notificação para o seu celular ou computador quando a data de uma linha chegar: pontualmente ou com antecedência personalizável para datas com horário, ou no próprio dia em um horário escolhido para datas de dia inteiro.",
+    "details": {
+      "p1": "Você ativa o lembrete no menu da coluna em „Configurar lembrete”. Com antecedência, é possível escolher 5, 10, 15 ou 30 minutos, uma ou duas horas ou um dia; para datas de dia inteiro, qualquer hora cheia. Um sino ao lado do nome da coluna indica que você receberá lembretes sobre ela. Cada data notifica uma única vez; se você alterá-la, o lembrete será disparado novamente para o novo momento.",
+      "p2": "Apenas quem ativou o lembrete será notificado. Qualquer outra pessoa que queira ser lembrada sobre a mesma coluna precisa ativá-la por conta própria, e ninguém pode ativá-la para outra pessoa. Os horários seguem o seu fuso horário. A notificação conta como lembrete de compromisso: dispositivos nos quais você desativou compromissos permanecem em silêncio. Linhas que você não tem mais permissão para ler ou que estão na lixeira não enviam notificações.",
+      "p3": "Agentes leem os próprios lembretes de um banco de dados com exo_database_reminders, ativam ou alteram um lembrete com exo_database_reminder_set e o desativam com exo_database_reminder_remove."
+    },
+    "where": "Em um banco de dados na visualização de tabela: no menu de uma coluna de data em „Configurar lembrete”. Para verificar se um dispositivo recebe a notificação, consulte as configurações em Notificações, na seção „Compromissos”."
+  },
   "datenbank-dateien": {
     "title": "Fazer upload de arquivos em uma coluna de arquivos de um banco de dados",
     "summary": "Uma coluna do tipo Arquivos aceita arquivos diretamente na célula: pelo botão „Adicionar arquivo”, arrastando para a célula ou colando com Strg+V. Os arquivos pertencem a essa célula da linha e não vão parar no texto da página.",

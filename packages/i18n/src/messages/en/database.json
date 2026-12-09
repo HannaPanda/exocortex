@@ -246,6 +246,8 @@
     "moveRight": "Move right",
     "manageOptions": "Manage options",
     "dateFormat": "Date format",
+    "reminderSetUp": "Set up reminder",
+    "reminderEdit": "Edit reminder",
     "configure": "Configure {type}",
     "delete": "Delete property",
     "save": "Save",
@@ -539,5 +541,17 @@
     "openCells": "{name}: {count, plural, one {One cell was not filled.} other {# cells were not filled.}} Model: {model}",
     "retryRun": "Try again",
     "dismiss": "Dismiss"
+  },
+  "dateReminder": {
+    "marker": "You will be reminded of the dates in this column",
+    "enable": "Remind me",
+    "leadLabel": "For dates with a time",
+    "leadOnTime": "At time of event",
+    "leadMinutes": "{minutes} minutes before",
+    "leadHours": "{hours, plural, one {# hour before} other {# hours before}}",
+    "leadDay": "1 day before",
+    "hourLabel": "For all-day dates, on the day at",
+    "hour": "{hour}:00",
+    "hint": "When the date for a row in this column arrives, you’ll get a notification on your devices that listen for reminders. Only you: anyone else who wants to be reminded turns it on for themselves."
   }
 }

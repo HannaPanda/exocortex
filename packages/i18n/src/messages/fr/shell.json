@@ -639,7 +639,12 @@
       "editDescriptionKeywords": "description base de données texte explication sous-titre ajouter modifier",
       "hideDescription": "Masquer la description de la base de données",
       "showDescription": "Afficher la description de la base de données",
-      "toggleDescriptionKeywords": "description base de données afficher masquer montrer cacher basculer"
+      "toggleDescriptionKeywords": "description base de données afficher masquer montrer cacher basculer",
+      "dateReminder": "Rappeler à la date",
+      "dateReminderPlaceholder": "Quelle colonne de date ?",
+      "dateReminderKeywords": "rappel rappeler date echeance echéance echue notification push cloche rendez-vous",
+      "dateReminderOn": "Activer le rappel : {name}",
+      "dateReminderOff": "Désactiver le rappel : {name}"
     },
     "rowSelection": {
       "selectAll": "Sélectionner toutes les lignes",

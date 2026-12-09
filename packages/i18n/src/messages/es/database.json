@@ -246,6 +246,8 @@
     "moveRight": "Mover a la derecha",
     "manageOptions": "Gestionar opciones",
     "dateFormat": "Formato de fecha",
+    "reminderSetUp": "Configurar recordatorio",
+    "reminderEdit": "Editar recordatorio",
     "configure": "Configurar {type}",
     "delete": "Eliminar propiedad",
     "save": "Guardar",
@@ -539,5 +541,17 @@
     "openCells": "{name}: {count, plural, one {Una celda no se rellenó.} many {# celdas no se rellenaron.} other {# celdas no se rellenaron.}} Modelo: {model}",
     "retryRun": "Reintentar",
     "dismiss": "Ocultar"
+  },
+  "dateReminder": {
+    "marker": "Recibirás recordatorios para las fechas de esta columna",
+    "enable": "Recordármelo",
+    "leadLabel": "Para una fecha con hora",
+    "leadOnTime": "A la hora indicada",
+    "leadMinutes": "{minutes} minutos antes",
+    "leadHours": "{hours, plural, one {# hora antes} many {# horas antes} other {# horas antes}}",
+    "leadDay": "Un día antes",
+    "hourLabel": "Para una fecha de todo el día, a las",
+    "hour": "{hour}:00",
+    "hint": "Cuando llegue la fecha de una fila de esta columna, recibirás una notificación en los dispositivos que admitan avisos de citas. Solo tú: quien más quiera recibir recordatorios debe activarlo individualmente."
   }
 }

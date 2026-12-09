@@ -639,7 +639,12 @@
       "editDescriptionKeywords": "opis baza danych tekst wyjaśnienie podtytuł dodaj edytuj",
       "hideDescription": "Ukryj opis bazy danych",
       "showDescription": "Pokaż opis bazy danych",
-      "toggleDescriptionKeywords": "opis baza danych włącz wyłącz przełącz pokaż ukryj"
+      "toggleDescriptionKeywords": "opis baza danych włącz wyłącz przełącz pokaż ukryj",
+      "dateReminder": "Przypomnij o dacie",
+      "dateReminderPlaceholder": "Która kolumna daty?",
+      "dateReminderKeywords": "przypomnienie przypomnij data termin upływ powiadomienie push dzwonek",
+      "dateReminderOn": "Włącz przypomnienie: {name}",
+      "dateReminderOff": "Wyłącz przypomnienie: {name}"
     },
     "rowSelection": {
       "selectAll": "Zaznacz wszystkie wiersze",

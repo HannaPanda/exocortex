@@ -639,7 +639,12 @@
       "editDescriptionKeywords": "descrição banco de dados texto explicação subtítulo adicionar editar",
       "hideDescription": "Ocultar descrição do banco de dados",
       "showDescription": "Mostrar descrição do banco de dados",
-      "toggleDescriptionKeywords": "descrição banco de dados ativar desativar mostrar ocultar esconder"
+      "toggleDescriptionKeywords": "descrição banco de dados ativar desativar mostrar ocultar esconder",
+      "dateReminder": "Lembrar na data",
+      "dateReminderPlaceholder": "Qual coluna de data?",
+      "dateReminderKeywords": "lembrete lembrar data prazo vencimento notificação push sino compromisso",
+      "dateReminderOn": "Ativar lembrete: {name}",
+      "dateReminderOff": "Desativar lembrete: {name}"
     },
     "rowSelection": {
       "selectAll": "Selecionar todas as linhas",

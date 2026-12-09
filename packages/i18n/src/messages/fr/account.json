@@ -162,7 +162,7 @@
       },
       "CALENDAR": {
         "label": "Événements",
-        "description": "Juste avant qu’un événement de ton calendrier ne commence."
+        "description": "Juste avant qu’un événement de ton calendrier ne commence, et lorsqu’une date définie pour rappel dans une colonne de base de données est atteinte."
       },
       "AGENT": {
         "label": "Messages des agents",

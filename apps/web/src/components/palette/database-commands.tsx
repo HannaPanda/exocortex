@@ -1,6 +1,8 @@
 'use client';
 
 import {
+  BellIcon,
+  BellOffIcon,
   EyeIcon,
   EyeOffIcon,
   LayoutListIcon,
@@ -11,7 +13,11 @@ import {
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import { type DatabaseView, type DatabaseViewType } from '@exocortex/contracts';
+import {
+  type DatabaseProperty,
+  type DatabaseView,
+  type DatabaseViewType,
+} from '@exocortex/contracts';
 
 import { findViewTable, fitAllColumnWidths } from '@/components/database/column-fit';
 import { type DatabaseDescriptionState } from '@/components/database/database-description';
@@ -22,6 +28,11 @@ import {
   useUpdateDatabaseView,
   useUpdateDatabaseViewColumnWidths,
 } from '@/lib/api/database-queries';
+import {
+  useDatabaseDateReminders,
+  useRemoveDatabaseDateReminder,
+  useSetDatabaseDateReminder,
+} from '@/lib/api/date-reminder-queries';
 
 import { useLatest, usePaletteContribution } from './contributions';
 import { keywordsOf, type PaletteCommand } from './palette-command';
@@ -48,6 +59,7 @@ export function useDatabaseCommands({
   readOnly,
   enabled,
   description,
+  properties = [],
 }: {
   documentId: string;
   views: readonly DatabaseView[] | undefined;
@@ -57,6 +69,8 @@ export function useDatabaseCommands({
   enabled: boolean;
   /** The database's description (issue #341): edit it, fold it away or back. */
   description: DatabaseDescriptionState;
+  /** The database's columns: a DATE one can remind (issue #372). */
+  properties?: readonly DatabaseProperty[];
 }): void {
   const t = useTranslations('shell.paletteCommands.database');
   const tViewTypes = useTranslations('database.viewTypes');
@@ -65,7 +79,19 @@ export function useDatabaseCommands({
   const createView = useCreateDatabaseView(documentId);
   const updateColumnWidths = useUpdateDatabaseViewColumnWidths(documentId, activeViewId ?? '');
   const updateView = useUpdateDatabaseView(documentId);
+  const dateColumns = React.useMemo(
+    () => properties.filter((property) => property.type === 'DATE'),
+    [properties],
+  );
+  const reminders = useDatabaseDateReminders(
+    documentId,
+    enabled && !readOnly && dateColumns.length > 0,
+  );
+  const setReminder = useSetDatabaseDateReminder(documentId);
+  const removeReminder = useRemoveDatabaseDateReminder(documentId);
   const latest = useLatest({
+    setReminder,
+    removeReminder,
     createRow,
     createView,
     onSelectView,
@@ -155,6 +181,37 @@ export function useDatabaseCommands({
         run: () => latest.current.description.toggleHidden(),
       });
     }
+    // "An Datum erinnern → Abgabe" switches the reader's own reminder on a
+    // date column (issue #372); the column's menu is where it is tuned.
+    if (!readOnly && reminders.data !== undefined && dateColumns.length > 0) {
+      const reminded = new Set(reminders.data.map((reminder) => reminder.propertyId));
+      list.push({
+        id: 'database-date-reminder',
+        group: 'page',
+        label: t('dateReminder'),
+        placeholder: t('dateReminderPlaceholder'),
+        icon: <BellIcon className={ICON} />,
+        keywords: keywordsOf(t('dateReminderKeywords')),
+        searchable: true,
+        children: () =>
+          dateColumns.map((property) => {
+            const on = reminded.has(property.id);
+            return {
+              id: `database-date-reminder-${property.id}`,
+              group: 'page',
+              label: on
+                ? t('dateReminderOff', { name: property.name })
+                : t('dateReminderOn', { name: property.name }),
+              icon: on ? <BellOffIcon className={ICON} /> : <BellIcon className={ICON} />,
+              keywords: [],
+              run: () => {
+                if (on) latest.current.removeReminder.mutate(property.id);
+                else latest.current.setReminder.mutate({ propertyId: property.id, request: {} });
+              },
+            };
+          }),
+      });
+    }
     const active = views.find((view) => view.id === activeViewId);
     if (active?.type === 'TABLE') {
       list.push({
@@ -190,6 +247,8 @@ export function useDatabaseCommands({
     return list;
   }, [
     activeViewId,
+    dateColumns,
+    reminders.data,
     descriptionHidden,
     descriptionWritten,
     enabled,

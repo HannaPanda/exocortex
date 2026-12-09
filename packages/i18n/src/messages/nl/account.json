@@ -162,7 +162,7 @@
       },
       "CALENDAR": {
         "label": "Afspraken",
-        "description": "Kort voordat een afspraak uit je agenda begint."
+        "description": "Vlak voordat een afspraak uit je agenda begint, en wanneer een datum in een databasekolom is bereikt waarvoor je een herinnering hebt ingesteld."
       },
       "AGENT": {
         "label": "Berichten van agenten",

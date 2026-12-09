@@ -164,6 +164,14 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
     settings: ['ai.fillMaxRowsPerRun'],
   }),
   defineFeature({
+    id: 'datenbank-erinnerungen',
+    area: 'datenbanken',
+    since: '2026-12-09',
+    references: ['#372', 'ADR-048', 'ADR-052'],
+    ui: {},
+    tools: ['exo_database_reminders', 'exo_database_reminder_set', 'exo_database_reminder_remove'],
+  }),
+  defineFeature({
     id: 'datenbank-dateien',
     area: 'datenbanken',
     since: '2026-11-27',

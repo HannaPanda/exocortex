@@ -246,6 +246,8 @@
     "moveRight": "W prawo",
     "manageOptions": "Zarządzaj opcjami",
     "dateFormat": "Format daty",
+    "reminderSetUp": "Ustaw przypomnienie",
+    "reminderEdit": "Zmień przypomnienie",
     "configure": "Skonfiguruj {type}",
     "delete": "Usuń właściwość",
     "save": "Zapisz",
@@ -539,5 +541,17 @@
     "openCells": "{name}: {count, plural, one {Jedna komórka nie została wypełniona.} few {# komórki nie zostały wypełnione.} many {# komórek nie zostało wypełnionych.} other {# komórki nie zostało wypełnionych.}} Model: {model}",
     "retryRun": "Spróbuj ponownie",
     "dismiss": "Ukryj"
+  },
+  "dateReminder": {
+    "marker": "Otrzymujesz przypomnienia o datach z tej kolumny",
+    "enable": "Przypomnij mi",
+    "leadLabel": "Dla daty z godziną",
+    "leadOnTime": "Dokładnie o czasie",
+    "leadMinutes": "{minutes} min wcześniej",
+    "leadHours": "{hours, plural, one {# godzinę wcześniej} few {# godziny wcześniej} many {# godzin wcześniej} other {# godziny wcześniej}}",
+    "leadDay": "Dzień wcześniej",
+    "hourLabel": "Dla daty całodniowej, w danym dniu o",
+    "hour": "{hour}:00",
+    "hint": "Gdy nadejdzie data z wiersza w tej kolumnie, otrzymasz powiadomienie na swoje urządzenia obsługujące przypomnienia. Tylko ty: inne osoby, które chcą otrzymywać przypomnienia, włączają je same dla siebie."
   }
 }

@@ -829,6 +829,16 @@
     },
     "where": "In einer Datenbank in der Tabellenansicht: im Menü einer Spalte unter „KI-Anweisung einrichten“."
   },
+  "datenbank-erinnerungen": {
+    "title": "An ein Datum in einer Datenbank erinnern lassen",
+    "summary": "Eine Datumsspalte schickt dir eine Benachrichtigung aufs Handy oder den Rechner, wenn das Datum einer Zeile erreicht ist: bei einem Datum mit Uhrzeit pünktlich oder eine wählbare Zeit vorher, bei einem ganztägigen Datum am Tag zu einer Uhrzeit, die du wählst.",
+    "details": {
+      "p1": "Die Erinnerung schaltest du im Menü der Spalte unter „Erinnerung einrichten“ ein. Vorher sind 5, 10, 15 oder 30 Minuten, ein oder zwei Stunden oder ein Tag möglich, für ganztägige Daten jede volle Stunde. Eine Glocke neben dem Spaltennamen zeigt, dass du an diese Spalte erinnert wirst. Jedes Datum meldet sich einmal; verschiebst du es, kommt die Erinnerung für den neuen Zeitpunkt noch einmal.",
+      "p2": "Erinnert wird nur, wer die Erinnerung eingeschaltet hat. Wer sonst an dieselbe Spalte erinnert werden will, schaltet sie für sich selbst ein, und niemand kann sie für jemand anderen einschalten. Die Zeiten gelten in deiner Zeitzone. Die Benachrichtigung zählt als Termin-Erinnerung: ein Gerät, auf dem du Termine abgeschaltet hast, bleibt still. Zeilen, die du nicht mehr lesen darfst oder die im Papierkorb liegen, melden sich nicht.",
+      "p3": "Agenten lesen die eigenen Erinnerungen einer Datenbank mit exo_database_reminders, schalten eine mit exo_database_reminder_set ein oder um und mit exo_database_reminder_remove wieder aus."
+    },
+    "where": "In einer Datenbank in der Tabellenansicht: im Menü einer Datumsspalte unter „Erinnerung einrichten“. Ob ein Gerät die Benachrichtigung hört, steht in den Einstellungen unter Benachrichtigungen bei „Termine“."
+  },
   "datenbank-dateien": {
     "title": "Dateien in eine Dateien-Spalte einer Datenbank hochladen",
     "summary": "Eine Spalte vom Typ Dateien nimmt Dateien direkt in die Zelle auf: über „Datei hinzufügen“, durch Ziehen auf die Zelle oder durch Einfügen mit Strg+V. Die Dateien gehören zu dieser Zelle der Zeile und landen nicht im Text der Seite.",

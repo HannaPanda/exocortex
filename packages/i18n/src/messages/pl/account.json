@@ -162,7 +162,7 @@
       },
       "CALENDAR": {
         "label": "Wydarzenia",
-        "description": "Krótko przed rozpoczęciem wydarzenia z twojego kalendarza."
+        "description": "Krótko przed rozpoczęciem wydarzenia z twojego kalendarza oraz gdy nadejdzie data w kolumnie bazy danych, dla której ustawiono przypomnienie."
       },
       "AGENT": {
         "label": "Wiadomości od agentów",

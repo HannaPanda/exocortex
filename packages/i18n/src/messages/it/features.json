@@ -829,6 +829,16 @@
     },
     "where": "In un database nella vista tabella: nel menu di una colonna alla voce «Imposta istruzione IA»."
   },
+  "datenbank-erinnerungen": {
+    "title": "Ricevere un promemoria per una data in un database",
+    "summary": "Una colonna data ti invia una notifica sul telefono o sul computer quando viene raggiunta la data di una riga: per una data con orario, puntualmente oppure con un anticipo a scelta; per una data di un’intera giornata, nel giorno stesso all’ora che preferisci.",
+    "details": {
+      "p1": "Attivi il promemoria nel menu della colonna alla voce «Imposta promemoria». In anticipo sono possibili 5, 10, 15 o 30 minuti, una o due ore oppure un giorno; per le date di un’intera giornata, ogni ora piena. Una campanella accanto al nome della colonna indica che hai attivato i promemoria per quella colonna. Ogni data invia una notifica una sola volta; se la sposti, il promemoria scatterà nuovamente per il nuovo momento.",
+      "p2": "Riceve il promemoria solo chi lo ha attivato. Chiunque altro voglia ricevere promemoria per la stessa colonna deve attivarli per sé, e nessuno può attivarli per qualcun altro. Gli orari sono calcolati nel tuo fuso orario. La notifica conta come promemoria di un appuntamento: un dispositivo su cui hai disattivato gli appuntamenti resterà silenzioso. Le righe che non puoi più leggere o che si trovano nel cestino non inviano notifiche.",
+      "p3": "Gli agenti leggono i propri promemoria di un database con exo_database_reminders, ne attivano o modificano uno con exo_database_reminder_set e lo disattivano con exo_database_reminder_remove."
+    },
+    "where": "In un database nella vista tabella: nel menu di una colonna data alla voce «Imposta promemoria». Puoi verificare se un dispositivo riceve la notifica nelle impostazioni, sotto Notifiche alla voce «Appuntamenti»."
+  },
   "datenbank-dateien": {
     "title": "Caricare file in una colonna File di un database",
     "summary": "Una colonna di tipo File accoglie i file direttamente nella cella: tramite „Aggiungi file“, trascinandoli sulla cella o incollandoli con Strg+V. I file appartengono a questa cella della riga e non finiscono nel testo della pagina.",

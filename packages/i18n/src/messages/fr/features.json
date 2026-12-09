@@ -829,6 +829,16 @@
     },
     "where": "Dans une base de données en vue tableau : dans le menu d’une colonne, sous « Configurer l’instruction IA »."
   },
+  "datenbank-erinnerungen": {
+    "title": "Recevoir un rappel pour une date dans une base de données",
+    "summary": "Une colonne de date t’envoie une notification sur ton téléphone ou ton ordinateur lorsque la date d’une ligne est atteinte : à l’heure pile ou un délai au choix avant pour une date avec heure, ou à l’heure de ton choix le jour même pour une date sur toute la journée.",
+    "details": {
+      "p1": "Tu actives le rappel dans le menu de la colonne sous « Configurer un rappel ». Les rappels préalables possibles sont 5, 10, 15 ou 30 minutes, une ou deux heures, ou un jour avant ; pour les dates sur toute la journée, chaque heure pile est disponible. Une cloche à côté du nom de la colonne indique qu’un rappel est activé pour cette colonne. Chaque date ne sonne qu’une fois ; si tu la déplaces, le rappel se déclenchera à nouveau pour la nouvelle échéance.",
+      "p2": "Seules les personnes qui ont activé le rappel le reçoivent. Les autres personnes souhaitant un rappel pour la même colonne doivent l’activer pour elles-mêmes, et personne ne peut l’activer à la place d’autrui. Les horaires s’appliquent à ton fuseau horaire. La notification compte comme un rappel d’événement : un appareil sur lequel tu as désactivé les événements restera silencieux. Les lignes que tu n’as plus le droit de lire ou qui se trouvent dans la corbeille ne déclenchent pas de rappel.",
+      "p3": "Les agents lisent leurs propres rappels d’une base de données avec exo_database_reminders, en activent ou modifient un avec exo_database_reminder_set et le désactivent avec exo_database_reminder_remove."
+    },
+    "where": "Dans une base de données en vue tableau : dans le menu d’une colonne de date sous « Configurer un rappel ». Pour vérifier si un appareil reçoit la notification, consulte les paramètres de notifications sous « Événements »."
+  },
   "datenbank-dateien": {
     "title": "Téléverser des fichiers dans une colonne Fichiers d’une base de données",
     "summary": "Une colonne de type Fichiers accueille des fichiers directement dans la cellule : via « Ajouter un fichier », par glisser-déposer sur la cellule ou en collant avec Strg+V. Les fichiers appartiennent à cette cellule de la ligne et ne finissent pas dans le texte de la page.",
