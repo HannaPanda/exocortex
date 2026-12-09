@@ -94,13 +94,13 @@
   },
   "emoji-per-doppelpunkt": {
     "title": "Wpisywanie emoji za pomocą dwukropka",
-    "summary": "Gdy wpiszesz dwukropek i zaraz po nim kilka liter, eXocortex podpowie pasujące emoji – w edytorze stron oraz w polu wprowadzania czatu SI. Wyszukiwanie działa w twoim języku oraz z popularnymi skrótami, takimi jak „tada” czy „+1”.",
+    "summary": "Gdy wpiszesz dwukropek po spacji, eXocortex natychmiast zaproponuje popularne emoji – w edytorze stron oraz w polu wprowadzania czatu SI. Wpisując po nim kilka liter, wyszukujesz w swoim języku oraz za pomocą znanych skrótów, takich jak „tada” lub „+1”.",
     "details": {
-      "p1": "Wpisz na przykład „:serce” lub „:kciuk”: pod dwukropkiem pojawi się lista, która zawęża się z każdą wpisaną literą. Klawisze strzałek pozwalają wybrać pozycję, Enter lub Tab wstawiają emoji (możesz też po prostu kliknąć), a Escape zamyka listę bez wprowadzania zmian. Jeśli wpiszesz pełny skrót wraz z drugim dwukropkiem, jak „:tada:”, emoji pojawi się natychmiast. Nazwy pochodzą z danych Unicode (CLDR) w języku, w którym używasz eXocortex, a twój wybór trafia także do sekcji „Ostatnio używane” w menu wyboru emoji.",
-      "p2": "Dwukropek w środku tekstu pozostaje dwukropkiem: po cyfrze jak w „12:30”, po literze jak w „https://” lub „Wskazówka:”, przed nawiasem jak w „:)” oraz w blokach kodu i kodzie w tekście nic się nie otwiera. Po tylko jednej literze, na przykład „:D”, Enter nadal tworzy nowy wiersz lub wysyła wiadomość czatu; aby wstawić emoji w takim przypadku, użyj klawisza Tab lub najpierw wskaż pozycję strzałką.",
+      "p1": "Już sam dwukropek otwiera listę z ostatnio wybranymi emoji oraz tymi najpopularniejszymi, takimi jak ✅, 💡 czy 👍. Pisz dalej, na przykład „:serce” lub „:kciuk”, a lista będzie się zawężać z każdą literą. Klawisze strzałek służą do nawigacji, Enter lub Tab wstawiają zaznaczone emoji (bez użycia strzałek – pierwsze z listy), kliknięcie działa tak samo, a Escape zamyka listę bez wprowadzania zmian. Jeśli wpiszesz cały skrót łącznie z drugim dwukropkiem, jak w „:tada:”, emoji pojawi się od razu. Nazwy pochodzą z danych Unicode (CLDR) w języku, w którym używasz eXocortex, a twój wybór trafia również do sekcji „Ostatnio używane” w selektorze emoji.",
+      "p2": "Dwukropek w środku tekstu pozostaje zwykłym dwukropkiem: po cyfrze jak w „12:30”, po literze jak w „https://” lub „Wskazówka:”, a także w blokach kodu i kodzie śródliniowym nic się nie otwiera. Jeśli po dwukropku następuje nawias, jak w „:)”, lub spacja, lista natychmiast się zamyka. Dopóki jest otwarta, klawisz Enter należy do niej: jeśli po „:D” chcesz przejść do nowej linii lub wysłać wiadomość na czacie, zamknij wcześniej listę klawiszem Escape.",
       "p3": "Emoji jest wstawiane do tekstu jako zwykły znak. Dzięki temu zachowuje się w eksporcie Markdown, jest odnajdywane przez wyszukiwarkę i wygląda dla agentów dokładnie tak samo, jak dla ciebie."
     },
-    "where": "W edytorze stron oraz w polu wprowadzania czatu SI wpisz dwukropek, a bezpośrednio po nim literę."
+    "where": "W edytorze stron oraz w polu wprowadzania czatu SI wpisz dwukropek po spacji lub na początku linii."
   },
   "inhaltsverzeichnis": {
     "title": "Spis treści z nagłówków",

@@ -94,13 +94,13 @@
   },
   "emoji-per-doppelpunkt": {
     "title": "Emojis ao digitar com dois-pontos",
-    "summary": "Se você digitar dois-pontos e logo em seguida algumas letras, o eXocortex sugere emojis correspondentes, no editor de páginas e no campo de entrada do chat de IA. A busca é feita no seu idioma e com os atalhos conhecidos, como “tada” ou “+1”.",
+    "summary": "Se você digitar dois-pontos após um espaço, o eXocortex sugere imediatamente emojis populares, tanto no editor de página quanto no campo de entrada do chat de IA. Com algumas letras a seguir, você busca no seu idioma e com atalhos conhecidos como “tada” ou “+1”.",
     "details": {
-      "p1": "Digite, por exemplo, “:cora” ou “:polegar”: abaixo dos dois-pontos aparece uma lista que vai diminuindo a cada letra. Use as teclas de seta para selecionar, Enter ou Tab para inserir o emoji, um clique também funciona, e Escape fecha a lista sem alterar nada. Se você digitar o atalho completo, incluindo o segundo dois-pontos como em “:tada:”, o emoji aparece imediatamente. Os nomes vêm dos dados Unicode (CLDR) no idioma em que você usa o eXocortex, e sua seleção também vai para “Usados recentemente” no seletor de emojis.",
-      "p2": "Dois-pontos no meio do texto continuam sendo dois-pontos: após um dígito como em “12:30”, após uma letra como em “https://” ou “Aviso:”, antes de um parêntese como em “:)” e em qualquer lugar dentro de blocos de código ou código inline, nada se abre. Após apenas uma letra, como “:D”, Enter continua criando uma nova linha ou enviando a mensagem do chat; para inserir aí, use Tab ou selecione primeiro com uma tecla de seta.",
+      "p1": "Apenas digitar os dois-pontos já abre uma lista com seus emojis usados recentemente e os mais populares, como ✅, 💡 ou 👍. Continue digitando, por exemplo “:cora” ou “:polegar”, e a lista vai diminuindo a cada letra. Use as teclas de seta para selecionar, Enter ou Tab para inserir o emoji destacado (se não usar as setas, insere o primeiro), um clique também funciona e Escape fecha a lista sem alterar nada. Se digitar o atalho completo com o segundo dois-pontos, como em “:tada:”, o emoji aparece na hora. Os nomes vêm dos dados do Unicode (CLDR) no idioma em que você usa o eXocortex, e sua escolha também vai para “Usados recentemente” no seletor de emojis.",
+      "p2": "Dois-pontos no meio do texto continuam sendo dois-pontos: após um dígito como em “12:30”, após uma letra como em “https://” ou “Aviso:” e em qualquer lugar dentro de blocos de código ou código em linha, nada se abre. Se os dois-pontos forem seguidos por um parêntese como em “:)” ou por um espaço, a lista se fecha imediatamente. Enquanto estiver aberta, a tecla Enter pertence a ela: se quiser quebrar a linha ou enviar a mensagem do chat após “:D”, feche a lista antes com Escape.",
       "p3": "O emoji é inserido no texto como um caractere comum. Por isso, ele sobrevive à exportação para Markdown, é encontrado pela busca e aparece para agentes exatamente como para você."
     },
-    "where": "No editor de páginas e no campo de entrada do chat de IA, digite dois-pontos diretamente seguidos de uma letra."
+    "where": "No editor de página e no campo de entrada do chat de IA, digite dois-pontos após um espaço ou no início de uma linha."
   },
   "inhaltsverzeichnis": {
     "title": "Sumário a partir dos títulos",

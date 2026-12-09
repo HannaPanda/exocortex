@@ -94,13 +94,13 @@
   },
   "emoji-per-doppelpunkt": {
     "title": "Emoji’s tijdens het typen met een dubbele punt",
-    "summary": "Typ je een dubbele punt en meteen daarna een paar letters, dan stelt eXocortex passende emoji’s voor, zowel in de pagina-editor als in het invoerveld van de AI-chat. Er wordt gezocht in je eigen taal en met bekende shortcodes zoals „tada” of „+1”.",
+    "summary": "Typ je na een spatie een dubbele punt, dan stelt eXocortex meteen populaire emoji’s voor, zowel in de pagina-editor als in het invoerveld van de AI-chat. Met een paar letters erachter zoek je in je eigen taal en met de bekende shortcodes zoals „tada” of „+1”.",
     "details": {
-      "p1": "Typ bijvoorbeeld „:hart” of „:duim”: onder de dubbele punt verschijnt een lijst die met elke letter korter wordt. Met de pijltjestoetsen kies je, Enter of Tab voegt de emoji in, een klik werkt ook, en Escape sluit de lijst zonder iets te wijzigen. Typ je een shortcode helemaal uit, inclusief de tweede dubbele punt zoals bij „:tada:”, dan verschijnt de emoji direct. De namen zijn afkomstig uit de Unicode-gegevens (CLDR) in de taal waarin je eXocortex gebruikt, en je selectie komt ook terecht onder „Recent gebruikt” in de emoji-kiezer.",
-      "p2": "Een dubbele punt midden in de tekst blijft gewoon een dubbele punt: na een cijfer zoals in „12:30”, na een letter zoals in „https://” of „Let op:”, voor een haakje zoals bij „:)” en overal in codeblokken en inline-code opent er niets. Na slechts één letter, zoals bij „:D”, maakt Enter nog steeds een nieuwe regel aan of verzendt het chatbericht; gebruik daar Tab om in te voegen of selecteer eerst met een pijltjestoets.",
+      "p1": "Alleen al de dubbele punt opent een lijst met je laatst gekozen emoji’s en de populairste zoals ✅, 💡 of 👍. Typ verder, bijvoorbeeld „:hart” of „:duim”, en de lijst wordt met elke letter korter. Met de pijltjestoetsen selecteer je, met Enter of Tab voeg je de gemarkeerde emoji in (zonder pijltjestoets dus de eerste), een klik werkt ook, en Escape sluit de lijst zonder iets te wijzigen. Typ je een shortcode helemaal uit, inclusief de tweede dubbele punt zoals bij „:tada:”, dan verschijnt de emoji meteen. De namen zijn afkomstig uit de Unicode-gegevens (CLDR) in de taal waarin je eXocortex gebruikt, en je keuze belandt ook onder „Recent gebruikt” in de emoji-kiezer.",
+      "p2": "Een dubbele punt midden in de tekst blijft gewoon een dubbele punt: na een cijfer zoals bij „12:30”, na een letter zoals bij „https://” of „Let op:” en overal in codeblokken en inline-code opent er niets. Volgt er op de dubbele punt een haakje zoals bij „:)” of een spatie, dan sluit de lijst meteen weer. Zolang de lijst openstaat, is Enter daaraan gekoppeld: wil je na „:D” een nieuwe regel beginnen of het chatbericht versturen, sluit de lijst dan eerst met Escape.",
       "p3": "De emoji wordt als een heel normaal teken in de tekst geplaatst. Daardoor blijft deze behouden bij Markdown-export, wordt gevonden via de zoekfunctie en ziet er voor agenten precies hetzelfde uit als voor jou."
     },
-    "where": "Typ in de pagina-editor en in het invoerveld van de AI-chat een dubbele punt, direct gevolgd door een letter."
+    "where": "In de pagina-editor en in het invoerveld van de AI-chat na een spatie of aan het begin van een regel een dubbele punt typen."
   },
   "inhaltsverzeichnis": {
     "title": "Inhoudsopgave op basis van tussenkoppen",

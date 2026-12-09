@@ -94,13 +94,13 @@
   },
   "emoji-per-doppelpunkt": {
     "title": "Emojis al escribir con dos puntos",
-    "summary": "Si escribes dos puntos y justo después unas pocas letras, eXocortex sugiere emojis coincidentes, tanto en el editor de páginas como en el campo de entrada del chat de IA. Busca en tu idioma y con los atajos habituales como «tada» o «+1».",
+    "summary": "Si escribes dos puntos después de un espacio, eXocortex te sugiere al instante emojis populares, tanto en el editor de páginas como en el campo de entrada del chat de IA. Con unas pocas letras más, puedes buscar en tu idioma y con los atajos habituales como «tada» o «+1».",
     "details": {
-      "p1": "Escribe, por ejemplo, «:corazon» o «:pulgar»: debajo de los dos puntos aparecerá una lista que se irá acortando con cada letra. Elige con las teclas de flecha; Entrar o Tab insertan el emoji, un clic también sirve y Escape cierra la lista sin cambiar nada. Si escribes el atajo completo, incluido el segundo signo de dos puntos como en «:tada:», el emoji se insertará de inmediato. Los nombres proceden de los datos de Unicode (CLDR) en el idioma en el que usas eXocortex, y tu selección también aparecerá en «Usados recientemente» dentro del selector de emojis.",
-      "p2": "Unos dos puntos en medio del texto siguen siendo dos puntos: tras un dígito como en «12:30», tras una letra como en «https://» o «Nota:», antes de un paréntesis como en «:)» y en cualquier bloque de código o código en línea no se abrirá nada. Tras una sola letra, como «:D», Entrar seguirá creando una nueva línea o enviando el mensaje del chat; para insertarlo ahí, usa Tab o selecciona primero con una tecla de flecha.",
+      "p1": "Basta con escribir los dos puntos para que se abra una lista con tus emojis recientes y los más populares, como ✅, 💡 o 👍. Sigue escribiendo, por ejemplo «:corazon» o «:pulgar», y la lista se irá filtrando con cada letra. Usa las teclas de flecha para seleccionar; Intro o Tab insertan el emoji resaltado (el primero, si no has usado las flechas), o también puedes hacer clic, y Escape cierra la lista sin cambiar nada. Si escribes el atajo completo con los dos puntos finales, como «:tada:», el emoji se inserta al momento. Los nombres proceden de los datos de Unicode (CLDR) en el idioma en el que usas eXocortex, y lo que elijas también se guarda en «Recientes» dentro del selector de emojis.",
+      "p2": "Si escribes dos puntos en medio del texto, no pasa nada: después de un dígito como en «12:30», tras una letra como en «https://» o «Nota:», y en cualquier bloque de código o código en línea, no se abre nada. Si a los dos puntos les sigue un paréntesis como en «:)» o un espacio, la lista se cierra de inmediato. Mientras esté abierta, la tecla Intro le pertenece: si quieres insertar un salto de línea tras «:D» o enviar el mensaje del chat, cierra antes la lista con Escape.",
       "p3": "El emoji se escribe en el texto como un carácter completamente normal. Por tanto, se conserva en la exportación a Markdown, la búsqueda lo encuentra y los agentes lo ven exactamente igual que tú."
     },
-    "where": "En el editor de páginas y en el campo de entrada del chat de IA, escribe dos puntos seguidos directamente de una letra."
+    "where": "Escribe dos puntos después de un espacio o al principio de una línea en el editor de páginas o en el campo de entrada del chat de IA."
   },
   "inhaltsverzeichnis": {
     "title": "Índice a partir de los encabezados",

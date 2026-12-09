@@ -51,11 +51,11 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
   defineFeature({
     id: 'emoji-per-doppelpunkt',
     area: 'seiten',
-    since: '2026-11-28',
-    references: ['#269'],
+    since: '2026-12-09',
+    references: ['#269', '#367'],
     ui: {},
     shortcuts: [
-      'Doppelpunkt und ein Buchstabe öffnen die Emoji-Liste, Pfeiltasten wählen, Eingabe oder Tab setzen ein, Escape schließt',
+      'Doppelpunkt nach einem Leerzeichen öffnet die Emoji-Liste, Buchstaben suchen, Pfeiltasten wählen, Eingabe oder Tab setzen ein, Escape schließt',
     ],
   }),
   defineFeature({

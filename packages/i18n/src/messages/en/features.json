@@ -94,13 +94,13 @@
   },
   "emoji-per-doppelpunkt": {
     "title": "Emojis while typing with a colon",
-    "summary": "If you type a colon followed immediately by a few letters, eXocortex suggests matching emojis—in the page editor and in the AI chat input field. It searches in your language and with familiar shortcodes like “tada” or “+1”.",
+    "summary": "Type a colon after a space, and eXocortex immediately suggests popular emojis—in the page editor and in the AI chat input field. Type a few letters after it to search in your language and using familiar shortcodes like “tada” or “+1”.",
     "details": {
-      "p1": "Type \":heart\" or \":thumbs\", for example: a list appears below the colon that narrows down with every letter. Use the arrow keys to choose, Enter or Tab inserts the emoji, clicking works too, and Escape closes the list without changing anything. If you type a shortcode in full, including the second colon like in \":tada:\", the emoji appears right away. Names come from Unicode data (CLDR) in the language you use eXocortex in, and your selection also ends up under “Recently used” in the emoji picker.",
-      "p2": "A colon in the middle of text stays a colon: after a digit like in “12:30”, after a letter like in “https://” or “Note:”, before a parenthesis like in “:)”, and anywhere in code blocks and inline code, nothing opens. After just one letter, such as \":D\", Enter continues to create a new line or send the chat message; to insert there, use Tab or select with an arrow key first.",
+      "p1": "The colon alone opens a list of your recently selected emojis and the most popular ones like ✅, 💡, or 👍. Keep typing, for example “:heart” or “:thumbs”, and the list narrows down with each letter. Use the arrow keys to navigate, Enter or Tab to insert the highlighted emoji (or the first one if you haven’t used the arrow keys), a click works too, and Escape closes the list without changing anything. If you type out a full shortcode including the closing colon like “:tada:”, the emoji appears immediately. The names come from the Unicode data (CLDR) in the language you use eXocortex in, and your selection also ends up under “Recently used” in the emoji picker.",
+      "p2": "A colon in the middle of text remains a colon: after a digit like in “12:30”, after a letter like in “https://” or “Note:”, and anywhere in code blocks and inline code, nothing opens. If a parenthesis follows the colon like in “:)” or a space, the list closes right away. As long as it is open, Enter belongs to it: if you want a new line or want to send the chat message after “:D”, close the list first with Escape.",
       "p3": "The emoji is written into the text as an ordinary character. It therefore survives Markdown export, is found by search, and looks the same to agents as it does to you."
     },
-    "where": "In the page editor and in the AI chat input field, type a colon immediately followed by a letter."
+    "where": "Type a colon after a space or at the beginning of a line in the page editor and in the AI chat input field."
   },
   "inhaltsverzeichnis": {
     "title": "Table of contents from headings",
