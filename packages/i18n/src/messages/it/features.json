@@ -265,7 +265,8 @@
     "details": {
       "p1": "La linea è alta quanto il blocco in cui si trova il cursore: in un elenco corrisponde al punto in cui scrivi, in una tabella al paragrafo nella cella, in un blocco di codice solo alla riga in cui si trova il cursore (anche se va a capo, su tutte le sue righe, in corrispondenza del numero di riga). Segue il cursore anche quando ti sposti con i tasti freccia e non sposta nulla nel testo.",
       "p2": "Compare solo mentre scrivi nel testo. Se fai clic altrove, ad esempio nella barra laterale o in un menu, scompare, e non è presente nelle pagine accessibili in sola lettura. Ha uno stile sobrio e si distingue dalle aree colorate usate per contrassegnare le modifiche di un agente o i commenti.",
-      "p3": "Puoi disattivarlo e riattivarlo in Impostazioni → Editor, oppure con Strg + K („Nascondi contrassegno del cursore a margine”). Gli agenti leggono e impostano questa preferenza tramite exo_me_preferences ed exo_me_preferences_set, come activeBlockMarker (true o false)."
+      "p3": "Puoi disattivarlo e riattivarlo in Impostazioni → Editor, oppure con Strg + K („Nascondi contrassegno del cursore a margine”). Gli agenti leggono e impostano questa preferenza tramite exo_me_preferences ed exo_me_preferences_set, come activeBlockMarker (true o false).",
+      "p4": "Se perdi comunque di vista il cursore nei paragrafi lunghi, imposta in Impostazioni → Editor l’altezza dell’evidenziazione su „Riga con il cursore“ (oppure con Strg + K: „Evidenziazione cursore solo sulla riga“). In questo modo il tratto si troverà solo accanto alla riga in cui stai scrivendo e si sposterà mentre digiti, quando il testo va a capo o se la finestra si restringe. Gli agenti impostano questa opzione come activeBlockMarkerSpan (block o line)."
     },
     "where": "Nell’editor durante la scrittura. Si disattiva in Impostazioni, Editor o nella tavolozza dei comandi."
   },

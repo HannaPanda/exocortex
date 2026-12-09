@@ -243,6 +243,12 @@
       "hint": "Applies to your account",
       "keywords": "cursor marker margin gutter line active block line writing where am i find highlight left margin"
     },
+    "activeBlockMarkerSpan": {
+      "line": "Cursor marker on line only",
+      "block": "Cursor marker on entire block",
+      "hint": "Applies to your account",
+      "keywords": "cursor marker border line cursorline paragraph block height long paragraph where am i"
+    },
     "codeLineNumbers": {
       "off": "Hide line numbers in code blocks",
       "hover": "Show line numbers in code blocks on hover",

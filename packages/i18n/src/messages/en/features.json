@@ -265,7 +265,8 @@
     "details": {
       "p1": "The line is as tall as the block the cursor is in: in a list, the item you’re writing; in a table, the paragraph in the cell; in a code block, only the line the cursor is on (even if it wraps, across all of its wrapped lines, matching the line number). It follows the cursor even when you move with the arrow keys, and it doesn’t shift anything in the text.",
       "p2": "It only appears while you are writing in the text. If you click elsewhere, such as in the sidebar or a menu, it disappears, and it does not show up on pages you can only read. It remains understated, distinct from the colored highlights that mark an agent’s changes or comments.",
-      "p3": "Under Settings → Editor, you can turn it off and on again, or with Strg + K (“Hide cursor margin marker”). Agents read and update this setting via exo_me_preferences and exo_me_preferences_set, as activeBlockMarker (true or false)."
+      "p3": "Under Settings → Editor, you can turn it off and on again, or with Strg + K (“Hide cursor margin marker”). Agents read and update this setting via exo_me_preferences and exo_me_preferences_set, as activeBlockMarker (true or false).",
+      "p4": "If you still lose track of the cursor in long paragraphs, set the marker height under Settings → Editor to “Line with cursor” (or with Ctrl + K: “Cursor marker on line only”). The bar will then only appear next to the line you are currently typing in, and moves along as you type, text wraps, or the window gets narrower. Agents configure this as activeBlockMarkerSpan (block or line)."
     },
     "where": "In the editor while writing. Turn off under Settings, Editor, or in the command palette."
   },

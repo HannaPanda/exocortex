@@ -243,6 +243,12 @@
       "hint": "S’applique à ton compte",
       "keywords": "curseur repère marge trait bloc actif ligne écrire où suis-je trouver surbrillance marge gauche gouttière gutter"
     },
+    "activeBlockMarkerSpan": {
+      "line": "Marqueur de curseur sur la ligne uniquement",
+      "block": "Marqueur de curseur sur tout le bloc",
+      "hint": "S’applique à ton compte",
+      "keywords": "curseur marqueur bordure trait ligne ligne du curseur paragraphe bloc hauteur long paragraphe où suis-je"
+    },
     "codeLineNumbers": {
       "off": "Masquer les numéros de ligne dans les blocs de code",
       "hover": "Afficher les numéros de ligne dans les blocs de code au survol",

@@ -4,6 +4,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import {
+  ACTIVE_BLOCK_MARKER_SPANS,
+  type ActiveBlockMarkerSpan,
   CODE_LINE_NUMBER_MODES,
   type CodeLineNumbers,
   isSpellcheckLanguage,
@@ -67,6 +69,12 @@ function isOutlinePinnedMode(value: unknown): value is OutlinePinnedMode {
   return typeof value === 'string' && (OUTLINE_PINNED_MODES as readonly string[]).includes(value);
 }
 
+function isActiveBlockMarkerSpan(value: unknown): value is ActiveBlockMarkerSpan {
+  return (
+    typeof value === 'string' && (ACTIVE_BLOCK_MARKER_SPANS as readonly string[]).includes(value)
+  );
+}
+
 function isCodeLineNumbers(value: unknown): value is CodeLineNumbers {
   return typeof value === 'string' && (CODE_LINE_NUMBER_MODES as readonly string[]).includes(value);
 }
@@ -109,6 +117,18 @@ export function EditorSettings() {
     setFailed(false);
     activeBlock.change(enabled, { onError: () => setFailed(true) });
   };
+
+  const changeActiveBlockSpan = (span: ActiveBlockMarkerSpan) => {
+    setFailed(false);
+    activeBlock.changeSpan(span, { onError: () => setFailed(true) });
+  };
+  const spanLabel = (span: ActiveBlockMarkerSpan) =>
+    span === 'block' ? t('activeBlockSpanBlock') : t('activeBlockSpanLine');
+  const spanHint = !activeBlock.enabled
+    ? t('activeBlockSpanOffHint')
+    : activeBlock.span === 'block'
+      ? t('activeBlockSpanBlockHint')
+      : t('activeBlockSpanLineHint');
 
   const changePresenceDevice = (enabled: boolean) => {
     setFailed(false);
@@ -165,6 +185,38 @@ export function EditorSettings() {
                 {t('activeBlockHint')}
               </p>
             </div>
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="active-block-marker-span">{t('activeBlockSpanLegend')}</Label>
+            <Select
+              value={activeBlock.span}
+              disabled={!activeBlock.enabled}
+              onValueChange={(value) => {
+                if (isActiveBlockMarkerSpan(value)) changeActiveBlockSpan(value);
+              }}
+            >
+              <SelectTrigger
+                id="active-block-marker-span"
+                className="w-full sm:w-72"
+                data-testid="active-block-marker-span"
+                aria-describedby="active-block-marker-span-hint"
+              >
+                <SelectValue>{() => spanLabel(activeBlock.span)}</SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {ACTIVE_BLOCK_MARKER_SPANS.map((span) => (
+                  <SelectItem key={span} value={span}>
+                    {spanLabel(span)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p
+              id="active-block-marker-span-hint"
+              className="max-w-measure text-xs text-muted-foreground"
+            >
+              {spanHint}
+            </p>
           </div>
         </section>
       )}

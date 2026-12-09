@@ -13732,6 +13732,10 @@
       "source": "d97af10af09f47f3",
       "output": "0a61b4cda55e93b3"
     },
+    "features.aktiver-block-am-rand.details.p4": {
+      "source": "b9871e3d788dc025",
+      "output": "ee0cf9d373380c3b"
+    },
     "features.aktiver-block-am-rand.summary": {
       "source": "33c52170297693a3",
       "output": "b631adbfc0225cfa"
@@ -21524,6 +21528,30 @@
       "source": "d514f37e7268edcb",
       "output": "f2f7ddfcecd33a8e"
     },
+    "settings.editor.activeBlockSpanBlock": {
+      "source": "0f31c3c8b7498b08",
+      "output": "7b80fe8d0082ca01"
+    },
+    "settings.editor.activeBlockSpanBlockHint": {
+      "source": "64f14d67bd3f17b3",
+      "output": "4d7181aa76a5489f"
+    },
+    "settings.editor.activeBlockSpanLegend": {
+      "source": "cf1e981502554636",
+      "output": "e7eaf52968fdc3f0"
+    },
+    "settings.editor.activeBlockSpanLine": {
+      "source": "9c7f9918e0a826f0",
+      "output": "e9e6f421cac0ebe6"
+    },
+    "settings.editor.activeBlockSpanLineHint": {
+      "source": "edbb654dc52a65f3",
+      "output": "7af44c3e67932944"
+    },
+    "settings.editor.activeBlockSpanOffHint": {
+      "source": "3514f17e3f234408",
+      "output": "24a7d644dd20d68f"
+    },
     "settings.editor.codeHeading": {
       "source": "a5cef42246150ab2",
       "output": "ea9255d5c74dbc57"
@@ -24835,6 +24863,22 @@
     "shell.paletteCommands.activeBlockMarker.on": {
       "source": "d354396ddcc04f49",
       "output": "ea1e0134e7e26cce"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.block": {
+      "source": "6c12602ba11869bd",
+      "output": "717ff09767dca9fd"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8e5b5eef50045f96"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.keywords": {
+      "source": "26034bb7b0764461",
+      "output": "a43fa639c81aabf0"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.line": {
+      "source": "92dbfb0886d7f32e",
+      "output": "c810c143820d149f"
     },
     "shell.paletteCommands.capture": {
       "source": "e3c3d98ed1508b8f",
@@ -43154,6 +43198,10 @@
       "source": "d97af10af09f47f3",
       "output": "39509a8f08b7bccf"
     },
+    "features.aktiver-block-am-rand.details.p4": {
+      "source": "b9871e3d788dc025",
+      "output": "f7593249abc800fb"
+    },
     "features.aktiver-block-am-rand.summary": {
       "source": "33c52170297693a3",
       "output": "a8efac6f4c207934"
@@ -50946,6 +50994,30 @@
       "source": "d514f37e7268edcb",
       "output": "b4101bba113f4b2d"
     },
+    "settings.editor.activeBlockSpanBlock": {
+      "source": "0f31c3c8b7498b08",
+      "output": "4b0b1c6e8c7ada33"
+    },
+    "settings.editor.activeBlockSpanBlockHint": {
+      "source": "64f14d67bd3f17b3",
+      "output": "8c4ac8e4d52db9a8"
+    },
+    "settings.editor.activeBlockSpanLegend": {
+      "source": "cf1e981502554636",
+      "output": "727a4fdde073f12e"
+    },
+    "settings.editor.activeBlockSpanLine": {
+      "source": "9c7f9918e0a826f0",
+      "output": "49f4beb4e79dfe93"
+    },
+    "settings.editor.activeBlockSpanLineHint": {
+      "source": "edbb654dc52a65f3",
+      "output": "78e720a9db18d480"
+    },
+    "settings.editor.activeBlockSpanOffHint": {
+      "source": "3514f17e3f234408",
+      "output": "0ae55b852ba73d86"
+    },
     "settings.editor.codeHeading": {
       "source": "a5cef42246150ab2",
       "output": "f2d3baecfb28ba03"
@@ -54257,6 +54329,22 @@
     "shell.paletteCommands.activeBlockMarker.on": {
       "source": "d354396ddcc04f49",
       "output": "e5ada505a8f25128"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.block": {
+      "source": "6c12602ba11869bd",
+      "output": "ef9c9415b7624fa9"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.hint": {
+      "source": "56e2496e102d9000",
+      "output": "e7a13ba480ac5fbf"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.keywords": {
+      "source": "26034bb7b0764461",
+      "output": "6ff5fb7fb7fcc2aa"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.line": {
+      "source": "92dbfb0886d7f32e",
+      "output": "234d79f38d590aa5"
     },
     "shell.paletteCommands.capture": {
       "source": "e3c3d98ed1508b8f",
@@ -72576,6 +72664,10 @@
       "source": "d97af10af09f47f3",
       "output": "fc9db85225f4c4ea"
     },
+    "features.aktiver-block-am-rand.details.p4": {
+      "source": "b9871e3d788dc025",
+      "output": "7d31e2f0a71f4f72"
+    },
     "features.aktiver-block-am-rand.summary": {
       "source": "33c52170297693a3",
       "output": "e8342aa73f73af69"
@@ -80368,6 +80460,30 @@
       "source": "d514f37e7268edcb",
       "output": "1a1f47c2517451a6"
     },
+    "settings.editor.activeBlockSpanBlock": {
+      "source": "0f31c3c8b7498b08",
+      "output": "cd9d0b8566454913"
+    },
+    "settings.editor.activeBlockSpanBlockHint": {
+      "source": "64f14d67bd3f17b3",
+      "output": "1b97edea483e56cb"
+    },
+    "settings.editor.activeBlockSpanLegend": {
+      "source": "cf1e981502554636",
+      "output": "89ba27ce55c69fbe"
+    },
+    "settings.editor.activeBlockSpanLine": {
+      "source": "9c7f9918e0a826f0",
+      "output": "7e8364081fc1b5a8"
+    },
+    "settings.editor.activeBlockSpanLineHint": {
+      "source": "edbb654dc52a65f3",
+      "output": "f89eb22042205b59"
+    },
+    "settings.editor.activeBlockSpanOffHint": {
+      "source": "3514f17e3f234408",
+      "output": "632e1d4852f8ca9a"
+    },
     "settings.editor.codeHeading": {
       "source": "a5cef42246150ab2",
       "output": "35748ea0db3a4880"
@@ -83679,6 +83795,22 @@
     "shell.paletteCommands.activeBlockMarker.on": {
       "source": "d354396ddcc04f49",
       "output": "c2a68db7d66f869b"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.block": {
+      "source": "6c12602ba11869bd",
+      "output": "9b47ad336ff31d60"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.hint": {
+      "source": "56e2496e102d9000",
+      "output": "5f89ef44e6192639"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.keywords": {
+      "source": "26034bb7b0764461",
+      "output": "9efe70d435af5312"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.line": {
+      "source": "92dbfb0886d7f32e",
+      "output": "bbe7335ceb7ec1c2"
     },
     "shell.paletteCommands.capture": {
       "source": "e3c3d98ed1508b8f",
@@ -101998,6 +102130,10 @@
       "source": "d97af10af09f47f3",
       "output": "b3d759adab0e0a59"
     },
+    "features.aktiver-block-am-rand.details.p4": {
+      "source": "b9871e3d788dc025",
+      "output": "e52c5c370ac9713f"
+    },
     "features.aktiver-block-am-rand.summary": {
       "source": "33c52170297693a3",
       "output": "952dbc09586c8252"
@@ -109790,6 +109926,30 @@
       "source": "d514f37e7268edcb",
       "output": "4cac7632e70385a5"
     },
+    "settings.editor.activeBlockSpanBlock": {
+      "source": "0f31c3c8b7498b08",
+      "output": "d52ad3697ebe46a0"
+    },
+    "settings.editor.activeBlockSpanBlockHint": {
+      "source": "64f14d67bd3f17b3",
+      "output": "0307ebd53353e769"
+    },
+    "settings.editor.activeBlockSpanLegend": {
+      "source": "cf1e981502554636",
+      "output": "c08099e05df196e4"
+    },
+    "settings.editor.activeBlockSpanLine": {
+      "source": "9c7f9918e0a826f0",
+      "output": "d5306f61928b414e"
+    },
+    "settings.editor.activeBlockSpanLineHint": {
+      "source": "edbb654dc52a65f3",
+      "output": "95e5d2eb45c5b37b"
+    },
+    "settings.editor.activeBlockSpanOffHint": {
+      "source": "3514f17e3f234408",
+      "output": "44c4b8e986b56e36"
+    },
     "settings.editor.codeHeading": {
       "source": "a5cef42246150ab2",
       "output": "2931730362d19bd4"
@@ -113101,6 +113261,22 @@
     "shell.paletteCommands.activeBlockMarker.on": {
       "source": "d354396ddcc04f49",
       "output": "e814d3d0615ed0ac"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.block": {
+      "source": "6c12602ba11869bd",
+      "output": "5118b5b94f6c6a41"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.hint": {
+      "source": "56e2496e102d9000",
+      "output": "57e5cbbb32b3a0d4"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.keywords": {
+      "source": "26034bb7b0764461",
+      "output": "726de3d17781c75c"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.line": {
+      "source": "92dbfb0886d7f32e",
+      "output": "afa9dbc8d50ca509"
     },
     "shell.paletteCommands.capture": {
       "source": "e3c3d98ed1508b8f",
@@ -131420,6 +131596,10 @@
       "source": "d97af10af09f47f3",
       "output": "bec7f9d6ffb11b38"
     },
+    "features.aktiver-block-am-rand.details.p4": {
+      "source": "b9871e3d788dc025",
+      "output": "113f55d773076fc3"
+    },
     "features.aktiver-block-am-rand.summary": {
       "source": "33c52170297693a3",
       "output": "dd3b7f8c8463ef5f"
@@ -139212,6 +139392,30 @@
       "source": "d514f37e7268edcb",
       "output": "34c7cfea9d8422a7"
     },
+    "settings.editor.activeBlockSpanBlock": {
+      "source": "0f31c3c8b7498b08",
+      "output": "c9344d35e557f64c"
+    },
+    "settings.editor.activeBlockSpanBlockHint": {
+      "source": "64f14d67bd3f17b3",
+      "output": "97ab683f903bdc8f"
+    },
+    "settings.editor.activeBlockSpanLegend": {
+      "source": "cf1e981502554636",
+      "output": "2004b14bfc40babd"
+    },
+    "settings.editor.activeBlockSpanLine": {
+      "source": "9c7f9918e0a826f0",
+      "output": "cd268dc2d78de18a"
+    },
+    "settings.editor.activeBlockSpanLineHint": {
+      "source": "edbb654dc52a65f3",
+      "output": "ff761104ba60354c"
+    },
+    "settings.editor.activeBlockSpanOffHint": {
+      "source": "3514f17e3f234408",
+      "output": "b7f37a303b20668b"
+    },
     "settings.editor.codeHeading": {
       "source": "a5cef42246150ab2",
       "output": "c347736000f86ef4"
@@ -142523,6 +142727,22 @@
     "shell.paletteCommands.activeBlockMarker.on": {
       "source": "d354396ddcc04f49",
       "output": "3a8ec7bd2a281735"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.block": {
+      "source": "6c12602ba11869bd",
+      "output": "3547f618b85574e5"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.hint": {
+      "source": "56e2496e102d9000",
+      "output": "14b5cab44361344a"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.keywords": {
+      "source": "26034bb7b0764461",
+      "output": "14e1bcc4e6e4aa28"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.line": {
+      "source": "92dbfb0886d7f32e",
+      "output": "729c38cb88f2480c"
     },
     "shell.paletteCommands.capture": {
       "source": "e3c3d98ed1508b8f",
@@ -160842,6 +161062,10 @@
       "source": "d97af10af09f47f3",
       "output": "14ce4ddc5c423f13"
     },
+    "features.aktiver-block-am-rand.details.p4": {
+      "source": "b9871e3d788dc025",
+      "output": "9bc7686220cf07b8"
+    },
     "features.aktiver-block-am-rand.summary": {
       "source": "33c52170297693a3",
       "output": "d19602a5ad98298c"
@@ -168634,6 +168858,30 @@
       "source": "d514f37e7268edcb",
       "output": "784fe203245d3fdc"
     },
+    "settings.editor.activeBlockSpanBlock": {
+      "source": "0f31c3c8b7498b08",
+      "output": "d704bfaafa8513c5"
+    },
+    "settings.editor.activeBlockSpanBlockHint": {
+      "source": "64f14d67bd3f17b3",
+      "output": "d9beb9198867387e"
+    },
+    "settings.editor.activeBlockSpanLegend": {
+      "source": "cf1e981502554636",
+      "output": "99379badf83bf669"
+    },
+    "settings.editor.activeBlockSpanLine": {
+      "source": "9c7f9918e0a826f0",
+      "output": "392bcd8b01a1816a"
+    },
+    "settings.editor.activeBlockSpanLineHint": {
+      "source": "edbb654dc52a65f3",
+      "output": "837fece69636a7a0"
+    },
+    "settings.editor.activeBlockSpanOffHint": {
+      "source": "3514f17e3f234408",
+      "output": "4706063129fe70aa"
+    },
     "settings.editor.codeHeading": {
       "source": "a5cef42246150ab2",
       "output": "b0f6f1e6a3510420"
@@ -171945,6 +172193,22 @@
     "shell.paletteCommands.activeBlockMarker.on": {
       "source": "d354396ddcc04f49",
       "output": "cf0dc00250a68af3"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.block": {
+      "source": "6c12602ba11869bd",
+      "output": "15fd2e837885e526"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.hint": {
+      "source": "56e2496e102d9000",
+      "output": "d1dc37c0683ad734"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.keywords": {
+      "source": "26034bb7b0764461",
+      "output": "25b87bbbe8774dfe"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.line": {
+      "source": "92dbfb0886d7f32e",
+      "output": "d00fa9fa2ca06acb"
     },
     "shell.paletteCommands.capture": {
       "source": "e3c3d98ed1508b8f",
@@ -190264,6 +190528,10 @@
       "source": "d97af10af09f47f3",
       "output": "e4f4ae3cd3ad5a93"
     },
+    "features.aktiver-block-am-rand.details.p4": {
+      "source": "b9871e3d788dc025",
+      "output": "74c0604ae459918d"
+    },
     "features.aktiver-block-am-rand.summary": {
       "source": "33c52170297693a3",
       "output": "aa6337174f24cf1d"
@@ -198056,6 +198324,30 @@
       "source": "d514f37e7268edcb",
       "output": "313e23b1afb0c2be"
     },
+    "settings.editor.activeBlockSpanBlock": {
+      "source": "0f31c3c8b7498b08",
+      "output": "559b27342dcae6ac"
+    },
+    "settings.editor.activeBlockSpanBlockHint": {
+      "source": "64f14d67bd3f17b3",
+      "output": "1d5141d4ebc2a61b"
+    },
+    "settings.editor.activeBlockSpanLegend": {
+      "source": "cf1e981502554636",
+      "output": "bdff28b1216a3ab3"
+    },
+    "settings.editor.activeBlockSpanLine": {
+      "source": "9c7f9918e0a826f0",
+      "output": "b31adcfc6f832274"
+    },
+    "settings.editor.activeBlockSpanLineHint": {
+      "source": "edbb654dc52a65f3",
+      "output": "e798469b4ee94d81"
+    },
+    "settings.editor.activeBlockSpanOffHint": {
+      "source": "3514f17e3f234408",
+      "output": "37c4a65a3d4a9cc1"
+    },
     "settings.editor.codeHeading": {
       "source": "a5cef42246150ab2",
       "output": "cca90d6c25a4605b"
@@ -201367,6 +201659,22 @@
     "shell.paletteCommands.activeBlockMarker.on": {
       "source": "d354396ddcc04f49",
       "output": "0a7db4fd63917893"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.block": {
+      "source": "6c12602ba11869bd",
+      "output": "e54b2edad454d7ec"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8bc2aceb9451cc2a"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.keywords": {
+      "source": "26034bb7b0764461",
+      "output": "053d72b0b1856776"
+    },
+    "shell.paletteCommands.activeBlockMarkerSpan.line": {
+      "source": "92dbfb0886d7f32e",
+      "output": "3126f6d71c5e32a8"
     },
     "shell.paletteCommands.capture": {
       "source": "e3c3d98ed1508b8f",

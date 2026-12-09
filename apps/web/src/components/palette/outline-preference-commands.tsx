@@ -6,9 +6,11 @@ import {
   ListOrderedIcon,
   MonitorSmartphoneIcon,
   MousePointerClickIcon,
+  PilcrowIcon,
   PointerIcon,
   SpellCheckIcon,
   TextCursorIcon,
+  TextCursorInputIcon,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
@@ -37,7 +39,8 @@ const ICON = 'size-4 text-muted-foreground';
  * lassen" while the list lies over it. Offered everywhere, because the
  * choice is the person's and not the open page's. Opening the scale on hover
  * is a toggle of the same kind, and so is the line in the left margin beside
- * the caret's block (issue #238), and so is the browser's spell check (issue
+ * the caret's block (issue #238) and whether it marks only the caret's line
+ * (issue #370), and so is the browser's spell check (issue
  * #294), and so is showing the device type beside one's avatar (issue #297).
  * A code block's line numbers have three modes (issue #321), so the palette
  * offers the two that are not the current one. The transparency and stepping aside are
@@ -54,6 +57,8 @@ export function useOutlinePreferenceCommands(): PaletteCommand[] {
   const marker = useActiveBlockMarkerPreference();
   const latestMarker = useLatest(marker);
   const markerOn = marker.enabled;
+  const markerSpan = marker.span;
+  const tSpan = useTranslations('shell.paletteCommands.activeBlockMarkerSpan');
   const tSpellcheck = useTranslations('shell.paletteCommands.spellcheck');
   const spellcheck = useSpellcheckPreference();
   const latestSpellcheck = useLatest(spellcheck);
@@ -102,6 +107,26 @@ export function useOutlinePreferenceCommands(): PaletteCommand[] {
         keywords: keywordsOf(tMarker('keywords')),
         run: () => latestMarker.current.change(!markerOn),
       },
+      // Only while the line is there: its height is a question about a line
+      // one can see (issue #370).
+      ...(markerOn
+        ? [
+            {
+              id: 'command-active-block-marker-span',
+              group: 'settings' as const,
+              label: markerSpan === 'block' ? tSpan('line') : tSpan('block'),
+              hint: tSpan('hint'),
+              icon:
+                markerSpan === 'block' ? (
+                  <TextCursorInputIcon className={ICON} />
+                ) : (
+                  <PilcrowIcon className={ICON} />
+                ),
+              keywords: keywordsOf(tSpan('keywords')),
+              run: () => latestMarker.current.changeSpan(markerSpan === 'block' ? 'line' : 'block'),
+            } satisfies PaletteCommand,
+          ]
+        : []),
       {
         id: 'command-spellcheck',
         group: 'settings',
@@ -139,6 +164,8 @@ export function useOutlinePreferenceCommands(): PaletteCommand[] {
     pinned,
     hoverExpand,
     markerOn,
+    markerSpan,
+    tSpan,
     spellcheckOn,
     deviceOn,
     t,

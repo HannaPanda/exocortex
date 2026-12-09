@@ -243,6 +243,12 @@
       "hint": "Dotyczy twojego konta",
       "keywords": "kursor znacznik margines kreska aktywny blok wiersz pisanie gdzie jestem znajdź wyróżnienie lewy margines gutter"
     },
+    "activeBlockMarkerSpan": {
+      "line": "Wskaźnik kursora tylko przy wierszu",
+      "block": "Wskaźnik kursora przy całym bloku",
+      "hint": "Dotyczy twojego konta",
+      "keywords": "kursor znacznik wskaźnik krawędź linia wiersz wiersz kursora akapit blok wysokość długi akapit gdzie jestem"
+    },
     "codeLineNumbers": {
       "off": "Ukryj numery wierszy w blokach kodu",
       "hover": "Pokazuj numery wierszy w blokach kodu po najechaniu",

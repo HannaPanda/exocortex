@@ -243,6 +243,12 @@
       "hint": "Aplica-se à sua conta",
       "keywords": "cursor marcador margem traço bloco ativo linha escrever onde estou encontrar destacar margem esquerda calha gutter"
     },
+    "activeBlockMarkerSpan": {
+      "line": "Marcador do cursor apenas na linha",
+      "block": "Marcador do cursor no bloco inteiro",
+      "hint": "Aplica-se à sua conta",
+      "keywords": "cursor marcador margem linha traço linha do cursor parágrafo bloco altura parágrafo longo onde estou"
+    },
     "codeLineNumbers": {
       "off": "Ocultar números de linha em blocos de código",
       "hover": "Mostrar números de linha em blocos de código ao passar o mouse",

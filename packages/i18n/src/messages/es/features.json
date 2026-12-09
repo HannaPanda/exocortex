@@ -265,7 +265,8 @@
     "details": {
       "p1": "La barra tiene la misma altura que el bloque donde está el cursor: en una lista, el punto en el que estás escribiendo; en una tabla, el párrafo dentro de la celda; en un bloque de código, solo la línea donde está el cursor (incluso si se divide en varias líneas visuales, abarcando todas ellas, ajustándose al número de línea). Sigue al cursor, incluso cuando te desplazas con las teclas de flecha, y no mueve nada del texto.",
       "p2": "Solo aparece mientras estás escribiendo en el texto. Si haces clic en otro lugar, como en la barra lateral o en un menú, desaparece, y no se muestra en páginas de solo lectura. Su diseño es discreto y se distingue de las áreas coloreadas con las que se marcan los cambios de un agente o los comentarios.",
-      "p3": "Puedes activarla o desactivarla en Ajustes → Editor, o con Strg + K («Ocultar marca del cursor en el margen»). Los agentes leen y modifican este ajuste mediante exo_me_preferences y exo_me_preferences_set como activeBlockMarker (true o false)."
+      "p3": "Puedes activarla o desactivarla en Ajustes → Editor, o con Strg + K («Ocultar marca del cursor en el margen»). Los agentes leen y modifican este ajuste mediante exo_me_preferences y exo_me_preferences_set como activeBlockMarker (true o false).",
+      "p4": "Si aun así pierdes de vista el cursor en párrafos largos, cambia en Ajustes → Editor la altura del resaltado a «Línea con el cursor» (o con Strg + K: «Resaltado del cursor solo en la línea»). La barra se mostrará únicamente junto a la línea donde estés escribiendo y se desplazará contigo al teclear, cuando el texto cambie de línea o al reducir la ventana. Los agentes configuran esto como activeBlockMarkerSpan (block o line)."
     },
     "where": "En el editor al escribir. Se desactiva en Ajustes, Editor o en la paleta de comandos."
   },

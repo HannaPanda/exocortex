@@ -243,6 +243,12 @@
       "hint": "Geldt voor je account",
       "keywords": "cursor markering marge streepje actief blok regel schrijven waar ben ik vinden accentueren linkermarge gutter"
     },
+    "activeBlockMarkerSpan": {
+      "line": "Cursormarkering alleen bij de regel",
+      "block": "Cursormarkering bij het hele blok",
+      "hint": "Geldt voor je account",
+      "keywords": "cursor markering rand streep regel cursorregel alinea blok hoogte lange alinea waar ben ik"
+    },
     "codeLineNumbers": {
       "off": "Regelnummers in codeblokken verbergen",
       "hover": "Regelnummers in codeblokken tonen bij aanwijzen",

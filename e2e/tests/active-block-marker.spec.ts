@@ -10,7 +10,7 @@ import { storageStatePath } from '../support/global-setup';
  * (a nested point, a table cell's paragraph, a code block's line, #338),
  * follows the caret when it moves by keyboard, goes with the focus, moves no
  * text, stays in the margin on a phone, is absent on a page that is only read, and goes when the
- * reader switches it off. Which block counts is unit-tested in
+ * reader switches it off. Asked for, it marks only the caret's row (#370). Which block counts is unit-tested in
  * `active-block-marker.test.ts`.
  */
 
@@ -179,7 +179,7 @@ test.describe('the caret marked in the margin', () => {
 
   test.afterEach(async ({ request, baseURL }) => {
     await request.patch('/api/me/preferences', {
-      data: { activeBlockMarker: true },
+      data: { activeBlockMarker: true, activeBlockMarkerSpan: 'block' },
       headers: { origin: baseURL as string },
     });
   });
@@ -292,6 +292,73 @@ test.describe('the caret marked in the margin', () => {
     await expect(marker(page)).toHaveAttribute('data-visible', 'false');
     await page.keyboard.press('End');
     await expectBeside(page, first);
+  });
+
+  test('marks only the caret row when the reader asks for the line (issue #370)', async ({
+    page,
+    request,
+    baseURL,
+  }) => {
+    const line = await request.patch('/api/me/preferences', {
+      data: { activeBlockMarkerSpan: 'line' },
+      headers: { origin: baseURL as string },
+    });
+    expect(line.ok(), await line.text()).toBe(true);
+    await openPage(page);
+    const long = paragraph(page, 'Ein langer Absatz');
+    const lineHeight = await long.evaluate((element) => {
+      const browser = globalThis as unknown as {
+        getComputedStyle: (target: unknown) => { lineHeight: string };
+      };
+      return Number.parseFloat(browser.getComputedStyle(element).lineHeight);
+    });
+    expect((await box(long)).height).toBeGreaterThan(lineHeight * 1.5);
+
+    /** The line stands beside the row `needle` is drawn on, one row high. */
+    const expectOnRowOf = async (needle: string): Promise<void> => {
+      await expect(marker(page)).toHaveAttribute('data-visible', 'true');
+      await expect
+        .poll(async () => {
+          const mark = await box(marker(page));
+          const word = await textBox(long, needle);
+          return (
+            mark.y <= word.y + 1 &&
+            mark.y + mark.height >= word.y + word.height - 1 &&
+            Math.abs(mark.height - lineHeight) <= 1
+          );
+        })
+        .toBe(true);
+    };
+
+    const start = await textBox(long, 'Ein langer');
+    await page.mouse.click(start.x + 4, start.y + start.height / 2);
+    await pointerAway(page);
+    await expectOnRowOf('Ein langer');
+    const firstRow = await box(marker(page));
+
+    // To the end of the paragraph: the line goes down with the caret.
+    const end = await textBox(long, 'Breite.');
+    await page.mouse.click(end.x + end.width - 2, end.y + end.height / 2);
+    await page.keyboard.press('End');
+    await pointerAway(page);
+    await expectOnRowOf('jeder Breite.');
+    expect((await box(marker(page))).y).toBeGreaterThan(firstRow.y);
+
+    // Writing on: once a word wraps onto a new row, the line is there with it.
+    await page.keyboard.type(' Weiter geschrieben, bis der Text umbricht und hier endet');
+    await expectOnRowOf('hier endet');
+
+    // A narrower window rewraps the paragraph; the line follows the caret.
+    await page.setViewportSize({ width: 900, height: 900 });
+    await expectOnRowOf('hier endet');
+
+    // Other blocks keep their own rule: a heading is one row anyway.
+    const heading = page.locator('.exocortex-editor-canvas h2', {
+      hasText: 'Abschnitt mit Cursor',
+    });
+    await heading.click();
+    await pointerAway(page);
+    await expectBeside(page, heading);
   });
 
   test('is gone when the reader switches it off', async ({ page, request, baseURL }) => {

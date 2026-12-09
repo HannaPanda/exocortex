@@ -840,6 +840,15 @@ moves:
   say, the block is marked whole. The number of the caret's line is left as it
   is: the mark already names the line, and a number that changed colour would
   be a second signal for the same thing.
+- **Only the caret's row, on request** (issue #370). The account preference
+  `activeBlockMarkerSpan` is `block` (the default, the whole text block) or
+  `line`: then the mark is the caret's own box (`coordsAtPos` at the head, on
+  the side a selection lies), widened to the block's line height by the same
+  `padToLineHeight` the code line uses, so it is one visual row of a wrapping
+  paragraph. It is measured in the same frame as the block would be, after
+  every transaction and every resize, so a keystroke that wraps a word onto
+  the next row moves it with the caret. A code block keeps its logical line in
+  both modes.
 - **Where it is drawn.** One element (`.exocortex-active-block-marker`,
   `data-testid="active-block-marker"`) in the editor's positioned parent, the
   way the drop line is (`block-drop.ts`), and not a decoration on the block: a
@@ -875,9 +884,8 @@ moves:
 - **Switched off** by the account preference `activeBlockMarker` (on by
   default; `/api/me/preferences`, `exo_me_preferences_set`, the editor group of
   the settings dialog, the palette). `ActiveBlockMarkerSync` in the editor
-  chrome hands it to the plugin as a meta transaction
-  (`setActiveBlockMarkerEnabled`), so a changed setting never rebuilds the
-  editor.
+  chrome hands it and the span to the plugin as a meta transaction
+  (`setActiveBlockMarker`), so a changed setting never rebuilds the editor.
 
 It is deliberately unlike the other marks beside a block: an agent's change is
 a wash with a tab above the block (ADR-065), a comment a wash with a count at

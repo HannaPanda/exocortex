@@ -265,7 +265,8 @@
     "details": {
       "p1": "O traço tem a mesma altura do bloco onde o cursor está: em uma lista, o item em que você escreve; em uma tabela, o parágrafo dentro da célula; em um bloco de código, apenas a linha onde o cursor se encontra (mesmo que quebre em várias linhas, cobrindo todas elas, alinhado ao número da linha). Ele acompanha o cursor, mesmo quando você se move com as teclas de seta, e não desloca nada no texto.",
       "p2": "Ela só aparece enquanto você escreve no texto. Se você clicar em outro lugar, como na barra lateral ou em um menu, ela desaparece, e não é exibida em páginas em modo somente leitura. Ela tem um visual discreto e se diferencia das áreas coloridas que destacam comentários ou alterações feitas por um agente.",
-      "p3": "Em Configurações → Editor, você pode ativá-la e desativá-la, ou via Strg + K („Ocultar marcação do cursor na margem”). Os agentes leem e definem essa configuração por meio de exo_me_preferences e exo_me_preferences_set, como activeBlockMarker (true ou false)."
+      "p3": "Em Configurações → Editor, você pode ativá-la e desativá-la, ou via Strg + K („Ocultar marcação do cursor na margem”). Os agentes leem e definem essa configuração por meio de exo_me_preferences e exo_me_preferences_set, como activeBlockMarker (true ou false).",
+      "p4": "Se você ainda assim perder o cursor de vista em parágrafos longos, ajuste em Configurações → Editor a altura do marcador para „Linha com o cursor“ (ou com Strg + K: „Marcador de cursor apenas na linha“). Assim, a barra fica apenas ao lado da linha onde você está escrevendo e se move conforme você digita, o texto quebra ou a janela fica mais estreita. Agentes definem isso como activeBlockMarkerSpan (block ou line)."
     },
     "where": "No editor ao escrever. Desative em Configurações, Editor ou na paleta de comandos."
   },

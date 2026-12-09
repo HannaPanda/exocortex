@@ -14,8 +14,9 @@ import {
   handleCoversCaret,
   markerBox,
   noteMarkerHandle,
+  padToLineHeight,
   PARK_AFTER_MS,
-  setActiveBlockMarkerEnabled,
+  setActiveBlockMarker,
 } from './active-block-marker';
 
 /**
@@ -185,6 +186,21 @@ describe('markerBox', () => {
   });
 });
 
+describe('padToLineHeight', () => {
+  // Issue #370: a caret's box is as tall as the font, a row as tall as the line.
+  it('widens a row evenly to the line height', () => {
+    expect(padToLineHeight({ top: 104, bottom: 120 }, 28)).toEqual({ top: 98, bottom: 126 });
+  });
+
+  it('leaves a row alone when the line height is unknown or smaller', () => {
+    expect(padToLineHeight({ top: 104, bottom: 120 }, Number.NaN)).toEqual({
+      top: 104,
+      bottom: 120,
+    });
+    expect(padToLineHeight({ top: 104, bottom: 120 }, 10)).toEqual({ top: 104, bottom: 120 });
+  });
+});
+
 describe('handleCoversCaret', () => {
   // Issue #363: the line steps back while the handle stands at its block.
   it('is the caret block itself or a block around it', () => {
@@ -319,13 +335,43 @@ describe('ActiveBlockMarker', () => {
     await nextFrame();
     expect(line()?.dataset.visible).toBe('true');
 
-    setActiveBlockMarkerEnabled(editor.view, false);
+    setActiveBlockMarker(editor.view, { enabled: false });
     await nextFrame();
     expect(line()?.dataset.visible).toBe('false');
 
-    setActiveBlockMarkerEnabled(editor.view, true);
+    setActiveBlockMarker(editor.view, { enabled: true });
     await nextFrame();
     expect(line()?.dataset.visible).toBe('true');
+  });
+
+  it('runs beside only the caret row when the reader asks for the line (issue #370)', async () => {
+    layOut();
+    const editor = createEditor('<p>Ein langer Absatz, der umbricht</p>');
+    caretAt(editor, 'umbricht');
+    // The caret stands on the second row of the paragraph, 40 px below its top.
+    const coords = vi
+      .spyOn(editor.view, 'coordsAtPos')
+      .mockReturnValue({ left: 10, right: 10, top: 160, bottom: 178 });
+    focus(editor);
+    await nextFrame();
+    expect(line()?.style.height).toBe('24px');
+
+    setActiveBlockMarker(editor.view, { span: 'line' });
+    await nextFrame();
+    expect(line()?.dataset.visible).toBe('true');
+    expect(line()?.style.top).toBe('40px');
+    expect(line()?.style.height).toBe('18px');
+
+    // The caret moves on to the next row: the line goes with it.
+    coords.mockReturnValue({ left: 10, right: 10, top: 182, bottom: 200 });
+    editor.view.dispatch(editor.state.tr.setSelection(editor.state.selection));
+    await nextFrame();
+    expect(line()?.style.top).toBe('62px');
+
+    setActiveBlockMarker(editor.view, { span: 'block' });
+    await nextFrame();
+    expect(line()?.style.top).toBe('0px');
+    expect(line()?.style.height).toBe('24px');
   });
 
   it('hides for a selected block and leaves with the editor', async () => {

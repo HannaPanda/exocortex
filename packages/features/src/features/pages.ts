@@ -203,7 +203,7 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     id: 'aktiver-block-am-rand',
     area: 'seiten',
     since: '2026-11-28',
-    references: ['#238'],
+    references: ['#238', '#338', '#370'],
     ui: { path: '/arbeitsbereich?einstellungen=editor' },
   }),
   defineFeature({

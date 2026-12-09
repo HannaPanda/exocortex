@@ -243,6 +243,12 @@
       "hint": "Se aplica a tu cuenta",
       "keywords": "cursor indicador marca margen linea trazo bloque activo renglon escribir donde estoy encontrar resaltar margen izquierdo gutter"
     },
+    "activeBlockMarkerSpan": {
+      "line": "Marcador del cursor solo en la línea",
+      "block": "Marcador del cursor en todo el bloque",
+      "hint": "Se aplica a tu cuenta",
+      "keywords": "cursor marcador borde trazo linea linea del cursor parrafo bloque altura parrafo largo donde estoy"
+    },
     "codeLineNumbers": {
       "off": "Ocultar números de línea en bloques de código",
       "hover": "Mostrar números de línea en bloques de código al pasar el cursor",

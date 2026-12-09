@@ -1038,7 +1038,13 @@ right). It jumps from block to block, because the place is the state; only
 appearing and going fade over `duration-fast`, which reduced motion drops. It
 goes with the focus, is never on a page that is only read, is gone in print,
 and a reader can switch it off in the editor settings (on by default: a caret
-that is hard to find is the defect, and the mark moves nothing).
+that is hard to find is the defect, and the mark moves nothing). A reader
+who loses the caret in a long paragraph anyway can make it as tall as the
+caret's row instead (issue #370, "Zeile mit dem Cursor"): the same hairline,
+the same place, one line high, moving with the caret from row to row without
+a transition, for the same reason it jumps from block to block. The whole
+block stays the default, because it is the calmer mark: it moves only when
+the caret leaves a block.
 
 It is the lowest thing in the margin (issue #363). Every floating bar over
 the text (the selection toolbar, the link, picture and table bars) stands on

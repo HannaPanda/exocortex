@@ -33,10 +33,20 @@ import { type EditorView } from '@tiptap/pm/view';
  * (`line-placeholder.ts`) and a list's markers. The element is absolutely
  * positioned, so it moves no text and changes no width.
  *
+ * How tall: as tall as the block by default. A reader who loses the caret in
+ * a long paragraph anyway can ask for only the row the caret stands on
+ * (issue #370, the account's `activeBlockMarkerSpan`): the caret's own box,
+ * widened to the block's line height so a row of a heading is as tall as a
+ * row of body text is in its place. It follows the caret as it is drawn: a
+ * keystroke that wraps a word onto the next row moves the line with the
+ * caret in the same frame, and a narrower window rewraps it through the
+ * same `ResizeObserver` the block mode answers. A code block keeps its own
+ * rule in both modes: the logical line, over all its rows.
+ *
  * When: only while the editor has the focus and the reader is writing, so it
  * disappears with the caret when the focus goes elsewhere and is never there
  * on a page that is only read. A reader can switch it off
- * (`activeBlockMarker`, fed in through `setActiveBlockMarkerEnabled`).
+ * (`activeBlockMarker`, fed in through `setActiveBlockMarker` with the span).
  *
  * Gone means out of the way, not only transparent (issue #344): a hidden line
  * is parked at the top with no height once its fade is over. An absolutely
@@ -61,8 +71,12 @@ import { type EditorView } from '@tiptap/pm/view';
  */
 export const activeBlockMarkerKey = new PluginKey<ActiveBlockMarkerState>('activeBlockMarker');
 
+/** What the line runs beside: the whole block, or the caret's row (issue #370). */
+export type ActiveBlockMarkerSpan = 'block' | 'line';
+
 interface ActiveBlockMarkerState {
   enabled: boolean;
+  span: ActiveBlockMarkerSpan;
 }
 
 /** The class the line carries; `globals.css` draws it. */
@@ -112,6 +126,22 @@ export function markerBox(block: { top: number; bottom: number }, origin: number
 }
 
 /**
+ * A row as the browser reports it for a caret or a character, which is only
+ * as tall as the font, widened evenly to the block's `lineHeight` so the mark
+ * is as tall as the row is. A line height the browser cannot say (`normal`
+ * reads as `NaN`) or one smaller than the box leaves the box as it is.
+ */
+export function padToLineHeight(
+  row: { top: number; bottom: number },
+  lineHeight: number,
+): { top: number; bottom: number } {
+  const pad = Number.isFinite(lineHeight)
+    ? Math.max(0, (lineHeight - (row.bottom - row.top)) / 2)
+    : 0;
+  return { top: row.top - pad, bottom: row.bottom + pad };
+}
+
+/**
  * Whether the handle standing at `handle` (the block's start and size) is at
  * the caret's text block or at a block around it, so the line steps back.
  */
@@ -129,11 +159,21 @@ export function handleCoversCaret(
  */
 export const PARK_AFTER_MS = 300;
 
-/** Switches the line on or off for this editor, without rebuilding it. */
-export function setActiveBlockMarkerEnabled(view: EditorView, enabled: boolean): void {
+const INITIAL_STATE: ActiveBlockMarkerState = { enabled: true, span: 'block' };
+
+/**
+ * Switches the line on or off for this editor, or changes what it runs
+ * beside, without rebuilding it. What `change` leaves out stays.
+ */
+export function setActiveBlockMarker(
+  view: EditorView,
+  change: Partial<ActiveBlockMarkerState>,
+): void {
   if (view.isDestroyed) return;
-  if (activeBlockMarkerKey.getState(view.state)?.enabled === enabled) return;
-  view.dispatch(view.state.tr.setMeta(activeBlockMarkerKey, { enabled }));
+  const current = activeBlockMarkerKey.getState(view.state) ?? INITIAL_STATE;
+  const next = { ...current, ...change };
+  if (next.enabled === current.enabled && next.span === current.span) return;
+  view.dispatch(view.state.tr.setMeta(activeBlockMarkerKey, next));
 }
 
 /** The line's view per editor, so the block handle can reach it. */
@@ -246,7 +286,8 @@ class ActiveBlockMarkerView {
   private measure(): MarkerBox | null {
     const { view } = this;
     if (!view.editable || !this.focused) return null;
-    if (activeBlockMarkerKey.getState(view.state)?.enabled === false) return null;
+    const settings = activeBlockMarkerKey.getState(view.state) ?? INITIAL_STATE;
+    if (!settings.enabled) return null;
     const pos = activeTextblockPos(view.state);
     if (pos === null) return null;
     if (handleCoversCaret(this.handleBlock(), pos)) return null;
@@ -258,7 +299,11 @@ class ActiveBlockMarkerView {
     if (rect.height === 0) return null;
     const parentRect = parent.getBoundingClientRect();
     const span =
-      view.state.selection.$head.parent.type.spec.code === true ? this.codeLine(pos, block) : rect;
+      view.state.selection.$head.parent.type.spec.code === true
+        ? this.codeLine(pos, block)
+        : settings.span === 'line'
+          ? this.caretRow(block)
+          : rect;
     return markerBox(span ?? rect, parentRect.top - parent.scrollTop);
   }
 
@@ -268,6 +313,25 @@ class ActiveBlockMarkerView {
     if (pos === null || pos < 0 || pos >= this.view.state.doc.content.size) return null;
     const node = this.view.state.doc.nodeAt(pos);
     return node === null ? null : { pos, nodeSize: node.nodeSize };
+  }
+
+  /**
+   * The row the caret is drawn on, in client pixels, or `null` when the
+   * browser cannot say (then the block as a whole is marked). A selection is
+   * a place too: its head, on the side the selection lies, so the row is the
+   * one the head was moved to rather than the start of the next.
+   */
+  private caretRow(block: HTMLElement): { top: number; bottom: number } | null {
+    const { view } = this;
+    const { head, anchor } = view.state.selection;
+    try {
+      const caret = view.coordsAtPos(head, head > anchor ? -1 : 1);
+      const lineHeight = Number.parseFloat(window.getComputedStyle(block).lineHeight);
+      const row = padToLineHeight(caret, lineHeight);
+      return row.bottom > row.top ? row : null;
+    } catch {
+      return null;
+    }
   }
 
   /**
@@ -285,10 +349,8 @@ class ActiveBlockMarkerView {
       const first = view.coordsAtPos(contentStart + line.start, 1);
       const last = line.end > line.start ? view.coordsAtPos(contentStart + line.end, -1) : first;
       const lineHeight = Number.parseFloat(window.getComputedStyle(block).lineHeight);
-      const pad = (row: { top: number; bottom: number }): number =>
-        Number.isFinite(lineHeight) ? Math.max(0, (lineHeight - (row.bottom - row.top)) / 2) : 0;
-      const top = first.top - pad(first);
-      const bottom = last.bottom + pad(last);
+      const { top } = padToLineHeight(first, lineHeight);
+      const { bottom } = padToLineHeight(last, lineHeight);
       return bottom > top ? { top, bottom } : null;
     } catch {
       return null;
@@ -319,7 +381,7 @@ export const ActiveBlockMarker = Extension.create({
       new Plugin<ActiveBlockMarkerState>({
         key: activeBlockMarkerKey,
         state: {
-          init: () => ({ enabled: true }),
+          init: () => INITIAL_STATE,
           apply: (tr, value) =>
             (tr.getMeta(activeBlockMarkerKey) as ActiveBlockMarkerState | undefined) ?? value,
         },

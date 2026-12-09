@@ -243,6 +243,12 @@
       "hint": "Gilt für dein Konto",
       "keywords": "cursor markierung rand strich aktiver block zeile schreiben wo bin ich finden hervorheben linker rand gutter"
     },
+    "activeBlockMarkerSpan": {
+      "line": "Cursor-Markierung nur an der Zeile",
+      "block": "Cursor-Markierung am ganzen Block",
+      "hint": "Gilt für dein Konto",
+      "keywords": "cursor markierung rand strich zeile cursorzeile absatz block höhe langer absatz wo bin ich"
+    },
     "codeLineNumbers": {
       "off": "Zeilennummern in Codeblöcken ausblenden",
       "hover": "Zeilennummern in Codeblöcken beim Überfahren zeigen",

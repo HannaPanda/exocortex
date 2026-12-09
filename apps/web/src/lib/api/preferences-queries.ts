@@ -4,9 +4,11 @@ import { useMutation, useQuery, useQueryClient, type UseQueryResult } from '@tan
 import { useLocale } from 'next-intl';
 
 import {
+  type ActiveBlockMarkerSpan,
   type ChatScrollMode,
   type CodeLineNumbers,
   DEFAULT_ACTIVE_BLOCK_MARKER,
+  DEFAULT_ACTIVE_BLOCK_MARKER_SPAN,
   DEFAULT_CHAT_DONE_NOTIFICATION,
   DEFAULT_CHAT_SCROLL_MODE,
   DEFAULT_CODE_LINE_NUMBERS,
@@ -238,39 +240,53 @@ export function useOutlinePreferences(): OutlinePreferences {
 
 export interface ActiveBlockMarkerPreference {
   enabled: boolean;
+  /** What the line runs beside (issue #370). */
+  span: ActiveBlockMarkerSpan;
   change: (enabled: boolean, options?: { onError?: () => void }) => void;
+  changeSpan: (span: ActiveBlockMarkerSpan, options?: { onError?: () => void }) => void;
   pending: boolean;
 }
 
+type ActiveBlockMarkerChange = Pick<
+  UpdateUserPreferencesRequest,
+  'activeBlockMarker' | 'activeBlockMarkerSpan'
+>;
+
 /**
- * Whether the editor marks the block the caret is in (issue #238), read by
- * the editor and changed from the settings dialog and the palette.
+ * Whether the editor marks the block the caret is in (issue #238), and
+ * whether the whole block or only the caret's line (issue #370), read by the
+ * editor and changed from the settings dialog and the palette.
  *
  * Optimistic like the chat's scrolling: the line goes or comes the moment the
  * switch is pressed and comes back if saving fails. Until the preferences have
- * loaded it is the default, on.
+ * loaded it is the default, on and as tall as the block.
  */
 export function useActiveBlockMarkerPreference(): ActiveBlockMarkerPreference {
   const client = useQueryClient();
   const query = useUserPreferences();
   const mutation = useMutation({
-    mutationFn: (activeBlockMarker: boolean) =>
+    mutationFn: (change: ActiveBlockMarkerChange) =>
       apiRequest<UserPreferences>('/api/me/preferences', {
         method: 'PATCH',
-        body: { activeBlockMarker } satisfies UpdateUserPreferencesRequest,
+        body: change satisfies UpdateUserPreferencesRequest,
       }),
-    onMutate: async (activeBlockMarker) => {
+    onMutate: async (change) => {
       await client.cancelQueries({ queryKey: preferenceKeys.preferences });
       const before = client.getQueryData<UserPreferences>(preferenceKeys.preferences);
       if (before !== undefined) {
         client.setQueryData<UserPreferences>(preferenceKeys.preferences, {
           ...before,
-          activeBlockMarker,
+          ...(change.activeBlockMarker === undefined
+            ? {}
+            : { activeBlockMarker: change.activeBlockMarker }),
+          ...(change.activeBlockMarkerSpan === undefined
+            ? {}
+            : { activeBlockMarkerSpan: change.activeBlockMarkerSpan }),
         });
       }
       return { before };
     },
-    onError: (_error, _enabled, context) => {
+    onError: (_error, _change, context) => {
       if (context?.before !== undefined) {
         client.setQueryData(preferenceKeys.preferences, context.before);
       }
@@ -281,7 +297,11 @@ export function useActiveBlockMarkerPreference(): ActiveBlockMarkerPreference {
   });
   return {
     enabled: query.data?.activeBlockMarker ?? DEFAULT_ACTIVE_BLOCK_MARKER,
-    change: (enabled, options) => mutation.mutate(enabled, { onError: options?.onError }),
+    span: query.data?.activeBlockMarkerSpan ?? DEFAULT_ACTIVE_BLOCK_MARKER_SPAN,
+    change: (enabled, options) =>
+      mutation.mutate({ activeBlockMarker: enabled }, { onError: options?.onError }),
+    changeSpan: (span, options) =>
+      mutation.mutate({ activeBlockMarkerSpan: span }, { onError: options?.onError }),
     pending: mutation.isPending,
   };
 }

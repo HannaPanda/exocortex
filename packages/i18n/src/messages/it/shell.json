@@ -243,6 +243,12 @@
       "hint": "Vale per il tuo account",
       "keywords": "cursore indicatore margine linea blocco attivo riga scrittura dove sono trovare evidenziare margine sinistro gutter"
     },
+    "activeBlockMarkerSpan": {
+      "line": "Indicatore del cursore solo sulla riga",
+      "block": "Indicatore del cursore sull’intero blocco",
+      "hint": "Vale per il tuo account",
+      "keywords": "cursore indicatore bordo linea riga riga del cursore paragrafo blocco altezza paragrafo lungo dove sono"
+    },
     "codeLineNumbers": {
       "off": "Nascondi i numeri di riga nei blocchi di codice",
       "hover": "Mostra i numeri di riga nei blocchi di codice al passaggio del mouse",
