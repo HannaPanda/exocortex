@@ -4,7 +4,21 @@
  * documents, databases or workspaces, and the dependency graph keeps it that
  * way (`scripts/dependency-graph.mjs`).
  */
-export { CalDavError, DavClient, type DavClientOptions, type FetchLike } from './dav-client';
+export {
+  type CalendarConnectionCheck,
+  type CalendarConnectionProblem,
+  checkCalendarConnection,
+  connectionProblemOf,
+  mirrorableCollections,
+  type MirrorableComponent,
+} from './connection-check';
+export {
+  CalDavError,
+  CalDavRedirectError,
+  DavClient,
+  type DavClientOptions,
+  type FetchLike,
+} from './dav-client';
 export {
   discoverCalendarHome,
   discoverCalendars,

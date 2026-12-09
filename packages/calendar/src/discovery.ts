@@ -37,9 +37,12 @@ export async function discoverCalendars(client: DavClient): Promise<CalendarColl
 }
 
 export async function discoverPrincipal(client: DavClient): Promise<string> {
+  // At the configured address rather than the root: a server mounted below
+  // the root (Nextcloud's `/remote.php/dav/`) does not answer there, and for
+  // an address that is only a host the two are the same request.
   const response = await client.request({
     method: 'PROPFIND',
-    url: '/',
+    url: client.basePath,
     depth: '0',
     body: CURRENT_USER_PRINCIPAL,
   });

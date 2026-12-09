@@ -12,12 +12,17 @@ import { parseXml, type XmlNode } from './xml';
  * caused it, which would put appointment contents into the log.
  */
 export class CalDavError extends Error {
+  /** The address was refused before any connection was opened (issue #379). */
+  readonly refusedAddress: boolean;
+
   constructor(
     message: string,
     readonly status: number | null = null,
+    options: { refusedAddress?: boolean } = {},
   ) {
     super(message);
     this.name = 'CalDavError';
+    this.refusedAddress = options.refusedAddress ?? false;
   }
 
   /** Wrong credentials, or a password that has been revoked. */
@@ -40,6 +45,14 @@ export class CalDavError extends Error {
   /** The object is not there. For a delete, that is the desired end state. */
   get isNotFound(): boolean {
     return this.status === 404 || this.status === 410;
+  }
+}
+
+/** A redirect to another host, refused because the password would go along. */
+export class CalDavRedirectError extends CalDavError {
+  constructor(message: string, status: number) {
+    super(message, status);
+    this.name = 'CalDavRedirectError';
   }
 }
 
@@ -99,16 +112,29 @@ export interface DavClientOptions {
   credentials: CalDavCredentials;
   logger: Logger;
   fetchImpl?: FetchLike;
+  /** Default per-request timeout; a connection check waits less than a sync. */
+  timeoutMs?: number;
 }
+
+/** How many redirects one request follows, all within the origin. */
+const MAX_REDIRECTS = 3;
+const REDIRECT_STATUSES: readonly number[] = [301, 302, 303, 307, 308];
 
 export class DavClient {
   private readonly origin: string;
+  /**
+   * The path of the configured address, where discovery starts. `/` for an
+   * address that is only a host (mailbox.org), `/remote.php/dav/` for a
+   * Nextcloud: a server mounted below the root does not answer at the root.
+   */
+  readonly basePath: string;
   private readonly authorization: string;
   private readonly fetchImpl: FetchLike;
 
   constructor(private readonly options: DavClientOptions) {
     const base = new URL(options.credentials.baseUrl);
     this.origin = base.origin;
+    this.basePath = base.pathname === '' ? '/' : base.pathname;
     const raw = `${options.credentials.username}:${options.credentials.password}`;
     this.authorization = `Basic ${Buffer.from(raw, 'utf8').toString('base64')}`;
     this.fetchImpl = options.fetchImpl ?? (globalThis.fetch as unknown as FetchLike);
@@ -126,8 +152,41 @@ export class DavClient {
     return new URL(href, this.origin).toString();
   }
 
+  /**
+   * One request, following a redirect only while it stays on the origin.
+   *
+   * The global `fetch` follows redirects by itself, which is fine for the
+   * deployment's own account. A person's own account goes through a fetch
+   * that follows nothing (issue #379), so the 3xx arrives here: a hop on the
+   * same origin is asked again, through the same fetch and therefore through
+   * the same address check, and a hop to another host is refused, because
+   * every request carries the password and the other host never got it.
+   */
   async request(options: DavRequestOptions): Promise<DavResponse> {
-    const url = this.resolve(options.url);
+    let url = this.resolve(options.url);
+    for (let hop = 0; ; hop += 1) {
+      const response = await this.send(options, url);
+      if (!REDIRECT_STATUSES.includes(response.status) || response.location === null) {
+        return this.finish(options, url, response);
+      }
+      const next = new URL(response.location, url);
+      if (next.origin !== this.origin) {
+        throw new CalDavRedirectError(
+          `${options.method} ${url} redirects to another host (${next.host})`,
+          response.status,
+        );
+      }
+      if (hop >= MAX_REDIRECTS) {
+        throw new CalDavError(`${options.method} ${url} redirected too often`, response.status);
+      }
+      url = next.toString();
+    }
+  }
+
+  private async send(
+    options: DavRequestOptions,
+    url: string,
+  ): Promise<{ status: number; text: string; etag: string | null; location: string | null }> {
     const headers: Record<string, string> = {
       authorization: this.authorization,
       // Servers that content-negotiate hand back HTML error pages otherwise.
@@ -140,10 +199,10 @@ export class DavClient {
     if (options.depth !== undefined) headers.depth = options.depth;
 
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
-    let status: number;
-    let text: string;
-    let etag: string | null;
+    const timeout = setTimeout(
+      () => controller.abort(),
+      options.timeoutMs ?? this.options.timeoutMs ?? DEFAULT_TIMEOUT_MS,
+    );
     try {
       const response = await this.fetchImpl(url, {
         method: options.method,
@@ -151,26 +210,57 @@ export class DavClient {
         body: options.body,
         signal: controller.signal,
       });
-      status = response.status;
-      text = await response.text();
-      etag = response.headers?.get('etag') ?? null;
+      const status = response.status;
+      const text = await response.text();
+      // Method, URL and status only. A CalDAV body is calendar content.
+      this.options.logger.debug('CalDAV request', { method: options.method, url, status });
+      return {
+        status,
+        text,
+        etag: response.headers?.get('etag') ?? null,
+        location: response.headers?.get('location') ?? null,
+      };
     } catch (error) {
-      const reason = error instanceof Error ? error.message : String(error);
-      throw new CalDavError(`${options.method} ${url} failed: ${reason}`);
+      throw new CalDavError(`${options.method} ${url} failed: ${describeFailure(error)}`, null, {
+        refusedAddress: isRefusedAddress(error),
+      });
     } finally {
       clearTimeout(timeout);
     }
+  }
 
-    // Method, URL and status only. A CalDAV body is calendar content.
-    this.options.logger.debug('CalDAV request', { method: options.method, url, status });
-
+  private finish(
+    options: DavRequestOptions,
+    url: string,
+    response: { status: number; text: string; etag: string | null },
+  ): DavResponse {
+    const { status, text, etag } = response;
     const ok = options.okStatuses ?? READ_OK_STATUSES;
     if (!ok.includes(status)) {
       throw new CalDavError(`${options.method} ${url} -> HTTP ${status}: ${excerpt(text)}`, status);
     }
-
     return { status, text, xml: parseIfXml(text), etag };
   }
+}
+
+/**
+ * Whether a fetch refused the address before connecting. Recognised by the
+ * code the guarded fetch puts on its error (`EREFUSEDADDRESS`), so this
+ * package needs no import from the one that guards.
+ */
+function isRefusedAddress(error: unknown): boolean {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    (error as { code?: unknown }).code === 'EREFUSEDADDRESS'
+  );
+}
+
+function describeFailure(error: unknown): string {
+  if (!(error instanceof Error)) return String(error);
+  // Node's fetch wraps the network error; its cause names what actually failed.
+  const cause = (error as { cause?: unknown }).cause;
+  return cause instanceof Error ? `${error.message} (${cause.message})` : error.message;
 }
 
 /**
