@@ -641,14 +641,14 @@
   },
   "eigener-kalender": {
     "title": "Deinen eigenen Kalender verbinden",
-    "summary": "Du verbindest deinen eigenen CalDAV-Kalender, etwa bei mailbox.org, Nextcloud oder Posteo, mit Adresse, Benutzername und Passwort. Deine Termine landen als Datenbanken in einem Arbeitsbereich deiner Wahl und erinnern dich per Push.",
+    "summary": "Unter Einstellungen → Kalender verbindest du deinen eigenen CalDAV-Kalender, etwa bei mailbox.org, Nextcloud oder Posteo, mit Adresse, Benutzername und Passwort. Deine Termine landen als Datenbanken in einem Arbeitsbereich deiner Wahl und erinnern dich per Push.",
     "details": {
-      "p1": "Vor dem Speichern prüft eXocortex, ob die Verbindung klappt, und nennt die Kalender, die es gefunden hat. Danach legt der erste Abgleich für jeden Kalender eine Datenbank in der obersten Ebene des gewählten Arbeitsbereichs an, und alle fünf Minuten kommt nach, was sich geändert hat. Die Termine erscheinen dort, in der Kalenderansicht und unter „Demnächst fällig“ auf der Startseite.",
+      "p1": "„Verbindung testen“ prüft vor dem Speichern, ob alles klappt, und nennt die Kalender, die eXocortex gefunden hat; „Verbinden“ prüft noch einmal und speichert erst dann. Danach legt der erste Abgleich für jeden Kalender eine Datenbank in der obersten Ebene des gewählten Arbeitsbereichs an, und alle fünf Minuten kommt nach, was sich geändert hat. Die Termine erscheinen dort, in der Kalenderansicht und unter „Demnächst fällig“ auf der Startseite.",
       "p2": "Vor einem Termin meldet sich eXocortex per Push auf deinen Geräten, so wie du es unter Einstellungen → Benachrichtigungen für Termine eingestellt hast, und nur bei dir. Vorlauf und Zeitzone kommen aus den Einstellungen des Arbeitsbereichs.",
       "p3": "Dein Passwort wird verschlüsselt gespeichert und nie wieder angezeigt, auch keinem Agenten und keinem Token. Wer Adresse oder Benutzernamen ändert, gibt es neu ein. Es geht nur über https an öffentliche Adressen, und leitet der Server auf einen anderen Rechner weiter, wird das abgelehnt, damit dein Passwort nicht woanders landet.",
       "p4": "Trennst du die Verbindung, ist das Passwort weg und die Datenbanken bleiben als gewöhnliche Seiten stehen, nur ohne Abgleich. Agenten sehen deine Verbindungen über exo_calendar_accounts, stoßen den Abgleich mit exo_calendar_account_sync an und trennen mit exo_calendar_account_disconnect; verbinden und ändern geht über MCP mit exo_calendar_account_connect und exo_calendar_account_update, aber nie über die eingebaute KI, damit ein Passwort nicht in einem Chat landet."
     },
-    "where": "Über MCP mit exo_calendar_account_connect."
+    "where": "Einstellungen, Kalender. Dort stehen auch deine verbundenen Kalender mit „Jetzt abgleichen“, „Passwort ändern“ und „Trennen“."
   },
   "datenbanken": {
     "title": "Datenbanken mit Zeilen, die richtige Seiten sind",

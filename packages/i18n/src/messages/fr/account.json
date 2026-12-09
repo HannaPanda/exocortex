@@ -223,5 +223,59 @@
       "IMMEDIATE": "Immédiatement",
       "DAILY_DIGEST": "Groupé une fois par jour"
     }
+  },
+  "calendars": {
+    "title": "Calendriers connectés",
+    "loading": "Chargement des calendriers",
+    "emptyTitle": "Aucun calendrier connecté pour le moment",
+    "emptyDescription": "Connecte ton propre calendrier ci-dessous pour retrouver tes rendez-vous sous forme de bases de données et recevoir des rappels par notification push.",
+    "deploymentBadge": "Configuré sur le serveur",
+    "disabledBadge": "Désactivé",
+    "defaultHost": "Adresse par défaut",
+    "login": "{username} sur {host}, rendez-vous dans {workspace}",
+    "status": {
+      "never": "Pas encore synchronisé, cela se fera dans un instant en arrière-plan.",
+      "synced": "Dernière synchronisation le {date}",
+      "error": "Problème de synchronisation : {error}"
+    },
+    "kinds": {
+      "VEVENT": "Rendez-vous",
+      "VTODO": "Tâches"
+    },
+    "noCalendarsYet": "Les calendriers apparaîtront après la première synchronisation, généralement en moins d’une minute.",
+    "sync": "Synchroniser maintenant",
+    "syncQueued": "Synchronisation lancée.",
+    "changePassword": "Changer le mot de passe",
+    "newPasswordLabel": "Nouveau mot de passe",
+    "savePassword": "Vérifier et enregistrer",
+    "disconnect": "Déconnecter",
+    "disconnectTitle": "Déconnecter {name} ?",
+    "disconnectDescription": "Le mot de passe enregistré sera supprimé. Les bases de données contenant tes rendez-vous resteront sous forme de pages ordinaires, mais ne seront plus synchronisées. Rien ne change pour le calendrier sur le serveur.",
+    "connectTitle": "Connecter un calendrier",
+    "connectIntro": "L’adresse CalDAV se trouve dans l’aide de ton fournisseur, par exemple https://dav.mailbox.org/ ou pour Nextcloud https://ton-cloud.fr/remote.php/dav/. Si ton fournisseur prend en charge les mots de passe d’application, utilise-en un.",
+    "addressLabel": "Adresse (CalDAV)",
+    "httpsOnly": "L’adresse doit commencer par https://, sinon ton mot de passe transiterait sans chiffrement sur le réseau.",
+    "usernameLabel": "Nom d’utilisateur",
+    "passwordLabel": "Mot de passe",
+    "workspaceLabel": "Créer les rendez-vous dans",
+    "workspacePlaceholder": "Sélectionner un espace de travail",
+    "workspaceHint": "Chaque calendrier y deviendra une base de données au niveau racine, avec une vue calendrier.",
+    "nameLabel": "Nom (facultatif)",
+    "namePlaceholder": "Par exemple Personnel",
+    "test": "Tester la connexion",
+    "testing": "Test en cours…",
+    "connect": "Connecter",
+    "connecting": "Connexion en cours…",
+    "testOk": "Connexion réussie. Calendriers trouvés : {names}",
+    "testOkEmpty": "Connexion réussie, mais le serveur ne propose aucun calendrier.",
+    "connected": "Connecté. Les calendriers apparaîtront après la première synchronisation.",
+    "problems": {
+      "auth": "L’identifiant ou le mot de passe est incorrect.",
+      "address": "Cette adresse n’est pas accessible publiquement. Seules les adresses https sur Internet sont acceptées.",
+      "redirect": "Le serveur redirige vers une autre machine. Nous ne lui enverrons pas ton mot de passe ; saisis directement l’adresse de redirection.",
+      "unreachable": "Le serveur ne répond pas. L’adresse est-elle correcte ?",
+      "not_caldav": "Aucun serveur de calendrier ne répond à cette adresse. Vérifie l’adresse CalDAV dans l’aide de ton fournisseur."
+    },
+    "footnote": "Ton mot de passe est stocké de manière chiffrée et ne sera plus jamais affiché, y compris à un agent. Les rappels de tes rendez-vous arrivent par notification push sur tes appareils, selon tes réglages dans Notifications."
   }
 }

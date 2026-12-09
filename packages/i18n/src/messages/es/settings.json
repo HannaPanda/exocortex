@@ -30,6 +30,10 @@
         "label": "Notificaciones",
         "intro": "Cuándo contacta eXocortex contigo por iniciativa propia y por qué vía. En tus dispositivos decides por cada dispositivo; por correo, para toda la cuenta."
       },
+      "calendars": {
+        "label": "Calendarios",
+        "intro": "Conecta tu propio calendario mediante CalDAV. Tus eventos se integrarán como bases de datos en un espacio de trabajo y recibirás recordatorios por notificación push."
+      },
       "connections": {
         "label": "Conexiones",
         "intro": "Aquí es donde se conectan tus agentes a eXocortex: aplicaciones que inician sesión en tu nombre, tokens para todo lo demás y los comandos listos para la configuración. Cuándo contacta eXocortex contigo por iniciativa propia se configura en <link>Notificaciones</link>."

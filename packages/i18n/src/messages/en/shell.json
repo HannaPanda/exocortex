@@ -502,6 +502,10 @@
         "label": "Set up notifications",
         "keywords": "notification mail push alert settings device devices phone push device comment event reminder ai chat reply ready"
       },
+      "calendars": {
+        "label": "Connect your calendar",
+        "keywords": "calendar caldav events event appointments appointment mailbox.org nextcloud posteo icloud connect connection password app password sync synchronize synchronization reminder disconnect"
+      },
       "connections": {
         "label": "Open connections",
         "keywords": "connection connector plugin integration mcp token api key claude chatgpt access token oauth app disconnect hermes codex set up"

@@ -641,14 +641,14 @@
   },
   "eigener-kalender": {
     "title": "Connecter ton propre calendrier",
-    "summary": "Tu connectes ton propre calendrier CalDAV, par exemple chez mailbox.org, Nextcloud ou Posteo, à l’aide d’une adresse, d’un nom d’utilisateur et d’un mot de passe. Tes rendez-vous arrivent sous forme de bases de données dans l’espace de travail de ton choix et t’envoient des rappels par notification push.",
+    "summary": "Dans Paramètres → Calendriers, connecte ton propre calendrier CalDAV, par exemple chez mailbox.org, Nextcloud ou Posteo, à l’aide de l’adresse, du nom d’utilisateur et du mot de passe. Tes événements arrivent sous forme de bases de données dans un espace de travail de ton choix et t’envoient des rappels par notification push.",
     "details": {
-      "p1": "Avant d’enregistrer, eXocortex vérifie que la connexion fonctionne et liste les calendriers trouvés. Ensuite, la première synchronisation crée une base de données au niveau racine de l’espace de travail sélectionné pour chaque calendrier, puis les modifications sont récupérées toutes les cinq minutes. Les rendez-vous y apparaissent, ainsi que dans la vue calendrier et sous « Échéances proches » sur la page d’accueil.",
+      "p1": "« Tester la connexion » vérifie avant l’enregistrement que tout fonctionne et liste les calendriers qu’eXocortex a trouvés ; « Connecter » vérifie une nouvelle fois et n’enregistre qu’ensuite. La première synchronisation crée ensuite pour chaque calendrier une base de données au niveau racine de l’espace de travail sélectionné, puis les modifications sont récupérées toutes les cinq minutes. Les événements apparaissent là, dans la vue calendrier et sous « Échéances proches » sur la page d’accueil.",
       "p2": "Avant un rendez-vous, eXocortex t’envoie une notification push sur tes appareils selon tes réglages sous Paramètres → Notifications pour les rendez-vous, et uniquement à toi. Le délai de prévenance et le fuseau horaire proviennent des paramètres de l’espace de travail.",
       "p3": "Ton mot de passe est stocké de manière chiffrée et n’est plus jamais affiché, ni aux agents ni via un jeton. Si l’adresse ou le nom d’utilisateur change, il faut le saisir à nouveau. Les échanges s’effectuent uniquement via https vers des adresses publiques, et si le serveur redirige vers une autre machine, la requête est rejetée afin d’éviter que ton mot de passe ne parte ailleurs.",
       "p4": "Si tu déconnectes le compte, le mot de passe est supprimé et les bases de données sont conservées en tant que pages ordinaires, simplement sans synchronisation. Les agents peuvent voir tes connexions via exo_calendar_accounts, lancer la synchronisation avec exo_calendar_account_sync et déconnecter avec exo_calendar_account_disconnect ; la connexion et la modification se font via MCP avec exo_calendar_account_connect et exo_calendar_account_update, mais jamais via l’IA intégrée pour éviter qu’un mot de passe ne se retrouve dans une discussion."
     },
-    "where": "Via MCP avec exo_calendar_account_connect."
+    "where": "Paramètres, Calendriers. C’est là aussi que figurent tes calendriers connectés avec « Synchroniser maintenant », « Modifier le mot de passe » et « Déconnecter »."
   },
   "datenbanken": {
     "title": "Bases de données avec des lignes qui sont de vraies pages",

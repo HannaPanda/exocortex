@@ -223,5 +223,59 @@
       "IMMEDIATE": "Sofort",
       "DAILY_DIGEST": "Einmal täglich gesammelt"
     }
+  },
+  "calendars": {
+    "title": "Verbundene Kalender",
+    "loading": "Kalender werden geladen",
+    "emptyTitle": "Noch kein Kalender verbunden",
+    "emptyDescription": "Verbinde unten deinen eigenen Kalender, dann stehen deine Termine hier als Datenbanken und erinnern dich per Push.",
+    "deploymentBadge": "Auf dem Server eingerichtet",
+    "disabledBadge": "Abgeschaltet",
+    "defaultHost": "Standardadresse",
+    "login": "{username} bei {host}, Termine in {workspace}",
+    "status": {
+      "never": "Noch nicht abgeglichen, das passiert gleich im Hintergrund.",
+      "synced": "Zuletzt abgeglichen am {date}",
+      "error": "Abgleich gestört: {error}"
+    },
+    "kinds": {
+      "VEVENT": "Termine",
+      "VTODO": "Aufgaben"
+    },
+    "noCalendarsYet": "Die Kalender erscheinen nach dem ersten Abgleich, meist innerhalb einer Minute.",
+    "sync": "Jetzt abgleichen",
+    "syncQueued": "Abgleich angestoßen.",
+    "changePassword": "Passwort ändern",
+    "newPasswordLabel": "Neues Passwort",
+    "savePassword": "Prüfen und speichern",
+    "disconnect": "Trennen",
+    "disconnectTitle": "{name} trennen?",
+    "disconnectDescription": "Das gespeicherte Passwort wird gelöscht. Die Datenbanken mit deinen Terminen bleiben als gewöhnliche Seiten stehen, werden aber nicht mehr abgeglichen. Am Kalender auf dem Server ändert sich nichts.",
+    "connectTitle": "Kalender verbinden",
+    "connectIntro": "Die CalDAV-Adresse steht in der Hilfe deines Anbieters, etwa https://dav.mailbox.org/ oder bei Nextcloud https://deine-cloud.de/remote.php/dav/. Kennt dein Anbieter App-Passwörter, nimm eins davon.",
+    "addressLabel": "Adresse (CalDAV)",
+    "httpsOnly": "Die Adresse muss mit https:// beginnen, sonst ginge dein Passwort unverschlüsselt durchs Netz.",
+    "usernameLabel": "Benutzername",
+    "passwordLabel": "Passwort",
+    "workspaceLabel": "Termine anlegen in",
+    "workspacePlaceholder": "Arbeitsbereich wählen",
+    "workspaceHint": "Jeder Kalender wird dort eine Datenbank in der obersten Ebene, mit einer Kalenderansicht.",
+    "nameLabel": "Name (freiwillig)",
+    "namePlaceholder": "zum Beispiel Privat",
+    "test": "Verbindung testen",
+    "testing": "Wird getestet …",
+    "connect": "Verbinden",
+    "connecting": "Wird verbunden …",
+    "testOk": "Verbindung klappt. Gefunden: {names}",
+    "testOkEmpty": "Verbindung klappt, aber der Server bietet keinen Kalender an.",
+    "connected": "Verbunden. Die Kalender erscheinen nach dem ersten Abgleich.",
+    "problems": {
+      "auth": "Benutzername oder Passwort stimmen nicht.",
+      "address": "Diese Adresse ist nicht öffentlich erreichbar. Es gehen nur https-Adressen im Internet.",
+      "redirect": "Der Server leitet auf einen anderen Rechner weiter. Dorthin schicken wir dein Passwort nicht; trag die Adresse ein, auf die er weiterleitet.",
+      "unreachable": "Der Server antwortet nicht. Stimmt die Adresse?",
+      "not_caldav": "Unter dieser Adresse antwortet kein Kalender-Server. Prüf die CalDAV-Adresse in der Hilfe deines Anbieters."
+    },
+    "footnote": "Dein Passwort wird verschlüsselt gespeichert und nie wieder angezeigt, auch keinem Agenten. Erinnerungen an deine Termine kommen per Push auf deine Geräte, so wie du es unter Benachrichtigungen eingestellt hast."
   }
 }

@@ -502,6 +502,10 @@
         "label": "Imposta le notifiche",
         "keywords": "notifica email push avviso impostazioni dispositivo dispositivi smartphone dispositivo push commento scadenza promemoria ia chat risposta pronta"
       },
+      "calendars": {
+        "label": "Collega il tuo calendario",
+        "keywords": "calendario calendar caldav appuntamenti evento mailbox.org nextcloud posteo icloud collegare connessione password password app sincronizzazione sincronizzare sync promemoria disconnettere scollegare"
+      },
       "connections": {
         "label": "Apri le connessioni",
         "keywords": "connessione connettore plugin integrazione mcp token api chiave claude chatgpt token di accesso oauth applicazione disconnetti hermes codex configura"

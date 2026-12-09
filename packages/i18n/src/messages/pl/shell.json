@@ -502,6 +502,10 @@
         "label": "Ustaw powiadomienia",
         "keywords": "powiadomienie e-mail push uwaga ustawienia urządzenie urządzenia telefon urządzenie push komentarz termin przypomnienie ai czat odpowiedź gotowe"
       },
+      "calendars": {
+        "label": "Połącz własny kalendarz",
+        "keywords": "kalendarz calendar caldav wydarzenia wydarzenie mailbox.org nextcloud posteo icloud połącz połączenie hasło hasło do aplikacji integracja synchronizuj sync przypomnienie odłącz"
+      },
       "connections": {
         "label": "Otwórz połączenia",
         "keywords": "połączenie konektor wtyczka integracja mcp token api klucz claude chatgpt token dostępu oauth aplikacja rozłącz hermes codex skonfiguruj"

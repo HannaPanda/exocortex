@@ -30,6 +30,10 @@
         "label": "Powiadomienia",
         "intro": "Kiedy i w jaki sposób eXocortex kontaktuje się z tobą z własnej inicjatywy. Na swoich urządzeniach decydujesz osobno dla każdego z nich, a w przypadku e-maili – dla całego konta."
       },
+      "calendars": {
+        "label": "Kalendarz",
+        "intro": "Połącz swój własny kalendarz przez CalDAV. Twoje wydarzenia trafią jako bazy danych do obszaru roboczego i będą przypominać ci o sobie powiadomieniami push."
+      },
       "connections": {
         "label": "Połączenia",
         "intro": "Tutaj twoi agenci łączą się z eXocortex: aplikacje logujące się w twoim imieniu, tokeny do wszystkiego innego oraz gotowe polecenia konfiguracyjne. To, kiedy eXocortex kontaktuje się z tobą z własnej inicjatywy, znajdziesz w sekcji <link>Powiadomienia</link>."

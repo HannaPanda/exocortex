@@ -30,6 +30,10 @@
         "label": "Meldingen",
         "intro": "Wanneer eXocortex uit zichzelf contact met je opneemt, en via welke weg. Voor je apparaten beslis je per apparaat, voor e-mail voor het hele account."
       },
+      "calendars": {
+        "label": "Agenda’s",
+        "intro": "Verbind je eigen agenda via CalDAV. Je afspraken komen als databases in een werkruimte terecht en herinneren je via pushmeldingen."
+      },
       "connections": {
         "label": "Verbindingen",
         "intro": "Hier zijn je agenten aan eXocortex gekoppeld: toepassingen die namens jou inloggen, tokens voor al het overige en kant-en-klare opdrachten voor de configuratie. Wanneer eXocortex uit zichzelf contact met je opneemt, vind je onder <link>Meldingen</link>."

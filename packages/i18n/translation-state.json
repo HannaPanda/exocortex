@@ -1,5 +1,189 @@
 {
   "en": {
+    "account.calendars.addressLabel": {
+      "source": "9d4527daf86676f0",
+      "output": "4d59825ecfb188cf"
+    },
+    "account.calendars.changePassword": {
+      "source": "4da6cfe64f1edc35",
+      "output": "3f9c991f63a9a376"
+    },
+    "account.calendars.connect": {
+      "source": "0eefbbbcecf606d8",
+      "output": "1a2303ede07493ac"
+    },
+    "account.calendars.connectIntro": {
+      "source": "9d19487a46a1ba0a",
+      "output": "3bbedd9855a9b8e7"
+    },
+    "account.calendars.connectTitle": {
+      "source": "5a5cdc026a018d55",
+      "output": "f66187eaf7b5f870"
+    },
+    "account.calendars.connected": {
+      "source": "9aaff4b06092d2f8",
+      "output": "5002ab39ad79e034"
+    },
+    "account.calendars.connecting": {
+      "source": "f255538ba90c5fcd",
+      "output": "72021eb70e91b4d5"
+    },
+    "account.calendars.defaultHost": {
+      "source": "40b5d7e5d492c5c2",
+      "output": "9144b40a2d9e9888"
+    },
+    "account.calendars.deploymentBadge": {
+      "source": "41fc5ba81db02b54",
+      "output": "60af06f84381e165"
+    },
+    "account.calendars.disabledBadge": {
+      "source": "55ee9b8e5814dfb1",
+      "output": "75081b593d15cf6e"
+    },
+    "account.calendars.disconnect": {
+      "source": "6a5ca09ccfe00939",
+      "output": "acfc5be785a9bb3d"
+    },
+    "account.calendars.disconnectDescription": {
+      "source": "720c1b3e432b685d",
+      "output": "d1c01b96818c3b56"
+    },
+    "account.calendars.disconnectTitle": {
+      "source": "8606a90b40a0fb28",
+      "output": "1fa7a806237b3dd2"
+    },
+    "account.calendars.emptyDescription": {
+      "source": "e05cf59da3a1468a",
+      "output": "6a9a59da12b1776d"
+    },
+    "account.calendars.emptyTitle": {
+      "source": "4c435c7fbeb9b9b3",
+      "output": "c990a7d9d06b94b4"
+    },
+    "account.calendars.footnote": {
+      "source": "8efa4a8e0e1a15a8",
+      "output": "0b09cfcfff67d6f2"
+    },
+    "account.calendars.httpsOnly": {
+      "source": "eaca7cc52780d1e6",
+      "output": "fdf8217625d65d3a"
+    },
+    "account.calendars.kinds.VEVENT": {
+      "source": "b047659c7285e08d",
+      "output": "8d14f6e72de8f18a"
+    },
+    "account.calendars.kinds.VTODO": {
+      "source": "1351ad2fb58aee4b",
+      "output": "b3a60e61a5233d05"
+    },
+    "account.calendars.loading": {
+      "source": "9b25289cde94a276",
+      "output": "34f33963257f56ab"
+    },
+    "account.calendars.login": {
+      "source": "4a806e284b21684b",
+      "output": "db6b960c64c3a0e7"
+    },
+    "account.calendars.nameLabel": {
+      "source": "5311a730714f60be",
+      "output": "e09b37bcc4f301f4"
+    },
+    "account.calendars.namePlaceholder": {
+      "source": "7154c0a9e8d27cc2",
+      "output": "3e73ee07001e5ad5"
+    },
+    "account.calendars.newPasswordLabel": {
+      "source": "88bba54d70a525b3",
+      "output": "3dd9df4441fb348f"
+    },
+    "account.calendars.noCalendarsYet": {
+      "source": "e0b55018307d5f2b",
+      "output": "eab49bc0f618f495"
+    },
+    "account.calendars.passwordLabel": {
+      "source": "a36c101570cc4410",
+      "output": "e7cf3ef4f17c3999"
+    },
+    "account.calendars.problems.address": {
+      "source": "b419fad52eaa68a9",
+      "output": "f463f0829550cd52"
+    },
+    "account.calendars.problems.auth": {
+      "source": "2c63d357e9646b84",
+      "output": "e0fd61be93109c5b"
+    },
+    "account.calendars.problems.not_caldav": {
+      "source": "cbdd0d8004d3baca",
+      "output": "a7457b1787df22b8"
+    },
+    "account.calendars.problems.redirect": {
+      "source": "60ae92feeb2f2140",
+      "output": "a873151a83bbafbb"
+    },
+    "account.calendars.problems.unreachable": {
+      "source": "18391786d7a69af6",
+      "output": "4405eff1b94d85d3"
+    },
+    "account.calendars.savePassword": {
+      "source": "0a84ee5ec3f752c5",
+      "output": "f7cb029ffe6b0dca"
+    },
+    "account.calendars.status.error": {
+      "source": "3321ff055c67745e",
+      "output": "18bd0ae63631015c"
+    },
+    "account.calendars.status.never": {
+      "source": "311d87d8da40fce7",
+      "output": "a404ee63d0b524ab"
+    },
+    "account.calendars.status.synced": {
+      "source": "52d1b3274daa1389",
+      "output": "7b35aa4b9452f7db"
+    },
+    "account.calendars.sync": {
+      "source": "6c746fe98d166844",
+      "output": "885e8f48bd70af10"
+    },
+    "account.calendars.syncQueued": {
+      "source": "fad4e68d5c9120fd",
+      "output": "b2915b37793c2581"
+    },
+    "account.calendars.test": {
+      "source": "a5d6a6f03db111a0",
+      "output": "5bcf311b19d80c56"
+    },
+    "account.calendars.testOk": {
+      "source": "a77f4fb166d9a724",
+      "output": "985c5c5afe552296"
+    },
+    "account.calendars.testOkEmpty": {
+      "source": "5213b3a5812f4ea5",
+      "output": "eaae6dfa214536b9"
+    },
+    "account.calendars.testing": {
+      "source": "7c4ddd18e027db42",
+      "output": "407b7a04662f2aab"
+    },
+    "account.calendars.title": {
+      "source": "e90f75de89585548",
+      "output": "e4432d00d36f09f9"
+    },
+    "account.calendars.usernameLabel": {
+      "source": "fc309e30dbbe8a43",
+      "output": "e3b89e9d33f88e52"
+    },
+    "account.calendars.workspaceHint": {
+      "source": "836200f6552a4b83",
+      "output": "704d6cdb8b32b250"
+    },
+    "account.calendars.workspaceLabel": {
+      "source": "6fac6222613bb37a",
+      "output": "08bf35b150fa80ce"
+    },
+    "account.calendars.workspacePlaceholder": {
+      "source": "430d4f88b043670d",
+      "output": "d5cd6523532495bf"
+    },
     "account.connectedApps.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "19766ed6ccb2f4a3"
@@ -15437,8 +15621,8 @@
       "output": "7ac6dd342c77fcdc"
     },
     "features.eigener-kalender.details.p1": {
-      "source": "b843554392d016ca",
-      "output": "677523a5884d7b9e"
+      "source": "7403c52022ff3e09",
+      "output": "00ca6e70cedb8e54"
     },
     "features.eigener-kalender.details.p2": {
       "source": "b72af5923c03e456",
@@ -15453,16 +15637,16 @@
       "output": "83470ee6b0fdedb1"
     },
     "features.eigener-kalender.summary": {
-      "source": "0bb617e88a5ba5d1",
-      "output": "42c32859e01c18a8"
+      "source": "12834785fe7ae639",
+      "output": "ab137256276f523d"
     },
     "features.eigener-kalender.title": {
       "source": "981fbae251a03e6d",
       "output": "e9c1c90b2c69ffc6"
     },
     "features.eigener-kalender.where": {
-      "source": "654ed68a3d8a6dea",
-      "output": "69d5cf0ed2f46305"
+      "source": "4868aebb7fe456cc",
+      "output": "6d93ad12fc83d570"
     },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
@@ -21864,6 +22048,14 @@
       "source": "1da7a3b4eea2f86e",
       "output": "3907fa7f80722a6f"
     },
+    "settings.dialog.sections.calendars.intro": {
+      "source": "45116b422aee083e",
+      "output": "8643cfc70a012956"
+    },
+    "settings.dialog.sections.calendars.label": {
+      "source": "36f1504f51182fee",
+      "output": "e0b2b00cf315a0e4"
+    },
     "settings.dialog.sections.chat.intro": {
       "source": "1dd6704bdd317be7",
       "output": "076d09cd979e6c0f"
@@ -26736,6 +26928,14 @@
       "source": "beefae894effa55a",
       "output": "134ad179f93b7228"
     },
+    "shell.paletteCommands.settingsSections.calendars.keywords": {
+      "source": "973ccf84ba7a1fb8",
+      "output": "e633c84ed56ceb5f"
+    },
+    "shell.paletteCommands.settingsSections.calendars.label": {
+      "source": "a11d56e6ab651b82",
+      "output": "9bcb1c92bdaae6e3"
+    },
     "shell.paletteCommands.settingsSections.chat.keywords": {
       "source": "b8a7fd86ac6a7467",
       "output": "b509b8a6fdc898dc"
@@ -30166,6 +30366,190 @@
     }
   },
   "es": {
+    "account.calendars.addressLabel": {
+      "source": "9d4527daf86676f0",
+      "output": "60718e9aec8a68a0"
+    },
+    "account.calendars.changePassword": {
+      "source": "4da6cfe64f1edc35",
+      "output": "050ccf0b0fff7048"
+    },
+    "account.calendars.connect": {
+      "source": "0eefbbbcecf606d8",
+      "output": "3b0b0fdfe2e3a691"
+    },
+    "account.calendars.connectIntro": {
+      "source": "9d19487a46a1ba0a",
+      "output": "5f184219ffa34d35"
+    },
+    "account.calendars.connectTitle": {
+      "source": "5a5cdc026a018d55",
+      "output": "7a89a05d18313a3a"
+    },
+    "account.calendars.connected": {
+      "source": "9aaff4b06092d2f8",
+      "output": "fb9649337c8e7712"
+    },
+    "account.calendars.connecting": {
+      "source": "f255538ba90c5fcd",
+      "output": "cc190ab9f5ec058f"
+    },
+    "account.calendars.defaultHost": {
+      "source": "40b5d7e5d492c5c2",
+      "output": "57db4278091d04db"
+    },
+    "account.calendars.deploymentBadge": {
+      "source": "41fc5ba81db02b54",
+      "output": "497e02bc4c65bf52"
+    },
+    "account.calendars.disabledBadge": {
+      "source": "55ee9b8e5814dfb1",
+      "output": "e252efe6974743f6"
+    },
+    "account.calendars.disconnect": {
+      "source": "6a5ca09ccfe00939",
+      "output": "89130f77b7fa436b"
+    },
+    "account.calendars.disconnectDescription": {
+      "source": "720c1b3e432b685d",
+      "output": "ff831cdf03a2a3d8"
+    },
+    "account.calendars.disconnectTitle": {
+      "source": "8606a90b40a0fb28",
+      "output": "7b1a75034e08f775"
+    },
+    "account.calendars.emptyDescription": {
+      "source": "e05cf59da3a1468a",
+      "output": "73424a036e036336"
+    },
+    "account.calendars.emptyTitle": {
+      "source": "4c435c7fbeb9b9b3",
+      "output": "6e3c2ac7eb249903"
+    },
+    "account.calendars.footnote": {
+      "source": "8efa4a8e0e1a15a8",
+      "output": "3584ab7f66121f4a"
+    },
+    "account.calendars.httpsOnly": {
+      "source": "eaca7cc52780d1e6",
+      "output": "4777b17a73f19bee"
+    },
+    "account.calendars.kinds.VEVENT": {
+      "source": "b047659c7285e08d",
+      "output": "aef5bda4f67e1171"
+    },
+    "account.calendars.kinds.VTODO": {
+      "source": "1351ad2fb58aee4b",
+      "output": "ab434464d1900142"
+    },
+    "account.calendars.loading": {
+      "source": "9b25289cde94a276",
+      "output": "7fcf1c44166e44b7"
+    },
+    "account.calendars.login": {
+      "source": "4a806e284b21684b",
+      "output": "2823d6a019783574"
+    },
+    "account.calendars.nameLabel": {
+      "source": "5311a730714f60be",
+      "output": "42bb5727b2fd10b3"
+    },
+    "account.calendars.namePlaceholder": {
+      "source": "7154c0a9e8d27cc2",
+      "output": "227c41f338570d5b"
+    },
+    "account.calendars.newPasswordLabel": {
+      "source": "88bba54d70a525b3",
+      "output": "902e689d3d52a0d7"
+    },
+    "account.calendars.noCalendarsYet": {
+      "source": "e0b55018307d5f2b",
+      "output": "ae46d1d80930210f"
+    },
+    "account.calendars.passwordLabel": {
+      "source": "a36c101570cc4410",
+      "output": "a389a638dec32538"
+    },
+    "account.calendars.problems.address": {
+      "source": "b419fad52eaa68a9",
+      "output": "3af76aa05fa63a46"
+    },
+    "account.calendars.problems.auth": {
+      "source": "2c63d357e9646b84",
+      "output": "ded8a9dccbe58af6"
+    },
+    "account.calendars.problems.not_caldav": {
+      "source": "cbdd0d8004d3baca",
+      "output": "32dae0dcbda1ecdd"
+    },
+    "account.calendars.problems.redirect": {
+      "source": "60ae92feeb2f2140",
+      "output": "7f74861f98e3944b"
+    },
+    "account.calendars.problems.unreachable": {
+      "source": "18391786d7a69af6",
+      "output": "ca725ebf4245f6dc"
+    },
+    "account.calendars.savePassword": {
+      "source": "0a84ee5ec3f752c5",
+      "output": "eef043f015ca9b81"
+    },
+    "account.calendars.status.error": {
+      "source": "3321ff055c67745e",
+      "output": "4574974fda14a31d"
+    },
+    "account.calendars.status.never": {
+      "source": "311d87d8da40fce7",
+      "output": "deb19f2f05a32427"
+    },
+    "account.calendars.status.synced": {
+      "source": "52d1b3274daa1389",
+      "output": "fdb9cf817753a140"
+    },
+    "account.calendars.sync": {
+      "source": "6c746fe98d166844",
+      "output": "655909c1a216abfb"
+    },
+    "account.calendars.syncQueued": {
+      "source": "fad4e68d5c9120fd",
+      "output": "784b2e6d2e946952"
+    },
+    "account.calendars.test": {
+      "source": "a5d6a6f03db111a0",
+      "output": "4a60fe65edd7906a"
+    },
+    "account.calendars.testOk": {
+      "source": "a77f4fb166d9a724",
+      "output": "5a03d9d7951006b2"
+    },
+    "account.calendars.testOkEmpty": {
+      "source": "5213b3a5812f4ea5",
+      "output": "fbc314a389b3e701"
+    },
+    "account.calendars.testing": {
+      "source": "7c4ddd18e027db42",
+      "output": "a3da3a488d2e46b0"
+    },
+    "account.calendars.title": {
+      "source": "e90f75de89585548",
+      "output": "e513d153f1b89519"
+    },
+    "account.calendars.usernameLabel": {
+      "source": "fc309e30dbbe8a43",
+      "output": "9dbc56a187da5c33"
+    },
+    "account.calendars.workspaceHint": {
+      "source": "836200f6552a4b83",
+      "output": "8becb66e7b18e99c"
+    },
+    "account.calendars.workspaceLabel": {
+      "source": "6fac6222613bb37a",
+      "output": "8487919f10a0fbd2"
+    },
+    "account.calendars.workspacePlaceholder": {
+      "source": "430d4f88b043670d",
+      "output": "6cf14a8a7ac60fe1"
+    },
     "account.connectedApps.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "bb9dbb406dcbd524"
@@ -45603,8 +45987,8 @@
       "output": "1ce8f2479a0f9236"
     },
     "features.eigener-kalender.details.p1": {
-      "source": "b843554392d016ca",
-      "output": "b93107f3691ea5d4"
+      "source": "7403c52022ff3e09",
+      "output": "d48d0901a4a6c23f"
     },
     "features.eigener-kalender.details.p2": {
       "source": "b72af5923c03e456",
@@ -45619,16 +46003,16 @@
       "output": "02dc887d002e85c0"
     },
     "features.eigener-kalender.summary": {
-      "source": "0bb617e88a5ba5d1",
-      "output": "b55f28759dc8ec4b"
+      "source": "12834785fe7ae639",
+      "output": "f645d8fc94a67aac"
     },
     "features.eigener-kalender.title": {
       "source": "981fbae251a03e6d",
       "output": "1b2faad49475fb80"
     },
     "features.eigener-kalender.where": {
-      "source": "654ed68a3d8a6dea",
-      "output": "febcd0b744a3d202"
+      "source": "4868aebb7fe456cc",
+      "output": "883214b3a6139d25"
     },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
@@ -52030,6 +52414,14 @@
       "source": "1da7a3b4eea2f86e",
       "output": "4b70b5b14a98ccb9"
     },
+    "settings.dialog.sections.calendars.intro": {
+      "source": "45116b422aee083e",
+      "output": "50139007467f53c9"
+    },
+    "settings.dialog.sections.calendars.label": {
+      "source": "36f1504f51182fee",
+      "output": "e4f18278731286ea"
+    },
     "settings.dialog.sections.chat.intro": {
       "source": "1dd6704bdd317be7",
       "output": "4ffe23c7b0f7eaef"
@@ -56902,6 +57294,14 @@
       "source": "beefae894effa55a",
       "output": "e693b33d0b2b486a"
     },
+    "shell.paletteCommands.settingsSections.calendars.keywords": {
+      "source": "973ccf84ba7a1fb8",
+      "output": "33822b4b3d1c4111"
+    },
+    "shell.paletteCommands.settingsSections.calendars.label": {
+      "source": "a11d56e6ab651b82",
+      "output": "edbdcbeb1c59d528"
+    },
     "shell.paletteCommands.settingsSections.chat.keywords": {
       "source": "b8a7fd86ac6a7467",
       "output": "a96c36cf8814be51"
@@ -60332,6 +60732,190 @@
     }
   },
   "fr": {
+    "account.calendars.addressLabel": {
+      "source": "9d4527daf86676f0",
+      "output": "9d4527daf86676f0"
+    },
+    "account.calendars.changePassword": {
+      "source": "4da6cfe64f1edc35",
+      "output": "a0fee94971d6977b"
+    },
+    "account.calendars.connect": {
+      "source": "0eefbbbcecf606d8",
+      "output": "2a10feebacc01583"
+    },
+    "account.calendars.connectIntro": {
+      "source": "9d19487a46a1ba0a",
+      "output": "607c10e280c27317"
+    },
+    "account.calendars.connectTitle": {
+      "source": "5a5cdc026a018d55",
+      "output": "578238a60df8100e"
+    },
+    "account.calendars.connected": {
+      "source": "9aaff4b06092d2f8",
+      "output": "86a51f1ca4ea9d31"
+    },
+    "account.calendars.connecting": {
+      "source": "f255538ba90c5fcd",
+      "output": "8fb11751520a0baf"
+    },
+    "account.calendars.defaultHost": {
+      "source": "40b5d7e5d492c5c2",
+      "output": "375e727251209cf9"
+    },
+    "account.calendars.deploymentBadge": {
+      "source": "41fc5ba81db02b54",
+      "output": "7f7f34d3ebba4d42"
+    },
+    "account.calendars.disabledBadge": {
+      "source": "55ee9b8e5814dfb1",
+      "output": "da60ff35b212a8aa"
+    },
+    "account.calendars.disconnect": {
+      "source": "6a5ca09ccfe00939",
+      "output": "d6e3ceee3b83e801"
+    },
+    "account.calendars.disconnectDescription": {
+      "source": "720c1b3e432b685d",
+      "output": "aca9a080b622224d"
+    },
+    "account.calendars.disconnectTitle": {
+      "source": "8606a90b40a0fb28",
+      "output": "7d9e44f50638f7dc"
+    },
+    "account.calendars.emptyDescription": {
+      "source": "e05cf59da3a1468a",
+      "output": "23d1687afa535247"
+    },
+    "account.calendars.emptyTitle": {
+      "source": "4c435c7fbeb9b9b3",
+      "output": "b6de2d90194015bb"
+    },
+    "account.calendars.footnote": {
+      "source": "8efa4a8e0e1a15a8",
+      "output": "73488ac6e063efbd"
+    },
+    "account.calendars.httpsOnly": {
+      "source": "eaca7cc52780d1e6",
+      "output": "e784039f24a67d66"
+    },
+    "account.calendars.kinds.VEVENT": {
+      "source": "b047659c7285e08d",
+      "output": "649ad2fb60aef9b4"
+    },
+    "account.calendars.kinds.VTODO": {
+      "source": "1351ad2fb58aee4b",
+      "output": "8c7e07ce9d89c682"
+    },
+    "account.calendars.loading": {
+      "source": "9b25289cde94a276",
+      "output": "6800da315e2f7d80"
+    },
+    "account.calendars.login": {
+      "source": "4a806e284b21684b",
+      "output": "35b82de8bdbae1ad"
+    },
+    "account.calendars.nameLabel": {
+      "source": "5311a730714f60be",
+      "output": "c7f0e83fb963a463"
+    },
+    "account.calendars.namePlaceholder": {
+      "source": "7154c0a9e8d27cc2",
+      "output": "3ef7b80f25dcd52a"
+    },
+    "account.calendars.newPasswordLabel": {
+      "source": "88bba54d70a525b3",
+      "output": "a3d65ca5697afe44"
+    },
+    "account.calendars.noCalendarsYet": {
+      "source": "e0b55018307d5f2b",
+      "output": "0b1da4659bfa4615"
+    },
+    "account.calendars.passwordLabel": {
+      "source": "a36c101570cc4410",
+      "output": "ff9c8b8c0677c3d0"
+    },
+    "account.calendars.problems.address": {
+      "source": "b419fad52eaa68a9",
+      "output": "1ba8748db8732116"
+    },
+    "account.calendars.problems.auth": {
+      "source": "2c63d357e9646b84",
+      "output": "98b0ad6d861d5f03"
+    },
+    "account.calendars.problems.not_caldav": {
+      "source": "cbdd0d8004d3baca",
+      "output": "8f1960e6d15653eb"
+    },
+    "account.calendars.problems.redirect": {
+      "source": "60ae92feeb2f2140",
+      "output": "1213a8a9cb4aacfc"
+    },
+    "account.calendars.problems.unreachable": {
+      "source": "18391786d7a69af6",
+      "output": "35c7ffe13d2952d0"
+    },
+    "account.calendars.savePassword": {
+      "source": "0a84ee5ec3f752c5",
+      "output": "07005e842b49501a"
+    },
+    "account.calendars.status.error": {
+      "source": "3321ff055c67745e",
+      "output": "0f6a3831a7b4f196"
+    },
+    "account.calendars.status.never": {
+      "source": "311d87d8da40fce7",
+      "output": "45446c70f4cfd7e3"
+    },
+    "account.calendars.status.synced": {
+      "source": "52d1b3274daa1389",
+      "output": "a25d60f834394f92"
+    },
+    "account.calendars.sync": {
+      "source": "6c746fe98d166844",
+      "output": "2cb491a0167a11b9"
+    },
+    "account.calendars.syncQueued": {
+      "source": "fad4e68d5c9120fd",
+      "output": "433d5ae314b56873"
+    },
+    "account.calendars.test": {
+      "source": "a5d6a6f03db111a0",
+      "output": "73f42a6831cf0940"
+    },
+    "account.calendars.testOk": {
+      "source": "a77f4fb166d9a724",
+      "output": "f5116aa46b9d2a25"
+    },
+    "account.calendars.testOkEmpty": {
+      "source": "5213b3a5812f4ea5",
+      "output": "70f66f90e8de682f"
+    },
+    "account.calendars.testing": {
+      "source": "7c4ddd18e027db42",
+      "output": "01b6793845892bc0"
+    },
+    "account.calendars.title": {
+      "source": "e90f75de89585548",
+      "output": "d64573354bd5c5e9"
+    },
+    "account.calendars.usernameLabel": {
+      "source": "fc309e30dbbe8a43",
+      "output": "3b5ceeab9789978b"
+    },
+    "account.calendars.workspaceHint": {
+      "source": "836200f6552a4b83",
+      "output": "4a21e6b69ea4001b"
+    },
+    "account.calendars.workspaceLabel": {
+      "source": "6fac6222613bb37a",
+      "output": "4dc48c480017b32e"
+    },
+    "account.calendars.workspacePlaceholder": {
+      "source": "430d4f88b043670d",
+      "output": "9bf92ca66d806cf6"
+    },
     "account.connectedApps.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "46ad3916f6a09798"
@@ -75769,8 +76353,8 @@
       "output": "a2c8ba093bf276ec"
     },
     "features.eigener-kalender.details.p1": {
-      "source": "b843554392d016ca",
-      "output": "663baf43251e5aa7"
+      "source": "7403c52022ff3e09",
+      "output": "9e67ec476bd5bb00"
     },
     "features.eigener-kalender.details.p2": {
       "source": "b72af5923c03e456",
@@ -75785,16 +76369,16 @@
       "output": "63c5039c0ef7289c"
     },
     "features.eigener-kalender.summary": {
-      "source": "0bb617e88a5ba5d1",
-      "output": "123c048bdb3fe0da"
+      "source": "12834785fe7ae639",
+      "output": "1b65080b6d121e99"
     },
     "features.eigener-kalender.title": {
       "source": "981fbae251a03e6d",
       "output": "2eb22db9bbd5e157"
     },
     "features.eigener-kalender.where": {
-      "source": "654ed68a3d8a6dea",
-      "output": "1eb928870127fbee"
+      "source": "4868aebb7fe456cc",
+      "output": "ea73d809fd350576"
     },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
@@ -82196,6 +82780,14 @@
       "source": "1da7a3b4eea2f86e",
       "output": "04140bf2a113078a"
     },
+    "settings.dialog.sections.calendars.intro": {
+      "source": "45116b422aee083e",
+      "output": "db0af36cf7825894"
+    },
+    "settings.dialog.sections.calendars.label": {
+      "source": "36f1504f51182fee",
+      "output": "b65d9008e899b623"
+    },
     "settings.dialog.sections.chat.intro": {
       "source": "1dd6704bdd317be7",
       "output": "23a1d5338f6e196b"
@@ -87068,6 +87660,14 @@
       "source": "beefae894effa55a",
       "output": "5600715f7717afc0"
     },
+    "shell.paletteCommands.settingsSections.calendars.keywords": {
+      "source": "973ccf84ba7a1fb8",
+      "output": "57a5d88ec24a76b6"
+    },
+    "shell.paletteCommands.settingsSections.calendars.label": {
+      "source": "a11d56e6ab651b82",
+      "output": "2eb22db9bbd5e157"
+    },
     "shell.paletteCommands.settingsSections.chat.keywords": {
       "source": "b8a7fd86ac6a7467",
       "output": "da1077deb2351b32"
@@ -90498,6 +91098,190 @@
     }
   },
   "it": {
+    "account.calendars.addressLabel": {
+      "source": "9d4527daf86676f0",
+      "output": "35b8e4ddb88d3fc5"
+    },
+    "account.calendars.changePassword": {
+      "source": "4da6cfe64f1edc35",
+      "output": "45f49ccd2732fb26"
+    },
+    "account.calendars.connect": {
+      "source": "0eefbbbcecf606d8",
+      "output": "53c68481ec8c5c65"
+    },
+    "account.calendars.connectIntro": {
+      "source": "9d19487a46a1ba0a",
+      "output": "08f9785f6181c0ef"
+    },
+    "account.calendars.connectTitle": {
+      "source": "5a5cdc026a018d55",
+      "output": "9a6729f4a76226c0"
+    },
+    "account.calendars.connected": {
+      "source": "9aaff4b06092d2f8",
+      "output": "a2086c89f859d94b"
+    },
+    "account.calendars.connecting": {
+      "source": "f255538ba90c5fcd",
+      "output": "27052f3b08bca623"
+    },
+    "account.calendars.defaultHost": {
+      "source": "40b5d7e5d492c5c2",
+      "output": "748be1ac03197db2"
+    },
+    "account.calendars.deploymentBadge": {
+      "source": "41fc5ba81db02b54",
+      "output": "2cade29fbe09dd71"
+    },
+    "account.calendars.disabledBadge": {
+      "source": "55ee9b8e5814dfb1",
+      "output": "8157ad5d94fe8260"
+    },
+    "account.calendars.disconnect": {
+      "source": "6a5ca09ccfe00939",
+      "output": "160c65c2c6603786"
+    },
+    "account.calendars.disconnectDescription": {
+      "source": "720c1b3e432b685d",
+      "output": "a7c87e35a8ad84c1"
+    },
+    "account.calendars.disconnectTitle": {
+      "source": "8606a90b40a0fb28",
+      "output": "8d761ae7784df6ea"
+    },
+    "account.calendars.emptyDescription": {
+      "source": "e05cf59da3a1468a",
+      "output": "72b5c54c5d2185c9"
+    },
+    "account.calendars.emptyTitle": {
+      "source": "4c435c7fbeb9b9b3",
+      "output": "4cfe823ed6295a14"
+    },
+    "account.calendars.footnote": {
+      "source": "8efa4a8e0e1a15a8",
+      "output": "2268a0b5c727ad38"
+    },
+    "account.calendars.httpsOnly": {
+      "source": "eaca7cc52780d1e6",
+      "output": "5f59852e9a064922"
+    },
+    "account.calendars.kinds.VEVENT": {
+      "source": "b047659c7285e08d",
+      "output": "ee0e6a0ab44519c1"
+    },
+    "account.calendars.kinds.VTODO": {
+      "source": "1351ad2fb58aee4b",
+      "output": "387ad1fd422d2239"
+    },
+    "account.calendars.loading": {
+      "source": "9b25289cde94a276",
+      "output": "13233855d4465aba"
+    },
+    "account.calendars.login": {
+      "source": "4a806e284b21684b",
+      "output": "559ec1c508ce8790"
+    },
+    "account.calendars.nameLabel": {
+      "source": "5311a730714f60be",
+      "output": "44a2b0eef0b9c6c4"
+    },
+    "account.calendars.namePlaceholder": {
+      "source": "7154c0a9e8d27cc2",
+      "output": "a394e0ffc4c1d92b"
+    },
+    "account.calendars.newPasswordLabel": {
+      "source": "88bba54d70a525b3",
+      "output": "0d80e095f977c8f7"
+    },
+    "account.calendars.noCalendarsYet": {
+      "source": "e0b55018307d5f2b",
+      "output": "97713df492c29baf"
+    },
+    "account.calendars.passwordLabel": {
+      "source": "a36c101570cc4410",
+      "output": "e7cf3ef4f17c3999"
+    },
+    "account.calendars.problems.address": {
+      "source": "b419fad52eaa68a9",
+      "output": "2f7d2df608712b0e"
+    },
+    "account.calendars.problems.auth": {
+      "source": "2c63d357e9646b84",
+      "output": "d2380fd9991cd1bb"
+    },
+    "account.calendars.problems.not_caldav": {
+      "source": "cbdd0d8004d3baca",
+      "output": "84cf92d9d8084615"
+    },
+    "account.calendars.problems.redirect": {
+      "source": "60ae92feeb2f2140",
+      "output": "ceff1c3eebbb5a84"
+    },
+    "account.calendars.problems.unreachable": {
+      "source": "18391786d7a69af6",
+      "output": "0f5950085688d43d"
+    },
+    "account.calendars.savePassword": {
+      "source": "0a84ee5ec3f752c5",
+      "output": "3b3051c75da4c81d"
+    },
+    "account.calendars.status.error": {
+      "source": "3321ff055c67745e",
+      "output": "d1fecaf9403fb6c4"
+    },
+    "account.calendars.status.never": {
+      "source": "311d87d8da40fce7",
+      "output": "85cc7819ea83ed19"
+    },
+    "account.calendars.status.synced": {
+      "source": "52d1b3274daa1389",
+      "output": "4770b74193ffe496"
+    },
+    "account.calendars.sync": {
+      "source": "6c746fe98d166844",
+      "output": "223ef2d96a3ff406"
+    },
+    "account.calendars.syncQueued": {
+      "source": "fad4e68d5c9120fd",
+      "output": "963781f1174b07d3"
+    },
+    "account.calendars.test": {
+      "source": "a5d6a6f03db111a0",
+      "output": "2ecb815aa00cc041"
+    },
+    "account.calendars.testOk": {
+      "source": "a77f4fb166d9a724",
+      "output": "a90a4becdc344d5f"
+    },
+    "account.calendars.testOkEmpty": {
+      "source": "5213b3a5812f4ea5",
+      "output": "c98d9b96a2fbaeac"
+    },
+    "account.calendars.testing": {
+      "source": "7c4ddd18e027db42",
+      "output": "3a168d40032bbb99"
+    },
+    "account.calendars.title": {
+      "source": "e90f75de89585548",
+      "output": "f1b58602f482ca96"
+    },
+    "account.calendars.usernameLabel": {
+      "source": "fc309e30dbbe8a43",
+      "output": "89335e64deac74db"
+    },
+    "account.calendars.workspaceHint": {
+      "source": "836200f6552a4b83",
+      "output": "f6a4d9fbedcfb62c"
+    },
+    "account.calendars.workspaceLabel": {
+      "source": "6fac6222613bb37a",
+      "output": "808f22d38974a0f5"
+    },
+    "account.calendars.workspacePlaceholder": {
+      "source": "430d4f88b043670d",
+      "output": "de7889200788a6a3"
+    },
     "account.connectedApps.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "18c9d912a21072dd"
@@ -105935,8 +106719,8 @@
       "output": "338eeb35530329bb"
     },
     "features.eigener-kalender.details.p1": {
-      "source": "b843554392d016ca",
-      "output": "7ef69da07b95183a"
+      "source": "7403c52022ff3e09",
+      "output": "68b2e064fea907fd"
     },
     "features.eigener-kalender.details.p2": {
       "source": "b72af5923c03e456",
@@ -105951,16 +106735,16 @@
       "output": "b9030ef6b3293aaa"
     },
     "features.eigener-kalender.summary": {
-      "source": "0bb617e88a5ba5d1",
-      "output": "a6204a151bd759c7"
+      "source": "12834785fe7ae639",
+      "output": "f4b8db91601d7794"
     },
     "features.eigener-kalender.title": {
       "source": "981fbae251a03e6d",
       "output": "96dbb83ae91187b7"
     },
     "features.eigener-kalender.where": {
-      "source": "654ed68a3d8a6dea",
-      "output": "8fcba9514f043ed3"
+      "source": "4868aebb7fe456cc",
+      "output": "1474b0fa7d6b29f7"
     },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
@@ -112362,6 +113146,14 @@
       "source": "1da7a3b4eea2f86e",
       "output": "f9ce8fd2b603f6c6"
     },
+    "settings.dialog.sections.calendars.intro": {
+      "source": "45116b422aee083e",
+      "output": "1e886bd2a08543d1"
+    },
+    "settings.dialog.sections.calendars.label": {
+      "source": "36f1504f51182fee",
+      "output": "c47191f0abc5791f"
+    },
     "settings.dialog.sections.chat.intro": {
       "source": "1dd6704bdd317be7",
       "output": "9ab69e89096e359f"
@@ -117234,6 +118026,14 @@
       "source": "beefae894effa55a",
       "output": "a092aa0b5d3286c9"
     },
+    "shell.paletteCommands.settingsSections.calendars.keywords": {
+      "source": "973ccf84ba7a1fb8",
+      "output": "4925a380a3189f9d"
+    },
+    "shell.paletteCommands.settingsSections.calendars.label": {
+      "source": "a11d56e6ab651b82",
+      "output": "aa2d0675d84babba"
+    },
     "shell.paletteCommands.settingsSections.chat.keywords": {
       "source": "b8a7fd86ac6a7467",
       "output": "8dc47e3924975fe3"
@@ -120664,6 +121464,190 @@
     }
   },
   "nl": {
+    "account.calendars.addressLabel": {
+      "source": "9d4527daf86676f0",
+      "output": "8d9b161147e2db75"
+    },
+    "account.calendars.changePassword": {
+      "source": "4da6cfe64f1edc35",
+      "output": "b4914e771575d01b"
+    },
+    "account.calendars.connect": {
+      "source": "0eefbbbcecf606d8",
+      "output": "0eefbbbcecf606d8"
+    },
+    "account.calendars.connectIntro": {
+      "source": "9d19487a46a1ba0a",
+      "output": "8e0bd08d73fed073"
+    },
+    "account.calendars.connectTitle": {
+      "source": "5a5cdc026a018d55",
+      "output": "6656056fb09c5f7b"
+    },
+    "account.calendars.connected": {
+      "source": "9aaff4b06092d2f8",
+      "output": "4ffff7e87467f852"
+    },
+    "account.calendars.connecting": {
+      "source": "f255538ba90c5fcd",
+      "output": "e81841f8b9350ab5"
+    },
+    "account.calendars.defaultHost": {
+      "source": "40b5d7e5d492c5c2",
+      "output": "87eb105a154f98b6"
+    },
+    "account.calendars.deploymentBadge": {
+      "source": "41fc5ba81db02b54",
+      "output": "3fd7a70cbe97523b"
+    },
+    "account.calendars.disabledBadge": {
+      "source": "55ee9b8e5814dfb1",
+      "output": "5ef51f94052f0b2d"
+    },
+    "account.calendars.disconnect": {
+      "source": "6a5ca09ccfe00939",
+      "output": "0917bf0e91467035"
+    },
+    "account.calendars.disconnectDescription": {
+      "source": "720c1b3e432b685d",
+      "output": "ab34140171048d69"
+    },
+    "account.calendars.disconnectTitle": {
+      "source": "8606a90b40a0fb28",
+      "output": "e078e8b8dfd473f6"
+    },
+    "account.calendars.emptyDescription": {
+      "source": "e05cf59da3a1468a",
+      "output": "6baeeac3f292e28d"
+    },
+    "account.calendars.emptyTitle": {
+      "source": "4c435c7fbeb9b9b3",
+      "output": "480d97393710ceaa"
+    },
+    "account.calendars.footnote": {
+      "source": "8efa4a8e0e1a15a8",
+      "output": "f4e3dd9e98ebed5d"
+    },
+    "account.calendars.httpsOnly": {
+      "source": "eaca7cc52780d1e6",
+      "output": "502a16abdabb5d5f"
+    },
+    "account.calendars.kinds.VEVENT": {
+      "source": "b047659c7285e08d",
+      "output": "48e737dfbdeae5e5"
+    },
+    "account.calendars.kinds.VTODO": {
+      "source": "1351ad2fb58aee4b",
+      "output": "c76e6790bc5b4018"
+    },
+    "account.calendars.loading": {
+      "source": "9b25289cde94a276",
+      "output": "916e30b1340b8428"
+    },
+    "account.calendars.login": {
+      "source": "4a806e284b21684b",
+      "output": "a8a537811ec9067c"
+    },
+    "account.calendars.nameLabel": {
+      "source": "5311a730714f60be",
+      "output": "f072d91ba95078ec"
+    },
+    "account.calendars.namePlaceholder": {
+      "source": "7154c0a9e8d27cc2",
+      "output": "952274a7af049d47"
+    },
+    "account.calendars.newPasswordLabel": {
+      "source": "88bba54d70a525b3",
+      "output": "f898b0b071538c5f"
+    },
+    "account.calendars.noCalendarsYet": {
+      "source": "e0b55018307d5f2b",
+      "output": "3018133585d063ce"
+    },
+    "account.calendars.passwordLabel": {
+      "source": "a36c101570cc4410",
+      "output": "9a2bca3b828e24f9"
+    },
+    "account.calendars.problems.address": {
+      "source": "b419fad52eaa68a9",
+      "output": "f3dd4cbebdb06593"
+    },
+    "account.calendars.problems.auth": {
+      "source": "2c63d357e9646b84",
+      "output": "8619f82163014c0b"
+    },
+    "account.calendars.problems.not_caldav": {
+      "source": "cbdd0d8004d3baca",
+      "output": "d95fae2c4b6d72fe"
+    },
+    "account.calendars.problems.redirect": {
+      "source": "60ae92feeb2f2140",
+      "output": "5400509154b380d6"
+    },
+    "account.calendars.problems.unreachable": {
+      "source": "18391786d7a69af6",
+      "output": "33d30c3ce4fd186a"
+    },
+    "account.calendars.savePassword": {
+      "source": "0a84ee5ec3f752c5",
+      "output": "9f9ae2c1f8aecac5"
+    },
+    "account.calendars.status.error": {
+      "source": "3321ff055c67745e",
+      "output": "d765f70ea14ce9a9"
+    },
+    "account.calendars.status.never": {
+      "source": "311d87d8da40fce7",
+      "output": "a7ce8914d62cdbd8"
+    },
+    "account.calendars.status.synced": {
+      "source": "52d1b3274daa1389",
+      "output": "71a72c2eb89fe695"
+    },
+    "account.calendars.sync": {
+      "source": "6c746fe98d166844",
+      "output": "4d835ef33d236959"
+    },
+    "account.calendars.syncQueued": {
+      "source": "fad4e68d5c9120fd",
+      "output": "fcc20d4fa734ba2c"
+    },
+    "account.calendars.test": {
+      "source": "a5d6a6f03db111a0",
+      "output": "2412f608be208a37"
+    },
+    "account.calendars.testOk": {
+      "source": "a77f4fb166d9a724",
+      "output": "fb0e7ace4c6d3dcb"
+    },
+    "account.calendars.testOkEmpty": {
+      "source": "5213b3a5812f4ea5",
+      "output": "40172ab40279e9ab"
+    },
+    "account.calendars.testing": {
+      "source": "7c4ddd18e027db42",
+      "output": "316346804ebafea2"
+    },
+    "account.calendars.title": {
+      "source": "e90f75de89585548",
+      "output": "dfb55531fbe2730a"
+    },
+    "account.calendars.usernameLabel": {
+      "source": "fc309e30dbbe8a43",
+      "output": "58e1135da6f9103a"
+    },
+    "account.calendars.workspaceHint": {
+      "source": "836200f6552a4b83",
+      "output": "fe174a6ad0b6e452"
+    },
+    "account.calendars.workspaceLabel": {
+      "source": "6fac6222613bb37a",
+      "output": "596438a09cea5973"
+    },
+    "account.calendars.workspacePlaceholder": {
+      "source": "430d4f88b043670d",
+      "output": "ca1341ec094ebfa7"
+    },
     "account.connectedApps.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "c6a8d25fe37a7cc5"
@@ -136101,8 +137085,8 @@
       "output": "1b21ee621f8cbf14"
     },
     "features.eigener-kalender.details.p1": {
-      "source": "b843554392d016ca",
-      "output": "b8e38438266a6d4c"
+      "source": "7403c52022ff3e09",
+      "output": "965ada70b7c241ce"
     },
     "features.eigener-kalender.details.p2": {
       "source": "b72af5923c03e456",
@@ -136117,16 +137101,16 @@
       "output": "20f0ab7636797a01"
     },
     "features.eigener-kalender.summary": {
-      "source": "0bb617e88a5ba5d1",
-      "output": "7778f65e8dfb132d"
+      "source": "12834785fe7ae639",
+      "output": "53123de3dcbd4b9f"
     },
     "features.eigener-kalender.title": {
       "source": "981fbae251a03e6d",
       "output": "b2c29e8845491758"
     },
     "features.eigener-kalender.where": {
-      "source": "654ed68a3d8a6dea",
-      "output": "4ae8115de6b34650"
+      "source": "4868aebb7fe456cc",
+      "output": "53e439826decb9e5"
     },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
@@ -142528,6 +143512,14 @@
       "source": "1da7a3b4eea2f86e",
       "output": "f91962419f4ebaae"
     },
+    "settings.dialog.sections.calendars.intro": {
+      "source": "45116b422aee083e",
+      "output": "ffc85964f17ac588"
+    },
+    "settings.dialog.sections.calendars.label": {
+      "source": "36f1504f51182fee",
+      "output": "237f1de0bf2064ef"
+    },
     "settings.dialog.sections.chat.intro": {
       "source": "1dd6704bdd317be7",
       "output": "7f5b7db058d13b96"
@@ -147400,6 +148392,14 @@
       "source": "beefae894effa55a",
       "output": "9087c49940613436"
     },
+    "shell.paletteCommands.settingsSections.calendars.keywords": {
+      "source": "973ccf84ba7a1fb8",
+      "output": "dbb66d60a4192fab"
+    },
+    "shell.paletteCommands.settingsSections.calendars.label": {
+      "source": "a11d56e6ab651b82",
+      "output": "f160c2fba361d8a2"
+    },
     "shell.paletteCommands.settingsSections.chat.keywords": {
       "source": "b8a7fd86ac6a7467",
       "output": "971c399c77f105fd"
@@ -150830,6 +151830,190 @@
     }
   },
   "pl": {
+    "account.calendars.addressLabel": {
+      "source": "9d4527daf86676f0",
+      "output": "8d9b161147e2db75"
+    },
+    "account.calendars.changePassword": {
+      "source": "4da6cfe64f1edc35",
+      "output": "280a2e9a2b01a18b"
+    },
+    "account.calendars.connect": {
+      "source": "0eefbbbcecf606d8",
+      "output": "702b23a2a82dee7e"
+    },
+    "account.calendars.connectIntro": {
+      "source": "9d19487a46a1ba0a",
+      "output": "bbf02778c1135aba"
+    },
+    "account.calendars.connectTitle": {
+      "source": "5a5cdc026a018d55",
+      "output": "e08a86234914cb51"
+    },
+    "account.calendars.connected": {
+      "source": "9aaff4b06092d2f8",
+      "output": "869ad9c22ea91a82"
+    },
+    "account.calendars.connecting": {
+      "source": "f255538ba90c5fcd",
+      "output": "c1994a4f99bb10ac"
+    },
+    "account.calendars.defaultHost": {
+      "source": "40b5d7e5d492c5c2",
+      "output": "61a66d2de9912961"
+    },
+    "account.calendars.deploymentBadge": {
+      "source": "41fc5ba81db02b54",
+      "output": "4d0d7280ea87feaf"
+    },
+    "account.calendars.disabledBadge": {
+      "source": "55ee9b8e5814dfb1",
+      "output": "f2a59d76e65923c0"
+    },
+    "account.calendars.disconnect": {
+      "source": "6a5ca09ccfe00939",
+      "output": "c08b3cb872123976"
+    },
+    "account.calendars.disconnectDescription": {
+      "source": "720c1b3e432b685d",
+      "output": "c0f2d1a96166c9bf"
+    },
+    "account.calendars.disconnectTitle": {
+      "source": "8606a90b40a0fb28",
+      "output": "b790597fed96566f"
+    },
+    "account.calendars.emptyDescription": {
+      "source": "e05cf59da3a1468a",
+      "output": "ab22fc5b8a711123"
+    },
+    "account.calendars.emptyTitle": {
+      "source": "4c435c7fbeb9b9b3",
+      "output": "b3bd87450962afd9"
+    },
+    "account.calendars.footnote": {
+      "source": "8efa4a8e0e1a15a8",
+      "output": "f590a8053ef3912f"
+    },
+    "account.calendars.httpsOnly": {
+      "source": "eaca7cc52780d1e6",
+      "output": "5222deff594c321d"
+    },
+    "account.calendars.kinds.VEVENT": {
+      "source": "b047659c7285e08d",
+      "output": "9487c532741b1880"
+    },
+    "account.calendars.kinds.VTODO": {
+      "source": "1351ad2fb58aee4b",
+      "output": "b0098c6accc81a6b"
+    },
+    "account.calendars.loading": {
+      "source": "9b25289cde94a276",
+      "output": "dcba61b958a603f8"
+    },
+    "account.calendars.login": {
+      "source": "4a806e284b21684b",
+      "output": "ae0f63ed98586a32"
+    },
+    "account.calendars.nameLabel": {
+      "source": "5311a730714f60be",
+      "output": "b8bb400ba8aad177"
+    },
+    "account.calendars.namePlaceholder": {
+      "source": "7154c0a9e8d27cc2",
+      "output": "eb46dd70bbcafdb4"
+    },
+    "account.calendars.newPasswordLabel": {
+      "source": "88bba54d70a525b3",
+      "output": "35993e917c48ba55"
+    },
+    "account.calendars.noCalendarsYet": {
+      "source": "e0b55018307d5f2b",
+      "output": "87c34ff461ad4d83"
+    },
+    "account.calendars.passwordLabel": {
+      "source": "a36c101570cc4410",
+      "output": "ddbfc1939ef52814"
+    },
+    "account.calendars.problems.address": {
+      "source": "b419fad52eaa68a9",
+      "output": "8c2543337ee7ccdc"
+    },
+    "account.calendars.problems.auth": {
+      "source": "2c63d357e9646b84",
+      "output": "a4f22f5a80a9c281"
+    },
+    "account.calendars.problems.not_caldav": {
+      "source": "cbdd0d8004d3baca",
+      "output": "a3303287a5bac5a4"
+    },
+    "account.calendars.problems.redirect": {
+      "source": "60ae92feeb2f2140",
+      "output": "863568c121eb5a1e"
+    },
+    "account.calendars.problems.unreachable": {
+      "source": "18391786d7a69af6",
+      "output": "93810a38129dfb24"
+    },
+    "account.calendars.savePassword": {
+      "source": "0a84ee5ec3f752c5",
+      "output": "6925b21128e2ccaa"
+    },
+    "account.calendars.status.error": {
+      "source": "3321ff055c67745e",
+      "output": "33c8dd408e16c1f4"
+    },
+    "account.calendars.status.never": {
+      "source": "311d87d8da40fce7",
+      "output": "6cc02b4a37de9efa"
+    },
+    "account.calendars.status.synced": {
+      "source": "52d1b3274daa1389",
+      "output": "308f944d635c580d"
+    },
+    "account.calendars.sync": {
+      "source": "6c746fe98d166844",
+      "output": "015c2e57c540f0e0"
+    },
+    "account.calendars.syncQueued": {
+      "source": "fad4e68d5c9120fd",
+      "output": "f4298ce67a68442d"
+    },
+    "account.calendars.test": {
+      "source": "a5d6a6f03db111a0",
+      "output": "b102e4e0068e77ca"
+    },
+    "account.calendars.testOk": {
+      "source": "a77f4fb166d9a724",
+      "output": "a61b030d6f370fd7"
+    },
+    "account.calendars.testOkEmpty": {
+      "source": "5213b3a5812f4ea5",
+      "output": "1047ad702eff64df"
+    },
+    "account.calendars.testing": {
+      "source": "7c4ddd18e027db42",
+      "output": "adad53694f53ec33"
+    },
+    "account.calendars.title": {
+      "source": "e90f75de89585548",
+      "output": "8a0a30594dfc4aea"
+    },
+    "account.calendars.usernameLabel": {
+      "source": "fc309e30dbbe8a43",
+      "output": "057acab32c84a24e"
+    },
+    "account.calendars.workspaceHint": {
+      "source": "836200f6552a4b83",
+      "output": "716776ee7f84be52"
+    },
+    "account.calendars.workspaceLabel": {
+      "source": "6fac6222613bb37a",
+      "output": "bec38e151896cb62"
+    },
+    "account.calendars.workspacePlaceholder": {
+      "source": "430d4f88b043670d",
+      "output": "279737515c94e1d6"
+    },
     "account.connectedApps.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "49285f0029725b67"
@@ -166267,8 +167451,8 @@
       "output": "8757c1086e946bef"
     },
     "features.eigener-kalender.details.p1": {
-      "source": "b843554392d016ca",
-      "output": "7eab218726ce19b4"
+      "source": "7403c52022ff3e09",
+      "output": "09ad1d67b6c59ca6"
     },
     "features.eigener-kalender.details.p2": {
       "source": "b72af5923c03e456",
@@ -166283,16 +167467,16 @@
       "output": "3afb4b185c31cd78"
     },
     "features.eigener-kalender.summary": {
-      "source": "0bb617e88a5ba5d1",
-      "output": "899ae1f09da6574d"
+      "source": "12834785fe7ae639",
+      "output": "2238ddf64950c469"
     },
     "features.eigener-kalender.title": {
       "source": "981fbae251a03e6d",
       "output": "304f948fc561d216"
     },
     "features.eigener-kalender.where": {
-      "source": "654ed68a3d8a6dea",
-      "output": "d0c86d6bc54f5329"
+      "source": "4868aebb7fe456cc",
+      "output": "39c277ddc7717ee6"
     },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
@@ -172694,6 +173878,14 @@
       "source": "1da7a3b4eea2f86e",
       "output": "4cdc1e9a89c35591"
     },
+    "settings.dialog.sections.calendars.intro": {
+      "source": "45116b422aee083e",
+      "output": "fdc448839c5486ab"
+    },
+    "settings.dialog.sections.calendars.label": {
+      "source": "36f1504f51182fee",
+      "output": "9098b20a1bff50f9"
+    },
     "settings.dialog.sections.chat.intro": {
       "source": "1dd6704bdd317be7",
       "output": "8b5c92114aeb5f09"
@@ -177566,6 +178758,14 @@
       "source": "beefae894effa55a",
       "output": "b602de4e9846946e"
     },
+    "shell.paletteCommands.settingsSections.calendars.keywords": {
+      "source": "973ccf84ba7a1fb8",
+      "output": "6cee1c0e661ecc7e"
+    },
+    "shell.paletteCommands.settingsSections.calendars.label": {
+      "source": "a11d56e6ab651b82",
+      "output": "17f05ced2af77d11"
+    },
     "shell.paletteCommands.settingsSections.chat.keywords": {
       "source": "b8a7fd86ac6a7467",
       "output": "2a0683aab8533243"
@@ -180996,6 +182196,190 @@
     }
   },
   "pt-BR": {
+    "account.calendars.addressLabel": {
+      "source": "9d4527daf86676f0",
+      "output": "46f8fec1acea4b41"
+    },
+    "account.calendars.changePassword": {
+      "source": "4da6cfe64f1edc35",
+      "output": "32f9c37cfc7d6831"
+    },
+    "account.calendars.connect": {
+      "source": "0eefbbbcecf606d8",
+      "output": "3b0b0fdfe2e3a691"
+    },
+    "account.calendars.connectIntro": {
+      "source": "9d19487a46a1ba0a",
+      "output": "4d6cc8b0aac5f133"
+    },
+    "account.calendars.connectTitle": {
+      "source": "5a5cdc026a018d55",
+      "output": "9eddfce71ca39947"
+    },
+    "account.calendars.connected": {
+      "source": "9aaff4b06092d2f8",
+      "output": "4cc243d8d111f090"
+    },
+    "account.calendars.connecting": {
+      "source": "f255538ba90c5fcd",
+      "output": "cc190ab9f5ec058f"
+    },
+    "account.calendars.defaultHost": {
+      "source": "40b5d7e5d492c5c2",
+      "output": "af11f6654d11ac24"
+    },
+    "account.calendars.deploymentBadge": {
+      "source": "41fc5ba81db02b54",
+      "output": "0522a0e812e8239f"
+    },
+    "account.calendars.disabledBadge": {
+      "source": "55ee9b8e5814dfb1",
+      "output": "f47dfde9cb6fd44e"
+    },
+    "account.calendars.disconnect": {
+      "source": "6a5ca09ccfe00939",
+      "output": "89130f77b7fa436b"
+    },
+    "account.calendars.disconnectDescription": {
+      "source": "720c1b3e432b685d",
+      "output": "cce4f216d254a897"
+    },
+    "account.calendars.disconnectTitle": {
+      "source": "8606a90b40a0fb28",
+      "output": "f7d0393e2e391d55"
+    },
+    "account.calendars.emptyDescription": {
+      "source": "e05cf59da3a1468a",
+      "output": "bf0db500e65b20b7"
+    },
+    "account.calendars.emptyTitle": {
+      "source": "4c435c7fbeb9b9b3",
+      "output": "ada1a64cebf1cb72"
+    },
+    "account.calendars.footnote": {
+      "source": "8efa4a8e0e1a15a8",
+      "output": "adaa85545f4ab9a0"
+    },
+    "account.calendars.httpsOnly": {
+      "source": "eaca7cc52780d1e6",
+      "output": "df11d1923179bed9"
+    },
+    "account.calendars.kinds.VEVENT": {
+      "source": "b047659c7285e08d",
+      "output": "abeec189f593dd71"
+    },
+    "account.calendars.kinds.VTODO": {
+      "source": "1351ad2fb58aee4b",
+      "output": "4b2b8ace4d3742f1"
+    },
+    "account.calendars.loading": {
+      "source": "9b25289cde94a276",
+      "output": "23bcaa734d311835"
+    },
+    "account.calendars.login": {
+      "source": "4a806e284b21684b",
+      "output": "edfa2a9f5cb6ccfe"
+    },
+    "account.calendars.nameLabel": {
+      "source": "5311a730714f60be",
+      "output": "9f2ea33b5a142e4a"
+    },
+    "account.calendars.namePlaceholder": {
+      "source": "7154c0a9e8d27cc2",
+      "output": "d4523cbd5350cbe8"
+    },
+    "account.calendars.newPasswordLabel": {
+      "source": "88bba54d70a525b3",
+      "output": "ebc707b046979a18"
+    },
+    "account.calendars.noCalendarsYet": {
+      "source": "e0b55018307d5f2b",
+      "output": "7924c44b08d2000a"
+    },
+    "account.calendars.passwordLabel": {
+      "source": "a36c101570cc4410",
+      "output": "d482c10b3d4d2a19"
+    },
+    "account.calendars.problems.address": {
+      "source": "b419fad52eaa68a9",
+      "output": "011cb61d28a5c118"
+    },
+    "account.calendars.problems.auth": {
+      "source": "2c63d357e9646b84",
+      "output": "f955a9e777352f13"
+    },
+    "account.calendars.problems.not_caldav": {
+      "source": "cbdd0d8004d3baca",
+      "output": "bb482f811276c48e"
+    },
+    "account.calendars.problems.redirect": {
+      "source": "60ae92feeb2f2140",
+      "output": "daa9ee5bb41530de"
+    },
+    "account.calendars.problems.unreachable": {
+      "source": "18391786d7a69af6",
+      "output": "d6f8a1f1855ebfa2"
+    },
+    "account.calendars.savePassword": {
+      "source": "0a84ee5ec3f752c5",
+      "output": "bb637f805624a040"
+    },
+    "account.calendars.status.error": {
+      "source": "3321ff055c67745e",
+      "output": "6a112c86f5c17b0e"
+    },
+    "account.calendars.status.never": {
+      "source": "311d87d8da40fce7",
+      "output": "0a1c2f56bbe77b01"
+    },
+    "account.calendars.status.synced": {
+      "source": "52d1b3274daa1389",
+      "output": "3abeb17abb679a3f"
+    },
+    "account.calendars.sync": {
+      "source": "6c746fe98d166844",
+      "output": "748a1a584b997c4e"
+    },
+    "account.calendars.syncQueued": {
+      "source": "fad4e68d5c9120fd",
+      "output": "f10de7f2b9106600"
+    },
+    "account.calendars.test": {
+      "source": "a5d6a6f03db111a0",
+      "output": "e5f454cc6361b73d"
+    },
+    "account.calendars.testOk": {
+      "source": "a77f4fb166d9a724",
+      "output": "2400b690330c4af9"
+    },
+    "account.calendars.testOkEmpty": {
+      "source": "5213b3a5812f4ea5",
+      "output": "09f25ede155e7ab2"
+    },
+    "account.calendars.testing": {
+      "source": "7c4ddd18e027db42",
+      "output": "7c137bd38fba73e5"
+    },
+    "account.calendars.title": {
+      "source": "e90f75de89585548",
+      "output": "905aaa6bf7f58dad"
+    },
+    "account.calendars.usernameLabel": {
+      "source": "fc309e30dbbe8a43",
+      "output": "8418a22af965351f"
+    },
+    "account.calendars.workspaceHint": {
+      "source": "836200f6552a4b83",
+      "output": "f02026f4198eaea1"
+    },
+    "account.calendars.workspaceLabel": {
+      "source": "6fac6222613bb37a",
+      "output": "0ec7d789ef9246b2"
+    },
+    "account.calendars.workspacePlaceholder": {
+      "source": "430d4f88b043670d",
+      "output": "0cd1163e3357aacc"
+    },
     "account.connectedApps.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "bb9dbb406dcbd524"
@@ -196433,8 +197817,8 @@
       "output": "1ff95ef927aae0e0"
     },
     "features.eigener-kalender.details.p1": {
-      "source": "b843554392d016ca",
-      "output": "7a54762cb5a3182a"
+      "source": "7403c52022ff3e09",
+      "output": "f3dd271cb27ad20d"
     },
     "features.eigener-kalender.details.p2": {
       "source": "b72af5923c03e456",
@@ -196449,16 +197833,16 @@
       "output": "16770ef1dafa35b9"
     },
     "features.eigener-kalender.summary": {
-      "source": "0bb617e88a5ba5d1",
-      "output": "f41739db5a54ab97"
+      "source": "12834785fe7ae639",
+      "output": "f8e273a2f63d4226"
     },
     "features.eigener-kalender.title": {
       "source": "981fbae251a03e6d",
       "output": "ff3a25afcb7d68d3"
     },
     "features.eigener-kalender.where": {
-      "source": "654ed68a3d8a6dea",
-      "output": "5f5a011b4540c036"
+      "source": "4868aebb7fe456cc",
+      "output": "30e95f7e6bdf4370"
     },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
@@ -202860,6 +204244,14 @@
       "source": "1da7a3b4eea2f86e",
       "output": "04f9f0a78dbe13be"
     },
+    "settings.dialog.sections.calendars.intro": {
+      "source": "45116b422aee083e",
+      "output": "dfce58f915a8758c"
+    },
+    "settings.dialog.sections.calendars.label": {
+      "source": "36f1504f51182fee",
+      "output": "5dba6b39c1427563"
+    },
     "settings.dialog.sections.chat.intro": {
       "source": "1dd6704bdd317be7",
       "output": "a9168f6a0e6f4aec"
@@ -207731,6 +209123,14 @@
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
       "output": "522774ba53231728"
+    },
+    "shell.paletteCommands.settingsSections.calendars.keywords": {
+      "source": "973ccf84ba7a1fb8",
+      "output": "f71df7c122f43b54"
+    },
+    "shell.paletteCommands.settingsSections.calendars.label": {
+      "source": "a11d56e6ab651b82",
+      "output": "05d01ff6de956cf9"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
       "source": "b8a7fd86ac6a7467",

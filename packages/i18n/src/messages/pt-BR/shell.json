@@ -502,6 +502,10 @@
         "label": "Configurar notificações",
         "keywords": "notificação e-mail push aviso configurações dispositivo dispositivos celular dispositivo push comentário compromisso lembrete ia chat resposta pronta"
       },
+      "calendars": {
+        "label": "Conectar calendário próprio",
+        "keywords": "calendário agenda calendar caldav eventos compromisso compromissos mailbox.org nextcloud posteo icloud conectar conexão senha senha de app sincronização sincronizar sync lembrete desconectar"
+      },
       "connections": {
         "label": "Abrir conexões",
         "keywords": "conexão conector plugin integração mcp token api chave claude chatgpt token de acesso oauth aplicativo desconectar hermes codex configurar"

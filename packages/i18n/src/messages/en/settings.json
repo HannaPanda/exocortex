@@ -30,6 +30,10 @@
         "label": "Notifications",
         "intro": "When eXocortex reaches out to you, and how. On your devices you choose per device; for email, it applies to your entire account."
       },
+      "calendars": {
+        "label": "Calendars",
+        "intro": "Connect your own calendar via CalDAV. Your events end up as databases in a workspace and remind you via push notifications."
+      },
       "connections": {
         "label": "Connections",
         "intro": "This is where your agents connect to eXocortex: applications that sign in on your behalf, tokens for everything else, and ready-to-use setup commands. When eXocortex reaches out to you is configured under <link>Notifications</link>."

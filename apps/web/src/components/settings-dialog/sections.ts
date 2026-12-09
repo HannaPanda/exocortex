@@ -45,6 +45,8 @@ export const SETTINGS_SECTIONS = [
   { id: 'appearance', area: 'account', audience: 'everyone' },
   { id: 'chat', area: 'account', audience: 'everyone' },
   { id: 'notifications', area: 'account', audience: 'everyone' },
+  // One's own CalDAV calendars (issue #379): a login is a person's, not a workspace's.
+  { id: 'calendars', area: 'account', audience: 'everyone' },
   { id: 'connections', area: 'account', audience: 'everyone' },
   // The bars the workspace settings' tabs had, and the API has behind them:
   // the member list and the invitations take an administrator, the foreign

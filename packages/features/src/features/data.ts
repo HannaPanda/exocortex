@@ -109,7 +109,8 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
     area: 'datenbanken',
     since: '2026-12-09',
     references: ['#379', 'ADR-109'],
-    ui: {},
+    ui: { path: '/arbeitsbereich?einstellungen=calendars' },
+    shortcuts: ['Strg+K, dann „Eigenen Kalender verbinden“'],
     tools: [
       'exo_calendar_accounts',
       'exo_calendar_account_test',

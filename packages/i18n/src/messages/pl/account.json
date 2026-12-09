@@ -223,5 +223,59 @@
       "IMMEDIATE": "Natychmiast",
       "DAILY_DIGEST": "Zbiorczo raz dziennie"
     }
+  },
+  "calendars": {
+    "title": "Połączone kalendarze",
+    "loading": "Wczytywanie kalendarzy",
+    "emptyTitle": "Brak połączonych kalendarzy",
+    "emptyDescription": "Połącz poniżej swój kalendarz, a twoje wydarzenia pojawią się tutaj jako bazy danych i będą wysyłać powiadomienia push.",
+    "deploymentBadge": "Skonfigurowano na serwerze",
+    "disabledBadge": "Wyłączony",
+    "defaultHost": "Domyślny adres",
+    "login": "{username} na {host}, wydarzenia w {workspace}",
+    "status": {
+      "never": "Jeszcze niezsynchronizowano, nastąpi to za chwilę w tle.",
+      "synced": "Ostatnia synchronizacja: {date}",
+      "error": "Błąd synchronizacji: {error}"
+    },
+    "kinds": {
+      "VEVENT": "Wydarzenia",
+      "VTODO": "Zadania"
+    },
+    "noCalendarsYet": "Kalendarze pojawią się po pierwszej synchronizacji, zazwyczaj w ciągu minuty.",
+    "sync": "Synchronizuj teraz",
+    "syncQueued": "Rozpoczęto synchronizację.",
+    "changePassword": "Zmień hasło",
+    "newPasswordLabel": "Nowe hasło",
+    "savePassword": "Sprawdź i zapisz",
+    "disconnect": "Odłącz",
+    "disconnectTitle": "Odłączyć {name}?",
+    "disconnectDescription": "Zapisane hasło zostanie usunięte. Bazy danych z twoimi wydarzeniami pozostaną jako zwykłe strony, ale nie będą już synchronizowane. Kalendarz na serwerze pozostanie bez zmian.",
+    "connectTitle": "Połącz kalendarz",
+    "connectIntro": "Adres CalDAV znajdziesz w pomocy swojego dostawcy, na przykład https://dav.mailbox.org/ lub w przypadku Nextcloud https://twoja-chmura.pl/remote.php/dav/. Jeśli twój dostawca obsługuje hasła do aplikacji, użyj jednego z nich.",
+    "addressLabel": "Adres (CalDAV)",
+    "httpsOnly": "Adres musi zaczynać się od https://, w przeciwnym razie twoje hasło zostałoby przesłane przez sieć w postaci niezaszyfrowanej.",
+    "usernameLabel": "Nazwa użytkownika",
+    "passwordLabel": "Hasło",
+    "workspaceLabel": "Twórz wydarzenia w",
+    "workspacePlaceholder": "Wybierz obszar roboczy",
+    "workspaceHint": "Każdy kalendarz stanie się tam bazą danych na najwyższym poziomie, z widokiem kalendarza.",
+    "nameLabel": "Nazwa (opcjonalnie)",
+    "namePlaceholder": "na przykład Prywatny",
+    "test": "Przetestuj połączenie",
+    "testing": "Testowanie…",
+    "connect": "Połącz",
+    "connecting": "Łączenie…",
+    "testOk": "Połączenie działa. Znaleziono: {names}",
+    "testOkEmpty": "Połączenie działa, ale serwer nie udostępnia żadnego kalendarza.",
+    "connected": "Połączono. Kalendarze pojawią się po pierwszej synchronizacji.",
+    "problems": {
+      "auth": "Nazwa użytkownika lub hasło są niepoprawne.",
+      "address": "Ten adres nie jest publicznie dostępny. Działają tylko adresy https w internecie.",
+      "redirect": "Serwer przekierowuje na inny komputer. Tam nie wyślemy twojego hasła; wpisz adres, na który następuje przekierowanie.",
+      "unreachable": "Serwer nie odpowiada. Czy adres jest poprawny?",
+      "not_caldav": "Pod tym adresem nie odpowiada żaden serwer kalendarza. Sprawdź adres CalDAV w pomocy swojego dostawcy."
+    },
+    "footnote": "Twoje hasło jest przechowywane w postaci zaszyfrowanej i nigdy więcej nie zostanie wyświetlone, nawet żadnemu agentowi. Przypomnienia o twoich wydarzeniach przychodzą jako powiadomienia push na twoje urządzenia, zgodnie z ustawieniami w sekcji Powiadomienia."
   }
 }

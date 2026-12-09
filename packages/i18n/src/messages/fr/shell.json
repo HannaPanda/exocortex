@@ -502,6 +502,10 @@
         "label": "Régler les notifications",
         "keywords": "notification mail push alerte paramètres appareil appareils smartphone push appareil commentaire échéance rappel ia chat réponse pret"
       },
+      "calendars": {
+        "label": "Connecter ton propre calendrier",
+        "keywords": "calendrier agenda caldav rendez-vous évènements mailbox.org nextcloud posteo icloud connecter connexion mot de passe mot de passe d’application synchronisation synchroniser sync rappel déconnecter"
+      },
       "connections": {
         "label": "Ouvrir les connexions",
         "keywords": "connexion connecteur plugin intégration mcp jeton api clé claude chatgpt jeton d’accès oauth application déconnecter hermes codex configurer"

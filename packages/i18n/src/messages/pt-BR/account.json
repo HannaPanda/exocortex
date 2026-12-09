@@ -223,5 +223,59 @@
       "IMMEDIATE": "Imediatamente",
       "DAILY_DIGEST": "Resumo diário"
     }
+  },
+  "calendars": {
+    "title": "Agendas conectadas",
+    "loading": "Carregando agendas",
+    "emptyTitle": "Nenhuma agenda conectada ainda",
+    "emptyDescription": "Conecte sua própria agenda abaixo para que seus compromissos apareçam aqui como bancos de dados e enviem lembretes por push.",
+    "deploymentBadge": "Configurado no servidor",
+    "disabledBadge": "Desativado",
+    "defaultHost": "Endereço padrão",
+    "login": "{username} em {host}, compromissos em {workspace}",
+    "status": {
+      "never": "Ainda não sincronizado, isso vai acontecer em breve em segundo plano.",
+      "synced": "Última sincronização em {date}",
+      "error": "Falha na sincronização: {error}"
+    },
+    "kinds": {
+      "VEVENT": "Compromissos",
+      "VTODO": "Tarefas"
+    },
+    "noCalendarsYet": "As agendas aparecerão após a primeira sincronização, geralmente dentro de um minuto.",
+    "sync": "Sincronizar agora",
+    "syncQueued": "Sincronização iniciada.",
+    "changePassword": "Alterar senha",
+    "newPasswordLabel": "Nova senha",
+    "savePassword": "Verificar e salvar",
+    "disconnect": "Desconectar",
+    "disconnectTitle": "Desconectar {name}?",
+    "disconnectDescription": "A senha salva será excluída. Os bancos de dados com seus compromissos permanecerão como páginas normais, mas não serão mais sincronizados. Nada muda na agenda do servidor.",
+    "connectTitle": "Conectar agenda",
+    "connectIntro": "O endereço CalDAV está na ajuda do seu provedor, como https://dav.mailbox.org/ ou, no caso do Nextcloud, https://sua-nuvem.com/remote.php/dav/. Se o seu provedor aceitar senhas de app, use uma delas.",
+    "addressLabel": "Endereço (CalDAV)",
+    "httpsOnly": "O endereço deve começar com https://, caso contrário sua senha trafegará desprotegida pela rede.",
+    "usernameLabel": "Nome de usuário",
+    "passwordLabel": "Senha",
+    "workspaceLabel": "Criar compromissos em",
+    "workspacePlaceholder": "Escolher espaço de trabalho",
+    "workspaceHint": "Cada agenda se tornará um banco de dados no nível superior lá, com uma visualização de calendário.",
+    "nameLabel": "Nome (opcional)",
+    "namePlaceholder": "por exemplo, Pessoal",
+    "test": "Testar conexão",
+    "testing": "Testando…",
+    "connect": "Conectar",
+    "connecting": "Conectando…",
+    "testOk": "Conexão bem-sucedida. Encontrado: {names}",
+    "testOkEmpty": "Conexão bem-sucedida, mas o servidor não oferece nenhuma agenda.",
+    "connected": "Conectado. As agendas aparecerão após a primeira sincronização.",
+    "problems": {
+      "auth": "Nome de usuário ou senha incorretos.",
+      "address": "Este endereço não está acessível publicamente. Apenas endereços https na internet são permitidos.",
+      "redirect": "O servidor redireciona para outro computador. Não enviamos sua senha para lá; insira o endereço para o qual ele redireciona.",
+      "unreachable": "O servidor não responde. O endereço está correto?",
+      "not_caldav": "Nenhum servidor de calendário responde neste endereço. Verifique o endereço CalDAV na ajuda do seu provedor."
+    },
+    "footnote": "Sua senha é armazenada criptografada e nunca mais será exibida, nem mesmo para agentes. Lembretes dos seus compromissos chegam por push nos seus dispositivos, conforme você configurou em Notificações."
   }
 }

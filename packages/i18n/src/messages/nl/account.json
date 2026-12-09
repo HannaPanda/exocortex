@@ -223,5 +223,59 @@
       "IMMEDIATE": "Direct",
       "DAILY_DIGEST": "Eenmaal per dag gebundeld"
     }
+  },
+  "calendars": {
+    "title": "Verbonden agenda’s",
+    "loading": "Agenda’s worden geladen",
+    "emptyTitle": "Nog geen agenda verbonden",
+    "emptyDescription": "Verbind hieronder je eigen agenda, dan verschijnen je afspraken hier als databases en ontvang je pushherinneringen.",
+    "deploymentBadge": "Ingesteld op de server",
+    "disabledBadge": "Uitgeschakeld",
+    "defaultHost": "Standaardadres",
+    "login": "{username} bij {host}, afspraken in {workspace}",
+    "status": {
+      "never": "Nog niet gesynchroniseerd, dit gebeurt zo op de achtergrond.",
+      "synced": "Laatst gesynchroniseerd op {date}",
+      "error": "Synchronisatiefout: {error}"
+    },
+    "kinds": {
+      "VEVENT": "Afspraken",
+      "VTODO": "Taken"
+    },
+    "noCalendarsYet": "De agenda’s verschijnen na de eerste synchronisatie, meestal binnen een minuut.",
+    "sync": "Nu synchroniseren",
+    "syncQueued": "Synchronisatie gestart.",
+    "changePassword": "Wachtwoord wijzigen",
+    "newPasswordLabel": "Nieuw wachtwoord",
+    "savePassword": "Controleren en opslaan",
+    "disconnect": "Ontkoppelen",
+    "disconnectTitle": "{name} ontkoppelen?",
+    "disconnectDescription": "Het opgeslagen wachtwoord wordt verwijderd. De databases met je afspraken blijven bewaard als gewone pagina’s, maar worden niet meer gesynchroniseerd. Aan de agenda op de server verandert niets.",
+    "connectTitle": "Agenda verbinden",
+    "connectIntro": "Het CalDAV-adres vind je in de documentatie van je provider, bijvoorbeeld https://dav.mailbox.org/ of bij Nextcloud https://jouw-cloud.nl/remote.php/dav/. Ondersteunt je provider app-wachtwoorden, gebruik er dan een daarvan.",
+    "addressLabel": "Adres (CalDAV)",
+    "httpsOnly": "Het adres moet met https:// beginnen, anders wordt je wachtwoord onversleuteld over het netwerk verstuurd.",
+    "usernameLabel": "Gebruikersnaam",
+    "passwordLabel": "Wachtwoord",
+    "workspaceLabel": "Afspraken aanmaken in",
+    "workspacePlaceholder": "Werkruimte kiezen",
+    "workspaceHint": "Elke agenda wordt daarin een database op het hoogste niveau, met een agendaweergave.",
+    "nameLabel": "Naam (optioneel)",
+    "namePlaceholder": "bijvoorbeeld Privé",
+    "test": "Verbinding testen",
+    "testing": "Bezig met testen…",
+    "connect": "Verbinden",
+    "connecting": "Bezig met verbinden…",
+    "testOk": "Verbinding geslaagd. Gevonden: {names}",
+    "testOkEmpty": "Verbinding geslaagd, maar de server biedt geen agenda aan.",
+    "connected": "Verbonden. De agenda’s verschijnen na de eerste synchronisatie.",
+    "problems": {
+      "auth": "Gebruikersnaam of wachtwoord klopt niet.",
+      "address": "Dit adres is niet openbaar bereikbaar. Alleen https-adressen op het internet zijn toegestaan.",
+      "redirect": "De server verwijst door naar een andere computer. We sturen je wachtwoord daar niet naartoe; voer het adres in waarnaar wordt doorverwezen.",
+      "unreachable": "De server antwoordt niet. Klopt het adres?",
+      "not_caldav": "Op dit adres antwoordt geen agendaserver. Controleer het CalDAV-adres in de hulpdocumentatie van je provider."
+    },
+    "footnote": "Je wachtwoord wordt versleuteld opgeslagen en nooit meer weergegeven, ook niet aan een agent. Herinneringen voor je afspraken ontvang je via pushberichten op je apparaten, zoals je hebt ingesteld bij Meldingen."
   }
 }

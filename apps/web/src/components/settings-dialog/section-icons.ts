@@ -1,6 +1,7 @@
 import {
   BellIcon,
   BrainIcon,
+  CalendarIcon,
   EyeIcon,
   KeyIcon,
   LanguagesIcon,
@@ -24,6 +25,7 @@ export const SETTINGS_SECTION_ICONS: Record<SettingsSectionId, LucideIcon> = {
   appearance: EyeIcon,
   chat: MessageSquareTextIcon,
   notifications: BellIcon,
+  calendars: CalendarIcon,
   connections: KeyIcon,
   workspace: Settings2Icon,
   members: UsersIcon,

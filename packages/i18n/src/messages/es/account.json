@@ -223,5 +223,59 @@
       "IMMEDIATE": "De inmediato",
       "DAILY_DIGEST": "Agrupado una vez al día"
     }
+  },
+  "calendars": {
+    "title": "Calendarios conectados",
+    "loading": "Cargando calendarios",
+    "emptyTitle": "Aún no hay ningún calendario conectado",
+    "emptyDescription": "Conecta tu propio calendario abajo para ver tus eventos aquí como bases de datos y recibir recordatorios por notificaciones push.",
+    "deploymentBadge": "Configurado en el servidor",
+    "disabledBadge": "Desactivado",
+    "defaultHost": "Dirección predeterminada",
+    "login": "{username} en {host}, eventos en {workspace}",
+    "status": {
+      "never": "Aún no se ha sincronizado; se sincronizará en breve en segundo plano.",
+      "synced": "Última sincronización el {date}",
+      "error": "Error de sincronización: {error}"
+    },
+    "kinds": {
+      "VEVENT": "Eventos",
+      "VTODO": "Tareas"
+    },
+    "noCalendarsYet": "Los calendarios aparecerán tras la primera sincronización, normalmente en menos de un minuto.",
+    "sync": "Sincronizar ahora",
+    "syncQueued": "Sincronización iniciada.",
+    "changePassword": "Cambiar contraseña",
+    "newPasswordLabel": "Nueva contraseña",
+    "savePassword": "Comprobar y guardar",
+    "disconnect": "Desconectar",
+    "disconnectTitle": "¿Desconectar {name}?",
+    "disconnectDescription": "Se eliminará la contraseña guardada. Las bases de datos con tus eventos se conservarán como páginas normales, pero ya no se sincronizarán. No cambiará nada en el calendario del servidor.",
+    "connectTitle": "Conectar calendario",
+    "connectIntro": "Encontrarás la dirección CalDAV en la ayuda de tu proveedor, como https://dav.mailbox.org/ o, en Nextcloud, https://tu-nube.es/remote.php/dav/. Si tu proveedor admite contraseñas de aplicación, utiliza una.",
+    "addressLabel": "Dirección (CalDAV)",
+    "httpsOnly": "La dirección debe empezar por https://; de lo contrario, tu contraseña viajaría sin cifrar por la red.",
+    "usernameLabel": "Nombre de usuario",
+    "passwordLabel": "Contraseña",
+    "workspaceLabel": "Crear eventos en",
+    "workspacePlaceholder": "Seleccionar espacio de trabajo",
+    "workspaceHint": "Cada calendario se convertirá allí en una base de datos en el nivel superior, con una vista de calendario.",
+    "nameLabel": "Nombre (opcional)",
+    "namePlaceholder": "por ejemplo, Personal",
+    "test": "Probar conexión",
+    "testing": "Probando…",
+    "connect": "Conectar",
+    "connecting": "Conectando…",
+    "testOk": "Conexión correcta. Encontrado: {names}",
+    "testOkEmpty": "Conexión correcta, pero el servidor no ofrece ningún calendario.",
+    "connected": "Conectado. Los calendarios aparecerán tras la primera sincronización.",
+    "problems": {
+      "auth": "El nombre de usuario o la contraseña no son correctos.",
+      "address": "Esta dirección no es accesible públicamente. Solo se admiten direcciones https de Internet.",
+      "redirect": "El servidor redirige a otro equipo. No enviaremos tu contraseña allí; introduce la dirección a la que redirige.",
+      "unreachable": "El servidor no responde. ¿La dirección es correcta?",
+      "not_caldav": "No responde ningún servidor de calendario en esta dirección. Comprueba la dirección CalDAV en la ayuda de tu proveedor."
+    },
+    "footnote": "Tu contraseña se guarda cifrada y nunca se vuelve a mostrar, ni siquiera a ningún agente. Los recordatorios de tus citas llegan mediante notificaciones push a tus dispositivos, según lo configurado en Notificaciones."
   }
 }

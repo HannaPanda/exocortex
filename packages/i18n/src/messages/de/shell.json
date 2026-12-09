@@ -502,6 +502,10 @@
         "label": "Benachrichtigungen einstellen",
         "keywords": "benachrichtigung mail push hinweis einstellungen gerät geräte handy push-gerät kommentar termin erinnerung ki chat antwort fertig"
       },
+      "calendars": {
+        "label": "Eigenen Kalender verbinden",
+        "keywords": "kalender calendar caldav termine termin mailbox.org nextcloud posteo icloud verbinden verbindung passwort app-passwort abgleich synchronisieren sync erinnerung trennen"
+      },
       "connections": {
         "label": "Verbindungen öffnen",
         "keywords": "verbindung connector plugin integration mcp token api schlüssel claude chatgpt zugangstoken oauth anwendung trennen hermes codex einrichten"

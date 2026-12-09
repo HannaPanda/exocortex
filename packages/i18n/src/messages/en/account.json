@@ -223,5 +223,59 @@
       "IMMEDIATE": "Immediately",
       "DAILY_DIGEST": "Daily digest"
     }
+  },
+  "calendars": {
+    "title": "Connected calendars",
+    "loading": "Loading calendars",
+    "emptyTitle": "No calendar connected yet",
+    "emptyDescription": "Connect your own calendar below to see your events here as databases and get push reminders.",
+    "deploymentBadge": "Set up on the server",
+    "disabledBadge": "Disabled",
+    "defaultHost": "Default address",
+    "login": "{username} at {host}, events in {workspace}",
+    "status": {
+      "never": "Not synced yet, this will happen shortly in the background.",
+      "synced": "Last synced on {date}",
+      "error": "Sync error: {error}"
+    },
+    "kinds": {
+      "VEVENT": "Events",
+      "VTODO": "Tasks"
+    },
+    "noCalendarsYet": "The calendars will appear after the first sync, usually within a minute.",
+    "sync": "Sync now",
+    "syncQueued": "Sync started.",
+    "changePassword": "Change password",
+    "newPasswordLabel": "New password",
+    "savePassword": "Check and save",
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect {name}?",
+    "disconnectDescription": "The saved password will be deleted. The databases with your events will remain as ordinary pages, but will no longer be synced. Nothing changes for the calendar on the server.",
+    "connectTitle": "Connect calendar",
+    "connectIntro": "You can find the CalDAV address in your provider’s help, such as https://dav.mailbox.org/ or for Nextcloud https://your-cloud.example/remote.php/dav/. If your provider supports app passwords, use one of those.",
+    "addressLabel": "Address (CalDAV)",
+    "httpsOnly": "The address must start with https://, otherwise your password would travel unencrypted across the network.",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "workspaceLabel": "Create events in",
+    "workspacePlaceholder": "Select workspace",
+    "workspaceHint": "Each calendar will become a database at the top level there, with a calendar view.",
+    "nameLabel": "Name (optional)",
+    "namePlaceholder": "for example, Personal",
+    "test": "Test connection",
+    "testing": "Testing…",
+    "connect": "Connect",
+    "connecting": "Connecting…",
+    "testOk": "Connection successful. Found: {names}",
+    "testOkEmpty": "Connection successful, but the server does not offer any calendars.",
+    "connected": "Connected. The calendars will appear after the first sync.",
+    "problems": {
+      "auth": "Username or password is incorrect.",
+      "address": "This address is not publicly reachable. Only https addresses on the internet work.",
+      "redirect": "The server redirects to another host. We will not send your password there; enter the address it redirects to.",
+      "unreachable": "The server is not responding. Is the address correct?",
+      "not_caldav": "No calendar server is responding at this address. Check the CalDAV address in your provider’s help."
+    },
+    "footnote": "Your password is stored encrypted and will never be shown again, not even to an agent. Reminders for your events arrive via push on your devices, as configured under Notifications."
   }
 }

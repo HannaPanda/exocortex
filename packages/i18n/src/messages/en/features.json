@@ -641,14 +641,14 @@
   },
   "eigener-kalender": {
     "title": "Connect your own calendar",
-    "summary": "Connect your own CalDAV calendar, such as on mailbox.org, Nextcloud, or Posteo, with an address, username, and password. Your events land as databases in a workspace of your choice and remind you via push notifications.",
+    "summary": "Under Settings → Calendar, you can connect your own CalDAV calendar, such as from mailbox.org, Nextcloud, or Posteo, using its address, username, and password. Your events end up as databases in a workspace of your choice and remind you via push notifications.",
     "details": {
-      "p1": "Before saving, eXocortex checks whether the connection works and lists the calendars it found. Afterwards, the initial sync creates a database for each calendar at the top level of the selected workspace, and any changes are updated every five minutes. The events appear there, in the calendar view, and under “Due soon” on the home page.",
+      "p1": "“Test connection” checks before saving whether everything works and lists the calendars eXocortex found; “Connect” checks once more and only then saves. After that, the first sync creates a database at the top level of the selected workspace for each calendar, and updates whatever has changed every five minutes. The events appear there, in the calendar view, and under “Due soon” on the home page.",
       "p2": "Before an event, eXocortex notifies you via push on your devices according to what you configured under Settings → Notifications for events, and only to you. Lead time and time zone are taken from the workspace settings.",
       "p3": "Your password is encrypted when saved and never displayed again, not even to any agent or token. If anyone changes the address or username, it must be re-entered. It only connects over https to public addresses, and if the server redirects to a different host, it is rejected so that your password does not end up somewhere else.",
       "p4": "If you disconnect, the password is gone and the databases remain as ordinary pages, just without syncing. Agents can see your connections via exo_calendar_accounts, trigger a sync with exo_calendar_account_sync, and disconnect using exo_calendar_account_disconnect; connecting and modifying is done via MCP with exo_calendar_account_connect and exo_calendar_account_update, but never via the built-in AI, ensuring a password never ends up in a chat."
     },
-    "where": "Via MCP with exo_calendar_account_connect."
+    "where": "Settings, Calendar. Your connected calendars are also listed there with “Sync now”, “Change password”, and “Disconnect”."
   },
   "datenbanken": {
     "title": "Databases with rows that are real pages",

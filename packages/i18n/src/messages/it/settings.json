@@ -30,6 +30,10 @@
         "label": "Notifiche",
         "intro": "Quando e in che modo eXocortex può contattarti di sua iniziativa. Per i tuoi dispositivi decidi singolarmente, per le email a livello di intero account."
       },
+      "calendars": {
+        "label": "Calendari",
+        "intro": "Collega il tuo calendario tramite CalDAV. I tuoi eventi verranno inseriti come database in un’area di lavoro e riceverai promemoria tramite notifiche push."
+      },
       "connections": {
         "label": "Connessioni",
         "intro": "Qui i tuoi agenti si collegano a eXocortex: applicazioni che accedono a tuo nome, token per tutto il resto e i comandi pronti per la configurazione. Per scegliere quando eXocortex può contattarti di sua iniziativa, vedi <link>Notifiche</link>."

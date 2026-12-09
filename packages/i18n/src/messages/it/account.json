@@ -223,5 +223,59 @@
       "IMMEDIATE": "Immediatamente",
       "DAILY_DIGEST": "Raggruppate una volta al giorno"
     }
+  },
+  "calendars": {
+    "title": "Calendari collegati",
+    "loading": "Caricamento calendari in corso",
+    "emptyTitle": "Nessun calendario ancora collegato",
+    "emptyDescription": "Collega qui sotto il tuo calendario: i tuoi appuntamenti appariranno qui come database e ti invieranno promemoria tramite notifiche push.",
+    "deploymentBadge": "Configurato sul server",
+    "disabledBadge": "Disattivato",
+    "defaultHost": "Indirizzo predefinito",
+    "login": "{username} su {host}, appuntamenti in {workspace}",
+    "status": {
+      "never": "Non ancora sincronizzato, avverrà a breve in background.",
+      "synced": "Ultima sincronizzazione il {date}",
+      "error": "Sincronizzazione non riuscita: {error}"
+    },
+    "kinds": {
+      "VEVENT": "Appuntamenti",
+      "VTODO": "Attività"
+    },
+    "noCalendarsYet": "I calendari appariranno dopo la prima sincronizzazione, di solito entro un minuto.",
+    "sync": "Sincronizza ora",
+    "syncQueued": "Sincronizzazione avviata.",
+    "changePassword": "Cambia password",
+    "newPasswordLabel": "Nuova password",
+    "savePassword": "Verifica e salva",
+    "disconnect": "Disconnetti",
+    "disconnectTitle": "Disconnettere {name}?",
+    "disconnectDescription": "La password salvata verrà eliminata. I database con i tuoi appuntamenti rimarranno come normali pagine, ma non saranno più sincronizzati. Non cambierà nulla sul calendario presente sul server.",
+    "connectTitle": "Collega calendario",
+    "connectIntro": "L’indirizzo CalDAV si trova nella guida del tuo provider, ad esempio https://dav.mailbox.org/ o per Nextcloud https://tua-cloud.it/remote.php/dav/. Se il tuo provider supporta le password per le app, usane una.",
+    "addressLabel": "Indirizzo (CalDAV)",
+    "httpsOnly": "L’indirizzo deve iniziare con https://, altrimenti la password verrebbe trasmessa in rete non cifrata.",
+    "usernameLabel": "Nome utente",
+    "passwordLabel": "Password",
+    "workspaceLabel": "Crea appuntamenti in",
+    "workspacePlaceholder": "Scegli un’area di lavoro",
+    "workspaceHint": "Ogni calendario diventerà un database nel livello principale, con una vista calendario.",
+    "nameLabel": "Nome (facoltativo)",
+    "namePlaceholder": "ad esempio Personale",
+    "test": "Testa connessione",
+    "testing": "Test in corso…",
+    "connect": "Collega",
+    "connecting": "Collegamento in corso…",
+    "testOk": "Connessione riuscita. Trovati: {names}",
+    "testOkEmpty": "Connessione riuscita, ma il server non offre alcun calendario.",
+    "connected": "Collegato. I calendari appariranno dopo la prima sincronizzazione.",
+    "problems": {
+      "auth": "Nome utente o password non corretti.",
+      "address": "Questo indirizzo non è raggiungibile pubblicamente. Sono ammessi solo indirizzi https su Internet.",
+      "redirect": "Il server reindirizza a un altro computer. La tua password non verrà inviata lì; inserisci l’indirizzo a cui reindirizza.",
+      "unreachable": "Il server non risponde. L’indirizzo è corretto?",
+      "not_caldav": "Nessun server di calendario risponde a questo indirizzo. Verifica l’indirizzo CalDAV nella guida del tuo fornitore."
+    },
+    "footnote": "La tua password viene salvata in modo cifrato e non verrà mai più mostrata, nemmeno a un agente. I promemoria per i tuoi appuntamenti arriveranno tramite notifiche push sui tuoi dispositivi, in base a quanto hai impostato in Notifiche."
   }
 }
