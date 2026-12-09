@@ -53,6 +53,7 @@ export * from './memory';
 export * from './memory-checkpoint';
 export * from './memory-facts';
 export * from './notifications';
+export * from './overview-layout';
 export * from './overviews';
 export * from './page-history';
 export * from './page-icon-suggestion';

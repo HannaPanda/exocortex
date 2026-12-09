@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { overviewLayoutPatchSchema, overviewLayoutSchema } from './overview-layout';
 import { isUsableTimeZone } from './zoned-time';
 
 /**
@@ -350,6 +351,12 @@ export const userPreferencesSchema = z.object({
   /** Whether the start page shows the calendar views' next dated rows (issue #353). */
   overviewUpcoming: z.boolean(),
   /**
+   * How the start page of a workspace is arranged, the same for every
+   * workspace this person opens (issue #375). Always whole: a person who
+   * never changed it reads the default.
+   */
+  overviewLayout: overviewLayoutSchema,
+  /**
    * The workspace the logo and `/arbeitsbereich` open (issue #369). `null`
    * opens the one this browser was in last (issue #307), and so does a
    * chosen workspace the account can no longer reach: the API answers it as
@@ -390,6 +397,11 @@ export const updateUserPreferencesRequestSchema = z
     accent: accentColourSchema.optional(),
     typingFocus: z.boolean().optional(),
     overviewUpcoming: z.boolean().optional(),
+    /**
+     * A change to the start page's arrangement (see `overviewLayoutPatchSchema`);
+     * `null` goes back to the default, "Demnächst fällig" included.
+     */
+    overviewLayout: overviewLayoutPatchSchema.nullable().optional(),
     /** A workspace the account is a member of; `null` goes back to "last used". */
     homeWorkspaceId: z.string().min(1).max(64).nullable().optional(),
     timeFormat: timeFormatSchema.optional(),

@@ -20,6 +20,7 @@ import {
   updateUserPreferencesRequestSchema,
   userPreferencesSchema,
 } from './locale';
+import { DEFAULT_OVERVIEW_LAYOUT } from './overview-layout';
 import { WORKSPACE_ROLE_RANK } from './primitives';
 import { updateWorkspaceRequestSchema } from './workspaces';
 
@@ -238,6 +239,7 @@ describe('user preferences contract (issue #282)', () => {
         accent: 'amber',
         typingFocus: false,
         overviewUpcoming: true,
+        overviewLayout: DEFAULT_OVERVIEW_LAYOUT,
         homeWorkspaceId: null,
         timeFormat: 'auto',
         timeZone: null,

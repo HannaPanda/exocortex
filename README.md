@@ -94,7 +94,10 @@ architecture decision behind it, so the details are one search away.
   rows of every calendar view starting in the next seven days or still
   running (hideable per account, `overviewUpcoming`), loose ends, databases
   and sections; one `GET /api/workspaces/:id/overview`, read by
-  `exo_workspace_overview` too (issue #353)
+  `exo_workspace_overview` too (issue #353); each person arranges its blocks
+  (order, size in four steps, hidden) and its width once for every
+  workspace, stored as the account preference `overviewLayout` and set
+  through `exo_me_preferences_set` too (issue #375)
 - the logo opens the start page of the workspace last used in this browser,
   or of a workspace the account chose (`homeWorkspaceId`, on every device,
   falling back to the last used once that one is left or archived)

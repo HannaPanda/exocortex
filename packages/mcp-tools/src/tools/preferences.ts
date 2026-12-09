@@ -16,6 +16,8 @@ import {
   type MotionLevel,
   type OutlinePinnedMode,
   type OutlineTransparency,
+  type OverviewBlock,
+  type OverviewLayout,
   SPELLCHECK_LANGUAGES,
   type TimeFormat,
   updateUserPreferencesRequestSchema,
@@ -122,6 +124,29 @@ const MOTION_WORDS: Record<MotionLevel, string> = {
   more: 'mehr (more): längere Übergänge, Menüs wachsen aus ihrem Auslöser, KI-Text blendet ein',
 };
 
+const OVERVIEW_BLOCK_WORDS: Record<OverviewBlock, string> = {
+  recent: 'Weitermachen (recent)',
+  upcoming: 'Demnächst fällig (upcoming)',
+  chats: 'Letzte Chats (chats)',
+  attention: 'Offene Enden (attention)',
+  databases: 'Datenbanken (databases)',
+  sections: 'Bereiche (sections)',
+};
+
+const OVERVIEW_WIDTH_WORDS: Record<OverviewLayout['width'], string> = {
+  narrow: 'schmal (narrow, Standard)',
+  wide: 'breit (wide)',
+  full: 'volle Breite (full)',
+};
+
+function describeOverviewLayout(layout: OverviewLayout): string {
+  const blocks = layout.blocks.map(
+    (entry) =>
+      `${OVERVIEW_BLOCK_WORDS[entry.block]} ${entry.size}${entry.hidden ? ' ausgeblendet' : ''}`,
+  );
+  return `Breite ${OVERVIEW_WIDTH_WORDS[layout.width]}; Reihenfolge ${blocks.join(', ')}`;
+}
+
 function renderPreferences(result: UserPreferences): string {
   return [
     `Sprache der Oberfläche: ${describeLocale(result.locale)}.`,
@@ -146,6 +171,7 @@ function renderPreferences(result: UserPreferences): string {
     `Akzentfarbe der Oberfläche: ${ACCENT_WORDS[result.accent]}; das Logo bleibt immer Bernstein.`,
     `Fokus-Modus (Navigation, Kopfleiste und Kontextbereich blenden beim Schreiben aus): ${result.typingFocus ? 'an' : 'aus'}.`,
     `„Demnächst fällig“ auf der Startseite eines Arbeitsbereichs: ${result.overviewUpcoming ? 'an' : 'aus'}.`,
+    `Startseite eines Arbeitsbereichs (overviewLayout): ${describeOverviewLayout(result.overviewLayout)}.`,
     `Logo öffnet: ${
       result.homeWorkspaceId === null
         ? 'den zuletzt genutzten Arbeitsbereich (homeWorkspaceId null)'
@@ -170,6 +196,8 @@ export const userPreferencesTool: AnyToolDefinition = defineTool({
     'in welcher Akzentfarbe sie zeichnet (accent amber, red, violet oder blue), ' +
     'ob beim Schreiben der Fokus-Modus die Bedienelemente ausblendet (typingFocus), ' +
     'ob die Startseite eines Arbeitsbereichs „Demnächst fällig“ zeigt (overviewUpcoming), ' +
+    'wie die Startseite eines Arbeitsbereichs angeordnet ist (overviewLayout: Breite, ' +
+    'Reihenfolge, Größe und Sichtbarkeit ihrer Bereiche, gleich für alle Arbeitsbereiche), ' +
     'welchen Arbeitsbereich das Logo öffnet (homeWorkspaceId, null heißt den zuletzt genutzten), ' +
     'und die Rechtschreibprüfung des Browsers (spellcheck true ' +
     'oder false, spellcheckLanguage ein Sprachkürzel oder null für die Sprache der ' +
@@ -263,7 +291,18 @@ export const userPreferencesSetTool: AnyToolDefinition = defineTool({
     'stehen. overviewUpcoming: true (Standard) zeigt auf der Startseite jedes ' +
     'Arbeitsbereichs „Demnächst fällig“, die Zeilen aus Kalender-Ansichten mit einem Datum in ' +
     'den nächsten sieben Tagen (lesbar über exo_workspace_overview); false blendet den ' +
-    'Bereich aus und spart die Abfrage. homeWorkspaceId: die Id eines Arbeitsbereichs, in dem ' +
+    'Bereich aus und spart die Abfrage. overviewLayout: wie diese Person die Startseite ' +
+    'eines Arbeitsbereichs anordnet, eine Anordnung für alle Arbeitsbereiche. Bereiche ' +
+    '(block): recent (Weitermachen), upcoming (Demnächst fällig), chats (Letzte Chats), ' +
+    'attention (Offene Enden), databases (Datenbanken), sections (Bereiche). width: narrow ' +
+    '(Standard), wide oder full, wie bei Seiten. blocks: Liste von {block, size, hidden}; ' +
+    'size small (ein Drittel der Zeile), medium (die Hälfte), large (zwei Drittel) oder full ' +
+    '(die ganze Zeile), ein Bereich allein in seiner Zeile wird breiter, auf dem Handy ist ' +
+    'alles einspaltig; hidden true blendet aus. Nur die genannten Bereiche und Felder ' +
+    'ändern sich, blocks verschiebt nichts. order: Liste von Bereichen, die genannten ' +
+    'kommen in dieser Reihenfolge nach vorn, der Rest folgt in seiner bisherigen. hidden von ' +
+    'upcoming ist dasselbe wie overviewUpcoming false. overviewLayout null setzt alles auf ' +
+    'den Standard zurück, „Demnächst fällig“ eingeschlossen. homeWorkspaceId: die Id eines Arbeitsbereichs, in dem ' +
     'dieses Konto Mitglied ist (exo_list_workspaces nennt sie); das Logo oben links und der ' +
     'Einstieg /arbeitsbereich öffnen dann auf jedem Gerät dessen Startseite. null (Standard) ' +
     'öffnet den Arbeitsbereich, in dem dieser Browser zuletzt war. Ein fremder oder unbekannter ' +

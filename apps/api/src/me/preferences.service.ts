@@ -3,14 +3,17 @@ import { Inject, Injectable } from '@nestjs/common';
 import {
   type AccentColour,
   type ActiveBlockMarkerSpan,
+  applyOverviewLayoutPatch,
   type ChatScrollMode,
   type CodeLineNumbers,
   isLocale,
   isSpellcheckLanguage,
   isUsableTimeZone,
   type MotionLevel,
+  normalizeOverviewLayout,
   type OutlinePinnedMode,
   type OutlineTransparency,
+  type OverviewLayout,
   type TimeFormat,
   type UpdateUserPreferencesRequest,
   type UserPreferences,
@@ -23,6 +26,7 @@ import {
   type MotionLevel as StoredMotionLevel,
   type OutlinePinnedMode as StoredOutlinePinnedMode,
   type OutlineTransparency as StoredOutlineTransparency,
+  Prisma,
   type PrismaClient,
   type TimeFormat as StoredTimeFormat,
 } from '@exocortex/database';
@@ -186,6 +190,7 @@ export class PreferencesService {
         accent: true,
         typingFocus: true,
         overviewUpcoming: true,
+        overviewLayout: true,
         homeWorkspaceId: true,
         timeFormat: true,
         timeZone: true,
@@ -212,6 +217,10 @@ export class PreferencesService {
       accent: ACCENT_FROM_ROW[user.accent],
       typingFocus: user.typingFocus,
       overviewUpcoming: user.overviewUpcoming,
+      overviewLayout: withUpcoming(
+        normalizeOverviewLayout(user.overviewLayout),
+        user.overviewUpcoming,
+      ),
       homeWorkspaceId:
         user.homeWorkspaceId !== null && (await this.reachesWorkspace(userId, user.homeWorkspaceId))
           ? user.homeWorkspaceId
@@ -230,10 +239,12 @@ export class PreferencesService {
   /** Only what the request names changes; a field left out stays as it is. */
   async update(userId: string, body: UpdateUserPreferencesRequest): Promise<UserPreferences> {
     await this.assertChoices(userId, body);
+    const layout = await this.layoutChange(userId, body);
     await this.prisma.user.update({
       where: { id: userId },
       data: {
         ...storedChoices(body),
+        ...layout,
         ...(body.locale === undefined ? {} : { locale: body.locale }),
         ...(body.outlineDodge === undefined ? {} : { outlineDodge: body.outlineDodge }),
         ...(body.outlineHoverExpand === undefined
@@ -260,6 +271,44 @@ export class PreferencesService {
       },
     });
     return this.get(userId);
+  }
+
+  /**
+   * The start page's arrangement (issue #375). `null` is the default again,
+   * with "Demnächst fällig" back on; a change is applied to what is stored.
+   * The `hidden` of `upcoming` is written to `overviewUpcoming` rather than
+   * into the layout, so the switch in the appearance settings and the one on
+   * the start page are the same switch. An explicit `overviewUpcoming` in the
+   * same request wins, because it comes after this in the update.
+   */
+  private async layoutChange(
+    userId: string,
+    body: UpdateUserPreferencesRequest,
+  ): Promise<Prisma.UserUpdateInput> {
+    if (body.overviewLayout === undefined) return {};
+    if (body.overviewLayout === null) {
+      return { overviewLayout: Prisma.DbNull, overviewUpcoming: true };
+    }
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { overviewLayout: true, overviewUpcoming: true },
+    });
+    if (user === null)
+      throw AppError.unauthenticated('Session references a user that no longer exists');
+    const next = applyOverviewLayoutPatch(
+      withUpcoming(normalizeOverviewLayout(user.overviewLayout), user.overviewUpcoming),
+      body.overviewLayout,
+    );
+    const upcomingHidden = next.blocks.find((entry) => entry.block === 'upcoming')?.hidden ?? false;
+    return {
+      overviewLayout: {
+        width: next.width,
+        blocks: next.blocks.map((entry) =>
+          entry.block === 'upcoming' ? { ...entry, hidden: false } : entry,
+        ),
+      },
+      overviewUpcoming: !upcomingHidden,
+    };
   }
 
   /**
@@ -321,4 +370,14 @@ export class PreferencesService {
       );
     }
   }
+}
+
+/** The layout as read: `upcoming` is hidden exactly when the account switched it off. */
+function withUpcoming(layout: OverviewLayout, overviewUpcoming: boolean): OverviewLayout {
+  return {
+    width: layout.width,
+    blocks: layout.blocks.map((entry) =>
+      entry.block === 'upcoming' ? { ...entry, hidden: !overviewUpcoming } : entry,
+    ),
+  };
 }

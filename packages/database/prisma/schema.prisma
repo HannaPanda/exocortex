@@ -114,6 +114,12 @@ model User {
   /// rows of its calendar views over the next days (issue #353). On by
   /// default; the overview skips the query entirely when it is off.
   overviewUpcoming       Boolean               @default(true)
+  /// How this person arranges a workspace's start page (issue #375): the
+  /// order, size and visibility of its blocks and the page's width, one
+  /// arrangement for every workspace. Null means never changed, which reads
+  /// as the default. Whether "Demnächst fällig" shows stays in
+  /// `overviewUpcoming`, so there is one switch for it.
+  overviewLayout         Json?
   /// Which workspace the logo and `/arbeitsbereich` open (issue #369). Null
   /// means the one this browser was in last (issue #307). A plain id rather
   /// than a relation: a workspace left, archived or deleted since is answered

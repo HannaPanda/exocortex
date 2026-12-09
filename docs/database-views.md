@@ -204,7 +204,10 @@ so a view's saved filters do not apply there; a row two calendars plot on two
 columns appears once, at its earlier date. An all-day value is read as a UTC
 calendar date in the browser (`components/shell/upcoming-day.ts`), like
 everywhere else. The account preference `overviewUpcoming` (default on,
-`exo_me_preferences_set`) hides it, and the API then skips the query.
+`exo_me_preferences_set`) hides it, and the API then skips the query. The
+start page's own arrangement (`overviewLayout`, issue #375) reads the hidden
+state of this block from the same preference, so hiding it there and here is
+one switch.
 
 ### Reminders on a date column (issue #372)
 

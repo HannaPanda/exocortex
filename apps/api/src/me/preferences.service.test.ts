@@ -22,6 +22,7 @@ const ROW = {
   accent: 'AMBER',
   typingFocus: false,
   overviewUpcoming: true,
+  overviewLayout: null as unknown,
   homeWorkspaceId: null as string | null,
   timeFormat: 'AUTO',
   timeZone: null as string | null,
@@ -38,7 +39,7 @@ function service(enabled: readonly string[], memberOf: readonly string[] = []) {
   const prisma = {
     user: {
       findUnique: async () => row,
-      update: async ({ data }: { data: Partial<typeof ROW> }) => {
+      update: async ({ data }: { data: Partial<typeof ROW> & Record<string, unknown> }) => {
         writes.push(data);
         Object.assign(row, data);
         return row;
@@ -177,5 +178,70 @@ describe('PreferencesService time zone (issue #328)', () => {
     const { preferences } = service([]);
     await preferences.update('user-1', { timeZone: 'Mars/Olympus_Mons' });
     expect((await preferences.get('user-1')).timeZone).toBeNull();
+  });
+});
+
+describe('PreferencesService start page layout (issue #375)', () => {
+  it('reads the default for an account that never arranged anything', async () => {
+    const { preferences } = service([]);
+    const result = await preferences.get('user');
+    expect(result.overviewLayout.width).toBe('narrow');
+    expect(result.overviewLayout.blocks.map((entry) => entry.block)).toEqual([
+      'recent',
+      'upcoming',
+      'chats',
+      'attention',
+      'databases',
+      'sections',
+    ]);
+  });
+
+  it('moves, resizes and widens without restating the rest', async () => {
+    const { preferences } = service([]);
+    const result = await preferences.update('user', {
+      overviewLayout: {
+        width: 'wide',
+        order: ['sections'],
+        blocks: [{ block: 'chats', size: 'full' }],
+      },
+    });
+    expect(result.overviewLayout.width).toBe('wide');
+    expect(result.overviewLayout.blocks[0]).toEqual({
+      block: 'sections',
+      size: 'full',
+      hidden: false,
+    });
+    expect(result.overviewLayout.blocks.find((entry) => entry.block === 'chats')?.size).toBe(
+      'full',
+    );
+    expect(result.overviewLayout.blocks).toHaveLength(6);
+  });
+
+  it('keeps one switch for "Demnächst fällig"', async () => {
+    const { preferences, writes } = service([]);
+    const hidden = await preferences.update('user', {
+      overviewLayout: { blocks: [{ block: 'upcoming', hidden: true }] },
+    });
+    expect(hidden.overviewUpcoming).toBe(false);
+    expect(hidden.overviewLayout.blocks.find((entry) => entry.block === 'upcoming')?.hidden).toBe(
+      true,
+    );
+    const stored = writes.at(-1) as { overviewLayout: { blocks: { hidden: boolean }[] } };
+    expect(stored.overviewLayout.blocks.every((entry) => !entry.hidden)).toBe(true);
+
+    const shown = await preferences.update('user', { overviewUpcoming: true });
+    expect(shown.overviewLayout.blocks.find((entry) => entry.block === 'upcoming')?.hidden).toBe(
+      false,
+    );
+  });
+
+  it('goes back to the default on null, the upcoming block included', async () => {
+    const { preferences, writes } = service([]);
+    await preferences.update('user', {
+      overviewLayout: { width: 'full', blocks: [{ block: 'upcoming', hidden: true }] },
+    });
+    const reset = await preferences.update('user', { overviewLayout: null });
+    expect(writes.at(-1)).toMatchObject({ overviewUpcoming: true });
+    expect(reset.overviewUpcoming).toBe(true);
   });
 });
