@@ -128,6 +128,15 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     shortcuts: ['Strg+K, dann „Fokus-Modus“'],
   }),
   defineFeature({
+    id: 'logo-oeffnet-arbeitsbereich',
+    area: 'hilfe',
+    since: '2026-12-09',
+    references: ['#369', '#307'],
+    ui: { path: '/arbeitsbereich?einstellungen=appearance' },
+    shortcuts: ['Strg+K, dann „Logo“'],
+    // The preference tools belong to `sprache-waehlen`; the words name them.
+  }),
+  defineFeature({
     id: 'eigene-zeitzone',
     area: 'hilfe',
     since: '2026-12-02',

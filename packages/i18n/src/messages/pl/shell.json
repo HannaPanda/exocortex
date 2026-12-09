@@ -445,7 +445,7 @@
       },
       "appearance": {
         "label": "Dostosuj wygląd",
-        "keywords": "wygląd motyw animacje animacja ruch przejścia zredukowany ruch spokojny cichy efekty pokaż ukryj fokus tryb skupienia bez rozpraszania pisanie strona główna nadchodzące terminy"
+        "keywords": "wygląd motyw animacje animacja ruch przejścia ograniczony ruch spokojny efekty pojawianie zanikanie skupienie tryb skupienia bez rozpraszania pisanie strona główna wkrótce termin terminy logo domyślny obszar roboczy domyślny obszar roboczy dom otwieranie"
       },
       "chat": {
         "label": "Ustawienia czatu AI",

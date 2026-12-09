@@ -16288,6 +16288,26 @@
       "source": "b2741debca3c3439",
       "output": "008ddb39ecdb26e0"
     },
+    "features.logo-oeffnet-arbeitsbereich.details.p1": {
+      "source": "2ead166fdfc3d404",
+      "output": "21b4ddcf3eb903aa"
+    },
+    "features.logo-oeffnet-arbeitsbereich.details.p2": {
+      "source": "89d5a5091084092c",
+      "output": "ef293242a838d7bb"
+    },
+    "features.logo-oeffnet-arbeitsbereich.summary": {
+      "source": "2f552e14afdb472d",
+      "output": "7233a2b6371ebb0d"
+    },
+    "features.logo-oeffnet-arbeitsbereich.title": {
+      "source": "95f8e2d435b56e4c",
+      "output": "71309c877cafca49"
+    },
+    "features.logo-oeffnet-arbeitsbereich.where": {
+      "source": "6d2a38aec35a8579",
+      "output": "be91d05796ec12e9"
+    },
     "features.markierung-an-ki.details.p1": {
       "source": "4a5096731bcdf8d1",
       "output": "54a9e78391523c0f"
@@ -21087,6 +21107,22 @@
     "settings.appearance.focusLabel": {
       "source": "b7edb5f03c65c79d",
       "output": "af05e76b000e2fd3"
+    },
+    "settings.appearance.homeChosenHint": {
+      "source": "0224d01947b7b595",
+      "output": "af0d90686dddd418"
+    },
+    "settings.appearance.homeLabel": {
+      "source": "6233d690dc9550f1",
+      "output": "3b468ef39d6d06d7"
+    },
+    "settings.appearance.homeLastUsed": {
+      "source": "c8e313bf0d0ce4db",
+      "output": "fd671633a068d384"
+    },
+    "settings.appearance.homeLastUsedHint": {
+      "source": "0abfe9fea3493c72",
+      "output": "cb327d4d5790ce44"
     },
     "settings.appearance.loadError": {
       "source": "225fbaf819beb633",
@@ -26077,8 +26113,8 @@
       "output": "592fa572a4edc20d"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "b7f7e9bce6f6ee41",
-      "output": "9445250a9a6732dc"
+      "source": "b134402b06aeea25",
+      "output": "7dc475f6c6239775"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -45674,6 +45710,26 @@
       "source": "b2741debca3c3439",
       "output": "e7ccdb1c46ff8b16"
     },
+    "features.logo-oeffnet-arbeitsbereich.details.p1": {
+      "source": "2ead166fdfc3d404",
+      "output": "b4f43f6d36d0c3ae"
+    },
+    "features.logo-oeffnet-arbeitsbereich.details.p2": {
+      "source": "89d5a5091084092c",
+      "output": "b580633f8dc811a6"
+    },
+    "features.logo-oeffnet-arbeitsbereich.summary": {
+      "source": "2f552e14afdb472d",
+      "output": "01ad523914211f97"
+    },
+    "features.logo-oeffnet-arbeitsbereich.title": {
+      "source": "95f8e2d435b56e4c",
+      "output": "64ee2da9c5a5565b"
+    },
+    "features.logo-oeffnet-arbeitsbereich.where": {
+      "source": "6d2a38aec35a8579",
+      "output": "44ede8e7d86e5dcb"
+    },
     "features.markierung-an-ki.details.p1": {
       "source": "4a5096731bcdf8d1",
       "output": "a6b92990a90a63b8"
@@ -50473,6 +50529,22 @@
     "settings.appearance.focusLabel": {
       "source": "b7edb5f03c65c79d",
       "output": "16a6f7f9d502e183"
+    },
+    "settings.appearance.homeChosenHint": {
+      "source": "0224d01947b7b595",
+      "output": "31762a1d6d6750e5"
+    },
+    "settings.appearance.homeLabel": {
+      "source": "6233d690dc9550f1",
+      "output": "ed5b6ae201b38da2"
+    },
+    "settings.appearance.homeLastUsed": {
+      "source": "c8e313bf0d0ce4db",
+      "output": "cd29c923cc8c7429"
+    },
+    "settings.appearance.homeLastUsedHint": {
+      "source": "0abfe9fea3493c72",
+      "output": "8d03de27d6be79a1"
     },
     "settings.appearance.loadError": {
       "source": "225fbaf819beb633",
@@ -55463,8 +55535,8 @@
       "output": "e70f16b9741043a9"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "b7f7e9bce6f6ee41",
-      "output": "b377919fd1fda3a4"
+      "source": "b134402b06aeea25",
+      "output": "b7cde44074a0cb7c"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -75060,6 +75132,26 @@
       "source": "b2741debca3c3439",
       "output": "8fa31673457e1e3d"
     },
+    "features.logo-oeffnet-arbeitsbereich.details.p1": {
+      "source": "2ead166fdfc3d404",
+      "output": "678f4308ffafe47a"
+    },
+    "features.logo-oeffnet-arbeitsbereich.details.p2": {
+      "source": "89d5a5091084092c",
+      "output": "08f4077c7c7e03f4"
+    },
+    "features.logo-oeffnet-arbeitsbereich.summary": {
+      "source": "2f552e14afdb472d",
+      "output": "aa37825faec8bf07"
+    },
+    "features.logo-oeffnet-arbeitsbereich.title": {
+      "source": "95f8e2d435b56e4c",
+      "output": "29ba1aeafcde0d18"
+    },
+    "features.logo-oeffnet-arbeitsbereich.where": {
+      "source": "6d2a38aec35a8579",
+      "output": "dbcce47b8399616c"
+    },
     "features.markierung-an-ki.details.p1": {
       "source": "4a5096731bcdf8d1",
       "output": "7e28175f9d55fef1"
@@ -79859,6 +79951,22 @@
     "settings.appearance.focusLabel": {
       "source": "b7edb5f03c65c79d",
       "output": "6dfd49a7131a655c"
+    },
+    "settings.appearance.homeChosenHint": {
+      "source": "0224d01947b7b595",
+      "output": "f4070f91eb3754c3"
+    },
+    "settings.appearance.homeLabel": {
+      "source": "6233d690dc9550f1",
+      "output": "bf6d03696c412733"
+    },
+    "settings.appearance.homeLastUsed": {
+      "source": "c8e313bf0d0ce4db",
+      "output": "3172538683bf31ca"
+    },
+    "settings.appearance.homeLastUsedHint": {
+      "source": "0abfe9fea3493c72",
+      "output": "35106ac73e841d03"
     },
     "settings.appearance.loadError": {
       "source": "225fbaf819beb633",
@@ -84849,8 +84957,8 @@
       "output": "2434dc8fd4ae53e7"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "b7f7e9bce6f6ee41",
-      "output": "b24b22fc1edc29d5"
+      "source": "b134402b06aeea25",
+      "output": "52eefeb86849d9a1"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -104446,6 +104554,26 @@
       "source": "b2741debca3c3439",
       "output": "6a7d826f5ed260b1"
     },
+    "features.logo-oeffnet-arbeitsbereich.details.p1": {
+      "source": "2ead166fdfc3d404",
+      "output": "4e270ceb1cc86a53"
+    },
+    "features.logo-oeffnet-arbeitsbereich.details.p2": {
+      "source": "89d5a5091084092c",
+      "output": "4d864ee5ecb04369"
+    },
+    "features.logo-oeffnet-arbeitsbereich.summary": {
+      "source": "2f552e14afdb472d",
+      "output": "c72a97182ac53119"
+    },
+    "features.logo-oeffnet-arbeitsbereich.title": {
+      "source": "95f8e2d435b56e4c",
+      "output": "d9a45882dfdee056"
+    },
+    "features.logo-oeffnet-arbeitsbereich.where": {
+      "source": "6d2a38aec35a8579",
+      "output": "33def045ebfed72f"
+    },
     "features.markierung-an-ki.details.p1": {
       "source": "4a5096731bcdf8d1",
       "output": "5e80961a632135bb"
@@ -109245,6 +109373,22 @@
     "settings.appearance.focusLabel": {
       "source": "b7edb5f03c65c79d",
       "output": "23897d1731550e48"
+    },
+    "settings.appearance.homeChosenHint": {
+      "source": "0224d01947b7b595",
+      "output": "9578208515ac5568"
+    },
+    "settings.appearance.homeLabel": {
+      "source": "6233d690dc9550f1",
+      "output": "725408265938a773"
+    },
+    "settings.appearance.homeLastUsed": {
+      "source": "c8e313bf0d0ce4db",
+      "output": "bb56313a8a3703b0"
+    },
+    "settings.appearance.homeLastUsedHint": {
+      "source": "0abfe9fea3493c72",
+      "output": "dab1475fb0460c25"
     },
     "settings.appearance.loadError": {
       "source": "225fbaf819beb633",
@@ -114235,8 +114379,8 @@
       "output": "5091e364318e5e1c"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "b7f7e9bce6f6ee41",
-      "output": "9e73f28c9aa2b734"
+      "source": "b134402b06aeea25",
+      "output": "b557659e685a191f"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -133832,6 +133976,26 @@
       "source": "b2741debca3c3439",
       "output": "1b5b25ace1cde52c"
     },
+    "features.logo-oeffnet-arbeitsbereich.details.p1": {
+      "source": "2ead166fdfc3d404",
+      "output": "75b2d7212ac53702"
+    },
+    "features.logo-oeffnet-arbeitsbereich.details.p2": {
+      "source": "89d5a5091084092c",
+      "output": "916dfd5eea93322b"
+    },
+    "features.logo-oeffnet-arbeitsbereich.summary": {
+      "source": "2f552e14afdb472d",
+      "output": "ff67d9c3e1c3f2e3"
+    },
+    "features.logo-oeffnet-arbeitsbereich.title": {
+      "source": "95f8e2d435b56e4c",
+      "output": "cd693cd4345b25b6"
+    },
+    "features.logo-oeffnet-arbeitsbereich.where": {
+      "source": "6d2a38aec35a8579",
+      "output": "516bf706cbcfb7c1"
+    },
     "features.markierung-an-ki.details.p1": {
       "source": "4a5096731bcdf8d1",
       "output": "694a5c26d56c871f"
@@ -138631,6 +138795,22 @@
     "settings.appearance.focusLabel": {
       "source": "b7edb5f03c65c79d",
       "output": "633a0f49c0b489ad"
+    },
+    "settings.appearance.homeChosenHint": {
+      "source": "0224d01947b7b595",
+      "output": "6c16c507c5666cd0"
+    },
+    "settings.appearance.homeLabel": {
+      "source": "6233d690dc9550f1",
+      "output": "d2f64f6678c5f01a"
+    },
+    "settings.appearance.homeLastUsed": {
+      "source": "c8e313bf0d0ce4db",
+      "output": "c6833a49087bb1fe"
+    },
+    "settings.appearance.homeLastUsedHint": {
+      "source": "0abfe9fea3493c72",
+      "output": "2d1e8b56d2ccaf62"
     },
     "settings.appearance.loadError": {
       "source": "225fbaf819beb633",
@@ -143621,8 +143801,8 @@
       "output": "a14505d655d3da55"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "b7f7e9bce6f6ee41",
-      "output": "0f4180699b808aca"
+      "source": "b134402b06aeea25",
+      "output": "2175d2a6e6572b77"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -163218,6 +163398,26 @@
       "source": "b2741debca3c3439",
       "output": "c614bbccb7720403"
     },
+    "features.logo-oeffnet-arbeitsbereich.details.p1": {
+      "source": "2ead166fdfc3d404",
+      "output": "cc9e471c142647b3"
+    },
+    "features.logo-oeffnet-arbeitsbereich.details.p2": {
+      "source": "89d5a5091084092c",
+      "output": "7e3bd2f411d7f78d"
+    },
+    "features.logo-oeffnet-arbeitsbereich.summary": {
+      "source": "2f552e14afdb472d",
+      "output": "42944364b251a1e3"
+    },
+    "features.logo-oeffnet-arbeitsbereich.title": {
+      "source": "95f8e2d435b56e4c",
+      "output": "862a3cd62a2a8cad"
+    },
+    "features.logo-oeffnet-arbeitsbereich.where": {
+      "source": "6d2a38aec35a8579",
+      "output": "b9ac04946a3da1d4"
+    },
     "features.markierung-an-ki.details.p1": {
       "source": "4a5096731bcdf8d1",
       "output": "804912a18f87bdf3"
@@ -168017,6 +168217,22 @@
     "settings.appearance.focusLabel": {
       "source": "b7edb5f03c65c79d",
       "output": "995173da180eb7e3"
+    },
+    "settings.appearance.homeChosenHint": {
+      "source": "0224d01947b7b595",
+      "output": "deeb83a91f795f93"
+    },
+    "settings.appearance.homeLabel": {
+      "source": "6233d690dc9550f1",
+      "output": "b493608962129454"
+    },
+    "settings.appearance.homeLastUsed": {
+      "source": "c8e313bf0d0ce4db",
+      "output": "e9a272230bc2e5a8"
+    },
+    "settings.appearance.homeLastUsedHint": {
+      "source": "0abfe9fea3493c72",
+      "output": "8e0806f6eaefd669"
     },
     "settings.appearance.loadError": {
       "source": "225fbaf819beb633",
@@ -173007,8 +173223,8 @@
       "output": "3dd7b88e5200cfbc"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "b7f7e9bce6f6ee41",
-      "output": "8f8953976ae8f108"
+      "source": "b134402b06aeea25",
+      "output": "d495aa73682fb860"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -192604,6 +192820,26 @@
       "source": "b2741debca3c3439",
       "output": "b49027fb11b588f8"
     },
+    "features.logo-oeffnet-arbeitsbereich.details.p1": {
+      "source": "2ead166fdfc3d404",
+      "output": "169584cf5385a8c3"
+    },
+    "features.logo-oeffnet-arbeitsbereich.details.p2": {
+      "source": "89d5a5091084092c",
+      "output": "65d51e08c028e96f"
+    },
+    "features.logo-oeffnet-arbeitsbereich.summary": {
+      "source": "2f552e14afdb472d",
+      "output": "de2e23b99bd57f2c"
+    },
+    "features.logo-oeffnet-arbeitsbereich.title": {
+      "source": "95f8e2d435b56e4c",
+      "output": "eb7006b6303e5600"
+    },
+    "features.logo-oeffnet-arbeitsbereich.where": {
+      "source": "6d2a38aec35a8579",
+      "output": "7d0cfbbd88909efd"
+    },
     "features.markierung-an-ki.details.p1": {
       "source": "4a5096731bcdf8d1",
       "output": "34b6e4b6e480a844"
@@ -197403,6 +197639,22 @@
     "settings.appearance.focusLabel": {
       "source": "b7edb5f03c65c79d",
       "output": "804abccaea0a984c"
+    },
+    "settings.appearance.homeChosenHint": {
+      "source": "0224d01947b7b595",
+      "output": "6513d4fe377d6c5c"
+    },
+    "settings.appearance.homeLabel": {
+      "source": "6233d690dc9550f1",
+      "output": "f5569a5abb4fef99"
+    },
+    "settings.appearance.homeLastUsed": {
+      "source": "c8e313bf0d0ce4db",
+      "output": "1c863c853ce15085"
+    },
+    "settings.appearance.homeLastUsedHint": {
+      "source": "0abfe9fea3493c72",
+      "output": "6a868a6d4b7744e1"
     },
     "settings.appearance.loadError": {
       "source": "225fbaf819beb633",
@@ -202393,8 +202645,8 @@
       "output": "0a8a9ff9b9a20ecd"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "b7f7e9bce6f6ee41",
-      "output": "a1c440ea3bcf7343"
+      "source": "b134402b06aeea25",
+      "output": "4c4dd08ae3a26df1"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",

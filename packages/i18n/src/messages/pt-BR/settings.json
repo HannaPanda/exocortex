@@ -185,6 +185,10 @@
     "focusLabel": "Ocultar elementos de controle ao escrever",
     "focusHint": "Assim que você digita em uma página, a navegação, o cabeçalho e a área de contexto desaparecem suavemente; ao mover o mouse um pouco, eles voltam devagar. Um leve sobressalto da mão não basta para isso. Nada sai do lugar, a sua linha continua onde está.",
     "startHeading": "Página inicial",
+    "homeLabel": "O logotipo abre",
+    "homeLastUsed": "O último espaço de trabalho usado",
+    "homeLastUsedHint": "O logotipo no canto superior esquerdo leva à página inicial do espaço de trabalho em que você está agora e, fora de um espaço de trabalho, àquele em que este navegador esteve pela última vez.",
+    "homeChosenHint": "O logotipo no canto superior esquerdo leva à página inicial de “{name}” em qualquer dispositivo, mesmo que você esteja em outro espaço de trabalho. Se sair dele, o último usado volta a valer.",
     "upcomingLabel": "Mostrar “Em breve”",
     "upcomingHint": "A página inicial de um espaço de trabalho lista entradas de visualizações de calendário cuja data esteja nos próximos sete dias. Se não houver nada agendado em nenhuma visualização de calendário, essa seção simplesmente não aparece."
   },

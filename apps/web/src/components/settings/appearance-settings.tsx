@@ -19,12 +19,17 @@ import {
   Switch,
 } from '@exocortex/ui';
 
+import { useHomeWorkspacePreference } from '@/lib/api/home-workspace-preference';
 import {
   useMotionPreference,
   useOverviewUpcomingPreference,
   useTypingFocusPreference,
   useUserPreferences,
 } from '@/lib/api/preferences-queries';
+import { useWorkspaces } from '@/lib/api/workspace-queries';
+
+/** The select's value for "no workspace chosen", which a workspace id never is. */
+const LAST_USED = 'last-used';
 
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
@@ -52,7 +57,7 @@ function isMotionLevel(value: unknown): value is MotionLevel {
  * how much it moves, and whether the chrome steps back while one writes (the
  * focus mode). A select like the editor's, with the chosen level
  * explained underneath, whether the start page shows what is due soon
- * (issue #353), and a line saying so when the operating system has
+ * (issue #353), which workspace the logo opens (issue #369), and a line saying so when the operating system has
  * asked for reduced motion, because then this choice has no effect and a
  * person trying "mehr" would otherwise wonder why nothing changes.
  */
@@ -62,6 +67,8 @@ export function AppearanceSettings() {
   const motion = useMotionPreference();
   const typingFocus = useTypingFocusPreference();
   const upcoming = useOverviewUpcomingPreference();
+  const home = useHomeWorkspacePreference();
+  const workspaces = useWorkspaces();
   const systemReduced = useSystemReducedMotion();
   const [failed, setFailed] = React.useState(false);
 
@@ -73,6 +80,10 @@ export function AppearanceSettings() {
       : motion.level === 'subtle'
         ? t('motionSubtleHint')
         : t('motionMoreHint');
+  const homeName =
+    home.workspaceId === null
+      ? null
+      : (workspaces.data?.find((workspace) => workspace.id === home.workspaceId)?.name ?? null);
 
   return (
     <div className="flex flex-col gap-6">
@@ -159,6 +170,41 @@ export function AppearanceSettings() {
             <SectionRule as="h2" id="appearance-start-heading">
               {t('startHeading')}
             </SectionRule>
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="home-workspace">{t('homeLabel')}</Label>
+              <Select
+                value={home.workspaceId ?? LAST_USED}
+                onValueChange={(value) => {
+                  if (typeof value !== 'string') return;
+                  setFailed(false);
+                  home.change(value === LAST_USED ? null : value, {
+                    onError: () => setFailed(true),
+                  });
+                }}
+              >
+                <SelectTrigger
+                  id="home-workspace"
+                  className="w-full sm:w-72"
+                  data-testid="home-workspace-setting"
+                  aria-describedby="home-workspace-hint"
+                >
+                  <SelectValue>{() => homeName ?? t('homeLastUsed')}</SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={LAST_USED}>{t('homeLastUsed')}</SelectItem>
+                  {(workspaces.data ?? []).map((workspace) => (
+                    <SelectItem key={workspace.id} value={workspace.id}>
+                      {workspace.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p id="home-workspace-hint" className="max-w-measure text-xs text-muted-foreground">
+                {homeName === null
+                  ? t('homeLastUsedHint')
+                  : t('homeChosenHint', { name: homeName })}
+              </p>
+            </div>
             <div className="flex items-start gap-3">
               <Switch
                 id="overview-upcoming"

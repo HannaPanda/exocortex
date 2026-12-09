@@ -1844,5 +1844,14 @@
       "p3": "Cada resposta é uma pequena chamada de IA na chave do espaço de trabalho e aparece na visão geral de uso como as outras sugestões. „Continuar no chat” abre o chat de IA com a mesma pergunta, permitindo continuar com todas as ferramentas."
     },
     "where": "Busca expandida (Strg+K, digitar palavras, „abrir na busca expandida”), opção „Resposta rápida da IA” acima dos resultados."
+  },
+  "logo-oeffnet-arbeitsbereich": {
+    "title": "Escolher qual espaço de trabalho o logo abre",
+    "summary": "O logo no canto superior esquerdo abre a página inicial do último espaço de trabalho usado. Em Configurações, Aparência, você pode escolher um espaço de trabalho fixo que valerá para qualquer dispositivo.",
+    "details": {
+      "p1": "Com um espaço de trabalho escolhido, o logo sempre levará à página inicial dele, mesmo que você esteja trabalhando em outro. O mesmo vale para a entrada inicial após o login.",
+      "p2": "Se você sair do espaço de trabalho escolhido ou se ele for arquivado, o logo voltará automaticamente para o último usado. Os agentes leem e definem essa escolha com exo_me_preferences e exo_me_preferences_set (homeWorkspaceId)."
+    },
+    "where": "Configurações, Aparência, seção Página inicial. Também pode ser encontrado via Strg + K buscando por „Logo“."
   }
 }

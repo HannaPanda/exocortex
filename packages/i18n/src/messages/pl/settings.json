@@ -185,6 +185,10 @@
     "focusLabel": "Ukrywaj elementy sterujące podczas pisania",
     "focusHint": "Gdy zaczniesz pisać na stronie, nawigacja, pasek górny i panel kontekstowy płynnie znikną; gdy przesuniesz mysz kawałek dalej, powoli powrócą. Krótkie drgnięcie dłoni nie wystarczy. Nic się przy tym nie przesuwa – twój wiersz pozostaje tam, gdzie jest.",
     "startHeading": "Strona startowa",
+    "homeLabel": "Logo otwiera",
+    "homeLastUsed": "Ostatnio używany obszar roboczy",
+    "homeLastUsedHint": "Logo w lewym górnym rogu prowadzi do strony startowej obszaru roboczego, w którym się znajdujesz, a poza obszarem roboczym do tego, w którym ta przeglądarka była ostatnio.",
+    "homeChosenHint": "Logo w lewym górnym rogu prowadzi na każdym urządzeniu do strony startowej obszaru „{name}”, nawet jeśli jesteś akurat w innym obszarze roboczym. Po jego opuszczeniu znów obowiązuje ostatnio używany.",
     "upcomingLabel": "Pokaż „Wkrótce upływające”",
     "upcomingHint": "Strona startowa obszaru roboczego wyświetla wpisy z widoków kalendarza, których data przypada w ciągu najbliższych siedmiu dni. Jeśli w żadnym widoku kalendarza nic nie zaplanowano, sekcja i tak się nie pojawi."
   },

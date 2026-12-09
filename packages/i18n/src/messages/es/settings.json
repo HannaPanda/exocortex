@@ -185,6 +185,10 @@
     "focusLabel": "Ocultar controles al escribir",
     "focusHint": "En cuanto empieces a escribir en una página, la navegación, la cabecera y el panel de contexto se desvanecerán suavemente; si mueves el ratón un poco, reaparecerán poco a poco. Un simple temblor de la mano no basta para que vuelvan. Nada se desplaza durante el proceso, tu línea permanece justo donde está.",
     "startHeading": "Página de inicio",
+    "homeLabel": "El logotipo abre",
+    "homeLastUsed": "El último espacio de trabajo utilizado",
+    "homeLastUsedHint": "El logotipo arriba a la izquierda lleva a la página de inicio del espacio de trabajo en el que te encuentras y, fuera de un espacio de trabajo, al último en el que estuvo este navegador.",
+    "homeChosenHint": "El logotipo arriba a la izquierda lleva en cualquier dispositivo a la página de inicio de «{name}», incluso si estás en otro espacio de trabajo. Si lo abandonas, volverá a aplicarse el último utilizado.",
     "upcomingLabel": "Mostrar «Vence pronto»",
     "upcomingHint": "La página de inicio de un espacio de trabajo muestra elementos de las vistas de calendario cuya fecha esté dentro de los próximos siete días. Si no hay nada previsto en ninguna vista de calendario, esta sección no se mostrará."
   },

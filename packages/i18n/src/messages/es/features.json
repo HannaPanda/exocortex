@@ -1844,5 +1844,14 @@
       "p3": "Cada respuesta es una pequeña llamada de IA vinculada a la clave del espacio de trabajo y aparece en el resumen de uso como otras sugerencias. «Continuar en el chat» abre el chat de IA con la misma pregunta para seguir allí con todas las herramientas."
     },
     "where": "Búsqueda global (Strg+K, escribir palabras, «abrir en la búsqueda global»), interruptor «Respuesta rápida de IA» encima de los resultados."
+  },
+  "logo-oeffnet-arbeitsbereich": {
+    "title": "Elegir qué espacio de trabajo abre el logotipo",
+    "summary": "El logotipo arriba a la izquierda abre la página de inicio del último espacio de trabajo utilizado. En Ajustes, Apariencia puedes elegir en su lugar un espacio de trabajo fijo, que se aplicará en cualquier dispositivo.",
+    "details": {
+      "p1": "Al elegir un espacio de trabajo, el logotipo siempre te llevará a su página de inicio, incluso si estás trabajando en otro en ese momento. Lo mismo se aplica al iniciar sesión.",
+      "p2": "Si abandonas el espacio de trabajo elegido o este se archiva, el logotipo volverá a abrir automáticamente el último utilizado. Los agentes leen y configuran esta opción con exo_me_preferences y exo_me_preferences_set (homeWorkspaceId)."
+    },
+    "where": "Ajustes, Apariencia, sección Página de inicio. También se puede encontrar mediante Strg + K buscando «Logo»."
   }
 }

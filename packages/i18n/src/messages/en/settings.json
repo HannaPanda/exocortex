@@ -185,6 +185,10 @@
     "focusLabel": "Hide controls while writing",
     "focusHint": "As soon as you type into a page, the navigation, header, and context pane gently fade out; move your mouse a bit, and they slowly return. A quick twitch of your hand won’t trigger this. Nothing shifts in the process; your line stays right where it is.",
     "startHeading": "Home page",
+    "homeLabel": "The logo opens",
+    "homeLastUsed": "The most recently used workspace",
+    "homeLastUsedHint": "The logo in the top left takes you to the home page of the workspace you are currently in, and outside of a workspace to the one this browser was in last.",
+    "homeChosenHint": "The logo in the top left takes you to the home page of “{name}” on any device, even if you are currently in another workspace. If you leave it, the most recently used one applies again.",
     "upcomingLabel": "Show “Due soon”",
     "upcomingHint": "A workspace’s home page lists entries from calendar views whose date falls within the next seven days. If nothing is due in any calendar view, the section stays hidden anyway."
   },

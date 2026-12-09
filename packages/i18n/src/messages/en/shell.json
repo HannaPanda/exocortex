@@ -445,7 +445,7 @@
       },
       "appearance": {
         "label": "Configure appearance",
-        "keywords": "appearance look animations animation motion transitions reduced motion calm still effects show hide focus focus mode distraction-free typing home upcoming due dates events"
+        "keywords": "appearance look animations animation motion transitions reduced motion calm still effects fade in fade out focus focus mode distraction free typing home page upcoming due dates logo start workspace default workspace home open"
       },
       "chat": {
         "label": "AI chat settings",

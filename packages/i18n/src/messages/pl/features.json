@@ -1844,5 +1844,14 @@
       "p3": "Każda odpowiedź to małe wywołanie AI z użyciem klucza obszaru roboczego i pojawia się w przeglądzie użycia tak jak inne sugestie. „Kontynuuj pytanie na czacie” otwiera czat AI z tym samym pytaniem, gdzie możesz kontynuować z użyciem wszystkich narzędzi."
     },
     "where": "Wyszukiwanie zaawansowane (Strg+K, wpisz słowa, „otwórz w wyszukiwaniu zaawansowanym”), przełącznik „Krótka odpowiedź AI” nad wynikami."
+  },
+  "logo-oeffnet-arbeitsbereich": {
+    "title": "Wybór obszaru roboczego otwieranego przez logo",
+    "summary": "Logo w lewym górnym rogu otwiera stronę startową ostatnio używanego obszaru roboczego. W Ustawienia > Wygląd możesz wybrać stały obszar roboczy, który będzie obowiązywać na każdym urządzeniu.",
+    "details": {
+      "p1": "Po wybraniu obszaru roboczego logo zawsze prowadzi do jego strony startowej, nawet jeśli pracujesz akurat w innym. To samo dotyczy pierwszego widoku po zalogowaniu.",
+      "p2": "Jeśli opuścisz wybrany obszar roboczy lub zostanie on zarchiwizowany, logo automatycznie powróci do otwierania ostatnio używanego. Agenci odczytują i ustawiają ten wybór za pomocą exo_me_preferences i exo_me_preferences_set (homeWorkspaceId)."
+    },
+    "where": "Ustawienia, Wygląd, sekcja Strona startowa. Do znalezienia także przez Strg + K po wpisaniu „Logo”."
   }
 }

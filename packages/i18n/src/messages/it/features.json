@@ -1844,5 +1844,14 @@
       "p3": "Ogni risposta è una piccola chiamata all’IA effettuata con la chiave dell’area di lavoro e compare nel riepilogo dei consumi come gli altri suggerimenti. «Continua nella chat» apre la chat IA con la stessa domanda, dove puoi proseguire usando tutti gli strumenti."
     },
     "where": "Ricerca avanzata (Strg+K, digita le parole, «apri nella ricerca avanzata»), interruttore «Risposta rapida IA» sopra i risultati."
+  },
+  "logo-oeffnet-arbeitsbereich": {
+    "title": "Scegliere quale area di lavoro viene aperta dal logo",
+    "summary": "Il logo in alto a sinistra apre la pagina iniziale dell’ultima area di lavoro utilizzata. In Impostazioni, Aspetto puoi invece scegliere un’area di lavoro fissa, valida su ogni dispositivo.",
+    "details": {
+      "p1": "Selezionando un’area di lavoro specifica, il logo porterà sempre alla sua pagina iniziale, anche se stai lavorando in un’altra. Lo stesso vale per l’accesso iniziale dopo il login.",
+      "p2": "Se abbandoni l’area di lavoro selezionata o se questa viene archiviata, il logo torna automaticamente all’ultima utilizzata. Gli agenti leggono e impostano questa preferenza con exo_me_preferences ed exo_me_preferences_set (homeWorkspaceId)."
+    },
+    "where": "Impostazioni, Aspetto, sezione Pagina iniziale. Reperibile anche tramite Strg + K cercando «Logo»."
   }
 }

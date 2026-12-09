@@ -8,6 +8,7 @@ import * as React from 'react';
 import { Button, EmptyState, ErrorState, LoadingState } from '@exocortex/ui';
 
 import { settingsAddress, settingsRequestOf } from '@/components/settings-dialog/sections';
+import { useHomeWorkspacePreference } from '@/lib/api/home-workspace-preference';
 import { useCreateWorkspace, useWorkspaces } from '@/lib/api/workspace-queries';
 
 import { pickLandingWorkspace, rememberedWorkspace } from './last-workspace';
@@ -18,17 +19,19 @@ export function WorkspaceLanding() {
   const router = useRouter();
   const workspaces = useWorkspaces();
   const createWorkspace = useCreateWorkspace();
+  const home = useHomeWorkspacePreference();
   const search = useSearchParams();
   const request = settingsRequestOf(search);
   const carried = request.open ? (request.section ?? '') : null;
 
   React.useEffect(() => {
-    // The one this browser was in last, else the first in the person's own
-    // order (issue #307).
+    // The one the account chose for the logo (issue #369), else the one this
+    // browser was in last, else the first in the person's own order (issue
+    // #307). Waits for the preferences, or it would open the wrong one first.
     const first =
-      workspaces.data === undefined
+      workspaces.data === undefined || !home.loaded
         ? undefined
-        : pickLandingWorkspace(workspaces.data, rememberedWorkspace());
+        : pickLandingWorkspace(workspaces.data, rememberedWorkspace(), home.workspaceId);
     // The settings dialog rides along (issue #279): the old settings pages
     // send a browser here with `?einstellungen=…`, and it should open over
     // the workspace this lands in rather than be dropped on the way.
@@ -37,7 +40,7 @@ export function WorkspaceLanding() {
         settingsAddress({ pathname: `/arbeitsbereich/${first.id}`, search: '' }, carried),
       );
     }
-  }, [carried, router, workspaces.data]);
+  }, [carried, home.loaded, home.workspaceId, router, workspaces.data]);
 
   if (workspaces.isPending) return <LoadingState label={t('loading')} />;
   if (workspaces.isError) return <ErrorState onRetry={() => void workspaces.refetch()} />;

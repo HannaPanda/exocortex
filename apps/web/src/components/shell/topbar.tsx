@@ -15,6 +15,7 @@ import {
 } from '@exocortex/ui';
 
 import { AttentionButton } from '@/components/attention/attention-button';
+import { useHomeWorkspacePreference } from '@/lib/api/home-workspace-preference';
 import { useSessionQuery } from '@/lib/api/session-queries';
 
 import { ConnectionStatus } from './connection-status';
@@ -68,6 +69,13 @@ export function Topbar({
 }) {
   const t = useTranslations('shell.topbar');
   const session = useSessionQuery();
+  const home = useHomeWorkspacePreference();
+  const homeHref =
+    home.workspaceId !== null
+      ? `/arbeitsbereich/${home.workspaceId}`
+      : workspaceId === null
+        ? '/arbeitsbereich'
+        : `/arbeitsbereich/${workspaceId}`;
 
   return (
     <AppHeader data-testid="topbar" data-recede="">
@@ -93,10 +101,11 @@ export function Topbar({
       {/* A real link to the start page of the workspace this is (issue #307),
           so a middle click or Strg + click opens it in a new tab. Outside a
           workspace it goes to `/arbeitsbereich`, which opens the one this
-          browser was in last. The lockup's own text is not readable, so the
-          link carries the name. */}
+          browser was in last. A workspace the account chose for the logo
+          (issue #369) wins everywhere. The lockup's own text is not readable,
+          so the link carries the name. */}
       <Link
-        href={workspaceId === null ? '/arbeitsbereich' : `/arbeitsbereich/${workspaceId}`}
+        href={homeHref}
         aria-label={t('home')}
         data-testid="topbar-home"
         className="mr-1 hidden shrink-0 rounded-sm focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none lg:block"

@@ -185,6 +185,10 @@
     "focusLabel": "Beim Schreiben Bedienelemente ausblenden",
     "focusHint": "Sobald du in eine Seite tippst, blenden Navigation, Kopfleiste und Kontextbereich sanft aus; bewegst du die Maus ein Stück, kommen sie langsam zurück. Ein kurzes Zucken der Hand reicht dafür nicht. Nichts verschiebt sich dabei, deine Zeile bleibt, wo sie ist.",
     "startHeading": "Startseite",
+    "homeLabel": "Das Logo öffnet",
+    "homeLastUsed": "Den zuletzt genutzten Arbeitsbereich",
+    "homeLastUsedHint": "Das Logo oben links führt zur Startseite des Arbeitsbereichs, in dem du gerade bist, und außerhalb eines Arbeitsbereichs zu dem, in dem dieser Browser zuletzt war.",
+    "homeChosenHint": "Das Logo oben links führt auf jedem Gerät zur Startseite von „{name}“, auch wenn du gerade in einem anderen Arbeitsbereich bist. Verlässt du ihn, gilt wieder der zuletzt genutzte.",
     "upcomingLabel": "„Demnächst fällig“ zeigen",
     "upcomingHint": "Die Startseite eines Arbeitsbereichs listet Einträge aus Kalender-Ansichten, deren Datum in den nächsten sieben Tagen liegt. Steht in keiner Kalender-Ansicht etwas an, bleibt der Bereich ohnehin weg."
   },

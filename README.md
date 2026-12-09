@@ -95,6 +95,10 @@ architecture decision behind it, so the details are one search away.
   running (hideable per account, `overviewUpcoming`), loose ends, databases
   and sections; one `GET /api/workspaces/:id/overview`, read by
   `exo_workspace_overview` too (issue #353)
+- the logo opens the start page of the workspace last used in this browser,
+  or of a workspace the account chose (`homeWorkspaceId`, on every device,
+  falling back to the last used once that one is left or archived)
+  (issues #307, #369)
 - multiple workspaces with `OWNER` / `ADMIN` / `MEMBER` / `GUEST` roles; adding
   and removing members takes effect in open browser tabs, not only on the next
   request (ADR-029)

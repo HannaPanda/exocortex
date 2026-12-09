@@ -185,6 +185,10 @@
     "focusLabel": "Nascondi gli elementi di controllo durante la scrittura",
     "focusHint": "Non appena inizi a digitare in una pagina, la navigazione, l’intestazione e l’area contestuale sfumano delicatamente; se sposti un po’ il mouse, ricompaiono lentamente. Un piccolo movimento involontario della mano non basta. Nulla si sposta durante questo processo, la tua riga resta esattamente dov’è.",
     "startHeading": "Pagina iniziale",
+    "homeLabel": "Il logo apre",
+    "homeLastUsed": "L’ultima area di lavoro utilizzata",
+    "homeLastUsedHint": "Il logo in alto a sinistra porta alla pagina iniziale dell’area di lavoro in cui ti trovi e, al di fuori di un’area di lavoro, a quella utilizzata più di recente in questo browser.",
+    "homeChosenHint": "Il logo in alto a sinistra porta su qualsiasi dispositivo alla pagina iniziale di «{name}», anche se ti trovi in un’altra area di lavoro. Se la abbandoni, tornerà a valere l’ultima utilizzata.",
     "upcomingLabel": "Mostra «In scadenza»",
     "upcomingHint": "La pagina iniziale di un’area di lavoro elenca le voci delle viste calendario la cui data ricade nei prossimi sette giorni. Se non ci sono scadenze in nessuna vista calendario, la sezione non viene comunque mostrata."
   },

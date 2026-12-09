@@ -1844,5 +1844,14 @@
       "p3": "Chaque réponse est un petit appel à l’IA utilisant la clé de l’espace de travail et apparaît dans l’aperçu de l’utilisation comme les autres suggestions. « Continuer dans le chat » ouvre le chat IA avec la même question, où tu peux poursuivre avec tous les outils."
     },
     "where": "Recherche globale (Strg+K, saisir des termes, « ouvrir dans la recherche globale »), bouton « Réponse rapide par IA » au-dessus des résultats."
+  },
+  "logo-oeffnet-arbeitsbereich": {
+    "title": "Choisir quel espace de travail ouvre le logo",
+    "summary": "Le logo en haut à gauche ouvre la page d’accueil du dernier espace de travail utilisé. Dans Paramètres, Apparence, tu peux plutôt choisir un espace de travail fixe, qui s’appliquera alors sur chaque appareil.",
+    "details": {
+      "p1": "Avec un espace de travail sélectionné, le logo mène toujours à sa page d’accueil, même si tu travailles actuellement dans un autre. Il en va de même pour l’accès initial après la connexion.",
+      "p2": "Si tu quittes l’espace de travail choisi ou s’il est archivé, le logo revient automatiquement au dernier utilisé. Les agents lisent et définissent ce choix via exo_me_preferences et exo_me_preferences_set (homeWorkspaceId)."
+    },
+    "where": "Paramètres, Apparence, section Page d’accueil. Également accessible via Strg + K avec « Logo »."
   }
 }

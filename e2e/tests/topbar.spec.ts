@@ -294,6 +294,58 @@ test.describe('Topbar auf breitem Schirm', () => {
   });
 
   /**
+   * Das Konto kann festlegen, welchen Arbeitsbereich das Logo öffnet (issue
+   * #369): dann führt es auch aus einem anderen Arbeitsbereich dorthin, und
+   * `/arbeitsbereich` landet dort. Ein fremder Arbeitsbereich wird abgelehnt.
+   * Nimmt einen zweiten Arbeitsbereich, den das E2E-Konto schon hat, und legt
+   * nur einen an, wenn es keinen gibt.
+   */
+  test('das Logo öffnet den gewählten Arbeitsbereich', async ({ page }) => {
+    await openWorkspace(page);
+    const current = new URL(page.url()).pathname.split('/')[2] ?? '';
+    const headers = { origin: new URL(page.url()).origin };
+    const listed = await page.request.get('/api/workspaces');
+    const { workspaces } = (await listed.json()) as { workspaces: { id: string }[] };
+    let other = workspaces.find((workspace) => workspace.id !== current)?.id;
+    if (other === undefined) {
+      const created = await page.request.post('/api/workspaces', {
+        data: { name: 'Logo-Ziel (E2E)' },
+        headers,
+      });
+      expect(created.ok(), await created.text()).toBe(true);
+      other = ((await created.json()) as { id: string }).id;
+    }
+
+    const foreign = await page.request.patch('/api/me/preferences', {
+      data: { homeWorkspaceId: 'kein-arbeitsbereich' },
+      headers,
+    });
+    expect(foreign.status()).toBe(404);
+
+    try {
+      const chosen = await page.request.patch('/api/me/preferences', {
+        data: { homeWorkspaceId: other },
+        headers,
+      });
+      expect(chosen.ok(), await chosen.text()).toBe(true);
+
+      await page.goto(`/arbeitsbereich/${current}`);
+      const home = page.getByRole('link', { name: 'eXocortex: Startseite des Arbeitsbereichs' });
+      await expect(home).toHaveAttribute('href', `/arbeitsbereich/${other}`, { timeout: 30_000 });
+
+      await page.goto('/arbeitsbereich');
+      await page.waitForURL((url) => url.pathname === `/arbeitsbereich/${other}`, {
+        timeout: 30_000,
+      });
+    } finally {
+      await page.request.patch('/api/me/preferences', {
+        data: { homeWorkspaceId: null },
+        headers,
+      });
+    }
+  });
+
+  /**
    * Die Kopfzeile kostet auf dem Weg in den Text nur noch eine Handvoll
    * Tabstopps. Vorher waren es sechzehn, und jeder davon stand zwischen dem
    * Sprungziel und der Seite.

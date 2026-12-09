@@ -185,6 +185,10 @@
     "focusLabel": "Masquer les éléments d’interface lors de la saisie",
     "focusHint": "Dès que tu écris dans une page, la navigation, l’en-tête et le volet de contexte s’estompent doucement ; si tu déplaces un peu la souris, ils réapparaissent lentement. Un simple sursaut de la main ne suffit pas. Rien ne bouge à l’écran, ta ligne reste exactement là où elle est.",
     "startHeading": "Page d’accueil",
+    "homeLabel": "Le logo ouvre",
+    "homeLastUsed": "Le dernier espace de travail utilisé",
+    "homeLastUsedHint": "Le logo en haut à gauche mène à la page d’accueil de l’espace de travail où tu te trouves, et en dehors d’un espace de travail, vers le dernier ouvert dans ce navigateur.",
+    "homeChosenHint": "Le logo en haut à gauche mène sur chaque appareil à la page d’accueil de « {name} », même si tu es actuellement dans un autre espace de travail. Si tu le quittes, le dernier utilisé s’applique à nouveau.",
     "upcomingLabel": "Afficher « Bientôt à échéance »",
     "upcomingHint": "La page d’accueil d’un espace de travail liste les entrées des vues calendrier dont la date se situe dans les sept prochains jours. Si rien n’est prévu dans aucune vue calendrier, cette section reste de toute façon masquée."
   },

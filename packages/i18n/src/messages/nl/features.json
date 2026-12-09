@@ -1844,5 +1844,14 @@
       "p3": "Elk antwoord is een kleine AI-aanroep via de sleutel van de werkruimte en verschijnt in het gebruiksoverzicht net zoals andere suggesties. „Verder vragen in chat” opent de AI-chat met dezelfde vraag, waar je verder kunt met alle tools."
     },
     "where": "Uitgebreide zoekfunctie (Strg+K, woorden typen, „in uitgebreide zoekfunctie openen”), schakelaar „Kort AI-antwoord” boven de resultaten."
+  },
+  "logo-oeffnet-arbeitsbereich": {
+    "title": "Kiezen welke werkruimte het logo opent",
+    "summary": "Het logo linksboven opent de startpagina van de laatst gebruikte werkruimte. Onder Instellingen, Weergave kun je in plaats daarvan een vaste werkruimte kiezen, die dan op elk apparaat geldt.",
+    "details": {
+      "p1": "Met een gekozen werkruimte leidt het logo altijd naar de startpagina daarvan, ook als je net in een andere werkt. Hetzelfde geldt voor het binnenkomen na het inloggen.",
+      "p2": "Verlaat je de gekozen werkruimte of wordt deze gearchiveerd, dan valt het logo vanzelf terug op de laatst gebruikte. Agenten lezen en stellen de keuze in met exo_me_preferences en exo_me_preferences_set (homeWorkspaceId)."
+    },
+    "where": "Instellingen, Weergave, sectie Startpagina. Ook te vinden via Strg + K met „Logo”."
   }
 }

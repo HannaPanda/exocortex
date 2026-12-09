@@ -1844,5 +1844,14 @@
       "p3": "Each answer is a small AI request on the workspace’s key and appears in the usage overview like other suggestions. “Continue in chat” opens the AI chat with the same question, where you can keep going with all tools."
     },
     "where": "Full search (Strg+K, type words, “open in full search”), “AI quick answer” toggle above the results."
+  },
+  "logo-oeffnet-arbeitsbereich": {
+    "title": "Choose which workspace the logo opens",
+    "summary": "The logo in the top left opens the start page of the last-used workspace. Under Settings, Appearance, you can choose a fixed workspace instead, which then applies across all your devices.",
+    "details": {
+      "p1": "With a chosen workspace, the logo always takes you to its start page, even if you are currently working in a different one. The same applies when you first sign in.",
+      "p2": "If you leave the chosen workspace or if it is archived, the logo automatically falls back to the last-used one. Agents read and set this choice using exo_me_preferences and exo_me_preferences_set (homeWorkspaceId)."
+    },
+    "where": "Settings, Appearance, Start page section. Can also be found via Strg + K with “Logo”."
   }
 }

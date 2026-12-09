@@ -445,7 +445,7 @@
       },
       "appearance": {
         "label": "Configurar aparência",
-        "keywords": "aparência aspecto animações animação movimento transições movimento reduzido calmo silencioso efeitos mostrar ocultar foco modo foco sem distrações digitação página inicial em breve compromissos"
+        "keywords": "aparência aspecto animações animação movimento transições movimento reduzido calmo silencioso efeitos fade in fade out foco modo foco sem distrações digitação página inicial em breve vencimento prazos logotipo espaço de trabalho inicial padrão espaço de trabalho espaço de trabalho padrão início home abrir"
       },
       "chat": {
         "label": "Configurações do chat de IA",

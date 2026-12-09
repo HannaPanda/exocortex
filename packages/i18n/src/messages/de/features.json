@@ -1844,5 +1844,14 @@
       "p3": "Jede Antwort ist ein kleiner KI-Aufruf auf dem Schlüssel des Arbeitsbereichs und erscheint in der Nutzungsübersicht wie andere Vorschläge. „Im Chat weiterfragen“ öffnet den KI-Chat mit derselben Frage, dort geht es mit allen Werkzeugen weiter."
     },
     "where": "Große Suche (Strg+K, Wörter tippen, „in der großen Suche öffnen“), Schalter „KI-Kurzantwort“ über den Treffern."
+  },
+  "logo-oeffnet-arbeitsbereich": {
+    "title": "Wählen, welchen Arbeitsbereich das Logo öffnet",
+    "summary": "Das Logo oben links öffnet die Startseite des zuletzt genutzten Arbeitsbereichs. Unter Einstellungen, Darstellung kannst du stattdessen einen festen Arbeitsbereich wählen, der dann auf jedem Gerät gilt.",
+    "details": {
+      "p1": "Mit einem gewählten Arbeitsbereich führt das Logo immer zu dessen Startseite, auch wenn du gerade in einem anderen arbeitest. Dasselbe gilt für den Einstieg nach der Anmeldung.",
+      "p2": "Verlässt du den gewählten Arbeitsbereich oder wird er archiviert, fällt das Logo von selbst auf den zuletzt genutzten zurück. Agenten lesen und setzen die Wahl mit exo_me_preferences und exo_me_preferences_set (homeWorkspaceId)."
+    },
+    "where": "Einstellungen, Darstellung, Abschnitt Startseite. Auch über Strg + K mit „Logo“ zu finden."
   }
 }

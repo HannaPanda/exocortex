@@ -17,6 +17,14 @@ describe('pickLandingWorkspace', () => {
     expect(pickLandingWorkspace(list, 'gone')).toEqual({ id: 'a' });
   });
 
+  it('opens the workspace chosen for the logo before the remembered one (issue #369)', () => {
+    expect(pickLandingWorkspace(list, 'b', 'c')).toEqual({ id: 'c' });
+  });
+
+  it('falls back to the remembered workspace when the chosen one is gone', () => {
+    expect(pickLandingWorkspace(list, 'b', 'gone')).toEqual({ id: 'b' });
+  });
+
   it('answers nothing for an empty list', () => {
     expect(pickLandingWorkspace([], 'a')).toBeUndefined();
   });

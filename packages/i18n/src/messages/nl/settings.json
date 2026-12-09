@@ -185,6 +185,10 @@
     "focusLabel": "Bedieningselementen verbergen tijdens het schrijven",
     "focusHint": "Zodra je in een pagina typt, vervagen de navigatie, kopbalk en het contextpaneel vloeiend; beweeg je de muis een stukje, dan komen ze langzaam weer terug. Een kleine handbeweging is daarvoor niet genoeg. Er verschuift niets, je regel blijft precies waar hij is.",
     "startHeading": "Startpagina",
+    "homeLabel": "Het logo opent",
+    "homeLastUsed": "De laatst gebruikte werkruimte",
+    "homeLastUsedHint": "Het logo linksboven leidt naar de startpagina van de werkruimte waarin je je nu bevindt, en buiten een werkruimte naar de werkruimte waarin deze browser het laatst actief was.",
+    "homeChosenHint": "Het logo linksboven leidt op elk apparaat naar de startpagina van „{name}”, ook als je je op dat moment in een andere werkruimte bevindt. Verlaat je deze, dan geldt weer de laatst gebruikte.",
     "upcomingLabel": "„Binnenkort verwacht” tonen",
     "upcomingHint": "De startpagina van een werkruimte toont items uit agendaweergaven waarvan de datum in de komende zeven dagen valt. Als er in geen enkele agendaweergave iets gepland staat, blijft dit gedeelte sowieso verborgen."
   },
