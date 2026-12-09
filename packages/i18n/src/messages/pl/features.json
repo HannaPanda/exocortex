@@ -471,6 +471,16 @@
     },
     "where": "Menu z trzema kropkami w prawym górnym rogu otwartej strony lub Strg+K i „Przenieś stronę”."
   },
+  "pfad-nachbarseiten": {
+    "title": "Przechodzenie do stron sąsiednich ze ścieżki",
+    "summary": "Mała strzałka między elementami ścieżki nad stroną otwiera strony znajdujące się na tym samym poziomie. Dzięki temu przejdziesz do strony siostrzanej bez konieczności rozwijania nawigacji.",
+    "details": {
+      "p1": "Nad każdą stroną widoczna jest jej ścieżka, na przykład „obszar roboczy › Projekty › eXocortex › Architektura”. Kliknięcie nazwy prowadzi, tak jak dotychczas, do tej strony. Strzałka za nią otwiera menu ze wszystkimi stronami podrzędnymi; strona znajdująca się na twojej ścieżce jest oznaczona haczykiem. Strzałka tuż za obszarem roboczym pokazuje najwyższy poziom, a ostatnia – strony sąsiadujące z otwartą stroną.",
+      "p2": "Za pomocą klawiatury przejdziesz do strzałek klawiszem Tab, otworzysz je klawiszem Enter lub spacją, a pozycje wybierzesz strzałkami; wpisywanie tekstu przenosi do pasującego tytułu. Jeśli na danym poziomie znajduje się więcej niż dwanaście stron, na górze pojawia się pole wyszukiwania, a listę można przewijać. Na telefonie strzałki są wystarczająco duże, by wygodnie w nie trafić palcem.",
+      "p3": "W przypadku bazy danych wyświetlane są tylko te wiersze, które mają własne podstrony – tak jak w drzewie stron. Poniżej znajduje się pozycja z łączną liczbą wierszy, która prowadzi do samej tabeli. Tę samą listę dla otwartej strony znajdziesz pod skrótem Strg+K jako „Otwórz stronę na tym samym poziomie”."
+    },
+    "where": "Ścieżka na górze nad każdą stroną oraz Strg+K."
+  },
   "tab-titel": {
     "title": "Karta przeglądarki ma nazwę otwartej strony",
     "summary": "Każda karta nazywa się tak, jak to, co jest w niej otwarte, na przykład „Plan podróży · eXocortex”. Dzięki temu łatwo odnajdziesz właściwą kartę wśród wielu otwartych kart eXocortex.",

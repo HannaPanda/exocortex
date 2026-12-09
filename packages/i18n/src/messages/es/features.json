@@ -471,6 +471,16 @@
     },
     "where": "El menú de tres puntos arriba a la derecha de la página abierta, o Strg+K y «Mover página»."
   },
+  "pfad-nachbarseiten": {
+    "title": "Saltar a las páginas vecinas a través de la ruta",
+    "summary": "La pequeña flecha entre dos secciones de la ruta sobre la página abre las páginas situadas en ese mismo nivel. Así puedes saltar a una página hermana sin tener que desplegar la navegación.",
+    "details": {
+      "p1": "Encima de cada página se muestra su ruta, por ejemplo «espacio de trabajo › Proyectos › eXocortex › Arquitectura». Al hacer clic en un nombre, accedes a esa página como siempre. La flecha que aparece a continuación abre un menú con todas las páginas que dependen de ella; la página que se encuentra en tu ruta actual aparece marcada con un visto. La flecha situada justo después del espacio de trabajo muestra el nivel superior, y la última muestra las vecinas de la página abierta.",
+      "p2": "Con el teclado, puedes acceder a las flechas usando Tab, abrirlas con Intro o la barra espaciadora y desplazarte con las teclas de flecha; al escribir se salta al título correspondiente. Si en un nivel hay más de doce páginas, aparece un campo de búsqueda arriba y la lista se puede desplazar. En el móvil, las flechas tienen un tamaño adecuado para tocar con el dedo.",
+      "p3": "Debajo de una base de datos solo aparecen las filas que tienen subpáginas propias, tal como ocurre en el árbol de páginas. Debajo de ellas, una entrada con el número total de filas lleva a la tabla en sí. La misma lista para la página abierta está disponible en Strg+K como «Abrir página en el mismo nivel»."
+    },
+    "where": "La ruta en la parte superior de cada página y Strg+K."
+  },
   "tab-titel": {
     "title": "La pestaña del navegador lleva el nombre de la página abierta",
     "summary": "Cada pestaña recibe el nombre de lo que hay abierto en ella, por ejemplo «Planificación del viaje · eXocortex». Así encuentras la pestaña de eXocortex correcta entre muchas abiertas.",

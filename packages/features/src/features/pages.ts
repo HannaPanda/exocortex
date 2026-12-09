@@ -330,6 +330,13 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     ui: {},
   }),
   defineFeature({
+    id: 'pfad-nachbarseiten',
+    area: 'struktur',
+    since: '2026-12-09',
+    references: ['#373', 'ADR-011'],
+    ui: {},
+  }),
+  defineFeature({
     id: 'tab-titel',
     area: 'struktur',
     since: '2026-12-03',

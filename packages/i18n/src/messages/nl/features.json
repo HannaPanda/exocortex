@@ -471,6 +471,16 @@
     },
     "where": "Het menu met de drie puntjes rechtsboven op de geopende pagina, of via Strg+K en „Pagina verplaatsen”."
   },
+  "pfad-nachbarseiten": {
+    "title": "Via het pad naar aangrenzende pagina’s springen",
+    "summary": "Het kleine pijltje tussen twee delen van het pad boven de pagina opent de pagina’s die op dat niveau liggen. Zo spring je naar een zusterpagina zonder eerst de navigatie uit te klappen.",
+    "details": {
+      "p1": "Boven elke pagina staat het pad ervan, zoals „Werkruimte › Projecten › eXocortex › Architectuur”. Een klik op een naam leidt zoals altijd naar die pagina. Het pijltje erachter opent een menu met alle pagina’s die eronder liggen; de pagina die op je pad ligt, is met een vinkje gemarkeerd. Het pijltje direct na de werkruimte toont het bovenste niveau, het laatste pijltje toont de buren van de geopende pagina.",
+      "p2": "Met het toetsenbord bereik je de pijlen met Tab, open je ze met Enter of Spatiebalk en maak je een keuze met de pijltjestoetsen; typen springt naar de passende titel. Liggen er op een niveau meer dan twaalf pagina’s, dan verschijnt bovenaan een zoekveld en scrolt de lijst. Op een mobiele telefoon zijn de pijlen groot genoeg voor je vinger.",
+      "p3": "Onder een database staan alleen de rijen die eigen subpagina’s hebben, net zoals in de paginaboom. Daaronder leidt een item met het aantal van alle rijen naar de tabel zelf. Dezelfde lijst voor de geopende pagina is beschikbaar in Strg+K als „Pagina op hetzelfde niveau openen”."
+    },
+    "where": "Het pad bovenaan boven elke pagina, en Strg+K."
+  },
   "tab-titel": {
     "title": "Het browsertabblad heeft de naam van de geopende pagina",
     "summary": "Elk tabblad heet zoals wat erin geopend is, bijvoorbeeld „Reisplanning · eXocortex”. Zo vind je tussen veel geopende eXocortex-tabbladen de juiste weer terug.",

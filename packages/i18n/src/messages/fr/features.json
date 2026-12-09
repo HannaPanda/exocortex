@@ -471,6 +471,16 @@
     },
     "where": "Le menu à trois points en haut à droite de la page ouverte, ou Strg+K puis « Déplacer la page »."
   },
+  "pfad-nachbarseiten": {
+    "title": "Naviguer vers les pages voisines via le fil d’Ariane",
+    "summary": "La petite flèche entre deux segments du fil d’Ariane au-dessus de la page ouvre les pages situées à ce niveau. Tu peux ainsi passer à une page sœur sans devoir d’abord ouvrir le panneau de navigation.",
+    "details": {
+      "p1": "Le fil d’Ariane s’affiche au-dessus de chaque page, par exemple « espace de travail › Projets › eXocortex › Architecture ». Cliquer sur un nom mène comme auparavant à cette page. La flèche située juste après ouvre un menu contenant toutes les pages situées sous celle-ci ; la page qui se trouve sur ton chemin actuel est marquée d’une coche. La flèche située directement après l’espace de travail montre le niveau supérieur, et la dernière flèche affiche les pages voisines de la page ouverte.",
+      "p2": "Au clavier, tu accèdes aux flèches avec Tab, tu les ouvres avec Entrée ou Espace et tu navigues avec les touches fléchées ; taper du texte permet d’accéder directement au titre correspondant. Si un niveau comporte plus de douze pages, un champ de recherche s’affiche en haut et la liste défile. Sur mobile, les flèches sont suffisamment grandes pour être touchées au doigt.",
+      "p3": "Sous une base de données, seules les lignes qui possèdent leurs propres sous-pages apparaissent, tout comme dans l’arborescence des pages. En dessous, une entrée indiquant le nombre total de lignes renvoie directement au tableau. La même liste pour la page ouverte est également disponible dans Strg+K sous « Ouvrir une page au même niveau »."
+    },
+    "where": "Le fil d’Ariane au-dessus de chaque page, ainsi que Strg+K."
+  },
   "tab-titel": {
     "title": "L’onglet du navigateur affiche le nom de la page ouverte",
     "summary": "Chaque onglet porte le nom de ce qui y est ouvert, par exemple « Organisation du voyage · eXocortex ». Tu retrouves ainsi facilement le bon onglet parmi tous tes onglets eXocortex ouverts.",

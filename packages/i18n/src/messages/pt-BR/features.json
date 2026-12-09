@@ -471,6 +471,16 @@
     },
     "where": "No menu de três pontos no canto superior direito da página aberta, ou via Strg+K e “Mover página”."
   },
+  "pfad-nachbarseiten": {
+    "title": "Navegar para páginas vizinhas pelo caminho",
+    "summary": "A pequena seta entre as partes do caminho acima da página abre as páginas desse mesmo nível. Assim, você vai para a página irmã sem precisar expandir a navegação antes.",
+    "details": {
+      "p1": "Acima de cada página aparece o caminho dela, por exemplo: „espaço de trabalho › Projetos › eXocortex › Arquitetura“. Clicar em um nome leva, como antes, a essa página. A seta logo após abre um menu com todas as páginas que estão abaixo dela; a página que faz parte do seu caminho atual fica marcada com uma seleção. A seta logo após o espaço de trabalho mostra o nível superior, e a última mostra as páginas vizinhas da página aberta.",
+      "p2": "Com o teclado, você chega às setas usando Tab, abre com Enter ou Barra de espaço e navega com as teclas de seta; digitar vai direto ao título correspondente. Se houver mais de doze páginas em um nível, um campo de busca surge no topo e a lista rola. No celular, as setas são grandes o suficiente para tocar com o dedo.",
+      "p3": "Abaixo de um banco de dados, aparecem apenas as linhas que contêm subpáginas próprias, assim como na árvore de páginas. Abaixo disso, um item com o número total de linhas leva à própria tabela. Essa mesma lista para a página aberta está disponível em Strg+K como „Abrir página no mesmo nível“."
+    },
+    "where": "No caminho no topo de cada página e em Strg+K."
+  },
   "tab-titel": {
     "title": "A aba do navegador mostra o nome da página aberta",
     "summary": "Cada aba tem o nome do que está aberto nela, como por exemplo „Planejamento de viagem · eXocortex“. Assim você encontra a aba certa mesmo com muitas abas do eXocortex abertas.",

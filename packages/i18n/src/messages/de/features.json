@@ -471,6 +471,16 @@
     },
     "where": "Das Drei-Punkte-Menü oben rechts auf der offenen Seite, oder Strg+K und „Seite verschieben“."
   },
+  "pfad-nachbarseiten": {
+    "title": "Über den Pfad zu den Nachbarseiten springen",
+    "summary": "Der kleine Pfeil zwischen zwei Teilen des Pfads über der Seite öffnet die Seiten, die auf dieser Ebene liegen. So springst du zur Schwesterseite, ohne erst die Navigation aufzuklappen.",
+    "details": {
+      "p1": "Über jeder Seite steht ihr Pfad, etwa „Arbeitsbereich › Projekte › eXocortex › Architektur“. Ein Klick auf einen Namen führt wie bisher zu dieser Seite. Der Pfeil dahinter öffnet ein Menü mit allen Seiten, die unter ihr liegen; die Seite, die auf deinem Pfad liegt, ist mit einem Haken markiert. Der Pfeil gleich nach dem Arbeitsbereich zeigt die oberste Ebene, der letzte die Nachbarn der offenen Seite.",
+      "p2": "Mit der Tastatur erreichst du die Pfeile mit Tab, öffnest sie mit Eingabe oder Leertaste und wählst mit den Pfeiltasten; Tippen springt zum passenden Titel. Liegen auf einer Ebene mehr als zwölf Seiten, steht oben ein Suchfeld, und die Liste scrollt. Auf dem Handy sind die Pfeile groß genug für den Finger.",
+      "p3": "Unter einer Datenbank stehen nur die Zeilen, die eigene Unterseiten haben, wie im Seitenbaum auch. Darunter führt ein Eintrag mit der Zahl aller Zeilen zur Tabelle selbst. Dieselbe Liste für die offene Seite gibt es in Strg+K als „Seite auf derselben Ebene öffnen“."
+    },
+    "where": "Der Pfad oben über jeder Seite, und Strg+K."
+  },
   "tab-titel": {
     "title": "Der Browser-Tab trägt den Namen der offenen Seite",
     "summary": "Jeder Tab heißt wie das, was darin offen ist, zum Beispiel „Reiseplanung · eXocortex“. So findest du unter vielen offenen eXocortex-Tabs den richtigen wieder.",

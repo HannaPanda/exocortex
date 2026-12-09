@@ -471,6 +471,16 @@
     },
     "where": "The three-dot menu at the top right of the open page, or Strg+K and “Move page”."
   },
+  "pfad-nachbarseiten": {
+    "title": "Jump to sibling pages via the breadcrumb path",
+    "summary": "The small arrow between two parts of the path above the page opens the pages on that level. This lets you jump to a sibling page without opening the navigation first.",
+    "details": {
+      "p1": "Above every page is its path, such as “Workspace › Projects › eXocortex › Architecture”. Clicking a name takes you to that page as before. The arrow after it opens a menu with all the pages beneath it; the page currently on your path is marked with a checkmark. The arrow right after the workspace shows the top level, while the last one shows the neighbors of the open page.",
+      "p2": "Using the keyboard, you can reach the arrows with Tab, open them with Enter or Space, and navigate with the arrow keys; typing jumps to the matching title. If a level has more than twelve pages, a search field appears at the top and the list scrolls. On mobile, the arrows are large enough for your finger.",
+      "p3": "Under a database, only rows with their own subpages appear, just like in the page tree. Below them, an entry with the total number of rows leads to the table itself. The same list for the open page is available in Strg+K as “Open page on the same level”."
+    },
+    "where": "The path at the top of every page, and Strg+K."
+  },
   "tab-titel": {
     "title": "The browser tab shows the name of the open page",
     "summary": "Each tab is named after what is open inside it, for example “Travel planning · eXocortex”. This helps you find the right one among many open eXocortex tabs.",

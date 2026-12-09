@@ -471,6 +471,16 @@
     },
     "where": "Il menu con i tre puntini in alto a destra nella pagina aperta, oppure Strg+K e «Sposta pagina»."
   },
+  "pfad-nachbarseiten": {
+    "title": "Passare alle pagine adiacenti tramite il percorso",
+    "summary": "La piccola freccia tra due parti del percorso sopra la pagina apre le pagine presenti su quel livello. In questo modo puoi passare alla pagina sorella senza dover prima aprire la navigazione.",
+    "details": {
+      "p1": "Sopra ogni pagina compare il suo percorso, ad esempio «Area di lavoro › Progetti › eXocortex › Architettura». Un clic su un nome porta come sempre a quella pagina. La freccia subito dopo apre un menu con tutte le pagine sottostanti; la pagina che si trova nel tuo percorso è contrassegnata da un segno di spunta. La freccia subito dopo l’area di lavoro mostra il livello superiore, l’ultima mostra le pagine adiacenti della pagina aperta.",
+      "p2": "Con la tastiera puoi raggiungere le frecce con Tab, aprirle con Invio o Barra spaziatrice e selezionare con i tasti freccia; digitando si passa al titolo corrispondente. Se a un livello sono presenti più di dodici pagine, in alto compare un campo di ricerca e l’elenco scorre. Sul telefono le frecce sono abbastanza grandi da essere toccate con il dito.",
+      "p3": "Sotto un database compaiono solo le righe che hanno sottopagine proprie, proprio come nell’albero delle pagine. Sotto di esse, una voce con il numero totale di righe porta alla tabella stessa. Lo stesso elenco per la pagina aperta è disponibile in Strg+K come «Apri pagina sullo stesso livello»."
+    },
+    "where": "Il percorso in alto sopra ogni pagina, e Strg+K."
+  },
   "tab-titel": {
     "title": "La scheda del browser mostra il nome della pagina aperta",
     "summary": "Ogni scheda ha il nome di ciò che contiene, ad esempio „Pianificazione del viaggio · eXocortex“. In questo modo ritrovi facilmente la scheda giusta tra le tante aperte di eXocortex.",
