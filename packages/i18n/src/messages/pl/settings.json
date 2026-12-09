@@ -175,6 +175,13 @@
     "loadError": "Nie udało się wczytać ustawień"
   },
   "appearance": {
+    "accentHeading": "Kolor",
+    "accentLegend": "Kolor akcentu",
+    "accentAmber": "Bursztynowy",
+    "accentRed": "Czerwony",
+    "accentViolet": "Fioletowy",
+    "accentBlue": "Niebieski",
+    "accentHint": "Kolor przycisków, zaznaczenia, obramowania fokusu i wyróżnień. Każdy z nich dobrano tak, aby tekst i obramowania pozostały czytelne. Bursztynowy to kolor eXocortex, a logo zawsze pozostaje bursztynowe.",
     "motionHeading": "Ruch",
     "motionLegend": "Animacje",
     "motionOff": "Wyłączone",

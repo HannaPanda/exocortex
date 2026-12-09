@@ -40,7 +40,8 @@ import { queryKeys } from './query-keys';
  * (#238), the models the chat's menu offers (#271), the spell check (#294),
  * the device type beside one's avatar (#297), the notification for a finished
  * chat answer (#320), the line numbers of code blocks (#321), how much the
- * interface moves (#299).
+ * interface moves (#299). The accent colour (#371) is in
+ * `accent-preference.ts`.
  */
 export const preferenceKeys = {
   preferences: ['me', 'preferences'] as const,

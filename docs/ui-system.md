@@ -36,6 +36,14 @@ sheet (`#344955`), light ink (`#E7E9EB`) and a single amber signal (`#F9AA33`).
 lookup. Contrast figures are against the surface each colour appears on; the
 full list is the comment at the top of `tokens.css`.
 
+The signal scale can be redrawn per person (issue #371): `[data-accent='red']`,
+`'violet'` and `'blue'` in `tokens.css` override `--primary`, `--primary-text`,
+`--ring`, `--accent-solid`, `--accent-strong`, `--accent-foreground` and
+`--signal-line`, and `AccentSync` puts the account's choice on `<html>`. A
+component therefore never assumes the signal is amber: it uses the tokens, and
+the brand amber is written only in `logo.tsx`. `DESIGN.md` §2, "Accent colours",
+has the measurements.
+
 | Token                         | Value                           | Use                                         |
 | ----------------------------- | ------------------------------- | ------------------------------------------- |
 | `--sunken`                    | `oklch(0.270 0.029 234)`        | wells cut into the page: code, readouts     |

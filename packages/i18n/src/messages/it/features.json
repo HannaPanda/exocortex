@@ -1854,5 +1854,14 @@
       "p2": "Se abbandoni l’area di lavoro selezionata o se questa viene archiviata, il logo torna automaticamente all’ultima utilizzata. Gli agenti leggono e impostano questa preferenza con exo_me_preferences ed exo_me_preferences_set (homeWorkspaceId)."
     },
     "where": "Impostazioni, Aspetto, sezione Pagina iniziale. Reperibile anche tramite Strg + K cercando «Logo»."
+  },
+  "akzentfarbe": {
+    "title": "Colore d’accento: ambra, rosso, viola o blu",
+    "summary": "In Impostazioni → Aspetto puoi scegliere il colore con cui eXocortex disegna pulsanti, selezioni, cornici di focus ed evidenziazioni: ambra (come finora), rosso, viola o blu. Il logo rimane sempre ambra.",
+    "details": {
+      "p1": "Ogni colore è calibrato in modo che testo e bordi rimangano leggibili tanto quanto con l’ambra (WCAG AA). Cambia solo il colore di risalto; l’ardesia delle superfici, i colori per avvisi ed errori e i colori che imposti nel testo rimangono invariati.",
+      "p2": "La scelta è associata al tuo account e si applica a qualsiasi dispositivo. Puoi cambiarla anche con Strg + K („Colore d’accento: Viola”). Gli agenti la leggono e la impostano tramite exo_me_preferences ed exo_me_preferences_set, come accent (amber, red, violet o blue)."
+    },
+    "where": "Impostazioni, Aspetto. Anche nella tavolozza dei comandi."
   }
 }

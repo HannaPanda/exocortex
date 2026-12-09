@@ -294,6 +294,15 @@
       "upcomingOff": "„Demnächst fällig“ auf der Startseite ausblenden",
       "upcomingKeywords": "demnächst fällig termine kalender fristen bald heute morgen startseite übersicht ausblenden einblenden darstellung"
     },
+    "accent": {
+      "label": "Akzentfarbe: {name}",
+      "amber": "Bernstein",
+      "red": "Rot",
+      "violet": "Violett",
+      "blue": "Blau",
+      "hint": "Gilt für dein Konto",
+      "keywords": "akzentfarbe akzent farbe farben farbschema schema thema theme rot violett lila blau bernstein orange gelb darstellung aussehen einstellungen"
+    },
     "contextOpen": "Kontextbereich öffnen",
     "contextOpenPlaceholder": "Welcher Reiter?",
     "contextOpenKeywords": "kontext kontextbereich reiter tab panel seitenleiste rechts",
@@ -451,7 +460,7 @@
       },
       "appearance": {
         "label": "Darstellung einstellen",
-        "keywords": "darstellung aussehen animationen animation bewegung übergänge reduzierte bewegung ruhig still effekte einblenden ausblenden fokus fokusmodus ablenkungsfrei tippen startseite demnächst fällig termine logo startarbeitsbereich standard arbeitsbereich standardarbeitsbereich zuhause home öffnen"
+        "keywords": "darstellung aussehen farbe akzentfarbe farbschema rot violett blau bernstein animationen animation bewegung übergänge reduzierte bewegung ruhig still effekte einblenden ausblenden fokus fokusmodus ablenkungsfrei tippen startseite demnächst fällig termine logo startarbeitsbereich standard arbeitsbereich standardarbeitsbereich zuhause home öffnen"
       },
       "chat": {
         "label": "KI-Chat-Einstellungen",

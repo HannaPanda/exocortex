@@ -10,6 +10,7 @@ import { useSettingGroupLabel } from '@/components/settings/setting-copy';
 import { settingsAddress, type SettingsSectionId } from '@/components/settings-dialog/sections';
 import { useWorkspaceDetail, useWorkspaces } from '@/lib/api/workspace-queries';
 
+import { useAccentCommands } from './accent-commands';
 import { useChatModelCommands } from './chat-model-commands';
 import { useChatScrollCommands } from './chat-scroll-commands';
 import { usePaletteContributions } from './contributions';
@@ -72,6 +73,7 @@ export function usePaletteCommands({
   const timeFormat = useTimeFormatCommands();
   const timeZone = useTimeZoneCommands();
   const motion = useMotionCommands();
+  const accent = useAccentCommands();
   const sharedWithMe = useSharedWithMeCommands(open);
   const favorites = useFavoriteCommands(open);
   const contributed = usePaletteContributions();
@@ -104,6 +106,7 @@ export function usePaletteCommands({
       ...timeFormat,
       ...timeZone,
       ...motion,
+      ...accent,
       ...settingsMenu(navigation, sections, settings, tSettings, groupLabel),
     ];
   }, [
@@ -115,6 +118,7 @@ export function usePaletteCommands({
     favorites,
     groupLabel,
     motion,
+    accent,
     outline,
     pathname,
     role,

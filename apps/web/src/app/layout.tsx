@@ -3,11 +3,12 @@ import { cookies } from 'next/headers';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
 
-import { DEFAULT_MOTION_LEVEL } from '@exocortex/contracts';
+import { DEFAULT_ACCENT_COLOUR, DEFAULT_MOTION_LEVEL } from '@exocortex/contracts';
 
 import { ExternalLinkFallback } from '@/components/external-link-fallback';
 import { Providers } from '@/components/providers';
 import { ServiceWorkerRegistration } from '@/components/service-worker-registration';
+import { ACCENT_COOKIE, accentFromCookie } from '@/lib/accent-cookie';
 import { MOTION_COOKIE, motionFromCookie } from '@/lib/motion-cookie';
 import { tabTitle } from '@/lib/tab-title';
 
@@ -54,12 +55,21 @@ export const viewport: Viewport = {
  * `data-motion` is the account's motion choice as this browser last saw it
  * (issue #299), so the first frame already moves as much as the person
  * wants; `MotionSync` corrects it once the account's answer is in.
+ * `data-accent` is the account's accent colour the same way (issue #371),
+ * corrected by `AccentSync`.
  */
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [locale, cookieStore] = await Promise.all([getLocale(), cookies()]);
   const motion = motionFromCookie(cookieStore.get(MOTION_COOKIE)?.value) ?? DEFAULT_MOTION_LEVEL;
+  const accent = accentFromCookie(cookieStore.get(ACCENT_COOKIE)?.value) ?? DEFAULT_ACCENT_COLOUR;
   return (
-    <html lang={locale} data-theme="dark" data-motion={motion} suppressHydrationWarning>
+    <html
+      lang={locale}
+      data-theme="dark"
+      data-motion={motion}
+      data-accent={accent}
+      suppressHydrationWarning
+    >
       <body>
         <NextIntlClientProvider>
           <Providers>{children}</Providers>

@@ -1854,5 +1854,14 @@
       "p2": "Si tu quittes l’espace de travail choisi ou s’il est archivé, le logo revient automatiquement au dernier utilisé. Les agents lisent et définissent ce choix via exo_me_preferences et exo_me_preferences_set (homeWorkspaceId)."
     },
     "where": "Paramètres, Apparence, section Page d’accueil. Également accessible via Strg + K avec « Logo »."
+  },
+  "akzentfarbe": {
+    "title": "Couleur d’accent : ambre, rouge, violet ou bleu",
+    "summary": "Sous Paramètres → Apparence, tu choisis la couleur dans laquelle eXocortex affiche les boutons, la sélection, le cadre de focus et les mises en valeur : ambre (comme avant), rouge, violet ou bleu. Le logo reste toujours ambre.",
+    "details": {
+      "p1": "Chaque couleur est ajustée pour que le texte et les bordures restent tout aussi lisibles qu’avec l’ambre (WCAG AA). Seule la couleur d’accentuation change ; l’ardoise des surfaces, les couleurs des avertissements et des erreurs ainsi que les couleurs que tu définis toi-même dans le texte restent identiques.",
+      "p2": "Ce choix est lié à ton compte et s’applique sur tous tes appareils. Tu peux aussi en changer avec Strg + K (« Couleur d’accent : Violet »). Les agents peuvent le lire et le définir via exo_me_preferences et exo_me_preferences_set, sous la clé accent (amber, red, violet ou blue)."
+    },
+    "where": "Paramètres, Apparence. Également dans la palette de commandes."
   }
 }

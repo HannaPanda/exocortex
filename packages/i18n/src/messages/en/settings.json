@@ -175,6 +175,13 @@
     "loadError": "Could not load settings"
   },
   "appearance": {
+    "accentHeading": "Color",
+    "accentLegend": "Accent color",
+    "accentAmber": "Amber",
+    "accentRed": "Red",
+    "accentViolet": "Violet",
+    "accentBlue": "Blue",
+    "accentHint": "The color for buttons, selections, focus outlines, and highlights. Each is tuned so text and borders remain easy to read. Amber is the color of eXocortex, and the logo always stays amber.",
     "motionHeading": "Motion",
     "motionLegend": "Animations",
     "motionOff": "Off",

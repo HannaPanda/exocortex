@@ -294,6 +294,15 @@
       "upcomingOff": "Ocultar „Em breve“ na página inicial",
       "upcomingKeywords": "em breve compromissos prazos calendário hoje amanhã página inicial visão geral ocultar mostrar aparência"
     },
+    "accent": {
+      "label": "Cor de destaque: {name}",
+      "amber": "Âmbar",
+      "red": "Vermelho",
+      "violet": "Violeta",
+      "blue": "Azul",
+      "hint": "Aplica-se à sua conta",
+      "keywords": "cor de destaque destaque cor cores esquema de cores esquema tema vermelho violeta roxo azul âmbar laranja amarelo aparência visual configurações"
+    },
     "contextOpen": "Abrir painel de contexto",
     "contextOpenPlaceholder": "Qual aba?",
     "contextOpenKeywords": "contexto painel de contexto aba guia painel barra lateral direita",
@@ -451,7 +460,7 @@
       },
       "appearance": {
         "label": "Configurar aparência",
-        "keywords": "aparência aspecto animações animação movimento transições movimento reduzido calmo silencioso efeitos fade in fade out foco modo foco sem distrações digitação página inicial em breve vencimento prazos logotipo espaço de trabalho inicial padrão espaço de trabalho espaço de trabalho padrão início home abrir"
+        "keywords": "aparência visual cor cor de destaque esquema de cores vermelho violeta azul âmbar animações animação movimento transições movimento reduzido calmo estático efeitos esmaecer foco modo foco sem distrações digitação página inicial em breve prazos compromissos logotipo espaço de trabalho inicial espaço de trabalho padrão padrão espaço de trabalho início home abrir"
       },
       "chat": {
         "label": "Configurações do chat de IA",

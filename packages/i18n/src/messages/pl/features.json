@@ -1854,5 +1854,14 @@
       "p2": "Jeśli opuścisz wybrany obszar roboczy lub zostanie on zarchiwizowany, logo automatycznie powróci do otwierania ostatnio używanego. Agenci odczytują i ustawiają ten wybór za pomocą exo_me_preferences i exo_me_preferences_set (homeWorkspaceId)."
     },
     "where": "Ustawienia, Wygląd, sekcja Strona startowa. Do znalezienia także przez Strg + K po wpisaniu „Logo”."
+  },
+  "akzentfarbe": {
+    "title": "Kolor akcentu: bursztynowy, czerwony, fioletowy lub niebieski",
+    "summary": "W sekcji Ustawienia → Wygląd wybierasz kolor, w którym eXocortex wyświetla przyciski, zaznaczenie, obramowanie fokusu i wyróżnienia: bursztynowy (jak dotychczas), czerwony, fioletowy lub niebieski. Logo zawsze pozostaje bursztynowe.",
+    "details": {
+      "p1": "Każdy kolor jest dobrany tak, aby tekst i obramowania pozostały na nim tak samo czytelne, jak w przypadku bursztynowego (WCAG AA). Zmienia się tylko kolor wiodący; grafit powierzchni, kolory ostrzeżeń i błędów oraz kolory ustawione przez ciebie w samym tekście pozostają bez zmian.",
+      "p2": "Wybór jest powiązany z twoim kontem i obowiązuje na każdym urządzeniu. Możesz go zmienić również za pomocą Strg + K („Kolor akcentu: fioletowy”). Agenci odczytują i ustawiają go przez exo_me_preferences i exo_me_preferences_set jako accent (amber, red, violet lub blue)."
+    },
+    "where": "Ustawienia, Wygląd. Ponadto w palecie poleceń."
   }
 }

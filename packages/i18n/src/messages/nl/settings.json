@@ -175,6 +175,13 @@
     "loadError": "De instellingen konden niet worden geladen"
   },
   "appearance": {
+    "accentHeading": "Kleur",
+    "accentLegend": "Accentkleur",
+    "accentAmber": "Barnsteen",
+    "accentRed": "Rood",
+    "accentViolet": "Paars",
+    "accentBlue": "Blauw",
+    "accentHint": "De kleur voor knoppen, selecties, focusranden en markeringen. Elke kleur is zo afgestemd dat tekst en randen goed leesbaar blijven. Barnsteen is de kleur van eXocortex, en het logo blijft altijd barnsteen.",
     "motionHeading": "Beweging",
     "motionLegend": "Animaties",
     "motionOff": "Uit",

@@ -294,6 +294,15 @@
       "upcomingOff": "„Binnenkort verwacht” op de startpagina verbergen",
       "upcomingKeywords": "binnenkort verwacht afspraken agenda deadlines gauw vandaag morgen startpagina overzicht verbergen tonen weergave"
     },
+    "accent": {
+      "label": "Accentkleur: {name}",
+      "amber": "Amber",
+      "red": "Rood",
+      "violet": "Violet",
+      "blue": "Blauw",
+      "hint": "Geldt voor je account",
+      "keywords": "accentkleur accent kleur kleuren kleurenschema schema thema theme rood violet paars blauw amber oranje geel weergave uiterlijk instellingen"
+    },
     "contextOpen": "Contextpaneel openen",
     "contextOpenPlaceholder": "Welk tabblad?",
     "contextOpenKeywords": "context contextpaneel tabblad tab paneel zijbalk rechts",
@@ -451,7 +460,7 @@
       },
       "appearance": {
         "label": "Weergave aanpassen",
-        "keywords": "weergave uiterlijk animaties animatie beweging overgangen verminderde beweging rustig stil effecten infaden uitfaden focus focusmodus afleidingsvrij typen startpagina binnenkort vervallen afspraken logo startwerkruimte standaard werkruimte standaardwerkruimte thuis home openen"
+        "keywords": "weergave uiterlijk kleur accentkleur kleurenschema rood violet blauw amber animaties animatie beweging overgangen minder beweging rustig stil effecten infaden uitfaden focus focusmodus afleidingsvrij typen startpagina binnenkort gepland afspraken logo startwerkruimte standaard werkruimte standaardwerkruimte thuis home openen"
       },
       "chat": {
         "label": "AI-chatinstellingen",

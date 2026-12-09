@@ -175,6 +175,13 @@
     "loadError": "Impossible de charger les paramètres"
   },
   "appearance": {
+    "accentHeading": "Couleur",
+    "accentLegend": "Couleur d’accentuation",
+    "accentAmber": "Ambre",
+    "accentRed": "Rouge",
+    "accentViolet": "Violet",
+    "accentBlue": "Bleu",
+    "accentHint": "La couleur des boutons, de la sélection, du contour de focus et des mises en valeur. Chacune est ajustée pour que le texte et les bordures restent bien lisibles. Ambre est la couleur d’eXocortex, et le logo reste toujours ambre.",
     "motionHeading": "Mouvement",
     "motionLegend": "Animations",
     "motionOff": "Désactivé",

@@ -294,6 +294,15 @@
       "upcomingOff": "Hide “Upcoming” on the home page",
       "upcomingKeywords": "upcoming due dates events calendar deadlines soon today tomorrow home overview hide show appearance"
     },
+    "accent": {
+      "label": "Accent color: {name}",
+      "amber": "Amber",
+      "red": "Red",
+      "violet": "Violet",
+      "blue": "Blue",
+      "hint": "Applies to your account",
+      "keywords": "accent color accent colour colors colours color scheme scheme theme red violet purple blue amber orange yellow appearance look settings"
+    },
     "contextOpen": "Open context panel",
     "contextOpenPlaceholder": "Which tab?",
     "contextOpenKeywords": "context context panel tab tab panel sidebar right",
@@ -451,7 +460,7 @@
       },
       "appearance": {
         "label": "Configure appearance",
-        "keywords": "appearance look animations animation motion transitions reduced motion calm still effects fade in fade out focus focus mode distraction free typing home page upcoming due dates logo start workspace default workspace home open"
+        "keywords": "appearance look color colour accent color color scheme red violet blue amber animations animation motion transitions reduced motion calm quiet effects fade in fade out focus focus mode distraction free typing home page upcoming due deadlines dates logo start workspace default workspace home open"
       },
       "chat": {
         "label": "AI chat settings",

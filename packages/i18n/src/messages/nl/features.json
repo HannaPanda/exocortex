@@ -1854,5 +1854,14 @@
       "p2": "Verlaat je de gekozen werkruimte of wordt deze gearchiveerd, dan valt het logo vanzelf terug op de laatst gebruikte. Agenten lezen en stellen de keuze in met exo_me_preferences en exo_me_preferences_set (homeWorkspaceId)."
     },
     "where": "Instellingen, Weergave, sectie Startpagina. Ook te vinden via Strg + K met „Logo”."
+  },
+  "akzentfarbe": {
+    "title": "Accentkleur: barnsteen, rood, violet of blauw",
+    "summary": "Onder Instellingen → Weergave kies je de kleur waarin eXocortex knoppen, selecties, de focusrand en markeringen tekent: barnsteen (zoals voorheen), rood, violet of blauw. Het logo blijft altijd barnsteen.",
+    "details": {
+      "p1": "Elke kleur is zo afgestemd dat tekst en kaders er net zo goed op leesbaar blijven als bij barnsteen (WCAG AA). Alleen de signaalkleur verandert; het leisteen van de vlakken, de kleuren voor waarschuwingen en fouten en de kleuren die je zelf in de tekst instelt, blijven gelijk.",
+      "p2": "De keuze hoort bij je account en geldt op elk apparaat. Met Strg + K wissel je er ook tussen („Accentkleur: violet”). Agents lezen en stellen dit in via exo_me_preferences en exo_me_preferences_set, als accent (amber, red, violet of blue)."
+    },
+    "where": "Instellingen, Weergave. Ook in het opdrachtpalet."
   }
 }

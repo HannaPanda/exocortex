@@ -175,6 +175,13 @@
     "loadError": "Impossibile caricare le impostazioni"
   },
   "appearance": {
+    "accentHeading": "Colore",
+    "accentLegend": "Colore d’accento",
+    "accentAmber": "Ambra",
+    "accentRed": "Rosso",
+    "accentViolet": "Viola",
+    "accentBlue": "Blu",
+    "accentHint": "Il colore per pulsanti, selezione, contorni di selezione ed evidenziazioni. Ciascuno è calibrato per mantenere testo e bordi ben leggibili. L’ambra è il colore di eXocortex, e il logo resta sempre ambra.",
     "motionHeading": "Movimento",
     "motionLegend": "Animazioni",
     "motionOff": "No",

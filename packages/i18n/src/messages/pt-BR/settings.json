@@ -175,6 +175,13 @@
     "loadError": "Não foi possível carregar as configurações"
   },
   "appearance": {
+    "accentHeading": "Cor",
+    "accentLegend": "Cor de destaque",
+    "accentAmber": "Âmbar",
+    "accentRed": "Vermelho",
+    "accentViolet": "Violeta",
+    "accentBlue": "Azul",
+    "accentHint": "A cor para botões, seleção, anel de foco e destaques. Cada uma foi ajustada para que o texto e as bordas permaneçam legíveis. Âmbar é a cor do eXocortex, e o logotipo permanece sempre âmbar.",
     "motionHeading": "Movimento",
     "motionLegend": "Animações",
     "motionOff": "Desativado",

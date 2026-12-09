@@ -1854,5 +1854,14 @@
       "p2": "Verlässt du den gewählten Arbeitsbereich oder wird er archiviert, fällt das Logo von selbst auf den zuletzt genutzten zurück. Agenten lesen und setzen die Wahl mit exo_me_preferences und exo_me_preferences_set (homeWorkspaceId)."
     },
     "where": "Einstellungen, Darstellung, Abschnitt Startseite. Auch über Strg + K mit „Logo“ zu finden."
+  },
+  "akzentfarbe": {
+    "title": "Akzentfarbe: Bernstein, Rot, Violett oder Blau",
+    "summary": "Unter Einstellungen → Darstellung wählst du die Farbe, in der eXocortex Knöpfe, die Auswahl, den Fokusrahmen und Hervorhebungen zeichnet: Bernstein (wie bisher), Rot, Violett oder Blau. Das Logo bleibt immer Bernstein.",
+    "details": {
+      "p1": "Jede Farbe ist so abgestimmt, dass Schrift und Rahmen darauf genauso gut lesbar bleiben wie beim Bernstein (WCAG AA). Nur die Signalfarbe wechselt; der Schiefer der Flächen, die Farben für Warnungen und Fehler und die Farben, die du im Text selbst setzt, bleiben gleich.",
+      "p2": "Die Wahl gehört zu deinem Konto und gilt auf jedem Gerät. Mit Strg + K wechselst du sie ebenfalls („Akzentfarbe: Violett“). Agenten lesen und setzen sie über exo_me_preferences und exo_me_preferences_set, als accent (amber, red, violet oder blue)."
+    },
+    "where": "Einstellungen, Darstellung. Außerdem in der Befehlspalette."
   }
 }

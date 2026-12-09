@@ -13748,6 +13748,26 @@
       "source": "cffc2b6c6dd4abdb",
       "output": "dfd3903b33930b46"
     },
+    "features.akzentfarbe.details.p1": {
+      "source": "d33e00f642e984ce",
+      "output": "c1a7720257612b81"
+    },
+    "features.akzentfarbe.details.p2": {
+      "source": "704de87f09a67cff",
+      "output": "2da8b580b6bb499e"
+    },
+    "features.akzentfarbe.summary": {
+      "source": "699d4a36ab89f74c",
+      "output": "3a3ccb3d9a0e8baa"
+    },
+    "features.akzentfarbe.title": {
+      "source": "4184bea4f2327b99",
+      "output": "a8f5d6f4b0ce13d1"
+    },
+    "features.akzentfarbe.where": {
+      "source": "bbec350d61d80314",
+      "output": "107f3a32f609e9b6"
+    },
     "features.anbieter-routing.details.p1": {
       "source": "7e27e66f0a765c08",
       "output": "cd5e0bf39204dadf"
@@ -21100,6 +21120,34 @@
       "source": "a11a0bd5225429d7",
       "output": "a5af2a9ec78712ac"
     },
+    "settings.appearance.accentAmber": {
+      "source": "78de18fd36c58cb6",
+      "output": "a5cccbcead7dcd65"
+    },
+    "settings.appearance.accentBlue": {
+      "source": "8d55f705cf2bad60",
+      "output": "ec7d56a01607001e"
+    },
+    "settings.appearance.accentHeading": {
+      "source": "a952c8f76f58ad58",
+      "output": "6b73191a0a4b6742"
+    },
+    "settings.appearance.accentHint": {
+      "source": "fd2a6442a324b9ef",
+      "output": "2d4e26e9d8cae312"
+    },
+    "settings.appearance.accentLegend": {
+      "source": "f3d79b77ced46508",
+      "output": "baeefbad50a33e7c"
+    },
+    "settings.appearance.accentRed": {
+      "source": "2207deb65b865e54",
+      "output": "ba19e9c3d5f49882"
+    },
+    "settings.appearance.accentViolet": {
+      "source": "9e93662965a5dd7d",
+      "output": "2a36428839a37e68"
+    },
     "settings.appearance.focusHeading": {
       "source": "cddad10bbc24cced",
       "output": "047cfdebdd839f7b"
@@ -24848,6 +24896,34 @@
       "source": "7e19da9cfe375dfc",
       "output": "d0c6577f4830f5ad"
     },
+    "shell.paletteCommands.accent.amber": {
+      "source": "78de18fd36c58cb6",
+      "output": "a5cccbcead7dcd65"
+    },
+    "shell.paletteCommands.accent.blue": {
+      "source": "8d55f705cf2bad60",
+      "output": "ec7d56a01607001e"
+    },
+    "shell.paletteCommands.accent.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8e5b5eef50045f96"
+    },
+    "shell.paletteCommands.accent.keywords": {
+      "source": "a27cf30fbd8fea5f",
+      "output": "719866b557a70ec3"
+    },
+    "shell.paletteCommands.accent.label": {
+      "source": "2ed9b5c20caa346b",
+      "output": "8cc920c8778aa36f"
+    },
+    "shell.paletteCommands.accent.red": {
+      "source": "2207deb65b865e54",
+      "output": "ba19e9c3d5f49882"
+    },
+    "shell.paletteCommands.accent.violet": {
+      "source": "9e93662965a5dd7d",
+      "output": "2a36428839a37e68"
+    },
     "shell.paletteCommands.activeBlockMarker.hint": {
       "source": "56e2496e102d9000",
       "output": "8e5b5eef50045f96"
@@ -26157,8 +26233,8 @@
       "output": "592fa572a4edc20d"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "b134402b06aeea25",
-      "output": "7dc475f6c6239775"
+      "source": "2446fc129821c48f",
+      "output": "9a2503215fb5f378"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -43214,6 +43290,26 @@
       "source": "cffc2b6c6dd4abdb",
       "output": "62b644c93e49702d"
     },
+    "features.akzentfarbe.details.p1": {
+      "source": "d33e00f642e984ce",
+      "output": "2e6e28de364dd021"
+    },
+    "features.akzentfarbe.details.p2": {
+      "source": "704de87f09a67cff",
+      "output": "bb06156f19f7c654"
+    },
+    "features.akzentfarbe.summary": {
+      "source": "699d4a36ab89f74c",
+      "output": "9659c1b836c26434"
+    },
+    "features.akzentfarbe.title": {
+      "source": "4184bea4f2327b99",
+      "output": "44849fe4c397bef6"
+    },
+    "features.akzentfarbe.where": {
+      "source": "bbec350d61d80314",
+      "output": "dee6f5f30b4b9e54"
+    },
     "features.anbieter-routing.details.p1": {
       "source": "7e27e66f0a765c08",
       "output": "4d07ecee3a3b3180"
@@ -50566,6 +50662,34 @@
       "source": "a11a0bd5225429d7",
       "output": "65df98803f9e6565"
     },
+    "settings.appearance.accentAmber": {
+      "source": "78de18fd36c58cb6",
+      "output": "ff33900f1081e36b"
+    },
+    "settings.appearance.accentBlue": {
+      "source": "8d55f705cf2bad60",
+      "output": "b0bf526b23af1961"
+    },
+    "settings.appearance.accentHeading": {
+      "source": "a952c8f76f58ad58",
+      "output": "6b73191a0a4b6742"
+    },
+    "settings.appearance.accentHint": {
+      "source": "fd2a6442a324b9ef",
+      "output": "e835422c23c9418d"
+    },
+    "settings.appearance.accentLegend": {
+      "source": "f3d79b77ced46508",
+      "output": "c86ed6cd55c36b02"
+    },
+    "settings.appearance.accentRed": {
+      "source": "2207deb65b865e54",
+      "output": "7069e90c206b0e2d"
+    },
+    "settings.appearance.accentViolet": {
+      "source": "9e93662965a5dd7d",
+      "output": "264f2ba06e85cbaf"
+    },
     "settings.appearance.focusHeading": {
       "source": "cddad10bbc24cced",
       "output": "e5f08b67e7c278ea"
@@ -54314,6 +54438,34 @@
       "source": "7e19da9cfe375dfc",
       "output": "967d72bd4b5ad9c6"
     },
+    "shell.paletteCommands.accent.amber": {
+      "source": "78de18fd36c58cb6",
+      "output": "ff33900f1081e36b"
+    },
+    "shell.paletteCommands.accent.blue": {
+      "source": "8d55f705cf2bad60",
+      "output": "b0bf526b23af1961"
+    },
+    "shell.paletteCommands.accent.hint": {
+      "source": "56e2496e102d9000",
+      "output": "e7a13ba480ac5fbf"
+    },
+    "shell.paletteCommands.accent.keywords": {
+      "source": "a27cf30fbd8fea5f",
+      "output": "5057cbba9cf292b1"
+    },
+    "shell.paletteCommands.accent.label": {
+      "source": "2ed9b5c20caa346b",
+      "output": "e8e53e5f96a50a23"
+    },
+    "shell.paletteCommands.accent.red": {
+      "source": "2207deb65b865e54",
+      "output": "7069e90c206b0e2d"
+    },
+    "shell.paletteCommands.accent.violet": {
+      "source": "9e93662965a5dd7d",
+      "output": "264f2ba06e85cbaf"
+    },
     "shell.paletteCommands.activeBlockMarker.hint": {
       "source": "56e2496e102d9000",
       "output": "e7a13ba480ac5fbf"
@@ -55623,8 +55775,8 @@
       "output": "e70f16b9741043a9"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "b134402b06aeea25",
-      "output": "b7cde44074a0cb7c"
+      "source": "2446fc129821c48f",
+      "output": "8994f3d4ce121e13"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -72680,6 +72832,26 @@
       "source": "cffc2b6c6dd4abdb",
       "output": "f68bbb2a3758c7d1"
     },
+    "features.akzentfarbe.details.p1": {
+      "source": "d33e00f642e984ce",
+      "output": "c3ba5aac22b70660"
+    },
+    "features.akzentfarbe.details.p2": {
+      "source": "704de87f09a67cff",
+      "output": "a7954027348a608b"
+    },
+    "features.akzentfarbe.summary": {
+      "source": "699d4a36ab89f74c",
+      "output": "c9239ba21172a18f"
+    },
+    "features.akzentfarbe.title": {
+      "source": "4184bea4f2327b99",
+      "output": "899b8a07f39da761"
+    },
+    "features.akzentfarbe.where": {
+      "source": "bbec350d61d80314",
+      "output": "d205576cba285558"
+    },
     "features.anbieter-routing.details.p1": {
       "source": "7e27e66f0a765c08",
       "output": "4fa822caaecc313a"
@@ -80032,6 +80204,34 @@
       "source": "a11a0bd5225429d7",
       "output": "0feaf6c9b54b471c"
     },
+    "settings.appearance.accentAmber": {
+      "source": "78de18fd36c58cb6",
+      "output": "ede75034a8780830"
+    },
+    "settings.appearance.accentBlue": {
+      "source": "8d55f705cf2bad60",
+      "output": "573a30914f3e3150"
+    },
+    "settings.appearance.accentHeading": {
+      "source": "a952c8f76f58ad58",
+      "output": "4550720a1879721c"
+    },
+    "settings.appearance.accentHint": {
+      "source": "fd2a6442a324b9ef",
+      "output": "71f2c6e9de3f7717"
+    },
+    "settings.appearance.accentLegend": {
+      "source": "f3d79b77ced46508",
+      "output": "3f16b42d00657fb7"
+    },
+    "settings.appearance.accentRed": {
+      "source": "2207deb65b865e54",
+      "output": "31c2afaf8ba87d89"
+    },
+    "settings.appearance.accentViolet": {
+      "source": "9e93662965a5dd7d",
+      "output": "2a36428839a37e68"
+    },
     "settings.appearance.focusHeading": {
       "source": "cddad10bbc24cced",
       "output": "11ad8d3b3f4fb0d9"
@@ -83780,6 +83980,34 @@
       "source": "7e19da9cfe375dfc",
       "output": "58fab12c0300e19b"
     },
+    "shell.paletteCommands.accent.amber": {
+      "source": "78de18fd36c58cb6",
+      "output": "ede75034a8780830"
+    },
+    "shell.paletteCommands.accent.blue": {
+      "source": "8d55f705cf2bad60",
+      "output": "573a30914f3e3150"
+    },
+    "shell.paletteCommands.accent.hint": {
+      "source": "56e2496e102d9000",
+      "output": "5f89ef44e6192639"
+    },
+    "shell.paletteCommands.accent.keywords": {
+      "source": "a27cf30fbd8fea5f",
+      "output": "017f35753c4a7e97"
+    },
+    "shell.paletteCommands.accent.label": {
+      "source": "2ed9b5c20caa346b",
+      "output": "d4384f90c3a6e63d"
+    },
+    "shell.paletteCommands.accent.red": {
+      "source": "2207deb65b865e54",
+      "output": "31c2afaf8ba87d89"
+    },
+    "shell.paletteCommands.accent.violet": {
+      "source": "9e93662965a5dd7d",
+      "output": "2a36428839a37e68"
+    },
     "shell.paletteCommands.activeBlockMarker.hint": {
       "source": "56e2496e102d9000",
       "output": "5f89ef44e6192639"
@@ -85089,8 +85317,8 @@
       "output": "2434dc8fd4ae53e7"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "b134402b06aeea25",
-      "output": "52eefeb86849d9a1"
+      "source": "2446fc129821c48f",
+      "output": "0a9d8b266341c26a"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -102146,6 +102374,26 @@
       "source": "cffc2b6c6dd4abdb",
       "output": "b58b4269cc736026"
     },
+    "features.akzentfarbe.details.p1": {
+      "source": "d33e00f642e984ce",
+      "output": "7c08ced6194c1625"
+    },
+    "features.akzentfarbe.details.p2": {
+      "source": "704de87f09a67cff",
+      "output": "83a44da947cf030c"
+    },
+    "features.akzentfarbe.summary": {
+      "source": "699d4a36ab89f74c",
+      "output": "5dee26a2e58b8f1d"
+    },
+    "features.akzentfarbe.title": {
+      "source": "4184bea4f2327b99",
+      "output": "cebf217872b4888a"
+    },
+    "features.akzentfarbe.where": {
+      "source": "bbec350d61d80314",
+      "output": "cc67727aac29bd4d"
+    },
     "features.anbieter-routing.details.p1": {
       "source": "7e27e66f0a765c08",
       "output": "fc2bb2941f974ae2"
@@ -109498,6 +109746,34 @@
       "source": "a11a0bd5225429d7",
       "output": "da7cb3471f0b9244"
     },
+    "settings.appearance.accentAmber": {
+      "source": "78de18fd36c58cb6",
+      "output": "908ce04f51bd6cfd"
+    },
+    "settings.appearance.accentBlue": {
+      "source": "8d55f705cf2bad60",
+      "output": "be284ff59808c39f"
+    },
+    "settings.appearance.accentHeading": {
+      "source": "a952c8f76f58ad58",
+      "output": "245eccd84730f075"
+    },
+    "settings.appearance.accentHint": {
+      "source": "fd2a6442a324b9ef",
+      "output": "f4d72ea9bd48c6e9"
+    },
+    "settings.appearance.accentLegend": {
+      "source": "f3d79b77ced46508",
+      "output": "b34315aed969b10f"
+    },
+    "settings.appearance.accentRed": {
+      "source": "2207deb65b865e54",
+      "output": "4b3b853599579fa0"
+    },
+    "settings.appearance.accentViolet": {
+      "source": "9e93662965a5dd7d",
+      "output": "caeda42e92f6e40a"
+    },
     "settings.appearance.focusHeading": {
       "source": "cddad10bbc24cced",
       "output": "898ca0addfa51a3f"
@@ -113246,6 +113522,34 @@
       "source": "7e19da9cfe375dfc",
       "output": "a6d13fa892805408"
     },
+    "shell.paletteCommands.accent.amber": {
+      "source": "78de18fd36c58cb6",
+      "output": "908ce04f51bd6cfd"
+    },
+    "shell.paletteCommands.accent.blue": {
+      "source": "8d55f705cf2bad60",
+      "output": "be284ff59808c39f"
+    },
+    "shell.paletteCommands.accent.hint": {
+      "source": "56e2496e102d9000",
+      "output": "57e5cbbb32b3a0d4"
+    },
+    "shell.paletteCommands.accent.keywords": {
+      "source": "a27cf30fbd8fea5f",
+      "output": "9cb2fb980688bf72"
+    },
+    "shell.paletteCommands.accent.label": {
+      "source": "2ed9b5c20caa346b",
+      "output": "27ad1ba2fd29d833"
+    },
+    "shell.paletteCommands.accent.red": {
+      "source": "2207deb65b865e54",
+      "output": "4b3b853599579fa0"
+    },
+    "shell.paletteCommands.accent.violet": {
+      "source": "9e93662965a5dd7d",
+      "output": "caeda42e92f6e40a"
+    },
     "shell.paletteCommands.activeBlockMarker.hint": {
       "source": "56e2496e102d9000",
       "output": "57e5cbbb32b3a0d4"
@@ -114555,8 +114859,8 @@
       "output": "5091e364318e5e1c"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "b134402b06aeea25",
-      "output": "b557659e685a191f"
+      "source": "2446fc129821c48f",
+      "output": "3e0bae4f901cfca3"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -131612,6 +131916,26 @@
       "source": "cffc2b6c6dd4abdb",
       "output": "9293ad78f9dd1fff"
     },
+    "features.akzentfarbe.details.p1": {
+      "source": "d33e00f642e984ce",
+      "output": "7f677954f726a0c9"
+    },
+    "features.akzentfarbe.details.p2": {
+      "source": "704de87f09a67cff",
+      "output": "b712e2f8881a9e22"
+    },
+    "features.akzentfarbe.summary": {
+      "source": "699d4a36ab89f74c",
+      "output": "ecd43f9014bcafc8"
+    },
+    "features.akzentfarbe.title": {
+      "source": "4184bea4f2327b99",
+      "output": "9c32e8fc20504c7b"
+    },
+    "features.akzentfarbe.where": {
+      "source": "bbec350d61d80314",
+      "output": "053af4e836dbdfa4"
+    },
     "features.anbieter-routing.details.p1": {
       "source": "7e27e66f0a765c08",
       "output": "2979feb468198ea9"
@@ -138964,6 +139288,34 @@
       "source": "a11a0bd5225429d7",
       "output": "6265e0019afdca87"
     },
+    "settings.appearance.accentAmber": {
+      "source": "78de18fd36c58cb6",
+      "output": "db79acd05b52e168"
+    },
+    "settings.appearance.accentBlue": {
+      "source": "8d55f705cf2bad60",
+      "output": "8d62fc0ef5579dd2"
+    },
+    "settings.appearance.accentHeading": {
+      "source": "a952c8f76f58ad58",
+      "output": "a836e208bf212b98"
+    },
+    "settings.appearance.accentHint": {
+      "source": "fd2a6442a324b9ef",
+      "output": "30b2aab1a8114a31"
+    },
+    "settings.appearance.accentLegend": {
+      "source": "f3d79b77ced46508",
+      "output": "5355afbd63a633f1"
+    },
+    "settings.appearance.accentRed": {
+      "source": "2207deb65b865e54",
+      "output": "8ceda96681d3f60d"
+    },
+    "settings.appearance.accentViolet": {
+      "source": "9e93662965a5dd7d",
+      "output": "8b358118e156fa4e"
+    },
     "settings.appearance.focusHeading": {
       "source": "cddad10bbc24cced",
       "output": "5401c87ac0ab2db1"
@@ -142712,6 +143064,34 @@
       "source": "7e19da9cfe375dfc",
       "output": "2aae64d8f988489a"
     },
+    "shell.paletteCommands.accent.amber": {
+      "source": "78de18fd36c58cb6",
+      "output": "a5cccbcead7dcd65"
+    },
+    "shell.paletteCommands.accent.blue": {
+      "source": "8d55f705cf2bad60",
+      "output": "8d62fc0ef5579dd2"
+    },
+    "shell.paletteCommands.accent.hint": {
+      "source": "56e2496e102d9000",
+      "output": "14b5cab44361344a"
+    },
+    "shell.paletteCommands.accent.keywords": {
+      "source": "a27cf30fbd8fea5f",
+      "output": "e2ca87787c21cc02"
+    },
+    "shell.paletteCommands.accent.label": {
+      "source": "2ed9b5c20caa346b",
+      "output": "48090c1dbb3d6009"
+    },
+    "shell.paletteCommands.accent.red": {
+      "source": "2207deb65b865e54",
+      "output": "8ceda96681d3f60d"
+    },
+    "shell.paletteCommands.accent.violet": {
+      "source": "9e93662965a5dd7d",
+      "output": "2a36428839a37e68"
+    },
     "shell.paletteCommands.activeBlockMarker.hint": {
       "source": "56e2496e102d9000",
       "output": "14b5cab44361344a"
@@ -144021,8 +144401,8 @@
       "output": "a14505d655d3da55"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "b134402b06aeea25",
-      "output": "2175d2a6e6572b77"
+      "source": "2446fc129821c48f",
+      "output": "9acbfec66bb6f0f6"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -161078,6 +161458,26 @@
       "source": "cffc2b6c6dd4abdb",
       "output": "0514e72355114d74"
     },
+    "features.akzentfarbe.details.p1": {
+      "source": "d33e00f642e984ce",
+      "output": "ca83e656437fe3d9"
+    },
+    "features.akzentfarbe.details.p2": {
+      "source": "704de87f09a67cff",
+      "output": "b390acaf5853d1fc"
+    },
+    "features.akzentfarbe.summary": {
+      "source": "699d4a36ab89f74c",
+      "output": "9cb216d38330328f"
+    },
+    "features.akzentfarbe.title": {
+      "source": "4184bea4f2327b99",
+      "output": "5a2aac42719a7b9a"
+    },
+    "features.akzentfarbe.where": {
+      "source": "bbec350d61d80314",
+      "output": "2ea615e0294df4ce"
+    },
     "features.anbieter-routing.details.p1": {
       "source": "7e27e66f0a765c08",
       "output": "8672d359324bbeaf"
@@ -168430,6 +168830,34 @@
       "source": "a11a0bd5225429d7",
       "output": "f9d0dd64efc54c8a"
     },
+    "settings.appearance.accentAmber": {
+      "source": "78de18fd36c58cb6",
+      "output": "04654587785845d5"
+    },
+    "settings.appearance.accentBlue": {
+      "source": "8d55f705cf2bad60",
+      "output": "3c5cc4457ac63c50"
+    },
+    "settings.appearance.accentHeading": {
+      "source": "a952c8f76f58ad58",
+      "output": "9588fcfe7199e088"
+    },
+    "settings.appearance.accentHint": {
+      "source": "fd2a6442a324b9ef",
+      "output": "ea1b13c8ed405625"
+    },
+    "settings.appearance.accentLegend": {
+      "source": "f3d79b77ced46508",
+      "output": "a1f7832764d330dd"
+    },
+    "settings.appearance.accentRed": {
+      "source": "2207deb65b865e54",
+      "output": "110b498c062e1aea"
+    },
+    "settings.appearance.accentViolet": {
+      "source": "9e93662965a5dd7d",
+      "output": "5f80602d4cc4ff08"
+    },
     "settings.appearance.focusHeading": {
       "source": "cddad10bbc24cced",
       "output": "fca921765eb1125f"
@@ -172178,6 +172606,34 @@
       "source": "7e19da9cfe375dfc",
       "output": "f0d6a55e78200ece"
     },
+    "shell.paletteCommands.accent.amber": {
+      "source": "78de18fd36c58cb6",
+      "output": "04654587785845d5"
+    },
+    "shell.paletteCommands.accent.blue": {
+      "source": "8d55f705cf2bad60",
+      "output": "3c5cc4457ac63c50"
+    },
+    "shell.paletteCommands.accent.hint": {
+      "source": "56e2496e102d9000",
+      "output": "d1dc37c0683ad734"
+    },
+    "shell.paletteCommands.accent.keywords": {
+      "source": "a27cf30fbd8fea5f",
+      "output": "e85d199d279159f5"
+    },
+    "shell.paletteCommands.accent.label": {
+      "source": "2ed9b5c20caa346b",
+      "output": "dfc1512cf1f9f6f1"
+    },
+    "shell.paletteCommands.accent.red": {
+      "source": "2207deb65b865e54",
+      "output": "110b498c062e1aea"
+    },
+    "shell.paletteCommands.accent.violet": {
+      "source": "9e93662965a5dd7d",
+      "output": "5f80602d4cc4ff08"
+    },
     "shell.paletteCommands.activeBlockMarker.hint": {
       "source": "56e2496e102d9000",
       "output": "d1dc37c0683ad734"
@@ -173487,8 +173943,8 @@
       "output": "3dd7b88e5200cfbc"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "b134402b06aeea25",
-      "output": "d495aa73682fb860"
+      "source": "2446fc129821c48f",
+      "output": "4049051b7eceff38"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",
@@ -190544,6 +191000,26 @@
       "source": "cffc2b6c6dd4abdb",
       "output": "46845b4445451871"
     },
+    "features.akzentfarbe.details.p1": {
+      "source": "d33e00f642e984ce",
+      "output": "e613a7c0589beea3"
+    },
+    "features.akzentfarbe.details.p2": {
+      "source": "704de87f09a67cff",
+      "output": "d936bafada09ac42"
+    },
+    "features.akzentfarbe.summary": {
+      "source": "699d4a36ab89f74c",
+      "output": "f061a1dbdd53c2ab"
+    },
+    "features.akzentfarbe.title": {
+      "source": "4184bea4f2327b99",
+      "output": "f953033b56257475"
+    },
+    "features.akzentfarbe.where": {
+      "source": "bbec350d61d80314",
+      "output": "c340c72d525d58f6"
+    },
     "features.anbieter-routing.details.p1": {
       "source": "7e27e66f0a765c08",
       "output": "de5d46cad000644c"
@@ -197896,6 +198372,34 @@
       "source": "a11a0bd5225429d7",
       "output": "ff9ae3956ae5f45c"
     },
+    "settings.appearance.accentAmber": {
+      "source": "78de18fd36c58cb6",
+      "output": "a2c334da46a31c54"
+    },
+    "settings.appearance.accentBlue": {
+      "source": "8d55f705cf2bad60",
+      "output": "b0bf526b23af1961"
+    },
+    "settings.appearance.accentHeading": {
+      "source": "a952c8f76f58ad58",
+      "output": "2237b88f398fc8ac"
+    },
+    "settings.appearance.accentHint": {
+      "source": "fd2a6442a324b9ef",
+      "output": "a2bcedf7b3dd808a"
+    },
+    "settings.appearance.accentLegend": {
+      "source": "f3d79b77ced46508",
+      "output": "555148c1db655722"
+    },
+    "settings.appearance.accentRed": {
+      "source": "2207deb65b865e54",
+      "output": "6741b8b5e1c22dad"
+    },
+    "settings.appearance.accentViolet": {
+      "source": "9e93662965a5dd7d",
+      "output": "264f2ba06e85cbaf"
+    },
     "settings.appearance.focusHeading": {
       "source": "cddad10bbc24cced",
       "output": "3b2f19cb43ab23b2"
@@ -201644,6 +202148,34 @@
       "source": "7e19da9cfe375dfc",
       "output": "530b1a3da690a035"
     },
+    "shell.paletteCommands.accent.amber": {
+      "source": "78de18fd36c58cb6",
+      "output": "a2c334da46a31c54"
+    },
+    "shell.paletteCommands.accent.blue": {
+      "source": "8d55f705cf2bad60",
+      "output": "b0bf526b23af1961"
+    },
+    "shell.paletteCommands.accent.hint": {
+      "source": "56e2496e102d9000",
+      "output": "8bc2aceb9451cc2a"
+    },
+    "shell.paletteCommands.accent.keywords": {
+      "source": "a27cf30fbd8fea5f",
+      "output": "2b00e70f1ef68b1c"
+    },
+    "shell.paletteCommands.accent.label": {
+      "source": "2ed9b5c20caa346b",
+      "output": "817d50052c2d1406"
+    },
+    "shell.paletteCommands.accent.red": {
+      "source": "2207deb65b865e54",
+      "output": "6741b8b5e1c22dad"
+    },
+    "shell.paletteCommands.accent.violet": {
+      "source": "9e93662965a5dd7d",
+      "output": "264f2ba06e85cbaf"
+    },
     "shell.paletteCommands.activeBlockMarker.hint": {
       "source": "56e2496e102d9000",
       "output": "8bc2aceb9451cc2a"
@@ -202953,8 +203485,8 @@
       "output": "0a8a9ff9b9a20ecd"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
-      "source": "b134402b06aeea25",
-      "output": "4c4dd08ae3a26df1"
+      "source": "2446fc129821c48f",
+      "output": "6b533621fbfccbb0"
     },
     "shell.paletteCommands.settingsSections.appearance.label": {
       "source": "beefae894effa55a",

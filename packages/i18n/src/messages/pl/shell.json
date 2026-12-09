@@ -294,6 +294,15 @@
       "upcomingOff": "Ukryj „Nadchodzące” na stronie głównej",
       "upcomingKeywords": "nadchodzące terminy kalendarz terminy wkrótce dzisiaj jutro strona główna przegląd ukryj pokaż wygląd"
     },
+    "accent": {
+      "label": "Kolor akcentu: {name}",
+      "amber": "Bursztynowy",
+      "red": "Czerwony",
+      "violet": "Fioletowy",
+      "blue": "Niebieski",
+      "hint": "Dotyczy twojego konta",
+      "keywords": "kolor akcentu akcent kolor kolory schemat kolorów schemat motyw theme czerwony fioletowy liliowy niebieski bursztynowy pomarańczowy żółty wygląd ustawienia"
+    },
     "contextOpen": "Otwórz panel kontekstowy",
     "contextOpenPlaceholder": "Która zakładka?",
     "contextOpenKeywords": "kontekst panel kontekstowy zakładka tab panel pasek boczny po prawej",
@@ -451,7 +460,7 @@
       },
       "appearance": {
         "label": "Dostosuj wygląd",
-        "keywords": "wygląd motyw animacje animacja ruch przejścia ograniczony ruch spokojny efekty pojawianie zanikanie skupienie tryb skupienia bez rozpraszania pisanie strona główna wkrótce termin terminy logo domyślny obszar roboczy domyślny obszar roboczy dom otwieranie"
+        "keywords": "wygląd prezencja kolor kolor akcentu schemat kolorów czerwony fioletowy niebieski bursztynowy animacje animacja ruch przejścia zredukowany ruch spokojny cichy efekty pojawianie się znikanie fokus tryb skupienia bez rozpraszania pisanie strona startowa wkrótce termin terminy logo domyślny obszar roboczy standardowy obszar roboczy strona główna home otwórz"
       },
       "chat": {
         "label": "Ustawienia czatu AI",

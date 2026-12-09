@@ -31,6 +31,7 @@ apps/web/src/components/palette/
   time-format-commands.tsx the clock every time is written on: as the language does, 24 or 12 hours (#255)
   time-zone-commands.tsx   keeping the device's zone for the account, or following the device again (#328)
   motion-commands.tsx      how much the interface moves: off, subtle or more (#299)
+  accent-commands.tsx      the accent colour the interface draws in: amber, red, violet or blue, offering the three that are not current (#371)
   contributions.tsx        usePaletteContribution: commands a mounted surface offers
   palette-requests.tsx     usePaletteRequest: asking a control elsewhere to act
   page-commands.tsx        the open page's actions (body and top-bar menu), layout and move menus

@@ -21,6 +21,7 @@ import {
   useIsMobile,
 } from '@exocortex/ui';
 
+import { AccentSync } from '@/components/accent-sync';
 import { AiSelectionProvider, useAiSelection } from '@/components/ai/ai-selection';
 import { ChatStartProvider } from '@/components/ai/chat-start';
 import { PageInsertTargetsProvider } from '@/components/ai/page-insert';
@@ -368,6 +369,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
         <SkipToContentLink />
         <LocaleSync />
         <MotionSync />
+        <AccentSync />
 
         <Topbar
           workspaceId={workspaceId}

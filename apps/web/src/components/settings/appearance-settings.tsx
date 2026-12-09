@@ -3,7 +3,12 @@
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import { MOTION_LEVELS, type MotionLevel } from '@exocortex/contracts';
+import {
+  ACCENT_COLOURS,
+  type AccentColour,
+  MOTION_LEVELS,
+  type MotionLevel,
+} from '@exocortex/contracts';
 import {
   Alert,
   AlertDescription,
@@ -19,6 +24,7 @@ import {
   Switch,
 } from '@exocortex/ui';
 
+import { useAccentPreference } from '@/lib/api/accent-preference';
 import { useHomeWorkspacePreference } from '@/lib/api/home-workspace-preference';
 import {
   useMotionPreference,
@@ -48,13 +54,32 @@ function useSystemReducedMotion(): boolean {
   );
 }
 
+function isAccentColour(value: unknown): value is AccentColour {
+  return typeof value === 'string' && (ACCENT_COLOURS as readonly string[]).includes(value);
+}
+
+/**
+ * A dot in an accent colour, painted by the token itself: the attribute
+ * swaps the signal scale inside the dot, so what the list shows is what the
+ * interface will draw in (issue #371).
+ */
+function AccentSwatch({ accent }: { accent: AccentColour }) {
+  return (
+    <span
+      data-accent={accent}
+      className="inline-block size-3 shrink-0 rounded-full bg-primary"
+      aria-hidden
+    />
+  );
+}
+
 function isMotionLevel(value: unknown): value is MotionLevel {
   return typeof value === 'string' && (MOTION_LEVELS as readonly string[]).includes(value);
 }
 
 /**
- * How the interface looks and moves for this account (issue #299): for now,
- * how much it moves, and whether the chrome steps back while one writes (the
+ * How the interface looks and moves for this account (issue #299): the
+ * accent colour it draws in (issue #371), how much it moves, and whether the chrome steps back while one writes (the
  * focus mode). A select like the editor's, with the chosen level
  * explained underneath, whether the start page shows what is due soon
  * (issue #353), which workspace the logo opens (issue #369), and a line saying so when the operating system has
@@ -64,6 +89,7 @@ function isMotionLevel(value: unknown): value is MotionLevel {
 export function AppearanceSettings() {
   const t = useTranslations('settings.appearance');
   const query = useUserPreferences();
+  const accent = useAccentPreference();
   const motion = useMotionPreference();
   const typingFocus = useTypingFocusPreference();
   const upcoming = useOverviewUpcomingPreference();
@@ -72,6 +98,14 @@ export function AppearanceSettings() {
   const systemReduced = useSystemReducedMotion();
   const [failed, setFailed] = React.useState(false);
 
+  const accentLabel = (colour: AccentColour) =>
+    colour === 'amber'
+      ? t('accentAmber')
+      : colour === 'red'
+        ? t('accentRed')
+        : colour === 'violet'
+          ? t('accentViolet')
+          : t('accentBlue');
   const labelOf = (level: MotionLevel) =>
     level === 'off' ? t('motionOff') : level === 'subtle' ? t('motionSubtle') : t('motionMore');
   const hint =
@@ -99,6 +133,51 @@ export function AppearanceSettings() {
         <ErrorState title={t('loadError')} onRetry={() => void query.refetch()} />
       ) : (
         <>
+          <section className="flex flex-col gap-5" aria-labelledby="appearance-accent-heading">
+            <SectionRule as="h2" id="appearance-accent-heading">
+              {t('accentHeading')}
+            </SectionRule>
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="accent-colour">{t('accentLegend')}</Label>
+              <Select
+                value={accent.accent}
+                onValueChange={(value) => {
+                  if (!isAccentColour(value)) return;
+                  setFailed(false);
+                  accent.change(value, { onError: () => setFailed(true) });
+                }}
+              >
+                <SelectTrigger
+                  id="accent-colour"
+                  className="w-full sm:w-72"
+                  data-testid="accent-colour"
+                  aria-describedby="accent-colour-hint"
+                >
+                  <SelectValue>
+                    {() => (
+                      <span className="flex items-center gap-2">
+                        <AccentSwatch accent={accent.accent} />
+                        {accentLabel(accent.accent)}
+                      </span>
+                    )}
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  {ACCENT_COLOURS.map((colour) => (
+                    <SelectItem key={colour} value={colour}>
+                      <span className="flex items-center gap-2">
+                        <AccentSwatch accent={colour} />
+                        {accentLabel(colour)}
+                      </span>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p id="accent-colour-hint" className="max-w-measure text-xs text-muted-foreground">
+                {t('accentHint')}
+              </p>
+            </div>
+          </section>
           <section className="flex flex-col gap-5" aria-labelledby="appearance-motion-heading">
             <SectionRule as="h2" id="appearance-motion-heading">
               {t('motionHeading')}

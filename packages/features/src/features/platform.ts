@@ -120,6 +120,14 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     shortcuts: ['Strg+K, dann „Animationen“'],
   }),
   defineFeature({
+    id: 'akzentfarbe',
+    area: 'hilfe',
+    since: '2026-12-09',
+    references: ['#371', '#299'],
+    ui: { path: '/arbeitsbereich?einstellungen=appearance' },
+    shortcuts: ['Strg+K, dann „Akzentfarbe“'],
+  }),
+  defineFeature({
     id: 'fokus-modus-beim-schreiben',
     area: 'hilfe',
     since: '2026-12-03',

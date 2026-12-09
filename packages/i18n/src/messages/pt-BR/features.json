@@ -1854,5 +1854,14 @@
       "p2": "Se você sair do espaço de trabalho escolhido ou se ele for arquivado, o logo voltará automaticamente para o último usado. Os agentes leem e definem essa escolha com exo_me_preferences e exo_me_preferences_set (homeWorkspaceId)."
     },
     "where": "Configurações, Aparência, seção Página inicial. Também pode ser encontrado via Strg + K buscando por „Logo“."
+  },
+  "akzentfarbe": {
+    "title": "Cor de destaque: âmbar, vermelho, violeta ou azul",
+    "summary": "Em Configurações → Aparência, você escolhe a cor com que o eXocortex exibe botões, seleções, bordas de foco e destaques: âmbar (como antes), vermelho, violeta ou azul. O logotipo permanece sempre âmbar.",
+    "details": {
+      "p1": "Cada cor é ajustada para que o texto e as bordas continuem tão legíveis quanto no âmbar (WCAG AA). Apenas a cor de destaque muda; o tom de ardósia das superfícies, as cores de avisos e erros e as cores que você define no próprio texto permanecem iguais.",
+      "p2": "A escolha fica vinculada à sua conta e vale em qualquer dispositivo. Você também pode alterá-la com Strg + K („Cor de destaque: Violeta”). Os agentes a leem e definem por meio de exo_me_preferences e exo_me_preferences_set, como accent (amber, red, violet ou blue)."
+    },
+    "where": "Configurações, Aparência. Também na paleta de comandos."
   }
 }

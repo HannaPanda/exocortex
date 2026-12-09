@@ -294,6 +294,15 @@
       "upcomingOff": "Ocultar «Próximos vencimientos» en la página de inicio",
       "upcomingKeywords": "próximos vencimientos citas calendario plazos pronto hoy mañana inicio resumen ocultar mostrar apariencia"
     },
+    "accent": {
+      "label": "Color de acento: {name}",
+      "amber": "Ámbar",
+      "red": "Rojo",
+      "violet": "Violeta",
+      "blue": "Azul",
+      "hint": "Se aplica a tu cuenta",
+      "keywords": "color de acento acento color colores paleta de colores paleta tema theme rojo violeta morado azul ámbar naranja amarillo apariencia aspecto configuración ajustes"
+    },
     "contextOpen": "Abrir panel de contexto",
     "contextOpenPlaceholder": "¿Qué pestaña?",
     "contextOpenKeywords": "contexto panel pestaña tab barra lateral derecha",
@@ -451,7 +460,7 @@
       },
       "appearance": {
         "label": "Configurar apariencia",
-        "keywords": "apariencia aspecto animaciones animación movimiento transiciones movimiento reducido tranquilo quietud efectos atenuar desvanecer foco modo de concentración sin distracciones escribir inicio proximamente vencimiento citas logo espacio de trabajo de inicio predeterminado espacio de trabajo espacio de trabajo predeterminado casa home abrir"
+        "keywords": "apariencia aspecto color color de acento paleta de colores rojo violeta azul ámbar animaciones animación movimiento transiciones movimiento reducido quieto efectos fundido enfoque modo de concentración sin distracciones escribir inicio proximamente vencimiento fechas logo espacio de trabajo inicial espacio de trabajo predeterminado predeterminado espacio de trabajo casa home abrir"
       },
       "chat": {
         "label": "Ajustes del chat de IA",

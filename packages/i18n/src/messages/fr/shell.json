@@ -294,6 +294,15 @@
       "upcomingOff": "Masquer « Échéances proches » sur la page d’accueil",
       "upcomingKeywords": "échéances proches rendez-vous calendrier délais bientôt aujourd’hui demain page d’accueil aperçu masquer afficher apparence"
     },
+    "accent": {
+      "label": "Couleur d’accentuation : {name}",
+      "amber": "Ambre",
+      "red": "Rouge",
+      "violet": "Violet",
+      "blue": "Bleu",
+      "hint": "S’applique à ton compte",
+      "keywords": "couleur d’accentuation accent couleur couleurs palette de couleurs palette thème rouge violet bleu ambre orange jaune apparence aspect paramètres"
+    },
     "contextOpen": "Ouvrir le panneau contextuel",
     "contextOpenPlaceholder": "Quel onglet ?",
     "contextOpenKeywords": "contexte panneau onglet volet barre latérale droite",
@@ -451,7 +460,7 @@
       },
       "appearance": {
         "label": "Régler l’apparence",
-        "keywords": "apparence aspect animations animation mouvement transitions mouvements réduits calme silencieux effets fondu afficher masquer focus mode focus sans distraction saisie page d’accueil à venir échéance rendez-vous logo espace de travail initial espace de travail par défaut espace de travail défaut accueil home ouvrir"
+        "keywords": "apparence aspect couleur couleur d’accentuation palette de couleurs rouge violet bleu ambre animations animation mouvement transitions mouvements réduits calme effets fondu enchaîné fondu focus mode focus sans distraction frappe page d’accueil à venir échéance rendez-vous logo espace de travail de démarrage par défaut espace de travail espace de travail par défaut accueil home ouvrir"
       },
       "chat": {
         "label": "Paramètres du chat IA",

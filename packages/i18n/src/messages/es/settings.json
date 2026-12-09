@@ -175,6 +175,13 @@
     "loadError": "No se han podido cargar los ajustes"
   },
   "appearance": {
+    "accentHeading": "Color",
+    "accentLegend": "Color de acento",
+    "accentAmber": "Ámbar",
+    "accentRed": "Rojo",
+    "accentViolet": "Violeta",
+    "accentBlue": "Azul",
+    "accentHint": "El color de los botones, la selección, el marco de foco y los elementos destacados. Cada uno está ajustado para que el texto y los bordes sigan siendo fáciles de leer. El ámbar es el color de eXocortex, y el logotipo siempre permanece en ámbar.",
     "motionHeading": "Movimiento",
     "motionLegend": "Animaciones",
     "motionOff": "Desactivadas",

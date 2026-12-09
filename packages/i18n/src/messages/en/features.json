@@ -1854,5 +1854,14 @@
       "p2": "If you leave the chosen workspace or if it is archived, the logo automatically falls back to the last-used one. Agents read and set this choice using exo_me_preferences and exo_me_preferences_set (homeWorkspaceId)."
     },
     "where": "Settings, Appearance, Start page section. Can also be found via Strg + K with “Logo”."
+  },
+  "akzentfarbe": {
+    "title": "Accent color: amber, red, violet, or blue",
+    "summary": "Under Settings → Appearance, you choose the color eXocortex uses for buttons, selections, focus rings, and highlights: amber (as before), red, violet, or blue. The logo always stays amber.",
+    "details": {
+      "p1": "Each color is tuned so that text and borders remain just as legible as with amber (WCAG AA). Only the accent color changes; the slate background tones, colors for warnings and errors, and any colors you set in text yourself stay the same.",
+      "p2": "Your choice belongs to your account and applies across all devices. You can also change it with Ctrl + K (“Accent color: Violet”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as accent (amber, red, violet, or blue)."
+    },
+    "where": "Settings, Appearance. Also in the command palette."
   }
 }

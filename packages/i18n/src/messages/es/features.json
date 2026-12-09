@@ -1854,5 +1854,14 @@
       "p2": "Si abandonas el espacio de trabajo elegido o este se archiva, el logotipo volverá a abrir automáticamente el último utilizado. Los agentes leen y configuran esta opción con exo_me_preferences y exo_me_preferences_set (homeWorkspaceId)."
     },
     "where": "Ajustes, Apariencia, sección Página de inicio. También se puede encontrar mediante Strg + K buscando «Logo»."
+  },
+  "akzentfarbe": {
+    "title": "Color de acento: Ámbar, Rojo, Violeta o Azul",
+    "summary": "En Ajustes → Apariencia puedes elegir el color con el que eXocortex muestra los botones, la selección, el marco de enfoque y los elementos destacados: ámbar (como hasta ahora), rojo, violeta o azul. El logotipo siempre se mantiene en ámbar.",
+    "details": {
+      "p1": "Cada color está calibrado para que el texto y los bordes sigan siendo igual de legibles que con el ámbar (WCAG AA). Solo cambia el color distintivo; el tono pizarra de las superficies, los colores de advertencias y errores, y los colores que apliques en el propio texto siguen siendo los mismos.",
+      "p2": "La elección está vinculada a tu cuenta y se aplica en cualquier dispositivo. También puedes cambiarla con Strg + K („Color de acento: Violeta“). Los agentes la leen y configuran mediante exo_me_preferences y exo_me_preferences_set, como accent (amber, red, violet o blue)."
+    },
+    "where": "Ajustes, Apariencia. También en la paleta de comandos."
   }
 }

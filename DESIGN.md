@@ -331,6 +331,35 @@ desktop has drawn one for thirty years.
 all at a single 0.865. On a near-black background those values would have been
 glare. On this one they are the floor.
 
+### Accent colours
+
+A person may draw the interface in another signal colour (issue #371): under
+Einstellungen, Darstellung, in `Strg + K` ("Akzentfarbe") and as `accent` in
+`exo_me_preferences_set`. Amber stays the default and the brand; red, violet
+and blue are the alternatives. The choice sits on `<html data-accent>` (the
+root layout reads the `exocortex.accent` cookie for the first frame,
+`AccentSync` corrects it from the account), and `tokens.css` answers
+`[data-accent='…']` on any element, which is how `/design-system` shows all
+four side by side.
+
+Only the signal scale moves: `primary`, `primary-text`, `ring`,
+`accent-solid`, `accent-strong`, `accent-foreground` and `signal-line`. Every
+other token stays, and so does the logo: `logo.tsx` keeps the brand amber,
+because a mark is not a preference. Each alternative keeps the amber's
+lightness steps where sRGB allows it and is measured against the same
+thresholds (the full table is in `tokens.css`): `primary-text` clears 4.5:1 on
+`card` (4.8 to 5.0), `primary-foreground` on `primary` 5.7 to 7.9, `foreground`
+on `accent-strong` 4.8 to 5.1, and `ring` 3:1 on `card` (3.5 to 3.9). Red is
+the one exception to the lightness steps: a red that light is pink, so its
+fill sits at 0.71 and its ring is lifted to 0.77. It shares its hue with
+`destructive`, which is what was asked for; the two stay apart by lightness
+and by the label (dark on the accent, light on the destructive fill), and a
+destructive action always carries its icon and its word.
+
+The product is dark only (`data-theme="dark"` is fixed), so "light and dark"
+is one measurement today; a light theme would have to measure its own accent
+blocks.
+
 ### Option colours
 
 Nine `option-*` fills and one `option-foreground` paint a database option, the

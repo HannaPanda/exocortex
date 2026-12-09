@@ -175,6 +175,13 @@
     "loadError": "Die Einstellungen konnten nicht geladen werden"
   },
   "appearance": {
+    "accentHeading": "Farbe",
+    "accentLegend": "Akzentfarbe",
+    "accentAmber": "Bernstein",
+    "accentRed": "Rot",
+    "accentViolet": "Violett",
+    "accentBlue": "Blau",
+    "accentHint": "Die Farbe für Knöpfe, die Auswahl, den Fokusrahmen und Hervorhebungen. Jede ist so abgestimmt, dass Text und Rahmen gut lesbar bleiben. Bernstein ist die Farbe von eXocortex, und das Logo bleibt immer Bernstein.",
     "motionHeading": "Bewegung",
     "motionLegend": "Animationen",
     "motionOff": "Aus",

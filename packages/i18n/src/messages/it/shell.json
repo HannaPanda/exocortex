@@ -294,6 +294,15 @@
       "upcomingOff": "Nascondi „In scadenza“ dalla pagina iniziale",
       "upcomingKeywords": "in scadenza impegni calendario scadenze presto oggi domani pagina iniziale panoramica nascondi mostra aspetto"
     },
+    "accent": {
+      "label": "Colore di accento: {name}",
+      "amber": "Ambra",
+      "red": "Rosso",
+      "violet": "Viola",
+      "blue": "Blu",
+      "hint": "Vale per il tuo account",
+      "keywords": "colore di accento accento colore colori schema colori schema tema theme rosso viola lilla blu ambra arancione giallo aspetto aspetto visivo impostazioni"
+    },
     "contextOpen": "Apri pannello contestuale",
     "contextOpenPlaceholder": "Quale scheda?",
     "contextOpenKeywords": "contesto pannello contestuale scheda tab pannello barra laterale destra",
@@ -451,7 +460,7 @@
       },
       "appearance": {
         "label": "Imposta aspetto",
-        "keywords": "aspetto visualizzazione animazioni animazione movimento transizioni riduci movimento tranquillo fermo effetti dissolvenza comparsa scomparsa focus modalità focus senza distrazioni digitazione home page in arrivo scadenza scadenze appuntamenti logo area di lavoro iniziale predefinito area di lavoro area di lavoro predefinita casa home apri"
+        "keywords": "aspetto aspetto visivo colore colore di accento schema colori rosso viola blu ambra animazioni animazione movimento transizioni movimento ridotto calmo fermo effetti dissolvenza focus modalità focus senza distrazioni digitazione home page in arrivo scadenza scadenze logo area di lavoro iniziale predefinita area di lavoro area di lavoro predefinita home aprire"
       },
       "chat": {
         "label": "Impostazioni chat IA",
