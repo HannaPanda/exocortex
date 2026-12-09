@@ -619,7 +619,12 @@
       "headingLevel": "Niveau {level}",
       "answerToPage": "Insérer la dernière réponse de l’IA dans la page",
       "answerToNewPage": "Créer une nouvelle page avec la dernière réponse de l’IA",
-      "answerToPageKeywords": "ia chat réponse insérer intégrer page plus nouvelle page"
+      "answerToPageKeywords": "ia chat réponse insérer intégrer page plus nouvelle page",
+      "siblings": "Ouvrir une page au même niveau",
+      "siblingsKeywords": "page voisine sœurs niveau côté adjacent sauter changer chemin",
+      "siblingsPlaceholder": "Quelle page à ce niveau ?",
+      "siblingsEmpty": "Rien d’autre à ce niveau.",
+      "siblingsRows": "{count, plural, one {La # ligne de la base de données} many {Toutes les # lignes de la base de données} other {Toutes les # lignes de la base de données}}"
     },
     "database": {
       "newRow": "Nouvelle ligne",
@@ -741,6 +746,17 @@
     "aiWorking": "L’IA travaille ici en ce moment",
     "aiWorkingReading": "Une exécution de l’IA lit actuellement cette page. Rien n’est verrouillé, tu peux continuer à écrire.",
     "aiWorkingWriting": "Une exécution de l’IA écrit actuellement sur cette page. Rien n’est verrouillé, tu peux continuer à écrire."
+  },
+  "pageBreadcrumb": {
+    "label": "Chemin",
+    "topLevel": "Pages au premier niveau",
+    "below": "Pages sous « {title} »",
+    "untitled": "Sans titre",
+    "current": "actuel",
+    "allRows": "{count, plural, one {La # ligne de « {database} »} many {Toutes les # lignes de « {database} »} other {Toutes les # lignes de « {database} »}}",
+    "search": "Rechercher une page…",
+    "searchLabel": "Parcourir {level}",
+    "noMatch": "Aucune page correspondante à ce niveau."
   },
   "archiveConfirm": {
     "untitled": "Sans titre",

@@ -12,6 +12,7 @@ import {
   LayoutDashboardIcon,
   LayoutTemplateIcon,
   LinkIcon,
+  ListTreeIcon,
   PaletteIcon,
   PaperclipIcon,
   PencilIcon,
@@ -39,6 +40,8 @@ import {
 
 import { hasPageCover } from '@/components/document/cover-gallery';
 import { DocumentIcon } from '@/components/document/document-icon';
+import { pathLevels } from '@/components/shell/path-levels';
+import { documentHref } from '@/lib/document-href';
 
 import { useLatest, usePaletteContribution } from './contributions';
 import { keywordsOf, type PaletteCommand } from './palette-command';
@@ -307,6 +310,9 @@ export function pageMenuCommands(
   }
 
   const commands: PaletteCommand[] = [history];
+  // The path's last menu, by name (issue #373). Only with the tree at hand.
+  const siblings = tree === undefined ? null : siblingsMenu(detail, tree, t);
+  if (siblings !== null) commands.push(siblings);
   if (detail.canShare) {
     commands.push(
       command('share', t('share'), t('shareKeywords'), <Share2Icon className={ICON} />, () =>
@@ -347,6 +353,54 @@ export function pageMenuCommands(
   // hand, which a page opened through a share does not have.
   if (tree !== undefined) commands.push(moveMenu(detail, tree, h, t));
   return commands;
+}
+
+/**
+ * "Seite auf derselben Ebene öffnen → Betrieb" (issue #373): the menu behind
+ * the last separator of the path, the pages beside the open one, out of the
+ * sidebar's tree. Under a database the tree holds only the rows with
+ * sub-pages, so the menu ends with the way to the table and its count.
+ */
+function siblingsMenu(
+  detail: DocumentDetail,
+  tree: readonly DocumentTreeNode[],
+  t: PageT,
+): PaletteCommand | null {
+  const level = pathLevels(detail, tree).at(-1);
+  if (level === null || level === undefined) return null;
+  const entries: PaletteCommand[] = level.pages.map((page) => ({
+    id: `page-sibling-${page.id}`,
+    group: 'page',
+    label: page.title.trim() === '' ? t('untitled') : page.title,
+    hint: page.id === detail.id ? t('current') : undefined,
+    icon: (
+      <DocumentIcon icon={page.icon} iconColor={page.iconColor} type={page.type} className={ICON} />
+    ),
+    keywords: [],
+    href: documentHref(detail.workspaceId, page.id, page.type),
+  }));
+  const database = level.parent;
+  if (level.rowCount !== null && database !== null) {
+    entries.push({
+      id: `page-sibling-rows-${database.id}`,
+      group: 'page',
+      label: t('siblingsRows', { count: level.rowCount }),
+      icon: <TableIcon className={ICON} />,
+      keywords: [],
+      href: documentHref(detail.workspaceId, database.id, database.type),
+    });
+  }
+  return {
+    id: 'page-siblings',
+    group: 'page',
+    label: t('siblings'),
+    placeholder: t('siblingsPlaceholder'),
+    empty: t('siblingsEmpty'),
+    icon: <ListTreeIcon className={ICON} />,
+    keywords: keywordsOf(t('siblingsKeywords')),
+    searchable: true,
+    children: () => entries,
+  };
 }
 
 /**

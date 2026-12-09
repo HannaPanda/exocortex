@@ -619,7 +619,12 @@
       "headingLevel": "Livello {level}",
       "answerToPage": "Inserisci l’ultima risposta dell’IA nella pagina",
       "answerToNewPage": "Crea una nuova pagina con l’ultima risposta dell’IA",
-      "answerToPageKeywords": "ia chat risposta inserisci importa pagina piu nuova pagina"
+      "answerToPageKeywords": "ia chat risposta inserisci importa pagina piu nuova pagina",
+      "siblings": "Apri pagina sullo stesso livello",
+      "siblingsKeywords": "pagina adiacente livello accanto salta passa percorso",
+      "siblingsPlaceholder": "Quale pagina su questo livello?",
+      "siblingsEmpty": "Non c’è nient’altro su questo livello.",
+      "siblingsRows": "{count, plural, one {L’unica riga del database} many {Tutte le # righe del database} other {Tutte le # righe del database}}"
     },
     "database": {
       "newRow": "Nuova riga",
@@ -741,6 +746,17 @@
     "aiWorking": "L’IA sta lavorando qui",
     "aiWorkingReading": "Un’esecuzione dell’IA sta leggendo questa pagina. Non è bloccato nulla, puoi continuare a scrivere.",
     "aiWorkingWriting": "Un’esecuzione dell’IA sta scrivendo in questa pagina. Non è bloccato nulla, puoi continuare a scrivere."
+  },
+  "pageBreadcrumb": {
+    "label": "Percorso",
+    "topLevel": "Pagine al livello principale",
+    "below": "Pagine sotto «{title}»",
+    "untitled": "Senza titolo",
+    "current": "attuale",
+    "allRows": "{count, plural, one {L’unica riga di «{database}»} many {Tutte le # righe di «{database}»} other {Tutte le # righe di «{database}»}}",
+    "search": "Cerca pagina…",
+    "searchLabel": "Cerca in {level}",
+    "noMatch": "Nessuna pagina corrispondente su questo livello."
   },
   "archiveConfirm": {
     "untitled": "Senza titolo",

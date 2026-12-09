@@ -619,7 +619,12 @@
       "headingLevel": "Level {level}",
       "answerToPage": "Insert last AI response into page",
       "answerToNewPage": "Create last AI response as new page",
-      "answerToPageKeywords": "ai chat answer response insert paste page plus new page"
+      "answerToPageKeywords": "ai chat answer response insert paste page plus new page",
+      "siblings": "Open page on the same level",
+      "siblingsKeywords": "sibling neighbor level adjacent next jump switch path",
+      "siblingsPlaceholder": "Which page on this level?",
+      "siblingsEmpty": "Nothing else on this level.",
+      "siblingsRows": "{count, plural, one {The # row of the database} other {All # rows of the database}}"
     },
     "database": {
       "newRow": "New row",
@@ -741,6 +746,17 @@
     "aiWorking": "AI is working here",
     "aiWorkingReading": "An AI run is currently reading this page. Nothing is locked, you can keep writing.",
     "aiWorkingWriting": "An AI run is currently writing to this page. Nothing is locked, you can keep writing."
+  },
+  "pageBreadcrumb": {
+    "label": "Path",
+    "topLevel": "Pages at top level",
+    "below": "Pages under “{title}”",
+    "untitled": "Untitled",
+    "current": "current",
+    "allRows": "{count, plural, one {The # row of “{database}”} other {All # rows of “{database}”}}",
+    "search": "Search page …",
+    "searchLabel": "Search {level}",
+    "noMatch": "No page on this level matches."
   },
   "archiveConfirm": {
     "untitled": "Untitled",

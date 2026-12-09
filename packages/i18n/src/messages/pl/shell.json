@@ -619,7 +619,12 @@
       "headingLevel": "Poziom {level}",
       "answerToPage": "Wstaw ostatnią odpowiedź AI do strony",
       "answerToNewPage": "Utwórz nową stronę z ostatniej odpowiedzi AI",
-      "answerToPageKeywords": "ai czat odpowiedź wstaw przejmij strona plus nowa strona"
+      "answerToPageKeywords": "ai czat odpowiedź wstaw przejmij strona plus nowa strona",
+      "siblings": "Otwórz stronę na tym samym poziomie",
+      "siblingsKeywords": "sąsiednia strona rodzeństwo poziom obok przejdź zmień ścieżka",
+      "siblingsPlaceholder": "Która strona na tym poziomie?",
+      "siblingsEmpty": "Na tym poziomie nie ma nic innego.",
+      "siblingsRows": "{count, plural, one {Ta # pozycja z bazy danych} few {Wszystkie # pozycje z bazy danych} many {Wszystkie # pozycji z bazy danych} other {Wszystkie # pozycji z bazy danych}}"
     },
     "database": {
       "newRow": "Nowy wiersz",
@@ -741,6 +746,17 @@
     "aiWorking": "AI teraz tu pracuje",
     "aiWorkingReading": "AI czyta właśnie tę stronę. Nic nie jest zablokowane, możesz pisać dalej.",
     "aiWorkingWriting": "AI pisze właśnie na tej stronie. Nic nie jest zablokowane, możesz pisać dalej."
+  },
+  "pageBreadcrumb": {
+    "label": "Ścieżka",
+    "topLevel": "Strony na najwyższym poziomie",
+    "below": "Strony pod „{title}”",
+    "untitled": "Bez tytułu",
+    "current": "bieżąca",
+    "allRows": "{count, plural, one {Ta # pozycja z „{database}”} few {Wszystkie # pozycje z „{database}”} many {Wszystkie # pozycji z „{database}”} other {Wszystkie # pozycji z „{database}”}}",
+    "search": "Szukaj strony…",
+    "searchLabel": "Przeszukaj {level}",
+    "noMatch": "Żadna strona na tym poziomie nie pasuje."
   },
   "archiveConfirm": {
     "untitled": "Bez tytułu",

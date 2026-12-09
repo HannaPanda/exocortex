@@ -138,7 +138,31 @@ describe('pageMenuCommands', () => {
     node('projekte', [node('exocortex', [node('architektur')]), node('p1', [node('under-p1')])]),
     node('db', [node('row')], 'COLLECTION'),
   ];
-  const moving = page({ parentId: 'projekte' } as Partial<DocumentDetail>);
+  const moving = page({
+    workspaceId: 'w1',
+    parentId: 'projekte',
+    breadcrumb: [{ id: 'projekte', title: 'projekte', icon: null, iconColor: null }],
+  } as Partial<DocumentDetail>);
+
+  it('lists the pages beside the open one as links, the open one marked (issue #373)', () => {
+    const beside = childrenOf(pageMenuCommands(moving, false, menu, tPage, tree), 'page-siblings');
+    expect(ids(beside)).toEqual(['page-sibling-exocortex', 'page-sibling-p1']);
+    expect(beside[1]?.hint).toBe('current');
+    expect(beside[0]).toMatchObject({ href: '/arbeitsbereich/w1/seite/exocortex' });
+  });
+
+  it('ends the rows of a database with the way to the table and their count', () => {
+    const rows = [{ ...node('db', [node('row')], 'COLLECTION'), rowCount: 12 } as DocumentTreeNode];
+    const row = page({
+      id: 'other-row',
+      workspaceId: 'w1',
+      parentId: 'db',
+      breadcrumb: [{ id: 'db', title: 'db', icon: null, iconColor: null }],
+    } as Partial<DocumentDetail>);
+    const beside = childrenOf(pageMenuCommands(row, false, menu, tPage, rows), 'page-siblings');
+    expect(ids(beside)).toEqual(['page-sibling-row', 'page-sibling-rows-db']);
+    expect(beside[1]).toMatchObject({ href: '/arbeitsbereich/w1/seite/db' });
+  });
 
   it('walks the tree one level at a time, each level its own first answer', () => {
     const commands = pageMenuCommands(moving, false, menu, tPage, tree);

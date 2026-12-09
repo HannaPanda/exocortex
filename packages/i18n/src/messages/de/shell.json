@@ -619,7 +619,12 @@
       "headingLevel": "Ebene {level}",
       "answerToPage": "Letzte KI-Antwort in die Seite einfügen",
       "answerToNewPage": "Letzte KI-Antwort als neue Seite anlegen",
-      "answerToPageKeywords": "ki chat antwort einfügen übernehmen seite plus neue seite"
+      "answerToPageKeywords": "ki chat antwort einfügen übernehmen seite plus neue seite",
+      "siblings": "Seite auf derselben Ebene öffnen",
+      "siblingsKeywords": "nachbarseite geschwister ebene daneben nebenan springen wechseln pfad",
+      "siblingsPlaceholder": "Welche Seite auf dieser Ebene?",
+      "siblingsEmpty": "Auf dieser Ebene liegt sonst nichts.",
+      "siblingsRows": "{count, plural, one {Die # Zeile der Datenbank} other {Alle # Zeilen der Datenbank}}"
     },
     "database": {
       "newRow": "Neue Zeile",
@@ -741,6 +746,17 @@
     "aiWorking": "KI arbeitet gerade hier",
     "aiWorkingReading": "Ein KI-Lauf liest gerade diese Seite. Gesperrt ist nichts, du kannst weiterschreiben.",
     "aiWorkingWriting": "Ein KI-Lauf schreibt gerade in diese Seite. Gesperrt ist nichts, du kannst weiterschreiben."
+  },
+  "pageBreadcrumb": {
+    "label": "Pfad",
+    "topLevel": "Seiten auf der obersten Ebene",
+    "below": "Seiten unter „{title}“",
+    "untitled": "Ohne Titel",
+    "current": "aktuell",
+    "allRows": "{count, plural, one {Die # Zeile von „{database}“} other {Alle # Zeilen von „{database}“}}",
+    "search": "Seite suchen …",
+    "searchLabel": "{level} durchsuchen",
+    "noMatch": "Keine Seite auf dieser Ebene passt."
   },
   "archiveConfirm": {
     "untitled": "Unbenannt",

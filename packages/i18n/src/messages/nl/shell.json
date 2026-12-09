@@ -619,7 +619,12 @@
       "headingLevel": "Niveau {level}",
       "answerToPage": "Laatste AI-antwoord in de pagina invoegen",
       "answerToNewPage": "Laatste AI-antwoord als nieuwe pagina aanmaken",
-      "answerToPageKeywords": "ai chat antwoord invoegen overnemen pagina plus nieuwe pagina"
+      "answerToPageKeywords": "ai chat antwoord invoegen overnemen pagina plus nieuwe pagina",
+      "siblings": "Pagina op hetzelfde niveau openen",
+      "siblingsKeywords": "buurpagina zusterelement niveau ernaast daarnaast springen wisselen pad",
+      "siblingsPlaceholder": "Welke pagina op dit niveau?",
+      "siblingsEmpty": "Er bevindt zich verder niets op dit niveau.",
+      "siblingsRows": "{count, plural, one {De # rij van de database} other {Alle # rijen van de database}}"
     },
     "database": {
       "newRow": "Nieuwe rij",
@@ -741,6 +746,17 @@
     "aiWorking": "AI is hier nu bezig",
     "aiWorkingReading": "Een AI-run leest nu deze pagina. Er is niets vergrendeld, je kunt gewoon verder schrijven.",
     "aiWorkingWriting": "Een AI-run schrijft nu op deze pagina. Er is niets vergrendeld, je kunt gewoon verder schrijven."
+  },
+  "pageBreadcrumb": {
+    "label": "Pad",
+    "topLevel": "Pagina’s op het hoogste niveau",
+    "below": "Pagina’s onder „{title}“",
+    "untitled": "Zonder titel",
+    "current": "huidig",
+    "allRows": "{count, plural, one {De # rij van „{database}“} other {Alle # rijen van „{database}“}}",
+    "search": "Pagina zoeken …",
+    "searchLabel": "{level} doorzoeken",
+    "noMatch": "Geen pagina op dit niveau komt overeen."
   },
   "archiveConfirm": {
     "untitled": "Naamloos",

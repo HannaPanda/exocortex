@@ -133,6 +133,8 @@ export function DocumentTopBar({
   // The sidebar's tree, so it costs no second request; a database row is no
   // place to move a page to anyway.
   const tree = useDocumentTree(detail.viaShare ? undefined : workspaceId, { rows: 'count' });
+  // The path's menus read the same tree (issue #373).
+  const treeNodes = tree.data?.nodes;
   const guardedMove = useGuardedMove({ workspaceId, documentId, title: detail.title });
   // Choosing the place by searching, from the page's own menu (issue #337).
   const movePicker = useMovePagePicker({
@@ -154,13 +156,18 @@ export function DocumentTopBar({
       archive,
       restore: () => void restoreDocument.mutateAsync(documentId),
     },
-    tree.data?.nodes,
+    treeNodes,
   );
   useFavoriteToggleCommand(documentId, archived);
 
   return (
     <div className="flex items-center gap-2 border-b border-border px-6 py-2">
-      <PageBreadcrumb workspaceId={workspaceId} workspaceName={workspaceName} detail={detail} />
+      <PageBreadcrumb
+        workspaceId={workspaceId}
+        workspaceName={workspaceName}
+        detail={detail}
+        tree={treeNodes}
+      />
 
       {detail.aiRuleMode !== 'off' ? (
         <Badge variant="muted" data-testid="ai-rule-badge">
