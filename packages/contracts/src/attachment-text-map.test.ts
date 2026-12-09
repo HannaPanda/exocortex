@@ -5,6 +5,7 @@ import {
   buildAttachmentTextMap,
   keptPageStarts,
   readAttachmentText,
+  unplacedAttachmentPages,
 } from './attachment-text-map';
 
 /** A text of `pages` pages of `chars` characters each, with the page starts that describe it. */
@@ -42,6 +43,20 @@ describe('attachmentPageUnits', () => {
 
   it('knows no pages when none are stored', () => {
     expect(attachmentPageUnits([], 400)).toEqual([]);
+  });
+});
+
+describe('unplacedAttachmentPages (issue #378)', () => {
+  it('names every page that was read with the page before it', () => {
+    expect(unplacedAttachmentPages(attachmentPageUnits([0, 100, -1, -1, 300, 250], 400))).toEqual([
+      3, 4, 6,
+    ]);
+  });
+
+  it('names none when every page was placed, and none when no page is known', () => {
+    const { text, starts } = pagedText(60, 2_000);
+    expect(unplacedAttachmentPages(attachmentPageUnits(starts, text.length))).toEqual([]);
+    expect(unplacedAttachmentPages(attachmentPageUnits([], 400))).toEqual([]);
   });
 });
 

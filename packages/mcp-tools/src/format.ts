@@ -163,6 +163,11 @@ export function renderAttachmentTextMap(
     range: AttachmentTextRange | null;
     totalChars: number | null;
     pages: number | null;
+    /** Pages the file has by its own count, whether or not the text knows where they begin. */
+    documentPages?: number | null;
+    /** Pages whose start could not be placed; their text is read with the page before. */
+    unplacedPages?: readonly number[];
+    corrected?: boolean;
   },
 ): string {
   const { range, totalChars, pages } = context;
@@ -195,7 +200,53 @@ export function renderAttachmentTextMap(
   const find =
     ' Jede Zeile zeigt nur den Anfang ihres Teils; ein bestimmtes Wort findet exo_attachment_read_text ' +
     'mit find.';
-  return `${part}. Kein Textauszug, sondern die Gliederung. ${how}${coarse}${find}\n\n${entries}`;
+  const boundaries = describePageBoundaries(context);
+  return `${part}. Kein Textauszug, sondern die Gliederung. ${how}${boundaries}${coarse}${find}\n\n${entries}`;
+}
+
+/** Lists pages as "4, 7 und 9", the first ten of them, so a long list stays a sentence. */
+function listPages(pages: readonly number[]): string {
+  const shown = pages.slice(0, 10).map(String);
+  const rest = pages.length - shown.length;
+  if (rest > 0) return `${shown.join(', ')} und ${rest} weitere`;
+  if (shown.length === 1) return shown[0] ?? '';
+  return `${shown.slice(0, -1).join(', ')} und ${shown.at(-1) ?? ''}`;
+}
+
+/**
+ * What the map cannot say about pages, said out loud (issue #378): a text
+ * whose page boundaries are unknown, or pages that could not be told apart,
+ * would otherwise read as a document without pages or as a map that merges
+ * pages for no reason.
+ */
+function describePageBoundaries(context: {
+  pages: number | null;
+  documentPages?: number | null;
+  unplacedPages?: readonly number[];
+  corrected?: boolean;
+}): string {
+  const documentPages = context.documentPages ?? null;
+  if (context.pages === null) {
+    if (context.corrected === true) {
+      return ' Eine Korrektur wird ohne Seitengrenzen gelesen, Seitenangaben fehlen deshalb.';
+    }
+    if (documentPages === null || documentPages < 2) return '';
+    return (
+      ` Die Datei hat ${documentPages} Seiten, aber für diesen Text ist nicht bekannt, wo sie ` +
+      'beginnen: fromPage/toPage geht hier nicht, und die Karte nennt keine Seiten. ' +
+      'exo_attachment_reextract_text liest die Datei neu und trägt die Seitengrenzen nach, wenn sie sich finden lassen.'
+    );
+  }
+  const unplaced = context.unplacedPages ?? [];
+  if (unplaced.length === 0) return '';
+  const which =
+    unplaced.length === 1
+      ? `Seite ${listPages(unplaced)} ließ`
+      : `Die Seiten ${listPages(unplaced)} ließen`;
+  return (
+    ` ${which} sich nicht abgrenzen; ihr Text steht bei der Seite davor, ` +
+    'deshalb nennt die Karte dort mehrere Seiten in einem Eintrag.'
+  );
 }
 
 /**

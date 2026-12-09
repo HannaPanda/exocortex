@@ -548,6 +548,12 @@ export const attachmentTextReadResponseSchema = attachmentTextResponseSchema.ext
    * and a row extracted before pages were kept.
    */
   pages: z.number().int().positive().nullable().default(null),
+  /**
+   * Pages among them whose start could not be placed (issue #378): their text
+   * is read with the page before. Empty when every page was placed or none is
+   * known; a reader compares `pages` with `metadata.pageCount` for the latter.
+   */
+  unplacedPages: z.array(z.number().int().positive()).default([]),
 });
 export type AttachmentTextReadResponse = z.infer<typeof attachmentTextReadResponseSchema>;
 

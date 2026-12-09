@@ -130,6 +130,64 @@ describe('exo_attachment_read_text', () => {
     expect(result.text).toContain('Kein Textauszug, sondern die Gliederung');
     expect(result.text).toContain('- Seite 1: „Einleitung“ — fromPage 1 (9.000 Zeichen)');
     expect(result.text).toContain('- Seiten 2 bis 3: „Anhang A“ — fromPage 2, toPage 3');
+    expect(result.text).not.toContain('nicht abgrenzen');
+  });
+
+  it('says which pages could not be told apart, and when no page boundary is known (issue #378)', async () => {
+    const window = {
+      kind: 'window' as const,
+      title: 'Erster Absatz',
+      level: null,
+      fromChar: 0,
+      toChar: 30_000,
+      chars: 30_000,
+      fromPage: null,
+      toPage: null,
+      parts: 1,
+    };
+    const longText = {
+      ...baseResponse,
+      text: '',
+      machineText: null,
+      view: 'map' as const,
+      map: { mode: 'windows' as const, coarsened: false, entries: [window] },
+      range: { fromChar: 0, toChar: 30_000, fromPage: null, toPage: null },
+      totalChars: 30_000,
+    };
+
+    const partial = await attachmentReadTextTool.run(
+      createFakeClient({
+        ...longText,
+        map: {
+          mode: 'pages',
+          coarsened: false,
+          entries: [{ ...window, kind: 'pages', fromPage: 1, toPage: 3 }],
+        },
+        pages: 3,
+        unplacedPages: [2, 3],
+      }).client,
+      { attachmentId: 'attachment1' },
+    );
+    expect(partial.text).toContain('Die Seiten 2 und 3 ließen sich nicht abgrenzen');
+
+    const unknown = await attachmentReadTextTool.run(
+      createFakeClient({ ...longText, metadata: { extractor: 'openrouter', pageCount: 55 } })
+        .client,
+      { attachmentId: 'attachment1' },
+    );
+    expect(unknown.text).toContain(
+      'Die Datei hat 55 Seiten, aber für diesen Text ist nicht bekannt, wo sie beginnen',
+    );
+
+    const corrected = await attachmentReadTextTool.run(
+      createFakeClient({
+        ...longText,
+        metadata: { extractor: 'openrouter', pageCount: 55 },
+        correction: { editedAt: '2026-05-02T00:00:00.000Z', editedById: 'user00000001' },
+      }).client,
+      { attachmentId: 'attachment1' },
+    );
+    expect(corrected.text).toContain('Eine Korrektur wird ohne Seitengrenzen gelesen');
   });
 
   it('names the pages a phrase stands on, and says what a miss means', async () => {

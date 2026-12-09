@@ -126,6 +126,20 @@ export function attachmentPageUnits(
   return units;
 }
 
+/**
+ * Pages whose start the extraction could not tell (issue #378): every page a
+ * unit holds after its first. Their text is there, inside the page before,
+ * which is why a reader has to be told rather than left to wonder why a map
+ * says "pages 4 to 5".
+ */
+export function unplacedAttachmentPages(units: readonly AttachmentPageUnit[]): number[] {
+  const pages: number[] = [];
+  for (const unit of units) {
+    for (let page = unit.fromPage + 1; page <= unit.toPage; page += 1) pages.push(page);
+  }
+  return pages;
+}
+
 /** What a caller asked for; every field optional, as on the wire. */
 export interface AttachmentTextReadRequest {
   maxChars?: number;

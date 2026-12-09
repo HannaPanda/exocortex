@@ -568,6 +568,9 @@ export const attachmentReadTextTool: AnyToolDefinition = defineTool({
               range: result.range,
               totalChars: result.totalChars,
               pages: result.pages,
+              documentPages: result.metadata?.pageCount ?? null,
+              unplacedPages: result.unplacedPages,
+              corrected: result.correction !== null,
             })
           : `${describeRange(result)}${result.text ?? ''}`;
     return {

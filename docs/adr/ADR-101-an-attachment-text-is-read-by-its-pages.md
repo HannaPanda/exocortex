@@ -132,3 +132,20 @@ What this does not do: no passages and no vectors for attachment text, no
 attachment passages in `exo_context_compile`, and a keyword hit in an
 attachment still names the file and not the page (ADR-100), which would need
 the page starts carried into the search block map.
+
+## Addendum (2026-12-09, issue #378)
+
+A 55-page PDF was extracted after this decision and still had no page starts.
+The cause was not the placement: docling-serve's synchronous route answers 504
+after `DOCLING_SERVE_MAX_SYNC_WAIT` (120 s), so the conversion fell through to
+the OpenRouter engine, whose answer for that document carried no `### Page N`
+headings. Docling is now asked through its task API (start, poll, fetch the
+result), which has no such ceiling; the worker's 15-minute deadline is the only
+one left.
+
+A missing page is no longer silent either. The read answers `unplacedPages`
+beside `pages`, and the map the tool renders says in words which pages could
+not be told apart, or, when the file names pages the text does not know, that
+`fromPage`/`toPage` cannot work and a re-extraction may add them. The rule
+against a sweep stands: only the rows the fault left without pages were
+re-extracted.

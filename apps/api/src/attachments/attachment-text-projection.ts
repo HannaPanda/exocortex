@@ -8,6 +8,7 @@ import {
   isAttachmentTextErrorCode,
   readAttachmentText,
   screeningFromColumn,
+  unplacedAttachmentPages,
 } from '@exocortex/contracts';
 
 import { AppError } from '../common/app-error';
@@ -130,9 +131,13 @@ export function shapeTextRead(
   query: AttachmentTextReadQuery,
 ): AttachmentTextReadResponse {
   const text = projected.text;
-  const pages =
-    text === null ? null : (attachmentPageUnits(pageStarts, text.length).at(-1)?.toPage ?? null);
-  const base = { totalChars: text?.length ?? null, pages };
+  const units = text === null ? [] : attachmentPageUnits(pageStarts, text.length);
+  const pages = units.at(-1)?.toPage ?? null;
+  const base = {
+    totalChars: text?.length ?? null,
+    pages,
+    unplacedPages: unplacedAttachmentPages(units),
+  };
   const asked = Object.values(query).some((value) => value !== undefined);
   if (!asked || text === null) {
     return {

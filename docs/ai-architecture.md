@@ -1356,7 +1356,13 @@ placed), written with the text: Docling's are placed by
 `locateDoclingPages` (`packages/ai/src/docling-pages.ts`) from the provenance
 in its JSON, OpenRouter's from its `### Page N` headings, office files have
 none. A correction is read without pages, and a PDF extracted before
-2026-11-28 gains them on its next extraction.
+2026-11-28 gains them on its next extraction. The read answers
+`unplacedPages`, the pages whose start could not be placed and are read with
+the page before, and the tool's map says so in words: which pages could not be
+told apart, or, when a PDF's `metadata.pageCount` names pages but the text
+knows none (an old row, the OpenRouter fallback without its headings), that
+`fromPage`/`toPage` cannot work here and a re-extraction may add them
+(issue #378).
 
 The editor's `pdf` and `fileAttachment` blocks show the same facts as a line of
 chips under the header, plus the extraction status and a "retry" action when it

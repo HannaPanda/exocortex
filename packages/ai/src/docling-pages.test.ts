@@ -96,4 +96,47 @@ describe('locateDoclingPages (ADR-101)', () => {
   it('knows nothing without pages', () => {
     expect(locateDoclingPages(markdown, doclingLayoutSchema.parse({ pages: null }))).toBeNull();
   });
+
+  it('places every page of a long document, each opened by a paragraph run on from the last (issue #378)', () => {
+    const pages = 60;
+    const texts: unknown[] = [];
+    const lines: string[] = [];
+    for (let page = 1; page <= pages; page += 1) {
+      const heading = `Abschnitt ${page} mit der Kennung seite${page}anfang`;
+      // A paragraph that starts on this page and runs onto the next one.
+      const body = `Absatz ${page} beginnt auf Seite ${page} und endet erst auf der folgenden Seite ${page + 1} mitten im Satz.`;
+      const split = body.indexOf('endet');
+      texts.push({ text: heading, prov: [{ page_no: page, charspan: [0, heading.length] }] });
+      texts.push({
+        text: body,
+        prov:
+          page < pages
+            ? [
+                { page_no: page, charspan: [0, split] },
+                { page_no: page + 1, charspan: [split, body.length] },
+              ]
+            : [{ page_no: page, charspan: [0, body.length] }],
+      });
+      lines.push(`## ${heading}`, '', body, '');
+    }
+    const long = doclingLayoutSchema.parse({
+      body: { children: texts.map((_, index) => ({ $ref: `#/texts/${index}` })) },
+      texts,
+      pages: Object.fromEntries(
+        Array.from({ length: pages }, (_, index) => [String(index + 1), {}]),
+      ),
+    });
+    const text = lines.join('\n');
+
+    const starts = locateDoclingPages(text, long);
+
+    expect(starts).toHaveLength(pages);
+    expect(starts?.includes(-1)).toBe(false);
+    // Page n begins inside page n-1's run-on paragraph, at its share's first word.
+    for (let page = 2; page <= pages; page += 1) {
+      expect(text.slice(starts?.[page - 1] ?? 0)).toMatch(
+        new RegExp(`^endet erst auf der folgenden Seite ${page} `),
+      );
+    }
+  });
 });
