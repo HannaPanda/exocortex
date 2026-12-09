@@ -157,8 +157,12 @@
     "deleteShortcut": "Entf",
     "sort": "Liste sortieren",
     "sortChecked": "Erledigte nach unten",
-    "sortAlphabetical": "Alphabetisch",
-    "sortNumeric": "Nach Zahl"
+    "sortAlphabetical": "Alphabetisch, A bis Z",
+    "sortAlphabeticalDesc": "Alphabetisch, Z bis A",
+    "sortNumeric": "Nach Zahl, kleinste zuerst",
+    "sortNumericDesc": "Nach Zahl, größte zuerst",
+    "sortDate": "Nach Datum, älteste zuerst",
+    "sortDateDesc": "Nach Datum, neueste zuerst"
   },
   "blockRemoval": {
     "title": {

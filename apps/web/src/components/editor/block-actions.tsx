@@ -3,10 +3,14 @@
 import { type Editor } from '@tiptap/react';
 import {
   ArrowDown01Icon,
+  ArrowDown10Icon,
   ArrowDownAZIcon,
   ArrowDownIcon,
+  ArrowDownZAIcon,
   ArrowUpDownIcon,
   ArrowUpIcon,
+  CalendarArrowDownIcon,
+  CalendarArrowUpIcon,
   ChevronRightIcon,
   CopyIcon,
   LinkIcon,
@@ -43,13 +47,36 @@ import { TurnIntoItems } from './turn-into-menu';
 const SORT_ICONS: Record<ListSortOrder, typeof ArrowDownAZIcon> = {
   checked: ListChecksIcon,
   alphabetical: ArrowDownAZIcon,
+  alphabeticalDesc: ArrowDownZAIcon,
   numeric: ArrowDown01Icon,
+  numericDesc: ArrowDown10Icon,
+  date: CalendarArrowDownIcon,
+  dateDesc: CalendarArrowUpIcon,
 };
 
 const SORT_LABELS = {
   checked: 'sortChecked',
   alphabetical: 'sortAlphabetical',
+  alphabeticalDesc: 'sortAlphabeticalDesc',
   numeric: 'sortNumeric',
+  numericDesc: 'sortNumericDesc',
+  date: 'sortDate',
+  dateDesc: 'sortDateDesc',
+} as const satisfies Record<ListSortOrder, string>;
+
+/**
+ * Which pair an order belongs to, so the menu draws a line between "done to
+ * the bottom", text, number and date (issue #366) and each pair stands
+ * together, the ascending entry above the descending one.
+ */
+const SORT_GROUPS = {
+  checked: 'checked',
+  alphabetical: 'text',
+  alphabeticalDesc: 'text',
+  numeric: 'number',
+  numericDesc: 'number',
+  date: 'date',
+  dateDesc: 'date',
 } as const satisfies Record<ListSortOrder, string>;
 
 /**
@@ -212,16 +239,21 @@ export function BlockActionItems({
             <ChevronRightIcon className="ml-auto size-3.5 opacity-60" />
           </DropdownMenuSubTrigger>
           <DropdownMenuContent align="start" className="w-56">
-            {sortOrders.map((order) => {
+            {sortOrders.map((order, index) => {
               const Icon = SORT_ICONS[order];
+              const previous = index > 0 ? sortOrders[index - 1] : undefined;
+              const startsGroup =
+                previous !== undefined && SORT_GROUPS[previous] !== SORT_GROUPS[order];
               return (
-                <DropdownMenuItem
-                  key={order}
-                  data-testid={`block-sort-${order}`}
-                  onClick={() => sortList(order)}
-                >
-                  <Icon /> {t(SORT_LABELS[order])}
-                </DropdownMenuItem>
+                <React.Fragment key={order}>
+                  {startsGroup ? <DropdownMenuSeparator /> : null}
+                  <DropdownMenuItem
+                    data-testid={`block-sort-${order}`}
+                    onClick={() => sortList(order)}
+                  >
+                    <Icon /> {t(SORT_LABELS[order])}
+                  </DropdownMenuItem>
+                </React.Fragment>
               );
             })}
           </DropdownMenuContent>

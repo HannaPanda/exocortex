@@ -143,10 +143,10 @@
   },
   "listen-sortieren": {
     "title": "Sort lists and move completed tasks to the bottom",
-    "summary": "Checked tasks step back: their text is dimmed and crossed out, yet remains easily readable. Use a list item’s handle to sort the list once, alphabetically, numerically, or with completed tasks moved to the bottom.",
+    "summary": "Checked-off tasks recede into the background: their text is dimmed and struck through, but remains easily readable. Use a list’s handle to re-sort it once: alphabetically, numerically, or by date, in ascending or descending order, and for tasks with completed items moved to the bottom.",
     "details": {
       "p1": "As soon as you check a box, the line dims and gets crossed out. Anything indented under a completed task belongs to it and dims as well; however, a subtask that is still open stays in full font weight, because it is still to be done. Whether a task is completed continues to be conveyed by the checkbox itself, including to screen readers.",
-      "p2": "To sort, open the menu at the six-dot handle next to a list item and select “Sort list”. “Alphabetically” arranges items by text, ignoring case; “By number” orders by the first number in the item (items without numbers go to the end); and on a task list, “Completed to bottom” moves checked tasks behind open ones without changing the order within each group. This works for bulleted lists, numbered lists, and task lists.",
+      "p2": "To sort, open the menu at the six-dot handle next to a list item and select “Sort list”. “Alphabetical” sorts by text, ignoring capitalization; “By number” by the first number in the item; and “By date” by the first date in it (such as 9.12.2026, 09.12.26, or 2026-12-09, optionally followed by a time). All three options are available in both directions: A to Z or Z to A, smallest or largest number first, oldest or newest date first. Items without text, numbers, or dates are placed at the end in both directions. In a task list, “Completed to bottom” moves checked-off tasks behind open ones without changing the order within either group. This works for bullet lists, numbered lists, and task lists.",
       "p3": "Only the list containing the item is sorted, and each item takes its sub-items with it. Sorting is a one-time step rather than a permanent mode: nothing jumps away the next time you check a box, and Ctrl+Z undoes it in a single step. Links to individual items continue to work afterward."
     },
     "where": "In the editor, in the handle menu of a list item under “Sort list”."

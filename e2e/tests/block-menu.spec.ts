@@ -455,5 +455,15 @@ test.describe('the block menu', () => {
     await expect(page.getByTestId('block-sort-checked')).toHaveCount(0);
     await page.getByTestId('block-sort-numeric').click();
     await expect.poll(bullets).toEqual(['Neun 9', 'Zehn 10', 'Elf 11']);
+
+    // Issue #366: every key also sorts the other way round; text and date are
+    // proven in the unit test, the browser proves the entries are there.
+    await openMenuOf(page, textBlock(page, 'Neun 9'));
+    await page.getByTestId('block-sort').click();
+    for (const order of ['alphabeticalDesc', 'dateDesc', 'date']) {
+      await expect(page.getByTestId(`block-sort-${order}`)).toBeVisible();
+    }
+    await page.getByTestId('block-sort-numericDesc').click();
+    await expect.poll(bullets).toEqual(['Elf 11', 'Zehn 10', 'Neun 9']);
   });
 });

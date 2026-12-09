@@ -157,8 +157,12 @@
     "deleteShortcut": "Del",
     "sort": "Lijst sorteren",
     "sortChecked": "Voltooide naar beneden",
-    "sortAlphabetical": "Alfabetisch",
-    "sortNumeric": "Op getal"
+    "sortAlphabetical": "Alfabetisch, A tot Z",
+    "sortAlphabeticalDesc": "Alfabetisch, Z tot A",
+    "sortNumeric": "Op nummer, laagste eerst",
+    "sortNumericDesc": "Op nummer, hoogste eerst",
+    "sortDate": "Op datum, oudste eerst",
+    "sortDateDesc": "Op datum, nieuwste eerst"
   },
   "blockRemoval": {
     "title": {

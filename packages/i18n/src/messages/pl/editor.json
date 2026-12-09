@@ -157,8 +157,12 @@
     "deleteShortcut": "Delete",
     "sort": "Sortuj listę",
     "sortChecked": "Ukończone na dół",
-    "sortAlphabetical": "Alfabetycznie",
-    "sortNumeric": "Numerycznie"
+    "sortAlphabetical": "Alfabetycznie, od A do Z",
+    "sortAlphabeticalDesc": "Alfabetycznie, od Z do A",
+    "sortNumeric": "Numerycznie, od najmniejszych",
+    "sortNumericDesc": "Numerycznie, od największych",
+    "sortDate": "Według daty, od najstarszych",
+    "sortDateDesc": "Według daty, od najnowszych"
   },
   "blockRemoval": {
     "title": {

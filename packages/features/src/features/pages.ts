@@ -99,7 +99,7 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     id: 'listen-sortieren',
     area: 'seiten',
     since: '2026-11-28',
-    references: ['#253'],
+    references: ['#253', '#366'],
     ui: {},
   }),
   defineFeature({
