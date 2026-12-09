@@ -277,6 +277,14 @@ export const API_ERROR_CODES = [
   'external_mcp_disabled',
   /** Connecting a server or approving its tools is a person's, at the browser (issue #196). */
   'external_mcp_human_only',
+  /** No calendar account of the caller's with that id (issue #379). */
+  'calendar_account_not_found',
+  /** The deployment's own calendar is configured on the server, not in a person's settings. */
+  'calendar_account_managed_by_deployment',
+  /** The same login is already connected for that workspace. */
+  'calendar_account_exists',
+  /** The connection check failed; `details.problem` says why (`calendarConnectionProblemSchema`). */
+  'calendar_connection_failed',
   /** Another server in this workspace already has that key. */
   'external_mcp_key_taken',
   /** The workspace already has as many servers as `EXTERNAL_MCP_LIMITS` allows. */
@@ -576,6 +584,10 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   workflow_human_only: 403,
   external_mcp_disabled: 409,
   external_mcp_human_only: 403,
+  calendar_account_not_found: 404,
+  calendar_account_managed_by_deployment: 409,
+  calendar_account_exists: 409,
+  calendar_connection_failed: 422,
   external_mcp_key_taken: 409,
   external_mcp_limit_reached: 409,
   external_mcp_tool_unusable: 422,

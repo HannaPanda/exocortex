@@ -1,7 +1,11 @@
 import { Module } from '@nestjs/common';
 
+import { createGuardedFetch } from '@exocortex/ai';
+
 import { ApiTokensController } from './api-tokens.controller';
 import { ApiTokensService } from './api-tokens.service';
+import { CalendarAccountsController } from './calendar-accounts.controller';
+import { CALENDAR_DAV_FETCH, CalendarAccountsService } from './calendar-accounts.service';
 import { ConnectionsController } from './connections.controller';
 import { ConnectionsService } from './connections.service';
 import { FavoritesController } from './favorites.controller';
@@ -16,6 +20,7 @@ import { PushService } from './push.service';
 @Module({
   controllers: [
     ApiTokensController,
+    CalendarAccountsController,
     ConnectionsController,
     FavoritesController,
     NotificationPreferencesController,
@@ -24,6 +29,13 @@ import { PushService } from './push.service';
   ],
   providers: [
     ApiTokensService,
+    CalendarAccountsService,
+    {
+      // The address is the person's to choose (issue #379): public addresses
+      // only, judged at the socket, nothing followed (ADR-033, ADR-086).
+      provide: CALENDAR_DAV_FETCH,
+      useFactory: () => createGuardedFetch({ maxResponseBytes: 2 * 1024 * 1024 }),
+    },
     ConnectionsService,
     FavoritesService,
     NotificationPreferencesService,

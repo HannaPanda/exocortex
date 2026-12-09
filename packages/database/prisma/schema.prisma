@@ -2850,11 +2850,16 @@ enum CalendarEventOrigin {
   REMOTE
 }
 
-/// One remote calendar account. Credentials are NOT here: the columns below are
-/// identifiers, and `credentialRef` only names the environment key that holds
-/// the secret (source of truth is Infisical, see deploy/README.md). The
-/// `setting` table is not encrypted, so a password may never land in the
-/// database at all.
+/// One remote calendar account, of one of two kinds (issue #379, ADR-109).
+///
+/// The deployment's own: `credentialRef` names the environment key that holds
+/// the secret (source of truth is Infisical, see deploy/README.md), and the
+/// row is written by hand. A person's own: connected in their settings, the
+/// password stored in the `secret*` columns, AES-256-GCM like a workspace key
+/// (packages/auth/src/credential-cipher.ts), bound to owner, address and login
+/// so a row pointed elsewhere no longer decrypts. Exactly one of the two is
+/// set, which a check constraint holds. The password is never read back by
+/// any route; only the worker and the connection check decrypt it.
 model CalendarAccount {
   id            String           @id @default(cuid(2))
   workspaceId   String
@@ -2873,7 +2878,13 @@ model CalendarAccount {
   username      String
   /// Name of the env key holding the credentials, e.g. `MAILBOX_CALDAV_PASSWORD`.
   /// Indirection on purpose: rotating the secret never touches this row.
-  credentialRef String
+  /// Null for an account a person connected themselves.
+  credentialRef    String?
+  /// The password of a person's own account, encrypted (issue #379).
+  secretCiphertext String?
+  secretIv         String?
+  secretAuthTag    String?
+  secretKeyVersion Int?
   /// Entry point for discovery. Null falls back to the provider's default.
   baseUrl       String?
   enabled       Boolean          @default(true)

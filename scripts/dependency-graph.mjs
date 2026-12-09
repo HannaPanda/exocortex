@@ -96,6 +96,8 @@ export const ALLOWED_INTERNAL_DEPENDENCIES = {
     // The mails a request waits on: verification, password reset, invitation.
     '@exocortex/mail',
     '@exocortex/i18n',
+    // The connection check before a person's own calendar is stored (issue #379).
+    '@exocortex/calendar',
   ],
   '@exocortex/collaboration': [
     '@exocortex/config',

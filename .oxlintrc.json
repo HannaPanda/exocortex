@@ -2807,13 +2807,6 @@
               },
               {
                 "group": [
-                  "@exocortex/calendar",
-                  "@exocortex/calendar/*"
-                ],
-                "message": "Architectural boundary: @exocortex/api must not import @exocortex/calendar. See scripts/dependency-graph.mjs."
-              },
-              {
-                "group": [
                   "@exocortex/sandbox",
                   "@exocortex/sandbox/*"
                 ],
