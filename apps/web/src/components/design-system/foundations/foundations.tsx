@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 
+import { ACCENT_COLOURS, type AccentColour } from '@exocortex/contracts';
 import {
   Button,
   Checkbox,
@@ -113,7 +114,57 @@ export function ColourSection({ tokens }: { tokens: readonly CustomProperty[] })
       {TOKEN_GROUPS.filter((group) => group.kind === 'colour').map((group) => (
         <TokenGroupGrid key={group.id} group={group} tokens={tokens} />
       ))}
+      <AccentExample />
     </DsSection>
+  );
+}
+
+const ACCENT_NAMES: Readonly<Record<AccentColour, string>> = {
+  amber: 'Bernstein',
+  red: 'Rot',
+  violet: 'Violett',
+  blue: 'Blau',
+};
+
+/**
+ * The four accent colours side by side (issue #371). Each tile sets
+ * `data-accent` on itself, and `tokens.css` swaps the signal scale inside it,
+ * so the tile shows the same tokens the product draws with when a person
+ * picks that colour.
+ */
+function AccentExample() {
+  return (
+    <DsExample
+      id="akzentfarben"
+      title="Akzentfarben"
+      source="packages/ui/src/tokens.css"
+      note="Eine persönliche Einstellung (Einstellungen, Darstellung). Nur die Signal-Skala wechselt: primary, primary-text, ring, accent-solid, accent-strong, signal-line. Schiefer, Status- und Inhaltsfarben bleiben, das Logo bleibt Bernstein. Jede Farbe erfüllt dieselben AA-Schwellen wie Bernstein; die Messwerte stehen in tokens.css und DESIGN.md §2."
+    >
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-4">
+        {ACCENT_COLOURS.map((accent) => (
+          <li
+            key={accent}
+            data-accent={accent}
+            className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4"
+          >
+            <span className="text-ui font-medium text-primary-text">{ACCENT_NAMES[accent]}</span>
+            <Button type="button" size="sm" className="self-start">
+              Speichern
+            </Button>
+            <span className="rounded-md bg-accent-strong px-2 py-1 text-ui text-foreground">
+              Ausgewählte Zeile
+            </span>
+            <span className="rounded-md bg-accent px-2 py-1 text-ui text-accent-foreground">
+              Zeile unter der Maus
+            </span>
+            <span className="rounded-md px-2 py-1 text-ui text-foreground ring-2 ring-ring">
+              Fokusrahmen
+            </span>
+            <span className="w-full border-t border-signal-line" aria-hidden />
+          </li>
+        ))}
+      </ul>
+    </DsExample>
   );
 }
 
