@@ -29,11 +29,19 @@ export interface ImageAppearance {
   border: boolean;
 }
 
-/** A change to some of the three, as the menu and the tool send it. */
-export type ImageAppearanceChange = Partial<ImageAppearance>;
+/**
+ * A change to some of the three, as the menu and the tool send it, plus the
+ * picture's text alternative (issue #368). `alt` is the stock attribute and
+ * travels in Markdown inside the brackets, not in the attribute block, which
+ * is why it is not part of {@link ImageAppearance}.
+ */
+export type ImageAppearanceChange = Partial<ImageAppearance> & { alt?: string | null };
 
 /** The longest caption kept; a caption is a line, not a paragraph. */
 export const IMAGE_CAPTION_MAX_LENGTH = 500;
+
+/** The longest text alternative kept; a description, not an essay. */
+export const IMAGE_ALT_MAX_LENGTH = 1000;
 
 function isImageSize(value: unknown): value is ImageSize {
   return typeof value === 'string' && (IMAGE_SIZES as readonly string[]).includes(value);
@@ -44,6 +52,17 @@ export function normalizeImageCaption(value: unknown): string | null {
   if (typeof value !== 'string') return null;
   const line = value.replace(/\s+/g, ' ').trim().slice(0, IMAGE_CAPTION_MAX_LENGTH);
   return line.length > 0 ? line : null;
+}
+
+/**
+ * A text alternative as it is stored: one line, at most
+ * {@link IMAGE_ALT_MAX_LENGTH} characters. An empty string is kept as the
+ * empty string, because `alt=""` is a statement of its own: the picture only
+ * decorates and a screen reader passes over it (issue #368).
+ */
+export function normalizeImageAlt(value: unknown): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/\s+/g, ' ').trim().slice(0, IMAGE_ALT_MAX_LENGTH);
 }
 
 /** Reads the three attributes, tolerating anything a foreign state may hold. */
@@ -69,6 +88,7 @@ export function updateImageAt(
   if ('size' in change) next.size = isImageSize(change.size) ? change.size : null;
   if ('caption' in change) next.caption = normalizeImageCaption(change.caption);
   if ('border' in change) next.border = change.border === true;
+  if ('alt' in change) next.alt = normalizeImageAlt(change.alt);
   // Attribute steps rather than `setNodeMarkup`, which replaces the node and
   // takes the node selection (and with it the image menu) away (#306).
   for (const [key, value] of Object.entries(next)) {
@@ -213,6 +233,9 @@ export const ExocortexImage = Image.extend({
       (PICTURE_ATTRIBUTES.has(key) ? picture : figure)[key] = value;
     }
     const { size, caption, border } = resolveImageAppearance(node.attrs);
+    // A picture nobody described is drawn as decoration rather than without
+    // `alt`, which would make a screen reader spell out its address (#368).
+    if (typeof picture.alt !== 'string') picture.alt = '';
     figure['data-image'] = '';
     if (size !== null) figure['data-size'] = size;
     if (border) figure['data-border'] = '';

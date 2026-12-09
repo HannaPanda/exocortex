@@ -112,7 +112,12 @@ function horizontalRule(): string {
 
 function image(node: ProseMirrorNode, context: MarkdownSerializerContext): string {
   const src = typeof node.attrs?.src === 'string' ? node.attrs.src : '';
-  const alt = typeof node.attrs?.alt === 'string' ? node.attrs.alt : '';
+  // A bracket or backslash in the text alternative would end or bend the
+  // brackets around it; escaped, it reads back as the character (#368).
+  const alt = (typeof node.attrs?.alt === 'string' ? node.attrs.alt : '').replace(
+    /[\\[\]]/g,
+    '\\$&',
+  );
   const title =
     typeof node.attrs?.title === 'string' && node.attrs.title.length > 0
       ? ` "${node.attrs.title}"`

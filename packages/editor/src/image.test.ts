@@ -6,7 +6,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { type ProseMirrorDocument, type ProseMirrorNode } from './contract';
 import { buildEditorExtensions } from './extensions';
 import {
+  IMAGE_ALT_MAX_LENGTH,
   imageAttributesToMarkdown,
+  normalizeImageAlt,
   parseImageAttributes,
   resolveImageAppearance,
   updateImageAt,
@@ -145,5 +147,53 @@ describe('updateImageAt', () => {
     });
     expect(editor.state.selection.from).toBe(pos);
     expect(updateImageAt(editor.state.tr, 0, { size: 'small' })).toBe(false);
+  });
+
+  it('writes the text alternative, and an empty one marks the picture as decoration', () => {
+    editor = new Editor({
+      extensions: buildEditorExtensions(),
+      content: doc({ type: 'paragraph' }, image({})),
+    });
+    const pos = 2;
+    let { tr } = editor.state;
+    expect(updateImageAt(tr, pos, { alt: '  Grundriss\n Erdgeschoss ' })).toBe(true);
+    editor.view.dispatch(tr);
+    expect(editor.state.doc.nodeAt(pos)?.attrs.alt).toBe('Grundriss Erdgeschoss');
+    expect(editor.view.dom.querySelector('img')?.getAttribute('alt')).toBe('Grundriss Erdgeschoss');
+
+    ({ tr } = editor.state);
+    updateImageAt(tr, pos, { alt: '   ' });
+    editor.view.dispatch(tr);
+    expect(editor.state.doc.nodeAt(pos)?.attrs.alt).toBe('');
+    expect(editor.view.dom.querySelector('img')?.getAttribute('alt')).toBe('');
+  });
+});
+
+describe('the text alternative (issue #368)', () => {
+  it('is one line of bounded length', () => {
+    expect(normalizeImageAlt(null)).toBe('');
+    expect(normalizeImageAlt('a'.repeat(IMAGE_ALT_MAX_LENGTH + 5))).toHaveLength(
+      IMAGE_ALT_MAX_LENGTH,
+    );
+  });
+
+  it('draws a picture nobody described as decoration, never without alt', () => {
+    const schema = getExocortexSchema();
+    const node = schema.nodeFromJSON(doc(image({ alt: null })));
+    const html = document.createElement('div');
+    html.append(DOMSerializer.fromSchema(schema).serializeFragment(node.content));
+    expect(html.querySelector('img')?.getAttribute('alt')).toBe('');
+  });
+
+  it('survives brackets in Markdown, and an empty one stays empty', () => {
+    const tricky = doc(image({ alt: 'Plan [Entwurf] mit \\ Pfad' }));
+    const markdown = serializeMarkdown(tricky);
+    expect(firstImage(parseMarkdown(markdown).document)?.attrs?.alt).toBe(
+      'Plan [Entwurf] mit \\ Pfad',
+    );
+
+    const decorative = serializeMarkdown(doc(image({ alt: '' })));
+    expect(decorative.startsWith('![](')).toBe(true);
+    expect(firstImage(parseMarkdown(decorative).document)?.attrs?.alt).toBe('');
   });
 });

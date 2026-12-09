@@ -355,7 +355,7 @@ function appendInlineTokens(
           type: 'image',
           attrs: {
             src: String(child.attrGet('src') ?? ''),
-            alt: child.content,
+            alt: imageAltText(child),
             title: asOptionalString(child.attrGet('title')),
           },
         });
@@ -366,6 +366,24 @@ function appendInlineTokens(
     }
   }
   builder.activeMarks = [];
+}
+
+/**
+ * The text alternative of an image token: its label as text, the way
+ * markdown-it renders `alt`, so `\\[` reads back as `[` and emphasis inside
+ * it leaves only its words (#368). `content` is the raw label.
+ */
+function imageAltText(token: MarkdownItToken): string {
+  if (token.children === null) return token.content;
+  return token.children
+    .map((part) =>
+      part.type === 'text' || part.type === 'text_special' || part.type === 'code_inline'
+        ? part.content
+        : part.type === 'softbreak' || part.type === 'hardbreak'
+          ? ' '
+          : '',
+    )
+    .join('');
 }
 
 /**

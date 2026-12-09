@@ -1265,6 +1265,16 @@ same figure on a shared page. In the editor the menu at a selected picture
 selected picture goes into it, `Escape` back. Agents write the notation
 above, through `exo_page_write` or, for one picture, `exo_page_block_update`.
 
+The menu also edits the stock `alt` (issue #368), through the same
+`updateImageAt` and `normalizeImageAlt` (one line, at most 1000 characters).
+The empty string is a value of its own: the picture only decorates, and the
+`img` is drawn with `alt=""`. A picture whose `alt` is `null` (pasted HTML
+without one) is drawn the same way rather than without the attribute, which
+would have a screen reader spell out its address. An upload starts with its
+file name. In Markdown the text alternative is the image's label, `[`, `]` and
+`\` escaped by the serializer, and the parser reads the label as text (the
+way markdown-it renders `alt`), so `![](…)` round-trips as decoration.
+
 ### Container syntax
 
 Blocks CommonMark has no notation for use a generic directive
