@@ -101,6 +101,11 @@ model User {
   /// a few that only report state when asked for (`MORE`). The system's
   /// `prefers-reduced-motion` wins over every value.
   motion                 MotionLevel           @default(SUBTLE)
+  /// The signal colour the interface draws in for this person (issue #371):
+  /// the brand amber (`AMBER`, the default) or one of the measured
+  /// alternatives. Only the interface's signal scale follows it; the logo
+  /// keeps its amber.
+  accent                 AccentColour          @default(AMBER)
   /// The focus mode (issue #299): whether the navigation, the top bar and
   /// the context panel fade away while this person writes into a page, until
   /// the pointer moves. Off by default.
@@ -245,6 +250,14 @@ enum MotionLevel {
   OFF
   SUBTLE
   MORE
+}
+
+/// See `User.accent` (issue #371).
+enum AccentColour {
+  AMBER
+  RED
+  VIOLET
+  BLUE
 }
 
 /// See `User.activeBlockMarkerSpan` (issue #370).

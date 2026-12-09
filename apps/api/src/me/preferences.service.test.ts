@@ -19,6 +19,7 @@ const ROW = {
   chatDoneNotification: true,
   codeLineNumbers: 'HOVER',
   motion: 'SUBTLE',
+  accent: 'AMBER',
   typingFocus: false,
   overviewUpcoming: true,
   homeWorkspaceId: null as string | null,
@@ -132,6 +133,16 @@ describe('PreferencesService code line numbers (issue #321)', () => {
     const result = await preferences.update('user-1', { codeLineNumbers: 'always' });
     expect(writes).toEqual([{ codeLineNumbers: 'ALWAYS' }]);
     expect(result.codeLineNumbers).toBe('always');
+  });
+});
+
+describe('PreferencesService accent (issue #371)', () => {
+  it('reads amber by default and stores the wire spelling as the row enum', async () => {
+    const { preferences, writes } = service([]);
+    expect((await preferences.get('user-1')).accent).toBe('amber');
+    const result = await preferences.update('user-1', { accent: 'violet' });
+    expect(writes).toEqual([{ accent: 'VIOLET' }]);
+    expect(result.accent).toBe('violet');
   });
 });
 

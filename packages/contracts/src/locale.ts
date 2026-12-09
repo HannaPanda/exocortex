@@ -191,6 +191,21 @@ export type MotionLevel = z.infer<typeof motionLevelSchema>;
 export const DEFAULT_MOTION_LEVEL: MotionLevel = 'subtle';
 
 /**
+ * The signal colour the interface draws in for this person (issue #371).
+ *
+ * `amber` is the brand and the default. The others replace the whole signal
+ * scale (`--primary`, `--primary-text`, `--ring`, `--accent-solid`,
+ * `--accent-strong`, `--signal-line`) through `<html data-accent>`, each
+ * measured to the same WCAG AA thresholds as the amber (DESIGN.md, "Accent
+ * colours"). The logo keeps its amber whatever is chosen: a brand mark is not
+ * a preference.
+ */
+export const ACCENT_COLOURS = ['amber', 'red', 'violet', 'blue'] as const;
+export const accentColourSchema = z.enum(ACCENT_COLOURS);
+export type AccentColour = z.infer<typeof accentColourSchema>;
+export const DEFAULT_ACCENT_COLOUR: AccentColour = 'amber';
+
+/**
  * The focus mode (issue #299): while somebody writes into a page, the chrome
  * around it (the navigation, the top bar, the context panel) fades away, and
  * the first movement of the pointer brings it back. Nothing moves or changes
@@ -309,7 +324,8 @@ export function isSpellcheckLanguage(value: unknown): value is SpellcheckLanguag
  * written and in which zone, how the AI chat scrolls and which models its menu offers, how
  * a pinned page outline behaves, the browser's spell check, whether the
  * others on a page see the kind of device one is on, the line numbers of
- * code blocks, how much the interface moves, whether its chrome steps back
+ * code blocks, how much the interface moves and in which accent colour,
+ * whether its chrome steps back
  * while one writes, whether the start page shows what is due soon, and which
  * workspace the logo opens.
  *
@@ -329,6 +345,7 @@ export const userPreferencesSchema = z.object({
   chatDoneNotification: z.boolean(),
   codeLineNumbers: codeLineNumbersSchema,
   motion: motionLevelSchema,
+  accent: accentColourSchema,
   typingFocus: z.boolean(),
   /** Whether the start page shows the calendar views' next dated rows (issue #353). */
   overviewUpcoming: z.boolean(),
@@ -370,6 +387,7 @@ export const updateUserPreferencesRequestSchema = z
     chatDoneNotification: z.boolean().optional(),
     codeLineNumbers: codeLineNumbersSchema.optional(),
     motion: motionLevelSchema.optional(),
+    accent: accentColourSchema.optional(),
     typingFocus: z.boolean().optional(),
     overviewUpcoming: z.boolean().optional(),
     /** A workspace the account is a member of; `null` goes back to "last used". */

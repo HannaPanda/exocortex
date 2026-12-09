@@ -235,6 +235,7 @@ describe('user preferences contract (issue #282)', () => {
         chatDoneNotification: true,
         codeLineNumbers: 'hover',
         motion: 'subtle',
+        accent: 'amber',
         typingFocus: false,
         overviewUpcoming: true,
         homeWorkspaceId: null,
@@ -313,6 +314,16 @@ describe('code line numbers contract (issue #321)', () => {
     }
     expect(() => updateUserPreferencesRequestSchema.parse({ codeLineNumbers: true })).toThrow();
     expect(() => updateUserPreferencesRequestSchema.parse({ codeLineNumbers: 'focus' })).toThrow();
+  });
+});
+
+describe('accent contract (issue #371)', () => {
+  it('takes one of the offered accent colours and nothing else', () => {
+    for (const accent of ['amber', 'red', 'violet', 'blue'] as const) {
+      expect(updateUserPreferencesRequestSchema.parse({ accent })).toEqual({ accent });
+    }
+    expect(() => updateUserPreferencesRequestSchema.parse({ accent: '#ff0000' })).toThrow();
+    expect(() => updateUserPreferencesRequestSchema.parse({ accent: 'green' })).toThrow();
   });
 });
 

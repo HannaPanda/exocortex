@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import {
+  type AccentColour,
   type ActiveBlockMarkerSpan,
   type AiModelListResponse,
   aiModelListResponseSchema,
@@ -108,6 +109,13 @@ const CODE_LINE_NUMBER_WORDS: Record<CodeLineNumbers, string> = {
   always: 'immer (always)',
 };
 
+const ACCENT_WORDS: Record<AccentColour, string> = {
+  amber: 'Bernstein (amber), Standard und Markenfarbe',
+  red: 'Rot (red)',
+  violet: 'Violett (violet)',
+  blue: 'Blau (blue)',
+};
+
 const MOTION_WORDS: Record<MotionLevel, string> = {
   off: 'aus (off): nichts gleitet oder blendet, wie bei reduzierter Bewegung des Systems',
   subtle: 'dezent (subtle): kurze Übergänge, Standard',
@@ -135,6 +143,7 @@ function renderPreferences(result: UserPreferences): string {
     `Rechtschreibprüfung des Browsers: ${describeSpellcheck(result)}.`,
     `Zeilennummern in Codeblöcken: ${CODE_LINE_NUMBER_WORDS[result.codeLineNumbers]}.`,
     `Animationen: ${MOTION_WORDS[result.motion]}; reduzierte Bewegung im Betriebssystem geht immer vor.`,
+    `Akzentfarbe der Oberfläche: ${ACCENT_WORDS[result.accent]}; das Logo bleibt immer Bernstein.`,
     `Fokus-Modus (Navigation, Kopfleiste und Kontextbereich blenden beim Schreiben aus): ${result.typingFocus ? 'an' : 'aus'}.`,
     `„Demnächst fällig“ auf der Startseite eines Arbeitsbereichs: ${result.overviewUpcoming ? 'an' : 'aus'}.`,
     `Logo öffnet: ${
@@ -158,6 +167,7 @@ export const userPreferencesTool: AnyToolDefinition = defineTool({
     'Browser-Benachrichtigung meldet, wenn eine längere KI-Antwort fertig ist ' +
     '(chatDoneNotification), ob Codeblöcke blasse Zeilennummern zeigen (codeLineNumbers off, ' +
     'hover oder always), wie viel sich die Oberfläche bewegt (motion off, subtle oder more), ' +
+    'in welcher Akzentfarbe sie zeichnet (accent amber, red, violet oder blue), ' +
     'ob beim Schreiben der Fokus-Modus die Bedienelemente ausblendet (typingFocus), ' +
     'ob die Startseite eines Arbeitsbereichs „Demnächst fällig“ zeigt (overviewUpcoming), ' +
     'welchen Arbeitsbereich das Logo öffnet (homeWorkspaceId, null heißt den zuletzt genutzten), ' +
@@ -244,7 +254,10 @@ export const userPreferencesSetTool: AnyToolDefinition = defineTool({
     '(Standard: die kurzen Übergänge der Oberfläche) oder more (längere Übergänge, Menüs ' +
     'wachsen aus ihrem Auslöser, der Text der KI blendet beim Entstehen ein); jede Bewegung ' +
     'zeigt einen Zustand, keine ist Dekoration. Hat das Betriebssystem reduzierte Bewegung ' +
-    'eingestellt, gilt immer off. typingFocus: true blendet Navigation, Kopfleiste und ' +
+    'eingestellt, gilt immer off. accent: die Akzentfarbe, in der die Oberfläche Knöpfe, ' +
+    'Auswahl, Fokusring und Hervorhebungen zeichnet: amber (Standard, die Markenfarbe ' +
+    'Bernstein), red, violet oder blue; jede ist auf WCAG AA geprüft, das Logo bleibt ' +
+    'Bernstein. typingFocus: true blendet Navigation, Kopfleiste und ' +
     'Kontextbereich aus, sobald im Editor einer Seite getippt wird, und bei der ersten ' +
     'Mausbewegung wieder ein; nichts verschiebt sich dabei. false (Standard) lässt alles ' +
     'stehen. overviewUpcoming: true (Standard) zeigt auf der Startseite jedes ' +

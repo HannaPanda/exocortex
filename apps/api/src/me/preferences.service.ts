@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 
 import {
+  type AccentColour,
   type ActiveBlockMarkerSpan,
   type ChatScrollMode,
   type CodeLineNumbers,
@@ -15,6 +16,7 @@ import {
   type UserPreferences,
 } from '@exocortex/contracts';
 import {
+  type AccentColour as StoredAccentColour,
   type ActiveBlockMarkerSpan as StoredActiveBlockMarkerSpan,
   type ChatScrollMode as StoredChatScrollMode,
   type CodeLineNumbers as StoredCodeLineNumbers,
@@ -72,6 +74,20 @@ const MOTION_TO_ROW: Record<MotionLevel, StoredMotionLevel> = {
   more: 'MORE',
 };
 
+/** The signal colour the interface draws in (issue #371). */
+const ACCENT_FROM_ROW: Record<StoredAccentColour, AccentColour> = {
+  AMBER: 'amber',
+  RED: 'red',
+  VIOLET: 'violet',
+  BLUE: 'blue',
+};
+const ACCENT_TO_ROW: Record<AccentColour, StoredAccentColour> = {
+  amber: 'AMBER',
+  red: 'RED',
+  violet: 'VIOLET',
+  blue: 'BLUE',
+};
+
 /** What the caret's line in the margin runs beside (issue #370). */
 const MARKER_SPAN_FROM_ROW: Record<StoredActiveBlockMarkerSpan, ActiveBlockMarkerSpan> = {
   BLOCK: 'block',
@@ -126,6 +142,7 @@ function storedChoices(body: UpdateUserPreferencesRequest) {
       : { codeLineNumbers: CODE_LINE_NUMBERS_TO_ROW[body.codeLineNumbers] }),
     ...(body.timeFormat === undefined ? {} : { timeFormat: TIME_FORMAT_TO_ROW[body.timeFormat] }),
     ...(body.motion === undefined ? {} : { motion: MOTION_TO_ROW[body.motion] }),
+    ...(body.accent === undefined ? {} : { accent: ACCENT_TO_ROW[body.accent] }),
   };
 }
 
@@ -139,6 +156,7 @@ function storedChoices(body: UpdateUserPreferencesRequest) {
  * whether an open tab announces a finished chat answer (issue #320),
  * the line numbers of code blocks (issue #321), how much the interface
  * moves and whether its chrome steps back while one writes (issue #299),
+ * the accent colour the interface draws in (issue #371),
  * whether the start page shows what is due soon (issue #353),
  * which workspace the logo opens (issue #369)
  * and which models the chat's model menu
@@ -165,6 +183,7 @@ export class PreferencesService {
         chatDoneNotification: true,
         codeLineNumbers: true,
         motion: true,
+        accent: true,
         typingFocus: true,
         overviewUpcoming: true,
         homeWorkspaceId: true,
@@ -190,6 +209,7 @@ export class PreferencesService {
       chatDoneNotification: user.chatDoneNotification,
       codeLineNumbers: CODE_LINE_NUMBERS_FROM_ROW[user.codeLineNumbers],
       motion: MOTION_FROM_ROW[user.motion],
+      accent: ACCENT_FROM_ROW[user.accent],
       typingFocus: user.typingFocus,
       overviewUpcoming: user.overviewUpcoming,
       homeWorkspaceId:
