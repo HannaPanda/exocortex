@@ -109,12 +109,15 @@ test.describe('image menu', () => {
     await caption.press('Enter');
     await expect(figure).toHaveClass(/ProseMirror-selectednode/);
 
-    // The text alternative (issue #368): an upload starts with its file name,
-    // an empty field marks the picture as decoration, and Enter goes back.
+    // The text alternative (issue #368): a picture from the slash menu has
+    // none yet and is drawn as decoration, never without `alt`; a typed one
+    // is written at once, emptied it is decoration again, Enter goes back.
     const alt = page.getByTestId('image-alt-input');
-    await expect(alt).toHaveValue('grundriss.png');
-    await expect(picture).toHaveAttribute('alt', 'grundriss.png');
+    await expect(alt).toHaveValue('');
+    await expect(picture).toHaveAttribute('alt', '');
     await alt.click();
+    await alt.fill('Grundriss');
+    await expect(picture).toHaveAttribute('alt', 'Grundriss');
     await alt.fill('');
     await expect(picture).toHaveAttribute('alt', '');
     await alt.fill('Grundriss des Erdgeschosses');

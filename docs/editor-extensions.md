@@ -1270,8 +1270,8 @@ The menu also edits the stock `alt` (issue #368), through the same
 The empty string is a value of its own: the picture only decorates, and the
 `img` is drawn with `alt=""`. A picture whose `alt` is `null` (pasted HTML
 without one) is drawn the same way rather than without the attribute, which
-would have a screen reader spell out its address. An upload starts with its
-file name. In Markdown the text alternative is the image's label, `[`, `]` and
+would have a screen reader spell out its address. A file dropped or pasted
+starts with its file name, one uploaded from the slash menu with none. In Markdown the text alternative is the image's label, `[`, `]` and
 `\` escaped by the serializer, and the parser reads the label as text (the
 way markdown-it renders `alt`), so `![](…)` round-trips as decoration.
 
