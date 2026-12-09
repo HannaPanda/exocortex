@@ -156,6 +156,24 @@ test.describe('editor', () => {
     await expect(page.locator('.exocortex-editor [data-text-color="red"]')).toHaveText('rot');
   });
 
+  test('chooses a colour at the caret without the mouse', async ({ page }) => {
+    await openEditor(page);
+    await page.keyboard.type('/farbe');
+    await page.keyboard.press('Enter');
+
+    const menu = page.getByTestId('caret-color-menu');
+    await expect(menu).toBeVisible();
+    // Standard, Grau, Braun: the third item down is a colour that shows.
+    for (let step = 0; step < 3; step += 1) await page.keyboard.press('ArrowDown');
+    await expect(menu.getByTestId('text-color-brown')).toHaveAttribute('data-highlighted', '');
+    await page.keyboard.press('Enter');
+    await expect(menu).toBeHidden();
+
+    // The focus is back in the text, and what is typed now is brown.
+    await page.keyboard.type('braun');
+    await expect(page.locator('.exocortex-editor [data-text-color="brown"]')).toHaveText('braun');
+  });
+
   test('inserts a link and an emoji at the caret through the slash menu', async ({ page }) => {
     await openEditor(page);
     await page.keyboard.type('Siehe ');
