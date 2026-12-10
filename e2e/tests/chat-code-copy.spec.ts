@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 
-import { createPage, requireSeedCredentials } from '../support/fixtures';
+import { requireSeedCredentials, workspaceIdFrom } from '../support/fixtures';
 import { storageStatePath } from '../support/global-setup';
 
 test.use({ storageState: storageStatePath('johanna') });
@@ -36,7 +36,12 @@ async function sharedReader(page: Page): Promise<() => Promise<void>> {
   });
   await page.goto('/arbeitsbereich');
   await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
-  const documentId = await createPage(page, `Code kopieren ${Date.now().toString(36)}`);
+  // Through the API, because a phone hides the page tree a click would need.
+  const created = await page.request.post(`/api/workspaces/${workspaceIdFrom(page)}/documents`, {
+    data: { title: `Code kopieren ${Date.now().toString(36)}`, type: 'PAGE' },
+  });
+  expect(created.ok(), await created.text()).toBe(true);
+  const { id: documentId } = (await created.json()) as { id: string };
   const write = await page.request.post(`/api/documents/${documentId}/content`, {
     data: { markdown: MARKDOWN, mode: 'replace' },
   });
