@@ -7,6 +7,7 @@ import {
   AI_DEFAULT_LIMITS,
   type AiGenerateRequest,
   type AiGenerateResult,
+  type AiOpsObserver,
   type AiProvider,
   type AiProviderCapabilities,
   AiProviderError,
@@ -64,6 +65,16 @@ export interface ChatCompletionsProviderOptions {
    * Ignored by a dialect without `providerRouting`.
    */
   providerRoutingFor?: (model: string) => Promise<ProviderRouting>;
+  /** Told about a model refused or answered (issue #385); absent observes nothing. */
+  ops?: AiOpsObserver;
+}
+
+/**
+ * Whether a refusal says the subscription's plan lacks the model: a 403 with
+ * "not subscribed to required model plan" from Cline (issue #385).
+ */
+export function isPlanRefusal(status: number, message: string): boolean {
+  return status === 403 && /not subscribed|model plan/i.test(message);
 }
 
 /** Shape of an assistant `toolCalls` field once it round-trips through the contract's `unknown`. */
@@ -381,6 +392,32 @@ export class ChatCompletionsProvider implements AiProvider {
     return detail === '' ? prefix : `${prefix}: ${detail}`;
   }
 
+  /** Tells the observer what a refusal means for the deployment (issue #385). Never throws. */
+  private observeRefusal(
+    request: AiGenerateRequest,
+    code: string,
+    status: number,
+    message: string,
+  ): void {
+    const ops = this.options.ops;
+    if (ops === undefined) return;
+    const event = { provider: this.id, model: this.modelOf(request) };
+    try {
+      if (code === AI_NO_ELIGIBLE_PROVIDER) ops.modelUnavailable(event);
+      else if (isPlanRefusal(status, message)) ops.modelNotCovered(event);
+    } catch {
+      // An observer that fails must not fail the request it observed.
+    }
+  }
+
+  private observeAnswer(request: AiGenerateRequest): void {
+    try {
+      this.options.ops?.modelAnswered({ provider: this.id, model: this.modelOf(request) });
+    } catch {
+      // As above.
+    }
+  }
+
   async generate(request: AiGenerateRequest): Promise<AiGenerateResult> {
     this.assertConfigured();
     const startedAt = Date.now();
@@ -388,13 +425,11 @@ export class ChatCompletionsProvider implements AiProvider {
 
     if (!response.ok) {
       const message = await this.refusalMessage(response, request);
-      throw new AiProviderError(
-        isRoutingRefusal(this.dialect, response.status, request, message)
-          ? AI_NO_ELIGIBLE_PROVIDER
-          : 'ai_provider_unavailable',
-        message,
-        { status: response.status },
-      );
+      const code = isRoutingRefusal(this.dialect, response.status, request, message)
+        ? AI_NO_ELIGIBLE_PROVIDER
+        : 'ai_provider_unavailable';
+      this.observeRefusal(request, code, response.status, message);
+      throw new AiProviderError(code, message, { status: response.status });
     }
 
     const payload = this.unwrap(await response.json());
@@ -411,6 +446,7 @@ export class ChatCompletionsProvider implements AiProvider {
         argumentsJson: call.function.arguments,
       }));
 
+    this.observeAnswer(request);
     return {
       text,
       finishReason: mapFinishReason(payload.choices?.[0]?.finish_reason),
@@ -430,14 +466,11 @@ export class ChatCompletionsProvider implements AiProvider {
       const message = response.ok
         ? `${this.dialect.label} responded with ${response.status} and no body`
         : await this.refusalMessage(response, request);
-      yield {
-        type: 'error',
-        code: isRoutingRefusal(this.dialect, response.status, request, message)
-          ? AI_NO_ELIGIBLE_PROVIDER
-          : 'ai_provider_unavailable',
-        message,
-        status: response.status,
-      };
+      const code = isRoutingRefusal(this.dialect, response.status, request, message)
+        ? AI_NO_ELIGIBLE_PROVIDER
+        : 'ai_provider_unavailable';
+      this.observeRefusal(request, code, response.status, message);
+      yield { type: 'error', code, message, status: response.status };
       return;
     }
 
@@ -487,6 +520,7 @@ export class ChatCompletionsProvider implements AiProvider {
     }
 
     if (state.usage !== null) yield { type: 'usage', usage: state.usage };
+    this.observeAnswer(request);
     // 'length' must survive: a run that hit the output cap mid-arguments also
     // carries half-assembled tool calls, and reporting those as a clean
     // 'tool_calls' finish is exactly what made truncation invisible before.

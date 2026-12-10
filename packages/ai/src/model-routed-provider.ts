@@ -1,6 +1,6 @@
 import { type Logger } from '@exocortex/logger';
 
-import { type AiGenerateRequest, type AiProvider } from './provider';
+import { type AiGenerateRequest, type AiOpsObserver, type AiProvider } from './provider';
 import { isProviderPresetId, type ProviderPresetId } from './provider-presets';
 import { createPresetProviderWithFallback } from './registry';
 
@@ -14,6 +14,8 @@ export interface ModelRoutingOptions {
   fallbackEnabled: () => Promise<boolean>;
   logger: Logger;
   appUrl: string;
+  /** Told about models refused and answered and turns that fell back (issue #385). */
+  ops?: AiOpsObserver;
 }
 
 /**
@@ -38,6 +40,7 @@ export function routeByModel(options: ModelRoutingOptions): AiProvider {
       fallbackEnabled: options.fallbackEnabled,
       logger: options.logger,
       appUrl: options.appUrl,
+      ...(options.ops === undefined ? {} : { ops: options.ops }),
     });
   };
 

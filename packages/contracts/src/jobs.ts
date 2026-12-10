@@ -370,6 +370,21 @@ export const maintenanceJobSchema = jobBase.extend({
      * one indexed query while nothing waits.
      */
     'retry-waiting-attachments',
+    /**
+     * Tells the admins at once about a model the subscription does not cover
+     * (once per model and day) and a model nobody serves any more (once until
+     * it answers again), from the `ops_event` rows (issue #385). Every
+     * minute, two indexed queries while nothing happened.
+     */
+    'notify-operations',
+    /**
+     * The admins' daily summary of the operational events that are not worth
+     * waking anybody for: subscription answers OpenRouter served instead, and
+     * failed memory jobs (issue #385). Sent only when there was any.
+     */
+    'send-operations-digest',
+    /** Deletes operational events and notices older than 90 days (issue #385). */
+    'prune-operations',
   ]),
   /** Optional scope; `null` means all workspaces. */
   workspaceId: idSchema.nullable().default(null),

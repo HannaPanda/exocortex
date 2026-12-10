@@ -202,3 +202,27 @@ export const AI_DEFAULT_LIMITS = {
   maxOutputTokens: 4_096,
   budgetMicroUsd: 50_000,
 } as const;
+
+/**
+ * What the provider layer tells the deployment about its own health (issue
+ * #385, ADR-111): the refusals only the application sees and nobody else is
+ * told about. Every method is fire and forget and must never throw: an
+ * observer that fails cannot be allowed to fail the answer it observes.
+ */
+export interface AiOpsObserver {
+  /** A subscription refused a model its plan does not include (a 403 naming the plan). */
+  modelNotCovered(event: { provider: string; model: string }): void;
+  /** No provider was left to serve the model (`ai_no_eligible_provider`). */
+  modelUnavailable(event: { provider: string; model: string }): void;
+  /** The model answered, so whatever was said about it being unreachable is over. */
+  modelAnswered(event: { provider: string; model: string }): void;
+  /** A subscription refused the turn and OpenRouter answered it instead (ADR-083). */
+  fellBack(event: {
+    from: string;
+    to: string;
+    model: string;
+    fallbackModel: string;
+    /** What the answering provider charged, in micro-USD, when it said. */
+    costMicroUsd: number | null;
+  }): void;
+}

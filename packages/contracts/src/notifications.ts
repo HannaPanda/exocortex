@@ -29,6 +29,10 @@ export const notificationKinds = [
   'FAILURE',
   'AI_RUN',
   'EXTRACTION',
+  'SUBSCRIPTION_FALLBACK',
+  'MODEL_NOT_COVERED',
+  'MODEL_UNAVAILABLE',
+  'MEMORY_JOB',
 ] as const;
 export const notificationKindSchema = z.enum(notificationKinds);
 export type NotificationKind = z.infer<typeof notificationKindSchema>;
@@ -174,6 +178,37 @@ export const NOTIFICATION_CATALOG: Readonly<Record<NotificationKind, Notificatio
        * to the deployment's admins only, because they are the ones who can
        * restart it; it names how many files wait, never a file.
        */
+      PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
+    },
+  },
+  /*
+   * The operational notices (issue #385, ADR-111): what only the application
+   * knows went wrong in the background. Push only and to the deployment's
+   * admins only, like `EXTRACTION`, each switchable per device so an admin
+   * can keep one occasion and drop another. They name kinds, counts, amounts
+   * and model slugs, never a page, a prompt or an answer.
+   */
+  SUBSCRIPTION_FALLBACK: {
+    channels: {
+      /** Daily: answers a subscription refused and OpenRouter served instead. */
+      PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
+    },
+  },
+  MODEL_NOT_COVERED: {
+    channels: {
+      /** At once, once per model and day: the subscription's plan lacks a model. */
+      PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
+    },
+  },
+  MODEL_UNAVAILABLE: {
+    channels: {
+      /** At once, once until it answers again: nobody serves a model any more. */
+      PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
+    },
+  },
+  MEMORY_JOB: {
+    channels: {
+      /** Daily: memory capture or consolidation jobs that failed. */
       PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
     },
   },

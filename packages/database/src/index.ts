@@ -11,6 +11,7 @@ export * from './database-query';
 export * from './entities';
 export * from './hierarchy';
 export * from './notification-preferences';
+export * from './ops-events';
 export * from './order-key';
 export * from './overview-source';
 export * from './passage-search';

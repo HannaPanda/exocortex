@@ -10,7 +10,7 @@ import {
 } from './image-generator';
 import { MockAiProvider } from './mock-provider';
 import { OpenRouterProvider } from './openrouter-provider';
-import { type AiProvider } from './provider';
+import { type AiOpsObserver, type AiProvider } from './provider';
 import { PROVIDER_PRESETS, type ProviderPresetId } from './provider-presets';
 import { VisionPreprocessor } from './vision-preprocessor';
 
@@ -23,6 +23,8 @@ export interface CreateProviderOptions {
   openRouter?: { apiKey: string; baseUrl: string; defaultModel?: string };
   /** The provider preferences for one model (issue #135, ADR-063). See `OpenRouterProviderOptions`. */
   providerRoutingFor?: (model: string) => Promise<ProviderRouting>;
+  /** Told about models refused and answered (issue #385). */
+  ops?: AiOpsObserver;
 }
 
 /**
@@ -41,6 +43,7 @@ export function createAiProvider(options: CreateProviderOptions): AiProvider {
       ...(options.providerRoutingFor === undefined
         ? {}
         : { providerRoutingFor: options.providerRoutingFor }),
+      ...(options.ops === undefined ? {} : { ops: options.ops }),
     });
   }
   return new MockAiProvider();
@@ -58,6 +61,7 @@ export function createPresetProvider(input: {
   apiKey: string;
   logger: Logger;
   appUrl: string;
+  ops?: AiOpsObserver;
 }): AiProvider {
   const preset = PROVIDER_PRESETS[input.presetId];
   return new ChatCompletionsProvider(preset.dialect, {
@@ -65,6 +69,7 @@ export function createPresetProvider(input: {
     baseUrl: preset.baseUrl,
     logger: input.logger,
     appUrl: input.appUrl,
+    ...(input.ops === undefined ? {} : { ops: input.ops }),
   });
 }
 
@@ -80,6 +85,7 @@ export async function createPresetProviderWithFallback(input: {
   fallbackEnabled: () => Promise<boolean>;
   logger: Logger;
   appUrl: string;
+  ops?: AiOpsObserver;
 }): Promise<AiProvider> {
   const primary = createPresetProvider(input);
   if (!(await input.fallbackEnabled())) return primary;
@@ -87,6 +93,7 @@ export async function createPresetProviderWithFallback(input: {
   return withFallback(primary, input.fallback, {
     logger: input.logger,
     modelFor: (model) => (model === undefined ? null : (equivalents[model] ?? null)),
+    ...(input.ops === undefined ? {} : { ops: input.ops }),
   });
 }
 

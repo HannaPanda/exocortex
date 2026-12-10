@@ -3,6 +3,7 @@ import { type Logger } from '@exocortex/logger';
 import {
   type AiGenerateRequest,
   type AiGenerateResult,
+  type AiOpsObserver,
   type AiProvider,
   AiProviderError,
   type AiStreamEvent,
@@ -23,6 +24,8 @@ export interface FallbackOptions {
   logger: Logger;
   /** The secondary's model for the primary's, or null when there is none to fall back to. */
   modelFor: (model: string | undefined) => string | null;
+  /** Told about every turn the secondary answered, so it is counted, not only logged (issue #385). */
+  ops?: AiOpsObserver;
 }
 
 /**
@@ -60,6 +63,23 @@ export function withFallback(
     // cannot travel along; the secondary plans with its own configuration.
     return { ...request, model, routing: undefined };
   };
+  const counted = (
+    request: AiGenerateRequest,
+    next: AiGenerateRequest,
+    costMicroUsd: number | null,
+  ) => {
+    try {
+      options.ops?.fellBack({
+        from: primary.id,
+        to: secondary.id,
+        model: request.model ?? '',
+        fallbackModel: next.model ?? '',
+        costMicroUsd,
+      });
+    } catch {
+      // Counting a fallback must never fail the answer it counts.
+    }
+  };
 
   return {
     id: primary.id,
@@ -72,7 +92,9 @@ export function withFallback(
         const status = refusalStatus(error);
         const next = status === undefined ? null : rerouted(request, status);
         if (next === null) throw error;
-        return secondary.generate(next);
+        const result = await secondary.generate(next);
+        counted(request, next, result.usage.providerCostMicroUsd);
+        return result;
       }
     },
 
@@ -106,7 +128,7 @@ export function withFallback(
 
       if (next !== null) {
         await iterator.return?.();
-        yield* secondary.stream(next);
+        yield* relayCounted(secondary.stream(next), (cost) => counted(request, next, cost));
         return;
       }
       yield* held;
@@ -119,6 +141,24 @@ export function withFallback(
       }
     },
   };
+}
+
+/**
+ * Passes the secondary's stream on and reports what it charged once it
+ * finished an answer (issue #385); a stream that broke off is not counted.
+ */
+async function* relayCounted(
+  events: AsyncIterable<AiStreamEvent>,
+  onAnswered: (costMicroUsd: number | null) => void,
+): AsyncIterable<AiStreamEvent> {
+  let cost: number | null = null;
+  let answered = false;
+  for await (const event of events) {
+    if (event.type === 'usage') cost = event.usage.providerCostMicroUsd;
+    if (event.type === 'done') answered = true;
+    yield event;
+  }
+  if (answered) onAnswered(cost);
 }
 
 /**

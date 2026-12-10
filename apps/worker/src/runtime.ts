@@ -17,8 +17,10 @@ import { parseCredentialKey } from '@exocortex/auth';
 import { type WorkerEnv } from '@exocortex/config';
 import { type ProviderRouting, semanticSearchOptions, type Settings } from '@exocortex/contracts';
 import {
+  createOpsRecorder,
   createPrismaClient,
   HybridSearchAdapter,
+  type OpsRecorder,
   PostgresSearchAdapter,
   type PrismaClient,
   type SearchAdapter,
@@ -112,6 +114,8 @@ export interface WorkerRuntime {
     account: CalendarAccountCredentialsRef,
   ) => CalendarCredentials | null;
   reminderNotifier: ReturnType<typeof createCommandNotifier> | null;
+  /** Counts the operational events the admins are told about (issue #385, ADR-111). */
+  ops: OpsRecorder;
   /**
    * How an encrypted notification reaches a device (issue #30, ADR-048).
    *
@@ -175,11 +179,13 @@ function providerWithKey(
   logger: Logger,
   apiKey: string,
   providerRoutingFor: (model: string) => Promise<ProviderRouting>,
+  ops: OpsRecorder,
 ): AiProvider {
   return createAiProvider({
     providerId: env.AI_PROVIDER,
     logger,
     appUrl: env.APP_URL,
+    ops,
     openRouter: {
       apiKey,
       baseUrl: env.OPENROUTER_BASE_URL,
@@ -198,6 +204,14 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
   const prisma = createPrismaClient({ databaseUrl: env.DATABASE_URL });
   const bus = new RedisEventBus({ redisUrl: env.REDIS_URL, logger });
   const readSettings = createSettingsReader(prisma, logger);
+  // One recorder for every provider this process builds (issue #385): what it
+  // counts becomes the admins' notices, so a refusal is not only a log line.
+  const ops = createOpsRecorder(prisma, (what, error) => {
+    logger.warn('Could not record an operational event', {
+      what,
+      reason: error instanceof Error ? error.message : String(error),
+    });
+  });
   // One resolver for every provider this process builds, whoever pays: which
   // providers may serve a model is the deployment's decision (ADR-063), and a
   // workspace's own key changes the bill, not the routing.
@@ -212,6 +226,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
     logger,
     env.OPENROUTER_API_KEY ?? '',
     providerRoutingFor,
+    ops,
   );
   // A checked subscription endpoint (issue #187, ADR-083), paid for by the
   // deployment's key for it. It falls back to the OpenRouter provider of the
@@ -230,6 +245,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
     fallbackEnabled,
     logger,
     appUrl: env.APP_URL,
+    ops,
   });
 
   const aiKeyFor: AiKeyResolver = createAiKeyResolver({ prisma, env, logger });
@@ -238,7 +254,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
   ): Promise<{ provider: AiProvider; key: ResolvedAiKey }> => {
     const key = await aiKeyFor(workspaceId);
     if (!key.usedOwnKey) return { provider: deploymentOpenRouter, key };
-    return { provider: providerWithKey(env, logger, key.apiKey, providerRoutingFor), key };
+    return { provider: providerWithKey(env, logger, key.apiKey, providerRoutingFor, ops), key };
   };
   const presetProvider = (presetId: ProviderPresetId, fallback: AiProvider): Promise<AiProvider> =>
     createPresetProviderWithFallback({
@@ -248,6 +264,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
       fallbackEnabled,
       logger,
       appUrl: env.APP_URL,
+      ops,
     });
   const providerFor = async (
     workspaceId: string,
@@ -309,6 +326,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
       logger,
     }),
     reminderNotifier,
+    ops,
     pushSender: vapidKeys === null ? null : createPushSender({ keys: vapidKeys }),
     // One transport for the process, closed on shutdown by `main.ts`.
     mailer: createMailerFromEnv({

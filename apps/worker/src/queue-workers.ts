@@ -72,6 +72,7 @@ export function startQueueWorkers(
   return [
     ...startCoreWorkers(env, runtime, logger),
     ...startMediaWorkers(env, runtime, logger),
+    ...startMemoryWorkers(env, runtime, logger),
     ...startDeliveryWorkers(env, runtime, logger),
     startPageIconSuggestionWorker(env, runtime, logger),
     startSearchAnswerWorker(env, runtime, logger),
@@ -411,6 +412,48 @@ function startImageGenerationWorker(
   });
 }
 
+/**
+ * The two memory queues (issue #34, #46), each counting a job that gave up
+ * for the admins' evening summary (issue #385).
+ */
+function startMemoryWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger): QueueWorker[] {
+  // Concurrency 1: one model call per finished session, and several sessions
+  // ending at once is exactly the burst that should queue rather than fan out
+  // into parallel paid calls.
+  const memoryCapture = createTypedWorker({
+    name: QUEUE_NAMES.memoryCapture,
+    redisUrl: env.REDIS_URL,
+    logger,
+    concurrency: 1,
+    handler: createMemoryCaptureProcessor({
+      provider: runtime.provider,
+      ops: runtime.ops,
+      apiClientFor: runtime.apiClientFor,
+      settings: runtime.readSettings,
+      defaultModel: env.OPENROUTER_DEFAULT_MODEL ?? null,
+    }),
+  });
+
+  // Concurrency 1 for the same reason: a nightly fan-out over ten projects is
+  // ten paid calls, and they should be ten in a row rather than ten at once.
+  const memoryConsolidate = createTypedWorker({
+    name: QUEUE_NAMES.memoryConsolidate,
+    redisUrl: env.REDIS_URL,
+    logger,
+    concurrency: 1,
+    handler: createMemoryConsolidateProcessor({
+      prisma: runtime.prisma,
+      provider: runtime.provider,
+      ops: runtime.ops,
+      apiClientFor: runtime.apiClientFor,
+      settings: runtime.readSettings,
+      defaultModel: env.OPENROUTER_DEFAULT_MODEL ?? null,
+    }),
+  });
+
+  return [memoryCapture, memoryConsolidate];
+}
+
 /** Everything that turns a file, a page or a calendar into something else. */
 function startMediaWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger): QueueWorker[] {
   const {
@@ -537,38 +580,6 @@ function startMediaWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logge
     }),
   });
 
-  // Concurrency 1: one model call per finished session, and several sessions
-  // ending at once is exactly the burst that should queue rather than fan out
-  // into parallel paid calls.
-  const memoryCapture = createTypedWorker({
-    name: QUEUE_NAMES.memoryCapture,
-    redisUrl: env.REDIS_URL,
-    logger,
-    concurrency: 1,
-    handler: createMemoryCaptureProcessor({
-      provider,
-      apiClientFor,
-      settings: readSettings,
-      defaultModel: env.OPENROUTER_DEFAULT_MODEL ?? null,
-    }),
-  });
-
-  // Concurrency 1 for the same reason: a nightly fan-out over ten projects is
-  // ten paid calls, and they should be ten in a row rather than ten at once.
-  const memoryConsolidate = createTypedWorker({
-    name: QUEUE_NAMES.memoryConsolidate,
-    redisUrl: env.REDIS_URL,
-    logger,
-    concurrency: 1,
-    handler: createMemoryConsolidateProcessor({
-      prisma,
-      provider,
-      apiClientFor,
-      settings: readSettings,
-      defaultModel: env.OPENROUTER_DEFAULT_MODEL ?? null,
-    }),
-  });
-
   // Concurrency 1 because a rescan is a full-text scan of the deployment, and
   // two of them at once is the one way this cheap job becomes expensive.
   const entityRescan = createTypedWorker({
@@ -661,8 +672,6 @@ function startMediaWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logge
     documentCover,
     documentOverview,
     calendarSync,
-    memoryCapture,
-    memoryConsolidate,
     entityRescan,
     automation,
     workflow,

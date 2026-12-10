@@ -2393,6 +2393,13 @@ model AiModel {
   /// when an alias answered as a different model than it last resolved to. The
   /// scheduled refresh takes these first, and clears the mark when it succeeds.
   endpointsStaleSince   DateTime?
+  /// Set when a request for this model came back with no provider left to
+  /// serve it (`ai_no_eligible_provider`, issue #385), cleared by the next
+  /// answer. The admin model list shows it as "currently unreachable".
+  unavailableSince      DateTime?
+  /// When the admins were told about `unavailableSince`; cleared with it, so
+  /// a model is announced once per outage.
+  unavailableNotifiedAt DateTime?
   /// Override of the setting `ai.providerRouting` for this model (issue #135,
   /// ADR-063): only the keys it names replace the global ones, `null` for a key
   /// removes it. Null here inherits the setting unchanged.
@@ -4251,6 +4258,18 @@ enum NotificationKind {
   /// given up after 24 hours of waiting for it (issue #384). Push only, to
   /// the deployment's admins, and never names a file.
   EXTRACTION
+  /// Daily summary for the admins: answers a subscription preset refused and
+  /// OpenRouter served instead (issue #385). Push only, admins only.
+  SUBSCRIPTION_FALLBACK
+  /// The subscription does not cover a model it was asked for (a 403 naming
+  /// the plan), at once, once per model and day (issue #385). Admins only.
+  MODEL_NOT_COVERED
+  /// No provider is left to serve a model, at once, once until it answers
+  /// again (issue #385). Admins only.
+  MODEL_UNAVAILABLE
+  /// Daily summary for the admins: memory capture or consolidation jobs that
+  /// failed (issue #385). Admins only.
+  MEMORY_JOB
 }
 
 /// How a notification reaches somebody.
@@ -5606,4 +5625,49 @@ model ExtractionOutage {
 
   @@index([endedAt])
   @@map("extraction_outage")
+}
+
+/// What happened in the background that only the application knows about
+/// (issue #385, ADR-111): a subscription turn served by OpenRouter instead, a
+/// model the subscription does not cover, a model nobody serves any more, a
+/// memory job that failed. Counted here rather than only logged, so a daily
+/// summary and an immediate notice can be decided from rows. Kinds, models
+/// and amounts only: never a page, a prompt or an answer.
+model OpsEvent {
+  id           String       @id @default(cuid(2))
+  kind         OpsEventKind
+  /// The model slug the event is about, when there is one.
+  model        String?
+  /// What OpenRouter charged for a fallback answer, when it said.
+  costMicroUsd Int?
+  occurredAt   DateTime     @default(now())
+
+  @@index([kind, occurredAt])
+  @@map("ops_event")
+}
+
+enum OpsEventKind {
+  SUBSCRIPTION_FALLBACK
+  MODEL_NOT_COVERED
+  MODEL_UNAVAILABLE
+  MEMORY_JOB_FAILED
+}
+
+/// One operational notice as the admins were sent it (issue #385, ADR-111),
+/// kept so an agent and the admin overview can read the latest ones and so a
+/// notice "once per model and day" can be decided. Facts only: the message
+/// key is rendered in each reader's language.
+model OpsNotice {
+  id           String           @id @default(cuid(2))
+  kind         NotificationKind
+  /// The message under the `push` namespace, e.g. `ops.fallbackDigest`.
+  message      String
+  model        String?
+  count        Int              @default(0)
+  costMicroUsd Int?
+  sentAt       DateTime         @default(now())
+
+  @@index([sentAt])
+  @@index([kind, model, sentAt])
+  @@map("ops_notice")
 }

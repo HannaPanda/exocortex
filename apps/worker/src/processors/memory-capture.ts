@@ -14,6 +14,7 @@ import {
   type QUEUE_NAMES,
   type Settings,
 } from '@exocortex/contracts';
+import { type OpsRecorder } from '@exocortex/database';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext } from '@exocortex/queue';
 
@@ -22,6 +23,11 @@ const DISTILL_TIMEOUT_MS = 120_000;
 
 export interface MemoryCaptureDependencies {
   provider: AiProvider;
+  /**
+   * Counts a job that could not finish (issue #385): the admins' daily
+   * summary names how many. Absent in tests that do not care.
+   */
+  ops?: Pick<OpsRecorder, 'memoryJobFailed'>;
   /**
    * An API client acting as the given user. `null` when the deployment has no
    * service-token secret, which is the same seam that disables the tool loop.
@@ -78,6 +84,12 @@ export function createMemoryCaptureProcessor(dependencies: MemoryCaptureDependen
       dependencies.defaultModel ??
       undefined;
 
+    // A capture that gave up is counted for the admins' evening summary (issue #385).
+    const failed = (outcome: 'distill_failed' | 'write_failed'): MemoryCaptureJobResult => {
+      dependencies.ops?.memoryJobFailed({ model: model ?? null });
+      return { outcome, documentId: null };
+    };
+
     const transcript = transcriptTail(payload.transcript, MAX_DISTILL_TRANSCRIPT_CHARS);
     const context = renderDistillContext({
       projectKey: payload.projectKey,
@@ -106,7 +118,7 @@ export function createMemoryCaptureProcessor(dependencies: MemoryCaptureDependen
           finishReason: result.finishReason,
           transcriptChars: payload.transcript.length,
         });
-        return { outcome: 'distill_failed', documentId: null };
+        return failed('distill_failed');
       }
     } catch (error) {
       logger.warn('Memory capture failed to distil the session', {
@@ -114,7 +126,7 @@ export function createMemoryCaptureProcessor(dependencies: MemoryCaptureDependen
         model,
         reason: error instanceof Error ? error.message : String(error),
       });
-      return { outcome: 'distill_failed', documentId: null };
+      return failed('distill_failed');
     }
 
     const note = parseMemoryNote(answer);
@@ -161,7 +173,7 @@ export function createMemoryCaptureProcessor(dependencies: MemoryCaptureDependen
         project: payload.projectKey,
         reason: error instanceof Error ? error.message : String(error),
       });
-      return { outcome: 'write_failed', documentId: null };
+      return failed('write_failed');
     }
   };
 }

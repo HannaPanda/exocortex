@@ -8,7 +8,7 @@ import {
 } from '@exocortex/ai';
 import { WorkspaceAccessService } from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
-import { createPrismaClient, type PrismaClient } from '@exocortex/database';
+import { createOpsRecorder, createPrismaClient, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { createMailerFromEnv, type Mailer } from '@exocortex/mail';
 import { QueueRegistry } from '@exocortex/queue';
@@ -97,10 +97,19 @@ export class PlatformLifecycle implements OnApplicationShutdown {
         prisma: PrismaClient,
         settings: SettingsService,
       ): AiProvider => {
+        // The same observer the worker hands its providers (issue #385): a
+        // checkpoint summary refused or rerouted counts like any other turn.
+        const ops = createOpsRecorder(prisma, (what, error) => {
+          logger.warn('Could not record an operational event', {
+            what,
+            reason: error instanceof Error ? error.message : String(error),
+          });
+        });
         const base = createAiProvider({
           providerId: env.AI_PROVIDER,
           logger,
           appUrl: env.APP_URL,
+          ops,
           openRouter: {
             apiKey: env.OPENROUTER_API_KEY ?? '',
             baseUrl: env.OPENROUTER_BASE_URL,
@@ -130,6 +139,7 @@ export class PlatformLifecycle implements OnApplicationShutdown {
           fallbackEnabled: async () => (await settings.get())['ai.subscriptionFallback'],
           logger,
           appUrl: env.APP_URL,
+          ops,
         });
       },
     },

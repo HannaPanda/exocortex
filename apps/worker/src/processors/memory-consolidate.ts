@@ -6,7 +6,7 @@ import {
   type QUEUE_NAMES,
   type Settings,
 } from '@exocortex/contracts';
-import { type PrismaClient } from '@exocortex/database';
+import { type OpsRecorder, type PrismaClient } from '@exocortex/database';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext } from '@exocortex/queue';
 
@@ -74,6 +74,11 @@ const JUDGE_TIMEOUT_MS = 120_000;
 export interface MemoryConsolidateDependencies {
   prisma: PrismaClient;
   provider: AiProvider;
+  /**
+   * Counts a job that could not finish (issue #385): the admins' daily
+   * summary names how many. Absent in tests that do not care.
+   */
+  ops?: Pick<OpsRecorder, 'memoryJobFailed'>;
   /** Acts as the user in the payload, like capture does. Null disables the job. */
   apiClientFor: ((userId: string) => ExocortexApiClient) | null;
   settings: (workspaceId?: string) => Promise<Settings>;
@@ -142,6 +147,7 @@ export function createMemoryConsolidateProcessor(dependencies: MemoryConsolidate
         model,
         reason: error instanceof Error ? error.message : String(error),
       });
+      dependencies.ops?.memoryJobFailed({ model: model ?? null });
       return;
     }
 
@@ -170,6 +176,7 @@ export function createMemoryConsolidateProcessor(dependencies: MemoryConsolidate
         project: payload.projectKey,
         reason: error instanceof Error ? error.message : String(error),
       });
+      dependencies.ops?.memoryJobFailed({ model: model ?? null });
     }
   };
 }
