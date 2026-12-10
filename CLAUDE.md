@@ -1117,8 +1117,8 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   `retry-waiting-attachments` sweep claims with a lease; after 24 hours it is
   `FAILED` with `extractorUnavailable`, retryable from the file bar. The
   admins hear about an outage once, its end and every file given up, as the
-  push occasion `EXTRACTION` and over Telegram, from one `extraction_outage`
-  row per outage; counts only, never a file. The stored text is capped at
+  push occasion `EXTRACTION` (push only, no Telegram), from one
+  `extraction_outage` row per outage; counts only, never a file. The stored text is capped at
   five million characters and a cut names its last page
   (`truncatedAfterPage`); the search stays at 200,000 per page because one
   `tsvector` cannot hold more.
@@ -1132,7 +1132,9 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   there was any. One sender, `notifyAdmins`, for these and the PDF engine:
   an `ops_notice` row, a push per occasion (`SUBSCRIPTION_FALLBACK`,
   `MODEL_NOT_COVERED`, `MODEL_UNAVAILABLE`, `MEMORY_JOB`, device-switchable,
-  admins only), one Telegram message; `exo_ops_notices` reads them.
+  admins only), and nothing else: push is the one channel, because the
+  hardened worker cannot reach a sender under `/home`; `exo_ops_notices`
+  reads them.
   Full list: `docs/adr/`.
 
 ## How to extend the system

@@ -49,8 +49,7 @@ bills in, not a converted guess), and the failed memory jobs.
 **One path to the admins, generalised from ADR-110.** `notifyAdmins` keeps
 every notice as an `ops_notice` row (message key and facts, rendered per
 reader through `opsNoticeWords`), pushes each to the admin devices that list
-its occasion, and sends all of one sweep's notices to Telegram as one
-message. The occasions are `SUBSCRIPTION_FALLBACK`, `MODEL_NOT_COVERED`,
+its occasion. Push is the one channel (see the amendment below). The occasions are `SUBSCRIPTION_FALLBACK`, `MODEL_NOT_COVERED`,
 `MODEL_UNAVAILABLE` and `MEMORY_JOB` beside `EXTRACTION`: each a push kind of
 its own, so an admin switches each off per device; the migration gave them to
 the admins' existing devices, for the reason ADR-110 gave. `GET
@@ -67,5 +66,15 @@ only, and the admin overview lists them. Events and notices are kept 90 days
   disappearing is the all-clear.
 - A refusal for a model that has no registry row is counted and, for a
   missing plan, announced, but cannot be marked in the list.
-- Telegram carries the deployment's language and has no per-occasion switch:
-  it is the admins' shared channel.
+- Push is the only channel. An admin without a push device sees the notices
+  in the admin overview and through `exo_ops_notices`, and nowhere else.
+
+## Amendment (2026-12-10): no Telegram
+
+The first version also sent every sweep's notices to Telegram as one message,
+through the calendar reminder's Hermes sender. The worker never reached it:
+the sender lives under `/home`, and the unit runs with `ProtectHome=true`
+(ADR-082), so every attempt ended in a warning in the log. The decision was
+to keep the hardening and drop the channel rather than build a relay outside
+the unit: `notifyAdmins` stores the notice and pushes it, nothing more, and
+the maintenance context carries no notifier any longer.

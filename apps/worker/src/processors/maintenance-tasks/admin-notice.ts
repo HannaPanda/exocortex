@@ -34,10 +34,11 @@ export function adminNoticeWords(
 
 /**
  * Tells the admins (issue #384 for the PDF engine, generalised in #385): every
- * notice is kept as an `ops_notice` row, pushed to each admin device that
- * lists its kind, and all of them go to Telegram in one message through the
- * calendar reminder's Hermes sender. Never throws: a notice that cannot be
- * delivered is logged, because the sweep that found it has other work.
+ * notice is kept as an `ops_notice` row and pushed to each admin device that
+ * lists its kind. Push is the one channel: a Telegram line through Hermes was
+ * dropped, because the hardened worker cannot reach a sender under `/home`
+ * (ADR-111). Never throws: a notice that cannot be delivered is logged,
+ * because the sweep that found it has other work.
  */
 export async function notifyAdmins(
   context: MaintenanceContext,
@@ -96,19 +97,6 @@ export async function notifyAdmins(
     }
   } catch (error) {
     logger.warn('Could not queue the push for the admins', {
-      error: error instanceof Error ? error.message : String(error),
-    });
-  }
-  if (context.adminNotifier === null) return;
-  try {
-    // The deployment's own language: the Telegram chat is the admins', not a person's.
-    const lines = notices.map((notice) => {
-      const words = adminNoticeWords(notice, null);
-      return `${words.title}. ${words.body}`;
-    });
-    await context.adminNotifier.send(`eXocortex: ${lines.join('\n')}`);
-  } catch (error) {
-    logger.warn('Could not send the Telegram message for the admins', {
       error: error instanceof Error ? error.message : String(error),
     });
   }

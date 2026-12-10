@@ -57,7 +57,7 @@ export class AdminController {
 
   /**
    * The operational notices the admins were sent, newest first (issue #385,
-   * ADR-111): what the push and Telegram said, readable by agents too.
+   * ADR-111): what the push said, readable by agents too.
    */
   @Get('ops-notices')
   @ApiQuery({ name: 'limit', required: false, type: Number })

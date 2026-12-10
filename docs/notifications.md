@@ -79,9 +79,9 @@ admins' existing devices, because they asked for exactly this message. The
 per outage: one message when a file has waited five minutes
 (`OUTAGE_ANNOUNCE_AFTER_MS`), one when nothing waits any more and the engine
 read something again, one per batch of files given up. It names counts, never
-a file or a workspace, and opens `/admin`. The same words go to Telegram
-through Hermes when `CALENDAR_REMINDER_COMMAND` and `CALENDAR_REMINDER_TARGET`
-are set, in the deployment's language.
+a file or a workspace, and opens `/admin`. Push is the only channel: a
+Telegram line through Hermes was dropped on 2026-12-10, because the hardened
+worker cannot reach a sender under `/home` (ADR-111).
 
 The operational notices (issue #385, ADR-111) take the same path and the same
 rules: admins only, offered on admin devices only, given to the admins'

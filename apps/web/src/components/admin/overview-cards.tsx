@@ -43,7 +43,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 
 /**
  * What the admins were told about the background (issue #385, ADR-111): the
- * same notices the push and the Telegram line carried, newest first. A list
+ * same notices the push carried, newest first. A list
  * rather than readouts, because each is a sentence and not a figure.
  */
 function OpsNotices() {

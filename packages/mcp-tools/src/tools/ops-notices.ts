@@ -7,7 +7,7 @@ import { type AnyToolDefinition, defineTool } from '../tool.js';
 /**
  * The operational notices the deployment's admins were sent (issue #385,
  * ADR-111), so an agent asked "what went wrong in the background" reads what
- * the push and the Telegram line said. Needs deployment administrator rights,
+ * the push said. Needs deployment administrator rights,
  * which the API checks.
  */
 const opsNoticesTool = defineTool({

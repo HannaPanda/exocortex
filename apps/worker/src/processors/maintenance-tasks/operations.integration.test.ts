@@ -58,12 +58,11 @@ afterAll(async () => {
   await prisma.$disconnect();
 });
 
-function context(enqueue: ReturnType<typeof vi.fn>, sent: string[]): MaintenanceContext {
+function context(enqueue: ReturnType<typeof vi.fn>): MaintenanceContext {
   return {
     prisma,
     queues: { enqueue } as unknown as QueueRegistry,
     appUrl: 'https://exocortex.test',
-    adminNotifier: { send: async (body: string) => void sent.push(body) },
     payload: { task: 'notify-operations', correlationId: 'c1', workspaceId: null },
     logger: { info: () => undefined, warn: () => undefined },
   } as unknown as MaintenanceContext;
@@ -83,8 +82,7 @@ describe('operational notices (issue #385)', () => {
     await settle();
 
     const enqueue = vi.fn(async () => undefined);
-    const sent: string[] = [];
-    await notifyOperations(context(enqueue, sent));
+    await notifyOperations(context(enqueue));
 
     const calls = enqueue.mock.calls as unknown as [string, Record<string, unknown>][];
     const pushes = calls.filter(([queue, job]) => queue === 'push' && job.userId === adminId);
@@ -92,15 +90,14 @@ describe('operational notices (issue #385)', () => {
       'MODEL_NOT_COVERED',
       'MODEL_UNAVAILABLE',
     ]);
-    expect(sent).toHaveLength(1);
-    expect(sent[0]).toContain(notCoveredSlug);
-    expect(sent[0]).toContain(modelSlug);
+    expect(JSON.stringify(pushes)).toContain(notCoveredSlug);
+    expect(JSON.stringify(pushes)).toContain(modelSlug);
     const marked = await prisma.aiModel.findUniqueOrThrow({ where: { slug: modelSlug } });
     expect(marked.unavailableSince).not.toBeNull();
 
     // Nothing new: nobody is told twice.
     const again = vi.fn(async () => undefined);
-    await notifyOperations(context(again, []));
+    await notifyOperations(context(again));
     expect(again).not.toHaveBeenCalled();
 
     // The next answer clears the mark.
@@ -127,8 +124,7 @@ describe('operational notices (issue #385)', () => {
     await settle();
 
     const enqueue = vi.fn(async () => undefined);
-    const sent: string[] = [];
-    await sendOperationsDigest(context(enqueue, sent));
+    await sendOperationsDigest(context(enqueue));
 
     const notice = await prisma.opsNotice.findFirstOrThrow({
       where: { message: 'ops.fallbackDigest' },
@@ -138,16 +134,13 @@ describe('operational notices (issue #385)', () => {
       count: 3,
       costMicroUsd: 350_000,
     });
-    expect(sent).toHaveLength(1);
+    const calls = enqueue.mock.calls as unknown as [string, Record<string, unknown>][];
+    const pushes = calls.filter(([queue, job]) => queue === 'push' && job.userId === adminId);
+    expect(pushes.map(([, job]) => job.kind)).toEqual(['SUBSCRIPTION_FALLBACK']);
 
     // The next summary counts from this one: a quiet evening sends nothing.
-    const quiet: string[] = [];
-    await sendOperationsDigest(
-      context(
-        vi.fn(async () => undefined),
-        quiet,
-      ),
-    );
-    expect(quiet).toHaveLength(0);
+    const quiet = vi.fn(async () => undefined);
+    await sendOperationsDigest(context(quiet));
+    expect(quiet).not.toHaveBeenCalled();
   });
 });

@@ -68,8 +68,7 @@ export function decideOutage(
 /**
  * Watches the files waiting for the PDF text engine and tells the
  * deployment's admins about an outage, its end and every file given up
- * (issue #384, ADR-110): by push to the devices that list `EXTRACTION`, and
- * over Telegram through Hermes when the calendar's sender is configured.
+ * (issue #384, ADR-110): by push to the devices that list `EXTRACTION`.
  * Never names a file or a workspace: only how many.
  */
 export async function watchExtractionOutage(context: MaintenanceContext): Promise<void> {

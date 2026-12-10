@@ -4,8 +4,6 @@ import { type HybridSearchAdapter, type PrismaClient } from '@exocortex/database
 import { type JobContext, type QueueRegistry, type RedisEventBus } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
-import { type ReminderNotifier } from '../calendar/notifier';
-
 import { syncAiModelRoutes } from './maintenance-tasks/ai-model-routes';
 import { screenAttachments } from './maintenance-tasks/attachment-screening';
 import { retryWaitingAttachments } from './maintenance-tasks/attachment-waiting';
@@ -84,11 +82,6 @@ export interface MaintenanceDependencies {
   linkBackfillBatchSize?: number;
   /** Documents per embedding request inside a backfill run. */
   embeddingBackfillBatchSize?: number;
-  /**
-   * Telegram through Hermes, the calendar reminder's sender: also tells the
-   * admins about a PDF text engine outage (issue #384). Null when unset.
-   */
-  adminNotifier?: ReminderNotifier | null;
   /** Where the OpenRouter catalogue is read from (ADR-032). */
   openRouterBaseUrl: string;
   /** Public base URL, so a notification can link back to the page it is about. */
@@ -166,7 +159,6 @@ export function createMaintenanceProcessor(dependencies: MaintenanceDependencies
       settings: dependencies.settings,
       openRouterBaseUrl: dependencies.openRouterBaseUrl,
       appUrl: dependencies.appUrl,
-      adminNotifier: dependencies.adminNotifier ?? null,
       outboxBatchSize: dependencies.outboxBatchSize ?? 100,
       orphanedCoverGraceMs: dependencies.orphanedCoverGraceMs ?? 60 * 60 * 1000,
       linkBackfillBatchSize: dependencies.linkBackfillBatchSize ?? 50,

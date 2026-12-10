@@ -3,8 +3,6 @@ import { type HybridSearchAdapter, Prisma, type PrismaClient } from '@exocortex/
 import { type JobContext, type QueueRegistry, type RedisEventBus } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
-import { type ReminderNotifier } from '../../calendar/notifier';
-
 type MaintenanceJob = JobContext<typeof QUEUE_NAMES.maintenance>;
 
 /**
@@ -40,8 +38,6 @@ export interface MaintenanceContext {
   openRouterBaseUrl: string;
   /** Public base URL, so a notification can link back to the page it is about. */
   appUrl: string;
-  /** Telegram through Hermes for the admins (issue #384); null when unset. */
-  adminNotifier: ReminderNotifier | null;
   payload: MaintenanceJob['payload'];
   logger: MaintenanceJob['logger'];
   reportProgress: MaintenanceJob['reportProgress'];

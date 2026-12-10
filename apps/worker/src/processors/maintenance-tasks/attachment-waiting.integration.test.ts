@@ -67,15 +67,11 @@ afterAll(async () => {
   await prisma.$disconnect();
 });
 
-function run(
-  enqueue: ReturnType<typeof vi.fn>,
-  adminNotifier: MaintenanceContext['adminNotifier'],
-) {
+function run(enqueue: ReturnType<typeof vi.fn>) {
   return retryWaitingAttachments({
     prisma,
     queues: { enqueue } as unknown as QueueRegistry,
     appUrl: 'https://exocortex.test',
-    adminNotifier,
     payload: { task: 'retry-waiting-attachments', correlationId: 'c1', workspaceId: null },
     logger: { info: () => undefined, warn: () => undefined },
   } as unknown as MaintenanceContext);
@@ -84,10 +80,8 @@ function run(
 describe('retry-waiting-attachments (issue #384)', () => {
   it('hands a due file back once and tells the admins about the outage once', async () => {
     const enqueue = vi.fn(async () => undefined);
-    const sent: string[] = [];
-    const notifier = { send: async (body: string) => void sent.push(body) };
 
-    await run(enqueue, notifier);
+    await run(enqueue);
 
     const calls = enqueue.mock.calls as unknown as [string, Record<string, unknown>][];
     const extraction = calls.filter(([queue]) => queue === 'attachment-text');
@@ -97,15 +91,12 @@ describe('retry-waiting-attachments (issue #384)', () => {
     expect(pushes).toHaveLength(1);
     expect(pushes[0]?.[1]).toMatchObject({ kind: 'EXTRACTION' });
     expect(JSON.stringify(pushes[0]?.[1])).not.toContain('selbst-erzeugt');
-    expect(sent).toHaveLength(1);
-    expect(sent[0]).not.toContain('selbst-erzeugt');
 
     // The lease keeps the file from being queued again, and the outage is
     // not announced a second time.
     const again = vi.fn(async () => undefined);
-    await run(again, notifier);
+    await run(again);
     expect(again).not.toHaveBeenCalled();
-    expect(sent).toHaveLength(1);
   });
 
   it('gives the all-clear once the file was read', async () => {
@@ -119,10 +110,12 @@ describe('retry-waiting-attachments (issue #384)', () => {
       },
     });
     const enqueue = vi.fn(async () => undefined);
-    const sent: string[] = [];
-    await run(enqueue, { send: async (body: string) => void sent.push(body) });
+    await run(enqueue);
 
-    expect(sent).toHaveLength(1);
+    const calls = enqueue.mock.calls as unknown as [string, Record<string, unknown>][];
+    const pushes = calls.filter(([queue, job]) => queue === 'push' && job.userId === adminId);
+    expect(pushes).toHaveLength(1);
+    expect(pushes[0]?.[1]).toMatchObject({ kind: 'EXTRACTION' });
     expect(await prisma.extractionOutage.count({ where: { endedAt: null } })).toBe(0);
   });
 });

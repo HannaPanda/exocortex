@@ -15,7 +15,7 @@ import { PRISMA } from '../platform/platform-tokens';
 /**
  * The operational notices the admins were sent, newest first (issue #385,
  * ADR-111). The rows hold facts; the words are rendered in the reader's
- * language, the same way the push and the Telegram line rendered them.
+ * language, the same way the push rendered them.
  */
 @Injectable()
 export class OpsNoticesService {

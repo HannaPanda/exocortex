@@ -6,7 +6,7 @@ import type { Messages } from './catalog.js';
  * An operational notice in the reader's language (issue #385, ADR-111).
  *
  * The worker stores the facts of what it told the admins (`ops_notice`); the
- * push, the Telegram line and the API's list for agents render them through
+ * push and the API's list for agents render them through
  * this one function, each with its own translator for the `push` namespace,
  * so a notice reads the same wherever it is read.
  */

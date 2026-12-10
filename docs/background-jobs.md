@@ -783,7 +783,7 @@ runs at 19:00 UTC and sums the fallbacks with their cost and the failed
 memory jobs since the last summary, sending nothing for a quiet day. Both go
 through `notifyAdmins` (`maintenance-tasks/admin-notice.ts`), which also
 carries the PDF engine's messages: an `ops_notice` row, a push per admin
-device listing the occasion, one Telegram message. `prune-operations` deletes
+device listing the occasion, and no other channel (ADR-111). `prune-operations` deletes
 events and notices older than 90 days, daily.
 
 ### `backfill-passage-anchors`: the passages that do not know where they are

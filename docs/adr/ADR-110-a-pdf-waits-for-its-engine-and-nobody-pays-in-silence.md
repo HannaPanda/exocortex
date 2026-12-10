@@ -51,8 +51,10 @@ wakes nobody), its end once nothing waits and the engine read at least one PDF
 again (a queue emptied by giving up is not a recovery), and every batch of
 files given up, which the extraction job counts on the open row. The messages
 go as the push occasion `EXTRACTION` (ADR-052, device-switchable, admins
-only) and over Telegram through the calendar reminder's Hermes sender. They
-carry counts, never a file name, a workspace or text from a PDF.
+only), through the one sender ADR-111 made of it, and by push alone: the
+Telegram line this decision first named was dropped on 2026-12-10, because
+the hardened worker cannot reach the Hermes sender under `/home` (see the
+amendment in ADR-111). They carry counts, never a file name, a workspace or text from a PDF.
 
 **Five million characters, and a cut says where.** `ATTACHMENT_TEXT_MAX_CHARS`
 is 5,000,000 (it was 400,000). Above it the text is cut as before, with
