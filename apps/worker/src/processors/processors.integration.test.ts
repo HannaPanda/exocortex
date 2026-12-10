@@ -755,6 +755,95 @@ describe('search indexing', () => {
     expect(found?.blockId).toBeNull();
   }, 60_000);
 
+  /**
+   * The projection keeps the first 200,000 characters of attachment text; the
+   * rest is indexed as passages of its own (issue #387, ADR-112). The text is
+   * generated here: a book of 300 pages of 1,000 characters, with one word on
+   * page 280 that stands nowhere else.
+   */
+  it('finds a word far past the projection budget and names the page of the PDF', async () => {
+    const documentId = await createDocument();
+    const pageLength = 1_000;
+    const pages = Array.from({ length: 300 }, (_, index) =>
+      `Seite ${index + 1} `.padEnd(pageLength, 'füllwort '),
+    );
+    pages[279] = `Seite 280 ganz hinten steht das Wort Quittenmarmelade. `.padEnd(pageLength, 'y ');
+    const text = pages.join('');
+    const attachment = await prisma.attachment.create({
+      data: {
+        workspaceId,
+        documentId,
+        filename: 'dickes-buch.pdf',
+        mimeType: 'application/pdf',
+        byteSize: 10,
+        storageKey: `test/search-passages-${Date.now().toString(36)}`,
+        createdById: userId,
+        textStatus: 'READY',
+        extractedText: text,
+        textPageStarts: pages.map((_, index) => index * pageLength),
+      },
+    });
+    const indexer = createIndexDocumentProcessor({ prisma, search: keywordSearch });
+    const payload = {
+      correlationId: 'test-attachment-passages',
+      documentId,
+      workspaceId,
+      reason: 'attachment_text' as const,
+    };
+    await indexer(contextFor<'search-indexing'>(payload).context);
+
+    const projection = await prisma.documentSearchIndex.findUniqueOrThrow({
+      where: { documentId },
+    });
+    expect(projection.plainText).not.toContain('Quittenmarmelade');
+
+    const results = await keywordSearch.search({
+      workspaceId,
+      query: 'Quittenmarmelade',
+      limit: 10,
+      includeArchived: false,
+    });
+    const found = results.find((result) => result.documentId === documentId);
+    expect(found?.snippet).toContain('<mark>Quittenmarmelade</mark>');
+    expect(found?.attachment).toEqual({
+      attachmentId: attachment.id,
+      filename: 'dickes-buch.pdf',
+      page: 280,
+    });
+
+    // A second index of the unchanged file writes nothing.
+    const before = await prisma.attachmentSearchPassage.findMany({
+      where: { attachmentId: attachment.id },
+      select: { ordinal: true, sourceHash: true },
+      orderBy: { ordinal: 'asc' },
+    });
+    expect(before.length).toBeGreaterThan(0);
+    await indexer(contextFor<'search-indexing'>(payload).context);
+    const after = await prisma.attachmentSearchPassage.findMany({
+      where: { attachmentId: attachment.id },
+      select: { ordinal: true, sourceHash: true },
+      orderBy: { ordinal: 'asc' },
+    });
+    expect(after).toEqual(before);
+
+    // A deleted file is left out at once, and loses its passages on re-index.
+    await prisma.attachment.update({
+      where: { id: attachment.id },
+      data: { deletedAt: new Date() },
+    });
+    const gone = await keywordSearch.search({
+      workspaceId,
+      query: 'Quittenmarmelade',
+      limit: 10,
+      includeArchived: false,
+    });
+    expect(gone.map((result) => result.documentId)).not.toContain(documentId);
+    await indexer(contextFor<'search-indexing'>(payload).context);
+    expect(
+      await prisma.attachmentSearchPassage.count({ where: { attachmentId: attachment.id } }),
+    ).toBe(0);
+  }, 60_000);
+
   it('indexes a hand-corrected text rather than the machine result it replaced', async () => {
     // Somebody who fixed a garbled scan fixed it for the search too, which is
     // the order every other reader of this text already uses.

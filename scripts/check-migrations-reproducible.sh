@@ -113,7 +113,8 @@ fi
 # `Unsupported(...)` in schema.prisma (see the header comment there): full-text
 # and trigram indexes, the HNSW index for semantic search, the GIN index on the
 # property values, and the two generated tsvectors' defaults -- the page search
-# projection's and, since issue #69, the one on conversation messages.
+# projection's, since issue #69 the one on conversation messages, and since
+# issue #387 the one on attachment passages.
 #
 # A partial index is *not* in this list. `migrate diff` does not report the one
 # on `document("workspaceId") WHERE "isInbox"` at all (issue #71), so it needs
@@ -133,6 +134,8 @@ UNMODELLABLE=(
   'DROP INDEX "document_search_index_title_trgm_idx";'
   'ALTER TABLE "document_search_index" ALTER COLUMN "searchVector" DROP DEFAULT;'
   'DROP INDEX "ai_conversation_message_searchVector_idx";'
+  'DROP INDEX "attachment_search_passage_searchVector_idx";'
+  'ALTER TABLE "attachment_search_passage" ALTER COLUMN "searchVector" DROP DEFAULT;'
   'ALTER TABLE "ai_conversation_message" ALTER COLUMN "searchVector" DROP DEFAULT;'
 )
 

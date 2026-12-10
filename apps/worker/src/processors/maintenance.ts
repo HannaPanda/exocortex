@@ -35,6 +35,7 @@ import {
 import { dispatchOutbox } from './maintenance-tasks/outbox';
 import { refreshStaleOverviews } from './maintenance-tasks/overview-sweep';
 import {
+  backfillAttachmentSearchPassages,
   backfillAttachmentSearchText,
   backfillEmbeddings,
   backfillPassageAnchors,
@@ -119,6 +120,7 @@ const TASKS: Record<MaintenanceTaskName, MaintenanceTask> = {
   'prune-operations': pruneOperations,
   'backfill-passage-anchors': backfillPassageAnchors,
   'backfill-search-block-map': backfillSearchBlockMap,
+  'backfill-attachment-search-passages': backfillAttachmentSearchPassages,
   'prune-memories': pruneMemories,
   'prune-invitations': pruneInvitations,
   'prune-upload-tickets': pruneUploadTickets,

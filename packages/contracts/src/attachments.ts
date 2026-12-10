@@ -456,10 +456,13 @@ export const ATTACHMENT_TEXT_MAX_CHARS = 5_000_000;
  * limit, at which point indexing the page fails outright rather than indexing
  * less of it. Measured for issue #384: five million characters of text make a
  * `tsvector` of about 3.8 MB, so the search cannot follow the stored text up
- * to its cap without an index of its own per attachment passage. Until then
- * the search sees this much and the reading routes see everything. The budget is per page and shared by its attachments, so the
- * failure mode is a long attachment being cut, never a page dropping out of
- * the index.
+ * to its cap without an index of its own per attachment passage. Since issue
+ * #387 (ADR-112) that index exists: whatever of a file's text does not fit
+ * here goes into `attachment_search_passage`, cut into passages that each stay
+ * far below the limit, so the search sees the whole text. This budget now only
+ * says how much of it sits in the page's own projection, where a hit is
+ * ranked and located like the page's text. It is per page and shared by its
+ * attachments, oldest first.
  */
 export const ATTACHMENT_SEARCH_TEXT_MAX_CHARS = 200_000;
 

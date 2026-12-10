@@ -1,5 +1,10 @@
 import { parseUniqueIdQuery, type SearchResult } from '@exocortex/contracts';
 
+import {
+  type AttachmentPassageSource,
+  pageAtOffset,
+  syncAttachmentPassages,
+} from './attachment-search-passages';
 import { type PassageAnchor } from './chunking';
 import { Prisma, type PrismaClient } from './client';
 import { hitLocation, type LocatedRow, type StoredSearchBlockMap } from './search-block-map';
@@ -44,6 +49,14 @@ export interface IndexDocumentInput {
    * backfill sweep comes back for it.
    */
   blockMap?: StoredSearchBlockMap;
+  /**
+   * The attachments whose text reaches past what `plainText` carries (issue
+   * #387, ADR-112): each file's whole text and how much of it `plainText`
+   * already holds. The rest is indexed as passages of its own, so the search
+   * sees the whole file. Present means "this is the complete list", and a file
+   * missing from it loses its passages; absent leaves them as they are.
+   */
+  attachmentPassages?: readonly AttachmentPassageSource[];
 }
 
 /**
@@ -74,6 +87,11 @@ export interface SearchAdapter {
 }
 
 interface SearchRow extends LocatedRow {
+  /**
+   * Where the hit stands in its attachment's text, for the page of the PDF
+   * (issue #387); `null` for a hit on the page itself or one not located.
+   */
+  hitAttachmentOffset: number | null;
   documentId: string;
   workspaceId: string;
   title: string;
@@ -181,8 +199,19 @@ const HEADLINE_OPTIONS = `StartSel="${HIT_START}", StopSel="${HIT_STOP}", Fragme
 function keywordSearchSql(query: SearchQuery): Prisma.Sql {
   const tsQuery = buildTsQuery(query.query);
   const match = keywordMatchSql(query.query);
+  const markup = (column: Prisma.Sql): Prisma.Sql =>
+    Prisma.sql`replace(replace(replace(${column}, ${HIT_START}::text, '<mark>'), ${HIT_STOP}::text, '</mark>'), ${FRAGMENT_BREAK}::text, ' ... ')`;
+  // Where the first highlighted word of a headline stands in the text it was
+  // cut from, in characters from 0; `NULL` when it cannot be found again.
+  const offsetIn = (text: Prisma.Sql, headline: Prisma.Sql): Prisma.Sql => Prisma.sql`
+    CASE
+      WHEN strpos(split_part(${headline}, ${FRAGMENT_BREAK}::text, 1), ${HIT_START}::text) = 0 THEN NULL
+      ELSE nullif(strpos(${text}, translate(split_part(${headline}, ${FRAGMENT_BREAK}::text, 1), ${HIT_START}::text || ${HIT_STOP}::text, '')), 0)
+        - 1 + length(split_part(split_part(${headline}, ${FRAGMENT_BREAK}::text, 1), ${HIT_START}::text, 1))
+    END`;
   return Prisma.sql`
-    WITH ranked AS (
+    WITH ${attachmentPassageHitsSql(query.workspaceId, tsQuery)},
+    ranked AS (
       SELECT
         index."documentId", index."workspaceId", document."title", document."icon",
         document."iconColor", document."type", index."plainText", index."blockMap",
@@ -191,7 +220,10 @@ function keywordSearchSql(query: SearchQuery): Prisma.Sql {
       JOIN "document" AS document ON document."id" = index."documentId"
       WHERE index."workspaceId" = ${query.workspaceId}
         AND (${query.includeArchived} OR index."archivedAt" IS NULL)
-        AND ${match.predicate}
+        AND (
+          ${match.predicate}
+          OR index."documentId" IN (SELECT "documentId" FROM passage_hits)
+        )
       ORDER BY "rank" DESC, index."updatedAt" DESC
       LIMIT ${query.limit}
     ),
@@ -207,24 +239,64 @@ function keywordSearchSql(query: SearchQuery): Prisma.Sql {
     ),
     positioned AS MATERIALIZED (
       SELECT headlined.*,
-        CASE
-          WHEN headlined."blockMap" IS NULL OR strpos(first."fragment", ${HIT_START}::text) = 0 THEN NULL
-          ELSE nullif(strpos(headlined."plainText", translate(first."fragment", ${HIT_START}::text || ${HIT_STOP}::text, '')), 0)
-            - 1 + length(split_part(first."fragment", ${HIT_START}::text, 1))
+        CASE WHEN headlined."blockMap" IS NULL THEN NULL
+          ELSE ${offsetIn(Prisma.sql`headlined."plainText"`, Prisma.sql`headlined."headline"`)}
         END AS "matchOffset"
       FROM headlined
-      CROSS JOIN LATERAL (SELECT split_part(headlined."headline", ${FRAGMENT_BREAK}::text, 1) AS "fragment") AS first
+    ),
+    -- A page the words did not match in its own projection was found through
+    -- a passage of an attachment (issue #387): the first matching passage of
+    -- the oldest file, chosen before its headline is cut, so only one
+    -- headline is ever cut per page.
+    picked AS MATERIALIZED (
+      SELECT positioned.*, pick."attachmentId" AS "pickAttachmentId", pick."ordinal" AS "pickOrdinal"
+      FROM positioned
+      LEFT JOIN LATERAL (
+        SELECT passage."attachmentId", passage."ordinal"
+        FROM "attachment_search_passage" AS passage
+        JOIN "attachment" AS file ON file."id" = passage."attachmentId"
+        WHERE ${tsQuery} <> ''
+          AND (positioned."headline" IS NULL OR strpos(positioned."headline", ${HIT_START}::text) = 0)
+          AND passage."documentId" = positioned."documentId"
+          AND passage."searchVector" @@ to_tsquery('simple', ${tsQuery})
+          AND ${liveAttachmentSql}
+        ORDER BY file."createdAt", passage."attachmentId", passage."ordinal"
+        LIMIT 1
+      ) AS pick ON TRUE
+    ),
+    passaged AS MATERIALIZED (
+      SELECT picked.*,
+        passage."startChar" AS "passageStart", passage."blockId" AS "passageBlockId",
+        passage."text" AS "passageText", file."filename" AS "passageFilename",
+        ts_headline('simple', passage."text", to_tsquery('simple', ${tsQuery}), ${HEADLINE_OPTIONS}::text) AS "passageHeadline"
+      FROM picked
+      LEFT JOIN "attachment_search_passage" AS passage
+        ON passage."attachmentId" = picked."pickAttachmentId" AND passage."ordinal" = picked."pickOrdinal"
+      LEFT JOIN "attachment" AS file ON file."id" = picked."pickAttachmentId"
     )
     SELECT
       p."documentId", p."workspaceId", p."title", p."icon", p."iconColor", p."type",
-      CASE WHEN p."headline" IS NULL THEN left(p."plainText", 200)
-        ELSE replace(replace(replace(p."headline", ${HIT_START}::text, '<mark>'), ${HIT_STOP}::text, '</mark>'), ${FRAGMENT_BREAK}::text, ' ... ')
+      CASE
+        WHEN p."passageHeadline" IS NOT NULL THEN ${markup(Prisma.sql`p."passageHeadline"`)}
+        WHEN p."headline" IS NULL THEN left(p."plainText", 200)
+        ELSE ${markup(Prisma.sql`p."headline"`)}
       END AS "snippet",
       p."rank", p."archivedAt", p."updatedAt",
-      unit."blockId" AS "hitBlockId", unit."heading" AS "hitHeading", unit."attachment" AS "hitAttachment"
-    FROM positioned AS p
+      CASE WHEN p."pickAttachmentId" IS NULL THEN unit."blockId" ELSE p."passageBlockId" END AS "hitBlockId",
+      CASE WHEN p."pickAttachmentId" IS NULL THEN unit."heading" ELSE NULL END AS "hitHeading",
+      CASE WHEN p."pickAttachmentId" IS NULL THEN unit."attachment"
+        ELSE jsonb_build_object('id', p."pickAttachmentId", 'n', p."passageFilename")
+      END AS "hitAttachment",
+      CASE
+        WHEN p."pickAttachmentId" IS NOT NULL
+          THEN p."passageStart" + ${offsetIn(Prisma.sql`p."passageText"`, Prisma.sql`p."passageHeadline"`)}
+        WHEN unit."attachment" IS NOT NULL THEN p."matchOffset" - unit."offset"
+        ELSE NULL
+      END AS "hitAttachmentOffset"
+    FROM passaged AS p
     LEFT JOIN LATERAL (
       SELECT
+        u.v::int                                                             AS "offset",
         p."blockMap"->'b'->>(u.i::int - 1)                                   AS "blockId",
         p."blockMap"->'h'->((p."blockMap"->'s'->>(u.i::int - 1))::int)       AS "heading",
         p."blockMap"->'f'->((p."blockMap"->'a'->>(u.i::int - 1))::int)       AS "attachment"
@@ -235,6 +307,35 @@ function keywordSearchSql(query: SearchQuery): Prisma.Sql {
     ) AS unit ON TRUE
     ORDER BY p."rank" DESC, p."updatedAt" DESC
   `;
+}
+
+/**
+ * A passage counts only while its file is still on the page it was written
+ * for and its text is the one it was cut from: a deleted, moved or
+ * re-extracting file is left out at once, before any re-index has caught up.
+ * Refers to the passage as `passage` and the attachment as `file`.
+ */
+const liveAttachmentSql = Prisma.sql`(
+  file."deletedAt" IS NULL
+  AND file."documentId" = passage."documentId"
+  AND file."textStatus" = 'READY'
+)`;
+
+/**
+ * The pages of a workspace whose attachment passages hold the words (issue
+ * #387, ADR-112), as the CTE `passage_hits`. One pass over the GIN index of
+ * the passages, asked once per search rather than once per page.
+ */
+function attachmentPassageHitsSql(workspaceId: string, tsQuery: string): Prisma.Sql {
+  return Prisma.sql`passage_hits AS MATERIALIZED (
+    SELECT DISTINCT passage."documentId"
+    FROM "attachment_search_passage" AS passage
+    JOIN "attachment" AS file ON file."id" = passage."attachmentId"
+    WHERE ${tsQuery} <> ''
+      AND passage."workspaceId" = ${workspaceId}
+      AND passage."searchVector" @@ to_tsquery('simple', ${tsQuery})
+      AND ${liveAttachmentSql}
+  )`;
 }
 
 /**
@@ -254,8 +355,9 @@ export class PostgresSearchAdapter implements SearchAdapter {
 
   async search(query: SearchQuery): Promise<SearchHit[]> {
     const rows = await this.prisma.$queryRaw<SearchRow[]>(keywordSearchSql(query));
+    const pages = await this.attachmentPages(rows);
 
-    return rows.map((row) => ({
+    return rows.map((row, index) => ({
       documentId: row.documentId,
       workspaceId: row.workspaceId,
       title: row.title,
@@ -266,11 +368,44 @@ export class PostgresSearchAdapter implements SearchAdapter {
       // Where the first highlighted word of the snippet stands (issue #280,
       // ADR-100): its block, the heading above it, or the attachment it is
       // in. All three `null` for a title-only match or an unmapped page.
-      ...hitLocation(row),
+      ...withPage(hitLocation(row), pages[index] ?? null),
       rank: Number(row.rank),
       archivedAt: row.archivedAt === null ? null : row.archivedAt.toISOString(),
       updatedAt: row.updatedAt.toISOString(),
     }));
+  }
+
+  /**
+   * The page of the PDF each attachment hit stands on (issue #387, ADR-101),
+   * in the order of `rows`. One read of the page starts for all of them. A
+   * hand-corrected text has no pages, so its hits name none.
+   *
+   * The offset of a hit is counted in characters by PostgreSQL and the page
+   * starts in UTF-16 units by JavaScript; they differ only by the emoji and
+   * other characters outside the basic plane before the hit, which a PDF's
+   * text hardly holds, and a difference of a few characters moves a hit to
+   * the neighbouring page only when it stands right at the break.
+   */
+  private async attachmentPages(rows: readonly SearchRow[]): Promise<(number | null)[]> {
+    const located = rows.map((row) => {
+      const attachment = hitLocation(row).attachment;
+      const offset = row.hitAttachmentOffset === null ? null : Number(row.hitAttachmentOffset);
+      return attachment === null || offset === null || offset < 0
+        ? null
+        : { attachmentId: attachment.attachmentId, offset };
+    });
+    const ids = [...new Set(located.flatMap((hit) => (hit === null ? [] : [hit.attachmentId])))];
+    if (ids.length === 0) return rows.map(() => null);
+    const files = await this.prisma.attachment.findMany({
+      where: { id: { in: ids }, correctedText: null },
+      select: { id: true, textPageStarts: true },
+    });
+    const starts = new Map(files.map((file) => [file.id, file.textPageStarts]));
+    return located.map((hit) => {
+      if (hit === null) return null;
+      const pageStarts = starts.get(hit.attachmentId);
+      return pageStarts === undefined ? null : pageAtOffset(pageStarts, hit.offset);
+    });
   }
 
   /** Idempotent upsert of the search projection. */
@@ -293,10 +428,18 @@ export class PostgresSearchAdapter implements SearchAdapter {
         blockMap: blockMapValue(input),
       },
     });
+    if (input.attachmentPassages !== undefined) {
+      await syncAttachmentPassages(this.prisma, {
+        documentId: input.documentId,
+        workspaceId: input.workspaceId,
+        sources: input.attachmentPassages,
+      });
+    }
   }
 
   async remove(documentId: string): Promise<void> {
     await this.prisma.documentSearchIndex.deleteMany({ where: { documentId } });
+    await this.prisma.attachmentSearchPassage.deleteMany({ where: { documentId } });
   }
 
   async healthCheck(): Promise<boolean> {
@@ -307,6 +450,15 @@ export class PostgresSearchAdapter implements SearchAdapter {
       return false;
     }
   }
+}
+
+/** A located hit with the page of its PDF, when it stands in one. */
+function withPage(
+  location: Pick<SearchHit, 'blockId' | 'section' | 'attachment'>,
+  page: number | null,
+): Pick<SearchHit, 'blockId' | 'section' | 'attachment'> {
+  if (location.attachment === null) return location;
+  return { ...location, attachment: { ...location.attachment, page } };
 }
 
 /** The column value: the map, or SQL `NULL` for "still owed". */

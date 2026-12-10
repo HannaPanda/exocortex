@@ -1,5 +1,6 @@
 import { ATTACHMENT_SEARCH_TEXT_MAX_CHARS, type QUEUE_NAMES } from '@exocortex/contracts';
 import {
+  type AttachmentPassageSource,
   type PassageAnchor,
   type PrismaClient,
   type SearchAdapter,
@@ -83,6 +84,11 @@ export function createIndexDocumentProcessor(dependencies: IndexingDependencies)
       });
     }
 
+    const shown =
+      attachments.overflow.length === 0
+        ? new Map<string, string>()
+        : blocksShownOf(document.content?.proseMirrorJson);
+
     try {
       await search.index({
         documentId: document.id,
@@ -92,6 +98,11 @@ export function createIndexDocumentProcessor(dependencies: IndexingDependencies)
         archivedAt: document.archivedAt,
         ...(blockMap.map === undefined ? {} : { blockMap: blockMap.map }),
         isDatabaseRow: document.parent?.type === 'COLLECTION',
+        // The rest of every file the projection had no room for (issue #387).
+        attachmentPassages: attachments.overflow.map((source) => ({
+          ...source,
+          blockId: shown.get(source.attachmentId) ?? null,
+        })),
         headingAnchors: headingAnchorsOf(
           document.content?.proseMirrorJson,
           pageText,
@@ -116,6 +127,7 @@ export function createIndexDocumentProcessor(dependencies: IndexingDependencies)
       documentId: document.id,
       reason: payload.reason,
       attachmentTextChars: attachmentText.length,
+      attachmentPassageFiles: attachments.overflow.length,
     });
   };
 }
@@ -150,6 +162,12 @@ function headingAnchorsOf(
   const anchors: PassageAnchor[] = plainTextHeadingAnchors(document);
   if (hasAttachmentText) anchors.push({ offset: pageText.length, blockId: null, path: [] });
   return anchors;
+}
+
+/** Which block of the page shows each attachment, by attachment id. */
+function blocksShownOf(proseMirrorJson: unknown): Map<string, string> {
+  const document = asProseMirrorDocument(proseMirrorJson);
+  return document === null ? new Map<string, string>() : blocksShowingAttachments(document);
 }
 
 interface AttachmentTextSegment {
@@ -232,6 +250,10 @@ function blockMapOf(input: {
  * attachment, so one long PDF beside three short ones is not cut to a quarter
  * for the sake of symmetry. Where each file's text starts is kept, so a hit in
  * it can name the file (issue #280).
+ *
+ * What does not fit is no longer lost (issue #387, ADR-112): every file whose
+ * text reaches past the budget is handed back in `overflow`, with how much of
+ * it the projection holds, and its rest is indexed as passages of its own.
  */
 function collectAttachmentText(
   attachments: readonly {
@@ -240,20 +262,29 @@ function collectAttachmentText(
     extractedText: string | null;
     correctedText: string | null;
   }[],
-): { text: string; segments: AttachmentTextSegment[] } {
+): {
+  text: string;
+  segments: AttachmentTextSegment[];
+  overflow: Omit<AttachmentPassageSource, 'blockId'>[];
+} {
   const parts: string[] = [];
   const segments: AttachmentTextSegment[] = [];
+  const overflow: Omit<AttachmentPassageSource, 'blockId'>[] = [];
   let at = 0;
   let remaining = ATTACHMENT_SEARCH_TEXT_MAX_CHARS;
   for (const attachment of attachments) {
-    if (remaining <= 0) break;
     const text = attachment.correctedText ?? attachment.extractedText;
     if (text === null || text.length === 0) continue;
-    const part = text.slice(0, remaining);
+    const carried = Math.min(text.length, remaining);
+    if (carried < text.length) {
+      overflow.push({ attachmentId: attachment.id, text, fromChar: carried });
+    }
+    if (carried === 0) continue;
+    const part = text.slice(0, carried);
     segments.push({ attachmentId: attachment.id, filename: attachment.filename, offset: at });
     parts.push(part);
     at += part.length + 2;
-    remaining -= Math.min(text.length, remaining);
+    remaining -= carried;
   }
-  return { text: parts.join('\n\n'), segments };
+  return { text: parts.join('\n\n'), segments, overflow };
 }

@@ -80,6 +80,14 @@ export const searchResultSchema = z.object({
     .object({
       attachmentId: z.string(),
       filename: z.string(),
+      /**
+       * The page of the PDF the matched words stand on (issue #387,
+       * ADR-101), so `exo_attachment_read_text` can be asked for exactly it.
+       * `null` when the file has no pages or the place is not known (a
+       * hand-corrected text has no pages); absent where the answer predates
+       * it.
+       */
+      page: z.number().int().positive().nullable().optional(),
     })
     .nullable(),
   /**

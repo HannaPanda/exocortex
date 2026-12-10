@@ -1,5 +1,6 @@
 export * from './agent-profiles';
 export * from './ai-model-routes';
+export * from './attachment-search-passages';
 export * from './attention';
 export * from './chunking';
 export * from './client';

@@ -1158,6 +1158,8 @@ model Document {
   searchIndex DocumentSearchIndex?
   embeddings  DocumentEmbedding[]
   attachments Attachment[]
+  /// The searchable passages of this page's long attachments (issue #387).
+  attachmentSearchPassages AttachmentSearchPassage[]
   aiRuns      AiRun[]
 
   /// Present when `type` is COLLECTION: the property and view definitions of
@@ -1513,6 +1515,38 @@ model DocumentSearchIndex {
 
   @@index([workspaceId])
   @@map("document_search_index")
+}
+
+/// The text of a page's attachment that its search projection has no room for
+/// (issue #387, ADR-112), cut into passages of about 20,000 characters so each
+/// `tsvector` stays far below PostgreSQL's one megabyte. The projection keeps
+/// the first 200,000 characters of attachment text per page
+/// (`ATTACHMENT_SEARCH_TEXT_MAX_CHARS`); these rows carry the rest, so a word
+/// on page 400 of a book finds the page too. Derived like the projection and
+/// rewritten by the same indexing job; `sourceHash` is what keeps a re-index of
+/// an unchanged file free. `searchVector` is a generated column maintained
+/// through raw SQL, like the projection's.
+model AttachmentSearchPassage {
+  attachmentId String
+  attachment   Attachment               @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
+  /// Position of the passage within its file, from 0.
+  ordinal      Int
+  documentId   String
+  document     Document                 @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  workspaceId  String
+  /// Where the passage starts in the file's text (`correctedText` or else
+  /// `extractedText`), in JavaScript (UTF-16) units like `textPageStarts`.
+  startChar    Int
+  text         String
+  /// Hash of the file's text and of where the passages start in it.
+  sourceHash   String
+  /// The block of the page that shows the file, if one does.
+  blockId      String?
+  searchVector Unsupported("tsvector")?
+
+  @@id([attachmentId, ordinal])
+  @@index([documentId])
+  @@map("attachment_search_passage")
 }
 
 /// Semantic search projection (issue #34, AP4). One row per document and model:
@@ -2166,6 +2200,10 @@ model Attachment {
   /// chat files leaves it alone. A plain column like `propertyId`: the
   /// conversation owns the file, the run only says where it is shown.
   generatedByRunId String?
+
+  /// The stretches of this file's text the page's search projection has no
+  /// room for (issue #387, ADR-112).
+  searchPassages AttachmentSearchPassage[]
 
   @@index([workspaceId, createdAt])
   @@index([documentId])

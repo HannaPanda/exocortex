@@ -216,6 +216,15 @@ export const maintenanceJobSchema = jobBase.extend({
      */
     'backfill-search-block-map',
     /**
+     * Indexes the rest of long attachments as passages of their own (issue
+     * #387, ADR-112): the pages whose files hold more text than the search
+     * projection's budget and that have no passages yet, a few per run, by
+     * ordinary re-indexing. Also drops the passages of files that were
+     * deleted or moved off their page. A no-op once every long file has its
+     * passages.
+     */
+    'backfill-attachment-search-passages',
+    /**
      * Deletes session notes in the memory workspace that are older than
      * `memory.retentionDays`. Off while that is zero. Never touches the project
      * pages the notes hang under, and never another workspace (ADR-019).

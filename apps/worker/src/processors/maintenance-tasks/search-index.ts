@@ -1,4 +1,8 @@
-import { QUEUE_NAMES, semanticSearchOptions } from '@exocortex/contracts';
+import {
+  ATTACHMENT_SEARCH_TEXT_MAX_CHARS,
+  QUEUE_NAMES,
+  semanticSearchOptions,
+} from '@exocortex/contracts';
 import { CHUNK_THRESHOLD_CHARS, Prisma } from '@exocortex/database';
 
 import { type MaintenanceTask } from './context';
@@ -170,6 +174,93 @@ export const backfillSearchBlockMap: MaintenanceTask = async ({
   if (pending.length > 0) {
     logger.info('Re-indexing pages whose search projection has no block map yet', {
       pages: pending.length,
+    });
+  }
+};
+
+/**
+ * How many pages one passage backfill hands to the indexing queue. Small on
+ * purpose: each re-index reads every file of its page whole, up to five
+ * million characters apiece, and the host is shared.
+ */
+const ATTACHMENT_PASSAGE_BACKFILL_BATCH = 10;
+
+/**
+ * Indexes the rest of long attachments as passages (issue #387, ADR-112).
+ *
+ * Every re-index writes them from now on, so this is for the files read
+ * before the passages existed. Owed is a page whose live files hold more text
+ * than the projection's budget and that has no passage at all: such a page
+ * always gets one, so the sweep runs out of work. The byte length is asked
+ * first because PostgreSQL answers it without unpacking the text; only the
+ * pages it lets through are counted in characters.
+ *
+ * It also drops the passages of files that were deleted or moved off their
+ * page. The search leaves those out already; this keeps them from piling up.
+ */
+export const backfillAttachmentSearchPassages: MaintenanceTask = async ({
+  prisma,
+  queues,
+  payload,
+  logger,
+}) => {
+  const scope =
+    payload.workspaceId === null
+      ? Prisma.empty
+      : Prisma.sql`AND attachment."workspaceId" = ${payload.workspaceId}`;
+
+  const dropped = await prisma.$executeRaw(Prisma.sql`
+    DELETE FROM "attachment_search_passage" AS passage
+    USING "attachment" AS attachment
+    WHERE attachment."id" = passage."attachmentId"
+      AND (
+        attachment."deletedAt" IS NOT NULL
+        OR attachment."documentId" IS DISTINCT FROM passage."documentId"
+      )
+      ${scope}
+  `);
+
+  const live = Prisma.sql`
+    attachment."deletedAt" IS NULL
+    AND attachment."documentId" IS NOT NULL
+    AND attachment."textStatus" = 'READY'
+  `;
+  const owed = await prisma.$queryRaw<{ documentId: string; workspaceId: string }[]>(Prisma.sql`
+    WITH large AS MATERIALIZED (
+      SELECT attachment."documentId", attachment."workspaceId"
+      FROM "attachment" AS attachment
+      WHERE ${live} ${scope}
+      GROUP BY attachment."documentId", attachment."workspaceId"
+      HAVING sum(octet_length(COALESCE(attachment."correctedText", attachment."extractedText")))
+        > ${ATTACHMENT_SEARCH_TEXT_MAX_CHARS}
+    )
+    SELECT large."documentId" AS "documentId", large."workspaceId" AS "workspaceId"
+    FROM large
+    WHERE NOT EXISTS (
+        SELECT 1 FROM "attachment_search_passage" AS passage
+        WHERE passage."documentId" = large."documentId"
+      )
+      AND (
+        SELECT sum(length(COALESCE(attachment."correctedText", attachment."extractedText")))
+        FROM "attachment" AS attachment
+        WHERE attachment."documentId" = large."documentId" AND ${live}
+      ) > ${ATTACHMENT_SEARCH_TEXT_MAX_CHARS}
+    LIMIT ${ATTACHMENT_PASSAGE_BACKFILL_BATCH}
+  `);
+
+  for (const row of owed) {
+    await queues.enqueue(QUEUE_NAMES.searchIndexing, {
+      correlationId: payload.correlationId,
+      documentId: row.documentId,
+      workspaceId: row.workspaceId,
+      reason: 'attachment_text',
+    });
+  }
+
+  if (owed.length > 0 || dropped > 0) {
+    logger.info('Indexing the rest of long attachments as passages', {
+      pages: owed.length,
+      droppedPassages: dropped,
     });
   }
 };

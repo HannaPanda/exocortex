@@ -48,6 +48,7 @@ import { OutboxService } from '../common/outbox.service';
 import { OBJECT_STORAGE, PRISMA, QUEUES } from '../platform/platform.module';
 import { SettingsService } from '../platform/settings.service';
 
+import { reindexPageOfAttachment } from './attachment-search-reindex';
 import {
   effectivePageStarts,
   projectAttachmentText,
@@ -581,6 +582,11 @@ export class AttachmentsService {
         });
       }
     }
+
+    // Its text leaves the page's search projection and passages (issue #387).
+    if (context.attachment.textStatus === 'READY') {
+      await reindexPageOfAttachment(this.queues, context.attachment, input.correlationId);
+    }
   }
 
   /**
@@ -737,14 +743,7 @@ export class AttachmentsService {
     // The correction is what the search projection carries (issue #101), so
     // fixing a garbled scan has to reach the index as well as the reader.
     // Clearing one does too: the machine result becomes findable again.
-    if (attachment.documentId !== null) {
-      await this.queues.enqueue(QUEUE_NAMES.searchIndexing, {
-        correlationId,
-        documentId: attachment.documentId,
-        workspaceId: attachment.workspaceId,
-        reason: 'attachment_text',
-      });
-    }
+    await reindexPageOfAttachment(this.queues, attachment, correlationId);
 
     return {
       ...projected,

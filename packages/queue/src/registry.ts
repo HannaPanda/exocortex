@@ -516,6 +516,11 @@ export class QueueRegistry {
     // afterwards (issue #280). The same shape again: ordinary re-indexing of
     // up to 200 pages, which pays no model call for unchanged text.
     await schedule('backfill-search-block-map', { every: 600_000 });
+    // Every ten minutes while a long attachment has no passages (issue #387),
+    // and one indexed query afterwards. Ten pages per run rather than 200:
+    // each re-index reads every file of its page whole, up to five million
+    // characters apiece, on a host other services share.
+    await schedule('backfill-attachment-search-passages', { every: 600_000 });
     // Daily, after the snapshot sweep. Does nothing while
     // `memory.retentionDays` is zero, which is the default.
     await schedule('prune-memories', { pattern: '15 4 * * *' });
