@@ -1120,8 +1120,8 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   push occasion `EXTRACTION` (push only, no Telegram), from one
   `extraction_outage` row per outage; counts only, never a file. The stored text is capped at
   five million characters and a cut names its last page
-  (`truncatedAfterPage`); the search stays at 200,000 per page because one
-  `tsvector` cannot hold more.
+  (`truncatedAfterPage`); the projection stays at 200,000 per page because
+  one `tsvector` cannot hold more, and ADR-112 indexes the rest.
 - ADR-111: the admins hear what only the application knows. Every provider
   carries an `AiOpsObserver` (`createOpsRecorder`) that writes `ops_event`
   rows for a subscription turn OpenRouter answered, a 403 naming the plan, a
@@ -1135,6 +1135,17 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   admins only), and nothing else: push is the one channel, because the
   hardened worker cannot reach a sender under `/home`; `exo_ops_notices`
   reads them.
+- ADR-112: the search reads a long attachment to its end. What of a file's
+  text the projection's 200,000 characters per page have no room for goes
+  into `attachment_search_passage`, passages of about 20,000 characters with
+  a generated `tsvector` each, written by the indexing job and skipped by
+  `sourceHash` when the file is unchanged. A passage hit is a hit for the
+  page with no text rank of its own, so title and page-text hits stay ahead;
+  its snippet is cut from the first matching passage, and every attachment
+  hit names the PDF page (`attachment.page`, from `textPageStarts`). A
+  passage counts only while its file is live on its page; trust, archive
+  and scoping are the projection's. `backfill-attachment-search-passages`
+  catches up ten pages per run and drops passages of moved or deleted files.
   Full list: `docs/adr/`.
 
 ## How to extend the system

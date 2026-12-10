@@ -76,7 +76,8 @@ map alike. What the larger cap needs elsewhere was checked:
   so `ATTACHMENT_SEARCH_TEXT_MAX_CHARS` stays at 200,000 per page. Searching the
   whole text needs an index of its own per attachment passage beside the page's
   projection; that is a change to the search adapter, the snippet and the
-  located hit (ADR-100), and it is left open.
+  located hit (ADR-100), and it is left open. (Amended by ADR-112, issue
+  #387: that index now exists, and the search reads the whole text.)
 
 ## Consequences
 
@@ -86,4 +87,5 @@ map alike. What the larger cap needs elsewhere was checked:
   report ("PDF-Auslesen") and a cut answer as cut.
 - A file waiting for 24 hours is a visible state rather than a log line.
 - A text is cut only past five million characters, and then says so with its
-  last page. The search still sees the first 200,000 characters per page.
+  last page. The search still sees the first 200,000 characters per page
+  (until ADR-112, which indexes the rest as passages of their own).
