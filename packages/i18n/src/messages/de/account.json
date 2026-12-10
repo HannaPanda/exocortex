@@ -179,6 +179,22 @@
       "EXTRACTION": {
         "label": "Störung der Texterkennung (nur Admins)",
         "description": "Die Texterkennung für PDFs antwortet nicht mehr, läuft wieder, oder eine PDF wurde nach 24 Stunden Warten aufgegeben. Nennt nur, wie viele PDFs betroffen sind, nie eine Datei."
+      },
+      "SUBSCRIPTION_FALLBACK": {
+        "label": "Umleitung vom Abo (nur Admins)",
+        "description": "Einmal am Abend, nur wenn es welche gab: wie viele Antworten statt über das Abo über OpenRouter liefen und was sie geschätzt gekostet haben."
+      },
+      "MODEL_NOT_COVERED": {
+        "label": "Abo deckt ein Modell nicht ab (nur Admins)",
+        "description": "Sofort, einmal je Modell und Tag: das Abo hat eine Anfrage abgelehnt, weil es das Modell nicht abdeckt. Nennt den Modellnamen."
+      },
+      "MODEL_UNAVAILABLE": {
+        "label": "Modell nicht erreichbar (nur Admins)",
+        "description": "Sofort, einmal bis es wieder antwortet: für ein Modell ist kein Anbieter mehr erreichbar. Nennt den Modellnamen."
+      },
+      "MEMORY_JOB": {
+        "label": "Gescheiterte Gedächtnis-Jobs (nur Admins)",
+        "description": "Einmal am Abend, nur wenn es welche gab: wie viele Sitzungsnotizen oder nächtliche Verdichtungen gescheitert sind. Nennt nur die Anzahl."
       }
     }
   },

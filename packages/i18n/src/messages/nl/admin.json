@@ -30,7 +30,10 @@
     "configuration": "Configuratie",
     "models": "AI-modellen",
     "modelsEnabled": "{count, number} daarvan actief",
-    "apiTokens": "API-tokens"
+    "apiTokens": "API-tokens",
+    "opsNotices": "Systeemmeldingen",
+    "opsNoticesEmpty": "Nog geen systeemmeldingen. Hier zie je wat de admins over storingen op de achtergrond hebben vernomen.",
+    "opsNoticesFailed": "De systeemmeldingen konden niet worden geladen."
   },
   "agentSessions": {
     "loading": "Agentsessies worden geladen …",
@@ -227,7 +230,9 @@
     "edit": "Bewerken",
     "remove": "Verwijderen",
     "removeTitle": "{name} verwijderen?",
-    "removeDescription": "Het model verdwijnt uit de selectie. Als een chat het al gebruikt, wordt het alleen uitgeschakeld zodat de chat het blijft herkennen; anders is de vermelding inclusief prijzen en instellingen weg."
+    "removeDescription": "Het model verdwijnt uit de selectie. Als een chat het al gebruikt, wordt het alleen uitgeschakeld zodat de chat het blijft herkennen; anders is de vermelding inclusief prijzen en instellingen weg.",
+    "unavailable": "momenteel niet bereikbaar",
+    "unavailableSince": "Sinds {since} heeft geen enkele provider dit model bediend. De markering verdwijnt bij het volgende antwoord."
   },
   "users": {
     "loading": "Gebruikers laden …",

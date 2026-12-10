@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Headers, Param, Patch, Query } from '@nestjs/common';
 import { ApiBody, ApiOkResponse, ApiQuery, ApiTags } from '@nestjs/swagger';
 
 import { type VerifiedSession } from '@exocortex/auth';
@@ -17,6 +17,10 @@ import {
   aiUsageResponseSchema,
   type DeleteUserResponse,
   deleteUserResponseSchema,
+  type OpsNoticeListQuery,
+  opsNoticeListQuerySchema,
+  type OpsNoticeListResponse,
+  opsNoticeListResponseSchema,
   type SettingsResponse,
   settingsResponseSchema,
   type UpdateSettingsRequest,
@@ -29,10 +33,12 @@ import {
 
 import { AdminOnly } from '../auth/admin.guard';
 import { CurrentSession } from '../auth/session.guard';
+import { type ReaderLocaleHeaders } from '../common/reader-locale';
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
 
 import { AdminService } from './admin.service';
 import { AiUsageService } from './ai-usage.service';
+import { OpsNoticesService } from './ops-notices.service';
 
 /**
  * Deployment-wide administration. `@AdminOnly()` on the class so no future
@@ -46,7 +52,23 @@ export class AdminController {
   constructor(
     private readonly admin: AdminService,
     private readonly aiUsage: AiUsageService,
+    private readonly opsNotices: OpsNoticesService,
   ) {}
+
+  /**
+   * The operational notices the admins were sent, newest first (issue #385,
+   * ADR-111): what the push and Telegram said, readable by agents too.
+   */
+  @Get('ops-notices')
+  @ApiQuery({ name: 'limit', required: false, type: Number })
+  @ApiOkResponse({ schema: openApiResponseSchema(opsNoticeListResponseSchema) })
+  async listOpsNotices(
+    @CurrentSession() session: VerifiedSession,
+    @Query(zodPipe(opsNoticeListQuerySchema)) query: OpsNoticeListQuery,
+    @Headers() headers: ReaderLocaleHeaders,
+  ): Promise<OpsNoticeListResponse> {
+    return this.opsNotices.list(session.userId, query, headers);
+  }
 
   @Get('overview')
   @ApiOkResponse({ schema: openApiResponseSchema(adminOverviewResponseSchema) })

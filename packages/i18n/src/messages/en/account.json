@@ -179,6 +179,22 @@
       "EXTRACTION": {
         "label": "Text extraction disruption (admins only)",
         "description": "Text extraction for PDFs is not responding, running again, or a PDF was abandoned after waiting for 24 hours. Only mentions how many PDFs are affected, never a specific file."
+      },
+      "SUBSCRIPTION_FALLBACK": {
+        "label": "Fallback from subscription (admins only)",
+        "description": "Once in the evening, only if there were any: how many responses ran via OpenRouter instead of the subscription and what they estimatedly cost."
+      },
+      "MODEL_NOT_COVERED": {
+        "label": "Subscription does not cover a model (admins only)",
+        "description": "Immediately, once per model per day: the subscription rejected a request because it does not cover the model. States the model name."
+      },
+      "MODEL_UNAVAILABLE": {
+        "label": "Model unavailable (admins only)",
+        "description": "Immediately, once until it responds again: no provider is reachable anymore for a model. States the model name."
+      },
+      "MEMORY_JOB": {
+        "label": "Failed memory jobs (admins only)",
+        "description": "Once in the evening, only if there were any: how many session notes or nightly consolidations failed. Only states the count."
       }
     }
   },

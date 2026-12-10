@@ -84,7 +84,11 @@ export const pushDeviceUpdateTool: AnyToolDefinition = defineTool({
     'fehlgeschlagen oder endet mit einer Rückfrage; nennt nur den Chat, nicht die Antwort, und ' +
     'bleibt still, solange eXocortex auf dem Gerät sichtbar offen ist) sowie, nur für Admins, ' +
     'EXTRACTION (die Texterkennung für PDFs ist gestört, läuft wieder oder hat eine PDF nach ' +
-    '24 Stunden aufgegeben; nur Anzahlen, nie eine Datei). Geräte, die vor AI_RUN ' +
+    '24 Stunden aufgegeben; nur Anzahlen, nie eine Datei), SUBSCRIPTION_FALLBACK (abends: ' +
+    'Antworten, die statt über das Abo über OpenRouter liefen, mit geschätzten Kosten), ' +
+    'MODEL_NOT_COVERED (das Abo deckt ein Modell nicht ab, einmal je Modell und Tag), ' +
+    'MODEL_UNAVAILABLE (für ein Modell ist kein Anbieter mehr erreichbar, einmal bis es wieder ' +
+    'antwortet) und MEMORY_JOB (abends: gescheiterte Gedächtnis-Jobs). Geräte, die vor AI_RUN ' +
     'Art angemeldet wurden, haben sie nicht und bekommen sie nur, wenn man sie einschaltet. ' +
     'Die Geräte-Kennung steht in exo_push_devices.',
   inputSchema: z.object({

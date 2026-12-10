@@ -1733,6 +1733,16 @@
     },
     "where": "Administração, Uso."
   },
+  "betriebsmeldungen": {
+    "title": "Notificações operacionais para admins",
+    "summary": "O que dá errado em segundo plano e normalmente ficaria apenas no log chega aos admins por push e Telegram: quando a assinatura repassa respostas ao OpenRouter, não cobre um modelo, um modelo fica sem provedor ou trabalhos de memória falham.",
+    "details": {
+      "p1": "Notifica-se imediatamente quando a assinatura não cobre um modelo (uma vez por modelo ao dia) e quando nenhum provedor está mais acessível para um modelo (uma vez, até que volte a responder). Esse modelo aparece na administração sob Modelos de IA como „atualmente inacessível”, até a próxima resposta chegar.",
+      "p2": "Uma vez ao fim do dia chega um resumo, mas só se houver algo a relatar: quantas respostas passaram pelo OpenRouter em vez da assinatura e quanto custaram segundo estimativa do OpenRouter, além de quantos trabalhos de memória falharam. Somam-se a isso, como antes, os avisos sobre reconhecimento de texto em PDFs.",
+      "p3": "Cada motivo de alerta pode ser desativado por dispositivo na seção de dispositivos de push. As notificações mencionam apenas tipo, quantidade, valor e nome do modelo, nunca conteúdos de páginas, chats ou notas. As mensagens mais recentes ficam na visão geral da administração e podem ser lidas por agentes através de uma ferramenta."
+    },
+    "where": "Administração, Visão geral. Os seletores ficam nas configurações em Dispositivos de push."
+  },
   "anmeldung": {
     "title": "Iniciar sessão e redefinir senha",
     "summary": "O acesso é feito com e-mail e senha, e a recuperação de senha ocorre por meio de um link enviado por e-mail. Uma conta desativada continua existindo, mas perde todas as permissões de ação para preservar a autoria nas páginas.",

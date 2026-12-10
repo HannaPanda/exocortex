@@ -498,6 +498,14 @@ export class QueueRegistry {
     // PDFs whose text engine failed are tried again when their growing gap
     // is over, for up to 24 hours.
     await schedule('retry-waiting-attachments', { every: 60_000 });
+    // Every minute, two indexed queries while nothing happened (issue #385):
+    // a model the subscription refuses or nobody serves is news at once.
+    await schedule('notify-operations', { every: 60_000 });
+    // Daily at 19:00 UTC, evening in Europe: the summary of what is not worth
+    // waking anybody for, sent only when there was any (issue #385).
+    await schedule('send-operations-digest', { pattern: '0 19 * * *' });
+    // Daily, with the other prunes: operational events are kept 90 days.
+    await schedule('prune-operations', { pattern: '50 4 * * *' });
     // Every ten minutes while there are passages without a heading, and
     // nothing afterwards (issue #118). Same shape and same reason as the
     // sweep above: it enqueues ordinary re-indexing, which writes the anchor

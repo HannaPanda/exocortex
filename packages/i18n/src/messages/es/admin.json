@@ -30,7 +30,10 @@
     "configuration": "Configuración",
     "models": "Modelos de IA",
     "modelsEnabled": "{count, number} de ellos activos",
-    "apiTokens": "Tokens de API"
+    "apiTokens": "Tokens de API",
+    "opsNotices": "Avisos de operaciones",
+    "opsNoticesEmpty": "Aún no hay avisos de operaciones. Aquí verás lo que el equipo de administración haya detectado sobre incidencias internas.",
+    "opsNoticesFailed": "No se han podido cargar los avisos de operaciones."
   },
   "agentSessions": {
     "loading": "Cargando sesiones de agentes…",
@@ -227,7 +230,9 @@
     "edit": "Editar",
     "remove": "Eliminar",
     "removeTitle": "¿Eliminar {name}?",
-    "removeDescription": "El modelo desaparecerá de la selección. Si un chat ya lo utiliza, solo se desactivará para que el chat lo siga reconociendo; de lo contrario, la entrada desaparecerá junto con los precios y ajustes."
+    "removeDescription": "El modelo desaparecerá de la selección. Si un chat ya lo utiliza, solo se desactivará para que el chat lo siga reconociendo; de lo contrario, la entrada desaparecerá junto con los precios y ajustes.",
+    "unavailable": "no disponible actualmente",
+    "unavailableSince": "Ningún proveedor ofrece este modelo desde el {since}. Esta indicación desaparecerá con la siguiente respuesta."
   },
   "users": {
     "loading": "Cargando usuarios…",

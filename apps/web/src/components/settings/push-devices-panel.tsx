@@ -56,10 +56,16 @@ const DATE_TIME = { dateStyle: 'medium', timeStyle: 'short' } as const;
 const KINDS: readonly PushNotificationKind[] = pushNotificationKinds;
 
 /**
- * Kinds only the deployment's admins are ever sent (issue #384): offering the
- * switch to anybody else would be a promise nothing keeps.
+ * Kinds only the deployment's admins are ever sent (issues #384 and #385):
+ * offering the switch to anybody else would be a promise nothing keeps.
  */
-const ADMIN_ONLY_KINDS: ReadonlySet<PushNotificationKind> = new Set(['EXTRACTION']);
+const ADMIN_ONLY_KINDS: ReadonlySet<PushNotificationKind> = new Set([
+  'EXTRACTION',
+  'SUBSCRIPTION_FALLBACK',
+  'MODEL_NOT_COVERED',
+  'MODEL_UNAVAILABLE',
+  'MEMORY_JOB',
+]);
 
 /*
  * The devices this account may be notified on (issue #30, ADR-048).

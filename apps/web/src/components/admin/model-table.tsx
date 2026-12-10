@@ -187,6 +187,22 @@ export function ModelTable() {
                         {model.slug}
                         {model.aliasTargetSlug !== null ? ` → ${model.aliasTargetSlug}` : ''}
                       </span>
+                      {/* Set by a request no provider would serve, cleared by the next answer (issue #385). */}
+                      {model.unavailableSince === null ||
+                      model.unavailableSince === undefined ? null : (
+                        <Badge
+                          variant="destructive"
+                          className="w-fit"
+                          title={t('unavailableSince', {
+                            since: format.dateTime(new Date(model.unavailableSince), {
+                              dateStyle: 'medium',
+                              timeStyle: 'short',
+                            }),
+                          })}
+                        >
+                          {t('unavailable')}
+                        </Badge>
+                      )}
                     </div>
                   </div>
                 </TableCell>

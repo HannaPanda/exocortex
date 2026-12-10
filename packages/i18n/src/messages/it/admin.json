@@ -30,7 +30,10 @@
     "configuration": "Configurazione",
     "models": "Modelli IA",
     "modelsEnabled": "di cui {count, number} attivi",
-    "apiTokens": "Token API"
+    "apiTokens": "Token API",
+    "opsNotices": "Avvisi operativi",
+    "opsNoticesEmpty": "Ancora nessun avviso operativo. Qui compare ciò che i tuoi admin hanno rilevato riguardo a problemi in background.",
+    "opsNoticesFailed": "Impossibile caricare gli avvisi operativi."
   },
   "agentSessions": {
     "loading": "Caricamento delle sessioni degli agenti in corso…",
@@ -227,7 +230,9 @@
     "edit": "Modifica",
     "remove": "Rimuovi",
     "removeTitle": "Rimuovere {name}?",
-    "removeDescription": "Il modello scomparirà dalla selezione. Se una chat lo sta già utilizzando, verrà solo disattivato affinché la chat continui a riconoscerlo; altrimenti la voce verrà eliminata insieme a prezzi e impostazioni."
+    "removeDescription": "Il modello scomparirà dalla selezione. Se una chat lo sta già utilizzando, verrà solo disattivato affinché la chat continui a riconoscerlo; altrimenti la voce verrà eliminata insieme a prezzi e impostazioni.",
+    "unavailable": "attualmente non disponibile",
+    "unavailableSince": "Da {since} nessun provider ha risposto per questo modello. Il contrassegno sparirà con la prossima risposta."
   },
   "users": {
     "loading": "Caricamento utenti in corso…",

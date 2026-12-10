@@ -30,7 +30,10 @@
     "configuration": "Configuration",
     "models": "AI models",
     "modelsEnabled": "{count, number} of them active",
-    "apiTokens": "API tokens"
+    "apiTokens": "API tokens",
+    "opsNotices": "Operational notices",
+    "opsNoticesEmpty": "No operational notices yet. Information administrators received about background disruptions will appear here.",
+    "opsNoticesFailed": "Could not load operational notices."
   },
   "agentSessions": {
     "loading": "Loading agent sessions …",
@@ -227,7 +230,9 @@
     "edit": "Edit",
     "remove": "Remove",
     "removeTitle": "Remove {name}?",
-    "removeDescription": "The model will disappear from the selection. If a chat is already using it, it will only be disabled so the chat still recognizes it; otherwise, the entry is gone along with its prices and settings."
+    "removeDescription": "The model will disappear from the selection. If a chat is already using it, it will only be disabled so the chat still recognizes it; otherwise, the entry is gone along with its prices and settings.",
+    "unavailable": "currently unavailable",
+    "unavailableSince": "No provider has served this model since {since}. The badge will disappear with the next response."
   },
   "users": {
     "loading": "Loading users…",

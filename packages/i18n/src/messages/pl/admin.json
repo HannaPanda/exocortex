@@ -30,7 +30,10 @@
     "configuration": "Konfiguracja",
     "models": "Modele AI",
     "modelsEnabled": "{count, number} z nich aktywnych",
-    "apiTokens": "Tokeny API"
+    "apiTokens": "Tokeny API",
+    "opsNotices": "Komunikaty operacyjne",
+    "opsNoticesEmpty": "Brak komunikatów operacyjnych. Tutaj pojawią się informacje o problemach w tle, które dotarły do administratorów.",
+    "opsNoticesFailed": "Nie udało się załadować komunikatów operacyjnych."
   },
   "agentSessions": {
     "loading": "Trwa ładowanie sesji agentów…",
@@ -227,7 +230,9 @@
     "edit": "Edytuj",
     "remove": "Usuń",
     "removeTitle": "Usunąć {name}?",
-    "removeDescription": "Model zniknie z listy wyboru. Jeśli czat już z niego korzysta, zostanie tylko wyłączony, aby czat nadal go rozpoznawał; w przeciwnym razie wpis wraz z cenami i ustawieniami zostanie usunięty."
+    "removeDescription": "Model zniknie z listy wyboru. Jeśli czat już z niego korzysta, zostanie tylko wyłączony, aby czat nadal go rozpoznawał; w przeciwnym razie wpis wraz z cenami i ustawieniami zostanie usunięty.",
+    "unavailable": "obecnie niedostępny",
+    "unavailableSince": "Od {since} żaden dostawca nie obsłużył tego modelu. Oznaczenie zniknie wraz z następną odpowiedzią."
   },
   "users": {
     "loading": "Ładowanie użytkowników…",

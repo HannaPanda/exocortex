@@ -30,7 +30,10 @@
     "configuration": "Configuration",
     "models": "Modèles IA",
     "modelsEnabled": "dont {count, number} actifs",
-    "apiTokens": "Tokens API"
+    "apiTokens": "Tokens API",
+    "opsNotices": "Avis d’exploitation",
+    "opsNoticesEmpty": "Aucun avis d’exploitation pour l’instant. C’est ici qu’apparaît ce que les admins ont appris sur les incidents en arrière-plan.",
+    "opsNoticesFailed": "Impossible de charger les avis d’exploitation."
   },
   "agentSessions": {
     "loading": "Chargement des sessions d’agent…",
@@ -227,7 +230,9 @@
     "edit": "Modifier",
     "remove": "Supprimer",
     "removeTitle": "Supprimer {name} ?",
-    "removeDescription": "Le modèle disparaîtra de la sélection. Si un chat l’utilise déjà, il sera seulement désactivé pour que le chat continue de le reconnaître ; sinon, l’entrée sera supprimée avec ses tarifs et ses paramètres."
+    "removeDescription": "Le modèle disparaîtra de la sélection. Si un chat l’utilise déjà, il sera seulement désactivé pour que le chat continue de le reconnaître ; sinon, l’entrée sera supprimée avec ses tarifs et ses paramètres.",
+    "unavailable": "actuellement inaccessible",
+    "unavailableSince": "Depuis {since}, aucun fournisseur n’a servi ce modèle. Ce repère disparaîtra avec la prochaine réponse."
   },
   "users": {
     "loading": "Chargement des utilisateurs…",

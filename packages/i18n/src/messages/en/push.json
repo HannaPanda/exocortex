@@ -33,5 +33,15 @@
     "recoveredBody": "Text recognition is reading again. {count, plural, =0 {No PDF needed to be processed.} one {# PDF has been processed.} other {# PDFs have been processed.}}",
     "givenUpTitle": "PDF given up on",
     "givenUpBody": "{count, plural, one {# PDF was} other {# PDFs were}} given up on after 24 hours without text recognition. You can try again on the file."
+  },
+  "ops": {
+    "fallbackDigestTitle": "Subscription responses via OpenRouter",
+    "fallbackDigestBody": "{count, plural, one {# response ran} other {# responses ran}} via OpenRouter instead of your subscription since the last summary{hasCost, select, yes {, estimated {cost}} other {}}.",
+    "memoryDigestTitle": "Memory jobs failed",
+    "memoryDigestBody": "{count, plural, one {# memory job has} other {# memory jobs have}} failed since the last summary (session note or nightly consolidation).",
+    "modelNotCoveredTitle": "Subscription does not cover a model",
+    "modelNotCoveredBody": "Your subscription does not cover the model {model}; requests for it are being rejected.",
+    "modelUnavailableTitle": "Model unavailable",
+    "modelUnavailableBody": "No provider is currently reachable for the model {model}. The AI settings will flag it until it responds again."
   }
 }

@@ -179,6 +179,22 @@
       "EXTRACTION": {
         "label": "Malfunzionamento del riconoscimento del testo (solo admin)",
         "description": "Il riconoscimento del testo per i PDF non risponde più, ha ripreso a funzionare oppure un PDF è stato abbandonato dopo 24 ore di attesa. Indica solo quanti PDF sono interessati, mai i file."
+      },
+      "SUBSCRIPTION_FALLBACK": {
+        "label": "Reindirizzamento dall’abbonamento (solo admin)",
+        "description": "Una volta la sera, solo se ce ne sono state: quante risposte sono passate da OpenRouter invece che dall’abbonamento e il loro costo stimato."
+      },
+      "MODEL_NOT_COVERED": {
+        "label": "L’abbonamento non copre un modello (solo admin)",
+        "description": "Subito, una volta al giorno per modello: l’abbonamento ha rifiutato una richiesta perché non copre il modello. Indica il nome del modello."
+      },
+      "MODEL_UNAVAILABLE": {
+        "label": "Modello non raggiungibile (solo admin)",
+        "description": "Subito, una volta finché non risponde di nuovo: nessun provider è più raggiungibile per un modello. Indica il nome del modello."
+      },
+      "MEMORY_JOB": {
+        "label": "Processi di memoria non riusciti (solo admin)",
+        "description": "Una volta la sera, solo se ce ne sono stati: quante note di sessione o condensazioni notturne non sono riuscite. Indica solo il numero."
       }
     }
   },

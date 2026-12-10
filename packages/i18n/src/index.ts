@@ -11,6 +11,7 @@ export {
   renderAiRunDiagnosis,
 } from './diagnosis.js';
 export { type LocaleSources, matchLocale, negotiateLocale, resolveLocale } from './negotiate.js';
+export { type OpsNoticeFacts, type OpsNoticeTranslator, opsNoticeWords } from './ops-notice.js';
 export { DEFAULT_TIME_ZONE, TIME_ZONE_COOKIE, validTimeZone } from './time-zone.js';
 export {
   canonicalTimeZone,

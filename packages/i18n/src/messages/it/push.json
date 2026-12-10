@@ -33,5 +33,15 @@
     "recoveredBody": "Il riconoscimento del testo funziona di nuovo. {count, plural, =0 {Nessun PDF ha richiesto una nuova lettura.} one {# PDF è stato elaborato.} many {# PDF sono stati elaborati.} other {# PDF sono stati elaborati.}}",
     "givenUpTitle": "PDF ignorato",
     "givenUpBody": "{count, plural, one {# PDF è stato ignorato} many {# PDF sono stati ignorati} other {# PDF sono stati ignorati}} dopo 24 ore senza riconoscimento del testo. Puoi riprovare dal file."
+  },
+  "ops": {
+    "fallbackDigestTitle": "Risposte dell’abbonamento tramite OpenRouter",
+    "fallbackDigestBody": "{count, plural, one {# risposta è passata} many {# risposte sono passate} other {# risposte sono passate}} tramite OpenRouter invece che con l’abbonamento dall’ultimo riepilogo{hasCost, select, yes {, stima: {cost}} other {}}.",
+    "memoryDigestTitle": "Processi della memoria non riusciti",
+    "memoryDigestBody": "{count, plural, one {# processo della memoria non è riuscito} many {# processi della memoria non sono riusciti} other {# processi della memoria non sono riusciti}} dall’ultimo riepilogo (nota di sessione o consolidamento notturno).",
+    "modelNotCoveredTitle": "L’abbonamento non include un modello",
+    "modelNotCoveredBody": "L’abbonamento non include il modello {model}, le richieste corrispondenti vengono rifiutate.",
+    "modelUnavailableTitle": "Modello non raggiungibile",
+    "modelUnavailableBody": "Al momento nessun fornitore è raggiungibile per il modello {model}. Le impostazioni IA lo contrassegnano finché non risponderà di nuovo."
   }
 }

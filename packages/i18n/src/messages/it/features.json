@@ -1733,6 +1733,16 @@
     },
     "where": "Amministrazione, Utilizzo."
   },
+  "betriebsmeldungen": {
+    "title": "Notifiche operative per chi amministra",
+    "summary": "Ciò che non va a buon fine in background e che altrimenti resterebbe solo nei log viene comunicato a chi amministra via push e Telegram: quando l’abbonamento delega risposte a OpenRouter, non copre un modello, un modello non ha più alcun provider disponibile o i job della memoria falliscono.",
+    "details": {
+      "p1": "La notifica è immediata quando l’abbonamento non copre un modello (una volta al giorno per modello) e quando non ci sono più provider raggiungibili per un modello (una volta, finché non torna a rispondere). In amministrazione, sotto Modelli IA, un modello del genere risulta come „al momento non raggiungibile“ fino alla risposta successiva.",
+      "p2": "Una volta la sera arriva un riepilogo, ma solo se ci sono state novità: quante risposte sono passate da OpenRouter anziché dall’abbonamento, la stima del loro costo secondo OpenRouter e quanti job della memoria sono falliti. A questo si aggiungono, come prima, i messaggi sul riconoscimento del testo per i PDF.",
+      "p3": "Ogni tipologia di avviso può essere disattivata per singolo dispositivo nelle impostazioni dei dispositivi push. I messaggi indicano solo tipologia, conteggio, importo e nome del modello, mai contenuti provenienti da pagine, chat o note. Gli ultimi messaggi sono visibili nella panoramica dell’amministrazione e sono leggibili dagli agenti tramite uno strumento."
+    },
+    "where": "Amministrazione, Panoramica. Le opzioni si trovano nelle impostazioni, alla voce Dispositivi push."
+  },
   "anmeldung": {
     "title": "Accesso e reimpostazione della password",
     "summary": "L’accesso avviene tramite e-mail e password, una password dimenticata si recupera con un link via e-mail. Un account disattivato rimane nel sistema, ma non può fare nulla, garantendo che le informazioni sull’autore delle pagine non vadano perse.",

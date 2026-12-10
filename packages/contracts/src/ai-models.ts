@@ -43,6 +43,12 @@ export const aiModelSchema = z.object({
   enabled: z.boolean(),
   sortOrder: z.number().int(),
   syncedAt: isoDateTimeSchema.nullable(),
+  /**
+   * Since when no provider has been left to serve this model (issue #385):
+   * set by a request refused for that reason, cleared by the next answer.
+   * `null` while it answers. Absent from older answers.
+   */
+  unavailableSince: isoDateTimeSchema.nullable().optional(),
 });
 export type AiModel = z.infer<typeof aiModelSchema>;
 
@@ -63,7 +69,7 @@ export const aiModelProviderSchema = z.enum(AI_MODEL_PROVIDERS);
 export type AiModelProvider = z.infer<typeof aiModelProviderSchema>;
 
 export const createAiModelRequestSchema = aiModelSchema
-  .omit({ id: true, syncedAt: true, aliasTargetSlug: true })
+  .omit({ id: true, syncedAt: true, aliasTargetSlug: true, unavailableSince: true })
   .extend({ provider: aiModelProviderSchema })
   .partial({
     provider: true,

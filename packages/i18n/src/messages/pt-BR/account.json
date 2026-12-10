@@ -179,6 +179,22 @@
       "EXTRACTION": {
         "label": "Falha no reconhecimento de texto (apenas admins)",
         "description": "O reconhecimento de texto para PDFs não responde mais, voltou a funcionar ou um PDF foi cancelado após 24 horas de espera. Informa apenas quantos PDFs foram afetados, nunca um arquivo."
+      },
+      "SUBSCRIPTION_FALLBACK": {
+        "label": "Redirecionamento da assinatura (apenas admins)",
+        "description": "Uma vez à noite, apenas se houver: quantas respostas foram processadas pelo OpenRouter em vez da assinatura e quanto custaram aproximadamente."
+      },
+      "MODEL_NOT_COVERED": {
+        "label": "Assinatura não cobre um modelo (apenas admins)",
+        "description": "Imediatamente, uma vez por modelo e por dia: a assinatura recusou uma solicitação porque não cobre o modelo. Informa o nome do modelo."
+      },
+      "MODEL_UNAVAILABLE": {
+        "label": "Modelo indisponível (apenas admins)",
+        "description": "Imediatamente, uma vez até voltar a responder: nenhum provedor está mais acessível para um modelo. Informa o nome do modelo."
+      },
+      "MEMORY_JOB": {
+        "label": "Tarefas de memória com falha (apenas admins)",
+        "description": "Uma vez à noite, apenas se houver: quantas notas de sessão ou consolidações noturnas falharam. Informa apenas a quantidade."
       }
     }
   },

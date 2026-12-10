@@ -1733,6 +1733,16 @@
     },
     "where": "Verwaltung, Nutzung."
   },
+  "betriebsmeldungen": {
+    "title": "Betriebsmeldungen an die Admins",
+    "summary": "Was im Hintergrund schiefgeht und sonst nur im Log stünde, erfahren die Admins per Push und Telegram: wenn das Abo Antworten an OpenRouter abgibt, ein Modell nicht abdeckt, ein Modell keinen Anbieter mehr hat oder Gedächtnis-Jobs scheitern.",
+    "details": {
+      "p1": "Sofort gemeldet wird, wenn das Abo ein Modell nicht abdeckt (einmal je Modell und Tag) und wenn für ein Modell kein Anbieter mehr erreichbar ist (einmal, bis es wieder antwortet). So ein Modell steht in der Verwaltung unter KI-Modelle als „derzeit nicht erreichbar“, bis die nächste Antwort kommt.",
+      "p2": "Einmal am Abend kommt eine Zusammenfassung, aber nur, wenn es etwas gab: wie viele Antworten statt über das Abo über OpenRouter liefen und was sie laut OpenRouter geschätzt gekostet haben, und wie viele Gedächtnis-Jobs gescheitert sind. Dazu kommen wie bisher die Meldungen zur Texterkennung für PDFs.",
+      "p3": "Jeder Anlass lässt sich je Gerät bei den Push-Geräten abschalten. Die Meldungen nennen nur Art, Anzahl, Betrag und Modellname, nie Inhalte aus Seiten, Chats oder Notizen. Die letzten Meldungen stehen in der Verwaltungsübersicht und sind für Agenten über ein Werkzeug lesbar."
+    },
+    "where": "Verwaltung, Übersicht. Die Schalter stehen in den Einstellungen bei den Push-Geräten."
+  },
   "anmeldung": {
     "title": "Anmelden und Passwort zurücksetzen",
     "summary": "Die Anmeldung läuft über E-Mail und Passwort, ein vergessenes Passwort über einen Link per Mail. Ein deaktiviertes Konto bleibt bestehen, kann aber nichts mehr tun, damit die Urheberangaben an den Seiten erhalten bleiben.",

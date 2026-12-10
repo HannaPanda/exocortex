@@ -1733,6 +1733,16 @@
     },
     "where": "Administración, Uso."
   },
+  "betriebsmeldungen": {
+    "title": "Notificaciones de estado para administradores",
+    "summary": "Lo que falle en segundo plano y de otro modo solo aparecería en el registro, el equipo de administración lo recibe por notificación push y Telegram: si la suscripción delega respuestas a OpenRouter, si no cubre un modelo, si un modelo ya no tiene proveedor disponible o si fallan las tareas de memoria.",
+    "details": {
+      "p1": "Se notifica al instante si la suscripción no cubre un modelo (una vez por modelo y día) y si ya no hay ningún proveedor accesible para un modelo (una vez, hasta que vuelva a responder). Dicho modelo aparecerá en la administración, en Modelos de IA, como «no disponible actualmente» hasta que llegue la siguiente respuesta.",
+      "p2": "Una vez por la tarde/noche se envía un resumen, pero solo si hubo incidencias: cuántas respuestas se gestionaron a través de OpenRouter en lugar de la suscripción y su coste estimado según OpenRouter, así como cuántas tareas de memoria han fallado. A esto se suman, como de costumbre, los avisos del reconocimiento de texto para PDF.",
+      "p3": "Cada tipo de aviso se puede desactivar por dispositivo en la sección de dispositivos push. Las notificaciones solo indican el tipo, la cantidad, el importe y el nombre del modelo, nunca contenidos de páginas, chats o notas. Las últimas notificaciones se muestran en la vista general de la administración y están disponibles para agentes mediante una herramienta."
+    },
+    "where": "Administración, Vista general. Los interruptores se encuentran en los ajustes, en los dispositivos push."
+  },
   "anmeldung": {
     "title": "Inicio de sesión y restablecimiento de contraseña",
     "summary": "El inicio de sesión se realiza con correo electrónico y contraseña; si se olvida la contraseña, se recupera mediante un enlace por correo. Una cuenta desactivada se mantiene, pero no puede operar, conservando así los datos de autoría en las páginas.",

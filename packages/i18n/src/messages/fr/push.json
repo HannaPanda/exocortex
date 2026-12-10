@@ -33,5 +33,15 @@
     "recoveredBody": "La reconnaissance de texte fonctionne à nouveau. {count, plural, =0 {Aucun PDF n’a dû être rattrapé.} one {# PDF a été traité.} many {# de PDF ont été traités.} other {# PDF ont été traités.}}",
     "givenUpTitle": "PDF abandonné",
     "givenUpBody": "{count, plural, one {# PDF a été abandonné} many {# de PDF ont été abandonnés} other {# PDF ont été abandonnés}} après 24 heures sans reconnaissance de texte. Tu peux réessayer directement sur le fichier."
+  },
+  "ops": {
+    "fallbackDigestTitle": "Réponses d’abonnement via OpenRouter",
+    "fallbackDigestBody": "{count, plural, one {# réponse est passée} many {# de réponses sont passées} other {# réponses sont passées}} par OpenRouter au lieu de l’abonnement depuis le dernier récapitulatif{hasCost, select, yes {, coût estimé à {cost}} other {}}.",
+    "memoryDigestTitle": "Tâches de mémoire échouées",
+    "memoryDigestBody": "{count, plural, one {# tâche de mémoire a échoué} many {# de tâches de mémoire ont échoué} other {# tâches de mémoire ont échoué}} depuis le dernier récapitulatif (note de session ou consolidation nocturne).",
+    "modelNotCoveredTitle": "Modèle non couvert par l’abonnement",
+    "modelNotCoveredBody": "L’abonnement ne couvre pas le modèle {model}, les requêtes pour celui-ci sont refusées.",
+    "modelUnavailableTitle": "Modèle indisponible",
+    "modelUnavailableBody": "Aucun fournisseur n’est joignable pour le modèle {model} actuellement. Les paramètres de l’IA le signalent jusqu’à ce qu’il réponde à nouveau."
   }
 }

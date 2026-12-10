@@ -33,5 +33,15 @@
     "recoveredBody": "Rozpoznawanie tekstu znów działa. {count, plural, =0 {Żaden plik PDF nie wymagał przetworzenia.} one {# PDF został odczytany.} few {# PDF-y zostały odczytane.} many {# PDF-ów zostało odczytanych.} other {# PDF-a zostało odczytanych.}}",
     "givenUpTitle": "Przerwano próbę dla PDF",
     "givenUpBody": "{count, plural, one {# PDF został pominięty} few {# PDF-y zostały pominięte} many {# PDF-ów zostało pominiętych} other {# PDF-a zostało pominiętych}} po 24 godzinach bez rozpoznania tekstu. Możesz spróbować ponownie przy pliku."
+  },
+  "ops": {
+    "fallbackDigestTitle": "Odpowiedzi z subskrypcji przez OpenRouter",
+    "fallbackDigestBody": "{count, plural, one {# odpowiedź poszła} few {# odpowiedzi poszły} many {# odpowiedzi poszło} other {# odpowiedzi poszło}} od ostatniego podsumowania przez OpenRouter zamiast przez subskrypcję{hasCost, select, yes {, szacunkowo {cost}} other {}}.",
+    "memoryDigestTitle": "Zadania pamięci nie powiodły się",
+    "memoryDigestBody": "{count, plural, one {# zadanie pamięci nie powiodło się} few {# zadania pamięci nie powiodły się} many {# zadań pamięci nie powiodło się} other {# zadań pamięci nie powiodło się}} od ostatniego podsumowania (notatka ze spotkania lub nocna kondensacja).",
+    "modelNotCoveredTitle": "Subskrypcja nie obejmuje modelu",
+    "modelNotCoveredBody": "Subskrypcja nie obejmuje modelu {model}, zapytania do niego są odrzucane.",
+    "modelUnavailableTitle": "Model jest niedostępny",
+    "modelUnavailableBody": "Dla modelu {model} żaden dostawca nie jest obecnie dostępny. W ustawieniach AI jest on oznaczony do momentu, aż znów zacznie odpowiadać."
   }
 }

@@ -30,7 +30,10 @@
     "configuration": "Konfiguration",
     "models": "KI-Modelle",
     "modelsEnabled": "{count, number} davon aktiv",
-    "apiTokens": "API-Token"
+    "apiTokens": "API-Token",
+    "opsNotices": "Betriebsmeldungen",
+    "opsNoticesEmpty": "Noch keine Betriebsmeldungen. Hier steht, was die Admins über Störungen im Hintergrund erfahren haben.",
+    "opsNoticesFailed": "Die Betriebsmeldungen konnten nicht geladen werden."
   },
   "agentSessions": {
     "loading": "Agenten-Sitzungen werden geladen …",
@@ -227,7 +230,9 @@
     "edit": "Bearbeiten",
     "remove": "Entfernen",
     "removeTitle": "{name} entfernen?",
-    "removeDescription": "Das Modell verschwindet aus der Auswahl. Nutzt ein Chat es schon, wird es nur abgeschaltet, damit der Chat es weiter kennt; sonst ist der Eintrag samt Preisen und Einstellungen weg."
+    "removeDescription": "Das Modell verschwindet aus der Auswahl. Nutzt ein Chat es schon, wird es nur abgeschaltet, damit der Chat es weiter kennt; sonst ist der Eintrag samt Preisen und Einstellungen weg.",
+    "unavailable": "derzeit nicht erreichbar",
+    "unavailableSince": "Seit {since} hat kein Anbieter dieses Modell bedient. Die Markierung verschwindet mit der nächsten Antwort."
   },
   "users": {
     "loading": "Nutzer werden geladen …",

@@ -33,5 +33,15 @@
     "recoveredBody": "El reconocimiento de texto vuelve a funcionar. {count, plural, =0 {No hubo que procesar ningún PDF pendiente.} one {# PDF pendiente ya se ha procesado.} many {# de PDF pendientes ya se han procesado.} other {# PDF pendientes ya se han procesado.}}",
     "givenUpTitle": "PDF descartado",
     "givenUpBody": "{count, plural, one {# PDF se descartó} many {# de PDF se descartaron} other {# PDF se descartaron}} tras 24 horas sin reconocimiento de texto. Puedes volver a intentarlo desde el archivo."
+  },
+  "ops": {
+    "fallbackDigestTitle": "Respuestas de la suscripción vía OpenRouter",
+    "fallbackDigestBody": "{count, plural, one {# respuesta se gestionó} many {# respuestas se gestionaron} other {# respuestas se gestionaron}} a través de OpenRouter en vez de la suscripción desde el último resumen{hasCost, select, yes {, coste estimado: {cost}} other {}}.",
+    "memoryDigestTitle": "Tareas de memoria fallidas",
+    "memoryDigestBody": "{count, plural, one {# tarea de memoria ha fallado} many {# tareas de memoria han fallado} other {# tareas de memoria han fallado}} desde el último resumen (nota de sesión o consolidación nocturna).",
+    "modelNotCoveredTitle": "La suscripción no cubre un modelo",
+    "modelNotCoveredBody": "La suscripción no cubre el modelo {model}; las solicitudes para este se rechazarán.",
+    "modelUnavailableTitle": "Modelo no disponible",
+    "modelUnavailableBody": "Actualmente ningún proveedor está disponible para el modelo {model}. Los ajustes de IA lo marcarán hasta que vuelva a responder."
   }
 }

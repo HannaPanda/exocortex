@@ -11,7 +11,8 @@ encrypted to.
 ## The two axes
 
 An **occasion** is what happened: `SHARE`, `COMMENT`, `CALENDAR`, `AGENT`,
-`FAILURE`, `AI_RUN`, `EXTRACTION`. A
+`FAILURE`, `AI_RUN`, `EXTRACTION`, `SUBSCRIPTION_FALLBACK`, `MODEL_NOT_COVERED`,
+`MODEL_UNAVAILABLE`, `MEMORY_JOB`. A
 **channel** is how it travels: `PUSH` or `EMAIL`. They are separate on purpose.
 Before issue #105 they were not — push knew three kinds on a device, mail knew
 six template names, and the same event was called different things on each
@@ -28,16 +29,20 @@ settings page reads it, and the API fills `label` and `description` of
 `GET /api/me/notification-preferences` from the same entries in the
 requester's language (ADR-062).
 
-| Occasion     | Channel | Modes                            | Default     | Preference lives |
-| ------------ | ------- | -------------------------------- | ----------- | ---------------- |
-| `SHARE`      | `EMAIL` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
-| `COMMENT`    | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `COMMENT`    | `EMAIL` | `OFF`/`IMMEDIATE`/`DAILY_DIGEST` | `OFF`       | the account      |
-| `CALENDAR`   | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `AGENT`      | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `FAILURE`    | `EMAIL` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
-| `AI_RUN`     | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `EXTRACTION` | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| Occasion                | Channel | Modes                            | Default     | Preference lives |
+| ----------------------- | ------- | -------------------------------- | ----------- | ---------------- |
+| `SHARE`                 | `EMAIL` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
+| `COMMENT`               | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `COMMENT`               | `EMAIL` | `OFF`/`IMMEDIATE`/`DAILY_DIGEST` | `OFF`       | the account      |
+| `CALENDAR`              | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `AGENT`                 | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `FAILURE`               | `EMAIL` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
+| `AI_RUN`                | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `EXTRACTION`            | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `SUBSCRIPTION_FALLBACK` | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `MODEL_NOT_COVERED`     | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `MODEL_UNAVAILABLE`     | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `MEMORY_JOB`            | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
 
 `SHARE` has no push row because a share is not a moment: the person it concerns
 is usually not here when it happens, and may have no device registered at all.
@@ -77,6 +82,20 @@ read something again, one per batch of files given up. It names counts, never
 a file or a workspace, and opens `/admin`. The same words go to Telegram
 through Hermes when `CALENDAR_REMINDER_COMMAND` and `CALENDAR_REMINDER_TARGET`
 are set, in the deployment's language.
+
+The operational notices (issue #385, ADR-111) take the same path and the same
+rules: admins only, offered on admin devices only, given to the admins'
+existing devices by their migration, kinds, counts, amounts and model slugs
+only. `MODEL_NOT_COVERED` (a subscription refused a model its plan lacks,
+once per model and day) and `MODEL_UNAVAILABLE` (no provider serves a model,
+once until it answers again) come from the minute sweep `notify-operations`
+and open `/admin/ki-modelle`; `SUBSCRIPTION_FALLBACK` (answers OpenRouter
+served instead of the subscription, with their cost) and `MEMORY_JOB` (failed
+memory jobs) come from the evening summary `send-operations-digest`, only when
+there was any. Every notice, the PDF engine's included, is also an
+`ops_notice` row, which the admin overview lists and `exo_ops_notices` reads;
+`notifyAdmins` in `apps/worker/src/processors/maintenance-tasks/admin-notice.ts`
+is the one sender.
 
 `AI_RUN` is an AI chat answer the person asked for, ready, failed or ended on
 a question after at least 20 seconds (`AI_RUN_NOTIFY_AFTER_MS`, issue #320).

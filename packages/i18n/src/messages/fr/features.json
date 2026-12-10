@@ -1733,6 +1733,16 @@
     },
     "where": "Administration, Utilisation."
   },
+  "betriebsmeldungen": {
+    "title": "Notifications d’exploitation destinées aux administrateurs",
+    "summary": "Ce qui échoue en arrière-plan et ne figurerait autrement que dans les journaux est transmis aux administrateurs par push et Telegram : lorsqu’un abonnement délègue des réponses à OpenRouter, ne couvre pas un modèle, qu’un modèle n’a plus de fournisseur ou que des tâches de mémoire échouent.",
+    "details": {
+      "p1": "Sont signalés immédiatement : lorsqu’un abonnement ne couvre pas un modèle (une fois par modèle et par jour) et lorsqu’aucun fournisseur n’est plus joignable pour un modèle (une fois, jusqu’à ce qu’il réponde à nouveau). Un tel modèle apparaît dans l’administration sous Modèles d’IA comme « actuellement inaccessible », jusqu’à la prochaine réponse.",
+      "p2": "Un récapitulatif est envoyé une fois par soir, uniquement s’il y a eu des événements : combien de réponses sont passées par OpenRouter au lieu de l’abonnement et leur coût estimé selon OpenRouter, ainsi que le nombre de tâches de mémoire ayant échoué. S’y ajoutent comme auparavant les notifications liées à la reconnaissance de texte pour les PDF.",
+      "p3": "Chaque type d’événement peut être désactivé par appareil dans les appareils push. Les notifications n’indiquent que le type, le nombre, le montant et le nom du modèle, jamais le contenu des pages, discussions ou notes. Les dernières notifications figurent dans la vue d’ensemble de l’administration et sont lisibles par les agents via un outil."
+    },
+    "where": "Administration, Vue d’ensemble. Les réglages se trouvent dans les paramètres, au niveau des appareils push."
+  },
   "anmeldung": {
     "title": "Se connecter et réinitialiser son mot de passe",
     "summary": "La connexion s’effectue par e-mail et mot de passe, un mot de passe oublié via un lien par courriel. Un compte désactivé subsiste mais ne peut plus rien faire, afin de préserver les mentions d’auteur sur les pages.",

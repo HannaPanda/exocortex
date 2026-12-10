@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl';
 import { type AdminOverviewResponse } from '@exocortex/contracts';
 import { Readout, SectionRule } from '@exocortex/ui';
 
+import { useAdminOpsNotices } from '@/lib/api/admin-queries';
 import { useFormatter } from '@/lib/formatter';
 import { formatMicroUsd } from '@/lib/money';
 
@@ -40,6 +41,48 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
+/**
+ * What the admins were told about the background (issue #385, ADR-111): the
+ * same notices the push and the Telegram line carried, newest first. A list
+ * rather than readouts, because each is a sentence and not a figure.
+ */
+function OpsNotices() {
+  const t = useTranslations('admin.overview');
+  const format = useFormatter();
+  const notices = useAdminOpsNotices();
+  const list = notices.data?.notices ?? [];
+  return (
+    <section className="flex flex-col gap-3" data-testid="admin-ops-notices">
+      <SectionRule>{t('opsNotices')}</SectionRule>
+      {notices.isError ? (
+        <p className="text-sm text-muted-foreground">{t('opsNoticesFailed')}</p>
+      ) : notices.isPending ? null : list.length === 0 ? (
+        <p className="text-sm text-muted-foreground">{t('opsNoticesEmpty')}</p>
+      ) : (
+        <ul className="flex flex-col gap-3">
+          {list.map((notice) => (
+            <li key={notice.id} className="flex flex-col gap-0.5 text-sm">
+              <span className="font-medium">
+                {notice.title}{' '}
+                <time
+                  className="font-normal text-muted-foreground tabular-nums"
+                  dateTime={notice.sentAt}
+                >
+                  {format.dateTime(new Date(notice.sentAt), {
+                    dateStyle: 'medium',
+                    timeStyle: 'short',
+                  })}
+                </time>
+              </span>
+              <span className="text-muted-foreground">{notice.body}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 export function OverviewCards({ overview }: { overview: AdminOverviewResponse }) {
   const t = useTranslations('admin.overview');
   const format = useFormatter();
@@ -63,6 +106,8 @@ export function OverviewCards({ overview }: { overview: AdminOverviewResponse })
           data-testid="admin-metric-ai-cost"
         />
       </Group>
+
+      <OpsNotices />
 
       <Group title={t('stock')}>
         <Readout

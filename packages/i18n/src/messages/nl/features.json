@@ -1733,6 +1733,16 @@
     },
     "where": "Beheer, Gebruik."
   },
+  "betriebsmeldungen": {
+    "title": "Systeemmeldingen aan de beheerders",
+    "summary": "Wat er op de achtergrond misgaat en anders alleen in het logboek zou staan, ontvangen de beheerders via push en Telegram: wanneer het abonnement antwoorden uitbesteedt aan OpenRouter, een model niet dekt, een model geen provider meer heeft of geheugen-taken mislukken.",
+    "details": {
+      "p1": "Er volgt direct een melding wanneer het abonnement een model niet dekt (eenmaal per model per dag) en wanneer voor een model geen provider meer bereikbaar is (eenmaal, totdat het weer reageert). Zo’n model staat in het beheer onder AI-modellen als „momenteel niet bereikbaar”, totdat het volgende antwoord binnenkomt.",
+      "p2": "Eenmaal per avond volgt er een samenvatting, maar alleen als er iets te melden was: hoeveel antwoorden via OpenRouter liepen in plaats van via het abonnement en wat ze volgens OpenRouter naar schatting hebben gekost, en hoeveel geheugen-taken zijn mislukt. Daarnaast komen zoals voorheen de meldingen over tekstherkenning voor pdf’s.",
+      "p3": "Elke meldingstype kan per apparaat worden uitgeschakeld bij de push-apparaten. De meldingen bevatten alleen type, aantal, bedrag en modelnaam, nooit inhoud van pagina’s, chats of notities. De recentste meldingen staan in het beheeroverzicht en kunnen door agents via een tool worden gelezen."
+    },
+    "where": "Beheer, Overzicht. De schakelaars vind je in de instellingen bij de push-apparaten."
+  },
   "anmeldung": {
     "title": "Aanmelden en wachtwoord opnieuw instellen",
     "summary": "Aanmelden verloopt via e-mailadres en wachtwoord, een vergeten wachtwoord via een link per e-mail. Een gedeactiveerd account blijft bestaan, maar kan niets meer doen, zodat de auteursgegevens bij de pagina’s bewaard blijven.",

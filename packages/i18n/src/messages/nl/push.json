@@ -33,5 +33,15 @@
     "recoveredBody": "De tekstherkenning leest weer. {count, plural, =0 {Er hoefde geen pdf te worden ingehaald.} one {# pdf is alsnog gelezen.} other {# pdf’s zijn alsnog gelezen.}}",
     "givenUpTitle": "Pdf opgegeven",
     "givenUpBody": "{count, plural, one {# pdf is} other {# pdf’s zijn}} na 24 uur zonder tekstherkenning opgegeven. Je kunt het bij het bestand opnieuw proberen."
+  },
+  "ops": {
+    "fallbackDigestTitle": "Abonnementsantwoorden via OpenRouter",
+    "fallbackDigestBody": "{count, plural, one {# antwoord liep} other {# antwoorden liepen}} sinds het laatste overzicht via OpenRouter in plaats van via het abonnement{hasCost, select, yes {, geschat {cost}} other {}}.",
+    "memoryDigestTitle": "Geheugen-taken mislukt",
+    "memoryDigestBody": "{count, plural, one {# geheugen-taak is} other {# geheugen-taken zijn}} sinds het laatste overzicht mislukt (sessienotitie of nachtelijke verdichting).",
+    "modelNotCoveredTitle": "Abonnement dekt een model niet",
+    "modelNotCoveredBody": "Het abonnement dekt het model {model} niet, verzoeken hiervoor worden geweigerd.",
+    "modelUnavailableTitle": "Model niet bereikbaar",
+    "modelUnavailableBody": "Voor het model {model} is momenteel geen provider bereikbaar. De AI-instellingen markeren het totdat het weer reageert."
   }
 }

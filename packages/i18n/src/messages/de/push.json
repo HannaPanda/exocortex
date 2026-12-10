@@ -33,5 +33,15 @@
     "recoveredBody": "Die Texterkennung liest wieder. {count, plural, =0 {Keine PDF musste nachgelesen werden.} one {# PDF ist nachgelesen.} other {# PDFs sind nachgelesen.}}",
     "givenUpTitle": "PDF aufgegeben",
     "givenUpBody": "{count, plural, one {# PDF wurde} other {# PDFs wurden}} nach 24 Stunden ohne Texterkennung aufgegeben. An der Datei lässt es sich erneut versuchen."
+  },
+  "ops": {
+    "fallbackDigestTitle": "Abo-Antworten über OpenRouter",
+    "fallbackDigestBody": "{count, plural, one {# Antwort lief} other {# Antworten liefen}} seit der letzten Zusammenfassung über OpenRouter statt über das Abo{hasCost, select, yes {, geschätzt {cost}} other {}}.",
+    "memoryDigestTitle": "Gedächtnis-Jobs gescheitert",
+    "memoryDigestBody": "{count, plural, one {# Gedächtnis-Job ist} other {# Gedächtnis-Jobs sind}} seit der letzten Zusammenfassung gescheitert (Sitzungsnotiz oder nächtliche Verdichtung).",
+    "modelNotCoveredTitle": "Abo deckt ein Modell nicht ab",
+    "modelNotCoveredBody": "Das Abo deckt das Modell {model} nicht ab, Anfragen dafür werden abgelehnt.",
+    "modelUnavailableTitle": "Modell nicht erreichbar",
+    "modelUnavailableBody": "Für das Modell {model} ist derzeit kein Anbieter erreichbar. Die KI-Einstellungen markieren es, bis es wieder antwortet."
   }
 }

@@ -29,6 +29,7 @@ import { LINK_TOOLS } from './tools/links.js';
 import { MEMORY_TOOLS } from './tools/memory.js';
 import { MEMORY_FACT_TOOLS } from './tools/memory-facts.js';
 import { NOTIFICATION_TOOLS } from './tools/notifications.js';
+import { OPS_NOTICE_TOOLS } from './tools/ops-notices.js';
 import { OVERVIEW_TOOLS } from './tools/overviews.js';
 import { PAGE_HISTORY_TOOLS } from './tools/page-history.js';
 import { PAGE_TOOLS } from './tools/pages.js';
@@ -107,6 +108,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...ENTITY_TOOLS,
   ...INVITATION_TOOLS,
   ...TOOL_ROUTING_TOOLS,
+  ...OPS_NOTICE_TOOLS,
   ...AGENT_SESSION_TOOLS,
   ...AUTOMATION_TOOLS,
   ...PUSH_TOOLS,

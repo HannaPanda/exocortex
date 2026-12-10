@@ -179,6 +179,22 @@
       "EXTRACTION": {
         "label": "Awaria rozpoznawania tekstu (tylko administratorzy)",
         "description": "Rozpoznawanie tekstu w plikach PDF przestało odpowiadać, wznowiło działanie lub dany plik PDF został porzucony po 24 godzinach oczekiwania. Podaje tylko liczbę plików PDF, których to dotyczy, nigdy sam plik."
+      },
+      "SUBSCRIPTION_FALLBACK": {
+        "label": "Przekierowanie z subskrypcji (tylko administratorzy)",
+        "description": "Raz wieczorem, tylko jeśli wystąpiły: ile odpowiedzi przeszło przez OpenRouter zamiast przez subskrypcję i jaki był ich szacunkowy koszt."
+      },
+      "MODEL_NOT_COVERED": {
+        "label": "Subskrypcja nie obejmuje modelu (tylko administratorzy)",
+        "description": "Natychmiast, raz na model dziennie: subskrypcja odrzuciła zapytanie, ponieważ nie obejmuje danego modelu. Zawiera nazwę modelu."
+      },
+      "MODEL_UNAVAILABLE": {
+        "label": "Model niedostępny (tylko administratorzy)",
+        "description": "Natychmiast, raz do momentu ponownej dostępności: żaden dostawca dla danego modelu nie jest osiągalny. Zawiera nazwę modelu."
+      },
+      "MEMORY_JOB": {
+        "label": "Nieudane zadania pamięci (tylko administratorzy)",
+        "description": "Raz wieczorem, tylko jeśli wystąpiły: ile notatek z sesji lub nocnych podsumowań się nie powiodło. Zawiera tylko liczbę."
       }
     }
   },

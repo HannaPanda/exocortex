@@ -179,6 +179,22 @@
       "EXTRACTION": {
         "label": "Fallo en el reconocimiento de texto (solo admins)",
         "description": "El reconocimiento de texto para PDF deja de responder, vuelve a funcionar o se ha descartado un PDF tras 24 horas de espera. Solo indica cuántos PDF están afectados, nunca un archivo en concreto."
+      },
+      "SUBSCRIPTION_FALLBACK": {
+        "label": "Desvío de la suscripción (solo admins)",
+        "description": "Una vez por la noche, solo si las hubo: cuántas respuestas se procesaron a través de OpenRouter en lugar de la suscripción y su coste estimado."
+      },
+      "MODEL_NOT_COVERED": {
+        "label": "La suscripción no cubre un modelo (solo admins)",
+        "description": "De inmediato, una vez por modelo y día: la suscripción ha rechazado una solicitud porque no cubre el modelo. Indica el nombre del modelo."
+      },
+      "MODEL_UNAVAILABLE": {
+        "label": "Modelo no disponible (solo admins)",
+        "description": "De inmediato, una vez hasta que vuelva a responder: ya no hay ningún proveedor disponible para un modelo. Indica el nombre del modelo."
+      },
+      "MEMORY_JOB": {
+        "label": "Tareas de memoria fallidas (solo admins)",
+        "description": "Una vez por la noche, solo si las hubo: cuántas notas de sesión o condensaciones nocturnas han fallado. Solo indica la cantidad."
       }
     }
   },

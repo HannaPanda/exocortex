@@ -55,6 +55,7 @@ interface AiModelRow {
   sortOrder: number;
   syncedAt: Date | null;
   aliasTargetSlug: string | null;
+  unavailableSince?: Date | null;
   providerRouting: unknown;
   visionCompanion: { slug: string } | null;
 }
@@ -82,6 +83,7 @@ export function mapAiModelRow(row: AiModelRow): AiModel {
     enabled: row.enabled,
     sortOrder: row.sortOrder,
     syncedAt: row.syncedAt === null ? null : row.syncedAt.toISOString(),
+    unavailableSince: row.unavailableSince?.toISOString() ?? null,
   };
 }
 

@@ -34,6 +34,7 @@ import {
   type CreateApiTokenResponse,
   type DeleteUserResponse,
   type DisconnectAppResponse,
+  type OpsNoticeListResponse,
   type SettingsResponse,
   type SyncAiModelsRequest,
   type SyncAiModelsResponse,
@@ -53,6 +54,7 @@ import { apiRequest } from './client';
  */
 export const adminQueryKeys = {
   overview: ['admin', 'overview'] as const,
+  opsNotices: ['admin', 'ops-notices'] as const,
   settings: ['admin', 'settings'] as const,
   users: ['admin', 'users'] as const,
   aiModels: ['admin', 'ai-models'] as const,
@@ -78,6 +80,14 @@ export function useAdminOverview(): UseQueryResult<AdminOverviewResponse> {
     // A forbidden/admin_required response never resolves on retry, and
     // AdminGuard uses this same query to decide access, so it should fail fast.
     retry: false,
+  });
+}
+
+/** The latest operational notices the admins were sent (issue #385, ADR-111). */
+export function useAdminOpsNotices(): UseQueryResult<OpsNoticeListResponse> {
+  return useQuery({
+    queryKey: adminQueryKeys.opsNotices,
+    queryFn: () => apiRequest<OpsNoticeListResponse>('/api/admin/ops-notices?limit=10'),
   });
 }
 

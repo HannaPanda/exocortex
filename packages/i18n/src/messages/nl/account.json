@@ -179,6 +179,22 @@
       "EXTRACTION": {
         "label": "Storing in tekstherkenning (alleen beheerders)",
         "description": "De tekstherkenning voor pdf’s reageert niet meer, werkt weer, of een pdf is na 24 uur wachten opgegeven. Vermeldt alleen hoeveel pdf’s zijn getroffen, nooit een bestand."
+      },
+      "SUBSCRIPTION_FALLBACK": {
+        "label": "Omleiding vanaf abonnement (alleen admins)",
+        "description": "Eén keer per avond, alleen als ze er waren: hoeveel antwoorden via OpenRouter liepen in plaats van via het abonnement en wat ze naar schatting hebben gekost."
+      },
+      "MODEL_NOT_COVERED": {
+        "label": "Abonnement dekt een model niet (alleen admins)",
+        "description": "Direct, één keer per model en per dag: het abonnement heeft een verzoek geweigerd omdat het model niet wordt gedekt. Noemt de modelnaam."
+      },
+      "MODEL_UNAVAILABLE": {
+        "label": "Model niet bereikbaar (alleen admins)",
+        "description": "Direct, één keer totdat het weer reageert: voor een model is geen enkele aanbieder meer bereikbaar. Noemt de modelnaam."
+      },
+      "MEMORY_JOB": {
+        "label": "Mislukte geheugentaken (alleen admins)",
+        "description": "Eén keer per avond, alleen als ze er waren: hoeveel sessienotities of nachtelijke consolidaties zijn mislukt. Noemt alleen het aantal."
       }
     }
   },

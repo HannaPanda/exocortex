@@ -1733,6 +1733,16 @@
     },
     "where": "Administracja, Użycie."
   },
+  "betriebsmeldungen": {
+    "title": "Powiadomienia operacyjne dla administratorów",
+    "summary": "O tym, co poszło nie tak w tle i inaczej trafiłoby tylko do logów, administratorzy dowiedzą się przez powiadomienia push i Telegram: gdy subskrypcja przekazuje odpowiedzi do OpenRouter, nie obejmuje danego modelu, model nie ma już żadnego dostawcy lub gdy zadania pamięci kończą się błędem.",
+    "details": {
+      "p1": "Natychmiast zgłaszane jest, gdy subskrypcja nie obejmuje danego modelu (raz na model i dzień) oraz gdy żaden dostawca danego modelu nie jest już osiągalny (raz, dopóki znów nie odpowie). Taki model widnieje w administracji pod modelami AI jako „obecnie nieosiągalny”, dopóki nie nadejdzie kolejna odpowiedź.",
+      "p2": "Raz wieczorem pojawia się podsumowanie, ale tylko wtedy, gdy coś się wydarzyło: ile odpowiedzi poszło przez OpenRouter zamiast przez subskrypcję i ile według szacunków OpenRouter kosztowały, a także ile zadań pamięci zakończyło się błędem. Do tego dochodzą, jak dotychczas, powiadomienia o rozpoznawaniu tekstu (OCR) dla plików PDF.",
+      "p3": "Każdy typ powiadomienia można wyłączyć dla danego urządzenia w sekcji urządzeń push. Powiadomienia zawierają wyłącznie typ, liczbę, kwotę i nazwę modelu – nigdy treść ze stron, czatów ani notatek. Ostatnie powiadomienia są widoczne w przeglądzie administracji i mogą być odczytywane przez agentów za pomocą narzędzia."
+    },
+    "where": "Administracja, Przegląd. Przełączniki znajdują się w ustawieniach w sekcji urządzeń push."
+  },
   "anmeldung": {
     "title": "Logowanie i resetowanie hasła",
     "summary": "Logowanie odbywa się za pomocą adresu e-mail i hasła, a zapomniane hasło resetuje link wysyłany pocztą. Zdezaktywowane konto pozostaje w systemie, ale nie może nic zrobić, dzięki czemu informacje o autorstwie stron zostają zachowane.",

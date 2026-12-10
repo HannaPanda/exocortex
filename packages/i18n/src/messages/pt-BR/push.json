@@ -33,5 +33,15 @@
     "recoveredBody": "O reconhecimento de texto voltou a funcionar. {count, plural, =0 {Nenhum PDF precisou ser processado.} one {# PDF foi processado.} many {# PDFs foram processados.} other {# PDFs foram processados.}}",
     "givenUpTitle": "PDF cancelado",
     "givenUpBody": "{count, plural, one {# PDF foi cancelado} many {# PDFs foram cancelados} other {# PDFs foram cancelados}} após 24 horas sem reconhecimento de texto. Você pode tentar novamente no arquivo."
+  },
+  "ops": {
+    "fallbackDigestTitle": "Respostas da assinatura via OpenRouter",
+    "fallbackDigestBody": "{count, plural, one {# resposta passou} many {# de respostas passaram} other {# respostas passaram}} pelo OpenRouter em vez da assinatura desde o último resumo{hasCost, select, yes {, custo estimado de {cost}} other {}}.",
+    "memoryDigestTitle": "Tarefas de memória falharam",
+    "memoryDigestBody": "{count, plural, one {# tarefa de memória falhou} many {# de tarefas de memória falharam} other {# tarefas de memória falharam}} desde o último resumo (nota de sessão ou condensação noturna).",
+    "modelNotCoveredTitle": "A assinatura não cobre um modelo",
+    "modelNotCoveredBody": "A assinatura não cobre o modelo {model}; as solicitações para ele são recusadas.",
+    "modelUnavailableTitle": "Modelo indisponível",
+    "modelUnavailableBody": "Nenhum provedor está acessível para o modelo {model} no momento. As configurações de IA vão destacá-lo até que ele volte a responder."
   }
 }

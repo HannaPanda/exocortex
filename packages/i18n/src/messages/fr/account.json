@@ -179,6 +179,22 @@
       "EXTRACTION": {
         "label": "Incident de reconnaissance de texte (admins uniquement)",
         "description": "La reconnaissance de texte pour les PDF ne répond plus, fonctionne à nouveau ou un PDF a été abandonné après 24 heures d’attente. Indique uniquement le nombre de PDF concernés, jamais de fichier."
+      },
+      "SUBSCRIPTION_FALLBACK": {
+        "label": "Redirection depuis l’abonnement (admins uniquement)",
+        "description": "Une fois le soir, uniquement s’il y en a eu : combien de réponses sont passées par OpenRouter au lieu de l’abonnement et leur coût estimé."
+      },
+      "MODEL_NOT_COVERED": {
+        "label": "Modèle non couvert par l’abonnement (admins uniquement)",
+        "description": "Immédiatement, une fois par modèle et par jour : l’abonnement a refusé une requête car il ne couvre pas ce modèle. Indique le nom du modèle."
+      },
+      "MODEL_UNAVAILABLE": {
+        "label": "Modèle indisponible (admins uniquement)",
+        "description": "Immédiatement, une seule fois jusqu’à ce qu’il réponde à nouveau : aucun fournisseur n’est plus accessible pour un modèle. Indique le nom du modèle."
+      },
+      "MEMORY_JOB": {
+        "label": "Tâches de mémoire échouées (admins uniquement)",
+        "description": "Une fois le soir, uniquement s’il y en a eu : combien de notes de session ou de consolidations nocturnes ont échoué. Indique uniquement le nombre."
       }
     }
   },

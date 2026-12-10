@@ -1733,6 +1733,16 @@
     },
     "where": "Administration, Usage."
   },
+  "betriebsmeldungen": {
+    "title": "Operational notifications to admins",
+    "summary": "Admins find out via push and Telegram about what goes wrong in the background and would otherwise only be in the log: when the subscription delegates answers to OpenRouter, doesn’t cover a model, a model no longer has a provider, or memory jobs fail.",
+    "details": {
+      "p1": "Immediate notifications are sent when the subscription doesn’t cover a model (once per model and day) and when no provider is reachable anymore for a model (once, until it responds again). Such a model appears in administration under AI models as “currently unreachable” until the next response arrives.",
+      "p2": "A summary arrives once in the evening, but only if something happened: how many responses ran via OpenRouter instead of the subscription and what OpenRouter estimated their cost to be, and how many memory jobs failed. On top of that, notifications about text recognition for PDFs continue as before.",
+      "p3": "Each trigger can be disabled per device under push devices. The notifications only mention type, count, amount, and model name—never contents from pages, chats, or notes. The latest notifications appear in the administration overview and can be read by agents via a tool."
+    },
+    "where": "Administration, Overview. The toggles are located in Settings under push devices."
+  },
   "anmeldung": {
     "title": "Sign in and reset password",
     "summary": "Sign-in works via email and password, a forgotten password via an emailed link. A deactivated account remains in place but can no longer do anything, preserving attribution on pages.",

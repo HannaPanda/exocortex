@@ -1122,6 +1122,17 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   five million characters and a cut names its last page
   (`truncatedAfterPage`); the search stays at 200,000 per page because one
   `tsvector` cannot hold more.
+- ADR-111: the admins hear what only the application knows. Every provider
+  carries an `AiOpsObserver` (`createOpsRecorder`) that writes `ops_event`
+  rows for a subscription turn OpenRouter answered, a 403 naming the plan, a
+  model no provider serves (marked `ai_model.unavailableSince` until its next
+  answer) and a failed memory job; facts only. `notify-operations` tells the
+  admins at once (plan: once per model and day; unreachable: once per
+  outage), `send-operations-digest` sums the rest each evening, only when
+  there was any. One sender, `notifyAdmins`, for these and the PDF engine:
+  an `ops_notice` row, a push per occasion (`SUBSCRIPTION_FALLBACK`,
+  `MODEL_NOT_COVERED`, `MODEL_UNAVAILABLE`, `MEMORY_JOB`, device-switchable,
+  admins only), one Telegram message; `exo_ops_notices` reads them.
   Full list: `docs/adr/`.
 
 ## How to extend the system

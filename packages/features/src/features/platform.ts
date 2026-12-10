@@ -238,4 +238,12 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     tools: ['exo_ai_usage'],
     claims: { screens: ['/admin/nutzung'] },
   }),
+  defineFeature({
+    id: 'betriebsmeldungen',
+    area: 'verwaltung',
+    since: '2026-12-10',
+    references: ['#385', 'ADR-111'],
+    ui: { path: '/admin' },
+    tools: ['exo_ops_notices'],
+  }),
 ];
