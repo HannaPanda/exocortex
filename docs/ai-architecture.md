@@ -1267,15 +1267,31 @@ nothing per document _and_ reads scans, so the hosted one is the fallback, not
 the first choice. It stays selectable because a deployment without the
 container needs some way to read a PDF at all.
 
-`ai.pdfExtractorFallbackEnabled` (default on) appends the other engine behind
-the chosen one, in either direction. That chain is the point of the design: a
-`null` from an engine means "found nothing", which for a scan meeting the
-OpenRouter engine is routine, so the next engine gets the same document before
-the attachment is written off. Measured on the same three-page scan: 0
-characters without OCR, 8 378 with it. A _thrown_ error no longer ends the
-chain either — a hosted call timing out is exactly when the local engine should
-get its turn — but a run in which _every_ engine threw rethrows, so BullMQ
-retries instead of recording "no text layer".
+`ai.pdfExtractorFallbackEnabled` appends the other engine behind the chosen
+one, in either direction. It is **off by default** since issue #384 (ADR-110):
+with Docling first, the fallback is the hosted engine, paid by the length of
+the document, and a prepared PDF full of hidden text could cost several euros
+per call. A deployment without Docling can still switch it on; every hosted
+call is then an `ai_run` of kind `EXTRACTION` (usage report: "PDF-Auslesen"),
+and an answer whose `finish_reason` is anything but `stop` (the 32 000 token
+limit) is stored with `textTruncated` instead of passing for the whole
+document. With the chain on, a `null` from an engine means "found nothing",
+which for a scan meeting the OpenRouter engine is routine, so the next engine
+gets the same document before the attachment is written off. Measured on the
+same three-page scan: 0 characters without OCR, 8 378 with it. A _thrown_ error
+does not end the chain either.
+
+A run in which _every_ engine threw (Docling unreachable, timed out, answering
+with an error) is not given up and not handed to BullMQ's five quick attempts
+any more: the file **waits** (ADR-110). `textWaitingSince` records since when,
+`textRetryAt` when it is tried next, and the gap grows with the wait (two
+minutes, then as long as the wait so far, at most two hours,
+`nextExtractionRetry`); the `retry-waiting-attachments` sweep hands it back to
+the queue. The file bar says "Wartet auf Texterkennung" and
+`exo_attachment_read_text` says the same in words, with `waitingSince` in the
+answer. After 24 hours the file is `FAILED` with `extractorUnavailable`, which
+the bar words as "konnte nicht gelesen werden" beside the existing "Erneut
+versuchen".
 
 Docling runs with a fixed option set (`do_ocr: true`, `force_ocr: false`,
 markdown plus JSON output). Two reasons it is a constant and not a setting:

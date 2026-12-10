@@ -514,6 +514,7 @@
         "ready": "Tekst odczytany",
         "failed": "Brak czytelnego tekstu"
       },
+      "waiting": "Oczekiwanie na rozpoznanie tekstu",
       "corrected": "Poprawiono ręcznie",
       "truncated": "Skrócono",
       "retry": "Spróbuj ponownie",
@@ -533,6 +534,7 @@
         "resourceLimit": "Plik przekracza limit bezpieczeństwa konwertera.",
         "needsOcr": "Plik składa się z obrazów i wymaga rozpoznania tekstu (OCR).",
         "failed": "Wyodrębnianie tekstu nie powiodło się kilkukrotnie.",
+        "extractorUnavailable": "Nie udało się odczytać pliku: rozpoznawanie tekstu nie odpowiedziało przez 24 godziny.",
         "unknown": "Nie udało się odczytać tekstu z pliku."
       },
       "dialog": {

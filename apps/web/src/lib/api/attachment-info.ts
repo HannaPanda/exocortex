@@ -45,6 +45,7 @@ function toInfo(response: AttachmentTextInfoResponse | AttachmentTextResponse): 
     extractable: attachmentTextEngine(response.mimeType) !== null,
     correction: response.correction,
     truncated: response.truncated,
+    waitingSince: response.waitingSince,
   };
 }
 

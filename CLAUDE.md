@@ -1108,6 +1108,14 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   within the origin; its reminders go to its owner's push devices only,
   past the workspace switch. Test, connect and update are MCP only, because
   a model never handles a password.
+- ADR-110: a PDF waits for its engine, and nobody pays in silence. The
+  hosted fallback (`ai.pdfExtractorFallbackEnabled`) is off by default; on,
+  each call is an `ai_run` of kind `EXTRACTION` and a `finish_reason` other
+  than `stop` stores the text as truncated. When every engine throws, the
+  file stays `PENDING` with `textWaitingSince` and a growing `textRetryAt`
+  (`nextExtractionRetry`, two minutes to two hours) that the
+  `retry-waiting-attachments` sweep claims with a lease; after 24 hours it is
+  `FAILED` with `extractorUnavailable`, retryable from the file bar.
   Full list: `docs/adr/`.
 
 ## How to extend the system

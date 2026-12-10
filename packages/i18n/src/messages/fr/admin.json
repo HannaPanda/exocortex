@@ -344,7 +344,8 @@
       "estimated": "estimé",
       "kindImage": "Images de couverture",
       "kindFill": "Colonnes IA",
-      "kindSuggestion": "Suggestions"
+      "kindSuggestion": "Suggestions",
+      "kindExtraction": "Extraction de PDF"
     },
     "noRunsTitle": "Aucune exécution sur cette période",
     "noRunsDescription": "Dès que l’IA sera utilisée, tu verras ici ce que chaque modèle a coûté.",

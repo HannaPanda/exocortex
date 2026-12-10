@@ -2,6 +2,7 @@ import { type EditorWords } from './editor-words';
 import {
   describeCorrectionAndTruncation,
   describeDocument,
+  describeStatus,
   describeTextError,
 } from './media-describe';
 import { type MediaDocumentInfo, type MediaInfoResolver } from './media-info';
@@ -98,7 +99,7 @@ export function attachDocumentDetails(
     // read, because the silent case returned above: it means nobody has asked
     // yet. `ready` says so too, which is what gives "Ansehen" somewhere to sit
     // (issue #2).
-    const noteChip = buildChip(words.status[info.status]);
+    const noteChip = buildChip(describeStatus(info, words));
     noteChip.classList.add(`exocortex-media-chip-${info.status}`);
     // The reason a document could not be read is worth having, but not worth
     // a second line in a header.

@@ -841,9 +841,9 @@
   },
   "texterkennung": {
     "title": "Text from PDFs, including scans",
-    "summary": "Text is extracted from an uploaded PDF, locally via Docling for scans and via a model if needed. The text can be read and corrected by hand, and a chip row on the PDF shows the title, author, and page count from the file’s metadata.",
+    "summary": "Text is extracted from an uploaded PDF, locally via Docling, even from scans. If Docling is currently unreachable, the file waits and is retried for up to 24 hours. The text is readable and can be corrected by hand, and a chip row on the PDF displays the title, author, and page count from the file’s metadata.",
     "details": {
-      "p1": "When you upload a PDF, text recognition starts in the background; you can keep working. Docling tries first locally on this server, handling scans and multi-column layouts as well. Only when that fails and fallback is enabled does the file go to a model.",
+      "p1": "When you upload a PDF, text recognition starts in the background; you can keep working. It is read with Docling locally on this server, which also handles scans and multi-column layouts. If Docling does not respond, the PDF displays “Waiting for text recognition”, and eXocortex retries with increasing intervals for up to 24 hours. If it still fails, it indicates that the file could not be read, and you can try again. A paid model fallback only exists if an admin explicitly enables it; each call is then recorded in the usage overview.",
       "p2": "Below the PDF block sits a bar you use to read the recognized text, trigger recognition again, or correct the text by hand if a scan produced nonsense. The fact that the text also appears in search is explained under “Include attachments in search”.",
       "p3": "A chip row on the block shows the title, author, and page count from the file’s metadata. Those come from a dedicated local reader, because no recognition engine delivers both at once. How large a file may be and whether recognition runs at all are settings."
     },

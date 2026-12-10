@@ -344,7 +344,8 @@
       "estimated": "estimated",
       "kindImage": "Cover images",
       "kindFill": "AI columns",
-      "kindSuggestion": "Suggestions"
+      "kindSuggestion": "Suggestions",
+      "kindExtraction": "PDF extraction"
     },
     "noRunsTitle": "No runs in this period",
     "noRunsDescription": "As soon as the AI is used, you’ll see here which model cost what.",

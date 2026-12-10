@@ -25,6 +25,8 @@ export interface EditorWords {
     /** A calendar day, given as an ISO timestamp read in UTC. */
     day: (iso: string) => string | null;
     status: Record<MediaDocumentInfo['status'], string>;
+    /** A `pending` file waiting for a text engine that failed (issue #384). */
+    waiting: string;
     corrected: string;
     truncated: string;
     retry: string;
@@ -85,6 +87,7 @@ export const GERMAN_EDITOR_WORDS: EditorWords = {
       ready: 'Text gelesen',
       failed: 'Kein Text lesbar',
     },
+    waiting: 'Wartet auf Texterkennung',
     corrected: 'Von Hand korrigiert',
     truncated: 'Gekürzt',
     retry: 'Erneut versuchen',

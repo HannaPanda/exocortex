@@ -344,7 +344,8 @@
       "estimated": "geschat",
       "kindImage": "Omslagafbeeldingen",
       "kindFill": "AI-kolommen",
-      "kindSuggestion": "Suggesties"
+      "kindSuggestion": "Suggesties",
+      "kindExtraction": "Pdf-extractie"
     },
     "noRunsTitle": "Geen runs in deze periode",
     "noRunsDescription": "Zodra de AI wordt gebruikt, zie je hier welk model wat heeft gekost.",

@@ -68,6 +68,11 @@ export interface MediaDocumentInfo {
   correction: MediaDocumentCorrection | null;
   /** True when the extracted text was cut off at the server's character cap. */
   truncated: boolean;
+  /**
+   * Since when a `pending` file waits for a text engine that failed (issue
+   * #384); null when nothing waits. Optional for hosts from before it.
+   */
+  waitingSince?: string | null;
 }
 
 /**

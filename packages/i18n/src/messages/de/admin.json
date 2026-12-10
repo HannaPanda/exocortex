@@ -344,7 +344,8 @@
       "estimated": "geschätzt",
       "kindImage": "Titelbilder",
       "kindFill": "KI-Spalten",
-      "kindSuggestion": "Vorschläge"
+      "kindSuggestion": "Vorschläge",
+      "kindExtraction": "PDF-Auslesen"
     },
     "noRunsTitle": "Keine Läufe in diesem Zeitraum",
     "noRunsDescription": "Sobald die KI benutzt wird, steht hier, welches Modell was gekostet hat.",

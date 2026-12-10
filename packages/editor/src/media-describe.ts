@@ -50,6 +50,15 @@ export function describeDocument(
 }
 
 /**
+ * The status chip's words. A `pending` file whose engine failed is not being
+ * read right now, it waits for the engine to come back (issue #384).
+ */
+export function describeStatus(info: MediaDocumentInfo, words: MediaWords): string {
+  if (info.status === 'pending' && (info.waitingSince ?? null) !== null) return words.waiting;
+  return words.status[info.status];
+}
+
+/**
  * Why the last read failed, in the reader's words when the row carries a code
  * and in the stored English detail when it is older than the codes.
  */

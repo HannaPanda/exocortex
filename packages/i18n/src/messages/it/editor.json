@@ -514,6 +514,7 @@
         "ready": "Testo estratto",
         "failed": "Nessun testo leggibile"
       },
+      "waiting": "In attesa del riconoscimento del testo",
       "corrected": "Corretto manualmente",
       "truncated": "Troncato",
       "retry": "Riprova",
@@ -533,6 +534,7 @@
         "resourceLimit": "Il file supera un limite di sicurezza del convertitore.",
         "needsOcr": "Il file è composto da immagini e richiede il riconoscimento del testo (OCR).",
         "failed": "L’estrazione non è riuscita dopo vari tentativi.",
+        "extractorUnavailable": "Impossibile leggere il file: il riconoscimento del testo non ha risposto per 24 ore.",
         "unknown": "Non è stato possibile leggere il testo del file."
       },
       "dialog": {

@@ -514,6 +514,7 @@
         "ready": "Tekst gelezen",
         "failed": "Geen tekst leesbaar"
       },
+      "waiting": "Wachten op tekstherkenning",
       "corrected": "Handmatig gecorrigeerd",
       "truncated": "Ingekort",
       "retry": "Opnieuw proberen",
@@ -533,6 +534,7 @@
         "resourceLimit": "Het bestand overschrijdt een veiligheidslimiet van de converter.",
         "needsOcr": "Het bestand bestaat uit afbeeldingen en heeft tekstherkenning nodig.",
         "failed": "Het uitlezen is meerdere keren mislukt.",
+        "extractorUnavailable": "Het bestand kon niet worden gelezen: de tekstherkenning heeft 24 uur lang niet gereageerd.",
         "unknown": "De tekst van het bestand kon niet worden gelezen."
       },
       "dialog": {

@@ -539,10 +539,13 @@ export const attachmentReadTextTool: AnyToolDefinition = defineTool({
       responseSchema: attachmentTextReadResponseSchema,
     });
     if (result.status === 'pending') {
-      return {
-        text: `Textextraktion für ${result.filename} läuft noch. Bitte gleich erneut versuchen.`,
-        data: result,
-      };
+      // A wait for a failed engine (issue #384) is retried by the worker itself.
+      const text =
+        result.waitingSince === null
+          ? `Textextraktion für ${result.filename} läuft noch. Bitte gleich erneut versuchen.`
+          : `${result.filename} wartet seit ${result.waitingSince} auf die Texterkennung; ` +
+            'eXocortex versucht es bis zu 24 Stunden lang selbst erneut.';
+      return { text, data: result };
     }
     if (result.status === 'failed' && result.text === null) {
       return {

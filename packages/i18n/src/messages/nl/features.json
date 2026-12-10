@@ -841,9 +841,9 @@
   },
   "texterkennung": {
     "title": "Tekst uit pdf’s, ook uit gescande",
-    "summary": "Uit een geüploade pdf wordt de tekst uitgelezen, bij scans lokaal via Docling en in noodgevallen via een model. De tekst is leesbaar en met de hand te corrigeren, en een chiprij bij de pdf toont titel, auteur en paginanummer uit de metadata van het bestand.",
+    "summary": "Uit een geüploade pdf wordt de tekst uitgelezen, lokaal via Docling, ook bij scans. Is Docling op dat moment niet bereikbaar, dan wacht het bestand en wordt het tot 24 uur lang opnieuw geprobeerd. De tekst is leesbaar en handmatig te corrigeren, en een chipbalk bij de pdf toont titel, auteur en pagina-aantal uit de metagegevens van het bestand.",
     "details": {
-      "p1": "Als je een pdf uploadt, start de tekstherkenning op de achtergrond; je kunt gewoon doorwerken. Eerst probeert Docling het lokaal op deze server, wat ook overweg kan met scans en meerdelige opmaak. Pas wanneer dat mislukt en het terugvalniveau is ingeschakeld, gaat het bestand naar een model.",
+      "p1": "Upload je een pdf, dan start de tekstherkenning op de achtergrond; je kunt gewoon verder werken. Er wordt lokaal op deze server gelezen met Docling, dat ook overweg kan met scans en meerkoloms opmaak. Reageert Docling niet, dan staat er bij de pdf „Wacht op tekstherkenning”, en probeert eXocortex het met toenemende tussenpozen tot 24 uur lang opnieuw. Lukt het ook dan niet, dan staat er dat het bestand niet kon worden gelezen en kun je het opnieuw proberen. Een betaald model als terugvaloptie is er alleen als een beheerder dit uitdrukkelijk inschakelt; dan wordt elke aanroep geregistreerd in het gebruiksoverzicht.",
       "p2": "Onder het pdf-blok zit een balk waarmee je de herkende tekst leest, de herkenning opnieuw start of de tekst handmatig corrigeert als een scan onzin heeft opgeleverd. Dat de tekst ook in de zoekfunctie verschijnt, staat onder „Bijlagen meedoorzoeken”.",
       "p3": "Een chiprij aan het blok toont titel, auteur en paginanummer uit de metadata van het bestand. Die komen van een eigen, lokale lezer, omdat geen van de herkenningsengines beide tegelijk levert. Hoe groot een bestand mag zijn en of de herkenning überhaupt draait, zijn instellingen."
     },

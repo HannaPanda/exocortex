@@ -514,6 +514,7 @@
         "ready": "Text extracted",
         "failed": "No text readable"
       },
+      "waiting": "Waiting for text recognition",
       "corrected": "Manually corrected",
       "truncated": "Truncated",
       "retry": "Try again",
@@ -533,6 +534,7 @@
         "resourceLimit": "The file exceeds a converter safety limit.",
         "needsOcr": "The file consists of images and would require text recognition.",
         "failed": "Text extraction failed multiple times.",
+        "extractorUnavailable": "The file could not be read: Text recognition did not respond for 24 hours.",
         "unknown": "The file’s text could not be read."
       },
       "dialog": {

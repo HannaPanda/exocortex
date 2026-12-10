@@ -44,6 +44,7 @@ export function useEditorWords(): EditorWords {
           ready: t('media.status.ready'),
           failed: t('media.status.failed'),
         },
+        waiting: t('media.waiting'),
         corrected: t('media.corrected'),
         truncated: t('media.truncated'),
         retry: t('media.retry'),
