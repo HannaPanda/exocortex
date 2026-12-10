@@ -6,6 +6,7 @@ import { type ObjectStorage } from '@exocortex/storage';
 
 import { syncAiModelRoutes } from './maintenance-tasks/ai-model-routes';
 import { screenAttachments } from './maintenance-tasks/attachment-screening';
+import { retryWaitingAttachments } from './maintenance-tasks/attachment-waiting';
 import { raiseRunFailureAttention } from './maintenance-tasks/attention';
 import { runDueAutomations } from './maintenance-tasks/automation-schedules';
 import {
@@ -107,6 +108,7 @@ const TASKS: Record<MaintenanceTaskName, MaintenanceTask> = {
   'backfill-embeddings': backfillEmbeddings,
   'backfill-attachment-search-text': backfillAttachmentSearchText,
   'screen-attachments': screenAttachments,
+  'retry-waiting-attachments': retryWaitingAttachments,
   'backfill-passage-anchors': backfillPassageAnchors,
   'backfill-search-block-map': backfillSearchBlockMap,
   'prune-memories': pruneMemories,

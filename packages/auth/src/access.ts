@@ -513,6 +513,8 @@ export class WorkspaceAccessService {
       textTruncated: boolean;
       /** Where each page begins in `extractedText` (ADR-101); empty when unknown. */
       textPageStarts: number[];
+      /** Since when the file waits for a failing text engine (issue #384). */
+      textWaitingSince: Date | null;
       /** Human correction of `extractedText` (issue #2); absent when nobody has corrected it. */
       correctedText: string | null;
       textCorrectedAt: Date | null;
@@ -555,6 +557,7 @@ export class WorkspaceAccessService {
         textMetadata: true,
         textTruncated: true,
         textPageStarts: true,
+        textWaitingSince: true,
         correctedText: true,
         textCorrectedAt: true,
         textCorrectedById: true,

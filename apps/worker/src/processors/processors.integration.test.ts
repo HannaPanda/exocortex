@@ -5100,7 +5100,7 @@ describe('attachment text extraction', () => {
     expect(attachment.extractedText).toBe('read by the second engine');
   }, 30_000);
 
-  it('rethrows when every engine throws, so BullMQ retries', async () => {
+  it('waits for the engine when every engine throws, and gives up after 24 hours (issue #384)', async () => {
     const attachmentId = await createAttachment({ mimeType: 'application/pdf' });
     const processor = createAttachmentTextProcessor({
       decisions: null,
@@ -5118,8 +5118,7 @@ describe('attachment text extraction', () => {
       documentInfo: noDocumentInfo,
       settings: stubSettings(),
     });
-
-    await expect(
+    const run = () =>
       processor(
         contextFor<'attachment-text'>({
           correlationId: 'test-attach-6',
@@ -5127,13 +5126,118 @@ describe('attachment text extraction', () => {
           workspaceId,
           reason: 'upload',
         }).context,
-      ),
-    ).rejects.toThrow('docling unreachable');
+      );
 
-    // Nothing was learned, so the attachment must not be written off as
-    // "no text layer" -- the retry has to find it still open.
+    // Nothing was learned: the file waits, it is not written off.
+    await run();
+    const waiting = await prisma.attachment.findUniqueOrThrow({ where: { id: attachmentId } });
+    expect(waiting.textStatus).toBe('PENDING');
+    expect(waiting.textWaitingSince).not.toBeNull();
+    expect(waiting.textRetryAt?.getTime()).toBeGreaterThan(Date.now());
+    expect(waiting.textExtractionError).toBe('docling unreachable');
+
+    // A day later the next failure gives it up, visibly and retryably.
+    await prisma.attachment.update({
+      where: { id: attachmentId },
+      data: { textWaitingSince: new Date(Date.now() - 25 * 60 * 60 * 1000) },
+    });
+    await run();
+    const given = await prisma.attachment.findUniqueOrThrow({ where: { id: attachmentId } });
+    expect(given.textStatus).toBe('FAILED');
+    expect(given.textErrorCode).toBe('extractorUnavailable');
+    expect(given.textWaitingSince).toBeNull();
+    expect(given.textRetryAt).toBeNull();
+  }, 30_000);
+
+  it('ends the wait when the engine reads the file again (issue #384)', async () => {
+    const attachmentId = await createAttachment({ mimeType: 'application/pdf' });
+    await prisma.attachment.update({
+      where: { id: attachmentId },
+      data: {
+        textStatus: 'PENDING',
+        textWaitingSince: new Date(Date.now() - 60 * 60 * 1000),
+        textRetryAt: new Date(),
+      },
+    });
+    const processor = createAttachmentTextProcessor({
+      decisions: null,
+      prisma,
+      queues,
+      officeExtractor: refusingOfficeExtractor,
+      storage: fakeStorage(Buffer.from('%PDF-1.7')),
+      extractors: () => [
+        { extract: async () => ({ text: 'read once docling was back', metadata: stubMetadata }) },
+      ],
+      documentInfo: noDocumentInfo,
+      settings: stubSettings(),
+    });
+
+    await processor(
+      contextFor<'attachment-text'>({
+        correlationId: 'test-attach-6b',
+        attachmentId,
+        workspaceId,
+        reason: 'retry',
+      }).context,
+    );
+
     const attachment = await prisma.attachment.findUniqueOrThrow({ where: { id: attachmentId } });
-    expect(attachment.textStatus).not.toBe('FAILED');
+    expect(attachment.textStatus).toBe('READY');
+    expect(attachment.textWaitingSince).toBeNull();
+    expect(attachment.textRetryAt).toBeNull();
+  }, 30_000);
+
+  it('accounts for a paid engine and keeps a cut answer marked as truncated (issue #384)', async () => {
+    const attachmentId = await createAttachment({ mimeType: 'application/pdf' });
+    const recorded: { kind?: string; model: string; outputTokens: number | undefined }[] = [];
+    const processor = createAttachmentTextProcessor({
+      decisions: null,
+      prisma,
+      queues,
+      officeExtractor: refusingOfficeExtractor,
+      storage: fakeStorage(Buffer.from('%PDF-1.7')),
+      extractors: () => [
+        {
+          extract: async () => ({
+            text: 'the first pages only',
+            metadata: stubMetadata,
+            truncated: true,
+            usage: {
+              inputTokens: 100,
+              outputTokens: 32_000,
+              cachedInputTokens: 0,
+              provider: 'openrouter',
+              model: 'test/model',
+              providerCostMicroUsd: 77_400,
+              durationMs: 1_000,
+            },
+          }),
+        },
+      ],
+      documentInfo: noDocumentInfo,
+      settings: stubSettings(),
+      recordRun: async (record) => {
+        recorded.push({
+          kind: record.kind,
+          model: record.model,
+          outputTokens: record.usage?.outputTokens,
+        });
+      },
+    });
+
+    await processor(
+      contextFor<'attachment-text'>({
+        correlationId: 'test-attach-6c',
+        attachmentId,
+        workspaceId,
+        reason: 'upload',
+      }).context,
+    );
+
+    const attachment = await prisma.attachment.findUniqueOrThrow({ where: { id: attachmentId } });
+    expect(attachment.textStatus).toBe('READY');
+    expect(attachment.textTruncated).toBe(true);
+    expect(recorded).toEqual([{ kind: 'EXTRACTION', model: 'test/model', outputTokens: 32_000 }]);
   }, 30_000);
 
   it('stops at the first engine that returns text', async () => {

@@ -1,4 +1,4 @@
-import { type DocumentTextMetadata } from '@exocortex/contracts';
+import { type AiUsage, type DocumentTextMetadata } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 
 import { AiProviderError } from './provider';
@@ -26,6 +26,17 @@ export interface DocumentTextExtraction {
    * is: nothing in a docx says where Word would break it.
    */
   pageStarts?: readonly number[] | null;
+  /**
+   * True when the engine itself stopped before the end of the document
+   * (issue #384): the hosted engine's answer ended at its token limit. The
+   * caller stores the text as truncated instead of as the whole document.
+   */
+  truncated?: boolean;
+  /**
+   * What a paid engine's call cost, so the caller can account for it as an
+   * `ai_run` (issue #384). Absent for the local engines, which cost nothing.
+   */
+  usage?: AiUsage | null;
 }
 
 export interface DocumentTextExtractor {
@@ -270,6 +281,7 @@ export function createOpenRouterPdfExtractor(
       // never got a turn either.
       const timeoutMs = input.timeoutMs ?? 240_000;
       const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      const startedAt = Date.now();
 
       try {
         const dataUri = `data:application/pdf;base64,${Buffer.from(input.data).toString('base64')}`;
@@ -297,6 +309,7 @@ export function createOpenRouterPdfExtractor(
               },
             ],
             max_tokens: 32_000,
+            usage: { include: true },
           }),
           signal: controller.signal,
         });
@@ -313,17 +326,31 @@ export function createOpenRouterPdfExtractor(
           );
         }
 
-        const payload = (await response.json()) as {
-          choices?: { message?: { content?: string } }[];
-        };
+        const payload = (await response.json()) as PdfTextCompletion;
         const text = payload.choices?.[0]?.message?.content ?? '';
-        if (text.trim().length === 0) return { text: null, metadata: null };
+        const usage = pdfTextUsage(payload, options.model, Date.now() - startedAt);
+        // Anything but a natural end means the model stopped writing before
+        // the document did (issue #384): stored as truncated, never as whole.
+        const finishReason = payload.choices?.[0]?.finish_reason ?? null;
+        const truncated = finishReason !== null && finishReason !== 'stop';
+        if (truncated) {
+          options.logger.warn('PDF text extraction ended before the document did', {
+            finishReason,
+            correlationId: input.correlationId,
+          });
+        }
+        if (text.trim().length === 0) return { text: null, metadata: null, usage };
 
         // An unrecognised shape is passed through untouched; only the known
         // skeleton is judged on its page text and mined for metadata.
         const split = splitPdfTextOutput(text);
         if (split === null) {
-          return { text, metadata: { extractor: 'openrouter', ...EMPTY_METADATA, ocrUsed: false } };
+          return {
+            text,
+            metadata: { extractor: 'openrouter', ...EMPTY_METADATA, ocrUsed: false },
+            truncated,
+            usage,
+          };
         }
 
         const metadata: DocumentTextMetadata = {
@@ -337,14 +364,48 @@ export function createOpenRouterPdfExtractor(
           });
           // The metadata dictionary survives even though the text did not, so
           // the OCR engine behind this one does not have to rediscover it.
-          return { text: null, metadata };
+          return { text: null, metadata, usage };
         }
 
-        return { text, metadata, pageStarts: pdfTextPageStarts(text) };
+        return { text, metadata, pageStarts: pdfTextPageStarts(text), truncated, usage };
       } finally {
         clearTimeout(timeout);
       }
     },
+  };
+}
+
+/** The part of OpenRouter's answer the extraction reads. */
+interface PdfTextCompletion {
+  model?: string;
+  provider?: string;
+  choices?: { message?: { content?: string }; finish_reason?: string | null }[];
+  usage?: {
+    prompt_tokens?: number;
+    completion_tokens?: number;
+    cost?: number;
+    prompt_tokens_details?: { cached_tokens?: number };
+  };
+}
+
+/** What one extraction cost, in the shape every `ai_run` row stores. */
+export function pdfTextUsage(
+  payload: PdfTextCompletion,
+  model: string,
+  durationMs: number,
+): AiUsage {
+  const cost = payload.usage?.cost;
+  return {
+    inputTokens: payload.usage?.prompt_tokens ?? 0,
+    outputTokens: payload.usage?.completion_tokens ?? 0,
+    cachedInputTokens: payload.usage?.prompt_tokens_details?.cached_tokens ?? 0,
+    provider: 'openrouter',
+    servedBy:
+      typeof payload.provider === 'string' && payload.provider.length > 0 ? payload.provider : null,
+    model: payload.model ?? model,
+    providerCostMicroUsd:
+      typeof cost === 'number' && cost >= 0 ? Math.round(cost * 1_000_000) : null,
+    durationMs,
   };
 }
 

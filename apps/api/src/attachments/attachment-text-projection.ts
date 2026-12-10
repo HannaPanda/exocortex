@@ -27,6 +27,8 @@ export interface AttachmentTextRow {
   textTruncated: boolean;
   /** Where each page begins in `extractedText` (ADR-101); empty when unknown. */
   textPageStarts: number[];
+  /** Since when the file waits for a failing text engine (issue #384). */
+  textWaitingSince: Date | null;
   correctedText: string | null;
   textCorrectedAt: Date | null;
   textCorrectedById: string | null;
@@ -76,6 +78,7 @@ export function projectAttachmentText(
     machineText: attachment.extractedText,
     correction,
     truncated: attachment.textTruncated,
+    waitingSince: null,
     extractedAt: null,
     error: null,
     errorCode: null,
@@ -91,7 +94,11 @@ export function projectAttachmentText(
   }
 
   if (attachment.textStatus === 'PENDING') {
-    return { ...base, status: 'pending' };
+    return {
+      ...base,
+      status: 'pending',
+      waitingSince: attachment.textWaitingSince?.toISOString() ?? null,
+    };
   }
 
   if (attachment.textStatus === 'FAILED') {

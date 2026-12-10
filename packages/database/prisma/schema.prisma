@@ -2086,6 +2086,14 @@ model Attachment {
   /// row from before the column, an engine that reports no pages. Describes
   /// `extractedText` only, never `correctedText`, and is rewritten with it.
   textPageStarts      Int[]                @default([])
+  /// Since when this PDF has been waiting for a text engine that answered
+  /// with an error, was unreachable or timed out (issue #384). Null while
+  /// nothing waits. A wait that reaches 24 hours ends as `FAILED` with the
+  /// code `extractorUnavailable`; every settled outcome clears it.
+  textWaitingSince    DateTime?
+  /// When the `retry-waiting-attachments` sweep hands the file to the
+  /// extraction queue again; the gap grows with the wait (issue #384).
+  textRetryAt         DateTime?
 
   /// Human correction of `extractedText` (issue #2), kept in a column of its
   /// own rather than overwriting the machine result: a later re-extraction must
@@ -2165,6 +2173,7 @@ model Attachment {
   @@index([generatedByRunId])
   @@index([conversationId])
   @@index([conversationMessageId])
+  @@index([textRetryAt])
   /// Covers are a small minority of all attachments, and the maintenance sweep
   /// asks for exactly them.
   @@index([isCover])
@@ -2621,6 +2630,10 @@ enum AiRunKind {
   /// One short suggestion a person asked for, such as page symbols (issue
   /// #351): written once when the call is over, like a picture.
   SUGGESTION
+  /// One hosted PDF extraction (issue #384): the paid fallback engine reads
+  /// a whole document as output tokens, so every call is a row like a
+  /// picture, written once when it is over.
+  EXTRACTION
 }
 
 model AiRun {

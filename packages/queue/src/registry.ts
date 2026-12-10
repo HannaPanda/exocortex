@@ -494,6 +494,10 @@ export class QueueRegistry {
     // been screened (ADR-096): what is left is a failed screening from more
     // than a day ago, asked again.
     await schedule('screen-attachments', { every: 600_000 });
+    // Every minute, one indexed query while nothing waits (issue #384): the
+    // PDFs whose text engine failed are tried again when their growing gap
+    // is over, for up to 24 hours.
+    await schedule('retry-waiting-attachments', { every: 60_000 });
     // Every ten minutes while there are passages without a heading, and
     // nothing afterwards (issue #118). Same shape and same reason as the
     // sweep above: it enqueues ordinary re-indexing, which writes the anchor

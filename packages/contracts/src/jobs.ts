@@ -364,6 +364,12 @@ export const maintenanceJobSchema = jobBase.extend({
      * foreign until it is screened, so this only makes trust arrive sooner.
      */
     'screen-attachments',
+    /**
+     * Hands the PDFs waiting for a failed text engine back to the extraction
+     * queue once their next attempt is due (issue #384). Every minute, and
+     * one indexed query while nothing waits.
+     */
+    'retry-waiting-attachments',
   ]),
   /** Optional scope; `null` means all workspaces. */
   workspaceId: idSchema.nullable().default(null),

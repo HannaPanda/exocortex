@@ -143,3 +143,54 @@ describe('pdfTextPageStarts (ADR-101)', () => {
     expect(pdfTextPageStarts('kein Gerüst')).toBeNull();
   });
 });
+
+describe('the hosted engine cut short and paid for (issue #384)', () => {
+  it('marks an answer that stopped at the token limit as truncated and reports its cost', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            model: 'test/model',
+            provider: 'SomeHost',
+            choices: [{ message: { content: TEXT_LAYER_RESPONSE }, finish_reason: 'length' }],
+            usage: { prompt_tokens: 1200, completion_tokens: 32000, cost: 0.0774 },
+          }),
+          { status: 200 },
+        ),
+      ),
+    );
+
+    const result = await extractor().extract(input);
+
+    expect(result.text).not.toBeNull();
+    expect(result.truncated).toBe(true);
+    expect(result.usage).toMatchObject({
+      inputTokens: 1200,
+      outputTokens: 32000,
+      provider: 'openrouter',
+      servedBy: 'SomeHost',
+      model: 'test/model',
+      providerCostMicroUsd: 77_400,
+    });
+  });
+
+  it('keeps an answer that ended on its own whole', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            choices: [{ message: { content: TEXT_LAYER_RESPONSE }, finish_reason: 'stop' }],
+          }),
+          { status: 200 },
+        ),
+      ),
+    );
+
+    const result = await extractor().extract(input);
+
+    expect(result.truncated).toBe(false);
+    expect(result.usage?.providerCostMicroUsd).toBeNull();
+  });
+});

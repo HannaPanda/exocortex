@@ -203,8 +203,15 @@ export const settingsSchema = z.object({
    * When the engine above returns nothing (the signature of a scan meeting a
    * text-only engine) or fails, try the other engine before recording a
    * failure. No effect when only one of the two is configured.
+   *
+   * Off by default (issue #384): with Docling first, the fallback is the
+   * hosted engine, which is paid by the length of the document and has no
+   * OCR. A deployment without Docling can still switch it on deliberately;
+   * every call it makes is then an `ai_run` of kind `EXTRACTION`, and an
+   * answer cut at the token limit is stored as truncated rather than as the
+   * whole text.
    */
-  'ai.pdfExtractorFallbackEnabled': z.boolean().default(true),
+  'ai.pdfExtractorFallbackEnabled': z.boolean().default(false),
   /** Model with a PDF file-parser. Null reuses `ai.defaultModelSlug`. */
   'ai.pdfExtractionModelSlug': z.string().trim().min(1).max(120).nullable().default(null),
   'ai.pdfMaxBytes': z

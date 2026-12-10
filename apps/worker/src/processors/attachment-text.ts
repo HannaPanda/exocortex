@@ -6,6 +6,7 @@ import {
   type PdfDocumentInfoReader,
 } from '@exocortex/ai';
 import {
+  type AiUsage,
   ATTACHMENT_TEXT_MAX_CHARS,
   attachmentTextEngine,
   type AttachmentTextErrorCode,
@@ -20,6 +21,28 @@ import { type JobContext, type QueueRegistry } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
 import { screenAttachment } from '../attachment-screening';
+
+import { createImageRunRecorder, type ImageRunRecorder } from './image-run';
+
+/** How long a PDF waits for a failing text engine before it is given up (issue #384). */
+export const EXTRACTION_WAIT_MAX_MS = 24 * 60 * 60 * 1000;
+const EXTRACTION_RETRY_MIN_GAP_MS = 2 * 60 * 1000;
+const EXTRACTION_RETRY_MAX_GAP_MS = 2 * 60 * 60 * 1000;
+
+/**
+ * When a waiting PDF is tried next, or null once it has waited 24 hours.
+ *
+ * The gap is as long as the wait so far, between two minutes and two hours:
+ * a container restarting is read within minutes, a night-long outage costs
+ * one attempt every two hours, and the last attempt falls on the 24th hour.
+ * Pure, so the schedule is tested without a clock.
+ */
+export function nextExtractionRetry(waitingSince: Date, now: Date): Date | null {
+  const waited = now.getTime() - waitingSince.getTime();
+  if (waited >= EXTRACTION_WAIT_MAX_MS) return null;
+  const gap = Math.min(Math.max(waited, EXTRACTION_RETRY_MIN_GAP_MS), EXTRACTION_RETRY_MAX_GAP_MS);
+  return new Date(Math.min(now.getTime() + gap, waitingSince.getTime() + EXTRACTION_WAIT_MAX_MS));
+}
 
 export interface AttachmentTextDependencies {
   prisma: PrismaClient;
@@ -58,6 +81,13 @@ export interface AttachmentTextDependencies {
    * nobody to ask, which leaves every file foreign.
    */
   decisions: DecisionProvider | null;
+  /**
+   * Writes the `ai_run` row for a call of a paid engine (issue #384). The
+   * hosted engine is paid by the length of the document, so it is accounted
+   * for like a picture: one row per call, written when it is over. Absent,
+   * the picture's recorder writes it; a test hands in its own.
+   */
+  recordRun?: ImageRunRecorder;
 }
 
 /**
@@ -140,8 +170,11 @@ export function createAttachmentTextProcessor(dependencies: AttachmentTextDepend
 
     const written = await prisma.attachment.update({
       where: { id: attachment.id },
-      data: outcome,
+      // Every settled outcome ends a wait (issue #384); a new wait sets both again.
+      data: { textWaitingSince: null, textRetryAt: null, ...outcome },
     });
+    // Still waiting for the engine: nothing was learned, nothing to index.
+    if (written.textStatus === 'PENDING') return;
     // A new text is a new question (ADR-096): the answer about the last one
     // says nothing about this one. A correction stays the text readers see,
     // so it is what gets asked about when there is one.
@@ -195,10 +228,14 @@ interface EngineContext {
   dependencies: AttachmentTextDependencies;
   attachment: {
     id: string;
+    workspaceId: string;
+    documentId: string | null;
+    createdById: string;
     filename: string;
     mimeType: string;
     byteSize: number;
     storageKey: string;
+    textWaitingSince: Date | null;
   };
   settings: Settings;
   payload: JobContext<typeof QUEUE_NAMES.attachmentText>['payload'];
@@ -232,6 +269,8 @@ async function extractFromPdf(context: EngineContext): Promise<ExtractionOutcome
         textExtractionError: 'PDF extraction is not configured',
         textErrorCode: 'pdfDisabled' satisfies AttachmentTextErrorCode,
         textTruncated: false,
+        textWaitingSince: null,
+        textRetryAt: null,
       },
     });
     logger.info('Attachment text extraction unavailable', { attachmentId: attachment.id });
@@ -264,16 +303,21 @@ async function extractFromPdf(context: EngineContext): Promise<ExtractionOutcome
   // joined with the locally read dictionary below: the three sources see
   // different things (the file carries the title and the dates, Docling
   // reports the layout and whether OCR ran).
-  const { text, winner, pageStarts, attempted, firstError } = await runExtractorChain(
+  const { text, winner, pageStarts, truncated, attempted, firstError } = await runExtractorChain(
     extractors,
     { data, filename: attachment.filename, correlationId: payload.correlationId },
     logger,
     attachment.id,
+    (usage) => recordExtractionRun(context, usage),
   );
 
-  // Every engine threw: nothing was learned, so this is a transient problem
-  // and BullMQ should try again rather than the attachment being written off.
-  if (text === null && firstError !== null) throw firstError;
+  // Every engine threw: nothing was learned about the file, the engine is
+  // down, slow or broken. The file waits and is tried again with a growing
+  // gap for up to 24 hours (issue #384), instead of BullMQ's five attempts
+  // within fifteen seconds that used to leave it pending for ever.
+  if (text === null && firstError !== null) {
+    return waitForEngine(context, firstError, mergeAttempts(null, [localInfo, ...attempted]));
+  }
 
   if (text === null) {
     logger.info('PDF has no extractable text layer', {
@@ -292,11 +336,83 @@ async function extractFromPdf(context: EngineContext): Promise<ExtractionOutcome
   }
 
   return readyUpdate(
-    { text, pageStarts },
+    { text, pageStarts, truncated },
     mergeAttempts(winner, [localInfo, ...attempted]),
     attachment.id,
     logger,
   );
+}
+
+/**
+ * The row of a PDF whose engines all failed (issue #384): still `PENDING`,
+ * with the wait recorded and the next attempt scheduled for the
+ * `retry-waiting-attachments` sweep; `FAILED` with `extractorUnavailable`
+ * once it has waited 24 hours, which the file bar offers to try again.
+ */
+function waitForEngine(
+  context: EngineContext,
+  error: unknown,
+  metadata: DocumentTextMetadata | null,
+): Prisma.AttachmentUpdateInput {
+  const { attachment, logger } = context;
+  const now = new Date();
+  const since = attachment.textWaitingSince ?? now;
+  const retryAt = nextExtractionRetry(since, now);
+  const detail = error instanceof Error ? error.message : String(error);
+  if (retryAt === null) {
+    logger.warn('PDF given up after waiting 24 hours for a text engine', {
+      attachmentId: attachment.id,
+      error: detail,
+    });
+    return {
+      textStatus: 'FAILED',
+      textExtractionError: `No text engine answered for 24 hours: ${detail}`.slice(0, 1_000),
+      textErrorCode: 'extractorUnavailable' satisfies AttachmentTextErrorCode,
+      textMetadata: toJsonColumn(metadata),
+      textTruncated: false,
+      textWaitingSince: null,
+      textRetryAt: null,
+    };
+  }
+  logger.warn('PDF waits for a text engine', {
+    attachmentId: attachment.id,
+    waitingSince: since.toISOString(),
+    retryAt: retryAt.toISOString(),
+    error: detail,
+  });
+  return {
+    textStatus: 'PENDING',
+    textExtractionError: detail.slice(0, 1_000),
+    textErrorCode: null,
+    textWaitingSince: since,
+    textRetryAt: retryAt,
+  };
+}
+
+/** One `ai_run` row for a call of the paid hosted engine (issue #384). */
+async function recordExtractionRun(context: EngineContext, usage: AiUsage): Promise<void> {
+  const record =
+    context.dependencies.recordRun ??
+    createImageRunRecorder({ prisma: context.dependencies.prisma, logger: context.logger });
+  const finishedAt = new Date();
+  await record({
+    kind: 'EXTRACTION',
+    workspaceId: context.attachment.workspaceId,
+    documentId: context.attachment.documentId,
+    userId: context.attachment.createdById,
+    // The file, not its text: the run list names what was read.
+    prompt: context.attachment.filename,
+    provider: usage.provider,
+    model: usage.model,
+    usage,
+    usedOwnKey: false,
+    status: 'COMPLETED',
+    errorCode: null,
+    diagnosis: null,
+    startedAt: new Date(finishedAt.getTime() - usage.durationMs),
+    finishedAt,
+    correlationId: context.payload.correlationId,
+  });
 }
 
 /**
@@ -382,7 +498,12 @@ async function extractFromOffice(context: EngineContext): Promise<ExtractionOutc
 
 /** The one successful write, shared so the cap and the log cannot diverge. */
 function readyUpdate(
-  extracted: { text: string; pageStarts: readonly number[] | null | undefined },
+  extracted: {
+    text: string;
+    pageStarts: readonly number[] | null | undefined;
+    /** The engine itself stopped before the end of the document (issue #384). */
+    truncated?: boolean;
+  },
   metadata: DocumentTextMetadata | null,
   attachmentId: string,
   logger: JobContext<typeof QUEUE_NAMES.attachmentText>['logger'],
@@ -390,7 +511,7 @@ function readyUpdate(
   const { text } = extracted;
   // Cut silently until now (issue #2): `textTruncated` is what lets the UI
   // say so instead of a long scan looking like a complete result.
-  const truncated = text.length > ATTACHMENT_TEXT_MAX_CHARS;
+  const truncated = text.length > ATTACHMENT_TEXT_MAX_CHARS || extracted.truncated === true;
   logger.info('Attachment text extracted', {
     attachmentId,
     length: text.length,
@@ -418,6 +539,8 @@ interface ExtractorChainResult {
   text: string | null;
   /** Where the winning engine's pages begin in `text`. */
   pageStarts: readonly number[] | null;
+  /** The winning engine stopped before the end of the document (issue #384). */
+  truncated: boolean;
   /** Metadata of the engine that produced the text, `null` when none did. */
   winner: DocumentTextMetadata | null;
   /** Metadata of the engines that ran but found nothing. */
@@ -440,6 +563,7 @@ async function runExtractorChain(
   input: { data: Buffer; filename: string; correlationId: string },
   logger: JobContext<typeof QUEUE_NAMES.attachmentText>['logger'],
   attachmentId: string,
+  recordUsage: (usage: AiUsage) => Promise<void>,
 ): Promise<ExtractorChainResult> {
   const attempted: (DocumentTextMetadata | null)[] = [];
   let firstError: unknown = null;
@@ -460,11 +584,14 @@ async function runExtractorChain(
       });
       continue;
     }
+    // Paid for whether or not it found anything.
+    if (result.usage !== undefined && result.usage !== null) await recordUsage(result.usage);
     if (result.text !== null) {
       return {
         text: result.text,
         winner: result.metadata,
         pageStarts: result.pageStarts ?? null,
+        truncated: result.truncated === true,
         attempted,
         firstError,
       };
@@ -472,7 +599,7 @@ async function runExtractorChain(
     attempted.push(result.metadata);
   }
 
-  return { text: null, winner: null, pageStarts: null, attempted, firstError };
+  return { text: null, winner: null, pageStarts: null, truncated: false, attempted, firstError };
 }
 
 /**

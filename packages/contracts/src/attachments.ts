@@ -382,6 +382,12 @@ export const ATTACHMENT_TEXT_ERROR_CODES = [
   'resourceLimit',
   'needsOcr',
   'failed',
+  /**
+   * The text engine stayed unreachable, timed out or answered with an error
+   * for 24 hours (issue #384). Not a fact about the file: trying again once
+   * the engine is back reads it.
+   */
+  'extractorUnavailable',
 ] as const;
 export type AttachmentTextErrorCode = (typeof ATTACHMENT_TEXT_ERROR_CODES)[number];
 
@@ -483,6 +489,13 @@ export const attachmentTextResponseSchema = z.object({
   correction: attachmentTextCorrectionSchema.nullable(),
   /** True when `machineText` was cut off at `ATTACHMENT_TEXT_MAX_CHARS`. */
   truncated: z.boolean(),
+  /**
+   * Since when a `pending` file has been waiting for a text engine that
+   * failed (issue #384): unreachable, timed out or answering with an error.
+   * The worker keeps trying for 24 hours and then reports `failed` with
+   * `extractorUnavailable`. Null when nothing waits.
+   */
+  waitingSince: isoDateTimeSchema.nullable().default(null),
   /** Null until an extraction succeeded, and for engines that report nothing. */
   metadata: documentTextMetadataSchema.nullable(),
   extractedAt: isoDateTimeSchema.nullable(),
