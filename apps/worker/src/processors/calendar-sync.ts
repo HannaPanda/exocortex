@@ -134,19 +134,28 @@ export function createCalendarSyncProcessor(dependencies: CalendarSyncDependenci
       const credentials = dependencies.credentialsFor(account);
       if (credentials === null) {
         // Not an error worth retrying: the credential key is simply unset, or
-        // a person's stored password no longer decrypts.
+        // a person's stored password no longer decrypts. Said once and then
+        // skipped quietly (issue #386): the row already carries the reason,
+        // and a warning every minute buried every other line of the log. A
+        // changed account (new login, new password, cleared error) is said
+        // again, because its reason is new.
+        const reason =
+          account.credentialRef === null
+            ? 'Zugangsdaten nicht lesbar'
+            : `Zugangsdaten fehlen (${account.credentialRef})`;
+        if (account.lastError === reason) {
+          logger.debug('Calendar account still has no usable credentials, skipping', {
+            accountId: account.id,
+          });
+          continue;
+        }
         logger.warn('Calendar account has no usable credentials, skipping', {
           accountId: account.id,
           credentialRef: account.credentialRef,
         });
         await prisma.calendarAccount.update({
           where: { id: account.id },
-          data: {
-            lastError:
-              account.credentialRef === null
-                ? 'Zugangsdaten nicht lesbar'
-                : `Zugangsdaten fehlen (${account.credentialRef})`,
-          },
+          data: { lastError: reason },
         });
         continue;
       }
