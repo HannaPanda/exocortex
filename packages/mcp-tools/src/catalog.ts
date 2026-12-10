@@ -6,6 +6,7 @@ import { aiRunChangesTool } from './tools/ai-run-changes.js';
 import { aiRunInspectTool } from './tools/ai-run-inspection.js';
 import { AI_RUN_TOOLS } from './tools/ai-runs.js';
 import { ATTACHMENT_TOOLS } from './tools/attachments.js';
+import { LARGE_UPLOAD_TOOLS } from './tools/large-uploads.js';
 import { ATTENTION_TOOLS } from './tools/attention.js';
 import { AUTOMATION_TOOLS } from './tools/automations.js';
 import { CALENDAR_ACCOUNT_TOOLS } from './tools/calendar-accounts.js';
@@ -93,6 +94,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...DATABASE_AI_FILL_TOOLS,
   ...DATABASE_REMINDER_TOOLS,
   ...ATTACHMENT_TOOLS,
+  ...LARGE_UPLOAD_TOOLS,
   ...RULES_TOOLS,
   ...AI_RUN_TOOLS,
   aiRunInspectTool,

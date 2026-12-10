@@ -235,6 +235,16 @@ const SURFACE_EXEMPT = [
       "Reads the state of a ticket from `exo_attachment_upload_ticket`, and only the caller's own. Same reason: the built-in AI can never hold one.",
   },
   {
+    tool: 'exo_attachment_large_upload_start',
+    reason:
+      'Starts a large upload whose parts a script PUTs to signed addresses (issue #272). Same reason as the upload ticket: the built-in AI has no file of its own and no shell, so the part addresses could not be used by anything on that surface. Reading, listing and cancelling an upload are on both surfaces.',
+  },
+  {
+    tool: 'exo_attachment_large_upload_complete',
+    reason:
+      'Joins the parts a script uploaded after `exo_attachment_large_upload_start` (issue #272). The built-in AI can never have sent any, so on its surface there is nothing to complete.',
+  },
+  {
     tool: 'exo_attachment_download_ticket',
     reason:
       "Hands out an address a script fetches one file from (issue #204). The built-in AI has no disk and no shell, so the address could not be used by anything on that surface. What it can do with a file, it does through tools: a picture through `exo_attachment_read_image`, a document's text through `exo_attachment_read_text`.",

@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-347 routes are reachable from at least one client; 208 from all three.
+352 routes are reachable from at least one client; 209 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -45,6 +45,7 @@ reorder routes shipped with no way to them in the browser.
 | `DELETE /api/entities/:x/pages/:x` | ✓ | ✓ | ✓ | `exo_entity_unlink_page` |
 | `DELETE /api/eval-cases/:x` | ✓ | · | ✓ | `exo_eval_case_delete` |
 | `DELETE /api/eval-runs/:x` | ✓ | · | ✓ | `exo_eval_run_delete` |
+| `DELETE /api/large-uploads/:x` | ✓ | ✓ | ✓ | `exo_attachment_large_upload_abort` |
 | `DELETE /api/me/api-tokens/:x` | ✓ | · | · | — |
 | `DELETE /api/me/calendars/:x` | ✓ | ✓ | ✓ | `exo_calendar_account_disconnect` |
 | `DELETE /api/me/connections/:x` | ✓ | · | · | — |
@@ -121,6 +122,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/eval-comparison` | ✓ | ✓ | ✓ | `exo_eval_compare` |
 | `GET /api/eval-runs/:x` | ✓ | ✓ | ✓ | `exo_eval_run_get` |
 | `GET /api/features` | ✓ | ✓ | ✓ | `exo_features` |
+| `GET /api/large-uploads/:x` | ✓ | ✓ | ✓ | `exo_attachment_large_upload_get` |
 | `GET /api/mcp/clients/:x` | ✓ | · | · | — |
 | `GET /api/me/api-tokens` | ✓ | · | · | — |
 | `GET /api/me/calendars` | ✓ | ✓ | ✓ | `exo_calendar_accounts` |
@@ -175,6 +177,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/workspaces/:x/eval-suites/:x` | · | ✓ | ✓ | `exo_eval_suite_export` |
 | `GET /api/workspaces/:x/inbox` | ✓ | ✓ | ✓ | `exo_inbox` |
 | `GET /api/workspaces/:x/invitations` | · | ✓ | ✓ | `exo_invitation_list` |
+| `GET /api/workspaces/:x/large-uploads` | · | ✓ | ✓ | `exo_attachment_large_upload_list` |
 | `GET /api/workspaces/:x/map` | ✓ | ✓ | ✓ | `exo_knowledge_map` |
 | `GET /api/workspaces/:x/mcp-servers` | ✓ | · | · | — |
 | `GET /api/workspaces/:x/members` | ✓ | ✓ | ✓ | `exo_workspace_members` |
@@ -303,6 +306,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/features/seen` | ✓ | · | · | — |
 | `POST /api/invitations/accept` | ✓ | · | · | — |
 | `POST /api/invitations/preview` | ✓ | · | · | — |
+| `POST /api/large-uploads/:x/complete` | ✓ | · | ✓ | `exo_attachment_large_upload_complete` |
 | `POST /api/me/api-tokens` | ✓ | · | · | — |
 | `POST /api/me/calendars` | ✓ | · | ✓ | `exo_calendar_account_connect` |
 | `POST /api/me/calendars/:x/sync` | ✓ | ✓ | ✓ | `exo_calendar_account_sync` |
@@ -339,7 +343,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/workflows/:x/validate` | · | ✓ | ✓ | `exo_workflow_validate` |
 | `POST /api/workspaces` | ✓ | · | · | — |
 | `POST /api/workspaces/:x/agent-profiles` | ✓ | · | ✓ | `exo_agent_profile_create` |
-| `POST /api/workspaces/:x/attachments` | ✓ | ✓ | ✓ | `exo_attachment_upload` |
+| `POST /api/workspaces/:x/attachments` | · | ✓ | ✓ | `exo_attachment_upload` |
 | `POST /api/workspaces/:x/attachments/from-url` | ✓ | ✓ | ✓ | `exo_attachment_embed_urls`, `exo_attachment_upload_url` |
 | `POST /api/workspaces/:x/attachments/upload-tickets` | · | · | ✓ | `exo_attachment_upload_ticket` |
 | `POST /api/workspaces/:x/attention` | · | ✓ | ✓ | `exo_attention_request`, `exo_chat_ask` |
@@ -355,6 +359,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/workspaces/:x/import/markdown` | ✓ | ✓ | ✓ | `exo_page_create` |
 | `POST /api/workspaces/:x/invitations` | · | ✓ | ✓ | `exo_invitation_create` |
 | `POST /api/workspaces/:x/invitations/:x/resend` | · | ✓ | ✓ | `exo_invitation_resend` |
+| `POST /api/workspaces/:x/large-uploads` | ✓ | · | ✓ | `exo_attachment_large_upload_start` |
 | `POST /api/workspaces/:x/mcp-servers` | ✓ | · | · | — |
 | `POST /api/workspaces/:x/mcp-servers/:x/check` | ✓ | · | · | — |
 | `POST /api/workspaces/:x/projects` | ✓ | ✓ | ✓ | `exo_project_create` |
@@ -374,7 +379,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-84 of them. Each is covered by a documented exemption; the reasons
+86 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -443,6 +448,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/features/seen`
 - `POST /api/invitations/accept`
 - `POST /api/invitations/preview`
+- `POST /api/large-uploads/:x/complete` (reachable from MCP)
 - `POST /api/me/api-tokens`
 - `POST /api/me/calendars` (reachable from MCP)
 - `POST /api/me/calendars/test` (reachable from MCP)
@@ -455,6 +461,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/workspaces/:x/agent-profiles` (reachable from MCP)
 - `POST /api/workspaces/:x/eval-cases` (reachable from MCP)
 - `POST /api/workspaces/:x/eval-runs` (reachable from MCP)
+- `POST /api/workspaces/:x/large-uploads` (reachable from MCP)
 - `POST /api/workspaces/:x/mcp-servers`
 - `POST /api/workspaces/:x/mcp-servers/:x/check`
 - `POST /api/workspaces/:x/search/answer` (reachable from MCP)
@@ -473,6 +480,8 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_ai_run_inspect` — mcp: Reads the timeline and context composition of an AI run. Same reason as `exo_ai_run_get`: the built-in AI is the thing being inspected.
 - `exo_ai_usage` — mcp: The deployment's AI cost ledger. Same reason again, and it is an administrator's report rather than a workspace capability.
 - `exo_attachment_download_ticket` — mcp: Hands out an address a script fetches one file from (issue #204). The built-in AI has no disk and no shell, so the address could not be used by anything on that surface. What it can do with a file, it does through tools: a picture through `exo_attachment_read_image`, a document's text through `exo_attachment_read_text`.
+- `exo_attachment_large_upload_complete` — mcp: Joins the parts a script uploaded after `exo_attachment_large_upload_start` (issue #272). The built-in AI can never have sent any, so on its surface there is nothing to complete.
+- `exo_attachment_large_upload_start` — mcp: Starts a large upload whose parts a script PUTs to signed addresses (issue #272). Same reason as the upload ticket: the built-in AI has no file of its own and no shell, so the part addresses could not be used by anything on that surface. Reading, listing and cancelling an upload are on both surfaces.
 - `exo_attachment_upload_ticket` — mcp: Hands out an address a script POSTs a local file to (ADR-064). The built-in AI runs in the worker with no files of its own and no shell to run a script in, so on that surface the address could not be used by anything. What it would upload, it can already write with `exo_attachment_upload`.
 - `exo_attachment_upload_ticket_get` — mcp: Reads the state of a ticket from `exo_attachment_upload_ticket`, and only the caller's own. Same reason: the built-in AI can never hold one.
 - `exo_calendar_account_connect` — mcp: A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.
@@ -505,4 +514,4 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 ---
 
-Counted against 58 documented route exemptions.
+Counted against 59 documented route exemptions.

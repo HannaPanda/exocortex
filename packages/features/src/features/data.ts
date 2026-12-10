@@ -217,6 +217,21 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
     tools: ['exo_attachment_upload_ticket', 'exo_attachment_upload_ticket_get'],
   }),
   defineFeature({
+    id: 'grosse-dateien-hochladen',
+    area: 'dateien',
+    since: '2026-12-10',
+    references: ['#272'],
+    ui: {},
+    tools: [
+      'exo_attachment_large_upload_start',
+      'exo_attachment_large_upload_get',
+      'exo_attachment_large_upload_list',
+      'exo_attachment_large_upload_complete',
+      'exo_attachment_large_upload_abort',
+    ],
+    settings: ['attachments.maxUploadBytes'],
+  }),
+  defineFeature({
     id: 'agenten-bilder-ansehen',
     area: 'dateien',
     since: '2026-10-14',
