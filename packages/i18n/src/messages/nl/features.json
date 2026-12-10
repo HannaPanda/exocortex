@@ -1959,5 +1959,15 @@
       "p2": "De keuze hoort bij je account en geldt op elk apparaat. Met Strg + K wissel je er ook tussen („Accentkleur: violet”). Agents lezen en stellen dit in via exo_me_preferences en exo_me_preferences_set, als accent (amber, red, violet of blue)."
     },
     "where": "Instellingen, Weergave. Ook in het opdrachtpalet."
+  },
+  "speicher-je-arbeitsbereich": {
+    "title": "Opslagruimte per werkruimte",
+    "summary": "Beheerders zien hoeveel ruimte elke werkruimte met zijn bestanden in beslag neemt, de grootste eerst, inclusief eigenaars. Dit vormt de basis om kosten te verdelen of een limiet per werkruimte in te stellen.",
+    "details": {
+      "p1": "Voor elke werkruimte vind je het aantal en de grootte van de bijbehorende bestanden, samen met de voorvertoningen die eXocortex voor grote afbeeldingen aanmaakt, en het gecombineerde totaal. Dit totaal is wat de werkruimte daadwerkelijk in de opslag inneemt.",
+      "p2": "Elk bestand dat niet is verwijderd telt mee, ook op pagina’s in de prullenbak, omdat deze bestanden nog steeds in de opslag staan. Een verwijderd bestand verdwijnt meteen uit de opslag en telt dan ook niet meer mee. Een grote upload die nog in delen wordt verstuurd, telt pas mee zodra deze voltooid is.",
+      "p3": "Agents met beheerdersrechten kunnen dezelfde cijfers via een tool uitlezen."
+    },
+    "where": "Beheer, Opslag."
   }
 }

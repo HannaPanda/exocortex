@@ -12,6 +12,7 @@
     "settings": "Settings",
     "models": "AI models",
     "usage": "Usage",
+    "storage": "Storage",
     "users": "Users",
     "agents": "Agents"
   },
@@ -374,5 +375,25 @@
     "previous": "Previous",
     "next": "Next",
     "pageOf": "Page {page, number} of {pages, number}"
+  },
+  "storage": {
+    "loading": "Loading storage usage…",
+    "loadFailed": "Could not load storage usage",
+    "total": "Total used",
+    "totalNote": "{files, plural, one {# file} other {# files}} using {filesSize}, plus {previews, plural, one {# preview image} other {# preview images}} using {previewsSize}",
+    "workspaceCount": "Workspaces",
+    "byWorkspace": "By workspace",
+    "explanation": "Every file that is not deleted is counted, including on pages in the trash, as it still resides in storage. eXocortex creates preview images for large images; they are listed separately because no one uploaded them, but they still take up space. A large chunked upload in progress only counts once it is complete.",
+    "caption": "Storage usage per workspace, largest first",
+    "workspace": "Workspace",
+    "files": "Files",
+    "previews": "Preview images",
+    "sum": "Total",
+    "owners": "Owners: {names}",
+    "noOwner": "Without owner",
+    "memory": "Memory",
+    "archived": "Archived",
+    "emptyTitle": "No workspaces yet",
+    "emptyDescription": "As soon as there is a workspace, you will see how much storage it uses here."
   }
 }

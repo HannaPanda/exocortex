@@ -23,6 +23,8 @@ import {
   opsNoticeListResponseSchema,
   type SettingsResponse,
   settingsResponseSchema,
+  type StorageUsageResponse,
+  storageUsageResponseSchema,
   type UpdateSettingsRequest,
   updateSettingsRequestSchema,
   type UpdateUserRoleRequest,
@@ -39,6 +41,7 @@ import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
 import { AdminService } from './admin.service';
 import { AiUsageService } from './ai-usage.service';
 import { OpsNoticesService } from './ops-notices.service';
+import { StorageUsageService } from './storage-usage.service';
 
 /**
  * Deployment-wide administration. `@AdminOnly()` on the class so no future
@@ -53,6 +56,7 @@ export class AdminController {
     private readonly admin: AdminService,
     private readonly aiUsage: AiUsageService,
     private readonly opsNotices: OpsNoticesService,
+    private readonly storageUsage: StorageUsageService,
   ) {}
 
   /**
@@ -91,6 +95,18 @@ export class AdminController {
     @Query(zodPipe(aiUsageQuerySchema)) query: AiUsageQuery,
   ): Promise<AiUsageResponse> {
     return this.aiUsage.usage(query);
+  }
+
+  /**
+   * The object storage each workspace occupies (issue #272, step 1b): files
+   * and previews, largest first. Its own route for the same reason as the
+   * usage report: an aggregate over every file, asked only when somebody
+   * opens the page.
+   */
+  @Get('storage')
+  @ApiOkResponse({ schema: openApiResponseSchema(storageUsageResponseSchema) })
+  async storage(): Promise<StorageUsageResponse> {
+    return this.storageUsage.usage();
   }
 
   @Get('settings')

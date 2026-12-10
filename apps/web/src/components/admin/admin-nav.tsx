@@ -12,12 +12,13 @@ const NAV_ITEMS = [
   { href: '/admin/einstellungen', labelKey: 'settings' },
   { href: '/admin/ki-modelle', labelKey: 'models' },
   { href: '/admin/nutzung', labelKey: 'usage' },
+  { href: '/admin/speicher', labelKey: 'storage' },
   { href: '/admin/nutzer', labelKey: 'users' },
   { href: '/admin/agenten', labelKey: 'agents' },
 ] as const;
 
 /**
- * Horizontal navigation between the six admin tabs.
+ * Horizontal navigation between the seven admin tabs.
  *
  * The active area used to be painted in `--accent-solid`, which is the *hover*
  * tint: pointing at one area and standing in it looked the same, so after a

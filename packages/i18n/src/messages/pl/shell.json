@@ -446,6 +446,10 @@
         "label": "Użycie AI i koszty",
         "keywords": "użycie koszty zużycie tokeny usage administracja"
       },
+      "adminStorage": {
+        "label": "Pamięć na obszar roboczy",
+        "keywords": "pamięć pliki załączniki rozmiar miejsce gigabajty storage bucket koszty administracja"
+      },
       "adminUsers": {
         "label": "Zarządzaj użytkownikami",
         "keywords": "użytkownicy użytkownik konta osoby user blokada administracja"

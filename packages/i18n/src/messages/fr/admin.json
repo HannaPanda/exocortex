@@ -12,6 +12,7 @@
     "settings": "Paramètres",
     "models": "Modèles IA",
     "usage": "Utilisation",
+    "storage": "Stockage",
     "users": "Utilisateurs",
     "agents": "Agents"
   },
@@ -374,5 +375,25 @@
     "previous": "Précédent",
     "next": "Suivant",
     "pageOf": "Page {page, number} sur {pages, number}"
+  },
+  "storage": {
+    "loading": "Chargement de l’espace utilisé…",
+    "loadFailed": "Impossible de charger l’espace utilisé",
+    "total": "Total occupé",
+    "totalNote": "{files, plural, one {# fichier} many {# de fichiers} other {# fichiers}} ({filesSize}), plus {previews, plural, one {# aperçu} many {# d’aperçus} other {# aperçus}} ({previewsSize})",
+    "workspaceCount": "Espaces de travail",
+    "byWorkspace": "Par espace de travail",
+    "explanation": "Chaque fichier non supprimé est comptabilisé, y compris sur les pages dans la corbeille, car il reste stocké. eXocortex génère des aperçus pour les grandes images ; ils sont listés séparément car personne ne les a téléversés, mais ils occupent de l’espace. Un téléversement volumineux en cours de transfert n’est pris en compte qu’une fois terminé.",
+    "caption": "Espace utilisé par espace de travail, du plus grand au plus petit",
+    "workspace": "Espace de travail",
+    "files": "Fichiers",
+    "previews": "Aperçus",
+    "sum": "Total",
+    "owners": "Propriétaires : {names}",
+    "noOwner": "Sans propriétaire",
+    "memory": "Mémoire",
+    "archived": "Archivé",
+    "emptyTitle": "Pas encore d’espace de travail",
+    "emptyDescription": "Dès qu’un espace de travail existera, l’espace qu’il occupe apparaîtra ici."
   }
 }

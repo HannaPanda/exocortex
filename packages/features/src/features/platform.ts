@@ -246,4 +246,13 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     ui: { path: '/admin' },
     tools: ['exo_ops_notices'],
   }),
+  defineFeature({
+    id: 'speicher-je-arbeitsbereich',
+    area: 'verwaltung',
+    since: '2026-12-10',
+    references: ['#272'],
+    ui: { path: '/admin/speicher' },
+    tools: ['exo_storage_usage'],
+    claims: { screens: ['/admin/speicher'] },
+  }),
 ];

@@ -146,7 +146,8 @@ architecture decision behind it, so the details are one search away.
   transclusion as the reference or as the text it shows
 - attachments in S3-compatible storage (MinIO locally; the deployment keeps
   them in an external bucket at Hetzner since issue #272, with the local MinIO
-  as the way back and every backup snapshot mirroring the bucket) with
+  as the way back and every backup snapshot mirroring the bucket; the
+  administration shows what each workspace stores, under Speicher) with
   magic-byte MIME verification,
   downscaled image previews, and text extraction from PDFs (Docling locally,
   with OCR for scans) and from twelve office formats -- Word, Excel,

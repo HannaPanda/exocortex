@@ -12,6 +12,7 @@
     "settings": "Configurações",
     "models": "Modelos de IA",
     "usage": "Uso",
+    "storage": "Armazenamento",
     "users": "Usuários",
     "agents": "Agentes"
   },
@@ -374,5 +375,25 @@
     "previous": "Anterior",
     "next": "Próxima",
     "pageOf": "Página {page, number} de {pages, number}"
+  },
+  "storage": {
+    "loading": "Carregando uso do armazenamento…",
+    "loadFailed": "Não foi possível carregar o uso do armazenamento",
+    "total": "Total ocupado",
+    "totalNote": "{files, plural, one {# arquivo} many {# arquivos} other {# arquivos}} com {filesSize}, além de {previews, plural, one {# miniatura} many {# miniaturas} other {# miniaturas}} com {previewsSize}",
+    "workspaceCount": "Espaços de trabalho",
+    "byWorkspace": "Por espaço de trabalho",
+    "explanation": "Conta-se cada arquivo que não foi excluído, inclusive em páginas na lixeira, pois ele ainda permanece no armazenamento. O eXocortex gera miniaturas para imagens grandes; elas são listadas separadamente porque ninguém fez upload delas, mas ainda assim ocupam espaço. Um upload grande que ainda esteja sendo enviado em partes só conta após ser concluído.",
+    "caption": "Uso de armazenamento por espaço de trabalho, do maior para o menor",
+    "workspace": "Espaço de trabalho",
+    "files": "Arquivos",
+    "previews": "Miniaturas",
+    "sum": "Total",
+    "owners": "Proprietários: {names}",
+    "noOwner": "Sem proprietário",
+    "memory": "Memória",
+    "archived": "Arquivado",
+    "emptyTitle": "Nenhum espaço de trabalho ainda",
+    "emptyDescription": "Assim que houver um espaço de trabalho, você verá aqui quanto espaço ele ocupa."
   }
 }

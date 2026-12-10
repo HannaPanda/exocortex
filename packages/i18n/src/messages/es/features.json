@@ -1959,5 +1959,15 @@
       "p2": "La elección está vinculada a tu cuenta y se aplica en cualquier dispositivo. También puedes cambiarla con Strg + K („Color de acento: Violeta“). Los agentes la leen y configuran mediante exo_me_preferences y exo_me_preferences_set, como accent (amber, red, violet o blue)."
     },
     "where": "Ajustes, Apariencia. También en la paleta de comandos."
+  },
+  "speicher-je-arbeitsbereich": {
+    "title": "Almacenamiento por espacio de trabajo",
+    "summary": "Quienes administran pueden ver cuánto espacio ocupa cada espacio de trabajo con sus archivos en el almacenamiento, de mayor a menor, junto con sus propietarios. Es la base para repartir costes o definir un límite por espacio de trabajo.",
+    "details": {
+      "p1": "Para cada espacio de trabajo se muestra la cantidad y el tamaño de sus archivos, además de las miniaturas que eXocortex crea para las imágenes grandes, y la suma de ambos. Esa suma es lo que el espacio de trabajo ocupa realmente en el almacenamiento.",
+      "p2": "Se cuenta cada archivo que no esté eliminado, incluso en páginas de la papelera, ya que sus archivos siguen en el almacenamiento. Un archivo eliminado desaparece de inmediato del almacenamiento y, por tanto, del recuento. Una subida grande que aún esté transfiriéndose por partes solo se contabiliza una vez completada.",
+      "p3": "Los agentes con permisos de administración leen las mismas cifras a través de una herramienta."
+    },
+    "where": "Administración, Almacenamiento."
   }
 }

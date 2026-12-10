@@ -4,6 +4,7 @@ import {
   BotIcon,
   ChartColumnIcon,
   CpuIcon,
+  HardDriveIcon,
   type LucideIcon,
   Settings2Icon,
   ShieldIcon,
@@ -19,7 +20,14 @@ import { SETTING_GROUPS, useSettingGroupLabel } from '@/components/settings/sett
 
 interface AdminPage {
   /** The place's name under `shell.paletteCommands.navigation`, one name for both. */
-  key: 'admin' | 'adminSettings' | 'adminModels' | 'adminUsage' | 'adminUsers' | 'adminAgents';
+  key:
+    | 'admin'
+    | 'adminSettings'
+    | 'adminModels'
+    | 'adminUsage'
+    | 'adminStorage'
+    | 'adminUsers'
+    | 'adminAgents';
   href: string;
   icon: LucideIcon;
 }
@@ -29,6 +37,7 @@ const ADMIN_PAGES: readonly AdminPage[] = [
   { key: 'adminSettings', href: '/admin/einstellungen', icon: Settings2Icon },
   { key: 'adminModels', href: '/admin/ki-modelle', icon: CpuIcon },
   { key: 'adminUsage', href: '/admin/nutzung', icon: ChartColumnIcon },
+  { key: 'adminStorage', href: '/admin/speicher', icon: HardDriveIcon },
   { key: 'adminUsers', href: '/admin/nutzer', icon: UsersIcon },
   { key: 'adminAgents', href: '/admin/agenten', icon: BotIcon },
 ];

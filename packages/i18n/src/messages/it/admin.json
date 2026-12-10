@@ -12,6 +12,7 @@
     "settings": "Impostazioni",
     "models": "Modelli IA",
     "usage": "Utilizzo",
+    "storage": "Spazio di archiviazione",
     "users": "Utenti",
     "agents": "Agenti"
   },
@@ -374,5 +375,25 @@
     "previous": "Indietro",
     "next": "Avanti",
     "pageOf": "Pagina {page, number} di {pages, number}"
+  },
+  "storage": {
+    "loading": "Caricamento dello spazio utilizzato in corso…",
+    "loadFailed": "Impossibile caricare lo spazio utilizzato",
+    "total": "Totale occupato",
+    "totalNote": "{files, plural, one {# file} many {# file} other {# file}} con {filesSize}, più {previews, plural, one {# anteprima} many {# anteprime} other {# anteprime}} con {previewsSize}",
+    "workspaceCount": "Aree di lavoro",
+    "byWorkspace": "Per area di lavoro",
+    "explanation": "Viene conteggiato ogni file non eliminato, anche nelle pagine nel cestino, poiché occupa ancora spazio. eXocortex crea anteprime per le immagini grandi; sono indicate separatamente perché non sono state caricate da nessuno, ma occupano comunque spazio. Un caricamento di grandi dimensioni ancora parziale verrà conteggiato solo al termine.",
+    "caption": "Spazio utilizzato per area di lavoro, dal più grande al più piccolo",
+    "workspace": "Area di lavoro",
+    "files": "File",
+    "previews": "Anteprime",
+    "sum": "Totale",
+    "owners": "Proprietari: {names}",
+    "noOwner": "Senza proprietario",
+    "memory": "Memoria",
+    "archived": "Archiviata",
+    "emptyTitle": "Nessuna area di lavoro",
+    "emptyDescription": "Non appena ci sarà un’area di lavoro, vedrai qui quanto spazio occupa."
   }
 }

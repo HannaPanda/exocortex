@@ -12,6 +12,7 @@
     "settings": "Ustawienia",
     "models": "Modele AI",
     "usage": "Użycie",
+    "storage": "Pamięć masowa",
     "users": "Użytkownicy",
     "agents": "Agenci"
   },
@@ -374,5 +375,25 @@
     "previous": "Wstecz",
     "next": "Dalej",
     "pageOf": "Strona {page, number} z {pages, number}"
+  },
+  "storage": {
+    "loading": "Ładowanie użycia pamięci masowej…",
+    "loadFailed": "Nie udało się załadować użycia pamięci masowej",
+    "total": "Łącznie zajęte",
+    "totalNote": "{files, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}} o rozmiarze {filesSize}, dodatkowo {previews, plural, one {# podgląd} few {# podglądy} many {# podglądów} other {# podglądu}} o rozmiarze {previewsSize}",
+    "workspaceCount": "Obszary robocze",
+    "byWorkspace": "Według obszaru roboczego",
+    "explanation": "Liczony jest każdy plik, który nie został usunięty – także na stronach w koszu, ponieważ nadal znajduje się w pamięci masowej. Podglądy są tworzone przez eXocortex dla dużych obrazów; są wymienione osobno, bo nikt ich nie przesłał, ale zajmują miejsce. Duży przesyłany plik, który jest jeszcze w trakcie wysyłania w częściach, zostanie policzony dopiero po zakończeniu.",
+    "caption": "Użycie pamięci masowej według obszaru roboczego, od największego",
+    "workspace": "Obszar roboczy",
+    "files": "Pliki",
+    "previews": "Podglądy",
+    "sum": "Suma",
+    "owners": "Właściciele: {names}",
+    "noOwner": "Bez właściciela",
+    "memory": "Pamięć",
+    "archived": "Zarchiwizowane",
+    "emptyTitle": "Brak obszarów roboczych",
+    "emptyDescription": "Gdy tylko pojawi się obszar roboczy, tutaj zobaczysz, ile miejsca zajmuje."
   }
 }

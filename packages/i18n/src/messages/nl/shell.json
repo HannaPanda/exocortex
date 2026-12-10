@@ -446,6 +446,10 @@
         "label": "AI-gebruik en kosten",
         "keywords": "gebruik kosten verbruik tokens usage beheer"
       },
+      "adminStorage": {
+        "label": "Opslag per werkruimte",
+        "keywords": "opslag bestanden bijlagen grootte ruimte gigabyte storage bucket kosten beheer"
+      },
       "adminUsers": {
         "label": "Gebruikers beheren",
         "keywords": "gebruikers accounts personen user blokkeren beheer"

@@ -224,6 +224,49 @@ export const aiUsageResponseSchema = z.object({
 export type AiUsageResponse = z.infer<typeof aiUsageResponseSchema>;
 
 /**
+ * How much of the object storage each workspace takes (issue #272, step 1b).
+ *
+ * Counted from the `attachment` rows that are still alive (`deletedAt` null),
+ * because those are exactly the objects in the bucket: deleting a file removes
+ * its objects at once. A file on a page in the trash still counts, its object
+ * is still stored. Previews (the downscaled copy of an image) are objects of
+ * their own and are counted beside the files rather than inside them, so the
+ * file figure stays the sum of what people uploaded and the total is what the
+ * storage bills. A large upload still in parts is not counted: it has no row
+ * until it is complete.
+ */
+export const storageUsageFiguresSchema = z.object({
+  count: z.number().int().nonnegative(),
+  bytes: z.number().nonnegative(),
+});
+export type StorageUsageFigures = z.infer<typeof storageUsageFiguresSchema>;
+
+export const storageUsageWorkspaceSchema = z.object({
+  workspaceId: idSchema,
+  name: z.string(),
+  isMemory: z.boolean(),
+  archived: z.boolean(),
+  /** The workspace's owners, who a share of the cost would go to (#262). */
+  owners: z.array(z.object({ userId: idSchema, name: z.string() })),
+  files: storageUsageFiguresSchema,
+  previews: storageUsageFiguresSchema,
+  /** Files plus previews: what this workspace occupies in the bucket. */
+  totalBytes: z.number().nonnegative(),
+});
+export type StorageUsageWorkspace = z.infer<typeof storageUsageWorkspaceSchema>;
+
+export const storageUsageResponseSchema = z.object({
+  /** Every workspace, largest first; one without files is listed with zeros. */
+  workspaces: z.array(storageUsageWorkspaceSchema),
+  total: z.object({
+    files: storageUsageFiguresSchema,
+    previews: storageUsageFiguresSchema,
+    totalBytes: z.number().nonnegative(),
+  }),
+});
+export type StorageUsageResponse = z.infer<typeof storageUsageResponseSchema>;
+
+/**
  * What an API token is allowed to do. A token is a credential handed to a
  * machine, so it should be able to carry less authority than the person who
  * issued it -- otherwise every leaked token is a full account takeover.

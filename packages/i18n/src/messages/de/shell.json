@@ -446,6 +446,10 @@
         "label": "KI-Nutzung und Kosten",
         "keywords": "nutzung kosten verbrauch tokens usage verwaltung"
       },
+      "adminStorage": {
+        "label": "Speicher je Arbeitsbereich",
+        "keywords": "speicher dateien anhänge größe platz gigabyte storage bucket kosten verwaltung"
+      },
       "adminUsers": {
         "label": "Nutzer verwalten",
         "keywords": "nutzer benutzer konten personen user sperren verwaltung"

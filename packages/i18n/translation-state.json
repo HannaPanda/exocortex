@@ -1576,6 +1576,10 @@
       "source": "f5750a5d7231e1f7",
       "output": "74a883a037bc227f"
     },
+    "admin.nav.storage": {
+      "source": "4a6d2dcf3b9c9962",
+      "output": "a69c4dece144a46e"
+    },
     "admin.nav.usage": {
       "source": "1b4364056584c0b8",
       "output": "8d59829c1e15afe1"
@@ -1683,6 +1687,78 @@
     "admin.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
       "output": "acaf32badba19da6"
+    },
+    "admin.storage.archived": {
+      "source": "e28232fa256a85d5",
+      "output": "bdb86505f8062d15"
+    },
+    "admin.storage.byWorkspace": {
+      "source": "84dc5c802cce07b0",
+      "output": "f07d3e22194abae2"
+    },
+    "admin.storage.caption": {
+      "source": "1a5d5559b4ddfff9",
+      "output": "7548d958280c3d36"
+    },
+    "admin.storage.emptyDescription": {
+      "source": "dd77acb1531530be",
+      "output": "307c11058ee3cdff"
+    },
+    "admin.storage.emptyTitle": {
+      "source": "4b8ba762d5572bd8",
+      "output": "97d0b1171f3eefcd"
+    },
+    "admin.storage.explanation": {
+      "source": "7bd7dfd03e0acb43",
+      "output": "77a04c4e5da1f69f"
+    },
+    "admin.storage.files": {
+      "source": "09cce161bf4c3e55",
+      "output": "abc7e9892806b047"
+    },
+    "admin.storage.loadFailed": {
+      "source": "29302ae990d52c7b",
+      "output": "e8a8241a1064b36b"
+    },
+    "admin.storage.loading": {
+      "source": "0ebf4cb29d419898",
+      "output": "55a06bcd403acac7"
+    },
+    "admin.storage.memory": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "c3963aedaac6c83c"
+    },
+    "admin.storage.noOwner": {
+      "source": "764a0ea2b506b85c",
+      "output": "e1754e39110fad36"
+    },
+    "admin.storage.owners": {
+      "source": "c385d6791678f8ff",
+      "output": "e4d8944a9bbec6b0"
+    },
+    "admin.storage.previews": {
+      "source": "97208b35eba53305",
+      "output": "a1cdf1babe49f649"
+    },
+    "admin.storage.sum": {
+      "source": "b2616c8db04a5e49",
+      "output": "c9b3c38247f744e1"
+    },
+    "admin.storage.total": {
+      "source": "94b5cc63a947a93d",
+      "output": "16389b1684c3cc2b"
+    },
+    "admin.storage.totalNote": {
+      "source": "8f370b4cb267c285",
+      "output": "c2f3312dacd351af"
+    },
+    "admin.storage.workspace": {
+      "source": "6a85b5763fef3b14",
+      "output": "87bb59ba2f92f2a5"
+    },
+    "admin.storage.workspaceCount": {
+      "source": "dfa7855658454e0a",
+      "output": "1377264ba3b0a717"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -17716,6 +17792,30 @@
       "source": "dc9935e3011f7f4c",
       "output": "d4c9626a12b8122f"
     },
+    "features.speicher-je-arbeitsbereich.details.p1": {
+      "source": "9e58959897ce5b12",
+      "output": "672150ba8ee11ae0"
+    },
+    "features.speicher-je-arbeitsbereich.details.p2": {
+      "source": "e06d20baef19032c",
+      "output": "1572a3da0a860576"
+    },
+    "features.speicher-je-arbeitsbereich.details.p3": {
+      "source": "269b0fee8c99ad98",
+      "output": "d066472b0838904e"
+    },
+    "features.speicher-je-arbeitsbereich.summary": {
+      "source": "f9950cefc933606c",
+      "output": "6964bc25b5857fde"
+    },
+    "features.speicher-je-arbeitsbereich.title": {
+      "source": "61c07c4cc0eb271d",
+      "output": "6c366873dde0a37d"
+    },
+    "features.speicher-je-arbeitsbereich.where": {
+      "source": "d3fddbb9df809d1e",
+      "output": "e7febfb583844f37"
+    },
     "features.sprache-waehlen.details.p1": {
       "source": "81753afc7bb035de",
       "output": "a1e8dcd0e605b0e2"
@@ -26304,6 +26404,14 @@
       "source": "f8095dbc610c2aa1",
       "output": "27184e6d6736d050"
     },
+    "shell.paletteCommands.navigation.adminStorage.keywords": {
+      "source": "2256821a3915f353",
+      "output": "67a1796892d2c55a"
+    },
+    "shell.paletteCommands.navigation.adminStorage.label": {
+      "source": "61c07c4cc0eb271d",
+      "output": "6c366873dde0a37d"
+    },
     "shell.paletteCommands.navigation.adminUsage.keywords": {
       "source": "24b051b1413cdaa7",
       "output": "628328f223f7d07c"
@@ -32222,6 +32330,10 @@
       "source": "f5750a5d7231e1f7",
       "output": "4f2debbbf4fab6c9"
     },
+    "admin.nav.storage": {
+      "source": "4a6d2dcf3b9c9962",
+      "output": "43e23bd36cc605b5"
+    },
     "admin.nav.usage": {
       "source": "1b4364056584c0b8",
       "output": "da8920821e236009"
@@ -32329,6 +32441,78 @@
     "admin.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
       "output": "ae988cd7b1d4a050"
+    },
+    "admin.storage.archived": {
+      "source": "e28232fa256a85d5",
+      "output": "eac5386d4211a8c5"
+    },
+    "admin.storage.byWorkspace": {
+      "source": "84dc5c802cce07b0",
+      "output": "8181e72ff78870b7"
+    },
+    "admin.storage.caption": {
+      "source": "1a5d5559b4ddfff9",
+      "output": "d26b6580f1d99dba"
+    },
+    "admin.storage.emptyDescription": {
+      "source": "dd77acb1531530be",
+      "output": "4d46c9e577e768f7"
+    },
+    "admin.storage.emptyTitle": {
+      "source": "4b8ba762d5572bd8",
+      "output": "ef183e1ae0161661"
+    },
+    "admin.storage.explanation": {
+      "source": "7bd7dfd03e0acb43",
+      "output": "f4aa6169689161cb"
+    },
+    "admin.storage.files": {
+      "source": "09cce161bf4c3e55",
+      "output": "f7b3eac1cf97193d"
+    },
+    "admin.storage.loadFailed": {
+      "source": "29302ae990d52c7b",
+      "output": "13fb412f0537dd4a"
+    },
+    "admin.storage.loading": {
+      "source": "0ebf4cb29d419898",
+      "output": "a68f388bfa87cec2"
+    },
+    "admin.storage.memory": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "0316333303fcb29d"
+    },
+    "admin.storage.noOwner": {
+      "source": "764a0ea2b506b85c",
+      "output": "2cff4844cd947180"
+    },
+    "admin.storage.owners": {
+      "source": "c385d6791678f8ff",
+      "output": "325f67402088b7dc"
+    },
+    "admin.storage.previews": {
+      "source": "97208b35eba53305",
+      "output": "c8dcdbad0ffea4ed"
+    },
+    "admin.storage.sum": {
+      "source": "b2616c8db04a5e49",
+      "output": "c9b3c38247f744e1"
+    },
+    "admin.storage.total": {
+      "source": "94b5cc63a947a93d",
+      "output": "e3821765597a9989"
+    },
+    "admin.storage.totalNote": {
+      "source": "8f370b4cb267c285",
+      "output": "fc8a638d2c5441b0"
+    },
+    "admin.storage.workspace": {
+      "source": "6a85b5763fef3b14",
+      "output": "b326fc96874e1a06"
+    },
+    "admin.storage.workspaceCount": {
+      "source": "dfa7855658454e0a",
+      "output": "a9021aef6d3302ed"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -48362,6 +48546,30 @@
       "source": "dc9935e3011f7f4c",
       "output": "64c58733330b8212"
     },
+    "features.speicher-je-arbeitsbereich.details.p1": {
+      "source": "9e58959897ce5b12",
+      "output": "06647b00208394ed"
+    },
+    "features.speicher-je-arbeitsbereich.details.p2": {
+      "source": "e06d20baef19032c",
+      "output": "05a6ebef1394400d"
+    },
+    "features.speicher-je-arbeitsbereich.details.p3": {
+      "source": "269b0fee8c99ad98",
+      "output": "2a496eca14cbd456"
+    },
+    "features.speicher-je-arbeitsbereich.summary": {
+      "source": "f9950cefc933606c",
+      "output": "be8bae43c038472c"
+    },
+    "features.speicher-je-arbeitsbereich.title": {
+      "source": "61c07c4cc0eb271d",
+      "output": "4aab82bf9d2b7a99"
+    },
+    "features.speicher-je-arbeitsbereich.where": {
+      "source": "d3fddbb9df809d1e",
+      "output": "e37bf7f86b38648d"
+    },
     "features.sprache-waehlen.details.p1": {
       "source": "81753afc7bb035de",
       "output": "08b37af778a17c16"
@@ -56950,6 +57158,14 @@
       "source": "f8095dbc610c2aa1",
       "output": "65b75bdb428333c9"
     },
+    "shell.paletteCommands.navigation.adminStorage.keywords": {
+      "source": "2256821a3915f353",
+      "output": "45a750f827811e10"
+    },
+    "shell.paletteCommands.navigation.adminStorage.label": {
+      "source": "61c07c4cc0eb271d",
+      "output": "4aab82bf9d2b7a99"
+    },
     "shell.paletteCommands.navigation.adminUsage.keywords": {
       "source": "24b051b1413cdaa7",
       "output": "771c1b9205e333f1"
@@ -62868,6 +63084,10 @@
       "source": "f5750a5d7231e1f7",
       "output": "01923df7a446c42f"
     },
+    "admin.nav.storage": {
+      "source": "4a6d2dcf3b9c9962",
+      "output": "81aa8a07b2173cc7"
+    },
     "admin.nav.usage": {
       "source": "1b4364056584c0b8",
       "output": "9af799d8b3449c56"
@@ -62975,6 +63195,78 @@
     "admin.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
       "output": "f7fe9161536cc3a9"
+    },
+    "admin.storage.archived": {
+      "source": "e28232fa256a85d5",
+      "output": "19dd6581594dd8ad"
+    },
+    "admin.storage.byWorkspace": {
+      "source": "84dc5c802cce07b0",
+      "output": "6693e9e6bffe2a5d"
+    },
+    "admin.storage.caption": {
+      "source": "1a5d5559b4ddfff9",
+      "output": "03903896b9088648"
+    },
+    "admin.storage.emptyDescription": {
+      "source": "dd77acb1531530be",
+      "output": "4dac823ad8c56c4d"
+    },
+    "admin.storage.emptyTitle": {
+      "source": "4b8ba762d5572bd8",
+      "output": "9960362935b3f438"
+    },
+    "admin.storage.explanation": {
+      "source": "7bd7dfd03e0acb43",
+      "output": "1ebd3d83a4289647"
+    },
+    "admin.storage.files": {
+      "source": "09cce161bf4c3e55",
+      "output": "c7c15a8a6469a3b8"
+    },
+    "admin.storage.loadFailed": {
+      "source": "29302ae990d52c7b",
+      "output": "f616c1966d634143"
+    },
+    "admin.storage.loading": {
+      "source": "0ebf4cb29d419898",
+      "output": "6a96682b0f80ae05"
+    },
+    "admin.storage.memory": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "90c30abceeb2f8fe"
+    },
+    "admin.storage.noOwner": {
+      "source": "764a0ea2b506b85c",
+      "output": "1da7a82bde08c8a6"
+    },
+    "admin.storage.owners": {
+      "source": "c385d6791678f8ff",
+      "output": "7e5dd1b02a92daee"
+    },
+    "admin.storage.previews": {
+      "source": "97208b35eba53305",
+      "output": "78d95b248d180ce9"
+    },
+    "admin.storage.sum": {
+      "source": "b2616c8db04a5e49",
+      "output": "c9b3c38247f744e1"
+    },
+    "admin.storage.total": {
+      "source": "94b5cc63a947a93d",
+      "output": "7cd39d391cb2457a"
+    },
+    "admin.storage.totalNote": {
+      "source": "8f370b4cb267c285",
+      "output": "a613109afc3e9893"
+    },
+    "admin.storage.workspace": {
+      "source": "6a85b5763fef3b14",
+      "output": "3f680c5fc8ca2079"
+    },
+    "admin.storage.workspaceCount": {
+      "source": "dfa7855658454e0a",
+      "output": "1516c169f64eb5ae"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -79008,6 +79300,30 @@
       "source": "dc9935e3011f7f4c",
       "output": "2716ce12ef7f850a"
     },
+    "features.speicher-je-arbeitsbereich.details.p1": {
+      "source": "9e58959897ce5b12",
+      "output": "062aca5d0ff0694a"
+    },
+    "features.speicher-je-arbeitsbereich.details.p2": {
+      "source": "e06d20baef19032c",
+      "output": "7a2645af7a9be51d"
+    },
+    "features.speicher-je-arbeitsbereich.details.p3": {
+      "source": "269b0fee8c99ad98",
+      "output": "f8d46f659b18b025"
+    },
+    "features.speicher-je-arbeitsbereich.summary": {
+      "source": "f9950cefc933606c",
+      "output": "097871d9c97d1631"
+    },
+    "features.speicher-je-arbeitsbereich.title": {
+      "source": "61c07c4cc0eb271d",
+      "output": "6cbc7b5aa3694e08"
+    },
+    "features.speicher-je-arbeitsbereich.where": {
+      "source": "d3fddbb9df809d1e",
+      "output": "7ac739c3ddf1baf4"
+    },
     "features.sprache-waehlen.details.p1": {
       "source": "81753afc7bb035de",
       "output": "10c5f7836ba10c8c"
@@ -87596,6 +87912,14 @@
       "source": "f8095dbc610c2aa1",
       "output": "26db359861aedd26"
     },
+    "shell.paletteCommands.navigation.adminStorage.keywords": {
+      "source": "2256821a3915f353",
+      "output": "4a16d5b3ebeae08a"
+    },
+    "shell.paletteCommands.navigation.adminStorage.label": {
+      "source": "61c07c4cc0eb271d",
+      "output": "6cbc7b5aa3694e08"
+    },
     "shell.paletteCommands.navigation.adminUsage.keywords": {
       "source": "24b051b1413cdaa7",
       "output": "0f907534295ddf9a"
@@ -93514,6 +93838,10 @@
       "source": "f5750a5d7231e1f7",
       "output": "7b855ce7525ebc18"
     },
+    "admin.nav.storage": {
+      "source": "4a6d2dcf3b9c9962",
+      "output": "db4b7a906205a77f"
+    },
     "admin.nav.usage": {
       "source": "1b4364056584c0b8",
       "output": "f8377a2554faa62f"
@@ -93621,6 +93949,78 @@
     "admin.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
       "output": "85582ae7fffe4177"
+    },
+    "admin.storage.archived": {
+      "source": "e28232fa256a85d5",
+      "output": "c9808f624c970e9d"
+    },
+    "admin.storage.byWorkspace": {
+      "source": "84dc5c802cce07b0",
+      "output": "8bd370422a0970ae"
+    },
+    "admin.storage.caption": {
+      "source": "1a5d5559b4ddfff9",
+      "output": "d21dd07ce22e34ec"
+    },
+    "admin.storage.emptyDescription": {
+      "source": "dd77acb1531530be",
+      "output": "7c65fa5a147d6734"
+    },
+    "admin.storage.emptyTitle": {
+      "source": "4b8ba762d5572bd8",
+      "output": "40ac2fd2ab40f7fa"
+    },
+    "admin.storage.explanation": {
+      "source": "7bd7dfd03e0acb43",
+      "output": "d771d1f663f2a6ae"
+    },
+    "admin.storage.files": {
+      "source": "09cce161bf4c3e55",
+      "output": "50009ce1da4d15e1"
+    },
+    "admin.storage.loadFailed": {
+      "source": "29302ae990d52c7b",
+      "output": "dcb6ba819aac78ad"
+    },
+    "admin.storage.loading": {
+      "source": "0ebf4cb29d419898",
+      "output": "33264cc2fe860f4d"
+    },
+    "admin.storage.memory": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "0316333303fcb29d"
+    },
+    "admin.storage.noOwner": {
+      "source": "764a0ea2b506b85c",
+      "output": "fa35080d70c7ba44"
+    },
+    "admin.storage.owners": {
+      "source": "c385d6791678f8ff",
+      "output": "3c7cb548c38aa1c8"
+    },
+    "admin.storage.previews": {
+      "source": "97208b35eba53305",
+      "output": "8652fd24ba73b6d2"
+    },
+    "admin.storage.sum": {
+      "source": "b2616c8db04a5e49",
+      "output": "bc9f6c9f0e270744"
+    },
+    "admin.storage.total": {
+      "source": "94b5cc63a947a93d",
+      "output": "6464bd7d1ddd420f"
+    },
+    "admin.storage.totalNote": {
+      "source": "8f370b4cb267c285",
+      "output": "5b5a339934dce7c1"
+    },
+    "admin.storage.workspace": {
+      "source": "6a85b5763fef3b14",
+      "output": "026d43ca59eae536"
+    },
+    "admin.storage.workspaceCount": {
+      "source": "dfa7855658454e0a",
+      "output": "1ceaf3dacd3bb59a"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -109654,6 +110054,30 @@
       "source": "dc9935e3011f7f4c",
       "output": "8d5c8ae7a7d82d8d"
     },
+    "features.speicher-je-arbeitsbereich.details.p1": {
+      "source": "9e58959897ce5b12",
+      "output": "3df7d700711feefa"
+    },
+    "features.speicher-je-arbeitsbereich.details.p2": {
+      "source": "e06d20baef19032c",
+      "output": "746881a8c7954859"
+    },
+    "features.speicher-je-arbeitsbereich.details.p3": {
+      "source": "269b0fee8c99ad98",
+      "output": "71f9192384eb4083"
+    },
+    "features.speicher-je-arbeitsbereich.summary": {
+      "source": "f9950cefc933606c",
+      "output": "135d7eeb2a625c39"
+    },
+    "features.speicher-je-arbeitsbereich.title": {
+      "source": "61c07c4cc0eb271d",
+      "output": "32cd8e46356a2a2f"
+    },
+    "features.speicher-je-arbeitsbereich.where": {
+      "source": "d3fddbb9df809d1e",
+      "output": "1debf209ffe7110e"
+    },
     "features.sprache-waehlen.details.p1": {
       "source": "81753afc7bb035de",
       "output": "03d14ff8fd1426d8"
@@ -118242,6 +118666,14 @@
       "source": "f8095dbc610c2aa1",
       "output": "414e8cde57264867"
     },
+    "shell.paletteCommands.navigation.adminStorage.keywords": {
+      "source": "2256821a3915f353",
+      "output": "6fc695455fbf46f2"
+    },
+    "shell.paletteCommands.navigation.adminStorage.label": {
+      "source": "61c07c4cc0eb271d",
+      "output": "be9c41ddf7b74abb"
+    },
     "shell.paletteCommands.navigation.adminUsage.keywords": {
       "source": "24b051b1413cdaa7",
       "output": "25aa8f02208d84f4"
@@ -124160,6 +124592,10 @@
       "source": "f5750a5d7231e1f7",
       "output": "2701873dad7cb276"
     },
+    "admin.nav.storage": {
+      "source": "4a6d2dcf3b9c9962",
+      "output": "1ac73435fefa115d"
+    },
     "admin.nav.usage": {
       "source": "1b4364056584c0b8",
       "output": "86fa6efef227625a"
@@ -124267,6 +124703,78 @@
     "admin.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
       "output": "2e7052349ca7ffc9"
+    },
+    "admin.storage.archived": {
+      "source": "e28232fa256a85d5",
+      "output": "68a7ad35b6411269"
+    },
+    "admin.storage.byWorkspace": {
+      "source": "84dc5c802cce07b0",
+      "output": "e9cc5f3eefdb96ac"
+    },
+    "admin.storage.caption": {
+      "source": "1a5d5559b4ddfff9",
+      "output": "7b34b01415db0d57"
+    },
+    "admin.storage.emptyDescription": {
+      "source": "dd77acb1531530be",
+      "output": "42747f03a7cb306d"
+    },
+    "admin.storage.emptyTitle": {
+      "source": "4b8ba762d5572bd8",
+      "output": "a21f13d223cc6577"
+    },
+    "admin.storage.explanation": {
+      "source": "7bd7dfd03e0acb43",
+      "output": "b6cdfed07abef383"
+    },
+    "admin.storage.files": {
+      "source": "09cce161bf4c3e55",
+      "output": "6067a9a877375a28"
+    },
+    "admin.storage.loadFailed": {
+      "source": "29302ae990d52c7b",
+      "output": "79a5e5b6414ef350"
+    },
+    "admin.storage.loading": {
+      "source": "0ebf4cb29d419898",
+      "output": "86fb0a716fe91269"
+    },
+    "admin.storage.memory": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "db01404e10cee67f"
+    },
+    "admin.storage.noOwner": {
+      "source": "764a0ea2b506b85c",
+      "output": "af63c26984cc9a09"
+    },
+    "admin.storage.owners": {
+      "source": "c385d6791678f8ff",
+      "output": "0abc2747645813e7"
+    },
+    "admin.storage.previews": {
+      "source": "97208b35eba53305",
+      "output": "4b5a6bc28b03c329"
+    },
+    "admin.storage.sum": {
+      "source": "b2616c8db04a5e49",
+      "output": "127fcc31cd61b1ac"
+    },
+    "admin.storage.total": {
+      "source": "94b5cc63a947a93d",
+      "output": "4bd9418b96b469fa"
+    },
+    "admin.storage.totalNote": {
+      "source": "8f370b4cb267c285",
+      "output": "fc080e327e141c66"
+    },
+    "admin.storage.workspace": {
+      "source": "6a85b5763fef3b14",
+      "output": "86545a62dcbb4a9e"
+    },
+    "admin.storage.workspaceCount": {
+      "source": "dfa7855658454e0a",
+      "output": "d1942cc0e36ea0a0"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -140300,6 +140808,30 @@
       "source": "dc9935e3011f7f4c",
       "output": "b6f3b40379d86f56"
     },
+    "features.speicher-je-arbeitsbereich.details.p1": {
+      "source": "9e58959897ce5b12",
+      "output": "ac8391ee2da55f8d"
+    },
+    "features.speicher-je-arbeitsbereich.details.p2": {
+      "source": "e06d20baef19032c",
+      "output": "065e52e5aa0713db"
+    },
+    "features.speicher-je-arbeitsbereich.details.p3": {
+      "source": "269b0fee8c99ad98",
+      "output": "8a6ef321e693b55c"
+    },
+    "features.speicher-je-arbeitsbereich.summary": {
+      "source": "f9950cefc933606c",
+      "output": "11be33e774989297"
+    },
+    "features.speicher-je-arbeitsbereich.title": {
+      "source": "61c07c4cc0eb271d",
+      "output": "012d8e8daa7951bc"
+    },
+    "features.speicher-je-arbeitsbereich.where": {
+      "source": "d3fddbb9df809d1e",
+      "output": "fedefb8f89d99c83"
+    },
     "features.sprache-waehlen.details.p1": {
       "source": "81753afc7bb035de",
       "output": "2ea924f2890c5825"
@@ -148888,6 +149420,14 @@
       "source": "f8095dbc610c2aa1",
       "output": "88e3443aa79724ad"
     },
+    "shell.paletteCommands.navigation.adminStorage.keywords": {
+      "source": "2256821a3915f353",
+      "output": "6fa7c4d7938c6ef8"
+    },
+    "shell.paletteCommands.navigation.adminStorage.label": {
+      "source": "61c07c4cc0eb271d",
+      "output": "e47120293e652968"
+    },
     "shell.paletteCommands.navigation.adminUsage.keywords": {
       "source": "24b051b1413cdaa7",
       "output": "64f47a6f353220a4"
@@ -154806,6 +155346,10 @@
       "source": "f5750a5d7231e1f7",
       "output": "cbe8870c0411fa6c"
     },
+    "admin.nav.storage": {
+      "source": "4a6d2dcf3b9c9962",
+      "output": "ce2269b5c9e401ae"
+    },
     "admin.nav.usage": {
       "source": "1b4364056584c0b8",
       "output": "ee58a2bb58fd5706"
@@ -154913,6 +155457,78 @@
     "admin.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
       "output": "6520ffcbc8573dd1"
+    },
+    "admin.storage.archived": {
+      "source": "e28232fa256a85d5",
+      "output": "09c194e346e76afc"
+    },
+    "admin.storage.byWorkspace": {
+      "source": "84dc5c802cce07b0",
+      "output": "54e804b2ecdf1f6e"
+    },
+    "admin.storage.caption": {
+      "source": "1a5d5559b4ddfff9",
+      "output": "5bfa971d8ada7a50"
+    },
+    "admin.storage.emptyDescription": {
+      "source": "dd77acb1531530be",
+      "output": "56c6e103f5d33ca3"
+    },
+    "admin.storage.emptyTitle": {
+      "source": "4b8ba762d5572bd8",
+      "output": "ed8b7efe94ea6123"
+    },
+    "admin.storage.explanation": {
+      "source": "7bd7dfd03e0acb43",
+      "output": "24a4270d3c8ab7fd"
+    },
+    "admin.storage.files": {
+      "source": "09cce161bf4c3e55",
+      "output": "98175ca9c90f16d1"
+    },
+    "admin.storage.loadFailed": {
+      "source": "29302ae990d52c7b",
+      "output": "f3eaf96dd8da355b"
+    },
+    "admin.storage.loading": {
+      "source": "0ebf4cb29d419898",
+      "output": "f2cc78075d32fb47"
+    },
+    "admin.storage.memory": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "b8f8770f3799d273"
+    },
+    "admin.storage.noOwner": {
+      "source": "764a0ea2b506b85c",
+      "output": "b12a9e1784e57974"
+    },
+    "admin.storage.owners": {
+      "source": "c385d6791678f8ff",
+      "output": "0bb0d05c76d72be5"
+    },
+    "admin.storage.previews": {
+      "source": "97208b35eba53305",
+      "output": "df01e3e31b797098"
+    },
+    "admin.storage.sum": {
+      "source": "b2616c8db04a5e49",
+      "output": "41ee6f59ca3f414a"
+    },
+    "admin.storage.total": {
+      "source": "94b5cc63a947a93d",
+      "output": "6cde39e3f6fcf4ab"
+    },
+    "admin.storage.totalNote": {
+      "source": "8f370b4cb267c285",
+      "output": "f1b3faf37a02f0ff"
+    },
+    "admin.storage.workspace": {
+      "source": "6a85b5763fef3b14",
+      "output": "6b7b555739c94f2c"
+    },
+    "admin.storage.workspaceCount": {
+      "source": "dfa7855658454e0a",
+      "output": "d6dd76ca0810003e"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -170946,6 +171562,30 @@
       "source": "dc9935e3011f7f4c",
       "output": "489c7b194bba8446"
     },
+    "features.speicher-je-arbeitsbereich.details.p1": {
+      "source": "9e58959897ce5b12",
+      "output": "fd4c5ed2d42d0a83"
+    },
+    "features.speicher-je-arbeitsbereich.details.p2": {
+      "source": "e06d20baef19032c",
+      "output": "11468a964fa38ab4"
+    },
+    "features.speicher-je-arbeitsbereich.details.p3": {
+      "source": "269b0fee8c99ad98",
+      "output": "83456f68e9ced90c"
+    },
+    "features.speicher-je-arbeitsbereich.summary": {
+      "source": "f9950cefc933606c",
+      "output": "ce8a9209807cc8fe"
+    },
+    "features.speicher-je-arbeitsbereich.title": {
+      "source": "61c07c4cc0eb271d",
+      "output": "2da988e4a4a48827"
+    },
+    "features.speicher-je-arbeitsbereich.where": {
+      "source": "d3fddbb9df809d1e",
+      "output": "0ab4122fafc28ef2"
+    },
     "features.sprache-waehlen.details.p1": {
       "source": "81753afc7bb035de",
       "output": "72092a4a77ec4e5a"
@@ -179534,6 +180174,14 @@
       "source": "f8095dbc610c2aa1",
       "output": "29223454360ad17f"
     },
+    "shell.paletteCommands.navigation.adminStorage.keywords": {
+      "source": "2256821a3915f353",
+      "output": "ba07da6ef07d6d8d"
+    },
+    "shell.paletteCommands.navigation.adminStorage.label": {
+      "source": "61c07c4cc0eb271d",
+      "output": "2da988e4a4a48827"
+    },
     "shell.paletteCommands.navigation.adminUsage.keywords": {
       "source": "24b051b1413cdaa7",
       "output": "97b5bd3d77b7c482"
@@ -185452,6 +186100,10 @@
       "source": "f5750a5d7231e1f7",
       "output": "76b0fb6ad18939ac"
     },
+    "admin.nav.storage": {
+      "source": "4a6d2dcf3b9c9962",
+      "output": "74c872c96ca126de"
+    },
     "admin.nav.usage": {
       "source": "1b4364056584c0b8",
       "output": "da8920821e236009"
@@ -185559,6 +186211,78 @@
     "admin.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
       "output": "178320072f159d98"
+    },
+    "admin.storage.archived": {
+      "source": "e28232fa256a85d5",
+      "output": "e676060e698583e0"
+    },
+    "admin.storage.byWorkspace": {
+      "source": "84dc5c802cce07b0",
+      "output": "82a8f43a689d4893"
+    },
+    "admin.storage.caption": {
+      "source": "1a5d5559b4ddfff9",
+      "output": "1265d393ba58e912"
+    },
+    "admin.storage.emptyDescription": {
+      "source": "dd77acb1531530be",
+      "output": "f59e1f0d7b41beff"
+    },
+    "admin.storage.emptyTitle": {
+      "source": "4b8ba762d5572bd8",
+      "output": "52fdac9c308aac9c"
+    },
+    "admin.storage.explanation": {
+      "source": "7bd7dfd03e0acb43",
+      "output": "8cbb28c1f13a9f60"
+    },
+    "admin.storage.files": {
+      "source": "09cce161bf4c3e55",
+      "output": "c11445cb4fe129bf"
+    },
+    "admin.storage.loadFailed": {
+      "source": "29302ae990d52c7b",
+      "output": "8b73e8e186a79a6b"
+    },
+    "admin.storage.loading": {
+      "source": "0ebf4cb29d419898",
+      "output": "970b7fefa76981b0"
+    },
+    "admin.storage.memory": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "fcd95b14bedaade7"
+    },
+    "admin.storage.noOwner": {
+      "source": "764a0ea2b506b85c",
+      "output": "f8bcd8152e0022b0"
+    },
+    "admin.storage.owners": {
+      "source": "c385d6791678f8ff",
+      "output": "052b50a384495192"
+    },
+    "admin.storage.previews": {
+      "source": "97208b35eba53305",
+      "output": "7b0b9cbd8c18079e"
+    },
+    "admin.storage.sum": {
+      "source": "b2616c8db04a5e49",
+      "output": "c9b3c38247f744e1"
+    },
+    "admin.storage.total": {
+      "source": "94b5cc63a947a93d",
+      "output": "e3821765597a9989"
+    },
+    "admin.storage.totalNote": {
+      "source": "8f370b4cb267c285",
+      "output": "6665c774e5ea3066"
+    },
+    "admin.storage.workspace": {
+      "source": "6a85b5763fef3b14",
+      "output": "eafcdf825d56b016"
+    },
+    "admin.storage.workspaceCount": {
+      "source": "dfa7855658454e0a",
+      "output": "0efc83e9a5120b75"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -201592,6 +202316,30 @@
       "source": "dc9935e3011f7f4c",
       "output": "7ffa9c702dae68af"
     },
+    "features.speicher-je-arbeitsbereich.details.p1": {
+      "source": "9e58959897ce5b12",
+      "output": "587c85239fb59d0c"
+    },
+    "features.speicher-je-arbeitsbereich.details.p2": {
+      "source": "e06d20baef19032c",
+      "output": "fbbf8f395fa4d983"
+    },
+    "features.speicher-je-arbeitsbereich.details.p3": {
+      "source": "269b0fee8c99ad98",
+      "output": "3bebe4ad5589506c"
+    },
+    "features.speicher-je-arbeitsbereich.summary": {
+      "source": "f9950cefc933606c",
+      "output": "d629fdf0684ad0f0"
+    },
+    "features.speicher-je-arbeitsbereich.title": {
+      "source": "61c07c4cc0eb271d",
+      "output": "7fa814df1a5b2fde"
+    },
+    "features.speicher-je-arbeitsbereich.where": {
+      "source": "d3fddbb9df809d1e",
+      "output": "98dd5b92f5bc5d8c"
+    },
     "features.sprache-waehlen.details.p1": {
       "source": "81753afc7bb035de",
       "output": "a609c0126718505d"
@@ -210179,6 +210927,14 @@
     "shell.paletteCommands.navigation.adminSettings.label": {
       "source": "f8095dbc610c2aa1",
       "output": "23bde53faebd2ef7"
+    },
+    "shell.paletteCommands.navigation.adminStorage.keywords": {
+      "source": "2256821a3915f353",
+      "output": "a92d7a9424cb24db"
+    },
+    "shell.paletteCommands.navigation.adminStorage.label": {
+      "source": "61c07c4cc0eb271d",
+      "output": "7fa814df1a5b2fde"
     },
     "shell.paletteCommands.navigation.adminUsage.keywords": {
       "source": "24b051b1413cdaa7",

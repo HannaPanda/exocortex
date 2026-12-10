@@ -1959,5 +1959,15 @@
       "p2": "Wybór jest powiązany z twoim kontem i obowiązuje na każdym urządzeniu. Możesz go zmienić również za pomocą Strg + K („Kolor akcentu: fioletowy”). Agenci odczytują i ustawiają go przez exo_me_preferences i exo_me_preferences_set jako accent (amber, red, violet lub blue)."
     },
     "where": "Ustawienia, Wygląd. Ponadto w palecie poleceń."
+  },
+  "speicher-je-arbeitsbereich": {
+    "title": "Pamięć na obszar roboczy",
+    "summary": "Administratorzy widzą, ile miejsca w pamięci zajmuje każdy obszar roboczy wraz ze swoimi plikami, od największego, wraz z właścicielami. To podstawa do podziału kosztów lub ustalenia limitu na obszar roboczy.",
+    "details": {
+      "p1": "Dla każdego obszaru roboczego podana jest liczba i rozmiar jego plików, a obok miniatury, które eXocortex tworzy dla dużych obrazów, oraz suma obu wartości. Ta suma to faktyczne miejsce zajmowane przez obszar roboczy w pamięci.",
+      "p2": "Liczy się każdy nieusunięty plik, także na stronach w koszu, ponieważ ich pliki nadal znajdują się w pamięci. Usunięty plik znika natychmiast z pamięci, a tym samym z obliczeń. Duży przesyłany plik, który wciąż dociera w częściach, jest uwzględniany dopiero po zakończeniu przesyłania.",
+      "p3": "Agenci z uprawnieniami administratora odczytują te same dane za pomocą narzędzia."
+    },
+    "where": "Administracja, Pamięć."
   }
 }

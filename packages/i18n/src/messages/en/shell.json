@@ -446,6 +446,10 @@
         "label": "AI usage and costs",
         "keywords": "usage costs consumption tokens administration"
       },
+      "adminStorage": {
+        "label": "Storage per workspace",
+        "keywords": "storage files attachments size space gigabyte bucket cost administration"
+      },
       "adminUsers": {
         "label": "Manage users",
         "keywords": "users accounts people suspend administration"

@@ -10,6 +10,7 @@ import {
   FlaskConicalIcon,
   GitPullRequestIcon,
   HandIcon,
+  HardDriveIcon,
   HouseIcon,
   LayoutGridIcon,
   LayoutTemplateIcon,
@@ -71,6 +72,7 @@ interface Place {
     | 'adminSettings'
     | 'adminModels'
     | 'adminUsage'
+    | 'adminStorage'
     | 'adminUsers'
     | 'adminAgents'
     | 'designSystem';
@@ -173,6 +175,7 @@ const PLACES: readonly Place[] = [
   { key: 'adminSettings', screen: '/admin/einstellungen', audience: 'admin', icon: Settings2Icon },
   { key: 'adminModels', screen: '/admin/ki-modelle', audience: 'admin', icon: CpuIcon },
   { key: 'adminUsage', screen: '/admin/nutzung', audience: 'admin', icon: ChartColumnIcon },
+  { key: 'adminStorage', screen: '/admin/speicher', audience: 'admin', icon: HardDriveIcon },
   { key: 'adminUsers', screen: '/admin/nutzer', audience: 'admin', icon: UsersIcon },
   { key: 'adminAgents', screen: '/admin/agenten', audience: 'admin', icon: BotIcon },
   // The styleguide draws with fixtures and touches nobody's data, but it is a

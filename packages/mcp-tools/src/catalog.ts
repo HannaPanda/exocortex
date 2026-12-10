@@ -45,6 +45,7 @@ import { RULES_TOOLS } from './tools/rules.js';
 import { SAVED_QUERY_TOOLS } from './tools/saved-queries.js';
 import { SEARCH_TOOLS } from './tools/search.js';
 import { SHARE_TOOLS } from './tools/shares.js';
+import { STORAGE_USAGE_TOOLS } from './tools/storage-usage.js';
 import { TEMPLATE_TOOLS } from './tools/templates.js';
 import { TOOL_ROUTING_TOOLS } from './tools/tool-routing.js';
 import { createToolboxTool } from './tools/toolbox.js';
@@ -111,6 +112,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...INVITATION_TOOLS,
   ...TOOL_ROUTING_TOOLS,
   ...OPS_NOTICE_TOOLS,
+  ...STORAGE_USAGE_TOOLS,
   ...AGENT_SESSION_TOOLS,
   ...AUTOMATION_TOOLS,
   ...PUSH_TOOLS,

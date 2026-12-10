@@ -1959,5 +1959,15 @@
       "p2": "Ce choix est lié à ton compte et s’applique sur tous tes appareils. Tu peux aussi en changer avec Strg + K (« Couleur d’accent : Violet »). Les agents peuvent le lire et le définir via exo_me_preferences et exo_me_preferences_set, sous la clé accent (amber, red, violet ou blue)."
     },
     "where": "Paramètres, Apparence. Également dans la palette de commandes."
+  },
+  "speicher-je-arbeitsbereich": {
+    "title": "Stockage par espace de travail",
+    "summary": "Les admins voient l’espace que chaque espace de travail occupe avec ses fichiers dans le stockage, du plus volumineux au plus petit, avec leurs propriétaires. C’est la base pour répartir les coûts ou définir une limite par espace de travail.",
+    "details": {
+      "p1": "Pour chaque espace de travail s’affichent le nombre et la taille de ses fichiers, ainsi que les miniatures créées par eXocortex pour les grandes images, et la somme des deux. Cette somme correspond à ce que l’espace de travail occupe réellement dans le stockage.",
+      "p2": "Chaque fichier non supprimé est comptabilisé, y compris sur les pages placées dans la corbeille, car leurs fichiers se trouvent encore dans le stockage. Un fichier supprimé disparaît immédiatement du stockage et donc du décompte. Un téléversement volumineux en cours de transfert par morceaux n’est pris en compte qu’une fois terminé.",
+      "p3": "Les agents disposant de droits d’administration lisent ces mêmes chiffres via un outil."
+    },
+    "where": "Administration, Stockage."
   }
 }

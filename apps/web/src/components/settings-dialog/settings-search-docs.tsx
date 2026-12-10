@@ -5,6 +5,7 @@ import {
   ChartColumnIcon,
   CpuIcon,
   FlaskConicalIcon,
+  HardDriveIcon,
   LayoutTemplateIcon,
   type LucideIcon,
   OrbitIcon,
@@ -51,6 +52,7 @@ interface PageDoc {
     | 'workspaceShares'
     | 'adminModels'
     | 'adminUsage'
+    | 'adminStorage'
     | 'adminUsers'
     | 'adminAgents';
   icon: LucideIcon;
@@ -69,6 +71,7 @@ const PAGE_DOCS: readonly PageDoc[] = [
   { place: 'workspaceShares', icon: Share2Icon, path: (id) => `/arbeitsbereich/${id}/freigaben` },
   { place: 'adminModels', icon: CpuIcon, path: () => '/admin/ki-modelle', admin: true },
   { place: 'adminUsage', icon: ChartColumnIcon, path: () => '/admin/nutzung', admin: true },
+  { place: 'adminStorage', icon: HardDriveIcon, path: () => '/admin/speicher', admin: true },
   { place: 'adminUsers', icon: UsersIcon, path: () => '/admin/nutzer', admin: true },
   { place: 'adminAgents', icon: BotIcon, path: () => '/admin/agenten', admin: true },
 ];

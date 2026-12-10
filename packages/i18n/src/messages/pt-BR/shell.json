@@ -446,6 +446,10 @@
         "label": "Uso de IA e custos",
         "keywords": "uso custos consumo tokens usage administração"
       },
+      "adminStorage": {
+        "label": "Armazenamento por espaço de trabalho",
+        "keywords": "armazenamento arquivos anexos tamanho espaço gigabyte storage bucket custos administração"
+      },
       "adminUsers": {
         "label": "Gerenciar pessoas usuárias",
         "keywords": "usuário usuária usuários contas pessoas user bloquear administração"

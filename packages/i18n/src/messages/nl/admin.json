@@ -12,6 +12,7 @@
     "settings": "Instellingen",
     "models": "AI-modellen",
     "usage": "Gebruik",
+    "storage": "Opslag",
     "users": "Gebruikers",
     "agents": "Agents"
   },
@@ -374,5 +375,25 @@
     "previous": "Vorige",
     "next": "Volgende",
     "pageOf": "Pagina {page, number} van {pages, number}"
+  },
+  "storage": {
+    "loading": "Opslaggebruik laden …",
+    "loadFailed": "Opslaggebruik kon niet worden geladen",
+    "total": "Totaal in gebruik",
+    "totalNote": "{files, plural, one {# bestand} other {# bestanden}} met {filesSize}, plus {previews, plural, one {# voorvertoning} other {# voorvertoningen}} met {previewsSize}",
+    "workspaceCount": "Werkruimtes",
+    "byWorkspace": "Per werkruimte",
+    "explanation": "Elk bestand dat niet is verwijderd telt mee, ook op pagina’s in de prullenbak, omdat het nog steeds in de opslag staat. eXocortex maakt voorvertoningen voor grote afbeeldingen; deze worden apart vermeld omdat niemand ze heeft geüpload, maar ze nemen wel ruimte in. Een grote upload die nog in delen wordt verwerkt, telt pas mee wanneer deze klaar is.",
+    "caption": "Opslaggebruik per werkruimte, grootste eerst",
+    "workspace": "Werkruimte",
+    "files": "Bestanden",
+    "previews": "Voorvertoningen",
+    "sum": "Totaal",
+    "owners": "Eigenaren: {names}",
+    "noOwner": "Zonder eigenaar",
+    "memory": "Geheugen",
+    "archived": "Gearchiveerd",
+    "emptyTitle": "Nog geen werkruimtes",
+    "emptyDescription": "Zodra er een werkruimte is, zie je hier hoeveel opslagruimte deze inneemt."
   }
 }

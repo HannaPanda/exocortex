@@ -12,6 +12,7 @@
     "settings": "Einstellungen",
     "models": "KI-Modelle",
     "usage": "Nutzung",
+    "storage": "Speicher",
     "users": "Nutzer",
     "agents": "Agenten"
   },
@@ -374,5 +375,25 @@
     "previous": "Zurück",
     "next": "Weiter",
     "pageOf": "Seite {page, number} von {pages, number}"
+  },
+  "storage": {
+    "loading": "Speicherverbrauch wird geladen …",
+    "loadFailed": "Speicherverbrauch konnte nicht geladen werden",
+    "total": "Belegt insgesamt",
+    "totalNote": "{files, plural, one {# Datei} other {# Dateien}} mit {filesSize}, dazu {previews, plural, one {# Vorschaubild} other {# Vorschaubilder}} mit {previewsSize}",
+    "workspaceCount": "Arbeitsbereiche",
+    "byWorkspace": "Nach Arbeitsbereich",
+    "explanation": "Gezählt wird jede Datei, die nicht gelöscht ist, auch auf Seiten im Papierkorb, denn sie liegt noch im Speicher. Vorschaubilder legt eXocortex für große Bilder an; sie stehen getrennt, weil sie niemand hochgeladen hat, belegen aber Platz. Ein großer Upload, der noch in Teilen unterwegs ist, zählt erst, wenn er fertig ist.",
+    "caption": "Speicherverbrauch je Arbeitsbereich, größter zuerst",
+    "workspace": "Arbeitsbereich",
+    "files": "Dateien",
+    "previews": "Vorschaubilder",
+    "sum": "Summe",
+    "owners": "Eigentümer: {names}",
+    "noOwner": "Ohne Eigentümer",
+    "memory": "Gedächtnis",
+    "archived": "Archiviert",
+    "emptyTitle": "Noch keine Arbeitsbereiche",
+    "emptyDescription": "Sobald es einen Arbeitsbereich gibt, steht hier, wie viel Speicher er belegt."
   }
 }

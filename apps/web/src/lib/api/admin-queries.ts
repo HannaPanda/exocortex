@@ -36,6 +36,7 @@ import {
   type DisconnectAppResponse,
   type OpsNoticeListResponse,
   type SettingsResponse,
+  type StorageUsageResponse,
   type SyncAiModelsRequest,
   type SyncAiModelsResponse,
   type UpdateAiModelRequest,
@@ -63,6 +64,7 @@ export const adminQueryKeys = {
   aiModelCatalog: ['admin', 'ai-model-catalog'] as const,
   aiModelEndpoints: (modelId: string) => ['admin', 'ai-models', modelId, 'endpoints'] as const,
   aiUsage: (days: number) => ['admin', 'ai-usage', days] as const,
+  storage: ['admin', 'storage'] as const,
   apiTokens: ['me', 'api-tokens'] as const,
   connections: ['me', 'connections'] as const,
   agentSessions: ['admin', 'agent-sessions'] as const,
@@ -111,6 +113,18 @@ export function useAdminAiUsage(days: number): UseQueryResult<AiUsageResponse> {
       const params = new URLSearchParams({ from: from.toISOString(), to: to.toISOString() });
       return apiRequest<AiUsageResponse>(`/api/admin/ai-usage?${params.toString()}`);
     },
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Storage
+// ---------------------------------------------------------------------------
+
+/** The object storage each workspace occupies (issue #272, step 1b). */
+export function useAdminStorageUsage(): UseQueryResult<StorageUsageResponse> {
+  return useQuery({
+    queryKey: adminQueryKeys.storage,
+    queryFn: () => apiRequest<StorageUsageResponse>('/api/admin/storage'),
   });
 }
 

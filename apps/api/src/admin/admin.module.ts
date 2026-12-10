@@ -9,12 +9,20 @@ import { AdminAiModelsController } from './ai-models.controller';
 import { AiModelsService } from './ai-models.service';
 import { AiUsageService } from './ai-usage.service';
 import { OpsNoticesService } from './ops-notices.service';
+import { StorageUsageService } from './storage-usage.service';
 import { ToolRoutingController } from './tool-routing.controller';
 import { ToolRoutingService } from './tool-routing.service';
 
 @Module({
   imports: [AiModule, RealtimeModule],
   controllers: [AdminController, AdminAiModelsController, ToolRoutingController],
-  providers: [AdminService, AiModelsService, AiUsageService, OpsNoticesService, ToolRoutingService],
+  providers: [
+    AdminService,
+    AiModelsService,
+    AiUsageService,
+    OpsNoticesService,
+    StorageUsageService,
+    ToolRoutingService,
+  ],
 })
 export class AdminModule {}

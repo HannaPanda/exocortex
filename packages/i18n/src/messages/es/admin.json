@@ -12,6 +12,7 @@
     "settings": "Ajustes",
     "models": "Modelos de IA",
     "usage": "Uso",
+    "storage": "Almacenamiento",
     "users": "Usuarios",
     "agents": "Agentes"
   },
@@ -374,5 +375,25 @@
     "previous": "Anterior",
     "next": "Siguiente",
     "pageOf": "Página {page, number} de {pages, number}"
+  },
+  "storage": {
+    "loading": "Cargando uso de almacenamiento…",
+    "loadFailed": "No se pudo cargar el uso de almacenamiento",
+    "total": "Total ocupado",
+    "totalNote": "{files, plural, one {# archivo} many {# archivos} other {# archivos}} con {filesSize}, más {previews, plural, one {# imagen de vista previa} many {# imágenes de vista previa} other {# imágenes de vista previa}} con {previewsSize}",
+    "workspaceCount": "Espacios de trabajo",
+    "byWorkspace": "Por espacio de trabajo",
+    "explanation": "Se cuenta cada archivo que no esté eliminado, incluso en páginas de la papelera, ya que sigue ocupando almacenamiento. eXocortex crea imágenes de vista previa para imágenes grandes; se muestran por separado porque nadie las ha subido, pero ocupan espacio. Una subida grande que aún esté transfiriéndose por partes solo se contabilizará cuando haya terminado.",
+    "caption": "Uso de almacenamiento por espacio de trabajo, el mayor primero",
+    "workspace": "Espacio de trabajo",
+    "files": "Archivos",
+    "previews": "Vistas previas",
+    "sum": "Total",
+    "owners": "Propietarios: {names}",
+    "noOwner": "Sin propietarios",
+    "memory": "Memoria",
+    "archived": "Archivado",
+    "emptyTitle": "Aún no hay espacios de trabajo",
+    "emptyDescription": "En cuanto haya un espacio de trabajo, aquí verás cuánto almacenamiento ocupa."
   }
 }

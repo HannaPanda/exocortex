@@ -515,6 +515,33 @@ Retention: `ai.runPayloadRetentionDays` empties the prompt and answer of old
 runs while keeping their figures, so the history stays cheap. See
 `prune-ai-run-payloads` in `docs/background-jobs.md`.
 
+## Speicher: what each workspace stores
+
+`/admin/speicher`, behind `GET /api/admin/storage` and the MCP tool
+`exo_storage_usage` (on both agent surfaces, admin rights checked by the API;
+issue #272, step 1b). One row per workspace, largest first, with its owners:
+how many files and how many bytes, the image previews beside them, and the sum
+of both, plus the total over the deployment.
+
+It is one grouped aggregate over the `attachment` rows with `deletedAt` null,
+never a listing of the bucket. Those rows are exactly the objects that exist:
+deleting a file removes its objects at once, and the backup's restore test
+relies on the same equality. Consequences worth knowing before reading the
+numbers:
+
+- a file on a page in the trash counts, because its object is still stored;
+- previews are a column of their own (`previewByteSize`): nobody uploaded
+  them, but the storage bills them, so the sum includes them;
+- a large upload still in parts (`attachment_large_upload`, ADR-113) counts
+  only once it is complete and has a row; an abandoned one is collected by
+  maintenance and never counted;
+- rendered files and project build artifacts are attachments and count in
+  the workspace they belong to.
+
+This is the ground for sharing the cost (#262) and for a per-workspace limit
+(Johanna's decision on #272: a limit per workspace only once these numbers
+show the real stock). Neither exists yet.
+
 ## Connections: API tokens and connected applications
 
 Long-lived bearer credentials for external clients (the MCP server, scripts,

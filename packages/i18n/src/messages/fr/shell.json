@@ -446,6 +446,10 @@
         "label": "Utilisation de l’IA et coûts",
         "keywords": "utilisation coûts consommation jetons tokens usage administration"
       },
+      "adminStorage": {
+        "label": "Stockage par espace de travail",
+        "keywords": "stockage fichiers pièces jointes taille espace gigaoctet storage bucket coûts administration"
+      },
       "adminUsers": {
         "label": "Gérer les utilisateurs",
         "keywords": "utilisateur utilisateurs comptes personnes user bloquer administration"

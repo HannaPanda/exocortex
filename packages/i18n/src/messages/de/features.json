@@ -1959,5 +1959,15 @@
       "p2": "Die Wahl gehört zu deinem Konto und gilt auf jedem Gerät. Mit Strg + K wechselst du sie ebenfalls („Akzentfarbe: Violett“). Agenten lesen und setzen sie über exo_me_preferences und exo_me_preferences_set, als accent (amber, red, violet oder blue)."
     },
     "where": "Einstellungen, Darstellung. Außerdem in der Befehlspalette."
+  },
+  "speicher-je-arbeitsbereich": {
+    "title": "Speicher je Arbeitsbereich",
+    "summary": "Admins sehen, wie viel Platz jeder Arbeitsbereich mit seinen Dateien im Speicher belegt, größter zuerst, mit Eigentümern. Das ist die Grundlage, um Kosten aufzuteilen oder eine Grenze pro Arbeitsbereich festzulegen.",
+    "details": {
+      "p1": "Für jeden Arbeitsbereich stehen dort Anzahl und Größe seiner Dateien, daneben die Vorschaubilder, die eXocortex für große Bilder anlegt, und die Summe aus beidem. Die Summe ist das, was der Arbeitsbereich im Speicher tatsächlich belegt.",
+      "p2": "Gezählt wird jede Datei, die nicht gelöscht ist, auch auf Seiten im Papierkorb, denn deren Dateien liegen noch im Speicher. Eine gelöschte Datei verschwindet sofort aus dem Speicher und damit auch aus der Zählung. Ein großer Upload, der noch in Teilen unterwegs ist, zählt erst, wenn er fertig ist.",
+      "p3": "Agenten mit Administratorrechten lesen dieselben Zahlen über ein Werkzeug."
+    },
+    "where": "Verwaltung, Speicher."
   }
 }

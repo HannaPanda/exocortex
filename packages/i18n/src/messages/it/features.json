@@ -1959,5 +1959,15 @@
       "p2": "La scelta è associata al tuo account e si applica a qualsiasi dispositivo. Puoi cambiarla anche con Strg + K („Colore d’accento: Viola”). Gli agenti la leggono e la impostano tramite exo_me_preferences ed exo_me_preferences_set, come accent (amber, red, violet o blue)."
     },
     "where": "Impostazioni, Aspetto. Anche nella tavolozza dei comandi."
+  },
+  "speicher-je-arbeitsbereich": {
+    "title": "Spazio di archiviazione per area di lavoro",
+    "summary": "Chi amministra può vedere quanto spazio occupa ogni area di lavoro con i suoi file nello storage, in ordine decrescente, con i relativi proprietari. Questo serve come base per ripartire i costi o stabilire un limite per area di lavoro.",
+    "details": {
+      "p1": "Per ogni area di lavoro trovi il numero e le dimensioni dei relativi file, oltre alle anteprime generate da eXocortex per le immagini grandi e la somma di entrambi. La somma rappresenta lo spazio che l’area di lavoro occupa effettivamente nello storage.",
+      "p2": "Viene conteggiato ogni file non eliminato, inclusi quelli nelle pagine nel cestino, poiché rimangono nello storage. Un file eliminato scompare subito dallo storage e quindi anche dal conteggio. Un caricamento di grandi dimensioni ancora in corso viene conteggiato solo al termine.",
+      "p3": "Gli agenti con privilegi di amministrazione possono leggere gli stessi dati tramite uno strumento."
+    },
+    "where": "Amministrazione, Archiviazione."
   }
 }

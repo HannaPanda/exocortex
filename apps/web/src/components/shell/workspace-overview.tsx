@@ -45,6 +45,7 @@ import {
   useOverviewLayoutPreference,
 } from '@/lib/api/overview-layout-preference';
 import { useWorkspaceOverview } from '@/lib/api/workspace-queries';
+import { formatBytes } from '@/lib/bytes';
 import { useFormatter } from '@/lib/formatter';
 import { isPlainClick } from '@/lib/plain-click';
 
@@ -66,20 +67,6 @@ import {
 
 type Formatter = ReturnType<typeof useFormatter>;
 type OverviewTranslator = ReturnType<typeof useTranslations<'shell.workspaceOverview'>>;
-
-const BYTE_UNITS = ['kilobyte', 'megabyte', 'gigabyte', 'terabyte'] as const;
-
-function formatBytes(bytes: number, format: Formatter): string {
-  const unitOptions = { style: 'unit', unitDisplay: 'short', maximumFractionDigits: 1 } as const;
-  if (bytes < 1024) return format.number(bytes, { ...unitOptions, unit: 'byte' });
-  let value = bytes / 1024;
-  let unit = 0;
-  while (value >= 1024 && unit < BYTE_UNITS.length - 1) {
-    value /= 1024;
-    unit += 1;
-  }
-  return format.number(value, { ...unitOptions, unit: BYTE_UNITS[unit] });
-}
 
 /**
  * The one-line readout under the title.

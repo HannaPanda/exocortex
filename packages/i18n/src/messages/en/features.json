@@ -1959,5 +1959,15 @@
       "p2": "Your choice belongs to your account and applies across all devices. You can also change it with Ctrl + K (“Accent color: Violet”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as accent (amber, red, violet, or blue)."
     },
     "where": "Settings, Appearance. Also in the command palette."
+  },
+  "speicher-je-arbeitsbereich": {
+    "title": "Storage per workspace",
+    "summary": "Admins see how much space each workspace occupies in storage with its files, largest first, with owners. This provides the basis for allocating costs or setting a limit per workspace.",
+    "details": {
+      "p1": "For each workspace, you’ll find the number and size of its files, alongside the preview thumbnails that eXocortex creates for large images, and the total of both. This total is what the workspace actually occupies in storage.",
+      "p2": "Every file that is not deleted is counted, even on pages in the trash, because their files are still kept in storage. A deleted file disappears immediately from storage and thus also from the count. A large upload that is still in progress in parts is only counted once it is finished.",
+      "p3": "Agents with administrator permissions read the same numbers via a tool."
+    },
+    "where": "Administration, Storage."
   }
 }

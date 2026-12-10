@@ -1959,5 +1959,15 @@
       "p2": "A escolha fica vinculada à sua conta e vale em qualquer dispositivo. Você também pode alterá-la com Strg + K („Cor de destaque: Violeta”). Os agentes a leem e definem por meio de exo_me_preferences e exo_me_preferences_set, como accent (amber, red, violet ou blue)."
     },
     "where": "Configurações, Aparência. Também na paleta de comandos."
+  },
+  "speicher-je-arbeitsbereich": {
+    "title": "Armazenamento por espaço de trabalho",
+    "summary": "Administradores veem quanto espaço cada espaço de trabalho ocupa no armazenamento com seus arquivos, do maior para o menor, com os proprietários. Essa é a base para ratear custos ou definir um limite por espaço de trabalho.",
+    "details": {
+      "p1": "Para cada espaço de trabalho constam a quantidade e o tamanho dos seus arquivos, além das imagens de prévia que o eXocortex gera para imagens grandes, e a soma de ambos. A soma é o que o espaço de trabalho realmente ocupa no armazenamento.",
+      "p2": "É contado todo arquivo que não estiver excluído, inclusive em páginas na lixeira, pois os arquivos delas ainda permanecem no armazenamento. Um arquivo excluído desaparece imediatamente do armazenamento e, com isso, também da contagem. Um upload grande que ainda esteja sendo enviado em partes só conta quando for concluído.",
+      "p3": "Agentes com permissões de administrador leem os mesmos números por meio de uma ferramenta."
+    },
+    "where": "Administração, Armazenamento."
   }
 }
