@@ -139,9 +139,8 @@ test.describe('bulk text extraction', () => {
     baseURL,
   }) => {
     const batch = await workspaceWithPage(stefanApi, 'Massenimport');
-    const batchIds: string[] = [];
     for (let index = 0; index < FILES; index += 1) {
-      batchIds.push(await upload(stefanApi, batch, `import-${index + 1}.pdf`));
+      await upload(stefanApi, batch, `import-${index + 1}.pdf`);
     }
 
     const single = await workspaceWithPage(johannaApi, 'Einzelupload');
@@ -156,21 +155,22 @@ test.describe('bulk text extraction', () => {
       await expect(page.getByTestId('overview-text-extraction')).toContainText('Texterkennung');
 
       await expect
-        .poll(() => status(johannaApi, singleId), { timeout: ALL_READ_MS, intervals: [2_000] })
+        .poll(() => status(johannaApi, singleId), { timeout: ALL_READ_MS, intervals: [3_000] })
         .toBe('ready');
-      const batchStatuses = await Promise.all(batchIds.map((id) => status(stefanApi, id)));
       // The single upload overtook the batch: some of it is still to be read.
-      expect(batchStatuses.filter((value) => value === 'pending').length).toBeGreaterThan(0);
+      // Asked through the overview, one request, not one per file: the API's
+      // rate limit counts every poll.
+      expect((await extraction(stefanApi, batch.workspaceId)).queued).toBeGreaterThan(0);
 
       await expect
         .poll(
           async () => {
-            const statuses = await Promise.all(batchIds.map((id) => status(stefanApi, id)));
-            return statuses.every((value) => value === 'ready');
+            const progress = await extraction(stefanApi, batch.workspaceId);
+            return progress.queued + progress.waiting;
           },
-          { timeout: ALL_READ_MS, intervals: [5_000] },
+          { timeout: ALL_READ_MS, intervals: [10_000] },
         )
-        .toBe(true);
+        .toBe(0);
       const after = await extraction(stefanApi, batch.workspaceId);
       expect(after).toMatchObject({ queued: 0, waiting: 0 });
       expect(after.readLastHour).toBe(FILES);
