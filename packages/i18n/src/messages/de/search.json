@@ -139,6 +139,7 @@
     "idleHint": "Zuletzt bearbeitet, oder tippen für die Volltextsuche",
     "menuHint": "Rücktaste im leeren Feld: eine Ebene zurück",
     "inAttachment": "Anhang {filename}",
+    "inAttachmentPage": "Anhang {filename}, Seite {page}",
     "openSearchArea": "„{query}“ in der großen Suche öffnen",
     "openSearchAreaHint": "Mit Filtern, Sortierung und Nur-Titel-Suche",
     "openChatSearch": "„{query}“ in alten Chats suchen",

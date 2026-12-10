@@ -548,7 +548,8 @@
     "details": {
       "p1": "Dès que le texte d’un fichier est extrait, il fait partie de ce que la recherche sait de la page. Tu cherches donc une formulation issue d’un relevé de compte et tu arrives sur la page à laquelle il est joint.",
       "p2": "Si tu as corrigé manuellement le texte reconnu, la recherche s’effectue dans ta version et non dans ce que la machine avait lu. Corriger un scan imparfait permet donc aussi de le retrouver plus facilement.",
-      "p3": "Les fichiers téléversés avant le 20 septembre 2026 sont traités a posteriori : un processus de maintenance les intègre progressivement et s’arrête de lui-même dès que tout est indexé."
+      "p3": "Les fichiers téléversés avant le 20 septembre 2026 sont traités a posteriori : un processus de maintenance les intègre progressivement et s’arrête de lui-même dès que tout est indexé.",
+      "p4": "Depuis le 10 décembre 2026, la recherche parcourt l’intégralité du texte d’un fichier, même pour un livre volumineux comptant des millions de caractères ; auparavant, elle ne consultait que les 200 000 premiers caractères par page. Un résultat dans un PDF indique le fichier et la page du PDF où se trouve le mot. Les résultats dans le titre ou le texte de la page elle-même restent prioritaires par rapport à ceux situés uniquement au fin fond d’une pièce jointe."
     },
     "where": "Le champ de recherche en haut, et Ctrl+K."
   },

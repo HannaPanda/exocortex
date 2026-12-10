@@ -27,7 +27,9 @@ export const searchTool: AnyToolDefinition = defineTool({
     'exo_page_block_read mit documentId und dieser Kennung als blockId (ohne das ^, ohne ' +
     'toBlockId) liest genau diese Stelle beziehungsweise diesen Abschnitt, statt die ganze ' +
     'Seite zu laden und darin zu suchen. Steht das Wort in einer angehängten Datei, nennt der ' +
-    'Treffer den Anhang mit attachmentId; dessen Text liest exo_attachment_read_text. ' +
+    'Treffer den Anhang mit attachmentId und bei einer PDF die PDF-Seite; dessen Text liest ' +
+    'exo_attachment_read_text, mit fromPage und toPage genau diese Seite. Gesucht wird im ' +
+    'ganzen Text eines Anhangs, auch in einem langen Buch. ' +
     'Eine Suche zeigt nur Treffer zum Begriff, nie die ' +
     'Struktur: was unter einer Seite hängt, beantwortet exo_page_tree mit deren parentId. ' +
     'Frühere KI-Unterhaltungen durchsucht exo_chat_search, nicht diese Suche. Nur im Titel ' +
@@ -88,8 +90,12 @@ export function placeOf(hit: SearchResult): string {
   }
   if (hit.attachment !== null) {
     const shownBy = hit.blockId === null ? '' : `, gezeigt von ^${hit.blockId}`;
+    // The page of the PDF, so the file can be read from exactly there with
+    // `exo_attachment_read_text` and `fromPage` (issue #387).
+    const pdfPage = hit.attachment.page ?? null;
+    const page = pdfPage === null ? '' : `, PDF-Seite ${pdfPage}`;
     parts.push(
-      `im Anhang „${hit.attachment.filename}“ (attachmentId: ${hit.attachment.attachmentId}${shownBy})`,
+      `im Anhang „${hit.attachment.filename}“ (attachmentId: ${hit.attachment.attachmentId}${page}${shownBy})`,
     );
   } else if (hit.blockId !== null) {
     parts.push(`Stelle: ^${hit.blockId}`);

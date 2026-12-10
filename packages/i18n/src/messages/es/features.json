@@ -548,7 +548,8 @@
     "details": {
       "p1": "En cuanto se extrae el texto de un archivo, pasa a formar parte de lo que la búsqueda sabe sobre la página. Así, buscas una frase de un extracto bancario y llegas a la página donde está adjunto.",
       "p2": "Si has corregido a mano el texto reconocido, la búsqueda busca en tu versión y no en lo que la máquina había leído. Quien repara un escaneo defectuoso también lo repara para volver a encontrarlo.",
-      "p3": "Los archivos subidos antes del 20 de septiembre de 2026 se procesan retroactivamente: un proceso de mantenimiento los va incorporando y se detiene automáticamente en cuanto están todos incluidos."
+      "p3": "Los archivos subidos antes del 20 de septiembre de 2026 se procesan retroactivamente: un proceso de mantenimiento los va incorporando y se detiene automáticamente en cuanto están todos incluidos.",
+      "p4": "Desde el 10 de diciembre de 2026, la búsqueda rastrea todo el texto de un archivo, incluso en un libro extenso con millones de caracteres; antes solo revisaba los primeros 200.000 caracteres por página. Un resultado en un PDF indica el archivo y la página del PDF en la que se encuentra la palabra. Las coincidencias en el título o en el texto de la página misma siguen apareciendo antes que aquellas que solo se encuentran en las profundidades de un archivo adjunto."
     },
     "where": "El campo de búsqueda arriba, y Strg+K."
   },

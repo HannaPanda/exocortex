@@ -548,7 +548,8 @@
     "details": {
       "p1": "Zodra de tekst uit een bestand is uitgelezen, wordt deze onderdeel van wat de zoekfunctie over de pagina weet. Je zoekt dus naar een formulering uit een rekeningafschrift en komt terecht op de pagina waaraan het hangt.",
       "p2": "Heb je de herkende tekst handmatig gecorrigeerd, dan zoekt de zoekfunctie in jouw versie en niet in wat de machine had gelezen. Wie een mislukte scan herstelt, repareert die daarmee ook voor het terugvinden.",
-      "p3": "Geüploade bestanden van vóór 20 september 2026 worden achteraf verwerkt: een opschoontaak verwerkt ze alsnog en stopt vanzelf zodra alles erin staat."
+      "p3": "Geüploade bestanden van vóór 20 september 2026 worden achteraf verwerkt: een opschoontaak verwerkt ze alsnog en stopt vanzelf zodra alles erin staat.",
+      "p4": "Sinds 10 december 2026 doorzoekt de zoekfunctie de volledige tekst van een bestand, zelfs bij een dik boek met miljoenen tekens; voorheen zag deze alleen de eerste 200.000 tekens per pagina. Een resultaat in een pdf vermeldt het bestand en de pagina van de pdf waarop het woord staat. Resultaten in de titel of in de tekst van de pagina zelf staan nog steeds vóór resultaten die alleen diep in een bijlage staan."
     },
     "where": "Het zoekveld bovenaan, en Ctrl+K."
   },

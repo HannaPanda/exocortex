@@ -139,6 +139,7 @@
     "idleHint": "Recent bewerkt, of typ voor zoeken in volledige tekst",
     "menuHint": "Backspace in een leeg veld: één niveau terug",
     "inAttachment": "Bijlage {filename}",
+    "inAttachmentPage": "Bijlage {filename}, pagina {page}",
     "openSearchArea": "„{query}” in de uitgebreide zoekfunctie openen",
     "openSearchAreaHint": "Met filters, sortering en zoeken op alleen titel",
     "openChatSearch": "„{query}” in eerdere chats zoeken",

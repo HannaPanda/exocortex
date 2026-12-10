@@ -548,7 +548,8 @@
     "details": {
       "p1": "Gdy tylko tekst pliku zostanie odczytany, staje się częścią tego, co wyszukiwarka wie o stronie. Możesz więc szukać sformułowania z wyciągu bankowego i trafić na stronę, do której jest dołączony.",
       "p2": "Jeśli rozpoznany tekst poprawisz ręcznie, wyszukiwarka szuka w twojej wersji, a nie w tym, co odczytała maszyna. Kto poprawia nieudany skan, naprawia go tym samym także na potrzeby późniejszego odnalezienia.",
-      "p3": "Pliki przesłane przed 20 września 2026 r. zostaną uzupełnione: proces porządkowania przetwarza je w tle i kończy działanie automatycznie, gdy wszystkie zostaną zaindeksowane."
+      "p3": "Pliki przesłane przed 20 września 2026 r. zostaną uzupełnione: proces porządkowania przetwarza je w tle i kończy działanie automatycznie, gdy wszystkie zostaną zaindeksowane.",
+      "p4": "Od 10 grudnia 2026 r. wyszukiwanie przeszukuje cały tekst pliku, nawet w przypadku grubej książki liczącej miliony znaków; wcześniej sprawdzało tylko pierwsze 200 000 znaków na stronę. Trafienie w pliku PDF wskazuje plik oraz stronę PDF, na której znajduje się słowo. Wyniki w tytule lub w tekście samej strony nadal mają pierwszeństwo przed wynikami ukrytymi głęboko w załączniku."
     },
     "where": "Pole wyszukiwania u góry oraz Strg+K."
   },

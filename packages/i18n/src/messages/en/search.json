@@ -139,6 +139,7 @@
     "idleHint": "Recently edited, or type for full-text search",
     "menuHint": "Backspace in an empty field: go back one level",
     "inAttachment": "Attachment {filename}",
+    "inAttachmentPage": "Attachment {filename}, page {page}",
     "openSearchArea": "Open “{query}” in full search",
     "openSearchAreaHint": "With filters, sorting, and title-only search",
     "openChatSearch": "Search “{query}” in past chats",

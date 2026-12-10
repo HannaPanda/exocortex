@@ -548,7 +548,8 @@
     "details": {
       "p1": "As soon as a file’s text is extracted, it becomes part of what search knows about the page. So you search for a phrasing from a bank statement and land on the page it is attached to.",
       "p2": "If you manually corrected the recognized text, search queries your version instead of what the machine read. Anyone repairing a botched scan thereby repairs it for retrieval as well.",
-      "p3": "Uploaded files from before September 20, 2026, are backfilled: a cleanup run catches them up and stops on its own once all are included."
+      "p3": "Uploaded files from before September 20, 2026, are backfilled: a cleanup run catches them up and stops on its own once all are included.",
+      "p4": "Since December 10, 2026, search checks the entire text of a file, even for a thick book with millions of characters; previously, it only saw the first 200,000 characters per page. A match in a PDF names the file and the page of the PDF where the word appears. Matches in the title or text of the page itself still rank before matches found only deep within an attachment."
     },
     "where": "The search field at the top, and Ctrl+K."
   },

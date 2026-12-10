@@ -548,7 +548,8 @@
     "details": {
       "p1": "Sobald der Text einer Datei herausgelesen ist, wird er Teil dessen, was die Suche über die Seite weiß. Du suchst also nach einer Formulierung aus einem Kontoauszug und landest auf der Seite, an der er hängt.",
       "p2": "Hast du den erkannten Text von Hand korrigiert, sucht die Suche in deiner Fassung und nicht in dem, was die Maschine gelesen hatte. Wer einen verhunzten Scan repariert, repariert ihn damit auch für das Wiederfinden.",
-      "p3": "Hochgeladene Dateien von vor dem 20. September 2026 werden nachgetragen: ein Aufräumlauf reicht sie nach und hört von selbst wieder auf, sobald alle drin sind."
+      "p3": "Hochgeladene Dateien von vor dem 20. September 2026 werden nachgetragen: ein Aufräumlauf reicht sie nach und hört von selbst wieder auf, sobald alle drin sind.",
+      "p4": "Seit dem 10. Dezember 2026 durchsucht die Suche den ganzen Text einer Datei, auch bei einem dicken Buch mit Millionen Zeichen; vorher sah sie nur die ersten 200.000 Zeichen je Seite. Ein Treffer in einer PDF nennt die Datei und die Seite der PDF, auf der das Wort steht. Treffer im Titel oder im Text der Seite selbst stehen weiterhin vor Treffern, die nur tief in einem Anhang stehen."
     },
     "where": "Das Suchfeld oben, und Strg+K."
   },

@@ -548,7 +548,8 @@
     "details": {
       "p1": "Non appena il testo di un file viene estratto, entra a far parte di ciò che la ricerca sa sulla pagina. Puoi quindi cercare una frase di un estratto conto e arrivare direttamente alla pagina a cui è allegato.",
       "p2": "Se hai corretto a mano il testo rilevato, la ricerca cerca nella tua versione e non in ciò che la macchina aveva letto. Chi sistema una scansione venuta male la sistema anche ai fini del ritrovamento.",
-      "p3": "I file caricati prima del 20 settembre 2026 vengono integrati successivamente: un processo di pulizia li elabora e si arresta da solo non appena sono tutti inclusi."
+      "p3": "I file caricati prima del 20 settembre 2026 vengono integrati successivamente: un processo di pulizia li elabora e si arresta da solo non appena sono tutti inclusi.",
+      "p4": "Dal 10 dicembre 2026, la ricerca esamina l’intero testo di un file, anche nel caso di un libro voluminoso con milioni di caratteri; prima considerava solo i primi 200.000 caratteri per pagina. Un risultato all’interno di un PDF indica il file e la pagina del PDF in cui compare la parola. I risultati nel titolo o nel testo della pagina stessa continuano ad avere la precedenza rispetto a quelli che compaiono solo in profondità in un allegato."
     },
     "where": "Il campo di ricerca in alto, e Ctrl+K."
   },

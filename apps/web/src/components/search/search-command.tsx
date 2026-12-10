@@ -42,14 +42,17 @@ export interface SearchCommandProps {
  * The innermost heading rather than the whole path: one row of a palette is
  * about sixty characters wide, and on a long page the last heading is the one
  * that says which part of it was found. Words out of an attached file say
- * which file instead, because the page's headings say nothing about it.
+ * which file instead, because the page's headings say nothing about it, and
+ * which page of it when the file is a PDF (issue #387).
  */
 function withPlace(
   result: Pick<SearchResult, 'section' | 'attachment'>,
   snippet: string,
-  inAttachment: (filename: string) => string,
+  inAttachment: (filename: string, page: number | null) => string,
 ): string {
-  if (result.attachment !== null) return `${inAttachment(result.attachment.filename)} · ${snippet}`;
+  if (result.attachment !== null) {
+    return `${inAttachment(result.attachment.filename, result.attachment.page ?? null)} · ${snippet}`;
+  }
   const heading = result.section?.path[result.section.path.length - 1];
   return heading === undefined ? snippet : `${heading} · ${snippet}`;
 }
@@ -284,8 +287,13 @@ export function SearchCommand({ workspaceId, open, onOpenChange, commands }: Sea
         id: result.documentId,
         group: t('groupPages'),
         label: result.title,
-        hint: withPlace(result, result.snippet.replace(/<\/?mark>/g, '').slice(0, 60), (filename) =>
-          t('inAttachment', { filename }),
+        hint: withPlace(
+          result,
+          result.snippet.replace(/<\/?mark>/g, '').slice(0, 60),
+          (filename, page) =>
+            page === null
+              ? t('inAttachment', { filename })
+              : t('inAttachmentPage', { filename, page }),
         ),
         icon: (
           <DocumentIcon

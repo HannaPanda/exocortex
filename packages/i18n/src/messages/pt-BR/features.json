@@ -548,7 +548,8 @@
     "details": {
       "p1": "Assim que o texto de um arquivo é extraído, ele passa a fazer parte do que a pesquisa sabe sobre a página. Assim, você pode pesquisar por uma expressão de um extrato bancário e chegar diretamente à página onde ele está anexado.",
       "p2": "Se você corrigiu manualmente o texto reconhecido, a pesquisa buscará na sua versão e não no que a máquina leu. Quem corrige uma digitalização malfeita também a ajusta para que seja encontrada novamente.",
-      "p3": "Arquivos enviados antes de 20 de setembro de 2026 são processados retroativamente: uma rotina de manutenção faz essa inclusão e para sozinha assim que todos forem indexados."
+      "p3": "Arquivos enviados antes de 20 de setembro de 2026 são processados retroativamente: uma rotina de manutenção faz essa inclusão e para sozinha assim que todos forem indexados.",
+      "p4": "Desde 10 de dezembro de 2026, a busca pesquisa o texto completo de um arquivo, mesmo em um livro volumoso com milhões de caracteres; antes, ela analisava apenas os primeiros 200.000 caracteres por página. Um resultado em um PDF indica o arquivo e a página do PDF onde a palavra se encontra. Resultados no título ou no texto da própria página continuam aparecendo antes de resultados encontrados apenas nas profundezas de um anexo."
     },
     "where": "O campo de pesquisa no topo e Strg+K."
   },

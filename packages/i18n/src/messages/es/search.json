@@ -139,6 +139,7 @@
     "idleHint": "Editado recientemente, o escribe para buscar en el texto completo",
     "menuHint": "Retroceso en un campo vacío: un nivel hacia atrás",
     "inAttachment": "Archivo adjunto {filename}",
+    "inAttachmentPage": "Archivo adjunto {filename}, página {page}",
     "openSearchArea": "Abrir «{query}» en la búsqueda completa",
     "openSearchAreaHint": "Con filtros, ordenación y búsqueda solo en títulos",
     "openChatSearch": "Buscar «{query}» en chats antiguos",

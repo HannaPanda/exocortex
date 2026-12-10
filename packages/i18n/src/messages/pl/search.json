@@ -139,6 +139,7 @@
     "idleHint": "Ostatnio edytowane lub zacznij pisać, aby przeszukać cały tekst",
     "menuHint": "Backspace w pustym polu: jeden poziom wstecz",
     "inAttachment": "Załącznik {filename}",
+    "inAttachmentPage": "Załącznik {filename}, strona {page}",
     "openSearchArea": "Otwórz „{query}” w pełnym wyszukiwaniu",
     "openSearchAreaHint": "Z filtrami, sortowaniem i szukaniem tylko w tytułach",
     "openChatSearch": "Szukaj „{query}” w dawnych czatach",

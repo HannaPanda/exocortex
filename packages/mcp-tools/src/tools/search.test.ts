@@ -53,6 +53,15 @@ describe('exo_search', () => {
     );
   });
 
+  it('names the page of the PDF the words stand on, when it is known (issue #387)', () => {
+    expect(
+      placeOf(hit({ attachment: { attachmentId: 'att1', filename: 'Buch.pdf', page: 412 } })),
+    ).toBe(', im Anhang „Buch.pdf“ (attachmentId: att1, PDF-Seite 412)');
+    expect(
+      placeOf(hit({ attachment: { attachmentId: 'att1', filename: 'Buch.pdf', page: null } })),
+    ).toBe(', im Anhang „Buch.pdf“ (attachmentId: att1)');
+  });
+
   it('says nothing about a hit that is not located', () => {
     expect(placeOf(hit())).toBe('');
   });

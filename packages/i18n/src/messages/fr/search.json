@@ -139,6 +139,7 @@
     "idleHint": "Récemment modifiées, ou tape du texte pour la recherche en texte intégral",
     "menuHint": "Touche Retour arrière dans un champ vide : revenir d’un niveau",
     "inAttachment": "Pièce jointe {filename}",
+    "inAttachmentPage": "Pièce jointe {filename}, page {page}",
     "openSearchArea": "Ouvrir « {query} » dans la recherche avancée",
     "openSearchAreaHint": "Avec filtres, tri et recherche dans le titre uniquement",
     "openChatSearch": "Rechercher « {query} » dans les anciens chats",
