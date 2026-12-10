@@ -628,7 +628,7 @@ export class AttachmentsService {
    * Status and metadata without the text, and without starting anything.
    *
    * This is what a rendered PDF block reads. Both halves matter: pulling up to
-   * 400,000 characters to draw a one-line header would be wasteful, and an
+   * five million characters to draw a one-line header would be wasteful, and an
    * enqueue on render would mean a page full of failed PDFs re-runs extraction
    * every time someone opens it. Starting an extraction stays an explicit act,
    * which is `getText`.

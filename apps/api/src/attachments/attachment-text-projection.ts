@@ -78,6 +78,10 @@ export function projectAttachmentText(
     machineText: attachment.extractedText,
     correction,
     truncated: attachment.textTruncated,
+    truncatedAfterPage:
+      attachment.textTruncated && attachment.correctedText === null
+        ? lastPlacedPage(attachment.textPageStarts)
+        : null,
     waitingSince: null,
     extractedAt: null,
     error: null,
@@ -113,6 +117,17 @@ export function projectAttachmentText(
   }
 
   return { ...base, status: 'not_applicable' };
+}
+
+/**
+ * The number of the last page whose start the stored text holds (issue #384):
+ * where a cut text ends. Null when no page is placed.
+ */
+export function lastPlacedPage(pageStarts: readonly number[]): number | null {
+  for (let index = pageStarts.length - 1; index >= 0; index -= 1) {
+    if ((pageStarts[index] ?? -1) >= 0) return index + 1;
+  }
+  return null;
 }
 
 /** Where the effective text's pages begin: none for a correction (ADR-101). */

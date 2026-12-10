@@ -435,11 +435,16 @@ export const documentTextMetadataSchema = z.object({
 export type DocumentTextMetadata = z.infer<typeof documentTextMetadataSchema>;
 
 /**
- * Extracted text is capped here; a 400k character page is already enormous
- * context. Shared between the worker (which cuts the text) and the API (which
- * caps a human correction to the same length), so the two limits cannot drift.
+ * Extracted text is capped here. Five million characters since issue #384
+ * (ADR-110): the whole text has to arrive, and only an unthinkably large
+ * document is cut, visibly, naming the page it ends on
+ * (`truncatedAfterPage`). It used to be 400,000, which a long book or a big
+ * scan reached without anybody noticing. Nobody reads that much at once: the
+ * text is read through its map (ADR-101). Shared between the worker (which
+ * cuts the text) and the API (which caps a human correction to the same
+ * length), so the two limits cannot drift.
  */
-export const ATTACHMENT_TEXT_MAX_CHARS = 400_000;
+export const ATTACHMENT_TEXT_MAX_CHARS = 5_000_000;
 
 /**
  * How much of a page's attachments may reach its search projection (issue #101).
@@ -449,7 +454,10 @@ export const ATTACHMENT_TEXT_MAX_CHARS = 400_000;
  * copy, and a page carrying five 400,000-character PDFs would otherwise put two
  * million characters into one `tsvector` -- past PostgreSQL's one-megabyte
  * limit, at which point indexing the page fails outright rather than indexing
- * less of it. The budget is per page and shared by its attachments, so the
+ * less of it. Measured for issue #384: five million characters of text make a
+ * `tsvector` of about 3.8 MB, so the search cannot follow the stored text up
+ * to its cap without an index of its own per attachment passage. Until then
+ * the search sees this much and the reading routes see everything. The budget is per page and shared by its attachments, so the
  * failure mode is a long attachment being cut, never a page dropping out of
  * the index.
  */
@@ -496,6 +504,13 @@ export const attachmentTextResponseSchema = z.object({
    * `extractorUnavailable`. Null when nothing waits.
    */
   waitingSince: isoDateTimeSchema.nullable().default(null),
+  /**
+   * The last page the stored machine text still reaches when it was cut
+   * (issue #384): "the PDF is too large, its text ends after page X". Null
+   * when nothing was cut, when the engine knew no pages, and for a
+   * correction, which is a person's text and has no pages.
+   */
+  truncatedAfterPage: z.number().int().positive().nullable().default(null),
   /** Null until an extraction succeeded, and for engines that report nothing. */
   metadata: documentTextMetadataSchema.nullable(),
   extractedAt: isoDateTimeSchema.nullable(),
@@ -542,7 +557,7 @@ export type AttachmentTextReadQuery = z.infer<typeof attachmentTextReadQuerySche
  * `range` are null, and `text` is the whole text as before. With either,
  * `text` is the stretch read (empty when `view` is `map`, never a prefix) and
  * `machineText` is null, because the point of asking is not to receive
- * 400,000 characters.
+ * five million characters.
  */
 // The added fields default to "the whole text" so a reader one deploy ahead of
 // the API, or behind it, still parses the answer as what it was before.
@@ -571,11 +586,11 @@ export const attachmentTextReadResponseSchema = attachmentTextResponseSchema.ext
 export type AttachmentTextReadResponse = z.infer<typeof attachmentTextReadResponseSchema>;
 
 /**
- * The same answer without the two fields that can be 400,000 characters long.
+ * The same answer without the two fields that can be five million characters long.
  *
  * A rendered PDF block wants the page count, the title and whether a
  * correction exists, which together are a few dozen bytes; `text` and
- * `machineText` next to them can each be 400,000 characters. Every PDF on a
+ * `machineText` next to them can each be five million characters. Every PDF on a
  * page would pull all of that just to draw a one-line header, so the two
  * reads are separate. This one is also side-effect free: reading it never
  * starts an extraction, because a render must not enqueue work.

@@ -73,10 +73,15 @@ export interface MediaDocumentInfo {
    * #384); null when nothing waits. Optional for hosts from before it.
    */
   waitingSince?: string | null;
+  /**
+   * The last page a cut text still reaches (issue #384); null when nothing
+   * was cut or no page is known. Optional for hosts from before it.
+   */
+  truncatedAfterPage?: number | null;
 }
 
 /**
- * `MediaDocumentInfo` plus the two fields that can be 400,000 characters long
+ * `MediaDocumentInfo` plus the two fields that can be five million characters long
  * (issue #2). Loaded only when a reader actually asks to see the text, through
  * `MediaInfoResolver.readText`, never as part of the render-time `read`.
  */

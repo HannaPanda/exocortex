@@ -33,6 +33,7 @@ import {
 import { type AnyToolDefinition, defineTool } from '../tool.js';
 
 import { attachmentEditImageTool } from './attachment-edit.js';
+import { describeCorrection } from './attachment-text-notes.js';
 import { attachmentEmbedUrlsTool } from './web-images.js';
 
 /**
@@ -360,22 +361,6 @@ function describeMetadata(metadata: DocumentTextMetadata | null): string {
 }
 
 /**
- * Note prepended when a correction exists, so a model never mistakes a
- * hand-corrected text for the raw machine output, or vice versa (issue #2):
- * `text`/`AttachmentTextResponse.text` is always the corrected version once
- * one exists, and this is what tells the model so.
- */
-function describeCorrection(result: {
-  correction: { editedAt: string } | null;
-  truncated: boolean;
-}): string {
-  const parts: string[] = [];
-  if (result.correction !== null) parts.push('von Hand korrigiert');
-  if (result.truncated) parts.push('maschinell gelesener Anteil gekürzt');
-  return parts.length === 0 ? '' : `[${parts.join(', ')}]\n\n`;
-}
-
-/**
  * Where a stretch that was read sits in the whole, so a model quoting from it
  * knows it holds pages 12 to 14 and not the document (issue #133).
  */
@@ -464,7 +449,7 @@ export const attachmentReadTextTool: AnyToolDefinition = defineTool({
     attachmentId: idSchema,
     /**
      * The same distinction the editor's PDF block makes: drawing a header needs
-     * the metadata, not 400,000 characters, and drawing must not start work.
+     * the metadata, not five million characters, and drawing must not start work.
      */
     includeText: z.boolean().default(true),
     fromPage: z
