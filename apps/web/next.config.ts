@@ -29,6 +29,29 @@ const collaborationOrigin = ((): string => {
 })();
 
 /**
+ * Origins of the object storage, for `connect-src` (issue #272). A large
+ * upload PUTs its parts straight to the storage through pre-signed addresses,
+ * so the browser has to be allowed to talk to it. Both forms an S3 address can
+ * take are named: the endpoint itself (path-style, MinIO) and the bucket as
+ * its subdomain (virtual-hosted, most providers).
+ */
+const storageOrigins = ((): string => {
+  const endpoint = process.env.S3_ENDPOINT;
+  if (endpoint === undefined) return '';
+  try {
+    const url = new URL(endpoint);
+    const origins = [url.origin];
+    const bucket = process.env.S3_BUCKET;
+    if (process.env.S3_FORCE_PATH_STYLE !== 'true' && bucket !== undefined && bucket.length > 0) {
+      origins.push(`${url.protocol}//${bucket}.${url.host}`);
+    }
+    return origins.join(' ');
+  } catch {
+    return '';
+  }
+})();
+
+/**
  * Content Security Policy.
  *
  * Exocortex renders content it did not write: pasted Markdown, text extracted
@@ -50,7 +73,8 @@ const collaborationOrigin = ((): string => {
  *
  * Everything the app loads is same-origin: attachments, images, video, audio
  * and PDFs all come from `/api/attachments/:id/download`, and the collaboration
- * socket shares the origin too. `blob:` is needed because a download is handed
+ * socket shares the origin too. The one thing sent elsewhere is the parts of a
+ * large upload, to the object storage (`storageOrigins`). `blob:` is needed because a download is handed
  * to the browser through `URL.createObjectURL`.
  */
 const contentSecurityPolicy = [
@@ -67,7 +91,7 @@ const contentSecurityPolicy = [
   // collaboration endpoint is named explicitly so the policy keeps holding if it
   // ever moves to a host of its own. In development the API and the
   // collaboration server answer on their own localhost ports.
-  `connect-src 'self' ${collaborationOrigin}${isDevelopment ? ' http://localhost:* ws://localhost:*' : ''}`,
+  `connect-src 'self' ${collaborationOrigin} ${storageOrigins}${isDevelopment ? ' http://localhost:* ws://localhost:*' : ''}`,
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'self'",

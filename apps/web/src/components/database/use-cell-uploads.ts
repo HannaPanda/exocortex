@@ -7,6 +7,7 @@ import * as React from 'react';
 import { type DatabaseRow, type UploadAttachmentResponse } from '@exocortex/contracts';
 
 import { ApiError, uploadRequestWithProgress } from '@/lib/api/client';
+import { LARGE_UPLOAD_THRESHOLD_BYTES, uploadLargeFile } from '@/lib/api/large-upload';
 import { invalidateDatabaseAfterEvent } from '@/lib/api/database-queries';
 import { useFormatter } from '@/lib/formatter';
 
@@ -102,12 +103,24 @@ export function useCellUploads(input: {
       form.append('documentId', target.document.id);
       form.append('propertyId', propertyId);
       form.append('file', file, file.name);
+      const onProgress = (progress: number) => patchEntry(setPending, localId, { progress });
       try {
-        await uploadRequestWithProgress<UploadAttachmentResponse>(
-          `/api/workspaces/${target.document.workspaceId}/attachments`,
-          form,
-          (progress) => patchEntry(setPending, localId, { progress }),
-        );
+        // A large file goes into the storage in parts, past the API (issue #272).
+        if (file.size > LARGE_UPLOAD_THRESHOLD_BYTES) {
+          await uploadLargeFile({
+            workspaceId: target.document.workspaceId,
+            documentId: target.document.id,
+            propertyId,
+            file,
+            onProgress,
+          });
+        } else {
+          await uploadRequestWithProgress<UploadAttachmentResponse>(
+            `/api/workspaces/${target.document.workspaceId}/attachments`,
+            form,
+            onProgress,
+          );
+        }
       } catch (caught) {
         patchEntry(setPending, localId, { error: failure(file.name, caught) });
         return;

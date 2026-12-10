@@ -2,7 +2,8 @@
 
 import { attachmentDownloadPath, type UploadAttachmentResponse } from '@exocortex/contracts';
 
-import { apiRequest, uploadRequest } from './client';
+import { apiRequest, uploadRequestWithProgress } from './client';
+import { LARGE_UPLOAD_THRESHOLD_BYTES, uploadLargeFile } from './large-upload';
 
 /**
  * Uploads a file and returns the **stable** URL to reference it from a document.
@@ -16,15 +17,25 @@ export async function uploadAttachment(input: {
   workspaceId: string;
   documentId: string;
   file: File;
+  /** Share of the file sent so far, 0 to 1. */
+  onProgress?: (share: number) => void;
+  /** Cancels a large upload (issue #272); a small one is over too soon to need it. */
+  signal?: AbortSignal;
 }): Promise<{ id: string; src: string; name: string }> {
-  const form = new FormData();
-  form.append('documentId', input.documentId);
-  form.append('file', input.file, input.file.name);
-
-  const { attachment } = await uploadRequest<UploadAttachmentResponse>(
-    `/api/workspaces/${input.workspaceId}/attachments`,
-    form,
-  );
+  let attachment: UploadAttachmentResponse['attachment'];
+  // A large file goes into the storage in parts, past the API (issue #272).
+  if (input.file.size > LARGE_UPLOAD_THRESHOLD_BYTES) {
+    ({ attachment } = await uploadLargeFile(input));
+  } else {
+    const form = new FormData();
+    form.append('documentId', input.documentId);
+    form.append('file', input.file, input.file.name);
+    ({ attachment } = await uploadRequestWithProgress<UploadAttachmentResponse>(
+      `/api/workspaces/${input.workspaceId}/attachments`,
+      form,
+      input.onProgress ?? (() => undefined),
+    ));
+  }
 
   return {
     // The id as well as the URL: a project asset is bound to a path by id

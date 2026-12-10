@@ -30,6 +30,7 @@ import { ImageLightboxArea } from '@/components/document/image-lightbox-area';
 import { ActiveBlockMarkerSync } from '@/components/editor/active-block-marker-sync';
 import { AgentEditMarkers, createAgentEditMarkers } from '@/components/editor/agent-edit-markers';
 import { AiSelectionReporter } from '@/components/editor/ai-selection-reporter';
+import { EditorUploadList, useEditorUploads } from '@/components/editor/editor-uploads';
 import { AnswerInsertTarget } from '@/components/editor/answer-insert-target';
 import { BlockHandle } from '@/components/editor/block-handle';
 import { useLocalizedBlockCatalog } from '@/components/editor/block-labels';
@@ -376,23 +377,26 @@ function EditorSurface({
     [workspaceId],
   );
 
+  // Files on their way, with how far they got (issue #272).
+  const { uploads, track } = useEditorUploads();
+
   const insertFiles = React.useCallback(
     async (instance: Editor, files: File[], pos: number): Promise<void> => {
       let insertAt = pos;
       for (const file of files) {
-        let uploaded: { src: string; name: string };
-        try {
-          uploaded = await uploadAttachment({ workspaceId, documentId, file });
-        } catch {
-          setUploadError(t('uploadFailed'));
-          continue;
-        }
+        const uploaded = await track(
+          file.name,
+          (signal, onProgress) =>
+            uploadAttachment({ workspaceId, documentId, file, signal, onProgress }),
+          () => setUploadError(t('uploadFailed')),
+        );
+        if (uploaded === null) continue;
         instance.chain().focus().insertContentAt(insertAt, mediaNodeFor(file.type, uploaded)).run();
         // Each inserted block shifts the following ones; append after the last.
         insertAt = instance.state.selection.to;
       }
     },
-    [documentId, t, workspaceId],
+    [documentId, t, track, workspaceId],
   );
 
   // Two strings in the editor's own options. They are in the dependency list
@@ -571,6 +575,7 @@ function EditorSurface({
           </PageLinkPromptContext.Provider>
         </SavedQueryEmbedPromptContext.Provider>
       </DatabaseEmbedPromptContext.Provider>
+      <EditorUploadList uploads={uploads} />
       {uploadError === null ? null : (
         <p className="mt-2 text-xs text-destructive-text" role="alert">
           {uploadError}
