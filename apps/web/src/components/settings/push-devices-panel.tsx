@@ -31,6 +31,7 @@ import {
   useSendTestPush,
   useUpdatePushDevice,
 } from '@/lib/api/push-queries';
+import { useSessionQuery } from '@/lib/api/session-queries';
 import { useFormatter } from '@/lib/formatter';
 import {
   detectPushSupport,
@@ -53,6 +54,12 @@ const DATE_TIME = { dateStyle: 'medium', timeStyle: 'short' } as const;
  * differently.
  */
 const KINDS: readonly PushNotificationKind[] = pushNotificationKinds;
+
+/**
+ * Kinds only the deployment's admins are ever sent (issue #384): offering the
+ * switch to anybody else would be a promise nothing keeps.
+ */
+const ADMIN_ONLY_KINDS: ReadonlySet<PushNotificationKind> = new Set(['EXTRACTION']);
 
 /*
  * The devices this account may be notified on (issue #30, ADR-048).
@@ -277,6 +284,8 @@ function DeviceRow({
   const t = useTranslations('account.pushDevices');
   const format = useFormatter();
   const kindWording = useNotificationKindWording();
+  const isAdmin = useSessionQuery().data?.user?.role === 'admin';
+  const kinds = isAdmin ? KINDS : KINDS.filter((kind) => !ADMIN_ONLY_KINDS.has(kind));
   const meta = [
     t('registeredAt', {
       service: device.service,
@@ -321,7 +330,7 @@ function DeviceRow({
       <p className="mt-1 text-xs text-muted-foreground">{meta}</p>
 
       <div className="mt-3 flex flex-col gap-2">
-        {KINDS.map((kind) => (
+        {kinds.map((kind) => (
           <div key={kind} className="flex items-start gap-3">
             <Switch
               id={`${device.id}-${kind}`}

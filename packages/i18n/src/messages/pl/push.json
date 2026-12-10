@@ -25,5 +25,13 @@
     "doneTitle": "Twoja odpowiedź na czacie SI jest gotowa",
     "failedTitle": "Twoja odpowiedź na czacie SI nie została ukończona",
     "untitled": "Czat SI"
+  },
+  "extraction": {
+    "outageTitle": "Rozpoznawanie tekstu niedostępne",
+    "outageBody": "Rozpoznawanie tekstu dla plików PDF nie odpowiada. {count, plural, one {# PDF czeka} few {# PDF-y czekają} many {# PDF-ów czeka} other {# PDF-a czeka}} na odczytanie.",
+    "recoveredTitle": "Rozpoznawanie tekstu znów działa",
+    "recoveredBody": "Rozpoznawanie tekstu znów działa. {count, plural, =0 {Żaden plik PDF nie wymagał przetworzenia.} one {# PDF został odczytany.} few {# PDF-y zostały odczytane.} many {# PDF-ów zostało odczytanych.} other {# PDF-a zostało odczytanych.}}",
+    "givenUpTitle": "Przerwano próbę dla PDF",
+    "givenUpBody": "{count, plural, one {# PDF został pominięty} few {# PDF-y zostały pominięte} many {# PDF-ów zostało pominiętych} other {# PDF-a zostało pominiętych}} po 24 godzinach bez rozpoznania tekstu. Możesz spróbować ponownie przy pliku."
   }
 }

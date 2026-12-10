@@ -336,6 +336,14 @@
       "source": "e0bf243de9a192a6",
       "output": "355f79f29d7d3c2d"
     },
+    "account.notifications.kinds.EXTRACTION.description": {
+      "source": "f153a4282cdeb3ec",
+      "output": "b7db2bd23cbea1d9"
+    },
+    "account.notifications.kinds.EXTRACTION.label": {
+      "source": "b1f01f52e4620fb2",
+      "output": "d1aa9badef3fe76a"
+    },
     "account.notifications.kinds.FAILURE.description": {
       "source": "f60a55d86e4a9079",
       "output": "3bf9e78c37c19a1c"
@@ -17757,8 +17765,8 @@
       "output": "38eaafbf4025c99d"
     },
     "features.texterkennung.details.p1": {
-      "source": "f121cf781faf3f53",
-      "output": "d82073a0203a1387"
+      "source": "188c55a8e423ce94",
+      "output": "f21c8f03c43cfa59"
     },
     "features.texterkennung.details.p2": {
       "source": "c80f5bbfa5eae0d5",
@@ -20331,6 +20339,30 @@
     "push.comment.title": {
       "source": "87815e5aa311d563",
       "output": "8a1e321c56b46205"
+    },
+    "push.extraction.givenUpBody": {
+      "source": "64f64d59af7ae5c9",
+      "output": "4b01874a2e159006"
+    },
+    "push.extraction.givenUpTitle": {
+      "source": "f0b7896d8b867b3c",
+      "output": "b82dfb1fb9edb9ce"
+    },
+    "push.extraction.outageBody": {
+      "source": "3bf706470d4f47b2",
+      "output": "0edbb4e33b888dd3"
+    },
+    "push.extraction.outageTitle": {
+      "source": "26106baa60feb9ae",
+      "output": "21858d695e75053b"
+    },
+    "push.extraction.recoveredBody": {
+      "source": "1a9a4dd5c1c36ef6",
+      "output": "7787a53028d0636d"
+    },
+    "push.extraction.recoveredTitle": {
+      "source": "63e82ddfe25c5620",
+      "output": "fc63410a20efe779"
     },
     "render.dialog.build": {
       "source": "edc1d6fc7eec9f0b",
@@ -30713,6 +30745,14 @@
     "account.notifications.kinds.COMMENT.label": {
       "source": "e0bf243de9a192a6",
       "output": "b144e59660fc23c1"
+    },
+    "account.notifications.kinds.EXTRACTION.description": {
+      "source": "f153a4282cdeb3ec",
+      "output": "c7fce62ef0f2e4b1"
+    },
+    "account.notifications.kinds.EXTRACTION.label": {
+      "source": "b1f01f52e4620fb2",
+      "output": "7b0c7f11c337b829"
     },
     "account.notifications.kinds.FAILURE.description": {
       "source": "f60a55d86e4a9079",
@@ -48135,8 +48175,8 @@
       "output": "b3f4a5cd1c3b2554"
     },
     "features.texterkennung.details.p1": {
-      "source": "f121cf781faf3f53",
-      "output": "ccd8c0ef47a8c089"
+      "source": "188c55a8e423ce94",
+      "output": "9059e7a1ae26880f"
     },
     "features.texterkennung.details.p2": {
       "source": "c80f5bbfa5eae0d5",
@@ -50709,6 +50749,30 @@
     "push.comment.title": {
       "source": "87815e5aa311d563",
       "output": "a4c3b9ecf6d4d3ab"
+    },
+    "push.extraction.givenUpBody": {
+      "source": "64f64d59af7ae5c9",
+      "output": "07a2d693833be175"
+    },
+    "push.extraction.givenUpTitle": {
+      "source": "f0b7896d8b867b3c",
+      "output": "79b3b43d651d4374"
+    },
+    "push.extraction.outageBody": {
+      "source": "3bf706470d4f47b2",
+      "output": "877c571b2aabea2d"
+    },
+    "push.extraction.outageTitle": {
+      "source": "26106baa60feb9ae",
+      "output": "34a458a66e005fc3"
+    },
+    "push.extraction.recoveredBody": {
+      "source": "1a9a4dd5c1c36ef6",
+      "output": "ad65fe33c2903d78"
+    },
+    "push.extraction.recoveredTitle": {
+      "source": "63e82ddfe25c5620",
+      "output": "f0e8615c4df63a5a"
     },
     "render.dialog.build": {
       "source": "edc1d6fc7eec9f0b",
@@ -61091,6 +61155,14 @@
     "account.notifications.kinds.COMMENT.label": {
       "source": "e0bf243de9a192a6",
       "output": "f79d7a8b3783b5fd"
+    },
+    "account.notifications.kinds.EXTRACTION.description": {
+      "source": "f153a4282cdeb3ec",
+      "output": "4eac043d812c269a"
+    },
+    "account.notifications.kinds.EXTRACTION.label": {
+      "source": "b1f01f52e4620fb2",
+      "output": "fe8113b6efb0cb39"
     },
     "account.notifications.kinds.FAILURE.description": {
       "source": "f60a55d86e4a9079",
@@ -78513,8 +78585,8 @@
       "output": "c762882000b34c39"
     },
     "features.texterkennung.details.p1": {
-      "source": "f121cf781faf3f53",
-      "output": "f2c3cd7f4aa8f543"
+      "source": "188c55a8e423ce94",
+      "output": "6e8ecc2ca434616e"
     },
     "features.texterkennung.details.p2": {
       "source": "c80f5bbfa5eae0d5",
@@ -81087,6 +81159,30 @@
     "push.comment.title": {
       "source": "87815e5aa311d563",
       "output": "5a79f0d97824797f"
+    },
+    "push.extraction.givenUpBody": {
+      "source": "64f64d59af7ae5c9",
+      "output": "ed5bb1adaa500da4"
+    },
+    "push.extraction.givenUpTitle": {
+      "source": "f0b7896d8b867b3c",
+      "output": "66bf234dfce73680"
+    },
+    "push.extraction.outageBody": {
+      "source": "3bf706470d4f47b2",
+      "output": "e63fb0a8b319343a"
+    },
+    "push.extraction.outageTitle": {
+      "source": "26106baa60feb9ae",
+      "output": "7dcbbc21d79e25b3"
+    },
+    "push.extraction.recoveredBody": {
+      "source": "1a9a4dd5c1c36ef6",
+      "output": "02bd194514919de2"
+    },
+    "push.extraction.recoveredTitle": {
+      "source": "63e82ddfe25c5620",
+      "output": "18c60e8d74c96c11"
     },
     "render.dialog.build": {
       "source": "edc1d6fc7eec9f0b",
@@ -91469,6 +91565,14 @@
     "account.notifications.kinds.COMMENT.label": {
       "source": "e0bf243de9a192a6",
       "output": "b8f128c97fcde65d"
+    },
+    "account.notifications.kinds.EXTRACTION.description": {
+      "source": "f153a4282cdeb3ec",
+      "output": "c7841c5c1119d8e1"
+    },
+    "account.notifications.kinds.EXTRACTION.label": {
+      "source": "b1f01f52e4620fb2",
+      "output": "2234775e8915ce56"
     },
     "account.notifications.kinds.FAILURE.description": {
       "source": "f60a55d86e4a9079",
@@ -108891,8 +108995,8 @@
       "output": "de969cb4d8fbd1e3"
     },
     "features.texterkennung.details.p1": {
-      "source": "f121cf781faf3f53",
-      "output": "85470b1bfb7666bf"
+      "source": "188c55a8e423ce94",
+      "output": "c04a5255f14aca5d"
     },
     "features.texterkennung.details.p2": {
       "source": "c80f5bbfa5eae0d5",
@@ -111465,6 +111569,30 @@
     "push.comment.title": {
       "source": "87815e5aa311d563",
       "output": "075648f933c6aa4a"
+    },
+    "push.extraction.givenUpBody": {
+      "source": "64f64d59af7ae5c9",
+      "output": "1465dc4d3fe5e914"
+    },
+    "push.extraction.givenUpTitle": {
+      "source": "f0b7896d8b867b3c",
+      "output": "82f673dbeca29b24"
+    },
+    "push.extraction.outageBody": {
+      "source": "3bf706470d4f47b2",
+      "output": "1295b1fc927998e8"
+    },
+    "push.extraction.outageTitle": {
+      "source": "26106baa60feb9ae",
+      "output": "b35e2bd1c85dfd54"
+    },
+    "push.extraction.recoveredBody": {
+      "source": "1a9a4dd5c1c36ef6",
+      "output": "e00504ecd1bb0ab7"
+    },
+    "push.extraction.recoveredTitle": {
+      "source": "63e82ddfe25c5620",
+      "output": "f8bad6a50ef98d4e"
     },
     "render.dialog.build": {
       "source": "edc1d6fc7eec9f0b",
@@ -121847,6 +121975,14 @@
     "account.notifications.kinds.COMMENT.label": {
       "source": "e0bf243de9a192a6",
       "output": "2f4abc2e5018fdf4"
+    },
+    "account.notifications.kinds.EXTRACTION.description": {
+      "source": "f153a4282cdeb3ec",
+      "output": "a16255f39ae5c46f"
+    },
+    "account.notifications.kinds.EXTRACTION.label": {
+      "source": "b1f01f52e4620fb2",
+      "output": "317f4907b81106e4"
     },
     "account.notifications.kinds.FAILURE.description": {
       "source": "f60a55d86e4a9079",
@@ -139269,8 +139405,8 @@
       "output": "87d83b95ea0745ed"
     },
     "features.texterkennung.details.p1": {
-      "source": "f121cf781faf3f53",
-      "output": "3b9ce43fce8fb413"
+      "source": "188c55a8e423ce94",
+      "output": "464eb2469e60d7fc"
     },
     "features.texterkennung.details.p2": {
       "source": "c80f5bbfa5eae0d5",
@@ -141843,6 +141979,30 @@
     "push.comment.title": {
       "source": "87815e5aa311d563",
       "output": "a93f80522f543399"
+    },
+    "push.extraction.givenUpBody": {
+      "source": "64f64d59af7ae5c9",
+      "output": "d401924c8d359baf"
+    },
+    "push.extraction.givenUpTitle": {
+      "source": "f0b7896d8b867b3c",
+      "output": "f5256b3bc76b32db"
+    },
+    "push.extraction.outageBody": {
+      "source": "3bf706470d4f47b2",
+      "output": "99eafbf1fc281182"
+    },
+    "push.extraction.outageTitle": {
+      "source": "26106baa60feb9ae",
+      "output": "f55055f13d95c27d"
+    },
+    "push.extraction.recoveredBody": {
+      "source": "1a9a4dd5c1c36ef6",
+      "output": "632d57d0c2943b43"
+    },
+    "push.extraction.recoveredTitle": {
+      "source": "63e82ddfe25c5620",
+      "output": "4c60518d086635aa"
     },
     "render.dialog.build": {
       "source": "edc1d6fc7eec9f0b",
@@ -152225,6 +152385,14 @@
     "account.notifications.kinds.COMMENT.label": {
       "source": "e0bf243de9a192a6",
       "output": "fe6f8513226bdb82"
+    },
+    "account.notifications.kinds.EXTRACTION.description": {
+      "source": "f153a4282cdeb3ec",
+      "output": "2d513e64c041eb3a"
+    },
+    "account.notifications.kinds.EXTRACTION.label": {
+      "source": "b1f01f52e4620fb2",
+      "output": "0dad7254e7f0430b"
     },
     "account.notifications.kinds.FAILURE.description": {
       "source": "f60a55d86e4a9079",
@@ -169647,8 +169815,8 @@
       "output": "15d9082eff01405f"
     },
     "features.texterkennung.details.p1": {
-      "source": "f121cf781faf3f53",
-      "output": "264b306a133f7030"
+      "source": "188c55a8e423ce94",
+      "output": "68c4f5d8c6ff79a2"
     },
     "features.texterkennung.details.p2": {
       "source": "c80f5bbfa5eae0d5",
@@ -172221,6 +172389,30 @@
     "push.comment.title": {
       "source": "87815e5aa311d563",
       "output": "bae692c747c38c2b"
+    },
+    "push.extraction.givenUpBody": {
+      "source": "64f64d59af7ae5c9",
+      "output": "ab4135f223c2669b"
+    },
+    "push.extraction.givenUpTitle": {
+      "source": "f0b7896d8b867b3c",
+      "output": "3c6fc6b3a53ff5bf"
+    },
+    "push.extraction.outageBody": {
+      "source": "3bf706470d4f47b2",
+      "output": "97b1d8710492eb71"
+    },
+    "push.extraction.outageTitle": {
+      "source": "26106baa60feb9ae",
+      "output": "fb876ed8b9df5852"
+    },
+    "push.extraction.recoveredBody": {
+      "source": "1a9a4dd5c1c36ef6",
+      "output": "4360dacbe4ec4014"
+    },
+    "push.extraction.recoveredTitle": {
+      "source": "63e82ddfe25c5620",
+      "output": "9a0520902b109de0"
     },
     "render.dialog.build": {
       "source": "edc1d6fc7eec9f0b",
@@ -182603,6 +182795,14 @@
     "account.notifications.kinds.COMMENT.label": {
       "source": "e0bf243de9a192a6",
       "output": "485067ce7d940f97"
+    },
+    "account.notifications.kinds.EXTRACTION.description": {
+      "source": "f153a4282cdeb3ec",
+      "output": "c28e4fd4c4ffaa5c"
+    },
+    "account.notifications.kinds.EXTRACTION.label": {
+      "source": "b1f01f52e4620fb2",
+      "output": "0594c5fba43d888b"
     },
     "account.notifications.kinds.FAILURE.description": {
       "source": "f60a55d86e4a9079",
@@ -200025,8 +200225,8 @@
       "output": "4bcdc9d2d8bdeabb"
     },
     "features.texterkennung.details.p1": {
-      "source": "f121cf781faf3f53",
-      "output": "900e435d4427d482"
+      "source": "188c55a8e423ce94",
+      "output": "ad90dd670a890485"
     },
     "features.texterkennung.details.p2": {
       "source": "c80f5bbfa5eae0d5",
@@ -202599,6 +202799,30 @@
     "push.comment.title": {
       "source": "87815e5aa311d563",
       "output": "b0431bd89572b11c"
+    },
+    "push.extraction.givenUpBody": {
+      "source": "64f64d59af7ae5c9",
+      "output": "d596b8990099c05e"
+    },
+    "push.extraction.givenUpTitle": {
+      "source": "f0b7896d8b867b3c",
+      "output": "a8ed48f19f9a462b"
+    },
+    "push.extraction.outageBody": {
+      "source": "3bf706470d4f47b2",
+      "output": "61557ec17dc6cc8f"
+    },
+    "push.extraction.outageTitle": {
+      "source": "26106baa60feb9ae",
+      "output": "e5afb1c3f507faf2"
+    },
+    "push.extraction.recoveredBody": {
+      "source": "1a9a4dd5c1c36ef6",
+      "output": "b719ce373a9c6bee"
+    },
+    "push.extraction.recoveredTitle": {
+      "source": "63e82ddfe25c5620",
+      "output": "e35814714922bb4f"
     },
     "render.dialog.build": {
       "source": "edc1d6fc7eec9f0b",

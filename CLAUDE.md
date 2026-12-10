@@ -1115,7 +1115,10 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   file stays `PENDING` with `textWaitingSince` and a growing `textRetryAt`
   (`nextExtractionRetry`, two minutes to two hours) that the
   `retry-waiting-attachments` sweep claims with a lease; after 24 hours it is
-  `FAILED` with `extractorUnavailable`, retryable from the file bar.
+  `FAILED` with `extractorUnavailable`, retryable from the file bar. The
+  admins hear about an outage once, its end and every file given up, as the
+  push occasion `EXTRACTION` and over Telegram, from one `extraction_outage`
+  row per outage; counts only, never a file.
   Full list: `docs/adr/`.
 
 ## How to extend the system

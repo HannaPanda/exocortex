@@ -11,7 +11,7 @@ encrypted to.
 ## The two axes
 
 An **occasion** is what happened: `SHARE`, `COMMENT`, `CALENDAR`, `AGENT`,
-`FAILURE`, `AI_RUN`. A
+`FAILURE`, `AI_RUN`, `EXTRACTION`. A
 **channel** is how it travels: `PUSH` or `EMAIL`. They are separate on purpose.
 Before issue #105 they were not — push knew three kinds on a device, mail knew
 six template names, and the same event was called different things on each
@@ -28,15 +28,16 @@ settings page reads it, and the API fills `label` and `description` of
 `GET /api/me/notification-preferences` from the same entries in the
 requester's language (ADR-062).
 
-| Occasion   | Channel | Modes                            | Default     | Preference lives |
-| ---------- | ------- | -------------------------------- | ----------- | ---------------- |
-| `SHARE`    | `EMAIL` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
-| `COMMENT`  | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `COMMENT`  | `EMAIL` | `OFF`/`IMMEDIATE`/`DAILY_DIGEST` | `OFF`       | the account      |
-| `CALENDAR` | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `AGENT`    | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `FAILURE`  | `EMAIL` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
-| `AI_RUN`   | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| Occasion     | Channel | Modes                            | Default     | Preference lives |
+| ------------ | ------- | -------------------------------- | ----------- | ---------------- |
+| `SHARE`      | `EMAIL` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
+| `COMMENT`    | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `COMMENT`    | `EMAIL` | `OFF`/`IMMEDIATE`/`DAILY_DIGEST` | `OFF`       | the account      |
+| `CALENDAR`   | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `AGENT`      | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `FAILURE`    | `EMAIL` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
+| `AI_RUN`     | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `EXTRACTION` | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
 
 `SHARE` has no push row because a share is not a moment: the person it concerns
 is usually not here when it happens, and may have no device registered at all.
@@ -63,6 +64,19 @@ It has no push row because what it reports is still true tomorrow. It is not
 a channel for background faults in general: a failed queue job, an index that
 could not be rebuilt or a lost worker belongs to the logs and the alerts,
 because the person reading such a mail is not the person who could fix it.
+
+`EXTRACTION` is the PDF text engine stopping, coming back, or giving up a
+file after it waited 24 hours (issue #384, ADR-110). It goes to the
+deployment's admins (`User.role = ADMIN`) and nobody else, so the device panel
+offers the switch to admins only; the migration that added it gave it to the
+admins' existing devices, because they asked for exactly this message. The
+`retry-waiting-attachments` sweep sends it from one `extraction_outage` row
+per outage: one message when a file has waited five minutes
+(`OUTAGE_ANNOUNCE_AFTER_MS`), one when nothing waits any more and the engine
+read something again, one per batch of files given up. It names counts, never
+a file or a workspace, and opens `/admin`. The same words go to Telegram
+through Hermes when `CALENDAR_REMINDER_COMMAND` and `CALENDAR_REMINDER_TARGET`
+are set, in the deployment's language.
 
 `AI_RUN` is an AI chat answer the person asked for, ready, failed or ended on
 a question after at least 20 seconds (`AI_RUN_NOTIFY_AFTER_MS`, issue #320).

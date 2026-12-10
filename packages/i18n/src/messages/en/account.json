@@ -175,6 +175,10 @@
       "AI_RUN": {
         "label": "Replies in AI chat",
         "description": "A reply you have been waiting on for at least 20 seconds is ready, failed, or ends with a follow-up question. Mentions only the chat, never the reply, and stays quiet as long as eXocortex is visibly open on this device."
+      },
+      "EXTRACTION": {
+        "label": "Text extraction disruption (admins only)",
+        "description": "Text extraction for PDFs is not responding, running again, or a PDF was abandoned after waiting for 24 hours. Only mentions how many PDFs are affected, never a specific file."
       }
     }
   },

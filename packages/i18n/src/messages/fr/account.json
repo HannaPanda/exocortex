@@ -175,6 +175,10 @@
       "AI_RUN": {
         "label": "Réponses dans le chat IA",
         "description": "Une réponse que tu as attendue pendant au moins 20 secondes est prête, a échoué ou se termine par une question. Ne mentionne que le chat, jamais la réponse, et reste discret tant qu’eXocortex est visiblement ouvert sur cet appareil."
+      },
+      "EXTRACTION": {
+        "label": "Incident de reconnaissance de texte (admins uniquement)",
+        "description": "La reconnaissance de texte pour les PDF ne répond plus, fonctionne à nouveau ou un PDF a été abandonné après 24 heures d’attente. Indique uniquement le nombre de PDF concernés, jamais de fichier."
       }
     }
   },

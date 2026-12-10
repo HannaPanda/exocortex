@@ -25,5 +25,13 @@
     "doneTitle": "Sua resposta no chat de IA está pronta",
     "failedTitle": "Sua resposta no chat de IA não pôde ser concluída",
     "untitled": "Chat de IA"
+  },
+  "extraction": {
+    "outageTitle": "Reconhecimento de texto instável",
+    "outageBody": "O reconhecimento de texto para PDFs não está respondendo. {count, plural, one {# PDF aguarda} many {# PDFs aguardam} other {# PDFs aguardam}} para ser lido.",
+    "recoveredTitle": "Reconhecimento de texto funcionando novamente",
+    "recoveredBody": "O reconhecimento de texto voltou a funcionar. {count, plural, =0 {Nenhum PDF precisou ser processado.} one {# PDF foi processado.} many {# PDFs foram processados.} other {# PDFs foram processados.}}",
+    "givenUpTitle": "PDF cancelado",
+    "givenUpBody": "{count, plural, one {# PDF foi cancelado} many {# PDFs foram cancelados} other {# PDFs foram cancelados}} após 24 horas sem reconhecimento de texto. Você pode tentar novamente no arquivo."
   }
 }

@@ -43,6 +43,17 @@ calling again at once does not help.
 Only a thrown engine waits. A file an engine read and found empty is
 `noTextLayer` as before, and a storage error still goes to BullMQ.
 
+**The admins hear about an outage, not about every file.** The
+`retry-waiting-attachments` sweep keeps one `extraction_outage` row per
+outage and decides with `decideOutage` from counts alone: the outage is
+announced once a file has waited five minutes (so a container restarting once
+wakes nobody), its end once nothing waits and the engine read at least one PDF
+again (a queue emptied by giving up is not a recovery), and every batch of
+files given up, which the extraction job counts on the open row. The messages
+go as the push occasion `EXTRACTION` (ADR-052, device-switchable, admins
+only) and over Telegram through the calendar reminder's Hermes sender. They
+carry counts, never a file name, a workspace or text from a PDF.
+
 ## Consequences
 
 - A Docling outage costs nothing and loses nothing: the files are read when it

@@ -175,6 +175,10 @@
       "AI_RUN": {
         "label": "Odpowiedzi na czacie AI",
         "description": "Odpowiedź, na którą czekasz co najmniej 20 sekund, jest gotowa, nie powiodła się lub wymaga doprecyzowania. Wskazuje tylko czat, nigdy samą treść odpowiedzi, i nie wyświetla powiadomień, gdy eXocortex jest widoczny na tym urządzeniu."
+      },
+      "EXTRACTION": {
+        "label": "Awaria rozpoznawania tekstu (tylko administratorzy)",
+        "description": "Rozpoznawanie tekstu w plikach PDF przestało odpowiadać, wznowiło działanie lub dany plik PDF został porzucony po 24 godzinach oczekiwania. Podaje tylko liczbę plików PDF, których to dotyczy, nigdy sam plik."
       }
     }
   },

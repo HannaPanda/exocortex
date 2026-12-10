@@ -175,6 +175,10 @@
       "AI_RUN": {
         "label": "Respuestas en el chat de IA",
         "description": "Una respuesta que has estado esperando al menos 20 segundos está lista, ha fallado o termina con una pregunta. Solo indica el chat, nunca la respuesta, y no emite avisos mientras eXocortex esté visiblemente abierto en este dispositivo."
+      },
+      "EXTRACTION": {
+        "label": "Fallo en el reconocimiento de texto (solo admins)",
+        "description": "El reconocimiento de texto para PDF deja de responder, vuelve a funcionar o se ha descartado un PDF tras 24 horas de espera. Solo indica cuántos PDF están afectados, nunca un archivo en concreto."
       }
     }
   },

@@ -25,5 +25,13 @@
     "doneTitle": "Ta réponse dans le chat IA est prête",
     "failedTitle": "Ta réponse dans le chat IA n’a pas pu aboutir",
     "untitled": "Chat IA"
+  },
+  "extraction": {
+    "outageTitle": "Reconnaissance de texte interrompue",
+    "outageBody": "La reconnaissance de texte pour les PDF ne répond pas. {count, plural, one {# PDF attend} many {# de PDF attendent} other {# PDF attendent}} d’être traités.",
+    "recoveredTitle": "Reconnaissance de texte rétablie",
+    "recoveredBody": "La reconnaissance de texte fonctionne à nouveau. {count, plural, =0 {Aucun PDF n’a dû être rattrapé.} one {# PDF a été traité.} many {# de PDF ont été traités.} other {# PDF ont été traités.}}",
+    "givenUpTitle": "PDF abandonné",
+    "givenUpBody": "{count, plural, one {# PDF a été abandonné} many {# de PDF ont été abandonnés} other {# PDF ont été abandonnés}} après 24 heures sans reconnaissance de texte. Tu peux réessayer directement sur le fichier."
   }
 }

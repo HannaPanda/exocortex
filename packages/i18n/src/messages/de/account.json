@@ -175,6 +175,10 @@
       "AI_RUN": {
         "label": "Antworten im KI-Chat",
         "description": "Eine Antwort, auf die du mindestens 20 Sekunden gewartet hast, ist fertig, fehlgeschlagen oder endet mit einer Rückfrage. Nennt nur den Chat, nie die Antwort, und bleibt still, solange eXocortex auf diesem Gerät sichtbar offen ist."
+      },
+      "EXTRACTION": {
+        "label": "Störung der Texterkennung (nur Admins)",
+        "description": "Die Texterkennung für PDFs antwortet nicht mehr, läuft wieder, oder eine PDF wurde nach 24 Stunden Warten aufgegeben. Nennt nur, wie viele PDFs betroffen sind, nie eine Datei."
       }
     }
   },

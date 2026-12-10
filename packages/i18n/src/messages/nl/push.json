@@ -25,5 +25,13 @@
     "doneTitle": "Je antwoord in de AI-chat is er",
     "failedTitle": "Je antwoord in de AI-chat is niet voltooid",
     "untitled": "AI-chat"
+  },
+  "extraction": {
+    "outageTitle": "Tekstherkenning verstoord",
+    "outageBody": "De tekstherkenning voor pdf’s reageert niet. {count, plural, one {# pdf wacht} other {# pdf’s wachten}} erop om gelezen te worden.",
+    "recoveredTitle": "Tekstherkenning werkt weer",
+    "recoveredBody": "De tekstherkenning leest weer. {count, plural, =0 {Er hoefde geen pdf te worden ingehaald.} one {# pdf is alsnog gelezen.} other {# pdf’s zijn alsnog gelezen.}}",
+    "givenUpTitle": "Pdf opgegeven",
+    "givenUpBody": "{count, plural, one {# pdf is} other {# pdf’s zijn}} na 24 uur zonder tekstherkenning opgegeven. Je kunt het bij het bestand opnieuw proberen."
   }
 }

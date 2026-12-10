@@ -25,5 +25,13 @@
     "doneTitle": "Your reply in AI chat is ready",
     "failedTitle": "Your reply in AI chat could not be completed",
     "untitled": "AI chat"
+  },
+  "extraction": {
+    "outageTitle": "Text recognition disrupted",
+    "outageBody": "Text recognition for PDFs is not responding. {count, plural, one {# PDF is waiting} other {# PDFs are waiting}} to be read.",
+    "recoveredTitle": "Text recognition is running again",
+    "recoveredBody": "Text recognition is reading again. {count, plural, =0 {No PDF needed to be processed.} one {# PDF has been processed.} other {# PDFs have been processed.}}",
+    "givenUpTitle": "PDF given up on",
+    "givenUpBody": "{count, plural, one {# PDF was} other {# PDFs were}} given up on after 24 hours without text recognition. You can try again on the file."
   }
 }

@@ -82,7 +82,9 @@ export const pushDeviceUpdateTool: AnyToolDefinition = defineTool({
     'Seite oder Antwort im eigenen Gesprächsfaden), AGENT (was exo_push_send schickt) und ' +
     'AI_RUN (eine eigene KI-Chat-Antwort ist nach mindestens 20 Sekunden fertig, ' +
     'fehlgeschlagen oder endet mit einer Rückfrage; nennt nur den Chat, nicht die Antwort, und ' +
-    'bleibt still, solange eXocortex auf dem Gerät sichtbar offen ist). Geräte, die vor dieser ' +
+    'bleibt still, solange eXocortex auf dem Gerät sichtbar offen ist) sowie, nur für Admins, ' +
+    'EXTRACTION (die Texterkennung für PDFs ist gestört, läuft wieder oder hat eine PDF nach ' +
+    '24 Stunden aufgegeben; nur Anzahlen, nie eine Datei). Geräte, die vor AI_RUN ' +
     'Art angemeldet wurden, haben sie nicht und bekommen sie nur, wenn man sie einschaltet. ' +
     'Die Geräte-Kennung steht in exo_push_devices.',
   inputSchema: z.object({

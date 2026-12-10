@@ -25,5 +25,13 @@
     "doneTitle": "Deine Antwort im KI-Chat ist da",
     "failedTitle": "Deine Antwort im KI-Chat ist nicht fertig geworden",
     "untitled": "KI-Chat"
+  },
+  "extraction": {
+    "outageTitle": "Texterkennung gestört",
+    "outageBody": "Die Texterkennung für PDFs antwortet nicht. {count, plural, one {# PDF wartet} other {# PDFs warten}} darauf, gelesen zu werden.",
+    "recoveredTitle": "Texterkennung läuft wieder",
+    "recoveredBody": "Die Texterkennung liest wieder. {count, plural, =0 {Keine PDF musste nachgelesen werden.} one {# PDF ist nachgelesen.} other {# PDFs sind nachgelesen.}}",
+    "givenUpTitle": "PDF aufgegeben",
+    "givenUpBody": "{count, plural, one {# PDF wurde} other {# PDFs wurden}} nach 24 Stunden ohne Texterkennung aufgegeben. An der Datei lässt es sich erneut versuchen."
   }
 }
