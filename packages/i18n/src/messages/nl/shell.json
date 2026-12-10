@@ -472,7 +472,8 @@
         "overview": "overzichtspagina samenvatting digest",
         "render": "publiceren pdf export pandoc",
         "projects": "project latex build compileren",
-        "agents": "agenten sessie postvak"
+        "agents": "agenten sessie postvak",
+        "attachments": "bijlagen bestanden upload uploaden grootte limiet opslag"
       },
       "menu": "Instellingen",
       "menuKeywords": "instellingen settings opties configuratie",

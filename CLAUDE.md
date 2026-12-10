@@ -1146,6 +1146,14 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   passage counts only while its file is live on its page; trust, archive
   and scoping are the projection's. `backfill-attachment-search-passages`
   catches up ten pages per run and drops passages of moved or deleted files.
+- ADR-113: a large file goes into the storage in parts, past the API. Above
+  20 MB the browser (and an agent's script) PUTs parts to addresses the API
+  signs one at a time for the holder of a secret from the start; completing
+  asks the storage which parts exist, checks they add up to the announced
+  size, reads the type from the first 512 KiB and only then creates the
+  attachment. The limit is `attachments.maxUploadBytes`; an unfinished upload
+  expires a day after its last part and the daily sweep aborts it, plus any
+  unfinished multipart upload no row knows about. `byteSize` is a double.
   Full list: `docs/adr/`.
 
 ## How to extend the system

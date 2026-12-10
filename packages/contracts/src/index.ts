@@ -12,6 +12,7 @@ export * from './ai-runtime';
 export * from './ai-trust';
 export * from './attachment-text-map';
 export * from './attachments';
+export * from './large-uploads';
 export * from './attention';
 export * from './auth';
 export * from './automation-schedule';

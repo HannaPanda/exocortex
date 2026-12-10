@@ -943,6 +943,17 @@
       "p3": "Afterwards, the file is a regular attachment, checked and stored just like one you drag into the editor. Using exo_attachment_upload_ticket_get, the agent can check whether the file arrived and receives the URL to embed it in a page."
     }
   },
+  "grosse-dateien-hochladen": {
+    "title": "Upload large files, up to 10 GB",
+    "summary": "Videos, large PDFs, and archives can now be dragged onto a page, even if they are several gigabytes in size. You see how far the upload has progressed, and an interrupted upload resumes right where it left off.",
+    "where": "Drag a file onto a page or insert it via the / menu; progress is shown below the text. The limit can be found under Settings, Administration, Attachments.",
+    "details": {
+      "p1": "A file over 20 MB goes straight to storage in chunks of at least 16 MB, no longer passing through the eXocortex server. Under the editor, you can see how much has already been uploaded, and you can cancel the upload there. If the connection drops briefly, the browser retries the chunk.",
+      "p2": "If you close the tab mid-upload, simply drag the same file onto the page again later: chunks that have already arrived are skipped. An upload with no activity for a day is cleaned up, along with its chunks in storage.",
+      "p3": "The maximum file size is set in the administration (Settings, Attachments); the default is 10 GB. Text recognition continues to read files only up to its own limit; a larger PDF is there, but will not be searchable.",
+      "p4": "Agents follow the same path: exo_attachment_large_upload_start provides a secret address and a script that uploads the file in chunks, while exo_attachment_large_upload_complete finalizes it. With exo_attachment_large_upload_get, _list, and _abort, agents and the AI in chat can see an upload’s progress and cancel it."
+    }
+  },
   "angeheftete-quellen": {
     "title": "Pin multiple sources to a chat",
     "summary": "Alongside the open page, you can pin additional pages, database views, and saved searches to a chat. They stay attached even as you browse around, and above the input field you can always see the full list of what is included.",

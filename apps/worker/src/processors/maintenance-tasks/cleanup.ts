@@ -387,6 +387,92 @@ export const pruneInvitations: MaintenanceTask = async ({ prisma, logger, report
 const UPLOAD_TICKET_RETENTION_MS = DAY_MS;
 
 /**
+ * How long the storage may hold an unfinished multipart upload that no open
+ * row knows about before the sweep aborts it. Longer than an upload can stay
+ * open without a part being signed, so a running one is never touched.
+ */
+const ORPHANED_MULTIPART_GRACE_MS = 2 * DAY_MS;
+
+/** How long an ended large upload's row stays readable. */
+const LARGE_UPLOAD_RETENTION_MS = 30 * DAY_MS;
+
+/**
+ * Ends the large uploads nobody finished (issue #272), parts and all.
+ *
+ * An open upload expires a day after its last part address was signed; its
+ * parts are aborted in the storage and the row marked `expired`, so the
+ * starter can still read what happened. Then the storage itself is asked for
+ * unfinished uploads no open row knows about (a row that went with its
+ * workspace or page, a crash between the two writes): those are aborted too
+ * once they are older than any upload can stay open. Ended rows go after a
+ * month. Part of the upload-ticket sweep, because they are the same kind of
+ * thing: an address handed out for bytes that may never come.
+ */
+async function endAbandonedLargeUploads(context: MaintenanceContext): Promise<void> {
+  const { prisma, storage, logger, reportProgress } = context;
+  await reportProgress(5, 'endingLargeUploads');
+  const now = new Date();
+  const expired = await prisma.attachmentLargeUpload.findMany({
+    where: { status: 'OPEN', expiresAt: { lt: now } },
+    select: { id: true, storageKey: true, s3UploadId: true },
+  });
+  let ended = 0;
+  for (const upload of expired) {
+    try {
+      await storage.abortMultipartUpload({ key: upload.storageKey, uploadId: upload.s3UploadId });
+      await prisma.attachmentLargeUpload.update({
+        where: { id: upload.id },
+        data: { status: 'ABORTED', failureCode: 'expired', completedAt: now },
+      });
+      ended += 1;
+    } catch (error) {
+      logger.warn('Could not end an expired large upload', {
+        uploadId: upload.id,
+        reason: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+
+  const open = new Set(
+    (
+      await prisma.attachmentLargeUpload.findMany({
+        where: { status: 'OPEN' },
+        select: { s3UploadId: true },
+      })
+    ).map((row) => row.s3UploadId),
+  );
+  let orphans = 0;
+  try {
+    const unfinished = await storage.listMultipartUploads({ prefix: 'workspaces/' });
+    for (const upload of unfinished) {
+      if (open.has(upload.uploadId)) continue;
+      if (
+        upload.initiatedAt !== null &&
+        upload.initiatedAt.getTime() > now.getTime() - ORPHANED_MULTIPART_GRACE_MS
+      ) {
+        continue;
+      }
+      await storage.abortMultipartUpload({ key: upload.key, uploadId: upload.uploadId });
+      orphans += 1;
+    }
+  } catch (error) {
+    logger.warn('Could not sweep unfinished uploads in the storage', {
+      reason: error instanceof Error ? error.message : String(error),
+    });
+  }
+
+  const pruned = await prisma.attachmentLargeUpload.deleteMany({
+    where: {
+      status: { not: 'OPEN' },
+      completedAt: { lt: new Date(now.getTime() - LARGE_UPLOAD_RETENTION_MS) },
+    },
+  });
+  if (ended > 0 || orphans > 0 || pruned.count > 0) {
+    logger.info('Abandoned large uploads ended', { ended, orphans, pruned: pruned.count });
+  }
+}
+
+/**
  * Removes upload tickets a day after they expired (ADR-064), and the download
  * tickets beside them (issue #204).
  *
@@ -397,7 +483,9 @@ const UPLOAD_TICKET_RETENTION_MS = DAY_MS;
  * One task for both kinds rather than a second schedule: they are the same
  * thing in two directions, and nothing reads either after it expired.
  */
-export const pruneUploadTickets: MaintenanceTask = async ({ prisma, logger, reportProgress }) => {
+export const pruneUploadTickets: MaintenanceTask = async (context) => {
+  const { prisma, logger, reportProgress } = context;
+  await endAbandonedLargeUploads(context);
   await reportProgress(10, 'pruningUploadTickets');
   const before = new Date(Date.now() - UPLOAD_TICKET_RETENTION_MS);
   const uploads = await prisma.attachmentUploadTicket.deleteMany({

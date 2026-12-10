@@ -943,6 +943,17 @@
       "p3": "Le fichier devient ensuite une pièce jointe tout à fait normale, vérifiée et enregistrée exactement comme celle que tu glisses dans l’éditeur. Grâce à exo_attachment_upload_ticket_get, l’agent peut vérifier si le fichier est bien arrivé et obtenir l’adresse pour l’intégrer dans une page."
     }
   },
+  "grosse-dateien-hochladen": {
+    "title": "Téléversement de gros fichiers, jusqu’à 10 Go",
+    "summary": "Tu peux désormais glisser des vidéos, de volumineux PDF et des archives sur une page, même s’ils font plusieurs gigaoctets. Tu vois la progression de l’envoi, et un téléversement interrompu reprend là où il s’était arrêté.",
+    "where": "Glisse un fichier sur une page ou insère-le via le menu / ; la progression s’affiche sous le texte. La limite maximale se trouve sous Paramètres, Administration, Pièces jointes.",
+    "details": {
+      "p1": "Un fichier de plus de 20 Mo est envoyé par morceaux d’au moins 16 Mo directement dans le stockage, sans plus transiter par le serveur d’eXocortex. Sous l’éditeur, tu vois ce qui a déjà été envoyé et tu peux y annuler le téléversement. Si la connexion est brièvement interrompue, le navigateur réessaie d’envoyer le morceau.",
+      "p2": "Si tu fermes l’onglet en plein téléversement, glisse simplement le même fichier une nouvelle fois sur la page plus tard : les morceaux déjà arrivés sont ignorés. Un téléversement inactif pendant une journée est nettoyé, tout comme ses morceaux dans le stockage.",
+      "p3": "La taille maximale d’un fichier est configurée par l’administration (Paramètres, Pièces jointes), avec 10 Go par défaut. La reconnaissance de texte continue de lire uniquement les fichiers respectant sa propre limite ; un PDF plus volumineux est bien présent, mais n’est pas indexé pour la recherche.",
+      "p4": "Les agents suivent le même parcours : exo_attachment_large_upload_start fournit une adresse secrète et un script qui téléverse le fichier par morceaux, puis exo_attachment_large_upload_complete finalise l’envoi. Grâce à exo_attachment_large_upload_get, _list et _abort, les agents et l’IA dans le chat peuvent voir l’état d’un téléversement et l’annuler."
+    }
+  },
   "angeheftete-quellen": {
     "title": "Épingler plusieurs sources à un chat",
     "summary": "En plus de la page ouverte, tu peux épingler d’autres pages, des vues de base de données et des recherches enregistrées à un chat. Elles restent attachées même si tu navigues ailleurs, et la liste complète de ce qui est inclus s’affiche en permanence au-dessus du champ de saisie.",

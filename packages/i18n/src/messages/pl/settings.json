@@ -229,7 +229,8 @@
     "overview": "Strony przeglądowe",
     "render": "Publikowanie",
     "projects": "Projekty",
-    "agents": "Agenci"
+    "agents": "Agenci",
+    "attachments": "Załączniki"
   },
   "keys": {
     "ai": {
@@ -714,6 +715,12 @@
       "buildRetentionDays": {
         "label": "Czas przechowywania dzienników budowania (dni)",
         "help": "Przez ten czas ukończone kompilacje wraz z dziennikiem i listą błędów pozostają widoczne. Pliki PDF pozostają jako załączniki."
+      }
+    },
+    "attachments": {
+      "maxUploadBytes": {
+        "label": "Maksymalny rozmiar pliku na upload",
+        "help": "Górny limit dla pojedynczego przesyłanego pliku. Duże pliki trafiają do magazynu w częściach, więc nie jest to ograniczenie techniczne, lecz decyzja o tym, ile miejsca w magazynie może zająć jeden plik."
       }
     }
   },

@@ -384,7 +384,12 @@ and is provided in `apps/api/src/platform/platform.module.ts` and in
 `apps/worker/src/runtime.ts`. Object keys must stay server-derived
 (`buildAttachmentKey`); clients never choose keys. `copyObject` has to copy
 inside the backend (S3 `CopyObject`) rather than through the application,
-because a copied database row copies its files that way (issue #316). The backup
+because a copied database row copies its files that way (issue #316). The
+multipart methods (`createMultipartUpload`, `createUploadPartUrl`,
+`listUploadedParts`, `completeMultipartUpload`, `abortMultipartUpload`,
+`listMultipartUploads`) carry large uploads past the application (issue #272,
+ADR-113), and `ensureUploadCors` writes the bucket's CORS rule for the
+browser's part PUTs; a backend without CORS answers false. The backup
 (`deploy/backup-to-mega.sh`) speaks S3 through `mc` and would need a path of its
 own.
 

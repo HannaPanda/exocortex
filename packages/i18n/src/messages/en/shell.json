@@ -472,7 +472,8 @@
         "overview": "overview page summary digest",
         "render": "publish pdf export pandoc",
         "projects": "project latex build compile",
-        "agents": "agents session inbox"
+        "agents": "agents session inbox",
+        "attachments": "attachments files upload uploaded size limit storage"
       },
       "menu": "Settings",
       "menuKeywords": "settings options configuration preferences",

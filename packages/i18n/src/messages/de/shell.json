@@ -472,7 +472,8 @@
         "overview": "übersichtsseite zusammenfassung digest",
         "render": "veröffentlichen pdf export pandoc",
         "projects": "projekt latex build kompilieren",
-        "agents": "agenten sitzung postfach"
+        "agents": "agenten sitzung postfach",
+        "attachments": "anhänge dateien upload hochladen größe grenze speicher"
       },
       "menu": "Einstellungen",
       "menuKeywords": "einstellungen settings optionen konfiguration",

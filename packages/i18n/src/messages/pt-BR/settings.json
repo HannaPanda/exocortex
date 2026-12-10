@@ -229,7 +229,8 @@
     "overview": "Páginas de visão geral",
     "render": "Publicar",
     "projects": "Projetos",
-    "agents": "Agentes"
+    "agents": "Agentes",
+    "attachments": "Anexos"
   },
   "keys": {
     "ai": {
@@ -714,6 +715,12 @@
       "buildRetentionDays": {
         "label": "Retenção de registros de compilação (dias)",
         "help": "Por quanto tempo as compilações concluídas permanecem visíveis junto com o registro e a lista de erros. Os PDFs são mantidos como anexos."
+      }
+    },
+    "attachments": {
+      "maxUploadBytes": {
+        "label": "Tamanho máximo de arquivo por envio",
+        "help": "Limite máximo para um único arquivo enviado. Arquivos grandes vão em partes diretamente para o armazenamento; portanto, isso não é um limite técnico, mas sim uma decisão sobre quanto armazenamento um arquivo pode consumir."
       }
     }
   },

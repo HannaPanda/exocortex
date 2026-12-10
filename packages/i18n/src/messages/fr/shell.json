@@ -472,7 +472,8 @@
         "overview": "page de synthèse résumé digest",
         "render": "publier pdf export pandoc",
         "projects": "projet latex build compiler",
-        "agents": "agents session boîte de réception"
+        "agents": "agents session boîte de réception",
+        "attachments": "pièces jointes fichiers upload téléverser taille limite stockage"
       },
       "menu": "Paramètres",
       "menuKeywords": "paramètres réglages options configuration",

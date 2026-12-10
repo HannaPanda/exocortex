@@ -77,7 +77,11 @@ beforeAll(async () => {
     access,
     outbox,
     // A plain-text file has no text engine, so no setting is consulted.
-    { getKey: async () => false } as unknown as ConstructorParameters<typeof AttachmentsService>[7],
+    {
+      // The upload limit is the one number asked for; every switch is off.
+      getKey: async (key: string) =>
+        key === 'attachments.maxUploadBytes' ? Number.MAX_SAFE_INTEGER : false,
+    } as unknown as ConstructorParameters<typeof AttachmentsService>[7],
     cellFiles,
   );
   documents = new DocumentsService(

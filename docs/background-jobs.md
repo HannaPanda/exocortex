@@ -572,6 +572,15 @@ address that was valid for ten minutes, not something anybody wrote. The file a
 ticket produced is an ordinary attachment and is not touched; the column that
 points at it lives on the ticket.
 
+The same task ends the large uploads nobody finished (issue #272,
+[ADR-113](adr/ADR-113-a-large-file-goes-into-the-storage-in-parts.md)): an
+open `attachment_large_upload` whose `expiresAt` passed (a day after its last
+part address was signed) is aborted in the storage, parts and all, and marked
+`expired`. Then the storage is asked for unfinished multipart uploads under
+`workspaces/` that no open row knows about, and those older than two days are
+aborted too, which catches a row that went with its workspace or page. Ended
+rows are deleted after a month.
+
 ### `prune-agent-messages`: the mailbox stays a mailbox
 
 Hourly at :20, one indexed `DELETE` of every message between agents whose

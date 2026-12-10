@@ -4,9 +4,12 @@ import { Readable } from 'node:stream';
 import { type Prisma, type PrismaClient } from '@exocortex/database';
 import {
   type CopyObjectInput,
+  type ObjectHead,
   type ObjectStorage,
+  type OpenMultipartUpload,
   type PutObjectInput,
   type StoredObject,
+  type UploadedPart,
 } from '@exocortex/storage';
 
 /**
@@ -16,6 +19,8 @@ import {
 export class MemoryStorage implements ObjectStorage {
   readonly objects = new Map<string, Buffer>();
   readonly copies: CopyObjectInput[] = [];
+  /** Unfinished multipart uploads: upload id to key and parts. */
+  readonly multipart = new Map<string, { key: string; parts: Map<number, Buffer> }>();
 
   putObject(input: PutObjectInput): Promise<StoredObject> {
     const body = Buffer.from(input.body);
@@ -53,6 +58,78 @@ export class MemoryStorage implements ObjectStorage {
 
   healthCheck(): Promise<boolean> {
     return Promise.resolve(true);
+  }
+
+  headObject(input: { key: string }): Promise<ObjectHead> {
+    const body = this.objects.get(input.key);
+    if (body === undefined) return Promise.reject(new Error(`no object ${input.key}`));
+    return Promise.resolve({ byteSize: body.byteLength, contentType: null });
+  }
+
+  readObjectHead(input: { key: string; byteCount: number }): Promise<Buffer> {
+    const body = this.objects.get(input.key);
+    if (body === undefined) return Promise.reject(new Error(`no object ${input.key}`));
+    return Promise.resolve(body.subarray(0, input.byteCount));
+  }
+
+  createMultipartUpload(input: { key: string }): Promise<{ uploadId: string }> {
+    const uploadId = randomUUID();
+    this.multipart.set(uploadId, { key: input.key, parts: new Map() });
+    return Promise.resolve({ uploadId });
+  }
+
+  /** Stands in for the client's PUT to a signed address. */
+  putPart(uploadId: string, partNumber: number, body: Buffer): void {
+    const upload = this.multipart.get(uploadId);
+    if (upload === undefined) throw new Error(`no upload ${uploadId}`);
+    upload.parts.set(partNumber, body);
+  }
+
+  createUploadPartUrl(input: { uploadId: string; partNumber: number }): Promise<string> {
+    return Promise.resolve(`memory://parts/${input.uploadId}/${String(input.partNumber)}`);
+  }
+
+  listUploadedParts(input: { uploadId: string }): Promise<UploadedPart[]> {
+    const upload = this.multipart.get(input.uploadId);
+    if (upload === undefined) return Promise.reject(new Error(`no upload ${input.uploadId}`));
+    return Promise.resolve(
+      [...upload.parts.entries()]
+        .sort(([a], [b]) => a - b)
+        .map(([partNumber, body]) => ({
+          partNumber,
+          byteSize: body.byteLength,
+          etag: `"${String(partNumber)}"`,
+        })),
+    );
+  }
+
+  completeMultipartUpload(input: {
+    uploadId: string;
+    parts: readonly UploadedPart[];
+  }): Promise<void> {
+    const upload = this.multipart.get(input.uploadId);
+    if (upload === undefined) return Promise.reject(new Error(`no upload ${input.uploadId}`));
+    const bodies = input.parts.map((part) => upload.parts.get(part.partNumber) ?? Buffer.alloc(0));
+    this.objects.set(upload.key, Buffer.concat(bodies));
+    this.multipart.delete(input.uploadId);
+    return Promise.resolve();
+  }
+
+  abortMultipartUpload(input: { uploadId: string }): Promise<void> {
+    this.multipart.delete(input.uploadId);
+    return Promise.resolve();
+  }
+
+  listMultipartUploads(input: { prefix: string }): Promise<OpenMultipartUpload[]> {
+    return Promise.resolve(
+      [...this.multipart.entries()]
+        .filter(([, upload]) => upload.key.startsWith(input.prefix))
+        .map(([uploadId, upload]) => ({ key: upload.key, uploadId, initiatedAt: null })),
+    );
+  }
+
+  ensureUploadCors(): Promise<boolean> {
+    return Promise.resolve(false);
   }
 }
 

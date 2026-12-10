@@ -229,7 +229,8 @@
     "overview": "Übersichtsseiten",
     "render": "Veröffentlichen",
     "projects": "Projekte",
-    "agents": "Agenten"
+    "agents": "Agenten",
+    "attachments": "Anhänge"
   },
   "keys": {
     "ai": {
@@ -714,6 +715,12 @@
       "buildRetentionDays": {
         "label": "Bau-Protokolle aufbewahren (Tage)",
         "help": "So lange bleiben abgeschlossene Bauten samt Protokoll und Fehlerliste sichtbar. Die PDFs bleiben als Anhänge erhalten."
+      }
+    },
+    "attachments": {
+      "maxUploadBytes": {
+        "label": "Größte Datei pro Upload",
+        "help": "Obergrenze für eine einzelne Datei, die jemand hochlädt. Große Dateien gehen in Stücken direkt in den Speicher, deshalb ist das keine technische Grenze, sondern eine Entscheidung darüber, was eine Datei den Speicher kosten darf."
       }
     }
   },

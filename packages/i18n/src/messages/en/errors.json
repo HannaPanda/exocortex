@@ -161,7 +161,10 @@
     "share_grantee_is_member": "This person can already access the page: they are a member of this workspace.",
     "token_scope_exceeded": "This token is only valid for specific pages and cannot access here.",
     "upload_ticket_invalid": "This upload ticket is no longer valid. It has already been used, has expired, or was never valid. Please get a new one.",
-    "download_ticket_invalid": "This download ticket is no longer valid. It has already been used, expired, or was never valid. Get a new one."
+    "download_ticket_invalid": "This download ticket is no longer valid. It has already been used, expired, or was never valid. Get a new one.",
+    "large_upload_invalid": "This upload URL is no longer valid. The upload is finished, canceled, or expired. Please start it again.",
+    "large_upload_incomplete": "Some parts of the file are still missing. Upload them and then complete the upload.",
+    "large_upload_ended": "This upload has already ended."
   },
   "boundary": {
     "pageTitle": "This page could not be loaded",

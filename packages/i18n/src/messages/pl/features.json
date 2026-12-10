@@ -943,6 +943,17 @@
       "p3": "Plik staje się potem zupełnie zwykłym załącznikiem, tak samo sprawdzonym i zapisanym jak ten, który przeciągasz do edytora. Za pomocą exo_attachment_upload_ticket_get agent może sprawdzić, czy plik dotarł, i otrzymuje adres do osadzenia go na stronie."
     }
   },
+  "grosse-dateien-hochladen": {
+    "title": "Przesyłanie dużych plików do 10 GB",
+    "summary": "Filmy, duże pliki PDF i archiwa można teraz przeciągać na stronę, nawet jeśli mają po kilka gigabajtów. Widzisz postęp przesyłania, a przerwany upload wznawia się od miejsca, w którym się zatrzymał.",
+    "where": "Przeciągnij plik na stronę lub wstaw go przez menu /; postęp wyświetla się pod tekstem. Limit znajdziesz w: Ustawienia, Administracja, Załączniki.",
+    "details": {
+      "p1": "Plik o rozmiarze powyżej 20 MB trafia w częściach o wielkości co najmniej 16 MB bezpośrednio do magazynu danych, z pominięciem serwera eXocortex. Pod edytorem widać, ile już przesłano, i można tam przerwać upload. Jeśli połączenie na chwilę zostanie zerwane, przeglądarka spróbuje ponownie przesłać daną część.",
+      "p2": "Jeśli zamkniesz kartę w trakcie przesyłania, po prostu przeciągnij ten sam plik ponownie na stronę: części, które już dotarły, zostaną pominięte. Upload, przy którym nic się nie dzieje przez cały dzień, jest usuwany wraz z przesłanymi częściami z magazynu.",
+      "p3": "Maksymalny dopuszczalny rozmiar pliku ustala administracja (Ustawienia, Załączniki), a domyślny limit wynosi 10 GB. Rozpoznawanie tekstu nadal przetwarza tylko pliki do własnego limitu; większy plik PDF zostanie zapisany, ale nie będzie przeszukiwany.",
+      "p4": "Agenci korzystają z tej samej ścieżki: exo_attachment_large_upload_start zwraca tajny adres oraz skrypt przesyłający plik w częściach, a exo_attachment_large_upload_complete kończy proces. Za pomocą exo_attachment_large_upload_get, _list i _abort agenci oraz AI na czacie widzą stan przesyłania i mogą je przerwać."
+    }
+  },
   "angeheftete-quellen": {
     "title": "Przypinanie wielu źródeł do czatu",
     "summary": "Oprócz otwartej strony możesz przypiąć do czatu inne strony, widoki bazy danych i zapisane wyszukiwania. Pozostają one dołączone, nawet gdy przeglądasz inne treści, a nad polem wprowadzania zawsze dokładnie widać, co jest przekazywane.",

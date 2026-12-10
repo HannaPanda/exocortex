@@ -41,6 +41,30 @@ export interface DownloadUrlInput {
   filename?: string;
 }
 
+export interface ObjectHead {
+  byteSize: number;
+  contentType: string | null;
+}
+
+export interface CreateMultipartUploadInput {
+  key: string;
+  contentType: string;
+  filename?: string;
+  metadata?: Record<string, string>;
+}
+
+export interface UploadedPart {
+  partNumber: number;
+  byteSize: number;
+  etag: string;
+}
+
+export interface OpenMultipartUpload {
+  key: string;
+  uploadId: string;
+  initiatedAt: Date | null;
+}
+
 /**
  * Storage abstraction used by the application.
  *
@@ -61,6 +85,45 @@ export interface ObjectStorage {
   createDownloadUrl(input: DownloadUrlInput): Promise<string>;
   /** Readiness probe used by `GET /health/ready`. */
   healthCheck(): Promise<boolean>;
+
+  /** Size and type of a stored object, without reading it. */
+  headObject(input: GetObjectInput): Promise<ObjectHead>;
+  /**
+   * The first `byteCount` bytes of an object, held in memory. For reading a
+   * type from the head of a file that is too large to read whole.
+   */
+  readObjectHead(input: { key: string; byteCount: number }): Promise<Buffer>;
+
+  /*
+   * A large upload goes into the storage in parts, straight from the client
+   * through pre-signed addresses (issue #272): the bytes never pass through
+   * the application. The application starts it, signs one address per part,
+   * reads which parts arrived and finishes or aborts it.
+   */
+  createMultipartUpload(input: CreateMultipartUploadInput): Promise<{ uploadId: string }>;
+  /** Pre-signed, time-limited address one part is PUT to. */
+  createUploadPartUrl(input: {
+    key: string;
+    uploadId: string;
+    partNumber: number;
+    expiresInSeconds: number;
+  }): Promise<string>;
+  /** The parts the storage holds, in part order. */
+  listUploadedParts(input: { key: string; uploadId: string }): Promise<UploadedPart[]>;
+  completeMultipartUpload(input: {
+    key: string;
+    uploadId: string;
+    parts: readonly UploadedPart[];
+  }): Promise<void>;
+  /** Drops the parts. An upload the storage no longer knows is not an error. */
+  abortMultipartUpload(input: { key: string; uploadId: string }): Promise<void>;
+  /** Unfinished multipart uploads under a prefix, for the sweep that ends them. */
+  listMultipartUploads(input: { prefix: string }): Promise<OpenMultipartUpload[]>;
+  /**
+   * Lets a browser on `origins` PUT parts to pre-signed addresses (issue #272).
+   * Idempotent; a storage that keeps no CORS rules answers false.
+   */
+  ensureUploadCors(input: { origins: readonly string[] }): Promise<boolean>;
 }
 
 export class ObjectStorageError extends Error {

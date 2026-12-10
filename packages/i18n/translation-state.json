@@ -11728,9 +11728,21 @@
       "source": "e67ee93ae0b127cd",
       "output": "037c426c05970681"
     },
+    "editor.surface.uploadCancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "19766ed6ccb2f4a3"
+    },
     "editor.surface.uploadFailed": {
       "source": "6f2fa0c723d4d82a",
       "output": "3beb52a38f8c2e91"
+    },
+    "editor.surface.uploadProgress": {
+      "source": "653a5510518cd989",
+      "output": "66d03aa68d7ddc26"
+    },
+    "editor.surface.uploading": {
+      "source": "0a977db36a0ef49a",
+      "output": "ecbb101ad88ee004"
     },
     "editor.table.addColumn": {
       "source": "7e747ce27ed40cc4",
@@ -12531,6 +12543,18 @@
     "errors.codes.invitation_invalid": {
       "source": "ff596065c94b4bf0",
       "output": "ae9f1905980443ae"
+    },
+    "errors.codes.large_upload_ended": {
+      "source": "0c8b5c629e45e6b8",
+      "output": "319bcebc6189e79f"
+    },
+    "errors.codes.large_upload_incomplete": {
+      "source": "40575d3e30b6f241",
+      "output": "b0cd0dc2059a5904"
+    },
+    "errors.codes.large_upload_invalid": {
+      "source": "d28e306505bbe11b",
+      "output": "be9292ed3723d9dd"
     },
     "errors.codes.memory_unavailable": {
       "source": "7392cf085a59c90e",
@@ -16295,6 +16319,34 @@
     "features.gliederung-ueber-dem-text.where": {
       "source": "75f6baead853daf6",
       "output": "0b036ec86eabd8ba"
+    },
+    "features.grosse-dateien-hochladen.details.p1": {
+      "source": "8049570936ad5063",
+      "output": "27fb26a55a1f6367"
+    },
+    "features.grosse-dateien-hochladen.details.p2": {
+      "source": "a5b6f389d59a2b48",
+      "output": "565e84d7f94ff78b"
+    },
+    "features.grosse-dateien-hochladen.details.p3": {
+      "source": "4bb3e892c839aa7b",
+      "output": "56c1373e8cc099d8"
+    },
+    "features.grosse-dateien-hochladen.details.p4": {
+      "source": "43e859d01a34a705",
+      "output": "bc59833db3186c87"
+    },
+    "features.grosse-dateien-hochladen.summary": {
+      "source": "fc17f91b2d4042ed",
+      "output": "a57ac3435477de37"
+    },
+    "features.grosse-dateien-hochladen.title": {
+      "source": "470078149bc50256",
+      "output": "e4f31dc4692625f4"
+    },
+    "features.grosse-dateien-hochladen.where": {
+      "source": "a04238b4afd4cbd2",
+      "output": "d3629c09799bcd2d"
     },
     "features.grosse-seiten-karte-und-auslagern.details.p1": {
       "source": "a0ac195a122a3dd9",
@@ -22992,6 +23044,10 @@
       "source": "fd184691f9867a82",
       "output": "11fb682be0a0233d"
     },
+    "settings.groups.attachments": {
+      "source": "8f43449876a41604",
+      "output": "634de114775082f0"
+    },
     "settings.groups.automations": {
       "source": "1a221929d4c59222",
       "output": "ad1fb9ec0cb3c7a4"
@@ -23435,6 +23491,14 @@
     "settings.keys.ai.writeMode.label": {
       "source": "6e59791c23f67170",
       "output": "2129a5180ae45a80"
+    },
+    "settings.keys.attachments.maxUploadBytes.help": {
+      "source": "f6a1d0322a4875dd",
+      "output": "169e177d5ce5e513"
+    },
+    "settings.keys.attachments.maxUploadBytes.label": {
+      "source": "ff093521d9597ace",
+      "output": "daef493fa3c7aebd"
     },
     "settings.keys.automations.enabled.help": {
       "source": "daf66f20d5ec4a1f",
@@ -27023,6 +27087,10 @@
     "shell.paletteCommands.settings.groups.ai": {
       "source": "ec34725f79367fe9",
       "output": "aff36e4f482fdeba"
+    },
+    "shell.paletteCommands.settings.groups.attachments": {
+      "source": "8661cb863c7a18ac",
+      "output": "56d4c589a1526204"
     },
     "shell.paletteCommands.settings.groups.automations": {
       "source": "e2236b058246589d",
@@ -42282,9 +42350,21 @@
       "source": "e67ee93ae0b127cd",
       "output": "d5f064af5325adc9"
     },
+    "editor.surface.uploadCancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
     "editor.surface.uploadFailed": {
       "source": "6f2fa0c723d4d82a",
       "output": "2b049adddf8bcc14"
+    },
+    "editor.surface.uploadProgress": {
+      "source": "653a5510518cd989",
+      "output": "5cf6c9e7e09f4cf0"
+    },
+    "editor.surface.uploading": {
+      "source": "0a977db36a0ef49a",
+      "output": "a48068431a502be3"
     },
     "editor.table.addColumn": {
       "source": "7e747ce27ed40cc4",
@@ -43085,6 +43165,18 @@
     "errors.codes.invitation_invalid": {
       "source": "ff596065c94b4bf0",
       "output": "f303386a80437886"
+    },
+    "errors.codes.large_upload_ended": {
+      "source": "0c8b5c629e45e6b8",
+      "output": "4ec2d7eaac185279"
+    },
+    "errors.codes.large_upload_incomplete": {
+      "source": "40575d3e30b6f241",
+      "output": "71f69bc4d88fe926"
+    },
+    "errors.codes.large_upload_invalid": {
+      "source": "d28e306505bbe11b",
+      "output": "94675fb62beefae8"
     },
     "errors.codes.memory_unavailable": {
       "source": "7392cf085a59c90e",
@@ -46849,6 +46941,34 @@
     "features.gliederung-ueber-dem-text.where": {
       "source": "75f6baead853daf6",
       "output": "974fba1c0657e1d5"
+    },
+    "features.grosse-dateien-hochladen.details.p1": {
+      "source": "8049570936ad5063",
+      "output": "6598d5128860a06b"
+    },
+    "features.grosse-dateien-hochladen.details.p2": {
+      "source": "a5b6f389d59a2b48",
+      "output": "22e39d32a7ea6722"
+    },
+    "features.grosse-dateien-hochladen.details.p3": {
+      "source": "4bb3e892c839aa7b",
+      "output": "cb14efc703cd22ef"
+    },
+    "features.grosse-dateien-hochladen.details.p4": {
+      "source": "43e859d01a34a705",
+      "output": "60f90a874710bc0a"
+    },
+    "features.grosse-dateien-hochladen.summary": {
+      "source": "fc17f91b2d4042ed",
+      "output": "77dde2360ee34e98"
+    },
+    "features.grosse-dateien-hochladen.title": {
+      "source": "470078149bc50256",
+      "output": "0b91a6e71dc9f394"
+    },
+    "features.grosse-dateien-hochladen.where": {
+      "source": "a04238b4afd4cbd2",
+      "output": "2960cd270115f226"
     },
     "features.grosse-seiten-karte-und-auslagern.details.p1": {
       "source": "a0ac195a122a3dd9",
@@ -53546,6 +53666,10 @@
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
     },
+    "settings.groups.attachments": {
+      "source": "8f43449876a41604",
+      "output": "a85fad96eea98af3"
+    },
     "settings.groups.automations": {
       "source": "1a221929d4c59222",
       "output": "49320c9accf83065"
@@ -53989,6 +54113,14 @@
     "settings.keys.ai.writeMode.label": {
       "source": "6e59791c23f67170",
       "output": "7b43ac365beda308"
+    },
+    "settings.keys.attachments.maxUploadBytes.help": {
+      "source": "f6a1d0322a4875dd",
+      "output": "83cb7eef42a1491a"
+    },
+    "settings.keys.attachments.maxUploadBytes.label": {
+      "source": "ff093521d9597ace",
+      "output": "778eb62fdd8ab58f"
     },
     "settings.keys.automations.enabled.help": {
       "source": "daf66f20d5ec4a1f",
@@ -57577,6 +57709,10 @@
     "shell.paletteCommands.settings.groups.ai": {
       "source": "ec34725f79367fe9",
       "output": "9d3db7bc473024bf"
+    },
+    "shell.paletteCommands.settings.groups.attachments": {
+      "source": "8661cb863c7a18ac",
+      "output": "ea57f490db621e7f"
     },
     "shell.paletteCommands.settings.groups.automations": {
       "source": "e2236b058246589d",
@@ -72836,9 +72972,21 @@
       "source": "e67ee93ae0b127cd",
       "output": "f4e81b7c1979874d"
     },
+    "editor.surface.uploadCancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "46ad3916f6a09798"
+    },
     "editor.surface.uploadFailed": {
       "source": "6f2fa0c723d4d82a",
       "output": "d74e240df6584ea5"
+    },
+    "editor.surface.uploadProgress": {
+      "source": "653a5510518cd989",
+      "output": "30241964a98a5f11"
+    },
+    "editor.surface.uploading": {
+      "source": "0a977db36a0ef49a",
+      "output": "20541635826858ef"
     },
     "editor.table.addColumn": {
       "source": "7e747ce27ed40cc4",
@@ -73639,6 +73787,18 @@
     "errors.codes.invitation_invalid": {
       "source": "ff596065c94b4bf0",
       "output": "4ebf74d6e0fa4126"
+    },
+    "errors.codes.large_upload_ended": {
+      "source": "0c8b5c629e45e6b8",
+      "output": "39a72cda481eaaba"
+    },
+    "errors.codes.large_upload_incomplete": {
+      "source": "40575d3e30b6f241",
+      "output": "bbea7fafd92ea70d"
+    },
+    "errors.codes.large_upload_invalid": {
+      "source": "d28e306505bbe11b",
+      "output": "a397fbd79e163f6c"
     },
     "errors.codes.memory_unavailable": {
       "source": "7392cf085a59c90e",
@@ -77403,6 +77563,34 @@
     "features.gliederung-ueber-dem-text.where": {
       "source": "75f6baead853daf6",
       "output": "fe8a885e1ebb064d"
+    },
+    "features.grosse-dateien-hochladen.details.p1": {
+      "source": "8049570936ad5063",
+      "output": "3fc1b75f05f76f5a"
+    },
+    "features.grosse-dateien-hochladen.details.p2": {
+      "source": "a5b6f389d59a2b48",
+      "output": "69e66a32cfb6957c"
+    },
+    "features.grosse-dateien-hochladen.details.p3": {
+      "source": "4bb3e892c839aa7b",
+      "output": "c8f39a7ecfbb53a5"
+    },
+    "features.grosse-dateien-hochladen.details.p4": {
+      "source": "43e859d01a34a705",
+      "output": "8512e3823563abc9"
+    },
+    "features.grosse-dateien-hochladen.summary": {
+      "source": "fc17f91b2d4042ed",
+      "output": "3858050daba684ba"
+    },
+    "features.grosse-dateien-hochladen.title": {
+      "source": "470078149bc50256",
+      "output": "f4619121ef0edd1b"
+    },
+    "features.grosse-dateien-hochladen.where": {
+      "source": "a04238b4afd4cbd2",
+      "output": "8a018af7bde916b2"
     },
     "features.grosse-seiten-karte-und-auslagern.details.p1": {
       "source": "a0ac195a122a3dd9",
@@ -84100,6 +84288,10 @@
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
     },
+    "settings.groups.attachments": {
+      "source": "8f43449876a41604",
+      "output": "4bd35b0f537af7c5"
+    },
     "settings.groups.automations": {
       "source": "1a221929d4c59222",
       "output": "2c5ec11246b50896"
@@ -84543,6 +84735,14 @@
     "settings.keys.ai.writeMode.label": {
       "source": "6e59791c23f67170",
       "output": "e9612bd834a5b1cc"
+    },
+    "settings.keys.attachments.maxUploadBytes.help": {
+      "source": "f6a1d0322a4875dd",
+      "output": "e5bd8f45ee491e54"
+    },
+    "settings.keys.attachments.maxUploadBytes.label": {
+      "source": "ff093521d9597ace",
+      "output": "599e01b2e09a9d17"
     },
     "settings.keys.automations.enabled.help": {
       "source": "daf66f20d5ec4a1f",
@@ -88131,6 +88331,10 @@
     "shell.paletteCommands.settings.groups.ai": {
       "source": "ec34725f79367fe9",
       "output": "1dfb7f795af3996f"
+    },
+    "shell.paletteCommands.settings.groups.attachments": {
+      "source": "8661cb863c7a18ac",
+      "output": "4570cd49d01fb659"
     },
     "shell.paletteCommands.settings.groups.automations": {
       "source": "e2236b058246589d",
@@ -103390,9 +103594,21 @@
       "source": "e67ee93ae0b127cd",
       "output": "d5fd599d30859ab6"
     },
+    "editor.surface.uploadCancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "18c9d912a21072dd"
+    },
     "editor.surface.uploadFailed": {
       "source": "6f2fa0c723d4d82a",
       "output": "df19a7268b516df3"
+    },
+    "editor.surface.uploadProgress": {
+      "source": "653a5510518cd989",
+      "output": "6b4f833a97aad862"
+    },
+    "editor.surface.uploading": {
+      "source": "0a977db36a0ef49a",
+      "output": "6f765b0af13d2b14"
     },
     "editor.table.addColumn": {
       "source": "7e747ce27ed40cc4",
@@ -104193,6 +104409,18 @@
     "errors.codes.invitation_invalid": {
       "source": "ff596065c94b4bf0",
       "output": "1ab4e3ae719434b6"
+    },
+    "errors.codes.large_upload_ended": {
+      "source": "0c8b5c629e45e6b8",
+      "output": "f8abc0ede600f173"
+    },
+    "errors.codes.large_upload_incomplete": {
+      "source": "40575d3e30b6f241",
+      "output": "81853bdd7bd3ff02"
+    },
+    "errors.codes.large_upload_invalid": {
+      "source": "d28e306505bbe11b",
+      "output": "1261913800ac4ce9"
     },
     "errors.codes.memory_unavailable": {
       "source": "7392cf085a59c90e",
@@ -107957,6 +108185,34 @@
     "features.gliederung-ueber-dem-text.where": {
       "source": "75f6baead853daf6",
       "output": "9406b9aca83cbe22"
+    },
+    "features.grosse-dateien-hochladen.details.p1": {
+      "source": "8049570936ad5063",
+      "output": "2c1ab9208c90bb3c"
+    },
+    "features.grosse-dateien-hochladen.details.p2": {
+      "source": "a5b6f389d59a2b48",
+      "output": "f446812b5ac36260"
+    },
+    "features.grosse-dateien-hochladen.details.p3": {
+      "source": "4bb3e892c839aa7b",
+      "output": "64e331e7fe2f438f"
+    },
+    "features.grosse-dateien-hochladen.details.p4": {
+      "source": "43e859d01a34a705",
+      "output": "71700df100bcc93e"
+    },
+    "features.grosse-dateien-hochladen.summary": {
+      "source": "fc17f91b2d4042ed",
+      "output": "c9bac7e744df29a5"
+    },
+    "features.grosse-dateien-hochladen.title": {
+      "source": "470078149bc50256",
+      "output": "3647cb72b306e7a2"
+    },
+    "features.grosse-dateien-hochladen.where": {
+      "source": "a04238b4afd4cbd2",
+      "output": "f3ae275ab42d60d9"
     },
     "features.grosse-seiten-karte-und-auslagern.details.p1": {
       "source": "a0ac195a122a3dd9",
@@ -114654,6 +114910,10 @@
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
     },
+    "settings.groups.attachments": {
+      "source": "8f43449876a41604",
+      "output": "92a776eacf2a343c"
+    },
     "settings.groups.automations": {
       "source": "1a221929d4c59222",
       "output": "a85c1bf7fb61a6ec"
@@ -115097,6 +115357,14 @@
     "settings.keys.ai.writeMode.label": {
       "source": "6e59791c23f67170",
       "output": "ab8700043114d002"
+    },
+    "settings.keys.attachments.maxUploadBytes.help": {
+      "source": "f6a1d0322a4875dd",
+      "output": "4f829ae98bcf0646"
+    },
+    "settings.keys.attachments.maxUploadBytes.label": {
+      "source": "ff093521d9597ace",
+      "output": "49fb0a77cedb8283"
     },
     "settings.keys.automations.enabled.help": {
       "source": "daf66f20d5ec4a1f",
@@ -118685,6 +118953,10 @@
     "shell.paletteCommands.settings.groups.ai": {
       "source": "ec34725f79367fe9",
       "output": "1f9e48d9cd43b933"
+    },
+    "shell.paletteCommands.settings.groups.attachments": {
+      "source": "8661cb863c7a18ac",
+      "output": "e118a8fbe3157507"
     },
     "shell.paletteCommands.settings.groups.automations": {
       "source": "e2236b058246589d",
@@ -133944,9 +134216,21 @@
       "source": "e67ee93ae0b127cd",
       "output": "af43c47ec9984f2f"
     },
+    "editor.surface.uploadCancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "c6a8d25fe37a7cc5"
+    },
     "editor.surface.uploadFailed": {
       "source": "6f2fa0c723d4d82a",
       "output": "01417108d8041ceb"
+    },
+    "editor.surface.uploadProgress": {
+      "source": "653a5510518cd989",
+      "output": "770ecd66d9a3ea41"
+    },
+    "editor.surface.uploading": {
+      "source": "0a977db36a0ef49a",
+      "output": "5211e5ba83ee3251"
     },
     "editor.table.addColumn": {
       "source": "7e747ce27ed40cc4",
@@ -134747,6 +135031,18 @@
     "errors.codes.invitation_invalid": {
       "source": "ff596065c94b4bf0",
       "output": "9df916765a04485a"
+    },
+    "errors.codes.large_upload_ended": {
+      "source": "0c8b5c629e45e6b8",
+      "output": "1aac572e940d6af0"
+    },
+    "errors.codes.large_upload_incomplete": {
+      "source": "40575d3e30b6f241",
+      "output": "822d3112b861944c"
+    },
+    "errors.codes.large_upload_invalid": {
+      "source": "d28e306505bbe11b",
+      "output": "1c63acd139884194"
     },
     "errors.codes.memory_unavailable": {
       "source": "7392cf085a59c90e",
@@ -138511,6 +138807,34 @@
     "features.gliederung-ueber-dem-text.where": {
       "source": "75f6baead853daf6",
       "output": "4429ef1bc7c994ed"
+    },
+    "features.grosse-dateien-hochladen.details.p1": {
+      "source": "8049570936ad5063",
+      "output": "68e1ed12bfc5d820"
+    },
+    "features.grosse-dateien-hochladen.details.p2": {
+      "source": "a5b6f389d59a2b48",
+      "output": "4862a980d7addc29"
+    },
+    "features.grosse-dateien-hochladen.details.p3": {
+      "source": "4bb3e892c839aa7b",
+      "output": "4121bd1d6692c2aa"
+    },
+    "features.grosse-dateien-hochladen.details.p4": {
+      "source": "43e859d01a34a705",
+      "output": "c25b3f8689362e2e"
+    },
+    "features.grosse-dateien-hochladen.summary": {
+      "source": "fc17f91b2d4042ed",
+      "output": "1e0541deabbef382"
+    },
+    "features.grosse-dateien-hochladen.title": {
+      "source": "470078149bc50256",
+      "output": "e04160d35fe4ef6c"
+    },
+    "features.grosse-dateien-hochladen.where": {
+      "source": "a04238b4afd4cbd2",
+      "output": "13599531f050a09d"
     },
     "features.grosse-seiten-karte-und-auslagern.details.p1": {
       "source": "a0ac195a122a3dd9",
@@ -145208,6 +145532,10 @@
       "source": "fd184691f9867a82",
       "output": "11fb682be0a0233d"
     },
+    "settings.groups.attachments": {
+      "source": "8f43449876a41604",
+      "output": "1c07751594fd4158"
+    },
     "settings.groups.automations": {
       "source": "1a221929d4c59222",
       "output": "851452b625fd2bb4"
@@ -145651,6 +145979,14 @@
     "settings.keys.ai.writeMode.label": {
       "source": "6e59791c23f67170",
       "output": "4798b39ad60dea8d"
+    },
+    "settings.keys.attachments.maxUploadBytes.help": {
+      "source": "f6a1d0322a4875dd",
+      "output": "95fbb46a420dab11"
+    },
+    "settings.keys.attachments.maxUploadBytes.label": {
+      "source": "ff093521d9597ace",
+      "output": "e275b37f875ff15b"
     },
     "settings.keys.automations.enabled.help": {
       "source": "daf66f20d5ec4a1f",
@@ -149239,6 +149575,10 @@
     "shell.paletteCommands.settings.groups.ai": {
       "source": "ec34725f79367fe9",
       "output": "6b2a531ea3493c08"
+    },
+    "shell.paletteCommands.settings.groups.attachments": {
+      "source": "8661cb863c7a18ac",
+      "output": "c00b8f687ecfb7e3"
     },
     "shell.paletteCommands.settings.groups.automations": {
       "source": "e2236b058246589d",
@@ -164498,9 +164838,21 @@
       "source": "e67ee93ae0b127cd",
       "output": "a9413e7ab24472d0"
     },
+    "editor.surface.uploadCancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "49285f0029725b67"
+    },
     "editor.surface.uploadFailed": {
       "source": "6f2fa0c723d4d82a",
       "output": "549bb4f3be4109c3"
+    },
+    "editor.surface.uploadProgress": {
+      "source": "653a5510518cd989",
+      "output": "5bb51e623a8b13e7"
+    },
+    "editor.surface.uploading": {
+      "source": "0a977db36a0ef49a",
+      "output": "185b23433ba1dc0f"
     },
     "editor.table.addColumn": {
       "source": "7e747ce27ed40cc4",
@@ -165301,6 +165653,18 @@
     "errors.codes.invitation_invalid": {
       "source": "ff596065c94b4bf0",
       "output": "2b891a126ba46616"
+    },
+    "errors.codes.large_upload_ended": {
+      "source": "0c8b5c629e45e6b8",
+      "output": "e2155d9ca4840bf6"
+    },
+    "errors.codes.large_upload_incomplete": {
+      "source": "40575d3e30b6f241",
+      "output": "d0bc123db55c1885"
+    },
+    "errors.codes.large_upload_invalid": {
+      "source": "d28e306505bbe11b",
+      "output": "3d540fd6efd7dcef"
     },
     "errors.codes.memory_unavailable": {
       "source": "7392cf085a59c90e",
@@ -169065,6 +169429,34 @@
     "features.gliederung-ueber-dem-text.where": {
       "source": "75f6baead853daf6",
       "output": "df539898cb2c1728"
+    },
+    "features.grosse-dateien-hochladen.details.p1": {
+      "source": "8049570936ad5063",
+      "output": "ec580a46be23233e"
+    },
+    "features.grosse-dateien-hochladen.details.p2": {
+      "source": "a5b6f389d59a2b48",
+      "output": "59dcd7b39cc95864"
+    },
+    "features.grosse-dateien-hochladen.details.p3": {
+      "source": "4bb3e892c839aa7b",
+      "output": "caf3d362ff6267ca"
+    },
+    "features.grosse-dateien-hochladen.details.p4": {
+      "source": "43e859d01a34a705",
+      "output": "aeaa9048ed8549d0"
+    },
+    "features.grosse-dateien-hochladen.summary": {
+      "source": "fc17f91b2d4042ed",
+      "output": "48469629b2b34ab9"
+    },
+    "features.grosse-dateien-hochladen.title": {
+      "source": "470078149bc50256",
+      "output": "b994241a9ddda63b"
+    },
+    "features.grosse-dateien-hochladen.where": {
+      "source": "a04238b4afd4cbd2",
+      "output": "8373780459f9a3c6"
     },
     "features.grosse-seiten-karte-und-auslagern.details.p1": {
       "source": "a0ac195a122a3dd9",
@@ -175762,6 +176154,10 @@
       "source": "fd184691f9867a82",
       "output": "11fb682be0a0233d"
     },
+    "settings.groups.attachments": {
+      "source": "8f43449876a41604",
+      "output": "2f5ef53859457090"
+    },
     "settings.groups.automations": {
       "source": "1a221929d4c59222",
       "output": "b84e088c3c4781e4"
@@ -176205,6 +176601,14 @@
     "settings.keys.ai.writeMode.label": {
       "source": "6e59791c23f67170",
       "output": "8dd57d65289731ed"
+    },
+    "settings.keys.attachments.maxUploadBytes.help": {
+      "source": "f6a1d0322a4875dd",
+      "output": "330fcba81348d9fb"
+    },
+    "settings.keys.attachments.maxUploadBytes.label": {
+      "source": "ff093521d9597ace",
+      "output": "885ee44a806671b7"
     },
     "settings.keys.automations.enabled.help": {
       "source": "daf66f20d5ec4a1f",
@@ -179793,6 +180197,10 @@
     "shell.paletteCommands.settings.groups.ai": {
       "source": "ec34725f79367fe9",
       "output": "ce2d9e64b6632c48"
+    },
+    "shell.paletteCommands.settings.groups.attachments": {
+      "source": "8661cb863c7a18ac",
+      "output": "7ea5da218671dafa"
     },
     "shell.paletteCommands.settings.groups.automations": {
       "source": "e2236b058246589d",
@@ -195052,9 +195460,21 @@
       "source": "e67ee93ae0b127cd",
       "output": "2ba6ee89dd169b4f"
     },
+    "editor.surface.uploadCancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
     "editor.surface.uploadFailed": {
       "source": "6f2fa0c723d4d82a",
       "output": "7cd86a9dc4d0a127"
+    },
+    "editor.surface.uploadProgress": {
+      "source": "653a5510518cd989",
+      "output": "c9096439c7e89db1"
+    },
+    "editor.surface.uploading": {
+      "source": "0a977db36a0ef49a",
+      "output": "57601518c9ee1fe2"
     },
     "editor.table.addColumn": {
       "source": "7e747ce27ed40cc4",
@@ -195855,6 +196275,18 @@
     "errors.codes.invitation_invalid": {
       "source": "ff596065c94b4bf0",
       "output": "82017763e27f343f"
+    },
+    "errors.codes.large_upload_ended": {
+      "source": "0c8b5c629e45e6b8",
+      "output": "be5fb378e194f0c5"
+    },
+    "errors.codes.large_upload_incomplete": {
+      "source": "40575d3e30b6f241",
+      "output": "8fb2ed9608ebef31"
+    },
+    "errors.codes.large_upload_invalid": {
+      "source": "d28e306505bbe11b",
+      "output": "30b2f12ab3302faa"
     },
     "errors.codes.memory_unavailable": {
       "source": "7392cf085a59c90e",
@@ -199619,6 +200051,34 @@
     "features.gliederung-ueber-dem-text.where": {
       "source": "75f6baead853daf6",
       "output": "25fe54ecce1c7638"
+    },
+    "features.grosse-dateien-hochladen.details.p1": {
+      "source": "8049570936ad5063",
+      "output": "46d60256bf78167f"
+    },
+    "features.grosse-dateien-hochladen.details.p2": {
+      "source": "a5b6f389d59a2b48",
+      "output": "3eb6557ea07e7d6e"
+    },
+    "features.grosse-dateien-hochladen.details.p3": {
+      "source": "4bb3e892c839aa7b",
+      "output": "61c1de5b21101367"
+    },
+    "features.grosse-dateien-hochladen.details.p4": {
+      "source": "43e859d01a34a705",
+      "output": "4db233b53191382e"
+    },
+    "features.grosse-dateien-hochladen.summary": {
+      "source": "fc17f91b2d4042ed",
+      "output": "41bfc962bf5798d2"
+    },
+    "features.grosse-dateien-hochladen.title": {
+      "source": "470078149bc50256",
+      "output": "e068666ba092aecf"
+    },
+    "features.grosse-dateien-hochladen.where": {
+      "source": "a04238b4afd4cbd2",
+      "output": "5cd5d981ffc9d04e"
     },
     "features.grosse-seiten-karte-und-auslagern.details.p1": {
       "source": "a0ac195a122a3dd9",
@@ -206316,6 +206776,10 @@
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
     },
+    "settings.groups.attachments": {
+      "source": "8f43449876a41604",
+      "output": "c8a5098d6b466ece"
+    },
     "settings.groups.automations": {
       "source": "1a221929d4c59222",
       "output": "5fd67a087fa59a5c"
@@ -206759,6 +207223,14 @@
     "settings.keys.ai.writeMode.label": {
       "source": "6e59791c23f67170",
       "output": "5511713aecd2c26b"
+    },
+    "settings.keys.attachments.maxUploadBytes.help": {
+      "source": "f6a1d0322a4875dd",
+      "output": "1e469005d3686a8d"
+    },
+    "settings.keys.attachments.maxUploadBytes.label": {
+      "source": "ff093521d9597ace",
+      "output": "18ae35641659be38"
     },
     "settings.keys.automations.enabled.help": {
       "source": "daf66f20d5ec4a1f",
@@ -210347,6 +210819,10 @@
     "shell.paletteCommands.settings.groups.ai": {
       "source": "ec34725f79367fe9",
       "output": "90099ea7ae543dc8"
+    },
+    "shell.paletteCommands.settings.groups.attachments": {
+      "source": "8661cb863c7a18ac",
+      "output": "8ba6336a675f0c8c"
     },
     "shell.paletteCommands.settings.groups.automations": {
       "source": "e2236b058246589d",

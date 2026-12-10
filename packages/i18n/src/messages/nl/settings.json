@@ -229,7 +229,8 @@
     "overview": "Overzichtspagina’s",
     "render": "Publiceren",
     "projects": "Projecten",
-    "agents": "Agents"
+    "agents": "Agents",
+    "attachments": "Bijlagen"
   },
   "keys": {
     "ai": {
@@ -714,6 +715,12 @@
       "buildRetentionDays": {
         "label": "Buildlogboeken bewaren (dagen)",
         "help": "Zo lang blijven voltooide builds inclusief logboek en foutenlijst zichtbaar. De pdf’s blijven als bijlagen bewaard."
+      }
+    },
+    "attachments": {
+      "maxUploadBytes": {
+        "label": "Maximale bestandsgrootte per upload",
+        "help": "Bovengrens voor een enkel bestand dat iemand uploadt. Grote bestanden gaan in delen rechtstreeks naar de opslag, dus dit is geen technische limiet, maar een beslissing over hoeveel opslagruimte een bestand mag kosten."
       }
     }
   },

@@ -943,6 +943,17 @@
       "p3": "Il file diventa quindi un normale allegato, controllato e salvato esattamente come uno che trascini nell’editor. Tramite exo_attachment_upload_ticket_get, l’agente può verificare se il file è arrivato e ottiene l’indirizzo per incorporarlo in una pagina."
     }
   },
+  "grosse-dateien-hochladen": {
+    "title": "Carica file di grandi dimensioni, fino a 10 GB",
+    "summary": "Ora puoi trascinare video, PDF di grandi dimensioni e archivi su una pagina, anche se pesano diversi gigabyte. Puoi vedere l’avanzamento del caricamento e, se viene interrotto, riprenderà da dove si era fermato.",
+    "where": "Trascina un file su una pagina o inseriscilo tramite il menu /; l’avanzamento viene mostrato sotto il testo. Il limite massimo si trova in Impostazioni, Amministrazione, Allegati.",
+    "details": {
+      "p1": "Un file superiore a 20 MB viene inviato a blocchi di almeno 16 MB direttamente nello storage, senza più passare per il server di eXocortex. Sotto l’editor puoi vedere quanto è già stato caricato e puoi annullare il caricamento da lì. Se la connessione cade brevemente, il browser riprova a caricare quel blocco.",
+      "p2": "Se chiudi la scheda durante il caricamento, ti basta trascinare di nuovo lo stesso file sulla pagina più tardi: i blocchi già caricati verranno saltati. Un caricamento inattivo per un giorno intero viene ripulito, insieme ai blocchi nello storage.",
+      "p3": "La dimensione massima di un file viene definita dall’amministrazione (Impostazioni, Allegati); il valore predefinito è 10 GB. Il riconoscimento del testo continua a leggere solo i file che rientrano nel proprio limite; un PDF più grande sarà presente, ma non potrà essere cercato.",
+      "p4": "Gli agenti seguono la stessa procedura: exo_attachment_large_upload_start fornisce un indirizzo segreto e uno script per caricare il file a blocchi, exo_attachment_large_upload_complete finalizza l’operazione. Con exo_attachment_large_upload_get, _list e _abort gli agenti e l’IA nella chat possono verificare lo stato di un caricamento e annullarlo."
+    }
+  },
   "angeheftete-quellen": {
     "title": "Fissare più fonti a una chat",
     "summary": "Oltre alla pagina aperta, puoi fissare a una chat altre pagine, viste di database e ricerche salvate. Rimangono collegate anche se navighi altrove, e sopra il campo di inserimento è sempre visibile per intero ciò che viene incluso.",

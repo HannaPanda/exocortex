@@ -161,7 +161,10 @@
     "share_grantee_is_member": "Questa persona può già accedere alla pagina: fa parte di quest’area di lavoro.",
     "token_scope_exceeded": "Questo token è valido solo per determinate pagine e non può accedere qui.",
     "upload_ticket_invalid": "Questo ticket di caricamento non è più valido. È già stato usato, è scaduto oppure non è mai stato valido. Richiedine uno nuovo.",
-    "download_ticket_invalid": "Questo ticket di download non è più valido. È già stato usato, è scaduto oppure non è mai stato valido. Richiedine uno nuovo."
+    "download_ticket_invalid": "Questo ticket di download non è più valido. È già stato usato, è scaduto oppure non è mai stato valido. Richiedine uno nuovo.",
+    "large_upload_invalid": "Questo indirizzo di caricamento non è più valido. Il caricamento è completato, annullato o scaduto. Riavvialo.",
+    "large_upload_incomplete": "Mancano ancora delle parti del file. Caricale e poi completa il caricamento.",
+    "large_upload_ended": "Questo caricamento è già terminato."
   },
   "boundary": {
     "pageTitle": "Impossibile caricare questa pagina",

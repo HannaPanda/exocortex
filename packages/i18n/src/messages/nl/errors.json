@@ -161,7 +161,10 @@
     "share_grantee_is_member": "Deze persoon heeft al toegang tot de pagina: die is lid van deze werkruimte.",
     "token_scope_exceeded": "Dit token geldt alleen voor bepaalde pagina’s en heeft hier geen toegang.",
     "upload_ticket_invalid": "Dit uploadticket is niet meer geldig. Het is al gebruikt, verlopen of het is nooit geldig geweest. Vraag een nieuw ticket aan.",
-    "download_ticket_invalid": "Dit downloadticket is niet meer geldig. Het is al gebruikt, verlopen of was nooit geldig. Vraag een nieuwe aan."
+    "download_ticket_invalid": "Dit downloadticket is niet meer geldig. Het is al gebruikt, verlopen of was nooit geldig. Vraag een nieuwe aan.",
+    "large_upload_invalid": "Dit uploadadres is niet meer geldig. De upload is voltooid, geannuleerd of verlopen. Start hem opnieuw.",
+    "large_upload_incomplete": "Er ontbreken nog delen van het bestand. Upload deze en voltooi de upload daarna.",
+    "large_upload_ended": "Deze upload is al beëindigd."
   },
   "boundary": {
     "pageTitle": "Deze pagina kon niet worden geladen",

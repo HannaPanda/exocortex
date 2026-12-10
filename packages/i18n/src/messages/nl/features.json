@@ -943,6 +943,17 @@
       "p3": "Het bestand is daarna een heel gewone bijlage, net zo gecontroleerd en opgeslagen als eentje die je in de editor sleept. Via exo_attachment_upload_ticket_get kan de agent controleren of het bestand is aangekomen, en krijgt de agent het adres om het in een pagina in te sluiten."
     }
   },
+  "grosse-dateien-hochladen": {
+    "title": "Grote bestanden uploaden, tot 10 GB",
+    "summary": "Video’s, grote pdf’s en archieven kun je nu naar een pagina slepen, zelfs als ze meerdere gigabytes groot zijn. Je ziet hoever de upload is en een onderbroken upload gaat verder waar hij gebleven was.",
+    "where": "Sleep een bestand naar een pagina of voeg het in via het /-menu; de voortgang staat onder de tekst. De limiet vind je onder Instellingen, Beheer, Bijlagen.",
+    "details": {
+      "p1": "Een bestand van meer dan 20 MB gaat in delen van minstens 16 MB rechtstreeks naar de opslag, niet meer via de server van eXocortex. Onder de editor zie je hoeveel er al geüpload is en kun je de upload annuleren. Als de verbinding even wegvalt, probeert de browser het deel opnieuw.",
+      "p2": "Sluit je het tabblad tijdens de upload, sleep hetzelfde bestand dan later gewoon nog een keer naar de pagina: de delen die al binnen zijn, worden overgeslagen. Bij een upload waar een dag lang niets mee gebeurt, wordt opgeruimd, inclusief de delen in de opslag.",
+      "p3": "Hoe groot een bestand maximaal mag zijn, stelt het beheer in (Instellingen, Bijlagen); standaard is dit 10 GB. De tekstherkenning leest nog steeds alleen bestanden tot haar eigen limiet; een grotere pdf is wel aanwezig, maar wordt niet doorzocht.",
+      "p4": "Agenten volgen dezelfde route: exo_attachment_large_upload_start geeft een geheim adres en een script dat het bestand in delen uploadt, exo_attachment_large_upload_complete rondt het af. Met exo_attachment_large_upload_get, _list en _abort zien agenten en de AI in de chat de status van een upload en kunnen ze deze annuleren."
+    }
+  },
   "angeheftete-quellen": {
     "title": "Meerdere bronnen aan een chat vastmaken",
     "summary": "Naast de geopende pagina kun je extra pagina’s, databaseweergaven en opgeslagen zoekopdrachten aan een chat vastmaken. Ze blijven gekoppeld, ook als je verder bladert, en boven het invoerveld staat altijd volledig wat er meegaat.",

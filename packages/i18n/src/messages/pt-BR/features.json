@@ -943,6 +943,17 @@
       "p3": "Depois disso, o arquivo se torna um anexo comum, verificado e salvo da mesma forma que um anexo que você arrasta para o editor. Por meio de exo_attachment_upload_ticket_get, o agente pode verificar se o arquivo chegou e receber o endereço para incorporá-lo a uma página."
     }
   },
+  "grosse-dateien-hochladen": {
+    "title": "Envio de arquivos grandes, até 10 GB",
+    "summary": "Vídeos, PDFs grandes e arquivos compactados agora podem ser arrastados para uma página, mesmo que tenham vários gigabytes. Você vê o progresso do envio e um envio interrompido continua de onde parou.",
+    "where": "Arraste um arquivo para uma página ou insira-o pelo menu /; o progresso aparece abaixo do texto. O limite máximo fica em Configurações, Administração, Anexos.",
+    "details": {
+      "p1": "Um arquivo com mais de 20 MB vai em partes de pelo menos 16 MB diretamente para o armazenamento, sem passar pelo servidor do eXocortex. Abaixo do editor, você vê quanto já foi enviado e pode cancelar o envio por ali. Se a conexão cair brevemente, o navegador tenta enviar a parte novamente.",
+      "p2": "Se você fechar a aba durante o envio, basta arrastar o mesmo arquivo para a página mais tarde: as partes que já chegaram são ignoradas. Um envio sem atividade durante um dia é descartado, juntamente com as partes no armazenamento.",
+      "p3": "O tamanho máximo permitido para um arquivo é definido pela administração (Configurações, Anexos); o padrão é 10 GB. O reconhecimento de texto continua lendo apenas arquivos até o seu próprio limite; um PDF maior fica disponível, mas não é indexado para busca.",
+      "p4": "Os agentes seguem o mesmo caminho: exo_attachment_large_upload_start fornece um endereço secreto e um script que envia o arquivo em partes, e exo_attachment_large_upload_complete conclui o processo. Com exo_attachment_large_upload_get, _list e _abort, os agentes e a IA no chat acompanham o status de um envio e podem cancelá-lo."
+    }
+  },
   "angeheftete-quellen": {
     "title": "Fixar várias fontes em um chat",
     "summary": "Além da página aberta, você pode fixar outras páginas, visualizações de banco de dados e buscas salvas em um chat. Elas permanecem fixadas mesmo se você navegar para outro lugar, e acima do campo de entrada é exibido com clareza tudo o que acompanha a conversa.",

@@ -472,7 +472,8 @@
         "overview": "panoramica riepilogo digest",
         "render": "pubblica pdf esporta pandoc",
         "projects": "progetto latex build compila",
-        "agents": "agenti sessione casella di posta"
+        "agents": "agenti sessione casella di posta",
+        "attachments": "allegati file upload caricare carica dimensione limite spazio archiviazione memoria"
       },
       "menu": "Impostazioni",
       "menuKeywords": "impostazioni settings opzioni configurazione",

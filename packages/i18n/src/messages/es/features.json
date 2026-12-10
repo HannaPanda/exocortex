@@ -943,6 +943,17 @@
       "p3": "Después, el archivo pasa a ser un adjunto completamente normal, verificado y almacenado igual que uno que arrastras al editor. A través de exo_attachment_upload_ticket_get, el agente puede comprobar si el archivo ha llegado y obtiene la dirección para incrustarlo en una página."
     }
   },
+  "grosse-dateien-hochladen": {
+    "title": "Subir archivos grandes, hasta 10 GB",
+    "summary": "Ahora puedes arrastrar vídeos, PDF grandes y archivos comprimidos a una página, aunque ocupen varios gigabytes. Verás el progreso de la subida y, si se interrumpe, continuará justo donde se quedó.",
+    "where": "Arrastra un archivo a una página o insértalo desde el menú /; el progreso se muestra debajo del texto. El límite máximo se encuentra en Ajustes, administración, Archivos adjuntos.",
+    "details": {
+      "p1": "Los archivos de más de 20 MB van directamente al almacenamiento en fragmentos de al menos 16 MB, sin pasar por el servidor de eXocortex. Debajo del editor verás cuánto se ha subido y podrás cancelar la subida desde allí. Si la conexión se corta brevemente, el navegador vuelve a intentar subir el fragmento.",
+      "p2": "Si cierras la pestaña en mitad de la subida, basta con arrastrar el mismo archivo a la página más tarde: se omitirán los fragmentos que ya hayan llegado. Las subidas inactivas durante un día entero se limpian, incluidos los fragmentos en el almacenamiento.",
+      "p3": "El tamaño máximo permitido de un archivo lo configura la administración (Ajustes, Archivos adjuntos); por defecto son 10 GB. El reconocimiento de texto sigue procesando solo archivos hasta su propio límite; un PDF de mayor tamaño estará disponible, pero no se podrá buscar en su contenido.",
+      "p4": "Los agentes siguen el mismo proceso: exo_attachment_large_upload_start proporciona una dirección secreta y un script para subir el archivo en fragmentos, y exo_attachment_large_upload_complete finaliza la subida. Con exo_attachment_large_upload_get, _list y _abort, los agentes y la IA en el chat pueden comprobar el estado de una subida y cancelarla."
+    }
+  },
   "angeheftete-quellen": {
     "title": "Fijar varias fuentes a un chat",
     "summary": "Además de la página abierta, puedes fijar otras páginas, vistas de bases de datos y búsquedas guardadas a un chat. Permanecen fijadas incluso si cambias de página, y encima del campo de entrada siempre se muestra con claridad todo lo que se incluye.",

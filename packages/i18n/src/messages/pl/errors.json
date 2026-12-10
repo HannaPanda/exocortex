@@ -161,7 +161,10 @@
     "share_grantee_is_member": "Ta osoba ma już dostęp do strony: jest członkiem tego obszaru roboczego.",
     "token_scope_exceeded": "Ten token jest ważny tylko dla określonych stron i nie ma tutaj dostępu.",
     "upload_ticket_invalid": "Ten bilet przesyłania jest już nieważny. Został już użyty, wygasł lub nigdy nie był ważny. Pobierz nowy.",
-    "download_ticket_invalid": "Ten bilet pobierania jest już nieważny. Został już wykorzystany, wygasł lub nigdy nie był ważny. Pobierz nowy."
+    "download_ticket_invalid": "Ten bilet pobierania jest już nieważny. Został już wykorzystany, wygasł lub nigdy nie był ważny. Pobierz nowy.",
+    "large_upload_invalid": "Ten adres przesyłania nie jest już ważny. Przesyłanie zostało zakończone, anulowane lub wygasło. Rozpocznij je ponownie.",
+    "large_upload_incomplete": "Brakuje jeszcze części pliku. Prześlij je, a następnie sfinalizuj przesyłanie.",
+    "large_upload_ended": "To przesyłanie zostało już zakończone."
   },
   "boundary": {
     "pageTitle": "Nie udało się załadować tej strony",

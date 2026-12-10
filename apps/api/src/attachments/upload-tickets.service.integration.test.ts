@@ -124,7 +124,11 @@ beforeAll(async () => {
     {} as unknown as ConstructorParameters<typeof AttachmentsService>[4],
     access,
     new OutboxService(prisma, logger),
-    { getKey: async () => false } as unknown as ConstructorParameters<typeof AttachmentsService>[7],
+    {
+      // The upload limit is the one number asked for; every switch is off.
+      getKey: async (key: string) =>
+        key === 'attachments.maxUploadBytes' ? Number.MAX_SAFE_INTEGER : false,
+    } as unknown as ConstructorParameters<typeof AttachmentsService>[7],
     cellFiles,
   );
   tickets = new UploadTicketsService(prisma, env, logger, access, attachments, cellFiles);

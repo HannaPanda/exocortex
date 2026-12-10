@@ -3490,6 +3490,22 @@ class HangingAiProvider implements AiProvider {
   }
 }
 
+/** The large-upload half of the storage (issue #272), which these tests never reach. */
+const NO_MULTIPART: Omit<
+  ObjectStorage,
+  'putObject' | 'getObject' | 'deleteObject' | 'copyObject' | 'createDownloadUrl' | 'healthCheck'
+> = {
+  headObject: () => Promise.reject(new Error('not used in this test')),
+  readObjectHead: () => Promise.reject(new Error('not used in this test')),
+  createMultipartUpload: () => Promise.reject(new Error('not used in this test')),
+  createUploadPartUrl: () => Promise.reject(new Error('not used in this test')),
+  listUploadedParts: () => Promise.reject(new Error('not used in this test')),
+  completeMultipartUpload: () => Promise.reject(new Error('not used in this test')),
+  abortMultipartUpload: () => Promise.reject(new Error('not used in this test')),
+  listMultipartUploads: async () => [],
+  ensureUploadCors: async () => false,
+};
+
 /** Storage that only remembers which objects were deleted. */
 function recordingStorage(deleted: string[] = []): ObjectStorage {
   return {
@@ -3507,6 +3523,7 @@ function recordingStorage(deleted: string[] = []): ObjectStorage {
     },
     createDownloadUrl: async () => 'unused',
     healthCheck: async () => true,
+    ...NO_MULTIPART,
   };
 }
 
@@ -3524,6 +3541,7 @@ function fakeStorage(bytes: Buffer): ObjectStorage {
     },
     createDownloadUrl: async () => 'unused',
     healthCheck: async () => true,
+    ...NO_MULTIPART,
   };
 }
 

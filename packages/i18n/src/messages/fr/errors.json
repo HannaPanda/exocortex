@@ -161,7 +161,10 @@
     "share_grantee_is_member": "Cette personne a déjà accès à la page : elle est membre de cet espace de travail.",
     "token_scope_exceeded": "Ce jeton n’est valable que pour certaines pages et ne peut pas accéder ici.",
     "upload_ticket_invalid": "Ce ticket de téléversement n’est plus valable. Il a déjà été utilisé, a expiré ou n’a jamais été valide. Récupères-en un nouveau.",
-    "download_ticket_invalid": "Ce ticket de téléchargement n’est plus valide. Il a déjà été utilisé, a expiré ou n’a jamais été valide. Demande-en un nouveau."
+    "download_ticket_invalid": "Ce ticket de téléchargement n’est plus valide. Il a déjà été utilisé, a expiré ou n’a jamais été valide. Demande-en un nouveau.",
+    "large_upload_invalid": "Cette adresse de téléversement n’est plus valide. Le téléversement est terminé, annulé ou a expiré. Relance-le.",
+    "large_upload_incomplete": "Il manque encore des parties du fichier. Téléverse-les, puis termine le téléversement.",
+    "large_upload_ended": "Ce téléversement est déjà terminé."
   },
   "boundary": {
     "pageTitle": "Impossible de charger cette page",

@@ -472,7 +472,8 @@
         "overview": "página de resumen resumen digest",
         "render": "publicar pdf exportación pandoc",
         "projects": "proyecto latex build compilar",
-        "agents": "agente sesión buzón"
+        "agents": "agente sesión buzón",
+        "attachments": "adjuntos archivos subir subida tamaño límite almacenamiento"
       },
       "menu": "Ajustes",
       "menuKeywords": "ajustes configuración opciones preferencias",

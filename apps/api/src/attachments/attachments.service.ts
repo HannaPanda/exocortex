@@ -13,7 +13,6 @@ import {
 import { type ApiEnv } from '@exocortex/config';
 import {
   ALLOWED_ATTACHMENT_MIME_TYPES,
-  type Attachment,
   ATTACHMENT_IMAGE_MAX_BYTES,
   attachmentDownloadPath,
   type AttachmentImageResponse,
@@ -48,6 +47,7 @@ import { OutboxService } from '../common/outbox.service';
 import { OBJECT_STORAGE, PRISMA, QUEUES } from '../platform/platform.module';
 import { SettingsService } from '../platform/settings.service';
 
+import { type StoredAttachmentRow, toAttachmentContract } from './attachment-contract';
 import { reindexPageOfAttachment } from './attachment-search-reindex';
 import {
   effectivePageStarts,
@@ -147,6 +147,10 @@ export class AttachmentsService {
         { declaredMimeType: input.declaredMimeType ?? null },
       );
     }
+
+    // The deployment's own limit (issue #272), which an admin may set below
+    // the request limit above.
+    await this.assertWithinUploadLimit(input.body.byteLength);
 
     await this.assertAttachTarget(input.workspaceId, input.documentId);
     // A file for a database cell (issue #245). Asked only when one is named,
@@ -255,17 +259,38 @@ export class AttachmentsService {
       correlationId: input.correlationId,
     });
 
+    return this.uploadResponse(stored);
+  }
+
+  /**
+   * The answer an upload gives for a stored row: the file, a five-minute
+   * storage address and the address a page embeds. Shared with the large
+   * upload (issue #272), so both answer alike.
+   */
+  async uploadResponse(stored: StoredAttachmentRow): Promise<UploadAttachmentResponse> {
     return {
-      attachment: this.toContract(stored),
+      attachment: toAttachmentContract(stored),
       downloadUrl: await this.storage.createDownloadUrl({
-        key: storageKey,
-        filename,
+        key: stored.storageKey,
+        filename: stored.filename,
         expiresInSeconds: 300,
       }),
       // Beside the presigned URL, never instead of it: the two answer different
       // questions, and the one a page needs is this one (issue #117).
       embedUrl: attachmentDownloadPath(stored.id),
     };
+  }
+
+  /** Throws when a file is above the deployment's own limit (issue #272). */
+  async assertWithinUploadLimit(byteSize: number): Promise<void> {
+    const maxBytes = await this.settings.getKey('attachments.maxUploadBytes');
+    if (byteSize > maxBytes) {
+      throw new AppError(
+        'payload_too_large',
+        `The file exceeds the maximum upload size of ${maxBytes} bytes`,
+        { maxBytes },
+      );
+    }
   }
 
   /**
@@ -372,7 +397,8 @@ export class AttachmentsService {
    * returns empty columns, which every reader already interprets as "serve the
    * original".
    */
-  private async storePreview(input: {
+  /** Public for the large upload (issue #272), which makes previews the same way. */
+  async storePreview(input: {
     attachmentId: string;
     workspaceId: string;
     userId: string;
@@ -797,27 +823,5 @@ export class AttachmentsService {
     const { attachment } = context;
     const projected = projectAttachmentText(attachmentId, attachment, userId);
     return { attachment, projected, pageStarts: effectivePageStarts(attachment) };
-  }
-
-  private toContract(row: {
-    id: string;
-    workspaceId: string;
-    documentId: string | null;
-    filename: string;
-    mimeType: string;
-    byteSize: number;
-    createdById: string;
-    createdAt: Date;
-  }): Attachment {
-    return {
-      id: row.id,
-      workspaceId: row.workspaceId,
-      documentId: row.documentId,
-      filename: row.filename,
-      mimeType: row.mimeType,
-      byteSize: row.byteSize,
-      createdById: row.createdById,
-      createdAt: row.createdAt.toISOString(),
-    };
   }
 }

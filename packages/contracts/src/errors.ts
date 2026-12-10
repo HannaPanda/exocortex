@@ -363,6 +363,16 @@ export const API_ERROR_CODES = [
    * (issue #204). One code for all three, exactly as `upload_ticket_invalid`.
    */
   'download_ticket_invalid',
+  /**
+   * The part address of a large upload names no open upload (issue #272):
+   * finished, cancelled, expired, or never valid. One code for all, like the
+   * tickets: the route is public.
+   */
+  'large_upload_invalid',
+  /** A large upload asked to finish while parts are still missing. */
+  'large_upload_incomplete',
+  /** A large upload that has already ended was asked to change. */
+  'large_upload_ended',
 ] as const;
 
 export const apiErrorCodeSchema = z.enum(API_ERROR_CODES);
@@ -633,4 +643,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   // not learn whether a ticket ever existed.
   upload_ticket_invalid: 404,
   download_ticket_invalid: 404,
+  large_upload_invalid: 404,
+  large_upload_incomplete: 409,
+  large_upload_ended: 409,
 };

@@ -472,7 +472,8 @@
         "overview": "strona przeglądu podsumowanie digest",
         "render": "publikowanie pdf eksport pandoc",
         "projects": "projekt latex build kompilacja",
-        "agents": "agenci sesja skrzynka"
+        "agents": "agenci sesja skrzynka",
+        "attachments": "załączniki pliki upload przesyłanie rozmiar limit pamięć"
       },
       "menu": "Ustawienia",
       "menuKeywords": "ustawienia settings opcje konfiguracja",

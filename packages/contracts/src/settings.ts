@@ -796,6 +796,21 @@ export const settingsSchema = z.object({
    * outcome for that is a failed job with the log attached.
    */
   'render.timeoutSeconds': z.number().int().min(10).max(900).default(180),
+  /**
+   * The largest file one upload may bring (issue #272).
+   *
+   * A file above the API's own request limit goes into the storage in parts,
+   * straight from the client, so this is no longer a technical limit but a
+   * decision: 10 GiB by default (Johanna, 2026-11-26), because Stefan's videos
+   * are 4 to 5 GB. Deployment-wide for now; a limit per workspace follows
+   * once storage use per workspace is visible.
+   */
+  'attachments.maxUploadBytes': z
+    .number()
+    .int()
+    .min(1_024 * 1_024)
+    .max(100 * 1_024 * 1_024 * 1_024)
+    .default(10 * 1_024 * 1_024 * 1_024),
   /** The largest artifact a build may produce, in bytes. */
   'render.maxArtifactBytes': z.number().int().min(100_000).max(500_000_000).default(50_000_000),
   /** Days a finished render job is kept. Zero keeps them for ever. */
@@ -1070,6 +1085,8 @@ export const SETTING_SCOPES = {
   'render.image': 'deployment',
   'render.timeoutSeconds': 'deployment',
   'render.maxArtifactBytes': 'deployment',
+  /** What a file may cost the deployment's storage is the deployment's call. */
+  'attachments.maxUploadBytes': 'deployment',
   'render.jobRetentionDays': 'deployment',
   /**
    * A workspace may switch its own project builds off, and a deployment that

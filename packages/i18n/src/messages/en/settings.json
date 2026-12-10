@@ -229,7 +229,8 @@
     "overview": "Overview pages",
     "render": "Publishing",
     "projects": "Projects",
-    "agents": "Agents"
+    "agents": "Agents",
+    "attachments": "Attachments"
   },
   "keys": {
     "ai": {
@@ -714,6 +715,12 @@
       "buildRetentionDays": {
         "label": "Keep build logs (days)",
         "help": "For this long, completed builds remain visible along with their log and error list. The PDFs are preserved as attachments."
+      }
+    },
+    "attachments": {
+      "maxUploadBytes": {
+        "label": "Maximum file size per upload",
+        "help": "Upper limit for an individual file being uploaded. Large files are streamed directly into storage in chunks, so this is not a technical limit, but a decision about how much storage a single file is allowed to take up."
       }
     }
   },

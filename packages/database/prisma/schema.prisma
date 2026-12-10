@@ -193,6 +193,7 @@ model User {
   receivedAgentMessages       AgentMessage[]             @relation("AgentMessageRecipient")
   attachmentUploadTickets     AttachmentUploadTicket[]
   attachmentDownloadTickets   AttachmentDownloadTicket[]
+  largeUploads                AttachmentLargeUpload[]
   automationRules             AutomationRule[]           @relation("AutomationRuleCreatedBy")
   renderTemplates             RenderTemplate[]           @relation("RenderTemplateCreatedBy")
   renderJobs                  RenderJob[]                @relation("RenderJobCreatedBy")
@@ -630,6 +631,8 @@ model ApiToken {
   uploadTickets   AttachmentUploadTicket[]
   /// Download tickets this token minted (issue #204); they end with it too.
   downloadTickets AttachmentDownloadTicket[]
+  /// Large uploads this token started (issue #272); they end with it too.
+  largeUploads    AttachmentLargeUpload[]
 
   @@index([userId])
   @@map("api_token")
@@ -774,6 +777,7 @@ model Workspace {
   memoryCheckpoints       MemoryCheckpoint[]
   agentMessages           AgentMessage[]
   attachmentUploadTickets AttachmentUploadTicket[]
+  largeUploads            AttachmentLargeUpload[]
   workItems               WorkItem[]
   attentionItems          AttentionItem[]
   changesets              Changeset[]
@@ -1152,15 +1156,15 @@ model Document {
   /// Templates that suggest this page as the place their copies land.
   templateTargetOf DocumentTemplate[] @relation("DocumentTemplateTarget")
 
-  content     DocumentContent?
-  digest      DocumentDigest?
-  snapshots   DocumentSnapshot[]
-  searchIndex DocumentSearchIndex?
-  embeddings  DocumentEmbedding[]
-  attachments Attachment[]
+  content                  DocumentContent?
+  digest                   DocumentDigest?
+  snapshots                DocumentSnapshot[]
+  searchIndex              DocumentSearchIndex?
+  embeddings               DocumentEmbedding[]
+  attachments              Attachment[]
   /// The searchable passages of this page's long attachments (issue #387).
   attachmentSearchPassages AttachmentSearchPassage[]
-  aiRuns      AiRun[]
+  aiRuns                   AiRun[]
 
   /// Present when `type` is COLLECTION: the property and view definitions of
   /// this database.
@@ -1203,6 +1207,8 @@ model Document {
   agentMessages           AgentMessage[]                 @relation("AgentMessageAbout")
   /// Upload tickets that land a file on this page (ADR-064).
   attachmentUploadTickets AttachmentUploadTicket[]
+  /// Large uploads on their way onto this page (issue #272).
+  largeUploads            AttachmentLargeUpload[]
   /// Present when this page is an entity row: the pages that talk about it
   /// (issue #47).
   entityMentions          EntityMention[]                @relation("EntityMentionEntity")
@@ -2071,7 +2077,11 @@ model Attachment {
   filename    String
   /// MIME type detected from the file magic bytes, not from the browser.
   mimeType    String
-  byteSize    Int
+  /// A double rather than an `Int` since issue #272: a file may be larger
+  /// than 2 GiB now, and a `BigInt` would arrive as a JS `bigint` that every
+  /// JSON answer and log line would have to convert. A double is exact for
+  /// every whole number up to 2^53, far beyond any file this stores.
+  byteSize    Float
   /// Server-generated object key. Clients never choose storage keys.
   storageKey  String    @unique
   checksum    String?
@@ -2150,6 +2160,8 @@ model Attachment {
   uploadTickets     AttachmentUploadTicket[]
   /// Download tickets for this file (issue #204); they end with it.
   downloadTickets   AttachmentDownloadTicket[]
+  /// The large upload this file arrived through, if any (issue #272).
+  largeUploads      AttachmentLargeUpload[]
 
   /// Set when the file was put on a chat message rather than on a page
   /// (issue #223). The conversation is its owner: only its creator may read
@@ -2273,6 +2285,73 @@ model AttachmentUploadTicket {
   @@index([expiresAt])
   @@index([workspaceId, createdAt])
   @@map("attachment_upload_ticket")
+}
+
+enum AttachmentLargeUploadStatus {
+  OPEN
+  COMPLETED
+  ABORTED
+}
+
+/// A file of up to several gigabytes on its way into the storage (issue #272).
+///
+/// The bytes go from the client straight to the storage, in parts, through
+/// pre-signed addresses; this row is what the application knows about it:
+/// where it will land, how it is cut, and the hash of the secret that signs
+/// the part addresses. The attachment row is only created when the upload is
+/// completed and the storage holds every part, so a page never shows a file
+/// that is not there. An open upload that nobody finishes is aborted by the
+/// daily `prune-upload-tickets` sweep once it expires, parts and all.
+model AttachmentLargeUpload {
+  id String @id @default(cuid(2))
+
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  documentId  String
+  document    Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  /// A FILES column of the row `documentId` is (issue #245).
+  propertyId  String?
+
+  createdById String
+  createdBy   User      @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  /// The `exo_` token that started it, when one did; re-checked whenever a
+  /// part address is signed, like an upload ticket's (ADR-064).
+  apiTokenId  String?
+  apiToken    ApiToken? @relation(fields: [apiTokenId], references: [id], onDelete: Cascade)
+
+  /// Already sanitised, with the declared file's extension.
+  filename         String
+  declaredMimeType String?
+  /// What the client announced; the parts have to add up to exactly this.
+  byteSize         Float
+  partSize         Int
+  partCount        Int
+
+  /// Built server-side like every attachment key; the upload's own id stands
+  /// in for the attachment's, which does not exist yet.
+  storageKey      String @unique
+  /// The storage's own name for the unfinished upload.
+  s3UploadId      String
+  /// SHA-256 of the secret in the part address. The secret is returned to the
+  /// starter only.
+  partsSecretHash String @unique
+
+  status       AttachmentLargeUploadStatus @default(OPEN)
+  /// Why an upload ended without a file (`type_refused`, `expired`, ...).
+  failureCode  String?
+  attachmentId String?
+  attachment   Attachment?                 @relation(fields: [attachmentId], references: [id], onDelete: SetNull)
+
+  /// Moved on every time a part address is signed, so a slow upload that keeps
+  /// going does not expire under itself.
+  expiresAt   DateTime
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([status, expiresAt])
+  @@index([createdById, status])
+  @@map("attachment_large_upload")
 }
 
 /// A one-time address an agent's script GETs one file from (issue #204).
@@ -2919,21 +2998,21 @@ enum CalendarEventOrigin {
 /// set, which a check constraint holds. The password is never read back by
 /// any route; only the worker and the connection check decrypt it.
 model CalendarAccount {
-  id            String           @id @default(cuid(2))
-  workspaceId   String
-  workspace     Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  id               String           @id @default(cuid(2))
+  workspaceId      String
+  workspace        Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
   /// The human the sync acts as. Every row it writes goes through the REST API
   /// with a service token minted for this user, so the mirror can reach exactly
   /// the pages they could reach and no more (ADR-014). On the account rather than
   /// in the job payload, because a repeatable schedule has no user context.
-  userId        String
-  user          User             @relation("CalendarAccountOwner", fields: [userId], references: [id], onDelete: Cascade)
-  provider      CalendarProvider
+  userId           String
+  user             User             @relation("CalendarAccountOwner", fields: [userId], references: [id], onDelete: Cascade)
+  provider         CalendarProvider
   /// Label shown in the UI, e.g. "mailbox.org".
-  displayName   String
+  displayName      String
   /// The login as the provider knows it. Also matched against ATTENDEE to read
   /// our own participation status out of an invitation.
-  username      String
+  username         String
   /// Name of the env key holding the credentials, e.g. `MAILBOX_CALDAV_PASSWORD`.
   /// Indirection on purpose: rotating the secret never touches this row.
   /// Null for an account a person connected themselves.
@@ -2944,13 +3023,13 @@ model CalendarAccount {
   secretAuthTag    String?
   secretKeyVersion Int?
   /// Entry point for discovery. Null falls back to the provider's default.
-  baseUrl       String?
-  enabled       Boolean          @default(true)
-  lastSyncedAt  DateTime?
+  baseUrl          String?
+  enabled          Boolean          @default(true)
+  lastSyncedAt     DateTime?
   /// Last failure, kept so the UI can say why a calendar is stale.
-  lastError     String?
-  createdAt     DateTime         @default(now())
-  updatedAt     DateTime         @updatedAt
+  lastError        String?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
 
   links CalendarLink[]
 
@@ -5650,16 +5729,16 @@ model DocumentFavorite {
 /// another, however many PDFs it held up, and so that a restart of the worker
 /// does not announce the same outage twice.
 model ExtractionOutage {
-  id          String    @id @default(cuid(2))
+  id               String    @id @default(cuid(2))
   /// When the oldest file of this outage started waiting.
-  startedAt   DateTime
+  startedAt        DateTime
   /// When the admins were told; null for an outage that ended unannounced.
-  announcedAt DateTime?
-  endedAt     DateTime?
+  announcedAt      DateTime?
+  endedAt          DateTime?
   /// Files given up after 24 hours during this outage, counted by the job.
-  givenUp          Int @default(0)
+  givenUp          Int       @default(0)
   /// How many of those the admins have been told about.
-  givenUpAnnounced Int @default(0)
+  givenUpAnnounced Int       @default(0)
 
   @@index([endedAt])
   @@map("extraction_outage")

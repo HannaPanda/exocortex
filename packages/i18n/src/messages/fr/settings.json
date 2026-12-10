@@ -229,7 +229,8 @@
     "overview": "Pages de vue d’ensemble",
     "render": "Publication",
     "projects": "Projets",
-    "agents": "Agents"
+    "agents": "Agents",
+    "attachments": "Pièces jointes"
   },
   "keys": {
     "ai": {
@@ -714,6 +715,12 @@
       "buildRetentionDays": {
         "label": "Conservation des journaux de compilation (jours)",
         "help": "Durée pendant laquelle les compilations terminées ainsi que leur journal et leur liste d’erreurs restent visibles. Les PDF sont conservés sous forme de pièces jointes."
+      }
+    },
+    "attachments": {
+      "maxUploadBytes": {
+        "label": "Taille maximale par fichier téléversé",
+        "help": "Limite maximale pour un fichier téléversé. Les fichiers volumineux sont envoyés par morceaux directement dans le stockage ; il ne s’agit donc pas d’une limite technique, mais d’un choix quant à ce qu’un fichier peut coûter en espace de stockage."
       }
     }
   },

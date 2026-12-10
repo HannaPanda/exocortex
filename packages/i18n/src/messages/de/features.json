@@ -943,6 +943,17 @@
       "p3": "Die Datei ist danach ein ganz normaler Anhang, genauso geprüft und gespeichert wie einer, den du in den Editor ziehst. Über exo_attachment_upload_ticket_get kann der Agent nachsehen, ob die Datei angekommen ist, und bekommt die Adresse zum Einbetten in eine Seite."
     }
   },
+  "grosse-dateien-hochladen": {
+    "title": "Große Dateien hochladen, bis 10 GB",
+    "summary": "Videos, große PDFs und Archive lassen sich jetzt auf eine Seite ziehen, auch wenn sie mehrere Gigabyte groß sind. Du siehst, wie weit der Upload ist, und ein unterbrochener Upload macht dort weiter, wo er stehen geblieben ist.",
+    "where": "Datei auf eine Seite ziehen oder über das /-Menü einfügen; der Fortschritt steht unter dem Text. Die Obergrenze unter Einstellungen, Verwaltung, Anhänge.",
+    "details": {
+      "p1": "Eine Datei über 20 MB geht in Stücken von mindestens 16 MB direkt in den Speicher, nicht mehr durch den Server von eXocortex. Unter dem Editor steht, wie viel schon oben ist, und du kannst den Upload dort abbrechen. Reißt die Verbindung kurz ab, versucht der Browser das Stück noch einmal.",
+      "p2": "Schließt du den Tab mitten im Upload, zieh dieselbe Datei später einfach noch einmal auf die Seite: die Stücke, die schon angekommen sind, werden übersprungen. Ein Upload, an dem einen Tag lang nichts passiert, wird aufgeräumt, samt der Stücke im Speicher.",
+      "p3": "Wie groß eine Datei höchstens sein darf, stellt die Verwaltung ein (Einstellungen, Anhänge), voreingestellt sind 10 GB. Die Texterkennung liest weiter nur Dateien bis zu ihrer eigenen Grenze; ein größeres PDF ist da, wird aber nicht durchsucht.",
+      "p4": "Agenten gehen denselben Weg: exo_attachment_large_upload_start nennt eine geheime Adresse und ein Skript, das die Datei in Stücken hochlädt, exo_attachment_large_upload_complete schließt ab. Mit exo_attachment_large_upload_get, _list und _abort sehen Agenten und die KI im Chat, wo ein Upload steht, und brechen ihn ab."
+    }
+  },
   "angeheftete-quellen": {
     "title": "Mehrere Quellen an einen Chat heften",
     "summary": "Neben der offenen Seite kannst du weitere Seiten, Datenbankansichten und gespeicherte Suchen an einen Chat heften. Sie bleiben dran, auch wenn du weiterblätterst, und über dem Eingabefeld steht jederzeit vollständig, was mitgeht.",

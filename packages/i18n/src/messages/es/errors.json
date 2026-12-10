@@ -161,7 +161,10 @@
     "share_grantee_is_member": "Esta persona ya tiene acceso a la página: es miembro de este espacio de trabajo.",
     "token_scope_exceeded": "Este token solo es válido para ciertas páginas y no tiene permiso para acceder aquí.",
     "upload_ticket_invalid": "Este tique de subida ya no es válido. Ya se ha utilizado, ha caducado o nunca fue válido. Consigue uno nuevo.",
-    "download_ticket_invalid": "Este vale de descarga ya no es válido. Ya se ha usado, ha caducado o nunca fue válido. Consigue uno nuevo."
+    "download_ticket_invalid": "Este vale de descarga ya no es válido. Ya se ha usado, ha caducado o nunca fue válido. Consigue uno nuevo.",
+    "large_upload_invalid": "Esta dirección de subida ya no es válida. La subida ha finalizado, se ha cancelado o ha caducado. Iníciala de nuevo.",
+    "large_upload_incomplete": "Todavía faltan partes del archivo. Súbelas y luego completa la subida.",
+    "large_upload_ended": "Esta subida ya ha finalizado."
   },
   "boundary": {
     "pageTitle": "No se ha podido cargar esta página",

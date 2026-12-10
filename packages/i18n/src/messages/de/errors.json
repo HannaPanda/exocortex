@@ -161,7 +161,10 @@
     "share_grantee_is_member": "Diese Person kommt schon an die Seite: sie ist Mitglied dieses Arbeitsbereichs.",
     "token_scope_exceeded": "Dieses Token gilt nur für bestimmte Seiten und darf hier nicht zugreifen.",
     "upload_ticket_invalid": "Dieses Upload-Ticket gilt nicht mehr. Es wurde schon benutzt, ist abgelaufen, oder es war nie gültig. Hol dir ein neues.",
-    "download_ticket_invalid": "Dieses Download-Ticket gilt nicht mehr. Es wurde schon benutzt, ist abgelaufen, oder es war nie gültig. Hol dir ein neues."
+    "download_ticket_invalid": "Dieses Download-Ticket gilt nicht mehr. Es wurde schon benutzt, ist abgelaufen, oder es war nie gültig. Hol dir ein neues.",
+    "large_upload_invalid": "Diese Upload-Adresse gilt nicht mehr. Der Upload ist fertig, abgebrochen oder abgelaufen. Starte ihn neu.",
+    "large_upload_incomplete": "Es fehlen noch Teile der Datei. Lade sie hoch und schließe den Upload dann ab.",
+    "large_upload_ended": "Dieser Upload ist schon beendet."
   },
   "boundary": {
     "pageTitle": "Diese Seite konnte nicht geladen werden",

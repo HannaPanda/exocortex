@@ -472,7 +472,8 @@
         "overview": "página de visão geral resumo digest",
         "render": "publicar pdf exportação pandoc",
         "projects": "projeto latex build compilar",
-        "agents": "agentes sessão caixa de entrada"
+        "agents": "agentes sessão caixa de entrada",
+        "attachments": "anexos arquivos upload enviar tamanho limite armazenamento"
       },
       "menu": "Configurações",
       "menuKeywords": "configurações settings opções configuração",

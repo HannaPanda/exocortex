@@ -229,7 +229,8 @@
     "overview": "Pagine di panoramica",
     "render": "Pubblicazione",
     "projects": "Progetti",
-    "agents": "Agenti"
+    "agents": "Agenti",
+    "attachments": "Allegati"
   },
   "keys": {
     "ai": {
@@ -714,6 +715,12 @@
       "buildRetentionDays": {
         "label": "Conserva i log di compilazione (giorni)",
         "help": "Per questo periodo rimangono visibili le compilazioni completate con i relativi registri ed elenchi di errori. I PDF vengono conservati come allegati."
+      }
+    },
+    "attachments": {
+      "maxUploadBytes": {
+        "label": "Dimensione massima per file caricato",
+        "help": "Limite massimo per un singolo file caricato. I file di grandi dimensioni vengono inviati a blocchi direttamente nello spazio di archiviazione; non si tratta quindi di un limite tecnico, ma di una decisione sullo spazio che un file può occupare."
       }
     }
   },
