@@ -29,6 +29,8 @@ export interface EditorWords {
     waiting: string;
     corrected: string;
     truncated: string;
+    /** A text cut at the size limit, naming the last page it reaches (issue #384). */
+    truncatedAfterPage: (page: number) => string;
     retry: string;
     extract: string;
     reextract: string;
@@ -90,6 +92,7 @@ export const GERMAN_EDITOR_WORDS: EditorWords = {
     waiting: 'Wartet auf Texterkennung',
     corrected: 'Von Hand korrigiert',
     truncated: 'Gekürzt',
+    truncatedAfterPage: (page) => `PDF zu groß, Text endet nach Seite ${page}`,
     retry: 'Erneut versuchen',
     extract: 'Text auslesen',
     reextract: 'Erneut auslesen',

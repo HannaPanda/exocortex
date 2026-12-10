@@ -79,6 +79,9 @@ export function describeCorrectionAndTruncation(
 ): string[] {
   const chips: string[] = [];
   if (info.correction !== null) chips.push(words.corrected);
-  if (info.truncated) chips.push(words.truncated);
+  if (info.truncated) {
+    const page = info.truncatedAfterPage ?? null;
+    chips.push(page === null ? words.truncated : words.truncatedAfterPage(page));
+  }
   return chips;
 }

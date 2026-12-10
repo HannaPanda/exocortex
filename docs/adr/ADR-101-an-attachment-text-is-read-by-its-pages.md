@@ -6,7 +6,7 @@
 ## Context
 
 `exo_attachment_read_text` answered with the whole extracted text of a file,
-up to `ATTACHMENT_TEXT_MAX_CHARS` (400,000 characters). Pages have been read
+up to `ATTACHMENT_TEXT_MAX_CHARS` (400,000 characters then, five million since ADR-110). Pages have been read
 within a budget since ADR-056; attachments had nothing of the kind, no budget,
 no outline, no way to ask for a part. On the day this was decided the largest
 stored PDF text was 141,919 characters (49 pages), thirteen were above 10,000

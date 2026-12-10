@@ -46,6 +46,7 @@ function toInfo(response: AttachmentTextInfoResponse | AttachmentTextResponse): 
     correction: response.correction,
     truncated: response.truncated,
     waitingSince: response.waitingSince,
+    truncatedAfterPage: response.truncatedAfterPage,
   };
 }
 

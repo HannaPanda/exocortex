@@ -517,6 +517,7 @@
       "waiting": "En attente de la reconnaissance de texte",
       "corrected": "Corrigé manuellement",
       "truncated": "Tronqué",
+      "truncatedAfterPage": "PDF trop volumineux, le texte s’arrête après la page {page}",
       "retry": "Réessayer",
       "extract": "Extraire le texte",
       "reextract": "Extraire à nouveau",

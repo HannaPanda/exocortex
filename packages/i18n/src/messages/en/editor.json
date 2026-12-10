@@ -517,6 +517,7 @@
       "waiting": "Waiting for text recognition",
       "corrected": "Manually corrected",
       "truncated": "Truncated",
+      "truncatedAfterPage": "PDF too large, text ends after page {page}",
       "retry": "Try again",
       "extract": "Extract text",
       "reextract": "Extract again",

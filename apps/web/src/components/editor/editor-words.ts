@@ -47,6 +47,7 @@ export function useEditorWords(): EditorWords {
         waiting: t('media.waiting'),
         corrected: t('media.corrected'),
         truncated: t('media.truncated'),
+        truncatedAfterPage: (page) => t('media.truncatedAfterPage', { page }),
         retry: t('media.retry'),
         extract: t('media.extract'),
         reextract: t('media.reextract'),

@@ -78,7 +78,10 @@ export function createTextDialog(
     if (detail.correction !== null) {
       notices.push(words.dialog.corrected(words.day(detail.correction.editedAt)));
     }
-    if (detail.truncated) notices.push(words.dialog.truncated);
+    if (detail.truncated) {
+      const page = detail.truncatedAfterPage ?? null;
+      notices.push(page === null ? words.dialog.truncated : `${words.truncatedAfterPage(page)}.`);
+    }
     const reason = describeTextError(detail, words);
     if (reason !== null) notices.push(words.dialog.lastError(reason));
     notice.textContent = notices.join(' ');

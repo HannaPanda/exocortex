@@ -517,6 +517,7 @@
       "waiting": "Oczekiwanie na rozpoznanie tekstu",
       "corrected": "Poprawiono ręcznie",
       "truncated": "Skrócono",
+      "truncatedAfterPage": "Plik PDF jest za duży, tekst urywa się po stronie {page}",
       "retry": "Spróbuj ponownie",
       "extract": "Wyodrębnij tekst",
       "reextract": "Wyodrębnij ponownie",

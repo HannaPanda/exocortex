@@ -11160,6 +11160,10 @@
       "source": "ede7f1a1da3be5d4",
       "output": "d9d9fcf3bd8af345"
     },
+    "editor.nodeViews.media.truncatedAfterPage": {
+      "source": "1ce82d6462cb8099",
+      "output": "0fe6ce78b3322cb9"
+    },
     "editor.nodeViews.media.view": {
       "source": "8e31363947a6c737",
       "output": "dcc839a4015c4b7d"
@@ -17765,8 +17769,8 @@
       "output": "38eaafbf4025c99d"
     },
     "features.texterkennung.details.p1": {
-      "source": "188c55a8e423ce94",
-      "output": "f21c8f03c43cfa59"
+      "source": "475ee3f759a9e70a",
+      "output": "8a486f2ff572588f"
     },
     "features.texterkennung.details.p2": {
       "source": "c80f5bbfa5eae0d5",
@@ -41570,6 +41574,10 @@
       "source": "ede7f1a1da3be5d4",
       "output": "c4154ef308358dc0"
     },
+    "editor.nodeViews.media.truncatedAfterPage": {
+      "source": "1ce82d6462cb8099",
+      "output": "411090b758477e4b"
+    },
     "editor.nodeViews.media.view": {
       "source": "8e31363947a6c737",
       "output": "20ab386d12d982bd"
@@ -48175,8 +48183,8 @@
       "output": "b3f4a5cd1c3b2554"
     },
     "features.texterkennung.details.p1": {
-      "source": "188c55a8e423ce94",
-      "output": "9059e7a1ae26880f"
+      "source": "475ee3f759a9e70a",
+      "output": "360ff9e58e2f32ea"
     },
     "features.texterkennung.details.p2": {
       "source": "c80f5bbfa5eae0d5",
@@ -71980,6 +71988,10 @@
       "source": "ede7f1a1da3be5d4",
       "output": "954e7f3104c06f9f"
     },
+    "editor.nodeViews.media.truncatedAfterPage": {
+      "source": "1ce82d6462cb8099",
+      "output": "7f47663bf53a954f"
+    },
     "editor.nodeViews.media.view": {
       "source": "8e31363947a6c737",
       "output": "e5adbe81e8aaa15d"
@@ -78585,8 +78597,8 @@
       "output": "c762882000b34c39"
     },
     "features.texterkennung.details.p1": {
-      "source": "188c55a8e423ce94",
-      "output": "6e8ecc2ca434616e"
+      "source": "475ee3f759a9e70a",
+      "output": "2f5a14be7dc680c3"
     },
     "features.texterkennung.details.p2": {
       "source": "c80f5bbfa5eae0d5",
@@ -102390,6 +102402,10 @@
       "source": "ede7f1a1da3be5d4",
       "output": "e28664337bd60e2e"
     },
+    "editor.nodeViews.media.truncatedAfterPage": {
+      "source": "1ce82d6462cb8099",
+      "output": "36aa98044e541bb2"
+    },
     "editor.nodeViews.media.view": {
       "source": "8e31363947a6c737",
       "output": "9d6f5c19ad04ac66"
@@ -108995,8 +109011,8 @@
       "output": "de969cb4d8fbd1e3"
     },
     "features.texterkennung.details.p1": {
-      "source": "188c55a8e423ce94",
-      "output": "c04a5255f14aca5d"
+      "source": "475ee3f759a9e70a",
+      "output": "1a2f7b44cfc5d056"
     },
     "features.texterkennung.details.p2": {
       "source": "c80f5bbfa5eae0d5",
@@ -132800,6 +132816,10 @@
       "source": "ede7f1a1da3be5d4",
       "output": "72b7b1fcb46c82a5"
     },
+    "editor.nodeViews.media.truncatedAfterPage": {
+      "source": "1ce82d6462cb8099",
+      "output": "794887f70574ca89"
+    },
     "editor.nodeViews.media.view": {
       "source": "8e31363947a6c737",
       "output": "cf53280f7d4beb39"
@@ -139405,8 +139425,8 @@
       "output": "87d83b95ea0745ed"
     },
     "features.texterkennung.details.p1": {
-      "source": "188c55a8e423ce94",
-      "output": "464eb2469e60d7fc"
+      "source": "475ee3f759a9e70a",
+      "output": "dcc2905e1333094c"
     },
     "features.texterkennung.details.p2": {
       "source": "c80f5bbfa5eae0d5",
@@ -163210,6 +163230,10 @@
       "source": "ede7f1a1da3be5d4",
       "output": "88b11a679f1fd290"
     },
+    "editor.nodeViews.media.truncatedAfterPage": {
+      "source": "1ce82d6462cb8099",
+      "output": "c700a6e275208dac"
+    },
     "editor.nodeViews.media.view": {
       "source": "8e31363947a6c737",
       "output": "37c11a877180e842"
@@ -169815,8 +169839,8 @@
       "output": "15d9082eff01405f"
     },
     "features.texterkennung.details.p1": {
-      "source": "188c55a8e423ce94",
-      "output": "68c4f5d8c6ff79a2"
+      "source": "475ee3f759a9e70a",
+      "output": "b6c6bb04af44eeb6"
     },
     "features.texterkennung.details.p2": {
       "source": "c80f5bbfa5eae0d5",
@@ -193620,6 +193644,10 @@
       "source": "ede7f1a1da3be5d4",
       "output": "3632a808f4c505e6"
     },
+    "editor.nodeViews.media.truncatedAfterPage": {
+      "source": "1ce82d6462cb8099",
+      "output": "b1d7c81f6dd29eb8"
+    },
     "editor.nodeViews.media.view": {
       "source": "8e31363947a6c737",
       "output": "1acb4b8fd2aa9e2d"
@@ -200225,8 +200253,8 @@
       "output": "4bcdc9d2d8bdeabb"
     },
     "features.texterkennung.details.p1": {
-      "source": "188c55a8e423ce94",
-      "output": "ad90dd670a890485"
+      "source": "475ee3f759a9e70a",
+      "output": "8a4935e17182d0c7"
     },
     "features.texterkennung.details.p2": {
       "source": "c80f5bbfa5eae0d5",

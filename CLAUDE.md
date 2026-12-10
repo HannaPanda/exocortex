@@ -1118,7 +1118,10 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   `FAILED` with `extractorUnavailable`, retryable from the file bar. The
   admins hear about an outage once, its end and every file given up, as the
   push occasion `EXTRACTION` and over Telegram, from one `extraction_outage`
-  row per outage; counts only, never a file.
+  row per outage; counts only, never a file. The stored text is capped at
+  five million characters and a cut names its last page
+  (`truncatedAfterPage`); the search stays at 200,000 per page because one
+  `tsvector` cannot hold more.
   Full list: `docs/adr/`.
 
 ## How to extend the system

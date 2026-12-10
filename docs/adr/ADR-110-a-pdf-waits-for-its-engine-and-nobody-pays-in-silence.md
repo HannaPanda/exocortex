@@ -54,6 +54,28 @@ go as the push occasion `EXTRACTION` (ADR-052, device-switchable, admins
 only) and over Telegram through the calendar reminder's Hermes sender. They
 carry counts, never a file name, a workspace or text from a PDF.
 
+**Five million characters, and a cut says where.** `ATTACHMENT_TEXT_MAX_CHARS`
+is 5,000,000 (it was 400,000). Above it the text is cut as before, with
+`textTruncated` and the page starts it still holds, and every reader now says
+where it ends: the text read carries `truncatedAfterPage` (the last placed
+page the stored text reaches; null for a correction, which has no pages), the
+file bar says "PDF zu groß, Text endet nach Seite X", and
+`exo_attachment_read_text` puts the same sentence above the text and above the
+map alike. What the larger cap needs elsewhere was checked:
+
+- The reading map (ADR-101) works on offsets and needs nothing; its range
+  parameters are bounded by the same constant.
+- The screening (ADR-096) asks one question per 60,000 characters, so a text at
+  the cap is about 84 questions, roughly six cents at the measured price and a
+  couple of minutes in the worker. Kept: a check that saw only part of the file
+  has not checked it.
+- The search does **not** follow. One `tsvector` holds at most one megabyte of
+  lexemes, and a measured five million characters of text need about 3.8 MB,
+  so `ATTACHMENT_SEARCH_TEXT_MAX_CHARS` stays at 200,000 per page. Searching the
+  whole text needs an index of its own per attachment passage beside the page's
+  projection; that is a change to the search adapter, the snippet and the
+  located hit (ADR-100), and it is left open.
+
 ## Consequences
 
 - A Docling outage costs nothing and loses nothing: the files are read when it
@@ -61,3 +83,5 @@ carry counts, never a file name, a workspace or text from a PDF.
 - A deployment that wants the hosted engine sees every call in the usage
   report ("PDF-Auslesen") and a cut answer as cut.
 - A file waiting for 24 hours is a visible state rather than a log line.
+- A text is cut only past five million characters, and then says so with its
+  last page. The search still sees the first 200,000 characters per page.

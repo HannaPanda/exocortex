@@ -1349,7 +1349,7 @@ Two read routes:
   attempt failed, is (re-)enqueued.
 - `GET /api/attachments/:id/text/info` returns everything except the text and
   never enqueues. This is what the editor's PDF block reads on render: pulling
-  up to 400 000 characters to draw a one-line header would be wasteful, and an
+  up to five million characters to draw a one-line header would be wasteful, and an
   enqueue on render would mean a page full of failed PDFs re-runs extraction
   every time someone opens it.
 
@@ -1390,7 +1390,7 @@ failed. `packages/editor` knows no routes, so the host injects the reader via
 
 `textStatus` states: `NOT_APPLICABLE` (no engine reads this kind of file),
 `PENDING` (queued, not yet attempted), `READY` (`extractedText` populated,
-capped at 400 000 characters), `FAILED` (`textExtractionError` explains why:
+capped at five million characters since ADR-110), `FAILED` (`textExtractionError` explains why:
 unconfigured, oversized per `ai.pdfMaxBytes` or `ai.officeMaxBytes`, no engine
 in the chain found text, or the converter refused the document).
 

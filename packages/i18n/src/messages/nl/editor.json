@@ -517,6 +517,7 @@
       "waiting": "Wachten op tekstherkenning",
       "corrected": "Handmatig gecorrigeerd",
       "truncated": "Ingekort",
+      "truncatedAfterPage": "Pdf te groot, tekst stopt na pagina {page}",
       "retry": "Opnieuw proberen",
       "extract": "Tekst uitlezen",
       "reextract": "Opnieuw uitlezen",
