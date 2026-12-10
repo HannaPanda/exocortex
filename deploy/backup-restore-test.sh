@@ -104,9 +104,21 @@ backup_log "eXocortex OK: $documents Dokumente, $yjs Yjs-States, $workspaces Wor
 # answered by running the real restore script against a throwaway MinIO that
 # has no published port beyond loopback and is removed with its data at exit.
 
-if grep -qF objects.tar.gz.gpg "$work/MANIFEST.txt"; then
+# Since 2026-12-10 a snapshot names its objects in objects-index.tsv.gpg and
+# the restore script fetches them from the increments; between 2026-11-26 and
+# then it carried them in objects.tar.gz.gpg.
+restore_source=""
+if grep -qF objects-index.tsv.gpg "$work/MANIFEST.txt"; then
+  fetch_verified "$exo_root" "$exo_latest" objects-index.tsv.gpg
+  cut -f5 "$work/objects-index.tsv" | sort > "$work/archive-keys"
+  restore_source="$exo_latest"
+elif grep -qF objects.tar.gz.gpg "$work/MANIFEST.txt"; then
   fetch_verified "$exo_root" "$exo_latest" objects.tar.gz.gpg
   tar tzf "$work/objects.tar.gz" | grep -v '/$' | sed 's#^\./##' | sort > "$work/archive-keys"
+  restore_source="$work/objects.tar.gz"
+fi
+
+if [[ -n "$restore_source" ]]; then
   count_in_scratch exocortex-postgres "$exo_user" exocortex_restore_test \
     'select "storageKey" from attachment where "deletedAt" is null
      union all
@@ -116,7 +128,6 @@ if grep -qF objects.tar.gz.gpg "$work/MANIFEST.txt"; then
   archived="$(wc -l < "$work/archive-keys")"
   (( missing == 0 )) \
     || backup_die "$missing Objekte, auf die die Datenbank zeigt, fehlen im Snapshot (erstes: $(comm -23 "$work/database-keys" "$work/archive-keys" | head -n 1))."
-
   restore_password="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9')"
   restore_minio="exocortex-restore-test-minio"
   docker rm -f "$restore_minio" >/dev/null 2>&1 || true
@@ -136,7 +147,7 @@ if grep -qF objects.tar.gz.gpg "$work/MANIFEST.txt"; then
     "$restore_port" "$restore_password" > "$work/restore.env"
   backup_object_store "$work/restore.env"
   backup_mc "$work" ro mb --quiet store/restore-test >/dev/null
-  "$REPO_ROOT/deploy/backup-restore-objects.sh" "$work/objects.tar.gz" "$work/restore.env"
+  BACKUP_REMOTE_ROOT="$exo_root" "$REPO_ROOT/deploy/backup-restore-objects.sh" "$restore_source" "$work/restore.env"
   restored="$(backup_mc "$work" ro ls --recursive store/restore-test | wc -l)"
   (( restored == archived )) \
     || backup_die "Rückschreiben unvollständig: $restored von $archived Objekten im Test-Bucket."

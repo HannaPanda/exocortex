@@ -14,8 +14,11 @@ Group=johanna
 Environment=HOME=/home/johanna
 WorkingDirectory=/var/www/exocortex
 ExecStart=/var/www/exocortex/deploy/backup-to-mega.sh
-# A dump plus two uploads over a home connection: generous, but not forever.
-TimeoutStartSec=45min
+# A dump plus the objects that are new since the last run. Usually minutes;
+# the first run after a large import uploads gigabytes, so the ceiling sits
+# just under the six-hour interval. A run still going when the timer fires is
+# not started a second time: the timer finds it still running and starts nothing.
+TimeoutStartSec=5h30min
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=exocortex-backup

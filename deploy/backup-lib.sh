@@ -79,12 +79,71 @@ backup_mc() {
     -v "$dir:/objects:$mode" --entrypoint mc "$(backup_mc_image)" "$@"
 }
 
+# Runs a shell script inside the same image, with the `store` alias, the bucket
+# as $BUCKET and one host directory mounted at /work. For loops over many keys:
+# one container instead of one per object.
+# Usage: backup_mc_sh <host-dir> <ro|rw> <script>
+backup_mc_sh() {
+  local dir=$1 mode=$2 script=$3
+  BUCKET="$BACKUP_OBJECT_BUCKET" docker run --rm --network host --user "$(id -u):$(id -g)" \
+    -e MC_HOST_store -e MC_CONFIG_DIR=/tmp/mc -e BUCKET \
+    -v "$dir:/work:$mode" --entrypoint sh "$(backup_mc_image)" -c "$script"
+}
+
+# --- Incremental objects (issue #272, step 2) ---------------------------------
+# The objects do not travel in every snapshot any more. Each run uploads only
+# what is new or changed since the last one, as an increment of its own under
+# BACKUP_OBJECTS_REMOTE_ROOT/<stamp>/ (part-NNNN.tar.gz.gpg plus MANIFEST.txt),
+# and the snapshot carries objects-index.tsv.gpg: one line per object of the
+# bucket at that moment, naming the increment and part that hold it.
+#
+#   <increment stamp> TAB <part> TAB <size> TAB <etag> TAB <key>
+#
+# A part is cut at BACKUP_OBJECT_PART_BYTES, so a run never holds more than
+# about one part on this disk, however large the bucket is.
+
+BACKUP_OBJECTS_REMOTE_ROOT="${BACKUP_OBJECTS_REMOTE_ROOT:-/Backups/exocortex-objects}"
+BACKUP_OBJECT_PART_BYTES="${BACKUP_OBJECT_PART_BYTES:-1073741824}"
+BACKUP_STAMP_PATTERN='^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{4}$'
+
+# Uploads one file into a remote folder and reads the folder back.
+backup_put() {
+  local file=$1 remote_dir=$2 transfer_log
+  mega-mkdir -p "$remote_dir" >/dev/null 2>&1 || true
+  # megacmd paints a progress bar on stderr, with null bytes in it.
+  if ! transfer_log="$(mega-put "$file" "$remote_dir/" 2>&1 </dev/null | tr -d '\0')"; then
+    backup_die "Upload von $(basename "$file") fehlgeschlagen: $transfer_log"
+  fi
+  mega-ls "$remote_dir" 2>/dev/null | grep -qxF "$(basename "$file")" \
+    || backup_die "$(basename "$file") fehlt nach dem Upload in $remote_dir."
+}
+
+# Downloads one remote file into a local folder.
+backup_get() {
+  local remote=$1 dir=$2 out
+  out="$(mega-get "$remote" "$dir/" 2>&1 </dev/null | tr -d '\0')" \
+    || backup_die "Download von $remote fehlgeschlagen: $out"
+}
+
+# Fails unless file $1 has the checksum manifest $2 names for it.
+backup_check_sum() {
+  local file=$1 manifest=$2 expected actual
+  expected="$(grep -F " ./$(basename "$file")" "$manifest" | awk '{print $1}')"
+  actual="$(sha256sum "$file" | awk '{print $1}')"
+  [[ -n "$expected" && "$expected" == "$actual" ]] \
+    || backup_die "Prüfsumme von $(basename "$file") weicht ab: Manifest ${expected:-fehlt}, geladen $actual."
+}
+
+# Decrypts $1 to $2 ("-" for stdout).
+backup_decrypt() {
+  gpg --batch --yes --quiet --decrypt --pinentry-mode loopback \
+    --passphrase-file "$BACKUP_PASSPHRASE_FILE" --output "$2" "$1"
+}
+
 backup_begin() {
   BACKUP_NAME="$1"
   BACKUP_REMOTE_ROOT="$2"
   BACKUP_LOCAL_ROOT="$BACKUP_LOCAL_BASE/$BACKUP_NAME"
-  BACKUP_STAMP="$(date -u +%Y-%m-%dT%H%M)"
-  BACKUP_SNAPSHOT_DIR="$BACKUP_LOCAL_ROOT/$BACKUP_STAMP"
 
   [[ -r "$BACKUP_PASSPHRASE_FILE" ]] \
     || backup_die "Passphrase $BACKUP_PASSPHRASE_FILE nicht lesbar."
@@ -94,6 +153,20 @@ backup_begin() {
   # session and could upload a half-written dump.
   exec 9>"$BACKUP_LOCAL_ROOT/.lock"
   flock -n 9 || backup_die "Ein anderer Lauf hält noch das Lock."
+
+  # Nor may two runs share a stamp: the second would write into the first's
+  # folders, and with the incremental objects that replaces parts the first
+  # run's index still points at. A run that starts in the minute the previous
+  # one started in waits for the next.
+  local previous_stamp=""
+  [[ -r "$BACKUP_LOCAL_ROOT/last-stamp" ]] && previous_stamp="$(<"$BACKUP_LOCAL_ROOT/last-stamp")"
+  BACKUP_STAMP="$(date -u +%Y-%m-%dT%H%M)"
+  while [[ "$BACKUP_STAMP" == "$previous_stamp" ]]; do
+    sleep 5
+    BACKUP_STAMP="$(date -u +%Y-%m-%dT%H%M)"
+  done
+  printf '%s\n' "$BACKUP_STAMP" > "$BACKUP_LOCAL_ROOT/last-stamp"
+  BACKUP_SNAPSHOT_DIR="$BACKUP_LOCAL_ROOT/$BACKUP_STAMP"
 
   mkdir -p "$BACKUP_SNAPSHOT_DIR"
   trap backup_discard_on_failure EXIT

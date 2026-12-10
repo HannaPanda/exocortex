@@ -106,7 +106,7 @@ sudo ufw allow from 172.18.0.0/16 to 172.17.0.1 port 3213 proto tcp \
 | `systemd/exocortex-collaboration.service`          | `/etc/systemd/system/exocortex-collaboration.service`                   |
 | `systemd/exocortex-worker.service`                 | `/etc/systemd/system/exocortex-worker.service`                          |
 | `systemd/exocortex-sandbox.{socket,service}`       | `/etc/systemd/system/` — the container broker, see Topology             |
-| `systemd/exocortex-backup.{service,timer}`         | `/etc/systemd/system/` — encrypted full snapshots to MEGA every 6 h     |
+| `systemd/exocortex-backup.{service,timer}`         | `/etc/systemd/system/` — encrypted snapshots to MEGA every 6 h          |
 | `systemd/exocortex-backup-verify.{service,timer}`  | `/etc/systemd/system/` — the weekly restore test                        |
 | `systemd/exocortex-backup-alert@.service`          | `/etc/systemd/system/` — `OnFailure` for the three above                |
 | `systemd/exocortex-infisical-sync.{service,timer}` | `/etc/systemd/system/` — pulls secrets into `.env`                      |
@@ -755,24 +755,48 @@ by the same machinery, see "The rest of the host" below.
 
 One eXocortex snapshot holds:
 
-| File                 | Contents                                                                                                                                     |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `database.dump.gpg`  | `pg_dump -Fc` of the whole database, including the canonical `yjsState` blobs, every snapshot, the memory workspace, accounts and API tokens |
-| `objects.tar.gz.gpg` | every object of the bucket `S3_*` names, one file per key, mirrored with `mc` from the image the compose file runs MinIO with                |
-| `config.tar.gz.gpg`  | `.env`, the systemd units, the nginx site, `~/.claude/exocortex-memory.json`                                                                 |
-| `MANIFEST.txt`       | sizes, SHA-256 sums, versions, git commit — plain text, readable without the passphrase                                                      |
+| File                    | Contents                                                                                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `database.dump.gpg`     | `pg_dump -Fc` of the whole database, including the canonical `yjsState` blobs, every snapshot, the memory workspace, accounts and API tokens |
+| `objects-index.tsv.gpg` | every object of the bucket `S3_*` names at that moment (key, size, etag) and the increment part that holds it, see below                     |
+| `config.tar.gz.gpg`     | `.env`, the systemd units, the nginx site, `~/.claude/exocortex-memory.json`                                                                 |
+| `MANIFEST.txt`          | sizes, SHA-256 sums, versions, git commit — plain text, readable without the passphrase                                                      |
 
-Snapshots before 2026-11-26 carry `uploads.tar.gz.gpg` instead, the raw
-`exocortex-minio-data` volume. Packing that volume after the switch would have
-missed every file uploaded since, without a single error, which is why the
-snapshot now reads the bucket the application writes to, whichever it is.
+The database is dumped whole on every run; the objects are not (issue #272,
+step 2, since 2026-12-10). A run lists the bucket (`mc ls --json`), compares
+key, size and etag with the index of the previous snapshot and uploads only
+what is new or changed, as an increment of its own:
 
-Snapshots are full, not incremental: a run is about 45 MB and downloads the
-whole bucket, which is cheaper than the machinery an incremental scheme needs.
-That ends with the large imports issue #272 prepares; its step 2 replaces the
-objects part with an incremental backup. A run refuses to publish a snapshot
-whose bucket mirror came back empty while the database lists attachments: that
-is a wrong bucket or wrong keys, not an empty deployment.
+```
+/Backups/exocortex-objects/<UTC-Zeitstempel>/
+  part-0001.tar.gz.gpg   new or changed objects, one file per key, cut at
+  part-0002.tar.gz.gpg   BACKUP_OBJECT_PART_BYTES (1 GiB)
+  MANIFEST.txt           SHA-256 of every part, uploaded last
+```
+
+Every snapshot names the increments it needs in its `MANIFEST.txt`
+(`increments:`), and an increment is deleted only once no snapshot left on MEGA
+names it, so each retained snapshot restores the bucket as it was, files
+deleted since included. A snapshot whose manifest cannot be read keeps every
+increment. The run works one part at a time (download, pack, encrypt, upload,
+delete), so this disk never holds more than about one part and no copy of the
+bucket stays behind. What the next run compares against is
+`/var/backups/exocortex/objects-state/index.tsv`, written only after a
+successful publish; without it (first run, rebuilt host) the run fetches the
+index of the newest snapshot from MEGA, and only when there is none either
+does it upload the whole bucket as a new base. An object deleted between the
+listing and its download is left out of the index; one that exists but cannot
+be read fails the run. Two runs never share a stamp: a run that starts in the
+minute the previous one started in waits for the next.
+
+Snapshots from 2026-11-26 to 2026-12-10 carry the whole bucket as
+`objects.tar.gz.gpg`, snapshots before 2026-11-26 the raw
+`exocortex-minio-data` volume as `uploads.tar.gz.gpg`. Packing that volume
+after the switch would have missed every file uploaded since, without a single
+error, which is why the snapshot reads the bucket the application writes to,
+whichever it is. A run refuses to publish a snapshot whose bucket listing came
+back empty while the database lists attachments: that is a wrong bucket or
+wrong keys, not an empty deployment.
 
 Everything is encrypted with GPG (symmetric, AES256). The passphrase lives in
 `/etc/exocortex/backup-passphrase` (`root:johanna`, `0640`) and in the Second
@@ -781,7 +805,9 @@ third one in a password manager, or a dead machine takes the key with it.**
 
 Retention is pruned on every run and the buckets overlap: the last 8 snapshots,
 the newest of each of the last 14 days, of the last 8 weeks and of the last 6
-months. That settles at roughly 29 snapshots, about 1 GB.
+months. That settles at roughly 29 snapshots of about 115 MB each (the database
+dump), plus the objects once and whatever was replaced or deleted within the
+retention window.
 
 Redis is deliberately absent: it only holds BullMQ queues, which rebuild from the
 outbox and the next materialization run.
@@ -823,9 +849,12 @@ fails unless the tables a restore needs come back populated:
 
 - eXocortex: documents, Yjs states, workspaces, users,
 - eXocortex uploads: every `storageKey` and `previewKey` of a live attachment in
-  the restored database has its object in `objects.tar.gz.gpg`, and
-  `deploy/backup-restore-objects.sh` writes the archive into a throwaway MinIO
-  (loopback port, removed with its data afterwards) with every object arriving,
+  the restored database is in the snapshot's object index, and
+  `deploy/backup-restore-objects.sh` restores the snapshot from its increments
+  on MEGA into a throwaway MinIO (loopback port, removed with its data
+  afterwards), checking every part against its increment's manifest, with every
+  object arriving. That takes the bucket's size in disk space once a week while
+  it runs,
 - Windmill: scripts and schedules,
 - Infisical: secrets, projects, users.
 
@@ -837,7 +866,6 @@ journal tail to Telegram through `hermes send`.
 ```bash
 # 1. Fetch and decrypt
 mega-get /Backups/exocortex/<stamp>/database.dump.gpg .
-mega-get /Backups/exocortex/<stamp>/objects.tar.gz.gpg .
 gpg --batch --pinentry-mode loopback \
   --passphrase-file /etc/exocortex/backup-passphrase \
   --decrypt --output database.dump database.dump.gpg
@@ -847,16 +875,17 @@ sudo systemctl stop exocortex-api exocortex-worker exocortex-collaboration exoco
 docker exec -i exocortex-postgres pg_restore -U exocortex -d exocortex \
   --clean --if-exists --no-owner < database.dump
 
-# 3. Uploads, into the bucket the .env names. Overwrites and deletes nothing,
-#    so it also fills the gaps of a bucket that lost only part of its objects.
-gpg --batch --pinentry-mode loopback \
-  --passphrase-file /etc/exocortex/backup-passphrase \
-  --decrypt --output objects.tar.gz objects.tar.gz.gpg
-deploy/backup-restore-objects.sh objects.tar.gz
+# 3. Uploads, into the bucket the .env names: the script reads the snapshot's
+#    object index and fetches the increment parts it names from MEGA, one at a
+#    time. Overwrites and deletes nothing, so it also fills the gaps of a
+#    bucket that lost only part of its objects.
+deploy/backup-restore-objects.sh <stamp>
 sudo systemctl start exocortex-collaboration exocortex-api exocortex-worker exocortex-web
 ```
 
-A snapshot from before 2026-11-26 holds `uploads.tar.gz.gpg`, the raw MinIO
+A snapshot from 2026-11-26 to 2026-12-10 holds `objects.tar.gz.gpg` instead:
+decrypt it like the dump and pass the file, `deploy/backup-restore-objects.sh
+objects.tar.gz`. A snapshot from before 2026-11-26 holds `uploads.tar.gz.gpg`, the raw MinIO
 volume. It goes back into the volume with MinIO stopped
 (`docker run --rm -v exocortex-minio-data:/data -v "$PWD:/in" alpine sh -c 'rm -rf /data/* && tar xzf /in/uploads.tar.gz -C /data'`),
 and from there into the external bucket with the same `mc mirror` as below.

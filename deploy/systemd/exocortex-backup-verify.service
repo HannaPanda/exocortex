@@ -12,7 +12,9 @@ Group=johanna
 Environment=HOME=/home/johanna
 WorkingDirectory=/var/www/exocortex
 ExecStart=/var/www/exocortex/deploy/backup-restore-test.sh
-TimeoutStartSec=30min
+# Restores every object of the newest snapshot into a throwaway MinIO, part
+# by part from MEGA: proportional to the bucket, not to the last run.
+TimeoutStartSec=4h
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=exocortex-backup-verify
