@@ -1,4 +1,5 @@
 import { QUEUE_NAMES } from '@exocortex/contracts';
+import { attachmentTextJobOptions } from '@exocortex/database';
 
 import { type MaintenanceTask } from './context';
 import { watchExtractionOutage } from './extraction-outage';
@@ -37,12 +38,16 @@ export const retryWaitingAttachments: MaintenanceTask = async (context) => {
       data: { textRetryAt: new Date(now.getTime() + RETRY_LEASE_MS) },
     });
     if (claimed.count === 0) continue;
-    await queues.enqueue(QUEUE_NAMES.attachmentText, {
-      correlationId: payload.correlationId,
-      attachmentId: row.id,
-      workspaceId: row.workspaceId,
-      reason: 'retry',
-    });
+    await queues.enqueue(
+      QUEUE_NAMES.attachmentText,
+      {
+        correlationId: payload.correlationId,
+        attachmentId: row.id,
+        workspaceId: row.workspaceId,
+        reason: 'retry',
+      },
+      await attachmentTextJobOptions(prisma, row.id, 'retry'),
+    );
     queued += 1;
   }
   if (queued > 0) logger.info('Waiting attachments handed back for extraction', { queued });

@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 
 import { type CopiedCellFile, QUEUE_NAMES } from '@exocortex/contracts';
-import { type PrismaClient } from '@exocortex/database';
+import { attachmentTextJobOptions, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { QueueRegistry } from '@exocortex/queue';
 import {
@@ -268,12 +268,16 @@ export class CellFileCopyService {
     });
 
     if (stillReading) {
-      await this.queues.enqueue(QUEUE_NAMES.attachmentText, {
-        correlationId: input.correlationId,
-        attachmentId: row.id,
-        workspaceId: input.workspaceId,
-        reason: 'upload',
-      });
+      await this.queues.enqueue(
+        QUEUE_NAMES.attachmentText,
+        {
+          correlationId: input.correlationId,
+          attachmentId: row.id,
+          workspaceId: input.workspaceId,
+          reason: 'upload',
+        },
+        await attachmentTextJobOptions(this.prisma, row.id, 'upload'),
+      );
     }
     return { id: row.id, hasText: !stillReading && source.textStatus === 'READY' };
   }

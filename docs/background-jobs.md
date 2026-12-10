@@ -48,6 +48,16 @@ question, which is what a human correction and the `screen-attachments` sweep
 enqueue. The decision model is paid by the deployment's key, like the PDF
 engines; without one the row is written `FAILED` and the file stays foreign.
 
+The queue runs one file at a time, but not in arrival order (issue #272,
+ADR-114): every producer passes `attachmentTextJobOptions(prisma, id, reason)`
+from `@exocortex/database` as the enqueue options. An `upload` or `retry`
+whose uploader already has three or more other files `PENDING` gets that
+count as its BullMQ priority; everything else gets none, which BullMQ runs
+first. So a person's single upload never waits behind a bulk import, and two
+imports interleave. `requested`, `forced` and `screen` always go to the front.
+How far a workspace has got is `textExtraction` on
+`GET /api/workspaces/:id/overview` (`queued`, `waiting`, `readLastHour`).
+
 `documentCoverJobSchema`: `{ correlationId, documentId, workspaceId, userId,
 prompt }`, where `prompt` is already the finished prompt, page context
 included when it was asked for (issue #224). `createDocumentCoverProcessor`

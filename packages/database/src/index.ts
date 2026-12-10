@@ -10,6 +10,7 @@ export * from './conversation-source';
 export * from './database-derived';
 export * from './database-query';
 export * from './entities';
+export * from './extraction-priority';
 export * from './hierarchy';
 export * from './notification-preferences';
 export * from './ops-events';

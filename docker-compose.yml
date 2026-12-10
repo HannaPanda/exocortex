@@ -108,6 +108,13 @@ services:
     # Steady state is ~2 GB resident; the limit stops a pathological document
     # from pushing the shared host into swap.
     mem_limit: 4g
+    # A bulk import keeps Docling busy for days (issue #272, ADR-114). A quarter
+    # of the default CPU weight means the four units win whenever the host is
+    # contended, and an idle host still lends it the four cores its
+    # OMP_NUM_THREADS can use. Applied to a running container without a
+    # restart: `docker update --cpu-shares 256 --cpus 4 exocortex-docling`.
+    cpu_shares: 256
+    cpus: 4
     healthcheck:
       test:
         [

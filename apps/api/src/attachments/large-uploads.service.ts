@@ -21,7 +21,7 @@ import {
   QUEUE_NAMES,
   type UploadAttachmentResponse,
 } from '@exocortex/contracts';
-import { type Prisma, type PrismaClient } from '@exocortex/database';
+import { attachmentTextJobOptions, type Prisma, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { QueueRegistry } from '@exocortex/queue';
 import {
@@ -502,12 +502,16 @@ export class LargeUploadsService implements OnApplicationBootstrap {
     }
 
     if (extractionEnabled) {
-      await this.queues.enqueue(QUEUE_NAMES.attachmentText, {
-        correlationId: input.correlationId,
-        attachmentId: stored.id,
-        workspaceId: input.workspaceId,
-        reason: 'upload',
-      });
+      await this.queues.enqueue(
+        QUEUE_NAMES.attachmentText,
+        {
+          correlationId: input.correlationId,
+          attachmentId: stored.id,
+          workspaceId: input.workspaceId,
+          reason: 'upload',
+        },
+        await attachmentTextJobOptions(this.prisma, stored.id, 'upload'),
+      );
     }
     if (cell !== null) {
       await this.cellFiles.putIntoCell({
