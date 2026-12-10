@@ -182,6 +182,7 @@ export const attachmentLargeUploadCompleteTool: AnyToolDefinition = defineTool({
   surfaces: ['mcp'],
   domain: 'attachments',
   mutating: true,
+  target: (input) => `large-upload:${input.uploadId}`,
   async execute(client, input) {
     const result = await client.request({
       method: 'POST',
@@ -204,6 +205,9 @@ export const attachmentLargeUploadAbortTool: AnyToolDefinition = defineTool({
   surfaces: ['mcp', 'ai'],
   domain: 'attachments',
   mutating: true,
+  // The parts already sent are gone and have to be sent again.
+  destructive: true,
+  target: (input) => `large-upload:${input.uploadId}`,
   async execute(client, input) {
     const result = await client.request({
       method: 'DELETE',

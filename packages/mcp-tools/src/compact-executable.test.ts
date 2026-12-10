@@ -42,6 +42,8 @@ const PINNED = [
   'exo_ai_run_changes',
   'exo_attachment_copy',
   'exo_attachment_edit_image',
+  'exo_attachment_large_upload_get',
+  'exo_attachment_large_upload_list',
   'exo_attachment_read_image',
   'exo_attachment_read_text',
   'exo_attachment_upload',

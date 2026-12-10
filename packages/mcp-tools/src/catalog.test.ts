@@ -103,6 +103,8 @@ describe('EXOCORTEX_TOOLS', () => {
     expect(destructive).toEqual([
       'exo_agent_profile_delete',
       'exo_attachment_correct_text',
+      // Cancelling a large upload drops the parts already sent (issue #272).
+      'exo_attachment_large_upload_abort',
       'exo_attachment_reextract_text',
       'exo_automation_delete',
       // The stored password goes with it (issue #379).
