@@ -991,6 +991,14 @@ argument list has a length limit and a message beginning with a dash would be re
 as an option. Spawned without a shell (CLAUDE.md rule 6 is why this lives in the
 worker and nowhere else).
 
+Known limit on this host: the worker unit runs with `ProtectHome=true`, so a
+sender under `/home` (where Hermes lives) cannot be started from it, and the
+command fails. Push still delivers the reminder, which is enough to mark it
+sent, so the first such failure is logged once per worker process ("The
+calendar reminder command failed; reminders reach push devices only") rather
+than on every reminder or not at all. The admins' operational notices dropped
+the same channel for the same reason (ADR-111).
+
 Deliberate gaps: VTODO is never written outward (its own shape, with STATUS and
 PERCENT-COMPLETE, is a separate step) and never announced (a deadline is not an
 appointment), a repeating VTODO keeps its plain DUE date, a written event is stored

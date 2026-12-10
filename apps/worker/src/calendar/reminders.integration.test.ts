@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { loadDotEnv } from '@exocortex/config';
 import { type CalendarLinkPropertyMap, parseCalendarLinkPropertyMap } from '@exocortex/contracts';
@@ -404,6 +404,35 @@ describe('sendDueReminders', () => {
     // And the retry succeeds without anything having to be reset by hand.
     const notifier = fakeNotifier();
     expect((await run(rows, notifier)).sent).toBe(1);
+  });
+
+  it('delivers by push when the command fails, and says so once (issue #385)', async () => {
+    const notifier = fakeNotifier({ fail: true });
+    const warn = vi.spyOn(logger, 'warn');
+    try {
+      for (let pass = 0; pass < 2; pass += 1) {
+        const { rows, stateId } = await scenario();
+        const result = await sendDueReminders({
+          prisma,
+          apiClientFor: fakeApi(rows),
+          notifier,
+          pushTo: async () => undefined,
+          logger,
+          scheduleFor: async () => SCHEDULE,
+          appUrl: 'https://exocortex.test',
+          now: NOW,
+        });
+        expect(result).toMatchObject({ sent: 1, failed: 0 });
+        const state = await prisma.calendarObjectState.findUnique({ where: { id: stateId } });
+        expect(state?.remindedFor?.toISOString()).toBe(START);
+      }
+      const told = warn.mock.calls.filter(([message]) =>
+        String(message).startsWith('The calendar reminder command failed'),
+      );
+      expect(told).toHaveLength(1);
+    } finally {
+      warn.mockRestore();
+    }
   });
 
   it('says nothing about a row that was archived', async () => {

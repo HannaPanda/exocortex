@@ -275,5 +275,24 @@ async function deliver(
     }
   }
 
+  // Push took it, so the sweep marks the appointment and the failure above
+  // would never be heard of: say so once per notifier and process instead of
+  // failing silently on every reminder (issue #385).
+  if (delivered && failures.length > 0 && input.notifier !== null) {
+    warnCommandFailureOnce(input.notifier, input.logger, failures[0] ?? '');
+  }
+
   return delivered ? null : failures;
+}
+
+const warnedNotifiers = new WeakSet<ReminderNotifier>();
+
+/** Logs the first failure of the command notifier; later ones stay quiet. */
+function warnCommandFailureOnce(notifier: ReminderNotifier, logger: Logger, reason: string): void {
+  if (warnedNotifiers.has(notifier)) return;
+  warnedNotifiers.add(notifier);
+  logger.warn(
+    'The calendar reminder command failed; reminders reach push devices only. Not repeated until the worker restarts',
+    { reason },
+  );
 }
