@@ -29,6 +29,11 @@ import { rematerializeStaleContent } from './maintenance-tasks/content';
 import { type MaintenanceTask } from './maintenance-tasks/context';
 import { backfillLinks, repairLinks, resolveLinks } from './maintenance-tasks/links';
 import { consolidateMemories, decayMemoryFacts } from './maintenance-tasks/memory-facts';
+import {
+  notifyOperations,
+  pruneOperations,
+  sendOperationsDigest,
+} from './maintenance-tasks/operations';
 import { dispatchOutbox } from './maintenance-tasks/outbox';
 import { refreshStaleOverviews } from './maintenance-tasks/overview-sweep';
 import {
@@ -116,6 +121,9 @@ const TASKS: Record<MaintenanceTaskName, MaintenanceTask> = {
   'backfill-attachment-search-text': backfillAttachmentSearchText,
   'screen-attachments': screenAttachments,
   'retry-waiting-attachments': retryWaitingAttachments,
+  'notify-operations': notifyOperations,
+  'send-operations-digest': sendOperationsDigest,
+  'prune-operations': pruneOperations,
   'backfill-passage-anchors': backfillPassageAnchors,
   'backfill-search-block-map': backfillSearchBlockMap,
   'prune-memories': pruneMemories,

@@ -1,7 +1,4 @@
-import { type PushDeliveryJob, QUEUE_NAMES } from '@exocortex/contracts';
-import { resolveLocale } from '@exocortex/i18n';
-import { serverTranslator } from '@exocortex/i18n/catalog';
-
+import { notifyAdmins } from './admin-notice';
 import { type MaintenanceContext } from './context';
 
 /**
@@ -76,7 +73,7 @@ export function decideOutage(
  * Never names a file or a workspace: only how many.
  */
 export async function watchExtractionOutage(context: MaintenanceContext): Promise<void> {
-  const { prisma, logger } = context;
+  const { prisma } = context;
   const now = new Date();
   const [waiting, oldest, open] = await Promise.all([
     prisma.attachment.count({
@@ -132,69 +129,17 @@ export async function watchExtractionOutage(context: MaintenanceContext): Promis
     });
   }
 
-  for (const message of decision.messages) {
-    logger.warn('PDF text engine status for the admins', {
-      message: message.kind,
+  // One line on the lock screen per outage, replaced as it moves on.
+  await notifyAdmins(
+    context,
+    decision.messages.map((message) => ({
+      kind: 'EXTRACTION',
+      message: `extraction.${message.kind}`,
+      model: null,
       count: message.count,
-    });
-    await notifyAdmins(context, message);
-  }
-}
-
-/** Push to every admin device listening, and Telegram once. Never throws. */
-async function notifyAdmins(context: MaintenanceContext, message: OutageMessage): Promise<void> {
-  const { prisma, queues, payload, logger } = context;
-  const base = context.appUrl.replace(/\/$/, '');
-  try {
-    const admins = await prisma.user.findMany({
-      where: {
-        role: 'ADMIN',
-        disabledAt: null,
-        pushSubscriptions: { some: { kinds: { has: 'EXTRACTION' } } },
-      },
-      select: { id: true, locale: true },
-    });
-    for (const admin of admins) {
-      const words = wordsFor(message, admin.locale);
-      const job: Omit<PushDeliveryJob, 'correlationId'> = {
-        userId: admin.id,
-        kind: 'EXTRACTION',
-        notification: {
-          title: words.title,
-          body: words.body,
-          url: base.length === 0 ? null : `${base}/admin`,
-          // One line on the lock screen per outage, replaced as it moves on.
-          tag: 'extraction-outage',
-        },
-      };
-      await queues.enqueue(QUEUE_NAMES.push, { correlationId: payload.correlationId, ...job });
-    }
-  } catch (error) {
-    logger.warn('Could not queue the push about the PDF text engine', {
-      error: error instanceof Error ? error.message : String(error),
-    });
-  }
-  if (context.adminNotifier === null) return;
-  try {
-    // The deployment's own language: the Telegram chat is the admins', not a person's.
-    const words = wordsFor(message, null);
-    await context.adminNotifier.send(`eXocortex: ${words.title}. ${words.body}`);
-  } catch (error) {
-    logger.warn('Could not send the Telegram message about the PDF text engine', {
-      error: error instanceof Error ? error.message : String(error),
-    });
-  }
-}
-
-function wordsFor(message: OutageMessage, locale: string | null): { title: string; body: string } {
-  const t = serverTranslator(resolveLocale({ preference: locale }), 'push');
-  const count = { count: message.count };
-  switch (message.kind) {
-    case 'outage':
-      return { title: t('extraction.outageTitle'), body: t('extraction.outageBody', count) };
-    case 'recovered':
-      return { title: t('extraction.recoveredTitle'), body: t('extraction.recoveredBody', count) };
-    case 'givenUp':
-      return { title: t('extraction.givenUpTitle'), body: t('extraction.givenUpBody', count) };
-  }
+      costMicroUsd: null,
+      tag: 'extraction-outage',
+      path: '/admin',
+    })),
+  );
 }
