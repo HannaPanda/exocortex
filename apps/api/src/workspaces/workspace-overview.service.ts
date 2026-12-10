@@ -21,7 +21,8 @@ import { PRISMA } from '../platform/platform.module';
 /** How many rows each list of the landing view is allowed to draw. */
 const RECENT_LIMIT = 6;
 const ATTENTION_LIMIT = 4;
-const DAY_IN_MS = 24 * 60 * 60 * 1000;
+const HOUR_IN_MS = 60 * 60 * 1000;
+const DAY_IN_MS = 24 * HOUR_IN_MS;
 const WEEK_IN_MS = 7 * DAY_IN_MS;
 /**
  * How many date cells are read before the ones already over are dropped. A
@@ -132,7 +133,7 @@ export class WorkspaceOverviewService {
       else siblings.push(row.id);
     }
 
-    const [attachments, attention, upcoming] = await Promise.all([
+    const [attachments, attention, upcoming, textExtraction] = await Promise.all([
       this.prisma.attachment.aggregate({
         where: { workspaceId, deletedAt: null },
         _count: { _all: true },
@@ -140,6 +141,7 @@ export class WorkspaceOverviewService {
       }),
       this.loadAttention(workspaceId, byId),
       this.loadUpcoming(workspaceId, userId, byId, new Date()),
+      this.loadTextExtraction(workspaceId),
     ]);
 
     const since = Date.now() - WEEK_IN_MS;
@@ -184,6 +186,7 @@ export class WorkspaceOverviewService {
         })),
       attention,
       upcoming,
+      textExtraction,
     };
   }
 
@@ -301,6 +304,30 @@ export class WorkspaceOverviewService {
   }
 
   /**
+   * The text recognition's progress over this workspace's files (issue #272).
+   * Three counts over the attachment rows, so a restart of the queue changes
+   * nothing about the answer.
+   */
+  private async loadTextExtraction(
+    workspaceId: string,
+  ): Promise<WorkspaceOverviewResponse['textExtraction']> {
+    const pending = { workspaceId, deletedAt: null, textStatus: 'PENDING' } as const;
+    const [queued, waiting, readLastHour] = await Promise.all([
+      this.prisma.attachment.count({ where: { ...pending, textWaitingSince: null } }),
+      this.prisma.attachment.count({ where: { ...pending, textWaitingSince: { not: null } } }),
+      this.prisma.attachment.count({
+        where: {
+          workspaceId,
+          deletedAt: null,
+          textStatus: 'READY',
+          textExtractedAt: { gte: new Date(Date.now() - HOUR_IN_MS) },
+        },
+      }),
+    ]);
+    return { queued, waiting, readLastHour };
+  }
+
+  /**
    * The four things that quietly pile up: unresolved threads, references
    * pointing at nothing, attachments whose text extraction never finished, and
    * pages that open by saying their own title again. Each answers with a count
@@ -322,9 +349,18 @@ export class WorkspaceOverviewService {
         where: { workspaceId, targetDocumentId: null },
         _count: { _all: true },
       }),
+      // A queued file is progress, not a loose end: during a bulk import
+      // thousands of them are, and they are counted in `textExtraction`.
       this.prisma.attachment.groupBy({
         by: ['documentId'],
-        where: { workspaceId, deletedAt: null, textStatus: { in: ['PENDING', 'FAILED'] } },
+        where: {
+          workspaceId,
+          deletedAt: null,
+          OR: [
+            { textStatus: 'FAILED' },
+            { textStatus: 'PENDING', textWaitingSince: { not: null } },
+          ],
+        },
         _count: { _all: true },
       }),
       /*

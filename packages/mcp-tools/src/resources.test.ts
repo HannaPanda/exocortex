@@ -55,6 +55,7 @@ function overview(workspaceId: string, workspaceName: string, documents: unknown
       duplicateTitleHeadings: { count: 0, documents: [] },
     },
     upcoming: { enabled: true, entries: [] },
+    textExtraction: { queued: 0, waiting: 0, readLastHour: 0 },
   };
 }
 

@@ -846,9 +846,10 @@
     "details": {
       "p1": "When you upload a PDF, text recognition starts in the background; you can keep working. Reading is done locally on this server using Docling, which also handles scans and multi-column layouts. If Docling does not respond, the PDF shows “Waiting for text recognition”, and eXocortex retries with increasing intervals for up to 24 hours. If it still fails, it indicates that the file could not be read, and you can try again. The admins of this installation receive a push notification when such an issue occurs, and a second one when text recognition is working again. The entire text is saved up to five million characters; if a PDF is even larger, the file indicates after which page its text ends. A paid model as a fallback is only available if an admin explicitly enables it; each call is then recorded in the usage overview.",
       "p2": "Below the PDF block sits a bar you use to read the recognized text, trigger recognition again, or correct the text by hand if a scan produced nonsense. The fact that the text also appears in search is explained under “Include attachments in search”.",
-      "p3": "A chip row on the block shows the title, author, and page count from the file’s metadata. Those come from a dedicated local reader, because no recognition engine delivers both at once. How large a file may be and whether recognition runs at all are settings."
+      "p3": "A chip row on the block shows the title, author, and page count from the file’s metadata. Those come from a dedicated local reader, because no recognition engine delivers both at once. How large a file may be and whether recognition runs at all are settings.",
+      "p4": "If you upload many files at once, such as during an import, eXocortex reads them one after another and queues them up: anyone uploading a single PDF in the meantime still gets processed right away, and two imports take turns. You can see how far along it is in the workspace overview below the title: how many files are still in the queue, how many were read in the last hour, and roughly how much time is left. Docling receives only part of this server’s computing power so that everything else stays smooth."
     },
-    "where": "The bar below a PDF block."
+    "where": "The bar below a PDF block. The progress of multiple files: the workspace overview."
   },
   "anhaenge": {
     "title": "Files, images, video, and audio on a page",

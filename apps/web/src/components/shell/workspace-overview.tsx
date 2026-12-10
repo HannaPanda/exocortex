@@ -104,6 +104,43 @@ function formatPulse(
   return parts.join(' · ');
 }
 
+/**
+ * The text recognition's progress, a second line under the readout while
+ * files are still to be read (issue #272): during a bulk import this is the
+ * answer to "how far is it", and when nothing is outstanding it is absent.
+ */
+function formatTextExtraction(
+  extraction: WorkspaceOverviewResponse['textExtraction'],
+  t: OverviewTranslator,
+): string | null {
+  if (extraction.queued === 0 && extraction.waiting === 0) return null;
+  const parts: string[] = [];
+  if (extraction.queued > 0) parts.push(t('textExtractionQueued', { count: extraction.queued }));
+  if (extraction.waiting > 0) {
+    parts.push(t('textExtractionWaiting', { count: extraction.waiting }));
+  }
+  if (extraction.readLastHour > 0) {
+    parts.push(t('textExtractionPace', { count: extraction.readLastHour }));
+    if (extraction.queued > 0) {
+      const hours = Math.ceil(extraction.queued / extraction.readLastHour);
+      parts.push(t('textExtractionRemaining', { hours }));
+    }
+  }
+  return t('textExtraction', { details: parts.join(' · ') });
+}
+
+function TextExtractionLine({ text }: { text: string | null }) {
+  if (text === null) return null;
+  return (
+    <p
+      className="exocortex-numeric mt-0.5 text-xs text-muted-foreground"
+      data-testid="overview-text-extraction"
+    >
+      {text}
+    </p>
+  );
+}
+
 function documentHref(workspaceId: string, documentId: string): string {
   return `/arbeitsbereich/${workspaceId}/seite/${documentId}`;
 }
@@ -324,6 +361,9 @@ export function WorkspaceOverview({ workspaceId }: { workspaceId: string }) {
             <p className="exocortex-numeric mt-1 text-xs text-muted-foreground">
               {formatPulse(data.stats, t, format)}
             </p>
+          )}
+          {data === undefined ? null : (
+            <TextExtractionLine text={formatTextExtraction(data.textExtraction, t)} />
           )}
         </div>
         <div className="flex shrink-0 items-center gap-2">

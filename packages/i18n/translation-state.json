@@ -17936,6 +17936,10 @@
       "source": "9d82a8a78c9a21d8",
       "output": "657e2ccebfb49b5c"
     },
+    "features.texterkennung.details.p4": {
+      "source": "2bfdb00e6793f33c",
+      "output": "3383369ddf4958b0"
+    },
     "features.texterkennung.summary": {
       "source": "6425bf5fe83864bf",
       "output": "5e250aa0d691893a"
@@ -17945,8 +17949,8 @@
       "output": "c1809b5e520d0950"
     },
     "features.texterkennung.where": {
-      "source": "fb78690193c53655",
-      "output": "5b2698f311c16c4c"
+      "source": "dda9d6c293503e26",
+      "output": "d61caf1aef76e3d2"
     },
     "features.textmenue-ohne-markierung.details.p1": {
       "source": "c58bdcd865e993d0",
@@ -27803,6 +27807,26 @@
     "shell.workspaceOverview.stalledAttachments": {
       "source": "d415f195eaeac780",
       "output": "2f6531245ca44127"
+    },
+    "shell.workspaceOverview.textExtraction": {
+      "source": "eabbf3c8c2b85c94",
+      "output": "9718ba685a479ae8"
+    },
+    "shell.workspaceOverview.textExtractionPace": {
+      "source": "41b91952e6f36960",
+      "output": "49b3b8a29b2c83a3"
+    },
+    "shell.workspaceOverview.textExtractionQueued": {
+      "source": "a7ac265e667ebbca",
+      "output": "3fb816743f045ccb"
+    },
+    "shell.workspaceOverview.textExtractionRemaining": {
+      "source": "3c974aa1b6fe5ed1",
+      "output": "d7a91ded828619c5"
+    },
+    "shell.workspaceOverview.textExtractionWaiting": {
+      "source": "997a57f47d4d2b48",
+      "output": "ae65c9ef21cc4807"
     },
     "shell.workspaceOverview.title": {
       "source": "4d2bb368f919df81",
@@ -48558,6 +48582,10 @@
       "source": "9d82a8a78c9a21d8",
       "output": "a12d0e753b726f17"
     },
+    "features.texterkennung.details.p4": {
+      "source": "2bfdb00e6793f33c",
+      "output": "4a069e43989d0c1e"
+    },
     "features.texterkennung.summary": {
       "source": "6425bf5fe83864bf",
       "output": "b6f5949217450832"
@@ -48567,8 +48595,8 @@
       "output": "43b7f12bec2e9a58"
     },
     "features.texterkennung.where": {
-      "source": "fb78690193c53655",
-      "output": "fb2246ef8fa430ab"
+      "source": "dda9d6c293503e26",
+      "output": "9131fbd45b2414cf"
     },
     "features.textmenue-ohne-markierung.details.p1": {
       "source": "c58bdcd865e993d0",
@@ -58425,6 +58453,26 @@
     "shell.workspaceOverview.stalledAttachments": {
       "source": "d415f195eaeac780",
       "output": "982881542da6f763"
+    },
+    "shell.workspaceOverview.textExtraction": {
+      "source": "eabbf3c8c2b85c94",
+      "output": "1401526a6bf8bfcf"
+    },
+    "shell.workspaceOverview.textExtractionPace": {
+      "source": "41b91952e6f36960",
+      "output": "3edd5662b5efc023"
+    },
+    "shell.workspaceOverview.textExtractionQueued": {
+      "source": "a7ac265e667ebbca",
+      "output": "6cabf23d1897bbae"
+    },
+    "shell.workspaceOverview.textExtractionRemaining": {
+      "source": "3c974aa1b6fe5ed1",
+      "output": "320e085f186650c6"
+    },
+    "shell.workspaceOverview.textExtractionWaiting": {
+      "source": "997a57f47d4d2b48",
+      "output": "a52cf4b211874410"
     },
     "shell.workspaceOverview.title": {
       "source": "4d2bb368f919df81",
@@ -79180,6 +79228,10 @@
       "source": "9d82a8a78c9a21d8",
       "output": "48b492d4b7f86dc0"
     },
+    "features.texterkennung.details.p4": {
+      "source": "2bfdb00e6793f33c",
+      "output": "70299e406de5fcc1"
+    },
     "features.texterkennung.summary": {
       "source": "6425bf5fe83864bf",
       "output": "33ffe46becf28654"
@@ -79189,8 +79241,8 @@
       "output": "cd771ec1c04c8948"
     },
     "features.texterkennung.where": {
-      "source": "fb78690193c53655",
-      "output": "daa6180685fc1dd3"
+      "source": "dda9d6c293503e26",
+      "output": "115e8ce310a3b64f"
     },
     "features.textmenue-ohne-markierung.details.p1": {
       "source": "c58bdcd865e993d0",
@@ -89047,6 +89099,26 @@
     "shell.workspaceOverview.stalledAttachments": {
       "source": "d415f195eaeac780",
       "output": "87c596bc45defefe"
+    },
+    "shell.workspaceOverview.textExtraction": {
+      "source": "eabbf3c8c2b85c94",
+      "output": "2832eb589d82092d"
+    },
+    "shell.workspaceOverview.textExtractionPace": {
+      "source": "41b91952e6f36960",
+      "output": "b8f3f55a90e3e085"
+    },
+    "shell.workspaceOverview.textExtractionQueued": {
+      "source": "a7ac265e667ebbca",
+      "output": "37fb0c6b3979dfe9"
+    },
+    "shell.workspaceOverview.textExtractionRemaining": {
+      "source": "3c974aa1b6fe5ed1",
+      "output": "e3342b63b3bc307a"
+    },
+    "shell.workspaceOverview.textExtractionWaiting": {
+      "source": "997a57f47d4d2b48",
+      "output": "22c1ffae0af49687"
     },
     "shell.workspaceOverview.title": {
       "source": "4d2bb368f919df81",
@@ -109802,6 +109874,10 @@
       "source": "9d82a8a78c9a21d8",
       "output": "489a772087fe57cc"
     },
+    "features.texterkennung.details.p4": {
+      "source": "2bfdb00e6793f33c",
+      "output": "3b1cacd7589eb2fd"
+    },
     "features.texterkennung.summary": {
       "source": "6425bf5fe83864bf",
       "output": "7c1359407a95b800"
@@ -109811,8 +109887,8 @@
       "output": "d9180f9d78dba7ff"
     },
     "features.texterkennung.where": {
-      "source": "fb78690193c53655",
-      "output": "7b38ea06d49817a1"
+      "source": "dda9d6c293503e26",
+      "output": "a70bac0cb6249acc"
     },
     "features.textmenue-ohne-markierung.details.p1": {
       "source": "c58bdcd865e993d0",
@@ -119669,6 +119745,26 @@
     "shell.workspaceOverview.stalledAttachments": {
       "source": "d415f195eaeac780",
       "output": "dc23537a8cb4587b"
+    },
+    "shell.workspaceOverview.textExtraction": {
+      "source": "eabbf3c8c2b85c94",
+      "output": "0d5c836847863839"
+    },
+    "shell.workspaceOverview.textExtractionPace": {
+      "source": "41b91952e6f36960",
+      "output": "7d646ae6db305e84"
+    },
+    "shell.workspaceOverview.textExtractionQueued": {
+      "source": "a7ac265e667ebbca",
+      "output": "e01dfbe4ab6bf66f"
+    },
+    "shell.workspaceOverview.textExtractionRemaining": {
+      "source": "3c974aa1b6fe5ed1",
+      "output": "eba0e91a88dac52e"
+    },
+    "shell.workspaceOverview.textExtractionWaiting": {
+      "source": "997a57f47d4d2b48",
+      "output": "73c700ad0daf2a64"
     },
     "shell.workspaceOverview.title": {
       "source": "4d2bb368f919df81",
@@ -140424,6 +140520,10 @@
       "source": "9d82a8a78c9a21d8",
       "output": "2baca979fb59691d"
     },
+    "features.texterkennung.details.p4": {
+      "source": "2bfdb00e6793f33c",
+      "output": "f5bb244a6570add4"
+    },
     "features.texterkennung.summary": {
       "source": "6425bf5fe83864bf",
       "output": "68ab494f571616d9"
@@ -140433,8 +140533,8 @@
       "output": "5450d79b777f7627"
     },
     "features.texterkennung.where": {
-      "source": "fb78690193c53655",
-      "output": "8066d65161573fd7"
+      "source": "dda9d6c293503e26",
+      "output": "a1aab1ba2c8dccbf"
     },
     "features.textmenue-ohne-markierung.details.p1": {
       "source": "c58bdcd865e993d0",
@@ -150291,6 +150391,26 @@
     "shell.workspaceOverview.stalledAttachments": {
       "source": "d415f195eaeac780",
       "output": "3e7132580dd00426"
+    },
+    "shell.workspaceOverview.textExtraction": {
+      "source": "eabbf3c8c2b85c94",
+      "output": "f8d15445c2425ea4"
+    },
+    "shell.workspaceOverview.textExtractionPace": {
+      "source": "41b91952e6f36960",
+      "output": "b467d6d91f16b401"
+    },
+    "shell.workspaceOverview.textExtractionQueued": {
+      "source": "a7ac265e667ebbca",
+      "output": "b9308eb06a3b2800"
+    },
+    "shell.workspaceOverview.textExtractionRemaining": {
+      "source": "3c974aa1b6fe5ed1",
+      "output": "3b509e00f41a901a"
+    },
+    "shell.workspaceOverview.textExtractionWaiting": {
+      "source": "997a57f47d4d2b48",
+      "output": "beb48e3a802bb842"
     },
     "shell.workspaceOverview.title": {
       "source": "4d2bb368f919df81",
@@ -171046,6 +171166,10 @@
       "source": "9d82a8a78c9a21d8",
       "output": "45745a8482be9d87"
     },
+    "features.texterkennung.details.p4": {
+      "source": "2bfdb00e6793f33c",
+      "output": "21ff3df7ecb1403c"
+    },
     "features.texterkennung.summary": {
       "source": "6425bf5fe83864bf",
       "output": "3bfd1def1595a0ec"
@@ -171055,8 +171179,8 @@
       "output": "cbeba3085e052814"
     },
     "features.texterkennung.where": {
-      "source": "fb78690193c53655",
-      "output": "ca7a0a7efbbb30b9"
+      "source": "dda9d6c293503e26",
+      "output": "bdb6f52ff7f93443"
     },
     "features.textmenue-ohne-markierung.details.p1": {
       "source": "c58bdcd865e993d0",
@@ -180913,6 +181037,26 @@
     "shell.workspaceOverview.stalledAttachments": {
       "source": "d415f195eaeac780",
       "output": "2932e26baf6b1289"
+    },
+    "shell.workspaceOverview.textExtraction": {
+      "source": "eabbf3c8c2b85c94",
+      "output": "c2ba1827916b9c7e"
+    },
+    "shell.workspaceOverview.textExtractionPace": {
+      "source": "41b91952e6f36960",
+      "output": "f131c5a5803f6a4a"
+    },
+    "shell.workspaceOverview.textExtractionQueued": {
+      "source": "a7ac265e667ebbca",
+      "output": "f31804cb55bd7133"
+    },
+    "shell.workspaceOverview.textExtractionRemaining": {
+      "source": "3c974aa1b6fe5ed1",
+      "output": "5a4151e3072f812d"
+    },
+    "shell.workspaceOverview.textExtractionWaiting": {
+      "source": "997a57f47d4d2b48",
+      "output": "e0de8cc0d0e0f6c3"
     },
     "shell.workspaceOverview.title": {
       "source": "4d2bb368f919df81",
@@ -201668,6 +201812,10 @@
       "source": "9d82a8a78c9a21d8",
       "output": "8ea2425d9abbed01"
     },
+    "features.texterkennung.details.p4": {
+      "source": "2bfdb00e6793f33c",
+      "output": "f7af6e698caefa35"
+    },
     "features.texterkennung.summary": {
       "source": "6425bf5fe83864bf",
       "output": "f0dcc3408696e379"
@@ -201677,8 +201825,8 @@
       "output": "2dd289d341a91b3f"
     },
     "features.texterkennung.where": {
-      "source": "fb78690193c53655",
-      "output": "0e12d76049794061"
+      "source": "dda9d6c293503e26",
+      "output": "4bbaac8fe97ff1ac"
     },
     "features.textmenue-ohne-markierung.details.p1": {
       "source": "c58bdcd865e993d0",
@@ -211535,6 +211683,26 @@
     "shell.workspaceOverview.stalledAttachments": {
       "source": "d415f195eaeac780",
       "output": "0a6521d163cd19de"
+    },
+    "shell.workspaceOverview.textExtraction": {
+      "source": "eabbf3c8c2b85c94",
+      "output": "9b80a37d65acd80c"
+    },
+    "shell.workspaceOverview.textExtractionPace": {
+      "source": "41b91952e6f36960",
+      "output": "030d94038fb2aad2"
+    },
+    "shell.workspaceOverview.textExtractionQueued": {
+      "source": "a7ac265e667ebbca",
+      "output": "2f37fa2238497454"
+    },
+    "shell.workspaceOverview.textExtractionRemaining": {
+      "source": "3c974aa1b6fe5ed1",
+      "output": "bb2e407289af9700"
+    },
+    "shell.workspaceOverview.textExtractionWaiting": {
+      "source": "997a57f47d4d2b48",
+      "output": "9d94a344b7ae292a"
     },
     "shell.workspaceOverview.title": {
       "source": "4d2bb368f919df81",

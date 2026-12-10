@@ -1154,6 +1154,14 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   attachment. The limit is `attachments.maxUploadBytes`; an unfinished upload
   expires a day after its last part and the daily sweep aborts it, plus any
   unfinished multipart upload no row knows about. `byteSize` is a double.
+- ADR-114: a bulk import reads behind everybody else. `attachment-text`
+  stays at concurrency 1; `attachmentTextJobOptions` gives an upload or an
+  engine retry no priority while its uploader has fewer than three other
+  files `PENDING`, and that backlog as its BullMQ priority after, so a single
+  upload overtakes an import and two imports interleave; a requested or
+  forced read and the screening go to the front. Docling runs with a quarter
+  CPU weight and four cores at most. Progress is `textExtraction` on the
+  workspace overview, counted from the rows; a queued file is not stalled.
   Full list: `docs/adr/`.
 
 ## How to extend the system

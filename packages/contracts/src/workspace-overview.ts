@@ -70,7 +70,11 @@ export const workspaceAttentionSchema = z.object({
   openComments: overviewAttentionSchema,
   /** Pages carrying a `[[reference]]` that resolves to nothing. */
   brokenLinks: overviewAttentionSchema,
-  /** Attachments whose text extraction has not finished or has failed. */
+  /**
+   * Attachments whose text extraction failed, or is waiting for an engine
+   * that cannot be reached (ADR-110). A file that is merely queued is not
+   * stalled: it is counted in `textExtraction` instead (issue #272).
+   */
   stalledAttachments: overviewAttentionSchema,
   /**
    * Pages that open with a heading resembling their own title.
@@ -134,6 +138,22 @@ export const workspaceOverviewStatsSchema = z.object({
 export type WorkspaceOverviewStats = z.infer<typeof workspaceOverviewStatsSchema>;
 
 /**
+ * How far the text recognition of this workspace's files has got (issue #272,
+ * ADR-114): what a bulk import is waiting for, readable while it runs.
+ *
+ * `queued` are files still to be read, `waiting` those whose engine is
+ * unreachable and that are tried again on their own (ADR-110), `readLastHour`
+ * the files finished in the last hour, which is the import's pace. All three
+ * are zero when nothing is outstanding.
+ */
+export const workspaceTextExtractionSchema = z.object({
+  queued: z.number().int().nonnegative(),
+  waiting: z.number().int().nonnegative(),
+  readLastHour: z.number().int().nonnegative(),
+});
+export type WorkspaceTextExtraction = z.infer<typeof workspaceTextExtractionSchema>;
+
+/**
  * Everything the landing view of a workspace draws, in one answer.
  *
  * One endpoint rather than six: the view is worthless until all of it is there,
@@ -148,5 +168,6 @@ export const workspaceOverviewResponseSchema = z.object({
   sections: z.array(overviewSectionSchema),
   attention: workspaceAttentionSchema,
   upcoming: overviewUpcomingSchema,
+  textExtraction: workspaceTextExtractionSchema,
 });
 export type WorkspaceOverviewResponse = z.infer<typeof workspaceOverviewResponseSchema>;

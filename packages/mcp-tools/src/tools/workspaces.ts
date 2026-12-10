@@ -115,7 +115,10 @@ export const workspaceOverviewTool: AnyToolDefinition = defineTool({
   description:
     'Zeigt den Einstieg in einen Arbeitsbereich: zuletzt bearbeitete Seiten, Datenbanken, ' +
     'die obersten Bereiche und was liegen geblieben ist (offene Kommentare, ins Leere ' +
-    'zeigende Verweise, hängende Textextraktionen, Seiten mit dem Titel doppelt im Text), ' +
+    'zeigende Verweise, fehlgeschlagene oder auf ihren Dienst wartende Textextraktionen, ' +
+    'Seiten mit dem Titel doppelt im Text), den Fortschritt der Texterkennung (Dateien in ' +
+    'der Warteschlange, wartend, in der letzten Stunde gelesen; bei einem Massenimport ' +
+    'die Antwort auf „wie weit ist es“), ' +
     'dazu „Demnächst fällig“: Zeilen aus Kalender-Ansichten, deren Datum in den nächsten ' +
     'sieben Tagen beginnt oder noch läuft (nur, wenn die Person das nicht in ' +
     'exo_me_preferences_set mit overviewUpcoming false abgeschaltet hat). ' +
@@ -191,10 +194,22 @@ export const workspaceOverviewTool: AnyToolDefinition = defineTool({
       );
     }
 
+    const extraction = result.textExtraction;
+    if (extraction.queued > 0 || extraction.waiting > 0) {
+      sections.push(
+        `Texterkennung: ${extraction.queued} Dateien in der Warteschlange, ` +
+          `${extraction.waiting} warten auf den Dienst, ` +
+          `${extraction.readLastHour} in der letzten Stunde gelesen.`,
+      );
+    }
+
     const attention = [
       ['Offene Kommentare', result.attention.openComments] as const,
       ['Verweise ins Leere', result.attention.brokenLinks] as const,
-      ['Hängende Textextraktionen', result.attention.stalledAttachments] as const,
+      [
+        'Hängende Textextraktionen (fehlgeschlagen oder wartend)',
+        result.attention.stalledAttachments,
+      ] as const,
       ['Titel gleich nochmal als Überschrift', result.attention.duplicateTitleHeadings] as const,
     ].filter(([, item]) => item.count > 0);
     if (attention.length > 0) {
