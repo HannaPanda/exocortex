@@ -26,6 +26,7 @@ import {
 import { loadWorkerEnv } from '@exocortex/config';
 import {
   AI_RUN_HEARTBEAT_STALE_MS,
+  ATTACHMENT_TEXT_MAX_CHARS,
   type ApplicationEvent,
   type DocumentCoverErrorDetail,
   type DocumentTextMetadata,
@@ -40,6 +41,7 @@ import {
   generateOrderKey,
   HybridSearchAdapter,
   PostgresSearchAdapter,
+  type SearchAdapter,
   Prisma,
   type PrismaClient,
 } from '@exocortex/database';
@@ -621,6 +623,35 @@ describe('search indexing', () => {
     await indexer(contextFor<'search-indexing'>(payload).context);
     const rows = await prisma.documentSearchIndex.count({ where: { documentId } });
     expect(rows).toBe(1);
+  }, 60_000);
+
+  it('finishes quietly when the page is deleted while it is being indexed', async () => {
+    // Issue #386: the page is read, then deleted, then the projection is
+    // written; its foreign key refuses the row. That is a deleted page, not a
+    // failed job.
+    const documentId = await createDocument();
+    const deletingSearch: SearchAdapter = {
+      id: keywordSearch.id,
+      search: (query) => keywordSearch.search(query),
+      remove: (id) => keywordSearch.remove(id),
+      healthCheck: () => keywordSearch.healthCheck(),
+      index: async (input) => {
+        await prisma.document.delete({ where: { id: input.documentId } });
+        await keywordSearch.index(input);
+      },
+    };
+    const { context, progress } = contextFor<'search-indexing'>({
+      correlationId: 'deleted-while-indexing',
+      documentId,
+      workspaceId,
+      reason: 'materialized' as const,
+    });
+
+    await expect(
+      createIndexDocumentProcessor({ prisma, search: deletingSearch })(context),
+    ).resolves.toBeUndefined();
+    expect(progress.at(-1)).toBe(100);
+    expect(await prisma.documentSearchIndex.count({ where: { documentId } })).toBe(0);
   }, 60_000);
 
   /**
@@ -5469,7 +5500,7 @@ describe('attachment text extraction', () => {
 
   it('records when the extracted text was cut off, and resets the flag on a shorter re-read', async () => {
     const attachmentId = await createAttachment({ mimeType: 'application/pdf' });
-    const longText = 'a'.repeat(400_001);
+    const longText = 'a'.repeat(ATTACHMENT_TEXT_MAX_CHARS + 1);
     const processor = createAttachmentTextProcessor({
       decisions: null,
       prisma,
@@ -5492,7 +5523,7 @@ describe('attachment text extraction', () => {
 
     const truncated = await prisma.attachment.findUniqueOrThrow({ where: { id: attachmentId } });
     expect(truncated.textTruncated).toBe(true);
-    expect(truncated.extractedText).toHaveLength(400_000);
+    expect(truncated.extractedText).toHaveLength(ATTACHMENT_TEXT_MAX_CHARS);
 
     const processorShort = createAttachmentTextProcessor({
       decisions: null,

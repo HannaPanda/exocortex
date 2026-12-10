@@ -83,20 +83,33 @@ export function createIndexDocumentProcessor(dependencies: IndexingDependencies)
       });
     }
 
-    await search.index({
-      documentId: document.id,
-      workspaceId: document.workspaceId,
-      title: document.title,
-      plainText,
-      archivedAt: document.archivedAt,
-      ...(blockMap.map === undefined ? {} : { blockMap: blockMap.map }),
-      isDatabaseRow: document.parent?.type === 'COLLECTION',
-      headingAnchors: headingAnchorsOf(
-        document.content?.proseMirrorJson,
-        pageText,
-        attachmentText.length > 0,
-      ),
-    });
+    try {
+      await search.index({
+        documentId: document.id,
+        workspaceId: document.workspaceId,
+        title: document.title,
+        plainText,
+        archivedAt: document.archivedAt,
+        ...(blockMap.map === undefined ? {} : { blockMap: blockMap.map }),
+        isDatabaseRow: document.parent?.type === 'COLLECTION',
+        headingAnchors: headingAnchorsOf(
+          document.content?.proseMirrorJson,
+          pageText,
+          attachmentText.length > 0,
+        ),
+      });
+    } catch (error) {
+      // The page was deleted between the read above and the write (issue
+      // #386): the projection's foreign key refuses the row. That is the
+      // outcome a deleted page should have, not a failure to retry.
+      if (!(await documentGone(prisma, document.id))) throw error;
+      await search.remove(document.id);
+      logger.info('Document deleted while it was being indexed; nothing to index', {
+        documentId: document.id,
+      });
+      await reportProgress(100, 'removed');
+      return;
+    }
 
     await reportProgress(100, 'done');
     logger.debug('Search projection updated', {
@@ -105,6 +118,11 @@ export function createIndexDocumentProcessor(dependencies: IndexingDependencies)
       attachmentTextChars: attachmentText.length,
     });
   };
+}
+
+async function documentGone(prisma: PrismaClient, documentId: string): Promise<boolean> {
+  const row = await prisma.document.findUnique({ where: { id: documentId }, select: { id: true } });
+  return row === null;
 }
 
 /**
