@@ -31,6 +31,7 @@ const ROUTES = [
   '/arbeitsbereich',
   '/admin',
   '/admin/einstellungen',
+  '/admin/speicher',
   // Two groups of the settings dialog (issue #279), each over a workspace.
   '/arbeitsbereich?einstellungen=connections',
   '/arbeitsbereich?einstellungen=notifications',
