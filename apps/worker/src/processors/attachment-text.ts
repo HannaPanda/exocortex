@@ -349,17 +349,22 @@ async function extractFromPdf(context: EngineContext): Promise<ExtractionOutcome
  * `retry-waiting-attachments` sweep; `FAILED` with `extractorUnavailable`
  * once it has waited 24 hours, which the file bar offers to try again.
  */
-function waitForEngine(
+async function waitForEngine(
   context: EngineContext,
   error: unknown,
   metadata: DocumentTextMetadata | null,
-): Prisma.AttachmentUpdateInput {
+): Promise<Prisma.AttachmentUpdateInput> {
   const { attachment, logger } = context;
   const now = new Date();
   const since = attachment.textWaitingSince ?? now;
   const retryAt = nextExtractionRetry(since, now);
   const detail = error instanceof Error ? error.message : String(error);
   if (retryAt === null) {
+    // Counted on the open outage, which the sweep reports to the admins.
+    await context.dependencies.prisma.extractionOutage.updateMany({
+      where: { endedAt: null },
+      data: { givenUp: { increment: 1 } },
+    });
     logger.warn('PDF given up after waiting 24 hours for a text engine', {
       attachmentId: attachment.id,
       error: detail,

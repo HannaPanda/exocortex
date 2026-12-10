@@ -29,6 +29,7 @@ export const pushNotificationKinds = [
   'CALENDAR',
   'AGENT',
   'AI_RUN',
+  'EXTRACTION',
 ] as const satisfies readonly NotificationKind[];
 export const pushNotificationKindSchema = z.enum(pushNotificationKinds);
 export type PushNotificationKind = z.infer<typeof pushNotificationKindSchema>;

@@ -1,6 +1,7 @@
 import { QUEUE_NAMES } from '@exocortex/contracts';
 
 import { type MaintenanceTask } from './context';
+import { watchExtractionOutage } from './extraction-outage';
 
 /** How many waiting files one run hands back to the extraction queue. */
 const RETRY_BATCH = 20;
@@ -18,13 +19,10 @@ const RETRY_LEASE_MS = 30 * 60 * 1000;
  * A file is claimed by moving its `textRetryAt` a lease ahead, filtered on
  * the value this run read, so two overlapping runs never queue it twice and a
  * Docling conversion that takes minutes is not queued again every minute.
+ * Then it tells the admins what changed about the outage, if anything.
  */
-export const retryWaitingAttachments: MaintenanceTask = async ({
-  prisma,
-  queues,
-  payload,
-  logger,
-}) => {
+export const retryWaitingAttachments: MaintenanceTask = async (context) => {
+  const { prisma, queues, payload, logger } = context;
   const now = new Date();
   const due = await prisma.attachment.findMany({
     where: { deletedAt: null, textStatus: 'PENDING', textRetryAt: { lte: now } },
@@ -48,4 +46,5 @@ export const retryWaitingAttachments: MaintenanceTask = async ({
     queued += 1;
   }
   if (queued > 0) logger.info('Waiting attachments handed back for extraction', { queued });
+  await watchExtractionOutage(context);
 };

@@ -28,6 +28,7 @@ export const notificationKinds = [
   'AGENT',
   'FAILURE',
   'AI_RUN',
+  'EXTRACTION',
 ] as const;
 export const notificationKindSchema = z.enum(notificationKinds);
 export type NotificationKind = z.infer<typeof notificationKindSchema>;
@@ -161,6 +162,17 @@ export const NOTIFICATION_CATALOG: Readonly<Record<NotificationKind, Notificatio
        * went back to the chat. Existing devices do not gain it (the migration
        * leaves their `kinds` alone); a device registered later starts with
        * everything, like for every other kind.
+       */
+      PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
+    },
+  },
+  EXTRACTION: {
+    channels: {
+      /**
+       * The PDF text engine stopped answering, came back, or a PDF was given
+       * up after waiting 24 hours for it (issue #384, ADR-110). Push only and
+       * to the deployment's admins only, because they are the ones who can
+       * restart it; it names how many files wait, never a file.
        */
       PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
     },

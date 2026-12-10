@@ -4247,6 +4247,10 @@ enum NotificationKind {
   /// question, after a wait long enough to have looked away (issue #320).
   /// Push only, and only to devices that switched it on.
   AI_RUN
+  /// The text engine for PDFs stopped answering, came back, or a PDF was
+  /// given up after 24 hours of waiting for it (issue #384). Push only, to
+  /// the deployment's admins, and never names a file.
+  EXTRACTION
 }
 
 /// How a notification reaches somebody.
@@ -5580,4 +5584,26 @@ model DocumentFavorite {
   @@unique([userId, documentId])
   @@index([userId, orderKey])
   @@map("document_favorite")
+}
+
+/// One outage of the PDF text engine, as the admins were told about it
+/// (issue #384, ADR-110). Opened by the `retry-waiting-attachments` sweep when
+/// a file has waited long enough to be more than a blip, closed when nothing
+/// waits any more. It exists so that an outage is one message and its end
+/// another, however many PDFs it held up, and so that a restart of the worker
+/// does not announce the same outage twice.
+model ExtractionOutage {
+  id          String    @id @default(cuid(2))
+  /// When the oldest file of this outage started waiting.
+  startedAt   DateTime
+  /// When the admins were told; null for an outage that ended unannounced.
+  announcedAt DateTime?
+  endedAt     DateTime?
+  /// Files given up after 24 hours during this outage, counted by the job.
+  givenUp          Int @default(0)
+  /// How many of those the admins have been told about.
+  givenUpAnnounced Int @default(0)
+
+  @@index([endedAt])
+  @@map("extraction_outage")
 }

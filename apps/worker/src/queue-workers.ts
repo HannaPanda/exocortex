@@ -263,6 +263,7 @@ function startCoreWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger
       settings: readSettings,
       openRouterBaseUrl: env.OPENROUTER_BASE_URL,
       appUrl: env.APP_URL,
+      adminNotifier: runtime.reminderNotifier,
     }),
   });
 
