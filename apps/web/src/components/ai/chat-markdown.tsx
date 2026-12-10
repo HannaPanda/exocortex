@@ -296,6 +296,7 @@ function renderHighlightNode(node: HighlightNode, key: string): React.ReactNode 
  * 4.5:1 (issue #317).
  */
 function ChatCodeBlock({ node, keyPrefix }: { node: ProseMirrorNode; keyPrefix: string }) {
+  const t = useTranslations('editor.codeBlock');
   const language = typeof node.attrs?.language === 'string' ? node.attrs.language : '';
   const text = React.useMemo(
     () => (node.content ?? []).map((child) => child.text ?? '').join(''),
@@ -303,17 +304,31 @@ function ChatCodeBlock({ node, keyPrefix }: { node: ProseMirrorNode; keyPrefix: 
   );
   const highlighted = React.useMemo(() => highlightCode(text, language), [text, language]);
 
+  // The button sits in a strip of its own above the first line, like the bar
+  // on the editor's code block, so it never covers code; it is always shown,
+  // because a phone has no hover to reveal it (issue #388).
   return (
-    <pre
-      translate="no"
-      // A long line scrolls the block sideways; the keyboard reaches it too.
-      tabIndex={0}
-      className="mb-1.5 overflow-x-auto rounded-md border border-border bg-sunken p-3 font-mono text-xs last:mb-0"
-    >
-      <code>
-        <span className="exocortex-editor">{renderHighlightNodes(highlighted, keyPrefix)}</span>
-      </code>
-    </pre>
+    <div className="relative mb-1.5 last:mb-0" data-testid="chat-code-block">
+      <pre
+        translate="no"
+        // A long line scrolls the block sideways; the keyboard reaches it too.
+        tabIndex={0}
+        className="overflow-x-auto rounded-md border border-border bg-sunken p-3 pt-9 font-mono text-xs pointer-coarse:pt-12"
+      >
+        <code>
+          <span className="exocortex-editor">{renderHighlightNodes(highlighted, keyPrefix)}</span>
+        </code>
+      </pre>
+      <CopyTextButton
+        text={text}
+        label={t('copy')}
+        copiedLabel={t('copied')}
+        tooltip={t('copy')}
+        copiedTooltip={t('copied')}
+        testId="chat-copy-code"
+        className="absolute right-1 top-1 text-muted-foreground hover:text-foreground pointer-coarse:size-11"
+      />
+    </div>
   );
 }
 
@@ -622,13 +637,6 @@ export function ReadingMarkdown({ content, className }: { content: string; class
 }
 
 /**
- * Copies the raw, unrendered Markdown of an answer to the clipboard.
- *
- * Once the answer is rendered (this issue), its Markdown source is otherwise
- * unreachable -- and that source is exactly what one would want to paste
- * onward, so a copy button ships alongside the renderer rather than later.
- */
-/**
  * A link to a page of this deployment (issue #310): the address the page tools
  * hand the model, `/arbeitsbereich/<ws>/seite/<id>`, opened in the same tab
  * like every other page link. Only an in-app path counts (`appOrigin` null),
@@ -661,32 +669,80 @@ function WikiReference({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function CopyMarkdownButton({ markdown }: { markdown: string }) {
-  const t = useTranslations('ai.message');
+/**
+ * A button that puts `text` on the clipboard and says so for a moment: the
+ * whole answer's Markdown under it, or one code block's content (issue #388).
+ * The changed name is announced too, because a screen reader does not read a
+ * focused button's new label by itself.
+ */
+function CopyTextButton({
+  text,
+  label,
+  copiedLabel,
+  tooltip,
+  copiedTooltip,
+  testId,
+  className,
+}: {
+  text: string;
+  label: string;
+  copiedLabel: string;
+  tooltip: string;
+  copiedTooltip: string;
+  testId: string;
+  className?: string;
+}) {
   const [copied, setCopied] = React.useState(false);
 
   const copy = async (): Promise<void> => {
-    await window.navigator.clipboard.writeText(markdown);
+    await window.navigator.clipboard.writeText(text);
     setCopied(true);
     window.setTimeout(() => setCopied(false), COPIED_FEEDBACK_MS);
   };
 
   return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            aria-label={copied ? t('copiedMarkdown') : t('copyMarkdown')}
-            data-testid="chat-copy-markdown"
-            onClick={() => void copy()}
-          >
-            {copied ? <CheckIcon /> : <CopyIcon />}
-          </Button>
-        }
-      />
-      <TooltipContent>{copied ? t('copiedTooltip') : t('copyTooltip')}</TooltipContent>
-    </Tooltip>
+    <>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={copied ? copiedLabel : label}
+              data-testid={testId}
+              data-state={copied ? 'copied' : 'idle'}
+              className={className}
+              onClick={() => void copy()}
+            >
+              {copied ? <CheckIcon /> : <CopyIcon />}
+            </Button>
+          }
+        />
+        <TooltipContent>{copied ? copiedTooltip : tooltip}</TooltipContent>
+      </Tooltip>
+      <span className="sr-only" aria-live="polite">
+        {copied ? copiedLabel : ''}
+      </span>
+    </>
+  );
+}
+
+/**
+ * Copies the raw, unrendered Markdown of an answer to the clipboard.
+ *
+ * Once the answer is rendered, its Markdown source is otherwise unreachable,
+ * and that source is exactly what one would want to paste onward.
+ */
+export function CopyMarkdownButton({ markdown }: { markdown: string }) {
+  const t = useTranslations('ai.message');
+  return (
+    <CopyTextButton
+      text={markdown}
+      label={t('copyMarkdown')}
+      copiedLabel={t('copiedMarkdown')}
+      tooltip={t('copyTooltip')}
+      copiedTooltip={t('copiedTooltip')}
+      testId="chat-copy-markdown"
+    />
   );
 }

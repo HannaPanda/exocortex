@@ -1224,6 +1224,16 @@
     },
     "where": "In any response in the AI chat after the AI has created or modified a page."
   },
+  "chat-code-kopieren": {
+    "title": "Copy a code block from an AI response",
+    "summary": "Every code block in an AI response has its own “Copy code” button in the top right. A single click copies just the code to your clipboard—without the rest of the response, without the fences, and without the language tag.",
+    "details": {
+      "p1": "The button is always visible, even on mobile, where it is as large as a whole fingertip, and a checkmark briefly shows that the code has been copied. Using the keyboard, you reach it with Tab right after the code block, and a screen reader announces “Code copied”.",
+      "p2": "Only the content of this single block is copied: no other code block, no surrounding text. The button below the response continues to copy the entire response as Markdown.",
+      "p3": "The same applies to code blocks on a page shared via a public link and in the sections of a task. Agents don’t need anything dedicated for this; they read the response text directly."
+    },
+    "where": "In every AI chat response, in the top right of each code block."
+  },
   "chat-am-antwortanfang": {
     "title": "Read an answer from its start",
     "summary": "Instead of auto-scrolling with the growing answer, the AI chat can stay at the beginning of the answer: your question moves to the top once, and the answer grows downwards without you having to scroll back.",

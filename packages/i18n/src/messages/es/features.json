@@ -1224,6 +1224,16 @@
     },
     "where": "En cualquier respuesta del chat con la IA, después de que la IA haya creado o modificado una página."
   },
+  "chat-code-kopieren": {
+    "title": "Copiar un bloque de código de una respuesta de la IA",
+    "summary": "Cada bloque de código de una respuesta de la IA tiene su propio botón «Copiar código» arriba a la derecha. Un clic copia exactamente el código en el portapapeles, sin el resto de la respuesta, sin delimitadores y sin la especificación del lenguaje.",
+    "details": {
+      "p1": "El botón siempre está visible, incluso en el móvil, donde tiene el tamaño de la yema de un dedo, y durante un instante una marca de verificación muestra que el código se ha copiado. Con el teclado puedes acceder a él pulsando Tab justo después del bloque de código, y un lector de pantalla anunciará «Código copiado».",
+      "p2": "Solo se copia el contenido de ese bloque en concreto: ningún otro bloque de código ni el texto de alrededor. Para copiar toda la respuesta como Markdown se sigue usando el botón situado debajo de la respuesta.",
+      "p3": "Lo mismo se aplica a los bloques de código de una página compartida mediante un enlace público y en las secciones de una tarea. Los agentes no necesitan nada específico para esto, ya que leen el texto de la respuesta directamente."
+    },
+    "where": "En cualquier respuesta del chat de la IA, arriba a la derecha en cada bloque de código."
+  },
   "chat-am-antwortanfang": {
     "title": "Leer una respuesta desde el principio",
     "summary": "En lugar de desplazarse con la respuesta a medida que crece, el chat de IA puede quedarse al principio de la respuesta: tu pregunta se desplaza una vez hacia arriba y la respuesta sigue creciendo hacia abajo, sin que tengas que volver a subir.",

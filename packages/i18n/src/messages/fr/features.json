@@ -1224,6 +1224,16 @@
     },
     "where": "Dans chaque réponse du chat de l’IA, après que l’IA a créé ou modifié une page."
   },
+  "chat-code-kopieren": {
+    "title": "Copier un bloc de code depuis une réponse de l’IA",
+    "summary": "Chaque bloc de code dans une réponse de l’IA dispose en haut à droite de son propre bouton « Copier le code ». Un clic place exactement le code dans le presse-papiers, sans le reste de la réponse, sans les balises de code et sans l’identifiant de langage.",
+    "details": {
+      "p1": "Le bouton est toujours visible, même sur mobile où il fait la taille d’un doigt entier, et une coche indique brièvement que le code est copié. Au clavier, tu l’atteins avec Tab juste après le bloc de code, et un lecteur d’écran annonce « Code copié ».",
+      "p2": "Seul le contenu de ce bloc précis est copié : aucun autre bloc de code, aucun texte autour. Pour copier l’ensemble de la réponse au format Markdown, utilise toujours le bouton situé sous la réponse.",
+      "p3": "Il en va de même pour les blocs de code sur une page partagée via un lien public, ainsi que dans les sections d’une tâche. Les agents n’ont besoin de rien de particulier pour cela, car ils lisent directement le texte de la réponse."
+    },
+    "where": "Dans chaque réponse du chat IA, en haut à droite de chaque bloc de code."
+  },
   "chat-am-antwortanfang": {
     "title": "Lire une réponse depuis son début",
     "summary": "Au lieu de défiler avec la réponse en cours de génération, le chat IA peut rester au début de la réponse : ta question remonte une fois vers le haut, et la réponse s’étend vers le bas sans que tu aies besoin de remonter.",

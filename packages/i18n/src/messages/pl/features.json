@@ -1224,6 +1224,16 @@
     },
     "where": "W każdej odpowiedzi na czacie AI po tym, jak AI utworzy lub zmieni stronę."
   },
+  "chat-code-kopieren": {
+    "title": "Kopiowanie bloku kodu z odpowiedzi AI",
+    "summary": "Każdy blok kodu w odpowiedzi AI ma w prawym górnym rogu własny przycisk „Kopiuj kod”. Jedno kliknięcie kopiuje do schowka dokładnie ten kod, bez reszty odpowiedzi, bez znaczników bloków i bez nazwy języka.",
+    "details": {
+      "p1": "Przycisk jest zawsze widoczny, także na telefonie, gdzie ma wielkość całego opuszka palca, a na chwilę pojawia się zaznaczenie potwierdzające skopiowanie kodu. Za pomocą klawiatury dotrzesz do niego klawiszem Tab tuż po bloku kodu, a czytnik ekranu ogłosi „Skopiowano kod”.",
+      "p2": "Kopiowana jest tylko zawartość tego jednego bloku: żaden inny blok kodu ani otaczający go tekst. Całą odpowiedź jako Markdown nadal kopiuje przycisk pod odpowiedzią.",
+      "p3": "To samo dotyczy bloków kodu na stronie udostępnionej przez link publiczny oraz w sekcjach zadania. Agenci nie potrzebują do tego osobnego rozwiązania, czytają tekst odpowiedzi bezpośrednio."
+    },
+    "where": "W każdej odpowiedzi na czacie AI, w prawym górnym rogu każdego bloku kodu."
+  },
   "chat-am-antwortanfang": {
     "title": "Czytanie odpowiedzi od samego początku",
     "summary": "Zamiast przewijać ekran wraz z pojawiającym się tekstem, czat AI może pozostać na początku odpowiedzi: twoje pytanie przesuwa się raz na samą górę, a odpowiedź rozwija się w dół, bez konieczności przewijania z powrotem.",

@@ -15108,6 +15108,30 @@
       "source": "e9979fba75280664",
       "output": "befef9826d7ed916"
     },
+    "features.chat-code-kopieren.details.p1": {
+      "source": "2b02a5012326fdb7",
+      "output": "75017f843361eb0a"
+    },
+    "features.chat-code-kopieren.details.p2": {
+      "source": "195f4acc3e89ffd9",
+      "output": "55a7c92a704ce9c8"
+    },
+    "features.chat-code-kopieren.details.p3": {
+      "source": "574400a1cc762b0b",
+      "output": "afb9e06ce4c9cb39"
+    },
+    "features.chat-code-kopieren.summary": {
+      "source": "a091b27b8006bb41",
+      "output": "c6669ca15aac040d"
+    },
+    "features.chat-code-kopieren.title": {
+      "source": "96647aaaaa4473d6",
+      "output": "c2ca91037b13af26"
+    },
+    "features.chat-code-kopieren.where": {
+      "source": "683ba652f6a8173e",
+      "output": "ffdbdbb70b0b0027"
+    },
     "features.chat-fertig-melden.details.p1": {
       "source": "0818c0666615a0be",
       "output": "0b666264d12692e3"
@@ -45629,6 +45653,30 @@
     "features.chat-breiter-ziehen.where": {
       "source": "e9979fba75280664",
       "output": "ff3f30763a6647a4"
+    },
+    "features.chat-code-kopieren.details.p1": {
+      "source": "2b02a5012326fdb7",
+      "output": "58fb1dc1fe4c2ea1"
+    },
+    "features.chat-code-kopieren.details.p2": {
+      "source": "195f4acc3e89ffd9",
+      "output": "21069fcb39b010eb"
+    },
+    "features.chat-code-kopieren.details.p3": {
+      "source": "574400a1cc762b0b",
+      "output": "e972c5f12c8de2c7"
+    },
+    "features.chat-code-kopieren.summary": {
+      "source": "a091b27b8006bb41",
+      "output": "1960ab6f988e2ed4"
+    },
+    "features.chat-code-kopieren.title": {
+      "source": "96647aaaaa4473d6",
+      "output": "50771b9d06e42d96"
+    },
+    "features.chat-code-kopieren.where": {
+      "source": "683ba652f6a8173e",
+      "output": "bd04bb7ae35ed830"
     },
     "features.chat-fertig-melden.details.p1": {
       "source": "0818c0666615a0be",
@@ -76152,6 +76200,30 @@
       "source": "e9979fba75280664",
       "output": "68961f6c9aec369f"
     },
+    "features.chat-code-kopieren.details.p1": {
+      "source": "2b02a5012326fdb7",
+      "output": "7af74018daa404ca"
+    },
+    "features.chat-code-kopieren.details.p2": {
+      "source": "195f4acc3e89ffd9",
+      "output": "aa8c43eeaae864ff"
+    },
+    "features.chat-code-kopieren.details.p3": {
+      "source": "574400a1cc762b0b",
+      "output": "86480a10b10fc16a"
+    },
+    "features.chat-code-kopieren.summary": {
+      "source": "a091b27b8006bb41",
+      "output": "7968db7ec6d6a13d"
+    },
+    "features.chat-code-kopieren.title": {
+      "source": "96647aaaaa4473d6",
+      "output": "a1cd6335ee23e777"
+    },
+    "features.chat-code-kopieren.where": {
+      "source": "683ba652f6a8173e",
+      "output": "8343cd64221e6040"
+    },
     "features.chat-fertig-melden.details.p1": {
       "source": "0818c0666615a0be",
       "output": "6d90ee75e2bb333b"
@@ -106673,6 +106745,30 @@
     "features.chat-breiter-ziehen.where": {
       "source": "e9979fba75280664",
       "output": "9872901f9565b699"
+    },
+    "features.chat-code-kopieren.details.p1": {
+      "source": "2b02a5012326fdb7",
+      "output": "d946d545f04f8fb2"
+    },
+    "features.chat-code-kopieren.details.p2": {
+      "source": "195f4acc3e89ffd9",
+      "output": "09d11b4a7115f5c2"
+    },
+    "features.chat-code-kopieren.details.p3": {
+      "source": "574400a1cc762b0b",
+      "output": "4b6e6e99d338f372"
+    },
+    "features.chat-code-kopieren.summary": {
+      "source": "a091b27b8006bb41",
+      "output": "58d8bc6c0bd2a0dc"
+    },
+    "features.chat-code-kopieren.title": {
+      "source": "96647aaaaa4473d6",
+      "output": "9d0cdb21e938cf02"
+    },
+    "features.chat-code-kopieren.where": {
+      "source": "683ba652f6a8173e",
+      "output": "a52af3014a141426"
     },
     "features.chat-fertig-melden.details.p1": {
       "source": "0818c0666615a0be",
@@ -137196,6 +137292,30 @@
       "source": "e9979fba75280664",
       "output": "20c5b0197eea1c09"
     },
+    "features.chat-code-kopieren.details.p1": {
+      "source": "2b02a5012326fdb7",
+      "output": "9183b2cbf632d2be"
+    },
+    "features.chat-code-kopieren.details.p2": {
+      "source": "195f4acc3e89ffd9",
+      "output": "324f2cc1b8aa6add"
+    },
+    "features.chat-code-kopieren.details.p3": {
+      "source": "574400a1cc762b0b",
+      "output": "c4b4d16e15df9742"
+    },
+    "features.chat-code-kopieren.summary": {
+      "source": "a091b27b8006bb41",
+      "output": "2135a70ff4dcb1a3"
+    },
+    "features.chat-code-kopieren.title": {
+      "source": "96647aaaaa4473d6",
+      "output": "2ded1aeb3dc6d63e"
+    },
+    "features.chat-code-kopieren.where": {
+      "source": "683ba652f6a8173e",
+      "output": "d54d6ec0ca1a4fa8"
+    },
     "features.chat-fertig-melden.details.p1": {
       "source": "0818c0666615a0be",
       "output": "9a4a46e8bdc86128"
@@ -167718,6 +167838,30 @@
       "source": "e9979fba75280664",
       "output": "b6124d8a579fe745"
     },
+    "features.chat-code-kopieren.details.p1": {
+      "source": "2b02a5012326fdb7",
+      "output": "bcfdc08e7334a441"
+    },
+    "features.chat-code-kopieren.details.p2": {
+      "source": "195f4acc3e89ffd9",
+      "output": "5de8091202b5e427"
+    },
+    "features.chat-code-kopieren.details.p3": {
+      "source": "574400a1cc762b0b",
+      "output": "1b4ca948065de8f9"
+    },
+    "features.chat-code-kopieren.summary": {
+      "source": "a091b27b8006bb41",
+      "output": "f852dc3e07d6409e"
+    },
+    "features.chat-code-kopieren.title": {
+      "source": "96647aaaaa4473d6",
+      "output": "578b6ca33193e918"
+    },
+    "features.chat-code-kopieren.where": {
+      "source": "683ba652f6a8173e",
+      "output": "96df4a02a1bb5c88"
+    },
     "features.chat-fertig-melden.details.p1": {
       "source": "0818c0666615a0be",
       "output": "a5b053132139490b"
@@ -198239,6 +198383,30 @@
     "features.chat-breiter-ziehen.where": {
       "source": "e9979fba75280664",
       "output": "245f12ffb82c0171"
+    },
+    "features.chat-code-kopieren.details.p1": {
+      "source": "2b02a5012326fdb7",
+      "output": "5fa7298c27ee4d36"
+    },
+    "features.chat-code-kopieren.details.p2": {
+      "source": "195f4acc3e89ffd9",
+      "output": "f627e03c03e66763"
+    },
+    "features.chat-code-kopieren.details.p3": {
+      "source": "574400a1cc762b0b",
+      "output": "3d255bdfa4ca9427"
+    },
+    "features.chat-code-kopieren.summary": {
+      "source": "a091b27b8006bb41",
+      "output": "c67f478316dbcd64"
+    },
+    "features.chat-code-kopieren.title": {
+      "source": "96647aaaaa4473d6",
+      "output": "1ef2d9c95205af0f"
+    },
+    "features.chat-code-kopieren.where": {
+      "source": "683ba652f6a8173e",
+      "output": "459a8d1db939f5c3"
     },
     "features.chat-fertig-melden.details.p1": {
       "source": "0818c0666615a0be",

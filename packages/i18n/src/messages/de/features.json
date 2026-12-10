@@ -1224,6 +1224,16 @@
     },
     "where": "In jeder Antwort im KI-Chat, nachdem die KI eine Seite angelegt oder geändert hat."
   },
+  "chat-code-kopieren": {
+    "title": "Einen Codeblock aus einer KI-Antwort kopieren",
+    "summary": "Jeder Codeblock in einer Antwort der KI hat oben rechts einen eigenen Knopf „Code kopieren“. Ein Klick legt genau den Code in die Zwischenablage, ohne den Rest der Antwort, ohne die Zäune und ohne die Sprachangabe.",
+    "details": {
+      "p1": "Der Knopf ist immer sichtbar, auch am Handy, wo er eine ganze Fingerfläche groß ist, und für einen Moment zeigt ein Haken, dass der Code kopiert ist. Mit der Tastatur erreichst du ihn mit Tab direkt nach dem Codeblock, und ein Screenreader sagt „Code kopiert“ an.",
+      "p2": "Kopiert wird nur der Inhalt dieses einen Blocks: kein anderer Codeblock, kein Text drumherum. Die ganze Antwort als Markdown kopiert weiter der Knopf unter der Antwort.",
+      "p3": "Dasselbe gilt für Codeblöcke auf einer Seite, die jemand über einen öffentlichen Link geteilt hat, und in den Abschnitten eines Auftrags. Agenten brauchen dafür nichts Eigenes, sie lesen den Antworttext direkt."
+    },
+    "where": "In jeder Antwort im KI-Chat, oben rechts in jedem Codeblock."
+  },
   "chat-am-antwortanfang": {
     "title": "Eine Antwort von ihrem Anfang an lesen",
     "summary": "Statt mit der wachsenden Antwort mitzulaufen, kann der KI-Chat am Anfang der Antwort stehen bleiben: deine Frage rückt einmal nach oben, und die Antwort wächst nach unten weiter, ohne dass du zurückscrollen musst.",

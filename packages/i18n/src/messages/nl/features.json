@@ -1224,6 +1224,16 @@
     },
     "where": "In elk antwoord in de AI-chat nadat de AI een pagina heeft aangemaakt of gewijzigd."
   },
+  "chat-code-kopieren": {
+    "title": "Een codeblok uit een AI-antwoord kopiëren",
+    "summary": "Elk codeblok in een antwoord van de AI heeft rechtsboven een eigen knop „Code kopiëren”. Eén klik plaatst precies die code op het klembord, zonder de rest van het antwoord, zonder de fences en zonder de taalaanduiding.",
+    "details": {
+      "p1": "De knop is altijd zichtbaar, ook op je telefoon, waar hij zo groot is als een hele vingertop, en een vinkje laat even zien dat de code is gekopieerd. Met het toetsenbord bereik je hem met Tab direct na het codeblok, en een schermlezer leest „Code gekopieerd” voor.",
+      "p2": "Alleen de inhoud van dit ene blok wordt gekopieerd: geen ander codeblok, geen tekst eromheen. Het hele antwoord als Markdown kopiëren doe je nog steeds met de knop onder het antwoord.",
+      "p3": "Hetzelfde geldt voor codeblokken op een pagina die iemand via een openbare link heeft gedeeld, en in de secties van een opdracht. Agenten hebben hier niets speciaals voor nodig, ze lezen de antwoordtekst direct."
+    },
+    "where": "In elk antwoord in de AI-chat, rechtsboven in elk codeblok."
+  },
   "chat-am-antwortanfang": {
     "title": "Een antwoord vanaf het begin lezen",
     "summary": "In plaats van mee te scrollen met het groeiende antwoord, kan de AI-chat aan het begin van het antwoord blijven staan: je vraag schuift eenmaal naar boven en het antwoord groeit naar beneden toe verder, zonder dat je terug hoeft te scrollen.",

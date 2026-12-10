@@ -32,6 +32,13 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     ui: {},
   }),
   defineFeature({
+    id: 'chat-code-kopieren',
+    area: 'ki',
+    since: '2026-12-10',
+    references: ['#388'],
+    ui: {},
+  }),
+  defineFeature({
     id: 'chat-am-antwortanfang',
     area: 'ki',
     since: '2026-11-26',
