@@ -26,8 +26,8 @@ import {
 import { loadWorkerEnv } from '@exocortex/config';
 import {
   AI_RUN_HEARTBEAT_STALE_MS,
-  ATTACHMENT_TEXT_MAX_CHARS,
   type ApplicationEvent,
+  ATTACHMENT_TEXT_MAX_CHARS,
   type DocumentCoverErrorDetail,
   type DocumentTextMetadata,
   type JobPayloadMap,
@@ -41,9 +41,9 @@ import {
   generateOrderKey,
   HybridSearchAdapter,
   PostgresSearchAdapter,
-  type SearchAdapter,
   Prisma,
   type PrismaClient,
+  type SearchAdapter,
 } from '@exocortex/database';
 import {
   bindPageLinkIdentities,
