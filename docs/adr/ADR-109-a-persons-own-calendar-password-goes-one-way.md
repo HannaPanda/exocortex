@@ -50,7 +50,8 @@ path, so a server mounted below the root (Nextcloud) answers.
 calendar is pushed to its owner's devices under the push preference for
 calendar reminders (ADR-048, ADR-052), whatever the workspace's
 `calendar.remindersEnabled` says, and never through the deployment's command
-notifier, which reaches the operator. Lead time and time zone still come
+notifier, which reaches the operator (removed since, issue #385: push is the
+only channel). Lead time and time zone still come
 from the workspace. A new appointment mirror gets a calendar view on its
 date column, which is what puts it into "Demnächst fällig".
 

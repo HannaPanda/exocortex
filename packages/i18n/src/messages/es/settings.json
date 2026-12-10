@@ -529,7 +529,7 @@
     "calendar": {
       "remindersEnabled": {
         "label": "Enviar recordatorios de eventos",
-        "help": "Envía un mensaje antes de un evento sincronizado. Requiere además configurar un canal de envío en el servidor."
+        "help": "Envía una notificación push antes de un evento reflejado a los dispositivos de la persona titular del calendario. Requiere tener configuradas las notificaciones push en el servidor."
       },
       "reminderLeadMinutes": {
         "label": "Antelación",

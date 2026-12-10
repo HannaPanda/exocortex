@@ -951,9 +951,7 @@ two rules below; the zone is the person's own, else `calendar.timeZone`. The
 row is read through the API as that person before the push is queued (kind
 `CALENDAR`), so a withdrawn grant silences it, and
 `database_date_reminder_delivery.remindedFor` holds the cell's start that was
-announced: equal means done, a moved date is announced again. Push only: the
-command notifier below reaches one fixed target, and a reminder row names a
-person.
+announced: equal means done, a moved date is announced again.
 
 It is a sweep, not a delayed job per appointment, and that is a decision rather
 than a shortcut. A delayed job has to be found and cancelled whenever an
@@ -979,25 +977,15 @@ announced at 23:00 is late, announced the next morning it is wrong.
 correction, because on the day the clocks change a single pass can land on the
 wrong side of the transition.
 
-Delivery goes through `CALENDAR_REMINDER_COMMAND` and
-`CALENDAR_REMINDER_TARGET`: an executable that takes the message on stdin
-(`<command> send --to <target> --quiet --file -`). On this host that is Hermes'
-one-shot sender, which reaches Telegram with the gateway's own credentials and
-without starting an LLM. In the environment rather than in the `setting` table
-because it is an absolute path on one machine; unset leaves reminders off however
-`calendar.remindersEnabled` is switched, the same seam as a missing
-`SERVICE_TOKEN_SECRET`. The body travels on stdin, never as an argument: an
-argument list has a length limit and a message beginning with a dash would be read
-as an option. Spawned without a shell (CLAUDE.md rule 6 is why this lives in the
-worker and nowhere else).
-
-Known limit on this host: the worker unit runs with `ProtectHome=true`, so a
-sender under `/home` (where Hermes lives) cannot be started from it, and the
-command fails. Push still delivers the reminder, which is enough to mark it
-sent, so the first such failure is logged once per worker process ("The
-calendar reminder command failed; reminders reach push devices only") rather
-than on every reminder or not at all. The admins' operational notices dropped
-the same channel for the same reason (ADR-111).
+Delivery is push and nothing else (issue #30, ADR-048): the reminder goes to
+the calendar owner's devices as kind `CALENDAR`, tagged per appointment so a
+reminder re-sent after an edit replaces the first one. Without a VAPID pair the
+sweep does nothing, however `calendar.remindersEnabled` is switched. The
+deployment-wide command sender that once handed the same text to a messenger
+(Telegram through Hermes) was removed in issue #385: it reached one fixed
+target, and the worker's `ProtectHome=true` kept it from starting a sender
+under `/home` at all. The admins' operational notices dropped that channel for
+the same reason (ADR-111).
 
 Deliberate gaps: VTODO is never written outward (its own shape, with STATUS and
 PERCENT-COMPLETE, is a separate step) and never announced (a deadline is not an

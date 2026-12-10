@@ -529,7 +529,7 @@
     "calendar": {
       "remindersEnabled": {
         "label": "Wysyłanie przypomnień o wydarzeniach",
-        "help": "Wysyła powiadomienie przed zsynchronizowanym wydarzeniem. Wymaga dodatkowo skonfigurowanego kanału wysyłki na serwerze."
+        "help": "Wysyła powiadomienie push przed zsynchronizowanym wydarzeniem na urządzenia osoby będącej właścicielem kalendarza. Wymaga skonfigurowanych powiadomień push na serwerze."
       },
       "reminderLeadMinutes": {
         "label": "Wyprzedzenie",

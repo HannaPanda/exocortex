@@ -529,7 +529,7 @@
     "calendar": {
       "remindersEnabled": {
         "label": "Invia promemoria per gli eventi",
-        "help": "Invia un messaggio prima di un evento sincronizzato. Richiede anche un canale di invio configurato sul server."
+        "help": "Invia una notifica push prima di un evento sincronizzato sui dispositivi di chi possiede il calendario. Richiede che le notifiche push siano configurate sul server."
       },
       "reminderLeadMinutes": {
         "label": "Anticipo",

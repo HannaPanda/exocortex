@@ -52,7 +52,9 @@ a mirrored appointment, and a date in a database column a person asked to be
 reminded of (issue #372). The second is the same occasion on purpose: to the
 person it is the same nudge about a time, and a new occasion would have reached
 no existing device, because a device's `kinds` are never widened by a
-migration.
+migration. Push is also the only way a mirrored appointment is announced: the
+deployment-wide Telegram sender beside it was removed on 2026-12-10 (issue
+#385), for the reason the admins' notices lost theirs.
 
 `COMMENT` is the only pair with both, and the only one that can collect. It is
 also the only mail row that is `OFF` by default: push already reaches whoever

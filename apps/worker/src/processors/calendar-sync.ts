@@ -20,7 +20,6 @@ import {
   type CalendarCredentials,
 } from '../calendar/credentials';
 import { sendDueDateReminders } from '../calendar/date-reminders';
-import { type ReminderNotifier } from '../calendar/notifier';
 import {
   addCalendarView,
   createMirrorDatabase,
@@ -53,16 +52,10 @@ export interface CalendarSyncDependencies {
    */
   guardedFetch: FetchLike;
   /**
-   * Where a due reminder goes, or null when the deployment configured no sender.
-   * Same seam as `apiClientFor`: without it the feature is off rather than
-   * half-working.
-   */
-  notifier: ReminderNotifier | null;
-  /**
    * Enqueues a push notification for the calendar's owner, or null when this
-   * deployment sends none (issue #30, ADR-048). The second channel beside
-   * `notifier`, and the only one that reaches the right person on a
-   * deployment with more than one account.
+   * deployment sends none (issue #30, ADR-048). The one channel a reminder
+   * takes since the command sender went (issue #385); null leaves reminders
+   * off rather than half-working.
    */
   pushReminder:
     | ((input: {
@@ -203,16 +196,16 @@ export function createCalendarSyncProcessor(dependencies: CalendarSyncDependenci
 async function runReminders(input: {
   prisma: PrismaClient;
   apiClientFor: (userId: string) => ExocortexApiClient;
-  notifier: ReminderNotifier | null;
-  pushReminder: SendRemindersInput['pushTo'];
+  pushReminder: SendRemindersInput['pushTo'] | null;
   settings: (workspaceId?: string) => Promise<Settings>;
   appUrl: string;
   logger: Logger;
 }): Promise<void> {
-  if (input.notifier === null && input.pushReminder === null) {
-    input.logger.debug('Calendar reminders need a channel, and neither is configured');
+  if (input.pushReminder === null) {
+    input.logger.debug('Calendar reminders need push, and this deployment sends none');
     return;
   }
+  const pushTo = input.pushReminder;
 
   // No deployment-wide gate here any more (issue #52). `calendar.remindersEnabled`
   // is workspace-scoped and defaults to off, so a global check would have
@@ -222,8 +215,7 @@ async function runReminders(input: {
   const result = await sendDueReminders({
     prisma: input.prisma,
     apiClientFor: input.apiClientFor,
-    notifier: input.notifier,
-    pushTo: input.pushReminder,
+    pushTo,
     logger: input.logger,
     scheduleFor: async (workspaceId, personal) => {
       const settings = await input.settings(workspaceId);
@@ -250,10 +242,7 @@ async function runReminders(input: {
   }
 
   // The dates of database columns somebody asked to be reminded of (issue
-  // #372), on the same tick: no second clock. Push only, because a reminder
-  // row names one person and the command notifier reaches one fixed target.
-  if (input.pushReminder === null) return;
-  const pushTo = input.pushReminder;
+  // #372), on the same tick: no second clock.
   const dates = await sendDueDateReminders({
     prisma: input.prisma,
     apiClientFor: input.apiClientFor,

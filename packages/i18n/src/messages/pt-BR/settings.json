@@ -529,7 +529,7 @@
     "calendar": {
       "remindersEnabled": {
         "label": "Enviar lembretes de eventos",
-        "help": "Envia uma mensagem antes de um evento espelhado. Exige também um canal de envio configurado no servidor."
+        "help": "Envia uma notificação push antes de um evento espelhado para os dispositivos da pessoa dona da agenda. Requer notificações push configuradas no servidor."
       },
       "reminderLeadMinutes": {
         "label": "Antecedência",

@@ -170,7 +170,6 @@ async function announce(
     // The column's name where an appointment names its place: a row can
     // carry several dates, and "Abgabe" is what tells them apart.
     location: target.columnName,
-    url,
     timeZone: target.timeZone,
     locale: target.locale,
     now: input.now,

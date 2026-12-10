@@ -8,8 +8,7 @@ import { MS_PER_DAY } from './reminder-constants';
  * ADR-062): the calendar owner's, with the dates and times formatted the way
  * that language writes them.
  *
- * Two lines and an optional third: what and when, then the details, then the page
- * it came from. Short on purpose -- this arrives on a phone, next to everything
+ * What and when, then the details. Short on purpose -- this arrives on a phone, next to everything
  * else that wants attention, and a reminder that has to be read twice has already
  * failed.
  */
@@ -24,8 +23,6 @@ export interface ReminderSpan {
 export interface ReminderContext {
   title: string;
   location: string | null;
-  /** Link to the mirrored row, or null when no public URL is configured. */
-  url: string | null;
   timeZone: string;
   /** The reader's language: the calendar owner's `User.locale`, resolved. */
   locale: Locale;
@@ -34,23 +31,11 @@ export interface ReminderContext {
 
 type PushTranslator = ReturnType<typeof serverTranslator<'push'>>;
 
-export function buildReminderMessage(span: ReminderSpan, context: ReminderContext): string {
-  const t = serverTranslator(context.locale, 'push');
-  const lines = [`🔔 ${headline(t, span, context)}`];
-
-  const detail = describeDetail(t, span, context);
-  if (detail.length > 0) lines.push(detail);
-
-  if (context.url !== null) lines.push(context.url);
-  return lines.join('\n');
-}
-
 /**
- * The same reminder as a push notification (issue #30, ADR-048).
+ * A reminder as a push notification (issue #30, ADR-048).
  *
- * Two fields rather than three lines, because that is the shape a lock screen
- * has: one line that is read at a glance and one that is read if the first one
- * earned it. The link is not in the text at all -- tapping the notification is
+ * Two fields, because that is the shape a lock screen has: one line that is
+ * read at a glance and one that is read if the first one earned it. The link is not in the text at all -- tapping the notification is
  * what opens the page.
  */
 export function buildReminderNotification(

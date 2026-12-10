@@ -4,14 +4,8 @@ import { resolveLocale, validTimeZone } from '@exocortex/i18n';
 import { type Logger } from '@exocortex/logger';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 
-import { type ReminderNotifier } from './notifier';
 import { REMINDER_WINDOW_MS } from './reminder-constants';
-import {
-  buildReminderMessage,
-  buildReminderNotification,
-  type ReminderContext,
-  type ReminderSpan,
-} from './reminder-message';
+import { buildReminderNotification } from './reminder-message';
 import { isDue, type ReminderSchedule, reminderWindowFor } from './reminder-time';
 import { readAllRows, readSpan, readText, valueOf } from './rows';
 
@@ -20,28 +14,18 @@ export interface SendRemindersInput {
   /** An API client acting as the given user; the sweep reads rows as their owner. */
   apiClientFor: (userId: string) => ExocortexApiClient;
   /**
-   * The deployment-wide channel: one messenger, one target, everybody's
-   * appointments. Null when none is configured, which is now an ordinary
-   * state rather than the end of the sweep -- push is the other channel and
-   * either of them alone is enough (issue #30, ADR-048).
+   * Notifies the calendar's *owner* on their own devices (issue #30,
+   * ADR-048), the one channel a reminder takes. The deployment-wide command
+   * that once sent the same text to a messenger is gone (issue #385): it
+   * reached one fixed target, and the hardened worker could not start it.
    */
-  notifier: ReminderNotifier | null;
-  /**
-   * Notifies the calendar's *owner* on their own devices.
-   *
-   * The per-person half of the same reminder, and the reason it takes a user
-   * id: the command notifier reaches one configured target, which on a
-   * deployment with two accounts is the wrong person half the time.
-   */
-  pushTo:
-    | ((input: {
-        userId: string;
-        title: string;
-        body: string;
-        url: string;
-        tag: string;
-      }) => Promise<void>)
-    | null;
+  pushTo: (input: {
+    userId: string;
+    title: string;
+    body: string;
+    url: string;
+    tag: string;
+  }) => Promise<void>;
   logger: Logger;
   /**
    * The schedule in force for one workspace (issue #52, ADR-023).
@@ -164,9 +148,6 @@ export async function sendDueReminders(input: SendRemindersInput): Promise<SendR
     // Null means this workspace has reminders switched off. Skipped silently
     // and not counted as pending: nothing is waiting to happen here.
     const personal = state.link.account.credentialRef === null;
-    // Only push may carry a personal appointment; without it there is nothing
-    // to send and nothing to retry every minute.
-    if (personal && input.pushTo === null) continue;
     const schedule = await input.scheduleFor(state.link.account.workspaceId, personal);
     if (schedule === null) continue;
     if (!isDue(reminderWindowFor(span, schedule), input.now)) {
@@ -178,32 +159,33 @@ export async function sendDueReminders(input: SendRemindersInput): Promise<SendR
     const context = {
       title: row.document.title,
       location: readText(valueOf(row, map.location)),
-      url,
       // When the reminder is due stays the workspace's calendar zone; the
       // times it names are in the owner's own zone when they chose one
       // (issue #328, ADR-062).
       timeZone: validTimeZone(state.link.account.user.timeZone) ?? schedule.timeZone,
-      // The owner's language, on both channels: the deployment-wide one names
-      // no account of its own, and the appointment is the owner's (issue #98).
+      // The owner's language, because the appointment is the owner's (issue #98).
       locale: resolveLocale({ preference: state.link.account.user.locale }),
       now: input.now,
     };
 
-    const failures = await deliver(input, {
-      span,
-      context,
-      personal,
-      userId: state.link.account.userId,
-      url,
-      rowDocumentId: state.rowDocumentId,
-    });
-    if (failures !== null) {
+    const notification = buildReminderNotification(span, context);
+    try {
+      await input.pushTo({
+        userId: state.link.account.userId,
+        title: notification.title,
+        body: notification.body,
+        url,
+        // Per appointment, so a reminder re-sent after an edit replaces the
+        // earlier one instead of stacking beside it.
+        tag: `calendar:${state.rowDocumentId}`,
+      });
+    } catch (error) {
       // Left unmarked on purpose, so the next sweep tries again while the
       // appointment is still ahead. A reminder that failed silently is worse than
       // no reminder at all, so it is also logged.
       input.logger.warn('Could not deliver a calendar reminder', {
         stateId: state.id,
-        reason: failures.join('; '),
+        reason: error instanceof Error ? error.message : String(error),
       });
       result.failed += 1;
       continue;
@@ -217,82 +199,4 @@ export async function sendDueReminders(input: SendRemindersInput): Promise<SendR
   }
 
   return result;
-}
-
-/**
- * Sends one reminder on every configured channel.
- *
- * Returns null when at least one channel accepted it, and the collected
- * reasons when none did. One of them succeeding is enough to call the
- * appointment announced: the alternative -- marking only when both worked --
- * would re-announce on the channel that already delivered, every minute, until
- * the broken one came back. That is precisely the failure a reminder must not
- * have.
- */
-async function deliver(
-  input: SendRemindersInput,
-  event: {
-    span: ReminderSpan;
-    context: ReminderContext;
-    /**
-     * A calendar its owner connected (issue #379). The command notifier
-     * reaches the one target the operator configured, which is somebody
-     * else; such an appointment goes to its owner's devices and nowhere else.
-     */
-    personal: boolean;
-    userId: string;
-    url: string;
-    rowDocumentId: string;
-  },
-): Promise<string[] | null> {
-  let delivered = false;
-  const failures: string[] = [];
-
-  if (input.notifier !== null && !event.personal) {
-    try {
-      await input.notifier.send(buildReminderMessage(event.span, event.context));
-      delivered = true;
-    } catch (error) {
-      failures.push(error instanceof Error ? error.message : String(error));
-    }
-  }
-
-  if (input.pushTo !== null) {
-    const notification = buildReminderNotification(event.span, event.context);
-    try {
-      await input.pushTo({
-        userId: event.userId,
-        title: notification.title,
-        body: notification.body,
-        url: event.url,
-        // Per appointment, so a reminder re-sent after an edit replaces the
-        // earlier one instead of stacking beside it.
-        tag: `calendar:${event.rowDocumentId}`,
-      });
-      delivered = true;
-    } catch (error) {
-      failures.push(error instanceof Error ? error.message : String(error));
-    }
-  }
-
-  // Push took it, so the sweep marks the appointment and the failure above
-  // would never be heard of: say so once per notifier and process instead of
-  // failing silently on every reminder (issue #385).
-  if (delivered && failures.length > 0 && input.notifier !== null) {
-    warnCommandFailureOnce(input.notifier, input.logger, failures[0] ?? '');
-  }
-
-  return delivered ? null : failures;
-}
-
-const warnedNotifiers = new WeakSet<ReminderNotifier>();
-
-/** Logs the first failure of the command notifier; later ones stay quiet. */
-function warnCommandFailureOnce(notifier: ReminderNotifier, logger: Logger, reason: string): void {
-  if (warnedNotifiers.has(notifier)) return;
-  warnedNotifiers.add(notifier);
-  logger.warn(
-    'The calendar reminder command failed; reminders reach push devices only. Not repeated until the worker restarts',
-    { reason },
-  );
 }

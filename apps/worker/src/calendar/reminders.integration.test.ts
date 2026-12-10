@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { loadDotEnv } from '@exocortex/config';
 import { type CalendarLinkPropertyMap, parseCalendarLinkPropertyMap } from '@exocortex/contracts';
@@ -6,7 +6,6 @@ import { createPrismaClient, generateOrderKey, type PrismaClient } from '@exocor
 import { createLogger, type Logger } from '@exocortex/logger';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 
-import { type ReminderNotifier } from './notifier';
 import { type ReminderSchedule } from './reminder-time';
 import { sendDueReminders } from './reminders';
 
@@ -82,13 +81,25 @@ function fakeApi(rows: Map<string, TestRow>): (userId: string) => ExocortexApiCl
   return () => client;
 }
 
-function fakeNotifier(options: { fail?: boolean } = {}): ReminderNotifier & { sent: string[] } {
-  const sent: string[] = [];
+interface Pushed {
+  userId: string;
+  title: string;
+  body: string;
+  url: string;
+  tag: string;
+}
+
+/** Collects what the sweep hands to push; `fail` refuses every delivery. */
+function fakePush(options: { fail?: boolean } = {}): {
+  sent: Pushed[];
+  pushTo: (input: Pushed) => Promise<void>;
+} {
+  const sent: Pushed[] = [];
   return {
     sent,
-    async send(body: string): Promise<void> {
+    async pushTo(input: Pushed): Promise<void> {
       if (options.fail === true) throw new Error('delivery refused');
-      sent.push(body);
+      sent.push(input);
     },
   };
 }
@@ -251,17 +262,13 @@ async function scenario(
 
 function run(
   rows: Map<string, TestRow>,
-  notifier: ReminderNotifier,
+  push: ReturnType<typeof fakePush>,
   now: Date = NOW,
 ): Promise<{ sent: number; pending: number; failed: number }> {
   return sendDueReminders({
     prisma,
     apiClientFor: fakeApi(rows),
-    notifier,
-    // The push channel has its own suite; this one is about the command
-    // notifier, and a second channel here would make every assertion about
-    // which of the two delivered.
-    pushTo: null,
+    pushTo: push.pushTo,
     logger,
     // Resolved per workspace since issue #52; this suite has exactly one.
     scheduleFor: async () => SCHEDULE,
@@ -273,17 +280,13 @@ function run(
 describe('sendDueReminders', () => {
   it("reminds a personal calendar on its owner's devices only, whatever the workspace decided (issue #379)", async () => {
     const { rows, stateId } = await scenario({ personal: true });
-    const notifier = fakeNotifier();
-    const pushed: { userId: string; title: string }[] = [];
+    const push = fakePush();
     const asked: boolean[] = [];
 
     const result = await sendDueReminders({
       prisma,
       apiClientFor: fakeApi(rows),
-      notifier,
-      pushTo: async (notification) => {
-        pushed.push({ userId: notification.userId, title: notification.title });
-      },
+      pushTo: push.pushTo,
       logger,
       // The workspace switched reminders off: only a personal calendar gets one.
       scheduleFor: async (_workspaceId, personal) => {
@@ -296,26 +299,29 @@ describe('sendDueReminders', () => {
 
     expect(result).toMatchObject({ sent: 1, failed: 0 });
     expect(asked).toEqual([true]);
-    // The deployment's messenger reaches the operator, who is somebody else.
-    expect(notifier.sent).toEqual([]);
-    expect(pushed).toEqual([{ userId, title: expect.any(String) }]);
+    expect(push.sent).toEqual([expect.objectContaining({ userId, title: expect.any(String) })]);
     const state = await prisma.calendarObjectState.findUnique({ where: { id: stateId } });
     expect(state?.remindedFor?.toISOString()).toBe(START);
   });
 
   it('sends a due reminder and records which occurrence it announced', async () => {
-    const { rows, stateId } = await scenario({ location: 'Praxis Mitte' });
-    const notifier = fakeNotifier();
+    const { rows, stateId, rowId } = await scenario({ location: 'Praxis Mitte' });
+    const push = fakePush();
 
-    const result = await run(rows, notifier);
+    const result = await run(rows, push);
 
     expect(result).toMatchObject({ sent: 1, failed: 0 });
-    expect(notifier.sent[0]).toContain('🔔 In 28 Minuten: Zahnarzt');
-    expect(notifier.sent[0]).toContain('16:00 bis 17:00 Uhr · Praxis Mitte');
-    // The link points at the row, so the reminder is one tap from the page.
-    expect(notifier.sent[0]).toContain(
-      `https://exocortex.test/arbeitsbereich/${workspaceId}/seite/`,
-    );
+    // To the calendar's owner, with the row one tap away and a tag per
+    // appointment, so a reminder re-sent after an edit replaces the first.
+    expect(push.sent).toEqual([
+      {
+        userId,
+        title: 'In 28 Minuten: Zahnarzt',
+        body: '16:00 bis 17:00 Uhr · Praxis Mitte',
+        url: `https://exocortex.test/arbeitsbereich/${workspaceId}/seite/${rowId}`,
+        tag: `calendar:${rowId}`,
+      },
+    ]);
 
     const state = await prisma.calendarObjectState.findUnique({ where: { id: stateId } });
     expect(state?.remindedFor?.toISOString()).toBe(START);
@@ -323,10 +329,9 @@ describe('sendDueReminders', () => {
 
   it('stays silent on a second pass', async () => {
     const { rows } = await scenario();
-    const first = fakeNotifier();
-    await run(rows, first);
+    await run(rows, fakePush());
 
-    const second = fakeNotifier();
+    const second = fakePush();
     const result = await run(rows, second);
 
     expect(result.sent).toBe(0);
@@ -335,7 +340,7 @@ describe('sendDueReminders', () => {
 
   it('sends again once the appointment moved, because a new time is news', async () => {
     const { rows, stateId } = await scenario();
-    await run(rows, fakeNotifier());
+    await run(rows, fakePush());
 
     // The appointment moves half an hour later; both the row and the mirrored
     // start follow, exactly as a pull would leave them.
@@ -349,21 +354,21 @@ describe('sendDueReminders', () => {
       data: { occurrenceStart: new Date(moved) },
     });
 
-    const notifier = fakeNotifier();
-    const result = await run(rows, notifier, new Date('2026-08-20T14:05:00.000Z'));
+    const push = fakePush();
+    const result = await run(rows, push, new Date('2026-08-20T14:05:00.000Z'));
 
     expect(result.sent).toBe(1);
-    expect(notifier.sent[0]).toContain('In 25 Minuten');
+    expect(push.sent[0]?.title).toBe('In 25 Minuten: Zahnarzt');
   });
 
   it('leaves an appointment alone until its moment comes', async () => {
     const { rows } = await scenario({ start: '2026-08-20T18:00:00.000Z', end: null });
-    const notifier = fakeNotifier();
+    const push = fakePush();
 
-    const result = await run(rows, notifier);
+    const result = await run(rows, push);
 
     expect(result).toMatchObject({ sent: 0, pending: 1 });
-    expect(notifier.sent).toEqual([]);
+    expect(push.sent).toEqual([]);
   });
 
   it('announces an all-day appointment at the configured hour', async () => {
@@ -372,76 +377,45 @@ describe('sendDueReminders', () => {
       end: '2026-08-21T00:00:00.000Z',
       allDay: true,
     });
-    const notifier = fakeNotifier();
+    const push = fakePush();
 
     // 07:00Z is 09:00 in Berlin during summer time.
-    const result = await run(rows, notifier, new Date('2026-08-20T07:00:00.000Z'));
+    const result = await run(rows, push, new Date('2026-08-20T07:00:00.000Z'));
 
     expect(result.sent).toBe(1);
-    expect(notifier.sent[0]).toContain('🔔 Heute: Zahnarzt');
-    expect(notifier.sent[0]).toContain('Ganztägig');
+    expect(push.sent[0]).toMatchObject({ title: 'Heute: Zahnarzt', body: 'Ganztägig' });
   });
 
   it('never announces a todo, whose date is a deadline and not an appointment', async () => {
     const { rows } = await scenario({ component: 'VTODO' });
-    const notifier = fakeNotifier();
+    const push = fakePush();
 
-    const result = await run(rows, notifier);
+    const result = await run(rows, push);
 
     expect(result).toMatchObject({ sent: 0, pending: 0 });
-    expect(notifier.sent).toEqual([]);
+    expect(push.sent).toEqual([]);
   });
 
   it('keeps a failed delivery due, so the next pass tries again', async () => {
     const { rows, stateId } = await scenario();
 
-    const result = await run(rows, fakeNotifier({ fail: true }));
+    const result = await run(rows, fakePush({ fail: true }));
 
     expect(result).toMatchObject({ sent: 0, failed: 1 });
     const state = await prisma.calendarObjectState.findUnique({ where: { id: stateId } });
     expect(state?.remindedFor).toBeNull();
 
     // And the retry succeeds without anything having to be reset by hand.
-    const notifier = fakeNotifier();
-    expect((await run(rows, notifier)).sent).toBe(1);
-  });
-
-  it('delivers by push when the command fails, and says so once (issue #385)', async () => {
-    const notifier = fakeNotifier({ fail: true });
-    const warn = vi.spyOn(logger, 'warn');
-    try {
-      for (let pass = 0; pass < 2; pass += 1) {
-        const { rows, stateId } = await scenario();
-        const result = await sendDueReminders({
-          prisma,
-          apiClientFor: fakeApi(rows),
-          notifier,
-          pushTo: async () => undefined,
-          logger,
-          scheduleFor: async () => SCHEDULE,
-          appUrl: 'https://exocortex.test',
-          now: NOW,
-        });
-        expect(result).toMatchObject({ sent: 1, failed: 0 });
-        const state = await prisma.calendarObjectState.findUnique({ where: { id: stateId } });
-        expect(state?.remindedFor?.toISOString()).toBe(START);
-      }
-      const told = warn.mock.calls.filter(([message]) =>
-        String(message).startsWith('The calendar reminder command failed'),
-      );
-      expect(told).toHaveLength(1);
-    } finally {
-      warn.mockRestore();
-    }
+    expect((await run(rows, fakePush())).sent).toBe(1);
   });
 
   it('says nothing about a row that was archived', async () => {
     const { rows } = await scenario({ archived: true });
-    const notifier = fakeNotifier();
+    const push = fakePush();
 
-    const result = await run(rows, notifier);
+    const result = await run(rows, push);
 
     expect(result.sent).toBe(0);
-    expect(notifier.sent).toEqual([]);
+    expect(push.sent).toEqual([]);
   });
 });

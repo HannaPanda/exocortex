@@ -124,3 +124,13 @@ back.
 - Rotating `VAPID_PRIVATE_KEY` silently retires every device: they keep their
   rows, the sends keep failing, and after ten failures the rows disappear. The
   generator script says so; nothing enforces it.
+
+## Amendment (2026-12-10): push is the reminders' only channel
+
+The command notifier this decision kept beside push is gone (issue #385).
+On this host it was Hermes' sender under `/home`, which the worker unit
+cannot start since its `ProtectHome=true` (ADR-082), so every reminder had
+reached its owner by push alone for months. `createCommandNotifier`,
+`CALENDAR_REMINDER_COMMAND` and `CALENDAR_REMINDER_TARGET` were removed; a
+reminder counts as announced when push accepted it, and a deployment without
+a VAPID pair sends none.

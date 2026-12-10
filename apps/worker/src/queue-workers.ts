@@ -464,7 +464,6 @@ function startMediaWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logge
     readSettings,
     apiClientFor,
     resolveCalendarCredentials,
-    reminderNotifier,
     pushSender,
     imageGeneratorFor,
     aiKeyFor,
@@ -570,7 +569,6 @@ function startMediaWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logge
       credentialsFor: resolveCalendarCredentials,
       // A whole calendar's multiget can be large; past this it is not a calendar.
       guardedFetch: createGuardedFetch({ maxResponseBytes: CALENDAR_RESPONSE_LIMIT }),
-      notifier: reminderNotifier,
       // Null when no VAPID pair is configured, so the sweep keeps its old
       // shape on a deployment that sends no push notifications.
       pushReminder: pushSender === null ? null : pushReminderVia(queues),

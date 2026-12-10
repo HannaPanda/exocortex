@@ -529,7 +529,7 @@
     "calendar": {
       "remindersEnabled": {
         "label": "Terminerinnerungen senden",
-        "help": "Schickt vor einem gespiegelten Termin eine Nachricht. Braucht zusätzlich einen eingerichteten Versandweg auf dem Server."
+        "help": "Schickt vor einem gespiegelten Termin eine Push-Benachrichtigung an die Geräte der Person, der der Kalender gehört. Braucht eingerichtete Push-Benachrichtigungen auf dem Server."
       },
       "reminderLeadMinutes": {
         "label": "Vorlauf",

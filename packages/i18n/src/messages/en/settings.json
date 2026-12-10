@@ -529,7 +529,7 @@
     "calendar": {
       "remindersEnabled": {
         "label": "Send event reminders",
-        "help": "Sends a message before a mirrored event. Also requires a configured delivery channel on the server."
+        "help": "Sends a push notification before a mirrored event to the devices of the person who owns the calendar. Requires push notifications to be set up on the server."
       },
       "reminderLeadMinutes": {
         "label": "Lead time",

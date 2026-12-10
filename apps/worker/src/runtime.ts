@@ -42,7 +42,6 @@ import {
   type CalendarCredentials,
   createCalendarCredentialResolver,
 } from './calendar/credentials';
-import { createCommandNotifier } from './calendar/notifier';
 import { createProgressPublisher, type JobProgressEvent } from './job-progress';
 import { createMediaFactories } from './media-factories';
 import { readModelRow } from './model-registry';
@@ -113,7 +112,6 @@ export interface WorkerRuntime {
   resolveCalendarCredentials: (
     account: CalendarAccountCredentialsRef,
   ) => CalendarCredentials | null;
-  reminderNotifier: ReturnType<typeof createCommandNotifier> | null;
   /** Counts the operational events the admins are told about (issue #385, ADR-111). */
   ops: OpsRecorder;
   /**
@@ -283,19 +281,6 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
 
   const { keywordSearch, search } = createSearch(env, logger, prisma, readSettings);
 
-  // Reminder delivery: both halves have to be configured, because a command
-  // without a target and a target without a command are each half a setup. Unset
-  // leaves reminders off however the settings are switched, the same shape as the
-  // service-token seam -- a missing line in `.env` never stops the boot.
-  const reminderNotifier =
-    env.CALENDAR_REMINDER_COMMAND === undefined || env.CALENDAR_REMINDER_TARGET === undefined
-      ? null
-      : createCommandNotifier({
-          command: env.CALENDAR_REMINDER_COMMAND,
-          target: env.CALENDAR_REMINDER_TARGET,
-          logger,
-        });
-
   /*
    * Push notifications (issue #30, ADR-048). The key pair is a credential and
    * lives in the environment, never in the `setting` table (ADR-023). Half a
@@ -325,7 +310,6 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
       encryptionKey: credentialKey,
       logger,
     }),
-    reminderNotifier,
     ops,
     pushSender: vapidKeys === null ? null : createPushSender({ keys: vapidKeys }),
     // One transport for the process, closed on shutdown by `main.ts`.

@@ -529,7 +529,7 @@
     "calendar": {
       "remindersEnabled": {
         "label": "Afspraakherinneringen verzenden",
-        "help": "Stuurt een bericht voorafgaand aan een gespiegelde afspraak. Vereist ook een geconfigureerde verzendmethode op de server."
+        "help": "Stuurt vóór een gespiegelde afspraak een pushmelding naar de apparaten van degene van wie de agenda is. Vereist geconfigureerde pushmeldingen op de server."
       },
       "reminderLeadMinutes": {
         "label": "Herinnering vooraf",
