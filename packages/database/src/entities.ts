@@ -186,6 +186,7 @@ export async function replaceEntityMentions(
   const now = new Date();
 
   return client.$transaction(async (tx) => {
+    await lockPageEntityPass(tx, 'mentions', input.documentId);
     await tx.entityMention.deleteMany({
       where: {
         documentId: input.documentId,
@@ -226,7 +227,7 @@ export async function replaceEntityMentions(
       if (result.source === 'EXTRACTED') written += 1;
     }
     return written;
-  });
+  }, ENTITY_PASS_TRANSACTION);
 }
 
 export interface EntityPhraseInput {
@@ -253,9 +254,16 @@ export async function replaceEntityCandidateSightings(
   },
 ): Promise<number> {
   const now = new Date();
+  // One phrase key once, in key order: a duplicate key would collide with its
+  // own sighting, and a fixed order means two pages naming the same phrases
+  // lock their candidate rows in the same sequence instead of deadlocking.
+  const phrases = [
+    ...new Map(input.phrases.map((phrase) => [phrase.phraseKey, phrase])).values(),
+  ].sort((left, right) => (left.phraseKey < right.phraseKey ? -1 : 1));
   return client.$transaction(async (tx) => {
+    await lockPageEntityPass(tx, 'sightings', input.documentId);
     await tx.entityCandidateSighting.deleteMany({ where: { documentId: input.documentId } });
-    for (const phrase of input.phrases) {
+    for (const phrase of phrases) {
       const candidate = await tx.entityCandidate.upsert({
         where: { phraseKey: phrase.phraseKey },
         create: { phrase: phrase.phrase, phraseKey: phrase.phraseKey },
@@ -265,8 +273,13 @@ export async function replaceEntityCandidateSightings(
       // A phrase somebody threw away, or that has already become an entity,
       // needs no further evidence collected about it.
       if (candidate.dismissedAt !== null || candidate.promotedDocumentId !== null) continue;
-      await tx.entityCandidateSighting.create({
-        data: {
+      // An upsert rather than a create, so the write is idempotent even where
+      // the lock above does not reach (issue #386).
+      await tx.entityCandidateSighting.upsert({
+        where: {
+          candidateId_documentId: { candidateId: candidate.id, documentId: input.documentId },
+        },
+        create: {
           candidateId: candidate.id,
           documentId: input.documentId,
           workspaceId: input.workspaceId,
@@ -274,8 +287,35 @@ export async function replaceEntityCandidateSightings(
           context: phrase.context,
           seenAt: now,
         },
+        update: { occurrences: phrase.occurrences, context: phrase.context, seenAt: now },
+        select: { id: true },
       });
     }
     return input.phrases.length;
-  });
+  }, ENTITY_PASS_TRANSACTION);
+}
+
+/**
+ * Room for a pass that first waits for the one before it: the lock wait counts
+ * against the transaction's time, and Prisma's five-second default is what a
+ * long page queued behind another one ran out of.
+ */
+const ENTITY_PASS_TRANSACTION = { timeout: 30_000 } as const;
+
+/**
+ * Serializes the passes over one page (issue #386).
+ *
+ * Two materializations of the same page can run at once (two saves in quick
+ * succession land on two workers). Each deletes the page's rows and writes them
+ * again; interleaved, the second insert of the same row is a unique violation,
+ * which lost that save's entity edges and filled the log. A transaction-scoped
+ * advisory lock per page makes the second pass wait for the first and then
+ * replace what it wrote, which is the outcome a sequential run has.
+ */
+async function lockPageEntityPass(
+  tx: PrismaTransactionClient,
+  kind: 'mentions' | 'sightings',
+  documentId: string,
+): Promise<void> {
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`entities:${kind}:${documentId}`}))`;
 }

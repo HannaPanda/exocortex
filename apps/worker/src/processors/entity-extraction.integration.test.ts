@@ -274,6 +274,40 @@ describe('extractEntities', () => {
     await prisma.entityCandidate.delete({ where: { id: candidate?.id ?? '' } });
   });
 
+  it('survives two passes over the same page at the same time', async () => {
+    // Two saves in quick succession materialize the page on two workers at
+    // once (issue #386). Before the per-page lock the second insert of the
+    // same sighting was a unique violation and that pass's edges were lost.
+    const page = await createDocument({ title: 'Wettlauf', parentId: null });
+    const text = 'Grafana zeigt fpb2. Grafana warnt, wenn der Hetzner-Server voll ist.';
+    const pass = () =>
+      extractEntities(prisma, {
+        documentId: page,
+        workspaceId,
+        plainText: text,
+        settings: settingsWith(),
+        logger,
+      });
+
+    const results = await Promise.allSettled([pass(), pass(), pass(), pass()]);
+    expect(results.map((result) => result.status)).toEqual([
+      'fulfilled',
+      'fulfilled',
+      'fulfilled',
+      'fulfilled',
+    ]);
+
+    const candidate = await prisma.entityCandidate.findUnique({
+      where: { phraseKey: 'grafana' },
+      include: { sightings: true },
+    });
+    expect(candidate?.sightings).toHaveLength(1);
+    const mentions = await prisma.entityMention.findMany({ where: { documentId: page } });
+    expect(mentions.map((mention) => mention.entityDocumentId)).toEqual([hostId]);
+
+    await prisma.entityCandidate.delete({ where: { id: candidate?.id ?? '' } });
+  });
+
   it('proposes nothing when candidates are switched off', async () => {
     const page = await createDocument({ title: 'Ohne Vorschläge', parentId: null });
     const result = await extractEntities(prisma, {
