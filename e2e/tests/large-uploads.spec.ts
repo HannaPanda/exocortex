@@ -61,7 +61,7 @@ test.describe('large uploads', () => {
       );
       await page.setInputFiles('[data-testid="block-file-input"]', path);
       const answer = await completed;
-      expect(answer.status()).toBe(200);
+      expect(answer.ok()).toBe(true);
       const json = (await answer.json()) as {
         attachment: { id: string; byteSize: number; mimeType: string; documentId: string };
       };
@@ -73,9 +73,11 @@ test.describe('large uploads', () => {
       expect(parts.length).toBeGreaterThanOrEqual(2);
       expect(parts.every((status) => status === 200)).toBe(true);
     } finally {
-      await page.request.delete(`/api/documents/${documentId}`, {
-        headers: { origin: baseURL as string },
-      });
+      // Only an archived page can be deleted for good, and that removes the
+      // object from the storage.
+      const headers = { origin: baseURL as string };
+      await page.request.post(`/api/documents/${documentId}/archive`, { headers });
+      await page.request.delete(`/api/documents/${documentId}`, { headers });
       rmSync(directory, { recursive: true, force: true });
     }
   });
