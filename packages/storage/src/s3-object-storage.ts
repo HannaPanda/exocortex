@@ -24,9 +24,9 @@ import { type Logger } from '@exocortex/logger';
 
 import {
   type CopyObjectInput,
+  type CreateMultipartUploadInput,
   type DeleteObjectInput,
   type DownloadUrlInput,
-  type CreateMultipartUploadInput,
   type GetObjectInput,
   type ObjectHead,
   type ObjectStorage,

@@ -7,8 +7,8 @@ import * as React from 'react';
 import { type DatabaseRow, type UploadAttachmentResponse } from '@exocortex/contracts';
 
 import { ApiError, uploadRequestWithProgress } from '@/lib/api/client';
-import { LARGE_UPLOAD_THRESHOLD_BYTES, uploadLargeFile } from '@/lib/api/large-upload';
 import { invalidateDatabaseAfterEvent } from '@/lib/api/database-queries';
+import { LARGE_UPLOAD_THRESHOLD_BYTES, uploadLargeFile } from '@/lib/api/large-upload';
 import { useFormatter } from '@/lib/formatter';
 
 /** A file on its way into a FILES cell, or one that did not get there (issue #245). */

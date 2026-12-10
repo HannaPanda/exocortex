@@ -30,7 +30,6 @@ import { ImageLightboxArea } from '@/components/document/image-lightbox-area';
 import { ActiveBlockMarkerSync } from '@/components/editor/active-block-marker-sync';
 import { AgentEditMarkers, createAgentEditMarkers } from '@/components/editor/agent-edit-markers';
 import { AiSelectionReporter } from '@/components/editor/ai-selection-reporter';
-import { EditorUploadList, useEditorUploads } from '@/components/editor/editor-uploads';
 import { AnswerInsertTarget } from '@/components/editor/answer-insert-target';
 import { BlockHandle } from '@/components/editor/block-handle';
 import { useLocalizedBlockCatalog } from '@/components/editor/block-labels';
@@ -53,6 +52,7 @@ import {
   DestructiveConfirmProvider,
   useDestructiveConfirmDialog,
 } from '@/components/editor/destructive-confirm';
+import { EditorUploadList, useEditorUploads } from '@/components/editor/editor-uploads';
 import { useEditorWords } from '@/components/editor/editor-words';
 import {
   createEmojiShortcodeExtension,

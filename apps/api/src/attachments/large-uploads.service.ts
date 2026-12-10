@@ -16,8 +16,8 @@ import {
   type LargeUploadFailure,
   largeUploadFailureSchema,
   type LargeUploadListResponse,
-  type LargeUploadResponse,
   largeUploadPartSize,
+  type LargeUploadResponse,
   QUEUE_NAMES,
   type UploadAttachmentResponse,
 } from '@exocortex/contracts';
@@ -41,7 +41,7 @@ import { SettingsService } from '../platform/settings.service';
 import { AttachmentsService } from './attachments.service';
 import { CellFilesService } from './cell-files.service';
 import { requireUploadRole } from './upload-access';
-import { actAsMintingCredential, type TicketMinter, ticketExpiry } from './upload-tickets.service';
+import { actAsMintingCredential, ticketExpiry, type TicketMinter } from './upload-tickets.service';
 
 /**
  * Domain-separated from every other secret hashed in this database, for the
