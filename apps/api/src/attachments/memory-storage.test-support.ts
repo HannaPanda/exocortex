@@ -72,6 +72,12 @@ export class MemoryStorage implements ObjectStorage {
     return Promise.resolve(body.subarray(0, input.byteCount));
   }
 
+  readObjectRange(input: { key: string; start: number; length: number }): Promise<Buffer> {
+    const body = this.objects.get(input.key);
+    if (body === undefined) return Promise.reject(new Error(`no object ${input.key}`));
+    return Promise.resolve(body.subarray(input.start, input.start + input.length));
+  }
+
   createMultipartUpload(input: { key: string }): Promise<{ uploadId: string }> {
     const uploadId = randomUUID();
     this.multipart.set(uploadId, { key: input.key, parts: new Map() });

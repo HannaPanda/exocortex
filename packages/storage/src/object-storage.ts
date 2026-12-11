@@ -93,6 +93,12 @@ export interface ObjectStorage {
    * type from the head of a file that is too large to read whole.
    */
   readObjectHead(input: { key: string; byteCount: number }): Promise<Buffer>;
+  /**
+   * `length` bytes of an object from `start` on, held in memory; fewer at the
+   * end of the object. For reading inside an archive that is far too large to
+   * read whole, such as a Notion export (issue #390).
+   */
+  readObjectRange(input: { key: string; start: number; length: number }): Promise<Buffer>;
 
   /*
    * A large upload goes into the storage in parts, straight from the client

@@ -3497,6 +3497,7 @@ const NO_MULTIPART: Omit<
 > = {
   headObject: () => Promise.reject(new Error('not used in this test')),
   readObjectHead: () => Promise.reject(new Error('not used in this test')),
+  readObjectRange: () => Promise.reject(new Error('not used in this test')),
   createMultipartUpload: () => Promise.reject(new Error('not used in this test')),
   createUploadPartUrl: () => Promise.reject(new Error('not used in this test')),
   listUploadedParts: () => Promise.reject(new Error('not used in this test')),

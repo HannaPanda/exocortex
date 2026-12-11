@@ -38,6 +38,7 @@ import { createMaintenanceProcessor } from './processors/maintenance';
 import { createMaterializeDocumentProcessor } from './processors/materialize-document';
 import { createMemoryCaptureProcessor } from './processors/memory-capture';
 import { createMemoryConsolidateProcessor } from './processors/memory-consolidate';
+import { createNotionImportProcessor } from './processors/notion-import';
 import { createPageIconSuggestionProcessor } from './processors/page-icon-suggestion';
 import { createProjectBuildProcessor } from './processors/project-build';
 import { createPushDeliveryProcessor } from './processors/push-delivery';
@@ -77,6 +78,7 @@ export function startQueueWorkers(
     startPageIconSuggestionWorker(env, runtime, logger),
     startSearchAnswerWorker(env, runtime, logger),
     startImageGenerationWorker(env, runtime, logger),
+    startNotionImportWorker(env, runtime, logger),
   ];
 }
 
@@ -451,6 +453,29 @@ function startMemoryWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logg
   });
 
   return [memoryCapture, memoryConsolidate];
+}
+
+/**
+ * Notion imports (issue #390, ADR-115): one at a time, because each reads its
+ * archive by ranges from the storage and writes through the API at a pace
+ * that leaves the rate limit to everybody else.
+ */
+function startNotionImportWorker(
+  env: WorkerEnv,
+  runtime: WorkerRuntime,
+  logger: Logger,
+): QueueWorker {
+  return createTypedWorker({
+    name: QUEUE_NAMES.notionImport,
+    redisUrl: env.REDIS_URL,
+    logger,
+    concurrency: 1,
+    handler: createNotionImportProcessor({
+      prisma: runtime.prisma,
+      storage: runtime.storage,
+      apiClientFor: runtime.apiClientFor,
+    }),
+  });
 }
 
 /** Everything that turns a file, a page or a calendar into something else. */

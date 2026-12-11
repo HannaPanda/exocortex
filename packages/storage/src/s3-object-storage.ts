@@ -245,6 +245,24 @@ export class S3ObjectStorage implements ObjectStorage {
     }
   }
 
+  async readObjectRange(input: { key: string; start: number; length: number }): Promise<Buffer> {
+    if (input.length <= 0) return Buffer.alloc(0);
+    try {
+      const result = await this.client.send(
+        new GetObjectCommand({
+          Bucket: this.bucket,
+          Key: input.key,
+          Range: `bytes=${String(input.start)}-${String(input.start + input.length - 1)}`,
+        }),
+      );
+      if (result.Body === undefined) return Buffer.alloc(0);
+      return Buffer.from(await result.Body.transformToByteArray());
+    } catch (error) {
+      this.logger.error('Failed to read object range', error, { key: input.key });
+      throw new ObjectStorageError(`Failed to read object "${input.key}"`, { cause: error });
+    }
+  }
+
   async createMultipartUpload(input: CreateMultipartUploadInput): Promise<{ uploadId: string }> {
     try {
       const result = await this.client.send(

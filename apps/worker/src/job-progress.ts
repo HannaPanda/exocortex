@@ -66,6 +66,9 @@ export interface JobProgressEvent {
     // Nor does an AI fill: its cells are its progress, and each one reports
     // as `database.ai_fill.changed` or as the row it wrote (issue #237).
     | typeof QUEUE_NAMES.databaseAiFill
+    // Nor does a Notion import: its progress is on its row, which the
+    // dialog reads while the import runs (issue #390).
+    | typeof QUEUE_NAMES.notionImport
   >;
   workspaceId: string;
   correlationId: string;
