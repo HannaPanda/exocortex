@@ -108,7 +108,7 @@
     }
   },
   "reasoningLevels": {
-    "none": "aucun",
+    "none": "aucune limite",
     "minimal": "minimal",
     "low": "faible",
     "medium": "moyen",
@@ -381,19 +381,37 @@
     "loadFailed": "Impossible de charger l’espace utilisé",
     "total": "Total occupé",
     "totalNote": "{files, plural, one {# fichier} many {# de fichiers} other {# fichiers}} ({filesSize}), plus {previews, plural, one {# aperçu} many {# d’aperçus} other {# aperçus}} ({previewsSize})",
-    "workspaceCount": "Espaces de travail",
+    "deploymentLimit": "Limite par espace de travail",
+    "deploymentLimitNote": "{count, plural, one {S’applique à l’unique espace de travail, sauf s’il en a défini une plus stricte} many {S’applique aux # espaces de travail, sauf si l’un d’eux en a défini une plus stricte} other {S’applique aux # espaces de travail, sauf si l’un d’eux en a défini une plus stricte}}",
+    "editDeploymentLimit": "Définir la limite pour tous",
     "byWorkspace": "Par espace de travail",
-    "explanation": "Chaque fichier non supprimé est comptabilisé, y compris sur les pages dans la corbeille, car il reste stocké. eXocortex génère des aperçus pour les grandes images ; ils sont listés séparément car personne ne les a téléversés, mais ils occupent de l’espace. Un téléversement volumineux en cours de transfert n’est pris en compte qu’une fois terminé.",
+    "explanation": "Chaque fichier non supprimé est comptabilisé, même sur les pages dans la corbeille, car il occupe toujours de l’espace de stockage. eXocortex génère des aperçus pour les grandes images ; ils sont listés séparément car personne ne les a téléversés, mais ils occupent de la place. Un téléversement volumineux en cours par morceaux n’est pris en compte qu’une fois terminé. Tout téléversement qui dépasserait la limite d’un espace de travail est refusé ; ce qui est déjà stocké est conservé.",
     "caption": "Espace utilisé par espace de travail, du plus grand au plus petit",
     "workspace": "Espace de travail",
     "files": "Fichiers",
     "previews": "Aperçus",
     "sum": "Total",
+    "limit": "Limite",
+    "noLimit": "Aucune",
+    "ownLimit": "personnalisée, {share} occupés",
+    "inheritedLimit": "de l’installation, {share} occupés",
+    "editLimit": "Modifier",
+    "editLimitFor": "Modifier la limite pour {name}",
     "owners": "Propriétaires : {names}",
     "noOwner": "Sans propriétaire",
     "memory": "Mémoire",
     "archived": "Archivé",
     "emptyTitle": "Pas encore d’espace de travail",
-    "emptyDescription": "Dès qu’un espace de travail existera, l’espace qu’il occupe apparaîtra ici."
+    "emptyDescription": "Dès qu’un espace de travail existera, l’espace qu’il occupe apparaîtra ici.",
+    "limitDialog": {
+      "deploymentTitle": "Limite pour tous les espaces de travail",
+      "deploymentDescription": "S’applique à chaque espace de travail et constitue le plafond : un espace de travail peut seulement définir une limite plus stricte, jamais plus généreuse.",
+      "workspaceTitle": "Limite pour {name}",
+      "workspaceDescription": "Une limite propre à cet espace de travail, au maximum égale à celle de l’installation ({inherited}). Sans limite propre, celle de l’installation s’applique.",
+      "none": "aucune limite",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "failed": "Impossible d’enregistrer la limite."
+    }
   }
 }

@@ -108,7 +108,7 @@
     }
   },
   "reasoningLevels": {
-    "none": "nessuno",
+    "none": "nessun limite",
     "minimal": "minimo",
     "low": "basso",
     "medium": "medio",
@@ -381,19 +381,37 @@
     "loadFailed": "Impossibile caricare lo spazio utilizzato",
     "total": "Totale occupato",
     "totalNote": "{files, plural, one {# file} many {# file} other {# file}} con {filesSize}, più {previews, plural, one {# anteprima} many {# anteprime} other {# anteprime}} con {previewsSize}",
-    "workspaceCount": "Aree di lavoro",
+    "deploymentLimit": "Limite per area di lavoro",
+    "deploymentLimitNote": "{count, plural, one {Vale per l’unica area di lavoro, a meno che non ne abbia una propria più restrittiva} many {Vale per tutte le # aree di lavoro, a meno che qualcuna non ne abbia una propria più restrittiva} other {Vale per tutte le # aree di lavoro, a meno che qualcuna non ne abbia una propria più restrittiva}}",
+    "editDeploymentLimit": "Imposta limite per tutte",
     "byWorkspace": "Per area di lavoro",
-    "explanation": "Viene conteggiato ogni file non eliminato, anche nelle pagine nel cestino, poiché occupa ancora spazio. eXocortex crea anteprime per le immagini grandi; sono indicate separatamente perché non sono state caricate da nessuno, ma occupano comunque spazio. Un caricamento di grandi dimensioni ancora parziale verrà conteggiato solo al termine.",
+    "explanation": "Viene conteggiato ogni file non eliminato, anche sulle pagine nel cestino, poiché rimane nello spazio di archiviazione. eXocortex crea anteprime per le immagini grandi; sono elencate separatamente perché nessuno le ha caricate, ma occupano spazio. Un caricamento di grandi dimensioni ancora in corso a blocchi viene conteggiato solo al termine. Un caricamento che farebbe superare il limite a un’area di lavoro viene rifiutato; quanto già archiviato rimane.",
     "caption": "Spazio utilizzato per area di lavoro, dal più grande al più piccolo",
     "workspace": "Area di lavoro",
     "files": "File",
     "previews": "Anteprime",
     "sum": "Totale",
+    "limit": "Limite",
+    "noLimit": "Nessuno",
+    "ownLimit": "proprio, {share} occupato",
+    "inheritedLimit": "dell’installazione, {share} occupato",
+    "editLimit": "Modifica",
+    "editLimitFor": "Modifica il limite per {name}",
     "owners": "Proprietari: {names}",
     "noOwner": "Senza proprietario",
     "memory": "Memoria",
     "archived": "Archiviata",
     "emptyTitle": "Nessuna area di lavoro",
-    "emptyDescription": "Non appena ci sarà un’area di lavoro, vedrai qui quanto spazio occupa."
+    "emptyDescription": "Non appena ci sarà un’area di lavoro, vedrai qui quanto spazio occupa.",
+    "limitDialog": {
+      "deploymentTitle": "Limite per tutte le aree di lavoro",
+      "deploymentDescription": "Vale per ogni area di lavoro ed è contemporaneamente il limite massimo: un’area di lavoro può impostarne solo uno proprio più restrittivo, mai uno più permissivo.",
+      "workspaceTitle": "Limite per {name}",
+      "workspaceDescription": "Un limite proprio per questa area di lavoro, al massimo pari a quello dell’installazione ({inherited}). Senza un limite proprio vale quello dell’installazione.",
+      "none": "nessun limite",
+      "save": "Salva",
+      "cancel": "Annulla",
+      "failed": "Impossibile salvare il limite."
+    }
   }
 }

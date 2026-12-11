@@ -108,7 +108,7 @@
     }
   },
   "reasoningLevels": {
-    "none": "none",
+    "none": "no limit",
     "minimal": "minimal",
     "low": "low",
     "medium": "medium",
@@ -381,19 +381,37 @@
     "loadFailed": "Could not load storage usage",
     "total": "Total used",
     "totalNote": "{files, plural, one {# file} other {# files}} using {filesSize}, plus {previews, plural, one {# preview image} other {# preview images}} using {previewsSize}",
-    "workspaceCount": "Workspaces",
+    "deploymentLimit": "Limit per workspace",
+    "deploymentLimitNote": "{count, plural, one {Applies to the one workspace, unless it has a stricter one of its own} other {Applies to all # workspaces, unless one has a stricter one of its own}}",
+    "editDeploymentLimit": "Set limit for all",
     "byWorkspace": "By workspace",
-    "explanation": "Every file that is not deleted is counted, including on pages in the trash, as it still resides in storage. eXocortex creates preview images for large images; they are listed separately because no one uploaded them, but they still take up space. A large chunked upload in progress only counts once it is complete.",
+    "explanation": "Every file that is not deleted counts, even on pages in the trash, because it still resides in storage. eXocortex creates thumbnails for large images; they are listed separately because no one uploaded them, but they do take up space. A large upload that is still in chunks only counts once it is finished. An upload that would push a workspace over its limit is rejected; what is already stored stays.",
     "caption": "Storage usage per workspace, largest first",
     "workspace": "Workspace",
     "files": "Files",
     "previews": "Preview images",
     "sum": "Total",
+    "limit": "Limit",
+    "noLimit": "None",
+    "ownLimit": "custom, {share} used",
+    "inheritedLimit": "deployment limit, {share} used",
+    "editLimit": "Edit",
+    "editLimitFor": "Edit limit for {name}",
     "owners": "Owners: {names}",
     "noOwner": "Without owner",
     "memory": "Memory",
     "archived": "Archived",
     "emptyTitle": "No workspaces yet",
-    "emptyDescription": "As soon as there is a workspace, you will see how much storage it uses here."
+    "emptyDescription": "As soon as there is a workspace, you will see how much storage it uses here.",
+    "limitDialog": {
+      "deploymentTitle": "Limit for all workspaces",
+      "deploymentDescription": "Applies to every workspace and serves as the upper cap: a workspace can only set a stricter limit of its own, never a more generous one.",
+      "workspaceTitle": "Limit for {name}",
+      "workspaceDescription": "A custom limit for this workspace, at most as large as the deployment’s limit ({inherited}). Without a custom limit, the deployment’s limit applies.",
+      "none": "no limit",
+      "save": "Save",
+      "cancel": "Cancel",
+      "failed": "The limit could not be saved."
+    }
   }
 }

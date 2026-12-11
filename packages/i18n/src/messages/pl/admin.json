@@ -108,7 +108,7 @@
     }
   },
   "reasoningLevels": {
-    "none": "brak",
+    "none": "brak limitu",
     "minimal": "minimalny",
     "low": "niski",
     "medium": "średni",
@@ -381,19 +381,37 @@
     "loadFailed": "Nie udało się załadować użycia pamięci masowej",
     "total": "Łącznie zajęte",
     "totalNote": "{files, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}} o rozmiarze {filesSize}, dodatkowo {previews, plural, one {# podgląd} few {# podglądy} many {# podglądów} other {# podglądu}} o rozmiarze {previewsSize}",
-    "workspaceCount": "Obszary robocze",
+    "deploymentLimit": "Limit na obszar roboczy",
+    "deploymentLimitNote": "{count, plural, one {Dotyczy tego jednego obszaru roboczego, chyba że ma własny, bardziej rygorystyczny} few {Dotyczy wszystkich # obszarów roboczych, chyba że któryś ma własny, bardziej rygorystyczny} many {Dotyczy wszystkich # obszarów roboczych, chyba że któryś ma własny, bardziej rygorystyczny} other {Dotyczy wszystkich # obszaru roboczego, chyba że któryś ma własny, bardziej rygorystyczny}}",
+    "editDeploymentLimit": "Ustaw limit dla wszystkich",
     "byWorkspace": "Według obszaru roboczego",
-    "explanation": "Liczony jest każdy plik, który nie został usunięty – także na stronach w koszu, ponieważ nadal znajduje się w pamięci masowej. Podglądy są tworzone przez eXocortex dla dużych obrazów; są wymienione osobno, bo nikt ich nie przesłał, ale zajmują miejsce. Duży przesyłany plik, który jest jeszcze w trakcie wysyłania w częściach, zostanie policzony dopiero po zakończeniu.",
+    "explanation": "Liczony jest każdy plik, który nie został usunięty – w tym na stronach w koszu, ponieważ wciąż zajmuje pamięć. Miniatury eXocortex tworzy dla dużych obrazów; są one wykazywane osobno, ponieważ nikt ich nie przesłał, ale zajmują miejsce. Duży przesyłany plik wysyłany w częściach jest liczony dopiero po ukończeniu. Przesłanie pliku, które przekroczyłoby limit obszaru roboczego, zostanie odrzucone; to, co już zapisano, pozostaje zachowane.",
     "caption": "Użycie pamięci masowej według obszaru roboczego, od największego",
     "workspace": "Obszar roboczy",
     "files": "Pliki",
     "previews": "Podglądy",
     "sum": "Suma",
+    "limit": "Limit",
+    "noLimit": "Brak",
+    "ownLimit": "własny, zajęte {share}",
+    "inheritedLimit": "instalacji, zajęte {share}",
+    "editLimit": "Zmień",
+    "editLimitFor": "Zmień limit dla {name}",
     "owners": "Właściciele: {names}",
     "noOwner": "Bez właściciela",
     "memory": "Pamięć",
     "archived": "Zarchiwizowane",
     "emptyTitle": "Brak obszarów roboczych",
-    "emptyDescription": "Gdy tylko pojawi się obszar roboczy, tutaj zobaczysz, ile miejsca zajmuje."
+    "emptyDescription": "Gdy tylko pojawi się obszar roboczy, tutaj zobaczysz, ile miejsca zajmuje.",
+    "limitDialog": {
+      "deploymentTitle": "Limit dla wszystkich obszarów roboczych",
+      "deploymentDescription": "Dotyczy każdego obszaru roboczego i stanowi jednocześnie górną granicę: obszar roboczy może ustawić tylko bardziej rygorystyczny własny limit, nigdy bardziej swobodny.",
+      "workspaceTitle": "Limit dla {name}",
+      "workspaceDescription": "Własny limit dla tego obszaru roboczego, co najwyżej tak wysoki jak limit instalacji ({inherited}). Bez własnego limitu obowiązuje limit instalacji.",
+      "none": "brak limitu",
+      "save": "Zapisz",
+      "cancel": "Anuluj",
+      "failed": "Nie udało się zapisać limitu."
+    }
   }
 }

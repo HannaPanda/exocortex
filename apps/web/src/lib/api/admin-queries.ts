@@ -41,6 +41,7 @@ import {
   type SyncAiModelsResponse,
   type UpdateAiModelRequest,
   type UpdateSettingsRequest,
+  type UpdateStorageLimitRequest,
   type UpdateUserRoleRequest,
   type UpdateUserStatusRequest,
 } from '@exocortex/contracts';
@@ -125,6 +126,26 @@ export function useAdminStorageUsage(): UseQueryResult<StorageUsageResponse> {
   return useQuery({
     queryKey: adminQueryKeys.storage,
     queryFn: () => apiRequest<StorageUsageResponse>('/api/admin/storage'),
+  });
+}
+
+/**
+ * Sets the storage limit of the deployment or of one workspace (issue #272,
+ * step 1c). The answer is the whole report again, so it replaces the cached
+ * one; the settings form shows the deployment's value too.
+ */
+export function useSetStorageLimit() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (request: UpdateStorageLimitRequest) =>
+      apiRequest<StorageUsageResponse>('/api/admin/storage/limit', {
+        method: 'PATCH',
+        body: request,
+      }),
+    onSuccess: (usage) => {
+      client.setQueryData(adminQueryKeys.storage, usage);
+      void client.invalidateQueries({ queryKey: adminQueryKeys.settings });
+    },
   });
 }
 

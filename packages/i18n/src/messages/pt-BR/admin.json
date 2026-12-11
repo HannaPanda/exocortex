@@ -108,7 +108,7 @@
     }
   },
   "reasoningLevels": {
-    "none": "nenhum",
+    "none": "sem limite",
     "minimal": "mínimo",
     "low": "baixo",
     "medium": "médio",
@@ -381,19 +381,37 @@
     "loadFailed": "Não foi possível carregar o uso do armazenamento",
     "total": "Total ocupado",
     "totalNote": "{files, plural, one {# arquivo} many {# arquivos} other {# arquivos}} com {filesSize}, além de {previews, plural, one {# miniatura} many {# miniaturas} other {# miniaturas}} com {previewsSize}",
-    "workspaceCount": "Espaços de trabalho",
+    "deploymentLimit": "Limite por espaço de trabalho",
+    "deploymentLimitNote": "{count, plural, one {Aplica-se a este único espaço de trabalho, a menos que ele tenha um limite próprio mais restrito} many {Aplica-se a todos os # espaços de trabalho, a menos que algum tenha um limite próprio mais restrito} other {Aplica-se a todos os # espaços de trabalho, a menos que algum tenha um limite próprio mais restrito}}",
+    "editDeploymentLimit": "Definir limite para todos",
     "byWorkspace": "Por espaço de trabalho",
-    "explanation": "Conta-se cada arquivo que não foi excluído, inclusive em páginas na lixeira, pois ele ainda permanece no armazenamento. O eXocortex gera miniaturas para imagens grandes; elas são listadas separadamente porque ninguém fez upload delas, mas ainda assim ocupam espaço. Um upload grande que ainda esteja sendo enviado em partes só conta após ser concluído.",
+    "explanation": "Todo arquivo não excluído é contabilizado, inclusive em páginas na lixeira, pois continua ocupando espaço de armazenamento. O eXocortex cria miniaturas para imagens grandes; elas são listadas à parte porque ninguém as enviou, mas ocupam espaço. Um upload grande enviado em partes só conta quando concluído. Qualquer upload que exceda o limite de um espaço de trabalho é rejeitado; o que já está salvo permanece intacto.",
     "caption": "Uso de armazenamento por espaço de trabalho, do maior para o menor",
     "workspace": "Espaço de trabalho",
     "files": "Arquivos",
     "previews": "Miniaturas",
     "sum": "Total",
+    "limit": "Limite",
+    "noLimit": "Nenhum",
+    "ownLimit": "próprio, {share} ocupado",
+    "inheritedLimit": "da instalação, {share} ocupado",
+    "editLimit": "Alterar",
+    "editLimitFor": "Alterar limite de {name}",
     "owners": "Proprietários: {names}",
     "noOwner": "Sem proprietário",
     "memory": "Memória",
     "archived": "Arquivado",
     "emptyTitle": "Nenhum espaço de trabalho ainda",
-    "emptyDescription": "Assim que houver um espaço de trabalho, você verá aqui quanto espaço ele ocupa."
+    "emptyDescription": "Assim que houver um espaço de trabalho, você verá aqui quanto espaço ele ocupa.",
+    "limitDialog": {
+      "deploymentTitle": "Limite para todos os espaços de trabalho",
+      "deploymentDescription": "Aplica-se a cada espaço de trabalho e funciona como teto máximo: um espaço de trabalho só pode definir um limite próprio mais restrito, nunca mais permissivo.",
+      "workspaceTitle": "Limite para {name}",
+      "workspaceDescription": "Um limite próprio para este espaço de trabalho, no máximo igual ao da instalação ({inherited}). Sem limite próprio, vale o da instalação.",
+      "none": "sem limite",
+      "save": "Salvar",
+      "cancel": "Cancelar",
+      "failed": "Não foi possível salvar o limite."
+    }
   }
 }

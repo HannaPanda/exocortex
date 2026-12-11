@@ -108,7 +108,7 @@
     }
   },
   "reasoningLevels": {
-    "none": "keine",
+    "none": "keine Grenze",
     "minimal": "minimal",
     "low": "niedrig",
     "medium": "mittel",
@@ -381,19 +381,37 @@
     "loadFailed": "Speicherverbrauch konnte nicht geladen werden",
     "total": "Belegt insgesamt",
     "totalNote": "{files, plural, one {# Datei} other {# Dateien}} mit {filesSize}, dazu {previews, plural, one {# Vorschaubild} other {# Vorschaubilder}} mit {previewsSize}",
-    "workspaceCount": "Arbeitsbereiche",
+    "deploymentLimit": "Grenze je Arbeitsbereich",
+    "deploymentLimitNote": "{count, plural, one {Gilt für den einen Arbeitsbereich, außer er hat eine strengere eigene} other {Gilt für alle # Arbeitsbereiche, außer einer hat eine strengere eigene}}",
+    "editDeploymentLimit": "Grenze für alle festlegen",
     "byWorkspace": "Nach Arbeitsbereich",
-    "explanation": "Gezählt wird jede Datei, die nicht gelöscht ist, auch auf Seiten im Papierkorb, denn sie liegt noch im Speicher. Vorschaubilder legt eXocortex für große Bilder an; sie stehen getrennt, weil sie niemand hochgeladen hat, belegen aber Platz. Ein großer Upload, der noch in Teilen unterwegs ist, zählt erst, wenn er fertig ist.",
+    "explanation": "Gezählt wird jede Datei, die nicht gelöscht ist, auch auf Seiten im Papierkorb, denn sie liegt noch im Speicher. Vorschaubilder legt eXocortex für große Bilder an; sie stehen getrennt, weil sie niemand hochgeladen hat, belegen aber Platz. Ein großer Upload, der noch in Teilen unterwegs ist, zählt erst, wenn er fertig ist. Ein Upload, der einen Arbeitsbereich über seine Grenze brächte, wird abgelehnt; was schon gespeichert ist, bleibt.",
     "caption": "Speicherverbrauch je Arbeitsbereich, größter zuerst",
     "workspace": "Arbeitsbereich",
     "files": "Dateien",
     "previews": "Vorschaubilder",
     "sum": "Summe",
+    "limit": "Grenze",
+    "noLimit": "Keine",
+    "ownLimit": "eigene, {share} belegt",
+    "inheritedLimit": "der Installation, {share} belegt",
+    "editLimit": "Ändern",
+    "editLimitFor": "Grenze für {name} ändern",
     "owners": "Eigentümer: {names}",
     "noOwner": "Ohne Eigentümer",
     "memory": "Gedächtnis",
     "archived": "Archiviert",
     "emptyTitle": "Noch keine Arbeitsbereiche",
-    "emptyDescription": "Sobald es einen Arbeitsbereich gibt, steht hier, wie viel Speicher er belegt."
+    "emptyDescription": "Sobald es einen Arbeitsbereich gibt, steht hier, wie viel Speicher er belegt.",
+    "limitDialog": {
+      "deploymentTitle": "Grenze für alle Arbeitsbereiche",
+      "deploymentDescription": "Gilt für jeden Arbeitsbereich und ist zugleich die Obergrenze: ein Arbeitsbereich kann sich nur eine strengere eigene geben, nie eine großzügigere.",
+      "workspaceTitle": "Grenze für {name}",
+      "workspaceDescription": "Eine eigene Grenze für diesen Arbeitsbereich, höchstens so groß wie die der Installation ({inherited}). Ohne eigene Grenze gilt die der Installation.",
+      "none": "keine Grenze",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "failed": "Die Grenze konnte nicht gespeichert werden."
+    }
   }
 }

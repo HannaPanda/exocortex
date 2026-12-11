@@ -108,7 +108,7 @@
     }
   },
   "reasoningLevels": {
-    "none": "geen",
+    "none": "geen limiet",
     "minimal": "minimaal",
     "low": "laag",
     "medium": "gemiddeld",
@@ -381,19 +381,37 @@
     "loadFailed": "Opslaggebruik kon niet worden geladen",
     "total": "Totaal in gebruik",
     "totalNote": "{files, plural, one {# bestand} other {# bestanden}} met {filesSize}, plus {previews, plural, one {# voorvertoning} other {# voorvertoningen}} met {previewsSize}",
-    "workspaceCount": "Werkruimtes",
+    "deploymentLimit": "Limiet per werkruimte",
+    "deploymentLimitNote": "{count, plural, one {Geldt voor de ene werkruimte, tenzij deze een strengere eigen limiet heeft} other {Geldt voor alle # werkruimtes, tenzij een werkruimte een strengere eigen limiet heeft}}",
+    "editDeploymentLimit": "Limiet voor iedereen instellen",
     "byWorkspace": "Per werkruimte",
-    "explanation": "Elk bestand dat niet is verwijderd telt mee, ook op pagina’s in de prullenbak, omdat het nog steeds in de opslag staat. eXocortex maakt voorvertoningen voor grote afbeeldingen; deze worden apart vermeld omdat niemand ze heeft geüpload, maar ze nemen wel ruimte in. Een grote upload die nog in delen wordt verwerkt, telt pas mee wanneer deze klaar is.",
+    "explanation": "Elk bestand dat niet is verwijderd telt mee, ook op pagina’s in de prullenbak, omdat het nog in de opslag staat. Voorbeelden maakt eXocortex aan voor grote afbeeldingen; deze staan apart omdat niemand ze heeft geüpload, maar nemen wel ruimte in. Een grote upload die nog in delen onderweg is, telt pas mee als deze klaar is. Een upload die een werkruimte over de limiet zou brengen, wordt geweigerd; wat al is opgeslagen, blijft behouden.",
     "caption": "Opslaggebruik per werkruimte, grootste eerst",
     "workspace": "Werkruimte",
     "files": "Bestanden",
     "previews": "Voorvertoningen",
     "sum": "Totaal",
+    "limit": "Limiet",
+    "noLimit": "Geen",
+    "ownLimit": "eigen, {share} gebruikt",
+    "inheritedLimit": "van de installatie, {share} gebruikt",
+    "editLimit": "Wijzigen",
+    "editLimitFor": "Limiet voor {name} wijzigen",
     "owners": "Eigenaren: {names}",
     "noOwner": "Zonder eigenaar",
     "memory": "Geheugen",
     "archived": "Gearchiveerd",
     "emptyTitle": "Nog geen werkruimtes",
-    "emptyDescription": "Zodra er een werkruimte is, zie je hier hoeveel opslagruimte deze inneemt."
+    "emptyDescription": "Zodra er een werkruimte is, zie je hier hoeveel opslagruimte deze inneemt.",
+    "limitDialog": {
+      "deploymentTitle": "Limiet voor alle werkruimtes",
+      "deploymentDescription": "Geldt voor elke werkruimte en is tevens de bovengrens: een werkruimte kan zichzelf alleen een strengere limiet geven, nooit een ruimere.",
+      "workspaceTitle": "Limiet voor {name}",
+      "workspaceDescription": "Een eigen limiet voor deze werkruimte, hoogstens zo groot als die van de installatie ({inherited}). Zonder eigen limiet geldt die van de installatie.",
+      "none": "geen limiet",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "failed": "De limiet kon niet worden opgeslagen."
+    }
   }
 }
