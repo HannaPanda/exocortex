@@ -34,6 +34,7 @@ import { KnowledgeMapModule } from './knowledge-map/knowledge-map.module';
 import { McpModule } from './mcp/mcp.module';
 import { MeModule } from './me/me.module';
 import { MemoryModule } from './memory/memory.module';
+import { NotionImportsModule } from './notion-imports/notion-imports.module';
 import { PlatformModule } from './platform/platform.module';
 import { ProjectsModule } from './projects/projects.module';
 import { RealtimeModule } from './realtime/realtime.module';
@@ -105,6 +106,7 @@ import { WorkspacesModule } from './workspaces/workspaces.module';
     AutomationsModule,
     ProjectsModule,
     RenderModule,
+    NotionImportsModule,
     ResearchModule,
     SharesModule,
   ],
