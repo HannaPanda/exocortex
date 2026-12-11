@@ -6,6 +6,7 @@ import {
   matchRowPages,
   parseCsv,
   parseNotionDate,
+  parseReferences,
   readNotionTable,
   splitRowPage,
 } from './notion-database';
@@ -73,8 +74,37 @@ describe('inferColumnType', () => {
     expect(inferColumnType(['Eins', 'Zwei', 'Drei']).type).toBe('TEXT');
   });
 
-  it('leaves relations to pages of the export as text', () => {
-    expect(inferColumnType(['Alpha (Alpha%20abc.md)', 'Alpha (Alpha%20abc.md)']).type).toBe('TEXT');
+  it('recognises a relation, and reads its cells as the pages they name', () => {
+    const id = '6e1d8c3b5a7f4e2d9c1b3a5f7e9d2c4b';
+    expect(parseReferences(`Alpha (Projekte%20x/Alpha%20${id}.md), Beta`)).toBeNull();
+    const list = `Alpha (Projekte%20x/Alpha%20${id}.md), Gamma (https://www.notion.so/Gamma-${'b'.repeat(32)})`;
+    expect(parseReferences(list)).toEqual([
+      { title: 'Alpha', target: `Projekte%20x/Alpha%20${id}.md`, notionId: id },
+      {
+        title: 'Gamma',
+        target: `https://www.notion.so/Gamma-${'b'.repeat(32)}`,
+        notionId: 'b'.repeat(32),
+      },
+    ]);
+    expect(inferColumnType([list, '']).type).toBe('RELATION');
+    expect(inferColumnType(['Alpha (Alpha%20abc.md)', 'Alpha (Alpha%20abc.md)']).type).toBe(
+      'RELATION',
+    );
+    expect(inferColumnType(['Rot (warm)', 'Blau (kalt)']).type).toBe('TEXT');
+  });
+
+  it('keeps the titles of a relation whose database stays behind', () => {
+    const column = {
+      index: 1,
+      name: 'Projekt',
+      type: 'TEXT' as const,
+      options: [],
+      includeTime: false,
+      isRange: false,
+      fromReferences: true,
+    };
+    expect(cellValue(column, 'Alpha (a.md), Beta (b.md)', new Map())).toBe('Alpha, Beta');
+    expect(cellValue({ ...column, type: 'RELATION' }, 'Alpha (a.md)', new Map())).toBeUndefined();
   });
 });
 

@@ -181,7 +181,7 @@
     "chooseFile": "ZIP-bestand kiezen",
     "uploading": "Bezig met uploaden: {percent}",
     "uploadFailed": "Het uploaden of klaarzetten van de import is mislukt. Is het een ZIP-bestand uit Notion?",
-    "laterStages": "Pagina’s worden overgenomen met tekst, opmaak en hiërarchie, databases met kolommen en rijen. Bestanden en afbeeldingen staan al in het voorbeeld en volgen in een latere versie.",
+    "laterStages": "Pagina’s worden overgenomen met tekst, opmaak en hiërarchie, databases met kolommen en rijen, bestanden en afbeeldingen als bijlagen bij hun pagina. Verwijzingen tussen pagina’s wijzen daarna naar de nieuwe pagina’s.",
     "recent": "Je Notion-imports",
     "status": {
       "ANALYZING": "Wordt gelezen",
@@ -207,7 +207,7 @@
     "discard": "Verwijderen",
     "start": "Import starten",
     "progressLabel": "Voortgang van import",
-    "progress": "{done} van {planned} overgenomen{failed, plural, =0 {} one {, # fout} other {, # fouten}}{skipped, plural, =0 {} one {, # overgeslagen (bestand)} other {, # overgeslagen (bestanden)}}.",
+    "progress": "{done} van {planned} overgenomen{failed, plural, =0 {} one {, # fout} other {, # fouten}}{skipped, plural, =0 {} one {, # overgeslagen} other {, # overgeslagen}}.",
     "cancelRequested": "Stopt na de huidige pagina …",
     "cancel": "Import annuleren",
     "retry": "Doorgaan",
@@ -223,10 +223,22 @@
       "entry_unsupported_compression": "Dit bestand is versleuteld of gecomprimeerd met een methode die hier niet wordt ondersteund.",
       "entry_unreadable": "Dit bestand kon niet uit het archief worden gelezen.",
       "entry_too_large": "Deze pagina is groter dan een afzonderlijke pagina mag zijn.",
-      "entry_rejected": "De server heeft de pagina geweigerd.",
+      "entry_rejected": "De server heeft dit item geweigerd (bijvoorbeeld door opslaglimiet, bestandsgrootte of bestandstype).",
       "database_failed": "De database van deze rij kon niet worden gemaakt.",
-      "not_supported_yet": "Wordt in een latere versie toegevoegd.",
-      "internal": "Een onverwachte fout."
-    }
+      "not_supported_yet": "Wordt in een latere versie ondersteund (ZIP in ZIP).",
+      "internal": "Een onverwachte fout.",
+      "links_failed": "De pagina is er, maar de verwijzingen en bestanden konden niet worden omgezet.",
+      "page_changed": "De pagina is na de import gewijzigd. De verwijzingen en bestanden blijven als tekst staan, zodat je wijziging behouden blijft."
+    },
+    "notImported": "niet geïmporteerd",
+    "discardTitle": "Import verwerpen?",
+    "discardDescription": "Het voorbeeld en je selectie gaan verloren. Het geüploade ZIP-bestand blijft als bijlage bij de pagina totdat je het verwijdert.",
+    "files": "Bestanden",
+    "filesHint": "Bestanden komen als bijlagen bij hun pagina. Wat je hier uitvinkt, wordt weggelaten; de pagina toont dan alleen de bestandsnaam.",
+    "fileType": "{count, plural, one {# bestand} other {# bestanden}} · {size}",
+    "noExtension": "Zonder extensie",
+    "maxFile": "Grootste bestand in MB (leeg laten: zonder limiet)",
+    "maxFilePlaceholder": "bijv. 50…",
+    "maxFileInvalid": "Voer een getal groter dan nul in, of laat het veld leeg."
   }
 }

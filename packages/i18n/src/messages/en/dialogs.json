@@ -181,7 +181,7 @@
     "chooseFile": "Choose ZIP file",
     "uploading": "Uploading: {percent}",
     "uploadFailed": "Uploading or creating the import didn’t work. Is it a ZIP from Notion?",
-    "laterStages": "Pages arrive with text, formatting, and hierarchy, databases with columns and rows. Files and images are already visible in the preview and will be added in a later version.",
+    "laterStages": "Pages come with text, formatting, and hierarchy, databases with columns and rows, files and images as attachments on their page. Links between pages will then point to the new pages.",
     "recent": "Your Notion imports",
     "status": {
       "ANALYZING": "Reading",
@@ -207,7 +207,7 @@
     "discard": "Discard",
     "start": "Start import",
     "progressLabel": "Import progress",
-    "progress": "{done} of {planned} imported{failed, plural, =0 {} one {, # error} other {, # errors}}{skipped, plural, =0 {} one {, # skipped (files)} other {, # skipped (files)}}.",
+    "progress": "{done} of {planned} imported{failed, plural, =0 {} one {, # error} other {, # errors}}{skipped, plural, =0 {} one {, # skipped} other {, # skipped}}.",
     "cancelRequested": "Stopping after the current page …",
     "cancel": "Cancel import",
     "retry": "Continue",
@@ -223,10 +223,22 @@
       "entry_unsupported_compression": "This file is encrypted or compressed using a method that cannot be read here.",
       "entry_unreadable": "This file could not be read from the archive.",
       "entry_too_large": "This page is larger than a single page is allowed to be.",
-      "entry_rejected": "The server rejected the page.",
+      "entry_rejected": "The server rejected this entry (such as storage limit, file size, or file type).",
       "database_failed": "The database for this row could not be created.",
-      "not_supported_yet": "Will be supported in a later version.",
-      "internal": "An unexpected error."
-    }
+      "not_supported_yet": "Will be supported in a later version (ZIP within ZIP).",
+      "internal": "An unexpected error.",
+      "links_failed": "The page is here, but its links and files couldn’t be updated.",
+      "page_changed": "The page was modified after import. Its links and files remain as text so your changes are preserved."
+    },
+    "notImported": "not imported",
+    "discardTitle": "Discard import?",
+    "discardDescription": "The preview and your selection will be lost. The uploaded ZIP file remains as an attachment on the page until you delete it.",
+    "files": "Files",
+    "filesHint": "Files come as attachments on their page. What you deselect here will be omitted; the page will then only mention the file name.",
+    "fileType": "{count, plural, one {# file} other {# files}} · {size}",
+    "noExtension": "Without extension",
+    "maxFile": "Maximum file size in MB (leave empty: no limit)",
+    "maxFilePlaceholder": "e.g. 50…",
+    "maxFileInvalid": "Please enter a number greater than zero, or leave the field empty."
   }
 }

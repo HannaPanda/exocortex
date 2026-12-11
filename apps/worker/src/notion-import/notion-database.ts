@@ -8,8 +8,10 @@
  * doubt: every non-empty cell a number, a date, `Yes`/`No` or a web address.
  * A column of short, repeating values becomes a select; one whose cells list
  * repeating values separated by `, ` a multi-select. Everything else, people,
- * relations, rollups and formulas included, stays text, because a wrong type
- * would lose what a cell said.
+ * rollups and formulas included, stays text, because a wrong type would
+ * lose what a cell said. A relation (every cell a list of `Title (path)`
+ * naming pages of the export) is recognised since stage 3, and becomes a
+ * relation once both databases exist.
  *
  * Every row also has its own page, `Row <id>.md`, which opens with `# Row`
  * and the row's values as `Name: value` lines. The values come from the CSV;
@@ -20,7 +22,7 @@
  */
 
 export type NotionColumnType =
-  'TEXT' | 'NUMBER' | 'DATE' | 'SELECT' | 'MULTI_SELECT' | 'CHECKBOX' | 'URL';
+  'TEXT' | 'NUMBER' | 'DATE' | 'SELECT' | 'MULTI_SELECT' | 'CHECKBOX' | 'URL' | 'RELATION';
 
 export interface NotionColumn {
   /** Position in the CSV line. */
@@ -34,6 +36,11 @@ export interface NotionColumn {
   includeTime: boolean;
   /** DATE: whether any value is a span (`start → end`). */
   isRange: boolean;
+  /**
+   * TEXT made from a relation whose database is not imported: a cell keeps
+   * the titles it names and loses the paths behind them.
+   */
+  fromReferences?: boolean;
 }
 
 export interface NotionTableRow {
@@ -48,6 +55,8 @@ export interface NotionTable {
   /** Every column except the title. */
   columns: NotionColumn[];
   rows: NotionTableRow[];
+  /** RELATION columns by CSV index: the database entry each points at (stage 3). */
+  relationTargets?: Map<number, string>;
 }
 
 /** A value as the row-values route takes it. */
@@ -136,6 +145,46 @@ const WEB_ADDRESS = /^https?:\/\/\S+$/i;
 /** A relation or a link to a page of the export: `Title (Title%20abc.md)`. */
 const EXPORT_REFERENCE = /\.(?:md|csv)\)|%20/i;
 
+export interface NotionReference {
+  title: string;
+  /** The path or address behind the title, as Notion wrote it. */
+  target: string;
+  /** The 32 hexadecimal digits of the page it names, when the target carries them. */
+  notionId: string | null;
+}
+
+const REFERENCE_ITEM = /(.+?) \(([^()]*)\)(?:, |$)/y;
+const NOTION_ID_IN_TARGET = /([0-9a-f]{32})(?![0-9a-f])/gi;
+
+function isPageTarget(target: string): boolean {
+  let decoded = target;
+  try {
+    decoded = decodeURIComponent(target);
+  } catch {
+    // Left as it is.
+  }
+  return /\.md$/i.test(decoded.replace(/[?#].*$/, '')) || /notion\.so\//i.test(target);
+}
+
+/**
+ * A relation cell, `Alpha (Projekte%20abc/Alpha%20def.md), Beta (…)`, as the
+ * pages it names; `null` when the cell is not entirely such a list.
+ */
+export function parseReferences(value: string): NotionReference[] | null {
+  const references: NotionReference[] = [];
+  REFERENCE_ITEM.lastIndex = 0;
+  while (REFERENCE_ITEM.lastIndex < value.length) {
+    const match = REFERENCE_ITEM.exec(value);
+    if (match === null) return null;
+    const title = (match[1] ?? '').trim();
+    const target = match[2] ?? '';
+    if (title === '' || !isPageTarget(target)) return null;
+    const ids = [...target.matchAll(NOTION_ID_IN_TARGET)].map((id) => (id[1] ?? '').toLowerCase());
+    references.push({ title, target, notionId: ids.at(-1) ?? null });
+  }
+  return references.length === 0 ? null : references;
+}
+
 /** What a column's values say about its type; ambiguous is text. */
 export function inferColumnType(
   cells: readonly string[],
@@ -157,6 +206,9 @@ export function inferColumnType(
     };
   }
   if (values.every((value) => WEB_ADDRESS.test(value))) return { ...text, type: 'URL' };
+  if (values.every((value) => parseReferences(value) !== null)) {
+    return { ...text, type: 'RELATION' };
+  }
   if (values.some((value) => EXPORT_REFERENCE.test(value) || value.includes('\n'))) return text;
 
   if (values.some((value) => value.includes(', '))) {
@@ -331,8 +383,16 @@ export function cellValue(
       });
       return ids.length === 0 ? undefined : [...new Set(ids)];
     }
+    case 'RELATION':
+      // Rows are ids that exist only once both databases do: the second step's.
+      return undefined;
     case 'URL':
+      return value;
     case 'TEXT':
+      if (column.fromReferences === true) {
+        const titles = parseReferences(value)?.map((reference) => reference.title);
+        return titles === undefined ? value : titles.join(', ');
+      }
       return value;
   }
 }

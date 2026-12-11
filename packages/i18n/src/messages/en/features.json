@@ -937,13 +937,14 @@
   },
   "notion-import": {
     "title": "Migrate from Notion",
-    "summary": "Import a Notion export as a whole: upload it, see what’s inside in the preview, deselect subtrees, and get started. Pages arrive under a new page with their title, text, formatting, and hierarchy; databases arrive with their columns and rows.",
+    "summary": "Bring in a Notion export all at once: upload it, see what’s inside in the preview, deselect subtrees and file types, and start. Pages arrive with title, text, formatting, and hierarchy under a new page, databases with their columns and rows, files and images as attachments, and links point to the new pages.",
     "where": "In the page menu (⋯ at the top right) “Import from Notion…”, or Ctrl + K and “Notion”.",
     "details": {
       "p1": "Export in Notion using the “Markdown & CSV” format and upload the ZIP in the dialog, even if it is several gigabytes in size. eXocortex reads the archive directly from memory without extracting it anywhere, and then shows the export tree with the count and size for each branch.",
       "p2": "Whatever you deselect is left out, along with everything beneath it. The import runs in the background; the dialog displays progress and a list of anything that didn’t work. You can cancel it and continue later with “Resume”; pages already imported won’t be duplicated.",
-      "p3": "A database from Notion becomes a database here: numbers, dates, checkboxes, URLs, and select fields with their options are recognized, while everything else (people, relations, formulas) comes in as text. Each row becomes a page with its own text and subpages. Files, images, and links between pages are already shown in the preview and will be added in upcoming versions.",
-      "p4": "Agents and the AI in chat follow the same path: exo_notion_import_create with the uploaded ZIP file, exo_notion_import_entries for the preview, exo_notion_import_start, then exo_notion_import_get for progress, along with _cancel and _retry."
+      "p3": "A database from Notion becomes a database here: numbers, dates, checkboxes, URLs, and selects with their values are recognized, relations become real relations if the linked database is included; everything else (people, formulas) comes in as text. Each row becomes a page with its own text and subpages.",
+      "p4": "Agents and the AI in chat follow the same path: exo_notion_import_create with the uploaded ZIP file, exo_notion_import_entries for the preview, exo_notion_import_start, then exo_notion_import_get for progress, along with _cancel and _retry.",
+      "p5": "Files and images become attachments on their page and appear right where Notion showed them: images as an image, PDFs and other files as a file block. Their text is recognized just like with any upload and is searchable afterwards. You can exclude files before starting by type (such as all videos) or size. Links between imported pages will point to the new pages; a link to something that wasn’t included remains text marked “not imported”."
     }
   },
   "agenten-bilder-ansehen": {

@@ -474,6 +474,7 @@ function startNotionImportWorker(
       prisma: runtime.prisma,
       storage: runtime.storage,
       apiClientFor: runtime.apiClientFor,
+      apiBaseUrl: env.API_URL,
     }),
   });
 }

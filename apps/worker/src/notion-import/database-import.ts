@@ -1,5 +1,6 @@
 import {
   DATABASE_OPTION_COLORS,
+  DATABASE_RELATION_MAX_TARGETS,
   type DatabaseProperty,
   databasePropertyListResponseSchema,
   databasePropertySchema,
@@ -15,6 +16,7 @@ import {
   matchRowPages,
   type NotionColumn,
   type NotionTable,
+  parseReferences,
   readNotionTable,
   type RowPage,
   splitRowPage,
@@ -38,8 +40,12 @@ export interface DatabaseImportIo {
   /** One paced API write (ADR-115). */
   write: <T>(call: () => Promise<T>) => Promise<T>;
   workspaceId: string;
-  /** A file of the archive as text, or null when it is not there. */
-  readText: (path: string) => Promise<string | null>;
+  /**
+   * A file of the archive as text, or null when it is not there. A page
+   * comes made fit for the Markdown import unless `raw` asks for it as
+   * Notion wrote it, links and all.
+   */
+  readText: (path: string, options?: { raw?: boolean }) => Promise<string | null>;
 }
 
 interface BoundColumn {
@@ -133,6 +139,11 @@ async function bindColumns(
   });
   const bound: BoundColumn[] = [];
   for (const column of table.columns) {
+    // A relation's column is made by the second step, once its target exists.
+    if (column.type === 'RELATION') {
+      bound.push({ column, propertyId: null, optionIds: new Map() });
+      continue;
+    }
     const named = properties.filter(
       (property) => property.name.trim().toLowerCase() === column.name.toLowerCase(),
     );
@@ -165,11 +176,20 @@ async function bindColumns(
  */
 export async function loadDatabase(
   io: DatabaseImportIo,
-  input: { tablePath: string; collectionId: string; rowPages: readonly RowPageEntry[] },
+  input: {
+    tablePath: string;
+    collectionId: string;
+    rowPages: readonly RowPageEntry[];
+    /**
+     * The database entry a relation column's pages belong to, when that
+     * database is imported too; otherwise the column stays text.
+     */
+    relationTarget: (notionIds: readonly string[]) => string | null;
+  },
 ): Promise<DatabaseContext> {
   const text = await io.readText(input.tablePath);
   if (text === null) throw new Error('The database table is not in the archive');
-  const table = readNotionTable(text);
+  const table = withRelationTargets(readNotionTable(text), input.relationTarget);
   const columnNames = new Set(table.columns.map((column) => column.name));
   columnNames.add(table.titleName);
   const pages: { key: string; title: string; properties: Map<string, string> }[] = [];
@@ -184,6 +204,37 @@ export async function loadDatabase(
   const { rowOf, unmatched } = matchRowPages(table, pages);
   const columns = await bindColumns(io, input.collectionId, table);
   return { collectionId: input.collectionId, table, columns, columnNames, rowOf, unmatched };
+}
+
+/** The notion ids a relation column names, in all of its cells. */
+export function referencedIds(table: NotionTable, column: NotionColumn): string[] {
+  return table.rows.flatMap((row) =>
+    (parseReferences(row.cells[column.index] ?? '') ?? []).flatMap((reference) =>
+      reference.notionId === null ? [] : [reference.notionId],
+    ),
+  );
+}
+
+/**
+ * A relation column stays one only when the database it points at is
+ * imported as well (ADR-041 keeps a relation inside one workspace, and the
+ * rows it names have to exist); otherwise it is text with the titles.
+ */
+function withRelationTargets(
+  table: NotionTable,
+  relationTarget: (notionIds: readonly string[]) => string | null,
+): NotionTable {
+  const relations = new Map<number, string>();
+  const columns = table.columns.map((column) => {
+    if (column.type !== 'RELATION') return column;
+    const target = relationTarget(referencedIds(table, column));
+    if (target !== null) {
+      relations.set(column.index, target);
+      return column;
+    }
+    return { ...column, type: 'TEXT' as const, fromReferences: true };
+  });
+  return { ...table, columns, relationTargets: relations };
 }
 
 /** The values of one CSV row, for the columns that could be bound. */
@@ -280,4 +331,99 @@ export async function importRow(
     );
   }
   return documentId;
+}
+
+/** The relation columns, found again by name or created with their target now. */
+async function bindRelationColumns(
+  io: DatabaseImportIo,
+  context: DatabaseContext,
+  relationTargets: ReadonlyMap<number, string>,
+  collectionOf: (databaseEntryId: string) => string | null,
+): Promise<{ column: NotionColumn; propertyId: string }[]> {
+  const { properties } = await io.api.request({
+    method: 'GET',
+    path: `/api/documents/${context.collectionId}/properties`,
+    responseSchema: databasePropertyListResponseSchema,
+  });
+  const bound: { column: NotionColumn; propertyId: string }[] = [];
+  for (const column of context.table.columns) {
+    const targetEntry = relationTargets.get(column.index);
+    if (column.type !== 'RELATION' || targetEntry === undefined) continue;
+    const targetCollectionId = collectionOf(targetEntry);
+    if (targetCollectionId === null) continue;
+    const named = properties.filter(
+      (property) => property.name.trim().toLowerCase() === column.name.toLowerCase(),
+    );
+    let propertyId: string | null = null;
+    if (named.length === 0) {
+      const created = await io.write(() =>
+        io.api.request({
+          method: 'POST',
+          path: `/api/documents/${context.collectionId}/properties`,
+          body: {
+            type: 'RELATION',
+            name: column.name,
+            config: { targetCollectionId, allowMultiple: true },
+          },
+          responseSchema: databasePropertySchema,
+        }),
+      );
+      propertyId = created.id;
+    } else if (named.length === 1 && named[0]?.type === 'RELATION') {
+      propertyId = named[0].id;
+    }
+    if (propertyId !== null) bound.push({ column, propertyId });
+  }
+  return bound;
+}
+
+/**
+ * The second step of a database (stage 3): each relation column is created
+ * now that the database it points at exists, and every row that has a page
+ * gets the rows its cell names. A row Notion wrote no page for has no entry
+ * to find it again by, so it keeps an empty relation.
+ */
+export async function linkRelations(
+  io: DatabaseImportIo,
+  context: DatabaseContext,
+  input: {
+    /** The collection a relation's target database entry became. */
+    collectionOf: (databaseEntryId: string) => string | null;
+    /** The row page a Notion page id became. */
+    rowByNotionId: (notionId: string) => string | null;
+    /** The page each row page entry became. */
+    documentOf: (entryId: string) => string | null;
+  },
+): Promise<number> {
+  const relationTargets = context.table.relationTargets ?? new Map<number, string>();
+  if (relationTargets.size === 0) return 0;
+  const bound = await bindRelationColumns(io, context, relationTargets, input.collectionOf);
+  if (bound.length === 0) return 0;
+
+  let written = 0;
+  for (const [entryId, rowIndex] of context.rowOf) {
+    const documentId = input.documentOf(entryId);
+    if (documentId === null) continue;
+    const cells = context.table.rows[rowIndex]?.cells ?? [];
+    const values: DatabaseRowPropertyValue[] = [];
+    for (const { column, propertyId } of bound) {
+      const ids = (parseReferences(cells[column.index] ?? '') ?? []).flatMap((reference) => {
+        const row = reference.notionId === null ? null : input.rowByNotionId(reference.notionId);
+        return row === null ? [] : [row];
+      });
+      const unique = [...new Set(ids)].slice(0, DATABASE_RELATION_MAX_TARGETS);
+      if (unique.length > 0) values.push({ propertyId, value: unique });
+    }
+    if (values.length === 0) continue;
+    await io.write(() =>
+      io.api.request({
+        method: 'PATCH',
+        path: `/api/documents/${documentId}/values`,
+        body: { values },
+        responseSchema: databaseRowSchema,
+      }),
+    );
+    written += 1;
+  }
+  return written;
 }

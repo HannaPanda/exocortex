@@ -181,7 +181,7 @@
     "chooseFile": "Choisir un fichier ZIP",
     "uploading": "Téléversement en cours : {percent}",
     "uploadFailed": "Le téléversement ou la création de l’import a échoué. S’agit-il bien d’un fichier ZIP venant de Notion ?",
-    "laterStages": "Les pages arrivent avec leur texte, leur mise en forme et leur hiérarchie, les bases de données avec leurs colonnes et leurs lignes. Les fichiers et les images apparaissent déjà dans l’aperçu et seront intégrés dans une version ultérieure.",
+    "laterStages": "Les pages sont importées avec leur texte, mise en forme et hiérarchie, les bases de données avec leurs colonnes et lignes, les fichiers et images comme pièces jointes à leur page. Les liens entre les pages pointeront ensuite vers les nouvelles pages.",
     "recent": "Tes imports Notion",
     "status": {
       "ANALYZING": "Lecture en cours",
@@ -207,7 +207,7 @@
     "discard": "Abandonner",
     "start": "Lancer l’import",
     "progressLabel": "Progression de l’import",
-    "progress": "{done} sur {planned} importés{failed, plural, =0 {} one {, # erreur} many {, # erreurs} other {, # erreurs}}{skipped, plural, =0 {} one {, # ignoré (fichiers)} many {, # ignorés (fichiers)} other {, # ignorés (fichiers)}}.",
+    "progress": "{done} sur {planned} importés{failed, plural, =0 {} one {, # erreur} many {, # erreurs} other {, # erreurs}}{skipped, plural, =0 {} one {, # ignoré} many {, # ignorés} other {, # ignorés}}.",
     "cancelRequested": "Arrêt après la page en cours…",
     "cancel": "Annuler l’import",
     "retry": "Reprendre",
@@ -223,10 +223,22 @@
       "entry_unsupported_compression": "Ce fichier est chiffré ou compressé avec une méthode non prise en charge ici.",
       "entry_unreadable": "Impossible de lire ce fichier depuis l’archive.",
       "entry_too_large": "Cette page dépasse la taille maximale autorisée pour une seule page.",
-      "entry_rejected": "Le serveur a refusé la page.",
+      "entry_rejected": "Le serveur a refusé cette entrée (limite de stockage, taille ou type de fichier).",
       "database_failed": "Impossible de créer la base de données de cette ligne.",
-      "not_supported_yet": "Sera pris en charge dans une version ultérieure.",
-      "internal": "Une erreur inattendue est survenue."
-    }
+      "not_supported_yet": "Sera pris en charge dans une version ultérieure (ZIP dans un ZIP).",
+      "internal": "Une erreur inattendue est survenue.",
+      "links_failed": "La page est bien là, mais ses liens et fichiers n’ont pas pu être convertis.",
+      "page_changed": "La page a été modifiée après l’import. Ses liens et fichiers restent sous forme de texte pour préserver tes modifications."
+    },
+    "notImported": "non importé",
+    "discardTitle": "Abandonner l’import ?",
+    "discardDescription": "L’aperçu et ta sélection seront perdus. Le fichier ZIP téléversé restera en pièce jointe sur la page jusqu’à ce que tu le supprimes.",
+    "files": "Fichiers",
+    "filesHint": "Les fichiers sont ajoutés en pièces jointes à leur page. Ce que tu désélectionnes ici sera ignoré ; la page n’affichera alors que le nom du fichier.",
+    "fileType": "{count, plural, one {# fichier} many {# fichiers} other {# fichiers}} · {size}",
+    "noExtension": "Sans extension",
+    "maxFile": "Taille max. de fichier en Mo (laisser vide : sans limite)",
+    "maxFilePlaceholder": "par ex. 50…",
+    "maxFileInvalid": "Saisis un nombre supérieur à zéro ou laisse le champ vide."
   }
 }

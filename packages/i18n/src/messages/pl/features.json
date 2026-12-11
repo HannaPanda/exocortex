@@ -937,13 +937,14 @@
   },
   "notion-import": {
     "title": "Przenoszenie danych z Notion",
-    "summary": "Eksport z Notion możesz zaimportować w całości: prześlij plik, zobacz w podglądzie jego zawartość, odznacz wybrane poddrzewa i zacznij. Strony trafiają pod nową stronę wraz z tytułem, tekstem, formatowaniem i hierarchią, a bazy danych – ze swoimi kolumnami i wierszami.",
+    "summary": "Eksport z Notion przenosisz w całości: prześlij plik, zobacz w podglądzie jego zawartość, odznacz wybrane poddrzewa i typy plików, a następnie uruchom import. Strony trafiają pod nową stronę wraz z tytułem, tekstem, formatowaniem i hierarchią, bazy danych z kolumnami i wierszami, pliki i obrazy jako załączniki, a odnośniki wskazują na nowe strony.",
     "where": "W menu strony (⋯ w prawym górnym rogu) „Importuj z Notion…”, lub przez Strg + K i wpisanie „Notion”.",
     "details": {
       "p1": "Wyeksportuj dane z Notion w formacie „Markdown & CSV” i prześlij plik ZIP w oknie dialogowym, nawet jeśli ma kilka gigabajtów. eXocortex odczytuje archiwum bezpośrednio z pamięci bez rozpakowywania go na dysku, a następnie wyświetla drzewo eksportu z liczbą elementów i rozmiarem poszczególnych gałęzi.",
       "p2": "Odznaczone elementy zostaną pominięte wraz z całą ich zawartością. Import działa w tle; okno dialogowe pokazuje postęp oraz listę niepowodzeń. W każdej chwili możesz go przerwać i wznowić później za pomocą „Kontynuuj” – zaimportowane już strony nie zostaną zduplikowane.",
-      "p3": "Baza danych z Notion staje się tutaj bazą danych: liczby, daty, pola Tak/Nie, adresy internetowe i opcje wyboru wraz ze swoimi wartościami są rozpoznawane, a cała reszta (osoby, powiązania, formuły) trafia jako tekst. Każdy wiersz staje się stroną z własnym tekstem i podstronami. Pliki, obrazy i odnośniki między stronami są już widoczne w podglądzie i zostaną dodane w kolejnych wersjach.",
-      "p4": "Agenci i AI na czacie korzystają z tej samej ścieżki: exo_notion_import_create z przesłanym plikiem ZIP, exo_notion_import_entries do podglądu, exo_notion_import_start, a następnie exo_notion_import_get do sprawdzania postępu, wraz z _cancel i _retry."
+      "p3": "Baza danych z Notion staje się tutaj bazą danych: liczby, daty, pola tak/nie, adresy internetowe i opcje wyboru wraz z wartościami są rozpoznawane, a relacje stają się prawdziwymi powiązaniami, jeśli powiązana baza danych również zostanie zaimportowana; cała reszta (osoby, formuły) trafia jako tekst. Każdy wiersz staje się stroną z własnym tekstem i podstronami.",
+      "p4": "Agenci i AI na czacie korzystają z tej samej ścieżki: exo_notion_import_create z przesłanym plikiem ZIP, exo_notion_import_entries do podglądu, exo_notion_import_start, a następnie exo_notion_import_get do sprawdzania postępu, wraz z _cancel i _retry.",
+      "p5": "Pliki i obrazy stają się załącznikami na swojej stronie i znajdują się w tym samym miejscu, w którym pokazywał je Notion: obrazy jako obraz, a pliki PDF i inne pliki jako blok pliku. Zawarty w nich tekst jest rozpoznawany tak jak przy każdym przesłaniu pliku i można go potem przeszukiwać. Przed rozpoczęciem możesz pominąć pliki według typu (na przykład wszystkie wideo) lub rozmiaru. Linki między przeniesionymi stronami wskazują potem na nowe strony; link do elementu, który nie został zaimportowany, pozostaje tekstem z adnotacją „niezaimportowano”."
     }
   },
   "agenten-bilder-ansehen": {

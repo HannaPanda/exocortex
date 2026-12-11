@@ -8448,6 +8448,14 @@
       "source": "594ca889c4421b84",
       "output": "eb1a70e39274bb76"
     },
+    "dialogs.notionImport.discardDescription": {
+      "source": "85e322fb2334ea7c",
+      "output": "eee78201737432b2"
+    },
+    "dialogs.notionImport.discardTitle": {
+      "source": "15c3a1d3d4e59a82",
+      "output": "e2761ccb9e4e747d"
+    },
     "dialogs.notionImport.error.archive_directory_too_large": {
       "source": "abce39ed8292fe39",
       "output": "400f23c353603b47"
@@ -8465,8 +8473,8 @@
       "output": "53a5f5adf7b7894e"
     },
     "dialogs.notionImport.error.entry_rejected": {
-      "source": "9e10a70c149d17b6",
-      "output": "5a674ad051511b6b"
+      "source": "0828ad241c471b8c",
+      "output": "757a3aef33853546"
     },
     "dialogs.notionImport.error.entry_too_large": {
       "source": "26a68033a5152671",
@@ -8484,9 +8492,17 @@
       "source": "dd75523af3c89758",
       "output": "061deaff40aa520a"
     },
+    "dialogs.notionImport.error.links_failed": {
+      "source": "7255024f05dba496",
+      "output": "61a0ffc28cead1e8"
+    },
     "dialogs.notionImport.error.not_supported_yet": {
-      "source": "49f165bd04b7ab93",
-      "output": "8d6d96d86b03b3f9"
+      "source": "6e77943a2c006d9b",
+      "output": "be19d9b9bcdb60ee"
+    },
+    "dialogs.notionImport.error.page_changed": {
+      "source": "d7505f48f25b0091",
+      "output": "4f8f2d9e1031c07b"
     },
     "dialogs.notionImport.error.source_missing": {
       "source": "dc6357c29902b092",
@@ -8504,25 +8520,57 @@
       "source": "0f644fceb0675f10",
       "output": "07548c2c6511d4d1"
     },
+    "dialogs.notionImport.fileType": {
+      "source": "f90f6c1154b555c3",
+      "output": "299f5bba1de6d713"
+    },
+    "dialogs.notionImport.files": {
+      "source": "09cce161bf4c3e55",
+      "output": "abc7e9892806b047"
+    },
+    "dialogs.notionImport.filesHint": {
+      "source": "8f6376609e25a013",
+      "output": "0c625d7cbc744248"
+    },
     "dialogs.notionImport.laterKind": {
       "source": "bac4b7fc144725bd",
       "output": "91981460b89dff0d"
     },
     "dialogs.notionImport.laterStages": {
-      "source": "75e0f3b632b9e653",
-      "output": "a0213f927c8294a1"
+      "source": "1caff5c27782bf4f",
+      "output": "d61f132361836c51"
+    },
+    "dialogs.notionImport.maxFile": {
+      "source": "7715cf5bbba4eea3",
+      "output": "19c1d521dc545a39"
+    },
+    "dialogs.notionImport.maxFileInvalid": {
+      "source": "09fcb6e2ca665f6a",
+      "output": "38dfd90343dfb2bd"
+    },
+    "dialogs.notionImport.maxFilePlaceholder": {
+      "source": "b6a395c3d9dc1770",
+      "output": "3241b816d27b0f3e"
     },
     "dialogs.notionImport.more": {
       "source": "bc18e3a243bab482",
       "output": "0da2b3674592bf71"
+    },
+    "dialogs.notionImport.noExtension": {
+      "source": "851d2f7b3bc4fd69",
+      "output": "f96f788166708126"
+    },
+    "dialogs.notionImport.notImported": {
+      "source": "b5b967a5ea726113",
+      "output": "8367923c4d050b65"
     },
     "dialogs.notionImport.openRoot": {
       "source": "ffd2eec5d3bba274",
       "output": "80f167b0416f6e9f"
     },
     "dialogs.notionImport.progress": {
-      "source": "ffc63b6012072f11",
-      "output": "716b5f14a04651c4"
+      "source": "1ea21949bce001de",
+      "output": "538d8c3494c23894"
     },
     "dialogs.notionImport.progressLabel": {
       "source": "1f20f1d8002c1141",
@@ -17497,16 +17545,20 @@
       "output": "bc2c4e58a23c18e7"
     },
     "features.notion-import.details.p3": {
-      "source": "32486c5e4021de53",
-      "output": "82d70e956376aa9f"
+      "source": "ea3269a17ff83ab3",
+      "output": "1e99555dc3f2277e"
     },
     "features.notion-import.details.p4": {
       "source": "8534cead43ce00aa",
       "output": "3038cfd02c499ccf"
     },
+    "features.notion-import.details.p5": {
+      "source": "0273378d52dc1685",
+      "output": "4e0e952aa2b1aa5f"
+    },
     "features.notion-import.summary": {
-      "source": "0d2392050a69c11d",
-      "output": "60d5afb41b1d5c11"
+      "source": "d81976bfa2b34b53",
+      "output": "01bbad5ddb75378a"
     },
     "features.notion-import.title": {
       "source": "828e3d05d8244c2e",
@@ -39566,6 +39618,14 @@
       "source": "594ca889c4421b84",
       "output": "1a878a55c594b0f7"
     },
+    "dialogs.notionImport.discardDescription": {
+      "source": "85e322fb2334ea7c",
+      "output": "42b619d9d64cea9b"
+    },
+    "dialogs.notionImport.discardTitle": {
+      "source": "15c3a1d3d4e59a82",
+      "output": "6462474ba5e03e94"
+    },
     "dialogs.notionImport.error.archive_directory_too_large": {
       "source": "abce39ed8292fe39",
       "output": "f7e16c2c97eeccb7"
@@ -39583,8 +39643,8 @@
       "output": "aee0d91147003800"
     },
     "dialogs.notionImport.error.entry_rejected": {
-      "source": "9e10a70c149d17b6",
-      "output": "172bc5646463e83b"
+      "source": "0828ad241c471b8c",
+      "output": "1202df304148f4eb"
     },
     "dialogs.notionImport.error.entry_too_large": {
       "source": "26a68033a5152671",
@@ -39602,9 +39662,17 @@
       "source": "dd75523af3c89758",
       "output": "ab8dca84f97003ef"
     },
+    "dialogs.notionImport.error.links_failed": {
+      "source": "7255024f05dba496",
+      "output": "1d1daf61a05cdbde"
+    },
     "dialogs.notionImport.error.not_supported_yet": {
-      "source": "49f165bd04b7ab93",
-      "output": "161608c973b2db42"
+      "source": "6e77943a2c006d9b",
+      "output": "528a8580fd5b2b26"
+    },
+    "dialogs.notionImport.error.page_changed": {
+      "source": "d7505f48f25b0091",
+      "output": "366d20d284613f7e"
     },
     "dialogs.notionImport.error.source_missing": {
       "source": "dc6357c29902b092",
@@ -39622,25 +39690,57 @@
       "source": "0f644fceb0675f10",
       "output": "7ef4b5d0c8b016b1"
     },
+    "dialogs.notionImport.fileType": {
+      "source": "f90f6c1154b555c3",
+      "output": "5bd09645f4ed0c26"
+    },
+    "dialogs.notionImport.files": {
+      "source": "09cce161bf4c3e55",
+      "output": "f7b3eac1cf97193d"
+    },
+    "dialogs.notionImport.filesHint": {
+      "source": "8f6376609e25a013",
+      "output": "50d01aa396bd43cd"
+    },
     "dialogs.notionImport.laterKind": {
       "source": "bac4b7fc144725bd",
       "output": "b991e799aaafe7d2"
     },
     "dialogs.notionImport.laterStages": {
-      "source": "75e0f3b632b9e653",
-      "output": "bd3c61d4a1d4b5ca"
+      "source": "1caff5c27782bf4f",
+      "output": "658d6637f7fca3ec"
+    },
+    "dialogs.notionImport.maxFile": {
+      "source": "7715cf5bbba4eea3",
+      "output": "8fe15a87df2238e5"
+    },
+    "dialogs.notionImport.maxFileInvalid": {
+      "source": "09fcb6e2ca665f6a",
+      "output": "bc215a5f1c6e81ef"
+    },
+    "dialogs.notionImport.maxFilePlaceholder": {
+      "source": "b6a395c3d9dc1770",
+      "output": "c43c0fd16337ae23"
     },
     "dialogs.notionImport.more": {
       "source": "bc18e3a243bab482",
       "output": "1e2e061355dab822"
+    },
+    "dialogs.notionImport.noExtension": {
+      "source": "851d2f7b3bc4fd69",
+      "output": "3721fbef59fb8fa4"
+    },
+    "dialogs.notionImport.notImported": {
+      "source": "b5b967a5ea726113",
+      "output": "83cafd8acfff830a"
     },
     "dialogs.notionImport.openRoot": {
       "source": "ffd2eec5d3bba274",
       "output": "eca42c340837a186"
     },
     "dialogs.notionImport.progress": {
-      "source": "ffc63b6012072f11",
-      "output": "26c52f75e98372bc"
+      "source": "1ea21949bce001de",
+      "output": "5d74f7ac8aa08ec1"
     },
     "dialogs.notionImport.progressLabel": {
       "source": "1f20f1d8002c1141",
@@ -48615,16 +48715,20 @@
       "output": "fa5569e726497bd7"
     },
     "features.notion-import.details.p3": {
-      "source": "32486c5e4021de53",
-      "output": "a9781b8c5ff7f982"
+      "source": "ea3269a17ff83ab3",
+      "output": "f40e1ec683e5add1"
     },
     "features.notion-import.details.p4": {
       "source": "8534cead43ce00aa",
       "output": "a1d2827071e689ba"
     },
+    "features.notion-import.details.p5": {
+      "source": "0273378d52dc1685",
+      "output": "20d806466280f37a"
+    },
     "features.notion-import.summary": {
-      "source": "0d2392050a69c11d",
-      "output": "23c07e33902e016e"
+      "source": "d81976bfa2b34b53",
+      "output": "0be9dadf1c24ae60"
     },
     "features.notion-import.title": {
       "source": "828e3d05d8244c2e",
@@ -70684,6 +70788,14 @@
       "source": "594ca889c4421b84",
       "output": "f488c800e76284b9"
     },
+    "dialogs.notionImport.discardDescription": {
+      "source": "85e322fb2334ea7c",
+      "output": "71d1e8cd280a6b73"
+    },
+    "dialogs.notionImport.discardTitle": {
+      "source": "15c3a1d3d4e59a82",
+      "output": "d98757bceb0d3f31"
+    },
     "dialogs.notionImport.error.archive_directory_too_large": {
       "source": "abce39ed8292fe39",
       "output": "9c97cf06af2b4535"
@@ -70701,8 +70813,8 @@
       "output": "82b362cc5c09e762"
     },
     "dialogs.notionImport.error.entry_rejected": {
-      "source": "9e10a70c149d17b6",
-      "output": "1b6c1d29c18b338d"
+      "source": "0828ad241c471b8c",
+      "output": "1096053b4bbb3bfc"
     },
     "dialogs.notionImport.error.entry_too_large": {
       "source": "26a68033a5152671",
@@ -70720,9 +70832,17 @@
       "source": "dd75523af3c89758",
       "output": "12505c08fd18ad1b"
     },
+    "dialogs.notionImport.error.links_failed": {
+      "source": "7255024f05dba496",
+      "output": "a2a963a005b1ca66"
+    },
     "dialogs.notionImport.error.not_supported_yet": {
-      "source": "49f165bd04b7ab93",
-      "output": "461dab48a37adb65"
+      "source": "6e77943a2c006d9b",
+      "output": "fabb8392fb12b1f7"
+    },
+    "dialogs.notionImport.error.page_changed": {
+      "source": "d7505f48f25b0091",
+      "output": "4eb3aecd73737821"
     },
     "dialogs.notionImport.error.source_missing": {
       "source": "dc6357c29902b092",
@@ -70740,25 +70860,57 @@
       "source": "0f644fceb0675f10",
       "output": "c688d0b8ff247645"
     },
+    "dialogs.notionImport.fileType": {
+      "source": "f90f6c1154b555c3",
+      "output": "732092247b7d3335"
+    },
+    "dialogs.notionImport.files": {
+      "source": "09cce161bf4c3e55",
+      "output": "c7c15a8a6469a3b8"
+    },
+    "dialogs.notionImport.filesHint": {
+      "source": "8f6376609e25a013",
+      "output": "2ef0b66da391bef6"
+    },
     "dialogs.notionImport.laterKind": {
       "source": "bac4b7fc144725bd",
       "output": "5dc6d86e649ffb6b"
     },
     "dialogs.notionImport.laterStages": {
-      "source": "75e0f3b632b9e653",
-      "output": "2b6bcf2f8bfbc911"
+      "source": "1caff5c27782bf4f",
+      "output": "2245b549738b8c08"
+    },
+    "dialogs.notionImport.maxFile": {
+      "source": "7715cf5bbba4eea3",
+      "output": "7cc92809c0d5fb5b"
+    },
+    "dialogs.notionImport.maxFileInvalid": {
+      "source": "09fcb6e2ca665f6a",
+      "output": "2bfd288a3180fb49"
+    },
+    "dialogs.notionImport.maxFilePlaceholder": {
+      "source": "b6a395c3d9dc1770",
+      "output": "42c481e297bea6e4"
     },
     "dialogs.notionImport.more": {
       "source": "bc18e3a243bab482",
       "output": "cdd4203e1ba4f5fe"
+    },
+    "dialogs.notionImport.noExtension": {
+      "source": "851d2f7b3bc4fd69",
+      "output": "e637993d95e67893"
+    },
+    "dialogs.notionImport.notImported": {
+      "source": "b5b967a5ea726113",
+      "output": "1504c0b136cfb571"
     },
     "dialogs.notionImport.openRoot": {
       "source": "ffd2eec5d3bba274",
       "output": "817e0882863d804d"
     },
     "dialogs.notionImport.progress": {
-      "source": "ffc63b6012072f11",
-      "output": "157bafe3055ae725"
+      "source": "1ea21949bce001de",
+      "output": "969aa4e959662833"
     },
     "dialogs.notionImport.progressLabel": {
       "source": "1f20f1d8002c1141",
@@ -79733,16 +79885,20 @@
       "output": "2b1e044ebed60cf6"
     },
     "features.notion-import.details.p3": {
-      "source": "32486c5e4021de53",
-      "output": "3b47dff95ef627ed"
+      "source": "ea3269a17ff83ab3",
+      "output": "acf7db4892c3b157"
     },
     "features.notion-import.details.p4": {
       "source": "8534cead43ce00aa",
       "output": "6978e6d6709cdbdb"
     },
+    "features.notion-import.details.p5": {
+      "source": "0273378d52dc1685",
+      "output": "fdf23896fa7ec4a5"
+    },
     "features.notion-import.summary": {
-      "source": "0d2392050a69c11d",
-      "output": "88a9e62906842515"
+      "source": "d81976bfa2b34b53",
+      "output": "8a86d8a17de3031f"
     },
     "features.notion-import.title": {
       "source": "828e3d05d8244c2e",
@@ -101802,6 +101958,14 @@
       "source": "594ca889c4421b84",
       "output": "8386702d2ee29b76"
     },
+    "dialogs.notionImport.discardDescription": {
+      "source": "85e322fb2334ea7c",
+      "output": "dfd3bd28c25bd645"
+    },
+    "dialogs.notionImport.discardTitle": {
+      "source": "15c3a1d3d4e59a82",
+      "output": "8a8f3c08beebf1fc"
+    },
     "dialogs.notionImport.error.archive_directory_too_large": {
       "source": "abce39ed8292fe39",
       "output": "71ea3ac36e795de9"
@@ -101819,8 +101983,8 @@
       "output": "b36e0fa4f7e7f0ef"
     },
     "dialogs.notionImport.error.entry_rejected": {
-      "source": "9e10a70c149d17b6",
-      "output": "836166425044c85c"
+      "source": "0828ad241c471b8c",
+      "output": "b6cb8720af74df15"
     },
     "dialogs.notionImport.error.entry_too_large": {
       "source": "26a68033a5152671",
@@ -101838,9 +102002,17 @@
       "source": "dd75523af3c89758",
       "output": "75fef49cd94959a6"
     },
+    "dialogs.notionImport.error.links_failed": {
+      "source": "7255024f05dba496",
+      "output": "9afa818839eaad12"
+    },
     "dialogs.notionImport.error.not_supported_yet": {
-      "source": "49f165bd04b7ab93",
-      "output": "d7179c41b5c9c075"
+      "source": "6e77943a2c006d9b",
+      "output": "3e7927b67d3934a1"
+    },
+    "dialogs.notionImport.error.page_changed": {
+      "source": "d7505f48f25b0091",
+      "output": "1efedb15c722694b"
     },
     "dialogs.notionImport.error.source_missing": {
       "source": "dc6357c29902b092",
@@ -101858,25 +102030,57 @@
       "source": "0f644fceb0675f10",
       "output": "e8784a0877e9be70"
     },
+    "dialogs.notionImport.fileType": {
+      "source": "f90f6c1154b555c3",
+      "output": "d84e3223ffa14653"
+    },
+    "dialogs.notionImport.files": {
+      "source": "09cce161bf4c3e55",
+      "output": "50009ce1da4d15e1"
+    },
+    "dialogs.notionImport.filesHint": {
+      "source": "8f6376609e25a013",
+      "output": "ae62f1af5359c1a0"
+    },
     "dialogs.notionImport.laterKind": {
       "source": "bac4b7fc144725bd",
       "output": "133c6009542af0d0"
     },
     "dialogs.notionImport.laterStages": {
-      "source": "75e0f3b632b9e653",
-      "output": "e7c7249da163df19"
+      "source": "1caff5c27782bf4f",
+      "output": "09173387c058a225"
+    },
+    "dialogs.notionImport.maxFile": {
+      "source": "7715cf5bbba4eea3",
+      "output": "152332d10c0bfb9e"
+    },
+    "dialogs.notionImport.maxFileInvalid": {
+      "source": "09fcb6e2ca665f6a",
+      "output": "7b148e28740dc64a"
+    },
+    "dialogs.notionImport.maxFilePlaceholder": {
+      "source": "b6a395c3d9dc1770",
+      "output": "385c797cae96a476"
     },
     "dialogs.notionImport.more": {
       "source": "bc18e3a243bab482",
       "output": "8dc2a97181490b27"
+    },
+    "dialogs.notionImport.noExtension": {
+      "source": "851d2f7b3bc4fd69",
+      "output": "da872c13ca4452d5"
+    },
+    "dialogs.notionImport.notImported": {
+      "source": "b5b967a5ea726113",
+      "output": "d5a96a3dba97e5ea"
     },
     "dialogs.notionImport.openRoot": {
       "source": "ffd2eec5d3bba274",
       "output": "3a7d2b179f2cb0d5"
     },
     "dialogs.notionImport.progress": {
-      "source": "ffc63b6012072f11",
-      "output": "f7b813357ef591b7"
+      "source": "1ea21949bce001de",
+      "output": "97e0d91e44175efc"
     },
     "dialogs.notionImport.progressLabel": {
       "source": "1f20f1d8002c1141",
@@ -110851,16 +111055,20 @@
       "output": "deb4246451a39b7f"
     },
     "features.notion-import.details.p3": {
-      "source": "32486c5e4021de53",
-      "output": "3b28dcfacef850f7"
+      "source": "ea3269a17ff83ab3",
+      "output": "6b3cbb5cdba11f8e"
     },
     "features.notion-import.details.p4": {
       "source": "8534cead43ce00aa",
       "output": "1205304ca18e45ad"
     },
+    "features.notion-import.details.p5": {
+      "source": "0273378d52dc1685",
+      "output": "47154f733d02318a"
+    },
     "features.notion-import.summary": {
-      "source": "0d2392050a69c11d",
-      "output": "fb9042157b48c4c9"
+      "source": "d81976bfa2b34b53",
+      "output": "ac5c86234d7a25b4"
     },
     "features.notion-import.title": {
       "source": "828e3d05d8244c2e",
@@ -132920,6 +133128,14 @@
       "source": "594ca889c4421b84",
       "output": "d6c44c3e95df5008"
     },
+    "dialogs.notionImport.discardDescription": {
+      "source": "85e322fb2334ea7c",
+      "output": "0adc53cdab6931a0"
+    },
+    "dialogs.notionImport.discardTitle": {
+      "source": "15c3a1d3d4e59a82",
+      "output": "e1b1e6fdd98a9a11"
+    },
     "dialogs.notionImport.error.archive_directory_too_large": {
       "source": "abce39ed8292fe39",
       "output": "e35cdd3efe038e6c"
@@ -132937,8 +133153,8 @@
       "output": "430cb41e35626218"
     },
     "dialogs.notionImport.error.entry_rejected": {
-      "source": "9e10a70c149d17b6",
-      "output": "1f637ee7e2ce84e5"
+      "source": "0828ad241c471b8c",
+      "output": "f9810c753b6c682a"
     },
     "dialogs.notionImport.error.entry_too_large": {
       "source": "26a68033a5152671",
@@ -132956,9 +133172,17 @@
       "source": "dd75523af3c89758",
       "output": "e0e81df4ac405547"
     },
+    "dialogs.notionImport.error.links_failed": {
+      "source": "7255024f05dba496",
+      "output": "a4f25be8e1459e74"
+    },
     "dialogs.notionImport.error.not_supported_yet": {
-      "source": "49f165bd04b7ab93",
-      "output": "9d3004d38e6aba2b"
+      "source": "6e77943a2c006d9b",
+      "output": "5c004af2ab76735e"
+    },
+    "dialogs.notionImport.error.page_changed": {
+      "source": "d7505f48f25b0091",
+      "output": "0779952daed76499"
     },
     "dialogs.notionImport.error.source_missing": {
       "source": "dc6357c29902b092",
@@ -132976,25 +133200,57 @@
       "source": "0f644fceb0675f10",
       "output": "0c764697904ebf98"
     },
+    "dialogs.notionImport.fileType": {
+      "source": "f90f6c1154b555c3",
+      "output": "c5801aaf4c82a743"
+    },
+    "dialogs.notionImport.files": {
+      "source": "09cce161bf4c3e55",
+      "output": "6067a9a877375a28"
+    },
+    "dialogs.notionImport.filesHint": {
+      "source": "8f6376609e25a013",
+      "output": "b38bce9b8cac5c33"
+    },
     "dialogs.notionImport.laterKind": {
       "source": "bac4b7fc144725bd",
       "output": "c04fef32d608f7c3"
     },
     "dialogs.notionImport.laterStages": {
-      "source": "75e0f3b632b9e653",
-      "output": "825cd2f3eb37c439"
+      "source": "1caff5c27782bf4f",
+      "output": "0e2478468579c8c8"
+    },
+    "dialogs.notionImport.maxFile": {
+      "source": "7715cf5bbba4eea3",
+      "output": "28fc58c2df447538"
+    },
+    "dialogs.notionImport.maxFileInvalid": {
+      "source": "09fcb6e2ca665f6a",
+      "output": "27798fc314537ed7"
+    },
+    "dialogs.notionImport.maxFilePlaceholder": {
+      "source": "b6a395c3d9dc1770",
+      "output": "39697f5d544c009a"
     },
     "dialogs.notionImport.more": {
       "source": "bc18e3a243bab482",
       "output": "ed460666729c7d9b"
+    },
+    "dialogs.notionImport.noExtension": {
+      "source": "851d2f7b3bc4fd69",
+      "output": "b6b7aa7d127d6792"
+    },
+    "dialogs.notionImport.notImported": {
+      "source": "b5b967a5ea726113",
+      "output": "5029947fb6fafd9e"
     },
     "dialogs.notionImport.openRoot": {
       "source": "ffd2eec5d3bba274",
       "output": "22f1f0f39326f8b1"
     },
     "dialogs.notionImport.progress": {
-      "source": "ffc63b6012072f11",
-      "output": "e19588b80f43fd7e"
+      "source": "1ea21949bce001de",
+      "output": "0d6092bf6861b046"
     },
     "dialogs.notionImport.progressLabel": {
       "source": "1f20f1d8002c1141",
@@ -141969,16 +142225,20 @@
       "output": "7b17dd7ec24b561c"
     },
     "features.notion-import.details.p3": {
-      "source": "32486c5e4021de53",
-      "output": "08155c2efc887e51"
+      "source": "ea3269a17ff83ab3",
+      "output": "9acaeb7f5c4ea2d2"
     },
     "features.notion-import.details.p4": {
       "source": "8534cead43ce00aa",
       "output": "fa3eba08e60831c4"
     },
+    "features.notion-import.details.p5": {
+      "source": "0273378d52dc1685",
+      "output": "0888c8382c49436b"
+    },
     "features.notion-import.summary": {
-      "source": "0d2392050a69c11d",
-      "output": "cfbeb3ede0a47b9e"
+      "source": "d81976bfa2b34b53",
+      "output": "2af46376bbc63fa9"
     },
     "features.notion-import.title": {
       "source": "828e3d05d8244c2e",
@@ -164038,6 +164298,14 @@
       "source": "594ca889c4421b84",
       "output": "593aac22e40f4b95"
     },
+    "dialogs.notionImport.discardDescription": {
+      "source": "85e322fb2334ea7c",
+      "output": "9d70221369462c68"
+    },
+    "dialogs.notionImport.discardTitle": {
+      "source": "15c3a1d3d4e59a82",
+      "output": "55e6a17d596f6071"
+    },
     "dialogs.notionImport.error.archive_directory_too_large": {
       "source": "abce39ed8292fe39",
       "output": "a6516553264821bd"
@@ -164055,8 +164323,8 @@
       "output": "f9a322b7097b0806"
     },
     "dialogs.notionImport.error.entry_rejected": {
-      "source": "9e10a70c149d17b6",
-      "output": "71cf849c927b2338"
+      "source": "0828ad241c471b8c",
+      "output": "f96aed171888f95b"
     },
     "dialogs.notionImport.error.entry_too_large": {
       "source": "26a68033a5152671",
@@ -164074,9 +164342,17 @@
       "source": "dd75523af3c89758",
       "output": "7d8e7296d732b5fd"
     },
+    "dialogs.notionImport.error.links_failed": {
+      "source": "7255024f05dba496",
+      "output": "5ddb8ca350ccb0cb"
+    },
     "dialogs.notionImport.error.not_supported_yet": {
-      "source": "49f165bd04b7ab93",
-      "output": "31cd5c038ecf0c8b"
+      "source": "6e77943a2c006d9b",
+      "output": "540220fdf4d9e6a5"
+    },
+    "dialogs.notionImport.error.page_changed": {
+      "source": "d7505f48f25b0091",
+      "output": "7946238e61738fc3"
     },
     "dialogs.notionImport.error.source_missing": {
       "source": "dc6357c29902b092",
@@ -164094,25 +164370,57 @@
       "source": "0f644fceb0675f10",
       "output": "709103bfce5bdefc"
     },
+    "dialogs.notionImport.fileType": {
+      "source": "f90f6c1154b555c3",
+      "output": "8f89dee42181d763"
+    },
+    "dialogs.notionImport.files": {
+      "source": "09cce161bf4c3e55",
+      "output": "98175ca9c90f16d1"
+    },
+    "dialogs.notionImport.filesHint": {
+      "source": "8f6376609e25a013",
+      "output": "c2f77a60f1437ace"
+    },
     "dialogs.notionImport.laterKind": {
       "source": "bac4b7fc144725bd",
       "output": "55ad9c8551039015"
     },
     "dialogs.notionImport.laterStages": {
-      "source": "75e0f3b632b9e653",
-      "output": "e1b3753a95982ff5"
+      "source": "1caff5c27782bf4f",
+      "output": "49542ac9cd8efe17"
+    },
+    "dialogs.notionImport.maxFile": {
+      "source": "7715cf5bbba4eea3",
+      "output": "1fe8fea19a1396a4"
+    },
+    "dialogs.notionImport.maxFileInvalid": {
+      "source": "09fcb6e2ca665f6a",
+      "output": "f36bd1c30e140fa3"
+    },
+    "dialogs.notionImport.maxFilePlaceholder": {
+      "source": "b6a395c3d9dc1770",
+      "output": "5a0985075b6c5b00"
     },
     "dialogs.notionImport.more": {
       "source": "bc18e3a243bab482",
       "output": "1c4430e7293655ad"
+    },
+    "dialogs.notionImport.noExtension": {
+      "source": "851d2f7b3bc4fd69",
+      "output": "37796d8f0f11f9c8"
+    },
+    "dialogs.notionImport.notImported": {
+      "source": "b5b967a5ea726113",
+      "output": "7d202eb722698434"
     },
     "dialogs.notionImport.openRoot": {
       "source": "ffd2eec5d3bba274",
       "output": "03b23156604ebaf0"
     },
     "dialogs.notionImport.progress": {
-      "source": "ffc63b6012072f11",
-      "output": "55f060425a1fad32"
+      "source": "1ea21949bce001de",
+      "output": "517bd6009bf806d7"
     },
     "dialogs.notionImport.progressLabel": {
       "source": "1f20f1d8002c1141",
@@ -173087,16 +173395,20 @@
       "output": "e52fb20e294e6a98"
     },
     "features.notion-import.details.p3": {
-      "source": "32486c5e4021de53",
-      "output": "a161d42994f5e93e"
+      "source": "ea3269a17ff83ab3",
+      "output": "be08b9ceee87c869"
     },
     "features.notion-import.details.p4": {
       "source": "8534cead43ce00aa",
       "output": "4e0a58b4fc5380d0"
     },
+    "features.notion-import.details.p5": {
+      "source": "0273378d52dc1685",
+      "output": "cad8f142a871c412"
+    },
     "features.notion-import.summary": {
-      "source": "0d2392050a69c11d",
-      "output": "85e839f109c9ed6d"
+      "source": "d81976bfa2b34b53",
+      "output": "b9bea1521de01d22"
     },
     "features.notion-import.title": {
       "source": "828e3d05d8244c2e",
@@ -195156,6 +195468,14 @@
       "source": "594ca889c4421b84",
       "output": "1a878a55c594b0f7"
     },
+    "dialogs.notionImport.discardDescription": {
+      "source": "85e322fb2334ea7c",
+      "output": "2fb75323dd783b4d"
+    },
+    "dialogs.notionImport.discardTitle": {
+      "source": "15c3a1d3d4e59a82",
+      "output": "ae9e7e9300431be4"
+    },
     "dialogs.notionImport.error.archive_directory_too_large": {
       "source": "abce39ed8292fe39",
       "output": "f6397e316754e848"
@@ -195173,8 +195493,8 @@
       "output": "26571088f746f8b0"
     },
     "dialogs.notionImport.error.entry_rejected": {
-      "source": "9e10a70c149d17b6",
-      "output": "8b840ed4a636e9ec"
+      "source": "0828ad241c471b8c",
+      "output": "3756653fe6ecc425"
     },
     "dialogs.notionImport.error.entry_too_large": {
       "source": "26a68033a5152671",
@@ -195192,9 +195512,17 @@
       "source": "dd75523af3c89758",
       "output": "609313655f4a19a4"
     },
+    "dialogs.notionImport.error.links_failed": {
+      "source": "7255024f05dba496",
+      "output": "9bde910a96a4e89b"
+    },
     "dialogs.notionImport.error.not_supported_yet": {
-      "source": "49f165bd04b7ab93",
-      "output": "2d229009153b0064"
+      "source": "6e77943a2c006d9b",
+      "output": "70e8dbb6f7aea328"
+    },
+    "dialogs.notionImport.error.page_changed": {
+      "source": "d7505f48f25b0091",
+      "output": "48a28c22583be812"
     },
     "dialogs.notionImport.error.source_missing": {
       "source": "dc6357c29902b092",
@@ -195212,25 +195540,57 @@
       "source": "0f644fceb0675f10",
       "output": "e095e6d5592b06d0"
     },
+    "dialogs.notionImport.fileType": {
+      "source": "f90f6c1154b555c3",
+      "output": "a3d6ddca447210a3"
+    },
+    "dialogs.notionImport.files": {
+      "source": "09cce161bf4c3e55",
+      "output": "c11445cb4fe129bf"
+    },
+    "dialogs.notionImport.filesHint": {
+      "source": "8f6376609e25a013",
+      "output": "458b68fbfee68744"
+    },
     "dialogs.notionImport.laterKind": {
       "source": "bac4b7fc144725bd",
       "output": "9cb69614c42c39c7"
     },
     "dialogs.notionImport.laterStages": {
-      "source": "75e0f3b632b9e653",
-      "output": "c80522d006d92bf1"
+      "source": "1caff5c27782bf4f",
+      "output": "50b7abb192691507"
+    },
+    "dialogs.notionImport.maxFile": {
+      "source": "7715cf5bbba4eea3",
+      "output": "e016526cd406a1d9"
+    },
+    "dialogs.notionImport.maxFileInvalid": {
+      "source": "09fcb6e2ca665f6a",
+      "output": "9e892009ba83581c"
+    },
+    "dialogs.notionImport.maxFilePlaceholder": {
+      "source": "b6a395c3d9dc1770",
+      "output": "625a3b837a9a3431"
     },
     "dialogs.notionImport.more": {
       "source": "bc18e3a243bab482",
       "output": "7e4b49ae45deecb8"
+    },
+    "dialogs.notionImport.noExtension": {
+      "source": "851d2f7b3bc4fd69",
+      "output": "10f8444c506c6d8b"
+    },
+    "dialogs.notionImport.notImported": {
+      "source": "b5b967a5ea726113",
+      "output": "5505f60c6634fda6"
     },
     "dialogs.notionImport.openRoot": {
       "source": "ffd2eec5d3bba274",
       "output": "eca42c340837a186"
     },
     "dialogs.notionImport.progress": {
-      "source": "ffc63b6012072f11",
-      "output": "f8eff17e6c3e7374"
+      "source": "1ea21949bce001de",
+      "output": "c33504e734a4401e"
     },
     "dialogs.notionImport.progressLabel": {
       "source": "1f20f1d8002c1141",
@@ -204205,16 +204565,20 @@
       "output": "6cc79aa7188b1d75"
     },
     "features.notion-import.details.p3": {
-      "source": "32486c5e4021de53",
-      "output": "6ad6d3cb177021f2"
+      "source": "ea3269a17ff83ab3",
+      "output": "8eef243183926bdd"
     },
     "features.notion-import.details.p4": {
       "source": "8534cead43ce00aa",
       "output": "ce02e54ebe1977e7"
     },
+    "features.notion-import.details.p5": {
+      "source": "0273378d52dc1685",
+      "output": "fd9a60a59554922a"
+    },
     "features.notion-import.summary": {
-      "source": "0d2392050a69c11d",
-      "output": "03d63a1c086a0851"
+      "source": "d81976bfa2b34b53",
+      "output": "d4fec29eb3f0cea8"
     },
     "features.notion-import.title": {
       "source": "828e3d05d8244c2e",

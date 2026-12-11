@@ -181,7 +181,7 @@
     "chooseFile": "Seleccionar archivo ZIP",
     "uploading": "Subiendo: {percent}",
     "uploadFailed": "No se pudo subir o iniciar la importación. ¿Es un ZIP de Notion?",
-    "laterStages": "Las páginas se importan con texto, formato y jerarquía; las bases de datos, con columnas y filas. Los archivos e imágenes ya se ven en la vista previa y se incorporarán en una versión posterior.",
+    "laterStages": "Las páginas conservan el texto, el formato y la jerarquía; las bases de datos, las columnas y filas; y los archivos e imágenes se añaden como adjuntos a su página. Los enlaces entre páginas apuntarán después a las nuevas páginas.",
     "recent": "Tus importaciones de Notion",
     "status": {
       "ANALYZING": "Leyendo",
@@ -207,7 +207,7 @@
     "discard": "Descartar",
     "start": "Iniciar importación",
     "progressLabel": "Progreso de la importación",
-    "progress": "{done} de {planned} transferidos{failed, plural, =0 {} one {, # error} many {, # errores} other {, # errores}}{skipped, plural, =0 {} one {, # omitido (archivos)} many {, # omitidos (archivos)} other {, # omitidos (archivos)}}.",
+    "progress": "{done} de {planned} importados{failed, plural, =0 {} one {, # error} many {, # errores} other {, # errores}}{skipped, plural, =0 {} one {, # omitido} many {, # omitidos} other {, # omitidos}}.",
     "cancelRequested": "Se detendrá tras la página actual…",
     "cancel": "Cancelar importación",
     "retry": "Continuar",
@@ -223,10 +223,22 @@
       "entry_unsupported_compression": "Este archivo está cifrado o comprimido con un método no compatible aquí.",
       "entry_unreadable": "No se ha podido leer este archivo del archivo comprimido.",
       "entry_too_large": "Esta página supera el tamaño máximo permitido para una sola página.",
-      "entry_rejected": "El servidor ha rechazado la página.",
+      "entry_rejected": "El servidor ha rechazado esta entrada (posiblemente por límite de almacenamiento, tamaño o tipo de archivo).",
       "database_failed": "No se ha podido crear la base de datos de esta fila.",
-      "not_supported_yet": "Se incorporará en una versión posterior.",
-      "internal": "Un error inesperado."
-    }
+      "not_supported_yet": "Se admitirá en una versión posterior (ZIP dentro de ZIP).",
+      "internal": "Un error inesperado.",
+      "links_failed": "La página se ha importado, pero no se han podido actualizar sus enlaces ni sus archivos.",
+      "page_changed": "La página se modificó tras la importación. Sus enlaces y archivos se conservan como texto para no perder tus cambios."
+    },
+    "notImported": "no importado",
+    "discardTitle": "¿Descartar la importación?",
+    "discardDescription": "Se perderán la vista previa y tu selección. El archivo ZIP subido permanecerá como adjunto en la página hasta que lo elimines.",
+    "files": "Archivos",
+    "filesHint": "Los archivos se incorporan como adjuntos a su página. Lo que desmarques aquí no se importará; la página solo mostrará el nombre del archivo.",
+    "fileType": "{count, plural, one {# archivo} many {# archivos} other {# archivos}} · {size}",
+    "noExtension": "Sin extensión",
+    "maxFile": "Tamaño máximo de archivo en MB (dejar vacío: sin límite)",
+    "maxFilePlaceholder": "p. ej. 50…",
+    "maxFileInvalid": "Introduce un número mayor que cero o deja el campo vacío."
   }
 }

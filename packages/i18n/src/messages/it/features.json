@@ -937,13 +937,14 @@
   },
   "notion-import": {
     "title": "Migrare da Notion",
-    "summary": "Importi un’esportazione di Notion tutta intera: carichi, vedi nell’anteprima cosa contiene, deselezioni i rami secondari e avvii. Le pagine arrivano con titolo, testo, formattazione e gerarchia sotto una nuova pagina, i database con le loro colonne e righe.",
+    "summary": "Importa un’esportazione di Notion tutta intera: caricala, visualizza nell’anteprima cosa contiene, deseleziona sottoalberi e tipi di file, e avvia. Le pagine arrivano con titolo, testo, formattazione e gerarchia sotto una nuova pagina, i database con le loro colonne e righe, i file e le immagini come allegati, e i riferimenti puntano alle nuove pagine.",
     "where": "Nel menu della pagina (⋯ in alto a destra) «Importa da Notion…», oppure Ctrl + K e «Notion».",
     "details": {
       "p1": "Esporta da Notion nel formato «Markdown & CSV» e carica il file ZIP nella finestra di dialogo, anche se è grande diversi gigabyte. eXocortex legge l’archivio direttamente dalla memoria, senza scompattarlo da nessuna parte, e mostra poi l’albero dell’esportazione con numero e dimensioni per ogni ramo.",
       "p2": "Ciò che deselezioni viene escluso insieme a tutto ciò che contiene. L’importazione viene eseguita in background; la finestra mostra l’avanzamento e un elenco degli elementi non riusciti. Puoi interromperla e riprenderla più tardi con «Continua»: le pagine già importate non verranno create due volte.",
-      "p3": "Un database di Notion qui diventa un database: numeri, date, campi sì/no, indirizzi web e selezioni con i relativi valori vengono riconosciuti, tutto il resto (persone, collegamenti, formule) arriva come testo. Ogni riga diventa una pagina con il proprio testo e le proprie sottopagine. File, immagini e rimandi tra le pagine compaiono già nell’anteprima e arriveranno con le prossime versioni.",
-      "p4": "Gli agenti e l’IA nella chat seguono la stessa procedura: exo_notion_import_create con il file ZIP caricato, exo_notion_import_entries per l’anteprima, exo_notion_import_start, poi exo_notion_import_get per l’avanzamento, oltre a _cancel e _retry."
+      "p3": "Un database di Notion diventa qui un database: numeri, date, campi sì/no, indirizzi web e selezioni con i loro valori vengono riconosciuti, le relazioni diventano collegamenti veri e propri se il database collegato viene incluso; tutto il resto (persone, formule) arriva come testo. Ogni riga diventa una pagina con il proprio testo e le proprie sottopagine.",
+      "p4": "Gli agenti e l’IA nella chat seguono la stessa procedura: exo_notion_import_create con il file ZIP caricato, exo_notion_import_entries per l’anteprima, exo_notion_import_start, poi exo_notion_import_get per l’avanzamento, oltre a _cancel e _retry.",
+      "p5": "File e immagini diventano allegati della rispettiva pagina e si trovano dove Notion li mostrava: le immagini come immagine, i PDF e gli altri file come blocco file. Il loro testo viene riconosciuto come per qualsiasi caricamento ed è quindi ricercabile. Puoi escludere file per tipo (ad esempio tutti i video) o per dimensione prima di iniziare. I link tra le pagine importate puntano poi alle nuove pagine; un link verso qualcosa che non è stato incluso rimane testo con l’indicazione „non importato“."
     }
   },
   "agenten-bilder-ansehen": {

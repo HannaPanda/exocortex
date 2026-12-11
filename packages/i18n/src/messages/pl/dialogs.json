@@ -181,7 +181,7 @@
     "chooseFile": "Wybierz plik ZIP",
     "uploading": "Przesyłanie: {percent}",
     "uploadFailed": "Nie udało się przesłać pliku ani utworzyć importu. Czy to na pewno plik ZIP z Notion?",
-    "laterStages": "Strony są importowane z tekstem, formatowaniem i hierarchią, a bazy danych z kolumnami i wierszami. Pliki i obrazy są już widoczne w podglądzie i zostaną dodane w późniejszej wersji.",
+    "laterStages": "Strony są importowane z tekstem, formatowaniem i hierarchią, bazy danych z kolumnami i wierszami, a pliki i obrazy jako załączniki do swoich stron. Odnośniki między stronami będą wskazywać na nowe strony.",
     "recent": "Twoje importy z Notion",
     "status": {
       "ANALYZING": "Odczytywanie",
@@ -207,7 +207,7 @@
     "discard": "Odrzuć",
     "start": "Rozpocznij import",
     "progressLabel": "Postęp importu",
-    "progress": "Zaimportowano {done} z {planned}{failed, plural, =0 {} one {, # błąd} few {, # błędy} many {, # błędów} other {, # błędu}}{skipped, plural, =0 {} one {, # pominięty (pliki)} few {, # pominięte (pliki)} many {, # pominiętych (pliki)} other {, # pominiętego (pliki)}}.",
+    "progress": "Zaimportowano {done} z {planned}{failed, plural, =0 {} one {, # błąd} few {, # błędy} many {, # błędów} other {, # błędu}}{skipped, plural, =0 {} one {, # pominięty} few {, # pominięte} many {, # pominiętych} other {, # pominiętych}}.",
     "cancelRequested": "Zatrzymywanie po bieżącej stronie…",
     "cancel": "Anuluj import",
     "retry": "Kontynuuj",
@@ -223,10 +223,22 @@
       "entry_unsupported_compression": "Ten plik jest zaszyfrowany lub skompresowany metodą, która nie jest tutaj obsługiwana.",
       "entry_unreadable": "Nie udało się odczytać tego pliku z archiwum.",
       "entry_too_large": "Ta strona jest większa niż dopuszczalny rozmiar pojedynczej strony.",
-      "entry_rejected": "Serwer odrzucił tę stronę.",
+      "entry_rejected": "Serwer odrzucił ten wpis (np. limit pamięci, rozmiar pliku lub typ pliku).",
       "database_failed": "Nie udało się utworzyć bazy danych dla tego wiersza.",
-      "not_supported_yet": "Będzie obsługiwane w nowszej wersji.",
-      "internal": "Nieoczekiwany błąd."
-    }
+      "not_supported_yet": "Będzie obsługiwane w nowszej wersji (ZIP w ZIP).",
+      "internal": "Nieoczekiwany błąd.",
+      "links_failed": "Strona istnieje, ale nie udało się zaktualizować jej odnośników i plików.",
+      "page_changed": "Strona została zmieniona po imporcie. Jej odnośniki i pliki pozostają jako tekst, aby zachować twoje zmiany."
+    },
+    "notImported": "niezaimportowane",
+    "discardTitle": "Odrzucić import?",
+    "discardDescription": "Podgląd i twój wybór zostaną utracone. Przesłany plik ZIP pozostanie jako załącznik do strony, dopóki go nie usuniesz.",
+    "files": "Pliki",
+    "filesHint": "Pliki trafią jako załączniki do swojej strony. To, co tu odznaczysz, zostanie pominięte; strona zachowa wtedy tylko nazwę pliku.",
+    "fileType": "{count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}} · {size}",
+    "noExtension": "Bez rozszerzenia",
+    "maxFile": "Maksymalny rozmiar pliku w MB (pozostaw puste: bez limitu)",
+    "maxFilePlaceholder": "np. 50…",
+    "maxFileInvalid": "Wpisz liczbę większą od zera lub pozostaw to pole puste."
   }
 }

@@ -181,7 +181,7 @@
     "chooseFile": "ZIP-Datei wählen",
     "uploading": "Wird hochgeladen: {percent}",
     "uploadFailed": "Das Hochladen oder Anlegen des Imports hat nicht geklappt. Ist es ein ZIP aus Notion?",
-    "laterStages": "Seiten kommen mit Text, Formatierung und Hierarchie, Datenbanken mit Spalten und Zeilen. Dateien und Bilder stehen schon in der Vorschau und kommen mit einer späteren Version dazu.",
+    "laterStages": "Seiten kommen mit Text, Formatierung und Hierarchie, Datenbanken mit Spalten und Zeilen, Dateien und Bilder als Anhänge an ihrer Seite. Verweise zwischen den Seiten zeigen danach auf die neuen Seiten.",
     "recent": "Deine Notion-Importe",
     "status": {
       "ANALYZING": "Wird gelesen",
@@ -207,7 +207,7 @@
     "discard": "Verwerfen",
     "start": "Import starten",
     "progressLabel": "Fortschritt des Imports",
-    "progress": "{done} von {planned} übernommen{failed, plural, =0 {} one {, # Fehler} other {, # Fehler}}{skipped, plural, =0 {} other {, # übersprungen (Dateien)}}.",
+    "progress": "{done} von {planned} übernommen{failed, plural, =0 {} one {, # Fehler} other {, # Fehler}}{skipped, plural, =0 {} other {, # übersprungen}}.",
     "cancelRequested": "Hält nach der aktuellen Seite an …",
     "cancel": "Import abbrechen",
     "retry": "Weitermachen",
@@ -223,10 +223,22 @@
       "entry_unsupported_compression": "Diese Datei ist verschlüsselt oder mit einem Verfahren gepackt, das hier nicht gelesen wird.",
       "entry_unreadable": "Diese Datei ließ sich aus dem Archiv nicht lesen.",
       "entry_too_large": "Diese Seite ist größer, als eine einzelne Seite sein darf.",
-      "entry_rejected": "Der Server hat die Seite abgelehnt.",
+      "entry_rejected": "Der Server hat diesen Eintrag abgelehnt (etwa Speichergrenze, Dateigröße oder Dateityp).",
       "database_failed": "Die Datenbank dieser Zeile ließ sich nicht anlegen.",
-      "not_supported_yet": "Wird in einer späteren Version übernommen.",
-      "internal": "Ein unerwarteter Fehler."
-    }
+      "not_supported_yet": "Wird in einer späteren Version übernommen (ZIP im ZIP).",
+      "internal": "Ein unerwarteter Fehler.",
+      "links_failed": "Die Seite ist da, aber ihre Verweise und Dateien ließen sich nicht umstellen.",
+      "page_changed": "Die Seite wurde nach dem Import geändert. Ihre Verweise und Dateien bleiben als Text, damit deine Änderung erhalten bleibt."
+    },
+    "notImported": "nicht importiert",
+    "discardTitle": "Import verwerfen?",
+    "discardDescription": "Die Vorschau und deine Auswahl gehen verloren. Die hochgeladene ZIP-Datei bleibt als Anhang an der Seite, bis du sie löschst.",
+    "files": "Dateien",
+    "filesHint": "Dateien kommen als Anhänge an ihre Seite. Was du hier abwählst, bleibt weg; die Seite nennt dann nur den Dateinamen.",
+    "fileType": "{count, plural, one {# Datei} other {# Dateien}} · {size}",
+    "noExtension": "Ohne Endung",
+    "maxFile": "Größte Datei in MB (leer lassen: ohne Grenze)",
+    "maxFilePlaceholder": "z. B. 50…",
+    "maxFileInvalid": "Bitte eine Zahl größer als null eingeben, oder das Feld leer lassen."
   }
 }

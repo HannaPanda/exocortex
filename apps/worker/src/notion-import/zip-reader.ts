@@ -1,4 +1,5 @@
-import { crc32, inflateRawSync } from 'node:zlib';
+import { Readable } from 'node:stream';
+import { crc32, createInflateRaw, inflateRawSync } from 'node:zlib';
 
 /**
  * A ZIP reader that never holds the archive (issue #390, ADR-115).
@@ -264,4 +265,68 @@ export function bufferZipSource(buffer: Buffer): ZipSource {
     size: buffer.length,
     read: (start, length) => Promise.resolve(buffer.subarray(start, start + length)),
   };
+}
+
+/** Where an entry's compressed bytes start: behind its local header. */
+async function entryDataStart(source: ZipSource, entry: ZipEntry): Promise<number> {
+  const header = await source.read(entry.localHeaderOffset, LOCAL_HEADER_SIZE);
+  if (header.length < LOCAL_HEADER_SIZE || header.readUInt32LE(0) !== LOCAL_SIGNATURE) {
+    throw new ZipError('corrupt', 'The local header is missing');
+  }
+  return (
+    entry.localHeaderOffset + LOCAL_HEADER_SIZE + header.readUInt16LE(26) + header.readUInt16LE(28)
+  );
+}
+
+/**
+ * The uncompressed bytes of one entry as a stream of chunks, for a file too
+ * large to hold (issue #390, stage 3): the compressed bytes are read by
+ * ranges of `rangeBytes`, inflated as they arrive, and checked against the
+ * entry's size and checksum at the end. What is held at any moment is one
+ * range and what the inflater has not handed on yet.
+ */
+export async function* streamZipEntry(
+  source: ZipSource,
+  entry: ZipEntry,
+  options: { rangeBytes: number },
+): AsyncGenerator<Buffer> {
+  if (entry.encrypted || (entry.method !== 0 && entry.method !== 8)) {
+    throw new ZipError('unsupported_compression', `Compression method ${String(entry.method)}`);
+  }
+  const start = await entryDataStart(source, entry);
+  if (start + entry.compressedSize > source.size) {
+    throw new ZipError('corrupt', 'The entry runs past the archive');
+  }
+  async function* compressed(): AsyncGenerator<Buffer> {
+    for (let offset = 0; offset < entry.compressedSize; offset += options.rangeBytes) {
+      const length = Math.min(options.rangeBytes, entry.compressedSize - offset);
+      const chunk = await source.read(start + offset, length);
+      if (chunk.length < length) throw new ZipError('corrupt', 'The entry is cut short');
+      yield chunk;
+    }
+  }
+  const chunks: AsyncIterable<Buffer> =
+    entry.method === 0 ? compressed() : Readable.from(compressed()).pipe(createInflateRaw());
+
+  let checksum = 0;
+  let size = 0;
+  try {
+    for await (const chunk of chunks) {
+      const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk as Uint8Array);
+      size += buffer.length;
+      if (size > entry.uncompressedSize) {
+        throw new ZipError('corrupt', 'The entry inflates beyond its size');
+      }
+      checksum = crc32(buffer, checksum);
+      yield buffer;
+    }
+  } catch (error) {
+    // zlib's own errors carry a `Z_…` code; a failed range read is the storage's and passes on.
+    const code = error instanceof Error && 'code' in error ? String(error.code) : '';
+    if (code.startsWith('Z_')) throw new ZipError('corrupt', 'The entry does not inflate');
+    throw error;
+  }
+  if (size !== entry.uncompressedSize || checksum !== entry.crc32) {
+    throw new ZipError('corrupt', 'The entry does not match its checksum');
+  }
 }

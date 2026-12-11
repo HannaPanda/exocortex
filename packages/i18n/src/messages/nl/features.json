@@ -937,13 +937,14 @@
   },
   "notion-import": {
     "title": "Overstappen vanuit Notion",
-    "summary": "Een Notion-export haal je in zijn geheel binnen: uploaden, in het voorbeeld zien wat erin zit, deelstructuren deselecteren en starten. Pagina’s komen met titel, tekst, opmaak en hiërarchie onder een nieuwe pagina terecht, databases met hun kolommen en rijen.",
+    "summary": "Een Notion-export haal je in zijn geheel binnen: uploaden, in het voorbeeld bekijken wat erin zit, deelbomen en bestandstypen deselecteren en starten. Pagina’s komen met titel, tekst, opmaak en hiërarchie onder een nieuwe pagina terecht, databases met hun kolommen en rijen, bestanden en afbeeldingen als bijlagen, en verwijzingen wijzen naar de nieuwe pagina’s.",
     "where": "In het paginamenu (⋯ rechtsboven) „Importeren uit Notion …”, of Strg + K en „Notion”.",
     "details": {
       "p1": "Exporteer in Notion in het formaat „Markdown & CSV” en upload de zip in het dialoogvenster, zelfs als deze meerdere gigabytes groot is. eXocortex leest het archief direct vanuit het geheugen zonder het ergens uit te pakken, en toont vervolgens de boomstructuur van de export met aantal en grootte per tak.",
       "p2": "Wat je deselecteert, blijft samen met alles eronder achterwege. De import draait op de achtergrond; het dialoogvenster toont de voortgang en een lijst van wat er niet is gelukt. Je kunt de import afbreken en later met „Doorgaan” hervatten; pagina’s die al zijn overgezet, worden daarbij niet dubbel aangemaakt.",
-      "p3": "Een database uit Notion wordt hier een database: getallen, datums, ja/nee-velden, webadressen en selecties met hun waarden worden herkend, al het overige (personen, koppelingen, formules) komt als tekst binnen. Elke rij wordt een pagina met een eigen tekst en subpagina’s. Bestanden, afbeeldingen en verwijzingen tussen pagina’s staan al in het voorbeeld en worden in volgende versies toegevoegd.",
-      "p4": "Agents en de AI in de chat volgen dezelfde weg: exo_notion_import_create met het geüploade zip-bestand, exo_notion_import_entries voor het voorbeeld, exo_notion_import_start, vervolgens exo_notion_import_get voor de voortgang, plus _cancel en _retry."
+      "p3": "Een database uit Notion wordt hier een database: getallen, datums, ja/nee-velden, webadressen en keuzes met hun waarden worden herkend, koppelingen worden echte koppelingen als de gekoppelde database meekomt; al het overige (personen, formules) komt mee als tekst. Elke rij wordt een pagina met zijn eigen tekst en subpagina’s.",
+      "p4": "Agents en de AI in de chat volgen dezelfde weg: exo_notion_import_create met het geüploade zip-bestand, exo_notion_import_entries voor het voorbeeld, exo_notion_import_start, vervolgens exo_notion_import_get voor de voortgang, plus _cancel en _retry.",
+      "p5": "Bestanden en afbeeldingen worden bijlagen bij hun pagina en staan daar waar Notion ze toonde: afbeeldingen als afbeelding, pdf’s en andere bestanden als bestandsblok. Hun tekst wordt net als bij elke upload herkend en is daarna doorzoekbaar. Op type (zoals alle video’s) of grootte kun je bestanden vóór het starten weglaten. Links tussen de overgenomen pagina’s wijzen daarna naar de nieuwe pagina’s; een link naar iets wat niet is meegekomen, blijft tekst met de opmerking „niet geïmporteerd“."
     }
   },
   "agenten-bilder-ansehen": {

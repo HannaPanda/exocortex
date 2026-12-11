@@ -2,7 +2,6 @@ import { randomUUID } from 'node:crypto';
 
 import {
   documentSummarySchema,
-  markdownImportResponseSchema,
   type NotionImportErrorCode,
   type QUEUE_NAMES,
 } from '@exocortex/contracts';
@@ -12,25 +11,30 @@ import { type ExocortexApiClient, ExocortexApiError } from '@exocortex/mcp-tools
 import { type JobContext } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
+import { type DatabaseImportIo } from '../notion-import/database-import';
 import {
-  createCollection,
-  createRowsWithoutPages,
-  type DatabaseContext,
-  type DatabaseImportIo,
-  fullTablePath,
-  importRow,
-  loadDatabase,
-} from '../notion-import/database-import';
+  databaseSteps,
+  FIRST_STEPS,
+  type FirstStep,
+  importEntry,
+  relationTargetFinder,
+} from '../notion-import/entry-steps';
+import { type FileImportIo, importFile } from '../notion-import/file-import';
+import { linkStep } from '../notion-import/link-step';
+import { buildExportTree, type ExportNode, subtreeTotals } from '../notion-import/notion-export';
 import {
-  buildExportTree,
-  type ExportNode,
-  leadingHeading,
-  normalizeNotionMarkdown,
-  subtreeTotals,
-} from '../notion-import/notion-export';
+  cancelGuard,
+  describeFailure,
+  EntryMissing,
+  INSERT_BATCH,
+  MAX_TITLE,
+  readArchiveText,
+  RUN_ENTRY_SELECT,
+  type RunEntry,
+  treeOrder,
+} from '../notion-import/run-support';
 import {
   readZipDirectory,
-  readZipEntry,
   type ZipEntry,
   ZipError,
   type ZipSource,
@@ -41,18 +45,38 @@ export interface NotionImportDependencies {
   storage: ObjectStorage;
   /** The API as the person who started the import; null without a service-token secret. */
   apiClientFor: ((userId: string) => ExocortexApiClient) | null;
+  /** The API on loopback, for the part addresses of a large file (stage 3). */
+  apiBaseUrl: string;
   /** Waits between two API writes; a test passes a no-op. */
   sleep?: (milliseconds: number) => Promise<void>;
+  fetch?: typeof fetch;
+}
+
+/**
+ * A service token lives five minutes (`SERVICE_TOKEN_TTL_SECONDS`) and an
+ * import runs for hours, so the client is minted again well before the
+ * token it carries expires.
+ */
+const CLIENT_MAX_AGE_MS = 60_000;
+
+function refreshingClient(make: () => ExocortexApiClient): ExocortexApiClient {
+  let client = make();
+  let madeAt = Date.now();
+  const current = (): ExocortexApiClient => {
+    if (Date.now() - madeAt > CLIENT_MAX_AGE_MS) {
+      client = make();
+      madeAt = Date.now();
+    }
+    return client;
+  };
+  return {
+    request: (input) => current().request(input),
+    upload: (input) => current().upload(input),
+  };
 }
 
 /** The archive's directory is held in memory; 64 MiB is about 400 000 files. */
 const MAX_DIRECTORY_BYTES = 64 * 1024 * 1024;
-/** What one page may inflate to; the Markdown import takes two million characters. */
-const MAX_PAGE_BYTES = 6 * 1024 * 1024;
-/** What a database's CSV may inflate to; it is parsed in memory as a whole. */
-const MAX_TABLE_BYTES = 32 * 1024 * 1024;
-const MAX_MARKDOWN_CHARS = 2_000_000;
-const INSERT_BATCH = 1_000;
 /**
  * The API allows 300 requests a minute from one address, and the worker
  * shares loopback with every AI run's tool calls. 400 ms between two writes
@@ -61,10 +85,6 @@ const INSERT_BATCH = 1_000;
 const WRITE_SPACING_MS = 400;
 const RATE_LIMIT_PAUSE_MS = 20_000;
 const RATE_LIMIT_ATTEMPTS = 5;
-/** How often a run re-reads whether somebody asked it to stop. */
-const CANCEL_CHECK_MS = 2_000;
-const MAX_TITLE = 300;
-const MAX_ERROR_DETAIL = 500;
 
 const defaultSleep = (milliseconds: number): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, milliseconds));
@@ -226,6 +246,7 @@ async function analyze(
     where: { id: importId, status: 'ANALYZING' },
     data: {
       status: 'READY',
+      fileTypes: fileTypesOf(rows),
       analyzedAt: new Date(),
       totalPages: count('PAGE'),
       totalDatabases: count('DATABASE'),
@@ -240,35 +261,89 @@ async function analyze(
   logger.info('Notion export analysed', { entries: rows.length, totalBytes });
 }
 
-interface RunEntry {
-  id: string;
-  parentId: string | null;
-  position: number;
-  kind: ExportNode['kind'];
-  path: string;
-  title: string;
-  status: string;
-  documentId: string | null;
+/** The files by extension, most bytes first, for the filter at the start (stage 3). */
+export function fileTypesOf(
+  rows: readonly Pick<EntryRow, 'kind' | 'path' | 'byteSize'>[],
+): { extension: string; count: number; bytes: number }[] {
+  const types = new Map<string, { extension: string; count: number; bytes: number }>();
+  for (const row of rows) {
+    if (row.kind !== 'FILE') continue;
+    const extension = (/\.([^./]+)$/.exec(row.path)?.[1] ?? '').toLowerCase().slice(0, 16);
+    const type = types.get(extension) ?? { extension, count: 0, bytes: 0 };
+    type.count += 1;
+    type.bytes += row.byteSize;
+    types.set(extension, type);
+  }
+  return [...types.values()].sort((a, b) => b.bytes - a.bytes || b.count - a.count);
 }
 
-/** The entries in the order a reader meets them: each parent before its children. */
-function treeOrder(entries: readonly RunEntry[]): RunEntry[] {
-  const children = new Map<string | null, RunEntry[]>();
-  for (const entry of entries) {
-    const list = children.get(entry.parentId) ?? [];
-    list.push(entry);
-    children.set(entry.parentId, list);
+/** One write through the API, paced, and patient with the rate limit. */
+function pacedWriter(
+  sleep: (milliseconds: number) => Promise<void>,
+): <T>(call: () => Promise<T>) => Promise<T> {
+  return async <T>(call: () => Promise<T>): Promise<T> => {
+    for (let attempt = 1; ; attempt += 1) {
+      await sleep(WRITE_SPACING_MS);
+      try {
+        return await call();
+      } catch (error) {
+        const limited = error instanceof ExocortexApiError && error.status === 429;
+        if (!limited || attempt >= RATE_LIMIT_ATTEMPTS) throw error;
+        await sleep(RATE_LIMIT_PAUSE_MS);
+      }
+    }
+  };
+}
+
+/** The import's own page under the target, created once and remembered. */
+async function ensureRoot(
+  prisma: PrismaClient,
+  current: {
+    id: string;
+    workspaceId: string;
+    rootDocumentId: string | null;
+    rootTitle: string | null;
+    targetDocumentId: string | null;
+  },
+  api: ExocortexApiClient,
+  write: <T>(call: () => Promise<T>) => Promise<T>,
+): Promise<string> {
+  if (current.rootDocumentId !== null) return current.rootDocumentId;
+  try {
+    const root = await write(() =>
+      api.request({
+        method: 'POST',
+        path: `/api/workspaces/${current.workspaceId}/documents`,
+        body: {
+          title: (current.rootTitle ?? 'Notion-Import').slice(0, MAX_TITLE),
+          parentId: current.targetDocumentId,
+        },
+        responseSchema: documentSummarySchema,
+      }),
+    );
+    await prisma.notionImport.update({
+      where: { id: current.id },
+      data: { rootDocumentId: root.id },
+    });
+    return root.id;
+  } catch (error) {
+    if (error instanceof ExocortexApiError) throw new ImportStop('target_unavailable');
+    throw error;
   }
-  for (const list of children.values()) list.sort((a, b) => a.position - b.position);
-  const ordered: RunEntry[] = [];
-  const stack = [...(children.get(null) ?? [])].reverse();
-  while (stack.length > 0) {
-    const entry = stack.pop();
-    if (entry === undefined) break;
-    ordered.push(entry);
-    stack.push(...[...(children.get(entry.id) ?? [])].reverse());
-  }
-  return ordered;
+}
+
+/**
+ * The page's revision once imported, which its second step must still find
+ * (stage 3). A database's second step writes no page text: any stamp says
+ * that it is owed.
+ */
+async function stampOf(prisma: PrismaClient, entry: RunEntry, documentId: string): Promise<Date> {
+  if (entry.kind === 'DATABASE') return new Date();
+  const content = await prisma.documentContent.findUnique({
+    where: { documentId },
+    select: { yjsUpdatedAt: true },
+  });
+  return content?.yjsUpdatedAt ?? new Date(0);
 }
 
 function isAccessRefusal(error: unknown): boolean {
@@ -285,8 +360,9 @@ async function run(
   const current = await prisma.notionImport.findUnique({ where: { id: importId } });
   // RUNNING as well: a stalled job redelivered after the worker died goes on.
   if (current === null || (current.status !== 'QUEUED' && current.status !== 'RUNNING')) return;
-  if (dependencies.apiClientFor === null) throw new ImportStop('internal');
-  const api = dependencies.apiClientFor(current.createdById);
+  const { apiClientFor } = dependencies;
+  if (apiClientFor === null) throw new ImportStop('internal');
+  const api = refreshingClient(() => apiClientFor(current.createdById));
 
   await prisma.notionImport.update({
     where: { id: importId },
@@ -296,59 +372,12 @@ async function run(
   const source = await openSource(dependencies, current.sourceAttachmentId);
   const byPath = new Map((await readDirectory(source)).map((entry) => [entry.name, entry]));
 
-  /** One write through the API, paced, and patient with the rate limit. */
-  const write = async <T>(call: () => Promise<T>): Promise<T> => {
-    for (let attempt = 1; ; attempt += 1) {
-      await sleep(WRITE_SPACING_MS);
-      try {
-        return await call();
-      } catch (error) {
-        const limited = error instanceof ExocortexApiError && error.status === 429;
-        if (!limited || attempt >= RATE_LIMIT_ATTEMPTS) throw error;
-        await sleep(RATE_LIMIT_PAUSE_MS);
-      }
-    }
-  };
+  const write = pacedWriter(sleep);
 
-  let rootId = current.rootDocumentId;
-  if (rootId === null) {
-    try {
-      const root = await write(() =>
-        api.request({
-          method: 'POST',
-          path: `/api/workspaces/${current.workspaceId}/documents`,
-          body: {
-            title: (current.rootTitle ?? 'Notion-Import').slice(0, MAX_TITLE),
-            parentId: current.targetDocumentId,
-          },
-          responseSchema: documentSummarySchema,
-        }),
-      );
-      rootId = root.id;
-      await prisma.notionImport.update({
-        where: { id: importId },
-        data: { rootDocumentId: rootId },
-      });
-    } catch (error) {
-      if (error instanceof ExocortexApiError) throw new ImportStop('target_unavailable');
-      throw error;
-    }
-  }
+  const rootId = await ensureRoot(prisma, current, api, write);
 
   const entries = treeOrder(
-    await prisma.notionImportEntry.findMany({
-      where: { importId },
-      select: {
-        id: true,
-        parentId: true,
-        position: true,
-        kind: true,
-        path: true,
-        title: true,
-        status: true,
-        documentId: true,
-      },
-    }),
+    await prisma.notionImportEntry.findMany({ where: { importId }, select: RUN_ENTRY_SELECT }),
   );
   const documentOf = new Map<string, string | null>(
     entries.map((entry) => [entry.id, entry.documentId]),
@@ -371,30 +400,75 @@ async function run(
     await prisma.notionImportEntry.update({ where: { id: entryId }, data: { documentId } });
   };
   const entryById = new Map(entries.map((entry) => [entry.id, entry]));
-  const { importDatabase, importDatabaseRow } = databaseSteps({
-    io: {
-      api,
-      write,
-      workspaceId: current.workspaceId,
-      readText: (path) => readArchiveText(source, byPath.get(path)),
-    },
+  const relationTarget = relationTargetFinder(entries);
+  const databaseIo: DatabaseImportIo = {
+    api,
+    write,
+    workspaceId: current.workspaceId,
+    readText: (path, options) => readArchiveText(source, byPath.get(path), options),
+  };
+  const { importDatabase, importDatabaseRow, relationsOwed } = databaseSteps({
+    io: databaseIo,
     entries,
     hasPath: (path) => byPath.has(path),
     documentOf,
     placeUnder,
     recordPage,
+    relationTarget,
   });
+  const fileIo: FileImportIo = {
+    api,
+    write,
+    workspaceId: current.workspaceId,
+    apiBaseUrl: dependencies.apiBaseUrl,
+    fetch: dependencies.fetch,
+  };
+  /** Whether a page has files under it, which its second step shows. */
+  const hasFiles = (entry: RunEntry): boolean =>
+    entries.some(
+      (child) =>
+        child.parentId === entry.id && child.kind === 'FILE' && child.status !== 'EXCLUDED',
+    );
 
-  /** Which step an entry takes: a database, one of its rows, or a page or folder. */
-  const importAny = async (entry: RunEntry): Promise<{ documentId: string; step: string }> => {
+  /** Which step an entry takes: a database, one of its rows, a file, or a page or folder. */
+  const importAny = async (entry: RunEntry): Promise<FirstStep> => {
+    const done = entry.steps.find((step) => FIRST_STEPS.has(step));
+    // A retry of an entry whose second step failed: what it became is there.
+    if (done !== undefined && entry.documentId !== null) {
+      return {
+        documentId: entry.documentId,
+        attachmentId: entry.attachmentId,
+        step: null,
+        owesLinks: entry.contentStamp !== null,
+      };
+    }
     const parent = entry.parentId === null ? undefined : entryById.get(entry.parentId);
     if (entry.kind === 'DATABASE') {
-      return { documentId: await importDatabase(entry), step: 'database' };
+      const documentId = await importDatabase(entry);
+      return { documentId, attachmentId: null, step: 'database', owesLinks: relationsOwed(entry) };
+    }
+    if (entry.kind === 'FILE') {
+      const zipEntry = byPath.get(entry.path);
+      if (zipEntry === undefined) throw new EntryMissing();
+      const documentId = placeUnder(entry);
+      const file = await importFile(fileIo, {
+        source,
+        zipEntry,
+        filename: entry.title,
+        documentId,
+      });
+      return { documentId, attachmentId: file.attachmentId, step: 'file', owesLinks: false };
     }
     if (entry.kind === 'PAGE' && parent?.kind === 'DATABASE') {
-      return { documentId: await importDatabaseRow(entry, parent), step: 'row' };
+      const row = await importDatabaseRow(entry, parent);
+      return {
+        documentId: row.documentId,
+        attachmentId: null,
+        step: 'row',
+        owesLinks: row.references || hasFiles(entry),
+      };
     }
-    const documentId = await importEntry({
+    const page = await importEntry({
       entry,
       parentId: placeUnder(entry),
       workspaceId: current.workspaceId,
@@ -403,41 +477,39 @@ async function run(
       source,
       zipEntry: byPath.get(entry.path),
     });
-    return { documentId, step: 'page' };
+    return {
+      documentId: page.documentId,
+      attachmentId: null,
+      step: 'page',
+      owesLinks: page.references || hasFiles(entry),
+    };
   };
 
-  let lastCancelCheck = Date.now();
+  const stop = cancelGuard(prisma, importId, logger);
   let refusals = 0;
   for (const entry of entries) {
     if (entry.status !== 'PENDING') continue;
-    if (Date.now() - lastCancelCheck > CANCEL_CHECK_MS) {
-      lastCancelCheck = Date.now();
-      const state = await prisma.notionImport.findUnique({
-        where: { id: importId },
-        select: { cancelRequestedAt: true },
-      });
-      if (state === null) return;
-      if (state.cancelRequestedAt !== null) {
-        await prisma.notionImport.update({
-          where: { id: importId },
-          data: { status: 'CANCELLED', finishedAt: new Date() },
-        });
-        logger.info('Notion import cancelled');
-        return;
-      }
-    }
+    if (await stop()) return;
 
     try {
-      const { documentId, step } = await importAny(entry);
+      const { documentId, attachmentId, step, owesLinks } = await importAny(entry);
       documentOf.set(entry.id, documentId);
       refusals = 0;
+      const contentStamp =
+        step === null
+          ? entry.contentStamp
+          : owesLinks
+            ? await stampOf(prisma, entry, documentId)
+            : null;
       await prisma.$transaction([
         prisma.notionImportEntry.update({
           where: { id: entry.id },
           data: {
             status: 'IMPORTED',
             documentId,
-            steps: { push: step },
+            attachmentId,
+            contentStamp,
+            ...(step === null ? {} : { steps: { push: step } }),
             errorCode: null,
             errorDetail: null,
           },
@@ -468,153 +540,24 @@ async function run(
     }
   }
 
+  const stopped = await linkStep({
+    prisma,
+    importId,
+    workspaceId: current.workspaceId,
+    userId: current.createdById,
+    api,
+    write,
+    source,
+    byPath,
+    databaseIo,
+    relationTarget,
+    logger,
+  });
+  if (stopped) return;
+
   await prisma.notionImport.update({
     where: { id: importId },
     data: { status: 'COMPLETED', finishedAt: new Date() },
   });
   logger.info('Notion import finished');
-}
-
-/** A file of the archive as text: a CSV as it is, a page made fit for the Markdown import. */
-async function readArchiveText(
-  source: ZipSource,
-  zipEntry: ZipEntry | undefined,
-): Promise<string | null> {
-  if (zipEntry === undefined) return null;
-  const csv = zipEntry.name.toLowerCase().endsWith('.csv');
-  const bytes = await readZipEntry(source, zipEntry, {
-    maxBytes: csv ? MAX_TABLE_BYTES : MAX_PAGE_BYTES,
-  });
-  return csv ? bytes.toString('utf8') : normalizeNotionMarkdown(bytes.toString('utf8'));
-}
-
-/**
- * The two steps of a database (issue #390, stage 2), over the run's state.
- * A database's context (its table, columns and which row each page is) is
- * built once per run, by whichever comes first: the database itself, or one
- * of its rows that a retry reopened.
- */
-function databaseSteps(input: {
-  io: DatabaseImportIo;
-  entries: readonly RunEntry[];
-  hasPath: (path: string) => boolean;
-  documentOf: ReadonlyMap<string, string | null>;
-  placeUnder: (entry: RunEntry) => string;
-  recordPage: (entryId: string, documentId: string) => Promise<void>;
-}) {
-  const { io, documentOf } = input;
-  const contexts = new Map<string, DatabaseContext>();
-  const contextOf = async (database: RunEntry, collectionId: string): Promise<DatabaseContext> => {
-    const known = contexts.get(database.id);
-    if (known !== undefined) return known;
-    const context = await loadDatabase(io, {
-      tablePath: fullTablePath(database.path, input.hasPath),
-      collectionId,
-      rowPages: input.entries.filter(
-        (entry) => entry.parentId === database.id && entry.kind === 'PAGE',
-      ),
-    });
-    contexts.set(database.id, context);
-    return context;
-  };
-
-  /** The collection, its columns, and the rows Notion wrote no page for. */
-  const importDatabase = async (entry: RunEntry): Promise<string> => {
-    let collectionId = documentOf.get(entry.id) ?? null;
-    if (collectionId === null) {
-      collectionId = await createCollection(io, entry.title, input.placeUnder(entry));
-      await input.recordPage(entry.id, collectionId);
-    }
-    await createRowsWithoutPages(io, await contextOf(entry, collectionId));
-    return collectionId;
-  };
-
-  /** A row's page under the collection, with the CSV's values. */
-  const importDatabaseRow = async (entry: RunEntry, database: RunEntry): Promise<string> => {
-    const collectionId = documentOf.get(database.id) ?? null;
-    if (collectionId === null) throw new DatabaseMissing();
-    const context = await contextOf(database, collectionId);
-    const markdown = await io.readText(entry.path);
-    if (markdown === null) throw new EntryMissing();
-    if (markdown.length > MAX_MARKDOWN_CHARS) throw new EntryTooLarge();
-    return importRow(io, context, {
-      entry,
-      existingDocumentId: documentOf.get(entry.id) ?? null,
-      markdown,
-      recordPage: (documentId) => input.recordPage(entry.id, documentId),
-    });
-  };
-
-  return { importDatabase, importDatabaseRow };
-}
-
-function describeFailure(error: unknown): { code: NotionImportErrorCode; detail: string | null } {
-  if (error instanceof ZipError) {
-    if (error.code === 'unsupported_compression') {
-      return { code: 'entry_unsupported_compression', detail: null };
-    }
-    if (error.code === 'too_large') return { code: 'entry_too_large', detail: null };
-    return { code: 'entry_unreadable', detail: error.message };
-  }
-  if (error instanceof EntryTooLarge) return { code: 'entry_too_large', detail: null };
-  if (error instanceof DatabaseMissing) return { code: 'database_failed', detail: null };
-  if (error instanceof EntryMissing)
-    return { code: 'entry_unreadable', detail: 'not in the archive' };
-  if (error instanceof ExocortexApiError) {
-    return {
-      code: 'entry_rejected',
-      detail: `${error.code}: ${error.message}`.slice(0, MAX_ERROR_DETAIL),
-    };
-  }
-  const message = error instanceof Error ? error.message : String(error);
-  return { code: 'internal', detail: message.slice(0, MAX_ERROR_DETAIL) };
-}
-
-class EntryTooLarge extends Error {}
-class EntryMissing extends Error {}
-class DatabaseMissing extends Error {}
-
-async function importEntry(input: {
-  entry: RunEntry;
-  parentId: string;
-  workspaceId: string;
-  api: ExocortexApiClient;
-  write: <T>(call: () => Promise<T>) => Promise<T>;
-  source: ZipSource;
-  zipEntry: ZipEntry | undefined;
-}): Promise<string> {
-  const { entry, api, write } = input;
-  const createEmpty = async (title: string): Promise<string> => {
-    const document = await write(() =>
-      api.request({
-        method: 'POST',
-        path: `/api/workspaces/${input.workspaceId}/documents`,
-        body: { title: title.slice(0, MAX_TITLE) || 'Notion', parentId: input.parentId },
-        responseSchema: documentSummarySchema,
-      }),
-    );
-    return document.id;
-  };
-
-  if (entry.kind === 'FOLDER') return createEmpty(entry.title);
-
-  if (input.zipEntry === undefined) throw new EntryMissing();
-  const bytes = await readZipEntry(input.source, input.zipEntry, { maxBytes: MAX_PAGE_BYTES });
-  const markdown = normalizeNotionMarkdown(bytes.toString('utf8'));
-  if (markdown.length > MAX_MARKDOWN_CHARS) throw new EntryTooLarge();
-  const heading = leadingHeading(markdown);
-  const title = (heading ?? entry.title).slice(0, MAX_TITLE);
-  // A page with nothing but its heading has no body to import.
-  const body = heading === null ? markdown : markdown.replace(/^\s*#[^\n]*\n?/, '');
-  if (body.trim() === '') return createEmpty(title);
-
-  const imported = await write(() =>
-    api.request({
-      method: 'POST',
-      path: `/api/workspaces/${input.workspaceId}/import/markdown`,
-      body: { markdown: body, parentId: input.parentId, title },
-      responseSchema: markdownImportResponseSchema,
-    }),
-  );
-  return imported.document.id;
 }
