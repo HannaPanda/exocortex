@@ -76,7 +76,10 @@ test.describe('storage limit per workspace', () => {
     await page.goto(`/arbeitsbereich/${workspaceId}?einstellungen=overrides`);
     const row = page.getByTestId(`setting-row-${LIMIT_KEY}`);
     await expect(row).toBeVisible({ timeout: 30_000 });
-    await expect(page.locator('fieldset', { has: row }).last()).toBeDisabled();
+    // The "no limit" switch is a Base UI control a disabled fieldset does not
+    // reach, so it is asked on its own; the amount and unit are native.
+    await expect(row.getByRole('switch')).toBeDisabled();
+    await expect(row.getByRole('spinbutton')).toBeDisabled();
     await expect(page.getByTestId(`workspace-setting-status-${LIMIT_KEY}`)).toBeVisible();
   });
 
