@@ -553,6 +553,15 @@
     },
     "where": "El campo de búsqueda arriba, y Strg+K."
   },
+  "pdf-treffer-auf-der-seite-oeffnen": {
+    "title": "Los resultados de búsqueda en un PDF abren el PDF en la página correcta",
+    "summary": "Si la palabra que buscas se encuentra dentro de un PDF adjunto, al hacer clic en el resultado se abre la página, se muestra el PDF en pantalla y se abre directamente en la página donde aparece la palabra. Dicha palabra se mostrará resaltada.",
+    "details": {
+      "p1": "Esto funciona con Strg+K, la búsqueda general y las búsquedas guardadas, también desde el móvil. Así ya no tendrás que pasar páginas manualmente en un PDF largo hasta llegar a la 280. Si el visor no encuentra la palabra en la página exactamente como aparece en el resultado, abrirá la página igualmente, solo que sin resaltarla.",
+      "p2": "La ubicación se incluye en la dirección de la página, por lo que puedes copiarla y compartirla; además, al recargar la página, el PDF se volverá a abrir en ese mismo punto. Los agentes reciben esta misma dirección a través de exo_search y pueden proporcionártela como enlace. Si eXocortex no reconoce la página dentro del PDF, como ocurre con textos corregidos a mano o documentos de Word, el resultado abrirá la página como hasta ahora."
+    },
+    "where": "Un resultado dentro de un archivo adjunto, en Strg+K, en la búsqueda general o en una búsqueda guardada."
+  },
   "gespeicherte-suchen": {
     "title": "Búsquedas guardadas, Smart Views y bloques de búsqueda",
     "summary": "Una búsqueda no tiene por qué quedarse en una respuesta puntual. En la sección de búsqueda compones una consulta combinando término de búsqueda, ubicación, tipo, propiedades, entidad y período, la guardas con un nombre y obtienes resultados actualizados cada vez: como una entrada propia en la navegación o como una lista viva en medio de una página.",

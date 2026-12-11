@@ -279,4 +279,12 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
     since: '2026-09-20',
     ui: {},
   }),
+  defineFeature({
+    id: 'pdf-treffer-auf-der-seite-oeffnen',
+    area: 'suche',
+    since: '2026-12-11',
+    ui: {},
+    // Kein eigener Werkzeugeintrag: exo_search nennt die Adresse nur mit, das
+    // Werkzeug gehört zur Suche. Ein Werkzeug hat genau einen Eintrag.
+  }),
 ];

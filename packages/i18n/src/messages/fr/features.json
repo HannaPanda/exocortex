@@ -553,6 +553,15 @@
     },
     "where": "Le champ de recherche en haut, et Ctrl+K."
   },
+  "pdf-treffer-auf-der-seite-oeffnen": {
+    "title": "Un résultat de recherche dans un PDF ouvre le PDF à la bonne page",
+    "summary": "Si un mot recherché se trouve loin dans un PDF joint, cliquer sur le résultat ouvre la page, affiche le PDF et l’ouvre directement à la page où se trouve le mot. Le mot y apparaît en surbrillance.",
+    "details": {
+      "p1": "Cela fonctionne pour Strg+K, la recherche principale et les recherches enregistrées, aussi bien sur mobile. Tu n’as donc plus besoin de feuilleter toi-même un long PDF jusqu’à la page 280. Si la liseuse ne trouve pas le mot exactement tel qu’indiqué dans le résultat, elle ouvre quand même la page, simplement sans mise en surbrillance.",
+      "p2": "L’emplacement est inclus dans l’adresse de la page : tu peux donc la copier et la partager, et recharger la page rouvrira le PDF au même endroit. Les agents reçoivent cette même adresse via exo_search et peuvent te la transmettre sous forme de lien. Si eXocortex ne connaît pas la page dans le PDF, par exemple pour un texte corrigé manuellement ou un document Word, le résultat ouvre la page comme auparavant."
+    },
+    "where": "Un résultat dans une pièce jointe, dans Strg+K, la recherche principale ou une recherche enregistrée."
+  },
   "gespeicherte-suchen": {
     "title": "Recherches enregistrées, vues dynamiques et blocs de recherche",
     "summary": "Une recherche n’est pas nécessairement une réponse ponctuelle. Dans la section de recherche, tu composes une requête à partir d’un terme, d’un emplacement, d’un type, de propriétés, d’une entité et d’une période, tu l’enregistres sous un nom et tu obtiens un résultat actualisé à chaque fois : comme entrée dédiée dans la navigation ou comme liste vivante au cœur d’une page.",

@@ -553,6 +553,15 @@
     },
     "where": "Il campo di ricerca in alto, e Ctrl+K."
   },
+  "pdf-treffer-auf-der-seite-oeffnen": {
+    "title": "Il risultato di ricerca in un PDF apre il PDF alla pagina giusta",
+    "summary": "Se una parola cercata si trova all’interno di un PDF allegato, facendo clic sul risultato si apre la pagina, viene mostrato il PDF e si va direttamente alla pagina in cui compare la parola. Lì la parola viene evidenziata.",
+    "details": {
+      "p1": "Funziona con Strg+K, con la ricerca principale e con le ricerche salvate, anche da smartphone. Non serve più sfogliare a mano un PDF lungo fino a pagina 280. Se il visualizzatore non trova la parola sulla pagina esattamente come appare nel risultato, aprirà comunque la pagina, semplicemente senza evidenziazione.",
+      "p2": "La posizione è inclusa nell’indirizzo della pagina, quindi puoi copiarla e condividerla, e ricaricando la pagina il PDF si riaprirà in quel punto esatto. Gli agenti ricevono lo stesso indirizzo da exo_search e possono fornirtelo come link. Se eXocortex non conosce la pagina all’interno del PDF, ad esempio in caso di testo corretto a mano o di un documento Word, il risultato apre la pagina come prima."
+    },
+    "where": "Un risultato in un allegato, in Strg+K, nella ricerca principale o in una ricerca salvata."
+  },
   "gespeicherte-suchen": {
     "title": "Ricerche salvate, Smart View e blocchi di ricerca",
     "summary": "Una ricerca non deve per forza rimanere una risposta una tantum. Nell’area di ricerca componi una query combinando termine cercato, posizione, tipo, proprietà, entità e intervallo temporale, la salvi con un nome e ricevi ogni volta risultati aggiornati: come voce dedicata nella navigazione o come elenco dinamico all’interno di una pagina.",

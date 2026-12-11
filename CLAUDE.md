@@ -1142,7 +1142,9 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   `sourceHash` when the file is unchanged. A passage hit is a hit for the
   page with no text rank of its own, so title and page-text hits stay ahead;
   its snippet is cut from the first matching passage, and every attachment
-  hit names the PDF page (`attachment.page`, from `textPageStarts`). A
+  hit names the PDF page (`attachment.page`, from `textPageStarts`). Such a
+  hit opens there: `?datei=…&pdfseite=…&treffer=…` from one module
+  (`attachment-place.ts`), taken by the block showing the file (#389). A
   passage counts only while its file is live on its page; trust, archive
   and scoping are the projection's. `backfill-attachment-search-passages`
   catches up ten pages per run and drops passages of moved or deleted files.

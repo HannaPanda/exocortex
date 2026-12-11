@@ -149,3 +149,12 @@ not be told apart, or, when the file names pages the text does not know, that
 `fromPage`/`toPage` cannot work and a re-extraction may add them. The rule
 against a sweep stands: only the rows the fault left without pages were
 re-extracted.
+
+## Addendum: the page is also an address for people (issue #389)
+
+The pages `textPageStarts` places are what a search hit names (ADR-112), and
+since issue #389 they are an address in the browser too: a hit opens its
+eXocortex page with `?datei=…&pdfseite=…&treffer=…`, and the PDF block opens
+at that page with the words lit. An unplaced page (`-1`) or a file without
+pages yields no address, and the hit opens as it always did. Details in the
+addendum to ADR-112.

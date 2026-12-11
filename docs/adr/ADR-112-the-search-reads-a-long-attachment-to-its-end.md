@@ -88,3 +88,26 @@ whole.
   projection's budget before.
 - The semantic half (ADR-020, ADR-034) still embeds only the projection's
   text; a long file's tail has no vector.
+
+## Addendum: a hit opens the PDF at its page (issue #389)
+
+The page a hit names is also where it opens. A hit with a known PDF page
+links to its eXocortex page with three query parameters,
+`?datei=<attachmentId>&pdfseite=<n>&treffer=<words>`, written and read by one
+module (`packages/contracts/src/attachment-place.ts`) so the browser and
+`exo_search` cannot drift apart. Query parameters rather than a fragment,
+because `#blockId` already means a block of the page. `treffer` is the first
+`<mark>` of the snippet, the word as the file spells it rather than the query
+it was stemmed from.
+
+The page hands the place to the PDF block showing that file through a
+module-wide slot (`apps/web/src/components/pdf/pdf-place.ts`), since the
+viewer is a React root of its own inside a Tiptap node view; the block takes
+it once, scrolls itself into view, opens at the page and lights the words it
+finds in the page's text content (`pdf-words.ts`, positions by share of a
+text run, so approximate inside a run). Words not found leave the page open
+without a mark; a hit without a known page links exactly as before.
+`exo_search` and the saved query tools print the address ("öffnen: …"),
+absolute when the client knows the deployment's address, and saved query
+hits now carry `attachment` like search hits. A project's files are not
+blocks of a page and get no address.

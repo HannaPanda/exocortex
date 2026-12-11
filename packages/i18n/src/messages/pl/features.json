@@ -553,6 +553,15 @@
     },
     "where": "Pole wyszukiwania u góry oraz Strg+K."
   },
+  "pdf-treffer-auf-der-seite-oeffnen": {
+    "title": "Wynik wyszukiwania w pliku PDF otwiera go na właściwej stronie",
+    "summary": "Jeśli szukane słowo znajduje się głęboko w załączonym pliku PDF, kliknięcie wyniku otwiera stronę, wyświetla plik PDF i od razu przechodzi do strony, na której występuje to słowo. Słowo jest na niej podświetlone.",
+    "details": {
+      "p1": "Działa to w przypadku Strg+K, pełnego wyszukiwania i zapisanych wyszukiwań, również na telefonie. Nie musisz już samodzielnie przewijać długiego pliku PDF aż do strony 280. Jeśli przeglądarka nie znajdzie na stronie słowa dokładnie w takiej postaci, jak w wyniku, i tak otworzy tę stronę, po prostu bez podświetlenia.",
+      "p2": "Lokalizacja znajduje się w adresie strony, możesz więc ją skopiować i przekazać dalej, a ponowne załadowanie znów otworzy plik PDF w tym samym miejscu. Agenci otrzymują ten sam adres z narzędzia exo_search i mogą podać ci go jako link. Jeśli eXocortex nie zna numeru strony w pliku PDF, na przykład przy ręcznie skorygowanym tekście lub dokumencie Worda, kliknięcie wyniku otwiera stronę tak jak dotychczas."
+    },
+    "where": "Wynik w załączniku, w Strg+K, pełnym wyszukiwaniu lub zapisanym wyszukiwaniu."
+  },
   "gespeicherte-suchen": {
     "title": "Zapisane wyszukiwania, inteligentne widoki i bloki wyszukiwania",
     "summary": "Wyszukiwanie nie musi być jednorazową odpowiedzią. W panelu wyszukiwania tworzysz zapytanie złożone ze słowa kluczowego, lokalizacji, typu, właściwości, encji i przedziału czasu, zapisujesz je pod wybraną nazwą i otrzymujesz aktualne wyniki za każdym razem: jako osobną pozycję w nawigacji lub jako dynamiczną listę wewnątrz strony.",

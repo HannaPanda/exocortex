@@ -553,6 +553,15 @@
     },
     "where": "Das Suchfeld oben, und Strg+K."
   },
+  "pdf-treffer-auf-der-seite-oeffnen": {
+    "title": "Suchtreffer in einer PDF öffnet die PDF auf der richtigen Seite",
+    "summary": "Steht ein gesuchtes Wort tief in einer angehängten PDF, öffnet ein Klick auf den Treffer die Seite, holt die PDF ins Bild und schlägt sie gleich auf der Seite auf, auf der das Wort steht. Das Wort ist dort hervorgehoben.",
+    "details": {
+      "p1": "Das gilt für Strg+K, die große Suche und gespeicherte Suchen, am Handy genauso. Du musst eine lange PDF also nicht mehr selbst bis Seite 280 durchblättern. Findet der Betrachter das Wort auf der Seite nicht genau so, wie es im Treffer steht, schlägt er die Seite trotzdem auf, nur ohne Hervorhebung.",
+      "p2": "Die Stelle steht in der Adresse der Seite, du kannst sie also kopieren und weitergeben, und ein Neuladen öffnet die PDF wieder dort. Agenten bekommen dieselbe Adresse von exo_search mitgeliefert und können sie dir als Link geben. Kennt eXocortex die Seite in der PDF nicht, etwa bei einem von Hand korrigierten Text oder einem Word-Dokument, öffnet der Treffer die Seite wie bisher."
+    },
+    "where": "Ein Treffer in einem Anhang, in Strg+K, der großen Suche oder einer gespeicherten Suche."
+  },
   "gespeicherte-suchen": {
     "title": "Gespeicherte Suchen, Smart Views und Suchblöcke",
     "summary": "Eine Suche muss keine einmalige Antwort bleiben. Im Suchbereich stellst du eine Abfrage aus Suchbegriff, Ort, Art, Eigenschaften, Entität und Zeitraum zusammen, speicherst sie unter einem Namen und bekommst sie jedes Mal neu beantwortet: als eigener Eintrag in der Navigation oder als lebende Liste mitten in einer Seite.",

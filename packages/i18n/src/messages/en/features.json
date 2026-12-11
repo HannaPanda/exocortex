@@ -553,6 +553,15 @@
     },
     "where": "The search field at the top, and Ctrl+K."
   },
+  "pdf-treffer-auf-der-seite-oeffnen": {
+    "title": "Search result in a PDF opens the PDF on the right page",
+    "summary": "If a searched word is deep inside an attached PDF, clicking the result opens the page, brings the PDF into view, and immediately opens it to the page where the word appears. The word is highlighted there.",
+    "details": {
+      "p1": "This applies to Strg+K, the full search, and saved searches, on mobile just the same. So you no longer have to flip through a long PDF to page 280 yourself. If the viewer cannot find the word on the page exactly as it appears in the result, it still opens the page, just without highlighting.",
+      "p2": "The location is included in the page address, so you can copy and share it, and reloading opens the PDF there again. Agents receive the same address from exo_search and can give it to you as a link. If eXocortex does not know the page in the PDF, such as with manually corrected text or a Word document, the result opens the page as before."
+    },
+    "where": "A result in an attachment, in Strg+K, the full search, or a saved search."
+  },
   "gespeicherte-suchen": {
     "title": "Saved searches, smart views, and search blocks",
     "summary": "A search does not have to remain a one-time answer. In the search area, you assemble a query from search term, location, type, properties, entity, and date range, save it under a name, and get it answered afresh every time: as a dedicated entry in the navigation or as a live list right inside a page.",

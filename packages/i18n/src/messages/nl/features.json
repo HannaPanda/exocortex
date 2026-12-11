@@ -553,6 +553,15 @@
     },
     "where": "Het zoekveld bovenaan, en Ctrl+K."
   },
+  "pdf-treffer-auf-der-seite-oeffnen": {
+    "title": "Zoekresultaat in een pdf opent de pdf op de juiste pagina",
+    "summary": "Staat een gezocht woord ergens diep in een bijgevoegde pdf, dan opent een klik op het resultaat de pagina, brengt de pdf in beeld en slaat deze meteen open op de pagina waar het woord staat. Het woord is daar gemarkeerd.",
+    "details": {
+      "p1": "Dit geldt voor Strg+K, de uitgebreide zoekfunctie en opgeslagen zoekopdrachten, en net zo goed op je mobiel. Je hoeft een lange pdf dus niet meer zelf tot pagina 280 door te bladeren. Vindt de viewer het woord op de pagina niet exact zoals het in het zoekresultaat staat, dan wordt de pagina alsnog geopend, maar zonder markering.",
+      "p2": "De locatie staat in de url van de pagina. Je kunt deze dus kopiëren en delen, en na het vernieuwen opent de pdf weer op die plek. Agenten krijgen hetzelfde adres mee via exo_search en kunnen het je als link geven. Weet eXocortex niet op welke pagina in de pdf het staat, zoals bij handmatig gecorrigeerde tekst of een Word-document, dan opent het resultaat de pagina zoals voorheen."
+    },
+    "where": "Een resultaat in een bijlage, in Strg+K, de uitgebreide zoekfunctie of een opgeslagen zoekopdracht."
+  },
   "gespeicherte-suchen": {
     "title": "Opgeslagen zoekopdrachten, smart views en zoekblokken",
     "summary": "Een zoekopdracht hoeft geen eenmalig antwoord te blijven. In het zoekgedeelte stel je een query samen uit zoekterm, locatie, type, eigenschappen, entiteit en periode, slaat deze op onder een naam en krijgt deze elke keer opnieuw beantwoord: als eigen item in de navigatie of als actieve lijst midden op een pagina.",
