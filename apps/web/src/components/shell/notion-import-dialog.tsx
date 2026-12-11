@@ -474,12 +474,11 @@ function EntryRow({
         ) : (
           <span className="size-7 shrink-0" aria-hidden />
         )}
-        {/* One hit target: the name ticks the box as well as the box itself. */}
+        {/* One hit target, and the name is the box's name: the words tick it too. */}
         <label className="flex min-h-8 min-w-0 flex-1 items-center gap-2">
           <Checkbox
             checked={included}
             disabled={!entry.importable || ancestorExcluded}
-            aria-label={entry.title}
             data-testid="notion-import-entry-checkbox"
             onCheckedChange={(checked) => onToggle(entry.id, checked)}
           />
