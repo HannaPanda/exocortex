@@ -10,6 +10,7 @@ export * from './ai-run-checklist';
 export * from './ai-run-inspection';
 export * from './ai-runtime';
 export * from './ai-trust';
+export * from './attachment-place';
 export * from './attachment-text-map';
 export * from './attachments';
 export * from './attention';

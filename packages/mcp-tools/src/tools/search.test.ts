@@ -4,7 +4,7 @@ import { type SearchResult } from '@exocortex/contracts';
 
 import { excerptForeignness } from '../tool.js';
 
-import { placeOf, searchTool } from './search.js';
+import { attachmentHitAddress, opensAt, placeOf, searchTool } from './search.js';
 
 function hit(overrides: Partial<SearchResult> = {}): SearchResult {
   return {
@@ -64,6 +64,27 @@ describe('exo_search', () => {
 
   it('says nothing about a hit that is not located', () => {
     expect(placeOf(hit())).toBe('');
+  });
+
+  it('hands over the address that opens a PDF on its page (issue #389)', () => {
+    const inBook = hit({
+      snippet: 'auf <mark>Quitten</mark> folgt',
+      attachment: { attachmentId: 'att11111111', filename: 'Buch.pdf', page: 280 },
+    });
+    expect(attachmentHitAddress(inBook, undefined)).toBe(
+      '/arbeitsbereich/ws11111111/seite/doc1111111?datei=att11111111&pdfseite=280&treffer=Quitten',
+    );
+    expect(opensAt(inBook, 'https://exocortex.example')).toBe(
+      ', öffnen: https://exocortex.example/arbeitsbereich/ws11111111/seite/doc1111111?datei=att11111111&pdfseite=280&treffer=Quitten',
+    );
+    // Without a known page the hit opens the page as before, and says nothing.
+    expect(
+      opensAt(
+        hit({ attachment: { attachmentId: 'att11111111', filename: 'Buch.pdf', page: null } }),
+        undefined,
+      ),
+    ).toBe('');
+    expect(opensAt(hit(), undefined)).toBe('');
   });
 
   it('tells the caller how to read the place it names', () => {

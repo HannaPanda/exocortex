@@ -9,6 +9,7 @@ import {
   idSchema,
   isoDateTimeSchema,
 } from './primitives';
+import { searchResultSchema } from './search';
 
 /**
  * Saved searches, smart views and query blocks (issue #74).
@@ -252,6 +253,13 @@ export const savedQueryHitSchema = z.object({
   snippet: z.string(),
   /** See `searchResultSchema.snippetAttachmentTrust` (issue #356). */
   snippetAttachmentTrust: excerptAttachmentTrustSchema,
+  /**
+   * See `searchResultSchema.attachment`: the file the words stand in, and its
+   * PDF page, so a hit opens the PDF there (issue #389). `null` for a hit on
+   * the page itself and for a query without words; absent where the answer
+   * predates it.
+   */
+  attachment: searchResultSchema.shape.attachment.optional(),
   /** Fusion score for a text query, 0 for a purely structural one. */
   rank: z.number(),
   archivedAt: isoDateTimeSchema.nullable(),

@@ -1,6 +1,8 @@
 import { z } from 'zod';
 
 import {
+  attachmentPlaceOfHit,
+  attachmentPlaceQuery,
   CONTEXT_MAX_CHARS,
   contextCompileResponseSchema,
   idSchema,
@@ -28,7 +30,9 @@ export const searchTool: AnyToolDefinition = defineTool({
     'toBlockId) liest genau diese Stelle beziehungsweise diesen Abschnitt, statt die ganze ' +
     'Seite zu laden und darin zu suchen. Steht das Wort in einer angehängten Datei, nennt der ' +
     'Treffer den Anhang mit attachmentId und bei einer PDF die PDF-Seite; dessen Text liest ' +
-    'exo_attachment_read_text, mit fromPage und toPage genau diese Seite. Gesucht wird im ' +
+    'exo_attachment_read_text, mit fromPage und toPage genau diese Seite. Ist die PDF-Seite ' +
+    'bekannt, steht dahinter die Adresse, die die Seite im Browser öffnet und die PDF dort ' +
+    'aufschlägt, das Wort hervorgehoben; die kannst du einem Menschen als Link geben. Gesucht wird im ' +
     'ganzen Text eines Anhangs, auch in einem langen Buch. ' +
     'Eine Suche zeigt nur Treffer zum Begriff, nie die ' +
     'Struktur: was unter einer Seite hängt, beantwortet exo_page_tree mit deren parentId. ' +
@@ -60,7 +64,7 @@ export const searchTool: AnyToolDefinition = defineTool({
           item.path.length === 0
             ? 'oberste Ebene'
             : item.path.map((entry) => entry.title).join(' > ');
-        return `${i + 1}. ${item.title} (id: ${item.documentId}, in: ${location})${placeOf(item)} — ${item.snippet}`;
+        return `${i + 1}. ${item.title} (id: ${item.documentId}, in: ${location})${placeOf(item)}${opensAt(item, client.appUrl)} — ${item.snippet}`;
       })
       .join('\n');
     // A snippet cut from an attached file is foreign text (issue #356): the
@@ -101,6 +105,36 @@ export function placeOf(hit: SearchResult): string {
     parts.push(`Stelle: ^${hit.blockId}`);
   }
   return parts.length === 0 ? '' : `, ${parts.join(', ')}`;
+}
+
+/** What a hit needs to be opened at its place: a search hit or a saved query's. */
+type AddressableHit = Pick<SearchResult, 'workspaceId' | 'documentId' | 'type' | 'snippet'> & {
+  attachment?: SearchResult['attachment'];
+};
+
+/**
+ * The address that opens a hit in a PDF on its page (issue #389), or `null`
+ * when the page of the PDF is not known and the hit opens the page as usual.
+ *
+ * Absolute when the client knows the deployment's address, so an agent can
+ * hand it to a person as it is; the in-app path otherwise, which is still
+ * what the browser's own search links to.
+ */
+export function attachmentHitAddress(
+  hit: AddressableHit,
+  appUrl: string | undefined,
+): string | null {
+  const place = attachmentPlaceOfHit(hit);
+  // A project shows its files in a pane of its own, not as blocks of a page.
+  if (place === null || hit.type === 'PROJECT') return null;
+  const path = `/arbeitsbereich/${hit.workspaceId}/seite/${hit.documentId}${attachmentPlaceQuery(place)}`;
+  return appUrl === undefined ? path : new URL(path, appUrl).toString();
+}
+
+/** `, öffnen: <address>` for a hit with a known PDF page, nothing otherwise. */
+export function opensAt(hit: AddressableHit, appUrl: string | undefined): string {
+  const address = attachmentHitAddress(hit, appUrl);
+  return address === null ? '' : `, öffnen: ${address}`;
 }
 
 /**

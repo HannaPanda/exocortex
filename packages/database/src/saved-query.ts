@@ -41,6 +41,8 @@ export interface SavedQueryRow {
   iconColor: string | null;
   type: 'PAGE' | 'COLLECTION' | 'PROJECT';
   snippet: string;
+  /** The file the words stand in, with its PDF page (issue #389); `null` otherwise. */
+  attachment: SearchHit['attachment'];
   rank: number;
   archivedAt: Date | null;
   createdAt: Date;
@@ -262,7 +264,12 @@ const DOCUMENT_COLUMNS = Prisma.sql`
   document."updatedAt"    AS "updatedAt"
 `;
 
-function toRow(row: DocumentRow, rank: number, snippet?: string): SavedQueryRow {
+function toRow(
+  row: DocumentRow,
+  rank: number,
+  snippet?: string,
+  attachment: SearchHit['attachment'] = null,
+): SavedQueryRow {
   return {
     documentId: row.documentId,
     workspaceId: row.workspaceId,
@@ -272,6 +279,7 @@ function toRow(row: DocumentRow, rank: number, snippet?: string): SavedQueryRow 
     iconColor: row.iconColor,
     type: row.type,
     snippet: (snippet ?? row.snippet ?? '').replace(/\s+/g, ' ').trim(),
+    attachment,
     rank,
     archivedAt: row.archivedAt,
     createdAt: row.createdAt,
@@ -404,7 +412,7 @@ export async function runSavedQuery(
   for (const hit of hits) {
     const row = byId.get(hit.documentId);
     if (row === undefined) continue;
-    ranked.push(toRow(row, hit.rank, hit.snippet));
+    ranked.push(toRow(row, hit.rank, hit.snippet, hit.attachment));
   }
 
   const ordered = reorder(ranked, definition.sort);

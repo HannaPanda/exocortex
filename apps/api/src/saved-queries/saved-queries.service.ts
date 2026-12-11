@@ -445,6 +445,7 @@ function toHit(row: SavedQueryRow, path: DocumentPathEntry[]) {
     type: row.type,
     path,
     snippet: row.snippet,
+    attachment: row.attachment,
     rank: row.rank,
     archivedAt: row.archivedAt?.toISOString() ?? null,
     createdAt: row.createdAt.toISOString(),

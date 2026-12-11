@@ -16,6 +16,8 @@ import {
 
 import { type AnyToolDefinition, defineTool, excerptForeignness } from '../tool.js';
 
+import { opensAt } from './search.js';
+
 /**
  * Saved searches, smart views and query blocks (issue #74).
  *
@@ -50,14 +52,15 @@ function formatSavedQuery(savedQuery: SavedQuery): string {
   return parts.join(' · ');
 }
 
-function formatResults(result: SavedQueryResultsResponse): string {
+function formatResults(result: SavedQueryResultsResponse, appUrl: string | undefined): string {
   if (result.results.length === 0) {
     return `Keine Treffer${result.name === null ? '' : ` für "${result.name}"`}.`;
   }
   const lines = result.results.map((hit, index) => {
     const location =
       hit.path.length === 0 ? 'oberste Ebene' : hit.path.map((entry) => entry.title).join(' > ');
-    return `${index + 1}. ${hit.title} (id: ${hit.documentId}, in: ${location}) — ${hit.snippet}`;
+    // A hit in a PDF carries the address that opens it on its page (issue #389).
+    return `${index + 1}. ${hit.title} (id: ${hit.documentId}, in: ${location})${opensAt(hit, appUrl)} — ${hit.snippet}`;
   });
   // The reader has to know when the list stops short: acting on "there are
   // three of these" when there are forty is the failure the flag prevents.
@@ -143,7 +146,11 @@ export const savedQueryPreviewTool: AnyToolDefinition = defineTool({
       body: { definition: input.definition },
       responseSchema: savedQueryResultsResponseSchema,
     });
-    return { text: formatResults(result), data: result, ...excerptForeignness(result.results) };
+    return {
+      text: formatResults(result, client.appUrl),
+      data: result,
+      ...excerptForeignness(result.results),
+    };
   },
 });
 
@@ -167,7 +174,11 @@ export const savedQueryRunTool: AnyToolDefinition = defineTool({
       query: input.limit === undefined ? undefined : { limit: input.limit },
       responseSchema: savedQueryResultsResponseSchema,
     });
-    return { text: formatResults(result), data: result, ...excerptForeignness(result.results) };
+    return {
+      text: formatResults(result, client.appUrl),
+      data: result,
+      ...excerptForeignness(result.results),
+    };
   },
 });
 
