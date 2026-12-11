@@ -13,10 +13,12 @@ import { type ObjectStorage } from '@exocortex/storage';
 
 import { CellFileCopyService } from '../attachments/cell-file-copy.service';
 import { MemoryStorage, seedCellFile } from '../attachments/memory-storage.test-support';
+import { storageUsedBytes } from '../attachments/storage-quota';
 import { OutboxService } from '../common/outbox.service';
 import { DocumentMoveService } from '../documents/document-move.service';
 import { DocumentTrashService } from '../documents/document-trash.service';
 import { DocumentsService } from '../documents/documents.service';
+import { type SettingsService } from '../platform/settings.service';
 import { type RealtimeService } from '../realtime/realtime.service';
 
 import { DatabasePropertiesService } from './database-properties.service';
@@ -43,6 +45,7 @@ let actions: DatabaseRowActionsService;
 let workspaceId: string;
 let ownerId: string;
 let guestId: string;
+let storageLimitBytes = 0;
 
 const emitted: { type: string; rowId?: string }[] = [];
 const realtime = {
@@ -78,7 +81,12 @@ beforeAll(async () => {
     rows,
     documents,
     outbox,
-    new CellFileCopyService(prisma, storage, queues, logger),
+    new CellFileCopyService(prisma, storage, queues, logger, {
+      // The storage limit is the one setting a copy asks (issue #272, step 1c).
+      forWorkspace: async () => ({
+        settings: { 'attachments.workspaceStorageLimitBytes': storageLimitBytes },
+      }),
+    } as unknown as SettingsService),
   );
 
   const suffix = Date.now().toString(36);
@@ -399,6 +407,52 @@ describe('duplicate', () => {
       limit: 100,
     });
     expect(unnamed.map((file) => file.id)).toEqual([read.id]);
+  });
+
+  it('refuses copies whose cell files would pass the storage limit, before any row (#272)', async () => {
+    const db = await database();
+    const column = await properties.create({
+      collectionDocumentId: db.id,
+      userId: ownerId,
+      request: { type: 'FILES', name: 'Belege' },
+      correlationId,
+    });
+    const source = await row(db.id, 'Zu groß');
+    const body = Buffer.from('%PDF passt nicht mehr hinein');
+    const file = await seedCellFile(prisma, storage, {
+      workspaceId,
+      rowId: source,
+      propertyId: column.id,
+      createdById: ownerId,
+      filename: 'gross.pdf',
+      mimeType: 'application/pdf',
+      body,
+      extension: 'pdf',
+      text: { textStatus: 'READY', extractedText: 'gross', screening: 'CLEAN' },
+    });
+    await prisma.documentPropertyValue.create({
+      data: { documentId: source, propertyId: column.id, jsonValue: [file.id] },
+    });
+    const used = await storageUsedBytes(prisma, workspaceId);
+    const rowsBefore = await prisma.document.count({ where: { parentId: db.id } });
+
+    storageLimitBytes = used + body.byteLength - 1;
+    try {
+      await expect(
+        actions.duplicate({
+          collectionDocumentId: db.id,
+          userId: ownerId,
+          request: { rowIds: [source] },
+          correlationId,
+        }),
+      ).rejects.toMatchObject({
+        code: 'storage_limit_reached',
+        details: { usedBytes: used, requestedBytes: body.byteLength },
+      });
+      expect(await prisma.document.count({ where: { parentId: db.id } })).toBe(rowsBefore);
+    } finally {
+      storageLimitBytes = 0;
+    }
   });
 
   it('gives a copy a new number, never the source one (issue #339)', async () => {

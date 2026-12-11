@@ -102,6 +102,10 @@ export class DatabaseRowActionsService {
         assertPolicy(canReadDocument(context.role, context.document, context.workspaceId)),
     });
 
+    // Every copy's cell files against the storage limit before the first
+    // row is made (issue #272, step 1c), so a refusal leaves no half batch.
+    await this.cellFiles.assertRoomForRows(collection.workspaceId, rowIds);
+
     const copies: string[] = [];
     const copiedFiles: CopiedCellFile[] = [];
     for (const rowId of rowIds) {

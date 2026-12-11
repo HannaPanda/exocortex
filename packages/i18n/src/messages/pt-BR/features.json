@@ -1969,5 +1969,15 @@
       "p3": "Agentes com permissões de administrador leem os mesmos números por meio de uma ferramenta."
     },
     "where": "Administração, Armazenamento."
+  },
+  "speichergrenze-je-arbeitsbereich": {
+    "title": "Limite de armazenamento por espaço de trabalho",
+    "summary": "Administradores definem quanto espaço um espaço de trabalho pode ocupar no máximo com seus arquivos: um limite para todos os espaços de trabalho e, onde necessário, um mais rigoroso para espaços individuais. Um upload que ultrapasse esse limite é recusado com uma mensagem clara. Sem essa configuração, não há limite.",
+    "details": {
+      "p1": "Em Administração, Armazenamento, ao lado do consumo de cada espaço de trabalho, é exibido o seu limite; lá você pode defini-lo para toda a instalação ou para um espaço de trabalho individual. O limite da instalação é um teto: o espaço de trabalho o herda e só pode definir para si, em suas configurações, um limite mais rigoroso, nunca mais generoso.",
+      "p2": "A contagem funciona como na visão geral do armazenamento: todo arquivo não excluído, incluindo os de páginas na lixeira, além das miniaturas. A verificação é feita a cada upload — em uploads grandes divididos em partes, logo no início e novamente na conclusão —, ao copiar arquivos de células de bancos de dados, ao importar uma imagem do chat e para arquivos gerados durante a renderização ou compilação. O que já está armazenado permanece.",
+      "p3": "Agentes com direitos de administrador definem o limite com exo_storage_limit_set e o consultam com exo_storage_usage. Se um upload for recusado, a resposta informa o limite, o consumo e o espaço que falta."
+    },
+    "where": "Administração, Armazenamento. O limite da instalação também fica em Administração, Configurações, Anexos; o limite próprio de um espaço de trabalho fica em suas configurações."
   }
 }

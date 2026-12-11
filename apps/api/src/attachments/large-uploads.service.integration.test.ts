@@ -14,6 +14,7 @@ import { AttachmentsService } from './attachments.service';
 import { CellFilesService } from './cell-files.service';
 import { LargeUploadsService } from './large-uploads.service';
 import { MemoryStorage } from './memory-storage.test-support';
+import { storageUsedBytes } from './storage-quota';
 import { type TicketMinter } from './upload-tickets.service';
 
 /**
@@ -35,6 +36,7 @@ let ownerId: string;
 let strangerId: string;
 let pageId: string;
 let maxUploadBytes = 10 * 1_024 * 1_024 * 1_024;
+let workspaceStorageLimitBytes = 0;
 const createdTokenIds: string[] = [];
 
 function inRequest<T>(operation: () => Promise<T>): Promise<T> {
@@ -97,6 +99,9 @@ beforeAll(async () => {
   const env = { MAX_UPLOAD_BYTES: 1_024 * 1_024, APP_URL: 'https://exocortex.test' } as ApiEnv;
   const settings = {
     getKey: async (key: string) => (key === 'attachments.maxUploadBytes' ? maxUploadBytes : false),
+    forWorkspace: async () => ({
+      settings: { 'attachments.workspaceStorageLimitBytes': workspaceStorageLimitBytes },
+    }),
   };
   const cellFiles = new CellFilesService(prisma, access, new OutboxService(prisma, logger), {
     emit: async () => undefined,
@@ -219,6 +224,38 @@ describe('a large upload', () => {
       });
     } finally {
       maxUploadBytes = 10 * 1_024 * 1_024 * 1_024;
+    }
+  });
+
+  it('holds the workspace to its storage limit at the start and again at the end', async () => {
+    const used = await storageUsedBytes(prisma, workspaceId);
+    const body = pdfBytes(PART + 1_000);
+    workspaceStorageLimitBytes = used + body.byteLength;
+    try {
+      await expect(start(body.byteLength + 1)).rejects.toMatchObject({
+        code: 'storage_limit_reached',
+        details: {
+          limitBytes: used + body.byteLength,
+          usedBytes: used,
+          requestedBytes: body.byteLength + 1,
+        },
+      });
+
+      // Fits at the start, and no longer once the limit came down meanwhile:
+      // the upload stays open, so the parts are kept for a later attempt.
+      const started = await start(body.byteLength);
+      await sendParts(started.upload.id, body);
+      workspaceStorageLimitBytes = used + body.byteLength - 1;
+      await expect(
+        inRequest(() => uploads.complete(started.upload.id, ownerId, 'test')),
+      ).rejects.toMatchObject({ code: 'storage_limit_reached' });
+      expect((await uploads.get(started.upload.id, ownerId)).upload.state).toBe('open');
+
+      workspaceStorageLimitBytes = used + body.byteLength;
+      const result = await inRequest(() => uploads.complete(started.upload.id, ownerId, 'test'));
+      expect(result.attachment.byteSize).toBe(body.byteLength);
+    } finally {
+      workspaceStorageLimitBytes = 0;
     }
   });
 

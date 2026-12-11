@@ -721,6 +721,10 @@
       "maxUploadBytes": {
         "label": "Größte Datei pro Upload",
         "help": "Obergrenze für eine einzelne Datei, die jemand hochlädt. Große Dateien gehen in Stücken direkt in den Speicher, deshalb ist das keine technische Grenze, sondern eine Entscheidung darüber, was eine Datei den Speicher kosten darf."
+      },
+      "workspaceStorageLimitBytes": {
+        "label": "Speichergrenze je Arbeitsbereich",
+        "help": "Wie viel Platz ein Arbeitsbereich mit seinen Dateien und Vorschaubildern höchstens belegen darf, auch auf Seiten im Papierkorb. Ein Upload darüber wird abgelehnt, was schon gespeichert ist, bleibt. Die Grenze der Installation gilt für jeden Arbeitsbereich als Obergrenze; ein Arbeitsbereich kann sich nur eine strengere geben. Den Verbrauch zeigt Verwaltung, Speicher."
       }
     }
   },

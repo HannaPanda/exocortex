@@ -721,6 +721,10 @@
       "maxUploadBytes": {
         "label": "Maximum file size per upload",
         "help": "Upper limit for an individual file being uploaded. Large files are streamed directly into storage in chunks, so this is not a technical limit, but a decision about how much storage a single file is allowed to take up."
+      },
+      "workspaceStorageLimitBytes": {
+        "label": "Storage limit per workspace",
+        "help": "The maximum amount of space a workspace can use with its files and preview images, including on pages in the trash. Any upload beyond this will be rejected; existing storage remains. The installation limit serves as an upper bound for every workspace; a workspace can only set a stricter one for itself. Check usage under Administration, Storage."
       }
     }
   },

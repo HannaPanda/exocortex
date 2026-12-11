@@ -165,6 +165,10 @@ export class LargeUploadsService implements OnApplicationBootstrap {
       documentId: request.documentId,
       propertyId: request.propertyId,
     });
+    // The announced size against the workspace's storage limit (issue #272,
+    // step 1c), so a file that cannot fit is refused before a single part
+    // travels. Asked again before the parts are joined.
+    await this.attachments.assertStorageRoom(input.workspaceId, request.byteSize);
     await this.attachments.assertAttachTarget(input.workspaceId, request.documentId);
     if (request.propertyId !== null) {
       await this.cellFiles.resolveTarget({
@@ -371,6 +375,11 @@ export class LargeUploadsService implements OnApplicationBootstrap {
         uploadedBytes,
       });
     }
+
+    // Again at the end: other files may have arrived while the parts did. The
+    // upload stays open on a refusal, so freeing room and completing again
+    // keeps the parts; the nightly sweep ends it after a day like any other.
+    await this.attachments.assertStorageRoom(row.workspaceId, row.byteSize);
 
     await this.storage.completeMultipartUpload({
       key: row.storageKey,

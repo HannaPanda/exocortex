@@ -110,7 +110,7 @@ beforeAll(async () => {
     access,
     documents,
     settings,
-    new CellFileCopyService(prisma, storage, queues, logger),
+    new CellFileCopyService(prisma, storage, queues, logger, settingsStub()),
   );
 
   const suffix = Date.now().toString(36);

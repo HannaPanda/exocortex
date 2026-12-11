@@ -14,6 +14,9 @@ import {
 
 import { LOGGER } from '../common/logger.provider';
 import { OBJECT_STORAGE, PRISMA, QUEUES } from '../platform/platform.module';
+import { SettingsService } from '../platform/settings.service';
+
+import { assertStorageRoom } from './storage-quota';
 
 /** A stored value as `documentPropertyValue.findMany` returns it. */
 export interface CopyableValue {
@@ -81,7 +84,32 @@ export class CellFileCopyService {
     @Inject(OBJECT_STORAGE) private readonly storage: ObjectStorage,
     @Inject(QUEUES) private readonly queues: QueueRegistry,
     @Inject(LOGGER) private readonly logger: Logger,
+    private readonly settings: SettingsService,
   ) {}
+
+  /**
+   * Refuses copying the cell files of `rowIds` into their own workspace when
+   * the copies would take it past its storage limit (issue #272, step 1c).
+   * Asked by duplicating and by a template before the new page exists, so a
+   * refusal leaves nothing half made. Counts every file marked as a cell's on
+   * those rows; one a cell has already dropped and the sweep not yet
+   * collected counts too, which errs on the side of the limit.
+   */
+  async assertRoomForRows(workspaceId: string, rowIds: readonly string[]): Promise<void> {
+    if (rowIds.length === 0) return;
+    const sum = await this.prisma.attachment.aggregate({
+      where: {
+        workspaceId,
+        documentId: { in: [...rowIds] },
+        propertyId: { not: null },
+        deletedAt: null,
+        conversationId: null,
+      },
+      _sum: { byteSize: true, previewByteSize: true },
+    });
+    const bytes = (sum._sum.byteSize ?? 0) + (sum._sum.previewByteSize ?? 0);
+    if (bytes > 0) await assertStorageRoom(this.prisma, this.settings, workspaceId, bytes);
+  }
 
   /**
    * Copies every file the FILES values among `values` name onto `targetRowId`.
@@ -137,6 +165,18 @@ export class CellFileCopyService {
         })
       ).map((row) => [row.id, row] as const),
     );
+
+    // The whole copy against the workspace's storage limit before the first
+    // object (issue #272, step 1c): a refusal halfway would leave a row with
+    // some of its files.
+    const bytes = cells
+      .flatMap((cell) => cell.ids.map((id) => sources.get(id)))
+      .reduce(
+        (total, source) =>
+          source === undefined ? total : total + source.byteSize + (source.previewByteSize ?? 0),
+        0,
+      );
+    if (bytes > 0) await assertStorageRoom(this.prisma, this.settings, input.workspaceId, bytes);
 
     let anyText = false;
     for (const cell of cells) {

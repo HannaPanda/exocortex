@@ -721,6 +721,10 @@
       "maxUploadBytes": {
         "label": "Maximale bestandsgrootte per upload",
         "help": "Bovengrens voor een enkel bestand dat iemand uploadt. Grote bestanden gaan in delen rechtstreeks naar de opslag, dus dit is geen technische limiet, maar een beslissing over hoeveel opslagruimte een bestand mag kosten."
+      },
+      "workspaceStorageLimitBytes": {
+        "label": "Opslaglimiet per werkruimte",
+        "help": "Hoeveel ruimte een werkruimte met zijn bestanden en voorbeeldafbeeldingen maximaal mag innemen, ook op pagina’s in de prullenbak. Een upload daarboven wordt geweigerd; wat al is opgeslagen, blijft behouden. De limiet van de installatie geldt voor elke werkruimte als maximum; een werkruimte kan zichzelf alleen een strengere limiet opleggen. Het verbruik wordt weergegeven onder Beheer, Opslag."
       }
     }
   },

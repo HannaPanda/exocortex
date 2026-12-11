@@ -1969,5 +1969,15 @@
       "p3": "Agents with administrator permissions read the same numbers via a tool."
     },
     "where": "Administration, Storage."
+  },
+  "speichergrenze-je-arbeitsbereich": {
+    "title": "Storage limit per workspace",
+    "summary": "Admins set how much space a workspace and its files may occupy at most: a limit for all workspaces and, where needed, a stricter one for individual workspaces. An upload that would exceed it is rejected with a clear message. Without a setting, there is no limit.",
+    "details": {
+      "p1": "Under Administration, Storage, the limit is shown next to each workspace’s usage; that is where you set it for the entire installation or for an individual workspace. The installation limit is an upper bound: a workspace inherits it and can only give itself a stricter one in its settings, never a more generous one.",
+      "p2": "Counting works just like in the storage overview: every file that is not deleted, including on pages in the trash, plus preview images. Checks happen with every upload—for large chunked uploads, at the start and once more upon completion—when copying files from database cells, when adopting an image from chat, and for files created during rendering or building. What is already stored remains.",
+      "p3": "Agents with administrator permissions set the limit using exo_storage_limit_set and read it with exo_storage_usage. If an upload is rejected, the response states the limit, current usage, and the amount missing."
+    },
+    "where": "Administration, Storage. The installation limit is also under Administration, Settings, Attachments; a workspace’s own limit in its settings."
   }
 }

@@ -1969,5 +1969,15 @@
       "p3": "Agents met beheerdersrechten kunnen dezelfde cijfers via een tool uitlezen."
     },
     "where": "Beheer, Opslag."
+  },
+  "speichergrenze-je-arbeitsbereich": {
+    "title": "Opslaglimiet per werkruimte",
+    "summary": "Beheerders bepalen hoeveel ruimte een werkruimte met zijn bestanden maximaal mag innemen: één limiet voor alle werkruimten en, waar nodig, een strengere voor individuele. Een upload die hieroverheen zou gaan, wordt geweigerd met een duidelijke melding. Zonder instelling geldt er geen limiet.",
+    "details": {
+      "p1": "Onder Beheer, Opslag staat naast het verbruik van elke werkruimte de bijbehorende limiet; daar stel je deze in voor de hele installatie of voor een individuele werkruimte. De limiet van de installatie is een bovengrens: een werkruimte erft deze en kan zichzelf in zijn instellingen alleen een strengere opleggen, nooit een ruimere.",
+      "p2": "Het tellen gebeurt net als bij het opslagoverzicht: elk bestand dat niet is verwijderd, ook op pagina’s in de prullenbak, plus de voorbeeldafbeeldingen. Er wordt gecontroleerd bij elke upload, bij een grote upload in delen al bij de start en nogmaals bij het afronden, bij het kopiëren van bestanden uit databasecellen, bij het overnemen van een afbeelding uit de chat en bij bestanden die ontstaan tijdens het renderen of bouwen. Wat al is opgeslagen, blijft behouden.",
+      "p3": "Agents met beheerdersrechten stellen de limiet in met exo_storage_limit_set en lezen deze uit met exo_storage_usage. Als een upload wordt geweigerd, vermeldt het antwoord de limiet, het verbruik en de ontbrekende hoeveelheid."
+    },
+    "where": "Beheer, Opslag. De limiet van de installatie vind je ook onder Beheer, Instellingen, Bijlagen; de eigen limiet van een werkruimte in de instellingen daarvan."
   }
 }

@@ -164,7 +164,8 @@
     "download_ticket_invalid": "Dit downloadticket is niet meer geldig. Het is al gebruikt, verlopen of was nooit geldig. Vraag een nieuwe aan.",
     "large_upload_invalid": "Dit uploadadres is niet meer geldig. De upload is voltooid, geannuleerd of verlopen. Start hem opnieuw.",
     "large_upload_incomplete": "Er ontbreken nog delen van het bestand. Upload deze en voltooi de upload daarna.",
-    "large_upload_ended": "Deze upload is al beëindigd."
+    "large_upload_ended": "Deze upload is al beëindigd.",
+    "storage_limit_reached": "De opslagruimte van deze werkruimte is vol: met dit bestand zou de limiet worden overschreden. Verwijder bestanden die je niet meer nodig hebt (ze tellen ook in de prullenbak nog mee), of vraag de beheerder om de limiet te verhogen."
   },
   "boundary": {
     "pageTitle": "Deze pagina kon niet worden geladen",

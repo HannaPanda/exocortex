@@ -27,6 +27,8 @@ import {
   storageUsageResponseSchema,
   type UpdateSettingsRequest,
   updateSettingsRequestSchema,
+  type UpdateStorageLimitRequest,
+  updateStorageLimitRequestSchema,
   type UpdateUserRoleRequest,
   updateUserRoleRequestSchema,
   type UpdateUserStatusRequest,
@@ -107,6 +109,23 @@ export class AdminController {
   @ApiOkResponse({ schema: openApiResponseSchema(storageUsageResponseSchema) })
   async storage(): Promise<StorageUsageResponse> {
     return this.storageUsage.usage();
+  }
+
+  /**
+   * Sets the storage limit of the deployment or of one workspace (issue #272,
+   * step 1c). Its own route beside the settings form because the limit is
+   * also an agent's to set (`exo_storage_limit_set`), which
+   * `/api/admin/settings` deliberately is not: a storage limit decides what
+   * the deployment pays for, never what an agent may do.
+   */
+  @Patch('storage/limit')
+  @ApiBody({ schema: openApiSchema(updateStorageLimitRequestSchema) })
+  @ApiOkResponse({ schema: openApiResponseSchema(storageUsageResponseSchema) })
+  async setStorageLimit(
+    @CurrentSession() session: VerifiedSession,
+    @Body(zodPipe(updateStorageLimitRequestSchema)) body: UpdateStorageLimitRequest,
+  ): Promise<StorageUsageResponse> {
+    return this.storageUsage.setLimit(body, session.userId);
   }
 
   @Get('settings')

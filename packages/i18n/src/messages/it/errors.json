@@ -164,7 +164,8 @@
     "download_ticket_invalid": "Questo ticket di download non è più valido. È già stato usato, è scaduto oppure non è mai stato valido. Richiedine uno nuovo.",
     "large_upload_invalid": "Questo indirizzo di caricamento non è più valido. Il caricamento è completato, annullato o scaduto. Riavvialo.",
     "large_upload_incomplete": "Mancano ancora delle parti del file. Caricale e poi completa il caricamento.",
-    "large_upload_ended": "Questo caricamento è già terminato."
+    "large_upload_ended": "Questo caricamento è già terminato.",
+    "storage_limit_reached": "Lo spazio di archiviazione di quest’area di lavoro è pieno: con questo file supererebbe il limite. Elimina i file che non ti servono più (occupano spazio anche se sono nel cestino) oppure chiedi all’amministrazione di aumentare il limite."
   },
   "boundary": {
     "pageTitle": "Impossibile caricare questa pagina",

@@ -164,7 +164,8 @@
     "download_ticket_invalid": "This download ticket is no longer valid. It has already been used, expired, or was never valid. Get a new one.",
     "large_upload_invalid": "This upload URL is no longer valid. The upload is finished, canceled, or expired. Please start it again.",
     "large_upload_incomplete": "Some parts of the file are still missing. Upload them and then complete the upload.",
-    "large_upload_ended": "This upload has already ended."
+    "large_upload_ended": "This upload has already ended.",
+    "storage_limit_reached": "This workspace’s storage is full: this file would put it over its limit. Delete files you no longer need (they still count while in the trash), or ask an admin to increase the limit."
   },
   "boundary": {
     "pageTitle": "This page could not be loaded",

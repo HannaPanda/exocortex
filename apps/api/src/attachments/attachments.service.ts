@@ -56,6 +56,7 @@ import {
 } from './attachment-text-projection';
 import { CellFilesService } from './cell-files.service';
 import { fetchRemoteFile } from './remote-file';
+import { assertStorageRoom } from './storage-quota';
 import { requireUploadRole } from './upload-access';
 
 export interface UploadInput {
@@ -151,6 +152,9 @@ export class AttachmentsService {
     // The deployment's own limit (issue #272), which an admin may set below
     // the request limit above.
     await this.assertWithinUploadLimit(input.body.byteLength);
+    // And the workspace's storage limit (issue #272, step 1c). The preview
+    // made below is not known yet; it counts towards the next file.
+    await this.assertStorageRoom(input.workspaceId, input.body.byteLength);
 
     await this.assertAttachTarget(input.workspaceId, input.documentId);
     // A file for a database cell (issue #245). Asked only when one is named,
@@ -295,6 +299,15 @@ export class AttachmentsService {
         { maxBytes },
       );
     }
+  }
+
+  /**
+   * Throws when `byteSize` more would take the workspace past its storage
+   * limit (issue #272, step 1c). Shared with the large upload, which asks at
+   * its start and again before it joins the parts.
+   */
+  async assertStorageRoom(workspaceId: string, byteSize: number): Promise<void> {
+    await assertStorageRoom(this.prisma, this.settings, workspaceId, byteSize);
   }
 
   /**

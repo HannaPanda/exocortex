@@ -164,7 +164,8 @@
     "download_ticket_invalid": "Ce ticket de téléchargement n’est plus valide. Il a déjà été utilisé, a expiré ou n’a jamais été valide. Demande-en un nouveau.",
     "large_upload_invalid": "Cette adresse de téléversement n’est plus valide. Le téléversement est terminé, annulé ou a expiré. Relance-le.",
     "large_upload_incomplete": "Il manque encore des parties du fichier. Téléverse-les, puis termine le téléversement.",
-    "large_upload_ended": "Ce téléversement est déjà terminé."
+    "large_upload_ended": "Ce téléversement est déjà terminé.",
+    "storage_limit_reached": "Le stockage de cet espace de travail est plein : avec ce fichier, il dépasserait sa limite. Supprime des fichiers dont tu n’as plus besoin (ceux dans la corbeille comptent aussi) ou demande à l’administration de relever la limite."
   },
   "boundary": {
     "pageTitle": "Impossible de charger cette page",

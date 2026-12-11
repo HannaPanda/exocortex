@@ -164,7 +164,8 @@
     "download_ticket_invalid": "Este vale de descarga ya no es válido. Ya se ha usado, ha caducado o nunca fue válido. Consigue uno nuevo.",
     "large_upload_invalid": "Esta dirección de subida ya no es válida. La subida ha finalizado, se ha cancelado o ha caducado. Iníciala de nuevo.",
     "large_upload_incomplete": "Todavía faltan partes del archivo. Súbelas y luego completa la subida.",
-    "large_upload_ended": "Esta subida ya ha finalizado."
+    "large_upload_ended": "Esta subida ya ha finalizado.",
+    "storage_limit_reached": "El almacenamiento de este espacio de trabajo está lleno: con este archivo superaría su límite. Elimina archivos que ya no necesites (los de la papelera también cuentan) o pide a la administración que aumente el límite."
   },
   "boundary": {
     "pageTitle": "No se ha podido cargar esta página",

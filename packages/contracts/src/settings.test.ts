@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  exceedsSettingCeiling,
   limitedValueOf,
   resolveSettings,
   SETTING_CEILINGS,
@@ -124,11 +125,12 @@ describe('SETTING_NUMBER_RANGES', () => {
 });
 
 describe('SETTING_ZERO_MEANS', () => {
-  it('lists the seven settings where 0 means no limit, each one accepting 0', () => {
+  it('lists the eight settings where 0 means no limit, each one accepting 0', () => {
     expect(Object.keys(SETTING_ZERO_MEANS).sort()).toEqual(
       [
         'agents.journalRetentionDays',
         'ai.runPayloadRetentionDays',
+        'attachments.workspaceStorageLimitBytes',
         'automations.runRetentionDays',
         'memory.factHalfLifeDays',
         'memory.retentionDays',
@@ -251,6 +253,32 @@ describe('workspace overrides', () => {
       workspaceRows: stored,
     });
     expect(after.settings['ai.maxRunMs']).toBe(120_000);
+  });
+
+  it('reads a 0 that means no limit as the loosest value, not the smallest', () => {
+    const key = 'attachments.workspaceStorageLimitBytes';
+    const gib = 1_024 * 1_024 * 1_024;
+    // No limit for the deployment leaves the workspace its own.
+    expect(
+      resolveSettings({ rows: [], workspaceRows: [{ key, value: 5 * gib }] }).settings[key],
+    ).toBe(5 * gib);
+    // A workspace asking for none gets the deployment's.
+    expect(
+      resolveSettings({ rows: [{ key, value: 10 * gib }], workspaceRows: [{ key, value: 0 }] })
+        .settings[key],
+    ).toBe(10 * gib);
+    // Otherwise the smaller of the two, as for any ceiling.
+    expect(
+      resolveSettings({
+        rows: [{ key, value: 10 * gib }],
+        workspaceRows: [{ key, value: 20 * gib }],
+      }).settings[key],
+    ).toBe(10 * gib);
+    expect(exceedsSettingCeiling(key, 0, 10 * gib)).toBe(true);
+    expect(exceedsSettingCeiling(key, 20 * gib, 10 * gib)).toBe(true);
+    expect(exceedsSettingCeiling(key, 5 * gib, 10 * gib)).toBe(false);
+    expect(exceedsSettingCeiling(key, 5 * gib, 0)).toBe(false);
+    expect(limitedValueOf(key)).toBe(10 * gib);
   });
 
   it('clamps an ordered enum to the stricter of the two values', () => {

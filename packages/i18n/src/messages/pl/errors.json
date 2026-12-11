@@ -164,7 +164,8 @@
     "download_ticket_invalid": "Ten bilet pobierania jest już nieważny. Został już wykorzystany, wygasł lub nigdy nie był ważny. Pobierz nowy.",
     "large_upload_invalid": "Ten adres przesyłania nie jest już ważny. Przesyłanie zostało zakończone, anulowane lub wygasło. Rozpocznij je ponownie.",
     "large_upload_incomplete": "Brakuje jeszcze części pliku. Prześlij je, a następnie sfinalizuj przesyłanie.",
-    "large_upload_ended": "To przesyłanie zostało już zakończone."
+    "large_upload_ended": "To przesyłanie zostało już zakończone.",
+    "storage_limit_reached": "Miejsce w tym obszarze roboczym jest zapełnione: z tym plikiem limit zostałby przekroczony. Usuń pliki, których już nie potrzebujesz (te w koszu też się wliczają), lub poproś administrację o zwiększenie limitu."
   },
   "boundary": {
     "pageTitle": "Nie udało się załadować tej strony",

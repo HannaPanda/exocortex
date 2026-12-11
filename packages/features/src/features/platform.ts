@@ -255,4 +255,13 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     tools: ['exo_storage_usage'],
     claims: { screens: ['/admin/speicher'] },
   }),
+  defineFeature({
+    id: 'speichergrenze-je-arbeitsbereich',
+    area: 'verwaltung',
+    since: '2026-12-11',
+    references: ['#272'],
+    ui: { path: '/admin/speicher' },
+    tools: ['exo_storage_limit_set'],
+    settings: ['attachments.workspaceStorageLimitBytes'],
+  }),
 ];

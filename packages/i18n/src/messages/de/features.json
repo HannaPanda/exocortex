@@ -1969,5 +1969,15 @@
       "p3": "Agenten mit Administratorrechten lesen dieselben Zahlen über ein Werkzeug."
     },
     "where": "Verwaltung, Speicher."
+  },
+  "speichergrenze-je-arbeitsbereich": {
+    "title": "Speichergrenze je Arbeitsbereich",
+    "summary": "Admins legen fest, wie viel Platz ein Arbeitsbereich mit seinen Dateien höchstens belegen darf: eine Grenze für alle Arbeitsbereiche und, wo nötig, eine strengere für einzelne. Ein Upload, der darüber hinausginge, wird mit einer klaren Meldung abgelehnt. Ohne Einstellung gibt es keine Grenze.",
+    "details": {
+      "p1": "Unter Verwaltung, Speicher steht neben dem Verbrauch jedes Arbeitsbereichs seine Grenze; dort setzt du sie für die ganze Installation oder für einen einzelnen Arbeitsbereich. Die Grenze der Installation ist eine Obergrenze: ein Arbeitsbereich erbt sie und kann sich selbst in seinen Einstellungen nur eine strengere geben, nie eine großzügigere.",
+      "p2": "Gezählt wird wie bei der Übersicht des Speichers: jede Datei, die nicht gelöscht ist, auch auf Seiten im Papierkorb, und die Vorschaubilder. Geprüft wird bei jedem Upload, bei einem großen Upload in Teilen schon beim Start und noch einmal beim Abschluss, beim Kopieren von Dateien aus Datenbankzellen, beim Übernehmen eines Bildes aus dem Chat und bei Dateien, die beim Rendern oder Bauen entstehen. Was schon gespeichert ist, bleibt.",
+      "p3": "Agenten mit Administratorrechten setzen die Grenze mit exo_storage_limit_set und lesen sie mit exo_storage_usage. Wird ein Upload abgelehnt, nennt die Antwort Grenze, Verbrauch und die fehlende Menge."
+    },
+    "where": "Verwaltung, Speicher. Die Grenze der Installation auch unter Verwaltung, Einstellungen, Anhänge; die eigene eines Arbeitsbereichs in dessen Einstellungen."
   }
 }

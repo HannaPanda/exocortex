@@ -1969,5 +1969,15 @@
       "p3": "Agenci z uprawnieniami administratora odczytują te same dane za pomocą narzędzia."
     },
     "where": "Administracja, Pamięć."
+  },
+  "speichergrenze-je-arbeitsbereich": {
+    "title": "Limit pamięci na obszar roboczy",
+    "summary": "Administratorzy określają maksymalną ilość miejsca, jaką pliki danego obszaru roboczego mogą zająć: jeden limit dla wszystkich obszarów roboczych oraz, w razie potrzeby, bardziej rygorystyczny dla poszczególnych. Przesłanie pliku przekraczające limit zostanie odrzucone z jasnym komunikatem. Bez konfiguracji limit nie obowiązuje.",
+    "details": {
+      "p1": "W sekcji Administracja, Pamięć obok zużycia każdego obszaru roboczego widnieje jego limit; tam ustawisz go dla całej instalacji lub dla pojedynczego obszaru roboczego. Limit instalacji jest pułapem: obszar roboczy go dziedziczy i we własnych ustawieniach może nadać sobie wyłącznie bardziej rygorystyczny limit, nigdy bardziej swobodny.",
+      "p2": "Miejsce jest liczone tak samo jak w przeglądzie pamięci: każdy plik, który nie został usunięty, również na stronach w koszu, oraz miniatury. Weryfikacja następuje przy każdym przesłaniu pliku (w przypadku dużych plików wysyłanych partiami: już na początku i ponownie przy ukończeniu), przy kopiowaniu plików z komórek bazy danych, przy pobieraniu obrazu z czatu oraz przy plikach powstających podczas renderowania lub kompilacji. To, co już zapisano, pozostaje na miejscu.",
+      "p3": "Agenci z uprawnieniami administratora ustawiają limit za pomocą exo_storage_limit_set i odczytują go przez exo_storage_usage. Jeśli przesłanie pliku zostanie odrzucone, odpowiedź wskaże limit, zużycie i brakującą ilość miejsca."
+    },
+    "where": "Administracja, Pamięć. Limit instalacji znajduje się również w Administracja, Ustawienia, Załączniki; własny limit obszaru roboczego w jego ustawieniach."
   }
 }

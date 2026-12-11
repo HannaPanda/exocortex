@@ -721,6 +721,10 @@
       "maxUploadBytes": {
         "label": "Tamaño máximo de archivo por subida",
         "help": "Límite para un archivo individual que alguien suba. Los archivos grandes van directamente al almacenamiento por partes, por lo que no es un límite técnico, sino una decisión sobre cuánto almacenamiento puede consumir un archivo."
+      },
+      "workspaceStorageLimitBytes": {
+        "label": "Límite de almacenamiento por espacio de trabajo",
+        "help": "Espacio máximo que puede ocupar un espacio de trabajo con sus archivos y miniaturas, incluidas las páginas en la papelera. Las subidas que lo superen se rechazarán; lo que ya esté guardado se mantendrá. El límite de la instalación actúa como tope máximo para cada espacio de trabajo; un espacio de trabajo solo puede fijarse uno más estricto. Puedes ver el consumo en Administración, Almacenamiento."
       }
     }
   },

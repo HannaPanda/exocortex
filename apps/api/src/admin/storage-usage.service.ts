@@ -1,9 +1,22 @@
 import { Inject, Injectable } from '@nestjs/common';
 
-import { type StorageUsageFigures, type StorageUsageResponse } from '@exocortex/contracts';
+import {
+  type StorageUsageFigures,
+  type StorageUsageResponse,
+  type UpdateStorageLimitRequest,
+} from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 
+import { AppError } from '../common/app-error';
 import { PRISMA } from '../platform/platform-tokens';
+import { SettingsService } from '../platform/settings.service';
+
+const LIMIT_KEY = 'attachments.workspaceStorageLimitBytes';
+
+/** A stored limit as the answer names it: 0 is none. */
+function limitOrNull(bytes: number): number | null {
+  return bytes === 0 ? null : bytes;
+}
 
 /**
  * The object storage each workspace occupies (issue #272, step 1b), for the
@@ -17,7 +30,10 @@ import { PRISMA } from '../platform/platform-tokens';
  */
 @Injectable()
 export class StorageUsageService {
-  constructor(@Inject(PRISMA) private readonly prisma: PrismaClient) {}
+  constructor(
+    @Inject(PRISMA) private readonly prisma: PrismaClient,
+    private readonly settings: SettingsService,
+  ) {}
 
   async usage(): Promise<StorageUsageResponse> {
     const [workspaces, groups] = await Promise.all([
@@ -45,6 +61,22 @@ export class StorageUsageService {
     ]);
 
     const byWorkspace = new Map(groups.map((group) => [group.workspaceId, group]));
+    // The limit each workspace resolves to (issue #272, step 1c): one cached
+    // resolution per workspace, the same the uploads ask.
+    const limits = new Map(
+      await Promise.all(
+        workspaces.map(async (workspace) => {
+          const resolved = await this.settings.forWorkspace(workspace.id);
+          return [
+            workspace.id,
+            {
+              limitBytes: limitOrNull(resolved.settings[LIMIT_KEY]),
+              ownLimit: resolved.overriddenKeys.includes(LIMIT_KEY),
+            },
+          ] as const;
+        }),
+      ),
+    );
     const rows = workspaces.map((workspace) => {
       const group = byWorkspace.get(workspace.id);
       const files: StorageUsageFigures = {
@@ -67,6 +99,7 @@ export class StorageUsageService {
         files,
         previews,
         totalBytes: files.bytes + previews.bytes,
+        ...(limits.get(workspace.id) ?? { limitBytes: null, ownLimit: false }),
       };
     });
     rows.sort((a, b) => b.totalBytes - a.totalBytes || a.name.localeCompare(b.name));
@@ -77,9 +110,41 @@ export class StorageUsageService {
     });
     const files = sum((row) => row.files);
     const previews = sum((row) => row.previews);
+    const deployment = await this.settings.get();
     return {
       workspaces: rows,
       total: { files, previews, totalBytes: files.bytes + previews.bytes },
+      deploymentLimitBytes: limitOrNull(deployment[LIMIT_KEY]),
     };
+  }
+
+  /**
+   * Sets the deployment's limit or one workspace's own (issue #272, step 1c),
+   * through the ordinary settings service: the same rows the settings forms
+   * write, with the same audit entry and the same ceiling check, so a
+   * workspace's limit above the deployment's is refused here too.
+   */
+  async setLimit(
+    request: UpdateStorageLimitRequest,
+    actorId: string,
+  ): Promise<StorageUsageResponse> {
+    if (request.workspaceId === undefined) {
+      await this.settings.update({ patch: { [LIMIT_KEY]: request.limitBytes ?? 0 }, actorId });
+    } else {
+      const workspace = await this.prisma.workspace.findUnique({
+        where: { id: request.workspaceId },
+        select: { id: true },
+      });
+      if (workspace === null) throw AppError.notFound('Workspace');
+      await this.settings.updateForWorkspace({
+        workspaceId: workspace.id,
+        patch:
+          request.limitBytes === null
+            ? { reset: [LIMIT_KEY] }
+            : { [LIMIT_KEY]: request.limitBytes },
+        actorId,
+      });
+    }
+    return this.usage();
   }
 }

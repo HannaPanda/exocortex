@@ -266,6 +266,13 @@ export class TemplatesService {
       warnings.push('Eingebettete Datenbanken zeigen in der Kopie auf dieselbe Datenbank.');
     }
 
+    // A row made from a template copies its cell files (issue #316); whether
+    // they fit the workspace's storage limit is asked before the page exists
+    // (issue #272, step 1c), on the same condition `copyProperties` copies.
+    if (parent?.type === 'COLLECTION' && template.document.parentId === parent.id) {
+      await this.cellFiles.assertRoomForRows(context.workspaceId, [input.documentId]);
+    }
+
     const iconColor = toIconColor(template.document.iconColor);
     const created = await this.documents.create({
       workspaceId: context.workspaceId,

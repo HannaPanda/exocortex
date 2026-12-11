@@ -81,6 +81,8 @@ beforeAll(async () => {
       // The upload limit is the one number asked for; every switch is off.
       getKey: async (key: string) =>
         key === 'attachments.maxUploadBytes' ? Number.MAX_SAFE_INTEGER : false,
+      // No storage limit for the workspace (issue #272, step 1c).
+      forWorkspace: async () => ({ settings: { 'attachments.workspaceStorageLimitBytes': 0 } }),
     } as unknown as ConstructorParameters<typeof AttachmentsService>[7],
     cellFiles,
   );

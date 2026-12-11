@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-353 routes are reachable from at least one client; 210 from all three.
+354 routes are reachable from at least one client; 211 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -197,6 +197,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/workspaces/:x/workflows` | ✓ | ✓ | ✓ | `exo_workflow_list` |
 | `PATCH /api/admin/ai-models/:x` | ✓ | · | · | — |
 | `PATCH /api/admin/settings` | ✓ | · | · | — |
+| `PATCH /api/admin/storage/limit` | ✓ | ✓ | ✓ | `exo_storage_limit_set` |
 | `PATCH /api/admin/tool-routing` | · | ✓ | ✓ | `exo_tool_routing_set` |
 | `PATCH /api/admin/users/:x` | ✓ | · | · | — |
 | `PATCH /api/admin/users/:x/status` | ✓ | ✓ | ✓ | `exo_user_set_disabled` |

@@ -220,7 +220,8 @@ the deliberate way back onto the deployment key.
 | `ai.pdfMaxBytes`                              | int 1024–52428800              | `10485760`                          | Largest PDF that is extracted.                                                                                                                                                                                                                                                                                                                                                                 |
 | `ai.officeExtractionEnabled`                  | boolean                        | `true`                              | Whether the `attachment-text` queue reads Word, Excel, PowerPoint, OpenDocument, RTF, EPUB and CSV attachments. On by default, unlike the PDF engines: this one is a local library call with no container, no network and no tokens (ADR-050).                                                                                                                                                 |
 | `ai.officeMaxBytes`                           | int 1024–104857600             | `26214400`                          | Largest office document that is extracted. Higher than the PDF limit because a compressed XML package of a given size is far more text than a PDF of that size.                                                                                                                                                                                                                                |
-| `attachments.maxUploadBytes`                  | int 1048576–107374182400       | `10737418240`                       | Largest file one upload may bring (issue #272). Deployment-wide; a file above the API's own 25 MB request limit goes into the storage in parts, so this is a decision about storage cost, not a technical limit. A per-workspace limit follows once storage use per workspace is visible.                                                                                                      |
+| `attachments.maxUploadBytes`                  | int 1048576–107374182400       | `10737418240`                       | Largest file one upload may bring (issue #272). Deployment-wide; a file above the API's own 25 MB request limit goes into the storage in parts, so this is a decision about storage cost, not a technical limit.                                                                                                                                                                               |
+| `attachments.workspaceStorageLimitBytes`      | int 0–1125899906842624         | `0`                                 | Storage one workspace may occupy with its files and previews, 0 for none (issue #272, step 1c). Workspace-overridable under the deployment's value as a ceiling; see "Storage limit per workspace" below.                                                                                                                                                                                      |
 | `ai.imageGenerationEnabled`                   | bool                           | `false`                             | Lets a page cover be drawn from a prompt. Off by default: every picture is a paid call.                                                                                                                                                                                                                                                                                                        |
 | `ai.imageModelSlug`                           | string \| null                 | `null`                              | Image-capable model, e.g. `google/gemini-2.5-flash-image`. Null leaves the feature unavailable however the flag above is set.                                                                                                                                                                                                                                                                  |
 | `mcp.enabled`                                 | boolean                        | `true`                              | Master switch for the MCP tool surface.                                                                                                                                                                                                                                                                                                                                                        |
@@ -538,9 +539,48 @@ numbers:
 - rendered files and project build artifacts are attachments and count in
   the workspace they belong to.
 
-This is the ground for sharing the cost (#262) and for a per-workspace limit
-(Johanna's decision on #272: a limit per workspace only once these numbers
-show the real stock). Neither exists yet.
+This is the ground for sharing the cost (#262), which does not exist yet,
+and for the storage limit below.
+
+### Storage limit per workspace
+
+`attachments.workspaceStorageLimitBytes` (issue #272, step 1c; 0 is none, the
+default, Johanna 2026-12-10). It is an ordinary workspace-scoped setting with
+a ceiling (ADR-023): the deployment's value is what every workspace inherits
+and the most any may have, and a workspace may hold itself to less in its
+own settings. The ceiling's 0 is the loosest value, not the smallest
+(`clampToCeiling`, `exceedsSettingCeiling` in `packages/contracts`), so a
+deployment without a limit leaves a workspace's own, and a workspace asking
+for none gets the deployment's.
+
+Where it is set: the deployment's in the settings form (group Anhänge) or on
+`/admin/speicher`, a workspace's own on `/admin/speicher` or in that
+workspace's settings by its owner or admin. `/admin/speicher` and
+`exo_storage_limit_set` go through `PATCH /api/admin/storage/limit`
+(`{ workspaceId?, limitBytes | null }`, admins only), its own route because
+`/api/admin/settings` is deliberately out of an agent's reach; it writes the
+same rows through the same settings service, ceiling check included. The
+report shows each workspace's effective limit and whether it is its own.
+
+What counts is what the report counts: files and previews of live
+attachments, also on pages in the trash. `assertStorageRoom`
+(`apps/api/src/attachments/storage-quota.ts`) is asked before an object is
+stored, with the bytes about to be added, by:
+
+- every ordinary upload (`AttachmentsService.upload`), which is also the path
+  of upload tickets, chat pictures, a chat picture copied onto a page, covers,
+  image imports and every file the worker stores (render artifacts, project
+  builds, generated pictures);
+- the large upload at its start, with the announced size, and again before
+  the parts are joined; refused at the end it stays open, so freeing room
+  and completing again keeps the parts;
+- copying cell files (#316): duplicating rows and using a template ask for
+  all of a row's cell files before the new page exists.
+
+A refusal is `storage_limit_reached` (409) with `limitBytes`, `usedBytes` and
+`requestedBytes` in `details`. Files already stored stay; lowering a limit
+below the use only refuses the next upload. Two uploads at the same moment
+can both pass; the limit is about cost, not a reservation.
 
 ## Connections: API tokens and connected applications
 

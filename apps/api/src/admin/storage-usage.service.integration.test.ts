@@ -2,6 +2,11 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { loadDotEnv } from '@exocortex/config';
 import { createPrismaClient, type PrismaClient } from '@exocortex/database';
+import { createLogger } from '@exocortex/logger';
+
+import { assertStorageRoom } from '../attachments/storage-quota';
+import { OutboxService } from '../common/outbox.service';
+import { SettingsService } from '../platform/settings.service';
 
 import { StorageUsageService } from './storage-usage.service';
 
@@ -17,13 +22,17 @@ loadDotEnv();
 
 let prisma: PrismaClient;
 let service: StorageUsageService;
+let settings: SettingsService;
+const GIB = 1_024 * 1_024 * 1_024;
 let userId: string;
 let fullId: string;
 let emptyId: string;
 
 beforeAll(async () => {
   prisma = createPrismaClient({ databaseUrl: process.env.DATABASE_URL });
-  service = new StorageUsageService(prisma);
+  const logger = createLogger({ name: 'api-test', level: 'silent' });
+  settings = new SettingsService(prisma, logger, new OutboxService(prisma, logger));
+  service = new StorageUsageService(prisma, settings);
 
   const suffix = Date.now().toString(36);
   const user = await prisma.user.create({
@@ -88,6 +97,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  await prisma.setting.deleteMany({ where: { key: 'attachments.workspaceStorageLimitBytes' } });
   await prisma.workspace.deleteMany({ where: { id: { in: [fullId, emptyId] } } });
   await prisma.user.delete({ where: { id: userId } });
   await prisma.$disconnect();
@@ -122,5 +132,46 @@ describe('StorageUsageService', () => {
     expect(usage.total.totalBytes).toBe(
       usage.workspaces.reduce((sum, row) => sum + row.totalBytes, 0),
     );
+  });
+
+  it('sets limits, holds a workspace under the deployment, and refuses past them', async () => {
+    // No limit anywhere is the default.
+    const before = await service.usage();
+    expect(before.deploymentLimitBytes).toBeNull();
+    await assertStorageRoom(prisma, settings, fullId, 10 * GIB);
+
+    const own = await service.setLimit({ workspaceId: fullId, limitBytes: 3 * GIB }, userId);
+    expect(own.workspaces.find((row) => row.workspaceId === fullId)).toMatchObject({
+      limitBytes: 3 * GIB,
+      ownLimit: true,
+    });
+    expect(own.workspaces.find((row) => row.workspaceId === emptyId)).toMatchObject({
+      limitBytes: null,
+      ownLimit: false,
+    });
+    // 3 000 042 000 bytes in use, 3 221 225 472 allowed.
+    await assertStorageRoom(prisma, settings, fullId, 200_000_000);
+    await expect(assertStorageRoom(prisma, settings, fullId, 300_000_000)).rejects.toMatchObject({
+      code: 'storage_limit_reached',
+      details: { limitBytes: 3 * GIB, usedBytes: 3_000_042_000, requestedBytes: 300_000_000 },
+    });
+
+    // The deployment's limit is a ceiling the workspace's own stays under.
+    const ceiling = await service.setLimit({ limitBytes: 2 * GIB }, userId);
+    expect(ceiling.deploymentLimitBytes).toBe(2 * GIB);
+    expect(ceiling.workspaces.find((row) => row.workspaceId === fullId)?.limitBytes).toBe(2 * GIB);
+    expect(ceiling.workspaces.find((row) => row.workspaceId === emptyId)?.limitBytes).toBe(2 * GIB);
+    await expect(
+      service.setLimit({ workspaceId: fullId, limitBytes: 4 * GIB }, userId),
+    ).rejects.toMatchObject({ code: 'setting_above_deployment_ceiling' });
+
+    // Back to none: the workspace's own reset, the deployment's removed.
+    await service.setLimit({ workspaceId: fullId, limitBytes: null }, userId);
+    const after = await service.setLimit({ limitBytes: null }, userId);
+    expect(after.deploymentLimitBytes).toBeNull();
+    expect(after.workspaces.find((row) => row.workspaceId === fullId)).toMatchObject({
+      limitBytes: null,
+      ownLimit: false,
+    });
   });
 });

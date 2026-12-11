@@ -1969,5 +1969,15 @@
       "p3": "Gli agenti con privilegi di amministrazione possono leggere gli stessi dati tramite uno strumento."
     },
     "where": "Amministrazione, Archiviazione."
+  },
+  "speichergrenze-je-arbeitsbereich": {
+    "title": "Limite di archiviazione per area di lavoro",
+    "summary": "I responsabili stabiliscono lo spazio massimo che un’area di lavoro può occupare con i suoi file: un limite per tutte le aree di lavoro e, dove necessario, uno più restrittivo per aree specifiche. Un caricamento che supererebbe la soglia viene rifiutato con un messaggio chiaro. Senza questa impostazione non c’è alcun limite.",
+    "details": {
+      "p1": "In Amministrazione, Memoria trovi accanto all’utilizzo di ogni area di lavoro il suo limite; puoi impostarlo lì per l’intera installazione o per una singola area di lavoro. Il limite dell’installazione è un tetto massimo: un’area di lavoro lo eredita e può definirne nelle proprie impostazioni solo uno più restrittivo, mai uno più generoso.",
+      "p2": "Il calcolo avviene come nella panoramica della memoria: ogni file non eliminato, inclusi quelli delle pagine nel cestino, e le miniature. Il controllo avviene a ogni caricamento; in caso di upload di grandi dimensioni a pezzi, viene verificato già all’avvio e di nuovo al termine, oltre che durante la copia di file da celle di database, l’acquisizione di un’immagine dalla chat e per i file generati durante il rendering o la compilazione. I dati già archiviati restano conservati.",
+      "p3": "Gli agenti con privilegi di amministratore impostano il limite con exo_storage_limit_set e lo leggono con exo_storage_usage. Se un caricamento viene rifiutato, la risposta indica il limite, l’utilizzo attuale e lo spazio mancante."
+    },
+    "where": "Amministrazione, Memoria. Il limite dell’installazione si trova anche in Amministrazione, Impostazioni, Allegati; il limite specifico di un’area di lavoro nelle impostazioni dell’area stessa."
   }
 }

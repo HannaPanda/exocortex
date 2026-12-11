@@ -721,6 +721,10 @@
       "maxUploadBytes": {
         "label": "Maksymalny rozmiar pliku na upload",
         "help": "Górny limit dla pojedynczego przesyłanego pliku. Duże pliki trafiają do magazynu w częściach, więc nie jest to ograniczenie techniczne, lecz decyzja o tym, ile miejsca w magazynie może zająć jeden plik."
+      },
+      "workspaceStorageLimitBytes": {
+        "label": "Limit pamięci na obszar roboczy",
+        "help": "Maksymalna ilość miejsca, jaką obszar roboczy może zająć swoimi plikami i miniaturami, wliczając w to strony w koszu. Przesyłanie plików powyżej limitu zostanie odrzucone, a to, co zostało już zapisane, pozostaje. Limit całej instalacji stanowi górną granicę dla każdego obszaru roboczego; obszar roboczy może ustawić sobie tylko bardziej rygorystyczny limit. Użycie pamięci można sprawdzić w sekcji Administracja, Pamięć."
       }
     }
   },

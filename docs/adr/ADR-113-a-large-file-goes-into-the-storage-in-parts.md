@@ -71,6 +71,9 @@ storage's CORS rule for that is written by the API at start
 - A file above 5 GB cannot be copied by `copyObject` (S3's single-copy
   limit), which only a duplicated database row with such a file in a cell
   would try.
-- The limit per workspace (ADR-023 scopes) is still open, and so are
-  streaming with range requests and sharing a single file (issue #272,
-  steps 4 and 1b).
+- The limit per workspace came with step 1c as the setting
+  `attachments.workspaceStorageLimitBytes` (ADR-023 scopes, 0 for none),
+  checked at the start against the announced size and again before the
+  parts are joined (`docs/admin.md`, "Storage limit per workspace").
+  Streaming with range requests and sharing a single file are still open
+  (issue #272, step 4).

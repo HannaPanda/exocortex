@@ -18,5 +18,11 @@ export function settingsStub(overrides: Partial<Settings> = {}): SettingsService
   return {
     get: async (): Promise<Settings> => resolved,
     getForWorkspace: async (): Promise<Settings> => resolved,
+    forWorkspace: async () => ({
+      settings: resolved,
+      deploymentSettings: resolved,
+      overriddenKeys: [],
+      invalidKeys: [],
+    }),
   } as unknown as SettingsService;
 }

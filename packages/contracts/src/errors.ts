@@ -373,6 +373,12 @@ export const API_ERROR_CODES = [
   'large_upload_incomplete',
   /** A large upload that has already ended was asked to change. */
   'large_upload_ended',
+  /**
+   * The file would take its workspace past the storage limit an admin set
+   * (issue #272, step 1c). `details` carries `limitBytes`, `usedBytes` and
+   * `requestedBytes`, so every surface can say by how much.
+   */
+  'storage_limit_reached',
 ] as const;
 
 export const apiErrorCodeSchema = z.enum(API_ERROR_CODES);
@@ -646,4 +652,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   large_upload_invalid: 404,
   large_upload_incomplete: 409,
   large_upload_ended: 409,
+  // 409 like an oversized page: the request is well formed, the workspace's
+  // state refuses it, and the same file fits once something is deleted.
+  storage_limit_reached: 409,
 };

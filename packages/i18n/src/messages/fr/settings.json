@@ -721,6 +721,10 @@
       "maxUploadBytes": {
         "label": "Taille maximale par fichier téléversé",
         "help": "Limite maximale pour un fichier téléversé. Les fichiers volumineux sont envoyés par morceaux directement dans le stockage ; il ne s’agit donc pas d’une limite technique, mais d’un choix quant à ce qu’un fichier peut coûter en espace de stockage."
+      },
+      "workspaceStorageLimitBytes": {
+        "label": "Limite de stockage par espace de travail",
+        "help": "Espace maximal qu’un espace de travail peut occuper avec ses fichiers et ses aperçus, y compris sur les pages dans la corbeille. Tout téléversement au-delà est refusé ; ce qui est déjà stocké reste conservé. La limite de l’installation sert de plafond pour chaque espace de travail ; un espace de travail ne peut s’imposer qu’une limite plus stricte. L’utilisation est indiquée sous Administration, Stockage."
       }
     }
   },

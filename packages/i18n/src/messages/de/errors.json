@@ -164,7 +164,8 @@
     "download_ticket_invalid": "Dieses Download-Ticket gilt nicht mehr. Es wurde schon benutzt, ist abgelaufen, oder es war nie gültig. Hol dir ein neues.",
     "large_upload_invalid": "Diese Upload-Adresse gilt nicht mehr. Der Upload ist fertig, abgebrochen oder abgelaufen. Starte ihn neu.",
     "large_upload_incomplete": "Es fehlen noch Teile der Datei. Lade sie hoch und schließe den Upload dann ab.",
-    "large_upload_ended": "Dieser Upload ist schon beendet."
+    "large_upload_ended": "Dieser Upload ist schon beendet.",
+    "storage_limit_reached": "Der Speicher dieses Arbeitsbereichs ist voll: mit dieser Datei läge er über seiner Grenze. Lösche Dateien, die du nicht mehr brauchst (auch im Papierkorb zählen sie noch), oder bitte die Administration, die Grenze anzuheben."
   },
   "boundary": {
     "pageTitle": "Diese Seite konnte nicht geladen werden",

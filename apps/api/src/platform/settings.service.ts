@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 
 import {
+  exceedsSettingCeiling,
   resolveSettings,
   SETTING_SCOPES,
   type SettingKey,
@@ -207,7 +208,7 @@ export class SettingsService {
     for (const key of changedKeys) {
       const ceiling = deployment[key];
       const value = values[key];
-      if (typeof ceiling === 'number' && typeof value === 'number' && value > ceiling) {
+      if (exceedsSettingCeiling(key, value, ceiling)) {
         throw new AppError(
           'setting_above_deployment_ceiling',
           `Setting "${key}" may not exceed the deployment value (${ceiling})`,

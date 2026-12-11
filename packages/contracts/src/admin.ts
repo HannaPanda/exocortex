@@ -252,6 +252,17 @@ export const storageUsageWorkspaceSchema = z.object({
   previews: storageUsageFiguresSchema,
   /** Files plus previews: what this workspace occupies in the bucket. */
   totalBytes: z.number().nonnegative(),
+  /**
+   * The storage limit that holds for this workspace (issue #272, step 1c),
+   * in bytes, or null for none: its own when it set one, otherwise the
+   * deployment's, never above the deployment's.
+   */
+  limitBytes: z.number().int().positive().nullable(),
+  /**
+   * Whether the workspace set a limit of its own. False inherits the
+   * deployment's, whatever that is.
+   */
+  ownLimit: z.boolean(),
 });
 export type StorageUsageWorkspace = z.infer<typeof storageUsageWorkspaceSchema>;
 
@@ -263,8 +274,37 @@ export const storageUsageResponseSchema = z.object({
     previews: storageUsageFiguresSchema,
     totalBytes: z.number().nonnegative(),
   }),
+  /**
+   * The deployment's limit per workspace in bytes, or null for none: the
+   * value every workspace inherits and none may exceed.
+   */
+  deploymentLimitBytes: z.number().int().positive().nullable(),
 });
 export type StorageUsageResponse = z.infer<typeof storageUsageResponseSchema>;
+
+/**
+ * Sets a storage limit (issue #272, step 1c), for an administrator in the
+ * browser or through `exo_storage_limit_set`.
+ *
+ * Without `workspaceId` it is the deployment's limit, which every workspace
+ * inherits and none may exceed; null removes it. With one it is that
+ * workspace's own limit; null removes the workspace's own, so it inherits
+ * the deployment's again. Both are the ordinary setting
+ * `attachments.workspaceStorageLimitBytes`, written through the ordinary
+ * settings service.
+ */
+export const updateStorageLimitRequestSchema = z
+  .object({
+    workspaceId: idSchema.optional(),
+    limitBytes: z
+      .number()
+      .int()
+      .min(1_024 * 1_024)
+      .max(1_024 * 1_024 * 1_024 * 1_024 * 1_024)
+      .nullable(),
+  })
+  .strict();
+export type UpdateStorageLimitRequest = z.infer<typeof updateStorageLimitRequestSchema>;
 
 /**
  * What an API token is allowed to do. A token is a credential handed to a

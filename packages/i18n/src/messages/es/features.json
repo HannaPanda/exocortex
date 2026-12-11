@@ -1969,5 +1969,15 @@
       "p3": "Los agentes con permisos de administración leen las mismas cifras a través de una herramienta."
     },
     "where": "Administración, Almacenamiento."
+  },
+  "speichergrenze-je-arbeitsbereich": {
+    "title": "Límite de almacenamiento por espacio de trabajo",
+    "summary": "Quienes administran definen cuánto espacio como máximo puede ocupar un espacio de trabajo con sus archivos: un límite general para todos los espacios de trabajo y, cuando sea necesario, uno más estricto para casos individuales. Cualquier subida que supere ese límite se rechazará con un mensaje claro. Sin esta configuración, no hay límite.",
+    "details": {
+      "p1": "En Administración, Almacenamiento aparece el límite junto al consumo de cada espacio de trabajo; allí puedes definirlo para toda la instalación o para un espacio de trabajo individual. El límite de la instalación actúa como tope máximo: un espacio de trabajo lo hereda y, en su propia configuración, solo puede establecerse uno más estricto, nunca uno más permisivo.",
+      "p2": "El recuento funciona igual que en el resumen de almacenamiento: cuenta cada archivo que no esté eliminado, incluso en páginas dentro de la papelera, así como las miniaturas. Se comprueba con cada subida (en subidas grandes por partes, tanto al inicio como al finalizar), al copiar archivos desde celdas de bases de datos, al guardar una imagen desde el chat y con los archivos generados al renderizar o compilar. Lo que ya esté guardado se mantiene.",
+      "p3": "Los agentes con permisos de administración configuran el límite con exo_storage_limit_set y lo consultan con exo_storage_usage. Si se rechaza una subida, la respuesta indica el límite, el consumo y la cantidad que falta."
+    },
+    "where": "Administración, Almacenamiento. El límite de la instalación también está en Administración, Ajustes, Adjuntos; el propio de cada espacio de trabajo, en su configuración."
   }
 }

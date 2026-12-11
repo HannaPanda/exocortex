@@ -1681,8 +1681,8 @@
       "output": "a703788f83205662"
     },
     "admin.reasoningLevels.none": {
-      "source": "db028eeb570f2485",
-      "output": "140bedbf9c3f6d56"
+      "source": "40ce0016eedafdd4",
+      "output": "b53557b24e111e0f"
     },
     "admin.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
@@ -1700,6 +1700,26 @@
       "source": "1a5d5559b4ddfff9",
       "output": "7548d958280c3d36"
     },
+    "admin.storage.deploymentLimit": {
+      "source": "468193542a7377cc",
+      "output": "9d0e0bfdf2cd7c45"
+    },
+    "admin.storage.deploymentLimitNote": {
+      "source": "ad3e1b1a25eb047d",
+      "output": "b6e423d0e6e6499d"
+    },
+    "admin.storage.editDeploymentLimit": {
+      "source": "5bf443c330efe461",
+      "output": "9bafbc9613924ad1"
+    },
+    "admin.storage.editLimit": {
+      "source": "ea5e3417aabcc097",
+      "output": "464c4ffd019e1e96"
+    },
+    "admin.storage.editLimitFor": {
+      "source": "023bc798869cbc63",
+      "output": "16d648e0d52b62d6"
+    },
     "admin.storage.emptyDescription": {
       "source": "dd77acb1531530be",
       "output": "307c11058ee3cdff"
@@ -1709,12 +1729,52 @@
       "output": "97d0b1171f3eefcd"
     },
     "admin.storage.explanation": {
-      "source": "7bd7dfd03e0acb43",
-      "output": "77a04c4e5da1f69f"
+      "source": "9ca5c6daff1506c4",
+      "output": "8f7f6e88ce589a4a"
     },
     "admin.storage.files": {
       "source": "09cce161bf4c3e55",
       "output": "abc7e9892806b047"
+    },
+    "admin.storage.inheritedLimit": {
+      "source": "35c8b74320868720",
+      "output": "4aa84b511929e4a5"
+    },
+    "admin.storage.limit": {
+      "source": "26ee35ba221db5b3",
+      "output": "674b0ed54bf76673"
+    },
+    "admin.storage.limitDialog.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "19766ed6ccb2f4a3"
+    },
+    "admin.storage.limitDialog.deploymentDescription": {
+      "source": "d099b14fa6a97ca3",
+      "output": "f65452a0290347df"
+    },
+    "admin.storage.limitDialog.deploymentTitle": {
+      "source": "fd10a69213c0da15",
+      "output": "a74e2fb9201ce2f1"
+    },
+    "admin.storage.limitDialog.failed": {
+      "source": "22c5e8abc33db511",
+      "output": "d0b31d2043992293"
+    },
+    "admin.storage.limitDialog.none": {
+      "source": "40ce0016eedafdd4",
+      "output": "b53557b24e111e0f"
+    },
+    "admin.storage.limitDialog.save": {
+      "source": "f6b2ff39f540eb81",
+      "output": "1509f561f2416598"
+    },
+    "admin.storage.limitDialog.workspaceDescription": {
+      "source": "d8af310dcc908aa4",
+      "output": "2bf32c36ff4fa09f"
+    },
+    "admin.storage.limitDialog.workspaceTitle": {
+      "source": "6b8c8e8ef31289b3",
+      "output": "9e2d8c04bf95aaf7"
     },
     "admin.storage.loadFailed": {
       "source": "29302ae990d52c7b",
@@ -1728,9 +1788,17 @@
       "source": "06ced26bdf4fb1b0",
       "output": "c3963aedaac6c83c"
     },
+    "admin.storage.noLimit": {
+      "source": "8a572015c49b2071",
+      "output": "dc937b59892604f5"
+    },
     "admin.storage.noOwner": {
       "source": "764a0ea2b506b85c",
       "output": "e1754e39110fad36"
+    },
+    "admin.storage.ownLimit": {
+      "source": "5ad781819383dc72",
+      "output": "3c32eae009e29847"
     },
     "admin.storage.owners": {
       "source": "c385d6791678f8ff",
@@ -1755,10 +1823,6 @@
     "admin.storage.workspace": {
       "source": "6a85b5763fef3b14",
       "output": "87bb59ba2f92f2a5"
-    },
-    "admin.storage.workspaceCount": {
-      "source": "dfa7855658454e0a",
-      "output": "1377264ba3b0a717"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -12736,6 +12800,10 @@
       "source": "248203c9f528f332",
       "output": "b7f88d15c0d45346"
     },
+    "errors.codes.storage_limit_reached": {
+      "source": "b65aa0aedb526674",
+      "output": "12e8fa4d1d7ecf66"
+    },
     "errors.codes.template_exists": {
       "source": "fc22376a9bcab05b",
       "output": "7cd6d9bf38ae2955"
@@ -17815,6 +17883,30 @@
     "features.speicher-je-arbeitsbereich.where": {
       "source": "d3fddbb9df809d1e",
       "output": "e7febfb583844f37"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p1": {
+      "source": "64dbc51f1f2a02e9",
+      "output": "5866c57fb11524f5"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p2": {
+      "source": "d5dc331a4e488113",
+      "output": "b9cce1ba311bc567"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p3": {
+      "source": "fcd86daac879674b",
+      "output": "c2bea56d54bb6ed6"
+    },
+    "features.speichergrenze-je-arbeitsbereich.summary": {
+      "source": "7ea8c03ef0030d48",
+      "output": "965ad217bb6ca35b"
+    },
+    "features.speichergrenze-je-arbeitsbereich.title": {
+      "source": "c9d6cadc7c0f386c",
+      "output": "c0e23fce5bb27761"
+    },
+    "features.speichergrenze-je-arbeitsbereich.where": {
+      "source": "640b620222bc818c",
+      "output": "141c499354c18747"
     },
     "features.sprache-waehlen.details.p1": {
       "source": "81753afc7bb035de",
@@ -23603,6 +23695,14 @@
     "settings.keys.attachments.maxUploadBytes.label": {
       "source": "ff093521d9597ace",
       "output": "daef493fa3c7aebd"
+    },
+    "settings.keys.attachments.workspaceStorageLimitBytes.help": {
+      "source": "9a145679d7290e49",
+      "output": "9966b1216f422777"
+    },
+    "settings.keys.attachments.workspaceStorageLimitBytes.label": {
+      "source": "c9d6cadc7c0f386c",
+      "output": "c0e23fce5bb27761"
     },
     "settings.keys.automations.enabled.help": {
       "source": "daf66f20d5ec4a1f",
@@ -32435,8 +32535,8 @@
       "output": "5aeed3a9d244599c"
     },
     "admin.reasoningLevels.none": {
-      "source": "db028eeb570f2485",
-      "output": "3f695d04348e0bb6"
+      "source": "40ce0016eedafdd4",
+      "output": "1b8cda424ec6bc2d"
     },
     "admin.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
@@ -32454,6 +32554,26 @@
       "source": "1a5d5559b4ddfff9",
       "output": "d26b6580f1d99dba"
     },
+    "admin.storage.deploymentLimit": {
+      "source": "468193542a7377cc",
+      "output": "3224a44cc42851e1"
+    },
+    "admin.storage.deploymentLimitNote": {
+      "source": "ad3e1b1a25eb047d",
+      "output": "4b7aa1ee569b4bba"
+    },
+    "admin.storage.editDeploymentLimit": {
+      "source": "5bf443c330efe461",
+      "output": "c86f9c6eecbcb2c8"
+    },
+    "admin.storage.editLimit": {
+      "source": "ea5e3417aabcc097",
+      "output": "25cb6fc10242f3ba"
+    },
+    "admin.storage.editLimitFor": {
+      "source": "023bc798869cbc63",
+      "output": "a76e99b1367ebdcb"
+    },
     "admin.storage.emptyDescription": {
       "source": "dd77acb1531530be",
       "output": "4d46c9e577e768f7"
@@ -32463,12 +32583,52 @@
       "output": "ef183e1ae0161661"
     },
     "admin.storage.explanation": {
-      "source": "7bd7dfd03e0acb43",
-      "output": "f4aa6169689161cb"
+      "source": "9ca5c6daff1506c4",
+      "output": "4a62a3d75f8c9311"
     },
     "admin.storage.files": {
       "source": "09cce161bf4c3e55",
       "output": "f7b3eac1cf97193d"
+    },
+    "admin.storage.inheritedLimit": {
+      "source": "35c8b74320868720",
+      "output": "1f5f4040528234c8"
+    },
+    "admin.storage.limit": {
+      "source": "26ee35ba221db5b3",
+      "output": "078079096ed8c443"
+    },
+    "admin.storage.limitDialog.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "admin.storage.limitDialog.deploymentDescription": {
+      "source": "d099b14fa6a97ca3",
+      "output": "27f3268a190f26fa"
+    },
+    "admin.storage.limitDialog.deploymentTitle": {
+      "source": "fd10a69213c0da15",
+      "output": "1e7f8653e47fd4a6"
+    },
+    "admin.storage.limitDialog.failed": {
+      "source": "22c5e8abc33db511",
+      "output": "119acbe016fd4cb2"
+    },
+    "admin.storage.limitDialog.none": {
+      "source": "40ce0016eedafdd4",
+      "output": "1b8cda424ec6bc2d"
+    },
+    "admin.storage.limitDialog.save": {
+      "source": "f6b2ff39f540eb81",
+      "output": "13e51a210f45ed1b"
+    },
+    "admin.storage.limitDialog.workspaceDescription": {
+      "source": "d8af310dcc908aa4",
+      "output": "225b281950a9271f"
+    },
+    "admin.storage.limitDialog.workspaceTitle": {
+      "source": "6b8c8e8ef31289b3",
+      "output": "8e39d0396bac8853"
     },
     "admin.storage.loadFailed": {
       "source": "29302ae990d52c7b",
@@ -32482,9 +32642,17 @@
       "source": "06ced26bdf4fb1b0",
       "output": "0316333303fcb29d"
     },
+    "admin.storage.noLimit": {
+      "source": "8a572015c49b2071",
+      "output": "9e3fc69d0d9cdcd5"
+    },
     "admin.storage.noOwner": {
       "source": "764a0ea2b506b85c",
       "output": "2cff4844cd947180"
+    },
+    "admin.storage.ownLimit": {
+      "source": "5ad781819383dc72",
+      "output": "7d7730788d2605ff"
     },
     "admin.storage.owners": {
       "source": "c385d6791678f8ff",
@@ -32509,10 +32677,6 @@
     "admin.storage.workspace": {
       "source": "6a85b5763fef3b14",
       "output": "b326fc96874e1a06"
-    },
-    "admin.storage.workspaceCount": {
-      "source": "dfa7855658454e0a",
-      "output": "a9021aef6d3302ed"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -43490,6 +43654,10 @@
       "source": "248203c9f528f332",
       "output": "fb24f18e3845279b"
     },
+    "errors.codes.storage_limit_reached": {
+      "source": "b65aa0aedb526674",
+      "output": "07960a4d14c83a7d"
+    },
     "errors.codes.template_exists": {
       "source": "fc22376a9bcab05b",
       "output": "80a690505a5fd131"
@@ -48569,6 +48737,30 @@
     "features.speicher-je-arbeitsbereich.where": {
       "source": "d3fddbb9df809d1e",
       "output": "e37bf7f86b38648d"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p1": {
+      "source": "64dbc51f1f2a02e9",
+      "output": "3b561cde75c019c4"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p2": {
+      "source": "d5dc331a4e488113",
+      "output": "374bb7bc04087143"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p3": {
+      "source": "fcd86daac879674b",
+      "output": "ffb28487438ac61a"
+    },
+    "features.speichergrenze-je-arbeitsbereich.summary": {
+      "source": "7ea8c03ef0030d48",
+      "output": "0d7929c4733cb505"
+    },
+    "features.speichergrenze-je-arbeitsbereich.title": {
+      "source": "c9d6cadc7c0f386c",
+      "output": "b9b5de65733ad09e"
+    },
+    "features.speichergrenze-je-arbeitsbereich.where": {
+      "source": "640b620222bc818c",
+      "output": "7d3188c2d3074f40"
     },
     "features.sprache-waehlen.details.p1": {
       "source": "81753afc7bb035de",
@@ -54357,6 +54549,14 @@
     "settings.keys.attachments.maxUploadBytes.label": {
       "source": "ff093521d9597ace",
       "output": "778eb62fdd8ab58f"
+    },
+    "settings.keys.attachments.workspaceStorageLimitBytes.help": {
+      "source": "9a145679d7290e49",
+      "output": "912949c42ae10d29"
+    },
+    "settings.keys.attachments.workspaceStorageLimitBytes.label": {
+      "source": "c9d6cadc7c0f386c",
+      "output": "b9b5de65733ad09e"
     },
     "settings.keys.automations.enabled.help": {
       "source": "daf66f20d5ec4a1f",
@@ -63189,8 +63389,8 @@
       "output": "a703788f83205662"
     },
     "admin.reasoningLevels.none": {
-      "source": "db028eeb570f2485",
-      "output": "7b62d6fbba9c1367"
+      "source": "40ce0016eedafdd4",
+      "output": "efd388de1c518d9d"
     },
     "admin.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
@@ -63208,6 +63408,26 @@
       "source": "1a5d5559b4ddfff9",
       "output": "03903896b9088648"
     },
+    "admin.storage.deploymentLimit": {
+      "source": "468193542a7377cc",
+      "output": "a96fd9dd5083e2ad"
+    },
+    "admin.storage.deploymentLimitNote": {
+      "source": "ad3e1b1a25eb047d",
+      "output": "992913cb716536b1"
+    },
+    "admin.storage.editDeploymentLimit": {
+      "source": "5bf443c330efe461",
+      "output": "b24ba09696feec6e"
+    },
+    "admin.storage.editLimit": {
+      "source": "ea5e3417aabcc097",
+      "output": "42e37604b638b627"
+    },
+    "admin.storage.editLimitFor": {
+      "source": "023bc798869cbc63",
+      "output": "e3e223de29949aff"
+    },
     "admin.storage.emptyDescription": {
       "source": "dd77acb1531530be",
       "output": "4dac823ad8c56c4d"
@@ -63217,12 +63437,52 @@
       "output": "9960362935b3f438"
     },
     "admin.storage.explanation": {
-      "source": "7bd7dfd03e0acb43",
-      "output": "1ebd3d83a4289647"
+      "source": "9ca5c6daff1506c4",
+      "output": "64e58b5cd6c886d6"
     },
     "admin.storage.files": {
       "source": "09cce161bf4c3e55",
       "output": "c7c15a8a6469a3b8"
+    },
+    "admin.storage.inheritedLimit": {
+      "source": "35c8b74320868720",
+      "output": "2468c1b46cb62bba"
+    },
+    "admin.storage.limit": {
+      "source": "26ee35ba221db5b3",
+      "output": "6c75b95eeef75c7e"
+    },
+    "admin.storage.limitDialog.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "46ad3916f6a09798"
+    },
+    "admin.storage.limitDialog.deploymentDescription": {
+      "source": "d099b14fa6a97ca3",
+      "output": "968ab048c491c2ec"
+    },
+    "admin.storage.limitDialog.deploymentTitle": {
+      "source": "fd10a69213c0da15",
+      "output": "8b81dc5df5afcfb8"
+    },
+    "admin.storage.limitDialog.failed": {
+      "source": "22c5e8abc33db511",
+      "output": "e8d25b662cabbe70"
+    },
+    "admin.storage.limitDialog.none": {
+      "source": "40ce0016eedafdd4",
+      "output": "efd388de1c518d9d"
+    },
+    "admin.storage.limitDialog.save": {
+      "source": "f6b2ff39f540eb81",
+      "output": "71dc74873e23107d"
+    },
+    "admin.storage.limitDialog.workspaceDescription": {
+      "source": "d8af310dcc908aa4",
+      "output": "e691b4a4af9504a8"
+    },
+    "admin.storage.limitDialog.workspaceTitle": {
+      "source": "6b8c8e8ef31289b3",
+      "output": "9fc68d6bd60c0e82"
     },
     "admin.storage.loadFailed": {
       "source": "29302ae990d52c7b",
@@ -63236,9 +63496,17 @@
       "source": "06ced26bdf4fb1b0",
       "output": "90c30abceeb2f8fe"
     },
+    "admin.storage.noLimit": {
+      "source": "8a572015c49b2071",
+      "output": "290106c8a56a482a"
+    },
     "admin.storage.noOwner": {
       "source": "764a0ea2b506b85c",
       "output": "1da7a82bde08c8a6"
+    },
+    "admin.storage.ownLimit": {
+      "source": "5ad781819383dc72",
+      "output": "65efed6f40c3258a"
     },
     "admin.storage.owners": {
       "source": "c385d6791678f8ff",
@@ -63263,10 +63531,6 @@
     "admin.storage.workspace": {
       "source": "6a85b5763fef3b14",
       "output": "3f680c5fc8ca2079"
-    },
-    "admin.storage.workspaceCount": {
-      "source": "dfa7855658454e0a",
-      "output": "1516c169f64eb5ae"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -74244,6 +74508,10 @@
       "source": "248203c9f528f332",
       "output": "a68bd8c4b0b4ea4c"
     },
+    "errors.codes.storage_limit_reached": {
+      "source": "b65aa0aedb526674",
+      "output": "a144aca31591588e"
+    },
     "errors.codes.template_exists": {
       "source": "fc22376a9bcab05b",
       "output": "00089bca04e7d802"
@@ -79323,6 +79591,30 @@
     "features.speicher-je-arbeitsbereich.where": {
       "source": "d3fddbb9df809d1e",
       "output": "7ac739c3ddf1baf4"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p1": {
+      "source": "64dbc51f1f2a02e9",
+      "output": "79e7d1beca94bfa5"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p2": {
+      "source": "d5dc331a4e488113",
+      "output": "11ccf6fb322ad207"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p3": {
+      "source": "fcd86daac879674b",
+      "output": "678a76233e406809"
+    },
+    "features.speichergrenze-je-arbeitsbereich.summary": {
+      "source": "7ea8c03ef0030d48",
+      "output": "6e8b6107a6865cdf"
+    },
+    "features.speichergrenze-je-arbeitsbereich.title": {
+      "source": "c9d6cadc7c0f386c",
+      "output": "62c66e67302939d2"
+    },
+    "features.speichergrenze-je-arbeitsbereich.where": {
+      "source": "640b620222bc818c",
+      "output": "abc7d56bf5c6c3ee"
     },
     "features.sprache-waehlen.details.p1": {
       "source": "81753afc7bb035de",
@@ -85111,6 +85403,14 @@
     "settings.keys.attachments.maxUploadBytes.label": {
       "source": "ff093521d9597ace",
       "output": "599e01b2e09a9d17"
+    },
+    "settings.keys.attachments.workspaceStorageLimitBytes.help": {
+      "source": "9a145679d7290e49",
+      "output": "593350befa6e3947"
+    },
+    "settings.keys.attachments.workspaceStorageLimitBytes.label": {
+      "source": "c9d6cadc7c0f386c",
+      "output": "62c66e67302939d2"
     },
     "settings.keys.automations.enabled.help": {
       "source": "daf66f20d5ec4a1f",
@@ -93943,8 +94243,8 @@
       "output": "acdf1a947be61ce8"
     },
     "admin.reasoningLevels.none": {
-      "source": "db028eeb570f2485",
-      "output": "b8ce01f96d7a3abb"
+      "source": "40ce0016eedafdd4",
+      "output": "c33ea14c1bf220a6"
     },
     "admin.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
@@ -93962,6 +94262,26 @@
       "source": "1a5d5559b4ddfff9",
       "output": "d21dd07ce22e34ec"
     },
+    "admin.storage.deploymentLimit": {
+      "source": "468193542a7377cc",
+      "output": "7e7ee899c6629fd1"
+    },
+    "admin.storage.deploymentLimitNote": {
+      "source": "ad3e1b1a25eb047d",
+      "output": "90f72b1704abf378"
+    },
+    "admin.storage.editDeploymentLimit": {
+      "source": "5bf443c330efe461",
+      "output": "b40888d6d830df39"
+    },
+    "admin.storage.editLimit": {
+      "source": "ea5e3417aabcc097",
+      "output": "49e493ba9d9cdaee"
+    },
+    "admin.storage.editLimitFor": {
+      "source": "023bc798869cbc63",
+      "output": "93f334d45aba9ff9"
+    },
     "admin.storage.emptyDescription": {
       "source": "dd77acb1531530be",
       "output": "7c65fa5a147d6734"
@@ -93971,12 +94291,52 @@
       "output": "40ac2fd2ab40f7fa"
     },
     "admin.storage.explanation": {
-      "source": "7bd7dfd03e0acb43",
-      "output": "d771d1f663f2a6ae"
+      "source": "9ca5c6daff1506c4",
+      "output": "f4e6728fe0f5dd3f"
     },
     "admin.storage.files": {
       "source": "09cce161bf4c3e55",
       "output": "50009ce1da4d15e1"
+    },
+    "admin.storage.inheritedLimit": {
+      "source": "35c8b74320868720",
+      "output": "e47cc0587e2727e0"
+    },
+    "admin.storage.limit": {
+      "source": "26ee35ba221db5b3",
+      "output": "6c75b95eeef75c7e"
+    },
+    "admin.storage.limitDialog.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "18c9d912a21072dd"
+    },
+    "admin.storage.limitDialog.deploymentDescription": {
+      "source": "d099b14fa6a97ca3",
+      "output": "c6a7b9530fdc6c21"
+    },
+    "admin.storage.limitDialog.deploymentTitle": {
+      "source": "fd10a69213c0da15",
+      "output": "24c082fbdf4c29cd"
+    },
+    "admin.storage.limitDialog.failed": {
+      "source": "22c5e8abc33db511",
+      "output": "cdb63410eaffe0ac"
+    },
+    "admin.storage.limitDialog.none": {
+      "source": "40ce0016eedafdd4",
+      "output": "c33ea14c1bf220a6"
+    },
+    "admin.storage.limitDialog.save": {
+      "source": "f6b2ff39f540eb81",
+      "output": "c5997e85ae513c07"
+    },
+    "admin.storage.limitDialog.workspaceDescription": {
+      "source": "d8af310dcc908aa4",
+      "output": "7958a47ac5b67616"
+    },
+    "admin.storage.limitDialog.workspaceTitle": {
+      "source": "6b8c8e8ef31289b3",
+      "output": "9fd7484cb51fbc50"
     },
     "admin.storage.loadFailed": {
       "source": "29302ae990d52c7b",
@@ -93990,9 +94350,17 @@
       "source": "06ced26bdf4fb1b0",
       "output": "0316333303fcb29d"
     },
+    "admin.storage.noLimit": {
+      "source": "8a572015c49b2071",
+      "output": "aa201262e9a77f0a"
+    },
     "admin.storage.noOwner": {
       "source": "764a0ea2b506b85c",
       "output": "fa35080d70c7ba44"
+    },
+    "admin.storage.ownLimit": {
+      "source": "5ad781819383dc72",
+      "output": "12e7e2b6097db42f"
     },
     "admin.storage.owners": {
       "source": "c385d6791678f8ff",
@@ -94017,10 +94385,6 @@
     "admin.storage.workspace": {
       "source": "6a85b5763fef3b14",
       "output": "026d43ca59eae536"
-    },
-    "admin.storage.workspaceCount": {
-      "source": "dfa7855658454e0a",
-      "output": "1ceaf3dacd3bb59a"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -104998,6 +105362,10 @@
       "source": "248203c9f528f332",
       "output": "b6804154986d0be9"
     },
+    "errors.codes.storage_limit_reached": {
+      "source": "b65aa0aedb526674",
+      "output": "da074b5d101b24f7"
+    },
     "errors.codes.template_exists": {
       "source": "fc22376a9bcab05b",
       "output": "90db8012026d801f"
@@ -110077,6 +110445,30 @@
     "features.speicher-je-arbeitsbereich.where": {
       "source": "d3fddbb9df809d1e",
       "output": "1debf209ffe7110e"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p1": {
+      "source": "64dbc51f1f2a02e9",
+      "output": "aaef815d98336eda"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p2": {
+      "source": "d5dc331a4e488113",
+      "output": "2b92082de9b27a94"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p3": {
+      "source": "fcd86daac879674b",
+      "output": "322b9cca7a39e3a5"
+    },
+    "features.speichergrenze-je-arbeitsbereich.summary": {
+      "source": "7ea8c03ef0030d48",
+      "output": "ba9eb4561b63a893"
+    },
+    "features.speichergrenze-je-arbeitsbereich.title": {
+      "source": "c9d6cadc7c0f386c",
+      "output": "84dd9d1637d3ea0f"
+    },
+    "features.speichergrenze-je-arbeitsbereich.where": {
+      "source": "640b620222bc818c",
+      "output": "6f28ffcee0d5df77"
     },
     "features.sprache-waehlen.details.p1": {
       "source": "81753afc7bb035de",
@@ -115865,6 +116257,14 @@
     "settings.keys.attachments.maxUploadBytes.label": {
       "source": "ff093521d9597ace",
       "output": "49fb0a77cedb8283"
+    },
+    "settings.keys.attachments.workspaceStorageLimitBytes.help": {
+      "source": "9a145679d7290e49",
+      "output": "baeddee9a9d60c82"
+    },
+    "settings.keys.attachments.workspaceStorageLimitBytes.label": {
+      "source": "c9d6cadc7c0f386c",
+      "output": "84dd9d1637d3ea0f"
     },
     "settings.keys.automations.enabled.help": {
       "source": "daf66f20d5ec4a1f",
@@ -124697,8 +125097,8 @@
       "output": "6016c808b95c1ec7"
     },
     "admin.reasoningLevels.none": {
-      "source": "db028eeb570f2485",
-      "output": "8aa4ce9154c55905"
+      "source": "40ce0016eedafdd4",
+      "output": "499c9e53707cdf86"
     },
     "admin.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
@@ -124716,6 +125116,26 @@
       "source": "1a5d5559b4ddfff9",
       "output": "7b34b01415db0d57"
     },
+    "admin.storage.deploymentLimit": {
+      "source": "468193542a7377cc",
+      "output": "bf7a9a7dff88d287"
+    },
+    "admin.storage.deploymentLimitNote": {
+      "source": "ad3e1b1a25eb047d",
+      "output": "688954fe71d88b39"
+    },
+    "admin.storage.editDeploymentLimit": {
+      "source": "5bf443c330efe461",
+      "output": "e7461fdc9fb8b789"
+    },
+    "admin.storage.editLimit": {
+      "source": "ea5e3417aabcc097",
+      "output": "33019f3b3d9d13e9"
+    },
+    "admin.storage.editLimitFor": {
+      "source": "023bc798869cbc63",
+      "output": "c30251a5fe545be1"
+    },
     "admin.storage.emptyDescription": {
       "source": "dd77acb1531530be",
       "output": "42747f03a7cb306d"
@@ -124725,12 +125145,52 @@
       "output": "a21f13d223cc6577"
     },
     "admin.storage.explanation": {
-      "source": "7bd7dfd03e0acb43",
-      "output": "b6cdfed07abef383"
+      "source": "9ca5c6daff1506c4",
+      "output": "491b13a0c4244ed9"
     },
     "admin.storage.files": {
       "source": "09cce161bf4c3e55",
       "output": "6067a9a877375a28"
+    },
+    "admin.storage.inheritedLimit": {
+      "source": "35c8b74320868720",
+      "output": "1186f3452754b193"
+    },
+    "admin.storage.limit": {
+      "source": "26ee35ba221db5b3",
+      "output": "729272b4c3cc1545"
+    },
+    "admin.storage.limitDialog.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "c6a8d25fe37a7cc5"
+    },
+    "admin.storage.limitDialog.deploymentDescription": {
+      "source": "d099b14fa6a97ca3",
+      "output": "8db0be79fc22c15e"
+    },
+    "admin.storage.limitDialog.deploymentTitle": {
+      "source": "fd10a69213c0da15",
+      "output": "7b7167a021706560"
+    },
+    "admin.storage.limitDialog.failed": {
+      "source": "22c5e8abc33db511",
+      "output": "9e6b0d50d034657e"
+    },
+    "admin.storage.limitDialog.none": {
+      "source": "40ce0016eedafdd4",
+      "output": "499c9e53707cdf86"
+    },
+    "admin.storage.limitDialog.save": {
+      "source": "f6b2ff39f540eb81",
+      "output": "3caa6d88a258af55"
+    },
+    "admin.storage.limitDialog.workspaceDescription": {
+      "source": "d8af310dcc908aa4",
+      "output": "2b5a4f29940feb15"
+    },
+    "admin.storage.limitDialog.workspaceTitle": {
+      "source": "6b8c8e8ef31289b3",
+      "output": "80f88037dab7f6d7"
     },
     "admin.storage.loadFailed": {
       "source": "29302ae990d52c7b",
@@ -124744,9 +125204,17 @@
       "source": "06ced26bdf4fb1b0",
       "output": "db01404e10cee67f"
     },
+    "admin.storage.noLimit": {
+      "source": "8a572015c49b2071",
+      "output": "ed0a2968058c5ac4"
+    },
     "admin.storage.noOwner": {
       "source": "764a0ea2b506b85c",
       "output": "af63c26984cc9a09"
+    },
+    "admin.storage.ownLimit": {
+      "source": "5ad781819383dc72",
+      "output": "6e5542c4b1a48ec9"
     },
     "admin.storage.owners": {
       "source": "c385d6791678f8ff",
@@ -124771,10 +125239,6 @@
     "admin.storage.workspace": {
       "source": "6a85b5763fef3b14",
       "output": "86545a62dcbb4a9e"
-    },
-    "admin.storage.workspaceCount": {
-      "source": "dfa7855658454e0a",
-      "output": "d1942cc0e36ea0a0"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -135752,6 +136216,10 @@
       "source": "248203c9f528f332",
       "output": "de97877f58f22b92"
     },
+    "errors.codes.storage_limit_reached": {
+      "source": "b65aa0aedb526674",
+      "output": "3755ff90cfa9a505"
+    },
     "errors.codes.template_exists": {
       "source": "fc22376a9bcab05b",
       "output": "d2a593d2b04b69c6"
@@ -140831,6 +141299,30 @@
     "features.speicher-je-arbeitsbereich.where": {
       "source": "d3fddbb9df809d1e",
       "output": "fedefb8f89d99c83"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p1": {
+      "source": "64dbc51f1f2a02e9",
+      "output": "9d47d646a5f2c586"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p2": {
+      "source": "d5dc331a4e488113",
+      "output": "83fcba1fd3a78682"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p3": {
+      "source": "fcd86daac879674b",
+      "output": "31441d9a884712d2"
+    },
+    "features.speichergrenze-je-arbeitsbereich.summary": {
+      "source": "7ea8c03ef0030d48",
+      "output": "4dcce5a325cdc990"
+    },
+    "features.speichergrenze-je-arbeitsbereich.title": {
+      "source": "c9d6cadc7c0f386c",
+      "output": "05ea686167abc30c"
+    },
+    "features.speichergrenze-je-arbeitsbereich.where": {
+      "source": "640b620222bc818c",
+      "output": "c19bea44d4a92ff9"
     },
     "features.sprache-waehlen.details.p1": {
       "source": "81753afc7bb035de",
@@ -146619,6 +147111,14 @@
     "settings.keys.attachments.maxUploadBytes.label": {
       "source": "ff093521d9597ace",
       "output": "e275b37f875ff15b"
+    },
+    "settings.keys.attachments.workspaceStorageLimitBytes.help": {
+      "source": "9a145679d7290e49",
+      "output": "6977b031dcf391b9"
+    },
+    "settings.keys.attachments.workspaceStorageLimitBytes.label": {
+      "source": "c9d6cadc7c0f386c",
+      "output": "05ea686167abc30c"
     },
     "settings.keys.automations.enabled.help": {
       "source": "daf66f20d5ec4a1f",
@@ -155451,8 +155951,8 @@
       "output": "084285eb3f97a766"
     },
     "admin.reasoningLevels.none": {
-      "source": "db028eeb570f2485",
-      "output": "946d517eef62a74d"
+      "source": "40ce0016eedafdd4",
+      "output": "64ec3a8a01a04ea2"
     },
     "admin.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
@@ -155470,6 +155970,26 @@
       "source": "1a5d5559b4ddfff9",
       "output": "5bfa971d8ada7a50"
     },
+    "admin.storage.deploymentLimit": {
+      "source": "468193542a7377cc",
+      "output": "25a0dc04154aabc9"
+    },
+    "admin.storage.deploymentLimitNote": {
+      "source": "ad3e1b1a25eb047d",
+      "output": "fc6933e9d63ee4e1"
+    },
+    "admin.storage.editDeploymentLimit": {
+      "source": "5bf443c330efe461",
+      "output": "89d2565b2e723dd4"
+    },
+    "admin.storage.editLimit": {
+      "source": "ea5e3417aabcc097",
+      "output": "d70f00281143fda6"
+    },
+    "admin.storage.editLimitFor": {
+      "source": "023bc798869cbc63",
+      "output": "9ed249f7d0400ac4"
+    },
     "admin.storage.emptyDescription": {
       "source": "dd77acb1531530be",
       "output": "56c6e103f5d33ca3"
@@ -155479,12 +155999,52 @@
       "output": "ed8b7efe94ea6123"
     },
     "admin.storage.explanation": {
-      "source": "7bd7dfd03e0acb43",
-      "output": "24a4270d3c8ab7fd"
+      "source": "9ca5c6daff1506c4",
+      "output": "7163dc045e48cd20"
     },
     "admin.storage.files": {
       "source": "09cce161bf4c3e55",
       "output": "98175ca9c90f16d1"
+    },
+    "admin.storage.inheritedLimit": {
+      "source": "35c8b74320868720",
+      "output": "591bfc85edce131c"
+    },
+    "admin.storage.limit": {
+      "source": "26ee35ba221db5b3",
+      "output": "674b0ed54bf76673"
+    },
+    "admin.storage.limitDialog.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "49285f0029725b67"
+    },
+    "admin.storage.limitDialog.deploymentDescription": {
+      "source": "d099b14fa6a97ca3",
+      "output": "f40aee2f0fadbfc1"
+    },
+    "admin.storage.limitDialog.deploymentTitle": {
+      "source": "fd10a69213c0da15",
+      "output": "78ef8fc24ddd7761"
+    },
+    "admin.storage.limitDialog.failed": {
+      "source": "22c5e8abc33db511",
+      "output": "6b0f53ef7a00b6c1"
+    },
+    "admin.storage.limitDialog.none": {
+      "source": "40ce0016eedafdd4",
+      "output": "64ec3a8a01a04ea2"
+    },
+    "admin.storage.limitDialog.save": {
+      "source": "f6b2ff39f540eb81",
+      "output": "b6a0c0c469c5b62d"
+    },
+    "admin.storage.limitDialog.workspaceDescription": {
+      "source": "d8af310dcc908aa4",
+      "output": "7e1b07f3aefe1f88"
+    },
+    "admin.storage.limitDialog.workspaceTitle": {
+      "source": "6b8c8e8ef31289b3",
+      "output": "4a32599f5202544f"
     },
     "admin.storage.loadFailed": {
       "source": "29302ae990d52c7b",
@@ -155498,9 +156058,17 @@
       "source": "06ced26bdf4fb1b0",
       "output": "b8f8770f3799d273"
     },
+    "admin.storage.noLimit": {
+      "source": "8a572015c49b2071",
+      "output": "b30f40d8dbcefd13"
+    },
     "admin.storage.noOwner": {
       "source": "764a0ea2b506b85c",
       "output": "b12a9e1784e57974"
+    },
+    "admin.storage.ownLimit": {
+      "source": "5ad781819383dc72",
+      "output": "19fadcca8d7bb17a"
     },
     "admin.storage.owners": {
       "source": "c385d6791678f8ff",
@@ -155525,10 +156093,6 @@
     "admin.storage.workspace": {
       "source": "6a85b5763fef3b14",
       "output": "6b7b555739c94f2c"
-    },
-    "admin.storage.workspaceCount": {
-      "source": "dfa7855658454e0a",
-      "output": "d6dd76ca0810003e"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -166506,6 +167070,10 @@
       "source": "248203c9f528f332",
       "output": "52efc915a78d948b"
     },
+    "errors.codes.storage_limit_reached": {
+      "source": "b65aa0aedb526674",
+      "output": "bc3deea51c3b13c8"
+    },
     "errors.codes.template_exists": {
       "source": "fc22376a9bcab05b",
       "output": "f3ef5f7c089c12ab"
@@ -171585,6 +172153,30 @@
     "features.speicher-je-arbeitsbereich.where": {
       "source": "d3fddbb9df809d1e",
       "output": "0ab4122fafc28ef2"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p1": {
+      "source": "64dbc51f1f2a02e9",
+      "output": "d5af37f13530e48d"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p2": {
+      "source": "d5dc331a4e488113",
+      "output": "eebecde691878cc1"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p3": {
+      "source": "fcd86daac879674b",
+      "output": "00df82d147cb3d1b"
+    },
+    "features.speichergrenze-je-arbeitsbereich.summary": {
+      "source": "7ea8c03ef0030d48",
+      "output": "fb3a55079fe3ca28"
+    },
+    "features.speichergrenze-je-arbeitsbereich.title": {
+      "source": "c9d6cadc7c0f386c",
+      "output": "4aa32ab53f31390a"
+    },
+    "features.speichergrenze-je-arbeitsbereich.where": {
+      "source": "640b620222bc818c",
+      "output": "c20e25d430a5edbd"
     },
     "features.sprache-waehlen.details.p1": {
       "source": "81753afc7bb035de",
@@ -177373,6 +177965,14 @@
     "settings.keys.attachments.maxUploadBytes.label": {
       "source": "ff093521d9597ace",
       "output": "885ee44a806671b7"
+    },
+    "settings.keys.attachments.workspaceStorageLimitBytes.help": {
+      "source": "9a145679d7290e49",
+      "output": "5b118b59d6262e96"
+    },
+    "settings.keys.attachments.workspaceStorageLimitBytes.label": {
+      "source": "c9d6cadc7c0f386c",
+      "output": "4aa32ab53f31390a"
     },
     "settings.keys.automations.enabled.help": {
       "source": "daf66f20d5ec4a1f",
@@ -186205,8 +186805,8 @@
       "output": "5aeed3a9d244599c"
     },
     "admin.reasoningLevels.none": {
-      "source": "db028eeb570f2485",
-      "output": "76e1824b75a3c908"
+      "source": "40ce0016eedafdd4",
+      "output": "1512aa1209d545a3"
     },
     "admin.reasoningLevels.xhigh": {
       "source": "1191ccfcd091c15d",
@@ -186224,6 +186824,26 @@
       "source": "1a5d5559b4ddfff9",
       "output": "1265d393ba58e912"
     },
+    "admin.storage.deploymentLimit": {
+      "source": "468193542a7377cc",
+      "output": "00ab855f9e7dd39e"
+    },
+    "admin.storage.deploymentLimitNote": {
+      "source": "ad3e1b1a25eb047d",
+      "output": "c84144480ee8732e"
+    },
+    "admin.storage.editDeploymentLimit": {
+      "source": "5bf443c330efe461",
+      "output": "c43a25f33285c20c"
+    },
+    "admin.storage.editLimit": {
+      "source": "ea5e3417aabcc097",
+      "output": "ded212a14c2c867d"
+    },
+    "admin.storage.editLimitFor": {
+      "source": "023bc798869cbc63",
+      "output": "de5de7eac00aba01"
+    },
     "admin.storage.emptyDescription": {
       "source": "dd77acb1531530be",
       "output": "f59e1f0d7b41beff"
@@ -186233,12 +186853,52 @@
       "output": "52fdac9c308aac9c"
     },
     "admin.storage.explanation": {
-      "source": "7bd7dfd03e0acb43",
-      "output": "8cbb28c1f13a9f60"
+      "source": "9ca5c6daff1506c4",
+      "output": "954fbdc0b034d51c"
     },
     "admin.storage.files": {
       "source": "09cce161bf4c3e55",
       "output": "c11445cb4fe129bf"
+    },
+    "admin.storage.inheritedLimit": {
+      "source": "35c8b74320868720",
+      "output": "28eb91be174ba79c"
+    },
+    "admin.storage.limit": {
+      "source": "26ee35ba221db5b3",
+      "output": "6c75b95eeef75c7e"
+    },
+    "admin.storage.limitDialog.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "admin.storage.limitDialog.deploymentDescription": {
+      "source": "d099b14fa6a97ca3",
+      "output": "183c98d9d41b1e69"
+    },
+    "admin.storage.limitDialog.deploymentTitle": {
+      "source": "fd10a69213c0da15",
+      "output": "a3cad594405eb2b8"
+    },
+    "admin.storage.limitDialog.failed": {
+      "source": "22c5e8abc33db511",
+      "output": "7ee6a1a8f41ea503"
+    },
+    "admin.storage.limitDialog.none": {
+      "source": "40ce0016eedafdd4",
+      "output": "1512aa1209d545a3"
+    },
+    "admin.storage.limitDialog.save": {
+      "source": "f6b2ff39f540eb81",
+      "output": "aef7cd5b2081351d"
+    },
+    "admin.storage.limitDialog.workspaceDescription": {
+      "source": "d8af310dcc908aa4",
+      "output": "9fd07d053e0fad06"
+    },
+    "admin.storage.limitDialog.workspaceTitle": {
+      "source": "6b8c8e8ef31289b3",
+      "output": "edd6ad3886ed3b45"
     },
     "admin.storage.loadFailed": {
       "source": "29302ae990d52c7b",
@@ -186252,9 +186912,17 @@
       "source": "06ced26bdf4fb1b0",
       "output": "fcd95b14bedaade7"
     },
+    "admin.storage.noLimit": {
+      "source": "8a572015c49b2071",
+      "output": "496a53a0f11e2a18"
+    },
     "admin.storage.noOwner": {
       "source": "764a0ea2b506b85c",
       "output": "f8bcd8152e0022b0"
+    },
+    "admin.storage.ownLimit": {
+      "source": "5ad781819383dc72",
+      "output": "8716694e7c203660"
     },
     "admin.storage.owners": {
       "source": "c385d6791678f8ff",
@@ -186279,10 +186947,6 @@
     "admin.storage.workspace": {
       "source": "6a85b5763fef3b14",
       "output": "eafcdf825d56b016"
-    },
-    "admin.storage.workspaceCount": {
-      "source": "dfa7855658454e0a",
-      "output": "0efc83e9a5120b75"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -197260,6 +197924,10 @@
       "source": "248203c9f528f332",
       "output": "1f541610ab2ae94e"
     },
+    "errors.codes.storage_limit_reached": {
+      "source": "b65aa0aedb526674",
+      "output": "d8126e4d199530ec"
+    },
     "errors.codes.template_exists": {
       "source": "fc22376a9bcab05b",
       "output": "0a2d09b4706cdc0b"
@@ -202339,6 +203007,30 @@
     "features.speicher-je-arbeitsbereich.where": {
       "source": "d3fddbb9df809d1e",
       "output": "98dd5b92f5bc5d8c"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p1": {
+      "source": "64dbc51f1f2a02e9",
+      "output": "c1fb7923ba8cbff9"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p2": {
+      "source": "d5dc331a4e488113",
+      "output": "14fc07396e3e8fd6"
+    },
+    "features.speichergrenze-je-arbeitsbereich.details.p3": {
+      "source": "fcd86daac879674b",
+      "output": "6409c19668dd5b0a"
+    },
+    "features.speichergrenze-je-arbeitsbereich.summary": {
+      "source": "7ea8c03ef0030d48",
+      "output": "9fc79909a4dbb830"
+    },
+    "features.speichergrenze-je-arbeitsbereich.title": {
+      "source": "c9d6cadc7c0f386c",
+      "output": "885c48e5c99ef55e"
+    },
+    "features.speichergrenze-je-arbeitsbereich.where": {
+      "source": "640b620222bc818c",
+      "output": "4a8a07076382aa2f"
     },
     "features.sprache-waehlen.details.p1": {
       "source": "81753afc7bb035de",
@@ -208127,6 +208819,14 @@
     "settings.keys.attachments.maxUploadBytes.label": {
       "source": "ff093521d9597ace",
       "output": "18ae35641659be38"
+    },
+    "settings.keys.attachments.workspaceStorageLimitBytes.help": {
+      "source": "9a145679d7290e49",
+      "output": "9c97eef93b99f0d8"
+    },
+    "settings.keys.attachments.workspaceStorageLimitBytes.label": {
+      "source": "c9d6cadc7c0f386c",
+      "output": "885c48e5c99ef55e"
     },
     "settings.keys.automations.enabled.help": {
       "source": "daf66f20d5ec4a1f",

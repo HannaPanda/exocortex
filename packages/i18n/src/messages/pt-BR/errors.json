@@ -164,7 +164,8 @@
     "download_ticket_invalid": "Este ticket de download não é mais válido. Ele já foi usado, expirou ou nunca foi válido. Obtenha um novo.",
     "large_upload_invalid": "Este endereço de upload não é mais válido. O upload foi concluído, cancelado ou expirou. Inicie-o novamente.",
     "large_upload_incomplete": "Ainda faltam partes do arquivo. Faça o upload delas e depois conclua o envio.",
-    "large_upload_ended": "Este upload já foi finalizado."
+    "large_upload_ended": "Este upload já foi finalizado.",
+    "storage_limit_reached": "O armazenamento deste espaço de trabalho está cheio: com este arquivo, ele ultrapassaria o limite. Exclua arquivos que você não precisa mais (eles ainda contam na lixeira) ou peça à administração para aumentar o limite."
   },
   "boundary": {
     "pageTitle": "Não foi possível carregar esta página",

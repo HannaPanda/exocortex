@@ -721,6 +721,10 @@
       "maxUploadBytes": {
         "label": "Dimensione massima per file caricato",
         "help": "Limite massimo per un singolo file caricato. I file di grandi dimensioni vengono inviati a blocchi direttamente nello spazio di archiviazione; non si tratta quindi di un limite tecnico, ma di una decisione sullo spazio che un file può occupare."
+      },
+      "workspaceStorageLimitBytes": {
+        "label": "Limite di archiviazione per area di lavoro",
+        "help": "Lo spazio massimo che un’area di lavoro può occupare con i suoi file e le miniature, anche nelle pagine nel cestino. I caricamenti che superano questa soglia vengono rifiutati, mentre ciò che è già archiviato rimane. Il limite dell’installazione vale come tetto massimo per ciascuna area di lavoro; un’area di lavoro può impostare solo un limite più restrittivo. Il consumo è visibile in Amministrazione, Archiviazione."
       }
     }
   },

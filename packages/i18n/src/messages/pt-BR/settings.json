@@ -721,6 +721,10 @@
       "maxUploadBytes": {
         "label": "Tamanho máximo de arquivo por envio",
         "help": "Limite máximo para um único arquivo enviado. Arquivos grandes vão em partes diretamente para o armazenamento; portanto, isso não é um limite técnico, mas sim uma decisão sobre quanto armazenamento um arquivo pode consumir."
+      },
+      "workspaceStorageLimitBytes": {
+        "label": "Limite de armazenamento por espaço de trabalho",
+        "help": "O espaço máximo que um espaço de trabalho pode ocupar com seus arquivos e miniaturas, inclusive em páginas na lixeira. Uploads além desse limite são rejeitados; o que já estiver salvo permanece. O limite da instalação serve como teto para cada espaço de trabalho; um espaço de trabalho só pode definir um limite mais rigoroso. O uso é exibido em Administração, Armazenamento."
       }
     }
   },

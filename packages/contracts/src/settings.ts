@@ -811,6 +811,22 @@ export const settingsSchema = z.object({
     .min(1_024 * 1_024)
     .max(100 * 1_024 * 1_024 * 1_024)
     .default(10 * 1_024 * 1_024 * 1_024),
+  /**
+   * How much object storage one workspace may occupy, in bytes; 0 is no limit
+   * (issue #272, step 1c).
+   *
+   * No limit by default (Johanna, 2026-12-10): a number is set once the use
+   * per workspace (`/admin/speicher`) shows what one should be. Counted like
+   * that page counts: every live file and preview of the workspace. A
+   * workspace may set a stricter one for itself and never a looser one
+   * (`SETTING_CEILINGS`, with 0 as the loosest value, not the smallest).
+   */
+  'attachments.workspaceStorageLimitBytes': z
+    .number()
+    .int()
+    .min(0)
+    .max(1_024 * 1_024 * 1_024 * 1_024 * 1_024)
+    .default(0),
   /** The largest artifact a build may produce, in bytes. */
   'render.maxArtifactBytes': z.number().int().min(100_000).max(500_000_000).default(50_000_000),
   /** Days a finished render job is kept. Zero keeps them for ever. */
@@ -1087,6 +1103,11 @@ export const SETTING_SCOPES = {
   'render.maxArtifactBytes': 'deployment',
   /** What a file may cost the deployment's storage is the deployment's call. */
   'attachments.maxUploadBytes': 'deployment',
+  /**
+   * The deployment's number is a ceiling every workspace stays under; a
+   * workspace may only hold itself to less (issue #272, step 1c).
+   */
+  'attachments.workspaceStorageLimitBytes': 'workspace',
   'render.jobRetentionDays': 'deployment',
   /**
    * A workspace may switch its own project builds off, and a deployment that
@@ -1177,6 +1198,11 @@ export const SETTING_CEILINGS: readonly WorkspaceSettingKey[] = [
    */
   'activity.snapshotRetentionFullDays',
   'activity.snapshotRetentionDailyDays',
+  /*
+   * The storage the deployment pays for (issue #272, step 1c). Its 0 means no
+   * limit, so the clamp reads it as the loosest value (`clampToCeiling`).
+   */
+  'attachments.workspaceStorageLimitBytes',
 ];
 
 const CEILING_KEYS = new Set<string>(SETTING_CEILINGS);
@@ -1239,6 +1265,16 @@ export const SETTING_ZERO_MEANS: Readonly<Partial<Record<SettingKey, SettingZero
   'render.jobRetentionDays': 'unlimited',
   'projects.buildRetentionDays': 'unlimited',
   'memory.factHalfLifeDays': 'noDecay',
+  'attachments.workspaceStorageLimitBytes': 'unlimited',
+};
+
+/**
+ * What switching "unlimited" off gives a setting whose default is the 0
+ * itself, when 30 of its unit would be nonsense: 30 bytes of storage are no
+ * limit anybody means.
+ */
+const ZERO_MEANS_LIMITED: Readonly<Partial<Record<SettingKey, number>>> = {
+  'attachments.workspaceStorageLimitBytes': 10 * 1_024 * 1_024 * 1_024,
 };
 
 /** The amount a setting of `SETTING_ZERO_MEANS` gets back when its switch goes off. */
@@ -1250,7 +1286,8 @@ const ZERO_MEANS_FALLBACK = 30;
  */
 export function limitedValueOf(key: SettingKey): number {
   const fallback: unknown = settingsSchema.shape[key].parse(undefined);
-  return typeof fallback === 'number' && fallback !== 0 ? fallback : ZERO_MEANS_FALLBACK;
+  if (typeof fallback === 'number' && fallback !== 0) return fallback;
+  return ZERO_MEANS_LIMITED[key] ?? ZERO_MEANS_FALLBACK;
 }
 
 /**
@@ -1384,7 +1421,16 @@ function applyWorkspaceOverrides(input: {
  * them do.
  */
 function clampToCeiling(key: SettingKey, value: unknown, ceiling: unknown): unknown {
-  if (typeof value === 'number' && typeof ceiling === 'number') return Math.min(value, ceiling);
+  if (typeof value === 'number' && typeof ceiling === 'number') {
+    // A 0 that means "no limit" is the loosest value there is, not the
+    // smallest: a deployment without a limit leaves the workspace's, and a
+    // workspace asking for none gets the deployment's.
+    if (SETTING_ZERO_MEANS[key] === 'unlimited') {
+      if (ceiling === 0) return value;
+      if (value === 0) return ceiling;
+    }
+    return Math.min(value, ceiling);
+  }
   if (typeof value === 'boolean' && typeof ceiling === 'boolean') return value && ceiling;
 
   const ranks = SETTING_VALUE_RANKS[key];
@@ -1395,6 +1441,19 @@ function clampToCeiling(key: SettingKey, value: unknown, ceiling: unknown): unkn
     return valueRank <= ceilingRank ? value : ceiling;
   }
   return value;
+}
+
+/**
+ * Whether a workspace value is looser than the deployment's for a key whose
+ * deployment value is a ceiling. The write-time twin of the clamp above, so a
+ * form refuses exactly what resolving would have cut down.
+ */
+export function exceedsSettingCeiling(key: SettingKey, value: unknown, ceiling: unknown): boolean {
+  // Numbers only, as before: a boolean or an ordered word is clamped while
+  // resolving and never refused here.
+  if (typeof value !== 'number' || typeof ceiling !== 'number') return false;
+  if (!CEILING_KEYS.has(key)) return value > ceiling;
+  return clampToCeiling(key, value, ceiling) !== value;
 }
 
 export const settingsResponseSchema = z.object({
