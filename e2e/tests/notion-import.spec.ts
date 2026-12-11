@@ -56,7 +56,7 @@ test.describe('Notion import', () => {
 
       const created = page.waitForResponse(
         (response) =>
-          response.request().method() === 'POST' && /\/notion-imports$/.test(response.url()),
+          response.request().method() === 'POST' && response.url().endsWith('/notion-imports'),
       );
       await page.setInputFiles('[data-testid="notion-import-file"]', zip);
       const importId = ((await (await created).json()) as { import: { id: string } }).import.id;
