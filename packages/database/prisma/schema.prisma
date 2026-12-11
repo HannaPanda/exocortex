@@ -5853,6 +5853,11 @@ model NotionImport {
   sourceAttachment   Attachment? @relation(fields: [sourceAttachmentId], references: [id], onDelete: SetNull)
   sourceFilename     String
   sourceBytes        Float
+  /// The further ZIP files of the same export when Notion split it
+  /// (`[{ attachmentId, filename, byteSize }]`, in the order given; stage 4).
+  /// Plain ids rather than relations: a deleted part ends what the import
+  /// can still do (`source_missing`), the same way a deleted first part does.
+  additionalParts    Json        @default("[]")
 
   /// The page the import lands under; null means the top of the workspace.
   targetDocumentId String?
@@ -5938,6 +5943,11 @@ model NotionImportEntry {
   /// That step writes only while the page still carries this stamp, so it
   /// never overwrites what somebody changed in between (stage 3).
   contentStamp DateTime?
+  /// When a run first set out to create what this entry becomes (stage 4).
+  /// A run that finds an entry claimed but without its page or file died in
+  /// between, and adopts what the importer created under the same parent,
+  /// with the same title, since this moment, instead of creating it twice.
+  claimedAt    DateTime?
   errorCode    String?
   errorDetail  String?
   updatedAt    DateTime                @updatedAt

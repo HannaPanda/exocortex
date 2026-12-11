@@ -22,10 +22,12 @@ import { Prisma, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { type QueueRegistry } from '@exocortex/queue';
 
+import { assertStorageRoom } from '../attachments/storage-quota';
 import { AppError } from '../common/app-error';
 import { currentCorrelationId } from '../common/correlation';
 import { LOGGER } from '../common/logger.provider';
 import { PRISMA, QUEUES } from '../platform/platform-tokens';
+import { SettingsService } from '../platform/settings.service';
 
 import {
   mapNotionImport,
@@ -57,6 +59,7 @@ export class NotionImportsService {
     @Inject(QUEUES) private readonly queues: QueueRegistry,
     @Inject(LOGGER) private readonly logger: Logger,
     private readonly access: WorkspaceAccessService,
+    private readonly settings: SettingsService,
   ) {}
 
   async create(input: {
@@ -64,11 +67,51 @@ export class NotionImportsService {
     userId: string;
     request: CreateNotionImportRequest;
   }): Promise<NotionImport> {
-    const context = await this.access.findAttachmentContext(
-      input.request.attachmentId,
-      input.userId,
-    );
-    if (context === null || context.attachment.workspaceId !== input.workspaceId) {
+    const ids = [input.request.attachmentId, ...(input.request.additionalAttachmentIds ?? [])];
+    if (new Set(ids).size !== ids.length) {
+      throw AppError.validation('A part of the export is named twice');
+    }
+    // Every part is checked the same way: readable here, and a ZIP.
+    const parts = [];
+    for (const id of ids) parts.push(await this.readablePart(input.workspaceId, input.userId, id));
+    const [first, ...more] = parts;
+    if (first === undefined) throw AppError.validation('A Notion import needs its export');
+
+    const targetDocumentId =
+      input.request.targetDocumentId === undefined
+        ? first.documentId
+        : input.request.targetDocumentId;
+    await this.requireWritableTarget(input.workspaceId, input.userId, targetDocumentId);
+
+    const row = await this.prisma.notionImport.create({
+      data: {
+        workspaceId: input.workspaceId,
+        createdById: input.userId,
+        sourceAttachmentId: first.id,
+        sourceFilename: first.filename,
+        sourceBytes: first.byteSize,
+        additionalParts: more.map((part) => ({
+          attachmentId: part.id,
+          filename: part.filename,
+          byteSize: part.byteSize,
+        })),
+        targetDocumentId,
+        status: 'ANALYZING',
+      },
+    });
+    await this.enqueue('analyze', row.id);
+    this.logger.info('Notion import created', {
+      notionImportId: row.id,
+      workspaceId: input.workspaceId,
+      parts: parts.length,
+    });
+    return mapNotionImport(row);
+  }
+
+  /** One ZIP file of an export: an attachment of this workspace the caller may read. */
+  private async readablePart(workspaceId: string, userId: string, attachmentId: string) {
+    const context = await this.access.findAttachmentContext(attachmentId, userId);
+    if (context === null || context.attachment.workspaceId !== workspaceId) {
       throw new AppError(
         'attachment_access_denied',
         'Attachment does not exist or is not visible to this user',
@@ -79,30 +122,7 @@ export class NotionImportsService {
     if (attachment.mimeType !== 'application/zip') {
       throw AppError.validation('A Notion export is a ZIP file ("Markdown & CSV")');
     }
-
-    const targetDocumentId =
-      input.request.targetDocumentId === undefined
-        ? attachment.documentId
-        : input.request.targetDocumentId;
-    await this.requireWritableTarget(input.workspaceId, input.userId, targetDocumentId);
-
-    const row = await this.prisma.notionImport.create({
-      data: {
-        workspaceId: input.workspaceId,
-        createdById: input.userId,
-        sourceAttachmentId: attachment.id,
-        sourceFilename: attachment.filename,
-        sourceBytes: attachment.byteSize,
-        targetDocumentId,
-        status: 'ANALYZING',
-      },
-    });
-    await this.enqueue('analyze', row.id);
-    this.logger.info('Notion import created', {
-      notionImportId: row.id,
-      workspaceId: input.workspaceId,
-    });
-    return mapNotionImport(row);
+    return attachment;
   }
 
   async list(workspaceId: string, userId: string): Promise<NotionImportListResponse> {
@@ -171,8 +191,9 @@ export class NotionImportsService {
       }
       // Files the filter leaves out (stage 3), by extension or by size.
       await this.excludeFiles(tx, importId, request);
-      // Not brought across by this version: an inner archive (issue #390,
-      // stage 4).
+      // Never brought across: an inner archive the worker could not open
+      // (stage 4), which keeps the reason it was given while the export was
+      // read; one analysed by an older version says `not_supported_yet`.
       await tx.$executeRaw`
         WITH RECURSIVE subtree AS (
           SELECT id FROM notion_import_entry
@@ -183,12 +204,28 @@ export class NotionImportsService {
             JOIN subtree ON child."parentId" = subtree.id
         )
         UPDATE notion_import_entry
-           SET status = 'SKIPPED', "errorCode" = 'not_supported_yet', "updatedAt" = now()
+           SET status = 'SKIPPED', "errorCode" = coalesce("errorCode", 'not_supported_yet'),
+               "updatedAt" = now()
          WHERE id IN (SELECT id FROM subtree) AND status = 'PENDING'`;
-      const [planned, skipped] = await Promise.all([
+      const [planned, skipped, files] = await Promise.all([
         tx.notionImportEntry.count({ where: { importId, status: 'PENDING' } }),
         tx.notionImportEntry.count({ where: { importId, status: 'SKIPPED' } }),
+        tx.notionImportEntry.aggregate({
+          where: { importId, status: 'PENDING', kind: 'FILE' },
+          _sum: { byteSize: true },
+        }),
       ]);
+      // The storage limit (issue #272, step 1c) refuses an upload before
+      // anything is stored; an import is refused the same way before it
+      // starts, against everything its chosen files will add, so it never
+      // stops halfway with the rest of its files refused one by one. The
+      // transaction rolls the selection back with it.
+      await assertStorageRoom(
+        this.prisma,
+        this.settings,
+        row.workspaceId,
+        files._sum.byteSize ?? 0,
+      );
       return tx.notionImport.update({
         where: { id: importId },
         data: {

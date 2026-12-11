@@ -52,9 +52,12 @@ export type NotionImportEntryKind = z.infer<typeof notionImportEntryKindSchema>;
 /**
  * The kinds this version brings across: pages, folders, since stage 2
  * databases with their rows, and since stage 3 files, which become
- * attachments of the page they belong to. Inner archives are shown and
- * counted in the preview, and skipped with `not_supported_yet` when the
- * import runs (issue #390, stage 4).
+ * attachments of the page they belong to. Since stage 4 an inner archive
+ * (a ZIP at the top of the export, as Notion writes the parts of a large
+ * one) is opened while the export is read and its contents join the tree;
+ * an `ARCHIVE` entry is only one that could not be opened, and it says why
+ * in `errorCode` (`archive_compressed`, `archive_unreadable`). It is shown
+ * and skipped, never imported.
  */
 export const NOTION_IMPORTABLE_KINDS = [
   'PAGE',
@@ -77,8 +80,14 @@ export type NotionImportEntryStatus = z.infer<typeof notionImportEntryStatusSche
  * reader renders its own sentence.
  */
 export const notionImportErrorCodeSchema = z.enum([
-  /** The file is not a ZIP, or its directory cannot be read. */
+  /** The file is not a ZIP, or its directory cannot be read (an inner archive: the same). */
   'archive_unreadable',
+  /**
+   * An inner archive that is compressed and too large to open without
+   * unpacking it (stage 4). Unpack it on your computer and upload it as a
+   * further part of the import.
+   */
+  'archive_compressed',
   /** The ZIP holds no Markdown or CSV file Notion would write. */
   'archive_empty',
   /** The archive's directory is larger than the worker will hold in memory. */
@@ -107,7 +116,7 @@ export const notionImportErrorCodeSchema = z.enum([
    * and files were left as text rather than overwrite that change.
    */
   'page_changed',
-  /** One entry: a file or an inner archive (later stages of #390). */
+  /** One entry: a kind an older version did not bring across (an inner archive before stage 4). */
   'not_supported_yet',
   /** One entry: something unexpected; `errorDetail` holds the message. */
   'internal',
@@ -141,16 +150,39 @@ export const notionImportFileTypeSchema = z.object({
 });
 export type NotionImportFileType = z.infer<typeof notionImportFileTypeSchema>;
 
+export const notionImportPartSchema = z.object({
+  /** The first part's is null once its file is deleted. */
+  attachmentId: idSchema.nullable(),
+  filename: z.string(),
+  byteSize: z.number().nonnegative(),
+});
+export type NotionImportPart = z.infer<typeof notionImportPartSchema>;
+
+/**
+ * The further parts as stored beside an import (a JSON column the API writes
+ * and the worker reads); a value neither can read is no part at all.
+ */
+export function parseNotionImportParts(value: unknown): NotionImportPart[] {
+  const parsed = z.array(notionImportPartSchema).safeParse(value);
+  return parsed.success ? parsed.data : [];
+}
+
+/** How many ZIP files one import may read as one export (Notion's `…-Part-N.zip`). */
+export const NOTION_IMPORT_MAX_PARTS = 50;
+
 export const notionImportSchema = z.object({
   id: idSchema,
   workspaceId: idSchema,
   status: notionImportStatusSchema,
   errorCode: notionImportErrorCodeSchema.nullable(),
-  source: z.object({
-    attachmentId: idSchema.nullable(),
-    filename: z.string(),
-    byteSize: z.number().nonnegative(),
-  }),
+  /** The export, or its first part when Notion split it. */
+  source: notionImportPartSchema,
+  /**
+   * Every ZIP file of the export in the order they were given, the first
+   * one (`source`) included. Notion splits a large export into several;
+   * they are read as one tree (stage 4).
+   */
+  parts: z.array(notionImportPartSchema).min(1),
   targetDocumentId: idSchema.nullable(),
   rootDocumentId: idSchema.nullable(),
   rootTitle: z.string().nullable(),
@@ -178,8 +210,16 @@ export const notionImportResponseSchema = z.object({ import: notionImportSchema 
 export type NotionImportResponse = z.infer<typeof notionImportResponseSchema>;
 
 export const createNotionImportRequestSchema = z.object({
-  /** The uploaded export, a ZIP attachment of this workspace. */
+  /** The uploaded export, a ZIP attachment of this workspace (its first part). */
   attachmentId: idSchema,
+  /**
+   * The further parts of the same export, when Notion split it into several
+   * ZIP files (`…-Part-2.zip` and on). All parts are read as one export.
+   */
+  additionalAttachmentIds: z
+    .array(idSchema)
+    .max(NOTION_IMPORT_MAX_PARTS - 1)
+    .optional(),
   /**
    * The page the import lands under. Absent: the page the export was
    * uploaded onto. `null`: the top of the workspace.

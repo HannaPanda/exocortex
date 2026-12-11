@@ -9,6 +9,8 @@ import {
   notionImportErrorCodeSchema,
   type NotionImportFileType,
   notionImportFileTypeSchema,
+  type NotionImportPart,
+  parseNotionImportParts,
 } from '@exocortex/contracts';
 import { type NotionImport as NotionImportRow, type Prisma } from '@exocortex/database';
 
@@ -49,16 +51,18 @@ function fileTypes(value: Prisma.JsonValue): NotionImportFileType[] {
 }
 
 export function mapNotionImport(row: NotionImportRow): NotionImport {
+  const source: NotionImportPart = {
+    attachmentId: row.sourceAttachmentId,
+    filename: row.sourceFilename,
+    byteSize: row.sourceBytes,
+  };
   return {
     id: row.id,
     workspaceId: row.workspaceId,
     status: row.status,
     errorCode: errorCode(row.errorCode),
-    source: {
-      attachmentId: row.sourceAttachmentId,
-      filename: row.sourceFilename,
-      byteSize: row.sourceBytes,
-    },
+    source,
+    parts: [source, ...parseNotionImportParts(row.additionalParts)],
     targetDocumentId: row.targetDocumentId,
     rootDocumentId: row.rootDocumentId,
     rootTitle: row.rootTitle,
