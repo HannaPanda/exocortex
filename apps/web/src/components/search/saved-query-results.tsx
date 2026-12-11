@@ -8,7 +8,7 @@ import { type SavedQueryDisplay, type SavedQueryHit } from '@exocortex/contracts
 import { cn, EmptyState } from '@exocortex/ui';
 
 import { DocumentIcon } from '@/components/document/document-icon';
-import { documentHref } from '@/lib/document-href';
+import { searchHitHref } from '@/lib/document-href';
 import { useFormatter } from '@/lib/formatter';
 
 /**
@@ -151,7 +151,7 @@ function HitRow({ hit, display, last, onOpen, onPreview }: HitProps) {
   const updatedLabel = useUpdatedLabel();
   return (
     <Link
-      href={documentHref(hit.workspaceId, hit.documentId, hit.type)}
+      href={searchHitHref(hit)}
       data-testid={`saved-query-hit-${hit.documentId}`}
       data-last-opened={last ? 'true' : undefined}
       onClick={() => onOpen?.(hit.documentId)}
@@ -201,7 +201,7 @@ function HitCard({ hit, display, last, onOpen, onPreview }: HitProps) {
   const updatedLabel = useUpdatedLabel();
   return (
     <Link
-      href={documentHref(hit.workspaceId, hit.documentId, hit.type)}
+      href={searchHitHref(hit)}
       data-testid={`saved-query-hit-${hit.documentId}`}
       data-last-opened={last ? 'true' : undefined}
       onClick={() => onOpen?.(hit.documentId)}
@@ -288,7 +288,7 @@ function HitTable({
             >
               <td className="px-3 py-2">
                 <Link
-                  href={documentHref(hit.workspaceId, hit.documentId, hit.type)}
+                  href={searchHitHref(hit)}
                   data-testid={`saved-query-hit-${hit.documentId}`}
                   data-last-opened={hit.documentId === lastOpenedId ? 'true' : undefined}
                   onClick={() => onOpen?.(hit.documentId)}

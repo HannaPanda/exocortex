@@ -5,11 +5,13 @@ import { type PDFDocumentProxy } from 'pdfjs-dist';
 import * as React from 'react';
 
 import { type ProjectSourceArea } from '@exocortex/contracts';
-import { Button, cn, ErrorState, LoadingState } from '@exocortex/ui';
+import { Button, cn, ErrorState, LoadingState, prefersReducedMotion } from '@exocortex/ui';
 
+import { flashJumpTarget } from '@/components/editor/jump-target';
 import { useFormatter } from '@/lib/formatter';
 
 import { type PdfPageSize, usePdfDocument, usePdfPageSizes } from './pdf-document';
+import { findWordAreas } from './pdf-words';
 
 /**
  * A PDF, drawn by us (issue #53, then #70).
@@ -77,9 +79,14 @@ interface PdfViewProps {
    * than clickable and inert.
    */
   onPickSource?: (position: { page: number; x: number; y: number }) => void;
+  /**
+   * A page to open at, and words to light up on it (issue #389): a search
+   * hit in this file. Opened once per `serial`, when the pages are laid out.
+   */
+  openAt?: { page: number; words: string | null; serial: number } | null;
 }
 
-export function PdfView({ url, highlights = [], onPickSource }: PdfViewProps) {
+export function PdfView({ url, highlights = [], onPickSource, openAt = null }: PdfViewProps) {
   const t = useTranslations('document.pdf');
   const { document, pageCount, error } = usePdfDocument(url);
   const sizes = usePdfPageSizes(document);
@@ -97,6 +104,7 @@ export function PdfView({ url, highlights = [], onPickSource }: PdfViewProps) {
     setScroller(element);
   }, []);
   const pageRefs = React.useRef(new Map<number, HTMLDivElement>());
+  const frameRef = React.useRef<HTMLDivElement | null>(null);
   const anchorRef = React.useRef<ScrollAnchor | null>(null);
   const [available, setAvailable] = React.useState(0);
   /** Null means "as wide as the pane". A number is a zoom the reader chose. */
@@ -163,6 +171,10 @@ export function PdfView({ url, highlights = [], onPickSource }: PdfViewProps) {
     container.scrollTo({ top: Math.max(target, 0), behavior: 'smooth' });
   }, [first, measured]);
 
+  // Opening at a search hit's page (issue #389).
+  const found = useOpenAt({ openAt, measured, document, scrollRef, frameRef, pageRefs, scaleRef });
+  const marks = found.length === 0 ? highlights : [...highlights, ...found];
+
   if (error !== null) {
     return (
       <ErrorState
@@ -180,7 +192,7 @@ export function PdfView({ url, highlights = [], onPickSource }: PdfViewProps) {
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div ref={frameRef} className="flex h-full min-h-0 flex-col">
       <ZoomBar
         pageCount={pageCount}
         zoom={zoom}
@@ -204,7 +216,7 @@ export function PdfView({ url, highlights = [], onPickSource }: PdfViewProps) {
               pageNumber={index + 1}
               size={size}
               scale={scale}
-              marks={highlights.filter((area) => area.page === index + 1)}
+              marks={marks.filter((area) => area.page === index + 1)}
               onPick={
                 onPickSource === undefined
                   ? null
@@ -220,6 +232,81 @@ export function PdfView({ url, highlights = [], onPickSource }: PdfViewProps) {
       </div>
     </div>
   );
+}
+
+/**
+ * Opens the viewer at a search hit's page (issue #389) and answers the words
+ * found there. The block comes into view, the pane jumps to the page at once,
+ * and once the page's text has been read the pane moves on to the first place
+ * the words stand.
+ */
+function useOpenAt({
+  openAt,
+  measured,
+  document,
+  scrollRef,
+  frameRef,
+  pageRefs,
+  scaleRef,
+}: {
+  openAt: { page: number; words: string | null; serial: number } | null;
+  measured: boolean;
+  document: PDFDocumentProxy | null;
+  scrollRef: React.RefObject<HTMLDivElement | null>;
+  frameRef: React.RefObject<HTMLDivElement | null>;
+  pageRefs: React.RefObject<Map<number, HTMLDivElement>>;
+  scaleRef: React.RefObject<number>;
+}): readonly ProjectSourceArea[] {
+  const [found, setFound] = React.useState<{
+    serial: number;
+    areas: readonly ProjectSourceArea[];
+  } | null>(null);
+  const openSerial = openAt?.serial ?? null;
+  const openPage = openAt?.page ?? null;
+  const openWords = openAt?.words ?? null;
+  React.useEffect(() => {
+    if (openSerial === null || openPage === null || !measured || document === null) return;
+    const container = scrollRef.current;
+    const frame = frameRef.current;
+    if (container === null || frame === null) return;
+    const pageNumber = Math.min(Math.max(openPage, 1), document.numPages);
+    const page = pageRefs.current.get(pageNumber);
+    if (page === undefined) return;
+
+    const reduced = prefersReducedMotion();
+    const block = frame.closest<HTMLElement>('[data-block-id], figure.exocortex-media') ?? frame;
+    flashJumpTarget(block, block.closest<HTMLElement>('.exocortex-page-scroll'));
+    block.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+    container.scrollTop = Math.max(page.offsetTop - COLUMN_PADDING_PX, 0);
+
+    let cancelled = false;
+    if (openWords !== null) {
+      void findWordAreas(document, pageNumber, openWords).then((areas) => {
+        if (cancelled) return;
+        setFound({ serial: openSerial, areas });
+        const mark = areas[0];
+        const target = pageRefs.current.get(pageNumber);
+        if (mark === undefined || target === undefined) return;
+        const top = target.offsetTop + mark.top * scaleRef.current - container.clientHeight / 3;
+        container.scrollTo({ top: Math.max(top, 0), behavior: reduced ? 'auto' : 'smooth' });
+      });
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    openSerial,
+    openPage,
+    openWords,
+    measured,
+    document,
+    scrollRef,
+    frameRef,
+    pageRefs,
+    scaleRef,
+  ]);
+  // Words found for an earlier hit are not this hit's.
+  return found === null || found.serial !== openSerial ? [] : found.areas;
 }
 
 /**

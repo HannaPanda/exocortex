@@ -11,7 +11,7 @@ import { DocumentIcon } from '@/components/document/document-icon';
 import { ReadOnlyDocument } from '@/components/editor/read-only-document';
 import { CopyPageLinkStatus, useCopyPageLink } from '@/components/shell/copy-page-link';
 import { useDocumentFragment } from '@/lib/api/transclusion-queries';
-import { documentHref } from '@/lib/document-href';
+import { searchHitHref } from '@/lib/document-href';
 
 /**
  * The whole page behind a hit, beside the list (issue #298).
@@ -63,7 +63,7 @@ function HitPreview({ hit }: { hit: SavedQueryHit }) {
           variant="outline"
           size="sm"
           data-testid="search-preview-open"
-          render={<Link href={documentHref(hit.workspaceId, hit.documentId, hit.type)} />}
+          render={<Link href={searchHitHref(hit)} />}
         >
           <ExternalLinkIcon aria-hidden />
           {t('open')}

@@ -24,7 +24,7 @@ import {
 import { useSavedQueries } from '@/lib/api/saved-query-queries';
 import { useSearch } from '@/lib/api/search-queries';
 import { useWorkspaceOverview } from '@/lib/api/workspace-queries';
-import { documentHref } from '@/lib/document-href';
+import { documentHref, searchHitHref } from '@/lib/document-href';
 
 import { chatsSearchHref, pagesSearchHref } from './search-scope-switch';
 
@@ -282,7 +282,8 @@ export function SearchCommand({ workspaceId, open, onOpenChange, commands }: Sea
         });
 
     const results = (search.data?.results ?? []).map<CommandItem>((result) => {
-      const href = documentHref(result.workspaceId, result.documentId, result.type);
+      // A hit in a PDF opens the PDF at its page (issue #389).
+      const href = searchHitHref(result);
       return {
         id: result.documentId,
         group: t('groupPages'),

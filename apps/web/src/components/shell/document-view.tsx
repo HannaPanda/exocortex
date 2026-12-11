@@ -13,6 +13,7 @@ import { hasPageCover } from '@/components/document/cover-gallery';
 import { PagePropertiesDialog } from '@/components/document/page-properties-dialog';
 import { usePageBodyCommands } from '@/components/palette/page-commands';
 import { useAskPalette } from '@/components/palette/palette-requests';
+import { usePdfPlaceFromAddress } from '@/components/pdf/pdf-place';
 import { PageRenderDialog } from '@/components/render/page-render-dialog';
 import { useCreateDocument, useDocument, useUpdateDocument } from '@/lib/api/document-queries';
 import { useExportMarkdown } from '@/lib/api/markdown-queries';
@@ -48,6 +49,8 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
   const exportMarkdown = useExportMarkdown();
   const askPalette = useAskPalette();
   const hrefs = useDocumentHrefs();
+  // `?datei=…&pdfseite=…`: a search hit in a PDF on this page (issue #389).
+  usePdfPlaceFromAddress();
 
   const [importOpen, setImportOpen] = React.useState(false);
   const [propertiesOpen, setPropertiesOpen] = React.useState(false);
