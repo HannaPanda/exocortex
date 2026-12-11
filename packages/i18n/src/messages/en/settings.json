@@ -724,7 +724,7 @@
       },
       "workspaceStorageLimitBytes": {
         "label": "Storage limit per workspace",
-        "help": "The maximum amount of space a workspace can use with its files and preview images, including on pages in the trash. Any upload beyond this will be rejected; existing storage remains. The installation limit serves as an upper bound for every workspace; a workspace can only set a stricter one for itself. Check usage under Administration, Storage."
+        "help": "The maximum amount of space a workspace can use for its files and thumbnails, including on pages in the trash. Any upload beyond this limit is rejected, while what is already stored remains. The installation limit serves as an upper bound for every workspace; an individual workspace limit can only be stricter and is set exclusively by an admin. You can see the usage under Administration, Storage."
       }
     }
   },

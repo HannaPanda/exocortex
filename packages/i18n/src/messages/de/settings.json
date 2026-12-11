@@ -724,7 +724,7 @@
       },
       "workspaceStorageLimitBytes": {
         "label": "Speichergrenze je Arbeitsbereich",
-        "help": "Wie viel Platz ein Arbeitsbereich mit seinen Dateien und Vorschaubildern höchstens belegen darf, auch auf Seiten im Papierkorb. Ein Upload darüber wird abgelehnt, was schon gespeichert ist, bleibt. Die Grenze der Installation gilt für jeden Arbeitsbereich als Obergrenze; ein Arbeitsbereich kann sich nur eine strengere geben. Den Verbrauch zeigt Verwaltung, Speicher."
+        "help": "Wie viel Platz ein Arbeitsbereich mit seinen Dateien und Vorschaubildern höchstens belegen darf, auch auf Seiten im Papierkorb. Ein Upload darüber wird abgelehnt, was schon gespeichert ist, bleibt. Die Grenze der Installation gilt für jeden Arbeitsbereich als Obergrenze; eine eigene Grenze für einen Arbeitsbereich kann nur strenger sein und wird nur von einem Admin gesetzt. Den Verbrauch zeigt Verwaltung, Speicher."
       }
     }
   },

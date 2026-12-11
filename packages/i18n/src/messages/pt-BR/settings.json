@@ -724,7 +724,7 @@
       },
       "workspaceStorageLimitBytes": {
         "label": "Limite de armazenamento por espaço de trabalho",
-        "help": "O espaço máximo que um espaço de trabalho pode ocupar com seus arquivos e miniaturas, inclusive em páginas na lixeira. Uploads além desse limite são rejeitados; o que já estiver salvo permanece. O limite da instalação serve como teto para cada espaço de trabalho; um espaço de trabalho só pode definir um limite mais rigoroso. O uso é exibido em Administração, Armazenamento."
+        "help": "O espaço máximo que um espaço de trabalho pode ocupar com seus arquivos e miniaturas, inclusive em páginas na lixeira. Uploads que excederem o limite serão recusados; o que já estiver salvo é mantido. O limite da instalação serve como teto para cada espaço de trabalho; um limite próprio para um espaço de trabalho só pode ser mais restrito e só é definido por uma pessoa administradora. O consumo é exibido em Administração, Armazenamento."
       }
     }
   },

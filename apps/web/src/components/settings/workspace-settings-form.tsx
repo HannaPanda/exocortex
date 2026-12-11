@@ -221,6 +221,7 @@ export function WorkspaceSettingsForm({
                       value={current[key]}
                       onChange={(value) => updateField(key, value)}
                       models={models.data?.models ?? []}
+                      disabled={adminHeld.has(key)}
                     />
                   </fieldset>
                   <div

@@ -724,7 +724,7 @@
       },
       "workspaceStorageLimitBytes": {
         "label": "Limite de stockage par espace de travail",
-        "help": "Espace maximal qu’un espace de travail peut occuper avec ses fichiers et ses aperçus, y compris sur les pages dans la corbeille. Tout téléversement au-delà est refusé ; ce qui est déjà stocké reste conservé. La limite de l’installation sert de plafond pour chaque espace de travail ; un espace de travail ne peut s’imposer qu’une limite plus stricte. L’utilisation est indiquée sous Administration, Stockage."
+        "help": "Espace maximal qu’un espace de travail peut occuper avec ses fichiers et ses aperçus, y compris sur les pages dans la corbeille. Tout téléversement au-delà est refusé ; ce qui est déjà enregistré est conservé. La limite de l’installation sert de plafond pour chaque espace de travail ; une limite propre à un espace de travail ne peut être que plus stricte et ne peut être définie que par une personne administratrice. L’utilisation est affichée sous Administration, Stockage."
       }
     }
   },

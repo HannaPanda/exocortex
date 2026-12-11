@@ -724,7 +724,7 @@
       },
       "workspaceStorageLimitBytes": {
         "label": "Limite di archiviazione per area di lavoro",
-        "help": "Lo spazio massimo che un’area di lavoro può occupare con i suoi file e le miniature, anche nelle pagine nel cestino. I caricamenti che superano questa soglia vengono rifiutati, mentre ciò che è già archiviato rimane. Il limite dell’installazione vale come tetto massimo per ciascuna area di lavoro; un’area di lavoro può impostare solo un limite più restrittivo. Il consumo è visibile in Amministrazione, Archiviazione."
+        "help": "Lo spazio massimo che un’area di lavoro può occupare con i suoi file e le miniature, comprese le pagine nel cestino. I caricamenti oltre questo limite vengono rifiutati; i file già salvati rimangono. Il limite dell’installazione funge da tetto massimo per ogni area di lavoro; un limite specifico per un’area di lavoro può solo essere più restrittivo e può essere impostato solo da chi amministra. Il consumo è visibile in amministrazione, Spazio di archiviazione."
       }
     }
   },

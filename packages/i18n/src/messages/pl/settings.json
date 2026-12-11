@@ -724,7 +724,7 @@
       },
       "workspaceStorageLimitBytes": {
         "label": "Limit pamięci na obszar roboczy",
-        "help": "Maksymalna ilość miejsca, jaką obszar roboczy może zająć swoimi plikami i miniaturami, wliczając w to strony w koszu. Przesyłanie plików powyżej limitu zostanie odrzucone, a to, co zostało już zapisane, pozostaje. Limit całej instalacji stanowi górną granicę dla każdego obszaru roboczego; obszar roboczy może ustawić sobie tylko bardziej rygorystyczny limit. Użycie pamięci można sprawdzić w sekcji Administracja, Pamięć."
+        "help": "Maksymalna ilość miejsca, jaką obszar roboczy może zająć wraz ze swoimi plikami i miniaturami, wliczając strony w koszu. Przesyłanie plików powyżej tego limitu zostanie odrzucone; to, co już zapisano, pozostanie nienaruszone. Limit instalacji stanowi górną granicę dla każdego obszaru roboczego; własny limit obszaru roboczego może być jedynie bardziej rygorystyczny i może go ustawić tylko administrator. Zużycie pamięci można sprawdzić w sekcji Administracja, Pamięć."
       }
     }
   },
