@@ -934,6 +934,17 @@ export const documentContentWriteRequestSchema = z.object({
    * the meantime. Omit to write unconditionally.
    */
   expectedYjsUpdatedAt: isoDateTimeSchema.optional(),
+  /**
+   * Which page a `[[Titel]]` of this Markdown means, where the title alone
+   * could mean several (issue #390: an import knows the page it created).
+   * Markdown carries no identities (ADR-007), so they ride beside it; a
+   * listed page wins over every other of its title, one of another
+   * workspace is ignored.
+   */
+  pageLinkTargets: z
+    .array(z.object({ title: z.string().max(500), documentId: idSchema }))
+    .max(2_000)
+    .optional(),
 });
 export type DocumentContentWriteRequest = z.infer<typeof documentContentWriteRequestSchema>;
 

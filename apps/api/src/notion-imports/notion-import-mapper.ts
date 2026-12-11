@@ -1,3 +1,5 @@
+import { z } from 'zod';
+
 import {
   NOTION_IMPORTABLE_KINDS,
   type NotionImport,
@@ -5,6 +7,8 @@ import {
   type NotionImportEntryKind,
   type NotionImportErrorCode,
   notionImportErrorCodeSchema,
+  type NotionImportFileType,
+  notionImportFileTypeSchema,
 } from '@exocortex/contracts';
 import { type NotionImport as NotionImportRow, type Prisma } from '@exocortex/database';
 
@@ -24,6 +28,7 @@ export const NOTION_IMPORT_ENTRY_SELECT = {
   status: true,
   steps: true,
   documentId: true,
+  attachmentId: true,
   errorCode: true,
   errorDetail: true,
 } satisfies Prisma.NotionImportEntrySelect;
@@ -35,6 +40,12 @@ function errorCode(value: string | null): NotionImportErrorCode | null {
   if (value === null) return null;
   const parsed = notionImportErrorCodeSchema.safeParse(value);
   return parsed.success ? parsed.data : 'internal';
+}
+
+/** The column is written by the worker; anything it does not recognise is left out. */
+function fileTypes(value: Prisma.JsonValue): NotionImportFileType[] {
+  const parsed = z.array(notionImportFileTypeSchema).safeParse(value);
+  return parsed.success ? parsed.data : [];
 }
 
 export function mapNotionImport(row: NotionImportRow): NotionImport {
@@ -59,6 +70,7 @@ export function mapNotionImport(row: NotionImportRow): NotionImport {
       archives: row.totalArchives,
       bytes: row.totalBytes,
     },
+    fileTypes: fileTypes(row.fileTypes),
     progress: {
       planned: row.plannedEntries,
       imported: row.importedEntries,
@@ -93,6 +105,7 @@ export function mapNotionImportEntry(row: EntryRow): NotionImportEntry {
     status: row.status,
     steps: row.steps,
     documentId: row.documentId,
+    attachmentId: row.attachmentId,
     errorCode: errorCode(row.errorCode),
     errorDetail: row.errorDetail,
   };

@@ -48,7 +48,15 @@ export interface PageIdentityIndex {
 export class PageLinkIdentityService {
   constructor(@Inject(PRISMA) private readonly prisma: PrismaClient) {}
 
-  async loadIndex(workspaceId: string): Promise<PageIdentityIndex> {
+  /**
+   * `preferred` names the page a title means where the caller knows it (an
+   * import that created both pages, issue #390): it wins over the
+   * precedence below, but only for a page of this workspace.
+   */
+  async loadIndex(
+    workspaceId: string,
+    preferred: readonly { title: string; documentId: string }[] = [],
+  ): Promise<PageIdentityIndex> {
     const rows = await this.prisma.document.findMany({
       where: { workspaceId },
       select: { id: true, title: true, type: true, archivedAt: true, updatedAt: true },
@@ -73,6 +81,11 @@ export class PageLinkIdentityService {
       if (row.archivedAt === null) remember(row);
     }
     for (const row of rows) remember(row);
+
+    for (const target of preferred) {
+      const key = documentLinkTitleKey(target.title);
+      if (key.length > 0 && byId.has(target.documentId)) byTitle.set(key, target.documentId);
+    }
 
     return {
       identityFor: (title) => byTitle.get(documentLinkTitleKey(title)) ?? null,

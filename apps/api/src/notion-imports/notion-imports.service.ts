@@ -169,8 +169,10 @@ export class NotionImportsService {
           UPDATE notion_import_entry SET status = 'EXCLUDED', "updatedAt" = now()
            WHERE id IN (SELECT id FROM subtree)`;
       }
-      // Not brought across by this version: a database with its rows, a
-      // file, an inner archive (issue #390, stages 2 to 4).
+      // Files the filter leaves out (stage 3), by extension or by size.
+      await this.excludeFiles(tx, importId, request);
+      // Not brought across by this version: an inner archive (issue #390,
+      // stage 4).
       await tx.$executeRaw`
         WITH RECURSIVE subtree AS (
           SELECT id FROM notion_import_entry
@@ -205,6 +207,8 @@ export class NotionImportsService {
       notionImportId: importId,
       planned: updated.plannedEntries,
       excluded: excluded.length,
+      excludedFileTypes: request.excludeFileExtensions?.length ?? 0,
+      maxFileBytes: request.maxFileBytes ?? null,
     });
     return mapNotionImport(updated);
   }
@@ -278,6 +282,36 @@ export class NotionImportsService {
     });
     await this.enqueue('run', importId);
     return mapNotionImport(updated);
+  }
+
+  /**
+   * The file filter: a file whose extension is listed, or that is larger
+   * than the limit, is left out like a branch somebody unticked. Its page
+   * keeps the file's name as text.
+   */
+  private async excludeFiles(
+    tx: Prisma.TransactionClient,
+    importId: string,
+    request: StartNotionImportRequest,
+  ): Promise<void> {
+    const extensions = request.excludeFileExtensions ?? [];
+    if (extensions.length > 0) {
+      await tx.$executeRaw`
+        UPDATE notion_import_entry SET status = 'EXCLUDED', "updatedAt" = now()
+         WHERE "importId" = ${importId} AND kind = 'FILE' AND status = 'PENDING'
+           AND coalesce(lower(substring(path from '\.([^./]+)$')), '') IN (${Prisma.join(extensions)})`;
+    }
+    if (request.maxFileBytes !== undefined) {
+      await tx.notionImportEntry.updateMany({
+        where: {
+          importId,
+          kind: 'FILE',
+          status: 'PENDING',
+          byteSize: { gt: request.maxFileBytes },
+        },
+        data: { status: 'EXCLUDED' },
+      });
+    }
   }
 
   private async enqueue(kind: 'analyze' | 'run', importId: string): Promise<void> {

@@ -386,7 +386,10 @@ export class DocumentContentService {
      * same pages. Without that, appending a paragraph would silently strip the
      * identity from every reference already on the page.
      */
-    const identities = await this.pageLinks.loadIndex(context.workspaceId);
+    const identities = await this.pageLinks.loadIndex(
+      context.workspaceId,
+      input.request.pageLinkTargets,
+    );
     const currentMarkdown = serializeMarkdown(
       resolvePageLinkTitles(yjsStateToProseMirrorJson(existing.yjsState), (documentId) =>
         identities.titleFor(documentId),

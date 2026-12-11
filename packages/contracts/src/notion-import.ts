@@ -15,6 +15,8 @@ import { idSchema, isoDateTimeSchema } from './primitives';
  *   2. `QUEUED`/`RUNNING`: the entries somebody chose become pages under a
  *      new page ("Notion-Import <date>") below the target, through the same
  *      Markdown import a single file takes, so the Yjs state stays canonical.
+ *      Files become attachments of their page. A second step then points
+ *      the links, pictures and relations at what they became.
  *
  * An entry records how far it got, so a retry goes on where the last run
  * stopped and never creates a page twice for an entry it finished.
@@ -48,15 +50,17 @@ export const notionImportEntryKindSchema = z.enum([
 export type NotionImportEntryKind = z.infer<typeof notionImportEntryKindSchema>;
 
 /**
- * The kinds this version brings across: pages, folders and, since stage 2,
- * databases with their rows. Files and inner archives are shown and counted
- * in the preview, and skipped with `not_supported_yet` when the import runs
- * (issue #390, stages 3 and 4).
+ * The kinds this version brings across: pages, folders, since stage 2
+ * databases with their rows, and since stage 3 files, which become
+ * attachments of the page they belong to. Inner archives are shown and
+ * counted in the preview, and skipped with `not_supported_yet` when the
+ * import runs (issue #390, stage 4).
  */
 export const NOTION_IMPORTABLE_KINDS = [
   'PAGE',
   'FOLDER',
   'DATABASE',
+  'FILE',
 ] as const satisfies readonly NotionImportEntryKind[];
 
 export const notionImportEntryStatusSchema = z.enum([
@@ -93,6 +97,16 @@ export const notionImportErrorCodeSchema = z.enum([
   'entry_rejected',
   /** One entry: a database row whose database could not be created. */
   'database_failed',
+  /**
+   * One entry: its links, files or relations could not be pointed at what
+   * they became; the page itself is there. `errorDetail` says why.
+   */
+  'links_failed',
+  /**
+   * One entry: somebody changed the page after it was imported, so its links
+   * and files were left as text rather than overwrite that change.
+   */
+  'page_changed',
   /** One entry: a file or an inner archive (later stages of #390). */
   'not_supported_yet',
   /** One entry: something unexpected; `errorDetail` holds the message. */
@@ -119,6 +133,14 @@ export const notionImportProgressSchema = z.object({
 });
 export type NotionImportProgress = z.infer<typeof notionImportProgressSchema>;
 
+/** The files of one extension in an export; `''` is a file without one. */
+export const notionImportFileTypeSchema = z.object({
+  extension: z.string(),
+  count: z.number().int().nonnegative(),
+  bytes: z.number().nonnegative(),
+});
+export type NotionImportFileType = z.infer<typeof notionImportFileTypeSchema>;
+
 export const notionImportSchema = z.object({
   id: idSchema,
   workspaceId: idSchema,
@@ -133,6 +155,11 @@ export const notionImportSchema = z.object({
   rootDocumentId: idSchema.nullable(),
   rootTitle: z.string().nullable(),
   counts: notionImportCountsSchema,
+  /**
+   * The files by extension, most bytes first: what a file filter at the
+   * start can leave out. Empty before the preview is ready.
+   */
+  fileTypes: z.array(notionImportFileTypeSchema),
   progress: notionImportProgressSchema,
   cancelRequested: z.boolean(),
   createdAt: isoDateTimeSchema,
@@ -163,6 +190,13 @@ export type CreateNotionImportRequest = z.infer<typeof createNotionImportRequest
 
 export const NOTION_IMPORT_MAX_EXCLUDED = 5_000;
 
+/** A file extension as the filter takes it: lower case, no dot; `''` for none. */
+export const notionImportFileExtensionSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .regex(/^[a-z0-9_+-]{0,16}$/);
+
 export const startNotionImportRequestSchema = z.object({
   /**
    * Entries to leave out, each with everything under it. Absent or empty:
@@ -174,6 +208,14 @@ export const startNotionImportRequestSchema = z.object({
    * "Notion-Import <YYYY-MM-DD>".
    */
   rootTitle: z.string().trim().min(1).max(200).optional(),
+  /**
+   * Files with these extensions stay out (`pdf`, `png`; `''` for a file
+   * without one), wherever they are in the export. The pages that show them
+   * keep the file's name as text.
+   */
+  excludeFileExtensions: z.array(notionImportFileExtensionSchema).max(200).optional(),
+  /** Files larger than this many bytes stay out. Absent: any size. */
+  maxFileBytes: z.number().int().positive().optional(),
 });
 export type StartNotionImportRequest = z.infer<typeof startNotionImportRequestSchema>;
 
@@ -197,6 +239,8 @@ export const notionImportEntrySchema = z.object({
   status: notionImportEntryStatusSchema,
   steps: z.array(z.string()),
   documentId: idSchema.nullable(),
+  /** A file: the attachment it became, on the page `documentId`. */
+  attachmentId: idSchema.nullable(),
   errorCode: notionImportErrorCodeSchema.nullable(),
   errorDetail: z.string().nullable(),
 });

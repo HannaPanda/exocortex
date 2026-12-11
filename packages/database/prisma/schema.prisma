@@ -5873,6 +5873,10 @@ model NotionImport {
   totalFiles     Int   @default(0)
   totalArchives  Int   @default(0)
   totalBytes     Float @default(0)
+  /// The files by extension (`[{ extension, count, bytes }]`, largest share
+  /// first), written with the preview so a file filter can be offered
+  /// without reading every entry (issue #390, stage 3).
+  fileTypes      Json  @default("[]")
 
   /// Progress of the run, kept beside the entries so a status read is one row.
   plannedEntries  Int @default(0)
@@ -5920,16 +5924,23 @@ model NotionImportEntry {
   subtreeFiles     Int   @default(0)
   childCount       Int   @default(0)
 
-  status      NotionImportEntryStatus @default(PENDING)
+  status       NotionImportEntryStatus @default(PENDING)
   /// The steps this entry has finished, in order (`page` today; links and
   /// files are later steps of the same entry).
-  steps       String[]                @default([])
+  steps        String[]                @default([])
   /// The page this entry became. A plain id: a page deleted afterwards leaves
   /// the record of what was imported intact.
-  documentId  String?
-  errorCode   String?
-  errorDetail String?
-  updatedAt   DateTime                @updatedAt
+  documentId   String?
+  /// A file: the attachment it became on the page `documentId` names.
+  attachmentId String?
+  /// The page's `yjsUpdatedAt` once it was imported, set only when a second
+  /// step is owed (links, files or relations to point at what they became).
+  /// That step writes only while the page still carries this stamp, so it
+  /// never overwrites what somebody changed in between (stage 3).
+  contentStamp DateTime?
+  errorCode    String?
+  errorDetail  String?
+  updatedAt    DateTime                @updatedAt
 
   @@index([importId, parentId, position])
   @@index([importId, status])
