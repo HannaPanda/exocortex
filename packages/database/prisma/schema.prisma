@@ -194,6 +194,7 @@ model User {
   attachmentUploadTickets     AttachmentUploadTicket[]
   attachmentDownloadTickets   AttachmentDownloadTicket[]
   largeUploads                AttachmentLargeUpload[]
+  notionImports               NotionImport[]
   automationRules             AutomationRule[]           @relation("AutomationRuleCreatedBy")
   renderTemplates             RenderTemplate[]           @relation("RenderTemplateCreatedBy")
   renderJobs                  RenderJob[]                @relation("RenderJobCreatedBy")
@@ -778,6 +779,7 @@ model Workspace {
   agentMessages           AgentMessage[]
   attachmentUploadTickets AttachmentUploadTicket[]
   largeUploads            AttachmentLargeUpload[]
+  notionImports           NotionImport[]
   workItems               WorkItem[]
   attentionItems          AttentionItem[]
   changesets              Changeset[]
@@ -1209,6 +1211,9 @@ model Document {
   attachmentUploadTickets AttachmentUploadTicket[]
   /// Large uploads on their way onto this page (issue #272).
   largeUploads            AttachmentLargeUpload[]
+  /// Notion imports that land under this page, and the ones it is the root of (issue #390).
+  notionImportTargets     NotionImport[]                 @relation("NotionImportTarget")
+  notionImportRoots       NotionImport[]                 @relation("NotionImportRoot")
   /// Present when this page is an entity row: the pages that talk about it
   /// (issue #47).
   entityMentions          EntityMention[]                @relation("EntityMentionEntity")
@@ -2162,6 +2167,8 @@ model Attachment {
   downloadTickets   AttachmentDownloadTicket[]
   /// The large upload this file arrived through, if any (issue #272).
   largeUploads      AttachmentLargeUpload[]
+  /// Notion imports reading this file as their export (issue #390).
+  notionImports     NotionImport[]
 
   /// Set when the file was put on a chat message rather than on a page
   /// (issue #223). The conversation is its owner: only its creator may read
@@ -5787,4 +5794,144 @@ model OpsNotice {
   @@index([sentAt])
   @@index([kind, model, sentAt])
   @@map("ops_notice")
+}
+
+/// The state of a Notion import (issue #390, ADR-115).
+enum NotionImportStatus {
+  /// The worker is reading the archive's directory.
+  ANALYZING
+  /// The preview is there; waiting for somebody to choose and start.
+  READY
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+/// What one entry of a Notion export is.
+enum NotionImportEntryKind {
+  /// A Markdown file: a page.
+  PAGE
+  /// A CSV file (and its `_all.csv` twin): a database.
+  DATABASE
+  /// A directory that belongs to no page or database: imported as a page of its own.
+  FOLDER
+  /// Any other file: an attachment of the page it lies beside.
+  FILE
+  /// A ZIP inside the ZIP, as Notion writes a large export.
+  ARCHIVE
+}
+
+/// Where one entry of a Notion import stands.
+enum NotionImportEntryStatus {
+  PENDING
+  IMPORTED
+  FAILED
+  /// Not imported, for a reason in `errorCode` (not supported yet, under a skipped parent).
+  SKIPPED
+  /// Left out by the person who started the import.
+  EXCLUDED
+}
+
+/// One import of a Notion export (issue #390, ADR-115). The export is an
+/// ordinary attachment; the worker reads it from the storage by ranges and
+/// never unpacks it onto a disk. The entries below are the preview and the
+/// job at once: each records what it is, whether it was chosen and how far it
+/// got, so a later run continues where the last one stopped.
+model NotionImport {
+  id          String    @id @default(cuid(2))
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  /// Whoever asked; the pages are created as this person, and only this
+  /// person reads the import.
+  createdById String
+  createdBy   User      @relation(fields: [createdById], references: [id], onDelete: Cascade)
+
+  /// The export. Null once the file is deleted, which ends what the import can still do.
+  sourceAttachmentId String?
+  sourceAttachment   Attachment? @relation(fields: [sourceAttachmentId], references: [id], onDelete: SetNull)
+  sourceFilename     String
+  sourceBytes        Float
+
+  /// The page the import lands under; null means the top of the workspace.
+  targetDocumentId String?
+  targetDocument   Document? @relation("NotionImportTarget", fields: [targetDocumentId], references: [id], onDelete: SetNull)
+  /// The page created for this import ("Notion-Import <Datum>"), once it exists.
+  rootDocumentId   String?
+  rootDocument     Document? @relation("NotionImportRoot", fields: [rootDocumentId], references: [id], onDelete: SetNull)
+  rootTitle        String?
+
+  status    NotionImportStatus @default(ANALYZING)
+  /// English, machine-readable: why the whole import stopped.
+  errorCode String?
+
+  /// What the export holds, counted while it was read.
+  totalPages     Int   @default(0)
+  totalDatabases Int   @default(0)
+  totalFolders   Int   @default(0)
+  totalFiles     Int   @default(0)
+  totalArchives  Int   @default(0)
+  totalBytes     Float @default(0)
+
+  /// Progress of the run, kept beside the entries so a status read is one row.
+  plannedEntries  Int @default(0)
+  importedEntries Int @default(0)
+  failedEntries   Int @default(0)
+  skippedEntries  Int @default(0)
+
+  cancelRequestedAt DateTime?
+  analyzedAt        DateTime?
+  startedAt         DateTime?
+  finishedAt        DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  entries NotionImportEntry[]
+
+  @@index([workspaceId, createdById, createdAt])
+  @@map("notion_import")
+}
+
+/// One page, database, folder, file or inner archive of a Notion export.
+model NotionImportEntry {
+  id       String              @id @default(cuid(2))
+  importId String
+  import   NotionImport        @relation(fields: [importId], references: [id], onDelete: Cascade)
+  parentId String?
+  parent   NotionImportEntry?  @relation("NotionImportEntryTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children NotionImportEntry[] @relation("NotionImportEntryTree")
+  /// Order among its siblings, by title.
+  position Int
+
+  kind     NotionImportEntryKind
+  /// The path inside the archive: the file for a page, database or file, the
+  /// directory for a folder.
+  path     String
+  title    String
+  /// The 32 hexadecimal digits Notion puts after a name, when there are any.
+  notionId String?
+
+  /// Uncompressed bytes of this entry's own file(s), and of its whole subtree.
+  byteSize         Float @default(0)
+  subtreeBytes     Float @default(0)
+  subtreePages     Int   @default(0)
+  subtreeDatabases Int   @default(0)
+  subtreeFiles     Int   @default(0)
+  childCount       Int   @default(0)
+
+  status      NotionImportEntryStatus @default(PENDING)
+  /// The steps this entry has finished, in order (`page` today; links and
+  /// files are later steps of the same entry).
+  steps       String[]                @default([])
+  /// The page this entry became. A plain id: a page deleted afterwards leaves
+  /// the record of what was imported intact.
+  documentId  String?
+  errorCode   String?
+  errorDetail String?
+  updatedAt   DateTime                @updatedAt
+
+  @@index([importId, parentId, position])
+  @@index([importId, status])
+  @@map("notion_import_entry")
 }

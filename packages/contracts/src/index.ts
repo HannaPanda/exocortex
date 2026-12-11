@@ -55,6 +55,7 @@ export * from './memory';
 export * from './memory-checkpoint';
 export * from './memory-facts';
 export * from './notifications';
+export * from './notion-import';
 export * from './ops-notices';
 export * from './overview-layout';
 export * from './overviews';

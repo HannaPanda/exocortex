@@ -36,6 +36,7 @@ export const QUEUE_NAMES = {
   searchAnswer: 'search-answer',
   imageGeneration: 'image-generation',
   databaseAiFill: 'database-ai-fill',
+  notionImport: 'notion-import',
 } as const;
 
 export const queueNameSchema = z.enum([
@@ -62,6 +63,7 @@ export const queueNameSchema = z.enum([
   QUEUE_NAMES.searchAnswer,
   QUEUE_NAMES.imageGeneration,
   QUEUE_NAMES.databaseAiFill,
+  QUEUE_NAMES.notionImport,
 ]);
 export type QueueName = z.infer<typeof queueNameSchema>;
 
@@ -893,6 +895,17 @@ export const databaseAiFillJobSchema = z.discriminatedUnion('kind', [
 ]);
 export type DatabaseAiFillJob = z.infer<typeof databaseAiFillJobSchema>;
 
+/**
+ * One pass over a Notion import (issue #390, ADR-115): `analyze` reads the
+ * archive's directory into entries, `run` brings the chosen entries across.
+ * Only the id travels; what to do is on the row.
+ */
+export const notionImportJobSchema = jobBase.extend({
+  kind: z.enum(['analyze', 'run']),
+  importId: idSchema,
+});
+export type NotionImportJob = z.infer<typeof notionImportJobSchema>;
+
 export const JOB_SCHEMAS = {
   [QUEUE_NAMES.documentMaterialization]: materializeDocumentJobSchema,
   [QUEUE_NAMES.searchIndexing]: indexDocumentJobSchema,
@@ -917,6 +930,7 @@ export const JOB_SCHEMAS = {
   [QUEUE_NAMES.searchAnswer]: searchAnswerJobSchema,
   [QUEUE_NAMES.imageGeneration]: imageGenerationJobSchema,
   [QUEUE_NAMES.databaseAiFill]: databaseAiFillJobSchema,
+  [QUEUE_NAMES.notionImport]: notionImportJobSchema,
 } as const;
 
 export type JobPayloadMap = {
@@ -943,4 +957,5 @@ export type JobPayloadMap = {
   [QUEUE_NAMES.searchAnswer]: SearchAnswerJob;
   [QUEUE_NAMES.imageGeneration]: ImageGenerationJob;
   [QUEUE_NAMES.databaseAiFill]: DatabaseAiFillJob;
+  [QUEUE_NAMES.notionImport]: NotionImportJob;
 };

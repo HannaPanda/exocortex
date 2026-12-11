@@ -106,6 +106,14 @@ export const QUEUE_JOB_OPTIONS: Partial<Record<QueueName, JobsOptions>> = {
   [QUEUE_NAMES.databaseAiFill]: {
     attempts: 1,
   },
+  // A Notion import writes its own outcome onto its row and its entries
+  // (issue #390, ADR-115) and never throws for a page that fails. A run that
+  // dies with the worker is picked up again as a stalled job and goes on
+  // where it stopped, because every entry records what it finished; asking
+  // again after a failure is the person's retry.
+  [QUEUE_NAMES.notionImport]: {
+    attempts: 1,
+  },
   // A notification ages out of usefulness faster than anything else in this
   // list (issue #30, ADR-048): three quick attempts are worth it because a
   // push service does have bad minutes, but the fourth would arrive long
