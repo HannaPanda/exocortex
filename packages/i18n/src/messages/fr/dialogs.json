@@ -181,7 +181,7 @@
     "chooseFile": "Choisir un fichier ZIP",
     "uploading": "Téléversement en cours : {percent}",
     "uploadFailed": "Le téléversement ou la création de l’import a échoué. S’agit-il bien d’un fichier ZIP venant de Notion ?",
-    "laterStages": "Cette version prend en charge les pages avec texte, mise en forme et hiérarchie. Les bases de données, fichiers et images apparaissent déjà dans l’aperçu et arriveront dans une prochaine version.",
+    "laterStages": "Les pages arrivent avec leur texte, leur mise en forme et leur hiérarchie, les bases de données avec leurs colonnes et leurs lignes. Les fichiers et les images apparaissent déjà dans l’aperçu et seront intégrés dans une version ultérieure.",
     "recent": "Tes imports Notion",
     "status": {
       "ANALYZING": "Lecture en cours",
@@ -207,10 +207,11 @@
     "discard": "Abandonner",
     "start": "Lancer l’import",
     "progressLabel": "Progression de l’import",
-    "progress": "{done} sur {planned} importés{failed, plural, =0 {} one {, # erreur} many {, # erreurs} other {, # erreurs}}{skipped, plural, =0 {} one {, # ignoré (bases de données, fichiers)} many {, # ignorés (bases de données, fichiers)} other {, # ignorés (bases de données, fichiers)}}.",
+    "progress": "{done} sur {planned} importés{failed, plural, =0 {} one {, # erreur} many {, # erreurs} other {, # erreurs}}{skipped, plural, =0 {} one {, # ignoré (fichiers)} many {, # ignorés (fichiers)} other {, # ignorés (fichiers)}}.",
     "cancelRequested": "Arrêt après la page en cours…",
     "cancel": "Annuler l’import",
     "retry": "Reprendre",
+    "actionFailed": "Ça n’a pas fonctionné. Réessaie dans un instant.",
     "openRoot": "Ouvrir la page d’import",
     "errors": "Ce qui n’a pas fonctionné",
     "error": {
@@ -223,6 +224,7 @@
       "entry_unreadable": "Impossible de lire ce fichier depuis l’archive.",
       "entry_too_large": "Cette page dépasse la taille maximale autorisée pour une seule page.",
       "entry_rejected": "Le serveur a refusé la page.",
+      "database_failed": "Impossible de créer la base de données de cette ligne.",
       "not_supported_yet": "Sera pris en charge dans une version ultérieure.",
       "internal": "Une erreur inattendue est survenue."
     }

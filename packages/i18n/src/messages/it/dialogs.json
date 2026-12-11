@@ -181,7 +181,7 @@
     "chooseFile": "Seleziona file ZIP",
     "uploading": "Caricamento: {percent}",
     "uploadFailed": "Il caricamento o la creazione dell’importazione non è riuscita. È un file ZIP di Notion?",
-    "laterStages": "Questa versione trasferisce pagine con testo, formattazione e gerarchia. I database, i file e le immagini sono già visibili nell’anteprima e saranno supportati in una versione successiva.",
+    "laterStages": "Le pagine vengono importate con testo, formattazione e gerarchia, i database con colonne e righe. File e immagini sono già nell’anteprima e arriveranno con una versione successiva.",
     "recent": "Le tue importazioni da Notion",
     "status": {
       "ANALYZING": "Lettura in corso",
@@ -207,10 +207,11 @@
     "discard": "Scarta",
     "start": "Avvia importazione",
     "progressLabel": "Avanzamento dell’importazione",
-    "progress": "{done} di {planned} importati{failed, plural, =0 {} one {, # errore} many {, # errori} other {, # errori}}{skipped, plural, =0 {} one {, # saltato (database, file)} many {, # saltati (database, file)} other {, # saltati (database, file)}}.",
+    "progress": "{done} di {planned} importati{failed, plural, =0 {} one {, # errore} many {, # errori} other {, # errori}}{skipped, plural, =0 {} one {, # ignorato (file)} many {, # ignorati (file)} other {, # ignorati (file)}}.",
     "cancelRequested": "Interruzione dopo la pagina corrente …",
     "cancel": "Annulla importazione",
     "retry": "Riprendi",
+    "actionFailed": "Non è stato possibile completare l’operazione. Riprova tra poco.",
     "openRoot": "Apri pagina di importazione",
     "errors": "Errori riscontrati",
     "error": {
@@ -223,6 +224,7 @@
       "entry_unreadable": "Impossibile leggere questo file dall’archivio.",
       "entry_too_large": "Questa pagina è più grande di quanto consentito per una singola pagina.",
       "entry_rejected": "Il server ha rifiutato la pagina.",
+      "database_failed": "Non è stato possibile creare il database di questa riga.",
       "not_supported_yet": "Sarà supportato in una versione successiva.",
       "internal": "Un errore imprevisto."
     }

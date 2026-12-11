@@ -181,7 +181,7 @@
     "chooseFile": "Wybierz plik ZIP",
     "uploading": "Przesyłanie: {percent}",
     "uploadFailed": "Nie udało się przesłać pliku ani utworzyć importu. Czy to na pewno plik ZIP z Notion?",
-    "laterStages": "Ta wersja przenosi strony z tekstem, formatowaniem i hierarchią. Bazy danych, pliki i obrazy są już widoczne w podglądzie i zostaną dodane w późniejszej wersji.",
+    "laterStages": "Strony są importowane z tekstem, formatowaniem i hierarchią, a bazy danych z kolumnami i wierszami. Pliki i obrazy są już widoczne w podglądzie i zostaną dodane w późniejszej wersji.",
     "recent": "Twoje importy z Notion",
     "status": {
       "ANALYZING": "Odczytywanie",
@@ -207,10 +207,11 @@
     "discard": "Odrzuć",
     "start": "Rozpocznij import",
     "progressLabel": "Postęp importu",
-    "progress": "{done} z {planned} zaimportowano{failed, plural, =0 {} one {, # błąd} few {, # błędy} many {, # błędów} other {, # błędu}}{skipped, plural, =0 {} one {, # pominięty (bazy danych, pliki)} few {, # pominięte (bazy danych, pliki)} many {, # pominiętych (bazy danych, pliki)} other {, # pominiętych (bazy danych, pliki)}}.",
+    "progress": "Zaimportowano {done} z {planned}{failed, plural, =0 {} one {, # błąd} few {, # błędy} many {, # błędów} other {, # błędu}}{skipped, plural, =0 {} one {, # pominięty (pliki)} few {, # pominięte (pliki)} many {, # pominiętych (pliki)} other {, # pominiętego (pliki)}}.",
     "cancelRequested": "Zatrzymywanie po bieżącej stronie…",
     "cancel": "Anuluj import",
     "retry": "Kontynuuj",
+    "actionFailed": "Coś poszło nie tak. Spróbuj ponownie za chwilę.",
     "openRoot": "Otwórz stronę importu",
     "errors": "Co się nie udało",
     "error": {
@@ -223,6 +224,7 @@
       "entry_unreadable": "Nie udało się odczytać tego pliku z archiwum.",
       "entry_too_large": "Ta strona jest większa niż dopuszczalny rozmiar pojedynczej strony.",
       "entry_rejected": "Serwer odrzucił tę stronę.",
+      "database_failed": "Nie udało się utworzyć bazy danych dla tego wiersza.",
       "not_supported_yet": "Będzie obsługiwane w nowszej wersji.",
       "internal": "Nieoczekiwany błąd."
     }

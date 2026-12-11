@@ -79,3 +79,31 @@ does.
   (idempotent page creation per entry).
 - Pacing makes a 60,000-page import take hours. A dedicated path that does not
   go through the shared rate limit is a later decision, not a hidden one.
+
+## Stage 2: databases (2026-12-11)
+
+A `DATABASE` entry is importable now, with no new table. It becomes a
+`COLLECTION` (ADR-011) through the routes `exo_database_create` takes:
+
+- **Types come from the values, and only where they leave no doubt.** The CSV
+  carries no types. A column is a number, a date (Notion's `December 11, 2026
+3:00 PM`, ISO, or German month names; a `start → end` makes it a span), a
+  checkbox (`Yes`/`No`) or a URL only when every non-empty cell is one. Short
+  values that repeat make a select, comma-separated parts that repeat a
+  multi-select. People, relations, rollups, formulas and anything ambiguous
+  (`12/11/2026`) stay text, because a wrong type loses what a cell said. A time
+  of day without a zone is read in `Europe/Berlin`.
+- **`X_all.csv` wins over `X.csv`** where Notion wrote both: it has every row.
+- **A row is its page.** The rows are the PAGE entries under the database
+  entry. Before the first row, every row page is read once and matched to a CSV
+  row by its `# heading`, then by the `Name: value` lines under it, so two rows
+  with one title still find their own values. Those lines are taken off the
+  page, which arrives through the Markdown import under the collection; its
+  values follow through `PATCH /api/documents/:id/values`. A CSV row Notion
+  wrote no page for is created through `POST .../rows` with the database.
+- **Early ids make it resumable.** The collection's id is recorded on the
+  entry the moment it exists, and so is a row page's, before its values are
+  written; a retry reuses both instead of creating them again. Columns are found
+  again by name, and a name that is ambiguous or now has another type gets no
+  values rather than a guess (issue #383). A row whose database could not be
+  created fails with `database_failed`.

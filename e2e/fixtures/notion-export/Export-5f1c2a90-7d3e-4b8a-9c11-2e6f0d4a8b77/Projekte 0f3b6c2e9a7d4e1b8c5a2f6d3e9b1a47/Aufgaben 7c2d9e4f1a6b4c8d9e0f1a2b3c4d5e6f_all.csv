@@ -1,2 +1,4 @@
-Name,Status
-Zeile eins,Offen
+Name,Status,Tags,Fällig,Erledigt,Punkte,Link,Zuständig
+Zeile eins,Offen,"Haus, Garten","December 11, 2026",No,3,https://example.org/eins,Stefan
+Zeile zwei,Erledigt,Garten,"December 1, 2026 3:00 PM",Yes,1.5,https://example.org/zwei,Johanna
+Ohne Seite,Offen,Haus,,No,,,

@@ -937,12 +937,12 @@
   },
   "notion-import": {
     "title": "Migrar do Notion",
-    "summary": "Importe uma exportação do Notion de uma só vez: faça o upload, veja o que há dentro na prévia, desmarque ramificações que não quiser e inicie. As páginas chegam com título, texto, formatação e hierarquia sob uma nova página.",
+    "summary": "Você pode trazer uma exportação do Notion por completo: faça o upload, veja na pré-visualização o que ela contém, desmarque ramificações e inicie. As páginas chegam com título, texto, formatação e hierarquia sob uma nova página, e os bancos de dados com suas colunas e linhas.",
     "where": "No menu da página (⋯ no canto superior direito) „Importar do Notion…“, ou Strg + K e „Notion“.",
     "details": {
       "p1": "Exporte no Notion no formato „Markdown & CSV“ e envie o arquivo ZIP pela janela, mesmo que tenha vários gigabytes. O eXocortex lê o arquivo diretamente da memória, sem descompactá-lo em lugar algum, e exibe a árvore da exportação com a quantidade e o tamanho de cada ramificação.",
       "p2": "O que você desmarcar fica de fora, junto com tudo o que estiver abaixo. A importação acontece em segundo plano; a janela mostra o progresso e uma lista do que não deu certo. Você pode cancelar e retomar mais tarde com „Continuar“; as páginas já importadas não serão duplicadas.",
-      "p3": "Esta primeira versão traz páginas. Bancos de dados, arquivos, imagens e links entre páginas já aparecem na prévia e serão incluídos nas próximas versões.",
+      "p3": "Um banco de dados do Notion se torna um banco de dados aqui: números, datas, campos Sim/Não, URLs e seleções com seus valores são reconhecidos, e todo o resto (pessoas, relações, fórmulas) entra como texto. Cada linha vira uma página com seu próprio texto e subpáginas. Arquivos, imagens e referências entre páginas já aparecem na pré-visualização e serão incluídos nas próximas versões.",
       "p4": "Os agentes e a IA no chat seguem o mesmo caminho: exo_notion_import_create com o arquivo ZIP enviado, exo_notion_import_entries para a prévia, exo_notion_import_start, depois exo_notion_import_get para acompanhar o progresso, além de _cancel e _retry."
     }
   },

@@ -181,7 +181,7 @@
     "chooseFile": "Choose ZIP file",
     "uploading": "Uploading: {percent}",
     "uploadFailed": "Uploading or creating the import didn’t work. Is it a ZIP from Notion?",
-    "laterStages": "This version imports pages with text, formatting, and hierarchy. Databases, files, and images already appear in the preview and will be added in a later version.",
+    "laterStages": "Pages arrive with text, formatting, and hierarchy, databases with columns and rows. Files and images are already visible in the preview and will be added in a later version.",
     "recent": "Your Notion imports",
     "status": {
       "ANALYZING": "Reading",
@@ -207,10 +207,11 @@
     "discard": "Discard",
     "start": "Start import",
     "progressLabel": "Import progress",
-    "progress": "{done} of {planned} imported{failed, plural, =0 {} one {, # error} other {, # errors}}{skipped, plural, =0 {} one {, # skipped (databases, files)} other {, # skipped (databases, files)}}.",
+    "progress": "{done} of {planned} imported{failed, plural, =0 {} one {, # error} other {, # errors}}{skipped, plural, =0 {} one {, # skipped (files)} other {, # skipped (files)}}.",
     "cancelRequested": "Stopping after the current page …",
     "cancel": "Cancel import",
     "retry": "Continue",
+    "actionFailed": "That didn’t work. Please try again in a moment.",
     "openRoot": "Open imported page",
     "errors": "What didn’t work",
     "error": {
@@ -223,6 +224,7 @@
       "entry_unreadable": "This file could not be read from the archive.",
       "entry_too_large": "This page is larger than a single page is allowed to be.",
       "entry_rejected": "The server rejected the page.",
+      "database_failed": "The database for this row could not be created.",
       "not_supported_yet": "Will be supported in a later version.",
       "internal": "An unexpected error."
     }

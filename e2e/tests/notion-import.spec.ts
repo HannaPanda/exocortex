@@ -26,11 +26,24 @@ interface ImportEntry {
   errorCode: string | null;
 }
 
+interface Property {
+  id: string;
+  name: string;
+  type: string;
+  options: { id: string; label: string }[];
+}
+
+interface Row {
+  document: { id: string; title: string };
+  values: { propertyId: string; value: unknown }[];
+}
+
 /**
  * The Notion import end to end (issue #390, ADR-115): the ZIP goes up from
  * the dialog, the worker reads it from the storage and shows the tree, a
- * subtree is left out, and the pages arrive below a new page with their text
- * while the database and the file wait for a later stage. The target page is
+ * subtree is left out, the pages arrive below a new page with their text, the
+ * database arrives as a database with typed columns and its rows as pages,
+ * and the file waits for a later stage. The target page is
  * deleted at the end, which takes the imported pages and the ZIP with it.
  */
 test.describe('Notion import', () => {
@@ -62,7 +75,7 @@ test.describe('Notion import', () => {
       const importId = ((await (await created).json()) as { import: { id: string } }).import.id;
 
       // The worker read the archive: the summary and the top of the tree.
-      await expect(dialog.getByTestId('notion-import-summary')).toContainText('6 Seiten', {
+      await expect(dialog.getByTestId('notion-import-summary')).toContainText('7 Seiten', {
         timeout: 60_000,
       });
       const tree = dialog.getByTestId('notion-import-tree');
@@ -74,7 +87,7 @@ test.describe('Notion import', () => {
       await expect(dialog.getByTestId('notion-import-status')).toHaveText('Fertig', {
         timeout: 120_000,
       });
-      await expect(dialog.getByTestId('notion-import-progress')).toContainText('3 von 3');
+      await expect(dialog.getByTestId('notion-import-progress')).toContainText('6 von 6');
 
       const answer = await page.request.get(`/api/notion-imports/${importId}/entries`);
       const top = ((await answer.json()) as { entries: ImportEntry[] }).entries;
@@ -93,7 +106,7 @@ test.describe('Notion import', () => {
       ).entries;
       expect(below.map((entry) => [entry.kind, entry.title, entry.status])).toEqual([
         ['PAGE', 'Alpha', 'IMPORTED'],
-        ['DATABASE', 'Aufgaben', 'SKIPPED'],
+        ['DATABASE', 'Aufgaben', 'IMPORTED'],
         ['FILE', 'diagramm.png', 'SKIPPED'],
       ]);
 
@@ -111,6 +124,56 @@ test.describe('Notion import', () => {
       const alphaText = await markdown(below[0]?.documentId);
       expect(alphaText).toContain('Aufgabe eins');
       expect(alphaText).toContain('[x](y.md)');
+
+      // The database: columns typed from the CSV with every row (`_all.csv`),
+      // the rows' pages with their own text and without the value lines.
+      const databaseId = below[1]?.documentId ?? '';
+      const properties = (
+        (await (await page.request.get(`/api/documents/${databaseId}/properties`)).json()) as {
+          properties: Property[];
+        }
+      ).properties;
+      expect(properties.map((property) => [property.name, property.type])).toEqual([
+        ['Status', 'SELECT'],
+        ['Tags', 'MULTI_SELECT'],
+        ['Fällig', 'DATE'],
+        ['Erledigt', 'CHECKBOX'],
+        ['Punkte', 'NUMBER'],
+        ['Link', 'URL'],
+        ['Zuständig', 'TEXT'],
+      ]);
+      const column = new Map(properties.map((property) => [property.name, property]));
+      const rows = (
+        (await (
+          await page.request.post(`/api/documents/${databaseId}/rows/query`, {
+            headers,
+            data: {},
+          })
+        ).json()) as { rows: Row[] }
+      ).rows;
+      expect(rows.map((row) => row.document.title).sort()).toEqual([
+        'Ohne Seite',
+        'Zeile eins',
+        'Zeile zwei',
+      ]);
+      const first = rows.find((row) => row.document.title === 'Zeile eins');
+      const valueOf = (name: string): unknown =>
+        first?.values.find((value) => value.propertyId === column.get(name)?.id)?.value;
+      const label = (name: string, id: unknown): string | undefined =>
+        column.get(name)?.options.find((option) => option.id === id)?.label;
+      expect(label('Status', valueOf('Status'))).toBe('Offen');
+      expect((valueOf('Tags') as string[]).map((id) => label('Tags', id))).toEqual([
+        'Haus',
+        'Garten',
+      ]);
+      expect(valueOf('Punkte')).toBe(3);
+      expect(valueOf('Erledigt')).toBe(false);
+      expect(valueOf('Link')).toBe('https://example.org/eins');
+      expect(valueOf('Zuständig')).toBe('Stefan');
+      expect(String(valueOf('Fällig'))).toMatch(/^2026-12-1[01]/);
+      const rowText = await markdown(first?.document.id);
+      expect(rowText).toContain('Der eigene Text der ersten Zeile.');
+      expect(rowText).not.toContain('Status: Offen');
 
       await dialog.getByTestId('notion-import-open-root').click();
       await expect(page.getByTestId('document-title')).toHaveValue(/^Notion-Import /);

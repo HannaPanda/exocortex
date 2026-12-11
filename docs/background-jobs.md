@@ -414,7 +414,18 @@ one range request, rewrites links into the export to their words, and creates
 the page through `POST /api/workspaces/:id/import/markdown` (an empty one or a
 folder through `POST .../documents`) as the person who started the import,
 under the nearest ancestor that became a page, else under the import's own
-page, which it creates first. Writes are spaced 400 ms apart and wait out a
+page, which it creates first. A database (stage 2) becomes a `COLLECTION`
+under the same rule: its CSV (`X_all.csv` where Notion wrote one) is parsed in
+memory, each column typed from its values
+(`apps/worker/src/notion-import/notion-database.ts`) and created through
+`POST /api/documents/:id/properties` with its options; every row page is read
+once to match it to its CSV row by title and values, CSV rows without a page
+are created through `POST .../rows`, and each row page arrives through the
+Markdown import under the collection, its `Name: value` lines taken off, and
+then gets its values through `PATCH /api/documents/:id/values`. The
+collection's and a row's page id are recorded on the entry before the rest is
+written, so a retry reuses them, and columns are found again by name.
+Writes are spaced 400 ms apart and wait out a
 429, because the API's rate limit is shared with every AI run on loopback.
 A failing page is marked `FAILED` with its reason and the run goes on; a
 missing export, an unreadable archive or three refusals in a row end the

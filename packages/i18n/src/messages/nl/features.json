@@ -937,12 +937,12 @@
   },
   "notion-import": {
     "title": "Overstappen vanuit Notion",
-    "summary": "Een Notion-export haal je in zijn geheel binnen: uploaden, in het voorbeeld bekijken wat erin zit, deelbomen deselecteren en starten. De pagina’s komen met titel, tekst, opmaak en hiërarchie onder een nieuwe pagina te staan.",
+    "summary": "Een Notion-export haal je in zijn geheel binnen: uploaden, in het voorbeeld zien wat erin zit, deelstructuren deselecteren en starten. Pagina’s komen met titel, tekst, opmaak en hiërarchie onder een nieuwe pagina terecht, databases met hun kolommen en rijen.",
     "where": "In het paginamenu (⋯ rechtsboven) „Importeren uit Notion …”, of Strg + K en „Notion”.",
     "details": {
       "p1": "Exporteer in Notion in het formaat „Markdown & CSV” en upload de zip in het dialoogvenster, zelfs als deze meerdere gigabytes groot is. eXocortex leest het archief direct vanuit het geheugen zonder het ergens uit te pakken, en toont vervolgens de boomstructuur van de export met aantal en grootte per tak.",
       "p2": "Wat je deselecteert, blijft samen met alles eronder achterwege. De import draait op de achtergrond; het dialoogvenster toont de voortgang en een lijst van wat er niet is gelukt. Je kunt de import afbreken en later met „Doorgaan” hervatten; pagina’s die al zijn overgezet, worden daarbij niet dubbel aangemaakt.",
-      "p3": "Deze eerste versie zet pagina’s over. Databases, bestanden, afbeeldingen en verwijzingen tussen pagina’s staan al in het voorbeeld en volgen in de komende versies.",
+      "p3": "Een database uit Notion wordt hier een database: getallen, datums, ja/nee-velden, webadressen en selecties met hun waarden worden herkend, al het overige (personen, koppelingen, formules) komt als tekst binnen. Elke rij wordt een pagina met een eigen tekst en subpagina’s. Bestanden, afbeeldingen en verwijzingen tussen pagina’s staan al in het voorbeeld en worden in volgende versies toegevoegd.",
       "p4": "Agents en de AI in de chat volgen dezelfde weg: exo_notion_import_create met het geüploade zip-bestand, exo_notion_import_entries voor het voorbeeld, exo_notion_import_start, vervolgens exo_notion_import_get voor de voortgang, plus _cancel en _retry."
     }
   },

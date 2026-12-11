@@ -181,7 +181,7 @@
     "chooseFile": "Escolher arquivo ZIP",
     "uploading": "Enviando: {percent}",
     "uploadFailed": "O envio ou a criação da importação não deu certo. O arquivo é mesmo um ZIP do Notion?",
-    "laterStages": "Esta versão importa páginas com texto, formatação e hierarquia. Bancos de dados, arquivos e imagens já aparecem na prévia e serão importados em uma versão futura.",
+    "laterStages": "As páginas vêm com texto, formatação e hierarquia; os bancos de dados, com colunas e linhas. Arquivos e imagens já aparecem na pré-visualização e serão incluídos em uma versão futura.",
     "recent": "Suas importações do Notion",
     "status": {
       "ANALYZING": "Lendo",
@@ -207,10 +207,11 @@
     "discard": "Descartar",
     "start": "Iniciar importação",
     "progressLabel": "Progresso da importação",
-    "progress": "{done} de {planned} transferidos{failed, plural, =0 {} one {, # erro} many {, # erros} other {, # erros}}{skipped, plural, =0 {} one {, # ignorado (bancos de dados, arquivos)} many {, # ignorados (bancos de dados, arquivos)} other {, # ignorados (bancos de dados, arquivos)}}.",
+    "progress": "{done} de {planned} importados{failed, plural, =0 {} one {, # erro} many {, # erros} other {, # erros}}{skipped, plural, =0 {} one {, # ignorado (arquivos)} many {, # ignorados (arquivos)} other {, # ignorados (arquivos)}}.",
     "cancelRequested": "Interrompendo após a página atual…",
     "cancel": "Cancelar importação",
     "retry": "Continuar",
+    "actionFailed": "Não deu certo. Tente novamente daqui a pouco.",
     "openRoot": "Abrir página importada",
     "errors": "O que não deu certo",
     "error": {
@@ -223,6 +224,7 @@
       "entry_unreadable": "Não foi possível ler este arquivo do arquivo compactado.",
       "entry_too_large": "Esta página é maior do que o tamanho máximo permitido para uma única página.",
       "entry_rejected": "O servidor rejeitou a página.",
+      "database_failed": "Não foi possível criar o banco de dados desta linha.",
       "not_supported_yet": "Será suportado em uma versão futura.",
       "internal": "Um erro inesperado."
     }

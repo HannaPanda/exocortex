@@ -937,12 +937,12 @@
   },
   "notion-import": {
     "title": "Migrer depuis Notion",
-    "summary": "Importe un export Notion d’un seul coup : téléverse-le, prévisualise son contenu, désélectionne des sous-arborescences et lance l’opération. Les pages arrivent avec titre, texte, mise en forme et hiérarchie sous une nouvelle page.",
+    "summary": "Tu importes un export Notion d’un seul coup : téléverse-le, prévisualise son contenu, désélectionne les sous-arborescences souhaitées et lance l’import. Les pages arrivent sous une nouvelle page avec leur titre, leur texte, leur mise en forme et leur hiérarchie, et les bases de données avec leurs colonnes et leurs lignes.",
     "where": "Dans le menu de page (⋯ en haut à droite) « Importer depuis Notion… », ou Ctrl + K et « Notion ».",
     "details": {
       "p1": "Exporte depuis Notion au format « Markdown & CSV » et téléverse le fichier ZIP dans la boîte de dialogue, même s’il fait plusieurs gigaoctets. eXocortex lit l’archive directement depuis la mémoire, sans l’extraire nulle part, puis affiche l’arborescence de l’export avec le nombre et la taille de chaque branche.",
       "p2": "Tout ce que tu désélectionnes est ignoré, y compris l’ensemble de ses sous-éléments. L’importation s’exécute en arrière-plan ; la boîte de dialogue affiche la progression et la liste de ce qui a échoué. Tu peux l’interrompre et reprendre plus tard avec « Continuer », les pages déjà importées ne seront pas dupliquées.",
-      "p3": "Cette première version prend en charge les pages. Les bases de données, fichiers, images et liens entre pages apparaissent déjà dans l’aperçu et arriveront dans les prochaines versions.",
+      "p3": "Une base de données issue de Notion devient ici une base de données : les nombres, les dates, les champs oui/non, les adresses web et les sélections avec leurs valeurs sont reconnus ; tout le reste (personnes, relations, formules) arrive sous forme de texte. Chaque ligne devient une page avec son propre texte et ses sous-pages. Les fichiers, les images et les liens entre les pages apparaissent déjà dans l’aperçu et arriveront avec les prochaines versions.",
       "p4": "Les agents et l’IA du chat suivent le même parcours : exo_notion_import_create avec le fichier ZIP téléversé, exo_notion_import_entries pour l’aperçu, exo_notion_import_start, puis exo_notion_import_get pour la progression, ainsi que _cancel et _retry."
     }
   },

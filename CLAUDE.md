@@ -1175,7 +1175,10 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   The API decides and enqueues; the worker creates each page through the
   ordinary Markdown import as the importer, paced under the rate limit. A
   run takes only `PENDING` entries, so cancel, retry and a restarted worker
-  continue rather than repeat. A later stage adds kinds, not tables.
+  continue rather than repeat. A later stage adds kinds, not tables: a
+  database (stage 2) is a `COLLECTION` whose column types are read from the
+  CSV's values and only where they leave no doubt, its rows matched to their
+  pages by title and values, resumable through ids recorded early.
   Full list: `docs/adr/`.
 
 ## How to extend the system

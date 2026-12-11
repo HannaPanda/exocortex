@@ -181,7 +181,7 @@
     "chooseFile": "ZIP-Datei wählen",
     "uploading": "Wird hochgeladen: {percent}",
     "uploadFailed": "Das Hochladen oder Anlegen des Imports hat nicht geklappt. Ist es ein ZIP aus Notion?",
-    "laterStages": "Diese Version übernimmt Seiten mit Text, Formatierung und Hierarchie. Datenbanken, Dateien und Bilder stehen schon in der Vorschau und kommen mit einer späteren Version dazu.",
+    "laterStages": "Seiten kommen mit Text, Formatierung und Hierarchie, Datenbanken mit Spalten und Zeilen. Dateien und Bilder stehen schon in der Vorschau und kommen mit einer späteren Version dazu.",
     "recent": "Deine Notion-Importe",
     "status": {
       "ANALYZING": "Wird gelesen",
@@ -207,10 +207,11 @@
     "discard": "Verwerfen",
     "start": "Import starten",
     "progressLabel": "Fortschritt des Imports",
-    "progress": "{done} von {planned} übernommen{failed, plural, =0 {} one {, # Fehler} other {, # Fehler}}{skipped, plural, =0 {} other {, # übersprungen (Datenbanken, Dateien)}}.",
+    "progress": "{done} von {planned} übernommen{failed, plural, =0 {} one {, # Fehler} other {, # Fehler}}{skipped, plural, =0 {} other {, # übersprungen (Dateien)}}.",
     "cancelRequested": "Hält nach der aktuellen Seite an …",
     "cancel": "Import abbrechen",
     "retry": "Weitermachen",
+    "actionFailed": "Das hat nicht geklappt. Versuch es bitte gleich noch einmal.",
     "openRoot": "Importseite öffnen",
     "errors": "Was nicht geklappt hat",
     "error": {
@@ -223,6 +224,7 @@
       "entry_unreadable": "Diese Datei ließ sich aus dem Archiv nicht lesen.",
       "entry_too_large": "Diese Seite ist größer, als eine einzelne Seite sein darf.",
       "entry_rejected": "Der Server hat die Seite abgelehnt.",
+      "database_failed": "Die Datenbank dieser Zeile ließ sich nicht anlegen.",
       "not_supported_yet": "Wird in einer späteren Version übernommen.",
       "internal": "Ein unerwarteter Fehler."
     }

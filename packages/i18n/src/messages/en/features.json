@@ -937,12 +937,12 @@
   },
   "notion-import": {
     "title": "Migrate from Notion",
-    "summary": "Bring in a Notion export all at once: upload, preview what’s inside, deselect subtrees, and start. Pages arrive with titles, text, formatting, and hierarchy under a new page.",
+    "summary": "Import a Notion export as a whole: upload it, see what’s inside in the preview, deselect subtrees, and get started. Pages arrive under a new page with their title, text, formatting, and hierarchy; databases arrive with their columns and rows.",
     "where": "In the page menu (⋯ at the top right) “Import from Notion…”, or Ctrl + K and “Notion”.",
     "details": {
       "p1": "Export in Notion using the “Markdown & CSV” format and upload the ZIP in the dialog, even if it is several gigabytes in size. eXocortex reads the archive directly from memory without extracting it anywhere, and then shows the export tree with the count and size for each branch.",
       "p2": "Whatever you deselect is left out, along with everything beneath it. The import runs in the background; the dialog displays progress and a list of anything that didn’t work. You can cancel it and continue later with “Resume”; pages already imported won’t be duplicated.",
-      "p3": "This first version imports pages. Databases, files, images, and links between pages already appear in the preview and will be added in upcoming versions.",
+      "p3": "A database from Notion becomes a database here: numbers, dates, checkboxes, URLs, and select fields with their options are recognized, while everything else (people, relations, formulas) comes in as text. Each row becomes a page with its own text and subpages. Files, images, and links between pages are already shown in the preview and will be added in upcoming versions.",
       "p4": "Agents and the AI in chat follow the same path: exo_notion_import_create with the uploaded ZIP file, exo_notion_import_entries for the preview, exo_notion_import_start, then exo_notion_import_get for progress, along with _cancel and _retry."
     }
   },

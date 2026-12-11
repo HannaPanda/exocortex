@@ -178,7 +178,12 @@ function ImportStart({
           </span>
         )}
       </div>
-      {share === null ? null : <Progress value={share * 100} label={t('chooseFile')} />}
+      {share === null ? null : (
+        <Progress
+          value={share * 100}
+          label={t('uploading', { percent: format.number(share, { style: 'percent' }) })}
+        />
+      )}
       {failed ? (
         <p className="text-sm text-destructive" role="alert">
           {t('uploadFailed')}
@@ -194,7 +199,7 @@ function ImportStart({
               <li key={item.id}>
                 <button
                   type="button"
-                  className="flex w-full items-center gap-3 px-3 py-2 text-left text-sm hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
+                  className="flex w-full items-center gap-3 px-3 py-2 text-left text-sm hover:bg-muted focus-visible:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                   data-testid="notion-import-row"
                   onClick={() => onImport(item.id)}
                 >
@@ -316,6 +321,8 @@ function ReadyToStart({
         <Label htmlFor="notion-import-root-title">{t('rootTitle')}</Label>
         <Input
           id="notion-import-root-title"
+          name="notion-import-root-title"
+          autoComplete="off"
           value={rootTitle}
           maxLength={200}
           onChange={(event) => setRootTitle(event.target.value)}
@@ -325,8 +332,8 @@ function ReadyToStart({
         <h3 className="text-sm font-medium">{t('tree')}</h3>
         <p className="text-xs text-muted-foreground">{t('treeHint')}</p>
         <div
-          className="max-h-80 overflow-y-auto rounded-md border p-1"
-          role="tree"
+          className="max-h-80 overflow-y-auto overscroll-contain rounded-md border p-1"
+          role="group"
           aria-label={t('tree')}
           data-testid="notion-import-tree"
         >
@@ -341,6 +348,7 @@ function ReadyToStart({
           />
         </div>
       </section>
+      <ActionFailed failed={start.isError || cancel.isError} t={t} />
       <DialogFooter>
         <Button variant="ghost" onClick={onBack}>
           {t('back')}
@@ -348,7 +356,7 @@ function ReadyToStart({
         <Button
           variant="outline"
           disabled={cancel.isPending}
-          onClick={() => void cancel.mutateAsync(item.id).then(onBack)}
+          onClick={() => cancel.mutate(item.id, { onSuccess: onBack })}
         >
           {t('discard')}
         </Button>
@@ -356,7 +364,7 @@ function ReadyToStart({
           data-testid="notion-import-start"
           disabled={start.isPending || rootTitle.trim() === ''}
           onClick={() =>
-            void start.mutateAsync({
+            start.mutate({
               importId: item.id,
               request: { excludeEntryIds: [...excluded], rootTitle: rootTitle.trim() },
             })
@@ -389,7 +397,7 @@ function EntryLevel({
   const entries = useNotionImportEntries(importId, parentId, { enabled: true });
   if (entries.data === undefined) return <LoadingState className="py-2" />;
   return (
-    <ul role="group" className="flex flex-col">
+    <ul className="flex flex-col">
       {entries.data.entries.map((entry) => (
         <EntryRow
           key={entry.id}
@@ -442,11 +450,7 @@ function EntryRow({
         });
 
   return (
-    <li
-      role="treeitem"
-      aria-expanded={entry.childCount > 0 ? expanded : undefined}
-      aria-selected={included}
-    >
+    <li>
       <div
         className="flex min-h-8 items-center gap-2 rounded-sm px-1 text-sm hover:bg-muted"
         style={{ paddingInlineStart: `${depth * 1.25 + 0.25}rem` }}
@@ -456,26 +460,34 @@ function EntryRow({
             variant="ghost"
             size="icon-sm"
             aria-label={expanded ? t('collapse') : t('expand')}
+            aria-expanded={expanded}
             onClick={() => setExpanded((value) => !value)}
           >
             <ChevronRightIcon
-              className={expanded ? 'rotate-90 transition-transform' : 'transition-transform'}
+              className={
+                expanded
+                  ? 'rotate-90 transition-transform motion-reduce:transition-none'
+                  : 'transition-transform motion-reduce:transition-none'
+              }
             />
           </Button>
         ) : (
           <span className="size-7 shrink-0" aria-hidden />
         )}
-        <Checkbox
-          checked={included}
-          disabled={!entry.importable || ancestorExcluded}
-          aria-label={entry.title}
-          data-testid="notion-import-entry-checkbox"
-          onCheckedChange={(checked) => onToggle(entry.id, checked)}
-        />
-        <Icon className="size-4 shrink-0 text-muted-foreground" />
-        <span className="min-w-0 flex-1 truncate" title={entry.path}>
-          {entry.title}
-        </span>
+        {/* One hit target: the name ticks the box as well as the box itself. */}
+        <label className="flex min-h-8 min-w-0 flex-1 items-center gap-2">
+          <Checkbox
+            checked={included}
+            disabled={!entry.importable || ancestorExcluded}
+            aria-label={entry.title}
+            data-testid="notion-import-entry-checkbox"
+            onCheckedChange={(checked) => onToggle(entry.id, checked)}
+          />
+          <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+          <span className="min-w-0 flex-1 truncate" title={entry.path}>
+            {entry.title}
+          </span>
+        </label>
         {entry.importable ? null : (
           <span className="shrink-0 text-xs text-muted-foreground">{t('laterKind')}</span>
         )}
@@ -565,6 +577,7 @@ function Running({
           </ul>
         </section>
       )}
+      <ActionFailed failed={cancel.isError || retry.isError} t={t} />
       <DialogFooter>
         <Button variant="ghost" onClick={onBack}>
           {t('back')}
@@ -588,7 +601,7 @@ function Running({
             variant="outline"
             disabled={cancel.isPending || item.cancelRequested}
             data-testid="notion-import-cancel"
-            onClick={() => void cancel.mutateAsync(item.id)}
+            onClick={() => cancel.mutate(item.id)}
           >
             {t('cancel')}
           </Button>
@@ -597,12 +610,22 @@ function Running({
           <Button
             disabled={retry.isPending}
             data-testid="notion-import-retry"
-            onClick={() => void retry.mutateAsync(item.id)}
+            onClick={() => retry.mutate(item.id)}
           >
             {t('retry')}
           </Button>
         ) : null}
       </DialogFooter>
     </>
+  );
+}
+
+/** A start, cancel or retry the API refused: said where the buttons are, not swallowed. */
+function ActionFailed({ failed, t }: { failed: boolean; t: T }) {
+  if (!failed) return null;
+  return (
+    <p className="text-sm text-destructive" role="alert">
+      {t('actionFailed')}
+    </p>
   );
 }

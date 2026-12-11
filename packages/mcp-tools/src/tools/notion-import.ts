@@ -54,7 +54,7 @@ function describeImport(item: NotionImport): string {
     lines.push(
       `Fortschritt: ${item.progress.imported} von ${item.progress.planned} übernommen, ` +
         `${item.progress.failed} fehlgeschlagen, ${item.progress.skipped} übersprungen ` +
-        '(Datenbanken, Dateien und innere Archive kommen in einer späteren Version)',
+        '(Dateien und innere Archive kommen in einer späteren Version)',
     );
   }
   if (item.errorCode !== null) lines.push(`Fehler: ${item.errorCode}`);
@@ -184,7 +184,9 @@ export const notionImportStartTool: AnyToolDefinition = defineTool({
     'Startet einen Notion-Import, dessen Vorschau bereit ist (READY). Ohne excludeEntryIds ' +
     'kommt alles mit; jede genannte Eintrags-id lässt diesen Eintrag samt allem darunter weg. ' +
     'Die Seiten entstehen unter einer neuen Seite „Notion-Import <Datum>“ (rootTitle ändert ' +
-    'den Namen). Läuft im Hintergrund; Fortschritt mit exo_notion_import_get.',
+    'den Namen). Eine Datenbank wird eine Datenbank mit erkannten Spaltentypen (Zahl, Datum, ' +
+    'Auswahl, Mehrfachauswahl, Checkbox, URL, sonst Text), jede Zeile eine Seite mit ihrem Text. ' +
+    'Läuft im Hintergrund; Fortschritt mit exo_notion_import_get.',
   inputSchema: z.object({
     importId: idSchema,
     excludeEntryIds: z.array(idSchema).max(NOTION_IMPORT_MAX_EXCLUDED).optional(),
