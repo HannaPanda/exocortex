@@ -70,6 +70,7 @@
     "setting_unknown": "Este ajuste no existe.",
     "setting_not_overridable": "Este ajuste se aplica a toda la instalación y no se puede definir por espacio de trabajo.",
     "setting_above_deployment_ceiling": "Este valor supera lo permitido por la instalación. Un espacio de trabajo puede quedar por debajo, pero no por encima.",
+    "setting_admin_only": "Este valor lo define la administración para el espacio de trabajo. Solo un admin puede modificarlo o eliminarlo desde la administración.",
     "credential_storage_unavailable": "Esta instalación no puede almacenar claves propias. Falta la clave de cifrado (CREDENTIAL_ENCRYPTION_KEY).",
     "memory_unavailable": "Aún no se ha definido un área de memoria para esta cuenta. Se puede designar una en los ajustes de un espacio de trabajo.",
     "agent_message_recipient_unknown": "En esta área de memoria no hay nadie con ese nombre. Los mensajes solo se envían a cuentas que comparten la misma área.",

@@ -869,7 +869,9 @@
     "reset": "Auf Installationswert zurücksetzen",
     "resetting": "Wird zurückgesetzt",
     "inherited": "Geerbt aus der Installation",
-    "readOnly": "Ändern dürfen das nur Besitzer und Administratoren dieses Arbeitsbereichs."
+    "readOnly": "Ändern dürfen das nur Besitzer und Administratoren dieses Arbeitsbereichs.",
+    "adminHeld": "Von der Administration festgelegt",
+    "adminHeldHint": "Diesen Wert setzt, ändert oder entfernt nur ein Admin der Installation in der Verwaltung."
   },
   "credentials": {
     "readOnly": "Einen eigenen Schlüssel hinterlegt die Besitzerin oder der Besitzer dieses Arbeitsbereichs. Wer hier arbeitet, merkt davon nichts außer der Rechnung.",

@@ -12776,6 +12776,10 @@
       "source": "eff7478ce10ed7af",
       "output": "b1bfca7ac6a69306"
     },
+    "errors.codes.setting_admin_only": {
+      "source": "dafad3a2ce683fe3",
+      "output": "c2b15872a1205bea"
+    },
     "errors.codes.setting_not_overridable": {
       "source": "a86549b4f4b9919b",
       "output": "fee81c873c57ebdf"
@@ -17905,8 +17909,8 @@
       "output": "e7febfb583844f37"
     },
     "features.speichergrenze-je-arbeitsbereich.details.p1": {
-      "source": "64dbc51f1f2a02e9",
-      "output": "5866c57fb11524f5"
+      "source": "ae0e693bd5921a64",
+      "output": "522f37eb78f89e2b"
     },
     "features.speichergrenze-je-arbeitsbereich.details.p2": {
       "source": "d5dc331a4e488113",
@@ -24991,6 +24995,14 @@
     "settings.workspace.slug.saved": {
       "source": "8ca3d603be7acb47",
       "output": "dd829dceb95a581e"
+    },
+    "settings.workspaceForm.adminHeld": {
+      "source": "c4cb9ee1d5836a94",
+      "output": "b38697eee3abb740"
+    },
+    "settings.workspaceForm.adminHeldHint": {
+      "source": "29843deddce43ef0",
+      "output": "3ba99fa18a9bf969"
     },
     "settings.workspaceForm.inherited": {
       "source": "7d3a4273f9ae4fb0",
@@ -43650,6 +43662,10 @@
       "source": "eff7478ce10ed7af",
       "output": "f3d9ce0c349214b4"
     },
+    "errors.codes.setting_admin_only": {
+      "source": "dafad3a2ce683fe3",
+      "output": "cea87933b8ebbe9a"
+    },
     "errors.codes.setting_not_overridable": {
       "source": "a86549b4f4b9919b",
       "output": "91454f7c57e3361a"
@@ -48779,8 +48795,8 @@
       "output": "e37bf7f86b38648d"
     },
     "features.speichergrenze-je-arbeitsbereich.details.p1": {
-      "source": "64dbc51f1f2a02e9",
-      "output": "3b561cde75c019c4"
+      "source": "ae0e693bd5921a64",
+      "output": "1f5320ef7f9b10e3"
     },
     "features.speichergrenze-je-arbeitsbereich.details.p2": {
       "source": "d5dc331a4e488113",
@@ -55865,6 +55881,14 @@
     "settings.workspace.slug.saved": {
       "source": "8ca3d603be7acb47",
       "output": "53a55fd506db9835"
+    },
+    "settings.workspaceForm.adminHeld": {
+      "source": "c4cb9ee1d5836a94",
+      "output": "631d762a022369a7"
+    },
+    "settings.workspaceForm.adminHeldHint": {
+      "source": "29843deddce43ef0",
+      "output": "a9fff7fa574925f9"
     },
     "settings.workspaceForm.inherited": {
       "source": "7d3a4273f9ae4fb0",
@@ -74524,6 +74548,10 @@
       "source": "eff7478ce10ed7af",
       "output": "7f955252583d79b0"
     },
+    "errors.codes.setting_admin_only": {
+      "source": "dafad3a2ce683fe3",
+      "output": "fcc1fa23739a2abf"
+    },
     "errors.codes.setting_not_overridable": {
       "source": "a86549b4f4b9919b",
       "output": "efc7afe341d35f0d"
@@ -79653,8 +79681,8 @@
       "output": "7ac739c3ddf1baf4"
     },
     "features.speichergrenze-je-arbeitsbereich.details.p1": {
-      "source": "64dbc51f1f2a02e9",
-      "output": "79e7d1beca94bfa5"
+      "source": "ae0e693bd5921a64",
+      "output": "3f536eb346e79175"
     },
     "features.speichergrenze-je-arbeitsbereich.details.p2": {
       "source": "d5dc331a4e488113",
@@ -86739,6 +86767,14 @@
     "settings.workspace.slug.saved": {
       "source": "8ca3d603be7acb47",
       "output": "692786f6d1f6d8b5"
+    },
+    "settings.workspaceForm.adminHeld": {
+      "source": "c4cb9ee1d5836a94",
+      "output": "134cdf4a8eb68e3f"
+    },
+    "settings.workspaceForm.adminHeldHint": {
+      "source": "29843deddce43ef0",
+      "output": "ae9d34d13e088a8e"
     },
     "settings.workspaceForm.inherited": {
       "source": "7d3a4273f9ae4fb0",
@@ -105398,6 +105434,10 @@
       "source": "eff7478ce10ed7af",
       "output": "5ad79d1046ae9c76"
     },
+    "errors.codes.setting_admin_only": {
+      "source": "dafad3a2ce683fe3",
+      "output": "43b49fda24808339"
+    },
     "errors.codes.setting_not_overridable": {
       "source": "a86549b4f4b9919b",
       "output": "58feb0ef8f29b933"
@@ -110527,8 +110567,8 @@
       "output": "1debf209ffe7110e"
     },
     "features.speichergrenze-je-arbeitsbereich.details.p1": {
-      "source": "64dbc51f1f2a02e9",
-      "output": "aaef815d98336eda"
+      "source": "ae0e693bd5921a64",
+      "output": "d947f9d3f6875602"
     },
     "features.speichergrenze-je-arbeitsbereich.details.p2": {
       "source": "d5dc331a4e488113",
@@ -117613,6 +117653,14 @@
     "settings.workspace.slug.saved": {
       "source": "8ca3d603be7acb47",
       "output": "320cff99633a89aa"
+    },
+    "settings.workspaceForm.adminHeld": {
+      "source": "c4cb9ee1d5836a94",
+      "output": "da1f9b665e351f97"
+    },
+    "settings.workspaceForm.adminHeldHint": {
+      "source": "29843deddce43ef0",
+      "output": "eace267b8b0a562f"
     },
     "settings.workspaceForm.inherited": {
       "source": "7d3a4273f9ae4fb0",
@@ -136272,6 +136320,10 @@
       "source": "eff7478ce10ed7af",
       "output": "d8f227fd4d82fecc"
     },
+    "errors.codes.setting_admin_only": {
+      "source": "dafad3a2ce683fe3",
+      "output": "1a00cc310f943633"
+    },
     "errors.codes.setting_not_overridable": {
       "source": "a86549b4f4b9919b",
       "output": "f7218808c618cc4b"
@@ -141401,8 +141453,8 @@
       "output": "fedefb8f89d99c83"
     },
     "features.speichergrenze-je-arbeitsbereich.details.p1": {
-      "source": "64dbc51f1f2a02e9",
-      "output": "9d47d646a5f2c586"
+      "source": "ae0e693bd5921a64",
+      "output": "9f921c3a79fff781"
     },
     "features.speichergrenze-je-arbeitsbereich.details.p2": {
       "source": "d5dc331a4e488113",
@@ -148487,6 +148539,14 @@
     "settings.workspace.slug.saved": {
       "source": "8ca3d603be7acb47",
       "output": "65dc37f397b0669e"
+    },
+    "settings.workspaceForm.adminHeld": {
+      "source": "c4cb9ee1d5836a94",
+      "output": "78f2217c385f12ef"
+    },
+    "settings.workspaceForm.adminHeldHint": {
+      "source": "29843deddce43ef0",
+      "output": "9266d3205e6f821d"
     },
     "settings.workspaceForm.inherited": {
       "source": "7d3a4273f9ae4fb0",
@@ -167146,6 +167206,10 @@
       "source": "eff7478ce10ed7af",
       "output": "19528eebb9dd51ed"
     },
+    "errors.codes.setting_admin_only": {
+      "source": "dafad3a2ce683fe3",
+      "output": "824ff2ba3225b13f"
+    },
     "errors.codes.setting_not_overridable": {
       "source": "a86549b4f4b9919b",
       "output": "178d074c014748e0"
@@ -172275,8 +172339,8 @@
       "output": "0ab4122fafc28ef2"
     },
     "features.speichergrenze-je-arbeitsbereich.details.p1": {
-      "source": "64dbc51f1f2a02e9",
-      "output": "d5af37f13530e48d"
+      "source": "ae0e693bd5921a64",
+      "output": "db4aabd6d77a965a"
     },
     "features.speichergrenze-je-arbeitsbereich.details.p2": {
       "source": "d5dc331a4e488113",
@@ -179361,6 +179425,14 @@
     "settings.workspace.slug.saved": {
       "source": "8ca3d603be7acb47",
       "output": "da3ca5c927d1bcdb"
+    },
+    "settings.workspaceForm.adminHeld": {
+      "source": "c4cb9ee1d5836a94",
+      "output": "7e5fdd6c8cce62e7"
+    },
+    "settings.workspaceForm.adminHeldHint": {
+      "source": "29843deddce43ef0",
+      "output": "92d0f812a30ea350"
     },
     "settings.workspaceForm.inherited": {
       "source": "7d3a4273f9ae4fb0",
@@ -198020,6 +198092,10 @@
       "source": "eff7478ce10ed7af",
       "output": "e654f982fc4276e6"
     },
+    "errors.codes.setting_admin_only": {
+      "source": "dafad3a2ce683fe3",
+      "output": "62acabf06826e0a6"
+    },
     "errors.codes.setting_not_overridable": {
       "source": "a86549b4f4b9919b",
       "output": "ae7d750abec15bb0"
@@ -203149,8 +203225,8 @@
       "output": "98dd5b92f5bc5d8c"
     },
     "features.speichergrenze-je-arbeitsbereich.details.p1": {
-      "source": "64dbc51f1f2a02e9",
-      "output": "c1fb7923ba8cbff9"
+      "source": "ae0e693bd5921a64",
+      "output": "34d9565bde3d971a"
     },
     "features.speichergrenze-je-arbeitsbereich.details.p2": {
       "source": "d5dc331a4e488113",
@@ -210235,6 +210311,14 @@
     "settings.workspace.slug.saved": {
       "source": "8ca3d603be7acb47",
       "output": "892523cc7ef9ce29"
+    },
+    "settings.workspaceForm.adminHeld": {
+      "source": "c4cb9ee1d5836a94",
+      "output": "ff59e3bbba70fa53"
+    },
+    "settings.workspaceForm.adminHeldHint": {
+      "source": "29843deddce43ef0",
+      "output": "2c79665f26fda6ce"
     },
     "settings.workspaceForm.inherited": {
       "source": "7d3a4273f9ae4fb0",

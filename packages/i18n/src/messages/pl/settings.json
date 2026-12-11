@@ -869,7 +869,9 @@
     "reset": "Przywróć wartość instalacji",
     "resetting": "Przywracanie…",
     "inherited": "Odziedziczone z instalacji",
-    "readOnly": "Mogą to zmieniać tylko właściciele i administratorzy tego obszaru roboczego."
+    "readOnly": "Mogą to zmieniać tylko właściciele i administratorzy tego obszaru roboczego.",
+    "adminHeld": "Ustawione przez administrację",
+    "adminHeldHint": "Tę wartość może ustawić, zmienić lub usunąć tylko administrator instalacji w panelu administracji."
   },
   "credentials": {
     "readOnly": "Własny klucz dodaje właściciel lub właścicielka tego obszaru roboczego. Osoby tu pracujące zauważą to wyłącznie na rachunku.",

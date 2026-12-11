@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { AuthorizationError, WorkspaceAccessService } from '@exocortex/auth';
 import { loadDotEnv } from '@exocortex/config';
+import { type UpdateWorkspaceSettingsRequest } from '@exocortex/contracts';
 import { createPrismaClient, type PrismaClient } from '@exocortex/database';
 import { createLogger, type Logger } from '@exocortex/logger';
 
@@ -369,6 +370,43 @@ describe('workspace settings (issue #52, ADR-023)', () => {
         request: { 'mcp.enabled': false } as never,
       }),
     ).rejects.toMatchObject({ code: 'setting_not_overridable' });
+  });
+
+  it("shows an admin's storage limit to the owner and refuses changing or removing it (#272, 1d)", async () => {
+    const key = 'attachments.workspaceStorageLimitBytes' as const;
+    // As `/api/admin/storage/limit` writes it, after its admin guard.
+    await settings.updateForWorkspace({
+      workspaceId,
+      patch: { [key]: 5 * 1_024 ** 3 },
+      actorId: adminId,
+      heldBy: 'admin',
+    });
+
+    const seen = await service.getSettings(workspaceId, ownerId);
+    expect(seen.settings[key]).toBe(5 * 1_024 ** 3);
+    expect(seen.overriddenKeys).toContain(key);
+    expect(seen.adminHeldKeys).toContain(key);
+    expect(seen.editableKeys).not.toContain(key);
+
+    const requests: UpdateWorkspaceSettingsRequest[] = [
+      { [key]: 6 * 1_024 ** 3 },
+      { [key]: 0 },
+      { reset: [key] },
+    ];
+    for (const request of requests) {
+      await expect(
+        service.updateSettings({ workspaceId, actorUserId: ownerId, request }),
+      ).rejects.toMatchObject({ code: 'setting_admin_only' });
+    }
+    expect((await service.getSettings(workspaceId, ownerId)).settings[key]).toBe(5 * 1_024 ** 3);
+
+    await settings.updateForWorkspace({
+      workspaceId,
+      patch: { reset: [key] },
+      actorId: adminId,
+      heldBy: 'admin',
+    });
+    expect((await service.getSettings(workspaceId, ownerId)).overriddenKeys).not.toContain(key);
   });
 
   it('marks a workspace as the memory area through the ordinary update path', async () => {

@@ -221,7 +221,7 @@ the deliberate way back onto the deployment key.
 | `ai.officeExtractionEnabled`                  | boolean                        | `true`                              | Whether the `attachment-text` queue reads Word, Excel, PowerPoint, OpenDocument, RTF, EPUB and CSV attachments. On by default, unlike the PDF engines: this one is a local library call with no container, no network and no tokens (ADR-050).                                                                                                                                                 |
 | `ai.officeMaxBytes`                           | int 1024–104857600             | `26214400`                          | Largest office document that is extracted. Higher than the PDF limit because a compressed XML package of a given size is far more text than a PDF of that size.                                                                                                                                                                                                                                |
 | `attachments.maxUploadBytes`                  | int 1048576–107374182400       | `10737418240`                       | Largest file one upload may bring (issue #272). Deployment-wide; a file above the API's own 25 MB request limit goes into the storage in parts, so this is a decision about storage cost, not a technical limit.                                                                                                                                                                               |
-| `attachments.workspaceStorageLimitBytes`      | int 0–1125899906842624         | `0`                                 | Storage one workspace may occupy with its files and previews, 0 for none (issue #272, step 1c). Workspace-overridable under the deployment's value as a ceiling; see "Storage limit per workspace" below.                                                                                                                                                                                      |
+| `attachments.workspaceStorageLimitBytes`      | int 0–1125899906842624         | `0`                                 | Storage one workspace may occupy with its files and previews, 0 for none (issue #272, step 1c). Per workspace under the deployment's value as a ceiling, set by an admin only (step 1d); see "Storage limit per workspace" below.                                                                                                                                                              |
 | `ai.imageGenerationEnabled`                   | bool                           | `false`                             | Lets a page cover be drawn from a prompt. Off by default: every picture is a paid call.                                                                                                                                                                                                                                                                                                        |
 | `ai.imageModelSlug`                           | string \| null                 | `null`                              | Image-capable model, e.g. `google/gemini-2.5-flash-image`. Null leaves the feature unavailable however the flag above is set.                                                                                                                                                                                                                                                                  |
 | `mcp.enabled`                                 | boolean                        | `true`                              | Master switch for the MCP tool surface.                                                                                                                                                                                                                                                                                                                                                        |
@@ -554,12 +554,18 @@ deployment without a limit leaves a workspace's own, and a workspace asking
 for none gets the deployment's.
 
 Where it is set: the deployment's in the settings form (group Anhänge) or on
-`/admin/speicher`, a workspace's own on `/admin/speicher` or in that
-workspace's settings by its owner or admin. `/admin/speicher` and
+`/admin/speicher`, a workspace's own only on `/admin/speicher` (issue #272,
+step 1d, Johanna 2026-12-11). It is the one key in `SETTING_ADMIN_HELD`: the
+workspace's settings show it read-only, with its value and whether an admin
+set one, and `PATCH /api/workspaces/:id/settings` refuses setting or
+resetting it with `setting_admin_only` (403), for the workspace's owner and a
+deployment admin alike, so an owner cannot lift an admin's limit back to the
+deployment's. `/admin/speicher` and
 `exo_storage_limit_set` go through `PATCH /api/admin/storage/limit`
 (`{ workspaceId?, limitBytes | null }`, admins only), its own route because
 `/api/admin/settings` is deliberately out of an agent's reach; it writes the
-same rows through the same settings service, ceiling check included. The
+same rows through the same settings service, ceiling check included, and is
+the one caller that passes `heldBy: 'admin'`. The
 report shows each workspace's effective limit and whether it is its own.
 
 What counts is what the report counts: files and previews of live

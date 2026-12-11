@@ -2,7 +2,9 @@ import { Inject, Injectable } from '@nestjs/common';
 
 import {
   exceedsSettingCeiling,
+  isAdminHeldSetting,
   resolveSettings,
+  SETTING_ADMIN_HELD,
   SETTING_SCOPES,
   type SettingKey,
   type Settings,
@@ -36,6 +38,12 @@ export interface UpdateWorkspaceSettingsInput {
   workspaceId: string;
   patch: UpdateWorkspaceSettingsRequest;
   actorId: string;
+  /**
+   * Set only by a route that already required a deployment admin, for the
+   * keys only an admin writes per workspace (`SETTING_ADMIN_HELD`, issue #272
+   * step 1d). Absent, such a key is refused, whether set or reset.
+   */
+  heldBy?: 'admin';
 }
 
 export interface UpdateSettingsInput {
@@ -184,6 +192,18 @@ export class SettingsService {
     const { reset = [], ...values } = input.patch;
     const changedKeys = Object.keys(values) as WorkspaceSettingKey[];
 
+    // Before anything else, reset included: removing an admin's value is
+    // exactly what an owner must not do here (issue #272, step 1d).
+    if (input.heldBy !== 'admin') {
+      const held = [...Object.keys(values), ...reset].filter(isAdminHeldSetting);
+      if (held.length > 0) {
+        throw new AppError(
+          'setting_admin_only',
+          `Setting "${held[0]}" is set per workspace by a deployment admin only`,
+        );
+      }
+    }
+
     for (const key of changedKeys) {
       if (!Object.hasOwn(settingsSchema.shape, key)) {
         throw new AppError('setting_unknown', `Unknown setting key "${key}"`);
@@ -248,7 +268,12 @@ export class SettingsService {
 
   /** The keys a workspace may override at all. Sent to the form so it cannot drift. */
   editableKeys(): readonly WorkspaceSettingKey[] {
-    return WORKSPACE_SETTING_KEYS;
+    return WORKSPACE_SETTING_KEYS.filter((key) => !isAdminHeldSetting(key));
+  }
+
+  /** The keys a workspace sees but only an admin sets for it (issue #272, step 1d). */
+  adminHeldKeys(): readonly WorkspaceSettingKey[] {
+    return SETTING_ADMIN_HELD;
   }
 
   async getKey<K extends SettingKey>(key: K): Promise<Settings[K]> {

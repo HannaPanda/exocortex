@@ -70,6 +70,7 @@
     "setting_unknown": "Deze instelling bestaat niet.",
     "setting_not_overridable": "Deze instelling geldt voor de hele installatie en kan niet per werkruimte worden ingesteld.",
     "setting_above_deployment_ceiling": "Deze waarde ligt hoger dan wat de installatie toestaat. Een werkruimte mag eronder blijven, maar niet erboven.",
+    "setting_admin_only": "Deze waarde wordt door de administratie voor de werkruimte ingesteld. Alleen een beheerder kan deze aanpassen of verwijderen in het beheer.",
     "credential_storage_unavailable": "Deze installatie kan geen eigen sleutels opslaan. De sleutel voor versleuteling (CREDENTIAL_ENCRYPTION_KEY) ontbreekt.",
     "memory_unavailable": "Voor dit account is nog geen geheugengebied ingesteld. In de instellingen van een werkruimte kan er een als zodanig worden aangewezen.",
     "agent_message_recipient_unknown": "In dit geheugengebied is er niemand met deze naam. Berichten gaan alleen naar accounts die hetzelfde gebied delen.",

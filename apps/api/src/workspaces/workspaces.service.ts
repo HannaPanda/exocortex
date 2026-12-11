@@ -434,7 +434,11 @@ export class WorkspacesService {
     const role = await this.access.findRole(workspaceId, userId);
     assertPolicy(canReadWorkspace(role));
     const resolved = await this.settings.forWorkspace(workspaceId);
-    return { ...resolved, editableKeys: [...this.settings.editableKeys()] };
+    return {
+      ...resolved,
+      editableKeys: [...this.settings.editableKeys()],
+      adminHeldKeys: [...this.settings.adminHeldKeys()],
+    };
   }
 
   async updateSettings(input: {
@@ -449,6 +453,10 @@ export class WorkspacesService {
       patch: input.request,
       actorId: input.actorUserId,
     });
-    return { ...resolved, editableKeys: [...this.settings.editableKeys()] };
+    return {
+      ...resolved,
+      editableKeys: [...this.settings.editableKeys()],
+      adminHeldKeys: [...this.settings.adminHeldKeys()],
+    };
   }
 }

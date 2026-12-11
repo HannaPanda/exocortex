@@ -869,7 +869,9 @@
     "reset": "Ripristina il valore dell’installazione",
     "resetting": "Ripristino in corso",
     "inherited": "Ereditato dall’installazione",
-    "readOnly": "Solo chi possiede o amministra quest’area di lavoro può modificarlo."
+    "readOnly": "Solo chi possiede o amministra quest’area di lavoro può modificarlo.",
+    "adminHeld": "Definito dall’amministrazione",
+    "adminHeldHint": "Questo valore può essere impostato, modificato o rimosso solo da chi amministra l’installazione nell’amministrazione."
   },
   "credentials": {
     "readOnly": "Solo chi possiede quest’area di lavoro può impostare una chiave personalizzata. Chi lavora qui non noterà alcuna differenza, se non nella fatturazione.",

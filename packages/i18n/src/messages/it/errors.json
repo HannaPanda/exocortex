@@ -70,6 +70,7 @@
     "setting_unknown": "Questa impostazione non esiste.",
     "setting_not_overridable": "Questa impostazione si applica all’intera installazione e non può essere definita per singola area di lavoro.",
     "setting_above_deployment_ceiling": "Questo valore supera il limite consentito dall’installazione. Un’area di lavoro può restare al di sotto, ma non al di sopra.",
+    "setting_admin_only": "Questo valore viene stabilito dall’amministrazione per l’area di lavoro. Solo un admin può modificarlo o rimuoverlo nell’amministrazione.",
     "credential_storage_unavailable": "Questa installazione non può salvare chiavi proprie. Manca la chiave di cifratura (CREDENTIAL_ENCRYPTION_KEY).",
     "memory_unavailable": "Per questo account non è ancora stata definita un’area di memoria. Puoi impostarne una nelle impostazioni di un’area di lavoro.",
     "agent_message_recipient_unknown": "In quest’area di memoria non c’è nessuno con questo nome. I messaggi possono essere inviati solo agli account che condividono la stessa area.",

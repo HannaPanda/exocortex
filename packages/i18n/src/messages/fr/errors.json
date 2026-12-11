@@ -70,6 +70,7 @@
     "setting_unknown": "Ce paramètre n’existe pas.",
     "setting_not_overridable": "Ce paramètre s’applique à toute l’installation et ne peut pas être défini par espace de travail.",
     "setting_above_deployment_ceiling": "Cette valeur dépasse ce que l’installation autorise. Un espace de travail peut être en dessous, mais pas au-dessus.",
+    "setting_admin_only": "Cette valeur est définie par l’administration pour l’espace de travail. Seul un administrateur peut la modifier ou la supprimer dans l’administration.",
     "credential_storage_unavailable": "Cette installation ne peut pas enregistrer ses propres clés. La clé de chiffrement (CREDENTIAL_ENCRYPTION_KEY) est manquante.",
     "memory_unavailable": "Aucune zone de mémoire n’est encore définie pour ce compte. Tu peux en déclarer une dans les paramètres d’un espace de travail.",
     "agent_message_recipient_unknown": "Il n’y a personne portant ce nom dans cette zone de mémoire. Les messages ne peuvent être envoyés qu’aux comptes qui partagent la même zone.",

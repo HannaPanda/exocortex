@@ -869,7 +869,9 @@
     "reset": "Redefinir para o valor da instalação",
     "resetting": "Redefinindo",
     "inherited": "Herdado da instalação",
-    "readOnly": "Apenas pessoas proprietárias e administradoras deste espaço de trabalho podem alterar isso."
+    "readOnly": "Apenas pessoas proprietárias e administradoras deste espaço de trabalho podem alterar isso.",
+    "adminHeld": "Definido pela administração",
+    "adminHeldHint": "Apenas quem administra a instalação pode definir, alterar ou remover este valor na administração."
   },
   "credentials": {
     "readOnly": "Uma chave própria é configurada pela pessoa proprietária deste espaço de trabalho. Quem trabalha aqui não percebe nada além da fatura.",

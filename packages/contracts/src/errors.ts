@@ -158,6 +158,11 @@ export const API_ERROR_CODES = [
   'setting_unknown',
   'setting_not_overridable',
   'setting_above_deployment_ceiling',
+  /**
+   * A workspace's own value of a key only a deployment admin sets for it
+   * (`SETTING_ADMIN_HELD`, issue #272 step 1d), such as its storage limit.
+   */
+  'setting_admin_only',
   'credential_storage_unavailable',
   'memory_unavailable',
   /**
@@ -488,6 +493,9 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   // the form can say what happened; resolving clamps as well, and that is the
   // half that still holds when the ceiling is lowered afterwards.
   setting_above_deployment_ceiling: 400,
+  // An admin-held key in a workspace patch (issue #272, step 1d). 403 because
+  // the key is one this workspace has, only not one its owner may decide.
+  setting_admin_only: 403,
   // This deployment has no `CREDENTIAL_ENCRYPTION_KEY`, so a workspace's own
   // provider key cannot be stored (ADR-023). 503 rather than 400: the request
   // was fine, the deployment is missing a line in its environment.

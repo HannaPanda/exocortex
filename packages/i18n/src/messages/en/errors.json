@@ -70,6 +70,7 @@
     "setting_unknown": "This setting does not exist.",
     "setting_not_overridable": "This setting applies to the entire installation and cannot be set per workspace.",
     "setting_above_deployment_ceiling": "This value exceeds what the installation allows. A workspace may stay below it, not above.",
+    "setting_admin_only": "This value is set by administration for the workspace. Only an admin can change or remove it in administration.",
     "credential_storage_unavailable": "This installation cannot store custom keys. The encryption key (CREDENTIAL_ENCRYPTION_KEY) is missing.",
     "memory_unavailable": "No memory area has been set for this account yet. You can designate one in a workspace’s settings.",
     "agent_message_recipient_unknown": "There is nobody with this name in this memory area. Messages only go to accounts that share the same area.",

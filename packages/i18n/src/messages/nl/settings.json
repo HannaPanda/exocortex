@@ -869,7 +869,9 @@
     "reset": "Herstellen naar installatiewaarde",
     "resetting": "Wordt hersteld",
     "inherited": "Overgenomen van de installatie",
-    "readOnly": "Alleen eigenaars en beheerders van deze werkruimte kunnen dit wijzigen."
+    "readOnly": "Alleen eigenaars en beheerders van deze werkruimte kunnen dit wijzigen.",
+    "adminHeld": "Vastgelegd door de beheerder",
+    "adminHeldHint": "Deze waarde kan alleen worden ingesteld, gewijzigd of verwijderd door een installatiebeheerder via beheer."
   },
   "credentials": {
     "readOnly": "Een eigen sleutel wordt ingesteld door de eigenaar van deze werkruimte. Wie hier werkt, merkt er niets van behalve op de factuur.",

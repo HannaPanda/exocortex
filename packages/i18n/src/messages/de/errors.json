@@ -70,6 +70,7 @@
     "setting_unknown": "Diese Einstellung gibt es nicht.",
     "setting_not_overridable": "Diese Einstellung gilt für die ganze Installation und lässt sich nicht je Arbeitsbereich setzen.",
     "setting_above_deployment_ceiling": "Dieser Wert liegt über dem, was die Installation erlaubt. Ein Arbeitsbereich darf darunter bleiben, nicht darüber.",
+    "setting_admin_only": "Diesen Wert legt die Administration für den Arbeitsbereich fest. Ändern oder entfernen kann ihn nur ein Admin in der Verwaltung.",
     "credential_storage_unavailable": "Diese Installation kann keine eigenen Schlüssel speichern. Dafür fehlt der Schlüssel zum Verschlüsseln (CREDENTIAL_ENCRYPTION_KEY).",
     "memory_unavailable": "Für dieses Konto ist noch kein Gedächtnisbereich festgelegt. In den Einstellungen eines Arbeitsbereichs lässt sich einer dazu erklären.",
     "agent_message_recipient_unknown": "In diesem Gedächtnisbereich gibt es niemanden mit diesem Namen. Nachrichten gehen nur an Konten, die denselben Bereich teilen.",

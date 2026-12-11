@@ -3,7 +3,9 @@
 - Status: accepted, amended by ADR-090 (2026-11-26): page covers are paid for
   by the workspace's key too, and recorded in `ai_run`; amended by ADR-091
   (2026-11-26): a stored key that cannot be read stops the run or the cover
-  instead of falling back to the deployment key
+  instead of falling back to the deployment key; amended for issue #272,
+  step 1d (2026-12-11): a workspace key can be admin-held, see "Some
+  workspace values are an admin's" below
 - Date: 2026-09-12
 
 ## Context
@@ -73,6 +75,34 @@ The clamp happens in `resolveSettings()`, so lowering the deployment value
 pulls every workspace down on the next read without anybody rewriting rows.
 The write path refuses an over-value as well, but only so the form can say
 what happened; the resolve-time clamp is the half that actually holds.
+
+### Some workspace values are an admin's
+
+_Amendment, 2026-12-11 (issue #272, step 1d)._ A ceiling bounds a workspace
+from above, but the value under it is still the workspace's: its owner may
+set it, and reset it back to the deployment's. For the storage limit that
+undoes the point. An admin who holds one workspace to 50 GB while the
+deployment has no limit would see the owner reset the row and have none.
+
+So `SETTING_ADMIN_HELD` names the workspace keys whose per-workspace row only
+a deployment admin writes. Nothing else about them changes: the scope, the
+ceiling and the resolution are those of any workspace key, so every reader
+asks `forWorkspace` as before. What changes is the write.
+`SettingsService.updateForWorkspace` refuses such a key, set or reset, with
+`setting_admin_only` (403) unless the caller passes `heldBy: 'admin'`, and
+the only caller that does is the key's own admin route behind `AdminGuard`
+(`PATCH /api/admin/storage/limit`). The workspace's settings answer it in
+`adminHeldKeys`, never in `editableKeys`, and show it read-only: the owner
+sees the limit and whether an admin set one.
+
+The workspace route refuses it for an admin too, rather than letting a
+deployment admin who happens to own a workspace through. One place writes
+the value, so there is one audit trail and one place to look for it. A
+fourth scope (`admin-workspace`) was the alternative and was not taken: it
+would have made every caller that switches on the scope learn a new case for
+what is only a question of who writes.
+
+Today it holds one key, `attachments.workspaceStorageLimitBytes`.
 
 ### The memory area is a property of the workspace
 

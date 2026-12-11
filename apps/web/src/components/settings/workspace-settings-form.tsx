@@ -37,7 +37,11 @@ function keysShownIn(
   section: SettingsSectionId,
 ): WorkspaceSettingKey[] {
   if (stored === undefined) return [];
-  return stored.editableKeys.filter((key) => settingsSectionOfGroup(groupOf(key)) === section);
+  // The admin-held keys are shown read-only beside the editable ones: the
+  // owner sees the storage limit an admin set, and cannot change it (#272, 1d).
+  return [...stored.editableKeys, ...stored.adminHeldKeys].filter(
+    (key) => settingsSectionOfGroup(groupOf(key)) === section,
+  );
 }
 
 /** Of `keys`, the ones whose draft value differs from the stored one. */
@@ -47,7 +51,9 @@ function changedOverrides(
   keys: readonly WorkspaceSettingKey[],
 ): WorkspaceSettingKey[] {
   if (draft === null || stored === undefined) return [];
-  return keys.filter((key) => draft[key] !== stored.settings[key]);
+  return keys.filter(
+    (key) => !stored.adminHeldKeys.includes(key) && draft[key] !== stored.settings[key],
+  );
 }
 
 /** What the refusal beside the save button says, given which side refused. */
@@ -116,6 +122,7 @@ export function WorkspaceSettingsForm({
   const data: WorkspaceSettingsResponse = query.data;
   const current: Settings = draft;
   const overridden = new Set<string>(data.overriddenKeys);
+  const adminHeld = new Set<string>(data.adminHeldKeys);
 
   const changed = changedKeys;
   const dirty = changed.length > 0 || reset.length > 0;
@@ -208,14 +215,26 @@ export function WorkspaceSettingsForm({
             <div className={SETTING_LIST_CLASS}>
               {keys.map((key) => (
                 <div key={key} className="flex flex-col gap-1 max-sm:py-4">
-                  <SettingRow
-                    settingKey={key}
-                    value={current[key]}
-                    onChange={(value) => updateField(key, value)}
-                    models={models.data?.models ?? []}
-                  />
-                  <div className="flex items-center gap-2 sm:pl-[calc(240px+1rem)]">
-                    {overridden.has(key) && !reset.includes(key) ? (
+                  <fieldset disabled={adminHeld.has(key)} className="m-0 min-w-0 border-0 p-0">
+                    <SettingRow
+                      settingKey={key}
+                      value={current[key]}
+                      onChange={(value) => updateField(key, value)}
+                      models={models.data?.models ?? []}
+                    />
+                  </fieldset>
+                  <div
+                    className="flex items-center gap-2 sm:pl-[calc(240px+1rem)]"
+                    data-testid={`workspace-setting-status-${key}`}
+                  >
+                    {adminHeld.has(key) ? (
+                      <>
+                        {overridden.has(key) ? (
+                          <Badge variant="secondary">{t('adminHeld')}</Badge>
+                        ) : null}
+                        <span className="text-xs text-muted-foreground">{t('adminHeldHint')}</span>
+                      </>
+                    ) : overridden.has(key) && !reset.includes(key) ? (
                       <>
                         <Badge variant="secondary">{t('ownValue')}</Badge>
                         {canEdit ? (

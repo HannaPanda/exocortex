@@ -143,6 +143,9 @@ export class StorageUsageService {
             ? { reset: [LIMIT_KEY] }
             : { [LIMIT_KEY]: request.limitBytes },
         actorId,
+        // The admin route is the one way to this key (issue #272, step 1d):
+        // the workspace's own settings refuse it, for its owner as well.
+        heldBy: 'admin',
       });
     }
     return this.usage();

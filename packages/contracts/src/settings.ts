@@ -1208,6 +1208,30 @@ export const SETTING_CEILINGS: readonly WorkspaceSettingKey[] = [
 const CEILING_KEYS = new Set<string>(SETTING_CEILINGS);
 
 /**
+ * Workspace-scoped keys whose per-workspace value only a deployment admin
+ * sets, changes or removes (issue #272, step 1d; ADR-023 amendment).
+ *
+ * The scope still resolves as for any workspace key: a row per workspace,
+ * the deployment's value as the ceiling. What differs is who writes the row.
+ * A workspace's own settings show the value and refuse to touch it
+ * (`setting_admin_only`), for its owner and an admin alike; the one way in is
+ * the key's own admin route, which says so with `heldBy: 'admin'`. Without
+ * this, an owner could remove the limit an admin set for their workspace and
+ * fall back to the deployment's, which is no limit by default.
+ */
+export const SETTING_ADMIN_HELD: readonly WorkspaceSettingKey[] = [
+  /* What a workspace may cost the deployment's storage (Johanna, 2026-12-11). */
+  'attachments.workspaceStorageLimitBytes',
+];
+
+const ADMIN_HELD_KEYS = new Set<string>(SETTING_ADMIN_HELD);
+
+/** Whether a workspace's own value of `key` is an admin's to write, not the workspace's. */
+export function isAdminHeldSetting(key: string): boolean {
+  return ADMIN_HELD_KEYS.has(key);
+}
+
+/**
  * Keys whose values are ordered words rather than numbers, strictest first.
  *
  * A ceiling only means something on a value that can be compared, and a plain
@@ -1549,6 +1573,11 @@ export const workspaceSettingsResponseSchema = z.object({
   overriddenKeys: z.array(workspaceSettingKeySchema),
   /** The keys this workspace is allowed to touch at all. Derived, but sent so the form cannot drift. */
   editableKeys: z.array(workspaceSettingKeySchema),
+  /**
+   * Keys the workspace sees but only a deployment admin sets for it
+   * (`SETTING_ADMIN_HELD`, issue #272 step 1d). Never in `editableKeys`.
+   */
+  adminHeldKeys: z.array(workspaceSettingKeySchema),
   invalidKeys: z.array(settingKeySchema),
 });
 export type WorkspaceSettingsResponse = z.infer<typeof workspaceSettingsResponseSchema>;

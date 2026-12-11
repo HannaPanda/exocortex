@@ -869,7 +869,9 @@
     "reset": "Reset to deployment value",
     "resetting": "Resetting",
     "inherited": "Inherited from deployment",
-    "readOnly": "Only owners and administrators of this workspace can change this."
+    "readOnly": "Only owners and administrators of this workspace can change this.",
+    "adminHeld": "Set by administration",
+    "adminHeldHint": "Only an installation admin can set, change, or remove this value in administration."
   },
   "credentials": {
     "readOnly": "Only the owner of this workspace can add a custom key. People working here won’t notice anything different except for the billing.",

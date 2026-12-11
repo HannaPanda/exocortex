@@ -359,6 +359,9 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   deployment-wide and workspace-overridable; `workspace_setting` is a fourth
   resolution layer where an absent row means inherit; `SETTING_CEILINGS` clamps
   while resolving so lowering a deployment value pulls every workspace down.
+  A key in `SETTING_ADMIN_HELD` (the storage limit) is per workspace but
+  written only by its admin route (`heldBy: 'admin'`); the workspace's own
+  settings show it read-only and refuse it with `setting_admin_only`.
   The agent memory is `Workspace.isMemory` on the row, not a settings key, and
   credentials never become settings.
 - ADR-024: automations react to changes through the outbox and nowhere else

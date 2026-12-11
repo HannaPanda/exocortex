@@ -869,7 +869,9 @@
     "reset": "Rétablir la valeur de l’installation",
     "resetting": "Rétablissement…",
     "inherited": "Héritée de l’installation",
-    "readOnly": "Seules les personnes propriétaires et administratrices de cet espace de travail peuvent modifier cela."
+    "readOnly": "Seules les personnes propriétaires et administratrices de cet espace de travail peuvent modifier cela.",
+    "adminHeld": "Défini par l’administration",
+    "adminHeldHint": "Cette valeur peut uniquement être définie, modifiée ou supprimée par un administrateur de l’installation dans l’administration."
   },
   "credentials": {
     "readOnly": "La personne propriétaire de cet espace de travail peut renseigner sa propre clé. Pour les personnes travaillant ici, rien ne change, hormis la facture.",
