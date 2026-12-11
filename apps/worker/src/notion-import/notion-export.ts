@@ -1,4 +1,4 @@
-import { type NotionImportEntryKind } from '@exocortex/contracts';
+import { type NotionImportEntryKind, type NotionImportErrorCode } from '@exocortex/contracts';
 
 /**
  * How a Notion "Markdown & CSV" export is laid out, and what each file is
@@ -9,7 +9,9 @@ import { type NotionImportEntryKind } from '@exocortex/contracts';
  * is `Title <32 hex>.csv` (the current view) plus `Title <32 hex>_all.csv`
  * (every row), and its rows are pages in the directory of the same name. A
  * large export is a ZIP of ZIPs. Some exports wrap everything in one
- * `Export-<uuid>` directory, which is unwrapped.
+ * `Export-<uuid>` directory, which is unwrapped. The parts of a split export
+ * and the archives inside it are merged into one file list before this
+ * module sees it (`export-parts.ts`).
  *
  * This module only reads names and sizes: it decides the tree the preview
  * shows and the import follows, without opening a file.
@@ -20,6 +22,11 @@ export interface ExportFile {
   name: string;
   /** Uncompressed bytes. */
   size: number;
+  /**
+   * An inner archive that could not be opened, and why. Only such a file
+   * becomes an `ARCHIVE` entry; any other `.zip` is a file like the rest.
+   */
+  archive?: NotionImportErrorCode;
 }
 
 export interface ExportNode {
@@ -31,6 +38,8 @@ export interface ExportNode {
   /** Uncompressed bytes of this node's own file(s). */
   byteSize: number;
   children: ExportNode[];
+  /** An unopened archive: why it stayed closed. */
+  note?: NotionImportErrorCode;
 }
 
 const NOTION_ID = /^(.*?)\s*([0-9a-f]{32})$/i;
@@ -46,11 +55,13 @@ export function splitNotionName(base: string): { title: string; notionId: string
 
 interface Directory {
   files: Map<string, number>;
+  /** The unopened archives among `files`, with the reason. */
+  archives: Map<string, NotionImportErrorCode>;
   directories: Map<string, Directory>;
 }
 
 function emptyDirectory(): Directory {
-  return { files: new Map(), directories: new Map() };
+  return { files: new Map(), archives: new Map(), directories: new Map() };
 }
 
 function extensionOf(name: string): string {
@@ -103,6 +114,7 @@ export function buildExportTree(files: readonly ExportFile[]): ExportNode[] {
       directory = next;
     }
     directory.files.set(filename, file.size);
+    if (file.archive !== undefined) directory.archives.set(filename, file.archive);
   }
 
   // Unwrap the `Export-<uuid>` directory (or any lone wrapper around everything).
@@ -150,13 +162,15 @@ function nodesOf(directory: Directory, prefix: string): ExportNode[] {
       });
       continue;
     }
+    const note = directory.archives.get(filename);
     nodes.push({
-      kind: extension === 'zip' ? 'ARCHIVE' : 'FILE',
+      kind: note === undefined ? 'FILE' : 'ARCHIVE',
       path,
       title: filename,
       notionId: null,
       byteSize: size,
       children: [],
+      ...(note === undefined ? {} : { note }),
     });
   }
 

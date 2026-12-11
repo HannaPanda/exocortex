@@ -11,6 +11,7 @@ import {
   linkRelations,
   loadDatabase,
 } from './database-import';
+import { type LocatedEntry } from './export-parts';
 import { readNotionTable, splitRowPage } from './notion-database';
 import { leadingHeading } from './notion-export';
 import {
@@ -33,7 +34,6 @@ import {
   type RunEntry,
   treeOrder,
 } from './run-support';
-import { type ZipEntry, type ZipSource } from './zip-reader';
 
 class PageChanged extends Error {}
 
@@ -58,14 +58,14 @@ export async function linkStep(input: {
   userId: string;
   api: ExocortexApiClient;
   write: <T>(call: () => Promise<T>) => Promise<T>;
-  source: ZipSource;
-  byPath: ReadonlyMap<string, ZipEntry>;
+  /** Every file of the export and the archive it lies in (stage 4). */
+  byPath: ReadonlyMap<string, LocatedEntry>;
   databaseIo: DatabaseImportIo;
   relationTarget: (notionIds: readonly string[]) => string | null;
   logger: Logger;
 }): Promise<boolean> {
   const { prisma } = input;
-  const { importId, source, byPath } = input;
+  const { importId, byPath } = input;
   const entries = treeOrder(
     await prisma.notionImportEntry.findMany({ where: { importId }, select: RUN_ENTRY_SELECT }),
   );
@@ -95,7 +95,6 @@ export async function linkStep(input: {
     const known = columnNames.get(database.id);
     if (known !== undefined) return known;
     const text = await readArchiveText(
-      source,
       byPath.get(fullTablePath(database.path, (path) => byPath.has(path))),
     );
     const table = readNotionTable(text ?? '');
@@ -125,7 +124,7 @@ export async function linkStep(input: {
     }
     let base = '';
     if (entry.kind === 'PAGE') {
-      const raw = await readArchiveText(source, byPath.get(entry.path), { raw: true });
+      const raw = await readArchiveText(byPath.get(entry.path), { raw: true });
       if (raw === null) throw new EntryMissing();
       const text = raw.replace(/^﻿/, '').replace(/\r\n?/g, '\n');
       const parent = entry.parentId === null ? undefined : byId.get(entry.parentId);

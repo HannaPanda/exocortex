@@ -92,7 +92,8 @@ describe('buildExportTree', () => {
       { name: `Export-1234/Projekte ${ID_A}/Aufgaben ${ID_C}_all.csv`, size: 40 },
       { name: `Export-1234/Projekte ${ID_A}/Aufgaben ${ID_C}/Zeile eins ${ID_B}.md`, size: 10 },
       { name: 'Export-1234/Lose Dateien/notiz.md', size: 5 },
-      { name: 'Export-1234/Teil-2.zip', size: 9_000 },
+      { name: 'Export-1234/Teil-2.zip', size: 9_000, archive: 'archive_compressed' },
+      { name: `Export-1234/Projekte ${ID_A}/beilage.zip`, size: 300 },
       { name: 'Export-1234/__MACOSX/._x', size: 1 },
     ]);
     expect(tree.map((node) => [node.kind, node.title])).toEqual([
@@ -106,10 +107,12 @@ describe('buildExportTree', () => {
     expect(projects.children.map((node) => [node.kind, node.title, node.byteSize])).toEqual([
       ['PAGE', 'Alpha', 50],
       ['DATABASE', 'Aufgaben', 70],
+      ['FILE', 'beilage.zip', 300],
       ['FILE', 'bild.png', 2_000],
     ]);
+    expect(tree[2]?.note).toBe('archive_compressed');
     expect(projects.children[1]?.children.map((node) => node.title)).toEqual(['Zeile eins']);
-    expect(subtreeTotals(projects)).toEqual({ bytes: 2_230, pages: 3, databases: 1, files: 1 });
+    expect(subtreeTotals(projects)).toEqual({ bytes: 2_530, pages: 3, databases: 1, files: 2 });
   });
 });
 

@@ -11,6 +11,7 @@ import {
 } from '@exocortex/contracts';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 
+import { takeTitle } from './claims';
 import {
   cellValue,
   matchRowPages,
@@ -257,9 +258,16 @@ export function rowValues(
 export async function createRowsWithoutPages(
   io: DatabaseImportIo,
   context: DatabaseContext,
+  /**
+   * Titles of rows an earlier run of this entry already created (stage 4):
+   * one row of each such title is not created again.
+   */
+  createdBefore: string[] = [],
 ): Promise<void> {
+  const already = [...createdBefore];
   for (const index of context.unmatched) {
     const title = (context.table.rows[index]?.title ?? '').slice(0, MAX_TITLE);
+    if (takeTitle(already, title)) continue;
     await io.write(() =>
       io.api.request({
         method: 'POST',
@@ -284,13 +292,19 @@ export async function importRow(
     existingDocumentId: string | null;
     markdown: string;
     recordPage: (documentId: string) => Promise<void>;
+    /** The row page an earlier run created before it died (stage 4), if any. */
+    adopt: (title: string) => Promise<string | null>;
   },
 ): Promise<string> {
   const page: RowPage = splitRowPage(input.markdown, input.entry.title, context.columnNames);
   const title = page.title.slice(0, MAX_TITLE);
   const values = rowValues(context, context.rowOf.get(input.entry.id));
+  const existingDocumentId = input.existingDocumentId ?? (await input.adopt(title));
+  if (existingDocumentId !== null && input.existingDocumentId === null) {
+    await input.recordPage(existingDocumentId);
+  }
 
-  if (input.existingDocumentId === null && page.body === '') {
+  if (existingDocumentId === null && page.body === '') {
     const row = await io.write(() =>
       io.api.request({
         method: 'POST',
@@ -302,7 +316,7 @@ export async function importRow(
     return row.document.id;
   }
 
-  let documentId = input.existingDocumentId;
+  let documentId = existingDocumentId;
   if (documentId === null) {
     const imported = await io.write(() =>
       io.api.request({

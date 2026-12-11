@@ -1,6 +1,7 @@
 import { documentSummarySchema, markdownImportResponseSchema } from '@exocortex/contracts';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 
+import { type Adopter } from './claims';
 import {
   createCollection,
   createRowsWithoutPages,
@@ -10,6 +11,7 @@ import {
   importRow,
   loadDatabase,
 } from './database-import';
+import { type LocatedEntry } from './export-parts';
 import { splitRowPage } from './notion-database';
 import { leadingHeading, normalizeNotionMarkdown } from './notion-export';
 import { hasExportReferences } from './notion-links';
@@ -22,7 +24,7 @@ import {
   MAX_TITLE,
   type RunEntry,
 } from './run-support';
-import { readZipEntry, type ZipEntry, type ZipSource } from './zip-reader';
+import { readZipEntry } from './zip-reader';
 
 /**
  * The first step of each kind of entry (issue #390): a page or folder, a
@@ -91,6 +93,7 @@ export function databaseSteps(input: {
   placeUnder: (entry: RunEntry) => string;
   recordPage: (entryId: string, documentId: string) => Promise<void>;
   relationTarget: (notionIds: readonly string[]) => string | null;
+  adopter: Adopter;
 }) {
   const { io, documentOf } = input;
   const contexts = new Map<string, DatabaseContext>();
@@ -113,10 +116,17 @@ export function databaseSteps(input: {
   const importDatabase = async (entry: RunEntry): Promise<string> => {
     let collectionId = documentOf.get(entry.id) ?? null;
     if (collectionId === null) {
-      collectionId = await createCollection(io, entry.title, input.placeUnder(entry));
+      const parentId = input.placeUnder(entry);
+      collectionId =
+        (await input.adopter.page(entry.claimedAt, parentId, entry.title.slice(0, MAX_TITLE))) ??
+        (await createCollection(io, entry.title, parentId));
       await input.recordPage(entry.id, collectionId);
     }
-    await createRowsWithoutPages(io, await contextOf(entry, collectionId));
+    await createRowsWithoutPages(
+      io,
+      await contextOf(entry, collectionId),
+      await input.adopter.unownedRows(entry.claimedAt, collectionId),
+    );
     return collectionId;
   };
 
@@ -141,6 +151,7 @@ export function databaseSteps(input: {
       existingDocumentId: documentOf.get(entry.id) ?? null,
       markdown,
       recordPage: (id) => input.recordPage(entry.id, id),
+      adopt: (title) => input.adopter.page(entry.claimedAt, collectionId, title),
     });
     const { body } = splitRowPage(raw, entry.title, context.columnNames);
     return { documentId, references: hasExportReferences(body) };
@@ -155,11 +166,14 @@ export async function importEntry(input: {
   workspaceId: string;
   api: ExocortexApiClient;
   write: <T>(call: () => Promise<T>) => Promise<T>;
-  source: ZipSource;
-  zipEntry: ZipEntry | undefined;
+  located: LocatedEntry | undefined;
+  /** The page an earlier run created for this entry before it died (stage 4), if any. */
+  adopt: (title: string) => Promise<string | null>;
 }): Promise<{ documentId: string; references: boolean }> {
   const { entry, api, write } = input;
   const createEmpty = async (title: string): Promise<string> => {
+    const adopted = await input.adopt(title.slice(0, MAX_TITLE) || 'Notion');
+    if (adopted !== null) return adopted;
     const document = await write(() =>
       api.request({
         method: 'POST',
@@ -175,8 +189,10 @@ export async function importEntry(input: {
     return { documentId: await createEmpty(entry.title), references: false };
   }
 
-  if (input.zipEntry === undefined) throw new EntryMissing();
-  const bytes = await readZipEntry(input.source, input.zipEntry, { maxBytes: MAX_PAGE_BYTES });
+  if (input.located === undefined) throw new EntryMissing();
+  const bytes = await readZipEntry(input.located.source, input.located.entry, {
+    maxBytes: MAX_PAGE_BYTES,
+  });
   const raw = bytes.toString('utf8');
   const references = hasExportReferences(raw);
   const markdown = normalizeNotionMarkdown(raw);
@@ -187,6 +203,8 @@ export async function importEntry(input: {
   const body = heading === null ? markdown : markdown.replace(/^\s*#[^\n]*\n?/, '');
   if (body.trim() === '') return { documentId: await createEmpty(title), references: false };
 
+  const adopted = await input.adopt(title);
+  if (adopted !== null) return { documentId: adopted, references };
   const imported = await write(() =>
     api.request({
       method: 'POST',

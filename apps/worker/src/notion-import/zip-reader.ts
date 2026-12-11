@@ -268,7 +268,7 @@ export function bufferZipSource(buffer: Buffer): ZipSource {
 }
 
 /** Where an entry's compressed bytes start: behind its local header. */
-async function entryDataStart(source: ZipSource, entry: ZipEntry): Promise<number> {
+export async function entryDataStart(source: ZipSource, entry: ZipEntry): Promise<number> {
   const header = await source.read(entry.localHeaderOffset, LOCAL_HEADER_SIZE);
   if (header.length < LOCAL_HEADER_SIZE || header.readUInt32LE(0) !== LOCAL_SIGNATURE) {
     throw new ZipError('corrupt', 'The local header is missing');

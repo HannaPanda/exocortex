@@ -3,9 +3,10 @@ import { type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { ExocortexApiError } from '@exocortex/mcp-tools';
 
+import { type LocatedEntry } from './export-parts';
 import { FileUploadFailed } from './file-import';
 import { type ExportNode, normalizeNotionMarkdown } from './notion-export';
-import { readZipEntry, type ZipEntry, ZipError, type ZipSource } from './zip-reader';
+import { readZipEntry, ZipError } from './zip-reader';
 
 /**
  * What the steps of a Notion import run share (issue #390, ADR-115): the
@@ -37,6 +38,8 @@ export interface RunEntry {
   documentId: string | null;
   attachmentId: string | null;
   contentStamp: Date | null;
+  /** When an earlier run set out to create this entry (stage 4); see `claims.ts`. */
+  claimedAt: Date | null;
 }
 
 export const RUN_ENTRY_SELECT = {
@@ -52,6 +55,7 @@ export const RUN_ENTRY_SELECT = {
   documentId: true,
   attachmentId: true,
   contentStamp: true,
+  claimedAt: true,
 } as const;
 
 /** The entries in the order a reader meets them: each parent before its children. */
@@ -76,13 +80,12 @@ export function treeOrder(entries: readonly RunEntry[]): RunEntry[] {
 
 /** A file of the archive as text: a CSV as it is, a page made fit for the Markdown import. */
 export async function readArchiveText(
-  source: ZipSource,
-  zipEntry: ZipEntry | undefined,
+  located: LocatedEntry | undefined,
   options: { raw?: boolean } = {},
 ): Promise<string | null> {
-  if (zipEntry === undefined) return null;
-  const csv = zipEntry.name.toLowerCase().endsWith('.csv');
-  const bytes = await readZipEntry(source, zipEntry, {
+  if (located === undefined) return null;
+  const csv = located.entry.name.toLowerCase().endsWith('.csv');
+  const bytes = await readZipEntry(located.source, located.entry, {
     maxBytes: csv ? MAX_TABLE_BYTES : MAX_PAGE_BYTES,
   });
   const text = bytes.toString('utf8');

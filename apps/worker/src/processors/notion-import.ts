@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import {
   documentSummarySchema,
   type NotionImportErrorCode,
+  parseNotionImportParts,
   type QUEUE_NAMES,
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
@@ -11,6 +12,7 @@ import { type ExocortexApiClient, ExocortexApiError } from '@exocortex/mcp-tools
 import { type JobContext } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
+import { type Adopter, createAdopter } from '../notion-import/claims';
 import { type DatabaseImportIo } from '../notion-import/database-import';
 import {
   databaseSteps,
@@ -19,6 +21,7 @@ import {
   importEntry,
   relationTargetFinder,
 } from '../notion-import/entry-steps';
+import { type LocatedEntry, type OpenedExport, openExport } from '../notion-import/export-parts';
 import { type FileImportIo, importFile } from '../notion-import/file-import';
 import { linkStep } from '../notion-import/link-step';
 import { buildExportTree, type ExportNode, subtreeTotals } from '../notion-import/notion-export';
@@ -33,12 +36,7 @@ import {
   type RunEntry,
   treeOrder,
 } from '../notion-import/run-support';
-import {
-  readZipDirectory,
-  type ZipEntry,
-  ZipError,
-  type ZipSource,
-} from '../notion-import/zip-reader';
+import { ZipError, type ZipSource } from '../notion-import/zip-reader';
 
 export interface NotionImportDependencies {
   prisma: PrismaClient;
@@ -131,7 +129,8 @@ export function createNotionImportProcessor(dependencies: NotionImportDependenci
   };
 }
 
-async function openSource(
+/** One ZIP file of the export as the worker reads it, from the storage by ranges. */
+async function openPart(
   dependencies: NotionImportDependencies,
   attachmentId: string | null,
 ): Promise<ZipSource> {
@@ -149,9 +148,23 @@ async function openSource(
   };
 }
 
-async function readDirectory(source: ZipSource): Promise<ZipEntry[]> {
+/**
+ * Every part of the export, read as one (stage 4): the first one on the row
+ * and the further ones Notion split it into, each with the archives inside
+ * it. Any part gone or unreadable stops the import.
+ */
+async function openExportOf(
+  dependencies: NotionImportDependencies,
+  current: { sourceAttachmentId: string | null; additionalParts: unknown },
+): Promise<OpenedExport> {
+  const ids = [
+    current.sourceAttachmentId,
+    ...parseNotionImportParts(current.additionalParts).map((part) => part.attachmentId),
+  ];
+  const parts: ZipSource[] = [];
+  for (const id of ids) parts.push(await openPart(dependencies, id));
   try {
-    return await readZipDirectory(source, { maxDirectoryBytes: MAX_DIRECTORY_BYTES });
+    return await openExport(parts, { maxDirectoryBytes: MAX_DIRECTORY_BYTES });
   } catch (error) {
     if (error instanceof ZipError) {
       throw new ImportStop(
@@ -177,6 +190,8 @@ interface EntryRow {
   subtreeDatabases: number;
   subtreeFiles: number;
   childCount: number;
+  /** An inner archive that stayed closed: why (stage 4). */
+  errorCode: NotionImportErrorCode | null;
 }
 
 function flatten(importId: string, nodes: readonly ExportNode[]): EntryRow[] {
@@ -205,6 +220,7 @@ function flatten(importId: string, nodes: readonly ExportNode[]): EntryRow[] {
       subtreeDatabases: totals.databases,
       subtreeFiles: totals.files,
       childCount: item.node.children.length,
+      errorCode: item.node.note ?? null,
     });
     item.node.children.forEach((child, position) => {
       queue.push({ node: child, parentId: id, position });
@@ -221,17 +237,12 @@ async function analyze(
   const { prisma } = dependencies;
   const current = await prisma.notionImport.findUnique({
     where: { id: importId },
-    select: { status: true, sourceAttachmentId: true },
+    select: { status: true, sourceAttachmentId: true, additionalParts: true },
   });
   if (current?.status !== 'ANALYZING') return;
 
-  const source = await openSource(dependencies, current.sourceAttachmentId);
-  const directory = await readDirectory(source);
-  const tree = buildExportTree(
-    directory
-      .filter((entry) => !entry.isDirectory)
-      .map((entry) => ({ name: entry.name, size: entry.uncompressedSize })),
-  );
+  const opened = await openExportOf(dependencies, current);
+  const tree = buildExportTree(opened.files);
   const rows = flatten(importId, tree);
   const count = (kind: ExportNode['kind']): number =>
     rows.filter((row) => row.kind === kind).length;
@@ -258,7 +269,11 @@ async function analyze(
   });
   // Cancelled while the directory was read: the entries are of no use.
   if (updated.count === 0) await prisma.notionImportEntry.deleteMany({ where: { importId } });
-  logger.info('Notion export analysed', { entries: rows.length, totalBytes });
+  logger.info('Notion export analysed', {
+    entries: rows.length,
+    totalBytes,
+    unopenedArchives: count('ARCHIVE'),
+  });
 }
 
 /** The files by extension, most bytes first, for the filter at the start (stage 3). */
@@ -304,28 +319,37 @@ async function ensureRoot(
     rootDocumentId: string | null;
     rootTitle: string | null;
     targetDocumentId: string | null;
+    /** When the import first started; the root is looked for from then on. */
+    startedAt: Date | null;
   },
   api: ExocortexApiClient,
   write: <T>(call: () => Promise<T>) => Promise<T>,
+  adopter: Adopter,
 ): Promise<string> {
   if (current.rootDocumentId !== null) return current.rootDocumentId;
+  const title = (current.rootTitle ?? 'Notion-Import').slice(0, MAX_TITLE);
   try {
-    const root = await write(() =>
-      api.request({
-        method: 'POST',
-        path: `/api/workspaces/${current.workspaceId}/documents`,
-        body: {
-          title: (current.rootTitle ?? 'Notion-Import').slice(0, MAX_TITLE),
-          parentId: current.targetDocumentId,
-        },
-        responseSchema: documentSummarySchema,
-      }),
-    );
+    // A run that died after creating the root and before recording it
+    // (stage 4): the root is the one page of that title the importer made
+    // under the target since the import first started.
+    const adopted = await adopter.page(current.startedAt, current.targetDocumentId, title);
+    const root =
+      adopted ??
+      (
+        await write(() =>
+          api.request({
+            method: 'POST',
+            path: `/api/workspaces/${current.workspaceId}/documents`,
+            body: { title, parentId: current.targetDocumentId },
+            responseSchema: documentSummarySchema,
+          }),
+        )
+      ).id;
     await prisma.notionImport.update({
       where: { id: current.id },
-      data: { rootDocumentId: root.id },
+      data: { rootDocumentId: root },
     });
-    return root.id;
+    return root;
   } catch (error) {
     if (error instanceof ExocortexApiError) throw new ImportStop('target_unavailable');
     throw error;
@@ -344,6 +368,39 @@ async function stampOf(prisma: PrismaClient, entry: RunEntry, documentId: string
     select: { yjsUpdatedAt: true },
   });
   return content?.yjsUpdatedAt ?? new Date(0);
+}
+
+/**
+ * Claims an entry before anything is created for it, so a run after a crash
+ * can find what this one made (stage 4, `claims.ts`). An earlier claim is
+ * kept: it is the moment from which to look.
+ */
+async function claim(prisma: PrismaClient, entry: RunEntry): Promise<void> {
+  if (entry.claimedAt !== null || entry.steps.some((step) => FIRST_STEPS.has(step))) return;
+  await prisma.notionImportEntry.update({
+    where: { id: entry.id },
+    data: { claimedAt: new Date() },
+  });
+}
+
+/** A file entry: the attachment an earlier run made before it died, or a new upload. */
+async function importFileEntry(
+  io: FileImportIo,
+  adopter: Adopter,
+  entry: RunEntry,
+  input: { located: LocatedEntry | undefined; documentId: string },
+): Promise<string> {
+  const { located, documentId } = input;
+  if (located === undefined) throw new EntryMissing();
+  const adopted = await adopter.file(entry.claimedAt, documentId, entry.title);
+  if (adopted !== null) return adopted;
+  const file = await importFile(io, {
+    source: located.source,
+    zipEntry: located.entry,
+    filename: entry.title,
+    documentId,
+  });
+  return file.attachmentId;
 }
 
 function isAccessRefusal(error: unknown): boolean {
@@ -369,12 +426,16 @@ async function run(
     data: { status: 'RUNNING', startedAt: current.startedAt ?? new Date(), errorCode: null },
   });
 
-  const source = await openSource(dependencies, current.sourceAttachmentId);
-  const byPath = new Map((await readDirectory(source)).map((entry) => [entry.name, entry]));
+  const { byPath } = await openExportOf(dependencies, current);
 
   const write = pacedWriter(sleep);
+  const adopter = createAdopter(prisma, {
+    importId,
+    workspaceId: current.workspaceId,
+    userId: current.createdById,
+  });
 
-  const rootId = await ensureRoot(prisma, current, api, write);
+  const rootId = await ensureRoot(prisma, current, api, write, adopter);
 
   const entries = treeOrder(
     await prisma.notionImportEntry.findMany({ where: { importId }, select: RUN_ENTRY_SELECT }),
@@ -405,7 +466,7 @@ async function run(
     api,
     write,
     workspaceId: current.workspaceId,
-    readText: (path, options) => readArchiveText(source, byPath.get(path), options),
+    readText: (path, options) => readArchiveText(byPath.get(path), options),
   };
   const { importDatabase, importDatabaseRow, relationsOwed } = databaseSteps({
     io: databaseIo,
@@ -415,6 +476,7 @@ async function run(
     placeUnder,
     recordPage,
     relationTarget,
+    adopter,
   });
   const fileIo: FileImportIo = {
     api,
@@ -448,16 +510,12 @@ async function run(
       return { documentId, attachmentId: null, step: 'database', owesLinks: relationsOwed(entry) };
     }
     if (entry.kind === 'FILE') {
-      const zipEntry = byPath.get(entry.path);
-      if (zipEntry === undefined) throw new EntryMissing();
       const documentId = placeUnder(entry);
-      const file = await importFile(fileIo, {
-        source,
-        zipEntry,
-        filename: entry.title,
+      const attachmentId = await importFileEntry(fileIo, adopter, entry, {
+        located: byPath.get(entry.path),
         documentId,
       });
-      return { documentId, attachmentId: file.attachmentId, step: 'file', owesLinks: false };
+      return { documentId, attachmentId, step: 'file', owesLinks: false };
     }
     if (entry.kind === 'PAGE' && parent?.kind === 'DATABASE') {
       const row = await importDatabaseRow(entry, parent);
@@ -468,14 +526,15 @@ async function run(
         owesLinks: row.references || hasFiles(entry),
       };
     }
+    const parentId = placeUnder(entry);
     const page = await importEntry({
       entry,
-      parentId: placeUnder(entry),
+      parentId,
       workspaceId: current.workspaceId,
       api,
       write,
-      source,
-      zipEntry: byPath.get(entry.path),
+      located: byPath.get(entry.path),
+      adopt: (title) => adopter.page(entry.claimedAt, parentId, title),
     });
     return {
       documentId: page.documentId,
@@ -492,6 +551,7 @@ async function run(
     if (await stop()) return;
 
     try {
+      await claim(prisma, entry);
       const { documentId, attachmentId, step, owesLinks } = await importAny(entry);
       documentOf.set(entry.id, documentId);
       refusals = 0;
@@ -547,7 +607,6 @@ async function run(
     userId: current.createdById,
     api,
     write,
-    source,
     byPath,
     databaseIo,
     relationTarget,
