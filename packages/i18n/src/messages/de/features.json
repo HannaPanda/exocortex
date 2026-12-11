@@ -935,6 +935,17 @@
     },
     "where": "Im Tabellenkopf einer Datenbank über „+“, danach im Menü der Spalte."
   },
+  "notion-import": {
+    "title": "Aus Notion umziehen",
+    "summary": "Einen Notion-Export holst du als Ganzes herein: hochladen, in der Vorschau sehen, was drinsteckt, Teilbäume abwählen und starten. Die Seiten kommen mit Titel, Text, Formatierung und Hierarchie unter einer neuen Seite an.",
+    "where": "Im Seitenmenü (⋯ oben rechts) „Aus Notion importieren …“, oder Strg + K und „Notion“.",
+    "details": {
+      "p1": "Exportiere in Notion im Format „Markdown & CSV“ und lade das ZIP im Dialog hoch, auch wenn es mehrere Gigabyte groß ist. eXocortex liest das Archiv direkt aus dem Speicher, ohne es irgendwo auszupacken, und zeigt dann den Baum des Exports mit Anzahl und Größe je Zweig.",
+      "p2": "Was du abwählst, bleibt samt allem darunter weg. Der Import läuft im Hintergrund; der Dialog zeigt den Fortschritt und eine Liste dessen, was nicht geklappt hat. Du kannst ihn abbrechen und später mit „Weitermachen“ fortsetzen, schon übernommene Seiten werden dabei nicht doppelt angelegt.",
+      "p3": "Diese erste Version übernimmt Seiten. Datenbanken, Dateien, Bilder und Verweise zwischen den Seiten stehen schon in der Vorschau und kommen mit den nächsten Versionen dazu.",
+      "p4": "Agenten und die KI im Chat gehen denselben Weg: exo_notion_import_create mit der hochgeladenen ZIP-Datei, exo_notion_import_entries für die Vorschau, exo_notion_import_start, dann exo_notion_import_get für den Fortschritt, dazu _cancel und _retry."
+    }
+  },
   "agenten-bilder-ansehen": {
     "title": "Agenten sehen sich Bilder an und holen Dateien ab",
     "summary": "Ein Agent kann einen Bildanhang als echtes Bild abrufen und ihn ansehen, zum Beispiel einen Screenshot oder einen Vorher-nachher-Vergleich. Andere Dateien wie PDFs holt er sich über eine Download-Adresse, die zehn Minuten und genau einmal gilt.",

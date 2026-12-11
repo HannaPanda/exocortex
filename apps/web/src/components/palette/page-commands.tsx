@@ -3,6 +3,7 @@
 import {
   BotIcon,
   DownloadIcon,
+  FileArchiveIcon,
   FilePlusIcon,
   FileTextIcon,
   FolderInputIcon,
@@ -69,6 +70,8 @@ export interface PageBodyHandlers {
   exportMarkdown: () => void;
   openRender: () => void;
   openImport: () => void;
+  /** The Notion import below this page (issue #390). */
+  openNotionImport: () => void;
 }
 
 function command(
@@ -255,6 +258,15 @@ export function pageBodyCommands(
           t('uploadFileKeywords'),
           <PaperclipIcon className={ICON} />,
           () => h().ask('upload-file'),
+        ),
+      ),
+      creating(
+        command(
+          'import-notion',
+          t('importNotion'),
+          t('importNotionKeywords'),
+          <FileArchiveIcon className={ICON} />,
+          () => h().openNotionImport(),
         ),
       ),
     );

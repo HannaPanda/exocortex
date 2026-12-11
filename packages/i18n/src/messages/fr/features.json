@@ -935,6 +935,17 @@
     },
     "where": "Dans l’en-tête de tableau d’une base de données via « + », puis dans le menu de la colonne."
   },
+  "notion-import": {
+    "title": "Migrer depuis Notion",
+    "summary": "Importe un export Notion d’un seul coup : téléverse-le, prévisualise son contenu, désélectionne des sous-arborescences et lance l’opération. Les pages arrivent avec titre, texte, mise en forme et hiérarchie sous une nouvelle page.",
+    "where": "Dans le menu de page (⋯ en haut à droite) « Importer depuis Notion… », ou Ctrl + K et « Notion ».",
+    "details": {
+      "p1": "Exporte depuis Notion au format « Markdown & CSV » et téléverse le fichier ZIP dans la boîte de dialogue, même s’il fait plusieurs gigaoctets. eXocortex lit l’archive directement depuis la mémoire, sans l’extraire nulle part, puis affiche l’arborescence de l’export avec le nombre et la taille de chaque branche.",
+      "p2": "Tout ce que tu désélectionnes est ignoré, y compris l’ensemble de ses sous-éléments. L’importation s’exécute en arrière-plan ; la boîte de dialogue affiche la progression et la liste de ce qui a échoué. Tu peux l’interrompre et reprendre plus tard avec « Continuer », les pages déjà importées ne seront pas dupliquées.",
+      "p3": "Cette première version prend en charge les pages. Les bases de données, fichiers, images et liens entre pages apparaissent déjà dans l’aperçu et arriveront dans les prochaines versions.",
+      "p4": "Les agents et l’IA du chat suivent le même parcours : exo_notion_import_create avec le fichier ZIP téléversé, exo_notion_import_entries pour l’aperçu, exo_notion_import_start, puis exo_notion_import_get pour la progression, ainsi que _cancel et _retry."
+    }
+  },
   "agenten-bilder-ansehen": {
     "title": "Les agents examinent des images et récupèrent des fichiers",
     "summary": "Un agent peut récupérer une pièce jointe image sous forme d’image réelle et la regarder, par exemple une capture d’écran ou une comparaison avant/après. Il récupère les autres fichiers tels que les PDF via une URL de téléchargement valable dix minutes et une seule fois.",

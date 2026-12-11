@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-354 routes are reachable from at least one client; 211 from all three.
+361 routes are reachable from at least one client; 218 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -138,6 +138,8 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/memory/facts` | ✓ | ✓ | ✓ | `exo_memory_facts` |
 | `GET /api/memory/messages` | · | ✓ | ✓ | `exo_agent_messages` |
 | `GET /api/memory/recall` | · | · | · | `recall` |
+| `GET /api/notion-imports/:x` | ✓ | ✓ | ✓ | `exo_notion_import_get` |
+| `GET /api/notion-imports/:x/entries` | ✓ | ✓ | ✓ | `exo_notion_import_entries` |
 | `GET /api/project-builds/:x` | ✓ | ✓ | ✓ | `exo_project_build_status` |
 | `GET /api/project-builds/:x/artifacts` | ✓ | ✓ | ✓ | `exo_project_build_artifacts` |
 | `GET /api/project-builds/:x/diagnostics` | ✓ | ✓ | ✓ | `exo_project_build_diagnostics` |
@@ -182,6 +184,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/workspaces/:x/map` | ✓ | ✓ | ✓ | `exo_knowledge_map` |
 | `GET /api/workspaces/:x/mcp-servers` | ✓ | · | · | — |
 | `GET /api/workspaces/:x/members` | ✓ | ✓ | ✓ | `exo_workspace_members` |
+| `GET /api/workspaces/:x/notion-imports` | ✓ | ✓ | ✓ | `exo_notion_import_list` |
 | `GET /api/workspaces/:x/overview` | ✓ | ✓ | ✓ | `exo_workspace_overview` |
 | `GET /api/workspaces/:x/projects` | · | ✓ | ✓ | `exo_project_list` |
 | `GET /api/workspaces/:x/projects/builds` | ✓ | ✓ | ✓ | `exo_project_builds` |
@@ -321,6 +324,9 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/memory/messages` | · | ✓ | ✓ | `exo_agent_message_send` |
 | `POST /api/memory/messages/read` | · | ✓ | ✓ | `exo_agent_message_read` |
 | `POST /api/memory/remember` | · | · | · | `remember` |
+| `POST /api/notion-imports/:x/cancel` | ✓ | ✓ | ✓ | `exo_notion_import_cancel` |
+| `POST /api/notion-imports/:x/retry` | ✓ | ✓ | ✓ | `exo_notion_import_retry` |
+| `POST /api/notion-imports/:x/start` | ✓ | ✓ | ✓ | `exo_notion_import_start` |
 | `POST /api/project-builds/:x/cancel` | ✓ | ✓ | ✓ | `exo_project_build_cancel` |
 | `POST /api/projects/:x/assets` | ✓ | ✓ | ✓ | `exo_project_add_asset` |
 | `POST /api/projects/:x/builds` | ✓ | ✓ | ✓ | `exo_project_build` |
@@ -364,6 +370,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/workspaces/:x/large-uploads` | ✓ | · | ✓ | `exo_attachment_large_upload_start` |
 | `POST /api/workspaces/:x/mcp-servers` | ✓ | · | · | — |
 | `POST /api/workspaces/:x/mcp-servers/:x/check` | ✓ | · | · | — |
+| `POST /api/workspaces/:x/notion-imports` | ✓ | ✓ | ✓ | `exo_notion_import_create` |
 | `POST /api/workspaces/:x/projects` | ✓ | ✓ | ✓ | `exo_project_create` |
 | `POST /api/workspaces/:x/render/templates` | ✓ | ✓ | ✓ | `exo_render_template_create` |
 | `POST /api/workspaces/:x/research/fetch` | · | ✓ | ✓ | `exo_web_fetch` |

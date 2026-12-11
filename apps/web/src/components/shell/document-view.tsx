@@ -27,6 +27,7 @@ import { replacesPageOnError } from './document-load-failure';
 import { useDocumentSession } from './document-session';
 import { DocumentTopBar } from './document-top-bar';
 import { MarkdownImportDialog } from './markdown-import-dialog';
+import { NotionImportDialog } from './notion-import-dialog';
 import { PageCoverBand, PageHead, PageSurface } from './page-surface';
 
 interface DocumentViewProps {
@@ -53,6 +54,7 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
   usePdfPlaceFromAddress();
 
   const [importOpen, setImportOpen] = React.useState(false);
+  const [notionImportOpen, setNotionImportOpen] = React.useState(false);
   const [propertiesOpen, setPropertiesOpen] = React.useState(false);
   const [renderOpen, setRenderOpen] = React.useState(false);
   // One copy for the menu and the palette, so both show the same confirmation.
@@ -99,6 +101,7 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
     exportMarkdown: () => void downloadMarkdown(),
     openRender: () => setRenderOpen(true),
     openImport: () => setImportOpen(true),
+    openNotionImport: () => setNotionImportOpen(true),
   });
 
   // The tab carries the page's name (issue #343); the query is kept live by
@@ -169,6 +172,9 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
           archived={archived}
           onOpenProperties={() => setPropertiesOpen(true)}
           onOpenImport={() => setImportOpen(true)}
+          onOpenNotionImport={
+            readOnly || detail.type !== 'PAGE' ? undefined : () => setNotionImportOpen(true)
+          }
           onExport={() => void downloadMarkdown()}
           onOpenRender={() => setRenderOpen(true)}
           pageLink={pageLink}
@@ -235,6 +241,13 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
           workspaceId={workspaceId}
           open={importOpen}
           onOpenChange={setImportOpen}
+        />
+
+        <NotionImportDialog
+          workspaceId={workspaceId}
+          documentId={documentId}
+          open={notionImportOpen}
+          onOpenChange={setNotionImportOpen}
         />
       </div>
     </RowPeekProvider>

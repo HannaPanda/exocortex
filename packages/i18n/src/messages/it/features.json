@@ -935,6 +935,17 @@
     },
     "where": "Nell’intestazione della tabella di un database tramite «+», successivamente nel menu della colonna."
   },
+  "notion-import": {
+    "title": "Migrare da Notion",
+    "summary": "Importa un’esportazione di Notion tutta intera: caricala, visualizza nell’anteprima cosa contiene, deseleziona i sottoalberi e avvia. Le pagine arrivano con titolo, testo, formattazione e gerarchia sotto una nuova pagina.",
+    "where": "Nel menu della pagina (⋯ in alto a destra) «Importa da Notion…», oppure Ctrl + K e «Notion».",
+    "details": {
+      "p1": "Esporta da Notion nel formato «Markdown & CSV» e carica il file ZIP nella finestra di dialogo, anche se è grande diversi gigabyte. eXocortex legge l’archivio direttamente dalla memoria, senza scompattarlo da nessuna parte, e mostra poi l’albero dell’esportazione con numero e dimensioni per ogni ramo.",
+      "p2": "Ciò che deselezioni viene escluso insieme a tutto ciò che contiene. L’importazione viene eseguita in background; la finestra mostra l’avanzamento e un elenco degli elementi non riusciti. Puoi interromperla e riprenderla più tardi con «Continua»: le pagine già importate non verranno create due volte.",
+      "p3": "Questa prima versione importa le pagine. I database, i file, le immagini e i riferimenti tra le pagine sono già visibili nell’anteprima e verranno aggiunti con le prossime versioni.",
+      "p4": "Gli agenti e l’IA nella chat seguono la stessa procedura: exo_notion_import_create con il file ZIP caricato, exo_notion_import_entries per l’anteprima, exo_notion_import_start, poi exo_notion_import_get per l’avanzamento, oltre a _cancel e _retry."
+    }
+  },
   "agenten-bilder-ansehen": {
     "title": "Gli agenti guardano le immagini e scaricano i file",
     "summary": "Un agente può recuperare un allegato immagine come immagine reale e visualizzarlo, ad esempio uno screenshot o un confronto prima e dopo. Altri file, come i PDF, vengono recuperati tramite un indirizzo di download valido per dieci minuti e utilizzabile una sola volta.",

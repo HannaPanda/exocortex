@@ -935,6 +935,17 @@
     },
     "where": "En el encabezado de la tabla de una base de datos mediante «+», y después en el menú de la columna."
   },
+  "notion-import": {
+    "title": "Migrar desde Notion",
+    "summary": "Importa una exportación de Notion al completo: súbela, comprueba el contenido en la vista previa, desmarca ramas y empieza. Las páginas se importan con su título, texto, formato y jerarquía bajo una página nueva.",
+    "where": "En el menú de la página (⋯ arriba a la derecha), «Importar desde Notion…», o bien con Strg + K y «Notion».",
+    "details": {
+      "p1": "Exporta en Notion en formato «Markdown & CSV» y sube el archivo ZIP en el diálogo, incluso si ocupa varios gigabytes. eXocortex lee el archivo directamente desde la memoria, sin descomprimirlo en ningún sitio, y muestra el árbol de la exportación con la cantidad y el tamaño de cada rama.",
+      "p2": "Lo que desmarques se omitirá junto con todo lo que contenga. La importación se ejecuta en segundo plano; el diálogo muestra el progreso y una lista con lo que no haya funcionado. Puedes cancelarla y reanudarla más tarde con «Continuar»; las páginas ya importadas no se duplicarán.",
+      "p3": "Esta primera versión importa páginas. Las bases de datos, los archivos, las imágenes y los enlaces entre páginas ya aparecen en la vista previa y se incorporarán en las próximas versiones.",
+      "p4": "Los agentes y la IA del chat siguen los mismos pasos: exo_notion_import_create con el archivo ZIP subido, exo_notion_import_entries para la vista previa, exo_notion_import_start, luego exo_notion_import_get para el progreso, junto con _cancel y _retry."
+    }
+  },
   "agenten-bilder-ansehen": {
     "title": "Los agentes ven imágenes y descargan archivos",
     "summary": "Un agente puede obtener un archivo adjunto de imagen como una imagen real y verla, por ejemplo una captura de pantalla o una comparación del antes y el después. Otros archivos, como los PDF, los descarga a través de una dirección de descarga válida durante diez minutos y de un solo uso.",

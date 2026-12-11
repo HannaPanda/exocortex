@@ -232,6 +232,22 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
     settings: ['attachments.maxUploadBytes'],
   }),
   defineFeature({
+    id: 'notion-import',
+    area: 'dateien',
+    since: '2026-12-11',
+    references: ['#390', 'ADR-115'],
+    ui: {},
+    tools: [
+      'exo_notion_import_create',
+      'exo_notion_import_list',
+      'exo_notion_import_get',
+      'exo_notion_import_entries',
+      'exo_notion_import_start',
+      'exo_notion_import_cancel',
+      'exo_notion_import_retry',
+    ],
+  }),
+  defineFeature({
     id: 'agenten-bilder-ansehen',
     area: 'dateien',
     since: '2026-10-14',

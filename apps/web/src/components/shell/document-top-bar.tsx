@@ -2,6 +2,7 @@
 
 import {
   DownloadIcon,
+  FileArchiveIcon,
   FileTextIcon,
   FolderInputIcon,
   FolderTreeIcon,
@@ -71,6 +72,7 @@ export function DocumentTopBar({
   archived,
   onOpenProperties,
   onOpenImport,
+  onOpenNotionImport,
   onExport,
   onOpenRender,
   pageLink,
@@ -81,6 +83,8 @@ export function DocumentTopBar({
   archived: boolean;
   onOpenProperties: () => void;
   onOpenImport: () => void;
+  /** Absent where nothing can be created below the page (issue #390). */
+  onOpenNotionImport: (() => void) | undefined;
   onExport: () => void;
   onOpenRender: () => void;
   /** "Link kopieren" and its confirmation, shared with the palette (issue #276). */
@@ -224,6 +228,7 @@ export function DocumentTopBar({
           onExport={onExport}
           onOpenRender={onOpenRender}
           onOpenImport={onOpenImport}
+          onOpenNotionImport={onOpenNotionImport}
           onArchive={archive}
         />
       </div>
@@ -282,6 +287,7 @@ function PageActionsMenu({
   onExport,
   onOpenRender,
   onOpenImport,
+  onOpenNotionImport,
   onArchive,
 }: {
   documentId: string;
@@ -303,6 +309,7 @@ function PageActionsMenu({
   onExport: () => void;
   onOpenRender: () => void;
   onOpenImport: () => void;
+  onOpenNotionImport: (() => void) | undefined;
   onArchive: () => void;
 }) {
   const t = useTranslations('shell.documentTopBar');
@@ -365,6 +372,11 @@ function PageActionsMenu({
         <DropdownMenuItem data-testid="open-import" onClick={onOpenImport}>
           <UploadIcon /> {t('importMarkdown')}
         </DropdownMenuItem>
+        {onOpenNotionImport === undefined ? null : (
+          <DropdownMenuItem data-testid="open-notion-import" onClick={onOpenNotionImport}>
+            <FileArchiveIcon /> {t('importNotion')}
+          </DropdownMenuItem>
+        )}
         <DropdownMenuSeparator />
         <DropdownMenuItem
           variant="destructive"

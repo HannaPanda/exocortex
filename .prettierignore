@@ -47,3 +47,7 @@ packages/mail/src/layout/__snapshots__
 # one entry per line so a diff shows which answers changed. Reformatting would
 # spread each entry over thirty lines and the file over twenty thousand.
 evals/tool-routing/results
+
+# A Notion export as Notion writes it (issue #390): the importer is tested
+# against these exact bytes, so no formatter may tidy them.
+e2e/fixtures/notion-export

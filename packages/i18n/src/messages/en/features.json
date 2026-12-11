@@ -935,6 +935,17 @@
     },
     "where": "In the table header of a database via “+”, then in the column menu."
   },
+  "notion-import": {
+    "title": "Migrate from Notion",
+    "summary": "Bring in a Notion export all at once: upload, preview what’s inside, deselect subtrees, and start. Pages arrive with titles, text, formatting, and hierarchy under a new page.",
+    "where": "In the page menu (⋯ at the top right) “Import from Notion…”, or Ctrl + K and “Notion”.",
+    "details": {
+      "p1": "Export in Notion using the “Markdown & CSV” format and upload the ZIP in the dialog, even if it is several gigabytes in size. eXocortex reads the archive directly from memory without extracting it anywhere, and then shows the export tree with the count and size for each branch.",
+      "p2": "Whatever you deselect is left out, along with everything beneath it. The import runs in the background; the dialog displays progress and a list of anything that didn’t work. You can cancel it and continue later with “Resume”; pages already imported won’t be duplicated.",
+      "p3": "This first version imports pages. Databases, files, images, and links between pages already appear in the preview and will be added in upcoming versions.",
+      "p4": "Agents and the AI in chat follow the same path: exo_notion_import_create with the uploaded ZIP file, exo_notion_import_entries for the preview, exo_notion_import_start, then exo_notion_import_get for progress, along with _cancel and _retry."
+    }
+  },
   "agenten-bilder-ansehen": {
     "title": "Agents view images and retrieve files",
     "summary": "An agent can retrieve an image attachment as an actual image and view it, such as a screenshot or a before-and-after comparison. For other files like PDFs, it retrieves them via a download address that is valid for ten minutes and exactly once.",

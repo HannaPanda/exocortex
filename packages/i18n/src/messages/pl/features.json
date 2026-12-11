@@ -935,6 +935,17 @@
     },
     "where": "W nagłówku tabeli w bazie danych za pomocą „+”, a potem w menu kolumny."
   },
+  "notion-import": {
+    "title": "Przenoszenie danych z Notion",
+    "summary": "Zaimportuj cały eksport z Notion: prześlij plik, sprawdź zawartość w podglądzie, odznacz wybrane poddrzewa i uruchom. Strony pojawią się pod nową stroną z zachowaniem tytułów, tekstu, formatowania oraz hierarchii.",
+    "where": "W menu strony (⋯ w prawym górnym rogu) „Importuj z Notion…”, lub przez Strg + K i wpisanie „Notion”.",
+    "details": {
+      "p1": "Wyeksportuj dane z Notion w formacie „Markdown & CSV” i prześlij plik ZIP w oknie dialogowym, nawet jeśli ma kilka gigabajtów. eXocortex odczytuje archiwum bezpośrednio z pamięci bez rozpakowywania go na dysku, a następnie wyświetla drzewo eksportu z liczbą elementów i rozmiarem poszczególnych gałęzi.",
+      "p2": "Odznaczone elementy zostaną pominięte wraz z całą ich zawartością. Import działa w tle; okno dialogowe pokazuje postęp oraz listę niepowodzeń. W każdej chwili możesz go przerwać i wznowić później za pomocą „Kontynuuj” – zaimportowane już strony nie zostaną zduplikowane.",
+      "p3": "Ta pierwsza wersja przenosi strony. Bazy danych, pliki, obrazy oraz odnośniki między stronami są już widoczne w podglądzie i zostaną dodane w kolejnych wersjach.",
+      "p4": "Agenci i AI na czacie korzystają z tej samej ścieżki: exo_notion_import_create z przesłanym plikiem ZIP, exo_notion_import_entries do podglądu, exo_notion_import_start, a następnie exo_notion_import_get do sprawdzania postępu, wraz z _cancel i _retry."
+    }
+  },
   "agenten-bilder-ansehen": {
     "title": "Agenci przeglądają obrazy i pobierają pliki",
     "summary": "Agent może pobrać załącznik graficzny jako prawdziwy obraz i go obejrzeć, na przykład zrzut ekranu lub porównanie przed i po. Inne pliki, takie jak PDF-y, pobiera przez adres URL ważny przez dziesięć minut i dokładnie na jedno użycie.",

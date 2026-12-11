@@ -46,6 +46,7 @@ const handlers = (): { current: PageBodyHandlers } => ({
     exportMarkdown: vi.fn(),
     openRender: vi.fn(),
     openImport: vi.fn(),
+    openNotionImport: vi.fn(),
   },
 });
 
