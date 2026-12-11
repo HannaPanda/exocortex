@@ -211,4 +211,99 @@ test.describe('Notion import', () => {
       await page.request.delete(`/api/documents/${targetId}`, { headers });
     }
   });
+
+  /**
+   * Stage 4: an export Notion split into two ZIP files, one of which holds a
+   * third part as a ZIP inside it (stored, as a ZIP is put into a ZIP), goes
+   * up in one file choice and is read as one export.
+   */
+  test('reads a split export with a ZIP inside a ZIP as one', async ({ page, baseURL }) => {
+    const directory = mkdtempSync(join(tmpdir(), 'exo-notion-parts-'));
+    const wrapper = join(FIXTURE, 'Export-5f1c2a90-7d3e-4b8a-9c11-2e6f0d4a8b77');
+    const archive = 'Archiv 3a9e5d1c7b2f4a6e8d0c2b4a6e8f0a1c';
+    const projects = 'Projekte 0f3b6c2e9a7d4e1b8c5a2f6d3e9b1a47';
+    const inner = join(directory, 'Export-Part-3.zip');
+    const first = join(directory, 'Export-Part-1.zip');
+    const second = join(directory, 'Export-Part-2.zip');
+    execFileSync('zip', ['-qr', inner, `${archive}.md`, archive], { cwd: wrapper });
+    execFileSync('zip', ['-q', first, 'Notizen 2d4f6a8c0e1b4d3f5a7c9e1b3d5f7a9c.md'], {
+      cwd: wrapper,
+    });
+    execFileSync('zip', ['-q', '-0', first, 'Export-Part-3.zip'], { cwd: directory });
+    execFileSync('zip', ['-qr', second, `${projects}.md`, projects], { cwd: wrapper });
+
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    const targetId = await createPage(page, `Notion-Teile ${Date.now().toString(36)}`);
+    const headers = { origin: baseURL as string };
+    try {
+      await page.getByTestId('document-actions').click();
+      await page.getByTestId('open-notion-import').click();
+      const dialog = page.getByTestId('notion-import-dialog');
+      await expect(dialog).toBeVisible();
+
+      const created = page.waitForResponse(
+        (response) =>
+          response.request().method() === 'POST' && response.url().endsWith('/notion-imports'),
+      );
+      await page.setInputFiles('[data-testid="notion-import-file"]', [second, first]);
+      const answer = (await (await created).json()) as {
+        import: { id: string; parts: { filename: string }[] };
+      };
+      const importId = answer.import.id;
+      // In name order, whatever order they were chosen in.
+      expect(answer.import.parts.map((part) => part.filename)).toEqual([
+        'Export-Part-1.zip',
+        'Export-Part-2.zip',
+      ]);
+      await expect(dialog.getByText('Export-Part-1.zip und 1 weiterer Teil')).toBeVisible();
+
+      // All three parts make one tree: the same seven pages as the whole export.
+      await expect(dialog.getByTestId('notion-import-summary')).toContainText('7 Seiten', {
+        timeout: 60_000,
+      });
+      const tree = dialog.getByTestId('notion-import-tree');
+      for (const title of ['Archiv', 'Notizen', 'Projekte']) {
+        await expect(tree.getByText(title, { exact: true })).toBeVisible();
+      }
+      await expect(tree.getByText('Export-Part-3.zip')).toHaveCount(0);
+      // The database, the files and their pages stay out; this is about the parts.
+      await tree.getByRole('checkbox', { name: 'Projekte', exact: true }).click();
+      await dialog.getByTestId('notion-import-start').click();
+
+      await expect(dialog.getByTestId('notion-import-status')).toHaveText('Fertig', {
+        timeout: 120_000,
+      });
+      await expect(dialog.getByTestId('notion-import-progress')).toContainText('3 von 3');
+
+      const top = (
+        (await (await page.request.get(`/api/notion-imports/${importId}/entries`)).json()) as {
+          entries: ImportEntry[];
+        }
+      ).entries;
+      expect(top.map((entry) => [entry.kind, entry.title, entry.status])).toEqual([
+        ['PAGE', 'Archiv', 'IMPORTED'],
+        ['PAGE', 'Notizen', 'IMPORTED'],
+        ['PAGE', 'Projekte', 'EXCLUDED'],
+      ]);
+      const archived = top.find((entry) => entry.title === 'Archiv');
+      const below = (
+        (await (
+          await page.request.get(
+            `/api/notion-imports/${importId}/entries?parentId=${archived?.id ?? ''}`,
+          )
+        ).json()) as { entries: ImportEntry[] }
+      ).entries;
+      // A page from inside the inner ZIP, under its parent from the same ZIP.
+      expect(below.map((entry) => [entry.title, entry.status])).toEqual([['Alt', 'IMPORTED']]);
+      const child = await page.request.get(`/api/documents/${below[0]?.documentId ?? ''}`);
+      expect(((await child.json()) as { parentId: string | null }).parentId).toBe(
+        archived?.documentId,
+      );
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+      await page.request.post(`/api/documents/${targetId}/archive`, { headers });
+      await page.request.delete(`/api/documents/${targetId}`, { headers });
+    }
+  });
 });

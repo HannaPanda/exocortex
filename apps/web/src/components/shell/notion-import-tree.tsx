@@ -140,10 +140,20 @@ function EntryRow({
           </span>
         </label>
         {entry.importable ? null : (
-          <span className="shrink-0 text-xs text-muted-foreground">{t('laterKind')}</span>
+          <span className="shrink-0 text-xs text-muted-foreground">{t('closedArchive')}</span>
         )}
         <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{counts}</span>
       </div>
+      {/* An inner archive that stayed closed says why, and what to do about it. */}
+      {entry.importable || entry.errorCode === null ? null : (
+        <p
+          className="pb-1 text-xs text-muted-foreground"
+          style={{ paddingInlineStart: `${depth * 1.25 + 4.25}rem` }}
+          data-testid="notion-import-entry-note"
+        >
+          {t(`error.${entry.errorCode}`)}
+        </p>
+      )}
       {expanded ? (
         <EntryLevel
           importId={importId}

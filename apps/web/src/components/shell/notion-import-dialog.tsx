@@ -4,6 +4,7 @@ import { UploadIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
+import { z } from 'zod';
 
 import { type NotionImport } from '@exocortex/contracts';
 import {
@@ -25,6 +26,7 @@ import { useDestructiveConfirmDialog } from '@/components/editor/destructive-con
 import { FileFilter, parseMegabytes } from '@/components/shell/notion-import-file-filter';
 import { EntryLevel } from '@/components/shell/notion-import-tree';
 import { uploadAttachment } from '@/lib/api/attachment-queries';
+import { ApiError } from '@/lib/api/client';
 import {
   isNotionImportActive,
   useCancelNotionImport,
@@ -39,6 +41,9 @@ import { formatBytes } from '@/lib/bytes';
 import { useFormatter } from '@/lib/formatter';
 
 type T = ReturnType<typeof useTranslations<'dialogs.notionImport'>>;
+
+/** `Part-2` before `Part-10`: the order Notion numbered the parts in. */
+const PART_ORDER = new Intl.Collator('en', { numeric: true });
 
 /**
  * Importing a Notion export below the open page (issue #390, ADR-115).
@@ -113,18 +118,33 @@ function ImportStart({
   const [share, setShare] = React.useState<number | null>(null);
   const [failed, setFailed] = React.useState(false);
 
-  const upload = async (file: File): Promise<void> => {
+  /**
+   * Notion splits a large export into `…-Part-1.zip`, `…-Part-2.zip` and on:
+   * all of them go up, in name order, and become one import (stage 4).
+   */
+  const upload = async (chosen: readonly File[]): Promise<void> => {
+    const files = [...chosen].sort((left, right) => PART_ORDER.compare(left.name, right.name));
+    const total = files.reduce((sum, file) => sum + file.size, 0) || 1;
     setFailed(false);
     setShare(0);
     try {
-      const attachment = await uploadAttachment({
-        workspaceId,
-        documentId,
-        file,
-        onProgress: setShare,
-      });
+      const ids: string[] = [];
+      let done = 0;
+      for (const file of files) {
+        const attachment = await uploadAttachment({
+          workspaceId,
+          documentId,
+          file,
+          onProgress: (part) => setShare((done + part * file.size) / total),
+        });
+        done += file.size;
+        ids.push(attachment.id);
+      }
+      const [first, ...more] = ids;
+      if (first === undefined) return;
       const created = await create.mutateAsync({
-        attachmentId: attachment.id,
+        attachmentId: first,
+        ...(more.length > 0 ? { additionalAttachmentIds: more } : {}),
         targetDocumentId: documentId,
       });
       onImport(created.id);
@@ -141,13 +161,14 @@ function ImportStart({
         ref={input}
         type="file"
         accept=".zip,application/zip"
+        multiple
         className="sr-only"
         data-testid="notion-import-file"
         aria-label={t('chooseFile')}
         onChange={(event) => {
-          const file = event.target.files?.[0];
+          const files = [...(event.target.files ?? [])];
           event.target.value = '';
-          if (file !== undefined) void upload(file);
+          if (files.length > 0) void upload(files);
         }}
       />
       <div className="flex flex-wrap items-center gap-3">
@@ -171,6 +192,7 @@ function ImportStart({
           {t('uploadFailed')}
         </p>
       ) : null}
+      <p className="text-xs text-muted-foreground">{t('partsHint')}</p>
       <p className="text-xs text-muted-foreground">{t('laterStages')}</p>
 
       {(imports.data?.imports.length ?? 0) === 0 ? null : (
@@ -185,7 +207,9 @@ function ImportStart({
                   data-testid="notion-import-row"
                   onClick={() => onImport(item.id)}
                 >
-                  <span className="min-w-0 flex-1 truncate">{item.source.filename}</span>
+                  <span className="min-w-0 flex-1 truncate">
+                    <SourceName item={item} t={t} />
+                  </span>
                   <span className="text-xs text-muted-foreground">
                     {format.dateTime(new Date(item.createdAt), { dateStyle: 'medium' })}
                   </span>
@@ -198,6 +222,12 @@ function ImportStart({
       )}
     </div>
   );
+}
+
+/** The export's file, or its first part and how many more there are. */
+function SourceName({ item, t }: { item: NotionImport; t: T }) {
+  if (item.parts.length <= 1) return item.source.filename;
+  return t('sourceParts', { filename: item.source.filename, more: item.parts.length - 1 });
 }
 
 function StatusBadge({ status, t }: { status: NotionImport['status']; t: T }) {
@@ -230,7 +260,9 @@ function ImportDetail({
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <div className="flex items-center gap-3">
-        <span className="min-w-0 flex-1 truncate text-sm font-medium">{item.source.filename}</span>
+        <span className="min-w-0 flex-1 truncate text-sm font-medium">
+          <SourceName item={item} t={t} />
+        </span>
         <StatusBadge status={item.status} t={t} />
       </div>
       {item.status === 'ANALYZING' ? (
@@ -353,7 +385,7 @@ function ReadyToStart({
           t={t}
         />
       ) : null}
-      <ActionFailed failed={start.isError || cancel.isError} t={t} />
+      <ActionFailed error={start.error ?? cancel.error} t={t} />
       {confirmDialog.element}
       <DialogFooter>
         <Button variant="ghost" onClick={onBack}>
@@ -467,7 +499,7 @@ function Running({
           </ul>
         </section>
       )}
-      <ActionFailed failed={cancel.isError || retry.isError} t={t} />
+      <ActionFailed error={cancel.error ?? retry.error} t={t} />
       <DialogFooter>
         <Button variant="ghost" onClick={onBack}>
           {t('back')}
@@ -510,12 +542,36 @@ function Running({
   );
 }
 
-/** A start, cancel or retry the API refused: said where the buttons are, not swallowed. */
-function ActionFailed({ failed, t }: { failed: boolean; t: T }) {
-  if (!failed) return null;
+const storageLimitDetails = z.object({
+  limitBytes: z.number(),
+  usedBytes: z.number(),
+  requestedBytes: z.number(),
+});
+
+/**
+ * A start, cancel or retry the API refused: said where the buttons are, not
+ * swallowed. A start the storage limit refuses (issue #272, step 1c) says by
+ * how much, so the person knows how many files to leave out.
+ */
+function ActionFailed({ error, t }: { error: Error | null; t: T }) {
+  const format = useFormatter();
+  if (error === null) return null;
+  const storage =
+    error instanceof ApiError && error.code === 'storage_limit_reached'
+      ? storageLimitDetails.safeParse(error.details)
+      : null;
   return (
-    <p className="text-sm text-destructive" role="alert">
-      {t('actionFailed')}
+    <p className="text-sm text-destructive" role="alert" data-testid="notion-import-action-failed">
+      {storage?.success === true
+        ? t('storageFull', {
+            needed: formatBytes(storage.data.requestedBytes, format),
+            free: formatBytes(
+              Math.max(0, storage.data.limitBytes - storage.data.usedBytes),
+              format,
+            ),
+            limit: formatBytes(storage.data.limitBytes, format),
+          })
+        : t('actionFailed')}
     </p>
   );
 }

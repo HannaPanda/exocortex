@@ -3,6 +3,7 @@ import { z } from 'zod';
 import {
   idSchema,
   NOTION_IMPORT_MAX_EXCLUDED,
+  NOTION_IMPORT_MAX_PARTS,
   type NotionImport,
   notionImportEntriesResponseSchema,
   type NotionImportEntry,
@@ -42,20 +43,29 @@ function describeImport(item: NotionImport): string {
   const lines = [
     `Notion-Import ${item.id}: ${item.status} (${STATUS_WORDS[item.status]})` +
       (item.cancelRequested && item.status === 'RUNNING' ? ', Abbruch angefordert' : ''),
-    `Quelle: ${item.source.filename} (${megabytes(item.source.byteSize)}, attachmentId: ${item.source.attachmentId ?? 'gelöscht'})`,
+    item.parts.length > 1
+      ? `Quelle: ${item.parts.length} Teile: ${item.parts
+          .map(
+            (part) =>
+              `${part.filename} (${megabytes(part.byteSize)}, attachmentId: ${part.attachmentId ?? 'gelöscht'})`,
+          )
+          .join(', ')}`
+      : `Quelle: ${item.source.filename} (${megabytes(item.source.byteSize)}, attachmentId: ${item.source.attachmentId ?? 'gelöscht'})`,
     `Ziel: ${item.targetDocumentId ?? 'oberste Ebene'}; Importseite: ${item.rootDocumentId ?? 'noch nicht angelegt'}${item.rootTitle === null ? '' : ` „${item.rootTitle}“`}`,
   ];
   if (item.analyzedAt !== null) {
     lines.push(
       `Inhalt: ${item.counts.pages} Seiten, ${item.counts.databases} Datenbanken, ${item.counts.folders} Ordner, ` +
-        `${item.counts.files} Dateien, ${item.counts.archives} innere Archive, ${megabytes(item.counts.bytes)} entpackt`,
+        `${item.counts.files} Dateien, ${megabytes(item.counts.bytes)} entpackt` +
+        (item.counts.archives > 0
+          ? `, ${item.counts.archives} innere Archive ließen sich nicht öffnen (Liste: exo_notion_import_entries)`
+          : ''),
     );
   }
   if (item.startedAt !== null || item.status === 'QUEUED') {
     lines.push(
       `Fortschritt: ${item.progress.imported} von ${item.progress.planned} übernommen, ` +
-        `${item.progress.failed} fehlgeschlagen, ${item.progress.skipped} übersprungen ` +
-        '(innere Archive kommen in einer späteren Version)',
+        `${item.progress.failed} fehlgeschlagen, ${item.progress.skipped} übersprungen`,
     );
   }
   if (item.fileTypes.length > 0) {
@@ -81,7 +91,7 @@ function describeEntry(entry: NotionImportEntry): string {
     entry.status === 'PENDING'
       ? ''
       : ` [${entry.status}${entry.errorCode === null ? '' : `: ${entry.errorCode}`}${entry.errorDetail === null ? '' : ` (${entry.errorDetail})`}${entry.documentId === null ? '' : `, Seite ${entry.documentId}`}${entry.attachmentId === null ? '' : `, Anhang ${entry.attachmentId}`}]`;
-  return `- ${entry.kind} „${entry.title}“ (id: ${entry.id}, ${megabytes(entry.subtree.bytes)}${counts}${entry.childCount > 0 ? `, ${entry.childCount} direkte Einträge` : ''})${entry.importable ? '' : ' (wird noch nicht übernommen)'}${outcome}`;
+  return `- ${entry.kind} „${entry.title}“ (id: ${entry.id}, ${megabytes(entry.subtree.bytes)}${counts}${entry.childCount > 0 ? `, ${entry.childCount} direkte Einträge` : ''})${entry.importable ? '' : ' (wird nicht übernommen)'}${outcome}`;
 }
 
 export const notionImportCreateTool: AnyToolDefinition = defineTool({
@@ -91,10 +101,18 @@ export const notionImportCreateTool: AnyToolDefinition = defineTool({
     '„Markdown & CSV“, als Anhang dieses Arbeitsbereichs). Der Worker liest das Archiv und ' +
     'legt eine Vorschau an; danach mit exo_notion_import_entries ansehen und mit ' +
     'exo_notion_import_start starten. Ohne targetDocumentId landet der Import unter der ' +
-    'Seite, an der die ZIP-Datei hängt.',
+    'Seite, an der die ZIP-Datei hängt. Hat Notion den Export in mehrere ZIP-Dateien geteilt ' +
+    '(…-Part-1.zip, …-Part-2.zip), alle hochladen und die weiteren als ' +
+    'additionalAttachmentIds nennen: sie werden als ein Export gelesen. Ein ZIP im ZIP wird ' +
+    'beim Lesen geöffnet; eines, das sich nicht öffnen lässt, steht mit Grund in der Vorschau.',
   inputSchema: z.object({
     workspaceId: idSchema,
-    attachmentId: idSchema.describe('Die hochgeladene ZIP-Datei'),
+    attachmentId: idSchema.describe('Die hochgeladene ZIP-Datei (bei mehreren Teilen der erste)'),
+    additionalAttachmentIds: z
+      .array(idSchema)
+      .max(NOTION_IMPORT_MAX_PARTS - 1)
+      .optional()
+      .describe('Die weiteren Teile desselben Exports, ebenfalls hochgeladene ZIP-Dateien'),
     targetDocumentId: idSchema
       .nullable()
       .optional()
@@ -108,7 +126,11 @@ export const notionImportCreateTool: AnyToolDefinition = defineTool({
     const result = await client.request({
       method: 'POST',
       path: `/api/workspaces/${input.workspaceId}/notion-imports`,
-      body: { attachmentId: input.attachmentId, targetDocumentId: input.targetDocumentId },
+      body: {
+        attachmentId: input.attachmentId,
+        additionalAttachmentIds: input.additionalAttachmentIds,
+        targetDocumentId: input.targetDocumentId,
+      },
       responseSchema: notionImportResponseSchema,
     });
     return { text: describeImport(result.import), data: result };
@@ -203,6 +225,9 @@ export const notionImportStartTool: AnyToolDefinition = defineTool({
     'maxFileBytes lassen Dateien nach Typ (Endungen aus exo_notion_import_get) oder Größe weg. ' +
     'Verweise zwischen importierten Seiten zeigen danach auf die neuen Seiten, Verweise auf ' +
     'nicht Übernommenes bleiben Text mit dem Hinweis „nicht importiert“. ' +
+    'Hat der Arbeitsbereich eine Speichergrenze und passen die ausgewählten Dateien nicht ' +
+    'mehr hinein, wird der Start mit storage_limit_reached abgelehnt (die Antwort nennt Grenze, ' +
+    'Belegung und Bedarf); dann weniger Dateien wählen oder Platz schaffen. ' +
     'Läuft im Hintergrund; Fortschritt mit exo_notion_import_get.',
   inputSchema: z.object({
     importId: idSchema,
@@ -267,7 +292,8 @@ export const notionImportRetryTool: AnyToolDefinition = defineTool({
   description:
     'Lässt einen beendeten, abgebrochenen oder fehlgeschlagenen Notion-Import weiterlaufen: ' +
     'fehlgeschlagene Einträge werden erneut versucht, offene erledigt, schon übernommene ' +
-    'Seiten bleiben, wie sie sind. Einer, der schon beim Lesen des Archivs scheiterte, liest es neu.',
+    'Seiten bleiben, wie sie sind, auch nach einem Absturz des Workers mitten in einer Seite. ' +
+    'Einer, der schon beim Lesen des Archivs scheiterte, liest es neu.',
   inputSchema: z.object({ importId: idSchema }),
   surfaces: ['mcp', 'ai'],
   domain: 'attachments',
