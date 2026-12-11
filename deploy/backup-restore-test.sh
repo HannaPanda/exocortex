@@ -73,6 +73,8 @@ count_in_scratch() {
 # --- eXocortex ---------------------------------------------------------------
 
 exo_root="${BACKUP_REMOTE_ROOT:-/Backups/exocortex}"
+# How much of the bucket the test writes back, at most (issue #272, step 2b).
+BACKUP_VERIFY_SAMPLE_BYTES="${BACKUP_VERIFY_SAMPLE_BYTES:-2147483648}"
 exo_latest="$(newest_snapshot "$exo_root")"
 [[ -n "$exo_latest" ]] || backup_die "In $exo_root liegt kein Snapshot."
 backup_log "Prüfe eXocortex-Snapshot $exo_latest."
@@ -99,10 +101,16 @@ read -r documents yjs workspaces users attachments < <(count_in_scratch \
 backup_log "eXocortex OK: $documents Dokumente, $yjs Yjs-States, $workspaces Workspaces, $users Nutzer, $attachments Anhänge aus $exo_latest."
 
 # --- eXocortex: the uploads ----------------------------------------------------
-# Two questions. Does the snapshot hold every object the restored database
-# points at? And can a restore write them into a bucket again? The second is
-# answered by running the real restore script against a throwaway MinIO that
-# has no published port beyond loopback and is removed with its data at exit.
+# Three questions. Does the snapshot hold every object the restored database
+# points at, with the size the database recorded? Is every object in the
+# backup intact? And can a restore write them into a bucket again? The last two
+# are answered by running the real restore script against a throwaway MinIO
+# that has no published port beyond loopback and is removed with its data at
+# exit. Since issue #272 step 2b it streams and checks every part and every
+# object (SHA-256 of the part, size and ETag of each object), but writes back
+# only a sample: the largest objects, the newest and a random rest, together at
+# most BACKUP_VERIFY_SAMPLE_BYTES. So the test needs that much disk, not the
+# bucket's size.
 
 # Since 2026-12-10 a snapshot names its objects in objects-index.tsv.gpg and
 # the restore script fetches them from the increments; between 2026-11-26 and
@@ -128,6 +136,24 @@ if [[ -n "$restore_source" ]]; then
   archived="$(wc -l < "$work/archive-keys")"
   (( missing == 0 )) \
     || backup_die "$missing Objekte, auf die die Datenbank zeigt, fehlen im Snapshot (erstes: $(comm -23 "$work/database-keys" "$work/archive-keys" | head -n 1))."
+  restore_only=""
+  if [[ "$restore_source" == "$exo_latest" ]]; then
+    # Without a download: the size the database recorded for each file is the
+    # size the index recorded for its object. Previews have no size of their own.
+    count_in_scratch exocortex-postgres "$exo_user" exocortex_restore_test \
+      'select "storageKey" || chr(9) || "byteSize"::bigint from attachment where "deletedAt" is null' \
+      | sort > "$work/database-sizes"
+    awk -F'\t' '{ print $5 "\t" $3 }' "$work/objects-index.tsv" | sort > "$work/archive-sizes"
+    wrong_size="$(comm -23 "$work/database-sizes" "$work/archive-sizes" | wc -l)"
+    (( wrong_size == 0 )) \
+      || backup_die "$wrong_size Dateien haben im Snapshot eine andere Größe als in der Datenbank (erste: $(comm -23 "$work/database-sizes" "$work/archive-sizes" | head -n 1 | cut -f1))."
+    read -r sample_count sample_bytes _ archived_bytes < <(python3 "$REPO_ROOT/deploy/backup-objects.py" \
+      sample "$work/objects-index.tsv" "$BACKUP_VERIFY_SAMPLE_BYTES" "$work/sample-keys")
+    backup_log "Stichprobe: $sample_count von $archived Objekten, $sample_bytes von $archived_bytes Bytes (Grenze $BACKUP_VERIFY_SAMPLE_BYTES)."
+    restore_only="$work/sample-keys"
+  else
+    sample_count=$archived
+  fi
   restore_password="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9')"
   restore_minio="exocortex-restore-test-minio"
   docker rm -f "$restore_minio" >/dev/null 2>&1 || true
@@ -147,12 +173,26 @@ if [[ -n "$restore_source" ]]; then
     "$restore_port" "$restore_password" > "$work/restore.env"
   backup_object_store "$work/restore.env"
   backup_mc "$work" ro mb --quiet store/restore-test >/dev/null
-  BACKUP_REMOTE_ROOT="$exo_root" "$REPO_ROOT/deploy/backup-restore-objects.sh" "$restore_source" "$work/restore.env"
+  BACKUP_REMOTE_ROOT="$exo_root" BACKUP_RESTORE_ONLY="$restore_only" \
+    "$REPO_ROOT/deploy/backup-restore-objects.sh" "$restore_source" "$work/restore.env"
   restored="$(backup_mc "$work" ro ls --recursive store/restore-test | wc -l)"
-  (( restored == archived )) \
-    || backup_die "Rückschreiben unvollständig: $restored von $archived Objekten im Test-Bucket."
+  (( restored == sample_count )) \
+    || backup_die "Rückschreiben unvollständig: $restored von $sample_count Objekten im Test-Bucket."
+  if [[ -n "$restore_only" ]]; then
+    # What arrived in the bucket is what the index promised, key by key.
+    backup_mc "$work" ro ls --recursive --json store/restore-test \
+      | python3 -c 'import json, sys
+for line in sys.stdin:
+    entry = json.loads(line)
+    if entry.get("type") == "file":
+        print(entry["key"] + "\t" + str(entry["size"]))' | sort > "$work/restored-sizes"
+    awk -F'\t' 'NR == FNR { want[$0] = 1; next } ($5 in want) { print $5 "\t" $3 }' \
+      "$work/sample-keys" "$work/objects-index.tsv" | sort > "$work/sample-sizes"
+    cmp -s "$work/restored-sizes" "$work/sample-sizes" \
+      || backup_die "Zurückgeschriebene Objekte weichen in Schlüssel oder Größe von der Stichprobe ab."
+  fi
   cleanup_restore_minio
-  backup_log "Uploads OK: $archived Objekte im Snapshot, alle $(wc -l < "$work/database-keys") Verweise der Datenbank enthalten, $restored in einen Bucket zurückgeschrieben."
+  backup_log "Uploads OK: $archived Objekte im Snapshot, alle $(wc -l < "$work/database-keys") Verweise der Datenbank enthalten, alle geprüft, $restored in einen Bucket zurückgeschrieben."
 else
   backup_log "Snapshot $exo_latest trägt noch das alte MinIO-Volume (uploads.tar.gz.gpg), Uploads nicht geprüft."
 fi

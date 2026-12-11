@@ -12,8 +12,9 @@ Group=johanna
 Environment=HOME=/home/johanna
 WorkingDirectory=/var/www/exocortex
 ExecStart=/var/www/exocortex/deploy/backup-restore-test.sh
-# Restores every object of the newest snapshot into a throwaway MinIO, part
-# by part from MEGA: proportional to the bucket, not to the last run.
+# Streams and checks every object of the newest snapshot from MEGA and writes
+# a sample back into a throwaway MinIO: the time is proportional to the
+# bucket, the disk space to BACKUP_VERIFY_SAMPLE_BYTES (issue #272, step 2b).
 TimeoutStartSec=4h
 StandardOutput=journal
 StandardError=journal

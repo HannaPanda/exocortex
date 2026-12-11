@@ -127,11 +127,35 @@ backup_get() {
 
 # Fails unless file $1 has the checksum manifest $2 names for it.
 backup_check_sum() {
-  local file=$1 manifest=$2 expected actual
-  expected="$(grep -F " ./$(basename "$file")" "$manifest" | awk '{print $1}')"
-  actual="$(sha256sum "$file" | awk '{print $1}')"
+  backup_check_sum_of "$(basename "$1")" "$(sha256sum "$1" | awk '{print $1}')" "$2"
+}
+
+# Fails unless the SHA-256 $2 is the one manifest $3 names for file name $1.
+backup_check_sum_of() {
+  local name=$1 actual=$2 manifest=$3 expected
+  expected="$(grep -F " ./$name" "$manifest" | awk '{print $1}')"
   [[ -n "$expected" && "$expected" == "$actual" ]] \
-    || backup_die "Prüfsumme von $(basename "$file") weicht ab: Manifest ${expected:-fehlt}, geladen $actual."
+    || backup_die "Prüfsumme von $name weicht ab: Manifest ${expected:-fehlt}, geladen ${actual:-nichts}."
+}
+
+# Writes one remote file to stdout without a copy on this disk (issue #272,
+# step 2b). Not `mega-cat`: megacmd 2.7 hands its chunks out of order there,
+# so the bytes differ from the file. Not webdav either, which keeps what it
+# served in a disk cache under ~/.megaCmd. Its FTP server streams from memory:
+# the file is served on loopback for the length of one download and withdrawn
+# again. Streaming skips megacmd's own whole-file check, so every caller checks
+# the SHA-256 of what arrived against a manifest.
+backup_stream() {
+  local remote=$1 served url status=0
+  served="$(mega-ftp "$remote" 2>&1 </dev/null | tr -d '\0')" || true
+  url="$(grep -oE 'ftp://127\.0\.0\.1:[0-9]+/[^ ]+' <<<"$served" | head -n 1)"
+  if [[ -z "$url" ]]; then
+    printf 'mega-ftp bietet %s nicht an: %s\n' "$remote" "$served" >&2
+    return 1
+  fi
+  curl -fsS --max-time 14400 "$url" </dev/null || status=$?
+  mega-ftp -d "$remote" >/dev/null 2>&1 </dev/null || true
+  return "$status"
 }
 
 # Decrypts $1 to $2 ("-" for stdout).

@@ -848,13 +848,23 @@ against the manifest checksum, restores the dumps into throwaway databases and
 fails unless the tables a restore needs come back populated:
 
 - eXocortex: documents, Yjs states, workspaces, users,
-- eXocortex uploads: every `storageKey` and `previewKey` of a live attachment in
-  the restored database is in the snapshot's object index, and
-  `deploy/backup-restore-objects.sh` restores the snapshot from its increments
-  on MEGA into a throwaway MinIO (loopback port, removed with its data
-  afterwards), checking every part against its increment's manifest, with every
-  object arriving. That takes the bucket's size in disk space once a week while
-  it runs,
+- eXocortex uploads (issue #272, step 2b): every `storageKey` and `previewKey`
+  of a live attachment in the restored database is in the snapshot's object
+  index, and every file has the `byteSize` there that the database recorded
+  (no download needed for either). Then `deploy/backup-restore-objects.sh`
+  streams every part the index names from MEGA and checks it twice: the part
+  against the SHA-256 in its increment's manifest, and every object in it
+  against the size and ETag in the index (the MD5, or for an object uploaded
+  in parts the multipart ETag, recomputed from the part sizes S3 clients and
+  eXocortex itself use; an object whose part size cannot be guessed is checked
+  by size only, and the log counts them). The parts never land on this disk.
+  Only a sample is written back into a throwaway MinIO (loopback port, removed
+  with its data afterwards): the largest objects that fit into half of
+  `BACKUP_VERIFY_SAMPLE_BYTES` (default 2 GiB), then the newest, then a random
+  rest, at most that budget together, and each must arrive with its size. So
+  the test needs about the budget in disk space (at most twice, while the last
+  part's share is staged), however large the bucket, and transfers the whole
+  object backup from MEGA once a week,
 - Windmill: scripts and schedules,
 - Infisical: secrets, projects, users.
 
@@ -876,12 +886,20 @@ docker exec -i exocortex-postgres pg_restore -U exocortex -d exocortex \
   --clean --if-exists --no-owner < database.dump
 
 # 3. Uploads, into the bucket the .env names: the script reads the snapshot's
-#    object index and fetches the increment parts it names from MEGA, one at a
-#    time. Overwrites and deletes nothing, so it also fills the gaps of a
-#    bucket that lost only part of its objects.
+#    object index and streams the increment parts it names from MEGA, one at a
+#    time, checking each part and each object on the way; only the objects of
+#    one part touch this disk. Overwrites and deletes nothing, so it also fills
+#    the gaps of a bucket that lost only part of its objects.
 deploy/backup-restore-objects.sh <stamp>
 sudo systemctl start exocortex-collaboration exocortex-api exocortex-worker exocortex-web
 ```
+
+The parts stream through megacmd's FTP server on loopback (`mega-ftp`, one
+location served for the length of one download and withdrawn again), not
+`mega-cat`, which in megacmd 2.7 hands out the chunks of a file out of order,
+and not webdav, which keeps what it served in a cache under `~/.megaCmd`. A
+stream skips megacmd's own whole-file check, which is why every part is
+compared with its manifest. The stream helpers live in `deploy/backup-objects.py`.
 
 A snapshot from 2026-11-26 to 2026-12-10 holds `objects.tar.gz.gpg` instead:
 decrypt it like the dump and pass the file, `deploy/backup-restore-objects.sh
