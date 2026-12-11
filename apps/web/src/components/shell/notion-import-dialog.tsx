@@ -1,27 +1,14 @@
 'use client';
 
-import {
-  ChevronRightIcon,
-  FileArchiveIcon,
-  FileIcon,
-  FileTextIcon,
-  FolderIcon,
-  TableIcon,
-  UploadIcon,
-} from 'lucide-react';
+import { UploadIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import {
-  type NotionImport,
-  type NotionImportEntry,
-  type NotionImportEntryKind,
-} from '@exocortex/contracts';
+import { type NotionImport } from '@exocortex/contracts';
 import {
   Badge,
   Button,
-  Checkbox,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -34,6 +21,9 @@ import {
   Progress,
 } from '@exocortex/ui';
 
+import { useDestructiveConfirmDialog } from '@/components/editor/destructive-confirm';
+import { FileFilter, parseMegabytes } from '@/components/shell/notion-import-file-filter';
+import { EntryLevel } from '@/components/shell/notion-import-tree';
 import { uploadAttachment } from '@/lib/api/attachment-queries';
 import {
   isNotionImportActive,
@@ -49,14 +39,6 @@ import { formatBytes } from '@/lib/bytes';
 import { useFormatter } from '@/lib/formatter';
 
 type T = ReturnType<typeof useTranslations<'dialogs.notionImport'>>;
-
-const KIND_ICON: Record<NotionImportEntryKind, React.ComponentType<{ className?: string }>> = {
-  PAGE: FileTextIcon,
-  FOLDER: FolderIcon,
-  DATABASE: TableIcon,
-  FILE: FileIcon,
-  ARCHIVE: FileArchiveIcon,
-};
 
 /**
  * Importing a Notion export below the open page (issue #390, ADR-115).
@@ -304,6 +286,19 @@ function ReadyToStart({
     date: format.dateTime(new Date(), { dateStyle: 'medium' }),
   });
   const [rootTitle, setRootTitle] = React.useState(defaultTitle);
+  const [excludedTypes, setExcludedTypes] = React.useState<ReadonlySet<string>>(new Set());
+  const [maxFileMegabytes, setMaxFileMegabytes] = React.useState('');
+  const confirmDialog = useDestructiveConfirmDialog();
+  const maxFileBytes = parseMegabytes(maxFileMegabytes);
+
+  const toggleType = (extension: string, include: boolean): void => {
+    setExcludedTypes((current) => {
+      const next = new Set(current);
+      if (include) next.delete(extension);
+      else next.add(extension);
+      return next;
+    });
+  };
 
   const toggle = (entryId: string, include: boolean): void => {
     setExcluded((current) => {
@@ -348,7 +343,18 @@ function ReadyToStart({
           />
         </div>
       </section>
+      {item.fileTypes.length > 0 ? (
+        <FileFilter
+          item={item}
+          excludedTypes={excludedTypes}
+          onToggleType={toggleType}
+          maxFileMegabytes={maxFileMegabytes}
+          onMaxFileMegabytes={setMaxFileMegabytes}
+          t={t}
+        />
+      ) : null}
       <ActionFailed failed={start.isError || cancel.isError} t={t} />
+      {confirmDialog.element}
       <DialogFooter>
         <Button variant="ghost" onClick={onBack}>
           {t('back')}
@@ -356,17 +362,32 @@ function ReadyToStart({
         <Button
           variant="outline"
           disabled={cancel.isPending}
-          onClick={() => cancel.mutate(item.id, { onSuccess: onBack })}
+          onClick={() => {
+            void confirmDialog
+              .confirm({
+                title: t('discardTitle'),
+                description: t('discardDescription'),
+                confirmLabel: t('discard'),
+              })
+              .then((confirmed) => {
+                if (confirmed) cancel.mutate(item.id, { onSuccess: onBack });
+              });
+          }}
         >
           {t('discard')}
         </Button>
         <Button
           data-testid="notion-import-start"
-          disabled={start.isPending || rootTitle.trim() === ''}
+          disabled={start.isPending || rootTitle.trim() === '' || maxFileBytes === 'invalid'}
           onClick={() =>
             start.mutate({
               importId: item.id,
-              request: { excludeEntryIds: [...excluded], rootTitle: rootTitle.trim() },
+              request: {
+                excludeEntryIds: [...excluded],
+                rootTitle: rootTitle.trim(),
+                ...(excludedTypes.size > 0 ? { excludeFileExtensions: [...excludedTypes] } : {}),
+                ...(typeof maxFileBytes === 'number' ? { maxFileBytes } : {}),
+              },
             })
           }
         >
@@ -374,136 +395,6 @@ function ReadyToStart({
         </Button>
       </DialogFooter>
     </>
-  );
-}
-
-function EntryLevel({
-  importId,
-  parentId,
-  depth,
-  excluded,
-  ancestorExcluded,
-  onToggle,
-  t,
-}: {
-  importId: string;
-  parentId: string | null;
-  depth: number;
-  excluded: ReadonlySet<string>;
-  ancestorExcluded: boolean;
-  onToggle: (entryId: string, include: boolean) => void;
-  t: T;
-}) {
-  const entries = useNotionImportEntries(importId, parentId, { enabled: true });
-  if (entries.data === undefined) return <LoadingState className="py-2" />;
-  return (
-    <ul className="flex flex-col">
-      {entries.data.entries.map((entry) => (
-        <EntryRow
-          key={entry.id}
-          importId={importId}
-          entry={entry}
-          depth={depth}
-          excluded={excluded}
-          ancestorExcluded={ancestorExcluded}
-          onToggle={onToggle}
-          t={t}
-        />
-      ))}
-      {entries.data.total > entries.data.entries.length ? (
-        <li className="px-2 py-1 text-xs text-muted-foreground">
-          {t('more', { count: entries.data.total - entries.data.entries.length })}
-        </li>
-      ) : null}
-    </ul>
-  );
-}
-
-function EntryRow({
-  importId,
-  entry,
-  depth,
-  excluded,
-  ancestorExcluded,
-  onToggle,
-  t,
-}: {
-  importId: string;
-  entry: NotionImportEntry;
-  depth: number;
-  excluded: ReadonlySet<string>;
-  ancestorExcluded: boolean;
-  onToggle: (entryId: string, include: boolean) => void;
-  t: T;
-}) {
-  const format = useFormatter();
-  const [expanded, setExpanded] = React.useState(false);
-  const own = excluded.has(entry.id);
-  const included = entry.importable && !own && !ancestorExcluded;
-  const Icon = KIND_ICON[entry.kind];
-  const counts =
-    entry.childCount === 0
-      ? formatBytes(entry.subtree.bytes, format)
-      : t('subtree', {
-          pages: entry.subtree.pages,
-          size: formatBytes(entry.subtree.bytes, format),
-        });
-
-  return (
-    <li>
-      <div
-        className="flex min-h-8 items-center gap-2 rounded-sm px-1 text-sm hover:bg-muted"
-        style={{ paddingInlineStart: `${depth * 1.25 + 0.25}rem` }}
-      >
-        {entry.childCount > 0 ? (
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            aria-label={expanded ? t('collapse') : t('expand')}
-            aria-expanded={expanded}
-            onClick={() => setExpanded((value) => !value)}
-          >
-            <ChevronRightIcon
-              className={
-                expanded
-                  ? 'rotate-90 transition-transform motion-reduce:transition-none'
-                  : 'transition-transform motion-reduce:transition-none'
-              }
-            />
-          </Button>
-        ) : (
-          <span className="size-7 shrink-0" aria-hidden />
-        )}
-        {/* One hit target, and the name is the box's name: the words tick it too. */}
-        <label className="flex min-h-8 min-w-0 flex-1 items-center gap-2">
-          <Checkbox
-            checked={included}
-            disabled={!entry.importable || ancestorExcluded}
-            data-testid="notion-import-entry-checkbox"
-            onCheckedChange={(checked) => onToggle(entry.id, checked)}
-          />
-          <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-          <span className="min-w-0 flex-1 truncate" title={entry.path}>
-            {entry.title}
-          </span>
-        </label>
-        {entry.importable ? null : (
-          <span className="shrink-0 text-xs text-muted-foreground">{t('laterKind')}</span>
-        )}
-        <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{counts}</span>
-      </div>
-      {expanded ? (
-        <EntryLevel
-          importId={importId}
-          parentId={entry.id}
-          depth={depth + 1}
-          excluded={excluded}
-          ancestorExcluded={ancestorExcluded || own}
-          onToggle={onToggle}
-          t={t}
-        />
-      ) : null}
-    </li>
   );
 }
 

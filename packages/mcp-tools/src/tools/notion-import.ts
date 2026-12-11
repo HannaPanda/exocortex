@@ -7,6 +7,7 @@ import {
   notionImportEntriesResponseSchema,
   type NotionImportEntry,
   notionImportEntryStatusSchema,
+  notionImportFileExtensionSchema,
   notionImportListResponseSchema,
   notionImportResponseSchema,
 } from '@exocortex/contracts';
@@ -54,7 +55,17 @@ function describeImport(item: NotionImport): string {
     lines.push(
       `Fortschritt: ${item.progress.imported} von ${item.progress.planned} übernommen, ` +
         `${item.progress.failed} fehlgeschlagen, ${item.progress.skipped} übersprungen ` +
-        '(Dateien und innere Archive kommen in einer späteren Version)',
+        '(innere Archive kommen in einer späteren Version)',
+    );
+  }
+  if (item.fileTypes.length > 0) {
+    lines.push(
+      `Dateitypen: ${item.fileTypes
+        .map(
+          (type) =>
+            `${type.extension === '' ? '(ohne Endung)' : type.extension} ${type.count}× ${megabytes(type.bytes)}`,
+        )
+        .join(', ')}`,
     );
   }
   if (item.errorCode !== null) lines.push(`Fehler: ${item.errorCode}`);
@@ -69,7 +80,7 @@ function describeEntry(entry: NotionImportEntry): string {
   const outcome =
     entry.status === 'PENDING'
       ? ''
-      : ` [${entry.status}${entry.errorCode === null ? '' : `: ${entry.errorCode}`}${entry.errorDetail === null ? '' : ` (${entry.errorDetail})`}${entry.documentId === null ? '' : `, Seite ${entry.documentId}`}]`;
+      : ` [${entry.status}${entry.errorCode === null ? '' : `: ${entry.errorCode}`}${entry.errorDetail === null ? '' : ` (${entry.errorDetail})`}${entry.documentId === null ? '' : `, Seite ${entry.documentId}`}${entry.attachmentId === null ? '' : `, Anhang ${entry.attachmentId}`}]`;
   return `- ${entry.kind} „${entry.title}“ (id: ${entry.id}, ${megabytes(entry.subtree.bytes)}${counts}${entry.childCount > 0 ? `, ${entry.childCount} direkte Einträge` : ''})${entry.importable ? '' : ' (wird noch nicht übernommen)'}${outcome}`;
 }
 
@@ -185,12 +196,31 @@ export const notionImportStartTool: AnyToolDefinition = defineTool({
     'kommt alles mit; jede genannte Eintrags-id lässt diesen Eintrag samt allem darunter weg. ' +
     'Die Seiten entstehen unter einer neuen Seite „Notion-Import <Datum>“ (rootTitle ändert ' +
     'den Namen). Eine Datenbank wird eine Datenbank mit erkannten Spaltentypen (Zahl, Datum, ' +
-    'Auswahl, Mehrfachauswahl, Checkbox, URL, sonst Text), jede Zeile eine Seite mit ihrem Text. ' +
+    'Auswahl, Mehrfachauswahl, Checkbox, URL, sonst Text), jede Zeile eine Seite mit ihrem Text; ' +
+    'eine Verknüpfungsspalte wird eine echte Verknüpfung, wenn ihre Zieldatenbank mitkommt, ' +
+    'sonst Text. Dateien werden Anhänge ihrer Seite (Bilder als Bild, sonst als Dateiblock an ' +
+    'ihrer Stelle im Text) und laufen durch die Texterkennung; excludeFileExtensions und ' +
+    'maxFileBytes lassen Dateien nach Typ (Endungen aus exo_notion_import_get) oder Größe weg. ' +
+    'Verweise zwischen importierten Seiten zeigen danach auf die neuen Seiten, Verweise auf ' +
+    'nicht Übernommenes bleiben Text mit dem Hinweis „nicht importiert“. ' +
     'Läuft im Hintergrund; Fortschritt mit exo_notion_import_get.',
   inputSchema: z.object({
     importId: idSchema,
     excludeEntryIds: z.array(idSchema).max(NOTION_IMPORT_MAX_EXCLUDED).optional(),
     rootTitle: z.string().trim().min(1).max(200).optional(),
+    excludeFileExtensions: z
+      .array(notionImportFileExtensionSchema)
+      .max(200)
+      .optional()
+      .describe(
+        'Dateiendungen ohne Punkt, die wegbleiben, etwa ["mp4"]; "" für Dateien ohne Endung',
+      ),
+    maxFileBytes: z
+      .number()
+      .int()
+      .positive()
+      .optional()
+      .describe('Dateien über dieser Größe in Bytes bleiben weg'),
   }),
   surfaces: ['mcp', 'ai'],
   domain: 'attachments',
@@ -200,7 +230,12 @@ export const notionImportStartTool: AnyToolDefinition = defineTool({
     const result = await client.request({
       method: 'POST',
       path: `/api/notion-imports/${input.importId}/start`,
-      body: { excludeEntryIds: input.excludeEntryIds, rootTitle: input.rootTitle },
+      body: {
+        excludeEntryIds: input.excludeEntryIds,
+        rootTitle: input.rootTitle,
+        excludeFileExtensions: input.excludeFileExtensions,
+        maxFileBytes: input.maxFileBytes,
+      },
       responseSchema: notionImportResponseSchema,
     });
     return { text: describeImport(result.import), data: result };

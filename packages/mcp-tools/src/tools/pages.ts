@@ -409,6 +409,10 @@ const pageWriteInputSchema = z
   .extend({
     markdown: documentContentWriteRequestSchema.shape.markdown.describe(WRITE_MARKDOWN_DESCRIPTION),
     mode: documentContentWriteRequestSchema.shape.mode.describe(WRITE_MODE_DESCRIPTION),
+    pageLinkTargets: documentContentWriteRequestSchema.shape.pageLinkTargets.describe(
+      'Optional: welche Seite ein [[Titel]] im Text meint, wenn mehrere Seiten so heißen ' +
+        '(title und documentId). Eine genannte Seite dieses Arbeitsbereichs gewinnt.',
+    ),
   });
 
 export const pageWriteTool: AnyToolDefinition = defineTool({

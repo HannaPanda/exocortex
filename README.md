@@ -151,8 +151,11 @@ architecture decision behind it, so the details are one search away.
   progress, an error list, cancel and retry. A database arrives as a database
   (its CSV's columns typed from their values: number, date, select,
   multi-select, checkbox, URL, otherwise text), each row a page with its own
-  text. Files, links between the pages and multi-part exports are the next
-  stages
+  text. Files and pictures become attachments of their page, shown where
+  Notion showed them and read by the throttled text extraction; links between
+  imported pages point at the new pages, and a relation between two imported
+  databases becomes a relation. Files can be left out by type or size.
+  Multi-part exports are the next stage
 - attachments in S3-compatible storage (MinIO locally; the deployment keeps
   them in an external bucket at Hetzner since issue #272, with the local MinIO
   as the way back and every backup snapshot mirroring the bucket; the

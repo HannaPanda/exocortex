@@ -43,8 +43,10 @@ interface Row {
  * the dialog, the worker reads it from the storage and shows the tree, a
  * subtree is left out, the pages arrive below a new page with their text, the
  * database arrives as a database with typed columns and its rows as pages,
- * and the file waits for a later stage. The target page is
- * deleted at the end, which takes the imported pages and the ZIP with it.
+ * the picture and the PDF arrive as attachments shown where Notion showed
+ * them, links point at the new pages and a self-relation becomes a
+ * relation (stage 3). The target page is deleted at the end, which takes the
+ * imported pages, their files and the ZIP with it.
  */
 test.describe('Notion import', () => {
   test.setTimeout(180_000);
@@ -82,12 +84,14 @@ test.describe('Notion import', () => {
       await expect(tree.getByText('Projekte', { exact: true })).toBeVisible();
       await expect(tree.getByText('Notizen', { exact: true })).toBeVisible();
       await tree.getByRole('checkbox', { name: 'Archiv', exact: true }).click();
+      // The file filter offers the two types the export holds.
+      await expect(dialog.getByTestId('notion-import-file-type')).toHaveCount(2);
       await dialog.getByTestId('notion-import-start').click();
 
       await expect(dialog.getByTestId('notion-import-status')).toHaveText('Fertig', {
         timeout: 120_000,
       });
-      await expect(dialog.getByTestId('notion-import-progress')).toContainText('6 von 6');
+      await expect(dialog.getByTestId('notion-import-progress')).toContainText('8 von 8');
 
       const answer = await page.request.get(`/api/notion-imports/${importId}/entries`);
       const top = ((await answer.json()) as { entries: ImportEntry[] }).entries;
@@ -107,7 +111,7 @@ test.describe('Notion import', () => {
       expect(below.map((entry) => [entry.kind, entry.title, entry.status])).toEqual([
         ['PAGE', 'Alpha', 'IMPORTED'],
         ['DATABASE', 'Aufgaben', 'IMPORTED'],
-        ['FILE', 'diagramm.png', 'SKIPPED'],
+        ['FILE', 'diagramm.png', 'IMPORTED'],
       ]);
 
       // The text arrived through the Markdown import, links into the export
@@ -121,9 +125,30 @@ test.describe('Notion import', () => {
       const projectText = await markdown(projects?.documentId);
       expect(projectText).toContain('**Projekte**');
       expect(projectText).not.toContain('.md)');
+      // Stage 3: the link is a reference to the new page, the picture an attachment.
+      expect(projectText).toContain('[[Alpha]]');
+      expect(projectText).toMatch(/!\[[^\]]*\]\(\/api\/attachments\/[a-z0-9]+\/download\)/);
       const alphaText = await markdown(below[0]?.documentId);
       expect(alphaText).toContain('Aufgabe eins');
       expect(alphaText).toContain('[x](y.md)');
+      expect(alphaText).toMatch(/:::pdf \/api\/attachments\/[a-z0-9]+\/download Bericht\.pdf/);
+      expect(alphaText).toContain('Alt (nicht importiert)');
+      const notesText = await markdown(byTitle.get('Notizen')?.documentId);
+      expect(notesText).toContain('[[Alpha]]');
+      // The reference carries the identity of the imported page, not a title lookup.
+      await expect
+        .poll(
+          async () => {
+            const links = (await (
+              await page.request.get(
+                `/api/documents/${byTitle.get('Notizen')?.documentId ?? ''}/links`,
+              )
+            ).json()) as { outgoing: { target: { id: string } | null }[] };
+            return links.outgoing.map((link) => link.target?.id ?? null);
+          },
+          { timeout: 30_000 },
+        )
+        .toContain(below[0]?.documentId);
 
       // The database: columns typed from the CSV with every row (`_all.csv`),
       // the rows' pages with their own text and without the value lines.
@@ -141,6 +166,7 @@ test.describe('Notion import', () => {
         ['Punkte', 'NUMBER'],
         ['Link', 'URL'],
         ['Zuständig', 'TEXT'],
+        ['Verwandt', 'RELATION'],
       ]);
       const column = new Map(properties.map((property) => [property.name, property]));
       const rows = (
@@ -170,6 +196,8 @@ test.describe('Notion import', () => {
       expect(valueOf('Erledigt')).toBe(false);
       expect(valueOf('Link')).toBe('https://example.org/eins');
       expect(valueOf('Zuständig')).toBe('Stefan');
+      const second = rows.find((row) => row.document.title === 'Zeile zwei');
+      expect(valueOf('Verwandt')).toEqual([second?.document.id]);
       expect(String(valueOf('Fällig'))).toMatch(/^2026-12-1[01]/);
       const rowText = await markdown(first?.document.id);
       expect(rowText).toContain('Der eigene Text der ersten Zeile.');

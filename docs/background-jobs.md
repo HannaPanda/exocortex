@@ -427,6 +427,20 @@ collection's and a row's page id are recorded on the entry before the rest is
 written, so a retry reuses them, and columns are found again by name.
 Writes are spaced 400 ms apart and wait out a
 429, because the API's rate limit is shared with every AI run on loopback.
+A file (stage 3) becomes an attachment of the page it belongs to, as the
+importer, through `POST /api/workspaces/:id/attachments` below 20 MB and the
+large upload above it (ADR-113), streamed out of the archive one part at a
+time (`apps/worker/src/notion-import/file-import.ts`), so the storage limit,
+`attachments.maxUploadBytes` and the throttled text extraction (ADR-114, the
+importer's own backlog puts the files behind single uploads) apply unchanged.
+Once every entry is done, a second step points links, pictures and files at
+what they became (`notion-links.ts`) and rewrites each such page through
+`POST /api/documents/:id/content` with `pageLinkTargets` and the revision it
+had when it was imported (`contentStamp`), so an open editor gets the change
+through the collaboration server and a page somebody changed meanwhile is left
+alone (`page_changed`); a database's second step creates its relation columns
+and fills them (`linkRelations`). The client is minted again every minute,
+because a service token lives five minutes and an import runs for hours.
 A failing page is marked `FAILED` with its reason and the run goes on; a
 missing export, an unreadable archive or three refusals in a row end the
 import as `FAILED`. A cancel is read every two seconds. A run that dies with

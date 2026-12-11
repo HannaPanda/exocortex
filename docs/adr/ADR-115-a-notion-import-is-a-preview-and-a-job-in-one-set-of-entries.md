@@ -107,3 +107,60 @@ A `DATABASE` entry is importable now, with no new table. It becomes a
   again by name, and a name that is ambiguous or now has another type gets no
   values rather than a guess (issue #383). A row whose database could not be
   created fails with `database_failed`.
+
+## Stage 3: files, links and relations (2026-12-11)
+
+`FILE` is importable now, still with no new table: an entry gains
+`attachmentId`, `contentStamp`, and an import the `fileTypes` its preview
+counted.
+
+- **A file is an ordinary upload, as the importer.** It becomes an attachment
+  of the page it belongs to (the nearest ancestor that became a page) through
+  the routes a browser takes: the ordinary upload up to 20 MB, held in memory
+  once up to that bound, and the large upload in parts above it (ADR-113),
+  streamed out of the archive range by range and inflated as it arrives
+  (`streamZipEntry`), one part held at a time; the part addresses are asked of
+  the API on loopback. The workspace's storage limit, `attachments.maxUploadBytes`
+  and the type check apply unchanged, and a file they refuse fails its entry
+  (`entry_rejected`), never the import. Text extraction is the ordinary
+  `attachment-text` job, and ADR-114 already puts a bulk import behind single
+  uploads, because the importer's own `PENDING` files are its priority.
+- **Links are a second step after every entry, not a guess at the first.**
+  A page that links into the export, shows a picture of it or has files under
+  it records its `yjsUpdatedAt` as `contentStamp` the moment it is imported.
+  Once the run's entries are done, the second step reads the page's Markdown
+  again, rewrites a link to an imported page as `[[Titel|Text]]`, a picture as
+  a picture of its attachment, a file alone on its line as the block of its
+  type (PDF, video, audio, else file) and one inside a sentence as a link to
+  the download; files the page never mentions follow at its end. A target
+  that was not imported keeps its words with "(nicht importiert)" in the
+  importer's language. The page is rewritten whole through
+  `POST /api/documents/:id/content` with `expectedYjsUpdatedAt` set to the
+  stamp, so an open editor receives it through the collaboration server
+  (ADR-016) and a page somebody changed since the import keeps its text
+  (`page_changed`) instead of losing their change. A replace rather than a
+  narrow write (ADR-055), because the page has not changed since it was
+  written and its blocks are exactly what the first step made.
+- **The identity rides beside the Markdown.** A title may name several pages
+  (an export imported twice, two "Notizen"), and Markdown carries no ids
+  (ADR-007). So the content route takes `pageLinkTargets`, title and page,
+  which win over the usual precedence when `[[Titel]]` is bound, and only for
+  a page of the same workspace. Two different pages of one title linked from
+  the same page both bind to the last named; that is accepted.
+- **A relation becomes a relation only when both ends are imported.** A
+  column whose every cell is a list of `Title (path)` naming pages of the
+  export is a relation. If the database most of those pages are rows of is
+  part of the import, the column is created in the second step as `RELATION`
+  (ADR-041; self-relations included) and every row with a page gets the rows
+  its cell names, found by their Notion ids. Otherwise it is text with the
+  titles. A CSV row Notion wrote no page for has no entry to find it by and
+  keeps an empty relation.
+- **The filter is a selection, applied at the start.** `excludeFileExtensions`
+  and `maxFileBytes` mark files `EXCLUDED` in the same transaction as the
+  tree selection; a page that showed one keeps its name as text.
+- **A retry does not redo the first step.** An entry whose second step failed
+  is `FAILED` with `links_failed` or `page_changed`; a retry finds the step
+  that created it in `steps` and goes straight on to the second.
+- **The run's client is minted again every minute.** A service token lives
+  five minutes, and a run that kept one client would have been refused after
+  that; stages 1 and 2 had the same limit without meeting it in a test.
