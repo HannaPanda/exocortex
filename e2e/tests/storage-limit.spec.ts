@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test';
+import { type APIRequestContext, expect, request, test } from '@playwright/test';
 
-import { createPage, requireSeedCredentials } from '../support/fixtures';
+import { createPage, requireSeedCredentials, workspaceIdFrom } from '../support/fixtures';
 import { storageStatePath } from '../support/global-setup';
 
 test.use({ storageState: storageStatePath('johanna') });
@@ -10,35 +10,104 @@ test.beforeAll(() => {
 });
 
 const MIB = 1_024 * 1_024;
+const GIB = 1_024 * MIB;
 const LIMIT_KEY = 'attachments.workspaceStorageLimitBytes';
 
 /**
- * The storage limit per workspace (issue #272, step 1c), against a running
- * deployment. The seeded accounts are no global admins, so the limit is set
- * the way a workspace owner sets one: in the workspace's own settings, under
- * the deployment's ceiling (none by default). One byte is below what the
- * workspace already holds, so every upload is past it: an ordinary upload and
- * the start of a large upload are refused with `storage_limit_reached`, and
- * the admin routes stay closed to the owner. The limit is reset in any case;
- * nothing is stored, so the page created is the only thing to clean up.
+ * An `exo_` token of a global admin, for the half of these tests only an
+ * admin can set up: the seeded accounts are deliberately no admins. Without
+ * it the admin half is skipped and the owner half still runs.
+ */
+const ADMIN_TOKEN = process.env.E2E_ADMIN_TOKEN ?? '';
+
+async function adminRequest(baseURL: string): Promise<APIRequestContext> {
+  return request.newContext({
+    baseURL,
+    extraHTTPHeaders: { authorization: `Bearer ${ADMIN_TOKEN}` },
+  });
+}
+
+/**
+ * The storage limit per workspace (issue #272, steps 1c and 1d), against a
+ * running deployment, in the seeded owner's workspace.
+ *
+ * Step 1d: a workspace's limit is an admin's alone. Its owner sees it in the
+ * workspace's settings and cannot set, change or remove it there, nor through
+ * the admin route. Step 1c: with a limit an admin set below what the
+ * workspace holds, an ordinary upload and the start of a large upload are
+ * refused with `storage_limit_reached`. Every limit set here is removed in
+ * any case; nothing is stored, so the page created is the only thing to
+ * clean up.
  */
 test.describe('storage limit per workspace', () => {
-  test('refuses an upload past the workspace limit, before anything is stored', async ({
+  test("refuses the owner setting or removing the workspace's limit (1d)", async ({
     page,
     baseURL,
   }) => {
     const headers = { origin: baseURL as string };
     await page.goto('/arbeitsbereich');
     await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
-    const workspaceId = /\/arbeitsbereich\/([a-z0-9]+)/.exec(page.url())?.[1] ?? '';
-    const documentId = await createPage(page, `Speichergrenze ${Date.now().toString(36)}`);
+    const workspaceId = workspaceIdFrom(page);
     const settingsPath = `/api/workspaces/${workspaceId}/settings`;
 
+    const before = (await (await page.request.get(settingsPath)).json()) as {
+      editableKeys: string[];
+      adminHeldKeys: string[];
+    };
+    expect(before.adminHeldKeys).toContain(LIMIT_KEY);
+    expect(before.editableKeys).not.toContain(LIMIT_KEY);
+
+    for (const data of [{ [LIMIT_KEY]: 1 }, { [LIMIT_KEY]: 0 }, { reset: [LIMIT_KEY] }]) {
+      const refused = await page.request.patch(settingsPath, { headers, data });
+      expect(refused.status()).toBe(403);
+      expect(((await refused.json()) as { code: string }).code).toBe('setting_admin_only');
+    }
+    // The admin route, which `exo_storage_limit_set` calls, is closed too.
+    const admin = await page.request.patch('/api/admin/storage/limit', {
+      headers,
+      data: { workspaceId, limitBytes: null },
+    });
+    expect(admin.status()).toBe(403);
+
+    // In the browser the row is shown and cannot be changed.
+    await page.goto(`/arbeitsbereich/${workspaceId}?einstellungen=overrides`);
+    const row = page.getByTestId(`setting-row-${LIMIT_KEY}`);
+    await expect(row).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('fieldset', { has: row })).toBeDisabled();
+    await expect(page.getByTestId(`workspace-setting-status-${LIMIT_KEY}`)).toBeVisible();
+  });
+
+  test('refuses an upload past a limit an admin set, and the owner cannot lift it', async ({
+    page,
+    baseURL,
+  }) => {
+    test.skip(ADMIN_TOKEN === '', 'needs E2E_ADMIN_TOKEN, an exo_ token of a global admin');
+    const headers = { origin: baseURL as string };
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    const workspaceId = workspaceIdFrom(page);
+    const documentId = await createPage(page, `Speichergrenze ${Date.now().toString(36)}`);
+    const settingsPath = `/api/workspaces/${workspaceId}/settings`;
+    const admin = await adminRequest(baseURL as string);
+
     try {
-      const set = await page.request.patch(settingsPath, { headers, data: { [LIMIT_KEY]: 1 } });
+      const set = await admin.patch('/api/admin/storage/limit', {
+        data: { workspaceId, limitBytes: 1 },
+      });
       expect(set.ok()).toBe(true);
-      const resolved = (await set.json()) as { settings: Record<string, unknown> };
-      expect(resolved.settings[LIMIT_KEY]).toBe(1);
+
+      const seen = (await (await page.request.get(settingsPath)).json()) as {
+        settings: Record<string, unknown>;
+        overriddenKeys: string[];
+      };
+      expect(seen.settings[LIMIT_KEY]).toBe(1);
+      expect(seen.overriddenKeys).toContain(LIMIT_KEY);
+
+      // Neither removing nor raising it is the owner's.
+      for (const data of [{ reset: [LIMIT_KEY] }, { [LIMIT_KEY]: GIB }]) {
+        const refused = await page.request.patch(settingsPath, { headers, data });
+        expect(refused.status()).toBe(403);
+      }
 
       const body = Buffer.alloc(MIB, 0x20);
       body.write('%PDF-1.4\n', 0);
@@ -70,21 +139,17 @@ test.describe('storage limit per workspace', () => {
       });
       expect(large.status()).toBe(409);
       expect(((await large.json()) as { code: string }).code).toBe('storage_limit_reached');
-
-      // Setting a limit for others is the global admins' alone.
-      const admin = await page.request.patch('/api/admin/storage/limit', {
-        headers,
-        data: { workspaceId, limitBytes: null },
-      });
-      expect(admin.status()).toBe(403);
     } finally {
-      await page.request.patch(settingsPath, { headers, data: { reset: [LIMIT_KEY] } });
+      await admin.patch('/api/admin/storage/limit', { data: { workspaceId, limitBytes: null } });
+      await admin.dispose();
       await page.request.post(`/api/documents/${documentId}/archive`, { headers });
       await page.request.delete(`/api/documents/${documentId}`, { headers });
     }
 
-    const after = await page.request.get(settingsPath);
-    const settings = (await after.json()) as { settings: Record<string, unknown> };
-    expect(settings.settings[LIMIT_KEY]).toBe(0);
+    const after = (await (await page.request.get(settingsPath)).json()) as {
+      settings: Record<string, unknown>;
+      overriddenKeys: string[];
+    };
+    expect(after.overriddenKeys).not.toContain(LIMIT_KEY);
   });
 });
