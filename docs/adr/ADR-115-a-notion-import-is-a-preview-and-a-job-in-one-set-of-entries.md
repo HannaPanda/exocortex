@@ -74,9 +74,9 @@ does.
 - Links into the export and pictures of the export keep their words but lose
   their targets in stage 1; pointing them at the new pages and files is
   stage 3, which will need a second step per entry after every page exists.
-- An entry interrupted between "page created" and "entry recorded" can be
-  created twice on the redelivered run. Stage 4 closes that window
-  (idempotent page creation per entry).
+- An entry interrupted between "page created" and "entry recorded" could be
+  created twice on the redelivered run. Stage 4 closes that window with a
+  claim per entry (see below).
 - Pacing makes a 60,000-page import take hours. A dedicated path that does not
   go through the shared rate limit is a later decision, not a hidden one.
 
@@ -164,3 +164,58 @@ counted.
 - **The run's client is minted again every minute.** A service token lives
   five minutes, and a run that kept one client would have been refused after
   that; stages 1 and 2 had the same limit without meeting it in a test.
+
+## Stage 4: large exports (2026-12-11)
+
+Still no new table: an import gains `additionalParts`, an entry `claimedAt`.
+
+- **Several ZIP files are one export.** Notion splits a large export into
+  `…-Part-1.zip`, `…-Part-2.zip` and on, each holding some of the same tree.
+  An import is created from all of them (`additionalAttachmentIds` beside the
+  first `attachmentId`; the browser takes them in one file choice, in name
+  order) and the worker merges their directories into one file list, each
+  file remembering the archive it lies in; a path in two parts is taken from
+  the first. The further parts are plain ids in a JSON column rather than
+  relations: a deleted part ends the import as `source_missing`, the way a
+  deleted first part always did, and the row stays one read.
+- **A ZIP in the ZIP is opened where it lies, and only a part is opened.** A
+  `.zip` at the top of an archive, or in its `Export-<uuid>` wrapper, is a part;
+  one inside a directory carrying a Notion id is a file somebody attached in
+  Notion, and is imported as a file. A stored inner archive (method 0, how a
+  ZIP usually goes into a ZIP) is a byte range of the outer one and is read by
+  ranges like any other. A compressed one cannot be read without inflating it
+  from its start, so it is opened only up to 16 MiB in memory (64 MiB for all
+  together); a larger one, an encrypted one or a broken one stays an `ARCHIVE`
+  entry with its reason (`archive_compressed`, `entry_unsupported_compression`,
+  `archive_unreadable`), shown in the preview and skipped, never imported. The
+  remedy for `archive_compressed` is to unpack it on a computer and upload the
+  inner ZIP as one more part. Nothing is ever written to a disk.
+- **A claim closes the window between "created" and "recorded".** Before the
+  first step of an entry, a run writes `claimedAt`. A run that finds an entry
+  claimed by an earlier run but without its page looks, before creating
+  anything, for what that run made: a page (or collection, or row page) the
+  importer created under the same parent with the same title since the claim,
+  or an attachment of the same name on the same page, that no entry of the
+  import records. Rows without a page of their own, which a database entry
+  creates in one go, are counted the same way and each title already there is
+  not created again; the import's own page is found under the target since
+  the import first started. The worker reads this from the database and still
+  writes only through the API. We chose this over an idempotency key on the
+  create routes because it needs no new column on `document` or `attachment`,
+  no change to four write routes, and costs nothing on the ordinary path: an
+  entry claimed in the same run has nothing to find. Its limit is honest: a
+  page the importer creates by hand under the same parent, with the same
+  title, inside the crash window, would be taken for the lost one. A crash in
+  the middle of a large file's upload leaves no attachment, only an
+  unfinished upload the daily sweep aborts (ADR-113).
+- **The storage limit refuses the start, not the files one by one.** The
+  limit of #272 (step 1c) refuses an upload before anything is stored. Starting
+  an import is refused the same way, with `storage_limit_reached` and the
+  limit, the bytes in use and the bytes the chosen files need, when those files
+  do not fit; the selection rolls back with it, so the person leaves more out
+  and starts again. A refusal at the start costs nothing; a refusal halfway
+  leaves half an import. The check is the limit's own: no reservation, so two
+  imports started at the same moment may both pass, and each file is still
+  checked when it is stored.
+- **Pace.** The worker still creates pages through the API at 400 ms per
+  write. A dedicated path stays a later decision.

@@ -1178,7 +1178,13 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   continue rather than repeat. A later stage adds kinds, not tables: a
   database (stage 2) is a `COLLECTION` whose column types are read from the
   CSV's values and only where they leave no doubt, its rows matched to their
-  pages by title and values, resumable through ids recorded early.
+  pages by title and values, resumable through ids recorded early. Stage 4:
+  several ZIP files are one export (`additionalParts`), a ZIP at the top of a
+  part is opened in place (stored by range, compressed only up to 16 MiB in
+  memory, otherwise an `ARCHIVE` entry with its reason), an entry is claimed
+  (`claimedAt`) before anything is created and a later run adopts what the
+  importer made since the claim instead of creating it twice, and the start
+  is refused with `storage_limit_reached` when the chosen files do not fit.
   Full list: `docs/adr/`.
 
 ## How to extend the system

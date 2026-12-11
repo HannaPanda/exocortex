@@ -154,8 +154,11 @@ architecture decision behind it, so the details are one search away.
   text. Files and pictures become attachments of their page, shown where
   Notion showed them and read by the throttled text extraction; links between
   imported pages point at the new pages, and a relation between two imported
-  databases becomes a relation. Files can be left out by type or size.
-  Multi-part exports are the next stage
+  databases becomes a relation. Files can be left out by type or size. An
+  export Notion split into several ZIP files is read as one, a ZIP inside the
+  ZIP is opened where it lies, the workspace's storage limit is checked
+  against the chosen files before the start, and a run that dies with the
+  worker resumes without creating a page twice
 - attachments in S3-compatible storage (MinIO locally; the deployment keeps
   them in an external bucket at Hetzner since issue #272, with the local MinIO
   as the way back and every backup snapshot mirroring the bucket; the

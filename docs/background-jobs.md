@@ -408,7 +408,13 @@ record and central directory by byte ranges from the storage
 64 MiB), builds the export's tree from the file names alone
 (`apps/worker/src/notion-import/notion-export.ts`) and writes one
 `notion_import_entry` per page, database, folder, file and inner archive with
-sizes and counts per subtree; the import becomes `READY`. `run` walks the
+sizes and counts per subtree; the import becomes `READY`. An import may have
+several ZIP files (`additionalParts`, Notion's `…-Part-N.zip`): their
+directories are merged into one file list, and a ZIP at the top of a part (not
+inside a page's directory) is opened in place, a stored one as a byte range of
+the outer archive, a compressed one only up to 16 MiB in memory; one that
+stays closed is an `ARCHIVE` entry with its reason
+(`apps/worker/src/notion-import/export-parts.ts`, stage 4). `run` walks the
 entries the API left `PENDING`, parents first, reads each page's Markdown with
 one range request, rewrites links into the export to their words, and creates
 the page through `POST /api/workspaces/:id/import/markdown` (an empty one or a
@@ -445,7 +451,11 @@ A failing page is marked `FAILED` with its reason and the run goes on; a
 missing export, an unreadable archive or three refusals in a row end the
 import as `FAILED`. A cancel is read every two seconds. A run that dies with
 the worker comes back as a stalled job and goes on: every finished entry says
-so, and nothing finished is redone.
+so, and nothing finished is redone. An entry is claimed (`claimedAt`) before
+anything is created for it, and a later run that finds a claim without a page
+adopts what the importer created under the same parent with the same title
+since the claim (`apps/worker/src/notion-import/claims.ts`), so the window
+between "created" and "recorded" creates nothing twice.
 
 ### `database-ai-fill`: a column filled by its AI instruction
 
