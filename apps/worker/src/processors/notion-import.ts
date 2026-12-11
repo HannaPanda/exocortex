@@ -13,6 +13,15 @@ import { type JobContext } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
 import {
+  createCollection,
+  createRowsWithoutPages,
+  type DatabaseContext,
+  type DatabaseImportIo,
+  fullTablePath,
+  importRow,
+  loadDatabase,
+} from '../notion-import/database-import';
+import {
   buildExportTree,
   type ExportNode,
   leadingHeading,
@@ -40,6 +49,8 @@ export interface NotionImportDependencies {
 const MAX_DIRECTORY_BYTES = 64 * 1024 * 1024;
 /** What one page may inflate to; the Markdown import takes two million characters. */
 const MAX_PAGE_BYTES = 6 * 1024 * 1024;
+/** What a database's CSV may inflate to; it is parsed in memory as a whole. */
+const MAX_TABLE_BYTES = 32 * 1024 * 1024;
 const MAX_MARKDOWN_CHARS = 2_000_000;
 const INSERT_BATCH = 1_000;
 /**
@@ -354,6 +365,47 @@ async function run(
     return rootId;
   };
 
+  /** Keeps a page's id on its entry the moment it exists, before the entry is done. */
+  const recordPage = async (entryId: string, documentId: string): Promise<void> => {
+    documentOf.set(entryId, documentId);
+    await prisma.notionImportEntry.update({ where: { id: entryId }, data: { documentId } });
+  };
+  const entryById = new Map(entries.map((entry) => [entry.id, entry]));
+  const { importDatabase, importDatabaseRow } = databaseSteps({
+    io: {
+      api,
+      write,
+      workspaceId: current.workspaceId,
+      readText: (path) => readArchiveText(source, byPath.get(path)),
+    },
+    entries,
+    hasPath: (path) => byPath.has(path),
+    documentOf,
+    placeUnder,
+    recordPage,
+  });
+
+  /** Which step an entry takes: a database, one of its rows, or a page or folder. */
+  const importAny = async (entry: RunEntry): Promise<{ documentId: string; step: string }> => {
+    const parent = entry.parentId === null ? undefined : entryById.get(entry.parentId);
+    if (entry.kind === 'DATABASE') {
+      return { documentId: await importDatabase(entry), step: 'database' };
+    }
+    if (entry.kind === 'PAGE' && parent?.kind === 'DATABASE') {
+      return { documentId: await importDatabaseRow(entry, parent), step: 'row' };
+    }
+    const documentId = await importEntry({
+      entry,
+      parentId: placeUnder(entry),
+      workspaceId: current.workspaceId,
+      api,
+      write,
+      source,
+      zipEntry: byPath.get(entry.path),
+    });
+    return { documentId, step: 'page' };
+  };
+
   let lastCancelCheck = Date.now();
   let refusals = 0;
   for (const entry of entries) {
@@ -376,15 +428,7 @@ async function run(
     }
 
     try {
-      const documentId = await importEntry({
-        entry,
-        parentId: placeUnder(entry),
-        workspaceId: current.workspaceId,
-        api,
-        write,
-        source,
-        zipEntry: byPath.get(entry.path),
-      });
+      const { documentId, step } = await importAny(entry);
       documentOf.set(entry.id, documentId);
       refusals = 0;
       await prisma.$transaction([
@@ -393,7 +437,7 @@ async function run(
           data: {
             status: 'IMPORTED',
             documentId,
-            steps: { push: 'page' },
+            steps: { push: step },
             errorCode: null,
             errorDetail: null,
           },
@@ -431,6 +475,79 @@ async function run(
   logger.info('Notion import finished');
 }
 
+/** A file of the archive as text: a CSV as it is, a page made fit for the Markdown import. */
+async function readArchiveText(
+  source: ZipSource,
+  zipEntry: ZipEntry | undefined,
+): Promise<string | null> {
+  if (zipEntry === undefined) return null;
+  const csv = zipEntry.name.toLowerCase().endsWith('.csv');
+  const bytes = await readZipEntry(source, zipEntry, {
+    maxBytes: csv ? MAX_TABLE_BYTES : MAX_PAGE_BYTES,
+  });
+  return csv ? bytes.toString('utf8') : normalizeNotionMarkdown(bytes.toString('utf8'));
+}
+
+/**
+ * The two steps of a database (issue #390, stage 2), over the run's state.
+ * A database's context (its table, columns and which row each page is) is
+ * built once per run, by whichever comes first: the database itself, or one
+ * of its rows that a retry reopened.
+ */
+function databaseSteps(input: {
+  io: DatabaseImportIo;
+  entries: readonly RunEntry[];
+  hasPath: (path: string) => boolean;
+  documentOf: ReadonlyMap<string, string | null>;
+  placeUnder: (entry: RunEntry) => string;
+  recordPage: (entryId: string, documentId: string) => Promise<void>;
+}) {
+  const { io, documentOf } = input;
+  const contexts = new Map<string, DatabaseContext>();
+  const contextOf = async (database: RunEntry, collectionId: string): Promise<DatabaseContext> => {
+    const known = contexts.get(database.id);
+    if (known !== undefined) return known;
+    const context = await loadDatabase(io, {
+      tablePath: fullTablePath(database.path, input.hasPath),
+      collectionId,
+      rowPages: input.entries.filter(
+        (entry) => entry.parentId === database.id && entry.kind === 'PAGE',
+      ),
+    });
+    contexts.set(database.id, context);
+    return context;
+  };
+
+  /** The collection, its columns, and the rows Notion wrote no page for. */
+  const importDatabase = async (entry: RunEntry): Promise<string> => {
+    let collectionId = documentOf.get(entry.id) ?? null;
+    if (collectionId === null) {
+      collectionId = await createCollection(io, entry.title, input.placeUnder(entry));
+      await input.recordPage(entry.id, collectionId);
+    }
+    await createRowsWithoutPages(io, await contextOf(entry, collectionId));
+    return collectionId;
+  };
+
+  /** A row's page under the collection, with the CSV's values. */
+  const importDatabaseRow = async (entry: RunEntry, database: RunEntry): Promise<string> => {
+    const collectionId = documentOf.get(database.id) ?? null;
+    if (collectionId === null) throw new DatabaseMissing();
+    const context = await contextOf(database, collectionId);
+    const markdown = await io.readText(entry.path);
+    if (markdown === null) throw new EntryMissing();
+    if (markdown.length > MAX_MARKDOWN_CHARS) throw new EntryTooLarge();
+    return importRow(io, context, {
+      entry,
+      existingDocumentId: documentOf.get(entry.id) ?? null,
+      markdown,
+      recordPage: (documentId) => input.recordPage(entry.id, documentId),
+    });
+  };
+
+  return { importDatabase, importDatabaseRow };
+}
+
 function describeFailure(error: unknown): { code: NotionImportErrorCode; detail: string | null } {
   if (error instanceof ZipError) {
     if (error.code === 'unsupported_compression') {
@@ -440,6 +557,7 @@ function describeFailure(error: unknown): { code: NotionImportErrorCode; detail:
     return { code: 'entry_unreadable', detail: error.message };
   }
   if (error instanceof EntryTooLarge) return { code: 'entry_too_large', detail: null };
+  if (error instanceof DatabaseMissing) return { code: 'database_failed', detail: null };
   if (error instanceof EntryMissing)
     return { code: 'entry_unreadable', detail: 'not in the archive' };
   if (error instanceof ExocortexApiError) {
@@ -454,6 +572,7 @@ function describeFailure(error: unknown): { code: NotionImportErrorCode; detail:
 
 class EntryTooLarge extends Error {}
 class EntryMissing extends Error {}
+class DatabaseMissing extends Error {}
 
 async function importEntry(input: {
   entry: RunEntry;

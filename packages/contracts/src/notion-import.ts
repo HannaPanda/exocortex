@@ -48,13 +48,15 @@ export const notionImportEntryKindSchema = z.enum([
 export type NotionImportEntryKind = z.infer<typeof notionImportEntryKindSchema>;
 
 /**
- * The kinds this version brings across. Databases, files and inner archives
- * are shown and counted in the preview, and skipped with
- * `not_supported_yet` when the import runs (issue #390, stages 2 to 4).
+ * The kinds this version brings across: pages, folders and, since stage 2,
+ * databases with their rows. Files and inner archives are shown and counted
+ * in the preview, and skipped with `not_supported_yet` when the import runs
+ * (issue #390, stages 3 and 4).
  */
 export const NOTION_IMPORTABLE_KINDS = [
   'PAGE',
   'FOLDER',
+  'DATABASE',
 ] as const satisfies readonly NotionImportEntryKind[];
 
 export const notionImportEntryStatusSchema = z.enum([
@@ -89,7 +91,9 @@ export const notionImportErrorCodeSchema = z.enum([
   'entry_too_large',
   /** One entry: the API refused the page; `errorDetail` says how. */
   'entry_rejected',
-  /** One entry: a database, a file or an inner archive (later stages of #390). */
+  /** One entry: a database row whose database could not be created. */
+  'database_failed',
+  /** One entry: a file or an inner archive (later stages of #390). */
   'not_supported_yet',
   /** One entry: something unexpected; `errorDetail` holds the message. */
   'internal',
