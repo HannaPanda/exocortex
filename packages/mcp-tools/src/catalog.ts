@@ -30,6 +30,7 @@ import { LINK_TOOLS } from './tools/links.js';
 import { MEMORY_TOOLS } from './tools/memory.js';
 import { MEMORY_FACT_TOOLS } from './tools/memory-facts.js';
 import { NOTIFICATION_TOOLS } from './tools/notifications.js';
+import { NOTION_IMPORT_TOOLS } from './tools/notion-import.js';
 import { OPS_NOTICE_TOOLS } from './tools/ops-notices.js';
 import { OVERVIEW_TOOLS } from './tools/overviews.js';
 import { PAGE_HISTORY_TOOLS } from './tools/page-history.js';
@@ -96,6 +97,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...DATABASE_REMINDER_TOOLS,
   ...ATTACHMENT_TOOLS,
   ...LARGE_UPLOAD_TOOLS,
+  ...NOTION_IMPORT_TOOLS,
   ...RULES_TOOLS,
   ...AI_RUN_TOOLS,
   aiRunInspectTool,

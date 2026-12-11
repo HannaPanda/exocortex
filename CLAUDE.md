@@ -1167,6 +1167,15 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   forced read and the screening go to the front. Docling runs with a quarter
   CPU weight and four cores at most. Progress is `textExtraction` on the
   workspace overview, counted from the rows; a queued file is not stalled.
+- ADR-115: a Notion import is a preview and a job in one set of entries. The
+  export is an ordinary attachment, read by byte ranges from the storage
+  (`readObjectRange`, ZIP64) and never unpacked; `notion_import_entry` holds
+  one row per page, database, folder, file and inner archive with subtree
+  sizes, and the same row records whether it was chosen and how far it got.
+  The API decides and enqueues; the worker creates each page through the
+  ordinary Markdown import as the importer, paced under the rate limit. A
+  run takes only `PENDING` entries, so cancel, retry and a restarted worker
+  continue rather than repeat. A later stage adds kinds, not tables.
   Full list: `docs/adr/`.
 
 ## How to extend the system

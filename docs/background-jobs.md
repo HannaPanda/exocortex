@@ -29,6 +29,7 @@ BullMQ 6 on Redis. Expensive work never happens inside an API request handler.
 | `search-answer`            | `POST /api/workspaces/:id/search/answer` (the search area's "KI-Kurzantwort" switch, `exo_search_answer`), which waits for the answer                                                    | `createSearchAnswerProcessor`           | real (one short model call without tools on the searched workspace's key; one attempt, writes one `ai_run` of kind SUGGESTION and returns the answer; issue #298)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `image-generation`         | `POST /api/ai/images` (`exo_image_generate`: the chat's assistant drawing into its chat, an agent drawing onto a page), which waits for the answer                                       | `createImageGenerationProcessor`        | real (one image model call on the key a cover would use; one attempt, uploads the picture through the API as the asker, writes one `ai_run` of kind IMAGE and returns its attachment id; issue #350, ADR-106)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `database-ai-fill`         | `POST /api/documents/:id/ai-fills` and `POST /api/ai-fills/:id/retry` (`exo_database_ai_fill_start`, `exo_database_ai_fill_retry`); the outbox dispatcher for a column that fills itself | `createDatabaseAiFillProcessor`         | real (one batch of an AI column, an `ai_run` of kind FILL on the workspace key; one model call per cell, every answer handed back to the API; one attempt, the batch settles its own cells; ADR-099)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `notion-import`            | `POST /api/workspaces/:id/notion-imports` (`analyze`), `POST /api/notion-imports/:id/start` and `/retry` (`run`); the matching `exo_notion_import_*` tools                               | `createNotionImportProcessor`           | real (a Notion export read by byte ranges from the storage; `analyze` writes the preview entries, `run` creates the chosen pages through the API as the importer; one attempt, a stalled run continues where its entries stopped; ADR-115)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 Queue names and payload schemas live in `packages/contracts/src/jobs.ts`, so
 producers and consumers cannot drift apart.
@@ -391,6 +392,35 @@ It uploads the result as the asker: onto the page through
 call is one `ai_run` of kind IMAGE through `createImageRunRecorder`. It
 returns an `ImageGenerationResult` (the attachment id, or the cover's error
 codes) and never throws.
+
+### `notion-import`: a Notion export, read where it lies
+
+`notionImportJobSchema` is `{ correlationId, kind, importId }` (issue #390,
+ADR-115). `analyze` is queued when an import is created from an uploaded ZIP
+(and by a retry of one that failed before its preview); `run` by
+`POST /api/notion-imports/:id/start` and by a retry. Only the id travels: the
+row and its entries say what to do.
+
+`createNotionImportProcessor` (`apps/worker/src/processors/notion-import.ts`,
+concurrency 1, one attempt) never unpacks the archive. `analyze` reads its end
+record and central directory by byte ranges from the storage
+(`ObjectStorage.readObjectRange`, ZIP64 included, the directory held up to
+64 MiB), builds the export's tree from the file names alone
+(`apps/worker/src/notion-import/notion-export.ts`) and writes one
+`notion_import_entry` per page, database, folder, file and inner archive with
+sizes and counts per subtree; the import becomes `READY`. `run` walks the
+entries the API left `PENDING`, parents first, reads each page's Markdown with
+one range request, rewrites links into the export to their words, and creates
+the page through `POST /api/workspaces/:id/import/markdown` (an empty one or a
+folder through `POST .../documents`) as the person who started the import,
+under the nearest ancestor that became a page, else under the import's own
+page, which it creates first. Writes are spaced 400 ms apart and wait out a
+429, because the API's rate limit is shared with every AI run on loopback.
+A failing page is marked `FAILED` with its reason and the run goes on; a
+missing export, an unreadable archive or three refusals in a row end the
+import as `FAILED`. A cancel is read every two seconds. A run that dies with
+the worker comes back as a stalled job and goes on: every finished entry says
+so, and nothing finished is redone.
 
 ### `database-ai-fill`: a column filled by its AI instruction
 

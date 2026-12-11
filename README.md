@@ -144,6 +144,12 @@ architecture decision behind it, so the details are one search away.
 - deterministic Markdown export and import (frontmatter, task lists, tables,
   wiki links, callouts, stable block ids), with the choice of exporting a
   transclusion as the reference or as the text it shows
+- a Notion import (issue #390, ADR-115): an uploaded "Markdown & CSV" export
+  is read by byte ranges from the storage, never unpacked, shown as a tree
+  with sizes and counts to choose from, and its pages arrive with title, text,
+  formatting and hierarchy below a new page, as a background job with
+  progress, an error list, cancel and retry. Databases, files, links between
+  the pages and multi-part exports are the next stages
 - attachments in S3-compatible storage (MinIO locally; the deployment keeps
   them in an external bucket at Hetzner since issue #272, with the local MinIO
   as the way back and every backup snapshot mirroring the bucket; the
@@ -649,9 +655,6 @@ Deliberately absent, while the architecture leaves room for each:
 - stdio MCP servers, OAuth-only MCP servers and servers on a private address.
   The built-in AI reaches only public `https` servers with no credential, a
   bearer token or a named header (ADR-086, issue #196)
-- uploads above 25 MB. A file still passes through the API's memory; direct
-  multipart uploads into the bucket and an incremental backup of the objects are
-  the next steps of issue #272
 - horizontal scaling beyond one host. The Redis event bus is the boundary that
   makes it possible, and nothing has been run against a second instance
 
