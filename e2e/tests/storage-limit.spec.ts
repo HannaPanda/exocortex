@@ -21,8 +21,11 @@ const LIMIT_KEY = 'attachments.workspaceStorageLimitBytes';
 const ADMIN_TOKEN = process.env.E2E_ADMIN_TOKEN ?? '';
 
 async function adminRequest(baseURL: string): Promise<APIRequestContext> {
+  // Without cookies of its own: inside a test the context inherits the
+  // project's storage state, and the owner's session would win over the token.
   return request.newContext({
     baseURL,
+    storageState: { cookies: [], origins: [] },
     extraHTTPHeaders: { authorization: `Bearer ${ADMIN_TOKEN}` },
   });
 }
@@ -33,8 +36,8 @@ async function adminRequest(baseURL: string): Promise<APIRequestContext> {
  *
  * Step 1d: a workspace's limit is an admin's alone. Its owner sees it in the
  * workspace's settings and cannot set, change or remove it there, nor through
- * the admin route. Step 1c: with a limit an admin set below what the
- * workspace holds, an ordinary upload and the start of a large upload are
+ * the admin route. Step 1c: with a limit an admin set (1 MiB, the
+ * smallest the route takes) and a file twice that, an ordinary upload and the start of a large upload are
  * refused with `storage_limit_reached`. Every limit set here is removed in
  * any case; nothing is stored, so the page created is the only thing to
  * clean up.
@@ -73,7 +76,7 @@ test.describe('storage limit per workspace', () => {
     await page.goto(`/arbeitsbereich/${workspaceId}?einstellungen=overrides`);
     const row = page.getByTestId(`setting-row-${LIMIT_KEY}`);
     await expect(row).toBeVisible({ timeout: 30_000 });
-    await expect(page.locator('fieldset', { has: row })).toBeDisabled();
+    await expect(page.locator('fieldset', { has: row }).last()).toBeDisabled();
     await expect(page.getByTestId(`workspace-setting-status-${LIMIT_KEY}`)).toBeVisible();
   });
 
@@ -92,15 +95,15 @@ test.describe('storage limit per workspace', () => {
 
     try {
       const set = await admin.patch('/api/admin/storage/limit', {
-        data: { workspaceId, limitBytes: 1 },
+        data: { workspaceId, limitBytes: MIB },
       });
-      expect(set.ok()).toBe(true);
+      expect(set.status(), await set.text()).toBe(200);
 
       const seen = (await (await page.request.get(settingsPath)).json()) as {
         settings: Record<string, unknown>;
         overriddenKeys: string[];
       };
-      expect(seen.settings[LIMIT_KEY]).toBe(1);
+      expect(seen.settings[LIMIT_KEY]).toBe(MIB);
       expect(seen.overriddenKeys).toContain(LIMIT_KEY);
 
       // Neither removing nor raising it is the owner's.
@@ -109,7 +112,8 @@ test.describe('storage limit per workspace', () => {
         expect(refused.status()).toBe(403);
       }
 
-      const body = Buffer.alloc(MIB, 0x20);
+      // Twice the limit, so the refusal does not depend on what is stored.
+      const body = Buffer.alloc(2 * MIB, 0x20);
       body.write('%PDF-1.4\n', 0);
       const upload = await page.request.post(`/api/workspaces/${workspaceId}/attachments`, {
         headers,
@@ -124,7 +128,7 @@ test.describe('storage limit per workspace', () => {
         details: { limitBytes: number; usedBytes: number; requestedBytes: number };
       };
       expect(refusal.code).toBe('storage_limit_reached');
-      expect(refusal.details).toMatchObject({ limitBytes: 1, requestedBytes: body.byteLength });
+      expect(refusal.details).toMatchObject({ limitBytes: MIB, requestedBytes: body.byteLength });
       expect(refusal.details.usedBytes).toBeGreaterThanOrEqual(0);
 
       const large = await page.request.post(`/api/workspaces/${workspaceId}/large-uploads`, {
