@@ -139,9 +139,10 @@ test.describe('PDF search hit', () => {
   });
 
   test('opens at the page on a phone as well, and not without one', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
     const marker = `birnenmus${Date.now().toString(36)}`;
+    // Made at desktop width, where the page tree offers a new page; read as a phone.
     await pageWithPdf(page, marker);
+    await page.setViewportSize({ width: 390, height: 844 });
     const pagePath = new URL(page.url()).pathname;
     const attachmentId = await page
       .locator('.exocortex-media-pdf a[href^="/api/attachments/"]')
