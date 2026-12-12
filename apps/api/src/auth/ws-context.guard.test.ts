@@ -37,6 +37,12 @@ function wsContext(): ExecutionContext {
 const demandsAdmin = { getAllAndOverride: () => true } as unknown as Reflector;
 /** Says no handler is `@Public()`, so the context check is what decides. */
 const demandsSession = { getAllAndOverride: () => undefined } as unknown as Reflector;
+/** Fails the test if the guard looks for a handler's request class at all. */
+const refusingReflector = {
+  get: (): never => {
+    throw new Error('TokenScopeGuard read a handler for a WebSocket message');
+  },
+} as unknown as Reflector;
 const refusingAuth = {
   verifySession: (): never => {
     throw new Error('SessionGuard verified a WebSocket message');
@@ -50,7 +56,9 @@ const refusingAccess = {
 
 describe('global guards on a WebSocket message', () => {
   it('TokenScopeGuard passes it through without reading the request', async () => {
-    await expect(new TokenScopeGuard().canActivate(wsContext())).resolves.toBe(true);
+    await expect(new TokenScopeGuard(refusingReflector).canActivate(wsContext())).resolves.toBe(
+      true,
+    );
   });
 
   it('SessionGuard passes a non-public handler through without verifying anything', async () => {

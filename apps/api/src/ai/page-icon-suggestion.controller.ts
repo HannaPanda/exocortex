@@ -7,6 +7,7 @@ import {
   pageIconSuggestionResponseSchema,
 } from '@exocortex/contracts';
 
+import { CountsAsWrite } from '../auth/request-class.decorator';
 import { CurrentSession } from '../auth/session.guard';
 import { currentCorrelationId } from '../common/correlation';
 import { openApiResponseSchema } from '../common/zod';
@@ -25,6 +26,7 @@ export class PageIconSuggestionController {
 
   /** Waits for the model's answer and stores nothing on the page. */
   @Post(':documentId/icon/suggestions')
+  @CountsAsWrite('A paid model call on the workspace key, recorded as an AI run.')
   @ApiCreatedResponse({ schema: openApiResponseSchema(pageIconSuggestionResponseSchema) })
   async suggest(
     @CurrentSession() session: VerifiedSession,

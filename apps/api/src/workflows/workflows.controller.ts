@@ -41,6 +41,7 @@ import {
   workflowVersionResponseSchema,
 } from '@exocortex/contracts';
 
+import { ReadsOnly } from '../auth/request-class.decorator';
 import { type AuthenticatedRequest, CurrentSession } from '../auth/session.guard';
 import { currentCorrelationId } from '../common/correlation';
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
@@ -133,6 +134,7 @@ export class WorkflowsController {
   }
 
   @Post('workflows/:workflowId/validate')
+  @ReadsOnly()
   @ApiBody({ schema: openApiSchema(validateWorkflowRequestSchema) })
   @ApiOkResponse({ schema: openApiResponseSchema(workflowValidationResponseSchema) })
   async validate(

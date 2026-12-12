@@ -93,6 +93,7 @@ import {
   updateDocumentResponseSchema,
 } from '@exocortex/contracts';
 
+import { ReadsOnly } from '../auth/request-class.decorator';
 import { CurrentSession } from '../auth/session.guard';
 import { currentCorrelationId } from '../common/correlation';
 import { API_ENV } from '../common/logger.provider';
@@ -177,6 +178,7 @@ export class WorkspaceDocumentsController {
 
   /** What deleting this selection would take with it, before it is confirmed. */
   @Post('trash/deletion-preview')
+  @ReadsOnly()
   @ApiOkResponse({ schema: openApiResponseSchema(documentDeletionPreviewsResponseSchema) })
   async trashDeletionPreview(
     @CurrentSession() session: VerifiedSession,
@@ -217,6 +219,7 @@ export class WorkspaceDocumentsController {
    * an identifier; nothing is written. See `DocumentPlacementService`.
    */
   @Post('documents/suggest-parent')
+  @ReadsOnly()
   @ApiBody({ schema: openApiSchema(suggestParentRequestSchema) })
   @ApiOkResponse({ schema: openApiResponseSchema(suggestParentResponseSchema) })
   async suggestParent(

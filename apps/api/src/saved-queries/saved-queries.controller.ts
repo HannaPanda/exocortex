@@ -23,6 +23,7 @@ import {
   updateSavedQueryRequestSchema,
 } from '@exocortex/contracts';
 
+import { ReadsOnly } from '../auth/request-class.decorator';
 import { CurrentSession } from '../auth/session.guard';
 import { currentCorrelationId } from '../common/correlation';
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
@@ -71,6 +72,7 @@ export class SavedQueriesController {
   }
 
   @Post('workspaces/:workspaceId/saved-queries/preview')
+  @ReadsOnly()
   @ApiBody({ schema: openApiSchema(previewSavedQueryRequestSchema) })
   @ApiOkResponse({ schema: openApiResponseSchema(savedQueryResultsResponseSchema) })
   async preview(

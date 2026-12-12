@@ -27,6 +27,7 @@ import {
   updateDatabaseRowValuesRequestSchema,
 } from '@exocortex/contracts';
 
+import { ReadsOnly } from '../auth/request-class.decorator';
 import { CurrentSession } from '../auth/session.guard';
 import { currentCorrelationId } from '../common/correlation';
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
@@ -49,6 +50,7 @@ export class DatabaseRowsController {
   ) {}
 
   @Post(':documentId/rows/query')
+  @ReadsOnly()
   @ApiBody({ schema: openApiSchema(queryDatabaseRowsRequestSchema) })
   @ApiOkResponse({ schema: openApiResponseSchema(queryDatabaseRowsResponseSchema) })
   async query(

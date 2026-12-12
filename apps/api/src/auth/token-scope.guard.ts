@@ -5,9 +5,11 @@ import {
   Injectable,
   Optional,
 } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 
 import {
   autonomousWriteTarget,
+  type DeclaredRequestClass,
   isAutonomousResearchRoute,
   requestClassFor,
   requiredScopeForRequest,
@@ -20,6 +22,7 @@ import { AppError } from '../common/app-error';
 import { isHttpContext } from '../common/http-context';
 import { PRISMA } from '../platform/platform.module';
 
+import { READS_ONLY_ROUTE } from './request-class.decorator';
 import { type AuthenticatedRequest } from './session.guard';
 
 /**
@@ -44,15 +47,20 @@ import { type AuthenticatedRequest } from './session.guard';
 @Injectable()
 export class TokenScopeGuard implements CanActivate {
   /**
-   * Optional so the unit tests that only exercise the mode can build the
-   * guard bare; without it no scoped write is ever let through.
+   * `prisma` is optional so the unit tests that only exercise the mode can
+   * build the guard without a database; without it no scoped write is ever
+   * let through.
    */
-  constructor(@Optional() @Inject(PRISMA) private readonly prisma?: PrismaClient) {}
+  constructor(
+    private readonly reflector: Reflector,
+    @Optional() @Inject(PRISMA) private readonly prisma?: PrismaClient,
+  ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     if (!isHttpContext(context)) return true;
 
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
+    const declared = this.declaredOf(context);
     // A run of the built-in AI held to a write mode (issue #141): the mode is
     // signed into its service token, so the refusal happens here, on the
     // server, whatever the tool loop decided.
@@ -61,7 +69,7 @@ export class TokenScopeGuard implements CanActivate {
       request.exocortexWriteMode !== undefined
     ) {
       const path = pathOf(request.url);
-      const requestClass = requestClassFor(request.method, path);
+      const requestClass = requestClassFor(request.method, path, declared);
       if (writeModeAllows(request.exocortexWriteMode, requestClass)) return true;
       // Scoped autonomy (issue #208, ADR-118): a proposing run may change
       // the text of a page a person granted it, and nothing else.
@@ -79,13 +87,21 @@ export class TokenScopeGuard implements CanActivate {
     }
     if (request.exocortexCredential !== 'api_token') return true;
 
-    const required = requiredScopeForRequest(request.method, pathOf(request.url));
+    const required = requiredScopeForRequest(request.method, pathOf(request.url), declared);
     if (tokenHasScope(request.exocortexTokenScopes ?? [], required)) return true;
 
     throw new AppError(
       'api_token_insufficient_scope',
       `This API token does not carry the '${required}' scope`,
     );
+  }
+
+  /**
+   * What the handler says about itself (issue #399): `@ReadsOnly()` on the
+   * method, never on a controller, so a read is declared route by route.
+   */
+  private declaredOf(context: ExecutionContext): DeclaredRequestClass {
+    return { readsOnly: this.reflector.get<boolean>(READS_ONLY_ROUTE, context.getHandler()) };
   }
 
   /**

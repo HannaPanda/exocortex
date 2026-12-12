@@ -9,6 +9,7 @@ import {
   searchAnswerResponseSchema,
 } from '@exocortex/contracts';
 
+import { CountsAsWrite } from '../auth/request-class.decorator';
 import { CurrentSession } from '../auth/session.guard';
 import { currentCorrelationId } from '../common/correlation';
 import { openApiResponseSchema, zodPipe } from '../common/zod';
@@ -28,6 +29,7 @@ export class SearchAnswerController {
 
   /** Waits for the model's answer and stores nothing but the run row. */
   @Post('answer')
+  @CountsAsWrite('A paid model call on the workspace key, recorded as an AI run.')
   @ApiCreatedResponse({ schema: openApiResponseSchema(searchAnswerResponseSchema) })
   async answer(
     @CurrentSession() session: VerifiedSession,

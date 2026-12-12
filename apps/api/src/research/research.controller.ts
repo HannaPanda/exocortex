@@ -18,6 +18,7 @@ import {
   webSearchResponseSchema,
 } from '@exocortex/contracts';
 
+import { CountsAsWrite, ReadsOnly } from '../auth/request-class.decorator';
 import { CurrentSession } from '../auth/session.guard';
 import { openApiResponseSchema, zodPipe } from '../common/zod';
 
@@ -38,6 +39,9 @@ export class ResearchController {
   constructor(private readonly research: ResearchService) {}
 
   @Post('search')
+  @CountsAsWrite(
+    'Asks a dozen search engines outside this deployment with the words of the caller (ADR-033).',
+  )
   @ApiOkResponse({ schema: openApiResponseSchema(webSearchResponseSchema) })
   async search(
     @CurrentSession() session: VerifiedSession,
@@ -48,6 +52,7 @@ export class ResearchController {
   }
 
   @Post('fetch')
+  @CountsAsWrite('Renders an address outside this deployment in a browser (ADR-033).')
   @ApiOkResponse({ schema: openApiResponseSchema(webFetchResponseSchema) })
   async fetch(
     @CurrentSession() session: VerifiedSession,
@@ -63,6 +68,7 @@ export class ResearchController {
    * Throttled, because every paste of an address asks it.
    */
   @Post('link-title')
+  @ReadsOnly()
   @Throttle({ default: { limit: 60, ttl: 60_000 } })
   @ApiOkResponse({ schema: openApiResponseSchema(linkTitleResponseSchema) })
   async linkTitle(

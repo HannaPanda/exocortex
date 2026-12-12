@@ -9,6 +9,7 @@ import {
   createDownloadTicketResponseSchema,
 } from '@exocortex/contracts';
 
+import { ReadsOnly } from '../auth/request-class.decorator';
 import { type AuthenticatedRequest, CurrentSession, Public } from '../auth/session.guard';
 import { AppError } from '../common/app-error';
 import { openApiResponseSchema } from '../common/zod';
@@ -25,8 +26,9 @@ import { fileResponseHeaders } from './file-response-headers';
 export class DownloadTicketsController {
   constructor(private readonly tickets: DownloadTicketsService) {}
 
-  /** A POST because it stores a hash; a read by class (`requestClassFor`). */
+  /** A POST because it stores a hash; a read by class all the same (`@ReadsOnly()`). */
   @Post('attachments/:attachmentId/download-tickets')
+  @ReadsOnly()
   @ApiOkResponse({ schema: openApiResponseSchema(createDownloadTicketResponseSchema) })
   async mint(
     @CurrentSession() session: VerifiedSession,

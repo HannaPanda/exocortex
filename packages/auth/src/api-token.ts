@@ -82,20 +82,20 @@ const WORKFLOW_DRAFT_ROUTES: readonly [string, RegExp][] = [
   ['POST', /^\/api\/workflows\/[^/]+\/duplicate$/],
 ];
 
-/**
- * POSTs that are reads by class. A download ticket (issue #204) is a POST
- * only because it stores the hash of a secret; what it hands out is a read of
- * one file the caller may read, so a read-only token and a run held to
- * `read_only` can mint one. A link's title (issue #322) is a POST only so the
- * address stays out of access logs; it stores and changes nothing.
- */
-const READ_POST_ROUTES: readonly [string, RegExp][] = [
-  ['POST', /^\/api\/attachments\/[^/]+\/download-tickets$/u],
-  ['POST', /^\/api\/workspaces\/[^/]+\/research\/link-title$/u],
-];
-
 function matches(routes: readonly [string, RegExp][], method: string, path: string): boolean {
   return routes.some(([verb, pattern]) => verb === method && pattern.test(path));
+}
+
+/**
+ * What the route itself declares about its class (issue #399). Only one thing
+ * can be declared: that a POST changes nothing, because its question travels
+ * in the body (a database query, a search preview, a graph to check) or it
+ * stores no more than the hash of a ticket for a read. The API reads it off
+ * the handler (`@ReadsOnly()` in `apps/api/src/auth/request-class.decorator.ts`)
+ * and hands it in here; nothing else may set it.
+ */
+export interface DeclaredRequestClass {
+  readsOnly?: boolean;
 }
 
 /**
@@ -105,9 +105,22 @@ function matches(routes: readonly [string, RegExp][], method: string, path: stri
  * added tomorrow is covered today, and the worst a mistake can do is demand too
  * much authority instead of too little.
  *
+ * The one declaration (`declared.readsOnly`) keeps that property: it can only
+ * lower a route to a read, so forgetting it refuses too much and never too
+ * little, and it is read after the credentials, the admin API and the
+ * standing decisions, which stay `admin` whatever a handler says. A
+ * workflow's routes come after it on purpose: checking a graph is a read.
+ * Whether a declaration is honest is held by `scripts/check-mcp-catalog.mjs`:
+ * a reading tool's POST has to declare itself, and a writing tool may never
+ * call a route that does.
+ *
  * `path` is the request path without the query string.
  */
-export function requestClassFor(method: string, path: string): RequestClass {
+export function requestClassFor(
+  method: string,
+  path: string,
+  declared: DeclaredRequestClass = {},
+): RequestClass {
   const verb = method.toUpperCase();
   // Managing credentials with a credential is how a narrow one widens itself
   // into a broad one, so it sits at the top level together with the admin API.
@@ -124,35 +137,38 @@ export function requestClassFor(method: string, path: string): RequestClass {
   if (!SAFE_METHODS.has(verb) && STANDING_DECISIONS.some((pattern) => pattern.test(path))) {
     return 'admin';
   }
+  if (declared.readsOnly === true) return 'read';
   // A workflow is a standing instruction too (issue #160, ADR-075): once
   // enabled it starts agents by itself. Checking a graph is a POST only
-  // because the graph travels in the body; it stores nothing, so it is a read
-  // and a read-only client can still find out why a draft would not publish.
-  // Writing a draft is an ordinary write (issue #165, ADR-080): a draft
-  // starts nothing until a person publishes it and switches it on, so an
-  // agent with a writing token may author one. Publishing, switching on,
+  // because the graph travels in the body; it stores nothing, so its route
+  // declares itself a read (above) and a read-only client can still find out
+  // why a draft would not publish. Writing a draft is an ordinary write
+  // (issue #165, ADR-080): a draft starts nothing until a person publishes it
+  // and switches it on, so an agent with a writing token may author one. Publishing, switching on,
   // deleting and starting or cancelling a run (issue #161) stay admin: a
   // run spends what the workflow's agents spend.
   if (
     (path.includes('/workflows') || path.startsWith('/api/workflow-runs/')) &&
     !SAFE_METHODS.has(verb)
   ) {
-    if (/^\/api\/workflows\/[^/]+\/validate$/u.test(path)) return 'read';
     if (WORKFLOW_DRAFT_ROUTES.some(([method, pattern]) => method === verb && pattern.test(path))) {
       return 'write';
     }
     return 'admin';
   }
   if (SAFE_METHODS.has(verb)) return 'read';
-  if (matches(READ_POST_ROUTES, verb, path)) return 'read';
   if (matches(REPORT_ROUTES, verb, path)) return 'report';
   if (matches(PROPOSE_ROUTES, verb, path)) return 'propose';
   return 'write';
 }
 
 /** Which scope a request needs: its class, with reporting counted as proposing. */
-export function requiredScopeForRequest(method: string, path: string): ApiTokenScope {
-  const requestClass = requestClassFor(method, path);
+export function requiredScopeForRequest(
+  method: string,
+  path: string,
+  declared: DeclaredRequestClass = {},
+): ApiTokenScope {
+  const requestClass = requestClassFor(method, path, declared);
   return requestClass === 'report' ? 'propose' : requestClass;
 }
 

@@ -99,7 +99,11 @@ describe('requiredScopeForRequest', () => {
     expect(requiredScopeForRequest('GET', '/api/workspaces/ws1/agent-profiles')).toBe('read');
     expect(requiredScopeForRequest('POST', '/api/workflows/w1/publish')).toBe('admin');
     expect(requiredScopeForRequest('POST', '/api/workflows/w1/activation')).toBe('admin');
-    expect(requiredScopeForRequest('POST', '/api/workflows/w1/validate')).toBe('read');
+    // Checking a graph declares itself a read on its route (issue #399).
+    expect(requiredScopeForRequest('POST', '/api/workflows/w1/validate')).toBe('admin');
+    expect(requiredScopeForRequest('POST', '/api/workflows/w1/validate', { readsOnly: true })).toBe(
+      'read',
+    );
     expect(requiredScopeForRequest('POST', '/api/workflows/w1/runs')).toBe('admin');
     expect(requiredScopeForRequest('POST', '/api/workflow-runs/r1/cancel')).toBe('admin');
     expect(requiredScopeForRequest('GET', '/api/workflow-runs/r1')).toBe('read');
@@ -149,15 +153,44 @@ describe('tokenHasScope', () => {
 });
 
 describe('request classes (issue #141)', () => {
-  it('counts minting a download ticket as a read, and nothing beside it (issue #204)', () => {
-    expect(requestClassFor('POST', '/api/attachments/a1/download-tickets')).toBe('read');
-    expect(requestClassFor('POST', '/api/attachments/a1/text/reextract')).toBe('write');
-    expect(requestClassFor('POST', '/api/attachments/a1/download-tickets/extra')).toBe('write');
-    expect(requestClassFor('POST', '/api/workspaces/w1/attachments/upload-tickets')).toBe('write');
+  it('counts a POST as a write unless its route says it only reads (issue #399)', () => {
+    // A query in the body is still a POST; the route has to say it reads.
+    expect(requestClassFor('POST', '/api/documents/d1/rows/query')).toBe('write');
+    expect(requestClassFor('POST', '/api/documents/d1/rows/query', { readsOnly: true })).toBe(
+      'read',
+    );
+    expect(requestClassFor('POST', '/api/documents/d1/rows', { readsOnly: false })).toBe('write');
+    expect(
+      requiredScopeForRequest('POST', '/api/workspaces/w1/saved-queries/preview', {
+        readsOnly: true,
+      }),
+    ).toBe('read');
   });
 
-  it("counts reading a link's title as a read, and web research beside it not (issue #322)", () => {
-    expect(requestClassFor('POST', '/api/workspaces/w1/research/link-title')).toBe('read');
+  it('never lets the declaration lower the credentials, the admin API or a standing decision', () => {
+    const readsOnly = { readsOnly: true };
+    expect(requestClassFor('POST', '/api/admin/settings', readsOnly)).toBe('admin');
+    expect(requestClassFor('POST', '/api/me/api-tokens', readsOnly)).toBe('admin');
+    expect(requestClassFor('DELETE', '/api/me/connections/c1', readsOnly)).toBe('admin');
+    expect(requestClassFor('POST', '/api/workspaces/w1/automations', readsOnly)).toBe('admin');
+    expect(requestClassFor('POST', '/api/workspaces/w1/mcp-servers/s1/check', readsOnly)).toBe(
+      'admin',
+    );
+    expect(requestClassFor('PUT', '/api/work-items/w1/autonomy', readsOnly)).toBe('admin');
+  });
+
+  it('keeps download tickets, link titles and web research where they were', () => {
+    // Minting a ticket (issue #204) and a link's title (issue #322) declare
+    // themselves reads on their routes; the path alone no longer makes one.
+    expect(requestClassFor('POST', '/api/attachments/a1/download-tickets')).toBe('write');
+    expect(
+      requestClassFor('POST', '/api/attachments/a1/download-tickets', { readsOnly: true }),
+    ).toBe('read');
+    expect(requestClassFor('POST', '/api/attachments/a1/text/reextract')).toBe('write');
+    expect(requestClassFor('POST', '/api/workspaces/w1/attachments/upload-tickets')).toBe('write');
+    expect(
+      requestClassFor('POST', '/api/workspaces/w1/research/link-title', { readsOnly: true }),
+    ).toBe('read');
     expect(requestClassFor('POST', '/api/workspaces/w1/research/fetch')).toBe('write');
   });
 

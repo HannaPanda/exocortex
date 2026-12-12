@@ -21,6 +21,7 @@ import {
   updateCalendarAccountRequestSchema,
 } from '@exocortex/contracts';
 
+import { CountsAsWrite } from '../auth/request-class.decorator';
 import { CurrentSession } from '../auth/session.guard';
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
 
@@ -47,6 +48,9 @@ export class CalendarAccountsController {
 
   /** Tries address, login and password without storing anything. */
   @Post('test')
+  @CountsAsWrite(
+    'Signs in to a calendar server outside this deployment with the password it is given.',
+  )
   @ApiBody({ schema: openApiSchema(calendarConnectionCredentialsSchema) })
   @ApiOkResponse({ schema: openApiResponseSchema(calendarConnectionTestResponseSchema) })
   async test(

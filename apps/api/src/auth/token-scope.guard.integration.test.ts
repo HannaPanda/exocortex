@@ -95,7 +95,7 @@ async function tokenWithScopes(scopes: string[]): Promise<string> {
 beforeAll(async () => {
   prisma = createPrismaClient({ databaseUrl: process.env.DATABASE_URL });
   sessionGuard = new SessionGuard(noSessionAuthService, new Reflector(), prisma, env, logger);
-  scopeGuard = new TokenScopeGuard(prisma);
+  scopeGuard = new TokenScopeGuard(new Reflector(), prisma);
 
   const suffix = Date.now().toString(36);
   const user = await prisma.user.create({
