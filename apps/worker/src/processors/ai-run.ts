@@ -61,7 +61,13 @@ import {
 import { ownKeyPays } from './ai-run/provider-refusal';
 import { prepareRunTools, type RunPolicy } from './ai-run/run-tools';
 import { RunTimeline } from './ai-run/timeline';
-import { resolveRunWriteMode, writeModeColumn, writeModeMessage } from './ai-run/write-mode';
+import {
+  autonomyMessage,
+  resolveRunAutonomyFor,
+  resolveRunWriteMode,
+  writeModeColumn,
+  writeModeMessage,
+} from './ai-run/write-mode';
 
 export { type ResolvedModelRow } from './ai-run/contract';
 export { toolCallTarget } from './ai-run/wire';
@@ -266,15 +272,26 @@ async function resolveRunPolicy(input: {
   evalHold: EvalHold | null;
 }): Promise<RunPolicy> {
   const { prisma, run, settings, profile, evalHold } = input;
-  const writeMode = await resolveRunWriteMode({
+  const grantedMode = await resolveRunWriteMode({
     prisma,
     run,
     settings,
     profileWriteMode: profile?.snapshot.writeMode ?? null,
     evalWriteMode: evalHold?.writeMode ?? null,
   });
+  // A grant only narrows (issue #208): a scoped run proposes everywhere but
+  // on the pages a person granted, whatever the mode was before.
+  const autonomy = await resolveRunAutonomyFor({
+    prisma,
+    run,
+    writeMode: grantedMode,
+    settings,
+    evalRun: evalHold !== null,
+  });
+  const writeMode = autonomy.writeMode;
   const roleNote = await profileMessage({ prisma, profile, workspaceId: run.workspaceId });
   const modeNote = writeModeMessage(writeMode, run.workItemId !== null);
+  const scopeNote = await autonomyMessage(prisma, autonomy.pageIds);
   const base = deriveAiRunTimeouts(settings);
   const limits = evalLimits(
     evalHold,
@@ -288,9 +305,11 @@ async function resolveRunPolicy(input: {
     profile,
     evalHold,
     writeMode,
+    autonomousPageIds: autonomy.pageIds,
     notes: [
       ...(roleNote === null ? [] : [{ key: 'agent_role' as const, message: roleNote }]),
       ...(modeNote === null ? [] : [{ key: 'write_mode' as const, message: modeNote }]),
+      ...(scopeNote === null ? [] : [{ key: 'write_mode' as const, message: scopeNote }]),
     ],
     timeouts: {
       ...base,
@@ -416,6 +435,7 @@ async function markRunning(input: {
   run: AiRun;
   usedOwnKey: boolean;
   writeMode: AiWriteMode;
+  autonomousPageIds: readonly string[];
   profile: RunProfile | null;
   correlationId: string;
 }): Promise<void> {
@@ -429,6 +449,9 @@ async function markRunning(input: {
       // halfway still spent whoever's money it was spending.
       usedOwnKey: input.usedOwnKey,
       writeMode: writeModeColumn(input.writeMode),
+      // The grant this run starts with (issue #208): the API reads it on
+      // every write, beside the work item's current one.
+      autonomousPageIds: [...input.autonomousPageIds],
       // Where the logs of this run are (issue #145): every line it writes
       // carries this id.
       correlationId: input.correlationId,
@@ -669,6 +692,7 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
       // widens this later, in the loop.
       usedOwnKey: ownKeyPays(run.provider, key.usedOwnKey),
       writeMode,
+      autonomousPageIds: policy.autonomousPageIds,
       profile,
       correlationId: payload.correlationId,
     });

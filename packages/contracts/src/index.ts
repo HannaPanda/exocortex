@@ -2,6 +2,7 @@ export * from './admin';
 export * from './agent-profiles';
 export * from './agent-sessions';
 export * from './ai';
+export * from './ai-autonomy';
 export * from './ai-conversations';
 export * from './ai-diagnosis';
 export * from './ai-models';

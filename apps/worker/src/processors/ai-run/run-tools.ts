@@ -24,6 +24,8 @@ export interface RunPolicy {
   /** The eval attempt's case, when the run is one (issue #146). */
   evalHold: EvalHold | null;
   writeMode: AiWriteMode;
+  /** The pages a person granted this run to write by itself (issue #208); empty when none. */
+  autonomousPageIds: string[];
   /** System messages before the conversation: the role, then the mode. */
   notes: RunNote[];
   timeouts: AiRunTimeouts;
@@ -118,6 +120,7 @@ function createRunToolRunner(
     includeMutating: settings['ai.mutatingToolsEnabled'],
     mutationPolicy: settings['ai.untrustedContentPolicy'],
     writeMode: policy.writeMode,
+    autonomousPageIds: policy.autonomousPageIds,
     // Zero when web research is off, which is also how the fetch tool
     // disappears from the catalogue instead of refusing every call.
     webFetchesPerRun: settings['ai.webResearchEnabled']

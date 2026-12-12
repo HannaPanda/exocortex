@@ -1,0 +1,197 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  autonomyBlockedBy,
+  isAutonomousWriteTool,
+  isAutonomyEligibleTool,
+  resolveRunAutonomy,
+} from './ai-autonomy';
+import { decideMutation, type MutationScope, type UntrustedOrigin } from './ai-trust';
+
+const GRANTED = 'page_granted_0001';
+const OTHER = 'page_other_00002';
+const WEB: UntrustedOrigin[] = ['web'];
+
+function scope(target: string | null, toolEligible = true): MutationScope {
+  return { pageIds: [GRANTED], toolEligible, target };
+}
+
+describe('decideMutation with a granted scope (issue #208)', () => {
+  it('lets a granted page be written after the run read the web', () => {
+    expect(
+      decideMutation({
+        policy: 'guarded',
+        mutating: true,
+        untrustedOrigins: WEB,
+        writeMode: 'propose',
+        scope: scope(GRANTED),
+      }),
+    ).toEqual({ allowed: true });
+  });
+
+  it.each<[string, UntrustedOrigin[]]>([
+    ['an attachment', ['attachment']],
+    ['an external MCP server', ['external-mcp']],
+    ['a mail', ['mail']],
+    ['every origin at once', ['web', 'attachment', 'external-mcp', 'mail']],
+  ])('treats %s like the web', (_label, origins) => {
+    expect(
+      decideMutation({
+        policy: 'guarded',
+        mutating: true,
+        untrustedOrigins: origins,
+        writeMode: 'propose',
+        scope: scope(GRANTED),
+      }).allowed,
+    ).toBe(true);
+  });
+
+  it('refuses another page, however the call names it', () => {
+    for (const target of [OTHER, null, `${GRANTED} `, GRANTED.toUpperCase()]) {
+      const decision = decideMutation({
+        policy: 'guarded',
+        mutating: true,
+        untrustedOrigins: WEB,
+        writeMode: 'propose',
+        scope: scope(target),
+      });
+      expect(decision).toMatchObject({ allowed: false, code: 'outside_scope' });
+    }
+  });
+
+  it('refuses a tool that does more than change the text, even on the granted page', () => {
+    // Trashing, renaming, sharing, settings: a content write the grant does not cover.
+    expect(
+      decideMutation({
+        policy: 'guarded',
+        mutating: true,
+        untrustedOrigins: WEB,
+        writeMode: 'propose',
+        scope: scope(GRANTED, false),
+      }),
+    ).toMatchObject({ allowed: false, code: 'outside_scope' });
+  });
+
+  it('keeps proposals open, so everything else falls back to a review', () => {
+    expect(
+      decideMutation({
+        policy: 'guarded',
+        mutating: true,
+        untrustedOrigins: WEB,
+        writeMode: 'propose',
+        writeClass: 'proposal',
+        scope: scope(OTHER, false),
+      }).allowed,
+    ).toBe(true);
+  });
+
+  it('keeps the listed reports open after foreign text, and only those', () => {
+    const report = (toolEligible: boolean) =>
+      decideMutation({
+        policy: 'guarded',
+        mutating: true,
+        untrustedOrigins: WEB,
+        writeMode: 'propose',
+        writeClass: 'report',
+        scope: scope(null, toolEligible),
+      });
+    expect(report(true).allowed).toBe(true);
+    // Delegating starts further runs, so it stays closed like before.
+    expect(report(false)).toMatchObject({ allowed: false, code: 'untrusted_context' });
+    expect(isAutonomyEligibleTool('exo_work_item_update')).toBe(true);
+    expect(isAutonomyEligibleTool('exo_work_item_delegate')).toBe(false);
+  });
+
+  it('lets deny win over a grant', () => {
+    expect(
+      decideMutation({
+        policy: 'deny',
+        mutating: true,
+        untrustedOrigins: [],
+        writeMode: 'propose',
+        scope: scope(GRANTED),
+      }),
+    ).toMatchObject({ allowed: false, code: 'write_mode' });
+  });
+
+  it('gives a read-only run nothing, grant or not', () => {
+    expect(
+      decideMutation({
+        policy: 'guarded',
+        mutating: true,
+        untrustedOrigins: [],
+        writeMode: 'read_only',
+        scope: scope(GRANTED),
+      }),
+    ).toMatchObject({ allowed: false, code: 'write_mode' });
+  });
+
+  it('leaves a run without a grant exactly as strict as before', () => {
+    expect(
+      decideMutation({
+        policy: 'guarded',
+        mutating: true,
+        untrustedOrigins: WEB,
+        writeMode: 'direct',
+      }),
+    ).toMatchObject({ allowed: false, code: 'untrusted_context' });
+    expect(
+      decideMutation({
+        policy: 'guarded',
+        mutating: true,
+        untrustedOrigins: [],
+        writeMode: 'propose',
+        scope: { pageIds: [], toolEligible: true, target: GRANTED },
+      }),
+    ).toMatchObject({ allowed: false, code: 'write_mode' });
+  });
+});
+
+describe('resolveRunAutonomy', () => {
+  const base = {
+    grantedPageIds: [GRANTED, GRANTED],
+    writeMode: 'direct' as const,
+    policy: 'guarded' as const,
+    mutatingToolsEnabled: true,
+    evalRun: false,
+  };
+
+  it('turns a grant into a proposing run with its pages, once each', () => {
+    expect(resolveRunAutonomy(base)).toEqual({ writeMode: 'propose', pageIds: [GRANTED] });
+    expect(resolveRunAutonomy({ ...base, writeMode: 'propose' })).toEqual({
+      writeMode: 'propose',
+      pageIds: [GRANTED],
+    });
+  });
+
+  it.each([
+    ['no grant', { grantedPageIds: [] }],
+    ['a read-only mode', { writeMode: 'read_only' as const }],
+    ['a deny policy', { policy: 'deny' as const }],
+    ['mutating tools off', { mutatingToolsEnabled: false }],
+    ['an eval replay', { evalRun: true }],
+  ])('grants nothing under %s and keeps the mode', (_label, override) => {
+    const resolved = resolveRunAutonomy({ ...base, ...override });
+    expect(resolved.pageIds).toEqual([]);
+    expect(resolved.writeMode).toBe(override.writeMode ?? base.writeMode);
+  });
+
+  it('names what blocks a grant', () => {
+    const ok = {
+      writeMode: 'direct' as const,
+      policy: 'guarded' as const,
+      mutatingToolsEnabled: true,
+    };
+    expect(autonomyBlockedBy(ok)).toBeNull();
+    expect(autonomyBlockedBy({ ...ok, writeMode: 'read_only' })).toBe('read_only');
+    expect(autonomyBlockedBy({ ...ok, policy: 'deny' })).toBe('policy_deny');
+    expect(autonomyBlockedBy({ ...ok, mutatingToolsEnabled: false })).toBe('mutations_disabled');
+  });
+
+  it('knows its four tools and nothing else', () => {
+    expect(isAutonomousWriteTool('exo_page_write')).toBe(true);
+    for (const name of ['exo_page_trash', 'exo_page_rename', 'exo_share_create', 'exo_page_move']) {
+      expect(isAutonomousWriteTool(name)).toBe(false);
+    }
+  });
+});

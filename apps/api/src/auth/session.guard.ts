@@ -76,6 +76,12 @@ export interface AuthenticatedRequest extends FastifyRequest {
    * `TokenScopeGuard`. Unset for every other credential and for `direct`.
    */
   exocortexWriteMode?: 'read_only' | 'propose';
+  /**
+   * The AI run a service token was minted for (issue #140), when one was.
+   * Kept on the request as well as in the request context, so a guard can
+   * ask about the run without depending on the context (issue #208).
+   */
+  exocortexAiRunId?: string;
 }
 
 /** A far-future expiry for tokens that never expire (`ApiToken.expiresAt === null`). */
@@ -166,6 +172,7 @@ export class SessionGuard implements CanActivate {
       confinedWorkspaceId,
     } = await this.verifyBearerToken(bearer);
     request.exocortexWriteMode = writeMode;
+    request.exocortexAiRunId = aiRunId;
     request.exocortexSession = session;
     request.exocortexCredential = credential;
     request.exocortexApiTokenId = apiTokenId;

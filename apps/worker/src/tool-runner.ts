@@ -5,6 +5,7 @@ import {
   type AiWriteMode,
   decideMutation,
   fenceUntrustedContent,
+  isAutonomousWriteTool,
   parseExternalMcpFunctionName,
   type UntrustedOrigin,
 } from '@exocortex/contracts';
@@ -44,6 +45,7 @@ import {
   WRITE_REPEAT_HINT_AT,
   writeRepeatHint,
 } from './tool-ledger';
+import { mutationScopeFor } from './tool-scope';
 
 /** Every tool result is capped here so a single call can never eat the run's whole context. */
 const MAX_RESULT_CHARS = 30_000;
@@ -198,6 +200,13 @@ export interface CreateToolRunnerInput {
    */
   writeMode: AiWriteMode;
   /**
+   * The pages a person granted this run to write by itself (issue #208,
+   * ADR-118), from the run's snapshot. Only meaningful in the proposing
+   * mode; absent or empty is Strict. The API checks the same grant on every
+   * write, so this is the loop's half, not the only one.
+   */
+  autonomousPageIds?: readonly string[];
+  /**
    * `ai.webResearchMaxFetchesPerRun`: web pages this run may read (issue #26).
    *
    * Counted here rather than in the API because only the loop knows what a run
@@ -283,6 +292,7 @@ export type ToolRunnerFactoryInput = Pick<
   | 'includeMutating'
   | 'mutationPolicy'
   | 'writeMode'
+  | 'autonomousPageIds'
   | 'webFetchesPerRun'
   | 'taskText'
   | 'requiredDomains'
@@ -330,8 +340,12 @@ function createToolOffer(input: CreateToolRunnerInput): ToolOffer {
   // allowed depends on what the run reads next. A restricted write mode
   // (issue #141) keeps only what that mode may call.
   const includeMutating = input.includeMutating && input.mutationPolicy !== 'deny';
+  const scoped = (input.autonomousPageIds?.length ?? 0) > 0 && input.writeMode === 'propose';
   const offeredInMode = (tool: AnyToolDefinition): boolean =>
     !tool.mutating ||
+    // A scoped run is offered the page writes its grant can use (issue #208);
+    // which page one may touch is decided per call.
+    (scoped && isAutonomousWriteTool(tool.name)) ||
     decideMutation({
       policy: 'allow',
       mutating: true,
@@ -720,12 +734,16 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
     // Before the arguments are even parsed: whether this call may run
     // depends on the tool and on what the run has read, never on what the
     // model put in the payload.
+    // The one exception is scoped autonomy (issue #208): which page the call
+    // names is read from the payload, and only ever compared with the grant.
+    const scope = mutationScopeFor(input.autonomousPageIds, tool, argumentsJson);
     const decision = decideMutation({
       policy: input.mutationPolicy,
       mutating: tool.mutating,
       untrustedOrigins,
       writeMode: input.writeMode,
       writeClass: tool.writeClass,
+      scope,
     });
     if (!decision.allowed) {
       input.logger.warn('Refused a mutating tool call', {
@@ -733,6 +751,7 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
         correlationId,
         code: decision.code,
         untrustedOrigins,
+        scope,
       });
       return { text: decision.message, isError: true, refused: true, failureCode: decision.code };
     }

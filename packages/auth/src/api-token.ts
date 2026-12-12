@@ -121,26 +121,7 @@ export function requestClassFor(method: string, path: string): RequestClass {
   ) {
     return 'admin';
   }
-  // Writing an automation rule is not an ordinary write (issue #50, ADR-024):
-  // it is a standing instruction that keeps sending this workspace's data
-  // outward, or keeps spending money on a model, long after the token that
-  // created it has been forgotten about. Reading the rules and their run log is
-  // an ordinary read, because what an automation has been doing is exactly what
-  // the people it acts on should be able to check.
-  if (path.includes('/automations') && !SAFE_METHODS.has(verb)) {
-    return 'admin';
-  }
-  // An agent profile is the same kind of standing decision (issue #143,
-  // ADR-071): it says what every run under it may use, write and spend, so a
-  // token that may merely write pages must not be able to loosen it.
-  if (path.includes('/agent-profiles') && !SAFE_METHODS.has(verb)) {
-    return 'admin';
-  }
-  // An external MCP server is where the workspace's data may go and what an
-  // agent may call there (issue #196, ADR-086). The service refuses every
-  // token for these writes anyway; classing them as admin keeps a run's write
-  // mode from ever being the thing that decides.
-  if (path.includes('/mcp-servers') && !SAFE_METHODS.has(verb)) {
+  if (!SAFE_METHODS.has(verb) && STANDING_DECISIONS.some((pattern) => pattern.test(path))) {
     return 'admin';
   }
   // A workflow is a standing instruction too (issue #160, ADR-075): once
@@ -174,6 +155,31 @@ export function requiredScopeForRequest(method: string, path: string): ApiTokenS
   const requestClass = requestClassFor(method, path);
   return requestClass === 'report' ? 'propose' : requestClass;
 }
+
+/**
+ * Writes that are standing decisions rather than ordinary writes, so no
+ * token below `admin` may make them, and no run's write mode decides them.
+ *
+ * - An automation rule (issue #50, ADR-024) keeps sending this workspace's
+ *   data outward, or keeps spending money on a model, long after the token
+ *   that created it has been forgotten about. Reading the rules and their run
+ *   log stays an ordinary read: what an automation has been doing is exactly
+ *   what the people it acts on should be able to check.
+ * - An agent profile (issue #143, ADR-071) says what every run under it may
+ *   use, write and spend, so a token that may merely write pages must not be
+ *   able to loosen it.
+ * - A work item's grant of pages to write by itself (issue #208, ADR-118) is
+ *   what every scoped run is held to; the service refuses every token anyway.
+ * - An external MCP server (issue #196, ADR-086) is where the workspace's
+ *   data may go and what an agent may call there; the service refuses every
+ *   token for these writes too.
+ */
+const STANDING_DECISIONS: readonly RegExp[] = [
+  /\/automations/u,
+  /\/agent-profiles/u,
+  /^\/api\/work-items\/[^/]+\/autonomy$/u,
+  /\/mcp-servers/u,
+];
 
 /** Safe methods in the HTTP sense: they do not change server state. */
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
@@ -210,6 +216,31 @@ export function writeModeAllows(
 ): boolean {
   if (requestClass === 'read' || requestClass === 'report') return true;
   return mode === 'propose' && requestClass === 'propose';
+}
+
+/**
+ * The routes a scoped run may use on a granted page beyond what proposing
+ * allows (issue #208, ADR-118): the four ways of changing a page's text.
+ * Nothing that renames, moves, trashes, shares, comments or reaches outside.
+ */
+const AUTONOMOUS_WRITE_ROUTE =
+  /^\/api\/documents\/([^/]+)\/content(?:\/(?:block|patch|section))?$/u;
+
+/**
+ * The page a request would change, when it is one of the content writes
+ * scoped autonomy can let through; `null` for every other request. Whether
+ * the page is granted is the caller's question, asked of the database.
+ */
+export function autonomousWriteTarget(method: string, path: string): string | null {
+  if (method.toUpperCase() !== 'POST') return null;
+  const match = AUTONOMOUS_WRITE_ROUTE.exec(path);
+  const id = match?.[1];
+  if (id === undefined) return null;
+  try {
+    return decodeURIComponent(id);
+  } catch {
+    return null;
+  }
 }
 
 /** Extracts a bearer credential from raw Node headers. Returns null when absent. */

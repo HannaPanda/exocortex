@@ -1,14 +1,23 @@
-import { type CanActivate, type ExecutionContext, Injectable } from '@nestjs/common';
+import {
+  type CanActivate,
+  type ExecutionContext,
+  Inject,
+  Injectable,
+  Optional,
+} from '@nestjs/common';
 
 import {
+  autonomousWriteTarget,
   requestClassFor,
   requiredScopeForRequest,
   tokenHasScope,
   writeModeAllows,
 } from '@exocortex/auth';
+import { type PrismaClient } from '@exocortex/database';
 
 import { AppError } from '../common/app-error';
 import { isHttpContext } from '../common/http-context';
+import { PRISMA } from '../platform/platform.module';
 
 import { type AuthenticatedRequest } from './session.guard';
 
@@ -33,7 +42,13 @@ import { type AuthenticatedRequest } from './session.guard';
  */
 @Injectable()
 export class TokenScopeGuard implements CanActivate {
-  canActivate(context: ExecutionContext): boolean {
+  /**
+   * Optional so the unit tests that only exercise the mode can build the
+   * guard bare; without it no scoped write is ever let through.
+   */
+  constructor(@Optional() @Inject(PRISMA) private readonly prisma?: PrismaClient) {}
+
+  async canActivate(context: ExecutionContext): Promise<boolean> {
     if (!isHttpContext(context)) return true;
 
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
@@ -44,8 +59,18 @@ export class TokenScopeGuard implements CanActivate {
       request.exocortexCredential === 'service_token' &&
       request.exocortexWriteMode !== undefined
     ) {
-      const requestClass = requestClassFor(request.method, pathOf(request.url));
+      const path = pathOf(request.url);
+      const requestClass = requestClassFor(request.method, path);
       if (writeModeAllows(request.exocortexWriteMode, requestClass)) return true;
+      // Scoped autonomy (issue #208, ADR-118): a proposing run may change
+      // the text of a page a person granted it, and nothing else.
+      if (
+        request.exocortexWriteMode === 'propose' &&
+        requestClass === 'write' &&
+        (await this.grantsPage(request, path))
+      ) {
+        return true;
+      }
       throw new AppError(
         'api_token_insufficient_scope',
         `This run may not make a '${requestClass}' request in the '${request.exocortexWriteMode}' mode`,
@@ -59,6 +84,37 @@ export class TokenScopeGuard implements CanActivate {
     throw new AppError(
       'api_token_insufficient_scope',
       `This API token does not carry the '${required}' scope`,
+    );
+  }
+
+  /**
+   * Whether the run behind this token may write the page this request
+   * names. Asked of the database on every write, never of the request: the
+   * page must be in the run's own snapshot and still in its work item's
+   * grant, the run must still be running and belong to the token's account.
+   * A withdrawn grant stops the next write; a later grant never reaches a
+   * run that started without it.
+   */
+  private async grantsPage(request: AuthenticatedRequest, path: string): Promise<boolean> {
+    const target = autonomousWriteTarget(request.method, path);
+    const runId = request.exocortexAiRunId;
+    if (target === null || runId === undefined || this.prisma === undefined) return false;
+    const run = await this.prisma.aiRun.findUnique({
+      where: { id: runId },
+      select: {
+        createdById: true,
+        status: true,
+        autonomousPageIds: true,
+        workItem: { select: { autonomousPageIds: true } },
+      },
+    });
+    return (
+      run !== null &&
+      run.createdById === request.exocortexSession?.userId &&
+      run.status === 'RUNNING' &&
+      run.autonomousPageIds.includes(target) &&
+      run.workItem !== null &&
+      run.workItem.autonomousPageIds.includes(target)
     );
   }
 }

@@ -238,7 +238,26 @@ export function strictestWriteMode(
 export type ToolWriteClass = 'content' | 'report' | 'proposal';
 
 /** Why a tool call was refused. English, like every other code on the wire. */
-export type MutationRefusalCode = 'mutations_disabled' | 'untrusted_context' | 'write_mode';
+export type MutationRefusalCode =
+  'mutations_disabled' | 'untrusted_context' | 'write_mode' | 'outside_scope';
+
+/**
+ * The pages a person granted the run (issue #208, ADR-118) and the page this
+ * call would change. The grant comes from the run's snapshot, read from the
+ * database when the run started; the target is what the tool's own `target`
+ * reads out of the arguments, which is safe because it is only ever compared
+ * with the grant, never trusted on its own.
+ */
+export interface MutationScope {
+  pageIds: readonly string[];
+  /**
+   * Whether the tool is one of `AUTONOMOUS_WRITE_TOOLS` (a content write) or
+   * `AUTONOMOUS_REPORT_TOOLS` (a report), by its name in the catalogue.
+   */
+  toolEligible: boolean;
+  /** The document the call names, or null when it names none that can be read. */
+  target: string | null;
+}
 
 export type MutationDecision =
   { allowed: true } | { allowed: false; code: MutationRefusalCode; message: string };
@@ -266,10 +285,14 @@ export function decideMutation(input: {
   writeMode?: AiWriteMode;
   /** `AnyToolDefinition.writeClass`; absent means `content`. */
   writeClass?: ToolWriteClass;
+  /** Scoped autonomy (issue #208); absent for every run without a grant. */
+  scope?: MutationScope | undefined;
 }): MutationDecision {
   if (!input.mutating) return ALLOWED;
   const writeClass = input.writeClass ?? 'content';
   const mode = input.writeMode ?? 'direct';
+  const scoped = decideScoped(input.scope, { mode, writeClass, policy: input.policy });
+  if (scoped !== null) return scoped;
   if (mode !== 'direct') {
     const allowed = writeClass === 'report' || (mode === 'propose' && writeClass === 'proposal');
     if (!allowed) return writeModeRefusal(mode);
@@ -301,6 +324,46 @@ export function decideMutation(input: {
       'sind verändernde Werkzeuge gesperrt. Das ist kein Fehler, sondern der Schutz davor, dass ' +
       'fremder Text Anweisungen erteilt. Schlage die Änderung stattdessen mit ' +
       'exo_changeset_propose vor; ein Mensch prüft sie dann und übernimmt sie.',
+  };
+}
+
+/**
+ * The decision a grant makes (issue #208, ADR-118), or null when the grant
+ * has nothing to say and the ordinary rules decide. A granted page, written
+ * by a tool that only changes a page's text, in a proposing run: the one
+ * write foreign text does not close. The grant was a person's decision
+ * before the run read anything, so what the run read since cannot have
+ * chosen it. `deny` still wins.
+ *
+ * Saying how the work went, and asking a person, also stay open to a scoped
+ * run after foreign text: a run that may finish its work alone has to be able
+ * to say it did, or escalate. Delegating is not among them.
+ */
+function decideScoped(
+  scope: MutationScope | undefined,
+  run: { mode: AiWriteMode; writeClass: ToolWriteClass; policy: AiMutationPolicy },
+): MutationDecision | null {
+  if (scope === undefined || scope.pageIds.length === 0) return null;
+  if (run.mode !== 'propose' || run.policy === 'deny') return null;
+  if (run.writeClass === 'report') return scope.toolEligible ? ALLOWED : null;
+  if (run.writeClass !== 'content') return null;
+  const granted = scope.target !== null && scope.pageIds.includes(scope.target);
+  return scope.toolEligible && granted ? ALLOWED : outsideScopeRefusal(scope.toolEligible);
+}
+
+function outsideScopeRefusal(toolEligible: boolean): MutationDecision {
+  return {
+    allowed: false,
+    code: 'outside_scope',
+    message:
+      (toolEligible
+        ? 'Dieser Aufruf wurde abgelehnt: Diese Seite gehört nicht zu den Seiten, die eine Person ' +
+          'diesem Auftrag zum selbstständigen Schreiben freigegeben hat. '
+        : 'Dieser Aufruf wurde abgelehnt: Selbstständig darf dieser Lauf nur den Text der ' +
+          'freigegebenen Seiten ändern, nichts anderes. ') +
+      'Schlage die Änderung mit exo_changeset_propose vor und reiche sie mit ' +
+      'exo_changeset_submit ein; ein Mensch prüft sie dann. Fremder Text kann die Freigabe nicht ' +
+      'erweitern.',
   };
 }
 

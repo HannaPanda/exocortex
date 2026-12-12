@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   apiTokenHashesMatch,
+  autonomousWriteTarget,
   generateApiToken,
   hashApiToken,
   readBearerToken,
@@ -197,5 +198,39 @@ describe('request classes (issue #141)', () => {
     expect(writeModeAllows('propose', 'propose')).toBe(true);
     expect(writeModeAllows('propose', 'write')).toBe(false);
     expect(writeModeAllows('propose', 'admin')).toBe(false);
+  });
+});
+
+describe('autonomousWriteTarget (issue #208)', () => {
+  it('names the page of the four content writes', () => {
+    for (const suffix of ['', '/block', '/patch', '/section']) {
+      expect(autonomousWriteTarget('POST', `/api/documents/doc_00001/content${suffix}`)).toBe(
+        'doc_00001',
+      );
+    }
+  });
+
+  it('names nothing for every other request, however close', () => {
+    for (const [method, path] of [
+      ['GET', '/api/documents/doc_00001/content'],
+      ['PUT', '/api/documents/doc_00001/content'],
+      ['POST', '/api/documents/doc_00001/content/extract-section'],
+      ['POST', '/api/documents/doc_00001/move'],
+      ['PATCH', '/api/documents/doc_00001'],
+      ['DELETE', '/api/documents/doc_00001'],
+      ['POST', '/api/documents/doc_00001/shares'],
+      ['POST', '/api/documents/doc_00001/comments'],
+      ['POST', '/api/documents/doc_00001/content/../../settings'],
+      ['POST', '/api/documents/a/b/content'],
+      ['PATCH', '/api/workspaces/ws_00001/settings'],
+      ['POST', '/api/me/api-tokens'],
+      ['PUT', '/api/work-items/wi_00001/autonomy'],
+    ] as const) {
+      expect(autonomousWriteTarget(method, path)).toBeNull();
+    }
+  });
+
+  it('keeps granting autonomy an admin request no token can make', () => {
+    expect(requestClassFor('PUT', '/api/work-items/wi_00001/autonomy')).toBe('admin');
   });
 });

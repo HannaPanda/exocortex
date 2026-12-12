@@ -48,7 +48,7 @@ let prisma: PrismaClient;
 let sessionGuard: SessionGuard;
 let userId: string;
 
-const scopeGuard = new TokenScopeGuard();
+let scopeGuard: TokenScopeGuard;
 
 function noopHandler(): void {
   // Intentionally empty: only its identity is used as a metadata-reflection key.
@@ -95,6 +95,7 @@ async function tokenWithScopes(scopes: string[]): Promise<string> {
 beforeAll(async () => {
   prisma = createPrismaClient({ databaseUrl: process.env.DATABASE_URL });
   sessionGuard = new SessionGuard(noSessionAuthService, new Reflector(), prisma, env, logger);
+  scopeGuard = new TokenScopeGuard(prisma);
 
   const suffix = Date.now().toString(36);
   const user = await prisma.user.create({
@@ -166,18 +167,18 @@ describe('TokenScopeGuard', () => {
     await expect(callWith(secret, 'GET', '/api/search?q=admin')).resolves.toBe(true);
   });
 
-  it('leaves a cookie session alone', () => {
+  it('leaves a cookie session alone', async () => {
     const context = contextFor('', 'POST', '/api/admin/settings');
     const request = context.switchToHttp().getRequest<{ exocortexCredential?: string }>();
     request.exocortexCredential = 'session';
-    expect(scopeGuard.canActivate(context)).toBe(true);
+    await expect(scopeGuard.canActivate(context)).resolves.toBe(true);
   });
 
-  it("leaves the worker's service token alone", () => {
+  it("leaves the worker's service token alone", async () => {
     const context = contextFor('', 'POST', '/api/documents');
     const request = context.switchToHttp().getRequest<{ exocortexCredential?: string }>();
     request.exocortexCredential = 'service_token';
-    expect(scopeGuard.canActivate(context)).toBe(true);
+    await expect(scopeGuard.canActivate(context)).resolves.toBe(true);
   });
 });
 
@@ -219,6 +220,94 @@ describe('the proposal mode (issue #141, ADR-070)', () => {
     );
 
     await expect(callWith(mint(), 'POST', '/api/documents/d1/content/block')).resolves.toBe(true);
+  });
+});
+
+describe('scoped autonomy (issue #208, ADR-118)', () => {
+  it('lets a proposing run write the text of a granted page, and nothing else', async () => {
+    const suffix = Date.now().toString(36);
+    const workspace = await prisma.workspace.create({
+      data: { name: `Scoped ${suffix}`, slug: `scoped-${suffix}` },
+    });
+    try {
+      const granted = 'doc_granted_' + suffix;
+      const other = 'doc_other_' + suffix;
+      const work = await prisma.workItem.create({
+        data: {
+          workspaceId: workspace.id,
+          title: 'Scoped',
+          goal: 'Scoped',
+          requesterKind: 'HUMAN',
+          requesterId: userId,
+          autonomousPageIds: [granted],
+        },
+      });
+      const run = await prisma.aiRun.create({
+        data: {
+          workspaceId: workspace.id,
+          createdById: userId,
+          provider: 'mock',
+          model: 'mock',
+          messages: [],
+          status: 'RUNNING',
+          workItemId: work.id,
+          autonomousPageIds: [granted],
+        },
+      });
+      const token = (runId: string, writeMode: 'propose' | 'read_only' = 'propose') =>
+        issueServiceToken({
+          secret: env.SERVICE_TOKEN_SECRET!,
+          userId,
+          purpose: 'ai-tools',
+          ttlSeconds: 60,
+          runId,
+          writeMode,
+        }).token;
+      const refused = { code: 'api_token_insufficient_scope' };
+
+      for (const suffixPath of ['', '/block', '/patch', '/section']) {
+        await expect(
+          callWith(token(run.id), 'POST', `/api/documents/${granted}/content${suffixPath}`),
+        ).resolves.toBe(true);
+      }
+      for (const [method, path] of [
+        ['POST', `/api/documents/${other}/content`],
+        ['POST', `/api/documents/${granted}/move`],
+        ['PATCH', `/api/documents/${granted}`],
+        ['DELETE', `/api/documents/${granted}`],
+        ['POST', `/api/documents/${granted}/content/extract-section`],
+        ['PUT', `/api/work-items/${work.id}/autonomy`],
+        ['PATCH', `/api/workspaces/${workspace.id}/settings`],
+      ] as const) {
+        await expect(callWith(token(run.id), method, path)).rejects.toMatchObject(refused);
+      }
+      // A read-only run never writes, grant or not.
+      await expect(
+        callWith(token(run.id, 'read_only'), 'POST', `/api/documents/${granted}/content`),
+      ).rejects.toMatchObject(refused);
+      // Another run of the same account has no grant of its own.
+      await expect(
+        callWith(token('run-without-grant'), 'POST', `/api/documents/${granted}/content`),
+      ).rejects.toMatchObject(refused);
+
+      // Withdrawn while the run is going: the next write is refused.
+      await prisma.workItem.update({ where: { id: work.id }, data: { autonomousPageIds: [] } });
+      await expect(
+        callWith(token(run.id), 'POST', `/api/documents/${granted}/content`),
+      ).rejects.toMatchObject(refused);
+
+      // Granted again, but the run has ended: nothing.
+      await prisma.workItem.update({
+        where: { id: work.id },
+        data: { autonomousPageIds: [granted] },
+      });
+      await prisma.aiRun.update({ where: { id: run.id }, data: { status: 'COMPLETED' } });
+      await expect(
+        callWith(token(run.id), 'POST', `/api/documents/${granted}/content`),
+      ).rejects.toMatchObject(refused);
+    } finally {
+      await prisma.workspace.delete({ where: { id: workspace.id } });
+    }
   });
 });
 

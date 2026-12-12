@@ -2829,6 +2829,11 @@ model AiRun {
   toolIterations       Int                  @default(0)
   /// The write mode this run was held to, written when it starts (issue #141).
   writeMode            AiWriteMode?
+  /// The granted pages this run may write by itself (issue #208, ADR-118),
+  /// written when it starts. The API lets a write through only for a page in
+  /// this snapshot and in its work item's current grant, so a grant withdrawn
+  /// mid-run stops the next write and a later grant never reaches this run.
+  autonomousPageIds    String[]             @default([])
   /// The piece of delegated work this run is an attempt at (issue #138,
   /// ADR-066). `SetNull`: deleting the item leaves the run and its cost in
   /// the usage report.
@@ -4708,6 +4713,14 @@ model WorkItem {
   /// #141): only ever stricter than the workspace's `ai.writeMode`. Null
   /// inherits it.
   writeMode      AiWriteMode?
+  /// Scoped autonomy (issue #208, ADR-118): pages of this workspace a person
+  /// granted, which a run on this work may change by itself even after
+  /// reading foreign text. Ids, not a relation: a page that is gone is simply
+  /// not written. Empty is Strict. Written only by a person at the browser,
+  /// never copied to a child or a duplicate.
+  autonomousPageIds   String[]  @default([])
+  autonomyGrantedById String?
+  autonomyGrantedAt   DateTime?
   /// The agent profile its runs work under (issue #143, ADR-071). Null uses
   /// the workspace's default profile when there is one, and no profile
   /// otherwise. `SetNull`: deleting a profile leaves the work, unprofiled.

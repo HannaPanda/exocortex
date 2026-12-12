@@ -49,8 +49,8 @@ const refusingAccess = {
 } as unknown as WorkspaceAccessService;
 
 describe('global guards on a WebSocket message', () => {
-  it('TokenScopeGuard passes it through without reading the request', () => {
-    expect(new TokenScopeGuard().canActivate(wsContext())).toBe(true);
+  it('TokenScopeGuard passes it through without reading the request', async () => {
+    await expect(new TokenScopeGuard().canActivate(wsContext())).resolves.toBe(true);
   });
 
   it('SessionGuard passes a non-public handler through without verifying anything', async () => {

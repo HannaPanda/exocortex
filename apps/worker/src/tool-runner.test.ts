@@ -168,6 +168,74 @@ describe('the write mode of a run', () => {
  * refusal happens before any client is built, so no network is involved and
  * "the budget held" is not a claim about how a request behaved.
  */
+describe('scoped autonomy (issue #208, ADR-118)', () => {
+  const GRANTED = 'doc_granted_01';
+  const scoped = () => {
+    const runner = runnerWith({ writeMode: 'propose', autonomousPageIds: [GRANTED] });
+    // The run has read a page off the web: everything below happens after.
+    runner.noteUntrustedContent('web');
+    return runner;
+  };
+  const call = (name: string, args: Record<string, unknown>) => ({
+    name,
+    argumentsJson: JSON.stringify(args),
+    correlationId: 'corr-scope',
+  });
+
+  it('offers the page writes to a proposing run with a grant', () => {
+    const names = runnerWith({
+      writeMode: 'propose',
+      autonomousPageIds: [GRANTED],
+    }).definitions.map((definition) => definition.name);
+    expect(names).toContain('exo_page_write');
+    expect(names).not.toContain('exo_page_archive');
+  });
+
+  it('lets the granted page be written after the web', async () => {
+    for (const name of ['exo_page_write', 'exo_page_patch', 'exo_page_section_write']) {
+      const result = await scoped().run(call(name, { documentId: GRANTED, markdown: 'x' }));
+      expect(result.failureCode).not.toBe('outside_scope');
+      expect(result.refused).toBe(false);
+    }
+  });
+
+  it('refuses another page, and the granted page by any tool that does more than write text', async () => {
+    const other = await scoped().run(
+      call('exo_page_write', { documentId: 'doc_other_02', markdown: 'x' }),
+    );
+    expect(other).toMatchObject({ refused: true, failureCode: 'outside_scope' });
+    for (const name of ['exo_page_archive', 'exo_page_rename', 'exo_page_move']) {
+      const result = await scoped().run(call(name, { documentId: GRANTED, title: 'x' }));
+      expect(result).toMatchObject({ refused: true, failureCode: 'outside_scope' });
+    }
+  });
+
+  it('refuses a payload that names the granted page somewhere other than the target', async () => {
+    const result = await scoped().run(
+      call('exo_page_write', { documentId: 'doc_other_02', markdown: GRANTED, note: GRANTED }),
+    );
+    expect(result).toMatchObject({ refused: true, failureCode: 'outside_scope' });
+  });
+
+  it('keeps reporting open and delegation closed after foreign text', async () => {
+    const report = await scoped().run(
+      call('exo_work_item_update', { workItemId: 'wi_000001', result: 'x' }),
+    );
+    expect(report.refused).toBe(false);
+    const delegate = await scoped().run(
+      call('exo_work_item_delegate', { workItemId: 'wi_000001', title: 'x', goal: 'x' }),
+    );
+    expect(delegate).toMatchObject({ refused: true, failureCode: 'untrusted_context' });
+  });
+
+  it('gives a run without a grant nothing new', async () => {
+    const runner = runnerWith({ writeMode: 'propose' });
+    runner.noteUntrustedContent('web');
+    const result = await runner.run(call('exo_page_write', { documentId: GRANTED, markdown: 'x' }));
+    expect(result).toMatchObject({ refused: true, failureCode: 'write_mode' });
+  });
+});
+
 describe('the tool runner as a web-research budget', () => {
   const A_FETCH = {
     name: 'exo_web_fetch',
