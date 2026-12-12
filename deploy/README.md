@@ -348,24 +348,25 @@ bash scripts/deploy.sh --dry-run      # everything up to the first change, then 
 3. **Prisma client**, before anything type-checks against it.
 4. **The hard gates.** Always on, no bypass, about twenty seconds together (half of it the migration gate's container):
 
-   | Gate                               | Catches                                                                                                                                          |
-   | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-   | `check-dependency-boundaries.mjs`  | a manifest depending on a package the graph forbids                                                                                              |
-   | `check-env-example.mjs`            | a variable the code reads and `.env.example` does not document, or the reverse                                                                   |
-   | `check-brand-spelling.mjs`         | `Exocortex` where a human reads it (rule 10)                                                                                                     |
-   | `check-semantic-colours.mjs`       | a literal colour in the interface instead of a token (rule 9, `DESIGN.md` §7, issue #128)                                                        |
-   | `check-mcp-catalog.mjs`            | a REST route with no tool behind it, and a tool calling a route that is gone (rule 11, ADR-014)                                                  |
-   | `check-capability-parity.mjs`      | a tool the built-in AI does not get, a screen no agent can reach, a stale matrix (rule 12, ADR-025)                                              |
-   | `check-feature-coverage.mjs`       | a tool, screen or automation trigger the feature registry does not describe, and a claim that matches nothing (rule 15, ADR-040)                 |
-   | `check-palette-coverage.mjs`       | a screen the command palette cannot open and no reason excuses, a command opening a gone screen, a settings group without search words (rule 16) |
-   | `check-docs-current.mjs`           | a package, queue, maintenance task, compose service or unit no central document names, and claims the tree disproves (rule 13, issue #58)        |
-   | `check-test-split.mjs`             | a unit test that opens a database, and a workspace whose tests no CI run executes (issue #93)                                                    |
-   | `check-typecheck-coverage.mjs`     | a TypeScript file outside every tsconfig, tests included, and a project file nothing runs (issue #95, issue #99)                                 |
-   | `check-migrations-reproducible.sh` | a migration history that does not rebuild `schema.prisma` from zero                                                                              |
-   | `check-i18n.mjs`                   | a locale missing a key German has, a translation whose ICU arguments or plural categories drifted, a stale machine translation (ADR-062)         |
-   | `check-i18n-keys.mjs`              | a namespace or literal key the code asks a translator for that the German catalogue lacks, with file and line, before tsc sees it (issue #325)   |
-   | `check-i18n-literals.mjs`          | a file that gained inline German interface text, and a baseline left looser than the code it describes (issue #98)                               |
-   | `check-secrets.sh`                 | a credential in a tracked or new file, or in any commit since the full history scan; printed redacted (issue #218)                               |
+   | Gate                               | Catches                                                                                                                                           |
+   | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | `check-dependency-boundaries.mjs`  | a manifest depending on a package the graph forbids                                                                                               |
+   | `check-env-example.mjs`            | a variable the code reads and `.env.example` does not document, or the reverse                                                                    |
+   | `check-brand-spelling.mjs`         | `Exocortex` where a human reads it (rule 10)                                                                                                      |
+   | `check-semantic-colours.mjs`       | a literal colour in the interface instead of a token (rule 9, `DESIGN.md` §7, issue #128)                                                         |
+   | `check-mcp-catalog.mjs`            | a REST route with no tool behind it, and a tool calling a route that is gone (rule 11, ADR-014)                                                   |
+   | `check-capability-parity.mjs`      | a tool the built-in AI does not get, a screen no agent can reach, a stale matrix (rule 12, ADR-025)                                               |
+   | `check-feature-coverage.mjs`       | a tool, screen or automation trigger the feature registry does not describe, and a claim that matches nothing (rule 15, ADR-040)                  |
+   | `check-palette-coverage.mjs`       | a screen the command palette cannot open and no reason excuses, a command opening a gone screen, a settings group without search words (rule 16)  |
+   | `check-docs-current.mjs`           | a package, queue, maintenance task, compose service or unit no central document names, and claims the tree disproves (rule 13, issue #58)         |
+   | `check-test-split.mjs`             | a unit test that opens a database, and a workspace whose tests no CI run executes (issue #93)                                                     |
+   | `check-typecheck-coverage.mjs`     | a TypeScript file outside every tsconfig, tests included, and a project file nothing runs (issue #95, issue #99)                                  |
+   | `check-migrations-reproducible.sh` | a migration history that does not rebuild `schema.prisma` from zero                                                                               |
+   | `check-i18n.mjs`                   | a locale missing a key German has, a translation whose ICU arguments or plural categories drifted, a stale machine translation (ADR-062)          |
+   | `check-i18n-keys.mjs`              | a namespace or literal key the code asks a translator for that the German catalogue lacks, with file and line, before tsc sees it (issue #325)    |
+   | `check-i18n-literals.mjs`          | a file that gained inline German interface text, and a baseline left looser than the code it describes (issue #98)                                |
+   | `check-secrets.sh`                 | a credential in a tracked or new file, or in any commit since the full history scan; printed redacted (issue #218)                                |
+   | `check-dependency-audit.mjs`       | a critical advisory anywhere or a high one in production, without a dated exception in `.dependency-audit.json`; a lockfile no scan covers (#219) |
 
    Each one prints its findings and one sentence on how to fix them. The
    migration gate replays the whole history onto a throwaway Postgres container
@@ -382,6 +383,17 @@ bash scripts/deploy.sh --dry-run      # everything up to the first change, then 
    never the value. Exceptions live in `.gitleaks.toml` only, each with path,
    value pattern and reason; `docs/security.md` ("Secret scanning") says what
    to do with a real finding.
+
+   The dependency gate asks the advisory database through `pnpm audit` (and
+   `npm audit` for the Firefox harness's own lockfile), so it needs the
+   registry and is red without it, like the install step before it. It is live:
+   a commit that was green yesterday can be red today because an advisory was
+   published overnight. That must not hold up an urgent deploy unnoticed, so
+   the red message says how to take the fix or add a dated exception to
+   `.dependency-audit.json`; `docs/security.md` ("Dependency advisories") has
+   the severity rules and the process. The same script runs daily in
+   `.github/workflows/dependency-audit.yml`, and Dependabot proposes the
+   security updates as pull requests that go through this build.
 
 5. **Build**, one package at a time in dependency order, web last. The order
    comes out of `scripts/dependency-graph.mjs`, so a new package cannot be
@@ -711,6 +723,14 @@ again rather than trusting a green tick from somewhere else.
 A run takes around a quarter of an hour, and a private repository pays for its
 minutes, so the workflow cancels an older run on the same ref when a new push
 lands.
+
+A second workflow, `.github/workflows/dependency-audit.yml`, runs only the
+dependency advisory gate (`node scripts/check-dependency-audit.mjs --all`),
+daily at 05:17 UTC and by hand (`gh workflow run dependency-audit`). It installs
+nothing and checks no rule `build.sh` does not; it exists because an untouched
+commit never asks the advisory database again. A red run arrives as GitHub's
+failed-workflow notice. GitHub pauses scheduled workflows in a repository
+without activity for sixty days; a push re-enables them.
 
 ### What is checked here and what only in the CI
 

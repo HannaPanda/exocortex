@@ -30,6 +30,7 @@ authorization mechanism.
 | All user input is validated                                | `ZodValidationPipe` + `packages/contracts`; job payloads in `createTypedWorker`                                                                                 | "request validation rejects malformed payloads"                                                                               |
 | Destructive operations are audited                         | `OutboxService.writeAudit` in the same transaction                                                                                                              | `AuditLog` rows; audit metadata never contains content                                                                        |
 | No credential enters the repository                        | `scripts/check-secrets.sh` with `.gitleaks.toml`, a hard gate in `scripts/build.sh` (issue #218)                                                                | `gates.test.ts` → "secret scanning"                                                                                           |
+| No known critical or high advisory ships unhandled         | `scripts/check-dependency-audit.mjs` with `.dependency-audit.json`, a hard gate in `scripts/build.sh`, daily in `dependency-audit.yml` (issue #219)             | `gates.test.ts` → "dependency advisories"                                                                                     |
 | Secrets are redacted from logs                             | `packages/logger/src/redaction.ts`                                                                                                                              | `logger.test.ts` (4 tests)                                                                                                    |
 | Document contents are not written to logs                  | the same redaction list covers `yjsState`, `proseMirrorJson`, `plainText`, `markdown`, `content`                                                                | `logger.test.ts` → "redacts document payloads"                                                                                |
 | Passwords and session tokens are never logged              | redaction list + Better Auth stores only hashes                                                                                                                 | `logger.test.ts`                                                                                                              |
@@ -743,6 +744,56 @@ places named under "Writing about a vulnerability in public". Once it is
 rotated, a pushed commit that still carries it is excepted with an
 `[[allowlists]]` entry naming that commit and the rotation, never by moving
 `REVIEWED_THROUGH`.
+
+## Dependency advisories
+
+Since issue #219 a hard gate checks the resolved dependency tree against the
+GitHub advisory database: `scripts/check-dependency-audit.mjs`, run by
+`scripts/build.sh` (so on every push, every pull request and every deploy) and
+once a day by `.github/workflows/dependency-audit.yml`, which runs the same
+script and holds no rule of its own. It is the one entry point; there is no
+second list of severities anywhere.
+
+- **What it reads**: `pnpm-lock.yaml` through `pnpm audit`, once for the
+  production scope (`dependencies` and `optionalDependencies`) and once for
+  the development scope, and `e2e/firefox-harness/package-lock.json` through
+  `npm audit --package-lock-only`. Every other manifest or lockfile git knows
+  has to be named in the script with the reason nothing installs it (the
+  Strands spike, which has no lockfile; the Hermes provider, while its
+  `dependencies` list stays empty, which the gate checks). A new lockfile
+  nobody named turns it red.
+- **What is red**: a critical advisory in either scope, and a high one in
+  production. Critical counts in development too, because a compromised
+  release (malware) is filed as critical and a build tool runs on the
+  deployment host. A high advisory on a development-only package is printed
+  and counted but not red: it describes input an attacker would first have to
+  get into the build, and blocking an urgent deploy on a linter's dependency
+  would teach people to write exceptions without reading them. Moderate and
+  low are counted; `--all` lists them.
+- **Live on purpose.** The advisory database changes daily, so the same commit
+  can go red overnight; that is what the scheduled run is for. When the
+  registry cannot be asked, the gate is red rather than skipped.
+- **Exceptions** are entries in `.dependency-audit.json`: advisory id,
+  package, the reason the fix cannot be taken now (no release yet, a parent
+  that pins the old version), the day it was added and the day it expires, at
+  most 90 days later. An expired exception that still matches is red again; one
+  that no longer matches is printed as removable, never red, so the update
+  that fixed it passes. pnpm's own `auditConfig` ignore lists are refused,
+  because they neither say why nor expire.
+- **Updates** come from Dependabot (`.github/dependabot.yml`): security
+  updates only, patch and minor fixes grouped into one pull request, majors on
+  their own, the holds of `docs/deviations.md` as `ignore` entries, version
+  updates off. Each pull request runs the ordinary build, and nothing merges
+  itself.
+
+When the gate goes red on a new advisory, the order is: take the fix if a
+patch or minor release inside the pins has it (`pnpm update -r <package>`,
+then `node scripts/check-dependency-audit.mjs`), commit, deploy. If no fix can
+be taken yet and the deploy cannot wait, add a dated exception in the same
+commit as the deploy and say in the reason what blocks the fix. The exception
+file is public, so it names the package, the advisory id and the severity, which
+the advisory database publishes anyway; whether and how the advisory is
+reachable in this deployment is decided and written down privately, as below.
 
 ## Reporting
 

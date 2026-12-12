@@ -1,0 +1,64 @@
+# Dependabot proposes security updates, and nothing else (issue #219).
+#
+# Version updates are off (`open-pull-requests-limit: 0`): every dependency in
+# this repository is pinned exactly on purpose, and a bump is a decision with a
+# measurement behind it (docs/deviations.md, issue #61). Security updates are
+# not counted against that limit, so an advisory on a pinned package still
+# becomes a pull request. They need "Dependabot alerts" and "Dependabot
+# security updates" switched on in the repository settings, which they are
+# since 2026-12-12.
+#
+# A pull request from here is validated like any other: `build.yml` runs
+# `scripts/build.sh`, whose dependency gate reads the same advisories. Nothing
+# merges itself; a person reads the changelog and merges.
+#
+# The `ignore` entries carry the holds a security fix must not jump over on its
+# own. Each names the document with the reason.
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      # Patch and minor fixes in one pull request, so one build answers for
+      # them together. A fix that needs a major version stays a pull request of
+      # its own, because it is a migration rather than an update.
+      security-patches:
+        applies-to: security-updates
+        patterns: ['*']
+        update-types: [patch, minor]
+    ignore:
+      # ESLint 10: two plugins have no peer range for it (docs/deviations.md 2).
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
+      # Prisma 8: the registry has tagged release candidates `latest`, and a
+      # major Prisma is a migration of its own (driver adapter, generated
+      # client), never a side effect of an advisory.
+      - dependency-name: prisma
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@prisma/*'
+        update-types: ['version-update:semver-major']
+    commit-message:
+      prefix: deps
+
+  # The Firefox harness keeps its own npm lockfile outside the workspace
+  # (e2e/firefox-harness/package.json says why).
+  - package-ecosystem: npm
+    directory: /e2e/firefox-harness
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: deps
+
+  # The actions the two workflows use, for advisories on an action itself.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: ci

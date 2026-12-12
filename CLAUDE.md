@@ -233,12 +233,13 @@ bash scripts/deploy.sh # build.sh, then migrations, nginx, the four units,
                        # readiness, and the deploy marker last.
 ```
 
-`build.sh` is the one to reach for: it runs the sixteen hard gates that have no
+`build.sh` is the one to reach for: it runs the seventeen hard gates that have no
 bypass (package boundaries, `.env.example` sync, brand spelling, semantic
 colours, MCP catalogue completeness, capability parity, feature registry
 coverage, command palette coverage, documentation currency, the unit/integration test split, typecheck
 coverage, migration reproducibility, message catalogue parity, the message
-keys the code uses, the inline text ratchet, secret scanning) as well as the checks below, in
+keys the code uses, the inline text ratchet, secret scanning, dependency
+advisories) as well as the checks below, in
 the right order and without racing the live units for memory. Every heavy step
 runs inside a memory limit of its own (`scripts/memory-scope.sh`, issue #325):
 `EXOCORTEX_BUILD_MEMORY_MAX` (default 5G) for builds, linters and tests,

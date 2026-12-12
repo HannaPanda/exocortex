@@ -1422,6 +1422,139 @@ describe('secret scanning (check-secrets.sh)', () => {
   });
 });
 
+describe('dependency advisories (check-dependency-audit.mjs)', () => {
+  /**
+   * The verdict is a pure function of findings, exceptions and a day, so its
+   * rules are proven here without the registry. The live cases below prove the
+   * script still calls it, still covers every lockfile, and fails closed.
+   */
+  interface Finding {
+    readonly advisory: string;
+    readonly package: string;
+    readonly versions: readonly string[];
+    readonly severity: string;
+    readonly scope: 'prod' | 'dev';
+    readonly source: string;
+    readonly title: string;
+  }
+  interface Exception {
+    readonly advisory: string;
+    readonly package: string;
+    readonly added: string;
+    readonly expires: string;
+    readonly reason: string;
+  }
+  interface Verdict {
+    readonly blocking: readonly Finding[];
+    readonly excepted: readonly { finding: Finding; exception: Exception }[];
+    readonly expired: readonly { finding: Finding; exception: Exception }[];
+    readonly reported: readonly Finding[];
+    readonly unused: readonly Exception[];
+  }
+  const load = async () =>
+    (await import('./lib/dependency-audit.mjs')) as {
+      evaluate: (
+        findings: readonly Finding[],
+        exceptions: readonly Exception[],
+        today: string,
+      ) => Verdict;
+      validateExceptions: (document: unknown, today: string) => string[];
+    };
+  const finding = (severity: string, scope: 'prod' | 'dev', pkg = 'probe-package'): Finding => ({
+    advisory: 'GHSA-2222-3333-4444',
+    package: pkg,
+    versions: ['1.0.0'],
+    severity,
+    scope,
+    source: 'pnpm-lock.yaml',
+    title: '',
+  });
+  const exception = (expires: string, pkg = 'probe-package'): Exception => ({
+    advisory: 'GHSA-2222-3333-4444',
+    package: pkg,
+    added: '2026-12-01',
+    expires,
+    reason: 'No fixed release exists yet for this probe package.',
+  });
+
+  it('is green on the repository as it stands', () => {
+    const result = gate('check-dependency-audit.mjs');
+    expect(result.output).toContain('No unhandled critical or high advisory');
+    expect(result.status).toBe(0);
+  });
+
+  it('blocks critical in either scope and high in production, and only reports the rest', async () => {
+    const { evaluate } = await load();
+    const verdict = evaluate(
+      [
+        finding('critical', 'dev', 'a'),
+        finding('high', 'prod', 'b'),
+        finding('high', 'dev', 'c'),
+        finding('moderate', 'prod', 'd'),
+      ],
+      [],
+      '2026-12-12',
+    );
+    expect(verdict.blocking.map((entry) => entry.package)).toEqual(['a', 'b']);
+    expect(verdict.reported.map((entry) => entry.package)).toEqual(['c', 'd']);
+  });
+
+  it('lets a dated exception cover a finding until it expires, and blocks it again after', async () => {
+    const { evaluate } = await load();
+    const covered = evaluate([finding('high', 'prod')], [exception('2026-12-20')], '2026-12-12');
+    expect(covered.blocking).toHaveLength(0);
+    expect(covered.excepted).toHaveLength(1);
+    const lapsed = evaluate([finding('high', 'prod')], [exception('2026-12-20')], '2026-12-21');
+    expect(lapsed.expired).toHaveLength(1);
+    expect(lapsed.excepted).toHaveLength(0);
+  });
+
+  it('names an exception that matches nothing any more without going red over it', async () => {
+    const { evaluate } = await load();
+    const verdict = evaluate([], [exception('2026-12-20')], '2026-12-12');
+    expect(verdict.unused).toHaveLength(1);
+    expect(verdict.blocking).toHaveLength(0);
+  });
+
+  it('refuses an exception without a reason or running longer than ninety days', async () => {
+    const { validateExceptions } = await load();
+    expect(validateExceptions({ exceptions: [exception('2027-01-15')] }, '2026-12-12')).toEqual([]);
+    expect(
+      validateExceptions(
+        { exceptions: [{ ...exception('2027-01-15'), reason: '' }] },
+        '2026-12-12',
+      ).join(' '),
+    ).toContain('reason');
+    expect(
+      validateExceptions({ exceptions: [exception('2027-06-01')] }, '2026-12-12').join(' '),
+    ).toContain('90 days');
+  });
+
+  it('goes red on a lockfile no scan covers', () => {
+    writeProbe('tools/gate-probe/package-lock.json', '{}\n');
+    const result = gate('check-dependency-audit.mjs');
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain('tools/gate-probe/package-lock.json');
+  });
+
+  it('refuses an ignore list pnpm would read silently', () => {
+    editFile('pnpm-workspace.yaml', (source) => `${source}\nauditConfig:\n  ignoreGhsas: []\n`);
+    const result = gate('check-dependency-audit.mjs');
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain('.dependency-audit.json');
+  });
+
+  it('goes red rather than skipping when the advisory database cannot be asked', () => {
+    const closed = 'http://127.0.0.1:9/';
+    const result = run('node', ['scripts/check-dependency-audit.mjs'], {
+      npm_config_registry: closed,
+      NPM_CONFIG_REGISTRY: closed,
+    });
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain('could not run');
+  });
+});
+
 describe('build.sh', () => {
   it('refuses to run on a dirty working tree, before touching anything', () => {
     writeProbe('__gate_probe__.txt', 'untracked\n');

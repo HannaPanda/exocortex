@@ -1,0 +1,19 @@
+{
+  "$comment": "Dated exceptions for the dependency audit gate (scripts/check-dependency-audit.mjs, issue #219). One entry per advisory and package: why it cannot be fixed now, when it was added, and when somebody has to look again (at most 90 days later). The reason names what blocks the fix, never how the advisory could be reached here; that belongs in a private advisory (docs/security.md, \"Dependency advisories\").",
+  "exceptions": [
+    {
+      "advisory": "GHSA-7589-6fvf-x4pw",
+      "package": "effect",
+      "added": "2026-12-12",
+      "expires": "2027-02-12",
+      "reason": "@prisma/config pins effect 3.20.0 exactly, in the newest Prisma 7 release (7.10.1). No fixed version can be taken until Prisma releases one; an override would run the Prisma CLI on a version it was never tested with."
+    },
+    {
+      "advisory": "GHSA-37g9-w4hg-h9qr",
+      "package": "ws",
+      "added": "2026-12-12",
+      "expires": "2026-12-26",
+      "reason": "Reaches the tree through engine.io-client 6.6.8 (from socket.io-client), which pins ws ~8.21. engine.io-client 6.6.9 widens that to ^8.23 but is younger than pnpm's minimum release age; take it with the next update."
+    }
+  ]
+}

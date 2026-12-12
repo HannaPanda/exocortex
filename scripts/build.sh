@@ -164,6 +164,10 @@ run_gate "inline text ratchet"  node scripts/check-i18n-literals.mjs
 # Gitleaks, pinned and checksum-verified, over the tracked tree and every
 # commit since the full history scan; findings are printed redacted (#218).
 run_gate "secret scanning"      bash scripts/check-secrets.sh
+# The resolved tree against the advisory database: critical anywhere and high
+# in production are red unless .dependency-audit.json carries a dated
+# exception for them (#219). Live on purpose, so a commit can go red overnight.
+run_gate "dependency advisories" node scripts/check-dependency-audit.mjs
 ok "All hard gates green."
 
 # --- 5. Build ----------------------------------------------------------------

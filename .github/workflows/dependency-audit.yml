@@ -1,0 +1,42 @@
+# The dependency advisory gate on a clock (issue #219).
+#
+# `build.yml` asks the advisory database on every push and pull request, but a
+# commit nobody touches never asks again, and advisories are published every
+# day. This workflow runs the very same gate, `scripts/check-dependency-audit.mjs`,
+# once a day against master. It holds no rule of its own: severity, scopes and
+# exceptions live in that script and in `.dependency-audit.json`, exactly as
+# `build.sh` runs them.
+#
+# A red run is GitHub's ordinary failed-workflow notice to whoever owns the
+# schedule. What to do then is in docs/security.md ("Dependency advisories"):
+# update, or add a dated exception, or handle it privately if it is reachable.
+#
+# It installs nothing: the audit reads the lockfiles, so Node and the pnpm
+# version `packageManager` pins are all it needs. No secrets.
+name: dependency-audit
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: advisories against the lockfiles
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - name: scripts/check-dependency-audit.mjs --all
+        run: node scripts/check-dependency-audit.mjs --all

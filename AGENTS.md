@@ -64,30 +64,31 @@ mechanical rather than a matter of judgement.
 Change one of the things on the left, update the documents on the right **in the
 same commit series**:
 
-| If the change touches                                                            | Update                                                                                                    |
-| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| a capability a human can use                                                     | `docs/capability-matrix.md` (regenerate), an entry in `packages/features`, the recipe doc for that area   |
-| a queue, a processor, a maintenance task, a schedule                             | `docs/background-jobs.md`                                                                                 |
-| a package, an application, a package boundary                                    | `README.md` layout, `CLAUDE.md` repository map                                                            |
-| a process, a socket, the outbox, the event flow                                  | `docs/architecture.md`                                                                                    |
-| a setting, its scope, its ceiling                                                | `docs/admin.md`, `.env.example` if it has a bootstrap fallback                                            |
-| a deployment unit, a container, an nginx route, a backup                         | `deploy/README.md`                                                                                        |
-| a token, a control variant, a reusable UI pattern, focus or responsive behaviour | `DESIGN.md`, its example on `/design-system`, `docs/design-system-inventory.md`, the screenshot baselines |
-| a hard gate, a check in `build.sh`, the CI workflow                              | `deploy/README.md`, the command tables in `README.md` and `CLAUDE.md`                                     |
-| the licence, or what a contribution may be used for                              | `LICENSE`, `CONTRIBUTING.md`, `LICENSE-GRANTS.md`, `README.md`                                            |
-| a compose service or a host port                                                 | `docs/local-development.md`                                                                               |
-| an MCP or AI tool                                                                | `docs/mcp.md`                                                                                             |
-| interface text, a message namespace, a locale, the translation tool              | `docs/i18n.md`, and `pnpm i18n:translate` in the same commit series                                       |
-| a mail template, or what may send mail                                           | `docs/mail.md`                                                                                            |
-| a notification occasion, a channel, a delivery mode                              | `docs/notifications.md`                                                                                   |
-| a span, a trace attribute, what is recorded about a run                          | `docs/observability.md`                                                                                   |
-| who may reach a page, or what a credential may reach                             | `docs/sharing.md`, `docs/security.md`                                                                     |
-| a value that looks like a credential, a secret-scanning exception                | `.gitleaks.toml` (path, value pattern, reason), `docs/security.md` ("Secret scanning")                    |
-| where a kind of behaviour is tested, a new test suite                            | `docs/local-development.md`                                                                               |
-| a decision that contradicts an ADR                                               | a new ADR in `docs/adr/`, and the ADR list in `CLAUDE.md`                                                 |
-| what the product can and cannot do                                               | the "What works today" and "Not built" sections of `README.md`                                            |
-| a screen, a settings group, a frequent or hidden action                          | a command in `apps/web/src/components/palette`, `docs/command-palette.md`                                 |
-| a setting a person can change                                                    | a group of the settings dialog (`components/settings-dialog/sections.ts`), `docs/admin.md`                |
+| If the change touches                                                            | Update                                                                                                     |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| a capability a human can use                                                     | `docs/capability-matrix.md` (regenerate), an entry in `packages/features`, the recipe doc for that area    |
+| a queue, a processor, a maintenance task, a schedule                             | `docs/background-jobs.md`                                                                                  |
+| a package, an application, a package boundary                                    | `README.md` layout, `CLAUDE.md` repository map                                                             |
+| a process, a socket, the outbox, the event flow                                  | `docs/architecture.md`                                                                                     |
+| a setting, its scope, its ceiling                                                | `docs/admin.md`, `.env.example` if it has a bootstrap fallback                                             |
+| a deployment unit, a container, an nginx route, a backup                         | `deploy/README.md`                                                                                         |
+| a token, a control variant, a reusable UI pattern, focus or responsive behaviour | `DESIGN.md`, its example on `/design-system`, `docs/design-system-inventory.md`, the screenshot baselines  |
+| a hard gate, a check in `build.sh`, the CI workflow                              | `deploy/README.md`, the command tables in `README.md` and `CLAUDE.md`                                      |
+| the licence, or what a contribution may be used for                              | `LICENSE`, `CONTRIBUTING.md`, `LICENSE-GRANTS.md`, `README.md`                                             |
+| a compose service or a host port                                                 | `docs/local-development.md`                                                                                |
+| an MCP or AI tool                                                                | `docs/mcp.md`                                                                                              |
+| interface text, a message namespace, a locale, the translation tool              | `docs/i18n.md`, and `pnpm i18n:translate` in the same commit series                                        |
+| a mail template, or what may send mail                                           | `docs/mail.md`                                                                                             |
+| a notification occasion, a channel, a delivery mode                              | `docs/notifications.md`                                                                                    |
+| a span, a trace attribute, what is recorded about a run                          | `docs/observability.md`                                                                                    |
+| who may reach a page, or what a credential may reach                             | `docs/sharing.md`, `docs/security.md`                                                                      |
+| a value that looks like a credential, a secret-scanning exception                | `.gitleaks.toml` (path, value pattern, reason), `docs/security.md` ("Secret scanning")                     |
+| a dependency advisory exception, a new lockfile or manifest                      | `.dependency-audit.json` (advisory, package, reason, expiry), `docs/security.md` ("Dependency advisories") |
+| where a kind of behaviour is tested, a new test suite                            | `docs/local-development.md`                                                                                |
+| a decision that contradicts an ADR                                               | a new ADR in `docs/adr/`, and the ADR list in `CLAUDE.md`                                                  |
+| what the product can and cannot do                                               | the "What works today" and "Not built" sections of `README.md`                                             |
+| a screen, a settings group, a frequent or hidden action                          | a command in `apps/web/src/components/palette`, `docs/command-palette.md`                                  |
+| a setting a person can change                                                    | a group of the settings dialog (`components/settings-dialog/sections.ts`), `docs/admin.md`                 |
 
 Four of these are enforced and cannot be forgotten:
 `scripts/check-capability-parity.mjs` and `scripts/check-feature-coverage.mjs`
