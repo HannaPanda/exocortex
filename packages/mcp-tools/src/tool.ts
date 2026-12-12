@@ -212,6 +212,18 @@ export function excerptForeignness(
     : { untrustedOrigin: 'attachment' };
 }
 
+/**
+ * What a work item's reports say about foreign text (issue #397): a result,
+ * note or working state a run wrote after it had read some. Read from the
+ * API's `foreignOrigins`, never from the text, like `excerptForeignness`.
+ */
+export function reportForeignness(
+  origins: readonly UntrustedOrigin[],
+): Pick<ToolResult, 'untrustedOrigin'> {
+  const [first] = origins;
+  return first === undefined ? {} : { untrustedOrigin: first };
+}
+
 /** Existential wrapper so a heterogeneous catalogue stays typed without `any`. */
 export interface AnyToolDefinition {
   name: string;

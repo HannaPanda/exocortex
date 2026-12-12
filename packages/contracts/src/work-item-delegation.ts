@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { aiReasoningLevelSchema } from './ai-models';
-import { aiWriteModeSchema } from './ai-trust';
+import { aiWriteModeSchema, untrustedOriginSchema } from './ai-trust';
 import { idSchema, isoDateTimeSchema } from './primitives';
 import {
   WORK_ITEM_GOAL_MAX_CHARS,
@@ -100,6 +100,8 @@ export const workItemChildResultSchema = z.object({
     .object({ id: idSchema, status: z.string(), errorCode: z.string().nullable() })
     .nullable(),
   closedAt: isoDateTimeSchema.nullable(),
+  /** Foreign text behind the result (issue #397); a run handed it reads it as foreign. */
+  foreignOrigins: z.array(untrustedOriginSchema),
 });
 export type WorkItemChildResult = z.infer<typeof workItemChildResultSchema>;
 

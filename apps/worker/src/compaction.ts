@@ -1,4 +1,5 @@
 import { type AiProvider, estimateConversationTokens, estimateMessageTokens } from '@exocortex/ai';
+import { firstForeignOrigin } from '@exocortex/contracts';
 import { type AiConversationMessage, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { type RedisEventBus } from '@exocortex/queue';
@@ -200,6 +201,13 @@ async function summarizeAndSupersede(input: {
         role: 'SYSTEM',
         content: summaryContent,
         isSummary: true,
+        // A summary of foreign text is foreign text (issue #397): it inherits
+        // the first origin of what it took in.
+        untrustedOrigin: firstForeignOrigin(
+          toSummarize.flatMap((message) =>
+            message.untrustedOrigin === null ? [] : [message.untrustedOrigin],
+          ),
+        ),
         estimatedTokens: summaryEstimatedTokens,
       },
     });

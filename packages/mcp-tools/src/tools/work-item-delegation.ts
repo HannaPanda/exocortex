@@ -11,7 +11,7 @@ import {
   type WorkItemChildResult,
 } from '@exocortex/contracts';
 
-import { type AnyToolDefinition, defineTool } from '../tool.js';
+import { type AnyToolDefinition, defineTool, reportForeignness } from '../tool.js';
 
 /**
  * Delegation (issue #144, ADR-072).
@@ -127,6 +127,7 @@ export const workItemChildResultsTool: AnyToolDefinition = defineTool({
         `${back} von ${result.children.length} Teilauftrag/Teilaufträgen zurück:${waiting}\n` +
         result.children.map(formatChild).join('\n'),
       data: result,
+      ...reportForeignness(result.children.flatMap((child) => child.foreignOrigins)),
     };
   },
 });
@@ -161,6 +162,7 @@ export const workItemAwaitChildrenTool: AnyToolDefinition = defineTool({
             ? 'Es gibt keine Teilaufträge, auf die zu warten wäre.'
             : `Alle sind schon zurück:\n${result.results.map(formatChild).join('\n')}`,
         data: result,
+        ...reportForeignness(result.results.flatMap((child) => child.foreignOrigins)),
       };
     }
     const pending = result.awaiting?.pendingChildIds.length ?? 0;

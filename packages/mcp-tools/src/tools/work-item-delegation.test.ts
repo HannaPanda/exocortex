@@ -40,6 +40,7 @@ function child(overrides: Record<string, unknown> = {}) {
     spentMicroUsd: 4_000,
     latestRun: { id: 'run1234567', status: 'completed', errorCode: null },
     closedAt: null,
+    foreignOrigins: [],
     ...overrides,
   };
 }
@@ -78,6 +79,7 @@ function childDetail() {
       grantedAt: null,
       blockedBy: null,
     },
+    foreignOrigins: [],
     agentProfile: null,
     effectiveBudgetMicroUsd: 100_000,
     spentMicroUsd: 0,

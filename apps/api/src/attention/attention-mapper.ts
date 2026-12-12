@@ -6,6 +6,7 @@ import {
   attentionResolutionSchema,
   type AttentionStatus,
   type AttentionSubjectPage,
+  parseForeignOrigins,
 } from '@exocortex/contracts';
 import {
   type AttentionKind as PrismaKind,
@@ -81,7 +82,7 @@ export const ATTENTION_SELECT = {
   raisedBy: USER_NAME,
   agentLabel: true,
   system: true,
-  workItem: { select: { id: true, title: true, status: true } },
+  workItem: { select: { id: true, title: true, status: true, foreignOrigins: true } },
   aiRun: { select: { id: true, conversationId: true, errorCode: true } },
   options: true,
   noteMode: true,
@@ -148,6 +149,7 @@ export function toAttentionItem(
             id: row.workItem.id,
             title: row.workItem.title,
             status: STATUS_FROM_PRISMA[row.workItem.status],
+            foreignOrigins: parseForeignOrigins(row.workItem.foreignOrigins),
           },
     run: row.aiRun,
     options: parseOptions(row.options),

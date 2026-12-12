@@ -8,7 +8,7 @@ import {
   workCheckpointResponseSchema,
 } from '@exocortex/contracts';
 
-import { type AnyToolDefinition, defineTool } from '../tool.js';
+import { type AnyToolDefinition, defineTool, reportForeignness } from '../tool.js';
 
 /**
  * Working states of delegated work (issue #142, ADR-069).
@@ -126,6 +126,7 @@ export const workItemCheckpointsTool: AnyToolDefinition = defineTool({
     return {
       text: result.checkpoints.map(formatCheckpoint).join('\n\n') + more,
       data: result,
+      ...reportForeignness(result.foreignOrigins),
     };
   },
 });

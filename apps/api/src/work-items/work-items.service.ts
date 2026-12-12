@@ -5,6 +5,7 @@ import {
   type AddWorkItemNoteRequest,
   type CreateWorkItemRequest,
   type DeleteWorkItemResponse,
+  firstForeignOrigin,
   type ListWorkItemsQuery,
   type StartWorkItemRunRequest,
   type StartWorkItemRunResponse,
@@ -54,7 +55,12 @@ import {
   writeModeToPrisma,
 } from './work-item-changes';
 import { WorkItemCheckpointsService } from './work-item-checkpoints.service';
-import { eventActor, writeDelegatedEvent, writeEvents } from './work-item-events';
+import {
+  eventActor,
+  markForeignReport,
+  writeDelegatedEvent,
+  writeEvents,
+} from './work-item-events';
 import {
   parseCriteria,
   parseResultFields,
@@ -333,6 +339,7 @@ export class WorkItemsService extends WorkItemTransitions {
 
     await this.prisma.$transaction(async (tx) => {
       await tx.workItem.update({ where: { id: existing.id }, data: { updatedAt: new Date() } });
+      await markForeignReport(tx, existing.id, input.actor);
       await tx.workItemEvent.create({
         data: {
           ...eventActor(existing.id, input.actor, input.correlationId),
@@ -470,6 +477,8 @@ export class WorkItemsService extends WorkItemTransitions {
           resultFields: item.resultFields,
         }),
       },
+      // Its goal, result and working state may be a foreign run's words.
+      untrustedOrigin: firstForeignOrigin(row.foreignOrigins),
     });
     const run = posted.run;
     if (run === null) throw AppError.internal('Starting the run produced no run');

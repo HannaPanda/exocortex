@@ -700,6 +700,9 @@ class RunExecution {
         toolCallId: call.id,
         toolName: call.name,
         runId: run.id,
+        // The answer stays in the conversation, so the next run reads it
+        // too: it has to read it as foreign as well (issue #397).
+        untrustedOrigin: result.untrustedOrigin ?? null,
         estimatedTokens: estimateMessageTokens({ role: 'tool', content: result.text }),
       });
 

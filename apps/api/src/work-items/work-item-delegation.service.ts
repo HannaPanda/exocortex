@@ -10,6 +10,8 @@ import {
   type ChildResultsResponse,
   type DelegateWorkRequest,
   type DelegateWorkResponse,
+  firstForeignOrigin,
+  parseForeignOrigins,
   WORK_ITEM_MAX_CHILDREN,
   type WorkItemChildResult,
   type WorkItemDetail,
@@ -67,6 +69,7 @@ const CHILD_RESULT_SELECT = {
   acceptanceCriteria: true,
   closedAt: true,
   createdAt: true,
+  foreignOrigins: true,
   refs: {
     where: { role: 'RESULT' },
     select: { document: { select: { id: true, title: true } } },
@@ -375,6 +378,7 @@ export class WorkItemDelegationService implements OnModuleInit {
             ? null
             : { id: latest.id, status: latest.status.toLowerCase(), errorCode: latest.errorCode },
         closedAt: row.closedAt?.toISOString() ?? null,
+        foreignOrigins: parseForeignOrigins(row.foreignOrigins),
       };
     });
   }
@@ -579,6 +583,8 @@ export class WorkItemDelegationService implements OnModuleInit {
       correlationId,
       workItemId: parent.id,
       request: { content: buildChildrenReturnedPrompt({ workItem: parent, children }) },
+      // A part's result may be the words of a run that read foreign text.
+      untrustedOrigin: firstForeignOrigin(children.flatMap((child) => child.foreignOrigins)),
     });
     if (posted.run === null) throw AppError.internal('Carrying the work on produced no run');
     return posted.run.id;

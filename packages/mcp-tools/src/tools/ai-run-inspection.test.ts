@@ -82,6 +82,7 @@ const inspection: AiRunInspection = {
         ],
       },
     ],
+    carriedForeignOrigins: [],
   },
   toolResults: [{ origin: 'web', calls: 1, chars: 5000 }],
   timeline: [
@@ -125,6 +126,23 @@ describe('aiRunInspectTool (issue #145)', () => {
       '+3.0 s exo_web_fetch succeeded, 5000 Zeichen, Fremdinhalt (web) (0.8 s)',
     );
     expect(result.text).toContain('Korrelations-ID: corr-1');
+  });
+
+  it('names foreign text a run inherited from its conversation (issue #397)', async () => {
+    const carried = {
+      ...inspection,
+      context: { ...inspection.context, carriedForeignOrigins: ['attachment'] },
+    };
+    const client: ExocortexApiClient = {
+      async request(input) {
+        return input.responseSchema.parse(carried);
+      },
+      async upload() {
+        throw new Error('not used');
+      },
+    };
+    const result = await aiRunInspectTool.run(client, { runId: 'run1234567' });
+    expect(result.text).toContain('Fremdinhalt aus früheren Läufen dieses Chats (attachment)');
   });
 
   it('is offered to external agents only', () => {

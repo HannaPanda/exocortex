@@ -7,7 +7,9 @@ import {
   combineAttachmentTrust,
   decideMutation,
   fenceUntrustedContent,
+  firstForeignOrigin,
   isUntrustedOrigin,
+  parseForeignOrigins,
   UNTRUSTED_CONTENT_SECTION,
   type UntrustedOrigin,
 } from './ai-trust';
@@ -147,6 +149,21 @@ describe('fenceUntrustedContent', () => {
     const opening = fenced.split('\n')[0] ?? '';
     expect(UNTRUSTED_CONTENT_SECTION).toContain(opening.slice(0, '<<<FREMDINHALT'.length));
     expect(UNTRUSTED_CONTENT_SECTION).toContain('<<<ENDE FREMDINHALT>>>');
+  });
+});
+
+describe('parseForeignOrigins (issue #397)', () => {
+  it('reads the origins a run names and drops everything else', () => {
+    expect(parseForeignOrigins('web, attachment,web')).toEqual(['web', 'attachment']);
+    expect(parseForeignOrigins(['external-mcp', 'internal', 'bogus'])).toEqual(['external-mcp']);
+    expect(parseForeignOrigins(undefined)).toEqual([]);
+    expect(parseForeignOrigins('')).toEqual([]);
+  });
+
+  it("can never name the deployment's own text as foreign", () => {
+    expect(parseForeignOrigins('internal')).toEqual([]);
+    expect(firstForeignOrigin(['internal'])).toBeNull();
+    expect(firstForeignOrigin(['mail', 'web'])).toBe('mail');
   });
 });
 

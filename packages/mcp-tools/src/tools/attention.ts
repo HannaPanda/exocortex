@@ -11,7 +11,7 @@ import {
   withdrawAttentionSchema,
 } from '@exocortex/contracts';
 
-import { type AnyToolDefinition, defineTool } from '../tool.js';
+import { type AnyToolDefinition, defineTool, reportForeignness } from '../tool.js';
 
 /**
  * What needs a person (issue #139, ADR-067).
@@ -178,6 +178,9 @@ export const attentionListTool: AnyToolDefinition = defineTool({
     return {
       text: `${result.attentionItems.length} Eintrag/Einträge:\n${result.attentionItems.map(formatItem).join('\n')}${more}`,
       data: result,
+      ...reportForeignness(
+        result.attentionItems.flatMap((item) => item.workItem?.foreignOrigins ?? []),
+      ),
     };
   },
 });
@@ -197,7 +200,11 @@ export const attentionGetTool: AnyToolDefinition = defineTool({
       path: `/api/attention/${input.attentionItemId}`,
       responseSchema: attentionItemResponseSchema,
     });
-    return { text: formatItem(result.attentionItem).slice(2), data: result };
+    return {
+      text: formatItem(result.attentionItem).slice(2),
+      data: result,
+      ...reportForeignness(result.attentionItem.workItem?.foreignOrigins ?? []),
+    };
   },
 });
 

@@ -2,10 +2,12 @@ import { type ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { generateApiToken } from '@exocortex/auth';
+import { generateApiToken, issueServiceToken } from '@exocortex/auth';
 import { type ApiEnv, loadApiEnv, loadDotEnv } from '@exocortex/config';
 import { createPrismaClient, type PrismaClient } from '@exocortex/database';
 import { createLogger, type Logger } from '@exocortex/logger';
+
+import { currentForeignOrigins, runWithRequestContext } from '../common/correlation';
 
 import { type AuthService } from './auth.service';
 import { SessionGuard } from './session.guard';
@@ -27,6 +29,7 @@ const env: ApiEnv = loadApiEnv({
   BETTER_AUTH_SECRET: 'a'.repeat(32),
   BETTER_AUTH_URL: 'http://localhost:3210',
   COLLABORATION_TICKET_SECRET: 'b'.repeat(32),
+  SERVICE_TOKEN_SECRET: 'c'.repeat(32),
   S3_ENDPOINT: 'http://127.0.0.1:9110',
   S3_BUCKET: 'exocortex',
   S3_ACCESS_KEY_ID: 'key',
@@ -51,8 +54,11 @@ function noopHandler(): void {
 }
 class NoopController {}
 
-function contextFor(authorization: string): ExecutionContext {
-  const request = { headers: { authorization } };
+function contextFor(
+  authorization: string,
+  extraHeaders: Record<string, string> = {},
+): ExecutionContext {
+  const request = { headers: { authorization, ...extraHeaders } };
   return {
     getHandler: () => noopHandler,
     getClass: () => NoopController,
@@ -145,5 +151,44 @@ describe('SessionGuard bearer token authentication', () => {
     await expect(guard.canActivate(contextFor('Bearer not-a-known-prefix'))).rejects.toMatchObject({
       code: 'api_token_invalid',
     });
+  });
+});
+
+describe('SessionGuard and the foreign-origins header (issue #397)', () => {
+  const header = { 'x-exocortex-foreign-origins': 'web,internal,bogus' };
+
+  it("takes a run's mark from a service token, without anything it does not know", async () => {
+    const issued = issueServiceToken({
+      secret: env.SERVICE_TOKEN_SECRET ?? '',
+      userId,
+      purpose: 'ai-tools',
+      ttlSeconds: 60,
+      runId: 'run-foreign',
+    });
+    const seen = await runWithRequestContext({ correlationId: 'c' }, async () => {
+      await guard.canActivate(contextFor(`Bearer ${issued.token}`, header));
+      return currentForeignOrigins();
+    });
+    expect(seen).toEqual(['web']);
+  });
+
+  it('ignores it on any other credential', async () => {
+    const generated = generateApiToken();
+    await prisma.apiToken.create({
+      data: {
+        userId,
+        name: 'Foreign header token',
+        tokenHash: generated.tokenHash,
+        prefix: generated.prefix,
+      },
+    });
+    const seen = await runWithRequestContext(
+      { correlationId: 'c', foreignOrigins: ['attachment'] },
+      async () => {
+        await guard.canActivate(contextFor(`Bearer ${generated.secret}`, header));
+        return currentForeignOrigins();
+      },
+    );
+    expect(seen).toEqual([]);
   });
 });

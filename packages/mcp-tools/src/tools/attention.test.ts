@@ -45,7 +45,7 @@ function item(overrides: Record<string, unknown> = {}) {
     raisedBy: { kind: 'agent', userId: 'user1234567', name: 'Johanna' },
     agentLabel: 'claude-code',
     system: true,
-    workItem: { id: 'item1234567', title: 'Bericht', status: 'review' },
+    workItem: { id: 'item1234567', title: 'Bericht', status: 'review', foreignOrigins: [] },
     run: null,
     options: [
       { id: 'accept', label: null },

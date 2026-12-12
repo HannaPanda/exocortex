@@ -71,7 +71,9 @@
   },
   "toolResults": {
     "heading": "Letti durante l’esecuzione",
-    "row": "{calls, plural, one {# chiamata} many {# chiamate} other {# chiamate}}, {chars} caratteri"
+    "row": "{calls, plural, one {# chiamata} many {# chiamate} other {# chiamate}}, {chars} caratteri",
+    "carried": "Già nella chat",
+    "carriedHint": "Testo esterno letto da esecuzioni precedenti di questa chat. L’esecuzione è stata quindi considerata fin dall’inizio come un’esecuzione che ha letto contenuti esterni."
   },
   "origins": {
     "internal": "Da questa area di lavoro",

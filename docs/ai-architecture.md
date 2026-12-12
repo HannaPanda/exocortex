@@ -874,6 +874,14 @@ every page under its root and to new pages there, decided against the tree at
 each call. The fence, the screening and the prompt are defence in
 depth and grant nothing; see `docs/work-items.md`.
 
+The mark outlives the run that read the text (ADR-121): a fenced tool answer
+keeps its origin on its conversation message, a compaction summary inherits
+it, and a run starts marked by whatever is still in its context. What a
+marked run reports on a work item (result, notes, working states, a part's
+goal) marks the item through `x-exocortex-foreign-origins`, which the API
+takes from a service token only; whoever is handed those words reads them
+as foreign.
+
 The external MCP surface asks twice before an irreversible write, and both
 clients behind it ask a human anyway. The built-in loop has neither: it executes
 what the model asked for. That is defensible only while every sentence in the

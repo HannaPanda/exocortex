@@ -143,6 +143,13 @@ never a stored list. Moving, renaming and deleting stay proposals; a page
 granted on its own gets no new pages beside it. The detail answers
 `autonomy.subtrees` and `autonomy.newPagesPerRun`.
 
+A work item remembers foreign text in its reports (`foreignOrigins`, issue
+#397, ADR-121): when a run that had read foreign text writes its result, a
+note, a working state or a part's goal, the origins are added to the item, and
+they are never taken away. The detail, the child results, the checkpoint list
+and an attention item's `workItem` answer them; a run started from the item,
+resumed on it or handed its parts' results reads those words as foreign.
+
 ## Agent profile (issue #143, ADR-071)
 
 `agentProfileId` names the role the item's runs work in; null uses the

@@ -111,6 +111,12 @@ export interface FetchClientOptions {
    * reaches the domain through the API and nothing else.
    */
   traceparent?: () => string | undefined;
+  /**
+   * Headers read again for every request, for facts that change while the
+   * client lives: the built-in AI's loop names the foreign origins its run
+   * has read so far (issue #397).
+   */
+  dynamicHeaders?: () => Readonly<Record<string, string>>;
 }
 
 /**
@@ -184,6 +190,7 @@ export function createFetchApiClient(options: FetchClientOptions): ExocortexApiC
               : { [AGENT_CLIENT_HEADER]: agentSession.label }),
           }),
       ...options.headers,
+      ...options.dynamicHeaders?.(),
     };
   }
 

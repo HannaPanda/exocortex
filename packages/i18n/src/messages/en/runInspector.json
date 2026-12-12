@@ -71,7 +71,9 @@
   },
   "toolResults": {
     "heading": "Read during run",
-    "row": "{calls, plural, one {# call} other {# calls}}, {chars} characters"
+    "row": "{calls, plural, one {# call} other {# calls}}, {chars} characters",
+    "carried": "Already in chat",
+    "carriedHint": "External text read by earlier runs in this chat. This run was therefore considered to have read external content from the start."
   },
   "origins": {
     "internal": "From this workspace",

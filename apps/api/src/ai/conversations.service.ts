@@ -17,6 +17,7 @@ import {
   type PostConversationMessageRequest,
   type PostConversationMessageResponse,
   QUEUE_NAMES,
+  type UntrustedOrigin,
   type UpdateAiConversationRequest,
 } from '@exocortex/contracts';
 import {
@@ -444,6 +445,12 @@ export class ConversationsService {
      * where a message the person typed overtakes them.
      */
     answer?: { prelude: string };
+    /**
+     * Internal, like `workItemId`: the message hands on words a run wrote
+     * after reading foreign text (issue #397), a work item's report or a
+     * part's result. The run that reads it starts as having read foreign text.
+     */
+    untrustedOrigin?: UntrustedOrigin | null;
   }): Promise<PostConversationMessageResponse> {
     const conversation = await this.loadOwned(input.conversationId, input.userId);
 
@@ -549,6 +556,7 @@ export class ConversationsService {
         conversationId: conversation.id,
         role: 'USER',
         content,
+        untrustedOrigin: input.untrustedOrigin,
         estimatedTokens: estimateMessageTokens({ role: 'user', content }),
         createdAt: new Date(startedAt.getTime() + preludeMessages.length),
       },

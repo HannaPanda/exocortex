@@ -32,6 +32,7 @@ import {
   resolveRunProfile,
   type RunProfile,
 } from './ai-run/agent-profile';
+import { noteForeignBeforeFirstTurn } from './ai-run/carried-foreign';
 import { type ChatImagePixels, type RunPromptMessage } from './ai-run/chat-images';
 import { prepareChatPictures } from './ai-run/chat-pictures';
 import { contextEvent } from './ai-run/context-record';
@@ -662,12 +663,8 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
       describeImage,
       logger,
     });
-    // The page's pictures and the chat's are uploaded files (issue #56, #223):
-    // read before the first turn, foreign unless the requester's own upload,
-    // screened clean (ADR-096, ADR-102).
-    if (pagePictures?.foreign === true || chatFilesForeign) {
-      runner?.noteUntrustedContent('attachment');
-    }
+    const uploadsForeign = pagePictures?.foreign === true || chatFilesForeign;
+    const carried = await noteForeignBeforeFirstTurn(prisma, run, runner, uploadsForeign);
 
     const preamble: AiMessage[] = [...base, ...notes.map((note) => note.message)];
     const messages: RunPromptMessage[] = [
@@ -684,6 +681,7 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
         documentId: run.documentId,
         conversation: rest,
         tools: runner?.toolContext() ?? null,
+        carriedForeignOrigins: carried,
       }),
     );
 

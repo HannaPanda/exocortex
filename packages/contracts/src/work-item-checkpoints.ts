@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { untrustedOriginSchema } from './ai-trust';
 import { attentionKindSchema, attentionStatusSchema } from './attention';
 import { idSchema, isoDateTimeSchema } from './primitives';
 import { workItemParticipantSchema } from './work-items';
@@ -170,5 +171,7 @@ export type ListWorkCheckpointsQuery = z.infer<typeof listWorkCheckpointsQuerySc
 export const workCheckpointListResponseSchema = z.object({
   checkpoints: z.array(workCheckpointSchema),
   total: z.number().int(),
+  /** Foreign text behind the work's reports (issue #397), as on the work item. */
+  foreignOrigins: z.array(untrustedOriginSchema),
 });
 export type WorkCheckpointListResponse = z.infer<typeof workCheckpointListResponseSchema>;

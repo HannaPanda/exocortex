@@ -73,6 +73,7 @@ function detail() {
       grantedAt: null,
       blockedBy: null,
     },
+    foreignOrigins: [],
     agentProfile: null,
     effectiveBudgetMicroUsd: 500_000,
     spentMicroUsd: 12_000,
@@ -159,5 +160,14 @@ describe('work item tools', () => {
     expect(result.text).toContain('Notizen (id: page123456)');
     expect(result.text).toContain('run1234567 · completed');
     expect(result.text).toContain('12000 von 500000');
+    expect(result.untrustedOrigin).toBeUndefined();
+  });
+
+  it('marks a report a run wrote after reading foreign text (issue #397)', async () => {
+    const { client } = createFakeClient({
+      workItem: { ...detail(), foreignOrigins: ['web', 'attachment'] },
+    });
+    const result = await workItemGetTool.run(client, { workItemId: 'item1234567' });
+    expect(result.untrustedOrigin).toBe('web');
   });
 });

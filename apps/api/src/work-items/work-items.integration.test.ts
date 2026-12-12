@@ -5,6 +5,7 @@ import { loadDotEnv } from '@exocortex/config';
 import {
   MAX_AUTONOMOUS_NEW_PAGES_PER_RUN,
   type PostConversationMessageResponse,
+  type UntrustedOrigin,
 } from '@exocortex/contracts';
 import { createPrismaClient, type PrismaClient } from '@exocortex/database';
 import { createLogger } from '@exocortex/logger';
@@ -40,6 +41,8 @@ let service: WorkItemsService;
 let checkpoints: WorkItemCheckpointsService;
 let profiles: AgentProfilesService;
 const lastConversationRequest: { value: Record<string, unknown> | null } = { value: null };
+/** What the last posted message was marked with (issue #397). */
+const lastPostedOrigin: { value: string | null | undefined } = { value: undefined };
 const logger = createLogger({ name: 'api-test', level: 'silent' });
 let workspaceId: string;
 let otherWorkspaceId: string;
@@ -77,7 +80,9 @@ beforeAll(async () => {
       userId: string;
       workItemId?: string;
       request: { content: string };
+      untrustedOrigin?: string | null;
     }): Promise<Pick<PostConversationMessageResponse, 'run'>> => {
+      lastPostedOrigin.value = input.untrustedOrigin;
       const run = await prisma.aiRun.create({
         data: {
           workspaceId,
@@ -905,5 +910,108 @@ describe('scoped autonomy (issue #208, ADR-118)', () => {
       subtrees: [],
       grantedBy: null,
     });
+  });
+});
+
+describe('foreign text in reports (issue #397)', () => {
+  const assistant: () => WorkItemActor = () => ({
+    kind: 'assistant',
+    userId: ownerId,
+    agentLabel: null,
+  });
+  const asRunThatRead = <T>(origins: UntrustedOrigin[], operation: () => Promise<T>) =>
+    runWithRequestContext({ correlationId, foreignOrigins: origins }, operation);
+  const originsOf = async (id: string) =>
+    (await prisma.workItem.findUniqueOrThrow({ where: { id }, select: { foreignOrigins: true } }))
+      .foreignOrigins;
+
+  it('marks what a run that read foreign text reports, and only that', async () => {
+    const item = await createItem('Bericht nach Recherche');
+
+    // A person, and a run that read nothing, leave no mark.
+    await service.update({
+      workItemId: item.id,
+      actor: human(ownerId),
+      request: { result: 'Von Hand.' },
+      correlationId,
+    });
+    await asRunThatRead([], () =>
+      service.addNote({
+        workItemId: item.id,
+        actor: assistant(),
+        request: { note: 'Nichts Fremdes gelesen.' },
+        correlationId,
+      }),
+    );
+    expect(await originsOf(item.id)).toEqual([]);
+
+    // A person's request carries no run's mark, even inside a run's context.
+    await asRunThatRead(['web'], () =>
+      service.update({
+        workItemId: item.id,
+        actor: human(ownerId),
+        request: { result: 'Wieder von Hand.' },
+        correlationId,
+      }),
+    );
+    expect(await originsOf(item.id)).toEqual([]);
+
+    await asRunThatRead(['web'], () =>
+      service.update({
+        workItemId: item.id,
+        actor: assistant(),
+        request: { result: 'Laut einer Webseite ...' },
+        correlationId,
+      }),
+    );
+    await asRunThatRead(['attachment'], () =>
+      service.addNote({
+        workItemId: item.id,
+        actor: assistant(),
+        request: { note: 'Aus der PDF.' },
+        correlationId,
+      }),
+    );
+    await asRunThatRead(['external-mcp', 'web'], () =>
+      checkpoints.record({
+        workItemId: item.id,
+        actor: assistant(),
+        request: { trigger: 'step', summary: 'Stand nach dem Lesen.' },
+        correlationId,
+      }),
+    );
+    // It only ever grows, sorted and without repeats.
+    expect(await originsOf(item.id)).toEqual(['attachment', 'external-mcp', 'web']);
+
+    const detail = await service.get({ workItemId: item.id, userId: ownerId });
+    expect(detail.workItem.foreignOrigins).toEqual(['attachment', 'external-mcp', 'web']);
+    const listed = await checkpoints.list({
+      workItemId: item.id,
+      userId: ownerId,
+      query: { limit: 5 },
+    });
+    expect(listed.foreignOrigins).toEqual(['attachment', 'external-mcp', 'web']);
+
+    // The next run is handed the report in its first message, marked.
+    lastPostedOrigin.value = undefined;
+    await service.startRun({
+      workItemId: item.id,
+      actor: human(ownerId),
+      request: {},
+      correlationId,
+    });
+    expect(lastPostedOrigin.value).toBe('attachment');
+  });
+
+  it('hands an unmarked report on unmarked', async () => {
+    const item = await createItem('Bericht ohne Fremdes');
+    lastPostedOrigin.value = undefined;
+    await service.startRun({
+      workItemId: item.id,
+      actor: human(ownerId),
+      request: {},
+      correlationId,
+    });
+    expect(lastPostedOrigin.value).toBeNull();
   });
 });

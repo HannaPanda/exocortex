@@ -346,6 +346,7 @@ export function buildRunInspection(input: {
               0,
             ),
             sections: withTitles(contextEvent.data.sections, titles),
+            carriedForeignOrigins: contextEvent.data.carriedForeignOrigins ?? [],
           }
         : null,
     toolResults: toolResultsByOrigin(events),

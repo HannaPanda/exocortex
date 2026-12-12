@@ -2,6 +2,7 @@ import {
   type AgentProfileRef,
   agentProfileSnapshotSchema,
   type AiWriteMode,
+  parseForeignOrigins,
   resultFieldsSchema,
   stricterLimit,
   type StructuredResult,
@@ -179,6 +180,7 @@ export const WORK_ITEM_DETAIL_SELECT = {
   writeMode: true,
   autonomousPageIds: true,
   autonomousSubtreeIds: true,
+  foreignOrigins: true,
   autonomyGrantedById: true,
   autonomyGrantedAt: true,
   awaitingChildIds: true,
@@ -435,5 +437,6 @@ export function toWorkItemDetail(
     structuredResult: parseStructuredResult(row.structuredResult),
     workflow: extras.workflow,
     autonomy: extras.autonomy,
+    foreignOrigins: parseForeignOrigins(row.foreignOrigins),
   };
 }

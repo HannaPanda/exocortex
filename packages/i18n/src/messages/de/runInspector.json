@@ -71,7 +71,9 @@
   },
   "toolResults": {
     "heading": "Im Lauf gelesen",
-    "row": "{calls, plural, one {# Aufruf} other {# Aufrufe}}, {chars} Zeichen"
+    "row": "{calls, plural, one {# Aufruf} other {# Aufrufe}}, {chars} Zeichen",
+    "carried": "Schon im Chat",
+    "carriedHint": "Fremder Text, den frühere Läufe dieses Chats gelesen haben. Der Lauf galt deshalb von Anfang an als einer, der Fremdes gelesen hat."
   },
   "origins": {
     "internal": "Aus diesem Arbeitsbereich",

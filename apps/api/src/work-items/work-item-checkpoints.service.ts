@@ -3,6 +3,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { WorkspaceAccessService } from '@exocortex/auth';
 import {
   type ListWorkCheckpointsQuery,
+  parseForeignOrigins,
   type RecordWorkCheckpointRequest,
   type WorkCheckpointListResponse,
   type WorkCheckpointResponse,
@@ -24,6 +25,7 @@ import {
   TRIGGER_TO_PRISMA,
 } from './work-item-checkpoint-mapper';
 import { buildCheckpointSection } from './work-item-checkpoint-prompt';
+import { markForeignReport } from './work-item-events';
 import { PARTICIPANT_TO_PRISMA } from './work-item-mapper';
 
 /**
@@ -65,7 +67,11 @@ export class WorkItemCheckpointsService {
       }),
       this.prisma.workItemCheckpoint.count({ where: { workItemId: item.id } }),
     ]);
-    return { checkpoints: await toCheckpoints(this.prisma, item.workspaceId, rows), total };
+    return {
+      checkpoints: await toCheckpoints(this.prisma, item.workspaceId, rows),
+      total,
+      foreignOrigins: parseForeignOrigins(item.foreignOrigins),
+    };
   }
 
   /**
@@ -93,8 +99,9 @@ export class WorkItemCheckpointsService {
       ...(request.sourceDocumentIds ?? []),
     ]);
 
-    const id = await this.prisma.$transaction(async (tx) =>
-      recordWorkCheckpoint(tx, {
+    const id = await this.prisma.$transaction(async (tx) => {
+      await markForeignReport(tx, item.id, actor);
+      return recordWorkCheckpoint(tx, {
         workItemId: item.id,
         aiRunId: actor.runId ?? null,
         trigger: TRIGGER_TO_PRISMA[request.trigger],
@@ -113,8 +120,8 @@ export class WorkItemCheckpointsService {
         artifactDocumentIds: request.artifactDocumentIds,
         sourceDocumentIds: request.sourceDocumentIds,
         correlationId: input.correlationId,
-      }),
-    );
+      });
+    });
     if (id === null) throw AppError.internal('The checkpoint was not recorded');
 
     await this.realtime.emit('work-item.changed', item.workspaceId, input.correlationId, {
@@ -209,6 +216,7 @@ export class WorkItemCheckpointsService {
         workspaceId: true,
         assigneeId: true,
         closedAt: true,
+        foreignOrigins: true,
         _count: { select: { checkpoints: true } },
       },
     });

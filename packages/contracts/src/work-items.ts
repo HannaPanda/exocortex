@@ -4,7 +4,7 @@ import { agentProfileRefSchema } from './agent-profiles';
 import { aiRunStatusSchema } from './ai';
 import { workItemAutonomySchema } from './ai-autonomy';
 import { aiReasoningLevelSchema } from './ai-models';
-import { aiWriteModeSchema } from './ai-trust';
+import { aiWriteModeSchema, untrustedOriginSchema } from './ai-trust';
 import { idSchema, isoDateTimeSchema } from './primitives';
 import { workflowOutputFieldSchema } from './workflow-graph';
 import { resultFieldsSchema, structuredResultSchema } from './workflow-result';
@@ -297,6 +297,12 @@ export const workItemDetailSchema = workItemSummarySchema.extend({
    * `PUT /api/work-items/:id/autonomy`, by a person at the browser.
    */
   autonomy: workItemAutonomySchema,
+  /**
+   * Foreign text behind this work's reports (issue #397): the origins a run
+   * had read when it wrote the result, a note, a working state or this part's
+   * goal. A run handed them reads them as foreign; empty when no run had.
+   */
+  foreignOrigins: z.array(untrustedOriginSchema),
 });
 export type WorkItemDetail = z.infer<typeof workItemDetailSchema>;
 

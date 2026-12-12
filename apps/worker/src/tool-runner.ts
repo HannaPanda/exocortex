@@ -5,6 +5,7 @@ import {
   type AiWriteMode,
   decideMutation,
   fenceUntrustedContent,
+  FOREIGN_ORIGINS_HEADER,
   isAutonomousCreateTool,
   isAutonomousWriteTool,
   parseExternalMcpFunctionName,
@@ -707,6 +708,13 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
         // Read per call, not per client: the client is minted once per run and
         // the span it belongs under is the tool call being made right now.
         traceparent: () => currentTraceCarrier()?.traceparent,
+        // What this run has read from outside so far (issue #397): the API
+        // marks a report the run writes on its work item with it, so the
+        // next run that is handed the report reads it as foreign too.
+        dynamicHeaders: (): Record<string, string> =>
+          untrustedOrigins.length === 0
+            ? {}
+            : { [FOREIGN_ORIGINS_HEADER]: untrustedOrigins.join(',') },
       });
     }
     return client;

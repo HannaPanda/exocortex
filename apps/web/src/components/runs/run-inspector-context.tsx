@@ -157,11 +157,19 @@ export function ToolResults({
 }) {
   const t = useTranslations('runInspector.toolResults');
   const tOrigin = useTranslations('runInspector.origins');
-  if (inspection.toolResults.length === 0) return null;
+  const carried = inspection.context?.carriedForeignOrigins ?? [];
+  if (inspection.toolResults.length === 0 && carried.length === 0) return null;
   return (
     <section className="flex flex-col gap-3">
       <SectionRule>{t('heading')}</SectionRule>
       <div className="flex flex-col gap-1.5">
+        {carried.length > 0 && (
+          <Readout
+            label={t('carried')}
+            value={carried.map((origin) => tOrigin(origin)).join(', ')}
+            note={t('carriedHint')}
+          />
+        )}
         {inspection.toolResults.map((entry) => (
           <Readout
             key={entry.origin}

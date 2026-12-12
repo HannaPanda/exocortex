@@ -71,7 +71,9 @@
   },
   "toolResults": {
     "heading": "Gelezen tijdens run",
-    "row": "{calls, plural, one {# aanroep} other {# aanroepen}}, {chars} tekens"
+    "row": "{calls, plural, one {# aanroep} other {# aanroepen}}, {chars} tekens",
+    "carried": "Al in de chat",
+    "carriedHint": "Externe tekst die door eerdere runs van deze chat is gelezen. De run werd daarom vanaf het begin beschouwd als een run die externe gegevens heeft gelezen."
   },
   "origins": {
     "internal": "Uit deze werkruimte",

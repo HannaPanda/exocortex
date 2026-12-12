@@ -67,3 +67,56 @@ different decision, and it has its own list.
 - A subtree grows by the run's own pages, so its reach after a run is larger
   than before it. That is the point, and why the list is short and each new
   page is in the journal.
+
+## Foreign text stays foreign past the run that read it
+
+A grant is only as strong as the mark it depends on: a run that has read
+foreign text may write only inside its grant, and that holds only while every
+path by which foreign text reaches a run marks the run. Within one run this
+was already true (ADR-030, ADR-096, ADR-107). Across runs it was not: words a
+run took in or wrote after reading foreign text reached the next run as if
+they were the deployment's own.
+
+**What is in a conversation carries its mark.** A tool answer is stored with
+the conversation as a `TOOL` message; `AiConversationMessage.untrustedOrigin`
+now keeps the origin it was fenced under (never set for the person's own
+screened file, ADR-096). A compaction summary inherits the first origin of
+what it took in. Before its first turn a run reads the origins of every
+message still in its context (`noteForeignBeforeFirstTurn`) and starts as a
+run that has read them; the context record names them
+(`carriedForeignOrigins`), and the inspector shows them as "Schon im Chat".
+`/clear` and a compaction retire messages, and their marks leave with them.
+
+**What a run reports on its work carries its mark.** The worker's loop sends
+`x-exocortex-foreign-origins` with every request once its run has read
+foreign text. `SessionGuard` takes it from a service token only, which only
+the worker holds, and forgets it for every other credential. When such a
+request changes a work item as the assistant (a result, a note, a working
+state, a question's state, the goal of a part it hands on), the change adds
+the origins to `WorkItem.foreignOrigins` in its own transaction. The list
+only grows: nothing a run sends can take a mark away.
+
+**Whoever is handed a report reads it as foreign.** A run started from a work
+item gets its goal, previous result and working state in its first message,
+which is marked with the item's first origin; so is the message that carries
+a paused run on with the answers, and the one that posts returned parts into
+their parent's conversation. The tools that read reports
+(`exo_work_item_get`, `exo_work_item_child_results`,
+`exo_work_item_await_children`, `exo_work_item_checkpoints`,
+`exo_attention_get`, `exo_attention_list`) answer with `untrustedOrigin` read
+from the API's `foreignOrigins`, never from the text, and the tool runner
+fences and counts them like any other foreign answer (ADR-107).
+
+**The inventory.** Every origin the policy knows reaches a run through a path
+that marks it:
+
+| Origin         | Where it enters a run                                                                                                                                           |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `web`          | the web tools (`untrustedOutput`), and carried on in the conversation and in reports                                                                            |
+| `attachment`   | reading a file's text or picture, search excerpts cut from a file (ADR-107), the page's and the chat's pictures before the first turn (ADR-102), and carried on |
+| `external-mcp` | every answer of an external server, unless an owner marked the server `trusted` (ADR-086: a person's decision, kept)                                            |
+| `mail`         | no tool reads mail today; the origin exists so that the first one is marked from its first line                                                                 |
+
+Text a run writes into a page is not marked: a page is the deployment's own
+by definition, and a write after foreign text is exactly what the grant, the
+proposal mode and the second reviewer decide.

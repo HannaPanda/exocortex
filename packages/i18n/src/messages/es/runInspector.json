@@ -71,7 +71,9 @@
   },
   "toolResults": {
     "heading": "Leído durante la ejecución",
-    "row": "{calls, plural, one {# llamada} many {# llamadas} other {# llamadas}}, {chars} caracteres"
+    "row": "{calls, plural, one {# llamada} many {# llamadas} other {# llamadas}}, {chars} caracteres",
+    "carried": "Ya en el chat",
+    "carriedHint": "Texto externo que leyeron ejecuciones anteriores de este chat. Por eso, la ejecución se consideró desde el principio como una que leyó contenido externo."
   },
   "origins": {
     "internal": "De este espacio de trabajo",

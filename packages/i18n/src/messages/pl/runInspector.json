@@ -71,7 +71,9 @@
   },
   "toolResults": {
     "heading": "Odczytane w trakcie przebiegu",
-    "row": "{calls, plural, one {# wywołanie} few {# wywołania} many {# wywołań} other {# wywołania}}, {chars} znaków"
+    "row": "{calls, plural, one {# wywołanie} few {# wywołania} many {# wywołań} other {# wywołania}}, {chars} znaków",
+    "carried": "Już na czacie",
+    "carriedHint": "Zewnętrzny tekst odczytany przez wcześniejsze uruchomienia tego czatu. Z tego względu to uruchomienie od początku było traktowane jako takie, które odczytało zewnętrzne treści."
   },
   "origins": {
     "internal": "Z tego obszaru roboczego",

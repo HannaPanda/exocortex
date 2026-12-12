@@ -1,6 +1,8 @@
 import { type WorkItemParticipant } from '@exocortex/contracts';
 import { type PrismaTransactionClient } from '@exocortex/database';
 
+import { currentForeignOrigins } from '../common/correlation';
+
 import { type WorkItemActor } from './work-item-actor';
 import { type WorkItemEventDraft } from './work-item-changes';
 import { PARTICIPANT_TO_PRISMA } from './work-item-mapper';
@@ -29,6 +31,7 @@ export async function writeEvents(
   events: readonly WorkItemEventDraft[],
   correlationId: string,
 ): Promise<void> {
+  await markForeignReport(tx, workItemId, actor);
   const base = eventActor(workItemId, actor, correlationId);
   const now = Date.now();
   // Explicit timestamps one millisecond apart, so the lines of one change
@@ -38,6 +41,34 @@ export async function writeEvents(
       data: { ...base, kind: event.kind, data: event.data, createdAt: new Date(now + index) },
     });
   }
+}
+
+/**
+ * Marks the work as carrying foreign text when a run that has read some
+ * changes it (issue #397): its result, a note, a working state, a question's
+ * state, the goal of a part it hands on. Every later run that is handed those
+ * words reads them as foreign, so a paragraph from the web cannot reach a
+ * directly writing run by being written into a report first. A mark is only
+ * ever added, by the request of a run's own service token; nothing here takes
+ * one away, because only a person rewriting the whole report could vouch for
+ * it, and nobody does that by accident.
+ */
+export async function markForeignReport(
+  tx: PrismaTransactionClient,
+  workItemId: string,
+  actor: WorkItemActor,
+): Promise<void> {
+  if (actor.kind !== 'assistant') return;
+  const origins = currentForeignOrigins();
+  if (origins.length === 0) return;
+  await tx.$executeRaw`
+    UPDATE "work_item"
+    SET "foreignOrigins" = ARRAY(
+      SELECT DISTINCT origin FROM unnest("foreignOrigins" || ${[...origins]}::text[]) AS origin
+      ORDER BY origin
+    )
+    WHERE "id" = ${workItemId}
+      AND NOT ("foreignOrigins" @> ${[...origins]}::text[])`;
 }
 
 /**

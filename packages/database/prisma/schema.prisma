@@ -2720,6 +2720,13 @@ model AiConversationMessage {
   /// files on it stay in the context after that summary for as long as the
   /// summary does; `/clear` sets no summary, so its files leave.
   summarizedIntoId String?
+  /// Where this message's text came from when it is not this deployment's
+  /// own (issue #397, ADR-030): the origin of a fenced tool answer, the
+  /// origins a compaction summary inherits from what it took in, or a work
+  /// item's first message that carries a report a run wrote after foreign
+  /// text. Every later run that has the message in its context reads it as
+  /// foreign. Null for everything else.
+  untrustedOrigin  String?
   runId            String?
   estimatedTokens  Int                      @default(0)
   createdAt        DateTime                 @default(now())
@@ -4731,6 +4738,11 @@ model WorkItem {
   /// run may change their text and the text below, and create ordinary
   /// pages under them. Resolved against the hierarchy on every write.
   autonomousSubtreeIds String[]      @default([])
+  /// The origins of foreign text a run of the built-in AI had read when it
+  /// reported on this work (issue #397): its result, notes and working
+  /// states. A later run that is handed those reports reads them as foreign.
+  /// Only ever grows; written from the worker's header on a service token.
+  foreignOrigins       String[]      @default([])
   autonomyGrantedById  String?
   autonomyGrantedAt    DateTime?
   /// The agent profile its runs work under (issue #143, ADR-071). Null uses

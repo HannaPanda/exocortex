@@ -19,6 +19,7 @@ import {
   verifyServiceToken,
 } from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
+import { FOREIGN_ORIGINS_HEADER, parseForeignOrigins } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 
@@ -28,6 +29,7 @@ import {
   setConfinedWorkspace,
   setPageScopeRestriction,
   setRequestAiRun,
+  setRequestForeignOrigins,
   setRequestUser,
 } from '../common/correlation';
 import { isHttpContext } from '../common/http-context';
@@ -148,6 +150,7 @@ export class SessionGuard implements CanActivate {
       setRequestUser(cookieSession.userId);
       clearAutomationOrigin();
       setRequestAiRun(undefined);
+      setRequestForeignOrigins([]);
       setConfinedWorkspace(undefined);
       // A browser session is the person themselves and is never confined to a
       // branch. Said explicitly rather than left alone, so a reused context
@@ -189,6 +192,11 @@ export class SessionGuard implements CanActivate {
     // it, and a service token is the only way the worker speaks to this API
     // (issue #50, ADR-024) -- so for everybody else it is forgotten here.
     if (credential !== 'service_token') clearAutomationOrigin();
+    // The same holds for the run's foreign-text mark (issue #397): only the
+    // worker's loop may say what its run has read. It can only add a mark.
+    setRequestForeignOrigins(
+      credential === 'service_token' ? parseForeignOrigins(headers[FOREIGN_ORIGINS_HEADER]) : [],
+    );
     return true;
   }
 

@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 
-import { attentionResolutionSchema } from '@exocortex/contracts';
+import { attentionResolutionSchema, firstForeignOrigin } from '@exocortex/contracts';
 import { type Prisma, type PrismaClient } from '@exocortex/database';
 
 import { ConversationsService } from '../ai/conversations.service';
@@ -176,6 +176,8 @@ export class WorkItemResumeService {
           workState,
         }),
       },
+      // The working state is the paused run's own words (issue #397).
+      untrustedOrigin: firstForeignOrigin(detail.workItem.foreignOrigins),
     });
     if (posted.run === null) throw AppError.internal('Resuming produced no run');
     return posted.run.id;

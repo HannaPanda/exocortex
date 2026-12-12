@@ -48,6 +48,35 @@ export function isUntrustedOrigin(origin: ContentOrigin): origin is UntrustedOri
   return origin !== 'internal';
 }
 
+export const untrustedOriginSchema = contentOriginSchema.exclude(['internal']);
+
+/**
+ * The header a run's tool loop sends once the run has read foreign text
+ * (issue #397): the origins, comma-separated. The API reads it from a service
+ * token only, which only the worker holds, and marks what the run reports on
+ * its work item with it, so the next run that reads that report reads it as
+ * foreign too. It can only ever add a mark, never take one away.
+ */
+export const FOREIGN_ORIGINS_HEADER = 'x-exocortex-foreign-origins';
+
+/** The origins a `FOREIGN_ORIGINS_HEADER` value names; anything else is dropped. */
+export function parseForeignOrigins(
+  value: string | readonly string[] | undefined,
+): UntrustedOrigin[] {
+  const raw = typeof value === 'string' ? value : (value ?? []).join(',');
+  const origins = new Set<UntrustedOrigin>();
+  for (const part of raw.split(',')) {
+    const parsed = untrustedOriginSchema.safeParse(part.trim());
+    if (parsed.success) origins.add(parsed.data);
+  }
+  return [...origins];
+}
+
+/** The first of a list of origins, for a reader that carries one; null for none. */
+export function firstForeignOrigin(origins: readonly string[]): UntrustedOrigin | null {
+  return parseForeignOrigins(origins)[0] ?? null;
+}
+
 /**
  * What a model found when it was asked, once, whether an uploaded file's text
  * (or a picture's description) addresses instructions to an AI (ADR-096).

@@ -16,7 +16,7 @@ import {
   type WorkItemSummary,
 } from '@exocortex/contracts';
 
-import { type AnyToolDefinition, defineTool } from '../tool.js';
+import { type AnyToolDefinition, defineTool, reportForeignness } from '../tool.js';
 
 /**
  * Delegated work (issue #138, ADR-066).
@@ -232,7 +232,11 @@ export const workItemGetTool: AnyToolDefinition = defineTool({
       path: `/api/work-items/${input.workItemId}`,
       responseSchema: workItemResponseSchema,
     });
-    return { text: formatDetail(result.workItem), data: result };
+    return {
+      text: formatDetail(result.workItem),
+      data: result,
+      ...reportForeignness(result.workItem.foreignOrigins),
+    };
   },
 });
 

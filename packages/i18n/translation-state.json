@@ -22188,6 +22188,14 @@
       "source": "2534b8cdc11c826c",
       "output": "37a2ef85f8d739c2"
     },
+    "runInspector.toolResults.carried": {
+      "source": "0c9f0565658fe580",
+      "output": "4fd9aac4bd8d86a6"
+    },
+    "runInspector.toolResults.carriedHint": {
+      "source": "ddb6fff59284c7df",
+      "output": "667a3a517f122100"
+    },
     "runInspector.toolResults.heading": {
       "source": "235394abca10de29",
       "output": "74dcfedac716d72c"
@@ -53813,6 +53821,14 @@
     "runInspector.timeline.workCheckpoint": {
       "source": "2534b8cdc11c826c",
       "output": "bac48e85bc854e15"
+    },
+    "runInspector.toolResults.carried": {
+      "source": "0c9f0565658fe580",
+      "output": "0dda0373bac78598"
+    },
+    "runInspector.toolResults.carriedHint": {
+      "source": "ddb6fff59284c7df",
+      "output": "8b198954f354b3f5"
     },
     "runInspector.toolResults.heading": {
       "source": "235394abca10de29",
@@ -85440,6 +85456,14 @@
       "source": "2534b8cdc11c826c",
       "output": "5dbd9b769a1677f5"
     },
+    "runInspector.toolResults.carried": {
+      "source": "0c9f0565658fe580",
+      "output": "c533273ace4d0253"
+    },
+    "runInspector.toolResults.carriedHint": {
+      "source": "ddb6fff59284c7df",
+      "output": "fcbd56ee5790d32e"
+    },
     "runInspector.toolResults.heading": {
       "source": "235394abca10de29",
       "output": "0ba2dbb41213956c"
@@ -117065,6 +117089,14 @@
     "runInspector.timeline.workCheckpoint": {
       "source": "2534b8cdc11c826c",
       "output": "a68d8f1c687542e0"
+    },
+    "runInspector.toolResults.carried": {
+      "source": "0c9f0565658fe580",
+      "output": "18d9d16daa7fe586"
+    },
+    "runInspector.toolResults.carriedHint": {
+      "source": "ddb6fff59284c7df",
+      "output": "c605adbe0e6e766e"
     },
     "runInspector.toolResults.heading": {
       "source": "235394abca10de29",
@@ -148692,6 +148724,14 @@
       "source": "2534b8cdc11c826c",
       "output": "27a8743d046f86a3"
     },
+    "runInspector.toolResults.carried": {
+      "source": "0c9f0565658fe580",
+      "output": "aeb30bca1db7c915"
+    },
+    "runInspector.toolResults.carriedHint": {
+      "source": "ddb6fff59284c7df",
+      "output": "0ea63a79d2ac1c82"
+    },
     "runInspector.toolResults.heading": {
       "source": "235394abca10de29",
       "output": "7ee0f2302a0b18a8"
@@ -180318,6 +180358,14 @@
       "source": "2534b8cdc11c826c",
       "output": "5e1196d4bc0a8330"
     },
+    "runInspector.toolResults.carried": {
+      "source": "0c9f0565658fe580",
+      "output": "be47a4047b41e054"
+    },
+    "runInspector.toolResults.carriedHint": {
+      "source": "ddb6fff59284c7df",
+      "output": "1977e4a7035d967c"
+    },
     "runInspector.toolResults.heading": {
       "source": "235394abca10de29",
       "output": "9f77a259e6b50502"
@@ -211943,6 +211991,14 @@
     "runInspector.timeline.workCheckpoint": {
       "source": "2534b8cdc11c826c",
       "output": "ddadc597d797f0c3"
+    },
+    "runInspector.toolResults.carried": {
+      "source": "0c9f0565658fe580",
+      "output": "298464aa62a7720f"
+    },
+    "runInspector.toolResults.carriedHint": {
+      "source": "ddb6fff59284c7df",
+      "output": "9f360cb70697a85e"
     },
     "runInspector.toolResults.heading": {
       "source": "235394abca10de29",

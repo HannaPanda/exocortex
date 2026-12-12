@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { untrustedOriginSchema } from './ai-trust';
 import { idSchema, isoDateTimeSchema } from './primitives';
 import {
   workItemParticipantSchema,
@@ -205,7 +206,15 @@ export const attentionItemSchema = z.object({
   agentLabel: z.string().nullable(),
   /** True when the system raised it from a work item's state; its options then have effects. */
   system: z.boolean(),
-  workItem: z.object({ id: idSchema, title: z.string(), status: workItemStatusSchema }).nullable(),
+  workItem: z
+    .object({
+      id: idSchema,
+      title: z.string(),
+      status: workItemStatusSchema,
+      /** Foreign text behind the work's reports (issue #397); its question may carry it too. */
+      foreignOrigins: z.array(untrustedOriginSchema),
+    })
+    .nullable(),
   run: z
     .object({
       id: idSchema,

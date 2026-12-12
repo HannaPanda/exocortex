@@ -176,6 +176,13 @@ function renderInspection(inspection: AiRunInspection): string {
       ].join('\n'),
     );
   }
+  const carried = inspection.context?.carriedForeignOrigins ?? [];
+  if (carried.length > 0) {
+    sections.push(
+      `Fremdinhalt aus früheren Läufen dieses Chats (${carried.join(', ')}): ` +
+        'galt von Anfang an als gelesen.',
+    );
+  }
   if (inspection.toolResults.length > 0) {
     sections.push(
       [

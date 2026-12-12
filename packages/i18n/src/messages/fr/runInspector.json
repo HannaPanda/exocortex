@@ -71,7 +71,9 @@
   },
   "toolResults": {
     "heading": "Lu pendant l’exécution",
-    "row": "{calls, plural, one {# appel} many {# d’appels} other {# appels}}, {chars} caractères"
+    "row": "{calls, plural, one {# appel} many {# d’appels} other {# appels}}, {chars} caractères",
+    "carried": "Déjà dans le chat",
+    "carriedHint": "Texte externe lu par des exécutions précédentes de ce chat. Cette exécution a donc été considérée dès le début comme ayant lu du contenu externe."
   },
   "origins": {
     "internal": "Depuis cet espace de travail",

@@ -3,6 +3,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { type PageScopeRestriction } from '@exocortex/auth';
 import {
   parseWorkflowOrigin,
+  type UntrustedOrigin,
   WORKFLOW_ORIGIN_HEADER,
   type WorkflowOrigin,
 } from '@exocortex/contracts';
@@ -58,6 +59,12 @@ export interface RequestContext {
    * `SessionGuard` is the only writer; `WorkspaceAccessService` the reader.
    */
   confinedWorkspaceId?: string;
+  /**
+   * The foreign origins a run's tool loop says it has read (issue #397),
+   * from `FOREIGN_ORIGINS_HEADER` on a service token and from nowhere else.
+   * It only ever adds a mark to what the run reports, never a permission.
+   */
+  foreignOrigins?: readonly UntrustedOrigin[];
 }
 
 export interface AutomationOriginContext {
@@ -178,6 +185,17 @@ export function currentConfinedWorkspace(): string | null {
 export function confinedMembershipWhere(): { workspaceId?: string } {
   const workspaceId = currentConfinedWorkspace();
   return workspaceId === null ? {} : { workspaceId };
+}
+
+/** Records what foreign text the requesting run has read (issue #397), or forgets it. */
+export function setRequestForeignOrigins(origins: readonly UntrustedOrigin[]): void {
+  const context = storage.getStore();
+  if (context !== undefined) context.foreignOrigins = origins.length === 0 ? undefined : origins;
+}
+
+/** The foreign origins the requesting run has read; empty for every other request. */
+export function currentForeignOrigins(): readonly UntrustedOrigin[] {
+  return storage.getStore()?.foreignOrigins ?? [];
 }
 
 /** The AI run making the current request, or `undefined` when none is. */

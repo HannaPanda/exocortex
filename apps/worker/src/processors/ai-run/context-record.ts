@@ -8,6 +8,7 @@ import {
   type AiRunContextSection,
   type AiRunContextSectionKey,
   type AiRunEventData,
+  type UntrustedOrigin,
 } from '@exocortex/contracts';
 
 import { type PromptSection } from '../../system-prompt';
@@ -60,6 +61,8 @@ export function contextEvent(input: {
   documentId: string | null;
   conversation: readonly RunPromptMessage[];
   tools: ToolContext | null;
+  /** Foreign text already in the conversation before the first turn (issue #397). */
+  carriedForeignOrigins?: readonly UntrustedOrigin[];
 }): AiRunEventData {
   const sections: AiRunContextSection[] = input.promptSections.map((section) =>
     measured(section.key, section.text, {
@@ -137,6 +140,9 @@ export function contextEvent(input: {
     kind: 'context',
     data: {
       sections: sections.filter((section) => section.chars > 0 || section.estimatedTokens > 0),
+      ...(input.carriedForeignOrigins === undefined || input.carriedForeignOrigins.length === 0
+        ? {}
+        : { carriedForeignOrigins: [...input.carriedForeignOrigins] }),
     },
   };
 }

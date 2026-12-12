@@ -4,7 +4,7 @@ import { toolDomainSchema } from './agent-profiles';
 import { aiRunSchema, aiRunStatusSchema } from './ai';
 import { autonomousPageSchema } from './ai-autonomy';
 import { aiWriteModeSchema } from './ai-trust';
-import { contentOriginSchema } from './ai-trust';
+import { contentOriginSchema, untrustedOriginSchema } from './ai-trust';
 import { attentionKindSchema, attentionStatusSchema } from './attention';
 import { changesetStatusSchema } from './changesets';
 import { idSchema, isoDateTimeSchema } from './primitives';
@@ -106,6 +106,12 @@ export type AiRunContextSection = z.infer<typeof aiRunContextSectionSchema>;
 /** The stored payload of each event kind. */
 export const aiRunContextEventDataSchema = z.object({
   sections: z.array(aiRunContextSectionSchema),
+  /**
+   * Foreign text this run found in its conversation before its first turn
+   * (issue #397): tool answers, summaries and reports of earlier runs that
+   * had read it. Absent on runs recorded before it was counted.
+   */
+  carriedForeignOrigins: z.array(untrustedOriginSchema).optional(),
 });
 
 export const aiRunCompactionEventDataSchema = z.object({
@@ -398,6 +404,8 @@ export const aiRunInspectionSchema = z.object({
       chars: count,
       estimatedTokens: count,
       sections: z.array(aiRunInspectionSectionSchema),
+      /** Foreign text inherited from earlier runs of the conversation (issue #397). */
+      carriedForeignOrigins: z.array(untrustedOriginSchema),
     })
     .nullable(),
   /** What tool answers added to the context while the run went on, by origin. */
