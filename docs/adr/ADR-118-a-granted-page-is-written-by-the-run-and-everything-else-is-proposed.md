@@ -57,7 +57,7 @@ everything else in the scoped run is refused with `outside_scope` and the way
 out (`exo_changeset_propose`). In the API, `TokenScopeGuard` lets a `write`
 request of a proposing service token through only when the route is one of
 the four, and the run the token names (a signed claim) is running, belongs to
-the token's account, and holds the page in its snapshot *and* in its work
+the token's account, and holds the page in its snapshot _and_ in its work
 item's current grant. A grant withdrawn mid-run stops the next write; a page
 granted later never reaches a run that started without it. The page's own
 permission check, the growth limit (ADR-057), the snapshot before the write,
