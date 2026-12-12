@@ -81,9 +81,7 @@
     "subjectChangedHint": "Jedna z tych stron zmieniła się od czasu zadania pytania. Odpowiedź niczego teraz nie zatwierdzi; agent dowie się o tym i zapyta ponownie z uwzględnieniem nowego stanu.",
     "subjectUnavailable": "Strona nie jest już dostępna",
     "changesetLabel": "Propozycja zmian",
-    "changesetCounts": "{pending, plural, =0 {Wszystkie {total} zmian zostało rozpatrzonych.} one {# z {total} zmian czeka na ciebie.} few {# z {total} zmian czekają na ciebie.} many {# z {total} zmian czeka na ciebie.} other {# z {total} zmian czeka na ciebie.}}",
     "changesetAltered": "Propozycja została zmodyfikowana po przesłaniu lub już nie istnieje.",
-    "changesetHint": "Otwórz propozycję, aby pojedynczo zaakceptować lub odrzucić zmiany. Gdy podejmiesz decyzję o wszystkich, ten wpis zniknie sam.",
     "contextLabel": "Kontekst",
     "workStateLabel": "Stan prac",
     "resumed": "Prace są kontynuowane z tą odpowiedzią.",
@@ -121,5 +119,33 @@
     "send": "Odpowiedz",
     "cancel": "Anuluj",
     "hint": "Możesz też po prostu pisać dalej na czacie poniżej – wtedy pytanie zostanie uznane za nieaktualne."
+  },
+  "changeset": {
+    "apply": "Zastosuj",
+    "reject": "Odrzuć",
+    "view": "Pokaż",
+    "hide": "Zwiń",
+    "returnStale": "Zwróć jako nieaktualne",
+    "applySelected": "{count, plural, one {Zastosuj # zmianę} few {Zastosuj # zmiany} many {Zastosuj # zmian} other {Zastosuj # zmiany}}",
+    "rejectSelected": "{count, plural, one {Odrzuć # zmianę} few {Odrzuć # zmiany} many {Odrzuć # zmian} other {Odrzuć # zmiany}}",
+    "waiting": "{count, plural, one {Jedna zmiana czeka na ciebie.} few {# zmiany czekają na ciebie.} many {# zmian czeka na ciebie.} other {# zmiany czeka na ciebie.}}",
+    "applied": "Zastosowano {applied} z {total}",
+    "rejected": "Odrzucono: {count}",
+    "stale": "Nieaktualne: {count}",
+    "pending": "Oczekujące: {count}",
+    "outdatedSome": "{count, plural, one {Jedna zmiana jest już nieaktualna, ponieważ strona zmieniła się od czasu utworzenia propozycji. Zastosowanie nie zapisze jej, lecz zwróci jako nieaktualną.} few {# zmiany są już nieaktualne, ponieważ ich strony zmieniły się od czasu utworzenia propozycji. Zastosowanie nie zapisze ich, lecz zwróci jako nieaktualne.} many {# zmian jest już nieaktualnych, ponieważ ich strony zmieniły się od czasu utworzenia propozycji. Zastosowanie nie zapisze ich, lecz zwróci jako nieaktualne.} other {# zmiany jest już nieaktualne, ponieważ ich strony zmieniły się od czasu utworzenia propozycji. Zastosowanie nie zapisze ich, lecz zwróci jako nieaktualne.}}",
+    "outdatedAll": "Strona zmieniła się od czasu utworzenia propozycji, więc nie można jej już zastosować. Zwróć ją jako nieaktualną i poproś o nową propozycję na podstawie bieżącego stanu.",
+    "outdatedAllCarriesOn": "Strona zmieniła się od czasu utworzenia propozycji, więc nie można jej już zastosować. Zwróć ją jako nieaktualną, a agent przygotuje nową propozycję na podstawie bieżącego stanu.",
+    "noteLabel": "Notatka dla agenta",
+    "notePlaceholder": "Opcjonalnie: zostanie przesłana agentowi wraz z twoją decyzją.",
+    "changesLabel": "Proponowane zmiany",
+    "pickHint": "Odznacz to, czego nie chcesz. Przyciski u góry zastosują się wtedy tylko do zaznaczonych elementów, a reszta pozostanie otwarta.",
+    "loading": "Wczytywanie zmian.",
+    "loadFailed": "Nie udało się wczytać zmian.",
+    "openProposal": "Otwórz na stronie propozycji"
+  },
+  "run": {
+    "title": "Czeka na ciebie",
+    "intro": "Pytania zadane przez ten przebieg, które nadal pozostają otwarte. Odpowiedź w tym miejscu zadziała tak samo, jak w sekcji „Czeka na ciebie”."
   }
 }

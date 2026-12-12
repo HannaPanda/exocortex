@@ -364,7 +364,7 @@
       },
       "attention": {
         "label": "„Wacht op jou” openen",
-        "keywords": "wacht op mij aandacht beslissing deling controleren navraag geblokkeerd inbox agent"
+        "keywords": "wacht op mij aandacht beslissing goedkeuring controleren navraag geblokkeerd inbox agent voorstel overnemen afwijzen"
       },
       "chats": {
         "label": "Chats openen",

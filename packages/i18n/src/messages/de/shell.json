@@ -364,7 +364,7 @@
       },
       "attention": {
         "label": "„Wartet auf dich“ öffnen",
-        "keywords": "wartet auf mich aufmerksamkeit entscheidung freigabe prüfen rückfrage blockiert eingang agent"
+        "keywords": "wartet auf mich aufmerksamkeit entscheidung freigabe prüfen rückfrage blockiert eingang agent vorschlag übernehmen ablehnen"
       },
       "chats": {
         "label": "Chats öffnen",

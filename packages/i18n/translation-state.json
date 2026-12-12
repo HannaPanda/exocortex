@@ -4196,6 +4196,94 @@
       "source": "eaa10a795753d17d",
       "output": "a45aae80dcc1570c"
     },
+    "attention.changeset.applied": {
+      "source": "1b8fa340d81315dd",
+      "output": "ba2e4a80a4275b84"
+    },
+    "attention.changeset.apply": {
+      "source": "936378b371b9f557",
+      "output": "31e392d1c0378bec"
+    },
+    "attention.changeset.applySelected": {
+      "source": "5ffc457b0ef645eb",
+      "output": "f15ccd86da7e7c96"
+    },
+    "attention.changeset.changesLabel": {
+      "source": "ab6311319fa257a8",
+      "output": "486f49f03bf7117c"
+    },
+    "attention.changeset.hide": {
+      "source": "41b22f1786301b19",
+      "output": "be6eb1fc3b05bf9d"
+    },
+    "attention.changeset.loadFailed": {
+      "source": "70a7f2bce9f7c582",
+      "output": "f2b68453abe0ad99"
+    },
+    "attention.changeset.loading": {
+      "source": "20aa0813d4eccb47",
+      "output": "99f48f20532c48dc"
+    },
+    "attention.changeset.noteLabel": {
+      "source": "17c7917e05e848ba",
+      "output": "7eb2a6998e04d2b7"
+    },
+    "attention.changeset.notePlaceholder": {
+      "source": "8693fb2988f3eb12",
+      "output": "162c66595b9282a6"
+    },
+    "attention.changeset.openProposal": {
+      "source": "a1596e888f238521",
+      "output": "e071fa364cb2da64"
+    },
+    "attention.changeset.outdatedAll": {
+      "source": "5cd390ea148bb3e9",
+      "output": "6f01b0614987557a"
+    },
+    "attention.changeset.outdatedAllCarriesOn": {
+      "source": "2577e63a53e82324",
+      "output": "a0af85e4215b7024"
+    },
+    "attention.changeset.outdatedSome": {
+      "source": "04550326a5bdbbb6",
+      "output": "59d63323ef3bbd89"
+    },
+    "attention.changeset.pending": {
+      "source": "5afd32a5c223c602",
+      "output": "bc608dfbf45c2100"
+    },
+    "attention.changeset.pickHint": {
+      "source": "fc34a29896923d4f",
+      "output": "4e07615b046daa4b"
+    },
+    "attention.changeset.reject": {
+      "source": "7be75ced71620109",
+      "output": "ab604a360777735f"
+    },
+    "attention.changeset.rejectSelected": {
+      "source": "c0eb90cb22fd00c6",
+      "output": "beea1b32936122d5"
+    },
+    "attention.changeset.rejected": {
+      "source": "9123264aadea3d8c",
+      "output": "5d04193ad0a3ff6b"
+    },
+    "attention.changeset.returnStale": {
+      "source": "d51380d615f6114f",
+      "output": "5baf4429c43b5da3"
+    },
+    "attention.changeset.stale": {
+      "source": "d5edfd7b80445659",
+      "output": "b096ca2089a29465"
+    },
+    "attention.changeset.view": {
+      "source": "8e31363947a6c737",
+      "output": "dcc839a4015c4b7d"
+    },
+    "attention.changeset.waiting": {
+      "source": "2c349f92fbb877aa",
+      "output": "14ef9d5c323d0acf"
+    },
     "attention.chatQuestion.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "19766ed6ccb2f4a3"
@@ -4251,14 +4339,6 @@
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
       "output": "f4d92179e3c25d39"
-    },
-    "attention.item.changesetCounts": {
-      "source": "9aea04e82228923a",
-      "output": "88dede396f378aca"
-    },
-    "attention.item.changesetHint": {
-      "source": "6941d7e43a4f48ed",
-      "output": "7813d65446634dd8"
     },
     "attention.item.changesetLabel": {
       "source": "28dc8256fcc9450a",
@@ -4559,6 +4639,14 @@
     "attention.page.truncated": {
       "source": "3b433d28120f9145",
       "output": "794d807e991b9dd1"
+    },
+    "attention.run.intro": {
+      "source": "1dcbc708e4a90ec4",
+      "output": "4e1c0f506a5aba91"
+    },
+    "attention.run.title": {
+      "source": "21cfb3bee2704a04",
+      "output": "9f760ab207394414"
     },
     "attention.topbar.label": {
       "source": "0730d283035df99f",
@@ -12748,6 +12836,10 @@
       "source": "9977703e32828601",
       "output": "736b707e8a001a04"
     },
+    "errors.codes.attention_changeset_undecided": {
+      "source": "038689dde3ee6d80",
+      "output": "21e3d0432be0266b"
+    },
     "errors.codes.attention_human_only": {
       "source": "46a34c87fb84763b",
       "output": "13a9ff0ec5db6691"
@@ -14536,6 +14628,14 @@
       "source": "71b16c24b1f24315",
       "output": "6f9a1b8f7cf596ca"
     },
+    "features.aenderungsvorschlaege.details.p6": {
+      "source": "6fc94d7024648ffc",
+      "output": "dd006756beeb170c"
+    },
+    "features.aenderungsvorschlaege.details.p7": {
+      "source": "add99884772afbe7",
+      "output": "9b00859808fdde0b"
+    },
     "features.aenderungsvorschlaege.summary": {
       "source": "0690cf09f8fdd15e",
       "output": "9efa0481f807e82d"
@@ -14545,8 +14645,8 @@
       "output": "e3445ec8b1af7d62"
     },
     "features.aenderungsvorschlaege.where": {
-      "source": "111adbb0b1254f4c",
-      "output": "03e48d6ab1be0f4a"
+      "source": "3847910e61213e77",
+      "output": "b554fdf14f4f5dd1"
     },
     "features.agenten-aenderungen-sehen.details.p1": {
       "source": "38b753fcda8f7f2d",
@@ -27101,8 +27201,8 @@
       "output": "e86e5adc406e8e33"
     },
     "shell.paletteCommands.navigation.attention.keywords": {
-      "source": "0e7ff322a575b684",
-      "output": "b8099c3429fc0b3b"
+      "source": "d5cc18bba51d8459",
+      "output": "8f3875e25aefdf6e"
     },
     "shell.paletteCommands.navigation.attention.label": {
       "source": "0f8d44c30ad37338",
@@ -35678,6 +35778,94 @@
       "source": "eaa10a795753d17d",
       "output": "7f66f12857d0330b"
     },
+    "attention.changeset.applied": {
+      "source": "1b8fa340d81315dd",
+      "output": "926e3102eedec633"
+    },
+    "attention.changeset.apply": {
+      "source": "936378b371b9f557",
+      "output": "3a04898a6b8b6e0f"
+    },
+    "attention.changeset.applySelected": {
+      "source": "5ffc457b0ef645eb",
+      "output": "0bbddad0af303970"
+    },
+    "attention.changeset.changesLabel": {
+      "source": "ab6311319fa257a8",
+      "output": "6a2ceb2989300050"
+    },
+    "attention.changeset.hide": {
+      "source": "41b22f1786301b19",
+      "output": "b372a24d1826ed68"
+    },
+    "attention.changeset.loadFailed": {
+      "source": "70a7f2bce9f7c582",
+      "output": "8fe88a5d4025e2c2"
+    },
+    "attention.changeset.loading": {
+      "source": "20aa0813d4eccb47",
+      "output": "5a4fdc8e50a76ea7"
+    },
+    "attention.changeset.noteLabel": {
+      "source": "17c7917e05e848ba",
+      "output": "c188996766654ee2"
+    },
+    "attention.changeset.notePlaceholder": {
+      "source": "8693fb2988f3eb12",
+      "output": "5b994a97a7dfe5ca"
+    },
+    "attention.changeset.openProposal": {
+      "source": "a1596e888f238521",
+      "output": "6ebb232abcd4f9f9"
+    },
+    "attention.changeset.outdatedAll": {
+      "source": "5cd390ea148bb3e9",
+      "output": "62910628262f8dd7"
+    },
+    "attention.changeset.outdatedAllCarriesOn": {
+      "source": "2577e63a53e82324",
+      "output": "2e111b55e11bc736"
+    },
+    "attention.changeset.outdatedSome": {
+      "source": "04550326a5bdbbb6",
+      "output": "ce5fcc1e6d1479aa"
+    },
+    "attention.changeset.pending": {
+      "source": "5afd32a5c223c602",
+      "output": "b984169d1f4614a2"
+    },
+    "attention.changeset.pickHint": {
+      "source": "fc34a29896923d4f",
+      "output": "7969bed0ad1be55e"
+    },
+    "attention.changeset.reject": {
+      "source": "7be75ced71620109",
+      "output": "2a0515602d315876"
+    },
+    "attention.changeset.rejectSelected": {
+      "source": "c0eb90cb22fd00c6",
+      "output": "dd8af18aae04d443"
+    },
+    "attention.changeset.rejected": {
+      "source": "9123264aadea3d8c",
+      "output": "a09a6db3cf18be80"
+    },
+    "attention.changeset.returnStale": {
+      "source": "d51380d615f6114f",
+      "output": "70cd3ec5075e8235"
+    },
+    "attention.changeset.stale": {
+      "source": "d5edfd7b80445659",
+      "output": "1529e5b8aa858a5e"
+    },
+    "attention.changeset.view": {
+      "source": "8e31363947a6c737",
+      "output": "20ab386d12d982bd"
+    },
+    "attention.changeset.waiting": {
+      "source": "2c349f92fbb877aa",
+      "output": "d3e11616b8839986"
+    },
     "attention.chatQuestion.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "bb9dbb406dcbd524"
@@ -35733,14 +35921,6 @@
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
       "output": "8772056b0b7ea5a4"
-    },
-    "attention.item.changesetCounts": {
-      "source": "9aea04e82228923a",
-      "output": "1af2a9c9d2c6f9a0"
-    },
-    "attention.item.changesetHint": {
-      "source": "6941d7e43a4f48ed",
-      "output": "2b629c80644ddc50"
     },
     "attention.item.changesetLabel": {
       "source": "28dc8256fcc9450a",
@@ -36041,6 +36221,14 @@
     "attention.page.truncated": {
       "source": "3b433d28120f9145",
       "output": "04bf9170047b4681"
+    },
+    "attention.run.intro": {
+      "source": "1dcbc708e4a90ec4",
+      "output": "0663cbaa420e198d"
+    },
+    "attention.run.title": {
+      "source": "21cfb3bee2704a04",
+      "output": "dd0f4f34ac7e1690"
     },
     "attention.topbar.label": {
       "source": "0730d283035df99f",
@@ -44230,6 +44418,10 @@
       "source": "9977703e32828601",
       "output": "886af9688503b413"
     },
+    "errors.codes.attention_changeset_undecided": {
+      "source": "038689dde3ee6d80",
+      "output": "bf8df2a80cc4abe4"
+    },
     "errors.codes.attention_human_only": {
       "source": "46a34c87fb84763b",
       "output": "66d485d23b9379ac"
@@ -46018,6 +46210,14 @@
       "source": "71b16c24b1f24315",
       "output": "b6d98dad48eccaa2"
     },
+    "features.aenderungsvorschlaege.details.p6": {
+      "source": "6fc94d7024648ffc",
+      "output": "369a3f8bde108e58"
+    },
+    "features.aenderungsvorschlaege.details.p7": {
+      "source": "add99884772afbe7",
+      "output": "7f4d64bc71491308"
+    },
     "features.aenderungsvorschlaege.summary": {
       "source": "0690cf09f8fdd15e",
       "output": "62f6f2b7c3c456c9"
@@ -46027,8 +46227,8 @@
       "output": "3364895eaf566334"
     },
     "features.aenderungsvorschlaege.where": {
-      "source": "111adbb0b1254f4c",
-      "output": "000b00d543188d3b"
+      "source": "3847910e61213e77",
+      "output": "e8aa98af995956f0"
     },
     "features.agenten-aenderungen-sehen.details.p1": {
       "source": "38b753fcda8f7f2d",
@@ -58583,8 +58783,8 @@
       "output": "5b5692d1b2fd3a67"
     },
     "shell.paletteCommands.navigation.attention.keywords": {
-      "source": "0e7ff322a575b684",
-      "output": "6ed8f493700d79f0"
+      "source": "d5cc18bba51d8459",
+      "output": "591a6f0a54b062e3"
     },
     "shell.paletteCommands.navigation.attention.label": {
       "source": "0f8d44c30ad37338",
@@ -67160,6 +67360,94 @@
       "source": "eaa10a795753d17d",
       "output": "6f265e4bb8c0b313"
     },
+    "attention.changeset.applied": {
+      "source": "1b8fa340d81315dd",
+      "output": "171fb221c30e2e37"
+    },
+    "attention.changeset.apply": {
+      "source": "936378b371b9f557",
+      "output": "b4c8b1dd7acdc2e0"
+    },
+    "attention.changeset.applySelected": {
+      "source": "5ffc457b0ef645eb",
+      "output": "d45b59a7a7378760"
+    },
+    "attention.changeset.changesLabel": {
+      "source": "ab6311319fa257a8",
+      "output": "d1045cc5a7bfefc4"
+    },
+    "attention.changeset.hide": {
+      "source": "41b22f1786301b19",
+      "output": "8307b7d1ecd04155"
+    },
+    "attention.changeset.loadFailed": {
+      "source": "70a7f2bce9f7c582",
+      "output": "b47db7d79a5c2db5"
+    },
+    "attention.changeset.loading": {
+      "source": "20aa0813d4eccb47",
+      "output": "e72b0ef556a3813c"
+    },
+    "attention.changeset.noteLabel": {
+      "source": "17c7917e05e848ba",
+      "output": "cf47c2a40cde60cc"
+    },
+    "attention.changeset.notePlaceholder": {
+      "source": "8693fb2988f3eb12",
+      "output": "67d91eefbf196453"
+    },
+    "attention.changeset.openProposal": {
+      "source": "a1596e888f238521",
+      "output": "9057d3e76327c203"
+    },
+    "attention.changeset.outdatedAll": {
+      "source": "5cd390ea148bb3e9",
+      "output": "acce760ee4b18d18"
+    },
+    "attention.changeset.outdatedAllCarriesOn": {
+      "source": "2577e63a53e82324",
+      "output": "cfebde691b90b42a"
+    },
+    "attention.changeset.outdatedSome": {
+      "source": "04550326a5bdbbb6",
+      "output": "f3e73c0cea87f49b"
+    },
+    "attention.changeset.pending": {
+      "source": "5afd32a5c223c602",
+      "output": "8c164178ebecaa3f"
+    },
+    "attention.changeset.pickHint": {
+      "source": "fc34a29896923d4f",
+      "output": "d83a924f38b9a533"
+    },
+    "attention.changeset.reject": {
+      "source": "7be75ced71620109",
+      "output": "283348d05e1cd82a"
+    },
+    "attention.changeset.rejectSelected": {
+      "source": "c0eb90cb22fd00c6",
+      "output": "06c4ac632d045065"
+    },
+    "attention.changeset.rejected": {
+      "source": "9123264aadea3d8c",
+      "output": "847e861672b12abe"
+    },
+    "attention.changeset.returnStale": {
+      "source": "d51380d615f6114f",
+      "output": "b263349f07f848ab"
+    },
+    "attention.changeset.stale": {
+      "source": "d5edfd7b80445659",
+      "output": "7e9078a6f316c0f8"
+    },
+    "attention.changeset.view": {
+      "source": "8e31363947a6c737",
+      "output": "e5adbe81e8aaa15d"
+    },
+    "attention.changeset.waiting": {
+      "source": "2c349f92fbb877aa",
+      "output": "192126e95b3f7abd"
+    },
     "attention.chatQuestion.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "46ad3916f6a09798"
@@ -67215,14 +67503,6 @@
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
       "output": "6a2ac484b916d569"
-    },
-    "attention.item.changesetCounts": {
-      "source": "9aea04e82228923a",
-      "output": "48351491f2287991"
-    },
-    "attention.item.changesetHint": {
-      "source": "6941d7e43a4f48ed",
-      "output": "f081ed414334877b"
     },
     "attention.item.changesetLabel": {
       "source": "28dc8256fcc9450a",
@@ -67523,6 +67803,14 @@
     "attention.page.truncated": {
       "source": "3b433d28120f9145",
       "output": "3cf891c42f1f3783"
+    },
+    "attention.run.intro": {
+      "source": "1dcbc708e4a90ec4",
+      "output": "ae870b443b50adc7"
+    },
+    "attention.run.title": {
+      "source": "21cfb3bee2704a04",
+      "output": "1650b8ab96bac53e"
     },
     "attention.topbar.label": {
       "source": "0730d283035df99f",
@@ -75712,6 +76000,10 @@
       "source": "9977703e32828601",
       "output": "f3903cb554023d6d"
     },
+    "errors.codes.attention_changeset_undecided": {
+      "source": "038689dde3ee6d80",
+      "output": "df0bf31d45744c21"
+    },
     "errors.codes.attention_human_only": {
       "source": "46a34c87fb84763b",
       "output": "3466603528936546"
@@ -77500,6 +77792,14 @@
       "source": "71b16c24b1f24315",
       "output": "09ca1a0e9463dd19"
     },
+    "features.aenderungsvorschlaege.details.p6": {
+      "source": "6fc94d7024648ffc",
+      "output": "902e05fd5e8d8ed8"
+    },
+    "features.aenderungsvorschlaege.details.p7": {
+      "source": "add99884772afbe7",
+      "output": "6be16d7cfde7b8ee"
+    },
     "features.aenderungsvorschlaege.summary": {
       "source": "0690cf09f8fdd15e",
       "output": "7bd36540de788d8c"
@@ -77509,8 +77809,8 @@
       "output": "c6ecb69535026531"
     },
     "features.aenderungsvorschlaege.where": {
-      "source": "111adbb0b1254f4c",
-      "output": "d1d869e581dbd7be"
+      "source": "3847910e61213e77",
+      "output": "a4ebfded6f2fa979"
     },
     "features.agenten-aenderungen-sehen.details.p1": {
       "source": "38b753fcda8f7f2d",
@@ -90065,8 +90365,8 @@
       "output": "4ac8d9352b377c3e"
     },
     "shell.paletteCommands.navigation.attention.keywords": {
-      "source": "0e7ff322a575b684",
-      "output": "0cf75bd2ef59a7cf"
+      "source": "d5cc18bba51d8459",
+      "output": "09e332d8aab09801"
     },
     "shell.paletteCommands.navigation.attention.label": {
       "source": "0f8d44c30ad37338",
@@ -98642,6 +98942,94 @@
       "source": "eaa10a795753d17d",
       "output": "eb345b00e98a9c10"
     },
+    "attention.changeset.applied": {
+      "source": "1b8fa340d81315dd",
+      "output": "06dfd7e950095fb5"
+    },
+    "attention.changeset.apply": {
+      "source": "936378b371b9f557",
+      "output": "7a1ff7ffd286abd1"
+    },
+    "attention.changeset.applySelected": {
+      "source": "5ffc457b0ef645eb",
+      "output": "3e62a4690d182091"
+    },
+    "attention.changeset.changesLabel": {
+      "source": "ab6311319fa257a8",
+      "output": "854520035e137b1c"
+    },
+    "attention.changeset.hide": {
+      "source": "41b22f1786301b19",
+      "output": "9ae94d157407ff03"
+    },
+    "attention.changeset.loadFailed": {
+      "source": "70a7f2bce9f7c582",
+      "output": "203d4e1e0512fbc4"
+    },
+    "attention.changeset.loading": {
+      "source": "20aa0813d4eccb47",
+      "output": "92dc2ad55bb57c4f"
+    },
+    "attention.changeset.noteLabel": {
+      "source": "17c7917e05e848ba",
+      "output": "328d5926d0ea7b7a"
+    },
+    "attention.changeset.notePlaceholder": {
+      "source": "8693fb2988f3eb12",
+      "output": "d3e1407fd3df72b2"
+    },
+    "attention.changeset.openProposal": {
+      "source": "a1596e888f238521",
+      "output": "5ada5ddf9330bf68"
+    },
+    "attention.changeset.outdatedAll": {
+      "source": "5cd390ea148bb3e9",
+      "output": "42c8ba761155f905"
+    },
+    "attention.changeset.outdatedAllCarriesOn": {
+      "source": "2577e63a53e82324",
+      "output": "e5e0e1eb341e1fed"
+    },
+    "attention.changeset.outdatedSome": {
+      "source": "04550326a5bdbbb6",
+      "output": "969827fbfd040857"
+    },
+    "attention.changeset.pending": {
+      "source": "5afd32a5c223c602",
+      "output": "bc0518c98720d209"
+    },
+    "attention.changeset.pickHint": {
+      "source": "fc34a29896923d4f",
+      "output": "a2cb7ed6bcffcbfb"
+    },
+    "attention.changeset.reject": {
+      "source": "7be75ced71620109",
+      "output": "cc2a91346b9e25a0"
+    },
+    "attention.changeset.rejectSelected": {
+      "source": "c0eb90cb22fd00c6",
+      "output": "e700992bab7eb694"
+    },
+    "attention.changeset.rejected": {
+      "source": "9123264aadea3d8c",
+      "output": "64ec8eed30918c2b"
+    },
+    "attention.changeset.returnStale": {
+      "source": "d51380d615f6114f",
+      "output": "24dcaf7874e81ceb"
+    },
+    "attention.changeset.stale": {
+      "source": "d5edfd7b80445659",
+      "output": "5c21a60ce4737980"
+    },
+    "attention.changeset.view": {
+      "source": "8e31363947a6c737",
+      "output": "9d6f5c19ad04ac66"
+    },
+    "attention.changeset.waiting": {
+      "source": "2c349f92fbb877aa",
+      "output": "efd12f9b2d542091"
+    },
     "attention.chatQuestion.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "18c9d912a21072dd"
@@ -98697,14 +99085,6 @@
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
       "output": "54fc6e9a69061615"
-    },
-    "attention.item.changesetCounts": {
-      "source": "9aea04e82228923a",
-      "output": "328703383f2b73d3"
-    },
-    "attention.item.changesetHint": {
-      "source": "6941d7e43a4f48ed",
-      "output": "8fc2d1536a7d0cb5"
     },
     "attention.item.changesetLabel": {
       "source": "28dc8256fcc9450a",
@@ -99005,6 +99385,14 @@
     "attention.page.truncated": {
       "source": "3b433d28120f9145",
       "output": "2ad3d4e0753ef040"
+    },
+    "attention.run.intro": {
+      "source": "1dcbc708e4a90ec4",
+      "output": "2b98dfbb856defa6"
+    },
+    "attention.run.title": {
+      "source": "21cfb3bee2704a04",
+      "output": "703ae0a2291f66ae"
     },
     "attention.topbar.label": {
       "source": "0730d283035df99f",
@@ -107194,6 +107582,10 @@
       "source": "9977703e32828601",
       "output": "a0c04ede0086a099"
     },
+    "errors.codes.attention_changeset_undecided": {
+      "source": "038689dde3ee6d80",
+      "output": "fefb34583c422858"
+    },
     "errors.codes.attention_human_only": {
       "source": "46a34c87fb84763b",
       "output": "2ab0e69324282944"
@@ -108982,6 +109374,14 @@
       "source": "71b16c24b1f24315",
       "output": "94b5ecd0347132d0"
     },
+    "features.aenderungsvorschlaege.details.p6": {
+      "source": "6fc94d7024648ffc",
+      "output": "9c84b66d89004d53"
+    },
+    "features.aenderungsvorschlaege.details.p7": {
+      "source": "add99884772afbe7",
+      "output": "0e77bf4c2d6c2708"
+    },
     "features.aenderungsvorschlaege.summary": {
       "source": "0690cf09f8fdd15e",
       "output": "fc8d6181a51edb63"
@@ -108991,8 +109391,8 @@
       "output": "32bb2d3631801137"
     },
     "features.aenderungsvorschlaege.where": {
-      "source": "111adbb0b1254f4c",
-      "output": "41e613324e7fd8df"
+      "source": "3847910e61213e77",
+      "output": "54f2649ebea87c8f"
     },
     "features.agenten-aenderungen-sehen.details.p1": {
       "source": "38b753fcda8f7f2d",
@@ -121547,8 +121947,8 @@
       "output": "1b567961c75aae0f"
     },
     "shell.paletteCommands.navigation.attention.keywords": {
-      "source": "0e7ff322a575b684",
-      "output": "9620fd3df63df38d"
+      "source": "d5cc18bba51d8459",
+      "output": "59659eac14fa93fb"
     },
     "shell.paletteCommands.navigation.attention.label": {
       "source": "0f8d44c30ad37338",
@@ -130124,6 +130524,94 @@
       "source": "eaa10a795753d17d",
       "output": "fa8f9d7a2d2150e6"
     },
+    "attention.changeset.applied": {
+      "source": "1b8fa340d81315dd",
+      "output": "49d1404ef3a7c6f2"
+    },
+    "attention.changeset.apply": {
+      "source": "936378b371b9f557",
+      "output": "0786ae15397bba03"
+    },
+    "attention.changeset.applySelected": {
+      "source": "5ffc457b0ef645eb",
+      "output": "791626c460e4a62a"
+    },
+    "attention.changeset.changesLabel": {
+      "source": "ab6311319fa257a8",
+      "output": "60897f57051006b3"
+    },
+    "attention.changeset.hide": {
+      "source": "41b22f1786301b19",
+      "output": "16df57acfade933d"
+    },
+    "attention.changeset.loadFailed": {
+      "source": "70a7f2bce9f7c582",
+      "output": "ed790209d5c11b84"
+    },
+    "attention.changeset.loading": {
+      "source": "20aa0813d4eccb47",
+      "output": "ad70b9a9ecfded69"
+    },
+    "attention.changeset.noteLabel": {
+      "source": "17c7917e05e848ba",
+      "output": "0fc0d21be38382fc"
+    },
+    "attention.changeset.notePlaceholder": {
+      "source": "8693fb2988f3eb12",
+      "output": "68d6d187f5ccdc01"
+    },
+    "attention.changeset.openProposal": {
+      "source": "a1596e888f238521",
+      "output": "0dda1eed544e2f3b"
+    },
+    "attention.changeset.outdatedAll": {
+      "source": "5cd390ea148bb3e9",
+      "output": "acfa4cdb4dafafbc"
+    },
+    "attention.changeset.outdatedAllCarriesOn": {
+      "source": "2577e63a53e82324",
+      "output": "ce5707c98a634ba5"
+    },
+    "attention.changeset.outdatedSome": {
+      "source": "04550326a5bdbbb6",
+      "output": "3ba189b22cf9543c"
+    },
+    "attention.changeset.pending": {
+      "source": "5afd32a5c223c602",
+      "output": "3ccb9ec21ab37084"
+    },
+    "attention.changeset.pickHint": {
+      "source": "fc34a29896923d4f",
+      "output": "759019ce9a5df4d5"
+    },
+    "attention.changeset.reject": {
+      "source": "7be75ced71620109",
+      "output": "bd0c92cda1b699c2"
+    },
+    "attention.changeset.rejectSelected": {
+      "source": "c0eb90cb22fd00c6",
+      "output": "bf0c9559acc9c77e"
+    },
+    "attention.changeset.rejected": {
+      "source": "9123264aadea3d8c",
+      "output": "04ae161adc678243"
+    },
+    "attention.changeset.returnStale": {
+      "source": "d51380d615f6114f",
+      "output": "2e30d54698849e70"
+    },
+    "attention.changeset.stale": {
+      "source": "d5edfd7b80445659",
+      "output": "009aacd3e6fdb80a"
+    },
+    "attention.changeset.view": {
+      "source": "8e31363947a6c737",
+      "output": "cf53280f7d4beb39"
+    },
+    "attention.changeset.waiting": {
+      "source": "2c349f92fbb877aa",
+      "output": "31ad5edde1184795"
+    },
     "attention.chatQuestion.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "c6a8d25fe37a7cc5"
@@ -130179,14 +130667,6 @@
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
       "output": "e8fda3b52586f940"
-    },
-    "attention.item.changesetCounts": {
-      "source": "9aea04e82228923a",
-      "output": "95d9ac60faa7444a"
-    },
-    "attention.item.changesetHint": {
-      "source": "6941d7e43a4f48ed",
-      "output": "1ac9ffb18dc86ed2"
     },
     "attention.item.changesetLabel": {
       "source": "28dc8256fcc9450a",
@@ -130487,6 +130967,14 @@
     "attention.page.truncated": {
       "source": "3b433d28120f9145",
       "output": "8dbbc6cb26e8eb7e"
+    },
+    "attention.run.intro": {
+      "source": "1dcbc708e4a90ec4",
+      "output": "a0e286e434a9e164"
+    },
+    "attention.run.title": {
+      "source": "21cfb3bee2704a04",
+      "output": "1f3d531cf0369539"
     },
     "attention.topbar.label": {
       "source": "0730d283035df99f",
@@ -138676,6 +139164,10 @@
       "source": "9977703e32828601",
       "output": "79154c37bc0a9ba7"
     },
+    "errors.codes.attention_changeset_undecided": {
+      "source": "038689dde3ee6d80",
+      "output": "fc991779aad2c153"
+    },
     "errors.codes.attention_human_only": {
       "source": "46a34c87fb84763b",
       "output": "f9dbd14251603f9c"
@@ -140464,6 +140956,14 @@
       "source": "71b16c24b1f24315",
       "output": "26427ea1172bd875"
     },
+    "features.aenderungsvorschlaege.details.p6": {
+      "source": "6fc94d7024648ffc",
+      "output": "386b9ec7f380122f"
+    },
+    "features.aenderungsvorschlaege.details.p7": {
+      "source": "add99884772afbe7",
+      "output": "fce252b0a2d24e87"
+    },
     "features.aenderungsvorschlaege.summary": {
       "source": "0690cf09f8fdd15e",
       "output": "af05bab10738544c"
@@ -140473,8 +140973,8 @@
       "output": "bf8f4d462edabd08"
     },
     "features.aenderungsvorschlaege.where": {
-      "source": "111adbb0b1254f4c",
-      "output": "d624a52b9d4a9573"
+      "source": "3847910e61213e77",
+      "output": "063e57bbcc1bf632"
     },
     "features.agenten-aenderungen-sehen.details.p1": {
       "source": "38b753fcda8f7f2d",
@@ -153029,8 +153529,8 @@
       "output": "91e0f486bab118c4"
     },
     "shell.paletteCommands.navigation.attention.keywords": {
-      "source": "0e7ff322a575b684",
-      "output": "c8bd4937475ec393"
+      "source": "d5cc18bba51d8459",
+      "output": "c1047166da678fe6"
     },
     "shell.paletteCommands.navigation.attention.label": {
       "source": "0f8d44c30ad37338",
@@ -161606,6 +162106,94 @@
       "source": "eaa10a795753d17d",
       "output": "c40c7abf3cf0d76e"
     },
+    "attention.changeset.applied": {
+      "source": "1b8fa340d81315dd",
+      "output": "e4959bbd897eec30"
+    },
+    "attention.changeset.apply": {
+      "source": "936378b371b9f557",
+      "output": "d9a362d1e2e0d6a2"
+    },
+    "attention.changeset.applySelected": {
+      "source": "5ffc457b0ef645eb",
+      "output": "e25c1a2f9ed47fbe"
+    },
+    "attention.changeset.changesLabel": {
+      "source": "ab6311319fa257a8",
+      "output": "c950872279b7960a"
+    },
+    "attention.changeset.hide": {
+      "source": "41b22f1786301b19",
+      "output": "16fb1abf583c316c"
+    },
+    "attention.changeset.loadFailed": {
+      "source": "70a7f2bce9f7c582",
+      "output": "5c704a4caaafe56d"
+    },
+    "attention.changeset.loading": {
+      "source": "20aa0813d4eccb47",
+      "output": "cd8dd36174af5b74"
+    },
+    "attention.changeset.noteLabel": {
+      "source": "17c7917e05e848ba",
+      "output": "2db230bdebeaa41a"
+    },
+    "attention.changeset.notePlaceholder": {
+      "source": "8693fb2988f3eb12",
+      "output": "edebf58610c0c8b5"
+    },
+    "attention.changeset.openProposal": {
+      "source": "a1596e888f238521",
+      "output": "cba2c30543daa65a"
+    },
+    "attention.changeset.outdatedAll": {
+      "source": "5cd390ea148bb3e9",
+      "output": "f19ee01b3e6c3a03"
+    },
+    "attention.changeset.outdatedAllCarriesOn": {
+      "source": "2577e63a53e82324",
+      "output": "1c39db2f9cb1e07e"
+    },
+    "attention.changeset.outdatedSome": {
+      "source": "04550326a5bdbbb6",
+      "output": "ded9db0bf1aecbf1"
+    },
+    "attention.changeset.pending": {
+      "source": "5afd32a5c223c602",
+      "output": "cba96b450201cfba"
+    },
+    "attention.changeset.pickHint": {
+      "source": "fc34a29896923d4f",
+      "output": "a795862753dd37c4"
+    },
+    "attention.changeset.reject": {
+      "source": "7be75ced71620109",
+      "output": "593aac22e40f4b95"
+    },
+    "attention.changeset.rejectSelected": {
+      "source": "c0eb90cb22fd00c6",
+      "output": "4dc661fb9d21e4bc"
+    },
+    "attention.changeset.rejected": {
+      "source": "9123264aadea3d8c",
+      "output": "ef4c8a2befe5010f"
+    },
+    "attention.changeset.returnStale": {
+      "source": "d51380d615f6114f",
+      "output": "d3d39a82a8b458f9"
+    },
+    "attention.changeset.stale": {
+      "source": "d5edfd7b80445659",
+      "output": "ebb896adc52911bf"
+    },
+    "attention.changeset.view": {
+      "source": "8e31363947a6c737",
+      "output": "92302266a0ea7bc4"
+    },
+    "attention.changeset.waiting": {
+      "source": "2c349f92fbb877aa",
+      "output": "41111c57b86d1ba0"
+    },
     "attention.chatQuestion.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "49285f0029725b67"
@@ -161661,14 +162249,6 @@
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
       "output": "fcbe0f9839866873"
-    },
-    "attention.item.changesetCounts": {
-      "source": "9aea04e82228923a",
-      "output": "bcc8aa6f8efee6c4"
-    },
-    "attention.item.changesetHint": {
-      "source": "6941d7e43a4f48ed",
-      "output": "8b77bae3c7e2bdbb"
     },
     "attention.item.changesetLabel": {
       "source": "28dc8256fcc9450a",
@@ -161969,6 +162549,14 @@
     "attention.page.truncated": {
       "source": "3b433d28120f9145",
       "output": "f6775c1ccb012e9a"
+    },
+    "attention.run.intro": {
+      "source": "1dcbc708e4a90ec4",
+      "output": "58fd79ce41c9837d"
+    },
+    "attention.run.title": {
+      "source": "21cfb3bee2704a04",
+      "output": "1b531f27fe1974eb"
     },
     "attention.topbar.label": {
       "source": "0730d283035df99f",
@@ -170158,6 +170746,10 @@
       "source": "9977703e32828601",
       "output": "e59de886d1db8c35"
     },
+    "errors.codes.attention_changeset_undecided": {
+      "source": "038689dde3ee6d80",
+      "output": "4456683cfe451fd2"
+    },
     "errors.codes.attention_human_only": {
       "source": "46a34c87fb84763b",
       "output": "7f5200e327b84a9f"
@@ -171946,6 +172538,14 @@
       "source": "71b16c24b1f24315",
       "output": "7986f6a24d0ae864"
     },
+    "features.aenderungsvorschlaege.details.p6": {
+      "source": "6fc94d7024648ffc",
+      "output": "3c6795eb124e7e27"
+    },
+    "features.aenderungsvorschlaege.details.p7": {
+      "source": "add99884772afbe7",
+      "output": "2067058d727a6e45"
+    },
     "features.aenderungsvorschlaege.summary": {
       "source": "0690cf09f8fdd15e",
       "output": "b7ccd7854f78fa93"
@@ -171955,8 +172555,8 @@
       "output": "cd1c7ca7a4ced534"
     },
     "features.aenderungsvorschlaege.where": {
-      "source": "111adbb0b1254f4c",
-      "output": "6f14c90e69e3d641"
+      "source": "3847910e61213e77",
+      "output": "1f96003823a8c621"
     },
     "features.agenten-aenderungen-sehen.details.p1": {
       "source": "38b753fcda8f7f2d",
@@ -184511,8 +185111,8 @@
       "output": "4aed470020ff81c7"
     },
     "shell.paletteCommands.navigation.attention.keywords": {
-      "source": "0e7ff322a575b684",
-      "output": "f27bc21b63be152f"
+      "source": "d5cc18bba51d8459",
+      "output": "55e6fcca2a7897e8"
     },
     "shell.paletteCommands.navigation.attention.label": {
       "source": "0f8d44c30ad37338",
@@ -193088,6 +193688,94 @@
       "source": "eaa10a795753d17d",
       "output": "8efa078cd234ef09"
     },
+    "attention.changeset.applied": {
+      "source": "1b8fa340d81315dd",
+      "output": "6aefbee38164b9f8"
+    },
+    "attention.changeset.apply": {
+      "source": "936378b371b9f557",
+      "output": "3a04898a6b8b6e0f"
+    },
+    "attention.changeset.applySelected": {
+      "source": "5ffc457b0ef645eb",
+      "output": "ca0f6d68e9e9d9a1"
+    },
+    "attention.changeset.changesLabel": {
+      "source": "ab6311319fa257a8",
+      "output": "dc0b9826111f9b62"
+    },
+    "attention.changeset.hide": {
+      "source": "41b22f1786301b19",
+      "output": "2225d4a9a6072444"
+    },
+    "attention.changeset.loadFailed": {
+      "source": "70a7f2bce9f7c582",
+      "output": "656cf46a65691ee5"
+    },
+    "attention.changeset.loading": {
+      "source": "20aa0813d4eccb47",
+      "output": "da7d8ed90b744876"
+    },
+    "attention.changeset.noteLabel": {
+      "source": "17c7917e05e848ba",
+      "output": "c201ba4d6ecafc0b"
+    },
+    "attention.changeset.notePlaceholder": {
+      "source": "8693fb2988f3eb12",
+      "output": "728651c6e8df85d7"
+    },
+    "attention.changeset.openProposal": {
+      "source": "a1596e888f238521",
+      "output": "09fa94b2536f5c4b"
+    },
+    "attention.changeset.outdatedAll": {
+      "source": "5cd390ea148bb3e9",
+      "output": "ea3fe89e0e5e9d97"
+    },
+    "attention.changeset.outdatedAllCarriesOn": {
+      "source": "2577e63a53e82324",
+      "output": "439d3acc26a0e69f"
+    },
+    "attention.changeset.outdatedSome": {
+      "source": "04550326a5bdbbb6",
+      "output": "0766bf73f31c46cc"
+    },
+    "attention.changeset.pending": {
+      "source": "5afd32a5c223c602",
+      "output": "65864af1c1b8afe2"
+    },
+    "attention.changeset.pickHint": {
+      "source": "fc34a29896923d4f",
+      "output": "fa4e24b5e951f775"
+    },
+    "attention.changeset.reject": {
+      "source": "7be75ced71620109",
+      "output": "e10d2f8705c22254"
+    },
+    "attention.changeset.rejectSelected": {
+      "source": "c0eb90cb22fd00c6",
+      "output": "797e57908ea8cb9e"
+    },
+    "attention.changeset.rejected": {
+      "source": "9123264aadea3d8c",
+      "output": "0dfd0085cf7eb3db"
+    },
+    "attention.changeset.returnStale": {
+      "source": "d51380d615f6114f",
+      "output": "855938511a5f2306"
+    },
+    "attention.changeset.stale": {
+      "source": "d5edfd7b80445659",
+      "output": "7b2328693286278c"
+    },
+    "attention.changeset.view": {
+      "source": "8e31363947a6c737",
+      "output": "20ab386d12d982bd"
+    },
+    "attention.changeset.waiting": {
+      "source": "2c349f92fbb877aa",
+      "output": "8979f7fb29c4e1bd"
+    },
     "attention.chatQuestion.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "bb9dbb406dcbd524"
@@ -193143,14 +193831,6 @@
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
       "output": "8de86c4db40e9780"
-    },
-    "attention.item.changesetCounts": {
-      "source": "9aea04e82228923a",
-      "output": "c7ce21387daa674a"
-    },
-    "attention.item.changesetHint": {
-      "source": "6941d7e43a4f48ed",
-      "output": "17eba6d35d045fe5"
     },
     "attention.item.changesetLabel": {
       "source": "28dc8256fcc9450a",
@@ -193451,6 +194131,14 @@
     "attention.page.truncated": {
       "source": "3b433d28120f9145",
       "output": "5fcab5144978ce82"
+    },
+    "attention.run.intro": {
+      "source": "1dcbc708e4a90ec4",
+      "output": "3bc74ff012c6bc52"
+    },
+    "attention.run.title": {
+      "source": "21cfb3bee2704a04",
+      "output": "31dc334f62c2f9be"
     },
     "attention.topbar.label": {
       "source": "0730d283035df99f",
@@ -201640,6 +202328,10 @@
       "source": "9977703e32828601",
       "output": "b7678b8eee67c50b"
     },
+    "errors.codes.attention_changeset_undecided": {
+      "source": "038689dde3ee6d80",
+      "output": "e5a37d4ac33a196a"
+    },
     "errors.codes.attention_human_only": {
       "source": "46a34c87fb84763b",
       "output": "34b6ac3ef5ea6de0"
@@ -203428,6 +204120,14 @@
       "source": "71b16c24b1f24315",
       "output": "b4a23a83054122e6"
     },
+    "features.aenderungsvorschlaege.details.p6": {
+      "source": "6fc94d7024648ffc",
+      "output": "f3c7db330e126082"
+    },
+    "features.aenderungsvorschlaege.details.p7": {
+      "source": "add99884772afbe7",
+      "output": "b1b919a5e711ef3a"
+    },
     "features.aenderungsvorschlaege.summary": {
       "source": "0690cf09f8fdd15e",
       "output": "a6231f4c985f0b03"
@@ -203437,8 +204137,8 @@
       "output": "d15f731d15a44973"
     },
     "features.aenderungsvorschlaege.where": {
-      "source": "111adbb0b1254f4c",
-      "output": "cb39f09f3d1f2869"
+      "source": "3847910e61213e77",
+      "output": "a37af6652e86a85f"
     },
     "features.agenten-aenderungen-sehen.details.p1": {
       "source": "38b753fcda8f7f2d",
@@ -215993,8 +216693,8 @@
       "output": "6295a7cc3d31d33c"
     },
     "shell.paletteCommands.navigation.attention.keywords": {
-      "source": "0e7ff322a575b684",
-      "output": "e304b580ab31ff9b"
+      "source": "d5cc18bba51d8459",
+      "output": "c835e138ea93abaf"
     },
     "shell.paletteCommands.navigation.attention.label": {
       "source": "0f8d44c30ad37338",

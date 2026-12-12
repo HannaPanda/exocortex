@@ -24,10 +24,18 @@ import { AttentionCheckpoint } from './attention-checkpoint';
  * writing there instead overtakes the question.
  */
 
-/** Whether an item is a chat's own question rather than one about work. */
+/**
+ * Whether an item is a chat's own question rather than one about work. An
+ * approval of a proposal is decided on its own card (issue #398), even when
+ * the chat waits on it.
+ */
 export function isChatQuestion(item: AttentionItem): boolean {
   return (
-    !item.system && item.workItem === null && item.blocking && item.run?.conversationId != null
+    !item.system &&
+    item.workItem === null &&
+    item.changeset === null &&
+    item.blocking &&
+    item.run?.conversationId != null
   );
 }
 

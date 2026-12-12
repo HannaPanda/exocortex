@@ -81,9 +81,7 @@
     "subjectChangedHint": "Uma destas páginas foi alterada desde a pergunta. Responder agora não liberará nada; o agente será informado e perguntará novamente com a versão mais recente.",
     "subjectUnavailable": "Página não está mais acessível",
     "changesetLabel": "Sugestão de alteração",
-    "changesetCounts": "{pending, plural, =0 {Todas as {total} alterações já foram decididas.} one {# de {total} alterações está aguardando você.} many {# de {total} alterações estão aguardando você.} other {# de {total} alterações estão aguardando você.}}",
     "changesetAltered": "A sugestão foi modificada após o envio ou não existe mais.",
-    "changesetHint": "Abra a sugestão para aceitar ou rejeitar as alterações individualmente. Quando todas forem decididas, este item será concluído automaticamente.",
     "contextLabel": "Contexto",
     "workStateLabel": "Status do trabalho",
     "resumed": "O trabalho continua com esta resposta.",
@@ -121,5 +119,33 @@
     "send": "Responder",
     "cancel": "Cancelar",
     "hint": "Você também pode simplesmente continuar escrevendo no chat abaixo; a pergunta será considerada obsoleta."
+  },
+  "changeset": {
+    "apply": "Aplicar",
+    "reject": "Rejeitar",
+    "view": "Ver",
+    "hide": "Recolher",
+    "returnStale": "Devolver como desatualizada",
+    "applySelected": "{count, plural, one {Aplicar # alteração} many {Aplicar # alterações} other {Aplicar # alterações}}",
+    "rejectSelected": "{count, plural, one {Rejeitar # alteração} many {Rejeitar # alterações} other {Rejeitar # alterações}}",
+    "waiting": "{count, plural, one {Uma alteração aguarda você.} many {# alterações aguardam você.} other {# alterações aguardam você.}}",
+    "applied": "{applied} de {total} aplicadas",
+    "rejected": "{count} rejeitadas",
+    "stale": "{count} desatualizadas",
+    "pending": "{count} pendentes",
+    "outdatedSome": "{count, plural, one {Uma alteração não se aplica mais porque a página foi alterada desde a proposta. Aplicar não vai gravá-la, mas devolvê-la como desatualizada.} many {# alterações não se aplicam mais porque as páginas foram alteradas desde a proposta. Aplicar não vai gravá-las, mas devolvê-las como desatualizadas.} other {# alterações não se aplicam mais porque as páginas foram alteradas desde a proposta. Aplicar não vai gravá-las, mas devolvê-las como desatualizadas.}}",
+    "outdatedAll": "A página foi alterada desde a proposta, não sendo mais possível aplicá-la. Devolva-a como desatualizada e peça uma nova proposta com base no estado atual.",
+    "outdatedAllCarriesOn": "A página foi alterada desde a proposta, não sendo mais possível aplicá-la. Devolva-a como desatualizada para que o agente envie uma nova proposta com base no estado atual.",
+    "noteLabel": "Nota para o agente",
+    "notePlaceholder": "Opcional: é enviada ao agente junto com a sua decisão.",
+    "changesLabel": "As alterações propostas",
+    "pickHint": "Desmarque o que você não quiser. Os botões acima valerão apenas para a seleção; o restante continuará pendente.",
+    "loading": "Carregando as alterações.",
+    "loadFailed": "Não foi possível carregar as alterações.",
+    "openProposal": "Abrir na página da proposta"
+  },
+  "run": {
+    "title": "Aguardando você",
+    "intro": "O que esta execução perguntou e ainda está pendente. Responder aqui equivale a responder em “Aguardando você”."
   }
 }

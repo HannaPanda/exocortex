@@ -1839,9 +1839,11 @@
       "p2": "Zmiany są stosowane w odniesieniu do stanu, na którym bazowała propozycja. Jeśli strona zmieniła się od tego czasu, zmiana nie zostanie już zapisana, lecz oznaczona jako nieaktualna, aby nic nie trafiło na stan, którego nikt nie sprawdził. Przed każdą akceptacją tworzony jest snapshot.",
       "p3": "Tryb zapisu AI (Ustawienia lub dla każdego zadania w „Ustawienia AI”) określa, czy pisze ona bezpośrednio, tylko sugeruje, czy tylko czyta. Dla zewnętrznych agentów dostępny jest w tym celu zakres tokena „Odczyt i sugerowanie”. W obu przypadkach obowiązuje to również na serwerze, a nie tylko jako prośba skierowana do modelu.",
       "p4": "Jeśli propozycja należy do zadania, trafia ono po przesłaniu do sprawdzenia i pojawia się w sekcji „Czeka na ciebie”. Gdy wszystkie zmiany zostaną rozstrzygnięte, sztuczna inteligencja kontynuuje pracę z uwzględnieniem twojej decyzji.",
-      "p5": "Agenci korzystają z exo_changeset_propose, exo_changeset_submit, exo_changeset_get i exo_changeset_list; exo_changeset_apply oraz exo_changeset_reject są dostępne tylko dla zewnętrznych dostępów użytkownika, nigdy dla wbudowanej sztucznej inteligencji."
+      "p5": "Agenci korzystają z exo_changeset_propose, exo_changeset_submit, exo_changeset_get i exo_changeset_list; exo_changeset_apply oraz exo_changeset_reject są dostępne tylko dla zewnętrznych dostępów użytkownika, nigdy dla wbudowanej sztucznej inteligencji.",
+      "p6": "Decyzję możesz podjąć bezpośrednio na karcie zatwierdzenia, na czacie, w sekcji „Czeka na ciebie” i przy zadaniu: „Zastosuj” przyjmuje wszystko, „Odrzuć” odrzuca wszystko, a „Wyświetl” rozwija zmiany wraz z ich porównaniem na karcie. Jeśli odznaczysz tam wybrane opcje, przyciski zadziałają tylko na zaznaczenie, a karta pokaże stan, na przykład „Zastosowano 2 z 3”. Wraz z twoją decyzją do agenta trafia notatka. Zatwierdzenie bez decyzji już nie istnieje: zostaje zakończone, gdy zapadnie decyzja o wszystkich zmianach.",
+      "p7": "Jeśli strona zmieniła się od czasu utworzenia propozycji, karta poinformuje cię o tym, zanim klikniesz. Wtedy odrzucasz propozycję jako nieaktualną, a agent – jeśli na to czeka – przedstawi nową propozycję na podstawie bieżącego stanu."
     },
-    "where": "Pasek boczny w sekcji „Propozycje”, przy zadaniu, w „Czeka na ciebie” lub Strg + K i „Otwórz propozycje zmian”."
+    "where": "Na karcie zatwierdzenia na czacie, w sekcji „Czeka na ciebie” i przy zadaniu, na pasku bocznym w sekcji „Propozycje” lub przez Strg + K i „Otwórz propozycje zmian”."
   },
   "arbeitsstaende": {
     "title": "Stany prac: wznawianie przerwanego zadania w miejscu, w którym zostało zatrzymane",

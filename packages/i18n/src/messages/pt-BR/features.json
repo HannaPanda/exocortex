@@ -1839,9 +1839,11 @@
       "p2": "A aplicação considera a versão na qual a sugestão foi criada. Se uma página tiver sido modificada desde então, a alteração não será mais aplicada, mas sim marcada como desatualizada, garantindo que nada seja aplicado a uma versão não revisada. Antes de cada aplicação, um snapshot é criado.",
       "p3": "O modo de escrita da IA (Configurações, ou por tarefa em „Configurações de IA“) define se ela escreve diretamente, apenas sugere ou apenas lê. Para agentes externos, existe o escopo de token „Ler e sugerir“. Ambos também são aplicados no servidor, não apenas como um pedido ao modelo.",
       "p4": "Se uma sugestão pertencer a uma tarefa, a tarefa entrará em revisão ao ser enviada e aparecerá em „Aguardando você“. Assim que todas as alterações forem decididas, a IA continuará o trabalho com base na sua decisão.",
-      "p5": "Os agentes usam exo_changeset_propose, exo_changeset_submit, exo_changeset_get e exo_changeset_list; exo_changeset_apply e exo_changeset_reject estão disponíveis apenas para acessos externos de uma pessoa, nunca para a IA integrada."
+      "p5": "Os agentes usam exo_changeset_propose, exo_changeset_submit, exo_changeset_get e exo_changeset_list; exo_changeset_apply e exo_changeset_reject estão disponíveis apenas para acessos externos de uma pessoa, nunca para a IA integrada.",
+      "p6": "Você pode decidir diretamente no cartão de aprovação, no chat, em „Aguardando você“ e na tarefa: „Aceitar“ aceita tudo, „Recusar“ recusa tudo, „Visualizar“ expande as alterações com a comparação no cartão. Se você desmarcar caixas ali, os botões se aplicam apenas à seleção, e o cartão mostra o status em seguida, como „2 de 3 aceitas“. Uma nota acompanha sua decisão para o agente. Não existe mais aprovação sem decisão: ela é concluída assim que todas as alterações forem decididas.",
+      "p7": "Se uma página tiver sido alterada desde a sugestão, o cartão avisa antes de você clicar. Você então devolve a sugestão como desatualizada, e o agente propõe novamente com base no estado atual, caso esteja aguardando por isso."
     },
-    "where": "Barra lateral em „Sugestões“, na tarefa, em „Aguardando você“, ou Strg + K e „Abrir sugestões de alteração“."
+    "where": "No cartão de aprovação no chat, em „Aguardando você“ e na tarefa, na barra lateral em „Sugestões“, ou Strg + K e „Abrir sugestões de alteração“."
   },
   "arbeitsstaende": {
     "title": "Pontos de progresso: continuar uma tarefa interrompida de onde ela parou",

@@ -364,7 +364,7 @@
       },
       "attention": {
         "label": "Abrir «Te espera»",
-        "keywords": "me espera atencion decision uso compartido revisar consulta bloqueado bandeja de entrada agente"
+        "keywords": "esperando por mí atención decisión aprobación revisar consulta bloqueado bandeja de entrada agente sugerencia aceptar rechazar"
       },
       "chats": {
         "label": "Abrir chats",

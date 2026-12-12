@@ -364,7 +364,7 @@
       },
       "attention": {
         "label": "Ouvrir « En attente de ton action »",
-        "keywords": "en attente de moi attention décision partage vérifier question bloqué boîte de réception agent"
+        "keywords": "m’attend attention décision approbation examiner question bloqué boîte de réception agent proposition adopter refuser"
       },
       "chats": {
         "label": "Ouvrir les chats",

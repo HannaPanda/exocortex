@@ -81,9 +81,7 @@
     "subjectChangedHint": "One of these pages has changed since the question was asked. Replying will no longer approve anything; the agent will be notified and will ask again with the new state.",
     "subjectUnavailable": "Page no longer accessible",
     "changesetLabel": "Suggested change",
-    "changesetCounts": "{pending, plural, =0 {All {total} changes have been decided.} one {# of {total} changes is waiting for you.} other {# of {total} changes are waiting for you.}}",
     "changesetAltered": "The suggestion was modified after submission or is no longer available.",
-    "changesetHint": "Open the suggestion to accept or reject the changes individually. Once all have been decided, this item will clear automatically.",
     "contextLabel": "Context",
     "workStateLabel": "Status of work",
     "resumed": "Work continues with this reply.",
@@ -121,5 +119,33 @@
     "send": "Reply",
     "cancel": "Cancel",
     "hint": "You can also just keep typing in the chat below; the question will then be marked as obsolete."
+  },
+  "changeset": {
+    "apply": "Apply",
+    "reject": "Reject",
+    "view": "View",
+    "hide": "Collapse",
+    "returnStale": "Return as outdated",
+    "applySelected": "{count, plural, one {Apply # change} other {Apply # changes}}",
+    "rejectSelected": "{count, plural, one {Reject # change} other {Reject # changes}}",
+    "waiting": "{count, plural, one {One change is waiting for you.} other {# changes are waiting for you.}}",
+    "applied": "{applied} of {total} applied",
+    "rejected": "{count} rejected",
+    "stale": "{count} outdated",
+    "pending": "{count} pending",
+    "outdatedSome": "{count, plural, one {One change no longer fits because its page has changed since the proposal. Applying will not write it, but will return it as outdated instead.} other {# changes no longer fit because their pages have changed since the proposal. Applying will not write them, but will return them as outdated instead.}}",
+    "outdatedAll": "The page has changed since the proposal, so it can no longer be applied. Return it as outdated and request a new proposal based on the current state.",
+    "outdatedAllCarriesOn": "The page has changed since the proposal, so it can no longer be applied. Return it as outdated, and the agent will propose again based on the current state.",
+    "noteLabel": "Note to agent",
+    "notePlaceholder": "Optional: sent to the agent with your decision.",
+    "changesLabel": "Proposed changes",
+    "pickHint": "Uncheck what you don’t want. The buttons above will then only apply to your selection, leaving the rest pending.",
+    "loading": "Loading changes…",
+    "loadFailed": "Changes could not be loaded.",
+    "openProposal": "Open on proposal page"
+  },
+  "run": {
+    "title": "Waiting for you",
+    "intro": "What this run has asked and is still pending. Answering here is the same as in “Waiting for you”."
   }
 }

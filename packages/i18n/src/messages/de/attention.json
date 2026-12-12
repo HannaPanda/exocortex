@@ -81,9 +81,7 @@
     "subjectChangedHint": "Eine dieser Seiten hat sich seit der Frage geändert. Eine Antwort gibt jetzt nichts mehr frei; der Agent erfährt das und fragt mit dem neuen Stand noch einmal.",
     "subjectUnavailable": "Seite nicht mehr erreichbar",
     "changesetLabel": "Änderungsvorschlag",
-    "changesetCounts": "{pending, plural, =0 {Über alle {total} Änderungen ist entschieden.} one {# von {total} Änderungen wartet auf dich.} other {# von {total} Änderungen warten auf dich.}}",
     "changesetAltered": "Der Vorschlag wurde nach dem Einreichen verändert oder ist nicht mehr vorhanden.",
-    "changesetHint": "Öffne den Vorschlag, um die Änderungen einzeln zu übernehmen oder abzulehnen. Ist über alle entschieden, erledigt sich dieser Eintrag von selbst.",
     "contextLabel": "Hintergrund",
     "workStateLabel": "Stand der Arbeit",
     "resumed": "Die Arbeit läuft mit dieser Antwort weiter.",
@@ -121,5 +119,33 @@
     "send": "Antworten",
     "cancel": "Abbrechen",
     "hint": "Du kannst auch einfach unten im Chat weiterschreiben, dann gilt die Frage als überholt."
+  },
+  "changeset": {
+    "apply": "Übernehmen",
+    "reject": "Ablehnen",
+    "view": "Ansehen",
+    "hide": "Zuklappen",
+    "returnStale": "Als veraltet zurückgeben",
+    "applySelected": "{count, plural, one {# Änderung übernehmen} other {# Änderungen übernehmen}}",
+    "rejectSelected": "{count, plural, one {# Änderung ablehnen} other {# Änderungen ablehnen}}",
+    "waiting": "{count, plural, one {Eine Änderung wartet auf dich.} other {# Änderungen warten auf dich.}}",
+    "applied": "{applied} von {total} übernommen",
+    "rejected": "{count} abgelehnt",
+    "stale": "{count} veraltet",
+    "pending": "{count} offen",
+    "outdatedSome": "{count, plural, one {Eine Änderung passt nicht mehr, weil sich ihre Seite seit dem Vorschlag geändert hat. Übernehmen schreibt sie nicht, sondern meldet sie als veraltet zurück.} other {# Änderungen passen nicht mehr, weil sich ihre Seiten seit dem Vorschlag geändert haben. Übernehmen schreibt sie nicht, sondern meldet sie als veraltet zurück.}}",
+    "outdatedAll": "Die Seite hat sich seit dem Vorschlag geändert, so lässt er sich nicht mehr übernehmen. Gib ihn als veraltet zurück und bitte um einen neuen Vorschlag auf dem jetzigen Stand.",
+    "outdatedAllCarriesOn": "Die Seite hat sich seit dem Vorschlag geändert, so lässt er sich nicht mehr übernehmen. Gib ihn als veraltet zurück, dann schlägt der Agent auf dem jetzigen Stand neu vor.",
+    "noteLabel": "Notiz an den Agenten",
+    "notePlaceholder": "Optional: geht mit deiner Entscheidung an den Agenten.",
+    "changesLabel": "Die vorgeschlagenen Änderungen",
+    "pickHint": "Nimm die Haken weg bei dem, was du nicht willst. Die Knöpfe oben gelten dann nur für die Auswahl, der Rest bleibt offen.",
+    "loading": "Die Änderungen werden geladen.",
+    "loadFailed": "Die Änderungen ließen sich nicht laden.",
+    "openProposal": "Auf der Vorschlagsseite öffnen"
+  },
+  "run": {
+    "title": "Wartet auf dich",
+    "intro": "Was dieser Lauf gefragt hat und noch offen ist. Eine Antwort hier ist dieselbe wie unter „Wartet auf dich“."
   }
 }

@@ -81,9 +81,7 @@
     "subjectChangedHint": "Una di queste pagine è cambiata rispetto al momento della domanda. Una risposta adesso non approva più nulla; l’agente ne viene informato e chiederà di nuovo in base al nuovo stato.",
     "subjectUnavailable": "Pagina non più accessibile",
     "changesetLabel": "Proposta di modifica",
-    "changesetCounts": "{pending, plural, =0 {Tutte le {total} modifiche sono state decise.} one {# di {total} modifiche è in attesa di te.} many {# di {total} modifiche sono in attesa di te.} other {# di {total} modifiche sono in attesa di te.}}",
     "changesetAltered": "La proposta è stata modificata dopo l’invio o non esiste più.",
-    "changesetHint": "Apri la proposta per accettare o rifiutare le modifiche singolarmente. Una volta decise tutte, questa voce si risolverà da sola.",
     "contextLabel": "Contesto",
     "workStateLabel": "Stato del lavoro",
     "resumed": "Il lavoro prosegue con questa risposta.",
@@ -121,5 +119,33 @@
     "send": "Rispondi",
     "cancel": "Annulla",
     "hint": "Puoi anche semplicemente continuare a scrivere in basso nella chat: in tal caso la domanda sarà considerata superata."
+  },
+  "changeset": {
+    "apply": "Applica",
+    "reject": "Rifiuta",
+    "view": "Visualizza",
+    "hide": "Comprimi",
+    "returnStale": "Restituisci come obsoleto",
+    "applySelected": "{count, plural, one {Applica # modifica} many {Applica # modifiche} other {Applica # modifiche}}",
+    "rejectSelected": "{count, plural, one {Rifiuta # modifica} many {Rifiuta # modifiche} other {Rifiuta # modifiche}}",
+    "waiting": "{count, plural, one {C’è una modifica che attende una tua azione.} many {Ci sono # modifiche che attendono una tua azione.} other {Ci sono # modifiche che attendono una tua azione.}}",
+    "applied": "{applied} su {total} applicate",
+    "rejected": "{count} rifiutate",
+    "stale": "{count} obsolete",
+    "pending": "{count} in sospeso",
+    "outdatedSome": "{count, plural, one {Una modifica non è più compatibile perché la sua pagina è cambiata dopo la proposta. Se la applichi non verrà salvata, ma segnalata come obsoleta.} many {# modifiche non sono più compatibili perché le relative pagine sono cambiate dopo la proposta. Se le applichi non verranno salvate, ma segnalate come obsolete.} other {# modifiche non sono più compatibili perché le relative pagine sono cambiate dopo la proposta. Se le applichi non verranno salvate, ma segnalate come obsolete.}}",
+    "outdatedAll": "La pagina è cambiata dopo la proposta, quindi non è più possibile applicarla. Restituiscila come obsoleta e richiedi una nuova proposta basata sullo stato attuale.",
+    "outdatedAllCarriesOn": "La pagina è cambiata dopo la proposta, quindi non è più possibile applicarla. Restituiscila come obsoleta: l’agente formulerà una nuova proposta sullo stato attuale.",
+    "noteLabel": "Nota per l’agente",
+    "notePlaceholder": "Facoltativo: verrà inviata all’agente insieme alla tua decisione.",
+    "changesLabel": "Le modifiche proposte",
+    "pickHint": "Deseleziona ciò che non vuoi. I pulsanti in alto si applicheranno solo alla selezione, il resto rimarrà in sospeso.",
+    "loading": "Caricamento delle modifiche in corso.",
+    "loadFailed": "Impossibile caricare le modifiche.",
+    "openProposal": "Apri nella pagina della proposta"
+  },
+  "run": {
+    "title": "In attesa di una tua azione",
+    "intro": "Cosa ha chiesto questo ciclo di esecuzione ed è ancora in sospeso. Rispondere qui equivale a rispondere in «In attesa di una tua azione»."
   }
 }

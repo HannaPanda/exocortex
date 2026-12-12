@@ -1839,9 +1839,11 @@
       "p2": "Se aplica tomando como base la versión sobre la que se propuso. Si la página ha cambiado desde entonces, el cambio ya no se escribe y se marca como obsoleto, para evitar que algo se aplique sobre un estado que nadie ha revisado. Antes de cada aplicación se crea una instantánea.",
       "p3": "El modo de escritura de la IA (Ajustes, o por encargo en «Ajustes de IA») determina si escribe directamente, solo sugiere o solo lee. Para agentes externos existe para ello el ámbito de token «Leer y sugerir». Ambos se aplican también en el servidor, no solo como una petición al modelo.",
       "p4": "Si una propuesta pertenece a una tarea, esta pasa a revisión al enviarse y aparece en «Esperando tu respuesta». En cuanto se decide sobre todos los cambios, la IA continúa trabajando según tu decisión.",
-      "p5": "Los agentes usan exo_changeset_propose, exo_changeset_submit, exo_changeset_get y exo_changeset_list; exo_changeset_apply y exo_changeset_reject solo están disponibles para accesos externos de una persona, nunca para la IA integrada."
+      "p5": "Los agentes usan exo_changeset_propose, exo_changeset_submit, exo_changeset_get y exo_changeset_list; exo_changeset_apply y exo_changeset_reject solo están disponibles para accesos externos de una persona, nunca para la IA integrada.",
+      "p6": "Puedes decidir directamente en la tarjeta de aprobación, en el chat, en «Te espera» y en la tarea: «Aceptar» lo toma todo, «Rechazar» lo rechaza todo y «Ver» despliega los cambios con su comparación en la tarjeta. Si desmarcas casillas allí, los botones solo se aplican a la selección, y la tarjeta muestra después el estado, por ejemplo, «2 de 3 aceptados». Junto con tu decisión se envía una nota al agente. Ya no queda ninguna aprobación sin decisión: se completa en cuanto se ha decidido sobre todos los cambios.",
+      "p7": "Si una página ha cambiado desde la propuesta, la tarjeta te lo indica antes de hacer clic. Entonces devuelves la propuesta como obsoleta y el agente propondrá de nuevo sobre el estado actual si está esperando por ello."
     },
-    "where": "Barra lateral en «Propuestas», en la tarea, en «Esperando tu respuesta», o con Strg + K y «Abrir propuestas de cambio»."
+    "where": "En la tarjeta de aprobación en el chat, en «Te espera» y en la tarea, en la barra lateral bajo «Propuestas», o con Strg + K y «Abrir propuestas de cambio»."
   },
   "arbeitsstaende": {
     "title": "Puntos de control: reanudar una tarea interrumpida justo donde se quedó",

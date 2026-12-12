@@ -26,12 +26,19 @@ export function ChangesetChangeCard({
   selectable,
   selected,
   onToggle,
+  framed = true,
 }: {
   workspaceId: string;
   change: ChangesetChange;
   selectable: boolean;
   selected: boolean;
   onToggle: (next: boolean) => void;
+  /**
+   * Off inside a card that already frames it (the approval card, issue
+   * #398): a card in a card is the one nesting DESIGN.md forbids, so the
+   * changes are divided by a rule instead.
+   */
+  framed?: boolean;
 }) {
   const t = useTranslations('changesets');
   const wording = useWorkItemWording();
@@ -40,7 +47,9 @@ export function ChangesetChangeCard({
 
   return (
     <article
-      className="rounded-lg border border-border bg-card p-4"
+      className={
+        framed ? 'rounded-lg border border-border bg-card p-4' : 'border-t border-border pt-3'
+      }
       data-testid="changeset-change"
       data-status={change.status}
       aria-labelledby={`change-${change.id}-title`}

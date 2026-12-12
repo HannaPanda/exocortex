@@ -364,7 +364,7 @@
       },
       "attention": {
         "label": "Otwórz „Czeka na ciebie”",
-        "keywords": "czeka na mnie uwaga decyzja udostępnienie sprawdź pytanie zablokowane skrzynka odbiorcza agent"
+        "keywords": "czeka na mnie uwaga decyzja zatwierdzenie sprawdź zapytanie zablokowane skrzynka odbiorcza agent propozycja zatwierdź odrzuć"
       },
       "chats": {
         "label": "Otwórz czaty",

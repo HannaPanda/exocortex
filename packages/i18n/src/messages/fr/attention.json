@@ -81,9 +81,7 @@
     "subjectChangedHint": "L’une de ces pages a été modifiée depuis la question. Répondre ne validera plus rien ; l’agent en sera informé et reposera sa question avec le nouvel état.",
     "subjectUnavailable": "Page inaccessible",
     "changesetLabel": "Proposition de modification",
-    "changesetCounts": "{pending, plural, =0 {Toutes les {total} modifications ont été traitées.} one {# modification sur {total} t’attend.} many {# modifications sur {total} t’attendent.} other {# modifications sur {total} t’attendent.}}",
     "changesetAltered": "La proposition a été modifiée après son envoi ou n’existe plus.",
-    "changesetHint": "Ouvre la proposition pour accepter ou refuser les modifications une par une. Une fois qu’elles sont toutes traitées, cet élément disparaît automatiquement.",
     "contextLabel": "Contexte",
     "workStateLabel": "État du travail",
     "resumed": "Le travail reprend avec cette réponse.",
@@ -121,5 +119,33 @@
     "send": "Répondre",
     "cancel": "Annuler",
     "hint": "Tu peux aussi simplement continuer à écrire en bas dans le chat, la question sera alors considérée comme obsolète."
+  },
+  "changeset": {
+    "apply": "Appliquer",
+    "reject": "Refuser",
+    "view": "Afficher",
+    "hide": "Replier",
+    "returnStale": "Renvoyer comme obsolète",
+    "applySelected": "{count, plural, one {Appliquer # modification} many {Appliquer # modifications} other {Appliquer # modifications}}",
+    "rejectSelected": "{count, plural, one {Refuser # modification} many {Refuser # modifications} other {Refuser # modifications}}",
+    "waiting": "{count, plural, one {Une modification t’attend.} many {# modifications t’attendent.} other {# modifications t’attendent.}}",
+    "applied": "{applied} sur {total} appliquées",
+    "rejected": "{count} refusées",
+    "stale": "{count} obsolètes",
+    "pending": "{count} en attente",
+    "outdatedSome": "{count, plural, one {Une modification ne correspond plus, car sa page a changé depuis la proposition. Cliquer sur Appliquer ne l’écrira pas, mais la renverra comme obsolète.} many {# modifications ne correspondent plus, car leurs pages ont changé depuis la proposition. Cliquer sur Appliquer ne les écrira pas, mais les renverra comme obsolètes.} other {# modifications ne correspondent plus, car leurs pages ont changé depuis la proposition. Cliquer sur Appliquer ne les écrira pas, mais les renverra comme obsolètes.}}",
+    "outdatedAll": "La page a changé depuis la proposition, elle ne peut plus être appliquée telle quelle. Renvoie-la comme obsolète et demande une nouvelle proposition basée sur la version actuelle.",
+    "outdatedAllCarriesOn": "La page a changé depuis la proposition, elle ne peut plus être appliquée telle quelle. Renvoie-la comme obsolète, et l’agent fera une nouvelle proposition basée sur la version actuelle.",
+    "noteLabel": "Note pour l’agent",
+    "notePlaceholder": "Facultatif : sera transmis à l’agent avec ta décision.",
+    "changesLabel": "Les modifications proposées",
+    "pickHint": "Décoche ce que tu ne souhaites pas conserver. Les boutons ci-dessus ne s’appliqueront qu’à la sélection, le reste demeurera en attente.",
+    "loading": "Chargement des modifications…",
+    "loadFailed": "Impossible de charger les modifications.",
+    "openProposal": "Ouvrir sur la page de proposition"
+  },
+  "run": {
+    "title": "T’attend",
+    "intro": "Ce que cette exécution a demandé et qui reste en attente. Répondre ici revient au même que sous « T’attend »."
   }
 }

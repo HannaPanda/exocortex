@@ -1839,9 +1839,11 @@
       "p2": "L’applicazione avviene sulla base dello stato in cui la proposta è stata creata. Se nel frattempo una pagina è cambiata, la modifica non viene più applicata, ma contrassegnata come obsoleta, affinché nulla vada a toccare uno stato non verificato. Prima di ogni applicazione viene creato uno snapshot.",
       "p3": "La modalità di scrittura dell’IA (Impostazioni, oppure per ogni incarico sotto «Impostazioni IA») stabilisce se scrive direttamente, se suggerisce soltanto o se legge e basta. Per gli agenti esterni esiste a questo scopo l’ambito di token «Lettura e suggerimento». Entrambe le cose valgono anche sul server, non solo come richiesta al modello.",
       "p4": "Se una proposta appartiene a un incarico, al momento dell’invio l’incarico passa in revisione e compare sotto „In attesa per te”. Non appena si è presa una decisione su tutte le modifiche, l’IA prosegue il lavoro in base alla tua decisione.",
-      "p5": "Gli agenti lavorano con exo_changeset_propose, exo_changeset_submit, exo_changeset_get ed exo_changeset_list; exo_changeset_apply ed exo_changeset_reject sono disponibili solo per gli accessi esterni di una persona, mai per l’IA integrata."
+      "p5": "Gli agenti lavorano con exo_changeset_propose, exo_changeset_submit, exo_changeset_get ed exo_changeset_list; exo_changeset_apply ed exo_changeset_reject sono disponibili solo per gli accessi esterni di una persona, mai per l’IA integrata.",
+      "p6": "Puoi decidere direttamente sulla scheda di approvazione, nella chat, sotto „In attesa per te” e nell’incarico: „Applica” accetta tutto, „Rifiuta” rifiuta tutto, „Visualizza” espande le modifiche con il relativo confronto nella scheda. Se deselezioni alcune caselle, i pulsanti si applicano solo alla selezione e la scheda mostra poi lo stato, ad esempio „2 su 3 applicate”. Insieme alla tua decisione viene inviata una nota all’agente. Un’approvazione senza decisione non esiste più: è completata non appena si è deciso su tutte le modifiche.",
+      "p7": "Se una pagina è cambiata dopo la proposta, la scheda lo segnala prima che tu faccia clic. Puoi quindi rimandare indietro la proposta come obsoleta, e l’agente proporrà una nuova versione basata sullo stato attuale, se è in attesa."
     },
-    "where": "Barra laterale sotto „Proposte”, nell’incarico, sotto „In attesa per te”, oppure con Ctrl + K e „Apri proposte di modifica”."
+    "where": "Sulla scheda di approvazione nella chat, sotto „In attesa per te” e nell’incarico, nella barra laterale sotto „Proposte”, oppure con Strg + K e „Apri proposte di modifica”."
   },
   "arbeitsstaende": {
     "title": "Stati di avanzamento: riprendere un’attività interrotta da dove era rimasta",

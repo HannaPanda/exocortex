@@ -31,6 +31,8 @@ export interface AttentionFilter {
    * card says so by refusing an answer they may not give.
    */
   conversationId?: string;
+  /** What one run raised, read the same way, for the run inspector (issue #398). */
+  runId?: string;
 }
 
 export const attentionKeys = {
@@ -40,12 +42,13 @@ export const attentionKeys = {
 
 function queryString(filter: AttentionFilter): string {
   const params = new URLSearchParams({
-    scope: filter.conversationId === undefined ? 'for_me' : 'all',
+    scope: filter.conversationId === undefined && filter.runId === undefined ? 'for_me' : 'all',
     status: filter.status,
     limit: '200',
   });
   if (filter.workItemId !== undefined) params.set('workItemId', filter.workItemId);
   if (filter.conversationId !== undefined) params.set('conversationId', filter.conversationId);
+  if (filter.runId !== undefined) params.set('runId', filter.runId);
   return params.toString();
 }
 

@@ -16,6 +16,7 @@ import { Badge, Button, Textarea } from '@exocortex/ui';
 import { useResolveAttention } from '@/lib/api/attention-queries';
 import { useFormatter } from '@/lib/formatter';
 
+import { AttentionChangesetDecision, decidesChangeset } from './attention-changeset';
 import { AttentionCheckpoint } from './attention-checkpoint';
 
 /**
@@ -30,6 +31,9 @@ import { AttentionCheckpoint } from './attention-checkpoint';
  * An answer in words is either asked for, and then the field is simply there,
  * or optional, and then it hides behind "Notiz dazu": a text field under
  * every review would make a two-second decision look like a form.
+ *
+ * An approval of a changeset is decided as that changeset (issue #398): the
+ * card offers take, turn down and look, never an answer alone.
  */
 
 /** Options whose words the reader's catalogue has: the system's and a workflow approval's. */
@@ -68,7 +72,6 @@ export function AttentionCard({
   showWorkspace?: boolean;
 }) {
   const t = useTranslations('attention');
-  const format = useFormatter();
   const resolve = useResolveAttention();
   const noteRequired = item.noteMode === 'required';
   const [noteOpen, setNoteOpen] = React.useState(noteRequired);
@@ -80,24 +83,6 @@ export function AttentionCard({
     (CATALOGUED_OPTIONS.has(option.id)
       ? t(`option.${option.id as CataloguedAttentionOption}`)
       : option.id);
-
-  const moment = (iso: string): string =>
-    format.relativeTime(new Date(iso), { now: new Date(), style: 'long' });
-
-  const raisedBy = (participant: WorkItemParticipant): string => {
-    // A workflow's approval names the workflow; the person it runs as is who
-    // switched it on, not who is asking (issue #163).
-    if (item.workflow !== null) {
-      return item.workflow.workflowName === null
-        ? t('item.raisedByWorkflowGone')
-        : t('item.raisedByWorkflow', { name: item.workflow.workflowName });
-    }
-    if (participant.kind === 'assistant') return t('item.raisedByAssistant');
-    if (participant.name === null) return t('item.raisedBySomebody');
-    return participant.kind === 'agent'
-      ? t('item.raisedByAgent', { name: item.agentLabel ?? participant.name })
-      : t('item.raisedBy', { name: participant.name });
-  };
 
   const submit = (optionId: string | undefined) => {
     const trimmed = note.trim();
@@ -123,23 +108,7 @@ export function AttentionCard({
       data-kind={item.kind}
       aria-labelledby={`attention-${item.id}-title`}
     >
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge variant={kindVariant(item)}>{t(`kind.${item.kind}`)}</Badge>
-        {item.urgency === 'high' || item.urgency === 'urgent' ? (
-          <span className="text-xs font-medium text-destructive-text">
-            {t(`urgency.${item.urgency}`)}
-          </span>
-        ) : null}
-        <span className="text-xs text-muted-foreground">
-          {[
-            raisedBy(item.raisedBy),
-            showWorkspace ? t('item.workspace', { name: item.workspaceName }) : null,
-            moment(item.createdAt),
-          ]
-            .filter((part) => part !== null)
-            .join(' · ')}
-        </span>
-      </div>
+      <Origin item={item} showWorkspace={showWorkspace} />
 
       <h2 id={`attention-${item.id}-title`} className="mt-2 text-base font-medium text-pretty">
         {item.title}
@@ -151,7 +120,13 @@ export function AttentionCard({
       )}
       <AttentionCheckpoint item={item} />
 
-      {open ? (
+      {item.changeset !== null && decidesChangeset(item) ? (
+        <AttentionChangesetDecision
+          item={item}
+          changeset={item.changeset}
+          links={<ContextLinks item={item} workItemHref={workItemHref} />}
+        />
+      ) : open ? (
         <>
           {noteOpen ? (
             <div className="mt-3 flex flex-col gap-1">
@@ -225,6 +200,49 @@ export function AttentionCard({
         <Settled item={item} optionLabel={optionLabel} workItemHref={workItemHref} />
       )}
     </article>
+  );
+}
+
+/** What kind of thing this is, and where it came from: one quiet line above the title. */
+function Origin({ item, showWorkspace }: { item: AttentionItem; showWorkspace: boolean }) {
+  const t = useTranslations('attention');
+  const format = useFormatter();
+  const moment = (iso: string): string =>
+    format.relativeTime(new Date(iso), { now: new Date(), style: 'long' });
+
+  const raisedBy = (participant: WorkItemParticipant): string => {
+    // A workflow's approval names the workflow; the person it runs as is who
+    // switched it on, not who is asking (issue #163).
+    if (item.workflow !== null) {
+      return item.workflow.workflowName === null
+        ? t('item.raisedByWorkflowGone')
+        : t('item.raisedByWorkflow', { name: item.workflow.workflowName });
+    }
+    if (participant.kind === 'assistant') return t('item.raisedByAssistant');
+    if (participant.name === null) return t('item.raisedBySomebody');
+    return participant.kind === 'agent'
+      ? t('item.raisedByAgent', { name: item.agentLabel ?? participant.name })
+      : t('item.raisedBy', { name: participant.name });
+  };
+
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Badge variant={kindVariant(item)}>{t(`kind.${item.kind}`)}</Badge>
+      {item.urgency === 'high' || item.urgency === 'urgent' ? (
+        <span className="text-xs font-medium text-destructive-text">
+          {t(`urgency.${item.urgency}`)}
+        </span>
+      ) : null}
+      <span className="text-xs text-muted-foreground">
+        {[
+          raisedBy(item.raisedBy),
+          showWorkspace ? t('item.workspace', { name: item.workspaceName }) : null,
+          moment(item.createdAt),
+        ]
+          .filter((part) => part !== null)
+          .join(' · ')}
+      </span>
+    </div>
   );
 }
 
@@ -302,7 +320,8 @@ function Settled({
       </p>
       {chosen === undefined ? null : <p>{t('chose', { option: optionLabel(chosen) })}</p>}
       {knownReason === null ? null : <p>{t(`obsoleteReason.${knownReason}`)}</p>}
-      {item.resolution?.note === undefined ? null : (
+      {/* A changeset's decision is said by its progress line; the note here is the agent's account. */}
+      {item.resolution?.note === undefined || item.changeset !== null ? null : (
         <p className="whitespace-pre-wrap text-foreground">
           {t('quotedNote', { note: item.resolution.note })}
         </p>

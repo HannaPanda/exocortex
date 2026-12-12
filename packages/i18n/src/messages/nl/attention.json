@@ -81,9 +81,7 @@
     "subjectChangedHint": "Een van deze pagina’s is gewijzigd sinds de vraag werd gesteld. Een antwoord keurt nu niets meer goed; de agent krijgt hiervan bericht en vraagt het opnieuw met de nieuwe versie.",
     "subjectUnavailable": "Pagina niet meer bereikbaar",
     "changesetLabel": "Wijzigingsvoorstel",
-    "changesetCounts": "{pending, plural, =0 {Over alle {total} wijzigingen is beslist.} one {# van {total} wijzigingen wacht op jou.} other {# van {total} wijzigingen wachten op jou.}}",
     "changesetAltered": "Het voorstel is na het indienen gewijzigd of bestaat niet meer.",
-    "changesetHint": "Open het voorstel om de wijzigingen afzonderlijk te accepteren of af te wijzen. Zodra over alles is beslist, verdwijnt dit item vanzelf.",
     "contextLabel": "Achtergrond",
     "workStateLabel": "Status van het werk",
     "resumed": "Het werk gaat door met dit antwoord.",
@@ -121,5 +119,33 @@
     "send": "Antwoorden",
     "cancel": "Annuleren",
     "hint": "Je kunt ook gewoon hieronder verdergaan in de chat, dan vervalt deze vraag."
+  },
+  "changeset": {
+    "apply": "Toepassen",
+    "reject": "Afwijzen",
+    "view": "Bekijken",
+    "hide": "Inklappen",
+    "returnStale": "Als verouderd terugsturen",
+    "applySelected": "{count, plural, one {# wijziging toepassen} other {# wijzigingen toepassen}}",
+    "rejectSelected": "{count, plural, one {# wijziging afwijzen} other {# wijzigingen afwijzen}}",
+    "waiting": "{count, plural, one {Er wacht één wijziging op je.} other {Er wachten # wijzigingen op je.}}",
+    "applied": "{applied} van {total} toegepast",
+    "rejected": "{count} afgewezen",
+    "stale": "{count} verouderd",
+    "pending": "{count} openstaand",
+    "outdatedSome": "{count, plural, one {Eén wijziging past niet meer, omdat de pagina sinds het voorstel is gewijzigd. Toepassen voert deze niet door, maar stuurt deze als verouderd terug.} other {# wijzigingen passen niet meer, omdat de pagina’s sinds het voorstel zijn gewijzigd. Toepassen voert deze niet door, maar stuurt ze als verouderd terug.}}",
+    "outdatedAll": "De pagina is sinds het voorstel gewijzigd, waardoor het niet meer kan worden toegepast. Stuur het terug als verouderd en vraag om een nieuw voorstel op basis van de huidige stand.",
+    "outdatedAllCarriesOn": "De pagina is sinds het voorstel gewijzigd, waardoor het niet meer kan worden toegepast. Stuur het terug als verouderd, dan doet de agent een nieuw voorstel op basis van de huidige stand.",
+    "noteLabel": "Notitie voor de agent",
+    "notePlaceholder": "Optioneel: wordt met je beslissing naar de agent gestuurd.",
+    "changesLabel": "De voorgestelde wijzigingen",
+    "pickHint": "Vink uit wat je niet wilt. De knoppen hierboven gelden dan alleen voor de selectie; de rest blijft openstaan.",
+    "loading": "De wijzigingen worden geladen.",
+    "loadFailed": "De wijzigingen konden niet worden geladen.",
+    "openProposal": "Op de voorstelpagina openen"
+  },
+  "run": {
+    "title": "Wacht op jou",
+    "intro": "Wat deze run heeft gevraagd en nog openstaat. Een antwoord hier is hetzelfde als onder „Wacht op jou”."
   }
 }

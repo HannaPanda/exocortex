@@ -51,8 +51,13 @@ export function useChangesets(
   });
 }
 
-export function useChangeset(changesetId: string): UseQueryResult<ChangesetResponse> {
+export function useChangeset(
+  changesetId: string,
+  options: { enabled?: boolean } = {},
+): UseQueryResult<ChangesetResponse> {
   return useQuery({
+    // The approval card reads the changes only once somebody opens them (issue #398).
+    enabled: options.enabled ?? true,
     queryKey: changesetKeys.detail(changesetId),
     queryFn: () => apiRequest<ChangesetResponse>(`/api/changesets/${changesetId}`),
     staleTime: 15_000,

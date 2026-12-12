@@ -7,6 +7,8 @@ import { type AttentionItem } from '@exocortex/contracts';
 
 import { documentHref } from '@/lib/document-href';
 
+import { ChangesetProgress } from './attention-changeset';
+
 /**
  * What a human checkpoint hands a person beyond its question (issue #140).
  *
@@ -43,18 +45,10 @@ export function AttentionCheckpoint({ item }: { item: AttentionItem }) {
           >
             {item.changeset.title}
           </Link>
-          <p className="text-muted-foreground">
-            {t('changesetCounts', {
-              pending: item.changeset.pending,
-              total: item.changeset.total,
-            })}
-          </p>
+          <ChangesetProgress changeset={item.changeset} />
           {item.changeset.intact ? null : (
             <p className="text-destructive-text">{t('changesetAltered')}</p>
           )}
-          {open && item.changeset.pending > 0 ? (
-            <p className="max-w-measure text-muted-foreground">{t('changesetHint')}</p>
-          ) : null}
         </div>
       )}
 

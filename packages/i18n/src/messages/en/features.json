@@ -1839,9 +1839,11 @@
       "p2": "Changes are applied against the state they were proposed on. If a page has changed since then, the change is no longer written, but marked as outdated so nothing ever lands on an unreviewed state. A snapshot is created before every acceptance.",
       "p3": "The AI’s writing mode (settings, or per task under “AI settings”) determines whether it writes directly, only suggests, or only reads. For external agents, there is the token scope “Read and suggest”. Both are enforced on the server, not just as a request to the model.",
       "p4": "If a proposal belongs to a task, submitting it moves the task into review and shows it under “Waiting for you”. Once all changes are decided, the AI continues working based on your decision.",
-      "p5": "Agents work with exo_changeset_propose, exo_changeset_submit, exo_changeset_get, and exo_changeset_list; exo_changeset_apply and exo_changeset_reject are only available for a person’s external access, never for the built-in AI."
+      "p5": "Agents work with exo_changeset_propose, exo_changeset_submit, exo_changeset_get, and exo_changeset_list; exo_changeset_apply and exo_changeset_reject are only available for a person’s external access, never for the built-in AI.",
+      "p6": "You can decide directly on the approval card, in chat, under “Waiting on you”, and on the task: “Accept” accepts everything, “Reject” rejects everything, and “View” expands the changes along with their diff right in the card. If you uncheck items there, the buttons apply only to your selection, and the card then shows the status, such as “2 of 3 accepted”. A note is sent to the agent along with your decision. An approval without a decision no longer lingers: it is done as soon as all changes have been decided on.",
+      "p7": "If a page has changed since the suggestion was made, the card tells you before you click. You can then return the suggestion as outdated, and the agent suggests changes anew based on the current state if it is waiting for that."
     },
-    "where": "Sidebar under “Proposals”, on the task, under “Waiting for you”, or Ctrl + K and “Open change proposals”."
+    "where": "On the approval card in chat, under “Waiting on you” and on the task, in the sidebar under “Suggestions”, or Strg + K and “Open suggested changes”."
   },
   "arbeitsstaende": {
     "title": "Work checkpoints: resume an interrupted task right where it left off",

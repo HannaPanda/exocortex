@@ -364,7 +364,7 @@
       },
       "attention": {
         "label": "Open “Waiting for you”",
-        "keywords": "waiting for me attention decision share review question blocked inbox agent"
+        "keywords": "waiting on me attention decision approval check question blocked inbox agent suggestion accept reject"
       },
       "chats": {
         "label": "Open chats",

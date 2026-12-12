@@ -81,9 +81,7 @@
     "subjectChangedHint": "Una de estas páginas ha cambiado desde que se hizo la pregunta. Responder ahora ya no aprobará nada; el agente lo sabrá y volverá a preguntar con la versión actualizada.",
     "subjectUnavailable": "Página ya no disponible",
     "changesetLabel": "Propuesta de cambio",
-    "changesetCounts": "{pending, plural, =0 {Ya se ha decidido sobre los {total} cambios.} one {# de {total} cambios espera tu decisión.} many {# de {total} cambios esperan tu decisión.} other {# de {total} cambios esperan tu decisión.}}",
     "changesetAltered": "La propuesta se modificó después de enviarse o ya no existe.",
-    "changesetHint": "Abre la propuesta para aceptar o rechazar los cambios uno a uno. En cuanto se decida sobre todos, este elemento se completará automáticamente.",
     "contextLabel": "Contexto",
     "workStateLabel": "Estado del trabajo",
     "resumed": "El trabajo se reanuda con esta respuesta.",
@@ -121,5 +119,33 @@
     "send": "Responder",
     "cancel": "Cancelar",
     "hint": "También puedes seguir escribiendo abajo en el chat; la pregunta se considerará obsoleta."
+  },
+  "changeset": {
+    "apply": "Aplicar",
+    "reject": "Rechazar",
+    "view": "Ver",
+    "hide": "Plegar",
+    "returnStale": "Devolver por obsoleta",
+    "applySelected": "{count, plural, one {Aplicar # cambio} many {Aplicar # cambios} other {Aplicar # cambios}}",
+    "rejectSelected": "{count, plural, one {Rechazar # cambio} many {Rechazar # cambios} other {Rechazar # cambios}}",
+    "waiting": "{count, plural, one {Hay un cambio esperando tu acción.} many {Hay # cambios esperando tu acción.} other {Hay # cambios esperando tu acción.}}",
+    "applied": "{applied} de {total} aplicados",
+    "rejected": "{count} rechazados",
+    "stale": "{count} obsoletos",
+    "pending": "{count} pendientes",
+    "outdatedSome": "{count, plural, one {Hay un cambio que ya no encaja porque su página cambió tras la propuesta. Aplicar no lo guardará, sino que lo devolverá como obsoleto.} many {Hay # cambios que ya no encajan porque sus páginas cambiaron tras la propuesta. Aplicar no los guardará, sino que los devolverá como obsoletos.} other {Hay # cambios que ya no encajan porque sus páginas cambiaron tras la propuesta. Aplicar no los guardará, sino que los devolverá como obsoletos.}}",
+    "outdatedAll": "La página ha cambiado desde la propuesta, así que ya no se puede aplicar. Devuélvela como obsoleta y solicita una nueva propuesta con el estado actual.",
+    "outdatedAllCarriesOn": "La página ha cambiado desde la propuesta, así que ya no se puede aplicar. Devuélvela como obsoleta para que el agente envíe una nueva propuesta con el estado actual.",
+    "noteLabel": "Nota para el agente",
+    "notePlaceholder": "Opcional: se enviará al agente junto con tu decisión.",
+    "changesLabel": "Los cambios propuestos",
+    "pickHint": "Desmarca lo que no quieras. Los botones superiores solo se aplicarán a la selección; el resto seguirá pendiente.",
+    "loading": "Cargando los cambios.",
+    "loadFailed": "No se han podido cargar los cambios.",
+    "openProposal": "Abrir en la página de la propuesta"
+  },
+  "run": {
+    "title": "Esperando tu acción",
+    "intro": "Lo que este recorrido ha preguntado y sigue pendiente. Responder aquí equivale a hacerlo desde «Esperando tu acción»."
   }
 }

@@ -1839,9 +1839,11 @@
       "p2": "Accepteren gebeurt op basis van de versie waarop het voorstel is gedaan. Is een pagina sindsdien gewijzigd, dan wordt de wijziging niet meer doorgevoerd, maar als verouderd gemarkeerd, zodat er nooit iets wordt toegepast op een versie die niemand heeft gecontroleerd. Vóór elke acceptatie wordt een snapshot gemaakt.",
       "p3": "De schrijfmodus van de AI (instellingen, of per taak onder „AI-instellingen”) bepaalt of ze direct schrijft, alleen voorstelt of alleen leest. Voor externe agenten is er daarvoor de token-scope „Lezen en voorstellen”. Beide gelden ook op de server, niet alleen als verzoek aan het model.",
       "p4": "Hoort een voorstel bij een taak, dan gaat de taak bij het indienen ter beoordeling en verschijnt onder „Wacht op jou”. Zodra over alle wijzigingen is beslist, gaat de AI verder met jouw beslissing.",
-      "p5": "Agenten werken met exo_changeset_propose, exo_changeset_submit, exo_changeset_get en exo_changeset_list; exo_changeset_apply en exo_changeset_reject zijn er alleen voor externe toegangen van een persoon, nooit voor de ingebouwde AI."
+      "p5": "Agenten werken met exo_changeset_propose, exo_changeset_submit, exo_changeset_get en exo_changeset_list; exo_changeset_apply en exo_changeset_reject zijn er alleen voor externe toegangen van een persoon, nooit voor de ingebouwde AI.",
+      "p6": "Beslissen kun je direct op de goedkeuringskaart, in de chat, onder „Wacht op jou” en bij de taak: „Overnemen” accepteert alles, „Afwijzen” wijst alles af, „Bekijken” vouwt de wijzigingen met hun vergelijking uit in de kaart. Vink je daar vinkjes uit, dan gelden de knoppen alleen voor de selectie, en toont de kaart daarna de status, zoals „2 van 3 overgenomen”. Er gaat een notitie met je beslissing naar de agent. Een goedkeuring zonder beslissing bestaat niet meer: ze is afgerond zodra over alle wijzigingen is beslist.",
+      "p7": "Is een pagina gewijzigd sinds het voorstel, dan meldt de kaart dat voordat je klikt. Dan stuur je het voorstel terug als verouderd, en doet de agent op basis van de huidige stand een nieuw voorstel, als hij daarop wacht."
     },
-    "where": "Zijbalk onder „Voorstellen”, bij de taak, onder „Wacht op jou”, of Strg + K en „Wijzigingsvoorstellen openen”."
+    "where": "Op de goedkeuringskaart in de chat, onder „Wacht op jou” en bij de taak, in de zijbalk onder „Voorstellen”, of Strg + K en „Wijzigingsvoorstellen openen”."
   },
   "arbeitsstaende": {
     "title": "Werkstatussen: een onderbroken taak voortzetten waar hij gebleven was",
