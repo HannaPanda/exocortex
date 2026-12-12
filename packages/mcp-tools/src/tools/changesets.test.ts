@@ -104,12 +104,19 @@ describe('exo_changeset_submit in a chat (issue #400)', () => {
       [SUBMIT]: { changeset: changeset() },
       [ITEM]: { attentionItem: approval({ blocking: false }) },
     });
+    const result = await changesetSubmitTool.run(client, { changesetId: 'cs123456789' });
+    expect(result.pausesRun).toBe(false);
+    expect(result.text).toContain('exo_changeset_get');
+  });
+
+  it('asks nothing more when handed in without waiting', async () => {
+    const { client, calls } = createFakeClient({ [SUBMIT]: { changeset: changeset() } });
     const result = await changesetSubmitTool.run(client, {
       changesetId: 'cs123456789',
       review: false,
     });
     expect(result.pausesRun).toBe(false);
-    expect(result.text).toContain('exo_changeset_get');
+    expect(calls.map((call) => call.path)).toEqual([SUBMIT]);
   });
 
   it('asks nothing more for a review on a work item, which pauses by itself', async () => {

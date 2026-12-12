@@ -160,7 +160,9 @@ export const changesetSubmitTool: AnyToolDefinition = defineTool({
       responseSchema: changesetResponseSchema,
     });
     const waits = result.changeset.workItem?.status === 'review' && input.review !== false;
-    const chatWaits = !waits && (await chatWaitsFor(client, result.changeset));
+    // `review: false` never holds anything, so it asks nothing more.
+    const chatWaits =
+      !waits && input.review !== false && (await chatWaitsFor(client, result.changeset));
     return {
       text: waits
         ? `Eingereicht: ${formatSummary(result.changeset)}. Der Auftrag wartet jetzt auf die ` +
