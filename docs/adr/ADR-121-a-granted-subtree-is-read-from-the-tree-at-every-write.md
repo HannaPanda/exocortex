@@ -120,3 +120,22 @@ that marks it:
 Text a run writes into a page is not marked: a page is the deployment's own
 by definition, and a write after foreign text is exactly what the grant, the
 proposal mode and the second reviewer decide.
+
+## A change names the sources read before it
+
+The inspector says which foreign source a change followed, as facts. A tool
+that returns foreign text fills `ToolResult.source` from the API's answer: the
+address after redirects (`exo_web_fetch`), the first ten result addresses
+(`exo_web_search`), the file and the page and character range the API
+answered (`exo_attachment_read_text`, `exo_attachment_read_image`), the server
+(an external MCP tool). The worker numbers each foreign source in the order
+the run read it (`RunProvenance`), keeps the facts on the call's `tool_call`
+event with the read time the event already has, and gives every later
+successful mutating call `afterSources`, the numbers read before it.
+
+It is deliberately the set read before, not a claim. Which sentence rests on
+which source is something only the model knows, and asking it would add one
+more field that a source can fill in. A change with no numbers rests on
+nothing foreign; one with numbers rests on at most those. No text, title or
+quote of a source is stored (ADR-073); a file's name is looked up when the
+inspection is read, and only inside the run's workspace.

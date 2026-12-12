@@ -54,7 +54,7 @@ export class RunInspectionService {
       this.loadRelations(runId),
     ]);
     const ids = referencedIds(parseEvents(eventRows));
-    const [documents, savedQueries] = await Promise.all([
+    const [documents, savedQueries, attachments] = await Promise.all([
       this.prisma.document.findMany({
         // The granted pages too (issue #208), titled only inside the run's workspace.
         where: {
@@ -69,6 +69,11 @@ export class RunInspectionService {
         where: { id: { in: ids.savedQueryIds }, workspaceId: row.workspaceId },
         select: { id: true, name: true },
       }),
+      // The files the run read (issue #397), named only inside its workspace.
+      this.prisma.attachment.findMany({
+        where: { id: { in: ids.attachmentIds }, workspaceId: row.workspaceId },
+        select: { id: true, filename: true },
+      }),
     ]);
 
     const run = mapAiRunRow(row, await readerLocale(this.prisma, userId, headers));
@@ -82,6 +87,7 @@ export class RunInspectionService {
       titles: {
         documents: new Map(documents.map((document) => [document.id, document.title])),
         savedQueries: new Map(savedQueries.map((query) => [query.id, query.name])),
+        attachments: new Map(attachments.map((file) => [file.id, file.filename])),
       },
     });
   }

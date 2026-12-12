@@ -104,6 +104,8 @@
     "toolOwnScreened": "File proprio, verificato",
     "toolRepeated": "Ripetizione",
     "toolPaused": "mette in pausa l’esecuzione",
+    "toolSource": "Fonte {index}",
+    "toolAfterSources": "dopo la fonte {list}",
     "toolFailureCode": "Motivo {code}",
     "toolStatus": {
       "succeeded": "riuscito",
@@ -157,5 +159,24 @@
     "noSinglePages": "nessuna pagina singola",
     "autonomySubtrees": "aree con sottopagine",
     "subtreeHint": "Qui la sessione poteva modificare il testo di ogni pagina sottostante e creare nuove sottopagine. {created, plural, =0 {Non ha creato alcuna nuova pagina.} one {Ha creato una nuova pagina.} many {Ha creato # nuove pagine.} other {Ha creato # nuove pagine.}}"
+  },
+  "provenance": {
+    "heading": "Origine delle modifiche",
+    "help": "Le fonti esterne, numerate nell’ordine in cui la sessione le ha lette. Ogni modifica indica le fonti lette prima di essa: su cosa si basi esattamente lo sa solo il modello.",
+    "sourceNumber": "Fonte {index}",
+    "readAt": "letta {time}",
+    "after": "dopo la fonte {list}",
+    "noChanges": "Dopo queste fonti la sessione non ha modificato nulla.",
+    "unnamedFile": "File (non più presente)",
+    "filePage": "{name}, pagina {page}",
+    "filePages": "{name}, pagine da {from} a {to}",
+    "server": "Server MCP {name}",
+    "search": "Ricerca web, {count} risultati",
+    "origin": {
+      "attachment": "File caricato",
+      "web": "Web",
+      "mail": "E-mail",
+      "external-mcp": "Server MCP esterno"
+    }
   }
 }

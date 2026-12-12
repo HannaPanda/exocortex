@@ -104,6 +104,8 @@
     "toolOwnScreened": "Własny plik, sprawdzony",
     "toolRepeated": "powtórzenie",
     "toolPaused": "wstrzymuje przebieg",
+    "toolSource": "Źródło {index}",
+    "toolAfterSources": "po źródle {list}",
     "toolFailureCode": "Powód {code}",
     "toolStatus": {
       "succeeded": "zakończone sukcesem",
@@ -157,5 +159,24 @@
     "noSinglePages": "brak pojedynczych stron",
     "autonomySubtrees": "obszary z podstronami",
     "subtreeHint": "Tutaj przebieg mógł modyfikować tekst każdej strony poniżej i tworzyć nowe podstrony. {created, plural, =0 {Nie utworzono żadnej nowej strony.} one {Utworzono # nową stronę.} few {Utworzono # nowe strony.} many {Utworzono # nowych stron.} other {Utworzono # nowej strony.}}"
+  },
+  "provenance": {
+    "heading": "Pochodzenie zmian",
+    "help": "Zewnętrzne źródła ponumerowane w kolejności, w jakiej zostały odczytane przez przebieg. Każda zmiana wskazuje źródła odczytane przed nią: na czym dokładnie się opiera, wie tylko model.",
+    "sourceNumber": "Źródło {index}",
+    "readAt": "odczytano {time}",
+    "after": "po źródle {list}",
+    "noChanges": "Po tych źródłach przebieg nie wprowadził żadnych zmian.",
+    "unnamedFile": "Plik (już niedostępny)",
+    "filePage": "{name}, strona {page}",
+    "filePages": "{name}, strony od {from} do {to}",
+    "server": "Serwer MCP {name}",
+    "search": "Wyszukiwanie w sieci, {count} wyników",
+    "origin": {
+      "attachment": "Przesłany plik",
+      "web": "Sieć",
+      "mail": "E-mail",
+      "external-mcp": "Zewnętrzny serwer MCP"
+    }
   }
 }

@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildRunInspection, type RunEventRow, targetDocumentId } from './run-inspection';
+import {
+  buildRunInspection,
+  parseEvents,
+  referencedIds,
+  type RunEventRow,
+  targetDocumentId,
+} from './run-inspection';
 import { mapAiRunRow } from './run-mapper';
 
 const t = (seconds: number): Date => new Date(Date.UTC(2026, 9, 11, 8, 0, seconds));
@@ -240,6 +246,35 @@ describe('the run inspection (issue #145)', () => {
     expect(old.recorded).toBe(false);
     expect(old.context).toBeNull();
     expect(old.timeline.map((entry) => entry.kind)).toEqual(['created', 'started', 'finished']);
+  });
+});
+
+describe('provenance in the inspection (issue #397)', () => {
+  it('names the file a source read and keeps which sources a change followed', () => {
+    const read = toolRow(1, 'exo_attachment_read_text', null, 'succeeded', 'attachment');
+    const write = toolRow(2, 'exo_page_write', 'document:page-open', 'succeeded', null);
+    const readFile = {
+      ...read,
+      data: {
+        ...read.data,
+        source: { index: 1, origin: 'attachment', attachmentId: 'file123456', fromPage: 2 },
+      },
+    };
+    const withProvenance = buildRunInspection({
+      run,
+      row,
+      events: [readFile, { ...write, data: { ...write.data, afterSources: [1] } }],
+      relations: { attention: [], changesets: [], checkpoints: [], resumedFrom: [] },
+      titles: {
+        documents: new Map([['page-open', 'Offene Seite']]),
+        savedQueries: new Map(),
+        attachments: new Map([['file123456', 'notiz.pdf']]),
+      },
+    });
+    const calls = withProvenance.timeline.filter((entry) => entry.kind === 'tool_call');
+    expect(calls[0]).toMatchObject({ source: { index: 1 }, sourceFilename: 'notiz.pdf' });
+    expect(calls[1]).toMatchObject({ afterSources: [1], targetTitle: 'Offene Seite' });
+    expect(referencedIds(parseEvents([readFile])).attachmentIds).toEqual(['file123456']);
   });
 });
 

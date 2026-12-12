@@ -25,6 +25,7 @@ import { EvalFromRunButton } from '../evals/eval-from-run';
 
 import { ContextComposition, ToolResults } from './run-inspector-context';
 import { type RunFormat, useRunFormat } from './run-inspector-format';
+import { RunProvenance } from './run-inspector-provenance';
 import { RunTimeline } from './run-inspector-timeline';
 import { runInspectorHref } from './run-links';
 
@@ -209,6 +210,7 @@ function InspectionView({ inspection }: { inspection: AiRunInspection }) {
       <Summary inspection={inspection} format={format} />
       <ContextComposition inspection={inspection} format={format} />
       <ToolResults inspection={inspection} format={format} />
+      <RunProvenance inspection={inspection} format={format} />
       <RunTimeline inspection={inspection} format={format} />
       <RunPolicy inspection={inspection} />
       <TraceIds inspection={inspection} />

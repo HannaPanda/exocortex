@@ -104,6 +104,8 @@
     "toolOwnScreened": "Eigen bestand, gecontroleerd",
     "toolRepeated": "Herhaling",
     "toolPaused": "onderbreekt de run",
+    "toolSource": "Bron {index}",
+    "toolAfterSources": "na bron {list}",
     "toolFailureCode": "Reden {code}",
     "toolStatus": {
       "succeeded": "geslaagd",
@@ -157,5 +159,24 @@
     "noSinglePages": "geen afzonderlijke pagina’s",
     "autonomySubtrees": "gebieden met subpagina’s",
     "subtreeHint": "Hier mocht de run de tekst van elke pagina eronder wijzigen en nieuwe subpagina’s aanmaken. {created, plural, =0 {Er is geen nieuwe pagina aangemaakt.} one {Er is één nieuwe pagina aangemaakt.} other {Er zijn # nieuwe pagina’s aangemaakt.}}"
+  },
+  "provenance": {
+    "heading": "Herkomst van de wijzigingen",
+    "help": "De externe bronnen, genummerd in de volgorde waarin de run ze heeft gelezen. Elke wijziging vermeldt de bronnen die ervoor zijn gelezen: waarop deze precies is gebaseerd, weet alleen het model.",
+    "sourceNumber": "Bron {index}",
+    "readAt": "gelezen om {time}",
+    "after": "na bron {list}",
+    "noChanges": "Na deze bronnen heeft de run niets gewijzigd.",
+    "unnamedFile": "Bestand (niet meer aanwezig)",
+    "filePage": "{name}, pagina {page}",
+    "filePages": "{name}, pagina’s {from} tot {to}",
+    "server": "MCP-server {name}",
+    "search": "Zoeken op het web, {count} resultaten",
+    "origin": {
+      "attachment": "Geüpload bestand",
+      "web": "Web",
+      "mail": "E-mail",
+      "external-mcp": "Externe MCP-server"
+    }
   }
 }

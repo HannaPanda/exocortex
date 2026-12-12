@@ -160,6 +160,34 @@ export const AI_RUN_TOOL_CALL_STATUSES = [
 ] as const;
 export const aiRunToolCallStatusSchema = z.enum(AI_RUN_TOOL_CALL_STATUSES);
 
+/**
+ * Where foreign text came from, as facts (issue #397): an address, a file and
+ * the stretch of it that was read, a server. Never the text, never a quote
+ * (ADR-073). Filled in by the tool from the API's answer, not from arguments.
+ */
+export const toolSourceFactsSchema = z.object({
+  /** The address a page was read from, after redirects. */
+  url: z.string().max(2048).optional(),
+  /** The addresses a search answered with, at most ten. */
+  urls: z.array(z.string().max(2048)).max(10).optional(),
+  attachmentId: idSchema.optional(),
+  /** The pages of the file that were read, as the API answered them. */
+  fromPage: z.number().int().positive().nullable().optional(),
+  toPage: z.number().int().positive().nullable().optional(),
+  fromChar: count.optional(),
+  toChar: count.optional(),
+  /** The external MCP server that answered (ADR-086). */
+  server: z.string().max(120).optional(),
+});
+export type ToolSourceFacts = z.infer<typeof toolSourceFactsSchema>;
+
+/** One foreign source a run read, numbered in the order it read them. */
+export const aiRunToolSourceSchema = toolSourceFactsSchema.extend({
+  index: z.number().int().positive(),
+  origin: untrustedOriginSchema,
+});
+export type AiRunToolSource = z.infer<typeof aiRunToolSourceSchema>;
+
 export const aiRunToolCallEventDataSchema = z.object({
   /** The tool round it arrived in (`AiRun.toolIterations`). */
   iteration: count,
@@ -200,6 +228,15 @@ export const aiRunToolCallEventDataSchema = z.object({
    * conversation is offered it from the start. Absent when nothing was opened.
    */
   openedDomain: toolDomainSchema.optional(),
+  /** The foreign source this call read (issue #397); absent for everything else. */
+  source: aiRunToolSourceSchema.optional(),
+  /**
+   * The sources the run had read when this call changed something (issue
+   * #397): every one before it, by `source.index`. Which of them the change
+   * rests on only the model knows; these are the candidates, and a change
+   * with none rests on nothing foreign. Absent when there were none.
+   */
+  afterSources: z.array(z.number().int().positive()).max(200).optional(),
 });
 
 /** Who chose a run's first tool offer (issue #206, ADR-089). */
@@ -305,6 +342,8 @@ export const aiRunTimelineEntrySchema = z.discriminatedUnion('kind', [
     ...aiRunToolCallEventDataSchema.shape,
     /** The target page's title, when the target is one the reader may open. */
     targetTitle: z.string().nullable(),
+    /** The name of the file `source` read, when it is one of the run's workspace. */
+    sourceFilename: z.string().nullable().optional(),
   }),
   z.object({
     ...entryBase,

@@ -104,6 +104,8 @@
     "toolOwnScreened": "Own file, screened",
     "toolRepeated": "repeated",
     "toolPaused": "pauses the run",
+    "toolSource": "Source {index}",
+    "toolAfterSources": "after source {list}",
     "toolFailureCode": "Reason {code}",
     "toolStatus": {
       "succeeded": "succeeded",
@@ -157,5 +159,24 @@
     "noSinglePages": "no individual pages",
     "autonomySubtrees": "sections with subpages",
     "subtreeHint": "Here, the run was allowed to edit the text of any page beneath it and create new subpages. {created, plural, =0 {It created no new pages.} one {It created one new page.} other {It created # new pages.}}"
+  },
+  "provenance": {
+    "heading": "Origin of changes",
+    "help": "External sources, numbered in the order the run read them. Each change lists the sources read before it: only the model knows what it specifically relies on.",
+    "sourceNumber": "Source {index}",
+    "readAt": "read {time}",
+    "after": "after source {list}",
+    "noChanges": "The run did not change anything after these sources.",
+    "unnamedFile": "File (no longer available)",
+    "filePage": "{name}, page {page}",
+    "filePages": "{name}, pages {from} to {to}",
+    "server": "MCP server {name}",
+    "search": "Web search, {count} results",
+    "origin": {
+      "attachment": "Uploaded file",
+      "web": "Web",
+      "mail": "Email",
+      "external-mcp": "External MCP server"
+    }
   }
 }

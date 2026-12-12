@@ -126,13 +126,13 @@ a run of the built-in AI gets the product's answer to "what did it do, and
 why" at `/arbeitsbereich/:id/laeufe/:runId` (the short `/laeufe/:runId` sends there), from `GET /api/ai/runs/:id/inspection` and
 `exo_ai_run_inspect` ([ADR-073](adr/ADR-073-a-run-timeline-is-facts-never-content.md)).
 
-| Recorded as `ai_run_event` | Written in                               | Says                                                                |
-| -------------------------- | ---------------------------------------- | ------------------------------------------------------------------- |
-| `context`                  | `apps/worker/src/processors/ai-run.ts`   | each part of the first prompt, its size, and the sources behind it  |
-| `compaction`               | `.../ai-run/preparation.ts`, `ai-run.ts` | how many messages were folded, before the first turn or a later one |
-| `turn`                     | `.../ai-run/execution.ts`                | model, upstream provider, eligible providers, tokens, cost, ending  |
-| `tool_call`                | `.../ai-run/execution.ts`                | tool, target, status, result size, foreign origin, repeat, pause    |
-| `truncation_retry`         | `.../ai-run/execution.ts`                | an answer picked up again after the output cap                      |
+| Recorded as `ai_run_event` | Written in                               | Says                                                                                                                  |
+| -------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `context`                  | `apps/worker/src/processors/ai-run.ts`   | each part of the first prompt, its size, and the sources behind it                                                    |
+| `compaction`               | `.../ai-run/preparation.ts`, `ai-run.ts` | how many messages were folded, before the first turn or a later one                                                   |
+| `turn`                     | `.../ai-run/execution.ts`                | model, upstream provider, eligible providers, tokens, cost, ending                                                    |
+| `tool_call`                | `.../ai-run/execution.ts`                | tool, target, status, result size, foreign origin, repeat, pause, the source it read or the sources a change followed |
+| `truncation_retry`         | `.../ai-run/execution.ts`                | an answer picked up again after the output cap                                                                        |
 
 The rule is the span rule: ids, sizes, names, durations and outcomes, never a
 prompt, a message, a tool result or a page's text. Human checkpoints,
@@ -142,6 +142,15 @@ Beside the timeline the inspection carries `policy`: the run's write mode
 and the pages a person granted it to write by itself (issue #208, ADR-118),
 read from the run's own row, so a later change of the grant does not rewrite
 what this run was held to.
+
+A call that read foreign text records its source as facts (issue #397,
+ADR-121): a number in reading order, the address after redirects, the file
+and the pages read, the server. A call that changed something afterwards
+records the numbers of every source read before it (`afterSources`,
+`RunProvenance` in `.../ai-run/provenance.ts`), and the inspector's
+"Herkunft der Änderungen" lists both. Which source a sentence rests on only
+the model knows; the list is the candidates, and a change with none rests on
+nothing foreign.
 
 The run keeps `correlationId` and, with tracing on, `traceId`, and the
 inspector shows both, so the way from a run somebody is looking at to its log

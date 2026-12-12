@@ -65,6 +65,8 @@ export interface ExternalCallResult {
   isError: boolean;
   refused: boolean;
   untrustedOrigin?: UntrustedOrigin;
+  /** The server that answered, for the run's provenance (issue #397). */
+  source?: { server: string };
   resultTruncated?: boolean;
   failureCode?: string;
 }
@@ -249,6 +251,8 @@ export async function runExternalToolCall(
     isError: outcome.isError,
     refused: false,
     ...(outcome.trusted ? {} : { untrustedOrigin: 'external-mcp' as const }),
+    // Which server answered (issue #397): its name, never its words.
+    source: { server: binding.serverName.slice(0, 120) },
     resultTruncated: outcome.text.length > context.maxResultChars,
     ...(outcome.isError ? { failureCode: 'tool_error' } : {}),
   };

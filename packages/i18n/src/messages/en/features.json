@@ -1150,7 +1150,8 @@
     "details": {
       "p1": "The timeline shows each step with its timestamp and duration: assembling the context, each model turn with model, provider, tokens, and cost, each tool call with target, result size, and outcome, as well as follow-up questions, resumes after an answer, suggested edits, and work-in-progress states.",
       "p2": "Under “Context before turn 1”, you see what the prompt consisted of: base prompt, rule pages, the open page, pinned sources, previous history, and tool descriptions, each with its size and the exact pages behind it. This makes it easy to tell why an answer was expensive or missed something.",
-      "p3": "Only sizes, names, and outcomes are recorded, never the prompt, the answers, or the text of the pages read. You only see page titles from the run’s workspace. For operations, the correlation ID and trace ID are included to help locate the run’s logs and traces. Agents read the same information via exo_ai_run_inspect."
+      "p3": "Only sizes, names, and outcomes are recorded, never the prompt, the answers, or the text of the pages read. You only see page titles from the run’s workspace. For operations, the correlation ID and trace ID are included to help locate the run’s logs and traces. Agents read the same information via exo_ai_run_inspect.",
+      "p4": "If a run read something from outside—a webpage, an uploaded file, or the response from an external MCP server—“Origin of changes” numbers these sources with address, file, and pages, and lists for each change which sources were read beforehand. External text read by earlier runs of the same chat appears under “Already in chat”."
     },
     "where": "Under an answer in chat via “View run”, or for a job in the list of AI runs via “Run”."
   },

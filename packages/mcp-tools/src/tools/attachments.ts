@@ -567,6 +567,18 @@ export const attachmentReadTextTool: AnyToolDefinition = defineTool({
       text: `${note === null ? '' : `${note}\n\n`}${describeMetadata(result.metadata)}${describeCorrection(result)}${body}`,
       data: result,
       ...(result.trust.trusted ? { ownScreenedSource: true } : {}),
+      // Which file and which stretch of it (issue #397), as the API answered.
+      source: {
+        attachmentId: input.attachmentId,
+        ...(result.range === null
+          ? {}
+          : {
+              fromPage: result.range.fromPage,
+              toPage: result.range.toPage,
+              fromChar: result.range.fromChar,
+              toChar: result.range.toChar,
+            }),
+      },
     };
   },
 });
@@ -687,6 +699,7 @@ export const attachmentReadImageTool: AnyToolDefinition = defineTool({
       text: describeImage(image),
       data: facts,
       images: [{ mimeType: image.mimeType, data }],
+      source: { attachmentId: input.attachmentId },
     };
   },
 });

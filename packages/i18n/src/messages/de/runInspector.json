@@ -104,6 +104,8 @@
     "toolOwnScreened": "Eigene Datei, geprüft",
     "toolRepeated": "Wiederholung",
     "toolPaused": "pausiert den Lauf",
+    "toolSource": "Quelle {index}",
+    "toolAfterSources": "nach Quelle {list}",
     "toolFailureCode": "Grund {code}",
     "toolStatus": {
       "succeeded": "erfolgreich",
@@ -157,5 +159,24 @@
     "noSinglePages": "keine einzelnen Seiten",
     "autonomySubtrees": "Bereiche mit Unterseiten",
     "subtreeHint": "Hier durfte der Lauf den Text jeder Seite darunter ändern und neue Unterseiten anlegen. {created, plural, =0 {Er hat keine neue Seite angelegt.} one {Er hat eine neue Seite angelegt.} other {Er hat # neue Seiten angelegt.}}"
+  },
+  "provenance": {
+    "heading": "Herkunft der Änderungen",
+    "help": "Die Quellen von außen, nummeriert in der Reihenfolge, in der der Lauf sie gelesen hat. Jede Änderung nennt die Quellen, die vor ihr gelesen wurden: worauf genau sie beruht, weiß nur das Modell.",
+    "sourceNumber": "Quelle {index}",
+    "readAt": "gelesen {time}",
+    "after": "nach Quelle {list}",
+    "noChanges": "Nach diesen Quellen hat der Lauf nichts geändert.",
+    "unnamedFile": "Datei (nicht mehr da)",
+    "filePage": "{name}, Seite {page}",
+    "filePages": "{name}, Seiten {from} bis {to}",
+    "server": "MCP-Server {name}",
+    "search": "Websuche, {count} Treffer",
+    "origin": {
+      "attachment": "Hochgeladene Datei",
+      "web": "Web",
+      "mail": "E-Mail",
+      "external-mcp": "Fremder MCP-Server"
+    }
   }
 }

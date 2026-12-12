@@ -272,7 +272,7 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     id: 'lauf-inspektor',
     area: 'ki',
     since: '2026-10-11',
-    references: ['ADR-073'],
+    references: ['ADR-073', '#397', 'ADR-121'],
     ui: {},
     tools: ['exo_ai_run_inspect'],
     claims: { screens: ['/arbeitsbereich/:x/laeufe/:x', '/laeufe/:x'] },

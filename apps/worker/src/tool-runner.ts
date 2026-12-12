@@ -9,6 +9,7 @@ import {
   isAutonomousCreateTool,
   isAutonomousWriteTool,
   parseExternalMcpFunctionName,
+  type ToolSourceFacts,
   type UntrustedOrigin,
 } from '@exocortex/contracts';
 import { currentTraceCarrier, type Logger, withSpan } from '@exocortex/logger';
@@ -168,6 +169,8 @@ export interface ToolCallOutcome {
    * screened upload (ADR-096): fenced, but it did not close writing.
    */
   ownScreenedSource?: boolean;
+  /** Where its foreign text came from, as facts (issue #397); the timeline keeps them. */
+  source?: ToolSourceFacts;
   resultTruncated?: boolean;
   repeated?: boolean;
   /** Why it was refused or failed, as a closed code (issue #196); the timeline keeps it. */
@@ -670,7 +673,13 @@ function fencedOutcome(input: {
     label: input.name,
     text: truncate(input.result.text),
   });
-  const shared = { text, isError: false, refused: false, resultTruncated: input.resultTruncated };
+  const shared = {
+    text,
+    isError: false,
+    refused: false,
+    resultTruncated: input.resultTruncated,
+    ...(input.result.source === undefined ? {} : { source: input.result.source }),
+  };
   if (input.result.ownScreenedSource === true) return { ...shared, ownScreenedSource: true };
   input.noteUntrustedContent(input.origin);
   return { ...shared, untrustedOrigin: input.origin };

@@ -68,7 +68,11 @@ export const webSearchTool: AnyToolDefinition = defineTool({
           `${index + 1}. ${item.title} (${item.url}, via ${item.engine})\n   ${item.snippet}`,
       )
       .join('\n');
-    return { text, data: result };
+    return {
+      text,
+      data: result,
+      source: { urls: result.results.slice(0, 10).map((item) => item.url) },
+    };
   },
 });
 
@@ -114,7 +118,7 @@ export const webFetchTool: AnyToolDefinition = defineTool({
         ? ''
         : `\n\nLinks:\n${result.links.map((link) => `- ${link.text || link.url}: ${link.url}`).join('\n')}`;
 
-    return { text: `${header}\n\n${body}${links}`, data: result };
+    return { text: `${header}\n\n${body}${links}`, data: result, source: { url: result.url } };
   },
 });
 

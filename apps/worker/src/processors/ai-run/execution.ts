@@ -35,6 +35,7 @@ import {
   TRUNCATION_CONTINUE_PROMPT,
   TRUNCATION_TOOL_RETRY_PROMPT,
 } from './loop-messages';
+import { RunProvenance } from './provenance';
 import { explainProviderRefusal, noEligibleProviderFailure, OwnKeyPayer } from './provider-refusal';
 import { reasoningPublisher, ReasoningRelay } from './reasoning-relay';
 import { toolCallEvent, turnEvent } from './run-events';
@@ -79,6 +80,8 @@ class RunExecution {
    */
   private paused = false;
   private toolIterations = 0;
+  /** The foreign sources read so far and which of them each change followed (issue #397). */
+  private readonly provenance = new RunProvenance();
   private spentMicroUsd = 0;
   private truncationRetries = 0;
   /** Turns that came back with nothing and were asked for again. */
@@ -689,6 +692,7 @@ class RunExecution {
           subject: toolCallSubject(call.name, call.argumentsJson),
           result,
           skipped,
+          provenance: skipped ? {} : this.provenance.observe(call.name, result),
         }),
         { at, durationMs: skipped ? 0 : performance.now() - started },
       );

@@ -98,6 +98,10 @@ function toolLine(
       ...(entry.ownScreenedSource === true ? [t('toolOwnScreened')] : []),
       ...(entry.repeated ? [t('toolRepeated')] : []),
       ...(entry.pausedRun ? [t('toolPaused')] : []),
+      ...(entry.source === undefined ? [] : [t('toolSource', { index: entry.source.index })]),
+      ...(entry.afterSources === undefined
+        ? []
+        : [t('toolAfterSources', { list: entry.afterSources.join(', ') })]),
       ...(entry.failureCode === null || entry.failureCode === undefined
         ? []
         : [t('toolFailureCode', { code: entry.failureCode })]),

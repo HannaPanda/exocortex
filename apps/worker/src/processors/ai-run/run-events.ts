@@ -3,6 +3,7 @@ import { type AiRunEventData } from '@exocortex/contracts';
 import { type ToolCallOutcome } from '../../tool-runner';
 
 import { type TurnResult } from './contract';
+import { type CallProvenance } from './provenance';
 
 /**
  * The run loop's steps as the run inspector keeps them (issue #145, ADR-073):
@@ -58,6 +59,8 @@ export function toolCallEvent(input: {
   result: ToolCallOutcome | null;
   /** An earlier call of the same turn paused the run, so this one was not executed. */
   skipped: boolean;
+  /** The source it read, or the sources a change followed (issue #397). */
+  provenance?: CallProvenance;
 }): AiRunEventData {
   const { result } = input;
   const status =
@@ -86,6 +89,7 @@ export function toolCallEvent(input: {
       pausedRun: result?.pausesRun === true,
       failureCode: result?.failureCode ?? null,
       ...(result?.openedDomain === undefined ? {} : { openedDomain: result.openedDomain }),
+      ...input.provenance,
     },
   };
 }

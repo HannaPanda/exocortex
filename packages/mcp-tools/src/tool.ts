@@ -5,6 +5,7 @@ import {
   combineAttachmentTrust,
   type ExcerptAttachmentTrust,
   type ToolDomain,
+  type ToolSourceFacts,
   type ToolWriteClass,
   type UntrustedOrigin,
 } from '@exocortex/contracts';
@@ -192,6 +193,13 @@ export interface ToolResult {
    * `ownScreenedSource`.
    */
   untrustedOrigin?: UntrustedOrigin;
+  /**
+   * Where the foreign text of this answer came from (issue #397): the address
+   * after redirects, the file and the pages read. Facts from the API's
+   * answer, never text; the built-in loop records them in the run's timeline
+   * so the inspector can say which source a change followed.
+   */
+  source?: ToolSourceFacts;
 }
 
 /**

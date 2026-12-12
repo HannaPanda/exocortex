@@ -69,6 +69,8 @@ export interface RunRelations {
 export interface VisibleTitles {
   documents: ReadonlyMap<string, string>;
   savedQueries: ReadonlyMap<string, string>;
+  /** File names of the run's workspace, for the sources it read (issue #397). */
+  attachments?: ReadonlyMap<string, string>;
 }
 
 type RecordedEvent = AiRunEventData & { at: Date; durationMs: number | null };
@@ -94,7 +96,13 @@ export function targetDocumentId(target: string | null): string | null {
 export function referencedIds(events: readonly RecordedEvent[]): {
   documentIds: string[];
   savedQueryIds: string[];
+  attachmentIds: string[];
 } {
+  const attachmentIds = new Set<string>();
+  for (const event of events) {
+    const id = event.kind === 'tool_call' ? event.data.source?.attachmentId : undefined;
+    if (id !== undefined) attachmentIds.add(id);
+  }
   const documentIds = new Set<string>();
   const savedQueryIds = new Set<string>();
   const sources = events.flatMap((event) =>
@@ -108,7 +116,11 @@ export function referencedIds(events: readonly RecordedEvent[]): {
     const id = event.kind === 'tool_call' ? targetDocumentId(event.data.target) : null;
     if (id !== null) documentIds.add(id);
   }
-  return { documentIds: [...documentIds], savedQueryIds: [...savedQueryIds] };
+  return {
+    documentIds: [...documentIds],
+    savedQueryIds: [...savedQueryIds],
+    attachmentIds: [...attachmentIds],
+  };
 }
 
 function iso(date: Date): string {
@@ -152,6 +164,11 @@ function recordedEntry(event: RecordedEvent, titles: VisibleTitles): AiRunTimeli
         kind: 'tool_call',
         ...event.data,
         targetTitle: documentId === null ? null : (titles.documents.get(documentId) ?? null),
+        ...(event.data.source?.attachmentId === undefined
+          ? {}
+          : {
+              sourceFilename: titles.attachments?.get(event.data.source.attachmentId) ?? null,
+            }),
       };
     }
     case 'compaction':

@@ -17484,6 +17484,10 @@
       "source": "f3baf787f2552cc3",
       "output": "e8af7ef528844300"
     },
+    "features.lauf-inspektor.details.p4": {
+      "source": "0ffbe08128485aa7",
+      "output": "c68b6fe7c5af60c5"
+    },
     "features.lauf-inspektor.summary": {
       "source": "923f8628a0e9f614",
       "output": "a9a92ec5cd055e1d"
@@ -21944,6 +21948,66 @@
       "source": "f38b37b88ce43c7c",
       "output": "8e1ee6b7a76dee4f"
     },
+    "runInspector.provenance.after": {
+      "source": "70603e0023a3f850",
+      "output": "2bbcc53cf9471de4"
+    },
+    "runInspector.provenance.filePage": {
+      "source": "d935e4b6fcf5a910",
+      "output": "eedfa5841d8904a2"
+    },
+    "runInspector.provenance.filePages": {
+      "source": "45036f85213efa26",
+      "output": "7314b26883da8c48"
+    },
+    "runInspector.provenance.heading": {
+      "source": "88cf6fca2e7a24ed",
+      "output": "cb5c790b10517db5"
+    },
+    "runInspector.provenance.help": {
+      "source": "641ea1742c7c90ed",
+      "output": "62f969cb43ffc650"
+    },
+    "runInspector.provenance.noChanges": {
+      "source": "5b8b6d4de7d1afc9",
+      "output": "d24e68aca64847aa"
+    },
+    "runInspector.provenance.origin.attachment": {
+      "source": "ab4e39b57fb5f8d9",
+      "output": "cbe0e856bcc1cbcd"
+    },
+    "runInspector.provenance.origin.external-mcp": {
+      "source": "f2141c417b6e35ce",
+      "output": "74b4ec47cb69989e"
+    },
+    "runInspector.provenance.origin.mail": {
+      "source": "2fae6fb30b0d0077",
+      "output": "969ccbd3cf6300ec"
+    },
+    "runInspector.provenance.origin.web": {
+      "source": "2975104784a401e3",
+      "output": "2975104784a401e3"
+    },
+    "runInspector.provenance.readAt": {
+      "source": "cb789b0ea985b71b",
+      "output": "f88bb5a149db6a5f"
+    },
+    "runInspector.provenance.search": {
+      "source": "fcc2bf2859e58fff",
+      "output": "4249d7927e2c0b17"
+    },
+    "runInspector.provenance.server": {
+      "source": "d90569bd64528bb7",
+      "output": "fc869632487517d4"
+    },
+    "runInspector.provenance.sourceNumber": {
+      "source": "fc2b723e7e83bf05",
+      "output": "e8fd72c2527c21c1"
+    },
+    "runInspector.provenance.unnamedFile": {
+      "source": "1ae5d0e5542fc6b0",
+      "output": "15a3e8087bc927c9"
+    },
     "runInspector.status.cancelled": {
       "source": "b9731e79a80505b9",
       "output": "13ca2ee2499310d9"
@@ -22076,6 +22140,10 @@
       "source": "c1243685dc06b7ec",
       "output": "13741073e984376d"
     },
+    "runInspector.timeline.toolAfterSources": {
+      "source": "70603e0023a3f850",
+      "output": "2bbcc53cf9471de4"
+    },
     "runInspector.timeline.toolCall": {
       "source": "15cf336b72802417",
       "output": "15cf336b72802417"
@@ -22115,6 +22183,10 @@
     "runInspector.timeline.toolRoutingSignals": {
       "source": "b85db9c712d6d59c",
       "output": "b556d54523359f3a"
+    },
+    "runInspector.timeline.toolSource": {
+      "source": "fc2b723e7e83bf05",
+      "output": "e8fd72c2527c21c1"
     },
     "runInspector.timeline.toolStatus.failed": {
       "source": "e650a8f75edf7b44",
@@ -49118,6 +49190,10 @@
       "source": "f3baf787f2552cc3",
       "output": "eb742a2c4808856b"
     },
+    "features.lauf-inspektor.details.p4": {
+      "source": "0ffbe08128485aa7",
+      "output": "70e3070036a6f192"
+    },
     "features.lauf-inspektor.summary": {
       "source": "923f8628a0e9f614",
       "output": "0ae3dc1be9d844a3"
@@ -53578,6 +53654,66 @@
       "source": "f38b37b88ce43c7c",
       "output": "00bd9c92a1fdd250"
     },
+    "runInspector.provenance.after": {
+      "source": "70603e0023a3f850",
+      "output": "07c6179b153fd47f"
+    },
+    "runInspector.provenance.filePage": {
+      "source": "d935e4b6fcf5a910",
+      "output": "b1e8427a48cd4ff4"
+    },
+    "runInspector.provenance.filePages": {
+      "source": "45036f85213efa26",
+      "output": "9f8eeca68d2d1149"
+    },
+    "runInspector.provenance.heading": {
+      "source": "88cf6fca2e7a24ed",
+      "output": "f2e6270bce3808f9"
+    },
+    "runInspector.provenance.help": {
+      "source": "641ea1742c7c90ed",
+      "output": "c68dfa1434481f2d"
+    },
+    "runInspector.provenance.noChanges": {
+      "source": "5b8b6d4de7d1afc9",
+      "output": "21e410b8f1b247b8"
+    },
+    "runInspector.provenance.origin.attachment": {
+      "source": "ab4e39b57fb5f8d9",
+      "output": "c99ff1050d3fcd92"
+    },
+    "runInspector.provenance.origin.external-mcp": {
+      "source": "f2141c417b6e35ce",
+      "output": "8c1c4d2e0c07218d"
+    },
+    "runInspector.provenance.origin.mail": {
+      "source": "2fae6fb30b0d0077",
+      "output": "ec64dc30a483cdcf"
+    },
+    "runInspector.provenance.origin.web": {
+      "source": "2975104784a401e3",
+      "output": "2975104784a401e3"
+    },
+    "runInspector.provenance.readAt": {
+      "source": "cb789b0ea985b71b",
+      "output": "09d14a37350a161e"
+    },
+    "runInspector.provenance.search": {
+      "source": "fcc2bf2859e58fff",
+      "output": "7e9eeeabbfee331f"
+    },
+    "runInspector.provenance.server": {
+      "source": "d90569bd64528bb7",
+      "output": "e839f8d9944b69f9"
+    },
+    "runInspector.provenance.sourceNumber": {
+      "source": "fc2b723e7e83bf05",
+      "output": "4718e02104c61a28"
+    },
+    "runInspector.provenance.unnamedFile": {
+      "source": "1ae5d0e5542fc6b0",
+      "output": "be8d9e4873f4d0d1"
+    },
     "runInspector.status.cancelled": {
       "source": "b9731e79a80505b9",
       "output": "f407384e2f304cf0"
@@ -53710,6 +53846,10 @@
       "source": "c1243685dc06b7ec",
       "output": "d4aec308b8fc4245"
     },
+    "runInspector.timeline.toolAfterSources": {
+      "source": "70603e0023a3f850",
+      "output": "07c6179b153fd47f"
+    },
     "runInspector.timeline.toolCall": {
       "source": "15cf336b72802417",
       "output": "15cf336b72802417"
@@ -53749,6 +53889,10 @@
     "runInspector.timeline.toolRoutingSignals": {
       "source": "b85db9c712d6d59c",
       "output": "b74ed6f9ea0bee66"
+    },
+    "runInspector.timeline.toolSource": {
+      "source": "fc2b723e7e83bf05",
+      "output": "4718e02104c61a28"
     },
     "runInspector.timeline.toolStatus.failed": {
       "source": "e650a8f75edf7b44",
@@ -80752,6 +80896,10 @@
       "source": "f3baf787f2552cc3",
       "output": "006721f01dea213c"
     },
+    "features.lauf-inspektor.details.p4": {
+      "source": "0ffbe08128485aa7",
+      "output": "2e254b910e8af92c"
+    },
     "features.lauf-inspektor.summary": {
       "source": "923f8628a0e9f614",
       "output": "1f22106ccac1f5c1"
@@ -85212,6 +85360,66 @@
       "source": "f38b37b88ce43c7c",
       "output": "c8431b3480474710"
     },
+    "runInspector.provenance.after": {
+      "source": "70603e0023a3f850",
+      "output": "e2d4249140ccd111"
+    },
+    "runInspector.provenance.filePage": {
+      "source": "d935e4b6fcf5a910",
+      "output": "eedfa5841d8904a2"
+    },
+    "runInspector.provenance.filePages": {
+      "source": "45036f85213efa26",
+      "output": "0aa7f9c9d80a7122"
+    },
+    "runInspector.provenance.heading": {
+      "source": "88cf6fca2e7a24ed",
+      "output": "95444d236afeb319"
+    },
+    "runInspector.provenance.help": {
+      "source": "641ea1742c7c90ed",
+      "output": "afa25e3fa2ee0a01"
+    },
+    "runInspector.provenance.noChanges": {
+      "source": "5b8b6d4de7d1afc9",
+      "output": "e8d2e7e588ed75dd"
+    },
+    "runInspector.provenance.origin.attachment": {
+      "source": "ab4e39b57fb5f8d9",
+      "output": "6c240857164a0e06"
+    },
+    "runInspector.provenance.origin.external-mcp": {
+      "source": "f2141c417b6e35ce",
+      "output": "0b6db11c20539957"
+    },
+    "runInspector.provenance.origin.mail": {
+      "source": "2fae6fb30b0d0077",
+      "output": "2550d962e536e7c0"
+    },
+    "runInspector.provenance.origin.web": {
+      "source": "2975104784a401e3",
+      "output": "2975104784a401e3"
+    },
+    "runInspector.provenance.readAt": {
+      "source": "cb789b0ea985b71b",
+      "output": "dda5943ab349f07c"
+    },
+    "runInspector.provenance.search": {
+      "source": "fcc2bf2859e58fff",
+      "output": "5672292f9c449bbc"
+    },
+    "runInspector.provenance.server": {
+      "source": "d90569bd64528bb7",
+      "output": "8d2bae0cb5a06456"
+    },
+    "runInspector.provenance.sourceNumber": {
+      "source": "fc2b723e7e83bf05",
+      "output": "e8fd72c2527c21c1"
+    },
+    "runInspector.provenance.unnamedFile": {
+      "source": "1ae5d0e5542fc6b0",
+      "output": "709b733c4b9aa8bf"
+    },
     "runInspector.status.cancelled": {
       "source": "b9731e79a80505b9",
       "output": "58524ce81f34c879"
@@ -85344,6 +85552,10 @@
       "source": "c1243685dc06b7ec",
       "output": "81c180332c5f5aff"
     },
+    "runInspector.timeline.toolAfterSources": {
+      "source": "70603e0023a3f850",
+      "output": "e2d4249140ccd111"
+    },
     "runInspector.timeline.toolCall": {
       "source": "15cf336b72802417",
       "output": "15cf336b72802417"
@@ -85383,6 +85595,10 @@
     "runInspector.timeline.toolRoutingSignals": {
       "source": "b85db9c712d6d59c",
       "output": "1b319ee0e84030d1"
+    },
+    "runInspector.timeline.toolSource": {
+      "source": "fc2b723e7e83bf05",
+      "output": "e8fd72c2527c21c1"
     },
     "runInspector.timeline.toolStatus.failed": {
       "source": "e650a8f75edf7b44",
@@ -112386,6 +112602,10 @@
       "source": "f3baf787f2552cc3",
       "output": "8ff9fff7e46ffcc8"
     },
+    "features.lauf-inspektor.details.p4": {
+      "source": "0ffbe08128485aa7",
+      "output": "085102b1c9f7d50b"
+    },
     "features.lauf-inspektor.summary": {
       "source": "923f8628a0e9f614",
       "output": "152b6d892b012728"
@@ -116846,6 +117066,66 @@
       "source": "f38b37b88ce43c7c",
       "output": "3bc2bea492b72de6"
     },
+    "runInspector.provenance.after": {
+      "source": "70603e0023a3f850",
+      "output": "2c02902703bcb08a"
+    },
+    "runInspector.provenance.filePage": {
+      "source": "d935e4b6fcf5a910",
+      "output": "f9b2c11bc62c1fa2"
+    },
+    "runInspector.provenance.filePages": {
+      "source": "45036f85213efa26",
+      "output": "0fe4873867344aa9"
+    },
+    "runInspector.provenance.heading": {
+      "source": "88cf6fca2e7a24ed",
+      "output": "6011de8199a0f397"
+    },
+    "runInspector.provenance.help": {
+      "source": "641ea1742c7c90ed",
+      "output": "e861f5e51627075f"
+    },
+    "runInspector.provenance.noChanges": {
+      "source": "5b8b6d4de7d1afc9",
+      "output": "7ccf6875eb02a297"
+    },
+    "runInspector.provenance.origin.attachment": {
+      "source": "ab4e39b57fb5f8d9",
+      "output": "ff70ca13d72108f1"
+    },
+    "runInspector.provenance.origin.external-mcp": {
+      "source": "f2141c417b6e35ce",
+      "output": "578733ace90e77dd"
+    },
+    "runInspector.provenance.origin.mail": {
+      "source": "2fae6fb30b0d0077",
+      "output": "2550d962e536e7c0"
+    },
+    "runInspector.provenance.origin.web": {
+      "source": "2975104784a401e3",
+      "output": "2975104784a401e3"
+    },
+    "runInspector.provenance.readAt": {
+      "source": "cb789b0ea985b71b",
+      "output": "0eaf48f11a8468ea"
+    },
+    "runInspector.provenance.search": {
+      "source": "fcc2bf2859e58fff",
+      "output": "084d029c7b61d7e3"
+    },
+    "runInspector.provenance.server": {
+      "source": "d90569bd64528bb7",
+      "output": "76e4c2f4b61d5a45"
+    },
+    "runInspector.provenance.sourceNumber": {
+      "source": "fc2b723e7e83bf05",
+      "output": "eb3e9fc720f5c4d0"
+    },
+    "runInspector.provenance.unnamedFile": {
+      "source": "1ae5d0e5542fc6b0",
+      "output": "f0d97c3e43e23533"
+    },
     "runInspector.status.cancelled": {
       "source": "b9731e79a80505b9",
       "output": "5c56e4286bc41b18"
@@ -116978,6 +117258,10 @@
       "source": "c1243685dc06b7ec",
       "output": "cfccfe5e9ace94af"
     },
+    "runInspector.timeline.toolAfterSources": {
+      "source": "70603e0023a3f850",
+      "output": "2c02902703bcb08a"
+    },
     "runInspector.timeline.toolCall": {
       "source": "15cf336b72802417",
       "output": "15cf336b72802417"
@@ -117017,6 +117301,10 @@
     "runInspector.timeline.toolRoutingSignals": {
       "source": "b85db9c712d6d59c",
       "output": "14d43ce8b7cc9a9b"
+    },
+    "runInspector.timeline.toolSource": {
+      "source": "fc2b723e7e83bf05",
+      "output": "eb3e9fc720f5c4d0"
     },
     "runInspector.timeline.toolStatus.failed": {
       "source": "e650a8f75edf7b44",
@@ -144020,6 +144308,10 @@
       "source": "f3baf787f2552cc3",
       "output": "090662fb261470e6"
     },
+    "features.lauf-inspektor.details.p4": {
+      "source": "0ffbe08128485aa7",
+      "output": "825cd8d9a65d5971"
+    },
     "features.lauf-inspektor.summary": {
       "source": "923f8628a0e9f614",
       "output": "c65563ddfab4ba5d"
@@ -148480,6 +148772,66 @@
       "source": "f38b37b88ce43c7c",
       "output": "481ecb7e076b7a8e"
     },
+    "runInspector.provenance.after": {
+      "source": "70603e0023a3f850",
+      "output": "e82961192b336f47"
+    },
+    "runInspector.provenance.filePage": {
+      "source": "d935e4b6fcf5a910",
+      "output": "f9b2c11bc62c1fa2"
+    },
+    "runInspector.provenance.filePages": {
+      "source": "45036f85213efa26",
+      "output": "01a8f4bbb9772a04"
+    },
+    "runInspector.provenance.heading": {
+      "source": "88cf6fca2e7a24ed",
+      "output": "2dcb726bc570eaee"
+    },
+    "runInspector.provenance.help": {
+      "source": "641ea1742c7c90ed",
+      "output": "5c796764fc9f6f47"
+    },
+    "runInspector.provenance.noChanges": {
+      "source": "5b8b6d4de7d1afc9",
+      "output": "bccbad5aaa3cafd7"
+    },
+    "runInspector.provenance.origin.attachment": {
+      "source": "ab4e39b57fb5f8d9",
+      "output": "7ce27cb325d7a71c"
+    },
+    "runInspector.provenance.origin.external-mcp": {
+      "source": "f2141c417b6e35ce",
+      "output": "73ebf3763241b35c"
+    },
+    "runInspector.provenance.origin.mail": {
+      "source": "2fae6fb30b0d0077",
+      "output": "2550d962e536e7c0"
+    },
+    "runInspector.provenance.origin.web": {
+      "source": "2975104784a401e3",
+      "output": "2975104784a401e3"
+    },
+    "runInspector.provenance.readAt": {
+      "source": "cb789b0ea985b71b",
+      "output": "0056b312bfa81ed3"
+    },
+    "runInspector.provenance.search": {
+      "source": "fcc2bf2859e58fff",
+      "output": "283ec26a90731ba7"
+    },
+    "runInspector.provenance.server": {
+      "source": "d90569bd64528bb7",
+      "output": "0d78239ed5c2d4ad"
+    },
+    "runInspector.provenance.sourceNumber": {
+      "source": "fc2b723e7e83bf05",
+      "output": "4398da4fb7cd002b"
+    },
+    "runInspector.provenance.unnamedFile": {
+      "source": "1ae5d0e5542fc6b0",
+      "output": "a0314830b0f0cdde"
+    },
     "runInspector.status.cancelled": {
       "source": "b9731e79a80505b9",
       "output": "92c56429b34e441c"
@@ -148612,6 +148964,10 @@
       "source": "c1243685dc06b7ec",
       "output": "c1d603436412fd60"
     },
+    "runInspector.timeline.toolAfterSources": {
+      "source": "70603e0023a3f850",
+      "output": "e82961192b336f47"
+    },
     "runInspector.timeline.toolCall": {
       "source": "15cf336b72802417",
       "output": "15cf336b72802417"
@@ -148651,6 +149007,10 @@
     "runInspector.timeline.toolRoutingSignals": {
       "source": "b85db9c712d6d59c",
       "output": "55d2f46b46363492"
+    },
+    "runInspector.timeline.toolSource": {
+      "source": "fc2b723e7e83bf05",
+      "output": "4398da4fb7cd002b"
     },
     "runInspector.timeline.toolStatus.failed": {
       "source": "e650a8f75edf7b44",
@@ -175654,6 +176014,10 @@
       "source": "f3baf787f2552cc3",
       "output": "d18beffb6b108782"
     },
+    "features.lauf-inspektor.details.p4": {
+      "source": "0ffbe08128485aa7",
+      "output": "859172d5a13e0f24"
+    },
     "features.lauf-inspektor.summary": {
       "source": "923f8628a0e9f614",
       "output": "8a0b4682e8ab1112"
@@ -180114,6 +180478,66 @@
       "source": "f38b37b88ce43c7c",
       "output": "4ff89d9ea3bf8c4c"
     },
+    "runInspector.provenance.after": {
+      "source": "70603e0023a3f850",
+      "output": "f5df6238c1125212"
+    },
+    "runInspector.provenance.filePage": {
+      "source": "d935e4b6fcf5a910",
+      "output": "f1aa34f77c1d89a3"
+    },
+    "runInspector.provenance.filePages": {
+      "source": "45036f85213efa26",
+      "output": "52551f3f040b2d6c"
+    },
+    "runInspector.provenance.heading": {
+      "source": "88cf6fca2e7a24ed",
+      "output": "1a4149245eb00a5b"
+    },
+    "runInspector.provenance.help": {
+      "source": "641ea1742c7c90ed",
+      "output": "106373a38ebdca73"
+    },
+    "runInspector.provenance.noChanges": {
+      "source": "5b8b6d4de7d1afc9",
+      "output": "2d66c909f0b5d75a"
+    },
+    "runInspector.provenance.origin.attachment": {
+      "source": "ab4e39b57fb5f8d9",
+      "output": "408e113681347833"
+    },
+    "runInspector.provenance.origin.external-mcp": {
+      "source": "f2141c417b6e35ce",
+      "output": "7dcc5fe31a031ad7"
+    },
+    "runInspector.provenance.origin.mail": {
+      "source": "2fae6fb30b0d0077",
+      "output": "2550d962e536e7c0"
+    },
+    "runInspector.provenance.origin.web": {
+      "source": "2975104784a401e3",
+      "output": "a4f9851e68c4a896"
+    },
+    "runInspector.provenance.readAt": {
+      "source": "cb789b0ea985b71b",
+      "output": "ea613c799d6d9298"
+    },
+    "runInspector.provenance.search": {
+      "source": "fcc2bf2859e58fff",
+      "output": "80be541a93cd589e"
+    },
+    "runInspector.provenance.server": {
+      "source": "d90569bd64528bb7",
+      "output": "0f92f508a878bc60"
+    },
+    "runInspector.provenance.sourceNumber": {
+      "source": "fc2b723e7e83bf05",
+      "output": "4cff78a687dcd6fa"
+    },
+    "runInspector.provenance.unnamedFile": {
+      "source": "1ae5d0e5542fc6b0",
+      "output": "b02243b5b601cb02"
+    },
     "runInspector.status.cancelled": {
       "source": "b9731e79a80505b9",
       "output": "22a4a3d788e3a2e3"
@@ -180246,6 +180670,10 @@
       "source": "c1243685dc06b7ec",
       "output": "e20140ac8b03c73d"
     },
+    "runInspector.timeline.toolAfterSources": {
+      "source": "70603e0023a3f850",
+      "output": "f5df6238c1125212"
+    },
     "runInspector.timeline.toolCall": {
       "source": "15cf336b72802417",
       "output": "15cf336b72802417"
@@ -180285,6 +180713,10 @@
     "runInspector.timeline.toolRoutingSignals": {
       "source": "b85db9c712d6d59c",
       "output": "eaf01cbd2d96f5d5"
+    },
+    "runInspector.timeline.toolSource": {
+      "source": "fc2b723e7e83bf05",
+      "output": "4cff78a687dcd6fa"
     },
     "runInspector.timeline.toolStatus.failed": {
       "source": "e650a8f75edf7b44",
@@ -207288,6 +207720,10 @@
       "source": "f3baf787f2552cc3",
       "output": "c5d559f5a63464bd"
     },
+    "features.lauf-inspektor.details.p4": {
+      "source": "0ffbe08128485aa7",
+      "output": "fa117cae91e92c39"
+    },
     "features.lauf-inspektor.summary": {
       "source": "923f8628a0e9f614",
       "output": "c7ec7636fa917e29"
@@ -211748,6 +212184,66 @@
       "source": "f38b37b88ce43c7c",
       "output": "d00eb924cca4cc69"
     },
+    "runInspector.provenance.after": {
+      "source": "70603e0023a3f850",
+      "output": "35faea0416b9fd94"
+    },
+    "runInspector.provenance.filePage": {
+      "source": "d935e4b6fcf5a910",
+      "output": "b1e8427a48cd4ff4"
+    },
+    "runInspector.provenance.filePages": {
+      "source": "45036f85213efa26",
+      "output": "9f8eeca68d2d1149"
+    },
+    "runInspector.provenance.heading": {
+      "source": "88cf6fca2e7a24ed",
+      "output": "7e0253031931e279"
+    },
+    "runInspector.provenance.help": {
+      "source": "641ea1742c7c90ed",
+      "output": "652eaa8ef52a216f"
+    },
+    "runInspector.provenance.noChanges": {
+      "source": "5b8b6d4de7d1afc9",
+      "output": "ffe74a04213dc672"
+    },
+    "runInspector.provenance.origin.attachment": {
+      "source": "ab4e39b57fb5f8d9",
+      "output": "ca9069c98b286c87"
+    },
+    "runInspector.provenance.origin.external-mcp": {
+      "source": "f2141c417b6e35ce",
+      "output": "8c1c4d2e0c07218d"
+    },
+    "runInspector.provenance.origin.mail": {
+      "source": "2fae6fb30b0d0077",
+      "output": "2550d962e536e7c0"
+    },
+    "runInspector.provenance.origin.web": {
+      "source": "2975104784a401e3",
+      "output": "2975104784a401e3"
+    },
+    "runInspector.provenance.readAt": {
+      "source": "cb789b0ea985b71b",
+      "output": "8854ea9f3425c41c"
+    },
+    "runInspector.provenance.search": {
+      "source": "fcc2bf2859e58fff",
+      "output": "225e684bffa13ee3"
+    },
+    "runInspector.provenance.server": {
+      "source": "d90569bd64528bb7",
+      "output": "e839f8d9944b69f9"
+    },
+    "runInspector.provenance.sourceNumber": {
+      "source": "fc2b723e7e83bf05",
+      "output": "eb3e9fc720f5c4d0"
+    },
+    "runInspector.provenance.unnamedFile": {
+      "source": "1ae5d0e5542fc6b0",
+      "output": "58dabb1100b48685"
+    },
     "runInspector.status.cancelled": {
       "source": "b9731e79a80505b9",
       "output": "3d15e61f2ccd5186"
@@ -211880,6 +212376,10 @@
       "source": "c1243685dc06b7ec",
       "output": "90ad3a29129a7f5d"
     },
+    "runInspector.timeline.toolAfterSources": {
+      "source": "70603e0023a3f850",
+      "output": "35faea0416b9fd94"
+    },
     "runInspector.timeline.toolCall": {
       "source": "15cf336b72802417",
       "output": "15cf336b72802417"
@@ -211919,6 +212419,10 @@
     "runInspector.timeline.toolRoutingSignals": {
       "source": "b85db9c712d6d59c",
       "output": "8f055d6f170faa1b"
+    },
+    "runInspector.timeline.toolSource": {
+      "source": "fc2b723e7e83bf05",
+      "output": "eb3e9fc720f5c4d0"
     },
     "runInspector.timeline.toolStatus.failed": {
       "source": "e650a8f75edf7b44",

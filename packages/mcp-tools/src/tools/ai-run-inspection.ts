@@ -58,9 +58,34 @@ function renderToolCall(entry: TimelineEntryOf<'tool_call'>): string {
     ...(entry.resultTruncated ? ['gekürzt'] : []),
     ...(entry.repeated ? ['Wiederholung'] : []),
     ...(entry.pausedRun ? ['pausiert den Lauf'] : []),
+    ...(entry.source === undefined ? [] : [`Quelle ${describeSource(entry)}`]),
+    ...(entry.afterSources === undefined
+      ? []
+      : [`nach Quelle ${entry.afterSources.map(String).join(', ')}`]),
   ];
   const target = entry.target === null ? '' : ` → ${entry.targetTitle ?? entry.target}`;
   return `${entry.toolName} ${entry.status}${target}, ${notes.join(', ')}`;
+}
+
+/** A source as facts (issue #397): its number, then address, file and pages, or server. */
+export function describeSource(entry: TimelineEntryOf<'tool_call'>): string {
+  const source = entry.source;
+  if (source === undefined) return '';
+  const pages =
+    source.fromPage === undefined || source.fromPage === null
+      ? ''
+      : source.toPage === undefined || source.toPage === null || source.toPage === source.fromPage
+        ? `, Seite ${String(source.fromPage)}`
+        : `, Seiten ${String(source.fromPage)}–${String(source.toPage)}`;
+  const place =
+    source.url ??
+    (source.attachmentId === undefined
+      ? undefined
+      : `Datei ${entry.sourceFilename ?? source.attachmentId}${pages}`) ??
+    (source.server === undefined ? undefined : `MCP-Server ${source.server}`) ??
+    (source.urls === undefined ? undefined : `Suche (${source.urls.slice(0, 3).join(', ')})`) ??
+    source.origin;
+  return `${String(source.index)}: ${place}`;
 }
 
 type AiRunToolRoutingEntry = TimelineEntryOf<'tool_routing'>;

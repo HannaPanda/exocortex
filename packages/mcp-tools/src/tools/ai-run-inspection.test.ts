@@ -145,6 +145,65 @@ describe('aiRunInspectTool (issue #145)', () => {
     expect(result.text).toContain('Fremdinhalt aus früheren Läufen dieses Chats (attachment)');
   });
 
+  it('says which source a change followed (issue #397)', async () => {
+    const withSources = {
+      ...inspection,
+      timeline: [
+        ...inspection.timeline,
+        {
+          at: '2026-10-11T08:00:05.000Z',
+          durationMs: 300,
+          kind: 'tool_call',
+          iteration: 2,
+          toolName: 'exo_attachment_read_text',
+          status: 'succeeded',
+          target: null,
+          targetTitle: null,
+          resultChars: 900,
+          resultTruncated: false,
+          untrustedOrigin: 'attachment',
+          repeated: false,
+          pausedRun: false,
+          source: {
+            index: 2,
+            origin: 'attachment',
+            attachmentId: 'file123456',
+            fromPage: 2,
+            toPage: 3,
+          },
+          sourceFilename: 'notiz.pdf',
+        },
+        {
+          at: '2026-10-11T08:00:06.000Z',
+          durationMs: 200,
+          kind: 'tool_call',
+          iteration: 3,
+          toolName: 'exo_page_write',
+          status: 'succeeded',
+          target: 'document:page123456',
+          targetTitle: 'Reiseplanung',
+          resultChars: 40,
+          resultTruncated: false,
+          untrustedOrigin: null,
+          repeated: false,
+          pausedRun: false,
+          afterSources: [1, 2],
+        },
+      ],
+    };
+    const client: ExocortexApiClient = {
+      async request(input) {
+        return input.responseSchema.parse(withSources);
+      },
+      async upload() {
+        throw new Error('not used');
+      },
+    };
+    const result = await aiRunInspectTool.run(client, { runId: 'run1234567' });
+    expect(result.text).toContain('Quelle 2: Datei notiz.pdf, Seiten 2–3');
+    expect(result.text).toContain('→ Reiseplanung, 40 Zeichen, nach Quelle 1, 2');
+  });
+
   it('is offered to external agents only', () => {
     expect(aiRunInspectTool.surfaces).toEqual(['mcp']);
     expect(aiRunInspectTool.mutating).toBe(false);

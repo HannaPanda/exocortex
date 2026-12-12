@@ -104,6 +104,8 @@
     "toolOwnScreened": "Fichier personnel, vérifié",
     "toolRepeated": "Répétition",
     "toolPaused": "met l’exécution en pause",
+    "toolSource": "Source {index}",
+    "toolAfterSources": "après la source {list}",
     "toolFailureCode": "Raison {code}",
     "toolStatus": {
       "succeeded": "réussi",
@@ -157,5 +159,24 @@
     "noSinglePages": "aucune page individuelle",
     "autonomySubtrees": "sections avec sous-pages",
     "subtreeHint": "Ici, le run pouvait modifier le texte de chaque page située en dessous et créer de nouvelles sous-pages. {created, plural, =0 {Il n’a créé aucune nouvelle page.} one {Il a créé une nouvelle page.} many {Il a créé # nouvelles pages.} other {Il a créé # nouvelles pages.}}"
+  },
+  "provenance": {
+    "heading": "Origine des modifications",
+    "help": "Les sources externes, numérotées dans l’ordre où l’exécution les a lues. Chaque modification indique les sources lues avant elle : seul le modèle sait sur quoi elle repose exactement.",
+    "sourceNumber": "Source {index}",
+    "readAt": "lue {time}",
+    "after": "après la source {list}",
+    "noChanges": "Après ces sources, l’exécution n’a rien modifié.",
+    "unnamedFile": "Fichier (n’existe plus)",
+    "filePage": "{name}, page {page}",
+    "filePages": "{name}, pages {from} à {to}",
+    "server": "Serveur MCP {name}",
+    "search": "Recherche Web, {count} résultats",
+    "origin": {
+      "attachment": "Fichier importé",
+      "web": "Web",
+      "mail": "E-mail",
+      "external-mcp": "Serveur MCP externe"
+    }
   }
 }
