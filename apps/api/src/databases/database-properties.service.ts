@@ -585,7 +585,22 @@ export class DatabasePropertiesService {
     const context = await this.requireCollection(option.property.documentId, input.userId);
     assertPolicy(canManageDatabaseSchema(context.role, context.document));
 
-    await this.prisma.databasePropertyOption.delete({ where: { id: input.optionId } });
+    // The cells that chose it are cleared with it (issue #383): an id that
+    // names no option shows as an empty cell, and a write that sent the cell
+    // back with it would now be refused as an unknown option.
+    await this.prisma.$transaction(async (tx) => {
+      await tx.databasePropertyOption.delete({ where: { id: input.optionId } });
+      await tx.$executeRaw`
+        UPDATE "document_property_value"
+        SET "textValue" = NULL, "updatedAt" = now()
+        WHERE "propertyId" = ${option.propertyId} AND "textValue" = ${input.optionId}`;
+      await tx.$executeRaw`
+        UPDATE "document_property_value"
+        SET "jsonValue" = "jsonValue" - ${input.optionId}::text, "updatedAt" = now()
+        WHERE "propertyId" = ${option.propertyId}
+          AND jsonb_typeof("jsonValue") = 'array'
+          AND "jsonValue" @> jsonb_build_array(${input.optionId}::text)`;
+    });
 
     await this.realtime.emit(
       'database.property.changed',

@@ -2,8 +2,8 @@ import { z } from 'zod';
 
 import {
   copiedCellFileSchema,
-  databaseRowPropertyValueSchema,
   databaseRowSchema,
+  databaseRowValuesWriteSchema,
 } from './database-views';
 import { documentSummarySchema } from './documents';
 import { idSchema } from './primitives';
@@ -23,7 +23,7 @@ export const databaseRowIdsSchema = z.array(idSchema).min(1).max(DATABASE_ROW_BA
 /** The same values written into every named row. */
 export const updateDatabaseRowsRequestSchema = z.object({
   rowIds: databaseRowIdsSchema,
-  values: z.array(databaseRowPropertyValueSchema).min(1),
+  values: databaseRowValuesWriteSchema(1),
 });
 export type UpdateDatabaseRowsRequest = z.infer<typeof updateDatabaseRowsRequestSchema>;
 

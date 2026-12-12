@@ -1,5 +1,4 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { z } from 'zod';
 
 import {
   assertPolicy,
@@ -11,17 +10,10 @@ import {
 } from '@exocortex/auth';
 import {
   type CreateDatabaseRowRequest,
-  type DatabaseFilterGroup,
-  databaseFilterGroupSchema,
   type DatabaseRow,
-  type DatabaseRowFile,
-  type DatabaseRowPerson,
   type DatabaseRowPropertyValue,
   type DatabaseRowsResponse,
-  type DatabaseSort,
-  databaseSortSchema,
   type DocumentRowResponse,
-  EMPTY_DATABASE_FILTER_GROUP,
   type QueryDatabaseRowsRequest,
   type QueryDatabaseRowsResponse,
   type UpdateDatabaseRowsRequest,
@@ -51,6 +43,8 @@ import { RealtimeService } from '../realtime/realtime.service';
 import { aiCellsOfRows } from './ai-fill/ai-cells';
 import { listDatabaseProperties } from './database-properties.service';
 import { normalizeRelationValue } from './derived-properties';
+import { resolveQueryRequest } from './query-request';
+import { filesNamedBy, peopleNamed } from './row-names';
 import {
   type ColumnData,
   COMPUTED_TYPES,
@@ -67,8 +61,16 @@ import {
   toQueryError,
 } from './row-values';
 import { assertImportedUniqueIdsFree, claimUniqueIds, uniqueIdChecked } from './unique-ids';
+import { loadChoiceOptions, optionsOfRow, resolveWriteValues } from './value-resolution';
 
-const sortsArraySchema = z.array(databaseSortSchema);
+/** The row id a create's values are checked against before the row exists. */
+const NEW_ROW_ID = 'new-row';
+
+/** Values checked and converted, ready to be stored (`commitValues`). */
+interface PreparedValues {
+  scope: DatabaseQueryScope;
+  writes: { rowId: string; columns: { propertyId: string; columns: ColumnData }[] }[];
+}
 
 /**
  * Rows of a database. A row is an ordinary `Document` (`type: 'PAGE'`) child
@@ -96,11 +98,15 @@ export class DatabaseRowsService {
     assertPolicy(canReadDocument(context.role, context.document, context.workspaceId));
 
     const scope = await loadDatabaseScope(this.prisma, input.collectionDocumentId);
+    const options = await loadChoiceOptions(this.prisma, scope);
 
-    const { filters, sorts } = await this.resolveFiltersAndSorts(
-      input.collectionDocumentId,
-      input.request,
-    );
+    const { filters, sorts } = await resolveQueryRequest({
+      prisma: this.prisma,
+      collectionDocumentId: input.collectionDocumentId,
+      scope,
+      options,
+      request: input.request,
+    });
     const offset = decodeCursor(input.request.cursor);
     const limit = input.request.limit;
 
@@ -133,7 +139,7 @@ export class DatabaseRowsService {
 
     const propertyList = [...scope.properties.values()];
     const [files, aiCells] = await Promise.all([
-      this.filesNamedBy(values, scope),
+      filesNamedBy(this.prisma, values, scope),
       aiCellsOfRows(this.prisma, rowIds, values),
     ]);
     const valuesOfRows = rows.map((row) =>
@@ -145,7 +151,8 @@ export class DatabaseRowsService {
         }),
       ),
     );
-    const people = await this.peopleNamed(
+    const people = await peopleNamed(
+      this.prisma,
       valuesOfRows.flatMap((rowValues) => personIdsOf(rowValues, scope)),
       context.workspaceId,
     );
@@ -157,6 +164,7 @@ export class DatabaseRowsService {
         values: rowValues,
         ...filesOfRow(rowValues, scope, files),
         ...peopleOfRow(rowValues, scope, people),
+        ...optionsOfRow(rowValues, scope, options),
         ...(marks === undefined ? {} : { aiCells: marks }),
       };
     });
@@ -228,7 +236,24 @@ export class DatabaseRowsService {
   }): Promise<DatabaseRow> {
     const context = await this.requireCollection(input.collectionDocumentId, input.userId);
     assertPolicy(canCreateDocument(context.role));
-    await assertImportedUniqueIdsFree(this.prisma, input.collectionDocumentId, input.request);
+
+    // Every value is resolved and checked before the row exists (issue #383):
+    // a refused value must not leave a row behind without it.
+    const prepared =
+      input.request.values.length === 0
+        ? null
+        : await this.prepareValues({
+            collectionDocumentId: input.collectionDocumentId,
+            rowIds: [NEW_ROW_ID],
+            values: input.request.values,
+            workspaceId: context.workspaceId,
+            uniqueIds: 'import', // an import's own numbers (issue #339)
+          });
+    if (prepared !== null) {
+      await assertImportedUniqueIdsFree(this.prisma, input.collectionDocumentId, {
+        values: prepared.resolved,
+      });
+    }
 
     const row = await this.documents.create({
       workspaceId: context.workspaceId,
@@ -237,20 +262,23 @@ export class DatabaseRowsService {
       correlationId: input.correlationId,
     });
 
-    if (input.request.values.length > 0) {
+    if (prepared !== null) {
       // No realtime emit and no second event beside it: `documents.create`
       // already announced the row, and the values are part of the same act of
       // creating it. What the outbox row here buys is that a rule watching for
       // filled-in values sees a row created with them, exactly as it sees one
       // filled in afterwards.
-      await this.writeValues({
-        collectionDocumentId: input.collectionDocumentId,
-        rowIds: [row.id],
-        values: input.request.values,
-        workspaceId: context.workspaceId,
-        correlationId: input.correlationId,
-        uniqueIds: 'import', // an import's own numbers (issue #339)
-      });
+      await this.commitValues(
+        {
+          scope: prepared.scope,
+          writes: prepared.writes.map((write) => ({ ...write, rowId: row.id })),
+        },
+        {
+          collectionDocumentId: input.collectionDocumentId,
+          workspaceId: context.workspaceId,
+          correlationId: input.correlationId,
+        },
+      );
     }
 
     return this.toRowResponse(input.collectionDocumentId, row.id);
@@ -452,28 +480,57 @@ export class DatabaseRowsService {
     /** Whether a UNIQUE_ID value may be written (`uniqueIdChecked`, issue #339). */
     uniqueIds?: 'import';
   }): Promise<void> {
-    const scope = await loadDatabaseScope(this.prisma, input.collectionDocumentId);
+    await this.commitValues(await this.prepareValues(input), input);
+  }
 
-    // Resolved before the transaction opens: a validation failure here is the
-    // caller's mistake, and finding it out with a transaction held open would
-    // hold a connection for the length of the check. Relations are the one kind
-    // that needs the database to check them, because the ids have to be rows of
-    // the linked collection -- so that lookup happens here too, not inside.
-    // A FILES value is checked per row, since the files have to hang on it.
+  /**
+   * Every value of a write resolved, checked and converted, for each row,
+   * without storing anything.
+   *
+   * Resolved before any transaction opens: a validation failure here is the
+   * caller's mistake, and finding it out with a transaction held open would
+   * hold a connection for the length of the check. A column and a choice may
+   * be named by id or name (issue #383); what cannot be resolved to exactly
+   * one refuses the whole write. Relations are the one kind that needs the
+   * database to check them, because the ids have to be rows of the linked
+   * collection -- so that lookup happens here too, not inside. A FILES value
+   * is checked per row, since the files have to hang on it.
+   */
+  private async prepareValues(input: {
+    collectionDocumentId: string;
+    rowIds: readonly string[];
+    values: readonly DatabaseRowPropertyValue[];
+    workspaceId: string;
+    uniqueIds?: 'import';
+  }): Promise<PreparedValues & { resolved: DatabaseRowPropertyValue[] }> {
+    const scope = await loadDatabaseScope(this.prisma, input.collectionDocumentId);
+    const options = await loadChoiceOptions(this.prisma, scope);
+    const resolved = resolveWriteValues(scope, options, input.values);
+    const checked = uniqueIdChecked(scope, resolved, input.uniqueIds);
     const writes = await Promise.all(
       input.rowIds.map(async (rowId) => ({
         rowId,
         columns: await Promise.all(
-          uniqueIdChecked(scope, input.values, input.uniqueIds).map((entry) =>
-            this.prepareWrite(scope, rowId, entry, input.workspaceId),
-          ),
+          checked.map((entry) => this.prepareWrite(scope, rowId, entry, input.workspaceId)),
         ),
       })),
     );
+    return { scope, writes, resolved };
+  }
 
+  /** Stores prepared values, with one outbox event per row, in one transaction. */
+  private async commitValues(
+    prepared: PreparedValues,
+    input: {
+      collectionDocumentId: string;
+      workspaceId: string;
+      correlationId: string;
+      aiRunId?: string;
+    },
+  ): Promise<void> {
     await this.prisma.$transaction(async (tx) => {
-      for (const row of writes) {
-        await claimUniqueIds(tx, scope, row.rowId, row.columns);
+      for (const row of prepared.writes) {
+        await claimUniqueIds(tx, prepared.scope, row.rowId, row.columns);
         for (const write of row.columns) {
           const columns = { ...write.columns, aiRunId: input.aiRunId ?? null };
           await tx.documentPropertyValue.upsert({
@@ -564,10 +621,11 @@ export class DatabaseRowsService {
       loadDatabaseScope(this.prisma, collectionDocumentId),
       this.prisma.documentPropertyValue.findMany({ where: { documentId: rowId } }),
     ]);
-    const [derivedValues, files, aiCells] = await Promise.all([
+    const [derivedValues, files, aiCells, options] = await Promise.all([
       this.readDerivedValues([rowId], scope),
-      this.filesNamedBy(values, scope),
+      filesNamedBy(this.prisma, values, scope),
       aiCellsOfRows(this.prisma, [rowId], values),
+      loadChoiceOptions(this.prisma, scope),
     ]);
     const derived = derivedValues.get(rowId);
     const marks = aiCells.get(rowId);
@@ -579,65 +637,15 @@ export class DatabaseRowsService {
         derived: derived?.get(property.id),
       }),
     );
-    const people = await this.peopleNamed(personIdsOf(rowValues, scope), row.workspaceId);
+    const people = await peopleNamed(this.prisma, personIdsOf(rowValues, scope), row.workspaceId);
     return {
       document: toSummary(row),
       values: rowValues,
       ...filesOfRow(rowValues, scope, files),
       ...peopleOfRow(rowValues, scope, people),
+      ...optionsOfRow(rowValues, scope, options),
       ...(marks === undefined ? {} : { aiCells: marks }),
     };
-  }
-
-  /**
-   * The name of every account `ids` names, and whether it is still a member
-   * of `workspaceId` (issue #314). Read from the account rather than from the
-   * membership, so somebody who left stays named; a deleted account is not in
-   * the map, which is how a cell learns that it is gone.
-   */
-  private async peopleNamed(
-    ids: readonly string[],
-    workspaceId: string,
-  ): Promise<Map<string, DatabaseRowPerson>> {
-    const unique = [...new Set(ids)];
-    if (unique.length === 0) return new Map();
-    const users = await this.prisma.user.findMany({
-      where: { id: { in: unique } },
-      select: {
-        id: true,
-        name: true,
-        memberships: { where: { workspaceId }, select: { id: true } },
-      },
-    });
-    return new Map(
-      users.map((user) => [
-        user.id,
-        { id: user.id, name: user.name, member: user.memberships.length > 0 },
-      ]),
-    );
-  }
-
-  /**
-   * Name, type and size of every file the FILES values among `values` name
-   * (issue #245), by id. A file that was deleted is simply not in the map,
-   * which is how a cell learns that it is gone.
-   */
-  private async filesNamedBy(
-    values: readonly StoredValueRow[],
-    scope: DatabaseQueryScope,
-  ): Promise<Map<string, DatabaseRowFile>> {
-    const ids = new Set<string>();
-    for (const value of values) {
-      if (scope.properties.get(value.propertyId)?.type !== 'FILES') continue;
-      if (!Array.isArray(value.jsonValue)) continue;
-      for (const id of value.jsonValue) if (typeof id === 'string') ids.add(id);
-    }
-    if (ids.size === 0) return new Map();
-    const rows = await this.prisma.attachment.findMany({
-      where: { id: { in: [...ids] }, deletedAt: null },
-      select: { id: true, filename: true, mimeType: true, byteSize: true },
-    });
-    return new Map(rows.map((row) => [row.id, row] as const));
   }
 
   /**
@@ -736,39 +744,5 @@ export class DatabaseRowsService {
       throw AppError.validation('Document is not a database');
     }
     return context;
-  }
-
-  private async resolveFiltersAndSorts(
-    collectionDocumentId: string,
-    request: QueryDatabaseRowsRequest,
-  ): Promise<{ filters: DatabaseFilterGroup; sorts: DatabaseSort[] }> {
-    if (request.viewId !== undefined) {
-      const view = await this.prisma.databaseView.findUnique({ where: { id: request.viewId } });
-      if (view === null || view.documentId !== collectionDocumentId) {
-        throw AppError.notFound('Database view');
-      }
-      // Re-parsed rather than cast: see the comment on `toResponse` in
-      // database-views.service.ts.
-      const viewFilters = databaseFilterGroupSchema.parse(view.filters);
-      return {
-        // Inline filters narrow the view, they never replace it: the caller
-        // that names a view gets the view's rows, and may ask for fewer of
-        // them (a calendar asking for one week). Both groups are nested under
-        // one `and` so a saved `or` group keeps its own combinator, and an
-        // empty group compiles to `TRUE` rather than to nothing.
-        filters:
-          request.filters === undefined
-            ? viewFilters
-            : { combinator: 'and', conditions: [viewFilters, request.filters] },
-        // Sorts are not additive: a view's order is the order, and a second
-        // list appended to it would only ever break ties that the first list
-        // already decided.
-        sorts: sortsArraySchema.parse(view.sorts),
-      };
-    }
-    return {
-      filters: request.filters ?? EMPTY_DATABASE_FILTER_GROUP,
-      sorts: request.sorts ?? [],
-    };
   }
 }

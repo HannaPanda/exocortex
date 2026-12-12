@@ -2107,3 +2107,326 @@ describe('numbering rows in a UNIQUE_ID column (issue #339)', () => {
     expect((await numbers(fromId)).get(row.document.id)).toBe(1);
   });
 });
+
+describe('choice values and columns by name (issue #383)', () => {
+  async function setupWatchlist() {
+    const collectionId = await createCollection('Filme');
+    const seen = await properties.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: {
+        type: 'SELECT',
+        name: 'Sehstatus',
+        options: [
+          { label: 'Gesehen', color: 'green' },
+          { label: 'Offen', color: 'gray' },
+        ],
+      },
+      correlationId,
+    });
+    const genre = await properties.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: {
+        type: 'MULTI_SELECT',
+        name: 'Genre',
+        options: [
+          { label: 'Science Fiction', color: 'blue' },
+          { label: 'Action', color: 'red' },
+        ],
+      },
+      correlationId,
+    });
+    const note = await properties.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: { type: 'TEXT', name: 'Notiz' },
+      correlationId,
+    });
+    const optionId = (property: typeof seen, label: string): string => {
+      const option = property.options.find((entry) => entry.label === label);
+      if (option === undefined) throw new Error(`no option ${label}`);
+      return option.id;
+    };
+    return { collectionId, seen, genre, note, optionId };
+  }
+
+  async function storedOf(rowId: string, propertyId: string) {
+    return prisma.documentPropertyValue.findUnique({
+      where: { documentId_propertyId: { documentId: rowId, propertyId } },
+      select: { textValue: true, jsonValue: true },
+    });
+  }
+
+  async function codeOf(promise: Promise<unknown>): Promise<string> {
+    try {
+      await promise;
+    } catch (error) {
+      if (error instanceof AppError) return error.code;
+      throw error;
+    }
+    throw new Error('expected a refusal');
+  }
+
+  it('stores labels as option ids and answers with ids and labels', async () => {
+    const { collectionId, seen, genre, optionId } = await setupWatchlist();
+    const row = await rows.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: {
+        title: 'Arrival',
+        values: [
+          { propertyId: 'Sehstatus', value: 'gesehen' },
+          { propertyId: 'genre', value: ['Science Fiction', 'Action'] },
+        ],
+      },
+      correlationId,
+    });
+
+    expect(await storedOf(row.document.id, seen.id)).toMatchObject({
+      textValue: optionId(seen, 'Gesehen'),
+    });
+    expect(row.values.find((entry) => entry.propertyId === genre.id)?.value).toEqual([
+      optionId(genre, 'Science Fiction'),
+      optionId(genre, 'Action'),
+    ]);
+    expect(row.options?.map((option) => option.label)).toEqual([
+      'Gesehen',
+      'Science Fiction',
+      'Action',
+    ]);
+
+    // Read back by the row and through a query filtered by label and sorted by name.
+    const read = await rows.getForDocument(row.document.id, ownerId);
+    expect(read?.values.find((entry) => entry.propertyId === seen.id)?.value).toBe(
+      optionId(seen, 'Gesehen'),
+    );
+    const found = await rows.query({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: {
+        filters: {
+          combinator: 'and',
+          conditions: [
+            { propertyId: 'Sehstatus', operator: 'equals', value: 'Gesehen' },
+            { propertyId: 'Genre', operator: 'contains', value: 'action' },
+          ],
+        },
+        sorts: [{ propertyId: 'Sehstatus', direction: 'asc' }],
+        limit: 20,
+      },
+    });
+    expect(found.rows.map((entry) => entry.document.id)).toEqual([row.document.id]);
+  });
+
+  it('keeps every id-based write working', async () => {
+    const { collectionId, seen, optionId } = await setupWatchlist();
+    const row = await rows.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: { title: 'Dune', values: [{ propertyId: seen.id, value: optionId(seen, 'Offen') }] },
+      correlationId,
+    });
+    expect(await storedOf(row.document.id, seen.id)).toMatchObject({
+      textValue: optionId(seen, 'Offen'),
+    });
+  });
+
+  it('refuses a multi-value update as a whole when one value is wrong', async () => {
+    const { collectionId, seen, note, optionId } = await setupWatchlist();
+    const row = await rows.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: { title: 'Alien', values: [{ propertyId: 'Notiz', value: 'vorher' }] },
+      correlationId,
+    });
+
+    expect(
+      await codeOf(
+        rows.updateValues({
+          rowId: row.document.id,
+          userId: ownerId,
+          request: {
+            values: [
+              { propertyId: 'Notiz', value: 'nachher' },
+              { propertyId: 'Sehstatus', value: 'Gesehn' },
+            ],
+          },
+          correlationId,
+        }),
+      ),
+    ).toBe('database_option_unknown');
+    expect(await storedOf(row.document.id, note.id)).toMatchObject({ textValue: 'vorher' });
+    expect(await storedOf(row.document.id, seen.id)).toBeNull();
+
+    // An option id of another column is just as unknown here.
+    const other = await setupWatchlist();
+    expect(
+      await codeOf(
+        rows.updateValues({
+          rowId: row.document.id,
+          userId: ownerId,
+          request: {
+            values: [{ propertyId: seen.id, value: other.optionId(other.seen, 'Gesehen') }],
+          },
+          correlationId,
+        }),
+      ),
+    ).toBe('database_option_unknown');
+    expect(optionId(seen, 'Gesehen')).not.toBe(other.optionId(other.seen, 'Gesehen'));
+  });
+
+  it('creates no row when a value of it is refused', async () => {
+    const { collectionId } = await setupWatchlist();
+    expect(
+      await codeOf(
+        rows.create({
+          collectionDocumentId: collectionId,
+          userId: ownerId,
+          request: { title: 'Halb', values: [{ propertyId: 'Sehstatus', value: 'Später' }] },
+          correlationId,
+        }),
+      ),
+    ).toBe('database_option_unknown');
+    expect(
+      await codeOf(
+        rows.create({
+          collectionDocumentId: collectionId,
+          userId: ownerId,
+          request: { title: 'Halb', values: [{ propertyId: 'Status', value: 'Offen' }] },
+          correlationId,
+        }),
+      ),
+    ).toBe('database_property_unknown');
+    expect(await prisma.document.count({ where: { parentId: collectionId } })).toBe(0);
+  });
+
+  it('refuses a label two options share once case is ignored', async () => {
+    const { collectionId, seen } = await setupWatchlist();
+    await properties.createOption({
+      propertyId: seen.id,
+      userId: ownerId,
+      request: { label: 'offen', color: 'yellow' },
+      correlationId,
+    });
+    expect(
+      await codeOf(
+        rows.create({
+          collectionDocumentId: collectionId,
+          userId: ownerId,
+          request: { title: 'Zwei', values: [{ propertyId: 'Sehstatus', value: 'Offen' }] },
+          correlationId,
+        }),
+      ),
+    ).toBe('database_option_ambiguous');
+  });
+
+  it('follows a renamed option and clears the cells of a deleted one', async () => {
+    const { collectionId, seen, genre, optionId } = await setupWatchlist();
+    const action = optionId(genre, 'Action');
+    const row = await rows.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: {
+        title: 'Heat',
+        values: [
+          { propertyId: 'Sehstatus', value: 'Offen' },
+          { propertyId: 'Genre', value: ['Action', 'Science Fiction'] },
+        ],
+      },
+      correlationId,
+    });
+    await properties.updateOption({
+      optionId: optionId(seen, 'Offen'),
+      userId: ownerId,
+      request: { label: 'Noch nicht' },
+      correlationId,
+    });
+    expect(
+      await codeOf(
+        rows.updateValues({
+          rowId: row.document.id,
+          userId: ownerId,
+          request: { values: [{ propertyId: 'Sehstatus', value: 'Offen' }] },
+          correlationId,
+        }),
+      ),
+    ).toBe('database_option_unknown');
+    const renamed = await rows.updateValues({
+      rowId: row.document.id,
+      userId: ownerId,
+      request: { values: [{ propertyId: 'Sehstatus', value: 'noch  nicht' }] },
+      correlationId,
+    });
+    expect(renamed.options?.find((option) => option.propertyId === seen.id)?.label).toBe(
+      'Noch nicht',
+    );
+
+    await properties.deleteOption({ optionId: action, userId: ownerId, correlationId });
+    await properties.deleteOption({
+      optionId: optionId(seen, 'Offen'),
+      userId: ownerId,
+      correlationId,
+    });
+    expect(await storedOf(row.document.id, genre.id)).toMatchObject({
+      jsonValue: [optionId(genre, 'Science Fiction')],
+    });
+    expect(await storedOf(row.document.id, seen.id)).toMatchObject({ textValue: null });
+  });
+
+  it('clears a choice with an empty value and writes a batch all or nothing', async () => {
+    const { collectionId, seen, optionId } = await setupWatchlist();
+    const [first, second] = await Promise.all(
+      ['Eins', 'Zwei'].map((title) =>
+        rows.create({
+          collectionDocumentId: collectionId,
+          userId: ownerId,
+          request: { title, values: [{ propertyId: 'Sehstatus', value: 'Offen' }] },
+          correlationId,
+        }),
+      ),
+    );
+    if (first === undefined || second === undefined) throw new Error('rows missing');
+    const rowIds = [first.document.id, second.document.id];
+
+    expect(
+      await codeOf(
+        rows.updateMany({
+          collectionDocumentId: collectionId,
+          userId: ownerId,
+          request: {
+            rowIds,
+            values: [
+              { propertyId: 'Notiz', value: 'x' },
+              { propertyId: 'Genre', value: ['Komödie'] },
+            ],
+          },
+          correlationId,
+        }),
+      ),
+    ).toBe('database_option_unknown');
+    expect(
+      await prisma.documentPropertyValue.count({
+        where: { documentId: { in: rowIds }, property: { name: 'Notiz' } },
+      }),
+    ).toBe(0);
+
+    const updated = await rows.updateMany({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: { rowIds, values: [{ propertyId: 'Sehstatus', value: 'Gesehen' }] },
+      correlationId,
+    });
+    expect(
+      updated.rows.map((row) => row.values.find((entry) => entry.propertyId === seen.id)?.value),
+    ).toEqual([optionId(seen, 'Gesehen'), optionId(seen, 'Gesehen')]);
+
+    const cleared = await rows.updateValues({
+      rowId: first.document.id,
+      userId: ownerId,
+      request: { values: [{ propertyId: 'Sehstatus', value: '' }] },
+      correlationId,
+    });
+    expect(cleared.values.find((entry) => entry.propertyId === seen.id)?.value).toBeNull();
+  });
+});

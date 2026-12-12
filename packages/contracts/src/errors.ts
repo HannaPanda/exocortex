@@ -51,6 +51,21 @@ export const API_ERROR_CODES = [
   'database_unique_id_read_only',
   'database_rows_not_found',
   /**
+   * A write or a query named a column (by id or name) that this database
+   * does not have, or a name that fits several of its columns (issue #383).
+   * `details` is `DatabasePropertyErrorDetails`: what was asked for and the
+   * columns to choose from.
+   */
+  'database_property_unknown',
+  'database_property_ambiguous',
+  /**
+   * A SELECT or MULTI_SELECT value that is neither an option id of its column
+   * nor exactly one option's label, or a label several options share (issue
+   * #383). `details` is `DatabaseOptionErrorDetails`, with the options.
+   */
+  'database_option_unknown',
+  'database_option_ambiguous',
+  /**
    * An AI instruction that cannot be stored on this column (issue #237):
    * `details.reason` is one of `AI_FILL_CONFIG_PROBLEMS`.
    */
@@ -430,6 +445,10 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   database_unique_id_taken: 409,
   database_unique_id_read_only: 422,
   database_rows_not_found: 404,
+  database_property_unknown: 422,
+  database_property_ambiguous: 422,
+  database_option_unknown: 422,
+  database_option_ambiguous: 422,
   database_property_ai_invalid: 422,
   ai_fill_not_configured: 409,
   ai_fill_unavailable: 503,

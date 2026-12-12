@@ -29,6 +29,7 @@ export * from './database-formula';
 export * from './database-relations';
 export * from './database-reminders';
 export * from './database-row-batch';
+export * from './database-value-resolution';
 export * from './database-view-scrub';
 export * from './database-views';
 export * from './document-address';

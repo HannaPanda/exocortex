@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { databasePropertyAiSchema } from './database-ai-fill';
+import { databaseNameOrIdSchema } from './database-value-resolution';
 import { documentSummarySchema } from './documents';
 import { documentTitleSchema, idSchema, isoDateTimeSchema, paginationSchema } from './primitives';
 
@@ -434,6 +435,29 @@ export const databaseSortSchema = z.object({
 });
 export type DatabaseSort = z.infer<typeof databaseSortSchema>;
 
+/**
+ * A condition as a query request names it (issue #383): the column by id or
+ * name, a SELECT or MULTI_SELECT value by option id or label. Resolved to ids
+ * before the query is compiled; a saved view always stores the ids.
+ */
+export const databaseQueryFilterConditionSchema = databaseFilterConditionSchema.extend({
+  propertyId: databaseNameOrIdSchema,
+});
+
+export const databaseQueryFilterGroupSchema: z.ZodType<DatabaseFilterGroup> = z.lazy(() =>
+  z.object({
+    combinator: z.enum(['and', 'or']),
+    conditions: z
+      .array(z.union([databaseQueryFilterConditionSchema, databaseQueryFilterGroupSchema]))
+      .max(20),
+  }),
+);
+
+/** A sort as a query request names it: a column id or name, or "title" (issue #383). */
+export const databaseQuerySortSchema = databaseSortSchema.extend({
+  propertyId: databaseNameOrIdSchema,
+});
+
 // ---------------------------------------------------------------------------
 // Views
 // ---------------------------------------------------------------------------
@@ -648,6 +672,41 @@ export const databaseRowPropertyValueSchema = z.object({
 export type DatabaseRowPropertyValue = z.infer<typeof databaseRowPropertyValueSchema>;
 
 /**
+ * A value as a write names it (issue #383): the column by its id or by its
+ * name, and a SELECT or MULTI_SELECT value by option id or label. The server
+ * resolves both to ids before anything is stored and refuses what it cannot
+ * resolve to exactly one; the answer carries the ids.
+ */
+export const databaseRowValueWriteSchema = databaseRowPropertyValueSchema.extend({
+  propertyId: databaseNameOrIdSchema,
+});
+
+/**
+ * The values of a write, as the list `[{ propertyId, value }]` every client
+ * has always sent, or as an object from column (id or name) to value:
+ * `{ "Status": "Erledigt", "Genre": ["Action"] }`. Both arrive as the list.
+ */
+export function databaseRowValuesWriteSchema(min: 0 | 1) {
+  return z
+    .union([
+      z.array(databaseRowValueWriteSchema),
+      z.record(z.string(), databaseRowPropertyValueSchema.shape.value),
+    ])
+    .transform((values): DatabaseRowPropertyValue[] =>
+      Array.isArray(values)
+        ? values
+        : Object.entries(values).map(([propertyId, value]) => ({
+            propertyId: propertyId.trim(),
+            value,
+          })),
+    )
+    .refine((values) => values.length >= min, { message: 'At least one value is required' })
+    .refine((values) => values.every((entry) => entry.propertyId.length > 0), {
+      message: 'A column name may not be empty',
+    });
+}
+
+/**
  * What a FILES cell shows about one of its files (issue #245): the value
  * itself is a list of attachment ids, which no person and no model can read.
  * An id the list does not answer for is a file that is gone.
@@ -709,6 +768,14 @@ export const databaseRowAiCellSchema = z.object({
 });
 export type DatabaseRowAiCell = z.infer<typeof databaseRowAiCellSchema>;
 
+/** One option a row's choice value names, readable (issue #383). */
+export const databaseRowOptionSchema = z.object({
+  id: idSchema,
+  propertyId: idSchema,
+  label: z.string(),
+});
+export type DatabaseRowOption = z.infer<typeof databaseRowOptionSchema>;
+
 export const databaseRowSchema = z.object({
   document: documentSummarySchema,
   values: z.array(databaseRowPropertyValueSchema),
@@ -724,6 +791,13 @@ export const databaseRowSchema = z.object({
   people: z.array(databaseRowPersonSchema).optional(),
   /** AI fill marks of this row's cells (issue #237). Absent when there are none. */
   aiCells: z.array(databaseRowAiCellSchema).optional(),
+  /**
+   * The options the row's SELECT and MULTI_SELECT values name, with their
+   * labels (issue #383): `values` keeps the ids a write needs, this says what
+   * they read as. Absent where a database has no choice column; a value
+   * without an entry here names no option of its column.
+   */
+  options: z.array(databaseRowOptionSchema).optional(),
 });
 export type DatabaseRow = z.infer<typeof databaseRowSchema>;
 
@@ -758,8 +832,8 @@ export const queryDatabaseRowsRequestSchema = z.object({
    * could replace a saved filter by naming the view would be able to read rows
    * the view was set up to hide.
    */
-  filters: databaseFilterGroupSchema.optional(),
-  sorts: z.array(databaseSortSchema).optional(),
+  filters: databaseQueryFilterGroupSchema.optional(),
+  sorts: z.array(databaseQuerySortSchema).optional(),
   ...paginationSchema.shape,
 });
 export type QueryDatabaseRowsRequest = z.infer<typeof queryDatabaseRowsRequestSchema>;
@@ -772,11 +846,11 @@ export type QueryDatabaseRowsResponse = z.infer<typeof queryDatabaseRowsResponse
 
 export const createDatabaseRowRequestSchema = z.object({
   title: documentTitleSchema.default('Unbenannt'),
-  values: z.array(databaseRowPropertyValueSchema).default([]),
+  values: databaseRowValuesWriteSchema(0).default([]),
 });
 export type CreateDatabaseRowRequest = z.infer<typeof createDatabaseRowRequestSchema>;
 
 export const updateDatabaseRowValuesRequestSchema = z.object({
-  values: z.array(databaseRowPropertyValueSchema).min(1),
+  values: databaseRowValuesWriteSchema(1),
 });
 export type UpdateDatabaseRowValuesRequest = z.infer<typeof updateDatabaseRowValuesRequestSchema>;
