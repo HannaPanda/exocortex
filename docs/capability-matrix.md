@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-361 routes are reachable from at least one client; 218 from all three.
+363 routes are reachable from at least one client; 219 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -130,6 +130,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/me/connections` | ✓ | · | · | — |
 | `GET /api/me/favorites` | ✓ | ✓ | ✓ | `exo_favorites` |
 | `GET /api/me/knowledge-map-appearance` | ✓ | ✓ | ✓ | `exo_knowledge_map_appearance` |
+| `GET /api/me/messages/recipients` | ✓ | ✓ | ✓ | `exo_member_message_recipients` |
 | `GET /api/me/notification-preferences` | ✓ | ✓ | ✓ | `exo_notification_preferences` |
 | `GET /api/me/outgoing-shares` | ✓ | ✓ | ✓ | `exo_share_mine` |
 | `GET /api/me/preferences` | ✓ | ✓ | ✓ | `exo_me_preferences` |
@@ -318,6 +319,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/me/calendars/test` | ✓ | · | ✓ | `exo_calendar_account_test` |
 | `POST /api/me/favorites/:x` | ✓ | ✓ | ✓ | `exo_favorite_add` |
 | `POST /api/me/favorites/:x/reorder` | ✓ | ✓ | ✓ | `exo_favorite_reorder` |
+| `POST /api/me/messages` | ✓ | · | ✓ | `exo_member_message_send` |
 | `POST /api/me/push/devices` | ✓ | · | · | — |
 | `POST /api/me/push/send` | ✓ | ✓ | ✓ | `exo_push_send` |
 | `POST /api/memory/facts/:x/promote` | ✓ | ✓ | ✓ | `exo_memory_fact_promote` |
@@ -388,7 +390,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-86 of them. Each is covered by a documented exemption; the reasons
+87 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -461,6 +463,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/me/api-tokens`
 - `POST /api/me/calendars` (reachable from MCP)
 - `POST /api/me/calendars/test` (reachable from MCP)
+- `POST /api/me/messages` (reachable from MCP)
 - `POST /api/me/push/devices`
 - `POST /api/workflow-runs/:x/cancel` (reachable from MCP)
 - `POST /api/workflows/:x/activation`
@@ -510,6 +513,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_eval_run_delete` — mcp: An eval measures the built-in AI (issue #146, ADR-074). A run that could delete the measurement of itself would be grading or funding itself; the API refuses every eval write from a run's service token for the same reason.
 - `exo_eval_run_start` — mcp: An eval measures the built-in AI (issue #146, ADR-074). A run that could start paid runs of itself would be grading or funding itself; the API refuses every eval write from a run's service token for the same reason.
 - `exo_eval_suite_import` — mcp: An eval measures the built-in AI (issue #146, ADR-074). A run that could replace the cases it is measured by would be grading or funding itself; the API refuses every eval write from a run's service token for the same reason.
+- `exo_member_message_send` — mcp: A message to another member (issue #394, ADR-117) lands on somebody else's phone and cannot be taken back. The built-in AI reads pages other people wrote, and ADR-030 locks its writes only after it read fenced foreign text, not after a shared page somebody else wrote; one sentence on such a page could make it write to a third person without the person chatting ever seeing the words. A person sends from the browser, an agent with the person's own token over MCP; the built-in AI can list who may be written to and draft the words.
 - `exo_page_delete` — mcp: The one operation no snapshot brings back. The built-in AI's loop has no confirmation gate -- it is governed by `ai.mutatingToolsEnabled`, one decision for every write there is -- so this stays with the surfaces that ask twice (`packages/mcp-tools/src/confirm.ts`).
 - `exo_search_answer` — mcp: The search area's short AI answer (issue #298) asks a model to read passages and answer. A run of the built-in AI is that model already: it reads the same passages through exo_context_compile, and a second model call would pay twice for the same reading.
 - `exo_tool_execute` — mcp: The spike's single dispatcher (issue #256), kept callable but unlisted for ChatGPT connectors that cached their tool list before issue #265; it is `exo_tool_write` under its old name, with the same checks. Same reason as the pair: nothing to reach indirectly on any other surface.

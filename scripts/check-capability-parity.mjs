@@ -80,6 +80,11 @@ const SURFACE_EXEMPT = [
       "A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.",
   },
   {
+    tool: 'exo_member_message_send',
+    reason:
+      "A message to another member (issue #394, ADR-117) lands on somebody else's phone and cannot be taken back. The built-in AI reads pages other people wrote, and ADR-030 locks its writes only after it read fenced foreign text, not after a shared page somebody else wrote; one sentence on such a page could make it write to a third person without the person chatting ever seeing the words. A person sends from the browser, an agent with the person's own token over MCP; the built-in AI can list who may be written to and draft the words.",
+  },
+  {
     tool: 'exo_search_answer',
     reason:
       "The search area's short AI answer (issue #298) asks a model to read passages and answer. A run of the built-in AI is that model already: it reads the same passages through exo_context_compile, and a second model call would pay twice for the same reading.",

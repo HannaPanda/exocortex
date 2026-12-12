@@ -27,6 +27,7 @@ import { INBOX_TOOLS } from './tools/inbox.js';
 import { INVITATION_TOOLS } from './tools/invitations.js';
 import { LARGE_UPLOAD_TOOLS } from './tools/large-uploads.js';
 import { LINK_TOOLS } from './tools/links.js';
+import { MEMBER_MESSAGE_TOOLS } from './tools/member-messages.js';
 import { MEMORY_TOOLS } from './tools/memory.js';
 import { MEMORY_FACT_TOOLS } from './tools/memory-facts.js';
 import { NOTIFICATION_TOOLS } from './tools/notifications.js';
@@ -118,6 +119,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...AGENT_SESSION_TOOLS,
   ...AUTOMATION_TOOLS,
   ...PUSH_TOOLS,
+  ...MEMBER_MESSAGE_TOOLS,
   ...NOTIFICATION_TOOLS,
   ...CALENDAR_ACCOUNT_TOOLS,
   ...PREFERENCE_TOOLS,
