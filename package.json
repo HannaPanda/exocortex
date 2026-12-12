@@ -48,7 +48,7 @@
     "@babel/preset-typescript": "7.29.7",
     "@next/eslint-plugin-next": "16.4.6",
     "@types/node": "24.10.4",
-    "@vitest/coverage-v8": "5.0.0",
+    "@vitest/coverage-v8": "5.0.5",
     "emojibase-data": "17.0.0",
     "eslint": "9.39.5",
     "eslint-plugin-oxlint": "1.83.0",
@@ -60,6 +60,6 @@
     "tsx": "4.23.13",
     "turbo": "2.10.13",
     "typescript": "7.0.2",
-    "vitest": "5.0.0"
+    "vitest": "5.0.5"
   }
 }

@@ -9,6 +9,6 @@
   },
   "dependencies": {
     "selenium-webdriver": "4.51.0",
-    "ws": "8.21.3"
+    "ws": "8.23.2"
   }
 }

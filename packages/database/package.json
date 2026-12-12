@@ -30,18 +30,18 @@
   "dependencies": {
     "@exocortex/config": "workspace:*",
     "@exocortex/logger": "workspace:*",
-    "@prisma/adapter-pg": "7.10.0",
-    "@prisma/client": "7.10.0",
-    "@prisma/client-runtime-utils": "7.10.0",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@prisma/client-runtime-utils": "7.10.1",
     "@exocortex/contracts": "workspace:*",
     "@exocortex/editor": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "24.10.4",
     "dotenv": "17.4.2",
-    "prisma": "7.10.0",
+    "prisma": "7.10.1",
     "tsx": "4.23.13",
     "typescript": "7.0.2",
-    "vitest": "5.0.0"
+    "vitest": "5.0.5"
   }
 }

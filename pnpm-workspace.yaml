@@ -38,5 +38,5 @@ minimumReleaseAgeExclude:
 #                     (^1.9.10), which lets an old resolution survive in the
 #                     lockfile while @tiptap/pm asks for the current one.
 overrides:
-  fastify: 5.12.4
+  fastify: 5.12.8
   prosemirror-view: 1.42.3

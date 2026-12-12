@@ -18,12 +18,12 @@
   },
   "dependencies": {
     "@exocortex/logger": "workspace:*",
-    "fast-xml-parser": "5.11.1",
+    "fast-xml-parser": "5.12.1",
     "ical.js": "2.2.1"
   },
   "devDependencies": {
     "@types/node": "24.10.4",
     "typescript": "7.0.2",
-    "vitest": "5.0.0"
+    "vitest": "5.0.5"
   }
 }

@@ -21,13 +21,13 @@
     "@exocortex/contracts": "workspace:*",
     "@exocortex/i18n": "workspace:*",
     "@exocortex/logger": "workspace:*",
-    "nodemailer": "10.0.10"
+    "nodemailer": "10.1.7"
   },
   "devDependencies": {
     "@types/node": "24.10.4",
     "@types/nodemailer": "8.0.1",
     "tsx": "4.23.13",
     "typescript": "7.0.2",
-    "vitest": "5.0.0"
+    "vitest": "5.0.5"
   }
 }
