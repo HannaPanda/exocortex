@@ -454,7 +454,18 @@ the middle of writing pages, so there is no flag around this, and a database
 that cannot be asked counts as a refusal, not as "nothing running". The third
 check exists because a run can start while the build is going; if it trips,
 the migrations have run and the old code is still serving, which is the state
-every deploy passes through anyway.
+every deploy passes through anyway. The check hands psql the database password
+in its environment rather than in the connection string on its command line,
+where `ps` would show it.
+
+Right after the first of those checks, the script warns (and does not refuse)
+when the password in `DATABASE_URL` is still the one `.env.example` ships. The
+two are compared, never printed. Rotating it: `ALTER ROLE` with the new
+password through `docker exec -i exocortex-postgres psql` (stdin, not an
+argument), then `DATABASE_URL` and `POSTGRES_PASSWORD` in `.env`, then a
+restart of the four units. `POSTGRES_PASSWORD` only matters when the volume is
+initialised; the backups reach the database through the container's local
+socket and need no password.
 
 7. **Where we are.** Refuses when `origin/master` has commits this checkout does
    not; warns when HEAD is unpushed. No `git pull` — development and deployment

@@ -81,11 +81,37 @@ HEALTH_URL="http://127.0.0.1:3211/health/ready"
 # because a run can start while the build is going.
 DATABASE_URL_PSQL="$(grep -m1 '^DATABASE_URL=' "$ROOT_DIR/.env" 2>/dev/null | cut -d= -f2- || true)"
 DATABASE_URL_PSQL="${DATABASE_URL_PSQL%%\?*}" # libpq refuses Prisma's ?schema=
+# The password travels to psql in its environment, never on its command line,
+# where `ps` shows it to every local user for as long as the query runs.
+DATABASE_PASSWORD_PSQL=""
+if [[ "$DATABASE_URL_PSQL" =~ ^([a-z]+://[^:/@]+):([^@]*)@(.*)$ ]]; then
+  DATABASE_PASSWORD_PSQL="${BASH_REMATCH[2]}"
+  DATABASE_URL_PSQL="${BASH_REMATCH[1]}@${BASH_REMATCH[3]}"
+  if [[ "$DATABASE_PASSWORD_PSQL" == *%* ]]; then # percent-encoded in the URL
+    DATABASE_PASSWORD_PSQL="$(printf '%b' "${DATABASE_PASSWORD_PSQL//%/\\x}")"
+  fi
+fi
+
+# The example password is public, in .env.example. A warning and not a
+# refusal: the database listens on loopback only, and a deploy blocked by a
+# credential would stop the fix for it as well. Compared, never printed.
+example_database_password() {
+  local url
+  url="$(grep -m1 '^DATABASE_URL=' "$ROOT_DIR/.env.example" 2>/dev/null | cut -d= -f2- || true)"
+  [[ "$url" =~ ^[a-z]+://[^:/@]+:([^@]*)@ ]] && printf '%s' "${BASH_REMATCH[1]}"
+}
+warn_on_example_database_password() {
+  if [ -n "$DATABASE_PASSWORD_PSQL" ] && [ "$DATABASE_PASSWORD_PSQL" = "$(example_database_password || true)" ]; then
+    warn "The database still uses the example password from .env.example."
+    info "Rotate it: ALTER ROLE with a new password, then DATABASE_URL and POSTGRES_PASSWORD in .env, then restart the four units."
+  fi
+}
+
 refuse_while_ai_runs_active() {
   local runs
   [ -n "$DATABASE_URL_PSQL" ] || fail "No DATABASE_URL in .env — cannot check for active AI runs" \
     "The deploy refuses rather than guess that nothing is running."
-  runs=$(psql "$DATABASE_URL_PSQL" -XAtq -v ON_ERROR_STOP=1 -F ' | ' -c "
+  runs=$(PGPASSWORD="$DATABASE_PASSWORD_PSQL" psql "$DATABASE_URL_PSQL" -XAtq -v ON_ERROR_STOP=1 -F ' | ' -c "
     SELECT id, status, model, to_char(\"createdAt\" AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS') || ' UTC'
       FROM ai_run
      WHERE (status = 'RUNNING'
@@ -106,6 +132,7 @@ printf '%beXocortex deploy%b — started %s\n' "$BOLD" "$NC" "$(date -u +%Y-%m-%
 
 step "Step 0 — active AI runs"
 refuse_while_ai_runs_active "nothing was built and nothing was touched"
+warn_on_example_database_password
 
 # --- 1. Where we are ---------------------------------------------------------
 step "Step 1 — the commit being rolled out"
