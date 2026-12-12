@@ -173,7 +173,7 @@ describe('resolveRunAutonomy', () => {
   ])('grants nothing under %s and keeps the mode', (_label, override) => {
     const resolved = resolveRunAutonomy({ ...base, ...override });
     expect(resolved.pageIds).toEqual([]);
-    expect(resolved.writeMode).toBe(override.writeMode ?? base.writeMode);
+    expect(resolved.writeMode).toBe('writeMode' in override ? override.writeMode : base.writeMode);
   });
 
   it('names what blocks a grant', () => {
