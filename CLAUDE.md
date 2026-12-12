@@ -1185,6 +1185,16 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   (`claimedAt`) before anything is created and a later run adopts what the
   importer made since the claim instead of creating it twice, and the start
   is refused with `storage_limit_reached` when the chosen files do not fit.
+- ADR-116: a choice is named by id or label and stored as an id. A row write
+  and a query request take a column by id or name and a SELECT/MULTI_SELECT
+  value by option id or label (`values` also as an object); an exact id wins,
+  otherwise the normalized name must match exactly one candidate, and anything
+  else is refused with the candidates (`database_property_*`,
+  `database_option_*`), never guessed, never a new option. Every value is
+  resolved before the transaction and before a new row exists, so a refusal
+  changes nothing. Answers keep ids and add the row's `options` with labels;
+  deleting an option clears the cells that chose it;
+  `pnpm db:repair-choice-values` repairs old label cells, dry run by default.
   Full list: `docs/adr/`.
 
 ## How to extend the system

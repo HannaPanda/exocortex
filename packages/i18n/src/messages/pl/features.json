@@ -666,7 +666,7 @@
     "details": {
       "p1": "Tworzysz nową stronę i wybierasz „Baza danych”. Strona wyświetla wtedy tabelę zamiast ciągłego tekstu, a każdy wiersz jest kolejną stroną podrzędną. Po kliknięciu wiersza otwiera się strona z edytorem, komentarzami, historią i wszystkimi innymi elementami.",
       "p2": "Na tym polega różnica w stosunku do tabeli w dokumencie tekstowym: wiersz „Umowa Nowak” może zawierać tekst umowy, odsyłać do encji Nowak, zawierać podstrony z korespondencją i być linkowany z dowolnej innej strony. Lista zadań, lista lektur, rejestr wydatków, baza kontaktów: wszystko działa według tej samej zasady.",
-      "p3": "Ponieważ wiersze to strony, dotyczy ich wszystko, co dotyczy stron: wyszukiwanie, uprawnienia, kosz, migawki, automatyzacje. A ponieważ agenci korzystają z tych samych narzędzi, agent może tworzyć i modyfikować wiersze bez potrzeby stosowania odrębnego sposobu dostępu do danych."
+      "p3": "Ponieważ wiersze to strony, dotyczy ich wszystko to, co stron: wyszukiwanie, uprawnienia, kosz, migawki, automatyzacje. A ponieważ agenci korzystają z tych samych narzędzi, agent może tworzyć i modyfikować wiersze bez potrzeby osobnej ścieżki dostępu do danych. Kolumny i wartości wyboru podaje po nazwie, na przykład Status: Gotowe; eXocortex jednoznacznie je dopasowuje i odrzuca to, co nie pasuje jednoznacznie, zamiast zapisywać wartość, której tabela nie potrafi wyświetlić."
     },
     "where": "Utwórz nową stronę i wybierz opcję utworzenia jako baza danych."
   },

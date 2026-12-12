@@ -666,7 +666,7 @@
     "details": {
       "p1": "Crei una nuova pagina e scegli «Database». La pagina mostra quindi una tabella invece del testo continuo, e ogni riga al suo interno è a sua volta una pagina subordinata. Se fai clic su un record, si apre una pagina con editor, commenti, cronologia e tutto il resto.",
       "p2": "È questa la differenza rispetto a una tabella in un documento di testo: un record «Contratto Rossi» può contenere il testo del contratto, rimandare all’entità Rossi, contenere a sua volta sottopagine per la corrispondenza ed essere collegato da qualsiasi altra pagina. Un elenco di attività, una lista di lettura, un registro delle spese, una rubrica: si basano tutti sullo stesso principio.",
-      "p3": "Poiché i record sono pagine, a essi si applica tutto ciò che vale per le pagine: ricerca, permessi, cestino, snapshot, automazioni. E poiché gli agenti dispongono degli stessi strumenti, un agente può creare e modificare record senza bisogno di un secondo punto di accesso ai dati."
+      "p3": "Poiché le righe sono pagine, a esse si applica tutto ciò che vale per le pagine: ricerca, permessi, cestino, snapshot, automazioni. E dato che gli agenti dispongono degli stessi strumenti, un agente può creare e modificare righe senza bisogno di un secondo percorso di accesso ai dati. Colonne e valori selezionabili vengono indicati per nome, ad esempio Stato: Completato; eXocortex li associa in modo univoco e rifiuta ciò che non corrisponde chiaramente, invece di salvare un valore che la tabella non può mostrare."
     },
     "where": "Crea una nuova pagina e seleziona l’opzione per crearla come database."
   },

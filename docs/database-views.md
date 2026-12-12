@@ -971,6 +971,33 @@ The value is an ordinary stored value, never a formula (ADR-041).
   The palette offers "fill column" and, with a selection, "fill selection"
   (`row-selection-commands.tsx`).
 
+## Naming columns and choices (issue #383)
+
+A row write and a query request may name a column by its id or its name and a
+SELECT or MULTI_SELECT value by option id or label
+([ADR-116](adr/ADR-116-a-choice-is-named-by-id-or-label-and-stored-as-an-id.md)).
+`apps/api/src/databases/value-resolution.ts` resolves them before anything is
+stored or compiled, with the one rule in
+`packages/contracts/src/database-value-resolution.ts`: exact id first, then a
+name that matches exactly one candidate after normalizing case and whitespace;
+anything else is refused with the candidates (`database_property_unknown`,
+`database_property_ambiguous`, `database_option_unknown`,
+`database_option_ambiguous`). `values` may also be an object,
+`{ "Status": "Erledigt", "Genre": ["Action"] }`.
+
+Compatibility: the stored model is unchanged and every id-based client keeps
+working, because an id always wins. Answers keep the ids in `values`; a row
+additionally carries `options` (id, column, label) for the options its choice
+values name, which a client may ignore. A saved view keeps storing ids, so
+renaming a column or an option never breaks one. Deleting an option clears the
+cells that chose it.
+
+Before this, a label written into a choice cell was stored as text and shown
+as an empty cell. `pnpm db:repair-choice-values` finds such cells (dry run by
+default, counts only), and `--apply` turns the ones that read as exactly one
+option's label into its id; `--workspace` and `--exclude-workspace` narrow it,
+`--list` names the cells by id. Nothing it cannot resolve is changed.
+
 ## Known limitations (deliberate, not bugs)
 
 - **Sorts sent alongside a `viewId` are ignored.** When a request to

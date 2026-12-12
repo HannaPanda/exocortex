@@ -666,7 +666,7 @@
     "details": {
       "p1": "Tu crées une nouvelle page et choisis « Base de données ». La page affiche alors un tableau au lieu de texte continu, et chaque ligne qu’il contient est à son tour une page rattachée dessous. En cliquant sur une ligne, une page s’ouvre avec l’éditeur, les commentaires, l’historique et tout le reste.",
       "p2": "C’est la différence avec un simple tableau dans un document texte : une ligne « Contrat Martin » peut contenir le texte du contrat, faire référence à l’entité Martin, porter elle-même des sous-pages pour la correspondance et être liée depuis n’importe quelle autre page. Une liste de tâches, une pile de lecture, un livre de comptes, un carnet d’adresses : tout repose sur le même principe.",
-      "p3": "Puisque les lignes sont des pages, tout ce qui s’applique aux pages s’applique à elles : recherche, droits, corbeille, instantanés, automatisations. Et comme les agents disposent des mêmes outils, un agent peut créer et modifier des lignes sans qu’il faille un second accès aux données pour cela."
+      "p3": "Comme les lignes sont des pages, tout ce qui s’applique aux pages s’applique aussi à elles : recherche, autorisations, corbeille, instantanés, automatisations. Et comme les agents disposent des mêmes outils, un agent peut créer et modifier des lignes sans avoir besoin d’un second moyen d’accès aux données. Il désigne alors les colonnes et les valeurs de sélection par leur nom, par exemple Statut : Terminé ; eXocortex les associe de manière univoque et refuse tout ce qui ne correspond pas clairement, au lieu d’enregistrer une valeur que le tableau ne peut pas afficher."
     },
     "where": "Créer une nouvelle page et choisir de la créer comme base de données."
   },

@@ -564,6 +564,20 @@ answer says so instead of offering an embed. Removing or reordering is
 not hold yet only when the file hangs on that row. `exo_database_row_get` and
 `exo_database_query` name a cell's files with their file names.
 
+Columns and choices are named rather than looked up (issue #383,
+[ADR-116](adr/ADR-116-a-choice-is-named-by-id-or-label-and-stored-as-an-id.md)):
+`exo_database_row_create`, `exo_database_row_update` and
+`exo_database_rows_update` take a column by id or name and a SELECT or
+MULTI_SELECT value by option id or label, also as an object
+(`{ "Sehstatus": "Gesehen", "Genre": ["Science Fiction", "Action"] }`), and
+`exo_database_query` takes the same in `filters` and `sorts`. Case and
+whitespace do not count; a name that fits several is refused with the
+candidates, an unknown one with everything there is, and a refusal changes
+nothing. An option is never created by writing it. The answers keep the ids in
+`data` and add the labels in each row's `options`; the text names columns and
+labels, and the write tools list the cells as stored, so an agent needs
+neither a table of ids in its instructions nor a read-back.
+
 A PERSON column works the same way round (issue #314): its value is a list of
 user ids, written with `exo_database_row_update`, and the ids come from
 `exo_workspace_members`. Only a member can be added (`database_person_not_member`);

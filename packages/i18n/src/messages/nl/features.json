@@ -666,7 +666,7 @@
     "details": {
       "p1": "Je maakt een nieuwe pagina aan en kiest \"Database\". De pagina toont dan een tabel in plaats van lopende tekst, en elke rij daarin is weer een pagina die eronder hangt. Klik je op een rij, dan opent een pagina met editor, reacties, geschiedenis en al het andere.",
       "p2": "Dat is het verschil met een tabel in een tekstdocument: een rij \"Contract Meier\" kan de contracttekst bevatten, verwijzen naar de entiteit Meier, zelf subpagina’s voor de correspondentie dragen en vanuit elke andere pagina worden gelinkt. Een takenlijst, een leesstapel, een kasboek, een contactenlijst: allemaal hetzelfde principe.",
-      "p3": "Omdat rijen pagina’s zijn, geldt voor hen alles wat voor pagina’s geldt: zoekfunctie, rechten, prullenbak, snapshots, automatiseringen. En omdat agenten dezelfde tools hebben, kan een agent rijen aanmaken en wijzigen, zonder dat daar een tweede toegangsweg tot de gegevens voor nodig is."
+      "p3": "Omdat rijen pagina’s zijn, geldt voor hen alles wat voor pagina’s geldt: zoeken, rechten, prullenbak, momentopnamen, automatiseringen. En omdat agents dezelfde tools hebben, kan een agent rijen aanmaken en wijzigen zonder dat er een tweede toegangsweg tot de gegevens nodig is. Kolommen en keuzewaarden noemt hij gewoon bij hun naam, zoals Status: Afgerond; eXocortex wijst ze eenduidig toe en wijst af wat niet eenduidig past, in plaats van een waarde op te slaan die de tabel niet kan tonen."
     },
     "where": "Nieuwe pagina aanmaken en kiezen voor aanmaken als database."
   },

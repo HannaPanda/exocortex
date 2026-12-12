@@ -666,7 +666,7 @@
     "details": {
       "p1": "Du legst eine neue Seite an und wählst \"Datenbank\". Die Seite zeigt dann eine Tabelle statt Fließtext, und jede Zeile darin ist wieder eine Seite, die unter ihr hängt. Klickst du eine Zeile an, öffnet sich eine Seite mit Editor, Kommentaren, Verlauf und allem anderen.",
       "p2": "Das ist der Unterschied zu einer Tabelle in einem Textdokument: eine Zeile \"Vertrag Meier\" kann den Vertragstext enthalten, auf die Entität Meier verweisen, selbst Unterseiten für die Korrespondenz tragen und aus jeder anderen Seite heraus verlinkt werden. Eine Aufgabenliste, ein Lesestapel, ein Ausgabenbuch, eine Kontaktliste: alles dasselbe Prinzip.",
-      "p3": "Weil Zeilen Seiten sind, gilt für sie alles, was für Seiten gilt: Suche, Rechte, Papierkorb, Schnappschüsse, Automationen. Und weil Agenten dieselben Werkzeuge haben, kann ein Agent Zeilen anlegen und ändern, ohne dass es dafür einen zweiten Weg in die Daten bräuchte."
+      "p3": "Weil Zeilen Seiten sind, gilt für sie alles, was für Seiten gilt: Suche, Rechte, Papierkorb, Schnappschüsse, Automationen. Und weil Agenten dieselben Werkzeuge haben, kann ein Agent Zeilen anlegen und ändern, ohne dass es dafür einen zweiten Weg in die Daten bräuchte. Spalten und Auswahlwerte nennt er dabei beim Namen, etwa Status: Erledigt; eXocortex ordnet sie eindeutig zu und lehnt ab, was nicht eindeutig passt, statt einen Wert zu speichern, den die Tabelle nicht zeigen kann."
     },
     "where": "Neue Seite anlegen und als Datenbank anlegen wählen."
   },

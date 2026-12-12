@@ -666,7 +666,7 @@
     "details": {
       "p1": "Você cria uma nova página e escolhe \"Banco de dados\". A página mostra então uma tabela em vez de texto contínuo, e cada linha nela é uma página subordinada a ela. Ao clicar em uma linha, abre-se uma página com editor, comentários, histórico e tudo o mais.",
       "p2": "Essa é a diferença para uma tabela em um documento de texto: uma linha \"Contrato Silva\" pode conter o texto do contrato, apontar para a entidade Silva, ter subpáginas para a correspondência e receber links a partir de qualquer outra página. Uma lista de tarefas, uma pilha de leitura, um livro de despesas, uma lista de contatos: tudo segue o mesmo princípio.",
-      "p3": "Como as linhas são páginas, tudo o que vale para páginas vale para elas: busca, permissões, lixeira, instantâneos, automações. E como os agentes têm as mesmas ferramentas, um agente pode criar e alterar linhas sem precisar de um segundo caminho de acesso aos dados."
+      "p3": "Como as linhas são páginas, tudo o que se aplica a páginas vale para elas: busca, permissões, lixeira, instantâneos, automações. E como os agentes têm as mesmas ferramentas, um agente pode criar e alterar linhas sem precisar de uma segunda via de acesso aos dados. Ele se refere a colunas e valores de seleção pelo nome, como Status: Concluído; o eXocortex faz a correspondência exata e rejeita o que não se encaixar com clareza, em vez de salvar um valor que a tabela não possa exibir."
     },
     "where": "Criar uma nova página e escolher criar como banco de dados."
   },

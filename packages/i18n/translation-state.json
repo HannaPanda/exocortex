@@ -12764,6 +12764,14 @@
       "source": "84a18a6e2e3cc480",
       "output": "5f7392cc5bceb183"
     },
+    "errors.codes.database_option_ambiguous": {
+      "source": "db1d2bf50780caf0",
+      "output": "f062fff2a1001471"
+    },
+    "errors.codes.database_option_unknown": {
+      "source": "2ec2fa4a2ea5b51e",
+      "output": "f1a793de4e246f0a"
+    },
     "errors.codes.database_person_not_member": {
       "source": "3c990a1086063c21",
       "output": "01a0dddd0bc71917"
@@ -12771,6 +12779,10 @@
     "errors.codes.database_property_ai_invalid": {
       "source": "b7b0ee8a8a5c4091",
       "output": "a5a5a948f6b90049"
+    },
+    "errors.codes.database_property_ambiguous": {
+      "source": "5c43e2c1b2de4a0d",
+      "output": "e946873494e27418"
     },
     "errors.codes.database_property_config_invalid": {
       "source": "719ccb55550c6e13",
@@ -12783,6 +12795,10 @@
     "errors.codes.database_property_in_use": {
       "source": "01b147f1200b0fce",
       "output": "a9c1dcfdb1cb548e"
+    },
+    "errors.codes.database_property_unknown": {
+      "source": "d05fada9ee19dcc7",
+      "output": "d0025465e1b64f08"
     },
     "errors.codes.database_rows_not_found": {
       "source": "3812bc57fe08f67b",
@@ -16061,8 +16077,8 @@
       "output": "b87804f9abecc1ae"
     },
     "features.datenbanken.details.p3": {
-      "source": "dac8c9fe95f022f3",
-      "output": "f3a8018e520dfa1e"
+      "source": "ec9c87a7796d0035",
+      "output": "d8730171716e65d1"
     },
     "features.datenbanken.summary": {
       "source": "59be28ab66de3cda",
@@ -43954,6 +43970,14 @@
       "source": "84a18a6e2e3cc480",
       "output": "8f45ff45d2fa52b7"
     },
+    "errors.codes.database_option_ambiguous": {
+      "source": "db1d2bf50780caf0",
+      "output": "c9c0b8a46c723a2a"
+    },
+    "errors.codes.database_option_unknown": {
+      "source": "2ec2fa4a2ea5b51e",
+      "output": "fb17c175e8941ba0"
+    },
     "errors.codes.database_person_not_member": {
       "source": "3c990a1086063c21",
       "output": "74104a243855c6b5"
@@ -43961,6 +43985,10 @@
     "errors.codes.database_property_ai_invalid": {
       "source": "b7b0ee8a8a5c4091",
       "output": "a834a794487d48f0"
+    },
+    "errors.codes.database_property_ambiguous": {
+      "source": "5c43e2c1b2de4a0d",
+      "output": "a546d9b0dc01ca9a"
     },
     "errors.codes.database_property_config_invalid": {
       "source": "719ccb55550c6e13",
@@ -43973,6 +44001,10 @@
     "errors.codes.database_property_in_use": {
       "source": "01b147f1200b0fce",
       "output": "6e1df71fecc53d9d"
+    },
+    "errors.codes.database_property_unknown": {
+      "source": "d05fada9ee19dcc7",
+      "output": "627bde6a92e8c462"
     },
     "errors.codes.database_rows_not_found": {
       "source": "3812bc57fe08f67b",
@@ -47251,8 +47283,8 @@
       "output": "b356b4b6c4c6d5c7"
     },
     "features.datenbanken.details.p3": {
-      "source": "dac8c9fe95f022f3",
-      "output": "ee6ee8b077466ade"
+      "source": "ec9c87a7796d0035",
+      "output": "b9a013a6b0c20968"
     },
     "features.datenbanken.summary": {
       "source": "59be28ab66de3cda",
@@ -75144,6 +75176,14 @@
       "source": "84a18a6e2e3cc480",
       "output": "6b91f83a3ca996b5"
     },
+    "errors.codes.database_option_ambiguous": {
+      "source": "db1d2bf50780caf0",
+      "output": "a95873ade5a20aca"
+    },
+    "errors.codes.database_option_unknown": {
+      "source": "2ec2fa4a2ea5b51e",
+      "output": "79199f1ca2af316a"
+    },
     "errors.codes.database_person_not_member": {
       "source": "3c990a1086063c21",
       "output": "172d9f41944d4dc8"
@@ -75151,6 +75191,10 @@
     "errors.codes.database_property_ai_invalid": {
       "source": "b7b0ee8a8a5c4091",
       "output": "37ddc34c0e69bf74"
+    },
+    "errors.codes.database_property_ambiguous": {
+      "source": "5c43e2c1b2de4a0d",
+      "output": "eb3e52ca5e348c81"
     },
     "errors.codes.database_property_config_invalid": {
       "source": "719ccb55550c6e13",
@@ -75163,6 +75207,10 @@
     "errors.codes.database_property_in_use": {
       "source": "01b147f1200b0fce",
       "output": "933a6262c54169cf"
+    },
+    "errors.codes.database_property_unknown": {
+      "source": "d05fada9ee19dcc7",
+      "output": "ce030c98f34be62c"
     },
     "errors.codes.database_rows_not_found": {
       "source": "3812bc57fe08f67b",
@@ -78441,8 +78489,8 @@
       "output": "b0695c0d15f28c54"
     },
     "features.datenbanken.details.p3": {
-      "source": "dac8c9fe95f022f3",
-      "output": "eab34535d4679dad"
+      "source": "ec9c87a7796d0035",
+      "output": "e523066b0172c3fd"
     },
     "features.datenbanken.summary": {
       "source": "59be28ab66de3cda",
@@ -106334,6 +106382,14 @@
       "source": "84a18a6e2e3cc480",
       "output": "8770e5b60050fae5"
     },
+    "errors.codes.database_option_ambiguous": {
+      "source": "db1d2bf50780caf0",
+      "output": "e30b54e56961c38e"
+    },
+    "errors.codes.database_option_unknown": {
+      "source": "2ec2fa4a2ea5b51e",
+      "output": "e937960d0b96302d"
+    },
     "errors.codes.database_person_not_member": {
       "source": "3c990a1086063c21",
       "output": "74466f5f9e357529"
@@ -106341,6 +106397,10 @@
     "errors.codes.database_property_ai_invalid": {
       "source": "b7b0ee8a8a5c4091",
       "output": "633b5314c133be6e"
+    },
+    "errors.codes.database_property_ambiguous": {
+      "source": "5c43e2c1b2de4a0d",
+      "output": "ace6fd6551b4a268"
     },
     "errors.codes.database_property_config_invalid": {
       "source": "719ccb55550c6e13",
@@ -106353,6 +106413,10 @@
     "errors.codes.database_property_in_use": {
       "source": "01b147f1200b0fce",
       "output": "c1a00425f15c97e7"
+    },
+    "errors.codes.database_property_unknown": {
+      "source": "d05fada9ee19dcc7",
+      "output": "094a0f573cf2b3fd"
     },
     "errors.codes.database_rows_not_found": {
       "source": "3812bc57fe08f67b",
@@ -109631,8 +109695,8 @@
       "output": "f3bb7933aeb26ef5"
     },
     "features.datenbanken.details.p3": {
-      "source": "dac8c9fe95f022f3",
-      "output": "e3a70c66c38ee3af"
+      "source": "ec9c87a7796d0035",
+      "output": "38428676351fd33b"
     },
     "features.datenbanken.summary": {
       "source": "59be28ab66de3cda",
@@ -137524,6 +137588,14 @@
       "source": "84a18a6e2e3cc480",
       "output": "2cb2471187478974"
     },
+    "errors.codes.database_option_ambiguous": {
+      "source": "db1d2bf50780caf0",
+      "output": "bc7a779f0ccd6399"
+    },
+    "errors.codes.database_option_unknown": {
+      "source": "2ec2fa4a2ea5b51e",
+      "output": "d1f07082d4d21aae"
+    },
     "errors.codes.database_person_not_member": {
       "source": "3c990a1086063c21",
       "output": "93460890c700646c"
@@ -137531,6 +137603,10 @@
     "errors.codes.database_property_ai_invalid": {
       "source": "b7b0ee8a8a5c4091",
       "output": "96571ffdc9853a35"
+    },
+    "errors.codes.database_property_ambiguous": {
+      "source": "5c43e2c1b2de4a0d",
+      "output": "707353c93c3c4334"
     },
     "errors.codes.database_property_config_invalid": {
       "source": "719ccb55550c6e13",
@@ -137543,6 +137619,10 @@
     "errors.codes.database_property_in_use": {
       "source": "01b147f1200b0fce",
       "output": "de12d9f017aacb86"
+    },
+    "errors.codes.database_property_unknown": {
+      "source": "d05fada9ee19dcc7",
+      "output": "4769f3b6973020d5"
     },
     "errors.codes.database_rows_not_found": {
       "source": "3812bc57fe08f67b",
@@ -140821,8 +140901,8 @@
       "output": "0cb056328c7482cf"
     },
     "features.datenbanken.details.p3": {
-      "source": "dac8c9fe95f022f3",
-      "output": "916002eb93123830"
+      "source": "ec9c87a7796d0035",
+      "output": "1b997139cf9db5bc"
     },
     "features.datenbanken.summary": {
       "source": "59be28ab66de3cda",
@@ -168714,6 +168794,14 @@
       "source": "84a18a6e2e3cc480",
       "output": "c56c61a46685f7bb"
     },
+    "errors.codes.database_option_ambiguous": {
+      "source": "db1d2bf50780caf0",
+      "output": "d39a98c01955c6e0"
+    },
+    "errors.codes.database_option_unknown": {
+      "source": "2ec2fa4a2ea5b51e",
+      "output": "a86d2f7684ce8f1d"
+    },
     "errors.codes.database_person_not_member": {
       "source": "3c990a1086063c21",
       "output": "417673f64358f405"
@@ -168721,6 +168809,10 @@
     "errors.codes.database_property_ai_invalid": {
       "source": "b7b0ee8a8a5c4091",
       "output": "cbb56c95745c63f6"
+    },
+    "errors.codes.database_property_ambiguous": {
+      "source": "5c43e2c1b2de4a0d",
+      "output": "819a6479bddb8d42"
     },
     "errors.codes.database_property_config_invalid": {
       "source": "719ccb55550c6e13",
@@ -168733,6 +168825,10 @@
     "errors.codes.database_property_in_use": {
       "source": "01b147f1200b0fce",
       "output": "855700da91eecb99"
+    },
+    "errors.codes.database_property_unknown": {
+      "source": "d05fada9ee19dcc7",
+      "output": "9319248757b67ea8"
     },
     "errors.codes.database_rows_not_found": {
       "source": "3812bc57fe08f67b",
@@ -172011,8 +172107,8 @@
       "output": "782bcc9a0d03c56e"
     },
     "features.datenbanken.details.p3": {
-      "source": "dac8c9fe95f022f3",
-      "output": "ef23a063dbc06b78"
+      "source": "ec9c87a7796d0035",
+      "output": "b1990f67dc369235"
     },
     "features.datenbanken.summary": {
       "source": "59be28ab66de3cda",
@@ -199904,6 +200000,14 @@
       "source": "84a18a6e2e3cc480",
       "output": "11f5d60065f668dd"
     },
+    "errors.codes.database_option_ambiguous": {
+      "source": "db1d2bf50780caf0",
+      "output": "592a7355dab25fe9"
+    },
+    "errors.codes.database_option_unknown": {
+      "source": "2ec2fa4a2ea5b51e",
+      "output": "43d741b0c766c149"
+    },
     "errors.codes.database_person_not_member": {
       "source": "3c990a1086063c21",
       "output": "0032ceabb1f18bc9"
@@ -199911,6 +200015,10 @@
     "errors.codes.database_property_ai_invalid": {
       "source": "b7b0ee8a8a5c4091",
       "output": "0ee9ca75cfac68a4"
+    },
+    "errors.codes.database_property_ambiguous": {
+      "source": "5c43e2c1b2de4a0d",
+      "output": "18eadb84a7bfacdc"
     },
     "errors.codes.database_property_config_invalid": {
       "source": "719ccb55550c6e13",
@@ -199923,6 +200031,10 @@
     "errors.codes.database_property_in_use": {
       "source": "01b147f1200b0fce",
       "output": "a1eac955f22d3f8c"
+    },
+    "errors.codes.database_property_unknown": {
+      "source": "d05fada9ee19dcc7",
+      "output": "b42cd29a22da99d5"
     },
     "errors.codes.database_rows_not_found": {
       "source": "3812bc57fe08f67b",
@@ -203201,8 +203313,8 @@
       "output": "5879d58ca739960d"
     },
     "features.datenbanken.details.p3": {
-      "source": "dac8c9fe95f022f3",
-      "output": "0659a822ff3a22c3"
+      "source": "ec9c87a7796d0035",
+      "output": "6b5b05769cf9f590"
     },
     "features.datenbanken.summary": {
       "source": "59be28ab66de3cda",

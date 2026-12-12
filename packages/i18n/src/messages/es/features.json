@@ -666,7 +666,7 @@
     "details": {
       "p1": "Creas una página nueva y seleccionas «Base de datos». La página muestra entonces una tabla en vez de texto continuo, y cada fila dentro de ella es a su vez una página que depende de ella. Si haces clic en una fila, se abre una página con editor, comentarios, historial y todo lo demás.",
       "p2": "Esa es la diferencia respecto a una tabla en un documento de texto: una fila «Contrato García» puede contener el texto del contrato, enlazar a la entidad García, albergar subpáginas para la correspondencia y vincularse desde cualquier otra página. Una lista de tareas, una pila de lectura, un libro de gastos, una lista de contactos: todo sigue el mismo principio.",
-      "p3": "Dado que las filas son páginas, se les aplica todo lo válido para las páginas: búsqueda, permisos, papelera, instantáneas, automatizaciones. Y como los agentes disponen de las mismas herramientas, un agente puede crear y modificar filas sin necesidad de una vía de acceso secundaria a los datos."
+      "p3": "Como las filas son páginas, se les aplica todo lo que se aplica a las páginas: búsqueda, permisos, papelera, instantáneas, automatizaciones. Y como los agentes tienen las mismas herramientas, un agente puede crear y modificar filas sin necesidad de una segunda vía de acceso a los datos. Para ello, menciona las columnas y los valores de selección por su nombre, como Estado: Completado; eXocortex los asigna de forma inequívoca y rechaza lo que no encaje con claridad, en lugar de guardar un valor que la tabla no pueda mostrar."
     },
     "where": "Crea una página nueva y elige crearla como base de datos."
   },

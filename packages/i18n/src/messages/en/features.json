@@ -666,7 +666,7 @@
     "details": {
       "p1": "You create a new page and choose “Database”. The page then shows a table instead of body text, and every row in it is in turn a page nested underneath it. If you click a row, a page opens with the editor, comments, history, and everything else.",
       "p2": "That is the difference from a table in a text document: a row “Contract Miller” can contain the contract text, reference the entity Miller, hold subpages for correspondence itself, and be linked from any other page. A task list, a reading pile, an expense log, a contact list: all follow the same principle.",
-      "p3": "Because rows are pages, everything that applies to pages applies to them: search, permissions, trash, snapshots, automations. And because agents have the same tools, an agent can create and modify rows without needing a separate pathway into the data."
+      "p3": "Because rows are pages, everything that applies to pages applies to them as well: search, permissions, trash, snapshots, automations. And because agents have the same tools, an agent can create and edit rows without needing a second way to access the data. It refers to columns and select options by name, such as Status: Done; eXocortex matches them unambiguously and rejects anything that doesn’t fit clearly, rather than storing a value that the table cannot display."
     },
     "where": "Create a new page and choose create as database."
   },
