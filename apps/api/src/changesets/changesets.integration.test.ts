@@ -11,6 +11,9 @@ import { type ObjectStorage } from '@exocortex/storage';
 
 import { AgentProfilesService } from '../agent-profiles/agent-profiles.service';
 import { type ConversationsService } from '../ai/conversations.service';
+import { AttentionService } from '../attention/attention.service';
+import { AttentionCarryOnService } from '../attention/attention-carry-on.service';
+import { ChatQuestionAnswersService } from '../attention/chat-question-answers.service';
 import { AppError } from '../common/app-error';
 import { OutboxService } from '../common/outbox.service';
 import { type CollaborationBridgeService } from '../documents/collaboration-bridge.service';
@@ -52,6 +55,7 @@ const ENV = { APP_URL: 'https://exocortex.test' } as unknown as ApiEnv;
 let prisma: PrismaClient;
 let queues: QueueRegistry;
 let service: ChangesetsService;
+let attention: AttentionService;
 let content: DocumentContentService;
 let workspaceId: string;
 let ownerId: string;
@@ -213,6 +217,11 @@ beforeAll(async () => {
   );
   const questions = new WorkItemQuestionsService(prisma, workItems);
   const resume = new WorkItemResumeService(prisma, workItems, conversations);
+  const carrying = new AttentionCarryOnService(
+    realtime,
+    resume,
+    new ChatQuestionAnswersService(prisma, conversations),
+  );
 
   service = new ChangesetsService(
     prisma,
@@ -220,8 +229,9 @@ beforeAll(async () => {
     realtime,
     new ChangesetProposalService(access, edits, content),
     new ChangesetApplyService(prisma, logger, edits, content, documents),
-    new ChangesetReviewService(prisma, realtime, workItems, questions, resume),
+    new ChangesetReviewService(prisma, realtime, workItems, questions, carrying),
   );
+  attention = new AttentionService(prisma, access, realtime, workItems, questions, carrying);
 
   const suffix = Date.now().toString(36);
   const [owner, member, stranger] = await Promise.all(
@@ -662,5 +672,184 @@ describe('review on a work item', () => {
     expect(settled.status).toBe('RESOLVED');
     expect(JSON.stringify(settled.resolution)).toContain('0 übernommen, 1 abgelehnt');
     expect(JSON.stringify(settled.resolution)).toContain('Noch nicht');
+  });
+});
+
+describe('deciding from the approval card (issue #398)', () => {
+  /** A chat run of the owner's, the way the built-in AI proposes from a chat. */
+  async function chatRun(): Promise<{ runId: string; conversationId: string }> {
+    const conversation = await prisma.aiConversation.create({
+      data: { workspaceId, createdById: ownerId, title: 'Chat' },
+    });
+    const run = await prisma.aiRun.create({
+      data: {
+        workspaceId,
+        createdById: ownerId,
+        provider: 'mock',
+        model: 'mock/model',
+        messages: [],
+        conversationId: conversation.id,
+        status: 'COMPLETED',
+      },
+    });
+    return { runId: run.id, conversationId: conversation.id };
+  }
+
+  async function proposeTwo(runId: string, page: string) {
+    const assistant: WorkItemActor = {
+      kind: 'assistant',
+      userId: ownerId,
+      agentLabel: null,
+      runId,
+    };
+    const created = await service.create({
+      workspaceId,
+      actor: assistant,
+      request: {
+        title: 'Zwei Absätze',
+        change: {
+          kind: 'patch',
+          documentId: page,
+          oldText: 'Eins.',
+          newText: 'Eins neu.',
+          replaceAll: false,
+        },
+      },
+      correlationId,
+    });
+    await service.addChange({
+      changesetId: created.changeset.id,
+      actor: assistant,
+      change: {
+        kind: 'patch',
+        documentId: page,
+        oldText: 'Zwei.',
+        newText: 'Zwei neu.',
+        replaceAll: false,
+      },
+      correlationId,
+    });
+    const submitted = await service.submit({
+      changesetId: created.changeset.id,
+      actor: assistant,
+      request: {},
+      correlationId,
+    });
+    return {
+      changeset: submitted.changeset,
+      attentionItemId: submitted.changeset.attentionItemId!,
+    };
+  }
+
+  it('refuses an answer without a decision, and counts what is decided', async () => {
+    const { runId } = await chatRun();
+    const page = await pageWith('Eins.\n\nZwei.');
+    const { changeset, attentionItemId } = await proposeTwo(runId, page);
+
+    await expect(
+      attention.resolve({
+        attentionItemId,
+        actor: human(ownerId),
+        request: { note: 'Passt' },
+        correlationId,
+      }),
+    ).rejects.toMatchObject({ code: 'attention_changeset_undecided' });
+
+    const firstId = changeset.changes[0]!.id;
+    await service.apply({
+      changesetId: changeset.id,
+      actor: human(ownerId),
+      request: { changeIds: [firstId] },
+      correlationId,
+    });
+    const partly = await attention.get({ attentionItemId, userId: ownerId });
+    expect(partly.attentionItem.status).toBe('open');
+    expect(partly.attentionItem.changeset).toMatchObject({
+      total: 2,
+      pending: 1,
+      applied: 1,
+      outdated: 0,
+      closed: false,
+    });
+
+    const rest = await service.reject({
+      changesetId: changeset.id,
+      actor: human(ownerId),
+      request: { note: 'Der zweite nicht' },
+      correlationId,
+    });
+    expect(rest.changeset.closedAt).not.toBeNull();
+    const settled = await attention.get({ attentionItemId, userId: ownerId });
+    expect(settled.attentionItem.status).toBe('resolved');
+    expect(settled.attentionItem.changeset).toMatchObject({
+      applied: 1,
+      rejected: 1,
+      closed: true,
+    });
+    expect(settled.attentionItem.resolution?.note).toContain('1 übernommen, 1 abgelehnt');
+    expect(settled.attentionItem.resolution?.note).toContain('Der zweite nicht');
+  });
+
+  it('says a page moved before anybody applies, and the apply records it as stale', async () => {
+    const { runId } = await chatRun();
+    const page = await pageWith('Eins.\n\nZwei.');
+    const { changeset, attentionItemId } = await proposeTwo(runId, page);
+    await content.write({
+      documentId: page,
+      userId: memberId,
+      request: { markdown: 'Nachtrag.', mode: 'append' },
+      correlationId,
+      source: 'api',
+      growth: 'exempt',
+    });
+    const before = await attention.get({ attentionItemId, userId: ownerId });
+    expect(before.attentionItem.changeset).toMatchObject({ pending: 2, outdated: 2 });
+
+    await service.apply({
+      changesetId: changeset.id,
+      actor: human(ownerId),
+      request: {},
+      correlationId,
+    });
+    const after = await attention.get({ attentionItemId, userId: ownerId });
+    expect(after.attentionItem.status).toBe('resolved');
+    expect(after.attentionItem.changeset).toMatchObject({ stale: 2, closed: true });
+    expect(after.attentionItem.resolution?.note).toContain('2 veraltet');
+  });
+
+  it('carries a chat on with the decision when its run waits on it', async () => {
+    const { runId, conversationId } = await chatRun();
+    const page = await pageWith('Eins.\n\nZwei.');
+    const { changeset, attentionItemId } = await proposeTwo(runId, page);
+    // A run that paused for this approval: the same carrying on as an answer.
+    await prisma.attentionItem.update({ where: { id: attentionItemId }, data: { blocking: true } });
+    const before = posted.length;
+
+    await service.apply({
+      changesetId: changeset.id,
+      actor: human(ownerId),
+      request: {},
+      correlationId,
+    });
+    const carried = posted.slice(before);
+    expect(carried).toHaveLength(1);
+    expect(carried[0]).toMatchObject({ conversationId });
+    expect(carried[0]!.content).toContain('2 übernommen, 0 abgelehnt, 0 veraltet');
+    const item = await attention.get({ attentionItemId, userId: ownerId });
+    expect(item.attentionItem.resolution?.resumedRunId).toBeDefined();
+  });
+
+  it('carries no chat on when its run did not wait', async () => {
+    const { runId } = await chatRun();
+    const page = await pageWith('Eins.\n\nZwei.');
+    const { changeset } = await proposeTwo(runId, page);
+    const before = posted.length;
+    await service.apply({
+      changesetId: changeset.id,
+      actor: human(ownerId),
+      request: {},
+      correlationId,
+    });
+    expect(posted.length).toBe(before);
   });
 });

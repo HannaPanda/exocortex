@@ -7,6 +7,7 @@ import {
 } from '@exocortex/contracts';
 import { type Prisma, type PrismaClient, type PrismaTransactionClient } from '@exocortex/database';
 
+import { isApplicable } from '../changesets/changeset-mapper';
 import { AppError } from '../common/app-error';
 
 /**
@@ -196,20 +197,47 @@ export async function subjectChangesetsFor(
       title: true,
       status: true,
       contentHash: true,
-      changes: { select: { status: true } },
+      closedAt: true,
+      changes: {
+        select: { status: true, kind: true, documentId: true, expectedRevision: true },
+      },
     },
   });
+  // Whether a pending change still fits is read against the pages as they
+  // are now, by the rule the review page uses (issue #398).
+  const pages = await pageStates(
+    prisma,
+    changesets.flatMap((changeset) =>
+      changeset.changes
+        .filter((change) => change.status === 'PENDING')
+        .map((change) => change.documentId)
+        .filter((id): id is string => id !== null),
+    ),
+  );
   const byId = new Map(changesets.map((changeset) => [changeset.id, changeset]));
   const result = new Map<string, NonNullable<AttentionItem['changeset']>>();
   for (const { row, subject } of bound) {
     const changeset = byId.get(subject.changesetId);
     if (changeset === undefined || changeset.workspaceId !== row.workspaceId) continue;
+    const count = (status: string) =>
+      changeset.changes.filter((change) => change.status === status).length;
+    const outdated = changeset.changes.filter((change) => {
+      if (change.status !== 'PENDING') return false;
+      const page = change.documentId === null ? undefined : pages.get(change.documentId);
+      const here = page?.workspaceId === changeset.workspaceId ? page : undefined;
+      return !isApplicable(change, here);
+    }).length;
     result.set(row.id, {
       id: changeset.id,
       title: changeset.title,
       status: changeset.status.toLowerCase(),
-      pending: changeset.changes.filter((change) => change.status === 'PENDING').length,
+      pending: count('PENDING'),
       total: changeset.changes.length,
+      applied: count('APPLIED'),
+      rejected: count('REJECTED'),
+      stale: count('STALE'),
+      outdated,
+      closed: changeset.closedAt !== null,
       intact: changeset.contentHash === subject.hash,
     });
   }

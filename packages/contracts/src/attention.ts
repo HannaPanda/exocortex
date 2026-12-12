@@ -246,6 +246,20 @@ export const attentionItemSchema = z.object({
       status: z.string(),
       pending: z.number().int().nonnegative(),
       total: z.number().int().nonnegative(),
+      /**
+       * How far it is decided (issue #398), so the card can say "2 von 3
+       * übernommen" without reading the set.
+       */
+      applied: z.number().int().nonnegative(),
+      rejected: z.number().int().nonnegative(),
+      stale: z.number().int().nonnegative(),
+      /**
+       * Pending changes whose page has moved since they were proposed: an
+       * apply records them as stale instead of writing them.
+       */
+      outdated: z.number().int().nonnegative(),
+      /** True once every change is decided; the item is settled with it. */
+      closed: z.boolean(),
       /** False when the set was altered after it was handed in, or is gone. */
       intact: z.boolean(),
     })
@@ -273,6 +287,8 @@ export const listAttentionQuerySchema = z.object({
   workItemId: idSchema.optional(),
   /** The checkpoints the runs of one conversation raised, for the chat (issue #140). */
   conversationId: idSchema.optional(),
+  /** What one run raised, for the run inspector (issue #398). */
+  runId: idSchema.optional(),
   kind: z
     .union([attentionKindSchema, z.array(attentionKindSchema)])
     .transform((value) => (Array.isArray(value) ? value : [value]))

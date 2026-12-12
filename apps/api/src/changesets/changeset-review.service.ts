@@ -8,6 +8,7 @@ import {
   raiseAttentionItems,
 } from '@exocortex/database';
 
+import { AttentionCarryOnService } from '../attention/attention-carry-on.service';
 import { settleOne, workItemRecipient } from '../attention/attention-sync';
 import { AppError } from '../common/app-error';
 import { PRISMA } from '../platform/platform.module';
@@ -15,7 +16,6 @@ import { RealtimeService } from '../realtime/realtime.service';
 import { type WorkItemActor } from '../work-items/work-item-actor';
 import { PARTICIPANT_TO_PRISMA } from '../work-items/work-item-mapper';
 import { WorkItemQuestionsService } from '../work-items/work-item-questions.service';
-import { WorkItemResumeService } from '../work-items/work-item-resume.service';
 import { WorkItemsService } from '../work-items/work-items.service';
 
 const REVIEW_SELECT = {
@@ -74,7 +74,7 @@ export class ChangesetReviewService {
     private readonly realtime: RealtimeService,
     private readonly workItems: WorkItemsService,
     private readonly questions: WorkItemQuestionsService,
-    private readonly resume: WorkItemResumeService,
+    private readonly carrying: AttentionCarryOnService,
   ) {}
 
   async raise(input: {
@@ -112,8 +112,9 @@ export class ChangesetReviewService {
 
   /**
    * The set is decided: settle what the hand-in raised, and carry the work
-   * on. A person who already answered the item in the inbox has settled it;
-   * then there is nothing left to do here.
+   * on. An item that is no longer open (obsolete because the set was altered
+   * after it was handed in) is left as it is. Answering it without deciding
+   * is refused (issue #398), so this is the one way it is resolved.
    */
   async settle(input: {
     changesetId: string;
@@ -124,10 +125,19 @@ export class ChangesetReviewService {
     if (row.attentionItemId === null) return;
     const item = await this.prisma.attentionItem.findUnique({
       where: { id: row.attentionItemId },
-      select: { id: true, status: true, kind: true, system: true, workItemId: true },
+      select: {
+        id: true,
+        status: true,
+        kind: true,
+        system: true,
+        blocking: true,
+        workItemId: true,
+        aiRun: { select: { conversationId: true } },
+      },
     });
     if (item?.status !== 'OPEN') return;
     const note = decisionNote(row);
+    const settled = { ...item, workspaceId: row.workspaceId };
 
     if (item.workItemId !== null && item.system && item.kind === 'REVIEW') {
       await this.workItems.update({
@@ -138,19 +148,17 @@ export class ChangesetReviewService {
         resolving: { attentionItemId: item.id, optionId: 'return', note },
       });
     } else if (item.workItemId === null) {
-      const settled = await settleOne(this.prisma, {
+      const done = await settleOne(this.prisma, {
         attentionItemId: item.id,
         status: 'RESOLVED',
         actor: input.actor,
         resolution: { note },
       });
-      if (settled) {
-        await this.realtime.emit('attention.changed', row.workspaceId, input.correlationId, {
-          attentionItemIds: [item.id],
-          action: 'settled',
-        });
-      }
-      return;
+      if (!done) return;
+      await this.realtime.emit('attention.changed', row.workspaceId, input.correlationId, {
+        attentionItemIds: [item.id],
+        action: 'settled',
+      });
     } else {
       await this.questions.settleRequest({
         workItemId: item.workItemId,
@@ -165,8 +173,10 @@ export class ChangesetReviewService {
         correlationId: input.correlationId,
       });
     }
-    await this.resume.afterAnswer({
-      attentionItemId: item.id,
+    // The same carrying on as an answer in the inbox (issue #398): the run
+    // that waited on this decision goes on, on a work item or in its chat.
+    await this.carrying.afterSettled({
+      item: settled,
       actor: input.actor,
       correlationId: input.correlationId,
     });

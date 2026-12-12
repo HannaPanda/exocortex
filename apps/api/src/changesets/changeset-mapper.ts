@@ -219,8 +219,14 @@ function targetOf(row: ChangeRow): string | null {
   return null;
 }
 
-/** True when a pending change still fits its page: a new page always, a page at the expected revision. */
-function isApplicable(row: ChangeRow, page: PageNow | undefined): boolean {
+/**
+ * True when a pending change still fits its page: a new page always, a page at
+ * the expected revision. The attention card counts by the same rule (issue #398).
+ */
+export function isApplicable(
+  row: Pick<ChangeRow, 'status' | 'kind' | 'expectedRevision'>,
+  page: Pick<PageNow, 'revision'> | undefined,
+): boolean {
   if (row.status !== 'PENDING') return false;
   if (row.kind === 'CREATE') return true;
   const expected = row.expectedRevision?.toISOString() ?? null;

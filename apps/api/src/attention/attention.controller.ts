@@ -42,6 +42,8 @@ export class AttentionController {
   @ApiQuery({ name: 'status', required: false })
   @ApiQuery({ name: 'workspaceId', required: false })
   @ApiQuery({ name: 'workItemId', required: false })
+  @ApiQuery({ name: 'conversationId', required: false })
+  @ApiQuery({ name: 'runId', required: false })
   @ApiQuery({ name: 'kind', required: false, isArray: true })
   @ApiQuery({ name: 'limit', required: false })
   @ApiOkResponse({ schema: openApiResponseSchema(attentionListResponseSchema) })

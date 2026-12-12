@@ -58,9 +58,30 @@ function checkpointLines(item: AttentionItem): string[] {
     );
     lines.push(`  Gebunden an: ${pages.join('; ')}`);
   }
+  if (item.changeset !== null) lines.push(changesetLine(item.changeset, item.status === 'open'));
   if (item.context !== null) lines.push(`  Kontext: ${item.context}`);
   if (item.workState !== null) lines.push(`  Festgehaltener Arbeitsstand: ${item.workState}`);
   return lines;
+}
+
+/**
+ * The proposal an approval is about (issue #398): how far it is decided, and
+ * that deciding it is what settles the item. Resolving one without a
+ * decision is refused (`attention_changeset_undecided`).
+ */
+function changesetLine(changeset: NonNullable<AttentionItem['changeset']>, open: boolean): string {
+  const counts = [
+    `${changeset.applied} von ${changeset.total} übernommen`,
+    changeset.rejected > 0 ? `${changeset.rejected} abgelehnt` : null,
+    changeset.stale > 0 ? `${changeset.stale} veraltet` : null,
+    changeset.pending > 0 ? `${changeset.pending} offen` : null,
+    changeset.outdated > 0 ? `${changeset.outdated} passen nicht mehr zur Seite` : null,
+  ].filter((part) => part !== null);
+  const line = `  Vorschlag „${changeset.title}“ (changesetId ${changeset.id}): ${counts.join(', ')}.`;
+  return open && !changeset.closed
+    ? `${line} Entschieden wird mit exo_changeset_apply oder exo_changeset_reject, nur auf ` +
+        'ausdrücklichen Wunsch eines Menschen; das erledigt diesen Eintrag.'
+    : line;
 }
 
 function resolutionParts(resolution: NonNullable<AttentionItem['resolution']>): string[] {
@@ -120,13 +141,14 @@ export const attentionListTool: AnyToolDefinition = defineTool({
     'scope "for_me" (Standard) ist dein Eingang, "raised_by_me" das, was du gefragt hast (so ' +
     'findest du Antworten), "all" alles, was du lesen darfst. status "open" (Standard), ' +
     '"settled" oder "all". conversationId zeigt die Rückfragen, die die Läufe eines Chats gestellt ' +
-    'haben.',
+    'haben, runId das, was ein einzelner Lauf gefragt hat.',
   inputSchema: z.object({
     scope: z.enum(['for_me', 'raised_by_me', 'all']).optional(),
     status: z.enum(['open', 'settled', 'all']).optional(),
     workspaceId: idSchema.optional(),
     workItemId: idSchema.optional(),
     conversationId: idSchema.optional(),
+    runId: idSchema.optional(),
     kind: attentionKindSchema.optional(),
     limit: z.number().int().min(1).max(200).optional(),
   }),
@@ -143,6 +165,7 @@ export const attentionListTool: AnyToolDefinition = defineTool({
         workspaceId: input.workspaceId,
         workItemId: input.workItemId,
         conversationId: input.conversationId,
+        runId: input.runId,
         kind: input.kind,
         limit: input.limit,
       },
@@ -231,6 +254,8 @@ export const attentionResolveTool: AnyToolDefinition = defineTool({
     'Erledigt einen wartenden Eintrag im Namen eines Menschen: optionId wählt eine der ' +
     'angebotenen Optionen, note ist die Antwort in Worten. Nur, wenn der Mensch dir die ' +
     'Entscheidung ausdrücklich gesagt hat; beantworte nie eine Frage, die du selbst gestellt hast. ' +
+    'Eine Freigabe zu einem Änderungsvorschlag wird nicht hier erledigt, sondern durch die ' +
+    'Entscheidung über den Vorschlag (exo_changeset_apply, exo_changeset_reject). ' +
     'Bei Einträgen aus einem Auftrag ändert die Option den Auftrag: ' +
     Object.entries(OPTION_HELP)
       .map(([id, text]) => `${id} = ${text}`)

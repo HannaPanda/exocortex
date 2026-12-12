@@ -273,8 +273,9 @@ export const changesetApplyTool: AnyToolDefinition = defineTool({
     'Übernimmt Änderungen eines eingereichten Vorschlags in die Seiten, als die Person hinter ' +
     'diesem Zugang. Ohne changeIds alle offenen. Jede wird mit der Revision geschrieben, auf der ' +
     'sie vorgeschlagen wurde; hat sich eine Seite seither geändert, wird die Änderung nicht ' +
-    'geschrieben, sondern als veraltet markiert. Vor jeder Übernahme entsteht ein Snapshot. Nur ' +
-    'auf ausdrücklichen Wunsch eines Menschen aufrufen.',
+    'geschrieben, sondern als veraltet markiert. Vor jeder Übernahme entsteht ein Snapshot. Ist ' +
+    'danach alles entschieden, ist die Freigabe dazu erledigt, und ein Lauf, der darauf wartet, ' +
+    'geht weiter. Nur auf ausdrücklichen Wunsch eines Menschen aufrufen.',
   inputSchema: z.object({ changesetId: idSchema }).extend(decideChangesetRequestSchema.shape),
   surfaces: ['mcp'],
   domain: 'changesets',
@@ -297,7 +298,8 @@ export const changesetRejectTool: AnyToolDefinition = defineTool({
   name: 'exo_changeset_reject',
   description:
     'Lehnt Änderungen eines eingereichten Vorschlags ab, ohne changeIds alle offenen; note sagt ' +
-    'warum und geht an den Vorschlagenden zurück.',
+    'warum und geht an den Vorschlagenden zurück. Ist danach alles entschieden, ist die Freigabe ' +
+    'dazu erledigt, und ein Lauf, der darauf wartet, geht weiter.',
   inputSchema: z.object({ changesetId: idSchema }).extend(decideChangesetRequestSchema.shape),
   surfaces: ['mcp'],
   domain: 'changesets',

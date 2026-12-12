@@ -24,6 +24,7 @@ import { WorkItemResumeService } from '../work-items/work-item-resume.service';
 import { WorkItemsService } from '../work-items/work-items.service';
 
 import { AttentionService } from './attention.service';
+import { AttentionCarryOnService } from './attention-carry-on.service';
 import { supersedeChatQuestions } from './attention-sync';
 import { ChatQuestionAnswersService } from './chat-question-answers.service';
 
@@ -126,8 +127,11 @@ beforeAll(async () => {
     realtime,
     workItems,
     new WorkItemQuestionsService(prisma, workItems),
-    new WorkItemResumeService(prisma, workItems, conversations),
-    new ChatQuestionAnswersService(prisma, conversations),
+    new AttentionCarryOnService(
+      realtime,
+      new WorkItemResumeService(prisma, workItems, conversations),
+      new ChatQuestionAnswersService(prisma, conversations),
+    ),
   );
 
   const suffix = Date.now().toString(36);

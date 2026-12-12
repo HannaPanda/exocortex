@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 
+import { AttentionModule } from '../attention/attention.module';
 import { DocumentsModule } from '../documents/documents.module';
 import { RealtimeModule } from '../realtime/realtime.module';
 import { WorkItemsModule } from '../work-items/work-items.module';
@@ -14,11 +15,11 @@ import { ChangesetsService } from './changesets.service';
  * Proposed changes (issue #141, ADR-070).
  *
  * `DocumentsModule` for the writes a proposal previews and an apply replays;
- * `WorkItemsModule` for the review a hand-in raises and the run a decision
- * carries on.
+ * `WorkItemsModule` for the review a hand-in raises; `AttentionModule` for
+ * carrying on the run a decision answers, in a chat as on a work item.
  */
 @Module({
-  imports: [DocumentsModule, RealtimeModule, WorkItemsModule],
+  imports: [AttentionModule, DocumentsModule, RealtimeModule, WorkItemsModule],
   controllers: [ChangesetsController],
   providers: [
     ChangesetsService,
