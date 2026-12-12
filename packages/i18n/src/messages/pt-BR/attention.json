@@ -108,7 +108,9 @@
   },
   "conversation": {
     "title": "Pergunta pendente deste chat",
-    "intro": "A execução foi pausada e aguarda sua resposta. Assim que você responder, o fluxo continuará por aqui."
+    "intro": "A execução foi pausada e aguarda sua resposta. Assim que você responder, o fluxo continuará por aqui.",
+    "titleOpen": "Aguardando você",
+    "introOpen": "A execução terminou e deixou isto aqui para você. Decida quando for melhor para você."
   },
   "chatQuestion": {
     "optionsLabel": "Opções de resposta",
@@ -140,7 +142,7 @@
     "notePlaceholder": "Opcional: é enviada ao agente junto com a sua decisão.",
     "changesLabel": "As alterações propostas",
     "pickHint": "Desmarque o que você não quiser. Os botões acima valerão apenas para a seleção; o restante continuará pendente.",
-    "loading": "Carregando as alterações.",
+    "loading": "Carregando as alterações…",
     "loadFailed": "Não foi possível carregar as alterações.",
     "openProposal": "Abrir na página da proposta"
   },

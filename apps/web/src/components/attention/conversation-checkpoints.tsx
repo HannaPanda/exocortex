@@ -30,6 +30,9 @@ export function ConversationCheckpoints({
   );
   const items = conversationId === null ? [] : (open.data?.attentionItems ?? []);
   if (items.length === 0) return null;
+  // A proposal handed in from a chat stops nothing (issue #398): the run is
+  // done, and saying it waits would be untrue.
+  const waits = items.some((item) => item.blocking);
 
   return (
     <section
@@ -38,9 +41,9 @@ export function ConversationCheckpoints({
       data-testid="conversation-checkpoints"
     >
       <h2 id={`conversation-checkpoints-${conversationId}`} className="text-sm font-medium">
-        {t('title')}
+        {t(waits ? 'title' : 'titleOpen')}
       </h2>
-      <p className="text-xs text-muted-foreground">{t('intro')}</p>
+      <p className="text-xs text-muted-foreground">{t(waits ? 'intro' : 'introOpen')}</p>
       {items.map((item) =>
         isChatQuestion(item) ? (
           <ChatQuestion key={item.id} item={item} onAnswered={onAnswered} />

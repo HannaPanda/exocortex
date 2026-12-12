@@ -108,7 +108,9 @@
   },
   "conversation": {
     "title": "Pregunta de este chat",
-    "intro": "La ejecución se ha detenido y espera tu respuesta. En cuanto respondas, continuará aquí."
+    "intro": "La ejecución se ha detenido y espera tu respuesta. En cuanto respondas, continuará aquí.",
+    "titleOpen": "Te espera",
+    "introOpen": "El proceso ha terminado y te ha dejado esto por aquí. Decide cuando mejor te venga."
   },
   "chatQuestion": {
     "optionsLabel": "Opciones de respuesta",
@@ -140,7 +142,7 @@
     "notePlaceholder": "Opcional: se enviará al agente junto con tu decisión.",
     "changesLabel": "Los cambios propuestos",
     "pickHint": "Desmarca lo que no quieras. Los botones superiores solo se aplicarán a la selección; el resto seguirá pendiente.",
-    "loading": "Cargando los cambios.",
+    "loading": "Cargando los cambios…",
     "loadFailed": "No se han podido cargar los cambios.",
     "openProposal": "Abrir en la página de la propuesta"
   },

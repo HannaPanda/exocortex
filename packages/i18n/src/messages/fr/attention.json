@@ -108,7 +108,9 @@
   },
   "conversation": {
     "title": "Question issue de ce chat",
-    "intro": "L’exécution s’est arrêtée et attend ta réponse. Dès que tu auras répondu, la suite reprendra ici."
+    "intro": "L’exécution s’est arrêtée et attend ta réponse. Dès que tu auras répondu, la suite reprendra ici.",
+    "titleOpen": "En attente de ton action",
+    "introOpen": "L’exécution est terminée et a déposé ceci pour toi. Prends une décision quand cela t’arrange."
   },
   "chatQuestion": {
     "optionsLabel": "Options de réponse",

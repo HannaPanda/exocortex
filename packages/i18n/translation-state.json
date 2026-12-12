@@ -4221,8 +4221,8 @@
       "output": "f2b68453abe0ad99"
     },
     "attention.changeset.loading": {
-      "source": "20aa0813d4eccb47",
-      "output": "99f48f20532c48dc"
+      "source": "4c20289942e3aa67",
+      "output": "0e8fb40e7593ce42"
     },
     "attention.changeset.noteLabel": {
       "source": "17c7917e05e848ba",
@@ -4320,9 +4320,17 @@
       "source": "d1684bfdc892fdaa",
       "output": "dca8242aa904deea"
     },
+    "attention.conversation.introOpen": {
+      "source": "a85a04647a44b1e7",
+      "output": "df0bb13f27b923e5"
+    },
     "attention.conversation.title": {
       "source": "8b0af48c89ff3690",
       "output": "ca65bba3e3691d3c"
+    },
+    "attention.conversation.titleOpen": {
+      "source": "21cfb3bee2704a04",
+      "output": "9f760ab207394414"
     },
     "attention.item.actionLabel": {
       "source": "1409d62c51d47ed9",
@@ -35803,8 +35811,8 @@
       "output": "8fe88a5d4025e2c2"
     },
     "attention.changeset.loading": {
-      "source": "20aa0813d4eccb47",
-      "output": "5a4fdc8e50a76ea7"
+      "source": "4c20289942e3aa67",
+      "output": "4007c203c72487f4"
     },
     "attention.changeset.noteLabel": {
       "source": "17c7917e05e848ba",
@@ -35902,9 +35910,17 @@
       "source": "d1684bfdc892fdaa",
       "output": "9b5491ff9cc17f42"
     },
+    "attention.conversation.introOpen": {
+      "source": "a85a04647a44b1e7",
+      "output": "9f01aab0bc1cf00d"
+    },
     "attention.conversation.title": {
       "source": "8b0af48c89ff3690",
       "output": "3bf932e1df21e5b0"
+    },
+    "attention.conversation.titleOpen": {
+      "source": "21cfb3bee2704a04",
+      "output": "5f7c38e49bac94ef"
     },
     "attention.item.actionLabel": {
       "source": "1409d62c51d47ed9",
@@ -67385,7 +67401,7 @@
       "output": "b47db7d79a5c2db5"
     },
     "attention.changeset.loading": {
-      "source": "20aa0813d4eccb47",
+      "source": "4c20289942e3aa67",
       "output": "e72b0ef556a3813c"
     },
     "attention.changeset.noteLabel": {
@@ -67484,9 +67500,17 @@
       "source": "d1684bfdc892fdaa",
       "output": "6ea65978a0618a0f"
     },
+    "attention.conversation.introOpen": {
+      "source": "a85a04647a44b1e7",
+      "output": "c0f04f5b66743df9"
+    },
     "attention.conversation.title": {
       "source": "8b0af48c89ff3690",
       "output": "494a164b2d038ba5"
+    },
+    "attention.conversation.titleOpen": {
+      "source": "21cfb3bee2704a04",
+      "output": "7d934b85a0e956b1"
     },
     "attention.item.actionLabel": {
       "source": "1409d62c51d47ed9",
@@ -98967,8 +98991,8 @@
       "output": "203d4e1e0512fbc4"
     },
     "attention.changeset.loading": {
-      "source": "20aa0813d4eccb47",
-      "output": "92dc2ad55bb57c4f"
+      "source": "4c20289942e3aa67",
+      "output": "c852b5f841594b6d"
     },
     "attention.changeset.noteLabel": {
       "source": "17c7917e05e848ba",
@@ -99066,9 +99090,17 @@
       "source": "d1684bfdc892fdaa",
       "output": "def76467dfe3321b"
     },
+    "attention.conversation.introOpen": {
+      "source": "a85a04647a44b1e7",
+      "output": "16696168df72d4ad"
+    },
     "attention.conversation.title": {
       "source": "8b0af48c89ff3690",
       "output": "8781ac8ec6b1eb32"
+    },
+    "attention.conversation.titleOpen": {
+      "source": "21cfb3bee2704a04",
+      "output": "b67291b7fa56a2b8"
     },
     "attention.item.actionLabel": {
       "source": "1409d62c51d47ed9",
@@ -130549,8 +130581,8 @@
       "output": "ed790209d5c11b84"
     },
     "attention.changeset.loading": {
-      "source": "20aa0813d4eccb47",
-      "output": "ad70b9a9ecfded69"
+      "source": "4c20289942e3aa67",
+      "output": "27576b5cff82cd33"
     },
     "attention.changeset.noteLabel": {
       "source": "17c7917e05e848ba",
@@ -130648,9 +130680,17 @@
       "source": "d1684bfdc892fdaa",
       "output": "5be195e0013bbf63"
     },
+    "attention.conversation.introOpen": {
+      "source": "a85a04647a44b1e7",
+      "output": "d8d25153f1ab8587"
+    },
     "attention.conversation.title": {
       "source": "8b0af48c89ff3690",
       "output": "3b53773886c3dc8d"
+    },
+    "attention.conversation.titleOpen": {
+      "source": "21cfb3bee2704a04",
+      "output": "1f3d531cf0369539"
     },
     "attention.item.actionLabel": {
       "source": "1409d62c51d47ed9",
@@ -162131,8 +162171,8 @@
       "output": "5c704a4caaafe56d"
     },
     "attention.changeset.loading": {
-      "source": "20aa0813d4eccb47",
-      "output": "cd8dd36174af5b74"
+      "source": "4c20289942e3aa67",
+      "output": "f9cb74f31d7e2833"
     },
     "attention.changeset.noteLabel": {
       "source": "17c7917e05e848ba",
@@ -162230,9 +162270,17 @@
       "source": "d1684bfdc892fdaa",
       "output": "d65ee5d8f90606a8"
     },
+    "attention.conversation.introOpen": {
+      "source": "a85a04647a44b1e7",
+      "output": "de2a9817828f9b82"
+    },
     "attention.conversation.title": {
       "source": "8b0af48c89ff3690",
       "output": "5412361d4b7078cf"
+    },
+    "attention.conversation.titleOpen": {
+      "source": "21cfb3bee2704a04",
+      "output": "1b531f27fe1974eb"
     },
     "attention.item.actionLabel": {
       "source": "1409d62c51d47ed9",
@@ -193713,8 +193761,8 @@
       "output": "656cf46a65691ee5"
     },
     "attention.changeset.loading": {
-      "source": "20aa0813d4eccb47",
-      "output": "da7d8ed90b744876"
+      "source": "4c20289942e3aa67",
+      "output": "db40dc55dfc3b73d"
     },
     "attention.changeset.noteLabel": {
       "source": "17c7917e05e848ba",
@@ -193812,9 +193860,17 @@
       "source": "d1684bfdc892fdaa",
       "output": "835aaaf960acafb4"
     },
+    "attention.conversation.introOpen": {
+      "source": "a85a04647a44b1e7",
+      "output": "105923df192bff78"
+    },
     "attention.conversation.title": {
       "source": "8b0af48c89ff3690",
       "output": "8ad60e073e9a275f"
+    },
+    "attention.conversation.titleOpen": {
+      "source": "21cfb3bee2704a04",
+      "output": "31dc334f62c2f9be"
     },
     "attention.item.actionLabel": {
       "source": "1409d62c51d47ed9",

@@ -58,7 +58,12 @@ export function ChangesetProgress({ changeset }: { changeset: Changeset }) {
           changeset.pending > 0 ? t('pending', { count: changeset.pending }) : null,
         ].filter((part) => part !== null);
   return (
-    <p className="text-muted-foreground" data-testid="attention-changeset-progress">
+    // Polite: a partial decision changes this line while the card stays (issue #398).
+    <p
+      className="text-muted-foreground"
+      aria-live="polite"
+      data-testid="attention-changeset-progress"
+    >
       {parts.join(' · ')}
     </p>
   );

@@ -20,6 +20,7 @@ import { ChangesetProgress } from './attention-changeset';
  */
 export function AttentionCheckpoint({ item }: { item: AttentionItem }) {
   const t = useTranslations('attention.item');
+  const tChangeset = useTranslations('attention.changeset');
   const open = item.status === 'open';
   const anyChanged = item.subject?.some((page) => page.changed) ?? false;
 
@@ -43,7 +44,10 @@ export function AttentionCheckpoint({ item }: { item: AttentionItem }) {
             href={`/arbeitsbereich/${item.workspaceId}/vorschlaege/${item.changeset.id}`}
             className="w-fit font-medium hover:underline"
           >
-            {item.changeset.title}
+            {/* The card's own title already says it when an agent named both alike. */}
+            {item.changeset.title === item.title
+              ? tChangeset('openProposal')
+              : item.changeset.title}
           </Link>
           <ChangesetProgress changeset={item.changeset} />
           {item.changeset.intact ? null : (

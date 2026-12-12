@@ -108,7 +108,9 @@
   },
   "conversation": {
     "title": "Rückfrage aus diesem Chat",
-    "intro": "Der Lauf hat angehalten und wartet auf deine Antwort. Sobald du antwortest, geht es hier weiter."
+    "intro": "Der Lauf hat angehalten und wartet auf deine Antwort. Sobald du antwortest, geht es hier weiter.",
+    "titleOpen": "Wartet auf dich",
+    "introOpen": "Der Lauf ist fertig und hat das hier für dich hinterlegt. Entscheide, wann es dir passt."
   },
   "chatQuestion": {
     "optionsLabel": "Antwortmöglichkeiten",
@@ -140,7 +142,7 @@
     "notePlaceholder": "Optional: geht mit deiner Entscheidung an den Agenten.",
     "changesLabel": "Die vorgeschlagenen Änderungen",
     "pickHint": "Nimm die Haken weg bei dem, was du nicht willst. Die Knöpfe oben gelten dann nur für die Auswahl, der Rest bleibt offen.",
-    "loading": "Die Änderungen werden geladen.",
+    "loading": "Die Änderungen werden geladen …",
     "loadFailed": "Die Änderungen ließen sich nicht laden.",
     "openProposal": "Auf der Vorschlagsseite öffnen"
   },

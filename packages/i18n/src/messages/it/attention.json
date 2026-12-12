@@ -108,7 +108,9 @@
   },
   "conversation": {
     "title": "Richiesta di chiarimento da questa chat",
-    "intro": "L’esecuzione si è interrotta e attende la tua risposta. Non appena rispondi, proseguirà qui."
+    "intro": "L’esecuzione si è interrotta e attende la tua risposta. Non appena rispondi, proseguirà qui.",
+    "titleOpen": "In attesa per te",
+    "introOpen": "L’esecuzione è terminata e ha lasciato questo per te. Decidi con calma quando ti è comodo."
   },
   "chatQuestion": {
     "optionsLabel": "Opzioni di risposta",
@@ -140,7 +142,7 @@
     "notePlaceholder": "Facoltativo: verrà inviata all’agente insieme alla tua decisione.",
     "changesLabel": "Le modifiche proposte",
     "pickHint": "Deseleziona ciò che non vuoi. I pulsanti in alto si applicheranno solo alla selezione, il resto rimarrà in sospeso.",
-    "loading": "Caricamento delle modifiche in corso.",
+    "loading": "Caricamento delle modifiche in corso…",
     "loadFailed": "Impossibile caricare le modifiche.",
     "openProposal": "Apri nella pagina della proposta"
   },

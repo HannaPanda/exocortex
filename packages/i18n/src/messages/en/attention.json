@@ -108,7 +108,9 @@
   },
   "conversation": {
     "title": "Follow-up question from this chat",
-    "intro": "The run paused and is waiting for your reply. As soon as you reply, it will continue here."
+    "intro": "The run paused and is waiting for your reply. As soon as you reply, it will continue here.",
+    "titleOpen": "Waiting for you",
+    "introOpen": "The run is complete and left this for you. Decide whenever it suits you."
   },
   "chatQuestion": {
     "optionsLabel": "Options",
@@ -140,7 +142,7 @@
     "notePlaceholder": "Optional: sent to the agent with your decision.",
     "changesLabel": "Proposed changes",
     "pickHint": "Uncheck what you don’t want. The buttons above will then only apply to your selection, leaving the rest pending.",
-    "loading": "Loading changes…",
+    "loading": "Loading changes …",
     "loadFailed": "Changes could not be loaded.",
     "openProposal": "Open on proposal page"
   },

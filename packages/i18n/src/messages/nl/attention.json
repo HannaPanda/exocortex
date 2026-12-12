@@ -108,7 +108,9 @@
   },
   "conversation": {
     "title": "Vraag uit deze chat",
-    "intro": "De run is gepauzeerd en wacht op jouw antwoord. Zodra je antwoordt, gaat het hier weer verder."
+    "intro": "De run is gepauzeerd en wacht op jouw antwoord. Zodra je antwoordt, gaat het hier weer verder.",
+    "titleOpen": "Wacht op jou",
+    "introOpen": "De run is klaar en heeft dit voor je klaargezet. Beslis wanneer het jou uitkomt."
   },
   "chatQuestion": {
     "optionsLabel": "Antwoordopties",
@@ -140,7 +142,7 @@
     "notePlaceholder": "Optioneel: wordt met je beslissing naar de agent gestuurd.",
     "changesLabel": "De voorgestelde wijzigingen",
     "pickHint": "Vink uit wat je niet wilt. De knoppen hierboven gelden dan alleen voor de selectie; de rest blijft openstaan.",
-    "loading": "De wijzigingen worden geladen.",
+    "loading": "De wijzigingen worden geladen …",
     "loadFailed": "De wijzigingen konden niet worden geladen.",
     "openProposal": "Op de voorstelpagina openen"
   },

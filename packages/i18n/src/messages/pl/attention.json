@@ -108,7 +108,9 @@
   },
   "conversation": {
     "title": "Pytanie z tego czatu",
-    "intro": "Lauf został wstrzymany i czeka na twoją odpowiedź. Gdy odpowiesz, wszystko ruszy dalej."
+    "intro": "Lauf został wstrzymany i czeka na twoją odpowiedź. Gdy odpowiesz, wszystko ruszy dalej.",
+    "titleOpen": "Czeka na ciebie",
+    "introOpen": "Ten przebieg dobiegł końca i pozostawił to dla ciebie. Podejmij decyzję, kiedy ci pasuje."
   },
   "chatQuestion": {
     "optionsLabel": "Opcje odpowiedzi",
@@ -140,7 +142,7 @@
     "notePlaceholder": "Opcjonalnie: zostanie przesłana agentowi wraz z twoją decyzją.",
     "changesLabel": "Proponowane zmiany",
     "pickHint": "Odznacz to, czego nie chcesz. Przyciski u góry zastosują się wtedy tylko do zaznaczonych elementów, a reszta pozostanie otwarta.",
-    "loading": "Wczytywanie zmian.",
+    "loading": "Wczytywanie zmian…",
     "loadFailed": "Nie udało się wczytać zmian.",
     "openProposal": "Otwórz na stronie propozycji"
   },
