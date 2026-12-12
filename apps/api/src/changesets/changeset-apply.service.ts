@@ -83,10 +83,18 @@ export class ChangesetApplyService {
     note: string | null;
     correlationId: string;
   }): Promise<ChangesetDecisionOutcome> {
-    const { change } = input;
+    // Read again, not taken from the list the decision started with: an
+    // earlier change of the same call on the same page has moved this one's
+    // expectation, and the stale copy would refuse the set's own write
+    // (issue #398, "Übernehmen" on a card takes every change at once).
+    const moved = await this.prisma.changesetChange.findUnique({
+      where: { id: input.change.id },
+      select: { expectedRevision: true },
+    });
+    const change = { ...input.change, expectedRevision: moved?.expectedRevision ?? null };
     let applied: Applied;
     try {
-      applied = await this.write(input);
+      applied = await this.write({ ...input, change });
     } catch (error) {
       return this.refused(input, error);
     }
