@@ -244,6 +244,8 @@ export type ToolWriteClass = 'content' | 'report' | 'proposal';
  * - `mutations_disabled`: `ai.untrustedContentPolicy` is `deny`.
  * - `write_mode`: the run's write mode does not allow this class of write.
  * - `outside_scope`: a scoped run aimed outside its grant (issue #208).
+ * - `new_page_limit`: a scoped run has created as many pages in its granted
+ *   subtrees as one run may (issue #397).
  * - `untrusted_context`: the run has read foreign text (ADR-030).
  */
 export type MutationRefusalCode =
@@ -251,7 +253,8 @@ export type MutationRefusalCode =
   | 'mutations_disabled'
   | 'untrusted_context'
   | 'write_mode'
-  | 'outside_scope';
+  | 'outside_scope'
+  | 'new_page_limit';
 
 /**
  * The pages a person granted the run (issue #208, ADR-118) and the page this
@@ -263,12 +266,49 @@ export type MutationRefusalCode =
 export interface MutationScope {
   pageIds: readonly string[];
   /**
-   * Whether the tool is one of `AUTONOMOUS_WRITE_TOOLS` (a content write) or
-   * `AUTONOMOUS_REPORT_TOOLS` (a report), by its name in the catalogue.
+   * The roots a person granted with everything under them (issue #397,
+   * ADR-121). Absent or empty for a grant of single pages only.
+   */
+  subtreeIds?: readonly string[];
+  /**
+   * Whether the tool is one of `AUTONOMOUS_WRITE_TOOLS` (a content write),
+   * `AUTONOMOUS_CREATE_TOOLS` (a new page) or `AUTONOMOUS_REPORT_TOOLS` (a
+   * report), by its name in the catalogue.
    */
   toolEligible: boolean;
-  /** The document the call names, or null when it names none that can be read. */
+  /**
+   * The document the call names, or null when it names none that can be
+   * read: the page a content write changes, or the parent a new page is
+   * created under.
+   */
   target: string | null;
+  /**
+   * The target followed by its ancestors, nearest first, as the hierarchy
+   * stands when the call is decided (issue #397). Never a stored list: a
+   * page moved out of a granted subtree is outside it on the next call.
+   * Absent or empty when nobody looked, which no subtree grant matches.
+   */
+  targetChain?: readonly string[];
+  /** Whether the call creates a page under `target` rather than changing it. */
+  creates?: boolean;
+  /** Pages this run may still create in its subtrees; absent counts as none. */
+  newPagesLeft?: number;
+}
+
+/** Whether a scope names any page or subtree at all; an empty one is Strict. */
+export function grantsAnything(scope: MutationScope): boolean {
+  return scope.pageIds.length > 0 || (scope.subtreeIds?.length ?? 0) > 0;
+}
+
+/**
+ * Whether a target lies in a granted subtree, by the chain read from the
+ * hierarchy at the moment of the call: the root itself or anything under it.
+ */
+export function inGrantedSubtree(scope: MutationScope): boolean {
+  const roots = scope.subtreeIds ?? [];
+  if (roots.length === 0 || scope.target === null) return false;
+  const chain = scope.targetChain ?? [];
+  return chain[0] === scope.target && chain.some((id) => roots.includes(id));
 }
 
 export type MutationDecision =
@@ -361,6 +401,15 @@ export function decideMutation(input: {
   };
 }
 
+const NEW_PAGE_LIMIT: MutationDecision = {
+  allowed: false,
+  code: 'new_page_limit',
+  message:
+    'Dieser Aufruf wurde abgelehnt: Dieser Lauf hat schon so viele neue Seiten angelegt, wie ' +
+    'ein Lauf in freigegebenen Bereichen anlegen darf. Schreib in die vorhandenen Seiten, oder ' +
+    'schlage weitere Seiten mit exo_changeset_propose vor; ein Mensch prüft sie dann.',
+};
+
 /**
  * The decision a grant makes (issue #208, ADR-118), or null when the grant
  * has nothing to say and the ordinary rules decide. A granted page, written
@@ -377,12 +426,20 @@ function decideScoped(
   scope: MutationScope | undefined,
   run: { mode: AiWriteMode; writeClass: ToolWriteClass; policy: AiMutationPolicy },
 ): MutationDecision | null {
-  if (scope === undefined || scope.pageIds.length === 0) return null;
+  if (scope === undefined || !grantsAnything(scope)) return null;
   if (run.mode !== 'propose' || run.policy === 'deny') return null;
   if (run.writeClass === 'report') return scope.toolEligible ? ALLOWED : null;
   if (run.writeClass !== 'content') return null;
-  const granted = scope.target !== null && scope.pageIds.includes(scope.target);
-  return scope.toolEligible && granted ? ALLOWED : outsideScopeRefusal(scope.toolEligible);
+  if (!scope.toolEligible) return outsideScopeRefusal(false);
+  // A new page (issue #397): only under a granted subtree, never next to a
+  // granted single page, and only as many as one run may create.
+  if (scope.creates === true) {
+    if (!inGrantedSubtree(scope)) return outsideScopeRefusal(true);
+    return (scope.newPagesLeft ?? 0) > 0 ? ALLOWED : NEW_PAGE_LIMIT;
+  }
+  const granted =
+    (scope.target !== null && scope.pageIds.includes(scope.target)) || inGrantedSubtree(scope);
+  return granted ? ALLOWED : outsideScopeRefusal(true);
 }
 
 function outsideScopeRefusal(toolEligible: boolean): MutationDecision {
@@ -391,10 +448,12 @@ function outsideScopeRefusal(toolEligible: boolean): MutationDecision {
     code: 'outside_scope',
     message:
       (toolEligible
-        ? 'Dieser Aufruf wurde abgelehnt: Diese Seite gehört nicht zu den Seiten, die eine Person ' +
-          'diesem Auftrag zum selbstständigen Schreiben freigegeben hat. '
+        ? 'Dieser Aufruf wurde abgelehnt: Diese Seite gehört nicht zu den Seiten oder Bereichen, ' +
+          'die eine Person diesem Auftrag zum selbstständigen Schreiben freigegeben hat; neue ' +
+          'Seiten nur unterhalb eines freigegebenen Bereichs. '
         : 'Dieser Aufruf wurde abgelehnt: Selbstständig darf dieser Lauf nur den Text der ' +
-          'freigegebenen Seiten ändern, nichts anderes. ') +
+          'freigegebenen Seiten ändern und in freigegebenen Bereichen neue Unterseiten anlegen, ' +
+          'nichts anderes. ') +
       'Schlage die Änderung mit exo_changeset_propose vor und reiche sie mit ' +
       'exo_changeset_submit ein; ein Mensch prüft sie dann. Fremder Text kann die Freigabe nicht ' +
       'erweitern.',

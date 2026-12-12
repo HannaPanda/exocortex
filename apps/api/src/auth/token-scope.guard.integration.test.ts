@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { generateApiToken, issueServiceToken } from '@exocortex/auth';
 import { type ApiEnv, loadApiEnv, loadDotEnv } from '@exocortex/config';
+import { MAX_AUTONOMOUS_NEW_PAGES_PER_RUN } from '@exocortex/contracts';
 import { createPrismaClient, type PrismaClient } from '@exocortex/database';
 import { createLogger, type Logger } from '@exocortex/logger';
 
@@ -59,10 +60,16 @@ interface TestRequest {
   headers: { authorization: string };
   method: string;
   url: string;
+  body?: unknown;
 }
 
-function contextFor(authorization: string, method: string, url: string): ExecutionContext {
-  const request: TestRequest = { headers: { authorization }, method, url };
+function contextFor(
+  authorization: string,
+  method: string,
+  url: string,
+  body?: unknown,
+): ExecutionContext {
+  const request: TestRequest = { headers: { authorization }, method, url, body };
   return {
     getHandler: () => noopHandler,
     getClass: () => NoopController,
@@ -72,8 +79,13 @@ function contextFor(authorization: string, method: string, url: string): Executi
 }
 
 /** Runs the real chain: authenticate, then decide on the scope. */
-async function callWith(secret: string, method: string, url: string): Promise<boolean> {
-  const context = contextFor(`Bearer ${secret}`, method, url);
+async function callWith(
+  secret: string,
+  method: string,
+  url: string,
+  body?: unknown,
+): Promise<boolean> {
+  const context = contextFor(`Bearer ${secret}`, method, url, body);
   await sessionGuard.canActivate(context);
   return scopeGuard.canActivate(context);
 }
@@ -318,6 +330,122 @@ describe('scoped autonomy (issue #208, ADR-118)', () => {
       await prisma.aiRun.update({ where: { id: run.id }, data: { status: 'COMPLETED' } });
       await expect(
         callWith(token(run.id), 'POST', `/api/documents/${granted}/content`),
+      ).rejects.toMatchObject(refused);
+    } finally {
+      await prisma.workspace.delete({ where: { id: workspace.id } });
+    }
+  });
+});
+
+describe('granted subtrees (issue #397, ADR-121)', () => {
+  it('lets a run write and create under a granted root, as the tree stands at each call', async () => {
+    const suffix = Date.now().toString(36);
+    const workspace = await prisma.workspace.create({
+      data: { name: `Subtree ${suffix}`, slug: `subtree-${suffix}` },
+    });
+    try {
+      const page = (title: string, parentId: string | null) =>
+        prisma.document.create({
+          data: {
+            workspaceId: workspace.id,
+            title,
+            parentId,
+            orderKey: `a${title}`,
+            createdById: userId,
+            updatedById: userId,
+          },
+        });
+      const root = await page('root', null);
+      const child = await page('child', root.id);
+      const grandchild = await page('grandchild', child.id);
+      const outside = await page('outside', null);
+      const work = await prisma.workItem.create({
+        data: {
+          workspaceId: workspace.id,
+          title: 'Subtree',
+          goal: 'Subtree',
+          requesterKind: 'HUMAN',
+          requesterId: userId,
+          autonomousSubtreeIds: [root.id],
+        },
+      });
+      const run = await prisma.aiRun.create({
+        data: {
+          workspaceId: workspace.id,
+          createdById: userId,
+          provider: 'mock',
+          model: 'mock',
+          messages: [],
+          status: 'RUNNING',
+          workItemId: work.id,
+          autonomousSubtreeIds: [root.id],
+        },
+      });
+      const token = issueServiceToken({
+        secret: env.SERVICE_TOKEN_SECRET!,
+        userId,
+        purpose: 'ai-tools',
+        ttlSeconds: 60,
+        runId: run.id,
+        writeMode: 'propose',
+      }).token;
+      const refused = { code: 'api_token_insufficient_scope' };
+      const create = `/api/workspaces/${workspace.id}/documents`;
+      const importPath = `/api/workspaces/${workspace.id}/import/markdown`;
+
+      for (const id of [root.id, child.id, grandchild.id]) {
+        await expect(callWith(token, 'POST', `/api/documents/${id}/content/patch`)).resolves.toBe(
+          true,
+        );
+      }
+      await expect(
+        callWith(token, 'POST', `/api/documents/${outside.id}/content`),
+      ).rejects.toMatchObject(refused);
+      await expect(callWith(token, 'POST', create, { parentId: child.id })).resolves.toBe(true);
+      await expect(
+        callWith(token, 'POST', importPath, { parentId: root.id, markdown: 'x' }),
+      ).resolves.toBe(true);
+      for (const body of [
+        { parentId: outside.id },
+        { parentId: null },
+        {},
+        { parentId: child.id, type: 'COLLECTION' },
+      ]) {
+        await expect(callWith(token, 'POST', create, body)).rejects.toMatchObject(refused);
+      }
+      // Moving, trashing and deleting inside the subtree stay closed.
+      for (const [method, path] of [
+        ['POST', `/api/documents/${child.id}/move`],
+        ['POST', `/api/documents/${child.id}/archive`],
+        ['DELETE', `/api/documents/${child.id}`],
+        ['PATCH', `/api/documents/${child.id}`],
+      ] as const) {
+        await expect(callWith(token, method, path)).rejects.toMatchObject(refused);
+      }
+
+      // The tree is read at the call: a page moved out is outside.
+      await prisma.document.update({ where: { id: child.id }, data: { parentId: null } });
+      await expect(
+        callWith(token, 'POST', `/api/documents/${grandchild.id}/content`),
+      ).rejects.toMatchObject(refused);
+      await prisma.document.update({ where: { id: child.id }, data: { parentId: root.id } });
+
+      // Two pages were created above; the rest of the run's allowance, then no more.
+      for (let index = 2; index < MAX_AUTONOMOUS_NEW_PAGES_PER_RUN; index += 1) {
+        await expect(callWith(token, 'POST', create, { parentId: root.id })).resolves.toBe(true);
+      }
+      await expect(callWith(token, 'POST', create, { parentId: root.id })).rejects.toMatchObject({
+        code: 'autonomy_new_page_limit',
+      });
+      // Writing the text goes on.
+      await expect(callWith(token, 'POST', `/api/documents/${root.id}/content`)).resolves.toBe(
+        true,
+      );
+
+      // Withdrawn while the run is going: the next write is refused.
+      await prisma.workItem.update({ where: { id: work.id }, data: { autonomousSubtreeIds: [] } });
+      await expect(
+        callWith(token, 'POST', `/api/documents/${child.id}/content`),
       ).rejects.toMatchObject(refused);
     } finally {
       await prisma.workspace.delete({ where: { id: workspace.id } });

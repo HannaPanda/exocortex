@@ -5,6 +5,7 @@ import {
   type AiWriteMode,
   decideMutation,
   fenceUntrustedContent,
+  isAutonomousCreateTool,
   isAutonomousWriteTool,
   parseExternalMcpFunctionName,
   type UntrustedOrigin,
@@ -35,6 +36,7 @@ import {
   offerExternalTool,
   runExternalToolCall,
 } from './external-tool-call';
+import { createToolGate, WEB_FETCH_TOOL } from './tool-gate';
 import { describeToolImages, type ToolImageDescriber } from './tool-images';
 import {
   repeatHint,
@@ -45,22 +47,13 @@ import {
   WRITE_REPEAT_HINT_AT,
   writeRepeatHint,
 } from './tool-ledger';
-import { mutationScopeFor } from './tool-scope';
+import { type AncestorChain } from './tool-scope';
 
 /** Every tool result is capped here so a single call can never eat the run's whole context. */
 const MAX_RESULT_CHARS = 30_000;
 
 /** A service token is re-minted once it is within this margin of expiring. */
 const REISSUE_MARGIN_MS = 30_000;
-
-/**
- * The one tool with a per-run budget (issue #26).
- *
- * Named here rather than made into a general "budgeted tools" table, because a
- * table with one row is a design decision pretending to be a mechanism. When a
- * second tool needs a budget, that is the moment to build the table.
- */
-const WEB_FETCH_TOOL = 'exo_web_fetch';
 
 /**
  * The tool that opens a domain of the catalogue (issue #121).
@@ -212,6 +205,17 @@ export interface CreateToolRunnerInput {
    */
   autonomousPageIds?: readonly string[];
   /**
+   * The subtrees a person granted this run with everything under them
+   * (issue #397, ADR-121): their pages' text, and new ordinary pages under
+   * them up to `MAX_AUTONOMOUS_NEW_PAGES_PER_RUN`. Same rules as the pages.
+   */
+  autonomousSubtreeIds?: readonly string[];
+  /**
+   * Where a page stands in the tree, read at each call that needs it; only
+   * asked when the run holds a subtree. Absent: no page is under any subtree.
+   */
+  ancestorChain?: AncestorChain;
+  /**
    * `ai.webResearchMaxFetchesPerRun`: web pages this run may read (issue #26).
    *
    * Counted here rather than in the API because only the loop knows what a run
@@ -298,6 +302,8 @@ export type ToolRunnerFactoryInput = Pick<
   | 'mutationPolicy'
   | 'writeMode'
   | 'autonomousPageIds'
+  | 'autonomousSubtreeIds'
+  | 'ancestorChain'
   | 'webFetchesPerRun'
   | 'taskText'
   | 'requiredDomains'
@@ -345,12 +351,16 @@ function createToolOffer(input: CreateToolRunnerInput): ToolOffer {
   // allowed depends on what the run reads next. A restricted write mode
   // (issue #141) keeps only what that mode may call.
   const includeMutating = input.includeMutating && input.mutationPolicy !== 'deny';
-  const scoped = (input.autonomousPageIds?.length ?? 0) > 0 && input.writeMode === 'propose';
+  const pages = input.autonomousPageIds?.length ?? 0;
+  const subtrees = input.autonomousSubtreeIds?.length ?? 0;
+  const scoped = pages + subtrees > 0 && input.writeMode === 'propose';
   const offeredInMode = (tool: AnyToolDefinition): boolean =>
     !tool.mutating ||
-    // A scoped run is offered the page writes its grant can use (issue #208);
-    // which page one may touch is decided per call.
+    // A scoped run is offered the page writes its grant can use (issue #208),
+    // and with a subtree the page creation (issue #397); which page one may
+    // touch is decided per call.
     (scoped && isAutonomousWriteTool(tool.name)) ||
+    (scoped && subtrees > 0 && isAutonomousCreateTool(tool.name)) ||
     decideMutation({
       mutatingToolsEnabled: input.includeMutating,
       policy: 'allow',
@@ -671,7 +681,7 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
   let tokenExpiresAt = 0;
   let client: ExocortexApiClient | null = null;
   const untrustedOrigins: UntrustedOrigin[] = [];
-  let webFetches = 0;
+  const gate = createToolGate(input);
   const ledger = new ToolCallLedger();
 
   /** Mints (or re-mints, close to expiry) the service token and its client. */
@@ -741,49 +751,11 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
     // depends on the tool, on the workspace's switch for writing tools and on
     // what the run has read, never on what the model put in the payload, and
     // never on whether the tool was offered.
-    // The one exception is scoped autonomy (issue #208): which page the call
-    // names is read from the payload, and only ever compared with the grant.
-    const scope = mutationScopeFor(input.autonomousPageIds, tool, argumentsJson);
-    const decision = decideMutation({
-      mutatingToolsEnabled: input.includeMutating,
-      policy: input.mutationPolicy,
-      mutating: tool.mutating,
-      untrustedOrigins,
-      writeMode: input.writeMode,
-      writeClass: tool.writeClass,
-      scope,
-    });
-    if (!decision.allowed) {
-      input.logger.warn('Refused a mutating tool call', {
-        tool: name,
-        correlationId,
-        code: decision.code,
-        untrustedOrigins,
-        scope,
-      });
-      return { text: decision.message, isError: true, refused: true, failureCode: decision.code };
-    }
-
-    // The budget is spent on the call, not on the page: a fetch that failed
-    // still cost a round trip and a browser render, and a run allowed to keep
-    // retrying a broken address until one succeeds has no budget at all.
-    if (name === WEB_FETCH_TOOL) {
-      if (webFetches >= input.webFetchesPerRun) {
-        input.logger.info('Refused a web fetch over the run budget', {
-          correlationId,
-          limit: input.webFetchesPerRun,
-        });
-        return {
-          text:
-            `Dieser Lauf hat sein Kontingent von ${input.webFetchesPerRun} Webseiten aufgebraucht. ` +
-            'Arbeite mit dem, was du schon gelesen hast, und sage, was du sonst noch nachschlagen würdest.',
-          isError: true,
-          refused: true,
-          failureCode: 'budget_exhausted',
-        };
-      }
-      webFetches += 1;
-    }
+    // The one exception is scoped autonomy (issues #208 and #397): which page
+    // the call names is read from the payload, and only ever compared with
+    // the grant and the tree.
+    const pass = await gate.check({ tool, argumentsJson, untrustedOrigins, correlationId });
+    if ('refused' in pass) return pass;
 
     let args: unknown;
     try {
@@ -804,6 +776,7 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
     try {
       const result = await runWithImagesDescribed(input, tool, ensureClient(), args, correlationId);
       const isError = result.isError ?? false;
+      gate.settle(pass, isError);
       // The catalogue can say what a domain holds; only the loop can hand its
       // tools to the next turn (issue #121).
       const toolbox = openFromToolbox({

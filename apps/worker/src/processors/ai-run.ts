@@ -291,7 +291,7 @@ async function resolveRunPolicy(input: {
   const writeMode = autonomy.writeMode;
   const roleNote = await profileMessage({ prisma, profile, workspaceId: run.workspaceId });
   const modeNote = writeModeMessage(writeMode, run.workItemId !== null);
-  const scopeNote = await autonomyMessage(prisma, autonomy.pageIds);
+  const scopeNote = await autonomyMessage(prisma, autonomy);
   const base = deriveAiRunTimeouts(settings);
   const limits = evalLimits(
     evalHold,
@@ -306,6 +306,7 @@ async function resolveRunPolicy(input: {
     evalHold,
     writeMode,
     autonomousPageIds: autonomy.pageIds,
+    autonomousSubtreeIds: autonomy.subtreeIds,
     notes: [
       ...(roleNote === null ? [] : [{ key: 'agent_role' as const, message: roleNote }]),
       ...(modeNote === null ? [] : [{ key: 'write_mode' as const, message: modeNote }]),
@@ -436,6 +437,7 @@ async function markRunning(input: {
   usedOwnKey: boolean;
   writeMode: AiWriteMode;
   autonomousPageIds: readonly string[];
+  autonomousSubtreeIds: readonly string[];
   profile: RunProfile | null;
   correlationId: string;
 }): Promise<void> {
@@ -452,6 +454,7 @@ async function markRunning(input: {
       // The grant this run starts with (issue #208): the API reads it on
       // every write, beside the work item's current one.
       autonomousPageIds: [...input.autonomousPageIds],
+      autonomousSubtreeIds: [...input.autonomousSubtreeIds],
       // Where the logs of this run are (issue #145): every line it writes
       // carries this id.
       correlationId: input.correlationId,
@@ -693,6 +696,7 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
       usedOwnKey: ownKeyPays(run.provider, key.usedOwnKey),
       writeMode,
       autonomousPageIds: policy.autonomousPageIds,
+      autonomousSubtreeIds: policy.autonomousSubtreeIds,
       profile,
       correlationId: payload.correlationId,
     });

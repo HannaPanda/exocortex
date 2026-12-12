@@ -318,6 +318,87 @@ describe('scoped autonomy (issue #208, ADR-118)', () => {
   });
 });
 
+describe('granted subtrees (issue #397, ADR-121)', () => {
+  const ROOT = 'doc_root_00001';
+  const CHILD = 'doc_child_0001';
+  const OUTSIDE = 'doc_outside_01';
+  // The tree as the loop asks for it at each call.
+  const tree: Record<string, string[]> = {
+    [ROOT]: [ROOT],
+    [CHILD]: [CHILD, ROOT],
+    [OUTSIDE]: [OUTSIDE],
+  };
+  const scoped = () => {
+    const runner = runnerWith({
+      writeMode: 'propose',
+      autonomousSubtreeIds: [ROOT],
+      ancestorChain: (id) => Promise.resolve(tree[id] ?? []),
+    });
+    runner.noteUntrustedContent('web');
+    return runner;
+  };
+  const call = (name: string, args: Record<string, unknown>) => ({
+    name,
+    argumentsJson: JSON.stringify(args),
+    correlationId: 'corr-subtree',
+  });
+
+  it('offers page creation only to a run holding a subtree', () => {
+    const names = (overrides: Partial<CreateToolRunnerInput>) =>
+      runnerWith({
+        writeMode: 'propose',
+        taskText: 'Lege eine Seite an.',
+        ...overrides,
+      }).definitions.map((definition) => definition.name);
+    expect(names({ autonomousSubtreeIds: [ROOT] })).toContain('exo_page_create');
+    expect(names({ autonomousPageIds: [ROOT] })).not.toContain('exo_page_create');
+    expect(names({ autonomousSubtreeIds: [ROOT] })).not.toContain('exo_page_move');
+  });
+
+  it('lets the root and every page under it be written, and nothing beside it', async () => {
+    for (const documentId of [ROOT, CHILD]) {
+      const result = await scoped().run(call('exo_page_patch', { documentId, markdown: 'x' }));
+      expect(result.refused).toBe(false);
+    }
+    const outside = await scoped().run(
+      call('exo_page_write', { documentId: OUTSIDE, markdown: 'x' }),
+    );
+    expect(outside).toMatchObject({ refused: true, failureCode: 'outside_scope' });
+  });
+
+  it('lets a page be created under the subtree, never at the top or beside it', async () => {
+    const inside = await scoped().run(
+      call('exo_page_create', { workspaceId: 'ws_1', parentId: CHILD, title: 'Neu' }),
+    );
+    expect(inside.refused).toBe(false);
+    for (const parentId of [OUTSIDE, null, undefined]) {
+      const result = await scoped().run(
+        call('exo_page_create', { workspaceId: 'ws_1', parentId, title: 'Neu' }),
+      );
+      expect(result).toMatchObject({ refused: true, failureCode: 'outside_scope' });
+    }
+  });
+
+  it('keeps moving, renaming and deleting inside the subtree closed', async () => {
+    for (const name of ['exo_page_move', 'exo_page_rename', 'exo_page_archive']) {
+      const result = await scoped().run(call(name, { documentId: CHILD, title: 'x' }));
+      expect(result).toMatchObject({ refused: true, failureCode: 'outside_scope' });
+    }
+  });
+
+  it('does not create pages next to a page granted on its own', async () => {
+    const runner = runnerWith({
+      writeMode: 'propose',
+      autonomousPageIds: [ROOT],
+      ancestorChain: (id) => Promise.resolve(tree[id] ?? []),
+    });
+    const result = await runner.run(
+      call('exo_page_create', { workspaceId: 'ws_1', parentId: ROOT, title: 'Neu' }),
+    );
+    expect(result).toMatchObject({ refused: true, failureCode: 'outside_scope' });
+  });
+});
+
 describe('the tool runner as a web-research budget', () => {
   const A_FETCH = {
     name: 'exo_web_fetch',

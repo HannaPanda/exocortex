@@ -1,6 +1,6 @@
 import { type AiRunTimeouts, type AiWriteMode, type Settings } from '@exocortex/contracts';
 import { type AiMessage } from '@exocortex/contracts';
-import { type AiRun } from '@exocortex/database';
+import { type AiRun, loadAncestorChain } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { toolOfferNote } from '@exocortex/mcp-tools';
 
@@ -26,6 +26,8 @@ export interface RunPolicy {
   writeMode: AiWriteMode;
   /** The pages a person granted this run to write by itself (issue #208); empty when none. */
   autonomousPageIds: string[];
+  /** The subtrees a person granted it with everything under them (issue #397); empty when none. */
+  autonomousSubtreeIds: string[];
   /** System messages before the conversation: the role, then the mode. */
   notes: RunNote[];
   timeouts: AiRunTimeouts;
@@ -121,6 +123,10 @@ function createRunToolRunner(
     mutationPolicy: settings['ai.untrustedContentPolicy'],
     writeMode: policy.writeMode,
     autonomousPageIds: policy.autonomousPageIds,
+    autonomousSubtreeIds: policy.autonomousSubtreeIds,
+    // Where a page stands in the tree, asked at each call (issue #397): a
+    // subtree grant is never a stored list of the pages under it.
+    ancestorChain: (documentId) => loadAncestorChain(input.dependencies.prisma, documentId),
     // Zero when web research is off, which is also how the fetch tool
     // disappears from the catalogue instead of refusing every call.
     webFetchesPerRun: settings['ai.webResearchEnabled']

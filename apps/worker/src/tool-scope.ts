@@ -1,35 +1,72 @@
 import {
+  isAutonomousCreateTool,
   isAutonomousWriteTool,
   isAutonomyEligibleTool,
   type MutationScope,
 } from '@exocortex/contracts';
 import { type AnyToolDefinition } from '@exocortex/mcp-tools';
 
+/** What a run was granted (issues #208 and #397), from its snapshot. */
+export interface RunGrant {
+  pageIds: readonly string[];
+  subtreeIds: readonly string[];
+}
+
+/** The page itself followed by its ancestors, nearest first, as the tree stands now. */
+export type AncestorChain = (documentId: string) => Promise<readonly string[]>;
+
 /**
  * The grant as `decideMutation` reads it (issue #208, ADR-118), or
  * `undefined` for a run without one. The target is the document the call
  * names: every one of `AUTONOMOUS_WRITE_TOOLS` takes the page it writes as
- * `documentId` and puts it into the route's path, which is what the API
- * compares again. A payload that does not parse names none, and is refused
- * outside the grant before it is refused as invalid.
+ * `documentId` and puts it into the route's path, and `exo_page_create`
+ * takes the page it creates under as `parentId` (issue #397); the API
+ * compares the same value again. A payload that does not parse names none,
+ * and is refused outside the grant before it is refused as invalid.
+ *
+ * With a subtree in the grant the target's place in the tree is read here,
+ * at the call, never from a list kept since the run started: a page moved
+ * out of a granted subtree is outside it from the next call on.
  */
-export function mutationScopeFor(
-  autonomousPageIds: readonly string[] | undefined,
-  tool: AnyToolDefinition,
-  argumentsJson: string,
-): MutationScope | undefined {
-  const pageIds = autonomousPageIds ?? [];
-  if (pageIds.length === 0 || !tool.mutating) return undefined;
-  const target = isAutonomousWriteTool(tool.name) ? documentIdOf(argumentsJson) : null;
-  return { pageIds, toolEligible: isAutonomyEligibleTool(tool.name), target };
+export async function mutationScopeFor(input: {
+  grant: RunGrant | undefined;
+  tool: AnyToolDefinition;
+  argumentsJson: string;
+  /** Pages this run may still create in its subtrees. */
+  newPagesLeft: number;
+  ancestorChain: AncestorChain | undefined;
+}): Promise<MutationScope | undefined> {
+  const pageIds = input.grant?.pageIds ?? [];
+  const subtreeIds = input.grant?.subtreeIds ?? [];
+  const { tool } = input;
+  if ((pageIds.length === 0 && subtreeIds.length === 0) || !tool.mutating) return undefined;
+  const creates = isAutonomousCreateTool(tool.name);
+  const target = isAutonomousWriteTool(tool.name)
+    ? stringField(input.argumentsJson, 'documentId')
+    : creates
+      ? stringField(input.argumentsJson, 'parentId')
+      : null;
+  const targetChain =
+    target === null || subtreeIds.length === 0 || input.ancestorChain === undefined
+      ? []
+      : await input.ancestorChain(target);
+  return {
+    pageIds,
+    subtreeIds,
+    toolEligible: isAutonomyEligibleTool(tool.name),
+    target,
+    targetChain,
+    creates,
+    newPagesLeft: input.newPagesLeft,
+  };
 }
 
-function documentIdOf(argumentsJson: string): string | null {
+function stringField(argumentsJson: string, field: 'documentId' | 'parentId'): string | null {
   try {
     const parsed = JSON.parse(argumentsJson) as unknown;
     if (typeof parsed !== 'object' || parsed === null) return null;
-    const named = (parsed as { documentId?: unknown }).documentId;
-    return typeof named === 'string' ? named : null;
+    const named = (parsed as Record<string, unknown>)[field];
+    return typeof named === 'string' && named.length > 0 ? named : null;
   } catch {
     return null;
   }

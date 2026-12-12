@@ -8,6 +8,7 @@ import {
 import { Reflector } from '@nestjs/core';
 
 import {
+  autonomousCreateParent,
   autonomousWriteTarget,
   type DeclaredRequestClass,
   isAutonomousResearchRoute,
@@ -16,7 +17,8 @@ import {
   tokenHasScope,
   writeModeAllows,
 } from '@exocortex/auth';
-import { type PrismaClient } from '@exocortex/database';
+import { MAX_AUTONOMOUS_NEW_PAGES_PER_RUN } from '@exocortex/contracts';
+import { loadAncestorChain, type PrismaClient } from '@exocortex/database';
 
 import { AppError } from '../common/app-error';
 import { isHttpContext } from '../common/http-context';
@@ -109,39 +111,86 @@ export class TokenScopeGuard implements CanActivate {
    * database on every request, never of the request: the run must still be
    * running, belong to the token's account and hold a grant whose pages are
    * in its own snapshot and still in its work item's grant. A content write
-   * must name one of those pages; searching and fetching the web are open to
-   * a scoped run as they are to a direct one (ADR-033), since a grant exists
-   * for research. A withdrawn grant stops the next write; a later grant never
+   * must name one of those pages, or a page under one of the granted
+   * subtrees as the hierarchy stands now (issue #397); a new page must be an
+   * ordinary page under such a subtree, and the run must still have one of
+   * its new pages left. Searching and fetching the web are open to a scoped
+   * run as they are to a direct one (ADR-033), since a grant exists for
+   * research. A withdrawn grant stops the next write; a later grant never
    * reaches a run that started without it.
    */
   private async grantsPage(request: AuthenticatedRequest, path: string): Promise<boolean> {
     const target = autonomousWriteTarget(request.method, path);
+    const parent =
+      target === null ? autonomousCreateParent(request.method, path, request.body) : null;
     const research = isAutonomousResearchRoute(request.method, path);
     const runId = request.exocortexAiRunId;
-    if ((target === null && !research) || runId === undefined || this.prisma === undefined) {
-      return false;
+    const prisma = this.prisma;
+    if (target === null && parent === null && !research) return false;
+    if (runId === undefined || prisma === undefined) return false;
+    const grant = await heldGrant(prisma, runId, request.exocortexSession?.userId);
+    if (grant === null) return false;
+    if (target === null && parent === null) {
+      return grant.pages.length + grant.subtrees.length > 0;
     }
-    const run = await this.prisma.aiRun.findUnique({
-      where: { id: runId },
-      select: {
-        createdById: true,
-        status: true,
-        autonomousPageIds: true,
-        workItem: { select: { autonomousPageIds: true } },
-      },
-    });
-    if (
-      run === null ||
-      run.createdById !== request.exocortexSession?.userId ||
-      run.status !== 'RUNNING' ||
-      run.workItem === null
-    ) {
-      return false;
-    }
-    const current = new Set(run.workItem.autonomousPageIds);
-    const held = run.autonomousPageIds.filter((id) => current.has(id));
-    return target === null ? held.length > 0 : held.includes(target);
+    if (target !== null && grant.pages.includes(target)) return true;
+    const page = target ?? parent ?? '';
+    if (grant.subtrees.length === 0) return false;
+    const chain = await loadAncestorChain(prisma, page);
+    if (!chain.some((id) => grant.subtrees.includes(id))) return false;
+    return parent === null || reserveNewPage(prisma, runId);
   }
+}
+
+/**
+ * The pages and subtrees the run behind a token still holds: in its own
+ * snapshot and still in its work item's grant, while it is running, for the
+ * account it belongs to. `null` for anything else.
+ */
+async function heldGrant(
+  prisma: PrismaClient,
+  runId: string,
+  userId: string | undefined,
+): Promise<{ pages: string[]; subtrees: string[] } | null> {
+  const run = await prisma.aiRun.findUnique({
+    where: { id: runId },
+    select: {
+      createdById: true,
+      status: true,
+      autonomousPageIds: true,
+      autonomousSubtreeIds: true,
+      workItem: { select: { autonomousPageIds: true, autonomousSubtreeIds: true } },
+    },
+  });
+  if (run === null || run.createdById !== userId || run.status !== 'RUNNING') return null;
+  if (run.workItem === null) return null;
+  return {
+    pages: held(run.autonomousPageIds, run.workItem.autonomousPageIds),
+    subtrees: held(run.autonomousSubtreeIds, run.workItem.autonomousSubtreeIds),
+  };
+}
+
+/**
+ * Spends one of the run's new pages (issue #397), reserved before the page
+ * exists: one conditional update, so two calls in parallel cannot both take
+ * the last. A creation that fails afterwards still spent it.
+ */
+async function reserveNewPage(prisma: PrismaClient, runId: string): Promise<boolean> {
+  const reserved = await prisma.aiRun.updateMany({
+    where: { id: runId, autonomousPagesCreated: { lt: MAX_AUTONOMOUS_NEW_PAGES_PER_RUN } },
+    data: { autonomousPagesCreated: { increment: 1 } },
+  });
+  if (reserved.count === 1) return true;
+  throw new AppError(
+    'autonomy_new_page_limit',
+    `This run has created the ${MAX_AUTONOMOUS_NEW_PAGES_PER_RUN} pages one run may create in its granted subtrees`,
+  );
+}
+
+/** The ids in the run's snapshot that its work item still grants. */
+function held(snapshot: readonly string[], current: readonly string[]): string[] {
+  const now = new Set(current);
+  return snapshot.filter((id) => now.has(id));
 }
 
 /** The request path without the query string; scopes never depend on the query. */

@@ -167,10 +167,15 @@ describe('resolveRunAutonomy', () => {
   };
 
   it('turns a grant into a proposing run with its pages, once each', () => {
-    expect(resolveRunAutonomy(base)).toEqual({ writeMode: 'propose', pageIds: [GRANTED] });
+    expect(resolveRunAutonomy(base)).toEqual({
+      writeMode: 'propose',
+      pageIds: [GRANTED],
+      subtreeIds: [],
+    });
     expect(resolveRunAutonomy({ ...base, writeMode: 'propose' })).toEqual({
       writeMode: 'propose',
       pageIds: [GRANTED],
+      subtreeIds: [],
     });
   });
 
@@ -219,10 +224,91 @@ describe('resolveRunAutonomy', () => {
       'exo_push_send',
       'exo_comment_create',
       'exo_invitation_create',
-      'exo_page_create',
       'exo_work_item_delegate',
     ]) {
       expect(isAutonomyEligibleTool(name), name).toBe(false);
     }
+    // Creating a page is eligible since issue #397, but only under a granted
+    // subtree; beside a page granted on its own it is refused (see below).
+  });
+});
+
+describe('decideMutation with a granted subtree (issue #397)', () => {
+  const ROOT = 'page_root_00001';
+  const decide = (scope: MutationScope) =>
+    decideMutation({
+      mutatingToolsEnabled: true,
+      policy: 'guarded',
+      mutating: true,
+      untrustedOrigins: WEB,
+      writeMode: 'propose',
+      scope,
+    });
+  const subtree = (overrides: Partial<MutationScope>): MutationScope => ({
+    pageIds: [],
+    subtreeIds: [ROOT],
+    toolEligible: true,
+    target: null,
+    ...overrides,
+  });
+
+  it('writes the root and every page whose chain reaches it', () => {
+    expect(decide(subtree({ target: ROOT, targetChain: [ROOT] })).allowed).toBe(true);
+    expect(decide(subtree({ target: 'child', targetChain: ['child', 'mid', ROOT] })).allowed).toBe(
+      true,
+    );
+  });
+
+  it('refuses a page whose chain does not reach a root, or was never looked up', () => {
+    for (const scope of [
+      subtree({ target: 'outside', targetChain: ['outside', 'top'] }),
+      subtree({ target: 'child' }),
+      // A chain for another page proves nothing about this one.
+      subtree({ target: 'child', targetChain: ['other', ROOT] }),
+      subtree({ target: null, targetChain: [ROOT] }),
+    ]) {
+      expect(decide(scope)).toMatchObject({ allowed: false, code: 'outside_scope' });
+    }
+  });
+
+  it('creates under the subtree while the run has pages left, never beside a single page', () => {
+    const create = (overrides: Partial<MutationScope>) =>
+      decide(subtree({ creates: true, target: ROOT, targetChain: [ROOT], ...overrides }));
+    expect(create({ newPagesLeft: 1 }).allowed).toBe(true);
+    expect(create({ newPagesLeft: 0 })).toMatchObject({ allowed: false, code: 'new_page_limit' });
+    expect(create({})).toMatchObject({ allowed: false, code: 'new_page_limit' });
+    expect(create({ subtreeIds: [], pageIds: [ROOT], newPagesLeft: 5 })).toMatchObject({
+      allowed: false,
+      code: 'outside_scope',
+    });
+    expect(create({ target: 'outside', targetChain: ['outside'], newPagesLeft: 5 })).toMatchObject({
+      allowed: false,
+      code: 'outside_scope',
+    });
+  });
+
+  it('keeps a run with subtrees but no pages scoped, and Strict without either', () => {
+    expect(
+      resolveRunAutonomy({
+        grantedPageIds: [],
+        grantedSubtreeIds: [ROOT],
+        writeMode: 'direct',
+        policy: 'guarded',
+        mutatingToolsEnabled: true,
+        evalRun: false,
+      }),
+    ).toEqual({ writeMode: 'propose', pageIds: [], subtreeIds: [ROOT] });
+    expect(
+      resolveRunAutonomy({
+        grantedPageIds: [],
+        grantedSubtreeIds: [ROOT],
+        writeMode: 'read_only',
+        policy: 'guarded',
+        mutatingToolsEnabled: true,
+        evalRun: false,
+      }),
+    ).toEqual({ writeMode: 'read_only', pageIds: [], subtreeIds: [] });
+    expect(isAutonomyEligibleTool('exo_page_create')).toBe(true);
+    expect(isAutonomyEligibleTool('exo_page_move')).toBe(false);
   });
 });

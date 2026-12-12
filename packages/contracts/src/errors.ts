@@ -297,6 +297,8 @@ export const API_ERROR_CODES = [
   'work_item_autonomy_human_only',
   /** A granted page is not an editable page of the work item's workspace (issue #208). */
   'work_item_autonomy_page_invalid',
+  /** A scoped run has created as many pages in its granted subtrees as one run may (issue #397). */
+  'autonomy_new_page_limit',
   /** The deployment does not allow external MCP servers (`ai.externalMcpEnabled`, issue #196). */
   'external_mcp_disabled',
   /** Connecting a server or approving its tools is a person's, at the browser (issue #196). */
@@ -633,6 +635,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   workflow_human_only: 403,
   work_item_autonomy_human_only: 403,
   work_item_autonomy_page_invalid: 422,
+  autonomy_new_page_limit: 403,
   external_mcp_disabled: 409,
   external_mcp_human_only: 403,
   calendar_account_not_found: 404,

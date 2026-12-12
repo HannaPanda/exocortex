@@ -2822,38 +2822,46 @@ model AiRun {
   /// No `@map`: every other column on this model keeps Prisma's default
   /// camelCase-to-camelCase mapping (see e.g. `workspaceId`), so this one does
   /// too -- verified against the generated migration SQL.
-  conversationId       String?
-  conversation         AiConversation?      @relation(fields: [conversationId], references: [id], onDelete: SetNull)
-  reasoningLevel       AiReasoningLevel     @default(NONE)
+  conversationId         String?
+  conversation           AiConversation?      @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+  reasoningLevel         AiReasoningLevel     @default(NONE)
   /// Number of tool round-trips this run performed.
-  toolIterations       Int                  @default(0)
+  toolIterations         Int                  @default(0)
   /// The write mode this run was held to, written when it starts (issue #141).
-  writeMode            AiWriteMode?
+  writeMode              AiWriteMode?
   /// The granted pages this run may write by itself (issue #208, ADR-118),
   /// written when it starts. The API lets a write through only for a page in
   /// this snapshot and in its work item's current grant, so a grant withdrawn
   /// mid-run stops the next write and a later grant never reaches this run.
-  autonomousPageIds    String[]             @default([])
+  autonomousPageIds      String[]             @default([])
+  /// The granted subtree roots this run started with (issue #397, ADR-121),
+  /// held to the same rule as the pages above. Whether a page lies under one
+  /// is asked of the hierarchy on every write, never stored.
+  autonomousSubtreeIds   String[]             @default([])
+  /// New pages this run has created in its granted subtrees (issue #397). The
+  /// API reserves one before it lets a creation through, in one conditional
+  /// update, so two parallel calls cannot both take the last.
+  autonomousPagesCreated Int                  @default(0)
   /// The piece of delegated work this run is an attempt at (issue #138,
   /// ADR-066). `SetNull`: deleting the item leaves the run and its cost in
   /// the usage report.
-  workItemId           String?
-  workItem             WorkItem?            @relation(fields: [workItemId], references: [id], onDelete: SetNull)
+  workItemId             String?
+  workItem               WorkItem?            @relation(fields: [workItemId], references: [id], onDelete: SetNull)
   /// The agent profile this run worked under (issue #143, ADR-071), written
   /// when it starts. The snapshot beside it is what the profile said at that
   /// moment, so a profile edited or deleted later does not rewrite history.
-  agentProfileId       String?
-  agentProfile         AgentProfile?        @relation(fields: [agentProfileId], references: [id], onDelete: SetNull)
+  agentProfileId         String?
+  agentProfile           AgentProfile?        @relation(fields: [agentProfileId], references: [id], onDelete: SetNull)
   /// Shaped by `agentProfileSnapshotSchema`.
-  agentProfileSnapshot Json?
+  agentProfileSnapshot   Json?
   /// What this run left for a person to decide (issue #139).
-  attention            AttentionItem[]
-  changesets           Changeset[]
+  attention              AttentionItem[]
+  changesets             Changeset[]
   /// Where the work stood while this run did it (issue #142).
-  checkpoints          WorkItemCheckpoint[]
+  checkpoints            WorkItemCheckpoint[]
   /// Tool calls this run made, where `toolIterations` counts the rounds they
   /// arrived in: one round can carry several calls.
-  toolCalls            Int                  @default(0)
+  toolCalls              Int                  @default(0)
 
   /// What the model was offered, and what that weighed (issue #121).
   ///
@@ -4707,25 +4715,29 @@ model WorkItem {
   /// The most the runs of this item may cost, in millionths of a dollar.
   /// Checked before a run is started, against what the linked runs already
   /// cost; a run in progress is not stopped by it.
-  budgetMicroUsd Int?
-  dueAt          DateTime?
+  budgetMicroUsd       Int?
+  dueAt                DateTime?
   /// How a run of the built-in AI on this work may change things (issue
   /// #141): only ever stricter than the workspace's `ai.writeMode`. Null
   /// inherits it.
-  writeMode      AiWriteMode?
+  writeMode            AiWriteMode?
   /// Scoped autonomy (issue #208, ADR-118): pages of this workspace a person
   /// granted, which a run on this work may change by itself even after
   /// reading foreign text. Ids, not a relation: a page that is gone is simply
   /// not written. Empty is Strict. Written only by a person at the browser,
   /// never copied to a child or a duplicate.
-  autonomousPageIds   String[]  @default([])
-  autonomyGrantedById String?
-  autonomyGrantedAt   DateTime?
+  autonomousPageIds    String[]      @default([])
+  /// Roots granted with everything under them (issue #397, ADR-121): the
+  /// run may change their text and the text below, and create ordinary
+  /// pages under them. Resolved against the hierarchy on every write.
+  autonomousSubtreeIds String[]      @default([])
+  autonomyGrantedById  String?
+  autonomyGrantedAt    DateTime?
   /// The agent profile its runs work under (issue #143, ADR-071). Null uses
   /// the workspace's default profile when there is one, and no profile
   /// otherwise. `SetNull`: deleting a profile leaves the work, unprofiled.
-  agentProfileId String?
-  agentProfile   AgentProfile? @relation(fields: [agentProfileId], references: [id], onDelete: SetNull)
+  agentProfileId       String?
+  agentProfile         AgentProfile? @relation(fields: [agentProfileId], references: [id], onDelete: SetNull)
 
   /// The item this one is part of. Same workspace, no cycle -- both checked
   /// by the API, since neither can be a foreign key's job.

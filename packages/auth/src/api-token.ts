@@ -260,6 +260,30 @@ export function autonomousWriteTarget(method: string, path: string): string | nu
 }
 
 /**
+ * The two routes `exo_page_create` uses (issue #397, ADR-121): an empty
+ * page, or one created from Markdown. A scoped run may use them under a
+ * parent inside a granted subtree, for an ordinary page only.
+ */
+const AUTONOMOUS_CREATE_ROUTE = /^\/api\/workspaces\/([^/]+)\/(?:documents|import\/markdown)$/u;
+
+/**
+ * The parent a request would create a page under, when it is one of the
+ * creations scoped autonomy can let through; `null` for every other request,
+ * for a page at the top of the workspace, and for anything but an ordinary
+ * page. Read from the body before the route's own validation, so anything
+ * that is not plainly a string is refused here rather than guessed at.
+ * Whether the parent lies in a granted subtree is the caller's question,
+ * asked of the hierarchy.
+ */
+export function autonomousCreateParent(method: string, path: string, body: unknown): string | null {
+  if (method.toUpperCase() !== 'POST' || !AUTONOMOUS_CREATE_ROUTE.test(path)) return null;
+  if (typeof body !== 'object' || body === null) return null;
+  const fields = body as { parentId?: unknown; type?: unknown };
+  if (fields.type !== undefined && fields.type !== 'PAGE') return null;
+  return typeof fields.parentId === 'string' && fields.parentId.length > 0 ? fields.parentId : null;
+}
+
+/**
  * Searching and fetching the web (issue #26, ADR-033): writes by class,
  * because a fetch spends a browser render and names an address outside, so a
  * read-only token or run may not make one. A scoped run (issue #208) may, as

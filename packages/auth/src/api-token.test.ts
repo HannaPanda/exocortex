@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   apiTokenHashesMatch,
+  autonomousCreateParent,
   autonomousWriteTarget,
   generateApiToken,
   hashApiToken,
@@ -274,5 +275,43 @@ describe('autonomousWriteTarget (issue #208)', () => {
 
   it('keeps granting autonomy an admin request no token can make', () => {
     expect(requestClassFor('PUT', '/api/work-items/wi_00001/autonomy')).toBe('admin');
+  });
+});
+
+describe('autonomousCreateParent (issue #397)', () => {
+  it('names the parent of an ordinary page created empty or from Markdown', () => {
+    for (const path of ['/api/workspaces/ws_1/documents', '/api/workspaces/ws_1/import/markdown']) {
+      expect(autonomousCreateParent('POST', path, { parentId: 'doc_1', title: 'x' })).toBe('doc_1');
+      expect(autonomousCreateParent('post', path, { parentId: 'doc_1', type: 'PAGE' })).toBe(
+        'doc_1',
+      );
+    }
+    expect(requestClassFor('POST', '/api/workspaces/ws_1/documents')).toBe('write');
+    expect(requestClassFor('POST', '/api/workspaces/ws_1/import/markdown')).toBe('write');
+  });
+
+  it('names nothing for the top of a workspace, another type or another route', () => {
+    const create = '/api/workspaces/ws_1/documents';
+    expect(autonomousCreateParent('POST', create, { title: 'x' })).toBeNull();
+    expect(autonomousCreateParent('POST', create, { parentId: null })).toBeNull();
+    expect(autonomousCreateParent('POST', create, { parentId: '' })).toBeNull();
+    expect(autonomousCreateParent('POST', create, { parentId: 7 })).toBeNull();
+    expect(
+      autonomousCreateParent('POST', create, { parentId: 'doc_1', type: 'COLLECTION' }),
+    ).toBeNull();
+    expect(
+      autonomousCreateParent('POST', create, { parentId: 'doc_1', type: 'PROJECT' }),
+    ).toBeNull();
+    expect(autonomousCreateParent('POST', create, null)).toBeNull();
+    expect(autonomousCreateParent('PUT', create, { parentId: 'doc_1' })).toBeNull();
+    for (const path of [
+      '/api/workspaces/ws_1/documents/doc_1',
+      '/api/workspaces/ws_1/import/notion',
+      '/api/workspaces/ws_1/templates/t1/use',
+      '/api/workspaces/ws_1/databases',
+      '/api/documents/doc_1/content/extract-section',
+    ]) {
+      expect(autonomousCreateParent('POST', path, { parentId: 'doc_1' })).toBeNull();
+    }
   });
 });

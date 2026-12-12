@@ -22,6 +22,20 @@ import { idSchema, isoDateTimeSchema } from './primitives';
 export const MAX_AUTONOMOUS_PAGES = 20;
 
 /**
+ * How many subtrees one work item may grant (issue #397, ADR-121). A subtree
+ * is a root page with everything under it, now and later, so each one is a
+ * larger decision than a page and the list is shorter.
+ */
+export const MAX_AUTONOMOUS_SUBTREES = 5;
+
+/**
+ * How many new pages one run may create in its granted subtrees (issue
+ * #397). Counted on the run by the API, which reserves one before the page
+ * is created; a creation that fails afterwards still spent it.
+ */
+export const MAX_AUTONOMOUS_NEW_PAGES_PER_RUN = 10;
+
+/**
  * The tools that may write a granted page without a person in between. Each
  * one changes a page's text and nothing else, through one of the routes
  * `autonomousWriteTarget` in `@exocortex/auth` lets through; renaming,
@@ -49,14 +63,27 @@ export const AUTONOMOUS_REPORT_TOOLS = [
   'exo_chat_ask',
 ] as const;
 
+/**
+ * The tool that creates a page in a granted subtree (issue #397). An
+ * ordinary page only, under a parent the subtree holds; a database, a
+ * project, a template or a page extracted out of another one stay proposals.
+ */
+export const AUTONOMOUS_CREATE_TOOLS = ['exo_page_create'] as const;
+
 export function isAutonomousWriteTool(name: string): boolean {
   return (AUTONOMOUS_WRITE_TOOLS as readonly string[]).includes(name);
 }
 
-/** Whether a scoped run may call this tool after foreign text (either list). */
+export function isAutonomousCreateTool(name: string): boolean {
+  return (AUTONOMOUS_CREATE_TOOLS as readonly string[]).includes(name);
+}
+
+/** Whether a scoped run may call this tool after foreign text (any of the three lists). */
 export function isAutonomyEligibleTool(name: string): boolean {
   return (
-    isAutonomousWriteTool(name) || (AUTONOMOUS_REPORT_TOOLS as readonly string[]).includes(name)
+    isAutonomousWriteTool(name) ||
+    isAutonomousCreateTool(name) ||
+    (AUTONOMOUS_REPORT_TOOLS as readonly string[]).includes(name)
   );
 }
 
@@ -80,6 +107,14 @@ export type AutonomousPage = z.infer<typeof autonomousPageSchema>;
 export const workItemAutonomySchema = z.object({
   mode: z.enum(WORK_ITEM_AUTONOMY_MODES),
   pages: z.array(autonomousPageSchema),
+  /**
+   * Roots granted with everything under them (issue #397): their text, the
+   * text of every page below, and new sub-pages up to
+   * `newPagesPerRun` per run.
+   */
+  subtrees: z.array(autonomousPageSchema),
+  /** `MAX_AUTONOMOUS_NEW_PAGES_PER_RUN`, said beside the subtrees. */
+  newPagesPerRun: z.number().int().nonnegative(),
   grantedBy: z.object({ id: idSchema, name: z.string() }).nullable(),
   grantedAt: isoDateTimeSchema.nullable(),
   /**
@@ -92,12 +127,15 @@ export const workItemAutonomySchema = z.object({
 export type WorkItemAutonomy = z.infer<typeof workItemAutonomySchema>;
 
 /**
- * Granting or withdrawing. An empty list is Strict. Only a person at the
+ * Granting or withdrawing. Two empty lists are Strict. Only a person at the
  * browser may send it; the API refuses every token, the built-in AI's
- * included, the way publishing a workflow is refused (ADR-080).
+ * included, the way publishing a workflow is refused (ADR-080). A request
+ * that leaves `subtreeIds` out withdraws the subtrees: the request is the
+ * whole grant, never a patch of it.
  */
 export const setWorkItemAutonomyRequestSchema = z.object({
   pageIds: z.array(idSchema).max(MAX_AUTONOMOUS_PAGES),
+  subtreeIds: z.array(idSchema).max(MAX_AUTONOMOUS_SUBTREES).default([]),
 });
 export type SetWorkItemAutonomyRequest = z.infer<typeof setWorkItemAutonomyRequestSchema>;
 
@@ -106,6 +144,8 @@ export interface RunAutonomy {
   writeMode: AiWriteMode;
   /** The granted pages this run may write; empty for every run that is not scoped. */
   pageIds: string[];
+  /** The granted subtree roots (issue #397); empty for every run that is not scoped. */
+  subtreeIds: string[];
 }
 
 /**
@@ -118,6 +158,8 @@ export interface RunAutonomy {
  */
 export function resolveRunAutonomy(input: {
   grantedPageIds: readonly string[];
+  /** Absent for a caller that knows only pages. */
+  grantedSubtreeIds?: readonly string[];
   writeMode: AiWriteMode;
   policy: AiMutationPolicy;
   mutatingToolsEnabled: boolean;
@@ -125,16 +167,17 @@ export function resolveRunAutonomy(input: {
   evalRun: boolean;
 }): RunAutonomy {
   const pageIds = [...new Set(input.grantedPageIds)];
+  const subtreeIds = [...new Set(input.grantedSubtreeIds ?? [])];
   if (
-    pageIds.length === 0 ||
+    (pageIds.length === 0 && subtreeIds.length === 0) ||
     input.evalRun ||
     !input.mutatingToolsEnabled ||
     input.policy === 'deny' ||
     input.writeMode === 'read_only'
   ) {
-    return { writeMode: input.writeMode, pageIds: [] };
+    return { writeMode: input.writeMode, pageIds: [], subtreeIds: [] };
   }
-  return { writeMode: strictestWriteMode(input.writeMode, 'propose'), pageIds };
+  return { writeMode: strictestWriteMode(input.writeMode, 'propose'), pageIds, subtreeIds };
 }
 
 /** What stops a grant from holding, for the work item's detail; `null` when nothing does. */

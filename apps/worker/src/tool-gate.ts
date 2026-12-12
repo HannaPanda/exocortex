@@ -1,0 +1,134 @@
+import {
+  type AiMutationPolicy,
+  type AiWriteMode,
+  decideMutation,
+  MAX_AUTONOMOUS_NEW_PAGES_PER_RUN,
+  type MutationScope,
+  type UntrustedOrigin,
+} from '@exocortex/contracts';
+import { type Logger } from '@exocortex/logger';
+import { type AnyToolDefinition } from '@exocortex/mcp-tools';
+
+import { type AncestorChain, mutationScopeFor, type RunGrant } from './tool-scope';
+
+/**
+ * The one tool with a per-run budget (issue #26).
+ *
+ * Named here rather than made into a general "budgeted tools" table, because a
+ * table with one row is a design decision pretending to be a mechanism. When a
+ * second tool needs a budget, that is the moment to build the table.
+ */
+export const WEB_FETCH_TOOL = 'exo_web_fetch';
+
+/** A call the gate refused, as the loop hands it back to the model. */
+export interface GateRefusal {
+  text: string;
+  isError: true;
+  refused: true;
+  failureCode: string;
+}
+
+/** What the gate let through, and what it needs to hear once the call is done. */
+export interface GatePass {
+  scope: MutationScope | undefined;
+}
+
+export interface ToolGate {
+  /**
+   * Whether this call may run, decided before its arguments are parsed: by
+   * the tool, the workspace's switch for writing tools, what the run has
+   * read, its write mode, and for a scoped run (issues #208 and #397) the
+   * page the call names, compared with the grant and the tree.
+   */
+  check(input: {
+    tool: AnyToolDefinition;
+    argumentsJson: string;
+    untrustedOrigins: readonly UntrustedOrigin[];
+    correlationId: string;
+  }): Promise<GateRefusal | GatePass>;
+  /** Books a finished call: a page created in a granted subtree counts against the run. */
+  settle(pass: GatePass, isError: boolean): void;
+}
+
+export interface ToolGateInput {
+  includeMutating: boolean;
+  mutationPolicy: AiMutationPolicy;
+  writeMode: AiWriteMode;
+  autonomousPageIds?: readonly string[];
+  autonomousSubtreeIds?: readonly string[];
+  ancestorChain?: AncestorChain;
+  webFetchesPerRun: number;
+  logger: Logger;
+}
+
+/**
+ * The trust boundary of one run's tool loop (ADR-030), with the grant it
+ * holds (ADR-118, ADR-121) and the web-fetch budget (issue #26): everything
+ * that decides whether a call runs at all, apart from the run's profile,
+ * which `usableTool` asks first.
+ */
+export function createToolGate(input: ToolGateInput): ToolGate {
+  const grant: RunGrant | undefined =
+    input.writeMode === 'propose'
+      ? { pageIds: input.autonomousPageIds ?? [], subtreeIds: input.autonomousSubtreeIds ?? [] }
+      : undefined;
+  // Pages this run created in its subtrees (issue #397). The API keeps the
+  // count that decides; this one lets the loop say so before the request.
+  let pagesCreated = 0;
+  let webFetches = 0;
+
+  return {
+    async check({ tool, argumentsJson, untrustedOrigins, correlationId }) {
+      const scope = await mutationScopeFor({
+        grant,
+        tool,
+        argumentsJson,
+        newPagesLeft: MAX_AUTONOMOUS_NEW_PAGES_PER_RUN - pagesCreated,
+        ancestorChain: input.ancestorChain,
+      });
+      const decision = decideMutation({
+        mutatingToolsEnabled: input.includeMutating,
+        policy: input.mutationPolicy,
+        mutating: tool.mutating,
+        untrustedOrigins,
+        writeMode: input.writeMode,
+        writeClass: tool.writeClass,
+        scope,
+      });
+      if (!decision.allowed) {
+        input.logger.warn('Refused a mutating tool call', {
+          tool: tool.name,
+          correlationId,
+          code: decision.code,
+          untrustedOrigins,
+          scope,
+        });
+        return { text: decision.message, isError: true, refused: true, failureCode: decision.code };
+      }
+      // The budget is spent on the call, not on the page: a fetch that failed
+      // still cost a round trip and a browser render, and a run allowed to keep
+      // retrying a broken address until one succeeds has no budget at all.
+      if (tool.name === WEB_FETCH_TOOL) {
+        if (webFetches >= input.webFetchesPerRun) {
+          input.logger.info('Refused a web fetch over the run budget', {
+            correlationId,
+            limit: input.webFetchesPerRun,
+          });
+          return {
+            text:
+              `Dieser Lauf hat sein Kontingent von ${input.webFetchesPerRun} Webseiten aufgebraucht. ` +
+              'Arbeite mit dem, was du schon gelesen hast, und sage, was du sonst noch nachschlagen würdest.',
+            isError: true,
+            refused: true,
+            failureCode: 'budget_exhausted',
+          };
+        }
+        webFetches += 1;
+      }
+      return { scope };
+    },
+    settle(pass, isError) {
+      if (pass.scope?.creates === true && !isError) pagesCreated += 1;
+    },
+  };
+}
