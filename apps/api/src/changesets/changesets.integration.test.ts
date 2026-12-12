@@ -13,6 +13,7 @@ import { AgentProfilesService } from '../agent-profiles/agent-profiles.service';
 import { type ConversationsService } from '../ai/conversations.service';
 import { AttentionService } from '../attention/attention.service';
 import { AttentionCarryOnService } from '../attention/attention-carry-on.service';
+import { supersedeChatQuestions } from '../attention/attention-sync';
 import { ChatQuestionAnswersService } from '../attention/chat-question-answers.service';
 import { AppError } from '../common/app-error';
 import { OutboxService } from '../common/outbox.service';
@@ -79,7 +80,7 @@ const collaboration = {
 } as unknown as CollaborationBridgeService;
 const storage = { deleteObject: async () => undefined } as unknown as ObjectStorage;
 
-const posted: { conversationId: string; content: string }[] = [];
+const posted: { conversationId: string; content: string; prelude: string | null }[] = [];
 
 function human(userId: string): WorkItemActor {
   return { kind: 'human', userId, agentLabel: null };
@@ -177,8 +178,13 @@ beforeAll(async () => {
       userId: string;
       workItemId?: string;
       request: { content: string };
+      answer?: { prelude: string };
     }): Promise<Pick<PostConversationMessageResponse, 'run'>> => {
-      posted.push({ conversationId: input.conversationId, content: input.request.content });
+      posted.push({
+        conversationId: input.conversationId,
+        content: input.request.content,
+        prelude: input.answer?.prelude ?? null,
+      });
       const run = await prisma.aiRun.create({
         data: {
           workspaceId,
@@ -695,7 +701,7 @@ describe('deciding from the approval card (issue #398)', () => {
     return { runId: run.id, conversationId: conversation.id };
   }
 
-  async function proposeTwo(runId: string, page: string) {
+  async function proposeTwo(runId: string, page: string, request: { review?: boolean } = {}) {
     const assistant: WorkItemActor = {
       kind: 'assistant',
       userId: ownerId,
@@ -732,7 +738,7 @@ describe('deciding from the approval card (issue #398)', () => {
     const submitted = await service.submit({
       changesetId: created.changeset.id,
       actor: assistant,
-      request: {},
+      request,
       correlationId,
     });
     return {
@@ -817,12 +823,78 @@ describe('deciding from the approval card (issue #398)', () => {
     expect(after.attentionItem.resolution?.note).toContain('2 veraltet');
   });
 
-  it('carries a chat on with the decision when its run waits on it', async () => {
+  it('waits in the chat for the decision and carries it on as the person (issue #400)', async () => {
     const { runId, conversationId } = await chatRun();
     const page = await pageWith('Eins.\n\nZwei.');
     const { changeset, attentionItemId } = await proposeTwo(runId, page);
-    // A run that paused for this approval: the same carrying on as an answer.
-    await prisma.attentionItem.update({ where: { id: attentionItemId }, data: { blocking: true } });
+    const raised = await prisma.attentionItem.findUniqueOrThrow({
+      where: { id: attentionItemId },
+    });
+    // Addressed to the person chatting, holding the chat like its question would.
+    expect(raised).toMatchObject({ blocking: true, recipientId: ownerId, aiRunId: runId });
+    const before = posted.length;
+
+    await service.apply({
+      changesetId: changeset.id,
+      actor: human(ownerId),
+      request: { changeIds: [changeset.changes[0]!.id] },
+      correlationId,
+    });
+    // A partial decision leaves the rest to decide: nothing goes on yet.
+    expect(posted.length).toBe(before);
+
+    await service.reject({
+      changesetId: changeset.id,
+      actor: human(ownerId),
+      request: { note: 'Der zweite bleibt, wie er ist.' },
+      correlationId,
+    });
+    const carried = posted.slice(before);
+    expect(carried).toHaveLength(1);
+    expect(carried[0]).toMatchObject({ conversationId });
+    expect(carried[0]!.prelude).toBe(
+      '↳ Entscheidung über den Vorschlag „Zwei Absätze“ (1 übernommen, 1 abgelehnt)',
+    );
+    expect(carried[0]!.content).toBe('Teilweise übernommen.\n\nDer zweite bleibt, wie er ist.');
+    const item = await attention.get({ attentionItemId, userId: ownerId });
+    expect(item.attentionItem.resolution?.resumedRunId).toBeDefined();
+  });
+
+  it('goes on with the last of several decisions of one run', async () => {
+    const { runId, conversationId } = await chatRun();
+    const first = await proposeTwo(runId, await pageWith('Eins.\n\nZwei.'));
+    const second = await proposeTwo(runId, await pageWith('Eins.\n\nZwei.'));
+    const before = posted.length;
+
+    await service.apply({
+      changesetId: first.changeset.id,
+      actor: human(ownerId),
+      request: {},
+      correlationId,
+    });
+    expect(posted.length).toBe(before);
+
+    await service.reject({
+      changesetId: second.changeset.id,
+      actor: human(ownerId),
+      request: {},
+      correlationId,
+    });
+    const carried = posted.slice(before);
+    expect(carried).toHaveLength(1);
+    expect(carried[0]).toMatchObject({ conversationId });
+    expect(carried[0]!.prelude).toContain('Entscheidungen über die Vorschläge');
+    expect(carried[0]!.content).toBe('„Zwei Absätze“\nÜbernommen.\n\n„Zwei Absätze“\nAbgelehnt.');
+  });
+
+  it('lets the person write on: the proposal stays decidable and starts no run', async () => {
+    const { runId, conversationId } = await chatRun();
+    const page = await pageWith('Eins.\n\nZwei.');
+    const { changeset, attentionItemId } = await proposeTwo(runId, page);
+    const moved = await supersedeChatQuestions(prisma, conversationId, human(ownerId));
+    expect(moved).toEqual({ settled: [], released: [attentionItemId] });
+    const released = await attention.get({ attentionItemId, userId: ownerId });
+    expect(released.attentionItem).toMatchObject({ status: 'open', blocking: false });
     const before = posted.length;
 
     await service.apply({
@@ -831,18 +903,20 @@ describe('deciding from the approval card (issue #398)', () => {
       request: {},
       correlationId,
     });
-    const carried = posted.slice(before);
-    expect(carried).toHaveLength(1);
-    expect(carried[0]).toMatchObject({ conversationId });
-    expect(carried[0]!.content).toContain('2 übernommen, 0 abgelehnt, 0 veraltet');
-    const item = await attention.get({ attentionItemId, userId: ownerId });
-    expect(item.attentionItem.resolution?.resumedRunId).toBeDefined();
+    expect(posted.length).toBe(before);
+    const decided = await attention.get({ attentionItemId, userId: ownerId });
+    expect(decided.attentionItem.status).toBe('resolved');
+    expect(decided.attentionItem.changeset).toMatchObject({ applied: 2, closed: true });
   });
 
-  it('carries no chat on when its run did not wait', async () => {
+  it('carries no chat on when its run handed in without waiting', async () => {
     const { runId } = await chatRun();
     const page = await pageWith('Eins.\n\nZwei.');
-    const { changeset } = await proposeTwo(runId, page);
+    const { changeset, attentionItemId } = await proposeTwo(runId, page, { review: false });
+    const raised = await prisma.attentionItem.findUniqueOrThrow({
+      where: { id: attentionItemId },
+    });
+    expect(raised).toMatchObject({ blocking: false, recipientId: null });
     const before = posted.length;
     await service.apply({
       changesetId: changeset.id,

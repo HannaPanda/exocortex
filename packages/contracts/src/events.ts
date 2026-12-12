@@ -503,7 +503,8 @@ export type EvalChangedPayload = z.infer<typeof evalChangedPayloadSchema>;
  */
 export const attentionChangedPayloadSchema = z.object({
   attentionItemIds: z.array(idSchema),
-  action: z.enum(['raised', 'settled']),
+  /** `released`: still open, but no longer holding the chat that raised it (issue #400). */
+  action: z.enum(['raised', 'settled', 'released']),
 });
 export type AttentionChangedPayload = z.infer<typeof attentionChangedPayloadSchema>;
 

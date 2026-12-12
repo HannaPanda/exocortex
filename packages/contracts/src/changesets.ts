@@ -225,7 +225,9 @@ export type AddChangesetChangeResponse = z.infer<typeof addChangesetChangeRespon
  * Handing a draft in. It is frozen from here on and waits for a person: one
  * attention item says so. On a work item, `review` (default true) moves the
  * work into `review` and pauses the run that handed it in; the decision
- * carries the run on (ADR-068).
+ * carries the run on (ADR-068). In a chat without a work item the approval
+ * holds the chat the same way and the decision is posted as the person's
+ * next message (issue #400); `review: false` hands it in without waiting.
  */
 export const submitChangesetRequestSchema = z.object({
   review: z.boolean().optional(),

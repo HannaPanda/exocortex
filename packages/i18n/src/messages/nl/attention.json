@@ -109,6 +109,10 @@
   "conversation": {
     "title": "Vraag uit deze chat",
     "intro": "De run is gepauzeerd en wacht op jouw antwoord. Zodra je antwoordt, gaat het hier weer verder.",
+    "titleProposal": "Voorstel uit deze chat",
+    "introProposal": "De run is gepauzeerd en wacht op je beslissing. Zodra je hebt beslist, gaat het hier verder.",
+    "titleBoth": "De run wacht op jou",
+    "introBoth": "De run is gepauzeerd. Zodra je hebt geantwoord en beslist, gaat het hier verder.",
     "titleOpen": "Wacht op jou",
     "introOpen": "De run is klaar en heeft dit voor je klaargezet. Beslis wanneer het jou uitkomt."
   },
@@ -121,6 +125,13 @@
     "send": "Antwoorden",
     "cancel": "Annuleren",
     "hint": "Je kunt ook gewoon hieronder verdergaan in de chat, dan vervalt deze vraag."
+  },
+  "chatDecision": {
+    "applied": "Toegepast.",
+    "rejected": "Afgewezen.",
+    "stale": "Niet toegepast: de pagina was intussen gewijzigd.",
+    "partial": "Gedeeltelijk toegepast.",
+    "notApplied": "Niet toegepast."
   },
   "changeset": {
     "apply": "Toepassen",

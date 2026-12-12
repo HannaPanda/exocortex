@@ -109,6 +109,10 @@
   "conversation": {
     "title": "Richiesta di chiarimento da questa chat",
     "intro": "L’esecuzione si è interrotta e attende la tua risposta. Non appena rispondi, proseguirà qui.",
+    "titleProposal": "Proposta da questa chat",
+    "introProposal": "La sessione si è interrotta e attende la tua decisione. Una volta deciso, proseguirà qui.",
+    "titleBoth": "La sessione ti aspetta",
+    "introBoth": "La sessione si è interrotta. Una volta risposto e presa una decisione, proseguirà qui.",
     "titleOpen": "In attesa per te",
     "introOpen": "L’esecuzione è terminata e ha lasciato questo per te. Decidi con calma quando ti è comodo."
   },
@@ -121,6 +125,13 @@
     "send": "Rispondi",
     "cancel": "Annulla",
     "hint": "Puoi anche semplicemente continuare a scrivere in basso nella chat: in tal caso la domanda sarà considerata superata."
+  },
+  "chatDecision": {
+    "applied": "Applicata.",
+    "rejected": "Rifiutata.",
+    "stale": "Non applicata: nel frattempo la pagina è cambiata.",
+    "partial": "Applicata in parte.",
+    "notApplied": "Non applicata."
   },
   "changeset": {
     "apply": "Applica",

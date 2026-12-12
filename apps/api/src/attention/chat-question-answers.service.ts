@@ -2,16 +2,21 @@ import { Inject, Injectable } from '@nestjs/common';
 
 import { attentionResolutionSchema } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
+import { resolveLocale } from '@exocortex/i18n';
+import { serverTranslator } from '@exocortex/i18n/catalog';
 
 import { ConversationsService } from '../ai/conversations.service';
 import { AppError } from '../common/app-error';
 import { PRISMA } from '../platform/platform.module';
 
 import { parseOptions } from './attention-mapper';
+import { parseSubject } from './attention-subject';
 import {
   chatAnswerContent,
   chatAnswerPrelude,
-  type ChatQuestionAnswer,
+  type ChatCarryOn,
+  type ChatDecisionOutcome,
+  chatDecisionOutcome,
 } from './chat-question-answer';
 
 /**
@@ -23,6 +28,12 @@ import {
  * asked is answered, the answers are posted into the chat as the person's own
  * next message, under a system line naming the questions, which starts the
  * next run with everything before still in context.
+ *
+ * A proposal the run handed in waits the same way (issue #400): its approval
+ * is one more blocking item of the run, settled when its last change is
+ * decided, and its decision is posted with the answers once nothing the run
+ * raised is open any more. Several proposals in one run go on with the last
+ * decision.
  *
  * The answer is committed before this runs. A post that cannot happen (the
  * conversation is busy or gone) is recorded on the items as `resumeError`
@@ -56,23 +67,7 @@ export class ChatQuestionAnswersService {
     });
     if (stillOpen > 0) return;
 
-    const rows = await this.prisma.attentionItem.findMany({
-      where: { ...ofRun, status: 'RESOLVED' },
-      select: { id: true, title: true, options: true, resolution: true },
-      orderBy: { createdAt: 'asc' },
-    });
-    const pending = rows.flatMap((row) => {
-      const parsed = attentionResolutionSchema.safeParse(row.resolution);
-      const facts = parsed.success ? parsed.data : {};
-      if (facts.resumedRunId !== undefined || facts.resumeError !== undefined) return [];
-      const option = parseOptions(row.options).find((entry) => entry.id === facts.optionId);
-      const answer: ChatQuestionAnswer = {
-        title: row.title,
-        optionLabel: option?.label ?? null,
-        note: facts.note ?? null,
-      };
-      return [{ id: row.id, answer }];
-    });
+    const pending = await this.notYetPosted(run.id, run.createdById);
     if (pending.length === 0) return;
 
     const answers = pending.map((entry) => entry.answer);
@@ -94,6 +89,96 @@ export class ChatQuestionAnswersService {
       pending.map((entry) => entry.id),
       facts,
     );
+  }
+
+  /**
+   * The settled items of a run whose answer has not gone into the chat yet,
+   * in the order they were raised: a question's answer, or a proposal's
+   * decision (issue #400).
+   */
+  private async notYetPosted(
+    runId: string,
+    personId: string,
+  ): Promise<{ id: string; answer: ChatCarryOn }[]> {
+    const rows = await this.prisma.attentionItem.findMany({
+      where: { aiRunId: runId, workItemId: null, blocking: true, status: 'RESOLVED' },
+      select: { id: true, title: true, options: true, resolution: true, subject: true },
+      orderBy: { createdAt: 'asc' },
+    });
+    const words = await this.decisionWords(personId);
+    const pending: { id: string; answer: ChatCarryOn }[] = [];
+    for (const row of rows) {
+      const parsed = attentionResolutionSchema.safeParse(row.resolution);
+      const facts = parsed.success ? parsed.data : {};
+      if (facts.resumedRunId !== undefined || facts.resumeError !== undefined) continue;
+      const subject = parseSubject(row.subject);
+      if (subject?.kind === 'changeset') {
+        const decided = await this.decision(row.title, subject.changesetId, words);
+        if (decided !== null) pending.push({ id: row.id, answer: decided });
+        continue;
+      }
+      const option = parseOptions(row.options).find((entry) => entry.id === facts.optionId);
+      pending.push({
+        id: row.id,
+        answer: {
+          kind: 'question',
+          title: row.title,
+          optionLabel: option?.label ?? null,
+          note: facts.note ?? null,
+        },
+      });
+    }
+    return pending;
+  }
+
+  /**
+   * What became of a proposal's changes, as the person's decision. The
+   * agent's account in the item's resolution (`decisionNote`) names tool ids
+   * and is written for a run on a work item; in the chat the person speaks,
+   * so the words come from the person's catalogue and the counts go into the
+   * system line.
+   */
+  private async decision(
+    title: string,
+    changesetId: string,
+    words: (outcome: ChatDecisionOutcome) => string,
+  ): Promise<ChatCarryOn | null> {
+    const changeset = await this.prisma.changeset.findUnique({
+      where: { id: changesetId },
+      select: { changes: { select: { status: true, decisionNote: true } } },
+    });
+    if (changeset === null) return null;
+    const count = (status: string) =>
+      changeset.changes.filter((change) => change.status === status).length;
+    const counts = {
+      applied: count('APPLIED'),
+      rejected: count('REJECTED'),
+      stale: count('STALE'),
+    };
+    const notes = [
+      ...new Set(
+        changeset.changes
+          .map((change) => change.decisionNote?.trim() ?? '')
+          .filter((note) => note.length > 0),
+      ),
+    ];
+    return {
+      kind: 'proposal',
+      title,
+      ...counts,
+      decision: words(chatDecisionOutcome(counts)),
+      notes,
+    };
+  }
+
+  /** The decision's words in the language of the person whose chat it is (ADR-062). */
+  private async decisionWords(userId: string): Promise<(outcome: ChatDecisionOutcome) => string> {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { locale: true },
+    });
+    const t = serverTranslator(resolveLocale({ preference: user?.locale ?? null }), 'attention');
+    return (outcome) => t(`chatDecision.${outcome}`);
   }
 
   /** Adds the outcome to each answered item's resolution, keeping the answer. */

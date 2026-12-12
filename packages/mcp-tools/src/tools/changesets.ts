@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import {
   addChangesetChangeResponseSchema,
+  attentionItemResponseSchema,
   type ChangesetChange,
   changesetDecisionResponseSchema,
   type ChangesetDetail,
@@ -15,6 +16,7 @@ import {
   submitChangesetRequestSchema,
 } from '@exocortex/contracts';
 
+import { type ExocortexApiClient } from '../client.js';
 import { type AnyToolDefinition, defineTool } from '../tool.js';
 
 /**
@@ -140,7 +142,9 @@ export const changesetSubmitTool: AnyToolDefinition = defineTool({
     'Reicht einen Vorschlag ein. Danach ist er eingefroren und wartet auf einen Menschen, der jede ' +
     'Änderung einzeln übernimmt oder ablehnt. An einem Auftrag geht der Auftrag dabei in die ' +
     'Prüfung (review: false bittet nur um Freigabe, ohne den Auftrag anzuhalten); die Entscheidung ' +
-    'setzt die Arbeit fort. context erklärt der prüfenden Person, was sie wissen muss.',
+    'setzt die Arbeit fort. Im Chat ohne Auftrag wartet der Chat ebenso auf die Entscheidung, die ' +
+    'als nächste Nachricht kommt (review: false: ohne zu warten). context erklärt der prüfenden ' +
+    'Person, was sie wissen muss.',
   inputSchema: z.object({ changesetId: idSchema }).extend(submitChangesetRequestSchema.shape),
   surfaces: ['mcp', 'ai'],
   domain: 'changesets',
@@ -156,17 +160,40 @@ export const changesetSubmitTool: AnyToolDefinition = defineTool({
       responseSchema: changesetResponseSchema,
     });
     const waits = result.changeset.workItem?.status === 'review' && input.review !== false;
+    const chatWaits = !waits && (await chatWaitsFor(client, result.changeset));
     return {
       text: waits
         ? `Eingereicht: ${formatSummary(result.changeset)}. Der Auftrag wartet jetzt auf die ` +
           'Prüfung. Beende diesen Lauf ohne weitere Schritte; die Entscheidung setzt die Arbeit fort.'
-        : `Eingereicht: ${formatSummary(result.changeset)}. Die Entscheidung liest ` +
-          'exo_changeset_get.',
+        : chatWaits
+          ? `Eingereicht: ${formatSummary(result.changeset)}. Der Vorschlag steht jetzt im Chat ` +
+            'zur Entscheidung. Beende diesen Lauf ohne weitere Schritte; die Entscheidung kommt ' +
+            'als nächste Nachricht.'
+          : `Eingereicht: ${formatSummary(result.changeset)}. Die Entscheidung liest ` +
+            'exo_changeset_get.',
       data: result,
-      pausesRun: waits,
+      pausesRun: waits || chatWaits,
     };
   },
 });
+
+/**
+ * Whether the chat that handed a proposal in now waits on its approval
+ * (issue #400): the item says so by blocking. A proposal on a work item is
+ * the review above, and one from outside a chat raised nothing that blocks.
+ */
+async function chatWaitsFor(
+  client: ExocortexApiClient,
+  changeset: ChangesetDetail,
+): Promise<boolean> {
+  if (changeset.workItem !== null || changeset.attentionItemId === null) return false;
+  const { attentionItem } = await client.request({
+    method: 'GET',
+    path: `/api/attention/${changeset.attentionItemId}`,
+    responseSchema: attentionItemResponseSchema,
+  });
+  return attentionItem.blocking && attentionItem.status === 'open';
+}
 
 export const changesetRemoveChangeTool: AnyToolDefinition = defineTool({
   name: 'exo_changeset_remove_change',

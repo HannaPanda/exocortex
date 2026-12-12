@@ -109,6 +109,10 @@
   "conversation": {
     "title": "Follow-up question from this chat",
     "intro": "The run paused and is waiting for your reply. As soon as you reply, it will continue here.",
+    "titleProposal": "Proposal from this chat",
+    "introProposal": "The run has paused and is waiting for your decision. Once you’ve decided, it will continue here.",
+    "titleBoth": "The run is waiting for you",
+    "introBoth": "The run has paused. Once you’ve replied and decided, it will continue here.",
     "titleOpen": "Waiting for you",
     "introOpen": "The run is complete and left this for you. Decide whenever it suits you."
   },
@@ -121,6 +125,13 @@
     "send": "Reply",
     "cancel": "Cancel",
     "hint": "You can also just keep typing in the chat below; the question will then be marked as obsolete."
+  },
+  "chatDecision": {
+    "applied": "Applied.",
+    "rejected": "Rejected.",
+    "stale": "Not applied: the page had changed in the meantime.",
+    "partial": "Partially applied.",
+    "notApplied": "Not applied."
   },
   "changeset": {
     "apply": "Apply",

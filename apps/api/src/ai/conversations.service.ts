@@ -194,16 +194,24 @@ export class ConversationsService {
     // An answer and a work item's run are not the person writing on.
     if (input.answer !== undefined || input.workItemId !== undefined) return;
     const { userId, correlationId } = input;
-    const settled = await supersedeChatQuestions(this.prisma, conversation.id, {
+    const { settled, released } = await supersedeChatQuestions(this.prisma, conversation.id, {
       kind: 'human',
       userId,
       agentLabel: null,
     });
-    if (settled.length === 0) return;
-    await this.realtime.emit('attention.changed', conversation.workspaceId, correlationId, {
-      attentionItemIds: settled,
-      action: 'settled',
-    });
+    if (settled.length > 0) {
+      await this.realtime.emit('attention.changed', conversation.workspaceId, correlationId, {
+        attentionItemIds: settled,
+        action: 'settled',
+      });
+    }
+    // A proposal stays open but no longer holds the chat (issue #400).
+    if (released.length > 0) {
+      await this.realtime.emit('attention.changed', conversation.workspaceId, correlationId, {
+        attentionItemIds: released,
+        action: 'released',
+      });
+    }
   }
 
   async get(

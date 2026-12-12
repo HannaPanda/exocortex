@@ -109,6 +109,10 @@
   "conversation": {
     "title": "Rückfrage aus diesem Chat",
     "intro": "Der Lauf hat angehalten und wartet auf deine Antwort. Sobald du antwortest, geht es hier weiter.",
+    "titleProposal": "Vorschlag aus diesem Chat",
+    "introProposal": "Der Lauf hat angehalten und wartet auf deine Entscheidung. Sobald du entschieden hast, geht es hier weiter.",
+    "titleBoth": "Der Lauf wartet auf dich",
+    "introBoth": "Der Lauf hat angehalten. Sobald du geantwortet und entschieden hast, geht es hier weiter.",
     "titleOpen": "Wartet auf dich",
     "introOpen": "Der Lauf ist fertig und hat das hier für dich hinterlegt. Entscheide, wann es dir passt."
   },
@@ -121,6 +125,13 @@
     "send": "Antworten",
     "cancel": "Abbrechen",
     "hint": "Du kannst auch einfach unten im Chat weiterschreiben, dann gilt die Frage als überholt."
+  },
+  "chatDecision": {
+    "applied": "Übernommen.",
+    "rejected": "Abgelehnt.",
+    "stale": "Nicht übernommen: die Seite hatte sich inzwischen geändert.",
+    "partial": "Teilweise übernommen.",
+    "notApplied": "Nicht übernommen."
   },
   "changeset": {
     "apply": "Übernehmen",

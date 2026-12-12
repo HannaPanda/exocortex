@@ -58,8 +58,11 @@ export function decisionNote(row: ReviewRow): string {
  * Handing a set in raises exactly one attention item, because a proposal
  * nobody is told about is a proposal nobody decides. On a work item the
  * default is a review: the work moves into `review`, and the run that handed
- * it in ends its turn. Otherwise it is an approval that stops nothing. The
- * item is bound to the set by its hash.
+ * it in ends its turn. In a chat it is an approval addressed to the person
+ * chatting that holds the chat the same way (issue #400): the run ends its
+ * turn and the decision is posted into the chat as the next message.
+ * Otherwise it is an approval that stops nothing. The item is bound to the
+ * set by its hash.
  *
  * When the last change is decided the item is settled with an account of the
  * decision, and a review sends the work back to `working`, which is what
@@ -93,7 +96,11 @@ export class ChangesetReviewService {
 
     let attentionItemId: string;
     if (row.workItemId === null) {
-      attentionItemId = await this.raiseUnlinked(draft, input.correlationId);
+      const chat = await this.waitingChat(input.actor, input.request);
+      attentionItemId = await this.raiseUnlinked(
+        chat === null ? draft : { ...draft, recipientId: chat.personId, blocking: true },
+        input.correlationId,
+      );
     } else if (input.request.review === false) {
       attentionItemId = await this.questions.raiseRequest({
         workItemId: row.workItemId,
@@ -183,6 +190,26 @@ export class ChangesetReviewService {
   }
 
   /**
+   * The chat a proposal about no work item waits in (issue #400): a run of a
+   * conversation hands it in, and like a question that run asks (ADR-103) the
+   * approval goes to the person chatting and holds the chat until it is
+   * decided. `review: false` hands it in without holding anything, as on a
+   * work item; an eval's replay never gets this far.
+   */
+  private async waitingChat(
+    actor: WorkItemActor,
+    request: SubmitChangesetRequest,
+  ): Promise<{ personId: string } | null> {
+    if (actor.runId === undefined || request.review === false) return null;
+    const run = await this.prisma.aiRun.findUnique({
+      where: { id: actor.runId },
+      select: { conversationId: true, createdById: true, evalAttemptId: true },
+    });
+    if (run?.conversationId == null || run.evalAttemptId !== null) return null;
+    return { personId: run.createdById };
+  }
+
+  /**
    * A review on work an agent asked for has no inbox to land in (ADR-068);
    * the proposal then asks for approval instead, which the agent reads back.
    */
@@ -219,7 +246,10 @@ export class ChangesetReviewService {
     return created;
   }
 
-  /** An approval that stops nothing, bound to the set; a review rides on the same fields. */
+  /**
+   * An approval that stops nothing, bound to the set; a review rides on the
+   * same fields, and a chat's approval (`waitingChat`) changes two of them.
+   */
   private draft(
     row: ReviewRow,
     actor: WorkItemActor,

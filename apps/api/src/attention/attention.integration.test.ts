@@ -1207,7 +1207,7 @@ describe('AttentionService chat questions (issue #275)', () => {
     const chat = await chatRun();
     const asked = await ask(chat.runId);
     const settled = await supersedeChatQuestions(prisma, chat.conversationId, human(ownerId));
-    expect(settled).toEqual([asked.attentionItem.id]);
+    expect(settled).toEqual({ settled: [asked.attentionItem.id], released: [] });
     const after = await attention.get({ attentionItemId: asked.attentionItem.id, userId: ownerId });
     expect(after.attentionItem.status).toBe('obsolete');
     expect(after.attentionItem.resolution?.reason).toBe('chat_moved_on');

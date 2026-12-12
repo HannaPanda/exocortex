@@ -109,6 +109,10 @@
   "conversation": {
     "title": "Pregunta de este chat",
     "intro": "La ejecución se ha detenido y espera tu respuesta. En cuanto respondas, continuará aquí.",
+    "titleProposal": "Propuesta de este chat",
+    "introProposal": "La ejecución se ha detenido y espera tu decisión. En cuanto decidas, continuará aquí.",
+    "titleBoth": "La ejecución te está esperando",
+    "introBoth": "La ejecución se ha detenido. En cuanto respondas y decidas, continuará aquí.",
     "titleOpen": "Te espera",
     "introOpen": "El proceso ha terminado y te ha dejado esto por aquí. Decide cuando mejor te venga."
   },
@@ -121,6 +125,13 @@
     "send": "Responder",
     "cancel": "Cancelar",
     "hint": "También puedes seguir escribiendo abajo en el chat; la pregunta se considerará obsoleta."
+  },
+  "chatDecision": {
+    "applied": "Aplicado.",
+    "rejected": "Rechazado.",
+    "stale": "No aplicado: la página había cambiado entretanto.",
+    "partial": "Aplicado parcialmente.",
+    "notApplied": "No aplicado."
   },
   "changeset": {
     "apply": "Aplicar",

@@ -324,16 +324,49 @@ export function chatQuestionsWhere(conversationId: string): Prisma.AttentionItem
  * The person wrote on in the chat instead of answering (issue #275): the
  * questions its runs asked are overtaken by what they wrote, and settled as
  * `chat_moved_on` rather than left open under a conversation that moved on.
- * Returns the ids it settled.
+ *
+ * A proposal the chat is waiting on (issue #400) is not a question: it stays
+ * open and can still be decided, because the changes in it are still worth
+ * taking. It only stops holding the chat, so deciding it later posts nothing
+ * and starts no second run beside the one the person just started.
+ * Returns the ids it settled and the ids it let go of.
  */
 export async function supersedeChatQuestions(
   tx: PrismaTransactionClient,
   conversationId: string,
   actor: WorkItemActor,
-): Promise<string[]> {
-  return settle(tx, chatQuestionsWhere(conversationId), {
-    status: 'OBSOLETE',
-    actor,
-    resolution: { reason: 'chat_moved_on' },
+): Promise<{ settled: string[]; released: string[] }> {
+  const waiting = await tx.attentionItem.findMany({
+    where: { ...chatQuestionsWhere(conversationId), status: 'OPEN' },
+    select: { id: true, subject: true },
   });
+  const released = waiting
+    .filter((item) => isChangesetSubject(item.subject))
+    .map((item) => item.id);
+  const questions = waiting.map((item) => item.id).filter((id) => !released.includes(id));
+  if (released.length > 0) {
+    await tx.attentionItem.updateMany({
+      where: { id: { in: released }, status: 'OPEN' },
+      data: { blocking: false },
+    });
+  }
+  const settled =
+    questions.length === 0
+      ? []
+      : await settle(
+          tx,
+          { ...chatQuestionsWhere(conversationId), id: { in: questions } },
+          { status: 'OBSOLETE', actor, resolution: { reason: 'chat_moved_on' } },
+        );
+  return { settled, released };
+}
+
+/** Whether a stored subject names a changeset (issue #141), read without the full schema. */
+export function isChangesetSubject(subject: Prisma.JsonValue | null): boolean {
+  return (
+    subject !== null &&
+    typeof subject === 'object' &&
+    !Array.isArray(subject) &&
+    subject['kind'] === 'changeset'
+  );
 }

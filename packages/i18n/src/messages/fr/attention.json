@@ -109,6 +109,10 @@
   "conversation": {
     "title": "Question issue de ce chat",
     "intro": "L’exécution s’est arrêtée et attend ta réponse. Dès que tu auras répondu, la suite reprendra ici.",
+    "titleProposal": "Proposition issue de ce chat",
+    "introProposal": "L’exécution s’est arrêtée et attend ta décision. Dès que tu as tranché, la suite se passe ici.",
+    "titleBoth": "L’exécution t’attend",
+    "introBoth": "L’exécution s’est arrêtée. Dès que tu as répondu et pris une décision, la suite se passe ici.",
     "titleOpen": "En attente de ton action",
     "introOpen": "L’exécution est terminée et a déposé ceci pour toi. Prends une décision quand cela t’arrange."
   },
@@ -121,6 +125,13 @@
     "send": "Répondre",
     "cancel": "Annuler",
     "hint": "Tu peux aussi simplement continuer à écrire en bas dans le chat, la question sera alors considérée comme obsolète."
+  },
+  "chatDecision": {
+    "applied": "Appliqué.",
+    "rejected": "Refusé.",
+    "stale": "Non appliqué : la page avait été modifiée entre-temps.",
+    "partial": "Partiellement appliqué.",
+    "notApplied": "Non appliqué."
   },
   "changeset": {
     "apply": "Appliquer",

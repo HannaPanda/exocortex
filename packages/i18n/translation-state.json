@@ -4284,6 +4284,26 @@
       "source": "2c349f92fbb877aa",
       "output": "14ef9d5c323d0acf"
     },
+    "attention.chatDecision.applied": {
+      "source": "b0c0b47497b4c318",
+      "output": "954b4955ec92e5da"
+    },
+    "attention.chatDecision.notApplied": {
+      "source": "c1f479c2cfa95edb",
+      "output": "a17bdb06729ad3c2"
+    },
+    "attention.chatDecision.partial": {
+      "source": "e10cf8b88c147a37",
+      "output": "3e51be90822a35cb"
+    },
+    "attention.chatDecision.rejected": {
+      "source": "34b49dd8e3cbb8bd",
+      "output": "ac7b5115d2fb37cd"
+    },
+    "attention.chatDecision.stale": {
+      "source": "c61867b8bab76742",
+      "output": "2b84bb3a4d1bb5dd"
+    },
     "attention.chatQuestion.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "19766ed6ccb2f4a3"
@@ -4320,17 +4340,33 @@
       "source": "d1684bfdc892fdaa",
       "output": "dca8242aa904deea"
     },
+    "attention.conversation.introBoth": {
+      "source": "009cd26974be0eaf",
+      "output": "40cdd9e001244a1e"
+    },
     "attention.conversation.introOpen": {
       "source": "a85a04647a44b1e7",
       "output": "df0bb13f27b923e5"
+    },
+    "attention.conversation.introProposal": {
+      "source": "2259b871a33f5161",
+      "output": "5a2c5dbd17cec9cb"
     },
     "attention.conversation.title": {
       "source": "8b0af48c89ff3690",
       "output": "ca65bba3e3691d3c"
     },
+    "attention.conversation.titleBoth": {
+      "source": "fcd93ec1e341b5f3",
+      "output": "6db039851350bf19"
+    },
     "attention.conversation.titleOpen": {
       "source": "21cfb3bee2704a04",
       "output": "9f760ab207394414"
+    },
+    "attention.conversation.titleProposal": {
+      "source": "38eae101dd7e9c0a",
+      "output": "a86199896cf3a6f4"
     },
     "attention.item.actionLabel": {
       "source": "1409d62c51d47ed9",
@@ -14647,6 +14683,10 @@
     "features.aenderungsvorschlaege.details.p7": {
       "source": "add99884772afbe7",
       "output": "9b00859808fdde0b"
+    },
+    "features.aenderungsvorschlaege.details.p8": {
+      "source": "e8aef37c967b55ed",
+      "output": "2ed2ab2d6e7dbaf1"
     },
     "features.aenderungsvorschlaege.summary": {
       "source": "0690cf09f8fdd15e",
@@ -36070,6 +36110,26 @@
       "source": "2c349f92fbb877aa",
       "output": "d3e11616b8839986"
     },
+    "attention.chatDecision.applied": {
+      "source": "b0c0b47497b4c318",
+      "output": "c0d2a541c135f3ea"
+    },
+    "attention.chatDecision.notApplied": {
+      "source": "c1f479c2cfa95edb",
+      "output": "d020d8aa885ec4cf"
+    },
+    "attention.chatDecision.partial": {
+      "source": "e10cf8b88c147a37",
+      "output": "6c0f5fe0f12e6a89"
+    },
+    "attention.chatDecision.rejected": {
+      "source": "34b49dd8e3cbb8bd",
+      "output": "1fe1dde5ff532031"
+    },
+    "attention.chatDecision.stale": {
+      "source": "c61867b8bab76742",
+      "output": "79cf237fa116f482"
+    },
     "attention.chatQuestion.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "bb9dbb406dcbd524"
@@ -36106,17 +36166,33 @@
       "source": "d1684bfdc892fdaa",
       "output": "9b5491ff9cc17f42"
     },
+    "attention.conversation.introBoth": {
+      "source": "009cd26974be0eaf",
+      "output": "3ab0ac1bcecc6a9d"
+    },
     "attention.conversation.introOpen": {
       "source": "a85a04647a44b1e7",
       "output": "9f01aab0bc1cf00d"
+    },
+    "attention.conversation.introProposal": {
+      "source": "2259b871a33f5161",
+      "output": "949c2a8cd718061f"
     },
     "attention.conversation.title": {
       "source": "8b0af48c89ff3690",
       "output": "3bf932e1df21e5b0"
     },
+    "attention.conversation.titleBoth": {
+      "source": "fcd93ec1e341b5f3",
+      "output": "0b003ec22bfe32eb"
+    },
     "attention.conversation.titleOpen": {
       "source": "21cfb3bee2704a04",
       "output": "5f7c38e49bac94ef"
+    },
+    "attention.conversation.titleProposal": {
+      "source": "38eae101dd7e9c0a",
+      "output": "c31c61fcebeb37d6"
     },
     "attention.item.actionLabel": {
       "source": "1409d62c51d47ed9",
@@ -46433,6 +46509,10 @@
     "features.aenderungsvorschlaege.details.p7": {
       "source": "add99884772afbe7",
       "output": "7f4d64bc71491308"
+    },
+    "features.aenderungsvorschlaege.details.p8": {
+      "source": "e8aef37c967b55ed",
+      "output": "21d11b5618fde604"
     },
     "features.aenderungsvorschlaege.summary": {
       "source": "0690cf09f8fdd15e",
@@ -67856,6 +67936,26 @@
       "source": "2c349f92fbb877aa",
       "output": "192126e95b3f7abd"
     },
+    "attention.chatDecision.applied": {
+      "source": "b0c0b47497b4c318",
+      "output": "07e40c251aa6f077"
+    },
+    "attention.chatDecision.notApplied": {
+      "source": "c1f479c2cfa95edb",
+      "output": "a73b92f0332854b9"
+    },
+    "attention.chatDecision.partial": {
+      "source": "e10cf8b88c147a37",
+      "output": "4370acedf331e700"
+    },
+    "attention.chatDecision.rejected": {
+      "source": "34b49dd8e3cbb8bd",
+      "output": "957dba2949c1644a"
+    },
+    "attention.chatDecision.stale": {
+      "source": "c61867b8bab76742",
+      "output": "a722b99810e6fdfd"
+    },
     "attention.chatQuestion.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "46ad3916f6a09798"
@@ -67892,17 +67992,33 @@
       "source": "d1684bfdc892fdaa",
       "output": "6ea65978a0618a0f"
     },
+    "attention.conversation.introBoth": {
+      "source": "009cd26974be0eaf",
+      "output": "4a8080e7a0470aff"
+    },
     "attention.conversation.introOpen": {
       "source": "a85a04647a44b1e7",
       "output": "c0f04f5b66743df9"
+    },
+    "attention.conversation.introProposal": {
+      "source": "2259b871a33f5161",
+      "output": "95fc9aa109da0cf9"
     },
     "attention.conversation.title": {
       "source": "8b0af48c89ff3690",
       "output": "494a164b2d038ba5"
     },
+    "attention.conversation.titleBoth": {
+      "source": "fcd93ec1e341b5f3",
+      "output": "fa0a3e6c8d7bc988"
+    },
     "attention.conversation.titleOpen": {
       "source": "21cfb3bee2704a04",
       "output": "7d934b85a0e956b1"
+    },
+    "attention.conversation.titleProposal": {
+      "source": "38eae101dd7e9c0a",
+      "output": "5b060ee1b99e4ca7"
     },
     "attention.item.actionLabel": {
       "source": "1409d62c51d47ed9",
@@ -78219,6 +78335,10 @@
     "features.aenderungsvorschlaege.details.p7": {
       "source": "add99884772afbe7",
       "output": "6be16d7cfde7b8ee"
+    },
+    "features.aenderungsvorschlaege.details.p8": {
+      "source": "e8aef37c967b55ed",
+      "output": "f30d2a644f2ee8f9"
     },
     "features.aenderungsvorschlaege.summary": {
       "source": "0690cf09f8fdd15e",
@@ -99642,6 +99762,26 @@
       "source": "2c349f92fbb877aa",
       "output": "efd12f9b2d542091"
     },
+    "attention.chatDecision.applied": {
+      "source": "b0c0b47497b4c318",
+      "output": "b3f38612f00e521f"
+    },
+    "attention.chatDecision.notApplied": {
+      "source": "c1f479c2cfa95edb",
+      "output": "f25b24fd5d7ea4f9"
+    },
+    "attention.chatDecision.partial": {
+      "source": "e10cf8b88c147a37",
+      "output": "eafa89188e0fad97"
+    },
+    "attention.chatDecision.rejected": {
+      "source": "34b49dd8e3cbb8bd",
+      "output": "eed1b8ecb7f1366c"
+    },
+    "attention.chatDecision.stale": {
+      "source": "c61867b8bab76742",
+      "output": "172d15d786f8e5a0"
+    },
     "attention.chatQuestion.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "18c9d912a21072dd"
@@ -99678,17 +99818,33 @@
       "source": "d1684bfdc892fdaa",
       "output": "def76467dfe3321b"
     },
+    "attention.conversation.introBoth": {
+      "source": "009cd26974be0eaf",
+      "output": "fc4911431e0892d0"
+    },
     "attention.conversation.introOpen": {
       "source": "a85a04647a44b1e7",
       "output": "16696168df72d4ad"
+    },
+    "attention.conversation.introProposal": {
+      "source": "2259b871a33f5161",
+      "output": "5d4fca755084bc23"
     },
     "attention.conversation.title": {
       "source": "8b0af48c89ff3690",
       "output": "8781ac8ec6b1eb32"
     },
+    "attention.conversation.titleBoth": {
+      "source": "fcd93ec1e341b5f3",
+      "output": "c7af129f7a1cae33"
+    },
     "attention.conversation.titleOpen": {
       "source": "21cfb3bee2704a04",
       "output": "b67291b7fa56a2b8"
+    },
+    "attention.conversation.titleProposal": {
+      "source": "38eae101dd7e9c0a",
+      "output": "90d4dccf94d79fd8"
     },
     "attention.item.actionLabel": {
       "source": "1409d62c51d47ed9",
@@ -110005,6 +110161,10 @@
     "features.aenderungsvorschlaege.details.p7": {
       "source": "add99884772afbe7",
       "output": "0e77bf4c2d6c2708"
+    },
+    "features.aenderungsvorschlaege.details.p8": {
+      "source": "e8aef37c967b55ed",
+      "output": "cacdb0e3693b498d"
     },
     "features.aenderungsvorschlaege.summary": {
       "source": "0690cf09f8fdd15e",
@@ -131428,6 +131588,26 @@
       "source": "2c349f92fbb877aa",
       "output": "31ad5edde1184795"
     },
+    "attention.chatDecision.applied": {
+      "source": "b0c0b47497b4c318",
+      "output": "d1f2f1ffaec40bd4"
+    },
+    "attention.chatDecision.notApplied": {
+      "source": "c1f479c2cfa95edb",
+      "output": "68fdc0a187cf9948"
+    },
+    "attention.chatDecision.partial": {
+      "source": "e10cf8b88c147a37",
+      "output": "fcc402e7a138e0d9"
+    },
+    "attention.chatDecision.rejected": {
+      "source": "34b49dd8e3cbb8bd",
+      "output": "badefb892f2ba9eb"
+    },
+    "attention.chatDecision.stale": {
+      "source": "c61867b8bab76742",
+      "output": "e8a707c4b4db22a4"
+    },
     "attention.chatQuestion.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "c6a8d25fe37a7cc5"
@@ -131464,17 +131644,33 @@
       "source": "d1684bfdc892fdaa",
       "output": "5be195e0013bbf63"
     },
+    "attention.conversation.introBoth": {
+      "source": "009cd26974be0eaf",
+      "output": "26b2607431bea317"
+    },
     "attention.conversation.introOpen": {
       "source": "a85a04647a44b1e7",
       "output": "d8d25153f1ab8587"
+    },
+    "attention.conversation.introProposal": {
+      "source": "2259b871a33f5161",
+      "output": "6edfdb76d010612b"
     },
     "attention.conversation.title": {
       "source": "8b0af48c89ff3690",
       "output": "3b53773886c3dc8d"
     },
+    "attention.conversation.titleBoth": {
+      "source": "fcd93ec1e341b5f3",
+      "output": "dc67b721fddf0741"
+    },
     "attention.conversation.titleOpen": {
       "source": "21cfb3bee2704a04",
       "output": "1f3d531cf0369539"
+    },
+    "attention.conversation.titleProposal": {
+      "source": "38eae101dd7e9c0a",
+      "output": "e7c66fd0ad58669c"
     },
     "attention.item.actionLabel": {
       "source": "1409d62c51d47ed9",
@@ -141791,6 +141987,10 @@
     "features.aenderungsvorschlaege.details.p7": {
       "source": "add99884772afbe7",
       "output": "fce252b0a2d24e87"
+    },
+    "features.aenderungsvorschlaege.details.p8": {
+      "source": "e8aef37c967b55ed",
+      "output": "b1044fd604b48ee0"
     },
     "features.aenderungsvorschlaege.summary": {
       "source": "0690cf09f8fdd15e",
@@ -163214,6 +163414,26 @@
       "source": "2c349f92fbb877aa",
       "output": "41111c57b86d1ba0"
     },
+    "attention.chatDecision.applied": {
+      "source": "b0c0b47497b4c318",
+      "output": "cabbd51e9254b9f6"
+    },
+    "attention.chatDecision.notApplied": {
+      "source": "c1f479c2cfa95edb",
+      "output": "5fe723a8f9df5483"
+    },
+    "attention.chatDecision.partial": {
+      "source": "e10cf8b88c147a37",
+      "output": "d7140215cde736ea"
+    },
+    "attention.chatDecision.rejected": {
+      "source": "34b49dd8e3cbb8bd",
+      "output": "c2708c6a3c0cefb7"
+    },
+    "attention.chatDecision.stale": {
+      "source": "c61867b8bab76742",
+      "output": "f8d27b2be6b0f3ad"
+    },
     "attention.chatQuestion.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "49285f0029725b67"
@@ -163250,17 +163470,33 @@
       "source": "d1684bfdc892fdaa",
       "output": "d65ee5d8f90606a8"
     },
+    "attention.conversation.introBoth": {
+      "source": "009cd26974be0eaf",
+      "output": "7ef1e461d25cb223"
+    },
     "attention.conversation.introOpen": {
       "source": "a85a04647a44b1e7",
       "output": "de2a9817828f9b82"
+    },
+    "attention.conversation.introProposal": {
+      "source": "2259b871a33f5161",
+      "output": "0e61a53e05332097"
     },
     "attention.conversation.title": {
       "source": "8b0af48c89ff3690",
       "output": "5412361d4b7078cf"
     },
+    "attention.conversation.titleBoth": {
+      "source": "fcd93ec1e341b5f3",
+      "output": "9cc01e85350f40c7"
+    },
     "attention.conversation.titleOpen": {
       "source": "21cfb3bee2704a04",
       "output": "1b531f27fe1974eb"
+    },
+    "attention.conversation.titleProposal": {
+      "source": "38eae101dd7e9c0a",
+      "output": "92a9cdd72b80ed54"
     },
     "attention.item.actionLabel": {
       "source": "1409d62c51d47ed9",
@@ -173577,6 +173813,10 @@
     "features.aenderungsvorschlaege.details.p7": {
       "source": "add99884772afbe7",
       "output": "2067058d727a6e45"
+    },
+    "features.aenderungsvorschlaege.details.p8": {
+      "source": "e8aef37c967b55ed",
+      "output": "6df582ab3d25dfcc"
     },
     "features.aenderungsvorschlaege.summary": {
       "source": "0690cf09f8fdd15e",
@@ -195000,6 +195240,26 @@
       "source": "2c349f92fbb877aa",
       "output": "8979f7fb29c4e1bd"
     },
+    "attention.chatDecision.applied": {
+      "source": "b0c0b47497b4c318",
+      "output": "c0d2a541c135f3ea"
+    },
+    "attention.chatDecision.notApplied": {
+      "source": "c1f479c2cfa95edb",
+      "output": "696386cdc9b76c38"
+    },
+    "attention.chatDecision.partial": {
+      "source": "e10cf8b88c147a37",
+      "output": "6c0f5fe0f12e6a89"
+    },
+    "attention.chatDecision.rejected": {
+      "source": "34b49dd8e3cbb8bd",
+      "output": "f8e55eb2967522af"
+    },
+    "attention.chatDecision.stale": {
+      "source": "c61867b8bab76742",
+      "output": "6b0a659695ccaafb"
+    },
     "attention.chatQuestion.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "bb9dbb406dcbd524"
@@ -195036,17 +195296,33 @@
       "source": "d1684bfdc892fdaa",
       "output": "835aaaf960acafb4"
     },
+    "attention.conversation.introBoth": {
+      "source": "009cd26974be0eaf",
+      "output": "563f6e046f0b883d"
+    },
     "attention.conversation.introOpen": {
       "source": "a85a04647a44b1e7",
       "output": "105923df192bff78"
+    },
+    "attention.conversation.introProposal": {
+      "source": "2259b871a33f5161",
+      "output": "8b3ac0ae4de2a0a1"
     },
     "attention.conversation.title": {
       "source": "8b0af48c89ff3690",
       "output": "8ad60e073e9a275f"
     },
+    "attention.conversation.titleBoth": {
+      "source": "fcd93ec1e341b5f3",
+      "output": "396f2d00a054074a"
+    },
     "attention.conversation.titleOpen": {
       "source": "21cfb3bee2704a04",
       "output": "31dc334f62c2f9be"
+    },
+    "attention.conversation.titleProposal": {
+      "source": "38eae101dd7e9c0a",
+      "output": "5a69cefd58c3d4a0"
     },
     "attention.item.actionLabel": {
       "source": "1409d62c51d47ed9",
@@ -205363,6 +205639,10 @@
     "features.aenderungsvorschlaege.details.p7": {
       "source": "add99884772afbe7",
       "output": "b1b919a5e711ef3a"
+    },
+    "features.aenderungsvorschlaege.details.p8": {
+      "source": "e8aef37c967b55ed",
+      "output": "badd8250088f224f"
     },
     "features.aenderungsvorschlaege.summary": {
       "source": "0690cf09f8fdd15e",

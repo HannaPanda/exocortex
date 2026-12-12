@@ -109,6 +109,10 @@
   "conversation": {
     "title": "Pytanie z tego czatu",
     "intro": "Lauf został wstrzymany i czeka na twoją odpowiedź. Gdy odpowiesz, wszystko ruszy dalej.",
+    "titleProposal": "Propozycja z tego czatu",
+    "introProposal": "Lauf został wstrzymany i czeka na twoją decyzję. Po podjęciu decyzji praca będzie kontynuowana tutaj.",
+    "titleBoth": "Lauf czeka na ciebie",
+    "introBoth": "Lauf został wstrzymany. Po udzieleniu odpowiedzi i podjęciu decyzji praca będzie kontynuowana tutaj.",
     "titleOpen": "Czeka na ciebie",
     "introOpen": "Ten przebieg dobiegł końca i pozostawił to dla ciebie. Podejmij decyzję, kiedy ci pasuje."
   },
@@ -121,6 +125,13 @@
     "send": "Odpowiedz",
     "cancel": "Anuluj",
     "hint": "Możesz też po prostu pisać dalej na czacie poniżej – wtedy pytanie zostanie uznane za nieaktualne."
+  },
+  "chatDecision": {
+    "applied": "Zastosowano.",
+    "rejected": "Odrzucono.",
+    "stale": "Nie zastosowano: strona zmieniła się w międzyczasie.",
+    "partial": "Częściowo zastosowano.",
+    "notApplied": "Nie zastosowano."
   },
   "changeset": {
     "apply": "Zastosuj",
