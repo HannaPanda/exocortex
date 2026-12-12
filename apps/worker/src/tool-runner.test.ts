@@ -119,6 +119,88 @@ describe('the tool runner as a trust boundary', () => {
   });
 });
 
+/**
+ * `ai.mutatingToolsEnabled` off. The offer leaves the writes out, and the
+ * switch is enforced when a tool runs, so it holds however a call reaches
+ * the runner: named without being offered, or after `exo_toolbox` listed a
+ * domain's tools.
+ */
+describe('the tool runner with writing tools switched off', () => {
+  const off = (overrides: Partial<CreateToolRunnerInput> = {}) =>
+    runnerWith({ includeMutating: false, ...overrides });
+  const call = (name: string, args: Record<string, unknown>) => ({
+    name,
+    argumentsJson: JSON.stringify(args),
+    correlationId: 'corr-off',
+  });
+
+  it('offers no mutating tool', () => {
+    const names = off().definitions.map((definition) => definition.name);
+    expect(names).not.toContain('exo_page_write');
+    expect(names).toContain('exo_page_read');
+  });
+
+  it('refuses a mutating call that was never offered, before anything is sent', async () => {
+    for (const policy of ['guarded', 'allow'] as const) {
+      const result = await off({ mutationPolicy: policy }).run(A_WRITE);
+      expect(result).toMatchObject({
+        refused: true,
+        isError: true,
+        failureCode: 'mutating_tools_off',
+      });
+      expect(result.text).toContain('Schreibende Werkzeuge erlauben');
+    }
+  });
+
+  it('refuses a write from a domain the toolbox opened', async () => {
+    const runner = off();
+    const opened = await runner.run(call('exo_toolbox', { domain: 'databases' }));
+    expect(opened).toMatchObject({ refused: false, isError: false, openedDomain: 'databases' });
+    // The listing names the domain's writes, the offer still does not.
+    expect(opened.text).toContain('exo_database_row_create');
+    const names = runner.definitions.map((definition) => definition.name);
+    expect(names).toContain('exo_database_query');
+    expect(names).not.toContain('exo_database_row_create');
+
+    const result = await runner.run(
+      call('exo_database_row_create', { documentId: 'doc-1', title: 'Neu' }),
+    );
+    expect(result).toMatchObject({ refused: true, failureCode: 'mutating_tools_off' });
+  });
+
+  it('refuses reports and proposals as well, in every write mode', async () => {
+    for (const writeMode of ['direct', 'propose', 'read_only'] as const) {
+      const runner = off({ writeMode });
+      const report = await runner.run(
+        call('exo_work_item_update', { workItemId: 'wi_000001', result: 'x' }),
+      );
+      expect(report).toMatchObject({ refused: true, failureCode: 'mutating_tools_off' });
+      const proposal = await runner.run(
+        call('exo_changeset_propose', {
+          workspaceId: 'ws-00000001',
+          title: 'Vorschlag',
+          change: { kind: 'create', title: 'Neu', markdown: 'x' },
+        }),
+      );
+      expect(proposal).toMatchObject({ refused: true, failureCode: 'mutating_tools_off' });
+    }
+  });
+
+  it('lets no grant outrank the switch', async () => {
+    const runner = off({ writeMode: 'propose', autonomousPageIds: ['doc_granted_01'] });
+    expect(runner.definitions.map((definition) => definition.name)).not.toContain('exo_page_write');
+    const result = await runner.run(
+      call('exo_page_write', { documentId: 'doc_granted_01', markdown: 'x' }),
+    );
+    expect(result).toMatchObject({ refused: true, failureCode: 'mutating_tools_off' });
+  });
+
+  it('leaves a read alone', async () => {
+    const result = await off().run(call('exo_page_read', { documentId: 'doc-1' }));
+    expect(result.refused).toBe(false);
+  });
+});
+
 /** The write modes (issue #141, ADR-070). */
 describe('the write mode of a run', () => {
   const PROPOSE_TASK = 'Schlag eine Änderung als Vorschlag vor.';

@@ -11,6 +11,7 @@ import {
   offerableTool,
   stillApproved,
 } from './external-mcp-tools';
+import { runExternalToolCall } from './external-tool-call';
 import { createToolRunner, type CreateToolRunnerInput } from './tool-runner';
 
 /**
@@ -194,6 +195,29 @@ describe('calling an external tool', () => {
     );
     expect(write.refused).toBe(true);
     expect(write.failureCode).toBe('untrusted_context');
+  });
+
+  it('refuses an external write while writing tools are switched off, before anything leaves', async () => {
+    const { source, calls } = fakeSource();
+    const result = await runExternalToolCall({
+      source,
+      binding: WRITE,
+      argumentsJson: JSON.stringify({ kcal: 600 }),
+      correlationId: 'corr-1',
+      policy: 'allow',
+      includeMutating: false,
+      writeMode: 'direct',
+      allowedDomains: null,
+      untrustedOrigins: [],
+      noteUntrustedContent: () => undefined,
+      timeoutMs: 1_000,
+      truncate: (text) => text,
+      maxResultChars: 30_000,
+      logger,
+    });
+    expect(result).toMatchObject({ refused: true, failureCode: 'mutating_tools_off' });
+    expect(result.text).toContain('Schreibende Werkzeuge erlauben');
+    expect(calls).toEqual([]);
   });
 
   it('refuses an external write after foreign text, before anything leaves', async () => {

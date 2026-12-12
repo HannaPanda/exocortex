@@ -191,6 +191,11 @@ export interface CreateToolRunnerInput {
   serviceTokenSecret: string;
   serviceTokenTtlSeconds: number;
   userId: string;
+  /**
+   * `ai.mutatingToolsEnabled`. Off leaves the mutating tools out of the offer
+   * and, because an offer is no permission (ADR-060), refuses every call to
+   * one in `decideMutation` as well.
+   */
   includeMutating: boolean;
   /** `ai.untrustedContentPolicy`: what this run may still change after reading foreign text. */
   mutationPolicy: AiMutationPolicy;
@@ -347,6 +352,7 @@ function createToolOffer(input: CreateToolRunnerInput): ToolOffer {
     // which page one may touch is decided per call.
     (scoped && isAutonomousWriteTool(tool.name)) ||
     decideMutation({
+      mutatingToolsEnabled: input.includeMutating,
       policy: 'allow',
       mutating: true,
       untrustedOrigins: [],
@@ -732,12 +738,14 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
     const { tool } = found;
 
     // Before the arguments are even parsed: whether this call may run
-    // depends on the tool and on what the run has read, never on what the
-    // model put in the payload.
+    // depends on the tool, on the workspace's switch for writing tools and on
+    // what the run has read, never on what the model put in the payload, and
+    // never on whether the tool was offered.
     // The one exception is scoped autonomy (issue #208): which page the call
     // names is read from the payload, and only ever compared with the grant.
     const scope = mutationScopeFor(input.autonomousPageIds, tool, argumentsJson);
     const decision = decideMutation({
+      mutatingToolsEnabled: input.includeMutating,
       policy: input.mutationPolicy,
       mutating: tool.mutating,
       untrustedOrigins,

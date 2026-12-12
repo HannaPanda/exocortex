@@ -237,9 +237,21 @@ export function strictestWriteMode(
  */
 export type ToolWriteClass = 'content' | 'report' | 'proposal';
 
-/** Why a tool call was refused. English, like every other code on the wire. */
+/**
+ * Why a tool call was refused. English, like every other code on the wire.
+ *
+ * - `mutating_tools_off`: `ai.mutatingToolsEnabled` is off for the workspace.
+ * - `mutations_disabled`: `ai.untrustedContentPolicy` is `deny`.
+ * - `write_mode`: the run's write mode does not allow this class of write.
+ * - `outside_scope`: a scoped run aimed outside its grant (issue #208).
+ * - `untrusted_context`: the run has read foreign text (ADR-030).
+ */
 export type MutationRefusalCode =
-  'mutations_disabled' | 'untrusted_context' | 'write_mode' | 'outside_scope';
+  | 'mutating_tools_off'
+  | 'mutations_disabled'
+  | 'untrusted_context'
+  | 'write_mode'
+  | 'outside_scope';
 
 /**
  * The pages a person granted the run (issue #208, ADR-118) and the page this
@@ -264,6 +276,16 @@ export type MutationDecision =
 
 const ALLOWED: MutationDecision = { allowed: true };
 
+const MUTATING_TOOLS_OFF: MutationDecision = {
+  allowed: false,
+  code: 'mutating_tools_off',
+  message:
+    'Dieser Aufruf wurde abgelehnt: Schreibende Werkzeuge sind für die KI in diesem ' +
+    'Arbeitsbereich ausgeschaltet (Einstellung „Schreibende Werkzeuge erlauben“). Dieser Lauf ' +
+    'kann nur lesen. Sage das offen und nenne, was du geändert hättest, damit die Person es ' +
+    'selbst tun kann.',
+};
+
 /**
  * Whether this tool call may run.
  *
@@ -271,11 +293,22 @@ const ALLOWED: MutationDecision = { allowed: true };
  * in one place: the alternative is a check per tool, which is a check somebody
  * forgets in the tool they add next year.
  *
+ * `ai.mutatingToolsEnabled` is decided here first, when the tool runs, and
+ * not only by leaving the writes out of the offer: what a run is offered is
+ * an efficiency (ADR-060), so the switch has to hold for every call whatever
+ * the run was offered. Nothing outranks it, a grant included.
+ *
  * The message is German because the model reads it and the user sees it in the
  * run; it names the way out, because a refusal nobody can act on just looks
  * like a broken assistant.
  */
 export function decideMutation(input: {
+  /**
+   * `ai.mutatingToolsEnabled` for the run's workspace. Required, so a caller
+   * cannot forget it: off refuses every mutating tool, reports and proposals
+   * included.
+   */
+  mutatingToolsEnabled: boolean;
   policy: AiMutationPolicy;
   /** `AnyToolDefinition.mutating`. A read-only tool is never refused here. */
   mutating: boolean;
@@ -289,6 +322,7 @@ export function decideMutation(input: {
   scope?: MutationScope | undefined;
 }): MutationDecision {
   if (!input.mutating) return ALLOWED;
+  if (!input.mutatingToolsEnabled) return MUTATING_TOOLS_OFF;
   const writeClass = input.writeClass ?? 'content';
   const mode = input.writeMode ?? 'direct';
   const scoped = decideScoped(input.scope, { mode, writeClass, policy: input.policy });

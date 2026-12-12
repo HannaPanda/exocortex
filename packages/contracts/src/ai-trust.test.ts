@@ -19,6 +19,7 @@ describe('decideMutation', () => {
   it('never stands in the way of a read-only tool', () => {
     for (const policy of ['deny', 'guarded', 'allow'] satisfies AiMutationPolicy[]) {
       const decision = decideMutation({
+        mutatingToolsEnabled: true,
         policy,
         mutating: false,
         untrustedOrigins: READ_A_DOCUMENT,
@@ -29,6 +30,7 @@ describe('decideMutation', () => {
 
   it('lets a guarded run write while everything it read came from here', () => {
     const decision = decideMutation({
+      mutatingToolsEnabled: true,
       policy: 'guarded',
       mutating: true,
       untrustedOrigins: NOTHING_READ,
@@ -38,6 +40,7 @@ describe('decideMutation', () => {
 
   it('refuses a write once a guarded run has read foreign text', () => {
     const decision = decideMutation({
+      mutatingToolsEnabled: true,
       policy: 'guarded',
       mutating: true,
       untrustedOrigins: READ_A_DOCUMENT,
@@ -48,6 +51,7 @@ describe('decideMutation', () => {
 
   it('names every origin the run read, each one once', () => {
     const decision = decideMutation({
+      mutatingToolsEnabled: true,
       policy: 'guarded',
       mutating: true,
       untrustedOrigins: ['attachment', 'web', 'attachment'],
@@ -61,6 +65,7 @@ describe('decideMutation', () => {
 
   it('refuses a write in a read-only run even before anything was read', () => {
     const decision = decideMutation({
+      mutatingToolsEnabled: true,
       policy: 'deny',
       mutating: true,
       untrustedOrigins: NOTHING_READ,
@@ -69,8 +74,49 @@ describe('decideMutation', () => {
     expect(decision.allowed === false && decision.code).toBe('mutations_disabled');
   });
 
+  it('refuses every write while writing tools are switched off, whatever else allows it', () => {
+    for (const policy of ['deny', 'guarded', 'allow'] satisfies AiMutationPolicy[]) {
+      for (const writeMode of ['direct', 'propose', 'read_only'] as const) {
+        for (const writeClass of ['content', 'report', 'proposal'] as const) {
+          const decision = decideMutation({
+            mutatingToolsEnabled: false,
+            policy,
+            mutating: true,
+            untrustedOrigins: NOTHING_READ,
+            writeMode,
+            writeClass,
+          });
+          expect(decision).toMatchObject({ allowed: false, code: 'mutating_tools_off' });
+        }
+      }
+    }
+  });
+
+  it('lets a grant not outrank switched-off writing tools', () => {
+    const decision = decideMutation({
+      mutatingToolsEnabled: false,
+      policy: 'allow',
+      mutating: true,
+      untrustedOrigins: NOTHING_READ,
+      writeMode: 'propose',
+      scope: { pageIds: ['page_granted_0001'], toolEligible: true, target: 'page_granted_0001' },
+    });
+    expect(decision).toMatchObject({ allowed: false, code: 'mutating_tools_off' });
+  });
+
+  it('keeps reads open while writing tools are switched off', () => {
+    const decision = decideMutation({
+      mutatingToolsEnabled: false,
+      policy: 'allow',
+      mutating: false,
+      untrustedOrigins: READ_A_DOCUMENT,
+    });
+    expect(decision.allowed).toBe(true);
+  });
+
   it('lets a declared workflow keep writing after foreign text', () => {
     const decision = decideMutation({
+      mutatingToolsEnabled: true,
       policy: 'allow',
       mutating: true,
       untrustedOrigins: ['attachment', 'web'],

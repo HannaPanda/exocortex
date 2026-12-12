@@ -47,7 +47,7 @@ export interface ExternalCallContext {
   argumentsJson: string;
   correlationId: string;
   policy: AiMutationPolicy;
-  /** `ai.mutatingToolsEnabled`; off refuses every write tool like `deny` does. */
+  /** `ai.mutatingToolsEnabled`; off refuses every write tool, decided in `decideMutation`. */
   includeMutating: boolean;
   writeMode: AiWriteMode;
   allowedDomains: readonly ToolDomain[] | null;
@@ -135,7 +135,7 @@ const REVOKED_TEXT: Readonly<Record<string, string>> = {
  * somebody else's server. So the way out is the person, in the next message.
  */
 function externalRefusalText(code: string, message: string): string {
-  if (code === 'mutations_disabled') return message;
+  if (code === 'mutations_disabled' || code === 'mutating_tools_off') return message;
   const reason =
     code === 'untrusted_context'
       ? 'Dieser Lauf hat Fremdinhalte gelesen, und danach sind schreibende Werkzeuge gesperrt. ' +
@@ -184,7 +184,8 @@ export async function runExternalToolCall(
   }
 
   const decision = decideMutation({
-    policy: context.includeMutating ? context.policy : 'deny',
+    mutatingToolsEnabled: context.includeMutating,
+    policy: context.policy,
     mutating: binding.access === 'write',
     untrustedOrigins: context.untrustedOrigins,
     writeMode: context.writeMode,

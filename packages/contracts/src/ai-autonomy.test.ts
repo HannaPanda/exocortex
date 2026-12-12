@@ -20,6 +20,7 @@ describe('decideMutation with a granted scope (issue #208)', () => {
   it('lets a granted page be written after the run read the web', () => {
     expect(
       decideMutation({
+        mutatingToolsEnabled: true,
         policy: 'guarded',
         mutating: true,
         untrustedOrigins: WEB,
@@ -37,6 +38,7 @@ describe('decideMutation with a granted scope (issue #208)', () => {
   ])('treats %s like the web', (_label, origins) => {
     expect(
       decideMutation({
+        mutatingToolsEnabled: true,
         policy: 'guarded',
         mutating: true,
         untrustedOrigins: origins,
@@ -49,6 +51,7 @@ describe('decideMutation with a granted scope (issue #208)', () => {
   it('refuses another page, however the call names it', () => {
     for (const target of [OTHER, null, `${GRANTED} `, GRANTED.toUpperCase()]) {
       const decision = decideMutation({
+        mutatingToolsEnabled: true,
         policy: 'guarded',
         mutating: true,
         untrustedOrigins: WEB,
@@ -63,6 +66,7 @@ describe('decideMutation with a granted scope (issue #208)', () => {
     // Trashing, renaming, sharing, settings: a content write the grant does not cover.
     expect(
       decideMutation({
+        mutatingToolsEnabled: true,
         policy: 'guarded',
         mutating: true,
         untrustedOrigins: WEB,
@@ -75,6 +79,7 @@ describe('decideMutation with a granted scope (issue #208)', () => {
   it('keeps proposals open, so everything else falls back to a review', () => {
     expect(
       decideMutation({
+        mutatingToolsEnabled: true,
         policy: 'guarded',
         mutating: true,
         untrustedOrigins: WEB,
@@ -88,6 +93,7 @@ describe('decideMutation with a granted scope (issue #208)', () => {
   it('keeps the listed reports open after foreign text, and only those', () => {
     const report = (toolEligible: boolean) =>
       decideMutation({
+        mutatingToolsEnabled: true,
         policy: 'guarded',
         mutating: true,
         untrustedOrigins: WEB,
@@ -105,6 +111,7 @@ describe('decideMutation with a granted scope (issue #208)', () => {
   it('lets deny win over a grant', () => {
     expect(
       decideMutation({
+        mutatingToolsEnabled: true,
         policy: 'deny',
         mutating: true,
         untrustedOrigins: [],
@@ -117,6 +124,7 @@ describe('decideMutation with a granted scope (issue #208)', () => {
   it('gives a read-only run nothing, grant or not', () => {
     expect(
       decideMutation({
+        mutatingToolsEnabled: true,
         policy: 'guarded',
         mutating: true,
         untrustedOrigins: [],
@@ -129,6 +137,7 @@ describe('decideMutation with a granted scope (issue #208)', () => {
   it('leaves a run without a grant exactly as strict as before', () => {
     expect(
       decideMutation({
+        mutatingToolsEnabled: true,
         policy: 'guarded',
         mutating: true,
         untrustedOrigins: WEB,
@@ -137,6 +146,7 @@ describe('decideMutation with a granted scope (issue #208)', () => {
     ).toMatchObject({ allowed: false, code: 'untrusted_context' });
     expect(
       decideMutation({
+        mutatingToolsEnabled: true,
         policy: 'guarded',
         mutating: true,
         untrustedOrigins: [],
