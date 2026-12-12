@@ -170,3 +170,113 @@ test.describe('building a database through MCP (issue #340)', () => {
     }
   });
 });
+
+test.describe('writing choices by name through MCP (issue #383)', () => {
+  test('stores labels as option ids, refuses an unknown one and shows the cell', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    const workspaceId = workspaceIdFrom(page);
+    const origin = new URL(page.url()).origin;
+
+    const tokenResponse = await page.request.post('/api/me/api-tokens', {
+      data: {
+        name: `MCP Auswahl ${Date.now().toString(36)}`,
+        scopes: ['read', 'write'],
+        expiresInDays: 1,
+      },
+      headers: { origin },
+    });
+    expect(tokenResponse.status(), await tokenResponse.text()).toBe(201);
+    const { secret, token } = (await tokenResponse.json()) as {
+      secret: string;
+      token: { id: string };
+    };
+
+    let databaseId: string | null = null;
+    try {
+      const created = await callTool(page.request, secret, 'exo_database_create', {
+        workspaceId,
+        title: `MCP Auswahl ${Date.now().toString(36)}`,
+        properties: [{ type: 'TEXT', name: 'Notiz' }],
+      });
+      expect(created.isError ?? false, textOf(created)).toBe(false);
+      databaseId = (created.structuredContent as { document: { id: string } }).document.id;
+      for (const column of [
+        { type: 'SELECT', name: 'Sehstatus', labels: ['Gesehen', 'Offen'] },
+        { type: 'MULTI_SELECT', name: 'Genre', labels: ['Science Fiction', 'Action'] },
+      ]) {
+        const result = await callTool(page.request, secret, 'exo_database_property_create', {
+          documentId: databaseId,
+          type: column.type,
+          name: column.name,
+          options: column.labels.map((label) => ({ label, color: 'gray' })),
+        });
+        expect(result.isError ?? false, textOf(result)).toBe(false);
+      }
+      await callTool(page.request, secret, 'exo_database_view_create', {
+        documentId: databaseId,
+        type: 'TABLE',
+        name: 'Tabelle',
+      });
+
+      const row = await callTool(page.request, secret, 'exo_database_row_create', {
+        documentId: databaseId,
+        title: 'Arrival',
+        values: { sehstatus: 'gesehen', Genre: ['Science Fiction', 'Action'] },
+      });
+      expect(row.isError ?? false, textOf(row)).toBe(false);
+      expect(textOf(row)).toContain('Gesehen');
+      expect(textOf(row)).toContain('Science Fiction, Action');
+      const rowData = row.structuredContent as {
+        document: { id: string };
+        values: { propertyId: string; value: unknown }[];
+        options: { id: string; label: string }[];
+      };
+      expect(rowData.options.map((option) => option.label)).toEqual([
+        'Gesehen',
+        'Science Fiction',
+        'Action',
+      ]);
+      // Stored as the option's id, not as the label.
+      const seenId = rowData.options[0]!.id;
+      expect(rowData.values.some((entry) => entry.value === seenId)).toBe(true);
+
+      const refused = await callTool(page.request, secret, 'exo_database_row_update', {
+        rowId: rowData.document.id,
+        values: [
+          { propertyId: 'Notiz', value: 'darf nicht ankommen' },
+          { propertyId: 'Sehstatus', value: 'Gesehn' },
+        ],
+      });
+      expect(refused.isError).toBe(true);
+      expect(textOf(refused)).toContain('database_option_unknown');
+      expect(textOf(refused)).toContain('"Gesehen"');
+
+      const found = await callTool(page.request, secret, 'exo_database_query', {
+        documentId: databaseId,
+        filters: {
+          combinator: 'and',
+          conditions: [{ propertyId: 'Sehstatus', operator: 'equals', value: 'Gesehen' }],
+        },
+      });
+      expect(found.isError ?? false, textOf(found)).toBe(false);
+      expect(textOf(found)).toContain('Arrival');
+      expect(textOf(found)).not.toContain('darf nicht ankommen');
+
+      // The browser shows what was written.
+      await page.goto(`/arbeitsbereich/${workspaceId}/seite/${databaseId}`);
+      await expect(page.getByText('Gesehen', { exact: true }).first()).toBeVisible({
+        timeout: 30_000,
+      });
+      await expect(page.getByText('Science Fiction', { exact: true }).first()).toBeVisible();
+    } finally {
+      if (databaseId !== null) {
+        await page.request.delete(`/api/documents/${databaseId}`, { headers: { origin } });
+      }
+      await page.request.delete(`/api/me/api-tokens/${token.id}`, { headers: { origin } });
+    }
+  });
+});
