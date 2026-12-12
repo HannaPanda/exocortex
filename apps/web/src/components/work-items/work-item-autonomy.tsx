@@ -7,8 +7,8 @@ import { MAX_AUTONOMOUS_PAGES, type WorkItemDetail } from '@exocortex/contracts'
 import { Label } from '@exocortex/ui';
 
 import { WorkflowPagePicker } from '@/components/workflows/workflow-page-picker';
-import { useFormatter } from '@/lib/formatter';
 import { useSetWorkItemAutonomy } from '@/lib/api/work-item-queries';
+import { useFormatter } from '@/lib/formatter';
 
 /**
  * Scoped autonomy (issue #208, ADR-118): the pages a person grants this
