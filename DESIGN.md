@@ -703,7 +703,10 @@ hovered, selected or found; the rest stay nameless, so a name on screen always
 means something is happening there. The screensaver is the one place the light
 is played rather than reported: a person switches it on, the panels are gone
 while it runs, a faint exit stays in the corner, and Escape ends it, so nobody
-mistakes its amber for a run. A lit point gives off a few motes that drift and
+mistakes its amber for a run. What it plays is named, as faintly, in the other
+corner: the real last day in time lapse, with the moment and the kind of actor
+(a person, the assistant, an agent, never a name), or imagined walkers, which
+take over when the day held nothing. A lit point gives off a few motes that drift and
 fade; they are part of the light, so calm and reduced motion drop them.
 The motes travelling the lines are traffic, not decoration, and every
 difference between them is a fact: their speed is in world units (a near

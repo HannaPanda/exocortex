@@ -71,6 +71,28 @@ to spend every time a run re-embeds the page it just wrote.
   step goes through the same `pulse` a real event does, and nothing reaches
   the server, the live feed or the memory. A lit point gives off a light,
   capped spark of motes.
+- **The screensaver can play the real day, from what is already kept (issue
+  #191).** `GET /api/workspaces/:x/map/activity?hours=24` (and
+  `exo_knowledge_map_activity`) answers page id, kind (`read`, `write`,
+  `created`), time and the kind of actor (`person`, `assistant`, `agent`),
+  never content, a name, a run or a session, and only for pages on the map
+  now. It stores nothing of its own: the assistant's reads are the `subject`
+  its run timeline now keeps on a tool call (ADR-073; `target` already named
+  its writes), every agent write is the agent journal (ADR-022, the
+  `ai-run-<id>` session marking the assistant's), a person's typing is the
+  edit checkpoints and `yjsUpdatedById`, a person's rename, move or restore
+  the audit log minus what the journal holds under the same correlation id,
+  a new page the page row. An external agent's read stays announced and
+  unstored: a table only for a screensaver would be a log of everything every
+  agent read, which nobody asked to keep. The route asks `requireRole` for
+  the whole workspace like the map, so a confined credential is refused. In
+  the browser `map-replay.ts` turns the events into steps (576 times faster,
+  a day in two and a half minutes, pauses clamped to 90 ms to 2.5 s so quiet
+  hours are skipped), the same `pulse` plays each, and after a rest the next
+  pass asks again. "Zeitraffer im Bildschirmschoner" in the legend chooses
+  between the real day (the default) and the walkers, kept per browser; a day
+  with nothing on the map falls back to the walkers, and a caption names what
+  is playing, the moment and the kind of actor.
 - **The lines carry traffic made of facts.** The library's particles moved a
   fixed share of their line per frame, so a burst left and arrived everywhere
   at once. The map draws its own motes (`map-traffic.ts`, one point cloud in

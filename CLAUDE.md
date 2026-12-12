@@ -875,6 +875,10 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   without the page tree, and the Map-Is-A-Room Rule in `DESIGN.md` is the one
   bounded exception to Motion-Is-State. A point is a star, and how it glows
   is the viewer's: `User.knowledgeMapAppearance`, tuned on the map itself.
+  The screensaver may replay the last day (`/map/activity`, #191) from what is
+  already kept (run timeline `subject`, agent journal, edit checkpoints, audit
+  log); it answers ids, kinds, times and actor classes only, and an external
+  agent's read stays unstored.
 - ADR-085: a copy of a page without shared history is refused, never merged.
   The collaboration server rejects in `beforeSync` any update holding a root
   list item with neither `origin` nor `rightOrigin` while the stored type has
