@@ -43,9 +43,26 @@ the ordinary answer, which settles it as obsolete.
 what an answer in the inbox and a changeset decided from its card both call
 after the settlement is committed: the resume of ADR-068 on a work item, the
 chat post of ADR-103 for a blocking chat item, nothing for an approval that
-stopped nothing. A chat run's proposal does not pause the run today, so the
-decision is recorded and the chat is not posted to; the path is there for the
-day it does.
+stopped nothing.
+
+**A chat waits for its proposal like for its question** (issue #400, added
+2026-12-12). A run of a conversation (no work item, no eval replay) that
+hands a proposal in raises its approval addressed to the person chatting and
+`blocking`, the way ADR-103 raises a chat's question; `exo_changeset_submit`
+then answers `pausesRun` and the run ends after its turn. `review: false`
+hands it in without waiting, as on a work item. When the last change is
+decided, `ChatQuestionAnswersService` posts the decision into the chat once
+nothing else the run raised is open: a system line naming the proposal with
+what became of its changes ("1 übernommen, 1 abgelehnt", stale ones with the
+reason), and as the person's message the decision in a few words of their
+own language ("Teilweise übernommen.") plus the notes they gave. The account
+for a work item's run (`decisionNote`) is not posted, because it names tool
+ids and the person does not speak like that. Several proposals and questions
+of one run go on with the last decision. A message the person types instead
+does not make the proposal obsolete: its changes are still worth deciding.
+It stops holding the chat (`blocking` false, announced as
+`attention.changed` with `released`), so deciding it later posts nothing and
+starts no run beside the one the typed message started.
 
 **The card knows what the review page knows, without reading the set.** The
 item's changeset summary carries `applied`, `rejected`, `stale`, `closed`

@@ -52,6 +52,9 @@ dich"), one list across every workspace.
 | a chat run asks about no work item (issue #275, ADR-103)  | blocking, addressed to the person chatting; the run ends after its turn         |
 | ... its last question answered                            | the answers are posted into the chat as the person's message, the next run      |
 | ... the person types in that chat instead                 | the open questions are `obsolete` (`chat_moved_on`)                             |
+| a chat run hands a proposal in (issue #400)               | its approval is blocking, addressed to the person chatting; the run ends        |
+| ... its last change decided, nothing else of the run open | the decision is posted into the chat as the person's message, the next run      |
+| ... the person types in that chat instead                 | the approval stays open, `blocking` false (`released`); deciding posts nothing  |
 | workflow approval node runs (issue #163)                  | one system item, `approve`/`reject`, no work item, `workflowExecutionId` set    |
 | ... answered by a person                                  | `resolved`; the workflow wake queues the node's `resume`                        |
 | ... its workflow run ends first                           | the item is `obsolete` (`workflow_ended`)                                       |
@@ -108,6 +111,15 @@ dich"), one list across every workspace.
 - **Carrying on is one path.** Whoever settles an item a run may wait on
   calls `AttentionCarryOnService.afterSettled` afterwards: an answer in the
   inbox and a decided changeset alike.
+- **A chat waits for its proposal like for its question** (issue #400,
+  ADR-119). `ChangesetReviewService.waitingChat` makes the approval of a
+  chat run's proposal blocking and addresses it to the person chatting;
+  `ChatQuestionAnswersService` treats it as one more item of the run and,
+  for a changeset subject, posts the counts in the system line and the
+  decision in the person's language (`attention.chatDecision`) plus their
+  notes as the message, never `decisionNote`. `supersedeChatQuestions`
+  settles questions but only releases proposals (`blocking` false, event
+  action `released`), because a proposal stays worth deciding.
 - **Who sees it** is `scopeFilter`: addressed to the reader, or unaddressed in
   a workspace where they may manage work. A GUEST never sees unaddressed items.
 - **A workflow's approval** (issue #163, ADR-078) is raised by the worker, not

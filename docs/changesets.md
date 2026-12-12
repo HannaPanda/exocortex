@@ -61,7 +61,10 @@ ADR-055 without their revision), `page` (`replace` or `append`) or `create`
   it** (`ChangesetReviewService`). The item is decided from its card by
   these same routes, and answering it without a decision is refused (issue
   #398, ADR-119); after settling, `AttentionCarryOnService` carries a waiting
-  run on, on a work item or in its chat. A review sends the work back to `working`
+  run on, on a work item or in its chat. A chat run's proposal waits like
+  the chat's question (issue #400): the approval blocks, `exo_changeset_submit`
+  answers `pausesRun`, and the decision comes back as the person's message;
+  `review: false` hands it in without waiting. A review sends the work back to `working`
   with the decision as its answer, which is what resumes a paused run
   (ADR-068). The German sentence it carries is `decisionNote`, because the run
   reads it.

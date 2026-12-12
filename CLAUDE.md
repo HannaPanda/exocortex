@@ -1208,6 +1208,10 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   surface. Every settlement carries a waiting run on through
   `AttentionCarryOnService`. The item's summary counts `outdated` changes by
   the review page's `isApplicable`, so a moved page is said before the click.
+  A chat run's proposal holds its chat like a question (issue #400): blocking,
+  addressed to the person chatting, the decision posted as their message once
+  nothing else the run raised is open; typing on releases it (`blocking`
+  false) instead of making it obsolete, and `review: false` never waits.
 - ADR-120: a POST that only reads says so on its route. `@ReadsOnly()` on the
   handler is read by `TokenScopeGuard` and lowers the request to `read` for
   `requestClassFor`, never the admin API, the credentials or a standing
