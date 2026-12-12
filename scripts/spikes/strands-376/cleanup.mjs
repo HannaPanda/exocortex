@@ -1,4 +1,5 @@
-import { api, signIn, WORKSPACE_ID } from './lib.mjs';
+import { api, requireWorkspace, signIn, WORKSPACE_ID } from './lib.mjs';
+requireWorkspace();
 const s = await signIn();
 const runs = await api(s, 'GET', `/api/workspaces/${WORKSPACE_ID}/eval-runs`);
 for (const r of runs.runs.filter((r) => (r.label ?? '').startsWith('S376 '))) {

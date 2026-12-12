@@ -39,7 +39,6 @@ for (const a of d.attempts) {
   try {
     const r = JSON.parse(routing);
     offered = r.domains ?? r.offered ?? r.chosen ?? null;
-    if (process.env.SHOW_ROUTING) console.log(routing.slice(0, 400));
   } catch {
     // No routing event: the run had no tools.
   }

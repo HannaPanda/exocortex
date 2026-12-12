@@ -1,12 +1,27 @@
 // Shared plumbing for the #376 spike harness. Reads the repository .env into
 // process.env without ever printing a value.
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-export const REPO = process.env.EXOCORTEX_REPO ?? '/var/www/exocortex';
+// Knobs are flags, not environment variables: `--workspace=<id>` (required
+// for everything that touches the API), `--out=<dir>`, `--executor=sequential`.
+export const FLAGS = Object.fromEntries(
+  process.argv
+    .filter((arg) => arg.startsWith('--'))
+    .map((arg) => {
+      const [key, ...value] = arg.slice(2).split('=');
+      return [key, value.join('=') || 'true'];
+    }),
+);
+export const ARGS = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
+
+export const REPO = fileURLToPath(new URL('../../../', import.meta.url)).replace(/\/$/, '');
 // The e2e accounts' workspace ("Exocortex Team"), never a person's own.
-export const WORKSPACE_ID = process.env.S376_WORKSPACE;
-if (!WORKSPACE_ID) throw new Error('Set S376_WORKSPACE to the id of the e2e workspace.');
-export const OUT = process.env.S376_OUT ?? new URL('./results/', import.meta.url).pathname;
+export const WORKSPACE_ID = FLAGS.workspace ?? null;
+export function requireWorkspace() {
+  if (!WORKSPACE_ID) throw new Error('Pass --workspace=<id of the e2e workspace>.');
+}
+export const OUT = FLAGS.out ?? new URL('./results/', import.meta.url).pathname;
 fs.mkdirSync(OUT, { recursive: true });
 
 for (const line of fs.readFileSync(`${REPO}/.env`, 'utf8').split('\n')) {
@@ -22,7 +37,7 @@ export async function signIn() {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
-      origin: process.env.PUBLIC_APP_URL ?? 'https://exocortex.app',
+      origin: process.env.APP_URL,
     },
     body: JSON.stringify({
       email: 'johanna@exocortex.app',
@@ -40,7 +55,7 @@ export async function api(session, method, path, body) {
     method,
     headers: {
       cookie: session.cookie,
-      origin: process.env.PUBLIC_APP_URL ?? 'https://exocortex.app',
+      origin: process.env.APP_URL,
       ...(body === undefined ? {} : { 'content-type': 'application/json' }),
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),

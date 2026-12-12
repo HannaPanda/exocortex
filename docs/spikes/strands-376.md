@@ -179,16 +179,16 @@ the packages), the repository `.env`, and the e2e workspace's id.
 
 ```bash
 cd scripts/spikes/strands-376
-npm install                                   # Strands and its peers, here only
-export S376_WORKSPACE=<id of the e2e workspace "Exocortex Team">
-node run-a.mjs cline-pass/deepseek-v4.1-flash 3       # A: eval runs of all cases
-node show-a.mjs results/a-<file>.json                 # A: offer and tool sequence per run
-S376_EXECUTOR=sequential node run-b.mjs cline-pass/deepseek-v4.1-flash 3
-node run-a.mjs deepseek/deepseek-v4.1-flash 3 "S376 Frage"   # a filter keeps paid runs small
-S376_EXECUTOR=sequential node run-b.mjs deepseek/deepseek-v4.1-flash 3 "S376 Frage"
-node probe.mjs                                        # streaming, cancel, provider error
-node summarize.mjs results                            # the table above, and summary.json
-node cleanup.mjs                                      # deletes the S376 eval runs and cases
+npm install                                    # Strands and its peers, here only
+W=--workspace=<id of the e2e workspace "Exocortex Team">
+node run-a.mjs cline-pass/deepseek-v4.1-flash 3 $W          # A: eval runs of all cases
+node show-a.mjs results/a-<file>.json                        # A: offer and tool sequence per run
+node run-b.mjs cline-pass/deepseek-v4.1-flash 3 $W --executor=sequential
+node run-a.mjs deepseek/deepseek-v4.1-flash 3 "S376 Frage" $W   # a filter keeps paid runs small
+node run-b.mjs deepseek/deepseek-v4.1-flash 3 "S376 Frage" $W --executor=sequential
+node probe.mjs                                               # streaming, cancel, provider error
+node summarize.mjs results                                   # the table above, and summary.json
+node cleanup.mjs $W                                          # deletes the S376 eval runs and cases
 ```
 
 B deletes the sandbox it created after each attempt; A's sandboxes are

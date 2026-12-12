@@ -2,9 +2,10 @@
 // usage: node run-a.mjs <modelSlug> <repetitions> [caseNameFilter]
 import fs from 'node:fs';
 
-import { api, OUT, signIn, sleep, WORKSPACE_ID } from './lib.mjs';
+import { api, ARGS, OUT, requireWorkspace, signIn, sleep, WORKSPACE_ID } from './lib.mjs';
 
-const [modelSlug, reps = '3', filter = ''] = process.argv.slice(2);
+requireWorkspace();
+const [modelSlug, reps = '3', filter = ''] = ARGS;
 const cases = JSON.parse(fs.readFileSync(new URL('./cases.json', import.meta.url))).filter((c) =>
   c.name.includes(filter),
 );

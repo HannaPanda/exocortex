@@ -19,7 +19,7 @@ import {
 } from '@strands-agents/sdk';
 import { OpenAIModel } from '@strands-agents/sdk/models/openai';
 
-import { API, OUT, REPO, sleep, WORKSPACE_ID } from './lib.mjs';
+import { API, ARGS, FLAGS, OUT, REPO, requireWorkspace, sleep, WORKSPACE_ID } from './lib.mjs';
 
 const R = (p) => `${REPO}/${p}`;
 const { createToolRunner } = await import(R('apps/worker/dist/tool-runner.js'));
@@ -34,7 +34,9 @@ const { serializeMarkdown, yjsStateToProseMirrorJson } = await import(
   R('packages/editor/dist/index.js')
 );
 
-const [modelSlug, reps = '3', filter = ''] = process.argv.slice(2);
+requireWorkspace();
+const [modelSlug, reps = '3', filter = ''] = ARGS;
+const executor = FLAGS.executor ?? 'concurrent';
 const cases = JSON.parse(fs.readFileSync(new URL('./cases.json', import.meta.url))).filter((c) =>
   c.name.includes(filter),
 );
@@ -236,7 +238,7 @@ async function attempt(c, repetition) {
     databaseViewId: null,
     conversationId: 's376-no-conversation',
     pinnedContextMaxChars: settings['ai.pinnedContextMaxChars'],
-    appUrl: process.env.PUBLIC_APP_URL ?? null,
+    appUrl: process.env.APP_URL ?? null,
     search: { hybrid: null, keyword: null },
     toolsAvailable: true,
     includePageContent: settings['ai.pageContextEnabled'],
@@ -279,7 +281,7 @@ async function attempt(c, repetition) {
     systemPrompt,
     tools: runner.definitions.map(toStrands),
     printer: false,
-    toolExecutor: process.env.S376_EXECUTOR ?? 'concurrent', // the SDK default is concurrent; the production loop runs calls one after another
+    toolExecutor: executor, // the SDK default is concurrent; the production loop runs calls one after another
   });
   // exo_toolbox widens runner.definitions mid-run; mirror it into the registry.
   agent.addHook(AfterToolCallEvent, () => {
@@ -391,7 +393,7 @@ for (let rep = 1; rep <= Number(reps); rep += 1) {
     );
   }
 }
-const file = `${OUT}b-${process.env.S376_EXECUTOR ?? 'concurrent'}-${modelSlug.replace(/\W+/g, '_')}-${Date.now()}.json`;
+const file = `${OUT}b-${executor}-${modelSlug.replace(/\W+/g, '_')}-${Date.now()}.json`;
 fs.writeFileSync(file, JSON.stringify({ modelSlug, attempts }, null, 2));
 console.log('wrote', file);
 await prisma.$disconnect();
