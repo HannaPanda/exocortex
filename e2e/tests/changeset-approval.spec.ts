@@ -1,5 +1,6 @@
 import { type APIRequestContext, type Browser, expect, type Page, test } from '@playwright/test';
 
+import { AI_RUN_FINISH_TIMEOUT_MS, AI_TEST_TIMEOUT_MS } from '../support/ai-run';
 import { BASIC_AUTH_CREDENTIALS } from '../support/basic-auth';
 import { recordWorkspace } from '../support/created-workspaces';
 import { requireSeedCredentials } from '../support/fixtures';
@@ -232,6 +233,93 @@ test('refuses an answer that decides nothing', async ({ page, browser, baseURL }
     data: {},
   });
   expect(rejected.ok()).toBe(true);
+});
+
+/**
+ * Issue #400: a chat run that hands a proposal in waits for the decision the
+ * way it waits for an answer to its question (ADR-103). The run ends, the
+ * card stands in the chat, and taking the proposal there goes into the chat
+ * as the person's next message and starts the run that carries on, in every
+ * tab the chat is open in (issue #345). One real model call each side.
+ */
+test('waits in the chat for its proposal and goes on with the decision', async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  test.setTimeout(AI_TEST_TIMEOUT_MS * 2);
+  const marker = `Chatvorschlag ${Date.now().toString(36)}`;
+  const pageId = await withApi(browser, baseURL as string, async (api) => {
+    const mode = await api.patch(`${baseURL}/api/workspaces/${workspaceId}/settings`, {
+      data: { 'ai.writeMode': 'propose' },
+    });
+    expect(mode.ok(), await mode.text()).toBe(true);
+    const created = await api.post(`${baseURL}/api/workspaces/${workspaceId}/documents`, {
+      data: { title: marker, type: 'PAGE' },
+    });
+    expect(created.status(), await created.text()).toBe(201);
+    const id = ((await created.json()) as { id: string }).id;
+    const written = await api.post(`${baseURL}/api/documents/${id}/content`, {
+      data: { markdown: 'Absatz 1.\n\nAbsatz 2.', mode: 'replace' },
+    });
+    expect(written.ok(), await written.text()).toBe(true);
+    return id;
+  });
+
+  await page.goto(`/arbeitsbereich/${workspaceId}/seite/${pageId}`);
+  await page.getByTestId('context-tab-ai').click();
+  await page
+    .getByTestId('ai-input')
+    .fill(
+      'Schlage mit exo_changeset_propose genau eine Änderung an dieser Seite vor (kind patch): ' +
+        'ersetze den Text "Absatz 1." durch "Absatz 1 neu.". Reiche den Vorschlag gleich danach ' +
+        'mit exo_changeset_submit ein und tu sonst nichts. Wenn ich entschieden habe, sag in ' +
+        'einem Satz, was aus dem Vorschlag geworden ist.',
+    );
+  await page.getByTestId('ai-send').click();
+
+  const waiting = page.getByTestId('conversation-checkpoints');
+  await expect(waiting).toContainText('Vorschlag aus diesem Chat', {
+    timeout: AI_RUN_FINISH_TIMEOUT_MS,
+  });
+  await expect(page.getByTestId('ai-run-activity')).toBeHidden({
+    timeout: AI_RUN_FINISH_TIMEOUT_MS,
+  });
+  const card = waiting.getByTestId('attention-item');
+  await expect(card.getByTestId('attention-changeset-apply')).toBeVisible();
+
+  // The same chat in a second tab follows the run the decision starts.
+  await page.evaluate((key) => {
+    const current = sessionStorage.getItem(key);
+    if (current !== null) localStorage.setItem(key, current);
+  }, `exocortex.ai.conversation.${workspaceId}`);
+  const other = await page.context().newPage();
+  await other.goto(page.url());
+  await other.getByTestId('context-tab-ai').click();
+  await expect(other.getByTestId('conversation-checkpoints')).toContainText(
+    'Vorschlag aus diesem Chat',
+    { timeout: 30_000 },
+  );
+
+  const answersBefore = await page.getByTestId('ai-answer').count();
+  await card.getByTestId('attention-changeset-apply').click();
+  await expect(waiting).toHaveCount(0, { timeout: 30_000 });
+  expect(await markdownOf(page, pageId)).toContain('Absatz 1 neu.');
+  for (const view of [page, other]) {
+    await expect(view.getByTestId('ai-question').last()).toHaveText('Übernommen.', {
+      timeout: 30_000,
+    });
+    await expect(view.getByTestId('ai-transcript')).toContainText(
+      'Entscheidung über den Vorschlag',
+    );
+    await expect
+      .poll(() => view.getByTestId('ai-answer').count(), { timeout: AI_RUN_FINISH_TIMEOUT_MS })
+      .toBeGreaterThan(answersBefore);
+    await expect(view.getByTestId('ai-run-activity')).toBeHidden({
+      timeout: AI_RUN_FINISH_TIMEOUT_MS,
+    });
+  }
+  await other.close();
 });
 
 test.describe('on a phone', () => {
