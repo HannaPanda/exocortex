@@ -14,22 +14,23 @@ dich"), one list across every workspace.
 | Raising       | `packages/database/src/attention.ts` (shared by API and worker: dedupe keys, `raiseAttentionItems`)          |
 | State sync    | `apps/api/src/attention/attention-sync.ts`, `apps/api/src/work-items/work-item-attention.ts`                 |
 | Checkpoints   | `attention-subject.ts` (approval binding), `work-item-resume.service.ts` and `work-item-resume-prompt.ts`    |
+| Carrying on   | `attention-carry-on.service.ts`: after any settlement, the resume (ADR-068) or the chat post (ADR-103)       |
 | Chat question | `chat-question-answers.service.ts`, `chat-question-answer.ts`, `supersedeChatQuestions` in `attention-sync`  |
 | REST          | `apps/api/src/attention/` (controller, service), questions in `work-item-questions.service.ts`               |
 | Failed runs   | maintenance task `raise-run-failure-attention` (`apps/worker/src/processors/maintenance-tasks/attention.ts`) |
 | Tools         | `packages/mcp-tools/src/tools/attention.ts`, domain `attention`; `exo_chat_ask` in `chat-questions.ts`       |
-| Browser       | `apps/web/src/components/attention/`, route `/wartet`, top bar button, work item detail                      |
+| Browser       | `apps/web/src/components/attention/`, route `/wartet`, top bar button, work item detail, chat, run inspector |
 | Words         | `packages/i18n/src/messages/de/attention.json`, feature entry `wartet-auf-dich`                              |
 
 ## Routes
 
-| Route                                | What                                                                                                                                                                                                            |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/attention`                 | list across the caller's workspaces; `scope` (`for_me`, `raised_by_me`, `all`), `status` (`open`, `settled`, `all`), `workspaceId`, `workItemId`, `conversationId`, `kind`, `limit`; with `openCounts` per kind |
-| `GET /api/attention/:id`             | one item with its resolution                                                                                                                                                                                    |
-| `POST /api/workspaces/:id/attention` | ask: `decision`, `approval`, `review`, `budget`, `conflict`, `information`; `blocking`, `context`, `action`, `workState`, `subjectPages`; `key` makes it idempotent                                             |
-| `POST /api/attention/:id/resolve`    | answer: `optionId` and/or `note`; a system option changes its work item                                                                                                                                         |
-| `POST /api/attention/:id/withdraw`   | the asker takes a request back; system items cannot be withdrawn                                                                                                                                                |
+| Route                                | What                                                                                                                                                                                                                     |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET /api/attention`                 | list across the caller's workspaces; `scope` (`for_me`, `raised_by_me`, `all`), `status` (`open`, `settled`, `all`), `workspaceId`, `workItemId`, `conversationId`, `runId`, `kind`, `limit`; with `openCounts` per kind |
+| `GET /api/attention/:id`             | one item with its resolution                                                                                                                                                                                             |
+| `POST /api/workspaces/:id/attention` | ask: `decision`, `approval`, `review`, `budget`, `conflict`, `information`; `blocking`, `context`, `action`, `workState`, `subjectPages`; `key` makes it idempotent                                                      |
+| `POST /api/attention/:id/resolve`    | answer: `optionId` and/or `note`; a system option changes its work item; an approval of an undecided changeset is refused (`attention_changeset_undecided`)                                                              |
+| `POST /api/attention/:id/withdraw`   | the asker takes a request back; system items cannot be withdrawn                                                                                                                                                         |
 
 ## Lifecycle
 
@@ -94,11 +95,19 @@ dich"), one list across every workspace.
   reader). A further kind is a member of `attentionSubjectSchema`, a
   comparison in `attention-subject.ts`, and a line in the resume prompt saying
   what the run has to send back with its write.
-- **A changeset settles its own item.** Handing one in raises the review or
-  approval (`ChangesetReviewService.raise`); deciding its last change settles
-  it with the decision in words and, for a review, sends the work back to
-  `working`, which carries the paused run on. A person may still answer the
-  item in the inbox first; the changeset then finds it settled and leaves it.
+- **A changeset settles its own item** (issue #398, ADR-119). Handing one in
+  raises the review or approval (`ChangesetReviewService.raise`); deciding its
+  last change settles it with the decision in words and, for a review, sends
+  the work back to `working`, which carries the paused run on. Answering the
+  item without deciding is refused (`attention_changeset_undecided`), so the
+  card offers the decision itself: "Übernehmen" and "Ablehnen" call the
+  changeset's apply and reject routes, "Ansehen" opens the diffs in the card
+  (`attention-changeset.tsx`). The item's `changeset` summary counts
+  `applied`, `rejected`, `stale` and `outdated` (pending, page moved) by the
+  review page's own `isApplicable`.
+- **Carrying on is one path.** Whoever settles an item a run may wait on
+  calls `AttentionCarryOnService.afterSettled` afterwards: an answer in the
+  inbox and a decided changeset alike.
 - **Who sees it** is `scopeFilter`: addressed to the reader, or unaddressed in
   a workspace where they may manage work. A GUEST never sees unaddressed items.
 - **A workflow's approval** (issue #163, ADR-078) is raised by the worker, not

@@ -51,12 +51,17 @@ ADR-055 without their revision), `page` (`replace` or `append`) or `create`
   narrow write can give belongs in one list or the other.
 - **The set's own writes move its siblings.** After an apply, the pending
   changes of the same set on the same page expect the new revision. Nothing
-  else ever moves `expectedRevision`.
+  else ever moves `expectedRevision`. `applyOne` reads the expectation again
+  before each write, because an earlier change of the same call may have
+  moved it (issue #398).
 - **The status is derived.** `changesetStatusOf` in the contract is the rule;
   the service stores its answer after every decision, in the transaction that
   closes the set.
 - **Handing in raises one attention item, deciding the last change settles
-  it** (`ChangesetReviewService`). A review sends the work back to `working`
+  it** (`ChangesetReviewService`). The item is decided from its card by
+  these same routes, and answering it without a decision is refused (issue
+  #398, ADR-119); after settling, `AttentionCarryOnService` carries a waiting
+  run on, on a work item or in its chat. A review sends the work back to `working`
   with the decision as its answer, which is what resumes a paused run
   (ADR-068). The German sentence it carries is `decisionNote`, because the run
   reads it.

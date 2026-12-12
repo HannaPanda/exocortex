@@ -1201,6 +1201,13 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   changes nothing. Answers keep ids and add the row's `options` with labels;
   deleting an option clears the cells that chose it;
   `pnpm db:repair-choice-values` repairs old label cells, dry run by default.
+- ADR-119: an approval of a proposal is decided as that proposal. The card's
+  "Übernehmen" and "Ablehnen" are the changeset's apply and reject routes,
+  whose last decision settles the item in the same request; answering it
+  without a decision is refused (`attention_changeset_undecided`), on every
+  surface. Every settlement carries a waiting run on through
+  `AttentionCarryOnService`. The item's summary counts `outdated` changes by
+  the review page's `isApplicable`, so a moved page is said before the click.
   Full list: `docs/adr/`.
 
 ## How to extend the system
