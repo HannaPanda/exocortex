@@ -29,6 +29,7 @@ authorization mechanism.
 | Circular moves are rejected                                | `wouldCreateCycle` inside the move transaction                                                                                                                  | "a circular move is rejected"                                                                                                 |
 | All user input is validated                                | `ZodValidationPipe` + `packages/contracts`; job payloads in `createTypedWorker`                                                                                 | "request validation rejects malformed payloads"                                                                               |
 | Destructive operations are audited                         | `OutboxService.writeAudit` in the same transaction                                                                                                              | `AuditLog` rows; audit metadata never contains content                                                                        |
+| No credential enters the repository                        | `scripts/check-secrets.sh` with `.gitleaks.toml`, a hard gate in `scripts/build.sh` (issue #218)                                                                | `gates.test.ts` → "secret scanning"                                                                                           |
 | Secrets are redacted from logs                             | `packages/logger/src/redaction.ts`                                                                                                                              | `logger.test.ts` (4 tests)                                                                                                    |
 | Document contents are not written to logs                  | the same redaction list covers `yjsState`, `proseMirrorJson`, `plainText`, `markdown`, `content`                                                                | `logger.test.ts` → "redacts document payloads"                                                                                |
 | Passwords and session tokens are never logged              | redaction list + Better Auth stores only hashes                                                                                                                 | `logger.test.ts`                                                                                                              |
@@ -699,6 +700,49 @@ codes to German messages in `apps/web/src/lib/api/error-messages.ts`.
   that gap instead: Steel has a bridge of its own, and the firewall lets it
   open connections to public addresses only (`deploy/README.md`, ADR-033
   addendum of 2026-10-14).
+
+## Secret scanning
+
+No credential is meant to enter this repository, and since issue #218 a hard
+gate checks it: `scripts/check-secrets.sh`, run by `scripts/build.sh` and so by
+the CI workflow, which is that script and nothing else.
+
+- **The scanner** is Gitleaks 8.30.1 (MIT), a release binary pinned by version
+  and SHA-256, cached outside the repository
+  (`~/.cache/exocortex/tools`, `EXOCORTEX_TOOL_CACHE`) and unpacked from the
+  verified tarball on every run. Offline without a cached copy, or with a
+  tarball that does not match, the gate is red: an unscanned tree is what it
+  exists to catch.
+- **What it reads**: every tracked file plus every new file git does not
+  ignore, copied into a scratch directory first, so an ignored file such as the
+  root `.env` is never opened; and every commit after the full history scan
+  (`REVIEWED_THROUGH` in the script), so a secret committed and removed again
+  is still a finding. The CI checks out with `fetch-depth: 0` for that; a
+  shallow clone is refused.
+- **What it prints**: rule, file, line, commit and fingerprint, read from a
+  JSON report written with `--redact` into the scratch directory and deleted
+  with it. Never the value, never the line it stands on.
+- **Exceptions** are `[[allowlists]]` entries in `.gitleaks.toml`, each naming
+  the file, a pattern for the value and the reason it is not a secret (a
+  counting-run dummy, a published test vector, an invented example). Inline
+  allow comments and a `.gitleaksignore` file are refused, because neither
+  says why. `scripts/gates.test.ts` proves the gate goes red on a dummy token
+  in a new file and in a commit that was reverted, stays green for an ignored
+  file, and never prints the value.
+- **The full history** was scanned once on 2026-12-12 (1778 commits, every
+  branch) and evaluated in private.
+  `bash scripts/check-secrets.sh --full-history <file outside the repository>`
+  repeats it and prints only a count; the redacted report is for the private
+  record, never for a log, an issue or a commit.
+
+When the gate finds a real credential, the order is fixed: rotate or revoke it
+first and check what depended on it, then take it out of the tree. Removing it
+does not remove it from the history, and the history is not rewritten (see
+below); the rotation is what makes it harmless. The details go to the private
+places named under "Writing about a vulnerability in public". Once it is
+rotated, a pushed commit that still carries it is excepted with an
+`[[allowlists]]` entry naming that commit and the rotation, never by moving
+`REVIEWED_THROUGH`.
 
 ## Reporting
 

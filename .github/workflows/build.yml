@@ -42,7 +42,12 @@ jobs:
     timeout-minutes: 45
 
     steps:
+      # The full history, not the default single commit: the secret-scanning
+      # gate in build.sh scans every commit since its full history scan, and a
+      # shallow clone makes it fail rather than scan less (issue #218).
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       # No version here on purpose: it reads `packageManager` from package.json,
       # which is the same pin `pnpm install` enforces locally.

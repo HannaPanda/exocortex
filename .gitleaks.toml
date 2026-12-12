@@ -1,0 +1,45 @@
+# Secret scanning (issue #218), run by scripts/check-secrets.sh as a hard gate
+# in scripts/build.sh. Gitleaks' default rules, plus the exceptions below.
+#
+# An exception is narrow on purpose: it names the file AND the value, so the
+# same file can still not carry a real credential under the same rule. Every
+# entry says why its value is not a secret. Nothing else may silence the gate:
+# the script refuses inline allow comments and a .gitleaksignore file.
+#
+# Add an entry only for a value that is a dummy by construction (a counting
+# run, a published test vector, an invented example). A real credential is
+# rotated, never allow-listed (docs/security.md, "Secret scanning").
+
+title = "eXocortex secret scanning"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Counting-run dummies (0123456789..., fedcba...) in tests of stored credentials, external MCP tokens and the OpenRouter key header"
+condition = "AND"
+targetRules = ["generic-api-key"]
+paths = [
+  '''(^|/)apps/api/src/external-mcp/external-mcp\.service\.integration\.test\.ts$''',
+  '''(^|/)apps/api/src/workspaces/workspace-credentials\.service\.integration\.test\.ts$''',
+  '''(^|/)apps/worker/src/external-mcp-end-to-end\.integration\.test\.ts$''',
+  '''(^|/)packages/ai/src/openrouter-provider\.test\.ts$''',
+  '''(^|/)packages/contracts/src/external-mcp\.test\.ts$''',
+]
+regexes = [
+  '''^(?:sk-or-v1-|hmcp_(?:e2e_secret_)?)?(?:0123456789(?:abcdef)?|fedcba9876543210)(?:0123456789abcdef|SECRET|ab)*$''',
+]
+
+[[allowlists]]
+description = "The auth secret of the RFC 8291 appendix A test vector, published in the RFC; the push encryption test pins the whole derivation to it"
+condition = "AND"
+targetRules = ["generic-api-key"]
+paths = ['''(^|/)apps/worker/src/push/encrypt\.test\.ts$''']
+regexes = ['''^BTBZMqHH6r4Tts7J_aSIgg$''']
+
+[[allowlists]]
+description = "Invented verification link in the mail preview examples: a bare JWT header plus the word 'beispiel', no signature"
+condition = "AND"
+targetRules = ["generic-api-key"]
+paths = ['''(^|/)packages/mail/src/examples\.ts$''']
+regexes = ['''^eyJhbGciOiJIUzI1NiJ9\.beispiel$''']

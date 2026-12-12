@@ -1335,6 +1335,93 @@ describe('inline text ratchet (check-i18n-literals.mjs)', () => {
   });
 });
 
+describe('secret scanning (check-secrets.sh)', () => {
+  /**
+   * A GitHub token in the shape Gitleaks' own rule knows, assembled so that
+   * this file is not a finding itself. It has never been issued by anybody.
+   */
+  const DUMMY_TOKEN = ['gh', 'p_', 'R7tq2Lw9Xk4Vb8Nm3Hj6Pz1Cs5Df0Ga2Ye7U'].join('');
+  const INLINE_ALLOW = `gitleaks:${'allow'}`;
+
+  it('is green: nothing in the tree and nothing since the full history scan', () => {
+    const result = gate('check-secrets.sh');
+    expect(result.output).toContain('No secrets');
+    expect(result.status).toBe(0);
+  });
+
+  it('goes red on a credential in a new file, and prints where but never the value', () => {
+    writeProbe('__gate_probe__.ts', `export const probe = '${DUMMY_TOKEN}';\n`);
+    const result = gate('check-secrets.sh');
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain('github-pat: __gate_probe__.ts:1');
+    expect(result.output).not.toContain(DUMMY_TOKEN);
+  });
+
+  it('never reads a file git ignores, such as a local .env', () => {
+    writeProbe('.env.gate-probe.local', `GITHUB_TOKEN=${DUMMY_TOKEN}\n`);
+    const result = gate('check-secrets.sh');
+    expect(result.status).toBe(0);
+    expect(result.output).not.toContain('.env.gate-probe.local');
+  });
+
+  it('refuses an inline allow comment as a way around it', () => {
+    writeProbe('__gate_probe__.ts', `export const probe = 1; // ${INLINE_ALLOW}\n`);
+    const result = gate('check-secrets.sh');
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain('__gate_probe__.ts');
+    expect(result.output).toContain('.gitleaks.toml');
+  });
+
+  it('goes red rather than skipping when the scanner is missing and cannot be fetched', () => {
+    const cache = join(repoRoot, 'node_modules', '.cache', 'gate-probe-empty-tool-cache');
+    rmSync(cache, { force: true, recursive: true });
+    probeDirectories.add(cache);
+    const closed = 'http://127.0.0.1:9';
+    const result = run('bash', ['scripts/check-secrets.sh'], {
+      EXOCORTEX_TOOL_CACHE: cache,
+      https_proxy: closed,
+      HTTPS_PROXY: closed,
+    });
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain('could not be downloaded');
+  });
+
+  it('goes red on a credential committed and removed again, which the tree no longer shows', () => {
+    // In a throwaway clone, because this case has to commit. The script and
+    // its configuration are copied over as they stand in the working tree.
+    const clone = join(repoRoot, 'node_modules', '.cache', 'gate-probe-secret-clone');
+    rmSync(clone, { force: true, recursive: true });
+    probeDirectories.add(clone);
+    expect(run('git', ['clone', '--quiet', '--shared', repoRoot, clone]).status).toBe(0);
+    const git = (...args: string[]): GateResult =>
+      run('git', [
+        '-C',
+        clone,
+        '-c',
+        'user.name=Gate Probe',
+        '-c',
+        'user.email=gate-probe@example.invalid',
+        ...args,
+      ]);
+    for (const file of ['scripts/check-secrets.sh', '.gitleaks.toml']) {
+      writeFileSync(join(clone, file), readFileSync(join(repoRoot, file)));
+    }
+    git('add', '-A');
+    git('commit', '--quiet', '--allow-empty', '-m', 'gate probe: the scanner as it stands');
+    writeFileSync(join(clone, 'leak.ts'), `export const probe = '${DUMMY_TOKEN}';\n`);
+    git('add', 'leak.ts');
+    expect(git('commit', '--quiet', '-m', 'gate probe: a leak').status).toBe(0);
+    const leakCommit = git('rev-parse', '--short=12', 'HEAD').output.trim();
+    git('rm', '--quiet', 'leak.ts');
+    expect(git('commit', '--quiet', '-m', 'gate probe: the leak removed').status).toBe(0);
+
+    const result = run('bash', [join(clone, 'scripts', 'check-secrets.sh')]);
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain(`github-pat: leak.ts:1 commit ${leakCommit}`);
+    expect(result.output).not.toContain(DUMMY_TOKEN);
+  });
+});
+
 describe('build.sh', () => {
   it('refuses to run on a dirty working tree, before touching anything', () => {
     writeProbe('__gate_probe__.txt', 'untracked\n');

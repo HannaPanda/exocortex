@@ -346,7 +346,7 @@ bash scripts/deploy.sh --dry-run      # everything up to the first change, then 
 2. **`pnpm install --frozen-lockfile`.** A build installs exactly what the commit
    records. If the lockfile is behind, run `pnpm install` by hand and commit it.
 3. **Prisma client**, before anything type-checks against it.
-4. **The hard gates.** Always on, no bypass, about fifteen seconds together (half of it the migration gate's container):
+4. **The hard gates.** Always on, no bypass, about twenty seconds together (half of it the migration gate's container):
 
    | Gate                               | Catches                                                                                                                                          |
    | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -365,10 +365,23 @@ bash scripts/deploy.sh --dry-run      # everything up to the first change, then 
    | `check-i18n.mjs`                   | a locale missing a key German has, a translation whose ICU arguments or plural categories drifted, a stale machine translation (ADR-062)         |
    | `check-i18n-keys.mjs`              | a namespace or literal key the code asks a translator for that the German catalogue lacks, with file and line, before tsc sees it (issue #325)   |
    | `check-i18n-literals.mjs`          | a file that gained inline German interface text, and a baseline left looser than the code it describes (issue #98)                               |
+   | `check-secrets.sh`                 | a credential in a tracked or new file, or in any commit since the full history scan; printed redacted (issue #218)                               |
 
    Each one prints its findings and one sentence on how to fix them. The
    migration gate replays the whole history onto a throwaway Postgres container
    and never touches the live database.
+
+   The secret-scanning gate runs Gitleaks 8.30.1 (MIT), downloaded once from
+   the release into `~/.cache/exocortex/tools` (`EXOCORTEX_TOOL_CACHE`) and
+   checked against its pinned SHA-256 before every run; offline and without a
+   cached copy it is red, not skipped. It copies the tracked files and the new
+   ones git does not ignore into a scratch directory first, so the root `.env`
+   is never read, and it scans every commit after the full history scan
+   recorded in the script (which is why the CI checks out with
+   `fetch-depth: 0`). Findings name rule, file, line, commit and fingerprint,
+   never the value. Exceptions live in `.gitleaks.toml` only, each with path,
+   value pattern and reason; `docs/security.md` ("Secret scanning") says what
+   to do with a real finding.
 
 5. **Build**, one package at a time in dependency order, web last. The order
    comes out of `scripts/dependency-graph.mjs`, so a new package cannot be

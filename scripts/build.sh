@@ -161,6 +161,9 @@ run_gate "message catalogues"   node scripts/check-i18n.mjs
 # a namespace the German catalogue lacks costs this a second and tsc gigabytes.
 run_gate "message keys in use"  node scripts/check-i18n-keys.mjs
 run_gate "inline text ratchet"  node scripts/check-i18n-literals.mjs
+# Gitleaks, pinned and checksum-verified, over the tracked tree and every
+# commit since the full history scan; findings are printed redacted (#218).
+run_gate "secret scanning"      bash scripts/check-secrets.sh
 ok "All hard gates green."
 
 # --- 5. Build ----------------------------------------------------------------
