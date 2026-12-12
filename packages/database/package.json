@@ -18,6 +18,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:seed:ai-models": "tsx prisma/seed-ai-models.ts",
     "db:provision-user": "tsx scripts/provision-user.ts",
+    "db:repair-choice-values": "tsx scripts/repair-choice-values.ts",
     "db:studio": "prisma studio",
     "build": "prisma generate && node ../../scripts/tsc-in-budget.mjs -p tsconfig.build.json",
     "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
