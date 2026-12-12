@@ -13,7 +13,7 @@ the built-in AI, or an external agent's token, to proposing.
 | Wire contract | `packages/contracts/src/changesets.ts`; modes and the decision in `ai-trust.ts`                             |
 | REST          | `apps/api/src/changesets/` (controller, service, proposal, apply, review, mapper)                           |
 | Previews      | `preview` on `DocumentEditService` and `DocumentContentService`, sharing everything a write does but commit |
-| Route classes | `requestClassFor` in `packages/auth/src/api-token.ts`; enforced by `TokenScopeGuard`                        |
+| Route classes | `requestClassFor` in `packages/auth/src/api-token.ts`; `@ReadsOnly()` on a reading POST; `TokenScopeGuard`  |
 | Worker        | `apps/worker/src/processors/ai-run/write-mode.ts`, `decideMutation` in the tool runner                      |
 | Tools         | `packages/mcp-tools/src/tools/changesets.ts`, domain `changesets`                                           |
 | Browser       | `apps/web/src/components/changesets/`, routes `/arbeitsbereich/:id/vorschlaege[/:changesetId]`              |
@@ -70,6 +70,19 @@ ADR-055 without their revision), `page` (`replace` or `append`) or `create`
   be of the same class in `requestClassFor`, or the loop offers a call the API
   refuses. A new report or proposal route is a line in `REPORT_ROUTES` or
   `PROPOSE_ROUTES` and a test in `api-token.test.ts`.
+- **A read that is a POST says so on its route** (issue #399). A tool that
+  does not write is offered to every run, the read-only and proposing ones
+  included, so the route it calls has to be a read by class. A `GET` is; a
+  `POST` whose question travels in the body (`exo_database_query`,
+  `exo_saved_query_preview`, `exo_page_suggest_parent`,
+  `exo_workflow_validate`) carries `@ReadsOnly()` on its handler, which the
+  guard passes to `requestClassFor`. A `POST` that stays a write although the
+  tool changes nothing (a paid model call, web research, a calendar sign-in)
+  carries `@CountsAsWrite(reason)` and is refused to such a run on purpose.
+  `scripts/check-mcp-catalog.mjs` goes red for a reading tool's `POST`
+  without either mark and for a writing tool calling a route marked as a
+  read. `ai.mutatingToolsEnabled` decides by the tool's own `mutating` flag
+  and is not touched by any of this.
 - **Only a person or a writing token loosens a work item's mode**
   (`assertWriteModeChange`, fed by the controller from the credential).
 - **Deciding is not on the built-in AI's surface**, and the parity gate

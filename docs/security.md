@@ -251,7 +251,7 @@ Three cumulative scopes, stored in `ApiToken.scopes`:
 
 | Scope   | May do                                               |
 | ------- | ---------------------------------------------------- |
-| `read`  | safe requests (`GET`, `HEAD`, `OPTIONS`)             |
+| `read`  | safe requests, and a `POST` marked `@ReadsOnly()`    |
 | `write` | additionally create, change and delete content       |
 | `admin` | additionally `/api/admin/*` and `/api/me/api-tokens` |
 
@@ -263,6 +263,21 @@ Three cumulative scopes, stored in `ApiToken.scopes`:
 - The required scope is **derived** from method and path, not declared per route.
   A `@RequiredScope()` decorator would have to be remembered on every new route,
   and the one that gets forgotten is the one a read-only token can reach.
+- **One thing a route declares: that a `POST` only reads** (issue #399). A
+  question that travels in a body (`rows/query`, `saved-queries/preview`,
+  `suggest-parent`, a workflow graph to check, a download ticket's hash) is a
+  `POST`, and a `POST` is a write unless its handler carries `@ReadsOnly()`
+  (`apps/api/src/auth/request-class.decorator.ts`); `TokenScopeGuard` reads the
+  mark off the handler and hands it to `requestClassFor`. It only ever lowers a
+  route to `read`, never the admin API, the credentials or a standing
+  decision, so a forgotten mark refuses too much and never too little. A
+  `POST` that writes nothing a person would call content and is a write all
+  the same says `@CountsAsWrite(reason)`: a paid model call on the workspace's
+  key (`search/answer`, the icon suggestion), a search or a browser render
+  outside (ADR-033), a password handed to a calendar server.
+  `scripts/check-mcp-catalog.mjs` holds the marks honest: every `POST` a
+  reading tool calls carries one of the two, and no writing tool calls a
+  route marked as a read.
 - Token management needs `admin`, because managing tokens with a token is how a
   narrow credential widens itself into a broad one.
 - An empty scope list grants **nothing**. Tokens issued before scoping have an
@@ -418,7 +433,7 @@ which is public.
   download ticket. Unknown, used and expired all answer `download_ticket_invalid`
   (404). One fetch, claimed before the file is read and not given back.
 - **A read, by class.** Minting is a `POST` only because it stores a hash;
-  `requestClassFor` counts it as `read`, so a `read` token and a run held to
+  its route says `@ReadsOnly()`, so a `read` token and a run held to
   `read_only` may mint one, and redeeming requires the minting token to still
   carry at least `read`.
 - **Access is decided twice.** Minting runs `findAttachmentContext` and

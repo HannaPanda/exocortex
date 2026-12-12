@@ -1208,6 +1208,14 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   surface. Every settlement carries a waiting run on through
   `AttentionCarryOnService`. The item's summary counts `outdated` changes by
   the review page's `isApplicable`, so a moved page is said before the click.
+- ADR-120: a POST that only reads says so on its route. `@ReadsOnly()` on the
+  handler is read by `TokenScopeGuard` and lowers the request to `read` for
+  `requestClassFor`, never the admin API, the credentials or a standing
+  decision; a forgotten mark still refuses. A POST that stays a write though
+  it changes no content (a paid model call, web research, a calendar sign-in)
+  says `@CountsAsWrite(reason)`. `check-mcp-catalog.mjs` demands one of the
+  two on every POST a reading tool calls, and refuses a read mark on a route
+  a writing tool calls.
   Full list: `docs/adr/`.
 
 ## How to extend the system
