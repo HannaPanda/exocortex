@@ -265,7 +265,10 @@ architecture decision behind it, so the details are one search away.
 - push notifications on the installed app (ADR-048): an appointment about to
   start, a date in a database column one asked to be reminded of (issue #372),
   a comment on one's own page, and an agent that has something to say
-  through `exo_push_send`. A subscription is a device rather than a person, so
+  through `exo_push_send`, and a short message from somebody one works with
+  (issue #394): a title, two sentences and a page the recipient may open, sent
+  from the palette, the member list or `exo_member_message_send`, the sender's
+  name always in front, limited per hour. A subscription is a device rather than a person, so
   the phone and the desktop accept different kinds; the payload is encrypted to
   the device, so the push service in between carries an envelope it cannot
   open; and the deployment sends nothing at all until a VAPID key pair exists

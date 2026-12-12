@@ -12,7 +12,7 @@ encrypted to.
 
 An **occasion** is what happened: `SHARE`, `COMMENT`, `CALENDAR`, `AGENT`,
 `FAILURE`, `AI_RUN`, `EXTRACTION`, `SUBSCRIPTION_FALLBACK`, `MODEL_NOT_COVERED`,
-`MODEL_UNAVAILABLE`, `MEMORY_JOB`. A
+`MODEL_UNAVAILABLE`, `MEMORY_JOB`, `MEMBER_MESSAGE`. A
 **channel** is how it travels: `PUSH` or `EMAIL`. They are separate on purpose.
 Before issue #105 they were not — push knew three kinds on a device, mail knew
 six template names, and the same event was called different things on each
@@ -43,6 +43,7 @@ requester's language (ADR-062).
 | `MODEL_NOT_COVERED`     | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
 | `MODEL_UNAVAILABLE`     | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
 | `MEMORY_JOB`            | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `MEMBER_MESSAGE`        | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
 
 `SHARE` has no push row because a share is not a moment: the person it concerns
 is usually not here when it happens, and may have no device registered at all.
@@ -113,6 +114,24 @@ not start buzzing about chats until somebody switches it on. The open tab
 announces the same run itself with the browser's Notification API
 (`chatDoneNotification` on the account, `docs/ai-architecture.md`), under the
 same tag, so the two replace each other rather than stacking.
+
+`MEMBER_MESSAGE` is a short message another person sent on purpose (issue
+#394, ADR-117): `POST /api/me/messages`, `exo_member_message_send`, the
+palette's "Nachricht an ein Mitglied schicken" and the button beside a person
+in the member list. Unlike `AI_RUN`, its migration gave it to every existing
+device, because a message from somebody one works with is what a device is
+registered for; each device switches it off like any other kind, and a
+recipient without a listening device gets no job (`queued: false`). Who may
+be written to is anybody sharing a non-memory workspace with the sender or
+linked by a live page share in either direction (`GET
+/api/me/messages/recipients`); anybody else is `not_found`, like an unknown
+id. The title is always `"<sender> schreibt: <title>"` in the recipient's
+language, a link survives only when the recipient may open the page
+(`linkIncluded`), and receipts in `member_message` (no text) are counted over
+a rolling hour: 10 per pair, 30 per sender, 30 per recipient
+(`MEMBER_MESSAGE_LIMITS`), beyond which the answer is `rate_limited`. Sending
+is MCP and browser only, the built-in AI may list recipients but not send
+(`SURFACE_EXEMPT`).
 
 **The mail an automation sends is not in this table, on purpose** (issue #104,
 ADR-054). Everything here is an occasion somebody is _told_ about, where a
@@ -229,6 +248,7 @@ list already carries it.
 | a person, per device   | the same group, section "Auf deinen Geräten"                                       |
 | an agent, account-wide | `exo_notification_preferences`, `exo_notification_preference_set`                  |
 | an agent, per device   | `exo_push_devices`, `exo_push_device_update`                                       |
+| a member, to another   | `exo_member_message_recipients`, `exo_member_message_send`, `/api/me/messages/*`   |
 | the API                | `GET`/`PUT /api/me/notification-preferences`, `GET`/`PATCH /api/me/push/devices/*` |
 
 The page keeps the two sections apart rather than drawing a matrix of occasion
