@@ -281,6 +281,17 @@ describe('scoped autonomy (issue #208, ADR-118)', () => {
       ] as const) {
         await expect(callWith(token(run.id), method, path)).rejects.toMatchObject(refused);
       }
+      // Research is open to the scoped run, as it is to a direct one.
+      await expect(
+        callWith(token(run.id), 'POST', `/api/workspaces/${workspace.id}/research/fetch`),
+      ).resolves.toBe(true);
+      await expect(
+        callWith(
+          token('run-without-grant'),
+          'POST',
+          `/api/workspaces/${workspace.id}/research/search`,
+        ),
+      ).rejects.toMatchObject(refused);
       // A read-only run never writes, grant or not.
       await expect(
         callWith(token(run.id, 'read_only'), 'POST', `/api/documents/${granted}/content`),
@@ -294,6 +305,9 @@ describe('scoped autonomy (issue #208, ADR-118)', () => {
       await prisma.workItem.update({ where: { id: work.id }, data: { autonomousPageIds: [] } });
       await expect(
         callWith(token(run.id), 'POST', `/api/documents/${granted}/content`),
+      ).rejects.toMatchObject(refused);
+      await expect(
+        callWith(token(run.id), 'POST', `/api/workspaces/${workspace.id}/research/fetch`),
       ).rejects.toMatchObject(refused);
 
       // Granted again, but the run has ended: nothing.

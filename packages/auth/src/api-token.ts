@@ -243,6 +243,18 @@ export function autonomousWriteTarget(method: string, path: string): string | nu
   }
 }
 
+/**
+ * Searching and fetching the web (issue #26, ADR-033): writes by class,
+ * because a fetch spends a browser render and names an address outside, so a
+ * read-only token or run may not make one. A scoped run (issue #208) may, as
+ * a direct run always could; the grant exists for research.
+ */
+const AUTONOMOUS_RESEARCH_ROUTE = /^\/api\/workspaces\/[^/]+\/research\/(?:search|fetch)$/u;
+
+export function isAutonomousResearchRoute(method: string, path: string): boolean {
+  return method.toUpperCase() === 'POST' && AUTONOMOUS_RESEARCH_ROUTE.test(path);
+}
+
 /** Extracts a bearer credential from raw Node headers. Returns null when absent. */
 export function readBearerToken(
   headers: Record<string, string | string[] | undefined>,

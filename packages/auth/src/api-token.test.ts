@@ -5,6 +5,7 @@ import {
   autonomousWriteTarget,
   generateApiToken,
   hashApiToken,
+  isAutonomousResearchRoute,
   readBearerToken,
   requestClassFor,
   requiredScopeForRequest,
@@ -228,6 +229,14 @@ describe('autonomousWriteTarget (issue #208)', () => {
     ] as const) {
       expect(autonomousWriteTarget(method, path)).toBeNull();
     }
+  });
+
+  it('names the two research routes a scoped run may use, and nothing beside them', () => {
+    expect(isAutonomousResearchRoute('POST', '/api/workspaces/w1/research/search')).toBe(true);
+    expect(isAutonomousResearchRoute('POST', '/api/workspaces/w1/research/fetch')).toBe(true);
+    expect(isAutonomousResearchRoute('GET', '/api/workspaces/w1/research/fetch')).toBe(false);
+    expect(isAutonomousResearchRoute('POST', '/api/workspaces/w1/research/fetch/x')).toBe(false);
+    expect(isAutonomousResearchRoute('POST', '/api/workspaces/w1/automations')).toBe(false);
   });
 
   it('keeps granting autonomy an admin request no token can make', () => {

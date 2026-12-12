@@ -64,6 +64,12 @@ permission check, the growth limit (ADR-057), the snapshot before the write,
 the agent journal (ADR-022) and the undo of a run (ADR-094) apply unchanged,
 because the write goes through the ordinary route.
 
+**Research stays open.** Searching and fetching the web are `write` requests
+by class (a fetch spends a browser render and names an address outside), so a
+proposing run could not make them. A scoped run may, exactly as a direct run
+always could (ADR-033), as long as its grant holds; the grant exists for
+research. The per-run fetch budget applies unchanged.
+
 **After foreign text a scoped run keeps its reporting.** The work item's
 result and notes, a working state and a question to a person
 (`AUTONOMOUS_REPORT_TOOLS`) stay open, so the run can finish or escalate

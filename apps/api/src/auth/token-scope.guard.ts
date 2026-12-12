@@ -8,6 +8,7 @@ import {
 
 import {
   autonomousWriteTarget,
+  isAutonomousResearchRoute,
   requestClassFor,
   requiredScopeForRequest,
   tokenHasScope,
@@ -88,17 +89,22 @@ export class TokenScopeGuard implements CanActivate {
   }
 
   /**
-   * Whether the run behind this token may write the page this request
-   * names. Asked of the database on every write, never of the request: the
-   * page must be in the run's own snapshot and still in its work item's
-   * grant, the run must still be running and belong to the token's account.
-   * A withdrawn grant stops the next write; a later grant never reaches a
-   * run that started without it.
+   * Whether the run behind this token may make this write. Asked of the
+   * database on every request, never of the request: the run must still be
+   * running, belong to the token's account and hold a grant whose pages are
+   * in its own snapshot and still in its work item's grant. A content write
+   * must name one of those pages; searching and fetching the web are open to
+   * a scoped run as they are to a direct one (ADR-033), since a grant exists
+   * for research. A withdrawn grant stops the next write; a later grant never
+   * reaches a run that started without it.
    */
   private async grantsPage(request: AuthenticatedRequest, path: string): Promise<boolean> {
     const target = autonomousWriteTarget(request.method, path);
+    const research = isAutonomousResearchRoute(request.method, path);
     const runId = request.exocortexAiRunId;
-    if (target === null || runId === undefined || this.prisma === undefined) return false;
+    if ((target === null && !research) || runId === undefined || this.prisma === undefined) {
+      return false;
+    }
     const run = await this.prisma.aiRun.findUnique({
       where: { id: runId },
       select: {
@@ -108,14 +114,17 @@ export class TokenScopeGuard implements CanActivate {
         workItem: { select: { autonomousPageIds: true } },
       },
     });
-    return (
-      run !== null &&
-      run.createdById === request.exocortexSession?.userId &&
-      run.status === 'RUNNING' &&
-      run.autonomousPageIds.includes(target) &&
-      run.workItem !== null &&
-      run.workItem.autonomousPageIds.includes(target)
-    );
+    if (
+      run === null ||
+      run.createdById !== request.exocortexSession?.userId ||
+      run.status !== 'RUNNING' ||
+      run.workItem === null
+    ) {
+      return false;
+    }
+    const current = new Set(run.workItem.autonomousPageIds);
+    const held = run.autonomousPageIds.filter((id) => current.has(id));
+    return target === null ? held.length > 0 : held.includes(target);
   }
 }
 
