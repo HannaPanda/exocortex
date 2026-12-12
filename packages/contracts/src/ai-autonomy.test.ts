@@ -194,4 +194,25 @@ describe('resolveRunAutonomy', () => {
       expect(isAutonomousWriteTool(name)).toBe(false);
     }
   });
+
+  it('never opens what an injected text asks for beside the page (issue #208)', () => {
+    // Uploading a file, changing its own policy or profile, reaching out to
+    // people or the web: none of it is a granted write or a report.
+    for (const name of [
+      'exo_attachment_upload',
+      'exo_attachment_upload_ticket',
+      'exo_automation_create',
+      'exo_automation_update',
+      'exo_agent_profile_update',
+      'exo_tool_routing_set',
+      'exo_agent_message_send',
+      'exo_push_send',
+      'exo_comment_create',
+      'exo_invitation_create',
+      'exo_page_create',
+      'exo_work_item_delegate',
+    ]) {
+      expect(isAutonomyEligibleTool(name), name).toBe(false);
+    }
+  });
 });
