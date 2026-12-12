@@ -239,7 +239,13 @@
     "blocked": {
       "read_only": "Wirkt gerade nicht: Der Schreibmodus steht auf „Nur lesen“.",
       "policy_deny": "Wirkt gerade nicht: Der Arbeitsbereich erlaubt der KI nach Fremdinhalten gar keine Änderungen.",
-      "mutations_disabled": "Wirkt gerade nicht: Verändernde Werkzeuge sind für die KI ausgeschaltet."
+      "mutations_disabled": "Wirkt gerade nicht: Verändernde Werkzeuge sind für die KI ausgeschaltet.",
+      "tools_off": "Wirkt gerade nicht: Die KI hat in diesem Arbeitsbereich keine Werkzeuge."
+    },
+    "review": {
+      "review": "Nach einer Webseite oder einer fremden Datei schaut vor jedem Schreiben eine zweite Prüfung auf die Änderung. Ist sie sich nicht sicher, wird die Änderung ein Vorschlag, den du freigibst.",
+      "propose": "Nach einer Webseite oder einer fremden Datei wird jede Änderung in der Freigabe ein Vorschlag, den du freigibst (Einstellung des Arbeitsbereichs).",
+      "off": "Nach einer Webseite oder einer fremden Datei schreibt die KI in der Freigabe ohne zweite Prüfung (Einstellung des Arbeitsbereichs)."
     },
     "grantedBy": "Freigegeben von {name} am {when}"
   }

@@ -239,7 +239,13 @@
     "blocked": {
       "read_only": "Heeft momenteel geen effect: De schrijfmodus staat op „Alleen-lezen”.",
       "policy_deny": "Heeft momenteel geen effect: De werkruimte staat na externe inhoud helemaal geen wijzigingen door de AI toe.",
-      "mutations_disabled": "Heeft momenteel geen effect: Aanpassende tools zijn uitgeschakeld voor de AI."
+      "mutations_disabled": "Heeft momenteel geen effect: Aanpassende tools zijn uitgeschakeld voor de AI.",
+      "tools_off": "Werkt momenteel niet: de AI heeft in deze werkruimte geen tools."
+    },
+    "review": {
+      "review": "Na een webpagina of een extern bestand controleert vóór elke bewerking een tweede controle de wijziging. Is die niet zeker, dan wordt de wijziging een voorstel dat jij goedkeurt.",
+      "propose": "Na een webpagina of een extern bestand wordt elke wijziging in de goedkeuring een voorstel dat jij goedkeurt (instelling van de werkruimte).",
+      "off": "Na een webpagina of een extern bestand schrijft de AI bij de goedkeuring zonder tweede controle (instelling van de werkruimte)."
     },
     "grantedBy": "Goedgekeurd door {name} op {when}"
   }

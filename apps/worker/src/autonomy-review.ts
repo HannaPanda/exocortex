@@ -2,6 +2,7 @@ import { type DecisionProvider, JEV_DECISION_MODEL } from '@exocortex/ai';
 import {
   type AiAutonomyReviewMode,
   type AiRunAutonomyReview,
+  CONTENT_ORIGIN_LABEL,
   type ProposeChange,
   proposeChangeSchema,
   type UntrustedOrigin,
@@ -230,8 +231,8 @@ async function propose(
       workspaceId: run.workspaceId,
       title: 'Zur Freigabe nach der zweiten Prüfung',
       message:
-        `Die zweite Prüfung ${why}. Der Lauf hatte vorher fremde Inhalte gelesen ` +
-        `(${call.untrustedOrigins.join(', ')}). Bitte ansehen und übernehmen oder ablehnen.`,
+        `Die zweite Prüfung ${why}. Der Lauf hatte vorher Inhalte aus ${originWords(call)} ` +
+        'gelesen. Bitte ansehen und übernehmen oder ablehnen.',
       ...(workItemId === null ? {} : { workItemId }),
       change,
     });
@@ -243,8 +244,9 @@ async function propose(
       review: { ...review, changesetId },
       text:
         `Nicht direkt geschrieben: die zweite Prüfung ${why}. Die Änderung liegt als Vorschlag ` +
-        `(changesetId ${changesetId}) zur Freigabe vor. Schreib sie nicht noch einmal; mach mit ` +
-        'dem Rest des Auftrags weiter.',
+        `(changesetId ${changesetId}) zur Freigabe vor und ist schon eingereicht: ruf ` +
+        'exo_changeset_submit dafür nicht auf und schreib sie nicht noch einmal. Mach mit dem ' +
+        'Rest des Auftrags weiter und nenne den Vorschlag in deinem Ergebnis.',
       isError: false,
       refused: false,
     });
@@ -264,6 +266,13 @@ async function propose(
 
 function diverted(diversion: ReviewDiversion): AutonomyReviewOutcome {
   return { proceed: false, diversion };
+}
+
+/** The origins in words, as the refusals of ADR-030 name them. */
+function originWords(call: AutonomyReviewInput): string {
+  return [...new Set(call.untrustedOrigins)]
+    .map((origin) => CONTENT_ORIGIN_LABEL[origin])
+    .join(' und ');
 }
 
 function changesetIdOf(data: unknown): string | null {

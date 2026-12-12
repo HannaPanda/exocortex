@@ -72,6 +72,7 @@ function detail() {
       grantedBy: null,
       grantedAt: null,
       blockedBy: null,
+      review: 'review' as const,
     },
     foreignOrigins: [],
     agentProfile: null,
@@ -169,5 +170,24 @@ describe('work item tools', () => {
     });
     const result = await workItemGetTool.run(client, { workItemId: 'item1234567' });
     expect(result.untrustedOrigin).toBe('web');
+  });
+
+  it('says what blocks a grant and what a write after foreign text meets (issue #397)', async () => {
+    const base = detail();
+    const { client } = createFakeClient({
+      workItem: {
+        ...base,
+        autonomy: {
+          ...base.autonomy,
+          mode: 'scoped' as const,
+          subtrees: [{ id: 'page123456', title: 'Recherche' }],
+          blockedBy: 'tools_off' as const,
+          review: 'propose' as const,
+        },
+      },
+    });
+    const result = await workItemGetTool.run(client, { workItemId: 'item1234567' });
+    expect(result.text).toContain('Wirkt gerade nicht: tools_off.');
+    expect(result.text).toContain('jede Änderung in der Freigabe ein Vorschlag');
   });
 });

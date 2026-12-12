@@ -239,7 +239,13 @@
     "blocked": {
       "read_only": "Currently has no effect: Writing mode is set to “Read only”.",
       "policy_deny": "Currently has no effect: The workspace does not allow the AI to make any changes after reading external content.",
-      "mutations_disabled": "Currently has no effect: Modifying tools are disabled for the AI."
+      "mutations_disabled": "Currently has no effect: Modifying tools are disabled for the AI.",
+      "tools_off": "Not currently active: The AI has no tools in this workspace."
+    },
+    "review": {
+      "review": "After visiting a webpage or reading an external file, a second check reviews changes before writing. If it is not sure, the change becomes a proposal for you to approve.",
+      "propose": "After visiting a webpage or reading an external file, every change in the share becomes a proposal for you to approve (workspace setting).",
+      "off": "After visiting a webpage or reading an external file, the AI writes to the share without a second check (workspace setting)."
     },
     "grantedBy": "Approved by {name} on {when}"
   }

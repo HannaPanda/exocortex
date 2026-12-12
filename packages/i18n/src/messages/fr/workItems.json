@@ -239,7 +239,13 @@
     "blocked": {
       "read_only": "Sans effet actuellement : le mode d’écriture est défini sur « Lecture seule ».",
       "policy_deny": "Sans effet actuellement : l’espace de travail interdit toute modification à l’IA après consultation de contenus externes.",
-      "mutations_disabled": "Sans effet actuellement : les outils de modification sont désactivés pour l’IA."
+      "mutations_disabled": "Sans effet actuellement : les outils de modification sont désactivés pour l’IA.",
+      "tools_off": "Sans effet pour le moment : l’IA ne dispose d’aucun outil dans cet espace de travail."
+    },
+    "review": {
+      "review": "Après une page web ou un fichier externe, une seconde vérification examine la modification avant chaque écriture. En cas de doute, la modification devient une proposition que tu dois approuver.",
+      "propose": "Après une page web ou un fichier externe, chaque modification soumise à approbation devient une proposition que tu dois approuver (paramètre de l’espace de travail).",
+      "off": "Après une page web ou un fichier externe, l’IA écrit directement lors de l’approbation sans seconde vérification (paramètre de l’espace de travail)."
     },
     "grantedBy": "Partagé par {name} le {when}"
   }

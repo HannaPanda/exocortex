@@ -240,6 +240,15 @@ export const workItemGetTool: AnyToolDefinition = defineTool({
   },
 });
 
+/** What a granted write after foreign text meets here (issue #397, `ai.autonomyReview`). */
+const REVIEW_LINES: Record<WorkItemDetail['autonomy']['review'], string> = {
+  review:
+    'Nach fremden Quellen prüft eine zweite Prüfung jede Änderung in der Freigabe; im Zweifel ' +
+    'wird sie ein Vorschlag.',
+  propose: 'Nach fremden Quellen wird jede Änderung in der Freigabe ein Vorschlag.',
+  off: 'Nach fremden Quellen wird in der Freigabe ohne zweite Prüfung geschrieben.',
+};
+
 /**
  * The grant of scoped autonomy (issue #208, ADR-118), read only: what a run
  * on this work may write by itself. Nothing in the catalogue writes it.
@@ -269,6 +278,7 @@ function autonomyLines(item: WorkItemDetail): string[] {
           ...autonomy.subtrees.map(line),
         ]),
     ...(autonomy.blockedBy === null ? [] : [`Wirkt gerade nicht: ${autonomy.blockedBy}.`]),
+    REVIEW_LINES[autonomy.review],
   ];
 }
 

@@ -1,6 +1,11 @@
 import { z } from 'zod';
 
-import { type AiMutationPolicy, type AiWriteMode, strictestWriteMode } from './ai-trust';
+import {
+  aiAutonomyReviewModeSchema,
+  type AiMutationPolicy,
+  type AiWriteMode,
+  strictestWriteMode,
+} from './ai-trust';
 import { idSchema, isoDateTimeSchema } from './primitives';
 
 /**
@@ -120,9 +125,15 @@ export const workItemAutonomySchema = z.object({
   /**
    * Why a run would still not use the grant, when something stricter holds
    * (the write mode is `read_only`, the workspace refuses writes after
-   * foreign text, or mutating tools are off). `null` when the grant holds.
+   * foreign text, mutating tools are off, or the AI has no tools at all).
+   * `null` when the grant holds.
    */
-  blockedBy: z.enum(['read_only', 'mutations_disabled', 'policy_deny']).nullable(),
+  blockedBy: z.enum(['read_only', 'mutations_disabled', 'policy_deny', 'tools_off']).nullable(),
+  /**
+   * What happens to a granted write after foreign text in this workspace
+   * (issue #397): `ai.autonomyReview` as it resolves here.
+   */
+  review: aiAutonomyReviewModeSchema,
 });
 export type WorkItemAutonomy = z.infer<typeof workItemAutonomySchema>;
 
@@ -185,7 +196,10 @@ export function autonomyBlockedBy(input: {
   writeMode: AiWriteMode;
   policy: AiMutationPolicy;
   mutatingToolsEnabled: boolean;
+  /** `ai.toolsEnabled`; absent counts as on. */
+  toolsEnabled?: boolean;
 }): WorkItemAutonomy['blockedBy'] {
+  if (input.toolsEnabled === false) return 'tools_off';
   if (!input.mutatingToolsEnabled) return 'mutations_disabled';
   if (input.policy === 'deny') return 'policy_deny';
   if (input.writeMode === 'read_only') return 'read_only';

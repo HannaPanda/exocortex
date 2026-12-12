@@ -78,6 +78,7 @@ function childDetail() {
       grantedBy: null,
       grantedAt: null,
       blockedBy: null,
+      review: 'review' as const,
     },
     foreignOrigins: [],
     agentProfile: null,

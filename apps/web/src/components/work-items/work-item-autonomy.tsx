@@ -80,6 +80,11 @@ export function WorkItemAutonomy({ item, canWrite }: { item: WorkItemDetail; can
         }
       />
       <p className="text-meta text-muted-foreground">{t('help')}</p>
+      {autonomy.mode === 'strict' ? null : (
+        <p className="text-meta text-muted-foreground" data-testid="work-item-autonomy-review">
+          {t(`review.${autonomy.review}`)}
+        </p>
+      )}
       {autonomy.blockedBy === null || autonomy.mode === 'strict' ? null : (
         <p className="text-meta text-warning" data-testid="work-item-autonomy-blocked">
           {t(`blocked.${autonomy.blockedBy}`)}

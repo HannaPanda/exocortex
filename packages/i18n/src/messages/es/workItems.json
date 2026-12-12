@@ -239,7 +239,13 @@
     "blocked": {
       "read_only": "Sin efecto ahora mismo: el modo de escritura está en «Solo lectura».",
       "policy_deny": "Sin efecto ahora mismo: el espacio de trabajo no permite que la KI haga cambios tras leer contenido externo.",
-      "mutations_disabled": "Sin efecto ahora mismo: las herramientas de modificación están desactivadas para la KI."
+      "mutations_disabled": "Sin efecto ahora mismo: las herramientas de modificación están desactivadas para la KI.",
+      "tools_off": "No tiene efecto ahora mismo: la IA no tiene herramientas en este espacio de trabajo."
+    },
+    "review": {
+      "review": "Tras consultar una página web o un archivo externo, se realiza una segunda revisión del cambio antes de escribir. Si hay dudas, el cambio se convierte en una propuesta que debes aprobar.",
+      "propose": "Tras consultar una página web o un archivo externo, cada cambio pasa a la aprobación como una propuesta que debes aprobar (ajuste del espacio de trabajo).",
+      "off": "Tras consultar una página web o un archivo externo, la IA escribe en la aprobación sin una segunda revisión (ajuste del espacio de trabajo)."
     },
     "grantedBy": "Aprobado por {name} el {when}"
   }

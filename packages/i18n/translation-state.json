@@ -29188,6 +29188,10 @@
       "source": "8f749b58dfb92095",
       "output": "08ea835947d2b31f"
     },
+    "workItems.autonomy.blocked.tools_off": {
+      "source": "1b20f7de3156bcc4",
+      "output": "00103b9fcecc9282"
+    },
     "workItems.autonomy.grantedBy": {
       "source": "3204d22601a69029",
       "output": "6046c09ce4a91d4c"
@@ -29211,6 +29215,18 @@
     "workItems.autonomy.pages": {
       "source": "c5eb793f8b2ec9cc",
       "output": "c23d5c88facf7ab2"
+    },
+    "workItems.autonomy.review.off": {
+      "source": "fe3ce2ea88f79672",
+      "output": "66b645ef62abf59a"
+    },
+    "workItems.autonomy.review.propose": {
+      "source": "9288c6b044deb3f0",
+      "output": "f46a75987e11bb31"
+    },
+    "workItems.autonomy.review.review": {
+      "source": "0049dad9e484e8f9",
+      "output": "0960cd5435e49187"
     },
     "workItems.autonomy.scoped": {
       "source": "ce180bf803ecd008",
@@ -60958,6 +60974,10 @@
       "source": "8f749b58dfb92095",
       "output": "6aadabf2305c9d8b"
     },
+    "workItems.autonomy.blocked.tools_off": {
+      "source": "1b20f7de3156bcc4",
+      "output": "138d453e01395716"
+    },
     "workItems.autonomy.grantedBy": {
       "source": "3204d22601a69029",
       "output": "d924e0bde733e210"
@@ -60981,6 +61001,18 @@
     "workItems.autonomy.pages": {
       "source": "c5eb793f8b2ec9cc",
       "output": "7835e1d4da752370"
+    },
+    "workItems.autonomy.review.off": {
+      "source": "fe3ce2ea88f79672",
+      "output": "d20ec595f88f8467"
+    },
+    "workItems.autonomy.review.propose": {
+      "source": "9288c6b044deb3f0",
+      "output": "cf1446105adaf0ff"
+    },
+    "workItems.autonomy.review.review": {
+      "source": "0049dad9e484e8f9",
+      "output": "e0a02239bba2e0b5"
     },
     "workItems.autonomy.scoped": {
       "source": "ce180bf803ecd008",
@@ -92728,6 +92760,10 @@
       "source": "8f749b58dfb92095",
       "output": "d59f634e9f3bdff4"
     },
+    "workItems.autonomy.blocked.tools_off": {
+      "source": "1b20f7de3156bcc4",
+      "output": "ff45d1b3520f468d"
+    },
     "workItems.autonomy.grantedBy": {
       "source": "3204d22601a69029",
       "output": "de69ca96058e8f8a"
@@ -92751,6 +92787,18 @@
     "workItems.autonomy.pages": {
       "source": "c5eb793f8b2ec9cc",
       "output": "4d3576bd81107995"
+    },
+    "workItems.autonomy.review.off": {
+      "source": "fe3ce2ea88f79672",
+      "output": "65610578237cc566"
+    },
+    "workItems.autonomy.review.propose": {
+      "source": "9288c6b044deb3f0",
+      "output": "94ddff547181a6ed"
+    },
+    "workItems.autonomy.review.review": {
+      "source": "0049dad9e484e8f9",
+      "output": "36aab455395a62ac"
     },
     "workItems.autonomy.scoped": {
       "source": "ce180bf803ecd008",
@@ -124498,6 +124546,10 @@
       "source": "8f749b58dfb92095",
       "output": "b038f5ff6e38c8a6"
     },
+    "workItems.autonomy.blocked.tools_off": {
+      "source": "1b20f7de3156bcc4",
+      "output": "16295e98017ad238"
+    },
     "workItems.autonomy.grantedBy": {
       "source": "3204d22601a69029",
       "output": "805f573be6da35d5"
@@ -124521,6 +124573,18 @@
     "workItems.autonomy.pages": {
       "source": "c5eb793f8b2ec9cc",
       "output": "25d2690dbadaba48"
+    },
+    "workItems.autonomy.review.off": {
+      "source": "fe3ce2ea88f79672",
+      "output": "04e241fd646e4869"
+    },
+    "workItems.autonomy.review.propose": {
+      "source": "9288c6b044deb3f0",
+      "output": "c86762c84a505c47"
+    },
+    "workItems.autonomy.review.review": {
+      "source": "0049dad9e484e8f9",
+      "output": "c0e5793c717d3f85"
     },
     "workItems.autonomy.scoped": {
       "source": "ce180bf803ecd008",
@@ -156268,6 +156332,10 @@
       "source": "8f749b58dfb92095",
       "output": "8f2fdbbc0bb1b9ff"
     },
+    "workItems.autonomy.blocked.tools_off": {
+      "source": "1b20f7de3156bcc4",
+      "output": "3707de9c01b1cb82"
+    },
     "workItems.autonomy.grantedBy": {
       "source": "3204d22601a69029",
       "output": "ae6faef147d5a4db"
@@ -156291,6 +156359,18 @@
     "workItems.autonomy.pages": {
       "source": "c5eb793f8b2ec9cc",
       "output": "74f45d7f5d9affc2"
+    },
+    "workItems.autonomy.review.off": {
+      "source": "fe3ce2ea88f79672",
+      "output": "592ba75f7f3737db"
+    },
+    "workItems.autonomy.review.propose": {
+      "source": "9288c6b044deb3f0",
+      "output": "6554523e8128ecfb"
+    },
+    "workItems.autonomy.review.review": {
+      "source": "0049dad9e484e8f9",
+      "output": "a0fa14a6fabf05c6"
     },
     "workItems.autonomy.scoped": {
       "source": "ce180bf803ecd008",
@@ -188038,6 +188118,10 @@
       "source": "8f749b58dfb92095",
       "output": "95d05b51759ab193"
     },
+    "workItems.autonomy.blocked.tools_off": {
+      "source": "1b20f7de3156bcc4",
+      "output": "d1b26cc50b918738"
+    },
     "workItems.autonomy.grantedBy": {
       "source": "3204d22601a69029",
       "output": "2faf24af415bf925"
@@ -188061,6 +188145,18 @@
     "workItems.autonomy.pages": {
       "source": "c5eb793f8b2ec9cc",
       "output": "a4caadb0ce283338"
+    },
+    "workItems.autonomy.review.off": {
+      "source": "fe3ce2ea88f79672",
+      "output": "95b6a15e5b8bb1b0"
+    },
+    "workItems.autonomy.review.propose": {
+      "source": "9288c6b044deb3f0",
+      "output": "18ba7abbac89d617"
+    },
+    "workItems.autonomy.review.review": {
+      "source": "0049dad9e484e8f9",
+      "output": "79fcae9782d4dafe"
     },
     "workItems.autonomy.scoped": {
       "source": "ce180bf803ecd008",
@@ -219808,6 +219904,10 @@
       "source": "8f749b58dfb92095",
       "output": "34eb6c201dc20e06"
     },
+    "workItems.autonomy.blocked.tools_off": {
+      "source": "1b20f7de3156bcc4",
+      "output": "35bd514edfe175de"
+    },
     "workItems.autonomy.grantedBy": {
       "source": "3204d22601a69029",
       "output": "54f7dd7994cfc901"
@@ -219831,6 +219931,18 @@
     "workItems.autonomy.pages": {
       "source": "c5eb793f8b2ec9cc",
       "output": "98da7b94d1199f6f"
+    },
+    "workItems.autonomy.review.off": {
+      "source": "fe3ce2ea88f79672",
+      "output": "143a00bc81b47d08"
+    },
+    "workItems.autonomy.review.propose": {
+      "source": "9288c6b044deb3f0",
+      "output": "d1684bb90bb66244"
+    },
+    "workItems.autonomy.review.review": {
+      "source": "0049dad9e484e8f9",
+      "output": "48b5a2e1c52f13fb"
     },
     "workItems.autonomy.scoped": {
       "source": "ce180bf803ecd008",

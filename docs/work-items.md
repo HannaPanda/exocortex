@@ -141,7 +141,11 @@ reserved on `ai_run.autonomousPagesCreated` by the API before each creation
 under a root is `loadAncestorChain` at each call, in the loop and the guard,
 never a stored list. Moving, renaming and deleting stay proposals; a page
 granted on its own gets no new pages beside it. The detail answers
-`autonomy.subtrees` and `autonomy.newPagesPerRun`.
+`autonomy.subtrees` and `autonomy.newPagesPerRun`, beside `autonomy.blockedBy`
+(what keeps the grant from holding right now: `read_only`, `policy_deny`,
+`mutations_disabled`, `tools_off`) and `autonomy.review`, the workspace's
+`ai.autonomyReview`, which says what a granted write after foreign text meets
+(ADR-121).
 
 A work item remembers foreign text in its reports (`foreignOrigins`, issue
 #397, ADR-121): when a run that had read foreign text writes its result, a

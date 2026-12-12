@@ -27,7 +27,8 @@ function place(entry: ToolEntry, t: Translate): string {
   }
   if (source.server !== undefined) return t('server', { name: source.server });
   if (source.urls !== undefined) return t('search', { count: source.urls.length });
-  return t(`origin.${source.origin}`);
+  // No facts of its own: foreign text a report or a chat carried in (ADR-121).
+  return `${t(`origin.${source.origin}`)} (${entry.toolName})`;
 }
 
 /**

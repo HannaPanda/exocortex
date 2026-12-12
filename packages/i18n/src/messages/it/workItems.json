@@ -239,7 +239,13 @@
     "blocked": {
       "read_only": "Al momento non ha effetto: la modalità di scrittura è impostata su «Sola lettura».",
       "policy_deny": "Al momento non ha effetto: l’area di lavoro non consente alcuna modifica all’IA dopo la lettura di contenuti esterni.",
-      "mutations_disabled": "Al momento non ha effetto: gli strumenti di modifica sono disattivati per l’IA."
+      "mutations_disabled": "Al momento non ha effetto: gli strumenti di modifica sono disattivati per l’IA.",
+      "tools_off": "Al momento non ha effetto: l’IA non ha strumenti a disposizione in questa area di lavoro."
+    },
+    "review": {
+      "review": "Dopo una pagina web o un file esterno, prima di ogni scrittura viene eseguita una seconda verifica della modifica. Se non è certa, la modifica diventa una proposta che devi approvare.",
+      "propose": "Dopo una pagina web o un file esterno, ogni modifica nell’approvazione diventa una proposta che devi approvare (impostazione dell’area di lavoro).",
+      "off": "Dopo una pagina web o un file esterno, l’IA scrive nell’approvazione senza una seconda verifica (impostazione dell’area di lavoro)."
     },
     "grantedBy": "Approvazione concessa da {name} il {when}"
   }

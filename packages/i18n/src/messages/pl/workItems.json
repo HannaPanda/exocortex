@@ -239,7 +239,13 @@
     "blocked": {
       "read_only": "Obecnie nie działa: tryb pisania jest ustawiony na „Tylko do odczytu”.",
       "policy_deny": "Obecnie nie działa: obszar roboczy w ogóle nie zezwala KI na wprowadzanie zmian po zapoznaniu się z treściami zewnętrznymi.",
-      "mutations_disabled": "Obecnie nie działa: narzędzia modyfikujące są wyłączone dla KI."
+      "mutations_disabled": "Obecnie nie działa: narzędzia modyfikujące są wyłączone dla KI.",
+      "tools_off": "Obecnie nie działa: AI nie ma narzędzi w tym obszarze roboczym."
+    },
+    "review": {
+      "review": "Po otwarciu strony internetowej lub pliku z zewnątrz każda zmiana przed zapisem przechodzi dodatkową weryfikację. W razie wątpliwości staje się propozycją, którą zatwierdzasz.",
+      "propose": "Po otwarciu strony internetowej lub pliku z zewnątrz każda zmiana oczekująca na zatwierdzenie staje się propozycją, którą zatwierdzasz (ustawienie obszaru roboczego).",
+      "off": "Po otwarciu strony internetowej lub pliku z zewnątrz AI zapisuje zmiany oczekujące na zatwierdzenie bez dodatkowej weryfikacji (ustawienie obszaru roboczego)."
     },
     "grantedBy": "Udostępnione przez: {name}, {when}"
   }

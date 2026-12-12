@@ -36,7 +36,11 @@ export async function describeAutonomy(
   prisma: PrismaClient,
   settings: Pick<
     Settings,
-    'ai.writeMode' | 'ai.untrustedContentPolicy' | 'ai.mutatingToolsEnabled'
+    | 'ai.writeMode'
+    | 'ai.untrustedContentPolicy'
+    | 'ai.mutatingToolsEnabled'
+    | 'ai.toolsEnabled'
+    | 'ai.autonomyReview'
   >,
   row: AutonomyRow,
 ): Promise<WorkItemAutonomy> {
@@ -73,6 +77,8 @@ export async function describeAutonomy(
       ),
       policy: settings['ai.untrustedContentPolicy'],
       mutatingToolsEnabled: settings['ai.mutatingToolsEnabled'],
+      toolsEnabled: settings['ai.toolsEnabled'],
     }),
+    review: settings['ai.autonomyReview'],
   };
 }

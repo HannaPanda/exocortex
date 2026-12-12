@@ -201,6 +201,7 @@ describe('resolveRunAutonomy', () => {
     expect(autonomyBlockedBy({ ...ok, writeMode: 'read_only' })).toBe('read_only');
     expect(autonomyBlockedBy({ ...ok, policy: 'deny' })).toBe('policy_deny');
     expect(autonomyBlockedBy({ ...ok, mutatingToolsEnabled: false })).toBe('mutations_disabled');
+    expect(autonomyBlockedBy({ ...ok, toolsEnabled: false })).toBe('tools_off');
   });
 
   it('knows its four tools and nothing else', () => {
