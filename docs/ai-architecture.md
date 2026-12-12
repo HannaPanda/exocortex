@@ -763,7 +763,13 @@ same `exo_*` tool catalogue the external MCP server serves
 - **Caps.** `ai.maxToolIterations` (default 8) and `ai.budgetMicroUsdPerRun`
   (summed from every turn's reported usage) stop a runaway loop with
   `ai_tool_limit_exceeded` / `ai_budget_exceeded`. `ai.mutatingToolsEnabled`
-  gates whether write tools are offered at all, and
+  leaves the write tools out of the offer and is enforced when a tool runs:
+  while it is off, `decideMutation` refuses every mutating call, reports,
+  proposals and approved external write tools included, with the code
+  `mutating_tools_off` on the `tool_call` event, and a work item's grant
+  (ADR-118) does not hold. It governs the tool loop and nothing beside it:
+  an automation's AI rule and an AI column call no tools and answer to
+  `automations.enabled` and the column's own instruction (ADR-024, ADR-099).
   `ai.untrustedContentPolicy` decides what a run may still change once it has
   read content from outside this deployment (see below).
 - **Asking and planning in the chat** (issue #275). `exo_chat_ask` asks the

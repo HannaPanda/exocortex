@@ -54,9 +54,12 @@ guess and is allowed to be wrong; what it is not allowed to be is a dead end.
 **None of this is a permission.** A tool that was not offered is still in the
 catalogue, still reachable through `findTool`, and still executed if the model
 names it anyway. What may run is decided where it was always decided: the
-service token is minted for the run's own user, `decideMutation` applies the
-untrusted-content policy, and `ai.mutatingToolsEnabled` still removes the
-writes. Narrowing the offer is an efficiency, and the day somebody widens it
+service token is minted for the run's own user, and `decideMutation` applies
+`ai.mutatingToolsEnabled` and the untrusted-content policy. The switch is
+enforced when a tool runs, not only in the offer: while it is off every
+mutating call is refused with `mutating_tools_off`, whether the tool was
+offered, opened with `exo_toolbox` or simply named, and no grant (ADR-118)
+outranks it. Narrowing the offer is an efficiency, and the day somebody widens it
 for convenience they must not be widening an authorization with it.
 
 **What a run carried is recorded.** `ai_run` gains `toolsOffered`,

@@ -861,9 +861,10 @@ of `exo_ai_run_get`.
 **This is not a permission, and must never be read as one.** A tool that was
 not offered stays in the catalogue, stays reachable through `findTool` and is
 executed if the model names it anyway. What may run is decided where it always
-was: the service token is minted for the run's own user, `decideMutation`
-applies the untrusted-content policy, and `ai.mutatingToolsEnabled` removes the
-writes. The MCP surface is untouched -- `toolsFor` narrows only when a caller
+was: the service token is minted for the run's own user, and `decideMutation`
+applies `ai.mutatingToolsEnabled` and the untrusted-content policy. The switch
+is enforced when a tool runs: while it is off every mutating call is refused
+(`mutating_tools_off`), offered or not. The MCP surface is untouched -- `toolsFor` narrows only when a caller
 passes domains, and only the worker does.
 
 **An agent profile is the one exception** (issue #143,

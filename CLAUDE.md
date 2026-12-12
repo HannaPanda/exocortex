@@ -645,7 +645,8 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   coverage gate); `core` and `pages` are always offered, and `exo_toolbox`
   opens anything the first choice missed in one call. It is never a
   permission: an unoffered tool is still executable and still governed by the
-  service token and `decideMutation`. What a run carried is recorded on
+  service token and `decideMutation`, which enforces `ai.mutatingToolsEnabled`
+  when a tool runs (`mutating_tools_off`), not only in the offer. What a run carried is recorded on
   `ai_run`. Who makes the first choice is ADR-089.
 - ADR-061: context is compiled from passages, not pages. `PassageSearchPort`
   answers beside the page search, which stays page-oriented; the keyword half
