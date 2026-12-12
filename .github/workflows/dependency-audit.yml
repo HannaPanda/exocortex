@@ -37,6 +37,10 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
+          # setup-node v5 caches the pnpm store on its own when package.json
+          # names a packageManager; this job installs nothing, so there is no
+          # store, and the post step would fail the run on a missing path.
+          package-manager-cache: false
 
       - name: scripts/check-dependency-audit.mjs --all
         run: node scripts/check-dependency-audit.mjs --all
