@@ -871,6 +871,10 @@ describe('scoped autonomy (issue #208, ADR-118)', () => {
       true,
     );
 
+    // A child of granted work starts Strict: a grant is never inherited.
+    const child = await createItem('Teil der Recherche', { parentId: item.id });
+    expect(child.autonomy.mode).toBe('strict');
+
     const withdrawn = await grant([]);
     expect(withdrawn.workItem.autonomy).toMatchObject({ mode: 'strict', grantedBy: null });
   });
