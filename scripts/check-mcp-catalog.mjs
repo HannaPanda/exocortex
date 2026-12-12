@@ -13,7 +13,7 @@
  * feature ships with a controller and no tool. The UI keeps working and the
  * catalogue simply falls a little further behind, one endpoint at a time.
  *
- * Three ways to go red:
+ * Four ways to go red:
  *
  *   1. a route no tool calls and no exemption covers -- the catalogue fell
  *      behind the API,
@@ -22,7 +22,10 @@
  *   3. a tool calling a route that does not exist -- a rename broke a tool, and
  *      nothing else in the repository would have noticed, because the
  *      catalogue talks to the API over HTTP and the type checker never sees
- *      the join.
+ *      the join,
+ *   4. a reading tool calling a POST that does not say whether it reads
+ *      (`@ReadsOnly()`) or stays a write (`@CountsAsWrite`), or a writing tool
+ *      calling one that says it reads (issue #399, see the end of the file).
  *
  * Route matching is by method and shape, with every parameter segment
  * flattened to `:x` -- the two sides name their parameters independently, and
@@ -34,6 +37,8 @@
 import {
   collectApiRoutes,
   collectCatalogueCalls,
+  collectRouteClassMarks,
+  collectTools,
   matchesRoutePattern,
 } from './lib/api-surface.mjs';
 import { fail, info, ok, step } from './lib/gate-log.mjs';
@@ -428,3 +433,74 @@ info(
     `${coveredByExemption} exempt through ${EXEMPT.length} documented reason(s)`,
 );
 ok('Every REST route is a tool or has a documented reason not to be.');
+
+// ---------------------------------------------------------------------------
+// Reading tools and the class of the routes they call (issue #399)
+// ---------------------------------------------------------------------------
+
+step('Request classes (reading tools ↔ @ReadsOnly / @CountsAsWrite)');
+
+/**
+ * A POST is a write by class unless its handler says `@ReadsOnly()`
+ * (`requestClassFor`, ADR-070). A tool that is not `mutating` and calls a
+ * POST nobody marked is offered to a read-only run and refused by the API,
+ * which is how `exo_database_query` came to fail in every read-only and
+ * proposing run. So every such route has to say what it is: a read, or a
+ * write by class for a reason (`@CountsAsWrite('…')`). And the reverse: a
+ * route marked as a read may not be called by a tool that writes, because a
+ * tool that writes through a read route is either mislabelled or the route
+ * is.
+ */
+const marks = collectRouteClassMarks();
+const tools = collectTools();
+const SAFE = new Set(['GET', 'HEAD', 'OPTIONS']);
+
+const unmarked = [];
+const writesThroughReads = [];
+for (const tool of tools) {
+  for (const route of tool.routes) {
+    const method = route.split(' ')[0];
+    if (SAFE.has(method)) continue;
+    const mark = marks.get(route);
+    if (!tool.mutating && mark === undefined) {
+      unmarked.push(`${route}  (called by ${tool.name}, ${tool.where})`);
+    }
+    if (tool.mutating && mark?.readsOnly === true) {
+      writesThroughReads.push(`${route}  (${mark.where}, called by ${tool.name})`);
+    }
+  }
+}
+
+const contradictory = [...marks]
+  .filter(
+    ([route, mark]) => (mark.readsOnly && mark.countsAsWrite) || SAFE.has(route.split(' ')[0]),
+  )
+  .map(([route, mark]) => `${route}  (${mark.where})`);
+
+if (unmarked.length > 0) {
+  fail(
+    `${unmarked.length} POST(s) a reading tool calls say nothing about their class`,
+    unmarked,
+    'A run held to read_only or propose, and a token with only read, is refused there. Put @ReadsOnly() on the handler if it writes nothing at all, or @CountsAsWrite(reason) if it stays a write (a paid model call, a render, an address outside); see apps/api/src/auth/request-class.decorator.ts.',
+  );
+}
+
+if (writesThroughReads.length > 0) {
+  fail(
+    `${writesThroughReads.length} route(s) marked @ReadsOnly() are called by a tool that writes`,
+    writesThroughReads,
+    'Either the route writes and must lose the mark, or the tool only reads and is not mutating.',
+  );
+}
+
+if (contradictory.length > 0) {
+  fail(
+    `${contradictory.length} route mark(s) contradict themselves`,
+    contradictory,
+    'A route is either @ReadsOnly() or @CountsAsWrite(), never both, and a GET is a read without saying so.',
+  );
+}
+
+const readMarks = [...marks.values()].filter((mark) => mark.readsOnly).length;
+info(`${readMarks} route(s) read by declaration, ${marks.size - readMarks} write by declaration`);
+ok('Every POST a reading tool calls says what class it is, and no writing tool calls a read.');

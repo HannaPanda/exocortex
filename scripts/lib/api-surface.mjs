@@ -187,6 +187,66 @@ export function collectApiRoutes() {
   return routes;
 }
 
+/**
+ * What each route says about its request class (issue #399), as
+ * `METHOD /path` -> `{ readsOnly, countsAsWrite, where }`, for every route
+ * whose handler carries `@ReadsOnly()` or `@CountsAsWrite(…)`.
+ *
+ * The marks sit among the handler's decorators, above or below the
+ * `@Post(…)` line; the block runs from the end of whatever came before (a
+ * comment, a closing brace, a blank line) to the method's own signature at
+ * the decorator's indentation.
+ */
+export function collectRouteClassMarks() {
+  const marks = new Map();
+  for (const file of walk(API_SRC).filter((file) => file.endsWith('.controller.ts'))) {
+    const rel = relative(repoRoot, file);
+    let prefix = null;
+    const lines = readFileSync(file, 'utf8').split('\n');
+    for (const [index, line] of lines.entries()) {
+      const controller = line.match(/^@Controller\(\s*(?:'([^']*)')?\s*\)/);
+      if (controller !== null) prefix = controller[1] ?? '';
+      const handler = line.match(/^(\s*)@(Get|Post|Patch|Put|Delete|All)\(\s*(?:'([^']*)')?\s*\)/);
+      if (handler === null || prefix === null) continue;
+      const block = decoratorBlock(lines, index, handler[1]);
+      const readsOnly = /@ReadsOnly\(\s*\)/.test(block);
+      const countsAsWrite = /@CountsAsWrite\(/.test(block);
+      if (!readsOnly && !countsAsWrite) continue;
+      const method = handler[2] === 'All' ? '*' : handler[2].toUpperCase();
+      const suffix = (handler[3] ?? '').replace(/\*$/, '');
+      const key = `${method} ${normalizePath(`${prefix}/${suffix}`)}`;
+      marks.set(key, { readsOnly, countsAsWrite, where: `${rel}:${index + 1}` });
+    }
+  }
+  return marks;
+}
+
+/** The decorators around the route decorator on line `index`, as one string. */
+function decoratorBlock(lines, index, indent) {
+  let start = index;
+  while (start > 0) {
+    const previous = lines[start - 1].trim();
+    if (
+      previous === '' ||
+      previous.startsWith('*') ||
+      previous.startsWith('/') ||
+      previous.endsWith(';') ||
+      (previous.startsWith('}') && !previous.startsWith('})'))
+    ) {
+      break;
+    }
+    start -= 1;
+  }
+  let end = index + 1;
+  const signature = /^(?:async\s+)?[A-Za-z_$][\w$]*\s*\(/;
+  while (end < lines.length) {
+    const line = lines[end];
+    if (line.startsWith(indent) && signature.test(line.slice(indent.length))) break;
+    end += 1;
+  }
+  return lines.slice(start, end).join('\n');
+}
+
 /** Where the query hooks live. A call here only counts once a screen reaches it. */
 const WEB_CLIENT_DIR = join(WEB_SRC, 'lib/api');
 

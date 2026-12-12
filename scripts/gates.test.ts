@@ -407,6 +407,28 @@ describe('MCP catalogue completeness (check-mcp-catalog.mjs)', () => {
     expect(result.output).toContain('/api/gate-probe-missing');
   });
 
+  it('goes red for a reading tool behind a POST that says nothing about its class', () => {
+    editFile('apps/api/src/databases/database-rows.controller.ts', (source) =>
+      source.replace(
+        "@Post(':documentId/rows/query')\n  @ReadsOnly()",
+        "@Post(':documentId/rows/query')",
+      ),
+    );
+    const result = gate('check-mcp-catalog.mjs');
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain('POST /api/documents/:x/rows/query');
+    expect(result.output).toContain('exo_database_query');
+  });
+
+  it('goes red for a writing tool calling a route marked as a read', () => {
+    editFile('packages/mcp-tools/src/tools/database-rows.ts', (source) =>
+      source.replace(/(name: 'exo_database_query',[\s\S]*?)mutating: false,/, '$1mutating: true,'),
+    );
+    const result = gate('check-mcp-catalog.mjs');
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain('marked @ReadsOnly() are called by a tool that writes');
+  });
+
   it('goes red for an exemption that no longer matches any route', () => {
     editFile('scripts/check-mcp-catalog.mjs', (source) =>
       source.replace(
