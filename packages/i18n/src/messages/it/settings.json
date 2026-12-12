@@ -943,7 +943,9 @@
       "openInvitations": "Inviti in sospeso",
       "removeTitle": "Rimuovi membro",
       "removeDescription": "{name} perderà l’accesso a questa area di lavoro, immediatamente e anche nelle schede già aperte. Le pagine e i commenti creati rimarranno intatti. Per accedere di nuovo servirà un nuovo invito.",
-      "cancel": "Annulla"
+      "cancel": "Annulla",
+      "message": "Messaggio",
+      "messageTo": "Invia un messaggio a {name}"
     },
     "roles": {
       "OWNER": "Proprietario",

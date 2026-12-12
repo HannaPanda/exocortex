@@ -46,6 +46,8 @@ import { useRemoveWorkspaceMember, useUpdateWorkspaceMember } from '@/lib/api/in
 import { useSessionQuery } from '@/lib/api/session-queries';
 import { useUpdateWorkspace } from '@/lib/api/workspace-queries';
 
+import { MemberMessageDialog } from './member-message-dialog';
+
 const WORKSPACE_ADMIN_ROLES: ReadonlySet<string> = new Set(['OWNER', 'ADMIN']);
 
 /**
@@ -369,6 +371,10 @@ export function WorkspaceMembersSettings({ workspace }: { workspace: WorkspaceDe
   const [pendingRemoval, setPendingRemoval] = React.useState<
     WorkspaceDetail['members'][number] | null
   >(null);
+  // A short message to one member (issue #394): the dialog is the palette's,
+  // opened here with the person already chosen.
+  const [messageTo, setMessageTo] = React.useState<string | null>(null);
+  const [messageOpen, setMessageOpen] = React.useState(false);
 
   const currentUserId = sessionQuery.data?.user?.id ?? null;
   const isOwner = workspace.role === 'OWNER';
@@ -455,6 +461,20 @@ export function WorkspaceMembersSettings({ workspace }: { workspace: WorkspaceDe
                   <Button
                     size="sm"
                     variant="ghost"
+                    aria-label={t('messageTo', { name: member.name })}
+                    onClick={() => {
+                      setMessageTo(member.userId);
+                      setMessageOpen(true);
+                    }}
+                    data-testid={`message-member-${member.userId}`}
+                  >
+                    {t('message')}
+                  </Button>
+                )}
+                {member.userId === currentUserId ? null : (
+                  <Button
+                    size="sm"
+                    variant="ghost"
                     disabled={removeMember.isPending || (member.role === 'OWNER' && !isOwner)}
                     onClick={() => setPendingRemoval(member)}
                     data-testid={`remove-member-${member.userId}`}
@@ -472,6 +492,12 @@ export function WorkspaceMembersSettings({ workspace }: { workspace: WorkspaceDe
         <SectionRule as="h3">{t('openInvitations')}</SectionRule>
         <InvitationTable scope={{ kind: 'workspace', workspaceId: workspace.id }} />
       </div>
+
+      <MemberMessageDialog
+        open={messageOpen}
+        onOpenChange={setMessageOpen}
+        recipientId={messageTo}
+      />
 
       <InviteDialog
         open={inviteOpen}

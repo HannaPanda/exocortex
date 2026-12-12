@@ -43,5 +43,8 @@
     "modelNotCoveredBody": "Het abonnement dekt het model {model} niet, verzoeken hiervoor worden geweigerd.",
     "modelUnavailableTitle": "Model niet bereikbaar",
     "modelUnavailableBody": "Voor het model {model} is momenteel geen provider bereikbaar. De AI-instellingen markeren het totdat het weer reageert."
+  },
+  "memberMessage": {
+    "title": "{name} schrijft: {title}"
   }
 }

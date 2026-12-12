@@ -775,7 +775,9 @@
       "hint": "Applies to you in every workspace",
       "keywords": "start page home overview customize arrange move rearrange sections tiles hide show size width page width layout edit set up",
       "resetKeywords": "start page home overview reset default arrangement layout original"
-    }
+    },
+    "sendMessage": "Send message to a member",
+    "sendMessageKeywords": "message push text write mobile nudge notify person colleague"
   },
   "documentTopBar": {
     "aiRuleAlways": "AI rule",

@@ -775,7 +775,9 @@
       "hint": "Vale per te in ogni area di lavoro",
       "keywords": "pagina iniziale panoramica personalizza disponi sposta riorganizza sezioni riquadri nascondi mostra dimensione larghezza larghezza pagina layout modifica configura",
       "resetKeywords": "pagina iniziale panoramica ripristina predefinito disposizione layout originale"
-    }
+    },
+    "sendMessage": "Invia un messaggio a un membro",
+    "sendMessageKeywords": "messaggio push comunicazione scrivere cellulare poke notificare persona collega"
   },
   "documentTopBar": {
     "aiRuleAlways": "Regola IA",

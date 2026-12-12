@@ -43,5 +43,8 @@
     "modelNotCoveredBody": "Subskrypcja nie obejmuje modelu {model}, zapytania do niego są odrzucane.",
     "modelUnavailableTitle": "Model jest niedostępny",
     "modelUnavailableBody": "Dla modelu {model} żaden dostawca nie jest obecnie dostępny. W ustawieniach AI jest on oznaczony do momentu, aż znów zacznie odpowiadać."
+  },
+  "memberMessage": {
+    "title": "{name} pisze: {title}"
   }
 }

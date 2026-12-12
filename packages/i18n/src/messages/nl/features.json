@@ -2001,5 +2001,15 @@
       "p3": "Agents met beheerdersrechten stellen de limiet in met exo_storage_limit_set en lezen deze uit met exo_storage_usage. Als een upload wordt geweigerd, vermeldt het antwoord de limiet, het verbruik en de ontbrekende hoeveelheid."
     },
     "where": "Beheer, Opslag. De limiet van de installatie vind je ook onder Beheer, Instellingen, Bijlagen; de eigen limiet van een werkruimte in de instellingen daarvan."
+  },
+  "nachricht-an-mitglied": {
+    "title": "Een kort bericht sturen naar iemand uit je team",
+    "summary": "Je kunt iemand met wie je samenwerkt een kort bericht sturen naar hun telefoon of computer: een titel, twee zinnen en optioneel de pagina waar het over gaat. Het bericht komt binnen als een melding, met jouw naam erbij.",
+    "details": {
+      "p1": "Je kunt schrijven naar iedereen met wie je een werkruimte deelt, en naar iedereen met wie je verbonden bent via een paginadeling. Vanaf elke plek kan het met Strg + K en „Bericht”: je kiest de persoon uit een lijst, typt een titel en tekst en verstuurt het bericht. Wie een werkruimte beheert, vindt daarnaast onder Instellingen → Leden naast elke persoon een knop „Bericht”. Ben je op dat moment op een pagina, dan kun je die meesturen; dit gebeurt echter alleen als de andere persoon deze zelf mag openen.",
+      "p2": "Een agent kan dit ook namens jou: exo_member_message_recipients laat zien aan wie je kunt schrijven, exo_member_message_send verstuurt het bericht. De ingebouwde AI mag alleen kijken naar wie je kunt schrijven, maar mag niet zelf berichten versturen, zodat een zin op een pagina van iemand anders dit nooit kan uitlokken.",
+      "p3": "Om te voorkomen dat iemands telefoon een pieper wordt: maximaal 10 berichten per uur naar dezelfde persoon, 30 per uur in totaal en 30 per uur naar één persoon door iedereen samen. De titel bevat maximaal 80 tekens, de tekst maximaal 300. Wie geen berichten van leden wil ontvangen, schakelt dit per apparaat uit onder Instellingen → Meldingen; er wordt dan helemaal niets verzonden."
+    },
+    "where": "Strg + K, „Bericht naar een lid sturen”, of Instellingen, Leden, knop „Bericht” naast een persoon."
   }
 }

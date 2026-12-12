@@ -195,6 +195,10 @@
       "MEMORY_JOB": {
         "label": "Failed memory jobs (admins only)",
         "description": "Once in the evening, only if there were any: how many session notes or nightly consolidations failed. Only states the count."
+      },
+      "MEMBER_MESSAGE": {
+        "label": "Messages from members",
+        "description": "A person you collaborate with sends you a quick message, or an agent on their behalf. Their name is always included."
       }
     }
   },

@@ -45,6 +45,7 @@ import { isTypingTarget } from '@/lib/keyboard';
 import { useGrantsChanged, useRealtime, useRealtimeEvent } from '@/lib/realtime/realtime-provider';
 
 import { CaptureDialog } from './capture-dialog';
+import { MemberMessageDialog } from './member-message-dialog';
 import { ContextPanel, type ContextPanelProps, type ContextTab } from './context-panel';
 import { useDatabaseRealtime } from './database-realtime';
 import { useDelegatedWorkRealtime } from './delegated-work-realtime';
@@ -130,6 +131,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
   const { sidebar, setSidebar, context, setContext } = usePanelPreferences(isMobile);
   const [searchOpen, setSearchOpen] = React.useState(false);
   const [captureOpen, setCaptureOpen] = React.useState(false);
+  const [messageOpen, setMessageOpen] = React.useState(false);
   // The trash used to live inside the page tree, so it existed only while the
   // navigation was open. It is a workspace-wide sheet like the two above.
   const [trashOpen, setTrashOpen] = React.useState(false);
@@ -287,6 +289,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
           setContext({ ...context, open: false });
         },
         onOpenTrash: () => setTrashOpen(true),
+        onSendMessage: () => setMessageOpen(true),
         t: tCommands,
       }),
     [
@@ -459,6 +462,11 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
             <TrashSheet workspaceId={workspaceId} open={trashOpen} onOpenChange={setTrashOpen} />
           </>
         )}
+        <MemberMessageDialog
+          open={messageOpen}
+          onOpenChange={setMessageOpen}
+          documentId={documentId}
+        />
         <JobProgressIndicator />
       </AppShellFrame>
     </ChatStartProvider>

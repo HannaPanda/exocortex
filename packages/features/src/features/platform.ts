@@ -77,6 +77,15 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     ],
   }),
   defineFeature({
+    id: 'nachricht-an-mitglied',
+    area: 'agenten',
+    since: '2026-12-12',
+    references: ['#394', 'ADR-117'],
+    ui: {},
+    shortcuts: ['Strg+K, dann „Nachricht“'],
+    tools: ['exo_member_message_recipients', 'exo_member_message_send'],
+  }),
+  defineFeature({
     id: 'benachrichtigungen-einstellen',
     area: 'agenten',
     since: '2026-09-20',

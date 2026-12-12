@@ -775,7 +775,9 @@
       "hint": "Se aplica a ti en cada espacio de trabajo",
       "keywords": "inicio resumen personalizar organizar mover reordenar secciones tarjetas ocultar mostrar tamaño ancho ancho de página diseño editar configurar",
       "resetKeywords": "inicio resumen restablecer predeterminado distribución diseño original"
-    }
+    },
+    "sendMessage": "Enviar mensaje a un miembro",
+    "sendMessageKeywords": "mensaje push aviso escribir móvil toque notificar persona compañero colega"
   },
   "documentTopBar": {
     "aiRuleAlways": "Regla de IA",

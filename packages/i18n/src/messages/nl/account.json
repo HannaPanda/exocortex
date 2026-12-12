@@ -195,6 +195,10 @@
       "MEMORY_JOB": {
         "label": "Mislukte geheugentaken (alleen admins)",
         "description": "Eén keer per avond, alleen als ze er waren: hoeveel sessienotities of nachtelijke consolidaties zijn mislukt. Noemt alleen het aantal."
+      },
+      "MEMBER_MESSAGE": {
+        "label": "Berichten van leden",
+        "description": "Iemand met wie je samenwerkt stuurt je een kort bericht, of een agent namens hen. De naam staat er altijd bij."
       }
     }
   },

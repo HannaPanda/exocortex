@@ -943,7 +943,9 @@
       "openInvitations": "Pending invitations",
       "removeTitle": "Remove member",
       "removeDescription": "{name} loses access to this workspace immediately, including in already open tabs. Created pages and comments are preserved. Regaining access requires a new invitation.",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "message": "Message",
+      "messageTo": "Send message to {name}"
     },
     "roles": {
       "OWNER": "Owner",

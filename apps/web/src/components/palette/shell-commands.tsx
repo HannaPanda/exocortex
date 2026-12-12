@@ -13,6 +13,7 @@ import {
   PanelLeftIcon,
   PanelRightIcon,
   SettingsIcon,
+  SendIcon,
   SparklesIcon,
   Trash2Icon,
   Undo2Icon,
@@ -62,6 +63,8 @@ export interface ShellCommandInput {
   onToggleChatExpanded: () => void;
   onFocus: () => void;
   onOpenTrash: () => void;
+  /** A short message to somebody one works with (issue #394). */
+  onSendMessage: () => void;
   t: ReturnType<typeof useTranslations<'shell.paletteCommands'>>;
 }
 
@@ -137,6 +140,18 @@ export function shellCommands(input: ShellCommandInput): PaletteCommand[] {
       run: input.onOpenTrash,
     });
   }
+
+  // Everywhere, not only in a workspace: a share connects two people without
+  // one, and the dialog asks the server whom this account may write to.
+  commands.push({
+    id: 'command-member-message',
+    group: 'actions',
+    idle: true,
+    label: t('sendMessage'),
+    icon: <SendIcon className={ICON} />,
+    keywords: keywordsOf(t('sendMessageKeywords')),
+    run: input.onSendMessage,
+  });
 
   return [...commands, ...panelCommands(input)];
 }

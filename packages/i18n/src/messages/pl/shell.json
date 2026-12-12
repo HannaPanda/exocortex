@@ -775,7 +775,9 @@
       "hint": "Obowiązuje dla ciebie w każdym obszarze roboczym",
       "keywords": "strona główna przegląd dostosuj ułóż przesuń przestaw sekcje kafelki ukryj pokaż rozmiar szerokość szerokość strony układ edytuj konfiguruj",
       "resetKeywords": "strona główna przegląd przywróć domyślne układ pierwotny"
-    }
+    },
+    "sendMessage": "Wyślij wiadomość do członka",
+    "sendMessageKeywords": "wiadomość push powiadomienie napisz telefon szturchnij powiadom osoba współpracownik"
   },
   "documentTopBar": {
     "aiRuleAlways": "Reguła AI",

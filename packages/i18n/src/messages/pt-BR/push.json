@@ -43,5 +43,8 @@
     "modelNotCoveredBody": "A assinatura não cobre o modelo {model}; as solicitações para ele são recusadas.",
     "modelUnavailableTitle": "Modelo indisponível",
     "modelUnavailableBody": "Nenhum provedor está acessível para o modelo {model} no momento. As configurações de IA vão destacá-lo até que ele volte a responder."
+  },
+  "memberMessage": {
+    "title": "{name} escreveu: {title}"
   }
 }

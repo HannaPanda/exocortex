@@ -775,7 +775,9 @@
       "hint": "Gilt für dich in jedem Arbeitsbereich",
       "keywords": "startseite übersicht anpassen anordnen verschieben umstellen bereiche kacheln ausblenden einblenden größe breite seitenbreite layout bearbeiten einrichten",
       "resetKeywords": "startseite übersicht zurücksetzen standard anordnung layout ursprünglich"
-    }
+    },
+    "sendMessage": "Nachricht an ein Mitglied schicken",
+    "sendMessageKeywords": "nachricht push mitteilung schreiben handy anstupsen benachrichtigen person kollegin"
   },
   "documentTopBar": {
     "aiRuleAlways": "KI-Regel",

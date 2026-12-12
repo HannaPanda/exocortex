@@ -943,7 +943,9 @@
       "openInvitations": "Openstaande uitnodigingen",
       "removeTitle": "Lid verwijderen",
       "removeDescription": "{name} verliest direct de toegang tot deze werkruimte, ook in al geopende tabbladen. Aangemaakte pagina’s en reacties blijven bewaard. Om opnieuw toegang te krijgen is een nieuwe uitnodiging nodig.",
-      "cancel": "Annuleren"
+      "cancel": "Annuleren",
+      "message": "Bericht",
+      "messageTo": "Bericht sturen naar {name}"
     },
     "roles": {
       "OWNER": "Eigenaar",

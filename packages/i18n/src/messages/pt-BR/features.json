@@ -2001,5 +2001,15 @@
       "p3": "Agentes com direitos de administrador definem o limite com exo_storage_limit_set e o consultam com exo_storage_usage. Se um upload for recusado, a resposta informa o limite, o consumo e o espaço que falta."
     },
     "where": "Administração, Armazenamento. O limite da instalação também fica em Administração, Configurações, Anexos; o limite próprio de um espaço de trabalho fica em suas configurações."
+  },
+  "nachricht-an-mitglied": {
+    "title": "Enviar uma mensagem curta para alguém da sua equipe",
+    "summary": "Você pode enviar uma mensagem curta para alguém com quem trabalha, diretamente no celular ou no computador: um título, duas frases e, se quiser, a página em questão. A mensagem chega como uma notificação, com o seu nome na frente.",
+    "details": {
+      "p1": "Você pode escrever para qualquer pessoa com quem compartilha um espaço de trabalho e para qualquer pessoa conectada a você por meio do compartilhamento de uma página. De qualquer lugar, basta usar Ctrl + K e „Mensagem”: você escolhe a pessoa em uma lista, escreve o título e o texto e envia. Quem administra um espaço de trabalho também encontra o botão „Mensagem” ao lado de cada pessoa em Configurações → Membros. Se você estiver em uma página, poderá incluí-la; no entanto, ela só será enviada se a outra pessoa tiver permissão para abri-la.",
+      "p2": "Um agente agindo em seu nome também pode fazer isso: exo_member_message_recipients lista para quem você pode escrever, e exo_member_message_send envia a mensagem. A IA integrada só tem permissão para verificar para quem você pode escrever, mas não para enviar por conta própria, garantindo que uma frase em uma página de terceiros nunca possa induzi-la a isso.",
+      "p3": "Para que o celular de ninguém vire um pager: no máximo 10 mensagens por hora para a mesma pessoa, 30 por hora no total e 30 por hora recebidas por uma pessoa somando todos os remetentes. O título tem no máximo 80 caracteres, e o texto, no máximo 300. Quem não quiser receber mensagens de membros pode desativá-las por dispositivo em Configurações → Notificações; assim, nada será enviado."
+    },
+    "where": "Ctrl + K, „Enviar mensagem para um membro”, ou Configurações, Membros, botão „Mensagem” ao lado de uma pessoa."
   }
 }

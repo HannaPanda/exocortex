@@ -775,7 +775,9 @@
       "hint": "Vale para você em cada espaço de trabalho",
       "keywords": "página inicial visão geral personalizar organizar mover reorganizar seções blocos ocultar exibir tamanho largura largura da página layout editar configurar",
       "resetKeywords": "página inicial visão geral redefinir restaurar padrão organização layout original"
-    }
+    },
+    "sendMessage": "Enviar mensagem a um membro",
+    "sendMessageKeywords": "mensagem push aviso escrever celular cutucar notificar pessoa colega"
   },
   "documentTopBar": {
     "aiRuleAlways": "Regra de IA",

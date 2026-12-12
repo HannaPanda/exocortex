@@ -43,5 +43,8 @@
     "modelNotCoveredBody": "Your subscription does not cover the model {model}; requests for it are being rejected.",
     "modelUnavailableTitle": "Model unavailable",
     "modelUnavailableBody": "No provider is currently reachable for the model {model}. The AI settings will flag it until it responds again."
+  },
+  "memberMessage": {
+    "title": "{name} writes: {title}"
   }
 }

@@ -943,7 +943,9 @@
       "openInvitations": "Invitations en attente",
       "removeTitle": "Retirer le membre",
       "removeDescription": "{name} perd immédiatement l’accès à cet espace de travail, y compris dans les onglets déjà ouverts. Les pages et les commentaires créés sont conservés. Pour y accéder à nouveau, une nouvelle invitation sera nécessaire.",
-      "cancel": "Annuler"
+      "cancel": "Annuler",
+      "message": "Message",
+      "messageTo": "Envoyer un message à {name}"
     },
     "roles": {
       "OWNER": "Propriétaire",

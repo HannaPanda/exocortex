@@ -2001,5 +2001,15 @@
       "p3": "Gli agenti con privilegi di amministratore impostano il limite con exo_storage_limit_set e lo leggono con exo_storage_usage. Se un caricamento viene rifiutato, la risposta indica il limite, l’utilizzo attuale e lo spazio mancante."
     },
     "where": "Amministrazione, Memoria. Il limite dell’installazione si trova anche in Amministrazione, Impostazioni, Allegati; il limite specifico di un’area di lavoro nelle impostazioni dell’area stessa."
+  },
+  "nachricht-an-mitglied": {
+    "title": "Inviare un breve messaggio a una persona del tuo team",
+    "summary": "Puoi inviare un breve messaggio sul telefono o sul computer di qualcuno con cui collabori: un titolo, due frasi e, se vuoi, la pagina in questione. Arriva come notifica, preceduta dal tuo nome.",
+    "details": {
+      "p1": "Puoi scrivere a chiunque condivida un’area di lavoro con te e a tutte le persone a cui ti collega una condivisione di pagina. Da qualsiasi schermata puoi farlo con Strg + K e „Messaggio”: selezioni la persona da un elenco, scrivi titolo e testo e invii. Se gestisci un’area di lavoro, trovi anche un pulsante „Messaggio” accanto a ciascuna persona in Impostazioni → Membri. Se ti trovi su una pagina, puoi allegarla; verrà però inviata solo se l’altra persona ha i permessi per aprirla.",
+      "p2": "Anche un agente che agisce per tuo conto può farlo: exo_member_message_recipients elenca a chi puoi scrivere, mentre exo_member_message_send invia il messaggio. L’IA integrata può solo verificare a chi puoi scrivere, ma non inviare direttamente, così che una frase su una pagina altrui non possa mai spingerla a farlo.",
+      "p3": "Per evitare che il telefono di qualcuno si trasformi in un cercapersone: al massimo 10 messaggi all’ora alla stessa persona, 30 all’ora in totale e 30 all’ora a una persona da parte di tutti complessivamente. Il titolo ha un massimo di 80 caratteri, il testo un massimo di 300. Se non vuoi ricevere messaggi dai membri, puoi disattivarli per dispositivo in Impostazioni → Notifiche; in tal caso non verrà spedito nulla."
+    },
+    "where": "Strg + K, „Invia un messaggio a un membro”, oppure Impostazioni, Membri, pulsante „Messaggio” accanto a una persona."
   }
 }

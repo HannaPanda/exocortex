@@ -195,6 +195,10 @@
       "MEMORY_JOB": {
         "label": "Tareas de memoria fallidas (solo admins)",
         "description": "Una vez por la noche, solo si las hubo: cuántas notas de sesión o condensaciones nocturnas han fallado. Solo indica la cantidad."
+      },
+      "MEMBER_MESSAGE": {
+        "label": "Mensajes de miembros",
+        "description": "Una persona con la que colaboras te envía un mensaje breve, o bien un agente en su nombre. Su nombre siempre aparece indicado."
       }
     }
   },

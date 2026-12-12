@@ -244,5 +244,23 @@
     "maxFile": "Größte Datei in MB (leer lassen: ohne Grenze)",
     "maxFilePlaceholder": "z. B. 50…",
     "maxFileInvalid": "Bitte eine Zahl größer als null eingeben, oder das Feld leer lassen."
+  },
+  "memberMessage": {
+    "title": "Nachricht schicken",
+    "description": "Kommt als Benachrichtigung auf den Geräten der Person an, mit deinem Namen davor.",
+    "recipient": "An",
+    "recipientPlaceholder": "Person wählen",
+    "noRecipients": "Es gibt noch niemanden, dem du schreiben kannst. Das geht mit allen, mit denen du einen Arbeitsbereich oder eine Seitenfreigabe teilst.",
+    "viaShare": "über eine Freigabe",
+    "subject": "Titel",
+    "body": "Nachricht",
+    "attachPage": "Die offene Seite mitschicken",
+    "send": "Schicken",
+    "cancel": "Abbrechen",
+    "sent": "Nachricht an {name} ist unterwegs.",
+    "sentWithoutLink": "Nachricht an {name} ist unterwegs, ohne die Seite: die darf {name} nicht sehen.",
+    "notListening": "{name} hat kein Gerät, das Nachrichten von Mitgliedern empfängt. Die Nachricht ist nicht angekommen.",
+    "rateLimited": "Du hast in der letzten Stunde schon viele Nachrichten geschickt. Versuch es später noch einmal.",
+    "counter": "{count} von {max}"
   }
 }

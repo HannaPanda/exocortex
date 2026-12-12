@@ -2001,5 +2001,15 @@
       "p3": "Agenci z uprawnieniami administratora ustawiają limit za pomocą exo_storage_limit_set i odczytują go przez exo_storage_usage. Jeśli przesłanie pliku zostanie odrzucone, odpowiedź wskaże limit, zużycie i brakującą ilość miejsca."
     },
     "where": "Administracja, Pamięć. Limit instalacji znajduje się również w Administracja, Ustawienia, Załączniki; własny limit obszaru roboczego w jego ustawieniach."
+  },
+  "nachricht-an-mitglied": {
+    "title": "Wysyłanie krótkiej wiadomości do osoby z zespołu",
+    "summary": "Możesz wysłać osobie, z którą współpracujesz, krótką wiadomość na telefon lub komputer: tytuł, dwa zdania i opcjonalnie stronę, o którą chodzi. Wiadomość przychodzi jako powiadomienie, poprzedzone twoim imieniem i nazwiskiem.",
+    "details": {
+      "p1": "Pisać możesz do każdego, z kim dzielisz obszar roboczy, oraz do każdego, z kim łączy cię udostępnienie strony. Z dowolnego miejsca zrobisz to przez Strg + K i „Wiadomość”: wybierasz osobę z listy, wpisujesz tytuł oraz treść i wysyłasz. Osoby zarządzające obszarem roboczym znajdą dodatkowo w Ustawienia → Członkowie przycisk „Wiadomość” obok każdej osoby. Jeśli jesteś akurat na jakiejś stronie, możesz ją dołączyć; zostanie jednak przesłana tylko wtedy, gdy druga osoba ma do niej uprawnienia dostępu.",
+      "p2": "Agent działający w twoim imieniu też to potrafi: exo_member_message_recipients wskazuje, do kogo możesz napisać, a exo_member_message_send wysyła wiadomość. Wbudowane AI może jedynie sprawdzić, do kogo masz możliwość napisania, ale nie może wysyłać wiadomości samodzielnie – dzięki temu żadne zdanie na cudzej stronie nie zmusi go do takiego działania.",
+      "p3": "Aby niczyj telefon nie zamienił się w pager: maksymalnie 10 wiadomości na godzinę do tej samej osoby, 30 na godzinę łącznie i 30 na godzinę do jednej osoby od wszystkich łącznie. Tytuł może mieć maksymalnie 80 znaków, a treść maksymalnie 300. Osoby, które nie chcą otrzymywać wiadomości od członków, mogą je wyłączyć dla danego urządzenia w Ustawienia → Powiadomienia; wtedy nic nie zostanie wysłane."
+    },
+    "where": "Strg + K, „Wyślij wiadomość do członka” lub Ustawienia, Członkowie, przycisk „Wiadomość” obok danej osoby."
   }
 }

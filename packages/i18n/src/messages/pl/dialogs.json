@@ -244,5 +244,23 @@
     "maxFile": "Maksymalny rozmiar pliku w MB (pozostaw puste: bez limitu)",
     "maxFilePlaceholder": "np. 50…",
     "maxFileInvalid": "Wpisz liczbę większą od zera lub pozostaw to pole puste."
+  },
+  "memberMessage": {
+    "title": "Wyślij wiadomość",
+    "description": "Pojawi się jako powiadomienie na urządzeniach tej osoby, z twoim imieniem i nazwiskiem.",
+    "recipient": "Do",
+    "recipientPlaceholder": "Wybierz osobę",
+    "noRecipients": "Nie ma jeszcze nikogo, do kogo możesz napisać. Możesz pisać do osób, z którymi dzielisz obszar roboczy lub udostępnioną stronę.",
+    "viaShare": "przez udostępnienie",
+    "subject": "Tytuł",
+    "body": "Wiadomość",
+    "attachPage": "Dołącz otwartą stronę",
+    "send": "Wyślij",
+    "cancel": "Anuluj",
+    "sent": "Wiadomość do {name} jest w drodze.",
+    "sentWithoutLink": "Wiadomość do {name} jest w drodze, bez strony: {name} nie ma do niej dostępu.",
+    "notListening": "{name} nie ma urządzenia odbierającego wiadomości od członków. Wiadomość nie dotarła.",
+    "rateLimited": "W ciągu ostatniej godziny wysłano już wiele wiadomości. Spróbuj ponownie później.",
+    "counter": "{count} z {max}"
   }
 }

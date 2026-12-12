@@ -195,6 +195,10 @@
       "MEMORY_JOB": {
         "label": "Tâches de mémoire échouées (admins uniquement)",
         "description": "Une fois le soir, uniquement s’il y en a eu : combien de notes de session ou de consolidations nocturnes ont échoué. Indique uniquement le nombre."
+      },
+      "MEMBER_MESSAGE": {
+        "label": "Messages des membres",
+        "description": "Une personne avec qui tu collabores t’envoie un court message, ou un agent le fait en son nom. Son nom est toujours indiqué."
       }
     }
   },

@@ -943,7 +943,9 @@
       "openInvitations": "Oczekujące zaproszenia",
       "removeTitle": "Usuń członka",
       "removeDescription": "{name} natychmiast traci dostęp do tego obszaru roboczego, również w otwartych już kartach. Utworzone strony i komentarze pozostaną nienaruszone. Ponowny dostęp będzie wymagać nowego zaproszenia.",
-      "cancel": "Anuluj"
+      "cancel": "Anuluj",
+      "message": "Wiadomość",
+      "messageTo": "Wyślij wiadomość do {name}"
     },
     "roles": {
       "OWNER": "Właściciel",

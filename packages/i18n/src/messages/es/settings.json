@@ -943,7 +943,9 @@
       "openInvitations": "Invitaciones pendientes",
       "removeTitle": "Eliminar miembro",
       "removeDescription": "{name} perderá el acceso a este espacio de trabajo de inmediato, incluso en pestañas ya abiertas. Las páginas y los comentarios creados se conservarán. Para volver a acceder, hará falta una nueva invitación.",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "message": "Mensaje",
+      "messageTo": "Enviar mensaje a {name}"
     },
     "roles": {
       "OWNER": "Propietario",

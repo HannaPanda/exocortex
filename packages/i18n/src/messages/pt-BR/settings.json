@@ -943,7 +943,9 @@
       "openInvitations": "Convites pendentes",
       "removeTitle": "Remover membro",
       "removeDescription": "{name} perderá o acesso a este espaço de trabalho, imediatamente e também em abas já abertas. Páginas e comentários criados são mantidos. Para recuperar o acesso, será necessário um novo convite.",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "message": "Mensagem",
+      "messageTo": "Enviar mensagem para {name}"
     },
     "roles": {
       "OWNER": "Proprietário",

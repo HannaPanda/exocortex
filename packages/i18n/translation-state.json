@@ -352,6 +352,14 @@
       "source": "215c8fa74651a834",
       "output": "df403f780055792d"
     },
+    "account.notifications.kinds.MEMBER_MESSAGE.description": {
+      "source": "245ef9c3dc5fdfc8",
+      "output": "d8a37bb33e1c27a4"
+    },
+    "account.notifications.kinds.MEMBER_MESSAGE.label": {
+      "source": "e13e0ef2967cb27f",
+      "output": "767075f92911770d"
+    },
     "account.notifications.kinds.MEMORY_JOB.description": {
       "source": "8cecee7d05ebf2bc",
       "output": "851373d7f5868da1"
@@ -8355,6 +8363,70 @@
     "dialogs.markdownImport.title": {
       "source": "c4037f1709ee6bf3",
       "output": "9430b1911debeb19"
+    },
+    "dialogs.memberMessage.attachPage": {
+      "source": "ebe11e5a557257d2",
+      "output": "d2476fe7d2077ead"
+    },
+    "dialogs.memberMessage.body": {
+      "source": "53367bc65275d3bd",
+      "output": "2f77668a9dfbf8d5"
+    },
+    "dialogs.memberMessage.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "19766ed6ccb2f4a3"
+    },
+    "dialogs.memberMessage.counter": {
+      "source": "dbd11d2eb553fab0",
+      "output": "60ed39d6ebb6de57"
+    },
+    "dialogs.memberMessage.description": {
+      "source": "82fab94b01d72474",
+      "output": "a0d0435d73f24417"
+    },
+    "dialogs.memberMessage.noRecipients": {
+      "source": "b480ab85796a895e",
+      "output": "562357961cd45b07"
+    },
+    "dialogs.memberMessage.notListening": {
+      "source": "03d8c1d84c9d9aeb",
+      "output": "b66dc33f2d8b4230"
+    },
+    "dialogs.memberMessage.rateLimited": {
+      "source": "f131908e73926f4c",
+      "output": "6b9e6d819959255d"
+    },
+    "dialogs.memberMessage.recipient": {
+      "source": "9f98b7c7f0717145",
+      "output": "f4b06ef6d3c81436"
+    },
+    "dialogs.memberMessage.recipientPlaceholder": {
+      "source": "f8f25c9c32c69034",
+      "output": "f3fd878b7d5f262d"
+    },
+    "dialogs.memberMessage.send": {
+      "source": "68e618d06afea3bd",
+      "output": "f6f4688ff23d50c6"
+    },
+    "dialogs.memberMessage.sent": {
+      "source": "086d42f347c8ce60",
+      "output": "0675b6215abec020"
+    },
+    "dialogs.memberMessage.sentWithoutLink": {
+      "source": "ed9f45ba8e98302e",
+      "output": "e742d96c68330204"
+    },
+    "dialogs.memberMessage.subject": {
+      "source": "abcafc82daaf011f",
+      "output": "7e8cd2056da73a7f"
+    },
+    "dialogs.memberMessage.title": {
+      "source": "01be343475aeca90",
+      "output": "93a26b1eaff99b3a"
+    },
+    "dialogs.memberMessage.viaShare": {
+      "source": "4e2dc6d3963b9f07",
+      "output": "3f7e6a143f6d1432"
     },
     "dialogs.movePage.current": {
       "source": "2fffe5c2760e9c1f",
@@ -17568,6 +17640,30 @@
       "source": "59a02d135af53afd",
       "output": "c92cafbb5e56aa89"
     },
+    "features.nachricht-an-mitglied.details.p1": {
+      "source": "3527787d48a08154",
+      "output": "ad5bfa98e6f7a385"
+    },
+    "features.nachricht-an-mitglied.details.p2": {
+      "source": "129dc50260ad9e63",
+      "output": "f9e18a30a0f23e72"
+    },
+    "features.nachricht-an-mitglied.details.p3": {
+      "source": "46c79b002019935b",
+      "output": "e73e495c1002d71d"
+    },
+    "features.nachricht-an-mitglied.summary": {
+      "source": "24bf83415a006dee",
+      "output": "30a9ece21d031405"
+    },
+    "features.nachricht-an-mitglied.title": {
+      "source": "a8c288be361dff5f",
+      "output": "3899c26d0200d479"
+    },
+    "features.nachricht-an-mitglied.where": {
+      "source": "2f885a2806867418",
+      "output": "12bef8ca7740eae8"
+    },
     "features.notion-import.details.p1": {
       "source": "ebc967771acdd583",
       "output": "930a140a5866dbd1"
@@ -21051,6 +21147,10 @@
     "push.extraction.recoveredTitle": {
       "source": "63e82ddfe25c5620",
       "output": "fc63410a20efe779"
+    },
+    "push.memberMessage.title": {
+      "source": "0004a2365a9dab6a",
+      "output": "449a0f8cc6614eb9"
     },
     "push.ops.fallbackDigestBody": {
       "source": "5de8fadf6e185ce9",
@@ -25184,6 +25284,14 @@
       "source": "5561ed8faba1e4d6",
       "output": "1fd9ae1607aa3d80"
     },
+    "settings.workspace.members.message": {
+      "source": "53367bc65275d3bd",
+      "output": "2f77668a9dfbf8d5"
+    },
+    "settings.workspace.members.messageTo": {
+      "source": "d1d85675a60423c1",
+      "output": "3412b54822423419"
+    },
     "settings.workspace.members.name": {
       "source": "dcd1d5223f73b3a9",
       "output": "dcd1d5223f73b3a9"
@@ -27627,6 +27735,14 @@
     "shell.paletteCommands.rowSelection.trashKeywords": {
       "source": "6b160ce15eca10ff",
       "output": "ce22acd0f161fb5f"
+    },
+    "shell.paletteCommands.sendMessage": {
+      "source": "af4572fe11419c9a",
+      "output": "8e8158d944bafcc6"
+    },
+    "shell.paletteCommands.sendMessageKeywords": {
+      "source": "1334957357ffca23",
+      "output": "67bb099eb375b223"
     },
     "shell.paletteCommands.settings.adminGroup": {
       "source": "d892d380260e6c87",
@@ -31557,6 +31673,14 @@
     "account.notifications.kinds.FAILURE.label": {
       "source": "215c8fa74651a834",
       "output": "7179d879bfcd9fa0"
+    },
+    "account.notifications.kinds.MEMBER_MESSAGE.description": {
+      "source": "245ef9c3dc5fdfc8",
+      "output": "e609bf23df7b6852"
+    },
+    "account.notifications.kinds.MEMBER_MESSAGE.label": {
+      "source": "e13e0ef2967cb27f",
+      "output": "9601c5157e7a5654"
     },
     "account.notifications.kinds.MEMORY_JOB.description": {
       "source": "8cecee7d05ebf2bc",
@@ -39561,6 +39685,70 @@
     "dialogs.markdownImport.title": {
       "source": "c4037f1709ee6bf3",
       "output": "27841c5e60790d88"
+    },
+    "dialogs.memberMessage.attachPage": {
+      "source": "ebe11e5a557257d2",
+      "output": "1bf49070b48c9e5e"
+    },
+    "dialogs.memberMessage.body": {
+      "source": "53367bc65275d3bd",
+      "output": "d2af31712ead0414"
+    },
+    "dialogs.memberMessage.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "dialogs.memberMessage.counter": {
+      "source": "dbd11d2eb553fab0",
+      "output": "689e69e10d5d4282"
+    },
+    "dialogs.memberMessage.description": {
+      "source": "82fab94b01d72474",
+      "output": "d1a747ca278d54ce"
+    },
+    "dialogs.memberMessage.noRecipients": {
+      "source": "b480ab85796a895e",
+      "output": "158d22b830ba5398"
+    },
+    "dialogs.memberMessage.notListening": {
+      "source": "03d8c1d84c9d9aeb",
+      "output": "c92ea2137158c234"
+    },
+    "dialogs.memberMessage.rateLimited": {
+      "source": "f131908e73926f4c",
+      "output": "7d3ceda5de7b19fd"
+    },
+    "dialogs.memberMessage.recipient": {
+      "source": "9f98b7c7f0717145",
+      "output": "237b14cbb4802633"
+    },
+    "dialogs.memberMessage.recipientPlaceholder": {
+      "source": "f8f25c9c32c69034",
+      "output": "d505eab23812cba8"
+    },
+    "dialogs.memberMessage.send": {
+      "source": "68e618d06afea3bd",
+      "output": "e1d12d1a29a77b00"
+    },
+    "dialogs.memberMessage.sent": {
+      "source": "086d42f347c8ce60",
+      "output": "ea49e1ba12476f63"
+    },
+    "dialogs.memberMessage.sentWithoutLink": {
+      "source": "ed9f45ba8e98302e",
+      "output": "2edf88e6c903488a"
+    },
+    "dialogs.memberMessage.subject": {
+      "source": "abcafc82daaf011f",
+      "output": "4c08a5d5feb22ce2"
+    },
+    "dialogs.memberMessage.title": {
+      "source": "01be343475aeca90",
+      "output": "8d31f3bd957cbea1"
+    },
+    "dialogs.memberMessage.viaShare": {
+      "source": "4e2dc6d3963b9f07",
+      "output": "4a69307475343ac4"
     },
     "dialogs.movePage.current": {
       "source": "2fffe5c2760e9c1f",
@@ -48774,6 +48962,30 @@
       "source": "59a02d135af53afd",
       "output": "05a8f5e9589d7262"
     },
+    "features.nachricht-an-mitglied.details.p1": {
+      "source": "3527787d48a08154",
+      "output": "7c2ff77d60bc47a0"
+    },
+    "features.nachricht-an-mitglied.details.p2": {
+      "source": "129dc50260ad9e63",
+      "output": "8ecb8bd36efcc44c"
+    },
+    "features.nachricht-an-mitglied.details.p3": {
+      "source": "46c79b002019935b",
+      "output": "1150bd938554aaa8"
+    },
+    "features.nachricht-an-mitglied.summary": {
+      "source": "24bf83415a006dee",
+      "output": "4e17846c9ee3368c"
+    },
+    "features.nachricht-an-mitglied.title": {
+      "source": "a8c288be361dff5f",
+      "output": "c0c5d2ac01bf59d3"
+    },
+    "features.nachricht-an-mitglied.where": {
+      "source": "2f885a2806867418",
+      "output": "07217b3156975cf9"
+    },
     "features.notion-import.details.p1": {
       "source": "ebc967771acdd583",
       "output": "a824364ca16177ea"
@@ -52257,6 +52469,10 @@
     "push.extraction.recoveredTitle": {
       "source": "63e82ddfe25c5620",
       "output": "f0e8615c4df63a5a"
+    },
+    "push.memberMessage.title": {
+      "source": "0004a2365a9dab6a",
+      "output": "39d793a3738d1760"
     },
     "push.ops.fallbackDigestBody": {
       "source": "5de8fadf6e185ce9",
@@ -56390,6 +56606,14 @@
       "source": "5561ed8faba1e4d6",
       "output": "b2bfb1e60b18f71a"
     },
+    "settings.workspace.members.message": {
+      "source": "53367bc65275d3bd",
+      "output": "d2af31712ead0414"
+    },
+    "settings.workspace.members.messageTo": {
+      "source": "d1d85675a60423c1",
+      "output": "4ed13d0ed02e36b0"
+    },
     "settings.workspace.members.name": {
       "source": "dcd1d5223f73b3a9",
       "output": "562bb15757a8b593"
@@ -58833,6 +59057,14 @@
     "shell.paletteCommands.rowSelection.trashKeywords": {
       "source": "6b160ce15eca10ff",
       "output": "37b652e4e23add7d"
+    },
+    "shell.paletteCommands.sendMessage": {
+      "source": "af4572fe11419c9a",
+      "output": "38d7366d5dd44df3"
+    },
+    "shell.paletteCommands.sendMessageKeywords": {
+      "source": "1334957357ffca23",
+      "output": "f10fcc83ec8f5504"
     },
     "shell.paletteCommands.settings.adminGroup": {
       "source": "d892d380260e6c87",
@@ -62763,6 +62995,14 @@
     "account.notifications.kinds.FAILURE.label": {
       "source": "215c8fa74651a834",
       "output": "2d3deb6eebeaa651"
+    },
+    "account.notifications.kinds.MEMBER_MESSAGE.description": {
+      "source": "245ef9c3dc5fdfc8",
+      "output": "a1458363d4580c18"
+    },
+    "account.notifications.kinds.MEMBER_MESSAGE.label": {
+      "source": "e13e0ef2967cb27f",
+      "output": "02712ccb724c3998"
     },
     "account.notifications.kinds.MEMORY_JOB.description": {
       "source": "8cecee7d05ebf2bc",
@@ -70767,6 +71007,70 @@
     "dialogs.markdownImport.title": {
       "source": "c4037f1709ee6bf3",
       "output": "067743b82c12134b"
+    },
+    "dialogs.memberMessage.attachPage": {
+      "source": "ebe11e5a557257d2",
+      "output": "bcb03d4473e0d817"
+    },
+    "dialogs.memberMessage.body": {
+      "source": "53367bc65275d3bd",
+      "output": "2f77668a9dfbf8d5"
+    },
+    "dialogs.memberMessage.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "46ad3916f6a09798"
+    },
+    "dialogs.memberMessage.counter": {
+      "source": "dbd11d2eb553fab0",
+      "output": "6eb13c9b9c8e9959"
+    },
+    "dialogs.memberMessage.description": {
+      "source": "82fab94b01d72474",
+      "output": "56214219d3491e95"
+    },
+    "dialogs.memberMessage.noRecipients": {
+      "source": "b480ab85796a895e",
+      "output": "8766d135472d15a2"
+    },
+    "dialogs.memberMessage.notListening": {
+      "source": "03d8c1d84c9d9aeb",
+      "output": "c01888c9904760a9"
+    },
+    "dialogs.memberMessage.rateLimited": {
+      "source": "f131908e73926f4c",
+      "output": "2e94be2a87b5ff24"
+    },
+    "dialogs.memberMessage.recipient": {
+      "source": "9f98b7c7f0717145",
+      "output": "3de5b2cd8e26c355"
+    },
+    "dialogs.memberMessage.recipientPlaceholder": {
+      "source": "f8f25c9c32c69034",
+      "output": "2725c9a5db5102fd"
+    },
+    "dialogs.memberMessage.send": {
+      "source": "68e618d06afea3bd",
+      "output": "79075209f2bb8865"
+    },
+    "dialogs.memberMessage.sent": {
+      "source": "086d42f347c8ce60",
+      "output": "65175201631d6bc5"
+    },
+    "dialogs.memberMessage.sentWithoutLink": {
+      "source": "ed9f45ba8e98302e",
+      "output": "477f6ccbbfd8a454"
+    },
+    "dialogs.memberMessage.subject": {
+      "source": "abcafc82daaf011f",
+      "output": "78e7920010aa1ff0"
+    },
+    "dialogs.memberMessage.title": {
+      "source": "01be343475aeca90",
+      "output": "9166b827b8c128fa"
+    },
+    "dialogs.memberMessage.viaShare": {
+      "source": "4e2dc6d3963b9f07",
+      "output": "c9a4f33362187de3"
     },
     "dialogs.movePage.current": {
       "source": "2fffe5c2760e9c1f",
@@ -79980,6 +80284,30 @@
       "source": "59a02d135af53afd",
       "output": "9bcaa9fdbfb582e0"
     },
+    "features.nachricht-an-mitglied.details.p1": {
+      "source": "3527787d48a08154",
+      "output": "4f5803a0ad7619b3"
+    },
+    "features.nachricht-an-mitglied.details.p2": {
+      "source": "129dc50260ad9e63",
+      "output": "732cf40181560a1f"
+    },
+    "features.nachricht-an-mitglied.details.p3": {
+      "source": "46c79b002019935b",
+      "output": "7ff679fbfc5f1c06"
+    },
+    "features.nachricht-an-mitglied.summary": {
+      "source": "24bf83415a006dee",
+      "output": "f5b17071f1e9c5ea"
+    },
+    "features.nachricht-an-mitglied.title": {
+      "source": "a8c288be361dff5f",
+      "output": "a1f186d143c0c843"
+    },
+    "features.nachricht-an-mitglied.where": {
+      "source": "2f885a2806867418",
+      "output": "076fe28f8506c481"
+    },
     "features.notion-import.details.p1": {
       "source": "ebc967771acdd583",
       "output": "13aae487fcafe8bb"
@@ -83463,6 +83791,10 @@
     "push.extraction.recoveredTitle": {
       "source": "63e82ddfe25c5620",
       "output": "18c60e8d74c96c11"
+    },
+    "push.memberMessage.title": {
+      "source": "0004a2365a9dab6a",
+      "output": "7fcae9d37f9af82a"
     },
     "push.ops.fallbackDigestBody": {
       "source": "5de8fadf6e185ce9",
@@ -87596,6 +87928,14 @@
       "source": "5561ed8faba1e4d6",
       "output": "e34c091ea6030319"
     },
+    "settings.workspace.members.message": {
+      "source": "53367bc65275d3bd",
+      "output": "2f77668a9dfbf8d5"
+    },
+    "settings.workspace.members.messageTo": {
+      "source": "d1d85675a60423c1",
+      "output": "088e539d587ce2f9"
+    },
     "settings.workspace.members.name": {
       "source": "dcd1d5223f73b3a9",
       "output": "b2c124536d218059"
@@ -90039,6 +90379,14 @@
     "shell.paletteCommands.rowSelection.trashKeywords": {
       "source": "6b160ce15eca10ff",
       "output": "8b796907c759b333"
+    },
+    "shell.paletteCommands.sendMessage": {
+      "source": "af4572fe11419c9a",
+      "output": "02e59f8e40641621"
+    },
+    "shell.paletteCommands.sendMessageKeywords": {
+      "source": "1334957357ffca23",
+      "output": "7baf08b2977190e0"
     },
     "shell.paletteCommands.settings.adminGroup": {
       "source": "d892d380260e6c87",
@@ -93969,6 +94317,14 @@
     "account.notifications.kinds.FAILURE.label": {
       "source": "215c8fa74651a834",
       "output": "80cbb41c3cfa814b"
+    },
+    "account.notifications.kinds.MEMBER_MESSAGE.description": {
+      "source": "245ef9c3dc5fdfc8",
+      "output": "687c367a33b49e35"
+    },
+    "account.notifications.kinds.MEMBER_MESSAGE.label": {
+      "source": "e13e0ef2967cb27f",
+      "output": "e40a99f469a1d33d"
     },
     "account.notifications.kinds.MEMORY_JOB.description": {
       "source": "8cecee7d05ebf2bc",
@@ -101973,6 +102329,70 @@
     "dialogs.markdownImport.title": {
       "source": "c4037f1709ee6bf3",
       "output": "9030037489ab3b7a"
+    },
+    "dialogs.memberMessage.attachPage": {
+      "source": "ebe11e5a557257d2",
+      "output": "58e561ff04e8e8a1"
+    },
+    "dialogs.memberMessage.body": {
+      "source": "53367bc65275d3bd",
+      "output": "17a893e335717530"
+    },
+    "dialogs.memberMessage.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "18c9d912a21072dd"
+    },
+    "dialogs.memberMessage.counter": {
+      "source": "dbd11d2eb553fab0",
+      "output": "24039ff343d6b9ff"
+    },
+    "dialogs.memberMessage.description": {
+      "source": "82fab94b01d72474",
+      "output": "80fbf122e0eb4104"
+    },
+    "dialogs.memberMessage.noRecipients": {
+      "source": "b480ab85796a895e",
+      "output": "8464040edb3cb5d0"
+    },
+    "dialogs.memberMessage.notListening": {
+      "source": "03d8c1d84c9d9aeb",
+      "output": "e76f8562c3f828ff"
+    },
+    "dialogs.memberMessage.rateLimited": {
+      "source": "f131908e73926f4c",
+      "output": "b894655974dd251b"
+    },
+    "dialogs.memberMessage.recipient": {
+      "source": "9f98b7c7f0717145",
+      "output": "559aead08264d579"
+    },
+    "dialogs.memberMessage.recipientPlaceholder": {
+      "source": "f8f25c9c32c69034",
+      "output": "80cb2e546a22b480"
+    },
+    "dialogs.memberMessage.send": {
+      "source": "68e618d06afea3bd",
+      "output": "d816cf3b25328553"
+    },
+    "dialogs.memberMessage.sent": {
+      "source": "086d42f347c8ce60",
+      "output": "a5d7e1546cbfc0fa"
+    },
+    "dialogs.memberMessage.sentWithoutLink": {
+      "source": "ed9f45ba8e98302e",
+      "output": "363fafc17ae38d3e"
+    },
+    "dialogs.memberMessage.subject": {
+      "source": "abcafc82daaf011f",
+      "output": "d8f4eedefb37e7ff"
+    },
+    "dialogs.memberMessage.title": {
+      "source": "01be343475aeca90",
+      "output": "c9fb565a0f1a14a9"
+    },
+    "dialogs.memberMessage.viaShare": {
+      "source": "4e2dc6d3963b9f07",
+      "output": "2694d713bdb9a522"
     },
     "dialogs.movePage.current": {
       "source": "2fffe5c2760e9c1f",
@@ -111186,6 +111606,30 @@
       "source": "59a02d135af53afd",
       "output": "f93641468e8acf17"
     },
+    "features.nachricht-an-mitglied.details.p1": {
+      "source": "3527787d48a08154",
+      "output": "59cf26be98e325ff"
+    },
+    "features.nachricht-an-mitglied.details.p2": {
+      "source": "129dc50260ad9e63",
+      "output": "b4888789d347023d"
+    },
+    "features.nachricht-an-mitglied.details.p3": {
+      "source": "46c79b002019935b",
+      "output": "72a843e8cd8d0b30"
+    },
+    "features.nachricht-an-mitglied.summary": {
+      "source": "24bf83415a006dee",
+      "output": "5c37b88a045fe8ad"
+    },
+    "features.nachricht-an-mitglied.title": {
+      "source": "a8c288be361dff5f",
+      "output": "f3ff6eb56cd7877a"
+    },
+    "features.nachricht-an-mitglied.where": {
+      "source": "2f885a2806867418",
+      "output": "d0248c4ff89c183f"
+    },
     "features.notion-import.details.p1": {
       "source": "ebc967771acdd583",
       "output": "b0b9a196495c5e2e"
@@ -114669,6 +115113,10 @@
     "push.extraction.recoveredTitle": {
       "source": "63e82ddfe25c5620",
       "output": "f8bad6a50ef98d4e"
+    },
+    "push.memberMessage.title": {
+      "source": "0004a2365a9dab6a",
+      "output": "6bc79d60ffa08784"
     },
     "push.ops.fallbackDigestBody": {
       "source": "5de8fadf6e185ce9",
@@ -118802,6 +119250,14 @@
       "source": "5561ed8faba1e4d6",
       "output": "779b12074b6c4dab"
     },
+    "settings.workspace.members.message": {
+      "source": "53367bc65275d3bd",
+      "output": "17a893e335717530"
+    },
+    "settings.workspace.members.messageTo": {
+      "source": "d1d85675a60423c1",
+      "output": "dcd9cc6f8b3aa238"
+    },
     "settings.workspace.members.name": {
       "source": "dcd1d5223f73b3a9",
       "output": "5086900635fec3ef"
@@ -121245,6 +121701,14 @@
     "shell.paletteCommands.rowSelection.trashKeywords": {
       "source": "6b160ce15eca10ff",
       "output": "25abd0e5cafb93e9"
+    },
+    "shell.paletteCommands.sendMessage": {
+      "source": "af4572fe11419c9a",
+      "output": "88f8fb1c380feaef"
+    },
+    "shell.paletteCommands.sendMessageKeywords": {
+      "source": "1334957357ffca23",
+      "output": "954767adba126186"
     },
     "shell.paletteCommands.settings.adminGroup": {
       "source": "d892d380260e6c87",
@@ -125175,6 +125639,14 @@
     "account.notifications.kinds.FAILURE.label": {
       "source": "215c8fa74651a834",
       "output": "02c61596c44565d0"
+    },
+    "account.notifications.kinds.MEMBER_MESSAGE.description": {
+      "source": "245ef9c3dc5fdfc8",
+      "output": "7116ac180ea09117"
+    },
+    "account.notifications.kinds.MEMBER_MESSAGE.label": {
+      "source": "e13e0ef2967cb27f",
+      "output": "673915664135b280"
     },
     "account.notifications.kinds.MEMORY_JOB.description": {
       "source": "8cecee7d05ebf2bc",
@@ -133179,6 +133651,70 @@
     "dialogs.markdownImport.title": {
       "source": "c4037f1709ee6bf3",
       "output": "d2207532ef1b4086"
+    },
+    "dialogs.memberMessage.attachPage": {
+      "source": "ebe11e5a557257d2",
+      "output": "1e259e2a02a8ca65"
+    },
+    "dialogs.memberMessage.body": {
+      "source": "53367bc65275d3bd",
+      "output": "7632057bd8405563"
+    },
+    "dialogs.memberMessage.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "c6a8d25fe37a7cc5"
+    },
+    "dialogs.memberMessage.counter": {
+      "source": "dbd11d2eb553fab0",
+      "output": "1ee9566a2ceb4cec"
+    },
+    "dialogs.memberMessage.description": {
+      "source": "82fab94b01d72474",
+      "output": "7c036ec0ab2314af"
+    },
+    "dialogs.memberMessage.noRecipients": {
+      "source": "b480ab85796a895e",
+      "output": "9823acfcf88436d4"
+    },
+    "dialogs.memberMessage.notListening": {
+      "source": "03d8c1d84c9d9aeb",
+      "output": "9d7f6c086077d5d9"
+    },
+    "dialogs.memberMessage.rateLimited": {
+      "source": "f131908e73926f4c",
+      "output": "4a4be51416ea12a8"
+    },
+    "dialogs.memberMessage.recipient": {
+      "source": "9f98b7c7f0717145",
+      "output": "b8a642e0bafb1adc"
+    },
+    "dialogs.memberMessage.recipientPlaceholder": {
+      "source": "f8f25c9c32c69034",
+      "output": "bef3a1fe266c6374"
+    },
+    "dialogs.memberMessage.send": {
+      "source": "68e618d06afea3bd",
+      "output": "6799c6af929f231a"
+    },
+    "dialogs.memberMessage.sent": {
+      "source": "086d42f347c8ce60",
+      "output": "3df421977174f84e"
+    },
+    "dialogs.memberMessage.sentWithoutLink": {
+      "source": "ed9f45ba8e98302e",
+      "output": "9aa3f0c2f7105a1c"
+    },
+    "dialogs.memberMessage.subject": {
+      "source": "abcafc82daaf011f",
+      "output": "abcafc82daaf011f"
+    },
+    "dialogs.memberMessage.title": {
+      "source": "01be343475aeca90",
+      "output": "d5de39437eee8ad2"
+    },
+    "dialogs.memberMessage.viaShare": {
+      "source": "4e2dc6d3963b9f07",
+      "output": "51a251729152a07a"
     },
     "dialogs.movePage.current": {
       "source": "2fffe5c2760e9c1f",
@@ -142392,6 +142928,30 @@
       "source": "59a02d135af53afd",
       "output": "7066767e5425a0e6"
     },
+    "features.nachricht-an-mitglied.details.p1": {
+      "source": "3527787d48a08154",
+      "output": "c64bc58da768147b"
+    },
+    "features.nachricht-an-mitglied.details.p2": {
+      "source": "129dc50260ad9e63",
+      "output": "cb64eb4b8b3f4a5a"
+    },
+    "features.nachricht-an-mitglied.details.p3": {
+      "source": "46c79b002019935b",
+      "output": "a9ee98d2d6d0fce9"
+    },
+    "features.nachricht-an-mitglied.summary": {
+      "source": "24bf83415a006dee",
+      "output": "f32db8aeaa471109"
+    },
+    "features.nachricht-an-mitglied.title": {
+      "source": "a8c288be361dff5f",
+      "output": "2e70904b022220fb"
+    },
+    "features.nachricht-an-mitglied.where": {
+      "source": "2f885a2806867418",
+      "output": "683dd4742d02e43a"
+    },
     "features.notion-import.details.p1": {
       "source": "ebc967771acdd583",
       "output": "c70e3fa1db46ff66"
@@ -145875,6 +146435,10 @@
     "push.extraction.recoveredTitle": {
       "source": "63e82ddfe25c5620",
       "output": "4c60518d086635aa"
+    },
+    "push.memberMessage.title": {
+      "source": "0004a2365a9dab6a",
+      "output": "be731e1bfa1590b1"
     },
     "push.ops.fallbackDigestBody": {
       "source": "5de8fadf6e185ce9",
@@ -150008,6 +150572,14 @@
       "source": "5561ed8faba1e4d6",
       "output": "21a5e0c1ae5bc392"
     },
+    "settings.workspace.members.message": {
+      "source": "53367bc65275d3bd",
+      "output": "7632057bd8405563"
+    },
+    "settings.workspace.members.messageTo": {
+      "source": "d1d85675a60423c1",
+      "output": "ddccf775a4d3410a"
+    },
     "settings.workspace.members.name": {
       "source": "dcd1d5223f73b3a9",
       "output": "eca46fcab2ab68be"
@@ -152451,6 +153023,14 @@
     "shell.paletteCommands.rowSelection.trashKeywords": {
       "source": "6b160ce15eca10ff",
       "output": "3ed8f49a316d41ef"
+    },
+    "shell.paletteCommands.sendMessage": {
+      "source": "af4572fe11419c9a",
+      "output": "ed39ecc922741bea"
+    },
+    "shell.paletteCommands.sendMessageKeywords": {
+      "source": "1334957357ffca23",
+      "output": "c0f9e53a1ff135cf"
     },
     "shell.paletteCommands.settings.adminGroup": {
       "source": "d892d380260e6c87",
@@ -156381,6 +156961,14 @@
     "account.notifications.kinds.FAILURE.label": {
       "source": "215c8fa74651a834",
       "output": "0c274e90d018f061"
+    },
+    "account.notifications.kinds.MEMBER_MESSAGE.description": {
+      "source": "245ef9c3dc5fdfc8",
+      "output": "955aae37e080a32c"
+    },
+    "account.notifications.kinds.MEMBER_MESSAGE.label": {
+      "source": "e13e0ef2967cb27f",
+      "output": "093096ed69a07375"
     },
     "account.notifications.kinds.MEMORY_JOB.description": {
       "source": "8cecee7d05ebf2bc",
@@ -164385,6 +164973,70 @@
     "dialogs.markdownImport.title": {
       "source": "c4037f1709ee6bf3",
       "output": "a15e508455dca9e4"
+    },
+    "dialogs.memberMessage.attachPage": {
+      "source": "ebe11e5a557257d2",
+      "output": "64776a7769c9e135"
+    },
+    "dialogs.memberMessage.body": {
+      "source": "53367bc65275d3bd",
+      "output": "8a47543842fa5911"
+    },
+    "dialogs.memberMessage.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "49285f0029725b67"
+    },
+    "dialogs.memberMessage.counter": {
+      "source": "dbd11d2eb553fab0",
+      "output": "b59a940f7b5e2628"
+    },
+    "dialogs.memberMessage.description": {
+      "source": "82fab94b01d72474",
+      "output": "0c2b5b1d57736260"
+    },
+    "dialogs.memberMessage.noRecipients": {
+      "source": "b480ab85796a895e",
+      "output": "3323d462987246d1"
+    },
+    "dialogs.memberMessage.notListening": {
+      "source": "03d8c1d84c9d9aeb",
+      "output": "c53c691baf5e6419"
+    },
+    "dialogs.memberMessage.rateLimited": {
+      "source": "f131908e73926f4c",
+      "output": "5bb6f5f157d768f0"
+    },
+    "dialogs.memberMessage.recipient": {
+      "source": "9f98b7c7f0717145",
+      "output": "30094e0bec0046da"
+    },
+    "dialogs.memberMessage.recipientPlaceholder": {
+      "source": "f8f25c9c32c69034",
+      "output": "92c087370c4bd952"
+    },
+    "dialogs.memberMessage.send": {
+      "source": "68e618d06afea3bd",
+      "output": "8fe301c75d810680"
+    },
+    "dialogs.memberMessage.sent": {
+      "source": "086d42f347c8ce60",
+      "output": "f3c8aa5b71e05f41"
+    },
+    "dialogs.memberMessage.sentWithoutLink": {
+      "source": "ed9f45ba8e98302e",
+      "output": "7c79ba06935e88b5"
+    },
+    "dialogs.memberMessage.subject": {
+      "source": "abcafc82daaf011f",
+      "output": "ddc4dba78e64c2fb"
+    },
+    "dialogs.memberMessage.title": {
+      "source": "01be343475aeca90",
+      "output": "a2d6e13b4d541961"
+    },
+    "dialogs.memberMessage.viaShare": {
+      "source": "4e2dc6d3963b9f07",
+      "output": "9698a1e7344caeac"
     },
     "dialogs.movePage.current": {
       "source": "2fffe5c2760e9c1f",
@@ -173598,6 +174250,30 @@
       "source": "59a02d135af53afd",
       "output": "581a8e8ea34b87db"
     },
+    "features.nachricht-an-mitglied.details.p1": {
+      "source": "3527787d48a08154",
+      "output": "47c97c2d36272c00"
+    },
+    "features.nachricht-an-mitglied.details.p2": {
+      "source": "129dc50260ad9e63",
+      "output": "dd2644b31bffebf3"
+    },
+    "features.nachricht-an-mitglied.details.p3": {
+      "source": "46c79b002019935b",
+      "output": "64d2d3f4f81618b2"
+    },
+    "features.nachricht-an-mitglied.summary": {
+      "source": "24bf83415a006dee",
+      "output": "3c1f0032f0960bd1"
+    },
+    "features.nachricht-an-mitglied.title": {
+      "source": "a8c288be361dff5f",
+      "output": "feda02014865f90c"
+    },
+    "features.nachricht-an-mitglied.where": {
+      "source": "2f885a2806867418",
+      "output": "a8e1aad0aacaa331"
+    },
     "features.notion-import.details.p1": {
       "source": "ebc967771acdd583",
       "output": "d1c5ac0d9758af20"
@@ -177081,6 +177757,10 @@
     "push.extraction.recoveredTitle": {
       "source": "63e82ddfe25c5620",
       "output": "9a0520902b109de0"
+    },
+    "push.memberMessage.title": {
+      "source": "0004a2365a9dab6a",
+      "output": "c7b8f32f0e9ad4e6"
     },
     "push.ops.fallbackDigestBody": {
       "source": "5de8fadf6e185ce9",
@@ -181214,6 +181894,14 @@
       "source": "5561ed8faba1e4d6",
       "output": "1352b04565d5015c"
     },
+    "settings.workspace.members.message": {
+      "source": "53367bc65275d3bd",
+      "output": "8a47543842fa5911"
+    },
+    "settings.workspace.members.messageTo": {
+      "source": "d1d85675a60423c1",
+      "output": "569efd85ddd0cdd9"
+    },
     "settings.workspace.members.name": {
       "source": "dcd1d5223f73b3a9",
       "output": "9bb326a158311a87"
@@ -183657,6 +184345,14 @@
     "shell.paletteCommands.rowSelection.trashKeywords": {
       "source": "6b160ce15eca10ff",
       "output": "208d6894979246ed"
+    },
+    "shell.paletteCommands.sendMessage": {
+      "source": "af4572fe11419c9a",
+      "output": "f59c315a42dfffba"
+    },
+    "shell.paletteCommands.sendMessageKeywords": {
+      "source": "1334957357ffca23",
+      "output": "6316377667637b48"
     },
     "shell.paletteCommands.settings.adminGroup": {
       "source": "d892d380260e6c87",
@@ -187587,6 +188283,14 @@
     "account.notifications.kinds.FAILURE.label": {
       "source": "215c8fa74651a834",
       "output": "21d31fb708f901dd"
+    },
+    "account.notifications.kinds.MEMBER_MESSAGE.description": {
+      "source": "245ef9c3dc5fdfc8",
+      "output": "4074849e6e023020"
+    },
+    "account.notifications.kinds.MEMBER_MESSAGE.label": {
+      "source": "e13e0ef2967cb27f",
+      "output": "3de2e5118a9c5dc0"
     },
     "account.notifications.kinds.MEMORY_JOB.description": {
       "source": "8cecee7d05ebf2bc",
@@ -195591,6 +196295,70 @@
     "dialogs.markdownImport.title": {
       "source": "c4037f1709ee6bf3",
       "output": "27841c5e60790d88"
+    },
+    "dialogs.memberMessage.attachPage": {
+      "source": "ebe11e5a557257d2",
+      "output": "bef8ffc464efd6a6"
+    },
+    "dialogs.memberMessage.body": {
+      "source": "53367bc65275d3bd",
+      "output": "3220858983103f4b"
+    },
+    "dialogs.memberMessage.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "dialogs.memberMessage.counter": {
+      "source": "dbd11d2eb553fab0",
+      "output": "689e69e10d5d4282"
+    },
+    "dialogs.memberMessage.description": {
+      "source": "82fab94b01d72474",
+      "output": "11590b2e414454ac"
+    },
+    "dialogs.memberMessage.noRecipients": {
+      "source": "b480ab85796a895e",
+      "output": "7e7b05686f6a23ef"
+    },
+    "dialogs.memberMessage.notListening": {
+      "source": "03d8c1d84c9d9aeb",
+      "output": "0797905bacc37eb3"
+    },
+    "dialogs.memberMessage.rateLimited": {
+      "source": "f131908e73926f4c",
+      "output": "82dfe0a2e06005a7"
+    },
+    "dialogs.memberMessage.recipient": {
+      "source": "9f98b7c7f0717145",
+      "output": "237b14cbb4802633"
+    },
+    "dialogs.memberMessage.recipientPlaceholder": {
+      "source": "f8f25c9c32c69034",
+      "output": "e973fc1e023e3226"
+    },
+    "dialogs.memberMessage.send": {
+      "source": "68e618d06afea3bd",
+      "output": "e1d12d1a29a77b00"
+    },
+    "dialogs.memberMessage.sent": {
+      "source": "086d42f347c8ce60",
+      "output": "a12b2c05f6e3bf8b"
+    },
+    "dialogs.memberMessage.sentWithoutLink": {
+      "source": "ed9f45ba8e98302e",
+      "output": "67aca63bed0643b2"
+    },
+    "dialogs.memberMessage.subject": {
+      "source": "abcafc82daaf011f",
+      "output": "4c08a5d5feb22ce2"
+    },
+    "dialogs.memberMessage.title": {
+      "source": "01be343475aeca90",
+      "output": "56c57edf5258d932"
+    },
+    "dialogs.memberMessage.viaShare": {
+      "source": "4e2dc6d3963b9f07",
+      "output": "66e688a371ed1645"
     },
     "dialogs.movePage.current": {
       "source": "2fffe5c2760e9c1f",
@@ -204804,6 +205572,30 @@
       "source": "59a02d135af53afd",
       "output": "2d4b56508092df2b"
     },
+    "features.nachricht-an-mitglied.details.p1": {
+      "source": "3527787d48a08154",
+      "output": "a0601b48afe7610a"
+    },
+    "features.nachricht-an-mitglied.details.p2": {
+      "source": "129dc50260ad9e63",
+      "output": "42e286e1a3f0efeb"
+    },
+    "features.nachricht-an-mitglied.details.p3": {
+      "source": "46c79b002019935b",
+      "output": "7d836cf57298e492"
+    },
+    "features.nachricht-an-mitglied.summary": {
+      "source": "24bf83415a006dee",
+      "output": "7091c8d716ba1007"
+    },
+    "features.nachricht-an-mitglied.title": {
+      "source": "a8c288be361dff5f",
+      "output": "602264aa2e3174fd"
+    },
+    "features.nachricht-an-mitglied.where": {
+      "source": "2f885a2806867418",
+      "output": "e0b6acb2fc798616"
+    },
     "features.notion-import.details.p1": {
       "source": "ebc967771acdd583",
       "output": "06eebe5066936168"
@@ -208287,6 +209079,10 @@
     "push.extraction.recoveredTitle": {
       "source": "63e82ddfe25c5620",
       "output": "e35814714922bb4f"
+    },
+    "push.memberMessage.title": {
+      "source": "0004a2365a9dab6a",
+      "output": "cc4b4beea03002f1"
     },
     "push.ops.fallbackDigestBody": {
       "source": "5de8fadf6e185ce9",
@@ -212420,6 +213216,14 @@
       "source": "5561ed8faba1e4d6",
       "output": "e4634fa30689975e"
     },
+    "settings.workspace.members.message": {
+      "source": "53367bc65275d3bd",
+      "output": "3220858983103f4b"
+    },
+    "settings.workspace.members.messageTo": {
+      "source": "d1d85675a60423c1",
+      "output": "572ef13e7ccac7b9"
+    },
     "settings.workspace.members.name": {
       "source": "dcd1d5223f73b3a9",
       "output": "5086900635fec3ef"
@@ -214863,6 +215667,14 @@
     "shell.paletteCommands.rowSelection.trashKeywords": {
       "source": "6b160ce15eca10ff",
       "output": "b19d90c0a65daeaf"
+    },
+    "shell.paletteCommands.sendMessage": {
+      "source": "af4572fe11419c9a",
+      "output": "b4660a9c3f04ae67"
+    },
+    "shell.paletteCommands.sendMessageKeywords": {
+      "source": "1334957357ffca23",
+      "output": "b0dc2e71463c72fc"
     },
     "shell.paletteCommands.settings.adminGroup": {
       "source": "d892d380260e6c87",

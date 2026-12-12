@@ -2001,5 +2001,15 @@
       "p3": "Agenten mit Administratorrechten setzen die Grenze mit exo_storage_limit_set und lesen sie mit exo_storage_usage. Wird ein Upload abgelehnt, nennt die Antwort Grenze, Verbrauch und die fehlende Menge."
     },
     "where": "Verwaltung, Speicher. Die Grenze der Installation auch unter Verwaltung, Einstellungen, Anhänge; die eigene eines Arbeitsbereichs in dessen Einstellungen."
+  },
+  "nachricht-an-mitglied": {
+    "title": "Einer Person aus deinem Team eine kurze Nachricht schicken",
+    "summary": "Du kannst jemandem, mit dem du zusammenarbeitest, eine kurze Nachricht aufs Handy oder an den Rechner schicken: einen Titel, zwei Sätze und auf Wunsch die Seite, um die es geht. Sie kommt als Benachrichtigung an, mit deinem Namen davor.",
+    "details": {
+      "p1": "Schreiben kannst du allen, mit denen du einen Arbeitsbereich teilst, und allen, mit denen dich eine Seitenfreigabe verbindet. Von überall geht es mit Strg + K und „Nachricht“: du wählst die Person aus einer Liste, schreibst Titel und Text und schickst ab. Wer einen Arbeitsbereich verwaltet, findet außerdem unter Einstellungen → Mitglieder neben jeder Person einen Knopf „Nachricht“. Bist du gerade auf einer Seite, kannst du sie mitschicken; sie geht aber nur mit, wenn die andere Person sie selbst öffnen darf.",
+      "p2": "Ein Agent in deinem Auftrag kann das auch: exo_member_message_recipients nennt, wem du schreiben kannst, exo_member_message_send schickt die Nachricht. Die eingebaute KI darf nur nachsehen, wem du schreiben kannst, aber nicht selbst schicken, damit ein Satz auf einer fremden Seite sie nie dazu bringen kann.",
+      "p3": "Damit niemandes Handy zum Pager wird: höchstens 10 Nachrichten pro Stunde an dieselbe Person, 30 pro Stunde insgesamt und 30 pro Stunde an eine Person von allen zusammen. Der Titel hat höchstens 80 Zeichen, der Text höchstens 300. Wer keine Nachrichten von Mitgliedern hören will, schaltet sie unter Einstellungen → Benachrichtigungen pro Gerät ab; dann wird gar nichts verschickt."
+    },
+    "where": "Strg + K, „Nachricht an ein Mitglied schicken“, oder Einstellungen, Mitglieder, Knopf „Nachricht“ neben einer Person."
   }
 }

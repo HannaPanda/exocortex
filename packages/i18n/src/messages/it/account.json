@@ -195,6 +195,10 @@
       "MEMORY_JOB": {
         "label": "Processi di memoria non riusciti (solo admin)",
         "description": "Una volta la sera, solo se ce ne sono stati: quante note di sessione o condensazioni notturne non sono riuscite. Indica solo il numero."
+      },
+      "MEMBER_MESSAGE": {
+        "label": "Messaggi dai membri",
+        "description": "Una persona con cui collabori ti invia un breve messaggio, oppure lo fa un agente per suo conto. Il suo nome è sempre indicato."
       }
     }
   },

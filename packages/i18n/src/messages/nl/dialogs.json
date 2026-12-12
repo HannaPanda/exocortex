@@ -244,5 +244,23 @@
     "maxFile": "Grootste bestand in MB (leeg laten: zonder limiet)",
     "maxFilePlaceholder": "bijv. 50…",
     "maxFileInvalid": "Voer een getal groter dan nul in, of laat het veld leeg."
+  },
+  "memberMessage": {
+    "title": "Bericht sturen",
+    "description": "Komt binnen als melding op de apparaten van deze persoon, met jouw naam ervoor.",
+    "recipient": "Aan",
+    "recipientPlaceholder": "Persoon kiezen",
+    "noRecipients": "Er is nog niemand naar wie je een bericht kunt sturen. Dit kan met iedereen met wie je een werkruimte of paginadeling deelt.",
+    "viaShare": "via een deling",
+    "subject": "Titel",
+    "body": "Bericht",
+    "attachPage": "De geopende pagina meesturen",
+    "send": "Versturen",
+    "cancel": "Annuleren",
+    "sent": "Bericht aan {name} is onderweg.",
+    "sentWithoutLink": "Bericht aan {name} is onderweg, zonder de pagina: {name} heeft geen toegang.",
+    "notListening": "{name} heeft geen apparaat dat berichten van leden ontvangt. Het bericht is niet aangekomen.",
+    "rateLimited": "Je hebt het afgelopen uur al veel berichten gestuurd. Probeer het later nog eens.",
+    "counter": "{count} van {max}"
   }
 }

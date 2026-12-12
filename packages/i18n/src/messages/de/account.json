@@ -195,6 +195,10 @@
       "MEMORY_JOB": {
         "label": "Gescheiterte Gedächtnis-Jobs (nur Admins)",
         "description": "Einmal am Abend, nur wenn es welche gab: wie viele Sitzungsnotizen oder nächtliche Verdichtungen gescheitert sind. Nennt nur die Anzahl."
+      },
+      "MEMBER_MESSAGE": {
+        "label": "Nachrichten von Mitgliedern",
+        "description": "Eine Person, mit der du zusammenarbeitest, schickt dir eine kurze Nachricht, oder ein Agent in ihrem Auftrag. Ihr Name steht immer dabei."
       }
     }
   },

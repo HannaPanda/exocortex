@@ -43,5 +43,8 @@
     "modelNotCoveredBody": "La suscripción no cubre el modelo {model}; las solicitudes para este se rechazarán.",
     "modelUnavailableTitle": "Modelo no disponible",
     "modelUnavailableBody": "Actualmente ningún proveedor está disponible para el modelo {model}. Los ajustes de IA lo marcarán hasta que vuelva a responder."
+  },
+  "memberMessage": {
+    "title": "{name} dice: {title}"
   }
 }

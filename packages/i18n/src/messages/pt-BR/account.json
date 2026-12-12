@@ -195,6 +195,10 @@
       "MEMORY_JOB": {
         "label": "Tarefas de memória com falha (apenas admins)",
         "description": "Uma vez à noite, apenas se houver: quantas notas de sessão ou consolidações noturnas falharam. Informa apenas a quantidade."
+      },
+      "MEMBER_MESSAGE": {
+        "label": "Mensagens de membros",
+        "description": "Uma pessoa com quem você colabora envia uma mensagem curta, ou um agente em nome dela. O nome dela sempre é exibido."
       }
     }
   },

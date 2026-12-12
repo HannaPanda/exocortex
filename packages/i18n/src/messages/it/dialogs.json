@@ -244,5 +244,23 @@
     "maxFile": "Dimensione massima del file in MB (lascia vuoto: nessun limite)",
     "maxFilePlaceholder": "ad es. 50…",
     "maxFileInvalid": "Inserisci un numero maggiore di zero oppure lascia vuoto il campo."
+  },
+  "memberMessage": {
+    "title": "Invia messaggio",
+    "description": "Arriva come notifica sui dispositivi della persona, preceduta dal tuo nome.",
+    "recipient": "A",
+    "recipientPlaceholder": "Scegli una persona",
+    "noRecipients": "Non c’è ancora nessuno a cui scrivere. Puoi farlo con chiunque condivida con te un’area di lavoro o la condivisione di una pagina.",
+    "viaShare": "tramite condivisione",
+    "subject": "Titolo",
+    "body": "Messaggio",
+    "attachPage": "Includi la pagina aperta",
+    "send": "Invia",
+    "cancel": "Annulla",
+    "sent": "Il messaggio per {name} è in arrivo.",
+    "sentWithoutLink": "Il messaggio per {name} è in arrivo, senza la pagina: {name} non ha i permessi per vederla.",
+    "notListening": "{name} non ha alcun dispositivo configurato per ricevere messaggi dai membri. Il messaggio non è arrivato.",
+    "rateLimited": "Hai inviato molti messaggi nell’ultima ora. Riprova più tardi.",
+    "counter": "{count} di {max}"
   }
 }

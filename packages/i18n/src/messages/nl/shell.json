@@ -775,7 +775,9 @@
       "hint": "Geldt voor jou in elke werkruimte",
       "keywords": "startpagina overzicht aanpassen ordenen verplaatsen omzetten secties tegels verbergen weergeven grootte breedte paginabreedte layout bewerken instellen",
       "resetKeywords": "startpagina overzicht terugzetten standaard indeling layout oorspronkelijk"
-    }
+    },
+    "sendMessage": "Bericht naar een lid sturen",
+    "sendMessageKeywords": "bericht push melding schrijven mobiel porren waarschuwen persoon collega"
   },
   "documentTopBar": {
     "aiRuleAlways": "AI-regel",

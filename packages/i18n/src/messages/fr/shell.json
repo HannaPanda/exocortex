@@ -775,7 +775,9 @@
       "hint": "S’applique pour toi dans chaque espace de travail",
       "keywords": "accueil vue d'ensemble personnaliser réorganiser déplacer réarranger sections tuiles masquer afficher taille largeur largeur de page mise en page modifier configurer",
       "resetKeywords": "accueil vue d'ensemble réinitialiser par défaut disposition mise en page initial"
-    }
+    },
+    "sendMessage": "Envoyer un message à un membre",
+    "sendMessageKeywords": "message push notification écrire mobile envoyer notifier personne collègue"
   },
   "documentTopBar": {
     "aiRuleAlways": "Règle IA",

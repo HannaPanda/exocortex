@@ -2001,5 +2001,15 @@
       "p3": "Los agentes con permisos de administración configuran el límite con exo_storage_limit_set y lo consultan con exo_storage_usage. Si se rechaza una subida, la respuesta indica el límite, el consumo y la cantidad que falta."
     },
     "where": "Administración, Almacenamiento. El límite de la instalación también está en Administración, Ajustes, Adjuntos; el propio de cada espacio de trabajo, en su configuración."
+  },
+  "nachricht-an-mitglied": {
+    "title": "Enviar un mensaje corto a alguien de tu equipo",
+    "summary": "Puedes enviar un mensaje corto al móvil o al ordenador de alguien con quien colaboras: un título, un par de frases y, si quieres, la página de la que se trata. Llega como una notificación, con tu nombre delante.",
+    "details": {
+      "p1": "Puedes escribir a cualquier persona con la que compartas un espacio de trabajo o una página. Desde cualquier lugar puedes pulsar Strg + K y escribir «Mensaje»: eliges a la persona de una lista, redactas el título y el texto, y lo envías. Quien gestione un espacio de trabajo también encontrará el botón «Mensaje» junto a cada persona en Ajustes → Miembros. Si estás en una página, puedes adjuntarla; pero solo se enviará si la otra persona tiene permiso para abrirla.",
+      "p2": "Un agente que actúe en tu nombre también puede hacerlo: exo_member_message_recipients indica a quién puedes escribir y exo_member_message_send envía el mensaje. La IA integrada solo puede consultar a quién puedes escribir, pero no enviar mensajes por sí misma, evitando así que una frase en una página ajena pueda inducirla a hacerlo.",
+      "p3": "Para no saturar el móvil de nadie: un máximo de 10 mensajes por hora a la misma persona, 30 por hora en total y 30 por hora a una persona sumando los de todo el mundo. El título tiene un límite de 80 caracteres y el texto de 300. Quien no desee recibir mensajes de miembros puede desactivarlos por dispositivo en Ajustes → Notificaciones; en ese caso, no se enviará nada."
+    },
+    "where": "Strg + K, «Enviar mensaje a un miembro», o en Ajustes, Miembros, botón «Mensaje» junto a una persona."
   }
 }

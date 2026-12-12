@@ -2001,5 +2001,15 @@
       "p3": "Les agents disposant des droits d’administrateur définissent la limite avec exo_storage_limit_set et la consultent avec exo_storage_usage. Si un téléversement est refusé, la réponse indique la limite, l’espace consommé et le volume manquant."
     },
     "where": "Administration, Stockage. La limite de l’installation se trouve aussi sous Administration, Paramètres, Pièces jointes ; la limite propre à un espace de travail, dans ses paramètres."
+  },
+  "nachricht-an-mitglied": {
+    "title": "Envoyer un message court à une personne de ton équipe",
+    "summary": "Tu peux envoyer un message court sur le téléphone ou l’ordinateur de quelqu’un avec qui tu collabores : un titre, deux phrases et, si tu le souhaites, la page concernée. Il arrive sous forme de notification, précédé de ton nom.",
+    "details": {
+      "p1": "Tu peux écrire à toute personne avec qui tu partages un espace de travail, ainsi qu’à toute personne liée à toi par le partage d’une page. Accessible partout via Strg + K et « Message » : tu choisis la personne dans une liste, rédiges le titre et le texte, puis tu envoies. Les personnes qui gèrent un espace de travail trouvent aussi un bouton « Message » à côté de chaque personne sous Paramètres → Membres. Si tu es actuellement sur une page, tu peux la joindre ; elle n’est toutefois transmise que si l’autre personne a le droit de l’ouvrir.",
+      "p2": "Un agent agissant en ton nom peut également le faire : exo_member_message_recipients indique à qui tu peux écrire, exo_member_message_send envoie le message. L’IA intégrée a seulement le droit de consulter la liste des destinataires possibles, mais pas d’envoyer elle-même, afin qu’une phrase sur une page tierce ne puisse jamais la manipuler pour le faire.",
+      "p3": "Pour éviter de transformer le téléphone de quiconque en bipeur : 10 messages par heure au maximum à la même personne, 30 par heure au total et 30 par heure à une même personne tous expéditeurs confondus. Le titre compte au maximum 80 caractères, le texte au maximum 300. Les personnes qui ne souhaitent pas recevoir de messages de membres peuvent les désactiver par appareil sous Paramètres → Notifications ; dans ce cas, rien n’est envoyé."
+    },
+    "where": "Strg + K, « Envoyer un message à un membre », ou Paramètres, Membres, bouton « Message » à côté d’une personne."
   }
 }

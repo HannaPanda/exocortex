@@ -195,6 +195,10 @@
       "MEMORY_JOB": {
         "label": "Nieudane zadania pamięci (tylko administratorzy)",
         "description": "Raz wieczorem, tylko jeśli wystąpiły: ile notatek z sesji lub nocnych podsumowań się nie powiodło. Zawiera tylko liczbę."
+      },
+      "MEMBER_MESSAGE": {
+        "label": "Wiadomości od członków",
+        "description": "Osoba, z którą współpracujesz, przesyła ci krótką wiadomość lub robi to agent w jej imieniu. Zawsze widoczne jest jej imię i nazwisko."
       }
     }
   },

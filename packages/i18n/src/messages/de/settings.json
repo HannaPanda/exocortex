@@ -943,7 +943,9 @@
       "openInvitations": "Offene Einladungen",
       "removeTitle": "Mitglied entfernen",
       "removeDescription": "{name} verliert den Zugang zu diesem Arbeitsbereich, sofort und auch in bereits geöffneten Tabs. Angelegte Seiten und Kommentare bleiben erhalten. Für einen erneuten Zugang braucht es eine neue Einladung.",
-      "cancel": "Abbrechen"
+      "cancel": "Abbrechen",
+      "message": "Nachricht",
+      "messageTo": "Nachricht an {name} schicken"
     },
     "roles": {
       "OWNER": "Besitzer",

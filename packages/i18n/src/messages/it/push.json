@@ -43,5 +43,8 @@
     "modelNotCoveredBody": "L’abbonamento non include il modello {model}, le richieste corrispondenti vengono rifiutate.",
     "modelUnavailableTitle": "Modello non raggiungibile",
     "modelUnavailableBody": "Al momento nessun fornitore è raggiungibile per il modello {model}. Le impostazioni IA lo contrassegnano finché non risponderà di nuovo."
+  },
+  "memberMessage": {
+    "title": "{name} scrive: {title}"
   }
 }

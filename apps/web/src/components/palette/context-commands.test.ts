@@ -267,6 +267,7 @@ describe('shellCommands', () => {
     onToggleChatExpanded: vi.fn(),
     onFocus: vi.fn(),
     onOpenTrash: vi.fn(),
+    onSendMessage: vi.fn(),
     t: echo<Parameters<typeof shellCommands>[0]['t']>(),
   };
 
@@ -318,6 +319,18 @@ describe('shellCommands', () => {
     const onMap = ids(shellCommands({ ...base, hasNavigation: false }));
     expect(onMap).not.toContain('command-sidebar');
     expect(onMap).toContain('command-new-chat');
+  });
+
+  it('offers a message to a member everywhere, a workspace or not (issue #394)', () => {
+    const onSendMessage = vi.fn();
+    for (const hasWorkspace of [true, false]) {
+      const command = shellCommands({ ...base, hasWorkspace, onSendMessage }).find(
+        (entry) => entry.id === 'command-member-message',
+      );
+      if (command !== undefined && 'run' in command) command.run();
+      expect(command).toBeDefined();
+    }
+    expect(onSendMessage).toHaveBeenCalledTimes(2);
   });
 });
 

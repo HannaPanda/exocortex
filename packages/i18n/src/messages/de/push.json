@@ -43,5 +43,8 @@
     "modelNotCoveredBody": "Das Abo deckt das Modell {model} nicht ab, Anfragen dafür werden abgelehnt.",
     "modelUnavailableTitle": "Modell nicht erreichbar",
     "modelUnavailableBody": "Für das Modell {model} ist derzeit kein Anbieter erreichbar. Die KI-Einstellungen markieren es, bis es wieder antwortet."
+  },
+  "memberMessage": {
+    "title": "{name} schreibt: {title}"
   }
 }
