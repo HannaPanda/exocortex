@@ -131,7 +131,6 @@ function toolRow(
   target: string | null,
   status: string,
   untrustedOrigin: string | null,
-  extra: Record<string, unknown> = {},
 ): RunEventRow {
   return {
     sequence,
@@ -148,9 +147,13 @@ function toolRow(
       untrustedOrigin,
       repeated: false,
       pausedRun: false,
-      ...extra,
     },
   };
+}
+
+/** A recorded row with more facts on it than `toolRow` writes. */
+function withFacts(event: RunEventRow, facts: Record<string, unknown>): RunEventRow {
+  return { ...event, data: { ...(event.data as Record<string, unknown>), ...facts } };
 }
 
 const inspection = buildRunInspection({
@@ -253,10 +256,11 @@ describe('the run inspection (issue #145)', () => {
 
 describe('provenance in the inspection (issue #397)', () => {
   it('names the file a source read and keeps which sources a change followed', () => {
-    const readFile = toolRow(1, 'exo_attachment_read_text', null, 'succeeded', 'attachment', {
-      source: { index: 1, origin: 'attachment', attachmentId: 'file123456', fromPage: 2 },
-    });
-    const write = toolRow(2, 'exo_page_write', 'document:page-open', 'succeeded', null, {
+    const readFile = withFacts(
+      toolRow(1, 'exo_attachment_read_text', null, 'succeeded', 'attachment'),
+      { source: { index: 1, origin: 'attachment', attachmentId: 'file123456', fromPage: 2 } },
+    );
+    const write = withFacts(toolRow(2, 'exo_page_write', 'document:page-open', 'succeeded', null), {
       afterSources: [1],
     });
     const withProvenance = buildRunInspection({
