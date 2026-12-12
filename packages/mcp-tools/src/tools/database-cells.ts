@@ -6,6 +6,7 @@ import {
   formatUniqueId,
   parseDatePropertyConfig,
   parseUniqueIdPropertyConfig,
+  resolveByIdOrName,
 } from '@exocortex/contracts';
 
 /**
@@ -102,6 +103,8 @@ export interface CellColumns {
   people: ReadonlySet<string>;
   /** UNIQUE_ID columns and their prefix, shown as "DA-123" (issue #339). */
   uniqueIds?: ReadonlyMap<string, string | null>;
+  /** SELECT and MULTI_SELECT columns: option id to label, shown by label (issue #383). */
+  choices?: ReadonlyMap<string, ReadonlyMap<string, string>>;
 }
 
 export function cellColumnsOf(properties: readonly DatabaseProperty[]): CellColumns {
@@ -118,7 +121,26 @@ export function cellColumnsOf(properties: readonly DatabaseProperty[]): CellColu
         .filter((p) => p.type === 'UNIQUE_ID')
         .map((p) => [p.id, parseUniqueIdPropertyConfig(p.config).prefix] as const),
     ),
+    choices: new Map(
+      properties
+        .filter((p) => p.type === 'SELECT' || p.type === 'MULTI_SELECT')
+        .map((p) => [p.id, new Map(p.options.map((option) => [option.id, option.label]))] as const),
+    ),
   };
+}
+
+/**
+ * A choice value by label (issue #383), the way the browser shows it. A
+ * value that names no option of its column is said to be one, because the
+ * browser shows such a cell empty.
+ */
+export function formatChoices(
+  value: DatabaseRowPropertyValue['value'],
+  labels: ReadonlyMap<string, string>,
+): string | null {
+  const ids = typeof value === 'string' ? [value] : Array.isArray(value) ? value : null;
+  if (ids === null) return null;
+  return ids.map((id) => labels.get(id) ?? `(keine Option dieser Spalte: ${id})`).join(', ');
 }
 
 /** One cell of `row` as text, by whatever its column needs to be read. */
@@ -132,6 +154,8 @@ export function formatRowCell(
   if (columns.people.has(propertyId)) return formatPeople(value, row) ?? formatCell(value);
   const prefix = columns.uniqueIds?.get(propertyId);
   if (prefix !== undefined && typeof value === 'number') return formatUniqueId(prefix, value);
+  const labels = columns.choices?.get(propertyId);
+  if (labels !== undefined) return formatChoices(value, labels) ?? formatCell(value);
   return formatCell(value, columns.wholeDays.has(propertyId));
 }
 
@@ -182,4 +206,32 @@ export function describeViewLine(view: DatabaseView): string {
   const hidden = view.config.visibleProperties.filter((entry) => !entry.visible).length;
   if (hidden > 0) parts.push(`ausgeblendete Spalten: ${hidden}`);
   return `- ${view.name} (${parts.join(', ')})`;
+}
+
+/**
+ * The cells a write named, as they are stored now (issue #383): by column
+ * name, choice by label, with the ids beside them. The columns are found by
+ * the same rule the server resolved them with, so a write that named
+ * "Status" lists the "Status" column, and no second call is needed to see
+ * what was stored.
+ */
+export function describeWrittenValues(
+  row: DatabaseRow,
+  properties: readonly DatabaseProperty[],
+  written: readonly { propertyId: string }[],
+): string {
+  const columns = cellColumnsOf(properties);
+  const ids = new Set<string>();
+  for (const entry of written) {
+    const found = resolveByIdOrName(properties, entry.propertyId, (p) => p.name);
+    if (found.kind === 'found') ids.add(found.entry.id);
+  }
+  const names = new Map(properties.map((p) => [p.id, p.name] as const));
+  return row.values
+    .filter((value) => ids.has(value.propertyId))
+    .map(
+      ({ propertyId, value }) =>
+        `- ${names.get(propertyId) ?? propertyId} (${propertyId}): ${formatRowCell(row, propertyId, value, columns)}`,
+    )
+    .join('\n');
 }

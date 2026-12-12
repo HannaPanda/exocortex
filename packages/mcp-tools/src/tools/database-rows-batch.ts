@@ -29,7 +29,9 @@ export const databaseRowsUpdateTool: AnyToolDefinition = defineTool({
   name: 'exo_database_rows_update',
   description:
     'Setzt dieselben Spaltenwerte in mehreren Zeilen einer Datenbank auf einmal, z. B. Status ' +
-    '"erledigt" für zwölf Zeilen. Werte wie bei exo_database_row_update; alles oder nichts. ' +
+    '"erledigt" für zwölf Zeilen. Werte wie bei exo_database_row_update (Spalte per Kennung oder Name, ' +
+    'Auswahl per Options-Kennung oder Beschriftung, auch als Objekt { "Status": "Erledigt" }); ' +
+    'alles oder nichts: ein Wert, der sich nicht eindeutig auflösen lässt, ändert keine Zeile. ' +
     SELECTION,
   inputSchema: rowsUpdateInputSchema,
   surfaces: ['mcp', 'ai'],

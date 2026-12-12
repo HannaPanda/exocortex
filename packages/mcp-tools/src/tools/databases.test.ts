@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { type ExocortexApiClient } from '../client.js';
 import { ToolInputValidationError } from '../tool.js';
 
+import { databaseQueryTool, databaseRowGetTool } from './database-rows.js';
 import {
   databaseViewGetTool,
   databaseViewReorderTool,
@@ -15,8 +16,6 @@ import {
   databaseOptionUpdateTool,
   databasePropertyCreateTool,
   databasePropertyReorderTool,
-  databaseQueryTool,
-  databaseRowGetTool,
   databaseSchemaTool,
 } from './databases.js';
 
