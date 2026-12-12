@@ -188,6 +188,29 @@ export const aiRunToolSourceSchema = toolSourceFactsSchema.extend({
 });
 export type AiRunToolSource = z.infer<typeof aiRunToolSourceSchema>;
 
+/**
+ * What the second reviewer made of a granted write after foreign text (issue
+ * #397, ADR-121). `passed` wrote; everything else became a proposal or, when
+ * none could be filed, a refusal: `doubted` (the reviewer was not sure),
+ * `unavailable` (no answer, an error or a timeout), `limit` (the run had used
+ * its reviews), `policy` (`ai.autonomyReview` is `propose`, nobody asked).
+ */
+export const AUTONOMY_REVIEW_VERDICTS = [
+  'passed',
+  'doubted',
+  'unavailable',
+  'limit',
+  'policy',
+] as const;
+export const aiRunAutonomyReviewSchema = z.object({
+  verdict: z.enum(AUTONOMY_REVIEW_VERDICTS),
+  /** What the review cost, as the provider reported it; null when nothing was asked or reported. */
+  costMicroUsd: count.nullable(),
+  /** The proposal the write became, when it became one. */
+  changesetId: idSchema.optional(),
+});
+export type AiRunAutonomyReview = z.infer<typeof aiRunAutonomyReviewSchema>;
+
 export const aiRunToolCallEventDataSchema = z.object({
   /** The tool round it arrived in (`AiRun.toolIterations`). */
   iteration: count,
@@ -237,6 +260,8 @@ export const aiRunToolCallEventDataSchema = z.object({
    * with none rests on nothing foreign. Absent when there were none.
    */
   afterSources: z.array(z.number().int().positive()).max(200).optional(),
+  /** The second reviewer's verdict on this granted write (issue #397); absent when nobody reviewed it. */
+  review: aiRunAutonomyReviewSchema.optional(),
 });
 
 /** Who chose a run's first tool offer (issue #206, ADR-089). */

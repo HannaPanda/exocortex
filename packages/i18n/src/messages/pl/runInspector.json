@@ -106,6 +106,13 @@
     "toolPaused": "wstrzymuje przebieg",
     "toolSource": "Źródło {index}",
     "toolAfterSources": "po źródle {list}",
+    "toolReview": {
+      "passed": "druga weryfikacja: zapisano",
+      "doubted": "druga weryfikacja: wątpliwości, zgłoszono jako sugestię",
+      "unavailable": "druga weryfikacja bez odpowiedzi, zgłoszono jako sugestię",
+      "limit": "osiągnięto limit weryfikacji przebiegu, zgłoszono jako sugestię",
+      "policy": "zgłoszono jako sugestię (ustawienie)"
+    },
     "toolFailureCode": "Powód {code}",
     "toolStatus": {
       "succeeded": "zakończone sukcesem",
@@ -166,6 +173,13 @@
     "sourceNumber": "Źródło {index}",
     "readAt": "odczytano {time}",
     "after": "po źródle {list}",
+    "review": {
+      "passed": "zaakceptowano w drugiej weryfikacji",
+      "doubted": "druga weryfikacja miała wątpliwości: oczekuje jako sugestia",
+      "unavailable": "druga weryfikacja nie odpowiedziała: oczekuje jako sugestia",
+      "limit": "przebieg wykorzystał limit weryfikacji: oczekuje jako sugestia",
+      "policy": "obszar roboczy zawsze zgłasza takie zmiany: oczekuje jako sugestia"
+    },
     "noChanges": "Po tych źródłach przebieg nie wprowadził żadnych zmian.",
     "unnamedFile": "Plik (już niedostępny)",
     "filePage": "{name}, strona {page}",

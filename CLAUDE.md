@@ -1216,6 +1216,19 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   says `@CountsAsWrite(reason)`. `check-mcp-catalog.mjs` demands one of the
   two on every POST a reading tool calls, and refuses a read mark on a route
   a writing tool calls.
+- ADR-121 (on ADR-118): a granted subtree is read from the tree at every
+  write. A person at the browser grants pages and up to five roots on a work
+  item; under a root a proposing run may change text and create ordinary
+  pages (ten per run, reserved in `AiRun.autonomousPagesCreated`), never
+  move, rename or delete, and `loadAncestorChain` decides membership at each
+  call, never a stored id list. Foreign text stays foreign past its run
+  (`AiConversationMessage.untrustedOrigin`, `WorkItem.foreignOrigins`, the
+  service-token-only `x-exocortex-foreign-origins` header). A change names
+  the sources read before it (`source`, `afterSources` on `tool_call`, facts
+  only). A granted write after foreign text goes past a second reviewer, one
+  Jev call without tools; anything short of a clear yes is a submitted
+  proposal, never a direct write (`ai.autonomyReview`: `propose`, `review`,
+  `off`, a workspace only tightens).
   Full list: `docs/adr/`.
 
 ## How to extend the system

@@ -93,6 +93,18 @@ export function RunProvenance({
                 <span className="text-muted-foreground">
                   {t('after', { list: (entry.afterSources ?? []).join(', ') })}
                 </span>
+                {entry.review === undefined ? null : (
+                  <span
+                    className={
+                      entry.review.verdict === 'passed'
+                        ? 'text-muted-foreground'
+                        : 'text-foreground'
+                    }
+                    data-testid="run-provenance-review"
+                  >
+                    {t(`review.${entry.review.verdict}`)}
+                  </span>
+                )}
               </li>
             );
           })}

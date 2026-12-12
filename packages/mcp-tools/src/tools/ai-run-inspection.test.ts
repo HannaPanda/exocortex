@@ -188,6 +188,7 @@ describe('aiRunInspectTool (issue #145)', () => {
           repeated: false,
           pausedRun: false,
           afterSources: [1, 2],
+          review: { verdict: 'doubted', costMicroUsd: 4, changesetId: 'cs12345678' },
         },
       ],
     };
@@ -201,7 +202,10 @@ describe('aiRunInspectTool (issue #145)', () => {
     };
     const result = await aiRunInspectTool.run(client, { runId: 'run1234567' });
     expect(result.text).toContain('Quelle 2: Datei notiz.pdf, Seiten 2–3');
-    expect(result.text).toContain('→ Reiseplanung, 40 Zeichen, nach Quelle 1, 2');
+    expect(result.text).toContain(
+      '→ Reiseplanung, 40 Zeichen, nach Quelle 1, 2, zweite Prüfung: Zweifel, als Vorschlag ' +
+        'cs12345678 vorgelegt',
+    );
   });
 
   it('is offered to external agents only', () => {

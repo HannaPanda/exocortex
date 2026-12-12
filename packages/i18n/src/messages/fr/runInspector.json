@@ -106,6 +106,13 @@
     "toolPaused": "met l’exécution en pause",
     "toolSource": "Source {index}",
     "toolAfterSources": "après la source {list}",
+    "toolReview": {
+      "passed": "seconde vérification : écrit",
+      "doubted": "seconde vérification : doutes, soumis sous forme de suggestion",
+      "unavailable": "seconde vérification sans réponse, soumise sous forme de suggestion",
+      "limit": "limite de vérifications de l’exécution atteinte, soumise sous forme de suggestion",
+      "policy": "soumis sous forme de suggestion (paramètre)"
+    },
     "toolFailureCode": "Raison {code}",
     "toolStatus": {
       "succeeded": "réussi",
@@ -166,6 +173,13 @@
     "sourceNumber": "Source {index}",
     "readAt": "lue {time}",
     "after": "après la source {list}",
+    "review": {
+      "passed": "validé par la seconde vérification",
+      "doubted": "la seconde vérification a émis des doutes : en attente comme suggestion",
+      "unavailable": "la seconde vérification n’a pas répondu : en attente comme suggestion",
+      "limit": "l’exécution a utilisé toutes les vérifications : en attente comme suggestion",
+      "policy": "l’espace de travail soumet toujours ces modifications : en attente comme suggestion"
+    },
     "noChanges": "Après ces sources, l’exécution n’a rien modifié.",
     "unnamedFile": "Fichier (n’existe plus)",
     "filePage": "{name}, page {page}",

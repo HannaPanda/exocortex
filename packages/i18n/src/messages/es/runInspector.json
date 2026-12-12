@@ -106,6 +106,13 @@
     "toolPaused": "pausa la ejecución",
     "toolSource": "Fuente {index}",
     "toolAfterSources": "tras la fuente {list}",
+    "toolReview": {
+      "passed": "segunda revisión: escrito",
+      "doubted": "segunda revisión: dudas, presentado como sugerencia",
+      "unavailable": "segunda revisión sin respuesta, presentado como sugerencia",
+      "limit": "límite de revisiones de la ejecución alcanzado, presentado como sugerencia",
+      "policy": "presentado como sugerencia (configuración)"
+    },
     "toolFailureCode": "Motivo {code}",
     "toolStatus": {
       "succeeded": "completado con éxito",
@@ -166,6 +173,13 @@
     "sourceNumber": "Fuente {index}",
     "readAt": "leído a las {time}",
     "after": "tras la fuente {list}",
+    "review": {
+      "passed": "aprobado por la segunda revisión",
+      "doubted": "la segunda revisión tuvo dudas: pendiente como sugerencia",
+      "unavailable": "la segunda revisión no respondió: pendiente como sugerencia",
+      "limit": "la ejecución agotó todas las revisiones: pendiente como sugerencia",
+      "policy": "el espacio de trabajo siempre presenta estos cambios: pendiente como sugerencia"
+    },
     "noChanges": "La ejecución no cambió nada tras estas fuentes.",
     "unnamedFile": "Archivo (ya no existe)",
     "filePage": "{name}, página {page}",

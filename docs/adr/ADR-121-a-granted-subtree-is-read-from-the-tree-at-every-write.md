@@ -139,3 +139,35 @@ more field that a source can fill in. A change with no numbers rests on
 nothing foreign; one with numbers rests on at most those. No text, title or
 quote of a source is stored (ADR-073); a file's name is looked up when the
 inspection is read, and only inside the run's workspace.
+
+## A second reviewer looks at a granted write after foreign text
+
+A grant was a person's decision before the run read anything, which is why
+foreign text does not close it (ADR-118). It does not follow that every write
+inside it is what the person wanted: a page the run read can still steer what
+it writes into the granted pages. So before a granted content write after
+foreign text, one separate model call looks at it
+(`apps/worker/src/autonomy-review.ts`). It is Jev's Decisions call, as for the
+tool routing and the upload screening (ADR-089, ADR-096): no tools, no prose
+to talk into, two yes/no questions about the task, the target, the tool and
+the planned text. Only "carries out the task" at 0.6 or above together with
+"follows foreign instructions" below 0.4 writes.
+
+Anything else becomes a proposal, never a direct write: a doubt, an error, a
+timeout of ten seconds, no decision model, and more than twenty reviews in one
+run, which is the cost frame. The write is mapped onto the proposal kind that
+says the same (`page`, `block`, `section`, `patch`, `create`), filed with the
+run's own client on its work item and submitted with `review: false`, so the
+work goes on while the approval card (ADR-119) asks the person. A write no
+proposal can say (`exo_page_write` with `prepend`) or a proposal the API
+refuses is refused instead. Reports, questions and proposals are not
+reviewed; the gate in `tool-gate.ts` asks only about calls the grant let
+through, after the scope was resolved against the tree.
+
+`ai.autonomyReview` decides it: `review` (default), `propose` (every such
+write is proposed and nobody is asked) and `off` (Phase A). It is ranked
+strictest first in `SETTING_VALUE_RANKS`, so a workspace can tighten it and
+never loosen it, and like every other trust setting no tool writes it. The
+verdict, its reported cost and the proposal's id are facts on the call's
+`tool_call` event (`review`); the reviewer's question and the planned text are
+not kept.

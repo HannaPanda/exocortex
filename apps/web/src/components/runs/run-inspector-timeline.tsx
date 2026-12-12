@@ -102,6 +102,7 @@ function toolLine(
       ...(entry.afterSources === undefined
         ? []
         : [t('toolAfterSources', { list: entry.afterSources.join(', ') })]),
+      ...(entry.review === undefined ? [] : [t(`toolReview.${entry.review.verdict}`)]),
       ...(entry.failureCode === null || entry.failureCode === undefined
         ? []
         : [t('toolFailureCode', { code: entry.failureCode })]),

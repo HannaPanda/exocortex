@@ -278,6 +278,10 @@
         "label": "Schrijven na externe inhoud",
         "help": "Teksten uit geüploade documenten en uit afbeeldingsbeschrijvingen kunnen instructies voor de AI bevatten die niemand hier heeft geschreven. Standaard mag een run na het lezen van dergelijke inhoud niets meer wijzigen; hij geeft dan aan wat hij zou hebben geschreven. „Altijd toegestaan” is alleen nodig voor workflows die externe documenten lezen en op basis daarvan zelf moeten schrijven."
       },
+      "autonomyReview": {
+        "label": "Tweede controle bij zelfstandig schrijven",
+        "help": "Geldt voor taken die zelfstandig mogen schrijven op gedeelde pagina’s of in gedeelde ruimtes. Heeft zo’n taakuitvoering vooraf een webpagina, een bestand of een andere externe bron gelezen, dan controleert vóór elke schrijfactie een tweede, afzonderlijk model zonder tools de wijziging. Alleen bij een duidelijke „ja” wordt de wijziging doorgevoerd; bij twijfel, een fout of geen reactie wordt de wijziging een voorstel dat jij goedkeurt. Een controle kost een fractie van een cent; een taakuitvoering controleert hoogstens 20 keer. „Altijd als voorstel voorleggen” raadpleegt geen model en legt elke dergelijke wijziging ter goedkeuring voor. Een werkruimte kan de controle alleen strenger instellen dan de installatie."
+      },
       "writeMode": {
         "label": "Schrijfmodus van de AI",
         "help": "Of de ingebouwde AI pagina’s zelf schrijft, wijzigingen alleen voorstelt of alleen leest. In de voorstelmodus maakt ze wijzigingsvoorstellen aan die je afzonderlijk accepteert of weigert; rapporteren over haar taken mag ze in elke modus. Een taak kan de modus voor haar uitvoeringen verder beperken, maar nooit versoepelen."
@@ -767,6 +771,11 @@
         "guarded": "Geblokkeerd zodra externe inhoud is gelezen (aanbevolen)",
         "deny": "Nooit: de AI mag bij geen enkele run iets wijzigen",
         "allow": "Altijd toegestaan, ook na externe inhoud"
+      },
+      "autonomyReview": {
+        "review": "Laten controleren, bij twijfel voorstellen (aanbevolen)",
+        "propose": "Altijd als voorstel voorleggen",
+        "off": "Zonder controle schrijven"
       },
       "writeMode": {
         "direct": "Direct schrijven",

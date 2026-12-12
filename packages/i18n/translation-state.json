@@ -18432,6 +18432,10 @@
       "source": "a36dfe063b9bf7e9",
       "output": "4b78e871beb013d4"
     },
+    "features.selbststaendig-schreiben.details.p6": {
+      "source": "b26b8750d1d04fe2",
+      "output": "dea54149fd567a92"
+    },
     "features.selbststaendig-schreiben.summary": {
       "source": "4c5976fbd4c139f3",
       "output": "8de48153b3bccf4d"
@@ -21992,6 +21996,26 @@
       "source": "cb789b0ea985b71b",
       "output": "f88bb5a149db6a5f"
     },
+    "runInspector.provenance.review.doubted": {
+      "source": "b215fec5784f221c",
+      "output": "4c4c9e19167e2595"
+    },
+    "runInspector.provenance.review.limit": {
+      "source": "ee4c86d8caa70399",
+      "output": "1e136a76bb013af5"
+    },
+    "runInspector.provenance.review.passed": {
+      "source": "e0ce9cea29a1fcb7",
+      "output": "d076fb8c51ffe5bf"
+    },
+    "runInspector.provenance.review.policy": {
+      "source": "b93464ec42f67e60",
+      "output": "34dd09ab91eeff03"
+    },
+    "runInspector.provenance.review.unavailable": {
+      "source": "d5145a245e6ee45a",
+      "output": "9993d27bba1b3807"
+    },
     "runInspector.provenance.search": {
       "source": "fcc2bf2859e58fff",
       "output": "4249d7927e2c0b17"
@@ -22167,6 +22191,26 @@
     "runInspector.timeline.toolResult": {
       "source": "aeaaaace91b6b6a9",
       "output": "27eecfc00b9ea41f"
+    },
+    "runInspector.timeline.toolReview.doubted": {
+      "source": "b2754022898fa2b2",
+      "output": "af5a13c3f4069052"
+    },
+    "runInspector.timeline.toolReview.limit": {
+      "source": "8e25aee9fefaadfa",
+      "output": "36bfe1449930851d"
+    },
+    "runInspector.timeline.toolReview.passed": {
+      "source": "b99a8cbf144c004c",
+      "output": "341c312f63c21169"
+    },
+    "runInspector.timeline.toolReview.policy": {
+      "source": "86caa77e3650a4cb",
+      "output": "ea32f741857ded4b"
+    },
+    "runInspector.timeline.toolReview.unavailable": {
+      "source": "2fff33342277d37b",
+      "output": "3efa611b0b812616"
     },
     "runInspector.timeline.toolRouting": {
       "source": "8f5f0b42f6c6d10c",
@@ -24104,6 +24148,14 @@
       "source": "f5b2099953691f63",
       "output": "61cf35155d3edb91"
     },
+    "settings.keys.ai.autonomyReview.help": {
+      "source": "909e1395a8747fdf",
+      "output": "013bb8e8029f5911"
+    },
+    "settings.keys.ai.autonomyReview.label": {
+      "source": "c90e19e58536bc7e",
+      "output": "ca5fa9b2252146bb"
+    },
     "settings.keys.ai.budgetMicroUsdPerRun.help": {
       "source": "a68a5e867111b212",
       "output": "859e1640fa5e00ec"
@@ -25247,6 +25299,18 @@
     "settings.row.bytesInexact": {
       "source": "fc6e3c122b622059",
       "output": "6b9590a079c2ac44"
+    },
+    "settings.row.choices.autonomyReview.off": {
+      "source": "78fe5cea4f5c23a6",
+      "output": "310c9ba87c57612c"
+    },
+    "settings.row.choices.autonomyReview.propose": {
+      "source": "77d5ba2fae806508",
+      "output": "91c5d2c527c2ac18"
+    },
+    "settings.row.choices.autonomyReview.review": {
+      "source": "6f1bddc23f469fa6",
+      "output": "61112218c2ea1e88"
     },
     "settings.row.choices.pdfExtractor.docling": {
       "source": "263de4484a620cae",
@@ -50138,6 +50202,10 @@
       "source": "a36dfe063b9bf7e9",
       "output": "030e866a6bb2368f"
     },
+    "features.selbststaendig-schreiben.details.p6": {
+      "source": "b26b8750d1d04fe2",
+      "output": "c19967350d7adff1"
+    },
     "features.selbststaendig-schreiben.summary": {
       "source": "4c5976fbd4c139f3",
       "output": "7ba240a2fb3d52e2"
@@ -53698,6 +53766,26 @@
       "source": "cb789b0ea985b71b",
       "output": "09d14a37350a161e"
     },
+    "runInspector.provenance.review.doubted": {
+      "source": "b215fec5784f221c",
+      "output": "738277f8e5e66b7c"
+    },
+    "runInspector.provenance.review.limit": {
+      "source": "ee4c86d8caa70399",
+      "output": "f41c946c1d39df5f"
+    },
+    "runInspector.provenance.review.passed": {
+      "source": "e0ce9cea29a1fcb7",
+      "output": "900e5b8a8b571e5a"
+    },
+    "runInspector.provenance.review.policy": {
+      "source": "b93464ec42f67e60",
+      "output": "9b6278ccd55ad193"
+    },
+    "runInspector.provenance.review.unavailable": {
+      "source": "d5145a245e6ee45a",
+      "output": "72a981e045433a38"
+    },
     "runInspector.provenance.search": {
       "source": "fcc2bf2859e58fff",
       "output": "7e9eeeabbfee331f"
@@ -53873,6 +53961,26 @@
     "runInspector.timeline.toolResult": {
       "source": "aeaaaace91b6b6a9",
       "output": "8ba3e6f413c42552"
+    },
+    "runInspector.timeline.toolReview.doubted": {
+      "source": "b2754022898fa2b2",
+      "output": "dfe929756b713047"
+    },
+    "runInspector.timeline.toolReview.limit": {
+      "source": "8e25aee9fefaadfa",
+      "output": "114ed91717cc3fd5"
+    },
+    "runInspector.timeline.toolReview.passed": {
+      "source": "b99a8cbf144c004c",
+      "output": "780630d5cacd0b73"
+    },
+    "runInspector.timeline.toolReview.policy": {
+      "source": "86caa77e3650a4cb",
+      "output": "527a412c2d33d813"
+    },
+    "runInspector.timeline.toolReview.unavailable": {
+      "source": "2fff33342277d37b",
+      "output": "49bdc8eed6921acc"
     },
     "runInspector.timeline.toolRouting": {
       "source": "8f5f0b42f6c6d10c",
@@ -55810,6 +55918,14 @@
       "source": "f5b2099953691f63",
       "output": "56dd0a1b34b5ac7b"
     },
+    "settings.keys.ai.autonomyReview.help": {
+      "source": "909e1395a8747fdf",
+      "output": "f82a78b3463eaa32"
+    },
+    "settings.keys.ai.autonomyReview.label": {
+      "source": "c90e19e58536bc7e",
+      "output": "a5f51fb71fb79688"
+    },
     "settings.keys.ai.budgetMicroUsdPerRun.help": {
       "source": "a68a5e867111b212",
       "output": "d7f884ff6a4bb15a"
@@ -56953,6 +57069,18 @@
     "settings.row.bytesInexact": {
       "source": "fc6e3c122b622059",
       "output": "284b07bdb960043a"
+    },
+    "settings.row.choices.autonomyReview.off": {
+      "source": "78fe5cea4f5c23a6",
+      "output": "48b67b3a9665b369"
+    },
+    "settings.row.choices.autonomyReview.propose": {
+      "source": "77d5ba2fae806508",
+      "output": "b0f8876e3f80d075"
+    },
+    "settings.row.choices.autonomyReview.review": {
+      "source": "6f1bddc23f469fa6",
+      "output": "0a896e06463bb6bd"
     },
     "settings.row.choices.pdfExtractor.docling": {
       "source": "263de4484a620cae",
@@ -81844,6 +81972,10 @@
       "source": "a36dfe063b9bf7e9",
       "output": "1478b8b18dfc4164"
     },
+    "features.selbststaendig-schreiben.details.p6": {
+      "source": "b26b8750d1d04fe2",
+      "output": "196608b27b99849b"
+    },
     "features.selbststaendig-schreiben.summary": {
       "source": "4c5976fbd4c139f3",
       "output": "4180b519785c6439"
@@ -85404,6 +85536,26 @@
       "source": "cb789b0ea985b71b",
       "output": "dda5943ab349f07c"
     },
+    "runInspector.provenance.review.doubted": {
+      "source": "b215fec5784f221c",
+      "output": "a738abe0c97ba9a6"
+    },
+    "runInspector.provenance.review.limit": {
+      "source": "ee4c86d8caa70399",
+      "output": "644b21238761578e"
+    },
+    "runInspector.provenance.review.passed": {
+      "source": "e0ce9cea29a1fcb7",
+      "output": "2919b66ce01d2b40"
+    },
+    "runInspector.provenance.review.policy": {
+      "source": "b93464ec42f67e60",
+      "output": "4a17e8042b80e97b"
+    },
+    "runInspector.provenance.review.unavailable": {
+      "source": "d5145a245e6ee45a",
+      "output": "00b9f058c64f1a81"
+    },
     "runInspector.provenance.search": {
       "source": "fcc2bf2859e58fff",
       "output": "5672292f9c449bbc"
@@ -85579,6 +85731,26 @@
     "runInspector.timeline.toolResult": {
       "source": "aeaaaace91b6b6a9",
       "output": "f3dc3b9775077ed7"
+    },
+    "runInspector.timeline.toolReview.doubted": {
+      "source": "b2754022898fa2b2",
+      "output": "311600ec43edb0bf"
+    },
+    "runInspector.timeline.toolReview.limit": {
+      "source": "8e25aee9fefaadfa",
+      "output": "31b8a8bf16ce46de"
+    },
+    "runInspector.timeline.toolReview.passed": {
+      "source": "b99a8cbf144c004c",
+      "output": "2abb655b59dc8a1a"
+    },
+    "runInspector.timeline.toolReview.policy": {
+      "source": "86caa77e3650a4cb",
+      "output": "7b8b927d1e14f128"
+    },
+    "runInspector.timeline.toolReview.unavailable": {
+      "source": "2fff33342277d37b",
+      "output": "b6c7099c6e968dcd"
     },
     "runInspector.timeline.toolRouting": {
       "source": "8f5f0b42f6c6d10c",
@@ -87516,6 +87688,14 @@
       "source": "f5b2099953691f63",
       "output": "46d2e507c19d9bef"
     },
+    "settings.keys.ai.autonomyReview.help": {
+      "source": "909e1395a8747fdf",
+      "output": "bbe63fbceda92622"
+    },
+    "settings.keys.ai.autonomyReview.label": {
+      "source": "c90e19e58536bc7e",
+      "output": "7fe912aa8d324ccf"
+    },
     "settings.keys.ai.budgetMicroUsdPerRun.help": {
       "source": "a68a5e867111b212",
       "output": "dd8b94677ca16b58"
@@ -88659,6 +88839,18 @@
     "settings.row.bytesInexact": {
       "source": "fc6e3c122b622059",
       "output": "58ccd6c55bc6a00e"
+    },
+    "settings.row.choices.autonomyReview.off": {
+      "source": "78fe5cea4f5c23a6",
+      "output": "c28f36132d7366b3"
+    },
+    "settings.row.choices.autonomyReview.propose": {
+      "source": "77d5ba2fae806508",
+      "output": "2386e1326a9480fd"
+    },
+    "settings.row.choices.autonomyReview.review": {
+      "source": "6f1bddc23f469fa6",
+      "output": "c47b92904fd9867b"
     },
     "settings.row.choices.pdfExtractor.docling": {
       "source": "263de4484a620cae",
@@ -113550,6 +113742,10 @@
       "source": "a36dfe063b9bf7e9",
       "output": "40a8387783927f65"
     },
+    "features.selbststaendig-schreiben.details.p6": {
+      "source": "b26b8750d1d04fe2",
+      "output": "07631d260bec5194"
+    },
     "features.selbststaendig-schreiben.summary": {
       "source": "4c5976fbd4c139f3",
       "output": "d048bc319b661f26"
@@ -117110,6 +117306,26 @@
       "source": "cb789b0ea985b71b",
       "output": "0eaf48f11a8468ea"
     },
+    "runInspector.provenance.review.doubted": {
+      "source": "b215fec5784f221c",
+      "output": "23133ba76ed218b1"
+    },
+    "runInspector.provenance.review.limit": {
+      "source": "ee4c86d8caa70399",
+      "output": "32ffb1a02dd3c616"
+    },
+    "runInspector.provenance.review.passed": {
+      "source": "e0ce9cea29a1fcb7",
+      "output": "7a68600aa8321de2"
+    },
+    "runInspector.provenance.review.policy": {
+      "source": "b93464ec42f67e60",
+      "output": "1827ccbb49ca5bfd"
+    },
+    "runInspector.provenance.review.unavailable": {
+      "source": "d5145a245e6ee45a",
+      "output": "6cd448f396272842"
+    },
     "runInspector.provenance.search": {
       "source": "fcc2bf2859e58fff",
       "output": "084d029c7b61d7e3"
@@ -117285,6 +117501,26 @@
     "runInspector.timeline.toolResult": {
       "source": "aeaaaace91b6b6a9",
       "output": "27493833f4a334f3"
+    },
+    "runInspector.timeline.toolReview.doubted": {
+      "source": "b2754022898fa2b2",
+      "output": "dc01703e8a219cfd"
+    },
+    "runInspector.timeline.toolReview.limit": {
+      "source": "8e25aee9fefaadfa",
+      "output": "e3ae212902b286fa"
+    },
+    "runInspector.timeline.toolReview.passed": {
+      "source": "b99a8cbf144c004c",
+      "output": "01fe775466e2360b"
+    },
+    "runInspector.timeline.toolReview.policy": {
+      "source": "86caa77e3650a4cb",
+      "output": "22035fffc11a4509"
+    },
+    "runInspector.timeline.toolReview.unavailable": {
+      "source": "2fff33342277d37b",
+      "output": "1d1f39c070658662"
     },
     "runInspector.timeline.toolRouting": {
       "source": "8f5f0b42f6c6d10c",
@@ -119222,6 +119458,14 @@
       "source": "f5b2099953691f63",
       "output": "149ffebb308ace4f"
     },
+    "settings.keys.ai.autonomyReview.help": {
+      "source": "909e1395a8747fdf",
+      "output": "370d8353ef354f31"
+    },
+    "settings.keys.ai.autonomyReview.label": {
+      "source": "c90e19e58536bc7e",
+      "output": "371b8e34aecab514"
+    },
     "settings.keys.ai.budgetMicroUsdPerRun.help": {
       "source": "a68a5e867111b212",
       "output": "c75eea90b8507858"
@@ -120365,6 +120609,18 @@
     "settings.row.bytesInexact": {
       "source": "fc6e3c122b622059",
       "output": "26b0911eedfcffc9"
+    },
+    "settings.row.choices.autonomyReview.off": {
+      "source": "78fe5cea4f5c23a6",
+      "output": "fe557539f0dd0d89"
+    },
+    "settings.row.choices.autonomyReview.propose": {
+      "source": "77d5ba2fae806508",
+      "output": "82c13df4d943a087"
+    },
+    "settings.row.choices.autonomyReview.review": {
+      "source": "6f1bddc23f469fa6",
+      "output": "f2c30414dfbe9f92"
     },
     "settings.row.choices.pdfExtractor.docling": {
       "source": "263de4484a620cae",
@@ -145256,6 +145512,10 @@
       "source": "a36dfe063b9bf7e9",
       "output": "fbbe85a60ba8b598"
     },
+    "features.selbststaendig-schreiben.details.p6": {
+      "source": "b26b8750d1d04fe2",
+      "output": "ac32f0eced48e20c"
+    },
     "features.selbststaendig-schreiben.summary": {
       "source": "4c5976fbd4c139f3",
       "output": "9ac2db35a7fcf069"
@@ -148816,6 +149076,26 @@
       "source": "cb789b0ea985b71b",
       "output": "0056b312bfa81ed3"
     },
+    "runInspector.provenance.review.doubted": {
+      "source": "b215fec5784f221c",
+      "output": "7cb49a812e806d25"
+    },
+    "runInspector.provenance.review.limit": {
+      "source": "ee4c86d8caa70399",
+      "output": "39158ba255c89604"
+    },
+    "runInspector.provenance.review.passed": {
+      "source": "e0ce9cea29a1fcb7",
+      "output": "a2c7bc3de1959670"
+    },
+    "runInspector.provenance.review.policy": {
+      "source": "b93464ec42f67e60",
+      "output": "071bad7dc62f6a4a"
+    },
+    "runInspector.provenance.review.unavailable": {
+      "source": "d5145a245e6ee45a",
+      "output": "311e3ad95f9d5735"
+    },
     "runInspector.provenance.search": {
       "source": "fcc2bf2859e58fff",
       "output": "283ec26a90731ba7"
@@ -148991,6 +149271,26 @@
     "runInspector.timeline.toolResult": {
       "source": "aeaaaace91b6b6a9",
       "output": "95aaf3552fc7b855"
+    },
+    "runInspector.timeline.toolReview.doubted": {
+      "source": "b2754022898fa2b2",
+      "output": "c14dde372b49bf21"
+    },
+    "runInspector.timeline.toolReview.limit": {
+      "source": "8e25aee9fefaadfa",
+      "output": "13cf64fd82d8e535"
+    },
+    "runInspector.timeline.toolReview.passed": {
+      "source": "b99a8cbf144c004c",
+      "output": "6f9023309b0c2027"
+    },
+    "runInspector.timeline.toolReview.policy": {
+      "source": "86caa77e3650a4cb",
+      "output": "0eaff1c88cbf2a68"
+    },
+    "runInspector.timeline.toolReview.unavailable": {
+      "source": "2fff33342277d37b",
+      "output": "c57738a32f8b20f6"
     },
     "runInspector.timeline.toolRouting": {
       "source": "8f5f0b42f6c6d10c",
@@ -150928,6 +151228,14 @@
       "source": "f5b2099953691f63",
       "output": "4d76b41287bb1a85"
     },
+    "settings.keys.ai.autonomyReview.help": {
+      "source": "909e1395a8747fdf",
+      "output": "d3132bf9588297d6"
+    },
+    "settings.keys.ai.autonomyReview.label": {
+      "source": "c90e19e58536bc7e",
+      "output": "4bdcf72c2818964e"
+    },
     "settings.keys.ai.budgetMicroUsdPerRun.help": {
       "source": "a68a5e867111b212",
       "output": "4fa5104e5711e50b"
@@ -152071,6 +152379,18 @@
     "settings.row.bytesInexact": {
       "source": "fc6e3c122b622059",
       "output": "60e081cc06dac958"
+    },
+    "settings.row.choices.autonomyReview.off": {
+      "source": "78fe5cea4f5c23a6",
+      "output": "2e2775c65ff19a0b"
+    },
+    "settings.row.choices.autonomyReview.propose": {
+      "source": "77d5ba2fae806508",
+      "output": "cf7c94f678d6ca49"
+    },
+    "settings.row.choices.autonomyReview.review": {
+      "source": "6f1bddc23f469fa6",
+      "output": "184c1e11977b489f"
     },
     "settings.row.choices.pdfExtractor.docling": {
       "source": "263de4484a620cae",
@@ -176962,6 +177282,10 @@
       "source": "a36dfe063b9bf7e9",
       "output": "75e2a4b5e4732648"
     },
+    "features.selbststaendig-schreiben.details.p6": {
+      "source": "b26b8750d1d04fe2",
+      "output": "69c9d19ae81dcd86"
+    },
     "features.selbststaendig-schreiben.summary": {
       "source": "4c5976fbd4c139f3",
       "output": "1049c68a99d14cfc"
@@ -180522,6 +180846,26 @@
       "source": "cb789b0ea985b71b",
       "output": "ea613c799d6d9298"
     },
+    "runInspector.provenance.review.doubted": {
+      "source": "b215fec5784f221c",
+      "output": "441226bea258abdd"
+    },
+    "runInspector.provenance.review.limit": {
+      "source": "ee4c86d8caa70399",
+      "output": "de8d521805cbfee1"
+    },
+    "runInspector.provenance.review.passed": {
+      "source": "e0ce9cea29a1fcb7",
+      "output": "dfe7412c452fab4a"
+    },
+    "runInspector.provenance.review.policy": {
+      "source": "b93464ec42f67e60",
+      "output": "83c0b74c8cd6572e"
+    },
+    "runInspector.provenance.review.unavailable": {
+      "source": "d5145a245e6ee45a",
+      "output": "a70a5e810377a8de"
+    },
     "runInspector.provenance.search": {
       "source": "fcc2bf2859e58fff",
       "output": "80be541a93cd589e"
@@ -180697,6 +181041,26 @@
     "runInspector.timeline.toolResult": {
       "source": "aeaaaace91b6b6a9",
       "output": "aaa8149ccfaf3e79"
+    },
+    "runInspector.timeline.toolReview.doubted": {
+      "source": "b2754022898fa2b2",
+      "output": "81f234f6610f2425"
+    },
+    "runInspector.timeline.toolReview.limit": {
+      "source": "8e25aee9fefaadfa",
+      "output": "f50040f26583899a"
+    },
+    "runInspector.timeline.toolReview.passed": {
+      "source": "b99a8cbf144c004c",
+      "output": "b0f6d82cdd13ef72"
+    },
+    "runInspector.timeline.toolReview.policy": {
+      "source": "86caa77e3650a4cb",
+      "output": "d4a5127c30d3ca58"
+    },
+    "runInspector.timeline.toolReview.unavailable": {
+      "source": "2fff33342277d37b",
+      "output": "c8af6f69bf6eaf94"
     },
     "runInspector.timeline.toolRouting": {
       "source": "8f5f0b42f6c6d10c",
@@ -182634,6 +182998,14 @@
       "source": "f5b2099953691f63",
       "output": "7a617c3b097cdaee"
     },
+    "settings.keys.ai.autonomyReview.help": {
+      "source": "909e1395a8747fdf",
+      "output": "283e70fee304e914"
+    },
+    "settings.keys.ai.autonomyReview.label": {
+      "source": "c90e19e58536bc7e",
+      "output": "ce847aec64d336e1"
+    },
     "settings.keys.ai.budgetMicroUsdPerRun.help": {
       "source": "a68a5e867111b212",
       "output": "5a8aae91b5789c7f"
@@ -183777,6 +184149,18 @@
     "settings.row.bytesInexact": {
       "source": "fc6e3c122b622059",
       "output": "848dde15b03e30fd"
+    },
+    "settings.row.choices.autonomyReview.off": {
+      "source": "78fe5cea4f5c23a6",
+      "output": "330dbbe66cefb230"
+    },
+    "settings.row.choices.autonomyReview.propose": {
+      "source": "77d5ba2fae806508",
+      "output": "416a2ffd15ca2c31"
+    },
+    "settings.row.choices.autonomyReview.review": {
+      "source": "6f1bddc23f469fa6",
+      "output": "2dc256c009174cde"
     },
     "settings.row.choices.pdfExtractor.docling": {
       "source": "263de4484a620cae",
@@ -208668,6 +209052,10 @@
       "source": "a36dfe063b9bf7e9",
       "output": "77bd42066775fa04"
     },
+    "features.selbststaendig-schreiben.details.p6": {
+      "source": "b26b8750d1d04fe2",
+      "output": "0015f30717fe122c"
+    },
     "features.selbststaendig-schreiben.summary": {
       "source": "4c5976fbd4c139f3",
       "output": "8954a03b81ad302d"
@@ -212228,6 +212616,26 @@
       "source": "cb789b0ea985b71b",
       "output": "8854ea9f3425c41c"
     },
+    "runInspector.provenance.review.doubted": {
+      "source": "b215fec5784f221c",
+      "output": "f9b795c80e267f84"
+    },
+    "runInspector.provenance.review.limit": {
+      "source": "ee4c86d8caa70399",
+      "output": "6d183459e9a16a83"
+    },
+    "runInspector.provenance.review.passed": {
+      "source": "e0ce9cea29a1fcb7",
+      "output": "d38e04b21eb6144c"
+    },
+    "runInspector.provenance.review.policy": {
+      "source": "b93464ec42f67e60",
+      "output": "4bff81801c513e66"
+    },
+    "runInspector.provenance.review.unavailable": {
+      "source": "d5145a245e6ee45a",
+      "output": "ee9c4363e96384f8"
+    },
     "runInspector.provenance.search": {
       "source": "fcc2bf2859e58fff",
       "output": "225e684bffa13ee3"
@@ -212403,6 +212811,26 @@
     "runInspector.timeline.toolResult": {
       "source": "aeaaaace91b6b6a9",
       "output": "8ba3e6f413c42552"
+    },
+    "runInspector.timeline.toolReview.doubted": {
+      "source": "b2754022898fa2b2",
+      "output": "9ceb380c3daa4b65"
+    },
+    "runInspector.timeline.toolReview.limit": {
+      "source": "8e25aee9fefaadfa",
+      "output": "b18dd024c4b38cfd"
+    },
+    "runInspector.timeline.toolReview.passed": {
+      "source": "b99a8cbf144c004c",
+      "output": "059ef7f50d3a3fae"
+    },
+    "runInspector.timeline.toolReview.policy": {
+      "source": "86caa77e3650a4cb",
+      "output": "fe36aed6031f01f6"
+    },
+    "runInspector.timeline.toolReview.unavailable": {
+      "source": "2fff33342277d37b",
+      "output": "06d8d7586b143ed2"
     },
     "runInspector.timeline.toolRouting": {
       "source": "8f5f0b42f6c6d10c",
@@ -214340,6 +214768,14 @@
       "source": "f5b2099953691f63",
       "output": "986a247fc8976e24"
     },
+    "settings.keys.ai.autonomyReview.help": {
+      "source": "909e1395a8747fdf",
+      "output": "cbf3790bd6823c42"
+    },
+    "settings.keys.ai.autonomyReview.label": {
+      "source": "c90e19e58536bc7e",
+      "output": "c07a7ba4c979a3ce"
+    },
     "settings.keys.ai.budgetMicroUsdPerRun.help": {
       "source": "a68a5e867111b212",
       "output": "fcc63dd19c3fdec8"
@@ -215483,6 +215919,18 @@
     "settings.row.bytesInexact": {
       "source": "fc6e3c122b622059",
       "output": "dffd677a0daceb44"
+    },
+    "settings.row.choices.autonomyReview.off": {
+      "source": "78fe5cea4f5c23a6",
+      "output": "a796f0464381c0f7"
+    },
+    "settings.row.choices.autonomyReview.propose": {
+      "source": "77d5ba2fae806508",
+      "output": "a563706731eb2baa"
+    },
+    "settings.row.choices.autonomyReview.review": {
+      "source": "6f1bddc23f469fa6",
+      "output": "eb342e62e4ceb7b6"
     },
     "settings.row.choices.pdfExtractor.docling": {
       "source": "263de4484a620cae",

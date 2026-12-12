@@ -278,6 +278,10 @@
         "label": "Scrittura dopo contenuti esterni",
         "help": "I testi provenienti da documenti caricati e dalle descrizioni di immagini possono contenere istruzioni per l’IA che nessuno ha scritto qui. Per impostazione predefinita, dopo aver letto tali contenuti un’esecuzione non può più modificare nulla; indicherà invece cosa avrebbe scritto. «Sempre consentito» serve solo per flussi di lavoro che devono leggere documenti esterni e scrivere direttamente a partire da essi."
       },
+      "autonomyReview": {
+        "label": "Seconda revisione per la scrittura autonoma",
+        "help": "Si applica alle attività autorizzate a scrivere autonomamente in pagine o aree condivise. Se una di queste esecuzioni ha letto in precedenza una pagina web, un file o un’altra fonte esterna, prima di ogni scrittura un secondo modello separato e privo di strumenti esamina la modifica. La scrittura avviene solo in caso di approvazione netta; in caso di dubbio, errore o mancata risposta, la modifica diventa una proposta da approvare manualmente. Ogni verifica costa una frazione di centesimo e un’esecuzione effettua al massimo 20 verifiche. «Proponi sempre» non interpella alcun modello e sottopone ogni modifica come proposta. Un’area di lavoro può solo rendere la verifica più restrittiva rispetto all’installazione."
+      },
       "writeMode": {
         "label": "Modalità di scrittura dell’IA",
         "help": "Stabilisce se l’IA integrata scrive direttamente le pagine, si limita a proporre modifiche o legge soltanto. Nella modalità di proposta crea suggerimenti di modifica che puoi accettare o rifiutare singolarmente; può comunque riferire sulle proprie attività in qualsiasi modalità. Un’attività può restringere ulteriormente la modalità per le sue esecuzioni, ma mai allentarla."
@@ -767,6 +771,11 @@
         "guarded": "Bloccato non appena vengono letti contenuti esterni (consigliato)",
         "deny": "Mai: l’IA non può apportare modifiche in nessuna esecuzione",
         "allow": "Sempre consentito, anche dopo contenuti esterni"
+      },
+      "autonomyReview": {
+        "review": "Fai verificare, proponi in caso di dubbio (consigliato)",
+        "propose": "Presenta sempre come proposta",
+        "off": "Scrivi senza verifica"
       },
       "writeMode": {
         "direct": "Scrittura diretta",

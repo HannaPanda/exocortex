@@ -106,6 +106,13 @@
     "toolPaused": "mette in pausa l’esecuzione",
     "toolSource": "Fonte {index}",
     "toolAfterSources": "dopo la fonte {list}",
+    "toolReview": {
+      "passed": "seconda revisione: applicato",
+      "doubted": "seconda revisione: dubbi, presentato come proposta",
+      "unavailable": "seconda revisione senza risposta, presentato come proposta",
+      "limit": "limite di revisioni del ciclo raggiunto, presentato come proposta",
+      "policy": "presentato come proposta (impostazione)"
+    },
     "toolFailureCode": "Motivo {code}",
     "toolStatus": {
       "succeeded": "riuscito",
@@ -166,6 +173,13 @@
     "sourceNumber": "Fonte {index}",
     "readAt": "letta {time}",
     "after": "dopo la fonte {list}",
+    "review": {
+      "passed": "approvato dalla seconda revisione",
+      "doubted": "la seconda revisione aveva dubbi: disponibile come proposta",
+      "unavailable": "la seconda revisione non ha risposto: disponibile come proposta",
+      "limit": "il ciclo aveva esaurito tutte le revisioni: disponibile come proposta",
+      "policy": "l’area di lavoro sottopone sempre queste modifiche: disponibile come proposta"
+    },
     "noChanges": "Dopo queste fonti la sessione non ha modificato nulla.",
     "unnamedFile": "File (non più presente)",
     "filePage": "{name}, pagina {page}",

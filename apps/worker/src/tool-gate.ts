@@ -1,14 +1,17 @@
 import {
   type AiMutationPolicy,
+  type AiRunAutonomyReview,
   type AiWriteMode,
   decideMutation,
+  grantsAnything,
   MAX_AUTONOMOUS_NEW_PAGES_PER_RUN,
   type MutationScope,
   type UntrustedOrigin,
 } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
-import { type AnyToolDefinition } from '@exocortex/mcp-tools';
+import { type AnyToolDefinition, type ExocortexApiClient } from '@exocortex/mcp-tools';
 
+import { type AutonomyReviewer, type ReviewDiversion } from './autonomy-review';
 import { type AncestorChain, mutationScopeFor, type RunGrant } from './tool-scope';
 
 /**
@@ -28,9 +31,14 @@ export interface GateRefusal {
   failureCode: string;
 }
 
+/** A granted write the second reviewer did not let through (issue #397). */
+export type GateDiversion = ReviewDiversion;
+
 /** What the gate let through, and what it needs to hear once the call is done. */
 export interface GatePass {
   scope: MutationScope | undefined;
+  /** The second reviewer's verdict, when one was asked and said yes. */
+  review?: AiRunAutonomyReview;
 }
 
 export interface ToolGate {
@@ -45,7 +53,9 @@ export interface ToolGate {
     argumentsJson: string;
     untrustedOrigins: readonly UntrustedOrigin[];
     correlationId: string;
-  }): Promise<GateRefusal | GatePass>;
+    /** The run's own client, for the proposal a doubted write becomes. */
+    client: () => ExocortexApiClient;
+  }): Promise<GateRefusal | GateDiversion | GatePass>;
   /** Books a finished call: a page created in a granted subtree counts against the run. */
   settle(pass: GatePass, isError: boolean): void;
 }
@@ -58,6 +68,11 @@ export interface ToolGateInput {
   autonomousSubtreeIds?: readonly string[];
   ancestorChain?: AncestorChain;
   webFetchesPerRun: number;
+  /**
+   * The second reviewer of a granted write after foreign text (issue #397);
+   * null or absent when `ai.autonomyReview` is `off` or the run holds no grant.
+   */
+  reviewer?: AutonomyReviewer | null;
   logger: Logger;
 }
 
@@ -78,7 +93,7 @@ export function createToolGate(input: ToolGateInput): ToolGate {
   let webFetches = 0;
 
   return {
-    async check({ tool, argumentsJson, untrustedOrigins, correlationId }) {
+    async check({ tool, argumentsJson, untrustedOrigins, correlationId, client }) {
       const scope = await mutationScopeFor({
         grant,
         tool,
@@ -125,10 +140,52 @@ export function createToolGate(input: ToolGateInput): ToolGate {
         }
         webFetches += 1;
       }
+      if (input.reviewer && needsReview(tool, scope, untrustedOrigins)) {
+        const outcome = await input.reviewer.review({
+          toolName: tool.name,
+          args: argumentsOf(argumentsJson),
+          untrustedOrigins,
+          client: client(),
+          correlationId,
+        });
+        if (!outcome.proceed) return outcome.diversion;
+        return { scope, review: outcome.review };
+      }
       return { scope };
     },
     settle(pass, isError) {
       if (pass.scope?.creates === true && !isError) pagesCreated += 1;
     },
   };
+}
+
+/**
+ * Whether a call that passed is a granted write after foreign text: the one
+ * write foreign text does not close (ADR-118), and so the one the second
+ * reviewer looks at (issue #397). A report, a proposal or a question is not.
+ */
+export function needsReview(
+  tool: AnyToolDefinition,
+  scope: MutationScope | undefined,
+  untrustedOrigins: readonly UntrustedOrigin[],
+): boolean {
+  return (
+    tool.mutating &&
+    (tool.writeClass ?? 'content') === 'content' &&
+    scope !== undefined &&
+    scope.toolEligible &&
+    grantsAnything(scope) &&
+    untrustedOrigins.length > 0
+  );
+}
+
+function argumentsOf(argumentsJson: string): Record<string, unknown> {
+  try {
+    const parsed: unknown = JSON.parse(argumentsJson);
+    return typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : {};
+  } catch {
+    return {};
+  }
 }

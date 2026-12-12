@@ -65,6 +65,7 @@ import { countUnitOfSettingKey } from '@/lib/setting-units';
 const SETTING_CHOICES = {
   'ai.pdfExtractor': ['docling', 'openrouter'],
   'ai.untrustedContentPolicy': ['guarded', 'deny', 'allow'],
+  'ai.autonomyReview': ['review', 'propose', 'off'],
   'ai.writeMode': ['direct', 'propose', 'read_only'],
 } as const satisfies Partial<Record<SettingKey, readonly string[]>>;
 
@@ -90,6 +91,12 @@ function useSettingChoices(): (
       }
       if (key === 'ai.writeMode') {
         return SETTING_CHOICES[key].map((value) => ({ value, label: t(`writeMode.${value}`) }));
+      }
+      if (key === 'ai.autonomyReview') {
+        return SETTING_CHOICES[key].map((value) => ({
+          value,
+          label: t(`autonomyReview.${value}`),
+        }));
       }
       return SETTING_CHOICES[key].map((value) => ({
         value,

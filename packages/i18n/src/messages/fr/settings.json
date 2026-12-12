@@ -278,6 +278,10 @@
         "label": "Écriture après des contenus externes",
         "help": "Les textes issus de documents importés et de descriptions d’images peuvent contenir des instructions destinées à l’IA que personne ici n’a rédigées. Par défaut, une exécution ne peut plus rien modifier après avoir lu de tels contenus ; elle indique alors ce qu’elle aurait écrit. L’option « Toujours autorisée » n’est nécessaire que pour les processus qui doivent lire des documents externes et écrire eux-mêmes à partir de ceux-ci."
       },
+      "autonomyReview": {
+        "label": "Seconde vérification lors de l’écriture autonome",
+        "help": "S’applique aux tâches autorisées à écrire d’elles-mêmes dans des pages ou des zones partagées. Si une telle exécution a préalablement lu une page web, un fichier ou une autre source externe, un second modèle distinct sans outils examine la modification avant chaque écriture. L’écriture n’a lieu qu’en cas de oui catégorique ; en cas de doute, d’erreur ou d’absence de réponse, la modification devient une proposition que tu dois valider. Une vérification coûte une fraction de centime, et une exécution ne vérifie pas plus de 20 fois. « Toujours proposer » ne consulte aucun modèle et soumet chaque modification de ce type. Un espace de travail ne peut rendre la vérification que plus stricte que celle de l’installation."
+      },
       "writeMode": {
         "label": "Mode d’écriture de l’IA",
         "help": "Détermine si l’IA intégrée modifie directement les pages, propose seulement des modifications ou a un accès en lecture seule. En mode suggestion, elle crée des propositions de modification que tu acceptes ou refuses une par une ; elle peut rendre compte de ses tâches dans tous les modes. Une tâche peut restreindre davantage ce mode pour ses exécutions, mais jamais l’assouplir."
@@ -767,6 +771,11 @@
         "guarded": "Bloqué dès que du contenu externe est lu (recommandé)",
         "deny": "Jamais : l’IA ne peut rien modifier, quelle que soit l’exécution",
         "allow": "Toujours autorisé, même après la lecture de contenu externe"
+      },
+      "autonomyReview": {
+        "review": "Faire vérifier, proposer en cas de doute (recommandé)",
+        "propose": "Toujours soumettre comme proposition",
+        "off": "Écrire sans vérification"
       },
       "writeMode": {
         "direct": "Écriture directe",

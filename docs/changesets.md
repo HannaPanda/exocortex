@@ -104,3 +104,10 @@ text. A granted subtree (issue #397, ADR-121) adds the text of every page
 under its root and new ordinary pages there; moving a page in or out stays a
 proposal. Every other change of such a run is a changeset as described above;
 see `docs/work-items.md`.
+
+After foreign text a granted write passes the second reviewer first
+(`ai.autonomyReview`, ADR-121). When the reviewer is not sure, does not answer
+or the workspace says `propose`, the worker files the write as a changeset of
+the matching kind on the run's work item and submits it with `review: false`:
+the approval card asks the person, the run carries on, and the `tool_call`
+event names the proposal in `review.changesetId`.

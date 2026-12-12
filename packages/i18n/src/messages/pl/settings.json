@@ -278,6 +278,10 @@
         "label": "Zapis po treściach zewnętrznych",
         "help": "Teksty z przesłanych dokumentów i opisów obrazów mogą zawierać instrukcje dla AI, których nikt tutaj nie napisał. Domyślnie uruchomienie po przeczytaniu takich treści nie może już niczego zmieniać; podaje wtedy, co by zapisało. Opcja „Zawsze dozwolone” jest potrzebna tylko w przypadku procesów, które mają czytać zewnętrzne dokumenty i samodzielnie na ich podstawie zapisywać."
       },
+      "autonomyReview": {
+        "label": "Druga weryfikacja przy samodzielnym pisaniu",
+        "help": "Dotyczy zadań, które mogą samodzielnie pisać na udostępnionych stronach lub w obszarach. Jeśli taki proces odczytał wcześniej stronę internetową, plik lub inne zewnętrzne źródło, przed każdym zapisem drugi, niezależny model bez narzędzi ocenia zmianę. Zapis następuje tylko przy jednoznacznej akceptacji; w razie wątpliwości, błędu lub braku odpowiedzi zmiana staje się propozycją do twojego zatwierdzenia. Jedna weryfikacja kosztuje ułamek centa, a proces wykonuje weryfikację co najwyżej 20 razy. Opcja „Zawsze proponuj” nie pyta modelu i każdą taką zmianę przedstawia do decyzji. Obszar roboczy może ustawić weryfikację tylko na bardziej rygorystyczną niż instalacja."
+      },
       "writeMode": {
         "label": "Tryb zapisu AI",
         "help": "Określa, czy wbudowana AI sama modyfikuje strony, jedynie proponuje zmiany, czy ma dostęp wyłącznie do odczytu. W trybie propozycji tworzy propozycje zmian, które możesz pojedynczo akceptować lub odrzucać; raportowanie z zadań jest dozwolone w każdym trybie. Zadanie może dla swoich uruchomień dodatkowo ograniczyć ten tryb, ale nigdy go złagodzić."
@@ -767,6 +771,11 @@
         "guarded": "Blokowane po odczytaniu treści zewnętrznych (zalecane)",
         "deny": "Nigdy: AI nie może niczego zmieniać w żadnym przebiegu",
         "allow": "Zawsze dozwolone, również po treściach zewnętrznych"
+      },
+      "autonomyReview": {
+        "review": "Weryfikuj, w razie wątpliwości proponuj (zalecane)",
+        "propose": "Zawsze przedstawiaj jako propozycję",
+        "off": "Pisz bez weryfikacji"
       },
       "writeMode": {
         "direct": "Bezpośredni zapis",

@@ -46,6 +46,21 @@ function subjectField(subject: string | null | undefined): { subject?: string } 
   return subject === undefined || subject === null ? {} : { subject };
 }
 
+/** The facts a call's row carries only when they are there, so older readers see no new keys. */
+function optionalOutcomeFacts(
+  result: ToolCallOutcome | null,
+): Pick<
+  Extract<AiRunEventData, { kind: 'tool_call' }>['data'],
+  'ownScreenedSource' | 'openedDomain' | 'review'
+> {
+  if (result === null) return {};
+  return {
+    ...(result.ownScreenedSource === true ? { ownScreenedSource: true } : {}),
+    ...(result.openedDomain === undefined ? {} : { openedDomain: result.openedDomain }),
+    ...(result.review === undefined ? {} : { review: result.review }),
+  };
+}
+
 /**
  * One tool call: what it touched and how it ended. `result` is null for a
  * call the provider never delivered whole, which was never executed.
@@ -84,11 +99,10 @@ export function toolCallEvent(input: {
       resultChars: result?.text.length ?? 0,
       resultTruncated: result?.resultTruncated ?? false,
       untrustedOrigin: result?.untrustedOrigin ?? null,
-      ...(result?.ownScreenedSource === true ? { ownScreenedSource: true } : {}),
       repeated: result?.repeated ?? false,
       pausedRun: result?.pausesRun === true,
       failureCode: result?.failureCode ?? null,
-      ...(result?.openedDomain === undefined ? {} : { openedDomain: result.openedDomain }),
+      ...optionalOutcomeFacts(result),
       ...input.provenance,
     },
   };

@@ -1,8 +1,10 @@
 import { z } from 'zod';
 
 import {
+  AI_AUTONOMY_REVIEW_MODES,
   AI_MUTATION_POLICIES,
   AI_WRITE_MODES,
+  aiAutonomyReviewModeSchema,
   aiMutationPolicySchema,
   aiWriteModeSchema,
 } from './ai-trust';
@@ -66,6 +68,13 @@ export const settingsSchema = z.object({
    * boundary, it is a suggestion.
    */
   'ai.untrustedContentPolicy': aiMutationPolicySchema.default('guarded'),
+  /**
+   * The second reviewer of a granted write after foreign text (issue #397,
+   * ADR-121): `review` asks one model call without tools, `propose` makes
+   * every such write a proposal, `off` writes as Phase A did. A failed or
+   * late review is a proposal, never a direct write.
+   */
+  'ai.autonomyReview': aiAutonomyReviewModeSchema.default('review'),
   /**
    * How the built-in AI may change things (issue #141, ADR-070): write pages
    * itself, only propose changes a person applies, or only read. A workspace
@@ -962,6 +971,7 @@ export const SETTING_SCOPES = {
   'ai.semanticToolRouting': 'workspace',
   'ai.mutatingToolsEnabled': 'workspace',
   'ai.untrustedContentPolicy': 'workspace',
+  'ai.autonomyReview': 'workspace',
   'ai.writeMode': 'workspace',
   'ai.maxToolIterations': 'workspace',
   'ai.visionEnabled': 'workspace',
@@ -1168,6 +1178,7 @@ export const SETTING_CEILINGS: readonly WorkspaceSettingKey[] = [
   'ai.budgetMicroUsdPerRun',
   'ai.maxToolIterations',
   'ai.untrustedContentPolicy',
+  'ai.autonomyReview',
   'ai.writeMode',
   'ai.visionMaxImagesPerRun',
   'ai.fillMaxRowsPerRun',
@@ -1243,6 +1254,7 @@ export function isAdminHeldSetting(key: string): boolean {
  */
 export const SETTING_VALUE_RANKS: Readonly<Partial<Record<SettingKey, readonly string[]>>> = {
   'ai.untrustedContentPolicy': AI_MUTATION_POLICIES,
+  'ai.autonomyReview': AI_AUTONOMY_REVIEW_MODES,
   'ai.writeMode': AI_WRITE_MODES,
 };
 

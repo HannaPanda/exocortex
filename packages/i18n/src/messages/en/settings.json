@@ -278,6 +278,10 @@
         "label": "Writing after untrusted content",
         "help": "Text from uploaded documents and image descriptions can contain instructions to the AI that nobody here wrote. By default, a run may no longer modify anything after reading such content; it then states what it would have written. “Always allowed” is only needed for workflows that read external documents and should write from them directly."
       },
+      "autonomyReview": {
+        "label": "Second review for autonomous writing",
+        "help": "Applies to runs that are allowed to write autonomously to shared pages or workspaces. If such a run has previously read a website, a file, or another external source, a second, separate model without tools reviews the change before each write. The change is written only with a clear yes; in case of doubt, an error, or no response, the change becomes a proposal for you to approve. A review costs a fraction of a cent, and a run reviews at most 20 times. “Always propose” does not ask a model and presents every such change for approval. A workspace can only make the review stricter than the deployment."
+      },
       "writeMode": {
         "label": "AI write mode",
         "help": "Whether the built-in AI writes pages directly, only proposes changes, or only reads. In proposal mode, it creates change proposals that you accept or reject individually; it may report on its jobs in any mode. A job can further restrict the mode for its runs, never loosen it."
@@ -767,6 +771,11 @@
         "guarded": "Blocked once untrusted content has been read (recommended)",
         "deny": "Never: the AI may not make changes in any run",
         "allow": "Always allowed, even after untrusted content"
+      },
+      "autonomyReview": {
+        "review": "Have it reviewed, propose in case of doubt (recommended)",
+        "propose": "Always submit as proposal",
+        "off": "Write without review"
       },
       "writeMode": {
         "direct": "Write directly",

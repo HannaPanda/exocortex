@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import {
+  type AiRunAutonomyReview,
   type AiRunInspection,
   aiRunInspectionSchema,
   type AiRunTimelineEntry,
@@ -62,9 +63,25 @@ function renderToolCall(entry: TimelineEntryOf<'tool_call'>): string {
     ...(entry.afterSources === undefined
       ? []
       : [`nach Quelle ${entry.afterSources.map(String).join(', ')}`]),
+    ...(entry.review === undefined ? [] : [describeReview(entry.review)]),
   ];
   const target = entry.target === null ? '' : ` → ${entry.targetTitle ?? entry.target}`;
   return `${entry.toolName} ${entry.status}${target}, ${notes.join(', ')}`;
+}
+
+const REVIEW_WORDS: Record<AiRunAutonomyReview['verdict'], string> = {
+  passed: 'zweite Prüfung: geschrieben',
+  doubted: 'zweite Prüfung: Zweifel',
+  unavailable: 'zweite Prüfung: keine Antwort',
+  limit: 'zweite Prüfung: Grenze des Laufs erreicht',
+  policy: 'zweite Prüfung: Arbeitsbereich legt immer vor',
+};
+
+/** The second reviewer's verdict on a granted write (issue #397), and the proposal it became. */
+function describeReview(review: AiRunAutonomyReview): string {
+  const proposal =
+    review.changesetId === undefined ? '' : `, als Vorschlag ${review.changesetId} vorgelegt`;
+  return `${REVIEW_WORDS[review.verdict]}${proposal}`;
 }
 
 /** A source as facts (issue #397): its number, then address, file and pages, or server. */

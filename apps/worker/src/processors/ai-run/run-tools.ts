@@ -4,6 +4,7 @@ import { type AiRun, loadAncestorChain } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { toolOfferNote } from '@exocortex/mcp-tools';
 
+import { type AutonomyReviewer, createAutonomyReviewer } from '../../autonomy-review';
 import { type ExternalToolLoader, type ExternalToolSource } from '../../external-mcp-tools';
 import { type ToolImageDescriber } from '../../tool-images';
 import { routeToolDomains, type ToolRoutingOutcome } from '../../tool-routing';
@@ -158,6 +159,25 @@ function createRunToolRunner(
     agentSession: { externalId: `ai-run-${run.id}`, label: 'eXocortex KI' },
     runId: run.id,
     describeImage: input.describeImage,
+    reviewer: runReviewer(input),
+  });
+}
+
+/**
+ * The second reviewer of this run's granted writes after foreign text (issue
+ * #397, ADR-121); none when `ai.autonomyReview` is `off`. It reads the task as
+ * the run's own messages carry it, and asks with the key that pays for the run.
+ */
+function runReviewer(input: RunToolsInput): AutonomyReviewer | null {
+  const mode = input.settings['ai.autonomyReview'];
+  if (mode === 'off') return null;
+  return createAutonomyReviewer({
+    mode,
+    decisions: input.dependencies.decisionsFor?.(input.apiKey) ?? null,
+    task: taskTextFor(input.rest),
+    workspaceId: input.run.workspaceId,
+    workItemId: input.run.workItemId,
+    logger: input.logger,
   });
 }
 

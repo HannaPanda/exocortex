@@ -106,6 +106,13 @@
     "toolPaused": "pauses the run",
     "toolSource": "Source {index}",
     "toolAfterSources": "after source {list}",
+    "toolReview": {
+      "passed": "second review: written",
+      "doubted": "second review: doubts, submitted as suggestion",
+      "unavailable": "second review didn’t respond, submitted as suggestion",
+      "limit": "run review limit reached, submitted as suggestion",
+      "policy": "submitted as suggestion (setting)"
+    },
     "toolFailureCode": "Reason {code}",
     "toolStatus": {
       "succeeded": "succeeded",
@@ -166,6 +173,13 @@
     "sourceNumber": "Source {index}",
     "readAt": "read {time}",
     "after": "after source {list}",
+    "review": {
+      "passed": "passed by the second review",
+      "doubted": "the second review had doubts: submitted as a suggestion",
+      "unavailable": "the second review did not respond: submitted as a suggestion",
+      "limit": "the run had used up all its reviews: submitted as a suggestion",
+      "policy": "the workspace always submits changes like this: submitted as a suggestion"
+    },
     "noChanges": "The run did not change anything after these sources.",
     "unnamedFile": "File (no longer available)",
     "filePage": "{name}, page {page}",

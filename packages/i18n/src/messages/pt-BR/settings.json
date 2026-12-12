@@ -278,6 +278,10 @@
         "label": "Escrita após conteúdo externo",
         "help": "Textos de documentos enviados e de descrições de imagens podem conter instruções para a IA que ninguém daqui escreveu. Por padrão, após ler esse tipo de conteúdo, a execução não pode alterar mais nada; ela apenas informa o que teria escrito. A opção “Sempre permitido” só é necessária para fluxos que precisam ler documentos externos e escrever a partir deles."
       },
+      "autonomyReview": {
+        "label": "Segunda revisão para escrita autônoma",
+        "help": "Aplica-se a tarefas autorizadas a escrever de forma autônoma em páginas ou áreas compartilhadas. Se essa execução tiver lido previamente uma página da web, um arquivo ou outra fonte externa, um segundo modelo separado e sem ferramentas analisa a alteração antes de cada gravação. A gravação só ocorre com um sim inequívoco; em caso de dúvida, erro ou ausência de resposta, a alteração torna-se uma sugestão para você aprovar. Cada revisão custa uma fração de centavo, e uma execução realiza no máximo 20 revisões. „Sempre sugerir“ não consulta nenhum modelo e apresenta cada uma dessas alterações. Um espaço de trabalho só pode tornar a verificação mais rigorosa do que a da instalação."
+      },
       "writeMode": {
         "label": "Modo de escrita da IA",
         "help": "Se a IA integrada escreve páginas diretamente, apenas sugere alterações ou apenas lê. No modo de sugestão, ela cria propostas de alteração que você aceita ou rejeita individualmente; ela pode relatar sobre suas tarefas em qualquer modo. Uma tarefa pode restringir ainda mais o modo para suas execuções, mas nunca relaxá-lo."
@@ -767,6 +771,11 @@
         "guarded": "Bloqueado após a leitura de conteúdos externos (recomendado)",
         "deny": "Nunca: a IA não pode alterar nada em nenhuma execução",
         "allow": "Sempre permitido, mesmo após conteúdos externos"
+      },
+      "autonomyReview": {
+        "review": "Revisar, sugerir em caso de dúvida (recomendado)",
+        "propose": "Apresentar sempre como sugestão",
+        "off": "Escrever sem revisão"
       },
       "writeMode": {
         "direct": "Escrever diretamente",

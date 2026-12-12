@@ -2,6 +2,7 @@ import { type AiToolDefinition } from '@exocortex/ai';
 import { issueServiceToken } from '@exocortex/auth';
 import {
   type AiMutationPolicy,
+  type AiRunAutonomyReview,
   type AiWriteMode,
   decideMutation,
   fenceUntrustedContent,
@@ -30,6 +31,7 @@ import {
   toolsFor,
 } from '@exocortex/mcp-tools';
 
+import { type AutonomyReviewer } from './autonomy-review';
 import { type ExternalToolBinding, type ExternalToolSource } from './external-mcp-tools';
 import {
   EXTERNAL_DOMAIN,
@@ -181,6 +183,8 @@ export interface ToolCallOutcome {
    * from the start (issue #206).
    */
   openedDomain?: ToolDomain;
+  /** The second reviewer's verdict on a granted write (issue #397); the timeline keeps it. */
+  review?: AiRunAutonomyReview;
 }
 
 export interface CreateToolRunnerInput {
@@ -292,6 +296,11 @@ export interface CreateToolRunnerInput {
    * may, which the model is then told instead of seeing nothing.
    */
   describeImage?: ToolImageDescriber | null;
+  /**
+   * The second reviewer of a granted write after foreign text (issue #397):
+   * built per run, null when `ai.autonomyReview` is `off`.
+   */
+  reviewer?: AutonomyReviewer | null;
 }
 
 /**
@@ -320,6 +329,7 @@ export type ToolRunnerFactoryInput = Pick<
   | 'agentSession'
   | 'runId'
   | 'describeImage'
+  | 'reviewer'
 >;
 
 export type ToolRunnerFactory = (input: ToolRunnerFactoryInput) => ToolRunner;
@@ -771,7 +781,13 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
     // The one exception is scoped autonomy (issues #208 and #397): which page
     // the call names is read from the payload, and only ever compared with
     // the grant and the tree.
-    const pass = await gate.check({ tool, argumentsJson, untrustedOrigins, correlationId });
+    const pass = await gate.check({
+      tool,
+      argumentsJson,
+      untrustedOrigins,
+      correlationId,
+      client: ensureClient,
+    });
     if ('refused' in pass) return pass;
 
     let args: unknown;
@@ -828,6 +844,7 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
         resultTruncated,
         ...(result.pausesRun === true && !isError ? { pausesRun: true } : {}),
         ...(toolbox.opened === null ? {} : { openedDomain: toolbox.opened }),
+        ...(pass.review === undefined ? {} : { review: pass.review }),
       };
     } catch (error) {
       if (error instanceof ExocortexApiError) {

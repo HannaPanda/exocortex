@@ -106,6 +106,13 @@
     "toolPaused": "pausa a execução",
     "toolSource": "Fonte {index}",
     "toolAfterSources": "após fonte {list}",
+    "toolReview": {
+      "passed": "segunda verificação: gravado",
+      "doubted": "segunda verificação: dúvidas, enviado como sugestão",
+      "unavailable": "segunda verificação sem resposta, enviado como sugestão",
+      "limit": "limite de verificações da execução atingido, enviado como sugestão",
+      "policy": "enviado como sugestão (configuração)"
+    },
     "toolFailureCode": "Motivo {code}",
     "toolStatus": {
       "succeeded": "concluído com sucesso",
@@ -166,6 +173,13 @@
     "sourceNumber": "Fonte {index}",
     "readAt": "lido {time}",
     "after": "após fonte {list}",
+    "review": {
+      "passed": "aprovado pela segunda verificação",
+      "doubted": "a segunda verificação teve dúvidas: disponível como sugestão",
+      "unavailable": "a segunda verificação não respondeu: disponível como sugestão",
+      "limit": "a execução esgotou todas as verificações: disponível como sugestão",
+      "policy": "o espaço de trabalho sempre apresenta essas alterações: disponível como sugestão"
+    },
     "noChanges": "Após essas fontes, a execução não alterou nada.",
     "unnamedFile": "Arquivo (não existe mais)",
     "filePage": "{name}, página {page}",

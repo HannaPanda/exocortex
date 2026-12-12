@@ -278,6 +278,10 @@
         "label": "Escritura tras contenido externo",
         "help": "Los textos de documentos subidos y de descripciones de imágenes pueden contener instrucciones para la IA que nadie ha escrito aquí. Por defecto, una ejecución ya no puede modificar nada tras leer dicho contenido; en su lugar, indicará lo que habría escrito. Solo se necesita «Siempre permitido» para flujos de trabajo que deban leer documentos externos y escribir a partir de ellos."
       },
+      "autonomyReview": {
+        "label": "Segunda revisión en la escritura autónoma",
+        "help": "Se aplica a tareas que pueden escribir por sí mismas en páginas o secciones compartidas. Si una ejecución de este tipo ha leído previamente una página web, un archivo u otra fuente externa, un segundo modelo independiente y sin herramientas revisa el cambio antes de escribir. Solo se escribe si la respuesta es un sí claro; en caso de duda, error o falta de respuesta, el cambio se convierte en una propuesta que debes aprobar. Cada revisión cuesta una fracción de céntimo y una ejecución revisa como máximo 20 veces. «Sugerir siempre» no consulta a ningún modelo y presenta cada cambio de este tipo como propuesta. Un espacio de trabajo solo puede configurar la revisión de forma más estricta que la instalación."
+      },
       "writeMode": {
         "label": "Modo de escritura de la IA",
         "help": "Indica si la IA integrada escribe páginas directamente, solo propone cambios o solo lee. En el modo de propuesta, crea sugerencias de cambio que puedes aceptar o rechazar individualmente; informar sobre sus tareas se permite en cualquier modo. Una tarea puede restringir aún más el modo para sus ejecuciones, pero nunca flexibilizarlo."
@@ -767,6 +771,11 @@
         "guarded": "Bloqueado en cuanto se lea contenido externo (recomendado)",
         "deny": "Nunca: la IA no puede modificar nada en ninguna ejecución",
         "allow": "Permitido siempre, incluso tras leer contenido externo"
+      },
+      "autonomyReview": {
+        "review": "Hacer revisar, sugerir en caso de duda (recomendado)",
+        "propose": "Presentar siempre como propuesta",
+        "off": "Escribir sin revisión"
       },
       "writeMode": {
         "direct": "Escribir directamente",

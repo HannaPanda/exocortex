@@ -106,6 +106,13 @@
     "toolPaused": "pausiert den Lauf",
     "toolSource": "Quelle {index}",
     "toolAfterSources": "nach Quelle {list}",
+    "toolReview": {
+      "passed": "zweite Prüfung: geschrieben",
+      "doubted": "zweite Prüfung: Zweifel, als Vorschlag vorgelegt",
+      "unavailable": "zweite Prüfung ohne Antwort, als Vorschlag vorgelegt",
+      "limit": "Prüfgrenze des Laufs erreicht, als Vorschlag vorgelegt",
+      "policy": "als Vorschlag vorgelegt (Einstellung)"
+    },
     "toolFailureCode": "Grund {code}",
     "toolStatus": {
       "succeeded": "erfolgreich",
@@ -166,6 +173,13 @@
     "sourceNumber": "Quelle {index}",
     "readAt": "gelesen {time}",
     "after": "nach Quelle {list}",
+    "review": {
+      "passed": "von der zweiten Prüfung durchgelassen",
+      "doubted": "die zweite Prüfung hatte Zweifel: liegt als Vorschlag vor",
+      "unavailable": "die zweite Prüfung hat nicht geantwortet: liegt als Vorschlag vor",
+      "limit": "der Lauf hatte alle Prüfungen verbraucht: liegt als Vorschlag vor",
+      "policy": "der Arbeitsbereich legt solche Änderungen immer vor: liegt als Vorschlag vor"
+    },
     "noChanges": "Nach diesen Quellen hat der Lauf nichts geändert.",
     "unnamedFile": "Datei (nicht mehr da)",
     "filePage": "{name}, Seite {page}",

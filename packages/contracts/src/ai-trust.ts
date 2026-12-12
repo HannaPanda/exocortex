@@ -226,6 +226,23 @@ export const aiMutationPolicySchema = z.enum(AI_MUTATION_POLICIES);
 export type AiMutationPolicy = z.infer<typeof aiMutationPolicySchema>;
 
 /**
+ * Whether a second reviewer looks at a granted write after foreign text
+ * (issue #397, ADR-121).
+ *
+ * A scoped run may keep writing inside its grant after it has read a web page
+ * or a file (ADR-118). `review`, the default, asks one separate model call
+ * without tools about each such write first, and anything short of a clear
+ * yes becomes a proposal a person decides. `propose` asks nobody and makes
+ * every such write a proposal; `off` lets it through as Phase A did.
+ *
+ * Ordered from strictest to loosest for `SETTING_VALUE_RANKS`: a workspace may
+ * choose a stricter value than the deployment, never a looser one.
+ */
+export const AI_AUTONOMY_REVIEW_MODES = ['propose', 'review', 'off'] as const;
+export const aiAutonomyReviewModeSchema = z.enum(AI_AUTONOMY_REVIEW_MODES);
+export type AiAutonomyReviewMode = z.infer<typeof aiAutonomyReviewModeSchema>;
+
+/**
  * How a run of the built-in AI may change things at all (issue #141, ADR-070).
  *
  * `direct` writes pages like a person would. `propose` may not write a page,

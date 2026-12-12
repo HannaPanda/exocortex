@@ -106,6 +106,13 @@
     "toolPaused": "onderbreekt de run",
     "toolSource": "Bron {index}",
     "toolAfterSources": "na bron {list}",
+    "toolReview": {
+      "passed": "tweede controle: geschreven",
+      "doubted": "tweede controle: twijfel, als voorstel voorgelegd",
+      "unavailable": "tweede controle zonder antwoord, als voorstel voorgelegd",
+      "limit": "controlelimiet van run bereikt, als voorstel voorgelegd",
+      "policy": "als voorstel voorgelegd (instelling)"
+    },
     "toolFailureCode": "Reden {code}",
     "toolStatus": {
       "succeeded": "geslaagd",
@@ -166,6 +173,13 @@
     "sourceNumber": "Bron {index}",
     "readAt": "gelezen om {time}",
     "after": "na bron {list}",
+    "review": {
+      "passed": "goedgekeurd door de tweede controle",
+      "doubted": "de tweede controle twijfelde: ligt voor als voorstel",
+      "unavailable": "de tweede controle heeft niet geantwoord: ligt voor als voorstel",
+      "limit": "de run had alle controles verbruikt: ligt voor als voorstel",
+      "policy": "de werkruimte legt dergelijke wijzigingen altijd voor: ligt voor als voorstel"
+    },
     "noChanges": "Na deze bronnen heeft de run niets gewijzigd.",
     "unnamedFile": "Bestand (niet meer aanwezig)",
     "filePage": "{name}, pagina {page}",
