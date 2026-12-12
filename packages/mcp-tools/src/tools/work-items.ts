@@ -130,7 +130,7 @@ function formatDetail(item: WorkItemDetail): string {
       ...item.resultRefs.map((ref) => `- ${ref.title} (id: ${ref.documentId})`),
     );
   }
-  lines.push(...structuredResultLines(item));
+  lines.push(...structuredResultLines(item), ...autonomyLines(item));
   if (item.parent !== null)
     lines.push('', `Teil von: ${item.parent.title} (id: ${item.parent.id})`);
   lines.push(...childLines(item));
@@ -235,6 +235,23 @@ export const workItemGetTool: AnyToolDefinition = defineTool({
     return { text: formatDetail(result.workItem), data: result };
   },
 });
+
+/**
+ * The grant of scoped autonomy (issue #208, ADR-118), read only: what a run
+ * on this work may write by itself. Nothing in the catalogue writes it.
+ */
+function autonomyLines(item: WorkItemDetail): string[] {
+  const { autonomy } = item;
+  if (autonomy.mode === 'strict') {
+    return ['', 'Selbstständig schreiben: streng (keine Seite freigegeben).'];
+  }
+  return [
+    '',
+    'Selbstständig schreiben: freigegeben für diese Seiten (nur Text, alles andere als Vorschlag):',
+    ...autonomy.pages.map((page) => `- ${page.title ?? '(nicht mehr vorhanden)'} (id: ${page.id})`),
+    ...(autonomy.blockedBy === null ? [] : [`Wirkt gerade nicht: ${autonomy.blockedBy}.`]),
+  ];
+}
 
 /** The promised fields with what is filled in (issue #162), and where the work came from. */
 function structuredResultLines(item: WorkItemDetail): string[] {

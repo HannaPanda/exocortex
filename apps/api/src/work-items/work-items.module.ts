@@ -4,6 +4,8 @@ import { AgentProfilesModule } from '../agent-profiles/agent-profiles.module';
 import { AiModule } from '../ai/ai.module';
 import { RealtimeModule } from '../realtime/realtime.module';
 
+import { WorkItemAutonomyController } from './work-item-autonomy.controller';
+import { WorkItemAutonomyService } from './work-item-autonomy.service';
 import { WorkItemCheckpointsService } from './work-item-checkpoints.service';
 import { WorkItemDelegationController } from './work-item-delegation.controller';
 import { WorkItemDelegationService } from './work-item-delegation.service';
@@ -22,9 +24,10 @@ import { WorkItemsService } from './work-items.service';
  */
 @Module({
   imports: [AgentProfilesModule, AiModule, RealtimeModule],
-  controllers: [WorkItemsController, WorkItemDelegationController],
+  controllers: [WorkItemsController, WorkItemDelegationController, WorkItemAutonomyController],
   providers: [
     WorkItemsService,
+    WorkItemAutonomyService,
     WorkItemQuestionsService,
     WorkItemResumeService,
     WorkItemCheckpointsService,

@@ -2011,5 +2011,16 @@
       "p3": "Aby niczyj telefon nie zamienił się w pager: maksymalnie 10 wiadomości na godzinę do tej samej osoby, 30 na godzinę łącznie i 30 na godzinę do jednej osoby od wszystkich łącznie. Tytuł może mieć maksymalnie 80 znaków, a treść maksymalnie 300. Osoby, które nie chcą otrzymywać wiadomości od członków, mogą je wyłączyć dla danego urządzenia w Ustawienia → Powiadomienia; wtedy nic nie zostanie wysłane."
     },
     "where": "Strg + K, „Wyślij wiadomość do członka” lub Ustawienia, Członkowie, przycisk „Wiadomość” obok danej osoby."
+  },
+  "selbststaendig-schreiben": {
+    "title": "Samodzielne pisanie: sztuczna inteligencja może sama aktualizować określone strony po wyszukiwaniu w sieci",
+    "summary": "W zadaniu zatwierdzasz strony, których tekst wbudowana sztuczna inteligencja może samodzielnie modyfikować – nawet po przeczytaniu stron internetowych lub zewnętrznych dokumentów. Dzięki temu zadanie takie jak „sprawdź najnowsze modele i zaktualizuj moją stronę na ten temat” może zostać ukończone bez dopytywania. Wszystko inne sztuczna inteligencja jedynie proponuje, a żaden zewnętrzny tekst nie może rozszerzyć tego zatwierdzenia.",
+    "details": {
+      "p1": "Bez zatwierdzenia obowiązuje tryb ścisły: gdy tylko przebieg przeczyta zewnętrzną treść, nie pisze już nic samodzielnie i przedstawia zmiany wyłącznie jako propozycje. Po uzyskaniu zatwierdzenia może modyfikować tekst na zatwierdzonych stronach, z migawką przed każdą zmianą, dzięki czemu każdą modyfikację można cofnąć.",
+      "p2": "Zmiana nazwy, przenoszenie, usuwanie, udostępnienia, ustawienia, klucze, automatyzacje, wiadomości do innych osób i wszystko, co wychodzi na zewnątrz, pozostają zablokowane lub są przedstawiane jako propozycje. Sprawdza to serwer przy każdej próbie zapisu, a nie model.",
+      "p3": "Zatwierdzać może tylko człowiek w przeglądarce i tylko strony, które sam może edytować. Agenci i tokeny mogą odczytać zatwierdzenie, ale nie mogą go zmienić. Pusta lista przywraca tryb ścisły, o czym trwający przebieg dowiaduje się przy następnej próbie zapisu.",
+      "p4": "W narzędziu Run Inspector w sekcji „Uprawnienia” widać, do których stron dany przebieg miał uprawnienia do zapisu; w przebiegu widać, kiedy przeczytał zewnętrzną treść oraz które próby zapisu zostały zaakceptowane lub odrzucone. Agenci odczytują zatwierdzenie za pomocą exo_work_item_get, a przebieg za pomocą exo_ai_run_inspect."
+    },
+    "where": "Na stronie zadania w sekcji „Ustawienia AI” przy opcji „Samodzielne pisanie”."
   }
 }

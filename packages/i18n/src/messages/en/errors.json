@@ -130,6 +130,8 @@
     "workflow_revision_conflict": "The draft has been modified in the meantime. Reload it and review the changes.",
     "workflow_not_published": "Only a published workflow can be turned on.",
     "workflow_human_only": "Publishing and enabling is decided by a human in the browser. An agent can write a draft, but cannot approve it.",
+    "work_item_autonomy_human_only": "Which pages the AI is allowed to write autonomously is decided by a human in the browser, not by a token and not by an agent.",
+    "work_item_autonomy_page_invalid": "Only standard pages from the job’s workspace that you are allowed to edit yourself can be approved.",
     "external_mcp_disabled": "External MCP servers are disabled on this instance. An administrator can enable them in the AI settings.",
     "external_mcp_human_only": "Connecting or modifying an MCP server or enabling its tools is decided by a human in the browser, not by a token and not by an agent.",
     "external_mcp_key_taken": "This shortcut is already in use in this workspace.",

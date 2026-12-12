@@ -85,6 +85,13 @@ export function useWorkItemWording() {
         : t('event.childrenReturnedResumed', { count });
     };
 
+    // The grant of scoped autonomy (issue #208) is named, because who
+    // widened what a run may write is what the history is read for.
+    const updatedEvent = (fields: readonly string[]): string =>
+      fields.length === 1 && fields[0] === 'autonomy'
+        ? t('event.autonomyChanged')
+        : t('event.updated', { count: fields.length });
+
     const plainEvent = (value: WorkItemEvent): string => {
       switch (value.kind) {
         case 'created':
@@ -105,7 +112,7 @@ export function useWorkItemWording() {
         case 'note':
           return t('event.note');
         case 'updated':
-          return t('event.updated', { count: value.data.fields?.length ?? 0 });
+          return updatedEvent(value.data.fields ?? []);
         case 'attention_raised':
           return t('event.attentionRaised');
         case 'attention_resolved':

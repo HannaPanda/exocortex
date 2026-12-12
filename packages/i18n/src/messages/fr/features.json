@@ -2011,5 +2011,16 @@
       "p3": "Pour éviter de transformer le téléphone de quiconque en bipeur : 10 messages par heure au maximum à la même personne, 30 par heure au total et 30 par heure à une même personne tous expéditeurs confondus. Le titre compte au maximum 80 caractères, le texte au maximum 300. Les personnes qui ne souhaitent pas recevoir de messages de membres peuvent les désactiver par appareil sous Paramètres → Notifications ; dans ce cas, rien n’est envoyé."
     },
     "where": "Strg + K, « Envoyer un message à un membre », ou Paramètres, Membres, bouton « Message » à côté d’une personne."
+  },
+  "selbststaendig-schreiben": {
+    "title": "Écriture autonome : l’IA peut mettre à jour elle-même certaines pages après une recherche web",
+    "summary": "Sur une tâche, tu autorises des pages dont l’IA intégrée peut modifier elle-même le texte, même après avoir lu des pages web ou des documents externes. Ainsi, une tâche comme « recherche les modèles actuels et complète ma page à ce sujet » peut s’achever sans confirmation. Pour tout le reste, l’IA ne fait que des suggestions, et aucun texte externe ne peut élargir cette autorisation.",
+    "details": {
+      "p1": "Sans autorisation, le mode Stricte s’applique : dès qu’une exécution lit du contenu externe, elle n’écrit plus rien de façon autonome et soumet ses modifications sous forme de suggestions. Avec une autorisation, elle peut modifier le texte sur les pages autorisées, avec un instantané avant chaque modification, permettant d’annuler tout changement.",
+      "p2": "Renommer, déplacer, supprimer, partages, paramètres, clés, automatisations, messages envoyés à autrui et tout ce qui part vers l’extérieur restent bloqués ou sont présentés sous forme de suggestions. C’est le serveur qui vérifie cela à chaque écriture, pas le modèle.",
+      "p3": "Seule une personne dans le navigateur peut donner une autorisation, et uniquement pour les pages qu’elle a le droit de modifier elle-même. Les agents et les jetons peuvent lire l’autorisation, mais pas la modifier. Une liste vide rétablit le mode Stricte, et une exécution en cours s’en aperçoit à la prochaine tentative d’écriture.",
+      "p4": "Dans le Run Inspector, la section « Habilitation » indique quelles pages une exécution avait le droit d’écrire ; le journal d’exécution montre quand elle a lu du contenu externe et quelles tentatives d’écriture ont été acceptées ou refusées. Les agents consultent l’autorisation avec exo_work_item_get et l’exécution avec exo_ai_run_inspect."
+    },
+    "where": "Sur la page d’une tâche, sous « Paramètres de l’IA », à la rubrique « Écriture autonome »."
   }
 }

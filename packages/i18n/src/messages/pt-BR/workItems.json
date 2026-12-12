@@ -44,7 +44,8 @@
       "childrenAwaited": "está aguardando {count, plural, one {uma subtarefa} many {# subtarefas} other {# subtarefas}}",
       "childrenReturned": "{count, plural, one {A subtarefa retornou} many {As # subtarefas retornaram} other {As # subtarefas retornaram}}",
       "childrenReturnedResumed": "{count, plural, one {A subtarefa retornou} many {As # subtarefas retornaram} other {As # subtarefas retornaram}}, o trabalho continua com os resultados",
-      "structuredResultRecorded": "registrou o resultado estruturado"
+      "structuredResultRecorded": "registrou o resultado estruturado",
+      "autonomyChanged": "alterou as páginas para escrita autônoma"
     },
     "trigger": {
       "step": "progresso intermediário",
@@ -163,7 +164,8 @@
     "runsShowAll": "Mostrar todas as {count} execuções",
     "historyShowAll": "Mostrar todas as {count} entradas",
     "aiSettingsHeading": "Configurações de IA",
-    "aiSettingsSummary": "Perfil: {profile} · Modo de escrita: {mode}"
+    "aiSettingsSummary": "Perfil: {profile} · Modo de escrita: {mode}",
+    "aiSettingsAutonomy": "{count, plural, one {# página autônoma} many {# páginas autônomas} other {# páginas autônomas}}"
   },
   "startRun": {
     "title": "Iniciar execução de IA",
@@ -222,5 +224,19 @@
     "progress": "{total, plural, one {Uma subtarefa} many {# subtarefas} other {# subtarefas}}: {open} em aberto, {review} para aprovação, {closed} concluídas",
     "awaiting": "Aguardando {pending} de {total, plural, one {uma subtarefa} many {# subtarefas} other {# subtarefas}}. Quando todas retornarem, o trabalho continua com os resultados obtidos.",
     "awaited": "aguardado"
+  },
+  "autonomy": {
+    "label": "Escrever de forma autônoma",
+    "strict": "Rigoroso (padrão): assim que a IA lê uma página web ou um documento externo, ela passa apenas a sugerir alterações.",
+    "scoped": "{count, plural, one {Na página liberada} many {Nas # páginas liberadas} other {Nas # páginas liberadas}}, a IA escreve de forma autônoma, mesmo após uma pesquisa na web. Para todo o resto, ela apenas sugere alterações.",
+    "pages": "Páginas liberadas",
+    "pageGone": "A página não existe mais",
+    "help": "Nestas páginas, a IA só pode alterar o texto, com um snapshot antes de cada alteração. Renomear, mover, excluir, compartilhamentos, configurações e tudo que for externo continuam bloqueados ou são apresentados como sugestão. Conteúdo externo não pode expandir essa permissão. Sem nenhuma página, o modo Rigoroso se aplica.",
+    "blocked": {
+      "read_only": "Sem efeito no momento: o modo de escrita está definido como „Somente leitura“.",
+      "policy_deny": "Sem efeito no momento: o espaço de trabalho não permite nenhuma alteração pela IA após ler conteúdos externos.",
+      "mutations_disabled": "Sem efeito no momento: as ferramentas de modificação estão desativadas para a IA."
+    },
+    "grantedBy": "Liberado por {name} em {when}"
   }
 }

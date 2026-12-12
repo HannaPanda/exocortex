@@ -2011,5 +2011,16 @@
       "p3": "To keep anyone’s phone from turning into a pager: at most 10 messages per hour to the same person, 30 per hour in total, and 30 per hour to one person from everyone combined. The title can be up to 80 characters, the text up to 300. Anyone who does not want to receive messages from members can turn them off under Settings → Notifications on each device; then nothing is sent at all."
     },
     "where": "Ctrl + K, “Send message to member”, or Settings, Members, “Message” button next to a person."
+  },
+  "selbststaendig-schreiben": {
+    "title": "Autonomous writing: the AI can update specific pages on its own after web research",
+    "summary": "On a work item, you approve pages whose text the built-in AI may modify on its own, even after reading websites or external documents. That way, a task like “research current models and update my page about them” can finish without asking back. Everything else the AI only proposes, and no external text can expand the approval.",
+    "details": {
+      "p1": "Without approval, Strict applies: as soon as a run has read external content, it no longer writes anything on its own and submits changes only as suggestions. With approval, it may change the text on the approved pages, with a snapshot before each change so that every modification can be undone.",
+      "p2": "Renaming, moving, deleting, sharing/approvals, settings, keys, automations, messages to others, and anything going outward remain blocked or are presented as suggestions. The server verifies this on every write operation, not the model.",
+      "p3": "Only a human in the browser can grant approval, and only for pages they are allowed to edit themselves. Agents and tokens can read the approval, but cannot change it. An empty list switches back to Strict, and an active run notices this on its next write attempt.",
+      "p4": "In the Run Inspector, “Authority” shows which pages a run was permitted to write to; the timeline shows when it read external content and which write attempts were accepted or rejected. Agents read the approval with exo_work_item_get and inspect the run with exo_ai_run_inspect."
+    },
+    "where": "On a work item page under “AI settings” at “Autonomous writing”."
   }
 }

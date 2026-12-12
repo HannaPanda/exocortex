@@ -44,7 +44,8 @@
       "childrenAwaited": "espera {count, plural, one {un subencargo} many {# subencargos} other {# subencargos}}",
       "childrenReturned": "{count, plural, one {El subencargo ha} many {Los # subencargos han} other {Los # subencargos han}} vuelto",
       "childrenReturnedResumed": "{count, plural, one {El subencargo ha} many {Los # subencargos han} other {Los # subencargos han}} vuelto, el trabajo continúa con los resultados",
-      "structuredResultRecorded": "ha registrado el resultado estructurado"
+      "structuredResultRecorded": "ha registrado el resultado estructurado",
+      "autonomyChanged": "ha cambiado las páginas de escritura autónoma"
     },
     "trigger": {
       "step": "Paso intermedio",
@@ -163,7 +164,8 @@
     "runsShowAll": "Mostrar las {count} ejecuciones",
     "historyShowAll": "Mostrar las {count} entradas",
     "aiSettingsHeading": "Ajustes de la IA",
-    "aiSettingsSummary": "Perfil: {profile} · Modo de escritura: {mode}"
+    "aiSettingsSummary": "Perfil: {profile} · Modo de escritura: {mode}",
+    "aiSettingsAutonomy": "{count, plural, one {# página de forma autónoma} many {# páginas de forma autónoma} other {# páginas de forma autónoma}}"
   },
   "startRun": {
     "title": "Iniciar ejecución de IA",
@@ -222,5 +224,19 @@
     "progress": "{total, plural, one {Un subencargo} many {# subencargos} other {# subencargos}}: {open} pendientes, {review} para revisión, {closed} completados",
     "awaiting": "Esperando a {pending} de {total, plural, one {un subencargo} many {# subencargos} other {# subencargos}}. Cuando todos hayan vuelto, el trabajo continuará con sus resultados.",
     "awaited": "en espera"
+  },
+  "autonomy": {
+    "label": "Escribir de forma autónoma",
+    "strict": "Estricto (predeterminado): en cuanto la KI lee una página web o un documento externo, solo sugiere los cambios.",
+    "scoped": "{count, plural, one {En la página compartida} many {En las # páginas compartidas} other {En las # páginas compartidas}}, la KI escribe de forma autónoma, incluso tras buscar en la web. Todo lo demás solo lo sugiere.",
+    "pages": "Páginas compartidas",
+    "pageGone": "La página ya no existe",
+    "help": "En estas páginas, la KI solo puede modificar el texto, guardando una instantánea antes de cada cambio. Renombrar, mover, eliminar, gestionar el uso compartido o las opciones y cualquier acción externa permanecen bloqueados o se presentan como sugerencia. El texto externo no puede ampliar este permiso. Sin ninguna página, se aplica el modo estricto.",
+    "blocked": {
+      "read_only": "Sin efecto ahora mismo: el modo de escritura está en «Solo lectura».",
+      "policy_deny": "Sin efecto ahora mismo: el espacio de trabajo no permite que la KI haga cambios tras leer contenido externo.",
+      "mutations_disabled": "Sin efecto ahora mismo: las herramientas de modificación están desactivadas para la KI."
+    },
+    "grantedBy": "Aprobado por {name} el {when}"
   }
 }

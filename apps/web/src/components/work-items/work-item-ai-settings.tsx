@@ -19,6 +19,8 @@ import {
 import { WorkItemProfile } from '@/components/agent-profiles/work-item-profile';
 import { useUpdateWorkItem } from '@/lib/api/work-item-queries';
 
+import { WorkItemAutonomy } from './work-item-autonomy';
+
 const INHERIT = 'inherit';
 
 /**
@@ -77,12 +79,16 @@ export function WorkItemAiSettings({
           data-testid="work-item-ai-settings-summary"
         >
           {t('aiSettingsSummary', { profile, mode })}
+          {item.autonomy.mode === 'scoped'
+            ? ` · ${t('aiSettingsAutonomy', { count: item.autonomy.pages.length })}`
+            : null}
         </span>
       </div>
       {open ? (
         <div id={panelId} className="grid gap-4 sm:grid-cols-2">
           <WorkItemProfile item={item} canWrite={canWrite} />
           <WriteModeSelect item={item} canWrite={canWrite} />
+          <WorkItemAutonomy item={item} canWrite={canWrite} />
         </div>
       ) : null}
     </section>

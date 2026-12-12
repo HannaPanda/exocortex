@@ -2011,5 +2011,16 @@
       "p3": "Para que o celular de ninguém vire um pager: no máximo 10 mensagens por hora para a mesma pessoa, 30 por hora no total e 30 por hora recebidas por uma pessoa somando todos os remetentes. O título tem no máximo 80 caracteres, e o texto, no máximo 300. Quem não quiser receber mensagens de membros pode desativá-las por dispositivo em Configurações → Notificações; assim, nada será enviado."
     },
     "where": "Ctrl + K, „Enviar mensagem para um membro”, ou Configurações, Membros, botão „Mensagem” ao lado de uma pessoa."
+  },
+  "selbststaendig-schreiben": {
+    "title": "Escrita autônoma: a IA pode atualizar determinadas páginas por conta própria após uma pesquisa na web",
+    "summary": "Em uma tarefa, você aprova páginas cujo texto a IA integrada pode alterar por conta própria, mesmo depois de ler páginas da web ou documentos externos. Assim, uma tarefa como „pesquise os modelos atuais e complemente minha página sobre isso“ pode ser concluída sem perguntas adicionais. Todo o resto a IA apenas sugere, e nenhum texto externo pode ampliar essa aprovação.",
+    "details": {
+      "p1": "Sem aprovação, o modo Estrito prevalece: assim que uma execução lê conteúdo externo, ela não escreve mais nada por conta própria e apenas apresenta as alterações como sugestão. Com a aprovação, ela pode alterar o texto nas páginas aprovadas, criando um snapshot antes de cada alteração para que qualquer mudança possa ser revertida.",
+      "p2": "Renomear, mover, excluir, compartilhamentos e aprovações, configurações, chaves, automações, mensagens para outras pessoas e tudo o que vai para o exterior continuam bloqueados ou são apresentados como sugestão. O servidor verifica isso a cada operação de escrita, não o modelo.",
+      "p3": "Apenas uma pessoa no navegador pode conceder aprovação, e somente para páginas que ela mesma pode editar. Agentes e tokens podem ler a aprovação, mas não alterá-la. Uma lista vazia volta para o modo Estrito, e uma execução em andamento percebe isso na próxima tentativa de escrita.",
+      "p4": "No Run Inspector, em „Permissão“, consta quais páginas uma execução pôde escrever; no fluxo, consta quando ela leu conteúdo externo e quais tentativas de escrita foram aceitas ou rejeitadas. Agentes leem a aprovação com exo_work_item_get e a execução com exo_ai_run_inspect."
+    },
+    "where": "Na página de uma tarefa, em „Configurações de IA“, junto a „Escrita autônoma“."
   }
 }

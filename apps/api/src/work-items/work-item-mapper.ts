@@ -168,6 +168,7 @@ const AGENT_PROFILE_REF_SELECT = {
   id: true,
   name: true,
   budgetMicroUsdPerTask: true,
+  writeMode: true,
 } satisfies Prisma.AgentProfileSelect;
 
 export const WORK_ITEM_DETAIL_SELECT = {
@@ -176,6 +177,9 @@ export const WORK_ITEM_DETAIL_SELECT = {
   result: true,
   budgetMicroUsd: true,
   writeMode: true,
+  autonomousPageIds: true,
+  autonomyGrantedById: true,
+  autonomyGrantedAt: true,
   awaitingChildIds: true,
   awaitingRunId: true,
   awaitingSince: true,
@@ -364,6 +368,8 @@ function refsOf(row: WorkItemDetailRow, role: 'CONTEXT' | 'RESULT'): WorkItemRef
  * subtree and its ancestors, which takes queries of its own.
  */
 export type WorkItemDetailExtras = BudgetStanding & {
+  /** The grant of scoped autonomy (issue #208), described with what the settings allow. */
+  autonomy: WorkItemDetail['autonomy'];
   /** The workflow node that created the item (issue #162), while its run still exists. */
   workflow: WorkItemDetail['workflow'];
 };
@@ -427,5 +433,6 @@ export function toWorkItemDetail(
     resultFields: parseResultFields(row.resultFields),
     structuredResult: parseStructuredResult(row.structuredResult),
     workflow: extras.workflow,
+    autonomy: extras.autonomy,
   };
 }

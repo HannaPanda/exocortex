@@ -44,7 +44,8 @@
       "childrenAwaited": "wartet auf {count, plural, one {einen Teilauftrag} other {# Teilaufträge}}",
       "childrenReturned": "{count, plural, one {Der Teilauftrag ist} other {Die # Teilaufträge sind}} zurück",
       "childrenReturnedResumed": "{count, plural, one {Der Teilauftrag ist} other {Die # Teilaufträge sind}} zurück, die Arbeit läuft mit den Ergebnissen weiter",
-      "structuredResultRecorded": "hat das strukturierte Ergebnis eingetragen"
+      "structuredResultRecorded": "hat das strukturierte Ergebnis eingetragen",
+      "autonomyChanged": "hat die Seiten zum selbstständigen Schreiben geändert"
     },
     "trigger": {
       "step": "Zwischenstand",
@@ -163,7 +164,8 @@
     "runsShowAll": "Alle {count} Läufe zeigen",
     "historyShowAll": "Alle {count} Einträge zeigen",
     "aiSettingsHeading": "KI-Einstellungen",
-    "aiSettingsSummary": "Profil: {profile} · Schreibmodus: {mode}"
+    "aiSettingsSummary": "Profil: {profile} · Schreibmodus: {mode}",
+    "aiSettingsAutonomy": "{count, plural, one {# Seite selbstständig} other {# Seiten selbstständig}}"
   },
   "startRun": {
     "title": "KI-Lauf starten",
@@ -222,5 +224,19 @@
     "progress": "{total, plural, one {Ein Teilauftrag} other {# Teilaufträge}}: {open} offen, {review} zur Abnahme, {closed} abgeschlossen",
     "awaiting": "Wartet auf {pending} von {total, plural, one {einem Teilauftrag} other {# Teilaufträgen}}. Sind alle zurück, läuft die Arbeit mit ihren Ergebnissen weiter.",
     "awaited": "erwartet"
+  },
+  "autonomy": {
+    "label": "Selbstständig schreiben",
+    "strict": "Streng (Standard): Sobald die KI eine Webseite oder ein fremdes Dokument gelesen hat, schlägt sie Änderungen nur noch vor.",
+    "scoped": "{count, plural, one {Auf der freigegebenen Seite} other {Auf den # freigegebenen Seiten}} schreibt die KI selbstständig, auch nach einer Webrecherche. Alles andere schlägt sie nur vor.",
+    "pages": "Freigegebene Seiten",
+    "pageGone": "Seite nicht mehr vorhanden",
+    "help": "Auf diesen Seiten darf die KI nur den Text ändern, mit einem Snapshot vor jeder Änderung. Umbenennen, Verschieben, Löschen, Freigaben, Einstellungen und alles, was nach außen geht, bleiben gesperrt oder werden als Vorschlag vorgelegt. Fremder Text kann die Freigabe nicht erweitern. Ohne Seite gilt Streng.",
+    "blocked": {
+      "read_only": "Wirkt gerade nicht: Der Schreibmodus steht auf „Nur lesen“.",
+      "policy_deny": "Wirkt gerade nicht: Der Arbeitsbereich erlaubt der KI nach Fremdinhalten gar keine Änderungen.",
+      "mutations_disabled": "Wirkt gerade nicht: Verändernde Werkzeuge sind für die KI ausgeschaltet."
+    },
+    "grantedBy": "Freigegeben von {name} am {when}"
   }
 }

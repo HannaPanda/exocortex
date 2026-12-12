@@ -77,3 +77,10 @@ Prisma enum), a branch in `ChangesetProposalService.prepare` that previews it
 through the service that will write it, a branch in
 `ChangesetApplyService.write` that replays it, its stale codes, the words in
 `changesets.labels.kind`, and a line in `CHANGE_HELP` in the tool file.
+
+## Scoped autonomy (issue #208, ADR-118)
+
+A work item with granted pages runs in the proposing mode everywhere except
+on those pages, whose text its runs may change directly, also after foreign
+text. Every other change of such a run is a changeset as described above;
+see `docs/work-items.md`.

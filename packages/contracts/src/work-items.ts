@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { agentProfileRefSchema } from './agent-profiles';
 import { aiRunStatusSchema } from './ai';
+import { workItemAutonomySchema } from './ai-autonomy';
 import { aiReasoningLevelSchema } from './ai-models';
 import { aiWriteModeSchema } from './ai-trust';
 import { idSchema, isoDateTimeSchema } from './primitives';
@@ -290,6 +291,12 @@ export const workItemDetailSchema = workItemSummarySchema.extend({
   structuredResult: structuredResultSchema.nullable(),
   /** The workflow node this work was created by, when one was. */
   workflow: z.object({ workflowId: idSchema, runId: idSchema, nodeId: z.string() }).nullable(),
+  /**
+   * The pages a person granted this work's runs to write by themselves
+   * (issue #208, ADR-118). Strict when none are. Written only through
+   * `PUT /api/work-items/:id/autonomy`, by a person at the browser.
+   */
+  autonomy: workItemAutonomySchema,
 });
 export type WorkItemDetail = z.infer<typeof workItemDetailSchema>;
 

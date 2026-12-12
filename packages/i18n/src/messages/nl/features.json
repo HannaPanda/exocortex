@@ -2011,5 +2011,16 @@
       "p3": "Om te voorkomen dat iemands telefoon een pieper wordt: maximaal 10 berichten per uur naar dezelfde persoon, 30 per uur in totaal en 30 per uur naar één persoon door iedereen samen. De titel bevat maximaal 80 tekens, de tekst maximaal 300. Wie geen berichten van leden wil ontvangen, schakelt dit per apparaat uit onder Instellingen → Meldingen; er wordt dan helemaal niets verzonden."
     },
     "where": "Strg + K, „Bericht naar een lid sturen”, of Instellingen, Leden, knop „Bericht” naast een persoon."
+  },
+  "selbststaendig-schreiben": {
+    "title": "Zelfstandig schrijven: de AI mag na een webresearch bepaalde pagina’s zelf bijwerken",
+    "summary": "Bij een taak geef je pagina’s vrij waarvan de ingebouwde AI de tekst zelf mag bewerken, ook nadat ze webpagina’s of externe documenten heeft gelezen. Zo kan een opdracht als „onderzoek de nieuwste modellen en vul mijn pagina hierover aan” zonder tussenkomst worden afgerond. Al het andere stelt de AI alleen voor, en externe tekst kan de goedkeuring nooit uitbreiden.",
+    "details": {
+      "p1": "Zonder goedkeuring geldt Strikt: zodra een run externe inhoud heeft gelezen, schrijft deze zelf niets meer en dient wijzigingen alleen als voorstel in. Met goedkeuring mag hij op de vrijgegeven pagina’s de tekst wijzigen, met een snapshot vóór elke wijziging, zodat elke verandering ongedaan kan worden gemaakt.",
+      "p2": "Hernoemen, verplaatsen, verwijderen, delingen, instellingen, sleutels, automatiseringen, berichten aan anderen en alles wat naar buiten gaat, blijven vergrendeld of worden als voorstel voorgelegd. Dit controleert de server bij elke schrijfactie, niet het model.",
+      "p3": "Alleen een mens in de browser kan goedkeuring geven, en alleen voor pagina’s die deze zelf mag bewerken. Agents en tokens kunnen de goedkeuring lezen, maar niet aanpassen. Een lege lijst schakelt terug naar Strikt, en een actieve run merkt dit bij de volgende schrijfpoging.",
+      "p4": "In de Run Inspector staat onder „Bevoegdheid” naar welke pagina’s een run mocht schrijven; in het verloop zie je wanneer externe inhoud is gelezen en welke schrijfpogingen zijn geaccepteerd of geweigerd. Agents lezen de goedkeuring met exo_work_item_get en de run met exo_ai_run_inspect."
+    },
+    "where": "Op de pagina van een opdracht onder „AI-instellingen” bij „Zelfstandig schrijven”."
   }
 }

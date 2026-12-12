@@ -9,6 +9,7 @@ import {
   type DelegateWorkRequest,
   type DelegateWorkResponse,
   type DeleteWorkItemResponse,
+  type SetWorkItemAutonomyRequest,
   type StartWorkItemRunRequest,
   type StartWorkItemRunResponse,
   type UpdateWorkItemRequest,
@@ -157,6 +158,19 @@ export function useUpdateWorkItem(workspaceId: string) {
     mutationFn: (input: { workItemId: string; request: UpdateWorkItemRequest }) =>
       apiRequest<WorkItemResponse>(`/api/work-items/${input.workItemId}`, {
         method: 'PATCH',
+        body: input.request,
+      }),
+    onSuccess: writeBack,
+  });
+}
+
+/** Grants or withdraws scoped autonomy (issue #208); an empty list is Strict. */
+export function useSetWorkItemAutonomy(workspaceId: string) {
+  const writeBack = useWriteBack(workspaceId);
+  return useMutation({
+    mutationFn: (input: { workItemId: string; request: SetWorkItemAutonomyRequest }) =>
+      apiRequest<WorkItemResponse>(`/api/work-items/${input.workItemId}/autonomy`, {
+        method: 'PUT',
         body: input.request,
       }),
     onSuccess: writeBack,

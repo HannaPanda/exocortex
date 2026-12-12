@@ -69,6 +69,7 @@ function childDetail() {
     result: null,
     budgetMicroUsd: 100_000,
     writeMode: 'direct',
+    autonomy: { mode: 'strict', pages: [], grantedBy: null, grantedAt: null, blockedBy: null },
     agentProfile: null,
     effectiveBudgetMicroUsd: 100_000,
     spentMicroUsd: 0,

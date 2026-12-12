@@ -64,6 +64,13 @@ function detail() {
     result: null,
     budgetMicroUsd: 500_000,
     writeMode: null,
+    autonomy: {
+      mode: 'strict' as const,
+      pages: [],
+      grantedBy: null,
+      grantedAt: null,
+      blockedBy: null,
+    },
     agentProfile: null,
     effectiveBudgetMicroUsd: 500_000,
     spentMicroUsd: 12_000,

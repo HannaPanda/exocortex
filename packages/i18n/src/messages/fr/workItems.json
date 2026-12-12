@@ -44,7 +44,8 @@
       "childrenAwaited": "attend {count, plural, one {un sous-ordre} many {# sous-ordres} other {# sous-ordres}}",
       "childrenReturned": "{count, plural, one {Le sous-ordre est de retour} many {Les # sous-ordres sont de retour} other {Les # sous-ordres sont de retour}}",
       "childrenReturnedResumed": "{count, plural, one {Le sous-ordre est de retour} many {Les # sous-ordres sont de retour} other {Les # sous-ordres sont de retour}}, le travail continue avec les résultats",
-      "structuredResultRecorded": "a enregistré le résultat structuré"
+      "structuredResultRecorded": "a enregistré le résultat structuré",
+      "autonomyChanged": "a modifié les pages pour l’écriture autonome"
     },
     "trigger": {
       "step": "étape intermédiaire",
@@ -163,7 +164,8 @@
     "runsShowAll": "Afficher les {count} exécutions",
     "historyShowAll": "Afficher les {count} entrées",
     "aiSettingsHeading": "Paramètres de l’IA",
-    "aiSettingsSummary": "Profil : {profile} · Mode d’écriture : {mode}"
+    "aiSettingsSummary": "Profil : {profile} · Mode d’écriture : {mode}",
+    "aiSettingsAutonomy": "{count, plural, one {# page en autonomie} many {# de pages en autonomie} other {# pages en autonomie}}"
   },
   "startRun": {
     "title": "Lancer une exécution de l’IA",
@@ -222,5 +224,19 @@
     "progress": "{total, plural, one {Un sous-ordre} many {# sous-ordres} other {# sous-ordres}} : {open} en cours, {review} à valider, {closed} terminé",
     "awaiting": "En attente de {pending} sur {total, plural, one {un sous-ordre} many {# sous-ordres} other {# sous-ordres}}. Une fois tous retournés, le travail continuera avec leurs résultats.",
     "awaited": "attendu"
+  },
+  "autonomy": {
+    "label": "Écriture autonome",
+    "strict": "Strict (par défaut) : dès que l’IA a lu une page web ou un document externe, elle ne fait plus que proposer des modifications.",
+    "scoped": "{count, plural, one {Sur la page partagée} many {Sur les # de pages partagées} other {Sur les # pages partagées}}, l’IA écrit de manière autonome, même après une recherche web. Pour tout le reste, elle ne fait que des suggestions.",
+    "pages": "Pages partagées",
+    "pageGone": "La page n’existe plus",
+    "help": "Sur ces pages, l’IA ne peut modifier que le texte, avec un instantané avant chaque modification. Renommer, déplacer, supprimer, partager, modifier les paramètres ou toute action vers l’extérieur restent bloqués ou soumis sous forme de proposition. Un texte externe ne peut pas élargir le partage. Sans page, le mode Strict s’applique.",
+    "blocked": {
+      "read_only": "Sans effet actuellement : le mode d’écriture est défini sur « Lecture seule ».",
+      "policy_deny": "Sans effet actuellement : l’espace de travail interdit toute modification à l’IA après consultation de contenus externes.",
+      "mutations_disabled": "Sans effet actuellement : les outils de modification sont désactivés pour l’IA."
+    },
+    "grantedBy": "Partagé par {name} le {when}"
   }
 }

@@ -44,7 +44,8 @@
       "childrenAwaited": "czeka na {count, plural, one {jedno podzadanie} few {# podzadania} many {# podzadań} other {# podzadania}}",
       "childrenReturned": "{count, plural, one {Podzadanie wróciło} few {# podzadania wróciły} many {# podzadań wróciło} other {# podzadania wróciło}}",
       "childrenReturnedResumed": "{count, plural, one {Podzadanie wróciło} few {# podzadania wróciły} many {# podzadań wróciło} other {# podzadania wróciło}}, praca jest kontynuowana z wynikami",
-      "structuredResultRecorded": "wpisuje wynik ustrukturyzowany"
+      "structuredResultRecorded": "wpisuje wynik ustrukturyzowany",
+      "autonomyChanged": "zmienia strony do samodzielnego edytowania"
     },
     "trigger": {
       "step": "stan pośredni",
@@ -163,7 +164,8 @@
     "runsShowAll": "Pokaż wszystkie uruchomienia ({count})",
     "historyShowAll": "Pokaż wszystkie wpisy ({count})",
     "aiSettingsHeading": "Ustawienia AI",
-    "aiSettingsSummary": "Profil: {profile} · Tryb zapisu: {mode}"
+    "aiSettingsSummary": "Profil: {profile} · Tryb zapisu: {mode}",
+    "aiSettingsAutonomy": "{count, plural, one {# strona samodzielnie} few {# strony samodzielnie} many {# stron samodzielnie} other {# strony samodzielnie}}"
   },
   "startRun": {
     "title": "Uruchom AI",
@@ -222,5 +224,19 @@
     "progress": "{total, plural, one {Jedno podzadanie} few {# podzadania} many {# podzadań} other {# podzadania}}: {open} otwartych, {review} do odbioru, {closed} ukończonych",
     "awaiting": "Oczekiwanie na {pending} z {total, plural, one {jednego podzadania} few {# podzadań} many {# podzadań} other {# podzadania}}. Gdy wszystkie wrócą, praca będzie kontynuowana z ich wynikami.",
     "awaited": "oczekiwane"
+  },
+  "autonomy": {
+    "label": "Samodzielne pisanie",
+    "strict": "Ścisły (domyślnie): gdy tylko KI przeczyta stronę internetową lub zewnętrzny dokument, będzie już tylko proponować zmiany.",
+    "scoped": "{count, plural, one {Na udostępnionej stronie} few {Na # udostępnionych stronach} many {Na # udostępnionych stronach} other {Na # udostępnionej strony}} KI pisze samodzielnie, nawet po wyszukiwaniu w sieci. Wszystko inne tylko proponuje.",
+    "pages": "Udostępnione strony",
+    "pageGone": "Strona już nie istnieje",
+    "help": "Na tych stronach KI może zmieniać tylko tekst, z migawką przed każdą zmianą. Zmiana nazwy, przenoszenie, usuwanie, udostępnienia, ustawienia i wszystko, co wychodzi na zewnątrz, pozostaje zablokowane lub jest przedstawiane jako propozycja. Zewnętrzny tekst nie może rozszerzyć udostępnienia. Bez wybranej strony obowiązuje tryb ścisły.",
+    "blocked": {
+      "read_only": "Obecnie nie działa: tryb pisania jest ustawiony na „Tylko do odczytu”.",
+      "policy_deny": "Obecnie nie działa: obszar roboczy w ogóle nie zezwala KI na wprowadzanie zmian po zapoznaniu się z treściami zewnętrznymi.",
+      "mutations_disabled": "Obecnie nie działa: narzędzia modyfikujące są wyłączone dla KI."
+    },
+    "grantedBy": "Udostępnione przez: {name}, {when}"
   }
 }

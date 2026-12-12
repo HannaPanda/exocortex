@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-363 routes are reachable from at least one client; 219 from all three.
+364 routes are reachable from at least one client; 219 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -386,11 +386,12 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/workspaces/:x/trash/deletion-preview` | ✓ | · | · | — |
 | `POST /api/workspaces/:x/work-items` | ✓ | ✓ | ✓ | `exo_work_item_create` |
 | `POST /api/workspaces/:x/workflows` | ✓ | ✓ | ✓ | `exo_workflow_create` |
+| `PUT /api/work-items/:x/autonomy` | ✓ | · | · | — |
 | `PUT /api/workspaces/:x/credentials/:x` | ✓ | · | · | — |
 
 ## Routes the browser reaches and agents do not
 
-87 of them. Each is covered by a documented exemption; the reasons
+88 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -479,6 +480,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/workspaces/:x/search/answer` (reachable from MCP)
 - `POST /api/workspaces/:x/trash/delete`
 - `POST /api/workspaces/:x/trash/deletion-preview`
+- `PUT /api/work-items/:x/autonomy`
 - `PUT /api/workspaces/:x/credentials/:x`
 
 ## Tools offered to one kind of agent only
@@ -527,4 +529,4 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 ---
 
-Counted against 59 documented route exemptions.
+Counted against 60 documented route exemptions.

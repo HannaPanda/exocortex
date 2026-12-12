@@ -130,6 +130,8 @@
     "workflow_revision_conflict": "Le brouillon a été modifié entre-temps. Recharge-le et examine les modifications.",
     "workflow_not_published": "Seul un workflow publié peut être activé.",
     "workflow_human_only": "La publication et l’activation sont décidées par une personne dans le navigateur. Un agent peut rédiger un brouillon, mais pas le valider.",
+    "work_item_autonomy_human_only": "C’est une personne dans le navigateur qui décide des pages que l’IA peut modifier de manière autonome, pas un jeton ni un agent.",
+    "work_item_autonomy_page_invalid": "Seules les pages ordinaires de l’espace de travail de la tâche que tu as le droit de modifier toi-même peuvent être autorisées.",
     "external_mcp_disabled": "Les serveurs MCP externes sont désactivés sur cette instance. Une personne administratrice peut les activer dans les paramètres d’IA.",
     "external_mcp_human_only": "Connecter ou modifier un serveur MCP, ou autoriser ses outils, relève d’une décision humaine dans le navigateur, pas d’un jeton ni d’un agent.",
     "external_mcp_key_taken": "Ce raccourci est déjà utilisé dans cet espace de travail.",

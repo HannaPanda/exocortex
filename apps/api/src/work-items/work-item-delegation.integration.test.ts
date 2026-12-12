@@ -10,6 +10,7 @@ import { AgentProfilesService } from '../agent-profiles/agent-profiles.service';
 import { type ConversationsService } from '../ai/conversations.service';
 import { AppError } from '../common/app-error';
 import { OutboxService } from '../common/outbox.service';
+import { SettingsService } from '../platform/settings.service';
 import { type RealtimeService } from '../realtime/realtime.service';
 
 import { type WorkItemActor } from './work-item-actor';
@@ -96,7 +97,19 @@ beforeAll(async () => {
 
   const checkpoints = new WorkItemCheckpointsService(prisma, access, realtime);
   const profiles = new AgentProfilesService(prisma, access, new OutboxService(prisma, logger));
-  workItems = new WorkItemsService(prisma, access, realtime, conversations, checkpoints, profiles);
+  workItems = new WorkItemsService(
+    prisma,
+    access,
+    realtime,
+    conversations,
+    checkpoints,
+    profiles,
+    new SettingsService(
+      prisma,
+      createLogger({ name: 'test', level: 'silent' }),
+      new OutboxService(prisma, createLogger({ name: 'test', level: 'silent' })),
+    ),
+  );
   delegation = new WorkItemDelegationService(prisma, logger, access, workItems, conversations);
   delegation.onModuleInit();
 

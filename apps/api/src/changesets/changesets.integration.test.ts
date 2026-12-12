@@ -21,6 +21,7 @@ import { DocumentTrashService } from '../documents/document-trash.service';
 import { DocumentWriteCommitService } from '../documents/document-write-commit.service';
 import { DocumentsService } from '../documents/documents.service';
 import { PageLinkIdentityService } from '../documents/page-link-identity.service';
+import { SettingsService } from '../platform/settings.service';
 import { settingsStub } from '../platform/settings.test-support';
 import { type RealtimeService } from '../realtime/realtime.service';
 import { type WorkItemActor } from '../work-items/work-item-actor';
@@ -204,6 +205,11 @@ beforeAll(async () => {
     conversations,
     checkpoints,
     new AgentProfilesService(prisma, access, outbox),
+    new SettingsService(
+      prisma,
+      createLogger({ name: 'test', level: 'silent' }),
+      new OutboxService(prisma, createLogger({ name: 'test', level: 'silent' })),
+    ),
   );
   const questions = new WorkItemQuestionsService(prisma, workItems);
   const resume = new WorkItemResumeService(prisma, workItems, conversations);

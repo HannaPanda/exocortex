@@ -348,6 +348,11 @@ const EXEMPT = [
       'Freezes a workflow draft as the version runs will execute (issue #160, ADR-075). Publishing is the review boundary of issue #165 (ADR-080): an agent may write, copy and validate a draft through `exo_workflow_create`, `exo_workflow_update`, `exo_workflow_duplicate` and `exo_workflow_validate`, and a person at the browser decides which reviewed revision becomes a version -- the API refuses the route to an agent session and a service token. Reading versions is a tool (`exo_workflow_versions`).',
   },
   {
+    route: 'PUT /api/work-items/:x/autonomy',
+    reason:
+      'Grants a work item pages its runs may write by themselves, even after reading foreign text (issue #208, ADR-118). The grant is what every scoped run is held to, so an agent able to write it could widen its own authority; the API refuses the route to every token and to an agent session, like publishing a workflow. Reading the grant is `exo_work_item_get`.',
+  },
+  {
     route: 'POST /api/workflows/:x/activation',
     reason:
       "Switches a published workflow on or off (issue #160, ADR-075). An enabled workflow starts agents by itself on a schedule or on changes, so whether it may is the owner's decision at the browser and never a tool call; the API refuses it to an agent session and a service token (issue #165, ADR-080), and the state is readable through `exo_workflow_get`.",

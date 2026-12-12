@@ -89,3 +89,11 @@ snapshot if the worker or the API reads it later), the mapper, the
 duplicate path, where it is applied (worker or API), the dialog and the
 detail in the browser, the words in `agentProfiles.json`, the `FIELDS_HELP`
 in the tool file, and a line in this document.
+
+## Scoped autonomy (issue #208, ADR-118)
+
+A profile takes part in a work item's grant of pages the way it takes part in
+everything else: it only narrows. A profile at `read_only` leaves every grant
+without effect, its tool domains still limit what a scoped run may call, and
+its workspace confinement still holds. A profile cannot grant pages itself;
+the grant is a person's, on the work item.

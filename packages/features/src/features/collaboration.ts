@@ -160,6 +160,15 @@ export const COLLABORATION_FEATURES: readonly RegisteredFeature[] = [
     ],
   }),
   defineFeature({
+    id: 'selbststaendig-schreiben',
+    area: 'zusammenarbeit',
+    since: '2026-12-12',
+    references: ['#208', 'ADR-118'],
+    ui: {},
+    settings: ['ai.untrustedContentPolicy', 'ai.writeMode'],
+    tools: [],
+  }),
+  defineFeature({
     id: 'arbeitsstaende',
     area: 'zusammenarbeit',
     since: '2026-09-26',

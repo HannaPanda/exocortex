@@ -130,6 +130,8 @@
     "workflow_revision_conflict": "Szkic został w międzyczasie zmieniony. Załaduj go ponownie i przejrzyj zmiany.",
     "workflow_not_published": "Włączyć można tylko opublikowany workflow.",
     "workflow_human_only": "O publikacji i włączeniu decyduje człowiek w przeglądarce. Agent może utworzyć wersję roboczą, ale nie może jej zatwierdzić.",
+    "work_item_autonomy_human_only": "O tym, które strony SI może pisać samodzielnie, decyduje człowiek w przeglądarce, a nie token ani agent.",
+    "work_item_autonomy_page_invalid": "Udostępnić można tylko zwykłe strony z obszaru roboczego zadania, które możesz samodzielnie edytować.",
     "external_mcp_disabled": "Zewnętrzne serwery MCP są wyłączone w tej instancji. Osoba z uprawnieniami administratora może je włączyć w ustawieniach AI.",
     "external_mcp_human_only": "O podłączeniu, zmianie serwera MCP lub udostępnieniu jego narzędzi decyduje człowiek w przeglądarce, a nie token czy agent.",
     "external_mcp_key_taken": "Ten skrót jest już zajęty w tym obszarze roboczym.",

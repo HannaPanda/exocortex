@@ -2011,5 +2011,16 @@
       "p3": "Para no saturar el móvil de nadie: un máximo de 10 mensajes por hora a la misma persona, 30 por hora en total y 30 por hora a una persona sumando los de todo el mundo. El título tiene un límite de 80 caracteres y el texto de 300. Quien no desee recibir mensajes de miembros puede desactivarlos por dispositivo en Ajustes → Notificaciones; en ese caso, no se enviará nada."
     },
     "where": "Strg + K, «Enviar mensaje a un miembro», o en Ajustes, Miembros, botón «Mensaje» junto a una persona."
+  },
+  "selbststaendig-schreiben": {
+    "title": "Escribir de forma autónoma: la IA puede actualizar determinadas páginas por sí misma tras investigar en la web",
+    "summary": "En una tarea autorizas páginas cuyo texto la IA integrada puede modificar por sí misma, incluso después de haber leído páginas web o documentos externos. Así, una tarea como «investiga los modelos actuales y amplía mi página al respecto» puede completarse sin consultas intermedias. Todo lo demás la IA solo lo sugiere, y ningún texto externo puede ampliar la autorización.",
+    "details": {
+      "p1": "Sin autorización se aplica el modo Estricto: en cuanto una ejecución lee contenido externo, ya no escribe nada por sí misma y solo presenta los cambios como sugerencia. Con autorización puede modificar el texto en las páginas aprobadas, con una instantánea antes de cada cambio para poder revertir cualquier modificación.",
+      "p2": "Renombrar, mover, eliminar, usos compartidos, ajustes, claves, automatizaciones, mensajes a otras personas y todo lo que salga al exterior permanecen bloqueados o se presentan como sugerencia. Esto lo comprueba el servidor en cada operación de escritura, no el modelo.",
+      "p3": "Solo una persona en el navegador puede conceder la autorización, y únicamente para páginas que pueda editar. Los agentes y tokens pueden leer la autorización, pero no modificarla. Una lista vacía vuelve al modo Estricto, y una ejecución en curso lo detectará en el siguiente intento de escritura.",
+      "p4": "En el Run Inspector, bajo «Autorización», se indica qué páginas pudo escribir una ejecución; en el historial se muestra cuándo leyó contenido externo y qué intentos de escritura se aceptaron o rechazaron. Los agentes leen la autorización con exo_work_item_get y la ejecución con exo_ai_run_inspect."
+    },
+    "where": "En la página de una tarea, bajo «Ajustes de IA» en «Escribir de forma autónoma»."
   }
 }

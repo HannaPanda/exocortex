@@ -9,11 +9,13 @@ import {
   type PrismaClient,
   raiseAttentionItems,
 } from '@exocortex/database';
+import { createLogger } from '@exocortex/logger';
 
 import { AgentProfilesService } from '../agent-profiles/agent-profiles.service';
 import { type ConversationsService } from '../ai/conversations.service';
 import { AppError } from '../common/app-error';
-import { type OutboxService } from '../common/outbox.service';
+import { OutboxService } from '../common/outbox.service';
+import { SettingsService } from '../platform/settings.service';
 import { type RealtimeService } from '../realtime/realtime.service';
 import { type WorkItemActor } from '../work-items/work-item-actor';
 import { WorkItemCheckpointsService } from '../work-items/work-item-checkpoints.service';
@@ -112,6 +114,11 @@ beforeAll(async () => {
     conversations,
     new WorkItemCheckpointsService(prisma, access, realtime),
     new AgentProfilesService(prisma, access, {} as OutboxService),
+    new SettingsService(
+      prisma,
+      createLogger({ name: 'test', level: 'silent' }),
+      new OutboxService(prisma, createLogger({ name: 'test', level: 'silent' })),
+    ),
   );
   attention = new AttentionService(
     prisma,

@@ -17,6 +17,7 @@ import { type AttentionService } from '../attention/attention.service';
 import { AppError } from '../common/app-error';
 import { runWithRequestContext } from '../common/correlation';
 import { OutboxService } from '../common/outbox.service';
+import { SettingsService } from '../platform/settings.service';
 import { type RealtimeService } from '../realtime/realtime.service';
 import { type WorkItemActor } from '../work-items/work-item-actor';
 import { WorkItemCheckpointsService } from '../work-items/work-item-checkpoints.service';
@@ -158,7 +159,19 @@ beforeAll(async () => {
   const access = new WorkspaceAccessService(prisma);
   const profiles = new AgentProfilesService(prisma, access, new OutboxService(prisma, logger));
   const checkpoints = new WorkItemCheckpointsService(prisma, access, realtime);
-  service = new WorkItemsService(prisma, access, realtime, conversations, checkpoints, profiles);
+  service = new WorkItemsService(
+    prisma,
+    access,
+    realtime,
+    conversations,
+    checkpoints,
+    profiles,
+    new SettingsService(
+      prisma,
+      createLogger({ name: 'test', level: 'silent' }),
+      new OutboxService(prisma, createLogger({ name: 'test', level: 'silent' })),
+    ),
+  );
 
   const suffix = Date.now().toString(36);
   const user = (label: string) =>

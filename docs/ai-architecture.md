@@ -859,6 +859,13 @@ same `exo_*` tool catalogue the external MCP server serves
 
 ## Foreign content and the trust boundary (ADR-030, ADR-096)
 
+One exception is granted ahead of time and never by the model: scoped
+autonomy (issue #208, ADR-118). A person names pages on a work item; a run of
+that item is then a proposing run that may still change the text of exactly
+those pages after reading foreign text, checked in the loop and again in the
+API on every write. The fence, the screening and the prompt are defence in
+depth and grant nothing; see `docs/work-items.md`.
+
 The external MCP surface asks twice before an irreversible write, and both
 clients behind it ask a human anyway. The built-in loop has neither: it executes
 what the model asked for. That is defensible only while every sentence in the

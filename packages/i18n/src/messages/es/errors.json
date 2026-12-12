@@ -130,6 +130,8 @@
     "workflow_revision_conflict": "El borrador se ha modificado mientras tanto. Vuelve a cargarlo y revisa los cambios.",
     "workflow_not_published": "Solo se puede activar un workflow publicado.",
     "workflow_human_only": "La publicación y la activación las decide una persona en el navegador. Un agente puede redactar un borrador, pero no aprobarlo.",
+    "work_item_autonomy_human_only": "Qué páginas puede escribir la IA por su cuenta lo decide una persona en el navegador, no un token ni un agente.",
+    "work_item_autonomy_page_invalid": "Solo se pueden autorizar páginas normales del espacio de trabajo del encargo que puedas editar tú.",
     "external_mcp_disabled": "Los servidores MCP externos están desactivados en esta instancia. Quien administre el sistema puede activarlos en los ajustes de IA.",
     "external_mcp_human_only": "Conectar un servidor MCP, modificarlo o habilitar sus herramientas lo decide una persona en el navegador, no un token ni un agente.",
     "external_mcp_key_taken": "Esta clave abreviada ya está en uso en este espacio de trabajo.",

@@ -33,6 +33,7 @@ import {
 } from '../attention/attention-sync';
 import { AppError } from '../common/app-error';
 import { PRISMA } from '../platform/platform.module';
+import { SettingsService } from '../platform/settings.service';
 import { RealtimeService } from '../realtime/realtime.service';
 
 import {
@@ -43,6 +44,7 @@ import {
 } from './work-item-access';
 import { type WorkItemActor } from './work-item-actor';
 import { attentionView, syncAfterTransition, writeAnswerEvent } from './work-item-attention';
+import { describeAutonomy } from './work-item-autonomy';
 import { budgetStanding } from './work-item-budget';
 import {
   assigneeColumns,
@@ -112,6 +114,7 @@ export class WorkItemsService extends WorkItemTransitions {
     private readonly conversations: ConversationsService,
     private readonly checkpoints: WorkItemCheckpointsService,
     private readonly profiles: AgentProfilesService,
+    private readonly settings: SettingsService,
   ) {
     super();
   }
@@ -145,9 +148,15 @@ export class WorkItemsService extends WorkItemTransitions {
 
   /** The detail with what it needs beyond the row: the budget, and where it came from. */
   private async detailOf(row: WorkItemDetailRow): Promise<WorkItemDetail> {
+    const profile = row.agentProfile ?? row.workspace.agentProfiles[0] ?? null;
     return toWorkItemDetail(row, {
       ...(await budgetStanding(this.prisma, row.id)),
       workflow: await workflowOriginOf(this.prisma, row.workflowExecutionId),
+      autonomy: await describeAutonomy(
+        this.prisma,
+        await this.settings.getForWorkspace(row.workspaceId),
+        { ...row, profileWriteMode: profile?.writeMode ?? null },
+      ),
     });
   }
 

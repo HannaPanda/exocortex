@@ -44,7 +44,8 @@
       "childrenAwaited": "wacht op {count, plural, one {één deeltaak} other {# deeltaken}}",
       "childrenReturned": "{count, plural, one {De deeltaak is} other {De # deeltaken zijn}} terug",
       "childrenReturnedResumed": "{count, plural, one {De deeltaak is} other {De # deeltaken zijn}} terug, het werk gaat door met de resultaten",
-      "structuredResultRecorded": "heeft het gestructureerde resultaat ingevoerd"
+      "structuredResultRecorded": "heeft het gestructureerde resultaat ingevoerd",
+      "autonomyChanged": "heeft de pagina’s voor zelfstandig schrijven gewijzigd"
     },
     "trigger": {
       "step": "tussenstand",
@@ -163,7 +164,8 @@
     "runsShowAll": "Alle {count} runs tonen",
     "historyShowAll": "Alle {count} items tonen",
     "aiSettingsHeading": "AI-instellingen",
-    "aiSettingsSummary": "Profiel: {profile} · Schrijfmodus: {mode}"
+    "aiSettingsSummary": "Profiel: {profile} · Schrijfmodus: {mode}",
+    "aiSettingsAutonomy": "{count, plural, one {# pagina zelfstandig} other {# pagina’s zelfstandig}}"
   },
   "startRun": {
     "title": "AI-run starten",
@@ -222,5 +224,19 @@
     "progress": "{total, plural, one {Eén deeltaak} other {# deeltaken}}: {open} open, {review} ter beoordeling, {closed} afgerond",
     "awaiting": "Wacht op {pending} van {total, plural, one {één deeltaak} other {# deeltaken}}. Als alle delen terug zijn, gaat het werk met hun resultaten verder.",
     "awaited": "verwacht"
+  },
+  "autonomy": {
+    "label": "Zelfstandig schrijven",
+    "strict": "Strikt (standaard): Zodra de AI een webpagina of een extern document heeft gelezen, stelt deze wijzigingen alleen nog voor.",
+    "scoped": "{count, plural, one {Op de goedgekeurde pagina} other {Op de # goedgekeurde pagina’s}} schrijft de AI zelfstandig, ook na webonderzoek. Al het andere stelt deze alleen voor.",
+    "pages": "Goedgekeurde pagina’s",
+    "pageGone": "Pagina bestaat niet meer",
+    "help": "Op deze pagina’s mag de AI alleen de tekst bewerken, met een snapshot vóór elke wijziging. Hernoemen, verplaatsen, verwijderen, delen, instellingen en alles wat naar buiten gaat, blijven vergrendeld of worden als voorstel voorgelegd. Externe tekst kan de goedkeuring niet uitbreiden. Zonder pagina geldt Strikt.",
+    "blocked": {
+      "read_only": "Heeft momenteel geen effect: De schrijfmodus staat op „Alleen-lezen”.",
+      "policy_deny": "Heeft momenteel geen effect: De werkruimte staat na externe inhoud helemaal geen wijzigingen door de AI toe.",
+      "mutations_disabled": "Heeft momenteel geen effect: Aanpassende tools zijn uitgeschakeld voor de AI."
+    },
+    "grantedBy": "Goedgekeurd door {name} op {when}"
   }
 }

@@ -130,6 +130,8 @@
     "workflow_revision_conflict": "Nel frattempo la bozza è stata modificata. Ricaricala e controlla le modifiche.",
     "workflow_not_published": "È possibile attivare solo un workflow pubblicato.",
     "workflow_human_only": "La pubblicazione e l’attivazione vengono decise da un essere umano nel browser. Un agente può scrivere una bozza, ma non approvarla.",
+    "work_item_autonomy_human_only": "Quali pagine l’IA può scrivere autonomamente viene deciso da una persona nel browser, non da un token né da un agente.",
+    "work_item_autonomy_page_invalid": "Si possono autorizzare solo pagine ordinarie dell’area di lavoro dell’attività che puoi modificare tu.",
     "external_mcp_disabled": "I server MCP esterni sono disattivati su questa istanza. Chi amministra il sistema può abilitarli nelle impostazioni dell’IA.",
     "external_mcp_human_only": "Collegare o modificare un server MCP, oppure autorizzarne gli strumenti, spetta a una persona dal browser, non a un token né a un agente.",
     "external_mcp_key_taken": "Questa sigla è già in uso in questa area di lavoro.",

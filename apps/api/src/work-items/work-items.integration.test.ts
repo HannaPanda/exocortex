@@ -11,9 +11,11 @@ import { type ConversationsService } from '../ai/conversations.service';
 import { AppError } from '../common/app-error';
 import { runWithRequestContext } from '../common/correlation';
 import { OutboxService } from '../common/outbox.service';
+import { SettingsService } from '../platform/settings.service';
 import { type RealtimeService } from '../realtime/realtime.service';
 
 import { type WorkItemActor } from './work-item-actor';
+import { WorkItemAutonomyService } from './work-item-autonomy.service';
 import { WorkItemCheckpointsService } from './work-item-checkpoints.service';
 import { WorkItemsService } from './work-items.service';
 
@@ -99,7 +101,19 @@ beforeAll(async () => {
 
   checkpoints = new WorkItemCheckpointsService(prisma, access, realtime);
   profiles = new AgentProfilesService(prisma, access, new OutboxService(prisma, logger));
-  service = new WorkItemsService(prisma, access, realtime, conversations, checkpoints, profiles);
+  service = new WorkItemsService(
+    prisma,
+    access,
+    realtime,
+    conversations,
+    checkpoints,
+    profiles,
+    new SettingsService(
+      prisma,
+      createLogger({ name: 'test', level: 'silent' }),
+      new OutboxService(prisma, createLogger({ name: 'test', level: 'silent' })),
+    ),
+  );
 
   const suffix = Date.now().toString(36);
   const owner = await prisma.user.create({
@@ -807,5 +821,57 @@ describe('agent profiles (issue #143)', () => {
     await expect(asRule(() => create(other.profile.id))).rejects.toMatchObject({
       code: 'forbidden',
     });
+  });
+});
+
+describe('scoped autonomy (issue #208, ADR-118)', () => {
+  it('is granted by a person at the browser only, for editable pages of the workspace', async () => {
+    const autonomy = new WorkItemAutonomyService(
+      prisma,
+      new WorkspaceAccessService(prisma),
+      service,
+    );
+    const item = await createItem('Recherche mit Freigabe');
+    expect(item.autonomy).toMatchObject({ mode: 'strict', pages: [], grantedBy: null });
+
+    const grant = (pageIds: string[], actor: WorkItemActor = human(ownerId), viaBrowser = true) =>
+      autonomy.set({
+        workItemId: item.id,
+        actor,
+        viaBrowser,
+        request: { pageIds },
+        correlationId: 'test',
+      });
+
+    // A token, an agent session and the built-in AI never grant anything.
+    await expect(grant([pageId], human(ownerId), false)).rejects.toMatchObject({
+      code: 'work_item_autonomy_human_only',
+    });
+    await expect(
+      grant([pageId], { kind: 'agent', userId: ownerId, agentLabel: 'Agent' }),
+    ).rejects.toMatchObject({ code: 'work_item_autonomy_human_only' });
+    await expect(
+      grant([pageId], { kind: 'assistant', userId: ownerId, agentLabel: null }),
+    ).rejects.toMatchObject({
+      code: 'work_item_autonomy_human_only',
+    });
+    // Another workspace's page, and a page a guest cannot edit.
+    await expect(grant([foreignPageId])).rejects.toMatchObject({
+      code: 'work_item_autonomy_page_invalid',
+    });
+    await expect(grant([pageId], human(guestId))).rejects.toBeTruthy();
+
+    const granted = await grant([pageId, pageId]);
+    expect(granted.workItem.autonomy).toMatchObject({
+      mode: 'scoped',
+      pages: [{ id: pageId, title: 'Kontext' }],
+      grantedBy: { id: ownerId, name: 'Owner' },
+    });
+    expect(granted.workItem.events.some((event) => event.data.fields?.includes('autonomy'))).toBe(
+      true,
+    );
+
+    const withdrawn = await grant([]);
+    expect(withdrawn.workItem.autonomy).toMatchObject({ mode: 'strict', grantedBy: null });
   });
 });

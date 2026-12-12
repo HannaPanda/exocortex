@@ -2011,5 +2011,16 @@
       "p3": "Damit niemandes Handy zum Pager wird: höchstens 10 Nachrichten pro Stunde an dieselbe Person, 30 pro Stunde insgesamt und 30 pro Stunde an eine Person von allen zusammen. Der Titel hat höchstens 80 Zeichen, der Text höchstens 300. Wer keine Nachrichten von Mitgliedern hören will, schaltet sie unter Einstellungen → Benachrichtigungen pro Gerät ab; dann wird gar nichts verschickt."
     },
     "where": "Strg + K, „Nachricht an ein Mitglied schicken“, oder Einstellungen, Mitglieder, Knopf „Nachricht“ neben einer Person."
+  },
+  "selbststaendig-schreiben": {
+    "title": "Selbstständig schreiben: die KI darf nach einer Webrecherche bestimmte Seiten selbst aktualisieren",
+    "summary": "An einem Auftrag gibst du Seiten frei, deren Text die eingebaute KI selbst ändern darf, auch nachdem sie Webseiten oder fremde Dokumente gelesen hat. So kann ein Auftrag wie „recherchiere die aktuellen Modelle und ergänze meine Seite dazu“ ohne Rückfrage fertig werden. Alles andere schlägt die KI nur vor, und kein fremder Text kann die Freigabe erweitern.",
+    "details": {
+      "p1": "Ohne Freigabe gilt Streng: Sobald ein Lauf Fremdinhalt gelesen hat, schreibt er nichts mehr selbst und legt Änderungen nur als Vorschlag vor. Mit Freigabe darf er auf den freigegebenen Seiten den Text ändern, mit einem Snapshot vor jeder Änderung, sodass sich jede Änderung zurücknehmen lässt.",
+      "p2": "Umbenennen, Verschieben, Löschen, Freigaben, Einstellungen, Schlüssel, Automationen, Nachrichten an andere und alles, was nach außen geht, bleiben gesperrt oder werden als Vorschlag vorgelegt. Das prüft der Server bei jedem Schreibvorgang, nicht das Modell.",
+      "p3": "Freigeben kann nur ein Mensch im Browser, und nur Seiten, die er selbst bearbeiten darf. Agenten und Tokens können die Freigabe lesen, aber nicht ändern. Eine leere Liste schaltet zurück auf Streng, und ein laufender Lauf merkt das beim nächsten Schreibversuch.",
+      "p4": "Im Run Inspector steht unter „Befugnis“, welche Seiten ein Lauf schreiben durfte; im Ablauf steht, wann er Fremdinhalt gelesen hat und welche Schreibversuche angenommen oder abgelehnt wurden. Agenten lesen die Freigabe mit exo_work_item_get und den Lauf mit exo_ai_run_inspect."
+    },
+    "where": "Auf der Seite eines Auftrags unter „KI-Einstellungen“ bei „Selbstständig schreiben“."
   }
 }

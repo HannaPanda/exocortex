@@ -44,7 +44,8 @@
       "childrenAwaited": "in attesa di {count, plural, one {un sotto-incarico} many {# sotto-incarichi} other {# sotto-incarichi}}",
       "childrenReturned": "{count, plural, one {Il sotto-incarico è completato} many {# sotto-incarichi sono completati} other {# sotto-incarichi sono completati}}",
       "childrenReturnedResumed": "{count, plural, one {Il sotto-incarico è completato} many {# sotto-incarichi sono completati} other {# sotto-incarichi sono completati}}, il lavoro prosegue con i risultati",
-      "structuredResultRecorded": "ha registrato il risultato strutturato"
+      "structuredResultRecorded": "ha registrato il risultato strutturato",
+      "autonomyChanged": "ha modificato le pagine per la scrittura autonoma"
     },
     "trigger": {
       "step": "stato intermedio",
@@ -163,7 +164,8 @@
     "runsShowAll": "Mostra tutte le {count} esecuzioni",
     "historyShowAll": "Mostra tutte le {count} voci",
     "aiSettingsHeading": "Impostazioni IA",
-    "aiSettingsSummary": "Profilo: {profile} · Modalità di scrittura: {mode}"
+    "aiSettingsSummary": "Profilo: {profile} · Modalità di scrittura: {mode}",
+    "aiSettingsAutonomy": "{count, plural, one {# pagina in autonomia} many {# pagine in autonomia} other {# pagine in autonomia}}"
   },
   "startRun": {
     "title": "Avvia esecuzione dell’IA",
@@ -222,5 +224,19 @@
     "progress": "{total, plural, one {Un sotto-incarico} many {# sotto-incarichi} other {# sotto-incarichi}}: {open} da svolgere, {review} in revisione, {closed} completati",
     "awaiting": "In attesa di {pending} su {total, plural, one {un sotto-incarico} many {# sotto-incarichi} other {# sotto-incarichi}}. Quando tutti saranno completati, il lavoro proseguirà con i relativi risultati.",
     "awaited": "atteso"
+  },
+  "autonomy": {
+    "label": "Scrittura autonoma",
+    "strict": "Rigoroso (predefinito): non appena l’IA legge una pagina web o un documento esterno, si limita a proporre modifiche.",
+    "scoped": "{count, plural, one {Sulla pagina approvata} many {Sulle # pagine approvate} other {Sulle # pagine approvate}} l’IA scrive in autonomia, anche dopo una ricerca web. Per tutto il resto si limita a proporre modifiche.",
+    "pages": "Pagine approvate",
+    "pageGone": "Pagina non più disponibile",
+    "help": "Su queste pagine l’IA può modificare solo il testo, con uno snapshot prima di ogni modifica. Ridenominazione, spostamento, eliminazione, condivisioni, impostazioni e qualsiasi azione esterna restano bloccati o vengono proposti come suggerimento. I testi esterni non possono estendere l’approvazione. Senza pagine si applica Rigoroso.",
+    "blocked": {
+      "read_only": "Al momento non ha effetto: la modalità di scrittura è impostata su «Sola lettura».",
+      "policy_deny": "Al momento non ha effetto: l’area di lavoro non consente alcuna modifica all’IA dopo la lettura di contenuti esterni.",
+      "mutations_disabled": "Al momento non ha effetto: gli strumenti di modifica sono disattivati per l’IA."
+    },
+    "grantedBy": "Approvazione concessa da {name} il {when}"
   }
 }

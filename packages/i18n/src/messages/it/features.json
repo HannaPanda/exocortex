@@ -2011,5 +2011,16 @@
       "p3": "Per evitare che il telefono di qualcuno si trasformi in un cercapersone: al massimo 10 messaggi all’ora alla stessa persona, 30 all’ora in totale e 30 all’ora a una persona da parte di tutti complessivamente. Il titolo ha un massimo di 80 caratteri, il testo un massimo di 300. Se non vuoi ricevere messaggi dai membri, puoi disattivarli per dispositivo in Impostazioni → Notifiche; in tal caso non verrà spedito nulla."
     },
     "where": "Strg + K, „Invia un messaggio a un membro”, oppure Impostazioni, Membri, pulsante „Messaggio” accanto a una persona."
+  },
+  "selbststaendig-schreiben": {
+    "title": "Scrittura autonoma: l’IA può aggiornare autonomamente determinate pagine dopo una ricerca sul Web",
+    "summary": "In un incarico puoi autorizzare le pagine di cui l’IA integrata può modificare il testo in autonomia, anche dopo aver letto pagine web o documenti esterni. In questo modo un incarico come «fai una ricerca sui modelli attuali e aggiorna la mia pagina al riguardo» può completarsi senza richieste di conferma. Per tutto il resto l’IA propone soltanto le modifiche, e nessun testo esterno può estendere l’autorizzazione.",
+    "details": {
+      "p1": "Senza autorizzazione si applica la modalità Rigida: non appena un’esecuzione ha letto contenuti esterni, non scrive più nulla da sola e presenta le modifiche solo come proposta. Con l’autorizzazione può modificare il testo sulle pagine autorizzate, creando uno snapshot prima di ogni modifica in modo che qualsiasi cambiamento possa essere annullato.",
+      "p2": "Rinominare, spostare, eliminare, condivisioni o approvazioni, impostazioni, chiavi, automazioni, messaggi ad altri e tutto ciò che va verso l’esterno rimangono bloccati o vengono presentati come proposta. La verifica viene eseguita dal server a ogni scrittura, non dal modello.",
+      "p3": "L’autorizzazione può essere concessa solo da una persona nel browser, e solo per pagine che può modificare personalmente. Gli agenti e i token possono leggere l’autorizzazione, ma non modificarla. Un elenco vuoto ripristina la modalità Rigida, e un’esecuzione in corso se ne accorge al successivo tentativo di scrittura.",
+      "p4": "Nel Run Inspector, alla voce «Autorizzazione», trovi quali pagine un’esecuzione poteva scrivere; nella cronologia è indicato quando ha letto contenuti esterni e quali tentativi di scrittura sono stati accettati o rifiutati. Gli agenti leggono l’autorizzazione con exo_work_item_get e l’esecuzione con exo_ai_run_inspect."
+    },
+    "where": "Nella pagina di un incarico, sotto «Impostazioni IA» alla voce «Scrittura autonoma»."
   }
 }

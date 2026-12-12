@@ -130,6 +130,8 @@
     "workflow_revision_conflict": "O rascunho foi alterado enquanto isso. Recarregue-o e confira a alteração.",
     "workflow_not_published": "Só é possível ativar um workflow publicado.",
     "workflow_human_only": "A publicação e a ativação são decididas por uma pessoa no navegador. Um agente pode redigir um rascunho, mas não liberá-lo.",
+    "work_item_autonomy_human_only": "Quais páginas a IA pode editar de forma autônoma é uma decisão de uma pessoa no navegador, não de um token e não de um agente.",
+    "work_item_autonomy_page_invalid": "Só é possível liberar páginas normais do espaço de trabalho da tarefa que você mesmo possa editar.",
     "external_mcp_disabled": "Servidores MCP externos estão desativados nesta instância. A administração pode ativá-los nas configurações de IA.",
     "external_mcp_human_only": "Conectar ou alterar um servidor MCP, ou aprovar suas ferramentas, é uma decisão de uma pessoa no navegador, não de um token e não de um agente.",
     "external_mcp_key_taken": "Este identificador já está em uso neste espaço de trabalho.",

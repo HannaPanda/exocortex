@@ -26,6 +26,7 @@ outlives the runs that attempt it.
 | `GET /api/work-items/:id`                  | detail with refs, children, runs, budget and history                                                                                                            |
 | `PATCH /api/work-items/:id`                | partial update; `null` clears, the ref lists replace                                                                                                            |
 | `POST /api/work-items/:id/notes`           | a note in the history                                                                                                                                           |
+| `PUT /api/work-items/:id/autonomy`         | grant pages the runs may write by themselves (`pageIds`, empty is Strict); a person at the browser only (issue #208, ADR-118)                                   |
 | `POST /api/work-items/:id/runs`            | an attempt by the built-in AI in a conversation of its own                                                                                                      |
 | `DELETE /api/work-items/:id`               | for good; requester or workspace admin                                                                                                                          |
 | `GET /api/work-items/:id/checkpoints`      | the recorded working states, newest first (`limit`, default 20)                                                                                                 |
@@ -103,6 +104,32 @@ it into the run's service token. Tightening is anybody's who may change the
 item; loosening takes a person or a token with `write`
 (`assertWriteModeChange`). A proposing run hands its changes in as a
 changeset, which moves the work into `review`; see `docs/changesets.md`.
+
+## Scoped autonomy (issue #208, ADR-118)
+
+`autonomousPageIds` lists pages a person granted this work's runs to write by
+themselves, even after reading the web or a foreign file. Empty is Strict and
+the default. Only `PUT /api/work-items/:id/autonomy` writes it, and only from
+a browser session of a person (`work_item_autonomy_human_only` for every
+token and agent session); each page must be an ordinary page of the item's
+workspace that the granting person may edit (`work_item_autonomy_page_invalid`).
+The change is an `updated` event with `fields: ['autonomy']`. The detail
+answers with `autonomy`: the pages by title, who granted them and when, and
+`blockedBy` when something stricter keeps a run from using them (`read_only`,
+`policy_deny`, `mutations_disabled`). A grant is never copied to a child, a
+duplicate or an eval case.
+
+When a run starts, `resolveRunAutonomyFor` meets the grant with the run's
+write mode, `ai.untrustedContentPolicy`, `ai.mutatingToolsEnabled` and an eval
+replay. A run that keeps it is a proposing run (`writeMode` at most `propose`)
+with the granted ids on `ai_run.autonomousPageIds`. The loop (`decideMutation`
+with `scope`) and the API (`TokenScopeGuard`) then let exactly four content
+writes through on a granted page (`AUTONOMOUS_WRITE_TOOLS`,
+`autonomousWriteTarget`); the API also wants the page in the work item's
+current grant and the run still running. Everything else is a proposal or a
+refusal (`outside_scope`). After foreign text the scoped run keeps its
+reporting tools (`AUTONOMOUS_REPORT_TOOLS`) so it can finish alone, but not
+delegation. The run inspector shows the grant a run held under "Befugnis".
 
 ## Agent profile (issue #143, ADR-071)
 
