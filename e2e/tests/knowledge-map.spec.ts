@@ -73,4 +73,54 @@ test.describe('knowledge map', () => {
     await expect(page.getByTestId('map-appearance').getByRole('status')).toHaveText('Standard');
     await expect(reset).toBeDisabled();
   });
+
+  test('plays the real day as the screensaver (issue #191)', async ({ page, baseURL }) => {
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    const workspaceId = workspaceIdFrom(page);
+
+    const created = await page.request.post(`/api/workspaces/${workspaceId}/documents`, {
+      data: { title: `Zeitraffer ${Date.now().toString(36)}`, type: 'PAGE' },
+    });
+    expect(created.ok(), await created.text()).toBe(true);
+    const { id: documentId } = (await created.json()) as { id: string };
+    try {
+      // The new page is in the day, as a person's, and nothing else is answered.
+      const answer = await page.request.get(`/api/workspaces/${workspaceId}/map/activity`);
+      expect(answer.ok(), await answer.text()).toBe(true);
+      const body = (await answer.json()) as {
+        events: { documentId: string; kind: string; actor: string; at: string }[];
+      };
+      expect(body.events).toContainEqual(
+        expect.objectContaining({ documentId, kind: 'created', actor: 'person' }),
+      );
+      for (const event of body.events) {
+        expect(Object.keys(event).sort()).toEqual(['actor', 'at', 'documentId', 'kind']);
+      }
+
+      await page.goto(`/arbeitsbereich/${workspaceId}/karte`);
+      await expect(page.getByTestId('map-screensaver-replay')).toBeVisible({ timeout: 30_000 });
+      await expect(page.getByTestId('map-screensaver-replay')).toHaveAttribute(
+        'aria-checked',
+        'true',
+      );
+      await page.getByTestId('map-screensaver').click();
+      const caption = page.getByTestId('map-screensaver-caption');
+      await expect(caption).toHaveAttribute('data-source', 'replay', { timeout: 15_000 });
+      await expect(caption).toContainText('Zeitraffer der letzten 24 Stunden');
+      await page.getByTestId('map-screensaver-exit').click();
+      await expect(caption).toHaveCount(0);
+
+      // Switched to the walkers, the caption says the light is imagined.
+      await page.getByTestId('map-screensaver-replay').click();
+      await page.getByTestId('map-screensaver').click();
+      await expect(caption).toHaveAttribute('data-source', 'simulated');
+      await page.getByTestId('map-screensaver-exit').click();
+      await page.getByTestId('map-screensaver-replay').click();
+    } finally {
+      await page.request.delete(`/api/documents/${documentId}`, {
+        headers: { origin: baseURL as string },
+      });
+    }
+  });
 });

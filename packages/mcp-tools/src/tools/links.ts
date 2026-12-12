@@ -5,6 +5,11 @@ import {
   type DocumentLinksResponse,
   documentLinksResponseSchema,
   idSchema,
+  KNOWLEDGE_MAP_ACTIVITY_DEFAULT_HOURS,
+  KNOWLEDGE_MAP_ACTIVITY_MAX_HOURS,
+  type KnowledgeMapActivityResponse,
+  knowledgeMapActivityResponseSchema,
+  type KnowledgeMapActor,
   type KnowledgeMapEdge,
   knowledgeMapEdgeKindSchema,
   type KnowledgeMapResponse,
@@ -268,8 +273,79 @@ export const knowledgeMapTool: AnyToolDefinition = defineTool({
   },
 });
 
+const ACTOR_LABEL: Record<KnowledgeMapActor, string> = {
+  person: 'Menschen',
+  assistant: 'eingebaute KI',
+  agent: 'externe Agenten',
+};
+
+/** How many of the busiest pages the text names. */
+const BUSIEST_PAGES = 10;
+
+/** The time lapse in numbers: what happened, by whom, and where most of it. */
+export function renderKnowledgeMapActivity(result: KnowledgeMapActivityResponse): string {
+  const { events } = result;
+  if (events.length === 0) {
+    return `Zwischen ${result.since} und ${result.until} ist auf der Karte nichts geschehen.`;
+  }
+  const count = (predicate: (event: (typeof events)[number]) => boolean): number =>
+    events.filter(predicate).length;
+  const kinds = [
+    `${count((event) => event.kind === 'read')} gelesen`,
+    `${count((event) => event.kind === 'write')} geschrieben`,
+    `${count((event) => event.kind === 'created')} neu angelegt`,
+  ].join(', ');
+  const actors = (Object.keys(ACTOR_LABEL) as KnowledgeMapActor[])
+    .map((actor) => `${ACTOR_LABEL[actor]} ${count((event) => event.actor === actor)}`)
+    .join(', ');
+  const perPage = new Map<string, number>();
+  for (const event of events)
+    perPage.set(event.documentId, (perPage.get(event.documentId) ?? 0) + 1);
+  const busiest = [...perPage.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, BUSIEST_PAGES)
+    .map(([documentId, times]) => `- ${documentId}: ${times}×`);
+  return [
+    `${events.length} Zugriffe zwischen ${result.since} und ${result.until}` +
+      (result.truncated ? ' (die ältesten fehlen, es waren mehr)' : '') +
+      `: ${kinds}. Davon ${actors}.`,
+    `Meistberührte Seiten:\n${busiest.join('\n')}`,
+  ].join('\n\n');
+}
+
+export const knowledgeMapActivityTool: AnyToolDefinition = defineTool({
+  name: 'exo_knowledge_map_activity',
+  description:
+    'Liest, was in einem Arbeitsbereich zuletzt gelesen, geschrieben und angelegt wurde, für den ' +
+    'Zeitraffer der Wissenskarte: je Ereignis Seiten-ID, Art (read, write, created), Zeitpunkt ' +
+    'und die Art des Akteurs (person, assistant für die eingebaute KI, agent für externe ' +
+    'Agenten), nie Inhalt und nie Namen. Lesezugriffe externer Agenten werden nicht gespeichert ' +
+    `und fehlen. hours reicht 1 bis ${KNOWLEDGE_MAP_ACTIVITY_MAX_HOURS} Stunden zurück, ` +
+    `Standard ${KNOWLEDGE_MAP_ACTIVITY_DEFAULT_HOURS}.`,
+  inputSchema: z.object({
+    workspaceId: idSchema,
+    hours: z.number().int().min(1).max(KNOWLEDGE_MAP_ACTIVITY_MAX_HOURS).optional(),
+  }),
+  surfaces: ['mcp', 'ai'],
+  domain: 'pages',
+  mutating: false,
+  async execute(client, input) {
+    const query = input.hours === undefined ? '' : `?hours=${input.hours}`;
+    const result = await client.request({
+      method: 'GET',
+      path: `/api/workspaces/${input.workspaceId}/map/activity${query}`,
+      responseSchema: knowledgeMapActivityResponseSchema,
+    });
+    return {
+      text: truncateText(renderKnowledgeMapActivity(result), MAX_LINKS_TEXT_CHARS).text,
+      data: result,
+    };
+  },
+});
+
 export const LINK_TOOLS: readonly AnyToolDefinition[] = [
   pageBacklinksTool,
   pageRelatedTool,
   knowledgeMapTool,
+  knowledgeMapActivityTool,
 ];

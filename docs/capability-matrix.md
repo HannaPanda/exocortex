@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-364 routes are reachable from at least one client; 219 from all three.
+365 routes are reachable from at least one client; 220 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -183,6 +183,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/workspaces/:x/invitations` | · | ✓ | ✓ | `exo_invitation_list` |
 | `GET /api/workspaces/:x/large-uploads` | · | ✓ | ✓ | `exo_attachment_large_upload_list` |
 | `GET /api/workspaces/:x/map` | ✓ | ✓ | ✓ | `exo_knowledge_map` |
+| `GET /api/workspaces/:x/map/activity` | ✓ | ✓ | ✓ | `exo_knowledge_map_activity` |
 | `GET /api/workspaces/:x/mcp-servers` | ✓ | · | · | — |
 | `GET /api/workspaces/:x/members` | ✓ | ✓ | ✓ | `exo_workspace_members` |
 | `GET /api/workspaces/:x/notion-imports` | ✓ | ✓ | ✓ | `exo_notion_import_list` |

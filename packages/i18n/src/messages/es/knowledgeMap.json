@@ -17,7 +17,11 @@
     "fit": "Mostrar todo",
     "screensaver": "Salvapantallas",
     "screensaverExit": "Salir del salvapantallas (Esc)",
-    "appearance": "Apariencia"
+    "appearance": "Apariencia",
+    "screensaverReplay": "Cámara rápida de las últimas 24 horas",
+    "screensaverReplayStep": "{time}: {actor, select, person {una persona} assistant {la IA integrada} other {un agente externo}} {kind, select, read {lee} created {crea} other {escribe}}",
+    "screensaverSimulated": "Agentes simulados, solo luz",
+    "screensaverFellBack": "No ha pasado nada aquí en las últimas 24 horas. Agentes simulados toman el control, solo luz."
   },
   "legend": {
     "title": "Líneas",
@@ -29,7 +33,9 @@
     "calm": "Calma",
     "calmHint": "Detiene el espacio y apaga las luces en movimiento.",
     "follow": "Seguir a la IA",
-    "followHint": "Vuela hasta la página que una ejecución está leyendo o escribiendo en este momento."
+    "followHint": "Vuela hasta la página que una ejecución está leyendo o escribiendo en este momento.",
+    "replay": "Cámara rápida en el salvapantallas",
+    "replayHint": "El salvapantallas reproduce lo que realmente se ha leído, escrito y creado en las últimas 24 horas; aproximadamente un día en dos minutos y medio. Desactivado: agentes simulados."
   },
   "timeline": {
     "label": "Viaje en el tiempo",

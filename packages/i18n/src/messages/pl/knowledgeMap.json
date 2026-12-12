@@ -17,7 +17,11 @@
     "fit": "Pokaż wszystko",
     "screensaver": "Wygaszacz ekranu",
     "screensaverExit": "Zamknij wygaszacz ekranu (Esc)",
-    "appearance": "Wygląd"
+    "appearance": "Wygląd",
+    "screensaverReplay": "Wycinek w czasie z ostatnich 24 godzin",
+    "screensaverReplayStep": "{time}: {actor, select, person {człowiek} assistant {wbudowana SI} other {zewnętrzny agent}} {kind, select, read {czyta} created {tworzy} other {zapisuje}}",
+    "screensaverSimulated": "Wymyśleni agenci, tylko światło",
+    "screensaverFellBack": "W ostatnich 24 godzinach nic się tu nie wydarzyło. Wymyśleni agenci przejmują kontrolę, tylko światło."
   },
   "legend": {
     "title": "Linie",
@@ -29,7 +33,9 @@
     "calm": "Spokój",
     "calmHint": "Zatrzymuje przestrzeń i wyłącza wędrujące światła.",
     "follow": "Śledź AI",
-    "followHint": "Przelatuje do strony, którą aktualnie odczytuje lub zapisuje proces."
+    "followHint": "Przelatuje do strony, którą aktualnie odczytuje lub zapisuje proces.",
+    "replay": "Wycinek w czasie w wygaszaczu ekranu",
+    "replayHint": "Wygaszacz ekranu odtwarza to, co rzeczywiście czytano, pisano i tworzono w ciągu ostatnich 24 godzin – około jednego dnia w dwie i pół minuty. Wyłączony: wymyśleni agenci."
   },
   "timeline": {
     "label": "Oś czasu",

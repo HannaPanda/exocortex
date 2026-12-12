@@ -98,6 +98,8 @@ export function MapLegend({
   onCalmChange,
   follow,
   onFollowChange,
+  replay,
+  onReplayChange,
 }: {
   shown: ReadonlySet<KnowledgeMapEdgeKind>;
   onToggleKind: (kind: KnowledgeMapEdgeKind) => void;
@@ -105,10 +107,14 @@ export function MapLegend({
   onCalmChange: (calm: boolean) => void;
   follow: boolean;
   onFollowChange: (follow: boolean) => void;
+  /** The screensaver plays the real day rather than the imagined walkers (issue #191). */
+  replay: boolean;
+  onReplayChange: (replay: boolean) => void;
 }) {
   const t = useTranslations('knowledgeMap.legend');
   const calmId = React.useId();
   const followId = React.useId();
+  const replayId = React.useId();
   return (
     <section
       aria-label={t('title')}
@@ -152,6 +158,18 @@ export function MapLegend({
             {t('follow')}
           </Label>
           <Switch id={followId} size="sm" checked={follow} onCheckedChange={onFollowChange} />
+        </div>
+        <div className="flex items-center justify-between gap-2" title={t('replayHint')}>
+          <Label htmlFor={replayId} className="text-xs">
+            {t('replay')}
+          </Label>
+          <Switch
+            id={replayId}
+            size="sm"
+            checked={replay}
+            onCheckedChange={onReplayChange}
+            data-testid="map-screensaver-replay"
+          />
         </div>
       </div>
     </section>

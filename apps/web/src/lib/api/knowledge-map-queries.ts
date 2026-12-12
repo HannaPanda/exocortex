@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import {
+  type KnowledgeMapActivityResponse,
   type KnowledgeMapAppearancePatch,
   type KnowledgeMapAppearanceResponse,
   type KnowledgeMapResponse,
@@ -26,6 +27,19 @@ export function useKnowledgeMap(workspaceId: string) {
     staleTime: Infinity,
     refetchOnWindowFocus: false,
   });
+}
+
+/**
+ * What was read, written and created in the workspace over the last day, for
+ * the screensaver's time lapse (issue #191). Asked once per pass rather than
+ * kept in the cache: each pass wants the day as it is now.
+ */
+export function fetchKnowledgeMapActivity(
+  workspaceId: string,
+): Promise<KnowledgeMapActivityResponse> {
+  return apiRequest<KnowledgeMapActivityResponse>(
+    `/api/workspaces/${workspaceId}/map/activity?hours=24`,
+  );
 }
 
 export const knowledgeMapAppearanceKey = ['me', 'knowledge-map-appearance'] as const;

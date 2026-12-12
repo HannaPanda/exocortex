@@ -16,6 +16,8 @@ import {
 
 import { useKnowledgeMapCommands } from '@/components/palette/knowledge-map-commands';
 import { useKnowledgeMap } from '@/lib/api/knowledge-map-queries';
+import { useFormatter } from '@/lib/formatter';
+import { usePersistentState } from '@/lib/use-persistent-state';
 
 import { MapAppearancePanel } from './map-appearance-panel';
 import { MapCanvas } from './map-canvas';
@@ -23,9 +25,10 @@ import { type MapEngine } from './map-engine';
 import { type MapGraph, mergeGraph, type PulseKind, timelineBounds, tourStops } from './map-model';
 import { MapHeader, MapLegend, MapTimeline } from './map-overlays';
 import { MapActivityFeed, MapAsk, MapNodeCard, type MapTour, TOUR_STOPS } from './map-panels';
+import { DEFAULT_SCREENSAVER_MODE, parseScreensaverMode } from './map-replay';
 import { useMapAppearance } from './use-map-appearance';
 import { useMapLive } from './use-map-live';
-import { useMapScreensaver } from './use-map-screensaver';
+import { type ScreensaverShowing, useMapScreensaver } from './use-map-screensaver';
 
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
@@ -77,6 +80,12 @@ export function KnowledgeMapScreen({ workspaceId }: { workspaceId: string }) {
   const [tour, setTour] = React.useState<MapTour | null>(null);
   const [appearanceOpen, setAppearanceOpen] = React.useState(false);
   const [screensaver, setScreensaver] = React.useState(false);
+  // The real day or the imagined walkers (issue #191); this browser's choice.
+  const [screensaverMode, setScreensaverMode] = usePersistentState(
+    'exocortex.knowledgeMap.screensaver',
+    DEFAULT_SCREENSAVER_MODE,
+    parseScreensaverMode,
+  );
   const roomRef = React.useRef<HTMLDivElement | null>(null);
   const graphRef = React.useRef<MapGraph | null>(null);
   const appearance = useMapAppearance();
@@ -151,7 +160,14 @@ export function KnowledgeMapScreen({ workspaceId }: { workspaceId: string }) {
     [engine, selected, tour],
   );
   const feed = useMapLive({ workspaceId, onPulse, onFollow, follow });
-  useMapScreensaver({ active: screensaver, graph, onPulse, onDwell: setSelected });
+  const showing = useMapScreensaver({
+    active: screensaver,
+    mode: screensaverMode,
+    workspaceId,
+    graph,
+    onPulse,
+    onDwell: setSelected,
+  });
 
   const onResults = React.useCallback(
     (asked: string, hitIds: string[]): boolean => {
@@ -247,6 +263,7 @@ export function KnowledgeMapScreen({ workspaceId }: { workspaceId: string }) {
         </div>
       ) : null}
 
+      {showing !== null ? <ScreensaverCaption showing={showing} /> : null}
       {screensaver ? (
         <Button
           variant="ghost"
@@ -312,6 +329,8 @@ export function KnowledgeMapScreen({ workspaceId }: { workspaceId: string }) {
                 onCalmChange={setCalm}
                 follow={follow}
                 onFollowChange={setFollow}
+                replay={screensaverMode === 'replay'}
+                onReplayChange={(on) => setScreensaverMode(on ? 'replay' : 'simulated')}
               />
             </div>
             <div className="flex min-w-0 flex-1 justify-center">
@@ -328,6 +347,45 @@ export function KnowledgeMapScreen({ workspaceId }: { workspaceId: string }) {
           </div>
         </div>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * What the screensaver is playing, in words (Map-Is-A-Room: every state is
+ * also named in text): the real moment and the kind of actor during the time
+ * lapse, or that the walkers are imagined. As faint as the exit beside it.
+ */
+function ScreensaverCaption({ showing }: { showing: ScreensaverShowing }) {
+  const t = useTranslations('knowledgeMap.screen');
+  const format = useFormatter();
+  if (showing.source === 'loading') return null;
+  let line: string;
+  let detail: string | null = null;
+  if (showing.source === 'simulated') {
+    line = showing.fellBack ? t('screensaverFellBack') : t('screensaverSimulated');
+  } else {
+    line = t('screensaverReplay');
+    if (showing.at !== null && showing.actor !== null && showing.kind !== null) {
+      detail = t('screensaverReplayStep', {
+        time: format.dateTime(new Date(showing.at), {
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+        }),
+        actor: showing.actor,
+        kind: showing.kind,
+      });
+    }
+  }
+  return (
+    <div
+      className="pointer-events-none absolute top-3 left-3 max-w-sm text-xs text-muted-foreground opacity-60"
+      data-testid="map-screensaver-caption"
+      data-source={showing.source}
+    >
+      <p>{line}</p>
+      {detail !== null ? <p className="exocortex-numeric">{detail}</p> : null}
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { type ExocortexApiClient } from '../client.js';
 
-import { pageBacklinksTool, pageRelatedTool } from './links.js';
+import { knowledgeMapActivityTool, pageBacklinksTool, pageRelatedTool } from './links.js';
 
 interface RecordedCall {
   method: string;
@@ -199,5 +199,45 @@ describe('pageRelatedTool', () => {
   it('is a read-only tool on both surfaces', () => {
     expect(pageRelatedTool.mutating).toBe(false);
     expect([...pageRelatedTool.surfaces].sort()).toEqual(['ai', 'mcp']);
+  });
+});
+
+describe('knowledgeMapActivityTool (issue #191)', () => {
+  const activity = {
+    workspaceId: 'ws12345678',
+    since: '2026-12-11T12:00:00.000Z',
+    until: '2026-12-12T12:00:00.000Z',
+    events: [
+      {
+        documentId: 'doc1234567',
+        kind: 'read',
+        actor: 'assistant',
+        at: '2026-12-12T10:00:00.000Z',
+      },
+      { documentId: 'doc1234567', kind: 'write', actor: 'person', at: '2026-12-12T11:00:00.000Z' },
+      { documentId: 'doc7654321', kind: 'created', actor: 'agent', at: '2026-12-12T11:30:00.000Z' },
+    ],
+    truncated: false,
+  };
+
+  it('asks for the window it was given and counts what happened', async () => {
+    const { client, calls } = createFakeClient(activity);
+    const result = await knowledgeMapActivityTool.run(client, {
+      workspaceId: 'ws12345678',
+      hours: 6,
+    });
+    expect(calls).toEqual([
+      { method: 'GET', path: '/api/workspaces/ws12345678/map/activity?hours=6' },
+    ]);
+    expect(result.text).toContain('3 Zugriffe');
+    expect(result.text).toContain('1 gelesen, 1 geschrieben, 1 neu angelegt');
+    expect(result.text).toContain('Menschen 1, eingebaute KI 1, externe Agenten 1');
+    expect(result.text).toContain('- doc1234567: 2×');
+  });
+
+  it('says so when nothing happened', async () => {
+    const { client } = createFakeClient({ ...activity, events: [] });
+    const result = await knowledgeMapActivityTool.run(client, { workspaceId: 'ws12345678' });
+    expect(result.text).toContain('nichts geschehen');
   });
 });

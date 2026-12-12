@@ -17,7 +17,11 @@
     "fit": "Tout afficher",
     "screensaver": "Écran de veille",
     "screensaverExit": "Quitter l’écran de veille (Échap)",
-    "appearance": "Apparence"
+    "appearance": "Apparence",
+    "screensaverReplay": "Accéléré des dernières 24 heures",
+    "screensaverReplayStep": "{time} : {actor, select, person {un humain} assistant {l’IA intégrée} other {un agent externe}} {kind, select, read {lit} created {crée} other {écrit}}",
+    "screensaverSimulated": "Agents simulés, lumière pure",
+    "screensaverFellBack": "Rien ne s’est passé ici au cours des dernières 24 heures. Des agents fictifs prennent le relais, lumière pure."
   },
   "legend": {
     "title": "Lignes",
@@ -29,7 +33,9 @@
     "calm": "Calme",
     "calmHint": "Fige l’espace et éteint les lueurs en mouvement.",
     "follow": "Suivre l’IA",
-    "followHint": "Vole vers la page qu’une exécution est en train de lire ou d’écrire."
+    "followHint": "Vole vers la page qu’une exécution est en train de lire ou d’écrire.",
+    "replay": "Accéléré dans l’économiseur d’écran",
+    "replayHint": "L’économiseur d’écran rejoue ce qui a vraiment été lu, écrit et créé au cours des dernières 24 heures, soit environ une journée en deux minutes et demie. Désactivé : agents fictifs."
   },
   "timeline": {
     "label": "Voyage dans le temps",

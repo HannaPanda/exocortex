@@ -17,7 +17,11 @@
     "fit": "Alles tonen",
     "screensaver": "Schermbeveiliging",
     "screensaverExit": "Schermbeveiliging afsluiten (Esc)",
-    "appearance": "Uiterlijk"
+    "appearance": "Uiterlijk",
+    "screensaverReplay": "Timelapse van de afgelopen 24 uur",
+    "screensaverReplayStep": "{time}: {actor, select, person {een mens} assistant {de ingebouwde AI} other {een externe agent}} {kind, select, read {leest} created {maakt aan} other {schrijft}}",
+    "screensaverSimulated": "Fictieve agenten, alleen licht",
+    "screensaverFellBack": "Er is de afgelopen 24 uur hier niets gebeurd. Fictieve agenten nemen het over, alleen licht."
   },
   "legend": {
     "title": "Lijnen",
@@ -29,7 +33,9 @@
     "calm": "Rust",
     "calmHint": "Zet de ruimte stil en schakelt de bewegende lichten uit.",
     "follow": "AI volgen",
-    "followHint": "Vliegt naar de pagina die een run op dat moment leest of schrijft."
+    "followHint": "Vliegt naar de pagina die een run op dat moment leest of schrijft.",
+    "replay": "Timelapse in schermbeveiliging",
+    "replayHint": "De schermbeveiliging speelt af wat er in de afgelopen 24 uur echt is gelezen, geschreven en aangemaakt, ongeveer een dag in tweeënhalve minuut. Uit: fictieve agenten."
   },
   "timeline": {
     "label": "Tijdreis",

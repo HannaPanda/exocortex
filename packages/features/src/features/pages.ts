@@ -473,6 +473,15 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     claims: { screens: ['/arbeitsbereich/:x/karte'] },
   }),
   defineFeature({
+    id: 'wissenskarte-zeitraffer',
+    area: 'suche',
+    since: '2026-12-12',
+    references: ['#191', 'ADR-084'],
+    ui: { path: '/arbeitsbereich/:x/karte' },
+    shortcuts: ['Strg+K, dann „Wissenskarte als Bildschirmschoner“'],
+    tools: ['exo_knowledge_map_activity'],
+  }),
+  defineFeature({
     id: 'gespeicherte-suchen',
     area: 'suche',
     since: '2026-09-19',

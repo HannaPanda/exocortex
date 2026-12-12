@@ -4,6 +4,7 @@ import { SearchModule } from '../search/search.module';
 
 import { KnowledgeMapController } from './knowledge-map.controller';
 import { KnowledgeMapService } from './knowledge-map.service';
+import { KnowledgeMapActivityService } from './knowledge-map-activity.service';
 import { KnowledgeMapAppearanceController } from './knowledge-map-appearance.controller';
 import { KnowledgeMapAppearanceService } from './knowledge-map-appearance.service';
 
@@ -17,6 +18,6 @@ import { KnowledgeMapAppearanceService } from './knowledge-map-appearance.servic
 @Module({
   imports: [SearchModule],
   controllers: [KnowledgeMapController, KnowledgeMapAppearanceController],
-  providers: [KnowledgeMapService, KnowledgeMapAppearanceService],
+  providers: [KnowledgeMapService, KnowledgeMapActivityService, KnowledgeMapAppearanceService],
 })
 export class KnowledgeMapModule {}

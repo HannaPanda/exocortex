@@ -17,7 +17,11 @@
     "fit": "Fit to view",
     "screensaver": "Screensaver",
     "screensaverExit": "Exit screensaver (Esc)",
-    "appearance": "Appearance"
+    "appearance": "Appearance",
+    "screensaverReplay": "Time-lapse of the last 24 hours",
+    "screensaverReplayStep": "{time}: {actor, select, person {a person} assistant {the built-in AI} other {an external agent}} {kind, select, read {reads} created {creates} other {writes}}",
+    "screensaverSimulated": "Imaginary agents, just light",
+    "screensaverFellBack": "Nothing happened here in the last 24 hours. Imaginary agents take over, just light."
   },
   "legend": {
     "title": "Lines",
@@ -29,7 +33,9 @@
     "calm": "Calm",
     "calmHint": "Freezes the space and turns off traveling lights.",
     "follow": "Follow AI",
-    "followHint": "Flies to the page that a run is currently reading or writing."
+    "followHint": "Flies to the page that a run is currently reading or writing.",
+    "replay": "Screensaver time-lapse",
+    "replayHint": "The screensaver replays what was actually read, written, and created in the last 24 hours, about one day in two and a half minutes. Off: imaginary agents."
   },
   "timeline": {
     "label": "Time travel",

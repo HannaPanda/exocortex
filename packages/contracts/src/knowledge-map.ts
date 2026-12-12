@@ -105,6 +105,63 @@ export const knowledgeMapResponseSchema = z.object({
 export type KnowledgeMapResponse = z.infer<typeof knowledgeMapResponseSchema>;
 
 /**
+ * What happened on the map lately, for the screensaver's time lapse (issue
+ * #191): which page was read, written or created, when, and by what kind of
+ * actor. Facts only: a page id, never its text, and never who in person.
+ *
+ * Nothing is stored for it. The built-in assistant's reads come from its run
+ * timeline (`ai_run_event`, ADR-073), every agent write from the agent journal
+ * (ADR-022), a person's typing from the edit checkpoints and the page's last
+ * typed change, a person's rename, move or new page from the audit log and the
+ * page row. An external agent's read is announced live (`agent.page.read`) but
+ * kept nowhere, so the replay never shows one.
+ */
+export const KNOWLEDGE_MAP_ACTIVITY_KINDS = ['read', 'write', 'created'] as const;
+export const knowledgeMapActivityKindSchema = z.enum(KNOWLEDGE_MAP_ACTIVITY_KINDS);
+export type KnowledgeMapActivityKind = z.infer<typeof knowledgeMapActivityKindSchema>;
+
+/** A person in the browser, the built-in assistant, or an external agent (MCP). */
+export const KNOWLEDGE_MAP_ACTORS = ['person', 'assistant', 'agent'] as const;
+export const knowledgeMapActorSchema = z.enum(KNOWLEDGE_MAP_ACTORS);
+export type KnowledgeMapActor = z.infer<typeof knowledgeMapActorSchema>;
+
+/** How far back the time lapse may reach, and how far it reaches by default. */
+export const KNOWLEDGE_MAP_ACTIVITY_MAX_HOURS = 168;
+export const KNOWLEDGE_MAP_ACTIVITY_DEFAULT_HOURS = 24;
+/** The most events one answer carries; past it the oldest are left out. */
+export const KNOWLEDGE_MAP_ACTIVITY_LIMIT = 2000;
+
+export const knowledgeMapActivityQuerySchema = z.object({
+  /** How many hours back from now, 1 to 168. Default 24. */
+  hours: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(KNOWLEDGE_MAP_ACTIVITY_MAX_HOURS)
+    .default(KNOWLEDGE_MAP_ACTIVITY_DEFAULT_HOURS),
+});
+export type KnowledgeMapActivityQuery = z.infer<typeof knowledgeMapActivityQuerySchema>;
+
+export const knowledgeMapActivityEventSchema = z.object({
+  documentId: idSchema,
+  kind: knowledgeMapActivityKindSchema,
+  actor: knowledgeMapActorSchema,
+  at: isoDateTimeSchema,
+});
+export type KnowledgeMapActivityEvent = z.infer<typeof knowledgeMapActivityEventSchema>;
+
+export const knowledgeMapActivityResponseSchema = z.object({
+  workspaceId: idSchema,
+  since: isoDateTimeSchema,
+  until: isoDateTimeSchema,
+  /** Oldest first, only pages that are on the map now. */
+  events: z.array(knowledgeMapActivityEventSchema),
+  /** More happened than one answer carries; the oldest were left out. */
+  truncated: z.boolean(),
+});
+export type KnowledgeMapActivityResponse = z.infer<typeof knowledgeMapActivityResponseSchema>;
+
+/**
  * How the map looks to one person (issue #189): every point is a star, a
  * bright core with a soft halo that faces the camera, and the glow, the
  * colours and the halo are tunable from the map itself.

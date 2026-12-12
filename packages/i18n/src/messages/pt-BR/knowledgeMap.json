@@ -17,7 +17,11 @@
     "fit": "Ajustar à tela",
     "screensaver": "Protetor de tela",
     "screensaverExit": "Sair do protetor de tela (Esc)",
-    "appearance": "Aparência"
+    "appearance": "Aparência",
+    "screensaverReplay": "Timelapse das últimas 24 horas",
+    "screensaverReplayStep": "{time}: {actor, select, person {uma pessoa} assistant {a IA integrada} other {um agente externo}} {kind, select, read {lê} created {cria} other {escreve}}",
+    "screensaverSimulated": "Agentes fictícios, apenas luz",
+    "screensaverFellBack": "Nada aconteceu aqui nas últimas 24 horas. Agentes fictícios assumem o controle, apenas luz."
   },
   "legend": {
     "title": "Linhas",
@@ -29,7 +33,9 @@
     "calm": "Modo calmo",
     "calmHint": "Pausa o espaço e desativa as luzes em movimento.",
     "follow": "Seguir IA",
-    "followHint": "Voa até a página que uma execução está lendo ou gravando no momento."
+    "followHint": "Voa até a página que uma execução está lendo ou gravando no momento.",
+    "replay": "Timelapse no protetor de tela",
+    "replayHint": "O protetor de tela reproduz o que realmente foi lido, escrito e criado nas últimas 24 horas, cerca de um dia em dois minutos e meio. Desativado: agentes fictícios."
   },
   "timeline": {
     "label": "Linha do tempo",

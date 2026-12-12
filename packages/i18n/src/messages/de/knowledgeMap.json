@@ -17,7 +17,11 @@
     "fit": "Alles zeigen",
     "screensaver": "Bildschirmschoner",
     "screensaverExit": "Bildschirmschoner beenden (Esc)",
-    "appearance": "Aussehen"
+    "appearance": "Aussehen",
+    "screensaverReplay": "Zeitraffer der letzten 24 Stunden",
+    "screensaverReplayStep": "{time}: {actor, select, person {ein Mensch} assistant {die eingebaute KI} other {ein externer Agent}} {kind, select, read {liest} created {legt an} other {schreibt}}",
+    "screensaverSimulated": "Ausgedachte Agenten, nur Licht",
+    "screensaverFellBack": "In den letzten 24 Stunden ist hier nichts passiert. Ausgedachte Agenten übernehmen, nur Licht."
   },
   "legend": {
     "title": "Linien",
@@ -29,7 +33,9 @@
     "calm": "Ruhe",
     "calmHint": "Hält den Raum an und schaltet die wandernden Lichter ab.",
     "follow": "KI folgen",
-    "followHint": "Fliegt zu der Seite, die ein Lauf gerade liest oder schreibt."
+    "followHint": "Fliegt zu der Seite, die ein Lauf gerade liest oder schreibt.",
+    "replay": "Zeitraffer im Bildschirmschoner",
+    "replayHint": "Der Bildschirmschoner spielt ab, was in den letzten 24 Stunden wirklich gelesen, geschrieben und angelegt wurde, etwa ein Tag in zweieinhalb Minuten. Aus: ausgedachte Agenten."
   },
   "timeline": {
     "label": "Zeitreise",
