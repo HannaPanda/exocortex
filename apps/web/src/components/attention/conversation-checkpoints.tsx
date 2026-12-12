@@ -13,7 +13,9 @@ import { ChatQuestion, isChatQuestion } from './chat-question';
  * answering in the inbox, and the answer arrives in this chat as the next
  * message, which is where the work goes on. Nothing at all while nothing
  * waits. A question the chat itself asked, about no work item, is drawn as
- * a choice to click rather than as an inbox card (issue #275).
+ * a choice to click rather than as an inbox card (issue #275); a proposal
+ * the run handed in is its approval card, decided here, and the decision
+ * carries the chat on the same way (issue #400).
  */
 export function ConversationCheckpoints({
   conversationId,
@@ -30,9 +32,20 @@ export function ConversationCheckpoints({
   );
   const items = conversationId === null ? [] : (open.data?.attentionItems ?? []);
   if (items.length === 0) return null;
-  // A proposal handed in from a chat stops nothing (issue #398): the run is
-  // done, and saying it waits would be untrue.
-  const waits = items.some((item) => item.blocking);
+  // A run that handed in a proposal waits for its decision (issue #400) the
+  // way it waits for an answer; one handed in without waiting, or let go of
+  // because the person wrote on, stops nothing, and saying the run waits
+  // would be untrue (issue #398).
+  const waiting = items.filter((item) => item.blocking);
+  const proposals = waiting.filter((item) => item.changeset !== null).length;
+  const words =
+    waiting.length === 0
+      ? ({ title: 'titleOpen', intro: 'introOpen' } as const)
+      : proposals === 0
+        ? ({ title: 'title', intro: 'intro' } as const)
+        : proposals === waiting.length
+          ? ({ title: 'titleProposal', intro: 'introProposal' } as const)
+          : ({ title: 'titleBoth', intro: 'introBoth' } as const);
 
   return (
     <section
@@ -41,9 +54,9 @@ export function ConversationCheckpoints({
       data-testid="conversation-checkpoints"
     >
       <h2 id={`conversation-checkpoints-${conversationId}`} className="text-sm font-medium">
-        {t(waits ? 'title' : 'titleOpen')}
+        {t(words.title)}
       </h2>
-      <p className="text-xs text-muted-foreground">{t(waits ? 'intro' : 'introOpen')}</p>
+      <p className="text-xs text-muted-foreground">{t(words.intro)}</p>
       {items.map((item) =>
         isChatQuestion(item) ? (
           <ChatQuestion key={item.id} item={item} onAnswered={onAnswered} />
