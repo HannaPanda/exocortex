@@ -738,7 +738,16 @@ same `exo_*` tool catalogue the external MCP server serves
   last three runs of the same conversation used or opened through the toolbox
   is offered from the start (`carriedToolDomains`, issue #206), read from their
   `tool_call` events (`openedDomain`) rather than from `toolDomains`, which
-  also holds everything they were merely offered.
+  also holds everything they were merely offered. The chosen domains reach the
+  runner as `offeredDomains` through `buildToolRunnerFactory`, which hands the
+  per-run input on whole; until issue #376 it copied it field by field and
+  dropped this one, so runs were offered the keyword selection.
+- **Why the loop is our own** (issues #42, #376). Strands Agents 1.28.0 was
+  measured against this loop with the same prompt, tools, runner and
+  sandboxes: equal on ordinary tasks, worse in one recovery case, and no help
+  with what the loop is built around (persistence per message, cancel through
+  the database, timeline, reasoning relay). The comparison, its harness and
+  the decision are in `docs/spikes/strands-376.md`.
 - **External MCP tools** (issue #196, ADR-086). Beside the catalogue, a run is
   offered the tools a workspace owner approved on the workspace's external MCP
   servers, as `mcp_<key>__<tool>` under the domain `external`. They are not

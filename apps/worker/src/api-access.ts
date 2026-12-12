@@ -25,26 +25,16 @@ import {
 export function buildToolRunnerFactory(env: WorkerEnv, logger: Logger): ToolRunnerFactory | null {
   if (env.SERVICE_TOKEN_SECRET === undefined) return null;
   const serviceTokenSecret = env.SERVICE_TOKEN_SECRET;
+  // The per-run half is spread rather than listed field by field: a listed
+  // copy silently dropped `offeredDomains` for seven weeks, so every run was
+  // offered the keyword selection while its timeline named the routing's
+  // choice (found by the harness spike, issue #376).
   return (input: ToolRunnerFactoryInput) =>
     createToolRunner({
+      ...input,
       apiUrl: env.API_URL,
       serviceTokenSecret,
       serviceTokenTtlSeconds: env.SERVICE_TOKEN_TTL_SECONDS,
-      userId: input.userId,
-      includeMutating: input.includeMutating,
-      mutationPolicy: input.mutationPolicy,
-      writeMode: input.writeMode,
-      webFetchesPerRun: input.webFetchesPerRun,
-      taskText: input.taskText,
-      requiredDomains: input.requiredDomains,
-      allowedDomains: input.allowedDomains,
-      confinedWorkspaceId: input.confinedWorkspaceId,
-      confinedPageRootId: input.confinedPageRootId,
-      externalTools: input.externalTools,
-      toolCallTimeoutMs: input.toolCallTimeoutMs,
-      agentSession: input.agentSession,
-      runId: input.runId,
-      describeImage: input.describeImage,
       logger,
     });
 }
