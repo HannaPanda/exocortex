@@ -10,6 +10,8 @@ import { ConnectionsController } from './connections.controller';
 import { ConnectionsService } from './connections.service';
 import { FavoritesController } from './favorites.controller';
 import { FavoritesService } from './favorites.service';
+import { MemberMessagesController } from './member-messages.controller';
+import { MemberMessagesService } from './member-messages.service';
 import { NotificationPreferencesController } from './notification-preferences.controller';
 import { NotificationPreferencesService } from './notification-preferences.service';
 import { PreferencesController } from './preferences.controller';
@@ -23,6 +25,7 @@ import { PushService } from './push.service';
     CalendarAccountsController,
     ConnectionsController,
     FavoritesController,
+    MemberMessagesController,
     NotificationPreferencesController,
     PreferencesController,
     PushController,
@@ -38,6 +41,7 @@ import { PushService } from './push.service';
     },
     ConnectionsService,
     FavoritesService,
+    MemberMessagesService,
     NotificationPreferencesService,
     PreferencesService,
     PushService,

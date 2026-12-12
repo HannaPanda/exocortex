@@ -33,6 +33,7 @@ export const notificationKinds = [
   'MODEL_NOT_COVERED',
   'MODEL_UNAVAILABLE',
   'MEMORY_JOB',
+  'MEMBER_MESSAGE',
 ] as const;
 export const notificationKindSchema = z.enum(notificationKinds);
 export type NotificationKind = z.infer<typeof notificationKindSchema>;
@@ -209,6 +210,19 @@ export const NOTIFICATION_CATALOG: Readonly<Record<NotificationKind, Notificatio
   MEMORY_JOB: {
     channels: {
       /** Daily: memory capture or consolidation jobs that failed. */
+      PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
+    },
+  },
+  MEMBER_MESSAGE: {
+    channels: {
+      /**
+       * A short message another person (or an agent acting for them) sent on
+       * purpose (issue #394, ADR-117). Push only: it is a tap on the shoulder,
+       * and a mail would make this deployment a mail relay for its members.
+       * On by default, and every existing device gained it, because a message
+       * from somebody one works with is exactly what a person registers a
+       * device for; one switch per device turns it off again.
+       */
       PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
     },
   },

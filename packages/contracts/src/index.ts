@@ -52,6 +52,7 @@ export * from './locale';
 export * from './lucide-icon-names';
 export * from './mail';
 export * from './mcp';
+export * from './member-messages';
 export * from './memory';
 export * from './memory-checkpoint';
 export * from './memory-facts';

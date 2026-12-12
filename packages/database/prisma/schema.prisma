@@ -203,6 +203,8 @@ model User {
   grantedShares               DocumentShare[]            @relation("DocumentShareCreatedBy")
   receivedShares              DocumentShare[]            @relation("DocumentShareGrantee")
   pushSubscriptions           PushSubscription[]         @relation("PushSubscriptionOwner")
+  sentMemberMessages          MemberMessage[]            @relation("MemberMessageSender")
+  receivedMemberMessages      MemberMessage[]            @relation("MemberMessageRecipient")
   notificationPreferences     NotificationPreference[]   @relation("NotificationPreferenceOwner")
   commentDigestEntries        CommentDigestEntry[]       @relation("CommentDigestRecipient")
   requestedWorkItems          WorkItem[]                 @relation("WorkItemRequester")
@@ -4394,6 +4396,9 @@ enum NotificationKind {
   /// Daily summary for the admins: memory capture or consolidation jobs that
   /// failed (issue #385). Admins only.
   MEMORY_JOB
+  /// Another person, or an agent acting for them, sent this person a short
+  /// message on purpose (issue #394, ADR-117). Push only, on by default.
+  MEMBER_MESSAGE
 }
 
 /// How a notification reaches somebody.
@@ -4546,6 +4551,28 @@ model PushSubscription {
   /// The person's own device list.
   @@index([userId, createdAt])
   @@map("push_subscription")
+}
+
+/// One short message a person sent another (issue #394, ADR-117).
+///
+/// A receipt and nothing more: who wrote to whom and when, which is what the
+/// rolling-hour limits count. What the message said is not kept, because the
+/// notification is the delivery and nobody reads it here afterwards. Rows
+/// older than a day are deleted by the next send of the same person, since
+/// no limit looks further back than an hour.
+model MemberMessage {
+  id String @id @default(cuid(2))
+
+  senderId    String
+  sender      User   @relation("MemberMessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+  recipientId String
+  recipient   User   @relation("MemberMessageRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+
+  sentAt DateTime @default(now())
+
+  @@index([senderId, sentAt])
+  @@index([recipientId, sentAt])
+  @@map("member_message")
 }
 
 // ---------------------------------------------------------------------------

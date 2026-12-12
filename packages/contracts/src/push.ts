@@ -34,6 +34,7 @@ export const pushNotificationKinds = [
   'MODEL_NOT_COVERED',
   'MODEL_UNAVAILABLE',
   'MEMORY_JOB',
+  'MEMBER_MESSAGE',
 ] as const satisfies readonly NotificationKind[];
 export const pushNotificationKindSchema = z.enum(pushNotificationKinds);
 export type PushNotificationKind = z.infer<typeof pushNotificationKindSchema>;
