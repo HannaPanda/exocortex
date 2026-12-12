@@ -2,6 +2,8 @@ import { z } from 'zod';
 
 import { toolDomainSchema } from './agent-profiles';
 import { aiRunSchema, aiRunStatusSchema } from './ai';
+import { autonomousPageSchema } from './ai-autonomy';
+import { aiWriteModeSchema } from './ai-trust';
 import { contentOriginSchema } from './ai-trust';
 import { attentionKindSchema, attentionStatusSchema } from './attention';
 import { changesetStatusSchema } from './changesets';
@@ -343,6 +345,16 @@ export type AiRunTimelineEntry = z.infer<typeof aiRunTimelineEntrySchema>;
 
 export const aiRunInspectionSchema = z.object({
   run: aiRunSchema,
+  /**
+   * What the run was allowed to change, as it started (issues #141, #208):
+   * its write mode and the pages a person granted it to write by itself,
+   * titled where the reader can see them. Its refusals, with their codes,
+   * and the foreign text it read are tool calls in the timeline.
+   */
+  policy: z.object({
+    writeMode: aiWriteModeSchema.nullable(),
+    autonomousPages: z.array(autonomousPageSchema),
+  }),
   /** Where the logs and the trace of this run are, for whoever runs the deployment. */
   trace: z.object({
     correlationId: z.string().nullable(),

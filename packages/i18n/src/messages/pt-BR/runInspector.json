@@ -143,5 +143,14 @@
   "links": {
     "fromWorkItem": "Execução",
     "fromChat": "Ver execução"
+  },
+  "policy": {
+    "heading": "Permissão",
+    "writeMode": "Modo de gravação",
+    "unknown": "não registrado",
+    "autonomy": "Escrever de forma autônoma",
+    "strict": "Rigoroso: nenhuma página liberada",
+    "hidden": "Página não visível",
+    "scopedHint": "Apenas o texto destas páginas pôde ser alterado pela própria execução, mesmo após conteúdos externos. As tentativas recusadas aparecem no fluxo com o código “outside_scope”."
   }
 }

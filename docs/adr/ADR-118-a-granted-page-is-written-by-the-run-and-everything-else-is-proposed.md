@@ -89,6 +89,6 @@ isolation and its own decision.
   grant exists. That is the point of the grant and is shown beside it.
 - The guard reads the run on every scoped write: one indexed lookup, only
   for proposing runs and only on the four routes.
-- The run inspector names the granted pages a run held (`autonomousPageIds`
+- The run inspector names the granted pages a run held (`policy.autonomousPages`
   on the inspection), and the refusals are ordinary timeline entries with
   their code.

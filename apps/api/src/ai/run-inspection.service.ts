@@ -56,7 +56,11 @@ export class RunInspectionService {
     const ids = referencedIds(parseEvents(eventRows));
     const [documents, savedQueries] = await Promise.all([
       this.prisma.document.findMany({
-        where: { id: { in: ids.documentIds }, workspaceId: row.workspaceId },
+        // The granted pages too (issue #208), titled only inside the run's workspace.
+        where: {
+          id: { in: [...ids.documentIds, ...row.autonomousPageIds] },
+          workspaceId: row.workspaceId,
+        },
         select: { id: true, title: true },
       }),
       this.prisma.savedQuery.findMany({

@@ -143,5 +143,14 @@
   "links": {
     "fromWorkItem": "Przebieg",
     "fromChat": "Zobacz przebieg"
+  },
+  "policy": {
+    "heading": "Uprawnienia",
+    "writeMode": "Tryb zapisu",
+    "unknown": "nie zarejestrowano",
+    "autonomy": "Samodzielny zapis",
+    "strict": "Ścisły: brak udostępnionych stron",
+    "hidden": "Strona niewidoczna",
+    "scopedHint": "Tylko tekst tych stron mógł być modyfikowany bezpośrednio przez ten przebieg, także po pobraniu zewnętrznych treści. Odrzucone próby są widoczne na osi czasu z kodem „outside_scope”."
   }
 }

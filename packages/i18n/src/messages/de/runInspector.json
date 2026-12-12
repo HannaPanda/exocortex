@@ -143,5 +143,14 @@
   "links": {
     "fromWorkItem": "Ablauf",
     "fromChat": "Ablauf ansehen"
+  },
+  "policy": {
+    "heading": "Befugnis",
+    "writeMode": "Schreibmodus",
+    "unknown": "nicht festgehalten",
+    "autonomy": "Selbstständig schreiben",
+    "strict": "Streng: keine Seite freigegeben",
+    "hidden": "Seite nicht sichtbar",
+    "scopedHint": "Nur den Text dieser Seiten durfte der Lauf selbst ändern, auch nach Fremdinhalten. Abgelehnte Versuche stehen im Ablauf mit dem Code „outside_scope“."
   }
 }

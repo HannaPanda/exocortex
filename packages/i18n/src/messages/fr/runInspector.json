@@ -143,5 +143,14 @@
   "links": {
     "fromWorkItem": "Déroulement",
     "fromChat": "Voir le déroulement"
+  },
+  "policy": {
+    "heading": "Autorisation",
+    "writeMode": "Mode d’écriture",
+    "unknown": "non enregistré",
+    "autonomy": "Écriture autonome",
+    "strict": "Strict : aucune page autorisée",
+    "hidden": "Page non visible",
+    "scopedHint": "Le run n’a pu modifier lui-même que le texte de ces pages, y compris après des contenus externes. Les tentatives refusées figurent dans le déroulement avec le code « outside_scope »."
   }
 }

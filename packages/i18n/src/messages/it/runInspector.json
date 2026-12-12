@@ -143,5 +143,14 @@
   "links": {
     "fromWorkItem": "Cronologia",
     "fromChat": "Vedi cronologia"
+  },
+  "policy": {
+    "heading": "Autorizzazione",
+    "writeMode": "Modalità di scrittura",
+    "unknown": "non registrato",
+    "autonomy": "Scrittura autonoma",
+    "strict": "Rigoroso: nessuna pagina autorizzata",
+    "hidden": "Pagina non visibile",
+    "scopedHint": "L’esecuzione poteva modificare autonomamente solo il testo di queste pagine, anche in seguito a contenuti esterni. I tentativi rifiutati compaiono nella cronologia con il codice «outside_scope»."
   }
 }

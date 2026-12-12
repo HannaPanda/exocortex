@@ -6,6 +6,7 @@ import {
   aiRunEventDataSchema,
   type AiRunInspection,
   type AiRunTimelineEntry,
+  type AiWriteMode,
   type AttentionKind,
   type AttentionStatus,
   type ChangesetStatus,
@@ -29,6 +30,8 @@ export interface RunEventRow {
 
 /** The run's own columns the inspection reads beyond the wire shape. */
 export interface InspectedRunRow {
+  writeMode: 'READ_ONLY' | 'PROPOSE' | 'DIRECT' | null;
+  autonomousPageIds: string[];
   createdAt: Date;
   startedAt: Date | null;
   finishedAt: Date | null;
@@ -316,6 +319,13 @@ export function buildRunInspection(input: {
 
   return {
     run,
+    policy: {
+      writeMode: row.writeMode === null ? null : (row.writeMode.toLowerCase() as AiWriteMode),
+      autonomousPages: row.autonomousPageIds.map((id) => ({
+        id,
+        title: titles.documents.get(id) ?? null,
+      })),
+    },
     trace: { correlationId: row.correlationId, traceId: row.traceId },
     recorded: events.length > 0,
     eventsCapped: input.events.length >= AI_RUN_EVENT_LIMIT,

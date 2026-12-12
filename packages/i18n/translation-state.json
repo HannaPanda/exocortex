@@ -21740,6 +21740,34 @@
       "source": "c5f6cbbbec2d062e",
       "output": "a9501c15f7bfb884"
     },
+    "runInspector.policy.autonomy": {
+      "source": "98912b63a659181a",
+      "output": "291fc3543f8f8f7c"
+    },
+    "runInspector.policy.heading": {
+      "source": "0b3f629ba032c2db",
+      "output": "abccc78cc93c0793"
+    },
+    "runInspector.policy.hidden": {
+      "source": "a8e168ed10dc87a1",
+      "output": "dba105430400c08e"
+    },
+    "runInspector.policy.scopedHint": {
+      "source": "f8a813a7bf201c32",
+      "output": "966b52a7bc41b31e"
+    },
+    "runInspector.policy.strict": {
+      "source": "e620d021979cb97a",
+      "output": "c05143eecaa5d5dd"
+    },
+    "runInspector.policy.unknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "ea80f83bbd64e8ff"
+    },
+    "runInspector.policy.writeMode": {
+      "source": "f38b37b88ce43c7c",
+      "output": "8e1ee6b7a76dee4f"
+    },
     "runInspector.status.cancelled": {
       "source": "b9731e79a80505b9",
       "output": "13ca2ee2499310d9"
@@ -53145,6 +53173,34 @@
     "runInspector.page.subheading": {
       "source": "c5f6cbbbec2d062e",
       "output": "ace8d6f5a1be860a"
+    },
+    "runInspector.policy.autonomy": {
+      "source": "98912b63a659181a",
+      "output": "0acca3262b989931"
+    },
+    "runInspector.policy.heading": {
+      "source": "0b3f629ba032c2db",
+      "output": "e8d94ecbab5499b1"
+    },
+    "runInspector.policy.hidden": {
+      "source": "a8e168ed10dc87a1",
+      "output": "82ebb9007f790df1"
+    },
+    "runInspector.policy.scopedHint": {
+      "source": "f8a813a7bf201c32",
+      "output": "a85fe978ff83b817"
+    },
+    "runInspector.policy.strict": {
+      "source": "e620d021979cb97a",
+      "output": "08658125c9652440"
+    },
+    "runInspector.policy.unknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "f3b603bbc5989bff"
+    },
+    "runInspector.policy.writeMode": {
+      "source": "f38b37b88ce43c7c",
+      "output": "00bd9c92a1fdd250"
     },
     "runInspector.status.cancelled": {
       "source": "b9731e79a80505b9",
@@ -84552,6 +84608,34 @@
       "source": "c5f6cbbbec2d062e",
       "output": "16c013f4e520520b"
     },
+    "runInspector.policy.autonomy": {
+      "source": "98912b63a659181a",
+      "output": "33dee3238ce0610e"
+    },
+    "runInspector.policy.heading": {
+      "source": "0b3f629ba032c2db",
+      "output": "13e6f233e742ee2a"
+    },
+    "runInspector.policy.hidden": {
+      "source": "a8e168ed10dc87a1",
+      "output": "4ea45c72454fb827"
+    },
+    "runInspector.policy.scopedHint": {
+      "source": "f8a813a7bf201c32",
+      "output": "d890638cb0d0da29"
+    },
+    "runInspector.policy.strict": {
+      "source": "e620d021979cb97a",
+      "output": "e3a32df610c04b49"
+    },
+    "runInspector.policy.unknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "d1551e1526fcc6a0"
+    },
+    "runInspector.policy.writeMode": {
+      "source": "f38b37b88ce43c7c",
+      "output": "c8431b3480474710"
+    },
     "runInspector.status.cancelled": {
       "source": "b9731e79a80505b9",
       "output": "58524ce81f34c879"
@@ -115957,6 +116041,34 @@
     "runInspector.page.subheading": {
       "source": "c5f6cbbbec2d062e",
       "output": "f58abf67aaebff66"
+    },
+    "runInspector.policy.autonomy": {
+      "source": "98912b63a659181a",
+      "output": "1c482d71f4279dbf"
+    },
+    "runInspector.policy.heading": {
+      "source": "0b3f629ba032c2db",
+      "output": "d9ca56d1d8cc8317"
+    },
+    "runInspector.policy.hidden": {
+      "source": "a8e168ed10dc87a1",
+      "output": "c9130cc681d1355a"
+    },
+    "runInspector.policy.scopedHint": {
+      "source": "f8a813a7bf201c32",
+      "output": "7e317926298807a5"
+    },
+    "runInspector.policy.strict": {
+      "source": "e620d021979cb97a",
+      "output": "dc6be6520baa6e1f"
+    },
+    "runInspector.policy.unknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "ac0f606b70af30ee"
+    },
+    "runInspector.policy.writeMode": {
+      "source": "f38b37b88ce43c7c",
+      "output": "3bc2bea492b72de6"
     },
     "runInspector.status.cancelled": {
       "source": "b9731e79a80505b9",
@@ -147364,6 +147476,34 @@
       "source": "c5f6cbbbec2d062e",
       "output": "28b767ad457eb313"
     },
+    "runInspector.policy.autonomy": {
+      "source": "98912b63a659181a",
+      "output": "9f1cbad872dc0d74"
+    },
+    "runInspector.policy.heading": {
+      "source": "0b3f629ba032c2db",
+      "output": "c78076454ce20636"
+    },
+    "runInspector.policy.hidden": {
+      "source": "a8e168ed10dc87a1",
+      "output": "1b782abdeb9df5bb"
+    },
+    "runInspector.policy.scopedHint": {
+      "source": "f8a813a7bf201c32",
+      "output": "4394802fd8a43bd3"
+    },
+    "runInspector.policy.strict": {
+      "source": "e620d021979cb97a",
+      "output": "8ba351d94a34b49a"
+    },
+    "runInspector.policy.unknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "25ce6febb06a7b97"
+    },
+    "runInspector.policy.writeMode": {
+      "source": "f38b37b88ce43c7c",
+      "output": "481ecb7e076b7a8e"
+    },
     "runInspector.status.cancelled": {
       "source": "b9731e79a80505b9",
       "output": "92c56429b34e441c"
@@ -178770,6 +178910,34 @@
       "source": "c5f6cbbbec2d062e",
       "output": "7d318ee7f1044cc4"
     },
+    "runInspector.policy.autonomy": {
+      "source": "98912b63a659181a",
+      "output": "9bc52e9b675ed0e0"
+    },
+    "runInspector.policy.heading": {
+      "source": "0b3f629ba032c2db",
+      "output": "f0b250b9993761db"
+    },
+    "runInspector.policy.hidden": {
+      "source": "a8e168ed10dc87a1",
+      "output": "1c8d01f8f13b50ce"
+    },
+    "runInspector.policy.scopedHint": {
+      "source": "f8a813a7bf201c32",
+      "output": "0607f5cf3a949098"
+    },
+    "runInspector.policy.strict": {
+      "source": "e620d021979cb97a",
+      "output": "1d6277fc6f2604e1"
+    },
+    "runInspector.policy.unknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "08895d60f160538a"
+    },
+    "runInspector.policy.writeMode": {
+      "source": "f38b37b88ce43c7c",
+      "output": "4ff89d9ea3bf8c4c"
+    },
     "runInspector.status.cancelled": {
       "source": "b9731e79a80505b9",
       "output": "22a4a3d788e3a2e3"
@@ -210175,6 +210343,34 @@
     "runInspector.page.subheading": {
       "source": "c5f6cbbbec2d062e",
       "output": "08844b8f7a02a9ae"
+    },
+    "runInspector.policy.autonomy": {
+      "source": "98912b63a659181a",
+      "output": "d02f9e62b527389b"
+    },
+    "runInspector.policy.heading": {
+      "source": "0b3f629ba032c2db",
+      "output": "c4e46d78935cec0a"
+    },
+    "runInspector.policy.hidden": {
+      "source": "a8e168ed10dc87a1",
+      "output": "3ddd96b6f241eed0"
+    },
+    "runInspector.policy.scopedHint": {
+      "source": "f8a813a7bf201c32",
+      "output": "06cab3a26fc0d485"
+    },
+    "runInspector.policy.strict": {
+      "source": "e620d021979cb97a",
+      "output": "d3ea04bf06dacbcb"
+    },
+    "runInspector.policy.unknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "566f6fdcdb09b173"
+    },
+    "runInspector.policy.writeMode": {
+      "source": "f38b37b88ce43c7c",
+      "output": "d00eb924cca4cc69"
     },
     "runInspector.status.cancelled": {
       "source": "b9731e79a80505b9",

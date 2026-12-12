@@ -138,6 +138,10 @@ The rule is the span rule: ids, sizes, names, durations and outcomes, never a
 prompt, a message, a tool result or a page's text. Human checkpoints,
 proposals, working states and resumes are not recorded a second time; the
 API joins them in from their own tables when the inspection is read.
+Beside the timeline the inspection carries `policy`: the run's write mode
+and the pages a person granted it to write by itself (issue #208, ADR-118),
+read from the run's own row, so a later change of the grant does not rewrite
+what this run was held to.
 
 The run keeps `correlationId` and, with tracing on, `traceId`, and the
 inspector shows both, so the way from a run somebody is looking at to its log

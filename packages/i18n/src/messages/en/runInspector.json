@@ -143,5 +143,14 @@
   "links": {
     "fromWorkItem": "Run details",
     "fromChat": "View run details"
+  },
+  "policy": {
+    "heading": "Permissions",
+    "writeMode": "Write mode",
+    "unknown": "not recorded",
+    "autonomy": "Write autonomously",
+    "strict": "Strict: no page approved",
+    "hidden": "Page not visible",
+    "scopedHint": "The run was only allowed to edit the text of these pages directly, even following external content. Rejected attempts appear in the timeline with the code “outside_scope”."
   }
 }

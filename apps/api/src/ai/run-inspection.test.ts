@@ -34,6 +34,8 @@ const run = mapAiRunRow({
 });
 
 const row = {
+  writeMode: 'PROPOSE' as const,
+  autonomousPageIds: ['page_granted1'],
   createdAt: t(0),
   startedAt: t(1),
   finishedAt: t(10),
@@ -183,6 +185,14 @@ describe('the run inspection (issue #145)', () => {
       'attention_settled',
       'resumed_as',
     ]);
+  });
+
+  it('names the write mode and the granted pages the run held (issue #208)', () => {
+    expect(inspection.policy).toEqual({
+      writeMode: 'propose',
+      // Not among the visible titles, so named by id only.
+      autonomousPages: [{ id: 'page_granted1', title: null }],
+    });
   });
 
   it('counts providers, switches and failed calls', () => {

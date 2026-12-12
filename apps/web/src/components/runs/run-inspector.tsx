@@ -88,6 +88,37 @@ function Summary({ inspection, format }: { inspection: AiRunInspection; format: 
   );
 }
 
+/**
+ * What the run was allowed to change (issues #141, #208): its write mode and
+ * the pages a person granted it. The refusals and the foreign text it read
+ * are in the timeline below, call by call.
+ */
+function RunPolicy({ inspection }: { inspection: AiRunInspection }) {
+  const t = useTranslations('runInspector.policy');
+  const tMode = useTranslations('settings.row.choices.writeMode');
+  const { policy } = inspection;
+  return (
+    <section className="flex flex-col gap-3" data-testid="run-inspector-policy">
+      <SectionRule>{t('heading')}</SectionRule>
+      <div className="flex flex-col gap-1.5">
+        <Readout
+          label={t('writeMode')}
+          value={policy.writeMode === null ? t('unknown') : tMode(policy.writeMode)}
+        />
+        <Readout
+          label={t('autonomy')}
+          value={
+            policy.autonomousPages.length === 0
+              ? t('strict')
+              : policy.autonomousPages.map((page) => page.title ?? t('hidden')).join(', ')
+          }
+          note={policy.autonomousPages.length === 0 ? undefined : t('scopedHint')}
+        />
+      </div>
+    </section>
+  );
+}
+
 function TraceIds({ inspection }: { inspection: AiRunInspection }) {
   const t = useTranslations('runInspector.trace');
   return (
@@ -169,6 +200,7 @@ function InspectionView({ inspection }: { inspection: AiRunInspection }) {
       <ContextComposition inspection={inspection} format={format} />
       <ToolResults inspection={inspection} format={format} />
       <RunTimeline inspection={inspection} format={format} />
+      <RunPolicy inspection={inspection} />
       <TraceIds inspection={inspection} />
     </AppPage>
   );

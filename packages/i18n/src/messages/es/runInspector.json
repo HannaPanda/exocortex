@@ -143,5 +143,14 @@
   "links": {
     "fromWorkItem": "Secuencia",
     "fromChat": "Ver secuencia"
+  },
+  "policy": {
+    "heading": "Permisos",
+    "writeMode": "Modo de escritura",
+    "unknown": "no registrado",
+    "autonomy": "Escribir de forma autónoma",
+    "strict": "Estricto: ninguna página autorizada",
+    "hidden": "Página no visible",
+    "scopedHint": "La ejecución solo podía modificar directamente el texto de estas páginas, incluso tras procesar contenido externo. Los intentos denegados aparecen en el historial con el código «outside_scope»."
   }
 }

@@ -143,5 +143,14 @@
   "links": {
     "fromWorkItem": "Verloop",
     "fromChat": "Verloop bekijken"
+  },
+  "policy": {
+    "heading": "Bevoegdheid",
+    "writeMode": "Schrijfmodus",
+    "unknown": "niet vastgelegd",
+    "autonomy": "Zelfstandig schrijven",
+    "strict": "Strikt: geen pagina vrijgegeven",
+    "hidden": "Pagina niet zichtbaar",
+    "scopedHint": "Alleen de tekst van deze pagina’s mocht de run zelf aanpassen, ook na externe content. Afgewezen pogingen staan in de tijdlijn met de code „outside_scope”."
   }
 }

@@ -140,6 +140,12 @@ function renderInspection(inspection: AiRunInspection): string {
       `Anbieter: ${summary.providers.length === 0 ? 'nicht gemeldet' : summary.providers.join(', ')}` +
         `, Wechsel: ${String(summary.providerSwitches)}`,
       `Tokens: ${String(summary.inputTokens ?? '?')} hinein, ${String(summary.outputTokens ?? '?')} hinaus, Kosten: ${cost}`,
+      `Schreibmodus: ${inspection.policy.writeMode ?? 'nicht festgehalten'}` +
+        (inspection.policy.autonomousPages.length === 0
+          ? ''
+          : `, selbstständig freigegeben: ${inspection.policy.autonomousPages
+              .map((page) => `${page.title ?? '(nicht sichtbar)'} (id: ${page.id})`)
+              .join(', ')}`),
       `Korrelations-ID: ${inspection.trace.correlationId ?? 'keine'}` +
         `${inspection.trace.traceId === null ? '' : `, Trace-ID: ${inspection.trace.traceId}`}`,
     ].join('\n'),
