@@ -165,7 +165,8 @@
     "historyShowAll": "Pokaż wszystkie wpisy ({count})",
     "aiSettingsHeading": "Ustawienia AI",
     "aiSettingsSummary": "Profil: {profile} · Tryb zapisu: {mode}",
-    "aiSettingsAutonomy": "{count, plural, one {# strona samodzielnie} few {# strony samodzielnie} many {# stron samodzielnie} other {# strony samodzielnie}}"
+    "aiSettingsAutonomy": "{count, plural, one {# strona samodzielnie} few {# strony samodzielnie} many {# stron samodzielnie} other {# strony samodzielnie}}",
+    "aiSettingsAutonomySubtrees": "{count, plural, one {# obszar samodzielnie} few {# obszary samodzielnie} many {# obszarów samodzielnie} other {# obszaru samodzielnie}}"
   },
   "startRun": {
     "title": "Uruchom AI",
@@ -228,10 +229,13 @@
   "autonomy": {
     "label": "Samodzielne pisanie",
     "strict": "Ścisły (domyślnie): gdy tylko KI przeczyta stronę internetową lub zewnętrzny dokument, będzie już tylko proponować zmiany.",
-    "scoped": "{count, plural, one {Na udostępnionej stronie} few {Na # udostępnionych stronach} many {Na # udostępnionych stronach} other {Na # udostępnionej strony}} KI pisze samodzielnie, nawet po wyszukiwaniu w sieci. Wszystko inne tylko proponuje.",
-    "pages": "Udostępnione strony",
+    "scoped": "{count, plural, one {W udostępnieniu} few {W # udostępnieniach} many {W # udostępnieniach} other {W # udostępnienia}} AI pisze samodzielnie, również po wyszukiwaniu w sieci. Całą resztę tylko proponuje.",
+    "pages": "Pojedyncze strony",
+    "subtrees": "Obszary z podstronami",
+    "subtreesHelp": "W danym obszarze AI może zmieniać tekst każdej podstrony i tworzyć nowe podstrony, maksymalnie {count} na jedno uruchomienie. To, czy strona należy do obszaru, jest sprawdzane w drzewie stron przy każdym zapisie.",
+    "none": "brak",
     "pageGone": "Strona już nie istnieje",
-    "help": "Na tych stronach KI może zmieniać tylko tekst, z migawką przed każdą zmianą. Zmiana nazwy, przenoszenie, usuwanie, udostępnienia, ustawienia i wszystko, co wychodzi na zewnątrz, pozostaje zablokowane lub jest przedstawiane jako propozycja. Zewnętrzny tekst nie może rozszerzyć udostępnienia. Bez wybranej strony obowiązuje tryb ścisły.",
+    "help": "W ramach udostępnienia AI może jedynie modyfikować tekst i tworzyć nowe strony w obszarach, z migawką przed każdą zmianą. Zmiana nazwy, przenoszenie, usuwanie, udostępnienia, ustawienia i wszystko, co wychodzi na zewnątrz, pozostają zablokowane lub wymagają zatwierdzenia jako propozycja. Zewnętrzny tekst nie może rozszerzyć udostępnienia. Bez udostępnienia obowiązuje tryb Ścisły.",
     "blocked": {
       "read_only": "Obecnie nie działa: tryb pisania jest ustawiony na „Tylko do odczytu”.",
       "policy_deny": "Obecnie nie działa: obszar roboczy w ogóle nie zezwala KI na wprowadzanie zmian po zapoznaniu się z treściami zewnętrznymi.",

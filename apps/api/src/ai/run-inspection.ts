@@ -32,6 +32,8 @@ export interface RunEventRow {
 export interface InspectedRunRow {
   writeMode: 'READ_ONLY' | 'PROPOSE' | 'DIRECT' | null;
   autonomousPageIds: string[];
+  autonomousSubtreeIds: string[];
+  autonomousPagesCreated: number;
   createdAt: Date;
   startedAt: Date | null;
   finishedAt: Date | null;
@@ -325,6 +327,11 @@ export function buildRunInspection(input: {
         id,
         title: titles.documents.get(id) ?? null,
       })),
+      autonomousSubtrees: row.autonomousSubtreeIds.map((id) => ({
+        id,
+        title: titles.documents.get(id) ?? null,
+      })),
+      autonomousPagesCreated: row.autonomousPagesCreated,
     },
     trace: { correlationId: row.correlationId, traceId: row.traceId },
     recorded: events.length > 0,

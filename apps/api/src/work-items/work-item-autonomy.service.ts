@@ -17,9 +17,11 @@ import { WorkItemsService } from './work-items.service';
  * The grant is what every scoped run of this item is held to, so it is a
  * person's decision at the browser, like publishing a workflow (ADR-080):
  * the session cookie says so, not the absence of an agent header. Every
- * token is refused, a person's own included. Each page must be in the item's
- * workspace and editable by the person granting it, so nobody can grant a
- * run more than they could do themselves.
+ * token is refused, a person's own included. Each page, and each subtree's
+ * root (issue #397), must be in the item's workspace and editable by the
+ * person granting it, so nobody can grant a run more than they could do
+ * themselves. Below a root the page's own permission check still runs on
+ * every write, because the run writes through the ordinary routes.
  */
 @Injectable()
 export class WorkItemAutonomyService {
@@ -46,15 +48,18 @@ export class WorkItemAutonomyService {
     const existing = await this.workItems.loadRow(input.workItemId);
     await this.workItems.assertMayUpdate(existing, actor.userId, false);
     const pageIds = [...new Set(input.request.pageIds)];
-    await this.assertGrantable(existing.workspaceId, pageIds, actor.userId);
+    const subtreeIds = [...new Set(input.request.subtreeIds)];
+    await this.assertGrantable(existing.workspaceId, [...pageIds, ...subtreeIds], actor.userId);
+    const granted = pageIds.length + subtreeIds.length > 0;
 
     await this.prisma.$transaction(async (tx) => {
       await tx.workItem.update({
         where: { id: existing.id },
         data: {
           autonomousPageIds: pageIds,
-          autonomyGrantedById: pageIds.length === 0 ? null : actor.userId,
-          autonomyGrantedAt: pageIds.length === 0 ? null : new Date(),
+          autonomousSubtreeIds: subtreeIds,
+          autonomyGrantedById: granted ? actor.userId : null,
+          autonomyGrantedAt: granted ? new Date() : null,
         },
       });
       // The history names the change and who made it; the pages themselves

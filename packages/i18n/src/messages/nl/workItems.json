@@ -165,7 +165,8 @@
     "historyShowAll": "Alle {count} items tonen",
     "aiSettingsHeading": "AI-instellingen",
     "aiSettingsSummary": "Profiel: {profile} · Schrijfmodus: {mode}",
-    "aiSettingsAutonomy": "{count, plural, one {# pagina zelfstandig} other {# pagina’s zelfstandig}}"
+    "aiSettingsAutonomy": "{count, plural, one {# pagina zelfstandig} other {# pagina’s zelfstandig}}",
+    "aiSettingsAutonomySubtrees": "{count, plural, one {# sectie zelfstandig} other {# secties zelfstandig}}"
   },
   "startRun": {
     "title": "AI-run starten",
@@ -228,10 +229,13 @@
   "autonomy": {
     "label": "Zelfstandig schrijven",
     "strict": "Strikt (standaard): Zodra de AI een webpagina of een extern document heeft gelezen, stelt deze wijzigingen alleen nog voor.",
-    "scoped": "{count, plural, one {Op de goedgekeurde pagina} other {Op de # goedgekeurde pagina’s}} schrijft de AI zelfstandig, ook na webonderzoek. Al het andere stelt deze alleen voor.",
-    "pages": "Goedgekeurde pagina’s",
+    "scoped": "{count, plural, one {Binnen de deling} other {Binnen de # delingen}} schrijft de AI zelfstandig, ook na een webresearch. Al het andere stelt ze alleen voor.",
+    "pages": "Afzonderlijke pagina’s",
+    "subtrees": "Secties met subpagina’s",
+    "subtreesHelp": "In een sectie mag de AI de tekst van elke onderliggende pagina bewerken en nieuwe subpagina’s aanmaken, maximaal {count} per sessie. Of een pagina erbij hoort, wordt bij elke schrijfactie gecontroleerd in de paginaboom.",
+    "none": "geen",
     "pageGone": "Pagina bestaat niet meer",
-    "help": "Op deze pagina’s mag de AI alleen de tekst bewerken, met een snapshot vóór elke wijziging. Hernoemen, verplaatsen, verwijderen, delen, instellingen en alles wat naar buiten gaat, blijven vergrendeld of worden als voorstel voorgelegd. Externe tekst kan de goedkeuring niet uitbreiden. Zonder pagina geldt Strikt.",
+    "help": "Binnen de deling mag de AI alleen tekst bewerken en in secties nieuwe pagina’s aanmaken, voorafgegaan door een snapshot bij elke wijziging. Hernoemen, verplaatsen, verwijderen, delingen, instellingen en alles wat naar buiten gaat, blijven vergrendeld of worden als voorstel voorgelegd. Externe tekst kan de deling niet uitbreiden. Zonder deling geldt Strikt.",
     "blocked": {
       "read_only": "Heeft momenteel geen effect: De schrijfmodus staat op „Alleen-lezen”.",
       "policy_deny": "Heeft momenteel geen effect: De werkruimte staat na externe inhoud helemaal geen wijzigingen door de AI toe.",

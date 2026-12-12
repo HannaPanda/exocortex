@@ -100,5 +100,7 @@ through the service that will write it, a branch in
 
 A work item with granted pages runs in the proposing mode everywhere except
 on those pages, whose text its runs may change directly, also after foreign
-text. Every other change of such a run is a changeset as described above;
+text. A granted subtree (issue #397, ADR-121) adds the text of every page
+under its root and new ordinary pages there; moving a page in or out stays a
+proposal. Every other change of such a run is a changeset as described above;
 see `docs/work-items.md`.

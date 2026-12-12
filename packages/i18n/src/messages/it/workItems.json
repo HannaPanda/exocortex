@@ -165,7 +165,8 @@
     "historyShowAll": "Mostra tutte le {count} voci",
     "aiSettingsHeading": "Impostazioni IA",
     "aiSettingsSummary": "Profilo: {profile} · Modalità di scrittura: {mode}",
-    "aiSettingsAutonomy": "{count, plural, one {# pagina in autonomia} many {# pagine in autonomia} other {# pagine in autonomia}}"
+    "aiSettingsAutonomy": "{count, plural, one {# pagina in autonomia} many {# pagine in autonomia} other {# pagine in autonomia}}",
+    "aiSettingsAutonomySubtrees": "{count, plural, one {# sezione in autonomia} many {# sezioni in autonomia} other {# sezioni in autonomia}}"
   },
   "startRun": {
     "title": "Avvia esecuzione dell’IA",
@@ -228,10 +229,13 @@
   "autonomy": {
     "label": "Scrittura autonoma",
     "strict": "Rigoroso (predefinito): non appena l’IA legge una pagina web o un documento esterno, si limita a proporre modifiche.",
-    "scoped": "{count, plural, one {Sulla pagina approvata} many {Sulle # pagine approvate} other {Sulle # pagine approvate}} l’IA scrive in autonomia, anche dopo una ricerca web. Per tutto il resto si limita a proporre modifiche.",
-    "pages": "Pagine approvate",
+    "scoped": "{count, plural, one {Nella condivisione} many {Nelle # condivisioni} other {Nelle # condivisioni}} l’IA scrive in autonomia, anche dopo una ricerca web. Per tutto il resto fa solo proposte.",
+    "pages": "Singole pagine",
+    "subtrees": "Aree con sottopagine",
+    "subtreesHelp": "In un’area l’IA può modificare il testo di ogni pagina sottostante e creare nuove sottopagine, al massimo {count} per sessione. L’appartenenza di una pagina viene verificata nell’albero delle pagine a ogni scrittura.",
+    "none": "nessuna",
     "pageGone": "Pagina non più disponibile",
-    "help": "Su queste pagine l’IA può modificare solo il testo, con uno snapshot prima di ogni modifica. Ridenominazione, spostamento, eliminazione, condivisioni, impostazioni e qualsiasi azione esterna restano bloccati o vengono proposti come suggerimento. I testi esterni non possono estendere l’approvazione. Senza pagine si applica Rigoroso.",
+    "help": "Nella condivisione l’IA può solo modificare il testo e creare nuove pagine nelle aree, con un’istantanea prima di ogni modifica. Ridenominazioni, spostamenti, eliminazioni, condivisioni, impostazioni e tutto ciò che è rivolto all’esterno restano bloccati o vengono presentati come proposta. Il testo esterno non può estendere la condivisione. Senza condivisione si applica Rigido.",
     "blocked": {
       "read_only": "Al momento non ha effetto: la modalità di scrittura è impostata su «Sola lettura».",
       "policy_deny": "Al momento non ha effetto: l’area di lavoro non consente alcuna modifica all’IA dopo la lettura di contenuti esterni.",

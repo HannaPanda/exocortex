@@ -165,7 +165,8 @@
     "historyShowAll": "Alle {count} Einträge zeigen",
     "aiSettingsHeading": "KI-Einstellungen",
     "aiSettingsSummary": "Profil: {profile} · Schreibmodus: {mode}",
-    "aiSettingsAutonomy": "{count, plural, one {# Seite selbstständig} other {# Seiten selbstständig}}"
+    "aiSettingsAutonomy": "{count, plural, one {# Seite selbstständig} other {# Seiten selbstständig}}",
+    "aiSettingsAutonomySubtrees": "{count, plural, one {# Bereich selbstständig} other {# Bereiche selbstständig}}"
   },
   "startRun": {
     "title": "KI-Lauf starten",
@@ -228,10 +229,13 @@
   "autonomy": {
     "label": "Selbstständig schreiben",
     "strict": "Streng (Standard): Sobald die KI eine Webseite oder ein fremdes Dokument gelesen hat, schlägt sie Änderungen nur noch vor.",
-    "scoped": "{count, plural, one {Auf der freigegebenen Seite} other {Auf den # freigegebenen Seiten}} schreibt die KI selbstständig, auch nach einer Webrecherche. Alles andere schlägt sie nur vor.",
-    "pages": "Freigegebene Seiten",
+    "scoped": "{count, plural, one {In der Freigabe} other {In den # Freigaben}} schreibt die KI selbstständig, auch nach einer Webrecherche. Alles andere schlägt sie nur vor.",
+    "pages": "Einzelne Seiten",
+    "subtrees": "Bereiche mit Unterseiten",
+    "subtreesHelp": "In einem Bereich darf die KI den Text jeder Seite darunter ändern und neue Unterseiten anlegen, höchstens {count} pro Lauf. Ob eine Seite dazugehört, wird bei jedem Schreiben im Seitenbaum nachgesehen.",
+    "none": "keine",
     "pageGone": "Seite nicht mehr vorhanden",
-    "help": "Auf diesen Seiten darf die KI nur den Text ändern, mit einem Snapshot vor jeder Änderung. Umbenennen, Verschieben, Löschen, Freigaben, Einstellungen und alles, was nach außen geht, bleiben gesperrt oder werden als Vorschlag vorgelegt. Fremder Text kann die Freigabe nicht erweitern. Ohne Seite gilt Streng.",
+    "help": "In der Freigabe darf die KI nur Text ändern und in Bereichen neue Seiten anlegen, mit einem Snapshot vor jeder Änderung. Umbenennen, Verschieben, Löschen, Freigaben, Einstellungen und alles, was nach außen geht, bleiben gesperrt oder werden als Vorschlag vorgelegt. Fremder Text kann die Freigabe nicht erweitern. Ohne Freigabe gilt Streng.",
     "blocked": {
       "read_only": "Wirkt gerade nicht: Der Schreibmodus steht auf „Nur lesen“.",
       "policy_deny": "Wirkt gerade nicht: Der Arbeitsbereich erlaubt der KI nach Fremdinhalten gar keine Änderungen.",

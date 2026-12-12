@@ -2026,12 +2026,13 @@
   },
   "selbststaendig-schreiben": {
     "title": "Autonomous writing: the AI can update specific pages on its own after web research",
-    "summary": "On a work item, you approve pages whose text the built-in AI may modify on its own, even after reading websites or external documents. That way, a task like “research current models and update my page about them” can finish without asking back. Everything else the AI only proposes, and no external text can expand the approval.",
+    "summary": "On a task, you approve pages or entire sections with subpages whose text the built-in AI may modify on its own, even after reading websites or third-party documents. Within a section, it may also create new subpages. This allows a task like “research the latest models and update my page on this” to finish without asking back. Everything else the AI only proposes, and no external text can expand the approval.",
     "details": {
       "p1": "Without approval, Strict applies: as soon as a run has read external content, it no longer writes anything on its own and submits changes only as suggestions. With approval, it may change the text on the approved pages, with a snapshot before each change so that every modification can be undone.",
       "p2": "Renaming, moving, deleting, sharing/approvals, settings, keys, automations, messages to others, and anything going outward remain blocked or are presented as suggestions. The server verifies this on every write operation, not the model.",
       "p3": "Only a human in the browser can grant approval, and only for pages they are allowed to edit themselves. Agents and tokens can read the approval, but cannot change it. An empty list switches back to Strict, and an active run notices this on its next write attempt.",
-      "p4": "In the Run Inspector, “Authority” shows which pages a run was permitted to write to; the timeline shows when it read external content and which write attempts were accepted or rejected. Agents read the approval with exo_work_item_get and inspect the run with exo_ai_run_inspect."
+      "p4": "In the Run Inspector, “Authority” shows which pages a run was permitted to write to; the timeline shows when it read external content and which write attempts were accepted or rejected. Agents read the approval with exo_work_item_get and inspect the run with exo_ai_run_inspect.",
+      "p5": "If you approve a section with subpages, the AI is allowed to edit the text of any page beneath it and create new regular pages underneath, up to ten per run. Whether a page belongs to the section is checked in the page tree on every write: if you move a page out, it no longer belongs to it starting from the next write attempt. Moving, renaming, and deleting are not permitted for the AI, even within the section."
     },
     "where": "On a work item page under “AI settings” at “Autonomous writing”."
   }

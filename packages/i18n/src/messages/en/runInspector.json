@@ -151,6 +151,9 @@
     "autonomy": "Write autonomously",
     "strict": "Strict: no page approved",
     "hidden": "Page not visible",
-    "scopedHint": "The run was only allowed to edit the text of these pages directly, even following external content. Rejected attempts appear in the timeline with the code “outside_scope”."
+    "scopedHint": "The run was only allowed to edit the text of these pages directly, even following external content. Rejected attempts appear in the timeline with the code “outside_scope”.",
+    "noSinglePages": "no individual pages",
+    "autonomySubtrees": "sections with subpages",
+    "subtreeHint": "Here, the run was allowed to edit the text of any page beneath it and create new subpages. {created, plural, =0 {It created no new pages.} one {It created one new page.} other {It created # new pages.}}"
   }
 }

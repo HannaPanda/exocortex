@@ -2,7 +2,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { AuthorizationError, WorkspaceAccessService } from '@exocortex/auth';
 import { loadDotEnv } from '@exocortex/config';
-import { type PostConversationMessageResponse } from '@exocortex/contracts';
+import {
+  MAX_AUTONOMOUS_NEW_PAGES_PER_RUN,
+  type PostConversationMessageResponse,
+} from '@exocortex/contracts';
 import { createPrismaClient, type PrismaClient } from '@exocortex/database';
 import { createLogger } from '@exocortex/logger';
 
@@ -834,12 +837,17 @@ describe('scoped autonomy (issue #208, ADR-118)', () => {
     const item = await createItem('Recherche mit Freigabe');
     expect(item.autonomy).toMatchObject({ mode: 'strict', pages: [], grantedBy: null });
 
-    const grant = (pageIds: string[], actor: WorkItemActor = human(ownerId), viaBrowser = true) =>
+    const grant = (
+      pageIds: string[],
+      actor: WorkItemActor = human(ownerId),
+      viaBrowser = true,
+      subtreeIds: string[] = [],
+    ) =>
       autonomy.set({
         workItemId: item.id,
         actor,
         viaBrowser,
-        request: { pageIds },
+        request: { pageIds, subtreeIds },
         correlationId: 'test',
       });
 
@@ -875,7 +883,27 @@ describe('scoped autonomy (issue #208, ADR-118)', () => {
     const child = await createItem('Teil der Recherche', { parentId: item.id });
     expect(child.autonomy.mode).toBe('strict');
 
+    // A subtree (issue #397) is held to the same checks as a page, and named apart.
+    await expect(grant([], human(ownerId), true, [foreignPageId])).rejects.toMatchObject({
+      code: 'work_item_autonomy_page_invalid',
+    });
+    await expect(grant([], human(ownerId), false, [pageId])).rejects.toMatchObject({
+      code: 'work_item_autonomy_human_only',
+    });
+    const subtree = await grant([], human(ownerId), true, [pageId, pageId]);
+    expect(subtree.workItem.autonomy).toMatchObject({
+      mode: 'scoped',
+      pages: [],
+      subtrees: [{ id: pageId, title: 'Kontext' }],
+      newPagesPerRun: MAX_AUTONOMOUS_NEW_PAGES_PER_RUN,
+      grantedBy: { id: ownerId, name: 'Owner' },
+    });
+
     const withdrawn = await grant([]);
-    expect(withdrawn.workItem.autonomy).toMatchObject({ mode: 'strict', grantedBy: null });
+    expect(withdrawn.workItem.autonomy).toMatchObject({
+      mode: 'strict',
+      subtrees: [],
+      grantedBy: null,
+    });
   });
 });

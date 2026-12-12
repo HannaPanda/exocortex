@@ -145,7 +145,14 @@ function renderInspection(inspection: AiRunInspection): string {
           ? ''
           : `, selbstständig freigegeben: ${inspection.policy.autonomousPages
               .map((page) => `${page.title ?? '(nicht sichtbar)'} (id: ${page.id})`)
-              .join(', ')}`),
+              .join(', ')}`) +
+        (inspection.policy.autonomousSubtrees.length === 0
+          ? ''
+          : `, selbstständig freigegebene Bereiche mit Unterseiten: ${inspection.policy.autonomousSubtrees
+              .map((page) => `${page.title ?? '(nicht sichtbar)'} (id: ${page.id})`)
+              .join(', ')}; neue Seiten angelegt: ${String(
+              inspection.policy.autonomousPagesCreated,
+            )}`),
       `Korrelations-ID: ${inspection.trace.correlationId ?? 'keine'}` +
         `${inspection.trace.traceId === null ? '' : `, Trace-ID: ${inspection.trace.traceId}`}`,
     ].join('\n'),

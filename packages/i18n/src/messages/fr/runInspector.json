@@ -151,6 +151,9 @@
     "autonomy": "Écriture autonome",
     "strict": "Strict : aucune page autorisée",
     "hidden": "Page non visible",
-    "scopedHint": "Le run n’a pu modifier lui-même que le texte de ces pages, y compris après des contenus externes. Les tentatives refusées figurent dans le déroulement avec le code « outside_scope »."
+    "scopedHint": "Le run n’a pu modifier lui-même que le texte de ces pages, y compris après des contenus externes. Les tentatives refusées figurent dans le déroulement avec le code « outside_scope ».",
+    "noSinglePages": "aucune page individuelle",
+    "autonomySubtrees": "sections avec sous-pages",
+    "subtreeHint": "Ici, le run pouvait modifier le texte de chaque page située en dessous et créer de nouvelles sous-pages. {created, plural, =0 {Il n’a créé aucune nouvelle page.} one {Il a créé une nouvelle page.} many {Il a créé # nouvelles pages.} other {Il a créé # nouvelles pages.}}"
   }
 }

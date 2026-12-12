@@ -34,7 +34,12 @@ const inspection: AiRunInspection = {
     toolIterations: 1,
     agentProfile: null,
   },
-  policy: { writeMode: 'propose', autonomousPages: [{ id: 'page_granted1', title: 'DeepSeek' }] },
+  policy: {
+    writeMode: 'propose',
+    autonomousPages: [{ id: 'page_granted1', title: 'DeepSeek' }],
+    autonomousSubtrees: [],
+    autonomousPagesCreated: 0,
+  },
   trace: { correlationId: 'corr-1', traceId: null },
   recorded: true,
   eventsCapped: false,

@@ -357,8 +357,9 @@ architecture decision behind it, so the details are one search away.
 - web research, off until it is switched on: a self-hosted metasearch finds
   addresses, a headless browser reads one of the pages, and what comes back is
   foreign text, so writes stay closed for the rest of that run (ADR-030,
-  ADR-033), except on the pages a person granted a work item beforehand,
-  whose text its runs may then update by themselves (ADR-118)
+  ADR-033), except on the pages or page branches a person granted a work
+  item beforehand, whose text its runs may then update by themselves, adding
+  new pages inside a granted branch (ADR-118, ADR-121)
 - per-workspace API keys (BYOK), a one-time budget per run and a usage view
 - work items for delegated work: a goal, acceptance criteria, context and
   result pages, a budget and a due date, handed between people, agent

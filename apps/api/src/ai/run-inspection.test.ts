@@ -36,6 +36,8 @@ const run = mapAiRunRow({
 const row = {
   writeMode: 'PROPOSE' as const,
   autonomousPageIds: ['page_granted1'],
+  autonomousSubtreeIds: [],
+  autonomousPagesCreated: 0,
   createdAt: t(0),
   startedAt: t(1),
   finishedAt: t(10),
@@ -192,6 +194,8 @@ describe('the run inspection (issue #145)', () => {
       writeMode: 'propose',
       // Not among the visible titles, so named by id only.
       autonomousPages: [{ id: 'page_granted1', title: null }],
+      autonomousSubtrees: [],
+      autonomousPagesCreated: 0,
     });
   });
 

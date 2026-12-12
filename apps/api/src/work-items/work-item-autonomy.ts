@@ -1,6 +1,8 @@
 import {
   type AiWriteMode,
+  type AutonomousPage,
   autonomyBlockedBy,
+  MAX_AUTONOMOUS_NEW_PAGES_PER_RUN,
   type Settings,
   strictestWriteMode,
   type WorkItemAutonomy,
@@ -11,6 +13,7 @@ import { type PrismaClient } from '@exocortex/database';
 export interface AutonomyRow {
   workspaceId: string;
   autonomousPageIds: string[];
+  autonomousSubtreeIds: string[];
   autonomyGrantedById: string | null;
   autonomyGrantedAt: Date | null;
   writeMode: 'READ_ONLY' | 'PROPOSE' | 'DIRECT' | null;
@@ -23,7 +26,8 @@ function lower(mode: AutonomyRow['writeMode']): AiWriteMode | null {
 }
 
 /**
- * The grant as a reader sees it (issue #208, ADR-118): the pages by title,
+ * The grant as a reader sees it (issue #208, ADR-118): the pages and the
+ * subtrees (issue #397) by title,
  * who granted them, and what would still keep a run from using them. Pages
  * that are gone or archived are named without a title, because the person
  * has to see what to remove.
@@ -36,7 +40,7 @@ export async function describeAutonomy(
   >,
   row: AutonomyRow,
 ): Promise<WorkItemAutonomy> {
-  const ids = row.autonomousPageIds;
+  const ids = [...row.autonomousPageIds, ...row.autonomousSubtreeIds];
   const [pages, grantedBy] = await Promise.all([
     ids.length === 0
       ? []
@@ -52,9 +56,13 @@ export async function describeAutonomy(
         }),
   ]);
   const titles = new Map(pages.map((page) => [page.id, page.title]));
+  const named = (list: readonly string[]): AutonomousPage[] =>
+    list.map((id) => ({ id, title: titles.get(id) ?? null }));
   return {
     mode: ids.length === 0 ? 'strict' : 'scoped',
-    pages: ids.map((id) => ({ id, title: titles.get(id) ?? null })),
+    pages: named(row.autonomousPageIds),
+    subtrees: named(row.autonomousSubtreeIds),
+    newPagesPerRun: MAX_AUTONOMOUS_NEW_PAGES_PER_RUN,
     grantedBy,
     grantedAt: row.autonomyGrantedAt?.toISOString() ?? null,
     blockedBy: autonomyBlockedBy({

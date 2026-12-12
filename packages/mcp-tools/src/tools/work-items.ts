@@ -243,12 +243,27 @@ export const workItemGetTool: AnyToolDefinition = defineTool({
 function autonomyLines(item: WorkItemDetail): string[] {
   const { autonomy } = item;
   if (autonomy.mode === 'strict') {
-    return ['', 'Selbstständig schreiben: streng (keine Seite freigegeben).'];
+    return ['', 'Selbstständig schreiben: streng (keine Seite und kein Bereich freigegeben).'];
   }
+  const line = (page: WorkItemDetail['autonomy']['pages'][number]): string =>
+    `- ${page.title ?? '(nicht mehr vorhanden)'} (id: ${page.id})`;
   return [
     '',
-    'Selbstständig schreiben: freigegeben für diese Seiten (nur Text, alles andere als Vorschlag):',
-    ...autonomy.pages.map((page) => `- ${page.title ?? '(nicht mehr vorhanden)'} (id: ${page.id})`),
+    ...(autonomy.pages.length === 0
+      ? []
+      : [
+          'Selbstständig schreiben: freigegeben für diese Seiten (nur Text, alles andere als Vorschlag):',
+          ...autonomy.pages.map(line),
+        ]),
+    // Subtrees (issue #397): the text of every page below, and new pages under them.
+    ...(autonomy.subtrees.length === 0
+      ? []
+      : [
+          'Selbstständig schreiben in diesen Bereichen mit allen Unterseiten (Text ändern, neue ' +
+            `Unterseiten anlegen, höchstens ${String(autonomy.newPagesPerRun)} pro Lauf; kein ` +
+            'Verschieben, Umbenennen oder Löschen):',
+          ...autonomy.subtrees.map(line),
+        ]),
     ...(autonomy.blockedBy === null ? [] : [`Wirkt gerade nicht: ${autonomy.blockedBy}.`]),
   ];
 }

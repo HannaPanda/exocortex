@@ -151,6 +151,9 @@
     "autonomy": "Zelfstandig schrijven",
     "strict": "Strikt: geen pagina vrijgegeven",
     "hidden": "Pagina niet zichtbaar",
-    "scopedHint": "Alleen de tekst van deze pagina’s mocht de run zelf aanpassen, ook na externe content. Afgewezen pogingen staan in de tijdlijn met de code „outside_scope”."
+    "scopedHint": "Alleen de tekst van deze pagina’s mocht de run zelf aanpassen, ook na externe content. Afgewezen pogingen staan in de tijdlijn met de code „outside_scope”.",
+    "noSinglePages": "geen afzonderlijke pagina’s",
+    "autonomySubtrees": "gebieden met subpagina’s",
+    "subtreeHint": "Hier mocht de run de tekst van elke pagina eronder wijzigen en nieuwe subpagina’s aanmaken. {created, plural, =0 {Er is geen nieuwe pagina aangemaakt.} one {Er is één nieuwe pagina aangemaakt.} other {Er zijn # nieuwe pagina’s aangemaakt.}}"
   }
 }

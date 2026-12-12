@@ -178,6 +178,7 @@ export const WORK_ITEM_DETAIL_SELECT = {
   budgetMicroUsd: true,
   writeMode: true,
   autonomousPageIds: true,
+  autonomousSubtreeIds: true,
   autonomyGrantedById: true,
   autonomyGrantedAt: true,
   awaitingChildIds: true,

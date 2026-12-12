@@ -165,7 +165,8 @@
     "historyShowAll": "Mostrar todas as {count} entradas",
     "aiSettingsHeading": "Configurações de IA",
     "aiSettingsSummary": "Perfil: {profile} · Modo de escrita: {mode}",
-    "aiSettingsAutonomy": "{count, plural, one {# página autônoma} many {# páginas autônomas} other {# páginas autônomas}}"
+    "aiSettingsAutonomy": "{count, plural, one {# página autônoma} many {# páginas autônomas} other {# páginas autônomas}}",
+    "aiSettingsAutonomySubtrees": "{count, plural, one {# área autônoma} many {# áreas autônomas} other {# áreas autônomas}}"
   },
   "startRun": {
     "title": "Iniciar execução de IA",
@@ -228,10 +229,13 @@
   "autonomy": {
     "label": "Escrever de forma autônoma",
     "strict": "Rigoroso (padrão): assim que a IA lê uma página web ou um documento externo, ela passa apenas a sugerir alterações.",
-    "scoped": "{count, plural, one {Na página liberada} many {Nas # páginas liberadas} other {Nas # páginas liberadas}}, a IA escreve de forma autônoma, mesmo após uma pesquisa na web. Para todo o resto, ela apenas sugere alterações.",
-    "pages": "Páginas liberadas",
+    "scoped": "{count, plural, one {No compartilhamento} many {Nos # compartilhamentos} other {Nos # compartilhamentos}}, a IA escreve de forma autônoma, inclusive após pesquisas na web. Para tudo o mais, ela apenas faz sugestões.",
+    "pages": "Páginas individuais",
+    "subtrees": "Áreas com subpáginas",
+    "subtreesHelp": "Em uma área, a IA pode alterar o texto de qualquer página abaixo dela e criar novas subpáginas, no máximo {count} por execução. Para verificar se uma página pertence à área, a árvore de páginas é consultada a cada gravação.",
+    "none": "nenhuma",
     "pageGone": "A página não existe mais",
-    "help": "Nestas páginas, a IA só pode alterar o texto, com um snapshot antes de cada alteração. Renomear, mover, excluir, compartilhamentos, configurações e tudo que for externo continuam bloqueados ou são apresentados como sugestão. Conteúdo externo não pode expandir essa permissão. Sem nenhuma página, o modo Rigoroso se aplica.",
+    "help": "No compartilhamento, a IA só pode alterar textos e criar novas páginas em áreas, com um snapshot antes de cada alteração. Renomear, mover, excluir, compartilhamentos, configurações e tudo o que for externo continuam bloqueados ou são apresentados como sugestão. Textos de terceiros não podem expandir o compartilhamento. Sem compartilhamento, aplica-se o modo Estrito.",
     "blocked": {
       "read_only": "Sem efeito no momento: o modo de escrita está definido como „Somente leitura“.",
       "policy_deny": "Sem efeito no momento: o espaço de trabalho não permite nenhuma alteração pela IA após ler conteúdos externos.",

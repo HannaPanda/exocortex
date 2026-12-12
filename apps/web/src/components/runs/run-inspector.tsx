@@ -109,12 +109,20 @@ function RunPolicy({ inspection }: { inspection: AiRunInspection }) {
         <Readout
           label={t('autonomy')}
           value={
-            policy.autonomousPages.length === 0
+            policy.autonomousPages.length === 0 && policy.autonomousSubtrees.length === 0
               ? t('strict')
-              : policy.autonomousPages.map((page) => page.title ?? t('hidden')).join(', ')
+              : policy.autonomousPages.map((page) => page.title ?? t('hidden')).join(', ') ||
+                t('noSinglePages')
           }
           note={policy.autonomousPages.length === 0 ? undefined : t('scopedHint')}
         />
+        {policy.autonomousSubtrees.length === 0 ? null : (
+          <Readout
+            label={t('autonomySubtrees')}
+            value={policy.autonomousSubtrees.map((page) => page.title ?? t('hidden')).join(', ')}
+            note={t('subtreeHint', { created: policy.autonomousPagesCreated })}
+          />
+        )}
       </div>
     </section>
   );

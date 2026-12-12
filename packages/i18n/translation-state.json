@@ -12872,6 +12872,10 @@
       "source": "e87d3fa2139e4969",
       "output": "ea1d3411fdd09a0c"
     },
+    "errors.codes.autonomy_new_page_limit": {
+      "source": "3d2cf0a2892b3e77",
+      "output": "9c3c11a85232a496"
+    },
     "errors.codes.calendar_account_exists": {
       "source": "8a46206538b4c76d",
       "output": "17e14d3cd4f80fe6"
@@ -18420,9 +18424,13 @@
       "source": "4783fe87a14766d1",
       "output": "14545b1869ace621"
     },
+    "features.selbststaendig-schreiben.details.p5": {
+      "source": "a36dfe063b9bf7e9",
+      "output": "4b78e871beb013d4"
+    },
     "features.selbststaendig-schreiben.summary": {
-      "source": "0268561a209c6456",
-      "output": "6f49e6cdb74ef74b"
+      "source": "4c5976fbd4c139f3",
+      "output": "8de48153b3bccf4d"
     },
     "features.selbststaendig-schreiben.title": {
       "source": "2b8825d6812e67b6",
@@ -21900,6 +21908,10 @@
       "source": "98912b63a659181a",
       "output": "291fc3543f8f8f7c"
     },
+    "runInspector.policy.autonomySubtrees": {
+      "source": "024b3944afae1563",
+      "output": "d3b3828671d33ced"
+    },
     "runInspector.policy.heading": {
       "source": "0b3f629ba032c2db",
       "output": "abccc78cc93c0793"
@@ -21908,6 +21920,10 @@
       "source": "a8e168ed10dc87a1",
       "output": "dba105430400c08e"
     },
+    "runInspector.policy.noSinglePages": {
+      "source": "b33b2433b355a77a",
+      "output": "612008be47d64567"
+    },
     "runInspector.policy.scopedHint": {
       "source": "f8a813a7bf201c32",
       "output": "966b52a7bc41b31e"
@@ -21915,6 +21931,10 @@
     "runInspector.policy.strict": {
       "source": "e620d021979cb97a",
       "output": "c05143eecaa5d5dd"
+    },
+    "runInspector.policy.subtreeHint": {
+      "source": "d0cd16b9fb834271",
+      "output": "1567217b08570e67"
     },
     "runInspector.policy.unknown": {
       "source": "3f2bf3be9dce2bf5",
@@ -29029,28 +29049,40 @@
       "output": "6046c09ce4a91d4c"
     },
     "workItems.autonomy.help": {
-      "source": "466f51b47962e797",
-      "output": "9e067e6015c91f7f"
+      "source": "1d29d6c101a6210d",
+      "output": "ce026d7030761c9e"
     },
     "workItems.autonomy.label": {
       "source": "98912b63a659181a",
       "output": "291fc3543f8f8f7c"
+    },
+    "workItems.autonomy.none": {
+      "source": "db028eeb570f2485",
+      "output": "140bedbf9c3f6d56"
     },
     "workItems.autonomy.pageGone": {
       "source": "ce8ec97f012b80bf",
       "output": "df5680f85da625b4"
     },
     "workItems.autonomy.pages": {
-      "source": "ed057b8e57a3a5aa",
-      "output": "73957aa22e703a95"
+      "source": "c5eb793f8b2ec9cc",
+      "output": "c23d5c88facf7ab2"
     },
     "workItems.autonomy.scoped": {
-      "source": "e9ef8dd370c1d623",
-      "output": "06a47a22c87d7275"
+      "source": "ce180bf803ecd008",
+      "output": "3aac72ca61a97477"
     },
     "workItems.autonomy.strict": {
       "source": "a2e303f8b0811f07",
       "output": "6d8e644d3b87e7c3"
+    },
+    "workItems.autonomy.subtrees": {
+      "source": "024b3944afae1563",
+      "output": "ee93c6a859d1f344"
+    },
+    "workItems.autonomy.subtreesHelp": {
+      "source": "6767e564fbf5cefb",
+      "output": "b78c13d119614f85"
     },
     "workItems.checkpoint.artifactsHeading": {
       "source": "f35f81a57320192b",
@@ -29207,6 +29239,10 @@
     "workItems.detail.aiSettingsAutonomy": {
       "source": "cd0ea7bf7fbcba55",
       "output": "b0b8dbfb8fa123cc"
+    },
+    "workItems.detail.aiSettingsAutonomySubtrees": {
+      "source": "022e5bce392e3c84",
+      "output": "3ae51cb57cc9889a"
     },
     "workItems.detail.aiSettingsHeading": {
       "source": "1790cb7f1016465e",
@@ -44462,6 +44498,10 @@
       "source": "e87d3fa2139e4969",
       "output": "a8e42e2ad496497a"
     },
+    "errors.codes.autonomy_new_page_limit": {
+      "source": "3d2cf0a2892b3e77",
+      "output": "c3ec579e2ee09ae1"
+    },
     "errors.codes.calendar_account_exists": {
       "source": "8a46206538b4c76d",
       "output": "aac423fd9f46cd31"
@@ -50010,9 +50050,13 @@
       "source": "4783fe87a14766d1",
       "output": "32e9fb5e0123812c"
     },
+    "features.selbststaendig-schreiben.details.p5": {
+      "source": "a36dfe063b9bf7e9",
+      "output": "030e866a6bb2368f"
+    },
     "features.selbststaendig-schreiben.summary": {
-      "source": "0268561a209c6456",
-      "output": "8596159dc4d9fc55"
+      "source": "4c5976fbd4c139f3",
+      "output": "7ba240a2fb3d52e2"
     },
     "features.selbststaendig-schreiben.title": {
       "source": "2b8825d6812e67b6",
@@ -53490,6 +53534,10 @@
       "source": "98912b63a659181a",
       "output": "0acca3262b989931"
     },
+    "runInspector.policy.autonomySubtrees": {
+      "source": "024b3944afae1563",
+      "output": "39681ea1d653629e"
+    },
     "runInspector.policy.heading": {
       "source": "0b3f629ba032c2db",
       "output": "e8d94ecbab5499b1"
@@ -53498,6 +53546,10 @@
       "source": "a8e168ed10dc87a1",
       "output": "82ebb9007f790df1"
     },
+    "runInspector.policy.noSinglePages": {
+      "source": "b33b2433b355a77a",
+      "output": "165d99b163a8ad33"
+    },
     "runInspector.policy.scopedHint": {
       "source": "f8a813a7bf201c32",
       "output": "a85fe978ff83b817"
@@ -53505,6 +53557,10 @@
     "runInspector.policy.strict": {
       "source": "e620d021979cb97a",
       "output": "08658125c9652440"
+    },
+    "runInspector.policy.subtreeHint": {
+      "source": "d0cd16b9fb834271",
+      "output": "bbe69e4bea78927c"
     },
     "runInspector.policy.unknown": {
       "source": "3f2bf3be9dce2bf5",
@@ -60619,28 +60675,40 @@
       "output": "d924e0bde733e210"
     },
     "workItems.autonomy.help": {
-      "source": "466f51b47962e797",
-      "output": "af59a46fe0d00fe2"
+      "source": "1d29d6c101a6210d",
+      "output": "e3c3c1e698e1b579"
     },
     "workItems.autonomy.label": {
       "source": "98912b63a659181a",
       "output": "0acca3262b989931"
+    },
+    "workItems.autonomy.none": {
+      "source": "db028eeb570f2485",
+      "output": "308b666bfd216587"
     },
     "workItems.autonomy.pageGone": {
       "source": "ce8ec97f012b80bf",
       "output": "6da581764eeb8ccf"
     },
     "workItems.autonomy.pages": {
-      "source": "ed057b8e57a3a5aa",
-      "output": "300d1dfc8172ddba"
+      "source": "c5eb793f8b2ec9cc",
+      "output": "7835e1d4da752370"
     },
     "workItems.autonomy.scoped": {
-      "source": "e9ef8dd370c1d623",
-      "output": "b2d33f879428270d"
+      "source": "ce180bf803ecd008",
+      "output": "dac372ea71f39a2c"
     },
     "workItems.autonomy.strict": {
       "source": "a2e303f8b0811f07",
       "output": "d6eb8f61bf3fb8fe"
+    },
+    "workItems.autonomy.subtrees": {
+      "source": "024b3944afae1563",
+      "output": "18d4eece10e986c0"
+    },
+    "workItems.autonomy.subtreesHelp": {
+      "source": "6767e564fbf5cefb",
+      "output": "af016d5f33503933"
     },
     "workItems.checkpoint.artifactsHeading": {
       "source": "f35f81a57320192b",
@@ -60797,6 +60865,10 @@
     "workItems.detail.aiSettingsAutonomy": {
       "source": "cd0ea7bf7fbcba55",
       "output": "34f104eb5e3683b1"
+    },
+    "workItems.detail.aiSettingsAutonomySubtrees": {
+      "source": "022e5bce392e3c84",
+      "output": "0dd3f63f5c3c3339"
     },
     "workItems.detail.aiSettingsHeading": {
       "source": "1790cb7f1016465e",
@@ -76052,6 +76124,10 @@
       "source": "e87d3fa2139e4969",
       "output": "25bd44582e04add0"
     },
+    "errors.codes.autonomy_new_page_limit": {
+      "source": "3d2cf0a2892b3e77",
+      "output": "a0b65ddab1c6c43b"
+    },
     "errors.codes.calendar_account_exists": {
       "source": "8a46206538b4c76d",
       "output": "bf2ca3ee6055a23a"
@@ -81600,9 +81676,13 @@
       "source": "4783fe87a14766d1",
       "output": "03642de152444338"
     },
+    "features.selbststaendig-schreiben.details.p5": {
+      "source": "a36dfe063b9bf7e9",
+      "output": "1478b8b18dfc4164"
+    },
     "features.selbststaendig-schreiben.summary": {
-      "source": "0268561a209c6456",
-      "output": "683d26350e067adc"
+      "source": "4c5976fbd4c139f3",
+      "output": "4180b519785c6439"
     },
     "features.selbststaendig-schreiben.title": {
       "source": "2b8825d6812e67b6",
@@ -85080,6 +85160,10 @@
       "source": "98912b63a659181a",
       "output": "33dee3238ce0610e"
     },
+    "runInspector.policy.autonomySubtrees": {
+      "source": "024b3944afae1563",
+      "output": "bf0be27b9ca82f7f"
+    },
     "runInspector.policy.heading": {
       "source": "0b3f629ba032c2db",
       "output": "13e6f233e742ee2a"
@@ -85088,6 +85172,10 @@
       "source": "a8e168ed10dc87a1",
       "output": "4ea45c72454fb827"
     },
+    "runInspector.policy.noSinglePages": {
+      "source": "b33b2433b355a77a",
+      "output": "7d61f5a19669708a"
+    },
     "runInspector.policy.scopedHint": {
       "source": "f8a813a7bf201c32",
       "output": "d890638cb0d0da29"
@@ -85095,6 +85183,10 @@
     "runInspector.policy.strict": {
       "source": "e620d021979cb97a",
       "output": "e3a32df610c04b49"
+    },
+    "runInspector.policy.subtreeHint": {
+      "source": "d0cd16b9fb834271",
+      "output": "d440a7a13516ebfd"
     },
     "runInspector.policy.unknown": {
       "source": "3f2bf3be9dce2bf5",
@@ -92209,28 +92301,40 @@
       "output": "de69ca96058e8f8a"
     },
     "workItems.autonomy.help": {
-      "source": "466f51b47962e797",
-      "output": "92a76265b09e4bec"
+      "source": "1d29d6c101a6210d",
+      "output": "2d6ed1e83682287b"
     },
     "workItems.autonomy.label": {
       "source": "98912b63a659181a",
       "output": "33dee3238ce0610e"
+    },
+    "workItems.autonomy.none": {
+      "source": "db028eeb570f2485",
+      "output": "3424b4ac531704af"
     },
     "workItems.autonomy.pageGone": {
       "source": "ce8ec97f012b80bf",
       "output": "d2d9c9edbb07c9f8"
     },
     "workItems.autonomy.pages": {
-      "source": "ed057b8e57a3a5aa",
-      "output": "a51179d658beb6bc"
+      "source": "c5eb793f8b2ec9cc",
+      "output": "4d3576bd81107995"
     },
     "workItems.autonomy.scoped": {
-      "source": "e9ef8dd370c1d623",
-      "output": "41e2acdd62616add"
+      "source": "ce180bf803ecd008",
+      "output": "caee580f3622cab6"
     },
     "workItems.autonomy.strict": {
       "source": "a2e303f8b0811f07",
       "output": "2b65902eb1e36d03"
+    },
+    "workItems.autonomy.subtrees": {
+      "source": "024b3944afae1563",
+      "output": "57111bee6025cefe"
+    },
+    "workItems.autonomy.subtreesHelp": {
+      "source": "6767e564fbf5cefb",
+      "output": "bccbd75452259565"
     },
     "workItems.checkpoint.artifactsHeading": {
       "source": "f35f81a57320192b",
@@ -92387,6 +92491,10 @@
     "workItems.detail.aiSettingsAutonomy": {
       "source": "cd0ea7bf7fbcba55",
       "output": "aaf97331f8a48d3a"
+    },
+    "workItems.detail.aiSettingsAutonomySubtrees": {
+      "source": "022e5bce392e3c84",
+      "output": "e413f94854c6f24d"
     },
     "workItems.detail.aiSettingsHeading": {
       "source": "1790cb7f1016465e",
@@ -107642,6 +107750,10 @@
       "source": "e87d3fa2139e4969",
       "output": "6e73772c3e10f90d"
     },
+    "errors.codes.autonomy_new_page_limit": {
+      "source": "3d2cf0a2892b3e77",
+      "output": "1f8bc290d4818f72"
+    },
     "errors.codes.calendar_account_exists": {
       "source": "8a46206538b4c76d",
       "output": "0953564606b6802b"
@@ -113190,9 +113302,13 @@
       "source": "4783fe87a14766d1",
       "output": "7c2a1472a665491a"
     },
+    "features.selbststaendig-schreiben.details.p5": {
+      "source": "a36dfe063b9bf7e9",
+      "output": "40a8387783927f65"
+    },
     "features.selbststaendig-schreiben.summary": {
-      "source": "0268561a209c6456",
-      "output": "8b2e55a175895dd4"
+      "source": "4c5976fbd4c139f3",
+      "output": "d048bc319b661f26"
     },
     "features.selbststaendig-schreiben.title": {
       "source": "2b8825d6812e67b6",
@@ -116670,6 +116786,10 @@
       "source": "98912b63a659181a",
       "output": "1c482d71f4279dbf"
     },
+    "runInspector.policy.autonomySubtrees": {
+      "source": "024b3944afae1563",
+      "output": "f1aa0a2769bbbf3a"
+    },
     "runInspector.policy.heading": {
       "source": "0b3f629ba032c2db",
       "output": "d9ca56d1d8cc8317"
@@ -116678,6 +116798,10 @@
       "source": "a8e168ed10dc87a1",
       "output": "c9130cc681d1355a"
     },
+    "runInspector.policy.noSinglePages": {
+      "source": "b33b2433b355a77a",
+      "output": "c60c33d4d3c113a8"
+    },
     "runInspector.policy.scopedHint": {
       "source": "f8a813a7bf201c32",
       "output": "7e317926298807a5"
@@ -116685,6 +116809,10 @@
     "runInspector.policy.strict": {
       "source": "e620d021979cb97a",
       "output": "dc6be6520baa6e1f"
+    },
+    "runInspector.policy.subtreeHint": {
+      "source": "d0cd16b9fb834271",
+      "output": "53e3294ad958e424"
     },
     "runInspector.policy.unknown": {
       "source": "3f2bf3be9dce2bf5",
@@ -123799,28 +123927,40 @@
       "output": "805f573be6da35d5"
     },
     "workItems.autonomy.help": {
-      "source": "466f51b47962e797",
-      "output": "708184ae108adc2f"
+      "source": "1d29d6c101a6210d",
+      "output": "24fb42ae61e50f33"
     },
     "workItems.autonomy.label": {
       "source": "98912b63a659181a",
       "output": "1c482d71f4279dbf"
+    },
+    "workItems.autonomy.none": {
+      "source": "db028eeb570f2485",
+      "output": "4f1fcffa575b24eb"
     },
     "workItems.autonomy.pageGone": {
       "source": "ce8ec97f012b80bf",
       "output": "72711485af0ca81f"
     },
     "workItems.autonomy.pages": {
-      "source": "ed057b8e57a3a5aa",
-      "output": "be878a14b6f7d5b6"
+      "source": "c5eb793f8b2ec9cc",
+      "output": "25d2690dbadaba48"
     },
     "workItems.autonomy.scoped": {
-      "source": "e9ef8dd370c1d623",
-      "output": "9798e490ccbb0cc5"
+      "source": "ce180bf803ecd008",
+      "output": "fefb5a416e997beb"
     },
     "workItems.autonomy.strict": {
       "source": "a2e303f8b0811f07",
       "output": "7182546a2878bc21"
+    },
+    "workItems.autonomy.subtrees": {
+      "source": "024b3944afae1563",
+      "output": "2ed34a771581f84c"
+    },
+    "workItems.autonomy.subtreesHelp": {
+      "source": "6767e564fbf5cefb",
+      "output": "086abfc39d7b814d"
     },
     "workItems.checkpoint.artifactsHeading": {
       "source": "f35f81a57320192b",
@@ -123977,6 +124117,10 @@
     "workItems.detail.aiSettingsAutonomy": {
       "source": "cd0ea7bf7fbcba55",
       "output": "35ae90cdc62ed7fc"
+    },
+    "workItems.detail.aiSettingsAutonomySubtrees": {
+      "source": "022e5bce392e3c84",
+      "output": "8b80078ce119f10e"
     },
     "workItems.detail.aiSettingsHeading": {
       "source": "1790cb7f1016465e",
@@ -139232,6 +139376,10 @@
       "source": "e87d3fa2139e4969",
       "output": "e17628bb098efd6a"
     },
+    "errors.codes.autonomy_new_page_limit": {
+      "source": "3d2cf0a2892b3e77",
+      "output": "c9ebd775933f1a6c"
+    },
     "errors.codes.calendar_account_exists": {
       "source": "8a46206538b4c76d",
       "output": "c10a1a6899229bad"
@@ -144780,9 +144928,13 @@
       "source": "4783fe87a14766d1",
       "output": "a0af8e41ae419b0f"
     },
+    "features.selbststaendig-schreiben.details.p5": {
+      "source": "a36dfe063b9bf7e9",
+      "output": "fbbe85a60ba8b598"
+    },
     "features.selbststaendig-schreiben.summary": {
-      "source": "0268561a209c6456",
-      "output": "661a73c2a261a7e9"
+      "source": "4c5976fbd4c139f3",
+      "output": "9ac2db35a7fcf069"
     },
     "features.selbststaendig-schreiben.title": {
       "source": "2b8825d6812e67b6",
@@ -148260,6 +148412,10 @@
       "source": "98912b63a659181a",
       "output": "9f1cbad872dc0d74"
     },
+    "runInspector.policy.autonomySubtrees": {
+      "source": "024b3944afae1563",
+      "output": "b9b0dc8bb5a55a54"
+    },
     "runInspector.policy.heading": {
       "source": "0b3f629ba032c2db",
       "output": "c78076454ce20636"
@@ -148268,6 +148424,10 @@
       "source": "a8e168ed10dc87a1",
       "output": "1b782abdeb9df5bb"
     },
+    "runInspector.policy.noSinglePages": {
+      "source": "b33b2433b355a77a",
+      "output": "477800c052b42d75"
+    },
     "runInspector.policy.scopedHint": {
       "source": "f8a813a7bf201c32",
       "output": "4394802fd8a43bd3"
@@ -148275,6 +148435,10 @@
     "runInspector.policy.strict": {
       "source": "e620d021979cb97a",
       "output": "8ba351d94a34b49a"
+    },
+    "runInspector.policy.subtreeHint": {
+      "source": "d0cd16b9fb834271",
+      "output": "52f49657ec47ed68"
     },
     "runInspector.policy.unknown": {
       "source": "3f2bf3be9dce2bf5",
@@ -155389,28 +155553,40 @@
       "output": "ae6faef147d5a4db"
     },
     "workItems.autonomy.help": {
-      "source": "466f51b47962e797",
-      "output": "a927b06b6d844ee5"
+      "source": "1d29d6c101a6210d",
+      "output": "6baf399d2d9f0ed2"
     },
     "workItems.autonomy.label": {
       "source": "98912b63a659181a",
       "output": "9f1cbad872dc0d74"
+    },
+    "workItems.autonomy.none": {
+      "source": "db028eeb570f2485",
+      "output": "8aa4ce9154c55905"
     },
     "workItems.autonomy.pageGone": {
       "source": "ce8ec97f012b80bf",
       "output": "ddeb4cf88b014284"
     },
     "workItems.autonomy.pages": {
-      "source": "ed057b8e57a3a5aa",
-      "output": "24c7587c409f56d5"
+      "source": "c5eb793f8b2ec9cc",
+      "output": "74f45d7f5d9affc2"
     },
     "workItems.autonomy.scoped": {
-      "source": "e9ef8dd370c1d623",
-      "output": "720718042151d16f"
+      "source": "ce180bf803ecd008",
+      "output": "b9a0f3199d820105"
     },
     "workItems.autonomy.strict": {
       "source": "a2e303f8b0811f07",
       "output": "66f9e665da764f19"
+    },
+    "workItems.autonomy.subtrees": {
+      "source": "024b3944afae1563",
+      "output": "3d83ffe8980a2f22"
+    },
+    "workItems.autonomy.subtreesHelp": {
+      "source": "6767e564fbf5cefb",
+      "output": "a6eb8016498d6712"
     },
     "workItems.checkpoint.artifactsHeading": {
       "source": "f35f81a57320192b",
@@ -155567,6 +155743,10 @@
     "workItems.detail.aiSettingsAutonomy": {
       "source": "cd0ea7bf7fbcba55",
       "output": "dd614f0453eeb4ff"
+    },
+    "workItems.detail.aiSettingsAutonomySubtrees": {
+      "source": "022e5bce392e3c84",
+      "output": "c9579f9b0a5314bc"
     },
     "workItems.detail.aiSettingsHeading": {
       "source": "1790cb7f1016465e",
@@ -170822,6 +171002,10 @@
       "source": "e87d3fa2139e4969",
       "output": "26fbea43fbc78c90"
     },
+    "errors.codes.autonomy_new_page_limit": {
+      "source": "3d2cf0a2892b3e77",
+      "output": "5a93224500a09f14"
+    },
     "errors.codes.calendar_account_exists": {
       "source": "8a46206538b4c76d",
       "output": "e88018a8e26f9478"
@@ -176370,9 +176554,13 @@
       "source": "4783fe87a14766d1",
       "output": "5732b01ea8cc6094"
     },
+    "features.selbststaendig-schreiben.details.p5": {
+      "source": "a36dfe063b9bf7e9",
+      "output": "75e2a4b5e4732648"
+    },
     "features.selbststaendig-schreiben.summary": {
-      "source": "0268561a209c6456",
-      "output": "b2dd52960694c639"
+      "source": "4c5976fbd4c139f3",
+      "output": "1049c68a99d14cfc"
     },
     "features.selbststaendig-schreiben.title": {
       "source": "2b8825d6812e67b6",
@@ -179850,6 +180038,10 @@
       "source": "98912b63a659181a",
       "output": "9bc52e9b675ed0e0"
     },
+    "runInspector.policy.autonomySubtrees": {
+      "source": "024b3944afae1563",
+      "output": "9a145c82e12736ed"
+    },
     "runInspector.policy.heading": {
       "source": "0b3f629ba032c2db",
       "output": "f0b250b9993761db"
@@ -179858,6 +180050,10 @@
       "source": "a8e168ed10dc87a1",
       "output": "1c8d01f8f13b50ce"
     },
+    "runInspector.policy.noSinglePages": {
+      "source": "b33b2433b355a77a",
+      "output": "ad9ae1a017e3ef15"
+    },
     "runInspector.policy.scopedHint": {
       "source": "f8a813a7bf201c32",
       "output": "0607f5cf3a949098"
@@ -179865,6 +180061,10 @@
     "runInspector.policy.strict": {
       "source": "e620d021979cb97a",
       "output": "1d6277fc6f2604e1"
+    },
+    "runInspector.policy.subtreeHint": {
+      "source": "d0cd16b9fb834271",
+      "output": "171fc3ca2d1fd30e"
     },
     "runInspector.policy.unknown": {
       "source": "3f2bf3be9dce2bf5",
@@ -186979,28 +187179,40 @@
       "output": "2faf24af415bf925"
     },
     "workItems.autonomy.help": {
-      "source": "466f51b47962e797",
-      "output": "8d02574d5e9b5d53"
+      "source": "1d29d6c101a6210d",
+      "output": "de8b325b6db65429"
     },
     "workItems.autonomy.label": {
       "source": "98912b63a659181a",
       "output": "29b0a02c170830f3"
+    },
+    "workItems.autonomy.none": {
+      "source": "db028eeb570f2485",
+      "output": "946d517eef62a74d"
     },
     "workItems.autonomy.pageGone": {
       "source": "ce8ec97f012b80bf",
       "output": "53003ff37d7cefb2"
     },
     "workItems.autonomy.pages": {
-      "source": "ed057b8e57a3a5aa",
-      "output": "12925c96a85b34c7"
+      "source": "c5eb793f8b2ec9cc",
+      "output": "a4caadb0ce283338"
     },
     "workItems.autonomy.scoped": {
-      "source": "e9ef8dd370c1d623",
-      "output": "2b70f70a21b90570"
+      "source": "ce180bf803ecd008",
+      "output": "c9d09458584951ee"
     },
     "workItems.autonomy.strict": {
       "source": "a2e303f8b0811f07",
       "output": "85190de2a228639f"
+    },
+    "workItems.autonomy.subtrees": {
+      "source": "024b3944afae1563",
+      "output": "fae8bb5944991ea9"
+    },
+    "workItems.autonomy.subtreesHelp": {
+      "source": "6767e564fbf5cefb",
+      "output": "5c5c2ee6f787c43b"
     },
     "workItems.checkpoint.artifactsHeading": {
       "source": "f35f81a57320192b",
@@ -187157,6 +187369,10 @@
     "workItems.detail.aiSettingsAutonomy": {
       "source": "cd0ea7bf7fbcba55",
       "output": "3e8cda9aeaf24252"
+    },
+    "workItems.detail.aiSettingsAutonomySubtrees": {
+      "source": "022e5bce392e3c84",
+      "output": "0f40d3e9c7d7d0a9"
     },
     "workItems.detail.aiSettingsHeading": {
       "source": "1790cb7f1016465e",
@@ -202412,6 +202628,10 @@
       "source": "e87d3fa2139e4969",
       "output": "990c1d7d743ea3dc"
     },
+    "errors.codes.autonomy_new_page_limit": {
+      "source": "3d2cf0a2892b3e77",
+      "output": "ed7bc85cf202914e"
+    },
     "errors.codes.calendar_account_exists": {
       "source": "8a46206538b4c76d",
       "output": "16dc980ac4cbfcfe"
@@ -207960,9 +208180,13 @@
       "source": "4783fe87a14766d1",
       "output": "acadbfcec46a08fd"
     },
+    "features.selbststaendig-schreiben.details.p5": {
+      "source": "a36dfe063b9bf7e9",
+      "output": "77bd42066775fa04"
+    },
     "features.selbststaendig-schreiben.summary": {
-      "source": "0268561a209c6456",
-      "output": "3696f2c46041a880"
+      "source": "4c5976fbd4c139f3",
+      "output": "8954a03b81ad302d"
     },
     "features.selbststaendig-schreiben.title": {
       "source": "2b8825d6812e67b6",
@@ -211440,6 +211664,10 @@
       "source": "98912b63a659181a",
       "output": "d02f9e62b527389b"
     },
+    "runInspector.policy.autonomySubtrees": {
+      "source": "024b3944afae1563",
+      "output": "639d0638b4c400a0"
+    },
     "runInspector.policy.heading": {
       "source": "0b3f629ba032c2db",
       "output": "c4e46d78935cec0a"
@@ -211448,6 +211676,10 @@
       "source": "a8e168ed10dc87a1",
       "output": "3ddd96b6f241eed0"
     },
+    "runInspector.policy.noSinglePages": {
+      "source": "b33b2433b355a77a",
+      "output": "068fd3826cd5d739"
+    },
     "runInspector.policy.scopedHint": {
       "source": "f8a813a7bf201c32",
       "output": "06cab3a26fc0d485"
@@ -211455,6 +211687,10 @@
     "runInspector.policy.strict": {
       "source": "e620d021979cb97a",
       "output": "d3ea04bf06dacbcb"
+    },
+    "runInspector.policy.subtreeHint": {
+      "source": "d0cd16b9fb834271",
+      "output": "8c945fc6cccbe4d1"
     },
     "runInspector.policy.unknown": {
       "source": "3f2bf3be9dce2bf5",
@@ -218569,28 +218805,40 @@
       "output": "54f7dd7994cfc901"
     },
     "workItems.autonomy.help": {
-      "source": "466f51b47962e797",
-      "output": "f8ea8ec571620f98"
+      "source": "1d29d6c101a6210d",
+      "output": "f5a57aff4531b993"
     },
     "workItems.autonomy.label": {
       "source": "98912b63a659181a",
       "output": "d02f9e62b527389b"
+    },
+    "workItems.autonomy.none": {
+      "source": "db028eeb570f2485",
+      "output": "c0e976ba517d476f"
     },
     "workItems.autonomy.pageGone": {
       "source": "ce8ec97f012b80bf",
       "output": "ec4969e0afcd2417"
     },
     "workItems.autonomy.pages": {
-      "source": "ed057b8e57a3a5aa",
-      "output": "fd9c433bad24fc27"
+      "source": "c5eb793f8b2ec9cc",
+      "output": "98da7b94d1199f6f"
     },
     "workItems.autonomy.scoped": {
-      "source": "e9ef8dd370c1d623",
-      "output": "8390a7c7a348215a"
+      "source": "ce180bf803ecd008",
+      "output": "b59603af4c5eaa30"
     },
     "workItems.autonomy.strict": {
       "source": "a2e303f8b0811f07",
       "output": "b3eee803d9d9d315"
+    },
+    "workItems.autonomy.subtrees": {
+      "source": "024b3944afae1563",
+      "output": "90de0a1992696a8f"
+    },
+    "workItems.autonomy.subtreesHelp": {
+      "source": "6767e564fbf5cefb",
+      "output": "a0338cbade852e98"
     },
     "workItems.checkpoint.artifactsHeading": {
       "source": "f35f81a57320192b",
@@ -218747,6 +218995,10 @@
     "workItems.detail.aiSettingsAutonomy": {
       "source": "cd0ea7bf7fbcba55",
       "output": "7f6bed65e52fb2e0"
+    },
+    "workItems.detail.aiSettingsAutonomySubtrees": {
+      "source": "022e5bce392e3c84",
+      "output": "919b5914318e6a5f"
     },
     "workItems.detail.aiSettingsHeading": {
       "source": "1790cb7f1016465e",

@@ -165,7 +165,8 @@
     "historyShowAll": "Mostrar las {count} entradas",
     "aiSettingsHeading": "Ajustes de la IA",
     "aiSettingsSummary": "Perfil: {profile} · Modo de escritura: {mode}",
-    "aiSettingsAutonomy": "{count, plural, one {# página de forma autónoma} many {# páginas de forma autónoma} other {# páginas de forma autónoma}}"
+    "aiSettingsAutonomy": "{count, plural, one {# página de forma autónoma} many {# páginas de forma autónoma} other {# páginas de forma autónoma}}",
+    "aiSettingsAutonomySubtrees": "{count, plural, one {# sección de forma autónoma} many {# secciones de forma autónoma} other {# secciones de forma autónoma}}"
   },
   "startRun": {
     "title": "Iniciar ejecución de IA",
@@ -228,10 +229,13 @@
   "autonomy": {
     "label": "Escribir de forma autónoma",
     "strict": "Estricto (predeterminado): en cuanto la KI lee una página web o un documento externo, solo sugiere los cambios.",
-    "scoped": "{count, plural, one {En la página compartida} many {En las # páginas compartidas} other {En las # páginas compartidas}}, la KI escribe de forma autónoma, incluso tras buscar en la web. Todo lo demás solo lo sugiere.",
-    "pages": "Páginas compartidas",
+    "scoped": "{count, plural, one {En el uso compartido} many {En los # usos compartidos} other {En los # usos compartidos}}, la IA escribe de forma autónoma, incluso tras buscar en la web. Todo lo demás solo lo sugiere.",
+    "pages": "Páginas individuales",
+    "subtrees": "Secciones con subpáginas",
+    "subtreesHelp": "En una sección, la IA puede modificar el texto de cualquier página inferior y crear nuevas subpáginas, como máximo {count} por ejecución. Si una página pertenece a la sección, se comprueba en el árbol de páginas con cada escritura.",
+    "none": "ninguna",
     "pageGone": "La página ya no existe",
-    "help": "En estas páginas, la KI solo puede modificar el texto, guardando una instantánea antes de cada cambio. Renombrar, mover, eliminar, gestionar el uso compartido o las opciones y cualquier acción externa permanecen bloqueados o se presentan como sugerencia. El texto externo no puede ampliar este permiso. Sin ninguna página, se aplica el modo estricto.",
+    "help": "En el uso compartido, la IA solo puede modificar texto y crear páginas nuevas en secciones, guardando una instantánea antes de cada cambio. Renombrar, mover, eliminar, gestionar usos compartidos, ajustes y todo lo que salga al exterior permanece bloqueado o se presenta como propuesta. El texto externo no puede ampliar el uso compartido. Sin uso compartido, se aplica el modo estricto.",
     "blocked": {
       "read_only": "Sin efecto ahora mismo: el modo de escritura está en «Solo lectura».",
       "policy_deny": "Sin efecto ahora mismo: el espacio de trabajo no permite que la KI haga cambios tras leer contenido externo.",

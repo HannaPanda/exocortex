@@ -151,6 +151,9 @@
     "autonomy": "Samodzielny zapis",
     "strict": "Ścisły: brak udostępnionych stron",
     "hidden": "Strona niewidoczna",
-    "scopedHint": "Tylko tekst tych stron mógł być modyfikowany bezpośrednio przez ten przebieg, także po pobraniu zewnętrznych treści. Odrzucone próby są widoczne na osi czasu z kodem „outside_scope”."
+    "scopedHint": "Tylko tekst tych stron mógł być modyfikowany bezpośrednio przez ten przebieg, także po pobraniu zewnętrznych treści. Odrzucone próby są widoczne na osi czasu z kodem „outside_scope”.",
+    "noSinglePages": "brak pojedynczych stron",
+    "autonomySubtrees": "obszary z podstronami",
+    "subtreeHint": "Tutaj przebieg mógł modyfikować tekst każdej strony poniżej i tworzyć nowe podstrony. {created, plural, =0 {Nie utworzono żadnej nowej strony.} one {Utworzono # nową stronę.} few {Utworzono # nowe strony.} many {Utworzono # nowych stron.} other {Utworzono # nowej strony.}}"
   }
 }

@@ -163,7 +163,7 @@ export const COLLABORATION_FEATURES: readonly RegisteredFeature[] = [
     id: 'selbststaendig-schreiben',
     area: 'zusammenarbeit',
     since: '2026-12-12',
-    references: ['#208', 'ADR-118'],
+    references: ['#208', 'ADR-118', '#397', 'ADR-121'],
     ui: {},
     settings: ['ai.untrustedContentPolicy', 'ai.writeMode'],
     tools: [],

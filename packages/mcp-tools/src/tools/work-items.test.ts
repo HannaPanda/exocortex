@@ -67,6 +67,8 @@ function detail() {
     autonomy: {
       mode: 'strict' as const,
       pages: [],
+      subtrees: [],
+      newPagesPerRun: 10,
       grantedBy: null,
       grantedAt: null,
       blockedBy: null,

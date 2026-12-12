@@ -58,7 +58,9 @@ export class RunInspectionService {
       this.prisma.document.findMany({
         // The granted pages too (issue #208), titled only inside the run's workspace.
         where: {
-          id: { in: [...ids.documentIds, ...row.autonomousPageIds] },
+          id: {
+            in: [...ids.documentIds, ...row.autonomousPageIds, ...row.autonomousSubtreeIds],
+          },
           workspaceId: row.workspaceId,
         },
         select: { id: true, title: true },

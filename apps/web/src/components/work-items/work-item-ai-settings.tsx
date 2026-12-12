@@ -79,9 +79,12 @@ export function WorkItemAiSettings({
           data-testid="work-item-ai-settings-summary"
         >
           {t('aiSettingsSummary', { profile, mode })}
-          {item.autonomy.mode === 'scoped'
-            ? ` · ${t('aiSettingsAutonomy', { count: item.autonomy.pages.length })}`
-            : null}
+          {item.autonomy.pages.length === 0
+            ? null
+            : ` · ${t('aiSettingsAutonomy', { count: item.autonomy.pages.length })}`}
+          {item.autonomy.subtrees.length === 0
+            ? null
+            : ` · ${t('aiSettingsAutonomySubtrees', { count: item.autonomy.subtrees.length })}`}
         </span>
       </div>
       {open ? (

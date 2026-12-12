@@ -165,7 +165,8 @@
     "historyShowAll": "Show all {count} entries",
     "aiSettingsHeading": "AI settings",
     "aiSettingsSummary": "Profile: {profile} · Write mode: {mode}",
-    "aiSettingsAutonomy": "{count, plural, one {# autonomous page} other {# autonomous pages}}"
+    "aiSettingsAutonomy": "{count, plural, one {# autonomous page} other {# autonomous pages}}",
+    "aiSettingsAutonomySubtrees": "{count, plural, one {# area autonomously} other {# areas autonomously}}"
   },
   "startRun": {
     "title": "Start AI run",
@@ -228,10 +229,13 @@
   "autonomy": {
     "label": "Write autonomously",
     "strict": "Strict (default): Once the AI has read a webpage or external document, it will only suggest changes.",
-    "scoped": "{count, plural, one {On the approved page} other {On the # approved pages}}, the AI writes autonomously, even after web research. Everything else will only be suggested.",
-    "pages": "Approved pages",
+    "scoped": "{count, plural, one {Within the share} other {Within the # shares}}, the AI writes autonomously, even after web research. Everything else it only suggests.",
+    "pages": "Individual pages",
+    "subtrees": "Areas with subpages",
+    "subtreesHelp": "In an area, the AI may edit the text of any page beneath it and create new subpages, up to {count} per run. Whether a page belongs to it is checked in the page tree before each write.",
+    "none": "none",
     "pageGone": "Page no longer exists",
-    "help": "On these pages, the AI may only edit text, taking a snapshot before each change. Renaming, moving, deleting, sharing, settings, and anything outward-facing remain blocked or are presented as a suggestion. External text cannot expand this approval. Without a page, Strict applies.",
+    "help": "Within the share, the AI may only edit text and create new pages in areas, with a snapshot before each change. Renaming, moving, deleting, shares, settings, and anything reaching outside remain blocked or are presented as a suggestion. External text cannot expand the share. Without a share, Strict applies.",
     "blocked": {
       "read_only": "Currently has no effect: Writing mode is set to “Read only”.",
       "policy_deny": "Currently has no effect: The workspace does not allow the AI to make any changes after reading external content.",

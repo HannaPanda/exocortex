@@ -151,6 +151,9 @@
     "autonomy": "Escrever de forma autônoma",
     "strict": "Rigoroso: nenhuma página liberada",
     "hidden": "Página não visível",
-    "scopedHint": "Apenas o texto destas páginas pôde ser alterado pela própria execução, mesmo após conteúdos externos. As tentativas recusadas aparecem no fluxo com o código “outside_scope”."
+    "scopedHint": "Apenas o texto destas páginas pôde ser alterado pela própria execução, mesmo após conteúdos externos. As tentativas recusadas aparecem no fluxo com o código “outside_scope”.",
+    "noSinglePages": "nenhuma página individual",
+    "autonomySubtrees": "seções com subpáginas",
+    "subtreeHint": "Aqui a execução pôde alterar o texto de qualquer página abaixo e criar novas subpáginas. {created, plural, =0 {Ela não criou nenhuma página nova.} one {Ela criou uma página nova.} many {Ela criou # páginas novas.} other {Ela criou # páginas novas.}}"
   }
 }

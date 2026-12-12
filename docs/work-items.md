@@ -131,6 +131,18 @@ refusal (`outside_scope`). After foreign text the scoped run keeps its
 reporting tools (`AUTONOMOUS_REPORT_TOOLS`) so it can finish alone, but not
 delegation. The run inspector shows the grant a run held under "Befugnis".
 
+`autonomousSubtreeIds` (issue #397, ADR-121) grants roots with everything
+under them, through the same request (`subtreeIds`, at most five) and the same
+checks. Under a root a run may change the text of every page and create
+ordinary pages with `exo_page_create` (`AUTONOMOUS_CREATE_TOOLS`,
+`autonomousCreateParent`), at most `MAX_AUTONOMOUS_NEW_PAGES_PER_RUN` per run,
+reserved on `ai_run.autonomousPagesCreated` by the API before each creation
+(`autonomy_new_page_limit`, in the loop `new_page_limit`). Whether a page is
+under a root is `loadAncestorChain` at each call, in the loop and the guard,
+never a stored list. Moving, renaming and deleting stay proposals; a page
+granted on its own gets no new pages beside it. The detail answers
+`autonomy.subtrees` and `autonomy.newPagesPerRun`.
+
 ## Agent profile (issue #143, ADR-071)
 
 `agentProfileId` names the role the item's runs work in; null uses the

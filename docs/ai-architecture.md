@@ -869,7 +869,9 @@ One exception is granted ahead of time and never by the model: scoped
 autonomy (issue #208, ADR-118). A person names pages on a work item; a run of
 that item is then a proposing run that may still change the text of exactly
 those pages after reading foreign text, checked in the loop and again in the
-API on every write. The fence, the screening and the prompt are defence in
+API on every write. A granted subtree (issue #397, ADR-121) extends that to
+every page under its root and to new pages there, decided against the tree at
+each call. The fence, the screening and the prompt are defence in
 depth and grant nothing; see `docs/work-items.md`.
 
 The external MCP surface asks twice before an irreversible write, and both

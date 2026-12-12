@@ -151,6 +151,9 @@
     "autonomy": "Scrittura autonoma",
     "strict": "Rigoroso: nessuna pagina autorizzata",
     "hidden": "Pagina non visibile",
-    "scopedHint": "L’esecuzione poteva modificare autonomamente solo il testo di queste pagine, anche in seguito a contenuti esterni. I tentativi rifiutati compaiono nella cronologia con il codice «outside_scope»."
+    "scopedHint": "L’esecuzione poteva modificare autonomamente solo il testo di queste pagine, anche in seguito a contenuti esterni. I tentativi rifiutati compaiono nella cronologia con il codice «outside_scope».",
+    "noSinglePages": "nessuna pagina singola",
+    "autonomySubtrees": "aree con sottopagine",
+    "subtreeHint": "Qui la sessione poteva modificare il testo di ogni pagina sottostante e creare nuove sottopagine. {created, plural, =0 {Non ha creato alcuna nuova pagina.} one {Ha creato una nuova pagina.} many {Ha creato # nuove pagine.} other {Ha creato # nuove pagine.}}"
   }
 }

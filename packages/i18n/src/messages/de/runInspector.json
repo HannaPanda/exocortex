@@ -151,6 +151,9 @@
     "autonomy": "Selbstständig schreiben",
     "strict": "Streng: keine Seite freigegeben",
     "hidden": "Seite nicht sichtbar",
-    "scopedHint": "Nur den Text dieser Seiten durfte der Lauf selbst ändern, auch nach Fremdinhalten. Abgelehnte Versuche stehen im Ablauf mit dem Code „outside_scope“."
+    "scopedHint": "Nur den Text dieser Seiten durfte der Lauf selbst ändern, auch nach Fremdinhalten. Abgelehnte Versuche stehen im Ablauf mit dem Code „outside_scope“.",
+    "noSinglePages": "keine einzelnen Seiten",
+    "autonomySubtrees": "Bereiche mit Unterseiten",
+    "subtreeHint": "Hier durfte der Lauf den Text jeder Seite darunter ändern und neue Unterseiten anlegen. {created, plural, =0 {Er hat keine neue Seite angelegt.} one {Er hat eine neue Seite angelegt.} other {Er hat # neue Seiten angelegt.}}"
   }
 }

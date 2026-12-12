@@ -132,6 +132,7 @@
     "workflow_human_only": "Publiceren en inschakelen beslist een mens in de browser. Een agent kan een concept schrijven, maar niet vrijgeven.",
     "work_item_autonomy_human_only": "Welke pagina’s de AI zelfstandig mag bewerken, bepaalt een mens in de browser, geen token en geen agent.",
     "work_item_autonomy_page_invalid": "Alleen gewone pagina’s uit de werkruimte van de opdracht die je zelf mag bewerken, kunnen worden vrijgegeven.",
+    "autonomy_new_page_limit": "Deze run heeft in de gedeelde gebieden al zoveel nieuwe pagina’s aangemaakt als voor één run is toegestaan.",
     "external_mcp_disabled": "Externe MCP-servers zijn uitgeschakeld op deze instantie. Een beheerder kan ze inschakelen in de AI-instellingen.",
     "external_mcp_human_only": "Het koppelen of wijzigen van een MCP-server, of het vrijgeven van tools ervan, wordt beslist door een mens in de browser, niet door een token en niet door een agent.",
     "external_mcp_key_taken": "Deze afkorting is al in gebruik in deze werkruimte.",

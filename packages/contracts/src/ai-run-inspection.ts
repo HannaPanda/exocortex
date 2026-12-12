@@ -361,6 +361,10 @@ export const aiRunInspectionSchema = z.object({
   policy: z.object({
     writeMode: aiWriteModeSchema.nullable(),
     autonomousPages: z.array(autonomousPageSchema),
+    /** The subtrees it was granted with everything under them (issue #397). */
+    autonomousSubtrees: z.array(autonomousPageSchema),
+    /** New pages it created in those subtrees, as the API counted them. */
+    autonomousPagesCreated: z.number().int().nonnegative(),
   }),
   /** Where the logs and the trace of this run are, for whoever runs the deployment. */
   trace: z.object({
