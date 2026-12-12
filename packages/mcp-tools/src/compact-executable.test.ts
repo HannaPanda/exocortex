@@ -83,6 +83,7 @@ const PINNED = [
   'exo_knowledge_map_appearance_set',
   'exo_me_preferences',
   'exo_me_preferences_set',
+  'exo_member_message_recipients',
   'exo_memory_facts',
   'exo_notification_preference_set',
   'exo_notification_preferences',

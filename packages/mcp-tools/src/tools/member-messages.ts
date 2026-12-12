@@ -63,7 +63,6 @@ export const memberMessageSendTool: AnyToolDefinition = defineTool({
   surfaces: ['mcp'],
   domain: 'notifications',
   mutating: true,
-  irreversible: true,
   target: (input) => `member-message:${input.recipientId}`,
   async execute(client, input) {
     const result = await client.request({
