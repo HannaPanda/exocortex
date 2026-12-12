@@ -45,13 +45,13 @@ import { isTypingTarget } from '@/lib/keyboard';
 import { useGrantsChanged, useRealtime, useRealtimeEvent } from '@/lib/realtime/realtime-provider';
 
 import { CaptureDialog } from './capture-dialog';
-import { MemberMessageDialog } from './member-message-dialog';
 import { ContextPanel, type ContextPanelProps, type ContextTab } from './context-panel';
 import { useDatabaseRealtime } from './database-realtime';
 import { useDelegatedWorkRealtime } from './delegated-work-realtime';
 import { DocumentSessionProvider } from './document-session';
 import { JobProgressIndicator } from './job-progress';
 import { rememberWorkspace } from './last-workspace';
+import { MemberMessageDialog } from './member-message-dialog';
 import { PageTree } from './page-tree';
 import { CONTEXT_DEFAULT, resolveContextWidth, SIDEBAR_DEFAULT } from './panel-preferences';
 import { SharedNavigation } from './shared-with-me-nav';
