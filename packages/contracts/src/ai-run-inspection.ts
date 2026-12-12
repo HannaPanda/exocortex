@@ -161,6 +161,13 @@ export const aiRunToolCallEventDataSchema = z.object({
   status: aiRunToolCallStatusSchema,
   /** What it touched, as the catalogue names it (`document:<id>`), never its arguments. */
   target: z.string().nullable(),
+  /**
+   * The page it was about, read or written (`document:<id>`), the same id the
+   * live `ai.run.tool_call` event carries as `subject`. What lets the knowledge
+   * map replay a run's reads as well as its writes (issue #191). Absent on
+   * rows written before it existed and for calls about no page.
+   */
+  subject: z.string().max(80).optional(),
   /** Characters its answer added to the context. */
   resultChars: count,
   /** The answer was cut at the loop's cap before it reached the model. */

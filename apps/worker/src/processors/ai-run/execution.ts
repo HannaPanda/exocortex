@@ -39,7 +39,7 @@ import { explainProviderRefusal, noEligibleProviderFailure, OwnKeyPayer } from '
 import { reasoningPublisher, ReasoningRelay } from './reasoning-relay';
 import { toolCallEvent, turnEvent } from './run-events';
 import { abortFailure, type AbortReason, budgetFailure, runTimeoutFailure } from './run-failures';
-import { REASONING_LEVEL_TO_LOWER, toolCallTarget, toWireToolCalls } from './wire';
+import { REASONING_LEVEL_TO_LOWER, toolCallSubject, toolCallTarget, toWireToolCalls } from './wire';
 
 /**
  * Runs the conversation with the provider until it produces an answer, fails,
@@ -686,6 +686,7 @@ class RunExecution {
           iteration: this.toolIterations,
           toolName: call.name,
           target,
+          subject: toolCallSubject(call.name, call.argumentsJson),
           result,
           skipped,
         }),

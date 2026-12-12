@@ -40,6 +40,11 @@ export function turnEvent(input: {
   };
 }
 
+/** The page a call was about, left out entirely when there was none (older rows have none either). */
+function subjectField(subject: string | null | undefined): { subject?: string } {
+  return subject === undefined || subject === null ? {} : { subject };
+}
+
 /**
  * One tool call: what it touched and how it ended. `result` is null for a
  * call the provider never delivered whole, which was never executed.
@@ -48,6 +53,8 @@ export function toolCallEvent(input: {
   iteration: number;
   toolName: string;
   target: string | null;
+  /** The page it was about, read or written (`toolCallSubject`); absent when none. */
+  subject?: string | null;
   result: ToolCallOutcome | null;
   /** An earlier call of the same turn paused the run, so this one was not executed. */
   skipped: boolean;
@@ -70,6 +77,7 @@ export function toolCallEvent(input: {
       toolName: input.toolName,
       status,
       target: input.target,
+      ...subjectField(input.subject),
       resultChars: result?.text.length ?? 0,
       resultTruncated: result?.resultTruncated ?? false,
       untrustedOrigin: result?.untrustedOrigin ?? null,
