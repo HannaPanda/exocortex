@@ -1,0 +1,11 @@
+{
+  "name": "exocortex-spike-strands-376",
+  "private": true,
+  "type": "module",
+  "description": "Isolated harness of the Strands Agents spike (issue #376). Not a workspace package: install it on its own with npm, never through pnpm.",
+  "dependencies": {
+    "@strands-agents/sdk": "1.28.0",
+    "openai": "6.49.0",
+    "zod": "4.6.7"
+  }
+}
