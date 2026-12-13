@@ -30,7 +30,7 @@
     "reasoningValue": "{reasoning} of {output} output tokens",
     "reasoningRest": "remaining output {rest}; reported by provider and already included in “out”",
     "reasoningUnreported": "not reported",
-    "reasoningUnreportedNote": "At least one model turn arrived without a reasoning count from the provider. That does not mean it did not reason.",
+    "reasoningUnreportedNote": "For at least one model turn, there is no reasoning count: the provider did not report one, or the run predates December 13, 2026. That does not mean no thinking happened.",
     "cost": "Cost",
     "costEstimated": "{cost} (estimated from price list)",
     "unknown": "unknown"

@@ -30,7 +30,7 @@
     "reasoningValue": "{reasoning} su {output} token di output",
     "reasoningRest": "output rimanente {rest}; segnalato dal provider e già incluso in „in uscita“",
     "reasoningUnreported": "non segnalato",
-    "reasoningUnreportedNote": "Almeno un turno del modello non ha riportato dati sul ragionamento dal provider. Ciò non significa che non ci sia stato ragionamento.",
+    "reasoningUnreportedNote": "Per almeno un turno del modello non è presente il numero di token di ragionamento: il provider non ne ha segnalati, oppure l’esecuzione è precedente al 13 dicembre 2026. Ciò non significa che non ci sia stato alcun ragionamento.",
     "cost": "Costo",
     "costEstimated": "{cost} (stima dal listino prezzi)",
     "unknown": "sconosciuto"

@@ -30,7 +30,7 @@
     "reasoningValue": "{reasoning} de {output} tokens de saída",
     "reasoningRest": "restante da saída: {rest}; informado pelo provedor e já incluso em „saída“",
     "reasoningUnreported": "não informado",
-    "reasoningUnreportedNote": "Pelo menos uma rodada do modelo veio sem contagem de raciocínio do provedor. Isso não significa que não houve raciocínio.",
+    "reasoningUnreportedNote": "Não há contagem de reasoning para pelo menos uma rodada do modelo: o provedor não informou nenhuma ou a execução é anterior a 13 de dezembro de 2026. Isso não significa que não houve raciocínio.",
     "cost": "Custo",
     "costEstimated": "{cost} (estimado pela tabela de preços)",
     "unknown": "desconhecido"

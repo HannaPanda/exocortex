@@ -30,7 +30,7 @@
     "reasoningValue": "{reasoning} z {output} tokenów wyjściowych",
     "reasoningRest": "pozostałe wyjście: {rest}; zgłoszone przez dostawcę i już uwzględnione w wartości „wyjściowe”",
     "reasoningUnreported": "brak danych",
-    "reasoningUnreportedNote": "Co najmniej jedna tura modelu wróciła od dostawcy bez liczby tokenów reasoningu. Nie oznacza to, że model nie przetwarzał odpowiedzi.",
+    "reasoningUnreportedNote": "Dla co najmniej jednej rundy modelu brakuje liczby dotyczącej reasoning: dostawca jej nie zgłosił albo ten przebieg jest starszy niż 13 grudnia 2026. Nie oznacza to, że model nie przetwarzał rozumowania.",
     "cost": "Koszt",
     "costEstimated": "{cost} (szacunkowo z cennika)",
     "unknown": "nieznany"

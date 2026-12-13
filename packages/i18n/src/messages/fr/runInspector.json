@@ -30,7 +30,7 @@
     "reasoningValue": "{reasoning} sur {output} jetons de sortie",
     "reasoningRest": "autre sortie {rest} ; rapporté par le fournisseur et déjà inclus dans « sortant »",
     "reasoningUnreported": "non rapporté",
-    "reasoningUnreportedNote": "Au moins un tour de modèle a été renvoyé sans décompte de raisonnement par le fournisseur. Cela ne signifie pas qu’il n’y a pas eu de réflexion.",
+    "reasoningUnreportedNote": "Pour au moins un tour de modèle, il n’y a aucun chiffre de raisonnement : le fournisseur n’en a pas communiqué, ou l’exécution est antérieure au 13 décembre 2026. Cela ne signifie pas qu’il n’y a pas eu de réflexion.",
     "cost": "Coût",
     "costEstimated": "{cost} (estimé d’après la grille tarifaire)",
     "unknown": "inconnu"
