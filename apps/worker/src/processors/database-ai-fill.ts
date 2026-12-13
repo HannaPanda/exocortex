@@ -525,6 +525,8 @@ class UsageTally {
   private inputTokens = 0;
   private outputTokens = 0;
   private cachedInputTokens = 0;
+  /** Unknown (null) as soon as one call's provider did not report it (issue #392). */
+  private reasoningTokens: number | null = 0;
   private reported: number | null = null;
   private unreported: AiUsage[] = [];
   private calls = 0;
@@ -541,6 +543,10 @@ class UsageTally {
     this.inputTokens += usage.inputTokens;
     this.outputTokens += usage.outputTokens;
     this.cachedInputTokens += usage.cachedInputTokens;
+    this.reasoningTokens =
+      this.reasoningTokens === null || usage.reasoningTokens == null
+        ? null
+        : this.reasoningTokens + usage.reasoningTokens;
     if (usage.providerCostMicroUsd === null) this.unreported.push(usage);
     else this.reported = (this.reported ?? 0) + usage.providerCostMicroUsd;
   }
@@ -570,10 +576,12 @@ class UsageTally {
         inputTokens: this.inputTokens,
         outputTokens: this.outputTokens,
         cachedInputTokens: this.cachedInputTokens,
+        reasoningTokens: this.reasoningTokens,
       } satisfies Prisma.InputJsonObject,
       inputTokens: this.inputTokens,
       outputTokens: this.outputTokens,
       cachedInputTokens: this.cachedInputTokens,
+      reasoningTokens: this.reasoningTokens,
       // Same rule as a chat run (issue #10): the estimate only for money the
       // provider named no price for, so the two columns never count the same.
       providerCostMicroUsd: this.reported,

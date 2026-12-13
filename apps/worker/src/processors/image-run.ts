@@ -81,6 +81,7 @@ export function imageRunData(
     inputTokens: usage?.inputTokens ?? null,
     outputTokens: usage?.outputTokens ?? null,
     cachedInputTokens: usage?.cachedInputTokens ?? null,
+    reasoningTokens: usage?.reasoningTokens ?? null,
     providerCostMicroUsd: reported,
     estimatedCostMicroUsd: reported === null ? estimateCostMicroUsd(usage, prices) : null,
     durationMs: record.finishedAt.getTime() - record.startedAt.getTime(),

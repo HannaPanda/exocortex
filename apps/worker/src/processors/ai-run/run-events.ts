@@ -1,4 +1,4 @@
-import { type AiRunEventData } from '@exocortex/contracts';
+import { type AiRunEventData, type AiUsage } from '@exocortex/contracts';
 
 import { type ToolCallOutcome } from '../../tool-runner';
 
@@ -9,6 +9,21 @@ import { type CallProvenance } from './provenance';
  * The run loop's steps as the run inspector keeps them (issue #145, ADR-073):
  * sizes, names and outcomes, never the text of a turn or a tool answer.
  */
+
+/**
+ * A turn's figures as the provider reported them (issue #392): numbers only,
+ * null for each one it did not report, never a zero standing in for unknown.
+ */
+function turnTokens(usage: AiUsage | null) {
+  return {
+    inputTokens: usage?.inputTokens ?? null,
+    outputTokens: usage?.outputTokens ?? null,
+    cachedInputTokens: usage?.cachedInputTokens ?? null,
+    reasoningTokens: usage?.reasoningTokens ?? null,
+    cacheWriteTokens: usage?.cacheWriteTokens ?? null,
+    costMicroUsd: usage?.providerCostMicroUsd ?? null,
+  };
+}
 
 /** One exchange with the provider. */
 export function turnEvent(input: {
@@ -29,10 +44,7 @@ export function turnEvent(input: {
       firstTokenMs: turn.usage?.firstTokenMs ?? null,
       eligibleProviders: input.eligibleProviders,
       finishReason: turn.finishReason,
-      inputTokens: turn.usage?.inputTokens ?? null,
-      outputTokens: turn.usage?.outputTokens ?? null,
-      cachedInputTokens: turn.usage?.cachedInputTokens ?? null,
-      costMicroUsd: turn.usage?.providerCostMicroUsd ?? null,
+      ...turnTokens(turn.usage),
       toolCalls: turn.toolCalls.length,
       reasoned: input.reasoned,
       outputChars: turn.text.length,

@@ -2898,6 +2898,10 @@ model AiRun {
   inputTokens           Int?
   outputTokens          Int?
   cachedInputTokens     Int?
+  /// The thinking inside `outputTokens`, as the provider reported it (issue
+  /// #392). A part of the output, never added to it. Null when any turn's
+  /// provider did not say, and on every row from before it was kept.
+  reasoningTokens       Int?
   /// Cost exactly as the provider reported it. Null means it reported none,
   /// which is not the same as free -- see `estimatedCostMicroUsd`.
   providerCostMicroUsd  Int?

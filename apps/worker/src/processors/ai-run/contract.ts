@@ -75,6 +75,20 @@ export interface TurnResult {
 }
 
 /**
+ * Sums a figure a provider may leave out (issue #392). One turn that did not
+ * report it makes the run's figure unknown: a sum over the turns that did
+ * would read as the whole run's and be too small, and zero would claim that
+ * nothing happened.
+ */
+function addReported(
+  total: number | null | undefined,
+  turn: number | null | undefined,
+): number | null {
+  if (total === null || total === undefined || turn === null || turn === undefined) return null;
+  return total + turn;
+}
+
+/**
  * Adds one turn's usage to the run's running total.
  *
  * Costs are summed rather than replaced because a run is often several turns,
@@ -82,11 +96,19 @@ export interface TurnResult {
  * its last exchange did.
  */
 export function addUsage(total: AiUsage | null, turn: AiUsage): AiUsage {
-  if (total === null) return { ...turn };
+  if (total === null) {
+    return {
+      ...turn,
+      reasoningTokens: turn.reasoningTokens ?? null,
+      cacheWriteTokens: turn.cacheWriteTokens ?? null,
+    };
+  }
   return {
     inputTokens: total.inputTokens + turn.inputTokens,
     outputTokens: total.outputTokens + turn.outputTokens,
     cachedInputTokens: total.cachedInputTokens + turn.cachedInputTokens,
+    reasoningTokens: addReported(total.reasoningTokens, turn.reasoningTokens),
+    cacheWriteTokens: addReported(total.cacheWriteTokens, turn.cacheWriteTokens),
     provider: turn.provider,
     servedBy: turn.servedBy ?? total.servedBy ?? null,
     model: turn.model,

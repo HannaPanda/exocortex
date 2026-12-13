@@ -90,6 +90,7 @@ function usageColumns(
   inputTokens: number | null;
   outputTokens: number | null;
   cachedInputTokens: number | null;
+  reasoningTokens: number | null;
   providerCostMicroUsd: number | null;
   estimatedCostMicroUsd: number | null;
   durationMs: number | null;
@@ -100,6 +101,7 @@ function usageColumns(
     inputTokens: usage?.inputTokens ?? null,
     outputTokens: usage?.outputTokens ?? null,
     cachedInputTokens: usage?.cachedInputTokens ?? null,
+    reasoningTokens: usage?.reasoningTokens ?? null,
     providerCostMicroUsd: reported,
     estimatedCostMicroUsd: reported === null ? estimateCostMicroUsd(usage, modelRow) : null,
     durationMs: usage?.durationMs ?? null,
