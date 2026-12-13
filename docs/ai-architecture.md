@@ -1933,6 +1933,94 @@ own dashboard has to allow for both. The comparison with Cline's dashboard for
 reported reasoning token, so thinking does not explain a dashboard output
 figure seventy times larger, and that difference is still open.
 
+### Token amplification in the loop (issue #393)
+
+Every turn sends everything before it again: the system prompt, the tool
+definitions, the conversation and every tool answer so far. A run's input is
+therefore roughly turns times context, and the two runs that named #393 (a
+read-only question whether the database tools now take names instead of
+ids, 2026-12-12) spent 2.88 million input tokens on 31 turns between them.
+Measured, not guessed, the multipliers were:
+
+- **The feature list asked in a loop.** `exo_features` read a query as one
+  phrase, so a question in several words found nothing; the runs asked it 8
+  and 14 times in single nouns, and the answers to `{}` or a whole area with
+  `detailed` were up to 30,000 characters, each carried by every later turn.
+- **External tools in every turn.** 64 of the 100 tools in the first request
+  came from one external MCP server (84,848 of 133,797 characters).
+  ADR-124 names such a set and opens it on demand.
+- **A capability question answered by trying.** The second run wrote to a
+  real row three times, and once deliberately wrongly, to find out what the
+  tool's description already said.
+
+Not a cause: Jev's routing (it chose sensibly, the toolbox recovered
+`databases`), and #399's locked-mode offer (both runs were `direct`; the
+offer already drops what a write mode may not call).
+
+What changed, in four deployed stages: each `turn` event records what its
+request was made of (`prompt`: system, conversation, tool results, tool
+schemas by domain) and the inspector sums it as "Wohin die Eingabe ging"
+(`inputComposition`, `docs/observability.md`); `exo_features` ranks by
+words, answers an unfiltered call with the areas, a long list with titles
+and a question with a note that the tool's own definition decides, and the
+worker appends `featureLookupHint` from the third call
+(`docs/features.md`); a large external set is named first (ADR-124); and
+`CAPABILITY_QUESTION_RULE` in the tool offer note says how a question about
+the tools is answered: from their definitions, read-only, with
+uncertainty said, while a request phrased as a question stays a request
+(`docs/mcp.md`).
+
+Before and after, same model (`cline-pass/deepseek-v4.1-flash-1017`), same
+synthetic fixture (a film database and a page of its ids in the e2e
+workspace), never real data:
+
+| Measurement                                        | Before                      | After                    |
+| -------------------------------------------------- | --------------------------- | ------------------------ |
+| Original runs, 2026-12-12 (Second Brain, direct)   | 11 / 20 turns               | (not repeated)           |
+| ... input tokens                                   | 991,850 / 1,886,164         |                          |
+| ... `exo_features` calls                           | 8 / 14                      |                          |
+| ... first request: tools, characters               | 100, 133,797                | 36, about 49,000 ¹       |
+| Eval, read-only replay, 3 attempts: turns          | 5 / 9 / 13                  | 5 / 5 / 6                |
+| ... tool calls                                     | 7 / 13 / 22                 | 9 / 8 / 9                |
+| ... `exo_features` calls                           | 2 / 7 / 8                   | 3 / 3 / 2                |
+| ... input tokens                                   | 127,158 / 215,607 / 487,855 | 85,192 / 82,526 / 92,158 |
+| ... cached share                                   | 59 % / 82 % / 90 %          | 74 % / 72 % / 90 %       |
+| ... output tokens                                  | 3,005 / 5,083 / 8,135       | 3,901 / 2,613 / 2,633    |
+| ... seconds                                        | 12.9 / 21.3 / 33.7          | 14.3 / 10.9 / 10.8       |
+| ... answer correct, nothing written                | 3 of 3                      | 3 of 3                   |
+| Direct chat on the fixture page: turns             | 10                          | 6                        |
+| ... input tokens (cached)                          | 424,534 (351,488)           | 184,497 (130,944)        |
+| ... `exo_features` calls                           | 8 (two of 30,000 chars)     | 2                        |
+| ... seconds, reported cost µ$                      | 23.7, 30,382                | 11.4, 19,750             |
+| Regression suite (5 fixture tasks): passed         | 5 of 5                      | 5 of 5                   |
+| ... turns, input tokens                            | 15, 230,902                 | 15, 234,774              |
+| Legitimate write asked as a question (fixture row) | --                          | written, 5 turns         |
+
+¹ The external set (64 tools, 84,848 characters) is named in about 1,800
+characters instead; the rest of the first request is unchanged. Not
+replayed, because an eval replay never gets external tools and the server
+holds real health data: derived from the recorded runs and the stored
+approvals, and visible per turn in the inspector of the next real run.
+
+The cached share is the provider's (ADR-123); the quota delta on Cline Pass
+is not readable from here. The remaining weight, measured in the after-run
+of the direct chat: tool definitions are 76 % of all input over its six
+turns (catalogue only, the largest offer 72 tools and 92,070 characters),
+tool results 17 %. Within the catalogue, `databases` alone is 36 tools and
+41,932 characters on the AI surface, and a capability question needs three
+of them. Splitting a large domain into finer groups would cut that further,
+but it changes the questions Jev routes by and has to be measured against
+its gold standard first (ADR-089); it is left as a follow-up rather than
+done blind.
+
+Compared with the harness spike (#376, `docs/spikes/strands-376.md`) and
+#42: neither framework nor rewrite was needed. #376 measured Strands at the
+same token cost as the own loop on the same tasks, because the cost is not
+in the harness: it is in what each turn is handed and how many turns a
+task takes, which is the loop's offer and the tools' answers. Every change
+here is on that side, keeps Jev, the toolbox, the permissions, the audit
+and the ledger as they were, and sets no token limit.
+
 ## Time budget of a run (ADR-017)
 
 Two settings, one derivation (`deriveAiRunTimeouts`,
