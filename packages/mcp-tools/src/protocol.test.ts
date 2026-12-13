@@ -8,6 +8,8 @@ import {
   JSON_RPC_ERROR_CODES,
   LATEST_PROTOCOL_VERSION,
   toMcpToolList,
+  toolListChangedNotification,
+  toolListFingerprint,
 } from './protocol.js';
 import { MAX_RESOURCE_SUBSCRIPTIONS, ResourceSubscriptions } from './subscriptions.js';
 import { type AnyToolDefinition, defineTool } from './tool.js';
@@ -348,6 +350,63 @@ describe('createMcpRequestHandler', () => {
       (response as { result: { capabilities: { resources: unknown } } }).result.capabilities
         .resources,
     ).toEqual({ subscribe: true, listChanged: false });
+  });
+
+  it('announces tools.listChanged only for a transport that can send it (issue #391)', async () => {
+    const initialize = { jsonrpc: '2.0', id: 1, method: 'initialize' } as const;
+    const toolsCapability = async (toolsListChanged?: boolean): Promise<unknown> => {
+      const handler = createMcpRequestHandler({
+        client: CLIENT,
+        tools: [readTool],
+        ...(toolsListChanged === undefined ? {} : { toolsListChanged }),
+      });
+      const response = await handler(initialize);
+      return (response as { result: { capabilities: { tools: unknown } } }).result.capabilities
+        .tools;
+    };
+
+    // The stdio bin passes nothing: its catalogue is the code it started with.
+    expect(await toolsCapability()).toEqual({ listChanged: false });
+    expect(await toolsCapability(true)).toEqual({ listChanged: true });
+  });
+
+  it('fingerprints exactly what tools/list answers (issue #391)', async () => {
+    const handler = handlerWith();
+    const reworded = createMcpRequestHandler({
+      client: CLIENT,
+      tools: [
+        { ...readTool, description: `${readTool.description} Jetzt auch per Name.` },
+        writeTool,
+        deleteTool,
+      ],
+    });
+
+    const listed = await handler({ jsonrpc: '2.0', id: 1, method: 'tools/list' });
+    const tools = (listed as { result: { tools: ReturnType<typeof toMcpToolList> } }).result.tools;
+
+    expect(handler.toolListFingerprint).toMatch(/^[0-9a-f]{16}$/);
+    expect(handler.toolListFingerprint).toBe(toolListFingerprint(tools));
+    // The same tools give the same fingerprint in another handler ...
+    expect(handlerWith().toolListFingerprint).toBe(handler.toolListFingerprint);
+    // ... and one reworded description is a different catalogue.
+    expect(reworded.toolListFingerprint).not.toBe(handler.toolListFingerprint);
+  });
+
+  it('names the catalogue in serverInfo.version (issue #391)', async () => {
+    const handler = handlerWith();
+    const response = await handler({ jsonrpc: '2.0', id: 1, method: 'initialize' });
+
+    expect((response as { result: { serverInfo: unknown } }).result.serverInfo).toEqual({
+      name: 'exocortex',
+      version: `0.1.0+tools.${handler.toolListFingerprint}`,
+    });
+  });
+
+  it('builds the list_changed notification without an id or a payload', () => {
+    expect(toolListChangedNotification()).toEqual({
+      jsonrpc: '2.0',
+      method: 'notifications/tools/list_changed',
+    });
   });
 
   it('records a subscription and forgets it again', async () => {

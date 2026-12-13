@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 import { announceAgentSession, clientLabelFrom } from './agent-session.js';
 import { describeApiError, type ExocortexApiClient, ExocortexApiError } from './client.js';
 import { type WriteConfirmationGate } from './confirm.js';
@@ -45,8 +47,8 @@ export type JsonRpcResponse = JsonRpcSuccessResponse | JsonRpcErrorResponse;
  * A message the server sends without being asked.
  *
  * It has no `id`, so it is never answered, and it is the only shape that
- * travels from server to client outside a response. Today there is exactly one
- * of them, `notifications/resources/updated`.
+ * travels from server to client outside a response. Today there are two:
+ * `notifications/resources/updated` and `notifications/tools/list_changed`.
  */
 export interface JsonRpcNotification {
   jsonrpc: '2.0';
@@ -163,11 +165,55 @@ export interface McpRequestHandlerOptions {
     executable: readonly string[];
     searchText?: ReadonlyMap<string, string>;
   };
+  /**
+   * Whether this transport tells an open connection that its tool list
+   * changed (issue #391, ADR-122).
+   *
+   * Announced as `capabilities.tools.listChanged`, and only by a transport
+   * that can keep the promise: the HTTP endpoint holds a stream per
+   * connection and sends `notifications/tools/list_changed` on it when the
+   * catalogue the client last listed is no longer the one it would get. The
+   * stdio bin cannot: its catalogue is the code it was started with, so a
+   * new one arrives only with a new process, which lists afresh anyway.
+   */
+  toolsListChanged?: boolean;
   serverInfo?: { name: string; version: string };
   logger?: McpProtocolLogger;
 }
 
-export type McpRequestHandler = (request: JsonRpcRequest) => Promise<JsonRpcResponse | null>;
+export interface McpRequestHandler {
+  (request: JsonRpcRequest): Promise<JsonRpcResponse | null>;
+  /**
+   * What this connection's `tools/list` answers, as a short hash (see
+   * `toolListFingerprint`). A transport compares it with the one a client
+   * last listed to decide whether that client holds a stale catalogue.
+   */
+  readonly toolListFingerprint: string;
+}
+
+/**
+ * The notification that makes a client fetch `tools/list` again.
+ *
+ * It carries nothing: the specification leaves the new list to the client's
+ * next `tools/list`, so there is no second copy that could disagree with it.
+ */
+export function toolListChangedNotification(): JsonRpcNotification {
+  return { jsonrpc: '2.0', method: 'notifications/tools/list_changed' };
+}
+
+/**
+ * A short hash over exactly what `tools/list` answers: names, descriptions,
+ * input schemas and annotations, in order.
+ *
+ * Computed from the answer rather than from a version number somebody has to
+ * remember to raise, so a reworded description is a new catalogue the moment
+ * it is deployed (issue #391: a client kept the descriptions from before
+ * #383 and nothing on the wire said they were old). Sixteen hex characters
+ * are plenty to tell two catalogues apart and short enough for a log line.
+ */
+export function toolListFingerprint(listing: ReturnType<typeof toMcpToolList>): string {
+  return createHash('sha256').update(JSON.stringify(listing)).digest('hex').slice(0, 16);
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -199,6 +245,7 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
   const { client, tools, gate, principal, logger, subscriptions } = options;
   const context = options.context ?? false;
   const confirm = options.confirm ?? 'irreversible';
+  const toolsListChanged = options.toolsListChanged ?? false;
   const serverInfo = options.serverInfo ?? DEFAULT_SERVER_INFO;
   const discovery =
     options.discovery === undefined
@@ -217,6 +264,17 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
   const listed: readonly AnyToolDefinition[] = [...tools, ...discovery.listed];
   // An alias is resolved like a listed tool and simply not announced.
   const byName = new Map([...listed, ...discovery.aliases].map((tool) => [tool.name, tool]));
+  // Built once: the listing cannot change while this handler lives, and the
+  // fingerprint has to describe the very bytes `tools/list` answers with.
+  const listing = toMcpToolList(listed);
+  const fingerprint = toolListFingerprint(listing);
+  // The catalogue rides along in the version as semver build metadata, so a
+  // client log or a person comparing two connections can see which catalogue
+  // each one was handed at the handshake.
+  const announcedServerInfo = {
+    name: serverInfo.name,
+    version: `${serverInfo.version}+tools.${fingerprint}`,
+  };
 
   // Stamped here rather than only at `initialize`, because over HTTP every
   // message arrives as its own request with its own handler and its own
@@ -276,7 +334,7 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
     }
   }
 
-  return async function handleRequest(request: JsonRpcRequest): Promise<JsonRpcResponse | null> {
+  async function handleRequest(request: JsonRpcRequest): Promise<JsonRpcResponse | null> {
     const hasId = typeof request.id === 'string' || typeof request.id === 'number';
     const id = hasId ? (request.id as string | number) : null;
 
@@ -314,13 +372,13 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
           ? await buildServerInstructions(client)
           : null;
         return respond(
-          buildInitializeResult(
-            params,
+          buildInitializeResult(params, {
             context,
-            serverInfo,
+            serverInfo: announcedServerInfo,
             instructions,
-            subscriptions !== undefined,
-          ),
+            subscribe: subscriptions !== undefined,
+            toolsListChanged,
+          }),
         );
       }
 
@@ -332,7 +390,7 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
         return respond({});
 
       case 'tools/list':
-        return respond({ tools: toMcpToolList(listed) });
+        return respond({ tools: listing });
 
       case 'tools/call': {
         const params = isRecord(request.params) ? request.params : {};
@@ -368,7 +426,9 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
           `Method not found: ${request.method}`,
         );
     }
-  };
+  }
+
+  return Object.assign(handleRequest, { toolListFingerprint: fingerprint });
 }
 
 /**
@@ -379,17 +439,24 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
  */
 function buildInitializeResult(
   params: Record<string, unknown>,
-  context: boolean,
-  serverInfo: { name: string; version: string },
-  instructions: string | null,
-  subscribe: boolean,
+  input: {
+    context: boolean;
+    serverInfo: { name: string; version: string };
+    instructions: string | null;
+    subscribe: boolean;
+    toolsListChanged: boolean;
+  },
 ): Record<string, unknown> {
+  const { context, serverInfo, instructions, subscribe } = input;
   const asked = typeof params.protocolVersion === 'string' ? params.protocolVersion : undefined;
   const known = SUPPORTED_PROTOCOL_VERSIONS.find((version) => version === asked);
   return {
     protocolVersion: known ?? LATEST_PROTOCOL_VERSION,
     capabilities: {
-      tools: { listChanged: false },
+      // A client registers its handler for the notification only when this
+      // says true (the official SDK skips it otherwise), so the flag is what
+      // decides whether a changed catalogue can reach it at all.
+      tools: { listChanged: input.toolsListChanged },
       ...(context
         ? {
             // `subscribe` follows the transport, not the deployment: a channel
