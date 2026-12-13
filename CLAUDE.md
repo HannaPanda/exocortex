@@ -1241,6 +1241,13 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   `tools.listChanged` is true over HTTP only, the stream says `retry: 10000`
   so the SDK's two reconnects land after the restart, and a client that never
   listens (ChatGPT) keeps its manual "Refresh tools".
+- ADR-123: a provider's token figure is kept as reported, and unknown is
+  null. `readCompletionTokens` is the one reader of a `usage` object, numbers
+  only; `outputTokens` is everything generated and `reasoningTokens` a part
+  of it (`completion_tokens_details.reasoning_tokens`), the rest derived where
+  shown. Inside or beside is the dialect's measured `reasoningTokens`
+  (OpenRouter and Cline: `included`). A turn without a figure makes its run
+  null; the usage report sums only over runs with one and says how many.
   Full list: `docs/adr/`.
 
 ## How to extend the system

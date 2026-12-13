@@ -130,7 +130,7 @@ why" at `/arbeitsbereich/:id/laeufe/:runId` (the short `/laeufe/:runId` sends th
 | -------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `context`                  | `apps/worker/src/processors/ai-run.ts`   | each part of the first prompt, its size, and the sources behind it                                                    |
 | `compaction`               | `.../ai-run/preparation.ts`, `ai-run.ts` | how many messages were folded, before the first turn or a later one                                                   |
-| `turn`                     | `.../ai-run/execution.ts`                | model, upstream provider, eligible providers, tokens, cost, ending                                                    |
+| `turn`                     | `.../ai-run/execution.ts`                | model, upstream provider, eligible providers, tokens (cached, reasoning, cache writes as reported), cost, ending      |
 | `tool_call`                | `.../ai-run/execution.ts`                | tool, target, status, result size, foreign origin, repeat, pause, the source it read or the sources a change followed |
 | `truncation_retry`         | `.../ai-run/execution.ts`                | an answer picked up again after the output cap                                                                        |
 
@@ -142,6 +142,12 @@ Beside the timeline the inspection carries `policy`: the run's write mode
 and the pages a person granted it to write by itself (issue #208, ADR-118),
 read from the run's own row, so a later change of the grant does not rewrite
 what this run was held to.
+
+The token figures are the provider's own (issue #392, ADR-123): the overview
+shows input with its cached part, output, and under "Davon Reasoning" how much
+of that output was thinking and what is left, or "nicht gemeldet" when any
+turn's provider gave no figure. Reasoning is counted, never kept: only
+`reasoning_tokens` reaches a row, the text stays where ADR-087 put it.
 
 A call that read foreign text records its source as facts (issue #397,
 ADR-121): a number in reading order, the address after redirects, the file

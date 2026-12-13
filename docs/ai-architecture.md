@@ -1861,6 +1861,66 @@ compaction summary and image descriptions pass their own, smaller limits.
 call; a run that would exceed it stops with `ai_budget_exceeded` rather than
 placing one more paid call.
 
+### Token figures as the provider reports them (issue #392, ADR-123)
+
+`readCompletionTokens` (`packages/ai/src/completion-usage.ts`) is the one
+reader of a Chat Completions `usage` object; the chat transport and the hosted
+PDF engine both go through it. What it keeps on `AiUsage`, numbers only:
+
+| Field               | From                                                                                | Unreported          |
+| ------------------- | ----------------------------------------------------------------------------------- | ------------------- |
+| `inputTokens`       | `prompt_tokens`                                                                     | 0 (always reported) |
+| `cachedInputTokens` | `prompt_tokens_details.cached_tokens`, a part of `inputTokens`                      | 0                   |
+| `outputTokens`      | `completion_tokens`: everything generated, thinking included                        | 0                   |
+| `reasoningTokens`   | `completion_tokens_details.reasoning_tokens`, a part of `outputTokens`              | **null**, never 0   |
+| `cacheWriteTokens`  | `prompt_tokens_details.cache_write_tokens` or Cline's `cache_creation_input_tokens` | **null**            |
+
+The rest of the output (`outputTokens - reasoningTokens`) is derived where it
+is shown and never stored. Whether a provider's reasoning figure is a part of
+its output or comes on top of it is the dialect's `reasoningTokens`
+(`included` / `separate`), measured and not assumed; `separate` adds it to the
+output, so `outputTokens` means the same thing for every provider. A reasoning
+figure larger than the output it should be part of is read as unknown.
+
+Measured on 2026-12-13 with DeepSeek V4.1 Flash 1017, streamed and not, on
+OpenRouter (served by Wafer, Alibaba, Morph, DeepInfra, River, Doubleword) and
+on Cline Pass: `total_tokens` was always `prompt_tokens + completion_tokens`,
+and `completion_tokens - reasoning_tokens` left the two or three tokens of a
+three-character answer (20 of which 18, 21 of which 18, 195 of which 192).
+Both dialects are therefore `included`. A Cline answer can report all of its
+output as reasoning (172 of 172), which is why the derived rest may be 0.
+Cline also reports `market_cost` (equal to `cost`) and
+`cache_creation_input_tokens`; OpenRouter `cost_details` and
+`cache_write_tokens`. Neither carries a figure beyond these, so there is no
+"native total" worth keeping.
+
+**Cline Pass ignores `reasoning.effort: none`** for this model: the same
+question cost 23 prompt tokens and no thinking on OpenRouter at `none`, and 49
+prompt tokens plus 103 reasoning tokens on Cline at `none` (218 at `high`).
+`reasoning: { enabled: false }`, a top-level `reasoning_effort` and
+`thinking: { type: 'disabled' }` change nothing either; `enabled: false` only
+hides the text, the tokens are still reported and billed. Every Cline turn
+thinks, whatever level the run asked for. The figures above are where that
+shows.
+
+A run sums its turns (`addUsage`); one turn without a reasoning figure makes
+the run's unknown, because a sum over the turns that reported would read as the
+whole run's. The run's figure is the `ai_run.reasoningTokens` column beside the
+other four; the turn's is on its `turn` event. The usage report sums reasoning
+only over the runs that have a figure and says how many those were and what
+their output was (`tokens.reasoningRuns`, `tokens.reasoningOfOutput`), so a
+share is never taken against output nobody reported reasoning for. Rows from
+before 2026-12-13 have no figure.
+
+What the usage report does not see: background calls that write no `ai_run`
+row (memory capture and consolidation, the memory checkpoint, overview pages,
+conversation titles, compaction, automation rules) and a turn whose stream
+ended before its usage chunk arrived. Comparing the report with a provider's
+own dashboard has to allow for both. The comparison with Cline's dashboard for
+2026-12-12 is in the issue (#392): the recorded output already includes every
+reported reasoning token, so thinking does not explain a dashboard output
+figure seventy times larger, and that difference is still open.
+
 ## Time budget of a run (ADR-017)
 
 Two settings, one derivation (`deriveAiRunTimeouts`,

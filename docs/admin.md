@@ -502,6 +502,16 @@ reported costs counts every unreported run as free — which was the state befor
 this view existed. A run that names a model the registry does not hold appears
 as `unpricedRuns`: no price from either side, and no invented one.
 
+**Reasoning is a part of the output, and unknown is not zero.** Input and
+output are split into "Eingabe-Tokens" (with the cached share) and
+"Ausgabe-Tokens", and the output's note says how much of it was thinking, as
+the providers reported it (issue #392). That figure is summed only over runs
+whose provider reported one, and the note names how many runs those were; a
+run without a figure (every run before 2026-12-13, and any provider that does
+not say) is left out rather than counted as 0. The per-model table adds the
+same figure under the tokens. See "Token figures as the provider reports them"
+in `docs/ai-architecture.md`.
+
 **A cancelled run is not a failure.** It counts in neither half of the success
 rate and does not appear in the error table. Somebody pressing stop says nothing
 about whether the AI works, and counting it would make a deployment look worse
@@ -509,7 +519,7 @@ the more its users change their minds.
 
 **The figures are columns, not JSON.** Before issue #10 everything lived inside
 `AiRun.usage`, where each question needed a cast and no index helped. The five
-figures are columns now; `usage` stays for provider-specific extras. Old rows
+figures are columns now (six since issue #392 added `reasoningTokens`); `usage` stays for provider-specific extras. Old rows
 were carried over by the migration, except for the estimate, which needs the
 price at the time of the run and cannot be recovered after the fact.
 
