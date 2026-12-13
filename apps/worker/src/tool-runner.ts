@@ -34,12 +34,13 @@ import {
 import { type AutonomyReviewer } from './autonomy-review';
 import { type ExternalToolBinding, type ExternalToolSource } from './external-mcp-tools';
 import {
-  EXTERNAL_DOMAIN,
-  externalDomainAllowed,
-  externalToolDefinition,
-  offerExternalTool,
-  runExternalToolCall,
-} from './external-tool-call';
+  type ClosedExternalServer,
+  closedExternalServers,
+  externalOfferedUpFront,
+  openExternalTools,
+  usableExternalTools,
+} from './external-offer';
+import { EXTERNAL_DOMAIN, externalToolDefinition, runExternalToolCall } from './external-tool-call';
 import { createToolGate, WEB_FETCH_TOOL } from './tool-gate';
 import { describeToolImages, type ToolImageDescriber } from './tool-images';
 import { appendedHint, repeatHint, ToolCallLedger, type ToolCallTally } from './tool-ledger';
@@ -104,6 +105,8 @@ export interface ToolContext {
    * `external`, and allowed by the agent profile (issue #206).
    */
   closedDomains: ToolDomain[];
+  /** The external tools the run may open, by server (issue #393, ADR-124). */
+  closedExternal: ClosedExternalServer[];
 }
 
 /**
@@ -335,8 +338,15 @@ export type ToolRunnerFactory = (input: ToolRunnerFactoryInput) => ToolRunner;
 /** What a run is told about, and how that set can still grow (issue #121). */
 interface ToolOffer {
   tools: () => readonly AnyToolDefinition[];
-  /** The external tools this run is offered; fixed for the run (issue #196). */
-  external: readonly ExternalToolBinding[];
+  /**
+   * The external tools in this turn's request (issue #196): all the run may
+   * use once they are open, none before (issue #393, ADR-124).
+   */
+  external: () => readonly ExternalToolBinding[];
+  /** The external tools the run may use but has not opened yet. */
+  closedExternal: () => readonly ExternalToolBinding[];
+  /** Puts the external tools into the next request; `false` when there was nothing to open. */
+  openExternal: () => boolean;
   /** `true` when this call widened the set; `false` when the domain was already open. */
   open: (domain: ToolDomain) => boolean;
   domains: () => ToolDomain[];
@@ -389,22 +399,27 @@ function createToolOffer(input: CreateToolRunnerInput): ToolOffer {
       selectToolDomains({ text: input.taskText, required: input.requiredDomains })
     ).filter(allowed),
   );
-  // Approved by a person for this workspace, so offered whenever the profile
-  // allows them rather than guessed from the task's words (issue #196).
-  const external =
-    input.externalTools === null || !externalDomainAllowed(input.allowedDomains)
-      ? []
-      : input.externalTools.tools.filter((binding) =>
-          offerExternalTool(binding, {
-            includeMutating: input.includeMutating,
-            policy: input.mutationPolicy,
-            writeMode: input.writeMode,
-          }),
-        );
-  if (external.length > 0) domains.add(EXTERNAL_DOMAIN);
+  // Approved by a person for this workspace (issue #196); in the request from
+  // the start when they are small, named or carried, otherwise once the run
+  // opens them (issue #393, ADR-124).
+  const usable = usableExternalTools(input);
+  let externalOpen = externalOfferedUpFront({
+    bindings: usable,
+    taskText: input.taskText,
+    carriedDomains: [...domains],
+  });
+  domains.delete(EXTERNAL_DOMAIN);
+  if (externalOpen) domains.add(EXTERNAL_DOMAIN);
 
   return {
-    external,
+    external: () => (externalOpen ? usable : []),
+    closedExternal: () => (externalOpen ? [] : usable),
+    openExternal: () => {
+      if (externalOpen || usable.length === 0) return false;
+      externalOpen = true;
+      domains.add(EXTERNAL_DOMAIN);
+      return true;
+    },
     tools: () =>
       toolsFor('ai', { includeMutating, domains: [...domains] }).filter(
         (tool) =>
@@ -553,7 +568,9 @@ function executeExternalCall(context: {
   noteUntrustedContent: (origin: UntrustedOrigin) => void;
 }): Promise<ToolCallOutcome> {
   const { input, call } = context;
-  const binding = context.offer.external.find((candidate) => candidate.functionName === call.name);
+  const binding = context.offer
+    .external()
+    .find((candidate) => candidate.functionName === call.name);
   if (input.externalTools === null || binding === undefined) {
     return Promise.resolve({
       text: `Unbekanntes Werkzeug: ${call.name}`,
@@ -587,26 +604,27 @@ function offerDefinitions(offer: ToolOffer): AiToolDefinition[] {
       description: tool.description,
       parameters: tool.jsonSchema,
     })),
-    ...offer.external.map(externalToolDefinition),
+    ...offer.external().map(externalToolDefinition),
   ];
 }
 
 function offerContext(offer: ToolOffer): ToolContext {
   const tools = offer.tools();
-  const external = offer.external.map(externalToolDefinition);
+  const external = offer.external().map(externalToolDefinition);
   return {
     offered: tools.length + external.length,
     schemaChars:
       toolSchemaChars(tools) + (external.length === 0 ? 0 : JSON.stringify(external).length),
     domains: offer.domains(),
     closedDomains: offer.closed(),
+    closedExternal: closedExternalServers(offer.closedExternal()),
     byDomain: schemaByDomain(tools, external),
   };
 }
 
 /** Whether a call changes something, for the duplicate guard: an external tool by its approval. */
 function isMutating(offer: ToolOffer, name: string): boolean {
-  const external = offer.external.find((binding) => binding.functionName === name);
+  const external = offer.external().find((binding) => binding.functionName === name);
   if (external !== undefined) return external.access === 'write';
   return findTool(name)?.mutating ?? true;
 }
@@ -754,6 +772,9 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
         untrustedOrigins,
         noteUntrustedContent,
       });
+    }
+    if (name === TOOLBOX_TOOL && openedDomain(argumentsJson) === EXTERNAL_DOMAIN) {
+      return openExternalTools(offer, input.logger, correlationId);
     }
     const found = usableTool(input, name, correlationId);
     if ('refusal' in found) return found.refusal;

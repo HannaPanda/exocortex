@@ -42,6 +42,7 @@ describe('the recorded context of a run (issue #145)', () => {
       schemaChars: 3600,
       domains: ['core', 'pages'],
       closedDomains: [],
+      closedExternal: [],
       byDomain: [{ domain: 'core', tools: 22, chars: 3600 }],
     },
   });

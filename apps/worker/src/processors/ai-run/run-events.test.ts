@@ -49,6 +49,7 @@ describe('what a turn sent (issue #393)', () => {
         schemaChars: 300,
         domains: ['core', 'external'],
         closedDomains: [],
+        closedExternal: [],
         byDomain: [
           { domain: 'external', tools: 1, chars: 200 },
           { domain: 'core', tools: 1, chars: 100 },

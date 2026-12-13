@@ -49,9 +49,12 @@ export function createToolboxTool(catalogue: readonly AnyToolDefinition[]): AnyT
     inputSchema: z.object({
       domain: z
         .enum(TOOL_DOMAINS)
-        .exclude(['external'])
         .optional()
-        .describe('Bereich, der freigeschaltet werden soll. Ohne Angabe werden alle aufgezählt.'),
+        .describe(
+          'Bereich, der freigeschaltet werden soll. Ohne Angabe werden alle aufgezählt. ' +
+            '"external" schaltet die freigegebenen Werkzeuge externer MCP-Server frei, wenn ' +
+            'dein Prompt welche nennt.',
+        ),
     }),
     surfaces: ['ai'],
     domain: 'core',
@@ -67,6 +70,15 @@ export function createToolboxTool(catalogue: readonly AnyToolDefinition[]): AnyT
         });
       }
 
+      // The loop answers `external` itself, because only it knows the
+      // workspace's servers (issue #393, ADR-124); this is what any other
+      // caller hears.
+      if (input.domain === 'external') {
+        return Promise.resolve({
+          text: 'Externe Werkzeuge schaltet nur ein Lauf der eingebauten KI frei.',
+          data: { domain: input.domain, tools: [] },
+        });
+      }
       const opened = catalogue.filter((tool) => tool.domain === input.domain);
       const lines = opened
         .map((tool) => `- ${tool.name}: ${shortDescription(tool.description)}`)

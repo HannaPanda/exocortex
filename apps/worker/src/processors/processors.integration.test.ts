@@ -180,6 +180,7 @@ function stubToolRunner(
       schemaChars: 42,
       domains: ['core'],
       closedDomains: [],
+      closedExternal: [],
       byDomain: [{ domain: 'core', tools: 1, chars: 42 }],
     }),
     callCount: () => ledger.tallies().reduce((total, tally) => total + tally.calls, 0),

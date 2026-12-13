@@ -53,3 +53,12 @@ describe('domainsFromToolCalls', () => {
     expect(domainsFromToolCalls([{ toolName: 3 }, call('exo_gone_since_last_week')])).toEqual([]);
   });
 });
+
+describe('domainsFromToolCalls and external tools (issue #393, ADR-124)', () => {
+  it('carries external when a run used an external tool or opened them', () => {
+    expect(domainsFromToolCalls([call('mcp_health__get_weight')])).toEqual(['external']);
+    expect(domainsFromToolCalls([call('exo_toolbox', 'succeeded', 'external')])).toEqual([
+      'external',
+    ]);
+  });
+});

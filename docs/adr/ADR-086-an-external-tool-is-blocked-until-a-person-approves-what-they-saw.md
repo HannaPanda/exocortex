@@ -87,7 +87,9 @@ decision does not reopen it; web research stays as it is.
   server that is on, while `ai.externalMcpEnabled` holds for the workspace
   and the run's user is an OWNER, ADMIN or MEMBER of it. A GUEST holds a
   share of some pages, not the workspace, and gets none.
-- **Offered whole, not guessed.** They form the domain `external`. A person
+- **Offered whole, not guessed.** (Amended by ADR-124 on 2026-12-13: a set
+  above 8,000 characters of definitions is named in the prompt and opened
+  with `exo_toolbox`, `domain: "external"`.) They form the domain `external`. A person
   chose every one of them, so they are in every turn rather than picked by
   keywords, and `exo_toolbox` neither lists nor opens the domain. An agent
   profile that names domains has to name this one; one that names none

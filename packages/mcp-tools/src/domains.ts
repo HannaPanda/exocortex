@@ -395,9 +395,11 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
       'url',
     ],
   },
-  // Never chosen by keywords and never opened by `exo_toolbox`: the worker
-  // offers a run the approved tools of its workspace's servers whenever the
-  // run's profile allows this domain (issue #196, ADR-086).
+  // Never chosen by keywords: the worker offers a run the approved tools of
+  // its workspace's servers whenever the run's profile allows this domain
+  // (issue #196, ADR-086), up front when they are small, named or carried,
+  // otherwise once `exo_toolbox` opens them, which the worker answers itself
+  // (issue #393, ADR-124).
   external: {
     label:
       'Werkzeuge externer MCP-Server, die eine Besitzerin des Arbeitsbereichs freigegeben hat.',
@@ -495,9 +497,10 @@ export function openedDomain(argumentsJson: string): ToolDomain | null {
 }
 
 /**
- * The domains `exo_toolbox` can open. `external` is not one of them: its
- * tools are not in the catalogue, and a run that may use them already has
- * them (issue #196).
+ * The catalogue domains `exo_toolbox` lists and can open. `external` is not
+ * one of them: its tools are not in the catalogue, and the loop opens them
+ * itself, naming them in the prompt rather than in this list (issue #393,
+ * ADR-124).
  */
 export const OPENABLE_DOMAINS: readonly ToolDomain[] = TOOL_DOMAINS.filter(
   (domain) => domain !== 'external',

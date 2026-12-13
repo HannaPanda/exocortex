@@ -337,7 +337,9 @@ describe('tool domains', () => {
       expect(all.text).toContain(`- ${domain} (`);
     }
     expect(all.text).not.toContain('- external (');
-    await expect(toolbox.run(client, { domain: 'external' })).rejects.toThrow();
+    // The loop answers `external` itself (issue #393, ADR-124); here it opens nothing.
+    const external = await toolbox.run(client, { domain: 'external' });
+    expect(external.text).toContain('nur ein Lauf der eingebauten KI');
 
     const one = await toolbox.run(client, { domain: 'databases' });
     expect(one.text).toContain('exo_database_query');

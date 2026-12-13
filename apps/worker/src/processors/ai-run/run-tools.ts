@@ -6,6 +6,7 @@ import { toolOfferNote } from '@exocortex/mcp-tools';
 
 import { type AutonomyReviewer, createAutonomyReviewer } from '../../autonomy-review';
 import { type ExternalToolLoader, type ExternalToolSource } from '../../external-mcp-tools';
+import { externalOfferNote } from '../../external-offer';
 import { type ToolImageDescriber } from '../../tool-images';
 import { routeToolDomains, type ToolRoutingOutcome } from '../../tool-routing';
 import { type ToolRunner } from '../../tool-runner';
@@ -64,8 +65,13 @@ async function loadExternalTools(
 function toolOfferNotes(runner: ToolRunner | null): RunNote[] {
   if (runner === null) return [];
   const offer = runner.toolContext();
-  const content = toolOfferNote({ offered: offer.domains, closed: offer.closedDomains });
-  return content === null ? [] : [{ key: 'tool_offer', message: { role: 'system', content } }];
+  const content = [
+    toolOfferNote({ offered: offer.domains, closed: offer.closedDomains }),
+    externalOfferNote(offer.closedExternal),
+  ]
+    .filter((part) => part !== null)
+    .join('\n\n');
+  return content === '' ? [] : [{ key: 'tool_offer', message: { role: 'system', content } }];
 }
 
 interface RunToolsInput {

@@ -1,4 +1,9 @@
-import { aiRunToolCallEventDataSchema, TOOL_DOMAINS, type ToolDomain } from '@exocortex/contracts';
+import {
+  aiRunToolCallEventDataSchema,
+  parseExternalMcpFunctionName,
+  TOOL_DOMAINS,
+  type ToolDomain,
+} from '@exocortex/contracts';
 import { type AiRun, type PrismaClient } from '@exocortex/database';
 import { ALWAYS_OFFERED_DOMAINS, findTool } from '@exocortex/mcp-tools';
 
@@ -55,11 +60,13 @@ export function domainsFromToolCalls(data: readonly unknown[]): ToolDomain[] {
     if (!parsed.success) continue;
     if (parsed.data.openedDomain !== undefined) reached.add(parsed.data.openedDomain);
     if (!CARRYING_STATUSES.has(parsed.data.status)) continue;
+    // An external tool used is carried too (issue #393, ADR-124): the next
+    // message of the conversation is likely about the same server.
+    if (parseExternalMcpFunctionName(parsed.data.toolName) !== null) reached.add('external');
     const domain = findTool(parsed.data.toolName)?.domain;
     if (domain !== undefined) reached.add(domain);
   }
   return TOOL_DOMAINS.filter(
-    (domain) =>
-      reached.has(domain) && domain !== 'external' && !ALWAYS_OFFERED_DOMAINS.includes(domain),
+    (domain) => reached.has(domain) && !ALWAYS_OFFERED_DOMAINS.includes(domain),
   );
 }

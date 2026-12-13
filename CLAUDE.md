@@ -897,7 +897,7 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   bound to the tool's fingerprint by a check constraint, so a changed
   description is a new tool. The routes are not in the tool catalogue. A run
   is offered its workspace's approved tools as `mcp_<key>__<tool>` (domain
-  `external`, never in an eval replay); the access class is the `mutating`
+  `external`, never in an eval replay; a large set on demand, ADR-124); the access class is the `mutating`
   flag for `decideMutation`, every answer is fenced as `external-mcp`, and
   each call re-reads the approval first. A server an owner marks `trusted`
   still has its answers fenced, but they do not lock the run's writes; the
@@ -1248,6 +1248,12 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   shown. Inside or beside is the dialect's measured `reasoningTokens`
   (OpenRouter and Cline: `included`). A turn without a figure makes its run
   null; the usage report sums only over runs with one and says how many.
+- ADR-124 (on ADR-086): a large set of external tools is named first and
+  opened on demand. Up to 8,000 characters of definitions they are in every
+  turn; above it the prompt names each server and its tools' titles, and
+  `exo_toolbox` with `domain: "external"`, answered by the loop, opens them.
+  A task naming the server or a conversation that used one starts open;
+  approval, access class and profile still decide every call.
   Full list: `docs/adr/`.
 
 ## How to extend the system
