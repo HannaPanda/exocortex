@@ -37,7 +37,13 @@ describe('the recorded context of a run (issue #145)', () => {
       { role: 'assistant', content: 'Antwort' },
       { role: 'user', content: 'Frage zwei' },
     ],
-    tools: { offered: 22, schemaChars: 3600, domains: ['core', 'pages'], closedDomains: [] },
+    tools: {
+      offered: 22,
+      schemaChars: 3600,
+      domains: ['core', 'pages'],
+      closedDomains: [],
+      byDomain: [{ domain: 'core', tools: 22, chars: 3600 }],
+    },
   });
 
   it('measures every part and leaves out the empty ones', () => {

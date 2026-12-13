@@ -11,6 +11,7 @@ import {
   type AttentionStatus,
   type ChangesetStatus,
   type ContentOrigin,
+  type ToolDomain,
 } from '@exocortex/contracts';
 
 /**
@@ -250,6 +251,54 @@ const KIND_ORDER: Partial<Record<AiRunTimelineEntry['kind'], number>> = {
   finished: 1,
 };
 
+type TurnData = Extract<RecordedEvent, { kind: 'turn' }>['data'];
+
+/**
+ * Where the run's input went, summed over the turns that recorded it (issue
+ * #393). Characters, not tokens: the provider reports one token figure per
+ * turn and nothing about which part of the request it came from.
+ */
+function inputComposition(
+  turns: readonly TurnData[],
+): AiRunInspection['summary']['inputComposition'] {
+  const recorded = turns.flatMap((turn) => (turn.prompt === undefined ? [] : [turn.prompt]));
+  if (recorded.length === 0) return null;
+  const domains = new Map<string, { domain: ToolDomain; tools: number; chars: number }>();
+  let systemChars = 0;
+  let conversationChars = 0;
+  let toolResultChars = 0;
+  let toolSchemaChars = 0;
+  let maxToolsOffered = 0;
+  let maxToolSchemaChars = 0;
+  for (const prompt of recorded) {
+    systemChars += prompt.systemChars;
+    conversationChars += prompt.conversationChars;
+    toolResultChars += prompt.toolResultChars;
+    toolSchemaChars += prompt.toolSchemaChars;
+    if (prompt.toolSchemaChars > maxToolSchemaChars) {
+      maxToolSchemaChars = prompt.toolSchemaChars;
+      maxToolsOffered = prompt.toolsOffered;
+    }
+    for (const part of prompt.toolSchemaDomains) {
+      const entry = domains.get(part.domain) ?? { domain: part.domain, tools: 0, chars: 0 };
+      // Characters add up over turns; tools are the most this part had in one.
+      entry.tools = Math.max(entry.tools, part.tools);
+      entry.chars += part.chars;
+      domains.set(part.domain, entry);
+    }
+  }
+  return {
+    turns: recorded.length,
+    systemChars,
+    conversationChars,
+    toolResultChars,
+    toolSchemaChars,
+    toolSchemaDomains: [...domains.values()].sort((a, b) => b.chars - a.chars),
+    maxToolsOffered,
+    maxToolSchemaChars,
+  };
+}
+
 function summarize(events: readonly RecordedEvent[], row: InspectedRunRow) {
   const turns = events.flatMap((event) => (event.kind === 'turn' ? [event.data] : []));
   const calls = events.flatMap((event) => (event.kind === 'tool_call' ? [event.data] : []));
@@ -281,6 +330,7 @@ function summarize(events: readonly RecordedEvent[], row: InspectedRunRow) {
     reasoningTokens: row.reasoningTokens,
     providerCostMicroUsd: row.providerCostMicroUsd,
     estimatedCostMicroUsd: row.estimatedCostMicroUsd,
+    inputComposition: inputComposition(turns),
   };
 }
 

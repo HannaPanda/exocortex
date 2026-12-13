@@ -74,11 +74,60 @@ export function describeTokens(figures: {
 function renderTurn(entry: TimelineEntryOf<'turn'>): string {
   const servedBy = entry.servedBy === null ? '' : ` über ${entry.servedBy}`;
   const failure = entry.failureCode === null ? '' : `, Fehler ${entry.failureCode}`;
+  const prompt =
+    entry.prompt === undefined
+      ? ''
+      : `, gesendet: ${String(entry.prompt.toolsOffered)} Werkzeuge mit ` +
+        `${String(entry.prompt.toolSchemaChars)} Zeichen, ` +
+        `${String(entry.prompt.toolResultChars)} Zeichen Werkzeugergebnisse`;
   return (
     `Modellrunde ${String(entry.index)}: ${entry.model}${servedBy}, ` +
-    `${describeTokens(entry)}, ` +
+    `${describeTokens(entry)}${prompt}, ` +
     `Ende ${entry.finishReason}${failure}`
   );
+}
+
+function percent(part: number, whole: number): string {
+  return whole === 0 ? '0 %' : `${String(Math.round((part / whole) * 100))} %`;
+}
+
+/**
+ * Where the input went over the whole run (issue #393): every turn sends the
+ * prompt again, so this is what the token figure above is made of.
+ */
+export function describeInputComposition(
+  composition: AiRunInspection['summary']['inputComposition'],
+  turns: number,
+): string | null {
+  if (composition === null) return null;
+  const parts = [
+    ['Werkzeugbeschreibungen', composition.toolSchemaChars],
+    ['Werkzeugergebnisse', composition.toolResultChars],
+    ['Systemprompt und Hinweise', composition.systemChars],
+    ['Gespräch', composition.conversationChars],
+  ] as const;
+  const total = parts.reduce((sum, [, chars]) => sum + chars, 0);
+  const lines = [
+    `Eingabe über ${String(composition.turns)} von ${String(turns)} Modellrunden: ` +
+      `${String(total)} Zeichen, jede Runde schickt alles davor noch einmal`,
+    ...parts.map(
+      ([label, chars]) => `- ${label}: ${String(chars)} Zeichen (${percent(chars, total)})`,
+    ),
+  ];
+  if (composition.toolSchemaDomains.length > 0) {
+    lines.push(
+      `- Werkzeugbeschreibungen nach Bereich (größte Runde: ${String(composition.maxToolsOffered)} ` +
+        `Werkzeuge, ${String(composition.maxToolSchemaChars)} Zeichen): ` +
+        composition.toolSchemaDomains
+          .map(
+            (part) =>
+              `${part.domain} ${percent(part.chars, composition.toolSchemaChars)} ` +
+              `(${String(part.tools)} Werkzeuge)`,
+          )
+          .join(', '),
+    );
+  }
+  return lines.join('\n');
 }
 
 function renderToolCall(entry: TimelineEntryOf<'tool_call'>): string {
@@ -231,6 +280,8 @@ function renderInspection(inspection: AiRunInspection): string {
   if (!inspection.recorded) {
     sections.push('Für diesen Lauf wurde kein Ablauf aufgezeichnet (älter als der Run Inspector).');
   }
+  const composition = describeInputComposition(summary.inputComposition, summary.turns);
+  if (composition !== null) sections.push(composition);
   if (inspection.context !== null) {
     sections.push(
       [
@@ -284,7 +335,9 @@ export const aiRunInspectTool: AnyToolDefinition = defineTool({
     'Modellrunden (Modell, Anbieter, Tokens samt Cache und gemeldetem Reasoning, Kosten), ' +
     'Werkzeugaufrufen (Ziel, Dauer, Ergebnis, ' +
     'Fremdinhalt), Rückfragen, Fortsetzungen und Vorschlägen, dazu die Zusammensetzung des ' +
-    'Prompts nach Teilen und Quellen sowie Korrelations- und Trace-ID. Enthält nie Prompt- ' +
+    'Prompts nach Teilen und Quellen, wohin die Eingabe über alle Runden ging (Werkzeug' +
+    'beschreibungen nach Bereich, Werkzeugergebnisse, Systemprompt, Gespräch) sowie ' +
+    'Korrelations- und Trace-ID. Enthält nie Prompt- ' +
     'oder Antworttext.',
   inputSchema: z.object({ runId: idSchema }),
   surfaces: ['mcp'],

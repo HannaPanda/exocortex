@@ -35,6 +35,23 @@
     "costEstimated": "{cost} (stima dal listino prezzi)",
     "unknown": "sconosciuto"
   },
+  "input": {
+    "heading": "Dove è finito l’input",
+    "total": "{chars} caratteri in tutti i turni",
+    "hint": "Ogni turno del modello invia di nuovo tutto quanto precede. Questo è il totale su {turns, plural, one {# turno} many {# turni} other {# turni}}, misurato in caratteri. La cache lo rende più economico, non più piccolo.",
+    "partialHint": "Misurato in {turns} su {of} turni; i rimanenti sono stati registrati prima di questa misurazione. Ogni turno invia di nuovo tutto quanto precede; la cache lo rende più economico, non più piccolo.",
+    "partValue": "{chars} caratteri · {share} %",
+    "parts": {
+      "toolSchemas": "Descrizioni degli strumenti",
+      "toolResults": "Risultati degli strumenti",
+      "system": "Prompt di sistema e istruzioni",
+      "conversation": "Conversazione"
+    },
+    "largestOffer": "offerta maggiore: {tools, plural, one {# strumento} many {# strumenti} other {# strumenti}}, {chars} caratteri per turno",
+    "domainsHeading": "Descrizioni degli strumenti per area",
+    "domainValue": "{share} % · {tools, plural, one {# strumento} many {# strumenti} other {# strumenti}}",
+    "external": "Server MCP esterni"
+  },
   "context": {
     "heading": "Contesto prima del primo scambio",
     "total": "{chars} caratteri, circa {tokens} token",
@@ -103,6 +120,8 @@
     "turnFirstToken": "primo carattere dopo {duration}",
     "turnSpeed": "{tokens} token al secondo",
     "turnTools": "{count, plural, one {richiede # strumento} many {richiede # strumenti} other {richiede # strumenti}}",
+    "turnOffer": "{tools, plural, one {# strumento offerto} many {# strumenti offerti} other {# strumenti offerti}} ({chars} caratteri)",
+    "turnToolResults": "{chars} caratteri di risultati degli strumenti nella cronologia",
     "turnReasoned": "ha riflettuto",
     "turnFailed": "Errore {code}",
     "toolCall": "{tool}",

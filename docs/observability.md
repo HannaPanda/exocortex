@@ -126,13 +126,13 @@ a run of the built-in AI gets the product's answer to "what did it do, and
 why" at `/arbeitsbereich/:id/laeufe/:runId` (the short `/laeufe/:runId` sends there), from `GET /api/ai/runs/:id/inspection` and
 `exo_ai_run_inspect` ([ADR-073](adr/ADR-073-a-run-timeline-is-facts-never-content.md)).
 
-| Recorded as `ai_run_event` | Written in                               | Says                                                                                                                  |
-| -------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `context`                  | `apps/worker/src/processors/ai-run.ts`   | each part of the first prompt, its size, and the sources behind it                                                    |
-| `compaction`               | `.../ai-run/preparation.ts`, `ai-run.ts` | how many messages were folded, before the first turn or a later one                                                   |
-| `turn`                     | `.../ai-run/execution.ts`                | model, upstream provider, eligible providers, tokens (cached, reasoning, cache writes as reported), cost, ending      |
-| `tool_call`                | `.../ai-run/execution.ts`                | tool, target, status, result size, foreign origin, repeat, pause, the source it read or the sources a change followed |
-| `truncation_retry`         | `.../ai-run/execution.ts`                | an answer picked up again after the output cap                                                                        |
+| Recorded as `ai_run_event` | Written in                               | Says                                                                                                                                                          |
+| -------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `context`                  | `apps/worker/src/processors/ai-run.ts`   | each part of the first prompt, its size, and the sources behind it                                                                                            |
+| `compaction`               | `.../ai-run/preparation.ts`, `ai-run.ts` | how many messages were folded, before the first turn or a later one                                                                                           |
+| `turn`                     | `.../ai-run/execution.ts`                | model, upstream provider, eligible providers, tokens (cached, reasoning, cache writes as reported), cost, ending, and what the request was made of (`prompt`) |
+| `tool_call`                | `.../ai-run/execution.ts`                | tool, target, status, result size, foreign origin, repeat, pause, the source it read or the sources a change followed                                         |
+| `truncation_retry`         | `.../ai-run/execution.ts`                | an answer picked up again after the output cap                                                                                                                |
 
 The rule is the span rule: ids, sizes, names, durations and outcomes, never a
 prompt, a message, a tool result or a page's text. Human checkpoints,
@@ -142,6 +142,17 @@ Beside the timeline the inspection carries `policy`: the run's write mode
 and the pages a person granted it to write by itself (issue #208, ADR-118),
 read from the run's own row, so a later change of the grant does not rewrite
 what this run was held to.
+
+Every turn also records what its request was made of (`prompt`, issue
+#393): characters of the system prompt with its notes, of the conversation
+(tool-call arguments included), of the tool answers so far, and of the tool
+list, with the list split by domain (`external` is every approved tool of the
+workspace's MCP servers together). Each turn sends everything before it
+again, so the summary's `inputComposition` adds them up over the run, and the
+inspector shows it as "Wohin die Eingabe ging": the answer to "which part of
+the 2.9 million input tokens were tool descriptions, which were search
+results". Characters, not tokens, because the provider reports one token
+figure per turn and nothing about which part of the request it came from.
 
 The token figures are the provider's own (issue #392, ADR-123): the overview
 shows input with its cached part, output, and under "Davon Reasoning" how much

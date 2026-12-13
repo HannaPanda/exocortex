@@ -1,6 +1,11 @@
-import { type AiRunEventData, type AiUsage } from '@exocortex/contracts';
+import {
+  type AiMessage,
+  type AiRunEventData,
+  type AiRunTurnPrompt,
+  type AiUsage,
+} from '@exocortex/contracts';
 
-import { type ToolCallOutcome } from '../../tool-runner';
+import { type ToolCallOutcome, type ToolContext } from '../../tool-runner';
 
 import { type TurnResult } from './contract';
 import { type CallProvenance } from './provenance';
@@ -25,6 +30,39 @@ function turnTokens(usage: AiUsage | null) {
   };
 }
 
+/** The characters an assistant message's tool calls carry: their names and arguments. */
+function toolCallChars(toolCalls: unknown): number {
+  if (toolCalls === undefined || toolCalls === null) return 0;
+  return JSON.stringify(toolCalls).length;
+}
+
+/**
+ * What one request was made of, by part (issue #393), measured from the
+ * messages that went out and the tool list beside them. Counts only: the
+ * text never leaves this function.
+ */
+export function turnPrompt(
+  messages: readonly Pick<AiMessage, 'role' | 'content' | 'toolCalls'>[],
+  tools: ToolContext | null,
+): AiRunTurnPrompt {
+  let systemChars = 0;
+  let conversationChars = 0;
+  let toolResultChars = 0;
+  for (const message of messages) {
+    if (message.role === 'system') systemChars += message.content.length;
+    else if (message.role === 'tool') toolResultChars += message.content.length;
+    else conversationChars += message.content.length + toolCallChars(message.toolCalls);
+  }
+  return {
+    systemChars,
+    conversationChars,
+    toolResultChars,
+    toolSchemaChars: tools?.schemaChars ?? 0,
+    toolsOffered: tools?.offered ?? 0,
+    toolSchemaDomains: tools?.byDomain ?? [],
+  };
+}
+
 /** One exchange with the provider. */
 export function turnEvent(input: {
   index: number;
@@ -32,6 +70,8 @@ export function turnEvent(input: {
   runModel: string;
   eligibleProviders: number | null;
   reasoned: boolean;
+  /** What the request was made of; absent leaves the row as it was before issue #393. */
+  prompt?: AiRunTurnPrompt;
 }): AiRunEventData {
   const { turn } = input;
   return {
@@ -49,6 +89,7 @@ export function turnEvent(input: {
       reasoned: input.reasoned,
       outputChars: turn.text.length,
       failureCode: turn.failure?.code ?? null,
+      ...(input.prompt === undefined ? {} : { prompt: input.prompt }),
     },
   };
 }

@@ -35,6 +35,23 @@
     "costEstimated": "{cost} (szacunkowo z cennika)",
     "unknown": "nieznany"
   },
+  "input": {
+    "heading": "Gdzie trafiły dane wejściowe",
+    "total": "{chars} znaków we wszystkich rundach",
+    "hint": "Każda runda modelu wysyła wszystko od nowa. To jest suma z {turns, plural, one {# rundy} few {# rund} many {# rund} other {# rundy}}, mierzona w znakach. Pamięć podręczna sprawia, że jest taniej, a nie mniej.",
+    "partialHint": "Zmierzone w {turns} z {of} rund; pozostałe zarejestrowano przed tym pomiarem. Każda runda wysyła wszystko od nowa, a pamięć podręczna sprawia, że jest taniej, a nie mniej.",
+    "partValue": "{chars} znaków · {share}%",
+    "parts": {
+      "toolSchemas": "Opisy narzędzi",
+      "toolResults": "Wyniki narzędzi",
+      "system": "Prompt systemowy i wskazówki",
+      "conversation": "Rozmowa"
+    },
+    "largestOffer": "największa oferta: {tools, plural, one {# narzędzie} few {# narzędzia} many {# narzędzi} other {# narzędzia}}, {chars} znaków na rundę",
+    "domainsHeading": "Opisy narzędzi według obszaru",
+    "domainValue": "{share}% · {tools, plural, one {# narzędzie} few {# narzędzia} many {# narzędzi} other {# narzędzia}}",
+    "external": "Zewnętrzne serwery MCP"
+  },
   "context": {
     "heading": "Kontekst przed pierwszą rundą",
     "total": "{chars} znaków, około {tokens} tokenów",
@@ -103,6 +120,8 @@
     "turnFirstToken": "pierwszy znak po {duration}",
     "turnSpeed": "{tokens} tokenów na sekundę",
     "turnTools": "{count, plural, one {żąda # narzędzia} few {żąda # narzędzi} many {żąda # narzędzi} other {żąda # narzędzia}}",
+    "turnOffer": "Zaoferowano {tools, plural, one {# narzędzie} few {# narzędzia} many {# narzędzi} other {# narzędzia}} ({chars} znaków)",
+    "turnToolResults": "{chars} znaków wyników narzędzi w historii",
     "turnReasoned": "myślenie",
     "turnFailed": "Błąd {code}",
     "toolCall": "{tool}",

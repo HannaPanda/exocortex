@@ -35,6 +35,23 @@
     "costEstimated": "{cost} (aus der Preisliste geschätzt)",
     "unknown": "unbekannt"
   },
+  "input": {
+    "heading": "Wohin die Eingabe ging",
+    "total": "{chars} Zeichen über alle Runden",
+    "hint": "Jede Modellrunde schickt alles davor noch einmal. Das ist die Summe über {turns, plural, one {# Runde} other {# Runden}}, gemessen in Zeichen. Der Zwischenspeicher macht sie billiger, nicht kleiner.",
+    "partialHint": "Gemessen in {turns} von {of} Runden; die übrigen sind vor dieser Messung aufgezeichnet. Jede Runde schickt alles davor noch einmal, der Zwischenspeicher macht das billiger, nicht kleiner.",
+    "partValue": "{chars} Zeichen · {share} %",
+    "parts": {
+      "toolSchemas": "Werkzeugbeschreibungen",
+      "toolResults": "Werkzeugergebnisse",
+      "system": "Systemprompt und Hinweise",
+      "conversation": "Gespräch"
+    },
+    "largestOffer": "größtes Angebot: {tools, plural, one {# Werkzeug} other {# Werkzeuge}}, {chars} Zeichen je Runde",
+    "domainsHeading": "Werkzeugbeschreibungen nach Bereich",
+    "domainValue": "{share} % · {tools, plural, one {# Werkzeug} other {# Werkzeuge}}",
+    "external": "Externe MCP-Server"
+  },
   "context": {
     "heading": "Kontext vor der ersten Runde",
     "total": "{chars} Zeichen, etwa {tokens} Tokens",
@@ -103,6 +120,8 @@
     "turnFirstToken": "erstes Zeichen nach {duration}",
     "turnSpeed": "{tokens} Tokens pro Sekunde",
     "turnTools": "{count, plural, one {fordert # Werkzeug an} other {fordert # Werkzeuge an}}",
+    "turnOffer": "{tools, plural, one {# Werkzeug} other {# Werkzeuge}} angeboten ({chars} Zeichen)",
+    "turnToolResults": "{chars} Zeichen Werkzeugergebnisse im Verlauf",
     "turnReasoned": "hat nachgedacht",
     "turnFailed": "Fehler {code}",
     "toolCall": "{tool}",

@@ -17533,8 +17533,8 @@
       "output": "de04a8db425e063e"
     },
     "features.lauf-inspektor.details.p2": {
-      "source": "19f3fa415c170f7b",
-      "output": "b5741d3ffd932324"
+      "source": "19457b32d44a7271",
+      "output": "bb47d8f052d0442c"
     },
     "features.lauf-inspektor.details.p3": {
       "source": "f3baf787f2552cc3",
@@ -21896,6 +21896,58 @@
       "source": "7720c2ebdae1891e",
       "output": "37c10c5c2caf0504"
     },
+    "runInspector.input.domainValue": {
+      "source": "b145252911019a35",
+      "output": "b1595110f814fc39"
+    },
+    "runInspector.input.domainsHeading": {
+      "source": "c5eb1c21f7762780",
+      "output": "f60265f03a9bd168"
+    },
+    "runInspector.input.external": {
+      "source": "eb8b69c130d17d59",
+      "output": "6ebd33a47713c880"
+    },
+    "runInspector.input.heading": {
+      "source": "4b5f82dfd02b09c7",
+      "output": "eee089db72d8308e"
+    },
+    "runInspector.input.hint": {
+      "source": "b45f3f694c992184",
+      "output": "4f95a4ce9dde425e"
+    },
+    "runInspector.input.largestOffer": {
+      "source": "704ab8d8be52cc91",
+      "output": "d8bd1c2a9a1bf280"
+    },
+    "runInspector.input.partValue": {
+      "source": "4a6263e537dcdce2",
+      "output": "ca741d920ec5beed"
+    },
+    "runInspector.input.partialHint": {
+      "source": "7c5a081c8424dd47",
+      "output": "0fc49cd97925e0be"
+    },
+    "runInspector.input.parts.conversation": {
+      "source": "69c3de31e17ef2ac",
+      "output": "ccca181757536587"
+    },
+    "runInspector.input.parts.system": {
+      "source": "92d5f27211ee37d8",
+      "output": "eeb3a132636b0fe3"
+    },
+    "runInspector.input.parts.toolResults": {
+      "source": "87b5171564ba0f49",
+      "output": "491bb9d30d9023d9"
+    },
+    "runInspector.input.parts.toolSchemas": {
+      "source": "b9d6d686e53ba9af",
+      "output": "eb258712115692d2"
+    },
+    "runInspector.input.total": {
+      "source": "4dc51229acbc6515",
+      "output": "1190ae1310b73c7b"
+    },
     "runInspector.links.fromChat": {
       "source": "d292793874a8adef",
       "output": "febaccf66855d965"
@@ -22360,6 +22412,10 @@
       "source": "edb0a2e2f8cf7784",
       "output": "5de7e8c1bb343b01"
     },
+    "runInspector.timeline.turnOffer": {
+      "source": "3472310da39d0c2e",
+      "output": "a53c070e944b380d"
+    },
     "runInspector.timeline.turnProvider": {
       "source": "6d3ae76722b2875b",
       "output": "c9f7d13c088319b5"
@@ -22383,6 +22439,10 @@
     "runInspector.timeline.turnTokens": {
       "source": "8b267162e4764a4f",
       "output": "9c84e2c2c840b8d1"
+    },
+    "runInspector.timeline.turnToolResults": {
+      "source": "06e27227932bd132",
+      "output": "c4f53452979f9505"
     },
     "runInspector.timeline.turnTools": {
       "source": "f215d752ef6e8685",
@@ -49407,8 +49467,8 @@
       "output": "f8fe9985c8fe96a6"
     },
     "features.lauf-inspektor.details.p2": {
-      "source": "19f3fa415c170f7b",
-      "output": "a698dca301a5eee0"
+      "source": "19457b32d44a7271",
+      "output": "cf58325ce3167864"
     },
     "features.lauf-inspektor.details.p3": {
       "source": "f3baf787f2552cc3",
@@ -53770,6 +53830,58 @@
       "source": "7720c2ebdae1891e",
       "output": "0167d7917ab5ff7c"
     },
+    "runInspector.input.domainValue": {
+      "source": "b145252911019a35",
+      "output": "890f105c14f05dea"
+    },
+    "runInspector.input.domainsHeading": {
+      "source": "c5eb1c21f7762780",
+      "output": "094b9d92fc24c881"
+    },
+    "runInspector.input.external": {
+      "source": "eb8b69c130d17d59",
+      "output": "f0910953428bb89e"
+    },
+    "runInspector.input.heading": {
+      "source": "4b5f82dfd02b09c7",
+      "output": "3781ebccd88e4a95"
+    },
+    "runInspector.input.hint": {
+      "source": "b45f3f694c992184",
+      "output": "ade725ddf0a554e6"
+    },
+    "runInspector.input.largestOffer": {
+      "source": "704ab8d8be52cc91",
+      "output": "57cf071da2007040"
+    },
+    "runInspector.input.partValue": {
+      "source": "4a6263e537dcdce2",
+      "output": "d738396c4ef511bd"
+    },
+    "runInspector.input.partialHint": {
+      "source": "7c5a081c8424dd47",
+      "output": "7b361b3d57ef74f2"
+    },
+    "runInspector.input.parts.conversation": {
+      "source": "69c3de31e17ef2ac",
+      "output": "2f2f743c939c0eb3"
+    },
+    "runInspector.input.parts.system": {
+      "source": "92d5f27211ee37d8",
+      "output": "1320a23b3d022cc1"
+    },
+    "runInspector.input.parts.toolResults": {
+      "source": "87b5171564ba0f49",
+      "output": "4f614740bc785096"
+    },
+    "runInspector.input.parts.toolSchemas": {
+      "source": "b9d6d686e53ba9af",
+      "output": "ae896730e36ebaf1"
+    },
+    "runInspector.input.total": {
+      "source": "4dc51229acbc6515",
+      "output": "74d26bcbf07e8daa"
+    },
     "runInspector.links.fromChat": {
       "source": "d292793874a8adef",
       "output": "3d2e865f832ca4bf"
@@ -54234,6 +54346,10 @@
       "source": "edb0a2e2f8cf7784",
       "output": "80d0404cacd101ad"
     },
+    "runInspector.timeline.turnOffer": {
+      "source": "3472310da39d0c2e",
+      "output": "07d31ae058bd9536"
+    },
     "runInspector.timeline.turnProvider": {
       "source": "6d3ae76722b2875b",
       "output": "ccd9542d4b79a85d"
@@ -54257,6 +54373,10 @@
     "runInspector.timeline.turnTokens": {
       "source": "8b267162e4764a4f",
       "output": "5e6e47b65c536c2d"
+    },
+    "runInspector.timeline.turnToolResults": {
+      "source": "06e27227932bd132",
+      "output": "028b71410ac2d6dd"
     },
     "runInspector.timeline.turnTools": {
       "source": "f215d752ef6e8685",
@@ -81281,8 +81401,8 @@
       "output": "b7ef52a87af31197"
     },
     "features.lauf-inspektor.details.p2": {
-      "source": "19f3fa415c170f7b",
-      "output": "51be99db929d75a9"
+      "source": "19457b32d44a7271",
+      "output": "b8352e339f7862bd"
     },
     "features.lauf-inspektor.details.p3": {
       "source": "f3baf787f2552cc3",
@@ -85644,6 +85764,58 @@
       "source": "7720c2ebdae1891e",
       "output": "0d9a033eee5eab9e"
     },
+    "runInspector.input.domainValue": {
+      "source": "b145252911019a35",
+      "output": "eedaa93f8aa06081"
+    },
+    "runInspector.input.domainsHeading": {
+      "source": "c5eb1c21f7762780",
+      "output": "6a96e765c5172787"
+    },
+    "runInspector.input.external": {
+      "source": "eb8b69c130d17d59",
+      "output": "8ba915a33e3243ea"
+    },
+    "runInspector.input.heading": {
+      "source": "4b5f82dfd02b09c7",
+      "output": "fbb3f94cec96f8dd"
+    },
+    "runInspector.input.hint": {
+      "source": "b45f3f694c992184",
+      "output": "1dd9a1344aed5085"
+    },
+    "runInspector.input.largestOffer": {
+      "source": "704ab8d8be52cc91",
+      "output": "80591381cdce16ed"
+    },
+    "runInspector.input.partValue": {
+      "source": "4a6263e537dcdce2",
+      "output": "4c53ca5391e5ca6b"
+    },
+    "runInspector.input.partialHint": {
+      "source": "7c5a081c8424dd47",
+      "output": "2413666fb305ffc5"
+    },
+    "runInspector.input.parts.conversation": {
+      "source": "69c3de31e17ef2ac",
+      "output": "ccca181757536587"
+    },
+    "runInspector.input.parts.system": {
+      "source": "92d5f27211ee37d8",
+      "output": "c7e27eb0b0c28362"
+    },
+    "runInspector.input.parts.toolResults": {
+      "source": "87b5171564ba0f49",
+      "output": "e0f486b1f787eb5c"
+    },
+    "runInspector.input.parts.toolSchemas": {
+      "source": "b9d6d686e53ba9af",
+      "output": "8f825a52a8300e6d"
+    },
+    "runInspector.input.total": {
+      "source": "4dc51229acbc6515",
+      "output": "92880c4b6134120b"
+    },
     "runInspector.links.fromChat": {
       "source": "d292793874a8adef",
       "output": "18ccddeb9a95f6c9"
@@ -86108,6 +86280,10 @@
       "source": "edb0a2e2f8cf7784",
       "output": "6ec23b7da5189d86"
     },
+    "runInspector.timeline.turnOffer": {
+      "source": "3472310da39d0c2e",
+      "output": "911dcabc3228a417"
+    },
     "runInspector.timeline.turnProvider": {
       "source": "6d3ae76722b2875b",
       "output": "60488287cc1eaa38"
@@ -86131,6 +86307,10 @@
     "runInspector.timeline.turnTokens": {
       "source": "8b267162e4764a4f",
       "output": "0eecff956c51688d"
+    },
+    "runInspector.timeline.turnToolResults": {
+      "source": "06e27227932bd132",
+      "output": "e9aafbb812e5b098"
     },
     "runInspector.timeline.turnTools": {
       "source": "f215d752ef6e8685",
@@ -113155,8 +113335,8 @@
       "output": "2773064459d2b293"
     },
     "features.lauf-inspektor.details.p2": {
-      "source": "19f3fa415c170f7b",
-      "output": "cd621e3abcfacbe6"
+      "source": "19457b32d44a7271",
+      "output": "5580a7163e6a1827"
     },
     "features.lauf-inspektor.details.p3": {
       "source": "f3baf787f2552cc3",
@@ -117518,6 +117698,58 @@
       "source": "7720c2ebdae1891e",
       "output": "ff4cad6de989a93d"
     },
+    "runInspector.input.domainValue": {
+      "source": "b145252911019a35",
+      "output": "126eab5b7321e8a4"
+    },
+    "runInspector.input.domainsHeading": {
+      "source": "c5eb1c21f7762780",
+      "output": "2a86d95b403bc422"
+    },
+    "runInspector.input.external": {
+      "source": "eb8b69c130d17d59",
+      "output": "d9f4a72af4ccee45"
+    },
+    "runInspector.input.heading": {
+      "source": "4b5f82dfd02b09c7",
+      "output": "c79c61e69b11bf78"
+    },
+    "runInspector.input.hint": {
+      "source": "b45f3f694c992184",
+      "output": "1e78da47f4547e1a"
+    },
+    "runInspector.input.largestOffer": {
+      "source": "704ab8d8be52cc91",
+      "output": "9dcf07167d3b83b8"
+    },
+    "runInspector.input.partValue": {
+      "source": "4a6263e537dcdce2",
+      "output": "b1af916728af8048"
+    },
+    "runInspector.input.partialHint": {
+      "source": "7c5a081c8424dd47",
+      "output": "ef4465fd41e9222b"
+    },
+    "runInspector.input.parts.conversation": {
+      "source": "69c3de31e17ef2ac",
+      "output": "24485aa94988a0c6"
+    },
+    "runInspector.input.parts.system": {
+      "source": "92d5f27211ee37d8",
+      "output": "a99ba69ec48238c7"
+    },
+    "runInspector.input.parts.toolResults": {
+      "source": "87b5171564ba0f49",
+      "output": "4cae1d81a6cdf85c"
+    },
+    "runInspector.input.parts.toolSchemas": {
+      "source": "b9d6d686e53ba9af",
+      "output": "a6bf07a520189e4d"
+    },
+    "runInspector.input.total": {
+      "source": "4dc51229acbc6515",
+      "output": "04b07cf9c7356a62"
+    },
     "runInspector.links.fromChat": {
       "source": "d292793874a8adef",
       "output": "4ae4cd5147e82d8c"
@@ -117982,6 +118214,10 @@
       "source": "edb0a2e2f8cf7784",
       "output": "9e66d99beea32ff9"
     },
+    "runInspector.timeline.turnOffer": {
+      "source": "3472310da39d0c2e",
+      "output": "42f99062198a2809"
+    },
     "runInspector.timeline.turnProvider": {
       "source": "6d3ae76722b2875b",
       "output": "df2eef9056cbcb2c"
@@ -118005,6 +118241,10 @@
     "runInspector.timeline.turnTokens": {
       "source": "8b267162e4764a4f",
       "output": "da22123a040aea4b"
+    },
+    "runInspector.timeline.turnToolResults": {
+      "source": "06e27227932bd132",
+      "output": "9670f676449b9752"
     },
     "runInspector.timeline.turnTools": {
       "source": "f215d752ef6e8685",
@@ -145029,8 +145269,8 @@
       "output": "4e1bf8a2f805d542"
     },
     "features.lauf-inspektor.details.p2": {
-      "source": "19f3fa415c170f7b",
-      "output": "7ab27210fc2ef1cd"
+      "source": "19457b32d44a7271",
+      "output": "f1cd34804a3d3881"
     },
     "features.lauf-inspektor.details.p3": {
       "source": "f3baf787f2552cc3",
@@ -149392,6 +149632,58 @@
       "source": "7720c2ebdae1891e",
       "output": "6d4ff009533255ce"
     },
+    "runInspector.input.domainValue": {
+      "source": "b145252911019a35",
+      "output": "7b53f04e8c604256"
+    },
+    "runInspector.input.domainsHeading": {
+      "source": "c5eb1c21f7762780",
+      "output": "8b8a1c7e81dc0030"
+    },
+    "runInspector.input.external": {
+      "source": "eb8b69c130d17d59",
+      "output": "fa00d78ed87544ea"
+    },
+    "runInspector.input.heading": {
+      "source": "4b5f82dfd02b09c7",
+      "output": "13658a02aa768538"
+    },
+    "runInspector.input.hint": {
+      "source": "b45f3f694c992184",
+      "output": "48f9376d2d78cc91"
+    },
+    "runInspector.input.largestOffer": {
+      "source": "704ab8d8be52cc91",
+      "output": "5e32a7d8e3b0f2c1"
+    },
+    "runInspector.input.partValue": {
+      "source": "4a6263e537dcdce2",
+      "output": "88ffcf4d40f276d6"
+    },
+    "runInspector.input.partialHint": {
+      "source": "7c5a081c8424dd47",
+      "output": "b89a55ece34ba615"
+    },
+    "runInspector.input.parts.conversation": {
+      "source": "69c3de31e17ef2ac",
+      "output": "cc76089890949430"
+    },
+    "runInspector.input.parts.system": {
+      "source": "92d5f27211ee37d8",
+      "output": "02f21778f2349783"
+    },
+    "runInspector.input.parts.toolResults": {
+      "source": "87b5171564ba0f49",
+      "output": "aa679f847cf651a7"
+    },
+    "runInspector.input.parts.toolSchemas": {
+      "source": "b9d6d686e53ba9af",
+      "output": "ba2ba0000d187ed1"
+    },
+    "runInspector.input.total": {
+      "source": "4dc51229acbc6515",
+      "output": "29f5530812b2795f"
+    },
     "runInspector.links.fromChat": {
       "source": "d292793874a8adef",
       "output": "3081c1af2ee475aa"
@@ -149856,6 +150148,10 @@
       "source": "edb0a2e2f8cf7784",
       "output": "7fbcf51588a14f71"
     },
+    "runInspector.timeline.turnOffer": {
+      "source": "3472310da39d0c2e",
+      "output": "c095e63d75cbb08b"
+    },
     "runInspector.timeline.turnProvider": {
       "source": "6d3ae76722b2875b",
       "output": "4f1f4ea24a52afd0"
@@ -149879,6 +150175,10 @@
     "runInspector.timeline.turnTokens": {
       "source": "8b267162e4764a4f",
       "output": "45ddd6d004ac0fb8"
+    },
+    "runInspector.timeline.turnToolResults": {
+      "source": "06e27227932bd132",
+      "output": "2e44b0e345dec923"
     },
     "runInspector.timeline.turnTools": {
       "source": "f215d752ef6e8685",
@@ -176903,8 +177203,8 @@
       "output": "0207a12e5e8ec617"
     },
     "features.lauf-inspektor.details.p2": {
-      "source": "19f3fa415c170f7b",
-      "output": "a2b5f8a0f88e2a30"
+      "source": "19457b32d44a7271",
+      "output": "d351f93a57e57720"
     },
     "features.lauf-inspektor.details.p3": {
       "source": "f3baf787f2552cc3",
@@ -181266,6 +181566,58 @@
       "source": "7720c2ebdae1891e",
       "output": "134e7a6264a00956"
     },
+    "runInspector.input.domainValue": {
+      "source": "b145252911019a35",
+      "output": "f2c85e3080868738"
+    },
+    "runInspector.input.domainsHeading": {
+      "source": "c5eb1c21f7762780",
+      "output": "d8a017ddafb3a7de"
+    },
+    "runInspector.input.external": {
+      "source": "eb8b69c130d17d59",
+      "output": "65d8615a536e483d"
+    },
+    "runInspector.input.heading": {
+      "source": "4b5f82dfd02b09c7",
+      "output": "b41f947140dee038"
+    },
+    "runInspector.input.hint": {
+      "source": "b45f3f694c992184",
+      "output": "157cb057bd10ef2c"
+    },
+    "runInspector.input.largestOffer": {
+      "source": "704ab8d8be52cc91",
+      "output": "a2a8a60dd4698f92"
+    },
+    "runInspector.input.partValue": {
+      "source": "4a6263e537dcdce2",
+      "output": "e6bb37e93546aff1"
+    },
+    "runInspector.input.partialHint": {
+      "source": "7c5a081c8424dd47",
+      "output": "51d248277d3beee0"
+    },
+    "runInspector.input.parts.conversation": {
+      "source": "69c3de31e17ef2ac",
+      "output": "347aa97203a7fbd0"
+    },
+    "runInspector.input.parts.system": {
+      "source": "92d5f27211ee37d8",
+      "output": "bec9ab1c7a6bff3f"
+    },
+    "runInspector.input.parts.toolResults": {
+      "source": "87b5171564ba0f49",
+      "output": "441187853cb542f1"
+    },
+    "runInspector.input.parts.toolSchemas": {
+      "source": "b9d6d686e53ba9af",
+      "output": "f83cd006c460f8ea"
+    },
+    "runInspector.input.total": {
+      "source": "4dc51229acbc6515",
+      "output": "188a1260a451e68e"
+    },
     "runInspector.links.fromChat": {
       "source": "d292793874a8adef",
       "output": "aae7a48c28d35dca"
@@ -181730,6 +182082,10 @@
       "source": "edb0a2e2f8cf7784",
       "output": "9710f6140033c3ea"
     },
+    "runInspector.timeline.turnOffer": {
+      "source": "3472310da39d0c2e",
+      "output": "8024271be2880b0b"
+    },
     "runInspector.timeline.turnProvider": {
       "source": "6d3ae76722b2875b",
       "output": "bb87788aff6b0503"
@@ -181753,6 +182109,10 @@
     "runInspector.timeline.turnTokens": {
       "source": "8b267162e4764a4f",
       "output": "a87e81ea70417d6b"
+    },
+    "runInspector.timeline.turnToolResults": {
+      "source": "06e27227932bd132",
+      "output": "8d0fd1c33020ed83"
     },
     "runInspector.timeline.turnTools": {
       "source": "f215d752ef6e8685",
@@ -208777,8 +209137,8 @@
       "output": "d644d0d14f961c8b"
     },
     "features.lauf-inspektor.details.p2": {
-      "source": "19f3fa415c170f7b",
-      "output": "901c5d1834848a58"
+      "source": "19457b32d44a7271",
+      "output": "b6407107c3555046"
     },
     "features.lauf-inspektor.details.p3": {
       "source": "f3baf787f2552cc3",
@@ -213140,6 +213500,58 @@
       "source": "7720c2ebdae1891e",
       "output": "30bae55eb32ef560"
     },
+    "runInspector.input.domainValue": {
+      "source": "b145252911019a35",
+      "output": "7d74c4767546012b"
+    },
+    "runInspector.input.domainsHeading": {
+      "source": "c5eb1c21f7762780",
+      "output": "9473d9608f883cb6"
+    },
+    "runInspector.input.external": {
+      "source": "eb8b69c130d17d59",
+      "output": "f0910953428bb89e"
+    },
+    "runInspector.input.heading": {
+      "source": "4b5f82dfd02b09c7",
+      "output": "afb22d781206454f"
+    },
+    "runInspector.input.hint": {
+      "source": "b45f3f694c992184",
+      "output": "565c752c15e874e7"
+    },
+    "runInspector.input.largestOffer": {
+      "source": "704ab8d8be52cc91",
+      "output": "c87895f35db44ae2"
+    },
+    "runInspector.input.partValue": {
+      "source": "4a6263e537dcdce2",
+      "output": "d738396c4ef511bd"
+    },
+    "runInspector.input.partialHint": {
+      "source": "7c5a081c8424dd47",
+      "output": "3a2f242454a1fa03"
+    },
+    "runInspector.input.parts.conversation": {
+      "source": "69c3de31e17ef2ac",
+      "output": "2377f109281b90c5"
+    },
+    "runInspector.input.parts.system": {
+      "source": "92d5f27211ee37d8",
+      "output": "b84717f27f5a5903"
+    },
+    "runInspector.input.parts.toolResults": {
+      "source": "87b5171564ba0f49",
+      "output": "032b8db7c44d04d4"
+    },
+    "runInspector.input.parts.toolSchemas": {
+      "source": "b9d6d686e53ba9af",
+      "output": "4c86f4dbc38c0770"
+    },
+    "runInspector.input.total": {
+      "source": "4dc51229acbc6515",
+      "output": "5cf52a5702cd74a5"
+    },
     "runInspector.links.fromChat": {
       "source": "d292793874a8adef",
       "output": "a3aa5ceac630bca5"
@@ -213604,6 +214016,10 @@
       "source": "edb0a2e2f8cf7784",
       "output": "ac8644326b865ac2"
     },
+    "runInspector.timeline.turnOffer": {
+      "source": "3472310da39d0c2e",
+      "output": "73644c35b997c815"
+    },
     "runInspector.timeline.turnProvider": {
       "source": "6d3ae76722b2875b",
       "output": "8638238d65476f3b"
@@ -213627,6 +214043,10 @@
     "runInspector.timeline.turnTokens": {
       "source": "8b267162e4764a4f",
       "output": "fc72d8c88fc2cae0"
+    },
+    "runInspector.timeline.turnToolResults": {
+      "source": "06e27227932bd132",
+      "output": "f31dee5e2302ba0a"
     },
     "runInspector.timeline.turnTools": {
       "source": "f215d752ef6e8685",

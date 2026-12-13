@@ -35,6 +35,23 @@
     "costEstimated": "{cost} (estimated from price list)",
     "unknown": "unknown"
   },
+  "input": {
+    "heading": "Where the input went",
+    "total": "{chars} characters across all turns",
+    "hint": "Each model turn sends everything before it again. This is the sum over {turns, plural, one {# turn} other {# turns}}, measured in characters. Caching makes it cheaper, not smaller.",
+    "partialHint": "Measured in {turns} of {of} turns; the rest were recorded before this measurement. Each turn sends everything before it again; caching makes that cheaper, not smaller.",
+    "partValue": "{chars} characters · {share}%",
+    "parts": {
+      "toolSchemas": "Tool descriptions",
+      "toolResults": "Tool results",
+      "system": "System prompt and instructions",
+      "conversation": "Conversation"
+    },
+    "largestOffer": "largest offer: {tools, plural, one {# tool} other {# tools}}, {chars} characters per turn",
+    "domainsHeading": "Tool descriptions by domain",
+    "domainValue": "{share}% · {tools, plural, one {# tool} other {# tools}}",
+    "external": "External MCP servers"
+  },
   "context": {
     "heading": "Context before the first turn",
     "total": "{chars} characters, approx. {tokens} tokens",
@@ -103,6 +120,8 @@
     "turnFirstToken": "first token after {duration}",
     "turnSpeed": "{tokens} tokens per second",
     "turnTools": "{count, plural, one {requests # tool} other {requests # tools}}",
+    "turnOffer": "{tools, plural, one {# tool} other {# tools}} offered ({chars} characters)",
+    "turnToolResults": "{chars} characters of tool results in history",
     "turnReasoned": "thought",
     "turnFailed": "Error {code}",
     "toolCall": "{tool}",

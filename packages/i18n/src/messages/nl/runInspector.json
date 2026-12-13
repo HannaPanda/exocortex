@@ -35,6 +35,23 @@
     "costEstimated": "{cost} (geschat op basis van prijslijst)",
     "unknown": "onbekend"
   },
+  "input": {
+    "heading": "Waar de invoer naartoe ging",
+    "total": "{chars} tekens over alle rondes",
+    "hint": "Elke modelronde stuurt alles van daarvoor opnieuw mee. Dit is het totaal over {turns, plural, one {# ronde} other {# rondes}}, gemeten in tekens. De cache maakt het goedkoper, niet kleiner.",
+    "partialHint": "Gemeten in {turns} van de {of} rondes; de overige zijn vóór deze meting vastgelegd. Elke ronde stuurt alles van daarvoor opnieuw mee, de cache maakt dat goedkoper, niet kleiner.",
+    "partValue": "{chars} tekens · {share} %",
+    "parts": {
+      "toolSchemas": "Toolbeschrijvingen",
+      "toolResults": "Toolresultaten",
+      "system": "Systeemprompt en instructies",
+      "conversation": "Gesprek"
+    },
+    "largestOffer": "grootste aanbod: {tools, plural, one {# tool} other {# tools}}, {chars} tekens per ronde",
+    "domainsHeading": "Toolbeschrijvingen per domein",
+    "domainValue": "{share} % · {tools, plural, one {# tool} other {# tools}}",
+    "external": "Externe MCP-servers"
+  },
   "context": {
     "heading": "Context vóór de eerste ronde",
     "total": "{chars} tekens, ongeveer {tokens} tokens",
@@ -103,6 +120,8 @@
     "turnFirstToken": "eerste token na {duration}",
     "turnSpeed": "{tokens} tokens per seconde",
     "turnTools": "{count, plural, one {vraagt # tool aan} other {vraagt # tools aan}}",
+    "turnOffer": "{tools, plural, one {# tool} other {# tools}} aangeboden ({chars} tekens)",
+    "turnToolResults": "{chars} tekens aan toolresultaten in geschiedenis",
     "turnReasoned": "heeft nagedacht",
     "turnFailed": "Fout {code}",
     "toolCall": "{tool}",

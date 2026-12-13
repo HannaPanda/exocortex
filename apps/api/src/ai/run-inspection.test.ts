@@ -235,6 +235,45 @@ describe('the run inspection (issue #145)', () => {
     expect(unknown.summary.reasoningTokens).toBeNull();
   });
 
+  it('says where the input went over every turn that recorded it (issue #393)', () => {
+    expect(inspection.summary.inputComposition).toBeNull();
+    const prompt = (toolSchemaChars: number, external: number) => ({
+      systemChars: 1000,
+      conversationChars: 200,
+      toolResultChars: 300,
+      toolSchemaChars,
+      toolsOffered: external === 0 ? 10 : 74,
+      toolSchemaDomains: [
+        ...(external === 0 ? [] : [{ domain: 'external', tools: 64, chars: external }]),
+        { domain: 'core', tools: 10, chars: toolSchemaChars - external },
+      ],
+    });
+    const measured = buildRunInspection({
+      run,
+      row,
+      events: [
+        withFacts(turnRow(1, 2, 'DeepInfra'), { prompt: prompt(5000, 0) }),
+        withFacts(turnRow(2, 4, 'DeepInfra'), { prompt: prompt(90_000, 85_000) }),
+        turnRow(3, 6, 'DeepInfra'),
+      ],
+      relations: { attention: [], changesets: [], checkpoints: [], resumedFrom: [] },
+      titles: { documents: new Map(), savedQueries: new Map() },
+    });
+    expect(measured.summary.inputComposition).toEqual({
+      turns: 2,
+      systemChars: 2000,
+      conversationChars: 400,
+      toolResultChars: 600,
+      toolSchemaChars: 95_000,
+      toolSchemaDomains: [
+        { domain: 'external', tools: 64, chars: 85_000 },
+        { domain: 'core', tools: 10, chars: 10_000 },
+      ],
+      maxToolsOffered: 74,
+      maxToolSchemaChars: 90_000,
+    });
+  });
+
   it('names only the pages the reader may see', () => {
     const sources = inspection.context?.sections.flatMap((section) => section.sources) ?? [];
     expect(sources.map((entry) => entry.title)).toEqual(['Offene Seite', null]);

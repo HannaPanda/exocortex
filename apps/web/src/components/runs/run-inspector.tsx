@@ -23,7 +23,7 @@ import { useAiRunInspection } from '@/lib/api/ai-queries';
 import { RunAttention } from '../attention/run-attention';
 import { EvalFromRunButton } from '../evals/eval-from-run';
 
-import { ContextComposition, ToolResults } from './run-inspector-context';
+import { ContextComposition, InputComposition, ToolResults } from './run-inspector-context';
 import { type RunFormat, useRunFormat } from './run-inspector-format';
 import { RunProvenance } from './run-inspector-provenance';
 import { RunTimeline } from './run-inspector-timeline';
@@ -246,6 +246,7 @@ function InspectionView({ inspection }: { inspection: AiRunInspection }) {
 
       <RunAttention runId={run.id} />
       <Summary inspection={inspection} format={format} />
+      <InputComposition inspection={inspection} format={format} />
       <ContextComposition inspection={inspection} format={format} />
       <ToolResults inspection={inspection} format={format} />
       <RunProvenance inspection={inspection} format={format} />

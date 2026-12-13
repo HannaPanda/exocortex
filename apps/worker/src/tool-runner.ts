@@ -41,6 +41,7 @@ import {
   runExternalToolCall,
 } from './external-tool-call';
 import { createToolGate, WEB_FETCH_TOOL } from './tool-gate';
+import { schemaByDomain, type ToolSchemaPart } from './tool-schema-parts';
 import { describeToolImages, type ToolImageDescriber } from './tool-images';
 import {
   repeatHint,
@@ -101,6 +102,11 @@ export interface ToolContext {
   schemaChars: number;
   /** The domains behind that number, including any `exo_toolbox` opened. */
   domains: ToolDomain[];
+  /**
+   * The same characters split by domain (issue #393), each measured on its
+   * own; `external` is every external tool together. Largest first.
+   */
+  byDomain: ToolSchemaPart[];
   /**
    * What `exo_toolbox` could still open for this run: not offered, not
    * `external`, and allowed by the agent profile (issue #206).
@@ -616,6 +622,7 @@ function offerContext(offer: ToolOffer): ToolContext {
       toolSchemaChars(tools) + (external.length === 0 ? 0 : JSON.stringify(external).length),
     domains: offer.domains(),
     closedDomains: offer.closed(),
+    byDomain: schemaByDomain(tools, external),
   };
 }
 

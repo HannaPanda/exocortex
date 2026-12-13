@@ -77,6 +77,19 @@ function turnLine(entry: Entry<'turn'>, t: Translate, format: RunFormat): EntryL
       ...(entry.costMicroUsd === null ? [] : [format.money(entry.costMicroUsd)]),
       ...(entry.reasoned ? [t('turnReasoned')] : []),
       ...(entry.toolCalls === 0 ? [] : [t('turnTools', { count: entry.toolCalls })]),
+      // What this request carried (issue #393): the offer and what tool
+      // answers had piled up by then, both sent again with every turn.
+      ...(entry.prompt === undefined || entry.prompt.toolsOffered === 0
+        ? []
+        : [
+            t('turnOffer', {
+              tools: entry.prompt.toolsOffered,
+              chars: format.count(entry.prompt.toolSchemaChars),
+            }),
+          ]),
+      ...(entry.prompt === undefined || entry.prompt.toolResultChars === 0
+        ? []
+        : [t('turnToolResults', { chars: format.count(entry.prompt.toolResultChars) })]),
       ...(entry.failureCode === null ? [] : [t('turnFailed', { code: entry.failureCode })]),
     ],
     tone: entry.failureCode === null ? 'default' : 'problem',

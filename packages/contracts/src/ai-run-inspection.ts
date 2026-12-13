@@ -121,6 +121,38 @@ export const aiRunCompactionEventDataSchema = z.object({
   trigger: z.enum(['prepare', 'route']),
 });
 
+/**
+ * The tool descriptions one turn carried, split by the part of the catalogue
+ * they belong to (issue #393). `external` is every approved tool of the
+ * workspace's MCP servers together. Each part is measured on its own, so the
+ * parts add up to the turn's `toolSchemaChars` give or take the separators.
+ */
+export const aiRunTurnSchemaDomainSchema = z.object({
+  domain: toolDomainSchema,
+  tools: count,
+  chars: count,
+});
+
+/**
+ * What one turn's request was made of, in characters (issue #393): the part
+ * that every later turn sends again. Facts only, measured from the messages
+ * that went out, never their text (ADR-073). The provider's token figures
+ * beside it say what the request cost; these say where it came from.
+ */
+export const aiRunTurnPromptSchema = z.object({
+  /** The system prompt with its notes, and a compaction's summary. */
+  systemChars: count,
+  /** What the person wrote and what the model answered, its tool-call arguments included. */
+  conversationChars: count,
+  /** Tool answers so far, as the model was handed them. */
+  toolResultChars: count,
+  /** The serialized tool list of this turn. */
+  toolSchemaChars: count,
+  toolsOffered: count,
+  toolSchemaDomains: z.array(aiRunTurnSchemaDomainSchema),
+});
+export type AiRunTurnPrompt = z.infer<typeof aiRunTurnPromptSchema>;
+
 export const aiRunTurnEventDataSchema = z.object({
   index: z.number().int().positive(),
   /** The model that answered, which differs from the run's for an alias. */
@@ -155,6 +187,8 @@ export const aiRunTurnEventDataSchema = z.object({
   reasoned: z.boolean(),
   outputChars: count,
   failureCode: z.string().nullable(),
+  /** What the request was made of (issue #393); absent on turns recorded before it was kept. */
+  prompt: aiRunTurnPromptSchema.optional(),
 });
 
 export const AI_RUN_TOOL_CALL_STATUSES = [
@@ -475,6 +509,26 @@ export const aiRunInspectionSchema = z.object({
     providerCostMicroUsd: count.nullable(),
     /** Cost from the price list, only where the provider reported none. */
     estimatedCostMicroUsd: count.nullable(),
+    /**
+     * Where the input went, summed over every turn that recorded it (issue
+     * #393): each turn sends the whole prompt again, so a part that is small
+     * once can be most of the run. Null when no turn recorded it.
+     */
+    inputComposition: z
+      .object({
+        /** Turns that recorded what they sent; fewer than `turns` on a run from before. */
+        turns: count,
+        systemChars: count,
+        conversationChars: count,
+        toolResultChars: count,
+        toolSchemaChars: count,
+        /** The tool descriptions by part of the catalogue, largest first. */
+        toolSchemaDomains: z.array(aiRunTurnSchemaDomainSchema),
+        /** Tools the largest turn was offered, and how many characters that turn's list weighed. */
+        maxToolsOffered: count,
+        maxToolSchemaChars: count,
+      })
+      .nullable(),
   }),
   /** What the prompt was built from before the first turn; null when it was not recorded. */
   context: z

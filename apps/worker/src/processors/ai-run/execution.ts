@@ -38,7 +38,7 @@ import {
 import { RunProvenance } from './provenance';
 import { explainProviderRefusal, noEligibleProviderFailure, OwnKeyPayer } from './provider-refusal';
 import { reasoningPublisher, ReasoningRelay } from './reasoning-relay';
-import { toolCallEvent, turnEvent } from './run-events';
+import { toolCallEvent, turnEvent, turnPrompt } from './run-events';
 import { abortFailure, type AbortReason, budgetFailure, runTimeoutFailure } from './run-failures';
 import { REASONING_LEVEL_TO_LOWER, toolCallSubject, toolCallTarget, toWireToolCalls } from './wire';
 
@@ -347,6 +347,9 @@ class RunExecution {
     return withSpan(
       'ai.turn',
       async (span) => {
+        // Measured before the request goes out: a tool call the turn makes
+        // can open a domain, and what this turn paid for is what it was sent.
+        const prompt = turnPrompt(this.providerMessages, this.input.runner?.toolContext() ?? null);
         const turn = await this.streamOneTurn(this.providerMessages);
         await recordMeasuredInput(this.input, turn.usage);
         this.input.timeline.record(
@@ -356,6 +359,7 @@ class RunExecution {
             runModel: run.model,
             eligibleProviders: this.eligibleProviders,
             reasoned: this.turnSawReasoning,
+            prompt,
           }),
           { at, durationMs: performance.now() - started },
         );

@@ -4,7 +4,7 @@ import { type AiRunInspection } from '@exocortex/contracts';
 
 import { type ExocortexApiClient } from '../client.js';
 
-import { aiRunInspectTool, describeTokens } from './ai-run-inspection.js';
+import { aiRunInspectTool, describeInputComposition, describeTokens } from './ai-run-inspection.js';
 
 const inspection: AiRunInspection = {
   run: {
@@ -56,6 +56,7 @@ const inspection: AiRunInspection = {
     reasoningTokens: 240,
     providerCostMicroUsd: 83_000,
     estimatedCostMicroUsd: null,
+    inputComposition: null,
   },
   context: {
     chars: 1000,
@@ -127,6 +128,29 @@ describe('aiRunInspectTool (issue #145)', () => {
       '+3.0 s exo_web_fetch succeeded, 5000 Zeichen, Fremdinhalt (web) (0.8 s)',
     );
     expect(result.text).toContain('Korrelations-ID: corr-1');
+  });
+
+  it('says where the input went over all turns, and nothing for a run that did not record it (issue #393)', () => {
+    expect(describeInputComposition(null, 3)).toBeNull();
+    const text = describeInputComposition(
+      {
+        turns: 2,
+        systemChars: 2000,
+        conversationChars: 1000,
+        toolResultChars: 2000,
+        toolSchemaChars: 15_000,
+        toolSchemaDomains: [
+          { domain: 'external', tools: 64, chars: 12_000 },
+          { domain: 'core', tools: 15, chars: 3000 },
+        ],
+        maxToolsOffered: 79,
+        maxToolSchemaChars: 7500,
+      },
+      2,
+    );
+    expect(text).toContain('Eingabe über 2 von 2 Modellrunden: 20000 Zeichen');
+    expect(text).toContain('- Werkzeugbeschreibungen: 15000 Zeichen (75 %)');
+    expect(text).toContain('external 80 % (64 Werkzeuge), core 20 % (15 Werkzeuge)');
   });
 
   it('says the thinking inside the output and leaves an unreported figure unknown (issue #392)', async () => {
