@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
   describeToolLoop,
+  FEATURE_LOOKUP_HINT_AT,
+  featureLookupHint,
   repeatHint,
   SEARCH_STREAK_HINT_AT,
   searchStreakHint,
@@ -27,7 +29,7 @@ describe('ToolCallLedger', () => {
     book(ledger, 'exo_page_read', '{"documentId":"a"}', 'Eine Seite');
     const third = book(ledger, 'exo_search', '{"q":"Tumorambulanz"}', 'Ein Treffer');
 
-    expect(third).toEqual({ call: 3, repeatOf: 1, sameWrites: 0, searches: 0 });
+    expect(third).toEqual({ call: 3, repeatOf: 1, sameWrites: 0, searches: 0, featureLookups: 0 });
   });
 
   it('lets the same question through once its answer has changed', () => {
@@ -145,6 +147,28 @@ describe('search streak (#216)', () => {
     expect(hint).toContain('nicht gefunden');
     expect(hint).toContain('höchstens einmal nach');
     expect(hint).toContain('konkreten neuen Anhaltspunkt');
+  });
+});
+
+describe('feature list lookups (#393)', () => {
+  it('counts every call of the feature list, repeats included, and nothing else', () => {
+    const ledger = new ToolCallLedger();
+    const counts = [
+      book(ledger, 'exo_features', '{}', 'Übersicht'),
+      book(ledger, 'exo_search', '{"q":"Auswahl"}', 'Treffer'),
+      book(ledger, 'exo_features', '{"query":"Auswahl"}', 'Auswahl'),
+      book(ledger, 'exo_features', '{"query":"Auswahl"}', 'Auswahl'),
+    ].map((verdict) => verdict.featureLookups);
+
+    expect(counts).toEqual([1, 0, 2, FEATURE_LOOKUP_HINT_AT]);
+  });
+
+  it('names the tool definitions as where the answer stands', () => {
+    const hint = featureLookupHint({ lookups: 3 });
+
+    expect(hint).toContain('3. Abfrage der Funktionsliste');
+    expect(hint).toContain('Werkzeugdefinitionen');
+    expect(hint).toContain('exo_toolbox');
   });
 });
 

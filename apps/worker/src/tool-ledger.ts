@@ -31,6 +31,11 @@ export interface LedgerVerdict {
    * made, this one included. 0 for every other call.
    */
   searches: number;
+  /**
+   * For a call of {@link FEATURES_TOOL}: how many times this run has asked
+   * it, this call included, repeats too. 0 for every other tool.
+   */
+  featureLookups: number;
 }
 
 /**
@@ -68,6 +73,19 @@ export const SEARCH_TOOLS: ReadonlySet<string> = new Set([
  */
 export const SEARCH_STREAK_HINT_AT = 4;
 
+/** The feature registry's tool (issue #393): a list for people, not the tools' own contract. */
+export const FEATURES_TOOL = 'exo_features';
+
+/**
+ * The call of {@link FEATURES_TOOL} from which a run is told where the answer
+ * to a question about tools stands (issue #393). The two runs that named this
+ * asked it eight and fourteen times in new words, single nouns mostly, while
+ * the answer was in the database tools' own descriptions, which the run had
+ * been offered since its second turn. Third, because one call for the
+ * overview and one narrower one are a reasonable way in.
+ */
+export const FEATURE_LOOKUP_HINT_AT = 3;
+
 interface AnsweredCall {
   call: number;
   hash: string;
@@ -103,6 +121,7 @@ export class ToolCallLedger {
   private readonly counters = new Map<string, Counter>();
   private callCount = 0;
   private searchCount = 0;
+  private featureCount = 0;
 
   /**
    * Books one finished call and says whether its answer is one the run has.
@@ -129,29 +148,32 @@ export class ToolCallLedger {
     const counter = this.counterFor(input.name);
     counter.calls += 1;
 
+    const featureLookups = input.name === FEATURES_TOOL ? ++this.featureCount : 0;
+    const quiet = { sameWrites: 0, searches: 0, featureLookups };
+
     const key = `${input.name}\u0000${argumentKey(input.argumentsJson)}`;
     const hash = createHash('sha256').update(input.resultText).digest('hex');
 
     if (!input.comparable) {
-      if (input.write !== true) return { call, repeatOf: null, sameWrites: 0, searches: 0 };
+      if (input.write !== true) return { call, repeatOf: null, ...quiet };
       const before = this.writes.get(key);
       const times = before !== undefined && before.hash === hash ? before.times + 1 : 1;
       this.writes.set(key, { hash, times });
       if (times >= WRITE_REPEAT_HINT_AT) counter.repeats += 1;
-      return { call, repeatOf: null, sameWrites: times, searches: 0 };
+      return { call, repeatOf: null, ...quiet, sameWrites: times };
     }
 
     const earlier = this.answered.get(key);
     if (earlier !== undefined && earlier.hash === hash) {
       counter.repeats += 1;
-      return { call, repeatOf: earlier.call, sameWrites: 0, searches: 0 };
+      return { call, repeatOf: earlier.call, ...quiet };
     }
 
     this.answered.set(key, { call, hash });
     counter.chars += input.resultText.length;
-    if (!SEARCH_TOOLS.has(input.name)) return { call, repeatOf: null, sameWrites: 0, searches: 0 };
+    if (!SEARCH_TOOLS.has(input.name)) return { call, repeatOf: null, ...quiet };
     this.searchCount += 1;
-    return { call, repeatOf: null, sameWrites: 0, searches: this.searchCount };
+    return { call, repeatOf: null, ...quiet, searches: this.searchCount };
   }
 
   /** The most-used tools first, so the diagnosis leads with what the run spent itself on. */
@@ -260,6 +282,60 @@ export function searchStreakHint(input: { searches: number }): string {
       'wenn ein Treffer dir einen konkreten neuen Anhaltspunkt gegeben hat (einen Titel, eine ' +
       'Kennung), und lies dann genau den.',
   ].join('\n');
+}
+
+/**
+ * What a call of {@link FEATURES_TOOL} is told on top of its answer from the
+ * {@link FEATURE_LOOKUP_HINT_AT}th call on (issue #393). Appended, never
+ * instead, and nothing is refused: the list may still be what the person
+ * asked about.
+ */
+export function featureLookupHint(input: { lookups: number }): string {
+  return [
+    `Hinweis: Das war die ${String(input.lookups)}. Abfrage der Funktionsliste in diesem Lauf. ` +
+      'Sie beschreibt die Installation für Menschen; ob und wie ein Werkzeug etwas kann, steht ' +
+      'maßgeblich in seiner Beschreibung und seinem Eingabeschema in deinen ' +
+      'Werkzeugdefinitionen. Fehlt dir der Bereich, schalte ihn mit exo_toolbox frei und lies dort.',
+    'Frag die Funktionsliste nicht mit weiteren Wörtern. Antworte mit dem, was die ' +
+      'Werkzeugbeschreibungen sagen, und nenne, was davon unsicher bleibt.',
+  ].join('\n');
+}
+
+/**
+ * The hint a finished call carries on top of its answer, if any, and the log
+ * line that says so: a write repeated (ADR-059, issue #217), the feature list
+ * asked again (issue #393), a search streak (issue #216). One at most, in that
+ * order. `repeated` marks the call as a repeat on the timeline.
+ */
+export function appendedHint(
+  verdict: LedgerVerdict,
+  name: string,
+): { hint: string; log: string; facts: Record<string, number>; repeated: boolean } | null {
+  if (verdict.sameWrites >= WRITE_REPEAT_HINT_AT) {
+    return {
+      hint: writeRepeatHint({ name, times: verdict.sameWrites }),
+      log: 'Told a run that repeats the same write',
+      facts: { times: verdict.sameWrites },
+      repeated: true,
+    };
+  }
+  if (verdict.featureLookups >= FEATURE_LOOKUP_HINT_AT && verdict.repeatOf === null) {
+    return {
+      hint: featureLookupHint({ lookups: verdict.featureLookups }),
+      log: 'Told a run that keeps asking the feature list where tool answers stand',
+      facts: { lookups: verdict.featureLookups },
+      repeated: false,
+    };
+  }
+  if (verdict.searches >= SEARCH_STREAK_HINT_AT) {
+    return {
+      hint: searchStreakHint({ searches: verdict.searches }),
+      log: 'Told a run that keeps searching to answer with what it has',
+      facts: { searches: verdict.searches },
+      repeated: false,
+    };
+  }
+  return null;
 }
 
 /**

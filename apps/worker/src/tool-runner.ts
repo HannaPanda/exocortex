@@ -42,15 +42,7 @@ import {
 } from './external-tool-call';
 import { createToolGate, WEB_FETCH_TOOL } from './tool-gate';
 import { describeToolImages, type ToolImageDescriber } from './tool-images';
-import {
-  repeatHint,
-  SEARCH_STREAK_HINT_AT,
-  searchStreakHint,
-  ToolCallLedger,
-  type ToolCallTally,
-  WRITE_REPEAT_HINT_AT,
-  writeRepeatHint,
-} from './tool-ledger';
+import { appendedHint, repeatHint, ToolCallLedger, type ToolCallTally } from './tool-ledger';
 import { schemaByDomain, type ToolSchemaPart } from './tool-schema-parts';
 import { type AncestorChain } from './tool-scope';
 
@@ -452,27 +444,13 @@ function bookCall(
     comparable: !mutating && !result.isError && !result.refused,
     write: mutating && !result.isError && !result.refused,
   });
-  if (verdict.sameWrites >= WRITE_REPEAT_HINT_AT) {
-    logger.info('Told a run that repeats the same write', {
-      tool: name,
-      call: verdict.call,
-      times: verdict.sameWrites,
-    });
+  const appended = appendedHint(verdict, name);
+  if (appended !== null) {
+    logger.info(appended.log, { tool: name, call: verdict.call, ...appended.facts });
     return {
       ...result,
-      text: `${result.text}\n\n${writeRepeatHint({ name, times: verdict.sameWrites })}`,
-      repeated: true,
-    };
-  }
-  if (verdict.searches >= SEARCH_STREAK_HINT_AT) {
-    logger.info('Told a run that keeps searching to answer with what it has', {
-      tool: name,
-      call: verdict.call,
-      searches: verdict.searches,
-    });
-    return {
-      ...result,
-      text: `${result.text}\n\n${searchStreakHint({ searches: verdict.searches })}`,
+      text: `${result.text}\n\n${appended.hint}`,
+      ...(appended.repeated ? { repeated: true } : {}),
     };
   }
   if (verdict.repeatOf === null) return result;

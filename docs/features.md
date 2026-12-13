@@ -200,6 +200,23 @@ repository.
 `detailed` decides whether the `details` paragraphs come along. Left out, it
 is on for up to three matches and off above that: below that line the caller
 asked about something specific and wants the whole entry, above it the
-paragraphs would be tens of thousands of characters nobody asked for. The
+paragraphs would be tens of thousands of characters nobody asked for. Asked
+for, it opens the best three and never more.
+
+The answer is bounded by how much it is asked (issue #393). Without any
+filter it names the areas and their counts, nothing else. `area` or `since`
+list the entries grouped by area, with summaries up to twelve and titles only
+above. `query` is read as words, not as one phrase: each word of three letters
+or more that is not a stop word is looked for in the title, id and tool names
+(weighing most), the summary and the paragraphs, accents and case folded, and
+the entries holding most of the words come first. Up to six matches carry
+their summaries; above that the best three do, and up to fifteen more are
+named by title. A query answers with a note that a tool's own description and
+schema, not this list, say what the tool accepts. Two runs of the built-in
+assistant on 2026-12-12 asked this list eight and fourteen times in single
+nouns, up to 30,000 characters an answer, while the answer stood in the
+database tools' descriptions; the worker now tells a run from its third call
+of `exo_features` where to look instead (`featureLookupHint` in
+`apps/worker/src/tool-ledger.ts`). The
 navigation's badge is a person's marker, so `isNew` is computed for whoever
 owns the token and the tool does not move it.

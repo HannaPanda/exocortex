@@ -815,6 +815,13 @@ same `exo_*` tool catalogue the external MCP server serves
   without it, that is the answer. The empty answers of `exo_workflow_list`
   and `exo_automation_list` say the same in place: the list is complete, and
   the workflow list names automations as the only other kind of run.
+- **A run that keeps asking the feature list is told where tools are
+  described** (issue #393). `exo_features` is the registry written for people;
+  what a tool accepts stands in its own description and schema. From the
+  `FEATURE_LOOKUP_HINT_AT`th (three) call of `exo_features` in a run, repeats
+  included, its answer carries `featureLookupHint`: read the tool definitions,
+  open the domain with `exo_toolbox` if it is missing, and do not ask the list
+  in new words. Appended, never instead, like the search hint.
 - **The abort says what the run did.** The ledger also tallies calls,
   characters and repeats per tool, and `ai_tool_limit_exceeded` reads that
   tally out instead of restating the limit. The diagnosis is stored as facts,
