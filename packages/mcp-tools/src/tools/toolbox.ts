@@ -23,7 +23,7 @@ import { type AnyToolDefinition, defineTool, TOOL_DOMAINS } from '../tool.js';
 /** Characters of a tool's description the listing carries. The schema follows next turn. */
 const MAX_DESCRIPTION_CHARS = 220;
 
-function firstSentence(description: string): string {
+function shortDescription(description: string): string {
   const cut = description.slice(0, MAX_DESCRIPTION_CHARS);
   return cut.length < description.length ? `${cut}…` : cut;
 }
@@ -69,12 +69,19 @@ export function createToolboxTool(catalogue: readonly AnyToolDefinition[]): AnyT
 
       const opened = catalogue.filter((tool) => tool.domain === input.domain);
       const lines = opened
-        .map((tool) => `- ${tool.name}: ${firstSentence(tool.description)}`)
+        .map((tool) => `- ${tool.name}: ${shortDescription(tool.description)}`)
         .join('\n');
+      // Said outright (issue #391): a model asked what a tool can do quoted
+      // the cut text below as if it were the whole description. The full one
+      // is in the next request's tool definitions, and that is what to read.
       return Promise.resolve({
         text:
           `Bereich „${input.domain}“ ist freigeschaltet (${opened.length} Werkzeuge). Ab dem ` +
-          `nächsten Schritt kannst du sie aufrufen:\n\n${lines}`,
+          `nächsten Schritt kannst du sie aufrufen:\n\n${lines}\n\n` +
+          `Die Kurztexte hier sind nach ${MAX_DESCRIPTION_CHARS} Zeichen abgeschnitten. Die ` +
+          'vollständige Beschreibung und das Eingabeschema jedes Werkzeugs stehen ab dem ' +
+          'nächsten Schritt in deinen Werkzeugdefinitionen; lies sie dort, bevor du sagst, was ' +
+          'ein Werkzeug kann oder nicht kann.',
         data: { domain: input.domain, tools: opened.map((tool) => tool.name) },
       });
     },
