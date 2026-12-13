@@ -280,3 +280,121 @@ test.describe('writing choices by name through MCP (issue #383)', () => {
     }
   });
 });
+
+interface RpcAnswer {
+  result: Record<string, unknown>;
+}
+
+/** One JSON-RPC call on an MCP surface, with the session id it was given. */
+async function rpc(
+  request: APIRequestContext,
+  secret: string,
+  path: string,
+  method: string,
+  params: Record<string, unknown> = {},
+): Promise<RpcAnswer> {
+  const response = await request.post(path, {
+    headers: { authorization: `Bearer ${secret}` },
+    data: { jsonrpc: '2.0', id: 1, method, params },
+  });
+  expect(response.status(), await response.text()).toBe(200);
+  return (await response.json()) as RpcAnswer;
+}
+
+interface ListedTool {
+  name: string;
+  description: string;
+  inputSchema: Record<string, unknown>;
+}
+
+test.describe('the tool contract a client is actually handed (issue #391)', () => {
+  test('lists names and labels on both surfaces and announces a changed catalogue', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    const origin = new URL(page.url()).origin;
+
+    const tokenResponse = await page.request.post('/api/me/api-tokens', {
+      data: {
+        name: `MCP Vertrag ${Date.now().toString(36)}`,
+        scopes: ['read'],
+        expiresInDays: 1,
+      },
+      headers: { origin },
+    });
+    expect(tokenResponse.status(), await tokenResponse.text()).toBe(201);
+    const { secret, token } = (await tokenResponse.json()) as {
+      secret: string;
+      token: { id: string };
+    };
+
+    try {
+      for (const path of ['/api/mcp', '/api/mcp/compact']) {
+        const initialized = await rpc(page.request, secret, path, 'initialize', {
+          protocolVersion: '2025-06-18',
+          capabilities: {},
+          clientInfo: { name: 'e2e-391', version: '1' },
+        });
+        // The flag is what makes a client listen for the notification at all.
+        expect(initialized.result.capabilities).toMatchObject({ tools: { listChanged: true } });
+        expect((initialized.result.serverInfo as { version: string }).version).toMatch(
+          /\+tools\.[0-9a-f]{16}$/,
+        );
+
+        const listed = await rpc(page.request, secret, path, 'tools/list');
+        const tools = new Map(
+          (listed.result.tools as ListedTool[]).map((tool) => [tool.name, tool] as const),
+        );
+
+        // What the server sends, not what the source says: the object form
+        // beside the list, a column by name, and words that say so.
+        for (const name of [
+          'exo_database_row_create',
+          'exo_database_row_update',
+          'exo_database_rows_update',
+        ]) {
+          const tool = tools.get(name);
+          expect(tool, `${path} lists ${name}`).toBeDefined();
+          expect(tool!.description).toContain('per Kennung oder Name');
+          const values = (tool!.inputSchema.properties as Record<string, { anyOf: unknown[] }>)
+            .values!;
+          expect(values.anyOf.map((form) => (form as { type: string }).type)).toEqual([
+            'array',
+            'object',
+          ]);
+          const item = (values.anyOf[0] as { items: { properties: Record<string, unknown> } })
+            .items;
+          expect(item.properties.propertyId).toMatchObject({ minLength: 1, maxLength: 200 });
+        }
+        const query = tools.get('exo_database_query');
+        expect(query, `${path} lists exo_database_query`).toBeDefined();
+        expect(query!.description).toContain('Kennung oder der Name der Spalte');
+        const sorts = (query!.inputSchema.properties as Record<string, unknown>).sorts as {
+          items: { properties: Record<string, unknown> };
+        };
+        expect(sorts.items.properties.propertyId).toMatchObject({ minLength: 1, maxLength: 200 });
+      }
+
+      // The narrow surface ChatGPT uses opens its stream now, and asks a
+      // client to wait past a restart before reconnecting.
+      const abort = new AbortController();
+      const stream = await fetch(`${origin}/api/mcp/compact`, {
+        headers: { authorization: `Bearer ${secret}`, accept: 'text/event-stream' },
+        signal: abort.signal,
+      });
+      try {
+        expect(stream.status).toBe(200);
+        expect(stream.headers.get('content-type')).toContain('text/event-stream');
+        const reader = stream.body!.getReader();
+        const first = await reader.read();
+        expect(new TextDecoder().decode(first.value)).toContain('retry: 10000');
+      } finally {
+        abort.abort();
+      }
+    } finally {
+      await page.request.delete(`/api/me/api-tokens/${token.id}`, { headers: { origin } });
+    }
+  });
+});
