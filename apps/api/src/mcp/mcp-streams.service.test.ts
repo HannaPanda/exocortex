@@ -7,6 +7,7 @@ import { type ApplicationEvent, type DocumentSummary } from '@exocortex/contract
 import { createLogger, type Logger } from '@exocortex/logger';
 
 import { McpStreamsService } from './mcp-streams.service';
+import { type ToolListLedger } from './tool-list-ledger';
 
 /**
  * Unit tests, with no Redis and no database behind them.
@@ -22,6 +23,27 @@ const env = { REDIS_URL: 'redis://127.0.0.1:6380' } as ApiEnv;
 
 const WORKSPACE_ID = 'ws_1';
 const PAGE_URI = 'exocortex://page/doc_1';
+
+/** The catalogue this process would list, and one from before a deploy. */
+const CURRENT_TOOLS = '0123456789abcdef';
+const OLDER_TOOLS = 'fedcba9876543210';
+
+/** Which catalogue each connection last listed, in place of Redis. */
+class FakeLedger implements ToolListLedger {
+  readonly entries = new Map<string, string>();
+
+  async seen(userId: string, sessionId: string): Promise<string | null> {
+    return this.entries.get(`${userId} ${sessionId}`) ?? null;
+  }
+
+  async remember(userId: string, sessionId: string, fingerprint: string): Promise<void> {
+    this.entries.set(`${userId} ${sessionId}`, fingerprint);
+  }
+
+  async close(): Promise<void> {
+    this.entries.clear();
+  }
+}
 
 /** Membership this test controls, in place of the database. */
 class FakeAccess {
@@ -114,11 +136,13 @@ function payloads(reply: FakeReply): unknown[] {
 }
 
 let access: FakeAccess;
+let ledger: FakeLedger;
 let streams: McpStreamsService;
 
 beforeEach(() => {
   access = new FakeAccess();
-  streams = new McpStreamsService(access as unknown as WorkspaceAccessService, logger, env);
+  ledger = new FakeLedger();
+  streams = new McpStreamsService(access as unknown as WorkspaceAccessService, logger, env, ledger);
 });
 
 afterEach(async () => {
@@ -131,7 +155,12 @@ describe('McpStreamsService', () => {
     streams.subscriptionsFor('user_1', 'session_1').subscribe(PAGE_URI);
     const reply = fakeReply();
     expect(
-      streams.openSessionStream({ userId: 'user_1', sessionId: 'session_1', reply: reply.reply }),
+      await streams.openSessionStream({
+        userId: 'user_1',
+        sessionId: 'session_1',
+        reply: reply.reply,
+        toolListFingerprint: CURRENT_TOOLS,
+      }),
     ).toBe(true);
 
     await streams.deliver(pageChanged);
@@ -145,7 +174,12 @@ describe('McpStreamsService', () => {
     access.members.add('user_1');
     streams.subscriptionsFor('user_1', 'session_1').subscribe('exocortex://page/other');
     const reply = fakeReply();
-    streams.openSessionStream({ userId: 'user_1', sessionId: 'session_1', reply: reply.reply });
+    await streams.openSessionStream({
+      userId: 'user_1',
+      sessionId: 'session_1',
+      reply: reply.reply,
+      toolListFingerprint: CURRENT_TOOLS,
+    });
 
     await streams.deliver(pageChanged);
 
@@ -156,7 +190,12 @@ describe('McpStreamsService', () => {
     access.members.add('user_1');
     streams.subscriptionsFor('user_1', 'session_1').subscribe(PAGE_URI);
     const reply = fakeReply();
-    streams.openSessionStream({ userId: 'user_1', sessionId: 'session_1', reply: reply.reply });
+    await streams.openSessionStream({
+      userId: 'user_1',
+      sessionId: 'session_1',
+      reply: reply.reply,
+      toolListFingerprint: CURRENT_TOOLS,
+    });
 
     // The membership goes away without any revocation being published: a
     // dropped Redis message must not be the difference between a private page
@@ -201,11 +240,16 @@ describe('McpStreamsService', () => {
     expect(payloads(reply)).toHaveLength(1);
   });
 
-  it('closes the stream and drops the subscriptions when access is withdrawn', () => {
+  it('closes the stream and drops the subscriptions when access is withdrawn', async () => {
     access.members.add('user_1');
     streams.subscriptionsFor('user_1', 'session_1').subscribe(PAGE_URI);
     const reply = fakeReply();
-    streams.openSessionStream({ userId: 'user_1', sessionId: 'session_1', reply: reply.reply });
+    await streams.openSessionStream({
+      userId: 'user_1',
+      sessionId: 'session_1',
+      reply: reply.reply,
+      toolListFingerprint: CURRENT_TOOLS,
+    });
 
     streams.applyRevocation({
       userId: 'user_1',
@@ -226,8 +270,18 @@ describe('McpStreamsService', () => {
     streams.subscriptionsFor('user_1', 'session_1').subscribe(PAGE_URI);
     const first = fakeReply();
     const second = fakeReply();
-    streams.openSessionStream({ userId: 'user_1', sessionId: 'session_1', reply: first.reply });
-    streams.openSessionStream({ userId: 'user_1', sessionId: 'session_1', reply: second.reply });
+    await streams.openSessionStream({
+      userId: 'user_1',
+      sessionId: 'session_1',
+      reply: first.reply,
+      toolListFingerprint: CURRENT_TOOLS,
+    });
+    await streams.openSessionStream({
+      userId: 'user_1',
+      sessionId: 'session_1',
+      reply: second.reply,
+      toolListFingerprint: CURRENT_TOOLS,
+    });
 
     await streams.deliver(pageChanged);
 
@@ -240,7 +294,12 @@ describe('McpStreamsService', () => {
     access.members.add('user_1');
     streams.subscriptionsFor('user_1', 'session_1').subscribe(PAGE_URI);
     const reply = fakeReply();
-    streams.openSessionStream({ userId: 'user_1', sessionId: 'session_1', reply: reply.reply });
+    await streams.openSessionStream({
+      userId: 'user_1',
+      sessionId: 'session_1',
+      reply: reply.reply,
+      toolListFingerprint: CURRENT_TOOLS,
+    });
     reply.fireClose();
 
     await streams.deliver(pageChanged);
@@ -256,5 +315,76 @@ describe('McpStreamsService', () => {
 
     expect(opened.filter(Boolean)).toHaveLength(8);
     expect(opened.at(-1)).toBe(false);
+  });
+
+  it('tells a connection that listed an older catalogue to list again (issue #391)', async () => {
+    // The connection listed before the deploy; the restart dropped its stream
+    // and it is reconnecting to the new process.
+    await streams.rememberToolList('user_1', 'session_1', OLDER_TOOLS);
+    const reply = fakeReply();
+    await streams.openSessionStream({
+      userId: 'user_1',
+      sessionId: 'session_1',
+      reply: reply.reply,
+      toolListFingerprint: CURRENT_TOOLS,
+    });
+
+    expect(payloads(reply)).toEqual([
+      { jsonrpc: '2.0', method: 'notifications/tools/list_changed' },
+    ]);
+  });
+
+  it('says nothing about tools to a connection that holds the current list', async () => {
+    await streams.rememberToolList('user_1', 'session_1', CURRENT_TOOLS);
+    const reply = fakeReply();
+    await streams.openSessionStream({
+      userId: 'user_1',
+      sessionId: 'session_1',
+      reply: reply.reply,
+      toolListFingerprint: CURRENT_TOOLS,
+    });
+
+    expect(payloads(reply)).toEqual([]);
+  });
+
+  it('claims no change for a connection it never saw list', async () => {
+    // Unknown is not stale: a notification says the list changed, and that
+    // is not known here.
+    const reply = fakeReply();
+    await streams.openSessionStream({
+      userId: 'user_1',
+      sessionId: 'fresh',
+      reply: reply.reply,
+      toolListFingerprint: CURRENT_TOOLS,
+    });
+
+    expect(payloads(reply)).toEqual([]);
+  });
+
+  it('keeps one account from reading what another listed under the same session id', async () => {
+    await streams.rememberToolList('user_2', 'shared-id', OLDER_TOOLS);
+    const reply = fakeReply();
+    await streams.openSessionStream({
+      userId: 'user_1',
+      sessionId: 'shared-id',
+      reply: reply.reply,
+      toolListFingerprint: CURRENT_TOOLS,
+    });
+
+    expect(payloads(reply)).toEqual([]);
+  });
+
+  it('asks the client to wait past a restart before it reconnects', async () => {
+    const reply = fakeReply();
+    await streams.openSessionStream({
+      userId: 'user_1',
+      sessionId: 'session_1',
+      reply: reply.reply,
+      toolListFingerprint: CURRENT_TOOLS,
+    });
+
+    // The SDK reconnects twice and, without this, within 2.5 s: before the
+    // new API process listens.
+    expect(reply.frames[0]).toBe('retry: 10000\n\n');
   });
 });

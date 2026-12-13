@@ -1,4 +1,10 @@
-import { Inject, Injectable, type OnModuleDestroy, type OnModuleInit } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  type OnModuleDestroy,
+  type OnModuleInit,
+  Optional,
+} from '@nestjs/common';
 import { type FastifyReply } from 'fastify';
 
 import { canSubscribeToWorkspaceRoom, WorkspaceAccessService } from '@exocortex/auth';
@@ -10,10 +16,13 @@ import {
   ResourceSubscriptions,
   resourceUpdatedNotification,
   resourceUrisForEvent,
+  toolListChangedNotification,
 } from '@exocortex/mcp-tools';
 import { RedisEventBus, RedisRevocationBus } from '@exocortex/queue';
 
 import { API_ENV, LOGGER } from '../common/logger.provider';
+
+import { RedisToolListLedger, TOOL_LIST_LEDGER, type ToolListLedger } from './tool-list-ledger';
 
 /**
  * The server-initiated half of MCP over HTTP (issue #48, ADR-035).
@@ -64,6 +73,18 @@ const IDLE_SESSION_TTL_MS = 30 * 60_000;
 /** Streams one account may hold at once, over both endpoints together. */
 const MAX_STREAMS_PER_USER = 8;
 
+/**
+ * The `retry` a session stream announces, in milliseconds (issue #391).
+ *
+ * A deploy restarts the API, which closes every stream, and the official SDK
+ * reconnects only twice: after one second and after one and a half without a
+ * `retry`, both of which land while the new process is still booting (about
+ * five seconds), so the client gave up for good. With ten seconds the two
+ * attempts land after ten and twenty, past the boot, and the reconnected
+ * stream is where a changed catalogue is announced.
+ */
+const SESSION_STREAM_RETRY_MS = 10_000;
+
 /** A connection this process is holding open. */
 interface Sink {
   readonly userId: string;
@@ -106,13 +127,17 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
 
   private sweepTimer: NodeJS.Timeout | null = null;
 
+  private readonly toolLists: ToolListLedger;
+
   constructor(
     private readonly access: WorkspaceAccessService,
     @Inject(LOGGER) private readonly logger: Logger,
     @Inject(API_ENV) env: ApiEnv,
+    @Optional() @Inject(TOOL_LIST_LEDGER) toolLists?: ToolListLedger,
   ) {
     this.bus = new RedisEventBus({ redisUrl: env.REDIS_URL, logger });
     this.revocations = new RedisRevocationBus({ redisUrl: env.REDIS_URL, logger });
+    this.toolLists = toolLists ?? new RedisToolListLedger(env.REDIS_URL, logger);
   }
 
   async onModuleInit(): Promise<void> {
@@ -140,6 +165,16 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
     for (const sink of [...this.sinks]) sink.close();
     await this.bus.close();
     await this.revocations.close();
+    await this.toolLists.close();
+  }
+
+  /**
+   * Records which catalogue a connection was just handed by `tools/list`
+   * (issue #391). Awaited by nobody that answers a client: a missed entry
+   * costs one notification, never a response.
+   */
+  async rememberToolList(userId: string, sessionId: string, fingerprint: string): Promise<void> {
+    await this.toolLists.remember(userId, sessionId, fingerprint);
   }
 
   /**
@@ -177,8 +212,18 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
    *
    * Returns `false` when this account already holds too many streams, which
    * the controller turns into a refusal rather than a silent extra socket.
+   *
+   * `toolListFingerprint` is what this connection's `tools/list` would answer
+   * now. When the connection last listed something else -- typically before
+   * the deploy whose restart dropped the stream it is now reopening -- the
+   * stream starts with `notifications/tools/list_changed` (issue #391).
    */
-  openSessionStream(input: { userId: string; sessionId: string; reply: FastifyReply }): boolean {
+  async openSessionStream(input: {
+    userId: string;
+    sessionId: string;
+    reply: FastifyReply;
+    toolListFingerprint: string;
+  }): Promise<boolean> {
     if (this.countFor(input.userId) >= MAX_STREAMS_PER_USER) return false;
 
     // Reuses the set a POST may already have filled: a client that subscribes
@@ -195,6 +240,7 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
       reply: input.reply,
       subscriptions: session.subscriptions,
       headers: { 'mcp-session-id': input.sessionId },
+      retryMs: SESSION_STREAM_RETRY_MS,
       onClose: () => {
         if (session.sink === sink) session.sink = null;
       },
@@ -202,10 +248,19 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
     session.sink = sink;
     session.lastSeenAt = Date.now();
 
+    // Asked after the stream is open, so a slow Redis delays a notification
+    // and never the stream. Unknown (never listed here, expired, Redis away)
+    // says nothing: a notification is a claim that the list changed.
+    const listed = await this.toolLists.seen(input.userId, input.sessionId);
+    const stale = listed !== null && listed !== input.toolListFingerprint;
+    if (stale) sink.write(toolListChangedNotification());
+
     this.logger.info('MCP session stream opened', {
       userId: input.userId,
       sessionId: input.sessionId,
       subscriptions: session.subscriptions.size,
+      toolList: input.toolListFingerprint,
+      ...(stale ? { toolListChanged: true, listedBefore: listed } : {}),
     });
     return true;
   }
@@ -240,6 +295,8 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
     subscriptions: ResourceSubscriptions | null;
     headers: Record<string, string>;
     ready?: unknown;
+    /** An SSE `retry` field: how long a client waits before reconnecting. */
+    retryMs?: number;
     onClose: () => void;
   }): Sink {
     const { raw } = input.reply;
@@ -286,6 +343,10 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
       input.onClose();
     });
 
+    // A field without data dispatches no event, so a client that parses
+    // strictly sees nothing; one that follows the SSE standard waits this long
+    // before it reconnects.
+    if (input.retryMs !== undefined) raw.write(`retry: ${String(input.retryMs)}\n\n`);
     if (input.ready !== undefined) sink.write(input.ready);
     return sink;
   }

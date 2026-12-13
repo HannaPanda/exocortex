@@ -262,6 +262,10 @@ export class McpService {
       // here: the id is stamped on the loopback calls and recorded in the
       // journal, so a second API process serves the same client unchanged.
       agentSession: { externalId: agentSessionId, transport: 'http' },
+      // Every surface holds a stream per connection (`GET`), and that stream
+      // says when the catalogue a client listed is no longer the current one
+      // (issue #391, ADR-122).
+      toolsListChanged: true,
       // Resources and prompts only on the full surface. The research and
       // memory endpoints exist because a narrow catalogue is used better than
       // a wide one; handing them an attach menu of every recent page would

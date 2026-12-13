@@ -38,7 +38,8 @@ import { McpStreamsService } from './mcp-streams.service';
  * `GET` is the standalone SSE channel of the specification, and since issue #48
  * it opens one instead of refusing: `resources/subscribe` promises messages
  * that arrive long after the call that asked for them, and this is where they
- * travel. The two narrow surfaces serve no resources and so still refuse.
+ * travel. Since issue #391 every surface opens one, because a deploy that
+ * rewords a tool is news for a connection to any of them (ADR-122).
  *
  * An `Mcp-Session-Id` names the connection in the write journal (ADR-022), and
  * since #48 it also keys that connection's subscriptions in this process's
@@ -52,6 +53,18 @@ import { McpStreamsService } from './mcp-streams.service';
  * exemption from authentication: `McpService.authenticate` runs on every
  * request and is stricter than the guard, because it refuses cookie sessions.
  */
+/** What `/api/mcp/compact` narrows the full surface to. */
+const COMPACT_NARROWING: McpNarrowing = {
+  domains: COMPACT_ENDPOINT_DOMAINS,
+  // The few tools listed beside those domains, each with its reason
+  // (issue #212).
+  alsoListed: COMPACT_ENDPOINT_ALSO_LISTED_NAMES,
+  // What the rest of the catalogue is reachable through (issues #256, #265):
+  // `exo_tool_search` finds it, `exo_tool_read` and `exo_tool_write` run what
+  // passes the criteria of `compact-executable.ts`.
+  executable: COMPACT_ENDPOINT_EXECUTABLE,
+};
+
 @ApiExcludeController()
 @Controller('api/mcp')
 export class McpController {
@@ -92,17 +105,7 @@ export class McpController {
   @Public()
   @Post('compact')
   async handleCompact(@Req() request: FastifyRequest, @Res() reply: FastifyReply): Promise<void> {
-    await this.handle(request, reply, 'mcp', {
-      domains: COMPACT_ENDPOINT_DOMAINS,
-      // The few tools listed beside those domains, each with its reason
-      // (issue #212).
-      alsoListed: COMPACT_ENDPOINT_ALSO_LISTED_NAMES,
-      // What the rest of the catalogue is reachable through (issues #256,
-      // #265): `exo_tool_search` finds it, `exo_tool_read` and
-      // `exo_tool_write` run what passes the criteria of
-      // `compact-executable.ts`.
-      executable: COMPACT_ENDPOINT_EXECUTABLE,
-    });
+    await this.handle(request, reply, 'mcp', COMPACT_NARROWING);
   }
 
   /**
@@ -141,36 +144,21 @@ export class McpController {
 
   /**
    * The Streamable HTTP channel this connection's notifications travel on
-   * (issue #48, ADR-035).
+   * (issue #48, ADR-035), on every surface since issue #391 (ADR-122).
    *
-   * Only the full surface opens one: it is the only surface that serves
-   * resources at all, so it is the only one with anything to notify about.
-   * A client that opens it without ever subscribing gets a quiet socket with a
-   * heartbeat, which is exactly what the specification describes.
+   * Two things travel on it: `notifications/resources/updated` for what the
+   * full surface's connection subscribed to, and
+   * `notifications/tools/list_changed` when the catalogue this connection
+   * last listed is not the one it would get now. The second is why the narrow
+   * surfaces open one too: they serve no resources, but their descriptions
+   * change with a deploy like everyone else's. A client that opens it without
+   * ever subscribing gets a quiet socket with a heartbeat, which is exactly
+   * what the specification describes.
    */
   @Public()
   @Get()
   async openStream(@Req() request: FastifyRequest, @Res() reply: FastifyReply): Promise<void> {
-    const headers = request.headers as Record<string, string | string[] | undefined>;
-    if (!acceptsEventStream(headers.accept)) {
-      this.refuseStream(reply);
-      return;
-    }
-
-    let caller: McpCaller;
-    try {
-      caller = await this.mcp.authenticate(headers);
-    } catch (error) {
-      this.unauthorized(reply, error);
-      return;
-    }
-
-    const opened = this.streams.openSessionStream({
-      userId: caller.session.userId,
-      sessionId: agentSessionId(headers['mcp-session-id']),
-      reply,
-    });
-    if (!opened) this.tooManyStreams(reply);
+    await this.openSessionStream(request, reply, 'mcp');
   }
 
   /**
@@ -200,20 +188,29 @@ export class McpController {
 
   @Public()
   @Get('research')
-  openResearchStream(@Res() reply: FastifyReply): void {
-    this.refuseStream(reply);
+  async openResearchStream(
+    @Req() request: FastifyRequest,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    await this.openSessionStream(request, reply, 'research');
   }
 
   @Public()
   @Get('memory')
-  openMemoryStream(@Res() reply: FastifyReply): void {
-    this.refuseStream(reply);
+  async openMemoryStream(
+    @Req() request: FastifyRequest,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    await this.openSessionStream(request, reply, 'memory');
   }
 
   @Public()
   @Get('compact')
-  openCompactStream(@Res() reply: FastifyReply): void {
-    this.refuseStream(reply);
+  async openCompactStream(
+    @Req() request: FastifyRequest,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    await this.openSessionStream(request, reply, 'mcp', COMPACT_NARROWING);
   }
 
   /**
@@ -244,12 +241,54 @@ export class McpController {
     void reply.status(204).send();
   }
 
+  /**
+   * A `GET` that did not ask for the event stream: a browser following the
+   * link, a monitor, a link preview. 405 is what the specification allows a
+   * server to answer instead of a stream.
+   */
   private refuseStream(reply: FastifyReply): void {
-    void reply.status(405).header('allow', 'POST, DELETE').send({
+    void reply.status(405).header('allow', 'GET, POST, DELETE').send({
       code: 'validation_failed',
       message:
-        'This MCP endpoint answers POST only. It serves no resources, so there is nothing to notify about.',
+        'A GET on this MCP endpoint opens its notification stream and needs Accept: text/event-stream. Messages go by POST.',
     });
+  }
+
+  /**
+   * Opens one connection's notification stream on any surface.
+   *
+   * The handler is built exactly as a POST builds it, so the fingerprint the
+   * stream compares is the one this connection's `tools/list` answers.
+   */
+  private async openSessionStream(
+    request: FastifyRequest,
+    reply: FastifyReply,
+    surface: ToolSurface,
+    narrowing?: McpNarrowing,
+  ): Promise<void> {
+    const headers = request.headers as Record<string, string | string[] | undefined>;
+    if (!acceptsEventStream(headers.accept)) {
+      this.refuseStream(reply);
+      return;
+    }
+
+    let caller: McpCaller;
+    try {
+      caller = await this.mcp.authenticate(headers);
+    } catch (error) {
+      this.unauthorized(reply, error);
+      return;
+    }
+
+    const sessionId = agentSessionId(headers['mcp-session-id']);
+    const handler = await this.mcp.createHandler(caller, surface, sessionId, narrowing);
+    const opened = await this.streams.openSessionStream({
+      userId: caller.session.userId,
+      sessionId,
+      reply,
+      toolListFingerprint: handler.toolListFingerprint,
+    });
+    if (!opened) this.tooManyStreams(reply);
   }
 
   /**
@@ -297,6 +336,16 @@ export class McpController {
     for (const message of messages) {
       const response = await this.dispatch(handler, message, caller, surface);
       if (response !== null) responses.push(response);
+      if (message.method === 'tools/list' && response !== null && 'result' in response) {
+        // Which catalogue this connection now holds, so the stream it
+        // reopens after the next deploy can say whether that one is stale
+        // (issue #391). Not awaited: the answer is not held up for it.
+        void this.streams.rememberToolList(
+          caller.session.userId,
+          sessionId,
+          handler.toolListFingerprint,
+        );
+      }
     }
 
     // Only notifications: nothing to answer, and the specification asks for
