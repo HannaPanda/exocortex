@@ -118,8 +118,14 @@ describe('toolOfferNote', () => {
     expect(note).toContain('ist das deine Antwort');
   });
 
-  it('says nothing when nothing is left to open', () => {
-    expect(toolOfferNote({ offered: [...OPENABLE_DOMAINS], closed: [] })).toBeNull();
+  it('says how to answer a question about what the tools can do, offer or not (issue #393)', () => {
+    const open = toolOfferNote({ offered: [...OPENABLE_DOMAINS], closed: [] });
+    expect(open).not.toContain('exo_toolbox (domain: <Bereich>)');
+    expect(open).toContain('Beantworte so eine Frage lesend');
+    expect(open).toContain('ist dagegen ein Auftrag');
+    expect(toolOfferNote({ offered: ['core'], closed: ['databases'] })).toContain(
+      'Maßgeblich sind die Beschreibungen und Eingabeschemata',
+    );
   });
 
   it('never offers external, which the toolbox cannot open', () => {

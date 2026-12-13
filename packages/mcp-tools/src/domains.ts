@@ -507,6 +507,27 @@ export const OPENABLE_DOMAINS: readonly ToolDomain[] = TOOL_DOMAINS.filter(
 );
 
 /**
+ * How a question about what the assistant can do is answered (issue #393).
+ * Two runs asked whether the database tools now take names instead of ids;
+ * they asked the feature list eight and fourteen times, one of them wrote to
+ * a real row three times to find out, and the answer stood in the tool's own
+ * description all along. Said whatever the offer is, because the closed
+ * domains are not what it is about. A request phrased as a question stays a
+ * request: that sentence is what keeps the rule from refusing legitimate
+ * writes.
+ */
+export const CAPABILITY_QUESTION_RULE =
+  '- Fragt die Person, ob du etwas kannst, ob etwas geht oder ob sich an deinen Werkzeugen ' +
+  'etwas geändert hat, ist das eine Auskunft. Maßgeblich sind die Beschreibungen und ' +
+  'Eingabeschemata in deinen Werkzeugdefinitionen; fehlt dir der Bereich, schalte ihn frei ' +
+  'und lies sie dort. exo_features beschreibt die Installation für Menschen und ergänzt das ' +
+  'nur; ein, zwei Abfragen mit treffenden Wörtern reichen. Beantworte so eine Frage lesend: ' +
+  'probiere nichts durch Schreiben aus, auch nicht mit Zurücksetzen danach, außer die Person ' +
+  'bittet ausdrücklich um einen Versuch und sagt, woran. Fehlt dir ein Beleg, sag, was ' +
+  'unsicher bleibt, statt weiterzusuchen. Eine Bitte in Frageform („Kannst du bei Film X den ' +
+  'Status ändern?“) ist dagegen ein Auftrag: erledige ihn.';
+
+/**
  * What the run is told about its own tool offer, before the first turn
  * (issue #206).
  *
@@ -525,8 +546,10 @@ export const OPENABLE_DOMAINS: readonly ToolDomain[] = TOOL_DOMAINS.filter(
 export function toolOfferNote(input: {
   offered: readonly ToolDomain[];
   closed: readonly ToolDomain[];
-}): string | null {
-  if (input.closed.length === 0) return null;
+}): string {
+  if (input.closed.length === 0) {
+    return ['## Werkzeuge dieses Laufs', '', CAPABILITY_QUESTION_RULE].join('\n');
+  }
   return [
     '## Werkzeugangebot dieses Laufs',
     '',
@@ -535,7 +558,7 @@ export function toolOfferNote(input: {
       'exo_toolbox (domain: <Bereich>) ab dem nächsten Schritt verfügbar:',
     ...input.closed.map((domain) => `- ${domain}: ${domainLabel(domain)}`),
     '',
-    'Drei Regeln dazu:',
+    'Vier Regeln dazu:',
     '- Brauchst du eine Fähigkeit, für die dir kein passendes Werkzeug vorliegt (zum Beispiel ' +
       'archivieren, löschen, ein Bild ansehen, einen Vorschlag prüfen), schalte zuerst ihren ' +
       'Bereich mit exo_toolbox frei. Weiche nie auf ein Werkzeug aus, das etwas anderes tut, ' +
@@ -551,5 +574,6 @@ export function toolOfferNote(input: {
       'es das hier nicht gibt, und nenne, wo du nachgesehen hast. Durchsuch dann nicht andere ' +
       'Bereiche mit immer neuen Suchbegriffen; frag höchstens einmal nach, ob etwas anderes ' +
       'gemeint ist.',
+    CAPABILITY_QUESTION_RULE,
   ].join('\n');
 }

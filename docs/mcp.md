@@ -892,9 +892,15 @@ So the loop is handed the domains its task needs:
    tool can do is told to read them there rather than quote the cut text.
 5. The run is told in its prompt what is missing (issue #206). `toolOfferNote`
    names every domain the toolbox could still open for this run, with its
-   label, plus two rules: open the domain before reaching for a tool that does
-   something else, and never claim something is missing or empty without
-   looking. The tool description alone did not do it: the default model opened
+   label, plus rules: open the domain before reaching for a tool that does
+   something else, never claim something is missing or empty without
+   looking, and the list that owns a thing is the answer to it. The fourth
+   rule (`CAPABILITY_QUESTION_RULE`, issue #393) is in the note even when
+   nothing is closed: a question about what the tools can do is answered
+   from their descriptions and schemas, read-only, with `exo_features` as
+   context for people, never by trying a write, and a request phrased as a
+   question stays a request. A large set of external tools is named in the
+   same note and opened with `exo_toolbox`, `domain: "external"` (ADR-124). The tool description alone did not do it: the default model opened
    a missing domain in one of fifteen measured cases. The note is the
    `tool_offer` section in the run inspector, and it survives a compaction
    between turns like the write mode and the agent role.
