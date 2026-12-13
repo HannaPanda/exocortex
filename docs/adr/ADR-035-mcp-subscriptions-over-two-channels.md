@@ -7,6 +7,10 @@ Supersedes nothing. Extends ADR-018 (two transports, one dispatcher) and is
 bound by ADR-029 (withdrawing access reaches connections that are already
 open).
 
+Amended by ADR-122 (issue #391): the narrow surfaces open the stream too, and
+it also carries `notifications/tools/list_changed`. What is said below about
+`resources.listChanged` still holds.
+
 ## Context
 
 `resources/list`, `resources/read` and `prompts/*` were built in the first two

@@ -779,6 +779,55 @@ Four things are worth knowing before changing any of it:
 A connection may hold at most 200 subscriptions and an account at most eight
 streams across both endpoints; both are refusals rather than silent growth.
 
+## When the catalogue changes
+
+A client reads `tools/list` once per connection and keeps it. After a deploy
+that rewords a tool or widens a schema it goes on offering the old contract
+until something makes it list again (issue #391: after #383, ChatGPT kept the
+column ids with `minLength: 8` and the old descriptions until "Refresh tools"
+was pressed). The server's half of the answer is in the specification
+([ADR-122](adr/ADR-122-a-changed-catalogue-is-announced-on-the-stream-a-client-reopens.md)):
+
+- **Every catalogue has a fingerprint.** `toolListFingerprint` hashes exactly
+  what `tools/list` answers, and `initialize` names it in
+  `serverInfo.version` as `0.1.0+tools.<16 hex>`. Two connections with the
+  same suffix hold the same contract; a different suffix after a deploy means
+  the tools changed.
+- **The HTTP endpoint announces `tools.listChanged: true`**, on every surface.
+  The stdio bin announces false: its catalogue is the code its process
+  started with, and a new one only comes with a new process.
+- **Each `tools/list` over HTTP is recorded** in Redis under the account and
+  the `Mcp-Session-Id` (`exocortex:mcp:tool-list:*`, 30 days).
+- **A stream that reopens on a stale list starts with
+  `notifications/tools/list_changed`.** A deploy restarts the API and drops
+  every stream; the client reconnects with the same session id, the new
+  process compares the recorded fingerprint with its own, and writes the
+  notification first when they differ. Nothing is said to a connection it
+  never saw list. The log line "MCP session stream opened" carries
+  `toolList`, and `toolListChanged: true` with `listedBefore` when it
+  notified.
+- **The stream opens with `retry: 10000`.** The official SDK reconnects a
+  dropped stream twice, and without this both attempts landed inside the
+  API's five-second boot (two 502s in the nginx log, then silence).
+
+What each client does with it:
+
+| Client                                            | Picks up a new catalogue                                                                                                                     | If it does not                                                                                          |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| The built-in assistant                            | always: the worker sends the current definitions with every request; a run that started before a deploy finishes on the old worker           | --                                                                                                      |
+| Claude Code over HTTP (plugin, `/api/mcp`)        | holds the `GET` stream and reconnects after the restart; the official SDK refetches on the notification once the capability is announced     | `/mcp`, pick the server, "Reconnect"                                                                    |
+| Claude Code, Hermes or another client over stdio  | not while the subprocess runs: it still runs the code it was started with                                                                    | restart the server (`/mcp` "Reconnect", or a new session)                                               |
+| ChatGPT (`/api/mcp/compact`, `/api/mcp/research`) | only POSTs in practice (one `GET` probe in two weeks of logs), so it does not hear the notification; it keeps the list until told to refresh | **Settings, the connector, "Refresh tools"** (confirmed on 2026-12-12), or remove and add the connector |
+| claude.ai connectors and other POST-only clients  | not by itself; no `GET` stream is opened                                                                                                     | reconnect the connector                                                                                 |
+
+That ChatGPT keeps a stale list is a limit of the client, not a fault of the
+server: `tools/list` answers the new contract the moment the deploy is done,
+which `e2e/tests/database-mcp-views.spec.ts` checks against the live
+deployment ("the tool contract a client is actually handed"). An agent that
+seems to know an older contract than this document describes is holding a
+cached list; comparing the `+tools.` suffix it was given at `initialize` with
+a fresh `initialize` settles it in one call.
+
 ## Provenance: which session wrote what
 
 Every connection announces a session id at `initialize`
@@ -837,7 +886,10 @@ So the loop is handed the domains its task needs:
    would be worse than the thing being fixed.
 4. `exo_toolbox` opens anything the words missed. Without an argument it lists
    the domains; with one it opens that domain, whose tools are in the next
-   turn's request.
+   turn's request. Its answer lists each tool with the first 220 characters
+   of its description and says so (issue #391): the full description and the
+   schema are in the next request's tool definitions, and a model asked what a
+   tool can do is told to read them there rather than quote the cut text.
 5. The run is told in its prompt what is missing (issue #206). `toolOfferNote`
    names every domain the toolbox could still open for this run, with its
    label, plus two rules: open the domain before reaching for a tool that does
@@ -990,8 +1042,11 @@ every mutating tool one cross-site request away.
 result as JSON; a POST is never answered with a stream, because nothing this
 server does mid-call needs one. `GET` is the standalone SSE channel of the
 specification and, since issue #48, opens one for a client that asks for
-`text/event-stream`; anything else still gets 405. `DELETE` answers 204 so a
-client that tidies up on shutdown gets a plain "fine".
+`text/event-stream`; anything else still gets 405. Since issue #391 every
+surface opens it (`/api/mcp`, `/compact`, `/research`, `/memory`), because it
+also carries `notifications/tools/list_changed` (see "When the catalogue
+changes" below). `DELETE` answers 204 so a client that tidies up on shutdown
+gets a plain "fine".
 
 `Mcp-Session-Id` names the connection in the write journal (ADR-022) and keys
 its subscriptions in the memory of the process that answered. That is the one

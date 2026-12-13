@@ -1233,6 +1233,14 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   Jev call without tools; anything short of a clear yes is a submitted
   proposal, never a direct write (`ai.autonomyReview`: `propose`, `review`,
   `off`, a workspace only tightens).
+- ADR-122: a changed tool catalogue is announced on the stream a client
+  reopens. `toolListFingerprint` hashes exactly what `tools/list` answers and
+  rides in `serverInfo.version`; every HTTP `tools/list` records it in Redis
+  under account and `Mcp-Session-Id`, and a `GET` stream (every surface now)
+  that finds another one starts with `notifications/tools/list_changed`.
+  `tools.listChanged` is true over HTTP only, the stream says `retry: 10000`
+  so the SDK's two reconnects land after the restart, and a client that never
+  listens (ChatGPT) keeps its manual "Refresh tools".
   Full list: `docs/adr/`.
 
 ## How to extend the system
