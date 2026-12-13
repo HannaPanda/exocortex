@@ -29,6 +29,8 @@ export const OPENROUTER_DIALECT: ChatCompletionsDialect = {
   providerRouting: true,
   usageRequest: 'openrouter',
   envelope: null,
+  // Measured 2026-12-13 (issue #392): completion_tokens holds the thinking.
+  reasoningTokens: 'included',
   headers: (appUrl) => ({ 'HTTP-Referer': appUrl, 'X-Title': 'eXocortex' }),
 };
 

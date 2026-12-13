@@ -1,6 +1,7 @@
 import { type AiUsage, type DocumentTextMetadata } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 
+import { type CompletionUsage, readCompletionTokens } from './completion-usage';
 import { AiProviderError } from './provider';
 
 export { type DocumentTextMetadata };
@@ -380,12 +381,7 @@ interface PdfTextCompletion {
   model?: string;
   provider?: string;
   choices?: { message?: { content?: string }; finish_reason?: string | null }[];
-  usage?: {
-    prompt_tokens?: number;
-    completion_tokens?: number;
-    cost?: number;
-    prompt_tokens_details?: { cached_tokens?: number };
-  };
+  usage?: CompletionUsage;
 }
 
 /** What one extraction cost, in the shape every `ai_run` row stores. */
@@ -396,9 +392,7 @@ export function pdfTextUsage(
 ): AiUsage {
   const cost = payload.usage?.cost;
   return {
-    inputTokens: payload.usage?.prompt_tokens ?? 0,
-    outputTokens: payload.usage?.completion_tokens ?? 0,
-    cachedInputTokens: payload.usage?.prompt_tokens_details?.cached_tokens ?? 0,
+    ...readCompletionTokens(payload.usage),
     provider: 'openrouter',
     servedBy:
       typeof payload.provider === 'string' && payload.provider.length > 0 ? payload.provider : null,

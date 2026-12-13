@@ -262,6 +262,82 @@ describe('OpenRouterProvider.stream', () => {
     expect(usage).toMatchObject({ usage: { servedBy: 'DeepInfra', inputTokens: 10 } });
   });
 
+  it('reports the thinking as a part of the output, never on top of it (issue #392)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        streamResponse([
+          { choices: [{ delta: { reasoning: 'rechnet' } }] },
+          { choices: [{ delta: { content: '391' } }] },
+          {
+            provider: 'Wafer',
+            choices: [{ delta: {}, finish_reason: 'stop' }],
+            // As OpenRouter answered on 2026-12-13, numbers only.
+            usage: {
+              prompt_tokens: 44,
+              completion_tokens: 20,
+              total_tokens: 64,
+              cost: 0.000011584,
+              prompt_tokens_details: { cached_tokens: 0, cache_write_tokens: 0 },
+              completion_tokens_details: { reasoning_tokens: 18, image_tokens: 0 },
+            },
+          },
+        ]),
+      ),
+    );
+
+    const events = await collect(provider().stream(request));
+    const usage = events.find((event) => event.type === 'usage');
+
+    expect(usage).toMatchObject({
+      usage: { inputTokens: 44, outputTokens: 20, reasoningTokens: 18, cacheWriteTokens: 0 },
+    });
+    // The thinking reached the stream as its own event, and no figure holds its text.
+    expect(JSON.stringify(usage)).not.toContain('rechnet');
+  });
+
+  it('leaves the reasoning figure unknown when the answer names none', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        streamResponse([
+          {
+            choices: [{ delta: { content: 'ok' }, finish_reason: 'stop' }],
+            usage: { prompt_tokens: 10, completion_tokens: 2 },
+          },
+        ]),
+      ),
+    );
+
+    const events = await collect(provider().stream(request));
+    const usage = events.find((event) => event.type === 'usage');
+
+    expect(usage).toMatchObject({ usage: { outputTokens: 2, reasoningTokens: null } });
+  });
+
+  it('reads the reasoning figure of an answer that was not streamed', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        Response.json({
+          model: 'test/model',
+          choices: [{ finish_reason: 'stop', message: { content: '391', reasoning: 'rechnet' } }],
+          usage: {
+            prompt_tokens: 44,
+            completion_tokens: 20,
+            prompt_tokens_details: { cached_tokens: 0 },
+            completion_tokens_details: { reasoning_tokens: 17 },
+          },
+        }),
+      ),
+    );
+
+    const result = await provider().generate(request);
+
+    expect(result.text).toBe('391');
+    expect(result.usage).toMatchObject({ outputTokens: 20, reasoningTokens: 17 });
+  });
+
   it('reports an unavailable provider as an error event rather than throwing', async () => {
     vi.stubGlobal(
       'fetch',

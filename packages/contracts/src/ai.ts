@@ -106,8 +106,20 @@ export type CreateAiRunRequest = z.infer<typeof createAiRunRequestSchema>;
 
 export const aiUsageSchema = z.object({
   inputTokens: z.number().int().nonnegative(),
+  /** Everything the model generated, its thinking included, as the provider counts it. */
   outputTokens: z.number().int().nonnegative(),
   cachedInputTokens: z.number().int().nonnegative(),
+  /**
+   * The part of `outputTokens` that was thinking, as the provider reported it
+   * in `completion_tokens_details.reasoning_tokens` (issue #392). A part,
+   * never an addition: the rest of the output is `outputTokens` minus this.
+   * Null or absent when the provider did not say, which is not the same as
+   * a model that did not think; a run is null as soon as one of its turns
+   * was. Only the count is ever kept, never the thinking (ADR-087).
+   */
+  reasoningTokens: z.number().int().nonnegative().nullable().optional(),
+  /** Prompt tokens written into a provider's cache; null or absent when not reported. */
+  cacheWriteTokens: z.number().int().nonnegative().nullable().optional(),
   provider: z.string(),
   /**
    * The upstream provider behind a gateway that served the request, e.g.

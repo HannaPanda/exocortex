@@ -51,6 +51,8 @@ const CLINE: ProviderPreset = {
     providerRouting: false,
     usageRequest: 'stream-options',
     envelope: 'data',
+    // Measured 2026-12-13 (issue #392): completion_tokens holds the thinking.
+    reasoningTokens: 'included',
     headers: () => ({}),
   },
   baseUrl: 'https://api.cline.bot/api/v1',

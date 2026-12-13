@@ -4,6 +4,11 @@ import { type AiUsage, mergeProviderRouting, type ProviderRouting } from '@exoco
 import { type Logger, withSpan } from '@exocortex/logger';
 
 import {
+  type CompletionUsage,
+  readCompletionTokens,
+  type ReasoningTokenSemantics,
+} from './completion-usage';
+import {
   AI_DEFAULT_LIMITS,
   type AiGenerateRequest,
   type AiGenerateResult,
@@ -45,6 +50,12 @@ export interface ChatCompletionsDialect {
   usageRequest: 'openrouter' | 'stream-options';
   /** The key a non-streamed answer is wrapped in (`{ "data": … }`), or null for none. */
   envelope: string | null;
+  /**
+   * Whether `completion_tokens` already holds the thinking its
+   * `reasoning_tokens` names (issue #392). Measured per endpoint, never
+   * assumed: see `ReasoningTokenSemantics`.
+   */
+  reasoningTokens: ReasoningTokenSemantics;
   /** Headers beside authorization and content type. */
   headers: (appUrl: string) => Record<string, string>;
 }
@@ -634,9 +645,7 @@ export class ChatCompletionsProvider implements AiProvider {
     firstTokenMs: number | null = null,
   ): AiUsage {
     return {
-      inputTokens: payload.usage?.prompt_tokens ?? 0,
-      outputTokens: payload.usage?.completion_tokens ?? 0,
-      cachedInputTokens: payload.usage?.prompt_tokens_details?.cached_tokens ?? 0,
+      ...readCompletionTokens(payload.usage, this.dialect.reasoningTokens),
       provider: this.id,
       servedBy:
         typeof payload.provider === 'string' && payload.provider.length > 0
@@ -649,13 +658,6 @@ export class ChatCompletionsProvider implements AiProvider {
       ...(firstTokenMs === null ? {} : { firstTokenMs }),
     };
   }
-}
-
-interface CompletionUsage {
-  prompt_tokens?: number;
-  completion_tokens?: number;
-  cost?: number;
-  prompt_tokens_details?: { cached_tokens?: number };
 }
 
 interface CompletionToolCall {

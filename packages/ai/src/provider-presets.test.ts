@@ -129,6 +129,65 @@ describe('the Cline preset', () => {
     expect(headers).not.toHaveProperty('HTTP-Referer');
   });
 
+  it('reads the thinking and the cache the way Cline reports them (issue #392)', async () => {
+    stubFetch(() =>
+      Response.json({
+        success: true,
+        data: {
+          model: 'vmc/cw-deepseek-v41-flash-1017-fallbacks',
+          choices: [{ finish_reason: 'stop', message: { content: '0' } }],
+          // As Cline answered on 2026-12-13, numbers only: the thinking is a
+          // part of completion_tokens, and here it was all of it.
+          usage: {
+            prompt_tokens: 5_143,
+            completion_tokens: 172,
+            total_tokens: 5_315,
+            cost: 0.00024402,
+            market_cost: 0.00024402,
+            cache_creation_input_tokens: 0,
+            prompt_tokens_details: { cached_tokens: 5_120 },
+            completion_tokens_details: { reasoning_tokens: 172, image_tokens: 0 },
+          },
+        },
+      }),
+    );
+
+    const result = await cline().generate(request);
+
+    expect(result.usage).toMatchObject({
+      inputTokens: 5_143,
+      cachedInputTokens: 5_120,
+      outputTokens: 172,
+      reasoningTokens: 172,
+      cacheWriteTokens: 0,
+      providerCostMicroUsd: 244,
+    });
+  });
+
+  it('reads the reasoning figure from the last chunk of a stream', async () => {
+    stubFetch(() =>
+      streamResponse([
+        { choices: [{ delta: { reasoning: 'denkt' } }] },
+        { choices: [{ delta: { content: '391' } }] },
+        {
+          choices: [{ delta: {}, finish_reason: 'stop' }],
+          usage: {
+            prompt_tokens: 44,
+            completion_tokens: 21,
+            cache_creation_input_tokens: 0,
+            prompt_tokens_details: { cached_tokens: 0 },
+            completion_tokens_details: { reasoning_tokens: 18 },
+          },
+        },
+      ]),
+    );
+
+    const events = await collect(cline().stream(request));
+    const usage = events.find((event) => event.type === 'usage');
+
+    expect(usage).toMatchObject({ usage: { outputTokens: 21, reasoningTokens: 18 } });
+  });
+
   it('measures the time to the first fragment of a stream', async () => {
     vi.stubGlobal(
       'fetch',
