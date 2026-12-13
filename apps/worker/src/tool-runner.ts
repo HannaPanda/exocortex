@@ -41,7 +41,6 @@ import {
   runExternalToolCall,
 } from './external-tool-call';
 import { createToolGate, WEB_FETCH_TOOL } from './tool-gate';
-import { schemaByDomain, type ToolSchemaPart } from './tool-schema-parts';
 import { describeToolImages, type ToolImageDescriber } from './tool-images';
 import {
   repeatHint,
@@ -52,6 +51,7 @@ import {
   WRITE_REPEAT_HINT_AT,
   writeRepeatHint,
 } from './tool-ledger';
+import { schemaByDomain, type ToolSchemaPart } from './tool-schema-parts';
 import { type AncestorChain } from './tool-scope';
 
 /** Every tool result is capped here so a single call can never eat the run's whole context. */
