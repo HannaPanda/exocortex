@@ -36,16 +36,31 @@ function turnSpeed(entry: Entry<'turn'>, t: Translate, format: RunFormat): strin
   return facts;
 }
 
-function turnLine(entry: Entry<'turn'>, t: Translate, format: RunFormat): EntryLine {
-  const tokens =
-    entry.inputTokens === null || entry.outputTokens === null
+/**
+ * The turn's token figures as the provider reported them (issue #392): the
+ * cached part of the input, the thinking inside the output and what it wrote
+ * into its cache, each only when it was reported and more than nothing.
+ */
+function turnTokens(entry: Entry<'turn'>, t: Translate, format: RunFormat): string[] {
+  if (entry.inputTokens === null || entry.outputTokens === null) return [];
+  const cached = entry.cachedInputTokens ?? 0;
+  const reasoning = entry.reasoningTokens ?? null;
+  const cacheWrite = entry.cacheWriteTokens ?? 0;
+  return [
+    t('turnTokens', {
+      input: format.count(entry.inputTokens),
+      output: format.count(entry.outputTokens),
+    }),
+    ...(cached > 0 ? [t('turnCached', { cached: format.count(cached) })] : []),
+    ...(reasoning === null || reasoning === 0
       ? []
-      : [
-          t('turnTokens', {
-            input: format.count(entry.inputTokens),
-            output: format.count(entry.outputTokens),
-          }),
-        ];
+      : [t('turnReasoningTokens', { reasoning: format.count(reasoning) })]),
+    ...(cacheWrite > 0 ? [t('turnCacheWrite', { tokens: format.count(cacheWrite) })] : []),
+  ];
+}
+
+function turnLine(entry: Entry<'turn'>, t: Translate, format: RunFormat): EntryLine {
+  const tokens = turnTokens(entry, t, format);
   // Which eXocortex provider answered is only worth a word when it is not the
   // usual one: a subscription, or the OpenRouter it fell back to (issue #187).
   const provider =

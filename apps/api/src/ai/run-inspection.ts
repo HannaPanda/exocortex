@@ -42,6 +42,7 @@ export interface InspectedRunRow {
   inputTokens: number | null;
   outputTokens: number | null;
   cachedInputTokens: number | null;
+  reasoningTokens: number | null;
   providerCostMicroUsd: number | null;
   estimatedCostMicroUsd: number | null;
   durationMs: number | null;
@@ -277,6 +278,7 @@ function summarize(events: readonly RecordedEvent[], row: InspectedRunRow) {
     inputTokens: row.inputTokens,
     outputTokens: row.outputTokens,
     cachedInputTokens: row.cachedInputTokens,
+    reasoningTokens: row.reasoningTokens,
     providerCostMicroUsd: row.providerCostMicroUsd,
     estimatedCostMicroUsd: row.estimatedCostMicroUsd,
   };

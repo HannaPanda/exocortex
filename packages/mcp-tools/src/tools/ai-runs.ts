@@ -155,6 +155,19 @@ function renderCost(cost: AiUsageCost): string {
     : `${formatMicroUsd(total)} (${notes.join(', ')})`;
 }
 
+/**
+ * The thinking inside the output (issue #392), only over the runs whose
+ * provider reported it, and said to be unknown when none did.
+ */
+function renderReasoning(tokens: AiUsageResponse['tokens'], runs: number): string {
+  if (tokens.reasoningRuns === 0) return 'Reasoning: von keinem Lauf gemeldet';
+  return (
+    `Reasoning: ${String(tokens.reasoning)} der ${String(tokens.reasoningOfOutput)} ` +
+    `Ausgabe-Tokens aus ${String(tokens.reasoningRuns)} von ${String(runs)} Läufen, die es ` +
+    `meldeten (übrige Ausgabe dort ${String(tokens.reasoningOfOutput - tokens.reasoning)})`
+  );
+}
+
 function renderUsage(usage: AiUsageResponse): string {
   const sections: string[] = [
     [
@@ -167,6 +180,7 @@ function renderUsage(usage: AiUsageResponse): string {
       `Kosten: ${renderCost(usage.cost)}`,
       `Tokens: ${String(usage.tokens.input)} hinein (davon ${String(usage.tokens.cachedInput)} ` +
         `zwischengespeichert), ${String(usage.tokens.output)} hinaus`,
+      renderReasoning(usage.tokens, usage.runs),
       `Dauer: Median ${usage.medianDurationMs === null ? 'unbekannt' : `${String(usage.medianDurationMs)} ms`}, ` +
         `95. Perzentil ${usage.p95DurationMs === null ? 'unbekannt' : `${String(usage.p95DurationMs)} ms`}`,
       `Werkzeugrunden insgesamt: ${String(usage.toolIterations)}`,
@@ -187,6 +201,8 @@ function renderUsage(usage: AiUsageResponse): string {
               `- ${row.displayName ?? row.model} (${row.model}` +
               `${row.kind === 'image' ? ', Titelbilder' : ''}): ${String(row.runs)} Läufe, ` +
               `${rate}, ${renderCost(row.cost)}, ` +
+              `Tokens ${String(row.tokens.input)} hinein, ${String(row.tokens.output)} hinaus` +
+              `${row.tokens.reasoningRuns === 0 ? '' : ` (davon ${String(row.tokens.reasoning)} Reasoning in ${String(row.tokens.reasoningRuns)} Läufen)`}, ` +
               `Median ${row.medianDurationMs === null ? 'unbekannt' : `${String(row.medianDurationMs)} ms`}`
             );
           }),
@@ -231,7 +247,8 @@ export const aiUsageTool: AnyToolDefinition = defineTool({
   description:
     'Wertet die KI-Nutzung des Deployments über einen Zeitraum aus, KI-erzeugte Titelbilder ' +
     'eingeschlossen: Läufe nach Status, ' +
-    'Erfolgsquote, Kosten (gemeldet und geschätzt getrennt), Tokens rein/raus, Dauer als ' +
+    'Erfolgsquote, Kosten (gemeldet und geschätzt getrennt), Tokens rein/raus samt ' +
+    'Cache-Anteil und dem vom Anbieter gemeldeten Reasoning in der Ausgabe, Dauer als ' +
     'Median und 95. Perzentil, Aufschlüsselung nach Modell und die Fehlercodes mit ihrer ' +
     'Häufigkeit. Ohne Angabe die letzten 30 Tage. Braucht Administratorrechte.',
   inputSchema: z.object({

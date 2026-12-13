@@ -4,7 +4,7 @@ import { type AiRunInspection } from '@exocortex/contracts';
 
 import { type ExocortexApiClient } from '../client.js';
 
-import { aiRunInspectTool } from './ai-run-inspection.js';
+import { aiRunInspectTool, describeTokens } from './ai-run-inspection.js';
 
 const inspection: AiRunInspection = {
   run: {
@@ -53,6 +53,7 @@ const inspection: AiRunInspection = {
     inputTokens: 4200,
     outputTokens: 300,
     cachedInputTokens: 0,
+    reasoningTokens: 240,
     providerCostMicroUsd: 83_000,
     estimatedCostMicroUsd: null,
   },
@@ -126,6 +127,30 @@ describe('aiRunInspectTool (issue #145)', () => {
       '+3.0 s exo_web_fetch succeeded, 5000 Zeichen, Fremdinhalt (web) (0.8 s)',
     );
     expect(result.text).toContain('Korrelations-ID: corr-1');
+  });
+
+  it('says the thinking inside the output and leaves an unreported figure unknown (issue #392)', async () => {
+    expect(
+      describeTokens({
+        inputTokens: 4200,
+        cachedInputTokens: 0,
+        outputTokens: 300,
+        reasoningTokens: 240,
+      }),
+    ).toBe(
+      '4200 Tokens hinein (davon 0 aus dem Cache), 300 hinaus (davon 240 Reasoning, 60 übrige Ausgabe)',
+    );
+    expect(
+      describeTokens({
+        inputTokens: 4200,
+        cachedInputTokens: 0,
+        outputTokens: 300,
+        reasoningTokens: null,
+      }),
+    ).toContain('300 hinaus (Reasoning nicht gemeldet)');
+    expect(
+      describeTokens({ inputTokens: 4200, cachedInputTokens: 0, outputTokens: 300 }),
+    ).not.toContain('Reasoning 0');
   });
 
   it('names foreign text a run inherited from its conversation (issue #397)', async () => {

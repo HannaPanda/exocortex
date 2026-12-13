@@ -1783,7 +1783,7 @@
     "title": "What AI cost",
     "summary": "Every run is logged with model, tokens, and cost, broken down by workspace and time period. This turns \"what is this actually costing me\" into a page rather than a guess.",
     "details": {
-      "p1": "Every run is logged: which model, which provider, how many tokens in and out, what it cost, and what it belonged to. The overview aggregates this by workspace and time period.",
+      "p1": "Every run is recorded: which model, which provider, how many tokens in (and how many of those from the cache) and out, how much of the output was reasoning, what it cost, and what it belonged to. The overview summarizes this by workspace and time period. Reasoning is listed as reported by the provider, as part of the output; if the provider reports nothing, it says “not reported” and never zero.",
       "p2": "This answers the questions usually only answered by a provider bill at the end of the month: which workspace consumes the most, which automation is more expensive than expected, whether switching to a smaller model was worth it.",
       "p3": "The numbers are actual records, not estimates; they come from the provider’s per-call billing. Complete requests and responses are kept only for a configurable duration, while the numbers remain."
     },

@@ -141,6 +141,14 @@ export const aiRunTurnEventDataSchema = z.object({
   inputTokens: count.nullable(),
   outputTokens: count.nullable(),
   cachedInputTokens: count.nullable(),
+  /**
+   * The thinking inside `outputTokens`, as the provider reported it (issue
+   * #392). Null when it did not say; absent on turns recorded before it was
+   * kept, which equally means nobody knows.
+   */
+  reasoningTokens: count.nullable().optional(),
+  /** Prompt tokens written into the provider's cache, when it said. */
+  cacheWriteTokens: count.nullable().optional(),
   costMicroUsd: count.nullable(),
   toolCalls: count,
   /** Whether the model thought before answering. The thinking itself is never kept. */
@@ -457,6 +465,12 @@ export const aiRunInspectionSchema = z.object({
     inputTokens: count.nullable(),
     outputTokens: count.nullable(),
     cachedInputTokens: count.nullable(),
+    /**
+     * The thinking inside `outputTokens` over the whole run (issue #392);
+     * null when any turn's provider did not report it, and on every run
+     * recorded before it was kept.
+     */
+    reasoningTokens: count.nullable(),
     /** Cost as the provider reported it. */
     providerCostMicroUsd: count.nullable(),
     /** Cost from the price list, only where the provider reported none. */

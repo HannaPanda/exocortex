@@ -52,6 +52,7 @@ const row = {
   inputTokens: 5000,
   outputTokens: 300,
   cachedInputTokens: 0,
+  reasoningTokens: 240,
   providerCostMicroUsd: 83_000,
   estimatedCostMicroUsd: null,
   durationMs: 9000,
@@ -220,6 +221,18 @@ describe('the run inspection (issue #145)', () => {
       durationMs: 9000,
       providerCostMicroUsd: 83_000,
     });
+  });
+
+  it("carries the run's reasoning figure as a part of its output (issue #392)", () => {
+    expect(inspection.summary).toMatchObject({ outputTokens: 300, reasoningTokens: 240 });
+    const unknown = buildRunInspection({
+      run,
+      row: { ...row, reasoningTokens: null },
+      events: [],
+      relations: { attention: [], changesets: [], checkpoints: [], resumedFrom: [] },
+      titles: { documents: new Map(), savedQueries: new Map() },
+    });
+    expect(unknown.summary.reasoningTokens).toBeNull();
   });
 
   it('names only the pages the reader may see', () => {

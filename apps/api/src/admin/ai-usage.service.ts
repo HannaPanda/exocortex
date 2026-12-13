@@ -52,6 +52,9 @@ interface AggregateRow {
   inputTokens: bigint | null;
   outputTokens: bigint | null;
   cachedInputTokens: bigint | null;
+  reasoningTokens: bigint | null;
+  reasoningRuns: bigint;
+  reasoningOfOutput: bigint | null;
   measuredMicroUsd: bigint | null;
   estimatedMicroUsd: bigint | null;
   measuredRuns: bigint;
@@ -65,6 +68,9 @@ function toTokens(row: AggregateRow): AiUsageTokens {
     input: toInt(row.inputTokens),
     output: toInt(row.outputTokens),
     cachedInput: toInt(row.cachedInputTokens),
+    reasoning: toInt(row.reasoningTokens),
+    reasoningRuns: toInt(row.reasoningRuns),
+    reasoningOfOutput: toInt(row.reasoningOfOutput),
   };
 }
 
@@ -179,6 +185,10 @@ export class AiUsageService {
         COALESCE(SUM("inputTokens"), 0) AS "inputTokens",
         COALESCE(SUM("outputTokens"), 0) AS "outputTokens",
         COALESCE(SUM("cachedInputTokens"), 0) AS "cachedInputTokens",
+        COALESCE(SUM("reasoningTokens"), 0) AS "reasoningTokens",
+        COUNT("reasoningTokens") AS "reasoningRuns",
+        COALESCE(SUM("outputTokens") FILTER (WHERE "reasoningTokens" IS NOT NULL), 0)
+          AS "reasoningOfOutput",
         COALESCE(SUM("providerCostMicroUsd"), 0) AS "measuredMicroUsd",
         COALESCE(SUM("estimatedCostMicroUsd"), 0) AS "estimatedMicroUsd",
         COUNT("providerCostMicroUsd") AS "measuredRuns",
@@ -258,6 +268,10 @@ export class AiUsageService {
         COALESCE(SUM(r."inputTokens"), 0) AS "inputTokens",
         COALESCE(SUM(r."outputTokens"), 0) AS "outputTokens",
         COALESCE(SUM(r."cachedInputTokens"), 0) AS "cachedInputTokens",
+        COALESCE(SUM(r."reasoningTokens"), 0) AS "reasoningTokens",
+        COUNT(r."reasoningTokens") AS "reasoningRuns",
+        COALESCE(SUM(r."outputTokens") FILTER (WHERE r."reasoningTokens" IS NOT NULL), 0)
+          AS "reasoningOfOutput",
         COALESCE(SUM(r."providerCostMicroUsd"), 0) AS "measuredMicroUsd",
         COALESCE(SUM(r."estimatedCostMicroUsd"), 0) AS "estimatedMicroUsd",
         COUNT(r."providerCostMicroUsd") AS "measuredRuns",

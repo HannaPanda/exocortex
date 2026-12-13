@@ -1783,7 +1783,7 @@
     "title": "Was die KI gekostet hat",
     "summary": "Jeder Lauf wird mit Modell, Token und Kosten verbucht, aufgeschlüsselt nach Arbeitsbereich und Zeitraum. Damit ist \"was kostet mich das eigentlich\" eine Seite und keine Schätzung.",
     "details": {
-      "p1": "Jeder Lauf wird verbucht: welches Modell, welcher Anbieter, wie viele Token hinein und hinaus, was es gekostet hat und wozu er gehörte. Die Übersicht fasst das nach Arbeitsbereich und Zeitraum zusammen.",
+      "p1": "Jeder Lauf wird verbucht: welches Modell, welcher Anbieter, wie viele Token hinein (und wie viele davon aus dem Zwischenspeicher) und hinaus, wie viel der Ausgabe Nachdenken (Reasoning) war, was es gekostet hat und wozu er gehörte. Die Übersicht fasst das nach Arbeitsbereich und Zeitraum zusammen. Das Reasoning steht da, wie der Anbieter es meldet, als Teil der Ausgabe; meldet er nichts, steht dort „nicht gemeldet“ und nie eine Null.",
       "p2": "Damit beantwortest du die Fragen, die sonst nur eine Anbieterrechnung am Monatsende beantwortet: welcher Arbeitsbereich verbraucht das meiste, welche Automation ist teurer als gedacht, hat sich der Wechsel auf ein kleineres Modell gelohnt.",
       "p3": "Die Zahlen sind Buchungen und keine Schätzung, sie stammen aus der Abrechnung des Anbieters pro Aufruf. Die vollständigen Anfragen und Antworten werden nur eine einstellbare Zeit lang aufgehoben, die Zahlen bleiben."
     },

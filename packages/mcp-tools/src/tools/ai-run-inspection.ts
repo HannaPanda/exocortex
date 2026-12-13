@@ -42,12 +42,41 @@ type TimelineEntryOf<K extends AiRunTimelineEntry['kind']> = Extract<
   { kind: K }
 >;
 
+/**
+ * Input, its cached part, output and the thinking inside it, as the provider
+ * reported them (issue #392). The rest of the output is derived, and an
+ * unreported reasoning figure is said to be unknown rather than shown as 0.
+ */
+export function describeTokens(figures: {
+  inputTokens: number | null;
+  cachedInputTokens: number | null;
+  outputTokens: number | null;
+  reasoningTokens?: number | null;
+}): string {
+  const { inputTokens, cachedInputTokens, outputTokens } = figures;
+  const reasoning = figures.reasoningTokens ?? null;
+  const cached =
+    inputTokens === null || cachedInputTokens === null
+      ? ''
+      : ` (davon ${String(cachedInputTokens)} aus dem Cache)`;
+  const thinking =
+    outputTokens === null
+      ? ''
+      : reasoning === null
+        ? ' (Reasoning nicht gemeldet)'
+        : ` (davon ${String(reasoning)} Reasoning, ${String(outputTokens - reasoning)} übrige Ausgabe)`;
+  return (
+    `${String(inputTokens ?? '?')} Tokens hinein${cached}, ` +
+    `${String(outputTokens ?? '?')} hinaus${thinking}`
+  );
+}
+
 function renderTurn(entry: TimelineEntryOf<'turn'>): string {
   const servedBy = entry.servedBy === null ? '' : ` über ${entry.servedBy}`;
   const failure = entry.failureCode === null ? '' : `, Fehler ${entry.failureCode}`;
   return (
     `Modellrunde ${String(entry.index)}: ${entry.model}${servedBy}, ` +
-    `${String(entry.inputTokens ?? '?')} Tokens hinein, ${String(entry.outputTokens ?? '?')} hinaus, ` +
+    `${describeTokens(entry)}, ` +
     `Ende ${entry.finishReason}${failure}`
   );
 }
@@ -181,7 +210,7 @@ function renderInspection(inspection: AiRunInspection): string {
         `(${String(summary.failedToolCalls)} nicht erfolgreich)`,
       `Anbieter: ${summary.providers.length === 0 ? 'nicht gemeldet' : summary.providers.join(', ')}` +
         `, Wechsel: ${String(summary.providerSwitches)}`,
-      `Tokens: ${String(summary.inputTokens ?? '?')} hinein, ${String(summary.outputTokens ?? '?')} hinaus, Kosten: ${cost}`,
+      `Tokens: ${describeTokens(summary)}, Kosten: ${cost}`,
       `Schreibmodus: ${inspection.policy.writeMode ?? 'nicht festgehalten'}` +
         (inspection.policy.autonomousPages.length === 0
           ? ''
@@ -252,7 +281,8 @@ export const aiRunInspectTool: AnyToolDefinition = defineTool({
   name: 'exo_ai_run_inspect',
   description:
     'Zeigt, was ein KI-Lauf getan hat und woraus sein Kontext bestand: Zeitleiste mit ' +
-    'Modellrunden (Modell, Anbieter, Tokens, Kosten), Werkzeugaufrufen (Ziel, Dauer, Ergebnis, ' +
+    'Modellrunden (Modell, Anbieter, Tokens samt Cache und gemeldetem Reasoning, Kosten), ' +
+    'Werkzeugaufrufen (Ziel, Dauer, Ergebnis, ' +
     'Fremdinhalt), Rückfragen, Fortsetzungen und Vorschlägen, dazu die Zusammensetzung des ' +
     'Prompts nach Teilen und Quellen sowie Korrelations- und Trace-ID. Enthält nie Prompt- ' +
     'oder Antworttext.',

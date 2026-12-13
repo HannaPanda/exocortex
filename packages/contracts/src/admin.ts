@@ -149,6 +149,17 @@ export const aiUsageTokensSchema = z.object({
   output: z.number().int().nonnegative(),
   /** Subset of `input` the provider served from its prompt cache. */
   cachedInput: z.number().int().nonnegative(),
+  /**
+   * Thinking as the providers reported it (issue #392): a part of `output`,
+   * summed only over the `reasoningRuns` runs that reported a figure, whose
+   * whole output was `reasoningOfOutput`. The rest of that output is
+   * `reasoningOfOutput - reasoning`. Runs without a figure (older ones, or a
+   * provider that does not say) are left out of all three rather than
+   * counted as zero, so `reasoningRuns: 0` means unknown, not "no thinking".
+   */
+  reasoning: z.number().int().nonnegative(),
+  reasoningRuns: z.number().int().nonnegative(),
+  reasoningOfOutput: z.number().int().nonnegative(),
 });
 export type AiUsageTokens = z.infer<typeof aiUsageTokensSchema>;
 

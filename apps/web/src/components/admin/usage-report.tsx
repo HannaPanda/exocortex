@@ -9,6 +9,7 @@ import {
   type AiUsageDay,
   type AiUsageResponse,
   type AiUsageStatusCounts,
+  type AiUsageTokens,
 } from '@exocortex/contracts';
 import {
   Button,
@@ -115,6 +116,24 @@ function runBreakdown(t: Translator, byStatus: AiUsageStatusCounts): string | un
  * only of reported costs counts every unreported run as free. Showing the sum
  * and then saying how much of it was calculated is the honest version.
  */
+/**
+ * The thinking inside the output (issue #392), said only over the runs whose
+ * provider reported a figure. Runs without one are unknown rather than zero,
+ * so the share is of their output alone and the sentence names how many.
+ */
+function reasoningNote(t: Translator, format: Formatter, tokens: AiUsageTokens): string {
+  if (tokens.reasoningRuns === 0) return t('reasoningUnreported');
+  return t('reasoningShare', {
+    reasoning: format.number(tokens.reasoning),
+    share:
+      tokens.reasoningOfOutput === 0
+        ? '–'
+        : format.number(tokens.reasoning / tokens.reasoningOfOutput, PERCENT),
+    runs: tokens.reasoningRuns,
+    rest: format.number(tokens.reasoningOfOutput - tokens.reasoning),
+  });
+}
+
 function CostSummary({ cost }: { cost: AiUsageCost }) {
   const t = useTranslations('admin.usage');
   const format = useFormatter();
@@ -299,6 +318,11 @@ function ModelTable({ usage }: { usage: AiUsageResponse }) {
               </TableCell>
               <TableCell label={t('tokens')} className="text-right tabular-nums">
                 {format.number(row.tokens.input)} / {format.number(row.tokens.output)}
+                {row.tokens.reasoningRuns === 0 ? null : (
+                  <div className="text-xs text-muted-foreground">
+                    {t('reasoning', { reasoning: format.number(row.tokens.reasoning) })}
+                  </div>
+                )}
               </TableCell>
               <TableCell label={t('cost')} className="text-right tabular-nums">
                 {formatMicroUsd(format, row.cost.measuredMicroUsd + row.cost.estimatedMicroUsd)}
@@ -427,13 +451,19 @@ export function UsageReport() {
             note={t('successRateNote')}
           />
           <Readout
-            label={t('tokens')}
-            value={`${format.number(usage.tokens.input)} / ${format.number(usage.tokens.output)}`}
+            label={t('inputTokens')}
+            value={format.number(usage.tokens.input)}
             note={
               cachedShare === null
                 ? undefined
                 : t('cachedShare', { share: format.number(cachedShare, PERCENT) })
             }
+          />
+          <Readout
+            label={t('outputTokens')}
+            value={format.number(usage.tokens.output)}
+            note={reasoningNote(t, format, usage.tokens)}
+            data-testid="usage-metric-output"
           />
           <Readout
             label={t('duration')}

@@ -38,6 +38,43 @@ function statusVariant(
   return 'destructive';
 }
 
+/**
+ * The thinking inside the output, as the provider reported it (issue #392).
+ * A part of "hinaus", never added to it; the rest is derived here and never
+ * stored. Unreported stays unknown: a run where any turn's provider said
+ * nothing has no reasoning figure, and that is said rather than shown as 0.
+ */
+function ReasoningReadout({
+  summary,
+  format,
+}: {
+  summary: AiRunInspection['summary'];
+  format: RunFormat;
+}) {
+  const t = useTranslations('runInspector.summary');
+  if (summary.outputTokens === null) return null;
+  const reasoning = summary.reasoningTokens;
+  return (
+    <Readout
+      label={t('reasoning')}
+      value={
+        reasoning === null
+          ? t('reasoningUnreported')
+          : t('reasoningValue', {
+              reasoning: format.count(reasoning),
+              output: format.count(summary.outputTokens),
+            })
+      }
+      note={
+        reasoning === null
+          ? t('reasoningUnreportedNote')
+          : t('reasoningRest', { rest: format.count(summary.outputTokens - reasoning) })
+      }
+      data-testid="run-summary-reasoning"
+    />
+  );
+}
+
 function Summary({ inspection, format }: { inspection: AiRunInspection; format: RunFormat }) {
   const t = useTranslations('runInspector.summary');
   const { summary } = inspection;
@@ -84,6 +121,7 @@ function Summary({ inspection, format }: { inspection: AiRunInspection; format: 
               : t('tokensCached', { cached: format.count(summary.cachedInputTokens) })
           }
         />
+        <ReasoningReadout summary={summary} format={format} />
         <Readout label={t('cost')} value={cost} />
       </div>
     </section>

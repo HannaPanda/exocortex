@@ -1783,7 +1783,7 @@
     "title": "Ce que l’IA a coûté",
     "summary": "Chaque exécution est enregistrée avec son modèle, ses jetons et son coût, ventilée par espace de travail et par période. Ainsi, « combien cela me coûte-t-il vraiment » devient une page et non une estimation.",
     "details": {
-      "p1": "Chaque exécution est enregistrée : quel modèle, quel fournisseur, combien de jetons en entrée et en sortie, ce que cela a coûté et à quoi elle appartenait. La vue d’ensemble regroupe tout cela par espace de travail et par période.",
+      "p1": "Chaque exécution est enregistrée : quel modèle, quel fournisseur, combien de jetons en entrée (et combien d’entre eux proviennent du cache) et en sortie, quelle part de la sortie correspondait au raisonnement (reasoning), combien cela a coûté et à quoi elle était associée. La vue d’ensemble regroupe ces informations par espace de travail et par période. Le raisonnement s’affiche tel que le fournisseur le transmet, comme faisant partie de la sortie ; s’il ne transmet rien, la mention « non communiqué » apparaît, et jamais un zéro.",
       "p2": "Tu réponds ainsi aux questions que seule la facture de fin de mois d’un fournisseur permettait d’éclaircir : quel espace de travail consomme le plus, quelle automatisation coûte plus cher que prévu, le passage à un modèle plus petit a-t-il valu la peine.",
       "p3": "Ces chiffres correspondent à des écritures réelles et non à une estimation ; ils proviennent de la facturation par appel du fournisseur. Les requêtes et réponses complètes ne sont conservées que pendant une durée configurable, mais les chiffres restent."
     },

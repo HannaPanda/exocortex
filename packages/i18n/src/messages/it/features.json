@@ -1783,7 +1783,7 @@
     "title": "Quanto è costata l’IA",
     "summary": "Ogni esecuzione viene registrata con modello, token e costi, suddivisa per area di lavoro e periodo. Così «quanto mi costa in realtà?» diventa una pagina precisa e non una stima.",
     "details": {
-      "p1": "Ogni esecuzione viene registrata: quale modello, quale provider, quanti token in entrata e in uscita, quanto è costata e a cosa era associata. La panoramica raggruppa tutto per area di lavoro e periodo.",
+      "p1": "Ogni esecuzione viene registrata: quale modello, quale provider, quanti token in entrata (e quanti di essi dalla cache) e in uscita, quanta parte dell’output era ragionamento (reasoning), quanto è costata e a cosa apparteneva. La panoramica riassume tutto per area di lavoro e periodo di tempo. Il reasoning è riportato così come comunicato dal provider, come parte dell’output; se non comunica nulla, appare «non segnalato» e mai uno zero.",
       "p2": "In questo modo rispondi alle domande a cui altrimenti risponderebbe solo la fattura del provider a fine mese: quale area di lavoro consuma di più, quale automazione costa più del previsto, se è valsa la pena passare a un modello più piccolo.",
       "p3": "I numeri sono registrazioni contabili effettive e non una stima, provengono dalla fatturazione del provider per singola chiamata. I prompt e le risposte complete vengono conservati solo per un periodo configurabile, i numeri restano."
     },

@@ -1783,7 +1783,7 @@
     "title": "Koszty korzystania ze sztucznej inteligencji",
     "summary": "Każde uruchomienie jest rejestrowane z uwzględnieniem modelu, liczby tokenów i kosztów, w podziale na obszar roboczy i okres. Dzięki temu odpowiedź na pytanie „ile mnie to właściwie kosztuje” to jedna strona, a nie szacunki.",
     "details": {
-      "p1": "Każde uruchomienie jest rejestrowane: jaki model, jaki dostawca, ile tokenów wejściowych i wyjściowych, jaki był koszt i czego dotyczyło. Zestawienie podsumowuje te dane według obszaru roboczego i okresu.",
+      "p1": "Każde uruchomienie jest rejestrowane: jaki model, jaki dostawca, ile tokenów wejściowych (i ile z nich z pamięci podręcznej) oraz wyjściowych, jaka część odpowiedzi stanowiła myślenie (reasoning), ile to kosztowało i do czego należało. Przegląd podsumowuje to według obszaru roboczego i przedziału czasu. Reasoning jest wyświetlany tak, jak zgłasza go dostawca, jako część odpowiedzi; jeśli dostawca nic nie zgłasza, pojawia się informacja „nie zgłoszono”, a nigdy zero.",
       "p2": "W ten sposób odpowiadasz na pytania, na które zazwyczaj odpowiada dopiero faktura od dostawcy na koniec miesiąca: który obszar roboczy zużywa najwięcej, która automatyzacja jest droższa, niż zakładano, czy przejście na mniejszy model się opłaciło.",
       "p3": "Liczby te są faktycznymi rozliczeniami, a nie szacunkami – pochodzą z rozliczeń dostawcy za każde wywołanie. Pełne zapytania i odpowiedzi są przechowywane tylko przez konfigurowalny czas, ale same liczby pozostają."
     },

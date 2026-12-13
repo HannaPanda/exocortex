@@ -1948,6 +1948,10 @@
       "source": "e78e552eb6860722",
       "output": "25f67f2e4c763f1e"
     },
+    "admin.usage.inputTokens": {
+      "source": "fd84c0c7b22184d9",
+      "output": "dd856eeb50463bae"
+    },
     "admin.usage.loadFailed": {
       "source": "12a209e9cf9802f4",
       "output": "2539b9247508e285"
@@ -1992,6 +1996,10 @@
       "source": "ff461e69984d7e2f",
       "output": "5e2c614c23f02239"
     },
+    "admin.usage.modelTable.reasoning": {
+      "source": "3ba28569efec5e4d",
+      "output": "c0d4941d5769b3f2"
+    },
     "admin.usage.modelTable.runs": {
       "source": "3960fc83a23a77cb",
       "output": "848f54e89660cea4"
@@ -2019,6 +2027,10 @@
     "admin.usage.noRunsTitle": {
       "source": "ef86957b711a55ac",
       "output": "daad1c5016528651"
+    },
+    "admin.usage.outputTokens": {
+      "source": "313d9c8ae033d7c5",
+      "output": "a9b50ea0c4a7e346"
     },
     "admin.usage.p95": {
       "source": "5c65417a6c112605",
@@ -2048,6 +2060,14 @@
       "source": "cc40c59738eb2f6d",
       "output": "7f920bb639c93075"
     },
+    "admin.usage.reasoningShare": {
+      "source": "266222600eb4c1f9",
+      "output": "19e331d7cac99e86"
+    },
+    "admin.usage.reasoningUnreported": {
+      "source": "5fe5051d25406bd0",
+      "output": "0e7c5fc011420200"
+    },
     "admin.usage.runs": {
       "source": "3960fc83a23a77cb",
       "output": "848f54e89660cea4"
@@ -2075,10 +2095,6 @@
     "admin.usage.successRateNote": {
       "source": "60e6ebab501b51ff",
       "output": "46ea8376252ef7a3"
-    },
-    "admin.usage.tokens": {
-      "source": "548b01939299eb30",
-      "output": "948b2464b56a39c2"
     },
     "admin.usage.toolIterations": {
       "source": "b75e72d44fab3070",
@@ -17437,8 +17453,8 @@
       "output": "84f812e6bd876409"
     },
     "features.kosten.details.p1": {
-      "source": "cc0fea537b6bda74",
-      "output": "33b6bca56938375b"
+      "source": "6b3c74f6bc4502e6",
+      "output": "6f319feceea4104e"
     },
     "features.kosten.details.p2": {
       "source": "f62f16547f3cdcb7",
@@ -22124,6 +22140,26 @@
       "source": "643ff6fe2676c156",
       "output": "2087cb5f8b636549"
     },
+    "runInspector.summary.reasoning": {
+      "source": "a73eee67b93635ca",
+      "output": "5b02063e60b42f00"
+    },
+    "runInspector.summary.reasoningRest": {
+      "source": "86e617606dd3851a",
+      "output": "1cb7cfe656ee6ad1"
+    },
+    "runInspector.summary.reasoningUnreported": {
+      "source": "643ff6fe2676c156",
+      "output": "2087cb5f8b636549"
+    },
+    "runInspector.summary.reasoningUnreportedNote": {
+      "source": "c27a1d91ec5df473",
+      "output": "a51d297d61ad2ef2"
+    },
+    "runInspector.summary.reasoningValue": {
+      "source": "0b92f6526b590c83",
+      "output": "1cd2b95953160a7a"
+    },
     "runInspector.summary.tokens": {
       "source": "a039dfb9628b53dd",
       "output": "a039dfb9628b53dd"
@@ -22308,6 +22344,14 @@
       "source": "2b8f9f65fe82f49e",
       "output": "5680ff62025724fc"
     },
+    "runInspector.timeline.turnCacheWrite": {
+      "source": "af081de84e763a03",
+      "output": "2e345153027c1a79"
+    },
+    "runInspector.timeline.turnCached": {
+      "source": "480311ac4e4d271c",
+      "output": "fa09a5fac9467e12"
+    },
     "runInspector.timeline.turnFailed": {
       "source": "7e3fac046b10d873",
       "output": "c9aa5d2192be4db8"
@@ -22323,6 +22367,10 @@
     "runInspector.timeline.turnReasoned": {
       "source": "ade62b2fff4105bb",
       "output": "b8192353a3982b4f"
+    },
+    "runInspector.timeline.turnReasoningTokens": {
+      "source": "3ba28569efec5e4d",
+      "output": "c0d4941d5769b3f2"
     },
     "runInspector.timeline.turnServedBy": {
       "source": "125f9e4c7aeadc25",
@@ -33774,6 +33822,10 @@
       "source": "e78e552eb6860722",
       "output": "4f7a57acd5f7913d"
     },
+    "admin.usage.inputTokens": {
+      "source": "fd84c0c7b22184d9",
+      "output": "f466ef544d96d271"
+    },
     "admin.usage.loadFailed": {
       "source": "12a209e9cf9802f4",
       "output": "ecf440eac19e98bd"
@@ -33818,6 +33870,10 @@
       "source": "ff461e69984d7e2f",
       "output": "a5ab3212dad17406"
     },
+    "admin.usage.modelTable.reasoning": {
+      "source": "3ba28569efec5e4d",
+      "output": "5c97f517dd81fd61"
+    },
     "admin.usage.modelTable.runs": {
       "source": "3960fc83a23a77cb",
       "output": "778f4381b6c33d9a"
@@ -33845,6 +33901,10 @@
     "admin.usage.noRunsTitle": {
       "source": "ef86957b711a55ac",
       "output": "b6b6bae6dd956930"
+    },
+    "admin.usage.outputTokens": {
+      "source": "313d9c8ae033d7c5",
+      "output": "6937c4070b73ae07"
     },
     "admin.usage.p95": {
       "source": "5c65417a6c112605",
@@ -33874,6 +33934,14 @@
       "source": "cc40c59738eb2f6d",
       "output": "f21b7e014222ce14"
     },
+    "admin.usage.reasoningShare": {
+      "source": "266222600eb4c1f9",
+      "output": "36bd4fc19aab964a"
+    },
+    "admin.usage.reasoningUnreported": {
+      "source": "5fe5051d25406bd0",
+      "output": "12873bf0cecbd3e6"
+    },
     "admin.usage.runs": {
       "source": "3960fc83a23a77cb",
       "output": "778f4381b6c33d9a"
@@ -33901,10 +33969,6 @@
     "admin.usage.successRateNote": {
       "source": "60e6ebab501b51ff",
       "output": "e2ba1d1401d7a88d"
-    },
-    "admin.usage.tokens": {
-      "source": "548b01939299eb30",
-      "output": "f5b814b1dca637c7"
     },
     "admin.usage.toolIterations": {
       "source": "b75e72d44fab3070",
@@ -49263,8 +49327,8 @@
       "output": "40da9532bb558229"
     },
     "features.kosten.details.p1": {
-      "source": "cc0fea537b6bda74",
-      "output": "27207aa47c5c2ae9"
+      "source": "6b3c74f6bc4502e6",
+      "output": "8259a4f7016c2dda"
     },
     "features.kosten.details.p2": {
       "source": "f62f16547f3cdcb7",
@@ -53950,6 +54014,26 @@
       "source": "643ff6fe2676c156",
       "output": "a834d002b87347eb"
     },
+    "runInspector.summary.reasoning": {
+      "source": "a73eee67b93635ca",
+      "output": "085888746269e819"
+    },
+    "runInspector.summary.reasoningRest": {
+      "source": "86e617606dd3851a",
+      "output": "b6224a66f7e6a676"
+    },
+    "runInspector.summary.reasoningUnreported": {
+      "source": "643ff6fe2676c156",
+      "output": "9c75001bce341ddc"
+    },
+    "runInspector.summary.reasoningUnreportedNote": {
+      "source": "c27a1d91ec5df473",
+      "output": "c341fc67aba3e38d"
+    },
+    "runInspector.summary.reasoningValue": {
+      "source": "0b92f6526b590c83",
+      "output": "68cffe52d5a128b9"
+    },
     "runInspector.summary.tokens": {
       "source": "a039dfb9628b53dd",
       "output": "a039dfb9628b53dd"
@@ -54134,6 +54218,14 @@
       "source": "2b8f9f65fe82f49e",
       "output": "3809caeea623b19d"
     },
+    "runInspector.timeline.turnCacheWrite": {
+      "source": "af081de84e763a03",
+      "output": "8335c1d16e4b23a7"
+    },
+    "runInspector.timeline.turnCached": {
+      "source": "480311ac4e4d271c",
+      "output": "33fce64d9d37374f"
+    },
     "runInspector.timeline.turnFailed": {
       "source": "7e3fac046b10d873",
       "output": "c9aa5d2192be4db8"
@@ -54149,6 +54241,10 @@
     "runInspector.timeline.turnReasoned": {
       "source": "ade62b2fff4105bb",
       "output": "b9fa18b34e15afee"
+    },
+    "runInspector.timeline.turnReasoningTokens": {
+      "source": "3ba28569efec5e4d",
+      "output": "5c97f517dd81fd61"
     },
     "runInspector.timeline.turnServedBy": {
       "source": "125f9e4c7aeadc25",
@@ -65600,6 +65696,10 @@
       "source": "e78e552eb6860722",
       "output": "336a8d1983a4205a"
     },
+    "admin.usage.inputTokens": {
+      "source": "fd84c0c7b22184d9",
+      "output": "a9101d5d88155cc5"
+    },
     "admin.usage.loadFailed": {
       "source": "12a209e9cf9802f4",
       "output": "9acbe8df6d0d1d0e"
@@ -65644,6 +65744,10 @@
       "source": "ff461e69984d7e2f",
       "output": "e61bbb839ef8d8cb"
     },
+    "admin.usage.modelTable.reasoning": {
+      "source": "3ba28569efec5e4d",
+      "output": "17a55c6732b05517"
+    },
     "admin.usage.modelTable.runs": {
       "source": "3960fc83a23a77cb",
       "output": "1fc42f7bddca61a1"
@@ -65671,6 +65775,10 @@
     "admin.usage.noRunsTitle": {
       "source": "ef86957b711a55ac",
       "output": "5c9526c5e56b5424"
+    },
+    "admin.usage.outputTokens": {
+      "source": "313d9c8ae033d7c5",
+      "output": "fdaba4369ab6b0c0"
     },
     "admin.usage.p95": {
       "source": "5c65417a6c112605",
@@ -65700,6 +65808,14 @@
       "source": "cc40c59738eb2f6d",
       "output": "5ce6303bdc6b8930"
     },
+    "admin.usage.reasoningShare": {
+      "source": "266222600eb4c1f9",
+      "output": "5c56bc6fa5865eb5"
+    },
+    "admin.usage.reasoningUnreported": {
+      "source": "5fe5051d25406bd0",
+      "output": "c7f10aa29b335679"
+    },
     "admin.usage.runs": {
       "source": "3960fc83a23a77cb",
       "output": "1fc42f7bddca61a1"
@@ -65727,10 +65843,6 @@
     "admin.usage.successRateNote": {
       "source": "60e6ebab501b51ff",
       "output": "71756c619b1a0192"
-    },
-    "admin.usage.tokens": {
-      "source": "548b01939299eb30",
-      "output": "05d54e92165a8267"
     },
     "admin.usage.toolIterations": {
       "source": "b75e72d44fab3070",
@@ -81089,8 +81201,8 @@
       "output": "abdc873713d4364a"
     },
     "features.kosten.details.p1": {
-      "source": "cc0fea537b6bda74",
-      "output": "76581613c17ede61"
+      "source": "6b3c74f6bc4502e6",
+      "output": "c8165cd44da668e1"
     },
     "features.kosten.details.p2": {
       "source": "f62f16547f3cdcb7",
@@ -85776,6 +85888,26 @@
       "source": "643ff6fe2676c156",
       "output": "968becc8949c73ac"
     },
+    "runInspector.summary.reasoning": {
+      "source": "a73eee67b93635ca",
+      "output": "522337e3d0fe0446"
+    },
+    "runInspector.summary.reasoningRest": {
+      "source": "86e617606dd3851a",
+      "output": "fa5243da0f7ae2f2"
+    },
+    "runInspector.summary.reasoningUnreported": {
+      "source": "643ff6fe2676c156",
+      "output": "7022ddc4aa6e9f05"
+    },
+    "runInspector.summary.reasoningUnreportedNote": {
+      "source": "c27a1d91ec5df473",
+      "output": "4f464f0b97024b49"
+    },
+    "runInspector.summary.reasoningValue": {
+      "source": "0b92f6526b590c83",
+      "output": "74f26cb45f602904"
+    },
     "runInspector.summary.tokens": {
       "source": "a039dfb9628b53dd",
       "output": "a039dfb9628b53dd"
@@ -85960,6 +86092,14 @@
       "source": "2b8f9f65fe82f49e",
       "output": "0b5eddcdcbac9eaa"
     },
+    "runInspector.timeline.turnCacheWrite": {
+      "source": "af081de84e763a03",
+      "output": "eed3471ef22f9d91"
+    },
+    "runInspector.timeline.turnCached": {
+      "source": "480311ac4e4d271c",
+      "output": "4dfc30528cc82026"
+    },
     "runInspector.timeline.turnFailed": {
       "source": "7e3fac046b10d873",
       "output": "008cf97e2244d8ef"
@@ -85975,6 +86115,10 @@
     "runInspector.timeline.turnReasoned": {
       "source": "ade62b2fff4105bb",
       "output": "e29cee5e51849ec8"
+    },
+    "runInspector.timeline.turnReasoningTokens": {
+      "source": "3ba28569efec5e4d",
+      "output": "17a55c6732b05517"
     },
     "runInspector.timeline.turnServedBy": {
       "source": "125f9e4c7aeadc25",
@@ -97426,6 +97570,10 @@
       "source": "e78e552eb6860722",
       "output": "c805ab6b0fe4291f"
     },
+    "admin.usage.inputTokens": {
+      "source": "fd84c0c7b22184d9",
+      "output": "0f67c17277c88630"
+    },
     "admin.usage.loadFailed": {
       "source": "12a209e9cf9802f4",
       "output": "531ba5b7be02773b"
@@ -97470,6 +97618,10 @@
       "source": "ff461e69984d7e2f",
       "output": "90c2d339a9d57c99"
     },
+    "admin.usage.modelTable.reasoning": {
+      "source": "3ba28569efec5e4d",
+      "output": "b7094bb007a91994"
+    },
     "admin.usage.modelTable.runs": {
       "source": "3960fc83a23a77cb",
       "output": "c18b6eb764de2904"
@@ -97497,6 +97649,10 @@
     "admin.usage.noRunsTitle": {
       "source": "ef86957b711a55ac",
       "output": "a77077281db3b257"
+    },
+    "admin.usage.outputTokens": {
+      "source": "313d9c8ae033d7c5",
+      "output": "75b90ffe4a0406c6"
     },
     "admin.usage.p95": {
       "source": "5c65417a6c112605",
@@ -97526,6 +97682,14 @@
       "source": "cc40c59738eb2f6d",
       "output": "52d6efe892fe2de8"
     },
+    "admin.usage.reasoningShare": {
+      "source": "266222600eb4c1f9",
+      "output": "4ffbd2bd1e6322bc"
+    },
+    "admin.usage.reasoningUnreported": {
+      "source": "5fe5051d25406bd0",
+      "output": "97609c830e5b8b85"
+    },
     "admin.usage.runs": {
       "source": "3960fc83a23a77cb",
       "output": "c18b6eb764de2904"
@@ -97553,10 +97717,6 @@
     "admin.usage.successRateNote": {
       "source": "60e6ebab501b51ff",
       "output": "32006bbcfd328810"
-    },
-    "admin.usage.tokens": {
-      "source": "548b01939299eb30",
-      "output": "007dd589a655dddb"
     },
     "admin.usage.toolIterations": {
       "source": "b75e72d44fab3070",
@@ -112915,8 +113075,8 @@
       "output": "1dc7fd975f4feb03"
     },
     "features.kosten.details.p1": {
-      "source": "cc0fea537b6bda74",
-      "output": "c1bf938bb967c827"
+      "source": "6b3c74f6bc4502e6",
+      "output": "db45ecf904deeaac"
     },
     "features.kosten.details.p2": {
       "source": "f62f16547f3cdcb7",
@@ -117602,6 +117762,26 @@
       "source": "643ff6fe2676c156",
       "output": "78381f7db9f67e2c"
     },
+    "runInspector.summary.reasoning": {
+      "source": "a73eee67b93635ca",
+      "output": "4c9fa9079a28bead"
+    },
+    "runInspector.summary.reasoningRest": {
+      "source": "86e617606dd3851a",
+      "output": "98255e78e22f56d9"
+    },
+    "runInspector.summary.reasoningUnreported": {
+      "source": "643ff6fe2676c156",
+      "output": "78381f7db9f67e2c"
+    },
+    "runInspector.summary.reasoningUnreportedNote": {
+      "source": "c27a1d91ec5df473",
+      "output": "482e595aeba03755"
+    },
+    "runInspector.summary.reasoningValue": {
+      "source": "0b92f6526b590c83",
+      "output": "b760df11988b39b8"
+    },
     "runInspector.summary.tokens": {
       "source": "a039dfb9628b53dd",
       "output": "d2089be672953d11"
@@ -117786,6 +117966,14 @@
       "source": "2b8f9f65fe82f49e",
       "output": "feda69e08114a8af"
     },
+    "runInspector.timeline.turnCacheWrite": {
+      "source": "af081de84e763a03",
+      "output": "39aaf7f9904eb4f9"
+    },
+    "runInspector.timeline.turnCached": {
+      "source": "480311ac4e4d271c",
+      "output": "f20279018d3f7811"
+    },
     "runInspector.timeline.turnFailed": {
       "source": "7e3fac046b10d873",
       "output": "aa9c21f053367ede"
@@ -117801,6 +117989,10 @@
     "runInspector.timeline.turnReasoned": {
       "source": "ade62b2fff4105bb",
       "output": "e60fde18960e9b85"
+    },
+    "runInspector.timeline.turnReasoningTokens": {
+      "source": "3ba28569efec5e4d",
+      "output": "e1adf35fab079bdb"
     },
     "runInspector.timeline.turnServedBy": {
       "source": "125f9e4c7aeadc25",
@@ -129252,6 +129444,10 @@
       "source": "e78e552eb6860722",
       "output": "3d003b36d1f3c204"
     },
+    "admin.usage.inputTokens": {
+      "source": "fd84c0c7b22184d9",
+      "output": "d459628232256c61"
+    },
     "admin.usage.loadFailed": {
       "source": "12a209e9cf9802f4",
       "output": "07196a1b207d123d"
@@ -129296,6 +129492,10 @@
       "source": "ff461e69984d7e2f",
       "output": "5e2c614c23f02239"
     },
+    "admin.usage.modelTable.reasoning": {
+      "source": "3ba28569efec5e4d",
+      "output": "c4171343499f9d0a"
+    },
     "admin.usage.modelTable.runs": {
       "source": "3960fc83a23a77cb",
       "output": "848f54e89660cea4"
@@ -129323,6 +129523,10 @@
     "admin.usage.noRunsTitle": {
       "source": "ef86957b711a55ac",
       "output": "7e3751c3b7dedb7e"
+    },
+    "admin.usage.outputTokens": {
+      "source": "313d9c8ae033d7c5",
+      "output": "4b7eb5abfc36fa56"
     },
     "admin.usage.p95": {
       "source": "5c65417a6c112605",
@@ -129352,6 +129556,14 @@
       "source": "cc40c59738eb2f6d",
       "output": "5bc3e1ab8f3f4263"
     },
+    "admin.usage.reasoningShare": {
+      "source": "266222600eb4c1f9",
+      "output": "dad23f477b1c54dc"
+    },
+    "admin.usage.reasoningUnreported": {
+      "source": "5fe5051d25406bd0",
+      "output": "eab2cbff00bc14fc"
+    },
     "admin.usage.runs": {
       "source": "3960fc83a23a77cb",
       "output": "848f54e89660cea4"
@@ -129379,10 +129591,6 @@
     "admin.usage.successRateNote": {
       "source": "60e6ebab501b51ff",
       "output": "e2861d146a3fa99f"
-    },
-    "admin.usage.tokens": {
-      "source": "548b01939299eb30",
-      "output": "f5ae2eeb91b73ba8"
     },
     "admin.usage.toolIterations": {
       "source": "b75e72d44fab3070",
@@ -144741,8 +144949,8 @@
       "output": "38991bf9fba6fa99"
     },
     "features.kosten.details.p1": {
-      "source": "cc0fea537b6bda74",
-      "output": "c6b9aa27009ede83"
+      "source": "6b3c74f6bc4502e6",
+      "output": "f7bd2b67d0de6974"
     },
     "features.kosten.details.p2": {
       "source": "f62f16547f3cdcb7",
@@ -149428,6 +149636,26 @@
       "source": "643ff6fe2676c156",
       "output": "5d048f3f5398beee"
     },
+    "runInspector.summary.reasoning": {
+      "source": "a73eee67b93635ca",
+      "output": "eb19aed9991eacbd"
+    },
+    "runInspector.summary.reasoningRest": {
+      "source": "86e617606dd3851a",
+      "output": "949a846f4b5f2e5b"
+    },
+    "runInspector.summary.reasoningUnreported": {
+      "source": "643ff6fe2676c156",
+      "output": "f821b1412937495e"
+    },
+    "runInspector.summary.reasoningUnreportedNote": {
+      "source": "c27a1d91ec5df473",
+      "output": "f7b47c80ea36b85a"
+    },
+    "runInspector.summary.reasoningValue": {
+      "source": "0b92f6526b590c83",
+      "output": "2695a6b08a1a252a"
+    },
     "runInspector.summary.tokens": {
       "source": "a039dfb9628b53dd",
       "output": "a039dfb9628b53dd"
@@ -149612,6 +149840,14 @@
       "source": "2b8f9f65fe82f49e",
       "output": "663a8da49455d536"
     },
+    "runInspector.timeline.turnCacheWrite": {
+      "source": "af081de84e763a03",
+      "output": "931d48968eb3bdfd"
+    },
+    "runInspector.timeline.turnCached": {
+      "source": "480311ac4e4d271c",
+      "output": "4831a244e61cea54"
+    },
     "runInspector.timeline.turnFailed": {
       "source": "7e3fac046b10d873",
       "output": "33139b72652e28d4"
@@ -149627,6 +149863,10 @@
     "runInspector.timeline.turnReasoned": {
       "source": "ade62b2fff4105bb",
       "output": "df844489bea1aa70"
+    },
+    "runInspector.timeline.turnReasoningTokens": {
+      "source": "3ba28569efec5e4d",
+      "output": "c4171343499f9d0a"
     },
     "runInspector.timeline.turnServedBy": {
       "source": "125f9e4c7aeadc25",
@@ -161078,6 +161318,10 @@
       "source": "e78e552eb6860722",
       "output": "9a4263b3d24cec30"
     },
+    "admin.usage.inputTokens": {
+      "source": "fd84c0c7b22184d9",
+      "output": "302f8668394d25e0"
+    },
     "admin.usage.loadFailed": {
       "source": "12a209e9cf9802f4",
       "output": "7f87ded7a097f059"
@@ -161122,6 +161366,10 @@
       "source": "ff461e69984d7e2f",
       "output": "5e2c614c23f02239"
     },
+    "admin.usage.modelTable.reasoning": {
+      "source": "3ba28569efec5e4d",
+      "output": "955ed387854691a3"
+    },
     "admin.usage.modelTable.runs": {
       "source": "3960fc83a23a77cb",
       "output": "95fe86d1ffd6577c"
@@ -161149,6 +161397,10 @@
     "admin.usage.noRunsTitle": {
       "source": "ef86957b711a55ac",
       "output": "6e148ad2d70203b5"
+    },
+    "admin.usage.outputTokens": {
+      "source": "313d9c8ae033d7c5",
+      "output": "803720d9ad05b491"
     },
     "admin.usage.p95": {
       "source": "5c65417a6c112605",
@@ -161178,6 +161430,14 @@
       "source": "cc40c59738eb2f6d",
       "output": "6eb0433150d78901"
     },
+    "admin.usage.reasoningShare": {
+      "source": "266222600eb4c1f9",
+      "output": "0ab62ff6cf3681f4"
+    },
+    "admin.usage.reasoningUnreported": {
+      "source": "5fe5051d25406bd0",
+      "output": "268540194b571740"
+    },
     "admin.usage.runs": {
       "source": "3960fc83a23a77cb",
       "output": "95fe86d1ffd6577c"
@@ -161205,10 +161465,6 @@
     "admin.usage.successRateNote": {
       "source": "60e6ebab501b51ff",
       "output": "49ca763b5df84a84"
-    },
-    "admin.usage.tokens": {
-      "source": "548b01939299eb30",
-      "output": "c782f0a9c3ef2f8f"
     },
     "admin.usage.toolIterations": {
       "source": "b75e72d44fab3070",
@@ -176567,8 +176823,8 @@
       "output": "5afaf4d69ab6707d"
     },
     "features.kosten.details.p1": {
-      "source": "cc0fea537b6bda74",
-      "output": "f4c1d4a9726479bc"
+      "source": "6b3c74f6bc4502e6",
+      "output": "323303892ea37a51"
     },
     "features.kosten.details.p2": {
       "source": "f62f16547f3cdcb7",
@@ -181254,6 +181510,26 @@
       "source": "643ff6fe2676c156",
       "output": "dda4fb379af67429"
     },
+    "runInspector.summary.reasoning": {
+      "source": "a73eee67b93635ca",
+      "output": "af9cab3d9df60223"
+    },
+    "runInspector.summary.reasoningRest": {
+      "source": "86e617606dd3851a",
+      "output": "3d39389dbaf4f96a"
+    },
+    "runInspector.summary.reasoningUnreported": {
+      "source": "643ff6fe2676c156",
+      "output": "1fdc5744ac9ec5a9"
+    },
+    "runInspector.summary.reasoningUnreportedNote": {
+      "source": "c27a1d91ec5df473",
+      "output": "b000ccb27a412c4f"
+    },
+    "runInspector.summary.reasoningValue": {
+      "source": "0b92f6526b590c83",
+      "output": "fb67bdcdd978a381"
+    },
     "runInspector.summary.tokens": {
       "source": "a039dfb9628b53dd",
       "output": "9bb0dd2d0910b292"
@@ -181438,6 +181714,14 @@
       "source": "2b8f9f65fe82f49e",
       "output": "5c6069914932d45a"
     },
+    "runInspector.timeline.turnCacheWrite": {
+      "source": "af081de84e763a03",
+      "output": "9ba81be15443ecee"
+    },
+    "runInspector.timeline.turnCached": {
+      "source": "480311ac4e4d271c",
+      "output": "99493655d08c8717"
+    },
     "runInspector.timeline.turnFailed": {
       "source": "7e3fac046b10d873",
       "output": "271d25fac3f7cb42"
@@ -181453,6 +181737,10 @@
     "runInspector.timeline.turnReasoned": {
       "source": "ade62b2fff4105bb",
       "output": "bc2f2e276334308c"
+    },
+    "runInspector.timeline.turnReasoningTokens": {
+      "source": "3ba28569efec5e4d",
+      "output": "955ed387854691a3"
     },
     "runInspector.timeline.turnServedBy": {
       "source": "125f9e4c7aeadc25",
@@ -192904,6 +193192,10 @@
       "source": "e78e552eb6860722",
       "output": "4073326071674b0f"
     },
+    "admin.usage.inputTokens": {
+      "source": "fd84c0c7b22184d9",
+      "output": "f466ef544d96d271"
+    },
     "admin.usage.loadFailed": {
       "source": "12a209e9cf9802f4",
       "output": "a23b1d8ab9dbf0cd"
@@ -192948,6 +193240,10 @@
       "source": "ff461e69984d7e2f",
       "output": "a5ab3212dad17406"
     },
+    "admin.usage.modelTable.reasoning": {
+      "source": "3ba28569efec5e4d",
+      "output": "abd882004980e792"
+    },
     "admin.usage.modelTable.runs": {
       "source": "3960fc83a23a77cb",
       "output": "a2cccb06b1235210"
@@ -192975,6 +193271,10 @@
     "admin.usage.noRunsTitle": {
       "source": "ef86957b711a55ac",
       "output": "40e0c4eb90580e81"
+    },
+    "admin.usage.outputTokens": {
+      "source": "313d9c8ae033d7c5",
+      "output": "5e30402cfec0a79e"
     },
     "admin.usage.p95": {
       "source": "5c65417a6c112605",
@@ -193004,6 +193304,14 @@
       "source": "cc40c59738eb2f6d",
       "output": "23060decf8cd5c53"
     },
+    "admin.usage.reasoningShare": {
+      "source": "266222600eb4c1f9",
+      "output": "3d36dda7032d9def"
+    },
+    "admin.usage.reasoningUnreported": {
+      "source": "5fe5051d25406bd0",
+      "output": "9aef5d828aa4ff04"
+    },
     "admin.usage.runs": {
       "source": "3960fc83a23a77cb",
       "output": "a2cccb06b1235210"
@@ -193031,10 +193339,6 @@
     "admin.usage.successRateNote": {
       "source": "60e6ebab501b51ff",
       "output": "e573c29fd7fc2ff5"
-    },
-    "admin.usage.tokens": {
-      "source": "548b01939299eb30",
-      "output": "2e6d033a027cdc33"
     },
     "admin.usage.toolIterations": {
       "source": "b75e72d44fab3070",
@@ -208393,8 +208697,8 @@
       "output": "1b205cf6d70d92fb"
     },
     "features.kosten.details.p1": {
-      "source": "cc0fea537b6bda74",
-      "output": "bc95231199133985"
+      "source": "6b3c74f6bc4502e6",
+      "output": "38578414ef0675b5"
     },
     "features.kosten.details.p2": {
       "source": "f62f16547f3cdcb7",
@@ -213080,6 +213384,26 @@
       "source": "643ff6fe2676c156",
       "output": "1fb15fcb7b86a551"
     },
+    "runInspector.summary.reasoning": {
+      "source": "a73eee67b93635ca",
+      "output": "0f5a5c48f4d21425"
+    },
+    "runInspector.summary.reasoningRest": {
+      "source": "86e617606dd3851a",
+      "output": "440b64c4cb62f1c7"
+    },
+    "runInspector.summary.reasoningUnreported": {
+      "source": "643ff6fe2676c156",
+      "output": "1fb15fcb7b86a551"
+    },
+    "runInspector.summary.reasoningUnreportedNote": {
+      "source": "c27a1d91ec5df473",
+      "output": "116c0f0be2138328"
+    },
+    "runInspector.summary.reasoningValue": {
+      "source": "0b92f6526b590c83",
+      "output": "d1598a782b334b23"
+    },
     "runInspector.summary.tokens": {
       "source": "a039dfb9628b53dd",
       "output": "a039dfb9628b53dd"
@@ -213264,6 +213588,14 @@
       "source": "2b8f9f65fe82f49e",
       "output": "e6997e14dfc06ae9"
     },
+    "runInspector.timeline.turnCacheWrite": {
+      "source": "af081de84e763a03",
+      "output": "45aff75c7c104f38"
+    },
+    "runInspector.timeline.turnCached": {
+      "source": "480311ac4e4d271c",
+      "output": "8d7fe7095481b22a"
+    },
     "runInspector.timeline.turnFailed": {
       "source": "7e3fac046b10d873",
       "output": "5794009f792e2c8e"
@@ -213279,6 +213611,10 @@
     "runInspector.timeline.turnReasoned": {
       "source": "ade62b2fff4105bb",
       "output": "d4e797f132232a3b"
+    },
+    "runInspector.timeline.turnReasoningTokens": {
+      "source": "3ba28569efec5e4d",
+      "output": "433447252a9b605b"
     },
     "runInspector.timeline.turnServedBy": {
       "source": "125f9e4c7aeadc25",

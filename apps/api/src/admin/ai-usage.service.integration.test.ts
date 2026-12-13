@@ -65,6 +65,8 @@ beforeAll(async () => {
         inputTokens: 1_000,
         outputTokens: 200,
         cachedInputTokens: 400,
+        // Reported by the provider as a part of the 200 (issue #392).
+        reasoningTokens: 150,
         providerCostMicroUsd: 5_000,
         durationMs: 2_000,
         toolIterations: 1,
@@ -143,7 +145,16 @@ describe('the usage report', () => {
   it('reports tokens, duration percentiles and tool iterations', async () => {
     const usage = await service.usage({ from: FROM.toISOString(), to: TO.toISOString() });
 
-    expect(usage.tokens).toEqual({ input: 1_600, output: 300, cachedInput: 400 });
+    // Reasoning only from the one run that reported it, and the output it is a
+    // part of only from that run too: the other runs' figure is unknown, not 0.
+    expect(usage.tokens).toEqual({
+      input: 1_600,
+      output: 300,
+      cachedInput: 400,
+      reasoning: 150,
+      reasoningRuns: 1,
+      reasoningOfOutput: 200,
+    });
     expect(usage.medianDurationMs).toBe(2_000);
     expect(usage.p95DurationMs).toBe(3_800);
     expect(usage.toolIterations).toBe(1);
