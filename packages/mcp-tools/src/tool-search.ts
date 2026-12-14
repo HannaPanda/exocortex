@@ -134,13 +134,15 @@ function wordsOf(folded: string): string[] {
 }
 
 /** Endings cut off a word, longest first, as long as four letters remain. */
-const SUFFIXES = ['ungen', 'ieren', 'ies', 'ing', 'ung', 'en', 'er', 'es', 'e', 's', 'n'];
+const SUFFIXES = ['ungen', 'ieren', 'ies', 'ing', 'ung', 'ed', 'en', 'er', 'es', 'e', 's', 'n'];
 
 /**
  * A crude stem. German and English both inflect at the end ("Entitäten",
  * "Seiten", "entities", "layouts"), and the stem is only ever used as a
  * substring, so "entit" finds "entity" as well as "entities". A stem shorter
  * than four letters would find everything, so nothing is cut below that.
+ * "-ed" is there for the English past participle: "shared" has to find
+ * `exo_share_list` (issue #401).
  */
 function stem(word: string): string {
   for (const suffix of SUFFIXES) {
@@ -195,6 +197,7 @@ const NAME_WORD_GLOSSES: Readonly<Record<string, string>> = {
   layout: 'breite',
   export: 'exportieren',
   upload: 'hochladen',
+  use: 'verwenden benutzen anwenden',
 };
 
 function nameText(name: string): string {

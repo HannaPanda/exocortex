@@ -16,7 +16,6 @@ import {
   createFetchApiClient,
   createMcpRequestHandler,
   type McpRequestHandler,
-  type ToolDomain,
   toolsFor,
   type ToolSurface,
   WriteConfirmationGate,
@@ -35,12 +34,11 @@ const LOOPBACK_TOKEN_TTL_SECONDS = 120;
 
 /**
  * What a narrowed endpoint lists and lets its dispatchers run
- * (`/api/mcp/compact`, issues #256, #265, #212): the tools of `domains`, the
- * named `alsoListed` beside them, and the hidden `executable` ones.
+ * (`/api/mcp/compact`, issues #256, #265, #212, #401): the tools named in
+ * `listed`, and the hidden `executable` ones.
  */
 export interface McpNarrowing {
-  domains: readonly ToolDomain[];
-  alsoListed?: readonly string[];
+  listed: readonly string[];
   executable?: readonly string[];
 }
 
@@ -224,14 +222,14 @@ export class McpService {
     surface: ToolSurface,
     agentSessionId: string,
     /**
-     * Narrows the surface to these domains (`/api/mcp/compact`), and names
-     * the hidden tools `exo_tool_read` and `exo_tool_write` may still run
-     * (issues #256, #265).
+     * Narrows the surface to these tools (`/api/mcp/compact`), and names the
+     * hidden tools `exo_tool_read` and `exo_tool_write` may still run
+     * (issues #256, #265, #401).
      */
     narrowing?: McpNarrowing,
   ): Promise<McpRequestHandler> {
-    const domains = narrowing?.domains;
-    const whole = surface === 'mcp' && domains === undefined;
+    const whole = surface === 'mcp' && narrowing === undefined;
+    const listed = narrowing === undefined ? null : new Set(narrowing.listed);
     const client = createFetchApiClient({
       // Loopback, not the public origin: this call must not leave the machine,
       // must not depend on nginx being up, and must not be counted as external
@@ -243,7 +241,7 @@ export class McpService {
 
     return createMcpRequestHandler({
       client,
-      tools: toolsFor(surface, { domains, alsoListed: narrowing?.alsoListed }),
+      tools: toolsFor(surface).filter((tool) => listed === null || listed.has(tool.name)),
       // The rest of the surface, findable and partly callable through two
       // meta-tools. Searched in the same surface's catalogue, so a narrowed
       // connection can never discover more than the full one would list.

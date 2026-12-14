@@ -1098,18 +1098,36 @@ need the set in Redis rather than in a `Map`.
 
 Four endpoints, differing only in which tools they serve:
 
-| URL                                      | Tools                                                                                        | For                                  |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------ |
-| `https://exocortex.app/api/mcp`          | every `exo_` tool on the `mcp` surface                                                       | a general-purpose agent              |
-| `https://exocortex.app/api/mcp/compact`  | the `exo_` tools of `COMPACT_ENDPOINT_DOMAINS` (about 75) and `COMPACT_ENDPOINT_ALSO_LISTED` | ChatGPT                              |
-| `https://exocortex.app/api/mcp/research` | `search`, `fetch`                                                                            | ChatGPT deep research                |
-| `https://exocortex.app/api/mcp/memory`   | `recall`, `remember`, `fetch`                                                                | a chat client using the agent memory |
+| URL                                      | Tools                                                                                  | For                                  |
+| ---------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------ |
+| `https://exocortex.app/api/mcp`          | every `exo_` tool on the `mcp` surface                                                 | a general-purpose agent              |
+| `https://exocortex.app/api/mcp/compact`  | a curated part of the `exo_` tools (`compactEndpointListed`, 42 plus three meta-tools) | ChatGPT                              |
+| `https://exocortex.app/api/mcp/research` | `search`, `fetch`                                                                      | ChatGPT deep research                |
+| `https://exocortex.app/api/mcp/memory`   | `recall`, `remember`, `fetch`                                                          | a chat client using the agent memory |
 
 ChatGPT refuses the full endpoint: OAuth, `initialize` and `tools/list` all
 succeed, and it then reports that the connection could not be verified and
 revokes the token (242 tools, 309 KB in November 2026). The compact endpoint
-serves the everyday domains (pages, search, databases, comments, history,
-inbox, templates) and is accepted. `COMPACT_ENDPOINT_ALSO_LISTED` in
+carries the everyday domains (pages, search, databases, comments, history,
+inbox, templates; `COMPACT_ENDPOINT_DOMAINS`) and is accepted.
+
+Since issue #401 it does not list those domains whole. They had grown the list
+from 77 tools and 85 KB to 95 tools and 117 KB without anybody deciding it.
+`compactEndpointListed()` in `compact-executable.ts` lists of them only what
+its dispatchers cannot run (anything that removes or cannot be undone, so no
+capability is lost) and the everyday tools named in
+`COMPACT_ENDPOINT_EVERYDAY` (reading, searching, writing and creating pages,
+the tree, the narrow writes, filing, reading a database and adding rows,
+columns and options: nine in ten of the connector's 2,876 calls between August
+and December 2026). Everything else of those domains, comments, snapshots,
+the trash, templates, the inbox and new databases among them, is found with
+`exo_tool_search` and run through `exo_tool_read` or `exo_tool_write`. The
+list is 45 tools and 70.6 KB with the meta-tools, and a test in
+`compact-executable.test.ts` goes red above 48 tools or 74,000 bytes: raising
+either is a decision with a reason. Calendar accounts are neither listed nor
+dispatched there, because connecting one takes a password and a model never
+handles one (ADR-109). After a change of the list ChatGPT needs "Refresh
+tools" once (see "When the tool list changes"). `COMPACT_ENDPOINT_ALSO_LISTED` in
 `domains.ts` names the few tools it lists beside those domains, each with its
 reason: today `exo_attachment_upload_url` and `exo_attachment_embed_urls`
 (issue #212), because a chat client holds the address of a picture and never
@@ -1138,8 +1156,9 @@ ChatGPT:
   default: name, description, `operation` (`read`/`write`), `destructive`,
   `domain` and `executable`; an executable tool comes with its `inputSchema`
   and its `dispatcher`, any other with a `reason` (`irreversible` or
-  `not_allowed`). A gold standard of 38 German and English queries is a unit
-  test (`apps/api/src/mcp/tool-search-words.test.ts`).
+  `not_allowed`). A gold standard of 60 German and English queries is a unit
+  test (`apps/api/src/mcp/tool-search-words.test.ts`), 22 of them for the
+  tools issue #401 took off the list.
 - `exo_tool_read({ tool, arguments })` runs an executable tool that only
   reads. It carries `readOnlyHint: true`, so a client that asks its person
   before a write does not ask here, and it keeps the promise: a tool the
@@ -1174,12 +1193,14 @@ released when the built-in AI may use it too (`surfaces` holds `ai`, which
 leaves out every decision kept for a person or an admin token in
 `SURFACE_EXEMPT`: applying or rejecting a changeset, starting or cancelling a
 workflow run, agent profiles, eval writes), when it is neither `destructive`
-nor `irreversible`, when its domain is not `admin` or `shares`, when it does
+nor `irreversible`, when its domain is not `admin`, `shares` or `calendars`
+(issue #401: a calendar account is a credential), when it does
 not write an automation rule (admin class in `requestClassFor`), and when its
 output is not from the open web. `COMPACT_WITHHELD` names the tools that pass
 and are still withheld, each with its reason (`exo_attention_resolve`,
 `exo_memory_fact_promote`, `exo_push_send`, `exo_push_device_remove`). In
-November 2026 that is 110 tools; `compact-executable.test.ts` pins the list
+November 2026 that was 110 tools, since issue #401 it is 171, because the
+tools taken off the list are dispatched instead; `compact-executable.test.ts` pins the list
 and checks every criterion against the whole catalogue, so a new tool that
 would be released turns it red until somebody decided.
 
@@ -1197,7 +1218,8 @@ option; they are not in the catalogue, so the full endpoint, stdio and the
 built-in loop (which has `exo_toolbox`) do not list them. The spike's two
 meta-tools added about 2 KB to the compact `tools/list` (63 tools and 70.9 KB
 before, 65 and 72.9 KB after); the three of issue #265 add 0.3 KB over the
-spike's two (76 tools and 84,896 bytes before, 77 and 85,239 after).
+spike's two (76 tools and 84,896 bytes before, 77 and 85,239 after). Issue
+#401 took the list from 95 tools and 117,297 bytes to 45 and 70,612.
 
 The POST body is read as JSON whatever its declared content type, because
 ChatGPT's connector check sends `application/octet-stream`; any other route

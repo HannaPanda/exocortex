@@ -8,9 +8,8 @@ import { type ApiEnv } from '@exocortex/config';
 import { agentSessionExternalIdSchema } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 import {
-  COMPACT_ENDPOINT_ALSO_LISTED_NAMES,
-  COMPACT_ENDPOINT_DOMAINS,
   COMPACT_ENDPOINT_EXECUTABLE,
+  COMPACT_ENDPOINT_LISTED_NAMES,
   JSON_RPC_ERROR_CODES,
   type JsonRpcRequest,
   type JsonRpcResponse,
@@ -55,10 +54,9 @@ import { McpStreamsService } from './mcp-streams.service';
  */
 /** What `/api/mcp/compact` narrows the full surface to. */
 const COMPACT_NARROWING: McpNarrowing = {
-  domains: COMPACT_ENDPOINT_DOMAINS,
-  // The few tools listed beside those domains, each with its reason
-  // (issue #212).
-  alsoListed: COMPACT_ENDPOINT_ALSO_LISTED_NAMES,
+  // Of its domains the tools the dispatchers cannot run and the everyday
+  // ones, plus the few named beside them with a reason (issues #212, #401).
+  listed: COMPACT_ENDPOINT_LISTED_NAMES,
   // What the rest of the catalogue is reachable through (issues #256, #265):
   // `exo_tool_search` finds it, `exo_tool_read` and `exo_tool_write` run what
   // passes the criteria of `compact-executable.ts`.
@@ -95,8 +93,10 @@ export class McpController {
   }
 
   /**
-   * The everyday part of the full surface: pages, search, databases,
-   * comments, history, inbox and templates (`COMPACT_ENDPOINT_DOMAINS`).
+   * The everyday part of the full surface (`compactEndpointListed`, issue
+   * #401): the tools of pages, search, databases, comments, history, inbox
+   * and templates that a chat client uses daily or that the dispatchers
+   * cannot run; the rest through `exo_tool_search`.
    *
    * For clients that refuse the whole catalogue. ChatGPT does: it completes
    * OAuth, `initialize` and `tools/list` against `/api/mcp` and then reports

@@ -41,8 +41,8 @@ import { type AnyToolDefinition, TOOL_DOMAINS, type ToolDomain } from './tool.js
 export const ALWAYS_OFFERED_DOMAINS: readonly ToolDomain[] = ['core', 'pages'];
 
 /**
- * The domains `/api/mcp/compact` serves: the everyday work of a workspace and
- * nothing that configures it.
+ * The domains whose capabilities `/api/mcp/compact` carries: the everyday work
+ * of a workspace and nothing that configures it.
  *
  * ChatGPT refuses a connector whose `tools/list` is the whole catalogue (242
  * tools, 309 KB in November 2026): the OAuth flow, `initialize` and the list
@@ -50,6 +50,18 @@ export const ALWAYS_OFFERED_DOMAINS: readonly ToolDomain[] = ['core', 'pages'];
  * and revokes the token. A connector created while the catalogue was small
  * kept working on its cached list, which is why this surfaced only on a
  * reconnect. Around 60 tools and 64 KB is accepted.
+ *
+ * Since issue #401 a domain here is not listed whole. What the endpoint lists
+ * of it is the tools its dispatchers cannot run (anything that removes or
+ * cannot be undone, `compact-executable.ts`), so none of them is lost, plus
+ * the everyday ones in `COMPACT_ENDPOINT_EVERYDAY`. The rest of these domains
+ * is found with `exo_tool_search` and run through `exo_tool_read` or
+ * `exo_tool_write`. The list had grown from 77 tools and 85 KB to 95 and
+ * 117 KB without anybody deciding it, because whole domains came along.
+ *
+ * `calendars` is not here, and its tools are withheld from the dispatchers as
+ * well (criterion 3 in `compact-executable.ts`): connecting a calendar account
+ * takes a password, and a model never handles one (ADR-109).
  *
  * As with the domains above, this is what the client is told about and never
  * an authorization: the token and its scopes decide what a call may do.
@@ -59,12 +71,47 @@ export const COMPACT_ENDPOINT_DOMAINS: readonly ToolDomain[] = [
   'pages',
   'databases',
   'databaseStructure',
-  'calendars',
   'comments',
   'history',
   'lifecycle',
   'inbox',
   'templates',
+];
+
+/**
+ * The tools of `COMPACT_ENDPOINT_DOMAINS` the compact endpoint lists although
+ * its dispatchers could run them (issue #401): what a chat client reaches for
+ * in nearly every conversation, where a search first would cost a round trip
+ * each time. Chosen by use: 2,876 calls of the OAuth connector between August
+ * and December 2026, of which reading, searching, writing and creating pages
+ * and the tree were nine in ten. A tool used a handful of times is left to the
+ * search; the size gate in `compact-executable.test.ts` keeps this list honest.
+ */
+export const COMPACT_ENDPOINT_EVERYDAY: readonly string[] = [
+  // Finding and reading: 998 page reads, 581 searches, 175 tree reads, 148
+  // workspace lists, 88 block reads; the server instructions name all of them.
+  'exo_list_workspaces',
+  'exo_search',
+  'exo_page_tree',
+  'exo_page_read',
+  'exo_page_block_read',
+  'exo_rules_load',
+  // Writing: 432 writes, 193 new pages, and the narrow writes and the filing
+  // the instructions ask for before a page is created or grows.
+  'exo_page_create',
+  'exo_page_block_update',
+  'exo_page_patch',
+  'exo_page_section_write',
+  'exo_page_extract_section',
+  'exo_page_suggest_parent',
+  'exo_page_move',
+  // Databases: reading one, adding to it and the two structure writes a chat
+  // client asked for most (eight new columns, eight new options).
+  'exo_database_schema',
+  'exo_database_query',
+  'exo_database_row_create',
+  'exo_database_property_create',
+  'exo_database_option_create',
 ];
 
 /**

@@ -7,7 +7,12 @@ import {
   compactEndpointListed,
   compactWithholding,
 } from './compact-executable.js';
-import { COMPACT_ENDPOINT_ALSO_LISTED, COMPACT_ENDPOINT_DOMAINS } from './domains.js';
+import {
+  COMPACT_ENDPOINT_ALSO_LISTED,
+  COMPACT_ENDPOINT_DOMAINS,
+  COMPACT_ENDPOINT_EVERYDAY,
+} from './domains.js';
+import { createMcpRequestHandler } from './protocol.js';
 
 /**
  * The criteria of `compact-executable.ts` against the whole catalogue
@@ -53,6 +58,7 @@ const PINNED = [
   'exo_attention_withdraw',
   'exo_automation_list',
   'exo_automation_runs',
+  'exo_capture',
   'exo_changeset_get',
   'exo_changeset_list',
   'exo_changeset_propose',
@@ -62,6 +68,25 @@ const PINNED = [
   'exo_chat_list',
   'exo_chat_read',
   'exo_chat_search',
+  'exo_comment_create',
+  'exo_comment_list',
+  'exo_comment_resolve',
+  'exo_context_compile',
+  'exo_database_ai_fill_cancel',
+  'exo_database_ai_fill_status',
+  'exo_database_ai_fills',
+  'exo_database_create',
+  'exo_database_property_ai_remove',
+  'exo_database_property_ai_set',
+  'exo_database_property_reorder',
+  'exo_database_reminder_remove',
+  'exo_database_reminder_set',
+  'exo_database_reminders',
+  'exo_database_row_get',
+  'exo_database_rows_duplicate',
+  'exo_database_view_create',
+  'exo_database_view_get',
+  'exo_database_view_reorder',
   'exo_entity_candidate_confirm',
   'exo_entity_candidates',
   'exo_entity_create',
@@ -79,6 +104,11 @@ const PINNED = [
   'exo_favorite_remove',
   'exo_favorite_reorder',
   'exo_favorites',
+  'exo_features',
+  'exo_image_generate',
+  'exo_inbox',
+  'exo_knowledge_map',
+  'exo_knowledge_map_activity',
   'exo_knowledge_map_appearance',
   'exo_knowledge_map_appearance_set',
   'exo_me_preferences',
@@ -94,14 +124,24 @@ const PINNED = [
   'exo_notion_import_list',
   'exo_notion_import_retry',
   'exo_notion_import_start',
+  'exo_page_activity',
+  'exo_page_backlinks',
   'exo_page_generate_cover',
+  'exo_page_history',
   'exo_page_icon_suggest',
   'exo_page_overview_read',
   'exo_page_overview_refresh',
+  'exo_page_related',
+  'exo_page_resolve_link',
+  'exo_page_restore',
   'exo_page_set_ai_rule',
   'exo_page_set_cover',
   'exo_page_set_layout',
   'exo_page_set_overview',
+  'exo_page_snapshot_diff',
+  'exo_page_snapshot_read',
+  'exo_page_snapshots',
+  'exo_page_trash',
   'exo_project_add_asset',
   'exo_project_build',
   'exo_project_build_artifacts',
@@ -132,6 +172,7 @@ const PINNED = [
   'exo_render_template_list',
   'exo_render_template_read',
   'exo_render_template_update',
+  'exo_rules_list',
   'exo_saved_query_create',
   'exo_saved_query_get',
   'exo_saved_query_list',
@@ -139,6 +180,11 @@ const PINNED = [
   'exo_saved_query_reorder',
   'exo_saved_query_run',
   'exo_saved_query_update',
+  'exo_template_create',
+  'exo_template_delete',
+  'exo_template_list',
+  'exo_template_update',
+  'exo_template_use',
   'exo_work_item_await_children',
   'exo_work_item_checkpoint',
   'exo_work_item_checkpoints',
@@ -159,6 +205,9 @@ const PINNED = [
   'exo_workflow_validate',
   'exo_workflow_version_get',
   'exo_workflow_versions',
+  'exo_workspace_members',
+  'exo_workspace_overview',
+  'exo_workspace_reorder',
 ];
 
 describe('the compact endpoint allowlist', () => {
@@ -214,8 +263,10 @@ describe('the compact endpoint allowlist', () => {
   it('withholds every tool about people, access and credentials', () => {
     const reached = full.filter(
       (tool) =>
-        /^exo_(user|invitation|share|shared|workspace_rename|tool_routing)/u.test(tool.name) &&
-        COMPACT_ENDPOINT_EXECUTABLE.includes(tool.name),
+        /^exo_(user|invitation|share|shared|workspace_rename|tool_routing|calendar)/u.test(
+          tool.name,
+        ) &&
+        (COMPACT_ENDPOINT_EXECUTABLE.includes(tool.name) || listed.has(tool.name)),
     );
     expect(reached.map((tool) => tool.name)).toEqual([]);
   });
@@ -248,5 +299,60 @@ describe('the compact endpoint allowlist', () => {
       if (tool === undefined) continue;
       expect(compactWithholding(tool), name).toBe('withheld');
     }
+  });
+});
+
+/**
+ * The size of the compact list (issue #401). It grew from 77 tools and 85 KB
+ * to 95 and 117 KB because whole domains came along; ChatGPT refused the full
+ * catalogue at 309 KB and nobody knows where between the two its limit lies.
+ * So the list is curated, and this is the gate that goes red when it grows:
+ * raising a number here is a decision with a reason, never a way to get a
+ * build green.
+ */
+const COMPACT_LIST_MAX_TOOLS = 48;
+const COMPACT_LIST_MAX_BYTES = 74_000;
+
+describe('the compact endpoint list (issue #401)', () => {
+  it('stays inside its size budget, meta-tools included', async () => {
+    const handle = createMcpRequestHandler({
+      client: {
+        request: () => Promise.reject(new Error('not called')),
+        upload: () => Promise.reject(new Error('not called')),
+      },
+      tools: compactEndpointListed(),
+      discovery: { catalogue: full, executable: COMPACT_ENDPOINT_EXECUTABLE },
+    });
+    const response = await handle({ jsonrpc: '2.0', id: 1, method: 'tools/list' });
+    const tools = (response as { result: { tools: unknown[] } }).result.tools;
+    const bytes = Buffer.byteLength(JSON.stringify({ tools }));
+    expect(tools.length).toBeLessThanOrEqual(COMPACT_LIST_MAX_TOOLS);
+    expect(bytes).toBeLessThanOrEqual(COMPACT_LIST_MAX_BYTES);
+  });
+
+  it('loses no capability: whatever the dispatchers cannot run in its domains is listed', () => {
+    const domains = new Set(COMPACT_ENDPOINT_DOMAINS);
+    for (const tool of full) {
+      if (!domains.has(tool.domain)) continue;
+      expect(
+        listed.has(tool.name) || COMPACT_ENDPOINT_EXECUTABLE.includes(tool.name),
+        tool.name,
+      ).toBe(true);
+    }
+  });
+
+  it('names only everyday tools of its own domains that the dispatchers could run', () => {
+    for (const name of COMPACT_ENDPOINT_EVERYDAY) {
+      const tool = byName.get(name);
+      expect(tool, name).toBeDefined();
+      if (tool === undefined) continue;
+      expect(COMPACT_ENDPOINT_DOMAINS, name).toContain(tool.domain);
+      expect(compactWithholding(tool), name).toBeNull();
+      expect(listed.has(name), name).toBe(true);
+    }
+  });
+
+  it('lists no tool that takes a credential', () => {
+    expect([...listed].filter((name) => name.startsWith('exo_calendar_'))).toEqual([]);
   });
 });

@@ -228,7 +228,8 @@ export const pageDeleteTool: AnyToolDefinition = defineTool({
 export const pageSnapshotsTool: AnyToolDefinition = defineTool({
   name: 'exo_page_snapshots',
   description:
-    'Listet die gespeicherten Snapshots einer Seite (für Wiederherstellung nach einem Schreibvorgang).',
+    'Listet die gespeicherten Snapshots einer Seite, also ihre früheren Fassungen (Versionen), ' +
+    'um eine davon zu lesen, zu vergleichen oder nach einem Schreibvorgang wiederherzustellen.',
   inputSchema: z.object({ documentId: idSchema }),
   surfaces: ['mcp', 'ai'],
   domain: 'history',

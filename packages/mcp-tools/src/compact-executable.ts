@@ -1,5 +1,9 @@
 import { toolsFor } from './catalog.js';
-import { COMPACT_ENDPOINT_ALSO_LISTED_NAMES, COMPACT_ENDPOINT_DOMAINS } from './domains.js';
+import {
+  COMPACT_ENDPOINT_ALSO_LISTED_NAMES,
+  COMPACT_ENDPOINT_DOMAINS,
+  COMPACT_ENDPOINT_EVERYDAY,
+} from './domains.js';
 import { type AnyToolDefinition, type ToolDomain } from './tool.js';
 
 /**
@@ -24,9 +28,11 @@ import { type AnyToolDefinition, type ToolDomain } from './tool.js';
  *    connector is an agent like the built-in AI, and gets no more than it.
  * 2. **Nothing is lost** (`destructive` and `irreversible` are false). No
  *    deletion, no overwrite, no trash, nothing a snapshot cannot bring back.
- * 3. **Not about people, access or the deployment** (`domain` is not
- *    `admin` or `shares`): no accounts, no invitations, no grants or public
- *    links, no deployment settings. API tokens have no tool at all.
+ * 3. **Not about people, access, credentials or the deployment** (`domain`
+ *    is not `admin`, `shares` or `calendars`): no accounts, no invitations,
+ *    no grants or public links, no deployment settings, no calendar accounts
+ *    (issue #401: connecting one takes a password, and listing them names the
+ *    servers and logins). API tokens have no tool at all.
  * 4. **No standing instruction** (no write in `automations`). Writing an
  *    automation rule is admin class in `requestClassFor` (ADR-024): it keeps
  *    acting long after the connection that wrote it is gone. Reading the rules
@@ -48,7 +54,7 @@ import { type AnyToolDefinition, type ToolDomain } from './tool.js';
  */
 
 /** Domains no dispatcher reaches, read or write (criterion 3). */
-const WITHHELD_DOMAINS: readonly ToolDomain[] = ['admin', 'shares'];
+const WITHHELD_DOMAINS: readonly ToolDomain[] = ['admin', 'shares', 'calendars'];
 
 /** Domains whose writes are a standing instruction (criterion 4). */
 const STANDING_INSTRUCTION_DOMAINS: readonly ToolDomain[] = ['automations'];
@@ -91,15 +97,27 @@ export function compactWithholding(tool: AnyToolDefinition): CompactWithholding 
 }
 
 /**
- * What `/api/mcp/compact` lists directly: its domains, and the few tools
- * named beside them with a reason (`COMPACT_ENDPOINT_ALSO_LISTED`).
+ * What `/api/mcp/compact` lists directly (issue #401): of its domains the
+ * tools its dispatchers cannot run, so no capability is lost, and the
+ * everyday ones (`COMPACT_ENDPOINT_EVERYDAY`); beside them the few tools named
+ * with a reason (`COMPACT_ENDPOINT_ALSO_LISTED`). A tool withheld for access
+ * or credentials (criterion 3) is neither listed nor dispatched.
  */
 export function compactEndpointListed(): readonly AnyToolDefinition[] {
-  return toolsFor('mcp', {
-    domains: COMPACT_ENDPOINT_DOMAINS,
-    alsoListed: COMPACT_ENDPOINT_ALSO_LISTED_NAMES,
-  });
+  const domains = new Set(COMPACT_ENDPOINT_DOMAINS);
+  const everyday = new Set(COMPACT_ENDPOINT_EVERYDAY);
+  const also = new Set(COMPACT_ENDPOINT_ALSO_LISTED_NAMES);
+  return toolsFor('mcp').filter(
+    (tool) =>
+      also.has(tool.name) ||
+      (domains.has(tool.domain) && (everyday.has(tool.name) || compactWithholding(tool) !== null)),
+  );
 }
+
+/** The names `compactEndpointListed` answers, for the API's narrowing. */
+export const COMPACT_ENDPOINT_LISTED_NAMES: readonly string[] = compactEndpointListed().map(
+  (tool) => tool.name,
+);
 
 /**
  * The tools of the `mcp` surface the compact endpoint does not list and its
