@@ -6024,3 +6024,50 @@ model NotionImportEntry {
   @@index([importId, status])
   @@map("notion_import_entry")
 }
+
+// ---------------------------------------------------------------------------
+// Tool usage
+// ---------------------------------------------------------------------------
+
+/// How often each tool was called, per day, surface, outcome and dispatcher
+/// (issue #402, ADR-125). The one place all three surfaces are counted: the
+/// built-in AI, MCP over HTTP and MCP over stdio. Names and numbers only:
+/// never the arguments, the answer, the page or the person who called it.
+/// Rows older than 400 days are deleted by `prune-tool-usage`.
+model ToolUsageDay {
+  /// The UTC day the calls fell on.
+  day          DateTime         @db.Date
+  /// The tool as the catalogue names it (`exo_page_read`).
+  tool         String
+  surface      ToolUsageSurface
+  outcome      ToolUsageOutcome
+  /// The dispatcher that ran it (`exo_tool_read`, `exo_tool_write`,
+  /// `exo_tool_execute`); empty for a direct call. The dispatcher's own call
+  /// is a row of its own beside it.
+  via          String           @default("")
+  calls        Int
+  lastCalledAt DateTime
+
+  @@id([day, tool, surface, outcome, via])
+  @@map("tool_usage_day")
+}
+
+/// Where a tool was called from (issue #402).
+enum ToolUsageSurface {
+  /// The built-in AI's tool loop in the worker.
+  AI
+  /// MCP over HTTP (`/api/mcp*`): ChatGPT, Claude.ai, the Claude Code plugin.
+  MCP_HTTP
+  /// MCP over stdio (`apps/mcp`), reported by the subprocess itself.
+  MCP_STDIO
+}
+
+/// How a counted call ended (issue #402).
+enum ToolUsageOutcome {
+  OK
+  /// The tool answered with an error: invalid input, not found, a failure.
+  ERROR
+  /// Refused before it could act: a missing right or scope, a write mode,
+  /// a dispatcher's or the tool loop's policy.
+  REFUSED
+}

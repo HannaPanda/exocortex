@@ -30,6 +30,7 @@ import { consolidateMemories, decayMemoryFacts } from './maintenance-tasks/memor
 import {
   notifyOperations,
   pruneOperations,
+  pruneToolUsage,
   sendOperationsDigest,
 } from './maintenance-tasks/operations';
 import { dispatchOutbox } from './maintenance-tasks/outbox';
@@ -118,6 +119,7 @@ const TASKS: Record<MaintenanceTaskName, MaintenanceTask> = {
   'notify-operations': notifyOperations,
   'send-operations-digest': sendOperationsDigest,
   'prune-operations': pruneOperations,
+  'prune-tool-usage': pruneToolUsage,
   'backfill-passage-anchors': backfillPassageAnchors,
   'backfill-search-block-map': backfillSearchBlockMap,
   'backfill-attachment-search-passages': backfillAttachmentSearchPassages,

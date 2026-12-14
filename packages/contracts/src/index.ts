@@ -78,6 +78,7 @@ export * from './settings';
 export * from './shares';
 export * from './template-title';
 export * from './templates';
+export * from './tool-usage';
 export * from './transclusion';
 export * from './work-item-checkpoints';
 export * from './work-item-delegation';

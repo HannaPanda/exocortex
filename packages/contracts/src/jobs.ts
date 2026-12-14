@@ -396,6 +396,11 @@ export const maintenanceJobSchema = jobBase.extend({
     'send-operations-digest',
     /** Deletes operational events and notices older than 90 days (issue #385). */
     'prune-operations',
+    /**
+     * Deletes tool usage days older than 400 days (issue #402, ADR-125):
+     * long enough to compare a month with the same month a year before.
+     */
+    'prune-tool-usage',
   ]),
   /** Optional scope; `null` means all workspaces. */
   workspaceId: idSchema.nullable().default(null),

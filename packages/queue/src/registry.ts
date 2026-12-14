@@ -514,6 +514,8 @@ export class QueueRegistry {
     await schedule('send-operations-digest', { pattern: '0 19 * * *' });
     // Daily, with the other prunes: operational events are kept 90 days.
     await schedule('prune-operations', { pattern: '50 4 * * *' });
+    // Daily, with the other prunes: tool usage days are kept 400 days (issue #402).
+    await schedule('prune-tool-usage', { pattern: '55 4 * * *' });
     // Every ten minutes while there are passages without a heading, and
     // nothing afterwards (issue #118). Same shape and same reason as the
     // sweep above: it enqueues ordinary re-indexing, which writes the anchor

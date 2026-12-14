@@ -25,6 +25,7 @@ export * from './saved-query';
 export * from './search';
 export * from './search-block-map';
 export * from './semantic-search';
+export * from './tool-usage';
 export * from './tree';
 export * from './work-checkpoints';
 export * from './work-item-spend';

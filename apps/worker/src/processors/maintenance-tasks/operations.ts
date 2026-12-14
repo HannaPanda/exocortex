@@ -1,3 +1,5 @@
+import { TOOL_USAGE_RETENTION_DAYS, toolUsageDay } from '@exocortex/database';
+
 import { type AdminNotice, notifyAdmins } from './admin-notice';
 import { type MaintenanceTask } from './context';
 
@@ -165,4 +167,17 @@ export const pruneOperations: MaintenanceTask = async ({ prisma, logger }) => {
   if (events.count + notices.count > 0) {
     logger.info('Old operational events pruned', { events: events.count, notices: notices.count });
   }
+};
+
+/**
+ * Keeps the tool usage days for 400 days (issue #402, ADR-125): a year and a
+ * month, so a month can be held against the same month a year before. The
+ * rows hold names and numbers only, so nothing about a person ages out here.
+ */
+export const pruneToolUsage: MaintenanceTask = async ({ prisma, logger }) => {
+  const before = toolUsageDay(new Date(Date.now() - TOOL_USAGE_RETENTION_DAYS * DAY_MS));
+  const pruned = await prisma.toolUsageDay.deleteMany({
+    where: { day: { lt: new Date(`${before}T00:00:00.000Z`) } },
+  });
+  if (pruned.count > 0) logger.info('Old tool usage days pruned', { rows: pruned.count });
 };
