@@ -567,8 +567,38 @@ export const automationFailurePayloadSchema = z.object({
 });
 export type AutomationFailurePayload = z.infer<typeof automationFailurePayloadSchema>;
 
+/**
+ * The event types that are written to the outbox for a follow-up job and never
+ * travel to a socket (issues #103, #107, #220). Each names a person by id and
+ * says something about them (who holds which page, whose rule broke), which is
+ * the business of the mail the dispatcher sends and not of everybody in the
+ * workspace room. Nothing publishes them to the event bus today; the gateway
+ * refuses them all the same, so a publisher added later cannot change that by
+ * accident.
+ */
+export const OUTBOX_ONLY_EVENT_TYPES = [
+  'document.share.changed',
+  'automation.disabled',
+  'automation.run.failed',
+] as const satisfies readonly ApplicationEventType[];
+
+/** Whether an event of this type may be delivered to a realtime socket at all. */
+export function isRealtimeDeliverable(type: ApplicationEventType): boolean {
+  return !(OUTBOX_ONLY_EVENT_TYPES as readonly ApplicationEventType[]).includes(type);
+}
+
+/**
+ * What `workspace.updated` says: which workspace changed, and nothing about
+ * it (issue #220). The browser re-reads the workspace through its own route,
+ * which answers with the reader's own role; a payload carrying the workspace
+ * would carry the role of whoever caused the change to every member.
+ */
+export const workspaceUpdatedPayloadSchema = z.object({
+  workspace: workspaceSchema.pick({ id: true }),
+});
+
 export const applicationEventSchema = z.discriminatedUnion('type', [
-  envelope('workspace.updated', z.object({ workspace: workspaceSchema.partial() })),
+  envelope('workspace.updated', workspaceUpdatedPayloadSchema),
   envelope('document.created', z.object({ document: documentSummarySchema })),
   envelope('document.updated', z.object({ document: documentSummarySchema })),
   envelope('document.moved', documentMovedPayloadSchema),

@@ -377,7 +377,11 @@ ordinary database, its mentions are written by the materialization pass, and
    `RedisEventBus.publish(...)` from the worker),
 3. consume it in the UI with `useRealtimeEvent('your.event', …)`,
 4. if the event must survive a delivery failure, also write an outbox row inside
-   the transaction.
+   the transaction,
+5. give it a row in `AUDIENCE` in `apps/api/src/security/realtime-events.test.ts`
+   (who may hear it; the test does not compile without one). An event only the
+   outbox carries goes into `OUTBOX_ONLY_EVENT_TYPES`, which the gateway refuses
+   to deliver (docs/security.md, "Response surfaces").
 
 Rooms are derived server-side (`workspaceRoom(workspaceId)`); clients only ever
 send a `workspaceId` and every subscription is authorized. A subscription can

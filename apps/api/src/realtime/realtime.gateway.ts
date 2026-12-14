@@ -15,6 +15,7 @@ import { type ApiEnv } from '@exocortex/config';
 import {
   type ApplicationEvent,
   type AuthorizationRevocation,
+  isRealtimeDeliverable,
   pageSubscriptionSubjects,
   REALTIME_EVENT_NAME,
   REALTIME_GRANTS_CHANGED_EVENT_NAME,
@@ -207,6 +208,15 @@ export class RealtimeGateway
   }
 
   private broadcastLocally(event: ApplicationEvent): void {
+    // An outbox-only event names a person to the mail that tells them; it has
+    // no business in a room, whoever put it on the bus (issue #220).
+    if (!isRealtimeDeliverable(event.type)) {
+      this.logger.warn('Dropped an outbox-only event that reached the realtime bus', {
+        type: event.type,
+        workspaceId: event.workspaceId,
+      });
+      return;
+    }
     if (event.type === 'ai.run.reasoning') {
       this.deliverToRecipient(event, event.payload.recipientUserId);
       return;
