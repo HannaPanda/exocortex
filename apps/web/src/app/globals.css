@@ -1097,7 +1097,7 @@
   }
 
   .exocortex-editor .exocortex-video-notice-download {
-    @apply mt-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground no-underline hover:bg-accent hover:text-accent-foreground;
+    @apply mt-1.5 inline-flex items-center rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground no-underline hover:bg-accent hover:text-accent-foreground pointer-coarse:min-h-11;
   }
 
   /* The PDF preview carries its own header: the browser viewer's toolbar is
