@@ -51,13 +51,14 @@ export default defineConfig({
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    // Only what depends on Firefox itself (issue #364). Playwright's Firefox
-    // ships with `layout.spellcheckDefault` at 0, which no ordinary Firefox
-    // does; 1 is the browser's own default and what its settings call
+    // Only what depends on Firefox itself: its spellchecker (issue #364) and
+    // where its layout puts the marks on a database (issue #404). Playwright's
+    // Firefox ships with `layout.spellcheckDefault` at 0, which no ordinary
+    // Firefox does; 1 is the browser's own default and what its settings call
     // "Rechtschreibung während der Eingabe überprüfen".
     {
       name: 'firefox',
-      testMatch: /spellcheck\.spec\.ts/,
+      testMatch: /(spellcheck|database-embed-highlight)\.spec\.ts/,
       use: {
         ...devices['Desktop Firefox'],
         launchOptions: { firefoxUserPrefs: { 'layout.spellcheckDefault': 1 } },
