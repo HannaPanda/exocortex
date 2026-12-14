@@ -68,7 +68,7 @@ export const calendarAccountsTool: AnyToolDefinition = defineTool({
     'vom Server eingerichtete Verbindung erscheint mit, lässt sich hier aber nicht ändern.',
   inputSchema: z.object({}),
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'calendars',
   mutating: false,
   async execute(client) {
     const result = await client.request({
@@ -94,7 +94,7 @@ export const calendarAccountTestTool: AnyToolDefinition = defineTool({
     'eine Weiterleitung auf einen anderen Rechner wird abgelehnt.',
   inputSchema: calendarConnectionCredentialsSchema,
   surfaces: ['mcp'],
-  domain: 'databases',
+  domain: 'calendars',
   mutating: false,
   async execute(client, input) {
     const result = await client.request({
@@ -129,7 +129,7 @@ export const calendarAccountConnectTool: AnyToolDefinition = defineTool({
     'den eigenen Benachrichtigungs-Einstellungen. Das Passwort lässt sich danach nicht mehr lesen.',
   inputSchema: connectCalendarAccountRequestSchema,
   surfaces: ['mcp'],
-  domain: 'databases',
+  domain: 'calendars',
   mutating: true,
   target: (input) => `calendar-account:${input.workspaceId}/${input.username}`,
   async execute(client, input) {
@@ -159,7 +159,7 @@ export const calendarAccountUpdateTool: AnyToolDefinition = defineTool({
       path: ['password'],
     }),
   surfaces: ['mcp'],
-  domain: 'databases',
+  domain: 'calendars',
   mutating: true,
   target: (input) => `calendar-account:${input.accountId}`,
   async execute(client, input) {
@@ -182,7 +182,7 @@ export const calendarAccountDisconnectTool: AnyToolDefinition = defineTool({
     'abgeglichen. Am Kalender auf dem Server ändert sich nichts.',
   inputSchema: z.object({ accountId: idSchema }),
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'calendars',
   mutating: true,
   destructive: true,
   target: (input) => `calendar-account:${input.accountId}`,
@@ -209,7 +209,7 @@ export const calendarAccountSyncTool: AnyToolDefinition = defineTool({
     'Ergebnis steht danach in exo_calendar_accounts.',
   inputSchema: z.object({ accountId: idSchema }),
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'calendars',
   mutating: true,
   target: (input) => `calendar-account:${input.accountId}`,
   async execute(client, input) {

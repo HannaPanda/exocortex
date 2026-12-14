@@ -35,7 +35,18 @@ export const TOOL_DOMAINS = [
   'appearance',
   'inbox',
   'comments',
+  /**
+   * Since issue #401 the entries of a database only: query, read, create,
+   * change, duplicate, trash. Before it, the name also covered the two
+   * domains below; a stored list that names it was widened to all three by
+   * the migration `20261223010000_split_database_tool_domains`, so no
+   * profile lost a tool, and an old run's `toolDomains` still parses.
+   */
   'databases',
+  /** How a database is built: create one, columns, options, views, AI columns, reminders (#401). */
+  'databaseStructure',
+  /** The person's own CalDAV calendar accounts (issue #401, ADR-109). */
+  'calendars',
   'attachments',
   'templates',
   'savedQueries',

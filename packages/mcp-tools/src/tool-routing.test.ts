@@ -43,6 +43,26 @@ describe('domainsFromProbabilities', () => {
     ).toEqual(['core', 'pages', 'databases', 'attachments', 'web']);
   });
 
+  it('offers how a database is built from a lower bar once it is about a database (#401)', () => {
+    expect(domainsFromProbabilities({ databases: 0.8, databaseStructure: 0.4 })).toEqual([
+      'core',
+      'pages',
+      'databases',
+      'databaseStructure',
+    ]);
+    expect(domainsFromProbabilities({ databases: 0.4, databaseStructure: 0.4 })).toEqual([
+      'core',
+      'pages',
+    ]);
+    // A yes to the structure alone still brings the entries, whose schema it needs.
+    expect(domainsFromProbabilities({ databases: 0.1, databaseStructure: 0.9 })).toEqual([
+      'core',
+      'pages',
+      'databases',
+      'databaseStructure',
+    ]);
+  });
+
   it('ignores an answer for something that is not a routed domain', () => {
     expect(domainsFromProbabilities({ external: 1, nonsense: 1 })).toEqual(['core', 'pages']);
   });

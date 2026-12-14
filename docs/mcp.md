@@ -876,7 +876,7 @@ So the loop is handed the domains its task needs:
    substrings, deterministic, no model call -- and the run starts anyway.
    Either way the caller adds what it knows from context: an open database
    view, a proposing run and the domains carried over from the conversation
-   (step 6). While the routing is on, a page with a picture or a PDF adds
+   (step 7). While the routing is on, a page with a picture or a PDF adds
    `attachments` as well, in the fallback too; switched off, nothing else is
    added. The run timeline
    records who chose as a `tool_routing` event, and `exo_tool_routing_set`
@@ -904,7 +904,13 @@ So the loop is handed the domains its task needs:
    a missing domain in one of fifteen measured cases. The note is the
    `tool_offer` section in the run inspector, and it survives a compaction
    between turns like the write mode and the agent role.
-6. An opening outlives its run (issue #206). The domains the last three runs
+6. Some domains bring a companion (`COMPANION_DOMAINS` in `domains.ts`,
+   issue #401): `databaseStructure` is always offered and opened together
+   with `databases`, on every path (Jev, keywords, `exo_toolbox`), because
+   building a database needs the column and option ids that
+   `exo_database_schema` reads, and that tool lives with the entries. A
+   profile still narrows the pair.
+7. An opening outlives its run (issue #206). The domains the last three runs
    of the conversation called a tool of, or opened with `exo_toolbox`, are
    offered to the next one from the start (`carriedToolDomains` in
    `apps/worker/src/processors/ai-run/carried-domains.ts`), so "und die
@@ -915,6 +921,22 @@ characters where it used to get 164 and 148,119; a database task 39 and 45,751;
 a LaTeX task 45 and 42,639. What each run carried is on its `ai_run` row
 (`toolsOffered`, `toolSchemaChars`, `toolDomains`, `toolCalls`) and in the text
 of `exo_ai_run_get`.
+
+Since issue #401 the database tools are three domains rather than one:
+`databases` holds the entries (query, schema, read, create, change, change
+several, duplicate, trash, plus the member list a person cell needs),
+`databaseStructure` how a database is built (create one, columns, options,
+views, description, AI columns and their fills, date reminders) and
+`calendars` the person's CalDAV accounts. Building was 27,000 of the 42,000
+characters every database task carried, while entries are most of what such
+tasks do (68 queries and 55 row updates in 30 days against 11 new columns).
+Jev has a question for each; the first keeps the wording it had before the
+split, because it answers "is this about a database at all" best, and
+`ROUTING_SECOND_LOOK` in `tool-routing.ts` offers the structure from 0.35
+instead of 0.5 once that question said yes (renaming an option or adding an
+AI column scored 0.29 to 0.64 on the narrower question). Stored lists that
+named `databases` (agent profiles, eval cases) were widened to all three by a
+migration, so no profile lost a tool; an old run's `toolDomains` still parses.
 
 **This is not a permission, and must never be read as one.** A tool that was
 not offered stays in the catalogue, stays reachable through `findTool` and is

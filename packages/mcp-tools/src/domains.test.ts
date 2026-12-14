@@ -7,6 +7,7 @@ import {
   openedDomain,
   selectToolDomains,
   toolOfferNote,
+  withCompanionDomains,
 } from './domains.js';
 
 /**
@@ -58,6 +59,17 @@ describe('selectToolDomains', () => {
     // somebody to write the word would cost the run a turn.
     const domains = selectToolDomains({ text: 'Was steht hier drin?', required: ['databases'] });
     expect(domains).toContain('databases');
+  });
+
+  it('tells the entries of a database from how it is built, and offers the entries with it (#401)', () => {
+    const entries = selectToolDomains({ text: 'Trag in der Datenbank Filme Dune ein.' });
+    expect(entries).toContain('databases');
+    expect(entries).not.toContain('databaseStructure');
+    // Building one needs the schema read that lives with the entries.
+    expect(selectToolDomains({ text: 'Füg eine Spalte für die Priorität hinzu.' })).toEqual(
+      expect.arrayContaining(['databases', 'databaseStructure']),
+    );
+    expect(selectToolDomains({ text: 'Gleich meinen Kalender ab.' })).toContain('calendars');
   });
 
   it('answers in one fixed order, so two runs of the same task are comparable', () => {
@@ -130,5 +142,25 @@ describe('toolOfferNote', () => {
 
   it('never offers external, which the toolbox cannot open', () => {
     expect(OPENABLE_DOMAINS).not.toContain('external');
+  });
+});
+
+describe('withCompanionDomains (issue #401)', () => {
+  it('adds the entries to the structure of a database, and nothing to anything else', () => {
+    expect(withCompanionDomains(['databaseStructure'])).toEqual(['databases', 'databaseStructure']);
+    expect(withCompanionDomains(['databases', 'web'])).toEqual(['databases', 'web']);
+  });
+
+  it('keeps every database tool in one of the three database domains', () => {
+    const domainsOf = new Set(
+      toolsFor('mcp')
+        .filter((tool) => /^exo_(database|calendar)_/u.test(tool.name))
+        .map((tool) => tool.domain),
+    );
+    expect([...domainsOf].sort()).toEqual(['calendars', 'databaseStructure', 'databases']);
+    const entries = toolsFor('mcp', { domains: ['databases'] }).map((tool) => tool.name);
+    expect(entries).toContain('exo_database_schema');
+    expect(entries).toContain('exo_database_query');
+    expect(entries).not.toContain('exo_database_create');
   });
 });

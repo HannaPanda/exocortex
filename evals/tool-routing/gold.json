@@ -311,7 +311,7 @@
       "id": "database-context-column",
       "split": "dev",
       "kind": "context",
-      "expected": ["databases"],
+      "expected": ["databaseStructure"],
       "context": { "databaseViewOpen": true },
       "texts": {
         "de": "Füg eine Spalte für die Priorität hinzu.",
@@ -1353,6 +1353,161 @@
         "zh": "按日期排序，最新的排在前面。",
         "ja": "項目を日付順に、新しいものから並べてください。",
         "ar": "رتّب الإدخالات حسب التاريخ، الأحدث أولًا."
+      }
+    },
+    {
+      "id": "database-create-structure",
+      "split": "dev",
+      "kind": "direct",
+      "expected": ["databaseStructure"],
+      "acceptable": ["databases"],
+      "texts": {
+        "de": "Leg mir eine neue Datenbank für meine Bücher an, mit Spalten für Titel, Autor und Status.",
+        "en": "Create a new database for my books with columns for title, author and status.",
+        "fr": "Crée-moi une nouvelle base de données pour mes livres avec des colonnes titre, auteur et statut.",
+        "es": "Créame una nueva base de datos para mis libros con columnas para título, autor y estado.",
+        "it": "Creami un nuovo database per i miei libri con colonne per titolo, autore e stato.",
+        "nl": "Maak een nieuwe database voor mijn boeken met kolommen voor titel, auteur en status.",
+        "pl": "Utwórz nową bazę danych na moje książki z kolumnami tytuł, autor i status.",
+        "pt-BR": "Crie um novo banco de dados para meus livros com colunas para título, autor e status.",
+        "zh": "帮我新建一个书籍数据库，包含书名、作者和状态三列。",
+        "ja": "書名、著者、ステータスの列を持つ本のデータベースを新しく作ってください。",
+        "ar": "أنشئ لي قاعدة بيانات جديدة لكتبي بأعمدة للعنوان والمؤلف والحالة."
+      }
+    },
+    {
+      "id": "database-board-view",
+      "split": "holdout",
+      "kind": "direct",
+      "expected": ["databaseStructure"],
+      "texts": {
+        "de": "Richte für die Aufgaben-Datenbank eine Board-Ansicht ein, gruppiert nach Status.",
+        "en": "Set up a board view for the tasks database, grouped by status.",
+        "fr": "Configure une vue en tableau (board) pour la base de données des tâches, regroupée par statut.",
+        "es": "Configura una vista de tablero para la base de datos de tareas, agrupada por estado.",
+        "it": "Imposta una vista a bacheca per il database delle attività, raggruppata per stato.",
+        "nl": "Stel voor de takendatabase een bordweergave in, gegroepeerd op status.",
+        "pl": "Ustaw dla bazy zadań widok tablicy, pogrupowany według statusu.",
+        "pt-BR": "Configure uma visualização em quadro para o banco de dados de tarefas, agrupada por status.",
+        "zh": "给任务数据库设置一个按状态分组的看板视图。",
+        "ja": "タスクのデータベースに、ステータスでグループ化したボードビューを設定してください。",
+        "ar": "أنشئ عرض لوحة لقاعدة بيانات المهام مجمّعًا حسب الحالة."
+      }
+    },
+    {
+      "id": "database-rename-option",
+      "split": "dev",
+      "kind": "direct",
+      "expected": ["databaseStructure"],
+      "texts": {
+        "de": "Benenne in der Filmliste bei der Spalte Status die Option „offen“ in „noch schauen“ um.",
+        "en": "In the film list, rename the option 'open' in the status column to 'still to watch'.",
+        "fr": "Dans la liste de films, renomme l'option « ouvert » de la colonne statut en « à regarder ».",
+        "es": "En la lista de películas, cambia el nombre de la opción «abierto» de la columna estado a «por ver».",
+        "it": "Nella lista dei film rinomina l'opzione «aperto» della colonna stato in «da vedere».",
+        "nl": "Hernoem in de filmlijst bij de kolom status de optie 'open' naar 'nog kijken'.",
+        "pl": "Na liście filmów zmień w kolumnie status nazwę opcji „otwarte” na „do obejrzenia”.",
+        "pt-BR": "Na lista de filmes, renomeie a opção 'aberto' da coluna status para 'para assistir'.",
+        "zh": "在电影列表的状态列里，把选项“未开始”改名为“待看”。",
+        "ja": "映画リストのステータス列で、選択肢「未着手」を「これから見る」に名前変更してください。",
+        "ar": "في قائمة الأفلام، غيّر اسم الخيار «مفتوح» في عمود الحالة إلى «للمشاهدة»."
+      }
+    },
+    {
+      "id": "database-ai-column",
+      "split": "holdout",
+      "kind": "indirect",
+      "expected": ["databaseStructure"],
+      "acceptable": ["databases"],
+      "texts": {
+        "de": "Die KI soll in der Filmliste für jeden Film eine Kurzbeschreibung in eine eigene Spalte schreiben.",
+        "en": "Have the AI write a short description for every film in the film list into a column of its own.",
+        "fr": "L'IA doit écrire une courte description de chaque film de la liste dans une colonne à part.",
+        "es": "Que la IA escriba una descripción breve de cada película de la lista en una columna propia.",
+        "it": "L'IA deve scrivere una breve descrizione di ogni film della lista in una colonna apposita.",
+        "nl": "Laat de AI voor elke film in de filmlijst een korte beschrijving in een eigen kolom schrijven.",
+        "pl": "Niech AI wpisze krótki opis każdego filmu z listy do osobnej kolumny.",
+        "pt-BR": "Faça a IA escrever uma descrição curta de cada filme da lista em uma coluna própria.",
+        "zh": "让 AI 给电影列表里的每部电影写一段简短介绍，放在单独的一列里。",
+        "ja": "映画リストの各映画について、AI に短い説明を専用の列に書かせてください。",
+        "ar": "اجعل الذكاء الاصطناعي يكتب وصفًا قصيرًا لكل فيلم في القائمة في عمود خاص به."
+      }
+    },
+    {
+      "id": "database-date-reminder",
+      "split": "dev",
+      "kind": "indirect",
+      "expected": ["databaseStructure"],
+      "acceptable": ["automations", "notifications", "databases"],
+      "texts": {
+        "de": "Erinnere mich jeweils einen Tag vor dem Fälligkeitsdatum an die Einträge in der Aufgaben-Datenbank.",
+        "en": "Remind me one day before the due date of each entry in the tasks database.",
+        "fr": "Rappelle-moi un jour avant la date d'échéance de chaque entrée de la base de tâches.",
+        "es": "Recuérdame un día antes de la fecha de vencimiento de cada entrada de la base de datos de tareas.",
+        "it": "Ricordami un giorno prima della scadenza di ogni voce del database delle attività.",
+        "nl": "Herinner me een dag voor de vervaldatum aan elk item in de takendatabase.",
+        "pl": "Przypominaj mi dzień przed terminem o każdym wpisie w bazie zadań.",
+        "pt-BR": "Me lembre um dia antes da data de vencimento de cada entrada do banco de dados de tarefas.",
+        "zh": "在任务数据库里每个条目的截止日期前一天提醒我。",
+        "ja": "タスクのデータベースの各項目について、期限の前日にリマインドしてください。",
+        "ar": "ذكّرني قبل يوم من تاريخ الاستحقاق بكل إدخال في قاعدة بيانات المهام."
+      }
+    },
+    {
+      "id": "database-structure-and-rows",
+      "split": "dev",
+      "kind": "multi",
+      "expected": ["databaseStructure", "databases"],
+      "texts": {
+        "de": "Leg eine Datenbank für meine Lieblingsrezepte an und trag gleich Lasagne und Curry ein.",
+        "en": "Create a database for my favourite recipes and add lasagne and curry right away.",
+        "fr": "Crée une base de données pour mes recettes préférées et ajoute tout de suite lasagnes et curry.",
+        "es": "Crea una base de datos para mis recetas favoritas y añade ya la lasaña y el curry.",
+        "it": "Crea un database per le mie ricette preferite e inserisci subito lasagne e curry.",
+        "nl": "Maak een database voor mijn favoriete recepten en zet er meteen lasagne en curry in.",
+        "pl": "Utwórz bazę danych na moje ulubione przepisy i od razu dodaj lasagne i curry.",
+        "pt-BR": "Crie um banco de dados para minhas receitas favoritas e já adicione lasanha e curry.",
+        "zh": "建一个我最喜欢的菜谱数据库，并马上把千层面和咖喱加进去。",
+        "ja": "お気に入りのレシピのデータベースを作って、すぐにラザニアとカレーを追加してください。",
+        "ar": "أنشئ قاعدة بيانات لوصفاتي المفضلة وأضف إليها اللازانيا والكاري فورًا."
+      }
+    },
+    {
+      "id": "calendar-sync",
+      "split": "dev",
+      "kind": "direct",
+      "expected": ["calendars"],
+      "texts": {
+        "de": "Gleich meinen verbundenen Kalender noch einmal ab, mir fehlt ein Termin von heute früh.",
+        "en": "Sync my connected calendar again, an appointment from this morning is missing.",
+        "fr": "Resynchronise mon calendrier connecté, il manque un rendez-vous de ce matin.",
+        "es": "Vuelve a sincronizar mi calendario conectado, falta una cita de esta mañana.",
+        "it": "Risincronizza il mio calendario collegato, manca un appuntamento di stamattina.",
+        "nl": "Synchroniseer mijn gekoppelde agenda opnieuw, er ontbreekt een afspraak van vanochtend.",
+        "pl": "Zsynchronizuj jeszcze raz mój połączony kalendarz, brakuje spotkania z dzisiejszego rana.",
+        "pt-BR": "Sincronize de novo minha agenda conectada, está faltando um compromisso de hoje cedo.",
+        "zh": "把我已连接的日历再同步一次，今天上午的一个约会不见了。",
+        "ja": "連携しているカレンダーをもう一度同期してください。今朝の予定が見当たりません。",
+        "ar": "زامن تقويمي المتصل مرة أخرى، ينقصه موعد من صباح اليوم."
+      }
+    },
+    {
+      "id": "calendar-accounts-list",
+      "split": "holdout",
+      "kind": "direct",
+      "expected": ["calendars"],
+      "texts": {
+        "de": "Welche Kalenderkonten habe ich hier verbunden, und wann wurden sie zuletzt abgeglichen?",
+        "en": "Which calendar accounts have I connected here, and when were they last synced?",
+        "fr": "Quels comptes de calendrier ai-je connectés ici, et quand ont-ils été synchronisés pour la dernière fois ?",
+        "es": "¿Qué cuentas de calendario tengo conectadas aquí y cuándo se sincronizaron por última vez?",
+        "it": "Quali account di calendario ho collegato qui e quando sono stati sincronizzati l'ultima volta?",
+        "nl": "Welke agenda-accounts heb ik hier gekoppeld, en wanneer zijn ze voor het laatst gesynchroniseerd?",
+        "pl": "Jakie konta kalendarza mam tu podłączone i kiedy były ostatnio synchronizowane?",
+        "pt-BR": "Quais contas de agenda eu conectei aqui e quando foram sincronizadas pela última vez?",
+        "zh": "我在这里连接了哪些日历账户？它们上次是什么时候同步的？",
+        "ja": "ここで連携しているカレンダーアカウントはどれで、最後に同期したのはいつですか？",
+        "ar": "ما حسابات التقويم التي ربطتها هنا، ومتى تمت مزامنتها آخر مرة؟"
       }
     },
     {

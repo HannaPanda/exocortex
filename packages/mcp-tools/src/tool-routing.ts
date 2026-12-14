@@ -16,8 +16,8 @@
  * the worker holds a decision provider; this package reaches no model.
  */
 
-import { ALWAYS_OFFERED_DOMAINS } from './domains.js';
-import { TOOL_DOMAINS, type ToolDomain } from './tool.js';
+import { ALWAYS_OFFERED_DOMAINS, withCompanionDomains } from './domains.js';
+import { type ToolDomain } from './tool.js';
 
 /** What each routed domain is, for a decision engine. */
 export const ROUTING_QUESTIONS = {
@@ -28,8 +28,17 @@ export const ROUTING_QUESTIONS = {
     'change how a page looks or behaves: its cover image, its width or layout, a standing AI instruction for the page, or an overview of its subpages',
   inbox: 'quickly capture a note or thought into the inbox to be sorted later, or clip a web page',
   comments: 'read, write, edit or resolve comments or remarks attached to a page or a paragraph',
+  // Three questions since issue #401, because the tools behind them are three
+  // domains: the entries, how a database is built, the calendar accounts. The
+  // first is worded as it was before the split on purpose: it is Jev's answer
+  // to "is this about a database at all", and every narrower wording measured
+  // (entries, rows, adding or changing) drew yes answers from invitations,
+  // favourites and workflows. `ROUTING_SECOND_LOOK` builds on that answer.
   databases:
     'work with a structured database (table, collection): its columns, rows or entries, views, filters, sorting or counting entries',
+  databaseStructure:
+    'create a new structured database (table, collection) or change how one is built: its columns, choice options, views, a column the AI fills in, or reminders on a date column',
+  calendars: "see, sync or disconnect the user's connected calendar accounts (CalDAV calendars)",
   attachments:
     'look at a picture, photo, screenshot, scan or drawing, read or correct the text of an attached file such as a PDF, upload a file, or download one',
   templates: 'create, change or use a page template, a reusable structure for new pages',
@@ -77,7 +86,11 @@ export const ROUTING_PRODUCT =
  * discuss" (issue #295): dev 99.6 %, holdout 98.8 %, with fewer unnecessary
  * `chats` offers than before on both splits. Remeasured on 2026-12-03 after
  * `notifications` learnt the favourite pages (issue #309) and the gold
- * standard a group for them: dev 100 %, holdout 98.4 %.
+ * standard a group for them: dev 100 %, holdout 98.4 %. Remeasured on
+ * 2026-12-14 after `databases` was split into entries, structure and
+ * calendar accounts (issue #401) and the gold standard got eight groups for
+ * the tools that moved: dev 97.9 %, holdout 98.3 % (the router before the
+ * split: 96.9 % on both, on the same set).
  * `apps/worker/src/tool-routing-gold.test.ts` fails while a question here has
  * no committed measurement.
  */
@@ -126,10 +139,27 @@ export function routingState(text: string, context: RoutingContext = {}): Record
 }
 
 /**
+ * A lower bar for one question when another one already said yes (issue
+ * #401). Building a database is a narrower question than working with one,
+ * and Jev answers it more timidly: renaming a choice option or adding a
+ * column the AI fills in scored 0.29 to 0.64 on the structure question while
+ * the database question said yes in every language. So once a request is
+ * about a database at all, its structure is offered from 0.35. Measured on
+ * the gold standard: dev 97.7 % to 97.9 %, holdout 98.0 % to 98.3 %, for 400
+ * more schema characters per case on average.
+ */
+export const ROUTING_SECOND_LOOK: Readonly<
+  Partial<Record<RoutedDomain, { when: RoutedDomain; threshold: number }>>
+> = {
+  databaseStructure: { when: 'databases', threshold: 0.35 },
+};
+
+/**
  * The domains one run is offered from the engine's answers: the ones every run
  * has, the ones the caller already knows are needed, and every routed domain
- * at or above the threshold. In `TOOL_DOMAINS` order, like the keyword
- * selection, so two runs of the same answer produce the same list.
+ * at or above the threshold (or at or above its second look, see above), with
+ * their companions (`withCompanionDomains`). In `TOOL_DOMAINS` order, like the
+ * keyword selection, so two runs of the same answer produce the same list.
  */
 export function domainsFromProbabilities(
   probabilities: Readonly<Partial<Record<string, number>>>,
@@ -137,9 +167,20 @@ export function domainsFromProbabilities(
   threshold: number = ROUTING_THRESHOLD,
 ): ToolDomain[] {
   const chosen = new Set<ToolDomain>([...ALWAYS_OFFERED_DOMAINS, ...required]);
-  for (const domain of ROUTED_DOMAINS) {
+  const yes = (domain: RoutedDomain, bar: number): boolean => {
     const probability = probabilities[domain];
-    if (probability !== undefined && probability >= threshold) chosen.add(domain);
+    return probability !== undefined && probability >= bar;
+  };
+  for (const domain of ROUTED_DOMAINS) {
+    const second = ROUTING_SECOND_LOOK[domain];
+    if (
+      yes(domain, threshold) ||
+      (second !== undefined &&
+        yes(second.when, threshold) &&
+        yes(domain, Math.min(second.threshold, threshold)))
+    ) {
+      chosen.add(domain);
+    }
   }
-  return TOOL_DOMAINS.filter((domain) => chosen.has(domain));
+  return withCompanionDomains(chosen);
 }

@@ -58,6 +58,8 @@ export const COMPACT_ENDPOINT_DOMAINS: readonly ToolDomain[] = [
   'core',
   'pages',
   'databases',
+  'databaseStructure',
+  'calendars',
   'comments',
   'history',
   'lifecycle',
@@ -181,21 +183,54 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
     label: 'Kommentare an Seiten und Blöcken.',
     keywords: ['kommentar', 'comment', 'anmerkung', 'rückmeldung an der stelle'],
   },
+  // Split in three by issue #401: the entries of a database are most of what
+  // a task does with one (68 queries and 55 row updates in 30 days against 11
+  // new columns), while building one was two thirds of the 42,000 characters
+  // every database task carried.
   databases: {
-    label: 'Datenbanken: Spalten, Optionen, Ansichten, Zeilen, Abfragen.',
+    label:
+      'Datenbankeinträge: Einträge abfragen, filtern, zählen, lesen, anlegen, ändern, ' +
+      'duplizieren, in den Papierkorb legen; das Schema einer Datenbank lesen.',
     keywords: [
       'datenbank',
       'database',
       'datensatz',
-      'rollup',
-      'formelspalte',
-      'kanban',
-      'notion',
       'collection',
+      'notion',
+      'tabelle',
       'datenbankzeile',
-      'datenbankansicht',
+      'datenbankeintr',
       'eigenschaft der zeile',
     ],
+  },
+  databaseStructure: {
+    label:
+      'Aufbau von Datenbanken: neue Datenbank anlegen, Spalten und Auswahloptionen, Ansichten ' +
+      '(Filter, Sortierung, Gruppierung, Kanban), Beschreibung, KI-Spalten und ihre Läufe, ' +
+      'Erinnerungen an Datumsspalten.',
+    keywords: [
+      'neue datenbank',
+      'datenbank anleg',
+      'datenbank erstell',
+      'new database',
+      'create a database',
+      'spalte',
+      'column',
+      'rollup',
+      'formelspalte',
+      'auswahloption',
+      'datenbankansicht',
+      'tabellenansicht',
+      'neue ansicht',
+      'board',
+      'gruppier',
+      'grouped by',
+      'kanban',
+    ],
+  },
+  calendars: {
+    label: 'Kalenderkonten: verbundene CalDAV-Kalender ansehen, abgleichen, trennen.',
+    keywords: ['kalender', 'calendar', 'caldav'],
   },
   attachments: {
     label:
@@ -420,6 +455,27 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
   },
 };
 
+/**
+ * Domains that are of no use without another one, which is then offered with
+ * them on every path: Jev's choice, the keywords and an `exo_toolbox` opening
+ * (issue #401). Changing how a database is built needs its column and option
+ * ids, and those are read with `exo_database_schema`, which lives with the
+ * entries. A profile still narrows the result: a companion it does not allow
+ * stays closed.
+ */
+export const COMPANION_DOMAINS: Readonly<Partial<Record<ToolDomain, readonly ToolDomain[]>>> = {
+  databaseStructure: ['databases'],
+};
+
+/** `domains` with their companions, in `TOOL_DOMAINS` order. */
+export function withCompanionDomains(domains: Iterable<ToolDomain>): ToolDomain[] {
+  const chosen = new Set<ToolDomain>(domains);
+  for (const domain of [...chosen]) {
+    for (const companion of COMPANION_DOMAINS[domain] ?? []) chosen.add(companion);
+  }
+  return TOOL_DOMAINS.filter((domain) => chosen.has(domain));
+}
+
 /** What a domain is, for the toolbox listing and for a log line. */
 export function domainLabel(domain: ToolDomain): string {
   return DOMAIN_SPECS[domain].label;
@@ -466,7 +522,7 @@ export function selectToolDomains(input: ToolSelectionInput): ToolDomain[] {
       chosen.add(domain);
     }
   }
-  return TOOL_DOMAINS.filter((domain) => chosen.has(domain));
+  return withCompanionDomains(chosen);
 }
 
 /** The tools of `tools` that belong to one of `domains`. */

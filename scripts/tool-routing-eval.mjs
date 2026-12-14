@@ -40,6 +40,7 @@ import { JEV_DECISION_MODEL, OpenRouterDecisionProvider } from '../packages/ai/d
 import { createLogger } from '../packages/logger/dist/index.js';
 import {
   ALWAYS_OFFERED_DOMAINS,
+  domainsFromProbabilities,
   routingQuestions,
   routingState,
   selectToolDomains,
@@ -201,11 +202,11 @@ async function jevAnswers(cases, args) {
   return new Map(cases.map((entry) => [entry.id, cache[cacheKey(jevState(entry), questions)]]));
 }
 
+/** The worker's own decision (`domainsFromProbabilities`), so a second look or a companion is measured too. */
 function jevRouter(answer, entry, threshold) {
-  const chosen = new Set(contextRequired(entry.context));
-  for (const [domain, probability] of Object.entries(answer.probabilities)) {
-    if (probability >= threshold) chosen.add(domain);
-  }
+  const chosen = new Set(
+    domainsFromProbabilities(answer.probabilities, contextRequired(entry.context), threshold),
+  );
   return OPTIONAL_DOMAINS.filter((domain) => chosen.has(domain));
 }
 

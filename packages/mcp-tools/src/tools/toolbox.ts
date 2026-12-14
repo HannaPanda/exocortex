@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { domainLabel, OPENABLE_DOMAINS } from '../domains.js';
+import { domainLabel, OPENABLE_DOMAINS, withCompanionDomains } from '../domains.js';
 import { type AnyToolDefinition, defineTool, TOOL_DOMAINS } from '../tool.js';
 
 /**
@@ -41,7 +41,8 @@ export function createToolboxTool(catalogue: readonly AnyToolDefinition[]): AnyT
       'Nennt die Werkzeugbereiche dieser Installation und schaltet einen davon frei. ' +
       'Du bekommst pro Lauf nicht den ganzen Werkzeugkatalog, sondern die Bereiche, die zur ' +
       'Aufgabe passen: Navigieren, Suchen, Lesen und das Bearbeiten von Seiten sind immer dabei. ' +
-      'Fehlt dir etwas (Datenbanken, Kalender, Anhänge, Projekte, Freigaben, Automationen, ' +
+      'Fehlt dir etwas (Datenbankeinträge oder den Aufbau von Datenbanken, Kalenderkonten, ' +
+      'Anhänge, Projekte, Freigaben, Automationen, ' +
       'Benachrichtigungen, Verwaltung), ruf dieses Werkzeug ohne Argument auf: es listet alle ' +
       'Bereiche. Mit domain schaltest du einen frei; seine Werkzeuge stehen dir ab dem nächsten ' +
       'Schritt zur Verfügung. Das ist keine Berechtigung, sondern nur die Auswahl dessen, was ' +
@@ -79,7 +80,10 @@ export function createToolboxTool(catalogue: readonly AnyToolDefinition[]): AnyT
           data: { domain: input.domain, tools: [] },
         });
       }
-      const opened = catalogue.filter((tool) => tool.domain === input.domain);
+      // A companion opens with its domain (issue #401), and the list says so.
+      const domains = withCompanionDomains([input.domain]);
+      const opened = catalogue.filter((tool) => domains.includes(tool.domain));
+      const also = domains.filter((domain) => domain !== input.domain);
       const lines = opened
         .map((tool) => `- ${tool.name}: ${shortDescription(tool.description)}`)
         .join('\n');
@@ -88,7 +92,9 @@ export function createToolboxTool(catalogue: readonly AnyToolDefinition[]): AnyT
       // is in the next request's tool definitions, and that is what to read.
       return Promise.resolve({
         text:
-          `Bereich „${input.domain}“ ist freigeschaltet (${opened.length} Werkzeuge). Ab dem ` +
+          `Bereich „${input.domain}“ ist freigeschaltet` +
+          (also.length === 0 ? '' : `, zusammen mit ${also.join(', ')}`) +
+          ` (${opened.length} Werkzeuge). Ab dem ` +
           `nächsten Schritt kannst du sie aufrufen:\n\n${lines}\n\n` +
           `Die Kurztexte hier sind nach ${MAX_DESCRIPTION_CHARS} Zeichen abgeschnitten. Die ` +
           'vollständige Beschreibung und das Eingabeschema jedes Werkzeugs stehen ab dem ' +

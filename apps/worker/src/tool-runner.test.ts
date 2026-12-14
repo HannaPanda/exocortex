@@ -687,6 +687,29 @@ describe('the tool runner as a tool-context budget', () => {
     expect(runner.toolContext().domains).toContain('databases');
   });
 
+  it('opens the entries of a database with its structure, unless a profile forbids them (#401)', async () => {
+    const call = (name: string, args: Record<string, unknown>) => ({
+      name,
+      argumentsJson: JSON.stringify(args),
+      correlationId: 'corr-companion',
+    });
+    const runner = runnerWith({ taskText: 'Schreib einen Satz auf die Seite.' });
+    const opened = await runner.run(call('exo_toolbox', { domain: 'databaseStructure' }));
+    expect(opened).toMatchObject({ openedDomain: 'databaseStructure' });
+    expect(opened.text).toContain('zusammen mit databases');
+    expect(runner.toolContext().domains).toEqual(
+      expect.arrayContaining(['databases', 'databaseStructure']),
+    );
+
+    const narrow = runnerWith({
+      taskText: 'Schreib einen Satz auf die Seite.',
+      allowedDomains: ['core', 'pages', 'databaseStructure'],
+    });
+    await narrow.run(call('exo_toolbox', { domain: 'databaseStructure' }));
+    expect(narrow.toolContext().domains).toContain('databaseStructure');
+    expect(narrow.toolContext().domains).not.toContain('databases');
+  });
+
   it('takes a domain the caller knows about although the words do not', () => {
     const runner = runnerWith({ taskText: 'Was steht hier drin?', requiredDomains: ['databases'] });
     expect(runner.toolContext().domains).toContain('databases');

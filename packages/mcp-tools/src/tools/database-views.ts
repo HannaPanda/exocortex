@@ -35,7 +35,7 @@ export const databaseViewCreateTool: AnyToolDefinition = defineTool({
     'Legt eine neue Ansicht (Tabelle, Board, Galerie oder Kalender) für eine Datenbank an.',
   inputSchema: databaseViewCreateInputSchema,
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'databaseStructure',
   mutating: true,
   target: (input) => `document:${input.documentId}`,
   async execute(client, input) {
@@ -135,7 +135,7 @@ export const databaseViewUpdateTool: AnyToolDefinition = defineTool({
     'zeigt exo_database_view_get im selben Format.',
   inputSchema: databaseViewUpdateInputSchema,
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'databaseStructure',
   mutating: true,
   destructive: true,
   target: (input) => `document:${input.documentId}`,
@@ -214,7 +214,7 @@ export const databaseViewGetTool: AnyToolDefinition = defineTool({
     'Ansicht, die beim Öffnen der Datenbank erscheint.',
   inputSchema: z.object({ documentId: idSchema, viewId: idSchema.optional() }),
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'databaseStructure',
   mutating: false,
   async execute(client, input) {
     const [properties, views] = await Promise.all([
@@ -283,7 +283,7 @@ export const databaseViewReorderTool: AnyToolDefinition = defineTool({
     'beim Öffnen der Datenbank gezeigt wird.',
   inputSchema: databaseViewReorderInputSchema,
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'databaseStructure',
   mutating: true,
   target: (input) => `document:${input.documentId}`,
   async execute(client, input) {
@@ -303,7 +303,7 @@ export const databaseViewDeleteTool: AnyToolDefinition = defineTool({
   description: 'Löscht eine Ansicht einer Datenbank.',
   inputSchema: z.object({ documentId: idSchema, viewId: idSchema }),
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'databaseStructure',
   mutating: true,
   destructive: true,
   target: (input) => `document:${input.documentId}`,

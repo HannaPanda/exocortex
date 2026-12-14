@@ -29,6 +29,7 @@ import {
   type ToolResult,
   toolSchemaChars,
   toolsFor,
+  withCompanionDomains,
 } from '@exocortex/mcp-tools';
 
 import { type AutonomyReviewer } from './autonomy-review';
@@ -394,9 +395,9 @@ function createToolOffer(input: CreateToolRunnerInput): ToolOffer {
   const allowed = (domain: ToolDomain): boolean =>
     input.allowedDomains === null || input.allowedDomains.includes(domain);
   const domains = new Set<ToolDomain>(
-    (
+    withCompanionDomains(
       input.offeredDomains ??
-      selectToolDomains({ text: input.taskText, required: input.requiredDomains })
+        selectToolDomains({ text: input.taskText, required: input.requiredDomains }),
     ).filter(allowed),
   );
   // Approved by a person for this workspace (issue #196); in the request from
@@ -425,9 +426,13 @@ function createToolOffer(input: CreateToolRunnerInput): ToolOffer {
         (tool) =>
           (tool.name !== WEB_FETCH_TOOL || input.webFetchesPerRun > 0) && offeredInMode(tool),
       ),
+    // A companion opens with its domain (issue #401): building a database
+    // needs the schema read that lives with its entries.
     open: (domain) => {
       if (domains.has(domain) || !allowed(domain)) return false;
-      domains.add(domain);
+      for (const opened of withCompanionDomains([domain])) {
+        if (allowed(opened)) domains.add(opened);
+      }
       return true;
     },
     domains: () => [...domains],

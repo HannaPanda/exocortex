@@ -2010,8 +2010,8 @@ tool results 17 %. Within the catalogue, `databases` alone is 36 tools and
 41,932 characters on the AI surface, and a capability question needs three
 of them. Splitting a large domain into finer groups would cut that further,
 but it changes the questions Jev routes by and has to be measured against
-its gold standard first (ADR-089); it is left as a follow-up rather than
-done blind.
+its gold standard first (ADR-089); issue #401 did it, measured (see
+"Which tools a run is offered" in `docs/mcp.md`).
 
 Compared with the harness spike (#376, `docs/spikes/strands-376.md`) and
 #42: neither framework nor rewrite was needed. #376 measured Strands at the

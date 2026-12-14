@@ -46,7 +46,7 @@ export const databasePropertyAiSetTool: AnyToolDefinition = defineTool({
     'Weggelassene Felder behalten ihren Wert. Braucht das Recht, die Spalten zu ändern.',
   inputSchema: propertyAiInputSchema,
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'databaseStructure',
   mutating: true,
   target: (input) => `document:${input.documentId}`,
   async execute(client, input) {
@@ -78,7 +78,7 @@ export const databasePropertyAiRemoveTool: AnyToolDefinition = defineTool({
     'begonnen hat.',
   inputSchema: z.object({ documentId: idSchema, propertyId: idSchema }),
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'databaseStructure',
   mutating: true,
   target: (input) => `document:${input.documentId}`,
   async execute(client, input) {
@@ -108,7 +108,7 @@ export const databaseAiFillStartTool: AnyToolDefinition = defineTool({
     'exo_database_ai_fill_status, abbrechen mit exo_database_ai_fill_cancel.',
   inputSchema: startInputSchema,
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'databaseStructure',
   mutating: true,
   destructive: true,
   target: (input) => `document:${input.documentId}`,
@@ -158,7 +158,7 @@ export const databaseAiFillsTool: AnyToolDefinition = defineTool({
     'und Zählung der Zellen. active: true zeigt nur die, die noch laufen.',
   inputSchema: z.object({ documentId: idSchema, active: z.boolean().optional() }),
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'databaseStructure',
   mutating: false,
   async execute(client, input) {
     const result = await client.request({
@@ -188,7 +188,7 @@ export const databaseAiFillStatusTool: AnyToolDefinition = defineTool({
     'stehen in der Zeile selbst (exo_database_row_get).',
   inputSchema: z.object({ runId: idSchema }),
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'databaseStructure',
   mutating: false,
   async execute(client, input) {
     const run = await client.request({
@@ -212,7 +212,7 @@ export const databaseAiFillCancelTool: AnyToolDefinition = defineTool({
     'Zellen werden nicht mehr gefragt. Darf, wer ihn gestartet hat oder die Datenbank ändern darf.',
   inputSchema: z.object({ runId: idSchema }),
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'databaseStructure',
   mutating: true,
   target: (input) => `ai-fill:${input.runId}`,
   async execute(client, input) {
@@ -232,7 +232,7 @@ export const databaseAiFillRetryTool: AnyToolDefinition = defineTool({
     'abgebrochen wurden, mit demselben mode und der aktuellen Anweisung der Spalte.',
   inputSchema: z.object({ runId: idSchema }),
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'databaseStructure',
   mutating: true,
   destructive: true,
   target: (input) => `ai-fill:${input.runId}`,

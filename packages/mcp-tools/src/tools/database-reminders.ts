@@ -32,7 +32,7 @@ export const databaseRemindersTool: AnyToolDefinition = defineTool({
     'ganztägigen Datum (allDayHour). Nur die eigenen, nie die anderer Personen.',
   inputSchema: z.object({ documentId: idSchema }),
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'databaseStructure',
   mutating: false,
   target: (input) => `document:${input.documentId}`,
   async execute(client, input) {
@@ -65,7 +65,7 @@ export const databaseReminderSetTool: AnyToolDefinition = defineTool({
     .object({ documentId: idSchema, propertyId: idSchema })
     .extend(setDatabaseDateReminderRequestSchema.shape),
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'databaseStructure',
   mutating: true,
   target: (input) => `document:${input.documentId}`,
   async execute(client, input) {
@@ -86,7 +86,7 @@ export const databaseReminderRemoveTool: AnyToolDefinition = defineTool({
     'Schaltet deine Push-Erinnerung an einer Datumsspalte aus. Gibt es keine, ändert sich nichts.',
   inputSchema: z.object({ documentId: idSchema, propertyId: idSchema }),
   surfaces: ['mcp', 'ai'],
-  domain: 'databases',
+  domain: 'databaseStructure',
   mutating: true,
   target: (input) => `document:${input.documentId}`,
   async execute(client, input) {
