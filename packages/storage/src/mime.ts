@@ -88,9 +88,9 @@ const SIGNATURES: Signature[] = [
   },
 
   // Media for the video and audio blocks. The ISO base media container (`ftyp`)
-  // is shared by MP4 and M4A, so the brand at offset 8 decides which it is; the
-  // audio brands are checked first because `M4A ` also passes an `isom` test on
-  // some encoders.
+  // is shared by MP4, M4A and QuickTime, so the major brand at offset 8 decides
+  // which it is; the audio brands are checked first because `M4A ` also passes
+  // an `isom` test on some encoders.
   {
     mimeType: 'audio/mp4',
     extension: 'm4a',
@@ -112,6 +112,20 @@ const SIGNATURES: Signature[] = [
           Array.from(brand, (character) => character.charCodeAt(0)),
         ),
       ),
+  },
+  {
+    // QuickTime (`.mov`), what an iPhone records (issue #403). Its `ftyp` carries
+    // the major brand `qt  `, which no MP4 or M4A writer uses, so the order
+    // against the two entries above does not matter; it sits after them only so
+    // that the ISO family reads as one block. A QuickTime file old enough to
+    // have no `ftyp` at all (it starts with `moov`, `mdat` or `wide`) is not
+    // recognized: those atoms are four printable letters any file can start
+    // with, and no phone or camera of the last fifteen years writes one.
+    mimeType: 'video/quicktime',
+    extension: 'mov',
+    offset: 4,
+    bytes: [0x66, 0x74, 0x79, 0x70],
+    verify: (buffer) => matches(buffer, 8, [0x71, 0x74, 0x20, 0x20]),
   },
   {
     // Matroska and WebM share the EBML header; the DocType decides.

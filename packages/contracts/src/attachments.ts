@@ -41,9 +41,12 @@ export const ALLOWED_ATTACHMENT_MIME_TYPES = [
   'application/vnd.oasis.opendocument.presentation',
   'application/rtf',
   'application/epub+zip',
-  // Media for the video and audio blocks of the editor.
+  // Media for the video and audio blocks of the editor. QuickTime is what an
+  // iPhone records (issue #403); whether a browser can play it depends on the
+  // codec inside, which is why the video block says so when it cannot.
   'video/mp4',
   'video/webm',
+  'video/quicktime',
   'audio/mpeg',
   'audio/mp4',
   'audio/wav',

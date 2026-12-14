@@ -146,6 +146,49 @@ describe('detectMimeType', () => {
     expect(detectMimeType(textBytes('a,b\n1,2\n'), undefined)).toBeNull();
   });
 
+  it('tells the ISO media family apart by its major brand (issue #403)', () => {
+    // The first 24 bytes of each, as ffmpeg and an iPhone write them: a box
+    // length, `ftyp`, the major brand, a minor version and one compatible brand.
+    const isoMedia = (brand: string): Uint8Array =>
+      new Uint8Array([
+        0x00,
+        0x00,
+        0x00,
+        0x18,
+        ...textBytes('ftyp'),
+        ...textBytes(brand),
+        0x00,
+        0x00,
+        0x02,
+        0x00,
+        ...textBytes(brand),
+        0x00,
+        0x00,
+        0x00,
+        0x08,
+      ]);
+    expect(detectMimeType(isoMedia('qt  '), undefined)).toEqual({
+      mimeType: 'video/quicktime',
+      extension: 'mov',
+    });
+    expect(detectMimeType(isoMedia('isom'), undefined)?.mimeType).toBe('video/mp4');
+    expect(detectMimeType(isoMedia('M4A '), undefined)?.mimeType).toBe('audio/mp4');
+    // An image in the same box is no video, and nothing else is either.
+    expect(detectMimeType(isoMedia('heic'), 'video/quicktime')).toBeNull();
+  });
+
+  it('never takes a file for a video because its name or declared type says so', () => {
+    // What a renamed text file, archive or picture called `.mov` looks like
+    // from the inside: the declared type is the browser's guess from the name.
+    expect(detectMimeType(textBytes('kein Film'), 'video/quicktime')).toBeNull();
+    expect(detectMimeType(zipEntry('readme.txt', 'x'), 'video/quicktime')?.mimeType).toBe(
+      'application/zip',
+    );
+    expect(detectMimeType(png, 'video/quicktime')?.mimeType).toBe('image/png');
+    // `qt  ` only counts in the brand's place, not anywhere in the head.
+    expect(detectMimeType(textBytes('xxxxqt  ftyp'), 'video/quicktime')).toBeNull();
+  });
+
   it('treats NUL bytes as binary', () => {
     expect(isProbablyText(new Uint8Array([0x61, 0x00, 0x62]))).toBe(false);
     expect(isProbablyText(textBytes('Hallo Welt\n'))).toBe(true);
