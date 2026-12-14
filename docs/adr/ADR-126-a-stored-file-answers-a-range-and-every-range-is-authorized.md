@@ -84,5 +84,11 @@ them. What was missing was a way to watch.
   as they already did in a large upload's part addresses (ADR-113). The web's
   Content Security Policy needs no change for it: a download is a
   navigation, which `connect-src` and `media-src` do not govern.
-- The accepted video formats are still MP4 and WebM, read from the file's
-  first bytes; a QuickTime file (`.mov`) is refused at upload.
+- The accepted video formats were MP4 and WebM, read from the file's first
+  bytes, and a QuickTime file (`.mov`) was refused at upload. Since
+  2026-12-14 (issue #403) QuickTime is accepted too, recognised by the major
+  brand `qt  ` in its `ftyp` box, and served by the same routes under
+  `video/quicktime`. Nothing is converted: where the browser cannot decode
+  the codec inside (HEVC in a browser without a decoder for it), the video
+  block says so and offers the download (`video-playback.ts` in
+  `packages/editor`).

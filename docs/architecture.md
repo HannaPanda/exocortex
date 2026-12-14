@@ -226,6 +226,18 @@ editor's video and audio blocks start a film of several GB at once and seek
 in it. Each range request is authorized like the first, so a withdrawn grant
 stops the next one.
 
+The video formats accepted at upload are MP4, WebM and QuickTime (`.mov`,
+issue #403), each read from the file's own bytes by `detectMimeType`: the ISO
+media family shares the `ftyp` box, and its major brand (`qt  ` for QuickTime,
+`M4A ` for audio, the MP4 brands otherwise) decides. Nothing is transcoded, so
+whether a film plays is the browser's call. The video block
+(`packages/editor/src/video-playback.ts`) judges by what the player did, never
+by `canPlayType` (Chromium answers `''` for `video/quicktime` and plays an
+H.264 `.mov` all the same): a format error on a file that still answers
+replaces the player with a notice and a download, and a picture of 0 x 0
+pixels beside playing sound (HEVC plus AAC in Chromium) keeps the player and
+adds the notice.
+
 The compose file gives MinIO its own credentials (`MINIO_ROOT_USER`,
 `MINIO_ROOT_PASSWORD`) that fall back to `S3_*` while those point at it. A
 deployment that moves to an external bucket keeps the local MinIO as the way
