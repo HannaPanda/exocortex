@@ -1,9 +1,9 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes, scryptSync } from 'node:crypto';
 
 import { type NestFastifyApplication } from '@nestjs/platform-fastify';
 import { type OpenAPIObject } from '@nestjs/swagger';
 import { Test } from '@nestjs/testing';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { generateApiToken } from '@exocortex/auth';
 import { loadDotEnv } from '@exocortex/config';
@@ -13,6 +13,9 @@ import { createLogger } from '@exocortex/logger';
 import { AppModule } from '../app.module';
 import { LOGGER } from '../common/logger.provider';
 import { buildOpenApiDocument, configureApiHttp, createApiAdapter } from '../http-app';
+import { MAILER } from '../platform/platform.module';
+
+import { secretKeys } from './secret-keys';
 
 /**
  * The response audit (issue #220): what the API actually answers, over HTTP,
@@ -24,7 +27,8 @@ import { buildOpenApiDocument, configureApiHttp, createApiAdapter } from '../htt
  * decorators describe what a route means to return; this asserts what it
  * does return, which is the only thing a caller ever sees.
  *
- * Four questions, each a describe block:
+ * Four questions, each a describe block, and a fifth for the answers of
+ * Better Auth under `/api/auth/*`, which no OpenAPI contract describes:
  *
  *  1. who may read what: a matrix of critical routes against callers
  *     (owner, member, guest, page grantee, stranger, read-only token,
@@ -111,6 +115,8 @@ interface Fixture {
   sharedRunId: string;
   attachmentId: string;
   linkToken: string;
+  ownerId: string;
+  memberId: string;
 }
 
 interface RouteCase {
@@ -483,7 +489,7 @@ const workspaceIds: string[] = [];
 
 /** Every answer seen, for the scans that look across all of them. */
 interface Observed {
-  caller: Caller;
+  caller: string;
   method: string;
   url: string;
   status: number;
@@ -495,7 +501,39 @@ const observed: Observed[] = [];
 const secrets: { label: string; value: string }[] = [];
 
 const PROVIDER_KEY = `sk-or-v1-${randomBytes(24).toString('hex')}`;
-const PASSWORD_HASH = `planted-scrypt-${randomBytes(16).toString('hex')}:${randomBytes(32).toString('hex')}`;
+/**
+ * The password of the accounts that sign in through Better Auth, and its hash
+ * in Better Auth's own format (scrypt, `salt:key`, as the seed script writes
+ * it), so the sign-in below is the real one.
+ */
+const PASSWORD = `audit-${randomBytes(12).toString('hex')}`;
+const PASSWORD_HASH = (() => {
+  const salt = randomBytes(16).toString('hex');
+  const key = scryptSync(PASSWORD.normalize('NFKC'), salt, 64, {
+    N: 16_384,
+    r: 16,
+    p: 1,
+    maxmem: 128 * 16_384 * 16 * 2,
+  });
+  return `${salt}:${key.toString('hex')}`;
+})();
+
+/** Mail the API would have sent; a black hole that keeps the message. */
+const sentMail: { to: string; message: { template: string; url?: string } }[] = [];
+const mailer = {
+  send: async (input: { to: string; message: { template: string; url?: string } }) => {
+    sentMail.push(input);
+    return { messageId: null, accepted: [input.to], rejected: [] };
+  },
+  close: async () => undefined,
+};
+
+/**
+ * Better Auth logs through `console`, not through the API's logger, and in
+ * production both end up in the journal. Everything it writes here is kept
+ * for the log scan, and kept off the test output.
+ */
+const CONSOLE_METHODS = ['log', 'info', 'warn', 'error', 'debug'] as const;
 
 async function call(
   caller: Caller,
@@ -561,11 +599,20 @@ async function createToken(
 }
 
 beforeAll(async () => {
+  for (const method of CONSOLE_METHODS) {
+    vi.spyOn(console, method).mockImplementation((...args: unknown[]) => {
+      logLines.push(
+        args.map((arg) => (typeof arg === 'string' ? arg : JSON.stringify(arg))).join(' '),
+      );
+    });
+  }
   prisma = createPrismaClient({ databaseUrl: process.env.DATABASE_URL });
 
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(LOGGER)
     .useValue(createLogger({ name: 'api', level: 'debug', destination: logSink }))
+    .overrideProvider(MAILER)
+    .useValue(mailer)
     .compile();
   app = moduleRef.createNestApplication<NestFastifyApplication>(createApiAdapter(), {
     logger: false,
@@ -583,15 +630,15 @@ beforeAll(async () => {
   const strangerId = await createUser('stranger');
   const disabledId = await createUser('disabled');
 
-  await prisma.account.create({
-    data: {
-      accountId: ownerId,
-      providerId: 'credential',
-      userId: ownerId,
-      password: PASSWORD_HASH,
-    },
-  });
+  for (const userId of [ownerId, memberId, disabledId]) {
+    await prisma.account.create({
+      data: { accountId: userId, providerId: 'credential', userId, password: PASSWORD_HASH },
+    });
+  }
   secrets.push({ label: 'password hash', value: PASSWORD_HASH });
+  secrets.push({ label: 'password', value: PASSWORD });
+  fixture.ownerId = ownerId;
+  fixture.memberId = memberId;
 
   const workspace = await prisma.workspace.create({
     data: {
@@ -724,6 +771,7 @@ beforeAll(async () => {
 }, 120_000);
 
 afterAll(async () => {
+  vi.restoreAllMocks();
   await app?.close();
   await prisma.workspace.deleteMany({ where: { id: { in: workspaceIds } } });
   await prisma.user.deleteMany({ where: { id: { in: userIds } } });
@@ -853,20 +901,6 @@ function declaredResponse(method: string, path: string, status: number): JsonSch
   return response?.content?.['application/json']?.schema;
 }
 
-/** Key names that are secret material by what they are called. */
-const SECRET_KEY =
-  /^(password|passwordHash|tokenHash|secretHash|.*Ciphertext|.*AuthTag|tokenIv|secretIv|encrypted.*|privateKey|clientSecret|accessToken|refreshToken|idToken)$/i;
-
-function secretKeys(value: unknown, at = '$'): string[] {
-  if (Array.isArray(value))
-    return value.flatMap((item, index) => secretKeys(item, `${at}[${index}]`));
-  if (value === null || typeof value !== 'object') return [];
-  return Object.entries(value as Record<string, unknown>).flatMap(([key, child]) => [
-    ...(SECRET_KEY.test(key) ? [`${at}.${key}`] : []),
-    ...secretKeys(child, `${at}.${key}`),
-  ]);
-}
-
 // --- 1 and 2: who may read what, and nothing beyond the contract --------------
 
 describe('response audit: access matrix and contracts', () => {
@@ -994,6 +1028,497 @@ describe('response audit: tampered writes', () => {
       },
     );
     expect([403, 404]).toContain(status);
+  });
+});
+
+// --- 5: what Better Auth answers under /api/auth --------------------------
+// Better Auth's routes have no OpenAPI contract: the controller relays them
+// verbatim. So the contract is written here, as the keys each answer may
+// carry, and everything the library answers beyond them fails the test.
+
+/** A key set an answer may carry; a nested shape for an object under a key. */
+type Shape = { readonly [key: string]: true | Shape };
+
+/** The keys of `value` its shape does not allow, as paths. Arrays are walked. */
+function beyondShape(value: unknown, shape: Shape, at = '$'): string[] {
+  if (Array.isArray(value)) {
+    return value.flatMap((item, index) => beyondShape(item, shape, `${at}[${index}]`));
+  }
+  if (value === null || typeof value !== 'object') return [];
+  return Object.entries(value as Record<string, unknown>).flatMap(([key, child]) => {
+    const allowed = shape[key];
+    if (allowed === undefined) return [`${at}.${key}`];
+    return allowed === true ? [] : beyondShape(child, allowed, `${at}.${key}`);
+  });
+}
+
+const AUTH_USER: Shape = {
+  id: true,
+  name: true,
+  email: true,
+  emailVerified: true,
+  image: true,
+  createdAt: true,
+  updatedAt: true,
+};
+/**
+ * A session as Better Auth reads it back to its own account. `token` is the
+ * unsigned half of the session cookie: it is no credential on its own (the
+ * cookie needs the signature, and no bearer plugin is installed), which the
+ * block below proves rather than assumes.
+ */
+const AUTH_SESSION: Shape = {
+  id: true,
+  userId: true,
+  token: true,
+  expiresAt: true,
+  createdAt: true,
+  updatedAt: true,
+  ipAddress: true,
+  userAgent: true,
+};
+const AUTH_ANSWERS = {
+  signIn: { redirect: true, url: true, token: true, user: AUTH_USER },
+  session: { session: AUTH_SESSION, user: AUTH_USER },
+  account: {
+    id: true,
+    accountId: true,
+    providerId: true,
+    userId: true,
+    scopes: true,
+    createdAt: true,
+    updatedAt: true,
+  },
+  /** The public members of a JWK; `d`, `p`, `q` and the rest are private. */
+  jwks: {
+    keys: {
+      kty: true,
+      kid: true,
+      alg: true,
+      use: true,
+      crv: true,
+      x: true,
+      y: true,
+      n: true,
+      e: true,
+    },
+  },
+  /** An OAuth client read back: everything but its secret. */
+  client: {
+    client_id: true,
+    client_secret_expires_at: true,
+    client_id_issued_at: true,
+    client_name: true,
+    client_uri: true,
+    logo_uri: true,
+    tos_uri: true,
+    policy_uri: true,
+    contacts: true,
+    scope: true,
+    user_id: true,
+    redirect_uris: true,
+    post_logout_redirect_uris: true,
+    token_endpoint_auth_method: true,
+    grant_types: true,
+    response_types: true,
+    application_type: true,
+    software_id: true,
+    software_version: true,
+    disabled: true,
+    dpop_bound_access_tokens: true,
+  },
+  /** What the consent screen shows about the client asking. */
+  publicClient: {
+    client_id: true,
+    client_name: true,
+    client_uri: true,
+    logo_uri: true,
+    tos_uri: true,
+    policy_uri: true,
+    contacts: true,
+    redirect_uris: true,
+  },
+  /** Better Auth's error shape and OAuth's. */
+  error: { message: true, code: true, error: true, error_description: true },
+} as const satisfies Record<string, Shape>;
+
+interface AuthAnswer {
+  status: number;
+  body: unknown;
+  text: string;
+  cookies: string[];
+}
+
+/**
+ * One request to Better Auth, the way the browser sends it: from the
+ * deployment's own origin, with the session cookie when there is one. The
+ * answer joins the scans of block 3 unless it is the one answer that hands a
+ * secret out (`keep: false`).
+ */
+async function authCall(
+  who: string,
+  method: 'GET' | 'POST',
+  url: string,
+  options: { cookie?: string; payload?: unknown; form?: string; keep?: boolean } = {},
+): Promise<AuthAnswer> {
+  const headers: Record<string, string> = { origin: process.env.APP_URL ?? '' };
+  if (options.cookie !== undefined) headers.cookie = options.cookie;
+  let payload: string | undefined;
+  if (options.form !== undefined) {
+    headers['content-type'] = 'application/x-www-form-urlencoded';
+    payload = options.form;
+  } else if (options.payload !== undefined) {
+    headers['content-type'] = 'application/json';
+    payload = JSON.stringify(options.payload);
+  }
+  const response = await app.inject({
+    method,
+    url,
+    headers,
+    ...(payload === undefined ? {} : { payload }),
+  });
+  if (options.keep !== false) {
+    observed.push({ caller: who, method, url, status: response.statusCode, body: response.body });
+  }
+  let body: unknown = null;
+  try {
+    body = response.body.length > 0 ? (JSON.parse(response.body) as unknown) : null;
+  } catch {
+    body = response.body;
+  }
+  if (response.statusCode >= 400 && body !== null && typeof body === 'object') {
+    expect(beyondShape(body, AUTH_ANSWERS.error), `${method} ${url} as ${who}`).toEqual([]);
+  }
+  const cookies = ([] as string[])
+    .concat(response.headers['set-cookie'] ?? [])
+    .map((cookie) => cookie.split(';')[0] ?? '');
+  return { status: response.statusCode, body, text: response.body, cookies };
+}
+
+describe('response audit: Better Auth', () => {
+  /** The cookie header of a signed-in browser, and its session token. */
+  const sessions = {} as Record<'owner' | 'member', { cookie: string; token: string }>;
+  const sessionTokens: string[] = [];
+  let ownClientId = '';
+
+  async function email(userId: string): Promise<string> {
+    return (await prisma.user.findUniqueOrThrow({ where: { id: userId } })).email;
+  }
+
+  beforeAll(async () => {
+    for (const [who, userId] of [
+      ['owner', fixture.ownerId],
+      ['member', fixture.memberId],
+    ] as const) {
+      const answer = await authCall(who, 'POST', '/api/auth/sign-in/email', {
+        payload: { email: await email(userId), password: PASSWORD },
+      });
+      expect(answer.status, `sign-in as ${who}`).toBe(200);
+      expect(beyondShape(answer.body, AUTH_ANSWERS.signIn)).toEqual([]);
+      expect((answer.body as { user: { id: string } }).user.id).toBe(userId);
+      const token = (answer.body as { token: string }).token;
+      sessions[who] = { cookie: answer.cookies.join('; '), token };
+      sessionTokens.push(token, ...answer.cookies);
+    }
+  });
+
+  it('answers a refused sign-in alike, whatever was wrong', async () => {
+    const disabled = await prisma.user.findFirstOrThrow({
+      where: { id: { notIn: [fixture.ownerId, fixture.memberId] }, disabledAt: { not: null } },
+    });
+    const answers = [
+      await authCall('anonymous', 'POST', '/api/auth/sign-in/email', {
+        payload: { email: await email(fixture.ownerId), password: `${PASSWORD}-wrong` },
+      }),
+      await authCall('anonymous', 'POST', '/api/auth/sign-in/email', {
+        payload: {
+          email: `audit-nobody-${randomBytes(4).toString('hex')}@exocortex.test`,
+          password: PASSWORD,
+        },
+      }),
+      await authCall('anonymous', 'POST', '/api/auth/sign-in/email', {
+        payload: { email: disabled.email, password: PASSWORD },
+      }),
+    ];
+    for (const answer of answers) {
+      expect(answer.status).toBe(401);
+      expect(answer.cookies.filter((cookie) => /session_token=[^;]+/.test(cookie))).toEqual([]);
+    }
+    // Wrong password and unknown address are one answer; a switched-off
+    // account is refused too, and says no more than that.
+    expect(answers[1]?.body).toEqual(answers[0]?.body);
+    expect(Object.keys(answers[2]?.body as object).sort()).toEqual(['code', 'message']);
+    const signUp = await authCall('anonymous', 'POST', '/api/auth/sign-up/email', {
+      payload: { email: 'audit-new@exocortex.test', password: PASSWORD, name: 'Neu' },
+    });
+    expect(signUp.status).toBe(400);
+    expect(await prisma.user.count({ where: { email: 'audit-new@exocortex.test' } })).toBe(0);
+  });
+
+  it('reads a session back to its own account and to nobody else', async () => {
+    for (const who of ['owner', 'member'] as const) {
+      const own = who === 'owner' ? fixture.ownerId : fixture.memberId;
+      const other = who === 'owner' ? 'member' : 'owner';
+      const session = await authCall(who, 'GET', '/api/auth/get-session', {
+        cookie: sessions[who].cookie,
+      });
+      expect(session.status).toBe(200);
+      expect(beyondShape(session.body, AUTH_ANSWERS.session)).toEqual([]);
+      expect((session.body as { user: { id: string } }).user.id).toBe(own);
+
+      const list = await authCall(who, 'GET', '/api/auth/list-sessions', {
+        cookie: sessions[who].cookie,
+      });
+      expect(list.status).toBe(200);
+      expect(beyondShape(list.body, AUTH_SESSION)).toEqual([]);
+      const rows = list.body as { userId: string }[];
+      expect(rows.length).toBeGreaterThan(0);
+      expect(rows.every((row) => row.userId === own)).toBe(true);
+      for (const answer of [session, list]) {
+        expect(answer.text).not.toContain(sessions[other].token);
+      }
+
+      const accounts = await authCall(who, 'GET', '/api/auth/list-accounts', {
+        cookie: sessions[who].cookie,
+      });
+      expect(accounts.status).toBe(200);
+      expect(beyondShape(accounts.body, AUTH_ANSWERS.account)).toEqual([]);
+      expect((accounts.body as { userId: string }[]).every((row) => row.userId === own)).toBe(true);
+    }
+
+    const anonymous = await authCall('anonymous', 'GET', '/api/auth/get-session');
+    expect(anonymous.status).toBe(200);
+    expect(anonymous.body).toBeNull();
+    for (const path of [
+      'list-sessions',
+      'list-accounts',
+      'oauth2/get-clients',
+      'oauth2/get-consents',
+    ]) {
+      expect((await authCall('anonymous', 'GET', `/api/auth/${path}`)).status, path).toBe(401);
+    }
+  });
+
+  it('accepts a session token only inside its signed cookie', async () => {
+    const raw = sessions.owner.token;
+    for (const headers of [
+      { authorization: `Bearer ${raw}` },
+      { cookie: `exocortex.session_token=${raw}` },
+    ]) {
+      const response = await app.inject({ method: 'GET', url: '/api/session', headers });
+      expect(response.statusCode).toBe(401);
+    }
+    const signed = await app.inject({
+      method: 'GET',
+      url: '/api/session',
+      headers: { cookie: sessions.owner.cookie },
+    });
+    expect(signed.statusCode).toBe(200);
+  });
+
+  it('publishes only the public half of its signing keys', async () => {
+    const jwks = await authCall('anonymous', 'GET', '/api/auth/jwks');
+    expect(jwks.status).toBe(200);
+    expect(beyondShape(jwks.body, AUTH_ANSWERS.jwks)).toEqual([]);
+    expect((jwks.body as { keys: unknown[] }).keys.length).toBeGreaterThan(0);
+    for (const url of [
+      '/api/auth/.well-known/oauth-authorization-server',
+      '/api/auth/.well-known/openid-configuration',
+      '/.well-known/oauth-protected-resource',
+    ]) {
+      expect((await authCall('anonymous', 'GET', url)).status, url).toBe(200);
+    }
+    // The `jwt` plugin's session JWT is not offered (docs/security.md).
+    const token = await authCall('owner', 'GET', '/api/auth/token', {
+      cookie: sessions.owner.cookie,
+    });
+    expect(token.status).toBe(404);
+  });
+
+  it('hands a client secret out once and never reads it back', async () => {
+    const registered = await authCall('anonymous', 'POST', '/api/auth/oauth2/register', {
+      payload: {
+        redirect_uris: ['https://client.example/cb'],
+        client_name: 'Audit confidential',
+        token_endpoint_auth_method: 'client_secret_post',
+      },
+      keep: false,
+    });
+    expect(registered.status).toBe(201);
+    const registeredSecret = (registered.body as { client_secret: string }).client_secret;
+    expect(registeredSecret.length).toBeGreaterThan(10);
+    secrets.push({ label: 'registered client secret', value: registeredSecret });
+
+    const created = await authCall('owner', 'POST', '/api/auth/oauth2/create-client', {
+      cookie: sessions.owner.cookie,
+      payload: { redirect_uris: ['https://client.example/cb'], client_name: 'Audit owner client' },
+      keep: false,
+    });
+    expect(created.status).toBe(201);
+    const body = created.body as { client_id: string; client_secret: string };
+    ownClientId = body.client_id;
+    secrets.push({ label: 'created client secret', value: body.client_secret });
+
+    const mine = await authCall('owner', 'GET', '/api/auth/oauth2/get-clients', {
+      cookie: sessions.owner.cookie,
+    });
+    expect(mine.status).toBe(200);
+    expect(beyondShape(mine.body, AUTH_ANSWERS.client)).toEqual([]);
+    expect(mine.text).toContain(ownClientId);
+    const one = await authCall(
+      'owner',
+      'GET',
+      `/api/auth/oauth2/get-client?client_id=${ownClientId}`,
+      {
+        cookie: sessions.owner.cookie,
+      },
+    );
+    expect(one.status).toBe(200);
+    expect(beyondShape(one.body, AUTH_ANSWERS.client)).toEqual([]);
+
+    const shown = await authCall(
+      'member',
+      'GET',
+      `/api/auth/oauth2/public-client?client_id=${ownClientId}`,
+      {
+        cookie: sessions.member.cookie,
+      },
+    );
+    expect(shown.status).toBe(200);
+    expect(beyondShape(shown.body, AUTH_ANSWERS.publicClient)).toEqual([]);
+    const anonymous = await authCall(
+      'anonymous',
+      'GET',
+      `/api/auth/oauth2/public-client?client_id=${ownClientId}`,
+    );
+    expect(anonymous.status).toBe(401);
+  });
+
+  it("keeps another account's OAuth client out of reach", async () => {
+    const cookie = sessions.member.cookie;
+    const theirs = await authCall('member', 'GET', '/api/auth/oauth2/get-clients', { cookie });
+    expect(theirs.status).toBe(200);
+    expect(theirs.text).not.toContain(ownClientId);
+    const one = await authCall(
+      'member',
+      'GET',
+      `/api/auth/oauth2/get-client?client_id=${ownClientId}`,
+      { cookie },
+    );
+    expect([401, 403, 404]).toContain(one.status);
+    for (const [path, payload] of [
+      [
+        'oauth2/update-client',
+        {
+          client_id: ownClientId,
+          update: { client_name: 'Übernommen', redirect_uris: ['https://elsewhere.example/cb'] },
+        },
+      ],
+      ['oauth2/client/rotate-secret', { client_id: ownClientId }],
+      ['oauth2/delete-client', { client_id: ownClientId }],
+    ] as const) {
+      const answer = await authCall('member', 'POST', `/api/auth/${path}`, { cookie, payload });
+      expect([401, 403, 404], path).toContain(answer.status);
+    }
+    const row = await prisma.oauthClient.findFirstOrThrow({ where: { clientId: ownClientId } });
+    expect(row.name).toBe('Audit owner client');
+    expect(row.redirectUris).toEqual(['https://client.example/cb']);
+  });
+
+  it('refuses the OAuth endpoints that need a client or a token', async () => {
+    const userinfo = await authCall('anonymous', 'GET', '/api/auth/oauth2/userinfo');
+    expect(userinfo.status).toBe(401);
+    const introspect = await authCall('anonymous', 'POST', '/api/auth/oauth2/introspect', {
+      form: `token=${sessions.owner.token}`,
+    });
+    expect([400, 401]).toContain(introspect.status);
+    const exchange = await authCall('anonymous', 'POST', '/api/auth/oauth2/token', {
+      form: `grant_type=authorization_code&code=audit&client_id=${ownClientId}`,
+    });
+    expect([400, 401]).toContain(exchange.status);
+  });
+
+  it('answers a reset request alike for every address and keeps its link in the mail', async () => {
+    const before = sentMail.length;
+    const known = await authCall('anonymous', 'POST', '/api/auth/request-password-reset', {
+      payload: { email: await email(fixture.ownerId), redirectTo: '/passwort-zuruecksetzen' },
+    });
+    const unknown = await authCall('anonymous', 'POST', '/api/auth/request-password-reset', {
+      payload: { email: 'audit-nobody@exocortex.test', redirectTo: '/passwort-zuruecksetzen' },
+    });
+    expect(known.status).toBe(200);
+    expect(unknown.status).toBe(known.status);
+    expect(unknown.body).toEqual(known.body);
+    const mails = sentMail.slice(before);
+    expect(mails.map((mail) => mail.message.template)).toEqual(['PASSWORD_RESET']);
+    const url = mails[0]?.message.url ?? '';
+    const token = /reset-password\/([^?/]+)/.exec(url)?.[1] ?? '';
+    expect(token.length).toBeGreaterThan(10);
+    // The scans in block 3 look for it in every answer and log line.
+    secrets.push({ label: 'password reset token', value: token });
+  });
+
+  it('ignores fields a client adds to its own account and session', async () => {
+    const cookie = sessions.member.cookie;
+    const update = await authCall('member', 'POST', '/api/auth/update-user', {
+      cookie,
+      payload: {
+        name: 'Audit member',
+        role: 'ADMIN',
+        disabledAt: null,
+        emailVerified: false,
+        locale: 'xx',
+        id: fixture.ownerId,
+      },
+    });
+    expect(update.status).toBeLessThan(500);
+    const member = await prisma.user.findUniqueOrThrow({ where: { id: fixture.memberId } });
+    expect(member.role).toBe('USER');
+    expect(member.emailVerified).toBe(true);
+    expect(member.locale).toBeNull();
+    const owner = await prisma.user.findUniqueOrThrow({ where: { id: fixture.ownerId } });
+    expect(owner.name).not.toBe('Audit member');
+
+    const changeEmail = await authCall('member', 'POST', '/api/auth/update-user', {
+      cookie,
+      payload: { email: `audit-taken-${randomBytes(4).toString('hex')}@exocortex.test` },
+    });
+    expect(changeEmail.status).toBe(400);
+
+    const session = await authCall('member', 'POST', '/api/auth/update-session', {
+      cookie,
+      payload: { userId: fixture.ownerId, expiresAt: new Date(Date.now() + 1e12).toISOString() },
+    });
+    expect(session.status).toBeLessThan(500);
+    const rows = await prisma.session.findMany({ where: { token: sessions.member.token } });
+    expect(rows.map((row) => row.userId)).toEqual([fixture.memberId]);
+    expect(rows[0]?.expiresAt.getTime()).toBeLessThan(Date.now() + 1e11);
+  });
+
+  it("cannot end another account's session", async () => {
+    const answer = await authCall('member', 'POST', '/api/auth/revoke-session', {
+      cookie: sessions.member.cookie,
+      payload: { token: sessions.owner.token },
+    });
+    expect(answer.status).toBeLessThan(500);
+    // Asked of the database: `get-session` would answer from the cookie
+    // cache for a minute whatever happened to the row.
+    expect(await prisma.session.count({ where: { token: sessions.owner.token } })).toBe(1);
+  });
+
+  it('ends its own session on sign-out', async () => {
+    const answer = await authCall('member', 'POST', '/api/auth/sign-out', {
+      cookie: sessions.member.cookie,
+      payload: {},
+    });
+    expect(answer.status).toBe(200);
+    expect(await prisma.session.count({ where: { token: sessions.member.token } })).toBe(0);
+  });
+
+  it('writes no session token or cookie into the log', () => {
+    expect(sessionTokens.length).toBeGreaterThan(0);
+    const leaks = sessionTokens.filter((token) => logLines.some((line) => line.includes(token)));
+    expect(leaks).toEqual([]);
   });
 });
 
