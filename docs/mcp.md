@@ -934,6 +934,21 @@ limit on purpose, and it lives in the profile, never in the keyword selection.
 `TOOL_DOMAINS` itself moved to `packages/contracts` so the API can validate a
 profile; `tool.ts` re-exports it.
 
+### Measuring the two starting lists
+
+`node scripts/tool-offer-report.mjs` (issue #401) weighs both starting lists
+from the built `@exocortex/mcp-tools`: the compact endpoint's `tools/list` as
+the handler serves it, meta-tools included (tools, bytes of the JSON, the
+largest entries), the full endpoint beside it, and the built-in AI's
+always-offered set and every domain in schema characters. `--usage` adds what
+happened over the last `--days` (30 by default): the built-in AI's tool calls
+and the domains `exo_toolbox` had to open because the first offer lacked them
+(`openedDomain` on the `tool_call` events), and the calls of the OAuth
+connector (ChatGPT) from the API journal's "MCP request" lines, dispatched
+tools by their `targetTool`. `--json` prints the same for a before/after
+comparison. Every stage of #401 was judged by it; a change that makes the
+toolbox or the tool search necessary more often than before is not rolled out.
+
 ## Recipe: adding a tool
 
 1. **Confirm the REST endpoint exists.** If it does not, add it to `apps/api`
