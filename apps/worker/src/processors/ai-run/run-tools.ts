@@ -4,6 +4,7 @@ import { type AiRun, loadAncestorChain } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { toolOfferNote } from '@exocortex/mcp-tools';
 
+import { replyLanguageMessage } from '../../answer-rules';
 import { type AutonomyReviewer, createAutonomyReviewer } from '../../autonomy-review';
 import { type ExternalToolLoader, type ExternalToolSource } from '../../external-mcp-tools';
 import { externalOfferNote } from '../../external-offer';
@@ -188,10 +189,26 @@ function runReviewer(input: RunToolsInput): AutonomyReviewer | null {
 }
 
 /**
+ * The reply language rule, last of the notes and so right before the
+ * conversation (issue #215): above the tool offer it lost to everything
+ * German around it. Only a chat has a person whose language counts; a
+ * one-shot run carries its own instructions.
+ */
+async function replyLanguageNotes(input: RunToolsInput): Promise<RunNote[]> {
+  if (input.run.conversationId === null) return [];
+  const message = await replyLanguageMessage({
+    prisma: input.dependencies.prisma,
+    userId: input.run.createdById,
+    conversation: input.rest,
+  });
+  return [{ key: 'reply_language', message }];
+}
+
+/**
  * Everything about a run's tools before its first turn: who chose them
  * (recorded first on the timeline), the loop that offers them, and the notes
- * the prompt carries, the tool offer's among them (issue #206). Nothing and
- * no notes beyond the policy's when the run has no tools.
+ * the prompt carries, the tool offer's among them (issue #206) and the reply
+ * language last. No tool notes beyond the policy's when the run has no tools.
  */
 export async function prepareRunTools(
   input: RunToolsInput & {
@@ -201,7 +218,7 @@ export async function prepareRunTools(
   },
 ): Promise<{ runner: ToolRunner | null; notes: RunNote[] }> {
   if (!input.enabled || input.dependencies.toolRunnerFactory === null) {
-    return { runner: null, notes: input.policy.notes };
+    return { runner: null, notes: [...input.policy.notes, ...(await replyLanguageNotes(input))] };
   }
   const routing = await routeRunTools(input);
   input.timeline.record(
@@ -221,5 +238,8 @@ export async function prepareRunTools(
   // What the run was not offered, by name: told in the prompt, because the
   // toolbox's own description did not make the default model look before it
   // said something was missing.
-  return { runner, notes: [...input.policy.notes, ...toolOfferNotes(runner)] };
+  return {
+    runner,
+    notes: [...input.policy.notes, ...toolOfferNotes(runner), ...(await replyLanguageNotes(input))],
+  };
 }

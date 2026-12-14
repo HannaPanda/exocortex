@@ -15,7 +15,7 @@ import {
 } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 
-import { CHAT_FORMATTING_SECTION, loadReplyLanguageSection } from './answer-rules';
+import { CHAT_FORMATTING_SECTION } from './answer-rules';
 import { formatLinkedPagesSection, loadLinkedPages } from './linked-pages';
 import { loadOpenPage, type OpenPage, resolveOpenPageReach, sharedPageLines } from './open-page';
 
@@ -623,7 +623,7 @@ export async function buildSystemPrompt(
     logger,
   } = input;
 
-  const [alwaysRules, onDemandRules, replyLanguage] = await Promise.all([
+  const [alwaysRules, onDemandRules] = await Promise.all([
     prisma.document.findMany({
       where: { workspaceId, archivedAt: null, aiRuleMode: 'ALWAYS' },
       orderBy: [{ aiRulePriority: 'asc' }, { title: 'asc' }],
@@ -634,7 +634,6 @@ export async function buildSystemPrompt(
       orderBy: [{ aiRulePriority: 'asc' }, { title: 'asc' }],
       select: { id: true, aiRuleTrigger: true },
     }),
-    loadReplyLanguageSection(prisma, userId),
   ]);
 
   // The trust boundary is described before anything a page or a document can
@@ -744,10 +743,6 @@ export async function buildSystemPrompt(
   if (linkedPages !== null) sections.push(linkedPages);
   const pinnedSourceCount = pinned?.count ?? 0;
   const pinnedSourceChars = pinned?.chars ?? 0;
-
-  // Last before the closing line: it has to outweigh everything German above
-  // it, and the end of the prompt is where an instruction weighs most.
-  sections.push(plainSection('reply_language', replyLanguage));
 
   const today = new Date().toISOString().slice(0, 10);
   sections.push(

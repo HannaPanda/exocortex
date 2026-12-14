@@ -42,7 +42,7 @@ function measured(
 
 /** A system message the worker adds after the prompt, measured as its own section. */
 export interface RunNote {
-  key: 'agent_role' | 'write_mode' | 'tool_offer';
+  key: 'agent_role' | 'write_mode' | 'tool_offer' | 'reply_language';
   message: AiMessage;
 }
 

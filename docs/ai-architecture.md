@@ -701,20 +701,32 @@ up in the answer's text.
 
 ### The answer's language (issue #215)
 
-The system prompt, the rule pages and most tool results are German, and
-without a word on it the default model answered a Japanese question in
-German. The section `reply_language` (`formatReplyLanguageSection` in
-`apps/worker/src/answer-rules.ts`) says: answer in the language of the
-person's latest message, follow a switch, and let an explicit request ("answer
-in English") hold until the person says otherwise. The interface language
-(`User.locale`, resolved as ADR-062 does, German without one) is only the
-last fallback, for a conversation whose messages carry no language at all, a
-bare link or a picture: a question asked in French is a clearer signal than a
-setting chosen months ago. It is the last section before the closing line,
-because the end of the prompt is where an instruction weighs most, and it is
-about the chat answer only: what a run writes into a page follows the task
-and the page. The compaction summary keeps the conversation's language for
-the same reason; the chat title and the search's short answer already did.
+The system prompt, the rule pages, the tool descriptions and most tool
+results are German, and without a word on it the default model answered a
+Japanese question about German pages in German, from its first sentence on.
+A chat run therefore carries a note of its own, `reply_language`
+(`replyLanguageMessage` in `apps/worker/src/answer-rules.ts`, added by
+`prepareRunTools`): answer in the language of the person's latest message,
+follow a switch, and let an explicit request ("answer in English") hold
+until the person says otherwise. The interface language (`User.locale`,
+resolved as ADR-062 does, German without one) is only the last fallback, for
+a conversation whose messages carry no language at all, a bare link or a
+picture: a question asked in Japanese is a clearer signal than a setting
+chosen months ago.
+
+Two things made the rule work, measured with replays of the failing turn:
+it is the last note, right before the conversation (as a part of the system
+prompt, above the tool offer, it moved almost nothing), and it names the
+language when the letters can tell. `detectMessageWriting` counts the
+scripts of the latest message without addresses and code spans; when at
+least four letters and 30 % of them are not Latin, the note says "the latest
+message is written in Japanese" (kana decides Japanese over Chinese; Korean,
+Greek, Thai and Hebrew by their script; Cyrillic and Arabic only as a
+script). A Latin-script message gets the general rule alone, which the model
+already followed. The note is about the chat answer only: what a run writes
+into a page follows the task and the page. One-shot runs carry none. The
+compaction summary keeps the conversation's language for the same reason;
+the chat title and the search's short answer already did.
 
 ## Tool calling
 
