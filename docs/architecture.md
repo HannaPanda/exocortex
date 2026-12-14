@@ -213,6 +213,14 @@ never public and its address never reaches a page. The presigned `downloadUrl`
 an upload answers with is the one exception a client sees, valid for five
 minutes.
 
+A download answers one byte range (ADR-126): `Range` is read by
+`resolveByteRange`, only those bytes are asked of the storage
+(`getObject({ key, range })`), and `sendStoredFile` answers 206, or 416 past
+the end, with `Accept-Ranges: bytes` on every answer. That is what lets the
+editor's video and audio blocks start a film of several GB at once and seek
+in it. Each range request is authorized like the first, so a withdrawn grant
+stops the next one.
+
 The compose file gives MinIO its own credentials (`MINIO_ROOT_USER`,
 `MINIO_ROOT_PASSWORD`) that fall back to `S3_*` while those point at it. A
 deployment that moves to an external bucket keeps the local MinIO as the way

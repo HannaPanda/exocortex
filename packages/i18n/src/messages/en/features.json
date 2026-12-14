@@ -976,6 +976,16 @@
       "p3": "Afterwards, the file is a regular attachment, checked and stored just like one you drag into the editor. Using exo_attachment_upload_ticket_get, the agent can check whether the file arrived and receives the URL to embed it in a page."
     }
   },
+  "videos-abspielen-und-weitergeben": {
+    "title": "Play, seek, and selectively share videos",
+    "summary": "A video on a page starts right away and can be scrubbed to any position, even if it is several gigabytes in size. You can pass it on to specific people by sharing the page with them; this does not make it public.",
+    "where": "Drag a video onto a page or insert it via the / menu; share it using Share at the top of the page.",
+    "details": {
+      "p1": "The player only ever fetches the chunk of the movie that it currently needs. That is why a large video starts immediately, and if you jump to the end, it loads the end instead of everything before it. This also applies to audio.",
+      "p2": "To show a private video to a specific person, share the page it is on with their account (read access is enough, as is “Only this page”). They will then see it under “Shared with me” and play it using their own login. Anyone who has not had the page shared with them cannot access the video, not even via its URL.",
+      "p3": "Every chunk the player fetches is checked anew. If you revoke the share, the video stops for that person at the next chunk, not only when they close the page."
+    }
+  },
   "grosse-dateien-hochladen": {
     "title": "Upload large files, up to 10 GB",
     "summary": "Videos, large PDFs, and archives can now be dragged onto a page, even if they are several gigabytes in size. You see how far the upload has progressed, and an interrupted upload resumes right where it left off.",

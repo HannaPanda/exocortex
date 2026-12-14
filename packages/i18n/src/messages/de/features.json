@@ -976,6 +976,16 @@
       "p3": "Die Datei ist danach ein ganz normaler Anhang, genauso geprüft und gespeichert wie einer, den du in den Editor ziehst. Über exo_attachment_upload_ticket_get kann der Agent nachsehen, ob die Datei angekommen ist, und bekommt die Adresse zum Einbetten in eine Seite."
     }
   },
+  "videos-abspielen-und-weitergeben": {
+    "title": "Videos abspielen, spulen und gezielt weitergeben",
+    "summary": "Ein Video auf einer Seite startet sofort und lässt sich an jede Stelle spulen, auch wenn es mehrere Gigabyte groß ist. Weitergeben kannst du es an bestimmte Personen, indem du die Seite mit ihnen teilst; öffentlich wird es dadurch nicht.",
+    "where": "Video auf eine Seite ziehen oder über das /-Menü einfügen; weitergeben über Teilen oben auf der Seite.",
+    "details": {
+      "p1": "Der Abspieler holt immer nur das Stück des Films, das er gerade braucht. Deshalb beginnt ein großes Video sofort, und wenn du ans Ende springst, lädt er das Ende statt alles davor. Das gilt auch für Audio.",
+      "p2": "Um ein privates Video einer bestimmten Person zu zeigen, teilst du die Seite, auf der es liegt, mit ihrem Konto (Lesen genügt, „Nur diese Seite“ auch). Sie sieht es dann unter „Mit mir geteilt“ und spielt es mit ihrer eigenen Anmeldung ab. Wer die Seite nicht geteilt bekommen hat, bekommt das Video nicht, auch nicht über seine Adresse.",
+      "p3": "Jedes Stück, das der Abspieler holt, wird neu geprüft. Nimmst du die Freigabe zurück, hört das Video bei der Person beim nächsten Stück auf, nicht erst, wenn sie die Seite schließt."
+    }
+  },
   "grosse-dateien-hochladen": {
     "title": "Große Dateien hochladen, bis 10 GB",
     "summary": "Videos, große PDFs und Archive lassen sich jetzt auf eine Seite ziehen, auch wenn sie mehrere Gigabyte groß sind. Du siehst, wie weit der Upload ist, und ein unterbrochener Upload macht dort weiter, wo er stehen geblieben ist.",

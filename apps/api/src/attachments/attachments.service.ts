@@ -55,6 +55,12 @@ import {
   shapeTextRead,
 } from './attachment-text-projection';
 import { CellFilesService } from './cell-files.service';
+import {
+  openStoredFile,
+  type RangeRequest,
+  resolveDownloadable,
+  type StoredFileDownload,
+} from './file-reply';
 import { fetchRemoteFile } from './remote-file';
 import { assertStorageRoom } from './storage-quota';
 import { requireUploadRole } from './upload-access';
@@ -477,39 +483,29 @@ export class AttachmentsService {
     userId: string,
     variant: 'original' | 'preview' = 'original',
   ): Promise<{ stream: Readable; filename: string; mimeType: string; byteSize: number }> {
-    const context = await this.access.findAttachmentContext(attachmentId, userId);
-    if (context === null) {
-      throw new AppError(
-        'attachment_access_denied',
-        'Attachment does not exist or is not visible to this user',
-      );
-    }
-    assertPolicy(
-      canDownloadAttachment(context.role, context.attachment, context.attachment.workspaceId),
-    );
-
-    const { attachment } = context;
-    const { previewKey, previewMimeType, previewByteSize } = attachment;
-    if (
-      variant === 'preview' &&
-      previewKey !== null &&
-      previewMimeType !== null &&
-      previewByteSize !== null
-    ) {
-      return {
-        stream: await this.storage.getObject({ key: previewKey }),
-        filename: attachment.filename,
-        mimeType: previewMimeType,
-        byteSize: previewByteSize,
-      };
-    }
-
+    const file = await resolveDownloadable(this.access, attachmentId, userId, variant);
     return {
-      stream: await this.storage.getObject({ key: attachment.storageKey }),
-      filename: attachment.filename,
-      mimeType: attachment.mimeType,
-      byteSize: attachment.byteSize,
+      stream: await this.storage.getObject({ key: file.storageKey }),
+      filename: file.filename,
+      mimeType: file.mimeType,
+      byteSize: file.byteSize,
     };
+  }
+
+  /**
+   * The download route's read (issue #272, ADR-126): the same access check
+   * as `download`, made again on every request, so a player's tenth range
+   * request after a grant was withdrawn is refused like the first would be.
+   * Only the bytes `request` asks for are read from the storage.
+   */
+  async openDownload(
+    attachmentId: string,
+    userId: string,
+    variant: 'original' | 'preview',
+    request: RangeRequest,
+  ): Promise<StoredFileDownload> {
+    const file = await resolveDownloadable(this.access, attachmentId, userId, variant);
+    return openStoredFile(this.storage, file, request);
   }
 
   /**

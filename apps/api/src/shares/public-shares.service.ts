@@ -1,5 +1,3 @@
-import { type Readable } from 'node:stream';
-
 import { Inject, Injectable } from '@nestjs/common';
 
 import { chainCovers, hashShareToken, looksLikeShareToken } from '@exocortex/auth';
@@ -12,6 +10,11 @@ import { loadAncestorChain, type PrismaClient } from '@exocortex/database';
 import { serializeMarkdown, yjsStateToProseMirrorJson } from '@exocortex/editor';
 import { type ObjectStorage } from '@exocortex/storage';
 
+import {
+  openStoredFile,
+  type RangeRequest,
+  type StoredFileDownload,
+} from '../attachments/file-reply';
 import { AppError } from '../common/app-error';
 import { OBJECT_STORAGE, PRISMA } from '../platform/platform.module';
 
@@ -145,7 +148,8 @@ export class PublicSharesService {
   async downloadAttachment(
     token: string,
     attachmentId: string,
-  ): Promise<{ stream: Readable; filename: string; mimeType: string; byteSize: number }> {
+    request: RangeRequest,
+  ): Promise<StoredFileDownload> {
     const share = await this.resolve(token);
     const attachment = await this.prisma.attachment.findUnique({
       where: { id: attachmentId },
@@ -166,12 +170,8 @@ export class PublicSharesService {
     }
     await this.requireInScope(share, attachment.documentId);
 
-    return {
-      stream: await this.storage.getObject({ key: attachment.storageKey }),
-      filename: attachment.filename,
-      mimeType: attachment.mimeType,
-      byteSize: attachment.byteSize,
-    };
+    // A video on a linked page seeks like one on a page of one's own (#272).
+    return openStoredFile(this.storage, attachment, request);
   }
 
   /**

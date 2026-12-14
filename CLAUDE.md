@@ -1262,6 +1262,13 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   add it to a tally in memory written every 15 s, and the stdio bin posts
   `POST /api/tool-usage` per call, never awaited. Counting never slows or
   fails a call.
+- ADR-126: a stored file answers a range, and every range is authorized.
+  The download route and a share link's file route answer one `Range` with
+  206 (`resolveByteRange`, `sendStoredFile`), reading only those bytes from
+  the storage; several ranges or an `If-Range` get the whole file. Each
+  request runs `findAttachmentContext` again, so a withdrawn grant ends a
+  film at the player's next request. A private video is handed on by
+  sharing its page with a person (ADR-044), never by a second kind of grant.
   Full list: `docs/adr/`.
 
 ## How to extend the system

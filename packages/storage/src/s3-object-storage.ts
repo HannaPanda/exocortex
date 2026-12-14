@@ -33,6 +33,7 @@ import {
   ObjectStorageError,
   type OpenMultipartUpload,
   type PutObjectInput,
+  type ReadObjectInput,
   type StoredObject,
   type UploadedPart,
 } from './object-storage';
@@ -130,10 +131,17 @@ export class S3ObjectStorage implements ObjectStorage {
     }
   }
 
-  async getObject(input: GetObjectInput): Promise<Readable> {
+  async getObject(input: ReadObjectInput): Promise<Readable> {
     try {
       const result = await this.client.send(
-        new GetObjectCommand({ Bucket: this.bucket, Key: input.key }),
+        new GetObjectCommand({
+          Bucket: this.bucket,
+          Key: input.key,
+          Range:
+            input.range === undefined
+              ? undefined
+              : `bytes=${String(input.range.start)}-${String(input.range.end)}`,
+        }),
       );
       const body = result.Body;
       if (body === undefined) {

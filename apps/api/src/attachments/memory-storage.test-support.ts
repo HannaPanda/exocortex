@@ -33,10 +33,12 @@ export class MemoryStorage implements ObjectStorage {
     });
   }
 
-  getObject(input: { key: string }): Promise<Readable> {
+  getObject(input: { key: string; range?: { start: number; end: number } }): Promise<Readable> {
     const body = this.objects.get(input.key);
     if (body === undefined) return Promise.reject(new Error(`no object ${input.key}`));
-    return Promise.resolve(Readable.from(body));
+    const bytes =
+      input.range === undefined ? body : body.subarray(input.range.start, input.range.end + 1);
+    return Promise.resolve(Readable.from([bytes]));
   }
 
   deleteObject(input: { key: string }): Promise<void> {

@@ -1,0 +1,60 @@
+# ADR-126: A stored file answers a range, and every range is authorized
+
+Status: accepted
+Date: 2026-12-14
+Issue: #272 (step 4)
+Extends ADR-044 and ADR-113.
+
+## Context
+
+Since ADR-113 a video of several GB can be uploaded, and the editor has had
+a video block from the start: `<video src="/api/attachments/<id>/download">`.
+But the download route ignored `Range` and always sent the whole file. A
+player can then only play from the beginning and seek only into what has
+already arrived; an MP4 or WebM whose index sits at the end of the file
+cannot even start before the whole film has been read. Stefan wants to hand
+a private film of 4 to 5 GB to a few named people, so that is the case that
+matters, not a corner of it.
+
+The question of who may watch was already answered: a file takes the
+access of the page it hangs on (`findAttachmentContext`, ADR-044), so a page
+shared with a person shares its files with them, and nobody else reaches
+them. What was missing was a way to watch.
+
+## Decision
+
+1. **Every route that serves a stored file answers one byte range.**
+   `GET /api/attachments/:id/download` (and the anonymous file route of a
+   share link) reads `Range`, asks the storage for exactly those bytes
+   (`ObjectStorage.getObject` with `range`) and answers 206 with
+   `Content-Range`, or 416 with `Content-Range: bytes */<size>` for a range
+   past the end. Every answer carries `Accept-Ranges: bytes`. Several ranges
+   in one header, another unit, an unreadable header and any `If-Range` are
+   answered with the whole file, which RFC 9110 allows: no file answer
+   carries a validator, so no `If-Range` can match one. One pure function
+   decides (`resolveByteRange`), one helper sends (`sendStoredFile`).
+2. **Every range is authorized afresh.** A player makes many requests for
+   one film, and each runs the same `findAttachmentContext` and
+   `canDownloadAttachment` as the first. A grant withdrawn while somebody is
+   watching ends the film at the next request the player makes, not when
+   the tab is closed. A request already streaming finishes its range.
+3. **Handing a film to a person is the page share.** No second kind of
+   grant: the video lies on a page, the page is shared with an account
+   (`USER`, read, `PAGE_ONLY` is enough), and the recipient watches it
+   under `/geteilt/<id>` with their own session. A public link plays it too,
+   but a link is what "without becoming public" excludes, so it is not the
+   way to hand a private film on.
+4. **The bytes pass the API as a stream.** A range is piped from the storage
+   to the client with backpressure and dropped when the client hangs up
+   (Fastify destroys the storage stream), so a film costs no memory and an
+   abandoned seek no further traffic.
+
+## Consequences
+
+- A video plays at once and seeks to any point, for its owner, for the
+  members of its workspace and for anybody the page is shared with.
+- The film's bytes travel through this server on their way from the
+  storage. That is the price of decision 2: a signed storage address would
+  keep working after the grant is withdrawn, for as long as it is valid.
+- The accepted video formats are still MP4 and WebM, read from the file's
+  first bytes; a QuickTime file (`.mov`) is refused at upload.

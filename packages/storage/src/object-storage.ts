@@ -20,6 +20,20 @@ export interface GetObjectInput {
   key: string;
 }
 
+/** Inclusive byte positions, as an HTTP `Range` names them. */
+export interface ObjectByteRange {
+  start: number;
+  end: number;
+}
+
+export interface ReadObjectInput extends GetObjectInput {
+  /**
+   * Only these bytes (issue #272): a video player asks for the part it is
+   * about to play, and a seek must not wait for everything before it.
+   */
+  range?: ObjectByteRange;
+}
+
 export interface DeleteObjectInput {
   key: string;
 }
@@ -74,7 +88,7 @@ export interface OpenMultipartUpload {
  */
 export interface ObjectStorage {
   putObject(input: PutObjectInput): Promise<StoredObject>;
-  getObject(input: GetObjectInput): Promise<Readable>;
+  getObject(input: ReadObjectInput): Promise<Readable>;
   deleteObject(input: DeleteObjectInput): Promise<void>;
   /**
    * A second object with the bytes of an existing one, copied by the storage

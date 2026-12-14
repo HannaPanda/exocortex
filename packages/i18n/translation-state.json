@@ -19308,6 +19308,30 @@
       "source": "0dbdf8aefc232b4f",
       "output": "a884c2482b3a0930"
     },
+    "features.videos-abspielen-und-weitergeben.details.p1": {
+      "source": "be0cb2e4025ed18d",
+      "output": "2c041b74edabf729"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p2": {
+      "source": "787ff8ebae0bc575",
+      "output": "5f1f15acf1920ac6"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p3": {
+      "source": "b51a0d7324efa377",
+      "output": "edc072d8b2add1ad"
+    },
+    "features.videos-abspielen-und-weitergeben.summary": {
+      "source": "222c8ee4eb5f908f",
+      "output": "ba0b934c41e5bcaa"
+    },
+    "features.videos-abspielen-und-weitergeben.title": {
+      "source": "95cb53a2025bbcf4",
+      "output": "8ba5bb220c1e5ee3"
+    },
+    "features.videos-abspielen-und-weitergeben.where": {
+      "source": "e49e43ee60b386f5",
+      "output": "5116a7ab609db438"
+    },
     "features.von-mir-geteilt.details.p1": {
       "source": "87f91ff6d610395e",
       "output": "5681c3a28e727297"
@@ -51481,6 +51505,30 @@
     "features.verweise.where": {
       "source": "0dbdf8aefc232b4f",
       "output": "665f5833f986fdea"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p1": {
+      "source": "be0cb2e4025ed18d",
+      "output": "644f6e53902c37d5"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p2": {
+      "source": "787ff8ebae0bc575",
+      "output": "03defddd97411bd9"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p3": {
+      "source": "b51a0d7324efa377",
+      "output": "56432428f6f1dc4c"
+    },
+    "features.videos-abspielen-und-weitergeben.summary": {
+      "source": "222c8ee4eb5f908f",
+      "output": "14be7fec0e6b09e2"
+    },
+    "features.videos-abspielen-und-weitergeben.title": {
+      "source": "95cb53a2025bbcf4",
+      "output": "cde6b11e4fa53810"
+    },
+    "features.videos-abspielen-und-weitergeben.where": {
+      "source": "e49e43ee60b386f5",
+      "output": "a7b3eae8f41574dd"
     },
     "features.von-mir-geteilt.details.p1": {
       "source": "87f91ff6d610395e",
@@ -83656,6 +83704,30 @@
       "source": "0dbdf8aefc232b4f",
       "output": "54f7814892591abb"
     },
+    "features.videos-abspielen-und-weitergeben.details.p1": {
+      "source": "be0cb2e4025ed18d",
+      "output": "c876bc8e9b20cc06"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p2": {
+      "source": "787ff8ebae0bc575",
+      "output": "4c8466ca5856a21c"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p3": {
+      "source": "b51a0d7324efa377",
+      "output": "959dca2f5b7fc9f3"
+    },
+    "features.videos-abspielen-und-weitergeben.summary": {
+      "source": "222c8ee4eb5f908f",
+      "output": "18e0587697aa1ef2"
+    },
+    "features.videos-abspielen-und-weitergeben.title": {
+      "source": "95cb53a2025bbcf4",
+      "output": "5d7ba48992103642"
+    },
+    "features.videos-abspielen-und-weitergeben.where": {
+      "source": "e49e43ee60b386f5",
+      "output": "578b35009179f25e"
+    },
     "features.von-mir-geteilt.details.p1": {
       "source": "87f91ff6d610395e",
       "output": "06ac03d4730d2617"
@@ -115829,6 +115901,30 @@
     "features.verweise.where": {
       "source": "0dbdf8aefc232b4f",
       "output": "c126d717a9f799d8"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p1": {
+      "source": "be0cb2e4025ed18d",
+      "output": "a6c8e5531b66294b"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p2": {
+      "source": "787ff8ebae0bc575",
+      "output": "191633e55eb23589"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p3": {
+      "source": "b51a0d7324efa377",
+      "output": "222fda59e7654b9e"
+    },
+    "features.videos-abspielen-und-weitergeben.summary": {
+      "source": "222c8ee4eb5f908f",
+      "output": "10c2bc981b106168"
+    },
+    "features.videos-abspielen-und-weitergeben.title": {
+      "source": "95cb53a2025bbcf4",
+      "output": "c1036e0dba65f05e"
+    },
+    "features.videos-abspielen-und-weitergeben.where": {
+      "source": "e49e43ee60b386f5",
+      "output": "108f62de28e19602"
     },
     "features.von-mir-geteilt.details.p1": {
       "source": "87f91ff6d610395e",
@@ -148004,6 +148100,30 @@
       "source": "0dbdf8aefc232b4f",
       "output": "ca1313ea87f8cb77"
     },
+    "features.videos-abspielen-und-weitergeben.details.p1": {
+      "source": "be0cb2e4025ed18d",
+      "output": "2c5abcbe8bbe235d"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p2": {
+      "source": "787ff8ebae0bc575",
+      "output": "51b57e545ca5e83a"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p3": {
+      "source": "b51a0d7324efa377",
+      "output": "b90c2f0fb83d8de6"
+    },
+    "features.videos-abspielen-und-weitergeben.summary": {
+      "source": "222c8ee4eb5f908f",
+      "output": "d5acb8f619fea339"
+    },
+    "features.videos-abspielen-und-weitergeben.title": {
+      "source": "95cb53a2025bbcf4",
+      "output": "5efc1518032e9b01"
+    },
+    "features.videos-abspielen-und-weitergeben.where": {
+      "source": "e49e43ee60b386f5",
+      "output": "f7fc858ccd0402c5"
+    },
     "features.von-mir-geteilt.details.p1": {
       "source": "87f91ff6d610395e",
       "output": "c810ddc8dd3c8880"
@@ -180178,6 +180298,30 @@
       "source": "0dbdf8aefc232b4f",
       "output": "a26cec4a83f7c109"
     },
+    "features.videos-abspielen-und-weitergeben.details.p1": {
+      "source": "be0cb2e4025ed18d",
+      "output": "34489da35c76ad9e"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p2": {
+      "source": "787ff8ebae0bc575",
+      "output": "f3c29375290b6fd8"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p3": {
+      "source": "b51a0d7324efa377",
+      "output": "106e1f83573ca5ba"
+    },
+    "features.videos-abspielen-und-weitergeben.summary": {
+      "source": "222c8ee4eb5f908f",
+      "output": "9f6095dc1cc430a1"
+    },
+    "features.videos-abspielen-und-weitergeben.title": {
+      "source": "95cb53a2025bbcf4",
+      "output": "925291dc0074e8b6"
+    },
+    "features.videos-abspielen-und-weitergeben.where": {
+      "source": "e49e43ee60b386f5",
+      "output": "7f32ef3b9971ce94"
+    },
     "features.von-mir-geteilt.details.p1": {
       "source": "87f91ff6d610395e",
       "output": "dcb34657bd2f10fb"
@@ -212351,6 +212495,30 @@
     "features.verweise.where": {
       "source": "0dbdf8aefc232b4f",
       "output": "5723cb0e5363ea18"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p1": {
+      "source": "be0cb2e4025ed18d",
+      "output": "b623cf3a37cb8b12"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p2": {
+      "source": "787ff8ebae0bc575",
+      "output": "cb63f42481ae7ba4"
+    },
+    "features.videos-abspielen-und-weitergeben.details.p3": {
+      "source": "b51a0d7324efa377",
+      "output": "fae19973c2ce782f"
+    },
+    "features.videos-abspielen-und-weitergeben.summary": {
+      "source": "222c8ee4eb5f908f",
+      "output": "df7c5d41c6d920d9"
+    },
+    "features.videos-abspielen-und-weitergeben.title": {
+      "source": "95cb53a2025bbcf4",
+      "output": "d492ac1ac92b569a"
+    },
+    "features.videos-abspielen-und-weitergeben.where": {
+      "source": "e49e43ee60b386f5",
+      "output": "322c63f93b8d931b"
     },
     "features.von-mir-geteilt.details.p1": {
       "source": "87f91ff6d610395e",

@@ -976,6 +976,16 @@
       "p3": "Il file diventa quindi un normale allegato, controllato e salvato esattamente come uno che trascini nell’editor. Tramite exo_attachment_upload_ticket_get, l’agente può verificare se il file è arrivato e ottiene l’indirizzo per incorporarlo in una pagina."
     }
   },
+  "videos-abspielen-und-weitergeben": {
+    "title": "Riprodurre video, scorrere e condividere in modo mirato",
+    "summary": "Un video su una pagina si avvia all’istante e può essere fatto scorrere in qualsiasi punto, anche se pesa diversi gigabyte. Puoi condividerlo con persone specifiche condividendo la pagina con loro; non diventerà pubblico.",
+    "where": "Trascina il video su una pagina o inseriscilo tramite il menu /; condividilo tramite Condividi in alto nella pagina.",
+    "details": {
+      "p1": "Il lettore recupera solo il segmento del filmato di cui ha bisogno al momento. Per questo motivo un video di grandi dimensioni inizia subito, e se salti alla fine, carica la parte finale anziché tutto ciò che precede. Questo vale anche per l’audio.",
+      "p2": "Per mostrare un video privato a una persona specifica, condividi la pagina in cui si trova con il suo account (la sola lettura è sufficiente, così come «Solo questa pagina»). La persona lo vedrà sotto «Condivisi con me» e potrà riprodurlo con il proprio accesso. Chi non ha ricevuto la condivisione della pagina non potrà accedere al video, nemmeno tramite il suo indirizzo diretto.",
+      "p3": "Ogni frammento recuperato dal lettore viene verificato nuovamente. Se revochi la condivisione, il video si interromperà per l’altra persona al frammento successivo, senza attendere che chiuda la pagina."
+    }
+  },
   "grosse-dateien-hochladen": {
     "title": "Carica file di grandi dimensioni, fino a 10 GB",
     "summary": "Ora puoi trascinare video, PDF di grandi dimensioni e archivi su una pagina, anche se pesano diversi gigabyte. Puoi vedere l’avanzamento del caricamento e, se viene interrotto, riprenderà da dove si era fermato.",

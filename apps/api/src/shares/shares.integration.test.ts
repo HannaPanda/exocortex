@@ -707,10 +707,10 @@ describe('a public link', () => {
       const { rootId, leafId, fileOn } = await branchWithFile();
       const token = await linkTo(rootId, 'SUBTREE');
       const fileId = await fileOn(leafId);
-      await expect(publicShares.downloadAttachment(token, fileId)).resolves.toBeTruthy();
+      await expect(publicShares.downloadAttachment(token, fileId, {})).resolves.toBeTruthy();
 
       await documents.archive({ documentId: leafId, userId: ownerId, correlationId });
-      await expect(publicShares.downloadAttachment(token, fileId)).rejects.toMatchObject({
+      await expect(publicShares.downloadAttachment(token, fileId, {})).rejects.toMatchObject({
         code: 'share_link_invalid',
       });
     });
@@ -728,7 +728,7 @@ describe('a public link', () => {
         [branchToken, onRoot],
         [branchToken, onLeaf],
       ] as const) {
-        await expect(publicShares.downloadAttachment(token, fileId)).rejects.toMatchObject({
+        await expect(publicShares.downloadAttachment(token, fileId, {})).rejects.toMatchObject({
           code: 'share_link_invalid',
         });
       }
@@ -745,7 +745,7 @@ describe('a public link', () => {
       await expect(publicShares.read(token, leafId)).rejects.toMatchObject({
         code: 'share_link_invalid',
       });
-      await expect(publicShares.downloadAttachment(token, fileId)).rejects.toMatchObject({
+      await expect(publicShares.downloadAttachment(token, fileId, {})).rejects.toMatchObject({
         code: 'share_link_invalid',
       });
     });
@@ -756,7 +756,7 @@ describe('a public link', () => {
       const fileId = await fileOn(leafId);
       await prisma.document.update({ where: { id: rootId }, data: { archivedAt: new Date() } });
 
-      await expect(publicShares.downloadAttachment(token, fileId)).resolves.toBeTruthy();
+      await expect(publicShares.downloadAttachment(token, fileId, {})).resolves.toBeTruthy();
     });
   });
 

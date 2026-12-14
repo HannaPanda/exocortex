@@ -976,6 +976,16 @@
       "p3": "Plik staje się potem zupełnie zwykłym załącznikiem, tak samo sprawdzonym i zapisanym jak ten, który przeciągasz do edytora. Za pomocą exo_attachment_upload_ticket_get agent może sprawdzić, czy plik dotarł, i otrzymuje adres do osadzenia go na stronie."
     }
   },
+  "videos-abspielen-und-weitergeben": {
+    "title": "Odtwarzanie, przewijanie i precyzyjne udostępnianie wideo",
+    "summary": "Wideo na stronie uruchamia się natychmiast i pozwala przewijać w dowolne miejsce, nawet jeśli ma kilka gigabajtów. Możesz udostępnić je wybranym osobom, dzieląc się z nimi stroną – nie staje się ono przez to publiczne.",
+    "where": "Przeciągnij wideo na stronę lub wstaw je przez menu /; udostępniaj za pomocą opcji Udostępnij u góry strony.",
+    "details": {
+      "p1": "Odtwarzacz pobiera tylko ten fragment filmu, którego akurat potrzebuje. Dlatego duże wideo zaczyna się od razu, a gdy przeskakujesz na koniec, ładuje końcówkę zamiast wszystkiego przed nią. Dotyczy to także dźwięku.",
+      "p2": "Aby pokazać prywatne wideo konkretnej osobie, udostępnij stronę, na której się znajduje, jej kontu (wystarczy uprawnienie do odczytu, także „Tylko ta strona”). Osoba ta zobaczy je w sekcji „Udostępnione dla mnie” i odtworzy po zalogowaniu się na własne konto. Kto nie ma dostępu do strony, nie dostanie wideo – nawet jeśli zna jego adres.",
+      "p3": "Każdy fragment pobierany przez odtwarzacz jest weryfikowany na nowo. Jeśli cofniesz udostępnienie, odtwarzanie u tej osoby zatrzyma się przy następnym fragmencie, a nie dopiero po zamknięciu strony."
+    }
+  },
   "grosse-dateien-hochladen": {
     "title": "Przesyłanie dużych plików do 10 GB",
     "summary": "Filmy, duże pliki PDF i archiwa można teraz przeciągać na stronę, nawet jeśli mają po kilka gigabajtów. Widzisz postęp przesyłania, a przerwany upload wznawia się od miejsca, w którym się zatrzymał.",

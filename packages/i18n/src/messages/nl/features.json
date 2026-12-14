@@ -976,6 +976,16 @@
       "p3": "Het bestand is daarna een heel gewone bijlage, net zo gecontroleerd en opgeslagen als eentje die je in de editor sleept. Via exo_attachment_upload_ticket_get kan de agent controleren of het bestand is aangekomen, en krijgt de agent het adres om het in een pagina in te sluiten."
     }
   },
+  "videos-abspielen-und-weitergeben": {
+    "title": "Video’s afspelen, spoelen en gericht delen",
+    "summary": "Een video op een pagina start direct en kan naar elk gewenst punt worden doorgespoeld, zelfs als hij meerdere gigabytes groot is. Je kunt hem met specifieke personen delen door de pagina met hen te delen; openbaar wordt hij daardoor niet.",
+    "where": "Sleep een video naar een pagina of voeg hem in via het /-menu; delen kan via Delen bovenaan de pagina.",
+    "details": {
+      "p1": "De speler haalt steeds alleen het stuk van de film op dat op dat moment nodig is. Daarom start een grote video meteen, en als je naar het einde springt, laadt hij het einde in plaats van alles wat eraan voorafgaat. Dat geldt ook voor audio.",
+      "p2": "Om een privévideo aan een specifiek persoon te laten zien, deel je de pagina waarop deze staat met diens account (lezen volstaat, „Alleen deze pagina“ ook). Diegene ziet de pagina dan onder „Gedeeld met mij“ en speelt de video af met diens eigen login. Wie de pagina niet gedeeld heeft gekregen, krijgt de video niet te zien, ook niet via het directe adres.",
+      "p3": "Elk stuk dat de speler ophaalt, wordt opnieuw gecontroleerd. Trek je de deling in, dan stopt de video bij de ander zodra het volgende stuk wordt aangevraagd, niet pas wanneer diegene de pagina sluit."
+    }
+  },
   "grosse-dateien-hochladen": {
     "title": "Grote bestanden uploaden, tot 10 GB",
     "summary": "Video’s, grote pdf’s en archieven kun je nu naar een pagina slepen, zelfs als ze meerdere gigabytes groot zijn. Je ziet hoever de upload is en een onderbroken upload gaat verder waar hij gebleven was.",

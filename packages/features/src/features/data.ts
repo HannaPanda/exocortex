@@ -232,6 +232,13 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
     settings: ['attachments.maxUploadBytes'],
   }),
   defineFeature({
+    id: 'videos-abspielen-und-weitergeben',
+    area: 'dateien',
+    since: '2026-12-14',
+    references: ['#272', 'ADR-126'],
+    ui: {},
+  }),
+  defineFeature({
     id: 'notion-import',
     area: 'dateien',
     since: '2026-12-11',

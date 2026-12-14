@@ -976,6 +976,16 @@
       "p3": "Depois disso, o arquivo se torna um anexo comum, verificado e salvo da mesma forma que um anexo que você arrasta para o editor. Por meio de exo_attachment_upload_ticket_get, o agente pode verificar se o arquivo chegou e receber o endereço para incorporá-lo a uma página."
     }
   },
+  "videos-abspielen-und-weitergeben": {
+    "title": "Reproduzir, avançar/retroceder e compartilhar vídeos pontualmente",
+    "summary": "Um vídeo em uma página começa imediatamente e pode ser avançado para qualquer ponto, mesmo que tenha vários gigabytes. Você pode compartilhá-lo com pessoas específicas ao compartilhar a página com elas; isso não o torna público.",
+    "where": "Arraste o vídeo para uma página ou insira pelo menu /; compartilhe pelo botão Compartilhar no topo da página.",
+    "details": {
+      "p1": "O reprodutor busca apenas o trecho do vídeo de que precisa no momento. Por isso, um vídeo grande começa na hora e, se você pular para o final, ele carrega o final em vez de tudo o que veio antes. O mesmo vale para áudio.",
+      "p2": "Para mostrar um vídeo privado a uma pessoa específica, compartilhe a página onde ele está com a conta dela (permissão de leitura basta, „Apenas esta página“ também). Ela verá a página em „Compartilhado comigo“ e a reproduzirá conectada à sua própria conta. Quem não tiver acesso à página compartilhada não consegue acessar o vídeo, nem mesmo pelo link direto.",
+      "p3": "Cada trecho que o reprodutor busca é verificado novamente. Se você revogar o compartilhamento, o vídeo da pessoa para no trecho seguinte, sem esperar que ela feche a página."
+    }
+  },
   "grosse-dateien-hochladen": {
     "title": "Envio de arquivos grandes, até 10 GB",
     "summary": "Vídeos, PDFs grandes e arquivos compactados agora podem ser arrastados para uma página, mesmo que tenham vários gigabytes. Você vê o progresso do envio e um envio interrompido continua de onde parou.",

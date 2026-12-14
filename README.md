@@ -174,6 +174,10 @@ architecture decision behind it, so the details are one search away.
   its own disk through a one-time
   upload ticket rather than a third host (ADR-064), looks at a picture as
   pixels, and takes any file home through a one-time download ticket (ADR-088)
+- videos and audio that play at once and seek anywhere, however large: every
+  file route answers a byte range, authorized afresh on each request, so a
+  private film handed to one person by sharing its page stops playing for
+  them at the next request once the grant is withdrawn (ADR-126)
 
 ### Structure
 

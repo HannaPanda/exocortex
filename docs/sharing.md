@@ -165,6 +165,13 @@ file of a page they were never given on theirs. A file a guest uploads is
 their own material for their own assistant and foreign for every other
 reader, exactly as ADR-096 says for any upload.
 
+A video or a recording is handed to a person the same way (issue #272,
+ADR-126): it lies on a page, the page is shared with their account, and
+they watch it under `/geteilt/<id>` with their own session. The player asks
+for byte ranges, and each range request runs `findAttachmentContext` again,
+so withdrawing the grant stops the film at its next request. There is no
+separate grant for a file, and none is needed.
+
 ## Adding a kind of grant
 
 `DocumentShareKind` has two members and a check constraint that says exactly one

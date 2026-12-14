@@ -51,7 +51,7 @@ import { readUploadedFile } from '../common/multipart';
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
 
 import { AttachmentsService } from './attachments.service';
-import { fileResponseHeaders } from './file-response-headers';
+import { rangeRequestOf, sendStoredFile } from './file-reply';
 import { ImageEditService } from './image-edit.service';
 
 /**
@@ -120,29 +120,26 @@ export class AttachmentsController {
    * `?variant=preview` asks for the downscaled copy of an image and falls back
    * to the original when there is none, so a renderer can ask for it
    * unconditionally and never has to know whether one was made.
+   *
+   * A `Range` header is answered with 206 and only those bytes (issue #272,
+   * ADR-126): that is what lets a video player start a large film at once and
+   * seek in it. Each such request is authorized afresh.
    */
   @Get('attachments/:attachmentId/download')
   async download(
     @CurrentSession() session: VerifiedSession,
     @Param('attachmentId') attachmentId: string,
     @Query('variant') variant: string | undefined,
+    @Req() request: FastifyRequest,
     @Res() reply: FastifyReply,
   ): Promise<void> {
-    const result = await this.attachments.download(
+    const file = await this.attachments.openDownload(
       attachmentId,
       session.userId,
       variant === 'preview' ? 'preview' : 'original',
+      rangeRequestOf(request.headers),
     );
-    void reply
-      .headers(
-        fileResponseHeaders({
-          mimeType: result.mimeType,
-          byteSize: result.byteSize,
-          filename: result.filename,
-          disposition: 'attachment',
-        }),
-      )
-      .send(result.stream);
+    sendStoredFile(reply, file, 'attachment');
   }
 
   /**

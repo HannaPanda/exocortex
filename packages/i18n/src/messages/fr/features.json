@@ -976,6 +976,16 @@
       "p3": "Le fichier devient ensuite une pièce jointe tout à fait normale, vérifiée et enregistrée exactement comme celle que tu glisses dans l’éditeur. Grâce à exo_attachment_upload_ticket_get, l’agent peut vérifier si le fichier est bien arrivé et obtenir l’adresse pour l’intégrer dans une page."
     }
   },
+  "videos-abspielen-und-weitergeben": {
+    "title": "Lire des vidéos, naviguer dedans et les partager de manière ciblée",
+    "summary": "Une vidéo sur une page démarre instantanément et permet de naviguer à n’importe quel endroit, même si elle pèse plusieurs gigaoctets. Tu peux la transmettre à des personnes précises en partageant la page avec elles ; elle ne devient pas publique pour autant.",
+    "where": "Glisser une vidéo sur une page ou l’insérer via le menu / ; partager via Partager en haut de la page.",
+    "details": {
+      "p1": "Le lecteur ne récupère que le segment du film dont il a besoin à ce moment-là. C’est pourquoi une vidéo volumineuse démarre immédiatement, et si tu sautes à la fin, il charge la fin au lieu de tout ce qui précède. Cela vaut aussi pour l’audio.",
+      "p2": "Pour montrer une vidéo privée à une personne en particulier, partage la page sur laquelle elle se trouve avec son compte (la lecture seule suffit, « Seulement cette page » aussi). La personne la voit alors sous « Partagé avec moi » et la lit avec sa propre connexion. Quiconque n’a pas reçu le partage de la page ne peut pas accéder à la vidéo, même avec son adresse.",
+      "p3": "Chaque segment récupéré par le lecteur fait l’objet d’une nouvelle vérification. Si tu retires le partage, la vidéo s’arrête pour cette personne au segment suivant, sans attendre qu’elle ferme la page."
+    }
+  },
   "grosse-dateien-hochladen": {
     "title": "Téléversement de gros fichiers, jusqu’à 10 Go",
     "summary": "Tu peux désormais glisser des vidéos, de volumineux PDF et des archives sur une page, même s’ils font plusieurs gigaoctets. Tu vois la progression de l’envoi, et un téléversement interrompu reprend là où il s’était arrêté.",
