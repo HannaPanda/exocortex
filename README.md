@@ -177,7 +177,9 @@ architecture decision behind it, so the details are one search away.
 - videos and audio that play at once and seek anywhere, however large: every
   file route answers a byte range, authorized afresh on each request, so a
   private film handed to one person by sharing its page stops playing for
-  them at the next request once the grant is withdrawn (ADR-126)
+  them at the next request once the grant is withdrawn; saving a file comes
+  straight from the storage through an address signed for five minutes, for
+  agents too (`exo_attachment_download_url`, ADR-126)
 
 ### Structure
 

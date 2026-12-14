@@ -13,6 +13,7 @@ import * as React from 'react';
 
 import {
   ALLOWED_ATTACHMENT_MIME_TYPES,
+  attachmentDirectDownloadPath,
   attachmentDownloadPath,
   type DatabaseRowFile,
   isAttachmentImageSource,
@@ -276,7 +277,7 @@ function FileChip({
         <span className="min-w-0 truncate text-muted-foreground">{name}</span>
       ) : (
         <a
-          href={href}
+          href={attachmentDirectDownloadPath(id)}
           download={name}
           title={t('download', { name })}
           className="min-w-0 truncate rounded-sm underline-offset-2 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"

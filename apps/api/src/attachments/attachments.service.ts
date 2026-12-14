@@ -112,7 +112,8 @@ export interface UploadInput {
  *    the browser
  *  * the storage object key is derived server-side from the workspace, so a
  *    client can neither traverse paths nor overwrite another workspace's object
- *  * downloads are pre-signed and short-lived; the bucket itself stays private
+ *  * every download is checked here, a direct storage address only after that
+ *    check and for five minutes (ADR-126); the bucket itself stays private
  */
 @Injectable()
 export class AttachmentsService {
@@ -483,20 +484,18 @@ export class AttachmentsService {
     userId: string,
     variant: 'original' | 'preview' = 'original',
   ): Promise<{ stream: Readable; filename: string; mimeType: string; byteSize: number }> {
-    const file = await resolveDownloadable(this.access, attachmentId, userId, variant);
-    return {
-      stream: await this.storage.getObject({ key: file.storageKey }),
-      filename: file.filename,
-      mimeType: file.mimeType,
-      byteSize: file.byteSize,
-    };
+    const { storageKey, ...file } = await resolveDownloadable(
+      this.access,
+      attachmentId,
+      userId,
+      variant,
+    );
+    return { ...file, stream: await this.storage.getObject({ key: storageKey }) };
   }
 
   /**
-   * The download route's read (issue #272, ADR-126): the same access check
-   * as `download`, made again on every request, so a player's tenth range
-   * request after a grant was withdrawn is refused like the first would be.
-   * Only the bytes `request` asks for are read from the storage.
+   * The download route's read (ADR-126): checked again on every request, so
+   * a range after a withdrawn grant is refused; only the asked bytes are read.
    */
   async openDownload(
     attachmentId: string,

@@ -1269,6 +1269,11 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   request runs `findAttachmentContext` again, so a withdrawn grant ends a
   film at the player's next request. A private video is handed on by
   sharing its page with a person (ADR-044), never by a second kind of grant.
+  Saving a file is `?direct=1`: the same check, then a 302 to a storage
+  address signed for five minutes (`download-url` as JSON,
+  `exo_attachment_download_url`, MCP only); a withdrawn grant gets no new
+  one, and an old one is bounded by its lifetime, which is why the player
+  stays on the checked route.
   Full list: `docs/adr/`.
 
 ## How to extend the system

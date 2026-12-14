@@ -131,7 +131,7 @@ const EXEMPT = [
   {
     route: 'GET /api/attachments/:x/download',
     reason:
-      'Streams the raw bytes. MCP answers in text; `exo_attachment_read_text` is the readable half of the same attachment.',
+      'Streams the raw bytes, answering a byte range (ADR-126), or with `?direct=1` redirects the browser to a short-lived signed storage address. MCP answers in text; `exo_attachment_read_text` is the readable half of the same attachment, and `exo_attachment_download_url` hands out the signed address itself.',
   },
   {
     route: 'POST /api/documents/:x/cover',

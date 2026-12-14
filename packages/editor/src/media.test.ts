@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { type EditorWords, GERMAN_EDITOR_WORDS } from './editor-words';
 import { buildEditorExtensions } from './extensions';
+import { mediaSaveHref } from './media';
 import {
   type MediaDocumentDetail,
   type MediaDocumentInfo,
@@ -60,11 +61,23 @@ describe('pdf block', () => {
 
     const actions = [...container.querySelectorAll('.exocortex-pdf-header a')];
     expect(actions.map((anchor) => anchor.textContent)).toEqual(['Öffnen', 'Herunterladen']);
+    // Opening reads through the API; saving goes straight to the storage
+    // through the redirect (issue #272, ADR-126).
     expect(actions.map((anchor) => anchor.getAttribute('href'))).toEqual([
       '/api/attachments/abc/download',
-      '/api/attachments/abc/download',
+      '/api/attachments/abc/download?direct=1',
     ]);
     expect(actions[1]?.hasAttribute('download')).toBe(true);
+  });
+
+  it('saves only an attachment of this installation through the storage', () => {
+    expect(mediaSaveHref('/api/attachments/abc_1-x/download')).toBe(
+      '/api/attachments/abc_1-x/download?direct=1',
+    );
+    expect(mediaSaveHref('/api/attachments/abc/download?variant=preview')).toBe(
+      '/api/attachments/abc/download?variant=preview',
+    );
+    expect(mediaSaveHref('https://example.org/film.mp4')).toBe('https://example.org/film.mp4');
   });
 
   it('gives the host a box to draw the pages into, and takes it down again', () => {

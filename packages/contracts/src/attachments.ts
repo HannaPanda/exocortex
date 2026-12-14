@@ -114,6 +114,41 @@ export function attachmentDownloadPath(attachmentId: string): string {
   return `/api/attachments/${attachmentId}/download`;
 }
 
+/**
+ * How long a direct storage address stays valid (issue #272, ADR-126). Long
+ * enough to start a download, short enough that an address somebody kept
+ * after their grant was withdrawn soon opens nothing: the storage checks the
+ * expiry when a request starts, so a download begun in time runs to its end.
+ */
+export const ATTACHMENT_DIRECT_URL_TTL_SECONDS = 300;
+
+/**
+ * The browser's "save this file" address: the same route, answered with a
+ * redirect to a short-lived signed storage address after the reader's
+ * access was checked, so the bytes come straight from the storage
+ * (issue #272, ADR-126). Never embedded in a page: a page keeps
+ * `attachmentDownloadPath`, which stays valid.
+ */
+export function attachmentDirectDownloadPath(attachmentId: string): string {
+  return `${attachmentDownloadPath(attachmentId)}?direct=1`;
+}
+
+/**
+ * Answer of `GET /api/attachments/:attachmentId/download-url`: a signed
+ * address straight to the storage, for a script or a client that wants the
+ * bytes without them passing through the API. It answers `Range` itself.
+ */
+export const attachmentDownloadUrlResponseSchema = z.object({
+  attachmentId: idSchema,
+  filename: z.string(),
+  mimeType: z.string(),
+  byteSize: z.number().nonnegative(),
+  /** Carries its signature: a secret until `expiresAt`, never written anywhere. */
+  url: z.string(),
+  expiresAt: isoDateTimeSchema,
+});
+export type AttachmentDownloadUrlResponse = z.infer<typeof attachmentDownloadUrlResponseSchema>;
+
 export const uploadAttachmentResponseSchema = z.object({
   attachment: attachmentSchema,
   /**

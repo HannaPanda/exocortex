@@ -214,10 +214,42 @@ test.describe('a private video', () => {
     }
   });
 
+  test('is saved straight from the storage through a short-lived signed address', async () => {
+    const redirect = await johannaApi.get(`${downloadPath()}?direct=1`, { maxRedirects: 0 });
+    expect(redirect.status()).toBe(302);
+    expect(redirect.headers()['cache-control']).toBe('no-store');
+    const location = redirect.headers().location ?? '';
+    // Not this origin: the bytes come from the storage, not through the API.
+    expect(new URL(location).origin).not.toBe(new URL(origin).origin);
+    const saved = await anonymousApi.get(location);
+    expect(saved.status()).toBe(200);
+    expect(saved.headers()['content-disposition']).toMatch(/^attachment; /);
+    expect(saved.headers()['content-type']).toBe('video/webm');
+    expect(saved.headers()['cache-control']).toBe('private, no-store');
+    expect(Buffer.compare(await saved.body(), film)).toBe(0);
+
+    const answer = await johannaApi.get(`${origin}/api/attachments/${attachmentId}/download-url`);
+    expect(answer.status(), await answer.text()).toBe(200);
+    const signed = (await answer.json()) as { url: string; expiresAt: string; byteSize: number };
+    expect(signed.byteSize).toBe(film.byteLength);
+    const lifetime = Date.parse(signed.expiresAt) - Date.now();
+    expect(lifetime).toBeGreaterThan(0);
+    expect(lifetime).toBeLessThanOrEqual(300_000);
+    // The storage answers a range itself.
+    const part = await anonymousApi.get(signed.url, { headers: { range: 'bytes=0-99' } });
+    expect(part.status()).toBe(206);
+    expect(Buffer.compare(await part.body(), film.subarray(0, 100))).toBe(0);
+  });
+
   test('is refused to anyone it was not handed to', async () => {
     expect((await anonymousApi.get(downloadPath())).status()).toBe(401);
     const stranger = await stefanApi.get(downloadPath(), { headers: { range: 'bytes=0-99' } });
     expect([403, 404]).toContain(stranger.status());
+    const url = `${origin}/api/attachments/${attachmentId}/download-url`;
+    expect((await anonymousApi.get(url)).status()).toBe(401);
+    expect([403, 404]).toContain((await stefanApi.get(url)).status());
+    const direct = await stefanApi.get(`${downloadPath()}?direct=1`, { maxRedirects: 0 });
+    expect([403, 404]).toContain(direct.status());
   });
 
   test('plays for the person the page is shared with, and stops with the grant', async ({
@@ -239,6 +271,8 @@ test.describe('a private video', () => {
     expect(statuses).toContain(206);
     const range = await stefanApi.get(downloadPath(), { headers: { range: 'bytes=0-99' } });
     expect(range.status()).toBe(206);
+    const address = await stefanApi.get(`${origin}/api/attachments/${attachmentId}/download-url`);
+    expect(address.status()).toBe(200);
 
     const revoked = await johannaApi.delete(`${origin}/api/shares/${shareId}`, {
       headers: { origin },
@@ -248,5 +282,9 @@ test.describe('a private video', () => {
     // The very next range request is refused: each one is authorized anew.
     const after = await stefanApi.get(downloadPath(), { headers: { range: 'bytes=100-199' } });
     expect([403, 404]).toContain(after.status());
+    // And no new signed address: what one issued before can still do is
+    // bounded by its five minutes (ADR-126).
+    const again = await stefanApi.get(`${origin}/api/attachments/${attachmentId}/download-url`);
+    expect([403, 404]).toContain(again.status());
   });
 });

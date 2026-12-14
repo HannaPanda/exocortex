@@ -18,6 +18,8 @@ import { type FastifyReply, type FastifyRequest } from 'fastify';
 import { type VerifiedSession } from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
 import {
+  type AttachmentDownloadUrlResponse,
+  attachmentDownloadUrlResponseSchema,
   type AttachmentImageQuery,
   attachmentImageQuerySchema,
   type AttachmentImageResponse,
@@ -51,6 +53,7 @@ import { readUploadedFile } from '../common/multipart';
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
 
 import { AttachmentsService } from './attachments.service';
+import { DirectDownloadsService } from './direct-downloads.service';
 import { rangeRequestOf, sendStoredFile } from './file-reply';
 import { ImageEditService } from './image-edit.service';
 
@@ -64,6 +67,7 @@ export class AttachmentsController {
   constructor(
     private readonly attachments: AttachmentsService,
     private readonly imageEdits: ImageEditService,
+    private readonly directDownloads: DirectDownloadsService,
     @Inject(API_ENV) private readonly env: ApiEnv,
   ) {}
 
@@ -124,22 +128,65 @@ export class AttachmentsController {
    * A `Range` header is answered with 206 and only those bytes (issue #272,
    * ADR-126): that is what lets a video player start a large film at once and
    * seek in it. Each such request is authorized afresh.
+   *
+   * `?direct=1` answers with a redirect to a short-lived signed storage
+   * address instead (ADR-126): the browser's "save" links use it, so a file
+   * of several GB is fetched from the storage rather than through this
+   * process. A download is one request, so the address only has to be valid
+   * when it starts. Neither answer may be kept by any cache.
    */
   @Get('attachments/:attachmentId/download')
   async download(
     @CurrentSession() session: VerifiedSession,
     @Param('attachmentId') attachmentId: string,
-    @Query('variant') variant: string | undefined,
+    @Query() query: { variant?: string; direct?: string },
     @Req() request: FastifyRequest,
     @Res() reply: FastifyReply,
   ): Promise<void> {
+    const which = query.variant === 'preview' ? 'preview' : 'original';
+    if (query.direct === '1') {
+      const signed = await this.directDownloads.create({
+        attachmentId,
+        userId: session.userId,
+        variant: which,
+      });
+      void reply
+        .code(302)
+        .headers({
+          location: signed.url,
+          'cache-control': 'no-store',
+          'referrer-policy': 'no-referrer',
+        })
+        .send();
+      return;
+    }
     const file = await this.attachments.openDownload(
       attachmentId,
       session.userId,
-      variant === 'preview' ? 'preview' : 'original',
+      which,
       rangeRequestOf(request.headers),
     );
     sendStoredFile(reply, file, 'attachment');
+  }
+
+  /**
+   * The same signed storage address as JSON, for a client that fetches the
+   * file itself: an agent's script, a player elsewhere (`exo_attachment_download_url`).
+   * A GET, so it is a read by request class; it stores nothing.
+   */
+  @Get('attachments/:attachmentId/download-url')
+  @ApiOkResponse({ schema: openApiResponseSchema(attachmentDownloadUrlResponseSchema) })
+  async downloadUrl(
+    @CurrentSession() session: VerifiedSession,
+    @Param('attachmentId') attachmentId: string,
+    @Res({ passthrough: true }) reply: FastifyReply,
+  ): Promise<AttachmentDownloadUrlResponse> {
+    void reply.header('cache-control', 'no-store');
+    return this.directDownloads.create({
+      attachmentId,
+      userId: session.userId,
+      variant: 'original',
+    });
   }
 
   /**

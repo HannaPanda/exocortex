@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-366 routes are reachable from at least one client; 221 from all three.
+367 routes are reachable from at least one client; 221 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -89,6 +89,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/ai/runs/:x` | ✓ | · | ✓ | `exo_ai_run_get` |
 | `GET /api/ai/runs/:x/changes` | ✓ | ✓ | ✓ | `exo_ai_run_changes` |
 | `GET /api/ai/runs/:x/inspection` | ✓ | · | ✓ | `exo_ai_run_inspect` |
+| `GET /api/attachments/:x/download-url` | · | · | ✓ | `exo_attachment_download_url` |
 | `GET /api/attachments/:x/image` | · | ✓ | ✓ | `exo_attachment_read_image` |
 | `GET /api/attachments/:x/text` | ✓ | ✓ | ✓ | `exo_attachment_read_text` |
 | `GET /api/attachments/:x/text/info` | ✓ | ✓ | ✓ | `exo_attachment_read_text` |
@@ -496,6 +497,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_ai_run_inspect` — mcp: Reads the timeline and context composition of an AI run. Same reason as `exo_ai_run_get`: the built-in AI is the thing being inspected.
 - `exo_ai_usage` — mcp: The deployment's AI cost ledger. Same reason again, and it is an administrator's report rather than a workspace capability.
 - `exo_attachment_download_ticket` — mcp: Hands out an address a script fetches one file from (issue #204). The built-in AI has no disk and no shell, so the address could not be used by anything on that surface. What it can do with a file, it does through tools: a picture through `exo_attachment_read_image`, a document's text through `exo_attachment_read_text`.
+- `exo_attachment_download_url` — mcp: A signed storage address a script or player fetches a file from (issue #272, ADR-126). The built-in AI has no disk and no HTTP client, and an address in its answer would be kept in the conversation with its signature. A person saves a file through the page's own link, which redirects to the same kind of address.
 - `exo_attachment_large_upload_complete` — mcp: Joins the parts a script uploaded after `exo_attachment_large_upload_start` (issue #272). The built-in AI can never have sent any, so on its surface there is nothing to complete.
 - `exo_attachment_large_upload_start` — mcp: Starts a large upload whose parts a script PUTs to signed addresses (issue #272). Same reason as the upload ticket: the built-in AI has no file of its own and no shell, so the part addresses could not be used by anything on that surface. Reading, listing and cancelling an upload are on both surfaces.
 - `exo_attachment_upload_ticket` — mcp: Hands out an address a script POSTs a local file to (ADR-064). The built-in AI runs in the worker with no files of its own and no shell to run a script in, so on that surface the address could not be used by anything. What it would upload, it can already write with `exo_attachment_upload`.

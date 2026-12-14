@@ -978,12 +978,13 @@
   },
   "videos-abspielen-und-weitergeben": {
     "title": "Odtwarzanie, przewijanie i precyzyjne udostępnianie wideo",
-    "summary": "Wideo na stronie uruchamia się natychmiast i pozwala przewijać w dowolne miejsce, nawet jeśli ma kilka gigabajtów. Możesz udostępnić je wybranym osobom, dzieląc się z nimi stroną – nie staje się ono przez to publiczne.",
+    "summary": "Wideo na stronie uruchamia się natychmiast i pozwala przewijać do dowolnego miejsca, nawet jeśli ma kilka gigabajtów. Możesz przekazać je wybranym osobom, udostępniając im stronę; nie stanie się ono przez to publiczne. Pobieranie odbywa się bezpośrednio z magazynu danych.",
     "where": "Przeciągnij wideo na stronę lub wstaw je przez menu /; udostępniaj za pomocą opcji Udostępnij u góry strony.",
     "details": {
       "p1": "Odtwarzacz pobiera tylko ten fragment filmu, którego akurat potrzebuje. Dlatego duże wideo zaczyna się od razu, a gdy przeskakujesz na koniec, ładuje końcówkę zamiast wszystkiego przed nią. Dotyczy to także dźwięku.",
       "p2": "Aby pokazać prywatne wideo konkretnej osobie, udostępnij stronę, na której się znajduje, jej kontu (wystarczy uprawnienie do odczytu, także „Tylko ta strona”). Osoba ta zobaczy je w sekcji „Udostępnione dla mnie” i odtworzy po zalogowaniu się na własne konto. Kto nie ma dostępu do strony, nie dostanie wideo – nawet jeśli zna jego adres.",
-      "p3": "Każdy fragment pobierany przez odtwarzacz jest weryfikowany na nowo. Jeśli cofniesz udostępnienie, odtwarzanie u tej osoby zatrzyma się przy następnym fragmencie, a nie dopiero po zamknięciu strony."
+      "p3": "Każdy fragment pobierany przez odtwarzacz jest weryfikowany na nowo. Jeśli cofniesz udostępnienie, odtwarzanie u tej osoby zatrzyma się przy następnym fragmencie, a nie dopiero po zamknięciu strony.",
+      "p4": "Pobieranie odbywa się bezpośrednio z magazynu danych: kliknięcie pliku lub przycisku „Pobierz” po sprawdzeniu uprawnień otrzymuje adres ważny przez pięć minut, a plik trafia stamtąd zamiast przez serwer eXocortex. Pobieranie rozpoczęte w tym czasie zostanie dokończone. Agenci pobierają ten sam adres za pomocą exo_attachment_download_url, na przykład po to, aby pobrać duże wideo z możliwością wznowienia."
     }
   },
   "grosse-dateien-hochladen": {

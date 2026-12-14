@@ -978,12 +978,13 @@
   },
   "videos-abspielen-und-weitergeben": {
     "title": "Play, seek, and selectively share videos",
-    "summary": "A video on a page starts right away and can be scrubbed to any position, even if it is several gigabytes in size. You can pass it on to specific people by sharing the page with them; this does not make it public.",
+    "summary": "A video on a page starts immediately and can be scrubbed to any position, even if it is several gigabytes in size. You can share it with specific people by sharing the page with them; this does not make it public. Downloads come directly from storage.",
     "where": "Drag a video onto a page or insert it via the / menu; share it using Share at the top of the page.",
     "details": {
       "p1": "The player only ever fetches the chunk of the movie that it currently needs. That is why a large video starts immediately, and if you jump to the end, it loads the end instead of everything before it. This also applies to audio.",
       "p2": "To show a private video to a specific person, share the page it is on with their account (read access is enough, as is “Only this page”). They will then see it under “Shared with me” and play it using their own login. Anyone who has not had the page shared with them cannot access the video, not even via its URL.",
-      "p3": "Every chunk the player fetches is checked anew. If you revoke the share, the video stops for that person at the next chunk, not only when they close the page."
+      "p3": "Every chunk the player fetches is checked anew. If you revoke the share, the video stops for that person at the next chunk, not only when they close the page.",
+      "p4": "Downloading happens directly from storage: clicking on a file or on “Download” receives, after permission checks, an address valid for five minutes, and the file is delivered from there instead of passing through the eXocortex server. A download that starts within this window will run to completion. Agents retrieve the same address using exo_attachment_download_url, for instance to resume downloading a large video."
     }
   },
   "grosse-dateien-hochladen": {

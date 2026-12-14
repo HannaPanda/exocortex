@@ -255,6 +255,11 @@ const SURFACE_EXEMPT = [
       "Hands out an address a script fetches one file from (issue #204). The built-in AI has no disk and no shell, so the address could not be used by anything on that surface. What it can do with a file, it does through tools: a picture through `exo_attachment_read_image`, a document's text through `exo_attachment_read_text`.",
   },
   {
+    tool: 'exo_attachment_download_url',
+    reason:
+      "A signed storage address a script or player fetches a file from (issue #272, ADR-126). The built-in AI has no disk and no HTTP client, and an address in its answer would be kept in the conversation with its signature. A person saves a file through the page's own link, which redirects to the same kind of address.",
+  },
+  {
     tool: 'exo_chat_ask',
     reason:
       "The compact form of `exo_attention_request` for the chat a run of the built-in AI belongs to (issue #275, ADR-103): same route, same row, but always offered, because a run decides by itself that it has to ask. An external session has no chat of ours to show the choice in or to pause, and asks the same thing through `exo_attention_request`, which lands in the person's inbox.",

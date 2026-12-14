@@ -208,10 +208,15 @@ bucket, named by the `S3_*` variables and reached only through `ObjectStorage`
 development uses the MinIO from `docker-compose.yml`, the deployment has used an
 external bucket at Hetzner Object Storage since issue #272 (the endpoint and the
 keys live in `.env` and nowhere else). Keys are always built by the server
-(`buildAttachmentKey`), and every download goes through the API, so a bucket is
-never public and its address never reaches a page. The presigned `downloadUrl`
-an upload answers with is the one exception a client sees, valid for five
-minutes.
+(`buildAttachmentKey`), and every download starts at the API, so a bucket is
+never public and its address never reaches a page. A client sees a presigned
+storage address in three places, each valid for five minutes and each issued
+only after the reader's access was checked: the `downloadUrl` an upload
+answers with, the redirect of `GET /api/attachments/:id/download?direct=1`
+that the browser's save links follow, and `GET
+/api/attachments/:id/download-url` (`exo_attachment_download_url`). Those
+addresses carry the file's checked type, its name as an attachment and
+`Cache-Control: private, no-store`, and are never logged (ADR-126).
 
 A download answers one byte range (ADR-126): `Range` is read by
 `resolveByteRange`, only those bytes are asked of the storage

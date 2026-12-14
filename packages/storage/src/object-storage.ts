@@ -53,6 +53,14 @@ export interface DownloadUrlInput {
   /** Seconds the URL stays valid. */
   expiresInSeconds?: number;
   filename?: string;
+  /**
+   * The type the storage answers with, overriding what was stored with the
+   * object: the application's record of a file's type is the one it read from
+   * the file's bytes (issue #272).
+   */
+  contentType?: string;
+  /** `Cache-Control` of the storage's answer, so no shared cache keeps it. */
+  cacheControl?: string;
 }
 
 export interface ObjectHead {

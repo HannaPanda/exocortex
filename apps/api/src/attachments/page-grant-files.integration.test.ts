@@ -16,6 +16,7 @@ import { type RealtimeService } from '../realtime/realtime.service';
 
 import { AttachmentsService } from './attachments.service';
 import { CellFilesService } from './cell-files.service';
+import { DirectDownloadsService } from './direct-downloads.service';
 import { UploadTicketsService } from './upload-tickets.service';
 
 /**
@@ -37,6 +38,7 @@ let queues: QueueRegistry;
 let attachments: AttachmentsService;
 let documents: DocumentsService;
 let tickets: UploadTicketsService;
+let directDownloads: DirectDownloadsService;
 
 let workspaceId: string;
 let ownerId: string;
@@ -46,11 +48,16 @@ let sharedPageId: string;
 let childPageId: string;
 let otherPageId: string;
 
+/** What each signed address was asked for, so a test can see its type and caching. */
+const signed: Record<string, unknown>[] = [];
 const storage = {
   putObject: async () => undefined,
   deleteObject: async () => undefined,
   getObject: async () => undefined,
-  createDownloadUrl: async () => 'https://storage.test/object',
+  createDownloadUrl: async (input: Record<string, unknown>) => {
+    signed.push(input);
+    return 'https://storage.test/object';
+  },
 } as unknown as ObjectStorage;
 const realtime = {
   emit: async () => undefined,
@@ -97,6 +104,7 @@ beforeAll(async () => {
     new DocumentTrashService(prisma, queues, logger, storage, access, outbox, realtime),
     new DocumentMoveService(prisma, queues, logger, access, outbox, realtime),
   );
+  directDownloads = new DirectDownloadsService(storage, logger, access);
   tickets = new UploadTicketsService(prisma, env, logger, access, attachments, cellFiles);
 
   const suffix = Date.now().toString(36);
@@ -283,5 +291,47 @@ describe('a reading grant on the page alone', () => {
     await expect(
       attachments.delete({ attachmentId, userId: readerId, correlationId }),
     ).rejects.toBeInstanceOf(AuthorizationError);
+  });
+});
+
+// Last, because it withdraws the reading grant the block above relies on.
+describe('a file handed on through its page (issue #272, ADR-126)', () => {
+  it('gets a short-lived direct address while the grant stands, and none after', async () => {
+    const attachmentId = await fileOf(sharedPageId, 'video/webm');
+    signed.length = 0;
+    const address = await directDownloads.create({
+      attachmentId,
+      userId: readerId,
+      variant: 'original',
+    });
+    expect(address).toMatchObject({ attachmentId, mimeType: 'video/webm', byteSize: 128 });
+    const lifetime = Date.parse(address.expiresAt) - Date.now();
+    expect(lifetime).toBeGreaterThan(0);
+    expect(lifetime).toBeLessThanOrEqual(300_000);
+    expect(signed).toEqual([
+      expect.objectContaining({
+        contentType: 'video/webm',
+        cacheControl: 'private, no-store',
+        expiresInSeconds: 300,
+      }),
+    ]);
+
+    // A page the grant does not cover answers like a file that does not exist.
+    const elsewhere = await fileOf(otherPageId, 'video/webm');
+    await expect(
+      directDownloads.create({ attachmentId: elsewhere, userId: readerId, variant: 'original' }),
+    ).rejects.toMatchObject({ code: 'attachment_access_denied' });
+
+    await prisma.documentShare.deleteMany({
+      where: { documentId: sharedPageId, granteeId: readerId },
+    });
+    signed.length = 0;
+    await expect(
+      directDownloads.create({ attachmentId, userId: readerId, variant: 'original' }),
+    ).rejects.toMatchObject({ code: 'attachment_access_denied' });
+    await expect(
+      attachments.openDownload(attachmentId, readerId, 'original', { range: 'bytes=0-9' }),
+    ).rejects.toMatchObject({ code: 'attachment_access_denied' });
+    expect(signed).toHaveLength(0);
   });
 });

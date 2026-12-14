@@ -237,6 +237,7 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
     since: '2026-12-14',
     references: ['#272', 'ADR-126'],
     ui: {},
+    tools: ['exo_attachment_download_url'],
   }),
   defineFeature({
     id: 'notion-import',

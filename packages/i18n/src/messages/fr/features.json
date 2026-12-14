@@ -978,12 +978,13 @@
   },
   "videos-abspielen-und-weitergeben": {
     "title": "Lire des vidéos, naviguer dedans et les partager de manière ciblée",
-    "summary": "Une vidéo sur une page démarre instantanément et permet de naviguer à n’importe quel endroit, même si elle pèse plusieurs gigaoctets. Tu peux la transmettre à des personnes précises en partageant la page avec elles ; elle ne devient pas publique pour autant.",
+    "summary": "Une vidéo sur une page démarre instantanément et tu peux avancer à n’importe quel moment, même si elle fait plusieurs gigaoctets. Tu peux la transmettre à des personnes spécifiques en partageant la page avec elles ; elle ne devient pas publique pour autant. Le téléchargement s’effectue directement depuis le stockage.",
     "where": "Glisser une vidéo sur une page ou l’insérer via le menu / ; partager via Partager en haut de la page.",
     "details": {
       "p1": "Le lecteur ne récupère que le segment du film dont il a besoin à ce moment-là. C’est pourquoi une vidéo volumineuse démarre immédiatement, et si tu sautes à la fin, il charge la fin au lieu de tout ce qui précède. Cela vaut aussi pour l’audio.",
       "p2": "Pour montrer une vidéo privée à une personne en particulier, partage la page sur laquelle elle se trouve avec son compte (la lecture seule suffit, « Seulement cette page » aussi). La personne la voit alors sous « Partagé avec moi » et la lit avec sa propre connexion. Quiconque n’a pas reçu le partage de la page ne peut pas accéder à la vidéo, même avec son adresse.",
-      "p3": "Chaque segment récupéré par le lecteur fait l’objet d’une nouvelle vérification. Si tu retires le partage, la vidéo s’arrête pour cette personne au segment suivant, sans attendre qu’elle ferme la page."
+      "p3": "Chaque segment récupéré par le lecteur fait l’objet d’une nouvelle vérification. Si tu retires le partage, la vidéo s’arrête pour cette personne au segment suivant, sans attendre qu’elle ferme la page.",
+      "p4": "Le téléchargement se fait directement depuis le stockage : un clic sur un fichier ou sur « Télécharger » obtient, après vérification des droits, une adresse valable cinq minutes, et le fichier provient de là plutôt que de transiter par le serveur d’eXocortex. Un téléchargement commencé pendant ce laps de temps va jusqu’à son terme. Les agents obtiennent cette même adresse avec exo_attachment_download_url, par exemple pour reprendre le téléchargement d’une vidéo volumineuse."
     }
   },
   "grosse-dateien-hochladen": {

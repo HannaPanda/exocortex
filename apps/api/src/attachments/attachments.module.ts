@@ -7,6 +7,7 @@ import { AttachmentsController } from './attachments.controller';
 import { AttachmentsService } from './attachments.service';
 import { CellFileCopyService } from './cell-file-copy.service';
 import { CellFilesService } from './cell-files.service';
+import { DirectDownloadsService } from './direct-downloads.service';
 import { DownloadTicketsController } from './download-tickets.controller';
 import { DownloadTicketsService } from './download-tickets.service';
 import { ImageEditService } from './image-edit.service';
@@ -32,6 +33,7 @@ import { UploadTicketsService } from './upload-tickets.service';
     UploadTicketsService,
     DownloadTicketsService,
     LargeUploadsService,
+    DirectDownloadsService,
     OutboxService,
   ],
   // The copy is for the services that copy a row: templates and duplicating

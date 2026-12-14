@@ -197,10 +197,24 @@ function renderMediaBody(
   }
 }
 
+const ATTACHMENT_DOWNLOAD_SRC = /^\/api\/attachments\/[A-Za-z0-9_-]+\/download$/;
+
+/**
+ * Where "save this file" goes (issue #272, ADR-126). An attachment of this
+ * installation is saved through `?direct=1`, which the API answers, after
+ * checking the reader's access, with a redirect to a short-lived signed
+ * storage address: a file of several GB then comes from the storage, not
+ * through the API. Any other address is left as it is. Playing and the PDF
+ * viewer keep the plain address, which answers byte ranges itself.
+ */
+export function mediaSaveHref(src: string): string {
+  return ATTACHMENT_DOWNLOAD_SRC.test(src) ? `${src}?direct=1` : src;
+}
+
 /** Header link, used for both PDF actions. */
 function buildPdfAction(src: string, text: string, download: boolean): HTMLAnchorElement {
   const anchor = window.document.createElement('a');
-  anchor.href = src;
+  anchor.href = download ? mediaSaveHref(src) : src;
   anchor.rel = 'noopener noreferrer';
   anchor.textContent = text;
   if (download) anchor.download = '';
@@ -270,7 +284,7 @@ function buildMediaElement(
   if (kind.name === 'pdf') return buildPdfElement(src, label, words);
 
   const anchor = window.document.createElement('a');
-  anchor.href = src;
+  anchor.href = mediaSaveHref(src);
   anchor.rel = 'noopener noreferrer';
   anchor.download = '';
   anchor.textContent = label;

@@ -195,12 +195,16 @@ export class S3ObjectStorage implements ObjectStorage {
 
   async createDownloadUrl(input: DownloadUrlInput): Promise<string> {
     try {
+      // The presigning client, so no checksum mode is signed into an address
+      // that a browser or `curl` will request without it.
       return await getSignedUrl(
-        this.client,
+        this.presignClient,
         new GetObjectCommand({
           Bucket: this.bucket,
           Key: input.key,
           ResponseContentDisposition: contentDisposition(input.filename),
+          ResponseContentType: input.contentType,
+          ResponseCacheControl: input.cacheControl,
         }),
         { expiresIn: input.expiresInSeconds ?? this.defaultExpiry },
       );

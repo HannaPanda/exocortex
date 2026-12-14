@@ -12,7 +12,6 @@ import {
   attachmentTextReadResponseSchema,
   attachmentTextResponseSchema,
   attachmentTrustNote,
-  createDownloadTicketResponseSchema,
   createUploadTicketRequestSchema,
   createUploadTicketResponseSchema,
   type DocumentTextMetadata,
@@ -32,6 +31,7 @@ import {
 } from '../format.js';
 import { type AnyToolDefinition, defineTool } from '../tool.js';
 
+import { attachmentDownloadTicketTool, attachmentDownloadUrlTool } from './attachment-downloads.js';
 import { attachmentEditImageTool } from './attachment-edit.js';
 import { describeCorrection } from './attachment-text-notes.js';
 import { attachmentEmbedUrlsTool } from './web-images.js';
@@ -704,54 +704,6 @@ export const attachmentReadImageTool: AnyToolDefinition = defineTool({
   },
 });
 
-/**
- * Download tickets (issue #204): the way out for a file that should land on
- * the agent's disk rather than in its context -- a PDF to run a tool over, an
- * archive, the full-size original of a picture.
- *
- * MCP only, for the reason the upload ticket is: the built-in AI has no disk
- * and no shell, so an address it could never fetch is not an offer.
- */
-export const attachmentDownloadTicketTool: AnyToolDefinition = defineTool({
-  name: 'exo_attachment_download_ticket',
-  description:
-    'Der Weg, eine Datei aus eXocortex auf deine Platte zu holen, ohne dass ihre Bytes durch ' +
-    'dein Modell gehen: gibt eine einmalige Download-Adresse zurück, zehn Minuten gültig, die ' +
-    'dein Skript oder deine Shell abruft, zum Beispiel mit curl -sS -o datei.pdf <downloadUrl>. ' +
-    'Für jede Art Anhang (PDF, ZIP, SVG, Office, Medien, das Original eines Bilds). Ein Bild ' +
-    'ansehen geht direkter mit exo_attachment_read_image. Die Adresse ist ein Geheimnis für genau ' +
-    'einen Abruf: nicht in Seiten, Commits oder Nachrichten schreiben, und nie als Bildadresse ' +
-    'in eine Seite einbetten (dafür gilt /api/attachments/<id>/download).',
-  inputSchema: z.object({ attachmentId: idSchema }),
-  surfaces: ['mcp'],
-  domain: 'attachments',
-  mutating: false,
-  async execute(client, input) {
-    const result = await client.request({
-      method: 'POST',
-      path: `/api/attachments/${input.attachmentId}/download-tickets`,
-      responseSchema: createDownloadTicketResponseSchema,
-    });
-    const { ticket } = result;
-    const text =
-      `Download-Ticket für ${ticket.filename} (${ticket.mimeType}, ${ticket.byteSize} Bytes), ` +
-      `gültig bis ${ticket.expiresAt}, für genau einen Abruf.\n` +
-      `curl -sS -o '${shellSafeFilename(ticket.filename)}' '${result.downloadUrl}'\n` +
-      'Die Adresse ist ein Geheimnis: nirgends hinschreiben. Ein zweiter Abruf braucht ein neues Ticket.';
-    return { text, data: result };
-  },
-});
-
-/**
- * A filename for the `-o` of the curl line: a person named the file, so a
- * quote or a slash in it must not break out of the quoted argument or write
- * somewhere else. Only the name changes, never the download.
- */
-function shellSafeFilename(filename: string): string {
-  const safe = filename.replace(/[^A-Za-z0-9._ -]/g, '_').replace(/^[.-]+/, '');
-  return safe.length === 0 ? 'download' : safe;
-}
-
 export const ATTACHMENT_TOOLS: readonly AnyToolDefinition[] = [
   attachmentUploadTool,
   attachmentUploadUrlTool,
@@ -762,6 +714,7 @@ export const ATTACHMENT_TOOLS: readonly AnyToolDefinition[] = [
   attachmentReadImageTool,
   attachmentEditImageTool,
   attachmentDownloadTicketTool,
+  attachmentDownloadUrlTool,
   attachmentReextractTextTool,
   attachmentCorrectTextTool,
 ];

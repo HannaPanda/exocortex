@@ -171,6 +171,10 @@ they watch it under `/geteilt/<id>` with their own session. The player asks
 for byte ranges, and each range request runs `findAttachmentContext` again,
 so withdrawing the grant stops the film at its next request. There is no
 separate grant for a file, and none is needed.
+Saving the file goes through a storage address signed for five minutes
+(`?direct=1`, `download-url`), issued only after the same check: a
+withdrawn grant gets no new address, and one issued before it is bounded by
+those five minutes.
 
 ## Adding a kind of grant
 

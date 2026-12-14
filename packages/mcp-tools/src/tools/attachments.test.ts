@@ -4,10 +4,10 @@ import { type ExocortexApiClient } from '../client.js';
 import { toMcpResult } from '../protocol.js';
 import { ToolInputValidationError } from '../tool.js';
 
+import { attachmentDownloadTicketTool, attachmentDownloadUrlTool } from './attachment-downloads.js';
 import { attachmentEditImageTool } from './attachment-edit.js';
 import {
   attachmentCorrectTextTool,
-  attachmentDownloadTicketTool,
   attachmentReadImageTool,
   attachmentReadTextTool,
   attachmentReextractTextTool,
@@ -649,6 +649,34 @@ describe('exo_attachment_download_ticket (issue #204)', () => {
     );
     expect(attachmentDownloadTicketTool.mutating).toBe(false);
     expect(attachmentDownloadTicketTool.surfaces).toEqual(['mcp']);
+  });
+});
+
+describe('exo_attachment_download_url (issue #272, ADR-126)', () => {
+  it('reads the signed address and writes a resumable curl line', async () => {
+    const { client, calls } = createFakeClient({
+      attachmentId: 'attach0001',
+      filename: "film'; rm.webm",
+      mimeType: 'video/webm',
+      byteSize: 4_000_000_000,
+      url: 'https://storage.test/bucket/key?X-Amz-Signature=abc',
+      expiresAt: '2026-12-14T12:05:00.000Z',
+    });
+    const result = await attachmentDownloadUrlTool.run(client, { attachmentId: 'attach0001' });
+
+    expect(calls).toEqual([
+      {
+        method: 'GET',
+        path: '/api/attachments/attach0001/download-url',
+        query: undefined,
+        body: undefined,
+      },
+    ]);
+    expect(result.text).toContain(
+      "curl -sS -C - -o 'film__ rm.webm' 'https://storage.test/bucket/key?X-Amz-Signature=abc'",
+    );
+    expect(attachmentDownloadUrlTool.mutating).toBe(false);
+    expect(attachmentDownloadUrlTool.surfaces).toEqual(['mcp']);
   });
 });
 

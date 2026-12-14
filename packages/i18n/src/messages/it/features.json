@@ -978,12 +978,13 @@
   },
   "videos-abspielen-und-weitergeben": {
     "title": "Riprodurre video, scorrere e condividere in modo mirato",
-    "summary": "Un video su una pagina si avvia all’istante e può essere fatto scorrere in qualsiasi punto, anche se pesa diversi gigabyte. Puoi condividerlo con persone specifiche condividendo la pagina con loro; non diventerà pubblico.",
+    "summary": "Un video su una pagina si avvia all’istante e può essere fatto scorrere in qualsiasi punto, anche se è di diversi gigabyte. Puoi condividerlo con persone specifiche condividendo la pagina con loro; questo non lo rende pubblico. Il download avviene direttamente dallo spazio di archiviazione.",
     "where": "Trascina il video su una pagina o inseriscilo tramite il menu /; condividilo tramite Condividi in alto nella pagina.",
     "details": {
       "p1": "Il lettore recupera solo il segmento del filmato di cui ha bisogno al momento. Per questo motivo un video di grandi dimensioni inizia subito, e se salti alla fine, carica la parte finale anziché tutto ciò che precede. Questo vale anche per l’audio.",
       "p2": "Per mostrare un video privato a una persona specifica, condividi la pagina in cui si trova con il suo account (la sola lettura è sufficiente, così come «Solo questa pagina»). La persona lo vedrà sotto «Condivisi con me» e potrà riprodurlo con il proprio accesso. Chi non ha ricevuto la condivisione della pagina non potrà accedere al video, nemmeno tramite il suo indirizzo diretto.",
-      "p3": "Ogni frammento recuperato dal lettore viene verificato nuovamente. Se revochi la condivisione, il video si interromperà per l’altra persona al frammento successivo, senza attendere che chiuda la pagina."
+      "p3": "Ogni frammento recuperato dal lettore viene verificato nuovamente. Se revochi la condivisione, il video si interromperà per l’altra persona al frammento successivo, senza attendere che chiuda la pagina.",
+      "p4": "Il download avviene direttamente dallo spazio di archiviazione: un clic su un file o su „Scarica“ ottiene, dopo la verifica dei permessi, un indirizzo valido per cinque minuti, e il file arriva da lì invece di passare attraverso il server di eXocortex. Un download avviato entro questo periodo viene completato. Gli agenti ottengono lo stesso indirizzo con exo_attachment_download_url, ad esempio per scaricare un video di grandi dimensioni in modo ripristinabile."
     }
   },
   "grosse-dateien-hochladen": {
