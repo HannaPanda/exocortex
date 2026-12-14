@@ -1,5 +1,5 @@
 import { type NodeViewRenderer } from '@tiptap/core';
-import { type ReactNodeViewProps,ReactNodeViewRenderer } from '@tiptap/react';
+import { type ReactNodeViewProps, ReactNodeViewRenderer } from '@tiptap/react';
 import { type ComponentType } from 'react';
 
 /**
