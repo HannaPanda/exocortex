@@ -699,6 +699,23 @@ installation, which a plain click follows in the same tab (issue #381), and
 `[[Titel]]` stays inert text. No title is ever looked
 up in the answer's text.
 
+### The answer's language (issue #215)
+
+The system prompt, the rule pages and most tool results are German, and
+without a word on it the default model answered a Japanese question in
+German. The section `reply_language` (`formatReplyLanguageSection` in
+`apps/worker/src/answer-rules.ts`) says: answer in the language of the
+person's latest message, follow a switch, and let an explicit request ("answer
+in English") hold until the person says otherwise. The interface language
+(`User.locale`, resolved as ADR-062 does, German without one) is only the
+last fallback, for a conversation whose messages carry no language at all, a
+bare link or a picture: a question asked in French is a clearer signal than a
+setting chosen months ago. It is the last section before the closing line,
+because the end of the prompt is where an instruction weighs most, and it is
+about the chat answer only: what a run writes into a page follows the task
+and the page. The compaction summary keeps the conversation's language for
+the same reason; the chat title and the search's short answer already did.
+
 ## Tool calling
 
 Conversation-backed runs (never the legacy `messages`-only path) can call the
@@ -1109,8 +1126,8 @@ eligible provider would take (ADR-032), not the model's own window:
 2. Compare against `ai.compactionThresholdPercent` of the model's context
    window, minus `ai.maxOutputTokens` reserved for the answer.
 3. Past the threshold, everything except the most recent
-   `ai.compactionKeepRecentMessages` is summarized by the provider (German,
-   bullet points, max 400 words) into one new `isSummary: true` message, and
+   `ai.compactionKeepRecentMessages` is summarized by the provider (in the
+   language the person writes in, bullet points, max 400 words; issue #215) into one new `isSummary: true` message, and
    the summarized originals are superseded (not deleted).
 
 Fewer than two messages left to summarize means the recent tail alone already

@@ -7,10 +7,16 @@ import { type RedisEventBus } from '@exocortex/queue';
 /** What a summary is assumed to cost once it is in the context: the summariser's own output cap. */
 const SUMMARY_TOKEN_ALLOWANCE = 1_500;
 
+/**
+ * The summary replaces the conversation in every later prompt, so it keeps the
+ * conversation's language: a German summary of a Japanese chat would pull the
+ * next answers into German as well (issue #215).
+ */
 const SUMMARY_PROMPT =
   'Fasse den folgenden Gesprächsverlauf so zusammen, dass die Unterhaltung ohne den Originaltext ' +
   'fortgesetzt werden kann. Behalte Entscheidungen, Fakten, Namen, IDs, offene Aufgaben und den Ton ' +
-  'bei. Antworte auf Deutsch, in Stichpunkten, maximal 400 Wörter.';
+  'bei. Schreib in der Sprache, in der die Person das Gespräch führt, in Stichpunkten, ' +
+  'maximal 400 Wörter.';
 
 export interface CompactIfNeededInput {
   prisma: PrismaClient;
