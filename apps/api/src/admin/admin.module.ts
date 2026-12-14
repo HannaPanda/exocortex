@@ -12,6 +12,7 @@ import { OpsNoticesService } from './ops-notices.service';
 import { StorageUsageService } from './storage-usage.service';
 import { ToolRoutingController } from './tool-routing.controller';
 import { ToolRoutingService } from './tool-routing.service';
+import { ToolUsageReportService } from './tool-usage-report.service';
 
 @Module({
   imports: [AiModule, RealtimeModule],
@@ -23,6 +24,7 @@ import { ToolRoutingService } from './tool-routing.service';
     OpsNoticesService,
     StorageUsageService,
     ToolRoutingService,
+    ToolUsageReportService,
   ],
 })
 export class AdminModule {}

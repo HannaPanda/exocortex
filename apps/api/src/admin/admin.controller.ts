@@ -25,6 +25,10 @@ import {
   settingsResponseSchema,
   type StorageUsageResponse,
   storageUsageResponseSchema,
+  type ToolUsageQuery,
+  toolUsageQuerySchema,
+  type ToolUsageResponse,
+  toolUsageResponseSchema,
   type UpdateSettingsRequest,
   updateSettingsRequestSchema,
   type UpdateStorageLimitRequest,
@@ -44,6 +48,7 @@ import { AdminService } from './admin.service';
 import { AiUsageService } from './ai-usage.service';
 import { OpsNoticesService } from './ops-notices.service';
 import { StorageUsageService } from './storage-usage.service';
+import { ToolUsageReportService } from './tool-usage-report.service';
 
 /**
  * Deployment-wide administration. `@AdminOnly()` on the class so no future
@@ -59,6 +64,7 @@ export class AdminController {
     private readonly aiUsage: AiUsageService,
     private readonly opsNotices: OpsNoticesService,
     private readonly storageUsage: StorageUsageService,
+    private readonly toolUsage: ToolUsageReportService,
   ) {}
 
   /**
@@ -74,6 +80,21 @@ export class AdminController {
     @Headers() headers: ReaderLocaleHeaders,
   ): Promise<OpsNoticeListResponse> {
     return this.opsNotices.list(session.userId, query, headers);
+  }
+
+  /**
+   * How often each tool was called, per surface and outcome (issue #402,
+   * ADR-125). `unused=true` lists the catalogue tools nobody called instead.
+   */
+  @Get('tool-usage')
+  @ApiQuery({ name: 'days', required: false, type: Number })
+  @ApiQuery({ name: 'surface', required: false, enum: ['ai', 'mcp-http', 'mcp-stdio'] })
+  @ApiQuery({ name: 'unused', required: false, enum: ['true', 'false'] })
+  @ApiOkResponse({ schema: openApiResponseSchema(toolUsageResponseSchema) })
+  async toolUsageReport(
+    @Query(zodPipe(toolUsageQuerySchema)) query: ToolUsageQuery,
+  ): Promise<ToolUsageResponse> {
+    return this.toolUsage.overview(query);
   }
 
   @Get('overview')

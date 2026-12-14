@@ -50,6 +50,7 @@ import { SHARE_TOOLS } from './tools/shares.js';
 import { STORAGE_USAGE_TOOLS } from './tools/storage-usage.js';
 import { TEMPLATE_TOOLS } from './tools/templates.js';
 import { TOOL_ROUTING_TOOLS } from './tools/tool-routing.js';
+import { TOOL_USAGE_REPORT_TOOLS } from './tools/tool-usage-report.js';
 import { createToolboxTool } from './tools/toolbox.js';
 import { TRANSCLUSION_TOOLS } from './tools/transclusion.js';
 import { WEB_TOOLS } from './tools/web.js';
@@ -116,6 +117,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...TOOL_ROUTING_TOOLS,
   ...OPS_NOTICE_TOOLS,
   ...STORAGE_USAGE_TOOLS,
+  ...TOOL_USAGE_REPORT_TOOLS,
   ...AGENT_SESSION_TOOLS,
   ...AUTOMATION_TOOLS,
   ...PUSH_TOOLS,
