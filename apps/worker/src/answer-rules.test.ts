@@ -40,7 +40,7 @@ describe('formatReplyLanguageSection', () => {
   it('names the language of a Japanese question about German pages', () => {
     const section = formatReplyLanguageSection(
       'de',
-      '「Exocortex selbst hosten」と「Betriebsnotizen」のページには何が書いてありますか？',
+      '「Umzug」と「Kartons」のページには何が書いてありますか？',
     );
 
     expect(section).toContain(
