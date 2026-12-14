@@ -44,7 +44,9 @@ Stream events are typed: `start`, `delta`, `usage`, `done`, `error`.
   a model by a setting (memory capture and consolidation, overview pages,
   automations, the API's checkpoint summary) get a provider wrapped in
   `routeByModel`, which asks the registry row per request, so pointing
-  `ai.defaultModelSlug` at a preset's model reaches them too.
+  `ai.defaultModelSlug` at a preset's model reaches them too. Two months of
+  real use on Cline (runs, speed, refusals, fallbacks and the OpenRouter
+  equivalent) are evaluated in `docs/spikes/cline-pass-136.md`.
 
 ## Embeddings
 
