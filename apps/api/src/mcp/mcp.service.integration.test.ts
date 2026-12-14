@@ -14,6 +14,7 @@ import { createLogger, type Logger } from '@exocortex/logger';
 
 import { OutboxService } from '../common/outbox.service';
 import { SettingsService } from '../platform/settings.service';
+import { ToolUsageService } from '../tool-usage/tool-usage.service';
 
 import { McpService } from './mcp.service';
 import { McpStreamsService } from './mcp-streams.service';
@@ -137,6 +138,9 @@ beforeAll(async () => {
     logger,
     new SettingsService(prisma, logger, new OutboxService(prisma, logger)),
     streams,
+    // Never started: no tool here is called through the handler, so nothing
+    // is counted and no timer has to be stopped.
+    new ToolUsageService(prisma, logger),
   );
 
   const suffix = Date.now().toString(36);

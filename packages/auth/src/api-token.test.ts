@@ -120,6 +120,13 @@ describe('requiredScopeForRequest', () => {
     expect(requiredScopeForRequest('POST', '/api/workflows/w1/activation')).toBe('admin');
   });
 
+  it('lets every token report the tool calls it made, and nothing beside it (issue #402)', () => {
+    expect(requiredScopeForRequest('POST', '/api/tool-usage')).toBe('read');
+    expect(requiredScopeForRequest('POST', '/api/tool-usage/extra')).toBe('write');
+    expect(requiredScopeForRequest('DELETE', '/api/tool-usage')).toBe('write');
+    expect(requiredScopeForRequest('GET', '/api/admin/tool-usage')).toBe('admin');
+  });
+
   it('does not confuse a lookalike path with the admin API', () => {
     expect(requiredScopeForRequest('GET', '/api/me')).toBe('read');
     expect(requiredScopeForRequest('POST', '/api/documents/admin-notes')).toBe('write');

@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 
+import { type ToolUsageCall } from '@exocortex/contracts';
+
 import { announceAgentSession, clientLabelFrom } from './agent-session.js';
 import { describeApiError, type ExocortexApiClient, ExocortexApiError } from './client.js';
 import { type WriteConfirmationGate } from './confirm.js';
@@ -8,6 +10,7 @@ import { getMcpPrompt, listMcpPrompts } from './prompts.js';
 import { listMcpResources, listMcpResourceTemplates, readMcpResource } from './resources.js';
 import { MAX_RESOURCE_SUBSCRIPTIONS, type ResourceSubscriptions } from './subscriptions.js';
 import { type AnyToolDefinition, ToolInputValidationError, type ToolResult } from './tool.js';
+import { toolCallOutcome } from './tool-usage.js';
 import { createToolDiscoveryTools } from './tools/tool-discovery.js';
 
 /**
@@ -177,6 +180,15 @@ export interface McpRequestHandlerOptions {
    * new one arrives only with a new process, which lists afresh anyway.
    */
   toolsListChanged?: boolean;
+  /**
+   * Told about every tool call this connection ran, with its outcome (issue
+   * #402, ADR-125): the tool, `ok`/`error`/`refused`, and for a call a
+   * dispatcher ran the dispatcher's name in `via`, beside the dispatcher's own
+   * call. A call held at the confirmation gate did not run and is not told.
+   * Called synchronously and guarded: whatever it throws is logged, never
+   * returned, so counting cannot fail or slow the call it counts.
+   */
+  onToolCall?: (call: ToolUsageCall) => void;
   serverInfo?: { name: string; version: string };
   logger?: McpProtocolLogger;
 }
@@ -259,7 +271,7 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
             : { searchText: options.discovery.searchText }),
           // The same function a direct `tools/call` ends in, so an indirect
           // call is validated, gated and journalled exactly like one.
-          dispatch: callTool,
+          dispatch: (tool, rawInput, via) => callTool(tool, rawInput, via),
         });
   const listed: readonly AnyToolDefinition[] = [...tools, ...discovery.listed];
   // An alias is resolved like a listed tool and simply not announced.
@@ -284,7 +296,30 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
     client.setAgentSession?.({ externalId: options.agentSession.externalId });
   }
 
-  async function callTool(tool: AnyToolDefinition, rawInput: unknown): Promise<ToolResult> {
+  /** Hands a finished call to `onToolCall`, which may never fail it. */
+  function count(tool: AnyToolDefinition, outcome: ToolUsageCall['outcome'], via?: string): void {
+    if (options.onToolCall === undefined) return;
+    try {
+      options.onToolCall({ tool: tool.name, outcome, ...(via === undefined ? {} : { via }) });
+    } catch (error) {
+      logger?.warn('A tool call could not be counted', {
+        tool: tool.name,
+        reason: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+
+  /**
+   * Runs one call. `via` names the dispatcher that handed it on, if one did.
+   * Every call that ran is counted once (issue #402): a call held at the
+   * confirmation gate did not run and is not, and a defect that throws is
+   * counted as an error before it is rethrown.
+   */
+  async function callTool(
+    tool: AnyToolDefinition,
+    rawInput: unknown,
+    via?: string,
+  ): Promise<ToolResult> {
     const gated = tool.mutating && (confirm === 'all' || tool.irreversible);
     if (gated && gate !== undefined) {
       const target = tool.targetOf(rawInput);
@@ -306,6 +341,19 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
       }
     }
 
+    let result: ToolResult;
+    try {
+      result = await runTool(tool, rawInput);
+    } catch (error) {
+      count(tool, 'error', via);
+      throw error;
+    }
+    count(tool, toolCallOutcome(result), via);
+    return result;
+  }
+
+  /** The call itself, with the API's and the input's refusals turned into results. */
+  async function runTool(tool: AnyToolDefinition, rawInput: unknown): Promise<ToolResult> {
     try {
       return await tool.run(client, rawInput);
     } catch (error) {

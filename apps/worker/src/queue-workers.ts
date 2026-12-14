@@ -117,6 +117,7 @@ function startCoreWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger
     visionPreprocessorFor,
     modelRegistry,
     publishProgress,
+    toolUsage,
   } = runtime;
 
   const materialization = createTypedWorker({
@@ -210,6 +211,7 @@ function startCoreWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger
       queues,
       search: { hybrid: search, keyword: keywordSearch },
       appUrl: env.APP_URL,
+      toolUsage,
     }),
     onFailed: async (payload, job, error) => {
       if (payload === null) return;

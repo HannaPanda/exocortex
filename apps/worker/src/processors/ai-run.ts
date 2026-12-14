@@ -12,7 +12,12 @@ import {
   QUEUE_NAMES,
   type Settings,
 } from '@exocortex/contracts';
-import { type AiRun, type PrismaClient, type SearchAdapter } from '@exocortex/database';
+import {
+  type AiRun,
+  type PrismaClient,
+  type SearchAdapter,
+  type ToolUsageTally,
+} from '@exocortex/database';
 import { currentTraceIds, withSpan } from '@exocortex/logger';
 import { type JobContext, type QueueRegistry, type RedisEventBus } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
@@ -97,6 +102,8 @@ export interface AiRunDependencies {
   settings: (workspaceId?: string) => Promise<Settings>;
   /** `null` when `SERVICE_TOKEN_SECRET` is unset: the AI simply runs without tools. */
   toolRunnerFactory: ToolRunnerFactory | null;
+  /** Counts each tool call that ran (issue #402, ADR-125); absent in tests. */
+  toolUsage?: ToolUsageTally;
   /** The approved tools of a workspace's external MCP servers (issue #196); absent in tests. */
   externalTools?: ExternalToolLoader;
   /**
@@ -538,7 +545,7 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
     if (admitted === null) return;
     const { run, settings } = admitted;
     // What the run does, step by step, for the run inspector (issue #145).
-    const timeline = new RunTimeline(prisma, run.id, logger);
+    const timeline = new RunTimeline(prisma, run.id, logger, dependencies.toolUsage);
 
     // Whose key pays for this run, and therefore which provider makes the
     // call. Resolved before anything is asked of the provider, so the vision

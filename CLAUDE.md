@@ -1254,6 +1254,14 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   `exo_toolbox` with `domain: "external"`, answered by the loop, opens them.
   A task naming the server or a conversation that used one starts open;
   approval, access class and profile still decide every call.
+- ADR-125: a tool call is counted where it ran and kept as a number.
+  `tool_usage_day` holds day, tool, surface (`ai`, `mcp-http`,
+  `mcp-stdio`), outcome and dispatcher with a count, never an argument, an
+  answer or a person, for 400 days (`prune-tool-usage`). The shared
+  dispatcher reports each call through `onToolCall`; the API and the worker
+  add it to a tally in memory written every 15 s, and the stdio bin posts
+  `POST /api/tool-usage` per call, never awaited. Counting never slows or
+  fails a call.
   Full list: `docs/adr/`.
 
 ## How to extend the system

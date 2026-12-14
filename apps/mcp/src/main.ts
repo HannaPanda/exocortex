@@ -13,6 +13,7 @@ import { randomUUID } from 'node:crypto';
 
 import {
   createFetchApiClient,
+  createToolUsageReporter,
   ResourceSubscriptions,
   resourceUpdatedNotification,
   WriteConfirmationGate,
@@ -23,6 +24,9 @@ import { mcpEnvSchema } from './env.js';
 import { createDiagnosticsLogger } from './logger.js';
 import { createRequestHandler } from './server.js';
 import { createStdioServer, writeMessage } from './stdio.js';
+
+/** How long a closing stdio server waits for its last tool usage reports. */
+const STDIO_REPORT_GRACE_MS = 1_000;
 
 function main(): void {
   const parsedEnv = mcpEnvSchema.safeParse(process.env);
@@ -62,6 +66,14 @@ function main(): void {
   let feed: ChangeFeed | null = null;
   const subscriptions = new ResourceSubscriptions(() => feed?.ensureStarted());
 
+  // Every call is reported to the API's tool usage count (issue #402,
+  // ADR-125), on its own request and never awaited by the call: a report that
+  // fails is a line in the diagnostics log and nothing else.
+  const usage = createToolUsageReporter({
+    client,
+    onError: (reason) => logger.warn('A tool call could not be reported for counting', { reason }),
+  });
+
   const handler = createRequestHandler({
     client,
     gate,
@@ -69,6 +81,7 @@ function main(): void {
     logger,
     agentSessionId,
     subscriptions,
+    onToolCall: (call) => usage.record(call),
   });
   const server = createStdioServer(handler, {
     input: process.stdin,
@@ -78,7 +91,9 @@ function main(): void {
       // socket this process owns; leaving it open would keep a connection on
       // the deployment for a client that has already gone.
       feed?.stop();
-      process.exit(0);
+      // The last call's report may still be on its way; it gets a moment,
+      // never long enough for a client to notice the process lingering.
+      void usage.settle(STDIO_REPORT_GRACE_MS).then(() => process.exit(0));
     },
   });
 

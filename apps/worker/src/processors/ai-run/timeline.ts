@@ -1,6 +1,7 @@
 import { AI_RUN_EVENT_LIMIT, type AiRunEventData } from '@exocortex/contracts';
-import { type Prisma, type PrismaClient } from '@exocortex/database';
+import { type Prisma, type PrismaClient, type ToolUsageTally } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
+import { findTool } from '@exocortex/mcp-tools';
 
 /**
  * Writes a run's timeline while it happens (issue #145, ADR-073).
@@ -24,9 +25,16 @@ export class RunTimeline {
     private readonly prisma: PrismaClient,
     private readonly runId: string,
     private readonly logger: Logger,
+    /**
+     * The worker's tool usage count (issue #402, ADR-125). Told about every
+     * call that ran, before the timeline's own limit: a long run stops being
+     * recorded step by step, never stops being counted.
+     */
+    private readonly toolUsage?: ToolUsageTally,
   ) {}
 
   record(event: AiRunEventData, timing: { at?: Date; durationMs?: number } = {}): void {
+    if (event.kind === 'tool_call') this.countToolCall(event.data, timing.at);
     if (this.capped) return;
     if (this.sequence >= AI_RUN_EVENT_LIMIT) {
       this.capped = true;
@@ -72,6 +80,28 @@ export class RunTimeline {
     const event = describe(result);
     if (event !== null) this.record(event, { at, durationMs: performance.now() - started });
     return result;
+  }
+
+  /**
+   * A call that ran, counted as the built-in AI's. One that was skipped or
+   * never delivered reached no tool; an external server's tool and a name
+   * the model made up are not in the catalogue and not ours to count.
+   */
+  private countToolCall(
+    data: Extract<AiRunEventData, { kind: 'tool_call' }>['data'],
+    at: Date | undefined,
+  ): void {
+    if (this.toolUsage === undefined) return;
+    const outcome =
+      data.status === 'succeeded'
+        ? 'ok'
+        : data.status === 'failed'
+          ? 'error'
+          : data.status === 'refused'
+            ? 'refused'
+            : null;
+    if (outcome === null || findTool(data.toolName) === null) return;
+    this.toolUsage.record({ tool: data.toolName, surface: 'ai', outcome, ...(at ? { at } : {}) });
   }
 
   /** Waits until every recorded step is written (or has failed to be). */

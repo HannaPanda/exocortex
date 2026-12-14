@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { AI_RUN_EVENT_LIMIT, type AiRunEventData } from '@exocortex/contracts';
-import { type PrismaClient } from '@exocortex/database';
+import { type PrismaClient, type ToolUsageTally } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 
 import { RunTimeline } from './timeline';
@@ -88,5 +88,50 @@ describe('the run timeline (issue #145)', () => {
     );
     await timeline.flush();
     expect(kinds).toEqual(['compaction']);
+  });
+});
+
+describe('counting the built-in AI tool calls (issue #402)', () => {
+  function toolCall(toolName: string, status: string): AiRunEventData {
+    return {
+      kind: 'tool_call',
+      data: {
+        iteration: 1,
+        toolName,
+        status,
+        target: null,
+        resultChars: 0,
+        resultTruncated: false,
+        untrustedOrigin: null,
+        repeated: false,
+        pausedRun: false,
+        failureCode: null,
+      },
+    } as AiRunEventData;
+  }
+
+  it('counts every call that ran, past the timeline limit, and nothing else', () => {
+    const counted: unknown[] = [];
+    const tally = { record: (entry: unknown) => counted.push(entry) } as unknown as ToolUsageTally;
+    const timeline = new RunTimeline(
+      fakePrisma(async () => undefined),
+      'run-1',
+      logger,
+      tally,
+    );
+    for (let index = 0; index < AI_RUN_EVENT_LIMIT; index += 1) timeline.record(retry);
+    const at = new Date('2026-12-14T10:00:00.000Z');
+    timeline.record(toolCall('exo_page_read', 'succeeded'), { at });
+    timeline.record(toolCall('exo_page_write', 'refused'), { at });
+    timeline.record(toolCall('exo_search', 'failed'), { at });
+    timeline.record(toolCall('exo_search', 'skipped'), { at });
+    timeline.record(toolCall('exo_search', 'undelivered'), { at });
+    timeline.record(toolCall('mcp_health__health_markers', 'succeeded'), { at });
+    timeline.record(toolCall('default_api:exo_search', 'succeeded'), { at });
+    expect(counted).toEqual([
+      { tool: 'exo_page_read', surface: 'ai', outcome: 'ok', at },
+      { tool: 'exo_page_write', surface: 'ai', outcome: 'refused', at },
+      { tool: 'exo_search', surface: 'ai', outcome: 'error', at },
+    ]);
   });
 });

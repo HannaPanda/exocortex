@@ -134,6 +134,12 @@ why" at `/arbeitsbereich/:id/laeufe/:runId` (the short `/laeufe/:runId` sends th
 | `tool_call`                | `.../ai-run/execution.ts`                | tool, target, status, result size, foreign origin, repeat, pause, the source it read or the sources a change followed                                         |
 | `truncation_retry`         | `.../ai-run/execution.ts`                | an answer picked up again after the output cap                                                                                                                |
 
+A `tool_call` that ran is also counted for the deployment's tool usage
+(issue #402, ADR-125): `RunTimeline` hands the tool's name and outcome to the
+worker's `ToolUsageTally` before its own event limit, so a long run stops
+being recorded step by step but never stops being counted. The count holds
+day, tool, surface and outcome, not the run.
+
 The rule is the span rule: ids, sizes, names, durations and outcomes, never a
 prompt, a message, a tool result or a page's text. Human checkpoints,
 proposals, working states and resumes are not recorded a second time; the

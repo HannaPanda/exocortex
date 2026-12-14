@@ -44,6 +44,7 @@ import { SavedQueriesModule } from './saved-queries/saved-queries.module';
 import { SearchModule } from './search/search.module';
 import { SharesModule } from './shares/shares.module';
 import { TemplatesModule } from './templates/templates.module';
+import { ToolUsageModule } from './tool-usage/tool-usage.module';
 import { WorkItemsModule } from './work-items/work-items.module';
 import { WorkflowsModule } from './workflows/workflows.module';
 import { WorkspacesModule } from './workspaces/workspaces.module';
@@ -102,6 +103,7 @@ import { WorkspacesModule } from './workspaces/workspaces.module';
     KnowledgeMapModule,
     FeaturesModule,
     McpModule,
+    ToolUsageModule,
     AgentSessionsModule,
     AutomationsModule,
     ProjectsModule,

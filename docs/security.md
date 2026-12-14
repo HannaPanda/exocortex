@@ -281,6 +281,13 @@ Three cumulative scopes, stored in `ApiToken.scopes`:
   `scripts/check-mcp-catalog.mjs` holds the marks honest: every `POST` a
   reading tool calls carries one of the two, and no writing tool calls a
   route marked as a read.
+- **One path is a read by name: `POST /api/tool-usage`** (issue #402,
+  ADR-125). The stdio MCP bin reports each tool call it ran there, so the
+  calls of a read-only token are counted too. It adds to a number and stores
+  no content, only names a catalogue tool can have, and only an API token may
+  post to it. It is matched by its whole path in `requestClassFor`, so it
+  lowers nothing beside it, and it is no `@ReadsOnly()` route, because that
+  mark promises that not even a counter moves.
 - Token management needs `admin`, because managing tokens with a token is how a
   narrow credential widens itself into a broad one.
 - An empty scope list grants **nothing**. Tokens issued before scoping have an

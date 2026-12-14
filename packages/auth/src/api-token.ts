@@ -138,6 +138,13 @@ export function requestClassFor(
     return 'admin';
   }
   if (declared.readsOnly === true) return 'read';
+  // Counting a tool call the token has already made (issue #402, ADR-125):
+  // the stdio MCP bin reports each one here. It adds to a number and stores
+  // nothing a person reads as content, and a read-only token's calls are
+  // calls too, so refusing it would leave exactly those uncounted. It is no
+  // `@ReadsOnly()` route, which promises no counter at all, and it lowers
+  // nothing else: the path is matched whole.
+  if (verb === 'POST' && path === '/api/tool-usage') return 'read';
   // A workflow is a standing instruction too (issue #160, ADR-075): once
   // enabled it starts agents by itself. Checking a graph is a POST only
   // because the graph travels in the body; it stores nothing, so its route

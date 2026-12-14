@@ -24,6 +24,7 @@ import {
   PostgresSearchAdapter,
   type PrismaClient,
   type SearchAdapter,
+  ToolUsageTally,
 } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { createMailerFromEnv, type Mailer } from '@exocortex/mail';
@@ -114,6 +115,12 @@ export interface WorkerRuntime {
   ) => CalendarCredentials | null;
   /** Counts the operational events the admins are told about (issue #385, ADR-111). */
   ops: OpsRecorder;
+  /**
+   * Counts the built-in AI's tool calls (issue #402, ADR-125). Started here,
+   * written every few seconds, and stopped by `main.ts` before the database
+   * connection closes, so the last calls of a deploy are not lost.
+   */
+  toolUsage: ToolUsageTally;
   /**
    * How an encrypted notification reaches a device (issue #30, ADR-048).
    *
@@ -287,6 +294,15 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
    * pair is no pair, which `vapidKeysFromEnv` decides, and an absent one
    * leaves push off without stopping the boot.
    */
+  const toolUsage = new ToolUsageTally(prisma, {
+    onError: (error, droppedCalls) => {
+      logger.warn('Tool calls could not be counted', {
+        droppedCalls,
+        reason: error instanceof Error ? error.message : String(error),
+      });
+    },
+  });
+  toolUsage.start();
   const vapidKeys = vapidKeysFromEnv(env);
   const credentialKey = readCredentialKey(env, logger);
 
@@ -311,6 +327,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
       logger,
     }),
     ops,
+    toolUsage,
     pushSender: vapidKeys === null ? null : createPushSender({ keys: vapidKeys }),
     // One transport for the process, closed on shutdown by `main.ts`.
     mailer: createMailerFromEnv({

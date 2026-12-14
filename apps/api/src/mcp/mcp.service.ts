@@ -25,6 +25,7 @@ import { AppError } from '../common/app-error';
 import { API_ENV, LOGGER } from '../common/logger.provider';
 import { PRISMA } from '../platform/platform.module';
 import { SettingsService } from '../platform/settings.service';
+import { ToolUsageService } from '../tool-usage/tool-usage.service';
 
 import { McpStreamsService } from './mcp-streams.service';
 import { toolSearchWords } from './tool-search-words';
@@ -92,6 +93,7 @@ export class McpService {
     @Inject(LOGGER) private readonly logger: Logger,
     private readonly settings: SettingsService,
     private readonly streams: McpStreamsService,
+    private readonly usage: ToolUsageService,
   ) {}
 
   /**
@@ -284,6 +286,9 @@ export class McpService {
         ? 'all'
         : 'irreversible',
       principal: caller.session.userId,
+      // Every call this connection runs is counted (issue #402, ADR-125), in
+      // memory and without waiting: the tally is written every few seconds.
+      onToolCall: (call) => this.usage.record(call, 'mcp-http'),
       logger: this.logger,
     });
   }

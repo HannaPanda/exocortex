@@ -1,3 +1,4 @@
+import { type ToolUsageCall } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 import {
   createMcpRequestHandler,
@@ -33,6 +34,12 @@ export function createRequestHandler(options: {
    * client, so "this connection" and "this process" are the same thing.
    */
   subscriptions: ResourceSubscriptions;
+  /**
+   * Where each call is reported for the tool usage count (issue #402). The
+   * API cannot count a stdio call by itself: the REST requests a tool makes
+   * carry no tool name, and one call may make several of them.
+   */
+  onToolCall?: (call: ToolUsageCall) => void;
 }): (request: JsonRpcRequest) => Promise<JsonRpcResponse | null> {
   return createMcpRequestHandler({
     client: options.client,
@@ -53,5 +60,6 @@ export function createRequestHandler(options: {
     // old behaviour -- ask twice before every write -- sets it to true.
     confirm: options.env.EXOCORTEX_REQUIRE_WRITE_CONFIRMATION ? 'all' : 'irreversible',
     logger: options.logger,
+    ...(options.onToolCall === undefined ? {} : { onToolCall: options.onToolCall }),
   });
 }

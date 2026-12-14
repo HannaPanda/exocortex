@@ -976,12 +976,14 @@ from the built `@exocortex/mcp-tools`: the compact endpoint's `tools/list` as
 the handler serves it, meta-tools included (tools, bytes of the JSON, the
 largest entries), the full endpoint beside it, and the built-in AI's
 always-offered set and every domain in schema characters. `--usage` adds what
-happened over the last `--days` (30 by default): the built-in AI's tool calls
-and the domains `exo_toolbox` had to open because the first offer lacked them
-(`openedDomain` on the `tool_call` events), and the calls of the OAuth
-connector (ChatGPT) from the API journal's "MCP request" lines, dispatched
-tools by their `targetTool`. `--json` prints the same for a before/after
-comparison. Every stage of #401 was judged by it; a change that makes the
+happened over the last `--days` (30 by default): every call on the three
+surfaces from the tool count below (by tool and surface, the tools a
+dispatcher ran, the catalogue tools nobody called), and the domains
+`exo_toolbox` had to open because the first offer lacked them (`openedDomain`
+on the `tool_call` events). `--journal` adds the OAuth connector's (ChatGPT)
+calls from the API journal's "MCP request" lines, dispatched tools by their
+`targetTool`: the only record of HTTP calls from before the count began on
+2026-12-14. `--json` prints the same for a before/after comparison. Every stage of #401 was judged by it; a change that makes the
 toolbox or the tool search necessary more often than before is not rolled out.
 
 Before and after issue #401 (2026-12-14):
@@ -1002,6 +1004,48 @@ What the toolbox and the tool search are used for after the rollout is the
 `--usage` report over the following weeks; the 30 days before it had 109
 toolbox calls in 65 of 249 runs (databases 24, workflows and automations 15
 each, work items 14) and 15 tool searches by ChatGPT.
+
+## Counting tool calls
+
+Issue #402, ADR-125. Every tool call that ran is counted, on all three
+surfaces, in `tool_usage_day`: one row per UTC day, tool, surface (`ai`,
+`mcp-http`, `mcp-stdio`), outcome (`ok`, `error`, `refused`) and dispatcher
+(`via`), with the number of calls and the latest one. Never an argument, an
+answer, a page, a credential or a person; rows are kept 400 days
+(`prune-tool-usage`).
+
+| Surface     | Where it is counted                                                                                                                                                                                                                |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ai`        | `RunTimeline.record` in the worker, for every `tool_call` event that ran (`succeeded`, `failed`, `refused`), before the timeline's own event limit. Only catalogue tools: an external server's `mcp_<key>__<tool>` is not counted. |
+| `mcp-http`  | `onToolCall` of the handler `McpService.createHandler` builds, into `ToolUsageService` in the API's own memory.                                                                                                                    |
+| `mcp-stdio` | `onToolCall` in `apps/mcp/src/main.ts`, reported by `createToolUsageReporter` as one `POST /api/tool-usage` per call. The API takes only names its `mcp` catalogue has, writes the surface itself, and accepts only an API token.  |
+
+How a call is counted is decided once, in `createMcpRequestHandler`, and read
+off the result by `toolCallOutcome`: `refused` for a 401 or 403 from the API
+(a right, a token scope, a write mode) and for a dispatcher's policy refusal
+(`tool_irreversible`, `tool_not_allowed`, `tool_not_read_only`); `error` for
+every other error result and for a defect that throws; `ok` otherwise. A
+call through `exo_tool_read`, `exo_tool_write` or `exo_tool_execute` is
+counted as the tool that ran with the dispatcher in `via`, and the
+dispatcher's own call beside it. A call held at the confirmation gate ran
+nothing and is not counted; its confirmed repetition is.
+
+Counting never slows or fails a call. `onToolCall` is called synchronously
+inside a `try`, and both the API and the worker only add to a map in memory
+(`ToolUsageTally`), written as one upsert every 15 seconds and once more on
+shutdown; a write that fails is a warning with the number of calls it lost.
+The stdio bin never awaits its report; one that fails is a line in its
+diagnostics log, and a closing bin gives the last reports one second.
+`POST /api/tool-usage` is of the `read` request class for every token scope
+(matched by its exact path in `requestClassFor`), so a read-only token's
+calls are counted as well.
+
+Why a report and not a header on the stdio bin's REST calls: one tool call
+can make several requests (a read before a write, a preview), and none of
+them knows how the call ended. A running stdio bin counts only once it has
+been restarted with this code. The built-in AI's calls since 2026-10-11 were
+taken over from `ai_run_event` by the migration; the API journal was not,
+because its lines do not record the outcome.
 
 ## Recipe: adding a tool
 

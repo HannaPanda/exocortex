@@ -77,6 +77,9 @@ function installShutdown(
       // After the workers, so a mail job that was still in flight has already
       // handed its message over rather than losing the transport under it.
       await runtime.mailer.close();
+      // The calls counted since the last flush, written while the database
+      // connection is still open (issue #402).
+      await runtime.toolUsage.stop();
       await runtime.prisma.$disconnect();
       await tracing?.shutdown();
       logger.info('Worker stopped cleanly');

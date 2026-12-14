@@ -12,7 +12,9 @@ export * from './subscriptions.js';
 export * from './tool.js';
 export * from './tool-routing.js';
 export * from './tool-search.js';
+export * from './tool-usage.js';
 export {
+  TOOL_DISPATCH_POLICY_REFUSALS,
   TOOL_DISPATCHER_NAMES,
   TOOL_EXECUTE_NAME,
   TOOL_READ_NAME,

@@ -68,6 +68,17 @@ export type ToolDispatchRefusal =
   | 'tool_not_allowed'
   | 'tool_not_read_only';
 
+/**
+ * The refusals that are this connection's policy rather than a caller's
+ * mistake: the tool exists and was named right, and this envelope may not run
+ * it. Counted as `refused` (issue #402); the other three as errors.
+ */
+export const TOOL_DISPATCH_POLICY_REFUSALS: readonly ToolDispatchRefusal[] = [
+  'tool_irreversible',
+  'tool_not_allowed',
+  'tool_not_read_only',
+];
+
 /** What a search result says about a tool it cannot run, by withholding. */
 function reasonOf(withholding: CompactWithholding | null): string {
   return withholding === 'irreversible' ? 'irreversible' : 'not_allowed';
@@ -101,8 +112,11 @@ export function createToolDiscoveryTools(input: {
   executable: readonly string[];
   /** Extra words per tool name for the search (the feature entry's title and summary). */
   searchText?: ReadonlyMap<string, string>;
-  /** The connection's own `callTool`. */
-  dispatch: (tool: AnyToolDefinition, rawInput: unknown) => Promise<ToolResult>;
+  /**
+   * The connection's own `callTool`. `via` names the dispatcher, so the call
+   * is counted as the tool that ran and the envelope it came in (issue #402).
+   */
+  dispatch: (tool: AnyToolDefinition, rawInput: unknown, via: string) => Promise<ToolResult>;
 }): ToolDiscoveryTools {
   const listed = new Set(input.listed);
   const meta = new Set([TOOL_SEARCH_NAME, ...TOOL_DISPATCHER_NAMES]);
@@ -182,7 +196,7 @@ export function createToolDiscoveryTools(input: {
         ),
       );
     }
-    return input.dispatch(tool, call.arguments ?? {});
+    return input.dispatch(tool, call.arguments ?? {}, envelope);
   }
 
   const search = defineTool({
