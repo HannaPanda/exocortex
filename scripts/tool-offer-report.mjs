@@ -11,22 +11,27 @@
  *   node scripts/tool-offer-report.mjs                 # sizes only, from the build
  *   node scripts/tool-offer-report.mjs --usage         # plus 30 days of use
  *   node scripts/tool-offer-report.mjs --usage --days 7 --json > /tmp/after.json
+ *   node scripts/tool-offer-report.mjs --usage --journal   # plus the API journal
  *
  * The sizes are read from `packages/mcp-tools/dist`, so build that package
  * first (`pnpm --filter @exocortex/mcp-tools build`). The compact list is
  * produced by the same handler the API serves it with, meta-tools included,
  * and weighed as the JSON of the `tools/list` result.
  *
- * `--usage` reads two sources, both read-only:
+ * `--usage` reads two tables, both read-only:
  *
- * - `ai_run_event` rows of kind `tool_call` for the built-in AI: which tools
- *   it called, and which domains `exo_toolbox` had to open because the first
- *   offer lacked them (`openedDomain`). That count is the number a stage of
- *   #401 must not raise.
- * - the API's journal lines "MCP request" with an OAuth credential, which is
- *   ChatGPT: which tools it called directly and which through the
- *   dispatchers (`targetTool`). The journal reaches back as far as journald
- *   keeps it; the first line's time is printed.
+ * - `tool_usage_day` (issue #402, ADR-125): every call on all three surfaces,
+ *   the built-in AI (`ai`), MCP over HTTP (`mcp-http`, ChatGPT among them)
+ *   and MCP over stdio (`mcp-stdio`), with the dispatcher a call came through
+ *   (`via`) and the catalogue tools nobody called in the window.
+ * - `ai_run_event` rows of kind `tool_call` for the one figure the count does
+ *   not hold: which domains `exo_toolbox` had to open because the first offer
+ *   lacked them (`openedDomain`). That count is the number a stage of #401
+ *   must not raise.
+ *
+ * `--journal` adds the API journal's "MCP request" lines with an OAuth
+ * credential, which is ChatGPT, as far back as journald keeps them: the only
+ * record of the HTTP calls from before the count began on 2026-12-14.
  */
 import { execFileSync } from 'node:child_process';
 
@@ -38,15 +43,17 @@ import {
   createMcpRequestHandler,
   OPENABLE_DOMAINS,
   TOOL_DISPATCHER_NAMES,
+  TOOL_SEARCH_NAME,
   toolSchemaChars,
   toolsFor,
 } from '../packages/mcp-tools/dist/index.js';
 
 function parseArgs(argv) {
-  const args = { usage: false, days: 30, json: false, top: 10, help: false };
+  const args = { usage: false, journal: false, days: 30, json: false, top: 10, help: false };
   for (let index = 0; index < argv.length; index += 1) {
     const flag = argv[index];
     if (flag === '--usage') args.usage = true;
+    else if (flag === '--journal') args.journal = true;
     else if (flag === '--days') args.days = Number(argv[(index += 1)] ?? '30');
     else if (flag === '--json') args.json = true;
     else if (flag === '--top') args.top = Number(argv[(index += 1)] ?? '10');
@@ -112,39 +119,81 @@ async function sizes(top) {
   };
 }
 
-async function builtInUsage(days) {
-  const prisma = createPrismaClient();
-  try {
-    const since = new Date(Date.now() - days * 86_400_000);
-    const rows = await prisma.$queryRaw`
-      SELECT data->>'toolName' AS tool, data->>'openedDomain' AS opened, "runId" AS run
-      FROM ai_run_event
-      WHERE kind = 'tool_call' AND at >= ${since}`;
-    const calls = new Map();
-    const opened = new Map();
-    const runs = new Set();
-    const runsWithToolbox = new Set();
-    for (const row of rows) {
-      runs.add(row.run);
-      calls.set(row.tool, (calls.get(row.tool) ?? 0) + 1);
-      if (row.tool === 'exo_toolbox') {
-        runsWithToolbox.add(row.run);
-        const key = row.opened ?? '(listing only)';
-        opened.set(key, (opened.get(key) ?? 0) + 1);
-      }
-    }
-    return {
-      days,
-      runsWithToolCalls: runs.size,
-      toolCalls: rows.length,
-      distinctTools: calls.size,
-      toolboxCalls: calls.get('exo_toolbox') ?? 0,
-      runsWithToolbox: runsWithToolbox.size,
-      toolboxOpened: Object.fromEntries([...opened].sort((a, b) => b[1] - a[1])),
-    };
-  } finally {
-    await prisma.$disconnect();
+const SURFACES = { AI: 'ai', MCP_HTTP: 'mcp-http', MCP_STDIO: 'mcp-stdio' };
+
+/** Every call of the window from the count (issue #402), by tool, surface and dispatcher. */
+async function countedUsage(prisma, days, top) {
+  const since = new Date(Date.now() - days * 86_400_000);
+  const day = since.toISOString().slice(0, 10);
+  const rows = await prisma.$queryRaw`
+    SELECT tool, surface::text AS surface, outcome::text AS outcome, via,
+           SUM(calls)::int AS calls, MIN(day) AS first
+    FROM tool_usage_day
+    WHERE day >= ${day}::date
+    GROUP BY tool, surface, outcome, via`;
+  const bySurface = { ai: 0, 'mcp-http': 0, 'mcp-stdio': 0 };
+  const outcomes = { OK: 0, ERROR: 0, REFUSED: 0 };
+  const perTool = new Map();
+  const dispatched = new Map();
+  let first = null;
+  for (const row of rows) {
+    const surface = SURFACES[row.surface];
+    bySurface[surface] += row.calls;
+    outcomes[row.outcome] += row.calls;
+    const entry = perTool.get(row.tool) ?? { ai: 0, 'mcp-http': 0, 'mcp-stdio': 0, total: 0 };
+    entry[surface] += row.calls;
+    entry.total += row.calls;
+    perTool.set(row.tool, entry);
+    if (row.via !== '') dispatched.set(row.tool, (dispatched.get(row.tool) ?? 0) + row.calls);
+    if (first === null || row.first < first) first = row.first;
   }
+  const catalogue = new Set([...toolsFor('mcp'), ...toolsFor('ai')].map((tool) => tool.name));
+  const unused = [...catalogue].filter((name) => !perTool.has(name)).sort();
+  const ranked = [...perTool].sort((a, b) => b[1].total - a[1].total);
+  return {
+    days,
+    since: first === null ? null : first.toISOString().slice(0, 10),
+    calls: bySurface.ai + bySurface['mcp-http'] + bySurface['mcp-stdio'],
+    bySurface,
+    outcomes: { ok: outcomes.OK, error: outcomes.ERROR, refused: outcomes.REFUSED },
+    distinctTools: perTool.size,
+    catalogueTools: catalogue.size,
+    unusedTools: unused,
+    mostCalled: Object.fromEntries(ranked.slice(0, Math.max(top, 30))),
+    dispatcherCalls: [...TOOL_DISPATCHER_NAMES, TOOL_SEARCH_NAME].reduce(
+      (sum, name) => sum + (perTool.get(name)?.total ?? 0),
+      0,
+    ),
+    dispatchedTo: Object.fromEntries([...dispatched].sort((a, b) => b[1] - a[1]).slice(0, top)),
+  };
+}
+
+/** What `exo_toolbox` had to open for the built-in AI (`openedDomain`, issue #401). */
+async function toolboxUsage(prisma, days) {
+  const since = new Date(Date.now() - days * 86_400_000);
+  const rows = await prisma.$queryRaw`
+    SELECT data->>'toolName' AS tool, data->>'openedDomain' AS opened, "runId" AS run
+    FROM ai_run_event
+    WHERE kind = 'tool_call' AND at >= ${since}`;
+  const opened = new Map();
+  const runs = new Set();
+  const runsWithToolbox = new Set();
+  let toolboxCalls = 0;
+  for (const row of rows) {
+    runs.add(row.run);
+    if (row.tool !== 'exo_toolbox') continue;
+    toolboxCalls += 1;
+    runsWithToolbox.add(row.run);
+    const key = row.opened ?? '(listing only)';
+    opened.set(key, (opened.get(key) ?? 0) + 1);
+  }
+  return {
+    days,
+    runsWithToolCalls: runs.size,
+    toolboxCalls,
+    runsWithToolbox: runsWithToolbox.size,
+    toolboxOpened: Object.fromEntries([...opened].sort((a, b) => b[1] - a[1])),
+  };
 }
 
 function connectorUsage(days, top) {
@@ -214,16 +263,47 @@ function print(report) {
       `  ${entry.domain.padEnd(18)} ${String(entry.tools).padStart(3)} Werkzeuge  ${german(entry.schemaChars).padStart(7)} Zeichen`,
     );
   }
-  if (report.builtIn !== undefined) {
-    const usage = report.builtIn;
+  if (report.counted !== undefined) {
+    const usage = report.counted;
     console.log('');
-    console.log(`Eingebaute KI, letzte ${String(usage.days)} Tage`);
     console.log(
-      `  ${String(usage.toolCalls)} Aufrufe, ${String(usage.distinctTools)} verschiedene Werkzeuge, ` +
-        `${String(usage.runsWithToolCalls)} Läufe mit Werkzeugen`,
+      `Werkzeugaufrufe, letzte ${String(usage.days)} Tage (gezählt ab ${String(usage.since ?? '–')})`,
     );
     console.log(
-      `  exo_toolbox: ${String(usage.toolboxCalls)} Aufrufe in ${String(usage.runsWithToolbox)} Läufen; geöffnet:`,
+      `  ${german(usage.calls)} Aufrufe: eingebaute KI ${german(usage.bySurface.ai)}, ` +
+        `MCP über HTTP ${german(usage.bySurface['mcp-http'])}, ` +
+        `MCP über stdio ${german(usage.bySurface['mcp-stdio'])}`,
+    );
+    console.log(
+      `  ok ${german(usage.outcomes.ok)}, Fehler ${german(usage.outcomes.error)}, ` +
+        `abgelehnt ${german(usage.outcomes.refused)}`,
+    );
+    console.log(
+      `  ${String(usage.distinctTools)} verschiedene Werkzeuge, ` +
+        `${String(usage.unusedTools.length)} von ${String(usage.catalogueTools)} im Katalog ohne Aufruf`,
+    );
+    console.log('  meistgenutzt (KI / HTTP / stdio):');
+    for (const [tool, entry] of Object.entries(usage.mostCalled)) {
+      console.log(
+        `    ${String(entry.total).padStart(5)}  ${tool.padEnd(34)} ` +
+          `${String(entry.ai)} / ${String(entry['mcp-http'])} / ${String(entry['mcp-stdio'])}`,
+      );
+    }
+    if (Object.keys(usage.dispatchedTo).length > 0) {
+      console.log(
+        `  über Suche und Dispatcher: ${String(usage.dispatcherCalls)} Aufrufe; ausgeführt wurden:`,
+      );
+      for (const [tool, count] of Object.entries(usage.dispatchedTo)) {
+        console.log(`    ${String(count).padStart(5)}  ${tool}`);
+      }
+    }
+  }
+  if (report.toolbox !== undefined) {
+    const usage = report.toolbox;
+    console.log('');
+    console.log(
+      `exo_toolbox: ${String(usage.toolboxCalls)} Aufrufe in ${String(usage.runsWithToolbox)} ` +
+        `von ${String(usage.runsWithToolCalls)} Läufen mit Werkzeugen; geöffnet:`,
     );
     for (const [domain, count] of Object.entries(usage.toolboxOpened)) {
       console.log(`    ${String(count).padStart(4)}  ${domain}`);
@@ -236,7 +316,7 @@ function print(report) {
       console.log('OAuth-Connector: kein Zugriff auf das Journal der API');
       return;
     }
-    console.log(`OAuth-Connector (ChatGPT) seit ${String(usage.since)}`);
+    console.log(`API-Journal, OAuth-Connector (ChatGPT) seit ${String(usage.since)}`);
     console.log(
       `  ${String(usage.calls)} Aufrufe, ${String(usage.distinctTools)} verschiedene Werkzeuge, ` +
         `${String(usage.dispatcherCalls)} über Suche/Dispatcher`,
@@ -256,14 +336,22 @@ function print(report) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help) {
-    console.log('node scripts/tool-offer-report.mjs [--usage] [--days <n>] [--top <n>] [--json]');
+    console.log(
+      'node scripts/tool-offer-report.mjs [--usage] [--journal] [--days <n>] [--top <n>] [--json]',
+    );
     return;
   }
   const report = { measuredAt: new Date().toISOString(), sizes: await sizes(args.top) };
   if (args.usage) {
-    report.builtIn = await builtInUsage(args.days);
-    report.connector = connectorUsage(args.days, Math.max(args.top, 30));
+    const prisma = createPrismaClient();
+    try {
+      report.counted = await countedUsage(prisma, args.days, args.top);
+      report.toolbox = await toolboxUsage(prisma, args.days);
+    } finally {
+      await prisma.$disconnect();
+    }
   }
+  if (args.journal) report.connector = connectorUsage(args.days, Math.max(args.top, 30));
   if (args.json) console.log(JSON.stringify(report, null, 2));
   else print(report);
 }
