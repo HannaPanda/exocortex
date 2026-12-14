@@ -141,24 +141,20 @@ async function playAndSeek(page: Page, path: string): Promise<number[]> {
       timeout: 30_000,
     })
     .toBeGreaterThan(19);
-  await video.evaluate((element) => {
-    const player = element as unknown as Player;
-    player.muted = true;
-    player.currentTime = 18;
-  });
+  // Seek inside the poll: the editor may rebuild the block once the
+  // collaboration session has synced, and a new player starts at zero.
   await expect
     .poll(
       () =>
-        video.evaluate(
-          (element) =>
-            !(element as unknown as Player).seeking &&
-            (element as unknown as Player).readyState >= 2,
-        ),
-      { timeout: 30_000 },
+        video.evaluate((element) => {
+          const player = element as unknown as Player;
+          player.muted = true;
+          if (player.currentTime < 17 && !player.seeking) player.currentTime = 18;
+          return !player.seeking && player.readyState >= 2 && player.currentTime > 17;
+        }),
+      { timeout: 30_000, intervals: [500, 1_000, 2_000] },
     )
     .toBe(true);
-  const position = await video.evaluate((element) => (element as unknown as Player).currentTime);
-  expect(position).toBeGreaterThan(17);
   return statuses;
 }
 
@@ -239,6 +235,45 @@ test.describe('a private video', () => {
     const part = await anonymousApi.get(signed.url, { headers: { range: 'bytes=0-99' } });
     expect(part.status()).toBe(206);
     expect(Buffer.compare(await part.body(), film.subarray(0, 100))).toBe(0);
+  });
+
+  test("downloads from the storage when a file block's link is clicked", async ({ browser }) => {
+    const written = await johannaApi.post(`${origin}/api/documents/${documentId}/content`, {
+      data: {
+        markdown:
+          `:::video /api/attachments/${attachmentId}/download film.webm\n:::\n\n` +
+          `:::file /api/attachments/${attachmentId}/download film.webm\n:::\n`,
+        mode: 'replace',
+      },
+      headers: { origin },
+    });
+    expect(written.ok(), await written.text()).toBe(true);
+
+    const context = await browser.newContext({
+      storageState: storageStatePath('johanna'),
+      httpCredentials: BASIC_AUTH_CREDENTIALS,
+      acceptDownloads: true,
+    });
+    try {
+      const page = await context.newPage();
+      await page.goto(`/arbeitsbereich/${workspaceId}/seite/${documentId}`);
+      const link = page.locator('figure[data-media="fileAttachment"] a');
+      await expect(link).toHaveAttribute(
+        'href',
+        `/api/attachments/${attachmentId}/download?direct=1`,
+        { timeout: 60_000 },
+      );
+      const download = page.waitForEvent('download');
+      await link.click();
+      const saved = await download;
+      // The name with its umlaut is the storage's answer (RFC 5987); the API
+      // route would have sent the ASCII fallback, so this is the direct path.
+      expect(saved.suggestedFilename()).toBe('Film mit Ü.webm');
+      const path = await saved.path();
+      expect(Buffer.compare(readFileSync(path), film)).toBe(0);
+    } finally {
+      await context.close();
+    }
   });
 
   test('is refused to anyone it was not handed to', async () => {
