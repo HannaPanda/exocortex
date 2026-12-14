@@ -426,6 +426,8 @@ architecture decision behind it, so the details are one search away.
 
 - an admin area for settings, AI models, users, agent sessions and usage, with
   deployment-wide keys a workspace may override (ADR-023)
+- a daily count of every tool call on the built-in AI, MCP over HTTP and MCP
+  over stdio, by outcome, with the tools nobody calls (ADR-125)
 - API tokens with read/write/admin scopes, OAuth for remote MCP clients
   (ADR-018), and an agent journal that records what an agent changed (ADR-022)
 - all three halves of MCP on both transports: tools, resources and prompts a

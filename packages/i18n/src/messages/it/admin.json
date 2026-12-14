@@ -13,6 +13,7 @@
     "models": "Modelli IA",
     "usage": "Utilizzo",
     "storage": "Spazio di archiviazione",
+    "tools": "Strumenti",
     "users": "Utenti",
     "agents": "Agenti"
   },
@@ -417,5 +418,64 @@
       "cancel": "Annulla",
       "failed": "Impossibile salvare il limite."
     }
+  },
+  "toolUsage": {
+    "rangeLabel": "Periodo",
+    "ranges": {
+      "week": "7 giorni",
+      "month": "30 giorni",
+      "quarter": "90 giorni",
+      "year": "1 anno"
+    },
+    "surfaceLabel": "Interfaccia",
+    "surfaces": {
+      "all": "Tutte",
+      "ai": "IA",
+      "mcpHttp": "MCP via HTTP",
+      "mcpStdio": "MCP via stdio"
+    },
+    "filterLabel": "Quali strumenti",
+    "filters": {
+      "used": "Utilizzati",
+      "unused": "Mai utilizzati"
+    },
+    "loading": "Conteggio chiamate degli strumenti in corso…",
+    "loadFailed": "Impossibile caricare l’utilizzo degli strumenti",
+    "calls": "Chiamate",
+    "callsNote": "IA {ai}, HTTP {http}, stdio {stdio}",
+    "failures": "Non riuscite",
+    "failuresNote": "{errors} con errore, {refusals} rifiutate",
+    "unusedReadout": "Senza chiamate",
+    "unusedValue": "{unused} su {catalogue}",
+    "countedSince": "conteggiato dal {date}",
+    "nothingCounted": "ancora nessun conteggio",
+    "explanation": "Viene conteggiata ogni chiamata a uno strumento nel punto in cui viene eseguita, come numero per giorno, strumento, interfaccia ed esito. Nessun argomento, nessuna risposta, nessuna persona. Ciò che viene eseguito da un dispatcher come exo_tool_read è attribuito allo strumento effettivo. I numeri vengono conservati per 400 giorni.",
+    "usedTitle": "Per numero di chiamate",
+    "unusedTitle": "Mai chiamati nel periodo",
+    "caption": "Quante volte ogni strumento è stato chiamato nel periodo, per interfaccia, con errori, rifiuti e l’ultima chiamata.",
+    "unusedCaption": "Strumenti nel catalogo che nessuno ha chiamato nel periodo, con l’ultima chiamata ancora registrata nel conteggio.",
+    "tool": "Strumento",
+    "total": "Totale",
+    "outcome": "Esito",
+    "lastCalled": "Ultima volta",
+    "lastKnown": "Ultima chiamata nota",
+    "offeredOn": "Offerto per",
+    "offered": {
+      "ai": "IA",
+      "mcp": "MCP",
+      "research": "Ricerca",
+      "memory": "memoria"
+    },
+    "neverCounted": "mai",
+    "allOk": "tutti ok",
+    "errors": "{count, plural, one {# errore} many {# errori} other {# errori}}",
+    "refusals": "{count, plural, one {# rifiutato} many {# rifiutati} other {# rifiutati}}",
+    "ofCalls": "su {count} chiamate",
+    "viaDispatcher": "{count, plural, one {# tramite un dispatcher} many {# tramite dispatcher} other {# tramite dispatcher}}",
+    "notInCatalogue": "non più nel catalogo",
+    "noCallsTitle": "Nessuna chiamata in questo periodo",
+    "noCallsDescription": "Non appena uno strumento viene chiamato, dall’IA o tramite MCP, comparirà qui.",
+    "allUsedTitle": "Ogni strumento è stato chiamato",
+    "allUsedDescription": "Nel periodo selezionato, ogni strumento nel catalogo di questa interfaccia ha registrato almeno una chiamata."
   }
 }

@@ -599,6 +599,29 @@ A refusal is `storage_limit_reached` (409) with `limitBytes`, `usedBytes` and
 below the use only refuses the next upload. Two uploads at the same moment
 can both pass; the limit is about cost, not a reservation.
 
+## Werkzeuge: which tools are called, and which never are
+
+`/admin/werkzeuge`, behind `GET /api/admin/tool-usage?days=&surface=&unused=`
+and the MCP tool `exo_tool_usage` (on both agent surfaces, admin rights
+checked by the API; issue #402, ADR-125). One row per tool with its calls in
+the window (7, 30, 90 days or a year; the API takes 1 to 400) per surface
+(built-in AI, MCP over HTTP, MCP over stdio), how many ended in an error or a
+refusal, and the latest call the count knows. "Nie genutzt" turns the list
+round: the catalogue tools of the chosen surface that nobody called in the
+window, each with the last call the count still remembers, if any.
+
+Read these numbers knowing three things:
+
+- a call a dispatcher ran (`exo_tool_read`, `exo_tool_write`,
+  `exo_tool_execute`) counts for the tool that ran, and the dispatcher keeps
+  its own row beside it, so the sum over all tools counts such a call twice;
+- the built-in AI's numbers reach back to 2026-10-11, taken over once from the
+  run timeline; MCP over HTTP and stdio start on 2026-12-14, and a stdio
+  server that was already running counts only after its restart;
+- the rows hold no person, by decision: the page says which tools are needed,
+  not who uses them. They are kept 400 days (`prune-tool-usage` in
+  `docs/background-jobs.md`).
+
 ## Connections: API tokens and connected applications
 
 Long-lived bearer credentials for external clients (the MCP server, scripts,

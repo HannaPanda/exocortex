@@ -450,6 +450,10 @@
         "label": "Almacenamiento por espacio de trabajo",
         "keywords": "almacenamiento archivos adjuntos tamaño espacio gigabyte storage bucket costes administración"
       },
+      "adminTools": {
+        "label": "Uso de herramientas",
+        "keywords": "herramientas tools mcp llamadas uso estadísticas no utilizado nunca usado stdio http ia administración"
+      },
       "adminUsers": {
         "label": "Gestionar usuarios",
         "keywords": "usuario usuarios cuentas personas user bloquear administración"

@@ -450,6 +450,10 @@
         "label": "Opslag per werkruimte",
         "keywords": "opslag bestanden bijlagen grootte ruimte gigabyte storage bucket kosten beheer"
       },
+      "adminTools": {
+        "label": "Toolgebruik",
+        "keywords": "gereedschappen tools mcp oproepen gebruik statistieken ongebruikt nooit gebruikt stdio http ai beheer"
+      },
       "adminUsers": {
         "label": "Gebruikers beheren",
         "keywords": "gebruikers accounts personen user blokkeren beheer"

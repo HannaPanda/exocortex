@@ -39,6 +39,8 @@ import {
   type StorageUsageResponse,
   type SyncAiModelsRequest,
   type SyncAiModelsResponse,
+  type ToolUsageResponse,
+  type ToolUsageSurface,
   type UpdateAiModelRequest,
   type UpdateSettingsRequest,
   type UpdateStorageLimitRequest,
@@ -66,6 +68,8 @@ export const adminQueryKeys = {
   aiModelEndpoints: (modelId: string) => ['admin', 'ai-models', modelId, 'endpoints'] as const,
   aiUsage: (days: number) => ['admin', 'ai-usage', days] as const,
   storage: ['admin', 'storage'] as const,
+  toolUsage: (days: number, surface: ToolUsageSurface | null, unused: boolean) =>
+    ['admin', 'tool-usage', days, surface, unused] as const,
   apiTokens: ['me', 'api-tokens'] as const,
   connections: ['me', 'connections'] as const,
   agentSessions: ['admin', 'agent-sessions'] as const,
@@ -114,6 +118,28 @@ export function useAdminAiUsage(days: number): UseQueryResult<AiUsageResponse> {
       const params = new URLSearchParams({ from: from.toISOString(), to: to.toISOString() });
       return apiRequest<AiUsageResponse>(`/api/admin/ai-usage?${params.toString()}`);
     },
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Tool usage
+// ---------------------------------------------------------------------------
+
+/** How often each tool was called (issue #402, ADR-125). */
+export function useAdminToolUsage(input: {
+  days: number;
+  surface: ToolUsageSurface | null;
+  unused: boolean;
+}): UseQueryResult<ToolUsageResponse> {
+  return useQuery({
+    queryKey: adminQueryKeys.toolUsage(input.days, input.surface, input.unused),
+    queryFn: () => {
+      const params = new URLSearchParams({ days: String(input.days) });
+      if (input.surface !== null) params.set('surface', input.surface);
+      if (input.unused) params.set('unused', 'true');
+      return apiRequest<ToolUsageResponse>(`/api/admin/tool-usage?${params.toString()}`);
+    },
+    placeholderData: keepPreviousData,
   });
 }
 

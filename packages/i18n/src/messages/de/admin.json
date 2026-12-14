@@ -13,6 +13,7 @@
     "models": "KI-Modelle",
     "usage": "Nutzung",
     "storage": "Speicher",
+    "tools": "Werkzeuge",
     "users": "Nutzer",
     "agents": "Agenten"
   },
@@ -417,5 +418,64 @@
       "cancel": "Abbrechen",
       "failed": "Die Grenze konnte nicht gespeichert werden."
     }
+  },
+  "toolUsage": {
+    "rangeLabel": "Zeitraum",
+    "ranges": {
+      "week": "7 Tage",
+      "month": "30 Tage",
+      "quarter": "90 Tage",
+      "year": "1 Jahr"
+    },
+    "surfaceLabel": "Oberfläche",
+    "surfaces": {
+      "all": "Alle",
+      "ai": "KI",
+      "mcpHttp": "MCP über HTTP",
+      "mcpStdio": "MCP über stdio"
+    },
+    "filterLabel": "Welche Werkzeuge",
+    "filters": {
+      "used": "Genutzte",
+      "unused": "Nie genutzt"
+    },
+    "loading": "Werkzeugaufrufe werden gezählt …",
+    "loadFailed": "Werkzeugnutzung konnte nicht geladen werden",
+    "calls": "Aufrufe",
+    "callsNote": "KI {ai}, HTTP {http}, stdio {stdio}",
+    "failures": "Nicht durchgegangen",
+    "failuresNote": "{errors} mit Fehler, {refusals} abgelehnt",
+    "unusedReadout": "Ohne Aufruf",
+    "unusedValue": "{unused} von {catalogue}",
+    "countedSince": "gezählt seit {date}",
+    "nothingCounted": "noch nichts gezählt",
+    "explanation": "Gezählt wird jeder Werkzeugaufruf dort, wo er läuft, als Zahl je Tag, Werkzeug, Oberfläche und Ausgang. Keine Argumente, keine Antworten, keine Personen. Was ein Dispatcher wie exo_tool_read ausgeführt hat, steht beim eigentlichen Werkzeug. Die Zahlen bleiben 400 Tage.",
+    "usedTitle": "Nach Aufrufen",
+    "unusedTitle": "Im Zeitraum nie aufgerufen",
+    "caption": "Wie oft jedes Werkzeug im Zeitraum aufgerufen wurde, je Oberfläche, mit Fehlern, Ablehnungen und dem letzten Aufruf.",
+    "unusedCaption": "Werkzeuge im Katalog, die im Zeitraum niemand aufgerufen hat, mit dem letzten Aufruf, den die Zählung noch kennt.",
+    "tool": "Werkzeug",
+    "total": "Gesamt",
+    "outcome": "Ausgang",
+    "lastCalled": "Zuletzt",
+    "lastKnown": "Letzter bekannter Aufruf",
+    "offeredOn": "Angeboten für",
+    "offered": {
+      "ai": "KI",
+      "mcp": "MCP",
+      "research": "Recherche",
+      "memory": "Gedächtnis"
+    },
+    "neverCounted": "nie",
+    "allOk": "alle ok",
+    "errors": "{count, plural, one {# Fehler} other {# Fehler}}",
+    "refusals": "{count, plural, one {# abgelehnt} other {# abgelehnt}}",
+    "ofCalls": "von {count} Aufrufen",
+    "viaDispatcher": "{count, plural, one {# über einen Dispatcher} other {# über Dispatcher}}",
+    "notInCatalogue": "nicht mehr im Katalog",
+    "noCallsTitle": "Keine Aufrufe in diesem Zeitraum",
+    "noCallsDescription": "Sobald ein Werkzeug aufgerufen wird, von der KI oder über MCP, steht es hier.",
+    "allUsedTitle": "Jedes Werkzeug wurde aufgerufen",
+    "allUsedDescription": "Im gewählten Zeitraum hat jedes Werkzeug im Katalog dieser Oberfläche mindestens einen Aufruf."
   }
 }

@@ -2006,6 +2006,16 @@
     },
     "where": "Administration, Storage."
   },
+  "werkzeugnutzung": {
+    "title": "Tool usage",
+    "summary": "Admins can see how often each tool was called: by the built-in AI, via MCP over HTTP, and via MCP over stdio, with errors, rejections, and the last call. A toggle shows the tools that nobody used during the period.",
+    "details": {
+      "p1": "Every tool call is counted right where it runs: in the AI run, in MCP access over the network, and in the MCP server launched on your own machine by a program like Claude Code. If an agent calls a tool via exo_tool_read, exo_tool_write, or exo_tool_execute, the call is recorded under the actual tool, and the dispatcher counts once more for itself alongside it.",
+      "p2": "Only a number per day, tool, interface, and outcome is stored. No arguments, no responses, no pages, and no people: the overview tells you which tools are needed, not who uses them. The numbers are kept for 400 days, after which nightly maintenance clears them out. Calls from the built-in AI reach back to October 2026.",
+      "p3": "A tool call never waits for the count and never fails because of it. Agents with administrator privileges can read the same numbers using exo_tool_usage."
+    },
+    "where": "Administration, Tools, or Ctrl+K “Tool usage”."
+  },
   "speichergrenze-je-arbeitsbereich": {
     "title": "Storage limit per workspace",
     "summary": "Admins set how much space a workspace and its files may occupy at most: a limit for all workspaces and, where needed, a stricter one for individual workspaces. An upload that would exceed it is rejected with a clear message. Without a setting, there is no limit.",

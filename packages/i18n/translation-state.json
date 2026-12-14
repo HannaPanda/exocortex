@@ -1588,6 +1588,10 @@
       "source": "4a6d2dcf3b9c9962",
       "output": "a69c4dece144a46e"
     },
+    "admin.nav.tools": {
+      "source": "3f0eefe1fd3c2630",
+      "output": "ea93d6a262ecb87a"
+    },
     "admin.nav.usage": {
       "source": "1b4364056584c0b8",
       "output": "8d59829c1e15afe1"
@@ -1831,6 +1835,202 @@
     "admin.storage.workspace": {
       "source": "6a85b5763fef3b14",
       "output": "87bb59ba2f92f2a5"
+    },
+    "admin.toolUsage.allOk": {
+      "source": "93e444fc94e16ca3",
+      "output": "d265257a78c2caec"
+    },
+    "admin.toolUsage.allUsedDescription": {
+      "source": "2fbc998482e7907d",
+      "output": "8047bf9dfab51ed2"
+    },
+    "admin.toolUsage.allUsedTitle": {
+      "source": "192f9f2c0017c094",
+      "output": "35772fd3c7a01326"
+    },
+    "admin.toolUsage.calls": {
+      "source": "f646557fa73fc785",
+      "output": "b73a5e2ca6458665"
+    },
+    "admin.toolUsage.callsNote": {
+      "source": "0fcdc1f81b66a1e7",
+      "output": "059ee074e2251d04"
+    },
+    "admin.toolUsage.caption": {
+      "source": "7340ba8ae0f3b030",
+      "output": "da030c330dc02b25"
+    },
+    "admin.toolUsage.countedSince": {
+      "source": "7f0f2e1eb26acff2",
+      "output": "09b23a04c86fa141"
+    },
+    "admin.toolUsage.errors": {
+      "source": "21d845936646ea49",
+      "output": "a12cc2eae1611df3"
+    },
+    "admin.toolUsage.explanation": {
+      "source": "ecf80e849382ee68",
+      "output": "5177eb05420bee49"
+    },
+    "admin.toolUsage.failures": {
+      "source": "fe26620b86c11586",
+      "output": "031a8f0f659df890"
+    },
+    "admin.toolUsage.failuresNote": {
+      "source": "d9a700458a32a45b",
+      "output": "6aff3bf8253ec325"
+    },
+    "admin.toolUsage.filterLabel": {
+      "source": "31fe43f2599a3718",
+      "output": "a8ed7c8fa718e4db"
+    },
+    "admin.toolUsage.filters.unused": {
+      "source": "4d0572941fa9f69f",
+      "output": "24d3236c3ac4cecf"
+    },
+    "admin.toolUsage.filters.used": {
+      "source": "3a0c42132dc3feb1",
+      "output": "ae7d8dfac9ff5e0f"
+    },
+    "admin.toolUsage.lastCalled": {
+      "source": "9d4655937cc764db",
+      "output": "24fb737feb683792"
+    },
+    "admin.toolUsage.lastKnown": {
+      "source": "2c9d74746f97999a",
+      "output": "87ff34bfc5af4ebb"
+    },
+    "admin.toolUsage.loadFailed": {
+      "source": "7dc0fc39fe2ab8d4",
+      "output": "67b14f3927052d09"
+    },
+    "admin.toolUsage.loading": {
+      "source": "967ff645f971d0a2",
+      "output": "4453568242893ea6"
+    },
+    "admin.toolUsage.neverCounted": {
+      "source": "cd5b158f21b7588b",
+      "output": "6497e4b3d7bed169"
+    },
+    "admin.toolUsage.noCallsDescription": {
+      "source": "ceae858d5e7a7f55",
+      "output": "361a0507cb0677d4"
+    },
+    "admin.toolUsage.noCallsTitle": {
+      "source": "bb2f9ba15411d10f",
+      "output": "cdc1468b756e75c8"
+    },
+    "admin.toolUsage.notInCatalogue": {
+      "source": "9c19a592d50e2d1d",
+      "output": "af4e8a3a2c69de6e"
+    },
+    "admin.toolUsage.nothingCounted": {
+      "source": "f354dd75ee43fcfd",
+      "output": "df074743bb3aac78"
+    },
+    "admin.toolUsage.ofCalls": {
+      "source": "8c6fdf7a99536703",
+      "output": "7e98ee934a2f1c4e"
+    },
+    "admin.toolUsage.offered.ai": {
+      "source": "fd184691f9867a82",
+      "output": "11fb682be0a0233d"
+    },
+    "admin.toolUsage.offered.mcp": {
+      "source": "53f13ae99ed53bd3",
+      "output": "53f13ae99ed53bd3"
+    },
+    "admin.toolUsage.offered.memory": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "c3963aedaac6c83c"
+    },
+    "admin.toolUsage.offered.research": {
+      "source": "a12b73cf58da594f",
+      "output": "979d6300fd9884ff"
+    },
+    "admin.toolUsage.offeredOn": {
+      "source": "4eaa765a5ee2c49e",
+      "output": "a09d6f8730fe7c80"
+    },
+    "admin.toolUsage.outcome": {
+      "source": "8728cf4697c2072e",
+      "output": "4e80abb5b14656d4"
+    },
+    "admin.toolUsage.rangeLabel": {
+      "source": "ab0f2fd5b2501811",
+      "output": "58acc5109e034622"
+    },
+    "admin.toolUsage.ranges.month": {
+      "source": "581fac5552a7b315",
+      "output": "ffd7280513ce285e"
+    },
+    "admin.toolUsage.ranges.quarter": {
+      "source": "e1b1a7956b2a0aed",
+      "output": "38825b0f646bb293"
+    },
+    "admin.toolUsage.ranges.week": {
+      "source": "cc40c59738eb2f6d",
+      "output": "7f920bb639c93075"
+    },
+    "admin.toolUsage.ranges.year": {
+      "source": "8ff948a5a7befc2d",
+      "output": "91647badc37b9309"
+    },
+    "admin.toolUsage.refusals": {
+      "source": "713b22913d0fcd78",
+      "output": "5a1fbb3d36f71f04"
+    },
+    "admin.toolUsage.surfaceLabel": {
+      "source": "98ab8fc819bcf997",
+      "output": "0905f7f59021c2a8"
+    },
+    "admin.toolUsage.surfaces.ai": {
+      "source": "fd184691f9867a82",
+      "output": "11fb682be0a0233d"
+    },
+    "admin.toolUsage.surfaces.all": {
+      "source": "3801a35c51822839",
+      "output": "a52ace420f2175d0"
+    },
+    "admin.toolUsage.surfaces.mcpHttp": {
+      "source": "fe78edb9098b68cc",
+      "output": "6f9cc2724b328ce7"
+    },
+    "admin.toolUsage.surfaces.mcpStdio": {
+      "source": "d7917f7e682aae59",
+      "output": "773608ec3be6e69c"
+    },
+    "admin.toolUsage.tool": {
+      "source": "bf1349a8663e5a85",
+      "output": "2e53bdcd0740867b"
+    },
+    "admin.toolUsage.total": {
+      "source": "a36bce47fdac8f55",
+      "output": "c9b3c38247f744e1"
+    },
+    "admin.toolUsage.unusedCaption": {
+      "source": "76df19edb90ccab7",
+      "output": "1b0a559a17a84b3c"
+    },
+    "admin.toolUsage.unusedReadout": {
+      "source": "3c29c1e1d4091795",
+      "output": "231aedffacea1049"
+    },
+    "admin.toolUsage.unusedTitle": {
+      "source": "79df8aeedd0f6e94",
+      "output": "d209ba3fb3ec1ed9"
+    },
+    "admin.toolUsage.unusedValue": {
+      "source": "09fc6d4f1b84aa55",
+      "output": "0683bf423c62c065"
+    },
+    "admin.toolUsage.usedTitle": {
+      "source": "d1981f1cd9176e7b",
+      "output": "9569f31c44be10dd"
+    },
+    "admin.toolUsage.viaDispatcher": {
+      "source": "0340d20bf570950a",
+      "output": "98747a909159e166"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -19292,6 +19492,30 @@
       "source": "5dde50b3ea217ac7",
       "output": "482556a6050f025a"
     },
+    "features.werkzeugnutzung.details.p1": {
+      "source": "ce62009cfa33ba7b",
+      "output": "560304e57407ae91"
+    },
+    "features.werkzeugnutzung.details.p2": {
+      "source": "6b50354e2633ef95",
+      "output": "db53ea688767b474"
+    },
+    "features.werkzeugnutzung.details.p3": {
+      "source": "2541210bdb34a5d3",
+      "output": "9e3b6ae7a1699437"
+    },
+    "features.werkzeugnutzung.summary": {
+      "source": "c183aa22015851b4",
+      "output": "c569fd132e32ca64"
+    },
+    "features.werkzeugnutzung.title": {
+      "source": "f6b2eb3a721472ee",
+      "output": "6da9b01426bfd0f4"
+    },
+    "features.werkzeugnutzung.where": {
+      "source": "206ca76f468de8d8",
+      "output": "28e5bf3655344f28"
+    },
     "features.wissenskarte-zeitraffer.details.p1": {
       "source": "6b7c3726bf711734",
       "output": "db035cf872d85d02"
@@ -27504,6 +27728,14 @@
       "source": "61c07c4cc0eb271d",
       "output": "6c366873dde0a37d"
     },
+    "shell.paletteCommands.navigation.adminTools.keywords": {
+      "source": "e004be0ade3303c4",
+      "output": "d9c3a6f33473ff11"
+    },
+    "shell.paletteCommands.navigation.adminTools.label": {
+      "source": "f6b2eb3a721472ee",
+      "output": "6da9b01426bfd0f4"
+    },
     "shell.paletteCommands.navigation.adminUsage.keywords": {
       "source": "24b051b1413cdaa7",
       "output": "628328f223f7d07c"
@@ -33530,6 +33762,10 @@
       "source": "4a6d2dcf3b9c9962",
       "output": "43e23bd36cc605b5"
     },
+    "admin.nav.tools": {
+      "source": "3f0eefe1fd3c2630",
+      "output": "a558a4d8c3e61bcd"
+    },
     "admin.nav.usage": {
       "source": "1b4364056584c0b8",
       "output": "da8920821e236009"
@@ -33773,6 +34009,202 @@
     "admin.storage.workspace": {
       "source": "6a85b5763fef3b14",
       "output": "b326fc96874e1a06"
+    },
+    "admin.toolUsage.allOk": {
+      "source": "93e444fc94e16ca3",
+      "output": "ebd4519e84867ae4"
+    },
+    "admin.toolUsage.allUsedDescription": {
+      "source": "2fbc998482e7907d",
+      "output": "aff71756ee44aad1"
+    },
+    "admin.toolUsage.allUsedTitle": {
+      "source": "192f9f2c0017c094",
+      "output": "91c373be0a07fafe"
+    },
+    "admin.toolUsage.calls": {
+      "source": "f646557fa73fc785",
+      "output": "2a5c037473e8d319"
+    },
+    "admin.toolUsage.callsNote": {
+      "source": "0fcdc1f81b66a1e7",
+      "output": "36c812c68c6a8853"
+    },
+    "admin.toolUsage.caption": {
+      "source": "7340ba8ae0f3b030",
+      "output": "b83bd2e0c9b06c74"
+    },
+    "admin.toolUsage.countedSince": {
+      "source": "7f0f2e1eb26acff2",
+      "output": "c31e75fb206d3301"
+    },
+    "admin.toolUsage.errors": {
+      "source": "21d845936646ea49",
+      "output": "f43d5818c2ddec69"
+    },
+    "admin.toolUsage.explanation": {
+      "source": "ecf80e849382ee68",
+      "output": "f7102f5f6c61accd"
+    },
+    "admin.toolUsage.failures": {
+      "source": "fe26620b86c11586",
+      "output": "633709411244828f"
+    },
+    "admin.toolUsage.failuresNote": {
+      "source": "d9a700458a32a45b",
+      "output": "83b5c4e2de0f7363"
+    },
+    "admin.toolUsage.filterLabel": {
+      "source": "31fe43f2599a3718",
+      "output": "0ec7d4f492a429f3"
+    },
+    "admin.toolUsage.filters.unused": {
+      "source": "4d0572941fa9f69f",
+      "output": "1be8df28ce7e7ac0"
+    },
+    "admin.toolUsage.filters.used": {
+      "source": "3a0c42132dc3feb1",
+      "output": "8d0adb81f4de20c9"
+    },
+    "admin.toolUsage.lastCalled": {
+      "source": "9d4655937cc764db",
+      "output": "ee7a5b9b9db64237"
+    },
+    "admin.toolUsage.lastKnown": {
+      "source": "2c9d74746f97999a",
+      "output": "abe55866c821656b"
+    },
+    "admin.toolUsage.loadFailed": {
+      "source": "7dc0fc39fe2ab8d4",
+      "output": "c1cabe1e866c003d"
+    },
+    "admin.toolUsage.loading": {
+      "source": "967ff645f971d0a2",
+      "output": "21ee728aaf4568e4"
+    },
+    "admin.toolUsage.neverCounted": {
+      "source": "cd5b158f21b7588b",
+      "output": "f2ca158b12264b2e"
+    },
+    "admin.toolUsage.noCallsDescription": {
+      "source": "ceae858d5e7a7f55",
+      "output": "e988d93e5605871c"
+    },
+    "admin.toolUsage.noCallsTitle": {
+      "source": "bb2f9ba15411d10f",
+      "output": "57545ba3596eddf7"
+    },
+    "admin.toolUsage.notInCatalogue": {
+      "source": "9c19a592d50e2d1d",
+      "output": "f5fbb8dfc3cc9475"
+    },
+    "admin.toolUsage.nothingCounted": {
+      "source": "f354dd75ee43fcfd",
+      "output": "a65d40a81e10a139"
+    },
+    "admin.toolUsage.ofCalls": {
+      "source": "8c6fdf7a99536703",
+      "output": "1e9c7c789f1ad8d4"
+    },
+    "admin.toolUsage.offered.ai": {
+      "source": "fd184691f9867a82",
+      "output": "a75d067fa44bca81"
+    },
+    "admin.toolUsage.offered.mcp": {
+      "source": "53f13ae99ed53bd3",
+      "output": "53f13ae99ed53bd3"
+    },
+    "admin.toolUsage.offered.memory": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "0c9a4577a1c63a51"
+    },
+    "admin.toolUsage.offered.research": {
+      "source": "a12b73cf58da594f",
+      "output": "ef02cf03605324d6"
+    },
+    "admin.toolUsage.offeredOn": {
+      "source": "4eaa765a5ee2c49e",
+      "output": "b450bb579c054068"
+    },
+    "admin.toolUsage.outcome": {
+      "source": "8728cf4697c2072e",
+      "output": "a71bc39fe3f33e42"
+    },
+    "admin.toolUsage.rangeLabel": {
+      "source": "ab0f2fd5b2501811",
+      "output": "fb5065f3c8c1ca0a"
+    },
+    "admin.toolUsage.ranges.month": {
+      "source": "581fac5552a7b315",
+      "output": "66d20ec35d5f2a70"
+    },
+    "admin.toolUsage.ranges.quarter": {
+      "source": "e1b1a7956b2a0aed",
+      "output": "d1172ad34584c112"
+    },
+    "admin.toolUsage.ranges.week": {
+      "source": "cc40c59738eb2f6d",
+      "output": "f21b7e014222ce14"
+    },
+    "admin.toolUsage.ranges.year": {
+      "source": "8ff948a5a7befc2d",
+      "output": "d4d9ec99b2015a61"
+    },
+    "admin.toolUsage.refusals": {
+      "source": "713b22913d0fcd78",
+      "output": "4157d397a6970eed"
+    },
+    "admin.toolUsage.surfaceLabel": {
+      "source": "98ab8fc819bcf997",
+      "output": "c004c7a8e0a3b4ed"
+    },
+    "admin.toolUsage.surfaces.ai": {
+      "source": "fd184691f9867a82",
+      "output": "a75d067fa44bca81"
+    },
+    "admin.toolUsage.surfaces.all": {
+      "source": "3801a35c51822839",
+      "output": "aff4d19d6ee43b20"
+    },
+    "admin.toolUsage.surfaces.mcpHttp": {
+      "source": "fe78edb9098b68cc",
+      "output": "dcbc51053e5a8f6c"
+    },
+    "admin.toolUsage.surfaces.mcpStdio": {
+      "source": "d7917f7e682aae59",
+      "output": "3d41263622a01c70"
+    },
+    "admin.toolUsage.tool": {
+      "source": "bf1349a8663e5a85",
+      "output": "d96883cb96534014"
+    },
+    "admin.toolUsage.total": {
+      "source": "a36bce47fdac8f55",
+      "output": "c9b3c38247f744e1"
+    },
+    "admin.toolUsage.unusedCaption": {
+      "source": "76df19edb90ccab7",
+      "output": "a011a3789fbdd1c5"
+    },
+    "admin.toolUsage.unusedReadout": {
+      "source": "3c29c1e1d4091795",
+      "output": "ab288785f5e44ac7"
+    },
+    "admin.toolUsage.unusedTitle": {
+      "source": "79df8aeedd0f6e94",
+      "output": "0774225b59643fe5"
+    },
+    "admin.toolUsage.unusedValue": {
+      "source": "09fc6d4f1b84aa55",
+      "output": "d5fe0e14912acce0"
+    },
+    "admin.toolUsage.usedTitle": {
+      "source": "d1981f1cd9176e7b",
+      "output": "28cc5e43acf0cdbb"
+    },
+    "admin.toolUsage.viaDispatcher": {
+      "source": "0340d20bf570950a",
+      "output": "834a9f5492df00d3"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -51234,6 +51666,30 @@
       "source": "5dde50b3ea217ac7",
       "output": "84fe69d23d8428d4"
     },
+    "features.werkzeugnutzung.details.p1": {
+      "source": "ce62009cfa33ba7b",
+      "output": "decd2b8e21eef019"
+    },
+    "features.werkzeugnutzung.details.p2": {
+      "source": "6b50354e2633ef95",
+      "output": "b1c718d92214e524"
+    },
+    "features.werkzeugnutzung.details.p3": {
+      "source": "2541210bdb34a5d3",
+      "output": "3475c6cc77761775"
+    },
+    "features.werkzeugnutzung.summary": {
+      "source": "c183aa22015851b4",
+      "output": "2302f37c778ee191"
+    },
+    "features.werkzeugnutzung.title": {
+      "source": "f6b2eb3a721472ee",
+      "output": "898208d85c214ec8"
+    },
+    "features.werkzeugnutzung.where": {
+      "source": "206ca76f468de8d8",
+      "output": "fd535f5b7d5e3903"
+    },
     "features.wissenskarte-zeitraffer.details.p1": {
       "source": "6b7c3726bf711734",
       "output": "58e2ae5b92983bc0"
@@ -59446,6 +59902,14 @@
       "source": "61c07c4cc0eb271d",
       "output": "4aab82bf9d2b7a99"
     },
+    "shell.paletteCommands.navigation.adminTools.keywords": {
+      "source": "e004be0ade3303c4",
+      "output": "49d26d326999b48f"
+    },
+    "shell.paletteCommands.navigation.adminTools.label": {
+      "source": "f6b2eb3a721472ee",
+      "output": "898208d85c214ec8"
+    },
     "shell.paletteCommands.navigation.adminUsage.keywords": {
       "source": "24b051b1413cdaa7",
       "output": "771c1b9205e333f1"
@@ -65472,6 +65936,10 @@
       "source": "4a6d2dcf3b9c9962",
       "output": "81aa8a07b2173cc7"
     },
+    "admin.nav.tools": {
+      "source": "3f0eefe1fd3c2630",
+      "output": "8c54187d131cad9a"
+    },
     "admin.nav.usage": {
       "source": "1b4364056584c0b8",
       "output": "9af799d8b3449c56"
@@ -65715,6 +66183,202 @@
     "admin.storage.workspace": {
       "source": "6a85b5763fef3b14",
       "output": "3f680c5fc8ca2079"
+    },
+    "admin.toolUsage.allOk": {
+      "source": "93e444fc94e16ca3",
+      "output": "170f5bc8655206ab"
+    },
+    "admin.toolUsage.allUsedDescription": {
+      "source": "2fbc998482e7907d",
+      "output": "8936a05170c6b768"
+    },
+    "admin.toolUsage.allUsedTitle": {
+      "source": "192f9f2c0017c094",
+      "output": "eb6e3807b2c8a2ee"
+    },
+    "admin.toolUsage.calls": {
+      "source": "f646557fa73fc785",
+      "output": "acf965a6f6a46eda"
+    },
+    "admin.toolUsage.callsNote": {
+      "source": "0fcdc1f81b66a1e7",
+      "output": "36c812c68c6a8853"
+    },
+    "admin.toolUsage.caption": {
+      "source": "7340ba8ae0f3b030",
+      "output": "841ec641107621d5"
+    },
+    "admin.toolUsage.countedSince": {
+      "source": "7f0f2e1eb26acff2",
+      "output": "87dbc33d53fc7cd2"
+    },
+    "admin.toolUsage.errors": {
+      "source": "21d845936646ea49",
+      "output": "7b5e3d2f6c1373d2"
+    },
+    "admin.toolUsage.explanation": {
+      "source": "ecf80e849382ee68",
+      "output": "6d5d6ecff2be4dd5"
+    },
+    "admin.toolUsage.failures": {
+      "source": "fe26620b86c11586",
+      "output": "24729601c7df5419"
+    },
+    "admin.toolUsage.failuresNote": {
+      "source": "d9a700458a32a45b",
+      "output": "7206b8f705d38eee"
+    },
+    "admin.toolUsage.filterLabel": {
+      "source": "31fe43f2599a3718",
+      "output": "0a5fc649a2bcb80c"
+    },
+    "admin.toolUsage.filters.unused": {
+      "source": "4d0572941fa9f69f",
+      "output": "36d9589d90584c8e"
+    },
+    "admin.toolUsage.filters.used": {
+      "source": "3a0c42132dc3feb1",
+      "output": "69efb132c64d646f"
+    },
+    "admin.toolUsage.lastCalled": {
+      "source": "9d4655937cc764db",
+      "output": "6419204150d5bc60"
+    },
+    "admin.toolUsage.lastKnown": {
+      "source": "2c9d74746f97999a",
+      "output": "d57c08697309a4d9"
+    },
+    "admin.toolUsage.loadFailed": {
+      "source": "7dc0fc39fe2ab8d4",
+      "output": "450893e0388568cc"
+    },
+    "admin.toolUsage.loading": {
+      "source": "967ff645f971d0a2",
+      "output": "de75ae5910006371"
+    },
+    "admin.toolUsage.neverCounted": {
+      "source": "cd5b158f21b7588b",
+      "output": "5f76448660df3590"
+    },
+    "admin.toolUsage.noCallsDescription": {
+      "source": "ceae858d5e7a7f55",
+      "output": "601bd402a8cac573"
+    },
+    "admin.toolUsage.noCallsTitle": {
+      "source": "bb2f9ba15411d10f",
+      "output": "1d64199fd70faa34"
+    },
+    "admin.toolUsage.notInCatalogue": {
+      "source": "9c19a592d50e2d1d",
+      "output": "ff85aca9c575a5ec"
+    },
+    "admin.toolUsage.nothingCounted": {
+      "source": "f354dd75ee43fcfd",
+      "output": "b22b6a8c5bdaee38"
+    },
+    "admin.toolUsage.ofCalls": {
+      "source": "8c6fdf7a99536703",
+      "output": "0f86ee9756191337"
+    },
+    "admin.toolUsage.offered.ai": {
+      "source": "fd184691f9867a82",
+      "output": "a75d067fa44bca81"
+    },
+    "admin.toolUsage.offered.mcp": {
+      "source": "53f13ae99ed53bd3",
+      "output": "53f13ae99ed53bd3"
+    },
+    "admin.toolUsage.offered.memory": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "320a4d1b3b097381"
+    },
+    "admin.toolUsage.offered.research": {
+      "source": "a12b73cf58da594f",
+      "output": "a12b73cf58da594f"
+    },
+    "admin.toolUsage.offeredOn": {
+      "source": "4eaa765a5ee2c49e",
+      "output": "d9aa28ebe29c7922"
+    },
+    "admin.toolUsage.outcome": {
+      "source": "8728cf4697c2072e",
+      "output": "48dc76dfa23ae03f"
+    },
+    "admin.toolUsage.rangeLabel": {
+      "source": "ab0f2fd5b2501811",
+      "output": "2171009f4e2a3d1c"
+    },
+    "admin.toolUsage.ranges.month": {
+      "source": "581fac5552a7b315",
+      "output": "4e9241c2a2827820"
+    },
+    "admin.toolUsage.ranges.quarter": {
+      "source": "e1b1a7956b2a0aed",
+      "output": "d6950f95c6d95a03"
+    },
+    "admin.toolUsage.ranges.week": {
+      "source": "cc40c59738eb2f6d",
+      "output": "5ce6303bdc6b8930"
+    },
+    "admin.toolUsage.ranges.year": {
+      "source": "8ff948a5a7befc2d",
+      "output": "ef4772ac1c5c1a50"
+    },
+    "admin.toolUsage.refusals": {
+      "source": "713b22913d0fcd78",
+      "output": "e0c0e91683365e39"
+    },
+    "admin.toolUsage.surfaceLabel": {
+      "source": "98ab8fc819bcf997",
+      "output": "0905f7f59021c2a8"
+    },
+    "admin.toolUsage.surfaces.ai": {
+      "source": "fd184691f9867a82",
+      "output": "a75d067fa44bca81"
+    },
+    "admin.toolUsage.surfaces.all": {
+      "source": "3801a35c51822839",
+      "output": "42623b97b4815a8a"
+    },
+    "admin.toolUsage.surfaces.mcpHttp": {
+      "source": "fe78edb9098b68cc",
+      "output": "b7dfc64b101e23f9"
+    },
+    "admin.toolUsage.surfaces.mcpStdio": {
+      "source": "d7917f7e682aae59",
+      "output": "179001670f141a9a"
+    },
+    "admin.toolUsage.tool": {
+      "source": "bf1349a8663e5a85",
+      "output": "8cdc40a7d99e19b4"
+    },
+    "admin.toolUsage.total": {
+      "source": "a36bce47fdac8f55",
+      "output": "c9b3c38247f744e1"
+    },
+    "admin.toolUsage.unusedCaption": {
+      "source": "76df19edb90ccab7",
+      "output": "592f10744f469518"
+    },
+    "admin.toolUsage.unusedReadout": {
+      "source": "3c29c1e1d4091795",
+      "output": "1d899a764232025c"
+    },
+    "admin.toolUsage.unusedTitle": {
+      "source": "79df8aeedd0f6e94",
+      "output": "b8a25f468b124e96"
+    },
+    "admin.toolUsage.unusedValue": {
+      "source": "09fc6d4f1b84aa55",
+      "output": "a66f1d701d9f46f4"
+    },
+    "admin.toolUsage.usedTitle": {
+      "source": "d1981f1cd9176e7b",
+      "output": "8aff10ae4446e40c"
+    },
+    "admin.toolUsage.viaDispatcher": {
+      "source": "0340d20bf570950a",
+      "output": "a33917a5fe8c776f"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -83176,6 +83840,30 @@
       "source": "5dde50b3ea217ac7",
       "output": "1ee209a9cb810d02"
     },
+    "features.werkzeugnutzung.details.p1": {
+      "source": "ce62009cfa33ba7b",
+      "output": "2771b0c0d732af4e"
+    },
+    "features.werkzeugnutzung.details.p2": {
+      "source": "6b50354e2633ef95",
+      "output": "cef37d7b62a984b1"
+    },
+    "features.werkzeugnutzung.details.p3": {
+      "source": "2541210bdb34a5d3",
+      "output": "a58d9cc949958c71"
+    },
+    "features.werkzeugnutzung.summary": {
+      "source": "c183aa22015851b4",
+      "output": "3186e836955c4f20"
+    },
+    "features.werkzeugnutzung.title": {
+      "source": "f6b2eb3a721472ee",
+      "output": "3e43c1064b0f32d3"
+    },
+    "features.werkzeugnutzung.where": {
+      "source": "206ca76f468de8d8",
+      "output": "26bafa110847f82a"
+    },
     "features.wissenskarte-zeitraffer.details.p1": {
       "source": "6b7c3726bf711734",
       "output": "dbfbd17fc5917533"
@@ -91388,6 +92076,14 @@
       "source": "61c07c4cc0eb271d",
       "output": "6cbc7b5aa3694e08"
     },
+    "shell.paletteCommands.navigation.adminTools.keywords": {
+      "source": "e004be0ade3303c4",
+      "output": "a731ed65aa0e90a3"
+    },
+    "shell.paletteCommands.navigation.adminTools.label": {
+      "source": "f6b2eb3a721472ee",
+      "output": "3e43c1064b0f32d3"
+    },
     "shell.paletteCommands.navigation.adminUsage.keywords": {
       "source": "24b051b1413cdaa7",
       "output": "0f907534295ddf9a"
@@ -97414,6 +98110,10 @@
       "source": "4a6d2dcf3b9c9962",
       "output": "db4b7a906205a77f"
     },
+    "admin.nav.tools": {
+      "source": "3f0eefe1fd3c2630",
+      "output": "bb1ca9a0ad66edf4"
+    },
     "admin.nav.usage": {
       "source": "1b4364056584c0b8",
       "output": "f8377a2554faa62f"
@@ -97657,6 +98357,202 @@
     "admin.storage.workspace": {
       "source": "6a85b5763fef3b14",
       "output": "026d43ca59eae536"
+    },
+    "admin.toolUsage.allOk": {
+      "source": "93e444fc94e16ca3",
+      "output": "eeb9620b8684ee3a"
+    },
+    "admin.toolUsage.allUsedDescription": {
+      "source": "2fbc998482e7907d",
+      "output": "73ef1278aba6b358"
+    },
+    "admin.toolUsage.allUsedTitle": {
+      "source": "192f9f2c0017c094",
+      "output": "863b8fa4c4d1f187"
+    },
+    "admin.toolUsage.calls": {
+      "source": "f646557fa73fc785",
+      "output": "58ac9539727e9abc"
+    },
+    "admin.toolUsage.callsNote": {
+      "source": "0fcdc1f81b66a1e7",
+      "output": "36c812c68c6a8853"
+    },
+    "admin.toolUsage.caption": {
+      "source": "7340ba8ae0f3b030",
+      "output": "5b926e8944b5b83e"
+    },
+    "admin.toolUsage.countedSince": {
+      "source": "7f0f2e1eb26acff2",
+      "output": "af6470e12e25e79c"
+    },
+    "admin.toolUsage.errors": {
+      "source": "21d845936646ea49",
+      "output": "8589564a2d29b88b"
+    },
+    "admin.toolUsage.explanation": {
+      "source": "ecf80e849382ee68",
+      "output": "93b8bd59d5dd3906"
+    },
+    "admin.toolUsage.failures": {
+      "source": "fe26620b86c11586",
+      "output": "56ab5358f01f1953"
+    },
+    "admin.toolUsage.failuresNote": {
+      "source": "d9a700458a32a45b",
+      "output": "d92f593208e37b76"
+    },
+    "admin.toolUsage.filterLabel": {
+      "source": "31fe43f2599a3718",
+      "output": "af0d82e679d4f866"
+    },
+    "admin.toolUsage.filters.unused": {
+      "source": "4d0572941fa9f69f",
+      "output": "32ecd397453fc3cc"
+    },
+    "admin.toolUsage.filters.used": {
+      "source": "3a0c42132dc3feb1",
+      "output": "ad4398575b2957bc"
+    },
+    "admin.toolUsage.lastCalled": {
+      "source": "9d4655937cc764db",
+      "output": "5ae01ed08f6efaae"
+    },
+    "admin.toolUsage.lastKnown": {
+      "source": "2c9d74746f97999a",
+      "output": "47f19726a89230d3"
+    },
+    "admin.toolUsage.loadFailed": {
+      "source": "7dc0fc39fe2ab8d4",
+      "output": "e5c6c1b61e91f35e"
+    },
+    "admin.toolUsage.loading": {
+      "source": "967ff645f971d0a2",
+      "output": "d4dbc756336b1ac0"
+    },
+    "admin.toolUsage.neverCounted": {
+      "source": "cd5b158f21b7588b",
+      "output": "7d980bbde514db41"
+    },
+    "admin.toolUsage.noCallsDescription": {
+      "source": "ceae858d5e7a7f55",
+      "output": "4531085227306e23"
+    },
+    "admin.toolUsage.noCallsTitle": {
+      "source": "bb2f9ba15411d10f",
+      "output": "07cf1035a94759ee"
+    },
+    "admin.toolUsage.notInCatalogue": {
+      "source": "9c19a592d50e2d1d",
+      "output": "c5e4034b58956f9d"
+    },
+    "admin.toolUsage.nothingCounted": {
+      "source": "f354dd75ee43fcfd",
+      "output": "a4f2c75014427d80"
+    },
+    "admin.toolUsage.ofCalls": {
+      "source": "8c6fdf7a99536703",
+      "output": "b03a299668b20f6d"
+    },
+    "admin.toolUsage.offered.ai": {
+      "source": "fd184691f9867a82",
+      "output": "a75d067fa44bca81"
+    },
+    "admin.toolUsage.offered.mcp": {
+      "source": "53f13ae99ed53bd3",
+      "output": "53f13ae99ed53bd3"
+    },
+    "admin.toolUsage.offered.memory": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "0c9a4577a1c63a51"
+    },
+    "admin.toolUsage.offered.research": {
+      "source": "a12b73cf58da594f",
+      "output": "152c39591d41248d"
+    },
+    "admin.toolUsage.offeredOn": {
+      "source": "4eaa765a5ee2c49e",
+      "output": "8cfb40512c991765"
+    },
+    "admin.toolUsage.outcome": {
+      "source": "8728cf4697c2072e",
+      "output": "1b12f29b62e9ebfb"
+    },
+    "admin.toolUsage.rangeLabel": {
+      "source": "ab0f2fd5b2501811",
+      "output": "fb5065f3c8c1ca0a"
+    },
+    "admin.toolUsage.ranges.month": {
+      "source": "581fac5552a7b315",
+      "output": "aff0dd3dfd368be4"
+    },
+    "admin.toolUsage.ranges.quarter": {
+      "source": "e1b1a7956b2a0aed",
+      "output": "15eda702006af0d2"
+    },
+    "admin.toolUsage.ranges.week": {
+      "source": "cc40c59738eb2f6d",
+      "output": "52d6efe892fe2de8"
+    },
+    "admin.toolUsage.ranges.year": {
+      "source": "8ff948a5a7befc2d",
+      "output": "f8ed7b79a5e42913"
+    },
+    "admin.toolUsage.refusals": {
+      "source": "713b22913d0fcd78",
+      "output": "2dbcf3adb62d5456"
+    },
+    "admin.toolUsage.surfaceLabel": {
+      "source": "98ab8fc819bcf997",
+      "output": "a86468029422b966"
+    },
+    "admin.toolUsage.surfaces.ai": {
+      "source": "fd184691f9867a82",
+      "output": "a75d067fa44bca81"
+    },
+    "admin.toolUsage.surfaces.all": {
+      "source": "3801a35c51822839",
+      "output": "8497975606d65f20"
+    },
+    "admin.toolUsage.surfaces.mcpHttp": {
+      "source": "fe78edb9098b68cc",
+      "output": "b7dfc64b101e23f9"
+    },
+    "admin.toolUsage.surfaces.mcpStdio": {
+      "source": "d7917f7e682aae59",
+      "output": "179001670f141a9a"
+    },
+    "admin.toolUsage.tool": {
+      "source": "bf1349a8663e5a85",
+      "output": "942e714d7599dfef"
+    },
+    "admin.toolUsage.total": {
+      "source": "a36bce47fdac8f55",
+      "output": "bc9f6c9f0e270744"
+    },
+    "admin.toolUsage.unusedCaption": {
+      "source": "76df19edb90ccab7",
+      "output": "11c94da2fb56e1a5"
+    },
+    "admin.toolUsage.unusedReadout": {
+      "source": "3c29c1e1d4091795",
+      "output": "fe0102b1e28a41ad"
+    },
+    "admin.toolUsage.unusedTitle": {
+      "source": "79df8aeedd0f6e94",
+      "output": "002deb65be88465f"
+    },
+    "admin.toolUsage.unusedValue": {
+      "source": "09fc6d4f1b84aa55",
+      "output": "a7cfc3748f2e909b"
+    },
+    "admin.toolUsage.usedTitle": {
+      "source": "d1981f1cd9176e7b",
+      "output": "7d494a56f58da796"
+    },
+    "admin.toolUsage.viaDispatcher": {
+      "source": "0340d20bf570950a",
+      "output": "767d1b3a9586120f"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -115118,6 +116014,30 @@
       "source": "5dde50b3ea217ac7",
       "output": "2c10e0ada5d48c9e"
     },
+    "features.werkzeugnutzung.details.p1": {
+      "source": "ce62009cfa33ba7b",
+      "output": "35429700f7303ac0"
+    },
+    "features.werkzeugnutzung.details.p2": {
+      "source": "6b50354e2633ef95",
+      "output": "0bdb98ad4dc3bd54"
+    },
+    "features.werkzeugnutzung.details.p3": {
+      "source": "2541210bdb34a5d3",
+      "output": "db42c5e9778fae05"
+    },
+    "features.werkzeugnutzung.summary": {
+      "source": "c183aa22015851b4",
+      "output": "f4fbc01bca646a17"
+    },
+    "features.werkzeugnutzung.title": {
+      "source": "f6b2eb3a721472ee",
+      "output": "abb28637a556fd03"
+    },
+    "features.werkzeugnutzung.where": {
+      "source": "206ca76f468de8d8",
+      "output": "dd2a3948fa2c9489"
+    },
     "features.wissenskarte-zeitraffer.details.p1": {
       "source": "6b7c3726bf711734",
       "output": "688184ed1078c77f"
@@ -123330,6 +124250,14 @@
       "source": "61c07c4cc0eb271d",
       "output": "be9c41ddf7b74abb"
     },
+    "shell.paletteCommands.navigation.adminTools.keywords": {
+      "source": "e004be0ade3303c4",
+      "output": "a9a916ba2df6f74a"
+    },
+    "shell.paletteCommands.navigation.adminTools.label": {
+      "source": "f6b2eb3a721472ee",
+      "output": "cff903f2e0fa3fbb"
+    },
     "shell.paletteCommands.navigation.adminUsage.keywords": {
       "source": "24b051b1413cdaa7",
       "output": "25aa8f02208d84f4"
@@ -129356,6 +130284,10 @@
       "source": "4a6d2dcf3b9c9962",
       "output": "1ac73435fefa115d"
     },
+    "admin.nav.tools": {
+      "source": "3f0eefe1fd3c2630",
+      "output": "ea93d6a262ecb87a"
+    },
     "admin.nav.usage": {
       "source": "1b4364056584c0b8",
       "output": "86fa6efef227625a"
@@ -129599,6 +130531,202 @@
     "admin.storage.workspace": {
       "source": "6a85b5763fef3b14",
       "output": "86545a62dcbb4a9e"
+    },
+    "admin.toolUsage.allOk": {
+      "source": "93e444fc94e16ca3",
+      "output": "10e994fcfa4e7d0e"
+    },
+    "admin.toolUsage.allUsedDescription": {
+      "source": "2fbc998482e7907d",
+      "output": "7a4b1b0724488626"
+    },
+    "admin.toolUsage.allUsedTitle": {
+      "source": "192f9f2c0017c094",
+      "output": "9ad8135df9c7b0fb"
+    },
+    "admin.toolUsage.calls": {
+      "source": "f646557fa73fc785",
+      "output": "eb0cdca0aac2ac2b"
+    },
+    "admin.toolUsage.callsNote": {
+      "source": "0fcdc1f81b66a1e7",
+      "output": "059ee074e2251d04"
+    },
+    "admin.toolUsage.caption": {
+      "source": "7340ba8ae0f3b030",
+      "output": "080a19bd31b9dda5"
+    },
+    "admin.toolUsage.countedSince": {
+      "source": "7f0f2e1eb26acff2",
+      "output": "6500905ab0771187"
+    },
+    "admin.toolUsage.errors": {
+      "source": "21d845936646ea49",
+      "output": "bf80857be66f3ecf"
+    },
+    "admin.toolUsage.explanation": {
+      "source": "ecf80e849382ee68",
+      "output": "1557794c9bcd4f0b"
+    },
+    "admin.toolUsage.failures": {
+      "source": "fe26620b86c11586",
+      "output": "dfa3aaaa5826f4b9"
+    },
+    "admin.toolUsage.failuresNote": {
+      "source": "d9a700458a32a45b",
+      "output": "222ef74611313565"
+    },
+    "admin.toolUsage.filterLabel": {
+      "source": "31fe43f2599a3718",
+      "output": "ef0dbd9e661ee1ab"
+    },
+    "admin.toolUsage.filters.unused": {
+      "source": "4d0572941fa9f69f",
+      "output": "a9d56b7df7976692"
+    },
+    "admin.toolUsage.filters.used": {
+      "source": "3a0c42132dc3feb1",
+      "output": "435212f3b0cff670"
+    },
+    "admin.toolUsage.lastCalled": {
+      "source": "9d4655937cc764db",
+      "output": "74e5712062bd0f3b"
+    },
+    "admin.toolUsage.lastKnown": {
+      "source": "2c9d74746f97999a",
+      "output": "652b218f4b243075"
+    },
+    "admin.toolUsage.loadFailed": {
+      "source": "7dc0fc39fe2ab8d4",
+      "output": "13bc02aa358ba2e6"
+    },
+    "admin.toolUsage.loading": {
+      "source": "967ff645f971d0a2",
+      "output": "7667b56e085d098f"
+    },
+    "admin.toolUsage.neverCounted": {
+      "source": "cd5b158f21b7588b",
+      "output": "cb5daa7b353f30fe"
+    },
+    "admin.toolUsage.noCallsDescription": {
+      "source": "ceae858d5e7a7f55",
+      "output": "cc813f0ad0ca5c26"
+    },
+    "admin.toolUsage.noCallsTitle": {
+      "source": "bb2f9ba15411d10f",
+      "output": "78cc55aa302c73e4"
+    },
+    "admin.toolUsage.notInCatalogue": {
+      "source": "9c19a592d50e2d1d",
+      "output": "cf8901c8b34695f0"
+    },
+    "admin.toolUsage.nothingCounted": {
+      "source": "f354dd75ee43fcfd",
+      "output": "1404529934a798c8"
+    },
+    "admin.toolUsage.ofCalls": {
+      "source": "8c6fdf7a99536703",
+      "output": "b7923c41f4bafa9e"
+    },
+    "admin.toolUsage.offered.ai": {
+      "source": "fd184691f9867a82",
+      "output": "11fb682be0a0233d"
+    },
+    "admin.toolUsage.offered.mcp": {
+      "source": "53f13ae99ed53bd3",
+      "output": "53f13ae99ed53bd3"
+    },
+    "admin.toolUsage.offered.memory": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "068761d8ca035991"
+    },
+    "admin.toolUsage.offered.research": {
+      "source": "a12b73cf58da594f",
+      "output": "a156749cfa0993ca"
+    },
+    "admin.toolUsage.offeredOn": {
+      "source": "4eaa765a5ee2c49e",
+      "output": "b1f2729e35779911"
+    },
+    "admin.toolUsage.outcome": {
+      "source": "8728cf4697c2072e",
+      "output": "804254a4851f2ebb"
+    },
+    "admin.toolUsage.rangeLabel": {
+      "source": "ab0f2fd5b2501811",
+      "output": "7514b2438ec728d7"
+    },
+    "admin.toolUsage.ranges.month": {
+      "source": "581fac5552a7b315",
+      "output": "083e5663a1dc1340"
+    },
+    "admin.toolUsage.ranges.quarter": {
+      "source": "e1b1a7956b2a0aed",
+      "output": "c717f0bd9cfee525"
+    },
+    "admin.toolUsage.ranges.week": {
+      "source": "cc40c59738eb2f6d",
+      "output": "5bc3e1ab8f3f4263"
+    },
+    "admin.toolUsage.ranges.year": {
+      "source": "8ff948a5a7befc2d",
+      "output": "b3b9f3b31266653b"
+    },
+    "admin.toolUsage.refusals": {
+      "source": "713b22913d0fcd78",
+      "output": "cdce1ac2801898d9"
+    },
+    "admin.toolUsage.surfaceLabel": {
+      "source": "98ab8fc819bcf997",
+      "output": "c26b3ed4ce70e202"
+    },
+    "admin.toolUsage.surfaces.ai": {
+      "source": "fd184691f9867a82",
+      "output": "11fb682be0a0233d"
+    },
+    "admin.toolUsage.surfaces.all": {
+      "source": "3801a35c51822839",
+      "output": "3801a35c51822839"
+    },
+    "admin.toolUsage.surfaces.mcpHttp": {
+      "source": "fe78edb9098b68cc",
+      "output": "b7dfc64b101e23f9"
+    },
+    "admin.toolUsage.surfaces.mcpStdio": {
+      "source": "d7917f7e682aae59",
+      "output": "179001670f141a9a"
+    },
+    "admin.toolUsage.tool": {
+      "source": "bf1349a8663e5a85",
+      "output": "2e53bdcd0740867b"
+    },
+    "admin.toolUsage.total": {
+      "source": "a36bce47fdac8f55",
+      "output": "127fcc31cd61b1ac"
+    },
+    "admin.toolUsage.unusedCaption": {
+      "source": "76df19edb90ccab7",
+      "output": "5ef34879a5c97981"
+    },
+    "admin.toolUsage.unusedReadout": {
+      "source": "3c29c1e1d4091795",
+      "output": "8521e7241bb549ca"
+    },
+    "admin.toolUsage.unusedTitle": {
+      "source": "79df8aeedd0f6e94",
+      "output": "b4824a2dcdd84692"
+    },
+    "admin.toolUsage.unusedValue": {
+      "source": "09fc6d4f1b84aa55",
+      "output": "b83f9c0eec1b7e2a"
+    },
+    "admin.toolUsage.usedTitle": {
+      "source": "d1981f1cd9176e7b",
+      "output": "f3c57da588f491d1"
+    },
+    "admin.toolUsage.viaDispatcher": {
+      "source": "0340d20bf570950a",
+      "output": "45c2c882b90e201c"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -147060,6 +148188,30 @@
       "source": "5dde50b3ea217ac7",
       "output": "67ceb01233e9a46a"
     },
+    "features.werkzeugnutzung.details.p1": {
+      "source": "ce62009cfa33ba7b",
+      "output": "6f08fb8ec4740eba"
+    },
+    "features.werkzeugnutzung.details.p2": {
+      "source": "6b50354e2633ef95",
+      "output": "1e6df894aa792665"
+    },
+    "features.werkzeugnutzung.details.p3": {
+      "source": "2541210bdb34a5d3",
+      "output": "71d9c1724f303807"
+    },
+    "features.werkzeugnutzung.summary": {
+      "source": "c183aa22015851b4",
+      "output": "93f5e9dc5eb80ae6"
+    },
+    "features.werkzeugnutzung.title": {
+      "source": "f6b2eb3a721472ee",
+      "output": "b36aa0066f644f00"
+    },
+    "features.werkzeugnutzung.where": {
+      "source": "206ca76f468de8d8",
+      "output": "462b1e5c5aaf1f47"
+    },
     "features.wissenskarte-zeitraffer.details.p1": {
       "source": "6b7c3726bf711734",
       "output": "86e9046c965731c6"
@@ -155272,6 +156424,14 @@
       "source": "61c07c4cc0eb271d",
       "output": "e47120293e652968"
     },
+    "shell.paletteCommands.navigation.adminTools.keywords": {
+      "source": "e004be0ade3303c4",
+      "output": "9173bf013ec6dd40"
+    },
+    "shell.paletteCommands.navigation.adminTools.label": {
+      "source": "f6b2eb3a721472ee",
+      "output": "2e2108d56eae3636"
+    },
     "shell.paletteCommands.navigation.adminUsage.keywords": {
       "source": "24b051b1413cdaa7",
       "output": "64f47a6f353220a4"
@@ -161298,6 +162458,10 @@
       "source": "4a6d2dcf3b9c9962",
       "output": "ce2269b5c9e401ae"
     },
+    "admin.nav.tools": {
+      "source": "3f0eefe1fd3c2630",
+      "output": "d5a88eb012d57905"
+    },
     "admin.nav.usage": {
       "source": "1b4364056584c0b8",
       "output": "ee58a2bb58fd5706"
@@ -161541,6 +162705,202 @@
     "admin.storage.workspace": {
       "source": "6a85b5763fef3b14",
       "output": "6b7b555739c94f2c"
+    },
+    "admin.toolUsage.allOk": {
+      "source": "93e444fc94e16ca3",
+      "output": "610e2eb320ea5b67"
+    },
+    "admin.toolUsage.allUsedDescription": {
+      "source": "2fbc998482e7907d",
+      "output": "cf5bb13b78048c89"
+    },
+    "admin.toolUsage.allUsedTitle": {
+      "source": "192f9f2c0017c094",
+      "output": "083dda1593ee4775"
+    },
+    "admin.toolUsage.calls": {
+      "source": "f646557fa73fc785",
+      "output": "e952062e3c89437d"
+    },
+    "admin.toolUsage.callsNote": {
+      "source": "0fcdc1f81b66a1e7",
+      "output": "0ea7de64993d27b8"
+    },
+    "admin.toolUsage.caption": {
+      "source": "7340ba8ae0f3b030",
+      "output": "0037ad4b16e8ea4c"
+    },
+    "admin.toolUsage.countedSince": {
+      "source": "7f0f2e1eb26acff2",
+      "output": "dabe8cf84429e8c2"
+    },
+    "admin.toolUsage.errors": {
+      "source": "21d845936646ea49",
+      "output": "ffbdf415c4c9fa12"
+    },
+    "admin.toolUsage.explanation": {
+      "source": "ecf80e849382ee68",
+      "output": "9f06f7f14a46f814"
+    },
+    "admin.toolUsage.failures": {
+      "source": "fe26620b86c11586",
+      "output": "2055bff023d1f709"
+    },
+    "admin.toolUsage.failuresNote": {
+      "source": "d9a700458a32a45b",
+      "output": "fa29bcf8dc5bbff5"
+    },
+    "admin.toolUsage.filterLabel": {
+      "source": "31fe43f2599a3718",
+      "output": "125adb8146da86c0"
+    },
+    "admin.toolUsage.filters.unused": {
+      "source": "4d0572941fa9f69f",
+      "output": "8c0fde9311766745"
+    },
+    "admin.toolUsage.filters.used": {
+      "source": "3a0c42132dc3feb1",
+      "output": "300380493fb5911c"
+    },
+    "admin.toolUsage.lastCalled": {
+      "source": "9d4655937cc764db",
+      "output": "fb3c2d8aaaf2887c"
+    },
+    "admin.toolUsage.lastKnown": {
+      "source": "2c9d74746f97999a",
+      "output": "0db73571fae38509"
+    },
+    "admin.toolUsage.loadFailed": {
+      "source": "7dc0fc39fe2ab8d4",
+      "output": "1b5f45808e62ee7f"
+    },
+    "admin.toolUsage.loading": {
+      "source": "967ff645f971d0a2",
+      "output": "54625080925dc829"
+    },
+    "admin.toolUsage.neverCounted": {
+      "source": "cd5b158f21b7588b",
+      "output": "087491b4917b7ad3"
+    },
+    "admin.toolUsage.noCallsDescription": {
+      "source": "ceae858d5e7a7f55",
+      "output": "c562a30203c167aa"
+    },
+    "admin.toolUsage.noCallsTitle": {
+      "source": "bb2f9ba15411d10f",
+      "output": "45b85956cf77ef6a"
+    },
+    "admin.toolUsage.notInCatalogue": {
+      "source": "9c19a592d50e2d1d",
+      "output": "de4f9ac52c6330be"
+    },
+    "admin.toolUsage.nothingCounted": {
+      "source": "f354dd75ee43fcfd",
+      "output": "9ff1a561b6cb71df"
+    },
+    "admin.toolUsage.ofCalls": {
+      "source": "8c6fdf7a99536703",
+      "output": "ee6a503e6b46b861"
+    },
+    "admin.toolUsage.offered.ai": {
+      "source": "fd184691f9867a82",
+      "output": "11fb682be0a0233d"
+    },
+    "admin.toolUsage.offered.mcp": {
+      "source": "53f13ae99ed53bd3",
+      "output": "53f13ae99ed53bd3"
+    },
+    "admin.toolUsage.offered.memory": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "410591de15bc682d"
+    },
+    "admin.toolUsage.offered.research": {
+      "source": "a12b73cf58da594f",
+      "output": "e73da6141da5c1dd"
+    },
+    "admin.toolUsage.offeredOn": {
+      "source": "4eaa765a5ee2c49e",
+      "output": "6a62895b77a2de46"
+    },
+    "admin.toolUsage.outcome": {
+      "source": "8728cf4697c2072e",
+      "output": "931647da0d5b88f2"
+    },
+    "admin.toolUsage.rangeLabel": {
+      "source": "ab0f2fd5b2501811",
+      "output": "e91f305dfc22a22c"
+    },
+    "admin.toolUsage.ranges.month": {
+      "source": "581fac5552a7b315",
+      "output": "090796f598ec2e36"
+    },
+    "admin.toolUsage.ranges.quarter": {
+      "source": "e1b1a7956b2a0aed",
+      "output": "5b2a678c4ed5b579"
+    },
+    "admin.toolUsage.ranges.week": {
+      "source": "cc40c59738eb2f6d",
+      "output": "6eb0433150d78901"
+    },
+    "admin.toolUsage.ranges.year": {
+      "source": "8ff948a5a7befc2d",
+      "output": "6b7ae78b7492feda"
+    },
+    "admin.toolUsage.refusals": {
+      "source": "713b22913d0fcd78",
+      "output": "aaf3c4c442437cff"
+    },
+    "admin.toolUsage.surfaceLabel": {
+      "source": "98ab8fc819bcf997",
+      "output": "ee8c0630b6d8f834"
+    },
+    "admin.toolUsage.surfaces.ai": {
+      "source": "fd184691f9867a82",
+      "output": "11fb682be0a0233d"
+    },
+    "admin.toolUsage.surfaces.all": {
+      "source": "3801a35c51822839",
+      "output": "11366eeda2682659"
+    },
+    "admin.toolUsage.surfaces.mcpHttp": {
+      "source": "fe78edb9098b68cc",
+      "output": "fc74139d1c5c8c1e"
+    },
+    "admin.toolUsage.surfaces.mcpStdio": {
+      "source": "d7917f7e682aae59",
+      "output": "3d9b47112b81a33c"
+    },
+    "admin.toolUsage.tool": {
+      "source": "bf1349a8663e5a85",
+      "output": "86286aa383463b17"
+    },
+    "admin.toolUsage.total": {
+      "source": "a36bce47fdac8f55",
+      "output": "41b1e9306d610248"
+    },
+    "admin.toolUsage.unusedCaption": {
+      "source": "76df19edb90ccab7",
+      "output": "1d1c5aa5b62fefe6"
+    },
+    "admin.toolUsage.unusedReadout": {
+      "source": "3c29c1e1d4091795",
+      "output": "fbcd376eaabf4540"
+    },
+    "admin.toolUsage.unusedTitle": {
+      "source": "79df8aeedd0f6e94",
+      "output": "78a0c5f945a6ca49"
+    },
+    "admin.toolUsage.unusedValue": {
+      "source": "09fc6d4f1b84aa55",
+      "output": "26bb2f9710ede1e8"
+    },
+    "admin.toolUsage.usedTitle": {
+      "source": "d1981f1cd9176e7b",
+      "output": "8304539787918840"
+    },
+    "admin.toolUsage.viaDispatcher": {
+      "source": "0340d20bf570950a",
+      "output": "7402fc59b0964d05"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -179002,6 +180362,30 @@
       "source": "5dde50b3ea217ac7",
       "output": "5b1b2a67483d67b2"
     },
+    "features.werkzeugnutzung.details.p1": {
+      "source": "ce62009cfa33ba7b",
+      "output": "55af999efe5c04ce"
+    },
+    "features.werkzeugnutzung.details.p2": {
+      "source": "6b50354e2633ef95",
+      "output": "36aee6613c483834"
+    },
+    "features.werkzeugnutzung.details.p3": {
+      "source": "2541210bdb34a5d3",
+      "output": "92eb43f6564986e2"
+    },
+    "features.werkzeugnutzung.summary": {
+      "source": "c183aa22015851b4",
+      "output": "e9e728ae7bfb70ff"
+    },
+    "features.werkzeugnutzung.title": {
+      "source": "f6b2eb3a721472ee",
+      "output": "47e62a99298e486e"
+    },
+    "features.werkzeugnutzung.where": {
+      "source": "206ca76f468de8d8",
+      "output": "344cd062f64f6d93"
+    },
     "features.wissenskarte-zeitraffer.details.p1": {
       "source": "6b7c3726bf711734",
       "output": "25cd4fe6529d9cba"
@@ -187214,6 +188598,14 @@
       "source": "61c07c4cc0eb271d",
       "output": "2da988e4a4a48827"
     },
+    "shell.paletteCommands.navigation.adminTools.keywords": {
+      "source": "e004be0ade3303c4",
+      "output": "5a966b656b5e0adf"
+    },
+    "shell.paletteCommands.navigation.adminTools.label": {
+      "source": "f6b2eb3a721472ee",
+      "output": "47e62a99298e486e"
+    },
     "shell.paletteCommands.navigation.adminUsage.keywords": {
       "source": "24b051b1413cdaa7",
       "output": "97b5bd3d77b7c482"
@@ -193240,6 +194632,10 @@
       "source": "4a6d2dcf3b9c9962",
       "output": "74c872c96ca126de"
     },
+    "admin.nav.tools": {
+      "source": "3f0eefe1fd3c2630",
+      "output": "b96a67bfde3ea52a"
+    },
     "admin.nav.usage": {
       "source": "1b4364056584c0b8",
       "output": "da8920821e236009"
@@ -193483,6 +194879,202 @@
     "admin.storage.workspace": {
       "source": "6a85b5763fef3b14",
       "output": "eafcdf825d56b016"
+    },
+    "admin.toolUsage.allOk": {
+      "source": "93e444fc94e16ca3",
+      "output": "2105063ec31905ea"
+    },
+    "admin.toolUsage.allUsedDescription": {
+      "source": "2fbc998482e7907d",
+      "output": "bc0e1e276a896ff7"
+    },
+    "admin.toolUsage.allUsedTitle": {
+      "source": "192f9f2c0017c094",
+      "output": "c204db7cc68f3768"
+    },
+    "admin.toolUsage.calls": {
+      "source": "f646557fa73fc785",
+      "output": "3a05959609c02ce4"
+    },
+    "admin.toolUsage.callsNote": {
+      "source": "0fcdc1f81b66a1e7",
+      "output": "36c812c68c6a8853"
+    },
+    "admin.toolUsage.caption": {
+      "source": "7340ba8ae0f3b030",
+      "output": "198ea867aecc56e8"
+    },
+    "admin.toolUsage.countedSince": {
+      "source": "7f0f2e1eb26acff2",
+      "output": "5c88134456230d0c"
+    },
+    "admin.toolUsage.errors": {
+      "source": "21d845936646ea49",
+      "output": "62f5d5db3c622bc1"
+    },
+    "admin.toolUsage.explanation": {
+      "source": "ecf80e849382ee68",
+      "output": "0dddfd81a5d3bc5d"
+    },
+    "admin.toolUsage.failures": {
+      "source": "fe26620b86c11586",
+      "output": "f506637f0d6e8e7c"
+    },
+    "admin.toolUsage.failuresNote": {
+      "source": "d9a700458a32a45b",
+      "output": "a5e9e59beb76b680"
+    },
+    "admin.toolUsage.filterLabel": {
+      "source": "31fe43f2599a3718",
+      "output": "eb89cbdedb2da061"
+    },
+    "admin.toolUsage.filters.unused": {
+      "source": "4d0572941fa9f69f",
+      "output": "666b3984b1fcc679"
+    },
+    "admin.toolUsage.filters.used": {
+      "source": "3a0c42132dc3feb1",
+      "output": "6e96e1bebeb51a77"
+    },
+    "admin.toolUsage.lastCalled": {
+      "source": "9d4655937cc764db",
+      "output": "ee7a5b9b9db64237"
+    },
+    "admin.toolUsage.lastKnown": {
+      "source": "2c9d74746f97999a",
+      "output": "ea9271c472657172"
+    },
+    "admin.toolUsage.loadFailed": {
+      "source": "7dc0fc39fe2ab8d4",
+      "output": "cce61a1ceba51f16"
+    },
+    "admin.toolUsage.loading": {
+      "source": "967ff645f971d0a2",
+      "output": "3fa96af65b4eba2f"
+    },
+    "admin.toolUsage.neverCounted": {
+      "source": "cd5b158f21b7588b",
+      "output": "f2ca158b12264b2e"
+    },
+    "admin.toolUsage.noCallsDescription": {
+      "source": "ceae858d5e7a7f55",
+      "output": "a4d0446c1a39f954"
+    },
+    "admin.toolUsage.noCallsTitle": {
+      "source": "bb2f9ba15411d10f",
+      "output": "1a81f7e4f4681bff"
+    },
+    "admin.toolUsage.notInCatalogue": {
+      "source": "9c19a592d50e2d1d",
+      "output": "686a7c5b91c27566"
+    },
+    "admin.toolUsage.nothingCounted": {
+      "source": "f354dd75ee43fcfd",
+      "output": "a8534dc583f36b92"
+    },
+    "admin.toolUsage.ofCalls": {
+      "source": "8c6fdf7a99536703",
+      "output": "b0ea4d790295ba57"
+    },
+    "admin.toolUsage.offered.ai": {
+      "source": "fd184691f9867a82",
+      "output": "a75d067fa44bca81"
+    },
+    "admin.toolUsage.offered.mcp": {
+      "source": "53f13ae99ed53bd3",
+      "output": "53f13ae99ed53bd3"
+    },
+    "admin.toolUsage.offered.memory": {
+      "source": "06ced26bdf4fb1b0",
+      "output": "f76ad35b3b87a5e3"
+    },
+    "admin.toolUsage.offered.research": {
+      "source": "a12b73cf58da594f",
+      "output": "589b48ed96e5dede"
+    },
+    "admin.toolUsage.offeredOn": {
+      "source": "4eaa765a5ee2c49e",
+      "output": "34e6d9cf8cf7b60d"
+    },
+    "admin.toolUsage.outcome": {
+      "source": "8728cf4697c2072e",
+      "output": "a71bc39fe3f33e42"
+    },
+    "admin.toolUsage.rangeLabel": {
+      "source": "ab0f2fd5b2501811",
+      "output": "162459d223dc72e5"
+    },
+    "admin.toolUsage.ranges.month": {
+      "source": "581fac5552a7b315",
+      "output": "59c86fb6958adc3f"
+    },
+    "admin.toolUsage.ranges.quarter": {
+      "source": "e1b1a7956b2a0aed",
+      "output": "f168ccc814c48c70"
+    },
+    "admin.toolUsage.ranges.week": {
+      "source": "cc40c59738eb2f6d",
+      "output": "23060decf8cd5c53"
+    },
+    "admin.toolUsage.ranges.year": {
+      "source": "8ff948a5a7befc2d",
+      "output": "81e540be74763735"
+    },
+    "admin.toolUsage.refusals": {
+      "source": "713b22913d0fcd78",
+      "output": "2a9dd3787b8e6c84"
+    },
+    "admin.toolUsage.surfaceLabel": {
+      "source": "98ab8fc819bcf997",
+      "output": "4598def82ae4f742"
+    },
+    "admin.toolUsage.surfaces.ai": {
+      "source": "fd184691f9867a82",
+      "output": "a75d067fa44bca81"
+    },
+    "admin.toolUsage.surfaces.all": {
+      "source": "3801a35c51822839",
+      "output": "aff4d19d6ee43b20"
+    },
+    "admin.toolUsage.surfaces.mcpHttp": {
+      "source": "fe78edb9098b68cc",
+      "output": "b7dfc64b101e23f9"
+    },
+    "admin.toolUsage.surfaces.mcpStdio": {
+      "source": "d7917f7e682aae59",
+      "output": "179001670f141a9a"
+    },
+    "admin.toolUsage.tool": {
+      "source": "bf1349a8663e5a85",
+      "output": "c188272ba40c3f9d"
+    },
+    "admin.toolUsage.total": {
+      "source": "a36bce47fdac8f55",
+      "output": "c9b3c38247f744e1"
+    },
+    "admin.toolUsage.unusedCaption": {
+      "source": "76df19edb90ccab7",
+      "output": "ce49b807585f21f2"
+    },
+    "admin.toolUsage.unusedReadout": {
+      "source": "3c29c1e1d4091795",
+      "output": "2a9232294ee8d1de"
+    },
+    "admin.toolUsage.unusedTitle": {
+      "source": "79df8aeedd0f6e94",
+      "output": "ae1e394d36e8462d"
+    },
+    "admin.toolUsage.unusedValue": {
+      "source": "09fc6d4f1b84aa55",
+      "output": "d5fe0e14912acce0"
+    },
+    "admin.toolUsage.usedTitle": {
+      "source": "d1981f1cd9176e7b",
+      "output": "bd17c45e488245ef"
+    },
+    "admin.toolUsage.viaDispatcher": {
+      "source": "0340d20bf570950a",
+      "output": "42725d2d595b00ba"
     },
     "admin.usage.breakdown.cancelled": {
       "source": "48ba5acadea071f4",
@@ -210944,6 +212536,30 @@
       "source": "5dde50b3ea217ac7",
       "output": "29b2f84a2e7e6032"
     },
+    "features.werkzeugnutzung.details.p1": {
+      "source": "ce62009cfa33ba7b",
+      "output": "0fe2bfa2cc9a277f"
+    },
+    "features.werkzeugnutzung.details.p2": {
+      "source": "6b50354e2633ef95",
+      "output": "46888176d4f6af15"
+    },
+    "features.werkzeugnutzung.details.p3": {
+      "source": "2541210bdb34a5d3",
+      "output": "0d95f8d735eed228"
+    },
+    "features.werkzeugnutzung.summary": {
+      "source": "c183aa22015851b4",
+      "output": "8d0f7214ac664f27"
+    },
+    "features.werkzeugnutzung.title": {
+      "source": "f6b2eb3a721472ee",
+      "output": "2c97dd657503b2a3"
+    },
+    "features.werkzeugnutzung.where": {
+      "source": "206ca76f468de8d8",
+      "output": "c16590d761483f20"
+    },
     "features.wissenskarte-zeitraffer.details.p1": {
       "source": "6b7c3726bf711734",
       "output": "da5cb4633279f917"
@@ -219155,6 +220771,14 @@
     "shell.paletteCommands.navigation.adminStorage.label": {
       "source": "61c07c4cc0eb271d",
       "output": "7fa814df1a5b2fde"
+    },
+    "shell.paletteCommands.navigation.adminTools.keywords": {
+      "source": "e004be0ade3303c4",
+      "output": "c2ed49bc5296753f"
+    },
+    "shell.paletteCommands.navigation.adminTools.label": {
+      "source": "f6b2eb3a721472ee",
+      "output": "2c97dd657503b2a3"
     },
     "shell.paletteCommands.navigation.adminUsage.keywords": {
       "source": "24b051b1413cdaa7",

@@ -2006,6 +2006,16 @@
     },
     "where": "Amministrazione, Archiviazione."
   },
+  "werkzeugnutzung": {
+    "title": "Utilizzo degli strumenti",
+    "summary": "Chi amministra può vedere quante volte è stato chiamato ogni strumento: dall’IA integrata, via MCP tramite HTTP e via MCP tramite stdio, con errori, rifiuti e l’ultima chiamata. Un interruttore mostra gli strumenti che nessuno ha usato nel periodo indicato.",
+    "details": {
+      "p1": "Ogni chiamata a uno strumento viene conteggiata dove viene eseguita: nell’esecuzione dell’IA, nell’accesso MCP tramite rete e nel server MCP avviato sul proprio computer da un programma come Claude Code. Se un agente chiama uno strumento tramite exo_tool_read, exo_tool_write o exo_tool_execute, la chiamata viene attribuita allo strumento vero e proprio, e il dispatcher la conteggia separatamente a sua volta.",
+      "p2": "Viene memorizzato solo un numero per giorno, strumento, interfaccia ed esito. Nessun argomento, nessuna risposta, nessuna pagina e nessuna persona: la panoramica indica quali strumenti sono necessari, non chi li usa. I numeri rimangono per 400 giorni, dopodiché una manutenzione notturna li rimuove. Le chiamate dell’IA integrata risalgono fino a ottobre 2026.",
+      "p3": "La chiamata a uno strumento non attende mai il conteggio e non fallisce mai a causa di esso. Gli agenti con privilegi di amministrazione leggono gli stessi numeri con exo_tool_usage."
+    },
+    "where": "Amministrazione, Strumenti, oppure Strg+K «Utilizzo degli strumenti»."
+  },
   "speichergrenze-je-arbeitsbereich": {
     "title": "Limite di archiviazione per area di lavoro",
     "summary": "I responsabili stabiliscono lo spazio massimo che un’area di lavoro può occupare con i suoi file: un limite per tutte le aree di lavoro e, dove necessario, uno più restrittivo per aree specifiche. Un caricamento che supererebbe la soglia viene rifiutato con un messaggio chiaro. Senza questa impostazione non c’è alcun limite.",

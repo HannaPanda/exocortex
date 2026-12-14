@@ -2006,6 +2006,16 @@
     },
     "where": "Beheer, Opslag."
   },
+  "werkzeugnutzung": {
+    "title": "Gereedschapsgebruik",
+    "summary": "Beheerders zien hoe vaak elk gereedschap is aangeroepen: door de ingebouwde AI, via MCP per HTTP en via MCP per stdio, inclusief fouten, weigeringen en de laatste aanroep. Een schakelaar toont de gereedschappen die in die periode door niemand zijn gebruikt.",
+    "details": {
+      "p1": "Elke gereedschapsaanroep wordt geteld waar hij wordt uitgevoerd: in de AI-uitvoering, in de MCP-toegang via het netwerk en in de MCP-server die een programma zoals Claude Code op je eigen computer start. Roept een agent een gereedschap aan via exo_tool_read, exo_tool_write of exo_tool_execute, dan staat de aanroep bij het eigenlijke gereedschap en telt de dispatcher daarnaast nog eens apart voor zichzelf.",
+      "p2": "Er wordt alleen een getal per dag, gereedschap, interface en uitkomst opgeslagen. Geen argumenten, geen antwoorden, geen pagina’s en geen personen: het overzicht toont welke gereedschappen worden gebruikt, niet wie ze gebruikt. De getallen blijven 400 dagen bewaard, waarna een nachtelijke onderhoudstaak ze verwijdert. De aanroepen van de ingebouwde AI gaan terug tot oktober 2026.",
+      "p3": "Een gereedschapsaanroep wacht nooit op de telling en mislukt er ook nooit door. Agenten met beheerdersrechten lezen dezelfde getallen uit met exo_tool_usage."
+    },
+    "where": "Beheer, Gereedschappen, of Strg+K „Gereedschapsgebruik”."
+  },
   "speichergrenze-je-arbeitsbereich": {
     "title": "Opslaglimiet per werkruimte",
     "summary": "Beheerders bepalen hoeveel ruimte een werkruimte met zijn bestanden maximaal mag innemen: één limiet voor alle werkruimten en, waar nodig, een strengere voor individuele. Een upload die hieroverheen zou gaan, wordt geweigerd met een duidelijke melding. Zonder instelling geldt er geen limiet.",

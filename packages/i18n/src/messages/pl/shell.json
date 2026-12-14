@@ -450,6 +450,10 @@
         "label": "Pamięć na obszar roboczy",
         "keywords": "pamięć pliki załączniki rozmiar miejsce gigabajty storage bucket koszty administracja"
       },
+      "adminTools": {
+        "label": "Użycie narzędzi",
+        "keywords": "narzędzia tools mcp wywołania użycie statystyki nieużywane nigdy nie użyte stdio http ai ki administracja"
+      },
       "adminUsers": {
         "label": "Zarządzaj użytkownikami",
         "keywords": "użytkownicy użytkownik konta osoby user blokada administracja"

@@ -13,6 +13,7 @@
     "models": "AI models",
     "usage": "Usage",
     "storage": "Storage",
+    "tools": "Tools",
     "users": "Users",
     "agents": "Agents"
   },
@@ -417,5 +418,64 @@
       "cancel": "Cancel",
       "failed": "The limit could not be saved."
     }
+  },
+  "toolUsage": {
+    "rangeLabel": "Time range",
+    "ranges": {
+      "week": "7 days",
+      "month": "30 days",
+      "quarter": "90 days",
+      "year": "1 year"
+    },
+    "surfaceLabel": "Surface",
+    "surfaces": {
+      "all": "All",
+      "ai": "AI",
+      "mcpHttp": "MCP over HTTP",
+      "mcpStdio": "MCP over stdio"
+    },
+    "filterLabel": "Which tools",
+    "filters": {
+      "used": "Used",
+      "unused": "Never used"
+    },
+    "loading": "Counting tool calls…",
+    "loadFailed": "Could not load tool usage",
+    "calls": "Calls",
+    "callsNote": "AI {ai}, HTTP {http}, stdio {stdio}",
+    "failures": "Failed",
+    "failuresNote": "{errors} with error, {refusals} refused",
+    "unusedReadout": "Unused",
+    "unusedValue": "{unused} of {catalogue}",
+    "countedSince": "counted since {date}",
+    "nothingCounted": "nothing counted yet",
+    "explanation": "Every tool call is counted where it runs, as a daily count per tool, surface, and outcome. No arguments, no responses, no users. Whatever a dispatcher like exo_tool_read executed is listed under the actual tool. Counts are kept for 400 days.",
+    "usedTitle": "By calls",
+    "unusedTitle": "Never called in time range",
+    "caption": "How often each tool was called in the time range, per surface, with errors, refusals, and the last call.",
+    "unusedCaption": "Tools in the catalogue that nobody called in the time range, with the last call recorded in the counts.",
+    "tool": "Tool",
+    "total": "Total",
+    "outcome": "Outcome",
+    "lastCalled": "Last called",
+    "lastKnown": "Last known call",
+    "offeredOn": "Available for",
+    "offered": {
+      "ai": "AI",
+      "mcp": "MCP",
+      "research": "Research",
+      "memory": "Memory"
+    },
+    "neverCounted": "never",
+    "allOk": "all OK",
+    "errors": "{count, plural, one {# error} other {# errors}}",
+    "refusals": "{count, plural, one {# refusal} other {# refusals}}",
+    "ofCalls": "of {count} calls",
+    "viaDispatcher": "{count, plural, one {# via a dispatcher} other {# via dispatchers}}",
+    "notInCatalogue": "no longer in catalogue",
+    "noCallsTitle": "No calls in this time period",
+    "noCallsDescription": "As soon as a tool is called, by AI or via MCP, it will appear here.",
+    "allUsedTitle": "Every tool was called",
+    "allUsedDescription": "In the selected time period, every tool in this interface’s catalogue has at least one call."
   }
 }

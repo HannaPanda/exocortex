@@ -13,6 +13,7 @@
     "models": "AI-modellen",
     "usage": "Gebruik",
     "storage": "Opslag",
+    "tools": "Tools",
     "users": "Gebruikers",
     "agents": "Agents"
   },
@@ -417,5 +418,64 @@
       "cancel": "Annuleren",
       "failed": "De limiet kon niet worden opgeslagen."
     }
+  },
+  "toolUsage": {
+    "rangeLabel": "Periode",
+    "ranges": {
+      "week": "7 dagen",
+      "month": "30 dagen",
+      "quarter": "90 dagen",
+      "year": "1 jaar"
+    },
+    "surfaceLabel": "Interface",
+    "surfaces": {
+      "all": "Alle",
+      "ai": "AI",
+      "mcpHttp": "MCP via HTTP",
+      "mcpStdio": "MCP via stdio"
+    },
+    "filterLabel": "Welke tools",
+    "filters": {
+      "used": "Gebruikte",
+      "unused": "Nooit gebruikt"
+    },
+    "loading": "Tool-aanroepen worden geteld…",
+    "loadFailed": "Toolgebruik kon niet worden geladen",
+    "calls": "Aanroepen",
+    "callsNote": "AI {ai}, HTTP {http}, stdio {stdio}",
+    "failures": "Mislukt",
+    "failuresNote": "{errors} met fout, {refusals} geweigerd",
+    "unusedReadout": "Zonder aanroep",
+    "unusedValue": "{unused} van {catalogue}",
+    "countedSince": "geteld sinds {date}",
+    "nothingCounted": "nog niets geteld",
+    "explanation": "Elke tool-aanroep wordt geteld waar hij wordt uitgevoerd, als een aantal per dag, tool, interface en resultaat. Geen argumenten, geen antwoorden, geen personen. Wat een dispatcher zoals exo_tool_read heeft uitgevoerd, staat bij de eigenlijke tool. De gegevens blijven 400 dagen bewaard.",
+    "usedTitle": "Op aantal aanroepen",
+    "unusedTitle": "In deze periode nooit aangeroepen",
+    "caption": "Hoe vaak elke tool in de periode is aangeroepen, per interface, inclusief fouten, weigeringen en de laatste aanroep.",
+    "unusedCaption": "Tools in de catalogus die in deze periode door niemand zijn aangeroepen, met de laatste aanroep die de telling nog kent.",
+    "tool": "Tool",
+    "total": "Totaal",
+    "outcome": "Resultaat",
+    "lastCalled": "Laatst",
+    "lastKnown": "Laatst bekende aanroep",
+    "offeredOn": "Aangeboden voor",
+    "offered": {
+      "ai": "AI",
+      "mcp": "MCP",
+      "research": "Onderzoek",
+      "memory": "geheugen"
+    },
+    "neverCounted": "nooit",
+    "allOk": "alles ok",
+    "errors": "{count, plural, one {# fout} other {# fouten}}",
+    "refusals": "{count, plural, one {# geweigerd} other {# geweigerd}}",
+    "ofCalls": "van {count} aanroepen",
+    "viaDispatcher": "{count, plural, one {# via een dispatcher} other {# via dispatchers}}",
+    "notInCatalogue": "niet meer in de catalogus",
+    "noCallsTitle": "Geen aanroepen in deze periode",
+    "noCallsDescription": "Zodra een tool wordt aangeroepen, door de AI of via MCP, verschijnt deze hier.",
+    "allUsedTitle": "Elke tool is aangeroepen",
+    "allUsedDescription": "In de geselecteerde periode is elke tool in de catalogus van deze interface minstens één keer aangeroepen."
   }
 }

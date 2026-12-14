@@ -14,6 +14,7 @@ import {
   UsersIcon,
   WaypointsIcon,
   WorkflowIcon,
+  WrenchIcon,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
@@ -53,6 +54,7 @@ interface PageDoc {
     | 'adminModels'
     | 'adminUsage'
     | 'adminStorage'
+    | 'adminTools'
     | 'adminUsers'
     | 'adminAgents';
   icon: LucideIcon;
@@ -72,6 +74,7 @@ const PAGE_DOCS: readonly PageDoc[] = [
   { place: 'adminModels', icon: CpuIcon, path: () => '/admin/ki-modelle', admin: true },
   { place: 'adminUsage', icon: ChartColumnIcon, path: () => '/admin/nutzung', admin: true },
   { place: 'adminStorage', icon: HardDriveIcon, path: () => '/admin/speicher', admin: true },
+  { place: 'adminTools', icon: WrenchIcon, path: () => '/admin/werkzeuge', admin: true },
   { place: 'adminUsers', icon: UsersIcon, path: () => '/admin/nutzer', admin: true },
   { place: 'adminAgents', icon: BotIcon, path: () => '/admin/agenten', admin: true },
 ];

@@ -13,6 +13,7 @@
     "models": "Modelos de IA",
     "usage": "Uso",
     "storage": "Armazenamento",
+    "tools": "Ferramentas",
     "users": "Usuários",
     "agents": "Agentes"
   },
@@ -417,5 +418,64 @@
       "cancel": "Cancelar",
       "failed": "Não foi possível salvar o limite."
     }
+  },
+  "toolUsage": {
+    "rangeLabel": "Período",
+    "ranges": {
+      "week": "7 dias",
+      "month": "30 dias",
+      "quarter": "90 dias",
+      "year": "1 ano"
+    },
+    "surfaceLabel": "Superfície",
+    "surfaces": {
+      "all": "Todas",
+      "ai": "IA",
+      "mcpHttp": "MCP via HTTP",
+      "mcpStdio": "MCP via stdio"
+    },
+    "filterLabel": "Quais ferramentas",
+    "filters": {
+      "used": "Usadas",
+      "unused": "Nunca usadas"
+    },
+    "loading": "Contando chamadas de ferramentas…",
+    "loadFailed": "Não foi possível carregar o uso das ferramentas",
+    "calls": "Chamadas",
+    "callsNote": "IA {ai}, HTTP {http}, stdio {stdio}",
+    "failures": "Falhas",
+    "failuresNote": "{errors} com erro, {refusals} recusadas",
+    "unusedReadout": "Sem chamadas",
+    "unusedValue": "{unused} de {catalogue}",
+    "countedSince": "contabilizado desde {date}",
+    "nothingCounted": "nada contabilizado ainda",
+    "explanation": "Cada chamada de ferramenta é contabilizada onde é executada, como um número por dia, ferramenta, superfície e resultado. Sem argumentos, sem respostas, sem pessoas. O que um dispatcher como exo_tool_read executou aparece na ferramenta real. Os números ficam guardados por 400 dias.",
+    "usedTitle": "Por chamadas",
+    "unusedTitle": "Nunca chamadas no período",
+    "caption": "Quantas vezes cada ferramenta foi chamada no período, por superfície, com erros, recusas e a última chamada.",
+    "unusedCaption": "Ferramentas do catálogo que ninguém chamou no período, com a última chamada registrada pela contagem.",
+    "tool": "Ferramenta",
+    "total": "Total",
+    "outcome": "Resultado",
+    "lastCalled": "Última vez",
+    "lastKnown": "Última chamada conhecida",
+    "offeredOn": "Oferecido para",
+    "offered": {
+      "ai": "IA",
+      "mcp": "MCP",
+      "research": "Pesquisa",
+      "memory": "memória"
+    },
+    "neverCounted": "nunca",
+    "allOk": "tudo ok",
+    "errors": "{count, plural, one {# erro} many {# erros} other {# erros}}",
+    "refusals": "{count, plural, one {# recusa} many {# recusas} other {# recusas}}",
+    "ofCalls": "de {count} chamadas",
+    "viaDispatcher": "{count, plural, one {# via um despachante} many {# via despachantes} other {# via despachantes}}",
+    "notInCatalogue": "não está mais no catálogo",
+    "noCallsTitle": "Nenhuma chamada neste período",
+    "noCallsDescription": "Assim que uma ferramenta for chamada, pela IA ou via MCP, ela aparecerá aqui.",
+    "allUsedTitle": "Todas as ferramentas foram chamadas",
+    "allUsedDescription": "No período selecionado, cada ferramenta do catálogo desta interface teve pelo menos uma chamada."
   }
 }

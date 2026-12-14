@@ -2006,6 +2006,16 @@
     },
     "where": "Administracja, Pamięć."
   },
+  "werkzeugnutzung": {
+    "title": "Użycie narzędzi",
+    "summary": "Administratorzy widzą, jak często wywoływano poszczególne narzędzia: przez wbudowaną AI, przez MCP przez HTTP oraz przez MCP przez stdio – wraz z błędami, odrzuceniami i czasem ostatniego wywołania. Przełącznik pozwala pokazać narzędzia, z których nikt w danym okresie nie korzystał.",
+    "details": {
+      "p1": "Każde wywołanie narzędzia jest zliczane w miejscu jego wykonania: w procesie AI, w dostępie przez sieć do MCP oraz w serwerze MCP uruchamianym na własnym komputerze przez programy takie jak Claude Code. Jeśli agent wywołuje narzędzie przez exo_tool_read, exo_tool_write lub exo_tool_execute, wywołanie przypisywane jest właściwemu narzędziu, a dyspozytor dodatkowo zlicza je osobno dla siebie.",
+      "p2": "Zapisywana jest jedynie liczba dla danego dnia, narzędzia, interfejsu i wyniku. Żadnych argumentów, odpowiedzi, stron ani osób: zestawienie pokazuje, które narzędzia są potrzebne, a nie to, kto z nich korzysta. Liczby te są przechowywane przez 400 dni, po czym nocna konserwacja je usuwa. Wywołania wbudowanej AI sięgają wstecz do października 2026 roku.",
+      "p3": "Wywołanie narzędzia nigdy nie czeka na zliczenie ani przez nie nie zawodzi. Agenci z uprawnieniami administratora odczytują te same liczby za pomocą exo_tool_usage."
+    },
+    "where": "Administracja, Narzędzia lub Strg+K „Użycie narzędzi”."
+  },
   "speichergrenze-je-arbeitsbereich": {
     "title": "Limit pamięci na obszar roboczy",
     "summary": "Administratorzy określają maksymalną ilość miejsca, jaką pliki danego obszaru roboczego mogą zająć: jeden limit dla wszystkich obszarów roboczych oraz, w razie potrzeby, bardziej rygorystyczny dla poszczególnych. Przesłanie pliku przekraczające limit zostanie odrzucone z jasnym komunikatem. Bez konfiguracji limit nie obowiązuje.",

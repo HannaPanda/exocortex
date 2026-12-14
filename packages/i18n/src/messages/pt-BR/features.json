@@ -2006,6 +2006,16 @@
     },
     "where": "Administração, Armazenamento."
   },
+  "werkzeugnutzung": {
+    "title": "Uso de ferramentas",
+    "summary": "Administradores veem com que frequência cada ferramenta foi chamada: pela IA integrada, via MCP por HTTP e via MCP por stdio, com erros, recusas e a última chamada. Um controle mostra as ferramentas que ninguém usou no período.",
+    "details": {
+      "p1": "Cada chamada de ferramenta é contabilizada onde é executada: na execução da IA, no acesso MCP pela rede e no servidor MCP iniciado por um programa como Claude Code no próprio computador. Se um agente chamar uma ferramenta via exo_tool_read, exo_tool_write ou exo_tool_execute, a chamada é computada na ferramenta real, e o dispatcher contabiliza adicionalmente para si.",
+      "p2": "Armazena-se apenas um número por dia, ferramenta, interface e resultado. Nenhum argumento, nenhuma resposta, nenhuma página e nenhuma pessoa: a visão geral indica quais ferramentas são necessárias, não quem as usa. Os números permanecem por 400 dias; depois disso, uma manutenção noturna os remove. As chamadas da IA integrada retroagem até outubro de 2026.",
+      "p3": "Uma chamada de ferramenta nunca espera pela contagem e nunca falha por causa dela. Agentes com privilégios de administrador leem os mesmos números com exo_tool_usage."
+    },
+    "where": "Administração, Ferramentas ou Strg+K “Uso de ferramentas”."
+  },
   "speichergrenze-je-arbeitsbereich": {
     "title": "Limite de armazenamento por espaço de trabalho",
     "summary": "Administradores definem quanto espaço um espaço de trabalho pode ocupar no máximo com seus arquivos: um limite para todos os espaços de trabalho e, onde necessário, um mais rigoroso para espaços individuais. Um upload que ultrapasse esse limite é recusado com uma mensagem clara. Sem essa configuração, não há limite.",

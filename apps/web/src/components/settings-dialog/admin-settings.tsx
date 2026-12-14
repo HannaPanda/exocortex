@@ -9,6 +9,7 @@ import {
   Settings2Icon,
   ShieldIcon,
   UsersIcon,
+  WrenchIcon,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -26,6 +27,7 @@ interface AdminPage {
     | 'adminModels'
     | 'adminUsage'
     | 'adminStorage'
+    | 'adminTools'
     | 'adminUsers'
     | 'adminAgents';
   href: string;
@@ -38,6 +40,7 @@ const ADMIN_PAGES: readonly AdminPage[] = [
   { key: 'adminModels', href: '/admin/ki-modelle', icon: CpuIcon },
   { key: 'adminUsage', href: '/admin/nutzung', icon: ChartColumnIcon },
   { key: 'adminStorage', href: '/admin/speicher', icon: HardDriveIcon },
+  { key: 'adminTools', href: '/admin/werkzeuge', icon: WrenchIcon },
   { key: 'adminUsers', href: '/admin/nutzer', icon: UsersIcon },
   { key: 'adminAgents', href: '/admin/agenten', icon: BotIcon },
 ];

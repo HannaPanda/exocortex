@@ -2006,6 +2006,16 @@
     },
     "where": "Administration, Stockage."
   },
+  "werkzeugnutzung": {
+    "title": "Utilisation des outils",
+    "summary": "Les admins voient combien de fois chaque outil a été appelé : par l’IA intégrée, via MCP en HTTP et via MCP en stdio, avec les erreurs, les refus et le dernier appel. Un commutateur affiche les outils que personne n’a utilisés durant la période.",
+    "details": {
+      "p1": "Chaque appel d’outil est comptabilisé là où il s’exécute : lors d’une exécution de l’IA, via l’accès MCP sur le réseau et dans le serveur MCP lancé en local par un programme comme Claude Code. Si un agent appelle un outil via exo_tool_read, exo_tool_write ou exo_tool_execute, l’appel est compté pour l’outil lui-même, et le répartiteur comptabilise en plus de son côté.",
+      "p2": "Seul un total par jour, outil, interface et résultat est enregistré. Pas d’arguments, pas de réponses, pas de pages et pas de personnes : la vue d’ensemble indique quels outils sont sollicités, pas qui les utilise. Les données sont conservées 400 jours, puis une maintenance nocturne les supprime. Les appels de l’IA intégrée remontent jusqu’à octobre 2026.",
+      "p3": "Un appel d’outil n’attend jamais le comptage et n’échoue jamais à cause de lui. Les agents disposant de droits d’administration consultent les mêmes chiffres avec exo_tool_usage."
+    },
+    "where": "Administration, Outils, ou Strg+K « Utilisation des outils »."
+  },
   "speichergrenze-je-arbeitsbereich": {
     "title": "Limite de stockage par espace de travail",
     "summary": "Les admins définissent l’espace maximal qu’un espace de travail et ses fichiers peuvent occuper : une limite pour tous les espaces de travail et, si nécessaire, une limite plus stricte pour certains. Tout téléversement qui dépasserait cette limite est rejeté avec un message clair. Sans réglage, aucune limite ne s’applique.",

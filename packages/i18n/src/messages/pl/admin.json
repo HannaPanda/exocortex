@@ -13,6 +13,7 @@
     "models": "Modele AI",
     "usage": "Użycie",
     "storage": "Pamięć masowa",
+    "tools": "Narzędzia",
     "users": "Użytkownicy",
     "agents": "Agenci"
   },
@@ -417,5 +418,64 @@
       "cancel": "Anuluj",
       "failed": "Nie udało się zapisać limitu."
     }
+  },
+  "toolUsage": {
+    "rangeLabel": "Zakres czasu",
+    "ranges": {
+      "week": "7 dni",
+      "month": "30 dni",
+      "quarter": "90 dni",
+      "year": "1 rok"
+    },
+    "surfaceLabel": "Interfejs",
+    "surfaces": {
+      "all": "Wszystkie",
+      "ai": "AI",
+      "mcpHttp": "MCP przez HTTP",
+      "mcpStdio": "MCP przez stdio"
+    },
+    "filterLabel": "Które narzędzia",
+    "filters": {
+      "used": "Używane",
+      "unused": "Nieużywane"
+    },
+    "loading": "Zliczanie wywołań narzędzi…",
+    "loadFailed": "Nie udało się załadować użycia narzędzi",
+    "calls": "Wywołania",
+    "callsNote": "AI: {ai}, HTTP: {http}, stdio: {stdio}",
+    "failures": "Nieudane",
+    "failuresNote": "{errors} z błędem, {refusals} odrzuconych",
+    "unusedReadout": "Bez wywołań",
+    "unusedValue": "{unused} z {catalogue}",
+    "countedSince": "zliczane od {date}",
+    "nothingCounted": "jeszcze nic nie zliczono",
+    "explanation": "Zliczane jest każde wywołanie narzędzia tam, gdzie jest uruchamiane – jako liczba na dzień, narzędzie, interfejs i wynik. Bez argumentów, bez odpowiedzi, bez osób. To, co wykonał dyspozytor taki jak exo_tool_read, jest przypisane do właściwego narzędzia. Dane są przechowywane przez 400 dni.",
+    "usedTitle": "Według wywołań",
+    "unusedTitle": "Niewywołane w wybranym okresie",
+    "caption": "Liczba wywołań każdego narzędzia w wybranym okresie, w podziale na interfejsy, z błędami, odrzuceniami i czasem ostatniego wywołania.",
+    "unusedCaption": "Narzędzia w katalogu, których nikt nie wywołał w wybranym okresie, wraz z ostatnim wywołaniem zapisanym w historii.",
+    "tool": "Narzędzie",
+    "total": "Razem",
+    "outcome": "Wynik",
+    "lastCalled": "Ostatnio",
+    "lastKnown": "Ostatnie znane wywołanie",
+    "offeredOn": "Dostępne dla",
+    "offered": {
+      "ai": "AI",
+      "mcp": "MCP",
+      "research": "Wyszukiwanie",
+      "memory": "pamięć"
+    },
+    "neverCounted": "nigdy",
+    "allOk": "wszystkie ok",
+    "errors": "{count, plural, one {# błąd} few {# błędy} many {# błędów} other {# błędu}}",
+    "refusals": "{count, plural, one {# odrzucone} few {# odrzucone} many {# odrzuconych} other {# odrzuconych}}",
+    "ofCalls": "z {count} wywołań",
+    "viaDispatcher": "{count, plural, one {# przez dyspozytora} few {# przez dyspozytorów} many {# przez dyspozytorów} other {# przez dyspozytora}}",
+    "notInCatalogue": "brak w katalogu",
+    "noCallsTitle": "Brak wywołań w tym okresie",
+    "noCallsDescription": "Gdy tylko narzędzie zostanie wywołane przez SI lub przez MCP, pojawi się tutaj.",
+    "allUsedTitle": "Każde narzędzie zostało wywołane",
+    "allUsedDescription": "W wybranym okresie każde narzędzie w katalogu tego interfejsu ma co najmniej jedno wywołanie."
   }
 }

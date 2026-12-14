@@ -450,6 +450,10 @@
         "label": "Speicher je Arbeitsbereich",
         "keywords": "speicher dateien anhänge größe platz gigabyte storage bucket kosten verwaltung"
       },
+      "adminTools": {
+        "label": "Werkzeugnutzung",
+        "keywords": "werkzeuge tools mcp aufrufe nutzung statistik ungenutzt nie genutzt stdio http ki verwaltung"
+      },
       "adminUsers": {
         "label": "Nutzer verwalten",
         "keywords": "nutzer benutzer konten personen user sperren verwaltung"

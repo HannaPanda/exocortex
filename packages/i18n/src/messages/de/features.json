@@ -2006,6 +2006,16 @@
     },
     "where": "Verwaltung, Speicher."
   },
+  "werkzeugnutzung": {
+    "title": "Werkzeugnutzung",
+    "summary": "Admins sehen, wie oft jedes Werkzeug aufgerufen wurde: von der eingebauten KI, über MCP per HTTP und über MCP per stdio, mit Fehlern, Ablehnungen und dem letzten Aufruf. Ein Schalter zeigt die Werkzeuge, die im Zeitraum niemand benutzt hat.",
+    "details": {
+      "p1": "Gezählt wird jeder Werkzeugaufruf dort, wo er läuft: im KI-Lauf, im MCP-Zugang über das Netz und im MCP-Server, den ein Programm wie Claude Code auf dem eigenen Rechner startet. Ruft ein Agent ein Werkzeug über exo_tool_read, exo_tool_write oder exo_tool_execute auf, steht der Aufruf beim eigentlichen Werkzeug, und der Dispatcher zählt daneben noch einmal für sich.",
+      "p2": "Gespeichert wird nur eine Zahl je Tag, Werkzeug, Oberfläche und Ausgang. Keine Argumente, keine Antworten, keine Seiten und keine Personen: die Übersicht sagt, welche Werkzeuge gebraucht werden, nicht wer sie benutzt. Die Zahlen bleiben 400 Tage, danach räumt eine nächtliche Wartung sie weg. Die Aufrufe der eingebauten KI reichen bis Oktober 2026 zurück.",
+      "p3": "Ein Werkzeugaufruf wartet nie auf die Zählung und scheitert nie an ihr. Agenten mit Administratorrechten lesen dieselben Zahlen mit exo_tool_usage."
+    },
+    "where": "Verwaltung, Werkzeuge, oder Strg+K „Werkzeugnutzung“."
+  },
   "speichergrenze-je-arbeitsbereich": {
     "title": "Speichergrenze je Arbeitsbereich",
     "summary": "Admins legen fest, wie viel Platz ein Arbeitsbereich mit seinen Dateien höchstens belegen darf: eine Grenze für alle Arbeitsbereiche und, wo nötig, eine strengere für einzelne. Ein Upload, der darüber hinausginge, wird mit einer klaren Meldung abgelehnt. Ohne Einstellung gibt es keine Grenze.",

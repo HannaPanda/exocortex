@@ -13,6 +13,7 @@
     "models": "Modelos de IA",
     "usage": "Uso",
     "storage": "Almacenamiento",
+    "tools": "Herramientas",
     "users": "Usuarios",
     "agents": "Agentes"
   },
@@ -417,5 +418,64 @@
       "cancel": "Cancelar",
       "failed": "No se ha podido guardar el límite."
     }
+  },
+  "toolUsage": {
+    "rangeLabel": "Periodo",
+    "ranges": {
+      "week": "7 días",
+      "month": "30 días",
+      "quarter": "90 días",
+      "year": "1 año"
+    },
+    "surfaceLabel": "Superficie",
+    "surfaces": {
+      "all": "Todas",
+      "ai": "IA",
+      "mcpHttp": "MCP mediante HTTP",
+      "mcpStdio": "MCP mediante stdio"
+    },
+    "filterLabel": "Qué herramientas",
+    "filters": {
+      "used": "Utilizadas",
+      "unused": "Nunca utilizadas"
+    },
+    "loading": "Contando llamadas a herramientas…",
+    "loadFailed": "No se ha podido cargar el uso de herramientas",
+    "calls": "Llamadas",
+    "callsNote": "IA {ai}, HTTP {http}, stdio {stdio}",
+    "failures": "Fallidas",
+    "failuresNote": "{errors} con error, {refusals} rechazadas",
+    "unusedReadout": "Sin llamadas",
+    "unusedValue": "{unused} de {catalogue}",
+    "countedSince": "contabilizado desde el {date}",
+    "nothingCounted": "aún no hay registros",
+    "explanation": "Se contabiliza cada llamada a herramientas allí donde se ejecuta, como cifra por día, herramienta, superficie y resultado. Sin argumentos, sin respuestas, sin personas. Lo que ejecuta un despachador como exo_tool_read se asigna a la herramienta real. Los datos se conservan durante 400 días.",
+    "usedTitle": "Por llamadas",
+    "unusedTitle": "Sin llamadas en el periodo",
+    "caption": "Frecuencia de llamadas a cada herramienta durante el periodo, desglosada por superficie, con errores, rechazos y la última llamada.",
+    "unusedCaption": "Herramientas del catálogo a las que nadie ha llamado durante el periodo, con la última llamada registrada.",
+    "tool": "Herramienta",
+    "total": "Total",
+    "outcome": "Resultado",
+    "lastCalled": "Última vez",
+    "lastKnown": "Última llamada registrada",
+    "offeredOn": "Disponible para",
+    "offered": {
+      "ai": "IA",
+      "mcp": "MCP",
+      "research": "Investigación",
+      "memory": "memoria"
+    },
+    "neverCounted": "nunca",
+    "allOk": "todo correcto",
+    "errors": "{count, plural, one {# error} many {# errores} other {# errores}}",
+    "refusals": "{count, plural, one {# rechazo} many {# rechazos} other {# rechazos}}",
+    "ofCalls": "de {count} llamadas",
+    "viaDispatcher": "{count, plural, one {# a través de un Dispatcher} many {# a través de Dispatcher} other {# a través de Dispatcher}}",
+    "notInCatalogue": "ya no está en el catálogo",
+    "noCallsTitle": "No hay llamadas en este periodo",
+    "noCallsDescription": "En cuanto se llame a una herramienta, ya sea por la IA o mediante MCP, aparecerá aquí.",
+    "allUsedTitle": "Se han llamado todas las herramientas",
+    "allUsedDescription": "En el periodo seleccionado, cada herramienta del catálogo de esta interfaz tiene al menos una llamada."
   }
 }

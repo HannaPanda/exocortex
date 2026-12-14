@@ -13,6 +13,7 @@
     "models": "Modèles IA",
     "usage": "Utilisation",
     "storage": "Stockage",
+    "tools": "Outils",
     "users": "Utilisateurs",
     "agents": "Agents"
   },
@@ -417,5 +418,64 @@
       "cancel": "Annuler",
       "failed": "Impossible d’enregistrer la limite."
     }
+  },
+  "toolUsage": {
+    "rangeLabel": "Période",
+    "ranges": {
+      "week": "7 jours",
+      "month": "30 jours",
+      "quarter": "90 jours",
+      "year": "1 an"
+    },
+    "surfaceLabel": "Surface",
+    "surfaces": {
+      "all": "Toutes",
+      "ai": "IA",
+      "mcpHttp": "MCP via HTTP",
+      "mcpStdio": "MCP via stdio"
+    },
+    "filterLabel": "Quels outils",
+    "filters": {
+      "used": "Utilisés",
+      "unused": "Jamais utilisés"
+    },
+    "loading": "Comptage des appels d’outils…",
+    "loadFailed": "Impossible de charger l’utilisation des outils",
+    "calls": "Appels",
+    "callsNote": "IA {ai}, HTTP {http}, stdio {stdio}",
+    "failures": "Échecs",
+    "failuresNote": "{errors} avec erreur, {refusals} refusés",
+    "unusedReadout": "Sans appel",
+    "unusedValue": "{unused} sur {catalogue}",
+    "countedSince": "comptabilisés depuis le {date}",
+    "nothingCounted": "rien de comptabilisé pour l’instant",
+    "explanation": "Chaque appel d’outil est comptabilisé là où il s’exécute, sous forme de nombre par jour, outil, surface et issue. Pas d’arguments, pas de réponses, pas de personnes. Ce qu’un répartiteur comme exo_tool_read a exécuté figure sous l’outil concerné. Les chiffres sont conservés 400 jours.",
+    "usedTitle": "Par nombre d’appels",
+    "unusedTitle": "Jamais appelés sur la période",
+    "caption": "Nombre de fois où chaque outil a été appelé sur la période, par surface, avec les erreurs, les refus et le dernier appel.",
+    "unusedCaption": "Outils du catalogue que personne n’a appelés sur la période, avec le dernier appel encore enregistré.",
+    "tool": "Outil",
+    "total": "Total",
+    "outcome": "Issue",
+    "lastCalled": "Dernier appel",
+    "lastKnown": "Dernier appel connu",
+    "offeredOn": "Proposé pour",
+    "offered": {
+      "ai": "IA",
+      "mcp": "MCP",
+      "research": "Recherche",
+      "memory": "mémoire"
+    },
+    "neverCounted": "jamais",
+    "allOk": "tout est ok",
+    "errors": "{count, plural, one {# erreur} many {# d’erreurs} other {# erreurs}}",
+    "refusals": "{count, plural, one {# refus} many {# de refus} other {# refus}}",
+    "ofCalls": "sur {count} appels",
+    "viaDispatcher": "{count, plural, one {# via un dispatcher} many {# via des dispatchers} other {# via des dispatchers}}",
+    "notInCatalogue": "plus dans le catalogue",
+    "noCallsTitle": "Aucun appel sur cette période",
+    "noCallsDescription": "Dès qu’un outil est appelé, par l’IA ou via MCP, il apparaîtra ici.",
+    "allUsedTitle": "Chaque outil a été appelé",
+    "allUsedDescription": "Sur la période sélectionnée, chaque outil du catalogue de cette interface compte au moins un appel."
   }
 }

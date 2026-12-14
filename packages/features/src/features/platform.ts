@@ -265,6 +265,15 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     claims: { screens: ['/admin/speicher'] },
   }),
   defineFeature({
+    id: 'werkzeugnutzung',
+    area: 'verwaltung',
+    since: '2026-12-14',
+    references: ['#402', 'ADR-125'],
+    ui: { path: '/admin/werkzeuge' },
+    tools: ['exo_tool_usage'],
+    claims: { screens: ['/admin/werkzeuge'] },
+  }),
+  defineFeature({
     id: 'speichergrenze-je-arbeitsbereich',
     area: 'verwaltung',
     since: '2026-12-11',

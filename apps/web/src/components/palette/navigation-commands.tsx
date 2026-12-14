@@ -26,6 +26,7 @@ import {
   UsersIcon,
   WaypointsIcon,
   WorkflowIcon,
+  WrenchIcon,
 } from 'lucide-react';
 import { type useTranslations } from 'next-intl';
 import * as React from 'react';
@@ -73,6 +74,7 @@ interface Place {
     | 'adminModels'
     | 'adminUsage'
     | 'adminStorage'
+    | 'adminTools'
     | 'adminUsers'
     | 'adminAgents'
     | 'designSystem';
@@ -176,6 +178,7 @@ const PLACES: readonly Place[] = [
   { key: 'adminModels', screen: '/admin/ki-modelle', audience: 'admin', icon: CpuIcon },
   { key: 'adminUsage', screen: '/admin/nutzung', audience: 'admin', icon: ChartColumnIcon },
   { key: 'adminStorage', screen: '/admin/speicher', audience: 'admin', icon: HardDriveIcon },
+  { key: 'adminTools', screen: '/admin/werkzeuge', audience: 'admin', icon: WrenchIcon },
   { key: 'adminUsers', screen: '/admin/nutzer', audience: 'admin', icon: UsersIcon },
   { key: 'adminAgents', screen: '/admin/agenten', audience: 'admin', icon: BotIcon },
   // The styleguide draws with fixtures and touches nobody's data, but it is a
