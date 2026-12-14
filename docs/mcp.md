@@ -908,8 +908,10 @@ So the loop is handed the domains its task needs:
    issue #401): `databaseStructure` is always offered and opened together
    with `databases`, on every path (Jev, keywords, `exo_toolbox`), because
    building a database needs the column and option ids that
-   `exo_database_schema` reads, and that tool lives with the entries. A
-   profile still narrows the pair.
+   `exo_database_schema` reads, and that tool lives with the entries.
+   `calendars` comes with `databases` too, because a calendar's appointments
+   are rows of the database its account mirrors them into. A profile still
+   narrows the pair.
 7. An opening outlives its run (issue #206). The domains the last three runs
    of the conversation called a tool of, or opened with `exo_toolbox`, are
    offered to the next one from the start (`carriedToolDomains` in
@@ -937,6 +939,17 @@ instead of 0.5 once that question said yes (renaming an option or adding an
 AI column scored 0.29 to 0.64 on the narrower question). Stored lists that
 named `databases` (agent profiles, eval cases) were widened to all three by a
 migration, so no profile lost a tool; an old run's `toolDomains` still parses.
+
+The same issue sharpened three questions by what `exo_toolbox` had to open
+most often in live runs: the calendar question asks about appointments and
+meetings on a day, not only about accounts (and `calendars` brings
+`databases`, step 6); the workflow question asks whether a workflow's latest
+run finished or where it got stuck; the changeset question asks about changes
+the AI prepared that still wait to be applied. On the gold standard with
+three groups for them, dev 97.3 % to 98.4 % and holdout 98.4 % to 99.5 %, for
+about 600 more schema characters per case. No description was shortened: no
+eval showed that a shorter one routes and answers as well, and the first
+offer already carries a database task's structure only when it is asked for.
 
 **This is not a permission, and must never be read as one.** A tool that was
 not offered stays in the catalogue, stays reachable through `findTool` and is
@@ -970,6 +983,25 @@ connector (ChatGPT) from the API journal's "MCP request" lines, dispatched
 tools by their `targetTool`. `--json` prints the same for a before/after
 comparison. Every stage of #401 was judged by it; a change that makes the
 toolbox or the tool search necessary more often than before is not rolled out.
+
+Before and after issue #401 (2026-12-14):
+
+| Measure                                          | Before                      | After                                                   |
+| ------------------------------------------------ | --------------------------- | ------------------------------------------------------- |
+| `/api/mcp/compact` `tools/list`                  | 95 tools, 117,297 bytes     | 45 tools, 70,612 bytes (gate: 48 and 74,000)            |
+| Reached through the dispatchers there            | 127 tools                   | 171 tools, calendar accounts withheld                   |
+| Built-in AI, always offered (core + pages)       | 29 tools, 44,984 characters | 29 tools, 45,060 characters                             |
+| A task about database entries adds               | 36 tools, 41,897 characters | 9 tools, 13,766 (structure only when asked: 24, 26,595) |
+| Jev gold standard (dev / holdout)                | 100 % / 98.4 % (558 / 322)  | 98.4 % / 99.5 % (635 / 366 cases)                       |
+| Same extended set with the questions before      |                             | 97.3 % / 98.4 %                                         |
+| `exo_tool_search` gold standard                  | 38 of 38                    | 60 of 60                                                |
+| Eval `issue-393-regression` (DeepSeek 4.1 Flash) | 5 of 5                      | 5 of 5                                                  |
+| #393 watchlist question, 3 repetitions           | 3 of 3, 3 toolbox calls     | 3 of 3, 4 toolbox calls (one extra structure opening)   |
+
+What the toolbox and the tool search are used for after the rollout is the
+`--usage` report over the following weeks; the 30 days before it had 109
+toolbox calls in 65 of 249 runs (databases 24, workflows and automations 15
+each, work items 14) and 15 tool searches by ChatGPT.
 
 ## Recipe: adding a tool
 

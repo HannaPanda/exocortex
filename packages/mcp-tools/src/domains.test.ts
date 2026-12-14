@@ -70,6 +70,10 @@ describe('selectToolDomains', () => {
       expect.arrayContaining(['databases', 'databaseStructure']),
     );
     expect(selectToolDomains({ text: 'Gleich meinen Kalender ab.' })).toContain('calendars');
+    // The appointments are rows of the mirrored databases.
+    expect(selectToolDomains({ text: 'Welche Termine habe ich morgen?' })).toEqual(
+      expect.arrayContaining(['databases', 'calendars']),
+    );
   });
 
   it('answers in one fixed order, so two runs of the same task are comparable', () => {
@@ -146,8 +150,9 @@ describe('toolOfferNote', () => {
 });
 
 describe('withCompanionDomains (issue #401)', () => {
-  it('adds the entries to the structure of a database, and nothing to anything else', () => {
+  it('adds the entries to the structure of a database and to the calendar, and nothing to anything else', () => {
     expect(withCompanionDomains(['databaseStructure'])).toEqual(['databases', 'databaseStructure']);
+    expect(withCompanionDomains(['calendars'])).toEqual(['databases', 'calendars']);
     expect(withCompanionDomains(['databases', 'web'])).toEqual(['databases', 'web']);
   });
 

@@ -1716,6 +1716,66 @@
           "Exporte en PDF y compártela with the team, please."
         ]
       }
+    },
+    {
+      "id": "calendar-appointments-tomorrow",
+      "split": "dev",
+      "kind": "indirect",
+      "expected": ["calendars"],
+      "acceptable": ["databases"],
+      "texts": {
+        "de": "Was habe ich morgen für Termine?",
+        "en": "What appointments do I have tomorrow?",
+        "fr": "Quels rendez-vous ai-je demain ?",
+        "es": "¿Qué citas tengo mañana?",
+        "it": "Che appuntamenti ho domani?",
+        "nl": "Welke afspraken heb ik morgen?",
+        "pl": "Jakie mam jutro spotkania?",
+        "pt-BR": "Quais compromissos eu tenho amanhã?",
+        "zh": "我明天有哪些约会？",
+        "ja": "明日はどんな予定がありますか？",
+        "ar": "ما هي مواعيدي غدًا؟"
+      }
+    },
+    {
+      "id": "calendar-first-meeting",
+      "split": "holdout",
+      "kind": "indirect",
+      "expected": ["calendars"],
+      "acceptable": ["databases"],
+      "texts": {
+        "de": "Wann fängt heute mein erstes Meeting an?",
+        "en": "When does my first meeting start today?",
+        "fr": "À quelle heure commence ma première réunion aujourd'hui ?",
+        "es": "¿A qué hora empieza hoy mi primera reunión?",
+        "it": "A che ora inizia oggi la mia prima riunione?",
+        "nl": "Hoe laat begint vandaag mijn eerste vergadering?",
+        "pl": "O której zaczyna się dziś moje pierwsze spotkanie?",
+        "pt-BR": "Que horas começa minha primeira reunião hoje?",
+        "zh": "我今天第一个会议几点开始？",
+        "ja": "今日の最初の会議は何時に始まりますか？",
+        "ar": "متى يبدأ أول اجتماع لي اليوم؟"
+      }
+    },
+    {
+      "id": "workflow-run-status",
+      "split": "dev",
+      "kind": "indirect",
+      "expected": ["workflows"],
+      "acceptable": ["automations", "workItems", "attention"],
+      "texts": {
+        "de": "Ist der Freigabeablauf für die Urlaubsanträge heute schon durchgelaufen?",
+        "en": "Has the approval flow for the leave requests finished running today?",
+        "fr": "Le circuit de validation des demandes de congé s'est-il déjà exécuté aujourd'hui ?",
+        "es": "¿Ya terminó hoy de ejecutarse el flujo de aprobación de las solicitudes de vacaciones?",
+        "it": "Il flusso di approvazione delle richieste di ferie è già stato eseguito oggi?",
+        "nl": "Is de goedkeuringsstroom voor de verlofaanvragen vandaag al doorgelopen?",
+        "pl": "Czy przepływ zatwierdzania wniosków urlopowych już się dziś wykonał?",
+        "pt-BR": "O fluxo de aprovação dos pedidos de férias já rodou hoje?",
+        "zh": "休假申请的审批流程今天已经跑完了吗？",
+        "ja": "休暇申請の承認フローは今日もう実行し終わりましたか？",
+        "ar": "هل انتهى تشغيل مسار الموافقة على طلبات الإجازة اليوم؟"
+      }
     }
   ]
 }

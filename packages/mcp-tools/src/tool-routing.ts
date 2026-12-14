@@ -38,7 +38,8 @@ export const ROUTING_QUESTIONS = {
     'work with a structured database (table, collection): its columns, rows or entries, views, filters, sorting or counting entries',
   databaseStructure:
     'create a new structured database (table, collection) or change how one is built: its columns, choice options, views, a column the AI fills in, or reminders on a date column',
-  calendars: "see, sync or disconnect the user's connected calendar accounts (CalDAV calendars)",
+  calendars:
+    "look at the user's calendar (appointments, meetings, events on a day), which is mirrored into databases from connected CalDAV accounts, or see, sync or disconnect those calendar accounts",
   attachments:
     'look at a picture, photo, screenshot, scan or drawing, read or correct the text of an attached file such as a PDF, upload a file, or download one',
   templates: 'create, change or use a page template, a reusable structure for new pages',
@@ -49,10 +50,10 @@ export const ROUTING_QUESTIONS = {
   attention:
     'see or answer what is waiting for a human: open questions from agents, pending decisions or approvals',
   changesets:
-    'prepare changes as a proposal the user reviews and accepts before anything is written, or look at, accept or reject such proposals',
+    'prepare changes as a proposal the user reviews and accepts before anything is written, or look at, accept or reject such proposals, including changes the AI prepared that still wait to be applied',
   evals: 'run, compare or review saved test cases that measure AI models or agents',
   workflows:
-    'build, change, run or inspect a multi-step agent workflow with triggers, agent steps, conditions and human approvals',
+    'build, change, run or inspect a multi-step agent workflow with triggers, agent steps, conditions and human approvals, or check whether its latest run finished or where it got stuck',
   shares: 'share a page with someone, create a public link, or see who has access to a page',
   entities:
     'look up or link people, companies or organisations as entities and the pages about them',
@@ -90,7 +91,12 @@ export const ROUTING_PRODUCT =
  * 2026-12-14 after `databases` was split into entries, structure and
  * calendar accounts (issue #401) and the gold standard got eight groups for
  * the tools that moved: dev 97.9 %, holdout 98.3 % (the router before the
- * split: 96.9 % on both, on the same set).
+ * split: 96.9 % on both, on the same set). Remeasured the same day after
+ * three questions learnt what the toolbox had to open most often in live
+ * runs (the calendar's appointments, a workflow run that got stuck, changes
+ * the AI prepared) and the gold standard three groups for them: dev 98.4 %,
+ * holdout 99.5 %, against 97.3 % and 98.4 % with the questions before, for
+ * about 600 more schema characters per case.
  * `apps/worker/src/tool-routing-gold.test.ts` fails while a question here has
  * no committed measurement.
  */

@@ -127,7 +127,8 @@ describe('the measured tool router (gold standard, ADR-089)', () => {
     // the extended set the router before the split covers 96.9 % / 96.9 %
     // (no calendar question, the recipe group), the one after 97.9 % / 98.3 %
     // (measured 2026-12-14). The toolbox names "neue Datenbank anlegen" for
-    // the case it misses.
+    // the case it misses. With the calendar, workflow-run and changeset
+    // questions sharpened the same day: 98.4 % / 99.5 %.
     expect(coverage('dev')).toBeGreaterThanOrEqual(0.975);
     expect(coverage('holdout')).toBeGreaterThanOrEqual(0.97);
   });

@@ -276,8 +276,10 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
     ],
   },
   calendars: {
-    label: 'Kalenderkonten: verbundene CalDAV-Kalender ansehen, abgleichen, trennen.',
-    keywords: ['kalender', 'calendar', 'caldav'],
+    label:
+      'Kalender: Termine eines Tages nachsehen (sie stehen in den Datenbanken, in die verbundene ' +
+      'CalDAV-Kalender gespiegelt werden), Kalenderkonten ansehen, abgleichen, trennen.',
+    keywords: ['kalender', 'calendar', 'caldav', 'termine', 'appointment'],
   },
   attachments: {
     label:
@@ -507,11 +509,13 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
  * them on every path: Jev's choice, the keywords and an `exo_toolbox` opening
  * (issue #401). Changing how a database is built needs its column and option
  * ids, and those are read with `exo_database_schema`, which lives with the
- * entries. A profile still narrows the result: a companion it does not allow
- * stays closed.
+ * entries. A calendar's appointments are rows of the database its account
+ * mirrors them into, so they are read with `exo_database_query`. A profile
+ * still narrows the result: a companion it does not allow stays closed.
  */
 export const COMPANION_DOMAINS: Readonly<Partial<Record<ToolDomain, readonly ToolDomain[]>>> = {
   databaseStructure: ['databases'],
+  calendars: ['databases'],
 };
 
 /** `domains` with their companions, in `TOOL_DOMAINS` order. */

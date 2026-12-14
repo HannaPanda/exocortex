@@ -2011,7 +2011,13 @@ tool results 17 %. Within the catalogue, `databases` alone is 36 tools and
 of them. Splitting a large domain into finer groups would cut that further,
 but it changes the questions Jev routes by and has to be measured against
 its gold standard first (ADR-089); issue #401 did it, measured (see
-"Which tools a run is offered" in `docs/mcp.md`).
+"Which tools a run is offered" in `docs/mcp.md`): a task about database
+entries now adds 9 tools and 13,766 characters instead of 36 and 41,897, the
+structure of a database (24 tools, 26,595) comes only when it is asked for,
+and Jev's gold standard went from 97.3 % to 98.4 % (dev) and 98.4 % to
+99.5 % (holdout) on the same cases after three questions were sharpened by
+what the toolbox had to open in live runs. The before and after table is
+under "Measuring the two starting lists" there.
 
 Compared with the harness spike (#376, `docs/spikes/strands-376.md`) and
 #42: neither framework nor rewrite was needed. #376 measured Strands at the
