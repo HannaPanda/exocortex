@@ -15,6 +15,7 @@ import {
 } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 
+import { CHAT_FORMATTING_SECTION, loadReplyLanguageSection } from './answer-rules';
 import { formatLinkedPagesSection, loadLinkedPages } from './linked-pages';
 import { loadOpenPage, type OpenPage, resolveOpenPageReach, sharedPageLines } from './open-page';
 
@@ -105,37 +106,6 @@ const PINNED_KIND: Record<ConversationSourceRef['kind'], AiRunContextSource['kin
   DATABASE_VIEW: 'database_view',
   SAVED_QUERY: 'saved_query',
 };
-
-/**
- * Tells the model exactly what the chat can display, and nothing more
- * (issue #21). This lists precisely the node/mark vocabulary
- * `apps/web/src/components/ai/chat-markdown.tsx` renders (via
- * `pruneForChat` in `packages/editor/src/markdown/chat-render.ts`): naming
- * more here than the surface actually shows would just trade raw asterisks
- * for raw pipes.
- *
- * Deliberately part of the built-in prompt, not of the admin-configured
- * `ai.systemPrompt`: it describes what this build of the product does, not a
- * workspace's own instructions.
- */
-const CHAT_FORMATTING_SECTION = [
-  '## Antwortformat im Chat',
-  'Antworten in diesem Chat werden als Markdown dargestellt, nicht nur als Klartext. ' +
-    'Nutzbar sind: Absätze, **fett** und *kursiv*, `Inline-Code`, Codeblöcke mit ' +
-    'Sprachangabe (werden farbig hervorgehoben wie im Editor), Aufzählungen und ' +
-    'nummerierte Listen, kleine Überschriften, Links (Adressen im Netz öffnen extern), ' +
-    'Zitate mit `>` und Tabellen.',
-  // Issue #310: the tools that create or write a page hand back this link
-  // ready made, and the chat opens it inside the application.
-  'Nennst du eine Seite, die du angelegt, geschrieben oder gelesen hast, dann als Link ' +
-    '`[Titel](/arbeitsbereich/<workspaceId>/seite/<documentId>)`: der Chat öffnet ihn in ' +
-    'eXocortex. Die Werkzeuge, die eine Seite anlegen oder schreiben, nennen diesen Link ' +
-    'fertig; übernimm ihn unverändert, statt ihn selbst zusammenzusetzen.',
-  'Nicht dargestellt werden Bilder, Kästchen von Aufgabenlisten, Farbmarkierung, ' +
-    'Unterstreichung, Spaltenlayout, eingebettete Datenbanken und rohes HTML. Verwende ' +
-    'diese hier nicht. Verweise der Form `[[Seite]]` bleiben im Chat reiner Text und ' +
-    'werden nicht anklickbar; für eine Seite nimm den Link oben.',
-].join('\n');
 
 const DOCUMENT_TYPE_LABEL: Record<DocumentType, string> = {
   PAGE: 'Seite',
@@ -653,7 +623,7 @@ export async function buildSystemPrompt(
     logger,
   } = input;
 
-  const [alwaysRules, onDemandRules] = await Promise.all([
+  const [alwaysRules, onDemandRules, replyLanguage] = await Promise.all([
     prisma.document.findMany({
       where: { workspaceId, archivedAt: null, aiRuleMode: 'ALWAYS' },
       orderBy: [{ aiRulePriority: 'asc' }, { title: 'asc' }],
@@ -664,6 +634,7 @@ export async function buildSystemPrompt(
       orderBy: [{ aiRulePriority: 'asc' }, { title: 'asc' }],
       select: { id: true, aiRuleTrigger: true },
     }),
+    loadReplyLanguageSection(prisma, userId),
   ]);
 
   // The trust boundary is described before anything a page or a document can
@@ -773,6 +744,10 @@ export async function buildSystemPrompt(
   if (linkedPages !== null) sections.push(linkedPages);
   const pinnedSourceCount = pinned?.count ?? 0;
   const pinnedSourceChars = pinned?.chars ?? 0;
+
+  // Last before the closing line: it has to outweigh everything German above
+  // it, and the end of the prompt is where an instruction weighs most.
+  sections.push(plainSection('reply_language', replyLanguage));
 
   const today = new Date().toISOString().slice(0, 10);
   sections.push(

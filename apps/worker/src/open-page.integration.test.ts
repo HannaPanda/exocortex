@@ -259,6 +259,11 @@ describe('the prompt of a chat on a shared page', () => {
     expect(prompt).not.toContain('Geheimer Bereich');
     // The run still belongs to the reader's workspace.
     expect(prompt).toContain(`Aktueller Arbeitsbereich: ${readerWorkspaceId}`);
+    // The reply language rule comes last, just before the closing line, and
+    // falls back to German for an account that never chose (issue #215).
+    expect(prompt).toMatch(
+      /## Antwortsprache\n[\s\S]*Oberflächensprache: Deutsch\.[\s\S]*\n\nAktueller Arbeitsbereich:/,
+    );
   });
 
   it('cuts the breadcrumb of a sub-page at the shared page', async () => {

@@ -22,6 +22,7 @@ const SECTION_LABEL: Record<string, string> = {
   open_page: 'Geöffnete Seite',
   pinned_sources: 'Angeheftete Quellen',
   linked_pages: 'Seiten aus den Nachrichten',
+  reply_language: 'Antwortsprache',
   closing: 'Arbeitsbereich und Datum',
   agent_role: 'Agentenrolle',
   write_mode: 'Schreibmodus',

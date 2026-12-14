@@ -22136,6 +22136,10 @@
       "source": "29943f39fdc4bb6e",
       "output": "67ee0e521c8369d9"
     },
+    "runInspector.context.sections.reply_language": {
+      "source": "cb716ce435d1d2c3",
+      "output": "5661e775cebd4810"
+    },
     "runInspector.context.sections.tool_offer": {
       "source": "9142a3cc7fcb3007",
       "output": "6eb7a22c74299471"
@@ -54353,6 +54357,10 @@
     "runInspector.context.sections.pinned_sources": {
       "source": "29943f39fdc4bb6e",
       "output": "495b583f28fef03e"
+    },
+    "runInspector.context.sections.reply_language": {
+      "source": "cb716ce435d1d2c3",
+      "output": "e23c5a8d580d3a78"
     },
     "runInspector.context.sections.tool_offer": {
       "source": "9142a3cc7fcb3007",
@@ -86572,6 +86580,10 @@
       "source": "29943f39fdc4bb6e",
       "output": "f72a2ddd29d13fc7"
     },
+    "runInspector.context.sections.reply_language": {
+      "source": "cb716ce435d1d2c3",
+      "output": "ca54277dca2acabe"
+    },
     "runInspector.context.sections.tool_offer": {
       "source": "9142a3cc7fcb3007",
       "output": "89918c195c48edd8"
@@ -118789,6 +118801,10 @@
     "runInspector.context.sections.pinned_sources": {
       "source": "29943f39fdc4bb6e",
       "output": "d8c6012379a2e46d"
+    },
+    "runInspector.context.sections.reply_language": {
+      "source": "cb716ce435d1d2c3",
+      "output": "d1e8a73a09b09e08"
     },
     "runInspector.context.sections.tool_offer": {
       "source": "9142a3cc7fcb3007",
@@ -151008,6 +151024,10 @@
       "source": "29943f39fdc4bb6e",
       "output": "096f458baea90e37"
     },
+    "runInspector.context.sections.reply_language": {
+      "source": "cb716ce435d1d2c3",
+      "output": "2e3c9cc5e3448362"
+    },
     "runInspector.context.sections.tool_offer": {
       "source": "9142a3cc7fcb3007",
       "output": "be16038605e9fa9c"
@@ -183226,6 +183246,10 @@
       "source": "29943f39fdc4bb6e",
       "output": "9a995fe24bcc098e"
     },
+    "runInspector.context.sections.reply_language": {
+      "source": "cb716ce435d1d2c3",
+      "output": "27b2d12c310879a1"
+    },
     "runInspector.context.sections.tool_offer": {
       "source": "9142a3cc7fcb3007",
       "output": "39c83cf784df9ac6"
@@ -215443,6 +215467,10 @@
     "runInspector.context.sections.pinned_sources": {
       "source": "29943f39fdc4bb6e",
       "output": "e3be78fcd7a142c2"
+    },
+    "runInspector.context.sections.reply_language": {
+      "source": "cb716ce435d1d2c3",
+      "output": "700cfb86957c5280"
     },
     "runInspector.context.sections.tool_offer": {
       "source": "9142a3cc7fcb3007",

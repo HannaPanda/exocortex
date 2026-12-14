@@ -43,6 +43,7 @@ export const AI_RUN_CONTEXT_SECTIONS = [
   'open_page',
   'pinned_sources',
   'linked_pages',
+  'reply_language',
   'closing',
   'agent_role',
   'write_mode',
