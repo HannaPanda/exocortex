@@ -877,9 +877,8 @@ It takes `14:30`, `1430`, `2:30 pm` and the language's own day period on blur
 or Enter, puts the last value back for anything that is not a time, and moves
 a quarter of an hour on the arrow keys (an hour with Shift). ESLint refuses a
 literal `type="date"`, `type="datetime-local"` or `type="time"` in the
-interface. The decision is on trial until Johanna has
-used it for a while (issue #132): the native field, or a better component,
-may still replace it.
+interface. The decision was on trial and is final since 2026-12-14, after
+Johanna used it day to day (issue #132).
 
 A number that counts something names its unit after the field, in muted text
 (`WithUnit`: `%`, `Zeichen`, `Tokens`, `Tage`, `$ je 1 Mio. Tokens`, issue
