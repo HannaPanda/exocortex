@@ -222,6 +222,27 @@ For `databaseEmbed` that is a live `DatabaseShell`, the same component the
 full-page database view uses: reusing it outweighs hand-building filters,
 inline cell editing and four view layouts again in plain DOM.
 
+The two live views (`databaseEmbed`, `savedQueryEmbed`) are built by
+`liveViewRenderers` (`node-view-controls.ts`, issue #404), which does two
+things to Tiptap's renderer:
+
+- **The wide block is ProseMirror's own element.** The renderer's element
+  carries `exocortex-wide-block`, and the breakout from the reading measure
+  (`globals.css`, "Blocks that carry a layout of their own") sits on it rather
+  than on the frame inside. Every mark ProseMirror draws lands on that element:
+  the selected node, an agent's edit (ADR-065), the block handle. While only
+  the frame broke out, all of them stood as a measure-wide band across the
+  middle of the table. A live view's selection is the frame part of the field
+  only, and an agent's wash is an `::after` over the frame, because the header
+  is opaque and the rows are not.
+- **A control's click stays the control's.** Tiptap's `stopEvent` keeps an
+  event inside a node view away from ProseMirror only when its _target_ is an
+  input, a button, a select or a textarea. A click on the date in a date cell
+  lands on the `span` inside the button, so ProseMirror selected the whole
+  database. `keepControlEvents` asks for the nearest control instead (a link,
+  a button, an input, a role that acts); drags and drops stay ProseMirror's,
+  and a click on the frame itself still selects the block.
+
 For `savedQueryEmbed` (`saved-query-node-view.tsx`, issue #74) it is the answer
 to a stored question. The node holds the saved query's id, the name it had when
 it was inserted and a row limit; the hits are fetched when the block renders

@@ -1102,7 +1102,12 @@ agent's change (a wash and a tab) or a comment (a wash and a count).
 A block selected on its own wears the same field (issue #289): a click on its
 handle, or a click on a picture, a formula, a PDF, a database or a divider.
 On a picture the pixels cover the inset part, so what shows is the spread: an
-`accent-strong` frame around it. A formula or a mention inside a line is not a
+`accent-strong` frame around it. A database and a saved query wear only that
+frame, flush around their own border, because their header is opaque and their
+rows are not: the inset field showed in the rows and vanished behind the header
+(issue #404). For the same reason an agent's wash on one of them lies over the
+frame rather than behind it, edge to edge, and a click on a control inside
+(a date, a row's name, a button) stays the control's and selects no block. A formula or a mention inside a line is not a
 block and keeps the plain `accent-strong` wash behind its glyphs. The caret's
 mark (#238) stays a thin `primary` line in the margin, so the block being
 written in and the block being acted on never look alike.

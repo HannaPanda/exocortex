@@ -70,6 +70,7 @@ import {
   createMentionKeyboard,
   MentionMenu,
 } from '@/components/editor/mention-menu';
+import { liveViewRenderers } from '@/components/editor/node-view-controls';
 import { PageJumps } from '@/components/editor/page-jumps';
 import {
   type AskPageLink,
@@ -423,9 +424,10 @@ function EditorSurface({
         // -- `Node.extend({ addNodeView })` in `additionalExtensions` left two
         // copies of each registered, which is what Tiptap was warning about
         // and what ran every input rule and keyboard shortcut twice (#114).
+        // The two live views break out of the measure on ProseMirror's own
+        // element, and keep their controls' clicks (issue #404).
         nodeViews: {
-          databaseEmbed: ReactNodeViewRenderer(DatabaseEmbedView),
-          savedQueryEmbed: ReactNodeViewRenderer(SavedQueryView),
+          ...liveViewRenderers(DatabaseEmbedView, SavedQueryView),
           transclusion: ReactNodeViewRenderer(TransclusionView),
           pageLink: ReactNodeViewRenderer(PageLinkView),
         },

@@ -122,8 +122,17 @@
    * padding the page body carries on both sides, which is also what leaves the
    * block's own handle a lane to sit in. `max(100%, …)` keeps the margins at
    * zero once the measure is already wider than the block wants to be.
+   *
+   * In the editor the rule sits on the node view's own element
+   * (`exocortex-wide-block`, `node-view-controls.ts`), not on the frame inside
+   * it: that element is what ProseMirror marks when the block is selected or
+   * an agent changed it, and a frame breaking out of a measure-wide element
+   * left both marks a band across the middle of the table (issue #404). A
+   * database rendered without its node view (the static HTML) has no such
+   * element, so there the frame itself breaks out.
    */
-  .exocortex-page :is(.exocortex-database-embed) {
+  .exocortex-page
+    :is(.exocortex-wide-block, :not(.exocortex-wide-block) > .exocortex-database-embed) {
     --wide-block: min(100cqi - 2 * var(--page-inline), 90rem);
     width: max(100%, var(--wide-block));
     margin-inline: calc((100% - max(100%, var(--wide-block))) / 2);
@@ -452,6 +461,17 @@
       inset 0 0 0 100vmax var(--accent-strong);
   }
 
+  /* A live view (a database, a saved query) has a frame and a header of its
+     own, opaque in parts: the inset field showed in its rows and vanished
+     behind its header (issue #404). It gets the frame part only, flush around
+     its border, the way a picture shows it. */
+  .exocortex-editor
+    .ProseMirror
+    .exocortex-wide-block:is(.ProseMirror-selectednode, .ProseMirror-selectednoderange) {
+    @apply rounded-md;
+    box-shadow: 0 0 0 0.375rem var(--accent-strong);
+  }
+
   [data-block-marquee] .ProseMirror .ProseMirror-selectednoderange:not([data-marquee-hit]),
   [data-block-marquee] .ProseMirror .ProseMirror-selectednode:not([data-marquee-hit]) {
     box-shadow: none;
@@ -476,7 +496,10 @@
 
   @media print {
     .exocortex-editor .ProseMirror .ProseMirror-selectednoderange,
-    .exocortex-editor .ProseMirror .ProseMirror-selectednode {
+    .exocortex-editor .ProseMirror .ProseMirror-selectednode,
+    .exocortex-editor
+      .ProseMirror
+      .exocortex-wide-block:is(.ProseMirror-selectednode, .ProseMirror-selectednoderange) {
       box-shadow: none;
     }
   }
@@ -488,25 +511,61 @@
      the label tab above the block names the writer, the way a remote cursor's
      tab names its owner, so the state is readable without the colour. */
   .exocortex-editor .exocortex-agent-edit {
-    @apply relative -mx-3 rounded-sm px-3;
+    @apply relative rounded-sm;
     transition: background-color var(--duration-settle) var(--ease-out-quint);
   }
 
-  .exocortex-editor .exocortex-agent-edit[data-agent-edit='changed'] {
+  /* Text gets a little room around it; a live view's frame is its edge. */
+  .exocortex-editor .exocortex-agent-edit:where(:not(.exocortex-wide-block)) {
+    @apply -mx-3 px-3;
+  }
+
+  /* A live view (a database, a saved query) is opaque in parts, so a wash
+     behind it showed in its rows and vanished behind its header (issue
+     #404). Its wash lies over the frame instead, flush with its border, and
+     takes no click. */
+  .exocortex-editor .exocortex-agent-edit.exocortex-wide-block {
+    @apply isolate;
+  }
+
+  .exocortex-editor .exocortex-agent-edit.exocortex-wide-block::after {
+    @apply pointer-events-none absolute inset-0 z-30 rounded-md;
+    content: '';
+    transition: background-color var(--duration-settle) var(--ease-out-quint);
+  }
+
+  .exocortex-editor
+    .exocortex-agent-edit[data-agent-edit='changed']:where(:not(.exocortex-wide-block)),
+  .exocortex-editor
+    .exocortex-agent-edit:where(.exocortex-wide-block)[data-agent-edit='changed']::after {
     @apply bg-info/12;
   }
 
   /* The reader was typing in this very block: the stronger signal. */
-  .exocortex-editor .exocortex-agent-edit[data-agent-edit='conflict'] {
+  .exocortex-editor
+    .exocortex-agent-edit[data-agent-edit='conflict']:where(:not(.exocortex-wide-block)),
+  .exocortex-editor
+    .exocortex-agent-edit:where(.exocortex-wide-block)[data-agent-edit='conflict']::after {
     @apply bg-warning/18;
   }
 
-  /* Nothing changed here; the write aimed at this block was refused. */
-  .exocortex-editor .exocortex-agent-edit[data-agent-edit='failed'] {
+  /* Nothing changed here; the write aimed at this block was refused. A live
+     view's wash is drawn over its content, so it takes the muted tone at the
+     strength of the other two rather than the opaque surface. */
+  .exocortex-editor
+    .exocortex-agent-edit[data-agent-edit='failed']:where(:not(.exocortex-wide-block)) {
     @apply bg-muted;
   }
 
-  .exocortex-editor .exocortex-agent-edit.exocortex-agent-edit-settling {
+  .exocortex-editor
+    .exocortex-agent-edit:where(.exocortex-wide-block)[data-agent-edit='failed']::after {
+    @apply bg-muted-foreground/12;
+  }
+
+  /* Equal in weight to the state rules above (hence their `:where`), and
+     after them, so the wash settles whichever block it is on. */
+  .exocortex-editor .exocortex-agent-edit.exocortex-agent-edit-settling,
+  .exocortex-editor .exocortex-agent-edit.exocortex-agent-edit-settling::after {
     @apply bg-transparent;
   }
 
