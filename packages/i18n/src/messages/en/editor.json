@@ -522,6 +522,11 @@
       "truncated": "Truncated",
       "truncatedAfterPage": "PDF too large, text ends after page {page}",
       "retry": "Try again",
+      "video": {
+        "unplayable": "Your browser cannot play this video.",
+        "soundOnly": "Your browser can only play the audio from this video; it cannot display the video.",
+        "hint": "Download it and open it with a video app. Safari can always play videos from an iPhone."
+      },
       "extract": "Extract text",
       "reextract": "Extract again",
       "view": "View",

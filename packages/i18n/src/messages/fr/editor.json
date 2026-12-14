@@ -522,6 +522,11 @@
       "truncated": "Tronqué",
       "truncatedAfterPage": "PDF trop volumineux, le texte s’arrête après la page {page}",
       "retry": "Réessayer",
+      "video": {
+        "unplayable": "Ton navigateur ne peut pas lire cette vidéo.",
+        "soundOnly": "Ton navigateur ne lit que le son de cette vidéo, il ne peut pas en afficher l’image.",
+        "hint": "Télécharge-la et ouvre-la avec un lecteur vidéo. Safari lit toujours les vidéos venant d’un iPhone."
+      },
       "extract": "Extraire le texte",
       "reextract": "Extraire à nouveau",
       "view": "Afficher",

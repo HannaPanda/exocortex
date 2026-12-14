@@ -978,13 +978,14 @@
   },
   "videos-abspielen-und-weitergeben": {
     "title": "Videos abspielen, spulen und gezielt weitergeben",
-    "summary": "Ein Video auf einer Seite startet sofort und lässt sich an jede Stelle spulen, auch wenn es mehrere Gigabyte groß ist. Weitergeben kannst du es an bestimmte Personen, indem du die Seite mit ihnen teilst; öffentlich wird es dadurch nicht. Heruntergeladen wird direkt aus dem Speicher.",
+    "summary": "Ein Video auf einer Seite startet sofort und lässt sich an jede Stelle spulen, auch wenn es mehrere Gigabyte groß ist. Das gilt für MP4, WebM und Videos vom iPhone (.mov). Weitergeben kannst du es an bestimmte Personen, indem du die Seite mit ihnen teilst; öffentlich wird es dadurch nicht. Heruntergeladen wird direkt aus dem Speicher.",
     "where": "Video auf eine Seite ziehen oder über das /-Menü einfügen; weitergeben über Teilen oben auf der Seite.",
     "details": {
       "p1": "Der Abspieler holt immer nur das Stück des Films, das er gerade braucht. Deshalb beginnt ein großes Video sofort, und wenn du ans Ende springst, lädt er das Ende statt alles davor. Das gilt auch für Audio.",
       "p2": "Um ein privates Video einer bestimmten Person zu zeigen, teilst du die Seite, auf der es liegt, mit ihrem Konto (Lesen genügt, „Nur diese Seite“ auch). Sie sieht es dann unter „Mit mir geteilt“ und spielt es mit ihrer eigenen Anmeldung ab. Wer die Seite nicht geteilt bekommen hat, bekommt das Video nicht, auch nicht über seine Adresse.",
       "p3": "Jedes Stück, das der Abspieler holt, wird neu geprüft. Nimmst du die Freigabe zurück, hört das Video bei der Person beim nächsten Stück auf, nicht erst, wenn sie die Seite schließt.",
-      "p4": "Herunterladen geht direkt aus dem Speicher: ein Klick auf eine Datei oder auf „Herunterladen“ bekommt nach der Rechteprüfung eine Adresse, die fünf Minuten gilt, und die Datei kommt von dort statt durch den Server von eXocortex. Ein Download, der in dieser Zeit beginnt, läuft zu Ende. Agenten holen sich dieselbe Adresse mit exo_attachment_download_url, zum Beispiel um ein großes Video fortsetzbar herunterzuladen."
+      "p4": "Herunterladen geht direkt aus dem Speicher: ein Klick auf eine Datei oder auf „Herunterladen“ bekommt nach der Rechteprüfung eine Adresse, die fünf Minuten gilt, und die Datei kommt von dort statt durch den Server von eXocortex. Ein Download, der in dieser Zeit beginnt, läuft zu Ende. Agenten holen sich dieselbe Adresse mit exo_attachment_download_url, zum Beispiel um ein großes Video fortsetzbar herunterzuladen.",
+      "p5": "Videos vom iPhone (.mov) lädst du hoch wie jedes andere Video. Ob dein Browser sie abspielt, hängt davon ab, wie das iPhone sie gespeichert hat: Safari spielt sie immer ab, Chrome, Edge und Firefox die meisten. Kann dein Browser ein Video nicht oder nur mit Ton abspielen, steht im Videoblock ein Hinweis mit einem Knopf zum Herunterladen statt eines schwarzen Felds. Umgewandelt wird nichts, die Datei bleibt, wie sie war. Ob eine Datei wirklich ein Video ist, wird an ihrem Inhalt geprüft, nicht an der Endung."
     }
   },
   "grosse-dateien-hochladen": {

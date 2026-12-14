@@ -522,6 +522,11 @@
       "truncated": "Gekürzt",
       "truncatedAfterPage": "PDF zu groß, Text endet nach Seite {page}",
       "retry": "Erneut versuchen",
+      "video": {
+        "unplayable": "Dieses Video kann dein Browser nicht abspielen.",
+        "soundOnly": "Von diesem Video spielt dein Browser nur den Ton, das Bild kann er nicht zeigen.",
+        "hint": "Lade es herunter und öffne es mit einem Videoprogramm. Videos vom iPhone spielt Safari immer ab."
+      },
       "extract": "Text auslesen",
       "reextract": "Erneut auslesen",
       "view": "Ansehen",

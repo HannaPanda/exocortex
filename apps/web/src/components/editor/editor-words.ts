@@ -49,6 +49,11 @@ export function useEditorWords(): EditorWords {
         truncated: t('media.truncated'),
         truncatedAfterPage: (page) => t('media.truncatedAfterPage', { page }),
         retry: t('media.retry'),
+        video: {
+          unplayable: t('media.video.unplayable'),
+          soundOnly: t('media.video.soundOnly'),
+          hint: t('media.video.hint'),
+        },
         extract: t('media.extract'),
         reextract: t('media.reextract'),
         view: t('media.view'),

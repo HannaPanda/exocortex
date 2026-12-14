@@ -12040,6 +12040,18 @@
       "source": "1ce82d6462cb8099",
       "output": "0fe6ce78b3322cb9"
     },
+    "editor.nodeViews.media.video.hint": {
+      "source": "74c3ee2a241bbfdb",
+      "output": "928ac41cbcd771ae"
+    },
+    "editor.nodeViews.media.video.soundOnly": {
+      "source": "1b525b67cfa35eb4",
+      "output": "cb4e3154b439c90c"
+    },
+    "editor.nodeViews.media.video.unplayable": {
+      "source": "65e453bcd3d3ef7b",
+      "output": "cf3948a413e993d6"
+    },
     "editor.nodeViews.media.view": {
       "source": "8e31363947a6c737",
       "output": "dcc839a4015c4b7d"
@@ -19324,9 +19336,13 @@
       "source": "53a63b2b7842c142",
       "output": "2b33767e5b38f835"
     },
+    "features.videos-abspielen-und-weitergeben.details.p5": {
+      "source": "c75919cf69a21541",
+      "output": "08f67b925e831a2a"
+    },
     "features.videos-abspielen-und-weitergeben.summary": {
-      "source": "ce080ddea42792c6",
-      "output": "40824aecb4d83a7e"
+      "source": "cdeb15311fb73676",
+      "output": "bdbfe0912a614979"
     },
     "features.videos-abspielen-und-weitergeben.title": {
       "source": "95cb53a2025bbcf4",
@@ -44242,6 +44258,18 @@
       "source": "1ce82d6462cb8099",
       "output": "411090b758477e4b"
     },
+    "editor.nodeViews.media.video.hint": {
+      "source": "74c3ee2a241bbfdb",
+      "output": "65137ac42f47dec6"
+    },
+    "editor.nodeViews.media.video.soundOnly": {
+      "source": "1b525b67cfa35eb4",
+      "output": "5ee0c4e34d20417d"
+    },
+    "editor.nodeViews.media.video.unplayable": {
+      "source": "65e453bcd3d3ef7b",
+      "output": "1ebd5726db7e01ed"
+    },
     "editor.nodeViews.media.view": {
       "source": "8e31363947a6c737",
       "output": "20ab386d12d982bd"
@@ -51526,9 +51554,13 @@
       "source": "53a63b2b7842c142",
       "output": "543758b315160c28"
     },
+    "features.videos-abspielen-und-weitergeben.details.p5": {
+      "source": "c75919cf69a21541",
+      "output": "50947bcec718fb61"
+    },
     "features.videos-abspielen-und-weitergeben.summary": {
-      "source": "ce080ddea42792c6",
-      "output": "5bfc51bd8be414c4"
+      "source": "cdeb15311fb73676",
+      "output": "1235e811a2462689"
     },
     "features.videos-abspielen-und-weitergeben.title": {
       "source": "95cb53a2025bbcf4",
@@ -76444,6 +76476,18 @@
       "source": "1ce82d6462cb8099",
       "output": "7f47663bf53a954f"
     },
+    "editor.nodeViews.media.video.hint": {
+      "source": "74c3ee2a241bbfdb",
+      "output": "6eacb60c1e3d696e"
+    },
+    "editor.nodeViews.media.video.soundOnly": {
+      "source": "1b525b67cfa35eb4",
+      "output": "f4a45d87ae2bfd7a"
+    },
+    "editor.nodeViews.media.video.unplayable": {
+      "source": "65e453bcd3d3ef7b",
+      "output": "8f050fb1facd76dd"
+    },
     "editor.nodeViews.media.view": {
       "source": "8e31363947a6c737",
       "output": "e5adbe81e8aaa15d"
@@ -83728,9 +83772,13 @@
       "source": "53a63b2b7842c142",
       "output": "5b3dcc8e62b247cd"
     },
+    "features.videos-abspielen-und-weitergeben.details.p5": {
+      "source": "c75919cf69a21541",
+      "output": "1b1c9be53be4e06b"
+    },
     "features.videos-abspielen-und-weitergeben.summary": {
-      "source": "ce080ddea42792c6",
-      "output": "78061e04037f590d"
+      "source": "cdeb15311fb73676",
+      "output": "548894db5701fe6f"
     },
     "features.videos-abspielen-und-weitergeben.title": {
       "source": "95cb53a2025bbcf4",
@@ -108646,6 +108694,18 @@
       "source": "1ce82d6462cb8099",
       "output": "36aa98044e541bb2"
     },
+    "editor.nodeViews.media.video.hint": {
+      "source": "74c3ee2a241bbfdb",
+      "output": "fa552a05d57a0900"
+    },
+    "editor.nodeViews.media.video.soundOnly": {
+      "source": "1b525b67cfa35eb4",
+      "output": "8402517cce865aea"
+    },
+    "editor.nodeViews.media.video.unplayable": {
+      "source": "65e453bcd3d3ef7b",
+      "output": "18601c1b4ccef7d5"
+    },
     "editor.nodeViews.media.view": {
       "source": "8e31363947a6c737",
       "output": "9d6f5c19ad04ac66"
@@ -115930,9 +115990,13 @@
       "source": "53a63b2b7842c142",
       "output": "8cd30c706701dae9"
     },
+    "features.videos-abspielen-und-weitergeben.details.p5": {
+      "source": "c75919cf69a21541",
+      "output": "a56cc50028ee5e06"
+    },
     "features.videos-abspielen-und-weitergeben.summary": {
-      "source": "ce080ddea42792c6",
-      "output": "6a107c9991fef0ae"
+      "source": "cdeb15311fb73676",
+      "output": "f603d1329bba36d9"
     },
     "features.videos-abspielen-und-weitergeben.title": {
       "source": "95cb53a2025bbcf4",
@@ -140848,6 +140912,18 @@
       "source": "1ce82d6462cb8099",
       "output": "794887f70574ca89"
     },
+    "editor.nodeViews.media.video.hint": {
+      "source": "74c3ee2a241bbfdb",
+      "output": "042b5b5664db6478"
+    },
+    "editor.nodeViews.media.video.soundOnly": {
+      "source": "1b525b67cfa35eb4",
+      "output": "18d265d30249ba21"
+    },
+    "editor.nodeViews.media.video.unplayable": {
+      "source": "65e453bcd3d3ef7b",
+      "output": "cdf4da2a44a167c7"
+    },
     "editor.nodeViews.media.view": {
       "source": "8e31363947a6c737",
       "output": "cf53280f7d4beb39"
@@ -148132,9 +148208,13 @@
       "source": "53a63b2b7842c142",
       "output": "b048f73054cc9df4"
     },
+    "features.videos-abspielen-und-weitergeben.details.p5": {
+      "source": "c75919cf69a21541",
+      "output": "17d0e8083e2c9f70"
+    },
     "features.videos-abspielen-und-weitergeben.summary": {
-      "source": "ce080ddea42792c6",
-      "output": "74d5bef57a8acc04"
+      "source": "cdeb15311fb73676",
+      "output": "ebbc8da3663fafb9"
     },
     "features.videos-abspielen-und-weitergeben.title": {
       "source": "95cb53a2025bbcf4",
@@ -173050,6 +173130,18 @@
       "source": "1ce82d6462cb8099",
       "output": "c700a6e275208dac"
     },
+    "editor.nodeViews.media.video.hint": {
+      "source": "74c3ee2a241bbfdb",
+      "output": "0b4a6f6e2d453a87"
+    },
+    "editor.nodeViews.media.video.soundOnly": {
+      "source": "1b525b67cfa35eb4",
+      "output": "ac666dcf4877b117"
+    },
+    "editor.nodeViews.media.video.unplayable": {
+      "source": "65e453bcd3d3ef7b",
+      "output": "c0675a9790ecadfa"
+    },
     "editor.nodeViews.media.view": {
       "source": "8e31363947a6c737",
       "output": "37c11a877180e842"
@@ -180334,9 +180426,13 @@
       "source": "53a63b2b7842c142",
       "output": "3caa7eafa2f5a3eb"
     },
+    "features.videos-abspielen-und-weitergeben.details.p5": {
+      "source": "c75919cf69a21541",
+      "output": "f30feb2ea5fd6035"
+    },
     "features.videos-abspielen-und-weitergeben.summary": {
-      "source": "ce080ddea42792c6",
-      "output": "e1473f6e3b50d6c7"
+      "source": "cdeb15311fb73676",
+      "output": "37971a714295188b"
     },
     "features.videos-abspielen-und-weitergeben.title": {
       "source": "95cb53a2025bbcf4",
@@ -205252,6 +205348,18 @@
       "source": "1ce82d6462cb8099",
       "output": "b1d7c81f6dd29eb8"
     },
+    "editor.nodeViews.media.video.hint": {
+      "source": "74c3ee2a241bbfdb",
+      "output": "0fcc907ddc834246"
+    },
+    "editor.nodeViews.media.video.soundOnly": {
+      "source": "1b525b67cfa35eb4",
+      "output": "9d09f91474d61d30"
+    },
+    "editor.nodeViews.media.video.unplayable": {
+      "source": "65e453bcd3d3ef7b",
+      "output": "642390689fabcaea"
+    },
     "editor.nodeViews.media.view": {
       "source": "8e31363947a6c737",
       "output": "1acb4b8fd2aa9e2d"
@@ -212536,9 +212644,13 @@
       "source": "53a63b2b7842c142",
       "output": "b197afd9244e710d"
     },
+    "features.videos-abspielen-und-weitergeben.details.p5": {
+      "source": "c75919cf69a21541",
+      "output": "446797845e535742"
+    },
     "features.videos-abspielen-und-weitergeben.summary": {
-      "source": "ce080ddea42792c6",
-      "output": "07bb4f9959931882"
+      "source": "cdeb15311fb73676",
+      "output": "b014c9e6ee1e2ef2"
     },
     "features.videos-abspielen-und-weitergeben.title": {
       "source": "95cb53a2025bbcf4",

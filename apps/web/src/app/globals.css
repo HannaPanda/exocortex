@@ -1076,6 +1076,30 @@
     @apply w-full rounded-md;
   }
 
+  /* A film the browser cannot show (issue #403), drawn by `video-playback.ts`.
+     The same framed, muted box as the PDF header and the file block, because
+     it is the same kind of thing: what this file is and how to get it. Under
+     the player when only the sound plays, in its place when nothing does. */
+  .exocortex-editor .exocortex-video-notice {
+    @apply flex flex-col items-start gap-1 rounded-md border border-border bg-muted px-3 py-2.5 text-sm;
+  }
+
+  .exocortex-editor .exocortex-media-video[data-playback='soundOnly'] .exocortex-video-notice {
+    @apply mt-2;
+  }
+
+  .exocortex-editor .exocortex-video-notice-text {
+    @apply m-0 font-medium text-foreground;
+  }
+
+  .exocortex-editor .exocortex-video-notice-hint {
+    @apply m-0 text-muted-foreground;
+  }
+
+  .exocortex-editor .exocortex-video-notice-download {
+    @apply mt-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground no-underline hover:bg-accent hover:text-accent-foreground;
+  }
+
   /* The PDF preview carries its own header: the browser viewer's toolbar is
      switched off, so "open" and "download" have to live somewhere real. */
   .exocortex-editor .exocortex-pdf {

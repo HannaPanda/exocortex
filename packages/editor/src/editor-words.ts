@@ -32,6 +32,11 @@ export interface EditorWords {
     /** A text cut at the size limit, naming the last page it reaches (issue #384). */
     truncatedAfterPage: (page: number) => string;
     retry: string;
+    /**
+     * A film the browser cannot show (issue #403): nothing of it plays, or
+     * only its sound; the hint says what to do instead.
+     */
+    video: { unplayable: string; soundOnly: string; hint: string };
     extract: string;
     reextract: string;
     view: string;
@@ -94,6 +99,11 @@ export const GERMAN_EDITOR_WORDS: EditorWords = {
     truncated: 'Gekürzt',
     truncatedAfterPage: (page) => `PDF zu groß, Text endet nach Seite ${page}`,
     retry: 'Erneut versuchen',
+    video: {
+      unplayable: 'Dieses Video kann dein Browser nicht abspielen.',
+      soundOnly: 'Von diesem Video spielt dein Browser nur den Ton, das Bild kann er nicht zeigen.',
+      hint: 'Lade es herunter und öffne es mit einem Videoprogramm. Videos vom iPhone spielt Safari immer ab.',
+    },
     extract: 'Text auslesen',
     reextract: 'Erneut auslesen',
     view: 'Ansehen',

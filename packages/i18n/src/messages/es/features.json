@@ -978,13 +978,14 @@
   },
   "videos-abspielen-und-weitergeben": {
     "title": "Reproducir, avanzar vídeos y compartirlos de forma selectiva",
-    "summary": "Un vídeo en una página se inicia al instante y permite avanzar a cualquier punto, aunque ocupe varios gigabytes. Puedes compartirlo con personas concretas compartiendo la página con ellas; esto no lo hace público. La descarga se realiza directamente desde el almacenamiento.",
+    "summary": "Un vídeo en una página se inicia al instante y te permite avanzar o retroceder a cualquier punto, incluso si ocupa varios gigabytes. Esto funciona con MP4, WebM y vídeos de iPhone (.mov). Puedes compartirlo con personas concretas compartiendo la página con ellas; no se hará público por ello. Las descargas se realizan directamente desde el almacenamiento.",
     "where": "Arrastra el vídeo a una página o insértalo desde el menú /; compártelo mediante Compartir en la parte superior de la página.",
     "details": {
       "p1": "El reproductor solo descarga el fragmento del vídeo que necesita en cada momento. Por eso, un vídeo pesado empieza enseguida y, si saltas al final, carga el final en lugar de todo lo anterior. Esto también se aplica al audio.",
       "p2": "Para mostrar un vídeo privado a una persona concreta, comparte la página donde está con su cuenta (basta con permiso de lectura, o incluso «Solo esta página»). La persona lo verá en «Compartido conmigo» y lo reproducirá con su propia sesión iniciada. Quien no tenga la página compartida no podrá acceder al vídeo, ni siquiera con su enlace directo.",
       "p3": "Cada fragmento que obtiene el reproductor se vuelve a verificar. Si retiras el uso compartido, el vídeo se detendrá para esa persona en el siguiente fragmento, no cuando cierre la página.",
-      "p4": "La descarga se realiza directamente desde el almacenamiento: al hacer clic en un archivo o en «Descargar», tras comprobar los permisos, se obtiene una dirección válida durante cinco minutos y el archivo se descarga desde allí en vez de pasar por el servidor de eXocortex. Cualquier descarga que empiece dentro de ese plazo llegará hasta el final. Los agentes obtienen la misma dirección con exo_attachment_download_url, por ejemplo para descargar un vídeo grande de forma reanudable."
+      "p4": "La descarga se realiza directamente desde el almacenamiento: al hacer clic en un archivo o en «Descargar», tras comprobar los permisos, se obtiene una dirección válida durante cinco minutos y el archivo se descarga desde allí en vez de pasar por el servidor de eXocortex. Cualquier descarga que empiece dentro de ese plazo llegará hasta el final. Los agentes obtienen la misma dirección con exo_attachment_download_url, por ejemplo para descargar un vídeo grande de forma reanudable.",
+      "p5": "Los vídeos de iPhone (.mov) se suben como cualquier otro vídeo. Que tu navegador los reproduzca depende de cómo los haya guardado el iPhone: Safari los reproduce siempre; Chrome, Edge y Firefox, la mayoría. Si tu navegador no puede reproducir un vídeo o solo reproduce el sonido, en el bloque de vídeo verás un aviso con un botón de descarga en lugar de un recuadro negro. No se convierte nada: el archivo permanece tal como estaba. Si un archivo es realmente un vídeo se comprueba por su contenido, no por su extensión."
     }
   },
   "grosse-dateien-hochladen": {

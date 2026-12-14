@@ -522,6 +522,11 @@
       "truncated": "Ingekort",
       "truncatedAfterPage": "Pdf te groot, tekst stopt na pagina {page}",
       "retry": "Opnieuw proberen",
+      "video": {
+        "unplayable": "Je browser kan deze video niet afspelen.",
+        "soundOnly": "Je browser speelt alleen het geluid van deze video af, het beeld kan niet worden getoond.",
+        "hint": "Download de video en open hem met een videoprogramma. Video’s van een iPhone speelt Safari altijd af."
+      },
       "extract": "Tekst uitlezen",
       "reextract": "Opnieuw uitlezen",
       "view": "Bekijken",

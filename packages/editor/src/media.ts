@@ -5,6 +5,7 @@ import { type MarkdownExtensionAdapter, type PlainTextAdapter } from './contract
 import { type EditorWords, GERMAN_EDITOR_WORDS } from './editor-words';
 import { attachDocumentDetails } from './media-details';
 import { type MediaInfoResolver } from './media-info';
+import { watchVideoPlayback } from './video-playback';
 
 /**
  * File, video, audio and PDF blocks.
@@ -42,7 +43,7 @@ const MEDIA_KINDS: readonly MediaKind[] = [
     container: 'video',
     label: 'Video',
     description: 'Video im Player abspielen',
-    keywords: ['video', 'film', 'mp4', 'webm', 'abspielen'],
+    keywords: ['video', 'film', 'mp4', 'webm', 'mov', 'iphone', 'abspielen'],
     icon: 'Video',
   },
   {
@@ -145,8 +146,15 @@ function createMediaNode(kind: MediaKind) {
         const element = buildMediaElement(kind, src, name, words);
         dom.append(element);
 
-        // A video does not have a text layer, and nothing is resolved without a
-        // host resolver, so both cases skip straight past this.
+        // A film the browser cannot show says so, with the way to save it
+        // (issue #403); it has no text layer, so nothing below applies to it.
+        if (kind.name === 'video' && element instanceof window.HTMLVideoElement) {
+          const unwatch = watchVideoPlayback(dom, element, src, mediaSaveHref(src), words);
+          return { dom, ignoreMutation: () => true, destroy: unwatch };
+        }
+
+        // Audio does not have a text layer either, and nothing is resolved
+        // without a host resolver, so both cases skip straight past this.
         if (kind.name !== 'pdf' && kind.name !== 'fileAttachment') {
           return { dom, ignoreMutation: () => true };
         }

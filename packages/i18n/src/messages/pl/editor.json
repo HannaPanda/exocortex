@@ -522,6 +522,11 @@
       "truncated": "Skrócono",
       "truncatedAfterPage": "Plik PDF jest za duży, tekst urywa się po stronie {page}",
       "retry": "Spróbuj ponownie",
+      "video": {
+        "unplayable": "Twoja przeglądarka nie może odtworzyć tego wideo.",
+        "soundOnly": "Twoja przeglądarka odtwarza tylko dźwięk z tego wideo – nie może wyświetlić obrazu.",
+        "hint": "Pobierz plik i otwórz go w odtwarzaczu wideo. Wideo z iPhone’a odtworzysz bez problemu w Safari."
+      },
       "extract": "Wyodrębnij tekst",
       "reextract": "Wyodrębnij ponownie",
       "view": "Podgląd",

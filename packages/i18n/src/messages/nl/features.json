@@ -978,13 +978,14 @@
   },
   "videos-abspielen-und-weitergeben": {
     "title": "Video’s afspelen, spoelen en gericht delen",
-    "summary": "Een video op een pagina start direct en kan naar elk gewenst punt worden doorgespoeld, zelfs als deze meerdere gigabytes groot is. Je kunt hem met specifieke personen delen door de pagina met hen te delen; openbaar wordt hij daardoor niet. Downloaden gebeurt rechtstreeks vanuit de opslag.",
+    "summary": "Een video op een pagina start direct en kan naar elk gewenst punt worden doorgespoeld, zelfs als deze meerdere gigabytes groot is. Dit geldt voor MP4, WebM en video’s van de iPhone (.mov). Je kunt de video met specifieke personen delen door de pagina met hen te delen; openbaar wordt deze daardoor niet. Downloads gebeuren rechtstreeks vanuit de opslag.",
     "where": "Sleep een video naar een pagina of voeg hem in via het /-menu; delen kan via Delen bovenaan de pagina.",
     "details": {
       "p1": "De speler haalt steeds alleen het stuk van de film op dat op dat moment nodig is. Daarom start een grote video meteen, en als je naar het einde springt, laadt hij het einde in plaats van alles wat eraan voorafgaat. Dat geldt ook voor audio.",
       "p2": "Om een privévideo aan een specifiek persoon te laten zien, deel je de pagina waarop deze staat met diens account (lezen volstaat, „Alleen deze pagina“ ook). Diegene ziet de pagina dan onder „Gedeeld met mij“ en speelt de video af met diens eigen login. Wie de pagina niet gedeeld heeft gekregen, krijgt de video niet te zien, ook niet via het directe adres.",
       "p3": "Elk stuk dat de speler ophaalt, wordt opnieuw gecontroleerd. Trek je de deling in, dan stopt de video bij de ander zodra het volgende stuk wordt aangevraagd, niet pas wanneer diegene de pagina sluit.",
-      "p4": "Downloaden gebeurt rechtstreeks vanuit de opslag: een klik op een bestand of op „Downloaden” krijgt na de rechtencontrole een adres dat vijf minuten geldig is, en het bestand wordt van daaruit binnengehaald in plaats van via de server van eXocortex. Een download die binnen deze tijd start, wordt gewoon voltooid. Agenten halen hetzelfde adres op met exo_attachment_download_url, bijvoorbeeld om een grote video te downloaden met de mogelijkheid om te hervatten."
+      "p4": "Downloaden gebeurt rechtstreeks vanuit de opslag: een klik op een bestand of op „Downloaden” krijgt na de rechtencontrole een adres dat vijf minuten geldig is, en het bestand wordt van daaruit binnengehaald in plaats van via de server van eXocortex. Een download die binnen deze tijd start, wordt gewoon voltooid. Agenten halen hetzelfde adres op met exo_attachment_download_url, bijvoorbeeld om een grote video te downloaden met de mogelijkheid om te hervatten.",
+      "p5": "Video’s van de iPhone (.mov) upload je net als elke andere video. Of je browser ze afspeelt, hangt af van hoe de iPhone ze heeft opgeslagen: Safari speelt ze altijd af, Chrome, Edge en Firefox de meeste. Kan je browser een video niet of alleen met geluid afspelen, dan toont het videoblok een melding met een knop om te downloaden in plaats van een zwart vlak. Er wordt niets omgezet, het bestand blijft zoals het was. Of een bestand echt een video is, wordt gecontroleerd aan de hand van de inhoud, niet aan de extensie."
     }
   },
   "grosse-dateien-hochladen": {
