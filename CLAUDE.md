@@ -1274,6 +1274,17 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   `exo_attachment_download_url`, MCP only); a withdrawn grant gets no new
   one, and an old one is bounded by its lifetime, which is why the player
   stays on the checked route.
+- ADR-127: a decision is measured in shadow before it acts. Search relevance
+  and the memory capture gate ask Jev (`packages/ai/src/decision-shadow.ts`)
+  and record the answer beside what the product did, which does not change:
+  hits and order stay, the search never waits, the distillation always runs.
+  `search.rerankShadow` and `memory.captureGateShadow` are per workspace and
+  off, because they send a second copy of a workspace's text;
+  `ai.decisionsEnabled` is the deployment's kill switch, read again by the
+  worker. One `decision_record` per question, ids and numbers only, read by
+  `exo_decision_shadow`. A productive rerank would only drop (below 0.2,
+  never a literal match) and never reorder. The questions are measured on
+  `evals/decisions/v1.json` and a reworded one is a new measurement.
   Full list: `docs/adr/`.
 
 ## How to extend the system

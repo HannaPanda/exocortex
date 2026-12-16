@@ -342,6 +342,11 @@ architecture decision behind it, so the details are one search away.
   a PDF brings the attachment tools, and the run is told by name what
   it was not offered and how to open it; one setting switches it back to the
   keywords without a deploy (ADR-060, ADR-089)
+- a measured trial before Jev may change a search or skip a memory: per
+  workspace and off by default, Jev judges every search's first hits and every
+  finished session in shadow mode, beside what the product does unchanged, and
+  only ids and numbers are kept (`exo_decision_shadow`); one deployment switch
+  stops both (ADR-127)
 - the model's live thinking, its tool calls and their results, in order,
   under one folded line above the answer that says while the run is still
   working: thinking shown only when the model streams reasoning, only to the
@@ -680,6 +685,8 @@ Deliberately absent, while the architecture leaves room for each:
 - stdio MCP servers, OAuth-only MCP servers and servers on a private address.
   The built-in AI reaches only public `https` servers with no credential, a
   bearer token or a named header (ADR-086, issue #196)
+- Jev acting on a search or a memory capture. Both are measured in shadow
+  mode only, until real records say whether it is worth it (ADR-127)
 - horizontal scaling beyond one host. The Redis event bus is the boundary that
   makes it possible, and nothing has been run against a second instance
 

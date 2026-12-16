@@ -98,18 +98,50 @@ words; the wire format stays in the adapter.
   nobody offered is refused (`ai_decision_invalid`), never defaulted.
   `JEV_DECISION_MODEL` pins `typesafe/jev-1.13`.
 
-Two callers use it. The tool routing of every run of the built-in AI asks it
-which domains to offer (`apps/worker/src/tool-routing.ts`, ADR-089, issue
-#206), and the screening of an upload for instructions aimed at the AI asks it
-one question per slice (`packages/ai/src/injection-screen.ts`, ADR-096). Each
-has a fallback, because an unreachable decision engine must never stop a run:
-the routing falls back to the keywords, the screening records `FAILED`, which
-reads as foreign. The routing is measured on the gold standard in
-`evals/tool-routing/` (`scripts/tool-routing-eval.mjs`), and
+Three callers act on an answer. The tool routing of every run of the
+built-in AI asks it which domains to offer (`apps/worker/src/tool-routing.ts`,
+ADR-089, issue #206), the screening of an upload for instructions aimed at the
+AI asks it one question per slice (`packages/ai/src/injection-screen.ts`,
+ADR-096), and a granted write after foreign text goes past it as the second
+reviewer (`apps/worker/src/autonomy-review.ts`, ADR-121). Each has a fallback,
+because an unreachable decision engine must never stop a run: the routing
+falls back to the keywords, the screening records `FAILED`, which reads as
+foreign, the review makes the write a proposal. The routing is measured on the
+gold standard in `evals/tool-routing/` (`scripts/tool-routing-eval.mjs`), and
 `apps/worker/src/tool-routing-gold.test.ts` goes red when a routing question,
 a gold case or the model pin changes without a new measurement committed
-beside it. Issue #108's other two candidates, search reranking and the memory
-capture gate, are not wired up.
+beside it.
+
+### Shadow mode: search relevance and the memory gate
+
+Issue #108's two candidates are wired up to record, never to act
+([ADR-127](adr/ADR-127-a-decision-is-measured-in-shadow-before-it-acts.md)).
+The questions and the verdicts live in `packages/ai/src/decision-shadow.ts`:
+
+- **Search relevance** (`search.rerankShadow`, per workspace, off). After
+  `SearchService.search` has built its answer, `SearchShadowService` queues
+  the first ten hits on `decision-shadow`, debounced per person and
+  workspace, never awaited. The worker asks one yes/no question per hit in one
+  call and records the probabilities beside the ranks, with what a productive
+  rerank would do: drop a hit below 0.2 unless its words matched literally
+  (highlighted by full-text or all in the title), keep the order. Fusion
+  (ADR-020) stays the only thing that ranks.
+- **Memory capture gate** (`memory.captureGateShadow`, per workspace, off).
+  `memory-capture` asks "is this session worth distilling" over the same tail
+  the distiller reads, while the distiller works, and records the answer
+  beside the outcome (`written`, `nothing_to_remember`) and the distiller's
+  tokens and price. A session the gate would skip (below 0.2) that wrote a
+  note is a false negative; one that came back `NICHTS` is a call saved.
+
+`ai.decisionsEnabled` is the deployment's kill switch for both, read again by
+the worker so it stops queued jobs too. Both run on the deployment's key, like
+the distiller and the embeddings. Each question leaves one `decision_record`
+(ids, sizes, latency, tokens, cost, confidence, outcome, `shadow: true`),
+read by `GET /api/admin/decisions` and `exo_decision_shadow`. The evaluation
+set is `evals/decisions/v1.json`, measured by `scripts/decision-eval.mjs`, and
+`apps/worker/src/decision-eval.test.ts` goes red when a question changes
+without a new measurement, or when the committed one would drop a relevant hit
+or skip a session worth keeping.
 
 ## Vision preprocessing
 

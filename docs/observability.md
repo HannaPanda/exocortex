@@ -212,6 +212,20 @@ Three rules:
    `span.setStatus('error', code)`. `withSpan` marks a thrown error, and
    deliberately does not stamp `ok` over a status the operation set.
 
+## Decision engine records
+
+A question asked of the decision engine outside a run (issue #108,
+[ADR-127](adr/ADR-127-a-decision-is-measured-in-shadow-before-it-acts.md))
+is not part of any run timeline, so it leaves a row of its own in
+`decision_record`: use case (`search_rerank`, `memory_gate`), `shadow`, the
+outcome (`decided`, `unavailable`, `timeout`, `invalid`, `error`), the build
+that answered, characters sent, input tokens, latency, the reported price and
+the mean confidence, plus the use case's facts (ranks and probabilities, or
+the gate's probability beside the distillation's outcome and cost). Never a
+query, a title, an excerpt or a transcript. `GET /api/admin/decisions` and
+`exo_decision_shadow` add them up; `prune-decision-records` keeps 180 days.
+The tool routing keeps its own record in the run timeline (`tool_routing`).
+
 ## Correlation ids, which are older and still there
 
 A correlation id is one request, one socket session or one job, and it exists
