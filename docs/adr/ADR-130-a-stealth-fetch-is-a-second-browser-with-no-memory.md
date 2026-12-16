@@ -142,6 +142,13 @@ Checked in the built image on 2026-12-16 (`importlib.metadata`):
   `patchright install --with-deps` adds: the usual Debian licences, some of
   them GPL and LGPL, as in any Debian container.
 
+Advisories: the pins were checked against OSV on 2026-12-16. pip is removed
+from the image once the packages are in, which takes its advisories with it.
+orjson 3.13.0 has open advisories and no fixed release yet; it is updated with
+the next pin change that has one. The dependency gate names
+`requirements.txt` as not scanned, with this reason, because its scanner reads
+npm lockfiles only.
+
 Camoufox, which the issue names, is not used: Scrapling 0.4 replaced it with
 patchright in `StealthyFetcher`, and the configuration taken over is the one
 that works today. None of this enters `apps/` or `packages/`; the service is a

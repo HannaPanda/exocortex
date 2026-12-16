@@ -72,6 +72,8 @@ const NOT_SCANNED = {
   'scripts/spikes/strands-376/package.json':
     'a spike harness without a lockfile; no build, test or deployment step installs it, and its README says to install it by hand in isolation',
   'e2e/firefox-harness/package.json': 'scanned through its package-lock.json',
+  'deploy/stealth-fetch/requirements.txt':
+    'installed only into the stealth-fetch image, built by hand on the host and reached over HTTP, never into apps/ or packages/; checked against OSV when the pins change, findings in ADR-130 (issue #407)',
   'integrations/hermes-memory-provider/pyproject.toml':
     'declares no runtime dependencies (checked below); pytest is a development extra',
 };

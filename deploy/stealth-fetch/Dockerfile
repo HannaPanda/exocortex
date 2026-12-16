@@ -23,6 +23,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY requirements.txt /app/requirements.txt
 RUN pip install -r /app/requirements.txt \
  && python -m patchright install --with-deps --no-shell chromium \
+ && python -m pip uninstall --yes pip \
  && rm -rf /var/lib/apt/lists/* /root/.cache \
  && useradd --system --uid 10001 --no-create-home --home-dir /nonexistent \
       --shell /usr/sbin/nologin fetch
