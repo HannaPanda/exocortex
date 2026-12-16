@@ -15,14 +15,12 @@ import { createOptionalStealthWebFetcher, createStealthWebFetcher } from './stea
 const logger = createLogger({ name: 'ai-test', level: 'silent' });
 
 function respondWith(body: unknown, status = 200): ReturnType<typeof vi.fn> {
-  const fetch = vi
-    .fn()
-    .mockResolvedValue(
-      new Response(JSON.stringify(body), {
-        status,
-        headers: { 'content-type': 'application/json' },
-      }),
-    );
+  const fetch = vi.fn().mockResolvedValue(
+    new Response(JSON.stringify(body), {
+      status,
+      headers: { 'content-type': 'application/json' },
+    }),
+  );
   vi.stubGlobal('fetch', fetch);
   return fetch;
 }
