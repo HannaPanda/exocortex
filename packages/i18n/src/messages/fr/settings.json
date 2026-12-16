@@ -270,6 +270,10 @@
         "label": "Sélectionner les outils avec Jev",
         "help": "Jev est un modèle de décision léger et rapide qui évalue avant chaque exécution les outils nécessaires. L’IA se voit ainsi proposer les bons domaines d’outils, même si la demande est formulée dans une autre langue ou sans mots-clés correspondants. Pour cela, tes derniers messages sont envoyés à OpenRouter, jamais le contenu d’une page. Si Jev ne répond pas en 1,5 seconde, l’exécution sélectionne les outils par mots-clés comme avant et démarre tout de même. Désactivé signifie : uniquement par mots-clés. Il ne s’agit pas d’une restriction de droits, chaque outil reste accessible."
       },
+      "decisionsEnabled": {
+        "label": "Modèle de décision dans la recherche et la mémoire",
+        "help": "L’interrupteur d’urgence pour Jev dans la recherche et la mémorisation des sessions. Désactivé signifie : aucune recherche ni session n’est envoyée au modèle de décision, quels que soient les réglages d’un espace de travail. Activé seul n’envoie encore rien ; pour cela, un espace de travail doit activer l’évaluation des résultats ou la vérification avant la mémorisation. Le choix des outils et la vérification des fichiers téléversés ont leurs propres réglages."
+      },
       "mutatingToolsEnabled": {
         "label": "Autoriser les outils d’écriture",
         "help": "Permet en plus à l’IA de modifier des données au lieu de seulement les lire."
@@ -420,6 +424,10 @@
         "label": "Taille minimale de session (caractères)",
         "help": "Les sessions plus courtes ne sont pas du tout prises en compte. L’encombrement de la mémoire nuit à la recherche."
       },
+      "captureGateShadow": {
+        "label": "Tester s’il vaut la peine de mémoriser",
+        "help": "À chaque session terminée, Jev évalue si elle contient des éléments dignes d’être mémorisés, et le résultat est consigné à côté du résultat réel du résumé. Il s’agit d’un test : chaque session continue d’être résumée comme avant, rien n’est ignoré. En contrepartie, le journal de conversation est également envoyé à OpenRouter."
+      },
       "recallMaxChars": {
         "label": "Limite par rappel (caractères)",
         "help": "Quantité maximale de texte qu’un rappel peut renvoyer. Une mémoire qui dévore le contexte qu’elle est censée enrichir n’est d’aucune aide."
@@ -515,6 +523,10 @@
       "semanticWeightPercent": {
         "label": "Poids du sens (%)",
         "help": "Dans quelle mesure les résultats sémantiques comptent par rapport à la liste plein texte. 0 correspond au plein texte pur, 100 au sens pur, 50 accorde le même poids aux deux."
+      },
+      "rerankShadow": {
+        "label": "Faire évaluer les résultats par Jev à titre d’essai",
+        "help": "Après chaque recherche, Jev vérifie en arrière-plan si les pages trouvées correspondent à la requête, et les réponses sont enregistrées à côté de l’ordre des résultats. Il s’agit d’un galop d’essai : les résultats et leur ordre ne changent pas, et la recherche n’attend pas cette vérification. En contrepartie, la requête de recherche, les titres et les extraits de texte des résultats sont envoyés à OpenRouter."
       }
     },
     "mcp": {

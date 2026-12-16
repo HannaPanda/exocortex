@@ -18,6 +18,7 @@ import { DATABASE_AI_FILL_TOOLS } from './tools/database-ai-fill.js';
 import { DATABASE_REMINDER_TOOLS } from './tools/database-reminders.js';
 import { DATABASE_ROW_BATCH_TOOLS } from './tools/database-rows-batch.js';
 import { DATABASE_TOOLS } from './tools/databases.js';
+import { DECISION_SHADOW_TOOLS } from './tools/decision-shadow-report.js';
 import { ENTITY_TOOLS } from './tools/entities.js';
 import { EVAL_TOOLS } from './tools/evals.js';
 import { FAVORITE_TOOLS } from './tools/favorites.js';
@@ -118,6 +119,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...OPS_NOTICE_TOOLS,
   ...STORAGE_USAGE_TOOLS,
   ...TOOL_USAGE_REPORT_TOOLS,
+  ...DECISION_SHADOW_TOOLS,
   ...AGENT_SESSION_TOOLS,
   ...AUTOMATION_TOOLS,
   ...PUSH_TOOLS,

@@ -15,6 +15,10 @@ import {
   aiUsageQuerySchema,
   type AiUsageResponse,
   aiUsageResponseSchema,
+  type DecisionShadowReport,
+  type DecisionShadowReportQuery,
+  decisionShadowReportQuerySchema,
+  decisionShadowReportSchema,
   type DeleteUserResponse,
   deleteUserResponseSchema,
   type OpsNoticeListQuery,
@@ -46,6 +50,7 @@ import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
 
 import { AdminService } from './admin.service';
 import { AiUsageService } from './ai-usage.service';
+import { DecisionShadowReportService } from './decision-shadow-report.service';
 import { OpsNoticesService } from './ops-notices.service';
 import { StorageUsageService } from './storage-usage.service';
 import { ToolUsageReportService } from './tool-usage-report.service';
@@ -65,6 +70,7 @@ export class AdminController {
     private readonly opsNotices: OpsNoticesService,
     private readonly storageUsage: StorageUsageService,
     private readonly toolUsage: ToolUsageReportService,
+    private readonly decisionShadow: DecisionShadowReportService,
   ) {}
 
   /**
@@ -95,6 +101,20 @@ export class AdminController {
     @Query(zodPipe(toolUsageQuerySchema)) query: ToolUsageQuery,
   ): Promise<ToolUsageResponse> {
     return this.toolUsage.overview(query);
+  }
+
+  /**
+   * What the decision engine's shadow records add up to over the last `days`
+   * (issue #108, ADR-127): calls, latency, price, confidence, the search
+   * judgements per rank and the memory gate's would-be savings and losses.
+   */
+  @Get('decisions')
+  @ApiQuery({ name: 'days', required: false, type: Number })
+  @ApiOkResponse({ schema: openApiResponseSchema(decisionShadowReportSchema) })
+  async decisionShadowReport(
+    @Query(zodPipe(decisionShadowReportQuerySchema)) query: DecisionShadowReportQuery,
+  ): Promise<DecisionShadowReport> {
+    return this.decisionShadow.report(query);
   }
 
   @Get('overview')

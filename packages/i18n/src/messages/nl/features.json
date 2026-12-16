@@ -1115,6 +1115,16 @@
     },
     "where": "In de instellingen onder Werkruimte, groep AI, sectie „Hoe de AI hier werkt”: schakelaar „Tools met Jev selecteren”. Voor de hele installatie onder Beheer. Tijdens een run: de tijdlijn in de run-inspecteur."
   },
+  "entscheidungsmodell-schattenmodus": {
+    "title": "Proefdraaien: Jev beoordeelt zoekresultaten en sessies zonder iets te wijzigen",
+    "summary": "Jev kan op de achtergrond meezien of zoekresultaten bij de zoekopdracht passen en of het de moeite waard is om een sessie te onthouden. Het zoeken en het geheugen werken precies zoals voorheen; alleen de antwoorden worden vastgelegd, zodat gemeten kan worden of Jev daar echt zou helpen.",
+    "details": {
+      "p1": "Bij het zoeken controleert Jev na elke zoekopdracht of de eerste tien resultaten bij de vraag passen. De resultaten en hun volgorde blijven zoals ze zijn, en het zoeken wacht hier niet op. Er wordt vastgelegd welk resultaat op welke positie hoe waarschijnlijk past en welke bij een latere selectie zouden worden weggelaten. Resultaten waarin de gezochte woorden letterlijk voorkomen, zouden nooit worden weggelaten.",
+      "p2": "Bij het geheugen schat Jev bij elke beëindigde sessie in of er iets wetenswaardigs in zit. De sessie wordt desondanks zoals gewoonlijk samengevat. Daarna staat vast hoe vaak een voorfilter een betaalde aanroep had bespaard en hoe vaak het een herinnering had verloren.",
+      "p3": "Beide functies staan uit totdat een werkruimte ze inschakelt, want dan gaan de zoekopdracht, titel en tekstfragmenten ofwel het gespreksprotocol aanvullend naar OpenRouter. Er worden alleen ID’s en getallen opgeslagen, nooit de zoekopdracht of het gesprek. De noodschakelaar in het beheer stopt beide direct voor de hele installatie. Beheerders lezen de evaluatie uit via MCP."
+    },
+    "where": "In de instellingen van de werkruimte: onder „Verdere instellingen”, groep Zoeken, de schakelaar „Resultaten bij wijze van proef door Jev laten beoordelen”, en onder Geheugen de schakelaar „Vóór het onthouden bij wijze van proef vragen of het de moeite waard is”. De noodschakelaar „Beslissingsmodel in zoeken en geheugen” staat in het beheer onder AI. De evaluatie: de tool exo_decision_shadow."
+  },
   "kompaktierung": {
     "title": "Lange gesprekken gaan gewoon door",
     "summary": "Wordt een gesprek langer dan het venster van het model, dan wordt het oudere deel samengevat in plaats van afgekapt. Er wordt alleen gecomprimeerd als een korter verloop echt iets uitmaakt.",

@@ -270,6 +270,10 @@
         "label": "Select tools with Jev",
         "help": "Jev is a small, fast decision model that estimates which tools are needed before each run. This way, the AI is offered the appropriate tool areas even if the prompt is in another language or lacks matching keywords. To do this, your most recent messages are sent to OpenRouter, never the content of a page. If Jev does not respond within 1.5 seconds, the run selects by keywords as before and starts anyway. Off means: keywords only. This is not a permission setting; every tool remains accessible."
       },
+      "decisionsEnabled": {
+        "label": "Decision model in search and memory",
+        "help": "The kill switch for Jev in search and when committing sessions to memory. Off means: no search and no session goes to the decision model, no matter what a workspace has configured. On alone does not send anything yet; a workspace must enable hit scoring or the pre-capture check for that. Tool selection and the check on uploaded files have their own switches."
+      },
       "mutatingToolsEnabled": {
         "label": "Allow mutating tools",
         "help": "Additionally allows the AI to modify data instead of only reading it."
@@ -420,6 +424,10 @@
         "label": "Shortest session (characters)",
         "help": "Shorter sessions aren’t accepted in the first place. Clutter in memory impairs retrieval."
       },
+      "captureGateShadow": {
+        "label": "Test-evaluate whether capturing is worthwhile before saving to memory",
+        "help": "Jev estimates for each completed session whether it contains anything worth remembering, and the result is recorded alongside the actual summary outcome. This is a dry run: every session continues to be summarized as before, nothing is skipped. In return, the conversation log is additionally sent to OpenRouter."
+      },
       "recallMaxChars": {
         "label": "Upper limit per recall (characters)",
         "help": "The maximum amount of text a recall may return. A memory that eats up the context it is meant to improve doesn’t help."
@@ -515,6 +523,10 @@
       "semanticWeightPercent": {
         "label": "Semantic weight (%)",
         "help": "How much the semantic results count compared to the full-text results. 0 is pure full text, 100 is pure meaning, 50 weighs both equally."
+      },
+      "rerankShadow": {
+        "label": "Test-evaluate search hits with Jev",
+        "help": "After each search, Jev checks in the background whether the found pages match the search query, and the responses are recorded alongside the ranking order. This is a dry run: the results and their order do not change, and the search does not wait for it. In exchange, the search query, titles, and text snippets of the results are sent to OpenRouter."
       }
     },
     "mcp": {

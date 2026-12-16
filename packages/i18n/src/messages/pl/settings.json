@@ -270,6 +270,10 @@
         "label": "Wybieranie narzędzi za pomocą Jev",
         "help": "Jev to mały, szybki model decyzyjny, który przed każdym uruchomieniem ocenia, które narzędzia będą potrzebne. Dzięki temu sztuczna inteligencja ma do dyspozycji odpowiednie obszary narzędzi, nawet jeśli zapytanie zadano w innym języku lub bez pasujących słów kluczowych. W tym celu twoje ostatnie wiadomości trafiają do OpenRouter – treść strony nigdy nie jest przesyłana. Jeśli Jev nie odpowie w ciągu 1,5 sekundy, uruchomienie wybiera narzędzia tak jak dawniej na podstawie słów kluczowych i mimo to startuje. Wyłączenie oznacza: tylko słowa kluczowe. Nie jest to kwestia uprawnień – każde narzędzie pozostaje dostępne."
       },
+      "decisionsEnabled": {
+        "label": "Model decyzyjny w wyszukiwaniu i pamięci",
+        "help": "Wyłącznik awaryjny dla Jev w wyszukiwaniu i zapamiętywaniu sesji. Wyłączone oznacza: żadne wyszukiwanie ani sesja nie trafia do modelu decyzyjnego, niezależnie od ustawień danego obszaru roboczego. Włączenie samo z siebie niczego jeszcze nie wysyła – obszar roboczy musi dodatkowo włączyć ocenę wyników lub weryfikację przed zapamiętaniem. Wybór narzędzi i sprawdzanie przesłanych plików mają osobne przełączniki."
+      },
       "mutatingToolsEnabled": {
         "label": "Zezwalaj na narzędzia zapisujące",
         "help": "Dodatkowo pozwala AI na modyfikowanie danych zamiast tylko ich odczytywania."
@@ -420,6 +424,10 @@
         "label": "Najkrótsza sesja (znaki)",
         "help": "Krótsze sesje nie są w ogóle przyjmowane. Drobiazgi w pamięci utrudniają późniejsze wyszukiwanie."
       },
+      "captureGateShadow": {
+        "label": "Sprawdzaj próbnie przed zapamiętaniem, czy warto",
+        "help": "Przy każdej zakończonej sesji Jev ocenia, czy zawiera ona coś wartego zapamiętania, a wynik jest zapisywany obok faktycznego wyniku podsumowania. To jest tryb próbny: każda sesja jest nadal podsumowywana jak dotąd, nic nie jest pomijane. W zamian protokół rozmowy trafia dodatkowo do OpenRouter."
+      },
       "recallMaxChars": {
         "label": "Górny limit na pobranie (znaki)",
         "help": "Maksymalna ilość tekstu zwracana przy jednym pobraniu. Pamięć, która pochłania kontekst zamiast go wzbogacać, nie pomaga."
@@ -515,6 +523,10 @@
       "semanticWeightPercent": {
         "label": "Waga znaczenia (%)",
         "help": "Jak dużą wagę ma lista wyników semantycznych w porównaniu z pełnotekstową. 0 to wyłącznie pełny tekst, 100 to wyłącznie znaczenie, 50 oznacza równe wagi dla obu."
+      },
+      "rerankShadow": {
+        "label": "Próbnie oceniaj wyniki przez Jev",
+        "help": "Po każdym wyszukiwaniu Jev sprawdza w tle, czy znalezione strony pasują do zapytania, a odpowiedzi są zapisywane obok kolejności wyników. To jest przebieg próbny: wyniki i ich kolejność się nie zmieniają, a wyszukiwanie na to nie czeka. W zamian zapytanie, tytuły i fragmenty tekstu wyników trafiają do OpenRouter."
       }
     },
     "mcp": {

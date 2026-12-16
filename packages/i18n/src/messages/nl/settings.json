@@ -270,6 +270,10 @@
         "label": "Tools selecteren met Jev",
         "help": "Jev is een klein, snel beslissingsmodel dat vóór elke sessie inschat welke tools nodig zijn. Zo krijgt de AI de juiste toolbereiken aangeboden, ook als de vraag in een andere taal of zonder passende trefwoorden is gesteld. Hiervoor worden je laatste berichten naar OpenRouter gestuurd, nooit de inhoud van een pagina. Antwoordt Jev niet binnen 1,5 seconde, dan selecteert de sessie net als vroeger op trefwoorden en start alsnog. Uit betekent: alleen trefwoorden. Dit is geen machtiging; elke tool blijft toegankelijk."
       },
+      "decisionsEnabled": {
+        "label": "Beslissingsmodel in zoekfunctie en geheugen",
+        "help": "De noodschakelaar voor Jev in de zoekfunctie en bij het onthouden van sessies. Uit betekent: geen enkele zoekopdracht of sessie gaat naar het beslissingsmodel, wat een werkruimte ook heeft ingesteld. Aan op zich stuurt nog niets door; daarvoor moet een werkruimte de beoordeling van zoekresultaten of de controle vóór het onthouden inschakelen. De gereedschapskeuze en de controle van geüploade bestanden hebben eigen schakelaars."
+      },
       "mutatingToolsEnabled": {
         "label": "Schrijvende tools toestaan",
         "help": "Staat de AI daarnaast toe om gegevens te wijzigen in plaats van ze alleen te lezen."
@@ -420,6 +424,10 @@
         "label": "Kortste sessie (tekens)",
         "help": "Kortere sessies worden niet eens aangenomen. Snippers in het geheugen maken het terugvinden lastiger."
       },
+      "captureGateShadow": {
+        "label": "Vóór het onthouden bij wijze van proef vragen of het de moeite waard is",
+        "help": "Jev schat bij elke beëindigde sessie in of er iets in zit dat de moeite waard is om te onthouden, en dat resultaat wordt vastgelegd naast het daadwerkelijke resultaat van de samenvatting. Dit is een proef: elke sessie wordt gewoon zoals altijd samengevat, er wordt niets overgeslagen. Wel wordt het gespreksprotocol extra naar OpenRouter gestuurd."
+      },
       "recallMaxChars": {
         "label": "Bovengrens per opvraagactie (tekens)",
         "help": "Zoveel tekst mag een opvraagactie hoogstens opleveren. Een geheugen dat de context opslokt die het juist moet verbeteren, helpt niet."
@@ -515,6 +523,10 @@
       "semanticWeightPercent": {
         "label": "Gewicht van de betekenis (%)",
         "help": "Hoe zwaar de semantische resultatenlijst weegt ten opzichte van de volledige tekst. 0 is puur tekst, 100 is puur betekenis, 50 weegt beide gelijk."
+      },
+      "rerankShadow": {
+        "label": "Zoekresultaten bij wijze van proef door Jev laten beoordelen",
+        "help": "Na elke zoekopdracht controleert Jev op de achtergrond of de gevonden pagina’s bij de zoekopdracht passen, en de antwoorden worden naast de volgorde vastgelegd. Dit is een proef: de resultaten en hun volgorde veranderen niet, en de zoekopdracht wacht er niet op. Hiervoor worden de zoekopdracht, de titels en de tekstfragmenten van de resultaten naar OpenRouter gestuurd."
       }
     },
     "mcp": {

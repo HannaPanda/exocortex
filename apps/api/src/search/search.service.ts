@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, Optional } from '@nestjs/common';
 
 import { createEmbeddingClient, createEmbeddingProvider } from '@exocortex/ai';
 import { WorkspaceAccessService } from '@exocortex/auth';
@@ -26,6 +26,7 @@ import { PRISMA } from '../platform/platform.module';
 import { SettingsService } from '../platform/settings.service';
 
 import { excerptAttachmentTrust } from './excerpt-trust';
+import { SearchShadowService } from './search-shadow.service';
 
 export const SEARCH_ADAPTER = Symbol('EXOCORTEX_SEARCH_ADAPTER');
 
@@ -68,6 +69,9 @@ export class SearchService {
     @Inject(SEARCH_ADAPTER) private readonly adapter: SearchAdapter,
     @Inject(PRISMA) private readonly prisma: PrismaClient,
     private readonly access: WorkspaceAccessService,
+    // Optional so a test can build the service without a queue; in the
+    // application it is always there and decides for itself whether to act.
+    @Optional() private readonly shadow?: SearchShadowService,
   ) {}
 
   async search(
@@ -106,6 +110,11 @@ export class SearchService {
       // answer says so, for this reader, so the built-in AI can fence it.
       excerptAttachmentTrust(this.prisma, userId, hits),
     ]);
+
+    // The decision engine's shadow (issue #108, ADR-127): queued, never
+    // awaited, and only when a workspace switched it on. What is returned
+    // below is the same either way.
+    this.shadow?.observe({ workspaceId, userId, query: request.q, results: hits });
 
     return {
       query: request.q,

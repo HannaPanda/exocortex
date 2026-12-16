@@ -1115,6 +1115,16 @@
     },
     "where": "In Settings under Workspace, AI group, “How the AI works here” section: “Select tools with Jev” toggle. For the entire installation under Administration. During a run: the timeline in the run inspector."
   },
+  "entscheidungsmodell-schattenmodus": {
+    "title": "Trial run: Jev evaluates search hits and sessions without changing anything",
+    "summary": "Jev can evaluate in the background whether search hits match the query and whether remembering a session is worthwhile. Search and memory work exactly as before; only the answers are recorded to measure whether Jev would actually help there.",
+    "details": {
+      "p1": "When searching, Jev checks after every search whether the top ten hits match the query. The hits and their order stay as they are, and the search does not wait for it. It records which hit at which position is how likely to match, and which ones a subsequent filter would omit. Hits that literally contain the searched words would never be filtered out.",
+      "p2": "For memory, Jev estimates for every ended session whether it contains anything worth remembering. The session is still summarized as before. Afterwards, it is clear how often a pre-filter would have saved a paid call and how often it would have lost a memory.",
+      "p3": "Both are turned off until a workspace enables them, because then search queries, titles, and text snippets or the conversation log are additionally sent to OpenRouter. Only identifiers and numbers are saved, never the query or the conversation. The emergency switch in administration immediately stops both for the entire deployment. Administrators read the evaluation via MCP."
+    },
+    "where": "In the workspace settings: under “More settings”, Search group, the switch “Have Jev evaluate hits as a test”, and under Memory the switch “Ask as a test before remembering whether it is worthwhile”. The emergency switch “Decision model in search and memory” is located in administration under AI. The evaluation: the exo_decision_shadow tool."
+  },
   "kompaktierung": {
     "title": "Long conversations keep going",
     "summary": "If a conversation gets longer than the model’s window, the older part is summarized instead of cut off. Compaction only happens when a shorter history really changes something.",

@@ -151,6 +151,15 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     tools: ['exo_tool_routing', 'exo_tool_routing_set'],
   }),
   defineFeature({
+    id: 'entscheidungsmodell-schattenmodus',
+    area: 'ki',
+    since: '2026-12-16',
+    references: ['#108', 'ADR-127'],
+    ui: {},
+    settings: ['ai.decisionsEnabled', 'search.rerankShadow', 'memory.captureGateShadow'],
+    tools: ['exo_decision_shadow'],
+  }),
+  defineFeature({
     id: 'seitenkontext',
     area: 'ki',
     since: '2026-08-06',

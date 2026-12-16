@@ -1115,6 +1115,16 @@
     },
     "where": "Dans les paramètres sous Espace de travail, groupe IA, section « Comment l’IA travaille ici » : interrupteur « Sélectionner les outils avec Jev ». Pour toute l’installation sous Administration. Pendant l’exécution : la chronologie dans l’inspecteur d’exécution."
   },
+  "entscheidungsmodell-schattenmodus": {
+    "title": "Essai : Jev évalue les résultats de recherche et les sessions sans rien modifier",
+    "summary": "Jev peut évaluer en arrière-plan si les résultats de recherche correspondent à la requête et s’il vaut la peine de mémoriser une session. La recherche et la mémoire fonctionnent exactement comme avant ; seules les réponses sont enregistrées pour mesurer si Jev y apporterait une réelle aide.",
+    "details": {
+      "p1": "Lors de la recherche, Jev vérifie après chaque requête si les dix premiers résultats correspondent à la demande. Les résultats et leur ordre restent inchangés, et la recherche n’attend pas cette vérification. Le système consigne la probabilité de pertinence de chaque résultat selon sa position, ainsi que ceux qu’un filtrage ultérieur éliminerait. Les résultats contenant textuellement les termes recherchés ne seraient jamais éliminés.",
+      "p2": "Pour la mémoire, Jev estime à chaque session terminée si elle contient des éléments à retenir. La session est tout de même résumée comme d’habitude. Cela permet ensuite de déterminer à quelle fréquence un préfiltrage aurait évité un appel payant et à quelle fréquence il aurait perdu un souvenir.",
+      "p3": "Les deux options sont désactivées jusqu’à ce qu’un espace de travail les active, car la requête de recherche, le titre et les extraits de texte ou le journal de conversation sont alors également transmis à OpenRouter. Seuls des identifiants et des chiffres sont enregistrés, jamais la requête ni la conversation. Le bouton d’arrêt d’urgence dans l’administration désactive immédiatement les deux pour l’ensemble de l’installation. Les personnes responsables de l’administration consultent l’analyse via MCP."
+    },
+    "where": "Dans les paramètres de l’espace de travail : sous « Autres paramètres », groupe Recherche, le bouton « Laisser Jev évaluer les résultats à l’essai », et sous Mémoire, le bouton « Demander à l’essai si cela vaut la peine avant de mémoriser ». Le bouton d’urgence « Modèle de décision pour la recherche et la mémoire » se trouve dans l’administration sous IA. Pour l’évaluation : l’outil exo_decision_shadow."
+  },
   "kompaktierung": {
     "title": "Les longues conversations se poursuivent",
     "summary": "Si une conversation devient plus longue que la fenêtre du modèle, la partie la plus ancienne est résumée au lieu d’être tronquée. La compaction n’a lieu que si un historique plus court change réellement quelque chose.",

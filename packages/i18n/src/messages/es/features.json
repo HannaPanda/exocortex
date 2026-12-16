@@ -1115,6 +1115,16 @@
     },
     "where": "En los ajustes, en Espacio de trabajo, grupo IA, sección «Cómo trabaja la IA aquí»: interruptor «Seleccionar herramientas con Jev». Para toda la instalación, en Administración. Durante la ejecución: la línea de tiempo en el inspector de ejecución."
   },
+  "entscheidungsmodell-schattenmodus": {
+    "title": "Modo de prueba: Jev evalúa resultados de búsqueda y sesiones sin cambiar nada",
+    "summary": "Jev puede evaluar en segundo plano si los resultados de búsqueda encajan con la consulta y si merece la pena recordar una sesión. La búsqueda y la memoria funcionan exactamente igual que antes; solo se registran las respuestas para poder medir si Jev realmente resultaría útil en ese punto.",
+    "details": {
+      "p1": "Al buscar, Jev comprueba tras cada búsqueda si los diez primeros resultados encajan con la consulta. Los resultados y su orden se mantienen tal cual, y la búsqueda no espera a que termine este proceso. Se registra qué resultado en qué posición tiene qué probabilidad de encajar y cuáles descartaría un filtrado posterior. Los resultados que contengan las palabras buscadas de forma literal nunca se descartarían.",
+      "p2": "En la memoria, Jev estima con cada sesión finalizada si contiene algo digno de recordar. La sesión se sigue resumiendo como hasta ahora. Después queda registrado con qué frecuencia un filtro previo habría ahorrado una llamada de pago y con qué frecuencia habría perdido un recuerdo.",
+      "p3": "Ambas funciones están desactivadas hasta que un espacio de trabajo las active, ya que en ese caso la consulta de búsqueda, los títulos y los fragmentos de texto o el registro de la conversación se envían adicionalmente a OpenRouter. Solo se guardan identificadores y números, nunca la consulta ni la conversación. El interruptor de emergencia en la administración detiene ambas cosas de inmediato para toda la instalación. Quienes administran pueden consultar la evaluación a través de MCP."
+    },
+    "where": "En los ajustes del espacio de trabajo: en «Más ajustes», grupo Búsqueda, el interruptor «Hacer que Jev evalúe los resultados a modo de prueba», y en Memoria el interruptor «Preguntar a modo de prueba antes de recordar si merece la pena». El interruptor de emergencia «Modelo de decisión en búsqueda y memoria» se encuentra en la administración, en IA. La evaluación: la herramienta exo_decision_shadow."
+  },
   "kompaktierung": {
     "title": "Las conversaciones largas siguen adelante",
     "summary": "Si una conversación supera la ventana de contexto del modelo, la parte más antigua se resume en lugar de recortarse. Solo se compacta si un historial más corto realmente supone una diferencia.",

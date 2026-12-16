@@ -16836,6 +16836,30 @@
       "source": "0a152ddd1e087f31",
       "output": "83eca97c0c2fbf94"
     },
+    "features.entscheidungsmodell-schattenmodus.details.p1": {
+      "source": "61f6d61851644b7d",
+      "output": "7b3aee5365466a12"
+    },
+    "features.entscheidungsmodell-schattenmodus.details.p2": {
+      "source": "adcfbfb1d367931a",
+      "output": "d64c4df0e4568b39"
+    },
+    "features.entscheidungsmodell-schattenmodus.details.p3": {
+      "source": "ce883b6c58cbfab2",
+      "output": "0fc56e336b08a1a0"
+    },
+    "features.entscheidungsmodell-schattenmodus.summary": {
+      "source": "62b20539220348af",
+      "output": "cbcc5e2026cd05ca"
+    },
+    "features.entscheidungsmodell-schattenmodus.title": {
+      "source": "0a05d2107ef2e09d",
+      "output": "299156c364f16b4b"
+    },
+    "features.entscheidungsmodell-schattenmodus.where": {
+      "source": "36ac1cc3d0ebc6ea",
+      "output": "773c4f0b030be488"
+    },
     "features.evals.details.p1": {
       "source": "9a1177a43e88ff96",
       "output": "2ccdeec74aceb2a7"
@@ -24616,6 +24640,14 @@
       "source": "f523a2e35fa5e2df",
       "output": "46fd15f1c6ef4306"
     },
+    "settings.keys.ai.decisionsEnabled.help": {
+      "source": "1d6baafcd8b62dae",
+      "output": "a6281f9b48a2e1e4"
+    },
+    "settings.keys.ai.decisionsEnabled.label": {
+      "source": "74d26a2ed22c65a7",
+      "output": "19d1a88807202d7e"
+    },
     "settings.keys.ai.defaultModelSlug.help": {
       "source": "b305745604441765",
       "output": "df26f0c41e82eba3"
@@ -25088,6 +25120,14 @@
       "source": "425e5f58e3723c45",
       "output": "1a63172be7c13a1d"
     },
+    "settings.keys.memory.captureGateShadow.help": {
+      "source": "c671c6ebd3c7776e",
+      "output": "7bd3d124cdb3755d"
+    },
+    "settings.keys.memory.captureGateShadow.label": {
+      "source": "f2df35e31a2fcca0",
+      "output": "ecd3747dfc28a78b"
+    },
     "settings.keys.memory.captureMinChars.help": {
       "source": "1dc59bec08431a64",
       "output": "c599de3febf1a15c"
@@ -25391,6 +25431,14 @@
     "settings.keys.search.embeddingModelSlug.label": {
       "source": "a729dc4b06014879",
       "output": "a73f776657ecbfb0"
+    },
+    "settings.keys.search.rerankShadow.help": {
+      "source": "09e541d95fefb84c",
+      "output": "0734a6a2c9402191"
+    },
+    "settings.keys.search.rerankShadow.label": {
+      "source": "796f6b8d44223fdb",
+      "output": "68215e821f9b3184"
     },
     "settings.keys.search.semanticEnabled.help": {
       "source": "77357cf218dbd576",
@@ -49058,6 +49106,30 @@
       "source": "0a152ddd1e087f31",
       "output": "00359b923eed9d82"
     },
+    "features.entscheidungsmodell-schattenmodus.details.p1": {
+      "source": "61f6d61851644b7d",
+      "output": "ce2293beded8f18a"
+    },
+    "features.entscheidungsmodell-schattenmodus.details.p2": {
+      "source": "adcfbfb1d367931a",
+      "output": "408d495977c2dfbe"
+    },
+    "features.entscheidungsmodell-schattenmodus.details.p3": {
+      "source": "ce883b6c58cbfab2",
+      "output": "5733a31600599535"
+    },
+    "features.entscheidungsmodell-schattenmodus.summary": {
+      "source": "62b20539220348af",
+      "output": "2d99f2a6d4e24b36"
+    },
+    "features.entscheidungsmodell-schattenmodus.title": {
+      "source": "0a05d2107ef2e09d",
+      "output": "571f231eee5a4fa5"
+    },
+    "features.entscheidungsmodell-schattenmodus.where": {
+      "source": "36ac1cc3d0ebc6ea",
+      "output": "1d3c50e098f2da55"
+    },
     "features.evals.details.p1": {
       "source": "9a1177a43e88ff96",
       "output": "118e22ca56281055"
@@ -56838,6 +56910,14 @@
       "source": "f523a2e35fa5e2df",
       "output": "d10cec939acd53f9"
     },
+    "settings.keys.ai.decisionsEnabled.help": {
+      "source": "1d6baafcd8b62dae",
+      "output": "f5fc3a0f829a4215"
+    },
+    "settings.keys.ai.decisionsEnabled.label": {
+      "source": "74d26a2ed22c65a7",
+      "output": "c2d211ab7a4e7182"
+    },
     "settings.keys.ai.defaultModelSlug.help": {
       "source": "b305745604441765",
       "output": "3553bffd1a95c6af"
@@ -57310,6 +57390,14 @@
       "source": "425e5f58e3723c45",
       "output": "56ddf3b79c5e4165"
     },
+    "settings.keys.memory.captureGateShadow.help": {
+      "source": "c671c6ebd3c7776e",
+      "output": "db53f1ec1cb1b759"
+    },
+    "settings.keys.memory.captureGateShadow.label": {
+      "source": "f2df35e31a2fcca0",
+      "output": "ef919feeb44a6b7e"
+    },
     "settings.keys.memory.captureMinChars.help": {
       "source": "1dc59bec08431a64",
       "output": "ade7574b2a422a3a"
@@ -57613,6 +57701,14 @@
     "settings.keys.search.embeddingModelSlug.label": {
       "source": "a729dc4b06014879",
       "output": "1ee88ba20d77ea3d"
+    },
+    "settings.keys.search.rerankShadow.help": {
+      "source": "09e541d95fefb84c",
+      "output": "667b036c3bbe4eb5"
+    },
+    "settings.keys.search.rerankShadow.label": {
+      "source": "796f6b8d44223fdb",
+      "output": "41cfe95deb7d99bd"
     },
     "settings.keys.search.semanticEnabled.help": {
       "source": "77357cf218dbd576",
@@ -81280,6 +81376,30 @@
       "source": "0a152ddd1e087f31",
       "output": "36c9f3d59c97d289"
     },
+    "features.entscheidungsmodell-schattenmodus.details.p1": {
+      "source": "61f6d61851644b7d",
+      "output": "a8fbef0d685e5484"
+    },
+    "features.entscheidungsmodell-schattenmodus.details.p2": {
+      "source": "adcfbfb1d367931a",
+      "output": "251c6fe8c4271a24"
+    },
+    "features.entscheidungsmodell-schattenmodus.details.p3": {
+      "source": "ce883b6c58cbfab2",
+      "output": "1a216268689f9623"
+    },
+    "features.entscheidungsmodell-schattenmodus.summary": {
+      "source": "62b20539220348af",
+      "output": "767603a8984ccae7"
+    },
+    "features.entscheidungsmodell-schattenmodus.title": {
+      "source": "0a05d2107ef2e09d",
+      "output": "ca186ff2fd446a67"
+    },
+    "features.entscheidungsmodell-schattenmodus.where": {
+      "source": "36ac1cc3d0ebc6ea",
+      "output": "1af1e35945b014f4"
+    },
     "features.evals.details.p1": {
       "source": "9a1177a43e88ff96",
       "output": "e39d15402b5ccb37"
@@ -89060,6 +89180,14 @@
       "source": "f523a2e35fa5e2df",
       "output": "dd2bcb7c594052e2"
     },
+    "settings.keys.ai.decisionsEnabled.help": {
+      "source": "1d6baafcd8b62dae",
+      "output": "c84c220e7984280a"
+    },
+    "settings.keys.ai.decisionsEnabled.label": {
+      "source": "74d26a2ed22c65a7",
+      "output": "6bda777f94c897db"
+    },
     "settings.keys.ai.defaultModelSlug.help": {
       "source": "b305745604441765",
       "output": "d4493869d1002a22"
@@ -89532,6 +89660,14 @@
       "source": "425e5f58e3723c45",
       "output": "09676da818c22ab7"
     },
+    "settings.keys.memory.captureGateShadow.help": {
+      "source": "c671c6ebd3c7776e",
+      "output": "a74a7c7d352f39ad"
+    },
+    "settings.keys.memory.captureGateShadow.label": {
+      "source": "f2df35e31a2fcca0",
+      "output": "11a9a9e88945fed3"
+    },
     "settings.keys.memory.captureMinChars.help": {
       "source": "1dc59bec08431a64",
       "output": "984cca081636b7d3"
@@ -89835,6 +89971,14 @@
     "settings.keys.search.embeddingModelSlug.label": {
       "source": "a729dc4b06014879",
       "output": "db71780fb08a95cf"
+    },
+    "settings.keys.search.rerankShadow.help": {
+      "source": "09e541d95fefb84c",
+      "output": "c9596f3a10dbe4c4"
+    },
+    "settings.keys.search.rerankShadow.label": {
+      "source": "796f6b8d44223fdb",
+      "output": "bda45a6c2c62605e"
     },
     "settings.keys.search.semanticEnabled.help": {
       "source": "77357cf218dbd576",
@@ -113502,6 +113646,30 @@
       "source": "0a152ddd1e087f31",
       "output": "e71fc6d67b3ab0a8"
     },
+    "features.entscheidungsmodell-schattenmodus.details.p1": {
+      "source": "61f6d61851644b7d",
+      "output": "0783944008de30e1"
+    },
+    "features.entscheidungsmodell-schattenmodus.details.p2": {
+      "source": "adcfbfb1d367931a",
+      "output": "b38e2f0353a0e609"
+    },
+    "features.entscheidungsmodell-schattenmodus.details.p3": {
+      "source": "ce883b6c58cbfab2",
+      "output": "c912297603f84f27"
+    },
+    "features.entscheidungsmodell-schattenmodus.summary": {
+      "source": "62b20539220348af",
+      "output": "655c0ce745ec1689"
+    },
+    "features.entscheidungsmodell-schattenmodus.title": {
+      "source": "0a05d2107ef2e09d",
+      "output": "fab528311c955450"
+    },
+    "features.entscheidungsmodell-schattenmodus.where": {
+      "source": "36ac1cc3d0ebc6ea",
+      "output": "31c9b5d5ba088581"
+    },
     "features.evals.details.p1": {
       "source": "9a1177a43e88ff96",
       "output": "2191b25b5dcc921c"
@@ -121282,6 +121450,14 @@
       "source": "f523a2e35fa5e2df",
       "output": "73f2e4a201190388"
     },
+    "settings.keys.ai.decisionsEnabled.help": {
+      "source": "1d6baafcd8b62dae",
+      "output": "ecb67be696c5460a"
+    },
+    "settings.keys.ai.decisionsEnabled.label": {
+      "source": "74d26a2ed22c65a7",
+      "output": "b148a184edcd4c69"
+    },
     "settings.keys.ai.defaultModelSlug.help": {
       "source": "b305745604441765",
       "output": "a9f552537b03f92b"
@@ -121754,6 +121930,14 @@
       "source": "425e5f58e3723c45",
       "output": "519eef2234696a66"
     },
+    "settings.keys.memory.captureGateShadow.help": {
+      "source": "c671c6ebd3c7776e",
+      "output": "8f57fa0aa5878e3e"
+    },
+    "settings.keys.memory.captureGateShadow.label": {
+      "source": "f2df35e31a2fcca0",
+      "output": "43c4ba672fd4b313"
+    },
     "settings.keys.memory.captureMinChars.help": {
       "source": "1dc59bec08431a64",
       "output": "faca732ee54dd752"
@@ -122057,6 +122241,14 @@
     "settings.keys.search.embeddingModelSlug.label": {
       "source": "a729dc4b06014879",
       "output": "63a397fa85558e18"
+    },
+    "settings.keys.search.rerankShadow.help": {
+      "source": "09e541d95fefb84c",
+      "output": "d2fe32cf45fd9d20"
+    },
+    "settings.keys.search.rerankShadow.label": {
+      "source": "796f6b8d44223fdb",
+      "output": "d3941cf5cc27aad1"
     },
     "settings.keys.search.semanticEnabled.help": {
       "source": "77357cf218dbd576",
@@ -145724,6 +145916,30 @@
       "source": "0a152ddd1e087f31",
       "output": "c486b9e69ba4c6ae"
     },
+    "features.entscheidungsmodell-schattenmodus.details.p1": {
+      "source": "61f6d61851644b7d",
+      "output": "a496f6cfe97d832b"
+    },
+    "features.entscheidungsmodell-schattenmodus.details.p2": {
+      "source": "adcfbfb1d367931a",
+      "output": "6b5531472b0747b0"
+    },
+    "features.entscheidungsmodell-schattenmodus.details.p3": {
+      "source": "ce883b6c58cbfab2",
+      "output": "a62ef71fc815bb37"
+    },
+    "features.entscheidungsmodell-schattenmodus.summary": {
+      "source": "62b20539220348af",
+      "output": "aa5caee2a83d2161"
+    },
+    "features.entscheidungsmodell-schattenmodus.title": {
+      "source": "0a05d2107ef2e09d",
+      "output": "08d1164be526911f"
+    },
+    "features.entscheidungsmodell-schattenmodus.where": {
+      "source": "36ac1cc3d0ebc6ea",
+      "output": "2edbb2d78f2ebf43"
+    },
     "features.evals.details.p1": {
       "source": "9a1177a43e88ff96",
       "output": "4df6220efe7f2b66"
@@ -153504,6 +153720,14 @@
       "source": "f523a2e35fa5e2df",
       "output": "fa592c86199a92d0"
     },
+    "settings.keys.ai.decisionsEnabled.help": {
+      "source": "1d6baafcd8b62dae",
+      "output": "e971b952058a9adb"
+    },
+    "settings.keys.ai.decisionsEnabled.label": {
+      "source": "74d26a2ed22c65a7",
+      "output": "7619f0dca4efeaa7"
+    },
     "settings.keys.ai.defaultModelSlug.help": {
       "source": "b305745604441765",
       "output": "4fc5206c1c0d75f4"
@@ -153976,6 +154200,14 @@
       "source": "425e5f58e3723c45",
       "output": "687e8ceab9f88757"
     },
+    "settings.keys.memory.captureGateShadow.help": {
+      "source": "c671c6ebd3c7776e",
+      "output": "dd2a610ba96d4959"
+    },
+    "settings.keys.memory.captureGateShadow.label": {
+      "source": "f2df35e31a2fcca0",
+      "output": "46a28d0238b827cc"
+    },
     "settings.keys.memory.captureMinChars.help": {
       "source": "1dc59bec08431a64",
       "output": "e488710f579ca7bd"
@@ -154279,6 +154511,14 @@
     "settings.keys.search.embeddingModelSlug.label": {
       "source": "a729dc4b06014879",
       "output": "7c3eccf59fc72918"
+    },
+    "settings.keys.search.rerankShadow.help": {
+      "source": "09e541d95fefb84c",
+      "output": "4ff11689626d954e"
+    },
+    "settings.keys.search.rerankShadow.label": {
+      "source": "796f6b8d44223fdb",
+      "output": "4d9c82159fe7c5d2"
     },
     "settings.keys.search.semanticEnabled.help": {
       "source": "77357cf218dbd576",
@@ -177946,6 +178186,30 @@
       "source": "0a152ddd1e087f31",
       "output": "c0180c5789f21979"
     },
+    "features.entscheidungsmodell-schattenmodus.details.p1": {
+      "source": "61f6d61851644b7d",
+      "output": "aaa97c790b2c5fac"
+    },
+    "features.entscheidungsmodell-schattenmodus.details.p2": {
+      "source": "adcfbfb1d367931a",
+      "output": "efcc35464befdbec"
+    },
+    "features.entscheidungsmodell-schattenmodus.details.p3": {
+      "source": "ce883b6c58cbfab2",
+      "output": "7e67e65e2f660a66"
+    },
+    "features.entscheidungsmodell-schattenmodus.summary": {
+      "source": "62b20539220348af",
+      "output": "c361e088d7fe31f6"
+    },
+    "features.entscheidungsmodell-schattenmodus.title": {
+      "source": "0a05d2107ef2e09d",
+      "output": "dfb3604f7edc06ba"
+    },
+    "features.entscheidungsmodell-schattenmodus.where": {
+      "source": "36ac1cc3d0ebc6ea",
+      "output": "d350c8efc81240cf"
+    },
     "features.evals.details.p1": {
       "source": "9a1177a43e88ff96",
       "output": "694ee6c26f454a0a"
@@ -185726,6 +185990,14 @@
       "source": "f523a2e35fa5e2df",
       "output": "0c0ecd13aaf135d6"
     },
+    "settings.keys.ai.decisionsEnabled.help": {
+      "source": "1d6baafcd8b62dae",
+      "output": "aa8f83bcdc5650f2"
+    },
+    "settings.keys.ai.decisionsEnabled.label": {
+      "source": "74d26a2ed22c65a7",
+      "output": "adeef4c80f24da50"
+    },
     "settings.keys.ai.defaultModelSlug.help": {
       "source": "b305745604441765",
       "output": "99346170951b6edf"
@@ -186198,6 +186470,14 @@
       "source": "425e5f58e3723c45",
       "output": "f557eabdcbd0009d"
     },
+    "settings.keys.memory.captureGateShadow.help": {
+      "source": "c671c6ebd3c7776e",
+      "output": "9938c906eecd6051"
+    },
+    "settings.keys.memory.captureGateShadow.label": {
+      "source": "f2df35e31a2fcca0",
+      "output": "8be5fcc6a46f26ba"
+    },
     "settings.keys.memory.captureMinChars.help": {
       "source": "1dc59bec08431a64",
       "output": "a1828757ae05cf42"
@@ -186501,6 +186781,14 @@
     "settings.keys.search.embeddingModelSlug.label": {
       "source": "a729dc4b06014879",
       "output": "0adc71a0cf786991"
+    },
+    "settings.keys.search.rerankShadow.help": {
+      "source": "09e541d95fefb84c",
+      "output": "5c2552b9a508bdfd"
+    },
+    "settings.keys.search.rerankShadow.label": {
+      "source": "796f6b8d44223fdb",
+      "output": "f8f2b9c30671d59a"
     },
     "settings.keys.search.semanticEnabled.help": {
       "source": "77357cf218dbd576",
@@ -210168,6 +210456,30 @@
       "source": "0a152ddd1e087f31",
       "output": "ed74b4f4bf13e652"
     },
+    "features.entscheidungsmodell-schattenmodus.details.p1": {
+      "source": "61f6d61851644b7d",
+      "output": "875e654cb75f0124"
+    },
+    "features.entscheidungsmodell-schattenmodus.details.p2": {
+      "source": "adcfbfb1d367931a",
+      "output": "741605c5c221896d"
+    },
+    "features.entscheidungsmodell-schattenmodus.details.p3": {
+      "source": "ce883b6c58cbfab2",
+      "output": "ec69d22bdba4b27c"
+    },
+    "features.entscheidungsmodell-schattenmodus.summary": {
+      "source": "62b20539220348af",
+      "output": "94eb265e21c76189"
+    },
+    "features.entscheidungsmodell-schattenmodus.title": {
+      "source": "0a05d2107ef2e09d",
+      "output": "cf66ad7c4a0db223"
+    },
+    "features.entscheidungsmodell-schattenmodus.where": {
+      "source": "36ac1cc3d0ebc6ea",
+      "output": "94a1bc608f9ef485"
+    },
     "features.evals.details.p1": {
       "source": "9a1177a43e88ff96",
       "output": "41ecfecc6e0cebf4"
@@ -217948,6 +218260,14 @@
       "source": "f523a2e35fa5e2df",
       "output": "8a51cc9dd8c1aaea"
     },
+    "settings.keys.ai.decisionsEnabled.help": {
+      "source": "1d6baafcd8b62dae",
+      "output": "feaa8ea24a0e80a5"
+    },
+    "settings.keys.ai.decisionsEnabled.label": {
+      "source": "74d26a2ed22c65a7",
+      "output": "08a8747bae50eb32"
+    },
     "settings.keys.ai.defaultModelSlug.help": {
       "source": "b305745604441765",
       "output": "140241b3b3c523dd"
@@ -218420,6 +218740,14 @@
       "source": "425e5f58e3723c45",
       "output": "7c3e3e67fca7b119"
     },
+    "settings.keys.memory.captureGateShadow.help": {
+      "source": "c671c6ebd3c7776e",
+      "output": "0e223bbecccd6819"
+    },
+    "settings.keys.memory.captureGateShadow.label": {
+      "source": "f2df35e31a2fcca0",
+      "output": "12534a7e9313480c"
+    },
     "settings.keys.memory.captureMinChars.help": {
       "source": "1dc59bec08431a64",
       "output": "e7821ad08d6f848b"
@@ -218723,6 +219051,14 @@
     "settings.keys.search.embeddingModelSlug.label": {
       "source": "a729dc4b06014879",
       "output": "20501b857a245b1f"
+    },
+    "settings.keys.search.rerankShadow.help": {
+      "source": "09e541d95fefb84c",
+      "output": "5768afa1070cb64a"
+    },
+    "settings.keys.search.rerankShadow.label": {
+      "source": "796f6b8d44223fdb",
+      "output": "50d203f94e180ad1"
     },
     "settings.keys.search.semanticEnabled.help": {
       "source": "77357cf218dbd576",

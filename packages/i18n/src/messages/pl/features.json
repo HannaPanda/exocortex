@@ -1115,6 +1115,16 @@
     },
     "where": "W ustawieniach w sekcji Obszar roboczy, grupa AI, podsekcja „Jak AI tutaj pracuje”: przełącznik „Wybieraj narzędzia za pomocą Jev”. Dla całej instalacji w sekcji Administracja. W trakcie przebiegu: oś czasu w inspektorze przebiegu."
   },
+  "entscheidungsmodell-schattenmodus": {
+    "title": "Tryb próbny: Jev ocenia wyniki wyszukiwania i sesje bez wprowadzania zmian",
+    "summary": "Jev może w tle współoceniać, czy wyniki wyszukiwania pasują do zapytania oraz czy warto zapamiętać sesję. Wyszukiwanie i pamięć działają przy tym dokładnie tak jak wcześniej – rejestrowane są tylko odpowiedzi, aby można było zmierzyć, czy Jev rzeczywiście byłby tam pomocny.",
+    "details": {
+      "p1": "Podczas wyszukiwania Jev sprawdza po każdym zapytaniu, czy pierwszych dziesięć wyników pasuje do zapytania. Wyniki i ich kolejność pozostają bez zmian, a wyszukiwanie na to nie czeka. Zapisywane jest, który wynik na którym miejscu z jakim prawdopodobieństwem pasuje i które z nich zostałyby pominięte przy późniejszym odrzucaniu. Wyniki zawierające dosłownie szukane słowa nigdy nie zostałyby odrzucone.",
+      "p2": "W przypadku pamięci Jev ocenia po każdej zakończonej sesji, czy zawiera ona coś wartego zapamiętania. Sesja i tak jest podsumowywana jak dotychczas. Następnie można sprawdzić, jak często filtr wstępny zaoszczędziłby płatne wywołanie, a jak często doprowadziłby do utraty wspomnienia.",
+      "p3": "Obie funkcje są wyłączone, dopóki dany obszar roboczy ich nie włączy – wtedy bowiem zapytanie, tytuł i fragmenty tekstu lub protokół rozmowy trafiają dodatkowo do OpenRouter. Zapisywane są tylko identyfikatory i liczby, nigdy samo zapytanie ani rozmowa. Wyłącznik awaryjny w sekcji administracja natychmiast zatrzymuje obie funkcje dla całej instalacji. Ocenę odczytują administratorzy przez MCP."
+    },
+    "where": "W ustawieniach obszaru roboczego: w sekcji „Więcej ustawień”, grupa Wyszukiwanie, przełącznik „Próbnie oceniaj wyniki przez Jev”, a w sekcji Pamięć przełącznik „Próbnie pytaj przed zapamiętaniem, czy warto”. Wyłącznik awaryjny „Model decyzyjny w wyszukiwaniu i pamięci” znajduje się w administracji w sekcji SI. Ocena: narzędzie exo_decision_shadow."
+  },
   "kompaktierung": {
     "title": "Długie rozmowy toczą się dalej",
     "summary": "Gdy rozmowa staje się dłuższa niż okno modelu, starsza część jest podsumowywana zamiast obcinana. Kompaktowanie zachodzi tylko wtedy, gdy krótsza historia rzeczywiście coś zmienia.",

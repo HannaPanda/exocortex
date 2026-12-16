@@ -1115,6 +1115,16 @@
     },
     "where": "In den Einstellungen unter Arbeitsbereich, Gruppe KI, Abschnitt „Wie die KI hier arbeitet“: Schalter „Werkzeuge mit Jev auswählen“. Für die ganze Installation unter Verwaltung. Im Lauf: die Zeitleiste im Lauf-Inspektor."
   },
+  "entscheidungsmodell-schattenmodus": {
+    "title": "Probelauf: Jev bewertet Suchtreffer und Sitzungen, ohne etwas zu ändern",
+    "summary": "Jev kann im Hintergrund mitbewerten, ob Suchtreffer zur Anfrage passen und ob sich das Merken einer Sitzung lohnt. Die Suche und das Gedächtnis arbeiten dabei genau wie vorher, festgehalten werden nur die Antworten, damit sich messen lässt, ob Jev dort wirklich helfen würde.",
+    "details": {
+      "p1": "Bei der Suche prüft Jev nach jeder Suche, ob die ersten zehn Treffer zur Anfrage passen. Die Treffer und ihre Reihenfolge bleiben, wie sie sind, und die Suche wartet nicht darauf. Festgehalten wird, welcher Treffer auf welchem Platz wie wahrscheinlich passt und welche ein späteres Aussortieren wegließe. Treffer, in denen die gesuchten Wörter wörtlich stehen, würden nie aussortiert.",
+      "p2": "Beim Gedächtnis schätzt Jev bei jeder beendeten Sitzung, ob etwas Merkenswertes darin steckt. Die Sitzung wird trotzdem wie bisher zusammengefasst. Danach steht fest, wie oft ein Vorfilter einen bezahlten Aufruf gespart und wie oft er eine Erinnerung verloren hätte.",
+      "p3": "Beides ist ausgeschaltet, bis ein Arbeitsbereich es einschaltet, denn dann gehen Suchanfrage, Titel und Textausschnitte beziehungsweise das Gesprächsprotokoll zusätzlich an OpenRouter. Gespeichert werden nur Kennungen und Zahlen, nie die Anfrage oder das Gespräch. Der Notschalter in der Verwaltung stoppt beides sofort für die ganze Installation. Die Auswertung lesen Administratorinnen und Administratoren über MCP."
+    },
+    "where": "In den Einstellungen des Arbeitsbereichs: unter „Weitere Einstellungen“, Gruppe Suche, der Schalter „Treffer probeweise von Jev bewerten lassen“, und unter Gedächtnis der Schalter „Vor dem Merken probeweise fragen, ob es sich lohnt“. Der Notschalter „Entscheidungsmodell in Suche und Gedächtnis“ steht in der Verwaltung unter KI. Die Auswertung: das Werkzeug exo_decision_shadow."
+  },
   "kompaktierung": {
     "title": "Lange Gespräche laufen weiter",
     "summary": "Wird ein Gespräch länger als das Fenster des Modells, wird der ältere Teil zusammengefasst statt abgeschnitten. Verdichtet wird nur, wenn ein kürzerer Verlauf wirklich etwas ändert.",

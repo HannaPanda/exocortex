@@ -270,6 +270,10 @@
         "label": "Seleccionar herramientas con Jev",
         "help": "Jev es un modelo de decisión pequeño y rápido que estima antes de cada ejecución qué herramientas se necesitarán. De este modo, la IA recibe las áreas de herramientas adecuadas, incluso si la consulta está en otro idioma o no contiene las palabras clave apropiadas. Para ello, tus últimos mensajes se envían a OpenRouter, pero nunca el contenido de una página. Si Jev no responde en 1,5 segundos, la ejecución vuelve a basarse en palabras clave como antes y se inicia de todos modos. Si se desactiva, solo se usan palabras clave. Esto no afecta a los permisos: todas las herramientas siguen estando accesibles."
       },
+      "decisionsEnabled": {
+        "label": "Modelo de decisión en la búsqueda y la memoria",
+        "help": "El interruptor de emergencia para Jev en la búsqueda y al memorizar sesiones. Desactivado significa: ninguna búsqueda ni sesión se envía al modelo de decisión, independientemente de lo que haya configurado un espacio de trabajo. Activado por sí solo no envía nada todavía; para ello, un espacio de trabajo debe activar la evaluación de resultados o la comprobación previa a memorizar. La selección de herramientas y la revisión de archivos subidos tienen sus propios interruptores."
+      },
       "mutatingToolsEnabled": {
         "label": "Permitir herramientas de escritura",
         "help": "Permite además a la IA modificar datos en lugar de solo leerlos."
@@ -420,6 +424,10 @@
         "label": "Sesión mínima (caracteres)",
         "help": "Las sesiones más cortas ni siquiera se procesan. Las pequeñeces en la memoria dificultan la recuperación."
       },
+      "captureGateShadow": {
+        "label": "Preguntar a modo de prueba si vale la pena antes de memorizar",
+        "help": "Jev evalúa en cada sesión finalizada si contiene algo digno de recordar, y el resultado se registra junto al resultado real del resumen. Es una prueba piloto: cada sesión se sigue resumiendo como hasta ahora, no se omite nada. A cambio, el historial de la conversación se envía además a OpenRouter."
+      },
       "recallMaxChars": {
         "label": "Límite superior por consulta (caracteres)",
         "help": "Cantidad máxima de texto que puede devolver una consulta. Una memoria que devora el contexto que debería enriquecer no sirve de nada."
@@ -515,6 +523,10 @@
       "semanticWeightPercent": {
         "label": "Peso del significado (%)",
         "help": "Cuánto pesa la lista de resultados semánticos frente a la de texto completo. 0 es solo texto completo, 100 es solo significado y 50 pondera ambos por igual."
+      },
+      "rerankShadow": {
+        "label": "Hacer que Jev evalúe los resultados a modo de prueba",
+        "help": "Tras cada búsqueda, Jev comprueba en segundo plano si las páginas encontradas coinciden con la consulta de búsqueda, y las respuestas se registran junto al orden. Esto es una prueba preliminar: los resultados y su orden no cambian, y la búsqueda no espera a que termine. A cambio, la consulta de búsqueda, los títulos y los fragmentos de texto de los resultados se envían a OpenRouter."
       }
     },
     "mcp": {

@@ -7,11 +7,13 @@ import {
   searchAdapterProvider,
   SearchService,
 } from './search.service';
+import { SearchShadowService } from './search-shadow.service';
 
 @Module({
   controllers: [SearchController],
   providers: [
     SearchService,
+    SearchShadowService,
     searchAdapterProvider,
     keywordSearchAdapterProvider,
     passageSearchProvider,

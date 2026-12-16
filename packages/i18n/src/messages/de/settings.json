@@ -270,6 +270,10 @@
         "label": "Werkzeuge mit Jev auswählen",
         "help": "Jev ist ein kleines, schnelles Entscheidungsmodell, das vor jedem Lauf abschätzt, welche Werkzeuge gebraucht werden. So bekommt die KI die passenden Werkzeugbereiche angeboten, auch wenn die Anfrage in einer anderen Sprache oder ohne passende Stichwörter gestellt ist. Dafür gehen deine letzten Nachrichten an OpenRouter, nie der Inhalt einer Seite. Antwortet Jev nicht innerhalb von 1,5 Sekunden, wählt der Lauf wie früher nach Stichwörtern und startet trotzdem. Aus heißt: nur Stichwörter. Das ist keine Berechtigung, jedes Werkzeug bleibt erreichbar."
       },
+      "decisionsEnabled": {
+        "label": "Entscheidungsmodell in Suche und Gedächtnis",
+        "help": "Der Notschalter für Jev in der Suche und beim Merken von Sitzungen. Aus heißt: Keine Suche und keine Sitzung geht an das Entscheidungsmodell, egal was ein Arbeitsbereich eingestellt hat. An allein schickt noch nichts los, dafür muss ein Arbeitsbereich die Bewertung der Treffer oder die Prüfung vor dem Merken einschalten. Die Werkzeugauswahl und die Prüfung hochgeladener Dateien haben eigene Schalter."
+      },
       "mutatingToolsEnabled": {
         "label": "Schreibende Werkzeuge erlauben",
         "help": "Erlaubt der KI zusätzlich, Daten zu verändern statt sie nur zu lesen."
@@ -420,6 +424,10 @@
         "label": "Kürzeste Sitzung (Zeichen)",
         "help": "Kürzere Sitzungen werden gar nicht erst angenommen. Kleinkram im Gedächtnis verschlechtert das Wiederfinden."
       },
+      "captureGateShadow": {
+        "label": "Vor dem Merken probeweise fragen, ob es sich lohnt",
+        "help": "Jev schätzt bei jeder beendeten Sitzung, ob darin etwas Merkenswertes steckt, und das Ergebnis wird neben dem tatsächlichen Ergebnis der Zusammenfassung festgehalten. Das ist ein Probelauf: Jede Sitzung wird weiter wie bisher zusammengefasst, nichts wird übersprungen. Dafür geht das Gesprächsprotokoll zusätzlich an OpenRouter."
+      },
       "recallMaxChars": {
         "label": "Obergrenze pro Abruf (Zeichen)",
         "help": "So viel Text darf ein Abruf höchstens zurückgeben. Ein Gedächtnis, das den Kontext auffrisst, den es verbessern soll, hilft nicht."
@@ -515,6 +523,10 @@
       "semanticWeightPercent": {
         "label": "Gewicht der Bedeutung (%)",
         "help": "Wie stark die semantische Trefferliste gegenüber der Volltextliste zählt. 0 ist reiner Volltext, 100 ist reine Bedeutung, 50 wiegt beides gleich."
+      },
+      "rerankShadow": {
+        "label": "Treffer probeweise von Jev bewerten lassen",
+        "help": "Nach jeder Suche prüft Jev im Hintergrund, ob die gefundenen Seiten zur Suchanfrage passen, und die Antworten werden neben der Reihenfolge festgehalten. Das ist ein Probelauf: Die Treffer und ihre Reihenfolge ändern sich nicht, und die Suche wartet nicht darauf. Dafür gehen die Suchanfrage, die Titel und die Textausschnitte der Treffer an OpenRouter."
       }
     },
     "mcp": {

@@ -502,6 +502,8 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
       'workspace umbenennen',
       'werkzeugnutzung',
       'werkzeugaufrufe',
+      'schattenmodus',
+      'entscheidungsmodell',
     ],
   },
 };

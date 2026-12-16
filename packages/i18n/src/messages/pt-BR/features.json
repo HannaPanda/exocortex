@@ -1115,6 +1115,16 @@
     },
     "where": "Nas configurações em Espaço de trabalho, grupo IA, seção „Como a IA trabalha aqui“: opção „Selecionar ferramentas com Jev“. Para toda a instalação em Administração. Durante a execução: a linha do tempo no inspetor de execução."
   },
+  "entscheidungsmodell-schattenmodus": {
+    "title": "Fase de teste: Jev avalia resultados de busca e sessões sem alterar nada",
+    "summary": "Jev pode avaliar em segundo plano se os resultados da busca correspondem à consulta e se vale a pena memorizar uma sessão. A busca e a memória continuam funcionando exatamente como antes; apenas as respostas são registradas para medir se Jev realmente ajudaria.",
+    "details": {
+      "p1": "Durante a busca, Jev verifica após cada pesquisa se os dez primeiros resultados correspondem à consulta. Os resultados e a sua ordem permanecem como estão, e a busca não espera por isso. É registrado qual resultado em qual posição tem qual probabilidade de corresponder e quais seriam descartados em uma triagem posterior. Resultados que contêm literalmente as palavras buscadas nunca seriam descartados.",
+      "p2": "Na memória, Jev avalia a cada sessão encerrada se há algo nela que valha a pena memorizar. A sessão é resumida normalmente, como antes. Depois disso, é possível verificar com que frequência um pré-filtro teria economizado uma chamada paga e com que frequência teria perdido uma lembrança.",
+      "p3": "Ambos ficam desativados até que um espaço de trabalho os ative, pois a consulta de busca, o título e os trechos de texto, ou o histórico da conversa, são enviados adicionalmente para o OpenRouter. Apenas identificadores e números são salvos, nunca a consulta ou a conversa. O interruptor de emergência na administração interrompe ambos imediatamente em toda a instalação. A equipe de administração consulta a avaliação via MCP."
+    },
+    "where": "Nas configurações do espaço de trabalho: em „Outras configurações“, no grupo Busca, o interruptor „Avaliar resultados em modo de teste com Jev“, e em Memória o interruptor „Perguntar em modo de teste se vale a pena antes de memorizar“. O interruptor de emergência „Modelo de decisão na busca e na memória“ fica na administração sob IA. A avaliação: a ferramenta exo_decision_shadow."
+  },
   "kompaktierung": {
     "title": "Conversas longas continuam funcionando",
     "summary": "Se uma conversa ficar mais longa do que a janela do modelo, a parte mais antiga é resumida em vez de cortada. A compactação só ocorre se um histórico mais curto realmente fizer diferença.",

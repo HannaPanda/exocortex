@@ -1115,6 +1115,16 @@
     },
     "where": "Nelle impostazioni sotto Area di lavoro, gruppo IA, sezione «Come lavora l’IA qui»: interruttore «Seleziona gli strumenti con Jev». Per l’intera installazione sotto Amministrazione. Durante l’esecuzione: la cronologia nell’ispettore di esecuzione."
   },
+  "entscheidungsmodell-schattenmodus": {
+    "title": "Fase di prova: Jev valuta risultati di ricerca e sessioni senza modificare nulla",
+    "summary": "Jev può valutare in background se i risultati di ricerca corrispondono alla query e se vale la pena memorizzare una sessione. La ricerca e la memoria continuano a funzionare esattamente come prima; vengono registrate solo le risposte, per poter misurare se Jev sarebbe davvero d’aiuto.",
+    "details": {
+      "p1": "Durante la ricerca, Jev verifica dopo ogni ricerca se i primi dieci risultati corrispondono alla richiesta. I risultati e il loro ordine rimangono invariati e la ricerca non attende questo controllo. Viene registrato quale risultato in quale posizione ha probabilità di corrispondere e quali verrebbero omessi da una successiva selezione. I risultati in cui le parole cercate compaiono letteralmente non verrebbero mai esclusi.",
+      "p2": "Per quanto riguarda la memoria, Jev stima per ogni sessione terminata se contiene qualcosa da ricordare. La sessione viene comunque riassunta come sempre. In questo modo si determina quante volte un pre-filtro avrebbe risparmiato una chiamata a pagamento e quante volte avrebbe perso un ricordo.",
+      "p3": "Entrambe le opzioni sono disattivate finché un’area di lavoro non le attiva, poiché in tal caso la query di ricerca, il titolo e gli estratti di testo oppure la trascrizione della conversazione vengono inviati anche a OpenRouter. Vengono salvati solo identificatori e numeri, mai la query o la conversazione. L’interruttore di emergenza nell’amministrazione interrompe immediatamente entrambe le funzioni per l’intera installazione. La valutazione viene consultata da chi amministra tramite MCP."
+    },
+    "where": "Nelle impostazioni dell’area di lavoro: in «Altre impostazioni», gruppo Ricerca, l’interruttore «Fai valutare i risultati di ricerca a Jev in via di prova», e sotto Memoria l’interruttore «Chiedi in via di prova prima di memorizzare se ne vale la pena». L’interruttore di emergenza «Modello decisionale per ricerca e memoria» si trova nell’amministrazione sotto IA. La valutazione: lo strumento exo_decision_shadow."
+  },
   "kompaktierung": {
     "title": "Le conversazioni lunghe continuano senza interrompersi",
     "summary": "Se una conversazione supera la finestra del modello, la parte più vecchia viene riassunta anziché tagliata. La compattazione avviene solo se una cronologia più breve comporta un reale beneficio.",
