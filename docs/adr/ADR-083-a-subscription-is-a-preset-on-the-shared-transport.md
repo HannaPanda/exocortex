@@ -1,6 +1,8 @@
 # ADR-083: a subscription is a preset on the shared transport
 
-- Status: accepted
+- Status: accepted; amended by ADR-129 (2026-12-16): the preset's key is the
+  deployment's `cline` connection, chosen by the connection resolver and still
+  read from `CLINE_API_KEY`
 - Date: 2026-10-12
 - Relates to: ADR-009 (the provider contract), ADR-023 (whose key pays), ADR-032 and ADR-063 (OpenRouter's routing), issue #187
 

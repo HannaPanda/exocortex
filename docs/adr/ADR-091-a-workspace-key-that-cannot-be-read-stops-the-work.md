@@ -1,6 +1,9 @@
 # ADR-091: A workspace key that cannot be read stops the work
 
-- Status: accepted
+- Status: accepted; since ADR-129 (2026-12-16) the row is the workspace's
+  connection in `ai_provider_connection`, and a connection that exists but
+  is disabled, revoked or not released for the purpose stops the work the
+  same way
 - Date: 2026-11-26
 - Amends: ADR-023 (a stored row that cannot be decrypted falls back to the
   deployment key), ADR-090 (the same fallback, kept open for covers)

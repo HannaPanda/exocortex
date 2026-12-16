@@ -141,8 +141,13 @@ run could raise for itself is one an injected paragraph could raise for itself.
 ### A workspace's own provider key (issue #52, AP7)
 
 A key is not a setting, and ADR-013 says so: a setting is a preference, never a
-credential. `workspace_credential` is a separate table of AES-256-GCM
-ciphertext, and nothing reads it back out to a browser. The routes are
+credential. Since issue #406 the key is the workspace's `WORKSPACE` row in
+`ai_provider_connection` (ADR-129), AES-256-GCM ciphertext bound to the
+workspace and the provider, and nothing reads it back out to a browser. The
+same table holds the deployment's connections, which name
+`OPENROUTER_API_KEY` and `CLINE_API_KEY` rather than storing them, and from
+stage 2 a person's own; which one a call uses is decided by the resolver of
+ADR-129, never by a role. The routes are
 `GET`, `PUT` and `DELETE /api/workspaces/:id/credentials[/:purpose]`, OWNER
 only, and they answer with `configured`, `hint` (the last four characters),
 `updatedAt` and `lastUsedAt`.

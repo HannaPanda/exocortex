@@ -1,6 +1,7 @@
 # ADR-090: A picture is paid for like a run and counted as one
 
-- Status: accepted
+- Status: accepted; since ADR-129 (2026-12-16) `aiKeyFor` asks the connection
+  resolver, with the purpose `image` for a picture; the rule is unchanged
 - Date: 2026-11-26
 - Amends: ADR-023 (a workspace key buys the runs and nothing else)
 - Relates to: ADR-014 (one tool catalogue through the API), ADR-059 (a run

@@ -48,6 +48,80 @@ Stream events are typed: `start`, `delta`, `usage`, `done`, `error`.
   real use on Cline (runs, speed, refusals, fallbacks and the OpenRouter
   equivalent) are evaluated in `docs/spikes/cline-pass-136.md`.
 
+## Credentials and who pays (issue #406, ADR-129)
+
+A credential is a row of `ai_provider_connection` with scope `USER`,
+`WORKSPACE` or `SYSTEM` and exactly the owner that scope names. `SYSTEM` rows
+name an environment variable (`OPENROUTER_API_KEY`, `CLINE_API_KEY`, one per
+provider and nothing else); `USER` and `WORKSPACE` rows hold an AES-256-GCM
+secret bound to scope, owner and provider. Which connection a call uses is
+decided by `resolveInferenceConnection` in
+`packages/contracts/src/inference-connections.ts`, from the principal, the
+workspace, the purpose (`INFERENCE_PURPOSES`), the provider the model's row
+names and the purpose's policy (`INFERENCE_POLICIES`). The database half and
+the reading of the chosen secret are `packages/auth/src/ai-connections.ts`;
+the worker asks through `aiKeyFor(workspaceId, { purpose, provider })` and
+`providerFor(workspaceId, provider, purpose)` (`apps/worker/src/ai-key.ts`,
+`runtime.ts`).
+
+The rules, in short: no role reaches a person's connection; a foreign
+connection id reads as missing; the next scope of a policy is asked only when
+the previous one has no connection at all, so a disabled, revoked,
+unreleased or ambiguous one refuses (`AiConnectionRefusedError` with the code)
+instead of falling back; an unreadable secret is still ADR-091's
+`WorkspaceKeyUnreadableError`; a job carries ids and is resolved again when it
+runs. Stage 1 states today's behaviour: the purposes a workspace key paid for
+go `WORKSPACE` → `SYSTEM`, everything else `SYSTEM`, and no purpose reaches
+`USER` yet.
+
+### Inference entry points
+
+Every place that calls a model, as of stage 1 (2026-12-16). "Key" is what pays
+today: **WS** is the workspace's connection when it has one, the deployment's
+otherwise (through the resolver); **WS/preset** the same, except that a model
+whose row names `cline` is served on the deployment's `cline` connection (also
+through the resolver); **DEP** reads `OPENROUTER_API_KEY` directly, and
+**DEP/preset** goes through the boot-time `routeByModel` provider with
+`presetKeys`. The last column says whether the call already goes through the
+resolver or waits for stage 3.
+
+| #   | Purpose (`INFERENCE_PURPOSES`) | Entry point                                                                                                                                         | Triggered by                                       | Person on the payload or row                           | Key        | Resolver |
+| --- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------ | ---------- | -------- |
+| 1   | `chat`                         | A run's turns, `processors/ai-run/execution.ts` (provider from `ai-run.ts` `resolveRunProvider`); queue `ai`                                        | a person (chat, `POST /api/ai/runs`)               | payload `userId`, `AiRun.createdById`                  | WS/preset  | yes      |
+| 2   | `chat`                         | Compaction inside a run, `compaction.ts` (`ai.compactionModelSlug` stays on the workspace's OpenRouter connection)                                  | the run                                            | the run's `createdById`                                | WS/preset  | yes      |
+| 3   | `chat`                         | Tool routing question, `tool-routing.ts`                                                                                                            | the run                                            | the run's `createdById`                                | WS         | yes      |
+| 4   | `chat`                         | Second reviewer, `autonomy-review.ts`                                                                                                               | the run                                            | the run's `createdById`                                | WS         | yes      |
+| 5   | `chat`                         | Chat pictures described, `ai-run/chat-attachments.ts`, `chat-pictures.ts`                                                                           | the run                                            | the run's `createdById`                                | WS         | yes      |
+| 6   | `chat`                         | Chat files screened, `ai-run/chat-attachments.ts` → `injection-screen.ts`                                                                           | the run                                            | the run's `createdById`                                | WS         | yes      |
+| 7   | `chat`                         | Page pictures described and screened, `ai-run/page-pictures.ts`                                                                                     | the run                                            | the run's `createdById`                                | WS         | yes      |
+| 8   | `chat`                         | Pictures a tool returned, `tool-images.ts`                                                                                                          | the run                                            | the run's `createdById`                                | WS         | yes      |
+| 9   | `chat`                         | Eval replays, `api/src/evals/eval-runs.service.ts` → a run                                                                                          | a person                                           | `EvalRun.createdById` → `AiRun.createdById`            | WS/preset  | yes      |
+| 10  | `chat`                         | Work item runs, `api/src/work-items/work-items.service.ts` `startRun`                                                                               | a person                                           | `AiRun.createdById`                                    | WS/preset  | yes      |
+| 11  | `chat`                         | Workflow agent node, `workflows/agent-node.ts` → work item run                                                                                      | a person, or the workflow's `enabledById`          | `WorkflowRun.startedById` → `AiRun.createdById`        | WS/preset  | yes      |
+| 12  | `chat`                         | Automation `WORK_ITEM` action, `processors/automation/work-item.ts`                                                                                 | an event or a schedule, acting as the rule's owner | `AutomationRule.createdById` (not on the payload)      | WS/preset  | yes      |
+| 13  | `automation`                   | Automation `AI_RUN` action, `processors/automation.ts`                                                                                              | an event, a schedule or the button                 | `AutomationRule.createdById` (not on the payload)      | DEP/preset | stage 3  |
+| 14  | `fill`                         | AI column, `processors/database-ai-fill.ts`; queue `database-ai-fill` (`run`)                                                                       | a person                                           | `AiRun.createdById`                                    | WS/preset  | yes      |
+| 15  | `fill`                         | Automatic AI column, the same processor (`auto` → `POST …/ai-fills/auto`)                                                                           | a row change, acting as the instruction's author   | `DatabasePropertyAi.updatedById` → `AiRun.createdById` | WS/preset  | yes      |
+| 16  | `compaction`                   | Requested compaction, `processors/conversation-compaction.ts`                                                                                       | a person                                           | payload `userId`                                       | WS/preset  | yes      |
+| 17  | `title`                        | Conversation title, `processors/conversation-title.ts`                                                                                              | a person                                           | payload `userId`                                       | WS/preset  | yes      |
+| 18  | `icon`                         | Page symbol, `processors/page-icon-suggestion.ts`                                                                                                   | a person                                           | payload `userId` → `AiRun.createdById`                 | WS/preset  | yes      |
+| 19  | `search_answer`                | The search's short answer, `processors/search-answer.ts`                                                                                            | a person                                           | payload `userId` → `AiRun.createdById`                 | WS/preset  | yes      |
+| 20  | `image`                        | Picture drawn on request, `processors/image-generation.ts`                                                                                          | a person                                           | payload `userId` → `AiRun.createdById`                 | WS         | yes      |
+| 21  | `image`                        | Cover drawn, `processors/document-cover.ts`                                                                                                         | a person                                           | payload `userId`                                       | WS         | yes      |
+| 22  | `image`                        | Cover of an overview page, the same processor, queued by `processors/document-overview.ts`                                                          | the system (`userId` is the page's last editor)    | payload `userId`                                       | WS         | yes      |
+| 23  | `overview`                     | Digest and composition, `processors/document-overview.ts`                                                                                           | a page change, the sweep, or a person's refresh    | none                                                   | DEP/preset | stage 3  |
+| 24  | `memory`                       | Memory capture, `processors/memory-capture.ts`                                                                                                      | a person (`POST /api/memory/capture`)              | payload `userId`                                       | DEP/preset | stage 3  |
+| 25  | `memory`                       | Memory gate in shadow, `memory-gate.ts` → `decision-shadow.ts`                                                                                      | the capture                                        | payload `userId`                                       | DEP        | stage 3  |
+| 26  | `memory`                       | Nightly consolidation, `processors/memory-consolidate.ts`                                                                                           | the system                                         | payload `userId` (the project page's creator)          | DEP/preset | stage 3  |
+| 27  | `checkpoint`                   | Checkpoint summary in the API, `api/src/memory/memory-checkpoint.service.ts` (`platform.module.ts` `AI_PROVIDER`)                                   | a person (`POST /api/memory/checkpoint`)           | the request's user, not recorded with usage            | DEP/preset | stage 3  |
+| 28  | `decision`                     | Search relevance in shadow, `processors/decision-shadow.ts`                                                                                         | a person's search, debounced                       | none (only in the job id)                              | DEP        | stage 3  |
+| 29  | `extraction`                   | Hosted PDF reader, `processors/attachment-text.ts` (`media-factories.ts`)                                                                           | a person's upload or re-read                       | `Attachment.createdById` → `ai_run` EXTRACTION         | DEP        | stage 3  |
+| 30  | `decision`                     | Screening a file's text, `attachment-screening.ts`                                                                                                  | an upload, a correction, or the screening sweep    | `Attachment.createdById`                               | DEP        | stage 3  |
+| 31  | `embedding`                    | Index, backfill and query embeddings, `packages/database/src/semantic-search.ts`, `passage-search.ts`; API `search.service.ts`, worker `runtime.ts` | the system, or a person's search                   | none passed to the embedding call                      | DEP        | stage 3  |
+
+No model is called by entity extraction, related pages, the knowledge map's
+similarity, link titles, web search or fetch, or the model catalogue refresh.
+
 ## Embeddings
 
 `EmbeddingProvider` (`packages/ai/src/embedding-provider.ts`) is a contract of

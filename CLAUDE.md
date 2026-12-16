@@ -1297,6 +1297,20 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   download is streamed and checked on every request, refused to a confined
   credential (`account_export_confined`); the archive lives seven days
   (`prune-account-exports`, hourly) and the backup skips its prefix.
+- ADR-129: a credential has an owner, and a call names its purpose.
+  `ai_provider_connection` (replacing `workspace_credential`) holds one row
+  per connection with scope `USER`, `WORKSPACE` or `SYSTEM` and exactly the
+  owner that scope names (check constraints); a `SYSTEM` row names its
+  provider's environment variable and nothing else, the others hold a secret
+  bound to scope, owner and provider. `resolveInferenceConnection`
+  (contracts) chooses from principal, workspace, purpose and provider, takes
+  no role and no secret, and moves to the next scope of the purpose's policy
+  only when a scope has no connection at all: disabled, revoked, not
+  released or ambiguous refuses with a code, a foreign id reads as missing.
+  Jobs carry ids and are resolved again when they run. Stage 1 states
+  today's behaviour as `INFERENCE_POLICIES`; no purpose reaches `USER` yet,
+  and the background paths still reading the deployment keys are listed in
+  the ADR for stage 3.
   Full list: `docs/adr/`.
 
 ## How to extend the system

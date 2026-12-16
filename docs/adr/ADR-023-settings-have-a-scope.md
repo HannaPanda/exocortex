@@ -5,7 +5,9 @@
   (2026-11-26): a stored key that cannot be read stops the run or the cover
   instead of falling back to the deployment key; amended for issue #272,
   step 1d (2026-12-11): a workspace key can be admin-held, see "Some
-  workspace values are an admin's" below
+  workspace values are an admin's" below; amended by ADR-129 (2026-12-16):
+  `workspace_credential` became the workspace's `WORKSPACE` row of
+  `ai_provider_connection`, bound to workspace and provider
 - Date: 2026-09-12
 
 ## Context
