@@ -1,4 +1,8 @@
-import { TOOL_USAGE_RETENTION_DAYS, toolUsageDay } from '@exocortex/database';
+import {
+  DECISION_RECORD_RETENTION_DAYS,
+  TOOL_USAGE_RETENTION_DAYS,
+  toolUsageDay,
+} from '@exocortex/database';
 
 import { type AdminNotice, notifyAdmins } from './admin-notice';
 import { type MaintenanceTask } from './context';
@@ -180,4 +184,15 @@ export const pruneToolUsage: MaintenanceTask = async ({ prisma, logger }) => {
     where: { day: { lt: new Date(`${before}T00:00:00.000Z`) } },
   });
   if (pruned.count > 0) logger.info('Old tool usage days pruned', { rows: pruned.count });
+};
+
+/**
+ * Keeps the decision records for 180 days (issue #108, ADR-127): an
+ * evaluation in shadow mode is read within weeks, and a half year leaves room
+ * to compare a model build with the one before. Ids and numbers only.
+ */
+export const pruneDecisionRecords: MaintenanceTask = async ({ prisma, logger }) => {
+  const before = new Date(Date.now() - DECISION_RECORD_RETENTION_DAYS * DAY_MS);
+  const pruned = await prisma.decisionRecord.deleteMany({ where: { at: { lt: before } } });
+  if (pruned.count > 0) logger.info('Old decision records pruned', { rows: pruned.count });
 };

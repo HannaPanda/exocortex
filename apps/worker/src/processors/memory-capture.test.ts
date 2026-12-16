@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { type AiProvider } from '@exocortex/ai';
+import { type AiProvider, type DecisionProvider } from '@exocortex/ai';
 import {
   type MemoryCaptureJob,
   type QUEUE_NAMES,
   resolveSettings,
   type Settings,
 } from '@exocortex/contracts';
+import { type DecisionRecordInput } from '@exocortex/database';
 import { createLogger } from '@exocortex/logger';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext } from '@exocortex/queue';
@@ -213,5 +214,127 @@ describe('memory capture processor', () => {
     expect(prompts[0]).toContain('Projekt: /var/www/exocortex');
     expect(prompts[0]).toContain('Client: claude-code');
     expect(prompts[0]).toContain('Hinweis des Clients: Issue 34');
+  });
+});
+
+describe('memory capture gate in shadow mode (issue #108)', () => {
+  const shadowOn = [{ key: 'memory.captureGateShadow', value: true }];
+
+  function decisionsAnswering(answer: number | Error): DecisionProvider {
+    return {
+      id: 'fake',
+      decide: async () => {
+        if (answer instanceof Error) throw answer;
+        return {
+          answers: { worthKeeping: { kind: 'yesNo', probability: answer } },
+          model: 'typesafe/jev-1.13-20260917',
+          provider: 'TypeSafe',
+          latencyMs: 40,
+          inputTokens: 120,
+          costMicroUsd: 6,
+        };
+      },
+    };
+  }
+
+  function recorder() {
+    const records: DecisionRecordInput[] = [];
+    return { records, record: async (record: DecisionRecordInput) => void records.push(record) };
+  }
+
+  it('asks nothing and records nothing while the setting is off', async () => {
+    const { provider, apiClientFor } = harness('TITEL: Notiz\n\n- Punkt');
+    const { records, record } = recorder();
+    let asked = 0;
+    const process = createMemoryCaptureProcessor({
+      provider,
+      apiClientFor,
+      settings: async () => settingsWith([]),
+      defaultModel: 'test/model',
+      decisions: { id: 'fake', decide: async () => Promise.reject(new Error(`asked ${++asked}`)) },
+      recordDecision: record,
+    });
+    await process(job());
+    expect(asked).toBe(0);
+    expect(records).toEqual([]);
+  });
+
+  it('still distils a session the gate would skip, and records the would-be loss', async () => {
+    const { written, provider, apiClientFor } = harness('TITEL: Notiz\n\n- Punkt');
+    const { records, record } = recorder();
+    const process = createMemoryCaptureProcessor({
+      provider,
+      apiClientFor,
+      settings: async () => settingsWith(shadowOn),
+      defaultModel: 'test/model',
+      decisions: decisionsAnswering(0.05),
+      recordDecision: record,
+    });
+
+    await expect(process(job())).resolves.toEqual({ outcome: 'written', documentId: 'doc-12345' });
+    expect(written).toHaveLength(1);
+    expect(records).toHaveLength(1);
+    expect(records[0]).toMatchObject({
+      useCase: 'memory_gate',
+      shadow: true,
+      outcome: 'decided',
+      model: 'typesafe/jev-1.13-20260917',
+      costMicroUsd: 6,
+      data: {
+        probability: 0.05,
+        wouldSkip: true,
+        distillOutcome: 'written',
+        documentId: 'doc-12345',
+      },
+    });
+  });
+
+  it('records a failed gate and leaves the capture alone', async () => {
+    const { provider, apiClientFor } = harness('NICHTS');
+    const { records, record } = recorder();
+    const process = createMemoryCaptureProcessor({
+      provider,
+      apiClientFor,
+      settings: async () => settingsWith(shadowOn),
+      defaultModel: 'test/model',
+      decisions: decisionsAnswering(new Error('upstream down')),
+      recordDecision: record,
+    });
+
+    await expect(process(job())).resolves.toEqual({
+      outcome: 'nothing_to_remember',
+      documentId: null,
+    });
+    expect(records[0]).toMatchObject({
+      outcome: 'error',
+      data: { probability: null, wouldSkip: null, distillOutcome: 'nothing_to_remember' },
+    });
+  });
+
+  it('records an unavailable engine and asks nothing under the kill switch', async () => {
+    const { provider, apiClientFor } = harness('NICHTS');
+    const { records, record } = recorder();
+    const withoutEngine = createMemoryCaptureProcessor({
+      provider,
+      apiClientFor,
+      settings: async () => settingsWith(shadowOn),
+      defaultModel: 'test/model',
+      decisions: null,
+      recordDecision: record,
+    });
+    await withoutEngine(job());
+    expect(records[0]).toMatchObject({ outcome: 'unavailable', inputChars: 0 });
+
+    const killed = createMemoryCaptureProcessor({
+      provider,
+      apiClientFor,
+      settings: async () =>
+        settingsWith([...shadowOn, { key: 'ai.decisionsEnabled', value: false }]),
+      defaultModel: 'test/model',
+      decisions: decisionsAnswering(0.9),
+      recordDecision: record,
+    });
+    await killed(job());
+    expect(records).toHaveLength(1);
   });
 });

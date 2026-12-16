@@ -29,6 +29,7 @@ import { backfillLinks, repairLinks, resolveLinks } from './maintenance-tasks/li
 import { consolidateMemories, decayMemoryFacts } from './maintenance-tasks/memory-facts';
 import {
   notifyOperations,
+  pruneDecisionRecords,
   pruneOperations,
   pruneToolUsage,
   sendOperationsDigest,
@@ -120,6 +121,7 @@ const TASKS: Record<MaintenanceTaskName, MaintenanceTask> = {
   'send-operations-digest': sendOperationsDigest,
   'prune-operations': pruneOperations,
   'prune-tool-usage': pruneToolUsage,
+  'prune-decision-records': pruneDecisionRecords,
   'backfill-passage-anchors': backfillPassageAnchors,
   'backfill-search-block-map': backfillSearchBlockMap,
   'backfill-attachment-search-passages': backfillAttachmentSearchPassages,

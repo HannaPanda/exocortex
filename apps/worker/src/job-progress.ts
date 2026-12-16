@@ -69,6 +69,9 @@ export interface JobProgressEvent {
     // Nor does a Notion import: its progress is on its row, which the
     // dialog reads while the import runs (issue #390).
     | typeof QUEUE_NAMES.notionImport
+    // Nor does a search judged in shadow mode: nobody is waiting for it at
+    // all, and its outcome is a record (issue #108).
+    | typeof QUEUE_NAMES.decisionShadow
   >;
   workspaceId: string;
   correlationId: string;

@@ -1,5 +1,6 @@
 import {
   type AiProvider,
+  type DecisionProvider,
   distillAnswerMissing,
   MAX_DISTILL_NOTE_TOKENS,
   MAX_DISTILL_TRANSCRIPT_CHARS,
@@ -9,14 +10,17 @@ import {
   transcriptTail,
 } from '@exocortex/ai';
 import {
+  type AiUsage,
   type MemoryCaptureJobResult,
   memoryRememberResponseSchema,
   type QUEUE_NAMES,
   type Settings,
 } from '@exocortex/contracts';
-import { type OpsRecorder } from '@exocortex/database';
+import { type DecisionRecorder, type OpsRecorder } from '@exocortex/database';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext } from '@exocortex/queue';
+
+import { startMemoryGateShadow } from '../memory-gate';
 
 /** The distiller gets its own timeout: nobody is waiting, but nothing may hang forever. */
 const DISTILL_TIMEOUT_MS = 120_000;
@@ -39,6 +43,13 @@ export interface MemoryCaptureDependencies {
    * `null` leaves the choice to the provider, which has a default of its own.
    */
   defaultModel: string | null;
+  /**
+   * The decision engine for the gate's shadow (issue #108, ADR-127), on the
+   * deployment's key like the distiller; `null` without one. Absent in tests
+   * that do not care, which is the same as the setting being off.
+   */
+  decisions?: DecisionProvider | null;
+  recordDecision?: DecisionRecorder;
 }
 
 /**
@@ -97,83 +108,135 @@ export function createMemoryCaptureProcessor(dependencies: MemoryCaptureDependen
       hint: payload.hint,
     });
 
-    let answer: string;
-    try {
-      const result = await dependencies.provider.generate({
-        messages: [
-          { role: 'system', content: MEMORY_DISTILL_PROMPT },
-          { role: 'user', content: `${context}\n\n---\n\n${transcript}` },
-        ],
-        model,
-        maxOutputTokens: MAX_DISTILL_NOTE_TOKENS,
-        temperature: 0.2,
-        correlationId: payload.correlationId,
-        timeoutMs: DISTILL_TIMEOUT_MS,
-      });
-      answer = result.text;
-      if (distillAnswerMissing(answer)) {
-        logger.warn('Memory capture got no text from the model', {
-          project: payload.projectKey,
-          model,
-          finishReason: result.finishReason,
-          transcriptChars: payload.transcript.length,
-        });
-        return failed('distill_failed');
-      }
-    } catch (error) {
-      logger.warn('Memory capture failed to distil the session', {
-        project: payload.projectKey,
-        model,
-        reason: error instanceof Error ? error.message : String(error),
-      });
-      return failed('distill_failed');
-    }
-
-    const note = parseMemoryNote(answer);
-    if (note === null) {
-      logger.info('Memory capture found nothing worth remembering', {
-        project: payload.projectKey,
-        client: payload.client,
-      });
-      return { outcome: 'nothing_to_remember', documentId: null };
-    }
-
-    try {
-      const written = await dependencies.apiClientFor(payload.userId).request({
-        method: 'POST',
-        path: '/api/memory/remember',
-        body: {
-          project: payload.projectKey,
-          title: note.title,
-          text: note.body,
-          client: payload.client,
-          // One page per session, not one per day: a session is the unit a
-          // person recognises again, and its bullet points only make sense
-          // together.
-          appendToday: false,
-          // Dates the note by the session, not by the moment it was distilled.
-          // They are the same thing for a live hook and days apart for a
-          // transcript replayed after the fact.
-          ...(payload.endedAt === null ? {} : { occurredAt: payload.endedAt }),
-        },
-        responseSchema: memoryRememberResponseSchema,
-      });
-
-      logger.info('Session captured as a memory', {
-        project: payload.projectKey,
-        client: payload.client,
-        documentId: written.documentId,
-        model,
-        transcriptChars: payload.transcript.length,
-        noteChars: note.body.length,
-      });
-      return { outcome: 'written', documentId: written.documentId };
-    } catch (error) {
-      logger.warn('Memory capture could not write the note', {
-        project: payload.projectKey,
-        reason: error instanceof Error ? error.message : String(error),
-      });
-      return failed('write_failed');
-    }
+    // Asked beside the distillation, recorded after it, acted on never
+    // (issue #108): the capture below runs exactly as it did without it.
+    const gate =
+      dependencies.recordDecision === undefined
+        ? null
+        : startMemoryGateShadow({
+            enabled: settings['ai.decisionsEnabled'] && settings['memory.captureGateShadow'],
+            decisions: dependencies.decisions ?? null,
+            transcript,
+            transcriptChars: payload.transcript.length,
+            workspaceId: payload.workspaceId,
+            correlationId: payload.correlationId,
+            record: dependencies.recordDecision,
+            logger,
+          });
+    const { result, usage } = await distilAndWrite({
+      dependencies,
+      apiClientFor: dependencies.apiClientFor,
+      payload,
+      logger,
+      model,
+      prompt: `${context}\n\n---\n\n${transcript}`,
+      failed,
+    });
+    await gate?.finish(result, usage);
+    return result;
   };
+}
+
+interface DistilContext {
+  dependencies: MemoryCaptureDependencies;
+  apiClientFor: (userId: string) => ExocortexApiClient;
+  payload: JobContext<typeof QUEUE_NAMES.memoryCapture>['payload'];
+  logger: JobContext<typeof QUEUE_NAMES.memoryCapture>['logger'];
+  model: string | undefined;
+  /** The context block and the transcript tail, as the distiller reads them. */
+  prompt: string;
+  failed: (outcome: 'distill_failed' | 'write_failed') => MemoryCaptureJobResult;
+}
+
+/**
+ * The distillation and the write, as they were before the gate's shadow
+ * (issue #108): one model call, one page. Returns the outcome together with
+ * what the call used, so the shadow can say what a skipped call would have
+ * saved.
+ */
+async function distilAndWrite(
+  context: DistilContext,
+): Promise<{ result: MemoryCaptureJobResult; usage: AiUsage | null }> {
+  const { dependencies, apiClientFor, payload, logger, model, failed } = context;
+  let usage: AiUsage | null = null;
+  const settle = (result: MemoryCaptureJobResult) => ({ result, usage });
+  let answer: string;
+  try {
+    const result = await dependencies.provider.generate({
+      messages: [
+        { role: 'system', content: MEMORY_DISTILL_PROMPT },
+        { role: 'user', content: context.prompt },
+      ],
+      model,
+      maxOutputTokens: MAX_DISTILL_NOTE_TOKENS,
+      temperature: 0.2,
+      correlationId: payload.correlationId,
+      timeoutMs: DISTILL_TIMEOUT_MS,
+    });
+    answer = result.text;
+    usage = result.usage;
+    if (distillAnswerMissing(answer)) {
+      logger.warn('Memory capture got no text from the model', {
+        project: payload.projectKey,
+        model,
+        finishReason: result.finishReason,
+        transcriptChars: payload.transcript.length,
+      });
+      return settle(failed('distill_failed'));
+    }
+  } catch (error) {
+    logger.warn('Memory capture failed to distil the session', {
+      project: payload.projectKey,
+      model,
+      reason: error instanceof Error ? error.message : String(error),
+    });
+    return settle(failed('distill_failed'));
+  }
+
+  const note = parseMemoryNote(answer);
+  if (note === null) {
+    logger.info('Memory capture found nothing worth remembering', {
+      project: payload.projectKey,
+      client: payload.client,
+    });
+    return settle({ outcome: 'nothing_to_remember', documentId: null });
+  }
+
+  try {
+    const written = await apiClientFor(payload.userId).request({
+      method: 'POST',
+      path: '/api/memory/remember',
+      body: {
+        project: payload.projectKey,
+        title: note.title,
+        text: note.body,
+        client: payload.client,
+        // One page per session, not one per day: a session is the unit a
+        // person recognises again, and its bullet points only make sense
+        // together.
+        appendToday: false,
+        // Dates the note by the session, not by the moment it was distilled.
+        // They are the same thing for a live hook and days apart for a
+        // transcript replayed after the fact.
+        ...(payload.endedAt === null ? {} : { occurredAt: payload.endedAt }),
+      },
+      responseSchema: memoryRememberResponseSchema,
+    });
+
+    logger.info('Session captured as a memory', {
+      project: payload.projectKey,
+      client: payload.client,
+      documentId: written.documentId,
+      model,
+      transcriptChars: payload.transcript.length,
+      noteChars: note.body.length,
+    });
+    return settle({ outcome: 'written', documentId: written.documentId });
+  } catch (error) {
+    logger.warn('Memory capture could not write the note', {
+      project: payload.projectKey,
+      reason: error instanceof Error ? error.message : String(error),
+    });
+    return settle(failed('write_failed'));
+  }
 }

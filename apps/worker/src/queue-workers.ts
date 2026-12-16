@@ -1,10 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import {
-  createGuardedFetch,
-  type DecisionProvider,
-  OpenRouterDecisionProvider,
-} from '@exocortex/ai';
+import { createGuardedFetch } from '@exocortex/ai';
 import { type WorkerEnv } from '@exocortex/config';
 import {
   AI_QUEUE_LOCK_DURATION_MS,
@@ -19,6 +15,11 @@ import {
 import { type Logger } from '@exocortex/logger';
 import { createTypedWorker } from '@exocortex/queue';
 
+import {
+  decisionProviderFactory,
+  decisionRecorder,
+  startDecisionShadowWorker,
+} from './decision-workers';
 import { createExternalToolLoader } from './external-mcp-tools';
 import { createAiRunProcessor } from './processors/ai-run';
 import { createAttachmentTextProcessor } from './processors/attachment-text';
@@ -77,32 +78,13 @@ export function startQueueWorkers(
     ...startDeliveryWorkers(env, runtime, logger),
     startPageIconSuggestionWorker(env, runtime, logger),
     startSearchAnswerWorker(env, runtime, logger),
+    startDecisionShadowWorker(env, runtime, logger),
     startImageGenerationWorker(env, runtime, logger),
     startNotionImportWorker(env, runtime, logger),
   ];
 }
 
 /** Materialization, search indexing, the AI runs, requested compactions and the maintenance sweeps. */
-/**
- * Who answers the tool routing (issue #206): OpenRouter's Decisions API with
- * the key that pays for the run, or nobody under the mock provider and
- * without a key, which the routing records as a fallback.
- */
-function decisionProviderFactory(
-  env: WorkerEnv,
-  logger: Logger,
-): (apiKey: string) => DecisionProvider | null {
-  return (apiKey) =>
-    env.AI_PROVIDER !== 'openrouter' || apiKey.length === 0
-      ? null
-      : new OpenRouterDecisionProvider({
-          apiKey,
-          baseUrl: env.OPENROUTER_BASE_URL,
-          logger,
-          appUrl: env.APP_URL,
-        });
-}
-
 function startCoreWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger): QueueWorker[] {
   const {
     prisma,
@@ -434,6 +416,9 @@ function startMemoryWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logg
       apiClientFor: runtime.apiClientFor,
       settings: runtime.readSettings,
       defaultModel: env.OPENROUTER_DEFAULT_MODEL ?? null,
+      // The gate's shadow (issue #108) on the deployment's key, like the distiller.
+      decisions: decisionProviderFactory(env, logger)(env.OPENROUTER_API_KEY ?? ''),
+      recordDecision: decisionRecorder(runtime, logger),
     }),
   });
 
