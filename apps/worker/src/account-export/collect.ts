@@ -1,4 +1,4 @@
-import { type PrismaClient } from '@exocortex/database';
+import { type Prisma, type PrismaClient } from '@exocortex/database';
 
 import {
   accountRecord,
@@ -300,7 +300,7 @@ const CONVERSATION_SELECT = {
       createdAt: true,
     },
   },
-} as const;
+} satisfies Prisma.AiConversationSelect;
 
 const AI_RUN_SELECT = {
   id: true,
