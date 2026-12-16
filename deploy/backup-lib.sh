@@ -65,6 +65,55 @@ backup_object_store() {
     || backup_die "S3_ENDPOINT, S3_BUCKET oder die Schlüssel fehlen in $env_file."
   MC_HOST_store="${endpoint%%://*}://${key}:${secret}@${endpoint#*://}"
   export MC_HOST_store
+  # Only to blank it out of an error message, never exported.
+  BACKUP_OBJECT_HOST="${endpoint#*://}"
+  BACKUP_OBJECT_HOST="${BACKUP_OBJECT_HOST%%/*}"
+}
+
+# Lists the whole bucket as mc's JSON lines into <out-file>, trying three times
+# with a pause in between: on 2026-12-15 two scheduled runs in a row failed
+# here and the next one a few minutes later did not. `mc --json` writes its
+# error to stdout, so without this the reason went into a file the run deletes
+# and the journal said nothing. The message is logged without bucket and host.
+# Usage: backup_object_listing <host-dir> <out-file>
+backup_object_listing() {
+  local dir=$1 out=$2 attempt reason
+  for attempt in 1 2 3; do
+    if backup_mc "$dir" ro ls --recursive --json "store/$BACKUP_OBJECT_BUCKET" > "$out" 2> "$out.err"; then
+      rm -f "$out.err"
+      return 0
+    fi
+    reason="$(python3 -I - "$out" "$out.err" "$BACKUP_OBJECT_BUCKET" "${BACKUP_OBJECT_HOST:-}" <<'PY'
+import json, re, sys
+
+out, err, bucket, host = sys.argv[1:]
+parts = []
+with open(out, encoding="utf-8", errors="replace") as lines:
+    for line in lines:
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            continue
+        if entry.get("status") == "success":
+            continue
+        error = entry.get("error") or {}
+        cause = error.get("cause") or {}
+        parts += [str(error.get("message", "")), str(cause.get("message", ""))]
+with open(err, encoding="utf-8", errors="replace") as text:
+    parts.append(text.read())
+reason = " ".join(" ".join(p.split()) for p in parts if p.strip())
+for secret in (bucket, host):
+    if secret:
+        reason = reason.replace(secret, "<…>")
+reason = re.sub(r"[a-z][a-z0-9+.-]*://\S+", "<…>", reason)
+print(reason[:300] or "keine Meldung")
+PY
+)"
+    rm -f "$out.err"
+    backup_log "Objektliste, Versuch $attempt von 3 fehlgeschlagen: $reason"
+    (( attempt < 3 )) && sleep $(( attempt * 30 ))
+  done
+  backup_die "Objektliste nach drei Versuchen nicht lesbar."
 }
 
 # Runs `mc` with the `store` alias and one host directory mounted at /objects.

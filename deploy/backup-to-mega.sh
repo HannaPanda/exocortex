@@ -77,7 +77,7 @@ else
   fi
 fi
 
-backup_mc "$work" ro ls --recursive --json "store/$BACKUP_OBJECT_BUCKET" > "$work/listing.json"
+backup_object_listing "$work" "$work/listing.json"
 
 # Compares the bucket with the previous index: an object whose key, size and
 # etag are unchanged stays in the increment that already holds it, everything
