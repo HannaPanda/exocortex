@@ -64,7 +64,7 @@ const startTool = defineTool({
   description:
     'Startet einen Export der eigenen Daten dieses Kontos (Datenauskunft): Kontodaten, ' +
     'Einstellungen, Sitzungen, Token- und Geräte-Metadaten ohne Geheimnisse, Mitgliedschaften, ' +
-    'Freigaben, eigene Kommentare, eigene KI-Chats, KI-Läufe mit Modell, Tokens und Kosten, ' +
+    'Freigaben, eigene Anmerkungen an Seiten, eigene KI-Chats, KI-Läufe mit Modell, Tokens und Kosten, ' +
     'Kalenderkonten ohne Passwort, eine Liste der eigenen Uploads und die selbst angelegten ' +
     'Seiten als Markdown. Läuft im Hintergrund und ergibt eine ZIP-Datei, die eine Woche lang ' +
     'herunterzuladen ist. Läuft schon einer, kommt dieser zurück. Höchstens fünf am Tag.',
