@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-368 routes are reachable from at least one client; 221 from all three.
+371 routes are reachable from at least one client; 223 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -131,6 +131,8 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/me/api-tokens` | ✓ | · | · | — |
 | `GET /api/me/calendars` | ✓ | ✓ | ✓ | `exo_calendar_accounts` |
 | `GET /api/me/connections` | ✓ | · | · | — |
+| `GET /api/me/data-exports` | ✓ | ✓ | ✓ | `exo_account_export_list` |
+| `GET /api/me/data-exports/:x` | · | ✓ | ✓ | `exo_account_export_get` |
 | `GET /api/me/favorites` | ✓ | ✓ | ✓ | `exo_favorites` |
 | `GET /api/me/knowledge-map-appearance` | ✓ | ✓ | ✓ | `exo_knowledge_map_appearance` |
 | `GET /api/me/messages/recipients` | ✓ | ✓ | ✓ | `exo_member_message_recipients` |
@@ -321,6 +323,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/me/calendars` | ✓ | · | ✓ | `exo_calendar_account_connect` |
 | `POST /api/me/calendars/:x/sync` | ✓ | ✓ | ✓ | `exo_calendar_account_sync` |
 | `POST /api/me/calendars/test` | ✓ | · | ✓ | `exo_calendar_account_test` |
+| `POST /api/me/data-exports` | ✓ | ✓ | ✓ | `exo_account_export_start` |
 | `POST /api/me/favorites/:x` | ✓ | ✓ | ✓ | `exo_favorite_add` |
 | `POST /api/me/favorites/:x/reorder` | ✓ | ✓ | ✓ | `exo_favorite_reorder` |
 | `POST /api/me/messages` | ✓ | · | ✓ | `exo_member_message_send` |
@@ -534,4 +537,4 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 ---
 
-Counted against 60 documented route exemptions.
+Counted against 61 documented route exemptions.

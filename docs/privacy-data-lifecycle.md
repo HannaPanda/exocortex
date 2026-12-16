@@ -1,0 +1,389 @@
+# Personal data lifecycle
+
+This document is the inventory of personal and derived data in an eXocortex
+deployment: which table, queue, log or backup holds it, where it comes from,
+how long the code keeps it today and what deletes it. It is stage 1 of
+[issue #150](https://github.com/HannaPanda/exocortex/issues/150) (GDPR data
+lifecycle), together with the personal data export described
+[below](#personal-data-export). Stage 2 is account deletion, stage 3 the
+reconciliation of logs, snapshots, backups and queues with a retention policy
+and the AI data flows.
+
+It records today's **technical** behaviour, read from the source: the Prisma
+schema, the worker's maintenance tasks, the queue registry, the logger and the
+backup scripts. It does not decide legal retention periods. Wherever a
+business or legal decision is missing, the text says **decision pending
+(#150)**, and the list under [Open decisions](#open-decisions) collects every
+one of them with the value the code implements today.
+
+Retention values that come from a setting are the defaults in
+`packages/contracts/src/settings.ts`. A deployment can change them in the admin
+area (ADR-013), and some per workspace (ADR-023); this document does not read a
+live database.
+
+## How to read the tables
+
+| Column                         | Meaning                                                                                                                                                                                                                                                    |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Data                           | The tables (`snake_case`, as in `@@map`), Redis keys, objects or log streams.                                                                                                                                                                              |
+| Purpose                        | Why the system keeps it.                                                                                                                                                                                                                                   |
+| Source                         | Who or what writes it: the person, other members, an agent, the worker, a third party.                                                                                                                                                                     |
+| Exportable                     | Whether the personal data export carries it: `yes`, `no`, or `metadata only`. See [Personal data export](#personal-data-export).                                                                                                                           |
+| Technical retention today      | What the code implements: a sweep with its age, a setting with its default, or "no automatic deletion".                                                                                                                                                    |
+| Deletion / anonymisation today | What happens when the owning row, the person or the workspace goes. `Cascade` and `SetNull` are the foreign key actions in `packages/database/prisma/schema.prisma`; `Restrict` means the database refuses to delete the user row while such a row exists. |
+| Dependencies                   | Rows or systems that hold a copy or a reference and have to move with it.                                                                                                                                                                                  |
+
+"Kept until the owning row is deleted" means no sweep touches the table, and it
+goes only by a cascade from its parent (a page, a workspace, a user).
+
+### What deleting a person can do today
+
+There is no self-service account deletion. The admin area offers two actions
+(`apps/api/src/admin/admin.service.ts`):
+
+- **Disable** (`setUserDisabled`): sets `user.disabledAt`, deletes every
+  `session` row, revokes every `api_token` (`revokedAt`), deletes the person's
+  `oauth_access_token` and `oauth_refresh_token` rows and publishes a
+  revocation so open WebSocket and collaboration connections close (issue #62,
+  ADR-029). Nothing the person wrote is touched, and it is reversible.
+- **Delete** (`deleteUser`): only for an account that created or last updated
+  no page, wrote no comment and uploaded no file; otherwise it answers
+  `user_has_content`. It then deletes the `user` row and lets the foreign keys
+  cascade or set null as listed below.
+
+Four required references to `user` are `ON DELETE RESTRICT`:
+`document.createdById`, `document.updatedById`, `comment.createdById` and
+`attachment.createdById`. A fifth pair, `saved_query.createdById` and
+`saved_query.updatedById`, is `Restrict` too, but `deleteUser` does not check
+it, so deleting an account that only saved a search fails in the database
+rather than with `user_has_content`. What happens to authored content when its
+author leaves, especially in a workspace other members share, is a decision
+pending (#150).
+
+Operator scripts beside the API delete whole workspaces or pages for good
+(`apps/api/scripts/delete-workspaces.ts`, `delete-documents.ts`); a workspace
+has no deletion route in the product.
+
+## Inventory
+
+### Accounts
+
+| Data                                                                                                                                                                               | Purpose                                                       | Source                                         | Exportable    | Technical retention today                                                                                        | Deletion / anonymisation today                                            | Dependencies                                            |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `user` (name, email, image, role, `disabledAt`, `locale`, `timeZone`)                                                                                                              | Identity, sign-in, addressing mail and push                   | Person at sign-up or invitation; admins (role) | yes           | No automatic deletion                                                                                            | `deleteUser` only without authored content (see above); otherwise disable | Every table below that names a user; audit log; backups |
+| `user` preference columns (`chatScroll`, `outline*`, `motion`, `accent`, `overviewLayout`, `homeWorkspaceId`, `chatModels`, `spellcheck*`, `knowledgeMapAppearance`, and the rest) | The person's interface habits                                 | Person                                         | yes           | Kept with the row                                                                                                | With the `user` row                                                       | None                                                    |
+| `account` (Better Auth credential rows: provider, `password` hash, provider tokens)                                                                                                | Sign-in                                                       | Better Auth                                    | metadata only | Kept with the user                                                                                               | `Cascade` on user                                                         | None                                                    |
+| `verification` (identifier, value, `expiresAt`)                                                                                                                                    | Password reset and e-mail verification values                 | Better Auth                                    | no            | No sweep in the repository removes expired rows (not found in code)                                              | No user reference; outlives the account until used                        | None                                                    |
+| `user_feature_seen`                                                                                                                                                                | Up to which date the person has seen "new" features (ADR-040) | Browser                                        | no            | Kept with the user                                                                                               | `Cascade` on user                                                         | None                                                    |
+| `account_export` (issue #150, ADR-128)                                                                                                                                             | Record of a personal data export and the key of its archive   | Person                                         | no            | Archive deleted a week after it is ready, row kept a month longer as a receipt (`prune-account-exports`, hourly) | `Cascade` on user; archive objects are excluded from the object backup    | Object storage                                          |
+
+### Sessions
+
+| Data                                                     | Purpose             | Source      | Exportable    | Technical retention today                                                                                                                             | Deletion / anonymisation today                                     | Dependencies                       |
+| -------------------------------------------------------- | ------------------- | ----------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------- |
+| `session` (token, `expiresAt`, `ipAddress`, `userAgent`) | A signed-in browser | Better Auth | metadata only | Expires 30 days after issue, renewed at most daily (`packages/auth/src/auth.ts`); no sweep in the repository removes expired rows (not found in code) | Sign-out deletes the row; disabling deletes all; `Cascade` on user | `oauth_*` rows that name a session |
+
+### OAuth and API tokens
+
+| Data                                                                                                                                              | Purpose                                                         | Source                        | Exportable    | Technical retention today                                                                                                    | Deletion / anonymisation today                                                                        | Dependencies                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `api_token`, `api_token_page_scope`                                                                                                               | Personal bearer tokens (hash and prefix only), page confinement | Person                        | metadata only | Kept after expiry or revocation (`revokedAt`); no sweep                                                                      | Revoked on disable; `Cascade` on user                                                                 | Upload tickets, agent sessions |
+| `oauth_client`, `oauth_access_token`, `oauth_refresh_token`, `oauth_consent`, `oauth_client_assertion`, `oauth_resource`, `oauth_client_resource` | The MCP endpoint's OAuth server (ChatGPT and other connectors)  | Person, connector             | metadata only | No sweep found in code                                                                                                       | Disconnecting a connector deletes its token rows; disabling deletes all token rows; `Cascade` on user | `jwks`                         |
+| `jwks`                                                                                                                                            | Signing keys of MCP access tokens                               | Better Auth                   | no            | No sweep                                                                                                                     | Not personal                                                                                          | None                           |
+| `attachment_upload_ticket`, `attachment_download_ticket`                                                                                          | Ten-minute addresses for a file in or out (ADR-064, ADR-088)    | Agent with the person's token | no            | Deleted a day after expiry (`prune-upload-tickets`, daily 04:50)                                                             | `Cascade` on user and token                                                                           | The attachment, which stays    |
+| `agent_session`                                                                                                                                   | Groups an agent's writes (ADR-022): client label, transport     | MCP client                    | no            | Deleted with its last journal row once `lastSeenAt` is older than `agents.journalRetentionDays` (90) (`prune-agent-journal`) | `Cascade` on user                                                                                     | `agent_write_journal`          |
+
+### Memberships, invitations and shares
+
+| Data                                                               | Purpose                                                   | Source              | Exportable                  | Technical retention today                                                                                                     | Deletion / anonymisation today                                          | Dependencies                        |
+| ------------------------------------------------------------------ | --------------------------------------------------------- | ------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------- |
+| `workspace_member`                                                 | Who belongs to which workspace with which role            | Admins, invitations | yes                         | Kept while the membership lasts                                                                                               | Removing a member deletes the row; `Cascade` on user and workspace      | Audit log (`workspace.member_*`)    |
+| `invitation` (invitee email, inviter, role)                        | Invite-only sign-up (issue #3)                            | Admins              | no                          | Unaccepted invitations deleted 30 days after `expiresAt` (`prune-invitations`, daily 04:45); accepted ones kept with no limit | `Cascade` on the inviter; `acceptedById` set null when the invitee goes | Audit log keeps the invitee's email |
+| `document_share` (grantee, kind, permission, encrypted link token) | Page shares and public links (issue #83, ADR-044)         | Members             | yes, without the link token | Kept after `revokedAt` or `expiresAt`; no sweep                                                                               | `Cascade` on grantee, creator, page and workspace                       | Audit log (`document.shared`)       |
+| `member_message` (sender, recipient, time; no text)                | Rate limit of member-to-member push messages (issue #394) | Member              | no                          | A sender's receipts older than 24 hours are deleted when that sender sends the next message; no sweep otherwise               | `Cascade` on sender and recipient                                       | The text travels only in a push job |
+
+### Documents and Yjs state
+
+| Data                                                                                                                | Purpose                                                        | Source                       | Exportable                | Technical retention today                                                                                                                       | Deletion / anonymisation today                                                                                     | Dependencies                                                                   |
+| ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `document` (title, icon, cover, tree position, `createdById`, `updatedById`)                                        | Pages, databases, database rows, projects                      | Members, agents, built-in AI | own pages as Markdown     | No automatic deletion. Trash (`archivedAt`) is kept until somebody deletes for good; only memory workspaces empty it (see Chats, memory and AI) | Permanent deletion takes the subtree, its files and every derived row by cascade; `Restrict` on the author columns | Snapshots, search index, embeddings, links, audit log, backups                 |
+| `document_content` (`yjsState` canonical; `proseMirrorJson`, `plainText`, `markdown` derived; `yjsUpdatedById`)     | Page content (ADR-004/005, ADR-007)                            | Collaboration server, worker | own pages as Markdown     | Kept with the page                                                                                                                              | `Cascade` on page; `yjsUpdatedById` set null                                                                       | The browser's `y-indexeddb` copy on each device that opened the page (ADR-085) |
+| `document_property_value`, `database_property`, `database_property_option`, `database_view`, `database_property_ai` | Database cells, columns, views, AI column instructions         | Members, agents              | no (stage 1)              | Kept with the database                                                                                                                          | `Cascade` on the database or row                                                                                   | Person cells name users by id                                                  |
+| `document_favorite`                                                                                                 | The person's favourites                                        | Person                       | no (stage 1)              | Kept with the user                                                                                                                              | `Cascade` on user and page                                                                                         | None                                                                           |
+| `document_template`, `saved_query`                                                                                  | Templates (ADR-039), saved searches and smart views (ADR-042)  | Members                      | no (stage 1)              | Kept until deleted                                                                                                                              | `saved_query` is `Restrict` on its author columns (see above)                                                      | None                                                                           |
+| `project`, `project_file`                                                                                           | LaTeX projects (ADR-027): file tree derived from the Yjs state | Members, agents              | no (`exo_project_export`) | Kept with the page                                                                                                                              | `Cascade` on page                                                                                                  | Builds, attachments                                                            |
+| `document_digest`                                                                                                   | Derived summaries for overview pages (ADR-028)                 | Worker (model)               | no                        | Rebuilt on change                                                                                                                               | `Cascade` on page                                                                                                  | AI provider saw the text when it was written                                   |
+
+Shared content is everybody's data at once: a page a person wrote in a
+workspace with other members is also those members' working material, and
+`document_content.yjsState` keeps every author's edits in one history.
+Deleting or anonymising one author's contributions inside it is not possible
+without rewriting the canonical state (ADR-004). How authored content is
+treated when its author leaves is a decision pending (#150).
+
+### Versions and snapshots
+
+| Data                                                                             | Purpose                                                     | Source                           | Exportable | Technical retention today                                                                                                                                                                                                                                                                                                                                       | Deletion / anonymisation today                  | Dependencies                     |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | -------------------------------- |
+| `document_snapshot` (full `yjsState`, reason, `createdById`)                     | Page history and restore (issue #20, #235)                  | Editing sessions, writes, agents | no         | Thinned daily at 04:00 (`prune-snapshots`): all kept for `activity.snapshotRetentionFullDays` (30), one per day until `activity.snapshotRetentionDailyDays` (365), then one per week **for ever**. `MANUAL` snapshots and those a journal row still points at are exempt. Taken every `activity.editSessionSnapshotIntervalMinutes` (10) while a page is edited | `Cascade` on page; `createdById` set null       | Agent journal; backups           |
+| `agent_write_journal` (page title, block fingerprints, structure, actor)         | Taking an agent's or a run's writes back (ADR-022, ADR-094) | API on every agent write         | no         | Deleted after `agents.journalRetentionDays` (90) (`prune-agent-journal`, daily 04:50)                                                                                                                                                                                                                                                                           | `actorId` set null; `Cascade` on workspace      | Pinned snapshots age out with it |
+| `changeset`, `changeset_change` (proposed page writes with diff, decision, note) | Proposals an agent makes for a person to apply (ADR-070)    | Agents, built-in AI, persons     | no         | No automatic deletion                                                                                                                                                                                                                                                                                                                                           | Person columns set null; `Cascade` on workspace | Attention items                  |
+
+### Comments, activity and audit
+
+| Data                                                                               | Purpose                                                              | Source          | Exportable   | Technical retention today                                                                                         | Deletion / anonymisation today                                                            | Dependencies           |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------- | ------------ | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------- |
+| `comment` (body, anchor text, author, resolver)                                    | Discussion on pages                                                  | Members, agents | own comments | No automatic deletion                                                                                             | Deleting a comment removes the row (hard delete); `Cascade` on page; `Restrict` on author | Comment digests, mails |
+| `comment_digest_entry`                                                             | Which comments a person is still owed a mail about                   | Worker          | no           | Sent entries stay marked `sentAt`; owed ones are dropped when the person switched comment mail off or is disabled | `Cascade` on user, comment, page                                                          | Mail queue             |
+| `audit_log` (actor, action, target, metadata, correlation id)                      | Permission-relevant history; the only record that a page was deleted | API             | no           | **No automatic deletion.** Metadata holds e.g. a deleted page's title, a deleted file's name, an invitee's email  | `actorId` set null when the user goes; `Cascade` on workspace                             | None                   |
+| `outbox_event` (type, payload of ids, correlation id)                              | Reliable follow-up work (ADR-010)                                    | API, worker     | no           | **No automatic deletion** of processed rows (not found in code)                                                   | `Cascade` on workspace                                                                    | Automations, workflows |
+| `automation_run` (page title, trigger, error)                                      | What an automation did                                               | Worker          | no           | Deleted after `automations.runRetentionDays` (30) (`prune-automation-runs`, daily 04:55)                          | `Cascade` on rule and workspace                                                           | None                   |
+| `work_item_event`, `workflow_run`, `workflow_node_execution`, `workflow_run_event` | History of delegated work and workflow runs (ADR-066, ADR-076)       | API, worker     | no           | No automatic deletion                                                                                             | Person columns set null; workflow runs go with their workflow                             | None                   |
+
+`ai_run_event` is listed under Chats, memory and AI.
+
+### Uploads and extracted text
+
+| Data                                                                                                                         | Purpose                                         | Source                  | Exportable                         | Technical retention today                                                                                                                                                             | Deletion / anonymisation today                                                                                                                                            | Dependencies                                 |
+| ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ----------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `attachment` (filename, size, `extractedText`, `correctedText`, `imageDescription`, `screening`, `fetchedFromUrl`, uploader) | Files on pages, in chats and in database cells  | Members, agents, worker | metadata only, with download route | No automatic deletion for files on pages. Unsent chat files after 1 day, replaced covers after 1 hour, cell files no value names after 1 day (`collect-orphaned-covers`, daily 04:30) | Deleting a file marks the row `deletedAt` and deletes the objects; the **row, with its extracted text, stays** until its page is deleted for good. `Restrict` on uploader | Search index, passages, audit log (filename) |
+| Objects in the S3 bucket (file, downscaled preview; object metadata carries the uploader's id)                               | The bytes                                       | API                     | no (download route)                | As the row                                                                                                                                                                            | Deleted with the row's deletion; a failed delete is logged and left                                                                                                       | Object backup increments                     |
+| `attachment_large_upload`                                                                                                    | Multipart uploads above 20 MB (ADR-113)         | Person, agent           | no                                 | Open uploads end a day after the last signed part; ended rows deleted after 30 days; unfinished parts no row knows are aborted after 2 days (`prune-upload-tickets`)                  | `Cascade` on user                                                                                                                                                         | Object storage                               |
+| `render_job`, `render_template`                                                                                              | Markdown to PDF builds and their logs (ADR-026) | Members                 | no                                 | Finished jobs deleted after `render.jobRetentionDays` (30) (`reap-render-jobs`); the produced PDF is an ordinary attachment                                                           | `createdById` set null                                                                                                                                                    | Attachments                                  |
+| `project_build`                                                                                                              | LaTeX builds and their logs (ADR-027)           | Members, agents         | no                                 | Finished builds deleted after `projects.buildRetentionDays` (30) (`reap-project-builds`); outputs are attachments                                                                     | `createdById` set null                                                                                                                                                    | Attachments                                  |
+| `notion_import`, `notion_import_entry` (paths, titles of the export)                                                         | Notion imports (ADR-115)                        | Person                  | no                                 | No automatic deletion                                                                                                                                                                 | `Cascade` on user and workspace                                                                                                                                           | The export ZIP is an attachment              |
+
+### Search index, embeddings and passages
+
+| Data                                                                                       | Purpose                                                       | Source                   | Exportable | Technical retention today                                                           | Deletion / anonymisation today   | Dependencies                                 |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------- | ------------------------ | ---------- | ----------------------------------------------------------------------------------- | -------------------------------- | -------------------------------------------- |
+| `document_search_index` (title, plain text with attachment text, `blockMap`)               | Full-text search (ADR-100)                                    | Worker                   | no         | Rebuilt on change; rows of deleted pages removed by the indexing job                | `Cascade` on page                | Derived from content and attachments         |
+| `attachment_search_passage`                                                                | Full-text search beyond 200,000 characters per page (ADR-112) | Worker                   | no         | Passages of deleted or moved files dropped by `backfill-attachment-search-passages` | `Cascade` on attachment and page | Derived                                      |
+| `document_embedding` (vector and `chunkText`, the passage text)                            | Semantic search (ADR-020, ADR-034)                            | Worker (embedding model) | no         | Rewritten on change                                                                 | `Cascade` on page                | The embedding provider saw the text          |
+| `document_link`                                                                            | Backlinks and the knowledge map                               | Worker                   | no         | Rewritten on change                                                                 | `Cascade` on page                | Derived                                      |
+| `entity_mention`, `entity_candidate`, `entity_candidate_sighting` (alias, context excerpt) | The entity layer: which pages name a person, place or thing   | Worker                   | no         | Rewritten on rescan; dismissed candidates kept                                      | `Cascade` on the pages they name | Excerpts of page text, often names of people |
+
+Derived rows are rebuilt from content and are never the canonical state. When
+the source goes, they go by cascade; nothing here needs a separate deletion.
+
+### Chats, memory and AI
+
+| Data                                                                                                           | Purpose                                                                                                           | Source                    | Exportable                            | Technical retention today                                                                                                                                                                                                                                      | Deletion / anonymisation today                                                                              | Dependencies                        |
+| -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `ai_conversation`, `ai_conversation_message` (full text, tool calls, `searchVector`), `ai_conversation_source` | The AI chat                                                                                                       | Person, model             | own chats: own and assistant text     | **No automatic deletion**; archive is reversible                                                                                                                                                                                                               | The person deletes a chat for good: messages and files go, runs are emptied and detached. `Cascade` on user | Chat files, `ai_run`                |
+| `ai_run` (`messages` prompt, `resultText`, tokens, cost, error detail)                                         | Executing a run; usage and cost ledger                                                                            | Worker                    | metadata only                         | Rows kept with no limit. Payloads emptied after `ai.runPayloadRetentionDays`, **default 0: kept for ever** (`prune-ai-run-payloads`, daily 05:30)                                                                                                              | `Cascade` on user and workspace; payloads emptied when its chat is deleted                                  | Prompts went to the AI provider     |
+| `ai_run_event`                                                                                                 | Run timeline: ids, sizes, names, durations, outcomes, never content (ADR-073)                                     | Worker                    | no                                    | No automatic deletion                                                                                                                                                                                                                                          | `Cascade` on run                                                                                            | None                                |
+| `tool_usage_day`                                                                                               | Count of tool calls per day, tool, surface, outcome; no person (ADR-125)                                          | API, worker, stdio bin    | no                                    | Deleted after 400 days (`TOOL_USAGE_RETENTION_DAYS`, `prune-tool-usage`, daily 04:55)                                                                                                                                                                          | Not personal                                                                                                | None                                |
+| `decision_record`                                                                                              | Shadow measurements of Jev's decisions: ids, sizes, timings, probabilities, never a query or transcript (ADR-127) | Worker                    | no                                    | Deleted after 180 days (`DECISION_RECORD_RETENTION_DAYS`, `prune-decision-records`, daily 04:57)                                                                                                                                                               | Not personal by user id; names workspaces and pages                                                         | None                                |
+| Memory workspace pages (session notes, facts) and `memory_fact`, `memory_fact_source`, `memory_consolidation`  | The agents' memory (ADR-019, ADR-021)                                                                             | Agents, worker (model)    | pages the person created, as Markdown | Notes: trash after `memory.retentionDays` without change, deleted after the same span in the trash, **default 0: never** (`prune-memories`, daily 04:15). Facts fade with `memory.factHalfLifeDays` (90) and are archived below a floor (`decay-memory-facts`) | Ordinary page deletion                                                                                      | Search index, embeddings, snapshots |
+| `memory_checkpoint` (digests and counts, never message text)                                                   | Receipt that a conversation was saved before compaction (ADR-046)                                                 | Hermes, Claude Code hooks | no                                    | On the memory notes' clock (`prune-memories`), so never by default                                                                                                                                                                                             | `Cascade` on user                                                                                           | None                                |
+| `agent_message` (subject, body)                                                                                | Messages between agents (ADR-047)                                                                                 | Agents                    | no (stage 1)                          | Deleted at `expiresAt`, by default 14 days after sending (`memory.messageExpiryDays`, at most 90 per message; `prune-agent-messages`, hourly)                                                                                                                  | `Cascade` on sender and recipient                                                                           | None                                |
+| `work_item`, `work_item_checkpoint`, `work_item_ref`, `attention_item`                                         | Delegated work, working states, questions waiting on a person (ADR-066 to ADR-069)                                | Persons, agents           | no (stage 1)                          | No automatic deletion                                                                                                                                                                                                                                          | Person columns set null; deleting a work item is a route                                                    | Runs, changesets                    |
+| `eval_case`, `eval_run`, `eval_attempt` (prompts, fixtures, answers, review notes)                             | Agent evals (ADR-074)                                                                                             | Persons, worker           | no                                    | No automatic deletion                                                                                                                                                                                                                                          | Person columns set null; runs deleted on request                                                            | Runs                                |
+| `workflow`, `workflow_version`, `workflow_trigger`, `agent_profile`                                            | Workflows and agent profiles                                                                                      | Admins, agents            | no                                    | No automatic deletion                                                                                                                                                                                                                                          | Person columns set null                                                                                     | Audit log                           |
+
+Reasoning text is shown live to the person who asked and stored nowhere
+(ADR-087). What leaves the deployment to an AI provider (prompts, page text
+when `ai.pageContextEnabled` is on, embeddings input) is governed by the
+provider's terms, not by this inventory; listing processors is issue #149.
+
+### Notifications, push subscriptions and calendar accounts
+
+| Data                                                                                       | Purpose                                                                                    | Source         | Exportable    | Technical retention today                                                                           | Deletion / anonymisation today                 | Dependencies                                               |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | -------------- | ------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------- |
+| `notification_preference`                                                                  | Per occasion and channel choice (ADR-052)                                                  | Person         | yes           | Kept with the user; choosing the default deletes the row                                            | `Cascade` on user                              | None                                                       |
+| `push_subscription` (endpoint, keys, label, last error)                                    | Web push devices (ADR-048)                                                                 | Browser        | metadata only | Deleted when the push service answers 404 or 410, or after 10 consecutive failures; otherwise kept  | The person removes a device; `Cascade` on user | Push queue                                                 |
+| `calendar_account` (username, server, encrypted secret)                                    | The person's own CalDAV calendar (ADR-109)                                                 | Person         | metadata only | Kept until disconnected                                                                             | `Cascade` on user and workspace                | Calendar links                                             |
+| `calendar_link`, `calendar_object_state` (remote ids, `organizer`, `partStat`, recurrence) | Sync state between a calendar and a database                                               | Worker         | no            | Kept with the link; removed events marked `deletedAt`                                               | `Cascade` on account and link                  | Event rows are ordinary pages and hold third parties' data |
+| `database_date_reminder`, `database_date_reminder_delivery`                                | Reminders on a date column (issue #372)                                                    | Person, worker | no (stage 1)  | No automatic deletion of deliveries                                                                 | `Cascade` on user, column, row                 | Push queue                                                 |
+| `ops_notice`, `ops_event`, `extraction_outage`                                             | Operations notices to admins (ADR-110, ADR-111): counts and models, never a file or person | Worker         | no            | Notices and events deleted after 90 days (`prune-operations`, daily 04:50); outages: no sweep found | Not personal                                   | Push queue                                                 |
+
+### Mail and push queues
+
+Mail and push are BullMQ queues in Redis (ADR-051, ADR-048). A job lives in
+Redis until the worker finishes it, then for as long as `removeOnComplete`
+or `removeOnFail` keeps it (`packages/queue/src/registry.ts`).
+
+| Data                       | What a payload contains                                                                                                                       | Technical retention today                                                                                                                                                                                                                                        | Deletion / anonymisation today |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `mail` queue               | Recipient address, locale, a template name and its values (titles, excerpts; `EMAIL_SELF` carries up to 10,000 characters of a page, ADR-054) | Completed: 1 hour or 1,000 jobs. Failed: 7 days or 5,000 jobs                                                                                                                                                                                                    | Not tied to the account        |
+| `push` queue               | User id, kind, title (200), body (500), URL                                                                                                   | Default: completed 1 hour, failed 7 days                                                                                                                                                                                                                         | Not tied to the account        |
+| Other queues carrying text | `memory-capture` carries a whole session transcript; `decision-shadow` a search query with excerpts; `search-answer` a question               | `memory-capture`: default, so a failed capture keeps its transcript in Redis for 7 days. `decision-shadow`: 60 s completed, 1 hour failed. `search-answer`, `conversation-title`, `page-icon-suggestion`, `image-generation`: 5 minutes completed, 1 hour failed | Not tied to the account        |
+| `account-export` queue     | The export's id only                                                                                                                          | Completed 1 hour, failed 1 day                                                                                                                                                                                                                                   | Not tied to the account        |
+
+Every other queue carries ids and is kept on the defaults (completed 1 hour,
+failed 7 days).
+
+### Logs
+
+| Data                                                                                              | Purpose                  | Source        | Exportable | Technical retention today                                                                                            | Deletion / anonymisation today | Dependencies |
+| ------------------------------------------------------------------------------------------------- | ------------------------ | ------------- | ---------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------------ |
+| journald of `exocortex-web`, `-api`, `-collaboration`, `-worker`, `-sandbox` and the backup units | Operating the deployment | pino, systemd | no         | No journald limit in the repository: the host's journald configuration decides. Decision pending (#150)              | Not per person                 | None         |
+| nginx access and error logs (client IP, path, user agent)                                         | Operating, fail2ban      | nginx         | no         | The host's nginx and logrotate configuration; only `/health/` is excluded in the repository. Decision pending (#150) | Not per person                 | fail2ban     |
+
+`packages/logger` writes structured JSON and replaces these fields with
+`[redacted]` (`packages/logger/src/redaction.ts`): passwords, every kind of
+token, tickets, secrets, API keys, authorization and cookie headers, the
+document payloads (`yjsState`, `proseMirrorJson`, `markdown`, `plainText`,
+`content`), assembled prompts (`prompt`, `systemPrompt`, `messages`) and a mail
+job's `recipient` and `mail`. The rule behind the list is that a log line
+carries identifiers, sizes and counts: user ids, page ids and correlation ids
+do appear, page text and addresses do not (the mailer logs the recipient's
+domain only, ADR-051). Spans, when tracing is on, follow a stricter rule
+(`docs/observability.md`).
+
+### Redis
+
+Redis runs with an append-only file on a volume, so its content survives a
+restart. It is not in the backup.
+
+| Data                                                | Purpose                                                   | Technical retention today |
+| --------------------------------------------------- | --------------------------------------------------------- | ------------------------- |
+| BullMQ queues                                       | See [Mail and push queues](#mail-and-push-queues)         | As above                  |
+| `exocortex:events` channel                          | Application event bus between API, worker and gateway     | Pub/sub: nothing stored   |
+| `exocortex:revocations` channel                     | Withdrawn access reaching open connections (ADR-029)      | Pub/sub: nothing stored   |
+| `exocortex:mcp:tool-list:<userId>:<sessionId>` keys | Last tool catalogue fingerprint per MCP session (ADR-122) | Expires after 30 days     |
+
+Rate limits (Better Auth per IP, the API's throttler) are held in the
+processes' memory, not in Redis, and are lost on restart.
+
+### Backups
+
+| Data                                                                                      | Purpose           | Technical retention today                                                                                                                                                                                                         | Deletion / anonymisation today |
+| ----------------------------------------------------------------------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Off-site snapshot: whole database dump, object index, configuration; GPG AES256 encrypted | Disaster recovery | Every 6 hours (`exocortex-backup.timer`). Pruned on every run: the last 8 snapshots plus the newest of each of the last 14 days, 8 weeks and 6 months, about 29 snapshots reaching back about six months (`deploy/backup-lib.sh`) | None per person                |
+| Off-site object increments                                                                | The files         | Uploaded once; an increment is kept while any retained snapshot names it, so a deleted file stays restorable for up to the same six months. Personal data export archives are excluded                                            | None per person                |
+| Local copies on the host                                                                  | Fast restore      | The newest 4 snapshots                                                                                                                                                                                                            | None per person                |
+
+A weekly restore test (`exocortex-backup-verify.timer`) restores the newest
+snapshot into a scratch database. Deleting a person or a page today does not
+reach a backup: restoring an older snapshot brings the deleted data back.
+Re-applying deletions after a restore is stage 3 of #150, decision pending
+(#150). Whether six months is also the legal backup retention is a decision
+pending (#150).
+
+## Personal data export
+
+A person exports their own data from the settings dialog ("Meine Daten",
+`?einstellungen=data`) or with `exo_account_export_start`, and reads its
+status with `exo_account_export_get` or `exo_account_export_list` (issue
+#150, ADR-128). The REST routes are `POST /api/me/data-exports`,
+`GET /api/me/data-exports[/:id]` and `GET /api/me/data-exports/:id/download`.
+The job runs in the worker (`account-export` queue), the archive is a ZIP in
+the object storage under `account-exports/`, downloadable by its owner for
+seven days, and the hourly `prune-account-exports` deletes it afterwards. At
+most five exports per person in 24 hours; asking while one runs answers that
+one. A credential confined to pages or to one workspace is refused.
+
+### What the archive holds
+
+| File                                | Content                                                                                                                           |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `manifest.json`                     | Format (`exocortex-account-export`, `version: 1`), export and account id, time, counts per file, notes                            |
+| `account.json`                      | Name, email, verification, role, disabled, created, updated                                                                       |
+| `preferences.json`                  | Every other column of `user`: language, time zone, editor, appearance, chat habits                                                |
+| `sessions.json`                     | Each session's creation, last activity, expiry, IP address and user agent; never its token                                        |
+| `login-methods.json`                | Provider and whether a password exists; never the hash or a provider token                                                        |
+| `api-tokens.json`                   | Name, scopes, page confinement, created, last used, expiry, revocation; never the hash or the prefix                              |
+| `oauth-consents.json`               | The applications the person let sign in, with their scopes                                                                        |
+| `memberships.json`                  | Workspace, role, since when; whether it is an agent memory workspace                                                              |
+| `shares-granted.json`               | Shares the person made: page, kind, permission, scope, the grantee's id; never a link token                                       |
+| `shares-received.json`              | Shares the person holds: page, permission, scope; never who granted them                                                          |
+| `comments.json`                     | The person's own comments, with the comment they answer by id                                                                     |
+| `conversations.json`                | The person's own AI chats: their messages and the assistant's answers; a tool message is named by its tool and empty              |
+| `ai-runs.json`                      | Each run the person started: kind, status, model, times, tokens, cost; never the prompt, the answer or reasoning                  |
+| `push-devices.json`                 | Label, accepted kinds, push service host, times; never the push address or its keys                                               |
+| `notification-preferences.json`     | Occasion, channel and mode                                                                                                        |
+| `calendar-accounts.json`            | Name, login name, server, whether it uses its own password; never the secret or the deployment's credential reference             |
+| `uploads.json`                      | Every file the person uploaded and has not deleted: name, type, size, page or chat, and the download route                        |
+| `pages.json`                        | Every page or database the person created in a workspace they are a member of, with its file in the archive or why it was skipped |
+| `pages/<workspace>/<title>-<id>.md` | The page as `GET /api/documents/:id/export/markdown` renders it for the person                                                    |
+
+### What it leaves out, and why
+
+- **Other people.** Another person appears as an id at most. Their comments,
+  chats, messages, names and addresses are not read. A chat's tool messages
+  are left empty because they hold what a tool read, which may be somebody
+  else's text.
+- **Workspaces the person has left.** A comment or share from such a
+  workspace keeps the person's own words and loses the page title and quoted
+  passage, marked `withheld: no_current_access`; a chat from it keeps only
+  its numbers. Pages are only exported from workspaces the person is a member
+  of; a page reached only through a share is not part of stage 1.
+- **Secrets.** No password hash, token, token hash or prefix, key, push
+  address, link token or calendar secret. Every record is built by allowlist
+  (`apps/worker/src/account-export/records.ts`), and the tests hand the
+  builders rows full of secrets.
+- **The files themselves.** They are listed with their download route, which
+  checks access again when it is followed. Packing them would make an archive
+  of unbounded size in memory; the archive is capped at 512 MiB
+  uncompressed (`too_large` above it).
+- **Not yet exported (stage 1):** favourites, saved searches, templates,
+  database structure, work items, attention items, automations, workflows,
+  agent messages, date reminders, sent member messages, audit log entries
+  about the person. Each is visible in the product.
+
+The archive is a derived copy: it is excluded from the off-site object backup
+(`deploy/backup-to-mega.sh`) and deleted from the storage when it expires; the
+`account_export` row stays as a receipt for 30 days.
+
+## Open decisions
+
+Every "decision pending (#150)" above, with the value the code implements
+today:
+
+- **Authored content when its author leaves**, especially in shared
+  workspaces: today `Restrict` foreign keys on `document`, `comment`,
+  `attachment` and `saved_query` block deleting the user, and the admin can
+  only disable the account.
+- **`audit_log` retention**: no automatic deletion; metadata can hold page
+  titles, file names and invitee emails.
+- **`outbox_event` retention**: processed rows are never deleted.
+- **Chat retention** (`ai_conversation`, `ai_conversation_message`): no
+  automatic deletion.
+- **`ai_run` payload retention**: `ai.runPayloadRetentionDays` defaults to 0,
+  so prompts and answers are kept for ever; the rows themselves are never
+  deleted.
+- **`ai_run_event` retention**: no automatic deletion.
+- **`decision_record` retention**: 180 days.
+- **`tool_usage_day` retention**: 400 days.
+- **Snapshot retention**: after 365 days one snapshot per week is kept with no
+  end, and `MANUAL` snapshots are never thinned.
+- **Soft-deleted attachment rows**: the row with its extracted text stays until
+  its page is deleted for good.
+- **Trash**: pages in the trash stay until somebody deletes them; only memory
+  workspaces empty it, and only with `memory.retentionDays` above 0 (default 0).
+- **Memory notes and checkpoints**: `memory.retentionDays` defaults to 0, so
+  never deleted.
+- **Sessions and verification values**: no sweep for expired rows that are
+  never presented again.
+- **Revoked or expired API tokens, OAuth rows and page shares**: kept with no
+  limit.
+- **Accepted invitations**: kept with no limit (unaccepted ones go 30 days after
+  expiry).
+- **Work items, attention items, changesets, evals, workflow runs, Notion
+  imports, reminder deliveries**: no automatic deletion.
+- **Failed jobs in Redis**: 7 days, which for `memory-capture` means a whole
+  session transcript.
+- **journald retention**: not configured in the repository; the host decides.
+- **nginx access log retention**: not configured in the repository; the host
+  decides.
+- **Backup retention as a legal period**: about six months of snapshots and
+  object increments today.
+- **Deletions after a restore**: nothing re-applies them (stage 3 of #150).
+
+## Related
+
+- [`docs/admin.md`](admin.md): the settings named above and the admin user
+  actions
+- [`docs/security.md`](security.md): switching an account off, shares, tickets,
+  what is never logged
+- [`docs/background-jobs.md`](background-jobs.md): every maintenance task and
+  its schedule
+- [`deploy/README.md`](../deploy/README.md): backups, restore test, the units
+- [Issue #149](https://github.com/HannaPanda/exocortex/issues/149): legal texts,
+  cookies and third parties
+- [Issue #62](https://github.com/HannaPanda/exocortex/issues/62): withdrawing
+  access from open connections
+- [Issue #83](https://github.com/HannaPanda/exocortex/issues/83): page shares
+  and scoped access

@@ -809,7 +809,10 @@ One eXocortex snapshot holds:
 The database is dumped whole on every run; the objects are not (issue #272,
 step 2, since 2026-12-10). A run lists the bucket (`mc ls --json`), compares
 key, size and etag with the index of the previous snapshot and uploads only
-what is new or changed, as an increment of its own:
+what is new or changed, as an increment of its own. Objects under
+`account-exports/` are skipped: a personal data export is a derived copy that
+expires after a week (issue #150, ADR-128), and an increment would keep it for
+the backup's six months instead:
 
 ```
 /Backups/exocortex-objects/<UTC-Zeitstempel>/

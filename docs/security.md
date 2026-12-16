@@ -460,6 +460,32 @@ The image read beside it (`GET /api/attachments/:id/image`) needs no ticket: it
 is an ordinary authenticated JSON read under the same access check, refuses SVG
 outright (no rasterizer meets foreign XML), and never logs the bytes.
 
+## Personal data export
+
+Issue #150,
+[ADR-128](adr/ADR-128-a-personal-export-is-a-job-an-archive-and-an-expiry.md):
+a person packs their own data into a ZIP (`POST /api/me/data-exports`), which
+the worker builds and the API streams back.
+
+- **Only the whole account, only to its owner.** Every route reads the row by
+  owner and id; another person's export answers `not_found`. A credential
+  confined to pages (ADR-044) or a run confined to one workspace (ADR-071) is
+  refused with `account_export_confined`, because an export reaches
+  everything the account can. Starting one is a write by class, so a `read`
+  token can read the status but not start an export.
+- **Allowlisted records.** The archive is assembled field by field
+  (`apps/worker/src/account-export/records.ts`); no token, hash, prefix, push
+  key, link token or calendar secret is ever selected into it, and the unit
+  tests feed the builders rows full of secrets to prove it. Other people
+  appear as ids at most.
+- **Pages as the person.** Page Markdown comes from the ordinary export route
+  with a service token for that person, so a page they can no longer read is
+  skipped rather than exported.
+- **Short-lived, never in the backup.** The download is checked on every
+  request and served with `cache-control: private, no-store`; there is no
+  signed storage address. The object is deleted after seven days, and the
+  off-site backup skips its prefix. Five exports per person per day.
+
 ## External MCP servers
 
 The other direction from the next section: eXocortex as an MCP _client_ of

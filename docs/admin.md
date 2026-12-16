@@ -822,7 +822,7 @@ an audience:
 
 | Area           | Groups (id)                                                                                                   | Who sees them                                                         |
 | -------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| Konto          | `language`, `editor`, `appearance`, `chat`, `notifications`, `connections`                                    | everybody                                                             |
+| Konto          | `language`, `editor`, `appearance`, `chat`, `notifications`, `connections`, `data` (Meine Daten)              | everybody                                                             |
 | Arbeitsbereich | `workspace` (Allgemein), `members`, `ai`, `tools`, `memory` (Gedächtnis), `overrides` (Weitere Einstellungen) | members; `members` from ADMIN, `tools` OWNER only, as the API decides |
 | Verwaltung     | `admin`                                                                                                       | a global admin                                                        |
 

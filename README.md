@@ -239,6 +239,13 @@ architecture decision behind it, so the details are one search away.
   with a search field, each group at its own address (`?einstellungen=<group>`),
   closed by Escape or Back, full screen on a phone; only the groups a role may
   use are shown, and the old settings addresses redirect into it
+- an export of one's own data (issue #150, ADR-128): "Meine Daten" in the
+  settings dialog, or `exo_account_export_start`, packs a ZIP in the
+  background with the account, its settings, sessions, token and device
+  metadata without secrets, memberships, shares, one's own comments and AI
+  chats, AI usage, calendar accounts, a list of uploads and one's own pages
+  as Markdown, never another person's data; it can be downloaded for a week.
+  What each table holds and how long is in `docs/privacy-data-lifecycle.md`
 - a command palette: `Strg + K` searches pages and saved searches, opens
   every place by name, from the chats to a single settings group, with
   generous search words ("modell", "connector", "sprache"), and runs what
@@ -630,43 +637,44 @@ tools/                the Claude Code plugin: MCP server, memory hooks, setup sk
 
 ## Documentation
 
-| Document                                                               | Contents                                                                |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| [`docs/architecture.md`](docs/architecture.md)                         | system overview, data flow, extension recipes                           |
-| [`docs/local-development.md`](docs/local-development.md)               | setup, ports, seeding, troubleshooting                                  |
-| [`docs/security.md`](docs/security.md)                                 | every security rule and where it is enforced                            |
-| [`docs/ui-system.md`](docs/ui-system.md)                               | design tokens, shadcn workflow, accessibility                           |
-| [`docs/editor-extensions.md`](docs/editor-extensions.md)               | editor schema, adding nodes, migrations                                 |
-| [`docs/collaboration.md`](docs/collaboration.md)                       | Yjs, Hocuspocus, tickets, offline behaviour                             |
-| [`docs/database-views.md`](docs/database-views.md)                     | database properties, the four view types, the query engine              |
-| [`docs/ai-architecture.md`](docs/ai-architecture.md)                   | provider contract, runners, isolation rules                             |
-| [`docs/background-jobs.md`](docs/background-jobs.md)                   | queues, maintenance tasks, idempotency, failure handling                |
-| [`docs/mail.md`](docs/mail.md)                                         | synchronous and queued mail, templates, what is logged                  |
-| [`docs/notifications.md`](docs/notifications.md)                       | occasions, channels, where a preference is stored                       |
-| [`docs/mcp.md`](docs/mcp.md)                                           | the tool catalogue, both transports, adding a tool                      |
-| [`docs/i18n.md`](docs/i18n.md)                                         | interface languages, message catalogues, the translation tool, gates    |
-| [`docs/capability-matrix.md`](docs/capability-matrix.md)               | generated: which client reaches which route                             |
-| [`docs/admin.md`](docs/admin.md)                                       | settings, their scopes, the admin area                                  |
-| [`docs/automations.md`](docs/automations.md)                           | triggers, actions, the allowlist                                        |
-| [`docs/render.md`](docs/render.md)                                     | Markdown to PDF, Pandoc templates, the render container                 |
-| [`docs/projects.md`](docs/projects.md)                                 | LaTeX projects, the file tree, the build runner                         |
-| [`docs/overview-pages.md`](docs/overview-pages.md)                     | digests, composition, when a refresh costs anything                     |
-| [`docs/templates.md`](docs/templates.md)                               | page templates: the sidecar, the copy, the title pattern                |
-| [`docs/saved-queries.md`](docs/saved-queries.md)                       | saved searches, smart views, query blocks, the query model              |
-| [`docs/sharing.md`](docs/sharing.md)                                   | page shares, public links, page-scoped tokens                           |
-| [`docs/work-items.md`](docs/work-items.md)                             | delegated work: the item, its history, runs, who may change what        |
-| [`docs/attention.md`](docs/attention.md)                               | what waits on a person: raising, settling, answering, who sees what     |
-| [`docs/changesets.md`](docs/changesets.md)                             | proposed changes: proposing, applying, stale changes, the write mode    |
-| [`docs/agent-profiles.md`](docs/agent-profiles.md)                     | agent profiles: roles, how a run is held to one, confinement            |
-| [`docs/features.md`](docs/features.md)                                 | the feature registry, the coverage gate, writing an entry               |
-| [`docs/command-palette.md`](docs/command-palette.md)                   | `Strg + K`: the command registry, contexts, the coverage gate           |
-| [`docs/observability.md`](docs/observability.md)                       | logs, health, tracing: what is recorded and what never is               |
-| [`docs/deviations.md`](docs/deviations.md)                             | where the implementation deviates from the brief and why                |
-| [`docs/design-review-2026-09-20.md`](docs/design-review-2026-09-20.md) | a dated snapshot: where the interface drifts from its own design system |
-| [`docs/design-system-inventory.md`](docs/design-system-inventory.md)   | what the interface owns, what is canonical, duplicate or undecided      |
-| [`AGENTS.md`](AGENTS.md)                                               | rules for automated agents, including the documentation rule            |
-| [`CLAUDE.md`](CLAUDE.md)                                               | rules for Claude Code sessions                                          |
-| [`deploy/README.md`](deploy/README.md)                                 | production deployment on this host                                      |
+| Document                                                               | Contents                                                                        |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [`docs/architecture.md`](docs/architecture.md)                         | system overview, data flow, extension recipes                                   |
+| [`docs/local-development.md`](docs/local-development.md)               | setup, ports, seeding, troubleshooting                                          |
+| [`docs/security.md`](docs/security.md)                                 | every security rule and where it is enforced                                    |
+| [`docs/ui-system.md`](docs/ui-system.md)                               | design tokens, shadcn workflow, accessibility                                   |
+| [`docs/editor-extensions.md`](docs/editor-extensions.md)               | editor schema, adding nodes, migrations                                         |
+| [`docs/collaboration.md`](docs/collaboration.md)                       | Yjs, Hocuspocus, tickets, offline behaviour                                     |
+| [`docs/database-views.md`](docs/database-views.md)                     | database properties, the four view types, the query engine                      |
+| [`docs/ai-architecture.md`](docs/ai-architecture.md)                   | provider contract, runners, isolation rules                                     |
+| [`docs/background-jobs.md`](docs/background-jobs.md)                   | queues, maintenance tasks, idempotency, failure handling                        |
+| [`docs/privacy-data-lifecycle.md`](docs/privacy-data-lifecycle.md)     | personal data per system: purpose, retention today, deletion, the export (#150) |
+| [`docs/mail.md`](docs/mail.md)                                         | synchronous and queued mail, templates, what is logged                          |
+| [`docs/notifications.md`](docs/notifications.md)                       | occasions, channels, where a preference is stored                               |
+| [`docs/mcp.md`](docs/mcp.md)                                           | the tool catalogue, both transports, adding a tool                              |
+| [`docs/i18n.md`](docs/i18n.md)                                         | interface languages, message catalogues, the translation tool, gates            |
+| [`docs/capability-matrix.md`](docs/capability-matrix.md)               | generated: which client reaches which route                                     |
+| [`docs/admin.md`](docs/admin.md)                                       | settings, their scopes, the admin area                                          |
+| [`docs/automations.md`](docs/automations.md)                           | triggers, actions, the allowlist                                                |
+| [`docs/render.md`](docs/render.md)                                     | Markdown to PDF, Pandoc templates, the render container                         |
+| [`docs/projects.md`](docs/projects.md)                                 | LaTeX projects, the file tree, the build runner                                 |
+| [`docs/overview-pages.md`](docs/overview-pages.md)                     | digests, composition, when a refresh costs anything                             |
+| [`docs/templates.md`](docs/templates.md)                               | page templates: the sidecar, the copy, the title pattern                        |
+| [`docs/saved-queries.md`](docs/saved-queries.md)                       | saved searches, smart views, query blocks, the query model                      |
+| [`docs/sharing.md`](docs/sharing.md)                                   | page shares, public links, page-scoped tokens                                   |
+| [`docs/work-items.md`](docs/work-items.md)                             | delegated work: the item, its history, runs, who may change what                |
+| [`docs/attention.md`](docs/attention.md)                               | what waits on a person: raising, settling, answering, who sees what             |
+| [`docs/changesets.md`](docs/changesets.md)                             | proposed changes: proposing, applying, stale changes, the write mode            |
+| [`docs/agent-profiles.md`](docs/agent-profiles.md)                     | agent profiles: roles, how a run is held to one, confinement                    |
+| [`docs/features.md`](docs/features.md)                                 | the feature registry, the coverage gate, writing an entry                       |
+| [`docs/command-palette.md`](docs/command-palette.md)                   | `Strg + K`: the command registry, contexts, the coverage gate                   |
+| [`docs/observability.md`](docs/observability.md)                       | logs, health, tracing: what is recorded and what never is                       |
+| [`docs/deviations.md`](docs/deviations.md)                             | where the implementation deviates from the brief and why                        |
+| [`docs/design-review-2026-09-20.md`](docs/design-review-2026-09-20.md) | a dated snapshot: where the interface drifts from its own design system         |
+| [`docs/design-system-inventory.md`](docs/design-system-inventory.md)   | what the interface owns, what is canonical, duplicate or undecided              |
+| [`AGENTS.md`](AGENTS.md)                                               | rules for automated agents, including the documentation rule                    |
+| [`CLAUDE.md`](CLAUDE.md)                                               | rules for Claude Code sessions                                                  |
+| [`deploy/README.md`](deploy/README.md)                                 | production deployment on this host                                              |
 
 The architecture decision records are in [`docs/adr/`](docs/adr/); `CLAUDE.md`
 lists the ones a change must not silently reverse.
@@ -687,6 +695,9 @@ Deliberately absent, while the architecture leaves room for each:
   bearer token or a named header (ADR-086, issue #196)
 - Jev acting on a search or a memory capture. Both are measured in shadow
   mode only, until real records say whether it is worth it (ADR-127)
+- deleting one's own account with its content, and a retention policy with
+  legal periods: stage 2 and 3 of issue #150. Today an admin can disable an
+  account, or delete one that authored nothing
 - horizontal scaling beyond one host. The Redis event bus is the boundary that
   makes it possible, and nothing has been run against a second instance
 

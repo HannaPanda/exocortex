@@ -1285,6 +1285,18 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   `exo_decision_shadow`. A productive rerank would only drop (below 0.2,
   never a literal match) and never reorder. The questions are measured on
   `evals/decisions/v1.json` and a reworded one is a new measurement.
+- ADR-128: a personal data export is a job, an archive and an expiry.
+  `POST /api/me/data-exports` writes an `account_export` row and queues an
+  `account-export` job; the worker packs a ZIP under `account-exports/`,
+  outside every workspace, and the row carries status, counts and the
+  expiry. Records are built by allowlist (`account-export/records.ts`), so a
+  new secret column never leaks; another person is an id at most, a tool
+  message is named and left empty, and text from a workspace the person left
+  is `withheld`. Pages are fetched through the Markdown export route as the
+  person; files are listed with their download route, never packed. The
+  download is streamed and checked on every request, refused to a confined
+  credential (`account_export_confined`); the archive lives seven days
+  (`prune-account-exports`, hourly) and the backup skips its prefix.
   Full list: `docs/adr/`.
 
 ## How to extend the system
