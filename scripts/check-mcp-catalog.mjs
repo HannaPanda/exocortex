@@ -129,6 +129,11 @@ const EXEMPT = [
       'A short-lived ticket for the collaboration websocket (ADR-008). Only an editor session can use one.',
   },
   {
+    route: 'GET /api/me/data-exports/:x/download',
+    reason:
+      'Streams the ZIP archive of a personal data export (issue #150, ADR-128). MCP answers in text; `exo_account_export_get` names this address and its expiry, and an agent fetches the file with the credential it already holds.',
+  },
+  {
     route: 'GET /api/attachments/:x/download',
     reason:
       'Streams the raw bytes, answering a byte range (ADR-126), or with `?direct=1` redirects the browser to a short-lived signed storage address. MCP answers in text; `exo_attachment_read_text` is the readable half of the same attachment, and `exo_attachment_download_url` hands out the signed address itself.',

@@ -11,6 +11,7 @@ import { AppearanceSettings } from '@/components/settings/appearance-settings';
 import { CalendarSettings } from '@/components/settings/calendar-settings';
 import { ChatSettings } from '@/components/settings/chat-settings';
 import { ConnectionSettings } from '@/components/settings/connection-settings';
+import { DataExportSettings } from '@/components/settings/data-export-settings';
 import { EditorSettings } from '@/components/settings/editor-settings';
 import { LanguageSettings } from '@/components/settings/language-settings';
 import { NotificationSettings } from '@/components/settings/notification-settings';
@@ -59,6 +60,7 @@ const RENDER: Record<SettingsSectionId, (workspace: WorkspaceDetail | null) => R
   notifications: () => <NotificationSettings />,
   calendars: () => <CalendarSettings />,
   connections: () => <ConnectionSettings />,
+  data: () => <DataExportSettings />,
   workspace: (workspace) =>
     workspace === null ? null : <WorkspaceGeneralSettings workspace={workspace} />,
   members: (workspace) =>

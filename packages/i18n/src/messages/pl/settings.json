@@ -38,6 +38,10 @@
         "label": "Połączenia",
         "intro": "Tutaj twoi agenci łączą się z eXocortex: aplikacje logujące się w twoim imieniu, tokeny do wszystkiego innego oraz gotowe polecenia konfiguracyjne. To, kiedy eXocortex kontaktuje się z tobą z własnej inicjatywy, znajdziesz w sekcji <link>Powiadomienia</link>."
       },
+      "data": {
+        "label": "Moje dane",
+        "intro": "Wszystko, co eXocortex zapisał na temat twojego konta, w pliku do pobrania. Eksport zawiera wyłącznie twoje własne dane, nigdy innych osób."
+      },
       "workspace": {
         "label": "Ogólne",
         "intro": "Nazwa i slug tego obszaru roboczego oraz to, czy agenci zapisują tu swoją pamięć. Poniżej znajdują się sekcje mające własne strony."

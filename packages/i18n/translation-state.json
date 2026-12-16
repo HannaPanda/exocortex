@@ -264,6 +264,98 @@
       "source": "ab025716500495a7",
       "output": "ec459d0f8ca78808"
     },
+    "account.dataExport.contains": {
+      "source": "d0888b6b6152100d",
+      "output": "5ee35bebde132275"
+    },
+    "account.dataExport.download": {
+      "source": "b3025b16bfa6b124",
+      "output": "d6eafe8235910042"
+    },
+    "account.dataExport.emptyDescription": {
+      "source": "05fa3afc8563743d",
+      "output": "fe7c15dd8effb0db"
+    },
+    "account.dataExport.emptyTitle": {
+      "source": "86da62bcd2107d47",
+      "output": "d1b68eacc08fd4d5"
+    },
+    "account.dataExport.errors.other": {
+      "source": "a2887bfb330b9158",
+      "output": "e8556eb085833001"
+    },
+    "account.dataExport.errors.too_large": {
+      "source": "23d25d0a48813b67",
+      "output": "c26cb86151833f49"
+    },
+    "account.dataExport.excludes": {
+      "source": "bbcc1c367d1dfcf3",
+      "output": "80d28a76f7431ac2"
+    },
+    "account.dataExport.listTitle": {
+      "source": "1b18e0935d91a7cc",
+      "output": "f6b00078cc138f9b"
+    },
+    "account.dataExport.loading": {
+      "source": "5248d5dafa9e1049",
+      "output": "169f0c441c3b6522"
+    },
+    "account.dataExport.readyDetail": {
+      "source": "cc836930df5df3c3",
+      "output": "bac74cc82ca058a9"
+    },
+    "account.dataExport.remaining": {
+      "source": "ad87028396e52463",
+      "output": "bf21d2cf4bc78c37"
+    },
+    "account.dataExport.requestedAt": {
+      "source": "16658326ea6c4c6d",
+      "output": "c12a8e4dd02d7d30"
+    },
+    "account.dataExport.runningHint": {
+      "source": "4cd4b8e043a79c35",
+      "output": "91fc9d667db65975"
+    },
+    "account.dataExport.start": {
+      "source": "02b41230cce1e631",
+      "output": "fddb7f9c69fed4ad"
+    },
+    "account.dataExport.status.expired": {
+      "source": "8e93f2e8507d3d5c",
+      "output": "424a2551d356754c"
+    },
+    "account.dataExport.status.failed": {
+      "source": "1c47a9734b27dcd7",
+      "output": "031a8f0f659df890"
+    },
+    "account.dataExport.status.pending": {
+      "source": "cff72948cf4c0b88",
+      "output": "6e293a8c009e0011"
+    },
+    "account.dataExport.status.ready": {
+      "source": "25d52d7e86650364",
+      "output": "5fa7aac5375c5815"
+    },
+    "account.dataExport.status.running": {
+      "source": "f85fd2bc5619c724",
+      "output": "f4ccae29e1bb0c20"
+    },
+    "account.dataExport.statusDetail.expired": {
+      "source": "4ec50414d89ea3c9",
+      "output": "adde78317b4fbcf1"
+    },
+    "account.dataExport.statusDetail.pending": {
+      "source": "380f1758521d2fe2",
+      "output": "fc1e3228e2ce0162"
+    },
+    "account.dataExport.statusDetail.running": {
+      "source": "a2a09cf996256c91",
+      "output": "83ac70694f90996a"
+    },
+    "account.dataExport.title": {
+      "source": "02b41230cce1e631",
+      "output": "fddb7f9c69fed4ad"
+    },
     "account.emailPreferences.emptyDescription": {
       "source": "d48cc7b22e42c0b9",
       "output": "f7e0754cdccca902"
@@ -12988,6 +13080,22 @@
       "source": "573251c34e0c574d",
       "output": "7b4e5e5993f4e0bd"
     },
+    "errors.codes.account_export_confined": {
+      "source": "3ce1219ada4345c8",
+      "output": "ca3533f8f7f801d9"
+    },
+    "errors.codes.account_export_expired": {
+      "source": "1fa1f9e024d2e80c",
+      "output": "7c536fd71213c177"
+    },
+    "errors.codes.account_export_limit": {
+      "source": "724e1f3bed221378",
+      "output": "ec4188c7abc449b5"
+    },
+    "errors.codes.account_export_not_ready": {
+      "source": "f2e183c8465cc2f8",
+      "output": "fafb571f7d6528b9"
+    },
     "errors.codes.admin_required": {
       "source": "3bf5ba52bc2c27d3",
       "output": "065e2da343014651"
@@ -18015,6 +18123,34 @@
     "features.mcp-ueber-http.where": {
       "source": "01c050d3f2afc80c",
       "output": "b7d2998089b87591"
+    },
+    "features.meine-daten-exportieren.details.p1": {
+      "source": "91ec6a2ac16f0be8",
+      "output": "e5a3a9a5f2c210f6"
+    },
+    "features.meine-daten-exportieren.details.p2": {
+      "source": "bd19f31ee2511c3e",
+      "output": "37a194cf22386b9e"
+    },
+    "features.meine-daten-exportieren.details.p3": {
+      "source": "dba54980bb535075",
+      "output": "ea1b4c4753b18882"
+    },
+    "features.meine-daten-exportieren.details.p4": {
+      "source": "c4ae6e09bb546920",
+      "output": "770322ba55845c05"
+    },
+    "features.meine-daten-exportieren.summary": {
+      "source": "a59598067b825230",
+      "output": "9c3f2fcc9630aebd"
+    },
+    "features.meine-daten-exportieren.title": {
+      "source": "7e670e57b346117f",
+      "output": "9c80b04be55470cf"
+    },
+    "features.meine-daten-exportieren.where": {
+      "source": "8f8a748dd3fc03d5",
+      "output": "3098fcec9ca53bc3"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p1": {
       "source": "05048277591f1f90",
@@ -23756,6 +23892,14 @@
       "source": "3b9577b6907e666f",
       "output": "dc273117482b4429"
     },
+    "settings.dialog.sections.data.intro": {
+      "source": "8c961576c7824788",
+      "output": "e7ba7c79b39d04f0"
+    },
+    "settings.dialog.sections.data.label": {
+      "source": "f7ee7fe0b813fa13",
+      "output": "bd12898b97b8b1a6"
+    },
     "settings.dialog.sections.editor.intro": {
       "source": "68f9f3c8b57dd4b3",
       "output": "da0a6b8266db8593"
@@ -28756,6 +28900,14 @@
       "source": "ded66915cd8e5720",
       "output": "93a2bb5ea7c4ca68"
     },
+    "shell.paletteCommands.settingsSections.data.keywords": {
+      "source": "9fc4384c1aeedc8d",
+      "output": "1a0c8390e5b310de"
+    },
+    "shell.paletteCommands.settingsSections.data.label": {
+      "source": "02b41230cce1e631",
+      "output": "fddb7f9c69fed4ad"
+    },
     "shell.paletteCommands.settingsSections.editor.keywords": {
       "source": "ed0ffafbcf30ec3d",
       "output": "d238721ac6b11303"
@@ -32533,6 +32685,98 @@
     "account.connectedApps.title": {
       "source": "ab025716500495a7",
       "output": "d198a4768d494b6a"
+    },
+    "account.dataExport.contains": {
+      "source": "d0888b6b6152100d",
+      "output": "bf63b7dfc781b89a"
+    },
+    "account.dataExport.download": {
+      "source": "b3025b16bfa6b124",
+      "output": "ed3d9c907370d711"
+    },
+    "account.dataExport.emptyDescription": {
+      "source": "05fa3afc8563743d",
+      "output": "cb735fc7983af520"
+    },
+    "account.dataExport.emptyTitle": {
+      "source": "86da62bcd2107d47",
+      "output": "a53a21ba27974cb0"
+    },
+    "account.dataExport.errors.other": {
+      "source": "a2887bfb330b9158",
+      "output": "c8e511f88185bf94"
+    },
+    "account.dataExport.errors.too_large": {
+      "source": "23d25d0a48813b67",
+      "output": "2692ed7f2a016398"
+    },
+    "account.dataExport.excludes": {
+      "source": "bbcc1c367d1dfcf3",
+      "output": "869092cf81f4ed52"
+    },
+    "account.dataExport.listTitle": {
+      "source": "1b18e0935d91a7cc",
+      "output": "1c1730145639ee5e"
+    },
+    "account.dataExport.loading": {
+      "source": "5248d5dafa9e1049",
+      "output": "6e4b19f2aef422c8"
+    },
+    "account.dataExport.readyDetail": {
+      "source": "cc836930df5df3c3",
+      "output": "ae957bb7a422a9a3"
+    },
+    "account.dataExport.remaining": {
+      "source": "ad87028396e52463",
+      "output": "e779bb5b49dd8f30"
+    },
+    "account.dataExport.requestedAt": {
+      "source": "16658326ea6c4c6d",
+      "output": "9df2fba2abf2f9ba"
+    },
+    "account.dataExport.runningHint": {
+      "source": "4cd4b8e043a79c35",
+      "output": "1dfad6a1f9fd5f76"
+    },
+    "account.dataExport.start": {
+      "source": "02b41230cce1e631",
+      "output": "050dac38a75c1a09"
+    },
+    "account.dataExport.status.expired": {
+      "source": "8e93f2e8507d3d5c",
+      "output": "33d4a7cbb39faf64"
+    },
+    "account.dataExport.status.failed": {
+      "source": "1c47a9734b27dcd7",
+      "output": "54a0e8c17ebb21a1"
+    },
+    "account.dataExport.status.pending": {
+      "source": "cff72948cf4c0b88",
+      "output": "a285794a3cfff883"
+    },
+    "account.dataExport.status.ready": {
+      "source": "25d52d7e86650364",
+      "output": "b148590c0b0b8fd9"
+    },
+    "account.dataExport.status.running": {
+      "source": "f85fd2bc5619c724",
+      "output": "75f1f75e33377448"
+    },
+    "account.dataExport.statusDetail.expired": {
+      "source": "4ec50414d89ea3c9",
+      "output": "c41a181caf188184"
+    },
+    "account.dataExport.statusDetail.pending": {
+      "source": "380f1758521d2fe2",
+      "output": "f5dbbb7e034a544c"
+    },
+    "account.dataExport.statusDetail.running": {
+      "source": "a2a09cf996256c91",
+      "output": "ef9896c576e56617"
+    },
+    "account.dataExport.title": {
+      "source": "02b41230cce1e631",
+      "output": "050dac38a75c1a09"
     },
     "account.emailPreferences.emptyDescription": {
       "source": "d48cc7b22e42c0b9",
@@ -45258,6 +45502,22 @@
       "source": "573251c34e0c574d",
       "output": "0384c288c4568008"
     },
+    "errors.codes.account_export_confined": {
+      "source": "3ce1219ada4345c8",
+      "output": "569fd20078bb06b6"
+    },
+    "errors.codes.account_export_expired": {
+      "source": "1fa1f9e024d2e80c",
+      "output": "57973f09edbfb9ff"
+    },
+    "errors.codes.account_export_limit": {
+      "source": "724e1f3bed221378",
+      "output": "0634e04fee4e311f"
+    },
+    "errors.codes.account_export_not_ready": {
+      "source": "f2e183c8465cc2f8",
+      "output": "ea39ba4951348a38"
+    },
     "errors.codes.admin_required": {
       "source": "3bf5ba52bc2c27d3",
       "output": "f1eabe36b0b30f7e"
@@ -50285,6 +50545,34 @@
     "features.mcp-ueber-http.where": {
       "source": "01c050d3f2afc80c",
       "output": "f365d881f392960e"
+    },
+    "features.meine-daten-exportieren.details.p1": {
+      "source": "91ec6a2ac16f0be8",
+      "output": "f2f8b8fe2f92600b"
+    },
+    "features.meine-daten-exportieren.details.p2": {
+      "source": "bd19f31ee2511c3e",
+      "output": "f87e819070a51188"
+    },
+    "features.meine-daten-exportieren.details.p3": {
+      "source": "dba54980bb535075",
+      "output": "ea70af127cca10bc"
+    },
+    "features.meine-daten-exportieren.details.p4": {
+      "source": "c4ae6e09bb546920",
+      "output": "e95ed761134b22de"
+    },
+    "features.meine-daten-exportieren.summary": {
+      "source": "a59598067b825230",
+      "output": "3ffb9a5dfa189130"
+    },
+    "features.meine-daten-exportieren.title": {
+      "source": "7e670e57b346117f",
+      "output": "79b7e0751b3fc830"
+    },
+    "features.meine-daten-exportieren.where": {
+      "source": "8f8a748dd3fc03d5",
+      "output": "57114e435cc9e588"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p1": {
       "source": "05048277591f1f90",
@@ -56026,6 +56314,14 @@
       "source": "3b9577b6907e666f",
       "output": "b91b4b93c283e731"
     },
+    "settings.dialog.sections.data.intro": {
+      "source": "8c961576c7824788",
+      "output": "f5316926e92ac56f"
+    },
+    "settings.dialog.sections.data.label": {
+      "source": "f7ee7fe0b813fa13",
+      "output": "4fcdccf5076a3031"
+    },
     "settings.dialog.sections.editor.intro": {
       "source": "68f9f3c8b57dd4b3",
       "output": "766ee9b5033b49ee"
@@ -61026,6 +61322,14 @@
       "source": "ded66915cd8e5720",
       "output": "2ec808844f0baa8d"
     },
+    "shell.paletteCommands.settingsSections.data.keywords": {
+      "source": "9fc4384c1aeedc8d",
+      "output": "ba72dc80792b083c"
+    },
+    "shell.paletteCommands.settingsSections.data.label": {
+      "source": "02b41230cce1e631",
+      "output": "050dac38a75c1a09"
+    },
     "shell.paletteCommands.settingsSections.editor.keywords": {
       "source": "ed0ffafbcf30ec3d",
       "output": "7431920da27e051d"
@@ -64803,6 +65107,98 @@
     "account.connectedApps.title": {
       "source": "ab025716500495a7",
       "output": "32ce5aaa1d70bd38"
+    },
+    "account.dataExport.contains": {
+      "source": "d0888b6b6152100d",
+      "output": "22ddadb76dd595cc"
+    },
+    "account.dataExport.download": {
+      "source": "b3025b16bfa6b124",
+      "output": "cdaaab442d264a76"
+    },
+    "account.dataExport.emptyDescription": {
+      "source": "05fa3afc8563743d",
+      "output": "923eec0607ace0b1"
+    },
+    "account.dataExport.emptyTitle": {
+      "source": "86da62bcd2107d47",
+      "output": "53543d3da26acac8"
+    },
+    "account.dataExport.errors.other": {
+      "source": "a2887bfb330b9158",
+      "output": "754bdf92c99f7adb"
+    },
+    "account.dataExport.errors.too_large": {
+      "source": "23d25d0a48813b67",
+      "output": "d57d2f3fa3cdbe59"
+    },
+    "account.dataExport.excludes": {
+      "source": "bbcc1c367d1dfcf3",
+      "output": "1c018feaa3e8b285"
+    },
+    "account.dataExport.listTitle": {
+      "source": "1b18e0935d91a7cc",
+      "output": "1fd7d537cd25360f"
+    },
+    "account.dataExport.loading": {
+      "source": "5248d5dafa9e1049",
+      "output": "8b52681435ee96b8"
+    },
+    "account.dataExport.readyDetail": {
+      "source": "cc836930df5df3c3",
+      "output": "4c4cdc259c8b3986"
+    },
+    "account.dataExport.remaining": {
+      "source": "ad87028396e52463",
+      "output": "56ad37b5698633db"
+    },
+    "account.dataExport.requestedAt": {
+      "source": "16658326ea6c4c6d",
+      "output": "e39c93428ece0d55"
+    },
+    "account.dataExport.runningHint": {
+      "source": "4cd4b8e043a79c35",
+      "output": "6a14e2c5fb99b7e4"
+    },
+    "account.dataExport.start": {
+      "source": "02b41230cce1e631",
+      "output": "68313be6f8be8a59"
+    },
+    "account.dataExport.status.expired": {
+      "source": "8e93f2e8507d3d5c",
+      "output": "f28b39fc21e0aa2f"
+    },
+    "account.dataExport.status.failed": {
+      "source": "1c47a9734b27dcd7",
+      "output": "7dc813766936bd0c"
+    },
+    "account.dataExport.status.pending": {
+      "source": "cff72948cf4c0b88",
+      "output": "2f6c8477e92bc6ea"
+    },
+    "account.dataExport.status.ready": {
+      "source": "25d52d7e86650364",
+      "output": "fec42774c853ba3b"
+    },
+    "account.dataExport.status.running": {
+      "source": "f85fd2bc5619c724",
+      "output": "797f5dcd0217e2b9"
+    },
+    "account.dataExport.statusDetail.expired": {
+      "source": "4ec50414d89ea3c9",
+      "output": "5793186ff639aeb5"
+    },
+    "account.dataExport.statusDetail.pending": {
+      "source": "380f1758521d2fe2",
+      "output": "ac035ad77a9a010e"
+    },
+    "account.dataExport.statusDetail.running": {
+      "source": "a2a09cf996256c91",
+      "output": "950d65330374416d"
+    },
+    "account.dataExport.title": {
+      "source": "02b41230cce1e631",
+      "output": "68313be6f8be8a59"
     },
     "account.emailPreferences.emptyDescription": {
       "source": "d48cc7b22e42c0b9",
@@ -77528,6 +77924,22 @@
       "source": "573251c34e0c574d",
       "output": "a2c1ce4d545c3fbe"
     },
+    "errors.codes.account_export_confined": {
+      "source": "3ce1219ada4345c8",
+      "output": "c4f6e999f614b36c"
+    },
+    "errors.codes.account_export_expired": {
+      "source": "1fa1f9e024d2e80c",
+      "output": "fb3cd9e3000f1e39"
+    },
+    "errors.codes.account_export_limit": {
+      "source": "724e1f3bed221378",
+      "output": "63bb2d05faf60acc"
+    },
+    "errors.codes.account_export_not_ready": {
+      "source": "f2e183c8465cc2f8",
+      "output": "852cf4c28c24501e"
+    },
     "errors.codes.admin_required": {
       "source": "3bf5ba52bc2c27d3",
       "output": "cc71e810a0e8612b"
@@ -82555,6 +82967,34 @@
     "features.mcp-ueber-http.where": {
       "source": "01c050d3f2afc80c",
       "output": "ae18894e17840b3d"
+    },
+    "features.meine-daten-exportieren.details.p1": {
+      "source": "91ec6a2ac16f0be8",
+      "output": "2577422c5d91eac2"
+    },
+    "features.meine-daten-exportieren.details.p2": {
+      "source": "bd19f31ee2511c3e",
+      "output": "25b678ffc77567e7"
+    },
+    "features.meine-daten-exportieren.details.p3": {
+      "source": "dba54980bb535075",
+      "output": "cc3b291a210baa62"
+    },
+    "features.meine-daten-exportieren.details.p4": {
+      "source": "c4ae6e09bb546920",
+      "output": "02c47b95bca1d301"
+    },
+    "features.meine-daten-exportieren.summary": {
+      "source": "a59598067b825230",
+      "output": "d5ba457aac2f4ebe"
+    },
+    "features.meine-daten-exportieren.title": {
+      "source": "7e670e57b346117f",
+      "output": "d6c21d6587f95009"
+    },
+    "features.meine-daten-exportieren.where": {
+      "source": "8f8a748dd3fc03d5",
+      "output": "2a499808d6f73d3c"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p1": {
       "source": "05048277591f1f90",
@@ -88296,6 +88736,14 @@
       "source": "3b9577b6907e666f",
       "output": "689351db7e17a73c"
     },
+    "settings.dialog.sections.data.intro": {
+      "source": "8c961576c7824788",
+      "output": "64d6e1a99cdd73d9"
+    },
+    "settings.dialog.sections.data.label": {
+      "source": "f7ee7fe0b813fa13",
+      "output": "1b34b4b359261a2e"
+    },
     "settings.dialog.sections.editor.intro": {
       "source": "68f9f3c8b57dd4b3",
       "output": "e3185c3fa7494cb7"
@@ -93296,6 +93744,14 @@
       "source": "ded66915cd8e5720",
       "output": "4efa16cfa54b4b2b"
     },
+    "shell.paletteCommands.settingsSections.data.keywords": {
+      "source": "9fc4384c1aeedc8d",
+      "output": "ff7f6a037ce804ef"
+    },
+    "shell.paletteCommands.settingsSections.data.label": {
+      "source": "02b41230cce1e631",
+      "output": "68313be6f8be8a59"
+    },
     "shell.paletteCommands.settingsSections.editor.keywords": {
       "source": "ed0ffafbcf30ec3d",
       "output": "8f14064437fc783c"
@@ -97073,6 +97529,98 @@
     "account.connectedApps.title": {
       "source": "ab025716500495a7",
       "output": "3f575fb4b38e9996"
+    },
+    "account.dataExport.contains": {
+      "source": "d0888b6b6152100d",
+      "output": "a750f93ef021f0fe"
+    },
+    "account.dataExport.download": {
+      "source": "b3025b16bfa6b124",
+      "output": "723d32f77a1d7e1d"
+    },
+    "account.dataExport.emptyDescription": {
+      "source": "05fa3afc8563743d",
+      "output": "60c603ce86530250"
+    },
+    "account.dataExport.emptyTitle": {
+      "source": "86da62bcd2107d47",
+      "output": "6d33862558decf84"
+    },
+    "account.dataExport.errors.other": {
+      "source": "a2887bfb330b9158",
+      "output": "ecd1215809e8b2cc"
+    },
+    "account.dataExport.errors.too_large": {
+      "source": "23d25d0a48813b67",
+      "output": "2978d4a850d303a8"
+    },
+    "account.dataExport.excludes": {
+      "source": "bbcc1c367d1dfcf3",
+      "output": "0fc0969fc8d3815d"
+    },
+    "account.dataExport.listTitle": {
+      "source": "1b18e0935d91a7cc",
+      "output": "4fae1dd6d11c7bfc"
+    },
+    "account.dataExport.loading": {
+      "source": "5248d5dafa9e1049",
+      "output": "da664629562cba7c"
+    },
+    "account.dataExport.readyDetail": {
+      "source": "cc836930df5df3c3",
+      "output": "3b804079bf62a973"
+    },
+    "account.dataExport.remaining": {
+      "source": "ad87028396e52463",
+      "output": "c90dd8e1096613a8"
+    },
+    "account.dataExport.requestedAt": {
+      "source": "16658326ea6c4c6d",
+      "output": "20b398bc2faa16bd"
+    },
+    "account.dataExport.runningHint": {
+      "source": "4cd4b8e043a79c35",
+      "output": "7c5de67848f47c25"
+    },
+    "account.dataExport.start": {
+      "source": "02b41230cce1e631",
+      "output": "28a65d1a8de1a417"
+    },
+    "account.dataExport.status.expired": {
+      "source": "8e93f2e8507d3d5c",
+      "output": "0f44812132eb4aa8"
+    },
+    "account.dataExport.status.failed": {
+      "source": "1c47a9734b27dcd7",
+      "output": "55f744d9e86ed80d"
+    },
+    "account.dataExport.status.pending": {
+      "source": "cff72948cf4c0b88",
+      "output": "6f3524690512128a"
+    },
+    "account.dataExport.status.ready": {
+      "source": "25d52d7e86650364",
+      "output": "791b68e7bf71cc43"
+    },
+    "account.dataExport.status.running": {
+      "source": "f85fd2bc5619c724",
+      "output": "52fcfde046ffcd01"
+    },
+    "account.dataExport.statusDetail.expired": {
+      "source": "4ec50414d89ea3c9",
+      "output": "ce411b913166cedc"
+    },
+    "account.dataExport.statusDetail.pending": {
+      "source": "380f1758521d2fe2",
+      "output": "72403ff1cb6f5c9d"
+    },
+    "account.dataExport.statusDetail.running": {
+      "source": "a2a09cf996256c91",
+      "output": "1956ac0bb5a5c1c1"
+    },
+    "account.dataExport.title": {
+      "source": "02b41230cce1e631",
+      "output": "28a65d1a8de1a417"
     },
     "account.emailPreferences.emptyDescription": {
       "source": "d48cc7b22e42c0b9",
@@ -109798,6 +110346,22 @@
       "source": "573251c34e0c574d",
       "output": "62e17757446d6fc9"
     },
+    "errors.codes.account_export_confined": {
+      "source": "3ce1219ada4345c8",
+      "output": "23d26437bc8eceac"
+    },
+    "errors.codes.account_export_expired": {
+      "source": "1fa1f9e024d2e80c",
+      "output": "95f65b70e346f604"
+    },
+    "errors.codes.account_export_limit": {
+      "source": "724e1f3bed221378",
+      "output": "050d72bef29684c4"
+    },
+    "errors.codes.account_export_not_ready": {
+      "source": "f2e183c8465cc2f8",
+      "output": "a2e6395482d8d26a"
+    },
     "errors.codes.admin_required": {
       "source": "3bf5ba52bc2c27d3",
       "output": "9a2b7c9b20530d35"
@@ -114825,6 +115389,34 @@
     "features.mcp-ueber-http.where": {
       "source": "01c050d3f2afc80c",
       "output": "6e3ff16831f3ec62"
+    },
+    "features.meine-daten-exportieren.details.p1": {
+      "source": "91ec6a2ac16f0be8",
+      "output": "0c93005fec99a5da"
+    },
+    "features.meine-daten-exportieren.details.p2": {
+      "source": "bd19f31ee2511c3e",
+      "output": "e98d582dea5c0ac5"
+    },
+    "features.meine-daten-exportieren.details.p3": {
+      "source": "dba54980bb535075",
+      "output": "d2756b35b0f95fab"
+    },
+    "features.meine-daten-exportieren.details.p4": {
+      "source": "c4ae6e09bb546920",
+      "output": "b8b5675ca86b214f"
+    },
+    "features.meine-daten-exportieren.summary": {
+      "source": "a59598067b825230",
+      "output": "05f09706f2c7a8d4"
+    },
+    "features.meine-daten-exportieren.title": {
+      "source": "7e670e57b346117f",
+      "output": "304931ef682a9449"
+    },
+    "features.meine-daten-exportieren.where": {
+      "source": "8f8a748dd3fc03d5",
+      "output": "418d59e6fb1ea5c5"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p1": {
       "source": "05048277591f1f90",
@@ -120566,6 +121158,14 @@
       "source": "3b9577b6907e666f",
       "output": "4033bb6a2169c98c"
     },
+    "settings.dialog.sections.data.intro": {
+      "source": "8c961576c7824788",
+      "output": "b92102c78f7bde6e"
+    },
+    "settings.dialog.sections.data.label": {
+      "source": "f7ee7fe0b813fa13",
+      "output": "54ae6e4b64c74f52"
+    },
     "settings.dialog.sections.editor.intro": {
       "source": "68f9f3c8b57dd4b3",
       "output": "1533bcbbf1047a7c"
@@ -125566,6 +126166,14 @@
       "source": "ded66915cd8e5720",
       "output": "a1afbd06a20b98c5"
     },
+    "shell.paletteCommands.settingsSections.data.keywords": {
+      "source": "9fc4384c1aeedc8d",
+      "output": "a49c61051ec2ddee"
+    },
+    "shell.paletteCommands.settingsSections.data.label": {
+      "source": "02b41230cce1e631",
+      "output": "28a65d1a8de1a417"
+    },
     "shell.paletteCommands.settingsSections.editor.keywords": {
       "source": "ed0ffafbcf30ec3d",
       "output": "8b8cf01d3238fae1"
@@ -129343,6 +129951,98 @@
     "account.connectedApps.title": {
       "source": "ab025716500495a7",
       "output": "a64b5cfc01c600bf"
+    },
+    "account.dataExport.contains": {
+      "source": "d0888b6b6152100d",
+      "output": "893e844b95a09db7"
+    },
+    "account.dataExport.download": {
+      "source": "b3025b16bfa6b124",
+      "output": "3058e748290b6d3f"
+    },
+    "account.dataExport.emptyDescription": {
+      "source": "05fa3afc8563743d",
+      "output": "c1b14473e2982ff0"
+    },
+    "account.dataExport.emptyTitle": {
+      "source": "86da62bcd2107d47",
+      "output": "23834afa8f48e44c"
+    },
+    "account.dataExport.errors.other": {
+      "source": "a2887bfb330b9158",
+      "output": "b3a84f55795aaf6f"
+    },
+    "account.dataExport.errors.too_large": {
+      "source": "23d25d0a48813b67",
+      "output": "986cc7336d841395"
+    },
+    "account.dataExport.excludes": {
+      "source": "bbcc1c367d1dfcf3",
+      "output": "571805a23924793e"
+    },
+    "account.dataExport.listTitle": {
+      "source": "1b18e0935d91a7cc",
+      "output": "5356a14fdc27263a"
+    },
+    "account.dataExport.loading": {
+      "source": "5248d5dafa9e1049",
+      "output": "203d73f2d25182cc"
+    },
+    "account.dataExport.readyDetail": {
+      "source": "cc836930df5df3c3",
+      "output": "e78e71cb0093ecb5"
+    },
+    "account.dataExport.remaining": {
+      "source": "ad87028396e52463",
+      "output": "559ea80302f14c4f"
+    },
+    "account.dataExport.requestedAt": {
+      "source": "16658326ea6c4c6d",
+      "output": "0b8721bb7a299476"
+    },
+    "account.dataExport.runningHint": {
+      "source": "4cd4b8e043a79c35",
+      "output": "d560c63ad5c07990"
+    },
+    "account.dataExport.start": {
+      "source": "02b41230cce1e631",
+      "output": "a3434429b85127a0"
+    },
+    "account.dataExport.status.expired": {
+      "source": "8e93f2e8507d3d5c",
+      "output": "0dca5c8fbe83900f"
+    },
+    "account.dataExport.status.failed": {
+      "source": "1c47a9734b27dcd7",
+      "output": "dfa3aaaa5826f4b9"
+    },
+    "account.dataExport.status.pending": {
+      "source": "cff72948cf4c0b88",
+      "output": "b7fec6adf02ac267"
+    },
+    "account.dataExport.status.ready": {
+      "source": "25d52d7e86650364",
+      "output": "6fb77bacc5f8fa01"
+    },
+    "account.dataExport.status.running": {
+      "source": "f85fd2bc5619c724",
+      "output": "18d64b111bec7df6"
+    },
+    "account.dataExport.statusDetail.expired": {
+      "source": "4ec50414d89ea3c9",
+      "output": "aaf85c64da6217ee"
+    },
+    "account.dataExport.statusDetail.pending": {
+      "source": "380f1758521d2fe2",
+      "output": "47d4fd92b7b34219"
+    },
+    "account.dataExport.statusDetail.running": {
+      "source": "a2a09cf996256c91",
+      "output": "695b1245b2bd4e89"
+    },
+    "account.dataExport.title": {
+      "source": "02b41230cce1e631",
+      "output": "a3434429b85127a0"
     },
     "account.emailPreferences.emptyDescription": {
       "source": "d48cc7b22e42c0b9",
@@ -142068,6 +142768,22 @@
       "source": "573251c34e0c574d",
       "output": "f185a798af6fe63b"
     },
+    "errors.codes.account_export_confined": {
+      "source": "3ce1219ada4345c8",
+      "output": "80bd484d96fdf0e2"
+    },
+    "errors.codes.account_export_expired": {
+      "source": "1fa1f9e024d2e80c",
+      "output": "e17b48dc3d2189d3"
+    },
+    "errors.codes.account_export_limit": {
+      "source": "724e1f3bed221378",
+      "output": "e6b87c1a7d302156"
+    },
+    "errors.codes.account_export_not_ready": {
+      "source": "f2e183c8465cc2f8",
+      "output": "b550e6bbe339ce2c"
+    },
     "errors.codes.admin_required": {
       "source": "3bf5ba52bc2c27d3",
       "output": "68f100d25ab32b20"
@@ -147095,6 +147811,34 @@
     "features.mcp-ueber-http.where": {
       "source": "01c050d3f2afc80c",
       "output": "8ce930d7af9009b7"
+    },
+    "features.meine-daten-exportieren.details.p1": {
+      "source": "91ec6a2ac16f0be8",
+      "output": "14e35b44a509d8f9"
+    },
+    "features.meine-daten-exportieren.details.p2": {
+      "source": "bd19f31ee2511c3e",
+      "output": "58d90696243d347c"
+    },
+    "features.meine-daten-exportieren.details.p3": {
+      "source": "dba54980bb535075",
+      "output": "351615d9ae9c45a6"
+    },
+    "features.meine-daten-exportieren.details.p4": {
+      "source": "c4ae6e09bb546920",
+      "output": "4ddce4930317b95c"
+    },
+    "features.meine-daten-exportieren.summary": {
+      "source": "a59598067b825230",
+      "output": "ea97244195707b8f"
+    },
+    "features.meine-daten-exportieren.title": {
+      "source": "7e670e57b346117f",
+      "output": "4917af90db97dc03"
+    },
+    "features.meine-daten-exportieren.where": {
+      "source": "8f8a748dd3fc03d5",
+      "output": "c0434c17c3838a86"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p1": {
       "source": "05048277591f1f90",
@@ -152836,6 +153580,14 @@
       "source": "3b9577b6907e666f",
       "output": "2a1861170eb7fb79"
     },
+    "settings.dialog.sections.data.intro": {
+      "source": "8c961576c7824788",
+      "output": "43a99d28fd7ddfbe"
+    },
+    "settings.dialog.sections.data.label": {
+      "source": "f7ee7fe0b813fa13",
+      "output": "77d77414e09df5c6"
+    },
     "settings.dialog.sections.editor.intro": {
       "source": "68f9f3c8b57dd4b3",
       "output": "5d90fa51452756bf"
@@ -157836,6 +158588,14 @@
       "source": "ded66915cd8e5720",
       "output": "aadaa0e2c459f6ca"
     },
+    "shell.paletteCommands.settingsSections.data.keywords": {
+      "source": "9fc4384c1aeedc8d",
+      "output": "5121c130809c9bef"
+    },
+    "shell.paletteCommands.settingsSections.data.label": {
+      "source": "02b41230cce1e631",
+      "output": "a3434429b85127a0"
+    },
     "shell.paletteCommands.settingsSections.editor.keywords": {
       "source": "ed0ffafbcf30ec3d",
       "output": "6933c42b98ead5d4"
@@ -161613,6 +162373,98 @@
     "account.connectedApps.title": {
       "source": "ab025716500495a7",
       "output": "3d9bb65b8b3adeb1"
+    },
+    "account.dataExport.contains": {
+      "source": "d0888b6b6152100d",
+      "output": "909386c556e78d40"
+    },
+    "account.dataExport.download": {
+      "source": "b3025b16bfa6b124",
+      "output": "7d189330dadca33e"
+    },
+    "account.dataExport.emptyDescription": {
+      "source": "05fa3afc8563743d",
+      "output": "cfe44f28871b9062"
+    },
+    "account.dataExport.emptyTitle": {
+      "source": "86da62bcd2107d47",
+      "output": "d52b20a96b38b652"
+    },
+    "account.dataExport.errors.other": {
+      "source": "a2887bfb330b9158",
+      "output": "23dde2b5602e8685"
+    },
+    "account.dataExport.errors.too_large": {
+      "source": "23d25d0a48813b67",
+      "output": "5fad2b1cdeaffc2a"
+    },
+    "account.dataExport.excludes": {
+      "source": "bbcc1c367d1dfcf3",
+      "output": "01df54d0662a3d86"
+    },
+    "account.dataExport.listTitle": {
+      "source": "1b18e0935d91a7cc",
+      "output": "357b989dcf9a2370"
+    },
+    "account.dataExport.loading": {
+      "source": "5248d5dafa9e1049",
+      "output": "d695fb4c98d7382a"
+    },
+    "account.dataExport.readyDetail": {
+      "source": "cc836930df5df3c3",
+      "output": "806a506b9730c44e"
+    },
+    "account.dataExport.remaining": {
+      "source": "ad87028396e52463",
+      "output": "edbbde16ebed5a4b"
+    },
+    "account.dataExport.requestedAt": {
+      "source": "16658326ea6c4c6d",
+      "output": "d0e567024e498611"
+    },
+    "account.dataExport.runningHint": {
+      "source": "4cd4b8e043a79c35",
+      "output": "2213a618c5cca190"
+    },
+    "account.dataExport.start": {
+      "source": "02b41230cce1e631",
+      "output": "fa7eac2e335e88c1"
+    },
+    "account.dataExport.status.expired": {
+      "source": "8e93f2e8507d3d5c",
+      "output": "3277318e6a54408c"
+    },
+    "account.dataExport.status.failed": {
+      "source": "1c47a9734b27dcd7",
+      "output": "68fdfa0d4adda063"
+    },
+    "account.dataExport.status.pending": {
+      "source": "cff72948cf4c0b88",
+      "output": "d99975db71c20134"
+    },
+    "account.dataExport.status.ready": {
+      "source": "25d52d7e86650364",
+      "output": "3d9d03d320f0465a"
+    },
+    "account.dataExport.status.running": {
+      "source": "f85fd2bc5619c724",
+      "output": "4c870f05321b855c"
+    },
+    "account.dataExport.statusDetail.expired": {
+      "source": "4ec50414d89ea3c9",
+      "output": "f520ac5d90a620af"
+    },
+    "account.dataExport.statusDetail.pending": {
+      "source": "380f1758521d2fe2",
+      "output": "6a054d4be9c2549a"
+    },
+    "account.dataExport.statusDetail.running": {
+      "source": "a2a09cf996256c91",
+      "output": "6fadcea14b40be14"
+    },
+    "account.dataExport.title": {
+      "source": "02b41230cce1e631",
+      "output": "fa7eac2e335e88c1"
     },
     "account.emailPreferences.emptyDescription": {
       "source": "d48cc7b22e42c0b9",
@@ -174338,6 +175190,22 @@
       "source": "573251c34e0c574d",
       "output": "d83cddc843680cce"
     },
+    "errors.codes.account_export_confined": {
+      "source": "3ce1219ada4345c8",
+      "output": "c5efef07ef800e9e"
+    },
+    "errors.codes.account_export_expired": {
+      "source": "1fa1f9e024d2e80c",
+      "output": "663c4eb419cb1260"
+    },
+    "errors.codes.account_export_limit": {
+      "source": "724e1f3bed221378",
+      "output": "d2a88a1cbbb8b9f6"
+    },
+    "errors.codes.account_export_not_ready": {
+      "source": "f2e183c8465cc2f8",
+      "output": "a1da72c2e91fb288"
+    },
     "errors.codes.admin_required": {
       "source": "3bf5ba52bc2c27d3",
       "output": "21d34d9ea831cd70"
@@ -179365,6 +180233,34 @@
     "features.mcp-ueber-http.where": {
       "source": "01c050d3f2afc80c",
       "output": "e38267947f381582"
+    },
+    "features.meine-daten-exportieren.details.p1": {
+      "source": "91ec6a2ac16f0be8",
+      "output": "faa1c285a7226b48"
+    },
+    "features.meine-daten-exportieren.details.p2": {
+      "source": "bd19f31ee2511c3e",
+      "output": "8d8cfc0332fb420f"
+    },
+    "features.meine-daten-exportieren.details.p3": {
+      "source": "dba54980bb535075",
+      "output": "ea77c607d3fc095a"
+    },
+    "features.meine-daten-exportieren.details.p4": {
+      "source": "c4ae6e09bb546920",
+      "output": "ba39f89a2f4c3c7c"
+    },
+    "features.meine-daten-exportieren.summary": {
+      "source": "a59598067b825230",
+      "output": "571223d94e53ab6e"
+    },
+    "features.meine-daten-exportieren.title": {
+      "source": "7e670e57b346117f",
+      "output": "3894eabbd8efba2c"
+    },
+    "features.meine-daten-exportieren.where": {
+      "source": "8f8a748dd3fc03d5",
+      "output": "b7c7593665e3efa5"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p1": {
       "source": "05048277591f1f90",
@@ -185106,6 +186002,14 @@
       "source": "3b9577b6907e666f",
       "output": "f8eb1246ad7c5f7a"
     },
+    "settings.dialog.sections.data.intro": {
+      "source": "8c961576c7824788",
+      "output": "6ecf524e6095e014"
+    },
+    "settings.dialog.sections.data.label": {
+      "source": "f7ee7fe0b813fa13",
+      "output": "463cf0be9aef58ae"
+    },
     "settings.dialog.sections.editor.intro": {
       "source": "68f9f3c8b57dd4b3",
       "output": "08596096c4ad4942"
@@ -190106,6 +191010,14 @@
       "source": "ded66915cd8e5720",
       "output": "7c9ec315ee5c45ea"
     },
+    "shell.paletteCommands.settingsSections.data.keywords": {
+      "source": "9fc4384c1aeedc8d",
+      "output": "eb519ad01052e0a3"
+    },
+    "shell.paletteCommands.settingsSections.data.label": {
+      "source": "02b41230cce1e631",
+      "output": "fa7eac2e335e88c1"
+    },
     "shell.paletteCommands.settingsSections.editor.keywords": {
       "source": "ed0ffafbcf30ec3d",
       "output": "0f9cbb0e92d1c51d"
@@ -193883,6 +194795,98 @@
     "account.connectedApps.title": {
       "source": "ab025716500495a7",
       "output": "6e702a606537b293"
+    },
+    "account.dataExport.contains": {
+      "source": "d0888b6b6152100d",
+      "output": "d3555105ad8d71e3"
+    },
+    "account.dataExport.download": {
+      "source": "b3025b16bfa6b124",
+      "output": "b45ae836a031074e"
+    },
+    "account.dataExport.emptyDescription": {
+      "source": "05fa3afc8563743d",
+      "output": "94cc4fd0a903a0c3"
+    },
+    "account.dataExport.emptyTitle": {
+      "source": "86da62bcd2107d47",
+      "output": "de49b6bedde65c59"
+    },
+    "account.dataExport.errors.other": {
+      "source": "a2887bfb330b9158",
+      "output": "7944077dbd46468e"
+    },
+    "account.dataExport.errors.too_large": {
+      "source": "23d25d0a48813b67",
+      "output": "18114fe30a2f89fe"
+    },
+    "account.dataExport.excludes": {
+      "source": "bbcc1c367d1dfcf3",
+      "output": "7321a0c63380ca8f"
+    },
+    "account.dataExport.listTitle": {
+      "source": "1b18e0935d91a7cc",
+      "output": "b4aec2136a84c2c9"
+    },
+    "account.dataExport.loading": {
+      "source": "5248d5dafa9e1049",
+      "output": "c19e8453a5684eab"
+    },
+    "account.dataExport.readyDetail": {
+      "source": "cc836930df5df3c3",
+      "output": "72bb1091c965eb8e"
+    },
+    "account.dataExport.remaining": {
+      "source": "ad87028396e52463",
+      "output": "b031598cc3abe427"
+    },
+    "account.dataExport.requestedAt": {
+      "source": "16658326ea6c4c6d",
+      "output": "d57ed2b5f85ab3bb"
+    },
+    "account.dataExport.runningHint": {
+      "source": "4cd4b8e043a79c35",
+      "output": "c42da4a55823e63a"
+    },
+    "account.dataExport.start": {
+      "source": "02b41230cce1e631",
+      "output": "ef46b6800c44d1a5"
+    },
+    "account.dataExport.status.expired": {
+      "source": "8e93f2e8507d3d5c",
+      "output": "5f282d5ca7a91a1b"
+    },
+    "account.dataExport.status.failed": {
+      "source": "1c47a9734b27dcd7",
+      "output": "253acf999f5d9871"
+    },
+    "account.dataExport.status.pending": {
+      "source": "cff72948cf4c0b88",
+      "output": "56564f145e9b2d74"
+    },
+    "account.dataExport.status.ready": {
+      "source": "25d52d7e86650364",
+      "output": "039eb59231cce07c"
+    },
+    "account.dataExport.status.running": {
+      "source": "f85fd2bc5619c724",
+      "output": "d6f779583776b1e7"
+    },
+    "account.dataExport.statusDetail.expired": {
+      "source": "4ec50414d89ea3c9",
+      "output": "1a741f8ef04016a0"
+    },
+    "account.dataExport.statusDetail.pending": {
+      "source": "380f1758521d2fe2",
+      "output": "4911e3e81e8638c6"
+    },
+    "account.dataExport.statusDetail.running": {
+      "source": "a2a09cf996256c91",
+      "output": "fd83c4ad7999a8e0"
+    },
+    "account.dataExport.title": {
+      "source": "02b41230cce1e631",
+      "output": "ef46b6800c44d1a5"
     },
     "account.emailPreferences.emptyDescription": {
       "source": "d48cc7b22e42c0b9",
@@ -206608,6 +207612,22 @@
       "source": "573251c34e0c574d",
       "output": "4fcf64bd0ea75012"
     },
+    "errors.codes.account_export_confined": {
+      "source": "3ce1219ada4345c8",
+      "output": "2319e6769b922f6e"
+    },
+    "errors.codes.account_export_expired": {
+      "source": "1fa1f9e024d2e80c",
+      "output": "bc493e0437851e9f"
+    },
+    "errors.codes.account_export_limit": {
+      "source": "724e1f3bed221378",
+      "output": "a1de711e051c86f7"
+    },
+    "errors.codes.account_export_not_ready": {
+      "source": "f2e183c8465cc2f8",
+      "output": "7ad73581d76cf38b"
+    },
     "errors.codes.admin_required": {
       "source": "3bf5ba52bc2c27d3",
       "output": "af3d66bed697911b"
@@ -211635,6 +212655,34 @@
     "features.mcp-ueber-http.where": {
       "source": "01c050d3f2afc80c",
       "output": "3908f4cb053d6217"
+    },
+    "features.meine-daten-exportieren.details.p1": {
+      "source": "91ec6a2ac16f0be8",
+      "output": "878cd4bffab37a43"
+    },
+    "features.meine-daten-exportieren.details.p2": {
+      "source": "bd19f31ee2511c3e",
+      "output": "12724c370f6f4f54"
+    },
+    "features.meine-daten-exportieren.details.p3": {
+      "source": "dba54980bb535075",
+      "output": "d7bb8495ceb7f003"
+    },
+    "features.meine-daten-exportieren.details.p4": {
+      "source": "c4ae6e09bb546920",
+      "output": "0171738aff6b195a"
+    },
+    "features.meine-daten-exportieren.summary": {
+      "source": "a59598067b825230",
+      "output": "ba17f3a28bb50e4c"
+    },
+    "features.meine-daten-exportieren.title": {
+      "source": "7e670e57b346117f",
+      "output": "c297a924702dec25"
+    },
+    "features.meine-daten-exportieren.where": {
+      "source": "8f8a748dd3fc03d5",
+      "output": "91232d38879a7371"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p1": {
       "source": "05048277591f1f90",
@@ -217376,6 +218424,14 @@
       "source": "3b9577b6907e666f",
       "output": "21f857046944314b"
     },
+    "settings.dialog.sections.data.intro": {
+      "source": "8c961576c7824788",
+      "output": "2fe62b1798b405e4"
+    },
+    "settings.dialog.sections.data.label": {
+      "source": "f7ee7fe0b813fa13",
+      "output": "b97c067a888b463f"
+    },
     "settings.dialog.sections.editor.intro": {
       "source": "68f9f3c8b57dd4b3",
       "output": "57c4e472e6ab4ba2"
@@ -222375,6 +223431,14 @@
     "shell.paletteCommands.settingsSections.connections.label": {
       "source": "ded66915cd8e5720",
       "output": "8f06c78ab582ee5a"
+    },
+    "shell.paletteCommands.settingsSections.data.keywords": {
+      "source": "9fc4384c1aeedc8d",
+      "output": "f884a67007c5680c"
+    },
+    "shell.paletteCommands.settingsSections.data.label": {
+      "source": "02b41230cce1e631",
+      "output": "ef46b6800c44d1a5"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
       "source": "ed0ffafbcf30ec3d",

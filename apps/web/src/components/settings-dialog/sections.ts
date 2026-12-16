@@ -48,6 +48,8 @@ export const SETTINGS_SECTIONS = [
   // One's own CalDAV calendars (issue #379): a login is a person's, not a workspace's.
   { id: 'calendars', area: 'account', audience: 'everyone' },
   { id: 'connections', area: 'account', audience: 'everyone' },
+  // What the deployment keeps about the account, and the export of it (issue #150).
+  { id: 'data', area: 'account', audience: 'everyone' },
   // The bars the workspace settings' tabs had, and the API has behind them:
   // the member list and the invitations take an administrator, the foreign
   // MCP servers the owner (ADR-086); the rest is readable by every member.

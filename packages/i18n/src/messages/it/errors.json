@@ -174,7 +174,11 @@
     "large_upload_invalid": "Questo indirizzo di caricamento non è più valido. Il caricamento è completato, annullato o scaduto. Riavvialo.",
     "large_upload_incomplete": "Mancano ancora delle parti del file. Caricale e poi completa il caricamento.",
     "large_upload_ended": "Questo caricamento è già terminato.",
-    "storage_limit_reached": "Lo spazio di archiviazione di quest’area di lavoro è pieno: con questo file supererebbe il limite. Elimina i file che non ti servono più (occupano spazio anche se sono nel cestino) oppure chiedi all’amministrazione di aumentare il limite."
+    "storage_limit_reached": "Lo spazio di archiviazione di quest’area di lavoro è pieno: con questo file supererebbe il limite. Elimina i file che non ti servono più (occupano spazio anche se sono nel cestino) oppure chiedi all’amministrazione di aumentare il limite.",
+    "account_export_limit": "Oggi hai già richiesto diverse esportazioni dei tuoi dati. Scaricane una di quelle pronte o riprova domani.",
+    "account_export_not_ready": "Questa esportazione non è ancora pronta o non è andata a buon fine. Non c’è ancora nulla da scaricare.",
+    "account_export_expired": "Questa esportazione è scaduta ed è stata eliminata. Richiedine semplicemente una nuova.",
+    "account_export_confined": "Questo accesso è limitato a singole pagine e quindi non può esportare i dati dell’intero account."
   },
   "boundary": {
     "pageTitle": "Impossibile caricare questa pagina",

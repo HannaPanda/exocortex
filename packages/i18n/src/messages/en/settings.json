@@ -38,6 +38,10 @@
         "label": "Connections",
         "intro": "This is where your agents connect to eXocortex: applications that sign in on your behalf, tokens for everything else, and ready-to-use setup commands. When eXocortex reaches out to you is configured under <link>Notifications</link>."
       },
+      "data": {
+        "label": "My data",
+        "intro": "Everything eXocortex has stored about your account, as a file you can take with you. The export contains only your own data, never anyone else’s."
+      },
       "workspace": {
         "label": "General",
         "intro": "Name and slug of this workspace, and whether agents store their memory here. Below are the areas that have their own pages."

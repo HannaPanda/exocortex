@@ -11,6 +11,17 @@
     },
     "where": "Settings, Language and time."
   },
+  "meine-daten-exportieren": {
+    "title": "Export your data",
+    "summary": "Under Settings → My data, you can download a ZIP file containing everything eXocortex has stored about your account: account data and settings, your comments and AI chats, the pages you created as Markdown, and a list of your uploads. Data belonging to others is not included.",
+    "details": {
+      "p1": "The export runs in the background. Depending on how many pages you have created, it takes a few seconds or several minutes; you can close the window in the meantime. Once finished, it remains available for download for one week and is deleted afterwards.",
+      "p2": "The file contains your account, your settings, your sessions, the names and history of your tokens and devices, your memberships and shares, your own comments, your AI chats with your messages and the replies, your AI runs with model, tokens, and costs, your calendar accounts, and your notification preferences. Everything is in JSON so that programs can read it too.",
+      "p3": "Passwords, tokens, keys, and push endpoints are not included, nor are comments and messages from other people, or content from workspaces you are no longer a member of. Other people appear at most with their identifier. Your uploaded files are included as a list with download URLs, not the files themselves.",
+      "p4": "Up to five exports per day. Agents start an export using exo_account_export_start and check if it is ready using exo_account_export_get or exo_account_export_list."
+    },
+    "where": "Settings, My data."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Times in 24-hour or 12-hour format",
     "summary": "eXocortex formats every time the way your language does: in German 14:30, in English 2:30 PM. Under Settings → Language and time, you can specify instead that times always appear in 24-hour or always in 12-hour format, regardless of the language.",

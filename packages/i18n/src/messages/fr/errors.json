@@ -174,7 +174,11 @@
     "large_upload_invalid": "Cette adresse de téléversement n’est plus valide. Le téléversement est terminé, annulé ou a expiré. Relance-le.",
     "large_upload_incomplete": "Il manque encore des parties du fichier. Téléverse-les, puis termine le téléversement.",
     "large_upload_ended": "Ce téléversement est déjà terminé.",
-    "storage_limit_reached": "Le stockage de cet espace de travail est plein : avec ce fichier, il dépasserait sa limite. Supprime des fichiers dont tu n’as plus besoin (ceux dans la corbeille comptent aussi) ou demande à l’administration de relever la limite."
+    "storage_limit_reached": "Le stockage de cet espace de travail est plein : avec ce fichier, il dépasserait sa limite. Supprime des fichiers dont tu n’as plus besoin (ceux dans la corbeille comptent aussi) ou demande à l’administration de relever la limite.",
+    "account_export_limit": "Tu as déjà demandé plusieurs exports de tes données aujourd’hui. Télécharge l’un de ceux qui sont prêts ou réessaie demain.",
+    "account_export_not_ready": "Cet export n’est pas encore prêt ou a échoué. Il n’y a rien à télécharger pour le moment.",
+    "account_export_expired": "Cet export a expiré et a été supprimé. Tu peux simplement en demander un nouveau.",
+    "account_export_confined": "Cet accès est limité à certaines pages et ne peut donc pas exporter les données de l’ensemble de ton compte."
   },
   "boundary": {
     "pageTitle": "Impossible de charger cette page",

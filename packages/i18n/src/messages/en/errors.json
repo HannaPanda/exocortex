@@ -174,7 +174,11 @@
     "large_upload_invalid": "This upload URL is no longer valid. The upload is finished, canceled, or expired. Please start it again.",
     "large_upload_incomplete": "Some parts of the file are still missing. Upload them and then complete the upload.",
     "large_upload_ended": "This upload has already ended.",
-    "storage_limit_reached": "This workspace’s storage is full: this file would put it over its limit. Delete files you no longer need (they still count while in the trash), or ask an admin to increase the limit."
+    "storage_limit_reached": "This workspace’s storage is full: this file would put it over its limit. Delete files you no longer need (they still count while in the trash), or ask an admin to increase the limit.",
+    "account_export_limit": "You have already requested multiple exports of your data today. Download one of the completed ones or try again tomorrow.",
+    "account_export_not_ready": "This export is not ready yet or has failed. There is nothing to download yet.",
+    "account_export_expired": "This export has expired and was deleted. Simply request a new one.",
+    "account_export_confined": "This access is restricted to individual pages and therefore cannot export the data of your entire account."
   },
   "boundary": {
     "pageTitle": "This page could not be loaded",

@@ -38,6 +38,10 @@
         "label": "Verbindungen",
         "intro": "Hier hängen deine Agenten an eXocortex: Anwendungen, die sich in deinem Namen anmelden, Token für alles andere, und die fertigen Befehle zum Einrichten. Wann eXocortex dich von sich aus erreicht, steht unter <link>Benachrichtigungen</link>."
       },
+      "data": {
+        "label": "Meine Daten",
+        "intro": "Was eXocortex über dein Konto gespeichert hat, als Datei zum Mitnehmen. Der Export enthält nur deine eigenen Daten, nie die anderer Menschen."
+      },
       "workspace": {
         "label": "Allgemein",
         "intro": "Name und Slug dieses Arbeitsbereichs und ob Agenten hier ihr Gedächtnis ablegen. Darunter die Bereiche, die eigene Seiten haben."

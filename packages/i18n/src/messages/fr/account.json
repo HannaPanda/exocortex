@@ -248,6 +248,37 @@
       "DAILY_DIGEST": "Groupé une fois par jour"
     }
   },
+  "dataExport": {
+    "title": "Exporter mes données",
+    "contains": "Tu recevras un fichier ZIP contenant tout ce qu’eXocortex a enregistré sur ton compte : données du compte et paramètres, tes sessions, le nom et l’historique de tes jetons et appareils, tes adhésions et partages, tes propres commentaires, tes chats IA, tes exécutions IA avec modèle, tokens et coûts, tes comptes de calendrier, une liste de tes téléversements et les pages que tu as créées, au format Markdown.",
+    "excludes": "Sont exclus : les mots de passe, jetons, clés et adresses push, les commentaires et messages d’autres personnes ainsi que les contenus des espaces de travail dont tu n’es plus membre. Tes fichiers eux-mêmes y figurent sous forme de liste avec leur adresse de téléchargement.",
+    "start": "Exporter mes données",
+    "runningHint": "L’exportation s’exécute en arrière-plan. Tu peux fermer cette fenêtre.",
+    "remaining": "{count, plural, =0 {Aucune autre exportation n’est possible aujourd’hui.} one {Il reste # exportation possible aujourd’hui.} many {Il reste # exportations possibles aujourd’hui.} other {Il reste # exportations possibles aujourd’hui.}}",
+    "listTitle": "Tes exportations",
+    "loading": "Chargement des exportations…",
+    "emptyTitle": "Pas encore d’exportation",
+    "emptyDescription": "Dès que tu demandes une exportation, elle apparaît ici et peut être téléchargée pendant une semaine.",
+    "requestedAt": "Demandée le {date}",
+    "readyDetail": "{size}, téléchargeable jusqu’au {until}",
+    "download": "Télécharger",
+    "status": {
+      "pending": "En attente",
+      "running": "En cours",
+      "ready": "Prête",
+      "failed": "Échouée",
+      "expired": "Expirée"
+    },
+    "statusDetail": {
+      "pending": "En attente de traitement.",
+      "running": "Tes données sont en cours de compilation.",
+      "expired": "Le fichier a été supprimé après une semaine. Demande une nouvelle exportation si besoin."
+    },
+    "errors": {
+      "too_large": "L’exportation aurait été trop volumineuse pour un seul fichier. Contacte l’administration.",
+      "other": "L’exportation a échoué. Réessaie encore une fois."
+    }
+  },
   "calendars": {
     "title": "Calendriers connectés",
     "loading": "Chargement des calendriers",

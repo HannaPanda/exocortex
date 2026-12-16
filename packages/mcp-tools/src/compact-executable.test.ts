@@ -37,6 +37,9 @@ const executable = COMPACT_ENDPOINT_EXECUTABLE.map((name) => {
  * authority; read the criteria before you do.
  */
 const PINNED = [
+  'exo_account_export_get',
+  'exo_account_export_list',
+  'exo_account_export_start',
   'exo_agent_message_read',
   'exo_agent_message_send',
   'exo_agent_messages',

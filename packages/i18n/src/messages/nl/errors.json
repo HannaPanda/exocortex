@@ -174,7 +174,11 @@
     "large_upload_invalid": "Dit uploadadres is niet meer geldig. De upload is voltooid, geannuleerd of verlopen. Start hem opnieuw.",
     "large_upload_incomplete": "Er ontbreken nog delen van het bestand. Upload deze en voltooi de upload daarna.",
     "large_upload_ended": "Deze upload is al beëindigd.",
-    "storage_limit_reached": "De opslagruimte van deze werkruimte is vol: met dit bestand zou de limiet worden overschreden. Verwijder bestanden die je niet meer nodig hebt (ze tellen ook in de prullenbak nog mee), of vraag de beheerder om de limiet te verhogen."
+    "storage_limit_reached": "De opslagruimte van deze werkruimte is vol: met dit bestand zou de limiet worden overschreden. Verwijder bestanden die je niet meer nodig hebt (ze tellen ook in de prullenbak nog mee), of vraag de beheerder om de limiet te verhogen.",
+    "account_export_limit": "Je hebt vandaag al meerdere keren je gegevens geëxporteerd. Download een van de voltooide exports of probeer het morgen opnieuw.",
+    "account_export_not_ready": "Deze export is nog niet klaar of is mislukt. Er valt nog niets te downloaden.",
+    "account_export_expired": "Deze export is verlopen en verwijderd. Vraag gerust een nieuwe aan.",
+    "account_export_confined": "Deze toegang is beperkt tot afzonderlijke pagina’s en mag daarom niet de gegevens van je hele account exporteren."
   },
   "boundary": {
     "pageTitle": "Deze pagina kon niet worden geladen",

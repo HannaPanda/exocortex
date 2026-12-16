@@ -248,6 +248,37 @@
       "DAILY_DIGEST": "Daily digest"
     }
   },
+  "dataExport": {
+    "title": "Export my data",
+    "contains": "You will receive a ZIP file containing everything eXocortex has stored about your account: account details and settings, your sessions, name and history of your tokens and devices, memberships and shares, your own comments, your AI chats, your AI runs with model, tokens, and costs, your calendar accounts, a list of your uploads, and the pages you created, as Markdown.",
+    "excludes": "Not included are passwords, tokens, keys, and push endpoints, comments and messages from other people, and content from workspaces you are no longer a member of. Your files themselves are listed with their download URLs.",
+    "start": "Export my data",
+    "runningHint": "The export is running in the background. You can close this window.",
+    "remaining": "{count, plural, =0 {No further exports are possible for today.} one {# export is still possible today.} other {# exports are still possible today.}}",
+    "listTitle": "Your exports",
+    "loading": "Loading exports …",
+    "emptyTitle": "No exports yet",
+    "emptyDescription": "As soon as you request an export, it will appear here and can be downloaded for one week.",
+    "requestedAt": "Requested on {date}",
+    "readyDetail": "{size}, available for download until {until}",
+    "download": "Download",
+    "status": {
+      "pending": "Waiting",
+      "running": "Running",
+      "ready": "Ready",
+      "failed": "Failed",
+      "expired": "Expired"
+    },
+    "statusDetail": {
+      "pending": "Waiting in queue.",
+      "running": "Your data is currently being assembled.",
+      "expired": "The file was deleted after one week. Request a new export if needed."
+    },
+    "errors": {
+      "too_large": "The export would have been too large for a single file. Please contact administration.",
+      "other": "The export failed. Please try again."
+    }
+  },
   "calendars": {
     "title": "Connected calendars",
     "loading": "Loading calendars",

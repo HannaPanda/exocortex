@@ -248,6 +248,37 @@
       "DAILY_DIGEST": "Eenmaal per dag gebundeld"
     }
   },
+  "dataExport": {
+    "title": "Mijn gegevens exporteren",
+    "contains": "Je krijgt een zipbestand met alles wat eXocortex over je account heeft opgeslagen: accountgegevens en instellingen, je sessies, naam en geschiedenis van je tokens en apparaten, lidmaatschappen en delingen, je eigen reacties, je AI-chats, je AI-runs met model, tokens en kosten, je agenda-accounts, een lijst van je uploads en de pagina’s die je hebt aangemaakt, als Markdown.",
+    "excludes": "Niet inbegrepen zijn wachtwoorden, tokens, sleutels en push-adressen, reacties en berichten van andere mensen en inhoud uit werkruimten waar je geen lid meer van bent. Je bestanden zelf staan erin als een lijst met downloadadressen.",
+    "start": "Mijn gegevens exporteren",
+    "runningHint": "De export draait op de achtergrond. Je kunt dit venster sluiten.",
+    "remaining": "{count, plural, =0 {Voor vandaag zijn er geen exports meer mogelijk.} one {Vandaag is er nog # export mogelijk.} other {Vandaag zijn er nog # exports mogelijk.}}",
+    "listTitle": "Je exports",
+    "loading": "Exports worden geladen …",
+    "emptyTitle": "Nog geen export",
+    "emptyDescription": "Zodra je een export aanvraagt, verschijnt deze hier en kan die een week lang worden gedownload.",
+    "requestedAt": "Aangevraagd op {date}",
+    "readyDetail": "{size}, te downloaden tot {until}",
+    "download": "Downloaden",
+    "status": {
+      "pending": "Wachtend",
+      "running": "Bezig",
+      "ready": "Gereed",
+      "failed": "Mislukt",
+      "expired": "Verlopen"
+    },
+    "statusDetail": {
+      "pending": "Wacht tot hij aan de beurt is.",
+      "running": "Je gegevens worden nu verzameld.",
+      "expired": "Het bestand is na een week verwijderd. Vraag indien nodig een nieuwe export aan."
+    },
+    "errors": {
+      "too_large": "De export zou te groot zijn geworden voor één bestand. Neem contact op met de beheerder.",
+      "other": "De export is mislukt. Probeer het alsjeblieft nog een keer."
+    }
+  },
   "calendars": {
     "title": "Verbonden agenda’s",
     "loading": "Agenda’s worden geladen",

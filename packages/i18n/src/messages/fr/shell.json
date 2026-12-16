@@ -524,6 +524,10 @@
         "label": "Ouvrir les connexions",
         "keywords": "connexion connecteur plugin intégration mcp jeton api clé claude chatgpt jeton d’accès oauth application déconnecter hermes codex configurer"
       },
+      "data": {
+        "label": "Exporter mes données",
+        "keywords": "mes données export exporter exportation données télécharger téléchargement zip json rgpd confidentialité information copie emporter compte personnel"
+      },
       "workspace": {
         "label": "Paramètres de l’espace de travail",
         "keywords": "espace de travail workspace paramètres renommer nom settings slug adresse"

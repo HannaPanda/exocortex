@@ -248,6 +248,37 @@
       "DAILY_DIGEST": "Resumo diário"
     }
   },
+  "dataExport": {
+    "title": "Exportar meus dados",
+    "contains": "Você receberá um arquivo ZIP com tudo o que o eXocortex tem salvo sobre a sua conta: dados da conta e configurações, suas sessões, nome e histórico dos seus tokens e dispositivos, membrosias e compartilhamentos, seus próprios comentários, seus chats de IA, suas execuções de IA com modelo, tokens e custos, suas contas de calendário, uma lista dos seus uploads e as páginas que você criou, em Markdown.",
+    "excludes": "Não estão incluídos senhas, tokens, chaves e endereços de push, comentários e mensagens de outras pessoas e conteúdos de espaços de trabalho dos quais você não é mais membro. Seus arquivos em si aparecem como uma lista com link para download.",
+    "start": "Exportar meus dados",
+    "runningHint": "A exportação está sendo executada em segundo plano. Você pode fechar esta janela.",
+    "remaining": "{count, plural, =0 {Não é possível fazer mais exportações hoje.} one {Ainda é possível fazer # exportação hoje.} many {Ainda é possível fazer # exportações hoje.} other {Ainda é possível fazer # exportações hoje.}}",
+    "listTitle": "Suas exportações",
+    "loading": "Carregando exportações…",
+    "emptyTitle": "Nenhuma exportação ainda",
+    "emptyDescription": "Assim que você solicitar uma exportação, ela aparecerá aqui e poderá ser baixada durante uma semana.",
+    "requestedAt": "Solicitado em {date}",
+    "readyDetail": "{size}, disponível para download até {until}",
+    "download": "Baixar",
+    "status": {
+      "pending": "Na fila",
+      "running": "Em andamento",
+      "ready": "Pronto",
+      "failed": "Falhou",
+      "expired": "Expirado"
+    },
+    "statusDetail": {
+      "pending": "Aguardando a sua vez de ser processado.",
+      "running": "Seus dados estão sendo reunidos agora.",
+      "expired": "O arquivo foi excluído após uma semana. Solicite uma nova exportação se precisar."
+    },
+    "errors": {
+      "too_large": "A exportação teria ficado grande demais para um único arquivo. Entre em contato com a administração.",
+      "other": "A exportação falhou. Tente novamente."
+    }
+  },
   "calendars": {
     "title": "Agendas conectadas",
     "loading": "Carregando agendas",

@@ -524,6 +524,10 @@
         "label": "Otwórz połączenia",
         "keywords": "połączenie konektor wtyczka integracja mcp token api klucz claude chatgpt token dostępu oauth aplikacja rozłącz hermes codex skonfiguruj"
       },
+      "data": {
+        "label": "Eksportuj moje dane",
+        "keywords": "moje dane eksport eksportuj eksportowanie danych pobierz pobieranie download zip json rodo ochrona danych wgląd kopia zabierz konto dane osobowe"
+      },
       "workspace": {
         "label": "Ustawienia obszaru roboczego",
         "keywords": "obszar roboczy workspace ustawienia zmień nazwę nazwa settings slug adres"

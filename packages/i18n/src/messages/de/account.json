@@ -248,6 +248,37 @@
       "DAILY_DIGEST": "Einmal täglich gesammelt"
     }
   },
+  "dataExport": {
+    "title": "Meine Daten exportieren",
+    "contains": "Du bekommst eine ZIP-Datei mit allem, was eXocortex über dein Konto gespeichert hat: Kontodaten und Einstellungen, deine Sitzungen, Name und Verlauf deiner Token und Geräte, Mitgliedschaften und Freigaben, deine eigenen Kommentare, deine KI-Chats, deine KI-Läufe mit Modell, Tokens und Kosten, deine Kalenderkonten, eine Liste deiner Uploads und die Seiten, die du angelegt hast, als Markdown.",
+    "excludes": "Nicht dabei sind Passwörter, Token, Schlüssel und Push-Adressen, Kommentare und Nachrichten anderer Menschen und Inhalte aus Arbeitsbereichen, in denen du nicht mehr Mitglied bist. Deine Dateien selbst stehen als Liste mit Download-Adresse drin.",
+    "start": "Meine Daten exportieren",
+    "runningHint": "Der Export läuft im Hintergrund. Du kannst dieses Fenster schließen.",
+    "remaining": "{count, plural, =0 {Für heute sind keine weiteren Exporte möglich.} one {Heute ist noch # Export möglich.} other {Heute sind noch # Exporte möglich.}}",
+    "listTitle": "Deine Exporte",
+    "loading": "Exporte werden geladen …",
+    "emptyTitle": "Noch kein Export",
+    "emptyDescription": "Sobald du einen Export anforderst, erscheint er hier und lässt sich eine Woche lang herunterladen.",
+    "requestedAt": "Angefordert am {date}",
+    "readyDetail": "{size}, herunterladbar bis {until}",
+    "download": "Herunterladen",
+    "status": {
+      "pending": "Wartet",
+      "running": "Läuft",
+      "ready": "Fertig",
+      "failed": "Fehlgeschlagen",
+      "expired": "Abgelaufen"
+    },
+    "statusDetail": {
+      "pending": "Wartet darauf, dass er an die Reihe kommt.",
+      "running": "Deine Daten werden gerade zusammengestellt.",
+      "expired": "Die Datei wurde nach einer Woche gelöscht. Fordere bei Bedarf einen neuen Export an."
+    },
+    "errors": {
+      "too_large": "Der Export wäre zu groß für eine Datei geworden. Bitte wende dich an die Administration.",
+      "other": "Der Export ist fehlgeschlagen. Versuch es bitte noch einmal."
+    }
+  },
   "calendars": {
     "title": "Verbundene Kalender",
     "loading": "Kalender werden geladen",

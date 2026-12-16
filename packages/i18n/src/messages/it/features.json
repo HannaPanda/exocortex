@@ -11,6 +11,17 @@
     },
     "where": "Impostazioni, Lingua e ora."
   },
+  "meine-daten-exportieren": {
+    "title": "I tuoi dati da portare via",
+    "summary": "In Impostazioni → I miei dati puoi scaricare un file ZIP con tutto ciò che eXocortex ha salvato sul tuo account: dati dell’account e impostazioni, i tuoi commenti e le chat con l’IA, le pagine che hai creato in formato Markdown e un elenco dei tuoi caricamenti. I dati altrui non sono inclusi.",
+    "details": {
+      "p1": "L’esportazione viene eseguita in background. A seconda di quante pagine hai creato, richiede da pochi secondi ad alcuni minuti; nel frattempo puoi chiudere la finestra. Al termine, il file rimane disponibile per il download per una settimana e poi viene eliminato.",
+      "p2": "Nel file si trovano il tuo account, le tue impostazioni, le tue sessioni, il nome e la cronologia dei tuoi token e dispositivi, le tue adesioni e condivisioni, i tuoi commenti, le tue chat con l’IA con i tuoi messaggi e le risposte, le tue esecuzioni IA con modello, token e costi, i tuoi account di calendario e le tue preferenze di notifica. Tutto in formato JSON, così può essere letto anche da un programma.",
+      "p3": "Non sono inclusi password, token, chiavi e indirizzi push, commenti e messaggi di altre persone e contenuti di aree di lavoro di cui non fai più parte. Le altre persone compaiono al massimo con il loro identificativo. I file che hai caricato sono presenti come elenco con gli indirizzi di download, non come file stessi.",
+      "p4": "Al massimo cinque esportazioni al giorno. Gli agenti avviano un’esportazione con exo_account_export_start e verificano se è pronta con exo_account_export_get o exo_account_export_list."
+    },
+    "where": "Impostazioni, I miei dati."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Orari a 24 o 12 ore",
     "summary": "eXocortex scrive gli orari secondo la tua lingua: in tedesco 14:30, in inglese 2:30 PM. In Impostazioni → Lingua e ora puoi invece stabilire che gli orari appaiano sempre nel formato a 24 ore o sempre a 12 ore, indipendentemente dalla lingua.",

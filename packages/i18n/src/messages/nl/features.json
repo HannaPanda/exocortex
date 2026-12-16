@@ -11,6 +11,17 @@
     },
     "where": "Instellingen, Taal en tijd."
   },
+  "meine-daten-exportieren": {
+    "title": "Je gegevens om mee te nemen",
+    "summary": "Onder Instellingen → Mijn gegevens download je een zip-bestand met alles wat eXocortex over je account heeft opgeslagen: accountgegevens en instellingen, je reacties en AI-chats, de pagina’s die je hebt aangemaakt als Markdown en een lijst met je uploads. Gegevens van anderen zitten er niet bij.",
+    "details": {
+      "p1": "De export draait op de achtergrond. Afhankelijk van hoeveel pagina’s je hebt aangemaakt, duurt het een paar seconden of enkele minuten; je kunt het venster ondertussen sluiten. Zodra hij klaar is, blijft hij een week lang beschikbaar om te downloaden en daarna wordt hij verwijderd.",
+      "p2": "In het bestand staan je account, je instellingen, je sessies, de naam en geschiedenis van je tokens en apparaten, je lidmaatschappen en delingen, je eigen reacties, je AI-chats met jouw berichten en de antwoorden, je AI-runs met model, tokens en kosten, je agenda-accounts en je notificatievoorkeuren. Alles als JSON, zodat een programma het ook kan lezen.",
+      "p3": "Niet inbegrepen zijn wachtwoorden, tokens, sleutels en push-adressen, reacties en berichten van andere mensen en inhoud uit werkruimtes waar je geen lid meer van bent. Andere personen worden hoogstens met hun ID vermeld. Je geüploade bestanden zijn opgenomen als een lijst met downloadadressen, niet de bestanden zelf.",
+      "p4": "Maximaal vijf exports per dag. Agents starten een export met exo_account_export_start en controleren met exo_account_export_get of exo_account_export_list of deze klaar is."
+    },
+    "where": "Instellingen, Mijn gegevens."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Tijden met 24 of 12 uur",
     "summary": "eXocortex schrijft elke tijd zoals jouw taal dat doet: in het Nederlands 14:30, in het Engels 2:30 PM. Onder Instellingen → Taal en tijd stel je in plaats daarvan in dat tijden altijd met 24 of altijd met 12 uur worden weergegeven, ongeacht de taal.",

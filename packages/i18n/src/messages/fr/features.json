@@ -11,6 +11,17 @@
     },
     "where": "Paramètres, Langue et heure."
   },
+  "meine-daten-exportieren": {
+    "title": "Tes données à emporter",
+    "summary": "Sous Paramètres → Mes données, tu télécharges un fichier ZIP contenant tout ce qu’eXocortex a enregistré sur ton compte : données de compte et paramètres, tes commentaires et chats IA, les pages que tu as créées au format Markdown, ainsi qu’une liste de tes téléversements. Les données de tiers n’y figurent pas.",
+    "details": {
+      "p1": "L’exportation s’exécute en arrière-plan. Selon le nombre de pages que tu as créées, elle prend quelques secondes ou quelques minutes ; tu peux fermer la fenêtre pendant ce temps. Une fois prête, elle reste disponible au téléchargement pendant une semaine avant d’être supprimée.",
+      "p2": "Le fichier contient ton compte, tes paramètres, tes sessions, le nom et l’historique de tes jetons et appareils, tes adhésions et partages, tes propres commentaires, tes chats IA avec tes messages et les réponses, tes exécutions d’IA avec le modèle, les jetons et les coûts, tes comptes de calendrier et tes préférences de notification. Le tout au format JSON, pour qu’un programme puisse aussi le lire.",
+      "p3": "Sont exclus : les mots de passe, jetons, clés et adresses push, les commentaires et messages d’autres personnes, ainsi que les contenus des espaces de travail dont tu n’es plus membre. Les autres personnes n’apparaissent tout au plus qu’avec leur identifiant. Tes fichiers téléversés figurent sous forme de liste avec leur adresse de téléchargement, et non les fichiers eux-mêmes.",
+      "p4": "Au maximum cinq exportations par jour. Les agents lancent une exportation avec exo_account_export_start et vérifient si elle est terminée avec exo_account_export_get ou exo_account_export_list."
+    },
+    "where": "Paramètres, Mes données."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Heure au format 24 h ou 12 h",
     "summary": "eXocortex affiche chaque heure selon les conventions de ta langue : 14:30 en français, 2:30 PM en anglais. Sous Paramètres → Langue et heure, tu peux choisir à la place d’afficher toujours les heures au format 24 h ou 12 h, quelle que soit la langue.",

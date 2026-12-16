@@ -248,6 +248,37 @@
       "DAILY_DIGEST": "Raggruppate una volta al giorno"
     }
   },
+  "dataExport": {
+    "title": "Esporta i miei dati",
+    "contains": "Riceverai un file ZIP con tutto ciò che eXocortex ha salvato sul tuo account: dati dell’account e impostazioni, le tue sessioni, nome e cronologia dei tuoi token e dispositivi, appartenenze e condivisioni, i tuoi commenti, le tue chat con l’IA, le tue esecuzioni IA con modello, token e costi, i tuoi account di calendario, un elenco dei tuoi caricamenti e le pagine che hai creato, in formato Markdown.",
+    "excludes": "Non sono inclusi password, token, chiavi e indirizzi push, commenti e messaggi di altre persone e contenuti provenienti da aree di lavoro di cui non fai più parte. I tuoi file sono inclusi sotto forma di elenco con indirizzo di download.",
+    "start": "Esporta i miei dati",
+    "runningHint": "L’esportazione è in corso in background. Puoi chiudere questa finestra.",
+    "remaining": "{count, plural, =0 {Per oggi non sono possibili altre esportazioni.} one {Oggi è ancora possibile # esportazione.} many {Oggi sono ancora possibili # esportazioni.} other {Oggi sono ancora possibili # esportazioni.}}",
+    "listTitle": "Le tue esportazioni",
+    "loading": "Caricamento delle esportazioni in corso…",
+    "emptyTitle": "Nessuna esportazione",
+    "emptyDescription": "Non appena richiedi un’esportazione, apparirà qui e potrà essere scaricata per una settimana.",
+    "requestedAt": "Richiesta il {date}",
+    "readyDetail": "{size}, scaricabile fino al {until}",
+    "download": "Scarica",
+    "status": {
+      "pending": "In attesa",
+      "running": "In corso",
+      "ready": "Pronta",
+      "failed": "Non riuscita",
+      "expired": "Scaduta"
+    },
+    "statusDetail": {
+      "pending": "In attesa del proprio turno.",
+      "running": "I tuoi dati sono in fase di preparazione.",
+      "expired": "Il file è stato eliminato dopo una settimana. Se necessario, richiedi una nuova esportazione."
+    },
+    "errors": {
+      "too_large": "L’esportazione sarebbe stata troppo grande per un unico file. Contatta l’amministrazione.",
+      "other": "L’esportazione non è riuscita. Riprova più tardi."
+    }
+  },
   "calendars": {
     "title": "Calendari collegati",
     "loading": "Caricamento calendari in corso",

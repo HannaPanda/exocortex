@@ -11,6 +11,17 @@
     },
     "where": "Einstellungen, Sprache und Uhrzeit."
   },
+  "meine-daten-exportieren": {
+    "title": "Deine Daten zum Mitnehmen",
+    "summary": "Unter Einstellungen → Meine Daten lädst du eine ZIP-Datei mit allem herunter, was eXocortex über dein Konto gespeichert hat: Kontodaten und Einstellungen, deine Kommentare und KI-Chats, die Seiten, die du angelegt hast, als Markdown, und eine Liste deiner Uploads. Fremde Daten sind nicht dabei.",
+    "details": {
+      "p1": "Der Export läuft im Hintergrund. Je nachdem, wie viele Seiten du angelegt hast, dauert er ein paar Sekunden oder einige Minuten; du kannst das Fenster solange schließen. Ist er fertig, steht er eine Woche lang zum Herunterladen bereit und wird danach gelöscht.",
+      "p2": "In der Datei stehen dein Konto, deine Einstellungen, deine Sitzungen, Name und Verlauf deiner Token und Geräte, deine Mitgliedschaften und Freigaben, deine eigenen Kommentare, deine KI-Chats mit deinen Nachrichten und den Antworten, deine KI-Läufe mit Modell, Tokens und Kosten, deine Kalenderkonten und deine Benachrichtigungswünsche. Alles als JSON, damit es auch ein Programm lesen kann.",
+      "p3": "Nicht dabei sind Passwörter, Token, Schlüssel und Push-Adressen, Kommentare und Nachrichten anderer Menschen und Inhalte aus Arbeitsbereichen, in denen du nicht mehr Mitglied bist. Andere Menschen tauchen höchstens mit ihrer Kennung auf. Deine hochgeladenen Dateien stehen als Liste mit Download-Adresse drin, nicht die Dateien selbst.",
+      "p4": "Höchstens fünf Exporte am Tag. Agenten starten einen Export mit exo_account_export_start und sehen mit exo_account_export_get oder exo_account_export_list nach, ob er fertig ist."
+    },
+    "where": "Einstellungen, Meine Daten."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Uhrzeiten mit 24 oder 12 Stunden",
     "summary": "eXocortex schreibt jede Uhrzeit so, wie deine Sprache es tut: auf Deutsch 14:30, auf Englisch 2:30 PM. Unter Einstellungen → Sprache und Uhrzeit legst du stattdessen fest, dass Uhrzeiten immer mit 24 oder immer mit 12 Stunden erscheinen, egal in welcher Sprache.",

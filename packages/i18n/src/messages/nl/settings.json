@@ -38,6 +38,10 @@
         "label": "Verbindingen",
         "intro": "Hier zijn je agenten aan eXocortex gekoppeld: toepassingen die namens jou inloggen, tokens voor al het overige en kant-en-klare opdrachten voor de configuratie. Wanneer eXocortex uit zichzelf contact met je opneemt, vind je onder <link>Meldingen</link>."
       },
+      "data": {
+        "label": "Mijn gegevens",
+        "intro": "Wat eXocortex over je account heeft opgeslagen, als bestand om mee te nemen. De export bevat alleen je eigen gegevens, nooit die van anderen."
+      },
       "workspace": {
         "label": "Algemeen",
         "intro": "Naam en slug van deze werkruimte en of agenten hier hun geheugen opslaan. Daaronder de onderdelen die een eigen pagina hebben."

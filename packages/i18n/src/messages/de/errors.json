@@ -174,7 +174,11 @@
     "large_upload_invalid": "Diese Upload-Adresse gilt nicht mehr. Der Upload ist fertig, abgebrochen oder abgelaufen. Starte ihn neu.",
     "large_upload_incomplete": "Es fehlen noch Teile der Datei. Lade sie hoch und schließe den Upload dann ab.",
     "large_upload_ended": "Dieser Upload ist schon beendet.",
-    "storage_limit_reached": "Der Speicher dieses Arbeitsbereichs ist voll: mit dieser Datei läge er über seiner Grenze. Lösche Dateien, die du nicht mehr brauchst (auch im Papierkorb zählen sie noch), oder bitte die Administration, die Grenze anzuheben."
+    "storage_limit_reached": "Der Speicher dieses Arbeitsbereichs ist voll: mit dieser Datei läge er über seiner Grenze. Lösche Dateien, die du nicht mehr brauchst (auch im Papierkorb zählen sie noch), oder bitte die Administration, die Grenze anzuheben.",
+    "account_export_limit": "Du hast heute schon mehrere Exporte deiner Daten angefordert. Lade einen der fertigen herunter oder versuch es morgen wieder.",
+    "account_export_not_ready": "Dieser Export ist noch nicht fertig oder ist fehlgeschlagen. Es gibt noch nichts herunterzuladen.",
+    "account_export_expired": "Dieser Export ist abgelaufen und wurde gelöscht. Fordere einfach einen neuen an.",
+    "account_export_confined": "Dieser Zugang ist auf einzelne Seiten beschränkt und darf deshalb nicht die Daten deines ganzen Kontos exportieren."
   },
   "boundary": {
     "pageTitle": "Diese Seite konnte nicht geladen werden",

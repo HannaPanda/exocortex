@@ -114,6 +114,14 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     tools: ['exo_me_preferences', 'exo_me_preferences_set'],
   }),
   defineFeature({
+    id: 'meine-daten-exportieren',
+    area: 'hilfe',
+    since: '2026-12-16',
+    references: ['#150', 'ADR-128'],
+    ui: { path: '/arbeitsbereich?einstellungen=data' },
+    tools: ['exo_account_export_start', 'exo_account_export_get', 'exo_account_export_list'],
+  }),
+  defineFeature({
     id: 'uhrzeit-24-oder-12-stunden',
     area: 'hilfe',
     since: '2026-11-27',

@@ -11,6 +11,17 @@
     },
     "where": "Ustawienia, Język i godzina."
   },
+  "meine-daten-exportieren": {
+    "title": "Twoje dane do pobrania",
+    "summary": "W Ustawienia → Moje dane pobierzesz plik ZIP ze wszystkim, co eXocortex przechowuje o twoim koncie: dane konta i ustawienia, twoje komentarze i czaty AI, utworzone przez ciebie strony w formacie Markdown oraz listę przesłanych plików. Cudze dane nie są dołączane.",
+    "details": {
+      "p1": "Eksport działa w tle. W zależności od tego, ile stron zostało przez ciebie utworzonych, trwa to od kilku sekund do paru minut; w tym czasie możesz zamknąć okno. Gdy eksport będzie gotowy, pozostanie dostępny do pobrania przez tydzień, a potem zostanie usunięty.",
+      "p2": "Plik zawiera twoje konto, ustawienia, sesje, nazwy i historię tokenów oraz urządzeń, twoje członkostwa i udostępnienia, twoje własne komentarze, czaty AI wraz z twoimi wiadomościami i odpowiedziami, przebiegi AI z modelem, tokenami i kosztami, twoje konta kalendarza oraz preferencje powiadomień. Wszystko w formacie JSON, aby mógł to odczytać również program.",
+      "p3": "Nie są dołączane hasła, tokeny, klucze i adresy push, komentarze i wiadomości innych osób ani treści z obszarów roboczych, w których nie masz już członkostwa. Inne osoby pojawiają się co najwyżej ze swoim identyfikatorem. Przesłane przez ciebie pliki znajdują się na liście z adresami do pobrania, a nie jako same pliki.",
+      "p4": "Maksymalnie pięć eksportów dziennie. Agenci uruchamiają eksport za pomocą exo_account_export_start i sprawdzają, czy jest gotowy, używając exo_account_export_get lub exo_account_export_list."
+    },
+    "where": "Ustawienia, Moje dane."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Format godziny: 24- lub 12-godzinny",
     "summary": "eXocortex zapisuje każdą godzinę zgodnie z twoim językiem: po niemiecku 14:30, po angielsku 2:30 PM. W sekcji Ustawienia → Język i godzina możesz zamiast tego ustalić, aby godziny zawsze wyświetlały się w formacie 24- lub 12-godzinnym, niezależnie od języka.",

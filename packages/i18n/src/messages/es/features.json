@@ -11,6 +11,17 @@
     },
     "where": "Ajustes, Idioma y hora."
   },
+  "meine-daten-exportieren": {
+    "title": "Tus datos para llevar",
+    "summary": "En Ajustes → Mis datos descargas un archivo ZIP con todo lo que eXocortex tiene guardado sobre tu cuenta: datos de la cuenta y ajustes, tus comentarios y chats de IA, las páginas que has creado en formato Markdown y una lista de tus subidas. No se incluyen datos de otras personas.",
+    "details": {
+      "p1": "La exportación se ejecuta en segundo plano. Según cuántas páginas hayas creado, tardará unos segundos o unos minutos; mientras tanto, puedes cerrar la ventana. Cuando esté lista, permanecerá disponible para su descarga durante una semana y después se eliminará.",
+      "p2": "El archivo incluye tu cuenta, tus ajustes, tus sesiones, el nombre y el historial de tus tokens y dispositivos, tus membresías y usos compartidos, tus propios comentarios, tus chats de IA con tus mensajes y las respuestas, tus ejecuciones de IA con modelo, tokens y costes, tus cuentas de calendario y tus preferencias de notificación. Todo en formato JSON para que también lo pueda leer un programa.",
+      "p3": "No se incluyen contraseñas, tokens, claves ni direcciones push, ni tampoco comentarios o mensajes de otras personas ni contenidos de espacios de trabajo en los que ya no tengas membresía. Otras personas aparecen, como máximo, con su identificador. Los archivos que hayas subido figuran como una lista con direcciones de descarga, no los archivos en sí.",
+      "p4": "Como máximo cinco exportaciones al día. Los agentes inician una exportación con exo_account_export_start y comprueban si ha terminado con exo_account_export_get o exo_account_export_list."
+    },
+    "where": "Ajustes, Mis datos."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Horas en formato de 24 o 12 horas",
     "summary": "eXocortex muestra cada hora según las convenciones de tu idioma: en alemán 14:30, en inglés 2:30 PM. En Ajustes → Idioma y hora puedes definir en su lugar que las horas se muestren siempre en 24 o siempre en 12 horas, sin importar el idioma.",

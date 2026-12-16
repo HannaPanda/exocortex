@@ -38,6 +38,10 @@
         "label": "Conexões",
         "intro": "Aqui é onde seus agentes se conectam ao eXocortex: aplicativos que iniciam sessão em seu nome, tokens para todo o restante e os comandos prontos para a configuração. Quando o eXocortex entra em contato com você fica em <link>Notificações</link>."
       },
+      "data": {
+        "label": "Meus dados",
+        "intro": "O que o eXocortex tem salvo sobre a sua conta, em um arquivo para download. A exportação contém apenas os seus próprios dados, nunca os de outras pessoas."
+      },
       "workspace": {
         "label": "Geral",
         "intro": "Nome e slug deste espaço de trabalho e se os agentes armazenam a sua memória aqui. Abaixo estão as áreas que têm páginas próprias."

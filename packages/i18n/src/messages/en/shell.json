@@ -524,6 +524,10 @@
         "label": "Open connections",
         "keywords": "connection connector plugin integration mcp token api key claude chatgpt access token oauth app disconnect hermes codex set up"
       },
+      "data": {
+        "label": "Export my data",
+        "keywords": "my data export download zip json gdpr privacy disclosure data copy take away account personal"
+      },
       "workspace": {
         "label": "Workspace settings",
         "keywords": "workspace settings rename name slug address"

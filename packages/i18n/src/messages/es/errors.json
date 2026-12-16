@@ -174,7 +174,11 @@
     "large_upload_invalid": "Esta dirección de subida ya no es válida. La subida ha finalizado, se ha cancelado o ha caducado. Iníciala de nuevo.",
     "large_upload_incomplete": "Todavía faltan partes del archivo. Súbelas y luego completa la subida.",
     "large_upload_ended": "Esta subida ya ha finalizado.",
-    "storage_limit_reached": "El almacenamiento de este espacio de trabajo está lleno: con este archivo superaría su límite. Elimina archivos que ya no necesites (los de la papelera también cuentan) o pide a la administración que aumente el límite."
+    "storage_limit_reached": "El almacenamiento de este espacio de trabajo está lleno: con este archivo superaría su límite. Elimina archivos que ya no necesites (los de la papelera también cuentan) o pide a la administración que aumente el límite.",
+    "account_export_limit": "Ya has solicitado varias exportaciones de tus datos hoy. Descarga una de las que están listas o inténtalo de nuevo mañana.",
+    "account_export_not_ready": "Esta exportación aún no está lista o ha fallado. Todavía no hay nada que descargar.",
+    "account_export_expired": "Esta exportación ha caducado y se ha eliminado. Solo tienes que solicitar una nueva.",
+    "account_export_confined": "Este acceso está limitado a páginas individuales y, por tanto, no puede exportar los datos de toda tu cuenta."
   },
   "boundary": {
     "pageTitle": "No se ha podido cargar esta página",

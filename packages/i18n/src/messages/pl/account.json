@@ -248,6 +248,37 @@
       "DAILY_DIGEST": "Zbiorczo raz dziennie"
     }
   },
+  "dataExport": {
+    "title": "Eksportuj moje dane",
+    "contains": "Otrzymasz plik ZIP ze wszystkim, co eXocortex zapisał o twoim koncie: danymi konta i ustawieniami, twoimi sesjami, nazwami i historią twoich tokenów oraz urządzeń, członkostwami i udostępnieniami, twoimi własnymi komentarzami, twoimi czatami AI, twoimi uruchomieniami AI z modelem, tokenami i kosztami, twoimi kontami kalendarza, listą przesłanych przez ciebie plików oraz utworzonymi przez ciebie stronami w formacie Markdown.",
+    "excludes": "Zestawienie nie zawiera haseł, tokenów, kluczy ani adresów push, komentarzy i wiadomości innych osób ani treści z obszarów roboczych, których już nie jesteś członkiem. Same twoje pliki znajdują się na liście z adresami do pobrania.",
+    "start": "Eksportuj moje dane",
+    "runningHint": "Eksport działa w tle. Możesz zamknąć to okno.",
+    "remaining": "{count, plural, =0 {Dzisiaj nie można już wykonać kolejnych eksportów.} one {Dzisiaj dostępny jest jeszcze # eksport.} few {Dzisiaj dostępne są jeszcze # eksporty.} many {Dzisiaj jest jeszcze dostępnych # eksportów.} other {Dzisiaj jest jeszcze dostępnych # eksportu.}}",
+    "listTitle": "Twoje eksporty",
+    "loading": "Ładowanie eksportów…",
+    "emptyTitle": "Brak eksportów",
+    "emptyDescription": "Gdy tylko zlecisz eksport, pojawi się on tutaj i będzie można go pobrać przez tydzień.",
+    "requestedAt": "Zlecono: {date}",
+    "readyDetail": "{size}, do pobrania do {until}",
+    "download": "Pobierz",
+    "status": {
+      "pending": "Oczekuje",
+      "running": "W toku",
+      "ready": "Gotowe",
+      "failed": "Nie powiodło się",
+      "expired": "Wygasł"
+    },
+    "statusDetail": {
+      "pending": "Czeka na swoją kolej.",
+      "running": "Twoje dane są właśnie przygotowywane.",
+      "expired": "Plik został usunięty po tygodniu. W razie potrzeby zleć nowy eksport."
+    },
+    "errors": {
+      "too_large": "Eksport byłby za duży na jeden plik. Skontaktuj się z administracją.",
+      "other": "Eksport nie powiódł się. Spróbuj ponownie."
+    }
+  },
   "calendars": {
     "title": "Połączone kalendarze",
     "loading": "Wczytywanie kalendarzy",

@@ -174,7 +174,11 @@
     "large_upload_invalid": "Ten adres przesyłania nie jest już ważny. Przesyłanie zostało zakończone, anulowane lub wygasło. Rozpocznij je ponownie.",
     "large_upload_incomplete": "Brakuje jeszcze części pliku. Prześlij je, a następnie sfinalizuj przesyłanie.",
     "large_upload_ended": "To przesyłanie zostało już zakończone.",
-    "storage_limit_reached": "Miejsce w tym obszarze roboczym jest zapełnione: z tym plikiem limit zostałby przekroczony. Usuń pliki, których już nie potrzebujesz (te w koszu też się wliczają), lub poproś administrację o zwiększenie limitu."
+    "storage_limit_reached": "Miejsce w tym obszarze roboczym jest zapełnione: z tym plikiem limit zostałby przekroczony. Usuń pliki, których już nie potrzebujesz (te w koszu też się wliczają), lub poproś administrację o zwiększenie limitu.",
+    "account_export_limit": "Dzisiaj zlecono już kilka eksportów twoich danych. Pobierz jeden z gotowych lub spróbuj ponownie jutro.",
+    "account_export_not_ready": "Ten eksport nie jest jeszcze gotowy lub się nie powiódł. Nie ma jeszcze nic do pobrania.",
+    "account_export_expired": "Ten eksport wygasł i został usunięty. Po prostu zleć nowy.",
+    "account_export_confined": "Ten dostęp jest ograniczony do pojedynczych stron i dlatego nie pozwala na eksport danych całego konta."
   },
   "boundary": {
     "pageTitle": "Nie udało się załadować tej strony",

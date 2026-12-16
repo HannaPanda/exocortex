@@ -11,6 +11,17 @@
     },
     "where": "Configurações, Idioma e horário."
   },
+  "meine-daten-exportieren": {
+    "title": "Seus dados para levar",
+    "summary": "Em Configurações → Meus dados, você baixa um arquivo ZIP com tudo o que o eXocortex tem salvo sobre a sua conta: dados da conta e configurações, seus comentários e chats de IA, as páginas que você criou em Markdown e uma lista dos seus uploads. Dados de outras pessoas não estão incluídos.",
+    "details": {
+      "p1": "A exportação é executada em segundo plano. Dependendo de quantas páginas você criou, o processo leva alguns segundos ou alguns minutos; você pode fechar a janela nesse meio-tempo. Quando estiver pronto, o arquivo ficará disponível para download por uma semana e será excluído depois disso.",
+      "p2": "O arquivo contém sua conta, suas configurações, suas sessões, nome e histórico de seus tokens e dispositivos, suas participações e compartilhamentos, seus próprios comentários, seus chats de IA com suas mensagens e respostas, suas execuções de IA com modelo, tokens e custos, suas contas de calendário e suas preferências de notificação. Tudo em JSON, para que um programa também possa ler.",
+      "p3": "Não estão incluídos: senhas, tokens, chaves e endereços de push, comentários e mensagens de outras pessoas, e conteúdos de espaços de trabalho dos quais você não é mais membro. Outras pessoas aparecem no máximo com seu identificador. Seus arquivos enviados constam como uma lista com endereços de download, não os arquivos em si.",
+      "p4": "No máximo cinco exportações por dia. Agentes iniciam uma exportação com exo_account_export_start e verificam com exo_account_export_get ou exo_account_export_list se ela está pronta."
+    },
+    "where": "Configurações, Meus dados."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Horários em 24 ou 12 horas",
     "summary": "O eXocortex exibe cada horário conforme o seu idioma: em alemão 14:30, em inglês 2:30 PM. Em Configurações → Idioma e horário, você pode definir para que os horários sempre apareçam em 24 ou sempre em 12 horas, independentemente do idioma.",

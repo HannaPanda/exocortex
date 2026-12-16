@@ -38,6 +38,10 @@
         "label": "Connexions",
         "intro": "Ici sont reliés tes agents à eXocortex : les applications qui se connectent en ton nom, les jetons pour tout le reste et les commandes prêtes à l’emploi pour la configuration. Pour savoir quand eXocortex te contacte de lui-même, consulte les <link>Notifications</link>."
       },
+      "data": {
+        "label": "Mes données",
+        "intro": "Ce qu’eXocortex a enregistré sur ton compte, sous forme de fichier à emporter. L’exportation ne contient que tes propres données, jamais celles d’autres personnes."
+      },
       "workspace": {
         "label": "Général",
         "intro": "Le nom et le slug de cet espace de travail, et si les agents y stockent leur mémoire. En dessous, les sections qui possèdent leurs propres pages."
