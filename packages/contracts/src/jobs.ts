@@ -39,6 +39,7 @@ export const QUEUE_NAMES = {
   databaseAiFill: 'database-ai-fill',
   notionImport: 'notion-import',
   decisionShadow: 'decision-shadow',
+  accountExport: 'account-export',
 } as const;
 
 export const queueNameSchema = z.enum([
@@ -67,6 +68,7 @@ export const queueNameSchema = z.enum([
   QUEUE_NAMES.databaseAiFill,
   QUEUE_NAMES.notionImport,
   QUEUE_NAMES.decisionShadow,
+  QUEUE_NAMES.accountExport,
 ]);
 export type QueueName = z.infer<typeof queueNameSchema>;
 
@@ -410,6 +412,12 @@ export const maintenanceJobSchema = jobBase.extend({
      * all a record holds.
      */
     'prune-decision-records',
+    /**
+     * Deletes the archives of personal data exports once they expire, and
+     * closes an export whose worker never came back (issue #150, ADR-128).
+     * The row stays as a receipt without its file until it is a month old.
+     */
+    'prune-account-exports',
   ]),
   /** Optional scope; `null` means all workspaces. */
   workspaceId: idSchema.nullable().default(null),
@@ -935,6 +943,17 @@ export const decisionShadowJobSchema = jobBase.extend({
 });
 export type DecisionShadowJob = z.infer<typeof decisionShadowJobSchema>;
 
+/**
+ * One export of a person's own data (issue #150, ADR-128). Names the row and
+ * nothing else: who it is for and what it contains are read from the row and
+ * the database when it runs, so a delayed job never packs an older picture.
+ */
+export const accountExportJobSchema = jobBase.extend({
+  exportId: idSchema,
+  userId: idSchema,
+});
+export type AccountExportJob = z.infer<typeof accountExportJobSchema>;
+
 export const JOB_SCHEMAS = {
   [QUEUE_NAMES.documentMaterialization]: materializeDocumentJobSchema,
   [QUEUE_NAMES.searchIndexing]: indexDocumentJobSchema,
@@ -961,6 +980,7 @@ export const JOB_SCHEMAS = {
   [QUEUE_NAMES.databaseAiFill]: databaseAiFillJobSchema,
   [QUEUE_NAMES.notionImport]: notionImportJobSchema,
   [QUEUE_NAMES.decisionShadow]: decisionShadowJobSchema,
+  [QUEUE_NAMES.accountExport]: accountExportJobSchema,
 } as const;
 
 export type JobPayloadMap = {
@@ -989,4 +1009,5 @@ export type JobPayloadMap = {
   [QUEUE_NAMES.databaseAiFill]: DatabaseAiFillJob;
   [QUEUE_NAMES.notionImport]: NotionImportJob;
   [QUEUE_NAMES.decisionShadow]: DecisionShadowJob;
+  [QUEUE_NAMES.accountExport]: AccountExportJob;
 };

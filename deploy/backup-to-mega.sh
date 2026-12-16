@@ -100,6 +100,11 @@ with open(listing, encoding="utf-8") as lines:
         if entry.get("type") != "file":
             continue
         key = entry["key"]
+        # A personal data export (issue #150, ADR-128) is a derived copy that
+        # expires within days; a backup would keep it for as long as the
+        # increment lives, which is exactly what its expiry is there to stop.
+        if key.startswith("account-exports/"):
+            continue
         if any(c in key for c in "\t\n\r") or key.startswith("/") or ".." in key.split("/"):
             sys.exit("Objektschlüssel, den das Backup nicht ablegen kann: " + repr(key))
         current[key] = (int(entry["size"]), entry.get("etag", ""))

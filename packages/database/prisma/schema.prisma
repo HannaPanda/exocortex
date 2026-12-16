@@ -230,6 +230,7 @@ model User {
   workflowsEnabled            Workflow[]                 @relation("WorkflowEnabledBy")
   changeDecisions             ChangesetChange[]          @relation("ChangesetChangeDecidedBy")
   favorites                   DocumentFavorite[]         @relation("DocumentFavoriteOwner")
+  accountExports              AccountExport[]            @relation("AccountExportOwner")
 
   @@map("user")
 }
@@ -6120,4 +6121,45 @@ enum DecisionOutcome {
   /// An answer that did not fit the question.
   INVALID
   ERROR
+}
+
+/// One export of a person's own data (issue #150, ADR-128): a ZIP archive the
+/// worker writes into the object storage and the API hands only to its owner.
+///
+/// The row is the record and the archive is the copy. The copy expires
+/// (`expiresAt`, a week after it was ready) and `prune-account-exports`
+/// deletes it then, keeping the row as a receipt without `storageKey` for a
+/// month; the row goes with the account. Nothing of the archive's content is
+/// stored here: `counts` holds how many entries of each kind it carries.
+model AccountExport {
+  id            String              @id @default(cuid(2))
+  userId        String
+  user          User                @relation("AccountExportOwner", fields: [userId], references: [id], onDelete: Cascade)
+  status        AccountExportStatus @default(PENDING)
+  requestedAt   DateTime            @default(now())
+  startedAt     DateTime?
+  finishedAt    DateTime?
+  /// When the archive is deleted. Set when it is ready; `NULL` before.
+  expiresAt     DateTime?
+  /// The archive's object key, `NULL` before it is written and after it expired.
+  storageKey    String?
+  byteSize      Int?
+  /// How many entries of each kind the archive carries, by section name.
+  counts        Json?
+  /// Why it failed, as a stable code (`worker_lost`, `too_large`, `failed`).
+  errorCode     String?
+  correlationId String
+
+  @@index([userId, requestedAt])
+  @@index([status, expiresAt])
+  @@map("account_export")
+}
+
+/// See `AccountExport.status` (issue #150).
+enum AccountExportStatus {
+  PENDING
+  RUNNING
+  READY
+  FAILED
+  EXPIRED
 }

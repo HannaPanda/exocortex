@@ -4,6 +4,7 @@ import { type HybridSearchAdapter, type PrismaClient } from '@exocortex/database
 import { type JobContext, type QueueRegistry, type RedisEventBus } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
+import { pruneAccountExports } from './maintenance-tasks/account-exports';
 import { syncAiModelRoutes } from './maintenance-tasks/ai-model-routes';
 import { screenAttachments } from './maintenance-tasks/attachment-screening';
 import { retryWaitingAttachments } from './maintenance-tasks/attachment-waiting';
@@ -122,6 +123,7 @@ const TASKS: Record<MaintenanceTaskName, MaintenanceTask> = {
   'prune-operations': pruneOperations,
   'prune-tool-usage': pruneToolUsage,
   'prune-decision-records': pruneDecisionRecords,
+  'prune-account-exports': pruneAccountExports,
   'backfill-passage-anchors': backfillPassageAnchors,
   'backfill-search-block-map': backfillSearchBlockMap,
   'backfill-attachment-search-passages': backfillAttachmentSearchPassages,

@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 
 import { createGuardedFetch } from '@exocortex/ai';
 
+import { AccountExportController } from './account-export.controller';
+import { AccountExportService } from './account-export.service';
 import { ApiTokensController } from './api-tokens.controller';
 import { ApiTokensService } from './api-tokens.service';
 import { CalendarAccountsController } from './calendar-accounts.controller';
@@ -21,6 +23,7 @@ import { PushService } from './push.service';
 
 @Module({
   controllers: [
+    AccountExportController,
     ApiTokensController,
     CalendarAccountsController,
     ConnectionsController,
@@ -31,6 +34,7 @@ import { PushService } from './push.service';
     PushController,
   ],
   providers: [
+    AccountExportService,
     ApiTokensService,
     CalendarAccountsService,
     {

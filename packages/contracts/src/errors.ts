@@ -407,6 +407,20 @@ export const API_ERROR_CODES = [
    * `requestedBytes`, so every surface can say by how much.
    */
   'storage_limit_reached',
+  /**
+   * A personal data export was asked for more often than a day allows
+   * (issue #150, ADR-128). `details` carries `limit` and `retryAfter`.
+   */
+  'account_export_limit',
+  /** The export has not finished yet, or it failed: there is no archive to download. */
+  'account_export_not_ready',
+  /** The export's archive has expired and was deleted. */
+  'account_export_expired',
+  /**
+   * A credential confined to pages (ADR-044) asked for the whole account's
+   * data, which is more than it may reach.
+   */
+  'account_export_confined',
 ] as const;
 
 export const apiErrorCodeSchema = z.enum(API_ERROR_CODES);
@@ -694,4 +708,8 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   // 409 like an oversized page: the request is well formed, the workspace's
   // state refuses it, and the same file fits once something is deleted.
   storage_limit_reached: 409,
+  account_export_limit: 429,
+  account_export_not_ready: 409,
+  account_export_expired: 410,
+  account_export_confined: 403,
 };

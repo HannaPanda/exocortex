@@ -72,6 +72,9 @@ export interface JobProgressEvent {
     // Nor does a search judged in shadow mode: nobody is waiting for it at
     // all, and its outcome is a record (issue #108).
     | typeof QUEUE_NAMES.decisionShadow
+    // Nor does a personal data export: its status is on its row, which the
+    // settings dialog reads while it runs, and it has no workspace (issue #150).
+    | typeof QUEUE_NAMES.accountExport
   >;
   workspaceId: string;
   correlationId: string;

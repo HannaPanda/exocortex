@@ -122,6 +122,14 @@ export const QUEUE_JOB_OPTIONS: Partial<Record<QueueName, JobsOptions>> = {
   [QUEUE_NAMES.notionImport]: {
     attempts: 1,
   },
+  // A personal data export (issue #150, ADR-128) writes its own outcome onto
+  // its row and never throws for something a second attempt would repeat;
+  // asking again is the person's. Kept briefly, because the row is the record.
+  [QUEUE_NAMES.accountExport]: {
+    attempts: 1,
+    removeOnComplete: { age: 3_600, count: 100 },
+    removeOnFail: { age: 86_400, count: 100 },
+  },
   // A notification ages out of usefulness faster than anything else in this
   // list (issue #30, ADR-048): three quick attempts are worth it because a
   // push service does have bad minutes, but the fourth would arrive long
@@ -526,6 +534,9 @@ export class QueueRegistry {
     await schedule('prune-tool-usage', { pattern: '55 4 * * *' });
     // Daily, with the other prunes: decision records are kept 180 days (issue #108).
     await schedule('prune-decision-records', { pattern: '57 4 * * *' });
+    // Hourly: an export's archive is deleted within the hour it expires
+    // (issue #150), and an export whose worker vanished is closed.
+    await schedule('prune-account-exports', { every: 3_600_000 });
     // Every ten minutes while there are passages without a heading, and
     // nothing afterwards (issue #118). Same shape and same reason as the
     // sweep above: it enqueues ordinary re-indexing, which writes the anchor

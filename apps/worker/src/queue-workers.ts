@@ -21,6 +21,7 @@ import {
   startDecisionShadowWorker,
 } from './decision-workers';
 import { createExternalToolLoader } from './external-mcp-tools';
+import { createAccountExportProcessor } from './processors/account-export';
 import { createAiRunProcessor } from './processors/ai-run';
 import { createAttachmentTextProcessor } from './processors/attachment-text';
 import { createAutomationProcessor } from './processors/automation';
@@ -52,7 +53,7 @@ import { type WorkerRuntime } from './runtime';
  * What the shutdown path needs from a started worker, and nothing else.
  *
  * Structural rather than `ReturnType<typeof createTypedWorker>`: each queue has
- * its own payload type, so the nineteen of them only share this much.
+ * its own payload type, so all of them only share this much.
  */
 export interface QueueWorker {
   worker: { close: () => Promise<void> };
@@ -60,7 +61,7 @@ export interface QueueWorker {
 }
 
 /**
- * The nineteen queues this process listens on, in three groups.
+ * Every queue this process listens on: four groups, then the single ones.
  *
  * Concurrency is per queue and deliberately uneven: materialization is cheap
  * and parallel, PDF extraction is an external call and runs one at a time so it
@@ -80,7 +81,7 @@ export function startQueueWorkers(
     startSearchAnswerWorker(env, runtime, logger),
     startDecisionShadowWorker(env, runtime, logger),
     startImageGenerationWorker(env, runtime, logger),
-    startNotionImportWorker(env, runtime, logger),
+    ...startImportExportWorkers(env, runtime, logger),
   ];
 }
 
@@ -443,27 +444,38 @@ function startMemoryWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logg
 }
 
 /**
- * Notion imports (issue #390, ADR-115): one at a time, because each reads its
- * archive by ranges from the storage and writes through the API at a pace
- * that leaves the rate limit to everybody else.
+ * Notion imports (issue #390, ADR-115) and personal data exports (issue #150,
+ * ADR-128), each one at a time: both read or write through the API at a pace
+ * that leaves the rate limit to everybody else, and an export holds its
+ * archive in memory until it is stored.
  */
-function startNotionImportWorker(
+function startImportExportWorkers(
   env: WorkerEnv,
   runtime: WorkerRuntime,
   logger: Logger,
-): QueueWorker {
-  return createTypedWorker({
-    name: QUEUE_NAMES.notionImport,
-    redisUrl: env.REDIS_URL,
-    logger,
-    concurrency: 1,
-    handler: createNotionImportProcessor({
-      prisma: runtime.prisma,
-      storage: runtime.storage,
-      apiClientFor: runtime.apiClientFor,
-      apiBaseUrl: env.API_URL,
+): QueueWorker[] {
+  const { prisma, storage, apiClientFor } = runtime;
+  return [
+    createTypedWorker({
+      name: QUEUE_NAMES.notionImport,
+      redisUrl: env.REDIS_URL,
+      logger,
+      concurrency: 1,
+      handler: createNotionImportProcessor({
+        prisma,
+        storage,
+        apiClientFor,
+        apiBaseUrl: env.API_URL,
+      }),
     }),
-  });
+    createTypedWorker({
+      name: QUEUE_NAMES.accountExport,
+      redisUrl: env.REDIS_URL,
+      logger,
+      concurrency: 1,
+      handler: createAccountExportProcessor({ prisma, storage, apiClientFor }),
+    }),
+  ];
 }
 
 /** Everything that turns a file, a page or a calendar into something else. */

@@ -1,0 +1,379 @@
+import { type PrismaClient } from '@exocortex/database';
+
+import {
+  accountRecord,
+  aiRunRecord,
+  apiTokenRecord,
+  calendarAccountRecord,
+  commentRecord,
+  conversationRecord,
+  grantedShareRecord,
+  type JsonRecord,
+  loginMethodRecord,
+  membershipRecord,
+  notificationPreferenceRecord,
+  oauthConsentRecord,
+  type PageEntry,
+  preferencesRecord,
+  pushDeviceRecord,
+  receivedShareRecord,
+  sessionRecord,
+  type ShareRow,
+  uploadRecord,
+} from './records';
+
+/**
+ * Everything of a personal data export that is read from the database
+ * (issue #150, ADR-128). The pages' Markdown is not: the processor asks the
+ * API for each page as the person, which is the export every other client
+ * gets and which decides access the same way.
+ *
+ * Every query is anchored on the person: rows they own, wrote or started.
+ * "Readable" is the set of workspaces the person is a member of *now*; a
+ * record from any other workspace keeps the person's own words and loses
+ * whatever belongs to the workspace (`records.ts`).
+ */
+export interface CollectedAccountData {
+  /** One JSON document per section, keyed by the file name it is written to. */
+  sections: Record<string, JsonRecord | JsonRecord[]>;
+  /** The pages the person created in a workspace they can still read. */
+  pages: PageEntry[];
+}
+
+/** Text-bearing pages; a project is a file tree and has its own export (`exo_project_export`). */
+const PAGE_TYPES = ['PAGE', 'COLLECTION'] as const;
+
+export async function collectAccountData(
+  prisma: PrismaClient,
+  userId: string,
+): Promise<CollectedAccountData | null> {
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (user === null) return null;
+
+  const memberships = await prisma.workspaceMember.findMany({
+    where: { userId },
+    orderBy: { createdAt: 'asc' },
+    select: {
+      role: true,
+      createdAt: true,
+      workspace: {
+        select: { id: true, name: true, slug: true, isMemory: true, archivedAt: true },
+      },
+    },
+  });
+  const readable = new Set(memberships.map((row) => row.workspace.id));
+  const slugOf = new Map(memberships.map((row) => [row.workspace.id, row.workspace.slug]));
+
+  const [
+    sessions,
+    loginMethods,
+    apiTokens,
+    consents,
+    grantedShares,
+    receivedShares,
+    comments,
+    conversations,
+    aiRuns,
+    pushDevices,
+    notificationPreferences,
+    calendarAccounts,
+    uploads,
+    pages,
+  ] = await Promise.all([
+    prisma.session.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'asc' },
+      select: SESSION_SELECT,
+    }),
+    prisma.account.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'asc' },
+      select: LOGIN_METHOD_SELECT,
+    }),
+    prisma.apiToken.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'asc' },
+      select: API_TOKEN_SELECT,
+    }),
+    prisma.oauthConsent.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'asc' },
+      select: OAUTH_CONSENT_SELECT,
+    }),
+    prisma.documentShare.findMany({
+      where: { createdById: userId },
+      orderBy: { createdAt: 'asc' },
+      select: SHARE_SELECT,
+    }),
+    prisma.documentShare.findMany({
+      where: { granteeId: userId, kind: 'USER' },
+      orderBy: { createdAt: 'asc' },
+      select: SHARE_SELECT,
+    }),
+    prisma.comment.findMany({
+      where: { createdById: userId },
+      orderBy: { createdAt: 'asc' },
+      select: COMMENT_SELECT,
+    }),
+    prisma.aiConversation.findMany({
+      where: { createdById: userId },
+      orderBy: { createdAt: 'asc' },
+      select: CONVERSATION_SELECT,
+    }),
+    prisma.aiRun.findMany({
+      where: { createdById: userId },
+      orderBy: { createdAt: 'asc' },
+      select: AI_RUN_SELECT,
+    }),
+    prisma.pushSubscription.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'asc' },
+      select: PUSH_DEVICE_SELECT,
+    }),
+    prisma.notificationPreference.findMany({
+      where: { userId },
+      orderBy: [{ kind: 'asc' }, { channel: 'asc' }],
+      select: NOTIFICATION_PREFERENCE_SELECT,
+    }),
+    prisma.calendarAccount.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'asc' },
+      select: CALENDAR_ACCOUNT_SELECT,
+    }),
+    prisma.attachment.findMany({
+      where: { createdById: userId, deletedAt: null },
+      orderBy: { createdAt: 'asc' },
+      select: UPLOAD_SELECT,
+    }),
+    prisma.document.findMany({
+      where: {
+        createdById: userId,
+        workspaceId: { in: [...readable] },
+        type: { in: [...PAGE_TYPES] },
+      },
+      orderBy: [{ workspaceId: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }],
+      select: PAGE_SELECT,
+    }),
+  ]);
+
+  return {
+    sections: {
+      account: accountRecord(user),
+      preferences: preferencesRecord(user),
+      sessions: sessions.map(sessionRecord),
+      'login-methods': loginMethods.map(loginMethodRecord),
+      'api-tokens': apiTokens.map(apiTokenRecord),
+      'oauth-consents': consents.map((row) =>
+        oauthConsentRecord({ ...row, clientName: row.client.name ?? null }),
+      ),
+      memberships: memberships.map(membershipRecord),
+      'shares-granted': grantedShares.map((row) =>
+        grantedShareRecord(toShareRow(row), readable.has(row.workspaceId)),
+      ),
+      'shares-received': receivedShares.map((row) => receivedShareRecord(toShareRow(row))),
+      comments: comments.map((row) =>
+        commentRecord({ ...row, documentTitle: row.document.title }, readable.has(row.workspaceId)),
+      ),
+      conversations: conversations.map((row) =>
+        conversationRecord(row, readable.has(row.workspaceId)),
+      ),
+      'ai-runs': aiRuns.map(aiRunRecord),
+      'push-devices': pushDevices.map(pushDeviceRecord),
+      'notification-preferences': notificationPreferences.map(notificationPreferenceRecord),
+      'calendar-accounts': calendarAccounts.map(calendarAccountRecord),
+      uploads: uploads.map(uploadRecord),
+    },
+    pages: pages.map((row) => ({
+      documentId: row.id,
+      workspaceId: row.workspaceId,
+      workspaceSlug: slugOf.get(row.workspaceId) ?? row.workspaceId,
+      title: row.title,
+      type: row.type,
+      createdAt: row.createdAt,
+      updatedAt: row.updatedAt,
+      archived: row.archivedAt !== null,
+    })),
+  };
+}
+
+/** Never the link's token, hash or ciphertext: the select names what a record may hold. */
+const SHARE_SELECT = {
+  id: true,
+  workspaceId: true,
+  documentId: true,
+  kind: true,
+  permission: true,
+  scope: true,
+  granteeId: true,
+  createdAt: true,
+  expiresAt: true,
+  revokedAt: true,
+  document: { select: { title: true } },
+} as const;
+
+function toShareRow(row: {
+  id: string;
+  workspaceId: string;
+  documentId: string;
+  kind: string;
+  permission: string;
+  scope: string;
+  granteeId: string | null;
+  createdAt: Date;
+  expiresAt: Date | null;
+  revokedAt: Date | null;
+  document: { title: string };
+}): ShareRow {
+  return { ...row, documentTitle: row.document.title };
+}
+
+/*
+ * Each select below names what its record may hold, so a column added to the
+ * table later (a secret, a hash) is never read into an export by accident.
+ */
+const SESSION_SELECT = {
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  expiresAt: true,
+  ipAddress: true,
+  userAgent: true,
+} as const;
+
+const LOGIN_METHOD_SELECT = {
+  providerId: true,
+  createdAt: true,
+  updatedAt: true,
+  password: true,
+} as const;
+
+const API_TOKEN_SELECT = {
+  id: true,
+  name: true,
+  scopes: true,
+  pageScoped: true,
+  createdAt: true,
+  lastUsedAt: true,
+  expiresAt: true,
+  revokedAt: true,
+} as const;
+
+const OAUTH_CONSENT_SELECT = {
+  clientId: true,
+  scopes: true,
+  createdAt: true,
+  updatedAt: true,
+  client: { select: { name: true } },
+} as const;
+
+const COMMENT_SELECT = {
+  id: true,
+  workspaceId: true,
+  documentId: true,
+  parentId: true,
+  blockId: true,
+  anchorText: true,
+  body: true,
+  createdAt: true,
+  updatedAt: true,
+  editedAt: true,
+  resolvedAt: true,
+  document: { select: { title: true } },
+} as const;
+
+const CONVERSATION_SELECT = {
+  id: true,
+  workspaceId: true,
+  documentId: true,
+  title: true,
+  createdAt: true,
+  lastMessageAt: true,
+  archivedAt: true,
+  messages: {
+    orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+    select: {
+      id: true,
+      role: true,
+      content: true,
+      toolName: true,
+      isSummary: true,
+      createdAt: true,
+    },
+  },
+} as const;
+
+const AI_RUN_SELECT = {
+  id: true,
+  kind: true,
+  status: true,
+  workspaceId: true,
+  documentId: true,
+  conversationId: true,
+  provider: true,
+  model: true,
+  createdAt: true,
+  startedAt: true,
+  finishedAt: true,
+  durationMs: true,
+  toolCalls: true,
+  inputTokens: true,
+  outputTokens: true,
+  cachedInputTokens: true,
+  reasoningTokens: true,
+  providerCostMicroUsd: true,
+  estimatedCostMicroUsd: true,
+  usedOwnKey: true,
+  errorCode: true,
+} as const;
+
+const PUSH_DEVICE_SELECT = {
+  id: true,
+  label: true,
+  endpoint: true,
+  kinds: true,
+  createdAt: true,
+  lastSeenAt: true,
+  lastDeliveredAt: true,
+} as const;
+
+const NOTIFICATION_PREFERENCE_SELECT = {
+  kind: true,
+  channel: true,
+  mode: true,
+  updatedAt: true,
+} as const;
+
+const CALENDAR_ACCOUNT_SELECT = {
+  id: true,
+  workspaceId: true,
+  provider: true,
+  displayName: true,
+  username: true,
+  baseUrl: true,
+  credentialRef: true,
+  enabled: true,
+  lastSyncedAt: true,
+  createdAt: true,
+  updatedAt: true,
+} as const;
+
+const UPLOAD_SELECT = {
+  id: true,
+  workspaceId: true,
+  documentId: true,
+  conversationId: true,
+  filename: true,
+  mimeType: true,
+  byteSize: true,
+  createdAt: true,
+} as const;
+
+const PAGE_SELECT = {
+  id: true,
+  workspaceId: true,
+  title: true,
+  type: true,
+  createdAt: true,
+  updatedAt: true,
+  archivedAt: true,
+} as const;
