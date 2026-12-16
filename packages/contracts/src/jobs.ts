@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { automationRunOriginSchema, automationTriggerSchema } from './automations';
 import { aiAutoFillTriggerSchema } from './database-ai-fill';
+import { SEARCH_SHADOW_TOP_K, searchShadowCandidateSchema } from './decisions';
 import { DEFAULT_LOCALE, localeSchema } from './locale';
 import { mailMessageSchema, mailRecipientSchema } from './mail';
 import { idSchema } from './primitives';
@@ -37,6 +38,7 @@ export const QUEUE_NAMES = {
   imageGeneration: 'image-generation',
   databaseAiFill: 'database-ai-fill',
   notionImport: 'notion-import',
+  decisionShadow: 'decision-shadow',
 } as const;
 
 export const queueNameSchema = z.enum([
@@ -64,6 +66,7 @@ export const queueNameSchema = z.enum([
   QUEUE_NAMES.imageGeneration,
   QUEUE_NAMES.databaseAiFill,
   QUEUE_NAMES.notionImport,
+  QUEUE_NAMES.decisionShadow,
 ]);
 export type QueueName = z.infer<typeof queueNameSchema>;
 
@@ -401,6 +404,12 @@ export const maintenanceJobSchema = jobBase.extend({
      * long enough to compare a month with the same month a year before.
      */
     'prune-tool-usage',
+    /**
+     * Deletes decision shadow records older than 180 days (issue #108,
+     * ADR-127): an evaluation is read within weeks, and ids and numbers are
+     * all a record holds.
+     */
+    'prune-decision-records',
   ]),
   /** Optional scope; `null` means all workspaces. */
   workspaceId: idSchema.nullable().default(null),
@@ -911,6 +920,21 @@ export const notionImportJobSchema = jobBase.extend({
 });
 export type NotionImportJob = z.infer<typeof notionImportJobSchema>;
 
+/**
+ * One search to judge in shadow mode, after it answered (issue #108,
+ * ADR-127). Carries the query and what the caller was shown of each hit, for
+ * the job's short life only: the record it leaves holds ids and numbers.
+ * Enqueued debounced per person and workspace, so a search typed letter by
+ * letter is judged once, as the words it settled on.
+ */
+export const decisionShadowJobSchema = jobBase.extend({
+  kind: z.literal('search_rerank'),
+  workspaceId: idSchema,
+  query: z.string().min(1).max(200),
+  candidates: z.array(searchShadowCandidateSchema).min(1).max(SEARCH_SHADOW_TOP_K),
+});
+export type DecisionShadowJob = z.infer<typeof decisionShadowJobSchema>;
+
 export const JOB_SCHEMAS = {
   [QUEUE_NAMES.documentMaterialization]: materializeDocumentJobSchema,
   [QUEUE_NAMES.searchIndexing]: indexDocumentJobSchema,
@@ -936,6 +960,7 @@ export const JOB_SCHEMAS = {
   [QUEUE_NAMES.imageGeneration]: imageGenerationJobSchema,
   [QUEUE_NAMES.databaseAiFill]: databaseAiFillJobSchema,
   [QUEUE_NAMES.notionImport]: notionImportJobSchema,
+  [QUEUE_NAMES.decisionShadow]: decisionShadowJobSchema,
 } as const;
 
 export type JobPayloadMap = {
@@ -963,4 +988,5 @@ export type JobPayloadMap = {
   [QUEUE_NAMES.imageGeneration]: ImageGenerationJob;
   [QUEUE_NAMES.databaseAiFill]: DatabaseAiFillJob;
   [QUEUE_NAMES.notionImport]: NotionImportJob;
+  [QUEUE_NAMES.decisionShadow]: DecisionShadowJob;
 };

@@ -51,6 +51,16 @@ export const settingsSchema = z.object({
    * emergency stop: no deploy, the next run is back on the keywords.
    */
   'ai.semanticToolRouting': z.boolean().default(true),
+  /**
+   * The kill switch for the decision engine in search and memory capture
+   * (issue #108, ADR-127). Off, neither `search.rerankShadow` nor
+   * `memory.captureGateShadow` sends anything, whatever a workspace says, and
+   * a later productive use of either answers as if no engine existed. On by
+   * default because it decides nothing by itself: both uses are off until a
+   * workspace switches them on. The tool routing and the screening of
+   * uploads keep their own switches (ADR-089, ADR-096).
+   */
+  'ai.decisionsEnabled': z.boolean().default(true),
   /** Whether the built-in AI may call tools that change data. */
   'ai.mutatingToolsEnabled': z.boolean().default(true),
   /**
@@ -339,6 +349,16 @@ export const settingsSchema = z.object({
    * which may answer that there is nothing to keep.
    */
   'memory.captureMinChars': z.number().int().min(0).max(100_000).default(600),
+  /**
+   * Asks Jev, beside every capture, whether the session is worth distilling
+   * at all, and records the answer next to what the distillation then found
+   * (issue #108, ADR-127). Shadow only: the distillation runs exactly as
+   * before and nothing is skipped, so the records say how often a gate would
+   * have saved a call and how often it would have lost a note. Off by
+   * default, because the transcript then also goes to OpenRouter's Decisions
+   * API, a second recipient somebody has to choose.
+   */
+  'memory.captureGateShadow': z.boolean().default(false),
   /** Hard ceiling for one recall answer, whatever a caller asks for. */
   'memory.recallMaxChars': z.number().int().min(500).max(50_000).default(6_000),
   /** Hard ceiling for the number of hits in one recall answer. */
@@ -483,6 +503,16 @@ export const settingsSchema = z.object({
    * number field.
    */
   'search.semanticWeightPercent': z.number().int().min(0).max(100).default(50),
+  /**
+   * Asks Jev, after a search has answered, whether each hit is relevant to
+   * the query, and records the answers beside the ranks (issue #108,
+   * ADR-127). Shadow only: the order and the hits the caller got are never
+   * changed and the search never waits for it. Off by default, because the
+   * query, the titles and the excerpts then go to OpenRouter's Decisions API.
+   * Per workspace, unlike the rest of `search.*`, because it is about whose
+   * text leaves the deployment, not about the vector space.
+   */
+  'search.rerankShadow': z.boolean().default(false),
   'mcp.enabled': z.boolean().default(true),
   'mcp.maxSearchResults': z.number().int().min(1).max(100).default(20),
   /**
@@ -969,6 +999,9 @@ export const SETTING_SCOPES = {
   'ai.budgetMicroUsdPerRun': 'workspace',
   'ai.toolsEnabled': 'workspace',
   'ai.semanticToolRouting': 'workspace',
+  // The kill switch is the deployment's: a workspace must not be able to
+  // turn back on what the deployment stopped (issue #108).
+  'ai.decisionsEnabled': 'deployment',
   'ai.mutatingToolsEnabled': 'workspace',
   'ai.untrustedContentPolicy': 'workspace',
   'ai.autonomyReview': 'workspace',
@@ -1019,6 +1052,7 @@ export const SETTING_SCOPES = {
   'memory.enabled': 'deployment',
   'memory.captureModelSlug': 'workspace',
   'memory.captureMinChars': 'workspace',
+  'memory.captureGateShadow': 'workspace',
   'memory.recallMaxChars': 'workspace',
   'memory.recallMaxResults': 'workspace',
   'memory.retentionDays': 'workspace',
@@ -1043,6 +1077,8 @@ export const SETTING_SCOPES = {
   'search.semanticEnabled': 'deployment',
   'search.embeddingModelSlug': 'deployment',
   'search.semanticWeightPercent': 'deployment',
+  // Whose text goes to the decision engine is the workspace's question.
+  'search.rerankShadow': 'workspace',
   'mcp.enabled': 'deployment',
   'mcp.maxSearchResults': 'deployment',
   'mcp.writeConfirmationRequired': 'deployment',

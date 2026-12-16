@@ -6071,3 +6071,53 @@ enum ToolUsageOutcome {
   /// a dispatcher's or the tool loop's policy.
   REFUSED
 }
+
+/// One question asked of the decision engine outside a run (issue #108,
+/// ADR-127): a search judged after it answered, or a finished session judged
+/// before its distillation. Ids, sizes, timings, probabilities and outcomes;
+/// never a query, a title, an excerpt or a transcript. `workspaceId` is a
+/// plain column, not a relation: a record outlives nothing it could expose,
+/// and `prune-decision-records` deletes it after 180 days.
+model DecisionRecord {
+  id           String          @id @default(cuid(2))
+  at           DateTime        @default(now())
+  useCase      DecisionUseCase
+  /// Recorded beside what the product did, never acted on.
+  shadow       Boolean
+  outcome      DecisionOutcome
+  workspaceId  String?
+  /// The build that answered (`typesafe/jev-1.13-20260917`); `null` when nothing answered.
+  model        String?
+  provider     String?
+  /// What was sent, in characters; the provider counts tokens.
+  inputChars   Int
+  inputTokens  Int?
+  latencyMs    Int?
+  /// As the provider reported it; `null` when it did not (ADR-123).
+  costMicroUsd Int?
+  /// Mean of |2p - 1| over the answers: 0 a coin toss, 1 certainty.
+  confidence   Float?
+  /// The use case's own facts (`searchRerankRecordDataSchema`,
+  /// `memoryGateRecordDataSchema` in `@exocortex/contracts`).
+  data         Json
+
+  @@index([useCase, at])
+  @@map("decision_record")
+}
+
+/// Where a decision was asked (issue #108).
+enum DecisionUseCase {
+  SEARCH_RERANK
+  MEMORY_GATE
+}
+
+/// How a decision call ended (issue #108).
+enum DecisionOutcome {
+  DECIDED
+  /// No engine to ask: no key, or the mock provider.
+  UNAVAILABLE
+  TIMEOUT
+  /// An answer that did not fit the question.
+  INVALID
+  ERROR
+}

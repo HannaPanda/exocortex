@@ -93,6 +93,14 @@ export const QUEUE_JOB_OPTIONS: Partial<Record<QueueName, JobsOptions>> = {
     removeOnComplete: { age: 300, count: 200 },
     removeOnFail: { age: 3_600, count: 200 },
   },
+  // A search judged in shadow mode (issue #108) is a measurement nobody waits
+  // for: a retry would pay twice for it, and its record says when it failed.
+  // Kept briefly, because the payload carries the query and the excerpts.
+  [QUEUE_NAMES.decisionShadow]: {
+    attempts: 1,
+    removeOnComplete: { age: 60, count: 100 },
+    removeOnFail: { age: 3_600, count: 200 },
+  },
   // A picture (issue #350) is waited on like a title and is a paid call:
   // no retry, kept briefly.
   [QUEUE_NAMES.imageGeneration]: {
@@ -516,6 +524,8 @@ export class QueueRegistry {
     await schedule('prune-operations', { pattern: '50 4 * * *' });
     // Daily, with the other prunes: tool usage days are kept 400 days (issue #402).
     await schedule('prune-tool-usage', { pattern: '55 4 * * *' });
+    // Daily, with the other prunes: decision records are kept 180 days (issue #108).
+    await schedule('prune-decision-records', { pattern: '57 4 * * *' });
     // Every ten minutes while there are passages without a heading, and
     // nothing afterwards (issue #118). Same shape and same reason as the
     // sweep above: it enqueues ordinary re-indexing, which writes the anchor

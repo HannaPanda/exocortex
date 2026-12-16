@@ -16,11 +16,13 @@ import { AiProviderError } from './provider';
  * particular engine (TypeSafe's Jev behind OpenRouter's Decisions API today)
  * stays inside its adapter.
  *
- * Nothing in the product asks this yet. Issue #206 measures it against the
- * keyword tool routing first, and #108 against search reranking and the
- * memory capture gate; a caller is wired up only after a measurement says the
- * decision is worth its round trip. Whoever wires one up owes it a fallback,
- * because a decision engine that is unreachable must never stop a run.
+ * Three callers act on an answer: the tool routing (#206, ADR-089), the
+ * screening of uploads (ADR-096) and the second reviewer of a granted write
+ * (ADR-121). Two more only record one, in shadow mode, until a measurement
+ * says acting on it is worth its round trip: search relevance and the memory
+ * capture gate (#108, ADR-127, `decision-shadow.ts`). Whoever wires one up
+ * owes it a fallback, because a decision engine that is unreachable must
+ * never stop a run, a search or a capture.
  */
 
 export type DecisionQuestion =
@@ -74,7 +76,12 @@ export interface DecisionProvider {
   decide(request: DecisionRequest): Promise<DecisionResult>;
 }
 
-/** Pinned for evaluation: a moving alias would let two measurements disagree without a cause. */
+/**
+ * Pinned for evaluation: a moving alias would let two measurements disagree
+ * without a cause. OpenRouter answers it with a dated build
+ * (`typesafe/jev-1.13-20260917` on 2026-12-16), which every record keeps as
+ * `model`, so a build that changes under the slug shows in the records.
+ */
 export const JEV_DECISION_MODEL = 'typesafe/jev-1.13';
 
 const probability = z.number().min(0).max(1);

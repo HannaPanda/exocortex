@@ -33,6 +33,7 @@ export * from './database-row-batch';
 export * from './database-value-resolution';
 export * from './database-view-scrub';
 export * from './database-views';
+export * from './decisions';
 export * from './document-address';
 export * from './document-cover';
 export * from './documents';

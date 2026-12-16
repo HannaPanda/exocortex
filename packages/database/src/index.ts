@@ -10,6 +10,7 @@ export * from './context-packing';
 export * from './conversation-source';
 export * from './database-derived';
 export * from './database-query';
+export * from './decision-records';
 export * from './entities';
 export * from './extraction-priority';
 export * from './hierarchy';
