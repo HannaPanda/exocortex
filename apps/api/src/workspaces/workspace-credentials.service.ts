@@ -10,7 +10,9 @@ import {
 } from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
 import {
+  aiConnectionSecretPurpose,
   type SetWorkspaceCredentialRequest,
+  WORKSPACE_CONNECTION_PURPOSES,
   WORKSPACE_CREDENTIAL_PURPOSES,
   type WorkspaceCredential,
   type WorkspaceCredentialListResponse,
@@ -23,8 +25,27 @@ import { API_ENV } from '../common/logger.provider';
 import { OutboxService } from '../common/outbox.service';
 import { PRISMA } from '../platform/platform-tokens';
 
+/** Which connection provider each purpose of the #52 route stands for. */
+const PROVIDER_OF_PURPOSE: Readonly<Record<WorkspaceCredentialPurpose, 'openrouter'>> = {
+  AI_OPENROUTER: 'openrouter',
+};
+
+const PROVIDER_LABELS: Readonly<Record<'openrouter', string>> = { openrouter: 'OpenRouter' };
+
+function credentialPurposeOf(provider: string): WorkspaceCredentialPurpose | null {
+  return (
+    WORKSPACE_CREDENTIAL_PURPOSES.find((purpose) => PROVIDER_OF_PURPOSE[purpose] === provider) ??
+    null
+  );
+}
+
 /**
  * A workspace's own provider keys (issue #52, AP7, ADR-023).
+ *
+ * Since issue #406 (ADR-129) a workspace key is a `WORKSPACE` row of
+ * `ai_provider_connection`; this service keeps the route and the wire contract
+ * of #52 unchanged and maps its one purpose, `AI_OPENROUTER`, onto the
+ * workspace's OpenRouter connection.
  *
  * The one rule this service exists to keep: a stored secret never travels back
  * out. Reads answer with `configured`, `hint` and two timestamps; the
@@ -68,9 +89,14 @@ export class WorkspaceCredentialsService {
     const role = await this.access.findRole(workspaceId, actorUserId);
     assertPolicy(canManageWorkspaceCredentials(role));
 
-    const rows = await this.prisma.workspaceCredential.findMany({
-      where: { workspaceId },
-      select: { purpose: true, hint: true, updatedAt: true, lastUsedAt: true },
+    const rows = (
+      await this.prisma.aiProviderConnection.findMany({
+        where: { scope: 'WORKSPACE', workspaceId },
+        select: { provider: true, hint: true, updatedAt: true, lastUsedAt: true },
+      })
+    ).flatMap((row) => {
+      const purpose = credentialPurposeOf(row.provider);
+      return purpose === null ? [] : [{ ...row, purpose }];
     });
 
     // Every purpose is listed, configured or not: the form draws one row per
@@ -100,27 +126,67 @@ export class WorkspaceCredentialsService {
     assertPolicy(canManageWorkspaceCredentials(role));
     const key = this.requireEncryptionKey();
 
+    const provider = PROVIDER_OF_PURPOSE[input.purpose];
     const secret = input.request.secret.trim();
-    const record = encryptCredential({ key, purpose: input.purpose, plaintext: secret });
+    // Bound to this workspace and provider (ADR-129): the ciphertext copied
+    // onto another workspace's row does not decrypt there.
+    const record = encryptCredential({
+      key,
+      purpose: aiConnectionSecretPurpose({
+        scope: 'WORKSPACE',
+        ownerUserId: null,
+        workspaceId: input.workspaceId,
+        provider,
+      }),
+      plaintext: secret,
+    });
     const hint = credentialHint(secret);
+    const secretColumns = {
+      secretCiphertext: record.ciphertext,
+      secretIv: record.iv,
+      secretAuthTag: record.authTag,
+      secretKeyVersion: record.keyVersion,
+      secretBinding: 'CONNECTION' as const,
+    };
 
     await this.prisma.$transaction(async (tx) => {
-      await tx.workspaceCredential.upsert({
-        where: {
-          workspaceId_purpose: { workspaceId: input.workspaceId, purpose: input.purpose },
-        },
-        create: {
-          workspaceId: input.workspaceId,
-          purpose: input.purpose,
-          ...record,
-          hint,
-          createdById: input.actorUserId,
-        },
-        // `lastUsedAt` is cleared with the value it belonged to: a new key has
-        // not paid for anything yet, and carrying the old date over would say
-        // it had.
-        update: { ...record, hint, createdById: input.actorUserId, lastUsedAt: null },
+      // One connection per workspace and provider (a partial unique index the
+      // schema cannot declare, so no `upsert`): replacing a key updates the
+      // row, and two saves racing each other end with one of them refused.
+      const existing = await tx.aiProviderConnection.findFirst({
+        where: { scope: 'WORKSPACE', workspaceId: input.workspaceId, provider },
+        select: { id: true },
       });
+      if (existing === null) {
+        await tx.aiProviderConnection.create({
+          data: {
+            scope: 'WORKSPACE',
+            workspaceId: input.workspaceId,
+            provider,
+            label: PROVIDER_LABELS[provider],
+            ...secretColumns,
+            hint,
+            purposes: [...WORKSPACE_CONNECTION_PURPOSES],
+            createdById: input.actorUserId,
+          },
+        });
+      } else {
+        await tx.aiProviderConnection.update({
+          where: { id: existing.id },
+          // `lastUsedAt` is cleared with the value it belonged to: a new key
+          // has not paid for anything yet, and carrying the old date over
+          // would say it had. Storing a key is also what switches a disabled
+          // connection back on; there is no other way to do so before stage 2.
+          data: {
+            ...secretColumns,
+            hint,
+            createdById: input.actorUserId,
+            lastUsedAt: null,
+            status: 'ACTIVE',
+            statusChangedAt: null,
+          },
+        });
+      }
 
       await this.outbox.writeAudit(tx, {
         workspaceId: input.workspaceId,
@@ -150,8 +216,12 @@ export class WorkspaceCredentialsService {
       // `deleteMany`, so removing a key that is not there is a no-op rather
       // than a 404: the button says "remove", and the state afterwards is the
       // same either way.
-      const { count } = await tx.workspaceCredential.deleteMany({
-        where: { workspaceId: input.workspaceId, purpose: input.purpose },
+      const { count } = await tx.aiProviderConnection.deleteMany({
+        where: {
+          scope: 'WORKSPACE',
+          workspaceId: input.workspaceId,
+          provider: PROVIDER_OF_PURPOSE[input.purpose],
+        },
       });
       if (count === 0) return;
 

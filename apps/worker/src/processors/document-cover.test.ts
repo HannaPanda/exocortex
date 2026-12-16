@@ -286,8 +286,8 @@ describe('createDocumentCoverProcessor', () => {
 
       await processor(job({ billingWorkspaceId: 'reader-ws' }));
 
-      expect(aiKeyFor).toHaveBeenCalledWith('reader-ws');
-      expect(aiKeyFor).not.toHaveBeenCalledWith('ws1');
+      expect(aiKeyFor).toHaveBeenCalledWith('reader-ws', { purpose: 'image' });
+      expect(aiKeyFor).not.toHaveBeenCalledWith('ws1', expect.anything());
       expect(settingsFor).toHaveBeenCalledWith('reader-ws');
       expect(imageGeneratorFor).toHaveBeenCalledWith('test/image', WORKSPACE_KEY);
       // The cost lands with the reader; the page is still the one it is about.
@@ -309,7 +309,7 @@ describe('createDocumentCoverProcessor', () => {
       await processor(job({ billingWorkspaceId: 'reader-ws' }));
 
       expect(aiKeyFor).toHaveBeenCalledTimes(1);
-      expect(aiKeyFor).toHaveBeenCalledWith('reader-ws');
+      expect(aiKeyFor).toHaveBeenCalledWith('reader-ws', { purpose: 'image' });
       expect(imageGeneratorFor).not.toHaveBeenCalled();
       expect(records).toHaveLength(0);
       expect(published).toEqual([

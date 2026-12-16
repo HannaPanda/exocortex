@@ -171,7 +171,8 @@ model User {
   apiTokens                   ApiToken[]
   updatedSettings             Setting[]                  @relation("SettingUpdatedBy")
   updatedWorkspaceSettings    WorkspaceSetting[]         @relation("WorkspaceSettingUpdatedBy")
-  createdWorkspaceCredentials WorkspaceCredential[]      @relation("WorkspaceCredentialCreatedBy")
+  ownedAiConnections          AiProviderConnection[]     @relation("AiProviderConnectionOwner")
+  aiProviderConnectionsStored AiProviderConnection[]     @relation("AiProviderConnectionCreatedBy")
   createdExternalMcpServers   ExternalMcpServer[]        @relation("ExternalMcpServerCreatedBy")
   approvedExternalMcpTools    ExternalMcpTool[]          @relation("ExternalMcpToolApprovedBy")
   aiConversations             AiConversation[]           @relation("AiConversationCreatedBy")
@@ -769,7 +770,7 @@ model Workspace {
   invitations             Invitation[]
   agentWrites             AgentWriteJournal[]
   settings                WorkspaceSetting[]
-  credentials             WorkspaceCredential[]
+  aiProviderConnections   AiProviderConnection[]
   externalMcpServers      ExternalMcpServer[]
   automations             AutomationRule[]
   automationRuns          AutomationRun[]
@@ -822,46 +823,93 @@ model WorkspaceSetting {
   @@map("workspace_setting")
 }
 
-/// What a stored credential is for. One purpose today; the column is an enum
-/// so a second one (a workspace's own image model, a webhook secret) is a
-/// migration and not a free-form string nobody validates.
-enum WorkspaceCredentialPurpose {
-  AI_OPENROUTER
+/// Who owns a provider connection (issue #406, ADR-129): a person, a
+/// workspace or the deployment. The owner is who may use it and who pays.
+enum AiConnectionScope {
+  USER
+  WORKSPACE
+  SYSTEM
 }
 
-/// A workspace's own third-party credential, encrypted at rest (issue #52,
+/// `DISABLED` can be switched on again, `REVOKED` is final. Both refuse every
+/// call, a job queued while the connection was active included.
+enum AiConnectionStatus {
+  ACTIVE
+  DISABLED
+  REVOKED
+}
+
+/// Which additional authenticated data the secret was encrypted under.
+/// `LEGACY_PURPOSE` is a workspace key carried over from `workspace_credential`
+/// (bound to the purpose `AI_OPENROUTER` only); `CONNECTION` binds scope, owner
+/// and provider (`aiConnectionSecretPurpose`). Storing a key again rewrites a
+/// legacy row as `CONNECTION`.
+enum AiConnectionSecretBinding {
+  LEGACY_PURPOSE
+  CONNECTION
+}
+
+/// A credential for an AI provider, owned by a person, a workspace or the
+/// deployment (issue #406, ADR-129; replaces `workspace_credential`, issue #52,
 /// ADR-023).
 ///
 /// Deliberately not a setting: ADR-013 says a setting is a preference and
-/// never a credential, and `setting` is a plaintext JSON column that the
-/// administration area reads back to the browser. The value here never leaves
-/// the server: the API answers with `configured`, `hint` and `updatedAt`, and
-/// only the worker decrypts, once per run, to make the provider call.
-model WorkspaceCredential {
-  id          String                     @id @default(cuid(2))
-  workspaceId String
-  workspace   Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  purpose     WorkspaceCredentialPurpose
+/// never a credential. A `USER` or `WORKSPACE` row holds its secret encrypted
+/// with AES-256-GCM under `CREDENTIAL_ENCRYPTION_KEY`; a `SYSTEM` row names an
+/// environment variable instead (`credentialRef`), from a closed list, so
+/// rotating the deployment's key never touches the row. No response carries
+/// the secret: the API answers with `hint` and timestamps, and only the worker
+/// decrypts, immediately before the provider call. Which connection a call
+/// uses is decided by `resolveInferenceConnection` in the contracts, never by
+/// a role. The check constraints in the migration hold the shape: exactly one
+/// owner per scope, exactly one of `credentialRef` and the secret.
+model AiProviderConnection {
+  id               String                     @id @default(cuid(2))
+  scope            AiConnectionScope
+  /// The person a `USER` connection belongs to; null for every other scope.
+  ownerUserId      String?
+  ownerUser        User?                      @relation("AiProviderConnectionOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
+  /// The workspace a `WORKSPACE` connection belongs to; null for every other scope.
+  workspaceId      String?
+  workspace        Workspace?                 @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  /// An `AI_CONNECTION_PROVIDERS` id (`openrouter`, `cline`); a check
+  /// constraint holds the list, so a new provider is a migration.
+  provider         String
+  /// What the owner calls it, shown in lists. Never part of a decision.
+  label            String
+  /// `SYSTEM` only: the environment variable holding the key, one per
+  /// provider (`SYSTEM_CREDENTIAL_REFS`).
+  credentialRef    String?
   /// AES-256-GCM output, all three parts base64 (packages/auth/src/credential-cipher.ts).
-  ciphertext  String
-  iv          String
-  authTag     String
-  /// Which deployment key encrypted this, so a later rotation can re-encrypt
-  /// row by row instead of invalidating the table.
-  keyVersion  Int                        @default(1)
+  secretCiphertext String?
+  secretIv         String?
+  secretAuthTag    String?
+  /// Which deployment key encrypted this, so a rotation can re-encrypt row by row.
+  secretKeyVersion Int?
+  secretBinding    AiConnectionSecretBinding?
   /// The last four characters, the only part ever shown again. Empty for a
-  /// secret too short to survive showing any of it.
-  hint        String
-  createdById String?
-  createdBy   User?                      @relation("WorkspaceCredentialCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
-  createdAt   DateTime                   @default(now())
-  updatedAt   DateTime                   @updatedAt
-  /// Renewed when a run actually paid with this key, so "configured" and "in
-  /// use" can be told apart on screen.
-  lastUsedAt  DateTime?
+  /// secret too short to survive showing any of it, and for a `SYSTEM` row.
+  hint             String                     @default("")
+  status           AiConnectionStatus         @default(ACTIVE)
+  /// The `INFERENCE_PURPOSES` this connection is released for. A purpose
+  /// missing here refuses the call (`purpose_not_allowed`), it never moves on.
+  purposes         String[]
+  createdById      String?
+  createdBy        User?                      @relation("AiProviderConnectionCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt        DateTime                   @default(now())
+  updatedAt        DateTime                   @updatedAt
+  /// Renewed when a call actually paid with this connection, so "configured"
+  /// and "in use" can be told apart on screen.
+  lastUsedAt       DateTime?
+  /// When the status last left `ACTIVE`.
+  statusChangedAt  DateTime?
 
-  @@unique([workspaceId, purpose])
-  @@map("workspace_credential")
+  // The partial unique indexes (one connection per workspace and provider,
+  // one per provider for the deployment) live in the migration: Prisma cannot
+  // declare a partial index.
+  @@index([ownerUserId])
+  @@index([workspaceId])
+  @@map("ai_provider_connection")
 }
 
 enum ExternalMcpTransport {

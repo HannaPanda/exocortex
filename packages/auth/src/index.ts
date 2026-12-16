@@ -1,4 +1,5 @@
 export * from './access';
+export * from './ai-connections';
 export * from './api-token';
 export * from './auth';
 export * from './auth-mailer';

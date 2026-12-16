@@ -8,6 +8,7 @@ import {
   type AiMessage,
   type AiWriteMode,
   deriveAiRunTimeouts,
+  type InferencePurpose,
   type ProviderRoutingOverride,
   QUEUE_NAMES,
   type Settings,
@@ -95,7 +96,8 @@ export interface AiRunDependencies {
    */
   providerFor: (
     workspaceId: string,
-    providerId?: string,
+    providerId: string | undefined,
+    purpose: InferencePurpose,
   ) => Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter?: AiProvider }>;
   bus: RedisEventBus;
   storage: ObjectStorage;
@@ -488,7 +490,7 @@ async function resolveRunProvider(input: {
   logger: JobContext<typeof QUEUE_NAMES.ai>['logger'];
 }): Promise<Awaited<ReturnType<AiRunDependencies['providerFor']>> | null> {
   try {
-    return await input.dependencies.providerFor(input.run.workspaceId, input.run.provider);
+    return await input.dependencies.providerFor(input.run.workspaceId, input.run.provider, 'chat');
   } catch (error: unknown) {
     if (!(error instanceof WorkspaceKeyUnreadableError)) throw error;
     await refuseRun({

@@ -2,9 +2,15 @@ import { randomBytes } from 'node:crypto';
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
-import { AuthorizationError, decryptCredential, WorkspaceAccessService } from '@exocortex/auth';
+import {
+  AuthorizationError,
+  loadAiConnectionCandidates,
+  readAiConnectionSecret,
+  WorkspaceAccessService,
+} from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
 import { loadDotEnv } from '@exocortex/config';
+import { WORKSPACE_CONNECTION_PURPOSES } from '@exocortex/contracts';
 import { createPrismaClient, type PrismaClient } from '@exocortex/database';
 import { createLogger, type Logger } from '@exocortex/logger';
 
@@ -15,6 +21,8 @@ import { WorkspaceCredentialsService } from './workspace-credentials.service';
 
 /**
  * A workspace's own provider key, against the real database (issue #52, AP7).
+ * Since issue #406 (ADR-129) it is the workspace's OpenRouter connection in
+ * `ai_provider_connection`; the route and its answers are unchanged.
  *
  * The deployment key is a fixture rather than the one in `.env`: these tests
  * have to prove the ciphertext decrypts, which means holding the key they
@@ -24,13 +32,32 @@ loadDotEnv();
 
 const logger: Logger = createLogger({ name: 'api-test', level: 'silent' });
 const deploymentKey = randomBytes(32);
-const secret = 'sk-or-v1-0123456789abcdef';
+const secret = '0123456789abcdef0123456789abcdef';
 
 function envWith(key: string | undefined): ApiEnv {
   return { CREDENTIAL_ENCRYPTION_KEY: key } as unknown as ApiEnv;
 }
 
 let prisma: PrismaClient;
+
+/** The workspace's connection rows, as the worker would load them. */
+async function storedConnections(): Promise<
+  Awaited<ReturnType<typeof loadAiConnectionCandidates>>
+> {
+  return (
+    await loadAiConnectionCandidates(prisma, {
+      principal: { kind: 'unattributed' },
+      workspaceId,
+      provider: 'openrouter',
+    })
+  ).filter((row) => row.scope === 'WORKSPACE');
+}
+
+/** What the worker would send to the provider for one stored row. */
+function readStored(row: Awaited<ReturnType<typeof storedConnections>>[number]): string {
+  return readAiConnectionSecret({ connection: row, encryptionKey: deploymentKey, environment: {} });
+}
+
 let service: WorkspaceCredentialsService;
 let withoutKey: WorkspaceCredentialsService;
 let ownerId: string;
@@ -80,7 +107,7 @@ beforeAll(async () => {
 // row this workspace may have, and a leftover from the previous one would make
 // them pass for the wrong reason.
 beforeEach(async () => {
-  await prisma.workspaceCredential.deleteMany({ where: { workspaceId } });
+  await prisma.aiProviderConnection.deleteMany({ where: { workspaceId } });
 });
 
 afterAll(async () => {
@@ -104,11 +131,18 @@ describe('storing a workspace key', () => {
     expect(entry?.lastUsedAt).toBeNull();
     expect(JSON.stringify(response)).not.toContain(secret);
 
-    const row = await prisma.workspaceCredential.findFirstOrThrow({ where: { workspaceId } });
-    expect(row.ciphertext).not.toContain(secret);
-    expect(decryptCredential({ key: deploymentKey, purpose: 'AI_OPENROUTER', record: row })).toBe(
-      secret,
-    );
+    const [row] = await storedConnections();
+    expect(row).toMatchObject({
+      scope: 'WORKSPACE',
+      workspaceId,
+      ownerUserId: null,
+      provider: 'openrouter',
+      status: 'ACTIVE',
+      secretBinding: 'CONNECTION',
+      purposes: [...WORKSPACE_CONNECTION_PURPOSES],
+    });
+    expect(row?.secretCiphertext).not.toContain(secret);
+    expect(readStored(row!)).toBe(secret);
   });
 
   it('replaces an existing key rather than adding a second one', async () => {
@@ -122,14 +156,44 @@ describe('storing a workspace key', () => {
       workspaceId,
       actorUserId: ownerId,
       purpose: 'AI_OPENROUTER',
-      request: { secret: 'sk-or-v1-fedcba9876543210' },
+      request: { secret: 'fedcba98765432100123456789abcdef' },
     });
 
-    const rows = await prisma.workspaceCredential.findMany({ where: { workspaceId } });
+    const rows = await storedConnections();
     expect(rows).toHaveLength(1);
-    expect(
-      decryptCredential({ key: deploymentKey, purpose: 'AI_OPENROUTER', record: rows[0]! }),
-    ).toBe('sk-or-v1-fedcba9876543210');
+    expect(readStored(rows[0]!)).toBe('fedcba98765432100123456789abcdef');
+  });
+
+  it('rewrites a key carried over from workspace_credential under the new binding', async () => {
+    // What the migration of issue #406 leaves behind: the old ciphertext,
+    // bound to the purpose alone. Storing a key again replaces the row's
+    // secret in place, so the connection keeps its id and gains the binding.
+    const legacy = await prisma.aiProviderConnection.create({
+      data: {
+        scope: 'WORKSPACE',
+        workspaceId,
+        provider: 'openrouter',
+        label: 'OpenRouter',
+        secretCiphertext: 'Y2lwaGVy',
+        secretIv: 'aXY=',
+        secretAuthTag: 'dGFn',
+        secretKeyVersion: 1,
+        secretBinding: 'LEGACY_PURPOSE',
+        purposes: [...WORKSPACE_CONNECTION_PURPOSES],
+      },
+    });
+
+    await service.set({
+      workspaceId,
+      actorUserId: ownerId,
+      purpose: 'AI_OPENROUTER',
+      request: { secret },
+    });
+
+    const rows = await storedConnections();
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ id: legacy.id, secretBinding: 'CONNECTION' });
+    expect(readStored(rows[0]!)).toBe(secret);
   });
 
   it('forgets when the previous key was last used', async () => {
@@ -139,7 +203,7 @@ describe('storing a workspace key', () => {
       purpose: 'AI_OPENROUTER',
       request: { secret },
     });
-    await prisma.workspaceCredential.updateMany({
+    await prisma.aiProviderConnection.updateMany({
       where: { workspaceId },
       data: { lastUsedAt: new Date() },
     });
@@ -148,7 +212,7 @@ describe('storing a workspace key', () => {
       workspaceId,
       actorUserId: ownerId,
       purpose: 'AI_OPENROUTER',
-      request: { secret: 'sk-or-v1-fedcba9876543210' },
+      request: { secret: 'fedcba98765432100123456789abcdef' },
     });
 
     expect(response.credentials[0]?.lastUsedAt).toBeNull();
@@ -174,7 +238,7 @@ describe('storing a workspace key', () => {
         request: { secret },
       }),
     ).rejects.toMatchObject({ code: 'credential_storage_unavailable' });
-    expect(await prisma.workspaceCredential.count({ where: { workspaceId } })).toBe(0);
+    expect(await prisma.aiProviderConnection.count({ where: { workspaceId } })).toBe(0);
   });
 });
 
@@ -208,7 +272,7 @@ describe('reading and removing', () => {
       purpose: 'AI_OPENROUTER',
     });
     expect(afterRemoval.credentials[0]?.configured).toBe(false);
-    expect(await prisma.workspaceCredential.count({ where: { workspaceId } })).toBe(0);
+    expect(await prisma.aiProviderConnection.count({ where: { workspaceId } })).toBe(0);
 
     await expect(
       service.remove({ workspaceId, actorUserId: ownerId, purpose: 'AI_OPENROUTER' }),

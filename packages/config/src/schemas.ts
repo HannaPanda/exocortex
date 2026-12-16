@@ -155,8 +155,9 @@ export const serviceTokenSchema = z.object({
 });
 
 /**
- * Key that encrypts the stored third-party credentials in `workspace_credential`
- * (issue #52, ADR-023): 32 bytes, base64, e.g. `openssl rand -base64 32`.
+ * Key that encrypts the stored third-party credentials, among them the provider
+ * keys in `ai_provider_connection` (issue #52, ADR-023, ADR-129): 32 bytes,
+ * base64, e.g. `openssl rand -base64 32`.
  *
  * Optional like `SERVICE_TOKEN_SECRET`, and for the same reason: an unset line
  * in `.env` must never stop a process from booting. Unset means a workspace

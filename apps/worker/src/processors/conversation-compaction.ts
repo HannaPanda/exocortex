@@ -2,6 +2,7 @@ import { type AiProvider } from '@exocortex/ai';
 import {
   AI_CONVERSATION_COMPACTION_LEASE_MS,
   type AiConversationCompactionError,
+  type InferencePurpose,
   type QUEUE_NAMES,
   type Settings,
 } from '@exocortex/contracts';
@@ -18,7 +19,8 @@ export interface ConversationCompactionDependencies {
   /** The same resolution an AI run uses, so the same key pays (ADR-090, ADR-091). */
   providerFor: (
     workspaceId: string,
-    providerId?: string,
+    providerId: string | undefined,
+    purpose: InferencePurpose,
   ) => Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter?: AiProvider }>;
 }
 
@@ -75,7 +77,11 @@ export function createConversationCompactionProcessor(
       const settings = await dependencies.settings(payload.workspaceId);
       let resolved: Awaited<ReturnType<ConversationCompactionDependencies['providerFor']>>;
       try {
-        resolved = await dependencies.providerFor(payload.workspaceId, payload.provider);
+        resolved = await dependencies.providerFor(
+          payload.workspaceId,
+          payload.provider,
+          'compaction',
+        );
       } catch (error) {
         if (error instanceof WorkspaceKeyUnreadableError) {
           logger.warn('Requested compaction refused: the workspace key cannot be read', {

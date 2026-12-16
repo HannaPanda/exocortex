@@ -15,7 +15,12 @@ import {
 } from '@exocortex/ai';
 import { parseCredentialKey } from '@exocortex/auth';
 import { type WorkerEnv } from '@exocortex/config';
-import { type ProviderRouting, semanticSearchOptions, type Settings } from '@exocortex/contracts';
+import {
+  type InferencePurpose,
+  type ProviderRouting,
+  semanticSearchOptions,
+  type Settings,
+} from '@exocortex/contracts';
 import {
   createOpsRecorder,
   createPrismaClient,
@@ -85,7 +90,8 @@ export interface WorkerRuntime {
    */
   providerFor: (
     workspaceId: string,
-    providerId?: string,
+    providerId: string | undefined,
+    purpose: InferencePurpose,
   ) => Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter: AiProvider }>;
   storage: ObjectStorage;
   search: HybridSearchAdapter;
@@ -256,15 +262,27 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
   const aiKeyFor: AiKeyResolver = createAiKeyResolver({ prisma, env, logger });
   const openRouterFor = async (
     workspaceId: string,
+    purpose: InferencePurpose,
   ): Promise<{ provider: AiProvider; key: ResolvedAiKey }> => {
-    const key = await aiKeyFor(workspaceId);
+    const key = await aiKeyFor(workspaceId, { purpose });
     if (!key.usedOwnKey) return { provider: deploymentOpenRouter, key };
     return { provider: providerWithKey(env, logger, key.apiKey, providerRoutingFor, ops), key };
   };
-  const presetProvider = (presetId: ProviderPresetId, fallback: AiProvider): Promise<AiProvider> =>
+  // The preset's key comes from the same resolver as the workspace's, so a
+  // subscription run is paid for by the connection the policy names (issue
+  // #406): in stage 1 the deployment's `cline` connection, which reads
+  // `CLINE_API_KEY` exactly as `presetKeys` did. The boot-time `provider`
+  // above still reads `presetKeys` directly; moving the background jobs is
+  // stage 3.
+  const presetProvider = async (
+    workspaceId: string,
+    presetId: ProviderPresetId,
+    purpose: InferencePurpose,
+    fallback: AiProvider,
+  ): Promise<AiProvider> =>
     createPresetProviderWithFallback({
       presetId,
-      apiKey: presetKeys[presetId],
+      apiKey: (await aiKeyFor(workspaceId, { purpose, provider: presetId })).apiKey,
       fallback,
       fallbackEnabled,
       logger,
@@ -273,14 +291,18 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
     });
   const providerFor = async (
     workspaceId: string,
-    providerId?: string,
+    providerId: string | undefined,
+    purpose: InferencePurpose,
   ): Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter: AiProvider }> => {
-    const openRouter = await openRouterFor(workspaceId);
+    // The workspace's OpenRouter key first, even for a preset run: it pays
+    // for the fallback turns and the run's companions, and an unreadable one
+    // refuses the run before anything is sent (ADR-091).
+    const openRouter = await openRouterFor(workspaceId, purpose);
     if (providerId === undefined || !isProviderPresetId(providerId)) {
       return { ...openRouter, openRouter: openRouter.provider };
     }
     return {
-      provider: await presetProvider(providerId, openRouter.provider),
+      provider: await presetProvider(workspaceId, providerId, purpose, openRouter.provider),
       key: openRouter.key,
       openRouter: openRouter.provider,
     };

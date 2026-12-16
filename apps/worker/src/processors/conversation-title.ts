@@ -2,6 +2,7 @@ import { type AiProvider } from '@exocortex/ai';
 import {
   AI_CONVERSATION_SUGGESTED_TITLE_MAX_CHARS,
   type AiConversationTitleSuggestion,
+  type InferencePurpose,
   type QUEUE_NAMES,
   type Settings,
 } from '@exocortex/contracts';
@@ -32,7 +33,8 @@ export interface ConversationTitleDependencies {
   /** The same resolution an AI run uses, so the same key pays (ADR-090, ADR-091). */
   providerFor: (
     workspaceId: string,
-    providerId?: string,
+    providerId: string | undefined,
+    purpose: InferencePurpose,
   ) => Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter?: AiProvider }>;
 }
 
@@ -143,7 +145,7 @@ export function createConversationTitleProcessor(
 
     let resolved: Awaited<ReturnType<ConversationTitleDependencies['providerFor']>>;
     try {
-      resolved = await dependencies.providerFor(payload.workspaceId, payload.provider);
+      resolved = await dependencies.providerFor(payload.workspaceId, payload.provider, 'title');
     } catch (error) {
       if (error instanceof WorkspaceKeyUnreadableError) {
         logger.warn('Title suggestion refused: the workspace key cannot be read', {

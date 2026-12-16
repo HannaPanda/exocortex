@@ -1,6 +1,16 @@
-import { decryptCredential, parseCredentialKey } from '@exocortex/auth';
+import {
+  AiConnectionSecretUnreadableError,
+  parseCredentialKey,
+  readAiConnectionSecret,
+  resolveStoredAiConnection,
+} from '@exocortex/auth';
 import { type WorkerEnv } from '@exocortex/config';
-import { type AiRunKeyUnreadableArgs } from '@exocortex/contracts';
+import {
+  type AiConnectionProvider,
+  type AiRunKeyUnreadableArgs,
+  type InferencePurpose,
+  type InferenceRefusalCode,
+} from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 
@@ -20,6 +30,11 @@ import { type Logger } from '@exocortex/logger';
  * Embeddings must, under ADR-020: index and query have to live in one vector
  * space, and two accounts embedding under two keys against one index is the
  * failure that looks exactly like a healthy deployment finding nothing.
+ *
+ * Since issue #406 (ADR-129) the choice is `resolveInferenceConnection`'s:
+ * this file asks it, then reads the one secret it chose. The rules above are
+ * the stage 1 policy in `INFERENCE_POLICIES`, written down rather than
+ * implied by the order of two lookups.
  *
  * A workspace that has a key of its own is never paid for by the deployment's
  * instead (issue #260, ADR-091). When its stored row cannot be read, because
@@ -61,19 +76,47 @@ export class WorkspaceKeyUnreadableError extends Error {
 }
 
 /**
- * The key that pays for `workspaceId`'s work. Throws
- * `WorkspaceKeyUnreadableError` for a stored key that cannot be read.
+ * The key that pays for `workspaceId`'s work for one purpose. Throws
+ * `WorkspaceKeyUnreadableError` for a stored key that cannot be read and
+ * `AiConnectionRefusedError` when the resolver chose nothing.
  */
-export type AiKeyResolver = (workspaceId: string) => Promise<ResolvedAiKey>;
+export type AiKeyResolver = (workspaceId: string, request: AiKeyRequest) => Promise<ResolvedAiKey>;
+
+/** What a caller may say about the call it is paying for. */
+export interface AiKeyRequest {
+  /** What the call is for; decides which scopes may pay (`INFERENCE_POLICIES`). */
+  purpose: InferencePurpose;
+  /**
+   * The provider the model's registry row names. Defaults to `openrouter`,
+   * which is what every caller of this resolver asked for before issue #406.
+   */
+  provider?: AiConnectionProvider;
+}
+
+/**
+ * A call was refused by the connection resolver for a reason other than an
+ * unreadable key: the connection is disabled, revoked, not released for the
+ * purpose, or none exists (issue #406). Stage 1 creates none of these states;
+ * the error exists so that the first one to appear stops the call instead of
+ * reaching for another account.
+ */
+export class AiConnectionRefusedError extends Error {
+  constructor(readonly code: InferenceRefusalCode) {
+    super(`No provider connection may pay for this call (${code})`);
+    this.name = 'AiConnectionRefusedError';
+  }
+}
 
 export function createAiKeyResolver(input: {
   prisma: PrismaClient;
   env: WorkerEnv;
   logger: Logger;
 }): AiKeyResolver {
-  const deploymentKey: ResolvedAiKey = {
-    apiKey: input.env.OPENROUTER_API_KEY ?? '',
-    usedOwnKey: false,
+  // The environment a deployment connection may name (`SYSTEM_CREDENTIAL_REFS`).
+  // Read once at boot like the rest of the worker's environment.
+  const environment: Readonly<Record<string, string | undefined>> = {
+    OPENROUTER_API_KEY: input.env.OPENROUTER_API_KEY,
+    CLINE_API_KEY: input.env.CLINE_API_KEY,
   };
 
   // Parsed once: a malformed `CREDENTIAL_ENCRYPTION_KEY` must not stop the
@@ -86,52 +129,58 @@ export function createAiKeyResolver(input: {
     input.logger.error('Ignoring CREDENTIAL_ENCRYPTION_KEY: it is not usable', error);
   }
 
-  return async (workspaceId: string): Promise<ResolvedAiKey> => {
-    // The row is looked up even when nothing could decrypt it: a deployment
-    // that lost its encryption key still has to know which workspaces brought
-    // a key of their own, or every one of them would silently run on the
-    // deployment's account.
-    const row = await input.prisma.workspaceCredential.findUnique({
-      where: { workspaceId_purpose: { workspaceId, purpose: 'AI_OPENROUTER' } },
+  return async (workspaceId: string, request: AiKeyRequest): Promise<ResolvedAiKey> => {
+    // Decided by the one resolver (issue #406, ADR-129), and decided again on
+    // every call: the job carried only ids. The connection row is looked up
+    // even when nothing could decrypt it: a deployment that lost its
+    // encryption key still has to know which workspaces brought a key of
+    // their own, or every one of them would silently run on the deployment's
+    // account (ADR-091). Every existing caller is `unattributed` until stage 2
+    // carries the person through; no policy reaches a person's connection yet.
+    const { resolution, connection } = await resolveStoredAiConnection(input.prisma, {
+      principal: { kind: 'unattributed' },
+      workspaceId,
+      purpose: request.purpose,
+      provider: request.provider ?? 'openrouter',
     });
-    if (row === null) return deploymentKey;
-
-    if (encryptionKey === null) {
+    if (!resolution.ok || connection === null) {
+      const code = resolution.ok ? 'no_connection' : resolution.code;
       input.logger.error(
-        'Refusing to use the deployment key for a workspace with its own key',
+        'Refusing a model call: no provider connection may pay for it',
         undefined,
-        { workspaceId, reason: 'noEncryptionKey' },
+        {
+          workspaceId,
+          purpose: request.purpose,
+          code,
+        },
       );
-      throw new WorkspaceKeyUnreadableError('noEncryptionKey');
+      throw new AiConnectionRefusedError(code);
     }
 
     let apiKey: string;
     try {
-      apiKey = decryptCredential({
-        key: encryptionKey,
-        purpose: 'AI_OPENROUTER',
-        record: row,
-      });
+      apiKey = readAiConnectionSecret({ connection, encryptionKey, environment });
     } catch (error: unknown) {
-      // A rotated or damaged row. Falling back to the deployment key would
-      // keep the workspace answering on somebody else's account (ADR-023 did
-      // that until issue #260); ending the work and saying why lets the owner
-      // enter the key again. The cipher's error names no part of the secret.
+      if (!(error instanceof AiConnectionSecretUnreadableError)) throw error;
+      // A rotated or damaged row, or no encryption key at all. Falling back
+      // to the deployment key would keep the workspace answering on somebody
+      // else's account (ADR-023 did that until issue #260); ending the work
+      // and saying why lets the owner enter the key again. The cipher's error
+      // names no part of the secret.
       input.logger.error(
         'Refusing to use the deployment key for a workspace with its own key',
-        error,
-        {
-          workspaceId,
-          reason: 'undecryptable',
-        },
+        error.reason === 'noEncryptionKey' ? undefined : error,
+        { workspaceId, reason: error.reason },
       );
-      throw new WorkspaceKeyUnreadableError('undecryptable');
+      throw new WorkspaceKeyUnreadableError(error.reason);
     }
+
+    if (resolution.scope === 'SYSTEM') return { apiKey, usedOwnKey: false };
 
     // Best-effort, and deliberately not awaited into the run's critical path:
     // "when was this key last used" is worth a row update, never a failed run.
-    void input.prisma.workspaceCredential
-      .update({ where: { id: row.id }, data: { lastUsedAt: new Date() } })
+    void input.prisma.aiProviderConnection
+      .update({ where: { id: connection.id }, data: { lastUsedAt: new Date() } })
       .catch((error: unknown) => {
         input.logger.warn('Could not record when a workspace key was last used', {
           workspaceId,

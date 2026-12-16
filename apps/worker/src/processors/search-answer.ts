@@ -1,6 +1,7 @@
 import { type AiProvider } from '@exocortex/ai';
 import {
   type AiUsage,
+  type InferencePurpose,
   type QUEUE_NAMES,
   SEARCH_ANSWER_TEXT_MAX,
   type SearchAnswer,
@@ -36,7 +37,8 @@ export interface SearchAnswerDependencies {
   /** The same resolution an AI run uses, so the same key pays (ADR-090, ADR-091). */
   providerFor: (
     workspaceId: string,
-    providerId?: string,
+    providerId: string | undefined,
+    purpose: InferencePurpose,
   ) => Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter?: AiProvider }>;
   recordRun: ImageRunRecorder;
 }
@@ -98,7 +100,11 @@ export function createSearchAnswerProcessor(
   return async ({ payload, logger }): Promise<SearchAnswer> => {
     let resolved: Awaited<ReturnType<SearchAnswerDependencies['providerFor']>>;
     try {
-      resolved = await dependencies.providerFor(payload.workspaceId, payload.provider);
+      resolved = await dependencies.providerFor(
+        payload.workspaceId,
+        payload.provider,
+        'search_answer',
+      );
     } catch (error) {
       if (error instanceof WorkspaceKeyUnreadableError) {
         logger.warn('Search answer refused: the workspace key cannot be read', {

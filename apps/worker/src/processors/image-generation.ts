@@ -140,7 +140,7 @@ export function createImageGenerationProcessor(dependencies: ImageGenerationDepe
 
     let key: Awaited<ReturnType<AiKeyResolver>>;
     try {
-      key = await dependencies.aiKeyFor(payload.workspaceId);
+      key = await dependencies.aiKeyFor(payload.workspaceId, { purpose: 'image' });
     } catch (error: unknown) {
       if (error instanceof WorkspaceKeyUnreadableError) {
         logger.warn('Picture refused: the workspace key cannot be read', { reason: error.reason });

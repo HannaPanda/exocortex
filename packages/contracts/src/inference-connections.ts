@@ -1,0 +1,428 @@
+/**
+ * Who pays for a model call, and with whose credential (issue #406, ADR-129).
+ *
+ * Four things that used to be one are kept apart here: who owns a credential
+ * (a person, a workspace or the deployment), on whose behalf the call runs
+ * (the principal), which provider receives the data (the connection's
+ * provider) and who carries the cost (`billedTo`). A connection is a row in
+ * `ai_provider_connection`; this file is the pure half of choosing one, so
+ * the API and the worker decide alike and a test can hold every rule without
+ * a database.
+ *
+ * The resolver never sees a secret and never sees a role. A person's own
+ * connection is reachable by that person alone: an administrator, a workspace
+ * owner or a service token acting for somebody else gets the same answer as
+ * for a connection that does not exist. There is no implicit fallback from a
+ * person to the workspace to the deployment: a policy lists the scopes a
+ * purpose may use, in order, and the resolver moves to the next one only when
+ * the previous scope has no connection at all. A connection that exists and
+ * cannot be used (disabled, revoked, not released for the purpose, more than
+ * one candidate) refuses the call with a reason a machine can read.
+ */
+
+/** Who owns a connection, and so who may use it and who pays for it. */
+export const AI_CONNECTION_SCOPES = ['USER', 'WORKSPACE', 'SYSTEM'] as const;
+export type AiConnectionScope = (typeof AI_CONNECTION_SCOPES)[number];
+
+/**
+ * `ACTIVE` may be used; `DISABLED` was switched off by its owner and may be
+ * switched on again; `REVOKED` is final (the key was withdrawn and is kept
+ * only so the history can name it). Both of the latter refuse every call,
+ * including a job that was queued while the connection was still active.
+ */
+export const AI_CONNECTION_STATUSES = ['ACTIVE', 'DISABLED', 'REVOKED'] as const;
+export type AiConnectionStatus = (typeof AI_CONNECTION_STATUSES)[number];
+
+/**
+ * The providers a connection can hold a credential for: the registry's
+ * providers (`AI_MODEL_PROVIDERS`) without the offline mock, which needs none.
+ * A test in `inference-connections.test.ts` keeps the two lists in step.
+ */
+export const AI_CONNECTION_PROVIDERS = ['openrouter', 'cline'] as const;
+export type AiConnectionProvider = (typeof AI_CONNECTION_PROVIDERS)[number];
+
+export function isAiConnectionProvider(value: string): value is AiConnectionProvider {
+  return (AI_CONNECTION_PROVIDERS as readonly string[]).includes(value);
+}
+
+/**
+ * The environment variables a deployment connection may name, one per
+ * provider. A `SYSTEM` row names its key indirectly, so rotating the key never
+ * touches the row; the list is closed so a row can never make the worker send
+ * an unrelated secret (a storage key, the database password) to a provider as
+ * a bearer token. The database holds the same pairs in a check constraint.
+ */
+export const SYSTEM_CREDENTIAL_REFS: Readonly<Record<AiConnectionProvider, string>> = {
+  openrouter: 'OPENROUTER_API_KEY',
+  cline: 'CLINE_API_KEY',
+};
+
+/**
+ * What a model call is for. Every place that calls a model names one, and the
+ * list in `docs/ai-architecture.md` ("Inference entry points") says which
+ * code path that is. A connection carries the purposes it is released for.
+ */
+export const INFERENCE_PURPOSES = [
+  /**
+   * A run of the built-in AI (chat, work item, eval replay, workflow agent
+   * node, an automation's work item) and every call the run makes on its way:
+   * its turns, the compaction inside it, the tool routing question, the
+   * second reviewer, the pictures it describes and the files it screens. They
+   * are what the run spends (ADR-090), so they share its connection.
+   */
+  'chat',
+  /** A picture drawn: a page cover or a picture asked for in a chat. */
+  'image',
+  /** A suggested conversation title. */
+  'title',
+  /** A suggested page symbol. */
+  'icon',
+  /** The search's short answer. */
+  'search_answer',
+  /** A compaction a person asked for. */
+  'compaction',
+  /** An AI column filled cell by cell, asked for or automatic. */
+  'fill',
+  /** An automation rule's single model call (`AI_RUN`). */
+  'automation',
+  /** The summary written into a memory checkpoint before an agent compacts. */
+  'checkpoint',
+  /** Memory capture, its shadow gate and the nightly consolidation. */
+  'memory',
+  /** Digests and compositions of overview pages. */
+  'overview',
+  /** A yes/no decision outside a run: screening a file's text, the search shadow. */
+  'decision',
+  /** Embeddings for the search index and for a query. */
+  'embedding',
+  /** The hosted PDF reader. */
+  'extraction',
+] as const;
+export type InferencePurpose = (typeof INFERENCE_PURPOSES)[number];
+
+export function isInferencePurpose(value: string): value is InferencePurpose {
+  return (INFERENCE_PURPOSES as readonly string[]).includes(value);
+}
+
+/**
+ * Which scopes each purpose may use, in order (issue #406, stage 1).
+ *
+ * This is today's behaviour written down as rules, not a new behaviour: the
+ * calls `aiKeyFor` paid with a workspace's own key go to that workspace's
+ * connection when it has one and to the deployment's otherwise; everything
+ * else runs on the deployment's connection. No purpose lists `USER` yet, so no
+ * person's connection is ever chosen by policy; stages 2 and 3 move purposes
+ * over one by one, each as a deliberate change to this table.
+ *
+ * Moving from `WORKSPACE` to `SYSTEM` happens only when the workspace has no
+ * connection for the provider at all, which is ADR-091's rule: a workspace
+ * that brought a key is never paid for by the deployment instead.
+ */
+export const INFERENCE_POLICIES: Readonly<Record<InferencePurpose, readonly AiConnectionScope[]>> =
+  {
+    chat: ['WORKSPACE', 'SYSTEM'],
+    image: ['WORKSPACE', 'SYSTEM'],
+    title: ['WORKSPACE', 'SYSTEM'],
+    icon: ['WORKSPACE', 'SYSTEM'],
+    search_answer: ['WORKSPACE', 'SYSTEM'],
+    compaction: ['WORKSPACE', 'SYSTEM'],
+    fill: ['WORKSPACE', 'SYSTEM'],
+    automation: ['SYSTEM'],
+    checkpoint: ['SYSTEM'],
+    memory: ['SYSTEM'],
+    overview: ['SYSTEM'],
+    decision: ['SYSTEM'],
+    embedding: ['SYSTEM'],
+    extraction: ['SYSTEM'],
+  };
+
+/**
+ * The purposes a workspace's own connection is released for: every purpose
+ * whose policy reaches `WORKSPACE`. A migrated workspace key and a key stored
+ * through `/api/workspaces/:id/credentials` carry exactly these.
+ */
+export const WORKSPACE_CONNECTION_PURPOSES: readonly InferencePurpose[] = INFERENCE_PURPOSES.filter(
+  (purpose) => INFERENCE_POLICIES[purpose].includes('WORKSPACE'),
+);
+
+/** A connection as the resolver sees it: metadata only, never the secret. */
+export interface InferenceConnectionCandidate {
+  id: string;
+  scope: AiConnectionScope;
+  /** Set for `USER` and only for `USER`. */
+  ownerUserId: string | null;
+  /** Set for `WORKSPACE` and only for `WORKSPACE`. */
+  workspaceId: string | null;
+  provider: string;
+  status: AiConnectionStatus;
+  purposes: readonly string[];
+}
+
+/**
+ * On whose behalf a call runs.
+ *
+ * `user` is a person, whether at the browser, through their own token, or as
+ * the person a service token was minted for: it is the identity the work runs
+ * as, never the role that person holds. `system` is work no person asked for
+ * (a sweep, a maintenance job). `unattributed` is a caller that does not carry
+ * an identity yet (stage 1: every existing call site); it can use workspace
+ * and deployment connections and never a person's.
+ */
+export type InferencePrincipal =
+  { kind: 'user'; userId: string } | { kind: 'system' } | { kind: 'unattributed' };
+
+export interface InferenceResolutionRequest {
+  principal: InferencePrincipal;
+  /** The workspace the work belongs to, or `null` for deployment work. */
+  workspaceId: string | null;
+  purpose: InferencePurpose;
+  /** The provider the model's registry row names (`AiModel.provider`). */
+  provider: string;
+  /**
+   * A connection the caller chose explicitly. It must be one the principal may
+   * reach and one the purpose's policy allows; it is never replaced by another.
+   */
+  connectionId?: string | null;
+}
+
+/** Who carries the cost of a call. */
+export type InferenceBillingScope =
+  | { scope: 'USER'; userId: string }
+  | { scope: 'WORKSPACE'; workspaceId: string }
+  | { scope: 'SYSTEM' };
+
+export const INFERENCE_REFUSAL_CODES = [
+  /** No scope the policy allows has a connection for this provider. */
+  'no_connection',
+  /** The explicit connection does not exist or is not the principal's to use. */
+  'connection_not_found',
+  /** The explicit connection's scope is not one the purpose's policy allows. */
+  'scope_not_allowed',
+  /** The connection was switched off. */
+  'connection_disabled',
+  /** The connection was withdrawn. */
+  'connection_revoked',
+  /** The connection exists and is not released for this purpose. */
+  'purpose_not_allowed',
+  /** More than one usable connection in one scope, and none was named. */
+  'connection_ambiguous',
+  /** The policy asks for a person's connection and the call carries no person. */
+  'principal_required',
+  /** The policy asks for a workspace's connection and the call names no workspace. */
+  'workspace_required',
+] as const;
+export type InferenceRefusalCode = (typeof INFERENCE_REFUSAL_CODES)[number];
+
+export type InferenceResolution =
+  | {
+      ok: true;
+      connectionId: string;
+      scope: AiConnectionScope;
+      provider: string;
+      billedTo: InferenceBillingScope;
+      /** `explicit` when the caller named the connection, `policy` otherwise. */
+      reason: 'explicit' | 'policy';
+      /** Scopes the policy allowed that had no connection, in the order they were asked. */
+      absentScopes: AiConnectionScope[];
+    }
+  | {
+      ok: false;
+      code: InferenceRefusalCode;
+      /** The scope the refusal happened at, when there was one. */
+      scope: AiConnectionScope | null;
+      /** The connection the refusal is about, when there was one the principal may know of. */
+      connectionId: string | null;
+      absentScopes: AiConnectionScope[];
+    };
+
+/** Whether the principal may reach a connection at all, before status or purpose. */
+function reaches(
+  request: InferenceResolutionRequest,
+  candidate: InferenceConnectionCandidate,
+): boolean {
+  switch (candidate.scope) {
+    case 'USER':
+      return (
+        request.principal.kind === 'user' &&
+        candidate.ownerUserId !== null &&
+        candidate.ownerUserId === request.principal.userId &&
+        candidate.workspaceId === null
+      );
+    case 'WORKSPACE':
+      return (
+        request.workspaceId !== null &&
+        candidate.workspaceId === request.workspaceId &&
+        candidate.ownerUserId === null
+      );
+    case 'SYSTEM':
+      return candidate.ownerUserId === null && candidate.workspaceId === null;
+  }
+}
+
+function billingOf(candidate: InferenceConnectionCandidate): InferenceBillingScope {
+  if (candidate.scope === 'USER' && candidate.ownerUserId !== null) {
+    return { scope: 'USER', userId: candidate.ownerUserId };
+  }
+  if (candidate.scope === 'WORKSPACE' && candidate.workspaceId !== null) {
+    return { scope: 'WORKSPACE', workspaceId: candidate.workspaceId };
+  }
+  return { scope: 'SYSTEM' };
+}
+
+/** Why a reachable connection cannot serve this purpose, or `null` when it can. */
+function unusableBecause(
+  candidate: InferenceConnectionCandidate,
+  purpose: InferencePurpose,
+): InferenceRefusalCode | null {
+  if (candidate.status === 'REVOKED') return 'connection_revoked';
+  if (candidate.status === 'DISABLED') return 'connection_disabled';
+  if (!candidate.purposes.includes(purpose)) return 'purpose_not_allowed';
+  return null;
+}
+
+function compareIds(a: InferenceConnectionCandidate, b: InferenceConnectionCandidate): number {
+  if (a.id < b.id) return -1;
+  return a.id > b.id ? 1 : 0;
+}
+
+/**
+ * Chooses the connection for one call, or refuses with a reason.
+ *
+ * Deterministic: the answer depends on the request, the policy and the set of
+ * candidates, never on their order. `candidates` may contain anything the
+ * database returned, other people's connections included; the resolver
+ * filters by reach itself rather than trusting the query that loaded them.
+ */
+export function resolveInferenceConnection(input: {
+  request: InferenceResolutionRequest;
+  candidates: readonly InferenceConnectionCandidate[];
+  /** Defaults to `INFERENCE_POLICIES[purpose]`; passed explicitly by tests and later stages. */
+  policy?: readonly AiConnectionScope[];
+}): InferenceResolution {
+  const { request } = input;
+  const policy = input.policy ?? INFERENCE_POLICIES[request.purpose];
+  const reachable = input.candidates
+    .filter((candidate) => candidate.provider === request.provider)
+    .filter((candidate) => reaches(request, candidate))
+    .toSorted(compareIds);
+
+  const explicitId = request.connectionId ?? null;
+  if (explicitId !== null) {
+    const chosen = reachable.find((candidate) => candidate.id === explicitId);
+    // A connection that exists and belongs to somebody else answers exactly
+    // like one that does not exist: which ids are taken is not the caller's
+    // to learn.
+    if (chosen === undefined) {
+      return {
+        ok: false,
+        code: 'connection_not_found',
+        scope: null,
+        connectionId: null,
+        absentScopes: [],
+      };
+    }
+    if (!policy.includes(chosen.scope)) {
+      return {
+        ok: false,
+        code: 'scope_not_allowed',
+        scope: chosen.scope,
+        connectionId: chosen.id,
+        absentScopes: [],
+      };
+    }
+    const refusal = unusableBecause(chosen, request.purpose);
+    if (refusal !== null) {
+      return {
+        ok: false,
+        code: refusal,
+        scope: chosen.scope,
+        connectionId: chosen.id,
+        absentScopes: [],
+      };
+    }
+    return {
+      ok: true,
+      connectionId: chosen.id,
+      scope: chosen.scope,
+      provider: chosen.provider,
+      billedTo: billingOf(chosen),
+      reason: 'explicit',
+      absentScopes: [],
+    };
+  }
+
+  const absentScopes: AiConnectionScope[] = [];
+  for (const scope of policy) {
+    // A scope that cannot be asked is a refusal, not a scope to skip: a
+    // personal purpose run by a sweep must not quietly become the
+    // workspace's or the deployment's bill.
+    if (scope === 'USER' && request.principal.kind !== 'user') {
+      return { ok: false, code: 'principal_required', scope, connectionId: null, absentScopes };
+    }
+    if (scope === 'WORKSPACE' && request.workspaceId === null) {
+      return { ok: false, code: 'workspace_required', scope, connectionId: null, absentScopes };
+    }
+
+    const atScope = reachable.filter((candidate) => candidate.scope === scope);
+    if (atScope.length === 0) {
+      absentScopes.push(scope);
+      continue;
+    }
+
+    const usable = atScope.filter(
+      (candidate) => unusableBecause(candidate, request.purpose) === null,
+    );
+    const [only] = usable;
+    if (usable.length === 1 && only !== undefined) {
+      return {
+        ok: true,
+        connectionId: only.id,
+        scope,
+        provider: only.provider,
+        billedTo: billingOf(only),
+        reason: 'policy',
+        absentScopes,
+      };
+    }
+    if (usable.length > 1) {
+      return { ok: false, code: 'connection_ambiguous', scope, connectionId: null, absentScopes };
+    }
+    // Present and unusable: the call stops here. Moving on to the next scope
+    // would be the silent fallback this resolver exists to rule out.
+    const [first] = atScope;
+    return {
+      ok: false,
+      code:
+        first === undefined
+          ? 'no_connection'
+          : (unusableBecause(first, request.purpose) ?? 'no_connection'),
+      scope,
+      connectionId: first?.id ?? null,
+      absentScopes,
+    };
+  }
+
+  return { ok: false, code: 'no_connection', scope: null, connectionId: null, absentScopes };
+}
+
+/**
+ * The additional authenticated data a connection's secret is encrypted under.
+ *
+ * Bound to scope, owner and provider, so a ciphertext copied onto another
+ * person's, another workspace's or another provider's row does not decrypt
+ * (the same idea as `calendarSecretPurpose`, ADR-109). Keys migrated from
+ * `workspace_credential` keep the purpose they were encrypted under
+ * (`secretBinding = LEGACY_PURPOSE`) until they are stored again.
+ */
+export function aiConnectionSecretPurpose(input: {
+  scope: AiConnectionScope;
+  ownerUserId: string | null;
+  workspaceId: string | null;
+  provider: string;
+}): string {
+  const owner = input.scope === 'USER' ? input.ownerUserId : input.workspaceId;
+  return `ai-provider-connection:${input.scope}:${owner ?? '-'}:${input.provider}`;
+}
+
+/** The purpose the keys stored before issue #406 were encrypted under. */
+export const LEGACY_WORKSPACE_KEY_PURPOSE = 'AI_OPENROUTER';

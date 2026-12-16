@@ -168,7 +168,7 @@ export function createDocumentCoverProcessor(dependencies: DocumentCoverDependen
 
     let key: Awaited<ReturnType<AiKeyResolver>>;
     try {
-      key = await dependencies.aiKeyFor(billingWorkspaceId);
+      key = await dependencies.aiKeyFor(billingWorkspaceId, { purpose: 'image' });
     } catch (error: unknown) {
       // A workspace key that cannot be read ends the cover, and the
       // deployment's key does not step in (issue #260, ADR-091). Nothing was

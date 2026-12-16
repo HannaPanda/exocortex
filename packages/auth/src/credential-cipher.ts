@@ -5,8 +5,9 @@ import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
  *
  * ADR-013 draws the line this file sits on: a setting is a preference and
  * never a credential, so a workspace's own provider key cannot live in
- * `setting` or `workspace_setting`. It lives in `workspace_credential`, and
- * everything in that table is encrypted here before it is written.
+ * `setting` or `workspace_setting`. It lives in `ai_provider_connection`
+ * (ADR-129; `workspace_credential` before it), and every stored secret there
+ * is encrypted here before it is written.
  *
  * AES-256-GCM rather than plain AES: the authentication tag makes a tampered
  * ciphertext fail loudly at `decrypt` instead of yielding plausible bytes that

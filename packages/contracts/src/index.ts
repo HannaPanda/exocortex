@@ -47,6 +47,7 @@ export * from './favorites';
 export * from './features';
 export * from './image-generation';
 export * from './inbox';
+export * from './inference-connections';
 export * from './invitations';
 export * from './jobs';
 export * from './knowledge-map';

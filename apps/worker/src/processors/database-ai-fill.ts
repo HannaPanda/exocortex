@@ -17,6 +17,7 @@ import {
   type AiRunStatus,
   type AiUsage,
   type DatabaseAiFillJob,
+  type InferencePurpose,
   parseAiFillAnswerText,
   type QUEUE_NAMES,
   type Settings,
@@ -50,7 +51,8 @@ export interface DatabaseAiFillDependencies {
   /** The same resolution an AI run uses, so the same key pays (ADR-090, ADR-091). */
   providerFor: (
     workspaceId: string,
-    providerId?: string,
+    providerId: string | undefined,
+    purpose: InferencePurpose,
   ) => Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter?: AiProvider }>;
   /** A client for the person who started the batch, its token carrying the batch's id. */
   runApiClientFor: ((userId: string, runId: string) => ExocortexApiClient) | null;
@@ -212,7 +214,11 @@ class FillBatch {
     const settings = await this.dependencies.settings(this.batch.workspaceId);
     let resolved: Resolved;
     try {
-      resolved = await this.dependencies.providerFor(this.batch.workspaceId, this.batch.provider);
+      resolved = await this.dependencies.providerFor(
+        this.batch.workspaceId,
+        this.batch.provider,
+        'fill',
+      );
     } catch (error) {
       if (!(error instanceof WorkspaceKeyUnreadableError)) throw error;
       this.logger.warn('AI fill refused: the workspace key cannot be read', {

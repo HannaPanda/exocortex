@@ -3,6 +3,7 @@ import {
   type AiUsage,
   DOCUMENT_ICON_NAME_PREFIX,
   DOCUMENT_ICON_NAMES,
+  type InferencePurpose,
   isLucideIconName,
   isSingleEmoji,
   PAGE_ICON_SUGGESTION_MAX,
@@ -38,7 +39,8 @@ export interface PageIconSuggestionDependencies {
   /** The same resolution an AI run uses, so the same key pays (ADR-090, ADR-091). */
   providerFor: (
     workspaceId: string,
-    providerId?: string,
+    providerId: string | undefined,
+    purpose: InferencePurpose,
   ) => Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter?: AiProvider }>;
   recordRun: ImageRunRecorder;
 }
@@ -114,7 +116,7 @@ export function createPageIconSuggestionProcessor(
 
     let resolved: Awaited<ReturnType<PageIconSuggestionDependencies['providerFor']>>;
     try {
-      resolved = await dependencies.providerFor(payload.workspaceId, payload.provider);
+      resolved = await dependencies.providerFor(payload.workspaceId, payload.provider, 'icon');
     } catch (error) {
       if (error instanceof WorkspaceKeyUnreadableError) {
         logger.warn('Icon suggestion refused: the workspace key cannot be read', {
