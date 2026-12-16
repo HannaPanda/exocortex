@@ -1030,6 +1030,16 @@
     },
     "where": "Administracja, Ustawienia, sekcja AI."
   },
+  "web-tarnmodus": {
+    "title": "Pobieranie stron chronionych weryfikacją botów",
+    "summary": "Jeśli zwykłe pobieranie zwróci tylko stronę weryfikacyjną typu „Just a moment…” zamiast treści, sztuczna inteligencja spróbuje ponownie za pomocą zamaskowanej przeglądarki. Nie ma ona profilu ani logowania, a każde pobranie rozpoczyna się na czysto.",
+    "details": {
+      "p1": "Wiele stron jest chronionych przed botami, na przykład przez Cloudflare. Zwykła przeglądarka używana do wyszukiwania często trafia tam jedynie na stronę weryfikacji. Tryb maskowania to druga przeglądarka, która zazwyczaj przechodzi takie testy i dostarcza właściwy tekst.",
+      "p2": "Włącza się automatycznie, gdy pierwsza próba wyraźnie zakończyła się tylko stroną weryfikacyjną, ale można go też zażądać wprost. Każda próba liczy się jako osobne pobranie. Jeśli usługa zawiedzie, zwracana jest odpowiedź ze zwykłego pobierania wraz z informacją o przyczynie.",
+      "p3": "Zamaskowana przeglądarka niczego nie zapamiętuje: brak profilu, logowania i plików cookie, a każde pobranie odbywa się w świeżym, pustym katalogu. Adresy wewnętrzne pozostają zablokowane tak samo jak przy zwykłym pobieraniu, a treść jest traktowana jako tekst zewnętrzny. Funkcję włącza się w ustawieniach; obszar roboczy może ją dla siebie wyłączyć."
+    },
+    "where": "Administracja, Ustawienia, sekcja AI."
+  },
   "fremdinhalte-sperre": {
     "title": "Po odczytaniu obcego tekstu AI nic już nie zapisuje",
     "summary": "Gdy tylko proces odczyta tekst, który mógł zostać napisany przez kogoś z zewnątrz (plik PDF, obraz, strona internetowa), operacje zapisu zostają zablokowane do końca tego uruchomienia. Dzięki temu polecenie ukryte w dokumencie staje się bezskuteczne.",

@@ -1030,6 +1030,16 @@
     },
     "where": "Administración, Ajustes, sección IA."
   },
+  "web-tarnmodus": {
+    "title": "Acceder a páginas protegidas por verificación antibot",
+    "summary": "Si la solicitud normal solo obtiene una página de verificación como «Just a moment…» en vez del contenido, la IA lo intenta de nuevo con un navegador camuflado. No tiene perfil ni inicio de sesión, y cada solicitud empieza de cero.",
+    "details": {
+      "p1": "Muchas páginas están protegidas contra bots, por ejemplo mediante Cloudflare. El navegador normal de búsqueda a menudo solo recibe la página de verificación. El modo camuflado es un segundo navegador que suele superar estas comprobaciones y obtiene el texto real.",
+      "p2": "Se activa de forma automática si se detecta que el primer intento solo devolvió una página de verificación, y también se puede solicitar expresamente. Cada intento cuenta como una solicitud independiente. Si el servicio falla, se devuelve la respuesta de la solicitud normal junto con una explicación.",
+      "p3": "El navegador camuflado no recuerda nada: ni perfil, ni inicio de sesión, ni cookies; cada solicitud se ejecuta en un directorio limpio y vacío. Las direcciones internas permanecen bloqueadas como en la solicitud normal, y el texto se trata como contenido externo. Se activa en los ajustes; un espacio de trabajo puede desactivarlo para sí mismo."
+    },
+    "where": "Administración, Ajustes, sección IA."
+  },
   "fremdinhalte-sperre": {
     "title": "Tras leer texto externo, la IA deja de escribir",
     "summary": "En cuanto una ejecución lee texto que podría haber sido escrito por alguien desde el exterior (un PDF, una imagen, una página web), las operaciones de escritura quedan bloqueadas durante el resto de la ejecución. Esto neutraliza cualquier instrucción oculta en un documento.",

@@ -3,14 +3,19 @@ import { Inject, Injectable } from '@nestjs/common';
 import {
   AiProviderError,
   checkPublicAddress,
+  looksLikeBotChallenge,
   readLinkTitle,
+  type StealthWebFetcher,
+  type StealthWebPage,
   type WebFetcher,
+  type WebPage,
   type WebSearcher,
 } from '@exocortex/ai';
 import { assertPolicy, canReadWorkspace, WorkspaceAccessService } from '@exocortex/auth';
 import {
   type LinkTitleRequest,
   type LinkTitleResponse,
+  type WebFetchMode,
   type WebFetchRequest,
   type WebFetchResponse,
   type WebSearchRequest,
@@ -23,7 +28,15 @@ import { currentCorrelationId } from '../common/correlation';
 import { LOGGER } from '../common/logger.provider';
 import { SettingsService } from '../platform/settings.service';
 
-import { WEB_FETCHER, WEB_SEARCHER } from './research-tokens';
+import { STEALTH_WEB_FETCHER, WEB_FETCHER, WEB_SEARCHER } from './research-tokens';
+
+/**
+ * How long the stealth browser may take for one page. Longer than Steel's 45 s,
+ * because getting past a bot check means waiting for it to let the browser in.
+ */
+const STEALTH_TIMEOUT_MS = 60_000;
+
+type FetchOutcome = Pick<WebFetchResponse, 'mode' | 'attempts' | 'challenge' | 'stealth'>;
 
 /**
  * Searching and reading the open web (issue #26).
@@ -37,7 +50,9 @@ import { WEB_FETCHER, WEB_SEARCHER } from './research-tokens';
  * 2. **May this address be fetched.** `checkPublicAddress` runs before Steel
  *    sees the URL, and again on the address Steel says it ended up at. The
  *    browser sits inside this host's Docker network, so this is the only fence
- *    between a model's sentence and Grafana's admin page.
+ *    between a model's sentence and Grafana's admin page. The stealth browser
+ *    (issue #407) gets the same two checks, and its own guard proxy plus the
+ *    host firewall for everything in between.
  * 3. **How much text comes back.** `ai.webResearchMaxChars`, applied here and
  *    announced as `truncated`, because a silently shortened page is one a model
  *    will summarize as though it had read the end.
@@ -52,6 +67,7 @@ export class ResearchService {
     @Inject(LOGGER) private readonly logger: Logger,
     @Inject(WEB_SEARCHER) private readonly searcher: WebSearcher | null,
     @Inject(WEB_FETCHER) private readonly fetcher: WebFetcher | null,
+    @Inject(STEALTH_WEB_FETCHER) private readonly stealth: StealthWebFetcher | null,
     private readonly access: WorkspaceAccessService,
     private readonly settings: SettingsService,
   ) {}
@@ -102,48 +118,142 @@ export class ResearchService {
     request: WebFetchRequest;
   }): Promise<WebFetchResponse> {
     const settings = await this.authorize(input.workspaceId, input.userId);
-    const fetcher = this.fetcher;
-    if (fetcher === null) {
-      throw new AppError('web_research_unavailable', 'No browser is configured (STEEL_BASE_URL)');
-    }
+    const mode: WebFetchMode = input.request.mode ?? 'auto';
+    const stealthState = this.stealthState(settings.stealthEnabled);
 
     const checked = await checkPublicAddress(input.request.url);
     if (!checked.allowed) throw refusedAddress(checked.reason, checked.detail);
 
     const startedAt = Date.now();
-    const page = await asApiError(() =>
-      fetcher.fetch({ url: checked.url, correlationId: currentCorrelationId() }),
-    );
+    const answer = (page: WebPage, outcome: FetchOutcome): WebFetchResponse => {
+      const maxChars = Math.min(input.request.maxChars ?? settings.maxChars, settings.maxChars);
+      const truncated = page.markdown.length > maxChars;
+      return {
+        requestedUrl: checked.url,
+        url: page.url,
+        title: page.title,
+        description: page.description,
+        statusCode: page.statusCode,
+        markdown: truncated ? page.markdown.slice(0, maxChars) : page.markdown,
+        truncated,
+        links: input.request.includeLinks ? page.links.map((link) => ({ ...link })) : [],
+        tookMs: Date.now() - startedAt,
+        ...outcome,
+      };
+    };
 
-    // The address the browser ended up at is checked too. A redirect is the
-    // cheapest way past a check that only looks at what was typed, and the
-    // cost of being wrong here is the whole point of the check.
-    if (page.url !== checked.url) {
-      const afterRedirect = await checkPublicAddress(page.url);
-      if (!afterRedirect.allowed) {
-        this.logger.info('A redirect left the public internet', {
-          workspaceId: input.workspaceId,
-          from: checked.url,
-          reason: afterRedirect.reason,
-        });
-        throw refusedAddress(afterRedirect.reason, afterRedirect.detail);
-      }
+    // The stealth browser alone: asked for by name, or the only browser there is.
+    const steel = this.fetcher;
+    if (mode === 'stealth' || (steel === null && mode === 'auto' && stealthState === 'ready')) {
+      const page = await this.fetchStealthily(input.workspaceId, checked.url, stealthState);
+      return answer(page, {
+        mode: 'stealth',
+        attempts: 1,
+        challenge: page.blocked || looksLikeBotChallenge(page),
+        stealth: 'used',
+      });
+    }
+    if (steel === null) {
+      throw new AppError('web_research_unavailable', 'No browser is configured (STEEL_BASE_URL)');
     }
 
-    const maxChars = Math.min(input.request.maxChars ?? settings.maxChars, settings.maxChars);
-    const truncated = page.markdown.length > maxChars;
+    const page = await asApiError(() =>
+      steel.fetch({ url: checked.url, correlationId: currentCorrelationId() }),
+    );
+    await this.checkLanding(input.workspaceId, checked.url, page.url);
 
-    return {
-      requestedUrl: checked.url,
-      url: page.url,
-      title: page.title,
-      description: page.description,
-      statusCode: page.statusCode,
-      markdown: truncated ? page.markdown.slice(0, maxChars) : page.markdown,
-      truncated,
-      links: input.request.includeLinks ? page.links.map((link) => ({ ...link })) : [],
-      tookMs: Date.now() - startedAt,
-    };
+    const challenge = looksLikeBotChallenge(page);
+    if (mode === 'standard' || !challenge) {
+      return answer(page, { mode: 'standard', attempts: 1, challenge, stealth: 'not_needed' });
+    }
+    if (stealthState !== 'ready') {
+      return answer(page, { mode: 'standard', attempts: 1, challenge, stealth: stealthState });
+    }
+
+    // Steel got a bot check. The second attempt is the stealth browser, and it
+    // counts as a fetch of its own (the worker reads `attempts`). When the
+    // service fails, Steel's answer still goes back, saying why it is the
+    // only one: a run must never hang on a second browser.
+    let second: StealthWebPage;
+    try {
+      second = await this.fetchStealthily(input.workspaceId, checked.url, stealthState);
+    } catch (error) {
+      if (!(error instanceof AppError) || error.code === 'web_address_refused') throw error;
+      const stealth = error.code === 'web_fetch_failed' ? 'failed' : 'unavailable';
+      this.logger.warn('The stealth browser could not stand in for Steel', {
+        workspaceId: input.workspaceId,
+        host: hostOf(checked.url),
+        outcome: stealth,
+        reason: error.message,
+      });
+      return answer(page, { mode: 'standard', attempts: 2, challenge, stealth });
+    }
+    return answer(second, {
+      mode: 'stealth',
+      attempts: 2,
+      challenge: second.blocked || looksLikeBotChallenge(second),
+      stealth: 'used',
+    });
+  }
+
+  /** Whether the stealth browser may be asked, as the outcome word when it may not. */
+  private stealthState(enabled: boolean): 'ready' | 'switched_off' | 'not_configured' {
+    if (!enabled) return 'switched_off';
+    return this.stealth === null ? 'not_configured' : 'ready';
+  }
+
+  /**
+   * One page through the stealth service (issue #407), with the same landing
+   * check as Steel's. The service's own guard keeps the browser off private
+   * addresses while the page loads; this is the check on where it ended up.
+   */
+  private async fetchStealthily(
+    workspaceId: string,
+    url: string,
+    state: 'ready' | 'switched_off' | 'not_configured',
+  ): Promise<StealthWebPage> {
+    const stealth = this.stealth;
+    if (state === 'switched_off' || stealth === null) {
+      throw new AppError(
+        'web_research_unavailable',
+        state === 'switched_off'
+          ? 'Fetching with the stealth browser is switched off (ai.webStealthFetchEnabled)'
+          : 'No stealth browser is configured (STEALTH_FETCH_BASE_URL)',
+      );
+    }
+    const page = await asApiError(() =>
+      stealth.fetch({ url, timeoutMs: STEALTH_TIMEOUT_MS, correlationId: currentCorrelationId() }),
+    );
+    if (page.refusedRequests > 0) {
+      this.logger.info('The stealth browser was kept off private addresses', {
+        workspaceId,
+        host: hostOf(url),
+        refused: page.refusedRequests,
+      });
+    }
+    await this.checkLanding(workspaceId, url, page.url);
+    return page;
+  }
+
+  /**
+   * The address the browser ended up at is checked too. A redirect is the
+   * cheapest way past a check that only looks at what was typed, and the cost
+   * of being wrong here is the whole point of the check.
+   */
+  private async checkLanding(
+    workspaceId: string,
+    requested: string,
+    landed: string,
+  ): Promise<void> {
+    if (landed === requested) return;
+    const afterRedirect = await checkPublicAddress(landed);
+    if (afterRedirect.allowed) return;
+    this.logger.info('A redirect left the public internet', {
+      workspaceId,
+      from: requested,
+      reason: afterRedirect.reason,
+    });
+    throw refusedAddress(afterRedirect.reason, afterRedirect.detail);
   }
 
   /**
@@ -183,7 +293,7 @@ export class ResearchService {
   private async authorize(
     workspaceId: string,
     userId: string,
-  ): Promise<{ maxChars: number; maxResults: number }> {
+  ): Promise<{ maxChars: number; maxResults: number; stealthEnabled: boolean }> {
     const role = await this.access.findRole(workspaceId, userId);
     assertPolicy(canReadWorkspace(role));
 
@@ -194,6 +304,7 @@ export class ResearchService {
     return {
       maxChars: settings['ai.webResearchMaxChars'],
       maxResults: settings['ai.webSearchMaxResults'],
+      stealthEnabled: settings['ai.webStealthFetchEnabled'],
     };
   }
 }
@@ -226,7 +337,9 @@ async function asApiError<T>(run: () => Promise<T>): Promise<T> {
   } catch (error) {
     if (error instanceof AiProviderError) {
       const code =
-        error.code === 'web_fetch_failed' ? 'web_fetch_failed' : 'ai_provider_unavailable';
+        error.code === 'web_fetch_failed' || error.code === 'web_address_refused'
+          ? error.code
+          : 'ai_provider_unavailable';
       throw new AppError(code, error.message);
     }
     throw error;

@@ -1683,6 +1683,32 @@ A request the API makes itself, the URL attachment fetch, has no rebinding gap:
 it hands the socket `publicOnlyLookup`, so the check and the connection are one
 resolution (issue #178, addendum to ADR-033).
 
+### The stealth browser (issue #407, ADR-130)
+
+Some sites answer Steel with a bot check ("Just a moment...", a Turnstile box,
+a bare 403) instead of the page. `exo_web_fetch` takes `mode`: `standard` is
+Steel alone, `stealth` asks the stealth fetch service (`deploy/stealth-fetch`,
+a patched Chromium driven by Scrapling, with no profile and no login), and
+`auto`, the default, reads with Steel and asks the stealth service once more
+when `looksLikeBotChallenge` (`packages/ai/src/bot-challenge.ts`) reads Steel's
+answer as a bot check. `exo_clip` with `fetchPage` reads the same way.
+
+The answer says which browser it came from (`mode`), how many renders it cost
+(`attempts`), whether it is still a bot check (`challenge`) and, as one word,
+what happened about the stealth browser (`stealth`: `not_needed`, `used`,
+`switched_off`, `not_configured`, `unavailable`, `failed`). When the service is
+down, Steel's answer goes back with `unavailable` instead of an error, so a run
+never hangs on the second browser. The worker counts `attempts` against
+`ai.webResearchMaxFetchesPerRun`, and on the last unit of that budget it sends
+`auto` as `standard`, so a run never renders more pages than its budget.
+
+Whether a workspace may use it is `ai.webStealthFetchEnabled` (off by default,
+a workspace may only switch it off); whether the deployment has it is
+`STEALTH_FETCH_BASE_URL`. The text is web text either way (ADR-030). The
+address checks are the same two as for Steel, and in between, the service's
+guard proxy and the host firewall keep the browser on the public internet
+(ADR-130).
+
 ### Budgets and what comes back
 
 `ai.webResearchMaxChars` caps one page and the answer says `truncated` rather

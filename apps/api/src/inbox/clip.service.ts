@@ -99,6 +99,9 @@ export class ClipService {
         url: input.request.url,
         maxChars: MAX_ARTICLE_CHARS,
         includeLinks: false,
+        // The same way as exo_web_fetch (ADR-037): Steel, and the stealth
+        // browser after a bot check where the workspace allows it (#407).
+        mode: 'auto',
       },
     });
   }

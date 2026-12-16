@@ -1311,6 +1311,20 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   today's behaviour as `INFERENCE_POLICIES`; no purpose reaches `USER` yet,
   and the background paths still reading the deployment keys are listed in
   the ADR for stage 3.
+- ADR-130: a stealth fetch is a second browser with no memory. The stealth
+  service (`deploy/stealth-fetch`, Scrapling's patched Chromium) is reached
+  over REST from `apps/api` at `STEALTH_FETCH_BASE_URL`, and nothing of it
+  enters `apps/` or `packages/`. Every request is a new process in a new
+  empty tmpfs directory, deleted afterwards: no profile, login, cookie or
+  volume. `exo_web_fetch` takes `mode` (`auto` tries Steel first and asks the
+  service once more after a bot check, `standard`, `stealth`); the answer
+  names `mode`, `attempts`, `challenge` and the `stealth` outcome, a failed
+  service returns Steel's answer as `unavailable`, and the worker counts
+  `attempts` against the run's fetch budget and sends `auto` as `standard` on
+  its last unit. `ai.webStealthFetchEnabled` defaults off and a workspace may
+  only switch it off. The address guarantee is the API's two checks plus the
+  container's guard proxy (every connection, dialled at the address judged)
+  and the host firewall on `br-stealth`; the text stays web text (ADR-030).
   Full list: `docs/adr/`.
 
 ## How to extend the system

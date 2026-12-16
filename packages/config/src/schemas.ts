@@ -105,6 +105,14 @@ export const aiSchema = z.object({
   /** Sent as `steel-api-key`. A self-hosted Steel asks for none, so this stays unset here. */
   STEEL_API_KEY: z.string().trim().optional(),
   /**
+   * Base URL of the stealth fetch service (`deploy/stealth-fetch`, issue
+   * #407), e.g. `http://127.0.0.1:8092`. Unset means there is no second
+   * browser: `mode: "stealth"` answers "not configured" and `auto` keeps
+   * Steel's answer. Whether a workspace may use it is
+   * `ai.webStealthFetchEnabled`, which defaults to off on top of this.
+   */
+  STEALTH_FETCH_BASE_URL: z.url().optional(),
+  /**
    * Base URL of a SearXNG instance, e.g. `http://127.0.0.1:8090`. Unset means
    * `exo_web_search` does not exist at all, which is the honest state: without
    * a search source a run needs an address it already knows, and that is

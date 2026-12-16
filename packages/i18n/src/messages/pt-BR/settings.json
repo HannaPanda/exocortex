@@ -406,6 +406,10 @@
         "label": "Resultados por busca",
         "help": "Limite máximo de resultados para uma busca na web."
       },
+      "webStealthFetchEnabled": {
+        "label": "Modo camuflado ao buscar",
+        "help": "Permite que a IA busque uma página com um navegador camuflado quando a busca normal recebe apenas uma página de verificação de bots, ou quando ela solicita isso expressamente. Sem perfil e sem login, cada busca começa do zero. Requer o serviço “stealth-fetch” no servidor; uma segunda tentativa conta como uma busca separada."
+      },
       "externalMcpEnabled": {
         "label": "Servidores MCP externos",
         "help": "Permite que espaços de trabalho conectem servidores MCP externos, cujas ferramentas a IA pode usar. Desativado por padrão: com isso, solicitações e argumentos de ferramentas saem deste servidor para endereços externos. Cada ferramenta fica bloqueada até que alguém a autorize manualmente."

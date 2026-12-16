@@ -406,6 +406,10 @@
         "label": "Resultados por búsqueda",
         "help": "Límite superior para la lista de resultados de una búsqueda web."
       },
+      "webStealthFetchEnabled": {
+        "label": "Modo sigiloso al obtener contenido",
+        "help": "Permite que la IA obtenga una página con un navegador camuflado si la obtención normal solo recibe una página de verificación antibot, o si la solicita expresamente. Sin perfil y sin inicio de sesión: cada intento empieza desde cero. Requiere el servicio «stealth-fetch» en el servidor; un segundo intento cuenta como una solicitud independiente."
+      },
       "externalMcpEnabled": {
         "label": "Servidores MCP externos",
         "help": "Permite a los espacios de trabajo conectar servidores MCP externos cuyas herramientas pueda usar la IA. Desactivado hasta que alguien lo active: las solicitudes y los argumentos de las herramientas van desde este servidor a direcciones externas. Cada herramienta permanece bloqueada hasta que una persona la apruebe."

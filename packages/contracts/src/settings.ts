@@ -306,6 +306,18 @@ export const settingsSchema = z.object({
   /** Hits one search returns. Above this the engines' own long tail is noise. */
   'ai.webSearchMaxResults': z.number().int().min(1).max(50).default(8),
   /**
+   * Whether web research may read a page with the stealth browser
+   * (`STEALTH_FETCH_BASE_URL`, issue #407): asked for with `mode: "stealth"`,
+   * or as a second attempt when Steel got a bot check instead of the page.
+   *
+   * Off by default, for the reason `ai.webResearchEnabled` is: a deployment
+   * that never set up the service must not change behaviour on an update,
+   * and getting past a site's bot check is a decision somebody makes. It
+   * changes nothing about trust: the text is fenced as web text either way
+   * (ADR-030), and the address checks are the same (ADR-033).
+   */
+  'ai.webStealthFetchEnabled': z.boolean().default(false),
+  /**
    * Whether a workspace may connect somebody else's MCP server for the
    * built-in AI (issue #196, ADR-086).
    *
@@ -1046,6 +1058,8 @@ export const SETTING_SCOPES = {
   'ai.webResearchMaxChars': 'workspace',
   'ai.webResearchMaxFetchesPerRun': 'workspace',
   'ai.webSearchMaxResults': 'workspace',
+  /** Like `ai.webResearchEnabled`: a workspace may only switch it off. */
+  'ai.webStealthFetchEnabled': 'workspace',
   /** Which hosts this deployment talks to is a fact about the host, not a workspace's choice. */
   'ai.externalMcpEnabled': 'deployment',
   'ai.externalMcpTimeoutSeconds': 'deployment',
@@ -1228,6 +1242,7 @@ export const SETTING_CEILINGS: readonly WorkspaceSettingKey[] = [
   'ai.webResearchMaxChars',
   'ai.webResearchMaxFetchesPerRun',
   'ai.webSearchMaxResults',
+  'ai.webStealthFetchEnabled',
   'memory.recallMaxChars',
   'memory.recallMaxResults',
   /*

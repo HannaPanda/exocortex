@@ -23,6 +23,16 @@ import { type AncestorChain, mutationScopeFor, type RunGrant } from './tool-scop
  */
 export const WEB_FETCH_TOOL = 'exo_web_fetch';
 
+/**
+ * Browser renders a web fetch reported (issue #407): `auto` asks the stealth
+ * browser after a bot check, and that second render counts like a fetch of its
+ * own. Read from the answer, because only the API knows whether it happened.
+ */
+function webFetchAttempts(data: unknown): number {
+  if (typeof data !== 'object' || data === null || !('attempts' in data)) return 0;
+  return typeof data.attempts === 'number' ? data.attempts : 0;
+}
+
 /** A call the gate refused, as the loop hands it back to the model. */
 export interface GateRefusal {
   text: string;
@@ -39,6 +49,11 @@ export interface GatePass {
   scope: MutationScope | undefined;
   /** The second reviewer's verdict, when one was asked and said yes. */
   review?: AiRunAutonomyReview;
+  /**
+   * A web fetch that holds the run's last unit of budget (issue #407): it may
+   * render one page and no second one, so `auto` is read as `standard`.
+   */
+  webFetchSingleAttempt?: true;
 }
 
 export interface ToolGate {
@@ -56,8 +71,12 @@ export interface ToolGate {
     /** The run's own client, for the proposal a doubted write becomes. */
     client: () => ExocortexApiClient;
   }): Promise<GateRefusal | GateDiversion | GatePass>;
-  /** Books a finished call: a page created in a granted subtree counts against the run. */
-  settle(pass: GatePass, isError: boolean): void;
+  /**
+   * Books a finished call: a page created in a granted subtree counts against
+   * the run, and so does the second browser a web fetch asked (issue #407),
+   * read from the answer's `attempts`.
+   */
+  settle(pass: GatePass, isError: boolean, data?: unknown): void;
 }
 
 export interface ToolGateInput {
@@ -140,6 +159,10 @@ export function createToolGate(input: ToolGateInput): ToolGate {
         }
         webFetches += 1;
       }
+      const single: Pick<GatePass, 'webFetchSingleAttempt'> =
+        tool.name === WEB_FETCH_TOOL && webFetches >= input.webFetchesPerRun
+          ? { webFetchSingleAttempt: true }
+          : {};
       if (input.reviewer && needsReview(tool, scope, untrustedOrigins)) {
         const outcome = await input.reviewer.review({
           toolName: tool.name,
@@ -149,12 +172,13 @@ export function createToolGate(input: ToolGateInput): ToolGate {
           correlationId,
         });
         if (!outcome.proceed) return outcome.diversion;
-        return { scope, review: outcome.review };
+        return { scope, review: outcome.review, ...single };
       }
-      return { scope };
+      return { scope, ...single };
     },
-    settle(pass, isError) {
+    settle(pass, isError, data) {
       if (pass.scope?.creates === true && !isError) pagesCreated += 1;
+      if (webFetchAttempts(data) === 2) webFetches += 1;
     },
   };
 }

@@ -2,7 +2,9 @@ import { Module } from '@nestjs/common';
 
 import {
   createOptionalSearxngWebSearcher,
+  createOptionalStealthWebFetcher,
   createOptionalSteelWebFetcher,
+  type StealthWebFetcher,
   type WebFetcher,
   type WebSearcher,
 } from '@exocortex/ai';
@@ -13,7 +15,7 @@ import { API_ENV, LOGGER } from '../common/logger.provider';
 
 import { ResearchController } from './research.controller';
 import { ResearchService } from './research.service';
-import { WEB_FETCHER, WEB_SEARCHER } from './research-tokens';
+import { STEALTH_WEB_FETCHER, WEB_FETCHER, WEB_SEARCHER } from './research-tokens';
 
 @Module({
   controllers: [ResearchController],
@@ -38,6 +40,14 @@ import { WEB_FETCHER, WEB_SEARCHER } from './research-tokens';
           apiKey: env.STEEL_API_KEY,
           logger,
         }),
+    },
+    {
+      // Null unless STEALTH_FETCH_BASE_URL is set (issue #407): most
+      // deployments have no second browser, and `auto` then keeps Steel's answer.
+      provide: STEALTH_WEB_FETCHER,
+      inject: [API_ENV, LOGGER],
+      useFactory: (env: ApiEnv, logger: Logger): StealthWebFetcher | null =>
+        createOptionalStealthWebFetcher({ baseUrl: env.STEALTH_FETCH_BASE_URL, logger }),
     },
   ],
   exports: [ResearchService],

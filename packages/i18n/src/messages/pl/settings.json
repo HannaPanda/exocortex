@@ -406,6 +406,10 @@
         "label": "Wyniki na wyszukiwanie",
         "help": "Górny limit wyników wyszukiwania w sieci."
       },
+      "webStealthFetchEnabled": {
+        "label": "Tryb maskowania podczas pobierania",
+        "help": "Pozwala AI pobrać stronę za pomocą zamaskowanej przeglądarki, jeśli zwykłe pobieranie trafi na stronę weryfikacji botów lub gdy AI wyraźnie tego zażąda. Bez profilu i bez logowania, każde pobranie zaczyna się od zera. Wymaga usługi „stealth-fetch” na serwerze; druga próba liczy się jako osobne pobranie."
+      },
       "externalMcpEnabled": {
         "label": "Zewnętrzne serwery MCP",
         "help": "Zezwala obszarom roboczym na podłączanie zewnętrznych serwerów MCP, z których narzędzi może potem korzystać AI. Domyślnie wyłączone: powoduje wysyłanie zapytań i argumentów narzędzi z tego serwera na obce adresy. Każde narzędzie jest zablokowane, dopóki człowiek go nie zatwierdzi."

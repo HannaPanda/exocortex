@@ -308,7 +308,10 @@ traffic from your server to addresses a model chooses. It needs two containers
 to be useful, and neither is configured by default -- SearXNG finds addresses
 (`SEARXNG_BASE_URL`), a Steel browser reads the page behind one
 (`STEEL_BASE_URL`). With neither set, the switch can be on and the tools still
-report that nothing is configured.
+report that nothing is configured. A third container is optional: the stealth
+fetch service (`deploy/stealth-fetch`, `STEALTH_FETCH_BASE_URL`) reads pages
+that answer Steel with a bot check, without a profile or a login
+([ADR-130](adr/ADR-130-a-stealth-fetch-is-a-second-browser-with-no-memory.md)).
 
 | Setting                          | Meaning                                                                                                                                                                                                   |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -316,6 +319,7 @@ report that nothing is configured.
 | `ai.webResearchMaxChars`         | Cap on the text of one fetched page. What is cut is announced as cut, so nothing summarises an ending it never read.                                                                                      |
 | `ai.webResearchMaxFetchesPerRun` | Pages one run may read. `0` takes the fetch tool out of the catalogue and leaves searching in place. The budget is spent on the attempt, not on the page, so a broken address cannot be retried for ever. |
 | `ai.webSearchMaxResults`         | Hits one search returns.                                                                                                                                                                                  |
+| `ai.webStealthFetchEnabled`      | Whether a page may be read with the stealth browser (issue #407): asked for with `mode: "stealth"`, or as a second attempt after Steel got a bot check. Off by default; needs `STEALTH_FETCH_BASE_URL`.   |
 
 A fetched page is foreign text, so `ai.untrustedContentPolicy` applies to it the
 way it applies to an uploaded PDF: after a run has read one, mutating tools are

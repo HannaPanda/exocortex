@@ -1030,6 +1030,16 @@
     },
     "where": "Administration, Paramètres, section IA."
   },
+  "web-tarnmodus": {
+    "title": "Récupérer des pages derrière une vérification anti-robot",
+    "summary": "Si la récupération normale n’obtient qu’une page de vérification du type « Just a moment… » au lieu du contenu, l’IA réessaie une deuxième fois avec un navigateur camouflé. Il n’a ni profil ni connexion, et chaque récupération repart de zéro.",
+    "details": {
+      "p1": "De nombreuses pages sont protégées par un système anti-robot, par exemple Cloudflare. Le navigateur standard utilisé pour les recherches n’y obtient souvent que la page de vérification. Le mode furtif est un second navigateur qui franchit généralement ces contrôles et extrait ensuite le véritable texte.",
+      "p2": "Il prend automatiquement le relais lorsque la première tentative n’aboutit visiblement qu’à une page de contrôle, et tu peux aussi le demander explicitement. Chaque tentative compte comme une requête distincte. Si le service échoue, la réponse de la récupération normale est renvoyée, accompagnée d’une explication.",
+      "p3": "Le navigateur camouflé ne retient rien : pas de profil, pas de connexion, pas de cookies, chaque requête s’effectue dans un répertoire vierge et temporaire. Les adresses internes restent bloquées comme pour la récupération normale, et le texte obtenu est considéré comme un contenu externe. Il s’active dans les paramètres ; un espace de travail peut le désactiver pour son propre usage."
+    },
+    "where": "Administration, Paramètres, section IA."
+  },
   "fremdinhalte-sperre": {
     "title": "Après un texte tiers, l’IA n’écrit plus rien",
     "summary": "Dès qu’une exécution a lu du texte susceptible d’avoir été rédigé de l’extérieur (un PDF, une image, une page web), les opérations d’écriture sont verrouillées pour le reste de l’exécution. Cela neutralise toute consigne dissimulée dans un document.",

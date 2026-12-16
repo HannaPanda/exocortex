@@ -21,6 +21,10 @@ function page(overrides: Partial<WebFetchResponse> = {}): WebFetchResponse {
     truncated: false,
     links: [],
     tookMs: 12,
+    mode: 'standard',
+    attempts: 1,
+    challenge: false,
+    stealth: 'not_needed',
     ...overrides,
   };
 }

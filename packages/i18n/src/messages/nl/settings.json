@@ -406,6 +406,10 @@
         "label": "Resultaten per zoekopdracht",
         "help": "Bovengrens voor de resultatenlijst van een zoekopdracht op het web."
       },
+      "webStealthFetchEnabled": {
+        "label": "Stealth-modus bij ophalen",
+        "help": "Staat de AI toe om een pagina met een gecamoufleerde browser op te halen als het normale ophalen alleen een botcontrolepagina oplevert, of wanneer de AI hier uitdrukkelijk om vraagt. Zonder profiel en zonder aanmelding; elke poging begint blanco. Vereist de service „stealth-fetch” op de server; een tweede poging telt als een apart verzoek."
+      },
       "externalMcpEnabled": {
         "label": "Externe MCP-servers",
         "help": "Hiermee kunnen werkruimtes externe MCP-servers koppelen, waarvan de AI de tools vervolgens kan gebruiken. Staat uit totdat iemand het inschakelt: hierbij gaan verzoeken en tool-argumenten vanaf deze server naar externe adressen. Elke tool blijft geblokkeerd totdat een mens deze goedkeurt."

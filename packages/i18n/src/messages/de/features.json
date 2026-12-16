@@ -1030,6 +1030,16 @@
     },
     "where": "Verwaltung, Einstellungen, Abschnitt KI."
   },
+  "web-tarnmodus": {
+    "title": "Seiten hinter einer Bot-Prüfung abrufen",
+    "summary": "Bekommt der normale Abruf nur eine Prüfseite wie „Just a moment…“ statt des Inhalts, versucht es die KI ein zweites Mal mit einem getarnten Browser. Der hat kein Profil und keine Anmeldung, und jeder Abruf beginnt leer.",
+    "details": {
+      "p1": "Viele Seiten stehen hinter einem Bot-Schutz, zum Beispiel von Cloudflare. Der normale Browser der Recherche bekommt dort oft nur die Prüfseite. Der Tarnmodus ist ein zweiter Browser, der solche Prüfungen meist besteht und dann den eigentlichen Text liefert.",
+      "p2": "Er springt von selbst ein, wenn der erste Versuch erkennbar nur eine Prüfseite war, und lässt sich auch ausdrücklich verlangen. Jeder Versuch zählt als eigener Abruf. Fällt der Dienst aus, kommt die Antwort des normalen Abrufs zurück, mit einem Hinweis, warum.",
+      "p3": "Der getarnte Browser merkt sich nichts: kein Profil, keine Anmeldung, keine Cookies, jeder Abruf in einem frischen, leeren Verzeichnis. Interne Adressen bleiben gesperrt wie beim normalen Abruf, und der Text gilt als fremder Text. Eingeschaltet wird er in den Einstellungen; ein Arbeitsbereich kann ihn für sich ausschalten."
+    },
+    "where": "Verwaltung, Einstellungen, Abschnitt KI."
+  },
   "fremdinhalte-sperre": {
     "title": "Nach fremdem Text schreibt die KI nichts mehr",
     "summary": "Sobald ein Lauf Text gelesen hat, den jemand von außen geschrieben haben könnte (ein PDF, ein Bild, eine Webseite), sind Schreibvorgänge für den Rest des Laufs gesperrt. Das macht eine Anweisung, die in einem Dokument versteckt ist, wirkungslos.",

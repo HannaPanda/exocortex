@@ -1030,6 +1030,16 @@
     },
     "where": "Amministrazione, Impostazioni, sezione IA."
   },
+  "web-tarnmodus": {
+    "title": "Recuperare pagine protette da verifica anti-bot",
+    "summary": "Se il normale recupero ottiene solo una pagina di verifica come „Just a moment…“ invece del contenuto, l’IA riprova una seconda volta con un browser mimetizzato. Non ha profilo né accesso, e ogni richiesta parte da zero.",
+    "details": {
+      "p1": "Molte pagine sono protette da sistemi anti-bot, ad esempio di Cloudflare. Il normale browser della ricerca vi trova spesso solo la pagina di verifica. La modalità mimetizzata è un secondo browser che di solito supera tali verifiche e restituisce quindi il testo effettivo.",
+      "p2": "Subentra automaticamente quando il primo tentativo mostra palesemente solo una pagina di verifica, e può anche essere richiesta esplicitamente. Ogni tentativo conta come un recupero a sé stante. Se il servizio non è disponibile, viene restituita la risposta del recupero normale, con una nota che ne spiega il motivo.",
+      "p3": "Il browser mimetizzato non memorizza nulla: nessun profilo, nessun accesso, nessun cookie; ogni recupero avviene in una directory nuova e vuota. Gli indirizzi interni rimangono bloccati come nel recupero normale e il testo viene trattato come testo esterno. Si attiva nelle impostazioni; un’area di lavoro può disattivarlo per sé."
+    },
+    "where": "Amministrazione, Impostazioni, sezione IA."
+  },
   "fremdinhalte-sperre": {
     "title": "Dopo un testo estraneo, l’IA non scrive più nulla",
     "summary": "Non appena un’esecuzione legge un testo che potrebbe essere stato scritto da qualcuno all’esterno (un PDF, un’immagine, una pagina web), le operazioni di scrittura vengono bloccate per il resto dell’esecuzione. Questo rende inefficace un’istruzione nascosta in un documento.",

@@ -406,6 +406,10 @@
         "label": "Results per search",
         "help": "Upper limit for web search results."
       },
+      "webStealthFetchEnabled": {
+        "label": "Stealth mode when fetching",
+        "help": "Allows the AI to fetch a page using a stealth browser if the standard fetch only gets a bot challenge page, or if it explicitly requests it. Without a profile and without logging in; every fetch starts blank. Requires the “stealth-fetch” service on the server; a second attempt counts as a separate fetch."
+      },
       "externalMcpEnabled": {
         "label": "External MCP servers",
         "help": "Allows workspaces to connect external MCP servers whose tools the AI can then use. Off until someone turns it on: requests and tool arguments travel from this server to external addresses. Each tool remains blocked until a human approves it."

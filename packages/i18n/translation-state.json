@@ -19648,6 +19648,30 @@
       "source": "1196095f393aadcb",
       "output": "6fe03ddbae1bce4e"
     },
+    "features.web-tarnmodus.details.p1": {
+      "source": "b4187b1dfc0bddfc",
+      "output": "f69949dfbfa3e001"
+    },
+    "features.web-tarnmodus.details.p2": {
+      "source": "a8d569751dbb1300",
+      "output": "97d825bf6200cdca"
+    },
+    "features.web-tarnmodus.details.p3": {
+      "source": "7a09c8b8f477e647",
+      "output": "bef21b3f2444dff6"
+    },
+    "features.web-tarnmodus.summary": {
+      "source": "a558b0309b1adf16",
+      "output": "9350388158e6e219"
+    },
+    "features.web-tarnmodus.title": {
+      "source": "63f2e9ed364e12da",
+      "output": "780fb3aba75314bf"
+    },
+    "features.web-tarnmodus.where": {
+      "source": "1196095f393aadcb",
+      "output": "6fe03ddbae1bce4e"
+    },
     "features.werkzeugauswahl-jev.details.p1": {
       "source": "daee7cb817c9b5e7",
       "output": "93009ddbf770fb32"
@@ -25087,6 +25111,14 @@
     "settings.keys.ai.webSearchMaxResults.label": {
       "source": "0eb726130081496b",
       "output": "d71c80948b5df7d0"
+    },
+    "settings.keys.ai.webStealthFetchEnabled.help": {
+      "source": "c6eba48ab2ef2464",
+      "output": "a7208eb6f2363d7e"
+    },
+    "settings.keys.ai.webStealthFetchEnabled.label": {
+      "source": "8ec569f722e44de2",
+      "output": "03fbc7f9e22dd884"
     },
     "settings.keys.ai.writeMode.help": {
       "source": "8eeb0c6b18693eb8",
@@ -52070,6 +52102,30 @@
       "source": "1196095f393aadcb",
       "output": "510c52afecc754d9"
     },
+    "features.web-tarnmodus.details.p1": {
+      "source": "b4187b1dfc0bddfc",
+      "output": "f433942356216648"
+    },
+    "features.web-tarnmodus.details.p2": {
+      "source": "a8d569751dbb1300",
+      "output": "3ed95bf08f3cb21d"
+    },
+    "features.web-tarnmodus.details.p3": {
+      "source": "7a09c8b8f477e647",
+      "output": "700b01e1016cff72"
+    },
+    "features.web-tarnmodus.summary": {
+      "source": "a558b0309b1adf16",
+      "output": "2cab0b259f2baf57"
+    },
+    "features.web-tarnmodus.title": {
+      "source": "63f2e9ed364e12da",
+      "output": "cee12c8f691b48c9"
+    },
+    "features.web-tarnmodus.where": {
+      "source": "1196095f393aadcb",
+      "output": "510c52afecc754d9"
+    },
     "features.werkzeugauswahl-jev.details.p1": {
       "source": "daee7cb817c9b5e7",
       "output": "274b29bc43799525"
@@ -57509,6 +57565,14 @@
     "settings.keys.ai.webSearchMaxResults.label": {
       "source": "0eb726130081496b",
       "output": "d644d38018efe7fd"
+    },
+    "settings.keys.ai.webStealthFetchEnabled.help": {
+      "source": "c6eba48ab2ef2464",
+      "output": "1f72fe617bed5d26"
+    },
+    "settings.keys.ai.webStealthFetchEnabled.label": {
+      "source": "8ec569f722e44de2",
+      "output": "b561a3f959fa3169"
     },
     "settings.keys.ai.writeMode.help": {
       "source": "8eeb0c6b18693eb8",
@@ -84492,6 +84556,30 @@
       "source": "1196095f393aadcb",
       "output": "6162f4dfd4c90ed4"
     },
+    "features.web-tarnmodus.details.p1": {
+      "source": "b4187b1dfc0bddfc",
+      "output": "d734fbaf34c847f9"
+    },
+    "features.web-tarnmodus.details.p2": {
+      "source": "a8d569751dbb1300",
+      "output": "abe733ae50c0ae2d"
+    },
+    "features.web-tarnmodus.details.p3": {
+      "source": "7a09c8b8f477e647",
+      "output": "3d06b03638fc41cf"
+    },
+    "features.web-tarnmodus.summary": {
+      "source": "a558b0309b1adf16",
+      "output": "a996de77df6ce7b2"
+    },
+    "features.web-tarnmodus.title": {
+      "source": "63f2e9ed364e12da",
+      "output": "6526c5c478fb2013"
+    },
+    "features.web-tarnmodus.where": {
+      "source": "1196095f393aadcb",
+      "output": "6162f4dfd4c90ed4"
+    },
     "features.werkzeugauswahl-jev.details.p1": {
       "source": "daee7cb817c9b5e7",
       "output": "80f5810ec9019ac6"
@@ -89931,6 +90019,14 @@
     "settings.keys.ai.webSearchMaxResults.label": {
       "source": "0eb726130081496b",
       "output": "a010c6a345244415"
+    },
+    "settings.keys.ai.webStealthFetchEnabled.help": {
+      "source": "c6eba48ab2ef2464",
+      "output": "b17dd5b89f4b2385"
+    },
+    "settings.keys.ai.webStealthFetchEnabled.label": {
+      "source": "8ec569f722e44de2",
+      "output": "898308fa9f667262"
     },
     "settings.keys.ai.writeMode.help": {
       "source": "8eeb0c6b18693eb8",
@@ -116914,6 +117010,30 @@
       "source": "1196095f393aadcb",
       "output": "1338ca4263ec6474"
     },
+    "features.web-tarnmodus.details.p1": {
+      "source": "b4187b1dfc0bddfc",
+      "output": "281fb6a2497cd467"
+    },
+    "features.web-tarnmodus.details.p2": {
+      "source": "a8d569751dbb1300",
+      "output": "05d721c073d49bb4"
+    },
+    "features.web-tarnmodus.details.p3": {
+      "source": "7a09c8b8f477e647",
+      "output": "e1675a9b82dc2911"
+    },
+    "features.web-tarnmodus.summary": {
+      "source": "a558b0309b1adf16",
+      "output": "e9acd394bd329d25"
+    },
+    "features.web-tarnmodus.title": {
+      "source": "63f2e9ed364e12da",
+      "output": "3149ca50be2e5155"
+    },
+    "features.web-tarnmodus.where": {
+      "source": "1196095f393aadcb",
+      "output": "1338ca4263ec6474"
+    },
     "features.werkzeugauswahl-jev.details.p1": {
       "source": "daee7cb817c9b5e7",
       "output": "82875448fc60997f"
@@ -122353,6 +122473,14 @@
     "settings.keys.ai.webSearchMaxResults.label": {
       "source": "0eb726130081496b",
       "output": "7382560e63b35bbd"
+    },
+    "settings.keys.ai.webStealthFetchEnabled.help": {
+      "source": "c6eba48ab2ef2464",
+      "output": "2303899e1d1a868e"
+    },
+    "settings.keys.ai.webStealthFetchEnabled.label": {
+      "source": "8ec569f722e44de2",
+      "output": "3f606543256e708b"
     },
     "settings.keys.ai.writeMode.help": {
       "source": "8eeb0c6b18693eb8",
@@ -149336,6 +149464,30 @@
       "source": "1196095f393aadcb",
       "output": "3abd451e00881549"
     },
+    "features.web-tarnmodus.details.p1": {
+      "source": "b4187b1dfc0bddfc",
+      "output": "7783a2c67df1e471"
+    },
+    "features.web-tarnmodus.details.p2": {
+      "source": "a8d569751dbb1300",
+      "output": "7a79e2b02fff4e10"
+    },
+    "features.web-tarnmodus.details.p3": {
+      "source": "7a09c8b8f477e647",
+      "output": "9d341c9837908d4d"
+    },
+    "features.web-tarnmodus.summary": {
+      "source": "a558b0309b1adf16",
+      "output": "0234ea2cbeb62fcb"
+    },
+    "features.web-tarnmodus.title": {
+      "source": "63f2e9ed364e12da",
+      "output": "2d305f7ffdcf3e77"
+    },
+    "features.web-tarnmodus.where": {
+      "source": "1196095f393aadcb",
+      "output": "e87f24cfd57f8b74"
+    },
     "features.werkzeugauswahl-jev.details.p1": {
       "source": "daee7cb817c9b5e7",
       "output": "9af2474943de2208"
@@ -154775,6 +154927,14 @@
     "settings.keys.ai.webSearchMaxResults.label": {
       "source": "0eb726130081496b",
       "output": "f0f9b76add0603ee"
+    },
+    "settings.keys.ai.webStealthFetchEnabled.help": {
+      "source": "c6eba48ab2ef2464",
+      "output": "31a8b64d0b693a5e"
+    },
+    "settings.keys.ai.webStealthFetchEnabled.label": {
+      "source": "8ec569f722e44de2",
+      "output": "3ccd509a7cb70f25"
     },
     "settings.keys.ai.writeMode.help": {
       "source": "8eeb0c6b18693eb8",
@@ -181758,6 +181918,30 @@
       "source": "1196095f393aadcb",
       "output": "ccdbe41d093961b5"
     },
+    "features.web-tarnmodus.details.p1": {
+      "source": "b4187b1dfc0bddfc",
+      "output": "bc9521f67090ecae"
+    },
+    "features.web-tarnmodus.details.p2": {
+      "source": "a8d569751dbb1300",
+      "output": "b1b83a6171739b18"
+    },
+    "features.web-tarnmodus.details.p3": {
+      "source": "7a09c8b8f477e647",
+      "output": "deb47a121830f456"
+    },
+    "features.web-tarnmodus.summary": {
+      "source": "a558b0309b1adf16",
+      "output": "8921e8c6d83bafa7"
+    },
+    "features.web-tarnmodus.title": {
+      "source": "63f2e9ed364e12da",
+      "output": "e991e4af2f9eca6c"
+    },
+    "features.web-tarnmodus.where": {
+      "source": "1196095f393aadcb",
+      "output": "ccdbe41d093961b5"
+    },
     "features.werkzeugauswahl-jev.details.p1": {
       "source": "daee7cb817c9b5e7",
       "output": "6060d8c7c66be507"
@@ -187197,6 +187381,14 @@
     "settings.keys.ai.webSearchMaxResults.label": {
       "source": "0eb726130081496b",
       "output": "b7656a530e74c183"
+    },
+    "settings.keys.ai.webStealthFetchEnabled.help": {
+      "source": "c6eba48ab2ef2464",
+      "output": "347c788aea299d51"
+    },
+    "settings.keys.ai.webStealthFetchEnabled.label": {
+      "source": "8ec569f722e44de2",
+      "output": "5583741d41447aea"
     },
     "settings.keys.ai.writeMode.help": {
       "source": "8eeb0c6b18693eb8",
@@ -214180,6 +214372,30 @@
       "source": "1196095f393aadcb",
       "output": "02a5696ba603563b"
     },
+    "features.web-tarnmodus.details.p1": {
+      "source": "b4187b1dfc0bddfc",
+      "output": "e03bc761387a6ef7"
+    },
+    "features.web-tarnmodus.details.p2": {
+      "source": "a8d569751dbb1300",
+      "output": "8873e96580902f47"
+    },
+    "features.web-tarnmodus.details.p3": {
+      "source": "7a09c8b8f477e647",
+      "output": "1f4fed195127f4cf"
+    },
+    "features.web-tarnmodus.summary": {
+      "source": "a558b0309b1adf16",
+      "output": "fba07c4e897506ee"
+    },
+    "features.web-tarnmodus.title": {
+      "source": "63f2e9ed364e12da",
+      "output": "f4eba11c69a59570"
+    },
+    "features.web-tarnmodus.where": {
+      "source": "1196095f393aadcb",
+      "output": "02a5696ba603563b"
+    },
     "features.werkzeugauswahl-jev.details.p1": {
       "source": "daee7cb817c9b5e7",
       "output": "2848a3d0207ead9b"
@@ -219619,6 +219835,14 @@
     "settings.keys.ai.webSearchMaxResults.label": {
       "source": "0eb726130081496b",
       "output": "e5ea6921a5d8af18"
+    },
+    "settings.keys.ai.webStealthFetchEnabled.help": {
+      "source": "c6eba48ab2ef2464",
+      "output": "782779778c275348"
+    },
+    "settings.keys.ai.webStealthFetchEnabled.label": {
+      "source": "8ec569f722e44de2",
+      "output": "b00eb353e0c4322e"
     },
     "settings.keys.ai.writeMode.help": {
       "source": "8eeb0c6b18693eb8",

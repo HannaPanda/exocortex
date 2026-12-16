@@ -54,8 +54,44 @@ export const webSearchResponseSchema = z.object({
 });
 export type WebSearchResponse = z.infer<typeof webSearchResponseSchema>;
 
+/**
+ * Which browser reads a page (issue #407).
+ *
+ * `standard` is Steel. `stealth` is the stealth service, a browser that gets
+ * past common bot checks, with no profile and no login. `auto`, the default,
+ * reads with Steel and asks the stealth service a second time only when Steel
+ * got a bot check instead of the page; both attempts count against a run's
+ * fetch budget.
+ */
+export const WEB_FETCH_MODES = ['auto', 'standard', 'stealth'] as const;
+export type WebFetchMode = (typeof WEB_FETCH_MODES)[number];
+
+/**
+ * What happened about the stealth browser on one fetch, as a word a caller can
+ * branch on (issue #407).
+ *
+ * - `not_needed`: the first answer was the page, or `standard` was asked for.
+ * - `used`: the answer came from the stealth browser.
+ * - `switched_off`: a bot check was seen, but `ai.webStealthFetchEnabled` is off.
+ * - `not_configured`: a bot check was seen, but this deployment runs no service.
+ * - `unavailable`: the service did not answer (down, busy, timed out); the
+ *   answer is Steel's, and the next fetch may well work.
+ * - `failed`: the service answered, but the page did not load there either.
+ */
+export const WEB_STEALTH_OUTCOMES = [
+  'not_needed',
+  'used',
+  'switched_off',
+  'not_configured',
+  'unavailable',
+  'failed',
+] as const;
+export type WebStealthOutcome = (typeof WEB_STEALTH_OUTCOMES)[number];
+
 export const webFetchRequestSchema = z.object({
   url: z.string().trim().min(1).max(2_000),
+  /** Absent means `auto`. */
+  mode: z.enum(WEB_FETCH_MODES).optional(),
   /** Clamped against `ai.webResearchMaxChars`; absent means the setting decides. */
   maxChars: z.number().int().min(500).max(200_000).optional(),
   /** Outgoing links of the page. Off by default: most fetches want the text. */
@@ -80,6 +116,13 @@ export const webFetchResponseSchema = z.object({
   truncated: z.boolean(),
   links: z.array(webFetchLinkSchema),
   tookMs: z.number().int().nonnegative(),
+  /** The browser whose answer this is. */
+  mode: z.enum(['standard', 'stealth']),
+  /** Browser renders this answer cost: 2 when `auto` asked the stealth service too. */
+  attempts: z.number().int().min(1).max(2),
+  /** The answer still looks like a bot check rather than the page. */
+  challenge: z.boolean(),
+  stealth: z.enum(WEB_STEALTH_OUTCOMES),
 });
 export type WebFetchResponse = z.infer<typeof webFetchResponseSchema>;
 

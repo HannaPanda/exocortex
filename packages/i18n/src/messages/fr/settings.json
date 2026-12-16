@@ -406,6 +406,10 @@
         "label": "Résultats par recherche",
         "help": "Limite maximale de résultats pour une recherche web."
       },
+      "webStealthFetchEnabled": {
+        "label": "Mode furtif lors de la récupération",
+        "help": "Permet à l’IA de récupérer une page avec un navigateur furtif lorsque la récupération normale ne renvoie qu’une page de vérification de bot, ou si elle le demande expressément. Sans profil ni connexion, chaque récupération démarre à zéro. Nécessite le service « stealth-fetch » sur le serveur ; un deuxième essai compte comme une récupération distincte."
+      },
       "externalMcpEnabled": {
         "label": "Serveurs MCP externes",
         "help": "Permet aux espaces de travail de connecter des serveurs MCP tiers dont l’IA peut ensuite utiliser les outils. Désactivé par défaut : des requêtes et des arguments d’outils sont alors envoyés depuis ce serveur vers des adresses tierces. Chaque outil reste bloqué jusqu’à ce qu’une personne l’autorise."

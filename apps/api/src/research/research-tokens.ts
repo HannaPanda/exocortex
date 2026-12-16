@@ -8,3 +8,5 @@
  */
 export const WEB_SEARCHER = Symbol('EXOCORTEX_WEB_SEARCHER');
 export const WEB_FETCHER = Symbol('EXOCORTEX_WEB_FETCHER');
+/** The stealth fetch service (issue #407); null unless STEALTH_FETCH_BASE_URL is set. */
+export const STEALTH_WEB_FETCHER = Symbol('EXOCORTEX_STEALTH_WEB_FETCHER');

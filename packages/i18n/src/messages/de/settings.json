@@ -406,6 +406,10 @@
         "label": "Treffer je Suche",
         "help": "Obergrenze für die Trefferliste einer Websuche."
       },
+      "webStealthFetchEnabled": {
+        "label": "Tarnmodus beim Abrufen",
+        "help": "Erlaubt der KI, eine Seite mit einem getarnten Browser zu holen, wenn der normale Abruf nur eine Bot-Prüfseite bekommt, oder wenn sie ihn ausdrücklich verlangt. Ohne Profil und ohne Anmeldung, jeder Abruf beginnt leer. Braucht den Dienst „stealth-fetch“ auf dem Server; ein zweiter Versuch zählt wie ein eigener Abruf."
+      },
       "externalMcpEnabled": {
         "label": "Externe MCP-Server",
         "help": "Erlaubt Arbeitsbereichen, fremde MCP-Server anzubinden, deren Werkzeuge die KI dann nutzen kann. Aus, solange es niemand einschaltet: dabei gehen Anfragen und Werkzeugargumente von diesem Server an fremde Adressen. Jedes Werkzeug ist gesperrt, bis ein Mensch es freigibt."

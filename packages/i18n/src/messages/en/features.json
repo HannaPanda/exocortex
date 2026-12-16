@@ -1030,6 +1030,16 @@
     },
     "where": "Administration, Settings, AI section."
   },
+  "web-tarnmodus": {
+    "title": "Fetch pages behind a bot check",
+    "summary": "If a normal fetch only gets a verification page like “Just a moment…” instead of the content, the AI tries a second time with a stealth browser. It has no profile or login, and every fetch starts from scratch.",
+    "details": {
+      "p1": "Many pages are behind bot protection, such as Cloudflare. The standard research browser often only gets the challenge page there. Stealth mode is a second browser that usually passes such checks and then delivers the actual text.",
+      "p2": "It steps in automatically when the first attempt was clearly just a verification page, and it can also be requested explicitly. Each attempt counts as a separate fetch. If the service fails, the response from the normal fetch is returned, along with an explanation of why.",
+      "p3": "The stealth browser remembers nothing: no profile, no login, no cookies, with every fetch in a fresh, empty directory. Internal addresses remain blocked just like with a normal fetch, and the text is treated as third-party content. It is enabled in the settings; a workspace can disable it for itself."
+    },
+    "where": "Administration, Settings, AI section."
+  },
   "fremdinhalte-sperre": {
     "title": "The AI stops writing after untrusted text",
     "summary": "As soon as a run reads text that someone outside could have written (a PDF, an image, a web page), write operations are locked for the rest of the run. This renders any instruction hidden inside a document ineffective.",

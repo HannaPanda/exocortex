@@ -218,6 +218,14 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     tools: ['exo_web_search', 'exo_web_fetch'],
   }),
   defineFeature({
+    id: 'web-tarnmodus',
+    area: 'ki',
+    since: '2026-12-16',
+    references: ['#407', 'ADR-130', 'ADR-033'],
+    ui: {},
+    settings: ['ai.webStealthFetchEnabled'],
+  }),
+  defineFeature({
     id: 'externe-mcp-server',
     area: 'ki',
     since: '2026-10-14',

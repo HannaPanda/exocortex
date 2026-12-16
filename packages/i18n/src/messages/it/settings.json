@@ -406,6 +406,10 @@
         "label": "Risultati per ricerca",
         "help": "Limite massimo per l’elenco dei risultati di una ricerca web."
       },
+      "webStealthFetchEnabled": {
+        "label": "Modalità invisibile durante il recupero",
+        "help": "Consente all’IA di recuperare una pagina con un browser invisibile se il normale recupero riceve solo una pagina di verifica bot, oppure se lo richiede esplicitamente. Senza profilo e senza accesso, ogni recupero inizia vuoto. Richiede il servizio «stealth-fetch» sul server; un secondo tentativo conta come un recupero a sé stante."
+      },
       "externalMcpEnabled": {
         "label": "Server MCP esterni",
         "help": "Consente alle aree di lavoro di collegare server MCP esterni i cui strumenti possono poi essere usati dall’IA. Disattivato finché qualcuno non lo attiva: le richieste e gli argomenti degli strumenti passano da questo server a indirizzi esterni. Ciascuno strumento rimane bloccato finché una persona non lo autorizza."

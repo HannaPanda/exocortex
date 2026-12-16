@@ -1,5 +1,6 @@
 export * from './agent-runners';
 export * from './anydoc';
+export * from './bot-challenge';
 export * from './chat-completions-provider';
 export * from './completion-usage';
 export * from './decision-provider';
@@ -27,6 +28,7 @@ export * from './public-address';
 export * from './registry';
 export * from './route-planner';
 export * from './searxng';
+export * from './stealth-fetch';
 export * from './steel';
 export * from './token-estimate';
 export * from './vision-preprocessor';

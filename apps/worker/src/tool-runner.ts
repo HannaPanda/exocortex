@@ -42,7 +42,7 @@ import {
   usableExternalTools,
 } from './external-offer';
 import { EXTERNAL_DOMAIN, externalToolDefinition, runExternalToolCall } from './external-tool-call';
-import { createToolGate, WEB_FETCH_TOOL } from './tool-gate';
+import { createToolGate, type GatePass, WEB_FETCH_TOOL } from './tool-gate';
 import { describeToolImages, type ToolImageDescriber } from './tool-images';
 import { appendedHint, repeatHint, ToolCallLedger, type ToolCallTally } from './tool-ledger';
 import { schemaByDomain, type ToolSchemaPart } from './tool-schema-parts';
@@ -814,13 +814,15 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
       };
     }
 
+    args = withinFetchBudget(pass, args);
+
     // A tool error is never a thrown exception out of `run` -- the loop must
     // be able to hand the failure back to the model as a `tool` message
     // instead of crashing the whole run.
     try {
       const result = await runWithImagesDescribed(input, tool, ensureClient(), args, correlationId);
       const isError = result.isError ?? false;
-      gate.settle(pass, isError);
+      gate.settle(pass, isError, result.data);
       // The catalogue can say what a domain holds; only the loop can hand its
       // tools to the next turn (issue #121).
       const toolbox = openFromToolbox({
@@ -923,4 +925,16 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
       );
     },
   };
+}
+
+/**
+ * The last fetch of a run's budget renders one page (issue #407): `auto`,
+ * which could ask a second browser after a bot check, becomes `standard`.
+ * An explicit `stealth` stays, because that is still one render.
+ */
+function withinFetchBudget(pass: GatePass, args: unknown): unknown {
+  if (pass.webFetchSingleAttempt !== true) return args;
+  if (typeof args !== 'object' || args === null || Array.isArray(args)) return args;
+  const mode = 'mode' in args ? args.mode : undefined;
+  return mode === undefined || mode === 'auto' ? { ...args, mode: 'standard' } : args;
 }

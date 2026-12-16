@@ -439,6 +439,83 @@ describe('the tool runner as a web-research budget', () => {
 });
 
 /**
+ * The stealth browser's second attempt (issue #407): it counts against the
+ * budget like a fetch of its own, and the last unit of budget renders one page.
+ */
+describe('the tool runner counting a second browser', () => {
+  const servers: Server[] = [];
+  afterEach(async () => {
+    await Promise.all(
+      servers
+        .splice(0)
+        .map((server) => new Promise<void>((resolve) => server.close(() => resolve()))),
+    );
+  });
+
+  async function fetchingRunner(webFetchesPerRun: number) {
+    const modes: unknown[] = [];
+    let served = 0;
+    const server = createServer((request, response) => {
+      let raw = '';
+      request.on('data', (chunk: Buffer) => (raw += chunk.toString()));
+      request.on('end', () => {
+        const body = JSON.parse(raw) as { mode?: unknown; url: string };
+        modes.push(body.mode);
+        served += 1;
+        const stealthy = body.mode !== 'standard';
+        response.writeHead(200, { 'content-type': 'application/json' });
+        response.end(
+          JSON.stringify({
+            requestedUrl: body.url,
+            url: body.url,
+            title: `Seite ${String(served)}`,
+            description: null,
+            statusCode: 200,
+            markdown: `Text ${String(served)}`,
+            truncated: false,
+            links: [],
+            tookMs: 5,
+            mode: stealthy ? 'stealth' : 'standard',
+            attempts: stealthy ? 2 : 1,
+            challenge: false,
+            stealth: stealthy ? 'used' : 'not_needed',
+          }),
+        );
+      });
+    });
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    servers.push(server);
+    const { port } = server.address() as AddressInfo;
+    const runner = runnerWith({ apiUrl: `http://127.0.0.1:${String(port)}`, webFetchesPerRun });
+    return { runner, modes };
+  }
+
+  const fetchOf = (url: string) => ({
+    name: 'exo_web_fetch',
+    argumentsJson: JSON.stringify({ workspaceId: 'ws12345678', url }),
+    correlationId: 'corr-1',
+  });
+
+  it('counts both attempts and lets the last unit render only one page', async () => {
+    const { runner, modes } = await fetchingRunner(3);
+
+    const first = await runner.run(fetchOf('https://example.com/a'));
+    expect(first.refused).toBe(false);
+    expect(first.text).toContain('Tarnmodus');
+
+    // Two of three are spent, so this one may not ask a second browser.
+    const second = await runner.run(fetchOf('https://example.com/b'));
+    expect(second.refused).toBe(false);
+
+    const third = await runner.run(fetchOf('https://example.com/c'));
+    expect(third.refused).toBe(true);
+    expect(third.text).toContain('Kontingent');
+
+    expect(modes).toEqual([undefined, 'standard']);
+  });
+});
+
+/**
  * The duplicate guard (issue #118, ADR-059).
  *
  * This one does need a server, and that is the point: what is under test is
