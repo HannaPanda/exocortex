@@ -1,0 +1,11 @@
+# The stealth fetch service (issue #407). Pinned to the versions verified on
+# 2026-12-16; licences are listed in the ADR for issue #407. Nothing here is
+# ever imported by apps/ or packages/ (rule 14): it only exists in this image.
+scrapling[fetchers]==0.4.15
+patchright==1.62.3
+playwright==1.63.0
+markdownify==1.2.3
+curl_cffi==0.16.3
+browserforge==1.2.4
+apify_fingerprint_datapoints==0.15.0
+msgspec==0.21.1

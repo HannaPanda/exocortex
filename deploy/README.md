@@ -18,7 +18,7 @@ Docker bridge ──► nginx 172.17.0.1:3213 (no TLS)
                └─ /api/, /health/  → 127.0.0.1:3211   exocortex-api
 
 Docker (127.0.0.1 only): PostgreSQL 5433 · Redis 6380 · MinIO 9110/9111 (fallback since #272) · Mailpit 1026/8026
-Docker (127.0.0.1 only, web research): SearXNG 8090 · Steel 3000 (shared automation stack)
+Docker (127.0.0.1 only, web research): SearXNG 8090 · Steel 3000 (shared automation stack) · stealth-fetch 8092
 Docker (per job, no network, fed by a pipe): render and project builds
                ▲ started only by exocortex-sandbox, asked over /run/exocortex-sandbox/broker.sock
 ```
@@ -79,6 +79,24 @@ connection from that bridge to a private, loopback, link-local or CGNAT
 address, and ufw denies it the host itself. Neither file is in this
 repository; both say why they exist.
 
+The stealth fetch service (issue #407, ADR-130) is the second browser web
+research may use, for pages that answer Steel with a bot check. It is this
+repository's own image (`deploy/stealth-fetch`), started with
+`docker compose build stealth-fetch && docker compose up -d stealth-fetch`
+(compose profile `stealth`, so `pnpm infra:up` leaves it alone) and reached by
+the API at `STEALTH_FETCH_BASE_URL` on loopback only. The container keeps
+nothing: read-only root, a tmpfs for the one directory each request gets and
+loses, no volume, no capabilities, 1 GiB of memory, one browser at a time.
+It gets the same arrangement as Steel, on its own bridge: the compose network
+`exocortex-stealth-fetch` is the bridge `br-stealth` (172.30.1.0/24), nothing
+else joins it, `DOCKER-USER` in `/etc/ufw/after.rules` drops every new
+connection from it to a private, loopback, link-local or CGNAT address, and
+`ufw deny in on br-stealth` keeps it off the host. Inside, every connection the
+browser opens goes through a guard proxy that dials public addresses only, so
+the firewall is the second layer there rather than the only one. The bridge
+carries no IPv6. After a rebuild, `docker compose up -d stealth-fetch`
+replaces the container; `curl 127.0.0.1:8092/health` says whether it is up.
+
 There is no HTTP basic auth in front of the application. There was one while the
 deployment was private; it came off on 2026-08-09, once the things it had been
 quietly covering were fixed (see `docs/security.md`). The application's own
@@ -113,6 +131,7 @@ sudo ufw allow from 172.18.0.0/16 to 172.17.0.1 port 3213 proto tcp \
 | `systemd/exocortex-ci-watch.{service,timer}`       | `/etc/systemd/system/` — Telegram when the CI on master turns red       |
 | `systemd/automation-stack-backup.{service,timer}`  | `/etc/systemd/system/` — the rest of the host, see Backups              |
 | `render-image/Dockerfile`                          | built by hand into the image `render.image` names                       |
+| `stealth-fetch/Dockerfile`                         | built by `docker compose build stealth-fetch`, see Topology             |
 | `fail2ban/filter.d/exocortex-auth.conf`            | `/etc/fail2ban/filter.d/exocortex-auth.conf`                            |
 | `fail2ban/jail.d/nginx.conf`                       | `/etc/fail2ban/jail.d/nginx.conf`                                       |
 

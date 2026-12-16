@@ -164,6 +164,42 @@ services:
       retries: 10
       start_period: 20s
 
+  stealth-fetch:
+    # The second way web research reads a page (issue #407): a patched
+    # Chromium behind Scrapling that gets past the bot checks Steel stops at.
+    # Built from deploy/stealth-fetch; a profile, so `pnpm infra:up` never
+    # builds it for somebody who did not ask (`docker compose up -d
+    # stealth-fetch` starts it anyway).
+    #
+    # No volume, no profile, no login: every request runs in a new process
+    # and a new empty directory under the tmpfs below, which is deleted after.
+    # Every connection of the browser leaves through a proxy that dials public
+    # addresses only, and the host drops private targets for the whole bridge
+    # (`br-stealth`, deploy/README.md), the same arrangement as Steel's.
+    build: ./deploy/stealth-fetch
+    image: exocortex-stealth-fetch:local
+    container_name: exocortex-stealth-fetch
+    profiles: ['stealth']
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${STEALTH_FETCH_HOST_PORT:-8092}:8080'
+    networks:
+      - stealth-fetch
+    environment:
+      # One browser at a time; a second request waits up to 20 s, then `busy`.
+      STEALTH_FETCH_MAX_CONCURRENT: '1'
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    cap_drop: ['ALL']
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 1g
+    memswap_limit: 1g
+    shm_size: 128m
+    cpus: 2
+    cpu_shares: 512
+    pids_limit: 512
+
   mailpit:
     image: axllent/mailpit:v1.27
     container_name: exocortex-mailpit
@@ -191,3 +227,15 @@ volumes:
     name: exocortex-minio-data
   mailpit-data:
     name: exocortex-mailpit-data
+
+networks:
+  # The stealth browser alone on its own bridge, so the host's DOCKER-USER
+  # rules can drop every new connection from it to a private address by
+  # interface name (issue #407). Nothing else joins this network.
+  stealth-fetch:
+    name: exocortex-stealth-fetch
+    driver_opts:
+      com.docker.network.bridge.name: br-stealth
+    ipam:
+      config:
+        - subnet: 172.30.1.0/24

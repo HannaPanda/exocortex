@@ -45,6 +45,7 @@ Host ports are non-default so the stack can coexist with other services:
 | Mailpit UI    | `8026`    | verification and reset mails land here      |
 | Docling       | `5010`    | optional, see below                         |
 | SearXNG       | `8090`    | optional, see below                         |
+| stealth-fetch | `8092`    | optional, profile `stealth`, see below      |
 
 Application ports: web `3210`, api `3211`, collaboration `3212`.
 
@@ -81,12 +82,34 @@ list `json` or every API request answers `403`, and mounting a directory over
 `/etc/searxng` instead of that one file hides the image's own template and ends
 in the same `403`.
 
+`stealth-fetch` is optional too, and the only service built from this
+repository (`deploy/stealth-fetch`) rather than pulled. It is the second
+browser of web research (issue #407, ADR-130): a patched Chromium behind
+Scrapling that reads pages Steel only gets a bot check for. It sits in the
+compose profile `stealth`, so `pnpm infra:up` never builds the image (about
+1.7 GB, and the build runs the service's tests, a real browser included);
+naming the service starts it anyway:
+
+```bash
+docker compose build stealth-fetch && docker compose up -d stealth-fetch
+# then in .env:
+#   STEALTH_FETCH_BASE_URL=http://127.0.0.1:8092
+# and switch `ai.webStealthFetchEnabled` on, which defaults to off.
+```
+
+It has no volume and keeps nothing: every request runs in a new process in a
+new empty directory on a tmpfs, deleted afterwards. It runs alone on the bridge
+`br-stealth` (network `exocortex-stealth-fetch`), which a deployment's host
+firewall uses to keep it off private addresses; `deploy/README.md` has the
+rules. Its own tests run without Docker too:
+`cd deploy/stealth-fetch/tests && PYTHONPATH=.. python3 -m unittest`.
+
 `minio-init` is the only service that is meant to be gone when `docker compose
 ps` is run: it sets the bucket up once MinIO is healthy and exits. An `Exited
 (0)` beside it is the success case, not a crashed container.
 
 All data lives in named volumes (`exocortex-postgres-data`, `exocortex-redis-data`,
-`exocortex-minio-data`, `exocortex-mailpit-data`).
+`exocortex-minio-data`, `exocortex-mailpit-data`). `stealth-fetch` has none.
 
 ## Database
 
