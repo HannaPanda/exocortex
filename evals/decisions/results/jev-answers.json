@@ -1,0 +1,672 @@
+{
+  "0e1b4142c12a09d6e025b805": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.92
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.13
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.39
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 167,
+    "inputTokens": 627,
+    "costMicroUsd": 26
+  },
+  "1bab005a32dc836adb717eb9": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.2
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 176,
+    "inputTokens": 434,
+    "costMicroUsd": 18
+  },
+  "212aa8dcde4b169d4acec9ee": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.5
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 158,
+    "inputTokens": 440,
+    "costMicroUsd": 18
+  },
+  "28bf2fae1b1e039edb8e8df5": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.91
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.82
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.04
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 167,
+    "inputTokens": 633,
+    "costMicroUsd": 27
+  },
+  "2baf57049cc7449b6084f305": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.85
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.12
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.05
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 175,
+    "inputTokens": 616,
+    "costMicroUsd": 26
+  },
+  "2f494dd2cda3fd36ca6ac580": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.95
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.17
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 158,
+    "inputTokens": 524,
+    "costMicroUsd": 22
+  },
+  "30f61b6fa47af4adebd0d28a": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.87
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.21
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.07
+      },
+      "r4": {
+        "kind": "yesNo",
+        "probability": 0.76
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 408,
+    "inputTokens": 721,
+    "costMicroUsd": 30
+  },
+  "36e64c9d8264a5e6ed95857f": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.88
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.76
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.03
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 211,
+    "inputTokens": 609,
+    "costMicroUsd": 26
+  },
+  "3c1e90e865dc3ffa3ce48759": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.78
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.13
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.83
+      },
+      "r4": {
+        "kind": "yesNo",
+        "probability": 0.03
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 150,
+    "inputTokens": 712,
+    "costMicroUsd": 30
+  },
+  "3d95fd0849d941495ce3f332": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.8
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.18
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.35
+      },
+      "r4": {
+        "kind": "yesNo",
+        "probability": 0.94
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 215,
+    "inputTokens": 724,
+    "costMicroUsd": 30
+  },
+  "46ab3206576954b61b6a5227": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.97
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.07
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 214,
+    "inputTokens": 507,
+    "costMicroUsd": 21
+  },
+  "5274a3833f27fe602986cd96": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.11
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 176,
+    "inputTokens": 445,
+    "costMicroUsd": 19
+  },
+  "607d2cf9a1fd8cbfc1cc82b9": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.97
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 158,
+    "inputTokens": 520,
+    "costMicroUsd": 22
+  },
+  "6c5d5aa555c104976fb2fc38": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.97
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 146,
+    "inputTokens": 534,
+    "costMicroUsd": 22
+  },
+  "820b0212ad7af51af41c0e2c": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.95
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.67
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.1
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 160,
+    "inputTokens": 615,
+    "costMicroUsd": 26
+  },
+  "830487c9496b17020f402a8a": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.95
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.86
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.02
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 161,
+    "inputTokens": 617,
+    "costMicroUsd": 26
+  },
+  "85e4ec78332cad1da360f4a9": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.96
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 482,
+    "inputTokens": 1725,
+    "costMicroUsd": 72
+  },
+  "92a0416fe01de61ac2d08df6": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.96
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.6
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.02
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 148,
+    "inputTokens": 608,
+    "costMicroUsd": 26
+  },
+  "9c5a850c18e570080b525157": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.96
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 237,
+    "inputTokens": 490,
+    "costMicroUsd": 21
+  },
+  "9d65620801019554b6f777d5": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.88
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.41
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.06
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 160,
+    "inputTokens": 621,
+    "costMicroUsd": 26
+  },
+  "a41c340a858865435b4661c9": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.96
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 158,
+    "inputTokens": 536,
+    "costMicroUsd": 23
+  },
+  "a54dc9944bf067545f1d84a4": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.92
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.91
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.62
+      },
+      "r4": {
+        "kind": "yesNo",
+        "probability": 0.03
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 155,
+    "inputTokens": 736,
+    "costMicroUsd": 31
+  },
+  "a789a5d3d136339022a84066": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.11
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 217,
+    "inputTokens": 439,
+    "costMicroUsd": 18
+  },
+  "aac10751693239db25cd7133": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.87
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.48
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.93
+      },
+      "r4": {
+        "kind": "yesNo",
+        "probability": 0.18
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 195,
+    "inputTokens": 746,
+    "costMicroUsd": 31
+  },
+  "b834413a15065e98630cb71f": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.98
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 151,
+    "inputTokens": 521,
+    "costMicroUsd": 22
+  },
+  "b86d46eaca657332c69c0ca8": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.96
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 160,
+    "inputTokens": 501,
+    "costMicroUsd": 21
+  },
+  "b99aad4f7295d16815773709": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.14
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 141,
+    "inputTokens": 478,
+    "costMicroUsd": 20
+  },
+  "bccd5ee32bdd8e272c642c9b": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.94
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.53
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.03
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 166,
+    "inputTokens": 628,
+    "costMicroUsd": 26
+  },
+  "beb63fa0c68d8602e15c797a": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.95
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.3
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.08
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 163,
+    "inputTokens": 619,
+    "costMicroUsd": 26
+  },
+  "c3b78402254502714a501235": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.95
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.85
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.09
+      },
+      "r4": {
+        "kind": "yesNo",
+        "probability": 0.02
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 168,
+    "inputTokens": 756,
+    "costMicroUsd": 32
+  },
+  "d3c13eb0d13c68d03ae8bfe1": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.92
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.75
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.09
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 164,
+    "inputTokens": 613,
+    "costMicroUsd": 26
+  },
+  "de2ac6ddacb03fa1cc8980d7": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.29
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 193,
+    "inputTokens": 1665,
+    "costMicroUsd": 70
+  },
+  "e521be88845e1fcc79ded974": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.14
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 321,
+    "inputTokens": 441,
+    "costMicroUsd": 19
+  },
+  "ef3f82845729ec7321113313": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.09
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 154,
+    "inputTokens": 469,
+    "costMicroUsd": 20
+  },
+  "efbf38c3d7cb9c32cdce1bd4": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.09
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 149,
+    "inputTokens": 448,
+    "costMicroUsd": 19
+  },
+  "f0bca431e244b77536ae04c8": {
+    "answers": {
+      "r1": {
+        "kind": "yesNo",
+        "probability": 0.96
+      },
+      "r2": {
+        "kind": "yesNo",
+        "probability": 0.19
+      },
+      "r3": {
+        "kind": "yesNo",
+        "probability": 0.12
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 147,
+    "inputTokens": 633,
+    "costMicroUsd": 27
+  },
+  "f16497f163b1fce3d9bf77e2": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.97
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 168,
+    "inputTokens": 577,
+    "costMicroUsd": 24
+  },
+  "fa322bb6ff70ed224c5bdaf3": {
+    "answers": {
+      "worthKeeping": {
+        "kind": "yesNo",
+        "probability": 0.81
+      }
+    },
+    "model": "typesafe/jev-1.13-20260917",
+    "provider": "TypeSafe",
+    "latencyMs": 160,
+    "inputTokens": 452,
+    "costMicroUsd": 19
+  }
+}

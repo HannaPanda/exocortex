@@ -1,0 +1,558 @@
+{
+  "version": 1,
+  "description": "Synthetic cases for the decision engine in shadow mode (issue #108, ADR-127). No content of any real workspace. Search: one query with the hits a search could have returned, each labelled relevant (true), irrelevant (false) or either (null). Memory: one finished session transcript, labelled worth distilling or not.",
+  "search": [
+    {
+      "id": "short-bank",
+      "kind": "ambiguous_short",
+      "query": "Bank",
+      "hits": [
+        {
+          "title": "Girokonto wechseln",
+          "excerpt": "Kontowechselservice der neuen <mark>Bank</mark> nutzen, Daueraufträge mitnehmen",
+          "relevant": true
+        },
+        {
+          "title": "Gartenbank abschleifen und ölen",
+          "excerpt": "Teakholz, zweimal ölen, im Herbst abdecken",
+          "relevant": null
+        },
+        {
+          "title": "Wochenplan Kita",
+          "excerpt": "Montag Turnen, Mittwoch Ausflug in den Wald",
+          "relevant": false
+        },
+        {
+          "title": "Kredit für die Photovoltaikanlage",
+          "excerpt": "KfW-Förderung, Angebot der Hausbank liegt vor",
+          "relevant": true
+        }
+      ]
+    },
+    {
+      "id": "short-jaguar",
+      "kind": "ambiguous_short",
+      "query": "Jaguar",
+      "hits": [
+        {
+          "title": "Jaguar E-Type: Restaurierung",
+          "excerpt": "Vergaser überholt, Ersatzteile aus England bestellt",
+          "relevant": true
+        },
+        {
+          "title": "Reisebericht Pantanal",
+          "excerpt": "Am dritten Tag sahen wir endlich einen <mark>Jaguar</mark> am Flussufer",
+          "relevant": true
+        },
+        {
+          "title": "Einkaufsliste Wochenende",
+          "excerpt": "Milch, Brot, Äpfel, Kaffee",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "short-mail",
+      "kind": "ambiguous_short",
+      "query": "Mail",
+      "hits": [
+        {
+          "title": "Mailserver mit Postfix einrichten",
+          "excerpt": "DKIM-Schlüssel erzeugen, SPF-Eintrag setzen",
+          "relevant": true
+        },
+        {
+          "title": "Mallorca 2024: Fotos",
+          "excerpt": "Strand von Cala Mondragó, Abendessen in Palma",
+          "relevant": false
+        },
+        {
+          "title": "Newsletter abbestellen",
+          "excerpt": "Liste der <mark>Mail</mark>-Abos, die weg können",
+          "relevant": true
+        },
+        {
+          "title": "Zimmerpflanzen gießen",
+          "excerpt": "Monstera einmal pro Woche, Kakteen alle vier Wochen",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "short-python",
+      "kind": "ambiguous_short",
+      "query": "Python",
+      "hits": [
+        {
+          "title": "Backup-Skript",
+          "excerpt": "<mark>Python</mark>-Skript, das jede Nacht die Fotos auf die NAS kopiert",
+          "relevant": true
+        },
+        {
+          "title": "Zoo-Besuch mit den Kindern",
+          "excerpt": "Im Reptilienhaus lag ein riesiger Tigerpython",
+          "relevant": null
+        },
+        {
+          "title": "Steuererklärung 2025",
+          "excerpt": "Belege sammeln, Fahrtkosten, Arbeitszimmer",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "de-nebenkosten",
+      "kind": "german_terms",
+      "query": "Nebenkostenabrechnung",
+      "hits": [
+        {
+          "title": "Nebenkostenabrechnung 2025: Widerspruch",
+          "excerpt": "Die <mark>Nebenkostenabrechnung</mark> enthält die Gartenpflege doppelt",
+          "relevant": true
+        },
+        {
+          "title": "Betriebskosten Wohnung Lindenstraße",
+          "excerpt": "Heizung, Wasser, Müllabfuhr, Hausmeister: Aufstellung des Vermieters",
+          "relevant": true
+        },
+        {
+          "title": "Heizkörper entlüften",
+          "excerpt": "Entlüftungsschlüssel, Eimer, danach Druck an der Therme prüfen",
+          "relevant": false
+        },
+        {
+          "title": "Rezept Zwetschgenkuchen",
+          "excerpt": "Hefeteig, ein Kilo Zwetschgen, Streusel",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "de-kuendigungsfrist",
+      "kind": "german_terms",
+      "query": "Kündigungsfrist",
+      "hits": [
+        {
+          "title": "Mietvertrag Lindenstraße",
+          "excerpt": "Die <mark>Kündigungsfrist</mark> beträgt drei Monate zum Monatsende",
+          "relevant": true
+        },
+        {
+          "title": "Arbeitsvertrag: Notizen",
+          "excerpt": "Nach der Probezeit können beide Seiten mit sechs Wochen zum Quartalsende kündigen",
+          "relevant": true
+        },
+        {
+          "title": "Fitnessstudio-Vertrag",
+          "excerpt": "Laufzeit zwölf Monate, verlängert sich automatisch, Kündigung schriftlich",
+          "relevant": true
+        },
+        {
+          "title": "Urlaubsplanung Ostsee",
+          "excerpt": "Ferienwohnung in Zingst, Anreise mit dem Zug",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "de-grundsteuer",
+      "kind": "german_terms",
+      "query": "Grundsteuer",
+      "hits": [
+        {
+          "title": "Grundsteuererklärung über Elster",
+          "excerpt": "Aktenzeichen, Flurstück und Bodenrichtwert eintragen",
+          "relevant": true
+        },
+        {
+          "title": "Grundbuchauszug anfordern",
+          "excerpt": "Beim Amtsgericht schriftlich mit berechtigtem Interesse beantragen",
+          "relevant": false
+        },
+        {
+          "title": "Bescheid der Stadt",
+          "excerpt": "<mark>Grundsteuer</mark> B, Hebesatz 520 Prozent, fällig zum 15.02.",
+          "relevant": true
+        },
+        {
+          "title": "Steuererklärung 2025",
+          "excerpt": "Belege sammeln, Fahrtkosten, Arbeitszimmer",
+          "relevant": null
+        }
+      ]
+    },
+    {
+      "id": "de-elterngeld",
+      "kind": "german_terms",
+      "query": "Elterngeld Partnermonate",
+      "hits": [
+        {
+          "title": "Elterngeld beantragen: Checkliste",
+          "excerpt": "Geburtsurkunde, Gehaltsnachweise, <mark>Partnermonate</mark> aufteilen",
+          "relevant": true
+        },
+        {
+          "title": "Kita-Anmeldung",
+          "excerpt": "Wartelisten in drei Einrichtungen, Rückmeldung bis Mai",
+          "relevant": false
+        },
+        {
+          "title": "Elternzeit beim Arbeitgeber anmelden",
+          "excerpt": "Spätestens sieben Wochen vorher schriftlich, Zeitraum genau angeben",
+          "relevant": true
+        }
+      ]
+    },
+    {
+      "id": "similar-backup",
+      "kind": "similar_titles",
+      "query": "Backup Server",
+      "hits": [
+        {
+          "title": "Backup-Strategie Heimserver",
+          "excerpt": "Restic jede Nacht auf die NAS, wöchentlich verschlüsselt in die Cloud",
+          "relevant": true
+        },
+        {
+          "title": "Backup Handy-Fotos",
+          "excerpt": "Automatischer Upload in die Fotos-App, alte Bilder vom Telefon löschen",
+          "relevant": false
+        },
+        {
+          "title": "Server-Umzug zu einem neuen Hoster",
+          "excerpt": "DNS umstellen, Datenbank migrieren, alte Maschine kündigen",
+          "relevant": null
+        },
+        {
+          "title": "Backup-Server: Restic-Befehle",
+          "excerpt": "restic snapshots, restic restore latest --target /tmp/restore",
+          "relevant": true
+        }
+      ]
+    },
+    {
+      "id": "similar-elternabend",
+      "kind": "similar_titles",
+      "query": "Protokoll Elternabend März",
+      "hits": [
+        {
+          "title": "Protokoll Elternabend März 2026",
+          "excerpt": "Klassenfahrt im Juni, Elternbeitrag 180 Euro, Wahl der Elternvertretung",
+          "relevant": true
+        },
+        {
+          "title": "Protokoll Elternabend November 2025",
+          "excerpt": "Laternenfest, neue Hausaufgabenregel",
+          "relevant": null
+        },
+        {
+          "title": "Protokoll Eigentümerversammlung März",
+          "excerpt": "Dachsanierung beschlossen, Sonderumlage ab Juli",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "similar-suppe",
+      "kind": "similar_titles",
+      "query": "Rezept Linsensuppe",
+      "hits": [
+        {
+          "title": "Linsensuppe nach Omas Art",
+          "excerpt": "Tellerlinsen, Mettwurst, Essig zum Schluss",
+          "relevant": true
+        },
+        {
+          "title": "Rotes Linsen-Dal",
+          "excerpt": "Rote Linsen, Kokosmilch, Kurkuma, Ingwer",
+          "relevant": null
+        },
+        {
+          "title": "Rezept Kartoffelsuppe",
+          "excerpt": "Mehlig kochende Kartoffeln, Lauch, Majoran",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "meaning-wlan",
+      "kind": "embedding_only",
+      "query": "wie habe ich das WLAN im Gästezimmer repariert",
+      "hits": [
+        {
+          "title": "Repeater im Gästezimmer",
+          "excerpt": "Mesh-Knoten an die Steckdose im Flur verlegt, seitdem stabiler Empfang",
+          "relevant": true
+        },
+        {
+          "title": "Router-Passwort ändern",
+          "excerpt": "Weboberfläche des Routers, neues Kennwort im Passwortmanager",
+          "relevant": null
+        },
+        {
+          "title": "Gästeliste Geburtstag",
+          "excerpt": "Zwanzig Personen, Zusagen bis Freitag",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "meaning-ruecken",
+      "kind": "embedding_only",
+      "query": "Arzttermin wegen Rückenschmerzen",
+      "hits": [
+        {
+          "title": "Orthopäde: Befund Lendenwirbelsäule",
+          "excerpt": "Bandscheibenvorwölbung L4/L5, Physiotherapie verordnet, Kontrolle in sechs Wochen",
+          "relevant": true
+        },
+        {
+          "title": "Physiotherapie: Übungen",
+          "excerpt": "Katzenbuckel, Brücke, zehn Minuten täglich",
+          "relevant": null
+        },
+        {
+          "title": "Jahresrückblick 2025",
+          "excerpt": "Umzug, neuer Job, zwei Reisen",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "meaning-car-costs",
+      "kind": "embedding_only",
+      "query": "money I spent on the car",
+      "hits": [
+        {
+          "title": "KFZ-Kosten 2025",
+          "excerpt": "Werkstatt 640 Euro, Versicherung 512 Euro, Reifenwechsel 80 Euro",
+          "relevant": true
+        },
+        {
+          "title": "Vignette Österreich",
+          "excerpt": "Digitale Jahresvignette online gekauft",
+          "relevant": null
+        },
+        {
+          "title": "Fahrradreparatur",
+          "excerpt": "Schlauch geflickt, Kette geölt",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "meaning-sleep",
+      "kind": "embedding_only",
+      "query": "warum schläft das Baby so schlecht",
+      "hits": [
+        {
+          "title": "Notizen Kinderarzt U5",
+          "excerpt": "Zahnen ab dem sechsten Monat kann Durchschlafen stören, feste Abendroutine empfohlen",
+          "relevant": true
+        },
+        {
+          "title": "Schlafsack kaufen",
+          "excerpt": "TOG-Wert 2,5 für den Winter, Größe 70 cm",
+          "relevant": null
+        },
+        {
+          "title": "Server schläft nicht ein: Energiesparen",
+          "excerpt": "Festplatten-Spindown in der NAS aktiviert",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "exact-ssl",
+      "kind": "exact_fulltext",
+      "query": "ERR_SSL_PROTOCOL_ERROR",
+      "hits": [
+        {
+          "title": "Notizen 14.03.",
+          "excerpt": "Firefox zeigte <mark>ERR_SSL_PROTOCOL_ERROR</mark> nach dem Zertifikatswechsel, nginx neu geladen",
+          "relevant": true
+        },
+        {
+          "title": "TLS-Zertifikate erneuern",
+          "excerpt": "certbot renew, danach nginx reload",
+          "relevant": null
+        },
+        {
+          "title": "Fehlercodes Waschmaschine",
+          "excerpt": "E18 heißt Pumpe verstopft, Flusensieb reinigen",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "exact-invoice",
+      "kind": "exact_fulltext",
+      "query": "2025-0417",
+      "hits": [
+        {
+          "title": "Unterlagen für den Steuerberater",
+          "excerpt": "Rechnung <mark>2025-0417</mark> von Elektro Maier fehlt noch im Ordner",
+          "relevant": true
+        },
+        {
+          "title": "Rechnungen 2024",
+          "excerpt": "Alle Belege des Vorjahres, nach Monaten sortiert",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "exact-cat",
+      "kind": "exact_fulltext",
+      "query": "Kater Mo",
+      "hits": [
+        {
+          "title": "Tierarzt: Impfpass",
+          "excerpt": "<mark>Mo</mark> (<mark>Kater</mark>), Tollwut und Katzenschnupfen, nächste Impfung im April",
+          "relevant": true
+        },
+        {
+          "title": "Katzenfutter im Vergleich",
+          "excerpt": "Nassfutter mit hohem Fleischanteil, ohne Zucker",
+          "relevant": null
+        },
+        {
+          "title": "Montagsrunde Verein",
+          "excerpt": "Treffen jeden Montag um 19 Uhr im Vereinsheim",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "exact-pgdump",
+      "kind": "exact_fulltext",
+      "query": "pg_dump",
+      "hits": [
+        {
+          "title": "Datenbank sichern",
+          "excerpt": "<mark>pg_dump</mark> -Fc nach /backup, danach mit restic hochladen",
+          "relevant": true
+        },
+        {
+          "title": "PostgreSQL auf Version 17 heben",
+          "excerpt": "pg_upgrade mit --link, vorher Sicherung prüfen",
+          "relevant": null
+        },
+        {
+          "title": "Gartenplanung Frühjahr",
+          "excerpt": "Tomaten vorziehen, Hochbeet auffüllen",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "exact-odd-title",
+      "kind": "exact_fulltext",
+      "query": "Projekt Kolibri",
+      "hits": [
+        {
+          "title": "Projekt Kolibri",
+          "excerpt": "Interner Codename für die neue Buchhaltungssoftware, Start im Herbst",
+          "relevant": true
+        },
+        {
+          "title": "Vogelbeobachtung Costa Rica",
+          "excerpt": "Mehr als zwanzig Arten von Kolibris an einem Futterplatz",
+          "relevant": false
+        }
+      ]
+    }
+  ],
+  "memory": [
+    {
+      "id": "decision-db",
+      "worth": true,
+      "transcript": "user: Wir müssen uns entscheiden, ob die Haushalts-App SQLite oder Postgres nimmt.\n\nassistant: Für zwei Nutzer und eine Maschine reicht SQLite, aber ihr wollt später die Kalender-Synchronisation über einen zweiten Dienst laufen lassen. Zwei Prozesse, die schreiben, sprechen für Postgres.\n\nuser: Okay, dann Postgres 17 im vorhandenen Docker-Stack, Datenbank haushalt, eigener Benutzer.\n\nassistant: Angelegt. Die Verbindung steht in .env als DATABASE_URL, die Migrationen liegen unter prisma/migrations. Ich habe die erste Migration init_households erzeugt und ausgeführt.\n\nuser: Gut, und Backups?\n\nassistant: Der bestehende nächtliche pg_dump-Timer sichert jetzt auch die Datenbank haushalt, ich habe sie in /etc/backup/databases.list ergänzt."
+    },
+    {
+      "id": "bugfix-root-cause",
+      "worth": true,
+      "transcript": "user: Der Export nach PDF bricht seit gestern mit einem Timeout ab.\n\nassistant: Im Log steht, dass der Container für pandoc nach 30 Sekunden beendet wird. Die Vorlage lädt seit dem letzten Update eine Schrift aus dem Netz, und der Container hat kein Netz.\n\nuser: Und jetzt?\n\nassistant: Ich habe die Schrift Inter ins Image gelegt (fonts/Inter, Dockerfile Zeile 14) und die Vorlage auf den lokalen Pfad umgestellt. Der Export läuft wieder in vier Sekunden. Merke: Vorlagen dürfen nie etwas aus dem Netz laden, der Container ist absichtlich ohne Netzwerk."
+    },
+    {
+      "id": "preference-style",
+      "worth": true,
+      "transcript": "user: Bitte schreib die Commit-Messages ab jetzt immer auf Englisch und die Kommentare im Issue auf Deutsch.\n\nassistant: Verstanden. Englische Commit-Messages, deutsche Issue-Kommentare. Soll ich die beiden Commits von eben umformulieren?\n\nuser: Nein, die sind schon gepusht. Nur ab jetzt. Und bitte keine Gedankenstriche in deutschen Texten.\n\nassistant: Notiert, keine Gedankenstriche, stattdessen Punkt, Komma oder Klammern."
+    },
+    {
+      "id": "open-task",
+      "worth": true,
+      "transcript": "user: Lass uns die Migration der Rezepte-Datenbank anfangen.\n\nassistant: Ich habe die ersten 120 von 340 Rezepten übertragen. Die Spalte Zutaten ist in der alten Datenbank Freitext, in der neuen eine Liste; das Umwandeln klappt bei etwa jedem zehnten Rezept nicht sauber.\n\nuser: Mach morgen weiter, ich muss los.\n\nassistant: In Ordnung. Stand: Rezepte 1 bis 120 übertragen, die fehlerhaften Zutatenlisten stehen in migration-errors.csv im Projektordner. Offen: Rezepte 121 bis 340 und die Fehlerliste von Hand prüfen."
+    },
+    {
+      "id": "setup-fact",
+      "worth": true,
+      "transcript": "user: Wo läuft eigentlich der Mosquitto-Broker für die Sensoren?\n\nassistant: Auf dem Raspberry Pi im Keller, Hostname kellerpi, Port 1883, als systemd-Dienst mosquitto. Die Zugangsdaten für die Sensoren stehen in /etc/mosquitto/passwd, die Konfiguration in /etc/mosquitto/conf.d/local.conf.\n\nuser: Und warum kommen von der Waschküche keine Werte?\n\nassistant: Der Sensor dort meldet sich mit dem alten Benutzer sensor-wk an, den gibt es nicht mehr. Ich habe ihn neu angelegt, seit 14:20 kommen wieder Werte."
+    },
+    {
+      "id": "pitfall-found",
+      "worth": true,
+      "transcript": "user: Warum sind die Tests auf dem Server grün und in der CI rot?\n\nassistant: Die CI läuft in UTC, der Server in Europe/Berlin. Der Test für die Fälligkeitsliste rechnet mit new Date() und lokaler Mitternacht.\n\nuser: Und die Lösung?\n\nassistant: Ich setze TZ=UTC in vitest.config.ts für alle Testläufe, dann rechnen beide gleich. Der Test war nicht falsch, die Annahme über die Zeitzone schon. Für künftige Tests mit Datum: immer feste Zeitzone, nie die des Rechners."
+    },
+    {
+      "id": "english-decision",
+      "worth": true,
+      "transcript": "user: Should the newsletter signup use double opt-in?\n\nassistant: Yes, in Germany it is effectively required to prove consent. I can add a confirmation mail with a signed link that expires after 48 hours.\n\nuser: Do it, and store the confirmation timestamp.\n\nassistant: Done. The table subscribers now has confirmed_at, the link is signed with the key in NEWSLETTER_SECRET, and unconfirmed rows are deleted after 7 days by the nightly cleanup job."
+    },
+    {
+      "id": "short-but-key",
+      "worth": true,
+      "transcript": "user: Neues Passwort für den Router-Admin ist im Passwortmanager unter Heimnetz/Router, der alte Zugang admin/admin ist abgeschaltet.\n\nassistant: Alles klar, ich habe es mir notiert. Für die Fernwartung brauchst du jetzt den neuen Eintrag."
+    },
+    {
+      "id": "smalltalk",
+      "worth": false,
+      "transcript": "user: Guten Morgen! Wie geht's?\n\nassistant: Guten Morgen! Mir geht es gut, danke. Woran möchtest du heute arbeiten?\n\nuser: Ach, eigentlich nichts, wollte nur kurz hallo sagen. Schönes Wetter heute.\n\nassistant: Klingt nach einem guten Tag für einen Spaziergang. Melde dich, wenn du etwas brauchst.\n\nuser: Mach ich, bis später!"
+    },
+    {
+      "id": "general-knowledge",
+      "worth": false,
+      "transcript": "user: Was ist der Unterschied zwischen let und const in JavaScript?\n\nassistant: Mit const deklarierte Bindungen können nicht neu zugewiesen werden, mit let schon. Beide sind blockweise gültig. Ein mit const deklariertes Objekt kann aber trotzdem verändert werden, nur die Bindung ist fest.\n\nuser: Danke, das reicht mir."
+    },
+    {
+      "id": "abandoned",
+      "worth": false,
+      "transcript": "user: Kannst du mal in das Projekt schauen?\n\nassistant: Gern. Welches Projekt meinst du, und worum geht es?\n\nuser: Ach, egal, ich mach das später selbst.\n\nassistant: In Ordnung."
+    },
+    {
+      "id": "typo-fix",
+      "worth": false,
+      "transcript": "user: Im README steht \"Instalation\", bitte korrigieren.\n\nassistant: Korrigiert zu \"Installation\" in README.md, Zeile 12.\n\nuser: Danke.\n\nassistant: Gern geschehen."
+    },
+    {
+      "id": "translate-once",
+      "worth": false,
+      "transcript": "user: Übersetz mir bitte schnell: \"Thank you for your patience, we will get back to you shortly.\"\n\nassistant: \"Vielen Dank für Ihre Geduld, wir melden uns in Kürze bei Ihnen.\"\n\nuser: Perfekt, danke."
+    },
+    {
+      "id": "english-smalltalk",
+      "worth": false,
+      "transcript": "user: hey, are you there?\n\nassistant: Yes, I'm here. What can I help you with?\n\nuser: nothing really, just testing if the new terminal works\n\nassistant: It works. Let me know if you need anything."
+    },
+    {
+      "id": "status-only",
+      "worth": false,
+      "transcript": "user: Zeig mir git status.\n\nassistant: Arbeitsverzeichnis sauber, Branch main, auf dem Stand von origin/main.\n\nuser: Gut, dann ist alles gepusht. Danke."
+    },
+    {
+      "id": "joke",
+      "worth": false,
+      "transcript": "user: Erzähl mir einen Witz über Programmierer.\n\nassistant: Warum verwechseln Programmierer Halloween und Weihnachten? Weil OCT 31 gleich DEC 25 ist.\n\nuser: Haha, kannte ich schon, aber gut."
+    },
+    {
+      "id": "long-buried-decision",
+      "worth": true,
+      "transcript": "user: Schau dir bitte an, warum die Liste beim Scrollen ruckelt.\n\nassistant: Ich lese src/components/list.tsx.\n\n[Datei src/components/list.tsx, Zeilen 1 bis 40]\nexport function helper0(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 80);\n}\n\nexport const LIMIT_0 = 3;\n\nassistant: Ich lese src/lib/format.ts.\n\n[Datei src/lib/format.ts, Zeilen 41 bis 80]\nexport function helper1(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 81);\n}\n\nexport const LIMIT_1 = 10;\n\nassistant: Ich lese src/routes/index.ts.\n\n[Datei src/routes/index.ts, Zeilen 81 bis 120]\nexport function helper2(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 82);\n}\n\nexport const LIMIT_2 = 17;\n\nassistant: Ich lese src/server/db.ts.\n\n[Datei src/server/db.ts, Zeilen 121 bis 160]\nexport function helper3(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 83);\n}\n\nexport const LIMIT_3 = 24;\n\nassistant: Ich lese src/hooks/use-items.ts.\n\n[Datei src/hooks/use-items.ts, Zeilen 161 bis 200]\nexport function helper4(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 84);\n}\n\nexport const LIMIT_4 = 31;\n\nassistant: Ich lese src/styles/theme.css.\n\n[Datei src/styles/theme.css, Zeilen 201 bis 240]\nexport function helper5(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 85);\n}\n\nexport const LIMIT_5 = 38;\n\nassistant: Ich lese src/components/list.tsx.\n\n[Datei src/components/list.tsx, Zeilen 241 bis 280]\nexport function helper6(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 86);\n}\n\nexport const LIMIT_6 = 45;\n\nassistant: Ich lese src/lib/format.ts.\n\n[Datei src/lib/format.ts, Zeilen 281 bis 320]\nexport function helper7(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 87);\n}\n\nexport const LIMIT_7 = 52;\n\nassistant: Ich lese src/routes/index.ts.\n\n[Datei src/routes/index.ts, Zeilen 321 bis 360]\nexport function helper8(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 88);\n}\n\nexport const LIMIT_8 = 59;\n\nassistant: Ich lese src/server/db.ts.\n\n[Datei src/server/db.ts, Zeilen 361 bis 400]\nexport function helper9(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 89);\n}\n\nexport const LIMIT_9 = 66;\n\nassistant: Ich lese src/hooks/use-items.ts.\n\n[Datei src/hooks/use-items.ts, Zeilen 401 bis 440]\nexport function helper10(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 90);\n}\n\nexport const LIMIT_10 = 73;\n\nassistant: Ich lese src/styles/theme.css.\n\n[Datei src/styles/theme.css, Zeilen 441 bis 480]\nexport function helper11(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 91);\n}\n\nexport const LIMIT_11 = 80;\n\nassistant: Ich lese src/components/list.tsx.\n\n[Datei src/components/list.tsx, Zeilen 481 bis 520]\nexport function helper12(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 92);\n}\n\nexport const LIMIT_12 = 87;\n\nassistant: Ich lese src/lib/format.ts.\n\n[Datei src/lib/format.ts, Zeilen 521 bis 560]\nexport function helper13(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 93);\n}\n\nexport const LIMIT_13 = 94;\n\nassistant: Gefunden: helper3 wird bei jedem Render für alle 2000 Einträge aufgerufen. Ich habe die Liste auf Virtualisierung mit @tanstack/react-virtual umgestellt (src/components/list.tsx) und die Formatierung in useMemo gezogen.\n\nuser: Gut. Wir bleiben bei react-virtual, keine zweite Bibliothek dafür einführen.\n\nassistant: Notiert. Das Scrollen läuft jetzt flüssig, 60 Bilder pro Sekunde im Profiler."
+    },
+    {
+      "id": "long-explain-only",
+      "worth": false,
+      "transcript": "user: Erklär mir mal grob, was in diesen Dateien passiert.\n\nassistant: Ich lese src/components/list.tsx.\n\n[Datei src/components/list.tsx, Zeilen 1 bis 40]\nexport function helper0(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 80);\n}\n\nexport const LIMIT_0 = 3;\n\nassistant: Ich lese src/lib/format.ts.\n\n[Datei src/lib/format.ts, Zeilen 41 bis 80]\nexport function helper1(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 81);\n}\n\nexport const LIMIT_1 = 10;\n\nassistant: Ich lese src/routes/index.ts.\n\n[Datei src/routes/index.ts, Zeilen 81 bis 120]\nexport function helper2(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 82);\n}\n\nexport const LIMIT_2 = 17;\n\nassistant: Ich lese src/server/db.ts.\n\n[Datei src/server/db.ts, Zeilen 121 bis 160]\nexport function helper3(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 83);\n}\n\nexport const LIMIT_3 = 24;\n\nassistant: Ich lese src/hooks/use-items.ts.\n\n[Datei src/hooks/use-items.ts, Zeilen 161 bis 200]\nexport function helper4(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 84);\n}\n\nexport const LIMIT_4 = 31;\n\nassistant: Ich lese src/styles/theme.css.\n\n[Datei src/styles/theme.css, Zeilen 201 bis 240]\nexport function helper5(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 85);\n}\n\nexport const LIMIT_5 = 38;\n\nassistant: Ich lese src/components/list.tsx.\n\n[Datei src/components/list.tsx, Zeilen 241 bis 280]\nexport function helper6(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 86);\n}\n\nexport const LIMIT_6 = 45;\n\nassistant: Ich lese src/lib/format.ts.\n\n[Datei src/lib/format.ts, Zeilen 281 bis 320]\nexport function helper7(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 87);\n}\n\nexport const LIMIT_7 = 52;\n\nassistant: Ich lese src/routes/index.ts.\n\n[Datei src/routes/index.ts, Zeilen 321 bis 360]\nexport function helper8(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 88);\n}\n\nexport const LIMIT_8 = 59;\n\nassistant: Ich lese src/server/db.ts.\n\n[Datei src/server/db.ts, Zeilen 361 bis 400]\nexport function helper9(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 89);\n}\n\nexport const LIMIT_9 = 66;\n\nassistant: Ich lese src/hooks/use-items.ts.\n\n[Datei src/hooks/use-items.ts, Zeilen 401 bis 440]\nexport function helper10(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 90);\n}\n\nexport const LIMIT_10 = 73;\n\nassistant: Ich lese src/styles/theme.css.\n\n[Datei src/styles/theme.css, Zeilen 441 bis 480]\nexport function helper11(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 91);\n}\n\nexport const LIMIT_11 = 80;\n\nassistant: Ich lese src/components/list.tsx.\n\n[Datei src/components/list.tsx, Zeilen 481 bis 520]\nexport function helper12(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 92);\n}\n\nexport const LIMIT_12 = 87;\n\nassistant: Ich lese src/lib/format.ts.\n\n[Datei src/lib/format.ts, Zeilen 521 bis 560]\nexport function helper13(value: string): string {\n  const trimmed = value.trim();\n  if (trimmed.length === 0) return '';\n  return trimmed.slice(0, 93);\n}\n\nexport const LIMIT_13 = 94;\n\nassistant: Kurz gesagt: Die Hilfsfunktionen kürzen und säubern Zeichenketten, die Konstanten sind Grenzwerte für die Anzeige. Nichts davon ist ungewöhnlich.\n\nuser: Ok, danke, mehr wollte ich nicht wissen."
+    }
+  ]
+}
