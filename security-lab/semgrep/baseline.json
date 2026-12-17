@@ -493,6 +493,36 @@
       "path": "packages/editor/src/entity-matching.ts",
       "reason": "The alias passes escapeForRegExp, and NAME_CHARACTER is a constant.",
       "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "security-lab/src/browser.ts",
+      "reason": "Test payloads of the security lab's browser cases (stage 3a): markup written on purpose so the suite can prove the application renders it inert. Never rendered by this code, only sent to the lab as content.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "security-lab/suite/xss.browser.spec.ts",
+      "reason": "Test payloads of the security lab's browser cases (stage 3a): markup written on purpose so the suite can prove the application renders it inert. Never rendered by this code, only sent to the lab as content.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "security-lab/suite/svg.browser.spec.ts",
+      "reason": "The SVG with a script that the #177 browser case uploads to prove it never runs under the application's origin; a test payload, never rendered by this code.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "security-lab/suite/csrf.browser.spec.ts",
+      "reason": "The foreign page of a CSRF case, served by Playwright's request routing inside the browser; its address and action are the suite's own constants.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "detect-non-literal-regexp",
+      "path": "security-lab/src/zap.mjs",
+      "reason": "Patterns from the lab's own constants and from security-lab/zap/exceptions.json, which is reviewed in the repository; it runs on the host against ZAP's report, never on a request.",
+      "reviewed": "2026-12-17"
     }
   ]
 }
