@@ -1,12 +1,11 @@
 /**
- * Regressions for the four findings before the lab (issues #177 to #180).
+ * Regressions for the findings before the lab: #177 and #179 here.
  *
  * Each title starts with its issue number, which is how the report files it
- * under its class. #178 has a spec of its own since stage 3b of issue #181,
- * against the lab's controlled name server and target (`ssrf.spec.ts`). #180
- * needs the container broker, which the lab does not hold, and is skipped
- * here with that reason; the tests that cover it meanwhile are named in
- * `src/coverage.mjs` and in the report.
+ * under its class. The other two have homes of their own since stage 3b of
+ * issue #181: #178 needs the lab's controlled name server and target
+ * (`ssrf.spec.ts`), #180 the container broker, which only the host can run
+ * (`scripts/sandbox-check.mjs`, ADR-133).
  */
 import { expect, test } from '@playwright/test';
 
@@ -69,12 +68,5 @@ test('#179 a file of an archived page is not served through its public link', as
   expectRefused(
     await labRequest(anonymous, 'GET', `/api/share/${publicToken}`),
     'the page after archiving',
-  );
-});
-
-test('#180 a LaTeX build runs unprivileged, read-only and without network', () => {
-  test.skip(
-    true,
-    'Stage 3 (Etappe 3): the lab holds no Docker socket by design, so the container broker is not in it yet.',
   );
 });

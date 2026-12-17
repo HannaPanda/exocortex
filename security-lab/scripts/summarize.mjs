@@ -4,7 +4,8 @@
  *
  *   node security-lab/scripts/summarize.mjs security-lab/reports
  *
- * Reads `host-checks.json` and Playwright's `suite.json`, writes
+ * Reads `host-checks.json`, Playwright's `suite.json` and the broker's
+ * `sandbox/sandbox.json`, writes
  * `report.json` (machine-readable, one entry per case, plus the coverage map)
  * and `summary.md` (for a person). The JUnit files beside them stay as the
  * two halves wrote them, for whatever reads JUnit.
@@ -34,6 +35,10 @@ const staticChecks = readJson('static/static.json');
 // ZAP (stage 3a) runs against a lab that is up (lab.sh zap) and leaves its
 // verdict in zap/; carried the same way.
 const zap = readJson('zap/zap-summary.json');
+// The broker's check (#180, stage 3b) runs on the host while the lab is down
+// (lab.sh sandbox) and leaves its cases in sandbox/. They are cases of the
+// suite like the host checks, filed under #180, with the time they ran.
+const sandbox = readJson('sandbox/sandbox.json');
 
 const cases = [
   ...(host ?? []).map((result) => ({
@@ -42,6 +47,13 @@ const cases = [
     title: result.name,
     status: result.status,
     note: result.message,
+  })),
+  ...(sandbox?.results ?? []).map((result) => ({
+    class: 'issue-180',
+    source: 'sandbox',
+    title: result.name,
+    status: result.status,
+    note: `${result.message} (sandbox check, ${sandbox.mode}, ${sandbox.generatedAt})`,
   })),
   ...(suite === null ? [] : flattenPlaywright(suite)).map((entry) => ({
     class: classOf(entry.file, entry.title),
@@ -55,6 +67,7 @@ const cases = [
 const missing = [];
 if (host === null) missing.push('host checks (host-checks.json)');
 if (suite === null) missing.push('suite (suite.json)');
+if (sandbox === null) missing.push('sandbox check (sandbox/sandbox.json, `lab.sh sandbox`)');
 
 const count = (status) => cases.filter((entry) => entry.status === status).length;
 const totals = {

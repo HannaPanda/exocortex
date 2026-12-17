@@ -13,10 +13,11 @@
 #                                         on a throwaway stack of their own,
 #                                         and the styleguide gate (Docker)
 #   bash scripts/build.sh --security-lab  also the security lab: its static
-#                                         checks and its PR suite, on a lab of
-#                                         its own (Docker, issue #181,
-#                                         ADR-133); EXOCORTEX_SECURITY_LAB=1 is
-#                                         the same switch, and the one CI sets
+#                                         checks, the container broker check
+#                                         and its PR suite, on a lab of its
+#                                         own (Docker, issue #181, ADR-133);
+#                                         EXOCORTEX_SECURITY_LAB=1 is the same
+#                                         switch, and the one CI sets
 #
 # Two kinds of check, and the difference matters:
 #
@@ -315,13 +316,20 @@ else
     info "Security lab: static checks (Semgrep, Trivy) …"
     static_status=0
     EXOCORTEX_SECURITY_LAB_FROM_BUILD=1 bash security-lab/scripts/lab.sh static --pr || static_status=$?
+    # The container broker (#180, stage 3b), on the host and before the lab
+    # comes up, so its containers never sit beside it. Without a TeX image (the
+    # CI runner) the TeX half is a skip; the release suite requires it.
+    info "Security lab: the container broker (#180) …"
+    sandbox_status=0
+    EXOCORTEX_SECURITY_LAB_FROM_BUILD=1 bash security-lab/scripts/lab.sh sandbox --pr || sandbox_status=$?
     EXOCORTEX_SECURITY_LAB_FROM_BUILD=1 pnpm security-lab:up || lab_status=$?
     [ "$lab_status" -eq 0 ] && { pnpm security-lab:test || lab_status=$?; }
     pnpm security-lab:down || lab_status=$?
+    [ "$sandbox_status" -eq 0 ] || lab_status=$sandbox_status
     [ "$static_status" -eq 0 ] || lab_status=$static_status
     trap - EXIT INT TERM
     [ "$lab_status" -eq 0 ] || fail "The security lab is red" \
-      "security-lab/reports/summary.md names the case, security-lab/reports/static/static.md the static finding. A new finding is described in private first (docs/security.md, rule 17 in CLAUDE.md)."
+      "security-lab/reports/summary.md names the case, security-lab/reports/static/static.md the static finding, security-lab/reports/sandbox/sandbox.json the broker's. A new finding is described in private first (docs/security.md, rule 17 in CLAUDE.md)."
   fi
 
   ok "Soft checks green."

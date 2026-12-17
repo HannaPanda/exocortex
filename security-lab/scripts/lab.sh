@@ -12,6 +12,9 @@
 #   pnpm security-lab:zap      OWASP ZAP against the running lab, passive
 #                              (stage 3a); --active adds the active scanner and
 #                              needs SECURITY_LAB_ZAP_ACTIVE=1 as well
+#   pnpm security-lab:sandbox  #180 against the build's container broker, on
+#                              the host and while the lab is down (stage 3b);
+#                              --pr as in CI, --release requires the TeX images
 #   bash security-lab/scripts/lab.sh status
 #
 # Environment:
@@ -515,6 +518,49 @@ cmd_zap() {
   ok "ZAP green."
 }
 
+# --- sandbox ------------------------------------------------------------------------
+# #180 against the real container broker (stage 3b): the build's broker on a
+# socket of its own under .lab/, asked for probe containers, on the host and
+# while the lab is down -- the broker's containers have the memory of their
+# profile (2 and 3 GB limits), which never sits beside the lab's 3 GB. Why on
+# the host and not in the lab: scripts/sandbox-check.mjs and ADR-133.
+SANDBOX_REPORTS="$REPORT_DIR/sandbox"
+
+cmd_sandbox() {
+  local mode=local
+  case "${1:-}" in
+    '') ;;
+    --pr) mode=pr ;;
+    --release) mode=release ;;
+    *) fail "Unknown option for sandbox: $1" "Allowed: --pr, --release (every TeX image required)." ;;
+  esac
+  require_docker
+  if [ "${EXOCORTEX_SECURITY_LAB_FROM_BUILD:-0}" != 1 ] && pgrep -f 'scripts/(build|deploy)\.sh' >/dev/null 2>&1; then
+    fail "scripts/build.sh or scripts/deploy.sh is running." "The sandbox check and a build together do not fit beside the live units."
+  fi
+  if [ -n "$(docker ps -q --filter "label=com.docker.compose.project=$PROJECT")" ]; then
+    fail "The lab is up." "The sandbox check runs while it is down, so the two never share the memory: pnpm security-lab:down first."
+  fi
+  [ -f "$ROOT_DIR/packages/sandbox/dist/main.js" ] || fail "The broker is not built." "Run bash scripts/build.sh first."
+
+  step "Sandbox 1 — an image for the container probe when no TeX image is here"
+  local fallback
+  fallback=$(bash "$ROOT_DIR/scripts/playwright-image.sh") \
+    || fail "The lab's Playwright image could not be built." "Run: bash scripts/playwright-image.sh"
+  info "$fallback"
+
+  step "Sandbox 2 — the build's broker on a socket of its own, asked for probes (mode $mode)"
+  mkdir -p "$SANDBOX_REPORTS"
+  rm -f "$SANDBOX_REPORTS"/*
+  local verdict=0
+  host_node "sandbox check" "$LAB_DIR/scripts/sandbox-check.mjs" --out "$SANDBOX_REPORTS" \
+    --mode "$mode" --fallback-image "$fallback" || verdict=$?
+  rmdir "$STATE_DIR" 2>/dev/null || true
+  info "security-lab/reports/sandbox/sandbox.json and sandbox.junit.xml."
+  [ "$verdict" -eq 0 ] || fail "The sandbox check is red." "Read security-lab/reports/sandbox/sandbox.json."
+  ok "Sandbox check green."
+}
+
 cmd_status() {
   require_docker
   local left
@@ -533,12 +579,13 @@ case "${1:-}" in
   reset) cmd_down; cmd_up ;;
   static) cmd_static "${2:-}" ;;
   zap) cmd_zap "${2:-}" ;;
+  sandbox) cmd_sandbox "${2:-}" ;;
   status) cmd_status ;;
   -h|--help|'')
     sed -n '2,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
     ;;
   *)
-    echo "Unknown command: $1 (allowed: up, test, down, reset, static, zap, status)" >&2
+    echo "Unknown command: $1 (allowed: up, test, down, reset, static, zap, sandbox, status)" >&2
     exit 2
     ;;
 esac

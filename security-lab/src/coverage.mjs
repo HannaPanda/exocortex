@@ -136,9 +136,9 @@ export const COVERAGE = [
   },
   {
     id: 'issue-180',
-    title: '#180: the LaTeX container runs unprivileged and read-only',
+    title: '#180: the LaTeX container runs unprivileged, read-only and offline, and TeX stays inside',
     stage: 3,
-    lab: ['regressions.spec.ts'],
+    lab: ['scripts/sandbox-check.mjs'],
     elsewhere: [
       'packages/sandbox/src/broker.test.ts',
       'apps/worker/src/processors/container-sandbox.integration.test.ts',
