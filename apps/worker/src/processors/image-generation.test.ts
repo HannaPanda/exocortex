@@ -136,14 +136,24 @@ describe('createImageGenerationProcessor (issue #350)', () => {
       workspaceId: 'ws000001',
       documentId: null,
       status: 'COMPLETED',
-      usedOwnKey: false,
+      billing: null,
       usage,
     });
   });
 
   it('puts a page picture onto the page and pays with the workspace key', async () => {
     const { processor, records, upload, imageGeneratorFor } = setup({
-      key: { apiKey: 'workspace-test-key', usedOwnKey: true },
+      key: {
+        apiKey: 'workspace-test-key',
+        usedOwnKey: true,
+        connection: {
+          id: 'aic_ws2',
+          scope: 'WORKSPACE',
+          provider: 'openrouter',
+          ownerUserId: null,
+          reason: 'policy',
+        },
+      },
     });
     await processor(job({ kind: 'page', documentId: 'page0001', workspaceId: 'ws000002' }));
 
@@ -152,7 +162,10 @@ describe('createImageGenerationProcessor (issue #350)', () => {
       path: '/api/workspaces/ws000002/attachments',
       fields: { documentId: 'page0001' },
     });
-    expect(records[0]).toMatchObject({ documentId: 'page0001', usedOwnKey: true });
+    expect(records[0]).toMatchObject({
+      documentId: 'page0001',
+      billing: { connectionId: 'aic_ws2', scope: 'WORKSPACE', reason: 'policy' },
+    });
   });
 
   it('answers unavailable without asking a model when pictures are switched off', async () => {

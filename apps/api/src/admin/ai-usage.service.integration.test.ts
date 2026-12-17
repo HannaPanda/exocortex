@@ -229,7 +229,8 @@ describe('the usage report with page covers', () => {
           cachedInputTokens: 0,
           providerCostMicroUsd: 38_700,
           durationMs: 9_000,
-          usedOwnKey: true,
+          billingScope: 'WORKSPACE',
+          connectionId: 'aic_cover_test',
         },
         {
           ...base,

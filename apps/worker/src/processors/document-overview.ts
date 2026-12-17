@@ -53,6 +53,14 @@ export interface DocumentOverviewDependencies {
   prisma: PrismaClient;
   /** The deployment's provider: composing is the deployment's own spend. */
   provider: AiProvider;
+  /**
+   * The same provider, resolved for one workspace's content (issue #406,
+   * stage 4): the deployment still pays, and a workspace that does not allow
+   * the model's provider gets no composition, which fails like an
+   * unreachable model and leaves yesterday's overview in place. Falls back to
+   * `provider` where absent (tests).
+   */
+  providerFor?: (workspaceId: string) => AiProvider;
   queues: QueueRegistry;
   bus: RedisEventBus;
   settings: (workspaceId?: string) => Promise<Settings>;
@@ -298,7 +306,9 @@ async function compose(input: {
   };
   const asOverview = input.page.isOverview;
 
-  const result = await input.dependencies.provider.generate({
+  const provider =
+    input.dependencies.providerFor?.(input.page.workspaceId) ?? input.dependencies.provider;
+  const result = await provider.generate({
     messages: [
       { role: 'system', content: asOverview ? overviewSystemPrompt() : digestSystemPrompt() },
       {

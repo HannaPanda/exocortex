@@ -6,6 +6,8 @@ import { AccountExportController } from './account-export.controller';
 import { AccountExportService } from './account-export.service';
 import { AiConnectionsController } from './ai-connections.controller';
 import { AI_PROVIDER_KEY_CHECK, AiConnectionsService } from './ai-connections.service';
+import { AiPrivacyController } from './ai-privacy.controller';
+import { AiPrivacyService } from './ai-privacy.service';
 import { ApiTokensController } from './api-tokens.controller';
 import { ApiTokensService } from './api-tokens.service';
 import { CalendarAccountsController } from './calendar-accounts.controller';
@@ -27,6 +29,7 @@ import { PushService } from './push.service';
   controllers: [
     AccountExportController,
     AiConnectionsController,
+    AiPrivacyController,
     ApiTokensController,
     CalendarAccountsController,
     ConnectionsController,
@@ -41,6 +44,7 @@ import { PushService } from './push.service';
     AiConnectionsService,
     // A key only ever goes to the fixed address of the provider that issued it.
     { provide: AI_PROVIDER_KEY_CHECK, useValue: checkProviderKey },
+    AiPrivacyService,
     ApiTokensService,
     CalendarAccountsService,
     {

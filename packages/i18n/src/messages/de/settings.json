@@ -421,6 +421,18 @@
       "externalMcpTimeoutSeconds": {
         "label": "Wartezeit für externe MCP-Server",
         "help": "Sekunden, die eine Anfrage an einen fremden MCP-Server dauern darf, Verbindungsaufbau eingeschlossen. Danach gilt der Aufruf als gescheitert."
+      },
+      "providerOpenrouterAllowed": {
+        "label": "OpenRouter darf Inhalte sehen",
+        "help": "Ob Anfragen mit Inhalten dieses Arbeitsbereichs an OpenRouter gehen dürfen. Aus heißt: eine solche Anfrage wird abgelehnt und nicht an einen anderen Anbieter weitergegeben; die Suche arbeitet dann ohne Bedeutungssuche nur mit Wörtern, wenn OpenRouter die Texte für die Suche aufbereitet. Ein Arbeitsbereich kann einen Anbieter nur ausschalten, nie gegen die Installation einschalten. Jede Person kann ihre eigenen Anbieter zusätzlich einschränken."
+      },
+      "providerSyntheticAllowed": {
+        "label": "Synthetic darf Inhalte sehen",
+        "help": "Ob Anfragen mit Inhalten dieses Arbeitsbereichs an Synthetic gehen dürfen. Aus heißt: eine solche Anfrage wird abgelehnt und nicht an einen anderen Anbieter weitergegeben; die Suche arbeitet dann ohne Bedeutungssuche nur mit Wörtern, wenn Synthetic die Texte für die Suche aufbereitet. Ein Arbeitsbereich kann einen Anbieter nur ausschalten, nie gegen die Installation einschalten. Jede Person kann ihre eigenen Anbieter zusätzlich einschränken."
+      },
+      "providerClineAllowed": {
+        "label": "Cline darf Inhalte sehen",
+        "help": "Ob Anfragen mit Inhalten dieses Arbeitsbereichs an Cline gehen dürfen. Aus heißt: eine solche Anfrage wird abgelehnt und nicht an einen anderen Anbieter weitergegeben; die Suche arbeitet dann ohne Bedeutungssuche nur mit Wörtern, wenn Cline die Texte für die Suche aufbereitet. Ein Arbeitsbereich kann einen Anbieter nur ausschalten, nie gegen die Installation einschalten. Jede Person kann ihre eigenen Anbieter zusätzlich einschränken."
       }
     },
     "memory": {

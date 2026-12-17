@@ -4160,7 +4160,7 @@ describe('ai runs', () => {
       const run = await prisma.aiRun.findUniqueOrThrow({ where: { id: runId } });
       expect(run.status).toBe('FAILED');
       expect(run.errorCode).toBe('ai_key_unreadable');
-      expect(run.usedOwnKey).toBe(false);
+      expect(run.billingScope).toBeNull();
       expect(run.startedAt).toBeNull();
       expect(run.errorDetailKey).toBe('keyUnreadable');
       expect(run.errorDetailArgs).toEqual({ reason });

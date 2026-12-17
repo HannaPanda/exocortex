@@ -421,6 +421,18 @@
       "externalMcpTimeoutSeconds": {
         "label": "Limit czasu dla zewnętrznych serwerów MCP",
         "help": "Liczba sekund, ile może trwać zapytanie do zewnętrznego serwera MCP, wliczając nawiązywanie połączenia. Po tym czasie wywołanie uznaje się za nieudane."
+      },
+      "providerOpenrouterAllowed": {
+        "label": "OpenRouter może widzieć zawartość",
+        "help": "Określa, czy zapytania z zawartością tego obszaru roboczego mogą trafiać do OpenRouter. Wyłączenie oznacza: takie zapytanie zostanie odrzucone i nie zostanie przekazane do innego dostawcy; wyszukiwanie działa wtedy bez wyszukiwania semantycznego, wyłącznie na słowach, jeśli to OpenRouter przetwarza teksty na potrzeby wyszukiwania. Obszar roboczy może dostawcę tylko wyłączyć, nigdy włączyć wbrew ustawieniom instalacji. Każda osoba może dodatkowo ograniczyć swoich własnych dostawców."
+      },
+      "providerSyntheticAllowed": {
+        "label": "Synthetic może widzieć zawartość",
+        "help": "Określa, czy zapytania z zawartością tego obszaru roboczego mogą trafiać do Synthetic. Wyłączenie oznacza: takie zapytanie zostanie odrzucone i nie zostanie przekazane do innego dostawcy; wyszukiwanie działa wtedy bez wyszukiwania semantycznego, wyłącznie na słowach, jeśli to Synthetic przetwarza teksty na potrzeby wyszukiwania. Obszar roboczy może dostawcę tylko wyłączyć, nigdy włączyć wbrew ustawieniom instalacji. Każda osoba może dodatkowo ograniczyć swoich własnych dostawców."
+      },
+      "providerClineAllowed": {
+        "label": "Cline może widzieć zawartość",
+        "help": "Określa, czy zapytania z zawartością tego obszaru roboczego mogą trafiać do Cline. Wyłączenie oznacza: takie zapytanie zostanie odrzucone i nie zostanie przekazane do innego dostawcy; wyszukiwanie działa wtedy bez wyszukiwania semantycznego, wyłącznie na słowach, jeśli to Cline przetwarza teksty na potrzeby wyszukiwania. Obszar roboczy może dostawcę tylko wyłączyć, nigdy włączyć wbrew ustawieniom instalacji. Każda osoba może dodatkowo ograniczyć swoich własnych dostawców."
       }
     },
     "memory": {

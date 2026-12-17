@@ -190,7 +190,8 @@ export interface MeasuredRunRow {
   cachedInputTokens: number | null;
   providerCostMicroUsd: number | null;
   estimatedCostMicroUsd: number | null;
-  usedOwnKey: boolean;
+  /** Who paid (issue #406, stage 4); null on rows that did not record it. */
+  billingScope: 'USER' | 'WORKSPACE' | 'SYSTEM' | null;
   resultText: string | null;
 }
 
@@ -266,7 +267,7 @@ export function buildMetrics(input: {
     cachedInputTokens: run.cachedInputTokens,
     costMicroUsd: reported ?? run.estimatedCostMicroUsd,
     costEstimated: reported === null && run.estimatedCostMicroUsd !== null,
-    usedOwnKey: run.usedOwnKey,
+    usedOwnKey: run.billingScope === 'USER' || run.billingScope === 'WORKSPACE',
     ...tally,
     contextChars: context?.chars ?? null,
     contextTokens: context?.tokens ?? null,

@@ -2,6 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 
 import {
   type AiRunStatus,
+  type AiUsageConnectionRow,
   type AiUsageCost,
   type AiUsageDay,
   type AiUsageErrorRow,
@@ -134,14 +135,16 @@ export class AiUsageService {
   async usage(query: AiUsageQuery): Promise<AiUsageResponse> {
     const { from, to } = this.resolveRange(query);
 
-    const [totals, statusRows, modelRows, errorRows, dailyRows, percentiles] = await Promise.all([
-      this.totals(from, to),
-      this.byStatus(from, to),
-      this.byModel(from, to),
-      this.byErrorCode(from, to),
-      this.daily(from, to),
-      this.durationPercentiles(from, to),
-    ]);
+    const [totals, statusRows, modelRows, connectionRows, errorRows, dailyRows, percentiles] =
+      await Promise.all([
+        this.totals(from, to),
+        this.byStatus(from, to),
+        this.byModel(from, to),
+        this.byConnection(from, to),
+        this.byErrorCode(from, to),
+        this.daily(from, to),
+        this.durationPercentiles(from, to),
+      ]);
 
     const byStatus = emptyStatusCounts();
     for (const row of statusRows) byStatus[AI_RUN_STATUS_TO_CONTRACT[row.status]] = toInt(row.runs);
@@ -159,6 +162,7 @@ export class AiUsageService {
       toolIterations: toInt(totals.toolIterations),
       prunedRuns: toInt(totals.prunedRuns),
       byModel: modelRows.map(toModelRow),
+      byConnection: connectionRows.map(toConnectionRow),
       byErrorCode: errorRows.map((row): AiUsageErrorRow => ({
         errorCode: row.errorCode,
         runs: toInt(row.runs),
@@ -198,10 +202,10 @@ export class AiUsageService {
             AND "providerCostMicroUsd" IS NULL
             AND "estimatedCostMicroUsd" IS NULL
         ) AS "unpricedRuns",
-        COUNT(*) FILTER (WHERE "usedOwnKey") AS "ownKeyRuns",
+        COUNT(*) FILTER (WHERE "billingScope" IN ('USER', 'WORKSPACE')) AS "ownKeyRuns",
         COALESCE(SUM(
           COALESCE("providerCostMicroUsd", "estimatedCostMicroUsd", 0)
-        ) FILTER (WHERE "usedOwnKey"), 0) AS "ownKeyMicroUsd",
+        ) FILTER (WHERE "billingScope" IN ('USER', 'WORKSPACE')), 0) AS "ownKeyMicroUsd",
         COUNT(*) FILTER (WHERE "payloadsPrunedAt" IS NOT NULL) AS "prunedRuns",
         COALESCE(SUM("toolIterations"), 0) AS "toolIterations"
       FROM "ai_run"
@@ -281,16 +285,66 @@ export class AiUsageService {
             AND r."providerCostMicroUsd" IS NULL
             AND r."estimatedCostMicroUsd" IS NULL
         ) AS "unpricedRuns",
-        COUNT(*) FILTER (WHERE r."usedOwnKey") AS "ownKeyRuns",
+        COUNT(*) FILTER (WHERE r."billingScope" IN ('USER', 'WORKSPACE')) AS "ownKeyRuns",
         COALESCE(SUM(
           COALESCE(r."providerCostMicroUsd", r."estimatedCostMicroUsd", 0)
-        ) FILTER (WHERE r."usedOwnKey"), 0) AS "ownKeyMicroUsd",
+        ) FILTER (WHERE r."billingScope" IN ('USER', 'WORKSPACE')), 0) AS "ownKeyMicroUsd",
         COALESCE(SUM(r."toolIterations"), 0) AS "toolIterations",
         PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY r."durationMs") AS "medianDurationMs"
       FROM "ai_run" r
       LEFT JOIN "ai_model" m ON m."slug" = r."model"
       WHERE r."createdAt" >= ${from} AND r."createdAt" < ${to}
       GROUP BY r."model", r."provider", r."kind"
+      ORDER BY COUNT(*) DESC
+    `;
+  }
+
+  /**
+   * The breakdown by the connection that paid (issue #406, stage 4).
+   *
+   * The deployment's and the workspaces' connections each get their line,
+   * named. A person's own connections are folded into one line with neither
+   * a name, an id nor a person: a personal connection and its quota are its
+   * owner's alone, and an admin's reach does not change that (ADR-129). Rows
+   * whose payer was never recorded form the line with no scope.
+   */
+  private async byConnection(from: Date, to: Date): Promise<ConnectionAggregateRow[]> {
+    return this.prisma.$queryRaw<ConnectionAggregateRow[]>`
+      SELECT
+        r."billingScope"::text AS "scope",
+        CASE WHEN r."billingScope" = 'USER' THEN NULL ELSE r."connectionId" END AS "connectionId",
+        MAX(c."label") FILTER (WHERE r."billingScope" <> 'USER') AS "label",
+        MAX(c."provider") FILTER (WHERE r."billingScope" <> 'USER') AS "provider",
+        MAX(c."workspaceId") FILTER (WHERE r."billingScope" = 'WORKSPACE') AS "workspaceId",
+        MAX(w."name") FILTER (WHERE r."billingScope" = 'WORKSPACE') AS "workspaceName",
+        COUNT(*) AS "runs",
+        COALESCE(SUM(r."inputTokens"), 0) AS "inputTokens",
+        COALESCE(SUM(r."outputTokens"), 0) AS "outputTokens",
+        COALESCE(SUM(r."cachedInputTokens"), 0) AS "cachedInputTokens",
+        COALESCE(SUM(r."reasoningTokens"), 0) AS "reasoningTokens",
+        COUNT(r."reasoningTokens") AS "reasoningRuns",
+        COALESCE(SUM(r."outputTokens") FILTER (WHERE r."reasoningTokens" IS NOT NULL), 0)
+          AS "reasoningOfOutput",
+        COALESCE(SUM(r."providerCostMicroUsd"), 0) AS "measuredMicroUsd",
+        COALESCE(SUM(r."estimatedCostMicroUsd"), 0) AS "estimatedMicroUsd",
+        COUNT(r."providerCostMicroUsd") AS "measuredRuns",
+        COUNT(r."estimatedCostMicroUsd") AS "estimatedRuns",
+        COUNT(*) FILTER (
+          WHERE r."inputTokens" IS NOT NULL
+            AND r."providerCostMicroUsd" IS NULL
+            AND r."estimatedCostMicroUsd" IS NULL
+        ) AS "unpricedRuns",
+        COUNT(*) FILTER (WHERE r."billingScope" IN ('USER', 'WORKSPACE')) AS "ownKeyRuns",
+        COALESCE(SUM(
+          COALESCE(r."providerCostMicroUsd", r."estimatedCostMicroUsd", 0)
+        ) FILTER (WHERE r."billingScope" IN ('USER', 'WORKSPACE')), 0) AS "ownKeyMicroUsd",
+        COALESCE(SUM(r."toolIterations"), 0) AS "toolIterations"
+      FROM "ai_run" r
+      LEFT JOIN "ai_provider_connection" c
+        ON c."id" = r."connectionId" AND r."billingScope" <> 'USER'
+      LEFT JOIN "workspace" w ON w."id" = c."workspaceId"
+      WHERE r."createdAt" >= ${from} AND r."createdAt" < ${to}
+      GROUP BY 1, 2
       ORDER BY COUNT(*) DESC
     `;
   }
@@ -351,6 +405,29 @@ interface ModelAggregateRow extends AggregateRow {
   completedRuns: bigint;
   failedRuns: bigint;
   medianDurationMs: number | null;
+}
+
+interface ConnectionAggregateRow extends AggregateRow {
+  scope: 'USER' | 'WORKSPACE' | 'SYSTEM' | null;
+  connectionId: string | null;
+  label: string | null;
+  provider: string | null;
+  workspaceId: string | null;
+  workspaceName: string | null;
+}
+
+function toConnectionRow(row: ConnectionAggregateRow): AiUsageConnectionRow {
+  return {
+    scope: row.scope,
+    connectionId: row.connectionId,
+    label: row.label,
+    provider: row.provider,
+    workspaceId: row.workspaceId,
+    workspaceName: row.workspaceName,
+    runs: toInt(row.runs),
+    tokens: toTokens(row),
+    cost: toCost(row),
+  };
 }
 
 interface DailyRow {

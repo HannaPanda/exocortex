@@ -79,6 +79,8 @@
     "principal_required": "{model} only runs via a personal connection, and this request does not belong to any person.",
     "workspace_required": "This request does not belong to any workspace, and the connection for it would be a workspace connection.",
     "scope_not_allowed": "The selected connection for {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} must not be used for chat.",
+    "provider_not_allowed_person": "You have not allowed {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} to see your tasks. The request to {model} was therefore not sent and was not passed on to another provider either.",
+    "provider_not_allowed_workspace": "This workspace does not allow {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} to see its content. The request to {model} was therefore not sent and was not passed on to another provider either.",
     "nobodyPaid": "Nothing was requested, and no other key stepped in: this run did not cost anyone anything.",
     "hint": {
       "no_connection": "Add your own {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} connection in your settings under “AI Providers”, or choose another model.",
@@ -89,7 +91,9 @@
       "connection_ambiguous": "Set an order for chat in your settings under “AI Providers”: the first {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} connection in it will answer the request.",
       "principal_required": "Choose a model that runs via the workspace or the installation.",
       "workspace_required": "Only whoever operates the installation can fix this.",
-      "scope_not_allowed": "Choose a different connection for chat in your settings under “AI Providers”."
+      "scope_not_allowed": "Choose a different connection for chat in your settings under “AI Providers”.",
+      "provider_not_allowed_person": "In your settings under “AI providers”, you can choose which providers are allowed to see your tasks. Otherwise, using a model from an allowed provider will help.",
+      "provider_not_allowed_workspace": "Owners and admins of the workspace specify which providers are allowed to see its content in its settings under “AI”. Otherwise, using a model from an allowed provider will help."
     }
   },
   "personalProviderFailed": {

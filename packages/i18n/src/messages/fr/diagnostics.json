@@ -79,6 +79,8 @@
     "principal_required": "{model} ne fonctionne que via une connexion personnelle, et cette demande n’est associée à aucune personne.",
     "workspace_required": "Cette demande n’appartient à aucun espace de travail, alors que la connexion requise devrait être celle d’un espace de travail.",
     "scope_not_allowed": "La connexion choisie pour {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ne peut pas être utilisée pour le chat.",
+    "provider_not_allowed_person": "Tu n’as pas autorisé {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} à voir tes requêtes. La demande à {model} n’a donc pas été envoyée ni transmise à un autre fournisseur.",
+    "provider_not_allowed_workspace": "Cet espace de travail n’autorise pas {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} à voir son contenu. La demande à {model} n’a donc pas été envoyée ni transmise à un autre fournisseur.",
     "nobodyPaid": "Aucune requête n’a été effectuée et aucune autre clé n’a pris le relais : cette exécution n’a rien coûté à personne.",
     "hint": {
       "no_connection": "Ajoute ta propre connexion {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} dans tes paramètres sous « Fournisseurs d’IA », ou choisis un autre modèle.",
@@ -89,7 +91,9 @@
       "connection_ambiguous": "Définis un ordre de priorité pour le chat dans tes paramètres sous « Fournisseurs d’IA » : la première connexion {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} de la liste répondra à la demande.",
       "principal_required": "Choisis un modèle qui fonctionne via l’espace de travail ou l’installation.",
       "workspace_required": "Seule la personne qui administre l’installation peut résoudre ce problème.",
-      "scope_not_allowed": "Choisis une autre connexion pour le chat dans tes paramètres sous « Fournisseurs d’IA »."
+      "scope_not_allowed": "Choisis une autre connexion pour le chat dans tes paramètres sous « Fournisseurs d’IA ».",
+      "provider_not_allowed_person": "Dans tes paramètres, sous « Fournisseurs d’IA », tu peux définir quels fournisseurs ont le droit de voir tes requêtes. Sinon, choisis un modèle d’un fournisseur que tu as autorisé.",
+      "provider_not_allowed_workspace": "Les propriétaires et admins de l’espace de travail définissent les fournisseurs autorisés à voir le contenu dans ses paramètres, sous « IA ». Sinon, choisis un modèle d’un fournisseur autorisé."
     }
   },
   "personalProviderFailed": {

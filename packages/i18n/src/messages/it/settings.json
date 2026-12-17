@@ -421,6 +421,18 @@
       "externalMcpTimeoutSeconds": {
         "label": "Tempo di attesa per server MCP esterni",
         "help": "Secondi massimi consentiti per una richiesta a un server MCP esterno, compresa la creazione della connessione. Dopodiché la chiamata viene considerata non riuscita."
+      },
+      "providerOpenrouterAllowed": {
+        "label": "OpenRouter può vedere i contenuti",
+        "help": "Stabilisce se le richieste contenenti dati di questa area di lavoro possono essere inviate a OpenRouter. Se disattivata: queste richieste verranno rifiutate e non inoltrate a un altro provider; se OpenRouter elabora i testi per la ricerca, quest’ultima funzionerà solo basandosi sulle parole senza ricerca semantica. Un’area di lavoro può solo disattivare un provider, mai attivarlo contro le impostazioni dell’installazione. Ciascuna persona può limitare ulteriormente i propri provider."
+      },
+      "providerSyntheticAllowed": {
+        "label": "Synthetic può vedere i contenuti",
+        "help": "Stabilisce se le richieste contenenti dati di questa area di lavoro possono essere inviate a Synthetic. Se disattivata: queste richieste verranno rifiutate e non inoltrate a un altro provider; se Synthetic elabora i testi per la ricerca, quest’ultima funzionerà solo basandosi sulle parole senza ricerca semantica. Un’area di lavoro può solo disattivare un provider, mai attivarlo contro le impostazioni dell’installazione. Ciascuna persona può limitare ulteriormente i propri provider."
+      },
+      "providerClineAllowed": {
+        "label": "Cline può vedere i contenuti",
+        "help": "Stabilisce se le richieste contenenti dati di questa area di lavoro possono essere inviate a Cline. Se disattivata: queste richieste verranno rifiutate e non inoltrate a un altro provider; se Cline elabora i testi per la ricerca, quest’ultima funzionerà solo basandosi sulle parole senza ricerca semantica. Un’area di lavoro può solo disattivare un provider, mai attivarlo contro le impostazioni dell’installazione. Ciascuna persona può limitare ulteriormente i propri provider."
       }
     },
     "memory": {

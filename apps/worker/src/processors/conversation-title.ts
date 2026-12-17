@@ -198,7 +198,7 @@ export function createConversationTitleProcessor(
     }
     logger.info('Title suggested for conversation', {
       conversationId: payload.conversationId,
-      usedOwnKey: companion.usedOwnKey,
+      billingScope: companion.billing?.scope ?? null,
     });
     return { outcome: 'suggested', title };
   };

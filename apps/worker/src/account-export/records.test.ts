@@ -363,7 +363,9 @@ describe('the account', () => {
       reasoningTokens: 10,
       providerCostMicroUsd: null,
       estimatedCostMicroUsd: 42,
-      usedOwnKey: false,
+      connectionId: null,
+      billingScope: 'SYSTEM',
+      routingReason: 'policy',
       errorCode: null,
       ...{ messages: [{ role: 'user', content: SECRET }], resultText: SECRET },
     } as Parameters<typeof aiRunRecord>[0]);

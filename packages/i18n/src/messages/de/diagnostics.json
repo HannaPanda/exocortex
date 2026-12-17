@@ -79,6 +79,8 @@
     "principal_required": "{model} läuft nur über eine eigene Verbindung, und diese Anfrage gehört zu keiner Person.",
     "workspace_required": "Diese Anfrage gehört zu keinem Arbeitsbereich, und die Verbindung dafür wäre die eines Arbeitsbereichs.",
     "scope_not_allowed": "Die gewählte Verbindung für {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} darf für den Chat nicht verwendet werden.",
+    "provider_not_allowed_person": "Du hast {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nicht erlaubt, deine Aufträge zu sehen. Die Anfrage an {model} wurde deshalb nicht gestellt und auch nicht an einen anderen Anbieter weitergegeben.",
+    "provider_not_allowed_workspace": "Dieser Arbeitsbereich erlaubt {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nicht, seine Inhalte zu sehen. Die Anfrage an {model} wurde deshalb nicht gestellt und auch nicht an einen anderen Anbieter weitergegeben.",
     "nobodyPaid": "Es wurde nichts angefragt, und es ist auch kein anderer Schlüssel eingesprungen: dieser Lauf hat niemandem etwas gekostet.",
     "hint": {
       "no_connection": "Leg in deinen Einstellungen unter „KI-Anbieter“ eine eigene {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}-Verbindung an, oder wähle ein anderes Modell.",
@@ -89,7 +91,9 @@
       "connection_ambiguous": "Leg in deinen Einstellungen unter „KI-Anbieter“ eine Reihenfolge für den Chat fest: die erste {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}-Verbindung darin beantwortet die Anfrage.",
       "principal_required": "Wähle ein Modell, das über den Arbeitsbereich oder die Installation läuft.",
       "workspace_required": "Beheben kann das nur, wer die Installation betreibt.",
-      "scope_not_allowed": "Wähle in deinen Einstellungen unter „KI-Anbieter“ eine andere Verbindung für den Chat."
+      "scope_not_allowed": "Wähle in deinen Einstellungen unter „KI-Anbieter“ eine andere Verbindung für den Chat.",
+      "provider_not_allowed_person": "In deinen Einstellungen unter „KI-Anbieter“ legst du fest, welche Anbieter deine Aufträge sehen dürfen. Sonst hilft ein Modell eines Anbieters, den du erlaubt hast.",
+      "provider_not_allowed_workspace": "Welche Anbieter die Inhalte sehen dürfen, legen Eigentümer und Admins des Arbeitsbereichs in seinen Einstellungen unter „KI“ fest. Sonst hilft ein Modell eines erlaubten Anbieters."
     }
   },
   "personalProviderFailed": {

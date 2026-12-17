@@ -7,7 +7,12 @@ import {
   type InferenceResolutionRequest,
   LEGACY_WORKSPACE_KEY_PURPOSE,
   type PersonalRoutePurpose,
+  PROVIDER_ALLOW_SETTINGS,
+  type ProviderAllowlist,
+  providerAllowlistOf,
+  providerRefusedBy,
   resolveInferenceConnection,
+  resolveSettings,
   routeConnectionFor,
   SYSTEM_CREDENTIAL_REFS,
 } from '@exocortex/contracts';
@@ -140,20 +145,83 @@ export async function pinChatConnection(
   return resolution.ok && resolution.scope === 'USER' ? resolution.connectionId : null;
 }
 
+const PROVIDER_ALLOW_KEYS: readonly string[] = Object.values(PROVIDER_ALLOW_SETTINGS);
+
+/**
+ * The providers one call may reach (issue #406, stage 4): the list of the
+ * person it runs for and the list of the workspace whose content it carries.
+ * Read on every call, like the connections, so a provider switched off stops
+ * the next call, a job that waited included. A call that carries no person
+ * (`system`, `unattributed`) has no person's list; one of no workspace has no
+ * workspace's list beyond the deployment's own switches.
+ */
+export async function loadProviderAllowlist(
+  prisma: PrismaClient,
+  request: Pick<InferenceResolutionRequest, 'principal' | 'workspaceId'>,
+): Promise<ProviderAllowlist> {
+  const [user, rows, workspaceRows] = await Promise.all([
+    request.principal.kind === 'user'
+      ? prisma.user.findUnique({
+          where: { id: request.principal.userId },
+          select: { aiProviderAllowlist: true },
+        })
+      : null,
+    prisma.setting.findMany({
+      where: { key: { in: [...PROVIDER_ALLOW_KEYS] } },
+      select: { key: true, value: true },
+    }),
+    request.workspaceId === null
+      ? []
+      : prisma.workspaceSetting.findMany({
+          where: { workspaceId: request.workspaceId, key: { in: [...PROVIDER_ALLOW_KEYS] } },
+          select: { key: true, value: true },
+        }),
+  ]);
+  // Only the three switches are read, so every other key resolves to its
+  // default here; the clamp (`SETTING_CEILINGS`) keeps a workspace from
+  // allowing what the deployment switched off.
+  const { settings } = resolveSettings({ rows, workspaceRows });
+  return providerAllowlistOf({ person: user?.aiProviderAllowlist ?? null, workspace: settings });
+}
+
+/**
+ * Whether a workspace allows `provider` to see its content (issue #406, stage
+ * 4), asked by work that carries a workspace's content but no person: the
+ * embeddings of its pages and of a search in it. The deployment's switches
+ * hold here too.
+ */
+export async function workspaceAllowsProvider(
+  prisma: PrismaClient,
+  workspaceId: string,
+  provider: string,
+): Promise<boolean> {
+  const allowlist = await loadProviderAllowlist(prisma, {
+    principal: { kind: 'system' },
+    workspaceId,
+  });
+  return providerRefusedBy(allowlist, provider) === null;
+}
+
 /** The decision and, when it chose one, the connection row it chose. */
 export interface StoredAiConnectionResolution {
   resolution: InferenceResolution;
   connection: StoredAiConnection | null;
 }
 
-/** Loads the candidates and decides between them. Reads no secret. */
+/**
+ * Loads the candidates and the providers the call may reach, and decides.
+ * Reads no secret. The provider lists are asked on every call (stage 4).
+ */
 export async function resolveStoredAiConnection(
   prisma: PrismaClient,
   request: InferenceResolutionRequest,
   policy?: readonly AiConnectionScope[],
 ): Promise<StoredAiConnectionResolution> {
-  const candidates = await loadAiConnectionCandidates(prisma, request);
-  const resolution = resolveInferenceConnection({ request, candidates, policy });
+  const [candidates, allowlist] = await Promise.all([
+    loadAiConnectionCandidates(prisma, request),
+    loadProviderAllowlist(prisma, request),
+  ]);
+  const resolution = resolveInferenceConnection({ request, candidates, policy, allowlist });
   const connection = resolution.ok
     ? (candidates.find((candidate) => candidate.id === resolution.connectionId) ?? null)
     : null;
@@ -264,13 +332,18 @@ export async function resolveDeploymentSecret(
     purpose: InferenceResolutionRequest['purpose'];
     provider: string;
     environment: Readonly<Record<string, string | undefined>>;
+    /**
+     * The workspace whose content the call carries (issue #406, stage 4): only
+     * its list of allowed providers is asked; the deployment still pays.
+     */
+    contentWorkspaceId?: string | null;
   },
 ): Promise<string> {
   const { resolution, connection } = await resolveStoredAiConnection(
     prisma,
     {
       principal: { kind: 'system' },
-      workspaceId: null,
+      workspaceId: input.contentWorkspaceId ?? null,
       purpose: input.purpose,
       provider: input.provider,
     },

@@ -421,6 +421,18 @@
       "externalMcpTimeoutSeconds": {
         "label": "Timeout for external MCP servers",
         "help": "Seconds a request to an external MCP server may take, including establishing the connection. After that, the call is considered failed."
+      },
+      "providerOpenrouterAllowed": {
+        "label": "OpenRouter may see content",
+        "help": "Whether requests containing content from this workspace may be sent to OpenRouter. Off means: such a request will be rejected and not forwarded to another provider; search will then operate using word matching only without semantic search if OpenRouter prepares text for search. A workspace can only disable a provider, never enable it against the installation’s settings. Everyone can additionally restrict their own providers."
+      },
+      "providerSyntheticAllowed": {
+        "label": "Synthetic may see content",
+        "help": "Whether requests containing content from this workspace may be sent to Synthetic. Off means: such a request will be rejected and not forwarded to another provider; search will then operate using word matching only without semantic search if Synthetic prepares text for search. A workspace can only disable a provider, never enable it against the installation’s settings. Everyone can additionally restrict their own providers."
+      },
+      "providerClineAllowed": {
+        "label": "Cline may see content",
+        "help": "Whether requests containing content from this workspace may be sent to Cline. Off means: such a request will be rejected and not forwarded to another provider; search will then operate using word matching only without semantic search if Cline prepares text for search. A workspace can only disable a provider, never enable it against the installation’s settings. Everyone can additionally restrict their own providers."
       }
     },
     "memory": {

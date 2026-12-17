@@ -421,6 +421,18 @@
       "externalMcpTimeoutSeconds": {
         "label": "Tempo limite para servidores MCP externos",
         "help": "Segundos que uma solicitação a um servidor MCP externo pode levar, incluindo o estabelecimento da conexão. Depois disso, a chamada é considerada com falha."
+      },
+      "providerOpenrouterAllowed": {
+        "label": "OpenRouter pode ver conteúdo",
+        "help": "Se solicitações com conteúdo deste espaço de trabalho podem ir para o OpenRouter. Desativado significa: tal solicitação será rejeitada e não será repassada a outro provedor; a busca funcionará sem busca semântica, apenas por palavras, caso o OpenRouter prepare os textos para a busca. Um espaço de trabalho só pode desativar um provedor, nunca ativá-lo se desativado na instalação. Cada pessoa pode restringir ainda mais os seus próprios provedores."
+      },
+      "providerSyntheticAllowed": {
+        "label": "Synthetic pode ver conteúdo",
+        "help": "Se solicitações com conteúdo deste espaço de trabalho podem ir para o Synthetic. Desativado significa: tal solicitação será rejeitada e não será repassada a outro provedor; a busca funcionará sem busca semântica, apenas por palavras, caso o Synthetic prepare os textos para a busca. Um espaço de trabalho só pode desativar um provedor, nunca ativá-lo se desativado na instalação. Cada pessoa pode restringir ainda mais os seus próprios provedores."
+      },
+      "providerClineAllowed": {
+        "label": "Cline pode ver conteúdo",
+        "help": "Se solicitações com conteúdo deste espaço de trabalho podem ir para o Cline. Desativado significa: tal solicitação será rejeitada e não será repassada a outro provedor; a busca funcionará sem busca semântica, apenas por palavras, caso o Cline prepare os textos para a busca. Um espaço de trabalho só pode desativar um provedor, nunca ativá-lo se desativado na instalação. Cada pessoa pode restringir ainda mais os seus próprios provedores."
       }
     },
     "memory": {

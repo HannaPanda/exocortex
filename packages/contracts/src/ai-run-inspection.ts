@@ -7,7 +7,7 @@ import { aiWriteModeSchema } from './ai-trust';
 import { contentOriginSchema, untrustedOriginSchema } from './ai-trust';
 import { attentionKindSchema, attentionStatusSchema } from './attention';
 import { changesetStatusSchema } from './changesets';
-import { AI_CONNECTION_SCOPES } from './inference-connections';
+import { AI_CONNECTION_SCOPES, INFERENCE_ROUTING_REASONS } from './inference-connections';
 import { idSchema, isoDateTimeSchema } from './primitives';
 
 /**
@@ -361,16 +361,24 @@ export const aiRunTruncationEventDataSchema = z.object({
  * with which status. Never a key or a hint of one.
  */
 export const aiRunConnectionEventDataSchema = z.object({
-  step: z.enum(['chosen', 'fallback']),
+  /**
+   * `chosen` for the run's own turns, `fallback` for one that stepped in, and
+   * since stage 4 `companion` for what the run's companions (tool routing, the
+   * second reviewer, pictures described) are paid with.
+   */
+  step: z.enum(['chosen', 'fallback', 'companion']),
   scope: z.enum(AI_CONNECTION_SCOPES),
   provider: z.string(),
-  connectionId: z.string(),
+  /** Null only for a `companion` nobody may pay for: the companions were left out. */
+  connectionId: z.string().nullable(),
   /**
    * `policy` when the purpose's policy chose it, `explicit` when the person's
    * order or the connection pinned when the run was queued named it,
-   * `fallback` when it stepped in.
+   * `fallback` when one of the person's own stepped in, and
+   * `subscription_fallback` when a workspace's or the deployment's
+   * subscription refused and the same payer's OpenRouter answered (ADR-083).
    */
-  reason: z.enum(['policy', 'explicit', 'fallback']),
+  reason: z.enum(['policy', 'explicit', 'fallback', 'subscription_fallback']),
   /** For a fallback: the provider that refused. */
   fromProvider: z.string().nullable(),
   /** For a fallback: the refusal's HTTP status, null for no answer at all. */
@@ -464,6 +472,8 @@ export const aiRunTimelineEntrySchema = z.discriminatedUnion('kind', [
     connectionId: z.string().nullable(),
     /** The owner's name for it, for the owner alone. */
     label: z.string().nullable(),
+    /** For a `companion` step: nobody could pay, so the companions were left out (stage 4). */
+    leftOut: z.boolean().optional(),
   }),
   z.object({
     ...entryBase,
@@ -505,8 +515,46 @@ export const aiRunTimelineEntrySchema = z.discriminatedUnion('kind', [
 ]);
 export type AiRunTimelineEntry = z.infer<typeof aiRunTimelineEntrySchema>;
 
+/**
+ * Who paid for a run and why (issue #406, stage 4, ADR-129), from the run's
+ * own columns and its `connection` events: facts, never a key. A person's
+ * own connection is named (id and name) to that person alone; anybody else
+ * reading the run learns that a person paid, not which connection.
+ */
+export const aiRunBillingSchema = z.object({
+  /** The provider the run's model is registered under. */
+  provider: z.string(),
+  /** Who carried the cost: the paying connection's scope. Null when it was not recorded. */
+  scope: z.enum(AI_CONNECTION_SCOPES).nullable(),
+  /** Whether the reader is the person whose own connection paid. */
+  paidByReader: z.boolean(),
+  /** Null for somebody else's personal connection, and when nothing was recorded. */
+  connectionId: z.string().nullable(),
+  /** The connection's name, under the same rule; null too when it was deleted since. */
+  label: z.string().nullable(),
+  /** The provider of the connection that paid, which differs after a fallback. */
+  connectionProvider: z.string().nullable(),
+  /** `INFERENCE_ROUTING_REASONS`; null on rows from before it was recorded. */
+  routingReason: z.enum(INFERENCE_ROUTING_REASONS).nullable(),
+  /** How many connections stepped in after another refused. */
+  fallbackSteps: count,
+  /** What the run's companions were paid with; null when the run recorded nothing about it. */
+  companion: z
+    .object({
+      leftOut: z.boolean(),
+      scope: z.enum(AI_CONNECTION_SCOPES),
+      provider: z.string(),
+      connectionId: z.string().nullable(),
+      label: z.string().nullable(),
+    })
+    .nullable(),
+});
+export type AiRunBilling = z.infer<typeof aiRunBillingSchema>;
+
 export const aiRunInspectionSchema = z.object({
   run: aiRunSchema,
+  /** Who paid, with which connection and why (issue #406, stage 4). */
+  billing: aiRunBillingSchema,
   /**
    * What the run was allowed to change, as it started (issues #141, #208):
    * its write mode and the pages a person granted it to write by itself,

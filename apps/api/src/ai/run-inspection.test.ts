@@ -56,6 +56,10 @@ const row = {
   providerCostMicroUsd: 83_000,
   estimatedCostMicroUsd: null,
   durationMs: 9000,
+  provider: 'openrouter',
+  connectionId: 'aic_system_openrouter',
+  billingScope: 'SYSTEM' as const,
+  routingReason: 'policy',
 };
 
 const source = {

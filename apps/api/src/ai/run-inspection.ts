@@ -1,6 +1,7 @@
 import {
   AI_RUN_EVENT_LIMIT,
   type AiRun,
+  type AiRunBilling,
   type AiRunContextSection,
   type AiRunEventData,
   aiRunEventDataSchema,
@@ -11,6 +12,7 @@ import {
   type AttentionStatus,
   type ChangesetStatus,
   type ContentOrigin,
+  INFERENCE_ROUTING_REASONS,
   type ToolDomain,
 } from '@exocortex/contracts';
 
@@ -47,6 +49,11 @@ export interface InspectedRunRow {
   providerCostMicroUsd: number | null;
   estimatedCostMicroUsd: number | null;
   durationMs: number | null;
+  /** Who paid (issue #406, stage 4); all null on rows written before it was recorded. */
+  provider: string;
+  connectionId: string | null;
+  billingScope: 'USER' | 'WORKSPACE' | 'SYSTEM' | null;
+  routingReason: string | null;
 }
 
 /** What other tables know about the run, joined in at read time. */
@@ -73,8 +80,20 @@ export interface VisibleTitles {
   savedQueries: ReadonlyMap<string, string>;
   /** File names of the run's workspace, for the sources it read (issue #397). */
   attachments?: ReadonlyMap<string, string>;
-  /** The reader's own connections by id (issue #406): only they are named. */
-  connections?: ReadonlyMap<string, string>;
+  /**
+   * The connections the reader may see named (issue #406): their own, the
+   * run's workspace's and the deployment's. Another person's connection is
+   * never in here, so it is never named.
+   */
+  connections?: ReadonlyMap<string, VisibleConnection>;
+}
+
+/** A connection the reader may see named. */
+export interface VisibleConnection {
+  label: string;
+  provider: string;
+  /** Whether it is the reader's own personal connection. */
+  own: boolean;
 }
 
 type RecordedEvent = AiRunEventData & { at: Date; durationMs: number | null };
@@ -186,13 +205,17 @@ function recordedEntry(event: RecordedEvent, titles: VisibleTitles): AiRunTimeli
     case 'connection': {
       // Scope and provider are facts about the run; which connection it was
       // is the owner's to know (issue #406).
-      const label = titles.connections?.get(event.data.connectionId) ?? null;
+      const visible =
+        event.data.connectionId === null
+          ? undefined
+          : titles.connections?.get(event.data.connectionId);
       return {
         ...base,
         kind: 'connection',
         ...event.data,
-        connectionId: label === null ? null : event.data.connectionId,
-        label,
+        connectionId: visible === undefined ? null : event.data.connectionId,
+        label: visible?.label ?? null,
+        ...(event.data.step === 'companion' ? { leftOut: event.data.connectionId === null } : {}),
       };
     }
   }
@@ -404,6 +427,7 @@ export function buildRunInspection(input: {
 
   return {
     run,
+    billing: billingOf(row, events, titles),
     policy: {
       writeMode: row.writeMode === null ? null : (row.writeMode.toLowerCase() as AiWriteMode),
       autonomousPages: row.autonomousPageIds.map((id) => ({
@@ -434,5 +458,51 @@ export function buildRunInspection(input: {
         : null,
     toolResults: toolResultsByOrigin(events),
     timeline: ordered,
+  };
+}
+
+const ROUTING_REASONS = new Set<string>(INFERENCE_ROUTING_REASONS);
+
+/**
+ * Who paid for the run, with which connection and why (issue #406, stage 4):
+ * the row's own columns, the fallback steps and the companions' connection
+ * from its timeline. A connection is named only when the reader may see it
+ * (their own, the workspace's, the deployment's); another person's is a
+ * scope and nothing more.
+ */
+function billingOf(
+  row: InspectedRunRow,
+  events: readonly RecordedEvent[],
+  titles: VisibleTitles,
+): AiRunBilling {
+  const named = (id: string | null) => (id === null ? undefined : titles.connections?.get(id));
+  const paying = named(row.connectionId);
+  const connectionEvents = events.flatMap((event) =>
+    event.kind === 'connection' ? [event.data] : [],
+  );
+  const companion = connectionEvents.find((event) => event.step === 'companion');
+  const companionConnection = named(companion?.connectionId ?? null);
+  return {
+    provider: row.provider,
+    scope: row.billingScope,
+    paidByReader: row.billingScope === 'USER' && paying?.own === true,
+    connectionId: paying === undefined ? null : row.connectionId,
+    label: paying?.label ?? null,
+    connectionProvider: paying?.provider ?? null,
+    routingReason:
+      row.routingReason !== null && ROUTING_REASONS.has(row.routingReason)
+        ? (row.routingReason as AiRunBilling['routingReason'])
+        : null,
+    fallbackSteps: connectionEvents.filter((event) => event.step === 'fallback').length,
+    companion:
+      companion === undefined
+        ? null
+        : {
+            leftOut: companion.connectionId === null,
+            scope: companion.scope,
+            provider: companion.provider,
+            connectionId: companionConnection === undefined ? null : companion.connectionId,
+            label: companionConnection?.label ?? null,
+          },
   };
 }

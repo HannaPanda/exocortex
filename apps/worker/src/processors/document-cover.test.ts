@@ -116,10 +116,28 @@ const picture = async () => ({
   usage,
 });
 
+/** Who paid, as the row records it (issue #406, stage 4). */
+const WORKSPACE_CONNECTION = {
+  id: 'aic_ws1',
+  scope: 'WORKSPACE' as const,
+  provider: 'openrouter',
+  ownerUserId: null,
+  reason: 'policy' as const,
+};
+const SYSTEM_CONNECTION = {
+  id: 'aic_system_openrouter',
+  scope: 'SYSTEM' as const,
+  provider: 'openrouter',
+  ownerUserId: null,
+  reason: 'policy' as const,
+};
+const WORKSPACE_BILLING = { connectionId: 'aic_ws1', scope: 'WORKSPACE', reason: 'policy' };
+const SYSTEM_BILLING = { connectionId: 'aic_system_openrouter', scope: 'SYSTEM', reason: 'policy' };
+
 describe('createDocumentCoverProcessor', () => {
   it("draws with the workspace's own key and records that it paid", async () => {
     const { processor, records, published, imageGeneratorFor } = setup({
-      key: { apiKey: WORKSPACE_KEY, usedOwnKey: true },
+      key: { apiKey: WORKSPACE_KEY, usedOwnKey: true, connection: WORKSPACE_CONNECTION },
       generator: generatorThat(picture),
     });
 
@@ -133,7 +151,7 @@ describe('createDocumentCoverProcessor', () => {
       userId: 'u1',
       provider: 'openrouter',
       model: 'test/image',
-      usedOwnKey: true,
+      billing: WORKSPACE_BILLING,
       status: 'COMPLETED',
       errorCode: null,
       usage: { providerCostMicroUsd: 38_700 },
@@ -143,14 +161,14 @@ describe('createDocumentCoverProcessor', () => {
 
   it("uses the deployment's key only for a workspace without one", async () => {
     const { processor, records, imageGeneratorFor } = setup({
-      key: { apiKey: DEPLOYMENT_KEY, usedOwnKey: false },
+      key: { apiKey: DEPLOYMENT_KEY, usedOwnKey: false, connection: SYSTEM_CONNECTION },
       generator: generatorThat(picture),
     });
 
     await processor(job());
 
     expect(imageGeneratorFor).toHaveBeenCalledWith('test/image', undefined);
-    expect(records[0]).toMatchObject({ usedOwnKey: false, status: 'COMPLETED' });
+    expect(records[0]).toMatchObject({ billing: SYSTEM_BILLING, status: 'COMPLETED' });
   });
 
   it.each([
@@ -160,7 +178,7 @@ describe('createDocumentCoverProcessor', () => {
     'ends on a refused workspace key (%i) without asking the deployment key',
     async (status, reason) => {
       const { processor, records, published, imageGeneratorFor, upload } = setup({
-        key: { apiKey: WORKSPACE_KEY, usedOwnKey: true },
+        key: { apiKey: WORKSPACE_KEY, usedOwnKey: true, connection: WORKSPACE_CONNECTION },
         generator: generatorThat(async () => {
           throw new AiProviderError(
             'ai_image_unavailable',
@@ -185,7 +203,7 @@ describe('createDocumentCoverProcessor', () => {
       ]);
       expect(records[0]).toMatchObject({
         status: 'FAILED',
-        usedOwnKey: true,
+        billing: WORKSPACE_BILLING,
         usage: null,
         diagnosis: {
           key: 'keyRefused',
@@ -236,7 +254,7 @@ describe('createDocumentCoverProcessor', () => {
 
   it('records what an answer without a picture cost', async () => {
     const { processor, records, published } = setup({
-      key: { apiKey: DEPLOYMENT_KEY, usedOwnKey: false },
+      key: { apiKey: DEPLOYMENT_KEY, usedOwnKey: false, connection: SYSTEM_CONNECTION },
       generator: generatorThat(async () => {
         throw new AiImageEmptyError('no picture', usage);
       }),
@@ -256,7 +274,7 @@ describe('createDocumentCoverProcessor', () => {
 
   it('records nothing when no picture was asked for', async () => {
     const { processor, records, published } = setup({
-      key: { apiKey: DEPLOYMENT_KEY, usedOwnKey: false },
+      key: { apiKey: DEPLOYMENT_KEY, usedOwnKey: false, connection: SYSTEM_CONNECTION },
       generator: null,
     });
 
@@ -268,20 +286,20 @@ describe('createDocumentCoverProcessor', () => {
 
   it("never counts the offline generator as the workspace's spending", async () => {
     const { processor, records } = setup({
-      key: { apiKey: WORKSPACE_KEY, usedOwnKey: true },
+      key: { apiKey: WORKSPACE_KEY, usedOwnKey: true, connection: WORKSPACE_CONNECTION },
       generator: generatorThat(picture, 'mock'),
     });
 
     await processor(job());
 
-    expect(records[0]).toMatchObject({ provider: 'mock', usedOwnKey: false });
+    expect(records[0]).toMatchObject({ provider: 'mock', billing: null });
   });
 
   describe('on a page the reader reached through a share (issue #264)', () => {
     it("draws with the reader's workspace key, by its settings, and records it there", async () => {
       const { processor, records, published, companionKeyFor, settingsFor, imageGeneratorFor } =
         setup({
-          key: { apiKey: WORKSPACE_KEY, usedOwnKey: true },
+          key: { apiKey: WORKSPACE_KEY, usedOwnKey: true, connection: WORKSPACE_CONNECTION },
           generator: generatorThat(picture),
         });
 
@@ -299,7 +317,7 @@ describe('createDocumentCoverProcessor', () => {
         workspaceId: 'reader-ws',
         documentId: 'doc1',
         userId: 'u1',
-        usedOwnKey: true,
+        billing: WORKSPACE_BILLING,
       });
       expect(published).toEqual([expect.objectContaining({ status: 'ready' })]);
     });
@@ -328,7 +346,7 @@ describe('createDocumentCoverProcessor', () => {
 
     it("still announces the outcome in the page's workspace", async () => {
       const { processor, announcedIn } = setup({
-        key: { apiKey: DEPLOYMENT_KEY, usedOwnKey: false },
+        key: { apiKey: DEPLOYMENT_KEY, usedOwnKey: false, connection: SYSTEM_CONNECTION },
         generator: generatorThat(picture),
       });
 

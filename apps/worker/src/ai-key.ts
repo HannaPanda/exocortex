@@ -14,6 +14,7 @@ import {
   type InferencePrincipal,
   type InferencePurpose,
   type InferenceRefusalCode,
+  type InferenceRoutingReason,
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
@@ -71,6 +72,36 @@ export interface ChosenConnection {
   ownerUserId: string | null;
   /** `explicit` when the person's order or the run's pin named it, `policy` otherwise. */
   reason: 'explicit' | 'policy';
+}
+
+/**
+ * Who paid for one call, as `ai_run` records it (issue #406, stage 4): the
+ * connection, its scope (who carries the cost) and why it was chosen. Never
+ * the key, never a hint of it.
+ */
+export interface RunBilling {
+  connectionId: string;
+  scope: AiConnectionScope;
+  reason: InferenceRoutingReason;
+}
+
+/** The billing a chosen connection stands for; `null` when nothing was chosen. */
+export function billingOf(connection: ChosenConnection | null | undefined): RunBilling | null {
+  if (connection === null || connection === undefined) return null;
+  return { connectionId: connection.id, scope: connection.scope, reason: connection.reason };
+}
+
+/** The three `ai_run` columns for a billing; all null when no connection paid. */
+export function billingColumns(billing: RunBilling | null): {
+  connectionId: string | null;
+  billingScope: AiConnectionScope | null;
+  routingReason: InferenceRoutingReason | null;
+} {
+  return {
+    connectionId: billing?.connectionId ?? null,
+    billingScope: billing?.scope ?? null,
+    routingReason: billing?.reason ?? null,
+  };
 }
 
 /** The error code of a run refused for a workspace key it cannot read (issue #260). */
@@ -321,7 +352,9 @@ export type FallbackStepSkip =
   | 'connection_revoked'
   | 'purpose_not_allowed'
   | 'no_equivalent_model'
-  | 'unreadable';
+  | 'unreadable'
+  /** The person or the workspace does not allow its provider (issue #406, stage 4). */
+  | 'provider_not_allowed';
 
 export interface ResolvedRunProvider {
   provider: AiProvider;

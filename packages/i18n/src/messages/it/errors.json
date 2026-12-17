@@ -78,6 +78,7 @@
     "credential_storage_unavailable": "Questa installazione non può salvare chiavi proprie. Manca la chiave di cifratura (CREDENTIAL_ENCRYPTION_KEY).",
     "ai_connection_secret_from_run": "Solo una persona può inserire una chiave: nel browser o con il proprio token tramite MCP, mai l’IA integrata.",
     "ai_connection_route_invalid": "L’ordine include una connessione che non esiste o che non ti appartiene.",
+    "ai_privacy_from_run": "Solo tu stabilisci quali provider possono vedere i tuoi incarichi: nel browser o con il tuo token personale tramite MCP, mai l’IA integrata.",
     "memory_unavailable": "Per questo account non è ancora stata definita un’area di memoria. Puoi impostarne una nelle impostazioni di un’area di lavoro.",
     "agent_message_recipient_unknown": "In quest’area di memoria non c’è nessuno con questo nome. I messaggi possono essere inviati solo agli account che condividono la stessa area.",
     "entity_layer_unavailable": "Non è ancora stato configurato alcun database per le entità. Puoi farlo nell’area di amministrazione.",

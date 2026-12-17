@@ -3,7 +3,9 @@ import { type InferencePurpose } from '@exocortex/contracts';
 
 import {
   AiConnectionRefusedError,
+  billingOf,
   type ResolvedRunProvider,
+  type RunBilling,
   type RunIdentity,
   WorkspaceKeyUnreadableError,
 } from './ai-key';
@@ -20,7 +22,7 @@ export type CompanionProviderFor = (
 ) => Promise<Pick<ResolvedRunProvider, 'provider' | 'key' | 'openRouter' | 'primary'>>;
 
 export type CompanionChoice =
-  | { ok: true; provider: AiProvider; model: string; usedOwnKey: boolean }
+  | { ok: true; provider: AiProvider; model: string; billing: RunBilling | null }
   /** `refused`: no connection may pay for it; the caller degrades rather than failing loudly. */
   | { ok: false; reason: 'key_unreadable' | 'refused' };
 
@@ -67,18 +69,17 @@ export async function chooseCompanion(input: {
       ok: true,
       provider: resolved.openRouter,
       model: input.smallModel,
-      usedOwnKey: resolved.key.usedOwnKey,
+      // The small model is OpenRouter's, paid by whoever pays the companions.
+      billing: billingOf(resolved.key.connection),
     };
   }
   return {
     ok: true,
     provider: resolved.provider,
     model: input.model,
-    // Whoever pays the model's own provider: a subscription the deployment
-    // holds is the deployment's, whatever key the workspace brought.
-    usedOwnKey:
-      resolved.primary === undefined
-        ? resolved.key.usedOwnKey
-        : resolved.primary.scope !== 'SYSTEM',
+    // Whoever pays the model's own provider (issue #406, stage 4): the
+    // connection itself, so a subscription the deployment holds is recorded
+    // as the deployment's, whatever key the workspace brought.
+    billing: billingOf(resolved.primary ?? resolved.key.connection),
   };
 }

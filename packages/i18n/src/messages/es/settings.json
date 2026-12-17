@@ -421,6 +421,18 @@
       "externalMcpTimeoutSeconds": {
         "label": "Tiempo de espera para servidores MCP externos",
         "help": "Segundos que puede tardar una solicitud a un servidor MCP externo, incluido el establecimiento de la conexión. Transcurrido este tiempo, la llamada se considera fallida."
+      },
+      "providerOpenrouterAllowed": {
+        "label": "OpenRouter puede ver contenido",
+        "help": "Indica si las solicitudes con contenido de este espacio de trabajo pueden enviarse a OpenRouter. Desactivado significa que dicha solicitud se rechazará y no se transferirá a otro proveedor; en ese caso, la búsqueda funcionará solo con palabras sin búsqueda semántica si OpenRouter prepara los textos para la búsqueda. Un espacio de trabajo solo puede desactivar un proveedor, nunca activarlo en contra de la instalación. Cada persona puede restringir aún más sus propios proveedores."
+      },
+      "providerSyntheticAllowed": {
+        "label": "Synthetic puede ver contenido",
+        "help": "Indica si las solicitudes con contenido de este espacio de trabajo pueden enviarse a Synthetic. Desactivado significa que dicha solicitud se rechazará y no se transferirá a otro proveedor; en ese caso, la búsqueda funcionará solo con palabras sin búsqueda semántica si Synthetic prepara los textos para la búsqueda. Un espacio de trabajo solo puede desactivar un proveedor, nunca activarlo en contra de la instalación. Cada persona puede restringir aún más sus propios proveedores."
+      },
+      "providerClineAllowed": {
+        "label": "Cline puede ver contenido",
+        "help": "Indica si las solicitudes con contenido de este espacio de trabajo pueden enviarse a Cline. Desactivado significa que dicha solicitud se rechazará y no se transferirá a otro proveedor; en ese caso, la búsqueda funcionará solo con palabras sin búsqueda semántica si Cline prepara los textos para la búsqueda. Un espacio de trabajo solo puede desactivar un proveedor, nunca activarlo en contra de la instalación. Cada persona puede restringir aún más sus propios proveedores."
       }
     },
     "memory": {

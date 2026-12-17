@@ -152,7 +152,7 @@ export function createPageIconSuggestionProcessor(
         provider: provider.id,
         model,
         usage,
-        usedOwnKey: companion.usedOwnKey,
+        billing: companion.billing,
         status,
         errorCode,
         diagnosis: null,
@@ -198,7 +198,7 @@ export function createPageIconSuggestionProcessor(
     logger.info('Icons suggested for page', {
       documentId: payload.documentId,
       count: icons.length,
-      usedOwnKey: companion.usedOwnKey,
+      billingScope: companion.billing?.scope ?? null,
     });
     return { outcome: 'suggested', icons };
   };

@@ -21,7 +21,7 @@ function record(overrides: Partial<ImageRunRecord> = {}): ImageRunRecord {
     provider: 'openrouter',
     model: 'test/image',
     usage: null,
-    usedOwnKey: false,
+    billing: null,
     status: 'COMPLETED',
     errorCode: null,
     diagnosis: null,
@@ -47,7 +47,13 @@ const prices = { inputMicroUsdPerMTok: 300_000, outputMicroUsdPerMTok: 30_000_00
 
 describe('imageRunData', () => {
   it('is a row of kind IMAGE in the workspace that asked, paid by the key that paid', () => {
-    const data = imageRunData(record({ usedOwnKey: true, usage: usage(38_700) }), prices);
+    const data = imageRunData(
+      record({
+        billing: { connectionId: 'aic_ws', scope: 'WORKSPACE', reason: 'policy' },
+        usage: usage(38_700),
+      }),
+      prices,
+    );
 
     expect(data).toMatchObject({
       kind: 'IMAGE',
@@ -57,7 +63,9 @@ describe('imageRunData', () => {
       provider: 'openrouter',
       model: 'test/image',
       status: 'COMPLETED',
-      usedOwnKey: true,
+      connectionId: 'aic_ws',
+      billingScope: 'WORKSPACE',
+      routingReason: 'policy',
       durationMs: 9_000,
       inputTokens: 1_000_000,
       outputTokens: 2_000_000,
@@ -90,7 +98,7 @@ describe('imageRunData', () => {
       record({
         status: 'FAILED',
         errorCode: 'ai_image_unavailable',
-        usedOwnKey: true,
+        billing: { connectionId: 'aic_ws', scope: 'WORKSPACE', reason: 'policy' },
         diagnosis: {
           key: 'keyRefused',
           args: { reason: 'invalid', provider: 'openrouter', model: 'test/image', ownKey: true },

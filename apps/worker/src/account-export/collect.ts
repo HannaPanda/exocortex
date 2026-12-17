@@ -342,7 +342,9 @@ const AI_RUN_SELECT = {
   reasoningTokens: true,
   providerCostMicroUsd: true,
   estimatedCostMicroUsd: true,
-  usedOwnKey: true,
+  connectionId: true,
+  billingScope: true,
+  routingReason: true,
   errorCode: true,
 } as const;
 

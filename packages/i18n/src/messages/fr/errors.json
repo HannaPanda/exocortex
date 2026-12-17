@@ -78,6 +78,7 @@
     "credential_storage_unavailable": "Cette installation ne peut pas enregistrer ses propres clés. La clé de chiffrement (CREDENTIAL_ENCRYPTION_KEY) est manquante.",
     "ai_connection_secret_from_run": "Seul un humain peut saisir une clé : dans le navigateur ou avec son propre jeton via MCP, jamais l’IA intégrée.",
     "ai_connection_route_invalid": "L’ordre spécifie une connexion qui n’existe pas ou qui ne t’appartient pas.",
+    "ai_privacy_from_run": "C’est toi qui décides quels fournisseurs peuvent voir tes tâches : dans le navigateur ou avec ton propre jeton via MCP, jamais l’IA intégrée.",
     "memory_unavailable": "Aucune zone de mémoire n’est encore définie pour ce compte. Tu peux en déclarer une dans les paramètres d’un espace de travail.",
     "agent_message_recipient_unknown": "Il n’y a personne portant ce nom dans cette zone de mémoire. Les messages ne peuvent être envoyés qu’aux comptes qui partagent la même zone.",
     "entity_layer_unavailable": "Aucune base de données n’est encore configurée pour les entités. Tu peux le faire dans la zone d’administration.",

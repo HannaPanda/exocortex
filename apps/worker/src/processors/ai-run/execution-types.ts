@@ -8,6 +8,7 @@ import {
 import { type AiRun, type PrismaClient } from '@exocortex/database';
 import { type JobContext, type RedisEventBus } from '@exocortex/queue';
 
+import { type RunBilling } from '../../ai-key';
 import { type ToolContext, type ToolRunner } from '../../tool-runner';
 
 import { type RunPromptMessage } from './chat-images';
@@ -68,6 +69,13 @@ export interface RunExecutionInput {
    * order could not absorb says so. Null or absent for every other run.
    */
   personal?: PersonalConnectionState | null;
+  /**
+   * Who pays when a workspace's or the deployment's subscription refuses and
+   * the same payer's OpenRouter connection answers (ADR-083, issue #406 stage
+   * 4): the run's row moves to it on the first such turn. Null for a run that
+   * cannot fall back that way.
+   */
+  subscriptionFallback?: RunBilling | null;
 }
 
 /**

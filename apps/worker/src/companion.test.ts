@@ -77,7 +77,7 @@ describe('chooseCompanion', () => {
       ok: true,
       provider: own,
       model: 'synthetic/model',
-      usedOwnKey: true,
+      billing: { connectionId: 'alice-synthetic', scope: 'USER', reason: 'policy' },
     });
   });
 
@@ -121,6 +121,11 @@ describe('chooseCompanion', () => {
       model: 'cline-pass/model',
       smallModel: null,
     });
-    expect(choice).toMatchObject({ ok: true, usedOwnKey: false });
+    // The connection that served the model is recorded, not the key that was
+    // resolved beside it (issue #406, stage 4).
+    expect(choice).toMatchObject({
+      ok: true,
+      billing: { connectionId: 'aic_system_cline', scope: 'SYSTEM', reason: 'policy' },
+    });
   });
 });

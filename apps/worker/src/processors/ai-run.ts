@@ -24,7 +24,12 @@ import { currentTraceIds, withSpan } from '@exocortex/logger';
 import { type JobContext, type QueueRegistry, type RedisEventBus } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
-import { type ResolvedRunProvider, type RunIdentity } from '../ai-key';
+import {
+  billingColumns,
+  type ResolvedRunProvider,
+  type RunBilling,
+  type RunIdentity,
+} from '../ai-key';
 import { compactIfNeeded } from '../compaction';
 import { type ExternalToolLoader } from '../external-mcp-tools';
 import { resolveOpenPageReach } from '../open-page';
@@ -67,7 +72,6 @@ import {
   resolveModelRow,
   withConfiguredEndpoints,
 } from './ai-run/preparation';
-import { ownKeyPays } from './ai-run/provider-refusal';
 import { prepareRunTools, type RunPolicy } from './ai-run/run-tools';
 import { RunTimeline } from './ai-run/timeline';
 import {
@@ -447,7 +451,8 @@ async function resolveRunHold(input: {
 async function markRunning(input: {
   prisma: PrismaClient;
   run: AiRun;
-  usedOwnKey: boolean;
+  /** Who pays for the run's own turns (issue #406, stage 4); null leaves the row as it is. */
+  billing: RunBilling | null;
   writeMode: AiWriteMode;
   autonomousPageIds: readonly string[];
   autonomousSubtreeIds: readonly string[];
@@ -462,7 +467,7 @@ async function markRunning(input: {
       heartbeatAt: new Date(),
       // Written when the run starts, not when it finishes: a run that fails
       // halfway still spent whoever's money it was spending.
-      usedOwnKey: input.usedOwnKey,
+      ...(input.billing === null ? {} : billingColumns(input.billing)),
       writeMode: writeModeColumn(input.writeMode),
       // The grant this run starts with (issue #208): the API reads it on
       // every write, beside the work item's current one.
@@ -525,7 +530,8 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
     // A key that cannot be read or used gets no run at all (#260, #406).
     const resolution = await resolveRunProvider({ dependencies, run, payload, logger, timeline });
     if (resolution === null) return;
-    const { provider, key, openRouter, personal } = resolution;
+    // `payer`: the person's own connections, who pays and who pays a fallback (#406).
+    const { provider, key, openRouter, ...payer } = resolution;
     // A summary is written by the conversation's own model unless a
     // compaction model is configured, and that one is an OpenRouter slug: a
     // subscription endpoint would bill it outside the plan, or refuse it.
@@ -668,11 +674,7 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
     await markRunning({
       prisma,
       run,
-      // Who pays for the run's own provider: a subscription run is the
-      // deployment's plan even where the workspace has a key, and a run on
-      // the person's own connection is theirs whatever it serves (issue
-      // #406). A fallback turn widens this later, in the loop.
-      usedOwnKey: personal !== null || ownKeyPays(run.provider, key.usedOwnKey),
+      billing: payer.billing,
       writeMode,
       autonomousPageIds: policy.autonomousPageIds,
       autonomousSubtreeIds: policy.autonomousSubtreeIds,
@@ -705,7 +707,7 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
           budgetMicroUsd: policy.budgetMicroUsd,
           messages,
           workspaceKey: key.usedOwnKey,
-          personal,
+          ...payer,
           routing: buildRunRouting({
             dependencies,
             modelRow,

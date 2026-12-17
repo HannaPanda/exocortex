@@ -18,7 +18,7 @@ import { type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
 import { type CompanionKeyResolver } from '../run-provider';
 
 import { coverFailure } from './document-cover';
-import { type ImageRunRecord, type ImageRunRecorder } from './image-run';
+import { type ImageRunRecord, type ImageRunRecorder, pictureBilling } from './image-run';
 
 /**
  * The longest an image model is given for one picture, whatever
@@ -176,6 +176,7 @@ export function createImageGenerationProcessor(dependencies: ImageGenerationDepe
     }
 
     const usedOwnKey = key !== null && key.usedOwnKey && generator.provider === 'openrouter';
+    const billing = pictureBilling(generator.provider, key);
     const { target } = payload;
     const apiClient = dependencies.apiClientFor(payload.userId);
     // A picture to change is read before anything is paid for; one that
@@ -195,7 +196,7 @@ export function createImageGenerationProcessor(dependencies: ImageGenerationDepe
         provider: generator.provider,
         model: generator.model,
         usage,
-        usedOwnKey,
+        billing,
         startedAt,
         finishedAt: new Date(),
         correlationId: payload.correlationId,

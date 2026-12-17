@@ -79,6 +79,8 @@
     "principal_required": "{model} działa tylko przez własne połączenie, a to zapytanie nie jest powiązane z żadną osobą.",
     "workspace_required": "To zapytanie nie należy do żadnego obszaru roboczego, a wymagane połączenie musiałoby pochodzić z obszaru roboczego.",
     "scope_not_allowed": "Wybrane połączenie dla {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nie może być używane do czatu.",
+    "provider_not_allowed_person": "Nie zezwalasz dostawcy {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} na wyświetlanie twoich zadań. Zapytanie do {model} nie zostało więc wysłane ani przekazane innemu dostawcy.",
+    "provider_not_allowed_workspace": "Ten obszar roboczy nie zezwala dostawcy {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} na wyświetlanie jego zawartości. Zapytanie do {model} nie zostało więc wysłane ani przekazane innemu dostawcy.",
     "nobodyPaid": "Żadne zapytanie nie zostało wysłane i żaden inny klucz nie został użyty w zastępstwie: to uruchomienie nikogo nic nie kosztowało.",
     "hint": {
       "no_connection": "Dodaj własne połączenie z {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} w swoich ustawieniach w sekcji „Dostawcy AI” lub wybierz inny model.",
@@ -89,7 +91,9 @@
       "connection_ambiguous": "Ustal kolejność dla czatu w swoich ustawieniach w sekcji „Dostawcy AI”: zapytanie obsłuży pierwsze znajdujące się na niej połączenie z {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}.",
       "principal_required": "Wybierz model działający przez obszar roboczy lub instalację.",
       "workspace_required": "Ten problem może rozwiązać tylko osoba zarządzająca instalacją.",
-      "scope_not_allowed": "Wybierz inne połączenie do czatu w swoich ustawieniach w sekcji „Dostawcy AI”."
+      "scope_not_allowed": "Wybierz inne połączenie do czatu w swoich ustawieniach w sekcji „Dostawcy AI”.",
+      "provider_not_allowed_person": "W ustawieniach w sekcji „Dostawcy AI” określasz, którzy dostawcy mogą widzieć twoje zadania. Ewentualnie wybierz model dostawcy, na którego zezwalasz.",
+      "provider_not_allowed_workspace": "To, którzy dostawcy mogą widzieć zawartość, określają właściciele i administratorzy obszaru roboczego w jego ustawieniach w sekcji „AI”. Ewentualnie wybierz model dozwolonego dostawcy."
     }
   },
   "personalProviderFailed": {

@@ -79,6 +79,8 @@
     "principal_required": "{model} werkt alleen via een eigen verbinding, en dit verzoek is niet aan een persoon gekoppeld.",
     "workspace_required": "Dit verzoek hoort niet bij een werkruimte, en de verbinding hiervoor zou die van een werkruimte zijn.",
     "scope_not_allowed": "De gekozen verbinding voor {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} mag niet voor de chat worden gebruikt.",
+    "provider_not_allowed_person": "Je hebt {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} geen toestemming gegeven om je opdrachten te zien. Het verzoek aan {model} is daarom niet verzonden en ook niet doorgestuurd naar een andere provider.",
+    "provider_not_allowed_workspace": "Deze werkruimte staat {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} niet toe om de inhoud ervan te zien. Het verzoek aan {model} is daarom niet verzonden en ook niet doorgestuurd naar een andere provider.",
     "nobodyPaid": "Er is niets opgevraagd en er is ook geen andere sleutel ingevallen: deze run heeft niemand iets gekost.",
     "hint": {
       "no_connection": "Maak in je instellingen onder „AI-providers” een eigen {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}-verbinding aan, of kies een ander model.",
@@ -89,7 +91,9 @@
       "connection_ambiguous": "Stel in je instellingen onder „AI-providers” een volgorde voor de chat in: de eerste {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}-verbinding daarin beantwoordt het verzoek.",
       "principal_required": "Kies een model dat via de werkruimte of de installatie loopt.",
       "workspace_required": "Alleen degene die de installatie beheert, kan dit oplossen.",
-      "scope_not_allowed": "Kies in je instellingen onder „AI-providers” een andere verbinding voor de chat."
+      "scope_not_allowed": "Kies in je instellingen onder „AI-providers” een andere verbinding voor de chat.",
+      "provider_not_allowed_person": "In je instellingen onder „AI-providers” bepaal je welke providers je opdrachten mogen zien. Als alternatief kun je een model kiezen van een provider die je wel hebt toegestaan.",
+      "provider_not_allowed_workspace": "Welke providers de inhoud mogen zien, bepalen eigenaren en beheerders van de werkruimte in de instellingen onder „AI”. Als alternatief kun je een model kiezen van een toegestane provider."
     }
   },
   "personalProviderFailed": {

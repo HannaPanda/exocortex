@@ -79,6 +79,8 @@
     "principal_required": "{model} funciona apenas por meio de uma conexão pessoal, e esta solicitação não está associada a nenhuma pessoa.",
     "workspace_required": "Esta solicitação não pertence a nenhum espaço de trabalho, e a conexão necessária seria a de um espaço de trabalho.",
     "scope_not_allowed": "A conexão selecionada para {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} não pode ser usada para o chat.",
+    "provider_not_allowed_person": "Você não permitiu que {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} veja suas tarefas. Por isso, a solicitação para {model} não foi feita e também não foi repassada para outro provedor.",
+    "provider_not_allowed_workspace": "Este espaço de trabalho não permite que {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} veja seus conteúdos. Por isso, a solicitação para {model} não foi feita e também não foi repassada para outro provedor.",
     "nobodyPaid": "Nada foi solicitado e nenhuma outra chave foi usada como alternativa: esta execução não gerou custos para ninguém.",
     "hint": {
       "no_connection": "Crie uma conexão pessoal com {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nas suas configurações em „Provedores de IA“ ou escolha outro modelo.",
@@ -89,7 +91,9 @@
       "connection_ambiguous": "Defina uma ordem de prioridade para o chat nas suas configurações em „Provedores de IA“: a primeira conexão com {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} da lista responderá à solicitação.",
       "principal_required": "Escolha um modelo que funcione por meio do espaço de trabalho ou da instalação.",
       "workspace_required": "Apenas quem administra a instalação pode resolver isso.",
-      "scope_not_allowed": "Escolha outra conexão para o chat nas suas configurações em „Provedores de IA“."
+      "scope_not_allowed": "Escolha outra conexão para o chat nas suas configurações em „Provedores de IA“.",
+      "provider_not_allowed_person": "Nas suas configurações, em „Provedores de IA“, você define quais provedores podem ver suas tarefas. Caso contrário, tente um modelo de um provedor permitido.",
+      "provider_not_allowed_workspace": "Quem administra ou é proprietário do espaço de trabalho define quais provedores podem ver os conteúdos nas configurações dele, em „IA“. Caso contrário, tente um modelo de um provedor permitido."
     }
   },
   "personalProviderFailed": {

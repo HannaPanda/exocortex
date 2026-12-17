@@ -190,6 +190,11 @@ export const API_ERROR_CODES = [
    * one for a provider twice in a way the order cannot mean (issue #406).
    */
   'ai_connection_route_invalid',
+  /**
+   * A run of the built-in AI tried to change which providers may see a
+   * person's work (issue #406, stage 4): only the person decides that.
+   */
+  'ai_privacy_from_run',
   'memory_unavailable',
   /**
    * Nobody in this memory area answers to the name a message was addressed to
@@ -556,6 +561,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   // person at the browser or over MCP may (issue #406).
   ai_connection_secret_from_run: 403,
   ai_connection_route_invalid: 400,
+  ai_privacy_from_run: 403,
   // The deployment has no memory area configured, or switched it off. 503,
   // not 404: the route exists and will work once somebody names a workspace.
   memory_unavailable: 503,

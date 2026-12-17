@@ -102,7 +102,7 @@ export const AI_FILL_RUN_INCLUDE = {
       finishedAt: true,
       providerCostMicroUsd: true,
       estimatedCostMicroUsd: true,
-      usedOwnKey: true,
+      billingScope: true,
     },
   },
   property: { select: { name: true } },
@@ -170,7 +170,8 @@ export function toAiFillRunResponse(
     finishedAt: run.finishedAt?.toISOString() ?? null,
     counts,
     costMicroUsd: run.providerCostMicroUsd ?? run.estimatedCostMicroUsd,
-    usedOwnKey: run.usedOwnKey,
+    // Somebody's own key, not the deployment's (issue #406, stage 4).
+    usedOwnKey: run.billingScope === 'USER' || run.billingScope === 'WORKSPACE',
   };
 }
 

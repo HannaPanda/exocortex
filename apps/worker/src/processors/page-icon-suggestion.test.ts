@@ -47,7 +47,19 @@ function setup(input: { answer?: string | Error; key?: Error; smallModel?: strin
   const provider = { id: 'openrouter', generate } as unknown as AiProvider;
   const providerFor = vi.fn(async () => {
     if (input.key !== undefined) throw input.key;
-    return { provider, key: { apiKey: 'k', usedOwnKey: true }, openRouter: provider };
+    const connection = {
+      id: 'aic_ws',
+      scope: 'WORKSPACE' as const,
+      provider: 'openrouter',
+      ownerUserId: null,
+      reason: 'policy' as const,
+    };
+    return {
+      provider,
+      key: { apiKey: 'k', usedOwnKey: true, connection },
+      openRouter: provider,
+      primary: connection,
+    };
   });
   const records: ImageRunRecord[] = [];
   const processor = createPageIconSuggestionProcessor({
@@ -110,7 +122,7 @@ describe('createPageIconSuggestionProcessor', () => {
       workspaceId: 'ws1',
       documentId: 'doc123456',
       status: 'COMPLETED',
-      usedOwnKey: true,
+      billing: { connectionId: 'aic_ws', scope: 'WORKSPACE', reason: 'policy' },
     });
   });
 

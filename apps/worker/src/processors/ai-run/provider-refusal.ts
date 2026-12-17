@@ -6,6 +6,8 @@ import {
 } from '@exocortex/ai';
 import { type AiRunKeyRefusedArgs, type AiRunNoEligibleProviderArgs } from '@exocortex/contracts';
 
+import { billingColumns } from '../../ai-key';
+
 import { type RunFailure } from './contract';
 import { type PersonalConnectionState, type RunExecutionInput } from './execution-types';
 
@@ -24,36 +26,72 @@ export function ownKeyPays(provider: string, workspaceKey: boolean): boolean {
 }
 
 /**
- * Whether the workspace's own key has paid for a turn of one run, kept true
- * on the row. `markRunning` wrote who pays for the run's own provider; `note`
- * only ever widens that, the first time a turn is served by a provider the
- * key pays for: a subscription turn that fell back to OpenRouter (issue #187).
- * Best effort, because a missed flag misreports a bill and must never fail
- * the answer.
+ * Who pays for a run, kept right on the row (issue #406, stage 4).
+ * `markRunning` wrote the connection that pays for the run's own provider;
+ * `note` moves it, once, when a workspace's or the deployment's subscription
+ * refused and the same payer's OpenRouter connection served a turn instead
+ * (ADR-083's fallback, issue #187): from that turn on OpenRouter is paid, and
+ * the run's row and timeline say so. A run on the person's own connection
+ * never takes that fallback; their own steps are recorded as they happen
+ * (`resolveRunProvider`). Best effort, because a missed update misreports a
+ * bill and must never fail the answer.
  */
-export class OwnKeyPayer {
-  paid: boolean;
+export class RunPayer {
+  private switched = false;
 
   constructor(
     private readonly input: Pick<
       RunExecutionInput,
-      'prisma' | 'run' | 'logger' | 'workspaceKey' | 'personal'
+      | 'prisma'
+      | 'run'
+      | 'logger'
+      | 'personal'
+      | 'timeline'
+      | 'subscriptionFallback'
+      | 'workspaceKey'
     >,
-  ) {
-    // A run on the person's own connection is theirs from the first turn
-    // (issue #406), and so is every turn one of their own fallbacks serves.
-    this.paid =
-      (input.personal !== null && input.personal !== undefined) ||
-      ownKeyPays(input.run.provider, input.workspaceKey);
+  ) {}
+
+  /**
+   * Whether a key other than the deployment's pays right now: the person's
+   * own connection, or a workspace's key for what OpenRouter serves (from the
+   * first fallback turn on, for a subscription run). What a diagnosis says
+   * about whose account refused.
+   */
+  get paid(): boolean {
+    if (this.input.personal !== null && this.input.personal !== undefined) return true;
+    if (this.switched) return this.input.subscriptionFallback?.scope !== 'SYSTEM';
+    return ownKeyPays(this.input.run.provider, this.input.workspaceKey);
   }
 
   async note(servedBy: string): Promise<void> {
-    if (this.paid || !ownKeyPays(servedBy, this.input.workspaceKey)) return;
-    this.paid = true;
+    const fallback = this.input.subscriptionFallback ?? null;
+    if (this.switched || fallback === null) return;
+    if (this.input.personal !== null && this.input.personal !== undefined) return;
+    if (!isProviderPresetId(this.input.run.provider) || isProviderPresetId(servedBy)) return;
+    this.switched = true;
+    this.input.timeline.record({
+      kind: 'connection',
+      data: {
+        step: 'fallback',
+        scope: fallback.scope,
+        provider: servedBy,
+        connectionId: fallback.connectionId,
+        reason: 'subscription_fallback',
+        fromProvider: this.input.run.provider,
+        status: null,
+        model: null,
+        fallbacks: 0,
+        skipped: 0,
+      },
+    });
     await this.input.prisma.aiRun
-      .update({ where: { id: this.input.run.id }, data: { usedOwnKey: true } })
+      .update({
+        where: { id: this.input.run.id },
+        data: billingColumns({ ...fallback, reason: 'subscription_fallback' }),
+      })
       .catch((error: unknown) => {
-        this.input.logger.warn('Could not record that the workspace key paid a fallback turn', {
+        this.input.logger.warn('Could not record who paid a subscription fallback turn', {
           runId: this.input.run.id,
           reason: error instanceof Error ? error.message : String(error),
         });

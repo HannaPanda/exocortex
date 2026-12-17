@@ -28,6 +28,12 @@ const DISTILL_TIMEOUT_MS = 120_000;
 export interface MemoryCaptureDependencies {
   provider: AiProvider;
   /**
+   * The same provider resolved for the memory area's workspace (issue #406,
+   * stage 4), so its list of allowed providers is asked; the deployment still
+   * pays. Falls back to `provider` where absent (tests).
+   */
+  providerFor?: (workspaceId: string) => AiProvider;
+  /**
    * Counts a job that could not finish (issue #385): the admins' daily
    * summary names how many. Absent in tests that do not care.
    */
@@ -114,7 +120,11 @@ export function createMemoryCaptureProcessor(dependencies: MemoryCaptureDependen
       dependencies.recordDecision === undefined
         ? null
         : startMemoryGateShadow({
-            enabled: settings['ai.decisionsEnabled'] && settings['memory.captureGateShadow'],
+            // Not where the memory area does not allow OpenRouter (issue #406, stage 4).
+            enabled:
+              settings['ai.decisionsEnabled'] &&
+              settings['memory.captureGateShadow'] &&
+              settings['ai.providerOpenrouterAllowed'],
             decisions: dependencies.decisions ?? null,
             transcript,
             transcriptChars: payload.transcript.length,
@@ -162,7 +172,7 @@ async function distilAndWrite(
   const settle = (result: MemoryCaptureJobResult) => ({ result, usage });
   let answer: string;
   try {
-    const result = await dependencies.provider.generate({
+    const result = await providerForWorkspace(dependencies, payload.workspaceId).generate({
       messages: [
         { role: 'system', content: MEMORY_DISTILL_PROMPT },
         { role: 'user', content: context.prompt },
@@ -239,4 +249,12 @@ async function distilAndWrite(
     });
     return settle(failed('write_failed'));
   }
+}
+
+/** The provider resolved for the memory area's workspace, so its list of allowed providers is asked (issue #406). */
+function providerForWorkspace(
+  dependencies: { provider: AiProvider; providerFor?: (workspaceId: string) => AiProvider },
+  workspaceId: string,
+): AiProvider {
+  return dependencies.providerFor?.(workspaceId) ?? dependencies.provider;
 }

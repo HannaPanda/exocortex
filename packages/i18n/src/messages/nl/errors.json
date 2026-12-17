@@ -78,6 +78,7 @@
     "credential_storage_unavailable": "Deze installatie kan geen eigen sleutels opslaan. De sleutel voor versleuteling (CREDENTIAL_ENCRYPTION_KEY) ontbreekt.",
     "ai_connection_secret_from_run": "Een sleutel wordt alleen door een mens ingevoerd: in de browser of met je eigen token via MCP, nooit door de ingebouwde AI.",
     "ai_connection_route_invalid": "De volgorde bevat een verbinding die niet bestaat of niet van jou is.",
+    "ai_privacy_from_run": "Welke providers je opdrachten mogen zien, bepaal alleen jij: in de browser of met je eigen token via MCP, nooit de ingebouwde AI.",
     "memory_unavailable": "Voor dit account is nog geen geheugengebied ingesteld. In de instellingen van een werkruimte kan er een als zodanig worden aangewezen.",
     "agent_message_recipient_unknown": "In dit geheugengebied is er niemand met deze naam. Berichten gaan alleen naar accounts die hetzelfde gebied delen.",
     "entity_layer_unavailable": "Er is nog geen database ingesteld voor entiteiten. Dit kan worden ingesteld in het beheergedeelte.",

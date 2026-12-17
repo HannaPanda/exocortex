@@ -8,7 +8,7 @@ import {
   type PdfDocumentInfoReader,
   type VisionPreprocessor,
 } from '@exocortex/ai';
-import { parseCredentialKey } from '@exocortex/auth';
+import { parseCredentialKey, workspaceAllowsProvider } from '@exocortex/auth';
 import { type WorkerEnv } from '@exocortex/config';
 import {
   type BackgroundInferencePurpose,
@@ -373,6 +373,9 @@ function createSearch(
     ),
     options: async () => semanticSearchOptions(await readSettings()),
     logger,
+    // The embedding provider sees a workspace's pages only when the
+    // workspace allows it (issue #406, stage 4); otherwise full text alone.
+    semanticAllowed: (workspaceId) => workspaceAllowsProvider(prisma, workspaceId, 'openrouter'),
   });
   return { keywordSearch, search };
 }

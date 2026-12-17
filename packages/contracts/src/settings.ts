@@ -328,6 +328,21 @@ export const settingsSchema = z.object({
    */
   'ai.externalMcpEnabled': z.boolean().default(false),
   /**
+   * Which AI providers may see the content of a workspace (issue #406, stage
+   * 4, ADR-129), one switch per connection provider. On by default, which is
+   * the behaviour before: nothing set means every provider. A workspace may
+   * switch a provider off for itself, and a deployment that switches one off
+   * switches it off everywhere (`SETTING_CEILINGS`); a workspace can never
+   * allow what the deployment refused. Checked by the resolver on every model
+   * call that carries the workspace, beside the person's own list
+   * (`User.aiProviderAllowlist`). A call to a provider that is off is refused
+   * with a diagnosis, never moved to another provider; embeddings answer from
+   * full text instead.
+   */
+  'ai.providerOpenrouterAllowed': z.boolean().default(true),
+  'ai.providerSyntheticAllowed': z.boolean().default(true),
+  'ai.providerClineAllowed': z.boolean().default(true),
+  /**
    * Seconds one request to an external MCP server may take, connect and
    * handshake included. The server is somebody else's, and a call that waits
    * for it holds a worker slot the whole time.
@@ -1062,6 +1077,14 @@ export const SETTING_SCOPES = {
   'ai.webStealthFetchEnabled': 'workspace',
   /** Which hosts this deployment talks to is a fact about the host, not a workspace's choice. */
   'ai.externalMcpEnabled': 'deployment',
+  /**
+   * Which providers may see a workspace's content (issue #406, stage 4): a
+   * workspace's owner or admin may switch one off for it, never on against
+   * the deployment (`SETTING_CEILINGS`).
+   */
+  'ai.providerOpenrouterAllowed': 'workspace',
+  'ai.providerSyntheticAllowed': 'workspace',
+  'ai.providerClineAllowed': 'workspace',
   'ai.externalMcpTimeoutSeconds': 'deployment',
   'memory.enabled': 'deployment',
   'memory.captureModelSlug': 'workspace',
@@ -1239,6 +1262,10 @@ export const SETTING_CEILINGS: readonly WorkspaceSettingKey[] = [
   'ai.officeMaxBytes',
   'ai.webResearchEnabled',
   'ai.semanticToolRouting',
+  /* Which providers may see the content: a workspace may only switch one off. */
+  'ai.providerOpenrouterAllowed',
+  'ai.providerSyntheticAllowed',
+  'ai.providerClineAllowed',
   'ai.webResearchMaxChars',
   'ai.webResearchMaxFetchesPerRun',
   'ai.webSearchMaxResults',

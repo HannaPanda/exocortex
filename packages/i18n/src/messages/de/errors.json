@@ -78,6 +78,7 @@
     "credential_storage_unavailable": "Diese Installation kann keine eigenen Schlüssel speichern. Dafür fehlt der Schlüssel zum Verschlüsseln (CREDENTIAL_ENCRYPTION_KEY).",
     "ai_connection_secret_from_run": "Einen Schlüssel trägt nur ein Mensch ein: im Browser oder mit dem eigenen Token über MCP, nie die eingebaute KI.",
     "ai_connection_route_invalid": "Die Reihenfolge nennt eine Verbindung, die es nicht gibt oder die nicht dir gehört.",
+    "ai_privacy_from_run": "Welche Anbieter deine Aufträge sehen dürfen, legst nur du fest: im Browser oder mit deinem eigenen Token über MCP, nie die eingebaute KI.",
     "memory_unavailable": "Für dieses Konto ist noch kein Gedächtnisbereich festgelegt. In den Einstellungen eines Arbeitsbereichs lässt sich einer dazu erklären.",
     "agent_message_recipient_unknown": "In diesem Gedächtnisbereich gibt es niemanden mit diesem Namen. Nachrichten gehen nur an Konten, die denselben Bereich teilen.",
     "entity_layer_unavailable": "Für Entitäten ist noch keine Datenbank hinterlegt. Das lässt sich im Administrationsbereich nachholen.",

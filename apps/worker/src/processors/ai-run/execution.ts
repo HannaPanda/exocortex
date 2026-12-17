@@ -36,7 +36,7 @@ import {
   TRUNCATION_TOOL_RETRY_PROMPT,
 } from './loop-messages';
 import { RunProvenance } from './provenance';
-import { explainProviderRefusal, noEligibleProviderFailure, OwnKeyPayer } from './provider-refusal';
+import { explainProviderRefusal, noEligibleProviderFailure, RunPayer } from './provider-refusal';
 import { reasoningPublisher, ReasoningRelay } from './reasoning-relay';
 import { toolCallEvent, turnEvent, turnPrompt } from './run-events';
 import { abortFailure, type AbortReason, budgetFailure, runTimeoutFailure } from './run-failures';
@@ -112,13 +112,13 @@ class RunExecution {
   /** Names a phase that streams no text, throttled per phase. */
   private readonly phases: PhasePublisher;
   /** Whether the workspace's own key has paid for a turn of this run. */
-  private readonly payer: OwnKeyPayer;
+  private readonly payer: RunPayer;
   /** Who answered the turn in flight (its `start`), so whose key a refusal hit (#225). */
   private turnProvider = '';
 
   constructor(input: RunExecutionInput) {
     this.input = input;
-    this.payer = new OwnKeyPayer(input);
+    this.payer = new RunPayer(input);
     this.providerMessages = [...input.messages];
     this.runDeadline = Date.now() + input.timeouts.runBudgetMs;
     this.reasoning = new ReasoningRelay(reasoningPublisher(input));

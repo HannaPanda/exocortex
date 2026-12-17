@@ -2,6 +2,7 @@ import { type AiRunDiagnosis, type AiUsage } from '@exocortex/contracts';
 import { Prisma, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 
+import { billingColumns, billingOf, type ResolvedAiKey, type RunBilling } from '../ai-key';
 import { germanDiagnosis } from '../diagnosis';
 
 import { estimateCostMicroUsd } from './ai-run/completion';
@@ -40,7 +41,8 @@ export interface ImageRunRecord {
   model: string;
   /** What the provider reported. Null when the call never got an answer. */
   usage: AiUsage | null;
-  usedOwnKey: boolean;
+  /** The connection that paid, its scope and why (issue #406, stage 4); null when none was asked. */
+  billing: RunBilling | null;
   status: 'COMPLETED' | 'FAILED' | 'TIMED_OUT';
   errorCode: string | null;
   diagnosis: AiRunDiagnosis | null;
@@ -85,7 +87,7 @@ export function imageRunData(
     providerCostMicroUsd: reported,
     estimatedCostMicroUsd: reported === null ? estimateCostMicroUsd(usage, prices) : null,
     durationMs: record.finishedAt.getTime() - record.startedAt.getTime(),
-    usedOwnKey: record.usedOwnKey,
+    ...billingColumns(record.billing),
     errorCode: record.errorCode,
     errorDetail: diagnosis === null ? null : germanDiagnosis(diagnosis),
     errorDetailKey: diagnosis?.key ?? null,
@@ -130,4 +132,16 @@ export function createImageRunRecorder(input: {
       });
     }
   };
+}
+
+/**
+ * Who paid for a picture (issue #406, stage 4): the connection the key came
+ * from, when an OpenRouter generator drew it; the offline generator pays
+ * nobody.
+ */
+export function pictureBilling(
+  generatorProvider: string,
+  key: ResolvedAiKey | null,
+): RunBilling | null {
+  return generatorProvider === 'openrouter' ? billingOf(key?.connection) : null;
 }

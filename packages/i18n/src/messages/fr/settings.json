@@ -421,6 +421,18 @@
       "externalMcpTimeoutSeconds": {
         "label": "Délai d’attente pour les serveurs MCP externes",
         "help": "Nombre de secondes qu’une requête vers un serveur MCP tiers peut durer, établissement de la connexion compris. Au-delà, l’appel est considéré comme ayant échoué."
+      },
+      "providerOpenrouterAllowed": {
+        "label": "OpenRouter peut voir les contenus",
+        "help": "Détermine si les requêtes contenant des contenus de cet espace de travail peuvent être envoyées à OpenRouter. Désactivé signifie qu’une telle requête est refusée et non transmise à un autre fournisseur ; la recherche fonctionne alors sans recherche sémantique, uniquement par mots-clés, si OpenRouter prépare les textes pour la recherche. Un espace de travail peut seulement désactiver un fournisseur, jamais l’activer à l’encontre des paramètres de l’installation. Chaque personne peut en outre restreindre ses propres fournisseurs."
+      },
+      "providerSyntheticAllowed": {
+        "label": "Synthetic peut voir les contenus",
+        "help": "Détermine si les requêtes contenant des contenus de cet espace de travail peuvent être envoyées à Synthetic. Désactivé signifie qu’une telle requête est refusée et non transmise à un autre fournisseur ; la recherche fonctionne alors sans recherche sémantique, uniquement par mots-clés, si Synthetic prépare les textes pour la recherche. Un espace de travail peut seulement désactiver un fournisseur, jamais l’activer à l’encontre des paramètres de l’installation. Chaque personne peut en outre restreindre ses propres fournisseurs."
+      },
+      "providerClineAllowed": {
+        "label": "Cline peut voir les contenus",
+        "help": "Détermine si les requêtes contenant des contenus de cet espace de travail peuvent être envoyées à Cline. Désactivé signifie qu’une telle requête est refusée et non transmise à un autre fournisseur ; la recherche fonctionne alors sans recherche sémantique, uniquement par mots-clés, si Cline prépare les textes pour la recherche. Un espace de travail peut seulement désactiver un fournisseur, jamais l’activer à l’encontre des paramètres de l’installation. Chaque personne peut en outre restreindre ses propres fournisseurs."
       }
     },
     "memory": {

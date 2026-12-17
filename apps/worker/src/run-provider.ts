@@ -5,7 +5,6 @@ import {
   createPresetProvider,
   createPresetProviderWithFallback,
   equivalentModel,
-  type FallbackStep,
   isProviderPresetId,
   type ProviderPresetId,
   routeByModelWithKeys,
@@ -14,6 +13,7 @@ import {
 } from '@exocortex/ai';
 import {
   loadAiConnectionRoute,
+  loadProviderAllowlist,
   loadUserAiConnections,
   type StoredAiConnection,
 } from '@exocortex/auth';
@@ -25,9 +25,7 @@ import {
   type InferencePurpose,
   isAiConnectionProvider,
   planCompanionConnection,
-  planPersonalFallbacks,
   type ProviderRouting,
-  resolveInferenceConnection,
   routeConnectionFor,
   sharedInferencePolicy,
 } from '@exocortex/contracts';
@@ -41,12 +39,12 @@ import {
   type ChosenConnection,
   createAiConnectionSecrets,
   createAiKeyResolver,
-  type FallbackStepSkip,
   type ResolvedAiKey,
   type ResolvedRunProvider,
   type RunIdentity,
   WorkspaceKeyUnreadableError,
 } from './ai-key';
+import { type PersonalConnections, personalFallbacks } from './personal-fallbacks';
 
 /**
  * Which provider a run talks to and whose key pays (issue #52, #187, #406).
@@ -99,99 +97,6 @@ export function providerWithKey(
     },
     providerRoutingFor,
   });
-}
-
-interface PersonalConnections {
-  own: StoredAiConnection[];
-  route: string[];
-}
-
-/** The person's own fallbacks for a run on their own connection, ready to be chained. */
-function personalFallbacks(input: {
-  principal: InferencePrincipal;
-  purpose: InferencePurpose;
-  workspaceId: string;
-  primary: ChosenConnection;
-  personal: PersonalConnections;
-  runProvider: string;
-  runModel: string;
-  identity: RunIdentity | undefined;
-  secrets: AiConnectionSecrets;
-  connectionProvider: (connection: StoredAiConnection, apiKey: string) => AiProvider;
-}): {
-  steps: FallbackStep[];
-  stepInfo: { connectionId: string; provider: string; model: string }[];
-  skipped: { connectionId: string; reason: FallbackStepSkip }[];
-} {
-  const { principal, purpose, workspaceId, personal, runProvider, runModel, secrets, identity } =
-    input;
-  // The person's own order for what happens when their connection refuses
-  // before its answer began (Johanna's decision, 2026-12-16): only their
-  // own connections, in their order, never the workspace's or the
-  // deployment's, and `ai.subscriptionFallback` does not apply.
-  const plan = planPersonalFallbacks({
-    principal,
-    purpose,
-    primary: input.primary,
-    route: personal.route,
-    candidates: personal.own,
-  });
-  const skipped: { connectionId: string; reason: FallbackStepSkip }[] = [...plan.skipped];
-  const steps: FallbackStep[] = [];
-  const stepInfo: { connectionId: string; provider: string; model: string }[] = [];
-  for (const candidate of plan.fallbacks) {
-    // Asked again by id, the way every other connection is chosen: the
-    // plan is the person's order, the resolver is the rule.
-    const check = resolveInferenceConnection({
-      request: {
-        principal,
-        workspaceId,
-        purpose,
-        provider: candidate.provider,
-        connectionId: candidate.id,
-      },
-      candidates: personal.own,
-    });
-    if (!check.ok || check.scope !== 'USER') {
-      skipped.push({ connectionId: candidate.id, reason: 'not_found' });
-      continue;
-    }
-    const model = equivalentModel({
-      model: runModel,
-      fromProvider: runProvider,
-      toProvider: candidate.provider,
-    });
-    if (model === null) {
-      skipped.push({ connectionId: candidate.id, reason: 'no_equivalent_model' });
-      continue;
-    }
-    let apiKey: string;
-    try {
-      apiKey = secrets.read(candidate, { workspaceId });
-    } catch (error: unknown) {
-      if (!(error instanceof WorkspaceKeyUnreadableError)) throw error;
-      skipped.push({ connectionId: candidate.id, reason: 'unreadable' });
-      continue;
-    }
-    const chosen: ChosenConnection = {
-      id: candidate.id,
-      scope: 'USER',
-      provider: candidate.provider,
-      ownerUserId: candidate.ownerUserId,
-      reason: 'explicit',
-    };
-    const fromProvider = stepInfo.at(-1)?.provider ?? runProvider;
-    steps.push({
-      provider: input.connectionProvider(candidate, apiKey),
-      model,
-      onFellBack: ({ status }) => {
-        secrets.touch(candidate);
-        identity?.onFallback?.({ connection: chosen, fromProvider, status, model });
-      },
-    });
-    stepInfo.push({ connectionId: candidate.id, provider: candidate.provider, model });
-  }
-  return { steps, stepInfo, skipped };
 }
 
 /** What a companion that draws or describes pictures is paid with, or `null` when it is left out. */
@@ -318,11 +223,17 @@ class RunProviders {
         })
       : this.withKey(apiKey, this.ownOps);
 
-  private async loadPersonal(userId: string): Promise<PersonalConnections> {
-    return {
-      own: await loadUserAiConnections(this.input.prisma, userId),
-      route: await loadAiConnectionRoute(this.input.prisma, userId, 'chat'),
-    };
+  private async loadPersonal(
+    userId: string,
+    workspaceId: string | null,
+  ): Promise<PersonalConnections> {
+    const { prisma } = this.input;
+    const [own, route, allowlist] = await Promise.all([
+      loadUserAiConnections(prisma, userId),
+      loadAiConnectionRoute(prisma, userId, 'chat'),
+      loadProviderAllowlist(prisma, { principal: { kind: 'user', userId }, workspaceId }),
+    ]);
+    return { own, route, allowlist };
   }
 
   /**
@@ -345,6 +256,7 @@ class RunProviders {
       route: request.personal.route,
       candidates: request.personal.own,
       serves: (candidate) => candidate.provider === 'openrouter',
+      allowlist: request.personal.allowlist,
     });
     if (plan.kind !== 'connection') return null;
     try {
@@ -389,6 +301,7 @@ class RunProviders {
       route: scope.personal.route,
       candidates: scope.personal.own,
       serves: (candidate) => modelOn(candidate.provider) !== null,
+      allowlist: scope.personal.allowlist,
     });
     const model = plan.kind === 'connection' ? modelOn(plan.connection.provider) : null;
     if (plan.kind !== 'connection' || model === null) return null;
@@ -476,19 +389,58 @@ class RunProviders {
   ): Promise<ResolvedRunProvider> {
     const { runProvider } = scope;
     const preset = isProviderPresetId(runProvider) ? runProvider : null;
-    const key =
-      preset === null
-        ? primaryKey
-        : await this.aiKeyFor(scope.workspaceId, {
-            purpose: scope.purpose,
-            principal: scope.principal,
-            policy: sharedInferencePolicy(scope.policy),
-          });
-    const openRouter = this.openRouterWith(key);
-    const provider =
-      preset === null ? openRouter : await this.presetProviderFor(preset, primaryKey, openRouter);
     const primary = primaryKey.connection;
-    return { provider, key, openRouter, ...(primary === undefined ? {} : { primary }) };
+    const withPrimary = primary === undefined ? {} : { primary };
+    if (preset === null) {
+      const openRouter = this.openRouterWith(primaryKey);
+      return { provider: openRouter, key: primaryKey, openRouter, ...withPrimary };
+    }
+    const key = await this.sharedCompanionKey(scope);
+    if (key === null) {
+      // OpenRouter may not see this content (issue #406, stage 4): the
+      // subscription answers alone, without ADR-083's fallback, and the
+      // companions are left out rather than sent to a refused provider.
+      const provider = createPresetProvider({
+        presetId: preset,
+        apiKey: primaryKey.apiKey,
+        logger: this.input.logger,
+        appUrl: this.input.env.APP_URL,
+        ops: this.input.ops,
+      });
+      const leftOut: ResolvedAiKey = {
+        apiKey: '',
+        usedOwnKey: false,
+        ...(primary === undefined ? {} : { connection: primary }),
+      };
+      return { provider, key: leftOut, ...withPrimary };
+    }
+    const openRouter = this.openRouterWith(key);
+    const provider = await this.presetProviderFor(preset, primaryKey, openRouter);
+    return { provider, key, openRouter, ...withPrimary };
+  }
+
+  /**
+   * The OpenRouter key of the payer a shared subscription run's companions and
+   * its ADR-083 fallback use, or `null` when OpenRouter may not see the
+   * content (stage 4). Any other refusal stops the run, as before.
+   */
+  private async sharedCompanionKey(scope: CallScope): Promise<ResolvedAiKey | null> {
+    try {
+      return await this.aiKeyFor(scope.workspaceId, {
+        purpose: scope.purpose,
+        principal: scope.principal,
+        policy: sharedInferencePolicy(scope.policy),
+      });
+    } catch (error: unknown) {
+      if (
+        error instanceof AiConnectionRefusedError &&
+        (error.code === 'provider_not_allowed_person' ||
+          error.code === 'provider_not_allowed_workspace')
+      ) {
+        return null;
+      }
+      throw error;
+    }
   }
 
   /** The person's own connection pays: its companions are theirs too, or left out. */
@@ -556,7 +508,7 @@ class RunProviders {
     // only for a call a person's connection may pay for (issue #406).
     const personal =
       principal.kind === 'user' && policy.includes('USER')
-        ? await this.loadPersonal(principal.userId)
+        ? await this.loadPersonal(principal.userId, workspaceId)
         : null;
     const scope: CallScope = {
       workspaceId,
@@ -580,19 +532,23 @@ class RunProviders {
     if (principal.kind !== 'user' || !policy.includes('USER')) {
       return this.aiKeyFor(workspaceId, { purpose: request.purpose, principal, policy });
     }
-    const personal = await this.loadPersonal(principal.userId);
+    const personal = await this.loadPersonal(principal.userId, workspaceId);
     // A companion of a run the person's own connection pays: their own
     // OpenRouter connection or nothing, never a workspace's or the deployment's.
+    // The run's row says who pays once the worker wrote it (stage 4); before
+    // that, a connection on it is the person's pin.
     const anchorRunId = request.anchorRunId ?? null;
     const run =
       anchorRunId === null
         ? null
         : await this.input.prisma.aiRun.findUnique({
             where: { id: anchorRunId },
-            select: { connectionId: true, createdById: true },
+            select: { connectionId: true, billingScope: true, createdById: true },
           });
     const personalRun =
-      run !== null && run.connectionId !== null && run.createdById === principal.userId;
+      run !== null &&
+      run.createdById === principal.userId &&
+      (run.billingScope === 'USER' || (run.billingScope === null && run.connectionId !== null));
     try {
       return await this.aiKeyFor(workspaceId, {
         purpose: request.purpose,
@@ -633,7 +589,7 @@ class RunProviders {
       keyFor: async (provider) => {
         const personal =
           principal.kind === 'user' && policy.includes('USER')
-            ? await this.loadPersonal(principal.userId)
+            ? await this.loadPersonal(principal.userId, workspaceId)
             : null;
         const key = await this.aiKeyFor(workspaceId, {
           purpose,

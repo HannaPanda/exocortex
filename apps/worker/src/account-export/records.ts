@@ -387,7 +387,9 @@ export interface AiRunRow {
   reasoningTokens: number | null;
   providerCostMicroUsd: number | null;
   estimatedCostMicroUsd: number | null;
-  usedOwnKey: boolean;
+  connectionId: string | null;
+  billingScope: 'USER' | 'WORKSPACE' | 'SYSTEM' | null;
+  routingReason: string | null;
   errorCode: string | null;
 }
 
@@ -417,7 +419,12 @@ export function aiRunRecord(row: AiRunRow): JsonRecord {
     reasoningTokens: row.reasoningTokens,
     costMicroUsd: row.providerCostMicroUsd ?? row.estimatedCostMicroUsd,
     costEstimated: row.providerCostMicroUsd === null && row.estimatedCostMicroUsd !== null,
-    usedOwnKey: row.usedOwnKey,
+    // Who paid (issue #406, stage 4): the scope and why, and the connection
+    // only when it is one of the person's own, which `ai-connections.json`
+    // names. A workspace's or the deployment's connection is not theirs.
+    billingScope: row.billingScope,
+    routingReason: row.routingReason,
+    connectionId: row.billingScope === 'USER' ? row.connectionId : null,
     errorCode: row.errorCode,
   };
 }

@@ -176,7 +176,7 @@ describe('buildMetrics', () => {
     cachedInputTokens: 0,
     providerCostMicroUsd: null,
     estimatedCostMicroUsd: 300,
-    usedOwnKey: true,
+    billingScope: 'WORKSPACE' as const,
     resultText: 'Antwort',
   };
   const at = new Date('2026-10-11T10:00:01Z');

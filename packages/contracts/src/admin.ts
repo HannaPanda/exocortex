@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { aiRunStatusSchema } from './ai';
 import { userRoleSchema } from './auth';
+import { AI_CONNECTION_SCOPES } from './inference-connections';
 import { idSchema, isoDateTimeSchema } from './primitives';
 import { apiTokenPageScopeInputSchema, apiTokenPageScopeSchema } from './shares';
 
@@ -134,10 +135,11 @@ export const aiUsageCostSchema = z.object({
   /** Runs with usage but no price anywhere -- neither reported nor estimable. */
   unpricedRuns: z.number().int().nonnegative(),
   /**
-   * Runs paid for with a workspace's own provider key, and what they cost
-   * (issue #52, ADR-023). Subsets of the figures above rather than additions
-   * to them: the report still shows one total, and these say how much of it
-   * was somebody else's money. Both stay zero on a deployment without BYOK.
+   * Runs paid for with a key that is not the deployment's, and what they cost
+   * (issue #52, ADR-023): a workspace's own connection, and since issue #406 a
+   * person's own. Subsets of the figures above rather than additions to them:
+   * the report still shows one total, and these say how much of it was
+   * somebody else's money. Read from `ai_run.billingScope` since stage 4.
    */
   ownKeyRuns: z.number().int().nonnegative(),
   ownKeyMicroUsd: z.number().int().nonnegative(),
@@ -193,6 +195,24 @@ export const aiUsageModelRowSchema = z.object({
 });
 export type AiUsageModelRow = z.infer<typeof aiUsageModelRowSchema>;
 
+export const aiUsageConnectionRowSchema = z.object({
+  /** Who carried the cost; null when it was not recorded. */
+  scope: z.enum(AI_CONNECTION_SCOPES).nullable(),
+  /** Null for the line of all personal connections and for the unknown payer. */
+  connectionId: z.string().nullable(),
+  /** The connection's name; null where `connectionId` is, or when it was deleted. */
+  label: z.string().nullable(),
+  /** The connection's provider; null where `connectionId` is, or when it was deleted. */
+  provider: z.string().nullable(),
+  /** For a workspace's connection: the workspace and its name. */
+  workspaceId: z.string().nullable(),
+  workspaceName: z.string().nullable(),
+  runs: z.number().int().nonnegative(),
+  tokens: aiUsageTokensSchema,
+  cost: aiUsageCostSchema,
+});
+export type AiUsageConnectionRow = z.infer<typeof aiUsageConnectionRowSchema>;
+
 export const aiUsageErrorRowSchema = z.object({
   /** Null groups the runs that ended badly without naming a code. */
   errorCode: z.string().nullable(),
@@ -229,6 +249,15 @@ export const aiUsageResponseSchema = z.object({
   /** Runs whose prompt and answer the retention sweep has emptied. */
   prunedRuns: z.number().int().nonnegative(),
   byModel: z.array(aiUsageModelRowSchema),
+  /**
+   * The same figures by the connection that paid (issue #406, stage 4). The
+   * deployment's and the workspaces' connections are named; a person's own
+   * connections are one line without a name, an id or a person, because a
+   * person's connection and its quota are theirs alone, an admin's reach
+   * included. Runs whose payer is not known (old rows, offline runs) are a
+   * line with `scope` null.
+   */
+  byConnection: z.array(aiUsageConnectionRowSchema),
   byErrorCode: z.array(aiUsageErrorRowSchema),
   daily: z.array(aiUsageDaySchema),
 });

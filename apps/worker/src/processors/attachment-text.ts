@@ -15,6 +15,7 @@ import {
   keptPageStarts,
   QUEUE_NAMES,
   type Settings,
+  SYSTEM_CONNECTION_IDS,
 } from '@exocortex/contracts';
 import { Prisma, type PrismaClient } from '@exocortex/database';
 import { type JobContext, type QueueRegistry } from '@exocortex/queue';
@@ -205,9 +206,14 @@ async function screenStoredText(input: {
 }): Promise<void> {
   const text = input.attachment.correctedText ?? input.attachment.extractedText;
   if (text === null) return;
+  // The screening question goes to OpenRouter on the deployment's connection;
+  // a workspace that does not allow OpenRouter to see its content gets no
+  // question, and its file stays foreign (issue #406, stage 4; ADR-096).
+  const settings = await input.dependencies.settings(input.payload.workspaceId);
+  const allowed = settings['ai.providerOpenrouterAllowed'];
   await screenAttachment({
     prisma: input.dependencies.prisma,
-    decisions: input.dependencies.decisions,
+    decisions: allowed ? input.dependencies.decisions : null,
     attachmentId: input.attachment.id,
     text,
     correlationId: input.payload.correlationId,
@@ -410,7 +416,11 @@ async function recordExtractionRun(context: EngineContext, usage: AiUsage): Prom
     provider: usage.provider,
     model: usage.model,
     usage,
-    usedOwnKey: false,
+    // Background work, on the deployment's connection (issue #406, stage 3).
+    billing:
+      SYSTEM_CONNECTION_IDS.openrouter === undefined
+        ? null
+        : { connectionId: SYSTEM_CONNECTION_IDS.openrouter, scope: 'SYSTEM', reason: 'policy' },
     status: 'COMPLETED',
     errorCode: null,
     diagnosis: null,

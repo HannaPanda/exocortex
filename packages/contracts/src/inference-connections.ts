@@ -62,6 +62,16 @@ export const SYSTEM_CREDENTIAL_REFS: Readonly<Partial<Record<AiConnectionProvide
 };
 
 /**
+ * The ids the deployment's connections were created with (stage 1's
+ * migration): what a row paid by the deployment names when the caller only
+ * holds the key the connection resolved to (the hosted PDF reader).
+ */
+export const SYSTEM_CONNECTION_IDS: Readonly<Partial<Record<AiConnectionProvider, string>>> = {
+  openrouter: 'aic_system_openrouter',
+  cline: 'aic_system_cline',
+};
+
+/**
  * The providers a person may add a connection for (issue #406, stage 2), in
  * the order a form offers them. Cline stays only while Cline Pass exists
  * (until January 2027, issue #405).
@@ -326,8 +336,74 @@ export const INFERENCE_REFUSAL_CODES = [
   'principal_required',
   /** The policy asks for a workspace's connection and the call names no workspace. */
   'workspace_required',
+  /**
+   * The person the call runs for does not allow this provider to see their
+   * work (issue #406, stage 4). Checked before any connection is chosen, so
+   * the call is refused rather than moved to another provider.
+   */
+  'provider_not_allowed_person',
+  /** The call's workspace does not allow this provider to see its content (stage 4). */
+  'provider_not_allowed_workspace',
 ] as const;
 export type InferenceRefusalCode = (typeof INFERENCE_REFUSAL_CODES)[number];
+
+/**
+ * Why a call was paid by the connection it was paid by (issue #406, stage 4),
+ * as recorded on `ai_run.routingReason` (a check constraint holds the list):
+ *
+ * - `policy`: the purpose's policy chose it, scope by scope;
+ * - `explicit`: the person's order or the connection the run was queued
+ *   against named it;
+ * - `personal_fallback`: one of the person's own connections stepped in after
+ *   another refused before its answer began (their own order);
+ * - `subscription_fallback`: a workspace's or the deployment's subscription
+ *   refused and the same payer's OpenRouter connection answered (ADR-083).
+ */
+export const INFERENCE_ROUTING_REASONS = [
+  'policy',
+  'explicit',
+  'personal_fallback',
+  'subscription_fallback',
+] as const;
+export type InferenceRoutingReason = (typeof INFERENCE_ROUTING_REASONS)[number];
+
+/**
+ * Which providers may see the content of one call (issue #406, stage 4;
+ * Johanna's decision of 2026-12-17). Two lists that hold together: the
+ * person's own (which providers may see what they ask for) and the
+ * workspace's (which providers may see its content), each `null` when it
+ * allows every provider, which is what nothing set means. A provider has to
+ * be on both. Neither list ever adds a provider the other refuses, and a
+ * refusal never moves the call to another provider.
+ */
+export interface ProviderAllowlist {
+  /** The person's list; `null` for every provider, or for a call no person asked for. */
+  person: readonly string[] | null;
+  /** The workspace's list; `null` for every provider, or for a call of no workspace. */
+  workspace: readonly string[] | null;
+}
+
+/** Allows everything: what a call carries when nobody restricted anything. */
+export const OPEN_PROVIDER_ALLOWLIST: ProviderAllowlist = { person: null, workspace: null };
+
+/**
+ * Which list refuses `provider`, or `null` when both allow it. The person's
+ * list is asked first, because it is the one its reader can change.
+ */
+export function providerRefusedBy(
+  allowlist: ProviderAllowlist | undefined,
+  provider: string,
+): 'person' | 'workspace' | null {
+  if (allowlist === undefined) return null;
+  if (allowlist.person !== null && !allowlist.person.includes(provider)) return 'person';
+  if (allowlist.workspace !== null && !allowlist.workspace.includes(provider)) return 'workspace';
+  return null;
+}
+
+/** A person's stored list as the resolver reads it: empty means every provider. */
+export function personAllowlistOf(stored: readonly string[]): readonly string[] | null {
+  return stored.length === 0 ? null : stored;
+}
 
 export type InferenceResolution =
   | {
@@ -401,6 +477,22 @@ function compareIds(a: InferenceConnectionCandidate, b: InferenceConnectionCandi
   return a.id > b.id ? 1 : 0;
 }
 
+/** The refusal for a provider either list of allowed providers leaves out, or `null`. */
+function allowlistRefusal(
+  allowlist: ProviderAllowlist | undefined,
+  provider: string,
+): InferenceResolution | null {
+  const refusedBy = providerRefusedBy(allowlist, provider);
+  if (refusedBy === null) return null;
+  return {
+    ok: false,
+    code: refusedBy === 'person' ? 'provider_not_allowed_person' : 'provider_not_allowed_workspace',
+    scope: null,
+    connectionId: null,
+    absentScopes: [],
+  };
+}
+
 /**
  * Chooses the connection for one call, or refuses with a reason.
  *
@@ -413,6 +505,23 @@ export function resolveInferenceConnection(input: {
   request: InferenceResolutionRequest;
   candidates: readonly InferenceConnectionCandidate[];
   /** Defaults to `INFERENCE_POLICIES[purpose]`; passed explicitly by tests and later stages. */
+  policy?: readonly AiConnectionScope[];
+  /**
+   * The providers the person and the workspace allow (issue #406, stage 4).
+   * Absent allows every provider. A provider either list refuses stops the
+   * call before any connection is looked at.
+   */
+  allowlist?: ProviderAllowlist;
+}): InferenceResolution {
+  return (
+    allowlistRefusal(input.allowlist, input.request.provider) ?? resolveAllowedConnection(input)
+  );
+}
+
+/** The resolver once the provider is allowed: reach, policy, status and purpose. */
+function resolveAllowedConnection(input: {
+  request: InferenceResolutionRequest;
+  candidates: readonly InferenceConnectionCandidate[];
   policy?: readonly AiConnectionScope[];
 }): InferenceResolution {
   const { request } = input;
@@ -568,7 +677,12 @@ export function routeConnectionFor(input: {
 
 /** Why a connection the person ordered after the primary does not step in. */
 export type PersonalFallbackSkip =
-  'not_found' | 'connection_disabled' | 'connection_revoked' | 'purpose_not_allowed';
+  | 'not_found'
+  | 'connection_disabled'
+  | 'connection_revoked'
+  | 'purpose_not_allowed'
+  /** The person or the workspace does not allow its provider (stage 4). */
+  | 'provider_not_allowed';
 
 export interface PersonalFallbackPlan<
   TCandidate extends InferenceConnectionCandidate = InferenceConnectionCandidate,
@@ -609,6 +723,8 @@ export function planPersonalFallbacks<TCandidate extends InferenceConnectionCand
   /** The person's order for the purpose, first to last. */
   route: readonly string[];
   candidates: readonly TCandidate[];
+  /** A fallback onto a provider either list refuses is skipped, never taken (stage 4). */
+  allowlist?: ProviderAllowlist;
 }): PersonalFallbackPlan<TCandidate> {
   const { principal, primary } = input;
   const plan: PersonalFallbackPlan<TCandidate> = { fallbacks: [], skipped: [] };
@@ -649,6 +765,10 @@ export function planPersonalFallbacks<TCandidate extends InferenceConnectionCand
             ? refusal
             : 'not_found',
       });
+      continue;
+    }
+    if (providerRefusedBy(input.allowlist, candidate.provider) !== null) {
+      plan.skipped.push({ connectionId: id, reason: 'provider_not_allowed' });
       continue;
     }
     plan.fallbacks.push(candidate);
@@ -698,6 +818,8 @@ export function planCompanionConnection<TCandidate extends InferenceConnectionCa
   candidates: readonly TCandidate[];
   /** Whether a connection can do what the companion needs (its provider, its model). */
   serves: (candidate: TCandidate) => boolean;
+  /** A companion on a provider either list refuses is left out (stage 4). */
+  allowlist?: ProviderAllowlist;
 }): CompanionConnectionPlan<TCandidate> {
   const { principal, anchor } = input;
   if (anchor.scope !== 'USER') return { kind: 'shared' };
@@ -709,6 +831,7 @@ export function planCompanionConnection<TCandidate extends InferenceConnectionCa
     candidate.ownerUserId === principal.userId &&
     candidate.workspaceId === null &&
     unusableBecause(candidate, input.purpose) === null &&
+    providerRefusedBy(input.allowlist, candidate.provider) === null &&
     input.serves(candidate);
   const byId = (id: string): TCandidate | undefined =>
     input.candidates.find((candidate) => candidate.id === id);

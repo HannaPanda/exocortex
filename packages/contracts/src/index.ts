@@ -8,6 +8,7 @@ export * from './ai-connections';
 export * from './ai-conversations';
 export * from './ai-diagnosis';
 export * from './ai-models';
+export * from './ai-privacy';
 export * from './ai-run-changes';
 export * from './ai-run-checklist';
 export * from './ai-run-inspection';

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { aiUsageCostSchema, aiUsageTokensSchema } from './admin';
 import {
   AI_CONNECTION_PROVIDERS,
   AI_CONNECTION_STATUSES,
@@ -166,3 +167,42 @@ export type SetAiConnectionRouteRequest = z.infer<typeof setAiConnectionRouteReq
 
 export const aiConnectionRouteResponseSchema = z.object({ route: aiConnectionRouteSchema });
 export type AiConnectionRouteResponse = z.infer<typeof aiConnectionRouteResponseSchema>;
+
+/**
+ * What one's own runs cost, by the connection that paid (issue #406, stage
+ * 4). Only the caller's runs are counted, and only the caller's own
+ * connections are named: a person's connection and its quota are theirs
+ * alone. A run their own connection paid for keeps its line after the
+ * connection is deleted, without a name (`label` null).
+ */
+export const myAiUsageConnectionRowSchema = z.object({
+  connectionId: z.string(),
+  /** Null when the connection was deleted since. */
+  label: z.string().nullable(),
+  provider: z.string().nullable(),
+  runs: z.number().int().nonnegative(),
+  tokens: aiUsageTokensSchema,
+  cost: aiUsageCostSchema,
+  lastRunAt: isoDateTimeSchema.nullable(),
+});
+export type MyAiUsageConnectionRow = z.infer<typeof myAiUsageConnectionRowSchema>;
+
+export const myAiUsageResponseSchema = z.object({
+  from: isoDateTimeSchema,
+  to: isoDateTimeSchema,
+  /** One line per own connection that paid for something in the window. */
+  byConnection: z.array(myAiUsageConnectionRowSchema),
+  /**
+   * One's own runs that somebody else paid for: the workspace (`WORKSPACE`),
+   * the deployment (`SYSTEM`) or nobody known (`null`, old rows and offline
+   * runs). Counts and cost only; never whose connection it was.
+   */
+  others: z.array(
+    z.object({
+      scope: z.enum(['WORKSPACE', 'SYSTEM']).nullable(),
+      runs: z.number().int().nonnegative(),
+      cost: aiUsageCostSchema,
+    }),
+  ),
+});
+export type MyAiUsageResponse = z.infer<typeof myAiUsageResponseSchema>;

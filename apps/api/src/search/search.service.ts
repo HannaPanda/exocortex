@@ -1,7 +1,11 @@
 import { Inject, Injectable, Optional } from '@nestjs/common';
 
 import { createEmbeddingClient, createKeyedEmbeddingProvider } from '@exocortex/ai';
-import { resolveDeploymentSecret, WorkspaceAccessService } from '@exocortex/auth';
+import {
+  resolveDeploymentSecret,
+  workspaceAllowsProvider,
+  WorkspaceAccessService,
+} from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
 import {
   type DocumentPathEntry,
@@ -215,6 +219,8 @@ export const searchAdapterProvider = {
       embeddings: embeddingClientFor(env, logger, prisma),
       options: async () => semanticSearchOptions(await settings.get()),
       logger,
+      // Only where the workspace allows the embedding provider (issue #406, stage 4).
+      semanticAllowed: (workspaceId) => workspaceAllowsProvider(prisma, workspaceId, 'openrouter'),
     }),
 };
 
@@ -232,5 +238,7 @@ export const passageSearchProvider = {
       embeddings: embeddingClientFor(env, logger, prisma),
       options: async () => semanticSearchOptions(await settings.get()),
       logger,
+      // Only where the workspace allows the embedding provider (issue #406, stage 4).
+      semanticAllowed: (workspaceId) => workspaceAllowsProvider(prisma, workspaceId, 'openrouter'),
     }),
 };

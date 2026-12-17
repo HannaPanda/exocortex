@@ -16,7 +16,9 @@ import {
   type MemoryCheckpointMessage,
   type MemoryCheckpointRequest,
   type MemoryCheckpointResponse,
+  providerRefusedBy,
   type Settings,
+  workspaceProviderAllowlist,
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
@@ -277,6 +279,21 @@ export class MemoryCheckpointService {
       settings['ai.compactionModelSlug'] ??
       settings['ai.defaultModelSlug'] ??
       this.defaultModel;
+
+    // The memory area's list of allowed providers (issue #406, stage 4): a
+    // model whose provider it switched off distils nothing, which this
+    // checkpoint reports like any other note it could not write.
+    const provider =
+      (await this.prisma.aiModel.findUnique({ where: { slug: model }, select: { provider: true } }))
+        ?.provider ?? 'openrouter';
+    if (
+      providerRefusedBy(
+        { person: null, workspace: workspaceProviderAllowlist(settings) },
+        provider,
+      ) !== null
+    ) {
+      return null;
+    }
 
     const transcript = transcriptTail(
       input.messages.map((message) => `${message.role}: ${message.text}`).join('\n\n'),

@@ -74,11 +74,18 @@ export class RunInspectionService {
         where: { id: { in: ids.attachmentIds }, workspaceId: row.workspaceId },
         select: { id: true, filename: true },
       }),
-      // The reader's own connections (issue #406): a connection the timeline
-      // names is identified only to the person it belongs to.
+      // The connections the reader may see named (issue #406): their own,
+      // the run's workspace's and the deployment's. Another person's
+      // connection is identified to nobody but that person.
       this.prisma.aiProviderConnection.findMany({
-        where: { scope: 'USER', ownerUserId: userId },
-        select: { id: true, label: true },
+        where: {
+          OR: [
+            { scope: 'USER', ownerUserId: userId },
+            { scope: 'WORKSPACE', workspaceId: row.workspaceId },
+            { scope: 'SYSTEM' },
+          ],
+        },
+        select: { id: true, label: true, provider: true, scope: true },
       }),
     ]);
 
@@ -94,7 +101,12 @@ export class RunInspectionService {
         documents: new Map(documents.map((document) => [document.id, document.title])),
         savedQueries: new Map(savedQueries.map((query) => [query.id, query.name])),
         attachments: new Map(attachments.map((file) => [file.id, file.filename])),
-        connections: new Map(ownConnections.map((entry) => [entry.id, entry.label])),
+        connections: new Map(
+          ownConnections.map((entry) => [
+            entry.id,
+            { label: entry.label, provider: entry.provider, own: entry.scope === 'USER' },
+          ]),
+        ),
       },
     });
   }

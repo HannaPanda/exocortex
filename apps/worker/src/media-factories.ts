@@ -172,10 +172,13 @@ export function createMediaFactories(
    * a deployment with neither says so plainly instead of failing per document.
    */
   const pdfExtractorChain = (settings: Settings): readonly DocumentTextExtractor[] => {
+    // The hosted reader sends the file to OpenRouter: not for a workspace
+    // that does not allow OpenRouter to see its content (issue #406, stage 4).
+    const hosted = settings['ai.providerOpenrouterAllowed'] ? openRouterPdfExtractor : null;
     const [primary, fallback] =
       settings['ai.pdfExtractor'] === 'openrouter'
-        ? [openRouterPdfExtractor, doclingPdfExtractor]
-        : [doclingPdfExtractor, openRouterPdfExtractor];
+        ? [hosted, doclingPdfExtractor]
+        : [doclingPdfExtractor, hosted];
     const chain: DocumentTextExtractor[] = [];
     if (primary !== null) chain.push(primary);
     if (settings['ai.pdfExtractorFallbackEnabled'] && fallback !== null) chain.push(fallback);

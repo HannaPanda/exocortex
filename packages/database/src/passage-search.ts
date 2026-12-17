@@ -66,6 +66,12 @@ export interface PostgresPassageSearchOptions {
   /** Read per call, like the page search (ADR-013). `null` means off. */
   options: () => Promise<SemanticOptions | null>;
   logger: Logger;
+  /**
+   * Whether a workspace allows the embedding provider to see its content
+   * (issue #406, stage 4). The query is embedded only when every workspace
+   * asked allows it; otherwise the answer is the keyword passages alone.
+   */
+  semanticAllowed?: (workspaceId: string) => Promise<boolean>;
 }
 
 interface KeywordRow {
@@ -140,7 +146,10 @@ export class PostgresPassageSearch implements PassageSearchPort {
     const tokens = keywordTokens(query.query);
     const keyword = keywordPassageList(await this.keywordPages(query), tokens);
 
-    const semanticOptions = this.deps.embeddings === null ? null : await this.deps.options();
+    const semanticOptions =
+      this.deps.embeddings === null || !(await this.semanticAllowedFor(query))
+        ? null
+        : await this.deps.options();
     if (semanticOptions === null) {
       return { candidates: fusePassages(keyword, [], 0), stages: ['keyword'] };
     }
@@ -207,6 +216,23 @@ export class PostgresPassageSearch implements PassageSearchPort {
       plainText: row.plainText,
       updatedAt: row.updatedAt.toISOString(),
     }));
+  }
+
+  /** Whether every workspace of the query allows the embedding provider (stage 4). */
+  private async semanticAllowedFor(query: PassageSearchQuery): Promise<boolean> {
+    const check = this.deps.semanticAllowed;
+    if (check === undefined) return true;
+    try {
+      for (const scope of query.scopes) {
+        if (!(await check(scope.workspaceId))) return false;
+      }
+      return true;
+    } catch (error) {
+      this.deps.logger.warn('Could not read which providers a workspace allows; keyword only', {
+        reason: error instanceof Error ? error.message : String(error),
+      });
+      return false;
+    }
   }
 
   /**

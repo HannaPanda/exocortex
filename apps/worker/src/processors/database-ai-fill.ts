@@ -28,7 +28,12 @@ import { type Logger } from '@exocortex/logger';
 import { type ExocortexApiClient, ExocortexApiError } from '@exocortex/mcp-tools';
 import { type JobHandler, type RedisEventBus } from '@exocortex/queue';
 
-import { AiConnectionRefusedError, WorkspaceKeyUnreadableError } from '../ai-key';
+import {
+  AiConnectionRefusedError,
+  billingColumns,
+  billingOf,
+  WorkspaceKeyUnreadableError,
+} from '../ai-key';
 import { type CompanionProviderFor } from '../companion';
 import { germanDiagnosis } from '../diagnosis';
 
@@ -284,7 +289,8 @@ class FillBatch {
         status: 'RUNNING',
         startedAt,
         heartbeatAt: startedAt,
-        usedOwnKey: this.ownKey,
+        // The connection that pays the model's own provider (issue #406, stage 4).
+        ...billingColumns(billingOf(resolved.primary ?? resolved.key.connection)),
       },
     });
     if (started.count === 0) return 'skipped';

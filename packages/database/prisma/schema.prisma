@@ -130,6 +130,12 @@ model User {
   /// enabled model, as before. A slug the registry no longer has is ignored
   /// when read, never an error, so an admin removing a model breaks nothing.
   chatModels             String[]              @default([])
+  /// The AI providers this person allows to see what they ask for (issue
+  /// #406, stage 4, ADR-129), as `AI_CONNECTION_PROVIDERS` ids. Empty means
+  /// every provider, the behaviour before. Applies on every model call made
+  /// on this person's behalf, beside the workspace's own list; a call to a
+  /// provider outside it is refused, never moved to another provider.
+  aiProviderAllowlist    String[]              @default([])
   /// How a time of day is written for this person (issue #255): as their
   /// interface language writes it (`AUTO`, the behaviour before), or always
   /// on a 24-hour (`H24`) or 12-hour (`H12`) clock. Only the rendering:
@@ -2997,23 +3003,32 @@ model AiRun {
   /// still say how much of it was measured and how much was arithmetic.
   estimatedCostMicroUsd Int?
   durationMs            Int?
-  /// Whether this run was paid for with the workspace's own provider key
-  /// rather than the deployment's (issue #52, ADR-023). A column and not a
-  /// join, because the credential may be replaced or removed later and the
-  /// usage report still has to say whose money this run spent.
-  usedOwnKey            Boolean @default(false)
-  /// The person's own provider connection this run was queued against (issue
-  /// #406, stage 2), when the resolver chose one; null otherwise. Not a
-  /// foreign key on purpose: a connection deleted while the run waited leaves
-  /// its id here, and the run is refused for it instead of moving on to the
-  /// workspace's or the deployment's key.
+  /// The provider connection that paid (issue #406, stage 4, ADR-129). The
+  /// API writes the person's own connection here when it queues a chat run
+  /// (stage 2's pin); the worker writes whichever connection the resolver
+  /// chose once the call is decided, and the one that stepped in after a
+  /// fallback. Not a foreign key on purpose: a connection deleted while the
+  /// run waited leaves its id here, and the run is refused for it instead of
+  /// moving on to the workspace's or the deployment's key; a connection
+  /// deleted later still leaves the usage report its id. Null on a run that
+  /// reached no provider and on old rows whose payer is not certain.
   connectionId          String?
+  /// Who carried the cost: the scope of `connectionId` (a person, the run's
+  /// workspace, the deployment). A column and not a join, because the
+  /// connection may be replaced or removed later and the usage report still
+  /// has to say whose money this run spent. Replaces `usedOwnKey`.
+  billingScope          AiConnectionScope?
+  /// Why the resolver chose that connection: `policy`, `explicit` (the
+  /// person's order or the run's pin), `personal_fallback` (one of the
+  /// person's own stepped in) or `subscription_fallback` (ADR-083). Null on
+  /// rows written before it was recorded.
+  routingReason         String?
   /// Pictures from the chat that went to the model as pixels in the turn
   /// that answered (issue #223, ADR-097). Zero for a run that read their
   /// descriptions, including one whose pixels the provider refused and that
   /// went on with the descriptions instead. What a comparison of cost and
   /// duration with and without pixels groups by.
-  imageInputs           Int     @default(0)
+  imageInputs           Int                @default(0)
 
   /// When the retention sweep emptied `messages` and `resultText`. The metric
   /// columns above survive it, so a pruned run still counts in the statistics
@@ -3049,6 +3064,8 @@ model AiRun {
   /// reap-stale-ai-runs scans exactly this pair.
   @@index([status, heartbeatAt])
   @@index([workItemId, createdAt])
+  /// The personal usage view: a person's runs by the connection that paid.
+  @@index([connectionId, createdAt])
   @@map("ai_run")
 }
 

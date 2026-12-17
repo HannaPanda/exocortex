@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { type RunExecutionInput } from './execution-types';
-import { explainProviderRefusal, OwnKeyPayer, ownKeyPays } from './provider-refusal';
+import { explainProviderRefusal, ownKeyPays, RunPayer } from './provider-refusal';
 
 describe('ownKeyPays', () => {
   it('lets the workspace key pay only for what OpenRouter serves', () => {
@@ -13,9 +13,10 @@ describe('ownKeyPays', () => {
   });
 });
 
-describe('OwnKeyPayer', () => {
-  function payer(provider: string) {
+describe('RunPayer', () => {
+  function payer(provider: string, fallbackScope: 'WORKSPACE' | 'SYSTEM' = 'WORKSPACE') {
     const updates: unknown[] = [];
+    const recorded: unknown[] = [];
     const prisma = {
       aiRun: {
         update: (args: unknown) => {
@@ -25,12 +26,30 @@ describe('OwnKeyPayer', () => {
       },
     } as unknown as RunExecutionInput['prisma'];
     const logger = { warn: () => undefined } as unknown as RunExecutionInput['logger'];
+    const timeline = {
+      record: (event: unknown) => recorded.push(event),
+    } as unknown as RunExecutionInput['timeline'];
     const run = { id: 'run-1', provider } as RunExecutionInput['run'];
-    return { updates, payer: new OwnKeyPayer({ prisma, run, logger, workspaceKey: true }) };
+    return {
+      updates,
+      recorded,
+      payer: new RunPayer({
+        prisma,
+        run,
+        logger,
+        timeline,
+        workspaceKey: true,
+        subscriptionFallback: {
+          connectionId: 'aic_workspace',
+          scope: fallbackScope,
+          reason: 'policy',
+        },
+      }),
+    };
   }
 
-  it('flags a subscription run once, when a turn falls back to OpenRouter', async () => {
-    const { payer: cline, updates } = payer('cline');
+  it('moves a subscription run to its OpenRouter payer once, when a turn falls back', async () => {
+    const { payer: cline, updates, recorded } = payer('cline');
     expect(cline.paid).toBe(false);
 
     await cline.note('cline');
@@ -39,10 +58,36 @@ describe('OwnKeyPayer', () => {
     await cline.note('openrouter');
     await cline.note('openrouter');
     expect(cline.paid).toBe(true);
-    expect(updates).toEqual([{ where: { id: 'run-1' }, data: { usedOwnKey: true } }]);
+    expect(updates).toEqual([
+      {
+        where: { id: 'run-1' },
+        data: {
+          connectionId: 'aic_workspace',
+          billingScope: 'WORKSPACE',
+          routingReason: 'subscription_fallback',
+        },
+      },
+    ]);
+    expect(recorded).toEqual([
+      {
+        kind: 'connection',
+        data: expect.objectContaining({
+          step: 'fallback',
+          reason: 'subscription_fallback',
+          connectionId: 'aic_workspace',
+          fromProvider: 'cline',
+        }),
+      },
+    ]);
   });
 
-  it('writes nothing for an OpenRouter run, which markRunning already flagged', async () => {
+  it("says the deployment paid when the fallback's payer is the deployment", async () => {
+    const { payer: cline } = payer('cline', 'SYSTEM');
+    await cline.note('openrouter');
+    expect(cline.paid).toBe(false);
+  });
+
+  it('writes nothing for an OpenRouter run, which markRunning already recorded', async () => {
     const { payer: openRouter, updates } = payer('openrouter');
     await openRouter.note('openrouter');
     expect(openRouter.paid).toBe(true);
@@ -202,10 +247,11 @@ describe("a refusal of the person's own connection (issue #406)", () => {
   });
 
   it('counts every turn of the run as the person’s own', () => {
-    const payer = new OwnKeyPayer({
+    const payer = new RunPayer({
       prisma: {} as RunExecutionInput['prisma'],
       run: { id: 'run', provider: 'synthetic', model } as RunExecutionInput['run'],
       logger: {} as RunExecutionInput['logger'],
+      timeline: {} as RunExecutionInput['timeline'],
       workspaceKey: false,
       personal: { ordered: false, fallbacks: 0, tried: 0 },
     });

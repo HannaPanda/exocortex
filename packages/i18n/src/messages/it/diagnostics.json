@@ -79,6 +79,8 @@
     "principal_required": "{model} funziona solo tramite una connessione personale, e questa richiesta non appartiene a nessuna persona.",
     "workspace_required": "Questa richiesta non appartiene ad alcuna area di lavoro, e la connessione necessaria sarebbe quella di un’area di lavoro.",
     "scope_not_allowed": "La connessione scelta per {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} non può essere utilizzata per la chat.",
+    "provider_not_allowed_person": "Non hai consentito a {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} di visualizzare le tue richieste. La richiesta a {model} non è stata quindi inviata e non è stata inoltrata a un altro provider.",
+    "provider_not_allowed_workspace": "Questa area di lavoro non consente a {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} di visualizzare i propri contenuti. La richiesta a {model} non è stata quindi inviata e non è stata inoltrata a un altro provider.",
     "nobodyPaid": "Non è stato richiesto nulla e nessun’altra chiave è subentrata: questa esecuzione non è costata nulla a nessuno.",
     "hint": {
       "no_connection": "Crea una tua connessione {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nelle tue impostazioni alla voce „Provider IA“, oppure scegli un altro modello.",
@@ -89,7 +91,9 @@
       "connection_ambiguous": "Definisci un ordine di priorità per la chat nelle tue impostazioni alla voce „Provider IA“: la prima connessione {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nell’elenco risponderà alla richiesta.",
       "principal_required": "Scegli un modello che funzioni tramite l’area di lavoro o l’installazione.",
       "workspace_required": "Questo problema può essere risolto solo da chi gestisce l’installazione.",
-      "scope_not_allowed": "Nelle tue impostazioni alla voce „Provider IA“, scegli un’altra connessione per la chat."
+      "scope_not_allowed": "Nelle tue impostazioni alla voce „Provider IA“, scegli un’altra connessione per la chat.",
+      "provider_not_allowed_person": "Nelle tue impostazioni, alla voce „Provider IA”, puoi specificare quali provider possono visualizzare le tue richieste. In alternativa, puoi utilizzare un modello di un provider autorizzato.",
+      "provider_not_allowed_workspace": "I proprietari e gli amministratori dell’area di lavoro possono definire quali provider possono visualizzare i contenuti nelle relative impostazioni, alla voce „IA”. In alternativa, puoi utilizzare un modello di un provider autorizzato."
     }
   },
   "personalProviderFailed": {

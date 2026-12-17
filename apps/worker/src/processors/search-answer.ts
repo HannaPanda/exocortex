@@ -135,7 +135,7 @@ export function createSearchAnswerProcessor(
         provider: provider.id,
         model,
         usage,
-        usedOwnKey: companion.usedOwnKey,
+        billing: companion.billing,
         status,
         errorCode,
         diagnosis: null,
@@ -179,7 +179,7 @@ export function createSearchAnswerProcessor(
     logger.info('Search answered', {
       workspaceId: payload.workspaceId,
       sources: payload.sources.length,
-      usedOwnKey: companion.usedOwnKey,
+      billingScope: companion.billing?.scope ?? null,
     });
     return {
       outcome: 'answered',

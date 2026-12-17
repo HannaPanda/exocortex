@@ -78,6 +78,7 @@
     "credential_storage_unavailable": "Ta instalacja nie może zapisywać własnych kluczy. Brakuje klucza szyfrowania (CREDENTIAL_ENCRYPTION_KEY).",
     "ai_connection_secret_from_run": "Klucz może wprowadzić tylko człowiek: w przeglądarce lub z własnym tokenem przez MCP, nigdy wbudowana SI.",
     "ai_connection_route_invalid": "Kolejność wskazuje połączenie, które nie istnieje lub nie należy do ciebie.",
+    "ai_privacy_from_run": "Tylko ty decydujesz, którzy dostawcy mogą widzieć twoje zadania: w przeglądarce lub z własnym tokenem przez MCP, nigdy wbudowane AI.",
     "memory_unavailable": "Dla tego konta nie wyznaczono jeszcze obszaru pamięci. Można go wskazać w ustawieniach obszaru roboczego.",
     "agent_message_recipient_unknown": "W tym obszarze pamięci nie ma nikogo o tej nazwie. Wiadomości można wysyłać tylko do kont współdzielących ten sam obszar.",
     "entity_layer_unavailable": "Dla encji nie zdefiniowano jeszcze bazy danych. Można to uzupełnić w panelu administracyjnym.",

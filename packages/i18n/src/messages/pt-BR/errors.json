@@ -78,6 +78,7 @@
     "credential_storage_unavailable": "Esta instalação não pode salvar chaves próprias. Falta a chave de criptografia (CREDENTIAL_ENCRYPTION_KEY).",
     "ai_connection_secret_from_run": "Uma chave só pode ser inserida por uma pessoa: no navegador ou com seu próprio token via MCP, nunca pela IA integrada.",
     "ai_connection_route_invalid": "A ordem indica uma conexão que não existe ou que não pertence a você.",
+    "ai_privacy_from_run": "Quais provedores podem ver suas tarefas é você quem decide: no navegador ou com seu próprio token via MCP, nunca a IA integrada.",
     "memory_unavailable": "Nenhuma área de memória foi definida para esta conta ainda. É possível definir uma nas configurações de um espaço de trabalho.",
     "agent_message_recipient_unknown": "Não há ninguém com este nome nesta área de memória. As mensagens só vão para contas que compartilham a mesma área.",
     "entity_layer_unavailable": "Nenhum banco de dados foi configurado para entidades ainda. Isso pode ser feito na área de administração.",

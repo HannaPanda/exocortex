@@ -16,7 +16,7 @@ import { type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
 import { type CompanionKeyResolver } from '../run-provider';
 
 import { keyRefusalReason } from './ai-run/provider-refusal';
-import { type ImageRunRecord, type ImageRunRecorder } from './image-run';
+import { type ImageRunRecord, type ImageRunRecorder, pictureBilling } from './image-run';
 
 export interface DocumentCoverDependencies {
   /**
@@ -227,6 +227,7 @@ export function createDocumentCoverProcessor(dependencies: DocumentCoverDependen
     // The workspace key is an OpenRouter key; the offline generator spends
     // nobody's money, so it never counts as the workspace's.
     const usedOwnKey = key !== null && key.usedOwnKey && generator.provider === 'openrouter';
+    const billing = pictureBilling(generator.provider, key);
     const apiClient = dependencies.apiClientFor(payload.userId);
     const startedAt = new Date();
     let usage: AiUsage | null = null;
@@ -239,7 +240,7 @@ export function createDocumentCoverProcessor(dependencies: DocumentCoverDependen
         provider: generator.provider,
         model: generator.model,
         usage,
-        usedOwnKey,
+        billing,
         startedAt,
         finishedAt: new Date(),
         correlationId: payload.correlationId,

@@ -415,6 +415,7 @@ function startMemoryWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logg
       // Memory is background work (issue #406, stage 3): the deployment's
       // connection pays, resolved per call, and never a person's.
       provider: runtime.backgroundProvider('memory'),
+      providerFor: (workspaceId) => runtime.backgroundProvider('memory', { workspaceId }),
       ops: runtime.ops,
       apiClientFor: runtime.apiClientFor,
       settings: runtime.readSettings,
@@ -435,6 +436,7 @@ function startMemoryWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logg
     handler: createMemoryConsolidateProcessor({
       prisma: runtime.prisma,
       provider: runtime.backgroundProvider('memory'),
+      providerFor: (workspaceId) => runtime.backgroundProvider('memory', { workspaceId }),
       ops: runtime.ops,
       apiClientFor: runtime.apiClientFor,
       settings: runtime.readSettings,
@@ -578,6 +580,8 @@ function startMediaWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logge
       // Nobody asked for it in person (issue #406, stage 3): the deployment's
       // connection, never the last editor's.
       provider: backgroundProvider('overview'),
+      // Per workspace, so its list of allowed providers is asked (stage 4).
+      providerFor: (workspaceId) => backgroundProvider('overview', { workspaceId }),
       queues,
       bus,
       settings: readSettings,

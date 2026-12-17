@@ -36,11 +36,7 @@ export function createDecisionShadowProcessor(
 ): JobHandler<typeof QUEUE_NAMES.decisionShadow> {
   return async ({ payload, logger }) => {
     const settings = await dependencies.settings(payload.workspaceId);
-    if (
-      !settings['ai.enabled'] ||
-      !settings['ai.decisionsEnabled'] ||
-      !settings['search.rerankShadow']
-    ) {
+    if (!shadowSwitchedOn(settings)) {
       logger.debug('Search shadow skipped: switched off since the search', {
         workspaceId: payload.workspaceId,
       });
@@ -101,4 +97,18 @@ export function createDecisionShadowProcessor(
       },
     });
   };
+}
+
+/**
+ * Whether the shadow may ask at all. The question carries the workspace's
+ * search hits to OpenRouter, so not for a workspace that does not allow it to
+ * see them (issue #406, stage 4).
+ */
+function shadowSwitchedOn(settings: Settings): boolean {
+  return (
+    settings['ai.enabled'] &&
+    settings['ai.decisionsEnabled'] &&
+    settings['search.rerankShadow'] &&
+    settings['ai.providerOpenrouterAllowed']
+  );
 }

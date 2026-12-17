@@ -6,7 +6,10 @@ import { type JobContext, type RedisEventBus } from '@exocortex/queue';
 import {
   AI_KEY_UNREADABLE,
   AiConnectionRefusedError,
+  billingColumns,
+  billingOf,
   type ResolvedRunProvider,
+  type RunBilling,
   type RunIdentity,
   WorkspaceKeyUnreadableError,
 } from '../../ai-key';
@@ -53,16 +56,43 @@ export async function resolveRunProvider(input: {
   key: ResolvedRunProvider['key'];
   openRouter?: AiProvider;
   personal: PersonalConnectionState | null;
+  /** Who pays for the run's own turns, written on the row when it starts (stage 4). */
+  billing: RunBilling | null;
+  /** Who pays when a shared subscription falls back to OpenRouter (ADR-083). */
+  subscriptionFallback: RunBilling | null;
 } | null> {
   const { run, timeline } = input;
   const personal: PersonalConnectionState = { ordered: false, fallbacks: 0, tried: 0 };
+  // The connection the run was queued against is a pin only while it is the
+  // person's own: once the worker has written who paid (stage 4), a run that
+  // was paid by a workspace or the deployment and is executed again resolves
+  // by policy, as it did the first time.
+  const pinned = run.billingScope === null || run.billingScope === 'USER' ? run.connectionId : null;
   try {
     const resolved = await input.dependencies.providerFor(run.workspaceId, run.provider, 'chat', {
       principal: { kind: 'user', userId: run.createdById },
-      connectionId: run.connectionId,
+      connectionId: pinned,
       model: run.model,
       onFallback: (event) => {
         personal.tried += 1;
+        // The person's own connection that stepped in pays from this turn on
+        // (issue #406, stage 4). Best effort: a missed row update misreports a
+        // bill and must never fail the answer.
+        void input.dependencies.prisma.aiRun
+          .update({
+            where: { id: run.id },
+            data: billingColumns({
+              connectionId: event.connection.id,
+              scope: event.connection.scope,
+              reason: 'personal_fallback',
+            }),
+          })
+          .catch((error: unknown) => {
+            input.logger.warn('Could not record which own connection stepped in', {
+              runId: run.id,
+              reason: error instanceof Error ? error.message : String(error),
+            });
+          });
         timeline.record({
           kind: 'connection',
           data: {
@@ -99,10 +129,20 @@ export async function resolveRunProvider(input: {
       });
     }
     const { provider, key, openRouter } = resolved;
-    if (primary?.scope !== 'USER') return { provider, key, openRouter, personal: null };
+    recordCompanion(timeline, primary, key);
+    const billing = billingOf(primary);
+    if (primary?.scope !== 'USER') {
+      // A shared subscription's fallback pays the same payer's OpenRouter
+      // connection, which is the companions' key (ADR-083, `sharedRun`).
+      const subscriptionFallback =
+        primary !== undefined && primary.provider !== 'openrouter' && openRouter !== undefined
+          ? billingOf(key.connection)
+          : null;
+      return { provider, key, openRouter, personal: null, billing, subscriptionFallback };
+    }
     personal.ordered = resolved.fallbacks?.ordered ?? false;
     personal.fallbacks = resolved.fallbacks?.steps.length ?? 0;
-    return { provider, key, openRouter, personal };
+    return { provider, key, openRouter, personal, billing, subscriptionFallback: null };
   } catch (error: unknown) {
     if (error instanceof AiConnectionRefusedError) {
       await refuseRun({
@@ -139,4 +179,37 @@ export async function resolveRunProvider(input: {
     });
     return null;
   }
+}
+
+/**
+ * What the run's companions are paid with (issue #406, stage 4): recorded
+ * once, beside the connection the run's own turns use, when it is another one
+ * or none at all. A run whose companions share its own connection records
+ * nothing more, because the `chosen` step already says it.
+ */
+function recordCompanion(
+  timeline: RunTimeline,
+  primary: ResolvedRunProvider['primary'],
+  key: ResolvedRunProvider['key'],
+): void {
+  if (primary === undefined) return;
+  const companion = key.connection;
+  const leftOut = key.apiKey === '' || companion === undefined;
+  if (!leftOut && companion.id === primary.id) return;
+  timeline.record({
+    kind: 'connection',
+    data: {
+      step: 'companion',
+      scope: leftOut ? primary.scope : companion.scope,
+      provider: leftOut ? 'openrouter' : companion.provider,
+      // No key at all: nobody may pay for the companions, so they are left out.
+      connectionId: leftOut ? null : companion.id,
+      reason: leftOut ? 'policy' : companion.reason,
+      fromProvider: null,
+      status: null,
+      model: null,
+      fallbacks: 0,
+      skipped: 0,
+    },
+  });
 }
