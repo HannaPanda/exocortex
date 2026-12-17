@@ -1,6 +1,6 @@
 # ADR-129: A credential has an owner, and a call names its purpose
 
-Status: accepted (stages 1 to 3 of 4 built; stage 4 follows under the same issue)
+Status: accepted (all four stages built, 2026-12-17)
 Date: 2026-12-16
 Issue: #406 (stage 1), relates to #405, #187, #147, #152 to #155
 Amends ADR-023 (the workspace key table), ADR-083 (whose key a preset uses),
@@ -276,6 +276,63 @@ subscription model (`AiModel.provider = 'cline'`) resolves to the deployment's
    inspector names the connection's scope, the billing scope and the routing
    reason; the privacy screens; end-to-end acceptance.
 
+   **Built 2026-12-17.** What stage 4 decided:
+
+   - _A row names its payer._ `ai_run.connectionId`, `billingScope` and
+     `routingReason` (`policy`, `explicit`, `personal_fallback`,
+     `subscription_fallback`) are written for every kind of row and replace
+     `usedOwnKey`. The migration filled old rows only where the payer was
+     certain (a workspace key's runs, the deployment's OpenRouter runs) and
+     left the rest null, because an invented payer is worse than an unknown
+     one. The API still answers `usedOwnKey` where a contract had it, derived
+     from the scope. A chat run's pinned connection stays a pin only while the
+     row says nothing or `USER`, so a run executed again resolves by policy.
+     Companions are a `companion` step on the run's timeline, with `null` when
+     they were left out. This also settles the imprecision stage 3 named: the
+     page symbol and the search's short answer record the connection that
+     served their model, not a flag.
+   - _Usage per connection, and personal stays personal._ The admin report
+     breaks the figures down by connection: the deployment's and every
+     workspace's by name, every person's own connections as one line with no
+     name, no id and no person. A person reads their own usage per connection
+     (`/api/me/ai-usage`, `exo_ai_usage_mine`) and their quota as the provider
+     answers the free check, never stored and never shown to anybody else; an
+     admin's reach changes nothing about that. Synthetic's quota figures are
+     shown as it names them and stay "unmeasured, issue #405" until a real
+     key measured them.
+   - _The run inspector names facts._ `billing` on the inspection: provider,
+     connection (name and scope; a person's own only to that person), payer,
+     reason, the number of fallback steps and the companions' connection.
+   - _Which providers may see what (Johanna's decision of 2026-12-17)._ No
+     setting per purpose: a workspace connection's release for purposes stays
+     its key policy. Instead two lists of allowed connection providers hold
+     together: the person's (`User.aiProviderAllowlist`, which providers may
+     see what they ask for) and the workspace's (`ai.provider*Allowed`, one
+     switch per provider, ADR-023: a workspace may only switch one off).
+     Nothing set allows everything, so nothing broke. The resolver asks both
+     on every call, before it looks at a connection, and refuses with
+     `provider_not_allowed_person` or `provider_not_allowed_workspace`
+     (rendered by the `connectionRefused` diagnosis); a fallback or a
+     companion on a refused provider is skipped, and no refusal ever moves a
+     call to another provider. Background work carrying a workspace's content
+     asks that workspace's list too; embeddings without an allowed provider
+     write no vector and the search answers from full text (ADR-020). A
+     person sets their list in the browser or with their own token; a run of
+     the built-in AI cannot (`ai_privacy_from_run`, off its surface), because
+     a paragraph it read must not widen or narrow it.
+   - _Data processing as read, not as promised._ Each connection shows what
+     its provider says about the data (land, retention, training, the day it
+     was read) from `AI_PROVIDER_DATA_PROCESSING`; what nobody read yet says
+     so. It is no legal advice and no promise of deletion at the provider.
+   - _Addresses stay fixed._ A test holds that no request to create, change or
+     test a connection carries an address into a call: the presets' URLs are
+     constants, an unknown provider is refused, and the free checks go to two
+     fixed hosts.
+   - _Left to other issues._ Embeddings with their own model spaces,
+     re-indexing and rollback, and local inference: #152 to #155. A scheduler
+     spreading load over a plan's window: #147. Measuring Synthetic's real
+     figures: #405.
+
 ## Consequences
 
 - One table answers "which credentials exist", and one function answers
@@ -287,11 +344,8 @@ subscription model (`AiModel.provider = 'cline'`) resolves to the deployment's
 - A connection's status stops waiting work. Stage 1 offers no way to set it
   short of the database; storing a workspace key again sets it back to
   `ACTIVE`, because a new key is a new credential.
-- `usedOwnKey` on `ai_run` stays the record of who paid until stage 4 records
-  the connection itself. The inventory found two places that already record it
-  imprecisely for subscription runs (the page symbol and the search's short
-  answer store the raw flag, not `ownKeyPays`); since stage 3 they record
-  whether the connection that served the model is anybody's but the
-  deployment's, and stage 4 replaces the flag with the connection.
+- Since stage 4 `ai_run` records the connection that paid, its scope and the
+  reason, and `usedOwnKey` is gone; old rows say what was certain and nothing
+  more.
 - Deleting a person deletes their connections (`ON DELETE CASCADE`); deleting
   a workspace deletes its own.

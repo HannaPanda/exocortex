@@ -172,6 +172,77 @@ deployment's anywhere else; **WS** the workspace's, else the deployment's;
 No model is called by entity extraction, related pages, the knowledge map's
 similarity, link titles, web search or fetch, or the model catalogue refresh.
 
+### Who paid, and which providers may see what (issue #406 stage 4)
+
+**Every row records its payer.** `ai_run` keeps the connection that paid
+(`connectionId`), its scope as the billing scope (`billingScope`) and why the
+resolver chose it (`routingReason`, `INFERENCE_ROUTING_REASONS`: `policy`,
+`explicit`, `personal_fallback`, `subscription_fallback`), for every kind of
+row: runs (`markRunning`, moved by `RunPayer` on an ADR-083 fallback turn and
+by `resolveRunProvider` when one of the person's own connections steps in),
+pictures, suggestions, the hosted PDF reader and AI columns
+(`imageRunData`, `billingColumns` in `ai-key.ts`). They replace `usedOwnKey`;
+the API still answers `usedOwnKey` on evals and AI columns, derived as
+"`billingScope` is `USER` or `WORKSPACE`". The connection a chat run was
+queued against stays a pin only while `billingScope` is null or `USER`. A
+run's companions are a `connection` event of step `companion` on its
+timeline: the connection they were paid with, or `null` when nobody could pay
+and they were left out.
+
+**Usage by connection.** The admin report (`GET /api/admin/ai-usage`,
+`exo_ai_usage`) adds `byConnection`: the deployment's and the workspaces'
+connections by name, every person's own connections as one line without a
+name, an id or a person. A person reads their own usage per connection, and
+what a workspace or the deployment paid for their runs, at
+`GET /api/me/ai-usage` (`exo_ai_usage_mine`, both surfaces) and in
+Einstellungen → KI-Anbieter. Quotas are the provider's own answer to the free
+check (`checkProviderKey`: OpenRouter `GET /key`, Synthetic `GET /v2/quotas`),
+shown to the owner only and never stored; Synthetic's figures are shown as it
+names them and are marked "unmeasured, issue #405" until a real key measured
+them.
+
+**The run inspector** (`GET /api/ai/runs/:runId/inspection`, `exo_ai_run_inspect`)
+answers `billing`: the provider, the connection (name and scope; a person's
+own only to that person), the payer, the routing reason, how many connections
+stepped in, and what the companions ran on. Facts only, never a key.
+
+**Which providers may see what.** No setting per purpose: a workspace's
+connection stays released for purposes, and that release is its key policy.
+On top of it there are two lists of allowed connection providers that hold
+together:
+
+- a person's own, `User.aiProviderAllowlist` (empty: every provider), set at
+  `PATCH /api/me/ai-privacy` or `exo_ai_privacy_set` (MCP only; refused from a
+  run's service token, `ai_privacy_from_run`);
+- a workspace's, the switches `ai.providerOpenrouterAllowed`,
+  `ai.providerSyntheticAllowed`, `ai.providerClineAllowed` (ADR-023: a
+  workspace may only switch one off, a deployment that does switches it off
+  everywhere), set by a workspace's owner or admin in its settings.
+
+`loadProviderAllowlist` (`packages/auth`) reads both on every call inside
+`resolveStoredAiConnection`, and `resolveInferenceConnection` refuses a
+provider either list leaves out before it looks at a connection
+(`provider_not_allowed_person`, `provider_not_allowed_workspace`, rendered by
+the `connectionRefused` diagnosis). A person's fallback or a companion on a
+refused provider is skipped (`planPersonalFallbacks`,
+`planCompanionConnection`), a shared subscription run whose payer's OpenRouter
+is refused answers without ADR-083's fallback and without companions, and no
+refusal ever moves a call to another provider. Work that carries a
+workspace's content on the deployment's key asks that workspace's list too:
+overview pages and memory resolve `backgroundProvider(purpose, { workspaceId })`
+per job, the hosted PDF reader leaves the chain, the file screening and the
+two shadows are skipped, the API's checkpoint summary distils nothing, and
+the embeddings (`semanticAllowed` on `HybridSearchAdapter` and
+`PostgresPassageSearch`) write no vector and answer from full text. `exo_ai_privacy`
+reads both lists and what each provider says about the data
+(`AI_PROVIDER_DATA_PROCESSING` in `packages/contracts/src/ai-privacy.ts`: land,
+retention, training, the day it was read; `null` where nobody read it yet).
+
+**Not in this stage.** Embeddings stay in the deployment's one model space:
+no personal or local embedding model, no re-indexing to a new space and no
+rollback, which belong to #152 to #155. A quota scheduler that spreads load
+over the hours a plan renews is #147.
+
 ## Embeddings
 
 `EmbeddingProvider` (`packages/ai/src/embedding-provider.ts`) is a contract of

@@ -1314,8 +1314,17 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   (`ai_connection_route`) steps in for a refusal before the first fragment,
   never a workspace's or the deployment's key and never
   `ai.subscriptionFallback`. A key is handed in by a person (browser or own
-  token), never by a run. Synthetic is a `USER`-only provider. The
-  background paths still reading the deployment keys are stage 3.
+  token), never by a run. Synthetic is a `USER`-only provider. Stage 3:
+  every one of the 31 entry points asks the resolver; a run's companions
+  follow its payer, background work is `system`, an automation reaches the
+  owner's key only in their personal workspace. Stage 4: every `ai_run` row
+  records `connectionId`, `billingScope` and `routingReason` (`usedOwnKey`
+  is gone); a person's connections, usage and quota are theirs alone, the
+  admin report folds them into one nameless line. Two lists of allowed
+  providers hold together, the person's (`User.aiProviderAllowlist`) and the
+  workspace's (`ai.provider*Allowed`, only tightened); the resolver refuses a
+  provider either leaves out, never swaps it for another, and embeddings then
+  answer from full text.
 - ADR-130: a stealth fetch is a second browser with no memory. The stealth
   service (`deploy/stealth-fetch`, Scrapling's patched Chromium) is reached
   over REST from `apps/api` at `STEALTH_FETCH_BASE_URL`, and nothing of it
