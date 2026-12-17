@@ -332,5 +332,67 @@
       "not_caldav": "Nenhum servidor de calendário responde neste endereço. Verifique o endereço CalDAV na ajuda do seu provedor."
     },
     "footnote": "Sua senha é armazenada criptografada e nunca mais será exibida, nem mesmo para agentes. Lembretes dos seus compromissos chegam por push nos seus dispositivos, conforme você configurou em Notificações."
+  },
+  "aiProviders": {
+    "loading": "Carregando conexões…",
+    "unavailable": "Esta instalação não pode salvar chaves próprias: falta a chave de criptografia. A criação e a substituição só funcionarão depois que isso for configurado.",
+    "title": "Suas conexões",
+    "emptyTitle": "Nenhuma conexão própria ainda",
+    "emptyDescription": "Sem uma conexão própria, suas conversas usam a chave do espaço de trabalho ou da instalação, como antes.",
+    "status": {
+      "ACTIVE": "Ativo",
+      "DISABLED": "Desativado",
+      "REVOKED": "Revogado"
+    },
+    "endsWith": "A chave termina em …{hint}",
+    "hintUnknown": "Chave salva",
+    "neverUsed": "nunca usada",
+    "lastUsed": "usada pela última vez em {date}",
+    "test": "Testar",
+    "testOk": "A chave foi aceita.",
+    "disable": "Desativar",
+    "enable": "Ativar",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "deleteTitle": "Excluir “{name}”?",
+    "deleteDescription": "A chave será removida e a conexão desaparecerá da sua ordem. Qualquer solicitação que já estiver aguardando por ela será rejeitada em vez de usar outra chave.",
+    "labelLabel": "Nome",
+    "replaceKeyLabel": "Nova chave",
+    "replaceKeyPlaceholder": "Deixe em branco para manter a antiga",
+    "save": "Salvar",
+    "orderTitle": "Ordem de prioridade para o chat",
+    "orderIntro": "A primeira conexão cujo provedor atende ao modelo selecionado responde. Se ela recusar antes do início da resposta (cota esgotada, limite de requisições, instabilidade), as seguintes assumirão em ordem, com o modelo correspondente de seu provedor. Uma chave do espaço de trabalho ou da instalação nunca assume o lugar.",
+    "orderEmpty": "Nenhuma ordem definida: se sua conexão recusar, a execução termina com uma explicação e nada assume o lugar.",
+    "orderAdd": "Adicionar conexão",
+    "orderAddPlaceholder": "Escolher conexão",
+    "moveUp": "Mover “{name}” para cima",
+    "moveDown": "Mover “{name}” para baixo",
+    "removeFromOrder": "Remover “{name}” da ordem",
+    "addTitle": "Criar conexão",
+    "addIntro": "Escolha o provedor e cole sua chave. “Testar” verifica a chave sem nenhum custo.",
+    "providerLabel": "Provedor",
+    "providerHints": {
+      "openrouter": "Uma chave de openrouter.ai. Ela paga suas conversas com modelos do OpenRouter.",
+      "synthetic": "Uma chave da sua assinatura Synthetic. Os modelos Synthetic aparecerão no menu de modelos assim que a conexão estiver ativa.",
+      "cline": "Uma chave do Cline Pass. O Cline Pass termina em janeiro de 2027."
+    },
+    "keyLabel": "Chave",
+    "add": "Criar",
+    "added": "Conexão criada. A chave foi salva de forma criptografada.",
+    "footnote": "A chave é salva de forma criptografada; depois disso, apenas os últimos quatro caracteres são exibidos. A IA integrada não pode ver nem inserir uma chave.",
+    "problems": {
+      "invalid_key": "O provedor não reconhece a chave ou a bloqueou.",
+      "no_credits": "A conta vinculada à chave não tem mais créditos.",
+      "rate_limited": "O provedor não está aceitando solicitações no momento. Tente novamente em breve.",
+      "unreachable": "O provedor não está respondendo no momento.",
+      "not_testable": "Não há teste gratuito para este provedor. A chave será validada na primeira conversa."
+    },
+    "quota": {
+      "usd": "USD",
+      "requests": "Solicitações",
+      "limit": "Limite {value} {unit}",
+      "used": "usado {value} {unit}",
+      "remaining": "restante {value} {unit}"
+    }
   }
 }

@@ -64,7 +64,7 @@ export type AiModelListResponse = z.infer<typeof aiModelListResponseSchema>;
  * offline mock, and every checked subscription preset in
  * `packages/ai/src/provider-presets.ts`. A test there keeps the two in step.
  */
-export const AI_MODEL_PROVIDERS = ['openrouter', 'cline', 'mock'] as const;
+export const AI_MODEL_PROVIDERS = ['openrouter', 'cline', 'synthetic', 'mock'] as const;
 export const aiModelProviderSchema = z.enum(AI_MODEL_PROVIDERS);
 export type AiModelProvider = z.infer<typeof aiModelProviderSchema>;
 

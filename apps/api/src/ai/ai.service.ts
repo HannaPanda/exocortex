@@ -1,7 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
 
 import { type AiProvider } from '@exocortex/ai';
-import { assertPolicy, canCreateDocument, WorkspaceAccessService } from '@exocortex/auth';
+import {
+  assertPolicy,
+  canCreateDocument,
+  pinChatConnection,
+  WorkspaceAccessService,
+} from '@exocortex/auth';
 import {
   type AiRun,
   type CreateAiRunRequest,
@@ -128,6 +133,14 @@ export class AiService {
         ? 'none'
         : this.modelResolver.clampReasoningLevel(resolvedModel, requestedReasoningLevel);
 
+    const runProvider = resolvedModel?.provider ?? this.provider.id;
+    // The person's own connection this run is meant for (issue #406); see
+    // `ConversationsService.postMessage`.
+    const connectionId = await pinChatConnection(this.prisma, {
+      userId: input.userId,
+      workspaceId: input.request.workspaceId,
+      provider: runProvider,
+    });
     const run = await this.prisma.aiRun.create({
       data: {
         workspaceId: input.request.workspaceId,
@@ -136,8 +149,9 @@ export class AiService {
         status: 'PENDING',
         // The registry row names who serves the model (issue #187); only a
         // provider's own fixed model has no row and falls back to it.
-        provider: resolvedModel?.provider ?? this.provider.id,
+        provider: runProvider,
         model: modelSlug,
+        connectionId,
         messages: input.request.messages as unknown as Prisma.InputJsonValue,
         reasoningLevel: REASONING_LEVEL_TO_PRISMA[clampedReasoningLevel],
         // No tool loop for the legacy path: `toolsEnabled` is honoured only

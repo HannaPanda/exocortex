@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { aiReasoningLevelSchema } from './ai-models';
+import { AI_CONNECTION_SCOPES, INFERENCE_REFUSAL_CODES } from './inference-connections';
 
 /**
  * Why a run ended without an answer, as facts rather than as a sentence
@@ -111,6 +112,12 @@ export const aiRunKeyRefusedArgsSchema = z.object({
   model: z.string(),
   /** Whether the workspace's own key made the request, rather than the deployment's. */
   ownKey: z.boolean(),
+  /**
+   * Whether it was the key of the person who asked, one of their own
+   * connections (issue #406, stage 2). Absent on older rows, which read as
+   * `false`. When true, `ownKey` is true too.
+   */
+  personal: z.boolean().optional(),
 });
 export type AiRunKeyRefusedArgs = z.infer<typeof aiRunKeyRefusedArgsSchema>;
 
@@ -132,6 +139,39 @@ export const aiRunKeyUnreadableArgsSchema = z.object({
 });
 export type AiRunKeyUnreadableArgs = z.infer<typeof aiRunKeyUnreadableArgsSchema>;
 
+/**
+ * No connection may pay for the run, so nothing was sent (issue #406, ADR-129):
+ * the resolver refused before any provider was asked. `code` is the
+ * resolver's own reason (`INFERENCE_REFUSAL_CODES`), `scope` the scope it
+ * refused at, when there was one. The commonest by far is a person's own
+ * connection that was switched off or deleted while the run waited, or a
+ * model only a person's own connection can serve.
+ */
+export const aiRunConnectionRefusedArgsSchema = z.object({
+  code: z.enum(INFERENCE_REFUSAL_CODES),
+  provider: z.string(),
+  model: z.string(),
+  scope: z.enum(AI_CONNECTION_SCOPES).nullable(),
+});
+export type AiRunConnectionRefusedArgs = z.infer<typeof aiRunConnectionRefusedArgsSchema>;
+
+/**
+ * A person's own connection refused before its answer began, for a reason
+ * that is not the key itself (issue #406, stage 2): a used-up quota or plan
+ * (402 without a key problem, 429), or an outage (408, 5xx, no answer at all).
+ * Nothing outside the person's own connections stepped in: `fallbacksTried`
+ * says how many of the ones they ordered after it were asked too, and
+ * `ordered` whether they had ordered any.
+ */
+export const aiRunPersonalProviderFailedArgsSchema = z.object({
+  reason: z.enum(['rate_limit', 'outage']),
+  provider: z.string(),
+  model: z.string(),
+  fallbacksTried: z.number().int().nonnegative(),
+  ordered: z.boolean(),
+});
+export type AiRunPersonalProviderFailedArgs = z.infer<typeof aiRunPersonalProviderFailedArgsSchema>;
+
 export const aiRunDiagnosisSchema = z.discriminatedUnion('key', [
   z.object({ key: z.literal('toolLoop'), args: aiRunToolLoopArgsSchema }),
   z.object({ key: z.literal('runTimeout'), args: aiRunTimeoutArgsSchema }),
@@ -139,6 +179,11 @@ export const aiRunDiagnosisSchema = z.discriminatedUnion('key', [
   z.object({ key: z.literal('noEligibleProvider'), args: aiRunNoEligibleProviderArgsSchema }),
   z.object({ key: z.literal('keyRefused'), args: aiRunKeyRefusedArgsSchema }),
   z.object({ key: z.literal('keyUnreadable'), args: aiRunKeyUnreadableArgsSchema }),
+  z.object({ key: z.literal('connectionRefused'), args: aiRunConnectionRefusedArgsSchema }),
+  z.object({
+    key: z.literal('personalProviderFailed'),
+    args: aiRunPersonalProviderFailedArgsSchema,
+  }),
 ]);
 export type AiRunDiagnosis = z.infer<typeof aiRunDiagnosisSchema>;
 export type AiRunDiagnosisKey = AiRunDiagnosis['key'];

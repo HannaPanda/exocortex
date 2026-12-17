@@ -7,6 +7,7 @@ import { aiWriteModeSchema } from './ai-trust';
 import { contentOriginSchema, untrustedOriginSchema } from './ai-trust';
 import { attentionKindSchema, attentionStatusSchema } from './attention';
 import { changesetStatusSchema } from './changesets';
+import { AI_CONNECTION_SCOPES } from './inference-connections';
 import { idSchema, isoDateTimeSchema } from './primitives';
 
 /**
@@ -352,6 +353,37 @@ export const aiRunTruncationEventDataSchema = z.object({
   toolCall: z.boolean(),
 });
 
+/**
+ * Which provider connection answered (issue #406, stage 2, ADR-129): the one a
+ * run started on (`chosen`), and every one of the person's own that stepped in
+ * after another refused before its answer began (`fallback`). Facts only: the
+ * scope, the provider, the connection's id and, for a fallback, who refused
+ * with which status. Never a key or a hint of one.
+ */
+export const aiRunConnectionEventDataSchema = z.object({
+  step: z.enum(['chosen', 'fallback']),
+  scope: z.enum(AI_CONNECTION_SCOPES),
+  provider: z.string(),
+  connectionId: z.string(),
+  /**
+   * `policy` when the purpose's policy chose it, `explicit` when the person's
+   * order or the connection pinned when the run was queued named it,
+   * `fallback` when it stepped in.
+   */
+  reason: z.enum(['policy', 'explicit', 'fallback']),
+  /** For a fallback: the provider that refused. */
+  fromProvider: z.string().nullable(),
+  /** For a fallback: the refusal's HTTP status, null for no answer at all. */
+  status: z.number().int().nullable(),
+  /** The model asked, when it is not the run's own (a fallback on another provider). */
+  model: z.string().nullable(),
+  /** For `chosen`: how many of the person's ordered connections may step in. */
+  fallbacks: count,
+  /** For `chosen`: how many ordered ones may not (switched off, revoked, gone). */
+  skipped: count,
+});
+export type AiRunConnectionEventData = z.infer<typeof aiRunConnectionEventDataSchema>;
+
 export const aiRunEventDataSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('context'), data: aiRunContextEventDataSchema }),
   z.object({ kind: z.literal('compaction'), data: aiRunCompactionEventDataSchema }),
@@ -359,6 +391,7 @@ export const aiRunEventDataSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('tool_call'), data: aiRunToolCallEventDataSchema }),
   z.object({ kind: z.literal('truncation_retry'), data: aiRunTruncationEventDataSchema }),
   z.object({ kind: z.literal('tool_routing'), data: aiRunToolRoutingEventDataSchema }),
+  z.object({ kind: z.literal('connection'), data: aiRunConnectionEventDataSchema }),
 ]);
 export type AiRunEventData = z.infer<typeof aiRunEventDataSchema>;
 export type AiRunEventKind = AiRunEventData['kind'];
@@ -422,6 +455,15 @@ export const aiRunTimelineEntrySchema = z.discriminatedUnion('kind', [
     ...entryBase,
     kind: z.literal('tool_routing'),
     ...aiRunToolRoutingEventDataSchema.shape,
+  }),
+  z.object({
+    ...entryBase,
+    kind: z.literal('connection'),
+    ...aiRunConnectionEventDataSchema.shape,
+    /** Null unless the reader owns the connection: an id is theirs to know. */
+    connectionId: z.string().nullable(),
+    /** The owner's name for it, for the owner alone. */
+    label: z.string().nullable(),
   }),
   z.object({
     ...entryBase,

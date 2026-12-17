@@ -162,7 +162,14 @@
     "resumedFrom": "Wznawia wcześniejsze uruchomienie",
     "resumedAs": "Wznowiono z tą odpowiedzią w nowym uruchomieniu",
     "finished": "Zakończono",
-    "finishedError": "Błąd {code}"
+    "finishedError": "Błąd {code}",
+    "connectionChosen": "Połączenie: {name} ({scope, select, USER {własne} WORKSPACE {obszaru roboczego} other {instalacji}})",
+    "connectionFallback": "Połączenie zastępcze: {name} ({scope, select, USER {własne} WORKSPACE {obszaru roboczego} other {instalacji}})",
+    "connectionReason": "{reason, select, explicit {określone przez ciebie} fallback {z twojej kolejności} other {zgodnie z regułą dla czatu}}",
+    "connectionFallbacks": "{count, plural, one {# połączenie może zastąpić} few {# połączenia mogą zastąpić} many {# połączeń może zastąpić} other {# połączenia może zastąpić}}",
+    "connectionSkipped": "{count, plural, one {# z kolejności nie do użytku} few {# z kolejności nie do użytku} many {# z kolejności nie do użytku} other {# z kolejności nie do użytku}}",
+    "connectionRefusedBy": "{provider} odrzucił ({status, select, none {brak odpowiedzi} other {status {status}}})",
+    "connectionModel": "Model {model}"
   },
   "status": {
     "pending": "Oczekuje",

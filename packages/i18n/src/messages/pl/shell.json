@@ -512,6 +512,10 @@
         "label": "Ustawienia czatu AI",
         "keywords": "ai czat asystent ustawienia przewijanie podążanie początek odpowiedzi model modele menu wyboru widoczny ukryj powiadomienie powiadom gotowe zgłoś"
       },
+      "aiProviders": {
+        "label": "Dodaj własne połączenie AI",
+        "keywords": "ai sztuczna inteligencja dostawca provider klucz key api-key własny klucz byok openrouter synthetic cline subskrypcja limit kontyngent quota połączenie kolejność zastępczy fallback testuj wyłącz usuń"
+      },
       "notifications": {
         "label": "Ustaw powiadomienia",
         "keywords": "powiadomienie e-mail push uwaga ustawienia urządzenie urządzenia telefon urządzenie push komentarz termin przypomnienie ai czat odpowiedź gotowe"

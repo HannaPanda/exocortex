@@ -76,6 +76,8 @@
     "setting_above_deployment_ceiling": "Dieser Wert liegt über dem, was die Installation erlaubt. Ein Arbeitsbereich darf darunter bleiben, nicht darüber.",
     "setting_admin_only": "Diesen Wert legt die Administration für den Arbeitsbereich fest. Ändern oder entfernen kann ihn nur ein Admin in der Verwaltung.",
     "credential_storage_unavailable": "Diese Installation kann keine eigenen Schlüssel speichern. Dafür fehlt der Schlüssel zum Verschlüsseln (CREDENTIAL_ENCRYPTION_KEY).",
+    "ai_connection_secret_from_run": "Einen Schlüssel trägt nur ein Mensch ein: im Browser oder mit dem eigenen Token über MCP, nie die eingebaute KI.",
+    "ai_connection_route_invalid": "Die Reihenfolge nennt eine Verbindung, die es nicht gibt oder die nicht dir gehört.",
     "memory_unavailable": "Für dieses Konto ist noch kein Gedächtnisbereich festgelegt. In den Einstellungen eines Arbeitsbereichs lässt sich einer dazu erklären.",
     "agent_message_recipient_unknown": "In diesem Gedächtnisbereich gibt es niemanden mit diesem Namen. Nachrichten gehen nur an Konten, die denselben Bereich teilen.",
     "entity_layer_unavailable": "Für Entitäten ist noch keine Datenbank hinterlegt. Das lässt sich im Administrationsbereich nachholen.",

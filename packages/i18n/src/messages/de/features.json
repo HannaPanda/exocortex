@@ -1353,6 +1353,17 @@
     },
     "where": "Einstellungen, KI-Chat. Außerdem unten im Modellmenü des KI-Chats und in der Befehlspalette."
   },
+  "eigene-ki-verbindungen": {
+    "title": "Deinen eigenen KI-Schlüssel für den Chat mitbringen",
+    "summary": "Unter Einstellungen → KI-Anbieter legst du eigene Verbindungen zu OpenRouter, Synthetic oder (bis Januar 2027) Cline an. Deine Chats mit Modellen dieses Anbieters laufen dann über deinen Schlüssel und dein Kontingent, nicht über den des Arbeitsbereichs oder der Installation, und niemand sonst kann deinen Schlüssel benutzen.",
+    "details": {
+      "p1": "Eine Verbindung besteht aus Anbieter, Schlüssel und einem Namen. „Testen“ prüft den Schlüssel, ohne etwas zu kosten: OpenRouter sagt, was er noch ausgeben darf, Synthetic nennt das Kontingent deines Abos. Gespeichert wird der Schlüssel verschlüsselt, und angezeigt werden danach nur noch seine letzten vier Zeichen. Du kannst eine Verbindung umbenennen, abschalten, den Schlüssel ersetzen oder sie löschen.",
+      "p2": "Wählst du im Chat ein Modell, dessen Anbieter du eine eigene Verbindung hast, bezahlt sie den Lauf; ohne eigene Verbindung läuft alles wie bisher über den Arbeitsbereich oder die Installation. Modelle, die nur über eine eigene Verbindung laufen (Synthetic), erscheinen im Modellmenü erst, wenn du eine hast. Ist deine Verbindung abgeschaltet oder gelöscht, während eine Anfrage wartet, wird sie abgelehnt und sagt warum, statt still über einen anderen Schlüssel zu laufen.",
+      "p3": "Die Reihenfolge für den Chat legst du selbst fest: die erste Verbindung, deren Anbieter das Modell bedient, antwortet. Lehnt sie ab, bevor die Antwort beginnt (Kontingent aufgebraucht, Anfragegrenze, Ausfall), springen deine nächsten Verbindungen der Reihe nach ein, mit dem entsprechenden Modell ihres Anbieters. Es springt nie ein Schlüssel des Arbeitsbereichs oder der Installation ein. Welche Verbindung geantwortet hat und warum gewechselt wurde, zeigt der Lauf-Inspektor.",
+      "p4": "Agenten sehen deine Verbindungen ohne Schlüssel über exo_ai_connections, löschen mit exo_ai_connection_delete und ordnen mit exo_ai_connection_route_set. Anlegen, Schlüssel ersetzen, Abschalten und Testen gehen über MCP mit exo_ai_connection_create, exo_ai_connection_update und exo_ai_connection_test, aber nie über die eingebaute KI, damit ein Schlüssel nicht in einem Chat landet."
+    },
+    "where": "Einstellungen, KI-Anbieter. Außerdem in der Befehlspalette („Eigene KI-Verbindung anlegen“)."
+  },
   "chat-ohne-seite": {
     "title": "Die KI fragen, ohne eine Seite zu öffnen",
     "summary": "Auf der Startseite jedes Arbeitsbereichs steht über „Weitermachen“ ein Eingabefeld. Was du dort tippst, beginnt einen neuen Chat ohne Seitenbezug, und der Chat bekommt den ganzen Bildschirm. Neben einer Seite klappst du mit einem Knopf wahlweise die Seite oder den Chat ein.",

@@ -51,12 +51,15 @@
     "hintUnknown": "Usually the model’s cached provider list is outdated and will be refreshed soon. Trying again in a few minutes or switching to another model will help here."
   },
   "keyRefused": {
-    "invalidOwnKey": "{provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} rejected the key stored by this workspace: it is unknown, revoked, or disabled. The request to {model} was therefore not answered.",
-    "invalidDeploymentKey": "{provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} rejected the installation’s key: it is unknown, revoked, or disabled. The request to {model} was therefore not answered.",
-    "creditsOwnKey": "The {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} account behind this workspace’s key does not have enough credits for this request to {model}, or a spending limit on the key has been reached.",
-    "creditsDeploymentKey": "The {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} account of the installation does not have enough credits for this request to {model}, or a spending limit on the key has been reached.",
-    "hintOwnKey": "No other key stepped in, not even the installation’s: this run did not cost anyone else anything. Whoever added the key should check it with {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} or replace it in the workspace settings under “AI”.",
-    "hintDeploymentKey": "Only whoever runs the installation can fix this. Until then, using a model that runs through a different provider will help."
+    "invalidOwnKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} rejected the key stored by this workspace: it is unknown, revoked, or disabled. The request to {model} was therefore not answered.",
+    "invalidDeploymentKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} rejected the installation’s key: it is unknown, revoked, or disabled. The request to {model} was therefore not answered.",
+    "creditsOwnKey": "The {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} account behind this workspace’s key does not have enough credits for this request to {model}, or a spending limit on the key has been reached.",
+    "creditsDeploymentKey": "The installation’s {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} account does not have enough credits for this request to {model}, or a spending limit on the key has been reached.",
+    "hintOwnKey": "No other key stepped in, not even the installation’s: this run did not cost anyone else anything. Whoever added the key should check it at {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} or replace it in the workspace settings under “AI”.",
+    "hintDeploymentKey": "Only whoever runs the installation can fix this. Until then, using a model that runs through a different provider will help.",
+    "invalidPersonalKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} rejected the key for your own connection: it is unknown, revoked, or disabled. The request to {model} was therefore not answered.",
+    "creditsPersonalKey": "The {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} account behind your own connection does not have enough credits for this request to {model}, or a spending limit on the key has been reached.",
+    "hintPersonalKey": "No other key stepped in, neither the workspace’s nor the installation’s: this run did not cost anyone else anything. Check the key at {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} or replace it in your settings under “AI Providers”."
   },
   "keyUnreadable": {
     "undecryptable": "This workspace has configured its own AI key, but this installation can no longer decrypt it. As a result, no request was sent and no other key was used as a fallback: this run did not cost anyone anything.",
@@ -65,5 +68,36 @@
       "undecryptable": "Whoever manages the key can re-enter it in the workspace settings under “AI”. If it is removed there, requests will use the installation’s key again.",
       "noEncryptionKey": "Only the person who runs this installation can fix this (the CREDENTIAL_ENCRYPTION_KEY setting). Afterwards, the workspace’s key must be re-entered."
     }
+  },
+  "connectionRefused": {
+    "no_connection": "There is no connection available through which this request may run for {model}: neither your own for {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nor one from the workspace or installation.",
+    "connection_not_found": "The personal connection intended for this request no longer exists. It was deleted after the request was sent.",
+    "connection_disabled": "Your personal {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} connection is disabled. The request to {model} was therefore not sent.",
+    "connection_revoked": "Your personal {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} connection has been revoked. The request to {model} was therefore not sent.",
+    "purpose_not_allowed": "The connection for {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} is not enabled for chat. The request to {model} was therefore not sent.",
+    "connection_ambiguous": "You have multiple personal connections for {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} and none of them selected for chat. The request to {model} was therefore not sent, rather than guessing one.",
+    "principal_required": "{model} only runs via a personal connection, and this request does not belong to any person.",
+    "workspace_required": "This request does not belong to any workspace, and the connection for it would be a workspace connection.",
+    "scope_not_allowed": "The selected connection for {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} must not be used for chat.",
+    "nobodyPaid": "Nothing was requested, and no other key stepped in: this run did not cost anyone anything.",
+    "hint": {
+      "no_connection": "Add your own {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} connection in your settings under “AI Providers”, or choose another model.",
+      "connection_not_found": "Send the message again: what is now configured in your settings under “AI Providers” will apply.",
+      "connection_disabled": "Turn the connection back on in your settings under “AI Providers”, or delete it: without a personal connection, chat runs through the workspace or installation again.",
+      "connection_revoked": "Delete the connection in your settings under “AI Providers” or create a new one.",
+      "purpose_not_allowed": "Whoever manages the connection can enable it for chat. Until then, choosing another model will help.",
+      "connection_ambiguous": "Set an order for chat in your settings under “AI Providers”: the first {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} connection in it will answer the request.",
+      "principal_required": "Choose a model that runs via the workspace or the installation.",
+      "workspace_required": "Only whoever operates the installation can fix this.",
+      "scope_not_allowed": "Choose a different connection for chat in your settings under “AI Providers”."
+    }
+  },
+  "personalProviderFailed": {
+    "rate_limit": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} rejected the request to {model} via your own connection before an answer began: the quota or request limit has been reached.",
+    "outage": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} did not answer the request to {model} via your own connection: the provider was unreachable or responded with an error before an answer began.",
+    "fallbacksTried": "{count, plural, one {The next connection in your order was tried and also rejected the request.} other {# further connections in your order were tried and also rejected the request.}}",
+    "nobodyElse": "Only what you configured yourself stepped in: no workspace key and no installation key.",
+    "hintOrder": "You can set an order in your settings under “AI Providers”: then, if rejected before an answer begins, your next personal connection will step in. Otherwise, trying again later or choosing another model will help.",
+    "hintOrdered": "Trying again later or choosing another model will help here. You can change your order in your settings under “AI Providers”."
   }
 }

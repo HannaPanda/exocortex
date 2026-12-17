@@ -37,8 +37,12 @@ export type AiConnectionStatus = (typeof AI_CONNECTION_STATUSES)[number];
  * The providers a connection can hold a credential for: the registry's
  * providers (`AI_MODEL_PROVIDERS`) without the offline mock, which needs none.
  * A test in `inference-connections.test.ts` keeps the two lists in step.
+ *
+ * `synthetic` (issue #405) exists only as a person's own connection: it has no
+ * entry in `SYSTEM_CREDENTIAL_REFS`, so the deployment can never hold one, and
+ * a model served by it reaches nobody who did not bring a key of their own.
  */
-export const AI_CONNECTION_PROVIDERS = ['openrouter', 'cline'] as const;
+export const AI_CONNECTION_PROVIDERS = ['openrouter', 'cline', 'synthetic'] as const;
 export type AiConnectionProvider = (typeof AI_CONNECTION_PROVIDERS)[number];
 
 export function isAiConnectionProvider(value: string): value is AiConnectionProvider {
@@ -52,10 +56,30 @@ export function isAiConnectionProvider(value: string): value is AiConnectionProv
  * an unrelated secret (a storage key, the database password) to a provider as
  * a bearer token. The database holds the same pairs in a check constraint.
  */
-export const SYSTEM_CREDENTIAL_REFS: Readonly<Record<AiConnectionProvider, string>> = {
+export const SYSTEM_CREDENTIAL_REFS: Readonly<Partial<Record<AiConnectionProvider, string>>> = {
   openrouter: 'OPENROUTER_API_KEY',
   cline: 'CLINE_API_KEY',
 };
+
+/**
+ * The providers a person may add a connection for (issue #406, stage 2), in
+ * the order a form offers them. Cline stays only while Cline Pass exists
+ * (until January 2027, issue #405).
+ */
+export const USER_CONNECTION_PROVIDERS = ['openrouter', 'synthetic', 'cline'] as const;
+export type UserConnectionProvider = (typeof USER_CONNECTION_PROVIDERS)[number];
+
+/**
+ * Whether only a person's own connection can serve `provider`: the deployment
+ * names no key for it. A model of such a provider is offered to the people
+ * who brought one, and to nobody else.
+ */
+export function isPersonalOnlyProvider(provider: string): boolean {
+  return (
+    isAiConnectionProvider(provider) &&
+    (SYSTEM_CREDENTIAL_REFS as Readonly<Record<string, string | undefined>>)[provider] === undefined
+  );
+}
 
 /**
  * What a model call is for. Every place that calls a model names one, and the
@@ -105,22 +129,24 @@ export function isInferencePurpose(value: string): value is InferencePurpose {
 }
 
 /**
- * Which scopes each purpose may use, in order (issue #406, stage 1).
+ * Which scopes each purpose may use, in order (issue #406).
  *
- * This is today's behaviour written down as rules, not a new behaviour: the
- * calls `aiKeyFor` paid with a workspace's own key go to that workspace's
- * connection when it has one and to the deployment's otherwise; everything
- * else runs on the deployment's connection. No purpose lists `USER` yet, so no
- * person's connection is ever chosen by policy; stages 2 and 3 move purposes
- * over one by one, each as a deliberate change to this table.
+ * Stage 1 wrote today's behaviour down as rules: the calls `aiKeyFor` paid
+ * with a workspace's own key go to that workspace's connection when it has one
+ * and to the deployment's otherwise; everything else runs on the deployment's
+ * connection. Stage 2 lets `chat` reach `USER`: a run of the built-in AI is
+ * asked for by a person, and when that person has a connection of their own
+ * for the model's provider, it pays. A person without one runs exactly as
+ * before. Stage 3 moves the other purposes, each as a deliberate change here.
  *
- * Moving from `WORKSPACE` to `SYSTEM` happens only when the workspace has no
- * connection for the provider at all, which is ADR-091's rule: a workspace
- * that brought a key is never paid for by the deployment instead.
+ * Moving to the next scope happens only when the previous one has no
+ * connection for the provider at all, which is ADR-091's rule: whoever brought
+ * a key is never paid for by somebody else instead, and a person's connection
+ * that exists and cannot serve (switched off, revoked) stops the run.
  */
 export const INFERENCE_POLICIES: Readonly<Record<InferencePurpose, readonly AiConnectionScope[]>> =
   {
-    chat: ['WORKSPACE', 'SYSTEM'],
+    chat: ['USER', 'WORKSPACE', 'SYSTEM'],
     image: ['WORKSPACE', 'SYSTEM'],
     title: ['WORKSPACE', 'SYSTEM'],
     icon: ['WORKSPACE', 'SYSTEM'],
@@ -144,6 +170,27 @@ export const INFERENCE_POLICIES: Readonly<Record<InferencePurpose, readonly AiCo
 export const WORKSPACE_CONNECTION_PURPOSES: readonly InferencePurpose[] = INFERENCE_PURPOSES.filter(
   (purpose) => INFERENCE_POLICIES[purpose].includes('WORKSPACE'),
 );
+
+/**
+ * The purposes a person's own connection is released for when it is created
+ * (issue #406, stage 2): every purpose whose policy reaches `USER`. Stage 3
+ * widens the policy and the release together.
+ */
+export const USER_CONNECTION_PURPOSES: readonly InferencePurpose[] = INFERENCE_PURPOSES.filter(
+  (purpose) => INFERENCE_POLICIES[purpose].includes('USER'),
+);
+
+/**
+ * The purposes a person orders their own connections for (issue #406, stage
+ * 2): which connection answers first and which step in when it refuses. The
+ * database holds the same list in a check constraint, so a new purpose is a
+ * migration, as for `INFERENCE_PURPOSES`.
+ */
+export const PERSONAL_ROUTE_PURPOSES = ['chat'] as const;
+export type PersonalRoutePurpose = (typeof PERSONAL_ROUTE_PURPOSES)[number];
+
+/** How many connections one order may name: a person's own, never a pool. */
+export const PERSONAL_ROUTE_MAX_CONNECTIONS = 10;
 
 /** A connection as the resolver sees it: metadata only, never the secret. */
 export interface InferenceConnectionCandidate {
@@ -426,3 +473,116 @@ export function aiConnectionSecretPurpose(input: {
 
 /** The purpose the keys stored before issue #406 were encrypted under. */
 export const LEGACY_WORKSPACE_KEY_PURPOSE = 'AI_OPENROUTER';
+
+/**
+ * The connection a person's order names for `provider`, or `null` when it
+ * names none (issue #406, stage 2).
+ *
+ * The order is a list of the person's own connection ids, first to last. The
+ * first one whose provider serves the model is the connection the person
+ * chose for it, and is handed to the resolver as an explicit
+ * `connectionId`, so two connections for one provider stop being ambiguous
+ * the moment the person ordered them. An id that is not among `candidates`
+ * (another person's, or gone) is skipped here and never resolved.
+ */
+export function routeConnectionFor(input: {
+  route: readonly string[];
+  candidates: readonly InferenceConnectionCandidate[];
+  provider: string;
+}): string | null {
+  for (const id of input.route) {
+    const candidate = input.candidates.find((entry) => entry.id === id);
+    if (candidate?.provider === input.provider) return candidate.id;
+  }
+  return null;
+}
+
+/** Why a connection the person ordered after the primary does not step in. */
+export type PersonalFallbackSkip =
+  'not_found' | 'connection_disabled' | 'connection_revoked' | 'purpose_not_allowed';
+
+export interface PersonalFallbackPlan<
+  TCandidate extends InferenceConnectionCandidate = InferenceConnectionCandidate,
+> {
+  /** The connections that may step in, in the person's order. */
+  fallbacks: TCandidate[];
+  /** The ones the order names that may not, and why. */
+  skipped: { connectionId: string; reason: PersonalFallbackSkip }[];
+}
+
+/**
+ * Which of a person's own connections may answer when the one that was chosen
+ * refuses before its answer began (issue #406, stage 2; Johanna's decision of
+ * 2026-12-16).
+ *
+ * Pure, and strict on purpose:
+ *
+ * - only a person's own primary has fallbacks: a workspace's or the
+ *   deployment's connection keeps the rules it had (ADR-083's opt-in
+ *   `ai.subscriptionFallback`), and a person's order never extends somebody
+ *   else's bill;
+ * - only the same person's `USER` connections step in, never a workspace's or
+ *   the deployment's, whatever the candidates contain;
+ * - only the connections the person ordered after the primary, in that
+ *   order; without an order nothing steps in and the run ends with a
+ *   diagnosis instead;
+ * - a connection that is switched off, revoked or not released for the
+ *   purpose is skipped and named, never used.
+ *
+ * The worker reads each fallback's secret only when it is needed, after
+ * resolving it again by its id.
+ */
+export function planPersonalFallbacks<TCandidate extends InferenceConnectionCandidate>(input: {
+  principal: InferencePrincipal;
+  purpose: InferencePurpose;
+  /** The connection the resolver chose for the run. */
+  primary: Pick<InferenceConnectionCandidate, 'id' | 'scope' | 'ownerUserId'>;
+  /** The person's order for the purpose, first to last. */
+  route: readonly string[];
+  candidates: readonly TCandidate[];
+}): PersonalFallbackPlan<TCandidate> {
+  const { principal, primary } = input;
+  const plan: PersonalFallbackPlan<TCandidate> = { fallbacks: [], skipped: [] };
+  if (
+    principal.kind !== 'user' ||
+    primary.scope !== 'USER' ||
+    primary.ownerUserId !== principal.userId
+  ) {
+    return plan;
+  }
+  const position = input.route.indexOf(primary.id);
+  if (position === -1) return plan;
+
+  const seen = new Set<string>([primary.id]);
+  for (const id of input.route.slice(position + 1)) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const candidate = input.candidates.find((entry) => entry.id === id);
+    const own =
+      candidate !== undefined &&
+      candidate.scope === 'USER' &&
+      candidate.ownerUserId === principal.userId &&
+      candidate.workspaceId === null;
+    if (!own) {
+      // Another person's connection, a workspace's, the deployment's or one
+      // that is gone: the same answer for all of them.
+      plan.skipped.push({ connectionId: id, reason: 'not_found' });
+      continue;
+    }
+    const refusal = unusableBecause(candidate, input.purpose);
+    if (refusal !== null) {
+      plan.skipped.push({
+        connectionId: id,
+        reason:
+          refusal === 'connection_disabled' ||
+          refusal === 'connection_revoked' ||
+          refusal === 'purpose_not_allowed'
+            ? refusal
+            : 'not_found',
+      });
+      continue;
+    }
+    plan.fallbacks.push(candidate);
+  }
+  return plan;
+}

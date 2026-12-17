@@ -1,9 +1,11 @@
 import {
+  type AiRunConnectionRefusedArgs,
   type AiRunDiagnosis,
   type AiRunIncompleteTurnArgs,
   type AiRunKeyRefusedArgs,
   type AiRunKeyUnreadableArgs,
   type AiRunNoEligibleProviderArgs,
+  type AiRunPersonalProviderFailedArgs,
   type AiRunTimeoutArgs,
   type AiRunToolLoopArgs,
   type AiRunToolTally,
@@ -52,6 +54,10 @@ export function renderAiRunDiagnosis(t: DiagnosisTranslator, diagnosis: AiRunDia
       return renderKeyRefused(t, diagnosis.args);
     case 'keyUnreadable':
       return renderKeyUnreadable(t, diagnosis.args);
+    case 'connectionRefused':
+      return renderConnectionRefused(t, diagnosis.args);
+    case 'personalProviderFailed':
+      return renderPersonalProviderFailed(t, diagnosis.args);
   }
 }
 
@@ -191,7 +197,7 @@ function renderNoEligibleProvider(
  */
 function renderKeyRefused(t: DiagnosisTranslator, args: AiRunKeyRefusedArgs): string {
   const values = { provider: args.provider, model: args.model };
-  const whose = args.ownKey ? 'OwnKey' : 'DeploymentKey';
+  const whose = args.personal === true ? 'PersonalKey' : args.ownKey ? 'OwnKey' : 'DeploymentKey';
   const headline = t(`keyRefused.${args.reason}${whose}`, values);
   const hint = t(`keyRefused.hint${whose}`, values);
   return [headline, hint].join('\n');
@@ -205,6 +211,41 @@ function renderKeyRefused(t: DiagnosisTranslator, args: AiRunKeyRefusedArgs): st
  */
 function renderKeyUnreadable(t: DiagnosisTranslator, args: AiRunKeyUnreadableArgs): string {
   return [t(`keyUnreadable.${args.reason}`), t(`keyUnreadable.hint.${args.reason}`)].join('\n');
+}
+
+/**
+ * Why no connection could pay for the run (issue #406, ADR-129): nothing was
+ * sent, and no other key stepped in. The line says which rule stopped it in
+ * the reader's words, the hint what the person can do about it.
+ */
+function renderConnectionRefused(t: DiagnosisTranslator, args: AiRunConnectionRefusedArgs): string {
+  const values = { provider: args.provider, model: args.model };
+  return [
+    t(`connectionRefused.${args.code}`, values),
+    t('connectionRefused.nobodyPaid'),
+    t(`connectionRefused.hint.${args.code}`, values),
+  ].join('\n');
+}
+
+/**
+ * Why the person's own connection gave no answer (issue #406): a limit or an
+ * outage, which of their ordered connections were asked, and that nothing
+ * beyond their own stepped in.
+ */
+function renderPersonalProviderFailed(
+  t: DiagnosisTranslator,
+  args: AiRunPersonalProviderFailedArgs,
+): string {
+  const values = { provider: args.provider, model: args.model };
+  const lines = [t(`personalProviderFailed.${args.reason}`, values)];
+  if (args.fallbacksTried > 0) {
+    lines.push(t('personalProviderFailed.fallbacksTried', { count: args.fallbacksTried }));
+  }
+  lines.push(t('personalProviderFailed.nobodyElse'));
+  lines.push(
+    args.ordered ? t('personalProviderFailed.hintOrdered') : t('personalProviderFailed.hintOrder'),
+  );
+  return lines.join('\n');
 }
 
 /** Whole seconds, or whole minutes once that is the honest unit. */

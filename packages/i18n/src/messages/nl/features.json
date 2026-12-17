@@ -1353,6 +1353,17 @@
     },
     "where": "Instellingen, AI-chat. Daarnaast onderaan in het modelmenu van de AI-chat en in het opdrachtpalet."
   },
+  "eigene-ki-verbindungen": {
+    "title": "Je eigen AI-sleutel voor de chat meenemen",
+    "summary": "Onder Instellingen → AI-providers maak je eigen verbindingen met OpenRouter, Synthetic of (tot januari 2027) Cline aan. Je chats met modellen van deze provider lopen dan via jouw sleutel en jouw tegoed, niet via die van de werkruimte of de installatie, en niemand anders kan jouw sleutel gebruiken.",
+    "details": {
+      "p1": "Een verbinding bestaat uit een provider, sleutel en een naam. „Testen” controleert de sleutel zonder kosten te maken: OpenRouter geeft aan wat er nog mag worden uitgegeven, Synthetic noemt het tegoed van je abonnement. De sleutel wordt versleuteld opgeslagen en daarna worden alleen de laatste vier tekens weergegeven. Je kunt een verbinding hernoemen, uitschakelen, de sleutel vervangen of de verbinding verwijderen.",
+      "p2": "Kies je in de chat een model waarvan je een eigen verbinding met de provider hebt, dan betaalt die de uitvoering; zonder eigen verbinding loopt alles zoals voorheen via de werkruimte of de installatie. Modellen die alleen via een eigen verbinding werken (Synthetic), verschijnen pas in het modelmenu zodra je er een hebt. Als je verbinding is uitgeschakeld of verwijderd terwijl er een verzoek wacht, wordt deze afgewezen en wordt uitgelegd waarom, in plaats van stilletjes via een andere sleutel te lopen.",
+      "p3": "De volgorde voor de chat bepaal je zelf: de eerste verbinding waarvan de provider het model ondersteunt, antwoordt. Weigert deze voordat het antwoord begint (tegoed opgebruikt, aanvraaglimiet, storing), dan vallen je volgende verbindingen op volgorde in, met het bijbehorende model van hun provider. Er springt nooit een sleutel van de werkruimte of de installatie in. Welke verbinding heeft geantwoord en waarom er is gewisseld, toont de uitvoeringsinspector.",
+      "p4": "Agenten zien je verbindingen zonder sleutels via exo_ai_connections, verwijderen met exo_ai_connection_delete en ordenen met exo_ai_connection_route_set. Aanmaken, sleutel vervangen, uitschakelen en testen verlopen via MCP met exo_ai_connection_create, exo_ai_connection_update en exo_ai_connection_test, maar nooit via de ingebouwde AI, zodat een sleutel niet in een chat belandt."
+    },
+    "where": "Instellingen, AI-providers. Ook in het opdrachtpalet („Eigen AI-verbinding aanmaken”)."
+  },
   "chat-ohne-seite": {
     "title": "De AI vragen stellen zonder een pagina te openen",
     "summary": "Op de startpagina van elke werkruimte staat boven „Verdergaan” een invoerveld. Wat je daar typt, start een nieuwe chat zonder paginacontext, en de chat krijgt het volledige scherm. Naast een pagina klap je met een knop naar keuze de pagina of de chat in.",

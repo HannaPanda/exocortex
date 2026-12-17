@@ -26,6 +26,10 @@
         "label": "AI-chat",
         "intro": "Hoe de AI-chat zich voor jou gedraagt. Deze keuze geldt voor je account, dus op elk apparaat waarop je bent ingelogd."
       },
+      "aiProviders": {
+        "label": "AI-providers",
+        "intro": "Je eigen AI-sleutels voor OpenRouter, Synthetic of Cline. Je chats met modellen van deze providers lopen dan via jouw sleutel en jouw tegoed, en niemand anders kan die gebruiken."
+      },
       "notifications": {
         "label": "Meldingen",
         "intro": "Wanneer eXocortex uit zichzelf contact met je opneemt, en via welke weg. Voor je apparaten beslis je per apparaat, voor e-mail voor het hele account."

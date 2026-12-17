@@ -51,12 +51,15 @@
     "hintUnknown": "Geralmente, a lista de provedores armazenada para o modelo está desatualizada e será recarregada em breve. Tentar novamente em alguns minutos ou escolher outro modelo pode resolver isso."
   },
   "keyRefused": {
-    "invalidOwnKey": "{provider, select, openrouter {O OpenRouter} cline {A Cline} other {{provider}}} recusou a chave configurada por este espaço de trabalho: ela é desconhecida, foi revogada ou está desativada. Por isso, a solicitação para {model} não foi respondida.",
-    "invalidDeploymentKey": "{provider, select, openrouter {O OpenRouter} cline {A Cline} other {{provider}}} recusou a chave da instalação: ela é desconhecida, foi revogada ou está desativada. Por isso, a solicitação para {model} não foi respondida.",
-    "creditsOwnKey": "Na conta {provider, select, openrouter {do OpenRouter} cline {da Cline} other {de {provider}}} vinculada à chave deste espaço de trabalho, o saldo não é suficiente para esta solicitação para {model}, ou um limite de gastos foi atingido na chave.",
-    "creditsDeploymentKey": "Na conta {provider, select, openrouter {do OpenRouter} cline {da Cline} other {de {provider}}} da instalação, o saldo não é suficiente para esta solicitação para {model}, ou um limite de gastos foi atingido na chave.",
-    "hintOwnKey": "Nenhuma outra chave foi usada como alternativa, nem mesmo a da instalação: esta execução não gerou custos para mais ninguém. Quem cadastrou a chave pode verificá-la {provider, select, openrouter {no OpenRouter} cline {na Cline} other {em {provider}}} ou substituí-la nas configurações do espaço de trabalho em „IA“.",
-    "hintDeploymentKey": "Apenas quem gerencia a instalação pode resolver isso. Até lá, você pode usar um modelo disponibilizado por outro provedor."
+    "invalidOwnKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} recusou a chave configurada por este espaço de trabalho: ela é desconhecida, foi revogada ou está desativada. Por isso, a solicitação para {model} não foi respondida.",
+    "invalidDeploymentKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} recusou a chave da instalação: ela é desconhecida, foi revogada ou está desativada. Por isso, a solicitação para {model} não foi respondida.",
+    "creditsOwnKey": "Na conta {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} associada à chave deste espaço de trabalho, o saldo não é suficiente para esta solicitação para {model}, ou um limite de gastos foi atingido na chave.",
+    "creditsDeploymentKey": "Na conta {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} da instalação, o saldo não é suficiente para esta solicitação para {model}, ou um limite de gastos foi atingido na chave.",
+    "hintOwnKey": "Nenhuma outra chave foi usada como alternativa, nem mesmo a da instalação: esta execução não gerou custos para mais ninguém. Quem cadastrou a chave pode verificá-la no {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ou substituí-la nas configurações do espaço de trabalho em „IA“.",
+    "hintDeploymentKey": "Apenas quem gerencia a instalação pode resolver isso. Até lá, você pode usar um modelo disponibilizado por outro provedor.",
+    "invalidPersonalKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} recusou a chave da sua conexão pessoal: ela é desconhecida, foi revogada ou está desativada. Por isso, a solicitação para {model} não foi respondida.",
+    "creditsPersonalKey": "Na conta {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} associada à sua conexão pessoal, o saldo não é suficiente para esta solicitação para {model}, ou um limite de gastos foi atingido na chave.",
+    "hintPersonalKey": "Nenhuma outra chave foi usada como alternativa, nem a do espaço de trabalho nem a da instalação: esta execução não gerou custos para mais ninguém. Verifique a chave no {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ou substitua-a nas suas configurações em „Provedores de IA“."
   },
   "keyUnreadable": {
     "undecryptable": "Este espaço de trabalho configurou uma chave de IA própria, mas a instalação não consegue mais descriptografá-la. Por isso, nada foi solicitado e nenhuma outra chave foi usada como alternativa: esta execução não custou nada a ninguém.",
@@ -65,5 +68,36 @@
       "undecryptable": "Quem gerencia a chave pode inseri-la novamente nas configurações do espaço de trabalho, em „IA“. Se ela for removida de lá, as solicitações voltarão a usar a chave da instalação.",
       "noEncryptionKey": "Apenas quem opera a instalação pode resolver isso (a configuração CREDENTIAL_ENCRYPTION_KEY). Depois disso, a chave do espaço de trabalho precisará ser inserida novamente."
     }
+  },
+  "connectionRefused": {
+    "no_connection": "Não há nenhuma conexão disponível para {model} pela qual esta solicitação possa ser enviada: nem uma pessoal para {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}, nem uma do espaço de trabalho ou da instalação.",
+    "connection_not_found": "A conexão pessoal para a qual esta solicitação foi direcionada não existe mais. Ela foi excluída após o envio da solicitação.",
+    "connection_disabled": "Sua conexão pessoal com {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} está desativada. Por isso, a solicitação para {model} não foi enviada.",
+    "connection_revoked": "Sua conexão pessoal com {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} foi revogada. Por isso, a solicitação para {model} não foi enviada.",
+    "purpose_not_allowed": "A conexão com {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} não está liberada para o chat. Por isso, a solicitação para {model} não foi enviada.",
+    "connection_ambiguous": "Você tem várias conexões pessoais com {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} e nenhuma foi selecionada para o chat. Em vez de escolher uma aleatoriamente, a solicitação para {model} não foi enviada.",
+    "principal_required": "{model} funciona apenas por meio de uma conexão pessoal, e esta solicitação não está associada a nenhuma pessoa.",
+    "workspace_required": "Esta solicitação não pertence a nenhum espaço de trabalho, e a conexão necessária seria a de um espaço de trabalho.",
+    "scope_not_allowed": "A conexão selecionada para {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} não pode ser usada para o chat.",
+    "nobodyPaid": "Nada foi solicitado e nenhuma outra chave foi usada como alternativa: esta execução não gerou custos para ninguém.",
+    "hint": {
+      "no_connection": "Crie uma conexão pessoal com {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nas suas configurações em „Provedores de IA“ ou escolha outro modelo.",
+      "connection_not_found": "Envie a mensagem novamente: será aplicada a configuração que estiver agora em „Provedores de IA“ nas suas configurações.",
+      "connection_disabled": "Reative a conexão nas suas configurações em „Provedores de IA“ ou exclua-a: sem uma conexão pessoal, o chat voltará a usar o espaço de trabalho ou a instalação.",
+      "connection_revoked": "Exclua a conexão nas suas configurações em „Provedores de IA“ ou crie uma nova.",
+      "purpose_not_allowed": "Quem gerencia a conexão pode liberá-la para o chat. Até lá, tente usar outro modelo.",
+      "connection_ambiguous": "Defina uma ordem de prioridade para o chat nas suas configurações em „Provedores de IA“: a primeira conexão com {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} da lista responderá à solicitação.",
+      "principal_required": "Escolha um modelo que funcione por meio do espaço de trabalho ou da instalação.",
+      "workspace_required": "Apenas quem administra a instalação pode resolver isso.",
+      "scope_not_allowed": "Escolha outra conexão para o chat nas suas configurações em „Provedores de IA“."
+    }
+  },
+  "personalProviderFailed": {
+    "rate_limit": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} rejeitou a solicitação para {model} pela sua conexão pessoal antes que uma resposta começasse: a cota ou o limite de requisições foi atingido no momento.",
+    "outage": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} não respondeu à solicitação para {model} pela sua conexão pessoal: o provedor estava inacessível ou retornou um erro antes de iniciar a resposta.",
+    "fallbacksTried": "{count, plural, one {A conexão seguinte da sua lista foi consultada e também recusou.} many {# outras conexões da sua lista foram consultadas e também recusaram.} other {# outras conexões da sua lista foram consultadas e também recusaram.}}",
+    "nobodyElse": "Apenas as opções que você mesmo definiu foram acionadas: nenhuma chave do espaço de trabalho nem da instalação foi usada.",
+    "hintOrder": "Você pode definir uma ordem de prioridade nas suas configurações em „Provedores de IA“: se uma conexão recusar antes de responder, a sua próxima conexão pessoal será acionada. Caso contrário, tente novamente mais tarde ou escolha outro modelo.",
+    "hintOrdered": "Tentar novamente mais tarde ou escolher outro modelo pode resolver o problema. Você pode alterar a ordem de prioridade nas suas configurações em „Provedores de IA“."
   }
 }

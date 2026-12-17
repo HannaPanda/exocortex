@@ -4,6 +4,7 @@ export * from './agent-profiles';
 export * from './agent-sessions';
 export * from './ai';
 export * from './ai-autonomy';
+export * from './ai-connections';
 export * from './ai-conversations';
 export * from './ai-diagnosis';
 export * from './ai-models';

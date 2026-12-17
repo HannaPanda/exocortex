@@ -162,7 +162,14 @@
     "resumedFrom": "Riprende da un ciclo precedente",
     "resumedAs": "Proseguito con la risposta in un nuovo ciclo",
     "finished": "Terminato",
-    "finishedError": "Errore {code}"
+    "finishedError": "Errore {code}",
+    "connectionChosen": "Connessione: {name} ({scope, select, USER {personale} WORKSPACE {dell’area di lavoro} other {dell’installazione}})",
+    "connectionFallback": "Subentrata: {name} ({scope, select, USER {personale} WORKSPACE {dell’area di lavoro} other {dell’installazione}})",
+    "connectionReason": "{reason, select, explicit {impostata da te} fallback {dalla tua sequenza} other {in base alla regola per la chat}}",
+    "connectionFallbacks": "{count, plural, one {# connessione alternativa disponibile} many {# connessioni alternative disponibili} other {# connessioni alternative disponibili}}",
+    "connectionSkipped": "{count, plural, one {# non utilizzabile dalla sequenza} many {# non utilizzabili dalla sequenza} other {# non utilizzabili dalla sequenza}}",
+    "connectionRefusedBy": "{provider} ha rifiutato ({status, select, none {nessuna risposta} other {stato {status}}})",
+    "connectionModel": "Modello {model}"
   },
   "status": {
     "pending": "In attesa",

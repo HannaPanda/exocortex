@@ -205,6 +205,25 @@ function renderToolRouting(entry: AiRunToolRoutingEntry): string {
   );
 }
 
+type AiRunConnectionEntry = Extract<AiRunTimelineEntry, { kind: 'connection' }>;
+
+const CONNECTION_SCOPE: Record<AiRunConnectionEntry['scope'], string> = {
+  USER: 'eigene',
+  WORKSPACE: 'Arbeitsbereich',
+  SYSTEM: 'Installation',
+};
+
+/** Which connection paid (issue #406); its name only for its owner. */
+function renderConnection(entry: AiRunConnectionEntry): string {
+  const name = `${entry.label ?? entry.provider} (${CONNECTION_SCOPE[entry.scope]})`;
+  if (entry.step === 'fallback') {
+    const model = entry.model === null ? '' : `, Modell ${entry.model}`;
+    return `eingesprungen: ${name}, nachdem ${entry.fromProvider ?? '?'} mit ${entry.status ?? 'keiner Antwort'} abgelehnt hat${model}`;
+  }
+  const fallbacks = entry.fallbacks === 0 ? '' : `, ${entry.fallbacks} können einspringen`;
+  return `Verbindung: ${name}, ${entry.reason}${fallbacks}`;
+}
+
 /** One line per step, relative to the run's creation. */
 function renderEntry(entry: AiRunTimelineEntry, origin: number): string {
   const offset = `+${((Date.parse(entry.at) - origin) / 1000).toFixed(1)} s`;
@@ -226,6 +245,8 @@ function renderEntry(entry: AiRunTimelineEntry, origin: number): string {
       return `${offset} am Ausgabelimit abgeschnitten, Versuch ${String(entry.attempt)}`;
     case 'tool_routing':
       return `${offset} ${renderToolRouting(entry)}${took}`;
+    case 'connection':
+      return `${offset} ${renderConnection(entry)}`;
     case 'attention_raised':
       return `${offset} Rückfrage gestellt: ${entry.title}${entry.blocking ? ' (blockierend)' : ''}`;
     case 'attention_settled':

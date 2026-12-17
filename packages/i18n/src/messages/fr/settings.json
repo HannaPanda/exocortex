@@ -26,6 +26,10 @@
         "label": "Chat IA",
         "intro": "Le comportement du chat IA pour toi. Ce choix s’applique à ton compte, donc sur tous les appareils où tu es connecté."
       },
+      "aiProviders": {
+        "label": "Fournisseurs d’IA",
+        "intro": "Tes propres clés d’IA pour OpenRouter, Synthetic ou Cline. Tes échanges avec les modèles de ces fournisseurs passeront alors par ta clé et ton quota, et personne d’autre ne pourra l’utiliser."
+      },
       "notifications": {
         "label": "Notifications",
         "intro": "Quand eXocortex te contacte de lui-même et par quel moyen. Pour tes appareils, tu décides appareil par appareil ; pour les e-mails, cela s’applique à l’ensemble du compte."

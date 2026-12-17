@@ -1,5 +1,213 @@
 {
   "en": {
+    "account.aiProviders.add": {
+      "source": "d34c0efb6e98448a",
+      "output": "9fd728c66c9a256b"
+    },
+    "account.aiProviders.addIntro": {
+      "source": "57ad9e13269a1847",
+      "output": "85e2cae6bd250b69"
+    },
+    "account.aiProviders.addTitle": {
+      "source": "92fef115dab20c6b",
+      "output": "685f88ae3db24ee1"
+    },
+    "account.aiProviders.added": {
+      "source": "aa9ea118c38e5541",
+      "output": "700066bd3888088e"
+    },
+    "account.aiProviders.delete": {
+      "source": "6c2d352161df5809",
+      "output": "e2d0a54968ead24e"
+    },
+    "account.aiProviders.deleteDescription": {
+      "source": "f5c8595041fef254",
+      "output": "504f1a03619d96df"
+    },
+    "account.aiProviders.deleteTitle": {
+      "source": "eaa35fba2cc9ecba",
+      "output": "8e13216a05b75255"
+    },
+    "account.aiProviders.disable": {
+      "source": "5f11c8bc8d89e025",
+      "output": "b7e3e4aa4257b9a1"
+    },
+    "account.aiProviders.edit": {
+      "source": "84e45ee7341134db",
+      "output": "464c4ffd019e1e96"
+    },
+    "account.aiProviders.emptyDescription": {
+      "source": "c32d3d22822a7ca4",
+      "output": "0f9523f64bb94560"
+    },
+    "account.aiProviders.emptyTitle": {
+      "source": "00fea7635de09072",
+      "output": "c3247ccc9f9a8d4e"
+    },
+    "account.aiProviders.enable": {
+      "source": "a64f4d09eac150cd",
+      "output": "5342e09f2729fbc6"
+    },
+    "account.aiProviders.endsWith": {
+      "source": "6915d2ba8f7f4ce5",
+      "output": "94a0419a027a7f63"
+    },
+    "account.aiProviders.footnote": {
+      "source": "b6c9d9a45b9650a5",
+      "output": "d7ae68abf1999e67"
+    },
+    "account.aiProviders.hintUnknown": {
+      "source": "f91a7bb065973d91",
+      "output": "a45a97cbb78083f2"
+    },
+    "account.aiProviders.keyLabel": {
+      "source": "1fbd7a00cacba0b8",
+      "output": "99a52df3ff3d4994"
+    },
+    "account.aiProviders.labelLabel": {
+      "source": "dcd1d5223f73b3a9",
+      "output": "dcd1d5223f73b3a9"
+    },
+    "account.aiProviders.lastUsed": {
+      "source": "8afe170731f5f014",
+      "output": "e374a631ac8f75d8"
+    },
+    "account.aiProviders.loading": {
+      "source": "a941ea3a718cb15b",
+      "output": "72fab2d66b1ca856"
+    },
+    "account.aiProviders.moveDown": {
+      "source": "04378aad8c3b081f",
+      "output": "0fdb50da6a79bf55"
+    },
+    "account.aiProviders.moveUp": {
+      "source": "f967fd133ecdd563",
+      "output": "4000b216d244c46c"
+    },
+    "account.aiProviders.neverUsed": {
+      "source": "8bf8855e90592900",
+      "output": "dd57c2813b0bcaeb"
+    },
+    "account.aiProviders.orderAdd": {
+      "source": "3d39218d7286f654",
+      "output": "a9f80b45ff027215"
+    },
+    "account.aiProviders.orderAddPlaceholder": {
+      "source": "a3ce9f7badadb3a2",
+      "output": "1cec5699e7692b9c"
+    },
+    "account.aiProviders.orderEmpty": {
+      "source": "e28d9c0c57d80c36",
+      "output": "400b891146bcad02"
+    },
+    "account.aiProviders.orderIntro": {
+      "source": "e74f5b1011417a61",
+      "output": "63367aa693844ca9"
+    },
+    "account.aiProviders.orderTitle": {
+      "source": "394366cd95e2d034",
+      "output": "45ad7c0560d4e7d7"
+    },
+    "account.aiProviders.problems.invalid_key": {
+      "source": "069693dac160b6dd",
+      "output": "efac4bd6d2f9fbb4"
+    },
+    "account.aiProviders.problems.no_credits": {
+      "source": "e135e630dc131e42",
+      "output": "2d00ccef6e6763e0"
+    },
+    "account.aiProviders.problems.not_testable": {
+      "source": "4a21bd417c297a40",
+      "output": "6648b000895d8065"
+    },
+    "account.aiProviders.problems.rate_limited": {
+      "source": "f15597acafb8c3b7",
+      "output": "68ac919f1da5f8e9"
+    },
+    "account.aiProviders.problems.unreachable": {
+      "source": "dfdc9dc3c8f2cc6b",
+      "output": "57716d1896af859b"
+    },
+    "account.aiProviders.providerHints.cline": {
+      "source": "b8a49ca246288c0d",
+      "output": "d59639d03b3c384c"
+    },
+    "account.aiProviders.providerHints.openrouter": {
+      "source": "0f74f619bef995d9",
+      "output": "2e526e59d2759531"
+    },
+    "account.aiProviders.providerHints.synthetic": {
+      "source": "3adc6f83a9183a70",
+      "output": "4ba02b4521402c25"
+    },
+    "account.aiProviders.providerLabel": {
+      "source": "9080a78b3e99c70f",
+      "output": "472590ae974d4c1f"
+    },
+    "account.aiProviders.quota.limit": {
+      "source": "48f76ada6ac0983c",
+      "output": "42a07cd005df0ca2"
+    },
+    "account.aiProviders.quota.remaining": {
+      "source": "79ea3e4128a24584",
+      "output": "aa48356c98e3e16b"
+    },
+    "account.aiProviders.quota.requests": {
+      "source": "5dfb5bcd667e7830",
+      "output": "ec72420df5dfbdce"
+    },
+    "account.aiProviders.quota.usd": {
+      "source": "a26cdf3a6e709124",
+      "output": "a26cdf3a6e709124"
+    },
+    "account.aiProviders.quota.used": {
+      "source": "906ff79531b356ef",
+      "output": "bb86f67f7170baf6"
+    },
+    "account.aiProviders.removeFromOrder": {
+      "source": "4c3e8ff43a419570",
+      "output": "627450e6a223529c"
+    },
+    "account.aiProviders.replaceKeyLabel": {
+      "source": "db5aa6c7d4641b47",
+      "output": "eda5496b306f05bc"
+    },
+    "account.aiProviders.replaceKeyPlaceholder": {
+      "source": "7cd3a3404752103a",
+      "output": "a2d7249016b5f87c"
+    },
+    "account.aiProviders.save": {
+      "source": "f6b2ff39f540eb81",
+      "output": "1509f561f2416598"
+    },
+    "account.aiProviders.status.ACTIVE": {
+      "source": "8163454f378f0814",
+      "output": "92340695899bd2d8"
+    },
+    "account.aiProviders.status.DISABLED": {
+      "source": "55ee9b8e5814dfb1",
+      "output": "75081b593d15cf6e"
+    },
+    "account.aiProviders.status.REVOKED": {
+      "source": "d1a9bdb8adc5263a",
+      "output": "f6f738d043929f59"
+    },
+    "account.aiProviders.test": {
+      "source": "1a63a30def6226a1",
+      "output": "532eaabd9574880d"
+    },
+    "account.aiProviders.testOk": {
+      "source": "4993ca0f6de05b74",
+      "output": "0d22cc61c6d217dd"
+    },
+    "account.aiProviders.title": {
+      "source": "7f6a5079ad596334",
+      "output": "ea11b7bc5fdca978"
+    },
+    "account.aiProviders.unavailable": {
+      "source": "4545bc26c5fd8482",
+      "output": "4b02329b77ab56a6"
+    },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
       "output": "4d59825ecfb188cf"
@@ -1535,6 +1743,10 @@
     "admin.modelProviders.openrouter": {
       "source": "eb70c3bc14fa7ae1",
       "output": "eb70c3bc14fa7ae1"
+    },
+    "admin.modelProviders.synthetic": {
+      "source": "0fdc3ee175ef7383",
+      "output": "44ce97ebd075c8a0"
     },
     "admin.models.actionsFor": {
       "source": "f03a177cc1774f2e",
@@ -8268,6 +8480,82 @@
       "source": "4ed4ed7757b5e0d4",
       "output": "69c404591e99d86f"
     },
+    "diagnostics.connectionRefused.connection_ambiguous": {
+      "source": "305289c902f2502e",
+      "output": "aeab0f0101e1adfb"
+    },
+    "diagnostics.connectionRefused.connection_disabled": {
+      "source": "20ddd075dc443ac7",
+      "output": "4b8715c0e80b488d"
+    },
+    "diagnostics.connectionRefused.connection_not_found": {
+      "source": "6a75b7ea0e420966",
+      "output": "ce44b247b44c9c82"
+    },
+    "diagnostics.connectionRefused.connection_revoked": {
+      "source": "c968dd9ba4f35757",
+      "output": "eba342afd10c86eb"
+    },
+    "diagnostics.connectionRefused.hint.connection_ambiguous": {
+      "source": "1496fdfda6f13356",
+      "output": "c97bd4feeeb47319"
+    },
+    "diagnostics.connectionRefused.hint.connection_disabled": {
+      "source": "453c2160841be781",
+      "output": "6ed332881985a1fc"
+    },
+    "diagnostics.connectionRefused.hint.connection_not_found": {
+      "source": "b905a36c7becea03",
+      "output": "c832274446ad76fa"
+    },
+    "diagnostics.connectionRefused.hint.connection_revoked": {
+      "source": "7f3dd83455706364",
+      "output": "122effdb68b3cbec"
+    },
+    "diagnostics.connectionRefused.hint.no_connection": {
+      "source": "2535ac7249de0a3c",
+      "output": "f02423096087ea88"
+    },
+    "diagnostics.connectionRefused.hint.principal_required": {
+      "source": "5e51b85a37309f13",
+      "output": "2b10eb796d2b6dd5"
+    },
+    "diagnostics.connectionRefused.hint.purpose_not_allowed": {
+      "source": "c33e495898ed1e04",
+      "output": "246deb99e55b59c7"
+    },
+    "diagnostics.connectionRefused.hint.scope_not_allowed": {
+      "source": "692cb968e24190e8",
+      "output": "7c09d9e178127986"
+    },
+    "diagnostics.connectionRefused.hint.workspace_required": {
+      "source": "326d9cfa92e2f049",
+      "output": "f71923849031bdf7"
+    },
+    "diagnostics.connectionRefused.no_connection": {
+      "source": "c34170bab732c07f",
+      "output": "a57dfa9205a3449d"
+    },
+    "diagnostics.connectionRefused.nobodyPaid": {
+      "source": "095063ab0182c959",
+      "output": "79cf232871993bb5"
+    },
+    "diagnostics.connectionRefused.principal_required": {
+      "source": "5ba19f1d6a5aafe1",
+      "output": "fc299a3a5151c0f4"
+    },
+    "diagnostics.connectionRefused.purpose_not_allowed": {
+      "source": "de96090e27164c5b",
+      "output": "e6e47e9ee704c63f"
+    },
+    "diagnostics.connectionRefused.scope_not_allowed": {
+      "source": "8c83d1f28b2807ac",
+      "output": "5060bf26f2c5b012"
+    },
+    "diagnostics.connectionRefused.workspace_required": {
+      "source": "cea29883fc760908",
+      "output": "868c476867b976d4"
+    },
     "diagnostics.incompleteTurn.attempts": {
       "source": "7075590937ef17d7",
       "output": "528d68ab0918be06"
@@ -8297,28 +8585,40 @@
       "output": "dd71e710541bb865"
     },
     "diagnostics.keyRefused.creditsDeploymentKey": {
-      "source": "bd3e0f39e35a3b83",
-      "output": "0f64ccf9619f4644"
+      "source": "b7972a6e77b8cae6",
+      "output": "25aee37f34f45cd3"
     },
     "diagnostics.keyRefused.creditsOwnKey": {
-      "source": "4e0cff5399a77abf",
-      "output": "745391ffbfdc2fa2"
+      "source": "d6d0b1e7e558602c",
+      "output": "5e483f7478a6bd10"
+    },
+    "diagnostics.keyRefused.creditsPersonalKey": {
+      "source": "e4bd8b7cd6de0a39",
+      "output": "0b61a7287ba9d25f"
     },
     "diagnostics.keyRefused.hintDeploymentKey": {
       "source": "06c36eb832cb328f",
       "output": "9d536a9aaecc3674"
     },
     "diagnostics.keyRefused.hintOwnKey": {
-      "source": "f7d6bce26559b19e",
-      "output": "e85b365ad924e2c9"
+      "source": "4061a00625f89445",
+      "output": "3b0a033979a58265"
+    },
+    "diagnostics.keyRefused.hintPersonalKey": {
+      "source": "e509f0fbf718c080",
+      "output": "e21c40f2e09a8c08"
     },
     "diagnostics.keyRefused.invalidDeploymentKey": {
-      "source": "a2a9d8105caaad35",
-      "output": "31fca5a54a78e5e2"
+      "source": "f5e9abbbf62053c4",
+      "output": "b6192c07d1b4b750"
     },
     "diagnostics.keyRefused.invalidOwnKey": {
-      "source": "cf73315e8d0eb009",
-      "output": "9b997e66f001d5b3"
+      "source": "4e014cee21a0d394",
+      "output": "b4473d1566ce0a71"
+    },
+    "diagnostics.keyRefused.invalidPersonalKey": {
+      "source": "b1129aaed5419a1f",
+      "output": "2953c2e201df59a4"
     },
     "diagnostics.keyUnreadable.hint.noEncryptionKey": {
       "source": "7a2d1fd09ef6825b",
@@ -8363,6 +8663,30 @@
     "diagnostics.noEligibleProvider.unknown": {
       "source": "10b9ca1c6a47de87",
       "output": "7b2056d6bd592c87"
+    },
+    "diagnostics.personalProviderFailed.fallbacksTried": {
+      "source": "8d5a636872f79322",
+      "output": "a25375be2ecbf4e0"
+    },
+    "diagnostics.personalProviderFailed.hintOrder": {
+      "source": "e2d487686550dbfb",
+      "output": "57bd9a36515c8bd3"
+    },
+    "diagnostics.personalProviderFailed.hintOrdered": {
+      "source": "a0a9a5b51b6af95d",
+      "output": "062323ba4b88958c"
+    },
+    "diagnostics.personalProviderFailed.nobodyElse": {
+      "source": "9e16ece512c88c93",
+      "output": "969942e13490fe50"
+    },
+    "diagnostics.personalProviderFailed.outage": {
+      "source": "c9a3459190bab902",
+      "output": "26b6d105d873028f"
+    },
+    "diagnostics.personalProviderFailed.rate_limit": {
+      "source": "1652f8954a2c4236",
+      "output": "f45d6d722362bd1d"
     },
     "diagnostics.runTimeout.effort.high": {
       "source": "fc240afbc771dd72",
@@ -13120,6 +13444,14 @@
       "source": "6f4ccccd531fbcba",
       "output": "c54dac382f348ad1"
     },
+    "errors.codes.ai_connection_route_invalid": {
+      "source": "b1f4d4dbf0e1d41c",
+      "output": "d002f0819f5fcb72"
+    },
+    "errors.codes.ai_connection_secret_from_run": {
+      "source": "59f463cb1ec00c79",
+      "output": "d995bfc62ae679dc"
+    },
     "errors.codes.ai_conversation_compacting": {
       "source": "8826115c8d5dbccf",
       "output": "469f6c71044d3aae"
@@ -16715,6 +17047,34 @@
     "features.echtzeit.where": {
       "source": "39defaaa66573477",
       "output": "072fe54a411067f5"
+    },
+    "features.eigene-ki-verbindungen.details.p1": {
+      "source": "90fa614eb69c2307",
+      "output": "aec26faf41052e8c"
+    },
+    "features.eigene-ki-verbindungen.details.p2": {
+      "source": "9443e2a874f99254",
+      "output": "9ae1b11314c8d887"
+    },
+    "features.eigene-ki-verbindungen.details.p3": {
+      "source": "846387ccf7f69ec2",
+      "output": "c024178ccb4514ef"
+    },
+    "features.eigene-ki-verbindungen.details.p4": {
+      "source": "75d0543ce0923116",
+      "output": "a79384868ff6cbee"
+    },
+    "features.eigene-ki-verbindungen.summary": {
+      "source": "bc56f9a9645a9464",
+      "output": "4da1256282eebe71"
+    },
+    "features.eigene-ki-verbindungen.title": {
+      "source": "31c23af7d6a2dab5",
+      "output": "d369b3186e9ac77f"
+    },
+    "features.eigene-ki-verbindungen.where": {
+      "source": "b5aa1953187d61fa",
+      "output": "19de6caa09004aae"
     },
     "features.eigene-schluessel.details.p1": {
       "source": "2efc5c33118c202c",
@@ -22724,6 +23084,34 @@
       "source": "122b14e7a03566dd",
       "output": "eb041dd97c8154c2"
     },
+    "runInspector.timeline.connectionChosen": {
+      "source": "d3def84ac6b2b248",
+      "output": "7c04e4d5ce97cd24"
+    },
+    "runInspector.timeline.connectionFallback": {
+      "source": "8752f46450569b09",
+      "output": "554a184fea13e78c"
+    },
+    "runInspector.timeline.connectionFallbacks": {
+      "source": "4679c6cc79f23af1",
+      "output": "007deebb0984e1d5"
+    },
+    "runInspector.timeline.connectionModel": {
+      "source": "2412e377b5e07dfe",
+      "output": "f2326849f6a3aba1"
+    },
+    "runInspector.timeline.connectionReason": {
+      "source": "a9afbef9069aed09",
+      "output": "100a0c205e6160d0"
+    },
+    "runInspector.timeline.connectionRefusedBy": {
+      "source": "cd9c35fd1604d9e9",
+      "output": "1aa7a6e80ad05681"
+    },
+    "runInspector.timeline.connectionSkipped": {
+      "source": "0e6eaf1a1871bbaf",
+      "output": "66e2c1db9e401f23"
+    },
     "runInspector.timeline.context": {
       "source": "ebad33e855c8f771",
       "output": "4ad1d4a5f6cc5a60"
@@ -23883,6 +24271,14 @@
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
       "output": "11fb682be0a0233d"
+    },
+    "settings.dialog.sections.aiProviders.intro": {
+      "source": "d69365aa66e3c883",
+      "output": "134334e0d6d276e4"
+    },
+    "settings.dialog.sections.aiProviders.label": {
+      "source": "4841e547fcd48441",
+      "output": "2c4aed90f68a9826"
     },
     "settings.dialog.sections.appearance.intro": {
       "source": "0300e115de7bc50d",
@@ -28900,6 +29296,14 @@
       "source": "8bcea40eef8b74d2",
       "output": "592fa572a4edc20d"
     },
+    "shell.paletteCommands.settingsSections.aiProviders.keywords": {
+      "source": "63e62667f63fb322",
+      "output": "affbc3f8d062b439"
+    },
+    "shell.paletteCommands.settingsSections.aiProviders.label": {
+      "source": "f15a4f674d28b8c8",
+      "output": "94c3807661e3f887"
+    },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
       "source": "2446fc129821c48f",
       "output": "9a2503215fb5f378"
@@ -32454,6 +32858,214 @@
     }
   },
   "es": {
+    "account.aiProviders.add": {
+      "source": "d34c0efb6e98448a",
+      "output": "3fe5ff266fc3ceac"
+    },
+    "account.aiProviders.addIntro": {
+      "source": "57ad9e13269a1847",
+      "output": "e0f36af84853947f"
+    },
+    "account.aiProviders.addTitle": {
+      "source": "92fef115dab20c6b",
+      "output": "c4bf4f56d5592e08"
+    },
+    "account.aiProviders.added": {
+      "source": "aa9ea118c38e5541",
+      "output": "b8fc477958a1460b"
+    },
+    "account.aiProviders.delete": {
+      "source": "6c2d352161df5809",
+      "output": "c9894cf002f90bd0"
+    },
+    "account.aiProviders.deleteDescription": {
+      "source": "f5c8595041fef254",
+      "output": "7eca1db6f7712d52"
+    },
+    "account.aiProviders.deleteTitle": {
+      "source": "eaa35fba2cc9ecba",
+      "output": "1a1dfbb59ea75eb7"
+    },
+    "account.aiProviders.disable": {
+      "source": "5f11c8bc8d89e025",
+      "output": "7ef1cd2d3486b23d"
+    },
+    "account.aiProviders.edit": {
+      "source": "84e45ee7341134db",
+      "output": "2eba946b2e1ee4b6"
+    },
+    "account.aiProviders.emptyDescription": {
+      "source": "c32d3d22822a7ca4",
+      "output": "ede5c2cbb5384b75"
+    },
+    "account.aiProviders.emptyTitle": {
+      "source": "00fea7635de09072",
+      "output": "c228c0ce002c33bd"
+    },
+    "account.aiProviders.enable": {
+      "source": "a64f4d09eac150cd",
+      "output": "8e38c2571d87f6ee"
+    },
+    "account.aiProviders.endsWith": {
+      "source": "6915d2ba8f7f4ce5",
+      "output": "2d2729c06ee226ce"
+    },
+    "account.aiProviders.footnote": {
+      "source": "b6c9d9a45b9650a5",
+      "output": "6579a2a81c679cde"
+    },
+    "account.aiProviders.hintUnknown": {
+      "source": "f91a7bb065973d91",
+      "output": "0ce95f0ab0db3aca"
+    },
+    "account.aiProviders.keyLabel": {
+      "source": "1fbd7a00cacba0b8",
+      "output": "e0da0a07e0419695"
+    },
+    "account.aiProviders.labelLabel": {
+      "source": "dcd1d5223f73b3a9",
+      "output": "562bb15757a8b593"
+    },
+    "account.aiProviders.lastUsed": {
+      "source": "8afe170731f5f014",
+      "output": "ea6d0efb19d2f65d"
+    },
+    "account.aiProviders.loading": {
+      "source": "a941ea3a718cb15b",
+      "output": "18736cd5bf059365"
+    },
+    "account.aiProviders.moveDown": {
+      "source": "04378aad8c3b081f",
+      "output": "a6072f6af7c431fe"
+    },
+    "account.aiProviders.moveUp": {
+      "source": "f967fd133ecdd563",
+      "output": "9d57fd3c65243d71"
+    },
+    "account.aiProviders.neverUsed": {
+      "source": "8bf8855e90592900",
+      "output": "9da2df648df2913d"
+    },
+    "account.aiProviders.orderAdd": {
+      "source": "3d39218d7286f654",
+      "output": "5a47b8193b61d00c"
+    },
+    "account.aiProviders.orderAddPlaceholder": {
+      "source": "a3ce9f7badadb3a2",
+      "output": "3a33824d4bf68672"
+    },
+    "account.aiProviders.orderEmpty": {
+      "source": "e28d9c0c57d80c36",
+      "output": "e00ec235e0caf9fd"
+    },
+    "account.aiProviders.orderIntro": {
+      "source": "e74f5b1011417a61",
+      "output": "ce6403906158ee27"
+    },
+    "account.aiProviders.orderTitle": {
+      "source": "394366cd95e2d034",
+      "output": "ff1a0e4f8fa72fa7"
+    },
+    "account.aiProviders.problems.invalid_key": {
+      "source": "069693dac160b6dd",
+      "output": "0d6deb2e4a6dfb5a"
+    },
+    "account.aiProviders.problems.no_credits": {
+      "source": "e135e630dc131e42",
+      "output": "af6256df144eaf3b"
+    },
+    "account.aiProviders.problems.not_testable": {
+      "source": "4a21bd417c297a40",
+      "output": "80981f837a17be15"
+    },
+    "account.aiProviders.problems.rate_limited": {
+      "source": "f15597acafb8c3b7",
+      "output": "b76cd8aad6e999c9"
+    },
+    "account.aiProviders.problems.unreachable": {
+      "source": "dfdc9dc3c8f2cc6b",
+      "output": "5a46238d77591fbe"
+    },
+    "account.aiProviders.providerHints.cline": {
+      "source": "b8a49ca246288c0d",
+      "output": "6a2feb27a927c2be"
+    },
+    "account.aiProviders.providerHints.openrouter": {
+      "source": "0f74f619bef995d9",
+      "output": "08238472c035b3dc"
+    },
+    "account.aiProviders.providerHints.synthetic": {
+      "source": "3adc6f83a9183a70",
+      "output": "f4de6c7cda4bf94f"
+    },
+    "account.aiProviders.providerLabel": {
+      "source": "9080a78b3e99c70f",
+      "output": "e746643f4479d116"
+    },
+    "account.aiProviders.quota.limit": {
+      "source": "48f76ada6ac0983c",
+      "output": "84007d6884e78726"
+    },
+    "account.aiProviders.quota.remaining": {
+      "source": "79ea3e4128a24584",
+      "output": "97ad8f2e78f19388"
+    },
+    "account.aiProviders.quota.requests": {
+      "source": "5dfb5bcd667e7830",
+      "output": "fea5908e8a9eaa88"
+    },
+    "account.aiProviders.quota.usd": {
+      "source": "a26cdf3a6e709124",
+      "output": "a26cdf3a6e709124"
+    },
+    "account.aiProviders.quota.used": {
+      "source": "906ff79531b356ef",
+      "output": "1ab3465414192471"
+    },
+    "account.aiProviders.removeFromOrder": {
+      "source": "4c3e8ff43a419570",
+      "output": "f7678e78290328e8"
+    },
+    "account.aiProviders.replaceKeyLabel": {
+      "source": "db5aa6c7d4641b47",
+      "output": "dd69b48527fb9cc4"
+    },
+    "account.aiProviders.replaceKeyPlaceholder": {
+      "source": "7cd3a3404752103a",
+      "output": "eb34a7d4397d2e05"
+    },
+    "account.aiProviders.save": {
+      "source": "f6b2ff39f540eb81",
+      "output": "13e51a210f45ed1b"
+    },
+    "account.aiProviders.status.ACTIVE": {
+      "source": "8163454f378f0814",
+      "output": "69d17ca1683468f0"
+    },
+    "account.aiProviders.status.DISABLED": {
+      "source": "55ee9b8e5814dfb1",
+      "output": "987d904d7afee232"
+    },
+    "account.aiProviders.status.REVOKED": {
+      "source": "d1a9bdb8adc5263a",
+      "output": "ded45901a0a8e5b3"
+    },
+    "account.aiProviders.test": {
+      "source": "1a63a30def6226a1",
+      "output": "4fe0a93ea1c59fb4"
+    },
+    "account.aiProviders.testOk": {
+      "source": "4993ca0f6de05b74",
+      "output": "6cb85306fb68284c"
+    },
+    "account.aiProviders.title": {
+      "source": "7f6a5079ad596334",
+      "output": "75a3008d43487a66"
+    },
+    "account.aiProviders.unavailable": {
+      "source": "4545bc26c5fd8482",
+      "output": "ff17c206ced305c0"
+    },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
       "output": "60718e9aec8a68a0"
@@ -33989,6 +34601,10 @@
     "admin.modelProviders.openrouter": {
       "source": "eb70c3bc14fa7ae1",
       "output": "eb70c3bc14fa7ae1"
+    },
+    "admin.modelProviders.synthetic": {
+      "source": "0fdc3ee175ef7383",
+      "output": "4fddbe65ccc7c8db"
     },
     "admin.models.actionsFor": {
       "source": "f03a177cc1774f2e",
@@ -40722,6 +41338,82 @@
       "source": "4ed4ed7757b5e0d4",
       "output": "34ffd63c48729a30"
     },
+    "diagnostics.connectionRefused.connection_ambiguous": {
+      "source": "305289c902f2502e",
+      "output": "e549db2fe51cf0b7"
+    },
+    "diagnostics.connectionRefused.connection_disabled": {
+      "source": "20ddd075dc443ac7",
+      "output": "842569b38ab625dd"
+    },
+    "diagnostics.connectionRefused.connection_not_found": {
+      "source": "6a75b7ea0e420966",
+      "output": "b4d7e367bc94d283"
+    },
+    "diagnostics.connectionRefused.connection_revoked": {
+      "source": "c968dd9ba4f35757",
+      "output": "1cfd7e882130577b"
+    },
+    "diagnostics.connectionRefused.hint.connection_ambiguous": {
+      "source": "1496fdfda6f13356",
+      "output": "35a800e4fa335d18"
+    },
+    "diagnostics.connectionRefused.hint.connection_disabled": {
+      "source": "453c2160841be781",
+      "output": "bff950f764f8531a"
+    },
+    "diagnostics.connectionRefused.hint.connection_not_found": {
+      "source": "b905a36c7becea03",
+      "output": "5451ad95b5534db4"
+    },
+    "diagnostics.connectionRefused.hint.connection_revoked": {
+      "source": "7f3dd83455706364",
+      "output": "045e9090b3a8e151"
+    },
+    "diagnostics.connectionRefused.hint.no_connection": {
+      "source": "2535ac7249de0a3c",
+      "output": "67818d6cb5e9784f"
+    },
+    "diagnostics.connectionRefused.hint.principal_required": {
+      "source": "5e51b85a37309f13",
+      "output": "79b99599aa696bb6"
+    },
+    "diagnostics.connectionRefused.hint.purpose_not_allowed": {
+      "source": "c33e495898ed1e04",
+      "output": "5a06b3e0a555c0d3"
+    },
+    "diagnostics.connectionRefused.hint.scope_not_allowed": {
+      "source": "692cb968e24190e8",
+      "output": "f5fb21e588575bf8"
+    },
+    "diagnostics.connectionRefused.hint.workspace_required": {
+      "source": "326d9cfa92e2f049",
+      "output": "d15b2778a85072f0"
+    },
+    "diagnostics.connectionRefused.no_connection": {
+      "source": "c34170bab732c07f",
+      "output": "396c861d72bddf75"
+    },
+    "diagnostics.connectionRefused.nobodyPaid": {
+      "source": "095063ab0182c959",
+      "output": "b34a8cd8e18e1798"
+    },
+    "diagnostics.connectionRefused.principal_required": {
+      "source": "5ba19f1d6a5aafe1",
+      "output": "857c9fa0480fa387"
+    },
+    "diagnostics.connectionRefused.purpose_not_allowed": {
+      "source": "de96090e27164c5b",
+      "output": "d49fc2de8c27adfa"
+    },
+    "diagnostics.connectionRefused.scope_not_allowed": {
+      "source": "8c83d1f28b2807ac",
+      "output": "f4d00a14e1432747"
+    },
+    "diagnostics.connectionRefused.workspace_required": {
+      "source": "cea29883fc760908",
+      "output": "b092d2bd66dbc76d"
+    },
     "diagnostics.incompleteTurn.attempts": {
       "source": "7075590937ef17d7",
       "output": "7ef454fe59c25e1b"
@@ -40751,28 +41443,40 @@
       "output": "2647d51e066dd3b6"
     },
     "diagnostics.keyRefused.creditsDeploymentKey": {
-      "source": "bd3e0f39e35a3b83",
-      "output": "2029f66c17ff3371"
+      "source": "b7972a6e77b8cae6",
+      "output": "7afe16e7d8a8c3d3"
     },
     "diagnostics.keyRefused.creditsOwnKey": {
-      "source": "4e0cff5399a77abf",
-      "output": "9d3f6690de0dc221"
+      "source": "d6d0b1e7e558602c",
+      "output": "0d6bdcd27bced615"
+    },
+    "diagnostics.keyRefused.creditsPersonalKey": {
+      "source": "e4bd8b7cd6de0a39",
+      "output": "0c89100ac6a9dfe3"
     },
     "diagnostics.keyRefused.hintDeploymentKey": {
       "source": "06c36eb832cb328f",
       "output": "825da848fbd9f478"
     },
     "diagnostics.keyRefused.hintOwnKey": {
-      "source": "f7d6bce26559b19e",
-      "output": "411b0d0c88878c9c"
+      "source": "4061a00625f89445",
+      "output": "9edc4ec877ebae08"
+    },
+    "diagnostics.keyRefused.hintPersonalKey": {
+      "source": "e509f0fbf718c080",
+      "output": "15d56b5b8afc5e3a"
     },
     "diagnostics.keyRefused.invalidDeploymentKey": {
-      "source": "a2a9d8105caaad35",
-      "output": "13856e14295d23ba"
+      "source": "f5e9abbbf62053c4",
+      "output": "0e2fd71d1dda3a77"
     },
     "diagnostics.keyRefused.invalidOwnKey": {
-      "source": "cf73315e8d0eb009",
-      "output": "c7f080cd91dbc72c"
+      "source": "4e014cee21a0d394",
+      "output": "4085789d777584f0"
+    },
+    "diagnostics.keyRefused.invalidPersonalKey": {
+      "source": "b1129aaed5419a1f",
+      "output": "4fa334fbd9dcda44"
     },
     "diagnostics.keyUnreadable.hint.noEncryptionKey": {
       "source": "7a2d1fd09ef6825b",
@@ -40817,6 +41521,30 @@
     "diagnostics.noEligibleProvider.unknown": {
       "source": "10b9ca1c6a47de87",
       "output": "89ab1fa5925b7ba2"
+    },
+    "diagnostics.personalProviderFailed.fallbacksTried": {
+      "source": "8d5a636872f79322",
+      "output": "7c7c127ccfd925ca"
+    },
+    "diagnostics.personalProviderFailed.hintOrder": {
+      "source": "e2d487686550dbfb",
+      "output": "ae0abe80b13b0e7e"
+    },
+    "diagnostics.personalProviderFailed.hintOrdered": {
+      "source": "a0a9a5b51b6af95d",
+      "output": "9034e06b0b08e307"
+    },
+    "diagnostics.personalProviderFailed.nobodyElse": {
+      "source": "9e16ece512c88c93",
+      "output": "2a41e5e7d72860a3"
+    },
+    "diagnostics.personalProviderFailed.outage": {
+      "source": "c9a3459190bab902",
+      "output": "3accf40f5be929ef"
+    },
+    "diagnostics.personalProviderFailed.rate_limit": {
+      "source": "1652f8954a2c4236",
+      "output": "328bac58f45366f2"
     },
     "diagnostics.runTimeout.effort.high": {
       "source": "fc240afbc771dd72",
@@ -45574,6 +46302,14 @@
       "source": "6f4ccccd531fbcba",
       "output": "6705fabf9a6ecb85"
     },
+    "errors.codes.ai_connection_route_invalid": {
+      "source": "b1f4d4dbf0e1d41c",
+      "output": "848df40d9a64cf89"
+    },
+    "errors.codes.ai_connection_secret_from_run": {
+      "source": "59f463cb1ec00c79",
+      "output": "c58a9565a0be0bf0"
+    },
     "errors.codes.ai_conversation_compacting": {
       "source": "8826115c8d5dbccf",
       "output": "47810b23423e63ab"
@@ -49169,6 +49905,34 @@
     "features.echtzeit.where": {
       "source": "39defaaa66573477",
       "output": "424fa847c2697652"
+    },
+    "features.eigene-ki-verbindungen.details.p1": {
+      "source": "90fa614eb69c2307",
+      "output": "f380945a87ff3b32"
+    },
+    "features.eigene-ki-verbindungen.details.p2": {
+      "source": "9443e2a874f99254",
+      "output": "1f42913f73a42bb8"
+    },
+    "features.eigene-ki-verbindungen.details.p3": {
+      "source": "846387ccf7f69ec2",
+      "output": "9626209ed5b8684c"
+    },
+    "features.eigene-ki-verbindungen.details.p4": {
+      "source": "75d0543ce0923116",
+      "output": "354d41030a314000"
+    },
+    "features.eigene-ki-verbindungen.summary": {
+      "source": "bc56f9a9645a9464",
+      "output": "f79fe1fb7c5eceb2"
+    },
+    "features.eigene-ki-verbindungen.title": {
+      "source": "31c23af7d6a2dab5",
+      "output": "a67c987228d5bf83"
+    },
+    "features.eigene-ki-verbindungen.where": {
+      "source": "b5aa1953187d61fa",
+      "output": "4af15a8a15a08a01"
     },
     "features.eigene-schluessel.details.p1": {
       "source": "2efc5c33118c202c",
@@ -55178,6 +55942,34 @@
       "source": "122b14e7a03566dd",
       "output": "47e674c3ae3c19e3"
     },
+    "runInspector.timeline.connectionChosen": {
+      "source": "d3def84ac6b2b248",
+      "output": "5d817ea86009189e"
+    },
+    "runInspector.timeline.connectionFallback": {
+      "source": "8752f46450569b09",
+      "output": "5ba542681df5c8ad"
+    },
+    "runInspector.timeline.connectionFallbacks": {
+      "source": "4679c6cc79f23af1",
+      "output": "d6c99c722cf39efc"
+    },
+    "runInspector.timeline.connectionModel": {
+      "source": "2412e377b5e07dfe",
+      "output": "4884074df01027b2"
+    },
+    "runInspector.timeline.connectionReason": {
+      "source": "a9afbef9069aed09",
+      "output": "6525413c2484cac0"
+    },
+    "runInspector.timeline.connectionRefusedBy": {
+      "source": "cd9c35fd1604d9e9",
+      "output": "6c57954b2eb5075c"
+    },
+    "runInspector.timeline.connectionSkipped": {
+      "source": "0e6eaf1a1871bbaf",
+      "output": "73476b9e182b1556"
+    },
     "runInspector.timeline.context": {
       "source": "ebad33e855c8f771",
       "output": "891d2670814189db"
@@ -56337,6 +57129,14 @@
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
+    },
+    "settings.dialog.sections.aiProviders.intro": {
+      "source": "d69365aa66e3c883",
+      "output": "fff5010217868bdc"
+    },
+    "settings.dialog.sections.aiProviders.label": {
+      "source": "4841e547fcd48441",
+      "output": "017d2cbb9bda2d31"
     },
     "settings.dialog.sections.appearance.intro": {
       "source": "0300e115de7bc50d",
@@ -61354,6 +62154,14 @@
       "source": "8bcea40eef8b74d2",
       "output": "e70f16b9741043a9"
     },
+    "shell.paletteCommands.settingsSections.aiProviders.keywords": {
+      "source": "63e62667f63fb322",
+      "output": "011be52e85a741fe"
+    },
+    "shell.paletteCommands.settingsSections.aiProviders.label": {
+      "source": "f15a4f674d28b8c8",
+      "output": "b2a1ff46096c31ab"
+    },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
       "source": "2446fc129821c48f",
       "output": "8994f3d4ce121e13"
@@ -64908,6 +65716,214 @@
     }
   },
   "fr": {
+    "account.aiProviders.add": {
+      "source": "d34c0efb6e98448a",
+      "output": "969418f4d5aea880"
+    },
+    "account.aiProviders.addIntro": {
+      "source": "57ad9e13269a1847",
+      "output": "f6e95e2d01ab5d96"
+    },
+    "account.aiProviders.addTitle": {
+      "source": "92fef115dab20c6b",
+      "output": "6abbed3ce124e8e6"
+    },
+    "account.aiProviders.added": {
+      "source": "aa9ea118c38e5541",
+      "output": "127b7e228ab7351a"
+    },
+    "account.aiProviders.delete": {
+      "source": "6c2d352161df5809",
+      "output": "5e5d0216ce0b5b9e"
+    },
+    "account.aiProviders.deleteDescription": {
+      "source": "f5c8595041fef254",
+      "output": "fd6dcd0948df93dd"
+    },
+    "account.aiProviders.deleteTitle": {
+      "source": "eaa35fba2cc9ecba",
+      "output": "93259819ca9d71b8"
+    },
+    "account.aiProviders.disable": {
+      "source": "5f11c8bc8d89e025",
+      "output": "c07050ca89333056"
+    },
+    "account.aiProviders.edit": {
+      "source": "84e45ee7341134db",
+      "output": "42e37604b638b627"
+    },
+    "account.aiProviders.emptyDescription": {
+      "source": "c32d3d22822a7ca4",
+      "output": "1131a92b16c38f53"
+    },
+    "account.aiProviders.emptyTitle": {
+      "source": "00fea7635de09072",
+      "output": "a2fbc3b238fb4a30"
+    },
+    "account.aiProviders.enable": {
+      "source": "a64f4d09eac150cd",
+      "output": "77bf4e88dbc88e6a"
+    },
+    "account.aiProviders.endsWith": {
+      "source": "6915d2ba8f7f4ce5",
+      "output": "2c81de56eaa04bb0"
+    },
+    "account.aiProviders.footnote": {
+      "source": "b6c9d9a45b9650a5",
+      "output": "2a01061598f6ec70"
+    },
+    "account.aiProviders.hintUnknown": {
+      "source": "f91a7bb065973d91",
+      "output": "b270e4d7eb489664"
+    },
+    "account.aiProviders.keyLabel": {
+      "source": "1fbd7a00cacba0b8",
+      "output": "51dcb443ce8062e5"
+    },
+    "account.aiProviders.labelLabel": {
+      "source": "dcd1d5223f73b3a9",
+      "output": "b2c124536d218059"
+    },
+    "account.aiProviders.lastUsed": {
+      "source": "8afe170731f5f014",
+      "output": "2c219b023064cc67"
+    },
+    "account.aiProviders.loading": {
+      "source": "a941ea3a718cb15b",
+      "output": "c8f10e90dca28c0a"
+    },
+    "account.aiProviders.moveDown": {
+      "source": "04378aad8c3b081f",
+      "output": "fd6d3a06871a5ae5"
+    },
+    "account.aiProviders.moveUp": {
+      "source": "f967fd133ecdd563",
+      "output": "11348ce7843c4fbf"
+    },
+    "account.aiProviders.neverUsed": {
+      "source": "8bf8855e90592900",
+      "output": "3739050d80dbdc9f"
+    },
+    "account.aiProviders.orderAdd": {
+      "source": "3d39218d7286f654",
+      "output": "5da443011ab16356"
+    },
+    "account.aiProviders.orderAddPlaceholder": {
+      "source": "a3ce9f7badadb3a2",
+      "output": "0fd60b9ae4ee6733"
+    },
+    "account.aiProviders.orderEmpty": {
+      "source": "e28d9c0c57d80c36",
+      "output": "cbc06a011bbe4bed"
+    },
+    "account.aiProviders.orderIntro": {
+      "source": "e74f5b1011417a61",
+      "output": "050f0f02e810d4d5"
+    },
+    "account.aiProviders.orderTitle": {
+      "source": "394366cd95e2d034",
+      "output": "d69f289d011a90cf"
+    },
+    "account.aiProviders.problems.invalid_key": {
+      "source": "069693dac160b6dd",
+      "output": "7a1dcb54d3e45399"
+    },
+    "account.aiProviders.problems.no_credits": {
+      "source": "e135e630dc131e42",
+      "output": "6e4713813cf99dd0"
+    },
+    "account.aiProviders.problems.not_testable": {
+      "source": "4a21bd417c297a40",
+      "output": "398e7f7ef95946dd"
+    },
+    "account.aiProviders.problems.rate_limited": {
+      "source": "f15597acafb8c3b7",
+      "output": "af81b8140ffe5b50"
+    },
+    "account.aiProviders.problems.unreachable": {
+      "source": "dfdc9dc3c8f2cc6b",
+      "output": "a6b9a6d3207945d0"
+    },
+    "account.aiProviders.providerHints.cline": {
+      "source": "b8a49ca246288c0d",
+      "output": "5c511ff5f7c5b618"
+    },
+    "account.aiProviders.providerHints.openrouter": {
+      "source": "0f74f619bef995d9",
+      "output": "7279578c53a8871c"
+    },
+    "account.aiProviders.providerHints.synthetic": {
+      "source": "3adc6f83a9183a70",
+      "output": "ed1b5fccefe27c7b"
+    },
+    "account.aiProviders.providerLabel": {
+      "source": "9080a78b3e99c70f",
+      "output": "08e6d9c4d8fa3de2"
+    },
+    "account.aiProviders.quota.limit": {
+      "source": "48f76ada6ac0983c",
+      "output": "51aef7b43107346f"
+    },
+    "account.aiProviders.quota.remaining": {
+      "source": "79ea3e4128a24584",
+      "output": "9803b67aa0fadac5"
+    },
+    "account.aiProviders.quota.requests": {
+      "source": "5dfb5bcd667e7830",
+      "output": "5d791283a63ddee3"
+    },
+    "account.aiProviders.quota.usd": {
+      "source": "a26cdf3a6e709124",
+      "output": "a26cdf3a6e709124"
+    },
+    "account.aiProviders.quota.used": {
+      "source": "906ff79531b356ef",
+      "output": "6b061edd41e38655"
+    },
+    "account.aiProviders.removeFromOrder": {
+      "source": "4c3e8ff43a419570",
+      "output": "abe30c0c154d0bd6"
+    },
+    "account.aiProviders.replaceKeyLabel": {
+      "source": "db5aa6c7d4641b47",
+      "output": "9dd1653da288493d"
+    },
+    "account.aiProviders.replaceKeyPlaceholder": {
+      "source": "7cd3a3404752103a",
+      "output": "baf4450ea1f9047d"
+    },
+    "account.aiProviders.save": {
+      "source": "f6b2ff39f540eb81",
+      "output": "71dc74873e23107d"
+    },
+    "account.aiProviders.status.ACTIVE": {
+      "source": "8163454f378f0814",
+      "output": "92340695899bd2d8"
+    },
+    "account.aiProviders.status.DISABLED": {
+      "source": "55ee9b8e5814dfb1",
+      "output": "fe9b1b3182fd6104"
+    },
+    "account.aiProviders.status.REVOKED": {
+      "source": "d1a9bdb8adc5263a",
+      "output": "7d5b86d2b395dde6"
+    },
+    "account.aiProviders.test": {
+      "source": "1a63a30def6226a1",
+      "output": "9e7cd9cb5a63a359"
+    },
+    "account.aiProviders.testOk": {
+      "source": "4993ca0f6de05b74",
+      "output": "f46f5c001c03e355"
+    },
+    "account.aiProviders.title": {
+      "source": "7f6a5079ad596334",
+      "output": "c33277bb71d07a76"
+    },
+    "account.aiProviders.unavailable": {
+      "source": "4545bc26c5fd8482",
+      "output": "6145684f50fea525"
+    },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
       "output": "9d4527daf86676f0"
@@ -66443,6 +67459,10 @@
     "admin.modelProviders.openrouter": {
       "source": "eb70c3bc14fa7ae1",
       "output": "eb70c3bc14fa7ae1"
+    },
+    "admin.modelProviders.synthetic": {
+      "source": "0fdc3ee175ef7383",
+      "output": "cbaa4b53e0dd9188"
     },
     "admin.models.actionsFor": {
       "source": "f03a177cc1774f2e",
@@ -73176,6 +74196,82 @@
       "source": "4ed4ed7757b5e0d4",
       "output": "2470a94a94069cd0"
     },
+    "diagnostics.connectionRefused.connection_ambiguous": {
+      "source": "305289c902f2502e",
+      "output": "e5e7f46f37e810f5"
+    },
+    "diagnostics.connectionRefused.connection_disabled": {
+      "source": "20ddd075dc443ac7",
+      "output": "6b62df55f5284dc8"
+    },
+    "diagnostics.connectionRefused.connection_not_found": {
+      "source": "6a75b7ea0e420966",
+      "output": "316891e27e00eea7"
+    },
+    "diagnostics.connectionRefused.connection_revoked": {
+      "source": "c968dd9ba4f35757",
+      "output": "eb2411edb76d1ca2"
+    },
+    "diagnostics.connectionRefused.hint.connection_ambiguous": {
+      "source": "1496fdfda6f13356",
+      "output": "5c6cd62f33db1f3e"
+    },
+    "diagnostics.connectionRefused.hint.connection_disabled": {
+      "source": "453c2160841be781",
+      "output": "4ad1491bfc67d718"
+    },
+    "diagnostics.connectionRefused.hint.connection_not_found": {
+      "source": "b905a36c7becea03",
+      "output": "2852e6a9cd1d3b00"
+    },
+    "diagnostics.connectionRefused.hint.connection_revoked": {
+      "source": "7f3dd83455706364",
+      "output": "ad170de1aa7a4f58"
+    },
+    "diagnostics.connectionRefused.hint.no_connection": {
+      "source": "2535ac7249de0a3c",
+      "output": "4d584d3959ccbbc3"
+    },
+    "diagnostics.connectionRefused.hint.principal_required": {
+      "source": "5e51b85a37309f13",
+      "output": "0186a32a6f31b111"
+    },
+    "diagnostics.connectionRefused.hint.purpose_not_allowed": {
+      "source": "c33e495898ed1e04",
+      "output": "4c480b8258dc6847"
+    },
+    "diagnostics.connectionRefused.hint.scope_not_allowed": {
+      "source": "692cb968e24190e8",
+      "output": "cdb6513b7680c95c"
+    },
+    "diagnostics.connectionRefused.hint.workspace_required": {
+      "source": "326d9cfa92e2f049",
+      "output": "c3344c5d9bb1e00c"
+    },
+    "diagnostics.connectionRefused.no_connection": {
+      "source": "c34170bab732c07f",
+      "output": "ca08cbec637a0141"
+    },
+    "diagnostics.connectionRefused.nobodyPaid": {
+      "source": "095063ab0182c959",
+      "output": "86aaa3eb64c5e3d4"
+    },
+    "diagnostics.connectionRefused.principal_required": {
+      "source": "5ba19f1d6a5aafe1",
+      "output": "36dcb1fa6c7144ad"
+    },
+    "diagnostics.connectionRefused.purpose_not_allowed": {
+      "source": "de96090e27164c5b",
+      "output": "6aa4a8e10db79c19"
+    },
+    "diagnostics.connectionRefused.scope_not_allowed": {
+      "source": "8c83d1f28b2807ac",
+      "output": "d1670c24d4481a18"
+    },
+    "diagnostics.connectionRefused.workspace_required": {
+      "source": "cea29883fc760908",
+      "output": "702ce6baf190ef63"
+    },
     "diagnostics.incompleteTurn.attempts": {
       "source": "7075590937ef17d7",
       "output": "1306b62223184da7"
@@ -73205,28 +74301,40 @@
       "output": "17a41b59d1dc5ca5"
     },
     "diagnostics.keyRefused.creditsDeploymentKey": {
-      "source": "bd3e0f39e35a3b83",
-      "output": "0f6689cebc3b67af"
+      "source": "b7972a6e77b8cae6",
+      "output": "98b0bb04b901a813"
     },
     "diagnostics.keyRefused.creditsOwnKey": {
-      "source": "4e0cff5399a77abf",
-      "output": "9b9e7f49b0f0283f"
+      "source": "d6d0b1e7e558602c",
+      "output": "b3d37e9356dc55d3"
+    },
+    "diagnostics.keyRefused.creditsPersonalKey": {
+      "source": "e4bd8b7cd6de0a39",
+      "output": "8d0107e747b2df94"
     },
     "diagnostics.keyRefused.hintDeploymentKey": {
       "source": "06c36eb832cb328f",
       "output": "0702d55dddc2581f"
     },
     "diagnostics.keyRefused.hintOwnKey": {
-      "source": "f7d6bce26559b19e",
-      "output": "f08b74ecefeaa8ea"
+      "source": "4061a00625f89445",
+      "output": "1a048d96dd3028bd"
+    },
+    "diagnostics.keyRefused.hintPersonalKey": {
+      "source": "e509f0fbf718c080",
+      "output": "c6624c098bc5114b"
     },
     "diagnostics.keyRefused.invalidDeploymentKey": {
-      "source": "a2a9d8105caaad35",
-      "output": "a4e1a76e72a99bbe"
+      "source": "f5e9abbbf62053c4",
+      "output": "84c9921ef68942df"
     },
     "diagnostics.keyRefused.invalidOwnKey": {
-      "source": "cf73315e8d0eb009",
-      "output": "9ebfc3bd62e75fca"
+      "source": "4e014cee21a0d394",
+      "output": "0c18e25d634833e1"
+    },
+    "diagnostics.keyRefused.invalidPersonalKey": {
+      "source": "b1129aaed5419a1f",
+      "output": "0377e3fe5cd90715"
     },
     "diagnostics.keyUnreadable.hint.noEncryptionKey": {
       "source": "7a2d1fd09ef6825b",
@@ -73271,6 +74379,30 @@
     "diagnostics.noEligibleProvider.unknown": {
       "source": "10b9ca1c6a47de87",
       "output": "1fa3a6cc9a8558c4"
+    },
+    "diagnostics.personalProviderFailed.fallbacksTried": {
+      "source": "8d5a636872f79322",
+      "output": "d60a4311ec6f95f2"
+    },
+    "diagnostics.personalProviderFailed.hintOrder": {
+      "source": "e2d487686550dbfb",
+      "output": "a3733f31832e4904"
+    },
+    "diagnostics.personalProviderFailed.hintOrdered": {
+      "source": "a0a9a5b51b6af95d",
+      "output": "048e4b3ea31f4e6f"
+    },
+    "diagnostics.personalProviderFailed.nobodyElse": {
+      "source": "9e16ece512c88c93",
+      "output": "3972b9c0cc54d24f"
+    },
+    "diagnostics.personalProviderFailed.outage": {
+      "source": "c9a3459190bab902",
+      "output": "e2fb2f89519ed3d4"
+    },
+    "diagnostics.personalProviderFailed.rate_limit": {
+      "source": "1652f8954a2c4236",
+      "output": "a33deb3256b85fea"
     },
     "diagnostics.runTimeout.effort.high": {
       "source": "fc240afbc771dd72",
@@ -78028,6 +79160,14 @@
       "source": "6f4ccccd531fbcba",
       "output": "20333592cdf4a1ca"
     },
+    "errors.codes.ai_connection_route_invalid": {
+      "source": "b1f4d4dbf0e1d41c",
+      "output": "ec7dc2ebdb80131e"
+    },
+    "errors.codes.ai_connection_secret_from_run": {
+      "source": "59f463cb1ec00c79",
+      "output": "0176410ff10ac9bc"
+    },
     "errors.codes.ai_conversation_compacting": {
       "source": "8826115c8d5dbccf",
       "output": "2cf3db9a629de6d4"
@@ -81623,6 +82763,34 @@
     "features.echtzeit.where": {
       "source": "39defaaa66573477",
       "output": "242531757a947885"
+    },
+    "features.eigene-ki-verbindungen.details.p1": {
+      "source": "90fa614eb69c2307",
+      "output": "586b201430a1459a"
+    },
+    "features.eigene-ki-verbindungen.details.p2": {
+      "source": "9443e2a874f99254",
+      "output": "954cc1dbd0f8cfd1"
+    },
+    "features.eigene-ki-verbindungen.details.p3": {
+      "source": "846387ccf7f69ec2",
+      "output": "6c7f549431651780"
+    },
+    "features.eigene-ki-verbindungen.details.p4": {
+      "source": "75d0543ce0923116",
+      "output": "82aa27d87271428e"
+    },
+    "features.eigene-ki-verbindungen.summary": {
+      "source": "bc56f9a9645a9464",
+      "output": "9745a6cf3a84fc88"
+    },
+    "features.eigene-ki-verbindungen.title": {
+      "source": "31c23af7d6a2dab5",
+      "output": "b3f82bae5880f158"
+    },
+    "features.eigene-ki-verbindungen.where": {
+      "source": "b5aa1953187d61fa",
+      "output": "78cd1b7cf4eff03e"
     },
     "features.eigene-schluessel.details.p1": {
       "source": "2efc5c33118c202c",
@@ -87632,6 +88800,34 @@
       "source": "122b14e7a03566dd",
       "output": "c03916b5061f754b"
     },
+    "runInspector.timeline.connectionChosen": {
+      "source": "d3def84ac6b2b248",
+      "output": "10cb8aa5c497dbbf"
+    },
+    "runInspector.timeline.connectionFallback": {
+      "source": "8752f46450569b09",
+      "output": "5c7dc35ac815370a"
+    },
+    "runInspector.timeline.connectionFallbacks": {
+      "source": "4679c6cc79f23af1",
+      "output": "8f158b5bd0fa0c59"
+    },
+    "runInspector.timeline.connectionModel": {
+      "source": "2412e377b5e07dfe",
+      "output": "128dcf927de791e4"
+    },
+    "runInspector.timeline.connectionReason": {
+      "source": "a9afbef9069aed09",
+      "output": "c7170c8c6d8810b8"
+    },
+    "runInspector.timeline.connectionRefusedBy": {
+      "source": "cd9c35fd1604d9e9",
+      "output": "731c69e9a902181a"
+    },
+    "runInspector.timeline.connectionSkipped": {
+      "source": "0e6eaf1a1871bbaf",
+      "output": "cbe137919a3ea703"
+    },
     "runInspector.timeline.context": {
       "source": "ebad33e855c8f771",
       "output": "2331be409d73304b"
@@ -88791,6 +89987,14 @@
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
+    },
+    "settings.dialog.sections.aiProviders.intro": {
+      "source": "d69365aa66e3c883",
+      "output": "2bed0afead4589e2"
+    },
+    "settings.dialog.sections.aiProviders.label": {
+      "source": "4841e547fcd48441",
+      "output": "0b82237b9e752924"
     },
     "settings.dialog.sections.appearance.intro": {
       "source": "0300e115de7bc50d",
@@ -93808,6 +95012,14 @@
       "source": "8bcea40eef8b74d2",
       "output": "2434dc8fd4ae53e7"
     },
+    "shell.paletteCommands.settingsSections.aiProviders.keywords": {
+      "source": "63e62667f63fb322",
+      "output": "633671396703f8fd"
+    },
+    "shell.paletteCommands.settingsSections.aiProviders.label": {
+      "source": "f15a4f674d28b8c8",
+      "output": "1069db2e9c8254e0"
+    },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
       "source": "2446fc129821c48f",
       "output": "0a9d8b266341c26a"
@@ -97362,6 +98574,214 @@
     }
   },
   "it": {
+    "account.aiProviders.add": {
+      "source": "d34c0efb6e98448a",
+      "output": "84cbef7b19b823d9"
+    },
+    "account.aiProviders.addIntro": {
+      "source": "57ad9e13269a1847",
+      "output": "f94010718d5a9cf3"
+    },
+    "account.aiProviders.addTitle": {
+      "source": "92fef115dab20c6b",
+      "output": "2cbaba361856c983"
+    },
+    "account.aiProviders.added": {
+      "source": "aa9ea118c38e5541",
+      "output": "a2a491edd958cf68"
+    },
+    "account.aiProviders.delete": {
+      "source": "6c2d352161df5809",
+      "output": "7efe336bd548c1eb"
+    },
+    "account.aiProviders.deleteDescription": {
+      "source": "f5c8595041fef254",
+      "output": "d336b3b0409f47ab"
+    },
+    "account.aiProviders.deleteTitle": {
+      "source": "eaa35fba2cc9ecba",
+      "output": "f11c2f5094d3c70b"
+    },
+    "account.aiProviders.disable": {
+      "source": "5f11c8bc8d89e025",
+      "output": "a1e0fb92d66b2ca7"
+    },
+    "account.aiProviders.edit": {
+      "source": "84e45ee7341134db",
+      "output": "49e493ba9d9cdaee"
+    },
+    "account.aiProviders.emptyDescription": {
+      "source": "c32d3d22822a7ca4",
+      "output": "649ef5fd5a6dc4b6"
+    },
+    "account.aiProviders.emptyTitle": {
+      "source": "00fea7635de09072",
+      "output": "5021ce3254266d56"
+    },
+    "account.aiProviders.enable": {
+      "source": "a64f4d09eac150cd",
+      "output": "c8cfaa196b24fbaf"
+    },
+    "account.aiProviders.endsWith": {
+      "source": "6915d2ba8f7f4ce5",
+      "output": "e680e1ad9b269234"
+    },
+    "account.aiProviders.footnote": {
+      "source": "b6c9d9a45b9650a5",
+      "output": "c642ea7747a7a579"
+    },
+    "account.aiProviders.hintUnknown": {
+      "source": "f91a7bb065973d91",
+      "output": "e84a34e5ca7e6b79"
+    },
+    "account.aiProviders.keyLabel": {
+      "source": "1fbd7a00cacba0b8",
+      "output": "9d56366d9b9893ea"
+    },
+    "account.aiProviders.labelLabel": {
+      "source": "dcd1d5223f73b3a9",
+      "output": "5086900635fec3ef"
+    },
+    "account.aiProviders.lastUsed": {
+      "source": "8afe170731f5f014",
+      "output": "4bfc0e7ffdb492ec"
+    },
+    "account.aiProviders.loading": {
+      "source": "a941ea3a718cb15b",
+      "output": "ab80390b52f04b8d"
+    },
+    "account.aiProviders.moveDown": {
+      "source": "04378aad8c3b081f",
+      "output": "d03c918d742a62f6"
+    },
+    "account.aiProviders.moveUp": {
+      "source": "f967fd133ecdd563",
+      "output": "ce94dcb6cded293b"
+    },
+    "account.aiProviders.neverUsed": {
+      "source": "8bf8855e90592900",
+      "output": "e8ca6704f650713d"
+    },
+    "account.aiProviders.orderAdd": {
+      "source": "3d39218d7286f654",
+      "output": "2cbaba361856c983"
+    },
+    "account.aiProviders.orderAddPlaceholder": {
+      "source": "a3ce9f7badadb3a2",
+      "output": "d3055035f0003a0e"
+    },
+    "account.aiProviders.orderEmpty": {
+      "source": "e28d9c0c57d80c36",
+      "output": "b49f55934b318b3e"
+    },
+    "account.aiProviders.orderIntro": {
+      "source": "e74f5b1011417a61",
+      "output": "370499d6495d9723"
+    },
+    "account.aiProviders.orderTitle": {
+      "source": "394366cd95e2d034",
+      "output": "90092957dac6f23f"
+    },
+    "account.aiProviders.problems.invalid_key": {
+      "source": "069693dac160b6dd",
+      "output": "69039ffc6d15e67c"
+    },
+    "account.aiProviders.problems.no_credits": {
+      "source": "e135e630dc131e42",
+      "output": "4bdd8a2036ae1820"
+    },
+    "account.aiProviders.problems.not_testable": {
+      "source": "4a21bd417c297a40",
+      "output": "2702f673b910e29e"
+    },
+    "account.aiProviders.problems.rate_limited": {
+      "source": "f15597acafb8c3b7",
+      "output": "49ffc053c61f2186"
+    },
+    "account.aiProviders.problems.unreachable": {
+      "source": "dfdc9dc3c8f2cc6b",
+      "output": "964f87636c181db8"
+    },
+    "account.aiProviders.providerHints.cline": {
+      "source": "b8a49ca246288c0d",
+      "output": "3c73c3b7117ea156"
+    },
+    "account.aiProviders.providerHints.openrouter": {
+      "source": "0f74f619bef995d9",
+      "output": "5cda28c0bc7e8f2c"
+    },
+    "account.aiProviders.providerHints.synthetic": {
+      "source": "3adc6f83a9183a70",
+      "output": "175f414af0a98a21"
+    },
+    "account.aiProviders.providerLabel": {
+      "source": "9080a78b3e99c70f",
+      "output": "5f117e71ba40db50"
+    },
+    "account.aiProviders.quota.limit": {
+      "source": "48f76ada6ac0983c",
+      "output": "51aef7b43107346f"
+    },
+    "account.aiProviders.quota.remaining": {
+      "source": "79ea3e4128a24584",
+      "output": "def6304267af0e9d"
+    },
+    "account.aiProviders.quota.requests": {
+      "source": "5dfb5bcd667e7830",
+      "output": "673567709a0e2d75"
+    },
+    "account.aiProviders.quota.usd": {
+      "source": "a26cdf3a6e709124",
+      "output": "a26cdf3a6e709124"
+    },
+    "account.aiProviders.quota.used": {
+      "source": "906ff79531b356ef",
+      "output": "dc7adf81c70b1558"
+    },
+    "account.aiProviders.removeFromOrder": {
+      "source": "4c3e8ff43a419570",
+      "output": "aa6abbb3c9643167"
+    },
+    "account.aiProviders.replaceKeyLabel": {
+      "source": "db5aa6c7d4641b47",
+      "output": "3d3a77cb3347471e"
+    },
+    "account.aiProviders.replaceKeyPlaceholder": {
+      "source": "7cd3a3404752103a",
+      "output": "2b0721b8e18b0fad"
+    },
+    "account.aiProviders.save": {
+      "source": "f6b2ff39f540eb81",
+      "output": "c5997e85ae513c07"
+    },
+    "account.aiProviders.status.ACTIVE": {
+      "source": "8163454f378f0814",
+      "output": "c8cfaa196b24fbaf"
+    },
+    "account.aiProviders.status.DISABLED": {
+      "source": "55ee9b8e5814dfb1",
+      "output": "872172958481def5"
+    },
+    "account.aiProviders.status.REVOKED": {
+      "source": "d1a9bdb8adc5263a",
+      "output": "920c7c0faaa6f74b"
+    },
+    "account.aiProviders.test": {
+      "source": "1a63a30def6226a1",
+      "output": "c5a7f22c5e8bed97"
+    },
+    "account.aiProviders.testOk": {
+      "source": "4993ca0f6de05b74",
+      "output": "3d9d789719d350e8"
+    },
+    "account.aiProviders.title": {
+      "source": "7f6a5079ad596334",
+      "output": "3c53514e9fda2cef"
+    },
+    "account.aiProviders.unavailable": {
+      "source": "4545bc26c5fd8482",
+      "output": "15f508be0addb54f"
+    },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
       "output": "35b8e4ddb88d3fc5"
@@ -98897,6 +100317,10 @@
     "admin.modelProviders.openrouter": {
       "source": "eb70c3bc14fa7ae1",
       "output": "eb70c3bc14fa7ae1"
+    },
+    "admin.modelProviders.synthetic": {
+      "source": "0fdc3ee175ef7383",
+      "output": "ee7bccad8c3be3a8"
     },
     "admin.models.actionsFor": {
       "source": "f03a177cc1774f2e",
@@ -105630,6 +107054,82 @@
       "source": "4ed4ed7757b5e0d4",
       "output": "368802fd88e77d11"
     },
+    "diagnostics.connectionRefused.connection_ambiguous": {
+      "source": "305289c902f2502e",
+      "output": "e71d77c0937a6080"
+    },
+    "diagnostics.connectionRefused.connection_disabled": {
+      "source": "20ddd075dc443ac7",
+      "output": "d4984569c0182b10"
+    },
+    "diagnostics.connectionRefused.connection_not_found": {
+      "source": "6a75b7ea0e420966",
+      "output": "038531705f2e39cf"
+    },
+    "diagnostics.connectionRefused.connection_revoked": {
+      "source": "c968dd9ba4f35757",
+      "output": "6364381ffe3d29fe"
+    },
+    "diagnostics.connectionRefused.hint.connection_ambiguous": {
+      "source": "1496fdfda6f13356",
+      "output": "355f4ef4bc623d9f"
+    },
+    "diagnostics.connectionRefused.hint.connection_disabled": {
+      "source": "453c2160841be781",
+      "output": "8f6cbc125f469119"
+    },
+    "diagnostics.connectionRefused.hint.connection_not_found": {
+      "source": "b905a36c7becea03",
+      "output": "c7fc74220baa1f3a"
+    },
+    "diagnostics.connectionRefused.hint.connection_revoked": {
+      "source": "7f3dd83455706364",
+      "output": "de0042cfae51d27b"
+    },
+    "diagnostics.connectionRefused.hint.no_connection": {
+      "source": "2535ac7249de0a3c",
+      "output": "475d9ac6cf3305ed"
+    },
+    "diagnostics.connectionRefused.hint.principal_required": {
+      "source": "5e51b85a37309f13",
+      "output": "849c2566d9f54b11"
+    },
+    "diagnostics.connectionRefused.hint.purpose_not_allowed": {
+      "source": "c33e495898ed1e04",
+      "output": "bd0cdb3ce445ff97"
+    },
+    "diagnostics.connectionRefused.hint.scope_not_allowed": {
+      "source": "692cb968e24190e8",
+      "output": "b051787869657ff8"
+    },
+    "diagnostics.connectionRefused.hint.workspace_required": {
+      "source": "326d9cfa92e2f049",
+      "output": "3fce685d89fd6513"
+    },
+    "diagnostics.connectionRefused.no_connection": {
+      "source": "c34170bab732c07f",
+      "output": "d863a04960e9073d"
+    },
+    "diagnostics.connectionRefused.nobodyPaid": {
+      "source": "095063ab0182c959",
+      "output": "1b4e1956fea92c85"
+    },
+    "diagnostics.connectionRefused.principal_required": {
+      "source": "5ba19f1d6a5aafe1",
+      "output": "45ccc3571fb104f5"
+    },
+    "diagnostics.connectionRefused.purpose_not_allowed": {
+      "source": "de96090e27164c5b",
+      "output": "8ce290e27f8afbc9"
+    },
+    "diagnostics.connectionRefused.scope_not_allowed": {
+      "source": "8c83d1f28b2807ac",
+      "output": "3b1ee9f9626949a5"
+    },
+    "diagnostics.connectionRefused.workspace_required": {
+      "source": "cea29883fc760908",
+      "output": "3b7e0d0b6bef75e1"
+    },
     "diagnostics.incompleteTurn.attempts": {
       "source": "7075590937ef17d7",
       "output": "da4336abac4f0a58"
@@ -105659,28 +107159,40 @@
       "output": "a34c9be299698591"
     },
     "diagnostics.keyRefused.creditsDeploymentKey": {
-      "source": "bd3e0f39e35a3b83",
-      "output": "837d807738a988e5"
+      "source": "b7972a6e77b8cae6",
+      "output": "93469598cd659e7a"
     },
     "diagnostics.keyRefused.creditsOwnKey": {
-      "source": "4e0cff5399a77abf",
-      "output": "a8c75c2f84bd66dd"
+      "source": "d6d0b1e7e558602c",
+      "output": "87b0c17a9f6f1816"
+    },
+    "diagnostics.keyRefused.creditsPersonalKey": {
+      "source": "e4bd8b7cd6de0a39",
+      "output": "f144c226d519f3cb"
     },
     "diagnostics.keyRefused.hintDeploymentKey": {
       "source": "06c36eb832cb328f",
       "output": "45851fbc7145f684"
     },
     "diagnostics.keyRefused.hintOwnKey": {
-      "source": "f7d6bce26559b19e",
-      "output": "d46efbce6510c13d"
+      "source": "4061a00625f89445",
+      "output": "d0791d49dcd9e108"
+    },
+    "diagnostics.keyRefused.hintPersonalKey": {
+      "source": "e509f0fbf718c080",
+      "output": "eed25cfda6bf5307"
     },
     "diagnostics.keyRefused.invalidDeploymentKey": {
-      "source": "a2a9d8105caaad35",
-      "output": "a9a82721ee6ee533"
+      "source": "f5e9abbbf62053c4",
+      "output": "bdba5bc091be0565"
     },
     "diagnostics.keyRefused.invalidOwnKey": {
-      "source": "cf73315e8d0eb009",
-      "output": "6e43c71e5bedc29e"
+      "source": "4e014cee21a0d394",
+      "output": "5789bf4bd4f7794c"
+    },
+    "diagnostics.keyRefused.invalidPersonalKey": {
+      "source": "b1129aaed5419a1f",
+      "output": "80a51583fa16178b"
     },
     "diagnostics.keyUnreadable.hint.noEncryptionKey": {
       "source": "7a2d1fd09ef6825b",
@@ -105725,6 +107237,30 @@
     "diagnostics.noEligibleProvider.unknown": {
       "source": "10b9ca1c6a47de87",
       "output": "c4fe2b30b18a6bfb"
+    },
+    "diagnostics.personalProviderFailed.fallbacksTried": {
+      "source": "8d5a636872f79322",
+      "output": "c5fbc66276fe23a2"
+    },
+    "diagnostics.personalProviderFailed.hintOrder": {
+      "source": "e2d487686550dbfb",
+      "output": "1c6419be5b8cb4ed"
+    },
+    "diagnostics.personalProviderFailed.hintOrdered": {
+      "source": "a0a9a5b51b6af95d",
+      "output": "900c1c8d4c390a25"
+    },
+    "diagnostics.personalProviderFailed.nobodyElse": {
+      "source": "9e16ece512c88c93",
+      "output": "8e7a12dfaed7b1dc"
+    },
+    "diagnostics.personalProviderFailed.outage": {
+      "source": "c9a3459190bab902",
+      "output": "e1fcd84357d2ee72"
+    },
+    "diagnostics.personalProviderFailed.rate_limit": {
+      "source": "1652f8954a2c4236",
+      "output": "526307214fc1c2b3"
     },
     "diagnostics.runTimeout.effort.high": {
       "source": "fc240afbc771dd72",
@@ -110482,6 +112018,14 @@
       "source": "6f4ccccd531fbcba",
       "output": "f892e08697bc0962"
     },
+    "errors.codes.ai_connection_route_invalid": {
+      "source": "b1f4d4dbf0e1d41c",
+      "output": "bb8c8f921722b89f"
+    },
+    "errors.codes.ai_connection_secret_from_run": {
+      "source": "59f463cb1ec00c79",
+      "output": "83827e6c10a61077"
+    },
     "errors.codes.ai_conversation_compacting": {
       "source": "8826115c8d5dbccf",
       "output": "c59e3274dac4efe8"
@@ -114077,6 +115621,34 @@
     "features.echtzeit.where": {
       "source": "39defaaa66573477",
       "output": "4215c9fb9192694f"
+    },
+    "features.eigene-ki-verbindungen.details.p1": {
+      "source": "90fa614eb69c2307",
+      "output": "5b8d8940024c9168"
+    },
+    "features.eigene-ki-verbindungen.details.p2": {
+      "source": "9443e2a874f99254",
+      "output": "f561fa012507a315"
+    },
+    "features.eigene-ki-verbindungen.details.p3": {
+      "source": "846387ccf7f69ec2",
+      "output": "ebc876db4cc4e563"
+    },
+    "features.eigene-ki-verbindungen.details.p4": {
+      "source": "75d0543ce0923116",
+      "output": "52a482005bd44f9c"
+    },
+    "features.eigene-ki-verbindungen.summary": {
+      "source": "bc56f9a9645a9464",
+      "output": "e19b834fb50ee86d"
+    },
+    "features.eigene-ki-verbindungen.title": {
+      "source": "31c23af7d6a2dab5",
+      "output": "49087322c95e8e33"
+    },
+    "features.eigene-ki-verbindungen.where": {
+      "source": "b5aa1953187d61fa",
+      "output": "b8ac5858c2e84f86"
     },
     "features.eigene-schluessel.details.p1": {
       "source": "2efc5c33118c202c",
@@ -120086,6 +121658,34 @@
       "source": "122b14e7a03566dd",
       "output": "2376537c3aab6637"
     },
+    "runInspector.timeline.connectionChosen": {
+      "source": "d3def84ac6b2b248",
+      "output": "6fe6058537c42236"
+    },
+    "runInspector.timeline.connectionFallback": {
+      "source": "8752f46450569b09",
+      "output": "7604fccad1e8c010"
+    },
+    "runInspector.timeline.connectionFallbacks": {
+      "source": "4679c6cc79f23af1",
+      "output": "9eb986236011e2c8"
+    },
+    "runInspector.timeline.connectionModel": {
+      "source": "2412e377b5e07dfe",
+      "output": "b5b1502fe0fa15aa"
+    },
+    "runInspector.timeline.connectionReason": {
+      "source": "a9afbef9069aed09",
+      "output": "384ce8428785bcb1"
+    },
+    "runInspector.timeline.connectionRefusedBy": {
+      "source": "cd9c35fd1604d9e9",
+      "output": "2a2a5ea97a0b8518"
+    },
+    "runInspector.timeline.connectionSkipped": {
+      "source": "0e6eaf1a1871bbaf",
+      "output": "a497a589a1b964bb"
+    },
     "runInspector.timeline.context": {
       "source": "ebad33e855c8f771",
       "output": "1f390b5c72580a42"
@@ -121245,6 +122845,14 @@
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
+    },
+    "settings.dialog.sections.aiProviders.intro": {
+      "source": "d69365aa66e3c883",
+      "output": "04386b3b4ca471e5"
+    },
+    "settings.dialog.sections.aiProviders.label": {
+      "source": "4841e547fcd48441",
+      "output": "a37167493447ebc2"
     },
     "settings.dialog.sections.appearance.intro": {
       "source": "0300e115de7bc50d",
@@ -126262,6 +127870,14 @@
       "source": "8bcea40eef8b74d2",
       "output": "5091e364318e5e1c"
     },
+    "shell.paletteCommands.settingsSections.aiProviders.keywords": {
+      "source": "63e62667f63fb322",
+      "output": "5fca425b8505f34d"
+    },
+    "shell.paletteCommands.settingsSections.aiProviders.label": {
+      "source": "f15a4f674d28b8c8",
+      "output": "e9d67a9272404a06"
+    },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
       "source": "2446fc129821c48f",
       "output": "3e0bae4f901cfca3"
@@ -129816,6 +131432,214 @@
     }
   },
   "nl": {
+    "account.aiProviders.add": {
+      "source": "d34c0efb6e98448a",
+      "output": "20094fdb4eefdb03"
+    },
+    "account.aiProviders.addIntro": {
+      "source": "57ad9e13269a1847",
+      "output": "df131f618468519d"
+    },
+    "account.aiProviders.addTitle": {
+      "source": "92fef115dab20c6b",
+      "output": "f9183c12c9f22010"
+    },
+    "account.aiProviders.added": {
+      "source": "aa9ea118c38e5541",
+      "output": "defbb1060f70fdab"
+    },
+    "account.aiProviders.delete": {
+      "source": "6c2d352161df5809",
+      "output": "d6c44c3e95df5008"
+    },
+    "account.aiProviders.deleteDescription": {
+      "source": "f5c8595041fef254",
+      "output": "fdfc33c0c8bb93cd"
+    },
+    "account.aiProviders.deleteTitle": {
+      "source": "eaa35fba2cc9ecba",
+      "output": "c82dd50d54d0aa4a"
+    },
+    "account.aiProviders.disable": {
+      "source": "5f11c8bc8d89e025",
+      "output": "257f2547a047578d"
+    },
+    "account.aiProviders.edit": {
+      "source": "84e45ee7341134db",
+      "output": "ea89b5636546c3cc"
+    },
+    "account.aiProviders.emptyDescription": {
+      "source": "c32d3d22822a7ca4",
+      "output": "09790d4d1070ad1e"
+    },
+    "account.aiProviders.emptyTitle": {
+      "source": "00fea7635de09072",
+      "output": "17620e7ca0e8aae1"
+    },
+    "account.aiProviders.enable": {
+      "source": "a64f4d09eac150cd",
+      "output": "5ee6b113d417c3a0"
+    },
+    "account.aiProviders.endsWith": {
+      "source": "6915d2ba8f7f4ce5",
+      "output": "1fb320b56b2e7993"
+    },
+    "account.aiProviders.footnote": {
+      "source": "b6c9d9a45b9650a5",
+      "output": "8ee35a597558c476"
+    },
+    "account.aiProviders.hintUnknown": {
+      "source": "f91a7bb065973d91",
+      "output": "46c960524f5bf5f4"
+    },
+    "account.aiProviders.keyLabel": {
+      "source": "1fbd7a00cacba0b8",
+      "output": "1dcc011996ad8333"
+    },
+    "account.aiProviders.labelLabel": {
+      "source": "dcd1d5223f73b3a9",
+      "output": "eca46fcab2ab68be"
+    },
+    "account.aiProviders.lastUsed": {
+      "source": "8afe170731f5f014",
+      "output": "0c5394751a010d4b"
+    },
+    "account.aiProviders.loading": {
+      "source": "a941ea3a718cb15b",
+      "output": "5e0fe0cfa6817046"
+    },
+    "account.aiProviders.moveDown": {
+      "source": "04378aad8c3b081f",
+      "output": "96304c20b646fdf4"
+    },
+    "account.aiProviders.moveUp": {
+      "source": "f967fd133ecdd563",
+      "output": "7c70a18b452bd73b"
+    },
+    "account.aiProviders.neverUsed": {
+      "source": "8bf8855e90592900",
+      "output": "8abfd1c077b2d5f5"
+    },
+    "account.aiProviders.orderAdd": {
+      "source": "3d39218d7286f654",
+      "output": "7d39f04e748553a3"
+    },
+    "account.aiProviders.orderAddPlaceholder": {
+      "source": "a3ce9f7badadb3a2",
+      "output": "e7f4d58f00fd387a"
+    },
+    "account.aiProviders.orderEmpty": {
+      "source": "e28d9c0c57d80c36",
+      "output": "b734481345900217"
+    },
+    "account.aiProviders.orderIntro": {
+      "source": "e74f5b1011417a61",
+      "output": "194e6340ac3a55db"
+    },
+    "account.aiProviders.orderTitle": {
+      "source": "394366cd95e2d034",
+      "output": "81905767b98608d4"
+    },
+    "account.aiProviders.problems.invalid_key": {
+      "source": "069693dac160b6dd",
+      "output": "cb613accda411edf"
+    },
+    "account.aiProviders.problems.no_credits": {
+      "source": "e135e630dc131e42",
+      "output": "1012ecb3f7d0f310"
+    },
+    "account.aiProviders.problems.not_testable": {
+      "source": "4a21bd417c297a40",
+      "output": "3ff688a9a3467508"
+    },
+    "account.aiProviders.problems.rate_limited": {
+      "source": "f15597acafb8c3b7",
+      "output": "f3e562714f79d61e"
+    },
+    "account.aiProviders.problems.unreachable": {
+      "source": "dfdc9dc3c8f2cc6b",
+      "output": "9b71ef94a0e9d7ec"
+    },
+    "account.aiProviders.providerHints.cline": {
+      "source": "b8a49ca246288c0d",
+      "output": "217e178b7ca3a499"
+    },
+    "account.aiProviders.providerHints.openrouter": {
+      "source": "0f74f619bef995d9",
+      "output": "caec26934f6de96a"
+    },
+    "account.aiProviders.providerHints.synthetic": {
+      "source": "3adc6f83a9183a70",
+      "output": "cacfa65608c49178"
+    },
+    "account.aiProviders.providerLabel": {
+      "source": "9080a78b3e99c70f",
+      "output": "472590ae974d4c1f"
+    },
+    "account.aiProviders.quota.limit": {
+      "source": "48f76ada6ac0983c",
+      "output": "e18733b5ec2b7488"
+    },
+    "account.aiProviders.quota.remaining": {
+      "source": "79ea3e4128a24584",
+      "output": "a9ba9fa439600bd3"
+    },
+    "account.aiProviders.quota.requests": {
+      "source": "5dfb5bcd667e7830",
+      "output": "2c4b1b70465ad386"
+    },
+    "account.aiProviders.quota.usd": {
+      "source": "a26cdf3a6e709124",
+      "output": "a26cdf3a6e709124"
+    },
+    "account.aiProviders.quota.used": {
+      "source": "906ff79531b356ef",
+      "output": "5514c75bf2b38e02"
+    },
+    "account.aiProviders.removeFromOrder": {
+      "source": "4c3e8ff43a419570",
+      "output": "ef837872ce2d9cf8"
+    },
+    "account.aiProviders.replaceKeyLabel": {
+      "source": "db5aa6c7d4641b47",
+      "output": "cdbbe43e21e0f0c1"
+    },
+    "account.aiProviders.replaceKeyPlaceholder": {
+      "source": "7cd3a3404752103a",
+      "output": "9b2d4ae9182e8a07"
+    },
+    "account.aiProviders.save": {
+      "source": "f6b2ff39f540eb81",
+      "output": "3caa6d88a258af55"
+    },
+    "account.aiProviders.status.ACTIVE": {
+      "source": "8163454f378f0814",
+      "output": "de9f5d2dd16fa56b"
+    },
+    "account.aiProviders.status.DISABLED": {
+      "source": "55ee9b8e5814dfb1",
+      "output": "5ef51f94052f0b2d"
+    },
+    "account.aiProviders.status.REVOKED": {
+      "source": "d1a9bdb8adc5263a",
+      "output": "23557b2aa6e37b44"
+    },
+    "account.aiProviders.test": {
+      "source": "1a63a30def6226a1",
+      "output": "1a63a30def6226a1"
+    },
+    "account.aiProviders.testOk": {
+      "source": "4993ca0f6de05b74",
+      "output": "62ad331f9dd22664"
+    },
+    "account.aiProviders.title": {
+      "source": "7f6a5079ad596334",
+      "output": "0ad959d0b43d7fcc"
+    },
+    "account.aiProviders.unavailable": {
+      "source": "4545bc26c5fd8482",
+      "output": "17ac6fd13999cc83"
+    },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
       "output": "8d9b161147e2db75"
@@ -131351,6 +133175,10 @@
     "admin.modelProviders.openrouter": {
       "source": "eb70c3bc14fa7ae1",
       "output": "eb70c3bc14fa7ae1"
+    },
+    "admin.modelProviders.synthetic": {
+      "source": "0fdc3ee175ef7383",
+      "output": "becb26db937f82d4"
     },
     "admin.models.actionsFor": {
       "source": "f03a177cc1774f2e",
@@ -138084,6 +139912,82 @@
       "source": "4ed4ed7757b5e0d4",
       "output": "aaef668843d6c94b"
     },
+    "diagnostics.connectionRefused.connection_ambiguous": {
+      "source": "305289c902f2502e",
+      "output": "e0044fcffc74efc1"
+    },
+    "diagnostics.connectionRefused.connection_disabled": {
+      "source": "20ddd075dc443ac7",
+      "output": "6314f71c03b034c6"
+    },
+    "diagnostics.connectionRefused.connection_not_found": {
+      "source": "6a75b7ea0e420966",
+      "output": "0b65036ad72d4381"
+    },
+    "diagnostics.connectionRefused.connection_revoked": {
+      "source": "c968dd9ba4f35757",
+      "output": "63db68173bb612cc"
+    },
+    "diagnostics.connectionRefused.hint.connection_ambiguous": {
+      "source": "1496fdfda6f13356",
+      "output": "320bb9bd7c178919"
+    },
+    "diagnostics.connectionRefused.hint.connection_disabled": {
+      "source": "453c2160841be781",
+      "output": "c7f3a2c58eeab33f"
+    },
+    "diagnostics.connectionRefused.hint.connection_not_found": {
+      "source": "b905a36c7becea03",
+      "output": "68df185ffb89fcc1"
+    },
+    "diagnostics.connectionRefused.hint.connection_revoked": {
+      "source": "7f3dd83455706364",
+      "output": "28d70cd136d9be7b"
+    },
+    "diagnostics.connectionRefused.hint.no_connection": {
+      "source": "2535ac7249de0a3c",
+      "output": "0c31b9352413bfa9"
+    },
+    "diagnostics.connectionRefused.hint.principal_required": {
+      "source": "5e51b85a37309f13",
+      "output": "892a1f0f7d1d63ad"
+    },
+    "diagnostics.connectionRefused.hint.purpose_not_allowed": {
+      "source": "c33e495898ed1e04",
+      "output": "6c1cfa0a4d19f2ee"
+    },
+    "diagnostics.connectionRefused.hint.scope_not_allowed": {
+      "source": "692cb968e24190e8",
+      "output": "930ba295f1009099"
+    },
+    "diagnostics.connectionRefused.hint.workspace_required": {
+      "source": "326d9cfa92e2f049",
+      "output": "5ffbba0355f3ed71"
+    },
+    "diagnostics.connectionRefused.no_connection": {
+      "source": "c34170bab732c07f",
+      "output": "1aded98bdac400e8"
+    },
+    "diagnostics.connectionRefused.nobodyPaid": {
+      "source": "095063ab0182c959",
+      "output": "4bd41ed9e15b0b55"
+    },
+    "diagnostics.connectionRefused.principal_required": {
+      "source": "5ba19f1d6a5aafe1",
+      "output": "63e9c2717d4bf4f1"
+    },
+    "diagnostics.connectionRefused.purpose_not_allowed": {
+      "source": "de96090e27164c5b",
+      "output": "de62c0032d09ee91"
+    },
+    "diagnostics.connectionRefused.scope_not_allowed": {
+      "source": "8c83d1f28b2807ac",
+      "output": "99e8908e52275e5d"
+    },
+    "diagnostics.connectionRefused.workspace_required": {
+      "source": "cea29883fc760908",
+      "output": "e4cb2adcdcce16a1"
+    },
     "diagnostics.incompleteTurn.attempts": {
       "source": "7075590937ef17d7",
       "output": "be7c543d6e33cccf"
@@ -138113,28 +140017,40 @@
       "output": "365f39b8c5a4a207"
     },
     "diagnostics.keyRefused.creditsDeploymentKey": {
-      "source": "bd3e0f39e35a3b83",
-      "output": "e80e1df29b601fab"
+      "source": "b7972a6e77b8cae6",
+      "output": "9aa3ba63779bae7d"
     },
     "diagnostics.keyRefused.creditsOwnKey": {
-      "source": "4e0cff5399a77abf",
-      "output": "06e6b51cdf48a5d7"
+      "source": "d6d0b1e7e558602c",
+      "output": "c5827b465dde9ec2"
+    },
+    "diagnostics.keyRefused.creditsPersonalKey": {
+      "source": "e4bd8b7cd6de0a39",
+      "output": "af91119ffdbd7c83"
     },
     "diagnostics.keyRefused.hintDeploymentKey": {
       "source": "06c36eb832cb328f",
       "output": "cdc2914a995deabc"
     },
     "diagnostics.keyRefused.hintOwnKey": {
-      "source": "f7d6bce26559b19e",
-      "output": "d3b0f55fdef644af"
+      "source": "4061a00625f89445",
+      "output": "6a053ffbf89b5db8"
+    },
+    "diagnostics.keyRefused.hintPersonalKey": {
+      "source": "e509f0fbf718c080",
+      "output": "0567c36620088627"
     },
     "diagnostics.keyRefused.invalidDeploymentKey": {
-      "source": "a2a9d8105caaad35",
-      "output": "f96f2136bdae1aad"
+      "source": "f5e9abbbf62053c4",
+      "output": "028257a958fd3e4e"
     },
     "diagnostics.keyRefused.invalidOwnKey": {
-      "source": "cf73315e8d0eb009",
-      "output": "1b930d963723477f"
+      "source": "4e014cee21a0d394",
+      "output": "98e41269ca51a699"
+    },
+    "diagnostics.keyRefused.invalidPersonalKey": {
+      "source": "b1129aaed5419a1f",
+      "output": "ac02ac759e0b7456"
     },
     "diagnostics.keyUnreadable.hint.noEncryptionKey": {
       "source": "7a2d1fd09ef6825b",
@@ -138179,6 +140095,30 @@
     "diagnostics.noEligibleProvider.unknown": {
       "source": "10b9ca1c6a47de87",
       "output": "063f73d6a7e5928a"
+    },
+    "diagnostics.personalProviderFailed.fallbacksTried": {
+      "source": "8d5a636872f79322",
+      "output": "7140fe682b7e060f"
+    },
+    "diagnostics.personalProviderFailed.hintOrder": {
+      "source": "e2d487686550dbfb",
+      "output": "6493dbe36b9fdb1e"
+    },
+    "diagnostics.personalProviderFailed.hintOrdered": {
+      "source": "a0a9a5b51b6af95d",
+      "output": "ddac68a5ae6ac9f3"
+    },
+    "diagnostics.personalProviderFailed.nobodyElse": {
+      "source": "9e16ece512c88c93",
+      "output": "377a710a916e2a69"
+    },
+    "diagnostics.personalProviderFailed.outage": {
+      "source": "c9a3459190bab902",
+      "output": "c68f89c348548cc0"
+    },
+    "diagnostics.personalProviderFailed.rate_limit": {
+      "source": "1652f8954a2c4236",
+      "output": "b8c1ed8dcea53602"
     },
     "diagnostics.runTimeout.effort.high": {
       "source": "fc240afbc771dd72",
@@ -142936,6 +144876,14 @@
       "source": "6f4ccccd531fbcba",
       "output": "4dbe5ad9f04633ef"
     },
+    "errors.codes.ai_connection_route_invalid": {
+      "source": "b1f4d4dbf0e1d41c",
+      "output": "5b919c2c1a5ebf8c"
+    },
+    "errors.codes.ai_connection_secret_from_run": {
+      "source": "59f463cb1ec00c79",
+      "output": "9799b3b5aa9556e9"
+    },
     "errors.codes.ai_conversation_compacting": {
       "source": "8826115c8d5dbccf",
       "output": "644a7d88af7ccbcb"
@@ -146531,6 +148479,34 @@
     "features.echtzeit.where": {
       "source": "39defaaa66573477",
       "output": "396a4c51449997e8"
+    },
+    "features.eigene-ki-verbindungen.details.p1": {
+      "source": "90fa614eb69c2307",
+      "output": "d07f792e007c47db"
+    },
+    "features.eigene-ki-verbindungen.details.p2": {
+      "source": "9443e2a874f99254",
+      "output": "67dfb24d664b5b13"
+    },
+    "features.eigene-ki-verbindungen.details.p3": {
+      "source": "846387ccf7f69ec2",
+      "output": "f54782e8a1b43900"
+    },
+    "features.eigene-ki-verbindungen.details.p4": {
+      "source": "75d0543ce0923116",
+      "output": "7112838f07f85606"
+    },
+    "features.eigene-ki-verbindungen.summary": {
+      "source": "bc56f9a9645a9464",
+      "output": "3a8c2cbcc4280f3e"
+    },
+    "features.eigene-ki-verbindungen.title": {
+      "source": "31c23af7d6a2dab5",
+      "output": "81971768ecedab7e"
+    },
+    "features.eigene-ki-verbindungen.where": {
+      "source": "b5aa1953187d61fa",
+      "output": "dfe208192c20fb22"
     },
     "features.eigene-schluessel.details.p1": {
       "source": "2efc5c33118c202c",
@@ -152540,6 +154516,34 @@
       "source": "122b14e7a03566dd",
       "output": "0f3fd9e04764ad4b"
     },
+    "runInspector.timeline.connectionChosen": {
+      "source": "d3def84ac6b2b248",
+      "output": "7ecc61f66f55616b"
+    },
+    "runInspector.timeline.connectionFallback": {
+      "source": "8752f46450569b09",
+      "output": "0344982b76461ebb"
+    },
+    "runInspector.timeline.connectionFallbacks": {
+      "source": "4679c6cc79f23af1",
+      "output": "a2bfd91e99778dbd"
+    },
+    "runInspector.timeline.connectionModel": {
+      "source": "2412e377b5e07dfe",
+      "output": "f2326849f6a3aba1"
+    },
+    "runInspector.timeline.connectionReason": {
+      "source": "a9afbef9069aed09",
+      "output": "fd91e20e4a0b9f07"
+    },
+    "runInspector.timeline.connectionRefusedBy": {
+      "source": "cd9c35fd1604d9e9",
+      "output": "bca3cd4cc555a66d"
+    },
+    "runInspector.timeline.connectionSkipped": {
+      "source": "0e6eaf1a1871bbaf",
+      "output": "4f0c475b9ec23d9a"
+    },
     "runInspector.timeline.context": {
       "source": "ebad33e855c8f771",
       "output": "7b29ca8758b07a97"
@@ -153699,6 +155703,14 @@
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
       "output": "11fb682be0a0233d"
+    },
+    "settings.dialog.sections.aiProviders.intro": {
+      "source": "d69365aa66e3c883",
+      "output": "c562635b17ebefa9"
+    },
+    "settings.dialog.sections.aiProviders.label": {
+      "source": "4841e547fcd48441",
+      "output": "9a84555e058f33e5"
     },
     "settings.dialog.sections.appearance.intro": {
       "source": "0300e115de7bc50d",
@@ -158716,6 +160728,14 @@
       "source": "8bcea40eef8b74d2",
       "output": "a14505d655d3da55"
     },
+    "shell.paletteCommands.settingsSections.aiProviders.keywords": {
+      "source": "63e62667f63fb322",
+      "output": "827e036e31dc8c8e"
+    },
+    "shell.paletteCommands.settingsSections.aiProviders.label": {
+      "source": "f15a4f674d28b8c8",
+      "output": "3ee667232ddabe2d"
+    },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
       "source": "2446fc129821c48f",
       "output": "9acbfec66bb6f0f6"
@@ -162270,6 +164290,214 @@
     }
   },
   "pl": {
+    "account.aiProviders.add": {
+      "source": "d34c0efb6e98448a",
+      "output": "6caa5f4498e5bfc1"
+    },
+    "account.aiProviders.addIntro": {
+      "source": "57ad9e13269a1847",
+      "output": "b93eed4ba19195ea"
+    },
+    "account.aiProviders.addTitle": {
+      "source": "92fef115dab20c6b",
+      "output": "fe045e85f85d72cc"
+    },
+    "account.aiProviders.added": {
+      "source": "aa9ea118c38e5541",
+      "output": "b94882b714fb7a7a"
+    },
+    "account.aiProviders.delete": {
+      "source": "6c2d352161df5809",
+      "output": "ae2d7e6c046a5b00"
+    },
+    "account.aiProviders.deleteDescription": {
+      "source": "f5c8595041fef254",
+      "output": "e1525143d36eb5f5"
+    },
+    "account.aiProviders.deleteTitle": {
+      "source": "eaa35fba2cc9ecba",
+      "output": "33541721eb54990e"
+    },
+    "account.aiProviders.disable": {
+      "source": "5f11c8bc8d89e025",
+      "output": "dacc6959efcb11a2"
+    },
+    "account.aiProviders.edit": {
+      "source": "84e45ee7341134db",
+      "output": "6ebdce7fbd01f5e9"
+    },
+    "account.aiProviders.emptyDescription": {
+      "source": "c32d3d22822a7ca4",
+      "output": "6ea520b130d8a694"
+    },
+    "account.aiProviders.emptyTitle": {
+      "source": "00fea7635de09072",
+      "output": "1fdc3f7412fd2c91"
+    },
+    "account.aiProviders.enable": {
+      "source": "a64f4d09eac150cd",
+      "output": "9635286a093bac3f"
+    },
+    "account.aiProviders.endsWith": {
+      "source": "6915d2ba8f7f4ce5",
+      "output": "4ada485eca1e50f6"
+    },
+    "account.aiProviders.footnote": {
+      "source": "b6c9d9a45b9650a5",
+      "output": "0fe18c4de9300e1d"
+    },
+    "account.aiProviders.hintUnknown": {
+      "source": "f91a7bb065973d91",
+      "output": "a2d1690f2a3aa192"
+    },
+    "account.aiProviders.keyLabel": {
+      "source": "1fbd7a00cacba0b8",
+      "output": "0d0909a41b379dd2"
+    },
+    "account.aiProviders.labelLabel": {
+      "source": "dcd1d5223f73b3a9",
+      "output": "34b875358adda283"
+    },
+    "account.aiProviders.lastUsed": {
+      "source": "8afe170731f5f014",
+      "output": "cde52bce942e325a"
+    },
+    "account.aiProviders.loading": {
+      "source": "a941ea3a718cb15b",
+      "output": "74655f5f80ccfd48"
+    },
+    "account.aiProviders.moveDown": {
+      "source": "04378aad8c3b081f",
+      "output": "b912d6219ea23bd2"
+    },
+    "account.aiProviders.moveUp": {
+      "source": "f967fd133ecdd563",
+      "output": "70a1941144d2eeab"
+    },
+    "account.aiProviders.neverUsed": {
+      "source": "8bf8855e90592900",
+      "output": "4e565c300fabebfc"
+    },
+    "account.aiProviders.orderAdd": {
+      "source": "3d39218d7286f654",
+      "output": "a0cb62a2885bb5c3"
+    },
+    "account.aiProviders.orderAddPlaceholder": {
+      "source": "a3ce9f7badadb3a2",
+      "output": "7b1752ee641a7f19"
+    },
+    "account.aiProviders.orderEmpty": {
+      "source": "e28d9c0c57d80c36",
+      "output": "9b6a79b3b6a32be9"
+    },
+    "account.aiProviders.orderIntro": {
+      "source": "e74f5b1011417a61",
+      "output": "f1d5696ad081b702"
+    },
+    "account.aiProviders.orderTitle": {
+      "source": "394366cd95e2d034",
+      "output": "1971c6e3537a6ae6"
+    },
+    "account.aiProviders.problems.invalid_key": {
+      "source": "069693dac160b6dd",
+      "output": "897d277d02884987"
+    },
+    "account.aiProviders.problems.no_credits": {
+      "source": "e135e630dc131e42",
+      "output": "3c3ad98fb923ab30"
+    },
+    "account.aiProviders.problems.not_testable": {
+      "source": "4a21bd417c297a40",
+      "output": "a441c4f01d09246e"
+    },
+    "account.aiProviders.problems.rate_limited": {
+      "source": "f15597acafb8c3b7",
+      "output": "e30daec8b45403ad"
+    },
+    "account.aiProviders.problems.unreachable": {
+      "source": "dfdc9dc3c8f2cc6b",
+      "output": "5eefd56ba83e577c"
+    },
+    "account.aiProviders.providerHints.cline": {
+      "source": "b8a49ca246288c0d",
+      "output": "836786eb184a0196"
+    },
+    "account.aiProviders.providerHints.openrouter": {
+      "source": "0f74f619bef995d9",
+      "output": "f69382054213383a"
+    },
+    "account.aiProviders.providerHints.synthetic": {
+      "source": "3adc6f83a9183a70",
+      "output": "6f46520eec18e89a"
+    },
+    "account.aiProviders.providerLabel": {
+      "source": "9080a78b3e99c70f",
+      "output": "917e6aa3eaba26e1"
+    },
+    "account.aiProviders.quota.limit": {
+      "source": "48f76ada6ac0983c",
+      "output": "42a07cd005df0ca2"
+    },
+    "account.aiProviders.quota.remaining": {
+      "source": "79ea3e4128a24584",
+      "output": "a97793acd5f9f27d"
+    },
+    "account.aiProviders.quota.requests": {
+      "source": "5dfb5bcd667e7830",
+      "output": "36dbebb60b920d50"
+    },
+    "account.aiProviders.quota.usd": {
+      "source": "a26cdf3a6e709124",
+      "output": "a26cdf3a6e709124"
+    },
+    "account.aiProviders.quota.used": {
+      "source": "906ff79531b356ef",
+      "output": "0a6dd7d3a14dc486"
+    },
+    "account.aiProviders.removeFromOrder": {
+      "source": "4c3e8ff43a419570",
+      "output": "a1a3bad0f16e321b"
+    },
+    "account.aiProviders.replaceKeyLabel": {
+      "source": "db5aa6c7d4641b47",
+      "output": "8ceb1229c4034c85"
+    },
+    "account.aiProviders.replaceKeyPlaceholder": {
+      "source": "7cd3a3404752103a",
+      "output": "76699dec1dd85185"
+    },
+    "account.aiProviders.save": {
+      "source": "f6b2ff39f540eb81",
+      "output": "b6a0c0c469c5b62d"
+    },
+    "account.aiProviders.status.ACTIVE": {
+      "source": "8163454f378f0814",
+      "output": "2303c091d06c8b5b"
+    },
+    "account.aiProviders.status.DISABLED": {
+      "source": "55ee9b8e5814dfb1",
+      "output": "b193b1fb34cf2398"
+    },
+    "account.aiProviders.status.REVOKED": {
+      "source": "d1a9bdb8adc5263a",
+      "output": "370789ef6cec5a46"
+    },
+    "account.aiProviders.test": {
+      "source": "1a63a30def6226a1",
+      "output": "e721ee06bb9b8e3a"
+    },
+    "account.aiProviders.testOk": {
+      "source": "4993ca0f6de05b74",
+      "output": "9e0f79dad6e8d614"
+    },
+    "account.aiProviders.title": {
+      "source": "7f6a5079ad596334",
+      "output": "d0b7cce981b5e5cb"
+    },
+    "account.aiProviders.unavailable": {
+      "source": "4545bc26c5fd8482",
+      "output": "81e4ff3a4bfbba31"
+    },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
       "output": "8d9b161147e2db75"
@@ -163805,6 +166033,10 @@
     "admin.modelProviders.openrouter": {
       "source": "eb70c3bc14fa7ae1",
       "output": "eb70c3bc14fa7ae1"
+    },
+    "admin.modelProviders.synthetic": {
+      "source": "0fdc3ee175ef7383",
+      "output": "e62158eaec0d0c3b"
     },
     "admin.models.actionsFor": {
       "source": "f03a177cc1774f2e",
@@ -170538,6 +172770,82 @@
       "source": "4ed4ed7757b5e0d4",
       "output": "692f128ba7db5472"
     },
+    "diagnostics.connectionRefused.connection_ambiguous": {
+      "source": "305289c902f2502e",
+      "output": "7982fa211aad1be4"
+    },
+    "diagnostics.connectionRefused.connection_disabled": {
+      "source": "20ddd075dc443ac7",
+      "output": "686bfa4122dcf741"
+    },
+    "diagnostics.connectionRefused.connection_not_found": {
+      "source": "6a75b7ea0e420966",
+      "output": "1e9433ed8f727281"
+    },
+    "diagnostics.connectionRefused.connection_revoked": {
+      "source": "c968dd9ba4f35757",
+      "output": "cb935803ae917284"
+    },
+    "diagnostics.connectionRefused.hint.connection_ambiguous": {
+      "source": "1496fdfda6f13356",
+      "output": "9655476286a5f7cc"
+    },
+    "diagnostics.connectionRefused.hint.connection_disabled": {
+      "source": "453c2160841be781",
+      "output": "3b95c2f503a03c85"
+    },
+    "diagnostics.connectionRefused.hint.connection_not_found": {
+      "source": "b905a36c7becea03",
+      "output": "88b9c5e9cf047691"
+    },
+    "diagnostics.connectionRefused.hint.connection_revoked": {
+      "source": "7f3dd83455706364",
+      "output": "3cf0301fcfd70ba3"
+    },
+    "diagnostics.connectionRefused.hint.no_connection": {
+      "source": "2535ac7249de0a3c",
+      "output": "0a4cbdb1938cc17d"
+    },
+    "diagnostics.connectionRefused.hint.principal_required": {
+      "source": "5e51b85a37309f13",
+      "output": "65ed515ec22727b1"
+    },
+    "diagnostics.connectionRefused.hint.purpose_not_allowed": {
+      "source": "c33e495898ed1e04",
+      "output": "3619efeba3bdd97c"
+    },
+    "diagnostics.connectionRefused.hint.scope_not_allowed": {
+      "source": "692cb968e24190e8",
+      "output": "5f391c4415c7f726"
+    },
+    "diagnostics.connectionRefused.hint.workspace_required": {
+      "source": "326d9cfa92e2f049",
+      "output": "a4e543c72b1d79db"
+    },
+    "diagnostics.connectionRefused.no_connection": {
+      "source": "c34170bab732c07f",
+      "output": "4af49dbcd36bd714"
+    },
+    "diagnostics.connectionRefused.nobodyPaid": {
+      "source": "095063ab0182c959",
+      "output": "1b7b80beff6eab5b"
+    },
+    "diagnostics.connectionRefused.principal_required": {
+      "source": "5ba19f1d6a5aafe1",
+      "output": "63c68f471be679df"
+    },
+    "diagnostics.connectionRefused.purpose_not_allowed": {
+      "source": "de96090e27164c5b",
+      "output": "9806b383e8bfcb50"
+    },
+    "diagnostics.connectionRefused.scope_not_allowed": {
+      "source": "8c83d1f28b2807ac",
+      "output": "a4d02a9381498339"
+    },
+    "diagnostics.connectionRefused.workspace_required": {
+      "source": "cea29883fc760908",
+      "output": "c59b1b5d455494da"
+    },
     "diagnostics.incompleteTurn.attempts": {
       "source": "7075590937ef17d7",
       "output": "e62244b668e3b328"
@@ -170567,28 +172875,40 @@
       "output": "367f33b340e5e3b9"
     },
     "diagnostics.keyRefused.creditsDeploymentKey": {
-      "source": "bd3e0f39e35a3b83",
-      "output": "66fcd3f364f6b307"
+      "source": "b7972a6e77b8cae6",
+      "output": "7ae6d029c6260d41"
     },
     "diagnostics.keyRefused.creditsOwnKey": {
-      "source": "4e0cff5399a77abf",
-      "output": "ba9eea8b23f42a8d"
+      "source": "d6d0b1e7e558602c",
+      "output": "ad84dc84d4ee784a"
+    },
+    "diagnostics.keyRefused.creditsPersonalKey": {
+      "source": "e4bd8b7cd6de0a39",
+      "output": "82aa0dd73f4b4754"
     },
     "diagnostics.keyRefused.hintDeploymentKey": {
       "source": "06c36eb832cb328f",
       "output": "bdf98bc1f2f56a2a"
     },
     "diagnostics.keyRefused.hintOwnKey": {
-      "source": "f7d6bce26559b19e",
-      "output": "e190ed47b56c1724"
+      "source": "4061a00625f89445",
+      "output": "e9270159c829939a"
+    },
+    "diagnostics.keyRefused.hintPersonalKey": {
+      "source": "e509f0fbf718c080",
+      "output": "13f671980c93569f"
     },
     "diagnostics.keyRefused.invalidDeploymentKey": {
-      "source": "a2a9d8105caaad35",
-      "output": "5d09ee32a25af6d7"
+      "source": "f5e9abbbf62053c4",
+      "output": "d1b9b2eff937b627"
     },
     "diagnostics.keyRefused.invalidOwnKey": {
-      "source": "cf73315e8d0eb009",
-      "output": "be6c1d69c6e9bf3c"
+      "source": "4e014cee21a0d394",
+      "output": "f4a16d5cc91510c2"
+    },
+    "diagnostics.keyRefused.invalidPersonalKey": {
+      "source": "b1129aaed5419a1f",
+      "output": "e080f74bee34ed31"
     },
     "diagnostics.keyUnreadable.hint.noEncryptionKey": {
       "source": "7a2d1fd09ef6825b",
@@ -170633,6 +172953,30 @@
     "diagnostics.noEligibleProvider.unknown": {
       "source": "10b9ca1c6a47de87",
       "output": "3fa141b4c7e1e5fa"
+    },
+    "diagnostics.personalProviderFailed.fallbacksTried": {
+      "source": "8d5a636872f79322",
+      "output": "e3bf3dfae028d517"
+    },
+    "diagnostics.personalProviderFailed.hintOrder": {
+      "source": "e2d487686550dbfb",
+      "output": "b1c0335de990b7aa"
+    },
+    "diagnostics.personalProviderFailed.hintOrdered": {
+      "source": "a0a9a5b51b6af95d",
+      "output": "1d285cbf1e1c4786"
+    },
+    "diagnostics.personalProviderFailed.nobodyElse": {
+      "source": "9e16ece512c88c93",
+      "output": "31f5252a270ff62a"
+    },
+    "diagnostics.personalProviderFailed.outage": {
+      "source": "c9a3459190bab902",
+      "output": "672eb8573f315031"
+    },
+    "diagnostics.personalProviderFailed.rate_limit": {
+      "source": "1652f8954a2c4236",
+      "output": "8d032bcf666f3d68"
     },
     "diagnostics.runTimeout.effort.high": {
       "source": "fc240afbc771dd72",
@@ -175390,6 +177734,14 @@
       "source": "6f4ccccd531fbcba",
       "output": "b33ab32629b52016"
     },
+    "errors.codes.ai_connection_route_invalid": {
+      "source": "b1f4d4dbf0e1d41c",
+      "output": "441a0f0034786004"
+    },
+    "errors.codes.ai_connection_secret_from_run": {
+      "source": "59f463cb1ec00c79",
+      "output": "deb30a702783b7c4"
+    },
     "errors.codes.ai_conversation_compacting": {
       "source": "8826115c8d5dbccf",
       "output": "610050c9b142c550"
@@ -178985,6 +181337,34 @@
     "features.echtzeit.where": {
       "source": "39defaaa66573477",
       "output": "88f1bf9705a71f05"
+    },
+    "features.eigene-ki-verbindungen.details.p1": {
+      "source": "90fa614eb69c2307",
+      "output": "48f8b8ea3535b08d"
+    },
+    "features.eigene-ki-verbindungen.details.p2": {
+      "source": "9443e2a874f99254",
+      "output": "c4c8f51999da2ff5"
+    },
+    "features.eigene-ki-verbindungen.details.p3": {
+      "source": "846387ccf7f69ec2",
+      "output": "90680232abae90b9"
+    },
+    "features.eigene-ki-verbindungen.details.p4": {
+      "source": "75d0543ce0923116",
+      "output": "89035571eb35730e"
+    },
+    "features.eigene-ki-verbindungen.summary": {
+      "source": "bc56f9a9645a9464",
+      "output": "806e2e286532bea1"
+    },
+    "features.eigene-ki-verbindungen.title": {
+      "source": "31c23af7d6a2dab5",
+      "output": "75fb453a8771feaa"
+    },
+    "features.eigene-ki-verbindungen.where": {
+      "source": "b5aa1953187d61fa",
+      "output": "6839aa7af3e83bc2"
     },
     "features.eigene-schluessel.details.p1": {
       "source": "2efc5c33118c202c",
@@ -184994,6 +187374,34 @@
       "source": "122b14e7a03566dd",
       "output": "b7f9f6e026dbc302"
     },
+    "runInspector.timeline.connectionChosen": {
+      "source": "d3def84ac6b2b248",
+      "output": "adee59db0062ad76"
+    },
+    "runInspector.timeline.connectionFallback": {
+      "source": "8752f46450569b09",
+      "output": "839bbaa015c8710d"
+    },
+    "runInspector.timeline.connectionFallbacks": {
+      "source": "4679c6cc79f23af1",
+      "output": "5bc4ad438d1f661c"
+    },
+    "runInspector.timeline.connectionModel": {
+      "source": "2412e377b5e07dfe",
+      "output": "f2326849f6a3aba1"
+    },
+    "runInspector.timeline.connectionReason": {
+      "source": "a9afbef9069aed09",
+      "output": "7b45fb91df3d228e"
+    },
+    "runInspector.timeline.connectionRefusedBy": {
+      "source": "cd9c35fd1604d9e9",
+      "output": "d9d7f52e4a40935c"
+    },
+    "runInspector.timeline.connectionSkipped": {
+      "source": "0e6eaf1a1871bbaf",
+      "output": "eca01fae7f27110b"
+    },
     "runInspector.timeline.context": {
       "source": "ebad33e855c8f771",
       "output": "671e1226d9282bd2"
@@ -186153,6 +188561,14 @@
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
       "output": "1b127c358de26517"
+    },
+    "settings.dialog.sections.aiProviders.intro": {
+      "source": "d69365aa66e3c883",
+      "output": "70c65ed2bfd5408d"
+    },
+    "settings.dialog.sections.aiProviders.label": {
+      "source": "4841e547fcd48441",
+      "output": "4a3586f88bf6d10e"
     },
     "settings.dialog.sections.appearance.intro": {
       "source": "0300e115de7bc50d",
@@ -191170,6 +193586,14 @@
       "source": "8bcea40eef8b74d2",
       "output": "3dd7b88e5200cfbc"
     },
+    "shell.paletteCommands.settingsSections.aiProviders.keywords": {
+      "source": "63e62667f63fb322",
+      "output": "5922cdc72c94355d"
+    },
+    "shell.paletteCommands.settingsSections.aiProviders.label": {
+      "source": "f15a4f674d28b8c8",
+      "output": "c27e70ae5ae01562"
+    },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
       "source": "2446fc129821c48f",
       "output": "4049051b7eceff38"
@@ -194724,6 +197148,214 @@
     }
   },
   "pt-BR": {
+    "account.aiProviders.add": {
+      "source": "d34c0efb6e98448a",
+      "output": "49ba5d18d8c4c23f"
+    },
+    "account.aiProviders.addIntro": {
+      "source": "57ad9e13269a1847",
+      "output": "73b1b9be38585cb0"
+    },
+    "account.aiProviders.addTitle": {
+      "source": "92fef115dab20c6b",
+      "output": "17be3836f2c76c72"
+    },
+    "account.aiProviders.added": {
+      "source": "aa9ea118c38e5541",
+      "output": "887188716651947e"
+    },
+    "account.aiProviders.delete": {
+      "source": "6c2d352161df5809",
+      "output": "8b19518ff49b2e29"
+    },
+    "account.aiProviders.deleteDescription": {
+      "source": "f5c8595041fef254",
+      "output": "4853536e4fbf79c9"
+    },
+    "account.aiProviders.deleteTitle": {
+      "source": "eaa35fba2cc9ecba",
+      "output": "adda9f6cb0f1afd0"
+    },
+    "account.aiProviders.disable": {
+      "source": "5f11c8bc8d89e025",
+      "output": "67afbeec3df01c59"
+    },
+    "account.aiProviders.edit": {
+      "source": "84e45ee7341134db",
+      "output": "2eba946b2e1ee4b6"
+    },
+    "account.aiProviders.emptyDescription": {
+      "source": "c32d3d22822a7ca4",
+      "output": "0f50e1fa54ed8e7a"
+    },
+    "account.aiProviders.emptyTitle": {
+      "source": "00fea7635de09072",
+      "output": "f0e607bd6f7b2cbb"
+    },
+    "account.aiProviders.enable": {
+      "source": "a64f4d09eac150cd",
+      "output": "631205572827d2f7"
+    },
+    "account.aiProviders.endsWith": {
+      "source": "6915d2ba8f7f4ce5",
+      "output": "6e4d1db307dfb93f"
+    },
+    "account.aiProviders.footnote": {
+      "source": "b6c9d9a45b9650a5",
+      "output": "889eb4adc80e0121"
+    },
+    "account.aiProviders.hintUnknown": {
+      "source": "f91a7bb065973d91",
+      "output": "d9352b0a62512599"
+    },
+    "account.aiProviders.keyLabel": {
+      "source": "1fbd7a00cacba0b8",
+      "output": "01966c51593afa08"
+    },
+    "account.aiProviders.labelLabel": {
+      "source": "dcd1d5223f73b3a9",
+      "output": "5086900635fec3ef"
+    },
+    "account.aiProviders.lastUsed": {
+      "source": "8afe170731f5f014",
+      "output": "e577959ff0114092"
+    },
+    "account.aiProviders.loading": {
+      "source": "a941ea3a718cb15b",
+      "output": "3b91ab2e4563beed"
+    },
+    "account.aiProviders.moveDown": {
+      "source": "04378aad8c3b081f",
+      "output": "8e6355cbb2724770"
+    },
+    "account.aiProviders.moveUp": {
+      "source": "f967fd133ecdd563",
+      "output": "7ba2ebbc987e4d16"
+    },
+    "account.aiProviders.neverUsed": {
+      "source": "8bf8855e90592900",
+      "output": "5e8d3fd1fac37f73"
+    },
+    "account.aiProviders.orderAdd": {
+      "source": "3d39218d7286f654",
+      "output": "68754287e1d2bd96"
+    },
+    "account.aiProviders.orderAddPlaceholder": {
+      "source": "a3ce9f7badadb3a2",
+      "output": "f34e84090b3c1b2b"
+    },
+    "account.aiProviders.orderEmpty": {
+      "source": "e28d9c0c57d80c36",
+      "output": "c13ff468038d0665"
+    },
+    "account.aiProviders.orderIntro": {
+      "source": "e74f5b1011417a61",
+      "output": "79dd02987fd7a634"
+    },
+    "account.aiProviders.orderTitle": {
+      "source": "394366cd95e2d034",
+      "output": "303cbe14361e56f6"
+    },
+    "account.aiProviders.problems.invalid_key": {
+      "source": "069693dac160b6dd",
+      "output": "4f9e5a7746410774"
+    },
+    "account.aiProviders.problems.no_credits": {
+      "source": "e135e630dc131e42",
+      "output": "dfd5675d7fd41188"
+    },
+    "account.aiProviders.problems.not_testable": {
+      "source": "4a21bd417c297a40",
+      "output": "e7510b712f3b4ccf"
+    },
+    "account.aiProviders.problems.rate_limited": {
+      "source": "f15597acafb8c3b7",
+      "output": "6b8d39f81109cb13"
+    },
+    "account.aiProviders.problems.unreachable": {
+      "source": "dfdc9dc3c8f2cc6b",
+      "output": "e77ade860d693297"
+    },
+    "account.aiProviders.providerHints.cline": {
+      "source": "b8a49ca246288c0d",
+      "output": "530dc99bf7b9eb71"
+    },
+    "account.aiProviders.providerHints.openrouter": {
+      "source": "0f74f619bef995d9",
+      "output": "181533bf4e6d2837"
+    },
+    "account.aiProviders.providerHints.synthetic": {
+      "source": "3adc6f83a9183a70",
+      "output": "6f70a9c9a8dc8e51"
+    },
+    "account.aiProviders.providerLabel": {
+      "source": "9080a78b3e99c70f",
+      "output": "07f24ce4889ab7fd"
+    },
+    "account.aiProviders.quota.limit": {
+      "source": "48f76ada6ac0983c",
+      "output": "51aef7b43107346f"
+    },
+    "account.aiProviders.quota.remaining": {
+      "source": "79ea3e4128a24584",
+      "output": "97ad8f2e78f19388"
+    },
+    "account.aiProviders.quota.requests": {
+      "source": "5dfb5bcd667e7830",
+      "output": "07d0b754cc7cc62b"
+    },
+    "account.aiProviders.quota.usd": {
+      "source": "a26cdf3a6e709124",
+      "output": "a26cdf3a6e709124"
+    },
+    "account.aiProviders.quota.used": {
+      "source": "906ff79531b356ef",
+      "output": "b790eed23a124cb7"
+    },
+    "account.aiProviders.removeFromOrder": {
+      "source": "4c3e8ff43a419570",
+      "output": "b46e541a44124dd3"
+    },
+    "account.aiProviders.replaceKeyLabel": {
+      "source": "db5aa6c7d4641b47",
+      "output": "a216d95a9c850d80"
+    },
+    "account.aiProviders.replaceKeyPlaceholder": {
+      "source": "7cd3a3404752103a",
+      "output": "7be4b60105c5d1fe"
+    },
+    "account.aiProviders.save": {
+      "source": "f6b2ff39f540eb81",
+      "output": "aef7cd5b2081351d"
+    },
+    "account.aiProviders.status.ACTIVE": {
+      "source": "8163454f378f0814",
+      "output": "499ee302f6884f27"
+    },
+    "account.aiProviders.status.DISABLED": {
+      "source": "55ee9b8e5814dfb1",
+      "output": "f47dfde9cb6fd44e"
+    },
+    "account.aiProviders.status.REVOKED": {
+      "source": "d1a9bdb8adc5263a",
+      "output": "edf6c8b14b08a0bc"
+    },
+    "account.aiProviders.test": {
+      "source": "1a63a30def6226a1",
+      "output": "4edfe700c203e7b6"
+    },
+    "account.aiProviders.testOk": {
+      "source": "4993ca0f6de05b74",
+      "output": "e70580e01f1b4cc2"
+    },
+    "account.aiProviders.title": {
+      "source": "7f6a5079ad596334",
+      "output": "8e40f88c3718ab69"
+    },
+    "account.aiProviders.unavailable": {
+      "source": "4545bc26c5fd8482",
+      "output": "a53cbe3d844d3dec"
+    },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
       "output": "46f8fec1acea4b41"
@@ -196259,6 +198891,10 @@
     "admin.modelProviders.openrouter": {
       "source": "eb70c3bc14fa7ae1",
       "output": "eb70c3bc14fa7ae1"
+    },
+    "admin.modelProviders.synthetic": {
+      "source": "0fdc3ee175ef7383",
+      "output": "456258a73be237dd"
     },
     "admin.models.actionsFor": {
       "source": "f03a177cc1774f2e",
@@ -202992,6 +205628,82 @@
       "source": "4ed4ed7757b5e0d4",
       "output": "6e1d44603f867d2c"
     },
+    "diagnostics.connectionRefused.connection_ambiguous": {
+      "source": "305289c902f2502e",
+      "output": "8121a1021fe88233"
+    },
+    "diagnostics.connectionRefused.connection_disabled": {
+      "source": "20ddd075dc443ac7",
+      "output": "61178732d10ed74b"
+    },
+    "diagnostics.connectionRefused.connection_not_found": {
+      "source": "6a75b7ea0e420966",
+      "output": "80e3bdb5fafd2ab7"
+    },
+    "diagnostics.connectionRefused.connection_revoked": {
+      "source": "c968dd9ba4f35757",
+      "output": "d19700ba21b18fca"
+    },
+    "diagnostics.connectionRefused.hint.connection_ambiguous": {
+      "source": "1496fdfda6f13356",
+      "output": "9f7a5474926657b9"
+    },
+    "diagnostics.connectionRefused.hint.connection_disabled": {
+      "source": "453c2160841be781",
+      "output": "9bdcfafb0763facf"
+    },
+    "diagnostics.connectionRefused.hint.connection_not_found": {
+      "source": "b905a36c7becea03",
+      "output": "bab92fb41e6d9fb5"
+    },
+    "diagnostics.connectionRefused.hint.connection_revoked": {
+      "source": "7f3dd83455706364",
+      "output": "c4543b35078f4bb1"
+    },
+    "diagnostics.connectionRefused.hint.no_connection": {
+      "source": "2535ac7249de0a3c",
+      "output": "24cabad94be83ff2"
+    },
+    "diagnostics.connectionRefused.hint.principal_required": {
+      "source": "5e51b85a37309f13",
+      "output": "0c5ddf10d3d4eba2"
+    },
+    "diagnostics.connectionRefused.hint.purpose_not_allowed": {
+      "source": "c33e495898ed1e04",
+      "output": "ff1804675d3516fc"
+    },
+    "diagnostics.connectionRefused.hint.scope_not_allowed": {
+      "source": "692cb968e24190e8",
+      "output": "b72d03b0c0a778fb"
+    },
+    "diagnostics.connectionRefused.hint.workspace_required": {
+      "source": "326d9cfa92e2f049",
+      "output": "88c44b60b0ded6e3"
+    },
+    "diagnostics.connectionRefused.no_connection": {
+      "source": "c34170bab732c07f",
+      "output": "d613c817121b743c"
+    },
+    "diagnostics.connectionRefused.nobodyPaid": {
+      "source": "095063ab0182c959",
+      "output": "e40351eadc818c58"
+    },
+    "diagnostics.connectionRefused.principal_required": {
+      "source": "5ba19f1d6a5aafe1",
+      "output": "17b5c7914608daf3"
+    },
+    "diagnostics.connectionRefused.purpose_not_allowed": {
+      "source": "de96090e27164c5b",
+      "output": "3a1aaf7f35b969b7"
+    },
+    "diagnostics.connectionRefused.scope_not_allowed": {
+      "source": "8c83d1f28b2807ac",
+      "output": "8fa48a3880fa0e62"
+    },
+    "diagnostics.connectionRefused.workspace_required": {
+      "source": "cea29883fc760908",
+      "output": "9b13df7f6eb585b8"
+    },
     "diagnostics.incompleteTurn.attempts": {
       "source": "7075590937ef17d7",
       "output": "f104ae5091299a71"
@@ -203021,28 +205733,40 @@
       "output": "35d268b43af94a69"
     },
     "diagnostics.keyRefused.creditsDeploymentKey": {
-      "source": "bd3e0f39e35a3b83",
-      "output": "27f515df69a91c00"
+      "source": "b7972a6e77b8cae6",
+      "output": "abfdd3c51fa97997"
     },
     "diagnostics.keyRefused.creditsOwnKey": {
-      "source": "4e0cff5399a77abf",
-      "output": "dd5de06b615a529b"
+      "source": "d6d0b1e7e558602c",
+      "output": "7c99e97f83bcb5be"
+    },
+    "diagnostics.keyRefused.creditsPersonalKey": {
+      "source": "e4bd8b7cd6de0a39",
+      "output": "286d9b16ac055237"
     },
     "diagnostics.keyRefused.hintDeploymentKey": {
       "source": "06c36eb832cb328f",
       "output": "a7b9919b2717cacb"
     },
     "diagnostics.keyRefused.hintOwnKey": {
-      "source": "f7d6bce26559b19e",
-      "output": "52268486249a3c09"
+      "source": "4061a00625f89445",
+      "output": "a475d8e0201182c6"
+    },
+    "diagnostics.keyRefused.hintPersonalKey": {
+      "source": "e509f0fbf718c080",
+      "output": "59f9cfd122b1cecb"
     },
     "diagnostics.keyRefused.invalidDeploymentKey": {
-      "source": "a2a9d8105caaad35",
-      "output": "5f26c82fd647c4e4"
+      "source": "f5e9abbbf62053c4",
+      "output": "caeba31060d6f3e8"
     },
     "diagnostics.keyRefused.invalidOwnKey": {
-      "source": "cf73315e8d0eb009",
-      "output": "ce8cd595084321fb"
+      "source": "4e014cee21a0d394",
+      "output": "6e9519688ee52a79"
+    },
+    "diagnostics.keyRefused.invalidPersonalKey": {
+      "source": "b1129aaed5419a1f",
+      "output": "dcff346d05f49e5c"
     },
     "diagnostics.keyUnreadable.hint.noEncryptionKey": {
       "source": "7a2d1fd09ef6825b",
@@ -203087,6 +205811,30 @@
     "diagnostics.noEligibleProvider.unknown": {
       "source": "10b9ca1c6a47de87",
       "output": "3b1d61a37c003405"
+    },
+    "diagnostics.personalProviderFailed.fallbacksTried": {
+      "source": "8d5a636872f79322",
+      "output": "e234e59cc8165d4c"
+    },
+    "diagnostics.personalProviderFailed.hintOrder": {
+      "source": "e2d487686550dbfb",
+      "output": "3a3b943c141e64dc"
+    },
+    "diagnostics.personalProviderFailed.hintOrdered": {
+      "source": "a0a9a5b51b6af95d",
+      "output": "8c3630b3ff7db358"
+    },
+    "diagnostics.personalProviderFailed.nobodyElse": {
+      "source": "9e16ece512c88c93",
+      "output": "bd03c45cd55e30e3"
+    },
+    "diagnostics.personalProviderFailed.outage": {
+      "source": "c9a3459190bab902",
+      "output": "b9a947dc7196b72d"
+    },
+    "diagnostics.personalProviderFailed.rate_limit": {
+      "source": "1652f8954a2c4236",
+      "output": "eba31fec2a68db4a"
     },
     "diagnostics.runTimeout.effort.high": {
       "source": "fc240afbc771dd72",
@@ -207844,6 +210592,14 @@
       "source": "6f4ccccd531fbcba",
       "output": "af202654d943b17a"
     },
+    "errors.codes.ai_connection_route_invalid": {
+      "source": "b1f4d4dbf0e1d41c",
+      "output": "36477eb055d592d8"
+    },
+    "errors.codes.ai_connection_secret_from_run": {
+      "source": "59f463cb1ec00c79",
+      "output": "4a9c56c2c8f6dce7"
+    },
     "errors.codes.ai_conversation_compacting": {
       "source": "8826115c8d5dbccf",
       "output": "b772725df0701030"
@@ -211439,6 +214195,34 @@
     "features.echtzeit.where": {
       "source": "39defaaa66573477",
       "output": "9b3a1e03aa33720b"
+    },
+    "features.eigene-ki-verbindungen.details.p1": {
+      "source": "90fa614eb69c2307",
+      "output": "befe08eea273dc0f"
+    },
+    "features.eigene-ki-verbindungen.details.p2": {
+      "source": "9443e2a874f99254",
+      "output": "4e42b9a92dd6cf40"
+    },
+    "features.eigene-ki-verbindungen.details.p3": {
+      "source": "846387ccf7f69ec2",
+      "output": "c56d9b7489b3fac5"
+    },
+    "features.eigene-ki-verbindungen.details.p4": {
+      "source": "75d0543ce0923116",
+      "output": "d791e703cfe25517"
+    },
+    "features.eigene-ki-verbindungen.summary": {
+      "source": "bc56f9a9645a9464",
+      "output": "c685e838967bd988"
+    },
+    "features.eigene-ki-verbindungen.title": {
+      "source": "31c23af7d6a2dab5",
+      "output": "3c5b0e907a57810c"
+    },
+    "features.eigene-ki-verbindungen.where": {
+      "source": "b5aa1953187d61fa",
+      "output": "0097ae58e869227e"
     },
     "features.eigene-schluessel.details.p1": {
       "source": "2efc5c33118c202c",
@@ -217448,6 +220232,34 @@
       "source": "122b14e7a03566dd",
       "output": "edf87b1894ad54ae"
     },
+    "runInspector.timeline.connectionChosen": {
+      "source": "d3def84ac6b2b248",
+      "output": "50689e979f7c6c5b"
+    },
+    "runInspector.timeline.connectionFallback": {
+      "source": "8752f46450569b09",
+      "output": "edd8655ba40d8ed5"
+    },
+    "runInspector.timeline.connectionFallbacks": {
+      "source": "4679c6cc79f23af1",
+      "output": "46bd0961e01f4783"
+    },
+    "runInspector.timeline.connectionModel": {
+      "source": "2412e377b5e07dfe",
+      "output": "4884074df01027b2"
+    },
+    "runInspector.timeline.connectionReason": {
+      "source": "a9afbef9069aed09",
+      "output": "d1aa01e11b07edb6"
+    },
+    "runInspector.timeline.connectionRefusedBy": {
+      "source": "cd9c35fd1604d9e9",
+      "output": "5f3702a0e47515d0"
+    },
+    "runInspector.timeline.connectionSkipped": {
+      "source": "0e6eaf1a1871bbaf",
+      "output": "a56bc92cdc67c440"
+    },
     "runInspector.timeline.context": {
       "source": "ebad33e855c8f771",
       "output": "46ac1964403d08fe"
@@ -218607,6 +221419,14 @@
     "settings.dialog.sections.ai.label": {
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
+    },
+    "settings.dialog.sections.aiProviders.intro": {
+      "source": "d69365aa66e3c883",
+      "output": "7354fd1984addb34"
+    },
+    "settings.dialog.sections.aiProviders.label": {
+      "source": "4841e547fcd48441",
+      "output": "94faef448c97aaaa"
     },
     "settings.dialog.sections.appearance.intro": {
       "source": "0300e115de7bc50d",
@@ -223623,6 +226443,14 @@
     "shell.paletteCommands.settingsSections.ai.label": {
       "source": "8bcea40eef8b74d2",
       "output": "0a8a9ff9b9a20ecd"
+    },
+    "shell.paletteCommands.settingsSections.aiProviders.keywords": {
+      "source": "63e62667f63fb322",
+      "output": "a029a807a3769d8e"
+    },
+    "shell.paletteCommands.settingsSections.aiProviders.label": {
+      "source": "f15a4f674d28b8c8",
+      "output": "a1ae6eca1b4d2383"
     },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
       "source": "2446fc129821c48f",

@@ -7,6 +7,7 @@ import * as React from 'react';
 
 import { type WorkspaceDetail } from '@exocortex/contracts';
 
+import { AiProviderSettings } from '@/components/settings/ai-provider-settings';
 import { AppearanceSettings } from '@/components/settings/appearance-settings';
 import { CalendarSettings } from '@/components/settings/calendar-settings';
 import { ChatSettings } from '@/components/settings/chat-settings';
@@ -57,6 +58,7 @@ const RENDER: Record<SettingsSectionId, (workspace: WorkspaceDetail | null) => R
   editor: () => <EditorSettings />,
   appearance: () => <AppearanceSettings />,
   chat: () => <ChatSettings />,
+  aiProviders: () => <AiProviderSettings />,
   notifications: () => <NotificationSettings />,
   calendars: () => <CalendarSettings />,
   connections: () => <ConnectionSettings />,

@@ -332,5 +332,67 @@
       "not_caldav": "Pod tym adresem nie odpowiada żaden serwer kalendarza. Sprawdź adres CalDAV w pomocy swojego dostawcy."
     },
     "footnote": "Twoje hasło jest przechowywane w postaci zaszyfrowanej i nigdy więcej nie zostanie wyświetlone, nawet żadnemu agentowi. Przypomnienia o twoich wydarzeniach przychodzą jako powiadomienia push na twoje urządzenia, zgodnie z ustawieniami w sekcji Powiadomienia."
+  },
+  "aiProviders": {
+    "loading": "Ładowanie połączeń…",
+    "unavailable": "Ta instalacja nie może zapisywać własnych kluczy: brakuje jej klucza do szyfrowania. Tworzenie i zastępowanie będzie możliwe dopiero po skonfigurowaniu tego.",
+    "title": "Twoje połączenia",
+    "emptyTitle": "Brak własnych połączeń",
+    "emptyDescription": "Bez własnego połączenia twoje czaty korzystają z klucza obszaru roboczego lub instalacji, tak jak dotychczas.",
+    "status": {
+      "ACTIVE": "Aktywne",
+      "DISABLED": "Wyłączone",
+      "REVOKED": "Odwołane"
+    },
+    "endsWith": "Klucz kończy się na …{hint}",
+    "hintUnknown": "Klucz zapisany",
+    "neverUsed": "jeszcze nieużywany",
+    "lastUsed": "ostatnio użyty {date}",
+    "test": "Przetestuj",
+    "testOk": "Klucz został zaakceptowany.",
+    "disable": "Wyłącz",
+    "enable": "Włącz",
+    "edit": "Edytuj",
+    "delete": "Usuń",
+    "deleteTitle": "Usunąć „{name}”?",
+    "deleteDescription": "Klucz zostanie bezpowrotnie usunięty, a połączenie zniknie z twojej kolejności. Zapytanie, które już na nie czeka, zostanie odrzucone zamiast przejść na inny klucz.",
+    "labelLabel": "Nazwa",
+    "replaceKeyLabel": "Nowy klucz",
+    "replaceKeyPlaceholder": "Pozostaw puste, aby zachować stary",
+    "save": "Zapisz",
+    "orderTitle": "Kolejność dla czatu",
+    "orderIntro": "Odpowiada pierwsze połączenie, którego dostawca obsługuje wybrany model. Jeśli odrzuci ono zapytanie, zanim rozpocznie się odpowiedź (wyczerpany limit, ograniczenie zapytań, awaria), kolejne połączenia będą wkraczać po kolei z odpowiednim modelem swojego dostawcy. Klucz obszaru roboczego ani instalacji nigdy nie wkracza w zastępstwie.",
+    "orderEmpty": "Nie ustalono kolejności: jeśli twoje połączenie odrzuci zapytanie, działanie zakończy się wyjaśnieniem i nic go nie zastąpi.",
+    "orderAdd": "Dołącz połączenie",
+    "orderAddPlaceholder": "Wybierz połączenie",
+    "moveUp": "Przesuń „{name}” w górę",
+    "moveDown": "Przesuń „{name}” w dół",
+    "removeFromOrder": "Usuń „{name}” z kolejności",
+    "addTitle": "Dodaj połączenie",
+    "addIntro": "Wybierz dostawcę i wklej swój klucz. „Przetestuj” sprawdzi go bez ponoszenia kosztów.",
+    "providerLabel": "Dostawca",
+    "providerHints": {
+      "openrouter": "Klucz z openrouter.ai. Opłaca twoje czaty z modelami OpenRouter.",
+      "synthetic": "Klucz z twojej subskrypcji Synthetic. Modele Synthetic pojawią się w menu modeli, gdy tylko połączenie będzie aktywne.",
+      "cline": "Klucz z Cline Pass. Cline Pass wygasa w styczniu 2027 roku."
+    },
+    "keyLabel": "Klucz",
+    "add": "Dodaj",
+    "added": "Połączenie utworzone. Klucz jest przechowywany w postaci zaszyfrowanej.",
+    "footnote": "Klucz jest przechowywany w postaci zaszyfrowanej, a po zapisaniu widoczne są tylko jego ostatnie cztery znaki. Wbudowana sztuczna inteligencja nie może zobaczyć ani wprowadzić klucza.",
+    "problems": {
+      "invalid_key": "Dostawca nie rozpoznaje klucza lub został on zablokowany.",
+      "no_credits": "Na koncie powiązanym z kluczem skończyły się środki.",
+      "rate_limited": "Dostawca nie przyjmuje teraz zapytań. Spróbuj ponownie za chwilę.",
+      "unreachable": "Dostawca obecnie nie odpowiada.",
+      "not_testable": "Dla tego dostawcy nie ma bezpłatnego testu. Działanie klucza okaże się przy pierwszym czacie."
+    },
+    "quota": {
+      "usd": "USD",
+      "requests": "zapytań",
+      "limit": "Limit {value} {unit}",
+      "used": "wykorzystano {value} {unit}",
+      "remaining": "pozostało {value} {unit}"
+    }
   }
 }

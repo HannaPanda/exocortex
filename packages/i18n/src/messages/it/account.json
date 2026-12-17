@@ -332,5 +332,67 @@
       "not_caldav": "Nessun server di calendario risponde a questo indirizzo. Verifica l’indirizzo CalDAV nella guida del tuo fornitore."
     },
     "footnote": "La tua password viene salvata in modo cifrato e non verrà mai più mostrata, nemmeno a un agente. I promemoria per i tuoi appuntamenti arriveranno tramite notifiche push sui tuoi dispositivi, in base a quanto hai impostato in Notifiche."
+  },
+  "aiProviders": {
+    "loading": "Caricamento delle connessioni in corso…",
+    "unavailable": "Questa installazione non può salvare chiavi personalizzate: manca la chiave per la crittografia. La creazione e la sostituzione saranno possibili solo dopo averla configurata.",
+    "title": "Le tue connessioni",
+    "emptyTitle": "Nessuna connessione personale",
+    "emptyDescription": "Senza una connessione personale, le tue chat utilizzano la chiave dell’area di lavoro o dell’installazione, come avvenuto finora.",
+    "status": {
+      "ACTIVE": "Attiva",
+      "DISABLED": "Disattivata",
+      "REVOKED": "Revocata"
+    },
+    "endsWith": "La chiave termina con …{hint}",
+    "hintUnknown": "Chiave salvata",
+    "neverUsed": "mai usata",
+    "lastUsed": "usata l’ultima volta il {date}",
+    "test": "Testa",
+    "testOk": "La chiave è stata accettata.",
+    "disable": "Disattiva",
+    "enable": "Attiva",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "deleteTitle": "Eliminare «{name}»?",
+    "deleteDescription": "La chiave verrà eliminata e la connessione scomparirà dal tuo ordine. Eventuali richieste già in attesa per questa connessione verranno rifiutate invece di passare a un’altra chiave.",
+    "labelLabel": "Nome",
+    "replaceKeyLabel": "Nuova chiave",
+    "replaceKeyPlaceholder": "Lascia vuoto per mantenere quella attuale",
+    "save": "Salva",
+    "orderTitle": "Ordine per la chat",
+    "orderIntro": "Risponde la prima connessione il cui fornitore supporta il modello selezionato. Se rifiuta prima dell’inizio della risposta (quota esaurita, limite di richieste, interruzione del servizio), subentrano quelle successive in ordine, usando il modello corrispondente del loro fornitore. Le chiavi dell’area di lavoro o dell’installazione non subentrano mai.",
+    "orderEmpty": "Nessun ordine definito: se la tua connessione rifiuta, l’operazione termina con una spiegazione e non subentra nulla.",
+    "orderAdd": "Aggiungi connessione",
+    "orderAddPlaceholder": "Seleziona connessione",
+    "moveUp": "Sposta «{name}» in alto",
+    "moveDown": "Sposta «{name}» in basso",
+    "removeFromOrder": "Rimuovi «{name}» dall’ordine",
+    "addTitle": "Aggiungi connessione",
+    "addIntro": "Scegli il fornitore e inserisci la tua chiave. «Testa» la verifica senza alcun costo.",
+    "providerLabel": "Fornitore",
+    "providerHints": {
+      "openrouter": "Una chiave di openrouter.ai. Copre i costi delle tue chat con i modelli di OpenRouter.",
+      "synthetic": "Una chiave del tuo abbonamento Synthetic. I modelli Synthetic compariranno nel menu dei modelli non appena la connessione sarà attiva.",
+      "cline": "Una chiave di Cline Pass. Cline Pass termina a gennaio 2027."
+    },
+    "keyLabel": "Chiave",
+    "add": "Aggiungi",
+    "added": "Connessione creata. La chiave è salvata in modo cifrato.",
+    "footnote": "La chiave viene salvata in modo cifrato e in seguito ne vengono mostrati solo gli ultimi quattro caratteri. L’IA integrata non può né vedere né inserire una chiave.",
+    "problems": {
+      "invalid_key": "Il provider non riconosce la chiave o l’ha bloccata.",
+      "no_credits": "Non c’è più credito sull’account associato alla chiave.",
+      "rate_limited": "Il provider non accetta richieste al momento. Riprova tra poco.",
+      "unreachable": "Il provider non risponde al momento.",
+      "not_testable": "Non è disponibile una verifica gratuita per questo provider. La chiave verrà testata alla prima chat."
+    },
+    "quota": {
+      "usd": "USD",
+      "requests": "Richieste",
+      "limit": "Limite {value} {unit}",
+      "used": "usati {value} {unit}",
+      "remaining": "rimanenti {value} {unit}"
+    }
   }
 }

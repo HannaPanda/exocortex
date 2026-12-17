@@ -332,5 +332,67 @@
       "not_caldav": "Op dit adres antwoordt geen agendaserver. Controleer het CalDAV-adres in de hulpdocumentatie van je provider."
     },
     "footnote": "Je wachtwoord wordt versleuteld opgeslagen en nooit meer weergegeven, ook niet aan een agent. Herinneringen voor je afspraken ontvang je via pushberichten op je apparaten, zoals je hebt ingesteld bij Meldingen."
+  },
+  "aiProviders": {
+    "loading": "Verbindingen laden …",
+    "unavailable": "Deze installatie kan geen eigen sleutels opslaan: de sleutel voor versleuteling ontbreekt. Aanmaken en vervangen kan pas als dit is ingesteld.",
+    "title": "Je verbindingen",
+    "emptyTitle": "Nog geen eigen verbinding",
+    "emptyDescription": "Zonder eigen verbinding lopen je chats via de sleutel van de werkruimte of de installatie, zoals tot nu toe.",
+    "status": {
+      "ACTIVE": "Actief",
+      "DISABLED": "Uitgeschakeld",
+      "REVOKED": "Ingetrokken"
+    },
+    "endsWith": "Sleutel eindigt op …{hint}",
+    "hintUnknown": "Sleutel opgeslagen",
+    "neverUsed": "nog nooit gebruikt",
+    "lastUsed": "voor het laatst gebruikt op {date}",
+    "test": "Testen",
+    "testOk": "De sleutel wordt geaccepteerd.",
+    "disable": "Uitschakelen",
+    "enable": "Inschakelen",
+    "edit": "Bewerken",
+    "delete": "Verwijderen",
+    "deleteTitle": "„{name}” verwijderen?",
+    "deleteDescription": "De sleutel is daarna weg en de verbinding verdwijnt uit je volgorde. Een verzoek dat er al op wacht, wordt geweigerd in plaats van via een andere sleutel te lopen.",
+    "labelLabel": "Naam",
+    "replaceKeyLabel": "Nieuwe sleutel",
+    "replaceKeyPlaceholder": "Leeg laten om de oude te behouden",
+    "save": "Opslaan",
+    "orderTitle": "Volgorde voor de chat",
+    "orderIntro": "De eerste verbinding waarvan de provider het gekozen model levert, antwoordt. Weigert deze voordat het antwoord begint (tegoed op, verzoeklimiet bereikt, storing), dan vallen de volgende op rij in met het passende model van hun provider. Er valt nooit een sleutel van de werkruimte of de installatie in.",
+    "orderEmpty": "Geen volgorde vastgelegd: weigert je verbinding, dan eindigt de uitvoering met een uitleg en valt er niets in.",
+    "orderAdd": "Verbinding toevoegen",
+    "orderAddPlaceholder": "Verbinding kiezen",
+    "moveUp": "„{name}” omhoog verplaatsen",
+    "moveDown": "„{name}” omlaag verplaatsen",
+    "removeFromOrder": "„{name}” uit de volgorde halen",
+    "addTitle": "Verbinding aanmaken",
+    "addIntro": "Kies de provider en voer je sleutel in. „Testen” controleert hem kosteloos.",
+    "providerLabel": "Provider",
+    "providerHints": {
+      "openrouter": "Een sleutel van openrouter.ai. Hiermee betaal je je chats met OpenRouter-modellen.",
+      "synthetic": "Een sleutel van je Synthetic-abonnement. De Synthetic-modellen verschijnen in het modellenmenu zodra de verbinding actief is.",
+      "cline": "Een sleutel van Cline Pass. Cline Pass stopt in januari 2027."
+    },
+    "keyLabel": "Sleutel",
+    "add": "Aanmaken",
+    "added": "Verbinding aangemaakt. De sleutel is versleuteld opgeslagen.",
+    "footnote": "De sleutel wordt versleuteld opgeslagen, daarna worden alleen nog de laatste vier tekens getoond. De ingebouwde AI kan een sleutel niet zien en ook niet invoeren.",
+    "problems": {
+      "invalid_key": "De provider herkent de sleutel niet of heeft deze geblokkeerd.",
+      "no_credits": "Er staat geen tegoed meer op het account achter de sleutel.",
+      "rate_limited": "De provider accepteert momenteel geen verzoeken. Probeer het zo nog eens.",
+      "unreachable": "De provider reageert momenteel niet.",
+      "not_testable": "Voor deze provider is er geen gratis controle. De sleutel blijkt te werken bij de eerste chat."
+    },
+    "quota": {
+      "usd": "USD",
+      "requests": "Verzoeken",
+      "limit": "Limiet {value} {unit}",
+      "used": "verbruikt {value} {unit}",
+      "remaining": "resterend {value} {unit}"
+    }
   }
 }

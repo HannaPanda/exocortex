@@ -62,6 +62,23 @@ export interface RunExecutionInput {
    * turn on, and a refusal names whose account refused.
    */
   workspaceKey: boolean;
+  /**
+   * Set when the run's own turns are paid by the person's own connection
+   * (issue #406, stage 2): a refusal then names their key, and one that their
+   * order could not absorb says so. Null or absent for every other run.
+   */
+  personal?: PersonalConnectionState | null;
+}
+
+/**
+ * What a run knows about the person's own connections it runs on (issue
+ * #406, stage 2), for its diagnosis: whether they ordered any, how many may
+ * step in, and how many did (counted as they step in).
+ */
+export interface PersonalConnectionState {
+  ordered: boolean;
+  fallbacks: number;
+  tried: number;
 }
 
 /** What the run produced, whether or not it got as far as an answer. */

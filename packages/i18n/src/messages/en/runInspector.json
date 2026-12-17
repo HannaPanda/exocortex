@@ -162,7 +162,14 @@
     "resumedFrom": "Resumes an earlier run",
     "resumedAs": "Resumed in a new run with the response",
     "finished": "Finished",
-    "finishedError": "Error {code}"
+    "finishedError": "Error {code}",
+    "connectionChosen": "Connection: {name} ({scope, select, USER {personal} WORKSPACE {workspace} other {system-wide}})",
+    "connectionFallback": "Fell back to: {name} ({scope, select, USER {personal} WORKSPACE {workspace} other {system-wide}})",
+    "connectionReason": "{reason, select, explicit {chosen by you} fallback {from your fallback list} other {based on chat settings}}",
+    "connectionFallbacks": "{count, plural, one {# connection can fall back} other {# connections can fall back}}",
+    "connectionSkipped": "{count, plural, one {# unavailable in fallback list} other {# unavailable in fallback list}}",
+    "connectionRefusedBy": "{provider} declined ({status, select, none {no response} other {status {status}}})",
+    "connectionModel": "Model {model}"
   },
   "status": {
     "pending": "Pending",

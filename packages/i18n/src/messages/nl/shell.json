@@ -512,6 +512,10 @@
         "label": "AI-chatinstellingen",
         "keywords": "ai chat assistent instellingen scrollen meelopen antwoordbegin model modellen selectiemenu zichtbaar verbergen notificatie melding klaar melden"
       },
+      "aiProviders": {
+        "label": "Eigen AI-verbinding toevoegen",
+        "keywords": "ai aanbieder provider sleutel key api-key eigen sleutel byok openrouter synthetic cline abonnement contingent quota verbinding volgorde uitwijken fallback vervanging testen uitschakelen verwijderen"
+      },
       "notifications": {
         "label": "Meldingen instellen",
         "keywords": "notificatie mail push melding instellingen apparaat apparaten telefoon push-apparaat reactie afspraak herinnering ai chat antwoord klaar"

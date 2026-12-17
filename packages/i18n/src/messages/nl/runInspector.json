@@ -162,7 +162,14 @@
     "resumedFrom": "Zet een eerdere run voort",
     "resumedAs": "Met het antwoord in een nieuwe run voortgezet",
     "finished": "Voltooid",
-    "finishedError": "Fout {code}"
+    "finishedError": "Fout {code}",
+    "connectionChosen": "Verbinding: {name} ({scope, select, USER {eigen} WORKSPACE {van de werkruimte} other {van de installatie}})",
+    "connectionFallback": "Ingeschakeld: {name} ({scope, select, USER {eigen} WORKSPACE {van de werkruimte} other {van de installatie}})",
+    "connectionReason": "{reason, select, explicit {door jou ingesteld} fallback {uit je volgorde} other {volgens de regel voor de chat}}",
+    "connectionFallbacks": "{count, plural, one {# verbinding kan invallen} other {# verbindingen kunnen invallen}}",
+    "connectionSkipped": "{count, plural, one {# uit de volgorde niet bruikbaar} other {# uit de volgorde niet bruikbaar}}",
+    "connectionRefusedBy": "{provider} heeft geweigerd ({status, select, none {geen antwoord} other {status {status}}})",
+    "connectionModel": "Model {model}"
   },
   "status": {
     "pending": "Wachtend",

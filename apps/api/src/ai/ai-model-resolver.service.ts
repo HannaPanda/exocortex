@@ -5,6 +5,7 @@ import {
   type AiModelListResponse,
   type AiReasoningLevel,
   clampReasoningLevel,
+  isPersonalOnlyProvider,
   readProviderRoutingOverride,
 } from '@exocortex/contracts';
 import {
@@ -204,12 +205,39 @@ export class AiModelResolverService {
    * (`GET /api/ai/models`). Never throws, even on an empty registry: a picker
    * with no options is a valid (if unlikely) state.
    */
-  async listEnabled(): Promise<AiModelListResponse> {
-    const rows = await this.prisma.aiModel.findMany({
+  /**
+   * The models a person may pick. A model only a person's own connection can
+   * serve (`isPersonalOnlyProvider`, Synthetic since issue #405) is offered
+   * to the people who brought a connection for its provider and to nobody
+   * else, so nobody picks a model whose every run would be refused.
+   */
+  async listEnabled(viewerUserId?: string): Promise<AiModelListResponse> {
+    const all = await this.prisma.aiModel.findMany({
       where: { enabled: true },
       orderBy: [{ sortOrder: 'asc' }, { displayName: 'asc' }],
       include: AI_MODEL_INCLUDE,
     });
+    const personalProviders = [
+      ...new Set(all.map((row) => row.provider).filter(isPersonalOnlyProvider)),
+    ];
+    const reachable = new Set(
+      personalProviders.length === 0 || viewerUserId === undefined
+        ? []
+        : (
+            await this.prisma.aiProviderConnection.findMany({
+              where: {
+                scope: 'USER',
+                ownerUserId: viewerUserId,
+                provider: { in: personalProviders },
+                status: 'ACTIVE',
+              },
+              select: { provider: true },
+            })
+          ).map((row) => row.provider),
+    );
+    const rows = all.filter(
+      (row) => !isPersonalOnlyProvider(row.provider) || reachable.has(row.provider),
+    );
 
     let defaultModelSlug: string | null = null;
     try {

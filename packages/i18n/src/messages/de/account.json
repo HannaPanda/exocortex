@@ -332,5 +332,67 @@
       "not_caldav": "Unter dieser Adresse antwortet kein Kalender-Server. Prüf die CalDAV-Adresse in der Hilfe deines Anbieters."
     },
     "footnote": "Dein Passwort wird verschlüsselt gespeichert und nie wieder angezeigt, auch keinem Agenten. Erinnerungen an deine Termine kommen per Push auf deine Geräte, so wie du es unter Benachrichtigungen eingestellt hast."
+  },
+  "aiProviders": {
+    "loading": "Verbindungen werden geladen …",
+    "unavailable": "Diese Installation kann keine eigenen Schlüssel speichern: ihr fehlt der Schlüssel zum Verschlüsseln. Anlegen und Ersetzen gehen erst, wenn das eingerichtet ist.",
+    "title": "Deine Verbindungen",
+    "emptyTitle": "Noch keine eigene Verbindung",
+    "emptyDescription": "Ohne eigene Verbindung laufen deine Chats über den Schlüssel des Arbeitsbereichs oder der Installation, so wie bisher.",
+    "status": {
+      "ACTIVE": "Aktiv",
+      "DISABLED": "Abgeschaltet",
+      "REVOKED": "Widerrufen"
+    },
+    "endsWith": "Schlüssel endet auf …{hint}",
+    "hintUnknown": "Schlüssel gespeichert",
+    "neverUsed": "noch nie benutzt",
+    "lastUsed": "zuletzt benutzt am {date}",
+    "test": "Testen",
+    "testOk": "Der Schlüssel wird angenommen.",
+    "disable": "Abschalten",
+    "enable": "Einschalten",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "deleteTitle": "„{name}“ löschen?",
+    "deleteDescription": "Der Schlüssel ist danach weg und die Verbindung verschwindet aus deiner Reihenfolge. Eine Anfrage, die schon für sie wartet, wird abgelehnt statt über einen anderen Schlüssel zu laufen.",
+    "labelLabel": "Name",
+    "replaceKeyLabel": "Neuer Schlüssel",
+    "replaceKeyPlaceholder": "Leer lassen, um den alten zu behalten",
+    "save": "Speichern",
+    "orderTitle": "Reihenfolge für den Chat",
+    "orderIntro": "Die erste Verbindung, deren Anbieter das gewählte Modell bedient, antwortet. Lehnt sie ab, bevor die Antwort beginnt (Kontingent aufgebraucht, Anfragegrenze, Ausfall), springen die folgenden der Reihe nach ein, mit dem passenden Modell ihres Anbieters. Es springt nie ein Schlüssel des Arbeitsbereichs oder der Installation ein.",
+    "orderEmpty": "Keine Reihenfolge festgelegt: lehnt deine Verbindung ab, endet der Lauf mit einer Erklärung, und nichts springt ein.",
+    "orderAdd": "Verbindung anhängen",
+    "orderAddPlaceholder": "Verbindung wählen",
+    "moveUp": "„{name}“ nach oben",
+    "moveDown": "„{name}“ nach unten",
+    "removeFromOrder": "„{name}“ aus der Reihenfolge nehmen",
+    "addTitle": "Verbindung anlegen",
+    "addIntro": "Wähle den Anbieter und füge deinen Schlüssel ein. „Testen“ prüft ihn, ohne etwas zu kosten.",
+    "providerLabel": "Anbieter",
+    "providerHints": {
+      "openrouter": "Ein Schlüssel von openrouter.ai. Er bezahlt deine Chats mit OpenRouter-Modellen.",
+      "synthetic": "Ein Schlüssel deines Synthetic-Abos. Die Synthetic-Modelle erscheinen im Modellmenü, sobald die Verbindung aktiv ist.",
+      "cline": "Ein Schlüssel von Cline Pass. Cline Pass endet im Januar 2027."
+    },
+    "keyLabel": "Schlüssel",
+    "add": "Anlegen",
+    "added": "Verbindung angelegt. Der Schlüssel ist verschlüsselt gespeichert.",
+    "footnote": "Gespeichert wird der Schlüssel verschlüsselt, angezeigt werden danach nur noch seine letzten vier Zeichen. Die eingebaute KI kann einen Schlüssel weder sehen noch eintragen.",
+    "problems": {
+      "invalid_key": "Der Anbieter kennt den Schlüssel nicht oder hat ihn gesperrt.",
+      "no_credits": "Auf dem Konto hinter dem Schlüssel ist kein Guthaben mehr.",
+      "rate_limited": "Der Anbieter nimmt gerade keine Anfragen an. Versuch es gleich noch einmal.",
+      "unreachable": "Der Anbieter antwortet gerade nicht.",
+      "not_testable": "Für diesen Anbieter gibt es keine kostenlose Prüfung. Der Schlüssel zeigt sich beim ersten Chat."
+    },
+    "quota": {
+      "usd": "USD",
+      "requests": "Anfragen",
+      "limit": "Grenze {value} {unit}",
+      "used": "verbraucht {value} {unit}",
+      "remaining": "übrig {value} {unit}"
+    }
   }
 }

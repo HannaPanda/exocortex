@@ -162,7 +162,14 @@
     "resumedFrom": "Poursuit une exécution précédente",
     "resumedAs": "Poursuivi avec la réponse dans une nouvelle exécution",
     "finished": "Terminé",
-    "finishedError": "Erreur {code}"
+    "finishedError": "Erreur {code}",
+    "connectionChosen": "Connexion : {name} ({scope, select, USER {personnelle} WORKSPACE {de l’espace de travail} other {de l’installation}})",
+    "connectionFallback": "En relais : {name} ({scope, select, USER {personnelle} WORKSPACE {de l’espace de travail} other {de l’installation}})",
+    "connectionReason": "{reason, select, explicit {défini par toi} fallback {selon ton ordre de priorité} other {selon la règle du chat}}",
+    "connectionFallbacks": "{count, plural, one {# connexion peut prendre le relais} many {# de connexions peuvent prendre le relais} other {# connexions peuvent prendre le relais}}",
+    "connectionSkipped": "{count, plural, one {# non utilisable dans l’ordre de priorité} many {# de non utilisables dans l’ordre de priorité} other {# non utilisables dans l’ordre de priorité}}",
+    "connectionRefusedBy": "{provider} a refusé ({status, select, none {pas de réponse} other {statut {status}}})",
+    "connectionModel": "Modèle {model}"
   },
   "status": {
     "pending": "En attente",

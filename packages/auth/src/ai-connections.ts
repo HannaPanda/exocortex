@@ -6,7 +6,9 @@ import {
   type InferenceResolution,
   type InferenceResolutionRequest,
   LEGACY_WORKSPACE_KEY_PURPOSE,
+  type PersonalRoutePurpose,
   resolveInferenceConnection,
+  routeConnectionFor,
   SYSTEM_CREDENTIAL_REFS,
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
@@ -79,6 +81,65 @@ export async function loadAiConnectionCandidates(
   return rows.map((row) => ({ ...row, status: row.status satisfies AiConnectionStatus }));
 }
 
+/**
+ * Every connection of one person, whatever the provider (issue #406, stage 2):
+ * what their order and their fallbacks are chosen from. Nobody else's row is
+ * ever loaded here.
+ */
+export async function loadUserAiConnections(
+  prisma: PrismaClient,
+  userId: string,
+): Promise<StoredAiConnection[]> {
+  const rows = await prisma.aiProviderConnection.findMany({
+    where: { scope: 'USER', ownerUserId: userId },
+    select: CONNECTION_SELECT,
+  });
+  return rows.map((row) => ({ ...row, status: row.status satisfies AiConnectionStatus }));
+}
+
+/** A person's order for one purpose, first to last; empty when they never set one. */
+export async function loadAiConnectionRoute(
+  prisma: PrismaClient,
+  userId: string,
+  purpose: PersonalRoutePurpose,
+): Promise<string[]> {
+  const row = await prisma.aiConnectionRoute.findUnique({
+    where: { userId_purpose: { userId, purpose } },
+    select: { connectionIds: true },
+  });
+  return row?.connectionIds ?? [];
+}
+
+/**
+ * The person's own connection a chat run should be queued against, or `null`
+ * (issue #406, stage 2).
+ *
+ * Asked by the API when it creates the run, so the run remembers which of the
+ * person's connections it was meant for: one switched off or deleted before
+ * the worker reaches the run then refuses it, instead of the run quietly
+ * moving on to the workspace's or the deployment's key. Decides only; reads
+ * no secret. Anything but a person's own connection answers `null`: those are
+ * resolved when the run executes, exactly as before.
+ */
+export async function pinChatConnection(
+  prisma: PrismaClient,
+  input: { userId: string; workspaceId: string; provider: string },
+): Promise<string | null> {
+  const [own, route] = await Promise.all([
+    loadUserAiConnections(prisma, input.userId),
+    loadAiConnectionRoute(prisma, input.userId, 'chat'),
+  ]);
+  if (!own.some((connection) => connection.provider === input.provider)) return null;
+  const { resolution } = await resolveStoredAiConnection(prisma, {
+    principal: { kind: 'user', userId: input.userId },
+    workspaceId: input.workspaceId,
+    purpose: 'chat',
+    provider: input.provider,
+    connectionId: routeConnectionFor({ route, candidates: own, provider: input.provider }),
+  });
+  return resolution.ok && resolution.scope === 'USER' ? resolution.connectionId : null;
+}
+
 /** The decision and, when it chose one, the connection row it chose. */
 export interface StoredAiConnectionResolution {
   resolution: InferenceResolution;
@@ -129,7 +190,7 @@ export function readAiConnectionSecret(input: {
 }): string {
   const { connection } = input;
   if (connection.credentialRef !== null) {
-    const expected = (SYSTEM_CREDENTIAL_REFS as Readonly<Record<string, string>>)[
+    const expected = (SYSTEM_CREDENTIAL_REFS as Readonly<Record<string, string | undefined>>)[
       connection.provider
     ];
     if (connection.scope !== 'SYSTEM' || expected !== connection.credentialRef) {

@@ -75,6 +75,14 @@ export const COMPACT_WITHHELD: Readonly<Record<string, string>> = {
   exo_push_send:
     'A notification on somebody’s phone cannot be taken back, which is what irreversible means ' +
     'even though no data is lost.',
+  exo_ai_connections:
+    'Lists the person’s own provider keys (issue #406, ADR-129): which providers they pay, ' +
+    'how they are named and when they last paid. Credentials are criterion 3, and a connector ' +
+    'reaching them through a dispatcher would be the one way in nobody listed.',
+  exo_ai_connection_route_set:
+    'Orders the person’s own provider keys (issue #406): which of their accounts pays when ' +
+    'another refuses. Who pays is a credential question (criterion 3), decided at the browser ' +
+    'or by a directly listed tool.',
   exo_push_device_remove:
     'A push subscription the server has forgotten never comes back (ADR-048): the device has ' +
     'to subscribe again by hand, so removing one is irreversible in effect.',

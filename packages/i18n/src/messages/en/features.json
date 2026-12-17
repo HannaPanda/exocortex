@@ -1353,6 +1353,17 @@
     },
     "where": "Settings, AI Chat. Also at the bottom of the AI chat model menu and in the command palette."
   },
+  "eigene-ki-verbindungen": {
+    "title": "Bring your own AI key for chat",
+    "summary": "Under Settings → AI providers, you can set up your own connections to OpenRouter, Synthetic, or (until January 2027) Cline. Your chats with models from that provider will then run using your key and quota rather than the workspace’s or installation’s, and no one else can use your key.",
+    "details": {
+      "p1": "A connection consists of a provider, key, and name. “Test” checks the key without incurring costs: OpenRouter shows what it can still spend, Synthetic reports your subscription quota. The key is stored encrypted, and only its last four characters are displayed afterwards. You can rename a connection, disable it, replace the key, or delete it.",
+      "p2": "If you pick a model in chat whose provider you have a custom connection for, it pays for the run; without a custom connection, everything continues as before via the workspace or installation. Models that only run via a custom connection (Synthetic) appear in the model menu only once you have one. If your connection is disabled or deleted while a request is pending, it gets rejected and explains why, rather than quietly running through a different key.",
+      "p3": "You define the order for chat yourself: the first connection whose provider serves the model responds. If it rejects before the response begins (exhausted quota, rate limit, outage), your subsequent connections step in one after another, using the corresponding model from their provider. A key from the workspace or installation will never step in. The run inspector shows which connection responded and why a switch occurred.",
+      "p4": "Agents can view your connections without keys via exo_ai_connections, delete them with exo_ai_connection_delete, and organize them with exo_ai_connection_route_set. Creating, replacing keys, disabling, and testing work via MCP with exo_ai_connection_create, exo_ai_connection_update, and exo_ai_connection_test, but never via the built-in AI, preventing keys from landing in a chat."
+    },
+    "where": "Settings, AI providers. Also in the command palette (“Create custom AI connection”)."
+  },
   "chat-ohne-seite": {
     "title": "Ask the AI without opening a page",
     "summary": "On the home page of each workspace, there is an input field above “Continue”. What you type there starts a new chat with no page context, and the chat takes up the entire screen. Next to a page, you can collapse either the page or the chat with a button.",

@@ -512,6 +512,10 @@
         "label": "AI chat settings",
         "keywords": "ai chat assistant settings scroll autoscroll reply start model models dropdown visible hide notification notify ready"
       },
+      "aiProviders": {
+        "label": "Add custom AI connection",
+        "keywords": "ai provider providers key api-key own key byok openrouter synthetic cline subscription quota connection order fallback replacement test disable delete"
+      },
       "notifications": {
         "label": "Set up notifications",
         "keywords": "notification mail push alert settings device devices phone push device comment event reminder ai chat reply ready"

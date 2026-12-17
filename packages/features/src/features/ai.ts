@@ -61,6 +61,22 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     ui: { path: '/arbeitsbereich?einstellungen=chat' },
   }),
   defineFeature({
+    id: 'eigene-ki-verbindungen',
+    area: 'ki',
+    since: '2026-12-17',
+    references: ['#406', '#405', 'ADR-129'],
+    ui: { path: '/arbeitsbereich?einstellungen=aiProviders' },
+    shortcuts: ['Strg+K, dann „Eigene KI-Verbindung anlegen“'],
+    tools: [
+      'exo_ai_connections',
+      'exo_ai_connection_test',
+      'exo_ai_connection_create',
+      'exo_ai_connection_update',
+      'exo_ai_connection_delete',
+      'exo_ai_connection_route_set',
+    ],
+  }),
+  defineFeature({
     id: 'chat-ohne-seite',
     area: 'ki',
     since: '2026-11-26',

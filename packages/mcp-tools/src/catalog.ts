@@ -3,6 +3,7 @@ import { ACCOUNT_EXPORT_TOOLS } from './tools/account-export.js';
 import { AGENT_MESSAGE_TOOLS } from './tools/agent-messages.js';
 import { AGENT_PROFILE_TOOLS } from './tools/agent-profiles.js';
 import { AGENT_SESSION_TOOLS } from './tools/agent-sessions.js';
+import { AI_CONNECTION_TOOLS } from './tools/ai-connections.js';
 import { aiRunChangesTool } from './tools/ai-run-changes.js';
 import { aiRunInspectTool } from './tools/ai-run-inspection.js';
 import { AI_RUN_TOOLS } from './tools/ai-runs.js';
@@ -127,6 +128,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...MEMBER_MESSAGE_TOOLS,
   ...NOTIFICATION_TOOLS,
   ...CALENDAR_ACCOUNT_TOOLS,
+  ...AI_CONNECTION_TOOLS,
   ...PREFERENCE_TOOLS,
   ...ACCOUNT_EXPORT_TOOLS,
   ...RENDER_TOOLS,

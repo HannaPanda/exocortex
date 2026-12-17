@@ -162,7 +162,14 @@
     "resumedFrom": "Setzt einen früheren Lauf fort",
     "resumedAs": "Mit der Antwort in einem neuen Lauf fortgesetzt",
     "finished": "Beendet",
-    "finishedError": "Fehler {code}"
+    "finishedError": "Fehler {code}",
+    "connectionChosen": "Verbindung: {name} ({scope, select, USER {eigene} WORKSPACE {des Arbeitsbereichs} other {der Installation}})",
+    "connectionFallback": "Eingesprungen: {name} ({scope, select, USER {eigene} WORKSPACE {des Arbeitsbereichs} other {der Installation}})",
+    "connectionReason": "{reason, select, explicit {von dir festgelegt} fallback {aus deiner Reihenfolge} other {nach der Regel für den Chat}}",
+    "connectionFallbacks": "{count, plural, one {# Verbindung kann einspringen} other {# Verbindungen können einspringen}}",
+    "connectionSkipped": "{count, plural, one {# aus der Reihenfolge nicht nutzbar} other {# aus der Reihenfolge nicht nutzbar}}",
+    "connectionRefusedBy": "{provider} hat abgelehnt ({status, select, none {keine Antwort} other {Status {status}}})",
+    "connectionModel": "Modell {model}"
   },
   "status": {
     "pending": "Wartet",

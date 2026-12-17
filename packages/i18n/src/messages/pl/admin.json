@@ -120,6 +120,7 @@
   "modelProviders": {
     "openrouter": "OpenRouter",
     "cline": "Cline (subskrypcja)",
+    "synthetic": "Syntetyczne (tylko własne połączenie)",
     "mock": "Dostawca testowy (offline)"
   },
   "catalog": {

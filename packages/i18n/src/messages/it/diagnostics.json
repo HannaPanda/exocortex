@@ -51,12 +51,15 @@
     "hintUnknown": "Di solito l’elenco salvato dei provider del modello non è aggiornato e verrà ricaricato a breve. Riprovare tra qualche minuto o scegliere un altro modello può risolvere il problema."
   },
   "keyRefused": {
-    "invalidOwnKey": "{provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} ha rifiutato la chiave configurata per questa area di lavoro: è sconosciuta, revocata o disattivata. La richiesta a {model} non ha quindi ricevuto risposta.",
-    "invalidDeploymentKey": "{provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} ha rifiutato la chiave dell’installazione: è sconosciuta, revocata o disattivata. La richiesta a {model} non ha quindi ricevuto risposta.",
-    "creditsOwnKey": "Sul conto {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} associato alla chiave di questa area di lavoro il credito non è sufficiente per questa richiesta a {model}, oppure è stato raggiunto un limite di spesa impostato sulla chiave.",
-    "creditsDeploymentKey": "Sul conto {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} dell’installazione il credito non è sufficiente per questa richiesta a {model}, oppure è stato raggiunto un limite di spesa impostato sulla chiave.",
-    "hintOwnKey": "Non è subentrata nessun’altra chiave, nemmeno quella dell’installazione: questa esecuzione non è costata nulla a nessun altro. Chi ha inserito la chiave può verificarla su {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} o sostituirla nelle impostazioni dell’area di lavoro alla voce «IA».",
-    "hintDeploymentKey": "Il problema può essere risolto solo da chi gestisce l’installazione. Fino ad allora, puoi scegliere un modello che utilizza un altro fornitore."
+    "invalidOwnKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ha rifiutato la chiave configurata per questa area di lavoro: è sconosciuta, revocata o disattivata. La richiesta a {model} non ha quindi ricevuto risposta.",
+    "invalidDeploymentKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ha rifiutato la chiave dell’installazione: è sconosciuta, revocata o disattivata. La richiesta a {model} non ha quindi ricevuto risposta.",
+    "creditsOwnKey": "Sul conto {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} associato alla chiave di questa area di lavoro il credito non è sufficiente per questa richiesta a {model}, oppure è stato raggiunto un limite di spesa per la chiave.",
+    "creditsDeploymentKey": "Sul conto {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} dell’installazione il credito non è sufficiente per questa richiesta a {model}, oppure è stato raggiunto un limite di spesa per la chiave.",
+    "hintOwnKey": "Nessun’altra chiave è subentrata, nemmeno quella dell’installazione: questa esecuzione non è costata nulla a nessun altro. Chi ha inserito la chiave può verificarla su {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} o sostituirla nelle impostazioni dell’area di lavoro alla voce „IA“.",
+    "hintDeploymentKey": "Il problema può essere risolto solo da chi gestisce l’installazione. Fino ad allora, puoi scegliere un modello che utilizza un altro fornitore.",
+    "invalidPersonalKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ha rifiutato la chiave della tua connessione personale: è sconosciuta, revocata o disattivata. La richiesta a {model} non ha quindi ricevuto risposta.",
+    "creditsPersonalKey": "Sul conto {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} associato alla tua connessione personale il credito non è sufficiente per questa richiesta a {model}, oppure è stato raggiunto un limite di spesa per la chiave.",
+    "hintPersonalKey": "Nessun’altra chiave è subentrata, né quella dell’area di lavoro né quella dell’installazione: questa esecuzione non è costata nulla a nessun altro. Verifica la chiave su {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} o sostituiscila nelle tue impostazioni alla voce „Provider IA“."
   },
   "keyUnreadable": {
     "undecryptable": "Questa area di lavoro ha impostato una propria chiave IA, ma l’installazione non riesce più a decifrarla. Per questo motivo non è stata inviata alcuna richiesta e non è subentrata nessun’altra chiave: questa esecuzione non è costata nulla a nessuno.",
@@ -65,5 +68,36 @@
       "undecryptable": "Chi gestisce la chiave può inserirla di nuovo nelle impostazioni dell’area di lavoro sotto «IA». Se viene rimossa da lì, le richieste torneranno a usare la chiave dell’installazione.",
       "noEncryptionKey": "Questo problema può essere risolto solo da chi gestisce l’installazione (l’impostazione CREDENTIAL_ENCRYPTION_KEY). Successivamente, la chiave dell’area di lavoro dovrà essere inserita di nuovo."
     }
+  },
+  "connectionRefused": {
+    "no_connection": "Per {model} non esiste alcuna connessione tramite cui far passare questa richiesta: né una personale per {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}, né una dell’area di lavoro o dell’installazione.",
+    "connection_not_found": "La connessione personale prevista per questa richiesta non esiste più. È stata eliminata dopo l’invio della richiesta.",
+    "connection_disabled": "La tua connessione personale {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} è disattivata. La richiesta a {model} non è stata quindi inviata.",
+    "connection_revoked": "La tua connessione personale {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} è stata revocata. La richiesta a {model} non è stata quindi inviata.",
+    "purpose_not_allowed": "La connessione per {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} non è abilitata per la chat. La richiesta a {model} non è stata quindi inviata.",
+    "connection_ambiguous": "Hai più connessioni personali per {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} e nessuna di esse è stata scelta per la chat. Per evitare di indovinarne una, la richiesta a {model} non è stata inviata.",
+    "principal_required": "{model} funziona solo tramite una connessione personale, e questa richiesta non appartiene a nessuna persona.",
+    "workspace_required": "Questa richiesta non appartiene ad alcuna area di lavoro, e la connessione necessaria sarebbe quella di un’area di lavoro.",
+    "scope_not_allowed": "La connessione scelta per {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} non può essere utilizzata per la chat.",
+    "nobodyPaid": "Non è stato richiesto nulla e nessun’altra chiave è subentrata: questa esecuzione non è costata nulla a nessuno.",
+    "hint": {
+      "no_connection": "Crea una tua connessione {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nelle tue impostazioni alla voce „Provider IA“, oppure scegli un altro modello.",
+      "connection_not_found": "Invia nuovamente il messaggio: verrà applicata la configurazione attuale presente nelle tue impostazioni alla voce „Provider IA“.",
+      "connection_disabled": "Riattiva la connessione nelle tue impostazioni alla voce „Provider IA“ oppure eliminala: senza una connessione personale, la chat tornerà a funzionare tramite l’area di lavoro o l’installazione.",
+      "connection_revoked": "Elimina la connessione nelle tue impostazioni alla voce „Provider IA“ oppure creane una nuova.",
+      "purpose_not_allowed": "Chi gestisce la connessione può abilitarla per la chat. Nel frattempo, puoi usare un altro modello.",
+      "connection_ambiguous": "Definisci un ordine di priorità per la chat nelle tue impostazioni alla voce „Provider IA“: la prima connessione {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nell’elenco risponderà alla richiesta.",
+      "principal_required": "Scegli un modello che funzioni tramite l’area di lavoro o l’installazione.",
+      "workspace_required": "Questo problema può essere risolto solo da chi gestisce l’installazione.",
+      "scope_not_allowed": "Nelle tue impostazioni alla voce „Provider IA“, scegli un’altra connessione per la chat."
+    }
+  },
+  "personalProviderFailed": {
+    "rate_limit": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ha rifiutato la richiesta a {model} tramite la tua connessione personale prima che iniziasse una risposta: la quota o il limite di richieste è stato appena raggiunto.",
+    "outage": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} non ha risposto alla richiesta a {model} tramite la tua connessione personale: il provider non era raggiungibile o ha restituito un errore prima che iniziasse una risposta.",
+    "fallbacksTried": "{count, plural, one {È stata interpellata la connessione successiva nel tuo ordine di priorità, ma ha rifiutato anch’essa.} many {Sono state interpellate altre # connessioni nel tuo ordine di priorità, ma hanno rifiutato anch’esse.} other {Sono state interpellate altre # connessioni nel tuo ordine di priorità, ma hanno rifiutato anch’esse.}}",
+    "nobodyElse": "Sono subentrate solo le connessioni che hai stabilito personalmente: nessuna chiave dell’area di lavoro né dell’installazione.",
+    "hintOrder": "Nelle tue impostazioni alla voce „Provider IA“ puoi definire un ordine di priorità: in caso di rifiuto prima della risposta, subentrerà la tua connessione personale successiva. In alternativa, riprova più tardi o scegli un altro modello.",
+    "hintOrdered": "Riprovare più tardi o scegliere un altro modello può aiutare a proseguire. Puoi modificare il tuo ordine di priorità nelle impostazioni alla voce „Provider IA“."
   }
 }

@@ -165,6 +165,37 @@ function routingLine(entry: Entry<'tool_routing'>, t: Translate): EntryLine {
   };
 }
 
+/**
+ * Which connection paid (issue #406): the one the run started on, and every
+ * one of the person's own that stepped in, with who refused and why. Named
+ * only for its owner; everybody else reads scope and provider.
+ */
+function connectionLine(entry: Entry<'connection'>, t: Translate): EntryLine {
+  const name = entry.label ?? entry.provider;
+  if (entry.step === 'fallback') {
+    return {
+      label: t('connectionFallback', { name, scope: entry.scope }),
+      facts: [
+        t('connectionRefusedBy', {
+          provider: entry.fromProvider ?? '',
+          status: entry.status === null ? 'none' : String(entry.status),
+        }),
+        ...(entry.model === null ? [] : [t('connectionModel', { model: entry.model })]),
+      ],
+      tone: 'problem',
+    };
+  }
+  return {
+    label: t('connectionChosen', { name, scope: entry.scope }),
+    facts: [
+      t('connectionReason', { reason: entry.reason }),
+      ...(entry.fallbacks === 0 ? [] : [t('connectionFallbacks', { count: entry.fallbacks })]),
+      ...(entry.skipped === 0 ? [] : [t('connectionSkipped', { count: entry.skipped })]),
+    ],
+    tone: 'muted',
+  };
+}
+
 function entryLine(
   entry: AiRunTimelineEntry,
   t: Translate,
@@ -198,6 +229,8 @@ function entryLine(
       return { ...plain(t('truncationRetry', { attempt: entry.attempt })), tone: 'problem' };
     case 'tool_routing':
       return routingLine(entry, t);
+    case 'connection':
+      return connectionLine(entry, t);
     case 'attention_raised':
       return {
         label: (

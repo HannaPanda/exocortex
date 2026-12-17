@@ -23,7 +23,7 @@ import { currentTraceIds, withSpan } from '@exocortex/logger';
 import { type JobContext, type QueueRegistry, type RedisEventBus } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
-import { AI_KEY_UNREADABLE, type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
+import { type ResolvedRunProvider, type RunIdentity } from '../ai-key';
 import { compactIfNeeded } from '../compaction';
 import { type ExternalToolLoader } from '../external-mcp-tools';
 import { resolveOpenPageReach } from '../open-page';
@@ -41,6 +41,7 @@ import {
 import { noteForeignBeforeFirstTurn } from './ai-run/carried-foreign';
 import { type ChatImagePixels, type RunPromptMessage } from './ai-run/chat-images';
 import { prepareChatPictures } from './ai-run/chat-pictures';
+import { resolveRunProvider } from './ai-run/connection';
 import { contextEvent } from './ai-run/context-record';
 import { type ResolvedModelRow } from './ai-run/contract';
 import { endRun } from './ai-run/done-notification';
@@ -98,7 +99,8 @@ export interface AiRunDependencies {
     workspaceId: string,
     providerId: string | undefined,
     purpose: InferencePurpose,
-  ) => Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter?: AiProvider }>;
+    identity?: RunIdentity,
+  ) => Promise<Omit<ResolvedRunProvider, 'openRouter'> & { openRouter?: AiProvider }>;
   bus: RedisEventBus;
   storage: ObjectStorage;
   settings: (workspaceId?: string) => Promise<Settings>;
@@ -476,38 +478,6 @@ async function markRunning(input: {
 }
 
 /**
- * The provider and the key for a run, or `null` when the run was refused
- * because the workspace has a key of its own that this deployment cannot read
- * (issue #260, ADR-091). Nothing steps in for that key, the subscription
- * presets included: their fallback turns and the routing question would be
- * paid for by the deployment's key instead, which is the bill nobody agreed
- * to. Any other failure is thrown as before.
- */
-async function resolveRunProvider(input: {
-  dependencies: Pick<AiRunDependencies, 'providerFor' | 'prisma' | 'bus'>;
-  run: AiRun;
-  payload: JobContext<typeof QUEUE_NAMES.ai>['payload'];
-  logger: JobContext<typeof QUEUE_NAMES.ai>['logger'];
-}): Promise<Awaited<ReturnType<AiRunDependencies['providerFor']>> | null> {
-  try {
-    return await input.dependencies.providerFor(input.run.workspaceId, input.run.provider, 'chat');
-  } catch (error: unknown) {
-    if (!(error instanceof WorkspaceKeyUnreadableError)) throw error;
-    await refuseRun({
-      prisma: input.dependencies.prisma,
-      bus: input.dependencies.bus,
-      run: input.run,
-      payload: input.payload,
-      logger: input.logger,
-      errorCode: AI_KEY_UNREADABLE,
-      reason: error.message,
-      diagnosis: { key: 'keyUnreadable', args: { reason: error.reason } },
-    });
-    return null;
-  }
-}
-
-/**
  * Keeps the run's trace id on its row (issue #145), so the inspector can
  * name the trace. Called from inside the run's span, the only place the id
  * exists; nothing is written when tracing is off.
@@ -550,12 +520,11 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
     const timeline = new RunTimeline(prisma, run.id, logger, dependencies.toolUsage);
 
     // Whose key pays for this run, and therefore which provider makes the
-    // call. Resolved before anything is asked of the provider, so the vision
-    // companion below is paid for by the same key as the answer itself. A
-    // workspace whose own key cannot be read gets no run at all (issue #260).
-    const resolved = await resolveRunProvider({ dependencies, run, payload, logger });
-    if (resolved === null) return;
-    const { provider, key, openRouter } = resolved;
+    // call; resolved first, so the vision companion is paid by the same key.
+    // A key that cannot be read or used gets no run at all (#260, #406).
+    const resolution = await resolveRunProvider({ dependencies, run, payload, logger, timeline });
+    if (resolution === null) return;
+    const { provider, key, openRouter, personal } = resolution;
     // A summary is written by the conversation's own model unless a
     // compaction model is configured, and that one is an OpenRouter slug: a
     // subscription endpoint would bill it outside the plan, or refuse it.
@@ -698,9 +667,10 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
       prisma,
       run,
       // Who pays for the run's own provider: a subscription run is the
-      // deployment's plan even where the workspace has a key. A fallback turn
-      // widens this later, in the loop.
-      usedOwnKey: ownKeyPays(run.provider, key.usedOwnKey),
+      // deployment's plan even where the workspace has a key, and a run on
+      // the person's own connection is theirs whatever it serves (issue
+      // #406). A fallback turn widens this later, in the loop.
+      usedOwnKey: personal !== null || ownKeyPays(run.provider, key.usedOwnKey),
       writeMode,
       autonomousPageIds: policy.autonomousPageIds,
       autonomousSubtreeIds: policy.autonomousSubtreeIds,
@@ -733,6 +703,7 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
           budgetMicroUsd: policy.budgetMicroUsd,
           messages,
           workspaceKey: key.usedOwnKey,
+          personal,
           routing: buildRunRouting({
             dependencies,
             modelRow,

@@ -51,12 +51,15 @@
     "hintUnknown": "Najczęściej zapisana lista dostawców modelu jest nieaktualna i wkrótce zostanie odświeżona. Ponowna próba za kilka minut lub inny model rozwiąże ten problem."
   },
   "keyRefused": {
-    "invalidOwnKey": "{provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} odrzucił klucz zapisany w tym obszarze roboczym: jest nieznany, unieważniony lub wyłączony. Z tego powodu zapytanie do {model} nie otrzymało odpowiedzi.",
-    "invalidDeploymentKey": "{provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} odrzucił klucz instalacji: jest nieznany, unieważniony lub wyłączony. Z tego powodu zapytanie do {model} nie otrzymało odpowiedzi.",
-    "creditsOwnKey": "Na koncie {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} powiązanym z kluczem tego obszaru roboczego brakuje środków na to zapytanie do {model} lub osiągnięto limit wydatków dla klucza.",
-    "creditsDeploymentKey": "Na koncie {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} instalacji brakuje środków na to zapytanie do {model} lub osiągnięto limit wydatków dla klucza.",
-    "hintOwnKey": "Żaden inny klucz nie został użyty w zastępstwie, w tym klucz instalacji: to uruchomienie nikogo innego nic nie kosztowało. Osoba, która dodała klucz, może sprawdzić go w serwisie {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} lub zmienić w ustawieniach obszaru roboczego w sekcji „AI”.",
-    "hintDeploymentKey": "Może to naprawić tylko osoba zarządzająca instalacją. Do tego czasu rozwiązaniem jest wybór modelu działającego u innego dostawcy."
+    "invalidOwnKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} odrzucił klucz zapisany w tym obszarze roboczym: jest nieznany, unieważniony lub wyłączony. Z tego powodu zapytanie do {model} nie otrzymało odpowiedzi.",
+    "invalidDeploymentKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} odrzucił klucz instalacji: jest nieznany, unieważniony lub wyłączony. Z tego powodu zapytanie do {model} nie otrzymało odpowiedzi.",
+    "creditsOwnKey": "Na koncie {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} powiązanym z kluczem tego obszaru roboczego brakuje środków na to zapytanie do {model} albo został osiągnięty limit wydatków dla klucza.",
+    "creditsDeploymentKey": "Na koncie {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} instalacji brakuje środków na to zapytanie do {model} albo został osiągnięty limit wydatków dla klucza.",
+    "hintOwnKey": "Żaden inny klucz nie został użyty w zastępstwie, w tym klucz instalacji: to uruchomienie nikogo nic nie kosztowało. Osoba, która dodała klucz, może sprawdzić go u dostawcy {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} lub zmienić go w ustawieniach obszaru roboczego w sekcji „AI”.",
+    "hintDeploymentKey": "Może to naprawić tylko osoba zarządzająca instalacją. Do tego czasu rozwiązaniem jest wybór modelu działającego u innego dostawcy.",
+    "invalidPersonalKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} odrzucił klucz twojego własnego połączenia: jest nieznany, unieważniony lub wyłączony. Z tego powodu zapytanie do {model} nie otrzymało odpowiedzi.",
+    "creditsPersonalKey": "Na koncie {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} powiązanym z twoim własnym połączeniem brakuje środków na to zapytanie do {model} albo został osiągnięty limit wydatków dla klucza.",
+    "hintPersonalKey": "Żaden inny klucz nie został użyty w zastępstwie, ani z obszaru roboczego, ani z instalacji: to uruchomienie nikogo nic nie kosztowało. Sprawdź klucz u dostawcy {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} lub zmień go w swoich ustawieniach w sekcji „Dostawcy AI”."
   },
   "keyUnreadable": {
     "undecryptable": "Ten obszar roboczy ma zapisany własny klucz AI, ale instalacja nie może go już odszyfrować. Dlatego nie wysłano żadnego zapytania i nie użyto żadnego innego klucza: to uruchomienie nikogo nic nie kosztowało.",
@@ -65,5 +68,36 @@
       "undecryptable": "Osoba zarządzająca kluczem może wprowadzić go ponownie w ustawieniach obszaru roboczego w sekcji „AI”. Po jego usunięciu zapytania będą ponownie realizowane przy użyciu klucza instalacji.",
       "noEncryptionKey": "Może to naprawić tylko osoba zarządzająca instalacją (ustawienie CREDENTIAL_ENCRYPTION_KEY). Następnie należy ponownie wprowadzić klucz obszaru roboczego."
     }
+  },
+  "connectionRefused": {
+    "no_connection": "Dla modelu {model} nie ma połączenia, przez które to zapytanie mogłoby przejść: ani własnego dla {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}, ani z obszaru roboczego, ani z instalacji.",
+    "connection_not_found": "Własne połączenie, dla którego przeznaczone było to zapytanie, już nie istnieje. Zostało usunięte po wysłaniu zapytania.",
+    "connection_disabled": "Twoje własne połączenie z {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} jest wyłączone. Z tego powodu zapytanie do {model} nie zostało wysłane.",
+    "connection_revoked": "Twoje własne połączenie z {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} zostało unieważnione. Z tego powodu zapytanie do {model} nie zostało wysłane.",
+    "purpose_not_allowed": "Połączenie dla {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nie jest dopuszczone do czatu. Z tego powodu zapytanie do {model} nie zostało wysłane.",
+    "connection_ambiguous": "Masz kilka własnych połączeń dla {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} i żadne z nich nie zostało wybrane do czatu. Z tego powodu zapytanie do {model} nie zostało wysłane, zamiast wybierać na chybił trafił.",
+    "principal_required": "{model} działa tylko przez własne połączenie, a to zapytanie nie jest powiązane z żadną osobą.",
+    "workspace_required": "To zapytanie nie należy do żadnego obszaru roboczego, a wymagane połączenie musiałoby pochodzić z obszaru roboczego.",
+    "scope_not_allowed": "Wybrane połączenie dla {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nie może być używane do czatu.",
+    "nobodyPaid": "Żadne zapytanie nie zostało wysłane i żaden inny klucz nie został użyty w zastępstwie: to uruchomienie nikogo nic nie kosztowało.",
+    "hint": {
+      "no_connection": "Dodaj własne połączenie z {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} w swoich ustawieniach w sekcji „Dostawcy AI” lub wybierz inny model.",
+      "connection_not_found": "Wyślij wiadomość ponownie: wtedy zastosowane zostaną aktualne ustawienia z sekcji „Dostawcy AI”.",
+      "connection_disabled": "Włącz połączenie ponownie w swoich ustawieniach w sekcji „Dostawcy AI” lub je usuń: bez własnego połączenia czat znów będzie działać przez obszar roboczy lub instalację.",
+      "connection_revoked": "Usuń połączenie w swoich ustawieniach w sekcji „Dostawcy AI” lub utwórz nowe.",
+      "purpose_not_allowed": "Osoba zarządzająca połączeniem może udostępnić je do czatu. Do tego czasu rozwiązaniem jest inny model.",
+      "connection_ambiguous": "Ustal kolejność dla czatu w swoich ustawieniach w sekcji „Dostawcy AI”: zapytanie obsłuży pierwsze znajdujące się na niej połączenie z {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}.",
+      "principal_required": "Wybierz model działający przez obszar roboczy lub instalację.",
+      "workspace_required": "Ten problem może rozwiązać tylko osoba zarządzająca instalacją.",
+      "scope_not_allowed": "Wybierz inne połączenie do czatu w swoich ustawieniach w sekcji „Dostawcy AI”."
+    }
+  },
+  "personalProviderFailed": {
+    "rate_limit": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} odrzucił zapytanie do {model} przez twoje własne połączenie, zanim rozpoczęła się odpowiedź: limit zapytań lub limit przydziału został właśnie wyczerpany.",
+    "outage": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nie odpowiedział na zapytanie do {model} przez twoje własne połączenie: dostawca był nieosiągalny lub zwrócił błąd, zanim rozpoczęła się odpowiedź.",
+    "fallbacksTried": "{count, plural, one {Próbowano użyć kolejnego połączenia z twojej listy i również zostało odrzucone.} few {Próbowano użyć # kolejnych połączeń z twojej listy i również zostały odrzucone.} many {Próbowano użyć # kolejnych połączeń z twojej listy i również zostały odrzucone.} other {Próbowano użyć # kolejnego połączenia z twojej listy i również zostało odrzucone.}}",
+    "nobodyElse": "W zastępstwie użyto tylko połączeń określonych przez ciebie: żadnego klucza obszaru roboczego ani instalacji.",
+    "hintOrder": "W swoich ustawieniach w sekcji „Dostawcy AI” możesz określić kolejność: wtedy w razie odrzucenia przed nadejściem odpowiedzi zadziała twoje kolejne własne połączenie. Poza tym warto spróbować ponownie później lub wybrać inny model.",
+    "hintOrdered": "Spróbuj ponownie później lub wybierz inny model. Swoją kolejność możesz zmienić w ustawieniach w sekcji „Dostawcy AI”."
   }
 }

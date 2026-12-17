@@ -1353,6 +1353,17 @@
     },
     "where": "Ajustes, Chat de IA. También abajo en el menú de modelos del chat de IA y en la paleta de comandos."
   },
+  "eigene-ki-verbindungen": {
+    "title": "Usar tu propia clave de IA para el chat",
+    "summary": "En Ajustes → Proveedores de IA puedes configurar tus propias conexiones con OpenRouter, Synthetic o (hasta enero de 2027) Cline. Tus chats con modelos de ese proveedor se procesarán con tu clave y tu cuota, no con las del espacio de trabajo o la instalación, y nadie más podrá usar tu clave.",
+    "details": {
+      "p1": "Una conexión consta de proveedor, clave y un nombre. «Probar» comprueba la clave sin coste alguno: OpenRouter indica cuánto saldo le queda y Synthetic muestra la cuota de tu suscripción. La clave se almacena cifrada y después solo se muestran sus últimos cuatro caracteres. Puedes cambiar el nombre de una conexión, desactivarla, sustituir la clave o eliminarla.",
+      "p2": "Si eliges en el chat un modelo de un proveedor para el que tienes una conexión propia, esta pagará la ejecución; sin conexión propia, todo seguirá funcionando como hasta ahora a través del espacio de trabajo o la instalación. Los modelos que solo funcionan mediante conexión propia (Synthetic) no aparecerán en el menú de modelos hasta que tengas una. Si tu conexión se desactiva o elimina mientras una solicitud está en espera, se rechazará y se indicará el motivo, en lugar de recurrir en silencio a otra clave.",
+      "p3": "El orden para el chat lo decides tú: responde la primera conexión cuyo proveedor admita el modelo. Si se rechaza antes de que comience la respuesta (cuota agotada, límite de solicitudes, caída del servicio), entrarán en juego tus siguientes conexiones en orden, con el modelo correspondiente de su proveedor. Nunca se recurrirá a una clave del espacio de trabajo o de la instalación. El inspector de ejecuciones muestra qué conexión respondió y por qué se cambió.",
+      "p4": "Los agentes ven tus conexiones sin clave mediante exo_ai_connections, las eliminan con exo_ai_connection_delete y las ordenan con exo_ai_connection_route_set. Crearlas, sustituir claves, desactivarlas y probarlas se realiza mediante MCP con exo_ai_connection_create, exo_ai_connection_update y exo_ai_connection_test, pero nunca a través de la IA integrada, para evitar que una clave acabe en un chat."
+    },
+    "where": "Ajustes, Proveedores de IA. También en la paleta de comandos («Crear conexión de IA propia»)."
+  },
   "chat-ohne-seite": {
     "title": "Preguntar a la IA sin abrir una página",
     "summary": "En la página de inicio de cada espacio de trabajo hay un campo de entrada encima de «Continuar». Lo que escribas allí inicia un nuevo chat sin referencia a ninguna página, y el chat ocupa toda la pantalla. Junto a una página, puedes plegar la página o el chat con un botón.",

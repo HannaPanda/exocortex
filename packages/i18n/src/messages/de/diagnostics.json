@@ -51,12 +51,15 @@
     "hintUnknown": "Meist ist die gespeicherte Anbieterliste des Modells veraltet und wird bald neu geladen. Ein neuer Versuch in einigen Minuten oder ein anderes Modell kommt hier weiter."
   },
   "keyRefused": {
-    "invalidOwnKey": "{provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} hat den Schlüssel abgelehnt, den dieser Arbeitsbereich hinterlegt hat: er ist unbekannt, widerrufen oder abgeschaltet. Die Anfrage an {model} wurde deshalb nicht beantwortet.",
-    "invalidDeploymentKey": "{provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} hat den Schlüssel der Installation abgelehnt: er ist unbekannt, widerrufen oder abgeschaltet. Die Anfrage an {model} wurde deshalb nicht beantwortet.",
-    "creditsOwnKey": "Auf dem {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}}-Konto hinter dem Schlüssel dieses Arbeitsbereichs reicht das Guthaben nicht für diese Anfrage an {model}, oder am Schlüssel ist ein Ausgabenlimit erreicht.",
-    "creditsDeploymentKey": "Auf dem {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}}-Konto der Installation reicht das Guthaben nicht für diese Anfrage an {model}, oder am Schlüssel ist ein Ausgabenlimit erreicht.",
-    "hintOwnKey": "Es ist kein anderer Schlüssel eingesprungen, auch nicht der der Installation: dieser Lauf hat niemandem sonst etwas gekostet. Wer den Schlüssel eingetragen hat, prüft ihn bei {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} oder ersetzt ihn in den Arbeitsbereich-Einstellungen unter „KI“.",
-    "hintDeploymentKey": "Beheben kann das nur, wer die Installation betreibt. Bis dahin hilft ein Modell, das über einen anderen Anbieter läuft."
+    "invalidOwnKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} hat den Schlüssel abgelehnt, den dieser Arbeitsbereich hinterlegt hat: er ist unbekannt, widerrufen oder abgeschaltet. Die Anfrage an {model} wurde deshalb nicht beantwortet.",
+    "invalidDeploymentKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} hat den Schlüssel der Installation abgelehnt: er ist unbekannt, widerrufen oder abgeschaltet. Die Anfrage an {model} wurde deshalb nicht beantwortet.",
+    "creditsOwnKey": "Auf dem {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}-Konto hinter dem Schlüssel dieses Arbeitsbereichs reicht das Guthaben nicht für diese Anfrage an {model}, oder am Schlüssel ist ein Ausgabenlimit erreicht.",
+    "creditsDeploymentKey": "Auf dem {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}-Konto der Installation reicht das Guthaben nicht für diese Anfrage an {model}, oder am Schlüssel ist ein Ausgabenlimit erreicht.",
+    "hintOwnKey": "Es ist kein anderer Schlüssel eingesprungen, auch nicht der der Installation: dieser Lauf hat niemandem sonst etwas gekostet. Wer den Schlüssel eingetragen hat, prüft ihn bei {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} oder ersetzt ihn in den Arbeitsbereich-Einstellungen unter „KI“.",
+    "hintDeploymentKey": "Beheben kann das nur, wer die Installation betreibt. Bis dahin hilft ein Modell, das über einen anderen Anbieter läuft.",
+    "invalidPersonalKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} hat den Schlüssel deiner eigenen Verbindung abgelehnt: er ist unbekannt, widerrufen oder abgeschaltet. Die Anfrage an {model} wurde deshalb nicht beantwortet.",
+    "creditsPersonalKey": "Auf dem {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}-Konto hinter deiner eigenen Verbindung reicht das Guthaben nicht für diese Anfrage an {model}, oder am Schlüssel ist ein Ausgabenlimit erreicht.",
+    "hintPersonalKey": "Es ist kein anderer Schlüssel eingesprungen, weder der des Arbeitsbereichs noch der der Installation: dieser Lauf hat niemandem sonst etwas gekostet. Prüfe den Schlüssel bei {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} oder ersetze ihn in deinen Einstellungen unter „KI-Anbieter“."
   },
   "keyUnreadable": {
     "undecryptable": "Dieser Arbeitsbereich hat einen eigenen KI-Schlüssel hinterlegt, aber die Installation kann ihn nicht mehr entschlüsseln. Deshalb wurde nichts angefragt, und es ist auch kein anderer Schlüssel eingesprungen: dieser Lauf hat niemandem etwas gekostet.",
@@ -65,5 +68,36 @@
       "undecryptable": "Wer den Schlüssel verwaltet, trägt ihn in den Arbeitsbereich-Einstellungen unter „KI“ neu ein. Wird er dort entfernt, laufen die Anfragen wieder über den Schlüssel der Installation.",
       "noEncryptionKey": "Beheben kann das nur, wer die Installation betreibt (die Einstellung CREDENTIAL_ENCRYPTION_KEY). Danach muss der Schlüssel des Arbeitsbereichs neu eingetragen werden."
     }
+  },
+  "connectionRefused": {
+    "no_connection": "Für {model} gibt es keine Verbindung, über die diese Anfrage laufen darf: weder eine eigene für {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} noch eine des Arbeitsbereichs oder der Installation.",
+    "connection_not_found": "Die eigene Verbindung, für die diese Anfrage gedacht war, gibt es nicht mehr. Sie wurde gelöscht, nachdem die Anfrage gestellt war.",
+    "connection_disabled": "Deine eigene {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}-Verbindung ist abgeschaltet. Die Anfrage an {model} wurde deshalb nicht gestellt.",
+    "connection_revoked": "Deine eigene {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}-Verbindung ist widerrufen. Die Anfrage an {model} wurde deshalb nicht gestellt.",
+    "purpose_not_allowed": "Die Verbindung für {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ist für den Chat nicht freigegeben. Die Anfrage an {model} wurde deshalb nicht gestellt.",
+    "connection_ambiguous": "Du hast mehrere eigene Verbindungen für {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} und keine davon für den Chat gewählt. Die Anfrage an {model} wurde deshalb nicht gestellt, statt eine davon zu erraten.",
+    "principal_required": "{model} läuft nur über eine eigene Verbindung, und diese Anfrage gehört zu keiner Person.",
+    "workspace_required": "Diese Anfrage gehört zu keinem Arbeitsbereich, und die Verbindung dafür wäre die eines Arbeitsbereichs.",
+    "scope_not_allowed": "Die gewählte Verbindung für {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} darf für den Chat nicht verwendet werden.",
+    "nobodyPaid": "Es wurde nichts angefragt, und es ist auch kein anderer Schlüssel eingesprungen: dieser Lauf hat niemandem etwas gekostet.",
+    "hint": {
+      "no_connection": "Leg in deinen Einstellungen unter „KI-Anbieter“ eine eigene {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}-Verbindung an, oder wähle ein anderes Modell.",
+      "connection_not_found": "Schick die Nachricht noch einmal: dann gilt, was jetzt in deinen Einstellungen unter „KI-Anbieter“ steht.",
+      "connection_disabled": "Schalte die Verbindung in deinen Einstellungen unter „KI-Anbieter“ wieder ein, oder lösche sie: ohne eigene Verbindung läuft der Chat wieder über den Arbeitsbereich oder die Installation.",
+      "connection_revoked": "Lösche die Verbindung in deinen Einstellungen unter „KI-Anbieter“ oder lege eine neue an.",
+      "purpose_not_allowed": "Wer die Verbindung verwaltet, kann sie für den Chat freigeben. Bis dahin hilft ein anderes Modell.",
+      "connection_ambiguous": "Leg in deinen Einstellungen unter „KI-Anbieter“ eine Reihenfolge für den Chat fest: die erste {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}-Verbindung darin beantwortet die Anfrage.",
+      "principal_required": "Wähle ein Modell, das über den Arbeitsbereich oder die Installation läuft.",
+      "workspace_required": "Beheben kann das nur, wer die Installation betreibt.",
+      "scope_not_allowed": "Wähle in deinen Einstellungen unter „KI-Anbieter“ eine andere Verbindung für den Chat."
+    }
+  },
+  "personalProviderFailed": {
+    "rate_limit": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} hat die Anfrage an {model} über deine eigene Verbindung abgewiesen, bevor eine Antwort begann: das Kontingent oder die Anfragegrenze ist gerade erreicht.",
+    "outage": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} hat die Anfrage an {model} über deine eigene Verbindung nicht beantwortet: der Anbieter war nicht erreichbar oder hat mit einem Fehler geantwortet, bevor eine Antwort begann.",
+    "fallbacksTried": "{count, plural, one {Die nächste Verbindung aus deiner Reihenfolge wurde gefragt und hat ebenfalls abgelehnt.} other {# weitere Verbindungen aus deiner Reihenfolge wurden gefragt und haben ebenfalls abgelehnt.}}",
+    "nobodyElse": "Eingesprungen ist nur, was du selbst festgelegt hast: kein Schlüssel des Arbeitsbereichs und keiner der Installation.",
+    "hintOrder": "Du kannst in deinen Einstellungen unter „KI-Anbieter“ eine Reihenfolge festlegen: dann springt bei einer Ablehnung vor der Antwort deine nächste eigene Verbindung ein. Sonst hilft ein neuer Versuch später oder ein anderes Modell.",
+    "hintOrdered": "Ein neuer Versuch später oder ein anderes Modell kommt hier weiter. Deine Reihenfolge änderst du in deinen Einstellungen unter „KI-Anbieter“."
   }
 }

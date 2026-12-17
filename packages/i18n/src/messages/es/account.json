@@ -332,5 +332,67 @@
       "not_caldav": "No responde ningún servidor de calendario en esta dirección. Comprueba la dirección CalDAV en la ayuda de tu proveedor."
     },
     "footnote": "Tu contraseña se guarda cifrada y nunca se vuelve a mostrar, ni siquiera a ningún agente. Los recordatorios de tus citas llegan mediante notificaciones push a tus dispositivos, según lo configurado en Notificaciones."
+  },
+  "aiProviders": {
+    "loading": "Cargando conexiones…",
+    "unavailable": "Esta instalación no puede guardar claves propias: le falta la clave de cifrado. No podrás crearlas ni sustituirlas hasta que esté configurada.",
+    "title": "Tus conexiones",
+    "emptyTitle": "Aún no tienes conexiones propias",
+    "emptyDescription": "Sin una conexión propia, tus chats usarán la clave del espacio de trabajo o de la instalación, como hasta ahora.",
+    "status": {
+      "ACTIVE": "Activa",
+      "DISABLED": "Desactivada",
+      "REVOKED": "Revocada"
+    },
+    "endsWith": "La clave termina en …{hint}",
+    "hintUnknown": "Clave guardada",
+    "neverUsed": "nunca utilizada",
+    "lastUsed": "usada por última vez el {date}",
+    "test": "Probar",
+    "testOk": "La clave es válida.",
+    "disable": "Desactivar",
+    "enable": "Activar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "deleteTitle": "¿Eliminar «{name}»?",
+    "deleteDescription": "La clave se borrará y la conexión desaparecerá de tu orden de prioridad. Si hay una solicitud en espera para ella, se rechazará en lugar de recurrir a otra clave.",
+    "labelLabel": "Nombre",
+    "replaceKeyLabel": "Nueva clave",
+    "replaceKeyPlaceholder": "Dejar en blanco para conservar la actual",
+    "save": "Guardar",
+    "orderTitle": "Orden de prioridad para el chat",
+    "orderIntro": "Responderá la primera conexión cuyo proveedor admita el modelo seleccionado. Si se rechaza antes de comenzar a responder (cuota agotada, límite de peticiones, caída del servicio), se probarán las siguientes en orden, usando el modelo equivalente de su proveedor. Nunca se recurrirá a una clave del espacio de trabajo o de la instalación.",
+    "orderEmpty": "No hay ningún orden establecido: si tu conexión la rechaza, la ejecución terminará con un mensaje explicativo y no se recurrirá a otra.",
+    "orderAdd": "Añadir conexión al final",
+    "orderAddPlaceholder": "Elegir conexión",
+    "moveUp": "Subir «{name}»",
+    "moveDown": "Bajar «{name}»",
+    "removeFromOrder": "Quitar «{name}» del orden",
+    "addTitle": "Crear conexión",
+    "addIntro": "Elige el proveedor e introduce tu clave. La opción «Probar» la comprobará sin coste alguno.",
+    "providerLabel": "Proveedor",
+    "providerHints": {
+      "openrouter": "Una clave de openrouter.ai. Se usará para pagar tus chats con modelos de OpenRouter.",
+      "synthetic": "Una clave de tu suscripción a Synthetic. Los modelos de Synthetic aparecerán en el menú de modelos en cuanto la conexión esté activa.",
+      "cline": "Una clave de Cline Pass. Cline Pass finaliza en enero de 2027."
+    },
+    "keyLabel": "Clave",
+    "add": "Crear",
+    "added": "Conexión creada. La clave se ha guardado de forma cifrada.",
+    "footnote": "La clave se guarda cifrada y a partir de entonces solo se muestran sus últimos cuatro caracteres. La IA integrada no puede ver ni introducir ninguna clave.",
+    "problems": {
+      "invalid_key": "El proveedor no reconoce la clave o la ha bloqueado.",
+      "no_credits": "Ya no queda saldo en la cuenta asociada a la clave.",
+      "rate_limited": "El proveedor no acepta solicitudes en este momento. Inténtalo de nuevo en unos instantes.",
+      "unreachable": "El proveedor no responde en este momento.",
+      "not_testable": "No hay comprobación gratuita para este proveedor. La clave se probará en el primer chat."
+    },
+    "quota": {
+      "usd": "USD",
+      "requests": "solicitudes",
+      "limit": "Límite {value} {unit}",
+      "used": "consumido {value} {unit}",
+      "remaining": "restante {value} {unit}"
+    }
   }
 }

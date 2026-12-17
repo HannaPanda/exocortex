@@ -1,13 +1,17 @@
+import { type AiProvider } from '@exocortex/ai';
 import {
   AiConnectionSecretUnreadableError,
   parseCredentialKey,
   readAiConnectionSecret,
   resolveStoredAiConnection,
+  type StoredAiConnection,
 } from '@exocortex/auth';
 import { type WorkerEnv } from '@exocortex/config';
 import {
   type AiConnectionProvider,
+  type AiConnectionScope,
   type AiRunKeyUnreadableArgs,
+  type InferencePrincipal,
   type InferencePurpose,
   type InferenceRefusalCode,
 } from '@exocortex/contracts';
@@ -46,8 +50,27 @@ import { type Logger } from '@exocortex/logger';
 
 export interface ResolvedAiKey {
   apiKey: string;
-  /** Whether the key above is the workspace's own. Recorded on the run. */
+  /**
+   * Whether the key above is not the deployment's: a workspace's own, or
+   * since issue #406 the person's own. Recorded on the run.
+   */
   usedOwnKey: boolean;
+  /**
+   * The connection that was chosen (issue #406): ids and scope only, for the
+   * run's timeline and its diagnosis. Absent from test doubles written before
+   * stage 2, which read as a deployment or workspace key.
+   */
+  connection?: ChosenConnection;
+}
+
+/** What a run may record about the connection that pays for it. Never the key. */
+export interface ChosenConnection {
+  id: string;
+  scope: AiConnectionScope;
+  provider: string;
+  ownerUserId: string | null;
+  /** `explicit` when the person's order or the run's pin named it, `policy` otherwise. */
+  reason: 'explicit' | 'policy';
 }
 
 /** The error code of a run refused for a workspace key it cannot read (issue #260). */
@@ -91,6 +114,14 @@ export interface AiKeyRequest {
    * which is what every caller of this resolver asked for before issue #406.
    */
   provider?: AiConnectionProvider;
+  /**
+   * On whose behalf the call runs (issue #406, stage 2). A run carries the
+   * person who asked for it; everything else is `unattributed` until stage 3,
+   * and can never reach a person's connection.
+   */
+  principal?: InferencePrincipal;
+  /** A connection named explicitly: the person's order or the run's pin. */
+  connectionId?: string | null;
 }
 
 /**
@@ -101,17 +132,35 @@ export interface AiKeyRequest {
  * reaching for another account.
  */
 export class AiConnectionRefusedError extends Error {
-  constructor(readonly code: InferenceRefusalCode) {
+  constructor(
+    readonly code: InferenceRefusalCode,
+    /** The scope the resolver refused at, when there was one. */
+    readonly scope: AiConnectionScope | null = null,
+    /** The provider the call was for. */
+    readonly provider: string = 'openrouter',
+  ) {
     super(`No provider connection may pay for this call (${code})`);
     this.name = 'AiConnectionRefusedError';
   }
 }
 
-export function createAiKeyResolver(input: {
+/**
+ * Reading a connection's key once a decision is made, and noting that it paid
+ * (issue #406). The resolver above uses both; a run's personal fallbacks use
+ * them for each connection that steps in, after the plan chose it.
+ */
+export interface AiConnectionSecrets {
+  /** The key in the clear, for one provider call. Throws `WorkspaceKeyUnreadableError`. */
+  read: (connection: StoredAiConnection, context: { workspaceId: string }) => string;
+  /** Best effort: "when was this last used" is worth a row update, never a failed run. */
+  touch: (connection: Pick<StoredAiConnection, 'id' | 'scope'>) => void;
+}
+
+export function createAiConnectionSecrets(input: {
   prisma: PrismaClient;
   env: WorkerEnv;
   logger: Logger;
-}): AiKeyResolver {
+}): AiConnectionSecrets {
   // The environment a deployment connection may name (`SYSTEM_CREDENTIAL_REFS`).
   // Read once at boot like the rest of the worker's environment.
   const environment: Readonly<Record<string, string | undefined>> = {
@@ -120,8 +169,8 @@ export function createAiKeyResolver(input: {
   };
 
   // Parsed once: a malformed `CREDENTIAL_ENCRYPTION_KEY` must not stop the
-  // worker from booting. It means no workspace key can be read, so the work of
-  // a workspace that stored one ends with that reason below.
+  // worker from booting. It means no stored key can be read, so the work of
+  // a workspace or a person that stored one ends with that reason below.
   let encryptionKey: Buffer | null = null;
   try {
     encryptionKey = parseCredentialKey(input.env.CREDENTIAL_ENCRYPTION_KEY);
@@ -129,65 +178,132 @@ export function createAiKeyResolver(input: {
     input.logger.error('Ignoring CREDENTIAL_ENCRYPTION_KEY: it is not usable', error);
   }
 
+  return {
+    read(connection, context) {
+      try {
+        return readAiConnectionSecret({ connection, encryptionKey, environment });
+      } catch (error: unknown) {
+        if (!(error instanceof AiConnectionSecretUnreadableError)) throw error;
+        // A rotated or damaged row, or no encryption key at all. Falling back
+        // to the deployment key would keep the work answering on somebody
+        // else's account (ADR-023 did that until issue #260); ending it and
+        // saying why lets the owner enter the key again. The cipher's error
+        // names no part of the secret.
+        input.logger.error(
+          'Refusing to use the deployment key for a connection with its own key',
+          error.reason === 'noEncryptionKey' ? undefined : error,
+          { workspaceId: context.workspaceId, scope: connection.scope, reason: error.reason },
+        );
+        throw new WorkspaceKeyUnreadableError(error.reason);
+      }
+    },
+    touch(connection) {
+      if (connection.scope === 'SYSTEM') return;
+      void input.prisma.aiProviderConnection
+        .update({ where: { id: connection.id }, data: { lastUsedAt: new Date() } })
+        .catch((error: unknown) => {
+          input.logger.warn('Could not record when a connection was last used', {
+            scope: connection.scope,
+            reason: error instanceof Error ? error.message : String(error),
+          });
+        });
+    },
+  };
+}
+
+export function createAiKeyResolver(input: {
+  prisma: PrismaClient;
+  env: WorkerEnv;
+  logger: Logger;
+  /** Shared with the caller's own fallback steps; built here when absent. */
+  secrets?: AiConnectionSecrets;
+}): AiKeyResolver {
+  const secrets = input.secrets ?? createAiConnectionSecrets(input);
+
   return async (workspaceId: string, request: AiKeyRequest): Promise<ResolvedAiKey> => {
     // Decided by the one resolver (issue #406, ADR-129), and decided again on
     // every call: the job carried only ids. The connection row is looked up
     // even when nothing could decrypt it: a deployment that lost its
-    // encryption key still has to know which workspaces brought a key of
-    // their own, or every one of them would silently run on the deployment's
-    // account (ADR-091). Every existing caller is `unattributed` until stage 2
-    // carries the person through; no policy reaches a person's connection yet.
+    // encryption key still has to know who brought a key of their own, or
+    // every one of them would silently run on the deployment's account
+    // (ADR-091). A run carries the person who asked for it (stage 2); every
+    // other caller is `unattributed` and never reaches a person's connection.
+    const provider = request.provider ?? 'openrouter';
     const { resolution, connection } = await resolveStoredAiConnection(input.prisma, {
-      principal: { kind: 'unattributed' },
+      principal: request.principal ?? { kind: 'unattributed' },
       workspaceId,
       purpose: request.purpose,
-      provider: request.provider ?? 'openrouter',
+      provider,
+      connectionId: request.connectionId ?? null,
     });
     if (!resolution.ok || connection === null) {
       const code = resolution.ok ? 'no_connection' : resolution.code;
+      const scope = resolution.ok ? null : resolution.scope;
       input.logger.error(
         'Refusing a model call: no provider connection may pay for it',
         undefined,
-        {
-          workspaceId,
-          purpose: request.purpose,
-          code,
-        },
+        { workspaceId, purpose: request.purpose, provider, code, scope },
       );
-      throw new AiConnectionRefusedError(code);
+      throw new AiConnectionRefusedError(code, scope, provider);
     }
 
-    let apiKey: string;
-    try {
-      apiKey = readAiConnectionSecret({ connection, encryptionKey, environment });
-    } catch (error: unknown) {
-      if (!(error instanceof AiConnectionSecretUnreadableError)) throw error;
-      // A rotated or damaged row, or no encryption key at all. Falling back
-      // to the deployment key would keep the workspace answering on somebody
-      // else's account (ADR-023 did that until issue #260); ending the work
-      // and saying why lets the owner enter the key again. The cipher's error
-      // names no part of the secret.
-      input.logger.error(
-        'Refusing to use the deployment key for a workspace with its own key',
-        error.reason === 'noEncryptionKey' ? undefined : error,
-        { workspaceId, reason: error.reason },
-      );
-      throw new WorkspaceKeyUnreadableError(error.reason);
-    }
+    const apiKey = secrets.read(connection, { workspaceId });
+    const chosen: ChosenConnection = {
+      id: connection.id,
+      scope: connection.scope,
+      provider: connection.provider,
+      ownerUserId: connection.ownerUserId,
+      reason: resolution.reason,
+    };
+    if (resolution.scope === 'SYSTEM') return { apiKey, usedOwnKey: false, connection: chosen };
+    secrets.touch(connection);
+    return { apiKey, usedOwnKey: true, connection: chosen };
+  };
+}
 
-    if (resolution.scope === 'SYSTEM') return { apiKey, usedOwnKey: false };
+/**
+ * Who a run acts for, and what it was queued against (issue #406, stage 2).
+ * Ids only, read off the run's own row: the job carried nothing else.
+ */
+export interface RunIdentity {
+  principal: InferencePrincipal;
+  /** The person's own connection the API pinned when it queued the run. */
+  connectionId?: string | null;
+  /** The run's model, which a personal fallback on another provider is translated from. */
+  model?: string;
+  /** Told when one of the person's own connections steps in for another. */
+  onFallback?: (event: ConnectionFallbackEvent) => void;
+}
 
-    // Best-effort, and deliberately not awaited into the run's critical path:
-    // "when was this key last used" is worth a row update, never a failed run.
-    void input.prisma.aiProviderConnection
-      .update({ where: { id: connection.id }, data: { lastUsedAt: new Date() } })
-      .catch((error: unknown) => {
-        input.logger.warn('Could not record when a workspace key was last used', {
-          workspaceId,
-          reason: error instanceof Error ? error.message : String(error),
-        });
-      });
+/** One of the person's own connections stepped in (issue #406). Facts only. */
+export interface ConnectionFallbackEvent {
+  connection: ChosenConnection;
+  fromProvider: string;
+  status: number | null;
+  model: string;
+}
 
-    return { apiKey, usedOwnKey: true };
+/** Why a connection the person ordered did not become a step of the run's fallbacks. */
+export type FallbackStepSkip =
+  | 'not_found'
+  | 'connection_disabled'
+  | 'connection_revoked'
+  | 'purpose_not_allowed'
+  | 'no_equivalent_model'
+  | 'unreadable';
+
+export interface ResolvedRunProvider {
+  provider: AiProvider;
+  /** The OpenRouter key the run's companions are paid with (ADR-090). */
+  key: ResolvedAiKey;
+  openRouter: AiProvider;
+  /** The connection that pays for the run's own turns; absent from older doubles. */
+  primary?: ChosenConnection;
+  /** The person's own connections that may step in, and the ordered ones that may not. */
+  fallbacks?: {
+    steps: { connectionId: string; provider: string; model: string }[];
+    skipped: { connectionId: string; reason: FallbackStepSkip }[];
+    /** Whether the person ordered anything at all for this purpose. */
+    ordered: boolean;
   };
 }

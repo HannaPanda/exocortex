@@ -148,3 +148,67 @@ describe('explainProviderRefusal', () => {
     expect(failure.diagnosis?.args).toMatchObject({ provider: 'openrouter', ownKey: true });
   });
 });
+
+describe("a refusal of the person's own connection (issue #406)", () => {
+  const model = 'synthetic/deepseek-v4.1-flash-1214';
+  function personalTurn(tried: number, ordered: boolean) {
+    return {
+      run: { provider: 'synthetic', model } as RunExecutionInput['run'],
+      workspaceKey: false,
+      personal: { ordered, fallbacks: tried, tried },
+    };
+  }
+
+  it('says the refused key was the person’s own', () => {
+    const failure = explainProviderRefusal(
+      { code: 'ai_provider_unavailable', message: 'Synthetic responded with 401', status: 401 },
+      personalTurn(0, false),
+      'synthetic',
+    );
+    expect(failure.diagnosis).toEqual({
+      key: 'keyRefused',
+      args: { reason: 'invalid', provider: 'synthetic', model, ownKey: true, personal: true },
+    });
+  });
+
+  it('explains a quota or rate limit without an order, so the person can set one', () => {
+    const failure = explainProviderRefusal(
+      { code: 'ai_provider_unavailable', message: 'Synthetic responded with 429', status: 429 },
+      personalTurn(0, false),
+      'synthetic',
+    );
+    expect(failure.diagnosis).toEqual({
+      key: 'personalProviderFailed',
+      args: {
+        reason: 'rate_limit',
+        provider: 'synthetic',
+        model,
+        fallbacksTried: 0,
+        ordered: false,
+      },
+    });
+  });
+
+  it('names how many of the ordered connections were asked when the last one is down', () => {
+    const failure = explainProviderRefusal(
+      { code: 'ai_provider_unavailable', message: 'OpenRouter responded with 503', status: 503 },
+      personalTurn(1, true),
+      'openrouter',
+    );
+    expect(failure.diagnosis).toMatchObject({
+      key: 'personalProviderFailed',
+      args: { reason: 'outage', provider: 'openrouter', fallbacksTried: 1, ordered: true },
+    });
+  });
+
+  it('counts every turn of the run as the person’s own', () => {
+    const payer = new OwnKeyPayer({
+      prisma: {} as RunExecutionInput['prisma'],
+      run: { id: 'run', provider: 'synthetic', model } as RunExecutionInput['run'],
+      logger: {} as RunExecutionInput['logger'],
+      workspaceKey: false,
+      personal: { ordered: false, fallbacks: 0, tried: 0 },
+    });
+    expect(payer.paid).toBe(true);
+  });
+});

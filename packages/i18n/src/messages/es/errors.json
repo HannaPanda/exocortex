@@ -76,6 +76,8 @@
     "setting_above_deployment_ceiling": "Este valor supera lo permitido por la instalación. Un espacio de trabajo puede quedar por debajo, pero no por encima.",
     "setting_admin_only": "Este valor lo define la administración para el espacio de trabajo. Solo un admin puede modificarlo o eliminarlo desde la administración.",
     "credential_storage_unavailable": "Esta instalación no puede almacenar claves propias. Falta la clave de cifrado (CREDENTIAL_ENCRYPTION_KEY).",
+    "ai_connection_secret_from_run": "Solo una persona puede introducir una clave: en el navegador o con tu propio token mediante MCP, nunca la IA integrada.",
+    "ai_connection_route_invalid": "El orden indica una conexión que no existe o que no te pertenece.",
     "memory_unavailable": "Aún no se ha definido un área de memoria para esta cuenta. Se puede designar una en los ajustes de un espacio de trabajo.",
     "agent_message_recipient_unknown": "En esta área de memoria no hay nadie con ese nombre. Los mensajes solo se envían a cuentas que comparten la misma área.",
     "entity_layer_unavailable": "Aún no hay ninguna base de datos configurada para las entidades. Puedes añadirla en el área de administración.",

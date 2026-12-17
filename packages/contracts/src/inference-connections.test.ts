@@ -8,8 +8,12 @@ import {
   INFERENCE_PURPOSES,
   type InferenceConnectionCandidate,
   type InferenceResolutionRequest,
+  isPersonalOnlyProvider,
+  planPersonalFallbacks,
   resolveInferenceConnection,
+  routeConnectionFor,
   SYSTEM_CREDENTIAL_REFS,
+  USER_CONNECTION_PURPOSES,
   WORKSPACE_CONNECTION_PURPOSES,
 } from './inference-connections';
 
@@ -45,9 +49,14 @@ const workspaceA = connection({
 const aliceOwn = connection({ id: 'user-alice', scope: 'USER', ownerUserId: 'alice' });
 const bobOwn = connection({ id: 'user-bob', scope: 'USER', ownerUserId: 'bob' });
 
+/**
+ * A chat asked for by a person with no connection of their own (stage 2):
+ * since the chat reaches `USER` first, a person is what a chat carries, and
+ * one without a connection runs exactly as every chat did in stage 1.
+ */
 function request(overrides: Partial<InferenceResolutionRequest> = {}): InferenceResolutionRequest {
   return {
-    principal: { kind: 'unattributed' },
+    principal: { kind: 'user', userId: 'carol' },
     workspaceId: 'workspace-a',
     purpose: 'chat',
     provider: 'openrouter',
@@ -61,15 +70,25 @@ describe('the lists stay in step', () => {
       AI_MODEL_PROVIDERS.filter((provider) => provider !== 'mock').toSorted(),
     );
     for (const provider of AI_CONNECTION_PROVIDERS) {
-      expect(SYSTEM_CREDENTIAL_REFS[provider]).toMatch(/^[A-Z][A-Z0-9_]*_API_KEY$/);
+      const ref = SYSTEM_CREDENTIAL_REFS[provider];
+      if (ref !== undefined) expect(ref).toMatch(/^[A-Z][A-Z0-9_]*_API_KEY$/);
     }
   });
 
-  it('gives every purpose a policy, and no purpose a person’s connection yet (stage 1)', () => {
+  it('gives Synthetic no deployment key: only a person’s own connection serves it (issue #405)', () => {
+    expect(SYSTEM_CREDENTIAL_REFS.synthetic).toBeUndefined();
+    expect(isPersonalOnlyProvider('synthetic')).toBe(true);
+    expect(isPersonalOnlyProvider('openrouter')).toBe(false);
+    expect(isPersonalOnlyProvider('mock')).toBe(false);
+  });
+
+  it('lets only the chat reach a person’s connection, ahead of the workspace (stage 2)', () => {
     for (const purpose of INFERENCE_PURPOSES) {
       expect(INFERENCE_POLICIES[purpose].length).toBeGreaterThan(0);
-      expect(INFERENCE_POLICIES[purpose]).not.toContain('USER');
+      if (purpose !== 'chat') expect(INFERENCE_POLICIES[purpose]).not.toContain('USER');
     }
+    expect(INFERENCE_POLICIES.chat).toEqual(['USER', 'WORKSPACE', 'SYSTEM']);
+    expect(USER_CONNECTION_PURPOSES).toEqual(['chat']);
   });
 
   it('releases a workspace connection for exactly the purposes whose policy reaches a workspace', () => {
@@ -97,7 +116,7 @@ describe("today's behaviour, written as rules", () => {
       scope: 'WORKSPACE',
       billedTo: { scope: 'WORKSPACE', workspaceId: 'workspace-a' },
       reason: 'policy',
-      absentScopes: [],
+      absentScopes: ['USER'],
     });
   });
 
@@ -110,7 +129,7 @@ describe("today's behaviour, written as rules", () => {
       ok: true,
       connectionId: 'sys-openrouter',
       billedTo: { scope: 'SYSTEM' },
-      absentScopes: ['WORKSPACE'],
+      absentScopes: ['USER', 'WORKSPACE'],
     });
   });
 
@@ -137,7 +156,11 @@ describe("today's behaviour, written as rules", () => {
   it('refuses when no scope has a connection for the provider', () => {
     expect(
       resolveInferenceConnection({ request: request({ provider: 'cline' }), candidates: [system] }),
-    ).toMatchObject({ ok: false, code: 'no_connection', absentScopes: ['WORKSPACE', 'SYSTEM'] });
+    ).toMatchObject({
+      ok: false,
+      code: 'no_connection',
+      absentScopes: ['USER', 'WORKSPACE', 'SYSTEM'],
+    });
   });
 });
 
@@ -370,5 +393,240 @@ describe('the secret binding', () => {
         provider: 'openrouter',
       }),
     );
+  });
+});
+
+describe('the chat as a person asks for it (stage 2)', () => {
+  const alice = { kind: 'user', userId: 'alice' } as const;
+
+  it("runs on the workspace's or the deployment's connection when the person has none", () => {
+    expect(
+      resolveInferenceConnection({
+        request: request({ principal: alice }),
+        candidates: [system, workspaceA, bobOwn],
+      }),
+    ).toMatchObject({ ok: true, scope: 'WORKSPACE', absentScopes: ['USER'] });
+    expect(
+      resolveInferenceConnection({
+        request: request({ principal: alice, workspaceId: 'workspace-b' }),
+        candidates: [system, workspaceA, bobOwn],
+      }),
+    ).toMatchObject({ ok: true, scope: 'SYSTEM', absentScopes: ['USER', 'WORKSPACE'] });
+  });
+
+  it("pays with the person's own connection before the workspace's", () => {
+    expect(
+      resolveInferenceConnection({
+        request: request({ principal: alice }),
+        candidates: [system, workspaceA, aliceOwn, bobOwn],
+      }),
+    ).toMatchObject({
+      ok: true,
+      connectionId: 'user-alice',
+      billedTo: { scope: 'USER', userId: 'alice' },
+    });
+  });
+
+  it("refuses a person's switched-off connection instead of moving on to the workspace", () => {
+    expect(
+      resolveInferenceConnection({
+        request: request({ principal: alice }),
+        candidates: [system, workspaceA, { ...aliceOwn, status: 'DISABLED' }],
+      }),
+    ).toMatchObject({ ok: false, code: 'connection_disabled', scope: 'USER' });
+  });
+
+  it('refuses a pinned connection that was deleted, instead of moving on', () => {
+    expect(
+      resolveInferenceConnection({
+        request: request({ principal: alice, connectionId: 'user-alice' }),
+        candidates: [system, workspaceA],
+      }),
+    ).toMatchObject({ ok: false, code: 'connection_not_found' });
+  });
+
+  it('refuses a run that carries no person, rather than paying with somebody', () => {
+    expect(
+      resolveInferenceConnection({
+        request: request({ principal: { kind: 'unattributed' } }),
+        candidates: [system, workspaceA],
+      }),
+    ).toMatchObject({ ok: false, code: 'principal_required', scope: 'USER' });
+  });
+
+  it('serves a Synthetic model through the person’s own connection and nobody else’s', () => {
+    const aliceSynthetic = { ...aliceOwn, id: 'alice-synthetic', provider: 'synthetic' };
+    const bobSynthetic = { ...bobOwn, id: 'bob-synthetic', provider: 'synthetic' };
+    expect(
+      resolveInferenceConnection({
+        request: request({ principal: alice, provider: 'synthetic' }),
+        candidates: [system, workspaceA, aliceSynthetic, bobSynthetic],
+      }),
+    ).toMatchObject({ ok: true, connectionId: 'alice-synthetic' });
+    expect(
+      resolveInferenceConnection({
+        request: request({ principal: { kind: 'user', userId: 'carol' }, provider: 'synthetic' }),
+        candidates: [system, workspaceA, aliceSynthetic, bobSynthetic],
+      }),
+    ).toMatchObject({ ok: false, code: 'no_connection' });
+  });
+});
+
+describe("a person's order", () => {
+  const alice = { kind: 'user', userId: 'alice' } as const;
+  const synthetic = connection({
+    id: 'alice-synthetic',
+    scope: 'USER',
+    ownerUserId: 'alice',
+    provider: 'synthetic',
+  });
+  const openrouter = connection({ id: 'alice-openrouter', scope: 'USER', ownerUserId: 'alice' });
+  const second = connection({ id: 'alice-openrouter-2', scope: 'USER', ownerUserId: 'alice' });
+
+  it('names the first ordered connection of the provider, and only one of the person’s own', () => {
+    const candidates = [synthetic, openrouter, second];
+    expect(
+      routeConnectionFor({
+        route: ['alice-synthetic', 'alice-openrouter-2', 'alice-openrouter'],
+        candidates,
+        provider: 'openrouter',
+      }),
+    ).toBe('alice-openrouter-2');
+    expect(routeConnectionFor({ route: ['user-bob'], candidates, provider: 'openrouter' })).toBe(
+      null,
+    );
+  });
+
+  it('turns two connections of one provider from ambiguous into a choice', () => {
+    const candidates = [system, openrouter, second];
+    expect(
+      resolveInferenceConnection({ request: request({ principal: alice }), candidates }),
+    ).toMatchObject({ ok: false, code: 'connection_ambiguous', scope: 'USER' });
+    expect(
+      resolveInferenceConnection({
+        request: request({
+          principal: alice,
+          connectionId: routeConnectionFor({
+            route: ['alice-openrouter-2'],
+            candidates,
+            provider: 'openrouter',
+          }),
+        }),
+        candidates,
+      }),
+    ).toMatchObject({ ok: true, connectionId: 'alice-openrouter-2', reason: 'explicit' });
+  });
+});
+
+describe('personal fallbacks', () => {
+  const alice = { kind: 'user', userId: 'alice' } as const;
+  const synthetic = connection({
+    id: 'alice-synthetic',
+    scope: 'USER',
+    ownerUserId: 'alice',
+    provider: 'synthetic',
+  });
+  const openrouter = connection({ id: 'alice-openrouter', scope: 'USER', ownerUserId: 'alice' });
+  const cline = connection({
+    id: 'alice-cline',
+    scope: 'USER',
+    ownerUserId: 'alice',
+    provider: 'cline',
+  });
+  const all = [system, workspaceA, synthetic, openrouter, cline, bobOwn];
+
+  it("lets the person's ordered connections after the primary step in, in order", () => {
+    const plan = planPersonalFallbacks({
+      principal: alice,
+      purpose: 'chat',
+      primary: synthetic,
+      route: ['alice-synthetic', 'alice-openrouter', 'alice-cline'],
+      candidates: all,
+    });
+    expect(plan.fallbacks.map((entry) => entry.id)).toEqual(['alice-openrouter', 'alice-cline']);
+    expect(plan.skipped).toEqual([]);
+  });
+
+  it("never lets another person's, the workspace's or the deployment's connection step in", () => {
+    const plan = planPersonalFallbacks({
+      principal: alice,
+      purpose: 'chat',
+      primary: synthetic,
+      route: ['alice-synthetic', 'user-bob', 'ws-a', 'sys-openrouter', 'alice-openrouter'],
+      candidates: all,
+    });
+    expect(plan.fallbacks.map((entry) => entry.id)).toEqual(['alice-openrouter']);
+    expect(plan.skipped.map((entry) => entry.reason)).toEqual([
+      'not_found',
+      'not_found',
+      'not_found',
+    ]);
+    for (const fallback of plan.fallbacks) {
+      expect(fallback.scope).toBe('USER');
+      expect(fallback.ownerUserId).toBe('alice');
+    }
+  });
+
+  it('has no fallback without an order, and none for a primary that is not the person’s own', () => {
+    expect(
+      planPersonalFallbacks({
+        principal: alice,
+        purpose: 'chat',
+        primary: synthetic,
+        route: [],
+        candidates: all,
+      }).fallbacks,
+    ).toEqual([]);
+    expect(
+      planPersonalFallbacks({
+        principal: alice,
+        purpose: 'chat',
+        primary: system,
+        route: ['sys-openrouter', 'alice-openrouter'],
+        candidates: all,
+      }).fallbacks,
+    ).toEqual([]);
+    expect(
+      planPersonalFallbacks({
+        principal: { kind: 'user', userId: 'bob' },
+        purpose: 'chat',
+        primary: synthetic,
+        route: ['alice-synthetic', 'alice-openrouter'],
+        candidates: all,
+      }).fallbacks,
+    ).toEqual([]);
+  });
+
+  it('skips a switched-off, revoked or unreleased connection and names why', () => {
+    const plan = planPersonalFallbacks({
+      principal: alice,
+      purpose: 'chat',
+      primary: synthetic,
+      route: ['alice-synthetic', 'off', 'gone', 'nope', 'alice-openrouter'],
+      candidates: [
+        synthetic,
+        openrouter,
+        { ...openrouter, id: 'off', status: 'DISABLED' },
+        { ...openrouter, id: 'gone', status: 'REVOKED' },
+        { ...openrouter, id: 'nope', purposes: ['title'] },
+      ],
+    });
+    expect(plan.fallbacks.map((entry) => entry.id)).toEqual(['alice-openrouter']);
+    expect(plan.skipped).toEqual([
+      { connectionId: 'off', reason: 'connection_disabled' },
+      { connectionId: 'gone', reason: 'connection_revoked' },
+      { connectionId: 'nope', reason: 'purpose_not_allowed' },
+    ]);
+  });
+
+  it('only steps in after the primary, never before it', () => {
+    const plan = planPersonalFallbacks({
+      principal: alice,
+      purpose: 'chat',
+      primary: openrouter,
+      route: ['alice-synthetic', 'alice-openrouter'],
+      candidates: all,
+    });
+    expect(plan.fallbacks).toEqual([]);
   });
 });

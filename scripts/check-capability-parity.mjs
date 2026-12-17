@@ -80,6 +80,21 @@ const SURFACE_EXEMPT = [
       "A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.",
   },
   {
+    tool: 'exo_ai_connection_test',
+    reason:
+      "A provider key (issue #406, ADR-129) may be handed in by a person's own token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs, and the API refuses it from a run's service token as well. The tool takes a key or sends one to a provider, so it stays off the built-in AI's surface; listing, deleting and ordering connections are on both.",
+  },
+  {
+    tool: 'exo_ai_connection_create',
+    reason:
+      "A provider key (issue #406, ADR-129) may be handed in by a person's own token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs, and the API refuses it from a run's service token as well. The tool takes a key or sends one to a provider, so it stays off the built-in AI's surface; listing, deleting and ordering connections are on both.",
+  },
+  {
+    tool: 'exo_ai_connection_update',
+    reason:
+      "A provider key (issue #406, ADR-129) may be handed in by a person's own token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs, and the API refuses it from a run's service token as well. The tool takes a key or sends one to a provider, so it stays off the built-in AI's surface; listing, deleting and ordering connections are on both.",
+  },
+  {
     tool: 'exo_member_message_send',
     reason:
       "A message to another member (issue #394, ADR-117) lands on somebody else's phone and cannot be taken back. The built-in AI reads pages other people wrote, and ADR-030 locks its writes only after it read fenced foreign text, not after a shared page somebody else wrote; one sentence on such a page could make it write to a third person without the person chatting ever seeing the words. A person sends from the browser, an agent with the person's own token over MCP; the built-in AI can list who may be written to and draft the words.",

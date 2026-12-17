@@ -1,8 +1,13 @@
-import { AI_NO_ELIGIBLE_PROVIDER, isAccountRestriction, isProviderPresetId } from '@exocortex/ai';
+import {
+  AI_NO_ELIGIBLE_PROVIDER,
+  isAccountRestriction,
+  isFallbackStatus,
+  isProviderPresetId,
+} from '@exocortex/ai';
 import { type AiRunKeyRefusedArgs, type AiRunNoEligibleProviderArgs } from '@exocortex/contracts';
 
 import { type RunFailure } from './contract';
-import { type RunExecutionInput } from './execution-types';
+import { type PersonalConnectionState, type RunExecutionInput } from './execution-types';
 
 /**
  * Whether the workspace's own key pays for an answer served by `provider`.
@@ -30,9 +35,16 @@ export class OwnKeyPayer {
   paid: boolean;
 
   constructor(
-    private readonly input: Pick<RunExecutionInput, 'prisma' | 'run' | 'logger' | 'workspaceKey'>,
+    private readonly input: Pick<
+      RunExecutionInput,
+      'prisma' | 'run' | 'logger' | 'workspaceKey' | 'personal'
+    >,
   ) {
-    this.paid = ownKeyPays(input.run.provider, input.workspaceKey);
+    // A run on the person's own connection is theirs from the first turn
+    // (issue #406), and so is every turn one of their own fallbacks serves.
+    this.paid =
+      (input.personal !== null && input.personal !== undefined) ||
+      ownKeyPays(input.run.provider, input.workspaceKey);
   }
 
   async note(servedBy: string): Promise<void> {
@@ -94,12 +106,14 @@ export function keyRefusalReason(status: number | undefined): AiRunKeyRefusedArg
  */
 export function explainProviderRefusal(
   failure: RunFailure,
-  input: Pick<RunExecutionInput, 'run' | 'workspaceKey'>,
+  input: Pick<RunExecutionInput, 'run' | 'workspaceKey' | 'personal'>,
   servedBy: string,
 ): RunFailure {
   if (failure.diagnosis !== undefined) return failure;
   const provider = servedBy === '' ? input.run.provider : servedBy;
   const model = input.run.model;
+  const personal = input.personal ?? null;
+  if (personal !== null) return explainPersonalRefusal(failure, personal, provider, model);
   const ownKey = ownKeyPays(provider, input.workspaceKey);
   if (failure.code === AI_NO_ELIGIBLE_PROVIDER) {
     const cause = isAccountRestriction(failure.message) ? 'account' : 'unknown';
@@ -112,6 +126,54 @@ export function explainProviderRefusal(
     diagnosis: {
       key: 'keyRefused',
       args: { reason, provider, model, ownKey },
+    },
+  };
+}
+
+/**
+ * A refusal of the person's own connection (issue #406, stage 2). Every key a
+ * run on it touched was theirs, so the diagnosis says so, and says that
+ * nothing outside their own connections stepped in:
+ *
+ * - the key itself (401, 402) is `keyRefused` with `personal`;
+ * - "not now" (429, 408, 5xx, no answer) is `personalProviderFailed`, with
+ *   how many of their ordered connections were asked and whether they had
+ *   ordered any, because "set an order" is the thing they can do about it.
+ */
+function explainPersonalRefusal(
+  failure: RunFailure,
+  personal: PersonalConnectionState,
+  provider: string,
+  model: string,
+): RunFailure {
+  if (failure.code === AI_NO_ELIGIBLE_PROVIDER) {
+    const cause = isAccountRestriction(failure.message) ? 'account' : 'unknown';
+    return noEligibleProviderFailure({ cause, model, ownKey: true }, failure.message);
+  }
+  const reason = keyRefusalReason(failure.status);
+  if (reason !== null) {
+    return {
+      ...failure,
+      diagnosis: {
+        key: 'keyRefused',
+        args: { reason, provider, model, ownKey: true, personal: true },
+      },
+    };
+  }
+  const status = failure.status;
+  const noAnswer = status === undefined && failure.code === 'ai_provider_unavailable';
+  if (!noAnswer && !isFallbackStatus(status)) return failure;
+  return {
+    ...failure,
+    diagnosis: {
+      key: 'personalProviderFailed',
+      args: {
+        reason: status === 429 ? 'rate_limit' : 'outage',
+        provider,
+        model,
+        fallbacksTried: personal.tried,
+        ordered: personal.ordered,
+      },
     },
   };
 }

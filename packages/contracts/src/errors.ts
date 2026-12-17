@@ -179,6 +179,17 @@ export const API_ERROR_CODES = [
    */
   'setting_admin_only',
   'credential_storage_unavailable',
+  /**
+   * A key handed to a connection route by a run of the built-in AI (issue
+   * #406, ADR-129): a model never handles a key, so a person types it at the
+   * browser or an agent hands it in with the person's own token.
+   */
+  'ai_connection_secret_from_run',
+  /**
+   * A connection order names a connection that is not the caller's own, or
+   * one for a provider twice in a way the order cannot mean (issue #406).
+   */
+  'ai_connection_route_invalid',
   'memory_unavailable',
   /**
    * Nobody in this memory area answers to the name a message was addressed to
@@ -541,6 +552,10 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   // provider key cannot be stored (ADR-023). 503 rather than 400: the request
   // was fine, the deployment is missing a line in its environment.
   credential_storage_unavailable: 503,
+  // Refused for how the request arrived, not for what it asks: the same
+  // person at the browser or over MCP may (issue #406).
+  ai_connection_secret_from_run: 403,
+  ai_connection_route_invalid: 400,
   // The deployment has no memory area configured, or switched it off. 503,
   // not 404: the route exists and will work once somebody names a workspace.
   memory_unavailable: 503,

@@ -332,5 +332,67 @@
       "not_caldav": "Aucun serveur de calendrier ne répond à cette adresse. Vérifie l’adresse CalDAV dans l’aide de ton fournisseur."
     },
     "footnote": "Ton mot de passe est stocké de manière chiffrée et ne sera plus jamais affiché, y compris à un agent. Les rappels de tes rendez-vous arrivent par notification push sur tes appareils, selon tes réglages dans Notifications."
+  },
+  "aiProviders": {
+    "loading": "Chargement des connexions…",
+    "unavailable": "Cette installation ne peut pas enregistrer de clés personnalisées : la clé de chiffrement est manquante. Tu pourras en créer et en remplacer dès que cela sera configuré.",
+    "title": "Tes connexions",
+    "emptyTitle": "Pas encore de connexion personnelle",
+    "emptyDescription": "Sans connexion personnelle, tes discussions utilisent la clé de l’espace de travail ou de l’installation, comme jusqu’à présent.",
+    "status": {
+      "ACTIVE": "Active",
+      "DISABLED": "Désactivée",
+      "REVOKED": "Révoquée"
+    },
+    "endsWith": "La clé se termine par …{hint}",
+    "hintUnknown": "Clé enregistrée",
+    "neverUsed": "jamais utilisée",
+    "lastUsed": "utilisée pour la dernière fois le {date}",
+    "test": "Tester",
+    "testOk": "La clé est acceptée.",
+    "disable": "Désactiver",
+    "enable": "Activer",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer « {name} » ?",
+    "deleteDescription": "La clé sera définitivement effacée et la connexion disparaîtra de ton ordre de priorité. Toute requête en attente pour celle-ci sera refusée au lieu d’utiliser une autre clé.",
+    "labelLabel": "Nom",
+    "replaceKeyLabel": "Nouvelle clé",
+    "replaceKeyPlaceholder": "Laisser vide pour conserver l’ancienne",
+    "save": "Enregistrer",
+    "orderTitle": "Ordre de priorité pour la discussion",
+    "orderIntro": "La première connexion dont le fournisseur propose le modèle sélectionné répond. Si elle refuse la requête avant le début de la réponse (quota épuisé, limite de débit, panne), les suivantes prennent le relais dans l’ordre, avec le modèle équivalent de leur fournisseur. Aucune clé de l’espace de travail ou de l’installation ne prendra le relais.",
+    "orderEmpty": "Aucun ordre défini : si ta connexion refuse la requête, l’exécution s’arrête avec une explication, sans remplacement.",
+    "orderAdd": "Ajouter une connexion",
+    "orderAddPlaceholder": "Sélectionner une connexion",
+    "moveUp": "Monter « {name} »",
+    "moveDown": "Descendre « {name} »",
+    "removeFromOrder": "Retirer « {name} » de l’ordre de priorité",
+    "addTitle": "Créer une connexion",
+    "addIntro": "Choisis le fournisseur et colle ta clé. « Tester » permet de la vérifier sans rien payer.",
+    "providerLabel": "Fournisseur",
+    "providerHints": {
+      "openrouter": "Une clé issue d’openrouter.ai. Elle sert à régler tes discussions avec les modèles OpenRouter.",
+      "synthetic": "Une clé de ton abonnement Synthetic. Les modèles Synthetic apparaîtront dans le menu des modèles dès que la connexion sera active.",
+      "cline": "Une clé issue de Cline Pass. Cline Pass se termine en janvier 2027."
+    },
+    "keyLabel": "Clé",
+    "add": "Créer",
+    "added": "Connexion créée. La clé est stockée de manière chiffrée.",
+    "footnote": "La clé est stockée chiffrée, et seuls ses quatre derniers caractères seront affichés par la suite. L’IA intégrée ne peut ni voir ni enregistrer une clé.",
+    "problems": {
+      "invalid_key": "Le fournisseur ne reconnaît pas la clé ou l’a bloquée.",
+      "no_credits": "Il n’y a plus de crédit sur le compte associé à la clé.",
+      "rate_limited": "Le fournisseur n’accepte pas de requêtes pour le moment. Réessaie dans un instant.",
+      "unreachable": "Le fournisseur ne répond pas pour le moment.",
+      "not_testable": "Il n’y a pas de vérification gratuite pour ce fournisseur. La clé sera testée lors du premier chat."
+    },
+    "quota": {
+      "usd": "USD",
+      "requests": "requêtes",
+      "limit": "Limite {value} {unit}",
+      "used": "utilisé {value} {unit}",
+      "remaining": "restant {value} {unit}"
+    }
   }
 }

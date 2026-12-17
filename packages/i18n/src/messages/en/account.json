@@ -332,5 +332,67 @@
       "not_caldav": "No calendar server is responding at this address. Check the CalDAV address in your provider’s help."
     },
     "footnote": "Your password is stored encrypted and will never be shown again, not even to an agent. Reminders for your events arrive via push on your devices, as configured under Notifications."
+  },
+  "aiProviders": {
+    "loading": "Loading connections …",
+    "unavailable": "This installation cannot store its own keys: it lacks the encryption key. Creating and replacing keys will only work once that has been set up.",
+    "title": "Your connections",
+    "emptyTitle": "No custom connections yet",
+    "emptyDescription": "Without your own connection, your chats run using the key of the workspace or the installation, just as before.",
+    "status": {
+      "ACTIVE": "Active",
+      "DISABLED": "Disabled",
+      "REVOKED": "Revoked"
+    },
+    "endsWith": "Key ends with …{hint}",
+    "hintUnknown": "Key saved",
+    "neverUsed": "never used",
+    "lastUsed": "last used on {date}",
+    "test": "Test",
+    "testOk": "The key is accepted.",
+    "disable": "Disable",
+    "enable": "Enable",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete “{name}”?",
+    "deleteDescription": "The key will be gone afterward and the connection will disappear from your order. Any request already waiting for it will be rejected instead of falling back to another key.",
+    "labelLabel": "Name",
+    "replaceKeyLabel": "New key",
+    "replaceKeyPlaceholder": "Leave blank to keep the current one",
+    "save": "Save",
+    "orderTitle": "Order for chat",
+    "orderIntro": "The first connection whose provider serves the selected model responds. If it rejects before the response starts (quota exhausted, rate limit, outage), the following ones step in one by one, using their provider’s matching model. A key from the workspace or installation never steps in.",
+    "orderEmpty": "No order set: if your connection rejects, the run ends with an explanation, and nothing steps in.",
+    "orderAdd": "Append connection",
+    "orderAddPlaceholder": "Select connection",
+    "moveUp": "Move “{name}” up",
+    "moveDown": "Move “{name}” down",
+    "removeFromOrder": "Remove “{name}” from order",
+    "addTitle": "Add connection",
+    "addIntro": "Choose the provider and paste your key. “Test” verifies it at no cost.",
+    "providerLabel": "Provider",
+    "providerHints": {
+      "openrouter": "A key from openrouter.ai. It pays for your chats with OpenRouter models.",
+      "synthetic": "A key from your Synthetic subscription. Synthetic models appear in the model menu as soon as the connection is active.",
+      "cline": "A key from Cline Pass. Cline Pass ends in January 2027."
+    },
+    "keyLabel": "Key",
+    "add": "Add",
+    "added": "Connection created. The key is stored encrypted.",
+    "footnote": "The key is stored encrypted; afterwards, only its last four characters are shown. The built-in AI can neither view nor enter a key.",
+    "problems": {
+      "invalid_key": "The provider does not recognize the key or has blocked it.",
+      "no_credits": "There are no credits left on the account linked to the key.",
+      "rate_limited": "The provider is not accepting requests right now. Try again in a moment.",
+      "unreachable": "The provider is not responding right now.",
+      "not_testable": "There is no free test for this provider. The key will be tested with the first chat."
+    },
+    "quota": {
+      "usd": "USD",
+      "requests": "requests",
+      "limit": "Limit {value} {unit}",
+      "used": "used {value} {unit}",
+      "remaining": "remaining {value} {unit}"
+    }
   }
 }

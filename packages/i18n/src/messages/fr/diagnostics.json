@@ -51,12 +51,15 @@
     "hintUnknown": "La liste enregistrée des fournisseurs du modèle est généralement obsolète et sera bientôt actualisée. Réessaie dans quelques minutes ou choisis un autre modèle."
   },
   "keyRefused": {
-    "invalidOwnKey": "{provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} a refusé la clé configurée pour cet espace de travail : elle est inconnue, révoquée ou désactivée. La requête envoyée à {model} n’a donc pas reçu de réponse.",
-    "invalidDeploymentKey": "{provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} a refusé la clé de l’installation : elle est inconnue, révoquée ou désactivée. La requête envoyée à {model} n’a donc pas reçu de réponse.",
-    "creditsOwnKey": "Sur le compte {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} associé à la clé de cet espace de travail, le solde est insuffisant pour cette requête envoyée à {model}, ou un plafond de dépenses a été atteint sur la clé.",
-    "creditsDeploymentKey": "Sur le compte {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} de l’installation, le solde est insuffisant pour cette requête envoyée à {model}, ou un plafond de dépenses a été atteint sur la clé.",
-    "hintOwnKey": "Aucune autre clé n’a pris le relais, pas même celle de l’installation : cette exécution n’a rien coûté à personne d’autre. La personne qui a saisi la clé peut la vérifier chez {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} ou la remplacer dans les paramètres de l’espace de travail, sous « IA ».",
-    "hintDeploymentKey": "Seule la personne administrant l’installation peut régler ce problème. En attendant, tu peux utiliser un modèle passant par un autre fournisseur."
+    "invalidOwnKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} a refusé la clé configurée par cet espace de travail : elle est inconnue, révoquée ou désactivée. La demande adressée à {model} n’a donc pas reçu de réponse.",
+    "invalidDeploymentKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} a refusé la clé de l’installation : elle est inconnue, révoquée ou désactivée. La demande adressée à {model} n’a donc pas reçu de réponse.",
+    "creditsOwnKey": "Sur le compte {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} associé à la clé de cet espace de travail, le solde est insuffisant pour cette demande adressée à {model}, ou un plafond de dépenses a été atteint sur la clé.",
+    "creditsDeploymentKey": "Sur le compte {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} de l’installation, le solde est insuffisant pour cette demande adressée à {model}, ou un plafond de dépenses a été atteint sur la clé.",
+    "hintOwnKey": "Aucune autre clé n’a pris le relais, pas même celle de l’installation : cette exécution n’a rien coûté à personne d’autre. La personne qui a enregistré la clé peut la vérifier auprès de {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ou la remplacer dans les paramètres de l’espace de travail sous « IA ».",
+    "hintDeploymentKey": "Seule la personne administrant l’installation peut régler ce problème. En attendant, tu peux utiliser un modèle passant par un autre fournisseur.",
+    "invalidPersonalKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} a refusé la clé de ta propre connexion : elle est inconnue, révoquée ou désactivée. La demande adressée à {model} n’a donc pas reçu de réponse.",
+    "creditsPersonalKey": "Sur le compte {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} associé à ta propre connexion, le solde est insuffisant pour cette demande adressée à {model}, ou un plafond de dépenses a été atteint sur la clé.",
+    "hintPersonalKey": "Aucune autre clé n’a pris le relais, ni celle de l’espace de travail ni celle de l’installation : cette exécution n’a rien coûté à personne d’autre. Vérifie la clé auprès de {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ou remplace-la dans tes paramètres sous « Fournisseurs d’IA »."
   },
   "keyUnreadable": {
     "undecryptable": "Cet espace de travail a configuré sa propre clé d’IA, mais l’installation ne peut plus la déchiffrer. Rien n’a donc été demandé et aucune autre clé n’a pris le relais : cette exécution n’a rien coûté à personne.",
@@ -65,5 +68,36 @@
       "undecryptable": "La personne qui gère la clé peut la saisir à nouveau dans les paramètres de l’espace de travail, sous « IA ». Si elle y est supprimée, les requêtes passeront à nouveau par la clé de l’installation.",
       "noEncryptionKey": "Seule la personne qui administre l’installation peut corriger cela (le paramètre CREDENTIAL_ENCRYPTION_KEY). Ensuite, la clé de l’espace de travail devra être saisie à nouveau."
     }
+  },
+  "connectionRefused": {
+    "no_connection": "Il n’existe aucune connexion autorisée pour traiter cette demande avec {model} : ni connexion personnelle pour {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}, ni connexion de l’espace de travail ou de l’installation.",
+    "connection_not_found": "La connexion personnelle prévue pour cette demande n’existe plus. Elle a été supprimée après l’envoi de la demande.",
+    "connection_disabled": "Ta propre connexion {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} est désactivée. La demande adressée à {model} n’a donc pas été envoyée.",
+    "connection_revoked": "Ta propre connexion {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} a été révoquée. La demande adressée à {model} n’a donc pas été envoyée.",
+    "purpose_not_allowed": "La connexion pour {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} n’est pas autorisée pour le chat. La demande adressée à {model} n’a donc pas été envoyée.",
+    "connection_ambiguous": "Tu disposes de plusieurs connexions personnelles pour {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} et aucune n’est sélectionnée pour le chat. La demande adressée à {model} n’a donc pas été envoyée, plutôt que d’en choisir une au hasard.",
+    "principal_required": "{model} ne fonctionne que via une connexion personnelle, et cette demande n’est associée à aucune personne.",
+    "workspace_required": "Cette demande n’appartient à aucun espace de travail, alors que la connexion requise devrait être celle d’un espace de travail.",
+    "scope_not_allowed": "La connexion choisie pour {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ne peut pas être utilisée pour le chat.",
+    "nobodyPaid": "Aucune requête n’a été effectuée et aucune autre clé n’a pris le relais : cette exécution n’a rien coûté à personne.",
+    "hint": {
+      "no_connection": "Ajoute ta propre connexion {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} dans tes paramètres sous « Fournisseurs d’IA », ou choisis un autre modèle.",
+      "connection_not_found": "Renvoie le message : la configuration actuelle dans tes paramètres sous « Fournisseurs d’IA » sera alors prise en compte.",
+      "connection_disabled": "Réactive la connexion dans tes paramètres sous « Fournisseurs d’IA » ou supprime-la : sans connexion personnelle, le chat repasse par l’espace de travail ou l’installation.",
+      "connection_revoked": "Supprime la connexion dans tes paramètres sous « Fournisseurs d’IA » ou crées-en une nouvelle.",
+      "purpose_not_allowed": "La personne qui gère la connexion peut l’autoriser pour le chat. En attendant, tu peux utiliser un autre modèle.",
+      "connection_ambiguous": "Définis un ordre de priorité pour le chat dans tes paramètres sous « Fournisseurs d’IA » : la première connexion {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} de la liste répondra à la demande.",
+      "principal_required": "Choisis un modèle qui fonctionne via l’espace de travail ou l’installation.",
+      "workspace_required": "Seule la personne qui administre l’installation peut résoudre ce problème.",
+      "scope_not_allowed": "Choisis une autre connexion pour le chat dans tes paramètres sous « Fournisseurs d’IA »."
+    }
+  },
+  "personalProviderFailed": {
+    "rate_limit": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} a rejeté la demande adressée à {model} via ta propre connexion avant qu’une réponse ne commence : le quota ou la limite de requêtes vient d’être atteint.",
+    "outage": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} n’a pas répondu à la demande adressée à {model} via ta propre connexion : le fournisseur était inaccessible ou a renvoyé une erreur avant le début de la réponse.",
+    "fallbacksTried": "{count, plural, one {La connexion suivante dans ton ordre de priorité a été sollicitée et a également refusé la demande.} many {# autres connexions dans ton ordre de priorité ont été sollicitées et ont également refusé la demande.} other {# autres connexions dans ton ordre de priorité ont été sollicitées et ont également refusé la demande.}}",
+    "nobodyElse": "Seules les connexions que tu as toi-même définies ont été sollicitées : aucune clé de l’espace de travail ni de l’installation n’a été utilisée.",
+    "hintOrder": "Tu peux définir un ordre de priorité dans tes paramètres sous « Fournisseurs d’IA » : en cas de refus avant la réponse, ta connexion personnelle suivante prendra le relais. Sinon, réessaie plus tard ou choisis un autre modèle.",
+    "hintOrdered": "Réessayer plus tard ou choisir un autre modèle permettra de débloquer la situation. Tu peux modifier ton ordre de priorité dans tes paramètres sous « Fournisseurs d’IA »."
   }
 }

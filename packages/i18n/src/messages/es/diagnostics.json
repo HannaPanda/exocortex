@@ -51,12 +51,15 @@
     "hintUnknown": "Por lo general, la lista guardada de proveedores del modelo está desactualizada y se recargará pronto. Prueba de nuevo en unos minutos o utiliza otro modelo."
   },
   "keyRefused": {
-    "invalidOwnKey": "{provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} ha rechazado la clave guardada por este espacio de trabajo: es desconocida, ha sido revocada o está desactivada. Por eso no se ha respondido a la solicitud a {model}.",
-    "invalidDeploymentKey": "{provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} ha rechazado la clave de la instalación: es desconocida, ha sido revocada o está desactivada. Por eso no se ha respondido a la solicitud a {model}.",
-    "creditsOwnKey": "En la cuenta de {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} vinculada a la clave de este espacio de trabajo no hay saldo suficiente para esta solicitud a {model}, o bien la clave ha alcanzado un límite de gasto.",
-    "creditsDeploymentKey": "En la cuenta de {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} de la instalación no hay saldo suficiente para esta solicitud a {model}, o bien la clave ha alcanzado un límite de gasto.",
-    "hintOwnKey": "No se ha recurrido a ninguna otra clave, ni siquiera a la de la instalación: esta ejecución no le ha costado nada a nadie más. La persona que configuró la clave puede comprobarla en {provider, select, openrouter {OpenRouter} cline {Cline} other {{provider}}} o sustituirla en los ajustes del espacio de trabajo, en «IA».",
-    "hintDeploymentKey": "Solo quien administra la instalación puede solucionar esto. Mientras tanto, puedes usar un modelo que funcione a través de otro proveedor."
+    "invalidOwnKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ha rechazado la clave configurada en este espacio de trabajo: es desconocida, está revocada o se ha desactivado. Por eso no se respondió a la solicitud a {model}.",
+    "invalidDeploymentKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ha rechazado la clave de la instalación: es desconocida, está revocada o se ha desactivado. Por eso no se respondió a la solicitud a {model}.",
+    "creditsOwnKey": "En la cuenta de {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} vinculada a la clave de este espacio de trabajo no hay saldo suficiente para esta solicitud a {model}, o bien se ha alcanzado un límite de gasto en la clave.",
+    "creditsDeploymentKey": "En la cuenta de {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} de la instalación no hay saldo suficiente para esta solicitud a {model}, o bien se ha alcanzado un límite de gasto en la clave.",
+    "hintOwnKey": "No se ha recurrido a ninguna otra clave, tampoco a la de la instalación: esta ejecución no ha supuesto ningún coste para nadie más. Quien haya configurado la clave puede comprobarla en {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} o sustituirla en los ajustes del espacio de trabajo, en «IA».",
+    "hintDeploymentKey": "Solo quien administra la instalación puede solucionar esto. Mientras tanto, puedes usar un modelo que funcione a través de otro proveedor.",
+    "invalidPersonalKey": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ha rechazado la clave de tu propia conexión: es desconocida, está revocada o se ha desactivado. Por eso no se respondió a la solicitud a {model}.",
+    "creditsPersonalKey": "En la cuenta de {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} vinculada a tu propia conexión no hay saldo suficiente para esta solicitud a {model}, o bien se ha alcanzado un límite de gasto en la clave.",
+    "hintPersonalKey": "No se ha recurrido a ninguna otra clave, ni a la del espacio de trabajo ni a la de la instalación: esta ejecución no ha supuesto ningún coste para nadie más. Comprueba la clave en {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} o sustitúyela en tus ajustes, en «Proveedores de IA»."
   },
   "keyUnreadable": {
     "undecryptable": "Este espacio de trabajo tiene configurada su propia clave de IA, pero la instalación ya no puede descifrarla. Por eso no se ha enviado ninguna solicitud y tampoco se ha recurrido a otra clave: esta ejecución no le ha costado nada a nadie.",
@@ -65,5 +68,36 @@
       "undecryptable": "Quien gestione la clave puede volver a introducirla en los ajustes del espacio de trabajo, en «IA». Si se elimina de ahí, las solicitudes volverán a usar la clave de la instalación.",
       "noEncryptionKey": "Esto solo lo puede solucionar quien administre la instalación (con el ajuste CREDENTIAL_ENCRYPTION_KEY). Después, habrá que volver a introducir la clave del espacio de trabajo."
     }
+  },
+  "connectionRefused": {
+    "no_connection": "No hay ninguna conexión para {model} a través de la cual se pueda procesar esta solicitud: ni una propia para {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ni una del espacio de trabajo o de la instalación.",
+    "connection_not_found": "La conexión propia a la que estaba destinada esta solicitud ya no existe. Se eliminó después de enviar la solicitud.",
+    "connection_disabled": "Tu propia conexión con {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} está desactivada. Por eso no se envió la solicitud a {model}.",
+    "connection_revoked": "Tu propia conexión con {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} está revocada. Por eso no se envió la solicitud a {model}.",
+    "purpose_not_allowed": "La conexión para {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} no está habilitada para el chat. Por eso no se envió la solicitud a {model}.",
+    "connection_ambiguous": "Tienes varias conexiones propias para {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} y no has seleccionado ninguna para el chat. Por eso no se envió la solicitud a {model}, en lugar de elegir una al azar.",
+    "principal_required": "{model} solo funciona mediante una conexión propia, y esta solicitud no pertenece a ninguna persona.",
+    "workspace_required": "Esta solicitud no pertenece a ningún espacio de trabajo, y la conexión requerida sería la de un espacio de trabajo.",
+    "scope_not_allowed": "La conexión seleccionada para {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} no se puede utilizar para el chat.",
+    "nobodyPaid": "No se envió ninguna solicitud y tampoco se recurrió a ninguna otra clave: esta ejecución no ha costado nada a nadie.",
+    "hint": {
+      "no_connection": "Crea tu propia conexión con {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} en tus ajustes, en «Proveedores de IA», o elige otro modelo.",
+      "connection_not_found": "Vuelve a enviar el mensaje: se aplicará la configuración actual de tus ajustes en «Proveedores de IA».",
+      "connection_disabled": "Vuelve a activar la conexión en tus ajustes, en «Proveedores de IA», o elimínala: sin una conexión propia, el chat volverá a funcionar a través del espacio de trabajo o de la instalación.",
+      "connection_revoked": "Elimina la conexión en tus ajustes, en «Proveedores de IA», o crea una nueva.",
+      "purpose_not_allowed": "Quien gestione la conexión puede habilitarla para el chat. Hasta entonces, puedes usar otro modelo.",
+      "connection_ambiguous": "Establece un orden de preferencia para el chat en tus ajustes, en «Proveedores de IA»: la primera conexión con {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} en esa lista responderá la solicitud.",
+      "principal_required": "Elige un modelo que funcione a través del espacio de trabajo o de la instalación.",
+      "workspace_required": "Esto solo puede resolverlo quien administre la instalación.",
+      "scope_not_allowed": "Elige otra conexión para el chat en tus ajustes, en «Proveedores de IA»."
+    }
+  },
+  "personalProviderFailed": {
+    "rate_limit": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} rechazó la solicitud a {model} a través de tu propia conexión antes de empezar a responder: se acaba de alcanzar la cuota o el límite de solicitudes.",
+    "outage": "{provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} no respondió a la solicitud a {model} a través de tu propia conexión: el proveedor no estaba disponible o devolvió un error antes de empezar a responder.",
+    "fallbacksTried": "{count, plural, one {Se consultó a la siguiente conexión de tu lista y también la rechazó.} many {# conexiones más de tu lista se consultaron y también la rechazaron.} other {# conexiones más de tu lista se consultaron y también la rechazaron.}}",
+    "nobodyElse": "Solo se recurrió a lo que configuraste personalmente: ninguna clave del espacio de trabajo ni de la instalación.",
+    "hintOrder": "Puedes definir un orden de preferencia en tus ajustes, en «Proveedores de IA»: de este modo, si se produce un rechazo antes de la respuesta, se recurrirá a tu siguiente conexión propia. De lo contrario, puedes volver a intentarlo más tarde o elegir otro modelo.",
+    "hintOrdered": "Volver a intentarlo más tarde o elegir otro modelo puede solucionar el problema. Puedes cambiar el orden de preferencia en tus ajustes, en «Proveedores de IA»."
   }
 }

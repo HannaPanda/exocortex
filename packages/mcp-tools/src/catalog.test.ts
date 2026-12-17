@@ -102,6 +102,8 @@ describe('EXOCORTEX_TOOLS', () => {
       .sort();
     expect(destructive).toEqual([
       'exo_agent_profile_delete',
+      // The stored key goes with it (issue #406).
+      'exo_ai_connection_delete',
       'exo_attachment_correct_text',
       // Cancelling a large upload drops the parts already sent (issue #272).
       'exo_attachment_large_upload_abort',

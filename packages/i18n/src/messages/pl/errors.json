@@ -76,6 +76,8 @@
     "setting_above_deployment_ceiling": "Ta wartość przekracza limit dozwolony dla instalacji. Obszar roboczy może mieć niższą wartość, ale nie wyższą.",
     "setting_admin_only": "Tę wartość ustala administracja dla obszaru roboczego. Zmienić lub usunąć może ją tylko administrator w administracji.",
     "credential_storage_unavailable": "Ta instalacja nie może zapisywać własnych kluczy. Brakuje klucza szyfrowania (CREDENTIAL_ENCRYPTION_KEY).",
+    "ai_connection_secret_from_run": "Klucz może wprowadzić tylko człowiek: w przeglądarce lub z własnym tokenem przez MCP, nigdy wbudowana SI.",
+    "ai_connection_route_invalid": "Kolejność wskazuje połączenie, które nie istnieje lub nie należy do ciebie.",
     "memory_unavailable": "Dla tego konta nie wyznaczono jeszcze obszaru pamięci. Można go wskazać w ustawieniach obszaru roboczego.",
     "agent_message_recipient_unknown": "W tym obszarze pamięci nie ma nikogo o tej nazwie. Wiadomości można wysyłać tylko do kont współdzielących ten sam obszar.",
     "entity_layer_unavailable": "Dla encji nie zdefiniowano jeszcze bazy danych. Można to uzupełnić w panelu administracyjnym.",

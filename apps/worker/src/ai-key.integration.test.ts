@@ -142,12 +142,16 @@ async function expectRefused(
   expect((error as Error).message).not.toContain(deploymentSecret);
 }
 
-const chat = { purpose: 'chat' } as const;
+/**
+ * A chat asked for by a person with no connection of their own: since stage 2
+ * the chat reaches `USER` first, and such a person runs exactly as before.
+ */
+const chat = { purpose: 'chat', principal: { kind: 'user', userId: 'nobody-of-note' } } as const;
 
 describe('resolving the key for a run', () => {
   it('uses the deployment key when the workspace has none', async () => {
     const resolve = createAiKeyResolver({ prisma, env: envWith({}), logger });
-    expect(await resolve(workspaceId, chat)).toEqual({
+    expect(await resolve(workspaceId, chat)).toMatchObject({
       apiKey: deploymentSecret,
       usedOwnKey: false,
     });
@@ -156,7 +160,7 @@ describe('resolving the key for a run', () => {
   it('uses the workspace key when it has one', async () => {
     await storeWorkspaceKey();
     const resolve = createAiKeyResolver({ prisma, env: envWith({}), logger });
-    expect(await resolve(workspaceId, chat)).toEqual({
+    expect(await resolve(workspaceId, chat)).toMatchObject({
       apiKey: workspaceSecret,
       usedOwnKey: true,
     });
@@ -210,7 +214,7 @@ describe('resolving the key for a run', () => {
       env: envWith({ CREDENTIAL_ENCRYPTION_KEY: undefined }),
       logger,
     });
-    expect(await resolve(workspaceId, chat)).toEqual({
+    expect(await resolve(workspaceId, chat)).toMatchObject({
       apiKey: deploymentSecret,
       usedOwnKey: false,
     });
@@ -239,7 +243,7 @@ describe('the connection resolver behind it (issue #406)', () => {
       },
     });
     const resolve = createAiKeyResolver({ prisma, env: envWith({}), logger });
-    expect(await resolve(workspaceId, chat)).toEqual({
+    expect(await resolve(workspaceId, chat)).toMatchObject({
       apiKey: workspaceSecret,
       usedOwnKey: true,
     });
@@ -296,7 +300,7 @@ describe('the connection resolver behind it (issue #406)', () => {
   it("keeps a deployment purpose on the deployment's key where a workspace has its own", async () => {
     await storeWorkspaceKey();
     const resolve = createAiKeyResolver({ prisma, env: envWith({}), logger });
-    expect(await resolve(workspaceId, { purpose: 'embedding' })).toEqual({
+    expect(await resolve(workspaceId, { purpose: 'embedding' })).toMatchObject({
       apiKey: deploymentSecret,
       usedOwnKey: false,
     });
@@ -305,7 +309,7 @@ describe('the connection resolver behind it (issue #406)', () => {
   it("pays a subscription run with the deployment's subscription key, as before", async () => {
     await storeWorkspaceKey();
     const resolve = createAiKeyResolver({ prisma, env: envWith({}), logger });
-    expect(await resolve(workspaceId, { purpose: 'chat', provider: 'cline' })).toEqual({
+    expect(await resolve(workspaceId, { ...chat, provider: 'cline' })).toMatchObject({
       apiKey: subscriptionSecret,
       usedOwnKey: false,
     });
@@ -337,9 +341,130 @@ describe('the connection resolver behind it (issue #406)', () => {
       },
     });
     const resolve = createAiKeyResolver({ prisma, env: envWith({}), logger });
-    expect(await resolve(workspaceId, chat)).toEqual({
+    expect(await resolve(workspaceId, chat)).toMatchObject({
       apiKey: deploymentSecret,
       usedOwnKey: false,
     });
+  });
+});
+
+describe("a person's own connections (issue #406, stage 2)", () => {
+  /** What the API stores for a person (ADR-129): bound to the person and the provider. */
+  async function storePersonalKey(
+    ownerUserId: string,
+    provider: 'openrouter' | 'synthetic',
+    secret: string,
+    overrides: Record<string, unknown> = {},
+  ): Promise<string> {
+    const record = encryptCredential({
+      key: encryptionKey,
+      purpose: aiConnectionSecretPurpose({
+        scope: 'USER',
+        ownerUserId,
+        workspaceId: null,
+        provider,
+      }),
+      plaintext: secret,
+    });
+    const row = await prisma.aiProviderConnection.create({
+      data: {
+        scope: 'USER',
+        ownerUserId,
+        provider,
+        label: 'Privat',
+        secretCiphertext: record.ciphertext,
+        secretIv: record.iv,
+        secretAuthTag: record.authTag,
+        secretKeyVersion: record.keyVersion,
+        secretBinding: 'CONNECTION',
+        purposes: ['chat'],
+        ...overrides,
+      },
+    });
+    return row.id;
+  }
+
+  let otherPersonId: string;
+  beforeAll(async () => {
+    const other = await prisma.user.create({
+      data: {
+        email: `ai-key-other-${Date.now().toString(36)}@exocortex.test`,
+        name: 'Other',
+        emailVerified: true,
+      },
+    });
+    otherPersonId = other.id;
+  });
+  beforeEach(async () => {
+    await prisma.aiProviderConnection.deleteMany({ where: { ownerUserId: otherPersonId } });
+  });
+  afterAll(async () => {
+    await prisma.user.deleteMany({ where: { id: otherPersonId } });
+  });
+
+  const asPerson = (userId: string) =>
+    ({ purpose: 'chat', principal: { kind: 'user', userId } }) as const;
+
+  it("pays the person's chat with their own key, ahead of the workspace's", async () => {
+    await storeWorkspaceKey();
+    const id = await storePersonalKey(personId, 'openrouter', 'test-personal-key-0001');
+    const resolve = createAiKeyResolver({ prisma, env: envWith({}), logger });
+    expect(await resolve(workspaceId, asPerson(personId))).toMatchObject({
+      apiKey: 'test-personal-key-0001',
+      usedOwnKey: true,
+      connection: { id, scope: 'USER', ownerUserId: personId },
+    });
+  });
+
+  it('never lets another person use it, not even by naming its id', async () => {
+    const id = await storePersonalKey(personId, 'openrouter', 'test-personal-key-0001');
+    const resolve = createAiKeyResolver({ prisma, env: envWith({}), logger });
+    // By policy the other person gets the deployment's key, never this one.
+    expect(await resolve(workspaceId, asPerson(otherPersonId))).toMatchObject({
+      apiKey: deploymentSecret,
+      usedOwnKey: false,
+    });
+    // Naming it is answered exactly like a connection that does not exist.
+    await expectRefused(
+      resolve(workspaceId, { ...asPerson(otherPersonId), connectionId: id }),
+      'connection_not_found',
+    );
+  });
+
+  it("never serves a Synthetic model from somebody else's subscription", async () => {
+    await storePersonalKey(personId, 'synthetic', 'test-synthetic-key-0001');
+    const resolve = createAiKeyResolver({ prisma, env: envWith({}), logger });
+    expect(
+      await resolve(workspaceId, { ...asPerson(personId), provider: 'synthetic' }),
+    ).toMatchObject({ apiKey: 'test-synthetic-key-0001', usedOwnKey: true });
+    await expectRefused(
+      resolve(workspaceId, { ...asPerson(otherPersonId), provider: 'synthetic' }),
+      'no_connection',
+    );
+  });
+
+  it('refuses a run whose connection was switched off while it waited', async () => {
+    const id = await storePersonalKey(personId, 'openrouter', 'test-personal-key-0001');
+    const resolve = createAiKeyResolver({ prisma, env: envWith({}), logger });
+    // Queued against the connection ...
+    await resolve(workspaceId, { ...asPerson(personId), connectionId: id });
+    // ... switched off before the worker reached it.
+    await prisma.aiProviderConnection.update({ where: { id }, data: { status: 'DISABLED' } });
+    await expectRefused(
+      resolve(workspaceId, { ...asPerson(personId), connectionId: id }),
+      'connection_disabled',
+    );
+    // Without the pin the person's switched-off connection still stops the chat.
+    await expectRefused(resolve(workspaceId, asPerson(personId)), 'connection_disabled');
+  });
+
+  it("refuses a run whose connection was deleted while it waited, never the deployment's key", async () => {
+    const id = await storePersonalKey(personId, 'openrouter', 'test-personal-key-0001');
+    await prisma.aiProviderConnection.delete({ where: { id } });
+    const resolve = createAiKeyResolver({ prisma, env: envWith({}), logger });
+    await expectRefused(
+      resolve(workspaceId, { ...asPerson(personId), connectionId: id }),
+      'connection_not_found',
+    );
   });
 });

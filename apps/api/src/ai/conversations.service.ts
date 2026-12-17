@@ -5,6 +5,7 @@ import {
   assertPolicy,
   canReadWorkspace,
   mayBeConversationPage,
+  pinChatConnection,
   WorkspaceAccessService,
 } from '@exocortex/auth';
 import {
@@ -596,6 +597,14 @@ export class ConversationsService {
     // `messages` stores only the just-submitted user message for traceability;
     // the worker reads the live transcript from `AiConversationMessage` instead
     // of trusting a copy that could drift from it.
+    // The person's own connection this run is meant for (issue #406), kept
+    // on the row: one switched off or deleted before the worker reaches the
+    // run refuses it rather than moving on to somebody else's key.
+    const connectionId = await pinChatConnection(this.prisma, {
+      userId: input.userId,
+      workspaceId: conversation.workspaceId,
+      provider: resolvedModel.provider,
+    });
     const run = await this.prisma.aiRun.create({
       data: {
         workspaceId: conversation.workspaceId,
@@ -610,6 +619,7 @@ export class ConversationsService {
         reasoningLevel: REASONING_LEVEL_TO_PRISMA[clampedReasoning],
         workItemId: input.workItemId ?? null,
         evalAttemptId: input.evalAttemptId ?? null,
+        connectionId,
       },
     });
 

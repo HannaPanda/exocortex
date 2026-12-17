@@ -172,6 +172,7 @@ model User {
   updatedSettings             Setting[]                  @relation("SettingUpdatedBy")
   updatedWorkspaceSettings    WorkspaceSetting[]         @relation("WorkspaceSettingUpdatedBy")
   ownedAiConnections          AiProviderConnection[]     @relation("AiProviderConnectionOwner")
+  aiConnectionRoutes          AiConnectionRoute[]
   aiProviderConnectionsStored AiProviderConnection[]     @relation("AiProviderConnectionCreatedBy")
   createdExternalMcpServers   ExternalMcpServer[]        @relation("ExternalMcpServerCreatedBy")
   approvedExternalMcpTools    ExternalMcpTool[]          @relation("ExternalMcpToolApprovedBy")
@@ -872,8 +873,8 @@ model AiProviderConnection {
   /// The workspace a `WORKSPACE` connection belongs to; null for every other scope.
   workspaceId      String?
   workspace        Workspace?                 @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  /// An `AI_CONNECTION_PROVIDERS` id (`openrouter`, `cline`); a check
-  /// constraint holds the list, so a new provider is a migration.
+  /// An `AI_CONNECTION_PROVIDERS` id (`openrouter`, `cline`, `synthetic`); a
+  /// check constraint holds the list, so a new provider is a migration.
   provider         String
   /// What the owner calls it, shown in lists. Never part of a decision.
   label            String
@@ -910,6 +911,25 @@ model AiProviderConnection {
   @@index([ownerUserId])
   @@index([workspaceId])
   @@map("ai_provider_connection")
+}
+
+/// The order a person put their own connections in for one purpose (issue
+/// #406, stage 2, ADR-129). The first connection serving a model's provider
+/// answers; the ones after it step in, in order, when it refuses before its
+/// answer began (Johanna's decision of 2026-12-16). Only the person's own
+/// connections: the API refuses any other id, and the resolver checks again
+/// when a run uses the order. `purpose` is one of `PERSONAL_ROUTE_PURPOSES`
+/// (a check constraint holds the list). Deleting a connection takes it out of
+/// every order; deleting the person takes the orders.
+model AiConnectionRoute {
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purpose       String
+  connectionIds String[] @default([])
+  updatedAt     DateTime @updatedAt
+
+  @@id([userId, purpose])
+  @@map("ai_connection_route")
 }
 
 enum ExternalMcpTransport {
@@ -2965,6 +2985,12 @@ model AiRun {
   /// join, because the credential may be replaced or removed later and the
   /// usage report still has to say whose money this run spent.
   usedOwnKey            Boolean @default(false)
+  /// The person's own provider connection this run was queued against (issue
+  /// #406, stage 2), when the resolver chose one; null otherwise. Not a
+  /// foreign key on purpose: a connection deleted while the run waited leaves
+  /// its id here, and the run is refused for it instead of moving on to the
+  /// workspace's or the deployment's key.
+  connectionId          String?
   /// Pictures from the chat that went to the model as pixels in the turn
   /// that answered (issue #223, ADR-097). Zero for a run that read their
   /// descriptions, including one whose pixels the provider refused and that

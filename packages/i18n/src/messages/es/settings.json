@@ -26,6 +26,10 @@
         "label": "Chat de IA",
         "intro": "Cómo se comporta el chat de IA para ti. La opción se aplica a tu cuenta, es decir, en cualquier dispositivo donde hayas iniciado sesión."
       },
+      "aiProviders": {
+        "label": "Proveedores de IA",
+        "intro": "Tus propias claves de IA para OpenRouter, Synthetic o Cline. Tus chats con modelos de estos proveedores se gestionarán a través de tu clave y tu cuota, y nadie más podrá utilizarla."
+      },
       "notifications": {
         "label": "Notificaciones",
         "intro": "Cuándo contacta eXocortex contigo por iniciativa propia y por qué vía. En tus dispositivos decides por cada dispositivo; por correo, para toda la cuenta."

@@ -73,6 +73,8 @@ export interface VisibleTitles {
   savedQueries: ReadonlyMap<string, string>;
   /** File names of the run's workspace, for the sources it read (issue #397). */
   attachments?: ReadonlyMap<string, string>;
+  /** The reader's own connections by id (issue #406): only they are named. */
+  connections?: ReadonlyMap<string, string>;
 }
 
 type RecordedEvent = AiRunEventData & { at: Date; durationMs: number | null };
@@ -181,6 +183,18 @@ function recordedEntry(event: RecordedEvent, titles: VisibleTitles): AiRunTimeli
       return { ...base, kind: 'truncation_retry', ...event.data };
     case 'tool_routing':
       return { ...base, kind: 'tool_routing', ...event.data };
+    case 'connection': {
+      // Scope and provider are facts about the run; which connection it was
+      // is the owner's to know (issue #406).
+      const label = titles.connections?.get(event.data.connectionId) ?? null;
+      return {
+        ...base,
+        kind: 'connection',
+        ...event.data,
+        connectionId: label === null ? null : event.data.connectionId,
+        label,
+      };
+    }
   }
 }
 

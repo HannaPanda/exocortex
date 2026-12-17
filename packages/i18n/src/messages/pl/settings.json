@@ -26,6 +26,10 @@
         "label": "Czat AI",
         "intro": "Jak zachowuje się czat AI. Wybór dotyczy twojego konta, więc każdego urządzenia, na którym się logujesz."
       },
+      "aiProviders": {
+        "label": "Dostawcy AI",
+        "intro": "Twoje własne klucze AI dla OpenRouter, Synthetic lub Cline. Twoje czaty z modelami tych dostawców będą wtedy korzystać z twojego klucza i twojego limitu, a nikt inny nie będzie mógł z niego korzystać."
+      },
       "notifications": {
         "label": "Powiadomienia",
         "intro": "Kiedy i w jaki sposób eXocortex kontaktuje się z tobą z własnej inicjatywy. Na swoich urządzeniach decydujesz osobno dla każdego z nich, a w przypadku e-maili – dla całego konta."

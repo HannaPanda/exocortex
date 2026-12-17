@@ -1,13 +1,10 @@
 import {
   type AiProvider,
-  createAiProvider,
   createEmbeddingClient,
   createEmbeddingProvider,
-  createPresetProviderWithFallback,
   createProviderRoutingResolver,
   type DocumentTextExtractor,
   type ImageGenerator,
-  isProviderPresetId,
   type PdfDocumentInfoReader,
   type ProviderPresetId,
   routeByModel,
@@ -15,12 +12,7 @@ import {
 } from '@exocortex/ai';
 import { parseCredentialKey } from '@exocortex/auth';
 import { type WorkerEnv } from '@exocortex/config';
-import {
-  type InferencePurpose,
-  type ProviderRouting,
-  semanticSearchOptions,
-  type Settings,
-} from '@exocortex/contracts';
+import { type InferencePurpose, semanticSearchOptions, type Settings } from '@exocortex/contracts';
 import {
   createOpsRecorder,
   createPrismaClient,
@@ -37,7 +29,7 @@ import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { QueueRegistry, RedisEventBus } from '@exocortex/queue';
 import { type ObjectStorage, S3ObjectStorage } from '@exocortex/storage';
 
-import { type AiKeyResolver, createAiKeyResolver, type ResolvedAiKey } from './ai-key';
+import { type AiKeyResolver, type ResolvedRunProvider, type RunIdentity } from './ai-key';
 import {
   buildApiClientFactory,
   buildRunApiClientFactory,
@@ -54,6 +46,7 @@ import { readModelRow } from './model-registry';
 import { type ResolvedModelRow } from './processors/ai-run';
 import { createPushSender, type PushSender } from './push/send';
 import { vapidKeysFromEnv } from './push/vapid';
+import { createRunProviders, providerWithKey } from './run-provider';
 import { createSettingsReader } from './settings-reader';
 import { type ToolRunnerFactory } from './tool-runner';
 
@@ -92,7 +85,8 @@ export interface WorkerRuntime {
     workspaceId: string,
     providerId: string | undefined,
     purpose: InferencePurpose,
-  ) => Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter: AiProvider }>;
+    identity?: RunIdentity,
+  ) => Promise<ResolvedRunProvider>;
   storage: ObjectStorage;
   search: HybridSearchAdapter;
   /**
@@ -184,28 +178,6 @@ export interface WorkerRuntime {
   credentialKey: Buffer | null;
 }
 
-/** The deployment's own OpenRouter settings with one API key swapped in. */
-function providerWithKey(
-  env: WorkerEnv,
-  logger: Logger,
-  apiKey: string,
-  providerRoutingFor: (model: string) => Promise<ProviderRouting>,
-  ops: OpsRecorder,
-): AiProvider {
-  return createAiProvider({
-    providerId: env.AI_PROVIDER,
-    logger,
-    appUrl: env.APP_URL,
-    ops,
-    openRouter: {
-      apiKey,
-      baseUrl: env.OPENROUTER_BASE_URL,
-      defaultModel: env.OPENROUTER_DEFAULT_MODEL,
-    },
-    providerRoutingFor,
-  });
-}
-
 /**
  * Composition only: every piece is built by the module that owns it, and this
  * function decides nothing beyond which of them exist on this deployment
@@ -242,7 +214,13 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
   // A checked subscription endpoint (issue #187, ADR-083), paid for by the
   // deployment's key for it. It falls back to the OpenRouter provider of the
   // same workspace only when the deployment switched that on.
-  const presetKeys: Record<ProviderPresetId, string> = { cline: env.CLINE_API_KEY ?? '' };
+  // Synthetic has no deployment key and never will (issue #405, ADR-129): an
+  // empty key fails closed, so a background job pointed at one of its models
+  // refuses instead of reaching for anybody's own subscription.
+  const presetKeys: Record<ProviderPresetId, string> = {
+    cline: env.CLINE_API_KEY ?? '',
+    synthetic: '',
+  };
   const fallbackEnabled = async (): Promise<boolean> =>
     (await readSettings())['ai.subscriptionFallback'];
   // The background jobs name a model by a setting, which may be a preset's;
@@ -259,54 +237,15 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
     ops,
   });
 
-  const aiKeyFor: AiKeyResolver = createAiKeyResolver({ prisma, env, logger });
-  const openRouterFor = async (
-    workspaceId: string,
-    purpose: InferencePurpose,
-  ): Promise<{ provider: AiProvider; key: ResolvedAiKey }> => {
-    const key = await aiKeyFor(workspaceId, { purpose });
-    if (!key.usedOwnKey) return { provider: deploymentOpenRouter, key };
-    return { provider: providerWithKey(env, logger, key.apiKey, providerRoutingFor, ops), key };
-  };
-  // The preset's key comes from the same resolver as the workspace's, so a
-  // subscription run is paid for by the connection the policy names (issue
-  // #406): in stage 1 the deployment's `cline` connection, which reads
-  // `CLINE_API_KEY` exactly as `presetKeys` did. The boot-time `provider`
-  // above still reads `presetKeys` directly; moving the background jobs is
-  // stage 3.
-  const presetProvider = async (
-    workspaceId: string,
-    presetId: ProviderPresetId,
-    purpose: InferencePurpose,
-    fallback: AiProvider,
-  ): Promise<AiProvider> =>
-    createPresetProviderWithFallback({
-      presetId,
-      apiKey: (await aiKeyFor(workspaceId, { purpose, provider: presetId })).apiKey,
-      fallback,
-      fallbackEnabled,
-      logger,
-      appUrl: env.APP_URL,
-      ops,
-    });
-  const providerFor = async (
-    workspaceId: string,
-    providerId: string | undefined,
-    purpose: InferencePurpose,
-  ): Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter: AiProvider }> => {
-    // The workspace's OpenRouter key first, even for a preset run: it pays
-    // for the fallback turns and the run's companions, and an unreadable one
-    // refuses the run before anything is sent (ADR-091).
-    const openRouter = await openRouterFor(workspaceId, purpose);
-    if (providerId === undefined || !isProviderPresetId(providerId)) {
-      return { ...openRouter, openRouter: openRouter.provider };
-    }
-    return {
-      provider: await presetProvider(workspaceId, providerId, purpose, openRouter.provider),
-      key: openRouter.key,
-      openRouter: openRouter.provider,
-    };
-  };
+  const { aiKeyFor, providerFor } = createRunProviders({
+    prisma,
+    env,
+    logger,
+    ops,
+    providerRoutingFor,
+    deploymentOpenRouter,
+    fallbackEnabled,
+  });
 
   const { keywordSearch, search } = createSearch(env, logger, prisma, readSettings);
 
