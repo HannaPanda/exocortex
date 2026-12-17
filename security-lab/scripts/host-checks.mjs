@@ -161,22 +161,28 @@ const production = productionValues === null ? null : digestsOf(productionValues
 }
 
 // --- 2. Networks --------------------------------------------------------------
+// The lab network, and the target's second one (stage 3b, issue #178), whose
+// subnet the address check counts as public: both internal, neither with an
+// address on the host.
+const INTERNAL_NETWORKS = [`${project}_lab`, `${project}_ssrf`];
 {
-  const [network] = inspect('network', [`${project}_lab`]);
   const failures = [];
-  if (network?.Internal !== true) failures.push(`${project}_lab is not internal`);
-  // An internal bridge still holds an address on the host unless told not
-  // to, and that address reaches every service the host listens on.
-  if (network?.Options?.['com.docker.network.bridge.inhibit_ipv4'] !== 'true') {
-    failures.push(`${project}_lab gives the host an address on the lab network`);
-  }
-  if ((network?.IPAM?.Config ?? []).some((config) => (config.Gateway ?? '') !== '')) {
-    failures.push(`${project}_lab has a gateway`);
+  for (const name of INTERNAL_NETWORKS) {
+    const [network] = inspect('network', [name]);
+    if (network?.Internal !== true) failures.push(`${name} is not internal`);
+    // An internal bridge still holds an address on the host unless told not
+    // to, and that address reaches every service the host listens on.
+    if (network?.Options?.['com.docker.network.bridge.inhibit_ipv4'] !== 'true') {
+      failures.push(`${name} gives the host an address on it`);
+    }
+    if ((network?.IPAM?.Config ?? []).some((config) => (config.Gateway ?? '') !== '')) {
+      failures.push(`${name} has a gateway`);
+    }
   }
   record(
-    'network: the lab network is internal and the host has no address on it',
+    'network: the lab networks are internal and the host has no address on them',
     failures,
-    `${project}_lab: internal, no gateway, no host address`,
+    `${INTERNAL_NETWORKS.join(', ')}: internal, no gateway, no host address`,
   );
 }
 
@@ -186,8 +192,11 @@ const production = productionValues === null ? null : digestsOf(productionValues
     const name = nameOf(container);
     const mode = container.HostConfig.NetworkMode;
     const networks = Object.keys(container.NetworkSettings.Networks ?? {});
-    const allowed =
-      name === `${project}-door` ? [`${project}_lab`, `${project}_door`] : [`${project}_lab`];
+    const allowed = {
+      [`${project}-door`]: [`${project}_lab`, `${project}_door`],
+      [`${project}-gateway`]: INTERNAL_NETWORKS,
+      [`${project}-target`]: INTERNAL_NETWORKS,
+    }[name] ?? [`${project}_lab`];
     if (mode.startsWith('container:')) {
       const owner = containers.find((candidate) => mode === `container:${candidate.Id}`);
       if (owner === undefined || nameOf(owner) !== `${project}-gateway`) {
@@ -209,20 +218,24 @@ const production = productionValues === null ? null : digestsOf(productionValues
     }
   }
   record(
-    'network: every container is on the lab network only and publishes nothing',
+    'network: every container is on the lab networks only and publishes nothing',
     failures,
     `${containers.length} containers checked`,
   );
 }
 
 {
-  const [network] = inspect('network', [`${project}_lab`]);
-  const strangers = Object.values(network?.Containers ?? {})
-    .map((entry) => entry.Name)
-    .filter((name) => !name.startsWith(`${project}-`));
+  const failures = [];
+  for (const name of INTERNAL_NETWORKS) {
+    const [network] = inspect('network', [name]);
+    const strangers = Object.values(network?.Containers ?? {})
+      .map((entry) => entry.Name)
+      .filter((container) => !container.startsWith(`${project}-`));
+    if (strangers.length > 0) failures.push(`${strangers.length} foreign container(s) on ${name}`);
+  }
   record(
-    'network: no container of another project is attached to the lab network',
-    strangers.length > 0 ? [`${strangers.length} foreign container(s) on ${project}_lab`] : [],
+    'network: no container of another project is attached to a lab network',
+    failures,
     'only the lab’s own containers',
   );
 }

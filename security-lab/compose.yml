@@ -80,6 +80,19 @@ networks:
       # reverse proxy included, and with that the deployment. Without the
       # address there is nothing on the host to talk to.
       com.docker.network.bridge.inhibit_ipv4: 'true'
+  # The controlled target's second network (issue #178, stage 3b): internal,
+  # no address on the host, and a subnet the address check counts as public.
+  # 192.88.99.0/24 was the 6to4 relay anycast block until RFC 7526 retired
+  # it; here it exists only inside the lab, so "a public address" in a case
+  # is the target and never somebody's server. Only the gateway (and with it
+  # the application's namespace) and the target are attached.
+  ssrf:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.inhibit_ipv4: 'true'
+    ipam:
+      config:
+        - subnet: 192.88.99.0/24
   # Only with `--profile door` (SECURITY_LAB_DOOR=1). A network with a route
   # out, which is why nothing but the door is ever attached to it.
   door:
@@ -182,6 +195,42 @@ services:
         mc anonymous set none "lab/$$S3_BUCKET" >/dev/null &&
         echo 'lab bucket ready'
 
+  # --- The controlled target (issue #178, stage 3b) ---------------------------
+  # A name server and a web server the suite controls, in the image the
+  # application runs in: `target/main.mjs`, no dependencies. The gateway's
+  # namespace resolves through it (`dns:` below, behind Docker's own resolver,
+  # which still answers the lab's service names first), so a case can make a
+  # name answer publicly at the address check and privately at the socket.
+  # Port 53 and 80 without a capability: the namespace's own sysctl lowers the
+  # first unprivileged port, which touches nothing outside this container.
+  target:
+    <<: *hardened
+    image: ${LAB_NODE_IMAGE:-exocortex-playwright:v1.63.0-noble}
+    container_name: exocortex-lab-target
+    user: '1001:1001'
+    cap_drop: [ALL]
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: '0'
+    volumes:
+      - { type: bind, source: ./target, target: /target, read_only: true }
+    tmpfs: ['/tmp:size=8m']
+    command: [node, --max-old-space-size=32, /target/main.mjs]
+    networks:
+      lab: {}
+      ssrf:
+        ipv4_address: 192.88.99.53
+    mem_limit: 64m
+    memswap_limit: 64m
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8081/log').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
   # --- The one origin -------------------------------------------------------
   # nginx with the deployment's routing (/api, /realtime, /collab, the rest to
   # the web), on port 8080 and in plain HTTP. It also owns the network
@@ -203,6 +252,13 @@ services:
         # The name the optional door forwards to. Inside the namespace the
         # gateway is simply localhost:8080 (LAB_ORIGIN).
         aliases: [lab.exocortex.test]
+      ssrf: {}
+    # Names Docker's resolver does not know go to the target, which answers
+    # its own zone and refuses everything else: the lab still resolves no
+    # public name (suite/isolation.spec.ts).
+    dns: [192.88.99.53]
+    depends_on:
+      target: { condition: service_healthy }
     mem_limit: 32m
     memswap_limit: 32m
 

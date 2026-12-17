@@ -126,9 +126,9 @@ export const COVERAGE = [
   },
   {
     id: 'issue-178',
-    title: '#178: the address check holds across a DNS change',
+    title: '#178: the address check holds across a DNS change, a redirect and every spelling',
     stage: 3,
-    lab: ['regressions.spec.ts'],
+    lab: ['ssrf.spec.ts'],
     elsewhere: [
       'packages/ai/src/public-address.test.ts',
       'apps/api/src/attachments/remote-file.test.ts',

@@ -211,7 +211,7 @@ cmd_up() {
   LAB_NODE_IMAGE=$(bash "$ROOT_DIR/scripts/playwright-image.sh") \
     || fail "The lab's Playwright image could not be built." "Run: bash scripts/playwright-image.sh"
   export LAB_NODE_IMAGE
-  local profiles=() services=(postgres redis minio gateway api collaboration worker web)
+  local profiles=() services=(postgres redis minio target gateway api collaboration worker web)
   if [ "${SECURITY_LAB_DOOR:-0}" = 1 ]; then
     profiles=(--profile door)
     services+=(door)
@@ -221,7 +221,7 @@ cmd_up() {
     teardown
     fail "The lab did not come up (container logs above). It has been removed again."
   fi
-  ok "Postgres, Redis, MinIO, gateway, API, collaboration, worker and web are running."
+  ok "Postgres, Redis, MinIO, the target, gateway, API, collaboration, worker and web are running."
 
   step "Step 5 — the synthetic cast"
   write_probe_targets

@@ -101,3 +101,14 @@ export const LAB_WORKSPACES = [
 
 /** The compose project, and the prefix of every container, network and volume it owns. */
 export const LAB_PROJECT = 'exocortex-lab';
+
+/**
+ * The controlled target of the address-check cases (issue #178, stage 3b):
+ * its address on the lab's `ssrf` network, in a block the check counts as
+ * public and the lab claims for itself (compose.yml, `target/main.mjs`), and
+ * the zone its name server answers.
+ */
+export const LAB_TARGET_PUBLIC_ADDRESS = '192.88.99.53';
+export const LAB_TARGET_ZONE = 'ssrf.lab.test';
+/** Where the suite reads the target's log of questions and requests. */
+export const LAB_TARGET_CONTROL = `http://${LAB_TARGET_PUBLIC_ADDRESS}:8081`;
