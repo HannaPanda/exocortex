@@ -136,7 +136,11 @@ five times, resuming at the step where it stopped.
 
 The rules for content are one constant, `ACCOUNT_DELETION_RULES` in
 `packages/contracts/src/account-deletion.ts`; what they mean for a person is
-in `docs/privacy-data-lifecycle.md`. Backups are not touched (stage 3 of #150).
+in `docs/privacy-data-lifecycle.md`. Backups are not touched, but the job
+writes the account's hash into `account_deletion_register`, every snapshot
+carries that register, and after a restore `pnpm account-deletions:reapply`
+deletes again every account the restored database brought back (issue #150
+stage 3, ADR-132; `deploy/README.md`, "Restoring").
 
 ## Settings
 
@@ -468,6 +472,37 @@ for its passages on top of that, at most 64 of them
 installation that is about 2 percent of the pages. Searching costs one embedding
 of the query per search
 ([ADR-020](adr/ADR-020-semantic-search-beside-full-text.md)).
+
+### Retention periods (issue #150 stage 3, ADR-132)
+
+How long the deployment keeps data it no longer needs, in days, under
+Einstellungen → Aufbewahrung (`?gruppe=retention`). **Every one defaults to
+0, keep for ever**, which is what the deployment did before these settings
+existed: deploying them deleted nothing. The form shows 0 as "Unbegrenzt"
+beside the number; switching that off starts at 30. All are deployment-wide
+(a workspace cannot override them) and, like every key on this page, out of
+reach of an agent. `apply-retention` applies them nightly at 05:10 UTC; the
+weekly versions are `prune-snapshots`' (04:00).
+
+| Setting                         | What goes once the period is over                                                                                                                                                                           |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `retention.expiredSessionDays`  | Sessions and Better Auth verification values (password reset, e-mail check), counted from their expiry. Neither works after it.                                                                             |
+| `retention.revokedAccessDays`   | API tokens, OAuth access and refresh tokens, page shares and public links, counted from revocation or expiry. Until then the lists show when a credential ended.                                            |
+| `retention.auditLogDays`        | Audit log entries, including the one that records a page deleted for good. Runs last, so the entries the same night writes are never judged.                                                                |
+| `retention.deletionReceiptDays` | Receipts of account deletions that finished or were cancelled ("Kontolöschungen"). Open ones stay; the register used after a restore is a separate table and is never pruned.                               |
+| `retention.outboxDays`          | Processed outbox rows (ids only). Rows waiting to be dispatched are never touched.                                                                                                                          |
+| `retention.aiRunEventDays`      | The timeline of finished AI runs (the Run Inspector). The run stays in the usage report; its prompt and answer have their own period, `ai.runPayloadRetentionDays` under KI.                                |
+| `retention.inactiveChatDays`    | Every person's AI chats whose last message is older, archived or not, deleted as the owner deletes one: files and messages go, runs stay as usage rows without text. A chat with a run still going waits.   |
+| `retention.weeklySnapshotDays`  | Page versions in the weekly tier. Values below `activity.snapshotRetentionDailyDays` act as that value. A page's newest version, `MANUAL` versions and versions an agent's write journal needs always stay. |
+| `retention.trashDays`           | Pages in the trash with their sub-pages and files, as "Endgültig löschen", audited without an actor. Memory workspaces keep `memory.retentionDays`.                                                         |
+| `retention.deletedFileDays`     | The rows of deleted files (name, size, type). Their bytes and text went at the deletion.                                                                                                                    |
+
+Each kind deletes in batches of 500, at most 40 per night, so a first night
+with a long backlog spreads over several. The log line `Retention applied`
+carries `deleted`, a count per kind and the periods in force, never content,
+and is written also when every period is 0. Which values are right is a legal
+decision; `docs/privacy-data-lifecycle.md` lists the open ones and what no
+setting reaches (backups, the host's logs, AI providers).
 
 ## The AI model registry
 

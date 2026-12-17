@@ -971,7 +971,7 @@ deleted. Then, skipping every step already recorded in `completedSteps`:
 | `queues`          | `memory-capture` and `push` jobs naming the account and `mail` jobs to its address, waiting or failed; the MCP tool-list keys (`createQueuePurge`)                       |
 | `pseudonymise`    | shares granted to the person deleted; pages, comments, files, saved searches and shares the person authored reassigned to the placeholder; text of deleted files emptied |
 | `audit`           | the address out of the audit log's invitation entries; invitation and verification rows for it deleted                                                                   |
-| `account`         | the `user` row; what still names it cascades                                                                                                                             |
+| `account`         | the `user` row, and in the same transaction the account's hash into `account_deletion_register` (ADR-132); what still names the user cascades                            |
 
 Each step is idempotent and recorded on the row as it finishes, with its
 counts added to `counts`; objects always go before the rows that name them, so
@@ -980,7 +980,47 @@ A thrown error marks the row `FAILED` with `leaseUntil` an hour times the
 attempts ahead, which is also the earliest retry; the next attempt resumes at
 the first unfinished step. A job for a row that is `DONE`, `CANCELLED`,
 `BLOCKED`, not yet due or leased by another worker claims nothing and ends.
-Rows are kept as the receipt; no sweep deletes them (stage 3 of #150).
+Rows are kept as the receipt until `retention.deletionReceiptDays`
+(`apply-retention`, 0 = for ever by default).
+
+After a restore, `pnpm account-deletions:reapply <deletion-register.tsv>`
+(`apps/worker/src/reapply-account-deletions.ts`, issue #150 stage 3,
+ADR-132) runs this same processor in its own process for every account of the
+restored database whose hash the newest register names: an open deletion the
+dump had is made due now, otherwise a new row is written with origin admin, no
+requester and `reappliedAfterRestore: 1` in its counts. It needs the database,
+the storage and Redis, never the API, and a second run matches nothing.
+
+### `apply-retention`: the periods a deployment keeps data for
+
+Issue #150 stage 3, ADR-132. Daily at 05:10 UTC
+(`apps/worker/src/processors/maintenance-tasks/retention.ts`). One function
+per `retention.*` setting, run only when that setting is above 0, which none is
+by default: with the defaults the task deletes nothing and logs
+`Retention applied` with `deleted: 0` and the periods. In this order:
+
+| Setting                         | Function                | Deletes                                                                                                                                          |
+| ------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `retention.expiredSessionDays`  | `pruneExpiredSessions`  | `session` and `verification` rows expired longer ago than the period                                                                             |
+| `retention.revokedAccessDays`   | `pruneDeadCredentials`  | `api_token`, `oauth_access_token`, `oauth_refresh_token`, `document_share` revoked or expired longer ago                                         |
+| `retention.outboxDays`          | `pruneOutbox`           | `outbox_event` rows processed longer ago; waiting rows never                                                                                     |
+| `retention.aiRunEventDays`      | `pruneAiRunEvents`      | `ai_run_event` rows of finished runs; the runs stay                                                                                              |
+| `retention.inactiveChatDays`    | `pruneInactiveChats`    | chats without a message for the period, 50 a night: objects, messages, chat; runs detached and emptied as on a manual delete                     |
+| `retention.trashDays`           | `pruneTrash`            | trees whose every page is in the trash longer, 50 a night, outside memory workspaces: objects, files, pages, an audit entry, outbox and realtime |
+| `retention.deletedFileDays`     | `pruneDeletedFiles`     | `attachment` rows deleted longer ago, after asking the storage once more to drop their objects                                                   |
+| `retention.deletionReceiptDays` | `pruneDeletionReceipts` | `account_deletion` rows `DONE` or `CANCELLED` longer ago; never the register                                                                     |
+| `retention.auditLogDays`        | `pruneAuditLog`         | `audit_log` entries older than the period; last, so the night's own entries are not judged                                                       |
+
+Every function selects up to 500 ids and deletes them, at most 40 times per
+night, so a long backlog spreads over several nights; a second run finds
+nothing older left. Objects go before their rows, and a chat or tree whose
+objects fail is counted as skipped and waits for the next night. Before the
+kinds, the task empties any text a deleted file still holds: the stage 2 rule
+that a deleted file keeps no text, checked every night whatever the periods
+say. The weekly versions of a page end in `prune-snapshots`
+(`retention.weeklySnapshotDays`): versions in the weekly tier older than the
+larger of that and `activity.snapshotRetentionDailyDays` go, except the page's
+newest version, `MANUAL` ones and journalled ones.
 
 ### `backfill-passage-anchors`: the passages that do not know where they are
 
@@ -1345,27 +1385,28 @@ so. See `docs/mail.md`.
 
 ## Retention
 
-| Setting                                  | Value                                                                                                                                                                                                                                                         |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| completed jobs                           | 1 hour / 1000 jobs                                                                                                                                                                                                                                            |
-| failed jobs                              | 7 days / 5000 jobs                                                                                                                                                                                                                                            |
-| snapshots per document                   | tiered by age, not a flat count: full for `activity.snapshotRetentionFullDays` (default 30d), then one/day until `activity.snapshotRetentionDailyDays` (default 365d), then one/week; `MANUAL` exempt (`prune-snapshots`, daily at 04:00, dry-run by default) |
-| active-document snapshot interval        | `activity.editSessionSnapshotIntervalMinutes` (default 10 min), on by default (`activity.editSessionSnapshotsEnabled`)                                                                                                                                        |
-| replaced page covers                     | deleted 1 hour after they stop being a cover (`collect-orphaned-covers`, daily at 04:30)                                                                                                                                                                      |
-| chat pictures never sent                 | deleted 1 day after their upload when no message names them (`collect-orphaned-covers`, daily at 04:30; issue #223, ADR-095)                                                                                                                                  |
-| files of a database cell no longer named | deleted when no FILES value of their column names them and they are older than 1 day (`collect-orphaned-covers`, daily at 04:30; issue #245, ADR-098)                                                                                                         |
-| render jobs and their logs               | `render.jobRetentionDays` (default 30d, `0` keeps them); the PDFs they produced are ordinary attachments and are never swept                                                                                                                                  |
-| abandoned render jobs                    | closed 25 s after the last heartbeat (`reap-render-jobs`, every 2 minutes)                                                                                                                                                                                    |
-| project builds and their logs            | `projects.buildRetentionDays` (default 30d, `0` keeps them); the PDFs and SyncTeX maps they produced are ordinary attachments and are never swept                                                                                                             |
-| abandoned project builds                 | closed 25 s after the last heartbeat (`reap-project-builds`, every 2 minutes), with `errorCode: worker_lost`                                                                                                                                                  |
-| failed runs behind open work             | one attention item per latest failed run within a minute (`raise-run-failure-attention`, every minute, a sweep deduplicated by the run's id; issue #139, ADR-067)                                                                                             |
-| unfinished runs behind open work         | one `run_interrupted` working state per latest failed, timed-out or cancelled run within a minute (`checkpoint-interrupted-runs`, every minute, a sweep deduplicated by a partial unique index over the run's id; issue #142, ADR-069)                        |
-| personal data export archives            | 7 days after they are ready, then deleted from the storage; the row stays a receipt for 30 days, and an export unfinished 6 h after the request is closed as `worker_lost` (`prune-account-exports`, hourly; issue #150, ADR-128)                             |
-| account deletions                        | locked at the request, deleted 7 days later within ten minutes (`run-account-deletions`); a failed attempt retried after 1 h × attempts, at most 5; the `account_deletion` row stays as a receipt without an address, with no limit yet (issue #150, ADR-131) |
-| outbox dispatch interval                 | 5 seconds, 100 rows per run                                                                                                                                                                                                                                   |
-| stale AI run reap interval               | 60 seconds, 100 runs per pass                                                                                                                                                                                                                                 |
-| reference backfill interval              | 5 minutes, 50 documents per run                                                                                                                                                                                                                               |
-| snapshot-active-documents interval       | 5 minutes (scheduler cadence; see `activity.editSessionSnapshotIntervalMinutes` for the per-document minimum)                                                                                                                                                 |
+| Setting                                  | Value                                                                                                                                                                                                                                                                                                                                         |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| completed jobs                           | 1 hour / 1000 jobs                                                                                                                                                                                                                                                                                                                            |
+| failed jobs                              | 7 days / 5000 jobs                                                                                                                                                                                                                                                                                                                            |
+| snapshots per document                   | tiered by age, not a flat count: full for `activity.snapshotRetentionFullDays` (default 30d), then one/day until `activity.snapshotRetentionDailyDays` (default 365d), then one/week until `retention.weeklySnapshotDays` (default 0, for ever); a page's newest, `MANUAL` and journalled versions exempt (`prune-snapshots`, daily at 04:00) |
+| active-document snapshot interval        | `activity.editSessionSnapshotIntervalMinutes` (default 10 min), on by default (`activity.editSessionSnapshotsEnabled`)                                                                                                                                                                                                                        |
+| replaced page covers                     | deleted 1 hour after they stop being a cover (`collect-orphaned-covers`, daily at 04:30)                                                                                                                                                                                                                                                      |
+| chat pictures never sent                 | deleted 1 day after their upload when no message names them (`collect-orphaned-covers`, daily at 04:30; issue #223, ADR-095)                                                                                                                                                                                                                  |
+| files of a database cell no longer named | deleted when no FILES value of their column names them and they are older than 1 day (`collect-orphaned-covers`, daily at 04:30; issue #245, ADR-098)                                                                                                                                                                                         |
+| render jobs and their logs               | `render.jobRetentionDays` (default 30d, `0` keeps them); the PDFs they produced are ordinary attachments and are never swept                                                                                                                                                                                                                  |
+| abandoned render jobs                    | closed 25 s after the last heartbeat (`reap-render-jobs`, every 2 minutes)                                                                                                                                                                                                                                                                    |
+| project builds and their logs            | `projects.buildRetentionDays` (default 30d, `0` keeps them); the PDFs and SyncTeX maps they produced are ordinary attachments and are never swept                                                                                                                                                                                             |
+| abandoned project builds                 | closed 25 s after the last heartbeat (`reap-project-builds`, every 2 minutes), with `errorCode: worker_lost`                                                                                                                                                                                                                                  |
+| failed runs behind open work             | one attention item per latest failed run within a minute (`raise-run-failure-attention`, every minute, a sweep deduplicated by the run's id; issue #139, ADR-067)                                                                                                                                                                             |
+| unfinished runs behind open work         | one `run_interrupted` working state per latest failed, timed-out or cancelled run within a minute (`checkpoint-interrupted-runs`, every minute, a sweep deduplicated by a partial unique index over the run's id; issue #142, ADR-069)                                                                                                        |
+| personal data export archives            | 7 days after they are ready, then deleted from the storage; the row stays a receipt for 30 days, and an export unfinished 6 h after the request is closed as `worker_lost` (`prune-account-exports`, hourly; issue #150, ADR-128)                                                                                                             |
+| account deletions                        | locked at the request, deleted 7 days later within ten minutes (`run-account-deletions`); a failed attempt retried after 1 h × attempts, at most 5; the `account_deletion` row stays as a receipt without an address until `retention.deletionReceiptDays` (default 0, for ever); the register stays always (issue #150, ADR-131, ADR-132)    |
+| retention periods                        | every `retention.*` setting, default 0 (for ever), applied by `apply-retention` daily at 05:10 (issue #150 stage 3, ADR-132)                                                                                                                                                                                                                  |
+| outbox dispatch interval                 | 5 seconds, 100 rows per run                                                                                                                                                                                                                                                                                                                   |
+| stale AI run reap interval               | 60 seconds, 100 runs per pass                                                                                                                                                                                                                                                                                                                 |
+| reference backfill interval              | 5 minutes, 50 documents per run                                                                                                                                                                                                                                                                                                               |
+| snapshot-active-documents interval       | 5 minutes (scheduler cadence; see `activity.editSessionSnapshotIntervalMinutes` for the per-document minimum)                                                                                                                                                                                                                                 |
 
 ## Adding a background job
 

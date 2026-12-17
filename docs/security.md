@@ -219,7 +219,10 @@ password, which is the case the lock exists for.
 - **What stays.** Content in workspaces shared with others is reassigned to a
   placeholder account (`deleted-account-placeholder`) that has no login
   method and is disabled from its creation, so it can never sign in.
-  Backups keep the account until they age out (stage 3 of #150).
+  Backups keep the account until they age out, about six months; every
+  snapshot carries the register of deleted accounts (hashes only), and
+  `pnpm account-deletions:reapply` deletes them again after a restore
+  (issue #150 stage 3, ADR-132).
 
 ## Withdrawing access from an open connection
 

@@ -1353,6 +1353,20 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   `deleted-account-placeholder` row, not cascaded; `ACCOUNT_DELETION_RULES`
   is the one statement of the rules. The row has no foreign key and is the
   receipt, without an address. `exo_user_delete` is MCP only.
+- ADR-132: a retention period is a setting, and a deletion outlives a
+  restore. Ten deployment-wide `retention.*` keys in days, each 0 = keep for
+  ever by default, so deploying them deletes nothing; `apply-retention`
+  applies them nightly in batches with counts-only logs, deleting the way the
+  product deletes (a chat as its owner does, keeping its runs as usage rows; a
+  trashed tree as "Endgültig löschen", audited), objects before rows, and
+  `prune-snapshots` ends the weekly tier with `retention.weeklySnapshotDays`.
+  Never a candidate: a page's newest version, `MANUAL` and journalled
+  versions, open deletions, waiting outbox rows, running runs, the register.
+  The deletion job writes `account_deletion_register` (SHA-256 of a prefix
+  and the id, and the time) in the transaction that deletes the user; every
+  snapshot carries it as `deletion-register.tsv.gpg`, merged with the host's
+  plain copy, and `pnpm account-deletions:reapply <file>` re-runs the ADR-131
+  job for every account a restored dump brought back.
   Full list: `docs/adr/`.
 
 ## How to extend the system
