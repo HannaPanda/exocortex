@@ -107,7 +107,7 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
   defineFeature({
     id: 'kalender-faerben',
     area: 'datenbanken',
-    since: '2026-12-17',
+    since: '2026-12-18',
     references: ['#408'],
     ui: {},
     shortcuts: ['Strg+K, dann „Kalender färben nach“'],
