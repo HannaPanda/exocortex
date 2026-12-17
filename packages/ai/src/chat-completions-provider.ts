@@ -111,11 +111,27 @@ export interface ChatCompletionsProviderOptions {
 }
 
 /**
- * Whether a refusal says the subscription's plan lacks the model: a 403 with
- * "not subscribed to required model plan" from Cline (issue #385).
+ * Whether a refusal says the subscription's plan lacks the model (issue #385,
+ * made preset-neutral in issue #406).
+ *
+ * A 403 from a subscription endpoint (a dialect without OpenRouter's routing)
+ * whose message speaks of a plan, a subscription, a tier or a model the
+ * account does not include. Cline says "not subscribed to required model
+ * plan"; Synthetic's wording is unmeasured (issue #405), so the words are the
+ * ones a plan refusal has in common rather than one vendor's sentence. A 403
+ * from OpenRouter is about its key or its account, never a plan, and a
+ * reworded refusal degrades to the general one rather than to a wrong
+ * diagnosis.
  */
-export function isPlanRefusal(status: number, message: string): boolean {
-  return status === 403 && /not subscribed|model plan/i.test(message);
+export function isPlanRefusal(
+  status: number,
+  message: string,
+  dialect: Pick<ChatCompletionsDialect, 'providerRouting'> = { providerRouting: false },
+): boolean {
+  if (status !== 403 || dialect.providerRouting) return false;
+  return /not subscribed|model plan|\bplan\b|subscription|\btier\b|not (?:included|available) (?:in|on|for)|upgrade/i.test(
+    message,
+  );
 }
 
 /** Shape of an assistant `toolCalls` field once it round-trips through the contract's `unknown`. */
@@ -459,7 +475,7 @@ export class ChatCompletionsProvider implements AiProvider {
     const event = { provider: this.id, model: this.modelOf(request) };
     try {
       if (code === AI_NO_ELIGIBLE_PROVIDER) ops.modelUnavailable(event);
-      else if (isPlanRefusal(status, message)) ops.modelNotCovered(event);
+      else if (isPlanRefusal(status, message, this.dialect)) ops.modelNotCovered(event);
     } catch {
       // An observer that fails must not fail the request it observed.
     }

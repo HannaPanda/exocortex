@@ -6,6 +6,7 @@ import { isPlanRefusal } from './chat-completions-provider';
 import { withFallback } from './fallback-provider';
 import { OpenRouterProvider } from './openrouter-provider';
 import { type AiOpsObserver, type AiProvider, type AiStreamEvent } from './provider';
+import { createPresetProvider } from './registry';
 
 /**
  * The provider layer tells the deployment what only it sees (issue #385,
@@ -56,6 +57,23 @@ describe('isPlanRefusal', () => {
     expect(isPlanRefusal(403, 'forbidden')).toBe(false);
     expect(isPlanRefusal(429, 'not subscribed to required model plan')).toBe(false);
   });
+
+  it('reads any subscription refusing a model for its plan, not only Cline (issue #406)', () => {
+    expect(
+      isPlanRefusal(403, 'Synthetic responded with 403: model not included in your subscription'),
+    ).toBe(true);
+    expect(isPlanRefusal(403, 'This model requires a higher tier')).toBe(true);
+    expect(isPlanRefusal(403, 'Please upgrade to use this model')).toBe(true);
+    expect(isPlanRefusal(403, 'invalid api key')).toBe(false);
+  });
+
+  it('never reads a 403 from OpenRouter as a plan refusal', () => {
+    expect(
+      isPlanRefusal(403, 'OpenRouter responded with 403: key limit for this plan exceeded', {
+        providerRouting: true,
+      }),
+    ).toBe(false);
+  });
 });
 
 describe('the provider observer (issue #385)', () => {
@@ -89,7 +107,15 @@ describe('the provider observer (issue #385)', () => {
     );
     const { ops, seen } = observer();
     const events: AiStreamEvent[] = [];
-    for await (const event of provider(ops).stream(request)) events.push(event);
+    // A subscription's refusal: OpenRouter's own 403 is never about a plan.
+    const subscription = createPresetProvider({
+      presetId: 'cline',
+      apiKey: 'test-key',
+      logger,
+      appUrl: 'https://exocortex.test',
+      ops,
+    });
+    for await (const event of subscription.stream(request)) events.push(event);
     expect(events.some((event) => event.type === 'error')).toBe(true);
     expect(seen).toEqual(['notCovered test/model']);
   });

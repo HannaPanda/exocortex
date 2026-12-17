@@ -235,3 +235,57 @@ export function readAiConnectionSecret(input: {
     throw error;
   }
 }
+
+/** No connection may pay for a call; the code is the resolver's (issue #406). Names no secret. */
+export class InferenceConnectionRefusedError extends Error {
+  constructor(
+    readonly code: string,
+    readonly purpose: string,
+    readonly provider: string,
+  ) {
+    super(`No provider connection may pay for this ${purpose} call (${code})`);
+    this.name = 'InferenceConnectionRefusedError';
+  }
+}
+
+/**
+ * The deployment's key for background work nobody asked for in person (issue
+ * #406, stage 3): the checkpoint summary, the API's query embeddings.
+ *
+ * Asked through the resolver with the principal `system` and nothing but the
+ * deployment's scope, so a person's or a workspace's connection is out of
+ * reach whatever the purpose's policy says, and a deployment connection that
+ * was switched off stops the call. Resolved again on every call; the answer is
+ * the environment variable the row names, as before issue #406.
+ */
+export async function resolveDeploymentSecret(
+  prisma: PrismaClient,
+  input: {
+    purpose: InferenceResolutionRequest['purpose'];
+    provider: string;
+    environment: Readonly<Record<string, string | undefined>>;
+  },
+): Promise<string> {
+  const { resolution, connection } = await resolveStoredAiConnection(
+    prisma,
+    {
+      principal: { kind: 'system' },
+      workspaceId: null,
+      purpose: input.purpose,
+      provider: input.provider,
+    },
+    ['SYSTEM'],
+  );
+  if (!resolution.ok || connection === null) {
+    throw new InferenceConnectionRefusedError(
+      resolution.ok ? 'no_connection' : resolution.code,
+      input.purpose,
+      input.provider,
+    );
+  }
+  return readAiConnectionSecret({
+    connection,
+    encryptionKey: null,
+    environment: input.environment,
+  });
+}

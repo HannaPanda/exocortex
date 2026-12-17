@@ -271,6 +271,12 @@ export function hashEmbedding(text: string, dimensions: number): number[] {
  */
 export function createEmbeddingClient(provider: EmbeddingProvider | null): {
   dimensions: number;
+  /**
+   * Whether the vectors come unit length (issue #406, stage 3): OpenRouter's
+   * OpenAI-shaped embeddings do and the mock normalises its own. Part of the
+   * space an index is held to (`EmbeddingSpace`).
+   */
+  normalization: 'unit' | 'none';
   fitInput(text: string): string;
   embed(input: {
     texts: readonly string[];
@@ -294,6 +300,7 @@ export function createEmbeddingClient(provider: EmbeddingProvider | null): {
   };
   return {
     dimensions: EMBEDDING_DIMENSIONS,
+    normalization: 'unit',
     fitInput: (text) => fitEmbeddingInput(text.slice(0, EMBEDDING_MAX_CHARS)),
     embed: async (input) => {
       try {
@@ -336,4 +343,36 @@ export function createEmbeddingProvider(
     logger: options.logger,
     appUrl: options.appUrl,
   });
+}
+
+/**
+ * The embedding provider with its key resolved on every request (issue #406,
+ * stage 3), or `null` when this deployment has no embedding key at all.
+ *
+ * `keyFor` is the connection resolver's answer for the purpose `embedding`:
+ * the deployment's connection, never a person's, so the index and every query
+ * stay in one model space paid by one account (ADR-020). A connection switched
+ * off stops the next request, and the hybrid adapter answers from full text.
+ */
+export function createKeyedEmbeddingProvider(
+  options: Omit<CreateEmbeddingProviderOptions, 'apiKey'> & {
+    /** Whether the deployment holds an embedding key; without one nothing is ever asked. */
+    configured: boolean;
+    keyFor: () => Promise<string>;
+  },
+): EmbeddingProvider | null {
+  if (options.providerId === 'mock') return new MockEmbeddingProvider();
+  if (!options.configured) return null;
+  return {
+    id: 'openrouter',
+    async embed(request) {
+      const provider = new OpenRouterEmbeddingProvider({
+        apiKey: await options.keyFor(),
+        baseUrl: options.baseUrl,
+        logger: options.logger,
+        appUrl: options.appUrl,
+      });
+      return provider.embed(request);
+    },
+  };
 }
