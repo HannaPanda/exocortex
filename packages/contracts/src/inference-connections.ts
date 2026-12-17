@@ -137,7 +137,20 @@ export function isInferencePurpose(value: string): value is InferencePurpose {
  * connection. Stage 2 lets `chat` reach `USER`: a run of the built-in AI is
  * asked for by a person, and when that person has a connection of their own
  * for the model's provider, it pays. A person without one runs exactly as
- * before. Stage 3 moves the other purposes, each as a deliberate change here.
+ * before. Stage 3 moved the other purposes, each as a deliberate change here:
+ *
+ * - what a person asks for outside a run (a title, a page symbol, the
+ *   search's short answer, a compaction, a picture, an AI column) is the same
+ *   kind of spending as their chat, so it reaches `USER` the same way, and a
+ *   person without a connection of their own runs exactly as before;
+ * - an automation's single model call (`AI_RUN`) reaches the rule owner's own
+ *   connection only in the owner's personal workspace
+ *   (`automationInferencePolicy`); the widest form is listed here so that a
+ *   person's and a workspace's connection are released for it;
+ * - work nobody asked for in person (checkpoint summaries, memory, overview
+ *   pages, decisions outside a run, embeddings, the PDF reader) stays on the
+ *   deployment's connection, named explicitly with the principal `system`,
+ *   and never reaches a person's connection, not even the editor's.
  *
  * Moving to the next scope happens only when the previous one has no
  * connection for the provider at all, which is ADR-091's rule: whoever brought
@@ -147,13 +160,13 @@ export function isInferencePurpose(value: string): value is InferencePurpose {
 export const INFERENCE_POLICIES: Readonly<Record<InferencePurpose, readonly AiConnectionScope[]>> =
   {
     chat: ['USER', 'WORKSPACE', 'SYSTEM'],
-    image: ['WORKSPACE', 'SYSTEM'],
-    title: ['WORKSPACE', 'SYSTEM'],
-    icon: ['WORKSPACE', 'SYSTEM'],
-    search_answer: ['WORKSPACE', 'SYSTEM'],
-    compaction: ['WORKSPACE', 'SYSTEM'],
-    fill: ['WORKSPACE', 'SYSTEM'],
-    automation: ['SYSTEM'],
+    image: ['USER', 'WORKSPACE', 'SYSTEM'],
+    title: ['USER', 'WORKSPACE', 'SYSTEM'],
+    icon: ['USER', 'WORKSPACE', 'SYSTEM'],
+    search_answer: ['USER', 'WORKSPACE', 'SYSTEM'],
+    compaction: ['USER', 'WORKSPACE', 'SYSTEM'],
+    fill: ['USER', 'WORKSPACE', 'SYSTEM'],
+    automation: ['USER', 'WORKSPACE', 'SYSTEM'],
     checkpoint: ['SYSTEM'],
     memory: ['SYSTEM'],
     overview: ['SYSTEM'],
@@ -161,6 +174,61 @@ export const INFERENCE_POLICIES: Readonly<Record<InferencePurpose, readonly AiCo
     embedding: ['SYSTEM'],
     extraction: ['SYSTEM'],
   };
+
+/**
+ * The purposes no person asks for in person (issue #406, stage 3): background
+ * work whose principal is `system`. Their policy never lists `USER`, so not
+ * even the person who last edited a page pays for its overview, its index or
+ * its screening.
+ */
+export const BACKGROUND_INFERENCE_PURPOSES = [
+  'checkpoint',
+  'memory',
+  'overview',
+  'decision',
+  'embedding',
+  'extraction',
+] as const satisfies readonly InferencePurpose[];
+export type BackgroundInferencePurpose = (typeof BACKGROUND_INFERENCE_PURPOSES)[number];
+
+/**
+ * A policy without the person's own scope: what a call carrying a person may
+ * use when that person's connection must not pay for it (a shared
+ * workspace's automation, a run's companions when the run itself is paid by a
+ * workspace or the deployment).
+ */
+export function sharedInferencePolicy(
+  policy: readonly AiConnectionScope[],
+): readonly AiConnectionScope[] {
+  return policy.filter((scope) => scope !== 'USER');
+}
+
+/**
+ * Who pays for an automation's single model call (issue #406, stage 3;
+ * Johanna's decision of 2026-12-17).
+ *
+ * In the rule owner's personal workspace (the owner is its only member) the
+ * owner's own connection pays, ahead of the workspace's and the deployment's,
+ * exactly as their chat would. In a workspace somebody else is a member of,
+ * an event somebody else caused must never spend the owner's personal key: the
+ * call names no person at all and runs on the workspace's connection, or the
+ * deployment's when the workspace has none.
+ */
+export function automationInferencePolicy(input: {
+  ownerUserId: string;
+  memberUserIds: readonly string[];
+}): { principal: InferencePrincipal; policy: readonly AiConnectionScope[] } {
+  const personal = input.memberUserIds.length === 1 && input.memberUserIds[0] === input.ownerUserId;
+  return personal
+    ? {
+        principal: { kind: 'user', userId: input.ownerUserId },
+        policy: INFERENCE_POLICIES.automation,
+      }
+    : {
+        principal: { kind: 'system' },
+        policy: sharedInferencePolicy(INFERENCE_POLICIES.automation),
+      };
+}
 
 /**
  * The purposes a workspace's own connection is released for: every purpose
@@ -174,7 +242,8 @@ export const WORKSPACE_CONNECTION_PURPOSES: readonly InferencePurpose[] = INFERE
 /**
  * The purposes a person's own connection is released for when it is created
  * (issue #406, stage 2): every purpose whose policy reaches `USER`. Stage 3
- * widens the policy and the release together.
+ * widened the policy and the release together; the migration of stage 3
+ * released the connections that already existed for the same list.
  */
 export const USER_CONNECTION_PURPOSES: readonly InferencePurpose[] = INFERENCE_PURPOSES.filter(
   (purpose) => INFERENCE_POLICIES[purpose].includes('USER'),
@@ -585,4 +654,83 @@ export function planPersonalFallbacks<TCandidate extends InferenceConnectionCand
     plan.fallbacks.push(candidate);
   }
   return plan;
+}
+
+/** What a companion call of a run is paid with (issue #406, stage 3). */
+export type CompanionConnectionPlan<
+  TCandidate extends InferenceConnectionCandidate = InferenceConnectionCandidate,
+> =
+  /** One of the person's own connections, the run's own first. */
+  | { kind: 'connection'; connection: TCandidate }
+  /** The run is paid by a workspace or the deployment; the companion goes there too. */
+  | { kind: 'shared' }
+  /** The run is the person's own and none of their connections can do this: leave it out. */
+  | { kind: 'skip' };
+
+/**
+ * Which connection pays for a companion of a run: its title, its page symbol,
+ * a requested compaction, the search's short answer, the tool routing
+ * question, a picture described or drawn, the second reviewer (issue #406,
+ * stage 3; Johanna's decision of 2026-12-17).
+ *
+ * Pure, and the rule is the run's payer:
+ *
+ * - a run a workspace or the deployment pays for has its companions paid the
+ *   same way (`shared`), so a person's own key never pays for the helpers of
+ *   a run it did not pay for;
+ * - a run on the person's own connection uses that connection for its
+ *   companion when it can do what the companion needs (`serves`) and is
+ *   released for the purpose;
+ * - otherwise the next of the person's own connections in their order that
+ *   can, and without an order the one connection of theirs that can, when
+ *   there is exactly one;
+ * - otherwise nothing (`skip`): the companion is left out or degraded, and a
+ *   personal run's companion never falls back to a workspace's or the
+ *   deployment's key.
+ */
+export function planCompanionConnection<TCandidate extends InferenceConnectionCandidate>(input: {
+  principal: InferencePrincipal;
+  purpose: InferencePurpose;
+  /** The connection the run itself is paid by. */
+  anchor: Pick<InferenceConnectionCandidate, 'id' | 'scope' | 'ownerUserId'>;
+  /** The person's order, first to last. */
+  route: readonly string[];
+  candidates: readonly TCandidate[];
+  /** Whether a connection can do what the companion needs (its provider, its model). */
+  serves: (candidate: TCandidate) => boolean;
+}): CompanionConnectionPlan<TCandidate> {
+  const { principal, anchor } = input;
+  if (anchor.scope !== 'USER') return { kind: 'shared' };
+  if (principal.kind !== 'user' || anchor.ownerUserId !== principal.userId) return { kind: 'skip' };
+
+  const usable = (candidate: TCandidate | undefined): candidate is TCandidate =>
+    candidate !== undefined &&
+    candidate.scope === 'USER' &&
+    candidate.ownerUserId === principal.userId &&
+    candidate.workspaceId === null &&
+    unusableBecause(candidate, input.purpose) === null &&
+    input.serves(candidate);
+  const byId = (id: string): TCandidate | undefined =>
+    input.candidates.find((candidate) => candidate.id === id);
+
+  const own = byId(anchor.id);
+  if (usable(own)) return { kind: 'connection', connection: own };
+
+  const position = input.route.indexOf(anchor.id);
+  const next = position === -1 ? input.route : input.route.slice(position + 1);
+  for (const id of next) {
+    if (id === anchor.id) continue;
+    const candidate = byId(id);
+    if (usable(candidate)) return { kind: 'connection', connection: candidate };
+  }
+  if (input.route.length === 0) {
+    // No order at all: the person's one connection that can, as the resolver
+    // would choose it by policy; two of them would be a guess.
+    const able = input.candidates.filter(
+      (candidate) => candidate.id !== anchor.id && usable(candidate),
+    );
+    const [only] = able;
+    if (able.length === 1 && only !== undefined) return { kind: 'connection', connection: only };
+  }
+  return { kind: 'skip' };
 }

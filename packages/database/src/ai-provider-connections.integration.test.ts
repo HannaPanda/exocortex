@@ -4,11 +4,7 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { loadDotEnv } from '@exocortex/config';
-import {
-  AI_CONNECTION_PROVIDERS,
-  INFERENCE_PURPOSES,
-  WORKSPACE_CONNECTION_PURPOSES,
-} from '@exocortex/contracts';
+import { AI_CONNECTION_PROVIDERS, INFERENCE_PURPOSES } from '@exocortex/contracts';
 
 import { createPrismaClient, type PrismaClient } from './client';
 
@@ -298,6 +294,16 @@ describe('the migration of the workspace keys', () => {
       createdById: userId,
       lastUsedAt,
     });
-    expect(row.purposes).toEqual([...WORKSPACE_CONNECTION_PURPOSES]);
+    // What a workspace key paid for under ADR-090 when stage 1 migrated it;
+    // stage 3's own migration adds `automation` (issue #406).
+    expect(row.purposes).toEqual([
+      'chat',
+      'image',
+      'title',
+      'icon',
+      'search_answer',
+      'compaction',
+      'fill',
+    ]);
   });
 });

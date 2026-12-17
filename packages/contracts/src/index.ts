@@ -39,6 +39,7 @@ export * from './decisions';
 export * from './document-address';
 export * from './document-cover';
 export * from './documents';
+export * from './embedding-space';
 export * from './entities';
 export * from './errors';
 export * from './evals';

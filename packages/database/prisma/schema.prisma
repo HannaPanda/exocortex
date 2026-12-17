@@ -1663,6 +1663,23 @@ model DocumentEmbedding {
   @@map("document_embedding")
 }
 
+/// The space the vectors of one embedding model were written in (issue #406,
+/// stage 3): dimension and normalisation beside the model. A writer or a
+/// reader in another space under the same model is refused instead of mixed
+/// in, because neighbours across two spaces look plausible and mean nothing.
+/// Recorded by the first writer; `embeddingSpaceFingerprint` in the contracts
+/// names the three fields as one string, and a check constraint holds it.
+model EmbeddingIndexSpace {
+  model         String   @id
+  dimensions    Int
+  /// `EMBEDDING_NORMALIZATIONS`: `unit` or `none`.
+  normalization String
+  fingerprint   String
+  createdAt     DateTime @default(now())
+
+  @@map("embedding_index_space")
+}
+
 /// Which notation produced a reference. See `DOCUMENT_LINK_KINDS` in
 /// `@exocortex/editor`; the contract carries the same three values in camelCase.
 enum DocumentLinkKind {

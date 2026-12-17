@@ -12,6 +12,7 @@ import {
   type PassageSection,
   type RankedPassage,
 } from './context-packing';
+import { EmbeddingSpaceGuard, embeddingSpaceOf } from './embedding-space-guard';
 import { keywordMatchSql } from './search';
 import { type EmbeddingClient, type SemanticOptions } from './semantic-search';
 
@@ -125,7 +126,12 @@ export const SEMANTIC_PASSAGE_FLOOR = 0.35;
  * answer is the keyword passages alone and `stages` says so.
  */
 export class PostgresPassageSearch implements PassageSearchPort {
-  constructor(private readonly deps: PostgresPassageSearchOptions) {}
+  /** Holds the passages to the space they were written in (issue #406, stage 3). */
+  private readonly spaces: EmbeddingSpaceGuard;
+
+  constructor(private readonly deps: PostgresPassageSearchOptions) {
+    this.spaces = new EmbeddingSpaceGuard(deps.prisma);
+  }
 
   async searchPassages(query: PassageSearchQuery): Promise<PassageSearchResult> {
     if (query.scopes.length === 0 || query.query.trim().length === 0) {
@@ -222,6 +228,8 @@ export class PostgresPassageSearch implements PassageSearchPort {
   ): Promise<RankedPassage[]> {
     const client = this.deps.embeddings;
     if (client === null) return [];
+    // Thrown, so the caller answers from the keyword passages and says so.
+    await this.spaces.assertReadable(embeddingSpaceOf(client, semantic.model));
     const [vector] = await client.embed({
       texts: [client.fitInput(query.query)],
       model: semantic.model,

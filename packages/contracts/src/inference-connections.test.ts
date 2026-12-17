@@ -4,6 +4,7 @@ import { AI_MODEL_PROVIDERS } from './ai-models';
 import {
   AI_CONNECTION_PROVIDERS,
   aiConnectionSecretPurpose,
+  BACKGROUND_INFERENCE_PURPOSES,
   INFERENCE_POLICIES,
   INFERENCE_PURPOSES,
   type InferenceConnectionCandidate,
@@ -82,13 +83,23 @@ describe('the lists stay in step', () => {
     expect(isPersonalOnlyProvider('mock')).toBe(false);
   });
 
-  it('lets only the chat reach a person’s connection, ahead of the workspace (stage 2)', () => {
+  it('lets what a person asks for reach their connection, and no background work (stage 3)', () => {
     for (const purpose of INFERENCE_PURPOSES) {
       expect(INFERENCE_POLICIES[purpose].length).toBeGreaterThan(0);
-      if (purpose !== 'chat') expect(INFERENCE_POLICIES[purpose]).not.toContain('USER');
+      const background = (BACKGROUND_INFERENCE_PURPOSES as readonly string[]).includes(purpose);
+      if (background) expect(INFERENCE_POLICIES[purpose]).toEqual(['SYSTEM']);
+      else expect(INFERENCE_POLICIES[purpose]).toEqual(['USER', 'WORKSPACE', 'SYSTEM']);
     }
-    expect(INFERENCE_POLICIES.chat).toEqual(['USER', 'WORKSPACE', 'SYSTEM']);
-    expect(USER_CONNECTION_PURPOSES).toEqual(['chat']);
+    expect(USER_CONNECTION_PURPOSES).toEqual([
+      'chat',
+      'image',
+      'title',
+      'icon',
+      'search_answer',
+      'compaction',
+      'fill',
+      'automation',
+    ]);
   });
 
   it('releases a workspace connection for exactly the purposes whose policy reaches a workspace', () => {
@@ -100,6 +111,7 @@ describe('the lists stay in step', () => {
       'search_answer',
       'compaction',
       'fill',
+      'automation',
     ]);
   });
 });

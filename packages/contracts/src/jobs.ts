@@ -466,6 +466,14 @@ export const documentCoverJobSchema = jobBase.extend({
    * page context the API adds on request (issue #224) is part of it.
    */
   prompt: z.string().trim().min(1).max(2_500),
+  /**
+   * Who asked (issue #406, stage 3): a person, whose own connection may pay,
+   * or an overview page offering itself a cover, which nobody asked for in
+   * person and which the workspace or the deployment pays, never the last
+   * editor named in `userId`. Absent means a person, which is how every job
+   * enqueued before this field existed reads.
+   */
+  requestedBy: z.enum(['person', 'overview']).optional(),
 });
 export type DocumentCoverJob = z.infer<typeof documentCoverJobSchema>;
 
