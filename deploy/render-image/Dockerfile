@@ -15,3 +15,7 @@ USER root
 RUN tlmgr update --self \
  && tlmgr install raleway calligra calligra-type1 fundus-calligra fontawesome parskip ragged2e \
  && luaotfload-tool -u -f || true
+# The broker runs every build as nobody:nogroup whatever this says
+# (packages/sandbox/src/policy.ts); saying it here as well keeps a container
+# started by hand from running as root.
+USER 65534:65534
