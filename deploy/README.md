@@ -818,12 +818,13 @@ by the same machinery, see "The rest of the host" below.
 
 One eXocortex snapshot holds:
 
-| File                    | Contents                                                                                                                                     |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `database.dump.gpg`     | `pg_dump -Fc` of the whole database, including the canonical `yjsState` blobs, every snapshot, the memory workspace, accounts and API tokens |
-| `objects-index.tsv.gpg` | every object of the bucket `S3_*` names at that moment (key, size, etag) and the increment part that holds it, see below                     |
-| `config.tar.gz.gpg`     | `.env`, the systemd units, the nginx site, `~/.claude/exocortex-memory.json`                                                                 |
-| `MANIFEST.txt`          | sizes, SHA-256 sums, versions, git commit — plain text, readable without the passphrase                                                      |
+| File                        | Contents                                                                                                                                                                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `database.dump.gpg`         | `pg_dump -Fc` of the whole database, including the canonical `yjsState` blobs, every snapshot, the memory workspace, accounts and API tokens                                   |
+| `objects-index.tsv.gpg`     | every object of the bucket `S3_*` names at that moment (key, size, etag) and the increment part that holds it, see below                                                       |
+| `config.tar.gz.gpg`         | `.env`, the systemd units, the nginx site, `~/.claude/exocortex-memory.json`                                                                                                   |
+| `deletion-register.tsv.gpg` | the register of deleted accounts: SHA-256 of each id and when it went, merged with the plain copy `/var/backups/exocortex/deletion-register.tsv` (issue #150 stage 3, ADR-132) |
+| `MANIFEST.txt`              | sizes, SHA-256 sums, versions, git commit — plain text, readable without the passphrase                                                                                        |
 
 The database is dumped whole on every run; the objects are not (issue #272,
 step 2, since 2026-12-10). A run lists the bucket (`mc ls --json`), compares
@@ -878,6 +879,14 @@ retention window.
 Redis is deliberately absent: it only holds BullMQ queues, which rebuild from the
 outbox and the next materialization run.
 
+The deletion register is written after the dump, so it names at least every
+deletion the dump has, and it is merged with the plain copy on the host (the
+union of every register this host has read), so a register that a restore
+shortened is whole again in the next snapshot. It holds hashes and times, no
+id, name or address, and is never pruned. A database without the table (older
+than the register) adds nothing and fails nothing; a line that is not an entry
+fails the run.
+
 ### The rest of the host
 
 `deploy/backup-stack-to-mega.sh` does the same for the automation stack in
@@ -914,6 +923,9 @@ against the manifest checksum, restores the dumps into throwaway databases and
 fails unless the tables a restore needs come back populated:
 
 - eXocortex: documents, Yjs states, workspaces, users,
+- eXocortex deletion register (issue #150 stage 3): the snapshot's
+  `deletion-register.tsv.gpg` names every entry of the restored database's
+  `account_deletion_register`, so a restore from it can delete them again,
 - eXocortex uploads (issue #272, step 2b): every `storageKey` and `previewKey`
   of a live attachment in the restored database is in the snapshot's object
   index, and every file has the `byteSize` there that the database recorded
@@ -940,6 +952,9 @@ journal tail to Telegram through `hermes send`.
 ### Restoring
 
 ```bash
+# 0. No backup of the half-restored state
+sudo systemctl stop exocortex-backup.timer
+
 # 1. Fetch and decrypt
 mega-get /Backups/exocortex/<stamp>/database.dump.gpg .
 gpg --batch --pinentry-mode loopback \
@@ -957,8 +972,32 @@ docker exec -i exocortex-postgres pg_restore -U exocortex -d exocortex \
 #    one part touch this disk. Overwrites and deletes nothing, so it also fills
 #    the gaps of a bucket that lost only part of its objects.
 deploy/backup-restore-objects.sh <stamp>
+
+# 4. Delete again every account deleted since <stamp> (issue #150 stage 3,
+#    ADR-132). The register comes from the NEWEST snapshot, not from <stamp>,
+#    or from the plain copy /var/backups/exocortex/deletion-register.tsv if the
+#    host survived. Migrations first, so an older dump has the table.
+pnpm db:migrate
+mega-get /Backups/exocortex/<newest>/deletion-register.tsv.gpg .
+gpg --batch --pinentry-mode loopback \
+  --passphrase-file /etc/exocortex/backup-passphrase \
+  --decrypt --output deletion-register.tsv deletion-register.tsv.gpg
+pnpm account-deletions:reapply deletion-register.tsv --dry-run   # counts only
+pnpm account-deletions:reapply deletion-register.tsv
+
 sudo systemctl start exocortex-collaboration exocortex-api exocortex-worker exocortex-web
+sudo systemctl start exocortex-backup.timer
 ```
+
+Step 4 runs the ordinary account-deletion job in its own process for every
+account of the restored database whose hash the register names: objects
+before rows, the same receipt, marked `reappliedAfterRestore`. It needs the
+database, the bucket and Redis, never the API, so it runs before the units
+start and a deleted account never gets a chance to sign in. It prints
+`matched`, `deleted`, `blocked` and `failed` and exits with 2 when one is
+blocked or failed; those wait under "Kontolöschungen" in `/admin/nutzer`. A
+second run matches nothing. Pages and files deleted on their own are not in
+the register and come back with the restore.
 
 The parts stream through megacmd's FTP server on loopback (`mega-ftp`, one
 location served for the length of one download and withdrawn again), not

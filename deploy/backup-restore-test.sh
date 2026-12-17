@@ -100,6 +100,22 @@ read -r documents yjs workspaces users attachments < <(count_in_scratch \
   || backup_die "eXocortex-Restore leer: $documents Dokumente, $yjs Yjs-States, $workspaces Workspaces, $users Nutzer."
 backup_log "eXocortex OK: $documents Dokumente, $yjs Yjs-States, $workspaces Workspaces, $users Nutzer, $attachments Anhänge aus $exo_latest."
 
+# --- eXocortex: the register of deleted accounts (issue #150 stage 3) ---------
+# The snapshot's register has to name at least every deletion its own dump
+# knows, or a restore from it could not delete them again (ADR-132).
+if grep -qF deletion-register.tsv.gpg "$work/MANIFEST.txt"; then
+  fetch_verified "$exo_root" "$exo_latest" deletion-register.tsv.gpg
+  count_in_scratch exocortex-postgres "$exo_user" exocortex_restore_test \
+    'select "accountHash" from account_deletion_register' | LC_ALL=C sort > "$work/register-db"
+  cut -f1 "$work/deletion-register.tsv" | LC_ALL=C sort > "$work/register-file"
+  register_missing="$(LC_ALL=C comm -23 "$work/register-db" "$work/register-file" | wc -l)"
+  (( register_missing == 0 )) \
+    || backup_die "Dem Löschregister in $exo_latest fehlen $register_missing Einträge seiner Datenbank."
+  backup_log "Löschregister OK: $(wc -l < "$work/register-file") Einträge in $exo_latest."
+else
+  backup_log "Snapshot $exo_latest trägt noch kein Löschregister."
+fi
+
 # --- eXocortex: the uploads ----------------------------------------------------
 # Three questions. Does the snapshot hold every object the restored database
 # points at, with the size the database recorded? Is every object in the

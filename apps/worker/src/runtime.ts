@@ -329,7 +329,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
   };
 }
 
-function createStorage(env: WorkerEnv, logger: Logger): ObjectStorage {
+export function createStorage(env: WorkerEnv, logger: Logger): ObjectStorage {
   return new S3ObjectStorage({
     endpoint: env.S3_ENDPOINT,
     region: env.S3_REGION,

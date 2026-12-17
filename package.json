@@ -34,6 +34,7 @@
     "db:provision-user": "pnpm --filter @exocortex/database db:provision-user --",
     "db:repair-choice-values": "pnpm --filter @exocortex/database db:repair-choice-values --",
     "db:reset": "pnpm --filter @exocortex/database db:reset",
+    "account-deletions:reapply": "pnpm --filter @exocortex/worker account-deletions:reapply --",
     "data:generate": "node scripts/generate-icon-data.mjs && node scripts/generate-emoji-data.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

@@ -8,6 +8,7 @@ import {
   type QUEUE_NAMES,
 } from '@exocortex/contracts';
 import {
+  accountDeletionRegisterHash,
   classifyAccountWorkspaces,
   DELETED_ATTACHMENT_TEXT,
   lockAccountCredentials,
@@ -243,9 +244,21 @@ const STEPS: Record<AccountDeletionStep, (context: StepContext) => Promise<Count
    * memberships, sessions, tokens, OAuth, preferences, devices, calendar
    * accounts, own AI connections, favourites, notification preferences,
    * agent and member messages, runs. Nothing authored is left to refuse it.
+   *
+   * In the same transaction the account's hash goes into the register that
+   * survives a restore (issue #150 stage 3, ADR-132), so a database that has
+   * the account gone also always has the entry that deletes it again.
    */
-  async account({ prisma, userId }) {
-    const deleted = await prisma.user.deleteMany({ where: { id: userId } });
+  async account({ prisma, userId, now }) {
+    const accountHash = accountDeletionRegisterHash(userId);
+    const [deleted] = await prisma.$transaction([
+      prisma.user.deleteMany({ where: { id: userId } }),
+      prisma.accountDeletionRegister.upsert({
+        where: { accountHash },
+        create: { accountHash, deletedAt: now },
+        update: {},
+      }),
+    ]);
     return { accountDeleted: deleted.count };
   },
 };

@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 import { type PrismaClient, type PrismaTransactionClient } from './client';
 
 /**
@@ -118,3 +120,15 @@ export const DELETED_ATTACHMENT_TEXT: {
   imageDescription: null,
   textPageStarts: [],
 };
+
+/**
+ * What the register of deleted accounts stores instead of an account's id
+ * (issue #150 stage 3, ADR-132): the hex SHA-256 of a fixed prefix and the
+ * id. The register outlives the account and travels with every backup, so it
+ * names nobody by itself; matching it against the ids of a restored database
+ * is all it is for. The migration that filled the register computes the same
+ * value in SQL (`20270101010000_account_deletion_register`).
+ */
+export function accountDeletionRegisterHash(userId: string): string {
+  return createHash('sha256').update(`exocortex-account-deletion:${userId}`, 'utf8').digest('hex');
+}

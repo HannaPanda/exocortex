@@ -6316,6 +6316,24 @@ model AccountDeletion {
   @@map("account_deletion")
 }
 
+/// The register of deleted accounts that survives a restore (issue #150
+/// stage 3, ADR-132): one row per finished account deletion, holding a
+/// SHA-256 of the account's id (`accountDeletionRegisterHash`) and when it was
+/// deleted, never the id itself, a name or an address.
+///
+/// Written by the job's last step in the same transaction that deletes the
+/// `user` row, never pruned by a retention setting, and copied into every
+/// off-site snapshot as `deletion-register.tsv.gpg`. After restoring an older
+/// database, `pnpm account-deletions:reapply` reads the newest copy, writes
+/// the rows back and deletes every account whose hash it names again.
+model AccountDeletionRegister {
+  /// Hex SHA-256 of `exocortex-account-deletion:` and the account id.
+  accountHash String   @id
+  deletedAt   DateTime
+
+  @@map("account_deletion_register")
+}
+
 /// See `AccountDeletion.origin` (issue #150).
 enum AccountDeletionOrigin {
   SELF

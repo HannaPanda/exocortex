@@ -213,6 +213,44 @@ backup_decrypt() {
     --passphrase-file "$BACKUP_PASSPHRASE_FILE" --output "$2" "$1"
 }
 
+# --- The register of deleted accounts (issue #150 stage 3, ADR-132) ---------
+# A restored older database brings back every account deleted since. So each
+# snapshot carries the register of deleted accounts as a file of its own,
+# deletion-register.tsv.gpg, and the newest one is at hand whichever database
+# is restored: one line per account, the SHA-256 of its id TAB when it went,
+# never an id, a name or an address. `pnpm account-deletions:reapply <file>`
+# deletes them again after a restore (deploy/README.md, "Restoring").
+#
+# The plain copy beside the snapshots, $BACKUP_LOCAL_ROOT/deletion-register.tsv,
+# is the union of every register this host has read, so a register that a
+# restore shortened is whole again in the next snapshot. A database without the
+# table (older than the register) adds nothing and fails nothing.
+# Usage: backup_deletion_register <postgres-container> <user> <database>
+# Writes the merged register to $BACKUP_LOCAL_ROOT/deletion-register.tsv and
+# prints how many entries it holds.
+backup_deletion_register() {
+  local container=$1 user=$2 db=$3 register="$BACKUP_LOCAL_ROOT/deletion-register.tsv" fetched
+  fetched="$(mktemp "$BACKUP_LOCAL_ROOT/register.XXXXXX")"
+  if [[ "$(docker exec "$container" psql -U "$user" -d "$db" -Atqc \
+    "select to_regclass('public.account_deletion_register') is not null")" == "t" ]]; then
+    docker exec "$container" psql -U "$user" -d "$db" -v ON_ERROR_STOP=1 -Atqc \
+      "copy (select \"accountHash\", to_char(\"deletedAt\", 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"')
+             from account_deletion_register) to stdout" > "$fetched" \
+      || { rm -f "$fetched"; backup_die "Löschregister nicht lesbar."; }
+  fi
+  [[ -e "$register" ]] && cat "$register" >> "$fetched"
+  # One line per hash, its earliest time; anything that is not an entry stops
+  # the run rather than travel on in every later snapshot.
+  if grep -qvE '^[0-9a-f]{64}'$'\t''[0-9T:.Z-]+$' "$fetched"; then
+    rm -f "$fetched"
+    backup_die "Löschregister enthält eine Zeile, die kein Eintrag ist."
+  fi
+  LC_ALL=C sort -t $'\t' -k1,1 -k2,2 "$fetched" | awk -F'\t' '!seen[$1]++' > "$register.new"
+  mv "$register.new" "$register"
+  rm -f "$fetched"
+  wc -l < "$register"
+}
+
 backup_begin() {
   BACKUP_NAME="$1"
   BACKUP_REMOTE_ROOT="$2"

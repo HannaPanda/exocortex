@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Encrypted snapshot of the eXocortex deployment, pushed to MEGA.
 #
-# A snapshot is a folder named after a UTC timestamp holding four files:
+# A snapshot is a folder named after a UTC timestamp holding five files:
 #
 #   database.dump.gpg   pg_dump -Fc of the whole database, including the
 #                       canonical Yjs state, the memory workspace and every
@@ -17,6 +17,10 @@
 #                       volume as `uploads.tar.gz.gpg`.
 #   config.tar.gz.gpg   .env, the systemd units, the nginx site, the agent
 #                       memory config. Without these a restore is handwork.
+#   deletion-register.tsv.gpg
+#                       the hashes of every deleted account and when it went
+#                       (issue #150 stage 3, ADR-132), so the accounts a
+#                       restored older dump brings back can be deleted again.
 #   MANIFEST.txt        sizes, checksums, versions, git commit. Plain text on
 #                       purpose: it must be readable without the passphrase.
 #
@@ -43,6 +47,12 @@ backup_begin exocortex "${BACKUP_REMOTE_ROOT:-/Backups/exocortex}"
 backup_log "Dumpe Datenbank $PG_DB."
 docker exec "$POSTGRES_CONTAINER" pg_dump -U "$PG_USER" -d "$PG_DB" -Fc \
   | backup_encrypt_to "$BACKUP_SNAPSHOT_DIR/database.dump.gpg"
+
+# After the dump, so the register names at least every deletion the dump has.
+backup_log "Sichere das Löschregister."
+register_entries="$(backup_deletion_register "$POSTGRES_CONTAINER" "$PG_USER" "$PG_DB")"
+backup_encrypt_to "$BACKUP_SNAPSHOT_DIR/deletion-register.tsv.gpg" \
+  < "$BACKUP_LOCAL_ROOT/deletion-register.tsv"
 
 backup_log "Sichere den Objektspeicher inkrementell."
 # BACKUP_OBJECTS_ENV_FILE points the run at another bucket, for testing the
@@ -232,6 +242,7 @@ objects:    $object_count Objekte, $object_bytes Bytes, $live_attachments Anhän
 increment:  $new_count neu oder geändert, $new_bytes Bytes; $increment_note
 increments: $increments
 config:     ${existing_config[*]}
+register:   $register_entries gelöschte Konten
 EOF
 
 backup_publish
