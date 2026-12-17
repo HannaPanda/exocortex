@@ -23,10 +23,22 @@ export const adminUserSchema = z.object({
   disabledAt: isoDateTimeSchema.nullable(),
   /**
    * Whether anything in the deployment still points at this account as its
-   * author. False is what makes outright deletion possible; true means disabling
-   * is the only option, and the UI offers only that.
+   * author. Since issue #150 stage 2 it no longer decides whether the account
+   * can be deleted: authored content in a shared workspace stays under the
+   * "Gelöschtes Konto" placeholder (ADR-131). The deletion dialog says so.
    */
   hasAuthoredContent: z.boolean(),
+  /**
+   * A deletion waiting, running, blocked or failed for this account (issue
+   * #150, ADR-131): when it is due and in which state. `null` when none is open.
+   */
+  pendingDeletion: z
+    .object({
+      id: idSchema,
+      status: z.enum(['scheduled', 'running', 'blocked', 'failed']),
+      scheduledFor: isoDateTimeSchema,
+    })
+    .nullable(),
 });
 export type AdminUser = z.infer<typeof adminUserSchema>;
 

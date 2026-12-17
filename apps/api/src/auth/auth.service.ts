@@ -150,6 +150,31 @@ export class AuthService {
   }
 
   /**
+   * Whether `password` is the signed-in person's password, asked of Better
+   * Auth with the request's own cookie (issue #150, ADR-131). It reads the
+   * session from the database rather than the cookie cache, so a session that
+   * was just ended does not pass. Any refusal, a wrong password or no
+   * password at all, answers `false`.
+   */
+  async verifyPassword(
+    headers: Record<string, string | string[] | undefined>,
+    password: string,
+  ): Promise<boolean> {
+    try {
+      const result = await this.auth.api.verifyPassword({
+        body: { password },
+        headers: toWebHeaders(headers),
+      });
+      return result.status;
+    } catch (error) {
+      this.logger.info('Password confirmation refused', {
+        reason: error instanceof Error ? error.message : String(error),
+      });
+      return false;
+    }
+  }
+
+  /**
    * Converts a Fastify request into a Web `Request` and lets Better Auth handle
    * it. Fastify has already parsed the body, so it is re-serialized here in the
    * shape the incoming `Content-Type` promised.

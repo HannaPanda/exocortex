@@ -11,7 +11,8 @@ import { type RealtimeService } from '../realtime/realtime.service';
 import { AdminService } from './admin.service';
 
 /**
- * Switching accounts off, and deleting the ones that can be deleted (issue #3).
+ * Switching accounts off (issue #3). Deleting one is its own process since
+ * issue #150 stage 2, tested in `account-deletion.service.integration.test.ts`.
  *
  * The interesting property is not that a flag flips. It is that disabling takes
  * away every credential in the same transaction, because that is what makes the
@@ -204,28 +205,8 @@ describe('disabling an account', () => {
   });
 });
 
-describe('deleting an account', () => {
-  it('deletes one that authored nothing', async () => {
-    const throwaway = await prisma.user.create({
-      data: {
-        email: `adm-throwaway-${Date.now().toString(36)}@exocortex.test`,
-        name: 'Throwaway',
-      },
-    });
-
-    await service.deleteUser({ userId: throwaway.id, actorId });
-
-    expect(await prisma.user.count({ where: { id: throwaway.id } })).toBe(0);
-  });
-
-  it('refuses one that authored a page, and says so', async () => {
-    await expect(service.deleteUser({ userId: authorId, actorId })).rejects.toMatchObject({
-      code: 'user_has_content',
-    });
-    expect(await prisma.user.count({ where: { id: authorId } })).toBe(1);
-  });
-
-  it('reports authored content in the list, which is what hides the button', async () => {
+describe('authored content', () => {
+  it('reports authored content in the list, which the deletion dialog explains', async () => {
     const { users } = await service.listUsers(adminUserListQuerySchema.parse({}));
     const author = users.find((user) => user.id === authorId);
     const victim = users.find((user) => user.id === victimId);

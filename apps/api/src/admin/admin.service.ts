@@ -7,6 +7,7 @@ import {
   type AdminUserListQuery,
   type AdminUserListResponse,
   type AdminUserSort,
+  DELETED_ACCOUNT_USER_ID,
   type SettingsResponse,
   type SortOrder,
   type UpdateSettingsRequest,
@@ -24,6 +25,8 @@ import { LOGGER } from '../common/logger.provider';
 import { PRISMA } from '../platform/platform-tokens';
 import { SettingsService } from '../platform/settings.service';
 import { RealtimeService } from '../realtime/realtime.service';
+
+import { OPEN_DELETION_STATUSES } from './account-deletion.service';
 
 const USER_ROLE_TO_CONTRACT: Record<UserRolePrisma, UserRole> = { USER: 'user', ADMIN: 'admin' };
 const USER_ROLE_TO_PRISMA: Record<UserRole, UserRolePrisma> = { user: 'USER', admin: 'ADMIN' };
@@ -48,7 +51,30 @@ interface UserWithCounts {
   sessions: { createdAt: Date }[];
 }
 
-function toAdminUser(user: UserWithCounts): AdminUser {
+const OPEN_STATUS_TO_CONTRACT = {
+  SCHEDULED: 'scheduled',
+  RUNNING: 'running',
+  BLOCKED: 'blocked',
+  FAILED: 'failed',
+} as const;
+
+interface OpenDeletion {
+  id: string;
+  status: keyof typeof OPEN_STATUS_TO_CONTRACT;
+  scheduledFor: Date;
+}
+type OpenDeletions = Map<string, OpenDeletion>;
+
+function pendingDeletionOf(open: OpenDeletion | undefined): AdminUser['pendingDeletion'] {
+  if (open === undefined) return null;
+  return {
+    id: open.id,
+    status: OPEN_STATUS_TO_CONTRACT[open.status],
+    scheduledFor: open.scheduledFor.toISOString(),
+  };
+}
+
+function toAdminUser(user: UserWithCounts, openDeletions: OpenDeletions = new Map()): AdminUser {
   return {
     id: user.id,
     email: user.email,
@@ -60,16 +86,15 @@ function toAdminUser(user: UserWithCounts): AdminUser {
     lastSessionAt: user.sessions[0]?.createdAt.toISOString() ?? null,
     disabledAt: user.disabledAt?.toISOString() ?? null,
     hasAuthoredContent: hasAuthoredContent(user._count),
+    pendingDeletion: pendingDeletionOf(openDeletions.get(user.id)),
   };
 }
 
 /**
- * Whether anything still names this account as its author.
- *
- * The four relations counted here are exactly the ones whose foreign key to
- * `user` is required, so they are the ones that make a `DELETE` impossible at
- * the database level. Everything else about an account (sessions, tokens,
- * memberships, conversations) cascades away on its own.
+ * Whether anything still names this account as its author: the relations
+ * whose foreign key to `user` is required. Informational since issue #150
+ * stage 2, when deleting such an account reassigns them to the placeholder
+ * (ADR-131) instead of being refused.
  */
 function hasAuthoredContent(counts: UserWithCounts['_count']): boolean {
   return (
@@ -98,7 +123,9 @@ export function userListWhere(
   query: Pick<AdminUserListQuery, 'q' | 'role' | 'status' | 'activity'>,
   now: Date,
 ): Prisma.UserWhereInput {
-  const and: Prisma.UserWhereInput[] = [];
+  // The placeholder that deleted authors' content points at is not an account
+  // anybody administers (ADR-131).
+  const and: Prisma.UserWhereInput[] = [{ id: { not: DELETED_ACCOUNT_USER_ID } }];
   if (query.q !== undefined && query.q !== '') {
     and.push({
       OR: [
@@ -120,7 +147,7 @@ export function userListWhere(
       and.push({ sessions: { none: {} } });
     }
   }
-  return and.length === 0 ? {} : { AND: and };
+  return { AND: and };
 }
 
 function userListOrderBy(
@@ -168,7 +195,7 @@ export class AdminService {
       apiTokenCount,
       costRows,
     ] = await this.prisma.$transaction([
-      this.prisma.user.count(),
+      this.prisma.user.count({ where: { id: { not: DELETED_ACCOUNT_USER_ID } } }),
       this.prisma.user.count({ where: { role: 'ADMIN' } }),
       this.prisma.workspace.count({ where: { archivedAt: null } }),
       this.prisma.document.count({ where: { archivedAt: null } }),
@@ -237,9 +264,10 @@ export class AdminService {
         include: USER_WITH_COUNTS_INCLUDE,
       });
       const byId = new Map(rows.map((row) => [row.id, row]));
+      const open = await this.openDeletionsOf(pageIds);
       const users = pageIds.flatMap((id) => {
         const row = byId.get(id);
-        return row === undefined ? [] : [toAdminUser(row)];
+        return row === undefined ? [] : [toAdminUser(row, open)];
       });
       return { users, total };
     }
@@ -251,7 +279,27 @@ export class AdminService {
       take: query.limit,
       include: USER_WITH_COUNTS_INCLUDE,
     });
-    return { users: users.map(toAdminUser), total };
+    const open = await this.openDeletionsOf(users.map((user) => user.id));
+    return { users: users.map((user) => toAdminUser(user, open)), total };
+  }
+
+  /** The open account deletion of each account on the page (issue #150, ADR-131). */
+  private async openDeletionsOf(userIds: string[]): Promise<OpenDeletions> {
+    const rows = await this.prisma.accountDeletion.findMany({
+      where: { userId: { in: userIds }, status: { in: OPEN_DELETION_STATUSES } },
+      select: { id: true, userId: true, status: true, scheduledFor: true },
+    });
+    const open: OpenDeletions = new Map();
+    for (const row of rows) {
+      if (row.status in OPEN_STATUS_TO_CONTRACT) {
+        open.set(row.userId, {
+          id: row.id,
+          status: row.status as keyof typeof OPEN_STATUS_TO_CONTRACT,
+          scheduledFor: row.scheduledFor,
+        });
+      }
+    }
+    return open;
   }
 
   private async userIdsByLastSession(
@@ -343,6 +391,21 @@ export class AdminService {
     });
     if (target === null) throw AppError.notFound('User');
 
+    // Switching an account back on that is waiting to be deleted would leave a
+    // working account with a deletion due: the deletion is taken back with
+    // its own action, which restores the account (ADR-131).
+    if (!input.disabled) {
+      const open = await this.prisma.accountDeletion.count({
+        where: { userId: input.userId, status: { in: OPEN_DELETION_STATUSES } },
+      });
+      if (open > 0) {
+        throw new AppError(
+          'account_deletion_pending',
+          'This account is waiting to be deleted; cancel the deletion instead',
+        );
+      }
+    }
+
     if (input.disabled && target.role === 'ADMIN') {
       const activeAdmins = await this.prisma.user.count({
         where: { role: 'ADMIN', disabledAt: null },
@@ -399,50 +462,6 @@ export class AdminService {
       actorId: input.actorId,
       userId: input.userId,
     });
-    return toAdminUser(updated);
-  }
-
-  /**
-   * Deletes an account outright.
-   *
-   * Only for an account that authored nothing. `Document.createdById` is a
-   * required reference, so the database would refuse anyway; catching it here
-   * turns a 500 into `user_has_content` and a sentence that says what to do
-   * instead. What this is for is the invitation that went to the wrong address
-   * and the account nobody ever used -- everything with a history gets disabled.
-   */
-  async deleteUser(input: { userId: string; actorId: string }): Promise<void> {
-    if (input.userId === input.actorId) {
-      throw AppError.validation('You cannot delete your own account');
-    }
-
-    const target = await this.prisma.user.findUnique({
-      where: { id: input.userId },
-      include: USER_WITH_COUNTS_INCLUDE,
-    });
-    if (target === null) throw AppError.notFound('User');
-
-    if (target.role === 'ADMIN') {
-      const adminCount = await this.prisma.user.count({ where: { role: 'ADMIN' } });
-      if (adminCount <= 1) {
-        throw AppError.conflict('The last global admin cannot be deleted');
-      }
-    }
-
-    if (hasAuthoredContent(target._count)) {
-      throw new AppError(
-        'user_has_content',
-        'This account authored pages, comments or uploads; disable it instead of deleting it',
-      );
-    }
-
-    await this.prisma.user.delete({ where: { id: input.userId } });
-    await this.realtime.revoke({
-      userId: input.userId,
-      workspaceId: null,
-      reason: 'account_deleted',
-      correlationId: 'admin-user-deleted',
-    });
-    this.logger.info('User deleted', { actorId: input.actorId, userId: input.userId });
+    return toAdminUser(updated, await this.openDeletionsOf([input.userId]));
   }
 }

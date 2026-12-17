@@ -6271,3 +6271,63 @@ enum AccountExportStatus {
   FAILED
   EXPIRED
 }
+
+/// One account deletion (issue #150 stage 2, ADR-131): asked for by the person
+/// or an admin, carried out by the `account-deletion` job once
+/// `scheduledFor` has passed.
+///
+/// No foreign key to `user`, on purpose: the row outlives the account as the
+/// minimal record that it was deleted, when, at whose request and how far the
+/// job got. It holds ids, dates, step names and counts, never an address or a
+/// name. At most one open row per account is enforced by a hand-written
+/// partial unique index (`account_deletion_open_user_key`).
+model AccountDeletion {
+  id                 String                @id @default(cuid(2))
+  /// The account being deleted. After the job it names a row that is gone.
+  userId             String
+  origin             AccountDeletionOrigin
+  /// Who asked: the account itself for `SELF`, the admin for `ADMIN`.
+  requestedById      String?
+  status             AccountDeletionStatus @default(SCHEDULED)
+  requestedAt        DateTime              @default(now())
+  /// The end of the grace period, or the moment of an immediate request.
+  scheduledFor       DateTime
+  startedAt          DateTime?
+  finishedAt         DateTime?
+  cancelledAt        DateTime?
+  cancelledById      String?
+  /// The account's `disabledAt` before the request locked it, put back on cancel.
+  previousDisabledAt DateTime?
+  /// Steps the job finished (`ACCOUNT_DELETION_STEPS`), so a restart resumes.
+  completedSteps     String[]              @default([])
+  attempts           Int                   @default(0)
+  /// While set and in the future, one worker holds the row.
+  leaseUntil         DateTime?
+  /// Why it is blocked or failed, as a stable code.
+  errorCode          String?
+  /// For a sole-owner block: `{ workspaces: [{ id, name }] }`.
+  errorDetail        Json?
+  /// What the job removed or reassigned, by kind.
+  counts             Json?
+  correlationId      String
+
+  @@index([status, scheduledFor])
+  @@index([userId])
+  @@map("account_deletion")
+}
+
+/// See `AccountDeletion.origin` (issue #150).
+enum AccountDeletionOrigin {
+  SELF
+  ADMIN
+}
+
+/// See `AccountDeletion.status` (issue #150).
+enum AccountDeletionStatus {
+  SCHEDULED
+  RUNNING
+  BLOCKED
+  FAILED
+  DONE
+  CANCELLED
+}

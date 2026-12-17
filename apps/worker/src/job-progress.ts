@@ -75,6 +75,9 @@ export interface JobProgressEvent {
     // Nor does a personal data export: its status is on its row, which the
     // settings dialog reads while it runs, and it has no workspace (issue #150).
     | typeof QUEUE_NAMES.accountExport
+    // Nor does an account deletion: its progress is on its row, and the
+    // person it is about can no longer sign in to watch (issue #150).
+    | typeof QUEUE_NAMES.accountDeletion
   >;
   workspaceId: string;
   correlationId: string;

@@ -165,22 +165,9 @@ export type RevokeInvitationResponse = z.infer<typeof revokeInvitationResponseSc
  * Disabling and re-enabling an account.
  *
  * The counterpart to inviting: a deployment that can let people in has to be
- * able to let them back out. Disabling rather than deleting, because documents
- * point at their author -- see `AdminUser.disabledAt` and the DELETE route for
- * the case where deletion really is what is wanted.
+ * able to let them back out. Disabling is reversible and touches nothing the
+ * person wrote; deleting is its own process with a grace period (issue #150,
+ * ADR-131, `POST /api/admin/users/:userId/deletion`).
  */
 export const updateUserStatusRequestSchema = z.object({ disabled: z.boolean() });
 export type UpdateUserStatusRequest = z.infer<typeof updateUserStatusRequestSchema>;
-
-/**
- * Deleting an account outright.
- *
- * Only possible for an account that authored nothing: `Document.createdById` is
- * a required reference, so the database itself refuses to let an author vanish
- * from under their pages. That refusal is a feature, not an obstacle to route
- * around -- an account with a history gets disabled instead, and the API says so
- * with `user_has_content`. What this route is for is the invitation that went to
- * the wrong address, or the account nobody ever used.
- */
-export const deleteUserResponseSchema = z.object({ deleted: z.literal(true) });
-export type DeleteUserResponse = z.infer<typeof deleteUserResponseSchema>;

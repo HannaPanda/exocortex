@@ -1,5 +1,9 @@
 import { AI_RUN_PICKUP_GRACE_MS, deriveAiRunTimeouts } from '@exocortex/contracts';
-import { findUnreferencedPropertyFiles, type Prisma } from '@exocortex/database';
+import {
+  DELETED_ATTACHMENT_TEXT,
+  findUnreferencedPropertyFiles,
+  type Prisma,
+} from '@exocortex/database';
 
 import {
   DAY_MS,
@@ -61,7 +65,10 @@ export const collectOrphanedCovers: MaintenanceTask = async (context) => {
     // Same order as the attachment delete route: mark the row first, then
     // the object. A failed object delete leaves a row already marked
     // deleted, which is the harmless direction.
-    await prisma.attachment.update({ where: { id: orphan.id }, data: { deletedAt: new Date() } });
+    await prisma.attachment.update({
+      where: { id: orphan.id },
+      data: { deletedAt: new Date(), ...DELETED_ATTACHMENT_TEXT },
+    });
     // The downscaled copy goes with it; it is derived from a file that is
     // about to stop existing.
     const keys = [orphan.storageKey, orphan.previewKey].filter(
@@ -109,7 +116,10 @@ async function collectUnsentChatAttachments(context: MaintenanceContext): Promis
 
   let removed = 0;
   for (const file of unsent) {
-    await prisma.attachment.update({ where: { id: file.id }, data: { deletedAt: new Date() } });
+    await prisma.attachment.update({
+      where: { id: file.id },
+      data: { deletedAt: new Date(), ...DELETED_ATTACHMENT_TEXT },
+    });
     let failed = false;
     for (const key of [file.storageKey, file.previewKey]) {
       if (key === null) continue;
@@ -144,7 +154,10 @@ async function collectUnreferencedPropertyFiles(context: MaintenanceContext): Pr
 
   let removed = 0;
   for (const file of unnamed) {
-    await prisma.attachment.update({ where: { id: file.id }, data: { deletedAt: new Date() } });
+    await prisma.attachment.update({
+      where: { id: file.id },
+      data: { deletedAt: new Date(), ...DELETED_ATTACHMENT_TEXT },
+    });
     let failed = false;
     for (const key of [file.storageKey, file.previewKey]) {
       if (key === null) continue;

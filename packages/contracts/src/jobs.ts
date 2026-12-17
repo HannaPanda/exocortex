@@ -40,6 +40,7 @@ export const QUEUE_NAMES = {
   notionImport: 'notion-import',
   decisionShadow: 'decision-shadow',
   accountExport: 'account-export',
+  accountDeletion: 'account-deletion',
 } as const;
 
 export const queueNameSchema = z.enum([
@@ -69,6 +70,7 @@ export const queueNameSchema = z.enum([
   QUEUE_NAMES.notionImport,
   QUEUE_NAMES.decisionShadow,
   QUEUE_NAMES.accountExport,
+  QUEUE_NAMES.accountDeletion,
 ]);
 export type QueueName = z.infer<typeof queueNameSchema>;
 
@@ -418,6 +420,12 @@ export const maintenanceJobSchema = jobBase.extend({
      * The row stays as a receipt without its file until it is a month old.
      */
     'prune-account-exports',
+    /**
+     * Queues every account deletion whose grace period is over, and every one
+     * whose worker stopped or that failed and may be tried again (issue #150,
+     * ADR-131). The job itself claims the row, so queueing twice is harmless.
+     */
+    'run-account-deletions',
   ]),
   /** Optional scope; `null` means all workspaces. */
   workspaceId: idSchema.nullable().default(null),
@@ -972,6 +980,16 @@ export const accountExportJobSchema = jobBase.extend({
 });
 export type AccountExportJob = z.infer<typeof accountExportJobSchema>;
 
+/**
+ * One account deletion (issue #150, ADR-131). Names the row and nothing else:
+ * the account, the steps already done and whether it is due are read from the
+ * row when the job runs, so a job queued twice runs once.
+ */
+export const accountDeletionJobSchema = jobBase.extend({
+  deletionId: idSchema,
+});
+export type AccountDeletionJob = z.infer<typeof accountDeletionJobSchema>;
+
 export const JOB_SCHEMAS = {
   [QUEUE_NAMES.documentMaterialization]: materializeDocumentJobSchema,
   [QUEUE_NAMES.searchIndexing]: indexDocumentJobSchema,
@@ -999,6 +1017,7 @@ export const JOB_SCHEMAS = {
   [QUEUE_NAMES.notionImport]: notionImportJobSchema,
   [QUEUE_NAMES.decisionShadow]: decisionShadowJobSchema,
   [QUEUE_NAMES.accountExport]: accountExportJobSchema,
+  [QUEUE_NAMES.accountDeletion]: accountDeletionJobSchema,
 } as const;
 
 export type JobPayloadMap = {
@@ -1028,4 +1047,5 @@ export type JobPayloadMap = {
   [QUEUE_NAMES.notionImport]: NotionImportJob;
   [QUEUE_NAMES.decisionShadow]: DecisionShadowJob;
   [QUEUE_NAMES.accountExport]: AccountExportJob;
+  [QUEUE_NAMES.accountDeletion]: AccountDeletionJob;
 };

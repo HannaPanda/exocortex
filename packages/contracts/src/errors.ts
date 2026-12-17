@@ -212,7 +212,6 @@ export const API_ERROR_CODES = [
   'invitation_already_used',
   'invitation_email_taken',
   'user_disabled',
-  'user_has_content',
   'project_file_not_found',
   'project_file_exists',
   'project_not_a_text_file',
@@ -437,6 +436,30 @@ export const API_ERROR_CODES = [
    * data, which is more than it may reach.
    */
   'account_export_confined',
+  /**
+   * An account deletion (issue #150, ADR-131) was asked for with a bearer
+   * token or by a run. Only the person at the browser deletes their own
+   * account, and no run of the built-in AI deletes any.
+   */
+  'account_deletion_browser_only',
+  /** The password confirming an own account deletion was wrong. */
+  'account_deletion_password_invalid',
+  /**
+   * An account without a password confirms its deletion with a fresh
+   * sign-in, and this session is older than that allows.
+   */
+  'account_deletion_reauth_required',
+  /** The deployment's last active admin cannot be deleted. */
+  'account_deletion_last_admin',
+  /**
+   * The account is the only OWNER of a workspace other people are members
+   * of. `details.workspaces` names them; ownership has to move first.
+   */
+  'account_deletion_sole_owner',
+  /** A deletion is already waiting for this account; cancel it rather than re-enable the account. */
+  'account_deletion_pending',
+  /** The deletion already started removing data, or is finished: it cannot be taken back. */
+  'account_deletion_not_cancellable',
 ] as const;
 
 export const apiErrorCodeSchema = z.enum(API_ERROR_CODES);
@@ -594,7 +617,6 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   user_disabled: 403,
   // The account authored pages, comments or uploads, so it cannot be deleted
   // without taking that history with it. Disabling is the way out.
-  user_has_content: 409,
   // The project refusals (issue #43, ADR-027). Each one is its own code rather
   // than one `project_write_refused`, because an agent recovers from them
   // differently: a missing file is created, an occupied path is renamed, an
@@ -733,4 +755,11 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   account_export_not_ready: 409,
   account_export_expired: 410,
   account_export_confined: 403,
+  account_deletion_browser_only: 403,
+  account_deletion_password_invalid: 403,
+  account_deletion_reauth_required: 403,
+  account_deletion_last_admin: 409,
+  account_deletion_sole_owner: 409,
+  account_deletion_pending: 409,
+  account_deletion_not_cancellable: 409,
 };

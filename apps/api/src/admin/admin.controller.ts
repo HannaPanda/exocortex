@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Headers, Param, Patch, Query } from '@nestjs/common';
+import { Body, Controller, Get, Headers, Param, Patch, Query } from '@nestjs/common';
 import { ApiBody, ApiOkResponse, ApiQuery, ApiTags } from '@nestjs/swagger';
 
 import { type VerifiedSession } from '@exocortex/auth';
@@ -19,8 +19,6 @@ import {
   type DecisionShadowReportQuery,
   decisionShadowReportQuerySchema,
   decisionShadowReportSchema,
-  type DeleteUserResponse,
-  deleteUserResponseSchema,
   type OpsNoticeListQuery,
   opsNoticeListQuerySchema,
   type OpsNoticeListResponse,
@@ -232,15 +230,5 @@ export class AdminController {
       disabled: body.disabled,
       actorId: session.userId,
     });
-  }
-
-  @Delete('users/:userId')
-  @ApiOkResponse({ schema: openApiResponseSchema(deleteUserResponseSchema) })
-  async deleteUser(
-    @CurrentSession() session: VerifiedSession,
-    @Param('userId') userId: string,
-  ): Promise<DeleteUserResponse> {
-    await this.admin.deleteUser({ userId, actorId: session.userId });
-    return { deleted: true };
   }
 }

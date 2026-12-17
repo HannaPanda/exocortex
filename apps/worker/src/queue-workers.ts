@@ -15,13 +15,13 @@ import {
 import { type Logger } from '@exocortex/logger';
 import { createTypedWorker } from '@exocortex/queue';
 
+import { startAccountWorkers } from './account-workers';
 import {
   decisionProviderFactory,
   decisionRecorder,
   startDecisionShadowWorker,
 } from './decision-workers';
 import { createExternalToolLoader } from './external-mcp-tools';
-import { createAccountExportProcessor } from './processors/account-export';
 import { createAiRunProcessor } from './processors/ai-run';
 import { createAttachmentTextProcessor } from './processors/attachment-text';
 import { createAutomationProcessor } from './processors/automation';
@@ -448,10 +448,10 @@ function startMemoryWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logg
 }
 
 /**
- * Notion imports (issue #390, ADR-115) and personal data exports (issue #150,
- * ADR-128), each one at a time: both read or write through the API at a pace
- * that leaves the rate limit to everybody else, and an export holds its
- * archive in memory until it is stored.
+ * Notion imports (issue #390, ADR-115), one at a time: each reads its archive
+ * by ranges and writes through the API at a pace that leaves the rate limit
+ * to everybody else. The account's export and deletion (issue #150) are
+ * `account-workers.ts`.
  */
 function startImportExportWorkers(
   env: WorkerEnv,
@@ -472,13 +472,7 @@ function startImportExportWorkers(
         apiBaseUrl: env.API_URL,
       }),
     }),
-    createTypedWorker({
-      name: QUEUE_NAMES.accountExport,
-      redisUrl: env.REDIS_URL,
-      logger,
-      concurrency: 1,
-      handler: createAccountExportProcessor({ prisma, storage, apiClientFor }),
-    }),
+    ...startAccountWorkers(env, runtime, logger),
   ];
 }
 

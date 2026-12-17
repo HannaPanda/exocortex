@@ -27,7 +27,11 @@ import {
   type UploadAttachmentFromUrlRequest,
   type UploadAttachmentResponse,
 } from '@exocortex/contracts';
-import { attachmentTextJobOptions, type PrismaClient } from '@exocortex/database';
+import {
+  attachmentTextJobOptions,
+  DELETED_ATTACHMENT_TEXT,
+  type PrismaClient,
+} from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { QueueRegistry } from '@exocortex/queue';
 import {
@@ -591,7 +595,9 @@ export class AttachmentsService {
     await this.prisma.$transaction(async (tx) => {
       await tx.attachment.update({
         where: { id: input.attachmentId },
-        data: { deletedAt: new Date() },
+        // Its text goes with its bytes (issue #150): nothing reads a deleted
+        // file's text, and it would be the last copy of its content.
+        data: { deletedAt: new Date(), ...DELETED_ATTACHMENT_TEXT },
       });
       await this.outbox.writeAudit(tx, {
         workspaceId: context.attachment.workspaceId,

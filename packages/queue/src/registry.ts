@@ -130,6 +130,15 @@ export const QUEUE_JOB_OPTIONS: Partial<Record<QueueName, JobsOptions>> = {
     removeOnComplete: { age: 3_600, count: 100 },
     removeOnFail: { age: 86_400, count: 100 },
   },
+  // An account deletion (issue #150, ADR-131) records its progress and its
+  // failure on its row, and `run-account-deletions` queues it again; BullMQ's
+  // own retry would run a second copy beside the sweep's. The payload is an
+  // id, so nothing personal waits in Redis either way.
+  [QUEUE_NAMES.accountDeletion]: {
+    attempts: 1,
+    removeOnComplete: { age: 3_600, count: 100 },
+    removeOnFail: { age: 86_400, count: 100 },
+  },
   // A notification ages out of usefulness faster than anything else in this
   // list (issue #30, ADR-048): three quick attempts are worth it because a
   // push service does have bad minutes, but the fourth would arrive long
@@ -537,6 +546,9 @@ export class QueueRegistry {
     // Hourly: an export's archive is deleted within the hour it expires
     // (issue #150), and an export whose worker vanished is closed.
     await schedule('prune-account-exports', { every: 3_600_000 });
+    // Every ten minutes: a deletion whose grace period ended runs within ten
+    // minutes of it, and one whose worker stopped resumes as soon (issue #150).
+    await schedule('run-account-deletions', { every: 600_000 });
     // Every ten minutes while there are passages without a heading, and
     // nothing afterwards (issue #118). Same shape and same reason as the
     // sweep above: it enqueues ordinary re-indexing, which writes the anchor
@@ -682,6 +694,23 @@ export class QueueRegistry {
       },
     );
     this.logger.info('Calendar sync schedulers registered');
+  }
+
+  /**
+   * Deletes every key matching `pattern` on the registry's connection, by
+   * `SCAN` rather than `KEYS` so a large keyspace is never blocked. For keys
+   * outside BullMQ's namespace that name a person, which an account deletion
+   * removes (issue #150, ADR-131). Answers how many were deleted.
+   */
+  async deleteKeysMatching(pattern: string): Promise<number> {
+    let cursor = '0';
+    let deleted = 0;
+    do {
+      const [next, keys] = await this.connection.scan(cursor, 'MATCH', pattern, 'COUNT', 200);
+      cursor = next;
+      if (keys.length > 0) deleted += await this.connection.del(...keys);
+    } while (cursor !== '0');
+    return deleted;
   }
 
   async ping(): Promise<boolean> {
