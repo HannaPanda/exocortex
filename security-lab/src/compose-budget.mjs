@@ -19,6 +19,13 @@
  */
 export const ONE_SHOT_SERVICES = ['migrate', 'minio-init'];
 
+/**
+ * The static checks (profile `static`, stage 2). lab.sh runs them one after
+ * another and refuses while the lab is up, so the largest of them is their
+ * peak, and it never adds to the application's.
+ */
+export const STATIC_SERVICES = ['semgrep', 'trivy-db', 'trivy'];
+
 const UNIT = { k: 1 / 1024, m: 1, g: 1024 };
 
 /** `448m` → 448, `1g` → 1024 (MiB). */
@@ -62,8 +69,8 @@ export function readServiceLimits(source) {
 }
 
 /**
- * The two peaks: everything that runs at the same time as the application,
- * and the preparation phase before it.
+ * The three peaks: everything that runs at the same time as the application,
+ * the preparation phase before it, and the largest static check.
  */
 export function budgetOf(source) {
   const services = readServiceLimits(source);
@@ -72,11 +79,25 @@ export function budgetOf(source) {
     .filter((service) => service.memLimit !== null && service.swapLimit !== service.memLimit)
     .map((service) => service.name);
   const steady = services
-    .filter((service) => !ONE_SHOT_SERVICES.includes(service.name))
+    .filter(
+      (service) =>
+        !ONE_SHOT_SERVICES.includes(service.name) && !STATIC_SERVICES.includes(service.name),
+    )
     .reduce((sum, service) => sum + (service.memLimit ?? 0), 0);
   const infrastructure = ['postgres', 'redis', 'minio', 'gateway'];
   const preparation = services
     .filter((s) => ONE_SHOT_SERVICES.includes(s.name) || infrastructure.includes(s.name))
     .reduce((sum, service) => sum + (service.memLimit ?? 0), 0);
-  return { services, missing, swapping, peak: Math.max(steady, preparation), steady, preparation };
+  const staticChecks = services
+    .filter((service) => STATIC_SERVICES.includes(service.name))
+    .reduce((largest, service) => Math.max(largest, service.memLimit ?? 0), 0);
+  return {
+    services,
+    missing,
+    swapping,
+    peak: Math.max(steady, preparation, staticChecks),
+    steady,
+    preparation,
+    staticChecks,
+  };
 }

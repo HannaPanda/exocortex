@@ -1,9 +1,9 @@
 # The security lab
 
-An isolated copy of eXocortex with synthetic data, and the PR suite of
-negative security tests that runs against it (issue #181, ADR-133). Stage 1
-of 3: the lab and the fast regression suite. The static checks (stage 2) and
-the dynamic release suite (stage 3) will build on it.
+An isolated copy of eXocortex with synthetic data, the PR suite of negative
+security tests that runs against it, and the static checks beside it (issue
+#181, ADR-133). Stages 1 and 2 of 3: the lab, the fast regression suite,
+Semgrep and Trivy. The dynamic release suite (stage 3) will build on them.
 
 The lab is for testing eXocortex, not a deployment: it never reads the
 repository's `.env`, never touches a production container, volume or
@@ -16,6 +16,7 @@ pnpm security-lab:up      # generate .env.lab, start, migrate, seed
 pnpm security-lab:test    # re-seed, host checks, suite, report
 pnpm security-lab:down    # remove containers, networks, .env.lab, temp files
 pnpm security-lab:reset   # down, then up
+pnpm security-lab:static  # Semgrep and Trivy, no lab needed (see below)
 bash security-lab/scripts/lab.sh status   # what of the lab exists right now
 ```
 
@@ -33,8 +34,8 @@ reports land in `security-lab/reports/` (gitignored) and stay after `down`:
 | `host-checks.json`      | the host checks' results, counts and verdicts, no values |
 
 `bash scripts/build.sh --security-lab` (or `EXOCORTEX_SECURITY_LAB=1`) runs
-`up`, `test` and `down` as the last step of the build; the CI does that on
-every push. `scripts/deploy.sh` never does.
+`static --pr`, `up`, `test` and `down` as the last step of the build; the CI
+does that on every push. `scripts/deploy.sh` never does.
 
 Switches for `up`:
 
@@ -76,19 +77,22 @@ not as processes on the host. The decision is in ADR-133; the short version:
   (Ubuntu noble, the host's glibc, Node 24), which the styleguide gate
   already pulls; native modules built on the host load unchanged.
 
-| Service                    | Image                           | Limit   | What                                        |
-| -------------------------- | ------------------------------- | ------- | ------------------------------------------- |
-| `postgres`                 | `pgvector/pgvector:pg17`        | 448 MiB | the lab's database, tmpfs                   |
-| `redis`                    | `redis:8-alpine`                | 64 MiB  | queues and buses, tmpfs, password           |
-| `minio`, `minio-init`      | `pgsty/silo` (as in production) | 192 MiB | object storage, tmpfs, one bucket           |
-| `gateway`                  | `nginx:1.29-alpine`             | 32 MiB  | the one origin, owns the network namespace  |
-| `migrate`                  | Playwright image                | 512 MiB | `prisma migrate deploy`, the model registry |
-| `api`                      | Playwright image                | 576 MiB | `apps/api/dist`                             |
-| `collaboration`            | Playwright image                | 256 MiB | `apps/collaboration/dist`                   |
-| `worker`                   | Playwright image                | 448 MiB | `apps/worker/dist`, AI provider `mock`      |
-| `web`                      | Playwright image                | 384 MiB | `apps/web/.next`, `next start`              |
-| `runner` (profile `tools`) | Playwright image                | 512 MiB | the suite, started per run and removed      |
-| `door` (profile `door`)    | `nginx:1.29-alpine`             | 32 MiB  | optional, `127.0.0.1:39080` → gateway       |
+| Service                       | Image                           | Limit   | What                                                  |
+| ----------------------------- | ------------------------------- | ------- | ----------------------------------------------------- |
+| `postgres`                    | `pgvector/pgvector:pg17`        | 448 MiB | the lab's database, tmpfs                             |
+| `redis`                       | `redis:8-alpine`                | 64 MiB  | queues and buses, tmpfs, password                     |
+| `minio`, `minio-init`         | `pgsty/silo` (as in production) | 192 MiB | object storage, tmpfs, one bucket                     |
+| `gateway`                     | `nginx:1.29-alpine`             | 32 MiB  | the one origin, owns the network namespace            |
+| `migrate`                     | Playwright image                | 512 MiB | `prisma migrate deploy`, the model registry           |
+| `api`                         | Playwright image                | 576 MiB | `apps/api/dist`                                       |
+| `collaboration`               | Playwright image                | 256 MiB | `apps/collaboration/dist`                             |
+| `worker`                      | Playwright image                | 448 MiB | `apps/worker/dist`, AI provider `mock`                |
+| `web`                         | Playwright image                | 384 MiB | `apps/web/.next`, `next start`                        |
+| `runner` (profile `tools`)    | Playwright image                | 512 MiB | the suite, started per run and removed                |
+| `door` (profile `door`)       | `nginx:1.29-alpine`             | 32 MiB  | optional, `127.0.0.1:39080` → gateway                 |
+| `semgrep` (profile `static`)  | `semgrep/semgrep` (pinned)      | 2 GiB   | static checks, no network, one run at a time          |
+| `trivy-db` (profile `static`) | `aquasecurity/trivy` (pinned)   | 512 MiB | downloads the vulnerability database, `fetch` network |
+| `trivy` (profile `static`)    | `aquasecurity/trivy` (pinned)   | 2 GiB   | dependencies, configuration, images, no network       |
 
 Every container is unprivileged where the image allows it (`cap_drop: ALL`,
 `no-new-privileges`, read-only root, tmpfs for scratch), has a memory limit
@@ -158,6 +162,103 @@ and of every container's environment with the production `.env` by SHA-256
 digest (counts only; no value, digest or key of the production file is ever
 printed), and inspects every container: networks, published ports, mounts,
 the absence of `.env` inside, memory limits.
+
+## The static checks (stage 2)
+
+`pnpm security-lab:static` runs Semgrep and Trivy as containers of the
+compose profile `static`, one after another and never beside the lab (it
+refuses while the lab is up, and while `build.sh` or `deploy.sh` runs). It
+needs no `up`. The reports land in `security-lab/reports/static/`:
+
+| File                            | What                                                         |
+| ------------------------------- | ------------------------------------------------------------ |
+| `static.md`                     | for a person: the verdict, every red finding, the durations  |
+| `static.json`                   | machine-readable: the verdict, findings, counts, the DB date |
+| `semgrep.json`, `.sarif`        | Semgrep's own reports                                        |
+| `trivy-*.json`, `trivy-*.sarif` | Trivy's own reports, one per scan                            |
+| `run.json`                      | mode, pinned tools, database date, durations, images scanned |
+
+`summarize.mjs` carries the static verdict into `summary.md` and
+`report.json` of the next lab run.
+
+| Mode               | What runs                                                         | Where                         |
+| ------------------ | ----------------------------------------------------------------- | ----------------------------- |
+| `static --pr`      | Semgrep (project and public rules), Trivy dependencies and config | `build.sh --security-lab`, CI |
+| `static`           | the same, plus every image of the list that is on this machine    | by hand                       |
+| `static --release` | the same, and an image that is not on the machine is red          | before a release              |
+
+**Semgrep** (`semgrep/semgrep:1.189.0-nonroot`, pinned by digest, no network)
+reads `apps/`, `packages/`, `scripts/` and `security-lab/`, mounted read-only
+and in parts, tests and fixtures excluded, with two rule sets:
+
+- `semgrep/rules/exocortex.yml`: twelve rules for eXocortex's own invariants
+  (Prisma only in `packages/database`, `@exocortex/database` only in the
+  server processes, no interpolated raw SQL, every `Prisma.raw` fragment from
+  a closed list, no request address fetched past the address check, every
+  computed server-side fetch accounted for, no markup into the DOM without a
+  sanitizer, no credential in a log call, every `@Public()` route and every
+  route past the guards named, controllers only in the API, the Docker socket
+  only in `packages/sandbox`). `src/coverage.mjs` (`STATIC_COVERAGE`) says
+  which gate or test each one complements. Each rule has fixtures in
+  `semgrep/tests/` (`*.fixture`, so tsc and the linters leave the deliberately
+  wrong code alone); `semgrep --test` runs them before every scan, and a rule
+  that no longer fires as annotated is red.
+- `semgrep/public/`: the security rules for JavaScript and TypeScript from
+  `opengrep-rules` at a pinned commit (`public/PIN`), the rule set the
+  registry's `p/typescript`, `p/nodejs` and `p/owasp-top-ten` draw on. Never
+  fetched while a scan runs. `bash security-lab/semgrep/update-public-rules.sh`
+  shows the diff to a newer commit and writes it only with `--write`.
+  Semgrep's own registry rules cannot be used here: their licence forbids
+  redistribution, and this repository is public.
+
+ERROR and WARNING are red, INFO is counted. A finding that is not a defect
+goes into `semgrep/baseline.json`: rule, file, optionally the text of the
+line, the reason and the day it was reviewed. An entry without a reason is
+refused. An entry that matches nothing any more is reported as removable.
+
+**Trivy** (`ghcr.io/aquasecurity/trivy:0.77.0`, pinned by digest) scans
+without a network. Only `trivy-db` has one (the `fetch` network, nothing else
+on it): it downloads the vulnerability database into
+`~/.cache/exocortex-security-lab/trivy` before the scans, and the report
+names the database's date. If the download fails, a cached database is used
+and the report says how old it is. What it scans:
+
+- dependencies: `pnpm-lock.yaml` and `deploy/stealth-fetch/requirements.txt`.
+  Vulnerabilities in the pnpm lockfile are printed but decided by the
+  dependency advisory gate in `build.sh` (`scripts/check-dependency-audit.mjs`),
+  which knows production from development scope: one gate per question.
+  Trivy adds what that gate does not see, the Python requirements.
+- configuration: the Dockerfiles under `deploy/` with Trivy's built-in checks;
+  the compose files (`docker-compose.yml`, `docker-compose.test.yml`, the
+  Firefox harness's, `security-lab/compose.yml`) and the systemd units under
+  `deploy/systemd` with the custom checks in `trivy/checks/` (seven for
+  compose, six for units). Trivy cannot parse a unit file, so
+  `scripts/static-prepare.mjs` turns each one into JSON first
+  (`src/systemd-units.mjs`). Every custom check has to fire on its fixture in
+  `trivy/tests/`, or the run is red.
+- images (not with `--pr`): `exocortex-stealth-fetch:local`,
+  `exocortex-render:latest`, `pandoc/extra:latest` and the lab's Playwright
+  image, each saved to an archive and scanned from it, so the scanner never
+  holds the Docker socket. `SECURITY_LAB_IMAGES="a b"` scans others.
+
+HIGH and CRITICAL are decided, everything below is counted. A vulnerability
+with a fixed version, and every misconfiguration, is red unless
+`trivy/exceptions.json` names it; a vulnerability without a fix is red unless
+an exception names it or a class exception (`"class": "unfixed"`, optionally
+one package type) covers its target. Every exception says why, when it was
+added and when it expires, at most 90 days later, like
+`.dependency-audit.json`; an expired one is red again.
+
+Licences: Semgrep CE is LGPL-2.1, Trivy Apache-2.0, the vendored rules
+LGPL-2.1 with the Commons Clause (`semgrep/public/LICENSE`). All three are
+programs or data for programs that run in containers; none of them enters
+`apps/` or `packages/`, which is what rule 14 of `CLAUDE.md` is about.
+
+Memory: Semgrep and Trivy are limited to 2 GiB each, `trivy-db` to 512 MiB,
+and they run one at a time (`src/compose-budget.mjs` counts them as a peak
+of their own). Durations on the deployment host: Semgrep about two and a half
+minutes, Trivy's dependency and configuration scans a few seconds, the four
+images about a minute and a half.
 
 ## Adding a case
 

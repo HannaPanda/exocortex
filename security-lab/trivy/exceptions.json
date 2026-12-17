@@ -1,0 +1,21 @@
+{
+  "$comment": "Trivy findings of severity HIGH or CRITICAL that cannot be fixed now (issue #181, security-lab/src/static-policy.mjs). By id, or by class for every vulnerability without a fixed version in one target. Each says why, when it was added and when somebody has to look again, at most 90 days later; an expired one is red again. The reason names what blocks the fix, never how a finding could be reached here (CLAUDE.md, rule 17).",
+  "exceptions": [
+    {
+      "class": "unfixed",
+      "target": "image:exocortex-stealth-fetch:local",
+      "type": "debian",
+      "reason": "Packages of the Debian 12 base image for which Debian has published no fixed version. There is nothing to install yet; the next rebuild of the image takes a fix as soon as one exists, and the scan then names it as fixable.",
+      "added": "2026-12-17",
+      "expires": "2027-03-17"
+    },
+    {
+      "class": "unfixed",
+      "target": "image:mcr.microsoft.com/playwright:v1.63.0-noble",
+      "type": "ubuntu",
+      "reason": "Packages of the Ubuntu 24.04 base of the pinned Playwright image for which Ubuntu has published no fixed version. The image runs only the lab and the styleguide gate; a newer Playwright pin takes a fix once one exists.",
+      "added": "2026-12-17",
+      "expires": "2027-03-17"
+    }
+  ]
+}

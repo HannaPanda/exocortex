@@ -1,0 +1,15 @@
+# Fixture (issue #181): the container broker with a network and a capability
+# set. EXO-UNIT-004 must fire.
+[Unit]
+Description=fixture
+
+[Service]
+Type=simple
+User=exocortex-sandbox
+SupplementaryGroups=docker
+ExecStart=/usr/bin/node main.js
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_UNIX AF_INET

@@ -1,0 +1,11 @@
+# Fixture (issue #181): an application unit that lost its hardening and its
+# root account. EXO-UNIT-001, -002 and -005 must fire.
+[Unit]
+Description=fixture
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/node dist/main.js
+Restart=always
+ProtectSystem=full
+ReadWritePaths=/var/www/exocortex

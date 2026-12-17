@@ -57,3 +57,8 @@ e2e/fixtures/notion-export
 security-lab/reports
 security-lab/.lab
 security-lab/.env.lab
+
+# Public Semgrep rules copied verbatim from opengrep-rules at a pinned commit
+# (security-lab/semgrep/update-public-rules.sh compares them file by file, so a
+# reformat would look like an upstream change nobody made).
+security-lab/semgrep/public

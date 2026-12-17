@@ -116,3 +116,120 @@ export const COVERAGE = [
     ],
   },
 ];
+
+/**
+ * The static checks of stage 2, each with what it guards and the gate or test
+ * it complements, so the report can say why a rule exists and nobody adds a
+ * second gate for a question one already answers. `coverage.test.ts` holds
+ * this list and the rule files to each other: a project rule or custom check
+ * without an entry, or an entry without its rule, is red.
+ *
+ * @typedef {object} StaticCheck
+ * @property {string} id
+ * @property {'semgrep' | 'trivy'} tool
+ * @property {string} title
+ * @property {string[]} complements  repository-relative files
+ */
+
+/** @type {readonly StaticCheck[]} */
+export const STATIC_COVERAGE = [
+  {
+    id: 'exo-prisma-outside-database',
+    tool: 'semgrep',
+    title: 'The Prisma client and the Postgres driver stay in packages/database',
+    complements: ['scripts/check-dependency-boundaries.mjs'],
+  },
+  {
+    id: 'exo-database-outside-server',
+    tool: 'semgrep',
+    title: '@exocortex/database only in the API, collaboration, worker and auth',
+    complements: ['scripts/dependency-graph.mjs', 'scripts/check-dependency-boundaries.mjs'],
+  },
+  {
+    id: 'exo-raw-sql-unsafe-interpolated',
+    tool: 'semgrep',
+    title: 'No value built into $queryRawUnsafe or $executeRawUnsafe',
+    complements: [],
+  },
+  {
+    id: 'exo-prisma-raw-interpolated',
+    tool: 'semgrep',
+    title: 'Every Prisma.raw fragment comes from a closed list',
+    complements: ['packages/database/src/database-query.test.ts'],
+  },
+  {
+    id: 'exo-fetch-from-request',
+    tool: 'semgrep',
+    title: 'No address from a request fetched without the address check (ADR-033, ADR-086)',
+    complements: ['packages/ai/src/public-address.test.ts', 'packages/ai/src/mcp-client.test.ts'],
+  },
+  {
+    id: 'exo-server-fetch-dynamic-url',
+    tool: 'semgrep',
+    title: 'Every server-side fetch of a computed address is accounted for',
+    complements: ['packages/ai/src/mcp-client.test.ts'],
+  },
+  {
+    id: 'exo-html-sink-unsanitized',
+    tool: 'semgrep',
+    title: 'No markup into the DOM without a sanitizer',
+    complements: ['packages/editor/src/markdown/chat-render.test.ts'],
+  },
+  {
+    id: 'exo-secret-in-log',
+    tool: 'semgrep',
+    title: 'No credential in a log call',
+    complements: ['packages/logger/src/logger.test.ts'],
+  },
+  {
+    id: 'exo-public-route',
+    tool: 'semgrep',
+    title: 'Every route outside SessionGuard is named and reasoned',
+    complements: ['apps/api/src/auth/session.guard.integration.test.ts'],
+  },
+  {
+    id: 'exo-route-outside-guards',
+    tool: 'semgrep',
+    title: 'No route mounted on Fastify past the guards without its own check',
+    complements: [],
+  },
+  {
+    id: 'exo-controller-outside-api',
+    tool: 'semgrep',
+    title: 'HTTP controllers only in the API',
+    complements: [],
+  },
+  {
+    id: 'exo-docker-socket-outside-sandbox',
+    tool: 'semgrep',
+    title: 'The Docker socket only in the container broker (ADR-081)',
+    complements: ['packages/sandbox/src/broker.test.ts'],
+  },
+  ...[
+    ['EXO-COMPOSE-001', 'No privileged container'],
+    ['EXO-COMPOSE-002', 'No Docker or containerd socket in a compose service'],
+    ['EXO-COMPOSE-003', 'Ports only on the loopback address'],
+    ['EXO-COMPOSE-004', 'No namespace shared with the host'],
+    ['EXO-COMPOSE-005', 'No capability that amounts to root'],
+    ['EXO-COMPOSE-006', 'Seccomp, AppArmor and SELinux stay on'],
+    ['EXO-COMPOSE-007', 'No sensitive host directory mounted'],
+  ].map(([id, title]) => ({
+    id,
+    tool: /** @type {const} */ ('trivy'),
+    title,
+    complements: ['security-lab/src/compose-budget.test.ts'],
+  })),
+  ...[
+    ['EXO-UNIT-001', 'No long-running service as root'],
+    ['EXO-UNIT-002', 'The four application units keep their hardening (ADR-082)'],
+    ['EXO-UNIT-003', 'The docker group only for the container broker (ADR-081)'],
+    ['EXO-UNIT-004', 'The container broker keeps its confinement (ADR-081)'],
+    ['EXO-UNIT-005', 'Every service sets NoNewPrivileges'],
+    ['EXO-UNIT-006', 'Every root oneshot is visible'],
+  ].map(([id, title]) => ({
+    id,
+    tool: /** @type {const} */ ('trivy'),
+    title,
+    complements: ['scripts/deploy.sh'],
+  })),
+];

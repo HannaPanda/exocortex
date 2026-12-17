@@ -1,0 +1,11 @@
+# Fixture (issue #181): a unit other than the broker in the docker group.
+# EXO-UNIT-003 must fire.
+[Unit]
+Description=fixture
+
+[Service]
+Type=simple
+User=nobody
+SupplementaryGroups=docker
+NoNewPrivileges=true
+ExecStart=/bin/true

@@ -28,6 +28,9 @@ const readJson = (name) => {
 
 const host = readJson('host-checks.json');
 const suite = readJson('suite.json');
+// The static checks run before the lab comes up (lab.sh static) and leave
+// their verdict in static/; the report carries it when there is one.
+const staticChecks = readJson('static/static.json');
 
 const cases = [
   ...(host ?? []).map((result) => ({
@@ -68,9 +71,30 @@ const classes = COVERAGE.map((entry) => {
   return { ...entry, status, cases: own.length, passed, failed };
 });
 
+const staticSummary =
+  staticChecks === null
+    ? null
+    : {
+        generatedAt: staticChecks.generatedAt,
+        verdict: staticChecks.verdict,
+        mode: staticChecks.mode,
+        semgrep: {
+          findings: staticChecks.semgrep.findings,
+          red: staticChecks.semgrep.blocking.length,
+          accepted: staticChecks.semgrep.accepted,
+        },
+        trivy: {
+          decided: staticChecks.trivy.decided,
+          red: staticChecks.trivy.blocking.length + staticChecks.trivy.expired.length,
+          excepted: staticChecks.trivy.excepted,
+          deferred: staticChecks.trivy.deferred.length,
+        },
+        problems: staticChecks.problems.length,
+      };
+
 writeFileSync(
   join(dir, 'report.json'),
-  `${JSON.stringify({ generatedAt: new Date().toISOString(), totals, missing, classes, cases }, null, 2)}\n`,
+  `${JSON.stringify({ generatedAt: new Date().toISOString(), totals, missing, classes, cases, static: staticSummary }, null, 2)}\n`,
 );
 
 const mark = { passed: '✅', failed: '❌', skipped: '⏭️', flaky: '⚠️', 'not run': '⬜' };
@@ -82,6 +106,14 @@ const lines = [
 ];
 if (missing.length > 0) {
   lines.push(`**Incomplete:** no result from ${missing.join(' and ')}.`, '');
+}
+if (staticSummary !== null) {
+  lines.push(
+    '## Static checks',
+    '',
+    `${staticSummary.verdict === 'green' ? '✅' : '❌'} ${staticSummary.generatedAt}, mode \`${staticSummary.mode}\`: Semgrep ${staticSummary.semgrep.red} red of ${staticSummary.semgrep.findings} (${staticSummary.semgrep.accepted} in the baseline); Trivy ${staticSummary.trivy.red} red, ${staticSummary.trivy.excepted} excepted, ${staticSummary.trivy.deferred} left to the dependency advisory gate. Details: \`static/static.md\`.`,
+    '',
+  );
 }
 lines.push(
   '## By class',

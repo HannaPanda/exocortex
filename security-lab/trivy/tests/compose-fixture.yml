@@ -1,0 +1,28 @@
+# Fixture for the compose checks in ../checks (issue #181): every service
+# here breaks exactly the rule its name says, and `lab.sh static` refuses to
+# pass unless each check fires on it. Never started by anything.
+services:
+  privileged:
+    image: alpine:3.20
+    privileged: true
+  docker-socket:
+    image: alpine:3.20
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+  wildcard-port:
+    image: alpine:3.20
+    ports:
+      - '8080:80'
+  host-network:
+    image: alpine:3.20
+    network_mode: host
+  sys-admin:
+    image: alpine:3.20
+    cap_add: [SYS_ADMIN]
+  unconfined:
+    image: alpine:3.20
+    security_opt: ['seccomp:unconfined']
+  host-etc:
+    image: alpine:3.20
+    volumes:
+      - /etc:/host-etc:ro

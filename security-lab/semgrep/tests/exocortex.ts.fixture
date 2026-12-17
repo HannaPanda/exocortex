@@ -1,0 +1,164 @@
+// Fixtures for ../rules/exocortex.yml, checked by `semgrep --test` before
+// every static scan (security-lab/scripts/lab.sh static). Each `ruleid:` line
+// says the rule must fire on the next line, each `ok:` line that it must not.
+// Never compiled or run: the extension keeps it out of tsc, the linters and
+// the formatter, and the lab passes it to Semgrep as TypeScript.
+
+// --- exo-prisma-outside-database (the scan path decides, see below) -------
+// ruleid: exo-prisma-outside-database
+import { PrismaClient } from '@prisma/client';
+// ruleid: exo-prisma-outside-database
+import pg from 'pg';
+// ok: exo-prisma-outside-database
+import { createPrismaClient } from '@exocortex/database-helpers';
+
+// --- exo-database-outside-server -------------------------------------------
+// ruleid: exo-database-outside-server
+import { createPrismaClient as make } from '@exocortex/database';
+// ok: exo-database-outside-server
+import { z } from 'zod';
+
+// --- exo-raw-sql-unsafe-interpolated --------------------------------------
+async function rawSql(prisma: PrismaClient, name: string) {
+  // ruleid: exo-raw-sql-unsafe-interpolated
+  await prisma.$queryRawUnsafe(`SELECT * FROM document WHERE title = '${name}'`);
+  // ruleid: exo-raw-sql-unsafe-interpolated
+  await prisma.$executeRawUnsafe('DELETE FROM document WHERE id = ' + name);
+  const query = `SELECT * FROM workspace WHERE name = '${name}'`;
+  // ruleid: exo-raw-sql-unsafe-interpolated
+  await prisma.$queryRawUnsafe(query);
+  // ok: exo-raw-sql-unsafe-interpolated
+  await prisma.$queryRawUnsafe('SELECT * FROM document WHERE title = $1', name);
+  // ok: exo-raw-sql-unsafe-interpolated
+  await prisma.$queryRaw`SELECT * FROM document WHERE title = ${name}`;
+}
+
+// --- exo-prisma-raw-interpolated -------------------------------------------
+function rawFragment(column: string) {
+  // ruleid: exo-prisma-raw-interpolated
+  const a = Prisma.raw(`"${column}"`);
+  // ruleid: exo-prisma-raw-interpolated
+  const b = Prisma.raw(column);
+  // ok: exo-prisma-raw-interpolated
+  const c = Prisma.raw('"title"');
+  return [a, b, c];
+}
+
+// --- exo-fetch-from-request -------------------------------------------------
+class PreviewController {
+  async preview(@Body() body: { url: string }) {
+    // ruleid: exo-fetch-from-request, exo-server-fetch-dynamic-url
+    return fetch(body.url);
+  }
+
+  async previewQuery(@Query('url') url: string) {
+    // ruleid: exo-fetch-from-request, exo-server-fetch-dynamic-url
+    return fetch(url, { redirect: 'manual' });
+  }
+
+  async checked(@Query('url') url: string) {
+    const safe = await checkPublicAddress(url);
+    // ruleid: exo-server-fetch-dynamic-url
+    return fetch(safe);
+  }
+
+  async forward(@Body() body: { text: string }) {
+    // ruleid: exo-server-fetch-dynamic-url
+    return fetch(this.endpoint, { method: 'POST', body: JSON.stringify(body) });
+  }
+}
+
+function fastifyHandler(request: FastifyRequest) {
+  // ruleid: exo-fetch-from-request, exo-server-fetch-dynamic-url
+  return fetch(request.query.target);
+}
+
+// --- exo-server-fetch-dynamic-url (scan path: apps/api/src) -----------------
+async function outbound(this: { options: { baseUrl: string } }, url: string, baseUrl: string) {
+  // ruleid: exo-server-fetch-dynamic-url
+  await fetch(url);
+  // ok: exo-server-fetch-dynamic-url
+  await fetch(`${this.options.baseUrl}/chat/completions`, { method: 'POST' });
+  // ok: exo-server-fetch-dynamic-url
+  await fetch(`${baseUrl}/v1/scrape`);
+  // ok: exo-server-fetch-dynamic-url
+  await fetch('https://openrouter.ai/api/v1/models');
+}
+
+// --- exo-html-sink-unsanitized (DOM writes; JSX in exocortex-jsx.tsx.fixture)
+function domWrite(node: HTMLElement, html: string) {
+  // ruleid: exo-html-sink-unsanitized
+  node.innerHTML = html;
+  // ruleid: exo-html-sink-unsanitized
+  node.insertAdjacentHTML('beforeend', html);
+  // ok: exo-html-sink-unsanitized
+  node.innerHTML = '';
+  // ok: exo-html-sink-unsanitized
+  node.innerHTML = DOMPurify.sanitize(html);
+}
+
+// --- exo-secret-in-log ----------------------------------------------------------
+function logging(logger: Logger, account: { apiKey: string; id: string }, token: string) {
+  // ruleid: exo-secret-in-log
+  logger.info('Provider configured', { key: account.apiKey });
+  // ruleid: exo-secret-in-log
+  this.logger.warn(`Token ${token} refused`);
+  // ruleid: exo-secret-in-log
+  console.log('password', password);
+  // ok: exo-secret-in-log
+  logger.info('Provider configured', { accountId: account.id });
+  // ok: exo-secret-in-log
+  logger.warn('Tool calling is unavailable: SERVICE_TOKEN_SECRET is not configured');
+  // ok: exo-secret-in-log
+  logger.info('Run finished', { outputTokens: 12, tokenCount: 3 });
+  // ok: exo-secret-in-log
+  logger.warn('Failed to update API token lastUsedAt', { apiTokenId: apiToken.id });
+  // ok: exo-secret-in-log
+  logger.warn('Tool call failed', { detail: redactSecret(error.detail, secret) });
+  // ok: exo-secret-in-log
+  logger.error('No secret configured', { clientId: result.token.clientId });
+}
+
+// --- exo-public-route (scan path: apps/api/src) ---------------------------------
+class Routes {
+  @Public()
+  // ruleid: exo-public-route
+  async open() {
+    return 1;
+  }
+
+  // ok: exo-public-route
+  async closed() {
+    return 2;
+  }
+}
+
+// --- exo-route-outside-guards ---------------------------------------------------
+function mount(app: NestFastifyApplication, fastify: FastifyInstance) {
+  // ruleid: exo-route-outside-guards
+  SwaggerModule.setup('docs', app, document);
+  // ruleid: exo-route-outside-guards
+  fastify.get('/raw', async () => 'hello');
+  // ok: exo-route-outside-guards
+  fastify.addHook('onRequest', async () => undefined);
+  // ok: exo-route-outside-guards
+  url.searchParams.get('prompt');
+}
+
+// --- exo-controller-outside-api (scan path: apps/worker/src) -------------------
+// ruleid: exo-controller-outside-api
+@Controller('side-door')
+class SideDoor {}
+
+// --- exo-docker-socket-outside-sandbox -------------------------------------------
+function docker() {
+  // ruleid: exo-docker-socket-outside-sandbox
+  const socket = '/var/run/docker.sock';
+  // ruleid: exo-docker-socket-outside-sandbox
+  spawn('docker', ['run', 'alpine']);
+  // ruleid: exo-docker-socket-outside-sandbox
+  childProcess.execFileSync('docker', ['ps']);
+  // ok: exo-docker-socket-outside-sandbox
+  t('docker');
+  return socket;
+}

@@ -1,0 +1,9 @@
+# Fixture (issue #181): a oneshot that runs as root. EXO-UNIT-006 must fire.
+[Unit]
+Description=fixture
+
+[Service]
+Type=oneshot
+User=root
+NoNewPrivileges=true
+ExecStart=/bin/true

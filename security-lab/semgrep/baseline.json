@@ -1,0 +1,468 @@
+{
+  "$comment": "Semgrep findings a person reviewed and accepted (issue #181, security-lab/src/static-policy.mjs). One entry per rule and file, narrowed to a line by its text where the rest of the file must stay covered. The reason says why the finding is not a defect here, in terms of the code, never how anything could be attacked (CLAUDE.md, rule 17).",
+  "entries": [
+    {
+      "rule": "exo-secret-in-log",
+      "path": "apps/api/scripts/create-api-token.ts",
+      "reason": "An operator script on the host: it prints the new token once to the terminal of the person who asked for it, because it is stored only as a hash.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "unsafe-dynamic-method",
+      "path": "apps/api/src/ai/chat-command-runner.ts",
+      "reason": "A table of handlers in code, looked up by a value a zod schema or parser already restricted to the table's keys.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/attachments/download-tickets.controller.ts",
+      "line": "async redeem(@Param('token') token: string, @Res() reply: FastifyReply): Promise<void> {",
+      "reason": "Public on purpose: redeeming a one-time download ticket (ADR-088). The ticket is the credential; it is checked, claimed and its minting token re-validated before a byte is sent.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/attachments/large-uploads.controller.ts",
+      "line": "async partUrl(",
+      "reason": "Public on purpose: signing the next part of a large upload for the holder of the upload's secret (ADR-113); the secret, not a session, is the credential.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/attachments/upload-tickets.controller.ts",
+      "line": "async redeem(",
+      "reason": "Public on purpose: redeeming a one-time upload ticket (ADR-064). The ticket is the credential, and the minting token is re-checked with assertApiTokenUsable before the upload runs.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/auth/auth.controller.ts",
+      "line": "async handle(@Req() request: FastifyRequest, @Res() reply: FastifyReply): Promise<void> {",
+      "reason": "Public on purpose: the Better Auth handler, which is the sign-in itself and runs its own session, CSRF and rate checks.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-server-fetch-dynamic-url",
+      "path": "apps/api/src/documents/collaboration-bridge.service.ts",
+      "reason": "The address is COLLABORATION_INTERNAL_URL from the validated environment plus a path built from a document id; no request chooses the host.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "apps/api/src/documents/document-content.service.ts",
+      "reason": "An instruction in Markdown for an agent, returned as text in a JSON answer, never as HTML.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "detect-non-literal-regexp",
+      "path": "apps/api/src/evals/eval-assertions.ts",
+      "reason": "The pattern of an eval check (answer_matches), validated when the case is saved (packages/contracts/src/evals.ts). Reviewed in private (docs/security.md, \"Writing about a vulnerability in public\").",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "unsafe-dynamic-method",
+      "path": "apps/api/src/evals/eval-assertions.ts",
+      "reason": "A table of handlers in code, looked up by a value a zod schema or parser already restricted to the table's keys.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/health/health.controller.ts",
+      "line": "async ready(@Res({ passthrough: true }) reply: FastifyReply): Promise<ReadinessReport> {",
+      "reason": "Public on purpose: liveness and readiness for systemd, nginx and the monitoring; they answer status words and no workspace data.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/health/health.controller.ts",
+      "line": "live(): { status: 'ok' } {",
+      "reason": "Public on purpose: liveness and readiness for systemd, nginx and the monitoring; they answer status words and no workspace data.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/invitations/invitations.controller.ts",
+      "line": "async accept(",
+      "reason": "Public on purpose: previewing and accepting an invitation, where the invitation token is the credential and accepting needs the signed-in invitee it was sent to.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/invitations/invitations.controller.ts",
+      "line": "async preview(",
+      "reason": "Public on purpose: previewing and accepting an invitation, where the invitation token is the credential and accepting needs the signed-in invitee it was sent to.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-route-outside-guards",
+      "path": "apps/api/src/main.ts",
+      "line": "SwaggerModule.setup('docs', app, buildOpenApiDocument(app), {",
+      "reason": "The OpenAPI document is mounted on Fastify; the onRequest hook in http-app.ts applies the same session check to every /docs request.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/mcp/mcp.controller.ts",
+      "line": "async handleCompact(@Req() request: FastifyRequest, @Res() reply: FastifyReply): Promise<void> {",
+      "reason": "Public on purpose: MCP over HTTP authenticates with a bearer token in McpService (ADR-018), never with a cookie, so SessionGuard has to step aside; every request without a valid bearer is refused there.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/mcp/mcp.controller.ts",
+      "line": "async handleFull(@Req() request: FastifyRequest, @Res() reply: FastifyReply): Promise<void> {",
+      "reason": "Public on purpose: MCP over HTTP authenticates with a bearer token in McpService (ADR-018), never with a cookie, so SessionGuard has to step aside; every request without a valid bearer is refused there.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/mcp/mcp.controller.ts",
+      "line": "async handleMemory(@Req() request: FastifyRequest, @Res() reply: FastifyReply): Promise<void> {",
+      "reason": "Public on purpose: MCP over HTTP authenticates with a bearer token in McpService (ADR-018), never with a cookie, so SessionGuard has to step aside; every request without a valid bearer is refused there.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/mcp/mcp.controller.ts",
+      "line": "async handleResearch(@Req() request: FastifyRequest, @Res() reply: FastifyReply): Promise<void> {",
+      "reason": "Public on purpose: MCP over HTTP authenticates with a bearer token in McpService (ADR-018), never with a cookie, so SessionGuard has to step aside; every request without a valid bearer is refused there.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/mcp/mcp.controller.ts",
+      "line": "async openChangeFeed(@Req() request: FastifyRequest, @Res() reply: FastifyReply): Promise<void> {",
+      "reason": "Public on purpose: MCP over HTTP authenticates with a bearer token in McpService (ADR-018), never with a cookie, so SessionGuard has to step aside; every request without a valid bearer is refused there.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/mcp/mcp.controller.ts",
+      "line": "async openCompactStream(",
+      "reason": "Public on purpose: MCP over HTTP authenticates with a bearer token in McpService (ADR-018), never with a cookie, so SessionGuard has to step aside; every request without a valid bearer is refused there.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/mcp/mcp.controller.ts",
+      "line": "async openMemoryStream(",
+      "reason": "Public on purpose: MCP over HTTP authenticates with a bearer token in McpService (ADR-018), never with a cookie, so SessionGuard has to step aside; every request without a valid bearer is refused there.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/mcp/mcp.controller.ts",
+      "line": "async openResearchStream(",
+      "reason": "Public on purpose: MCP over HTTP authenticates with a bearer token in McpService (ADR-018), never with a cookie, so SessionGuard has to step aside; every request without a valid bearer is refused there.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/mcp/mcp.controller.ts",
+      "line": "async openStream(@Req() request: FastifyRequest, @Res() reply: FastifyReply): Promise<void> {",
+      "reason": "Public on purpose: MCP over HTTP authenticates with a bearer token in McpService (ADR-018), never with a cookie, so SessionGuard has to step aside; every request without a valid bearer is refused there.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/mcp/mcp.controller.ts",
+      "line": "endCompactSession(@Res() reply: FastifyReply): void {",
+      "reason": "Public on purpose: MCP over HTTP authenticates with a bearer token in McpService (ADR-018), never with a cookie, so SessionGuard has to step aside; every request without a valid bearer is refused there.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/mcp/mcp.controller.ts",
+      "line": "endMemorySession(@Res() reply: FastifyReply): void {",
+      "reason": "Public on purpose: MCP over HTTP authenticates with a bearer token in McpService (ADR-018), never with a cookie, so SessionGuard has to step aside; every request without a valid bearer is refused there.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/mcp/mcp.controller.ts",
+      "line": "endResearchSession(@Res() reply: FastifyReply): void {",
+      "reason": "Public on purpose: MCP over HTTP authenticates with a bearer token in McpService (ADR-018), never with a cookie, so SessionGuard has to step aside; every request without a valid bearer is refused there.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/mcp/mcp.controller.ts",
+      "line": "endSession(@Res() reply: FastifyReply): void {",
+      "reason": "Public on purpose: MCP over HTTP authenticates with a bearer token in McpService (ADR-018), never with a cookie, so SessionGuard has to step aside; every request without a valid bearer is refused there.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-server-fetch-dynamic-url",
+      "path": "apps/api/src/projects/project-bridge.service.ts",
+      "reason": "The address is COLLABORATION_INTERNAL_URL from the validated environment plus a path built from a project id; no request chooses the host.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/shares/public-shares.controller.ts",
+      "line": "async attachment(",
+      "reason": "Public on purpose: the read-only public link surface (ADR-044). The link token is the credential and every read resolves it again, archived pages and withdrawn links included.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/shares/public-shares.controller.ts",
+      "line": "async read(@Param('token') token: string): Promise<PublicShareResponse> {",
+      "reason": "Public on purpose: the read-only public link surface (ADR-044). The link token is the credential and every read resolves it again, archived pages and withdrawn links included.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/shares/public-shares.controller.ts",
+      "line": "async readPage(",
+      "reason": "Public on purpose: the read-only public link surface (ADR-044). The link token is the credential and every read resolves it again, archived pages and withdrawn links included.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "react-href-var",
+      "path": "apps/web/src/components/ai/chat-markdown.tsx",
+      "reason": "The href comes out of the chat Markdown importer, which drops javascript:, data: and vbscript: links (sanitizeLinkHref, packages/editor/src/markdown/chat-render.ts, tested there).",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "unsafe-dynamic-method",
+      "path": "apps/web/src/components/editor/slash-inline-actions.tsx",
+      "reason": "MARKS is a table in code, looked up by an InlineActionId from the slash menu's own catalogue.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "unsafe-dynamic-method",
+      "path": "apps/web/src/lib/emoji-catalog.ts",
+      "reason": "LOADERS is a table in code, looked up by a supported locale.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "detect-insecure-websocket",
+      "path": "apps/web/src/lib/env.ts",
+      "reason": "A validation message and check that accept ws:// for local development; the deployment's value is wss:// behind nginx.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "unsafe-dynamic-method",
+      "path": "apps/worker/src/processors/maintenance.ts",
+      "reason": "A table of handlers in code, looked up by a value a zod schema or parser already restricted to the table's keys.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "apps/worker/src/processors/overview/compose.ts",
+      "reason": "Placeholders in a prompt for the model (<zwei bis drei Sätze>), not markup.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "detect-redos",
+      "path": "apps/worker/src/processors/page-icon-suggestion.ts",
+      "reason": "Each repetition starts with a literal hyphen, so the pattern cannot backtrack catastrophically; the input is one short icon name.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "detect-non-literal-regexp",
+      "path": "apps/worker/src/processors/render/prepare.ts",
+      "reason": "The id was captured by ATTACHMENT_IMAGE as [A-Za-z0-9_-]+, so it carries no regular-expression syntax.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "apps/worker/src/processors/search-answer.ts",
+      "reason": "Delimiters in a prompt for the model, not markup.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "raw-html-join",
+      "path": "apps/worker/src/processors/search-answer.ts",
+      "reason": "Assembles a prompt for the model, not markup; the passages inside it are fenced as data.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "unsafe-dynamic-method",
+      "path": "packages/ai/src/fallback-provider.ts",
+      "reason": "Symbol.asyncIterator, a well-known symbol, not data.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-server-fetch-dynamic-url",
+      "path": "packages/ai/src/openrouter-catalog.ts",
+      "reason": "readJson only receives addresses built in this file on the configured OpenRouter base URL (/models, /models/<slug>/endpoints).",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "packages/calendar/src/sync.ts",
+      "reason": "CalDAV request bodies; every interpolated value passes escapeXml.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "prototype-pollution-loop",
+      "path": "packages/calendar/src/xml.ts",
+      "reason": "textAt and nodeAt only read along a path given in code; nothing is assigned to the parsed object.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "detect-insecure-websocket",
+      "path": "packages/config/src/schemas.ts",
+      "reason": "A validation message and check that accept ws:// for local development; the deployment's value is wss:// behind nginx.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "detect-non-literal-regexp",
+      "path": "packages/contracts/src/attachment-text-map.ts",
+      "reason": "Both patterns are built from code: a separator RegExp constant, and a phrase whose every word is escaped before it is joined.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "unsafe-dynamic-method",
+      "path": "packages/contracts/src/database-ai-fill.ts",
+      "reason": "A table of handlers in code, looked up by a value a zod schema or parser already restricted to the table's keys.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "detect-non-literal-regexp",
+      "path": "packages/contracts/src/evals.ts",
+      "reason": "Compiles an eval check's pattern once to refuse one that does not compile; compiling runs in linear time and matches nothing.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-secret-in-log",
+      "path": "packages/database/prisma/seed.ts",
+      "reason": "The development seed prints the credentials it generated for a local database to the developer's terminal; it never runs against the deployment.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-secret-in-log",
+      "path": "packages/database/scripts/provision-user.ts",
+      "reason": "An operator script on the host: it prints a generated one-time password to the terminal of the person provisioning the account, and stores only the hash.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-prisma-raw-interpolated",
+      "path": "packages/database/src/database-derived.ts",
+      "reason": "Every raw fragment comes from a closed list in code: a ValueColumn of the property value table, COMPUTED_COLUMN, SQL_BINARY or CASTS, each looked up by a type or operator the formula compiler validated (ADR-041).",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-prisma-raw-interpolated",
+      "path": "packages/database/src/database-query.ts",
+      "reason": "The column comes from COMPUTED_COLUMN and the alias is generated here (d0, d1, ...); neither is taken from a request.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "raw-html-join",
+      "path": "packages/database/src/render-source.ts",
+      "reason": "Joins the inputs of a render into the string that is hashed for the build cache; nothing is rendered from it.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-prisma-raw-interpolated",
+      "path": "packages/database/src/saved-query.ts",
+      "reason": "The column is one of the two literals updatedAt and createdAt in the loop above it.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "detect-non-literal-regexp",
+      "path": "packages/editor/src/entity-matching.ts",
+      "reason": "The alias passes escapeForRegExp, and NAME_CHARACTER is a constant.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "unsafe-dynamic-method",
+      "path": "packages/editor/src/markdown/serialize.ts",
+      "reason": "The serializer registry is code, looked up by a node type the canonical schema validated.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "unsafe-dynamic-method",
+      "path": "packages/editor/src/plain-text.ts",
+      "reason": "The renderer registry is code, looked up by a node type the canonical schema validated.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "packages/mail/scripts/preview.ts",
+      "reason": "A local preview index of the mail templates, written to disk by hand; the values are template names and locales from code.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "packages/mail/src/layout/compose.ts",
+      "reason": "The mail layout. Every text passes escapeHtml, every link safeHref, and the style values are the theme's constants (issue #109).",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-server-fetch-dynamic-url",
+      "path": "packages/mcp-tools/src/client.ts",
+      "reason": "buildUrl resolves the tool's own /api/... path against the configured API base URL; the catalogue only ever calls the eXocortex API (ADR-014).",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "unsafe-dynamic-method",
+      "path": "packages/ui/src/components/image-lightbox.tsx",
+      "reason": "A key map in code for the lightbox; an unknown key finds nothing or a built-in that takes no action.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "scripts/check-dependency-audit.mjs",
+      "reason": "A hint printed to the terminal; the angle brackets are placeholders, not markup.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "detect-non-literal-regexp",
+      "path": "scripts/check-feature-coverage.mjs",
+      "reason": "A build gate on the repository's own source; the key is an identifier from the feature registry.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "prototype-pollution-loop",
+      "path": "scripts/check-i18n-keys.mjs",
+      "reason": "A build gate that reads the repository's own catalogue, and only through Object.hasOwn.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "scripts/check-palette-coverage.mjs",
+      "reason": "A hint printed to the terminal; the angle brackets are placeholders, not markup.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "scripts/generate-app-icons.mjs",
+      "reason": "Writes the app icons as SVG from numbers and path data in the repository.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "detect-non-literal-require",
+      "path": "scripts/generate-emoji-data.mjs",
+      "reason": "A generator run by hand; the source is one of the locale names listed in the script.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "scripts/i18n/translate.mjs",
+      "reason": "A usage message printed to the terminal.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "prototype-pollution-loop",
+      "path": "scripts/lib/i18n-catalog.mjs",
+      "reason": "Rebuilds the repository's own message catalogue from its keys; no outside input reaches it.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "security-lab/src/host-checks.mjs",
+      "reason": "The lab's JUnit report; names pass escapeXml and the counts are numbers.",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "security-lab/src/static-policy.mjs",
+      "reason": "A validation message; <reference> is a placeholder in prose.",
+      "reviewed": "2026-12-17"
+    }
+  ]
+}

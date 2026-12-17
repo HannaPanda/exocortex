@@ -1,0 +1,365 @@
+# eXocortex's own invariants as Semgrep rules (issue #181, stage 2).
+#
+# Each rule states a property the architecture depends on and that neither the
+# type checker nor the linters can see. A finding is either fixed or entered,
+# with its reason, in ../baseline.json; `security-lab/scripts/static-report.mjs`
+# turns every other finding red. The fixtures in ../tests prove each rule still
+# fires (`semgrep --test`, run before every scan).
+#
+# Severity: ERROR is a defect wherever it appears. WARNING marks a place that
+# is allowed only after a person has looked at it, which is what an entry in
+# the baseline records (a public route, a raw fragment of SQL, a fetch whose
+# address is not a literal). Both are red until fixed or entered.
+#
+# Tests are excluded from the scan as a whole (lab.sh), so no rule here has to
+# tell a fixture from production code.
+rules:
+  # --- Database access stays in its package (scripts/dependency-graph.mjs) ---
+  - id: exo-prisma-outside-database
+    severity: ERROR
+    languages: [typescript, javascript]
+    message: >-
+      The Prisma client and the Postgres driver belong to packages/database.
+      Everything else reaches the database through @exocortex/database, so its
+      helpers (order keys, tree queries, the search adapters) stay the only
+      way in.
+    paths:
+      exclude: ['packages/database/**']
+    pattern-either:
+      - patterns:
+          - pattern-either:
+              - pattern: import $X from '$SOURCE'
+              - pattern: import { ... } from '$SOURCE'
+              - pattern: import * as $X from '$SOURCE'
+              - pattern: import type { ... } from '$SOURCE'
+              - pattern: require('$SOURCE')
+              - pattern: import('$SOURCE')
+          - metavariable-regex:
+              metavariable: $SOURCE
+              regex: ^(@prisma/.*|pg|pg-pool|postgres|.*/generated/prisma(/.*)?)$
+      - pattern: new PrismaClient(...)
+    metadata:
+      category: security
+      exocortex: package boundaries, CLAUDE.md rule 4
+
+  - id: exo-database-outside-server
+    severity: ERROR
+    languages: [typescript, javascript]
+    message: >-
+      @exocortex/database is imported where the dependency graph does not
+      allow it. Only apps/api, apps/collaboration, apps/worker and
+      packages/auth hold a database connection; the browser, MCP and every
+      other package go through the REST API.
+    paths:
+      include: ['apps/**', 'packages/**']
+      exclude:
+        - 'apps/api/**'
+        - 'apps/collaboration/**'
+        - 'apps/worker/**'
+        - 'packages/auth/**'
+        - 'packages/database/**'
+    patterns:
+      - pattern-either:
+          - pattern: import $X from '$SOURCE'
+          - pattern: import { ... } from '$SOURCE'
+          - pattern: import * as $X from '$SOURCE'
+          - pattern: import type { ... } from '$SOURCE'
+          - pattern: require('$SOURCE')
+          - pattern: import('$SOURCE')
+      - metavariable-regex:
+          metavariable: $SOURCE
+          regex: ^@exocortex/database(/.*)?$
+    metadata:
+      category: security
+      exocortex: scripts/dependency-graph.mjs, CLAUDE.md rule 4
+
+  # --- SQL is parameterised -------------------------------------------------
+  - id: exo-raw-sql-unsafe-interpolated
+    severity: ERROR
+    languages: [typescript, javascript]
+    message: >-
+      $queryRawUnsafe and $executeRawUnsafe take a finished string, so a value
+      built into it is SQL. Use the tagged $queryRaw`...` with Prisma.sql, which
+      sends every interpolated value as a parameter.
+    pattern-either:
+      - pattern: $DB.$queryRawUnsafe(`...${$X}...`, ...)
+      - pattern: $DB.$executeRawUnsafe(`...${$X}...`, ...)
+      - pattern: $DB.$queryRawUnsafe($A + $B, ...)
+      - pattern: $DB.$executeRawUnsafe($A + $B, ...)
+      - patterns:
+          - pattern-either:
+              - pattern: $DB.$queryRawUnsafe($Q, ...)
+              - pattern: $DB.$executeRawUnsafe($Q, ...)
+          - pattern-inside: |
+              $Q = `...${$X}...`;
+              ...
+      - patterns:
+          - pattern-either:
+              - pattern: $DB.$queryRawUnsafe($Q, ...)
+              - pattern: $DB.$executeRawUnsafe($Q, ...)
+          - pattern-inside: |
+              const $Q = `...${$X}...`;
+              ...
+    metadata:
+      category: security
+      cwe: 'CWE-89: SQL Injection'
+
+  - id: exo-prisma-raw-interpolated
+    severity: WARNING
+    languages: [typescript, javascript]
+    message: >-
+      Prisma.raw() puts its text into the query unescaped. An interpolated
+      value here must come from a closed list (a column name the code chose,
+      an operator from a table), never from a request; the baseline entry says
+      which list.
+    pattern-either:
+      - pattern: Prisma.raw(`...${$X}...`)
+      - pattern: Prisma.raw($A + $B)
+      - patterns:
+          - pattern: Prisma.raw($X)
+          - pattern-not: Prisma.raw('...')
+          - pattern-not: Prisma.raw(`...`)
+    metadata:
+      category: security
+      cwe: 'CWE-89: SQL Injection'
+
+  # --- Outbound requests go through the address check (ADR-033, ADR-086) ----
+  - id: exo-fetch-from-request
+    severity: ERROR
+    mode: taint
+    languages: [typescript]
+    message: >-
+      An address that came with a request is fetched directly. Every address a
+      caller chooses goes through createGuardedFetch or checkPublicAddress
+      (packages/ai), which judge the resolved address before and after a
+      redirect.
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  $METHOD(..., @$DEC(...) $PARAM: $TYPE, ...) { ... }
+              - pattern-inside: |
+                  $METHOD(..., @$DEC(...) $PARAM, ...) { ... }
+          - pattern: $PARAM
+          - metavariable-regex:
+              metavariable: $DEC
+              regex: ^(Body|Query|Param|Headers)$
+      # A raw Fastify request, where a handler takes one (@Req()).
+      - pattern: '($REQ: FastifyRequest).body'
+      - pattern: '($REQ: FastifyRequest).query'
+      - pattern: '($REQ: FastifyRequest).params'
+    pattern-sanitizers:
+      - pattern: checkPublicAddress(...)
+      - pattern: isPublicAddress(...)
+      - pattern: createGuardedFetch(...)
+    pattern-sinks:
+      # The address only: a request body that carries a caller's text is not
+      # what this rule is about.
+      - patterns:
+          - pattern-either:
+              - pattern: fetch($URL, ...)
+              - patterns:
+                  - pattern-either:
+                      - pattern: $CLIENT.request($URL, ...)
+                      - pattern: $CLIENT.fetch($URL, ...)
+                      - pattern: $CLIENT.get($URL, ...)
+                  - metavariable-regex:
+                      metavariable: $CLIENT
+                      regex: ^(http|https|undici)$
+          - focus-metavariable: $URL
+    metadata:
+      category: security
+      cwe: 'CWE-918: Server-Side Request Forgery (SSRF)'
+
+  - id: exo-server-fetch-dynamic-url
+    severity: WARNING
+    languages: [typescript]
+    message: >-
+      A server process fetches an address that is neither a literal nor built
+      on a configured base URL. Either it goes through createGuardedFetch, or
+      the baseline entry says where the address comes from and why no caller
+      can choose it.
+    paths:
+      include:
+        - 'apps/api/src/**'
+        - 'apps/worker/src/**'
+        - 'apps/collaboration/src/**'
+        - 'apps/mcp/src/**'
+        - 'packages/ai/src/**'
+        - 'packages/auth/src/**'
+        - 'packages/calendar/src/**'
+        - 'packages/database/src/**'
+        - 'packages/mail/src/**'
+        - 'packages/mcp-tools/src/**'
+        - 'packages/queue/src/**'
+        - 'packages/storage/src/**'
+    patterns:
+      - pattern: fetch($URL, ...)
+      - pattern-not: fetch('...', ...)
+      - pattern-not: fetch(`...`, ...)
+      - pattern-not: fetch(`${$O.baseUrl}...`, ...)
+      - pattern-not: fetch(`${baseUrl}...`, ...)
+      - pattern-not: fetch(`${$O.options.baseUrl}...`, ...)
+      - pattern-not: fetch($F(baseUrl, ...), ...)
+      - pattern-not: fetch($F($O.baseUrl, ...), ...)
+      - pattern-not: fetch($F($O.options.baseUrl, ...), ...)
+    metadata:
+      category: security
+      cwe: 'CWE-918: Server-Side Request Forgery (SSRF)'
+
+  # --- HTML reaches the DOM only through a sanitizer -------------------------
+  - id: exo-html-sink-unsanitized
+    severity: ERROR
+    languages: [typescript, javascript]
+    message: >-
+      Markup is written into the DOM without a sanitizer. React escapes
+      everything else; this is the one way around it, so the value must pass
+      DOMPurify (or an equivalent) on the line that writes it.
+    pattern-either:
+      - patterns:
+          - pattern: '<$EL dangerouslySetInnerHTML={{__html: $X}} />'
+          - pattern-not: '<$EL dangerouslySetInnerHTML={{__html: $S.sanitize(...)}} />'
+          - pattern-not: '<$EL dangerouslySetInnerHTML={{__html: "..."}} />'
+      - patterns:
+          - pattern: '<$EL dangerouslySetInnerHTML={{__html: $X}}>...</$EL>'
+          - pattern-not: '<$EL dangerouslySetInnerHTML={{__html: $S.sanitize(...)}}>...</$EL>'
+      - patterns:
+          - pattern-either:
+              - pattern: $NODE.innerHTML = $X
+              - pattern: $NODE.outerHTML = $X
+              - pattern: $NODE.insertAdjacentHTML($POS, $X)
+              - pattern: document.write($X)
+          - pattern-not: $NODE.innerHTML = '...'
+          - pattern-not: $NODE.innerHTML = ''
+          - pattern-not: $NODE.innerHTML = $S.sanitize(...)
+          - pattern-not: $NODE.insertAdjacentHTML($POS, $S.sanitize(...))
+    metadata:
+      category: security
+      cwe: "CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
+
+  # --- No credential in a log line --------------------------------------------
+  - id: exo-secret-in-log
+    severity: ERROR
+    languages: [typescript, javascript]
+    message: >-
+      A value named like a credential is passed to a logger. The redaction list
+      (packages/logger/src/redaction.ts) only catches known keys at the top of
+      an object; a credential inside a message, a nested object or an
+      interpolated string reaches the journal as it is.
+    patterns:
+      - pattern-inside: $LOG.$METHOD(...)
+      - metavariable-regex:
+          metavariable: $LOG
+          regex: (?i)^(.*\.)?(logger|log|console)$
+      - metavariable-regex:
+          metavariable: $METHOD
+          regex: ^(trace|debug|info|log|warn|error|fatal)$
+      - pattern-either:
+          - pattern: $OBJ.$NAME
+          - pattern: $NAME
+      # The credential's record is not the credential: `apiToken.id` names a
+      # row, and a value handed to a redacting function arrives redacted.
+      - pattern-not-inside: $NAME.$FIELD
+      - pattern-not-inside: $OBJ.$NAME.$FIELD
+      - pattern-not-inside: redactSecret(...)
+      - pattern-not-inside: redact(...)
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: (?i)^(api_?key|secret|client_?secret|[a-z]*_?secret|password|[a-z]*_?password|passwd|token|access_?token|refresh_?token|id_?token|session_?token|bearer_?token|api_?token|service_?token|raw_?token|plain_?token|authorization|cookie|private_?key|credentials?)$
+    metadata:
+      category: security
+      cwe: 'CWE-532: Insertion of Sensitive Information into Log File'
+
+  # --- Every route passes the global guards ------------------------------------
+  - id: exo-public-route
+    severity: WARNING
+    languages: [typescript]
+    message: >-
+      @Public() takes this route out of SessionGuard. Allowed only where the
+      route authenticates the caller another way (a ticket, a public link, the
+      MCP bearer, Better Auth itself) or answers nothing private; the baseline
+      entry says which.
+    paths:
+      include: ['apps/api/src/**']
+    patterns:
+      - pattern-inside: |
+          class $CLASS { ... }
+      - pattern: |
+          @Public()
+          $METHOD(...) { ... }
+      - focus-metavariable: $METHOD
+    metadata:
+      category: security
+      cwe: 'CWE-306: Missing Authentication for Critical Function'
+
+  - id: exo-route-outside-guards
+    severity: WARNING
+    languages: [typescript]
+    message: >-
+      A route is mounted on Fastify directly, where none of Nest's guards run
+      (SessionGuard, TokenScopeGuard, AdminGuard). It needs its own check, and
+      the baseline entry says which one.
+    paths:
+      include: ['apps/api/src/**']
+    pattern-either:
+      - pattern: SwaggerModule.setup(...)
+      - pattern: $FASTIFY.route({...})
+      # A path, not a key: `searchParams.get('prompt')` is no route.
+      - patterns:
+          - pattern-either:
+              - pattern: $FASTIFY.get('$PATH', ...)
+              - pattern: $FASTIFY.post('$PATH', ...)
+              - pattern: $FASTIFY.put('$PATH', ...)
+              - pattern: $FASTIFY.patch('$PATH', ...)
+              - pattern: $FASTIFY.delete('$PATH', ...)
+              - pattern: $FASTIFY.all('$PATH', ...)
+          - metavariable-regex:
+              metavariable: $PATH
+              regex: ^/
+    metadata:
+      category: security
+      cwe: 'CWE-306: Missing Authentication for Critical Function'
+
+  - id: exo-controller-outside-api
+    severity: ERROR
+    languages: [typescript]
+    message: >-
+      An HTTP controller outside apps/api. The API is the one process whose
+      routes pass SessionGuard and the token scopes; a route anywhere else has
+      neither.
+    paths:
+      include: ['apps/**', 'packages/**']
+      exclude: ['apps/api/**']
+    pattern: |
+      @Controller(...)
+      class $C { ... }
+    metadata:
+      category: security
+      cwe: 'CWE-306: Missing Authentication for Critical Function'
+
+  # --- The Docker socket belongs to the broker (ADR-081) -----------------------
+  - id: exo-docker-socket-outside-sandbox
+    severity: ERROR
+    languages: [typescript, javascript]
+    message: >-
+      Docker is reached outside packages/sandbox. Whoever holds the socket is
+      root on the host; the broker is the only process that may, and it picks
+      every flag itself (packages/sandbox/src/policy.ts).
+    paths:
+      include: ['apps/**', 'packages/**']
+      exclude: ['packages/sandbox/**']
+    options:
+      # A variable holding the path is the same finding as the literal it holds.
+      constant_propagation: false
+    pattern-either:
+      - pattern: "'=~/(docker\\.sock|DOCKER_HOST|containerd\\.sock)/'"
+      - pattern: import $X from 'dockerode'
+      - pattern: require('dockerode')
+      - patterns:
+          - pattern: $SPAWN('docker', ...)
+          - metavariable-regex:
+              metavariable: $SPAWN
+              regex: ^(.*\.)?(spawn|spawnSync|exec|execSync|execFile|execFileSync|execa|fork)$
+    metadata:
+      category: security
+      cwe: 'CWE-250: Execution with Unnecessary Privileges'

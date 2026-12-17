@@ -12,8 +12,9 @@
 #   bash scripts/build.sh --full-tests    also the tests that need a database,
 #                                         on a throwaway stack of their own,
 #                                         and the styleguide gate (Docker)
-#   bash scripts/build.sh --security-lab  also the security lab's PR suite, on
-#                                         a lab of its own (Docker, issue #181,
+#   bash scripts/build.sh --security-lab  also the security lab: its static
+#                                         checks and its PR suite, on a lab of
+#                                         its own (Docker, issue #181,
 #                                         ADR-133); EXOCORTEX_SECURITY_LAB=1 is
 #                                         the same switch, and the one CI sets
 #
@@ -51,7 +52,7 @@ for arg in "$@"; do
     --full-tests)  FULL_TESTS=1 ;;
     --security-lab) SECURITY_LAB=1 ;;
     -h|--help)
-      sed -n '2,32p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+      sed -n '2,33p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
       exit 0
       ;;
     *)
@@ -298,12 +299,19 @@ else
     # An interrupted run must not leave the lab behind either.
     trap 'bash security-lab/scripts/lab.sh down >/dev/null 2>&1 || true' EXIT INT TERM
     lab_status=0
+    # The static checks first (stage 2): Semgrep and Trivy without the images,
+    # which the release suite scans (ADR-133, addendum). They need no lab and
+    # never run beside it.
+    info "Security lab: static checks (Semgrep, Trivy) …"
+    static_status=0
+    EXOCORTEX_SECURITY_LAB_FROM_BUILD=1 bash security-lab/scripts/lab.sh static --pr || static_status=$?
     EXOCORTEX_SECURITY_LAB_FROM_BUILD=1 pnpm security-lab:up || lab_status=$?
     [ "$lab_status" -eq 0 ] && { pnpm security-lab:test || lab_status=$?; }
     pnpm security-lab:down || lab_status=$?
+    [ "$static_status" -eq 0 ] || lab_status=$static_status
     trap - EXIT INT TERM
     [ "$lab_status" -eq 0 ] || fail "The security lab is red" \
-      "security-lab/reports/summary.md names the case. A new finding is described in private first (docs/security.md, rule 17 in CLAUDE.md)."
+      "security-lab/reports/summary.md names the case, security-lab/reports/static/static.md the static finding. A new finding is described in private first (docs/security.md, rule 17 in CLAUDE.md)."
   fi
 
   ok "Soft checks green."

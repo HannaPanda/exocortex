@@ -84,6 +84,10 @@ networks:
   # out, which is why nothing but the door is ever attached to it.
   door:
     internal: false
+  # Only for `trivy-db` (profile `static`), which downloads the vulnerability
+  # database before a static run. Nothing else is ever attached to it.
+  fetch:
+    internal: false
 
 services:
   # --- Infrastructure -------------------------------------------------------
@@ -327,6 +331,132 @@ services:
     network_mode: service:gateway
     mem_limit: 512m
     memswap_limit: 512m
+
+  # --- Static checks (profile `static`, stage 2) ------------------------------
+  # `pnpm security-lab:static` (lab.sh static) runs these one at a time with
+  # `docker compose run --rm`, never beside the application: lab.sh refuses
+  # while the lab is up. Both tools are pinned by digest, and both scan without
+  # a network. The one exception is `trivy-db`, which only downloads the
+  # vulnerability database into the cache before the scans and reads nothing
+  # of the repository. Licences: Semgrep CE is LGPL-2.1, Trivy Apache-2.0;
+  # both run as programs in containers and never enter apps/ or packages/.
+  semgrep:
+    <<: *hardened
+    image: semgrep/semgrep:1.189.0-nonroot@sha256:53864f6c866bafe12fb1563940bae79512eef9fa910c5ffd560cb9465ca3a34e
+    profiles: [static]
+    user: ${LAB_RUNNER_USER:-1001:1001}
+    cap_drop: [ALL]
+    network_mode: none
+    environment:
+      HOME: /tmp
+      SEMGREP_SEND_METRICS: 'off'
+      SEMGREP_ENABLE_VERSION_CHECK: '0'
+    tmpfs: ['/tmp:size=256m']
+    volumes:
+      # The code, in the same parts as the application gets it and never the
+      # repository root; the scan root /src is exactly these four directories.
+      - { type: bind, source: ../apps, target: /src/apps, read_only: true }
+      - { type: bind, source: ../packages, target: /src/packages, read_only: true }
+      - { type: bind, source: ../scripts, target: /src/scripts, read_only: true }
+      - { type: bind, source: ., target: /src/security-lab, read_only: true }
+      - { type: bind, source: ./semgrep, target: /lab/semgrep, read_only: true }
+      - { type: bind, source: ./reports/static, target: /out }
+    working_dir: /src
+    mem_limit: 2g
+    memswap_limit: 2g
+
+  trivy-db:
+    <<: *hardened
+    image: ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+    profiles: [static]
+    user: ${LAB_RUNNER_USER:-1001:1001}
+    cap_drop: [ALL]
+    # The one static service with a route out, and the only thing on it.
+    networks: [fetch]
+    environment:
+      TMPDIR: /cache/tmp
+    tmpfs: ['/tmp:size=16m']
+    volumes:
+      - { type: bind, source: '${LAB_TRIVY_CACHE:-./.lab/trivy-cache}', target: /cache }
+    command: [image, --download-db-only, --cache-dir, /cache, --no-progress]
+    mem_limit: 512m
+    memswap_limit: 512m
+
+  trivy:
+    <<: *hardened
+    image: ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+    profiles: [static]
+    user: ${LAB_RUNNER_USER:-1001:1001}
+    cap_drop: [ALL]
+    network_mode: none
+    environment:
+      TMPDIR: /cache/tmp
+    tmpfs: ['/tmp:size=16m']
+    # Every path below /scan mirrors the repository, so a finding names the
+    # file it is about. lab.sh prepares .lab/static (the systemd units as JSON,
+    # the check fixtures, image archives) before each run and deletes it after.
+    volumes:
+      - { type: bind, source: '${LAB_TRIVY_CACHE:-./.lab/trivy-cache}', target: /cache }
+      - {
+          type: bind,
+          source: ../pnpm-lock.yaml,
+          target: /scan/deps/pnpm-lock.yaml,
+          read_only: true,
+        }
+      - {
+          type: bind,
+          source: ../deploy/stealth-fetch/requirements.txt,
+          target: /scan/deps/deploy/stealth-fetch/requirements.txt,
+          read_only: true,
+        }
+      - {
+          type: bind,
+          source: ../docker-compose.yml,
+          target: /scan/config/docker-compose.yml,
+          read_only: true,
+        }
+      - {
+          type: bind,
+          source: ../docker-compose.test.yml,
+          target: /scan/config/docker-compose.test.yml,
+          read_only: true,
+        }
+      - {
+          type: bind,
+          source: ../e2e/firefox-harness/docker-compose.yml,
+          target: /scan/config/e2e/firefox-harness/docker-compose.yml,
+          read_only: true,
+        }
+      - {
+          type: bind,
+          source: ./compose.yml,
+          target: /scan/config/security-lab/compose.yml,
+          read_only: true,
+        }
+      - {
+          type: bind,
+          source: ../deploy/render-image/Dockerfile,
+          target: /scan/config/deploy/render-image/Dockerfile,
+          read_only: true,
+        }
+      - {
+          type: bind,
+          source: ../deploy/stealth-fetch/Dockerfile,
+          target: /scan/config/deploy/stealth-fetch/Dockerfile,
+          read_only: true,
+        }
+      - {
+          type: bind,
+          source: ./.lab/static/units,
+          target: /scan/config/deploy/systemd,
+          read_only: true,
+        }
+      - { type: bind, source: ./.lab/static/fixtures, target: /scan/fixtures, read_only: true }
+      - { type: bind, source: ./.lab/static/images, target: /scan/images, read_only: true }
+      - { type: bind, source: ./trivy/checks, target: /checks, read_only: true }
+      - { type: bind, source: ./reports/static, target: /out }
+    mem_limit: 2g
+    memswap_limit: 2g
 
   # --- Optional: a door for a person ---------------------------------------
   # `SECURITY_LAB_DOOR=1 pnpm security-lab:up` publishes the gateway on

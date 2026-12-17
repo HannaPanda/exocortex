@@ -6,12 +6,16 @@
 #   pnpm security-lab:test     re-seed, host checks, the suite, the report
 #   pnpm security-lab:down     remove containers, networks, .env.lab, temp files
 #   pnpm security-lab:reset    down, then up
+#   pnpm security-lab:static   Semgrep and Trivy, without the lab (stage 2);
+#                              --pr leaves the images out, --release requires them
 #   bash security-lab/scripts/lab.sh status
 #
 # Environment:
 #   SECURITY_LAB_DOOR=1               publish the gateway on 127.0.0.1:39080
 #   EXOCORTEX_LAB_MEMORY_MAX=3G       the budget the containers' limits must fit
 #   SECURITY_LAB_ALLOW_LOW_MEMORY=1   start although the host has little free
+#   SECURITY_LAB_IMAGES="a b"         the images `static` scans (default: below)
+#   SECURITY_LAB_TRIVY_CACHE=<dir>    Trivy's database cache (~/.cache/…)
 #
 # On the deployment host the lab never runs beside `scripts/build.sh` or
 # `scripts/deploy.sh`: `up` refuses while either is running, unless it was
@@ -69,14 +73,14 @@ require_docker() {
 # Converges from any state: a half-started lab, a killed run, nothing at all.
 teardown() {
   if [ -f "$ENV_FILE" ]; then
-    compose --profile tools --profile door down -v --remove-orphans --timeout 10 >/dev/null 2>&1 || true
+    compose --profile tools --profile door --profile static down -v --remove-orphans --timeout 10 >/dev/null 2>&1 || true
   else
     # Without the env file compose cannot interpolate the file; a placeholder
     # file with nothing in it is enough to let it remove what exists.
     mkdir -p "$STATE_DIR"
     : > "$STATE_DIR/empty.env"
     docker compose -p "$PROJECT" -f "$COMPOSE_FILE" --project-directory "$LAB_DIR" \
-      --env-file "$STATE_DIR/empty.env" --profile tools --profile door \
+      --env-file "$STATE_DIR/empty.env" --profile tools --profile door --profile static \
       down -v --remove-orphans --timeout 10 >/dev/null 2>&1 || true
   fi
   # Anything compose did not know about but carries the prefix: a container
@@ -250,6 +254,183 @@ cmd_test() {
   ok "Security lab green."
 }
 
+# --- static -----------------------------------------------------------------------
+# Semgrep and Trivy (stage 2), as containers of the `static` profile. They need
+# no lab: they read the repository, read-only and in parts, and the one network
+# any of them gets is the download of Trivy's database before the scans.
+STATIC_STATE="$STATE_DIR/static"
+STATIC_REPORTS="$REPORT_DIR/static"
+STATIC_ENV="$STATIC_STATE/static.env"
+TRIVY_CACHE="${SECURITY_LAB_TRIVY_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/exocortex-security-lab/trivy}"
+# The images this deployment builds or runs untouched: the stealth fetch
+# service (#407), the LaTeX and Pandoc build images the settings name
+# (projects.image, render.image), and the image the lab itself runs in.
+DEFAULT_STATIC_IMAGES="exocortex-stealth-fetch:local exocortex-render:latest pandoc/extra:latest mcr.microsoft.com/playwright:v1.63.0-noble"
+
+compose_static() {
+  docker compose -p "$PROJECT" -f "$COMPOSE_FILE" --project-directory "$LAB_DIR" \
+    --env-file "$STATIC_ENV" --profile static "$@"
+}
+
+# Compose interpolates the whole file, the application's services included,
+# whose variables only `.env.lab` sets. Naming each of them, empty, keeps
+# compose quiet without generating secrets nobody uses.
+write_static_env() {
+  {
+    grep -oE '\$\{[A-Z_][A-Z0-9_]*' "$COMPOSE_FILE" | cut -c3- | sort -u \
+      | grep -vxE 'LAB_RUNNER_USER|LAB_TRIVY_CACHE' | sed 's/$/=/'
+    printf 'LAB_RUNNER_USER=%s:%s\n' "$(id -u)" "$(id -g)"
+    printf 'LAB_TRIVY_CACHE=%s\n' "$TRIVY_CACHE"
+  } > "$STATIC_ENV"
+}
+
+static_cleanup() {
+  local service
+  for service in semgrep trivy trivy-db; do
+    docker ps -aq --filter "label=com.docker.compose.project=$PROJECT" \
+      --filter "label=com.docker.compose.service=$service" | xargs -r docker rm -f >/dev/null 2>&1 || true
+  done
+  docker network rm "${PROJECT}_fetch" >/dev/null 2>&1 || true
+  rm -rf "$STATIC_STATE"
+  rmdir "$STATE_DIR" 2>/dev/null || true
+}
+
+# One step, timed; its seconds go into run.json.
+STATIC_DURATIONS=()
+timed() {
+  local label="$1"; shift
+  local started=$SECONDS status=0
+  "$@" || status=$?
+  STATIC_DURATIONS+=("\"$label\": $((SECONDS - started))")
+  return "$status"
+}
+
+cmd_static() {
+  local mode=local
+  case "${1:-}" in
+    '') ;;
+    --pr) mode=pr ;;
+    --release) mode=release ;;
+    *) fail "Unknown option for static: $1" "Allowed: --pr (no images), --release (every image required)." ;;
+  esac
+  require_docker
+  if [ "${EXOCORTEX_SECURITY_LAB_FROM_BUILD:-0}" != 1 ] && pgrep -f 'scripts/(build|deploy)\.sh' >/dev/null 2>&1; then
+    fail "scripts/build.sh or scripts/deploy.sh is running." "Static checks and a build together do not fit beside the live units."
+  fi
+  if [ -n "$(docker ps -q --filter "label=com.docker.compose.project=$PROJECT")" ]; then
+    fail "The lab is up." "The static checks run while it is down, so the two never share the memory: pnpm security-lab:down first."
+  fi
+  local available_kb
+  available_kb=$(awk '/^MemAvailable:/ { print $2 }' /proc/meminfo 2>/dev/null || echo 0)
+  if [ "${SECURITY_LAB_ALLOW_LOW_MEMORY:-0}" != 1 ] && [ "${available_kb:-0}" -lt 2621440 ]; then
+    fail "Only $((available_kb / 1024)) MB of memory available; a static check may take 2 GB." \
+         "Close something, or set SECURITY_LAB_ALLOW_LOW_MEMORY=1."
+  fi
+
+  trap static_cleanup EXIT
+  static_cleanup
+  mkdir -p "$STATIC_STATE" "$STATIC_REPORTS" "$TRIVY_CACHE/tmp"
+  rm -f "$STATIC_REPORTS"/*
+  write_static_env
+
+  step "Static 1 — prepare (units as JSON, check fixtures)"
+  host_node "static prepare" "$LAB_DIR/scripts/static-prepare.mjs" "$ROOT_DIR" "$STATIC_STATE"
+
+  step "Static 2 — Semgrep: the project rules against their fixtures"
+  local semgrep_tests=passed
+  timed semgrep_fixtures compose_static run --rm --no-deps -T semgrep sh /lab/semgrep/test-rules.sh \
+    || semgrep_tests=failed
+
+  step "Static 3 — Semgrep: apps, packages, scripts, security-lab"
+  local scan_status=0
+  # Tests are left out as a whole: a fixture of a negative test is supposed
+  # to look like the thing it tests against. So are the rules and the lists
+  # of accepted findings, which quote what they match.
+  timed semgrep compose_static run --rm --no-deps -T semgrep semgrep scan \
+    --config /lab/semgrep/rules --config /lab/semgrep/public \
+    --metrics=off --disable-version-check --quiet \
+    --exclude node_modules --exclude dist --exclude .next --exclude '.next-*' \
+    --exclude generated --exclude '*.test.ts' --exclude '*.test.tsx' --exclude '*.fixture' \
+    --exclude reports --exclude '.lab' \
+    --exclude 'security-lab/semgrep' --exclude 'security-lab/trivy' \
+    --jobs "${SECURITY_LAB_SEMGREP_JOBS:-2}" --timeout 30 --max-memory 1500 \
+    --json-output=/out/semgrep.json --sarif-output=/out/semgrep.sarif . || scan_status=$?
+  [ "$scan_status" -eq 0 ] || warn "Semgrep ended with status $scan_status; the report says what it could not do."
+
+  step "Static 4 — Trivy: the vulnerability database"
+  if ! timed trivy_db compose_static run --rm --no-deps -T trivy-db; then
+    [ -f "$TRIVY_CACHE/db/metadata.json" ] \
+      || fail "The vulnerability database could not be downloaded, and there is none in the cache."
+    warn "Download failed; scanning with the cached database (its date is in the report)."
+  fi
+  docker network rm "${PROJECT}_fetch" >/dev/null 2>&1 || true
+
+  local trivy_offline=(--cache-dir /cache --cache-backend memory --skip-db-update
+    --skip-java-db-update --offline-scan --quiet --format json)
+  local trivy_checks=(--skip-check-update --config-check /checks --check-namespaces user
+    --cache-dir /cache --quiet --format json)
+
+  step "Static 5 — Trivy: the custom checks against their fixtures"
+  timed trivy_fixtures compose_static run --rm --no-deps -T trivy config "${trivy_checks[@]}" \
+    --misconfig-scanners yaml,json --output /out/trivy-fixtures.json /scan/fixtures || true
+
+  step "Static 6 — Trivy: dependencies (pnpm lockfile, stealth fetch requirements)"
+  timed trivy_deps compose_static run --rm --no-deps -T trivy fs "${trivy_offline[@]}" \
+    --scanners vuln --output /out/trivy-deps.json /scan/deps || true
+
+  step "Static 7 — Trivy: configuration (compose, Dockerfiles, systemd units)"
+  timed trivy_config compose_static run --rm --no-deps -T trivy config "${trivy_checks[@]}" \
+    --misconfig-scanners dockerfile,yaml,json --output /out/trivy-config.json /scan/config || true
+
+  local scanned=() missing=() ref slug
+  if [ "$mode" != pr ]; then
+    step "Static 8 — Trivy: images"
+    local started=$SECONDS
+    for ref in ${SECURITY_LAB_IMAGES:-$DEFAULT_STATIC_IMAGES}; do
+      if ! docker image inspect "$ref" >/dev/null 2>&1; then
+        info "$ref is not on this machine"
+        missing+=("\"$ref\"")
+        continue
+      fi
+      slug=$(printf '%s' "$ref" | tr -c 'a-zA-Z0-9.\n-' '-')
+      info "$ref"
+      # One archive at a time: the largest image is several gigabytes.
+      docker save -o "$STATIC_STATE/images/$slug.tar" "$ref"
+      compose_static run --rm --no-deps -T trivy image "${trivy_offline[@]}" --scanners vuln \
+        --input "/scan/images/$slug.tar" --output "/out/trivy-image-$slug.json" || true
+      rm -f "$STATIC_STATE/images/$slug.tar"
+      scanned+=("{\"ref\": \"$ref\", \"slug\": \"$slug\"}")
+    done
+    STATIC_DURATIONS+=("\"trivy_images\": $((SECONDS - started))")
+  fi
+
+  step "Static 9 — SARIF and the report"
+  local json
+  for json in "$STATIC_REPORTS"/trivy-*.json; do
+    [ -f "$json" ] || continue
+    compose_static run --rm --no-deps -T trivy convert --format sarif --quiet \
+      --output "/out/$(basename "$json" .json).sarif" "/out/$(basename "$json")" || true
+  done
+  local database='null'
+  [ -f "$TRIVY_CACHE/db/metadata.json" ] && database=$(cat "$TRIVY_CACHE/db/metadata.json")
+  {
+    printf '{\n  "mode": "%s",\n  "semgrepTests": "%s",\n' "$mode" "$semgrep_tests"
+    printf '  "tools": {\n'
+    printf '    "semgrep": "%s",\n' "$(grep -oE 'semgrep/semgrep:[^ ]+' "$COMPOSE_FILE" | head -n 1)"
+    printf '    "trivy": "%s"\n  },\n' "$(grep -oE 'ghcr.io/aquasecurity/trivy:[^ ]+' "$COMPOSE_FILE" | head -n 1)"
+    printf '  "database": %s,\n' "$database"
+    printf '  "durations": {%s},\n' "$(IFS=,; echo "${STATIC_DURATIONS[*]}")"
+    printf '  "images": {"scanned": [%s], "missing": [%s]}\n}\n' \
+      "$(IFS=,; echo "${scanned[*]-}")" "$(IFS=,; echo "${missing[*]-}")"
+  } > "$STATIC_REPORTS/run.json"
+
+  local verdict=0
+  host_node "static report" "$LAB_DIR/scripts/static-report.mjs" "$ROOT_DIR" "$STATIC_REPORTS" || verdict=$?
+  info "security-lab/reports/static/static.md, static.json and the SARIF files beside them."
+  [ "$verdict" -eq 0 ] || fail "The static checks are red." "Read security-lab/reports/static/static.md."
+  ok "Static checks green."
+}
+
 cmd_status() {
   require_docker
   local left
@@ -266,12 +447,13 @@ case "${1:-}" in
   test) cmd_test ;;
   down) cmd_down ;;
   reset) cmd_down; cmd_up ;;
+  static) cmd_static "${2:-}" ;;
   status) cmd_status ;;
   -h|--help|'')
-    sed -n '2,20p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,25p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
     ;;
   *)
-    echo "Unknown command: $1 (allowed: up, test, down, reset, status)" >&2
+    echo "Unknown command: $1 (allowed: up, test, down, reset, static, status)" >&2
     exit 2
     ;;
 esac

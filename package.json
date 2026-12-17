@@ -29,6 +29,7 @@
     "security-lab:test": "bash security-lab/scripts/lab.sh test",
     "security-lab:down": "bash security-lab/scripts/lab.sh down",
     "security-lab:reset": "bash security-lab/scripts/lab.sh reset",
+    "security-lab:static": "bash security-lab/scripts/lab.sh static",
     "test:styleguide:update": "bash scripts/test-styleguide.sh --update-snapshots",
     "test:visual": "bash scripts/test-styleguide.sh visual.spec.ts",
     "test:a11y": "bash scripts/test-styleguide.sh a11y.spec.ts",

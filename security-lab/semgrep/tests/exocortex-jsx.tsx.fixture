@@ -1,0 +1,12 @@
+// Fixtures for ../rules/exocortex.yml in JSX, which the TypeScript parser
+// only accepts under a .tsx name. Same conventions as exocortex.ts.fixture.
+
+// --- exo-html-sink-unsanitized ------------------------------------------------
+function Markup({ html }: { html: string }) {
+  // ruleid: exo-html-sink-unsanitized
+  const a = <div dangerouslySetInnerHTML={{ __html: html }} />;
+  // ok: exo-html-sink-unsanitized
+  const b = <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }} />;
+  return [a, b];
+}
+

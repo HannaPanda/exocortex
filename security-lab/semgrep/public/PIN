@@ -1,0 +1,6 @@
+repository: https://github.com/opengrep/opengrep-rules
+commit: f1d2b562b414783763fd02a6ed2736eaed622efa
+committed: 2025-01-26
+rules: 176
+selection: javascript/ and typescript/, metadata.category = security
+licence: LGPL-2.1 with the Commons Clause (LICENSE)

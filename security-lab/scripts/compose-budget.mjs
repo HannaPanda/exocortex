@@ -37,5 +37,5 @@ if (result.peak > budget) {
   process.exit(1);
 }
 console.log(
-  `✓ Containers limited to ${result.steady} MiB while running (${result.preparation} MiB while preparing); budget ${configured}.`,
+  `✓ Containers limited to ${result.steady} MiB while running (${result.preparation} MiB while preparing, ${result.staticChecks} MiB for a static check); budget ${configured}.`,
 );
