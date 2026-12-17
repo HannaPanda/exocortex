@@ -155,7 +155,12 @@ export class ImageGenerationService {
       );
       return {
         workspaceId: payer.workspaceId,
-        target: { kind: 'page', documentId, workspaceId: context.workspaceId },
+        target: {
+          kind: 'page',
+          documentId,
+          workspaceId: context.workspaceId,
+          ...(runId === undefined ? {} : { runId }),
+        },
       };
     }
 

@@ -889,7 +889,17 @@ export const imageGenerationJobSchema = jobBase.extend({
   /** A picture to change rather than draw from nothing, read as `userId` (issue #350). */
   sourceAttachmentId: idSchema.nullable().default(null),
   target: z.discriminatedUnion('kind', [
-    z.object({ kind: z.literal('page'), documentId: idSchema, workspaceId: idSchema }),
+    z.object({
+      kind: z.literal('page'),
+      documentId: idSchema,
+      workspaceId: idSchema,
+      /**
+       * The run that asked, when an AI run did (issue #406, stage 3): a run
+       * paid by the person's own connection never has its picture paid by a
+       * shared key. Absent for a browser or an external agent.
+       */
+      runId: idSchema.optional(),
+    }),
     z.object({
       kind: z.literal('conversation'),
       conversationId: idSchema,

@@ -148,7 +148,7 @@ export function createImageGenerationProcessor(dependencies: ImageGenerationDepe
       key = await dependencies.companionKeyFor(payload.workspaceId, {
         purpose: 'image',
         principal: { kind: 'user', userId: payload.userId },
-        anchorRunId: payload.target.kind === 'conversation' ? payload.target.runId : null,
+        anchorRunId: payload.target.runId ?? null,
       });
     } catch (error: unknown) {
       if (error instanceof WorkspaceKeyUnreadableError) {
