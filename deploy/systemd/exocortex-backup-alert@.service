@@ -16,5 +16,5 @@ SyslogIdentifier=exocortex-backup-alert
 # The system journal is readable to the systemd-journal group, which only this
 # unit adds, so no sudo is needed and nothing here can gain privileges.
 SupplementaryGroups=systemd-journal
-NoNewPrivileges=yes
+NoNewPrivileges=true
 PrivateTmp=true
