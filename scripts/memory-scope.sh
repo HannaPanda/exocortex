@@ -14,8 +14,10 @@
 #   build       EXOCORTEX_BUILD_MEMORY_MAX, default 5G
 #               every other heavy step of build.sh: each package's build,
 #               oxlint, ESLint, the gate tests and the test suites. The largest
-#               measured: oxlint 3.0 GB, a cold `next build` 2.8 GB, the gate
-#               tests 2.7 GB.
+#               measured: a cold `next build` 2.8 GB, the gate tests 2.7 GB,
+#               oxlint 2.6 GB with the Go ceiling build.sh gives its type
+#               checker (GOMEMLIMIT=2GiB) and 3.5 to 4.0 GB without it
+#               (2026-12-17, issue #181).
 #   lab         EXOCORTEX_LAB_MEMORY_MAX, default 3G
 #               the security lab (issue #181, security-lab/scripts/lab.sh):
 #               its host-side Node steps run in this scope, and its

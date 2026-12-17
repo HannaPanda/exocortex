@@ -635,10 +635,15 @@ step pushed into swap thrashes the whole host instead of failing, and
 `OOMPolicy=continue`, so the script inside the scope survives to say what
 happened.
 
-| Variable                         | Default | Applies to                                             | Measured peak (2026-11-28)                                 |
-| -------------------------------- | ------- | ------------------------------------------------------ | ---------------------------------------------------------- |
-| `EXOCORTEX_TYPECHECK_MEMORY_MAX` | `4G`    | `pnpm typecheck` (by hand too: `scripts/typecheck.sh`) | 2.6 GB uncached, each tsc admitted by its measured peak    |
-| `EXOCORTEX_BUILD_MEMORY_MAX`     | `5G`    | builds, linters, gate tests, test suites               | oxlint 3.0 GB, cold `next build` 2.8 GB, gate tests 2.7 GB |
+| Variable                         | Default | Applies to                                             | Measured peak                                                           |
+| -------------------------------- | ------- | ------------------------------------------------------ | ----------------------------------------------------------------------- |
+| `EXOCORTEX_TYPECHECK_MEMORY_MAX` | `4G`    | `pnpm typecheck` (by hand too: `scripts/typecheck.sh`) | 2.6 GB uncached, each tsc admitted by its measured peak (2026-11-28)    |
+| `EXOCORTEX_BUILD_MEMORY_MAX`     | `5G`    | builds, linters, gate tests, test suites               | cold `next build` 2.8 GB, gate tests 2.7 GB, oxlint 2.6 GB (2026-12-17) |
+
+oxlint's figure is with `GOMEMLIMIT=2GiB`, which `build.sh` and the gate test
+give its type checker (a Go program) and which only makes its garbage collector
+work harder near that mark. Without it the same run took 3.5 to 4.0 GB, close
+enough to the 5 GB that the gate test linting the whole repository died there.
 
 Both take a size systemd understands (`6G`, `3500M`) or `off`, in front of the
 command: `EXOCORTEX_TYPECHECK_MEMORY_MAX=6G bash scripts/deploy.sh`. The limits

@@ -128,9 +128,17 @@ describe('package boundaries (check-dependency-boundaries.mjs)', () => {
 });
 
 describe('the lint policy still has teeth', () => {
-  /** Runs oxlint over one path with the repository's own configuration. */
+  /**
+   * Runs oxlint over one path with the repository's own configuration.
+   *
+   * With the same soft ceiling for its type checker as build.sh's lint step
+   * (`OXLINT_GO_MEMORY_LIMIT` there, which says why): over the whole
+   * repository the Go half of oxlint otherwise lets its garbage grow to 3.5 to
+   * 4 GB before it collects, inside the same 5 GB scope as this test process,
+   * and the green case below died there more than once.
+   */
   function oxlint(relativePath: string): GateResult {
-    return run('pnpm', ['exec', 'oxlint', relativePath]);
+    return run('pnpm', ['exec', 'oxlint', relativePath], { GOMEMLIMIT: '2GiB' });
   }
 
   /** Runs the ESLint remainder over one path. */

@@ -206,16 +206,26 @@ else
 
   # Two linters over the whole repository, in that order. Since issue #84
   # oxlint carries almost all of the policy; since issue #137 it reads the
-  # types too (about 12 s and 2 GB, and it needs the packages' dist from the
-  # build above). ESLint is left with the handful of rules oxlint cannot express
+  # types too (it needs the packages' dist from the build above). ESLint is
+  # left with the handful of rules oxlint cannot express
   # (`eslint.config.mjs` says which, and why). Both run from the root rather
   # than per package, because the root scripts, the deploy helpers,
   # apps/api/scripts and e2e belong to the size policy too and a per-package
   # `src` run never sees them. Neither is a typecheck, which is what issue #95
   # was: those same files had been outside every tsconfig for as long as they
   # had existed.
+  #
+  # OXLINT_GO_MEMORY_LIMIT: the type-aware half is a Go program
+  # (oxlint-tsgolint), and Go collects garbage by growth, not by need. Over the
+  # whole repository it reached 3.5 to 4.0 GB of anonymous memory, most of it
+  # garbage, which is close enough to the 5 GB of the build scope that the gate
+  # test running the same lint died there (issue #181). GOMEMLIMIT is Go's
+  # soft ceiling: it makes the collector run harder near it and never fails a
+  # run. Measured 2026-12-17 on this host: 2.6 GB instead of 3.5 to 4.0, 30 s
+  # instead of 20. scripts/gates.test.ts passes the same value.
+  OXLINT_GO_MEMORY_LIMIT=2GiB
   info "oxlint, whole repository …"
-  heavy "oxlint" pnpm exec oxlint \
+  heavy "oxlint" env GOMEMLIMIT="$OXLINT_GO_MEMORY_LIMIT" pnpm exec oxlint \
     || heavy_failed $? "oxlint found problems" "Run 'pnpm exec oxlint --fix' for the mechanical ones."
 
   info "ESLint, the rules oxlint cannot express …"
