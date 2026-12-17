@@ -29,7 +29,7 @@
       "p1": "Prima di confermare, eXocortex ti mostra cosa accadrà: quali aree di lavoro verranno eliminate completamente perché ne sei l’unico membro, e in quali invece le tue pagine, i tuoi commenti e i tuoi file rimarranno per gli altri membri. Lì comparirà «Account eliminato» al posto del tuo nome.",
       "p2": "Confermi con la tua password. Da quel momento l’account è subito bloccato: tutte le sessioni terminano e tutti i token e le applicazioni collegate perdono l’accesso. Dopo sette giorni un processo in background elimina tutto. Durante questo periodo solo una persona con ruolo di amministratore può annullare l’eliminazione; un nuovo accesso non è possibile.",
       "p3": "Se sei l’unica persona proprietaria di un’area di lavoro in cui ci sono anche altri membri, trasferisci prima la proprietà; altrimenti eXocortex rifiuta l’eliminazione e indica l’area di lavoro interessata. L’ultima persona con ruolo di amministratore non può eliminarsi.",
-      "p4": "Cosa rimane: le copie di backup fino alla loro scadenza (dopo circa sei mesi) e quanto è già stato trasmesso a un fornitore di IA. Scarica prima la tua esportazione dei dati se vuoi conservare qualcosa. Gli agenti possono vedere con exo_account_deletion_preview gli effetti di un’eliminazione, ma non possono eliminare alcun account."
+      "p4": "Cosa rimane: le copie di backup, fino alla loro scadenza dopo circa sei mesi; se una di esse viene ripristinata, eXocortex elimina nuovamente il tuo account all’istante. E ciò che è già stato inviato a un fornitore di IA. Scarica prima la tua esportazione dati se vuoi conservare qualcosa. Gli agenti possono vedere con exo_account_deletion_preview cosa comporterebbe l’eliminazione; non possono eliminare alcun account."
     },
     "where": "Impostazioni, I miei dati."
   },
@@ -1795,6 +1795,17 @@
       "p3": "La chiave viene memorizzata in modo crittografato e successivamente non è più leggibile, nemmeno dall’amministrazione; puoi solo sostituirla o rimuoverla. La chiave per la decrittografia si trova nella configurazione del server e non nel database."
     },
     "where": "Nelle impostazioni sotto Area di lavoro, gruppo IA."
+  },
+  "aufbewahrungsfristen": {
+    "title": "Periodi di conservazione",
+    "summary": "In Amministrazione, Impostazioni, Conservazione stabilisci per quanto tempo eXocortex conserva gli accessi scaduti, le autorizzazioni revocate, il registro di controllo, le prove di eliminazione, gli eventi completati, la cronologia delle esecuzioni IA, le chat inattive, le vecchie versioni delle pagine, il cestino e le voci dei file eliminati. Senza un periodo specificato, tutto rimane come prima.",
+    "details": {
+      "p1": "Ogni tipo di dati ha il proprio periodo espresso in giorni, e «Illimitato» è il valore predefinito ovunque. Un processo in background notturno elimina ciò che è più vecchio, a piccole porzioni e in modo tale che una seconda esecuzione non trovi più nulla. Nel registro scrive solo numeri.",
+      "p2": "Alcune cose rimangono sempre: la versione più recente di ogni pagina, le versioni salvate manualmente, tutto ciò che è ancora in lavorazione e il registro di eliminazione. Una chat IA viene eliminata come se lo facessi a mano; le sue esecuzioni rimangono senza testo nel riepilogo di utilizzo. Una pagina nel cestino viene rimossa insieme a sottopagine e file, e il registro di controllo ne prende nota.",
+      "p3": "Due periodi si trovano altrove, poiché esistevano già: domanda e risposta delle esecuzioni IA sotto IA, le vecchie note nella memoria sotto Memoria. I fatti della memoria rimangono sempre.",
+      "p4": "Il registro di eliminazione garantisce che un account eliminato scompaia di nuovo dopo il ripristino di un backup precedente: ogni backup lo include come file separato, e un comando successivo elimina nuovamente tutti gli account ivi registrati. Ciò che il registro non copre sono i backup stessi (circa sei mesi), i log del server e quanto già presente presso un fornitore di IA. Gli agenti non hanno accesso a queste impostazioni."
+    },
+    "where": "Amministrazione, Impostazioni, Conservazione."
   },
   "einstellungen-geltungsbereiche": {
     "title": "Impostazioni per l’installazione e per area di lavoro",

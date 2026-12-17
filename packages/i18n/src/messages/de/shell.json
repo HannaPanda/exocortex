@@ -486,7 +486,8 @@
         "render": "veröffentlichen pdf export pandoc",
         "projects": "projekt latex build kompilieren",
         "agents": "agenten sitzung postfach",
-        "attachments": "anhänge dateien upload hochladen größe grenze speicher"
+        "attachments": "anhänge dateien upload hochladen größe grenze speicher",
+        "retention": "aufbewahrung frist fristen löschen löschfrist dsgvo datenschutz retention papierkorb protokoll sitzungen"
       },
       "menu": "Einstellungen",
       "menuKeywords": "einstellungen settings optionen konfiguration",

@@ -486,7 +486,8 @@
         "render": "pubblica pdf esporta pandoc",
         "projects": "progetto latex build compila",
         "agents": "agenti sessione casella di posta",
-        "attachments": "allegati file upload caricare carica dimensione limite spazio archiviazione memoria"
+        "attachments": "allegati file upload caricare carica dimensione limite spazio archiviazione memoria",
+        "retention": "conservazione termine termini cancellare scadenza gdpr privacy retention cestino registro sessioni"
       },
       "menu": "Impostazioni",
       "menuKeywords": "impostazioni settings opzioni configurazione",

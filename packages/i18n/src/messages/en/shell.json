@@ -486,7 +486,8 @@
         "render": "publish pdf export pandoc",
         "projects": "project latex build compile",
         "agents": "agents session inbox",
-        "attachments": "attachments files upload uploaded size limit storage"
+        "attachments": "attachments files upload uploaded size limit storage",
+        "retention": "retention period periods delete deletion period gdpr privacy trash log sessions"
       },
       "menu": "Settings",
       "menuKeywords": "settings options configuration preferences",

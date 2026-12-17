@@ -549,6 +549,10 @@ export class QueueRegistry {
     // Every ten minutes: a deletion whose grace period ended runs within ten
     // minutes of it, and one whose worker stopped resumes as soon (issue #150).
     await schedule('run-account-deletions', { every: 600_000 });
+    // Daily, after the other prunes and before the payload prune (issue #150
+    // stage 3): one indexed query per retention setting that is switched on,
+    // and nothing at all while every `retention.*` setting is 0, the default.
+    await schedule('apply-retention', { pattern: '10 5 * * *' });
     // Every ten minutes while there are passages without a heading, and
     // nothing afterwards (issue #118). Same shape and same reason as the
     // sweep above: it enqueues ordinary re-indexing, which writes the anchor

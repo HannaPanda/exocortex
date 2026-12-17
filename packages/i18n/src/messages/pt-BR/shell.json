@@ -486,7 +486,8 @@
         "render": "publicar pdf exportação pandoc",
         "projects": "projeto latex build compilar",
         "agents": "agentes sessão caixa de entrada",
-        "attachments": "anexos arquivos upload enviar tamanho limite armazenamento"
+        "attachments": "anexos arquivos upload enviar tamanho limite armazenamento",
+        "retention": "retenção prazo prazos excluir prazo de exclusão lgpd privacidade retention lixeira registro sessões"
       },
       "menu": "Configurações",
       "menuKeywords": "configurações settings opções configuração",

@@ -125,7 +125,7 @@ describe('SETTING_NUMBER_RANGES', () => {
 });
 
 describe('SETTING_ZERO_MEANS', () => {
-  it('lists the eight settings where 0 means no limit, each one accepting 0', () => {
+  it('lists the eighteen settings where 0 means no limit, each one accepting 0', () => {
     expect(Object.keys(SETTING_ZERO_MEANS).sort()).toEqual(
       [
         'agents.journalRetentionDays',
@@ -136,6 +136,16 @@ describe('SETTING_ZERO_MEANS', () => {
         'memory.retentionDays',
         'projects.buildRetentionDays',
         'render.jobRetentionDays',
+        'retention.aiRunEventDays',
+        'retention.auditLogDays',
+        'retention.deletedFileDays',
+        'retention.deletionReceiptDays',
+        'retention.expiredSessionDays',
+        'retention.inactiveChatDays',
+        'retention.outboxDays',
+        'retention.revokedAccessDays',
+        'retention.trashDays',
+        'retention.weeklySnapshotDays',
       ].sort(),
     );
     for (const key of Object.keys(SETTING_ZERO_MEANS) as SettingKey[]) {
@@ -379,5 +389,23 @@ describe('updateWorkspaceSettingsRequestSchema', () => {
   it('accepts a reset-only request', () => {
     const parsed = updateWorkspaceSettingsRequestSchema.parse({ reset: ['ai.systemPrompt'] });
     expect(parsed.reset).toEqual(['ai.systemPrompt']);
+  });
+});
+
+describe('retention periods (issue #150 stage 3, ADR-132)', () => {
+  const retentionKeys = SETTING_KEYS.filter((key) => key.startsWith('retention.'));
+
+  it('default to 0, keep for ever, so a deployment deletes nothing it did not delete before', () => {
+    const defaults = settingsSchema.parse({});
+
+    expect(retentionKeys.length).toBeGreaterThanOrEqual(10);
+    for (const key of retentionKeys) {
+      expect(defaults[key]).toBe(0);
+      expect(SETTING_ZERO_MEANS[key]).toBe('unlimited');
+    }
+  });
+
+  it('are the deployment’s to set, never a workspace’s', () => {
+    for (const key of retentionKeys) expect(SETTING_SCOPES[key]).toBe('deployment');
   });
 });

@@ -29,7 +29,7 @@
       "p1": "Avant que tu ne confirmes quoi que ce soit, eXocortex te montre ce qui va se passer : quels espaces de travail seront intégralement supprimés parce que tu en es l’unique membre, et dans lesquels tes pages, commentaires et fichiers resteront accessibles aux autres membres. La mention « Compte supprimé » y remplacera alors ton nom.",
       "p2": "Tu confirmes avec ton mot de passe. Le compte est ensuite immédiatement bloqué : toutes les sessions prennent fin, tous les jetons et toutes les applications connectées perdent leur accès. Au bout de sept jours, une tâche en arrière-plan supprime l’ensemble des données. Pendant ce délai, seule une personne administratrice peut annuler la suppression, et toute nouvelle connexion est impossible.",
       "p3": "Si tu es l’unique propriétaire d’un espace de travail comprenant d’autres personnes, transfères-en d’abord la propriété ; sinon, eXocortex refusera la suppression et indiquera l’espace de travail concerné. La dernière personne administratrice ne peut pas supprimer son propre compte.",
-      "p4": "Ce qui subsiste : les copies de sauvegarde jusqu’à leur expiration après environ six mois, ainsi que ce qui a déjà été transmis à un fournisseur d’IA. Télécharge au préalable ton export de données si tu souhaites en conserver une copie. Les agents peuvent voir l’impact d’une suppression avec exo_account_deletion_preview ; ils ne peuvent supprimer aucun compte."
+      "p4": "Ce qui subsiste : les copies de sauvegarde, jusqu’à leur expiration après environ six mois ; si l’une d’elles est restaurée, eXocortex y supprime aussitôt ton compte à nouveau. Et ce qui a déjà été transmis à un fournisseur d’IA. Télécharge au préalable ton export de données si tu souhaites conserver quelque chose. Les agents peuvent voir avec exo_account_deletion_preview ce qu’entraînerait une suppression ; ils ne peuvent supprimer aucun compte."
     },
     "where": "Paramètres, Mes données."
   },
@@ -1795,6 +1795,17 @@
       "p3": "La clé est stockée chiffrée et ne peut plus être lue par la suite, même pas par l’administration ; tu peux uniquement la remplacer ou la supprimer. La clé de déchiffrement se trouve dans la configuration du serveur et non dans la base de données."
     },
     "where": "Dans les paramètres sous Espace de travail, groupe IA."
+  },
+  "aufbewahrungsfristen": {
+    "title": "Délais de conservation",
+    "summary": "Sous Administration, Paramètres, Conservation, tu détermines combien de temps eXocortex conserve les sessions expirées, les accès révoqués, le journal d’audit, les preuves de suppression, les événements terminés, le déroulement des exécutions d’IA, les discussions inactives, les anciennes versions de page, la corbeille et les entrées de fichiers supprimés. Sans délai configuré, tout reste comme avant.",
+    "details": {
+      "p1": "Chaque type de données a son propre délai en jours, et « Illimité » est la valeur par défaut partout. Une tâche de fond nocturne supprime par petits lots ce qui est plus ancien, de sorte qu’un second passage ne trouve plus rien. Elle n’inscrit que des chiffres dans le journal.",
+      "p2": "Certains éléments restent toujours : la version la plus récente de chaque page, les versions enregistrées manuellement, tout ce qui est encore en cours de traitement, ainsi que le registre des suppressions. Une discussion d’IA est supprimée comme si elle l’était à la main ; ses exécutions restent dans l’aperçu d’utilisation sans leur texte. Une page dans la corbeille disparaît avec ses sous-pages et ses fichiers, et le journal d’audit le consigne.",
+      "p3": "Deux délais se trouvent ailleurs car ils existaient déjà : la question et la réponse des exécutions d’IA sous IA, et les anciennes notes dans la mémoire sous Mémoire. Les faits de la mémoire restent toujours.",
+      "p4": "Le registre des suppressions garantit qu’un compte supprimé disparaît à nouveau après la restauration d’une sauvegarde plus ancienne : chaque sauvegarde l’embarque sous forme de fichier distinct, et une commande supprime ensuite à nouveau tous les comptes qui y figurent. Ce que le registre n’atteint pas, ce sont les sauvegardes elles-mêmes (environ six mois), les journaux du serveur et ce qui se trouve déjà chez un fournisseur d’IA. Les agents n’ont aucun accès à ces paramètres."
+    },
+    "where": "Administration, Paramètres, Conservation."
   },
   "einstellungen-geltungsbereiche": {
     "title": "Paramètres pour l’installation et par espace de travail",

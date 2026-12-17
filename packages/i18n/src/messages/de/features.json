@@ -29,7 +29,7 @@
       "p1": "Bevor du etwas bestätigst, zeigt dir eXocortex, was passiert: welche Arbeitsbereiche komplett gelöscht werden, weil du dort das einzige Mitglied bist, und in welchen deine Seiten, Kommentare und Dateien für die anderen Mitglieder bleiben. Dort steht dann „Gelöschtes Konto“ statt deines Namens.",
       "p2": "Du bestätigst mit deinem Passwort. Danach ist das Konto sofort gesperrt: alle Anmeldungen enden, alle Token und verbundenen Anwendungen verlieren ihren Zugang. Nach sieben Tagen löscht ein Hintergrundjob alles. In dieser Zeit kann nur eine Admin-Person die Löschung zurücknehmen, eine neue Anmeldung geht nicht.",
       "p3": "Bist du die einzige Eigentümerin oder der einzige Eigentümer eines Arbeitsbereichs, in dem auch andere sind, übertrage das zuerst; sonst lehnt eXocortex die Löschung ab und nennt den Arbeitsbereich. Die letzte Admin-Person kann sich nicht löschen.",
-      "p4": "Was bleibt: Sicherungskopien, bis sie nach etwa sechs Monaten ablaufen, und was schon an einen KI-Anbieter gegangen ist. Lade vorher deinen Datenexport herunter, wenn du etwas behalten willst. Agenten sehen mit exo_account_deletion_preview, was eine Löschung bewirken würde; löschen können sie kein Konto."
+      "p4": "Was bleibt: Sicherungskopien, bis sie nach etwa sechs Monaten ablaufen; wird eine davon zurückgespielt, löscht eXocortex dein Konto dort gleich wieder. Und was schon an einen KI-Anbieter gegangen ist. Lade vorher deinen Datenexport herunter, wenn du etwas behalten willst. Agenten sehen mit exo_account_deletion_preview, was eine Löschung bewirken würde; löschen können sie kein Konto."
     },
     "where": "Einstellungen, Meine Daten."
   },
@@ -1795,6 +1795,17 @@
       "p3": "Der Schlüssel wird verschlüsselt abgelegt und ist danach nicht mehr auslesbar, auch nicht von der Verwaltung; du kannst ihn nur ersetzen oder entfernen. Der Schlüssel zum Entschlüsseln liegt in der Serverkonfiguration und nicht in der Datenbank."
     },
     "where": "In den Einstellungen unter Arbeitsbereich, Gruppe KI."
+  },
+  "aufbewahrungsfristen": {
+    "title": "Aufbewahrungsfristen",
+    "summary": "Unter Verwaltung, Einstellungen, Aufbewahrung legst du fest, wie lange eXocortex abgelaufene Anmeldungen, widerrufene Zugänge, das Prüfprotokoll, Löschnachweise, erledigte Ereignisse, den Ablauf von KI-Läufen, inaktive Chats, alte Seitenstände, den Papierkorb und Einträge gelöschter Dateien aufbewahrt. Ohne Frist bleibt alles wie bisher.",
+    "details": {
+      "p1": "Jede Art von Daten hat ihre eigene Frist in Tagen, und „Unbegrenzt“ ist überall der Standard. Ein nächtlicher Hintergrundjob löscht, was älter ist, in kleinen Portionen und so, dass ein zweiter Lauf nichts mehr findet. Ins Protokoll schreibt er nur Zahlen.",
+      "p2": "Manches bleibt immer: der jüngste Stand jeder Seite, manuell gespeicherte Versionen, alles, was noch in Arbeit ist, und das Löschregister. Ein KI-Chat wird gelöscht wie von Hand, seine Läufe bleiben ohne Text in der Nutzungsübersicht. Eine Seite im Papierkorb geht mit Unterseiten und Dateien, und das Prüfprotokoll vermerkt es.",
+      "p3": "Zwei Fristen stehen an anderer Stelle, weil es sie schon gab: Frage und Antwort von KI-Läufen unter KI, alte Notizen im Gedächtnis unter Gedächtnis. Gedächtnis-Fakten bleiben immer.",
+      "p4": "Das Löschregister sorgt dafür, dass ein gelöschtes Konto nach dem Zurückspielen eines älteren Backups wieder verschwindet: Jede Sicherung trägt es als eigene Datei, und ein Befehl löscht danach alle Konten erneut, die darin stehen. Was das Register nicht erreicht, sind die Backups selbst (etwa sechs Monate), die Protokolle des Servers und was schon bei einem KI-Anbieter liegt. Agenten haben auf diese Einstellungen keinen Zugriff."
+    },
+    "where": "Verwaltung, Einstellungen, Aufbewahrung."
   },
   "einstellungen-geltungsbereiche": {
     "title": "Einstellungen für die Installation und je Arbeitsbereich",

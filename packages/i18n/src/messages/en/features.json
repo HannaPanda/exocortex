@@ -29,7 +29,7 @@
       "p1": "Before you confirm anything, eXocortex shows you what will happen: which workspaces will be completely deleted because you are the only member, and in which ones your pages, comments, and files will remain for the other members. There, “Deleted account” will appear instead of your name.",
       "p2": "You confirm with your password. After that, the account is locked immediately: all sessions end, and all tokens and connected applications lose their access. After seven days, a background job deletes everything. During this time, only an admin can cancel the deletion; logging in again is not possible.",
       "p3": "If you are the sole owner of a workspace that also has other members, transfer ownership first; otherwise eXocortex will refuse the deletion and name the workspace. The last admin cannot delete their account.",
-      "p4": "What remains: backup copies until they expire after about six months, and anything that has already been sent to an AI provider. Download your data export beforehand if you want to keep anything. Agents can use exo_account_deletion_preview to see what a deletion would affect; they cannot delete an account."
+      "p4": "What remains: backups, until they expire after about six months; if one of them is restored, eXocortex deletes your account there right away. And whatever has already been sent to an AI provider. Download your data export beforehand if you want to keep anything. Agents can see what a deletion would do using exo_account_deletion_preview; they cannot delete an account."
     },
     "where": "Settings, My data."
   },
@@ -1795,6 +1795,17 @@
       "p3": "The key is stored encrypted and cannot be read out afterwards, not even by administration; you can only replace or remove it. The key for decryption resides in the server configuration and not in the database."
     },
     "where": "In Settings under Workspace, AI group."
+  },
+  "aufbewahrungsfristen": {
+    "title": "Retention periods",
+    "summary": "Under Administration, Settings, Retention, you define how long eXocortex keeps expired logins, revoked access, the audit log, deletion proofs, completed events, AI run history, inactive chats, old page revisions, the trash, and records of deleted files. Without a period set, everything remains as before.",
+    "details": {
+      "p1": "Each type of data has its own period in days, and “Unlimited” is the default everywhere. A nightly background job deletes anything older in small batches, ensuring a second run finds nothing left. It only writes numbers to the log.",
+      "p2": "Some things are always kept: the latest state of each page, manually saved versions, anything still in progress, and the deletion register. An AI chat is deleted just like doing it manually; its runs remain without text in the usage overview. A page in the trash is deleted along with its subpages and files, and the audit log notes this.",
+      "p3": "Two retention periods are located elsewhere because they already existed: question and answer of AI runs under AI, and old notes in memory under Memory. Memory facts are always kept.",
+      "p4": "The deletion register ensures that a deleted account disappears again after an older backup is restored: every backup carries it as a separate file, and a command then deletes all accounts listed in it again. What the register cannot reach are the backups themselves (about six months), the server logs, and whatever is already with an AI provider. Agents do not have access to these settings."
+    },
+    "where": "Administration, Settings, Retention."
   },
   "einstellungen-geltungsbereiche": {
     "title": "Settings for the installation and per workspace",

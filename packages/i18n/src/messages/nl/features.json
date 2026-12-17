@@ -29,7 +29,7 @@
       "p1": "Voordat je iets bevestigt, laat eXocortex zien wat er gebeurt: welke werkruimtes volledig worden verwijderd omdat je daar het enige lid bent, en in welke je pagina’s, reacties en bestanden voor de andere leden bewaard blijven. Daar staat dan „Verwijderd account” in plaats van je naam.",
       "p2": "Je bevestigt met je wachtwoord. Daarna is het account direct geblokkeerd: alle sessies worden beëindigd, alle tokens en gekoppelde applicaties verliezen hun toegang. Na zeven dagen verwijdert een achtergrondtaak alles. Gedurende deze periode kan alleen een beheerder de verwijdering ongedaan maken; opnieuw inloggen lukt niet.",
       "p3": "Ben je de enige eigenaar van een werkruimte waarin ook anderen zitten, draag dit eigendom dan eerst over; anders weigert eXocortex de verwijdering en noemt de betreffende werkruimte. De laatste beheerder kan zichzelf niet verwijderen.",
-      "p4": "Wat overblijft: reservekopieën, totdat ze na ongeveer zes maanden verlopen, en gegevens die al naar een AI-provider zijn verzonden. Download vooraf je gegevensexport als je iets wilt bewaren. Agenten zien met exo_account_deletion_preview wat een verwijdering teweeg zou brengen; ze kunnen zelf geen account verwijderen."
+      "p4": "Wat overblijft: back-ups, totdat ze na ongeveer zes maanden verlopen; als er eentje wordt teruggezet, verwijdert eXocortex je account daarop direct weer. En wat al naar een AI-aanbieder is verzonden. Download vooraf je gegevensexport als je iets wilt bewaren. Agents zien met exo_account_deletion_preview wat een verwijdering tot gevolg zou hebben; zelf kunnen ze geen account verwijderen."
     },
     "where": "Instellingen, Mijn gegevens."
   },
@@ -1795,6 +1795,17 @@
       "p3": "De sleutel wordt versleuteld opgeslagen en kan daarna niet meer worden uitgelezen, ook niet via het beheer; je kunt hem alleen vervangen of verwijderen. De sleutel voor het ontsleutelen bevindt zich in de serverconfiguratie en niet in de database."
     },
     "where": "In de instellingen onder Werkruimte, groep AI."
+  },
+  "aufbewahrungsfristen": {
+    "title": "Bewaartermijnen",
+    "summary": "Onder Beheer, Instellingen, Bewaartermijnen bepaal je hoe lang eXocortex verlopen aanmeldingen, ingetrokken toegangen, het auditlogboek, verwijderbewijzen, voltooide gebeurtenissen, het verloop van AI-runs, inactieve chats, oude paginastanden, de prullenbak en vermeldingen van verwijderde bestanden bewaart. Zonder termijn blijft alles zoals voorheen.",
+    "details": {
+      "p1": "Elk type gegevens heeft zijn eigen termijn in dagen, en „Onbeperkt” is overal de standaard. Een nachtelijke achtergrondtaak verwijdert wat ouder is, in kleine porties en zodanig dat een tweede run niets meer vindt. In het logboek schrijft deze alleen getallen.",
+      "p2": "Sommige zaken blijven altijd bewaard: de meest recente stand van elke pagina, handmatig opgeslagen versies, alles wat nog onderhanden is en het verwijderregister. Een AI-chat wordt net zoals met de hand verwijderd; de bijbehorende runs blijven zonder tekst in het gebruiksoverzicht staan. Een pagina in de prullenbak verdwijnt met subpagina’s en bestanden, en het auditlogboek maakt hier melding van.",
+      "p3": "Twee termijnen staan op een andere plek omdat ze al bestonden: vraag en antwoord van AI-runs onder AI, oude notities in het geheugen onder Geheugen. Feiten in het geheugen blijven altijd bewaard.",
+      "p4": "Het verwijderregister zorgt ervoor dat een verwijderd account na het terugzetten van een oudere back-up opnieuw verdwijnt: elke back-up bevat dit als apart bestand, en een opdracht verwijdert daarna opnieuw alle accounts die daarin vermeld staan. Waar het register geen vat op heeft, zijn de back-ups zelf (ongeveer zes maanden), de serverlogboeken en wat al bij een AI-aanbieder ligt. Agents hebben geen toegang tot deze instellingen."
+    },
+    "where": "Beheer, Instellingen, Bewaartermijnen."
   },
   "einstellungen-geltungsbereiche": {
     "title": "Instellingen voor de installatie en per werkruimte",

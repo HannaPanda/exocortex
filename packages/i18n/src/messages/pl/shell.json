@@ -486,7 +486,8 @@
         "render": "publikowanie pdf eksport pandoc",
         "projects": "projekt latex build kompilacja",
         "agents": "agenci sesja skrzynka",
-        "attachments": "załączniki pliki upload przesyłanie rozmiar limit pamięć"
+        "attachments": "załączniki pliki upload przesyłanie rozmiar limit pamięć",
+        "retention": "przechowywanie okres okresy usuwanie retencja rodo ochrona danych kosz dziennik sesje"
       },
       "menu": "Ustawienia",
       "menuKeywords": "ustawienia settings opcje konfiguracja",

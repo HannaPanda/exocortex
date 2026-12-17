@@ -238,7 +238,8 @@
     "render": "Publishing",
     "projects": "Projects",
     "agents": "Agents",
-    "attachments": "Attachments"
+    "attachments": "Attachments",
+    "retention": "Retention"
   },
   "keys": {
     "ai": {
@@ -765,6 +766,48 @@
       "workspaceStorageLimitBytes": {
         "label": "Storage limit per workspace",
         "help": "The maximum amount of space a workspace can use for its files and thumbnails, including on pages in the trash. Any upload beyond this limit is rejected, while what is already stored remains. The installation limit serves as an upper bound for every workspace; an individual workspace limit can only be stricter and is set exclusively by an admin. You can see the usage under Administration, Storage."
+      }
+    },
+    "retention": {
+      "expiredSessionDays": {
+        "label": "Delete expired sessions after (days)",
+        "help": "How long after expiring to keep expired sessions (with IP address and browser) and expired verification tokens for password resets and email verification. None of them can be used anymore. “Unlimited” is the previous behavior."
+      },
+      "revokedAccessDays": {
+        "label": "Delete revoked access after (days)",
+        "help": "How long after revocation or expiration to keep API tokens, connected app sessions (OAuth), page shares, and public links. Until then, lists still show when access ended. Active access is never touched."
+      },
+      "auditLogDays": {
+        "label": "Keep audit log for (days)",
+        "help": "How long entries remain in the audit log: who changed members, shares, and settings, and who permanently deleted pages. Entries can include page titles and file names."
+      },
+      "deletionReceiptDays": {
+        "label": "Keep deletion receipts for (days)",
+        "help": "How long receipts of completed or canceled account deletions remain in the “Account deletions” list: identifier, timestamps, steps, and counts, without name or address. The deletion register used to re-delete after restoring from a backup is separate and kept forever."
+      },
+      "outboxDays": {
+        "label": "Keep processed events for (days)",
+        "help": "How long processed entries remain in the event queue (outbox) through which indexing, automations, and workflows learn about changes. They only contain identifiers. Unprocessed entries are never deleted."
+      },
+      "aiRunEventDays": {
+        "label": "Keep AI run timelines for (days)",
+        "help": "How long the timeline of a completed AI run (turns, tool calls, duration) stays visible in the run inspector. The run itself remains in the usage overview with model, tokens, and cost. Prompt and response have their own retention period under AI, “Keep AI text”."
+      },
+      "inactiveChatDays": {
+        "label": "Delete inactive AI chats after (days)",
+        "help": "How long after the last message an AI chat is kept, including archived ones. After that, it is permanently deleted, just like deleting manually: messages and images are gone, while runs remain without text as numbers in the usage overview. Careful: this affects everyone’s chats."
+      },
+      "weeklySnapshotDays": {
+        "label": "Delete weekly page snapshots after (days)",
+        "help": "Older page revisions were previously kept once a week indefinitely. With a limit, they are removed once they reach this age. The latest revision of every page is always kept, as are manually saved versions and snapshots used to undo agent writes. A value lower than daily thinning (activity) acts like that value."
+      },
+      "trashDays": {
+        "label": "Empty trash after (days)",
+        "help": "How long a page remains in the trash before it and its subpages and files are permanently deleted, just like using “Delete permanently”. The audit log records this. Memory workspaces have their own retention period under Memory."
+      },
+      "deletedFileDays": {
+        "label": "Remove deleted file records after (days)",
+        "help": "A deleted file loses its contents and extracted text immediately. A record with the file name, size, and type remains until the page is permanently deleted. With a limit, it also disappears after this many days."
       }
     }
   },

@@ -78,6 +78,34 @@ describe('pruneSnapshotIds', () => {
   });
 });
 
+describe('pruneSnapshotIds with a weekly limit (issue #150 stage 3)', () => {
+  const snapshots = [
+    { id: 'daily', createdAt: daysAgo(20) },
+    { id: 'weekly-young', createdAt: daysAgo(40) },
+    { id: 'weekly-old', createdAt: daysAgo(100) },
+    { id: 'weekly-older', createdAt: daysAgo(200) },
+  ];
+
+  it('changes nothing without a limit, which is the default', () => {
+    expect(pruneSnapshotIds(snapshots, { fullCutoff, dailyCutoff })).toEqual([]);
+  });
+
+  it('deletes every weekly version older than the limit, and nothing younger', () => {
+    const weeklyCutoff = daysAgo(90);
+    const deleted = pruneSnapshotIds(snapshots, { fullCutoff, dailyCutoff, weeklyCutoff });
+
+    expect(deleted.sort()).toEqual(['weekly-old', 'weekly-older']);
+  });
+
+  it('leaves the newest version of a page to the caller: it goes into keep', () => {
+    const only = [{ id: 'last', createdAt: daysAgo(400) }];
+    const cutoffs = { fullCutoff, dailyCutoff, weeklyCutoff: daysAgo(90) };
+
+    expect(pruneSnapshotIds(only, cutoffs)).toEqual(['last']);
+    expect(snapshotsToThin(only, cutoffs, new Set(['last']), 100)).toEqual([]);
+  });
+});
+
 describe('snapshotsToThin (issue #235)', () => {
   const cutoffs = { fullCutoff, dailyCutoff };
   // Twelve o'clock ten days back, and five versions in the hours before it:

@@ -238,7 +238,8 @@
     "render": "Publiceren",
     "projects": "Projecten",
     "agents": "Agents",
-    "attachments": "Bijlagen"
+    "attachments": "Bijlagen",
+    "retention": "Bewaartermijn"
   },
   "keys": {
     "ai": {
@@ -765,6 +766,48 @@
       "workspaceStorageLimitBytes": {
         "label": "Opslaglimiet per werkruimte",
         "help": "Hoeveel ruimte een werkruimte met zijn bestanden en voorvertoningen maximaal mag innemen, ook op pagina’s in de prullenbak. Een upload daarboven wordt geweigerd; wat al is opgeslagen, blijft behouden. De limiet van de installatie geldt voor elke werkruimte als bovengrens; een eigen limiet voor een werkruimte kan alleen strenger zijn en wordt alleen door een beheerder ingesteld. Het verbruik wordt weergegeven onder Beheer, Opslag."
+      }
+    },
+    "retention": {
+      "expiredSessionDays": {
+        "label": "Verlopen sessies verwijderen na (dagen)",
+        "help": "Zo lang na afloop blijven verlopen sessies (met IP-adres en browser) en verlopen verificatiewaarden voor wachtwoordherstel en e-mailbevestiging bewaard. Geen van deze kan nog worden gebruikt. „Onbeperkt” is het huidige gedrag."
+      },
+      "revokedAccessDays": {
+        "label": "Ingetrokken toegang verwijderen na (dagen)",
+        "help": "Zo lang na intrekking of afloop blijven API-tokens, aanmeldingen van gekoppelde apps (OAuth), paginadelingen en openbare links bewaard. Tot die tijd kun je in de lijsten nog zien wanneer een toegang is beëindigd. Actieve toegangen worden nooit aangeraakt."
+      },
+      "auditLogDays": {
+        "label": "Auditlogboek bewaren (dagen)",
+        "help": "Zo lang blijven vermeldingen in het auditlogboek bewaard: wie leden, delingen en instellingen heeft gewijzigd en wie pagina’s definitief heeft verwijderd. De vermeldingen kunnen paginatitels en bestandsnamen bevatten."
+      },
+      "deletionReceiptDays": {
+        "label": "Verwijderbewijzen bewaren (dagen)",
+        "help": "Zo lang blijft het bewijs van een voltooide of geannuleerde accountverwijdering in de lijst „Accountverwijderingen” staan: id, tijdstippen, stappen en aantallen, zonder naam en adres. Het verwijderregister, waarmee na een herstel via een back-up opnieuw wordt verwijderd, staat hier los van en blijft altijd bewaard."
+      },
+      "outboxDays": {
+        "label": "Afgehandelde gebeurtenissen bewaren (dagen)",
+        "help": "Zo lang blijven verwerkte vermeldingen in de gebeurtenissenwachtrij (outbox) bewaard, waarmee indexering, automatiseringen en workflows op de hoogte worden gebracht van wijzigingen. Ze bevatten alleen id’s. Nog niet verwerkte vermeldingen worden nooit verwijderd."
+      },
+      "aiRunEventDays": {
+        "label": "Verloop van AI-runs bewaren (dagen)",
+        "help": "Zo lang blijft het verloop van een voltooide AI-run (rondes, tool-aanroepen, duur) zichtbaar in de run-inspector. De run zelf blijft met model, tokens en kosten zichtbaar in het gebruiksoverzicht. Vraag en antwoord hebben een eigen termijn onder AI, „AI-teksten bewaren”."
+      },
+      "inactiveChatDays": {
+        "label": "Inactieve AI-chats verwijderen na (dagen)",
+        "help": "Zo lang na het laatste bericht blijft een AI-chat bewaard, ook een gearchiveerde. Daarna wordt deze definitief verwijderd, net zoals bij handmatig verwijderen: berichten en afbeeldingen zijn weg, de runs blijven zonder tekst als getallen in het gebruiksoverzicht staan. Let op: dit geldt voor de chats van alle personen."
+      },
+      "weeklySnapshotDays": {
+        "label": "Wekelijkse paginastanden verwijderen na (dagen)",
+        "help": "Oudere versies van een pagina worden tot nu toe voor onbepaalde tijd één keer per week bewaard. Met een termijn verdwijnen ze na deze periode. De recentste versie van elke pagina blijft altijd bewaard, net als handmatig opgeslagen versies en standen waarmee een schrijfactie van een agent ongedaan kan worden gemaakt. Een waarde lager dan de dagelijkse uitdunning (activiteit) werkt als zodanig."
+      },
+      "trashDays": {
+        "label": "Prullenbak legen na (dagen)",
+        "help": "Zo lang blijft een pagina in de prullenbak staan voordat deze met subpagina’s en bestanden definitief wordt verwijderd, net als bij „Definitief verwijderen”. Het auditlogboek legt dit vast. Geheugen-werkruimtes hebben hun eigen termijn onder Geheugen."
+      },
+      "deletedFileDays": {
+        "label": "Vermeldingen van verwijderde bestanden wissen na (dagen)",
+        "help": "Een verwijderd bestand verliest direct zijn inhoud en uitgelezen tekst. Er blijft een vermelding over met bestandsnaam, grootte en type, die blijft staan totdat de pagina definitief wordt verwijderd. Met een termijn verdwijnt ook deze vermelding na dit aantal dagen."
       }
     }
   },

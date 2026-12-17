@@ -29,7 +29,7 @@
       "p1": "Antes de confirmar, o eXocortex mostra o que vai acontecer: quais espaços de trabalho serão excluídos por completo por você ser a única pessoa membro, e em quais suas páginas, comentários e arquivos continuarão disponíveis para os outros membros. Neles, aparecerá “Conta excluída” no lugar do seu nome.",
       "p2": "Você confirma com sua senha. Em seguida, a conta é bloqueada na hora: todas as sessões ativas são encerradas e todos os tokens e aplicativos conectados perdem o acesso. Após sete dias, uma tarefa em segundo plano apaga tudo. Durante esse período, apenas uma pessoa com função de admin pode desfazer a exclusão; não é possível fazer login novamente.",
       "p3": "Se você for a única pessoa com propriedade de um espaço de trabalho que conta com outros membros, transfira-o antes; do contrário, o eXocortex recusa a exclusão e indica o espaço de trabalho em questão. A última pessoa com função de admin não pode se excluir.",
-      "p4": "O que permanece: cópias de segurança até expirarem após cerca de seis meses, além do que já foi enviado a um provedor de IA. Baixe a sua exportação de dados com antecedência se quiser guardar algo. Agentes conseguem ver o impacto de uma exclusão com exo_account_deletion_preview, mas não podem excluir nenhuma conta."
+      "p4": "O que permanece: cópias de segurança até expirarem após cerca de seis meses; se uma delas for restaurada, o eXocortex excluirá sua conta novamente de imediato. E o que já foi enviado a um provedor de IA. Baixe sua exportação de dados antes se quiser manter algo. Agentes veem com exo_account_deletion_preview o que uma exclusão causaria; eles não podem excluir nenhuma conta."
     },
     "where": "Configurações, Meus dados."
   },
@@ -1795,6 +1795,17 @@
       "p3": "A chave é gravada criptografada e não pode mais ser lida depois, nem mesmo pela administração; você só pode substituí-la ou removê-la. A chave de descriptografia fica na configuração do servidor, e não no banco de dados."
     },
     "where": "Nas configurações em Espaço de trabalho, grupo IA."
+  },
+  "aufbewahrungsfristen": {
+    "title": "Prazos de retenção",
+    "summary": "Em Administração, Configurações, Retenção você define por quanto tempo o eXocortex retém sessões expiradas, acessos revogados, o registro de auditoria, comprovantes de exclusão, eventos concluídos, o histórico de execuções de IA, chats inativos, versões antigas de páginas, a lixeira e entradas de arquivos excluídos. Sem um prazo definido, tudo permanece como antes.",
+    "details": {
+      "p1": "Cada tipo de dado tem seu próprio prazo em dias, e „Ilimitado“ é o padrão em todos os casos. Uma tarefa em segundo plano executada à noite exclui o que for mais antigo, em pequenas porções e de forma que uma segunda execução não encontre mais nada. No log, ela registra apenas números.",
+      "p2": "Algumas coisas sempre permanecem: a versão mais recente de cada página, versões salvas manualmente, tudo o que ainda estiver em andamento e o registro de exclusões. Um chat de IA é excluído como se fosse feito manualmente; suas execuções permanecem sem texto na visão geral de uso. Uma página na lixeira é removida com suas subpáginas e arquivos, e o registro de auditoria anota isso.",
+      "p3": "Dois prazos ficam em outro lugar por já existirem anteriormente: pergunta e resposta de execuções de IA em IA, notas antigas na memória em Memória. Fatos da memória sempre permanecem.",
+      "p4": "O registro de exclusões garante que uma conta excluída desapareça novamente após a restauração de um backup antigo: cada cópia de segurança o carrega como um arquivo próprio, e um comando exclui em seguida todas as contas listadas nele. O que o registro não alcança são os próprios backups (cerca de seis meses), os logs do servidor e o que já estiver em um provedor de IA. Agentes não têm acesso a essas configurações."
+    },
+    "where": "Administração, Configurações, Retenção."
   },
   "einstellungen-geltungsbereiche": {
     "title": "Configurações da instalação e por espaço de trabalho",

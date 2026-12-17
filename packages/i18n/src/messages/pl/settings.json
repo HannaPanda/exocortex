@@ -238,7 +238,8 @@
     "render": "Publikowanie",
     "projects": "Projekty",
     "agents": "Agenci",
-    "attachments": "Załączniki"
+    "attachments": "Załączniki",
+    "retention": "Przechowywanie"
   },
   "keys": {
     "ai": {
@@ -765,6 +766,48 @@
       "workspaceStorageLimitBytes": {
         "label": "Limit pamięci na obszar roboczy",
         "help": "Maksymalna ilość miejsca, jaką obszar roboczy może zająć wraz ze swoimi plikami i miniaturami, wliczając strony w koszu. Przesyłanie plików powyżej tego limitu zostanie odrzucone; to, co już zapisano, pozostanie nienaruszone. Limit instalacji stanowi górną granicę dla każdego obszaru roboczego; własny limit obszaru roboczego może być jedynie bardziej rygorystyczny i może go ustawić tylko administrator. Zużycie pamięci można sprawdzić w sekcji Administracja, Pamięć."
+      }
+    },
+    "retention": {
+      "expiredSessionDays": {
+        "label": "Usuwanie wygasłych sesji po (dni)",
+        "help": "Tyle czasu po wygaśnięciu przechowywane są wygasłe sesje (z adresem IP i przeglądarką) oraz wygasłe tokeny resetowania hasła i weryfikacji e-maila. Żadne z nich nie może być już użyte. „Bez ograniczeń” odpowiada dotychczasowemu zachowaniu."
+      },
+      "revokedAccessDays": {
+        "label": "Usuwanie cofniętych dostępów po (dni)",
+        "help": "Tyle czasu po cofnięciu lub wygaśnięciu przechowywane są tokeny API, logowania połączonych aplikacji (OAuth), udostępnienia stron i linki publiczne. Do tego momentu na listach widać jeszcze, kiedy dostęp wygasł. Aktywne dostępy nigdy nie są modyfikowane."
+      },
+      "auditLogDays": {
+        "label": "Przechowywanie dziennika audytu (dni)",
+        "help": "Tyle czasu przechowywane są wpisy w dzienniku audytu: kto modyfikował członków, udostępnienia i ustawienia oraz kto trwale usuwał strony. Wpisy mogą zawierać tytuły stron i nazwy plików."
+      },
+      "deletionReceiptDays": {
+        "label": "Przechowywanie potwierdzeń usunięcia (dni)",
+        "help": "Tyle czasu potwierdzenie ukończonego lub wycofanego usunięcia konta pozostaje na liście „Usunięcia kont”: identyfikator, znaczniki czasu, kroki i liczby, bez nazwiska i adresu. Rejestr usuwania, służący do ponownego usunięcia po przywróceniu z kopii zapasowej, jest od tego oddzielony i pozostaje zawsze."
+      },
+      "outboxDays": {
+        "label": "Przechowywanie przetworzonych zdarzeń (dni)",
+        "help": "Tyle czasu przechowywane są przetworzone wpisy z kolejki zdarzeń (Outbox), za pośrednictwem których indeksowanie, automatyzacje i przepływy pracy dowiadują się o zmianach. Zawierają tylko identyfikatory. Wpisy jeszcze nieprzetworzone nigdy nie są usuwane."
+      },
+      "aiRunEventDays": {
+        "label": "Przechowywanie przebiegu uruchomień AI (dni)",
+        "help": "Tyle czasu przebieg zakończonego uruchomienia AI (rundy, wywołania narzędzi, czas trwania) pozostaje widoczny w inspektorze uruchomień. Samo uruchomienie z modelem, tokenami i kosztami pozostaje w przeglądzie użycia. Pytania i odpowiedzi mają swój własny okres w sekcji AI: „Przechowywanie tekstów AI”."
+      },
+      "inactiveChatDays": {
+        "label": "Usuwanie nieaktywnych czatów AI po (dni)",
+        "help": "Tyle czasu po ostatniej wiadomości czat AI pozostaje zachowany, w tym również zarchiwizowany. Po tym czasie jest trwale usuwany, dokładnie tak jak przy usuwaniu ręcznym: wiadomości i obrazy znikają, a uruchomienia pozostają bez tekstu jako liczby w przeglądzie użycia. Uwaga: dotyczy to czatów wszystkich osób."
+      },
+      "weeklySnapshotDays": {
+        "label": "Usuwanie cotygodniowych migawek stron po (dni)",
+        "help": "Starsze wersje strony są dotychczas przechowywane bezterminowo raz w tygodniu. Po ustawieniu limitu znikają po osiągnięciu tego wieku. Najnowszy stan każdej strony pozostaje zawsze, podobnie jak ręcznie zapisane wersje oraz migawki pozwalające cofnąć zapis dokonany przez agenta. Wartość poniżej dziennego przerzedzania (aktywność) działa tak samo jak ono."
+      },
+      "trashDays": {
+        "label": "Opróżnianie kosza po (dni)",
+        "help": "Tyle czasu strona pozostaje w koszu, zanim zostanie trwale usunięta wraz z podstronami i plikami, tak jak przy opcji „Usuń trwale”. Zostaje to odnotowane w dzienniku audytu. Obszary robocze pamięci mają swój własny okres w sekcji Pamięć."
+      },
+      "deletedFileDays": {
+        "label": "Usuwanie wpisów usuniętych plików po (dni)",
+        "help": "Usunięty plik natychmiast traci swoją zawartość i odczytany tekst. Pozostaje wpis z nazwą pliku, rozmiarem i typem, który utrzymuje się do momentu trwałego usunięcia strony. Po ustawieniu limitu znika on również po podanej liczbie dni."
       }
     }
   },

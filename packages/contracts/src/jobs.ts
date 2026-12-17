@@ -426,6 +426,15 @@ export const maintenanceJobSchema = jobBase.extend({
      * ADR-131). The job itself claims the row, so queueing twice is harmless.
      */
     'run-account-deletions',
+    /**
+     * Applies the deployment's retention periods (issue #150 stage 3,
+     * ADR-132): expired sessions and verification values, revoked or expired
+     * credentials and shares, the audit log, account deletion receipts,
+     * processed outbox rows, AI run timelines, inactive chats, the trash and
+     * the rows of deleted files, each by its own `retention.*` setting. Every
+     * one defaults to 0, which skips it, so the default deletes nothing.
+     */
+    'apply-retention',
   ]),
   /** Optional scope; `null` means all workspaces. */
   workspaceId: idSchema.nullable().default(null),

@@ -238,7 +238,8 @@
     "render": "Publicar",
     "projects": "Proyectos",
     "agents": "Agentes",
-    "attachments": "Archivos adjuntos"
+    "attachments": "Archivos adjuntos",
+    "retention": "Retención"
   },
   "keys": {
     "ai": {
@@ -765,6 +766,48 @@
       "workspaceStorageLimitBytes": {
         "label": "Límite de almacenamiento por espacio de trabajo",
         "help": "Cuánto espacio puede ocupar como máximo un espacio de trabajo con sus archivos y miniaturas, incluidas las páginas de la papelera. Las subidas que lo superen se rechazarán; lo que ya esté guardado se mantendrá. El límite de la instalación se aplica como tope a cada espacio de trabajo; un límite específico para un espacio de trabajo solo puede ser más estricto y únicamente lo establece un admin. Puedes consultar el consumo en Administración, Almacenamiento."
+      }
+    },
+    "retention": {
+      "expiredSessionDays": {
+        "label": "Eliminar sesiones caducadas tras (días)",
+        "help": "Tiempo que se conservan las sesiones caducadas (con dirección IP y navegador) y los valores de confirmación caducados para restablecer la contraseña y verificar el correo electrónico tras vencer. Ya no se puede usar ninguno. «Ilimitado» es el comportamiento anterior."
+      },
+      "revokedAccessDays": {
+        "label": "Eliminar accesos revocados tras (días)",
+        "help": "Tiempo que se conservan los tokens de API, los inicios de sesión de aplicaciones conectadas (OAuth), los usos compartidos de páginas y los enlaces públicos tras su revocación o vencimiento. Hasta entonces, en las listas se puede ver cuándo terminó un acceso. Los accesos activos nunca se modifican."
+      },
+      "auditLogDays": {
+        "label": "Conservar registro de auditoría (días)",
+        "help": "Tiempo que permanecen las entradas en el registro de auditoría: quién modificó miembros, usos compartidos y ajustes, y quién eliminó páginas definitivamente. Las entradas pueden incluir títulos de páginas y nombres de archivos."
+      },
+      "deletionReceiptDays": {
+        "label": "Conservar justificantes de eliminación (días)",
+        "help": "Tiempo que permanece el justificante de una eliminación de cuenta completada o cancelada en la lista «Eliminaciones de cuentas»: identificador, fechas, pasos y números, sin nombre ni dirección. El registro de eliminación, que permite volver a eliminar tras restaurar desde una copia de seguridad, es independiente y se conserva siempre."
+      },
+      "outboxDays": {
+        "label": "Conservar eventos completados (días)",
+        "help": "Tiempo que permanecen las entradas procesadas de la cola de eventos (bandeja de salida), a través de la cual la indexación, las automatizaciones y los flujos de trabajo se enteran de los cambios. Solo contienen identificadores. Las entradas aún no procesadas nunca se eliminan."
+      },
+      "aiRunEventDays": {
+        "label": "Conservar desarrollo de ejecuciones de IA (días)",
+        "help": "Tiempo que permanece visible en el inspector de ejecuciones el desarrollo de una ejecución de IA finalizada (turnos, llamadas a herramientas, duración). La ejecución en sí se conserva con modelo, tokens y costes en el resumen de uso. La pregunta y la respuesta tienen su propio plazo en IA, «Conservar textos de IA»."
+      },
+      "inactiveChatDays": {
+        "label": "Eliminar chats de IA inactivos tras (días)",
+        "help": "Tiempo que se conserva un chat de IA tras el último mensaje, incluidos los archivados. Después se elimina definitivamente, igual que al hacerlo de forma manual: los mensajes y las imágenes desaparecen, y las ejecuciones se conservan sin texto como números en el resumen de uso. Atención: afecta a los chats de todas las personas."
+      },
+      "weeklySnapshotDays": {
+        "label": "Eliminar estados semanales de páginas tras (días)",
+        "help": "Hasta ahora, los estados antiguos de una página se conservaban de forma indefinida una vez por semana. Con un plazo, desaparecen a partir de esa antigüedad. El estado más reciente de cada página se conserva siempre, al igual que las versiones guardadas manualmente y los estados que permiten deshacer una escritura de un agente. Un valor inferior al de la reducción diaria (actividad) tiene el mismo efecto que este último."
+      },
+      "trashDays": {
+        "label": "Vaciar papelera tras (días)",
+        "help": "Tiempo que permanece una página en la papelera antes de eliminarse definitivamente con sus subpáginas y archivos, igual que con «Eliminar definitivamente». Queda registrado en el registro de auditoría. Los espacios de trabajo de memoria tienen su propio plazo en Memoria."
+      },
+      "deletedFileDays": {
+        "label": "Eliminar registros de archivos borrados tras (días)",
+        "help": "Un archivo borrado pierde de inmediato su contenido y su texto extraído. Queda un registro con el nombre del archivo, el tamaño y el tipo, que permanece hasta que la página se elimina definitivamente. Con un plazo, también desaparece tras esa cantidad de días."
       }
     }
   },

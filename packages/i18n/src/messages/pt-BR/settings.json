@@ -238,7 +238,8 @@
     "render": "Publicar",
     "projects": "Projetos",
     "agents": "Agentes",
-    "attachments": "Anexos"
+    "attachments": "Anexos",
+    "retention": "Retenção"
   },
   "keys": {
     "ai": {
@@ -765,6 +766,48 @@
       "workspaceStorageLimitBytes": {
         "label": "Limite de armazenamento por espaço de trabalho",
         "help": "O espaço máximo que um espaço de trabalho pode ocupar com seus arquivos e miniaturas, inclusive em páginas na lixeira. Uploads que excederem o limite serão recusados; o que já estiver salvo é mantido. O limite da instalação serve como teto para cada espaço de trabalho; um limite próprio para um espaço de trabalho só pode ser mais restrito e só é definido por uma pessoa administradora. O consumo é exibido em Administração, Armazenamento."
+      }
+    },
+    "retention": {
+      "expiredSessionDays": {
+        "label": "Excluir sessões expiradas após (dias)",
+        "help": "Tempo pelo qual sessões expiradas (com endereço IP e navegador) e tokens expirados de redefinição de senha e verificação de e-mail permanecem armazenados após expirarem. Nenhum deles pode mais ser usado. „Ilimitado“ é o comportamento anterior."
+      },
+      "revokedAccessDays": {
+        "label": "Excluir acessos revogados após (dias)",
+        "help": "Tempo pelo qual tokens de API, sessões de aplicativos conectados (OAuth), compartilhamentos de página e links públicos permanecem armazenados após a revogação ou expiração. Até lá, ainda é possível ver nas listas quando um acesso foi encerrado. Acessos ativos nunca são afetados."
+      },
+      "auditLogDays": {
+        "label": "Retenção do registro de auditoria (dias)",
+        "help": "Tempo pelo qual as entradas permanecem no registro de auditoria: quem alterou membros, compartilhamentos e configurações, e quem excluiu páginas permanentemente. As entradas podem conter títulos de páginas e nomes de arquivos."
+      },
+      "deletionReceiptDays": {
+        "label": "Retenção de comprovantes de exclusão (dias)",
+        "help": "Tempo pelo qual o comprovante de uma exclusão de conta concluída ou cancelada permanece na lista „Exclusões de contas“: identificador, datas, etapas e números, sem nome nem endereço. O registro de exclusão usado para repetir a exclusão após uma restauração de backup é separado e nunca é removido."
+      },
+      "outboxDays": {
+        "label": "Retenção de eventos concluídos (dias)",
+        "help": "Tempo pelo qual entradas processadas da fila de eventos (outbox) permanecem armazenadas, permitindo que indexação, automações e fluxos de trabalho saibam das alterações. Elas contêm apenas identificadores. Entradas não processadas nunca são excluídas."
+      },
+      "aiRunEventDays": {
+        "label": "Retenção do histórico de execuções de IA (dias)",
+        "help": "Tempo pelo qual o histórico de uma execução de IA concluída (rodadas, chamadas de ferramentas, duração) permanece visível no inspetor de execuções. A execução em si continua na visão geral de uso com modelo, tokens e custos. Pergunta e resposta têm seu próprio prazo em IA, „Retenção de textos de IA“."
+      },
+      "inactiveChatDays": {
+        "label": "Excluir conversas de IA inativas após (dias)",
+        "help": "Tempo pelo qual uma conversa de IA permanece guardada após a última mensagem, inclusive se estiver arquivada. Depois disso, ela é excluída permanentemente, exatamente como na exclusão manual: mensagens e imagens somem, e as execuções continuam sem texto como números na visão geral de uso. Cuidado: isso afeta as conversas de todas as pessoas."
+      },
+      "weeklySnapshotDays": {
+        "label": "Excluir versões semanais de páginas após (dias)",
+        "help": "Até agora, versões mais antigas de uma página são guardadas indefinidamente uma vez por semana. Com um prazo, elas desaparecem a partir dessa idade. A versão mais recente de cada página sempre permanece, assim como versões salvas manualmente e versões que permitem desfazer uma gravação de agente. Um valor inferior ao descarte diário (atividade) funciona como ele."
+      },
+      "trashDays": {
+        "label": "Esvaziar lixeira após (dias)",
+        "help": "Tempo pelo qual uma página permanece na lixeira antes de ser excluída permanentemente com subpáginas e arquivos, como em „Excluir permanentemente“. O registro de auditoria registra a ação. Espaços de trabalho de memória têm seu próprio prazo em Memória."
+      },
+      "deletedFileDays": {
+        "label": "Remover registros de arquivos excluídos após (dias)",
+        "help": "Um arquivo excluído perde seu conteúdo e texto extraído imediatamente. Resta um registro com nome do arquivo, tamanho e tipo, que permanece até que a página seja excluída permanentemente. Com um prazo definido, esse registro também desaparece após esse número de dias."
       }
     }
   },

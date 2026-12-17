@@ -9,6 +9,17 @@ function weekBucket(date: Date): number {
 }
 
 /**
+ * Where the tiers change. `weeklyCutoff`, when set, is where the weekly tier
+ * ends and every version older than it goes (issue #150 stage 3); it is never
+ * later than `dailyCutoff`.
+ */
+export interface SnapshotCutoffs {
+  fullCutoff: Date;
+  dailyCutoff: Date;
+  weeklyCutoff?: Date;
+}
+
+/**
  * Tiered snapshot retention (issue #20, point 4).
  *
  * `snapshots` needs no particular order; this sorts newest-first itself.
@@ -24,7 +35,7 @@ function weekBucket(date: Date): number {
  */
 export function pruneSnapshotIds(
   snapshots: readonly { id: string; createdAt: Date }[],
-  cutoffs: { fullCutoff: Date; dailyCutoff: Date },
+  cutoffs: SnapshotCutoffs,
 ): string[] {
   const sorted = [...snapshots].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
   const toDelete: string[] = [];
@@ -41,6 +52,14 @@ export function pruneSnapshotIds(
       } else {
         seenDaily.add(key);
       }
+      continue;
+    }
+
+    // Past the weekly limit (`retention.weeklySnapshotDays`, issue #150
+    // stage 3) the weekly tier ends too. The caller protects the page's
+    // newest version, so a page never loses its last one this way.
+    if (cutoffs.weeklyCutoff !== undefined && snapshot.createdAt < cutoffs.weeklyCutoff) {
+      toDelete.push(snapshot.id);
       continue;
     }
 
@@ -77,7 +96,7 @@ export const SNAPSHOT_PRUNE_MAX_PER_RUN = 200;
  */
 export function snapshotsToThin(
   snapshots: readonly { id: string; createdAt: Date }[],
-  cutoffs: { fullCutoff: Date; dailyCutoff: Date },
+  cutoffs: SnapshotCutoffs,
   keep: ReadonlySet<string>,
   budget: number,
 ): string[] {
@@ -95,8 +114,11 @@ export function snapshotsToThin(
 export const pruneSnapshots: MaintenanceTask = async (context) => {
   const { prisma, payload, logger, reportProgress } = context;
   await reportProgress(10, 'pruningSnapshots');
-  // Whether thinning deletes at all is the deployment's decision alone.
-  const dryRun = (await context.settings())['activity.snapshotRetentionDryRun'];
+  // Whether thinning deletes at all is the deployment's decision alone, and
+  // so is the end of the weekly tier (ADR-132).
+  const deployment = await context.settings();
+  const dryRun = deployment['activity.snapshotRetentionDryRun'];
+  const weeklyDays = deployment['retention.weeklySnapshotDays'];
   const now = Date.now();
 
   const workspaces = await prisma.workspace.findMany({
@@ -114,9 +136,12 @@ export const pruneSnapshots: MaintenanceTask = async (context) => {
     const settings = await context.settings(workspace.id);
     const fullDays = settings['activity.snapshotRetentionFullDays'];
     const dailyDays = settings['activity.snapshotRetentionDailyDays'];
-    const cutoffs = {
+    const cutoffs: SnapshotCutoffs = {
       fullCutoff: new Date(now - fullDays * DAY_MS),
       dailyCutoff: new Date(now - dailyDays * DAY_MS),
+      ...(weeklyDays === 0
+        ? {}
+        : { weeklyCutoff: new Date(now - Math.max(weeklyDays, dailyDays) * DAY_MS) }),
     };
 
     const documents = await prisma.document.findMany({
@@ -141,7 +166,9 @@ export const pruneSnapshots: MaintenanceTask = async (context) => {
         },
         select: { id: true, createdAt: true },
       });
-      if (snapshots.length < 2) continue;
+      // A single old version is only ever at risk from the weekly limit,
+      // and only when the page has a newer one.
+      if (snapshots.length < (cutoffs.weeklyCutoff === undefined ? 2 : 1)) continue;
 
       // A snapshot a write journal points at is what taking that write back
       // restores (ADR-022, ADR-094). It ages out with its journal row
@@ -154,6 +181,16 @@ export const pruneSnapshots: MaintenanceTask = async (context) => {
         select: { snapshotBeforeId: true },
       });
       const keep = new Set(journalled.flatMap((row) => row.snapshotBeforeId ?? []));
+      // The newest version of the page, of any reason and age, always stays
+      // when the weekly tier has an end (issue #150 stage 3).
+      if (cutoffs.weeklyCutoff !== undefined) {
+        const newest = await prisma.documentSnapshot.findFirst({
+          where: { documentId: document.id },
+          orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+          select: { id: true },
+        });
+        if (newest !== null) keep.add(newest.id);
+      }
 
       const toDelete = snapshotsToThin(snapshots, cutoffs, keep, budget);
       if (toDelete.length === 0) continue;
@@ -174,6 +211,7 @@ export const pruneSnapshots: MaintenanceTask = async (context) => {
         protectedByJournal: keep.size,
         fullDays,
         dailyDays,
+        weeklyDays,
         dryRun,
       });
     }

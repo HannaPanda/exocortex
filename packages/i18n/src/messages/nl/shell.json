@@ -486,7 +486,8 @@
         "render": "publiceren pdf export pandoc",
         "projects": "project latex build compileren",
         "agents": "agenten sessie postvak",
-        "attachments": "bijlagen bestanden upload uploaden grootte limiet opslag"
+        "attachments": "bijlagen bestanden upload uploaden grootte limiet opslag",
+        "retention": "bewaring bewaartermijn termijnen verwijderen verwijderingstermijn avg privacy retention prullenbak logboek sessies"
       },
       "menu": "Instellingen",
       "menuKeywords": "instellingen settings opties configuratie",

@@ -38,6 +38,7 @@ import {
 } from './maintenance-tasks/operations';
 import { dispatchOutbox } from './maintenance-tasks/outbox';
 import { refreshStaleOverviews } from './maintenance-tasks/overview-sweep';
+import { applyRetention } from './maintenance-tasks/retention';
 import {
   backfillAttachmentSearchPassages,
   backfillAttachmentSearchText,
@@ -126,6 +127,7 @@ const TASKS: Record<MaintenanceTaskName, MaintenanceTask> = {
   'prune-decision-records': pruneDecisionRecords,
   'prune-account-exports': pruneAccountExports,
   'run-account-deletions': runAccountDeletions,
+  'apply-retention': applyRetention,
   'backfill-passage-anchors': backfillPassageAnchors,
   'backfill-search-block-map': backfillSearchBlockMap,
   'backfill-attachment-search-passages': backfillAttachmentSearchPassages,

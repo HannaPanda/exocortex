@@ -29,7 +29,7 @@
       "p1": "Antes de confirmar nada, eXocortex te muestra qué ocurrirá: qué espacios de trabajo se eliminarán por completo al ser el único miembro, y en cuáles se conservarán tus páginas, comentarios y archivos para el resto de miembros. En su lugar aparecerá «Cuenta eliminada» en vez de tu nombre.",
       "p2": "Confirmas la acción con tu contraseña. A partir de ese momento, la cuenta queda bloqueada de inmediato: se cierran todas las sesiones y todos los tokens y aplicaciones conectadas pierden el acceso. Tras siete días, una tarea en segundo plano lo elimina todo. Durante ese periodo, solo una persona administradora puede cancelar la eliminación; no es posible volver a iniciar sesión.",
       "p3": "Si posees la titularidad exclusiva de un espacio de trabajo en el que hay más personas, transfiérela primero; de lo contrario, eXocortex rechazará la eliminación e indicará qué espacio de trabajo es. La última persona administradora no puede eliminar su cuenta.",
-      "p4": "Lo que permanece: las copias de seguridad hasta que expiren al cabo de unos seis meses y lo que ya se haya enviado a un proveedor de IA. Si quieres conservar algo, descarga tu exportación de datos antes. Los agentes pueden consultar con exo_account_deletion_preview qué implicaría una eliminación; no pueden eliminar ninguna cuenta."
+      "p4": "Lo que queda: las copias de seguridad hasta que caduquen pasados unos seis meses; si se restaura una de ellas, eXocortex volverá a eliminar tu cuenta de inmediato. Y lo que ya se haya enviado a un proveedor de IA. Descarga antes tu exportación de datos si quieres conservar algo. Los agentes pueden ver con exo_account_deletion_preview qué efectos tendría una eliminación; no pueden eliminar ninguna cuenta."
     },
     "where": "Ajustes, Mis datos."
   },
@@ -1795,6 +1795,17 @@
       "p3": "La clave se almacena de forma cifrada y ya no se puede volver a leer, ni siquiera desde la administración; únicamente es posible sustituirla o eliminarla. La clave necesaria para descifrarla reside en la configuración del servidor y nunca en la base de datos."
     },
     "where": "En los ajustes, en Espacio de trabajo, grupo IA."
+  },
+  "aufbewahrungsfristen": {
+    "title": "Plazos de conservación",
+    "summary": "En Administración, Ajustes, Conservación defines cuánto tiempo conserva eXocortex las sesiones caducadas, los accesos revocados, el registro de auditoría, los justificantes de eliminación, los eventos completados, el historial de ejecuciones de IA, los chats inactivos, las versiones antiguas de páginas, la papelera y las entradas de archivos eliminados. Sin un plazo establecido, todo permanece como hasta ahora.",
+    "details": {
+      "p1": "Cada tipo de datos tiene su propio plazo en días, y «Ilimitado» es el valor predeterminado en todas partes. Una tarea nocturna en segundo plano elimina lo que supere esa antigüedad, en pequeños bloques y de modo que una segunda ejecución ya no encuentre nada. En el registro solo anota cifras.",
+      "p2": "Algunas cosas se conservan siempre: la versión más reciente de cada página, las versiones guardadas manualmente, todo lo que aún esté en curso y el registro de eliminaciones. Un chat de IA se elimina igual que si se hiciera a mano; sus ejecuciones permanecen sin texto en el resumen de uso. Una página en la papelera se elimina con sus subpáginas y archivos, y el registro de auditoría deja constancia de ello.",
+      "p3": "Hay dos plazos que se encuentran en otro lugar porque ya existían previamente: las preguntas y respuestas de ejecuciones de IA bajo IA, y las notas antiguas en la memoria bajo Memoria. Los hechos de la memoria se conservan siempre.",
+      "p4": "El registro de eliminaciones garantiza que una cuenta eliminada vuelva a desaparecer tras restaurar una copia de seguridad antigua: cada copia de seguridad lo incluye como un archivo propio, y una orden posterior vuelve a eliminar todas las cuentas que figuren en él. Lo que este registro no alcanza son las propias copias de seguridad (unos seis meses), los registros del servidor y lo que ya se encuentre en un proveedor de IA. Los agentes no tienen acceso a estos ajustes."
+    },
+    "where": "Administración, Ajustes, Conservación."
   },
   "einstellungen-geltungsbereiche": {
     "title": "Ajustes para la instalación y por espacio de trabajo",

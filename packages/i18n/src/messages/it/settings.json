@@ -238,7 +238,8 @@
     "render": "Pubblicazione",
     "projects": "Progetti",
     "agents": "Agenti",
-    "attachments": "Allegati"
+    "attachments": "Allegati",
+    "retention": "Conservazione"
   },
   "keys": {
     "ai": {
@@ -765,6 +766,48 @@
       "workspaceStorageLimitBytes": {
         "label": "Limite di archiviazione per area di lavoro",
         "help": "Lo spazio massimo che un’area di lavoro può occupare con i suoi file e le miniature, comprese le pagine nel cestino. I caricamenti oltre questo limite vengono rifiutati; i file già salvati rimangono. Il limite dell’installazione funge da tetto massimo per ogni area di lavoro; un limite specifico per un’area di lavoro può solo essere più restrittivo e può essere impostato solo da chi amministra. Il consumo è visibile in amministrazione, Spazio di archiviazione."
+      }
+    },
+    "retention": {
+      "expiredSessionDays": {
+        "label": "Elimina le sessioni scadute dopo (giorni)",
+        "help": "Per quanto tempo dopo la loro scadenza restano memorizzate le sessioni scadute (con indirizzo IP e browser) e i token di conferma scaduti per il ripristino della password e la verifica dell’e-mail. Nessuno di questi può più essere utilizzato. «Illimitato» corrisponde al comportamento precedente."
+      },
+      "revokedAccessDays": {
+        "label": "Elimina gli accessi revocati dopo (giorni)",
+        "help": "Per quanto tempo dopo la revoca o la scadenza restano memorizzati i token API, gli accessi delle applicazioni collegate (OAuth), le condivisioni delle pagine e i link pubblici. Fino ad allora puoi ancora vedere negli elenchi quando è terminato un accesso. Gli accessi attivi non vengono mai toccati."
+      },
+      "auditLogDays": {
+        "label": "Conserva il registro di controllo (giorni)",
+        "help": "Per quanto tempo restano le voci nel registro di controllo: chi ha modificato membri, condivisioni e impostazioni e chi ha eliminato definitivamente pagine. Le voci possono contenere titoli di pagine e nomi di file."
+      },
+      "deletionReceiptDays": {
+        "label": "Conserva le ricevute di eliminazione (giorni)",
+        "help": "Per quanto tempo resta nell’elenco «Eliminazioni account» la prova di un’eliminazione dell’account completata o revocata: identificativo, orari, passaggi e numeri, senza nome né indirizzo. Il registro di eliminazione, usato per ripetere l’eliminazione dopo un ripristino da backup, è separato e viene conservato per sempre."
+      },
+      "outboxDays": {
+        "label": "Conserva gli eventi completati (giorni)",
+        "help": "Per quanto tempo restano le voci elaborate della coda degli eventi (outbox), attraverso cui l’indicizzazione, le automazioni e i flussi di lavoro vengono a conoscenza delle modifiche. Contengono solo identificativi. Le voci non ancora elaborate non vengono mai eliminate."
+      },
+      "aiRunEventDays": {
+        "label": "Conserva la cronologia delle esecuzioni IA (giorni)",
+        "help": "Per quanto tempo resta visibile nell’ispettore delle esecuzioni la sequenza di un’esecuzione IA terminata (turni, chiamate di strumenti, durata). L’esecuzione stessa resta con modello, token e costi nella panoramica di utilizzo. Domanda e risposta hanno un termine a parte sotto IA, «Conserva i testi IA»."
+      },
+      "inactiveChatDays": {
+        "label": "Elimina le chat IA inattive dopo (giorni)",
+        "help": "Per quanto tempo dopo l’ultimo messaggio viene conservata una chat IA, anche se archiviata. Dopodiché viene eliminata definitivamente, proprio come con l’eliminazione manuale: messaggi e immagini scompaiono, le esecuzioni rimangono come numeri senza testo nella panoramica di utilizzo. Attenzione: influisce sulle chat di tutte le persone."
+      },
+      "weeklySnapshotDays": {
+        "label": "Elimina le versioni settimanali delle pagine dopo (giorni)",
+        "help": "Finora le versioni precedenti di una pagina venivano conservate a tempo indefinito una volta alla settimana. Impostando un termine, spariranno a partire da questa età. L’ultima versione di ciascuna pagina resta sempre, così come le versioni salvate manualmente e quelle che permettono di annullare la scrittura di un agente. Un valore inferiore allo sfoltimento giornaliero (attività) ha lo stesso effetto di quest’ultimo."
+      },
+      "trashDays": {
+        "label": "Svuota il cestino dopo (giorni)",
+        "help": "Per quanto tempo una pagina resta nel cestino prima di essere eliminata definitivamente insieme a sottopagine e file, come con «Elimina definitivamente». Viene registrato nel registro di controllo. Le aree di lavoro della memoria hanno un proprio termine sotto Memoria."
+      },
+      "deletedFileDays": {
+        "label": "Rimuovi le voci dei file eliminati dopo (giorni)",
+        "help": "Un file eliminato perde subito il proprio contenuto e il testo estratto. Rimane una voce con nome del file, dimensione e tipo, che persiste fino all’eliminazione definitiva della pagina. Impostando un termine, sparirà anch’essa dopo questo numero di giorni."
       }
     }
   },

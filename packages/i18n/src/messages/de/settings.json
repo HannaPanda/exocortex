@@ -238,7 +238,8 @@
     "render": "Veröffentlichen",
     "projects": "Projekte",
     "agents": "Agenten",
-    "attachments": "Anhänge"
+    "attachments": "Anhänge",
+    "retention": "Aufbewahrung"
   },
   "keys": {
     "ai": {
@@ -765,6 +766,48 @@
       "workspaceStorageLimitBytes": {
         "label": "Speichergrenze je Arbeitsbereich",
         "help": "Wie viel Platz ein Arbeitsbereich mit seinen Dateien und Vorschaubildern höchstens belegen darf, auch auf Seiten im Papierkorb. Ein Upload darüber wird abgelehnt, was schon gespeichert ist, bleibt. Die Grenze der Installation gilt für jeden Arbeitsbereich als Obergrenze; eine eigene Grenze für einen Arbeitsbereich kann nur strenger sein und wird nur von einem Admin gesetzt. Den Verbrauch zeigt Verwaltung, Speicher."
+      }
+    },
+    "retention": {
+      "expiredSessionDays": {
+        "label": "Abgelaufene Anmeldungen löschen nach (Tage)",
+        "help": "So lange nach ihrem Ablauf bleiben abgelaufene Anmeldungen (mit IP-Adresse und Browser) und abgelaufene Bestätigungswerte für Passwort-Rücksetzung und E-Mail-Prüfung gespeichert. Benutzen lässt sich keins davon mehr. „Unbegrenzt“ ist das bisherige Verhalten."
+      },
+      "revokedAccessDays": {
+        "label": "Widerrufene Zugänge löschen nach (Tage)",
+        "help": "So lange nach Widerruf oder Ablauf bleiben API-Token, Anmeldungen verbundener Anwendungen (OAuth), Seitenfreigaben und öffentliche Links gespeichert. Bis dahin sieht man in den Listen noch, wann ein Zugang endete. Aktive Zugänge werden nie angefasst."
+      },
+      "auditLogDays": {
+        "label": "Prüfprotokoll aufbewahren (Tage)",
+        "help": "So lange bleiben Einträge im Prüfprotokoll: wer Mitglieder, Freigaben und Einstellungen geändert und wer Seiten endgültig gelöscht hat. Die Einträge können Seitentitel und Dateinamen enthalten."
+      },
+      "deletionReceiptDays": {
+        "label": "Löschnachweise aufbewahren (Tage)",
+        "help": "So lange bleibt der Nachweis einer abgeschlossenen oder zurückgenommenen Kontolöschung in der Liste „Kontolöschungen“: Kennung, Zeiten, Schritte und Zahlen, ohne Name und Adresse. Das Löschregister, mit dem nach einer Wiederherstellung aus einem Backup erneut gelöscht wird, ist davon getrennt und bleibt immer."
+      },
+      "outboxDays": {
+        "label": "Erledigte Ereignisse aufbewahren (Tage)",
+        "help": "So lange bleiben verarbeitete Einträge der Ereignis-Warteschlange (Outbox) stehen, über die Indexierung, Automationen und Workflows von Änderungen erfahren. Sie enthalten nur Kennungen. Noch nicht verarbeitete Einträge werden nie gelöscht."
+      },
+      "aiRunEventDays": {
+        "label": "Ablauf von KI-Läufen aufbewahren (Tage)",
+        "help": "So lange bleibt der Ablauf eines beendeten KI-Laufs (Runden, Werkzeugaufrufe, Dauer) im Lauf-Inspektor sichtbar. Der Lauf selbst bleibt mit Modell, Tokens und Kosten in der Nutzungsübersicht. Frage und Antwort haben ihre eigene Frist unter KI, „KI-Texte aufbewahren“."
+      },
+      "inactiveChatDays": {
+        "label": "Inaktive KI-Chats löschen nach (Tage)",
+        "help": "So lange nach der letzten Nachricht bleibt ein KI-Chat bestehen, auch ein archivierter. Danach wird er endgültig gelöscht, genau wie beim Löschen von Hand: Nachrichten und Bilder sind weg, die Läufe bleiben ohne Text als Zahlen in der Nutzungsübersicht. Vorsicht: das trifft die Chats aller Personen."
+      },
+      "weeklySnapshotDays": {
+        "label": "Wöchentliche Seitenstände löschen nach (Tage)",
+        "help": "Ältere Stände einer Seite werden bisher ohne Ende einmal pro Woche aufbewahrt. Mit einer Frist verschwinden sie ab diesem Alter. Der jüngste Stand jeder Seite bleibt immer, ebenso manuell gespeicherte Versionen und Stände, mit denen sich ein Agenten-Schreibvorgang zurücknehmen lässt. Ein Wert unter der täglichen Ausdünnung (Aktivität) wirkt wie dieser."
+      },
+      "trashDays": {
+        "label": "Papierkorb leeren nach (Tage)",
+        "help": "So lange bleibt eine Seite im Papierkorb, bevor sie mit Unterseiten und Dateien endgültig gelöscht wird, wie mit „Endgültig löschen“. Das Prüfprotokoll vermerkt es. Gedächtnis-Arbeitsbereiche haben ihre eigene Frist unter Gedächtnis."
+      },
+      "deletedFileDays": {
+        "label": "Einträge gelöschter Dateien entfernen nach (Tage)",
+        "help": "Eine gelöschte Datei verliert ihren Inhalt und ihren gelesenen Text sofort. Übrig bleibt ein Eintrag mit Dateiname, Größe und Typ, der so lange stehen bleibt, bis die Seite endgültig gelöscht wird. Mit einer Frist verschwindet auch er nach so vielen Tagen."
       }
     }
   },

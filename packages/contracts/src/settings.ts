@@ -943,6 +943,78 @@ export const settingsSchema = z.object({
   'projects.maxFiles': z.number().int().min(1).max(5_000).default(500),
   /** Days a finished build is kept. Zero keeps them for ever. */
   'projects.buildRetentionDays': z.number().int().min(0).max(3_650).default(30),
+
+  /*
+   * Retention periods (issue #150 stage 3, ADR-132). Each one is applied by
+   * the nightly `apply-retention` sweep, or by `prune-snapshots` for the
+   * weekly versions, and each one defaults to 0: keep for ever, which is
+   * exactly what the deployment did before the setting existed. The legal
+   * periods are the deployment owner's decision; these are the mechanism.
+   * Deployment-wide, because how long a deployment keeps data is a promise
+   * it makes, not a preference of one workspace.
+   */
+  /**
+   * Days after expiry before an expired session and an expired Better Auth
+   * verification value (password reset, e-mail check) are deleted. Neither can
+   * be used once it expired; what the row still holds is an IP address, a
+   * user agent or an address.
+   */
+  'retention.expiredSessionDays': z.number().int().min(0).max(3_650).default(0),
+  /**
+   * Days after revocation or expiry before a dead credential is deleted: API
+   * tokens, OAuth access and refresh tokens, page shares and public links.
+   * Until then the person and the admins can still read when it ended.
+   */
+  'retention.revokedAccessDays': z.number().int().min(0).max(3_650).default(0),
+  /**
+   * Days an `audit_log` entry is kept. It is the record of who changed
+   * memberships, shares and settings, and the only record that a page was
+   * deleted for good; its metadata can hold titles and file names.
+   */
+  'retention.auditLogDays': z.number().int().min(0).max(3_650).default(0),
+  /**
+   * Days a finished or cancelled account deletion's receipt
+   * (`account_deletion`) is kept. The register a restore re-applies
+   * deletions from is a separate table and is never pruned by this.
+   */
+  'retention.deletionReceiptDays': z.number().int().min(0).max(3_650).default(0),
+  /**
+   * Days a processed `outbox_event` row is kept. Rows still waiting are never
+   * touched; a processed one has done its work and holds ids only.
+   */
+  'retention.outboxDays': z.number().int().min(0).max(3_650).default(0),
+  /**
+   * Days the timeline of a finished AI run (`ai_run_event`) is kept. The run
+   * row itself stays with its usage figures; the prompt and answer text have
+   * their own period, `ai.runPayloadRetentionDays`.
+   */
+  'retention.aiRunEventDays': z.number().int().min(0).max(3_650).default(0),
+  /**
+   * Days after its last message before an AI chat is deleted for good, the way
+   * its owner deletes it: messages and files go, its runs stay as usage rows
+   * without their text. Archived chats count like any other.
+   */
+  'retention.inactiveChatDays': z.number().int().min(0).max(3_650).default(0),
+  /**
+   * Days after which the weekly versions of a page are deleted. Only the tier
+   * older than `activity.snapshotRetentionDailyDays` is touched, so a value
+   * below that acts as that value. The newest version of every page always
+   * stays, and so do `MANUAL` versions and those an agent's write journal
+   * still points at.
+   */
+  'retention.weeklySnapshotDays': z.number().int().min(0).max(3_650).default(0),
+  /**
+   * Days a page stays in the trash before it is deleted for good, with its
+   * sub-pages and files, as the "Endgültig löschen" button would. Memory
+   * workspaces keep their own clock (`memory.retentionDays`).
+   */
+  'retention.trashDays': z.number().int().min(0).max(3_650).default(0),
+  /**
+   * Days the row of a deleted file is kept. Its bytes and its text go at the
+   * moment it is deleted; what the row still holds is the file name, size and
+   * type, which a page's history and the audit log can name.
+   */
+  'retention.deletedFileDays': z.number().int().min(0).max(3_650).default(0),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -1204,6 +1276,17 @@ export const SETTING_SCOPES = {
   'projects.maxFileChars': 'deployment',
   'projects.maxFiles': 'deployment',
   'projects.buildRetentionDays': 'deployment',
+  // Retention is a promise the deployment makes, not a preference (ADR-132).
+  'retention.expiredSessionDays': 'deployment',
+  'retention.revokedAccessDays': 'deployment',
+  'retention.auditLogDays': 'deployment',
+  'retention.deletionReceiptDays': 'deployment',
+  'retention.outboxDays': 'deployment',
+  'retention.aiRunEventDays': 'deployment',
+  'retention.inactiveChatDays': 'deployment',
+  'retention.weeklySnapshotDays': 'deployment',
+  'retention.trashDays': 'deployment',
+  'retention.deletedFileDays': 'deployment',
 } satisfies Record<SettingKey, SettingScope>;
 
 /** A key a workspace may override. Derived from `SETTING_SCOPES`, not repeated. */
@@ -1380,6 +1463,16 @@ export const SETTING_ZERO_MEANS: Readonly<Partial<Record<SettingKey, SettingZero
   'projects.buildRetentionDays': 'unlimited',
   'memory.factHalfLifeDays': 'noDecay',
   'attachments.workspaceStorageLimitBytes': 'unlimited',
+  'retention.expiredSessionDays': 'unlimited',
+  'retention.revokedAccessDays': 'unlimited',
+  'retention.auditLogDays': 'unlimited',
+  'retention.deletionReceiptDays': 'unlimited',
+  'retention.outboxDays': 'unlimited',
+  'retention.aiRunEventDays': 'unlimited',
+  'retention.inactiveChatDays': 'unlimited',
+  'retention.weeklySnapshotDays': 'unlimited',
+  'retention.trashDays': 'unlimited',
+  'retention.deletedFileDays': 'unlimited',
 };
 
 /**

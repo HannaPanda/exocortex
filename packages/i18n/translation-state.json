@@ -16300,6 +16300,34 @@
       "source": "7d88db049f8cf244",
       "output": "7d2c0f6b13243b54"
     },
+    "features.aufbewahrungsfristen.details.p1": {
+      "source": "dab49825e9806415",
+      "output": "a50a15a672b0c7b3"
+    },
+    "features.aufbewahrungsfristen.details.p2": {
+      "source": "d2b9987805080d9a",
+      "output": "5c4fb0f71ddfa039"
+    },
+    "features.aufbewahrungsfristen.details.p3": {
+      "source": "f4a65ed9b053266a",
+      "output": "65267eccc78f27d9"
+    },
+    "features.aufbewahrungsfristen.details.p4": {
+      "source": "89d57c807e2f98db",
+      "output": "0d991d6eb3aec835"
+    },
+    "features.aufbewahrungsfristen.summary": {
+      "source": "0b747d86255ce0d8",
+      "output": "36e5ded8ab334b9c"
+    },
+    "features.aufbewahrungsfristen.title": {
+      "source": "ca636be3e2aebf7c",
+      "output": "4f0e106f7783511f"
+    },
+    "features.aufbewahrungsfristen.where": {
+      "source": "b329c759c9adab36",
+      "output": "f67b16b58cd4bed8"
+    },
     "features.auftraege.details.p1": {
       "source": "0250f693521e394a",
       "output": "b6f7acc6fbc9cf46"
@@ -18661,8 +18689,8 @@
       "output": "83379e747b078aea"
     },
     "features.konto-loeschen.details.p4": {
-      "source": "a23a3236d6c0494c",
-      "output": "368222611ab14a0c"
+      "source": "00df0149c9ee20cf",
+      "output": "a936f9992cc6291d"
     },
     "features.konto-loeschen.summary": {
       "source": "afec82dc2546e929",
@@ -25720,6 +25748,10 @@
       "source": "1e7ae8483818ab1f",
       "output": "26c81739396ded64"
     },
+    "settings.groups.retention": {
+      "source": "dc638eb05ad97d59",
+      "output": "3b1f58d94eacf04f"
+    },
     "settings.groups.search": {
       "source": "a4f2922e2d958e6a",
       "output": "49c266baaaa70981"
@@ -26647,6 +26679,86 @@
     "settings.keys.render.timeoutSeconds.label": {
       "source": "e001f19304e6ca03",
       "output": "a8c94bff84755493"
+    },
+    "settings.keys.retention.aiRunEventDays.help": {
+      "source": "b3303a7e2d12fe07",
+      "output": "f442fbce2f82b9fb"
+    },
+    "settings.keys.retention.aiRunEventDays.label": {
+      "source": "03e66975d1cf102b",
+      "output": "8d702d5e2964da6c"
+    },
+    "settings.keys.retention.auditLogDays.help": {
+      "source": "f566e6dbae848e41",
+      "output": "d5e1e5a58ae0e578"
+    },
+    "settings.keys.retention.auditLogDays.label": {
+      "source": "ea02cd016783e105",
+      "output": "02e853b948f24155"
+    },
+    "settings.keys.retention.deletedFileDays.help": {
+      "source": "607e713d84eb1df4",
+      "output": "b80a2ca5830a6f87"
+    },
+    "settings.keys.retention.deletedFileDays.label": {
+      "source": "eec55a442bb2f2ea",
+      "output": "feb5f70fc051f263"
+    },
+    "settings.keys.retention.deletionReceiptDays.help": {
+      "source": "0b1ca2929cfae869",
+      "output": "7f45419d89e51ec9"
+    },
+    "settings.keys.retention.deletionReceiptDays.label": {
+      "source": "d483c831109e18e1",
+      "output": "9102576f0e1824d7"
+    },
+    "settings.keys.retention.expiredSessionDays.help": {
+      "source": "26cfd4138d8a792f",
+      "output": "ec564d7e1f0e2d63"
+    },
+    "settings.keys.retention.expiredSessionDays.label": {
+      "source": "fed20b3065675b0d",
+      "output": "863aa747fed2da20"
+    },
+    "settings.keys.retention.inactiveChatDays.help": {
+      "source": "a17d82264a3ed9a0",
+      "output": "0e889bb0dc59593e"
+    },
+    "settings.keys.retention.inactiveChatDays.label": {
+      "source": "2f020566f4efbbfb",
+      "output": "c650a126dafe44a2"
+    },
+    "settings.keys.retention.outboxDays.help": {
+      "source": "ea2916f9728f6bc9",
+      "output": "1ddb104caea039ed"
+    },
+    "settings.keys.retention.outboxDays.label": {
+      "source": "6a490bb3d6ebc378",
+      "output": "d32876411a56fa41"
+    },
+    "settings.keys.retention.revokedAccessDays.help": {
+      "source": "c253cb35db09d581",
+      "output": "32e97fe56bda0a9a"
+    },
+    "settings.keys.retention.revokedAccessDays.label": {
+      "source": "e645c878f2f12728",
+      "output": "b5260f4accaabed9"
+    },
+    "settings.keys.retention.trashDays.help": {
+      "source": "689c12a3d3ca12e9",
+      "output": "e331092f812a6023"
+    },
+    "settings.keys.retention.trashDays.label": {
+      "source": "0bea9a5d463d1d97",
+      "output": "7222be30bc96a983"
+    },
+    "settings.keys.retention.weeklySnapshotDays.help": {
+      "source": "b10bfa81d6f7b505",
+      "output": "46a6e4b0a6db0e88"
+    },
+    "settings.keys.retention.weeklySnapshotDays.label": {
+      "source": "59f68f7f31ef0aa5",
+      "output": "341e950bedb945b7"
     },
     "settings.keys.search.embeddingModelSlug.help": {
       "source": "baa86f0a70272b8e",
@@ -29899,6 +30011,10 @@
     "shell.paletteCommands.settings.groups.render": {
       "source": "cca9c967a02a4b78",
       "output": "47e2e87e7a2f6852"
+    },
+    "shell.paletteCommands.settings.groups.retention": {
+      "source": "3063656e0660e7ef",
+      "output": "64d8e25da77b2cbf"
     },
     "shell.paletteCommands.settings.groups.search": {
       "source": "6aa43e4e3be2bafe",
@@ -49810,6 +49926,34 @@
       "source": "7d88db049f8cf244",
       "output": "edd48c9235b9d713"
     },
+    "features.aufbewahrungsfristen.details.p1": {
+      "source": "dab49825e9806415",
+      "output": "37ad5bef762d4c06"
+    },
+    "features.aufbewahrungsfristen.details.p2": {
+      "source": "d2b9987805080d9a",
+      "output": "9c0086ec4c105c93"
+    },
+    "features.aufbewahrungsfristen.details.p3": {
+      "source": "f4a65ed9b053266a",
+      "output": "1686c1785bb50120"
+    },
+    "features.aufbewahrungsfristen.details.p4": {
+      "source": "89d57c807e2f98db",
+      "output": "87df4cb5ad2495d6"
+    },
+    "features.aufbewahrungsfristen.summary": {
+      "source": "0b747d86255ce0d8",
+      "output": "4d5df45d67d8845f"
+    },
+    "features.aufbewahrungsfristen.title": {
+      "source": "ca636be3e2aebf7c",
+      "output": "ffeb0970babd092c"
+    },
+    "features.aufbewahrungsfristen.where": {
+      "source": "b329c759c9adab36",
+      "output": "6fbefb35552ddc47"
+    },
     "features.auftraege.details.p1": {
       "source": "0250f693521e394a",
       "output": "84f5253283d91960"
@@ -52171,8 +52315,8 @@
       "output": "d2a7fc29b84f8a5c"
     },
     "features.konto-loeschen.details.p4": {
-      "source": "a23a3236d6c0494c",
-      "output": "cec064b642e21de9"
+      "source": "00df0149c9ee20cf",
+      "output": "cadcd4a83536e249"
     },
     "features.konto-loeschen.summary": {
       "source": "afec82dc2546e929",
@@ -59230,6 +59374,10 @@
       "source": "1e7ae8483818ab1f",
       "output": "326fdfdb1a893767"
     },
+    "settings.groups.retention": {
+      "source": "dc638eb05ad97d59",
+      "output": "0c4ba52f7f0ad340"
+    },
     "settings.groups.search": {
       "source": "a4f2922e2d958e6a",
       "output": "d6f7feda7a7e2af7"
@@ -60157,6 +60305,86 @@
     "settings.keys.render.timeoutSeconds.label": {
       "source": "e001f19304e6ca03",
       "output": "65b284c60c613ab4"
+    },
+    "settings.keys.retention.aiRunEventDays.help": {
+      "source": "b3303a7e2d12fe07",
+      "output": "0ba47bc192f7eb45"
+    },
+    "settings.keys.retention.aiRunEventDays.label": {
+      "source": "03e66975d1cf102b",
+      "output": "8c30848f706b49a7"
+    },
+    "settings.keys.retention.auditLogDays.help": {
+      "source": "f566e6dbae848e41",
+      "output": "53455ebef9673f7b"
+    },
+    "settings.keys.retention.auditLogDays.label": {
+      "source": "ea02cd016783e105",
+      "output": "a37562c3a8fbdbe2"
+    },
+    "settings.keys.retention.deletedFileDays.help": {
+      "source": "607e713d84eb1df4",
+      "output": "b50e2b0c74d30431"
+    },
+    "settings.keys.retention.deletedFileDays.label": {
+      "source": "eec55a442bb2f2ea",
+      "output": "324c2594090a0d98"
+    },
+    "settings.keys.retention.deletionReceiptDays.help": {
+      "source": "0b1ca2929cfae869",
+      "output": "484a64b3534dd3e0"
+    },
+    "settings.keys.retention.deletionReceiptDays.label": {
+      "source": "d483c831109e18e1",
+      "output": "d172c92497fdc3cf"
+    },
+    "settings.keys.retention.expiredSessionDays.help": {
+      "source": "26cfd4138d8a792f",
+      "output": "0ecac9e255631fa8"
+    },
+    "settings.keys.retention.expiredSessionDays.label": {
+      "source": "fed20b3065675b0d",
+      "output": "b4642341d57123b5"
+    },
+    "settings.keys.retention.inactiveChatDays.help": {
+      "source": "a17d82264a3ed9a0",
+      "output": "f541a8f3465f54a3"
+    },
+    "settings.keys.retention.inactiveChatDays.label": {
+      "source": "2f020566f4efbbfb",
+      "output": "e8675790909f8d5b"
+    },
+    "settings.keys.retention.outboxDays.help": {
+      "source": "ea2916f9728f6bc9",
+      "output": "dd4fc165b5f5ea9b"
+    },
+    "settings.keys.retention.outboxDays.label": {
+      "source": "6a490bb3d6ebc378",
+      "output": "09eee1407df1cce9"
+    },
+    "settings.keys.retention.revokedAccessDays.help": {
+      "source": "c253cb35db09d581",
+      "output": "70efbf0acb3fc336"
+    },
+    "settings.keys.retention.revokedAccessDays.label": {
+      "source": "e645c878f2f12728",
+      "output": "acbc5dc0d4cb7596"
+    },
+    "settings.keys.retention.trashDays.help": {
+      "source": "689c12a3d3ca12e9",
+      "output": "f611966baee60f2a"
+    },
+    "settings.keys.retention.trashDays.label": {
+      "source": "0bea9a5d463d1d97",
+      "output": "f24d6dec6a2412e7"
+    },
+    "settings.keys.retention.weeklySnapshotDays.help": {
+      "source": "b10bfa81d6f7b505",
+      "output": "e49a542025401d99"
+    },
+    "settings.keys.retention.weeklySnapshotDays.label": {
+      "source": "59f68f7f31ef0aa5",
+      "output": "81aec5cfa210e375"
     },
     "settings.keys.search.embeddingModelSlug.help": {
       "source": "baa86f0a70272b8e",
@@ -63409,6 +63637,10 @@
     "shell.paletteCommands.settings.groups.render": {
       "source": "cca9c967a02a4b78",
       "output": "345c4d1845bf5166"
+    },
+    "shell.paletteCommands.settings.groups.retention": {
+      "source": "3063656e0660e7ef",
+      "output": "a580715739ee3e6e"
     },
     "shell.paletteCommands.settings.groups.search": {
       "source": "6aa43e4e3be2bafe",
@@ -83320,6 +83552,34 @@
       "source": "7d88db049f8cf244",
       "output": "8f3a76013417851f"
     },
+    "features.aufbewahrungsfristen.details.p1": {
+      "source": "dab49825e9806415",
+      "output": "cfbd7239b59450d8"
+    },
+    "features.aufbewahrungsfristen.details.p2": {
+      "source": "d2b9987805080d9a",
+      "output": "b3d9f6e41d77deea"
+    },
+    "features.aufbewahrungsfristen.details.p3": {
+      "source": "f4a65ed9b053266a",
+      "output": "ed184d4b3066a5ea"
+    },
+    "features.aufbewahrungsfristen.details.p4": {
+      "source": "89d57c807e2f98db",
+      "output": "845d07c695ced5da"
+    },
+    "features.aufbewahrungsfristen.summary": {
+      "source": "0b747d86255ce0d8",
+      "output": "dcc436bc688608ad"
+    },
+    "features.aufbewahrungsfristen.title": {
+      "source": "ca636be3e2aebf7c",
+      "output": "7e832c3925a37491"
+    },
+    "features.aufbewahrungsfristen.where": {
+      "source": "b329c759c9adab36",
+      "output": "a7bad92539059f5c"
+    },
     "features.auftraege.details.p1": {
       "source": "0250f693521e394a",
       "output": "bc368ab9392904a5"
@@ -85681,8 +85941,8 @@
       "output": "363db09f961373e1"
     },
     "features.konto-loeschen.details.p4": {
-      "source": "a23a3236d6c0494c",
-      "output": "dace72c6e0d91d38"
+      "source": "00df0149c9ee20cf",
+      "output": "3810d35f2673f62e"
     },
     "features.konto-loeschen.summary": {
       "source": "afec82dc2546e929",
@@ -92740,6 +93000,10 @@
       "source": "1e7ae8483818ab1f",
       "output": "15fc65b69327ad3a"
     },
+    "settings.groups.retention": {
+      "source": "dc638eb05ad97d59",
+      "output": "13bd73193f98e107"
+    },
     "settings.groups.search": {
       "source": "a4f2922e2d958e6a",
       "output": "a12b73cf58da594f"
@@ -93667,6 +93931,86 @@
     "settings.keys.render.timeoutSeconds.label": {
       "source": "e001f19304e6ca03",
       "output": "5021a143af236486"
+    },
+    "settings.keys.retention.aiRunEventDays.help": {
+      "source": "b3303a7e2d12fe07",
+      "output": "77b4115cb7d6a7ef"
+    },
+    "settings.keys.retention.aiRunEventDays.label": {
+      "source": "03e66975d1cf102b",
+      "output": "eb914eca1f5ab68a"
+    },
+    "settings.keys.retention.auditLogDays.help": {
+      "source": "f566e6dbae848e41",
+      "output": "74091cd66f654d05"
+    },
+    "settings.keys.retention.auditLogDays.label": {
+      "source": "ea02cd016783e105",
+      "output": "b7727c434309b0d0"
+    },
+    "settings.keys.retention.deletedFileDays.help": {
+      "source": "607e713d84eb1df4",
+      "output": "a9b7754474bd920c"
+    },
+    "settings.keys.retention.deletedFileDays.label": {
+      "source": "eec55a442bb2f2ea",
+      "output": "1c7fb05d7799a4bb"
+    },
+    "settings.keys.retention.deletionReceiptDays.help": {
+      "source": "0b1ca2929cfae869",
+      "output": "ef41da2e333a26a3"
+    },
+    "settings.keys.retention.deletionReceiptDays.label": {
+      "source": "d483c831109e18e1",
+      "output": "03073698abb2ab37"
+    },
+    "settings.keys.retention.expiredSessionDays.help": {
+      "source": "26cfd4138d8a792f",
+      "output": "1a7720a381dbd0cd"
+    },
+    "settings.keys.retention.expiredSessionDays.label": {
+      "source": "fed20b3065675b0d",
+      "output": "a9f695a22e2dc437"
+    },
+    "settings.keys.retention.inactiveChatDays.help": {
+      "source": "a17d82264a3ed9a0",
+      "output": "b98a0a3aba6f304b"
+    },
+    "settings.keys.retention.inactiveChatDays.label": {
+      "source": "2f020566f4efbbfb",
+      "output": "22ce34e551a698cb"
+    },
+    "settings.keys.retention.outboxDays.help": {
+      "source": "ea2916f9728f6bc9",
+      "output": "c17b9c86c6f8220f"
+    },
+    "settings.keys.retention.outboxDays.label": {
+      "source": "6a490bb3d6ebc378",
+      "output": "7558a022b2847c92"
+    },
+    "settings.keys.retention.revokedAccessDays.help": {
+      "source": "c253cb35db09d581",
+      "output": "f8144d7554186b07"
+    },
+    "settings.keys.retention.revokedAccessDays.label": {
+      "source": "e645c878f2f12728",
+      "output": "bfded8923d847fb5"
+    },
+    "settings.keys.retention.trashDays.help": {
+      "source": "689c12a3d3ca12e9",
+      "output": "b104e0017388b444"
+    },
+    "settings.keys.retention.trashDays.label": {
+      "source": "0bea9a5d463d1d97",
+      "output": "0b2946a34a11d2a6"
+    },
+    "settings.keys.retention.weeklySnapshotDays.help": {
+      "source": "b10bfa81d6f7b505",
+      "output": "37e47b5e2117d049"
+    },
+    "settings.keys.retention.weeklySnapshotDays.label": {
+      "source": "59f68f7f31ef0aa5",
+      "output": "4bc0f31756eab523"
     },
     "settings.keys.search.embeddingModelSlug.help": {
       "source": "baa86f0a70272b8e",
@@ -96919,6 +97263,10 @@
     "shell.paletteCommands.settings.groups.render": {
       "source": "cca9c967a02a4b78",
       "output": "053b0789e684d7e6"
+    },
+    "shell.paletteCommands.settings.groups.retention": {
+      "source": "3063656e0660e7ef",
+      "output": "324938997e0ec408"
     },
     "shell.paletteCommands.settings.groups.search": {
       "source": "6aa43e4e3be2bafe",
@@ -116830,6 +117178,34 @@
       "source": "7d88db049f8cf244",
       "output": "9f29779722bf9fd2"
     },
+    "features.aufbewahrungsfristen.details.p1": {
+      "source": "dab49825e9806415",
+      "output": "a6d134dca786285b"
+    },
+    "features.aufbewahrungsfristen.details.p2": {
+      "source": "d2b9987805080d9a",
+      "output": "9744c40bce4f992a"
+    },
+    "features.aufbewahrungsfristen.details.p3": {
+      "source": "f4a65ed9b053266a",
+      "output": "0967b1260db7f5de"
+    },
+    "features.aufbewahrungsfristen.details.p4": {
+      "source": "89d57c807e2f98db",
+      "output": "111b1f3da767558f"
+    },
+    "features.aufbewahrungsfristen.summary": {
+      "source": "0b747d86255ce0d8",
+      "output": "f88e6261ac2ab317"
+    },
+    "features.aufbewahrungsfristen.title": {
+      "source": "ca636be3e2aebf7c",
+      "output": "6724c4e2237918de"
+    },
+    "features.aufbewahrungsfristen.where": {
+      "source": "b329c759c9adab36",
+      "output": "34db16aa0babed83"
+    },
     "features.auftraege.details.p1": {
       "source": "0250f693521e394a",
       "output": "a50e5baaeff27731"
@@ -119191,8 +119567,8 @@
       "output": "73390ce89e9b9cb6"
     },
     "features.konto-loeschen.details.p4": {
-      "source": "a23a3236d6c0494c",
-      "output": "6a1b5aadcbb5aa98"
+      "source": "00df0149c9ee20cf",
+      "output": "90a0cfe92625293d"
     },
     "features.konto-loeschen.summary": {
       "source": "afec82dc2546e929",
@@ -126250,6 +126626,10 @@
       "source": "1e7ae8483818ab1f",
       "output": "8da691d223d489d2"
     },
+    "settings.groups.retention": {
+      "source": "dc638eb05ad97d59",
+      "output": "d6c7ebd85d51c53e"
+    },
     "settings.groups.search": {
       "source": "a4f2922e2d958e6a",
       "output": "152c39591d41248d"
@@ -127177,6 +127557,86 @@
     "settings.keys.render.timeoutSeconds.label": {
       "source": "e001f19304e6ca03",
       "output": "05dc50c13e8ec5b8"
+    },
+    "settings.keys.retention.aiRunEventDays.help": {
+      "source": "b3303a7e2d12fe07",
+      "output": "c5cc71d377e1c8ee"
+    },
+    "settings.keys.retention.aiRunEventDays.label": {
+      "source": "03e66975d1cf102b",
+      "output": "dd4d19426885ff5a"
+    },
+    "settings.keys.retention.auditLogDays.help": {
+      "source": "f566e6dbae848e41",
+      "output": "c4a438986503fb5f"
+    },
+    "settings.keys.retention.auditLogDays.label": {
+      "source": "ea02cd016783e105",
+      "output": "7f0e6551cd602962"
+    },
+    "settings.keys.retention.deletedFileDays.help": {
+      "source": "607e713d84eb1df4",
+      "output": "b471ad229d1bd191"
+    },
+    "settings.keys.retention.deletedFileDays.label": {
+      "source": "eec55a442bb2f2ea",
+      "output": "7004b4dec8a11252"
+    },
+    "settings.keys.retention.deletionReceiptDays.help": {
+      "source": "0b1ca2929cfae869",
+      "output": "25841a7a4185ec72"
+    },
+    "settings.keys.retention.deletionReceiptDays.label": {
+      "source": "d483c831109e18e1",
+      "output": "bb5789a21501b797"
+    },
+    "settings.keys.retention.expiredSessionDays.help": {
+      "source": "26cfd4138d8a792f",
+      "output": "2ccb50ee6f6c66c1"
+    },
+    "settings.keys.retention.expiredSessionDays.label": {
+      "source": "fed20b3065675b0d",
+      "output": "a35dc91cf22745a1"
+    },
+    "settings.keys.retention.inactiveChatDays.help": {
+      "source": "a17d82264a3ed9a0",
+      "output": "4f4c1ac4efc0c4ee"
+    },
+    "settings.keys.retention.inactiveChatDays.label": {
+      "source": "2f020566f4efbbfb",
+      "output": "4bfd484c9a3de037"
+    },
+    "settings.keys.retention.outboxDays.help": {
+      "source": "ea2916f9728f6bc9",
+      "output": "6992fb95fdd3005c"
+    },
+    "settings.keys.retention.outboxDays.label": {
+      "source": "6a490bb3d6ebc378",
+      "output": "5502e606865d58e3"
+    },
+    "settings.keys.retention.revokedAccessDays.help": {
+      "source": "c253cb35db09d581",
+      "output": "a928ff4165b155e8"
+    },
+    "settings.keys.retention.revokedAccessDays.label": {
+      "source": "e645c878f2f12728",
+      "output": "86327570eb16e3b3"
+    },
+    "settings.keys.retention.trashDays.help": {
+      "source": "689c12a3d3ca12e9",
+      "output": "5f6bfaa20cff5f01"
+    },
+    "settings.keys.retention.trashDays.label": {
+      "source": "0bea9a5d463d1d97",
+      "output": "c8cc698031d3a4ff"
+    },
+    "settings.keys.retention.weeklySnapshotDays.help": {
+      "source": "b10bfa81d6f7b505",
+      "output": "ecff3d26583d74f7"
+    },
+    "settings.keys.retention.weeklySnapshotDays.label": {
+      "source": "59f68f7f31ef0aa5",
+      "output": "532b0d6a662c6807"
     },
     "settings.keys.search.embeddingModelSlug.help": {
       "source": "baa86f0a70272b8e",
@@ -130429,6 +130889,10 @@
     "shell.paletteCommands.settings.groups.render": {
       "source": "cca9c967a02a4b78",
       "output": "80baba66e9173ac2"
+    },
+    "shell.paletteCommands.settings.groups.retention": {
+      "source": "3063656e0660e7ef",
+      "output": "87f426ecf37bb5ea"
     },
     "shell.paletteCommands.settings.groups.search": {
       "source": "6aa43e4e3be2bafe",
@@ -150340,6 +150804,34 @@
       "source": "7d88db049f8cf244",
       "output": "94e1c747b7214472"
     },
+    "features.aufbewahrungsfristen.details.p1": {
+      "source": "dab49825e9806415",
+      "output": "fd51e9217bb7e7d8"
+    },
+    "features.aufbewahrungsfristen.details.p2": {
+      "source": "d2b9987805080d9a",
+      "output": "35ae1bbd3fb6c5ef"
+    },
+    "features.aufbewahrungsfristen.details.p3": {
+      "source": "f4a65ed9b053266a",
+      "output": "c2f74ace65a3cbd8"
+    },
+    "features.aufbewahrungsfristen.details.p4": {
+      "source": "89d57c807e2f98db",
+      "output": "3ebe165560cb341e"
+    },
+    "features.aufbewahrungsfristen.summary": {
+      "source": "0b747d86255ce0d8",
+      "output": "3b55a3dc7f2c64bd"
+    },
+    "features.aufbewahrungsfristen.title": {
+      "source": "ca636be3e2aebf7c",
+      "output": "6a9d61a736794bc2"
+    },
+    "features.aufbewahrungsfristen.where": {
+      "source": "b329c759c9adab36",
+      "output": "658d7dc181339f2d"
+    },
     "features.auftraege.details.p1": {
       "source": "0250f693521e394a",
       "output": "4b94d642556269cb"
@@ -152701,8 +153193,8 @@
       "output": "16520ee783e1811f"
     },
     "features.konto-loeschen.details.p4": {
-      "source": "a23a3236d6c0494c",
-      "output": "f51ea8432af3d614"
+      "source": "00df0149c9ee20cf",
+      "output": "4656e8e4540f3ae6"
     },
     "features.konto-loeschen.summary": {
       "source": "afec82dc2546e929",
@@ -159760,6 +160252,10 @@
       "source": "1e7ae8483818ab1f",
       "output": "26af5aa861eb7847"
     },
+    "settings.groups.retention": {
+      "source": "dc638eb05ad97d59",
+      "output": "920143bfb544d098"
+    },
     "settings.groups.search": {
       "source": "a4f2922e2d958e6a",
       "output": "5d33a9ac30b91d99"
@@ -160687,6 +161183,86 @@
     "settings.keys.render.timeoutSeconds.label": {
       "source": "e001f19304e6ca03",
       "output": "f0617ab09c322012"
+    },
+    "settings.keys.retention.aiRunEventDays.help": {
+      "source": "b3303a7e2d12fe07",
+      "output": "9fa4b7900f825235"
+    },
+    "settings.keys.retention.aiRunEventDays.label": {
+      "source": "03e66975d1cf102b",
+      "output": "ef42d32aab787787"
+    },
+    "settings.keys.retention.auditLogDays.help": {
+      "source": "f566e6dbae848e41",
+      "output": "0be157bc5a3d6f2d"
+    },
+    "settings.keys.retention.auditLogDays.label": {
+      "source": "ea02cd016783e105",
+      "output": "4cbac94946814885"
+    },
+    "settings.keys.retention.deletedFileDays.help": {
+      "source": "607e713d84eb1df4",
+      "output": "de8d23fa1a2f13c2"
+    },
+    "settings.keys.retention.deletedFileDays.label": {
+      "source": "eec55a442bb2f2ea",
+      "output": "7ca2e7c1b6d915f2"
+    },
+    "settings.keys.retention.deletionReceiptDays.help": {
+      "source": "0b1ca2929cfae869",
+      "output": "fdd9e10558fb8ae5"
+    },
+    "settings.keys.retention.deletionReceiptDays.label": {
+      "source": "d483c831109e18e1",
+      "output": "19d2d61a29c686cd"
+    },
+    "settings.keys.retention.expiredSessionDays.help": {
+      "source": "26cfd4138d8a792f",
+      "output": "0298d4d9b575a5b5"
+    },
+    "settings.keys.retention.expiredSessionDays.label": {
+      "source": "fed20b3065675b0d",
+      "output": "6c634102043c31db"
+    },
+    "settings.keys.retention.inactiveChatDays.help": {
+      "source": "a17d82264a3ed9a0",
+      "output": "f2de5b4e8d67aeb4"
+    },
+    "settings.keys.retention.inactiveChatDays.label": {
+      "source": "2f020566f4efbbfb",
+      "output": "d5eca73870e21595"
+    },
+    "settings.keys.retention.outboxDays.help": {
+      "source": "ea2916f9728f6bc9",
+      "output": "50ab9d4bf12aac48"
+    },
+    "settings.keys.retention.outboxDays.label": {
+      "source": "6a490bb3d6ebc378",
+      "output": "cd55170a89e42956"
+    },
+    "settings.keys.retention.revokedAccessDays.help": {
+      "source": "c253cb35db09d581",
+      "output": "d9ca2b21e648683d"
+    },
+    "settings.keys.retention.revokedAccessDays.label": {
+      "source": "e645c878f2f12728",
+      "output": "e4307825036ce9bb"
+    },
+    "settings.keys.retention.trashDays.help": {
+      "source": "689c12a3d3ca12e9",
+      "output": "86604d630f99f338"
+    },
+    "settings.keys.retention.trashDays.label": {
+      "source": "0bea9a5d463d1d97",
+      "output": "1863ae3b0e27f4b3"
+    },
+    "settings.keys.retention.weeklySnapshotDays.help": {
+      "source": "b10bfa81d6f7b505",
+      "output": "1a217d351f225178"
+    },
+    "settings.keys.retention.weeklySnapshotDays.label": {
+      "source": "59f68f7f31ef0aa5",
+      "output": "988332b4ba19339a"
     },
     "settings.keys.search.embeddingModelSlug.help": {
       "source": "baa86f0a70272b8e",
@@ -163939,6 +164515,10 @@
     "shell.paletteCommands.settings.groups.render": {
       "source": "cca9c967a02a4b78",
       "output": "1a8ace2f8e060570"
+    },
+    "shell.paletteCommands.settings.groups.retention": {
+      "source": "3063656e0660e7ef",
+      "output": "809385d49ad178c9"
     },
     "shell.paletteCommands.settings.groups.search": {
       "source": "6aa43e4e3be2bafe",
@@ -183850,6 +184430,34 @@
       "source": "7d88db049f8cf244",
       "output": "33425a0230584ba3"
     },
+    "features.aufbewahrungsfristen.details.p1": {
+      "source": "dab49825e9806415",
+      "output": "2c8c7c0453780e1d"
+    },
+    "features.aufbewahrungsfristen.details.p2": {
+      "source": "d2b9987805080d9a",
+      "output": "a224b0c553b5c03b"
+    },
+    "features.aufbewahrungsfristen.details.p3": {
+      "source": "f4a65ed9b053266a",
+      "output": "bf1a8cc0d5edb306"
+    },
+    "features.aufbewahrungsfristen.details.p4": {
+      "source": "89d57c807e2f98db",
+      "output": "389652d679a1a8d2"
+    },
+    "features.aufbewahrungsfristen.summary": {
+      "source": "0b747d86255ce0d8",
+      "output": "df57f2eb16367810"
+    },
+    "features.aufbewahrungsfristen.title": {
+      "source": "ca636be3e2aebf7c",
+      "output": "97b5224985687998"
+    },
+    "features.aufbewahrungsfristen.where": {
+      "source": "b329c759c9adab36",
+      "output": "b002d8ca09ce6efc"
+    },
     "features.auftraege.details.p1": {
       "source": "0250f693521e394a",
       "output": "9bfc6dda7b88a61e"
@@ -186211,8 +186819,8 @@
       "output": "06b22d8025f5e23d"
     },
     "features.konto-loeschen.details.p4": {
-      "source": "a23a3236d6c0494c",
-      "output": "5b64bb493507ab7b"
+      "source": "00df0149c9ee20cf",
+      "output": "4e456cba3a367d80"
     },
     "features.konto-loeschen.summary": {
       "source": "afec82dc2546e929",
@@ -193270,6 +193878,10 @@
       "source": "1e7ae8483818ab1f",
       "output": "f75523969433ae7f"
     },
+    "settings.groups.retention": {
+      "source": "dc638eb05ad97d59",
+      "output": "37628d46dda6da37"
+    },
     "settings.groups.search": {
       "source": "a4f2922e2d958e6a",
       "output": "e73da6141da5c1dd"
@@ -194197,6 +194809,86 @@
     "settings.keys.render.timeoutSeconds.label": {
       "source": "e001f19304e6ca03",
       "output": "4c90eb749302f99d"
+    },
+    "settings.keys.retention.aiRunEventDays.help": {
+      "source": "b3303a7e2d12fe07",
+      "output": "8c5e2186e40d5999"
+    },
+    "settings.keys.retention.aiRunEventDays.label": {
+      "source": "03e66975d1cf102b",
+      "output": "8db41d72c4a95357"
+    },
+    "settings.keys.retention.auditLogDays.help": {
+      "source": "f566e6dbae848e41",
+      "output": "e80bd003941b57ac"
+    },
+    "settings.keys.retention.auditLogDays.label": {
+      "source": "ea02cd016783e105",
+      "output": "369db8cc737882f2"
+    },
+    "settings.keys.retention.deletedFileDays.help": {
+      "source": "607e713d84eb1df4",
+      "output": "20840568cbcec366"
+    },
+    "settings.keys.retention.deletedFileDays.label": {
+      "source": "eec55a442bb2f2ea",
+      "output": "afde8317436f54bc"
+    },
+    "settings.keys.retention.deletionReceiptDays.help": {
+      "source": "0b1ca2929cfae869",
+      "output": "d0db37f28eedf5db"
+    },
+    "settings.keys.retention.deletionReceiptDays.label": {
+      "source": "d483c831109e18e1",
+      "output": "681991cfab4ee552"
+    },
+    "settings.keys.retention.expiredSessionDays.help": {
+      "source": "26cfd4138d8a792f",
+      "output": "73d67f15d9561bd5"
+    },
+    "settings.keys.retention.expiredSessionDays.label": {
+      "source": "fed20b3065675b0d",
+      "output": "60525cbcb1bb1f00"
+    },
+    "settings.keys.retention.inactiveChatDays.help": {
+      "source": "a17d82264a3ed9a0",
+      "output": "dd56978759a58db8"
+    },
+    "settings.keys.retention.inactiveChatDays.label": {
+      "source": "2f020566f4efbbfb",
+      "output": "eefe9faedd50432f"
+    },
+    "settings.keys.retention.outboxDays.help": {
+      "source": "ea2916f9728f6bc9",
+      "output": "818273dedbe02f48"
+    },
+    "settings.keys.retention.outboxDays.label": {
+      "source": "6a490bb3d6ebc378",
+      "output": "0c9d6b221bae195e"
+    },
+    "settings.keys.retention.revokedAccessDays.help": {
+      "source": "c253cb35db09d581",
+      "output": "52d8949637124c01"
+    },
+    "settings.keys.retention.revokedAccessDays.label": {
+      "source": "e645c878f2f12728",
+      "output": "8a814e1212532a73"
+    },
+    "settings.keys.retention.trashDays.help": {
+      "source": "689c12a3d3ca12e9",
+      "output": "51ab7879b3b49abc"
+    },
+    "settings.keys.retention.trashDays.label": {
+      "source": "0bea9a5d463d1d97",
+      "output": "7d7a9b5e54e54639"
+    },
+    "settings.keys.retention.weeklySnapshotDays.help": {
+      "source": "b10bfa81d6f7b505",
+      "output": "91e41b7fc7aaccc6"
+    },
+    "settings.keys.retention.weeklySnapshotDays.label": {
+      "source": "59f68f7f31ef0aa5",
+      "output": "9cc2f36fb6033f23"
     },
     "settings.keys.search.embeddingModelSlug.help": {
       "source": "baa86f0a70272b8e",
@@ -197449,6 +198141,10 @@
     "shell.paletteCommands.settings.groups.render": {
       "source": "cca9c967a02a4b78",
       "output": "f37b915b97841321"
+    },
+    "shell.paletteCommands.settings.groups.retention": {
+      "source": "3063656e0660e7ef",
+      "output": "5d5bc4fbb21bcf68"
     },
     "shell.paletteCommands.settings.groups.search": {
       "source": "6aa43e4e3be2bafe",
@@ -217360,6 +218056,34 @@
       "source": "7d88db049f8cf244",
       "output": "8c920632eaad5390"
     },
+    "features.aufbewahrungsfristen.details.p1": {
+      "source": "dab49825e9806415",
+      "output": "a57652a5e77188ca"
+    },
+    "features.aufbewahrungsfristen.details.p2": {
+      "source": "d2b9987805080d9a",
+      "output": "295f31632c4b4684"
+    },
+    "features.aufbewahrungsfristen.details.p3": {
+      "source": "f4a65ed9b053266a",
+      "output": "00115a1c6d127e57"
+    },
+    "features.aufbewahrungsfristen.details.p4": {
+      "source": "89d57c807e2f98db",
+      "output": "958c984d18b27261"
+    },
+    "features.aufbewahrungsfristen.summary": {
+      "source": "0b747d86255ce0d8",
+      "output": "4632e9ab979a0d6a"
+    },
+    "features.aufbewahrungsfristen.title": {
+      "source": "ca636be3e2aebf7c",
+      "output": "6196acd9199a4341"
+    },
+    "features.aufbewahrungsfristen.where": {
+      "source": "b329c759c9adab36",
+      "output": "653207419302b8a4"
+    },
     "features.auftraege.details.p1": {
       "source": "0250f693521e394a",
       "output": "3efb3aa671b1ff29"
@@ -219721,8 +220445,8 @@
       "output": "7fd1026612dbeebb"
     },
     "features.konto-loeschen.details.p4": {
-      "source": "a23a3236d6c0494c",
-      "output": "c76c841fc0dabde3"
+      "source": "00df0149c9ee20cf",
+      "output": "58f3d9588e6b0f34"
     },
     "features.konto-loeschen.summary": {
       "source": "afec82dc2546e929",
@@ -226780,6 +227504,10 @@
       "source": "1e7ae8483818ab1f",
       "output": "326fdfdb1a893767"
     },
+    "settings.groups.retention": {
+      "source": "dc638eb05ad97d59",
+      "output": "a4b2520ceff942ee"
+    },
     "settings.groups.search": {
       "source": "a4f2922e2d958e6a",
       "output": "6894441b3fa528b2"
@@ -227707,6 +228435,86 @@
     "settings.keys.render.timeoutSeconds.label": {
       "source": "e001f19304e6ca03",
       "output": "a0d196836a1a13be"
+    },
+    "settings.keys.retention.aiRunEventDays.help": {
+      "source": "b3303a7e2d12fe07",
+      "output": "e72e13551c66a357"
+    },
+    "settings.keys.retention.aiRunEventDays.label": {
+      "source": "03e66975d1cf102b",
+      "output": "8778b01a9979fdf7"
+    },
+    "settings.keys.retention.auditLogDays.help": {
+      "source": "f566e6dbae848e41",
+      "output": "386922059a5ccc70"
+    },
+    "settings.keys.retention.auditLogDays.label": {
+      "source": "ea02cd016783e105",
+      "output": "d4fea0d782441d69"
+    },
+    "settings.keys.retention.deletedFileDays.help": {
+      "source": "607e713d84eb1df4",
+      "output": "fd62c1b7f07083ac"
+    },
+    "settings.keys.retention.deletedFileDays.label": {
+      "source": "eec55a442bb2f2ea",
+      "output": "5cd98e216f820fd9"
+    },
+    "settings.keys.retention.deletionReceiptDays.help": {
+      "source": "0b1ca2929cfae869",
+      "output": "47b9e1eede55e350"
+    },
+    "settings.keys.retention.deletionReceiptDays.label": {
+      "source": "d483c831109e18e1",
+      "output": "c935f520eb1dfe43"
+    },
+    "settings.keys.retention.expiredSessionDays.help": {
+      "source": "26cfd4138d8a792f",
+      "output": "597f03fa1fbd9ba4"
+    },
+    "settings.keys.retention.expiredSessionDays.label": {
+      "source": "fed20b3065675b0d",
+      "output": "b056b54902044a86"
+    },
+    "settings.keys.retention.inactiveChatDays.help": {
+      "source": "a17d82264a3ed9a0",
+      "output": "6e9cd32997b40f14"
+    },
+    "settings.keys.retention.inactiveChatDays.label": {
+      "source": "2f020566f4efbbfb",
+      "output": "ec1df7d111aaf8c7"
+    },
+    "settings.keys.retention.outboxDays.help": {
+      "source": "ea2916f9728f6bc9",
+      "output": "850690a6dde67f6b"
+    },
+    "settings.keys.retention.outboxDays.label": {
+      "source": "6a490bb3d6ebc378",
+      "output": "ac88a46b7f9fff83"
+    },
+    "settings.keys.retention.revokedAccessDays.help": {
+      "source": "c253cb35db09d581",
+      "output": "366db31110c58ff0"
+    },
+    "settings.keys.retention.revokedAccessDays.label": {
+      "source": "e645c878f2f12728",
+      "output": "991486f08d9c0f95"
+    },
+    "settings.keys.retention.trashDays.help": {
+      "source": "689c12a3d3ca12e9",
+      "output": "f0f207eb3972815a"
+    },
+    "settings.keys.retention.trashDays.label": {
+      "source": "0bea9a5d463d1d97",
+      "output": "fc55f4f6e50622d9"
+    },
+    "settings.keys.retention.weeklySnapshotDays.help": {
+      "source": "b10bfa81d6f7b505",
+      "output": "060ea60b0434b2db"
+    },
+    "settings.keys.retention.weeklySnapshotDays.label": {
+      "source": "59f68f7f31ef0aa5",
+      "output": "6093a672507fc4f4"
     },
     "settings.keys.search.embeddingModelSlug.help": {
       "source": "baa86f0a70272b8e",
@@ -230959,6 +231767,10 @@
     "shell.paletteCommands.settings.groups.render": {
       "source": "cca9c967a02a4b78",
       "output": "d87f71012c144c0f"
+    },
+    "shell.paletteCommands.settings.groups.retention": {
+      "source": "3063656e0660e7ef",
+      "output": "f527e7761c8ce6cc"
     },
     "shell.paletteCommands.settings.groups.search": {
       "source": "6aa43e4e3be2bafe",

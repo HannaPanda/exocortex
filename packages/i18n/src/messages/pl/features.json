@@ -29,7 +29,7 @@
       "p1": "Zanim cokolwiek potwierdzisz, eXocortex pokaże ci, co się stanie: które obszary robocze zostaną całkowicie usunięte, ponieważ jesteś tam jedyną osobą członkowską, a w których twoje strony, komentarze i pliki pozostaną dla innych. Zamiast twojego nazwiska będzie tam wtedy widnieć „Usunięte konto”.",
       "p2": "Potwierdzasz operację swoim hasłem. Po tym konto zostaje natychmiast zablokowane: wszystkie sesje logowania dobiegają końca, a wszystkie tokeny i połączone aplikacje tracą dostęp. Po siedmiu dniach zadanie w tle usuwa wszystko. W tym czasie tylko osoba o uprawnieniach administratora może cofnąć usunięcie; ponowne zalogowanie się nie jest możliwe.",
       "p3": "Jeśli jesteś jedyną osobą właścicielską obszaru roboczego, w którym są też inni, najpierw przekaż tę rolę komuś innemu; w przeciwnym razie eXocortex odrzuci usunięcie i wskaże ten obszar roboczy. Ostatnia osoba o uprawnieniach administratora nie może usunąć swojego konta.",
-      "p4": "Co pozostaje: kopie zapasowe, dopóki nie wygasną po około sześciu miesiącach, oraz to, co trafiło już do dostawcy AI. Pobierz wcześniej swój eksport danych, jeśli chcesz cokolwiek zachować. Agenci mogą sprawdzić za pomocą exo_account_deletion_preview, jakie skutki miałoby usunięcie konta; sami nie mogą go usunąć."
+      "p4": "Co pozostaje: kopie zapasowe, dopóki nie wygasną po około sześciu miesiącach; jeśli jedna z nich zostanie przywrócona, eXocortex natychmiast ponownie usunie twoje konto. Oraz to, co trafiło już do dostawcy AI. Pobierz wcześniej swój eksport danych, jeśli chcesz coś zachować. Agenci mogą sprawdzić za pomocą exo_account_deletion_preview, jakie skutki miałoby usunięcie; nie mogą jednak usunąć żadnego konta."
     },
     "where": "Ustawienia, Moje dane."
   },
@@ -1795,6 +1795,17 @@
       "p3": "Klucz jest przechowywany w postaci zaszyfrowanej i nie można go później odczytać, nawet z poziomu administracji; można go jedynie zastąpić lub usunąć. Klucz do odszyfrowania znajduje się w konfiguracji serwera, a nie w bazie danych."
     },
     "where": "W ustawieniach w sekcji Obszar roboczy, w grupie SI."
+  },
+  "aufbewahrungsfristen": {
+    "title": "Okresy przechowywania",
+    "summary": "W sekcji Administracja, Ustawienia, Przechowywanie określasz, jak długo eXocortex przechowuje wygasłe logowania, cofnięte dostępy, dziennik audytu, potwierdzenia usunięcia, ukończone zdarzenia, przebieg wywołań AI, nieaktywne czaty, stare wersje stron, kosz oraz wpisy usuniętych plików. Bez określonego terminu wszystko pozostaje bez zmian.",
+    "details": {
+      "p1": "Każdy rodzaj danych ma własny okres w dniach, a domyślnym ustawieniem wszędzie jest „Bez ograniczeń”. Nocne zadanie w tle usuwa starsze dane w małych porcjach i w taki sposób, że kolejne uruchomienie niczego już nie znajduje. Do dziennika zapisuje tylko liczby.",
+      "p2": "Niektóre elementy pozostają zawsze: najnowszy stan każdej strony, ręcznie zapisane wersje, wszystko, co jest jeszcze w toku, oraz rejestr usunięć. Czat AI jest usuwany tak samo jak ręcznie, a jego wywołania pozostają w przeglądzie użycia bez tekstu. Strona w koszu znika wraz z podstronami i plikami, co zostaje odnotowane w dzienniku audytu.",
+      "p3": "Dwa okresy znajdują się w innym miejscu, ponieważ istniały już wcześniej: pytania i odpowiedzi wywołań AI w sekcji AI, a stare notatki w pamięci w sekcji Pamięć. Fakty w pamięci pozostają na zawsze.",
+      "p4": "Rejestr usunięć dba o to, aby usunięte konto zniknęło ponownie po przywróceniu starszej kopii zapasowej: każda kopia zawiera go jako osobny plik, a odpowiednie polecenie usuwa następnie powtórnie wszystkie wymienione w nim konta. Rejestr nie obejmuje samych kopii zapasowych (przechowywanych przez około sześć miesięcy), dzienników serwera ani danych, które trafiły już do dostawcy AI. Agenci nie mają dostępu do tych ustawień."
+    },
+    "where": "Administracja, Ustawienia, Przechowywanie."
   },
   "einstellungen-geltungsbereiche": {
     "title": "Ustawienia dla instalacji i poszczególnych obszarów roboczych",
