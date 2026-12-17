@@ -276,9 +276,6 @@ test('webhooks: an allowed name that resolves privately is refused at the socket
     body: { 'automations.enabled': true, 'automations.webhookAllowedHosts': LAB_TARGET_ZONE },
   });
   expect(opened.status, opened.text.slice(0, 200)).toBe(200);
-  // The worker reads settings through a cache of 15 seconds
-  // (apps/worker/src/settings-reader.ts); the rules below fire after it.
-  await new Promise((resolve) => setTimeout(resolve, 16_000));
 
   // The control: an allowed name that answers publicly receives the POST.
   const controlPath = freshPath();
@@ -286,7 +283,14 @@ test('webhooks: an allowed name that resolves privately is refused at the socket
     await createWebhookRule(`http://${freshName('public')}${controlPath}`),
     201,
   );
-  const delivered = await fire(control.rule?.id ?? '');
+  // The worker reads settings through two caches of 15 seconds each, the
+  // deployment's and the workspace's (apps/worker/src/settings-reader.ts), so
+  // the switch reaches it within 30 seconds; until then a run is skipped.
+  let delivered = await fire(control.rule?.id ?? '');
+  for (let attempt = 0; attempt < 4 && delivered.status === 'SKIPPED'; attempt += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 10_000));
+    delivered = await fire(control.rule?.id ?? '');
+  }
   expect(delivered.status, delivered.error ?? '').toBe('SUCCEEDED');
   expect(await hitsFor(controlPath)).toEqual({ public: 1, private: 0 });
 
