@@ -714,7 +714,11 @@
       "dateReminderPlaceholder": "Welke datumkolom?",
       "dateReminderKeywords": "herinnering herinneren datum deadline vervaldatum melding notificatie push bel afspraak",
       "dateReminderOn": "Herinnering inschakelen: {name}",
-      "dateReminderOff": "Herinnering uitschakelen: {name}"
+      "dateReminderOff": "Herinnering uitschakelen: {name}",
+      "calendarColor": "Kalender kleuren op basis van",
+      "calendarColorPlaceholder": "Op basis van welke kolom?",
+      "calendarColorKeywords": "kalender kleur kleuren gekleurd inkleuren selectie optie status soort categorie afspraken items",
+      "calendarColorNone": "Geen kleur"
     },
     "rowSelection": {
       "selectAll": "Alle rijen selecteren",

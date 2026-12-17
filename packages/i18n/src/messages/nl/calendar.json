@@ -61,5 +61,14 @@
   },
   "timeGrid": {
     "allDay": "Hele dag"
+  },
+  "options": {
+    "dateProperty": "Gesorteerd op",
+    "choose": "Datumkolom kiezen",
+    "colorProperty": "Gekleurd op",
+    "noColor": "Geen kleur",
+    "noChoiceColumn": "Deze database heeft geen selectiekolom om de items op te kleuren.",
+    "legend": "Kleuren van de opties",
+    "colorHint": "Elk item krijgt de kleur van de bijbehorende optie. Lege cellen en items met meerdere waarden blijven neutraal."
   }
 }

@@ -714,7 +714,11 @@
       "dateReminderPlaceholder": "Welche Datumsspalte?",
       "dateReminderKeywords": "erinnerung erinnern datum frist fällig benachrichtigung push glocke termin",
       "dateReminderOn": "Erinnerung einschalten: {name}",
-      "dateReminderOff": "Erinnerung ausschalten: {name}"
+      "dateReminderOff": "Erinnerung ausschalten: {name}",
+      "calendarColor": "Kalender färben nach",
+      "calendarColorPlaceholder": "Nach welcher Spalte?",
+      "calendarColorKeywords": "kalender farbe färben farbig einfärben auswahl option status art kategorie termine einträge",
+      "calendarColorNone": "Keine Farbe"
     },
     "rowSelection": {
       "selectAll": "Alle Zeilen auswählen",

@@ -61,5 +61,14 @@
   },
   "timeGrid": {
     "allDay": "Cały dzień"
+  },
+  "options": {
+    "dateProperty": "Uporządkowane według",
+    "choose": "Wybierz kolumnę daty",
+    "colorProperty": "Kolor według",
+    "noColor": "Bez koloru",
+    "noChoiceColumn": "Ta baza danych nie ma kolumny wyboru, według której można by pokolorować wpisy.",
+    "legend": "Kolory opcji",
+    "colorHint": "Każdy wpis przyjmuje kolor swojej opcji. Puste komórki i wpisy z wieloma wartościami pozostają neutralne."
   }
 }

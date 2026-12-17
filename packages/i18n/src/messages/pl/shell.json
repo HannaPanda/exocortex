@@ -714,7 +714,11 @@
       "dateReminderPlaceholder": "Która kolumna daty?",
       "dateReminderKeywords": "przypomnienie przypomnij data termin upływ powiadomienie push dzwonek",
       "dateReminderOn": "Włącz przypomnienie: {name}",
-      "dateReminderOff": "Wyłącz przypomnienie: {name}"
+      "dateReminderOff": "Wyłącz przypomnienie: {name}",
+      "calendarColor": "Koloruj kalendarz według",
+      "calendarColorPlaceholder": "Według której kolumny?",
+      "calendarColorKeywords": "kalendarz kolor kolorować koloruj barwa wybór opcja status typ kategoria terminy wpisy",
+      "calendarColorNone": "Brak koloru"
     },
     "rowSelection": {
       "selectAll": "Zaznacz wszystkie wiersze",

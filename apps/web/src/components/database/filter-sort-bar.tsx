@@ -29,6 +29,7 @@ import {
 import { useUpdateDatabaseView, useUpdateDatabaseViewSorts } from '@/lib/api/database-queries';
 import { useWorkspacePeople } from '@/lib/api/workspace-queries';
 
+import { CalendarOptionsMenu } from './calendar-options-menu';
 import { operatorsForType, useFilterWording } from './property-types';
 import { SortEditor } from './sort-editor';
 import { sortableColumns } from './sort-rules';
@@ -122,9 +123,13 @@ export function FilterSortBar({
             readOnly={false}
             onChange={updateSorts}
           />
-          {/* Row height and column visibility only describe a table. */}
+          {/* Row height and column visibility only describe a table; a
+              calendar has its date and colour columns instead (#408). */}
           {view.type === 'TABLE' ? (
             <ViewOptionsMenu documentId={documentId} view={view} properties={properties} />
+          ) : null}
+          {view.type === 'CALENDAR' ? (
+            <CalendarOptionsMenu documentId={documentId} view={view} properties={properties} />
           ) : null}
         </>
       )}

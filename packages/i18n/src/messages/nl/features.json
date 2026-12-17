@@ -681,6 +681,17 @@
     },
     "where": "Een weergave van het type kalender aanmaken en de datumkolom kiezen."
   },
+  "kalender-faerben": {
+    "title": "Kalender kleuren op basis van een selectiekolom",
+    "summary": "Een kalender kan zijn items weergeven in de kleuren van een selectiekolom, bijvoorbeeld werk in het blauw en pauze in het groen. Opeenvolgende afspraken blijven herkenbaar als afzonderlijke blokken, ook zonder kleur.",
+    "details": {
+      "p1": "Kies in het menu „Weergave” boven de kalender onder „Gekleurd op basis van” een kolom van het type Selectie of Meervoudige selectie. Elk item krijgt dan een gekleurde streep aan de linkerrand en een vlak in de kleur van zijn optie, in maand, week, dag en in de hele-dagstrook; de lijst toont de streep voor de naam. De kleuren zijn die van de opties, dus je past ze aan waar je de opties beheert.",
+      "p2": "Een lege cel en een item met meerdere waarden blijven neutraal, omdat één van meerdere kleuren iets zou suggereren dat de rij niet aangeeft. Als de kolom wordt verwijderd, kleurt de kalender weer niets. Elke kalenderweergave heeft zijn eigen kleurkolom.",
+      "p3": "In hetzelfde menu kies je op basis van welke datumkolom de rijen worden gesorteerd. Een datumkolom zonder tijdstip verschijnt als hele dag, op de ingevoerde dag en in elke tijdzone.",
+      "p4": "Agents stellen de kleurkolom in met exo_database_view_update (config.colorPropertyId, null schakelt dit uit) en lezen deze uit met exo_database_view_get."
+    },
+    "where": "Boven een kalenderweergave: „Weergave”, daarna „Gekleurd op basis van”. Of Strg+K en „Kalender kleuren op basis van”."
+  },
   "eigener-kalender": {
     "title": "Je eigen agenda verbinden",
     "summary": "Onder Instellingen → Agenda koppel je je eigen CalDAV-agenda, bijvoorbeeld bij mailbox.org, Nextcloud of Posteo, met adres, gebruikersnaam en wachtwoord. Je afspraken komen als databases in een werkruimte naar keuze terecht en herinneren je via pushberichten.",

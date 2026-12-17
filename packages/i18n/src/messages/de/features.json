@@ -681,6 +681,17 @@
     },
     "where": "Eine Ansicht vom Typ Kalender anlegen und die Datumsspalte wählen."
   },
+  "kalender-faerben": {
+    "title": "Kalender nach einer Auswahlspalte färben",
+    "summary": "Ein Kalender kann seine Einträge in den Farben einer Auswahlspalte zeigen, zum Beispiel Arbeit blau und Pause grün. Aufeinanderfolgende Termine bleiben als einzelne Blöcke erkennbar, auch ohne Farbe.",
+    "details": {
+      "p1": "Im Menü „Ansicht“ über dem Kalender wählst du unter „Gefärbt nach“ eine Spalte vom Typ Auswahl oder Mehrfachauswahl. Jeder Eintrag bekommt dann einen farbigen Streifen am linken Rand und eine Fläche in der Farbe seiner Option, in Monat, Woche, Tag und im Ganztagsband; die Liste zeigt den Streifen vor dem Namen. Die Farben sind die der Optionen, du änderst sie also dort, wo du die Optionen pflegst.",
+      "p2": "Eine leere Zelle und ein Eintrag mit mehreren Werten bleiben neutral, weil eine von mehreren Farben etwas behaupten würde, das die Zeile nicht sagt. Wird die Spalte gelöscht, färbt der Kalender wieder nichts. Jede Kalenderansicht hat ihre eigene Farbspalte.",
+      "p3": "Im selben Menü wählst du, nach welcher Datumsspalte die Zeilen einsortiert werden. Eine Datumsspalte ohne Uhrzeit erscheint als ganzer Tag, am eingetragenen Tag und in jeder Zeitzone.",
+      "p4": "Agenten setzen die Farbspalte mit exo_database_view_update (config.colorPropertyId, null schaltet sie ab) und lesen sie mit exo_database_view_get."
+    },
+    "where": "Über einer Kalenderansicht: „Ansicht“, dann „Gefärbt nach“. Oder Strg+K und „Kalender färben nach“."
+  },
   "eigener-kalender": {
     "title": "Deinen eigenen Kalender verbinden",
     "summary": "Unter Einstellungen → Kalender verbindest du deinen eigenen CalDAV-Kalender, etwa bei mailbox.org, Nextcloud oder Posteo, mit Adresse, Benutzername und Passwort. Deine Termine landen als Datenbanken in einem Arbeitsbereich deiner Wahl und erinnern dich per Push.",

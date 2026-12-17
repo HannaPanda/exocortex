@@ -681,6 +681,17 @@
     },
     "where": "Create a view of type Calendar and select the date column."
   },
+  "kalender-faerben": {
+    "title": "Color a calendar by a select column",
+    "summary": "A calendar can display its entries in the colors of a select column, for example work in blue and break in green. Consecutive events remain recognizable as individual blocks, even without color.",
+    "details": {
+      "p1": "In the “View” menu above the calendar, choose a select or multi-select column under “Color by”. Every entry then gets a colored stripe along its left edge and a background tinted with its option’s color in month, week, day, and all-day views; the list view shows the stripe before the name. The colors match those of the options, so you change them wherever you manage the options.",
+      "p2": "An empty cell and an entry with multiple values stay neutral, because picking one of several colors would imply something the row does not state. If the column is deleted, the calendar stops coloring entries. Each calendar view has its own color column.",
+      "p3": "In the same menu, you choose which date column orders the rows. A date column without a time appears as an all-day event, on the specified date across every time zone.",
+      "p4": "Agents set the color column with exo_database_view_update (config.colorPropertyId, null disables it) and read it with exo_database_view_get."
+    },
+    "where": "Above a calendar view: “View”, then “Color by”. Or Ctrl+K and “Color calendar by”."
+  },
   "eigener-kalender": {
     "title": "Connect your own calendar",
     "summary": "Under Settings → Calendar, you can connect your own CalDAV calendar, such as from mailbox.org, Nextcloud, or Posteo, using its address, username, and password. Your events end up as databases in a workspace of your choice and remind you via push notifications.",

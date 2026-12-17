@@ -681,6 +681,17 @@
     },
     "where": "Crea una vista di tipo Calendario e scegli la colonna data."
   },
+  "kalender-faerben": {
+    "title": "Colorare il calendario in base a una colonna di selezione",
+    "summary": "Un calendario può mostrare le sue voci con i colori di una colonna di selezione, ad esempio lavoro in blu e pausa in verde. Gli appuntamenti consecutivi rimangono distinguibili come singoli blocchi, anche senza colore.",
+    "details": {
+      "p1": "Nel menu «Vista» sopra il calendario, seleziona sotto «Colora per» una colonna di tipo selezione o selezione multipla. Ogni voce riceve quindi una striscia colorata sul bordo sinistro e uno sfondo nel colore della relativa opzione, nelle viste mese, settimana, giorno e nella fascia per tutto il giorno; l’elenco mostra la striscia prima del nome. I colori sono quelli delle opzioni, quindi puoi modificarli dove gestisci le opzioni stesse.",
+      "p2": "Una cella vuota e una voce con più valori rimangono neutre, poiché scegliere uno tra più colori suggerirebbe qualcosa che la riga non indica. Se la colonna viene eliminata, il calendario torna a non colorare nulla. Ogni vista calendario ha la propria colonna di colore.",
+      "p3": "Nello stesso menu scegli in base a quale colonna di data ordinare le righe. Una colonna di data senza ora appare come evento dell’intera giornata, nel giorno inserito e in qualsiasi fuso orario.",
+      "p4": "Gli agenti impostano la colonna di colore con exo_database_view_update (config.colorPropertyId, null la disattiva) e la leggono con exo_database_view_get."
+    },
+    "where": "Sopra una vista calendario: «Vista», poi «Colora per». Oppure Ctrl+K e «Colora calendario per»."
+  },
   "eigener-kalender": {
     "title": "Connettere il tuo calendario personale",
     "summary": "In Impostazioni → Calendario puoi collegare il tuo calendario CalDAV, ad esempio di mailbox.org, Nextcloud o Posteo, specificando indirizzo, nome utente e password. I tuoi appuntamenti vengono inseriti come database in un’area di lavoro a tua scelta e ti inviano promemoria tramite notifiche push.",

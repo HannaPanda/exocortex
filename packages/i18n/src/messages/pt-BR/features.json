@@ -681,6 +681,17 @@
     },
     "where": "Criar uma visualização do tipo calendário e escolher a coluna de data."
   },
+  "kalender-faerben": {
+    "title": "Colorir o calendário por uma coluna de seleção",
+    "summary": "Um calendário pode exibir suas entradas nas cores de uma coluna de seleção, por exemplo, trabalho em azul e pausa em verde. Compromissos consecutivos continuam reconhecíveis como blocos individuais, mesmo sem cor.",
+    "details": {
+      "p1": "No menu „Visualização“ acima do calendário, escolha uma coluna do tipo seleção ou seleção múltipla em „Colorido por“. Cada entrada recebe uma faixa colorida na borda esquerda e um preenchimento na cor da respectiva opção, nas visualizações de mês, semana, dia e na faixa de dia inteiro; a lista mostra a faixa antes do nome. As cores são as das opções, portanto você as altera onde gerencia as opções.",
+      "p2": "Uma célula vazia e uma entrada com múltiplos valores permanecem neutras, pois escolher uma entre várias cores afirmaria algo que a linha não diz. Se a coluna for excluída, o calendário deixa de colorir os itens. Cada visualização de calendário tem sua própria coluna de cores.",
+      "p3": "No mesmo menu, você escolhe por qual coluna de data as linhas são organizadas. Uma coluna de data sem horário aparece como dia inteiro, no dia registrado e em qualquer fuso horário.",
+      "p4": "Agentes definem a coluna de cores com exo_database_view_update (config.colorPropertyId, null a desativa) e a leem com exo_database_view_get."
+    },
+    "where": "Acima de uma visualização de calendário: „Visualização“, depois „Colorido por“. Ou Strg+K e „Colorir calendário por“."
+  },
   "eigener-kalender": {
     "title": "Conectar seu próprio calendário",
     "summary": "Em Configurações → Calendário, você conecta seu próprio calendário CalDAV, como no mailbox.org, Nextcloud ou Posteo, usando endereço, nome de usuário e senha. Seus compromissos vão parar como bancos de dados em um espaço de trabalho da sua escolha e enviam lembretes por notificação push.",

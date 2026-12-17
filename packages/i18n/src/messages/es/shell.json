@@ -714,7 +714,11 @@
       "dateReminderPlaceholder": "¿Qué columna de fecha?",
       "dateReminderKeywords": "recordatorio recordar fecha plazo vencimiento notificación push campana cita",
       "dateReminderOn": "Activar recordatorio: {name}",
-      "dateReminderOff": "Desactivar recordatorio: {name}"
+      "dateReminderOff": "Desactivar recordatorio: {name}",
+      "calendarColor": "Colorear calendario por",
+      "calendarColorPlaceholder": "¿Por qué columna?",
+      "calendarColorKeywords": "calendario color colorear coloreado selección opción estado tipo categoría citas eventos entradas",
+      "calendarColorNone": "Sin color"
     },
     "rowSelection": {
       "selectAll": "Seleccionar todas las filas",

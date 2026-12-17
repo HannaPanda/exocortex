@@ -6432,6 +6432,34 @@
       "source": "c95d4ca83349df6c",
       "output": "fb125ac2b8c6a5ca"
     },
+    "calendar.options.choose": {
+      "source": "33df15064c4b0d08",
+      "output": "cb21de5d21c0f483"
+    },
+    "calendar.options.colorHint": {
+      "source": "d5898442d880ea3d",
+      "output": "e3d09107b50399cb"
+    },
+    "calendar.options.colorProperty": {
+      "source": "0d4dbd68bc1c938a",
+      "output": "47d71a7deb121741"
+    },
+    "calendar.options.dateProperty": {
+      "source": "5e23383c0ffc9cc9",
+      "output": "b9f795c9db95b910"
+    },
+    "calendar.options.legend": {
+      "source": "a15aab0cbad857e1",
+      "output": "a4fba0968351504a"
+    },
+    "calendar.options.noChoiceColumn": {
+      "source": "87c16cbf7c3e2511",
+      "output": "16cee3bc03ce2469"
+    },
+    "calendar.options.noColor": {
+      "source": "8676b91b49b14f06",
+      "output": "e3a821f25b91a4ed"
+    },
     "calendar.setup.chooseDateProperty": {
       "source": "6cb9bead62290b43",
       "output": "2e87cc8a941e661c"
@@ -18328,6 +18356,34 @@
       "source": "555c89622c5c3c1c",
       "output": "af3d3d2f415abd5d"
     },
+    "features.kalender-faerben.details.p1": {
+      "source": "378cc6a06f9ebd29",
+      "output": "503a388ddea5a3d1"
+    },
+    "features.kalender-faerben.details.p2": {
+      "source": "bbc675602d6b97d6",
+      "output": "cd05bc5eff9a3d73"
+    },
+    "features.kalender-faerben.details.p3": {
+      "source": "22563d2782d849eb",
+      "output": "57b1bf69759cf3e9"
+    },
+    "features.kalender-faerben.details.p4": {
+      "source": "c5b0115fe24bffa7",
+      "output": "8caf2dcb37e5a2ba"
+    },
+    "features.kalender-faerben.summary": {
+      "source": "dca27839c9cd4851",
+      "output": "f23da416ac7ae86a"
+    },
+    "features.kalender-faerben.title": {
+      "source": "315768fb0b1f0760",
+      "output": "4d238f64af0df5cf"
+    },
+    "features.kalender-faerben.where": {
+      "source": "85e7df63d25fbc5e",
+      "output": "2c4a50574ddbe022"
+    },
     "features.kalenderansicht.details.p1": {
       "source": "2ab436070d9db53a",
       "output": "65579884470a7d15"
@@ -28923,6 +28979,22 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "81ff77afd99abbed"
+    },
+    "shell.paletteCommands.database.calendarColor": {
+      "source": "7e8ecec99b8d4b11",
+      "output": "1e806df15f989fbc"
+    },
+    "shell.paletteCommands.database.calendarColorKeywords": {
+      "source": "e633cd4c7189a376",
+      "output": "ce32970d1019b299"
+    },
+    "shell.paletteCommands.database.calendarColorNone": {
+      "source": "8676b91b49b14f06",
+      "output": "e3a821f25b91a4ed"
+    },
+    "shell.paletteCommands.database.calendarColorPlaceholder": {
+      "source": "12b175444e21b552",
+      "output": "39bd5a0373eea375"
     },
     "shell.paletteCommands.database.dateReminder": {
       "source": "ca3807ce40bfd51d",
@@ -40065,6 +40137,34 @@
     "calendar.month.openDay": {
       "source": "c95d4ca83349df6c",
       "output": "acda968a3a9983b8"
+    },
+    "calendar.options.choose": {
+      "source": "33df15064c4b0d08",
+      "output": "0ea254e06940be5f"
+    },
+    "calendar.options.colorHint": {
+      "source": "d5898442d880ea3d",
+      "output": "eabcc847a39826b0"
+    },
+    "calendar.options.colorProperty": {
+      "source": "0d4dbd68bc1c938a",
+      "output": "7ab572ce498d46a8"
+    },
+    "calendar.options.dateProperty": {
+      "source": "5e23383c0ffc9cc9",
+      "output": "8f1f4f9a10eaf044"
+    },
+    "calendar.options.legend": {
+      "source": "a15aab0cbad857e1",
+      "output": "fc1b63cb4f85deb5"
+    },
+    "calendar.options.noChoiceColumn": {
+      "source": "87c16cbf7c3e2511",
+      "output": "6aade3b03a850304"
+    },
+    "calendar.options.noColor": {
+      "source": "8676b91b49b14f06",
+      "output": "ae0c8ab06275f9c5"
     },
     "calendar.setup.chooseDateProperty": {
       "source": "6cb9bead62290b43",
@@ -51962,6 +52062,34 @@
       "source": "555c89622c5c3c1c",
       "output": "b853078b06baf4aa"
     },
+    "features.kalender-faerben.details.p1": {
+      "source": "378cc6a06f9ebd29",
+      "output": "944e2ef9c748e0af"
+    },
+    "features.kalender-faerben.details.p2": {
+      "source": "bbc675602d6b97d6",
+      "output": "686540f0823dd526"
+    },
+    "features.kalender-faerben.details.p3": {
+      "source": "22563d2782d849eb",
+      "output": "952ce194d6b8564b"
+    },
+    "features.kalender-faerben.details.p4": {
+      "source": "c5b0115fe24bffa7",
+      "output": "30764db056faf8e3"
+    },
+    "features.kalender-faerben.summary": {
+      "source": "dca27839c9cd4851",
+      "output": "da778face3ed5e2e"
+    },
+    "features.kalender-faerben.title": {
+      "source": "315768fb0b1f0760",
+      "output": "a6b78c4a8509b7d8"
+    },
+    "features.kalender-faerben.where": {
+      "source": "85e7df63d25fbc5e",
+      "output": "43aa934022c85661"
+    },
     "features.kalenderansicht.details.p1": {
       "source": "2ab436070d9db53a",
       "output": "4acdc326f1586dc6"
@@ -62557,6 +62685,22 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "fc9983784ce33215"
+    },
+    "shell.paletteCommands.database.calendarColor": {
+      "source": "7e8ecec99b8d4b11",
+      "output": "73e0a608cf3130f3"
+    },
+    "shell.paletteCommands.database.calendarColorKeywords": {
+      "source": "e633cd4c7189a376",
+      "output": "ba9e6ab8a97bcec1"
+    },
+    "shell.paletteCommands.database.calendarColorNone": {
+      "source": "8676b91b49b14f06",
+      "output": "ae0c8ab06275f9c5"
+    },
+    "shell.paletteCommands.database.calendarColorPlaceholder": {
+      "source": "12b175444e21b552",
+      "output": "d5abc3ccfcd0df1e"
     },
     "shell.paletteCommands.database.dateReminder": {
       "source": "ca3807ce40bfd51d",
@@ -73699,6 +73843,34 @@
     "calendar.month.openDay": {
       "source": "c95d4ca83349df6c",
       "output": "f7686490b05b6cc5"
+    },
+    "calendar.options.choose": {
+      "source": "33df15064c4b0d08",
+      "output": "5c731024dcf54c6b"
+    },
+    "calendar.options.colorHint": {
+      "source": "d5898442d880ea3d",
+      "output": "22b9e5f04b4f2c77"
+    },
+    "calendar.options.colorProperty": {
+      "source": "0d4dbd68bc1c938a",
+      "output": "691357c51e73e9e5"
+    },
+    "calendar.options.dateProperty": {
+      "source": "5e23383c0ffc9cc9",
+      "output": "4a7077f55be5847e"
+    },
+    "calendar.options.legend": {
+      "source": "a15aab0cbad857e1",
+      "output": "8231542e1939e461"
+    },
+    "calendar.options.noChoiceColumn": {
+      "source": "87c16cbf7c3e2511",
+      "output": "c0a15681ee244560"
+    },
+    "calendar.options.noColor": {
+      "source": "8676b91b49b14f06",
+      "output": "2be46ccf0519f7a3"
     },
     "calendar.setup.chooseDateProperty": {
       "source": "6cb9bead62290b43",
@@ -85596,6 +85768,34 @@
       "source": "555c89622c5c3c1c",
       "output": "8dcf4c9bb6a4c1cc"
     },
+    "features.kalender-faerben.details.p1": {
+      "source": "378cc6a06f9ebd29",
+      "output": "190a364fb93e3707"
+    },
+    "features.kalender-faerben.details.p2": {
+      "source": "bbc675602d6b97d6",
+      "output": "fcae5fd10fcba676"
+    },
+    "features.kalender-faerben.details.p3": {
+      "source": "22563d2782d849eb",
+      "output": "6f475ce70c05bb6d"
+    },
+    "features.kalender-faerben.details.p4": {
+      "source": "c5b0115fe24bffa7",
+      "output": "8715249900f8140f"
+    },
+    "features.kalender-faerben.summary": {
+      "source": "dca27839c9cd4851",
+      "output": "6605c94b8d557521"
+    },
+    "features.kalender-faerben.title": {
+      "source": "315768fb0b1f0760",
+      "output": "487dce13ecfd8c41"
+    },
+    "features.kalender-faerben.where": {
+      "source": "85e7df63d25fbc5e",
+      "output": "dc2ae960d2b0df84"
+    },
     "features.kalenderansicht.details.p1": {
       "source": "2ab436070d9db53a",
       "output": "13d2cf0ed360f70b"
@@ -96191,6 +96391,22 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "940b0026f20055c4"
+    },
+    "shell.paletteCommands.database.calendarColor": {
+      "source": "7e8ecec99b8d4b11",
+      "output": "35e1055f6c55db98"
+    },
+    "shell.paletteCommands.database.calendarColorKeywords": {
+      "source": "e633cd4c7189a376",
+      "output": "72c96ae9d4fc890c"
+    },
+    "shell.paletteCommands.database.calendarColorNone": {
+      "source": "8676b91b49b14f06",
+      "output": "2be46ccf0519f7a3"
+    },
+    "shell.paletteCommands.database.calendarColorPlaceholder": {
+      "source": "12b175444e21b552",
+      "output": "dc5ea870037217ac"
     },
     "shell.paletteCommands.database.dateReminder": {
       "source": "ca3807ce40bfd51d",
@@ -107333,6 +107549,34 @@
     "calendar.month.openDay": {
       "source": "c95d4ca83349df6c",
       "output": "5e0d6c7d0453d4ae"
+    },
+    "calendar.options.choose": {
+      "source": "33df15064c4b0d08",
+      "output": "e47db599575238b4"
+    },
+    "calendar.options.colorHint": {
+      "source": "d5898442d880ea3d",
+      "output": "740e41f148dcae6b"
+    },
+    "calendar.options.colorProperty": {
+      "source": "0d4dbd68bc1c938a",
+      "output": "8ce085b80953f12c"
+    },
+    "calendar.options.dateProperty": {
+      "source": "5e23383c0ffc9cc9",
+      "output": "7b0e22cbdf8090ad"
+    },
+    "calendar.options.legend": {
+      "source": "a15aab0cbad857e1",
+      "output": "d72d98157e4b76f0"
+    },
+    "calendar.options.noChoiceColumn": {
+      "source": "87c16cbf7c3e2511",
+      "output": "9cee7d7c093185df"
+    },
+    "calendar.options.noColor": {
+      "source": "8676b91b49b14f06",
+      "output": "a8f18686bea3ddc9"
     },
     "calendar.setup.chooseDateProperty": {
       "source": "6cb9bead62290b43",
@@ -119230,6 +119474,34 @@
       "source": "555c89622c5c3c1c",
       "output": "e7bb2dd9d8274162"
     },
+    "features.kalender-faerben.details.p1": {
+      "source": "378cc6a06f9ebd29",
+      "output": "6847e339abfdba48"
+    },
+    "features.kalender-faerben.details.p2": {
+      "source": "bbc675602d6b97d6",
+      "output": "bb2a2b3a880b98f1"
+    },
+    "features.kalender-faerben.details.p3": {
+      "source": "22563d2782d849eb",
+      "output": "f99254630e1473fd"
+    },
+    "features.kalender-faerben.details.p4": {
+      "source": "c5b0115fe24bffa7",
+      "output": "051d294cab6b47f6"
+    },
+    "features.kalender-faerben.summary": {
+      "source": "dca27839c9cd4851",
+      "output": "437c02686537282f"
+    },
+    "features.kalender-faerben.title": {
+      "source": "315768fb0b1f0760",
+      "output": "0f4600964c91c1ad"
+    },
+    "features.kalender-faerben.where": {
+      "source": "85e7df63d25fbc5e",
+      "output": "8fcd76428ebaede3"
+    },
     "features.kalenderansicht.details.p1": {
       "source": "2ab436070d9db53a",
       "output": "d71fd8228ae4a1bb"
@@ -129825,6 +130097,22 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "694cff7f8bbcff06"
+    },
+    "shell.paletteCommands.database.calendarColor": {
+      "source": "7e8ecec99b8d4b11",
+      "output": "dcf1731ff7615e07"
+    },
+    "shell.paletteCommands.database.calendarColorKeywords": {
+      "source": "e633cd4c7189a376",
+      "output": "48b28f8d26e01f69"
+    },
+    "shell.paletteCommands.database.calendarColorNone": {
+      "source": "8676b91b49b14f06",
+      "output": "a8f18686bea3ddc9"
+    },
+    "shell.paletteCommands.database.calendarColorPlaceholder": {
+      "source": "12b175444e21b552",
+      "output": "0a567359dc0f12dd"
     },
     "shell.paletteCommands.database.dateReminder": {
       "source": "ca3807ce40bfd51d",
@@ -140967,6 +141255,34 @@
     "calendar.month.openDay": {
       "source": "c95d4ca83349df6c",
       "output": "f014ba0980f26507"
+    },
+    "calendar.options.choose": {
+      "source": "33df15064c4b0d08",
+      "output": "de857438bdb8a05d"
+    },
+    "calendar.options.colorHint": {
+      "source": "d5898442d880ea3d",
+      "output": "d5811b4123d95a9d"
+    },
+    "calendar.options.colorProperty": {
+      "source": "0d4dbd68bc1c938a",
+      "output": "8cd6a6f4f400bb71"
+    },
+    "calendar.options.dateProperty": {
+      "source": "5e23383c0ffc9cc9",
+      "output": "8b6494dab1b37dff"
+    },
+    "calendar.options.legend": {
+      "source": "a15aab0cbad857e1",
+      "output": "5cb5d8518d3beb8f"
+    },
+    "calendar.options.noChoiceColumn": {
+      "source": "87c16cbf7c3e2511",
+      "output": "a471cf1ffefefad5"
+    },
+    "calendar.options.noColor": {
+      "source": "8676b91b49b14f06",
+      "output": "9ac6dbf4ad561a91"
     },
     "calendar.setup.chooseDateProperty": {
       "source": "6cb9bead62290b43",
@@ -152864,6 +153180,34 @@
       "source": "555c89622c5c3c1c",
       "output": "a28c2bc0361239e9"
     },
+    "features.kalender-faerben.details.p1": {
+      "source": "378cc6a06f9ebd29",
+      "output": "2d41d7eb524c32d7"
+    },
+    "features.kalender-faerben.details.p2": {
+      "source": "bbc675602d6b97d6",
+      "output": "7b0e4d8633654dfd"
+    },
+    "features.kalender-faerben.details.p3": {
+      "source": "22563d2782d849eb",
+      "output": "0a2283660d59f5ee"
+    },
+    "features.kalender-faerben.details.p4": {
+      "source": "c5b0115fe24bffa7",
+      "output": "b2ce50525e0f447d"
+    },
+    "features.kalender-faerben.summary": {
+      "source": "dca27839c9cd4851",
+      "output": "6d05980e7e36dfb2"
+    },
+    "features.kalender-faerben.title": {
+      "source": "315768fb0b1f0760",
+      "output": "9aeccdfc4494d679"
+    },
+    "features.kalender-faerben.where": {
+      "source": "85e7df63d25fbc5e",
+      "output": "3f1d3f98bebc8e7f"
+    },
     "features.kalenderansicht.details.p1": {
       "source": "2ab436070d9db53a",
       "output": "e31f12daabcfe62b"
@@ -163459,6 +163803,22 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "fd28f670eaaeb502"
+    },
+    "shell.paletteCommands.database.calendarColor": {
+      "source": "7e8ecec99b8d4b11",
+      "output": "691cd4b00bf18d0d"
+    },
+    "shell.paletteCommands.database.calendarColorKeywords": {
+      "source": "e633cd4c7189a376",
+      "output": "e9063bfde39c1b50"
+    },
+    "shell.paletteCommands.database.calendarColorNone": {
+      "source": "8676b91b49b14f06",
+      "output": "9ac6dbf4ad561a91"
+    },
+    "shell.paletteCommands.database.calendarColorPlaceholder": {
+      "source": "12b175444e21b552",
+      "output": "6e3a5242aad14cc4"
     },
     "shell.paletteCommands.database.dateReminder": {
       "source": "ca3807ce40bfd51d",
@@ -174601,6 +174961,34 @@
     "calendar.month.openDay": {
       "source": "c95d4ca83349df6c",
       "output": "7672fbe2a397f0eb"
+    },
+    "calendar.options.choose": {
+      "source": "33df15064c4b0d08",
+      "output": "454695ed39712ced"
+    },
+    "calendar.options.colorHint": {
+      "source": "d5898442d880ea3d",
+      "output": "e4dd0807bf0c22e2"
+    },
+    "calendar.options.colorProperty": {
+      "source": "0d4dbd68bc1c938a",
+      "output": "c4bd5f81b46e2426"
+    },
+    "calendar.options.dateProperty": {
+      "source": "5e23383c0ffc9cc9",
+      "output": "c6ab4e9357cbed8f"
+    },
+    "calendar.options.legend": {
+      "source": "a15aab0cbad857e1",
+      "output": "819ddb5ebb88d3ad"
+    },
+    "calendar.options.noChoiceColumn": {
+      "source": "87c16cbf7c3e2511",
+      "output": "f29a8e6c353943b3"
+    },
+    "calendar.options.noColor": {
+      "source": "8676b91b49b14f06",
+      "output": "816fbfd171882f17"
     },
     "calendar.setup.chooseDateProperty": {
       "source": "6cb9bead62290b43",
@@ -186498,6 +186886,34 @@
       "source": "555c89622c5c3c1c",
       "output": "7bd4a0d09261070a"
     },
+    "features.kalender-faerben.details.p1": {
+      "source": "378cc6a06f9ebd29",
+      "output": "9418844205272b18"
+    },
+    "features.kalender-faerben.details.p2": {
+      "source": "bbc675602d6b97d6",
+      "output": "b87c96c2e2c3f7bd"
+    },
+    "features.kalender-faerben.details.p3": {
+      "source": "22563d2782d849eb",
+      "output": "b9ec0901dbd15f53"
+    },
+    "features.kalender-faerben.details.p4": {
+      "source": "c5b0115fe24bffa7",
+      "output": "c925f1a04908d063"
+    },
+    "features.kalender-faerben.summary": {
+      "source": "dca27839c9cd4851",
+      "output": "d1907b4b31b2e200"
+    },
+    "features.kalender-faerben.title": {
+      "source": "315768fb0b1f0760",
+      "output": "68700e38eb3c221f"
+    },
+    "features.kalender-faerben.where": {
+      "source": "85e7df63d25fbc5e",
+      "output": "abff7fe78dfbd95b"
+    },
     "features.kalenderansicht.details.p1": {
       "source": "2ab436070d9db53a",
       "output": "b7b1ddb75670217a"
@@ -197093,6 +197509,22 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "9651c4df9445d8b1"
+    },
+    "shell.paletteCommands.database.calendarColor": {
+      "source": "7e8ecec99b8d4b11",
+      "output": "cdcf9ea5329e76fd"
+    },
+    "shell.paletteCommands.database.calendarColorKeywords": {
+      "source": "e633cd4c7189a376",
+      "output": "9ffd3c7afeec23f8"
+    },
+    "shell.paletteCommands.database.calendarColorNone": {
+      "source": "8676b91b49b14f06",
+      "output": "e8fc2b4d22d592d2"
+    },
+    "shell.paletteCommands.database.calendarColorPlaceholder": {
+      "source": "12b175444e21b552",
+      "output": "fcf1ae5b73158d7d"
     },
     "shell.paletteCommands.database.dateReminder": {
       "source": "ca3807ce40bfd51d",
@@ -208235,6 +208667,34 @@
     "calendar.month.openDay": {
       "source": "c95d4ca83349df6c",
       "output": "0df03bfaba515963"
+    },
+    "calendar.options.choose": {
+      "source": "33df15064c4b0d08",
+      "output": "22f4b88fd8687c32"
+    },
+    "calendar.options.colorHint": {
+      "source": "d5898442d880ea3d",
+      "output": "f56f215ae1b770fb"
+    },
+    "calendar.options.colorProperty": {
+      "source": "0d4dbd68bc1c938a",
+      "output": "6aaf7e0ff5805572"
+    },
+    "calendar.options.dateProperty": {
+      "source": "5e23383c0ffc9cc9",
+      "output": "f013fc2024651585"
+    },
+    "calendar.options.legend": {
+      "source": "a15aab0cbad857e1",
+      "output": "9ad16b02aecd7aaf"
+    },
+    "calendar.options.noChoiceColumn": {
+      "source": "87c16cbf7c3e2511",
+      "output": "2ace3982ac7a638e"
+    },
+    "calendar.options.noColor": {
+      "source": "8676b91b49b14f06",
+      "output": "20cce52cee35b98a"
     },
     "calendar.setup.chooseDateProperty": {
       "source": "6cb9bead62290b43",
@@ -220132,6 +220592,34 @@
       "source": "555c89622c5c3c1c",
       "output": "9464f01a814d7adc"
     },
+    "features.kalender-faerben.details.p1": {
+      "source": "378cc6a06f9ebd29",
+      "output": "b04e50f8149ff641"
+    },
+    "features.kalender-faerben.details.p2": {
+      "source": "bbc675602d6b97d6",
+      "output": "883c2128e465054f"
+    },
+    "features.kalender-faerben.details.p3": {
+      "source": "22563d2782d849eb",
+      "output": "0b8a4cad8d3330b6"
+    },
+    "features.kalender-faerben.details.p4": {
+      "source": "c5b0115fe24bffa7",
+      "output": "48ecaece8b47ef9b"
+    },
+    "features.kalender-faerben.summary": {
+      "source": "dca27839c9cd4851",
+      "output": "327da9340639746c"
+    },
+    "features.kalender-faerben.title": {
+      "source": "315768fb0b1f0760",
+      "output": "b65a24691ff5b008"
+    },
+    "features.kalender-faerben.where": {
+      "source": "85e7df63d25fbc5e",
+      "output": "d1450b4e5cd44f6a"
+    },
     "features.kalenderansicht.details.p1": {
       "source": "2ab436070d9db53a",
       "output": "2c85d0b0c39170e3"
@@ -230727,6 +231215,22 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "efdc2f4b4439354a"
+    },
+    "shell.paletteCommands.database.calendarColor": {
+      "source": "7e8ecec99b8d4b11",
+      "output": "163ba8eab7b5963b"
+    },
+    "shell.paletteCommands.database.calendarColorKeywords": {
+      "source": "e633cd4c7189a376",
+      "output": "31a899793a9dfbd7"
+    },
+    "shell.paletteCommands.database.calendarColorNone": {
+      "source": "8676b91b49b14f06",
+      "output": "20cce52cee35b98a"
+    },
+    "shell.paletteCommands.database.calendarColorPlaceholder": {
+      "source": "12b175444e21b552",
+      "output": "9ae8462ff241dc5f"
     },
     "shell.paletteCommands.database.dateReminder": {
       "source": "ca3807ce40bfd51d",

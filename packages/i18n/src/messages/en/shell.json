@@ -714,7 +714,11 @@
       "dateReminderPlaceholder": "Which date column?",
       "dateReminderKeywords": "reminder remind date deadline due notification push bell appointment",
       "dateReminderOn": "Turn on reminder: {name}",
-      "dateReminderOff": "Turn off reminder: {name}"
+      "dateReminderOff": "Turn off reminder: {name}",
+      "calendarColor": "Color calendar by",
+      "calendarColorPlaceholder": "By which column?",
+      "calendarColorKeywords": "calendar color colorize colored select option status type category events entries",
+      "calendarColorNone": "No color"
     },
     "rowSelection": {
       "selectAll": "Select all rows",

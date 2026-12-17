@@ -681,6 +681,17 @@
     },
     "where": "Créer une vue de type calendrier et choisir la colonne de date."
   },
+  "kalender-faerben": {
+    "title": "Colorer le calendrier selon une colonne de sélection",
+    "summary": "Un calendrier peut afficher ses entrées aux couleurs d’une colonne de sélection, par exemple bleu pour le travail et vert pour les pauses. Les rendez-vous consécutifs restent visibles sous forme de blocs distincts, même sans couleur.",
+    "details": {
+      "p1": "Dans le menu « Vue » situé au-dessus du calendrier, choisis une colonne de type Sélection ou Sélection multiple sous « Coloré par ». Chaque entrée reçoit alors une bande colorée sur son bord gauche et un fond reprenant la couleur de son option, dans les vues Mois, Semaine, Jour et dans le bandeau de journée entière ; la liste affiche la bande avant le nom. Les couleurs correspondent à celles des options, tu les modifies donc là où tu gères ces options.",
+      "p2": "Une cellule vide et une entrée contenant plusieurs valeurs restent neutres, car afficher l’une des multiples couleurs affirmerait quelque chose que la ligne n’indique pas. Si la colonne est supprimée, le calendrier redevient incolore. Chaque vue calendrier possède sa propre colonne de couleur.",
+      "p3": "Dans ce même menu, tu choisis selon quelle colonne de date les lignes sont classées. Une colonne de date sans heure s’affiche sous forme de journée entière, au jour indiqué et dans tous les fuseaux horaires.",
+      "p4": "Les agents définissent la colonne de couleur avec exo_database_view_update (config.colorPropertyId, null la désactive) et la lisent avec exo_database_view_get."
+    },
+    "where": "Au-dessus d’une vue calendrier : « Vue », puis « Coloré par ». Ou bien Strg+K et « Colorer le calendrier par »."
+  },
   "eigener-kalender": {
     "title": "Connecter ton propre calendrier",
     "summary": "Dans Paramètres → Calendriers, connecte ton propre calendrier CalDAV, par exemple chez mailbox.org, Nextcloud ou Posteo, à l’aide de l’adresse, du nom d’utilisateur et du mot de passe. Tes événements arrivent sous forme de bases de données dans un espace de travail de ton choix et t’envoient des rappels par notification push.",

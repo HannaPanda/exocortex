@@ -681,6 +681,17 @@
     },
     "where": "Utwórz widok typu kalendarz i wybierz kolumnę z datą."
   },
+  "kalender-faerben": {
+    "title": "Kolorowanie kalendarza według kolumny wyboru",
+    "summary": "Kalendarz może wyświetlać swoje wpisy w kolorach kolumny wyboru, na przykład praca na niebiesko, a przerwa na zielono. Następujące po sobie terminy pozostają widoczne jako osobne bloki, nawet bez koloru.",
+    "details": {
+      "p1": "W menu „Widok” nad kalendarzem wybierz w sekcji „Koloruj według” kolumnę typu Wybór lub Wybór wielokrotny. Każdy wpis otrzymuje wtedy kolorowy pasek przy lewej krawędzi i tło w kolorze danej opcji – w widoku miesiąca, tygodnia, dnia oraz na pasku wydarzeń całodniowych; lista pokazuje pasek przed nazwą. Kolory odpowiadają kolorom opcji, więc zmieniasz je tam, gdzie zarządzasz opcjami.",
+      "p2": "Pusta komórka oraz wpis z wieloma wartościami pozostają neutralne, ponieważ wybranie jednego z wielu kolorów sugerowałoby coś, czego dany wiersz nie określa jednoznacznie. Jeśli kolumna zostanie usunięta, kalendarz znów niczego nie koloruje. Każdy widok kalendarza ma własną kolumnę kolorowania.",
+      "p3": "W tym samym menu wybierasz, według której kolumny daty wiersze mają być porządkowane. Kolumna daty bez godziny pojawia się jako wydarzenie całodniowe, w wybranym dniu i w każdej strefie czasowej.",
+      "p4": "Agenci ustawiają kolumnę kolorów za pomocą exo_database_view_update (config.colorPropertyId, wartość null ją wyłącza) i odczytują ją za pomocą exo_database_view_get."
+    },
+    "where": "Nad widokiem kalendarza: „Widok”, a następnie „Koloruj według”. Albo Strg+K i „Koloruj kalendarz według”."
+  },
   "eigener-kalender": {
     "title": "Połącz swój własny kalendarz",
     "summary": "W sekcji Ustawienia → Kalendarz możesz połączyć swój własny kalendarz CalDAV, na przykład z mailbox.org, Nextcloud lub Posteo, podając adres, nazwę użytkownika i hasło. Twoje wydarzenia trafiają jako bazy danych do wybranego obszaru roboczego i wysyłają powiadomienia push.",

@@ -714,7 +714,11 @@
       "dateReminderPlaceholder": "Qual coluna de data?",
       "dateReminderKeywords": "lembrete lembrar data prazo vencimento notificação push sino compromisso",
       "dateReminderOn": "Ativar lembrete: {name}",
-      "dateReminderOff": "Desativar lembrete: {name}"
+      "dateReminderOff": "Desativar lembrete: {name}",
+      "calendarColor": "Colorir calendário por",
+      "calendarColorPlaceholder": "Por qual coluna?",
+      "calendarColorKeywords": "calendário cor colorir colorido seleção opção status tipo categoria compromissos entradas",
+      "calendarColorNone": "Sem cor"
     },
     "rowSelection": {
       "selectAll": "Selecionar todas as linhas",

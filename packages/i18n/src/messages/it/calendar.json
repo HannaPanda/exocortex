@@ -61,5 +61,14 @@
   },
   "timeGrid": {
     "allDay": "Tutto il giorno"
+  },
+  "options": {
+    "dateProperty": "Ordinato per",
+    "choose": "Scegli colonna data",
+    "colorProperty": "Colorato per",
+    "noColor": "Nessun colore",
+    "noChoiceColumn": "Questo database non ha una colonna di selezione per colorare le voci.",
+    "legend": "Colori delle opzioni",
+    "colorHint": "Ogni voce assume il colore della propria opzione. Le celle vuote e le voci con più valori rimangono neutre."
   }
 }

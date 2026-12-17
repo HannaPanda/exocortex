@@ -681,6 +681,17 @@
     },
     "where": "Crea una vista de tipo calendario y elige la columna de fecha."
   },
+  "kalender-faerben": {
+    "title": "Colorear el calendario según una columna de selección",
+    "summary": "Un calendario puede mostrar sus entradas con los colores de una columna de selección, por ejemplo, trabajo en azul y descanso en verde. Las citas consecutivas siguen siendo reconocibles como bloques individuales, incluso sin color.",
+    "details": {
+      "p1": "En el menú «Vista» situado encima del calendario, elige una columna de tipo selección o selección múltiple en «Coloreado por». Cada entrada recibirá entonces una franja de color en el borde izquierdo y un fondo con el color de su opción, en las vistas de mes, semana, día y en la franja de todo el día; la lista muestra la franja antes del nombre. Los colores son los de las opciones, así que puedes cambiarlos donde gestiones dichas opciones.",
+      "p2": "Una celda vacía y una entrada con varios valores se quedan en tono neutro, ya que mostrar uno de varios colores implicaría algo que la fila no indica. Si se elimina la columna, el calendario vuelve a mostrarse sin colorear. Cada vista de calendario tiene su propia columna de color.",
+      "p3": "En el mismo menú puedes elegir según qué columna de fecha se ordenan las filas. Una columna de fecha sin hora aparece como un día completo, en el día indicado y en cualquier zona horaria.",
+      "p4": "Los agentes configuran la columna de color con exo_database_view_update (config.colorPropertyId, null la desactiva) y la leen con exo_database_view_get."
+    },
+    "where": "Encima de una vista de calendario: «Vista», luego «Coloreado por». O bien Strg+K y «Colorear calendario por»."
+  },
   "eigener-kalender": {
     "title": "Conectar tu propio calendario",
     "summary": "En Ajustes → Calendario puedes conectar tu propio calendario CalDAV, por ejemplo de mailbox.org, Nextcloud o Posteo, indicando la dirección, el usuario y la contraseña. Tus eventos se guardan como bases de datos en el espacio de trabajo que elijas y te envían recordatorios por notificación push.",

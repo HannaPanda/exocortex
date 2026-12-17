@@ -714,7 +714,11 @@
       "dateReminderPlaceholder": "Quelle colonne de date ?",
       "dateReminderKeywords": "rappel rappeler date echeance echéance echue notification push cloche rendez-vous",
       "dateReminderOn": "Activer le rappel : {name}",
-      "dateReminderOff": "Désactiver le rappel : {name}"
+      "dateReminderOff": "Désactiver le rappel : {name}",
+      "calendarColor": "Colorer le calendrier par",
+      "calendarColorPlaceholder": "Par quelle colonne ?",
+      "calendarColorKeywords": "calendrier couleur colorer coloré sélection option statut type catégorie rendez-vous entrées",
+      "calendarColorNone": "Aucune couleur"
     },
     "rowSelection": {
       "selectAll": "Sélectionner toutes les lignes",

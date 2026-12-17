@@ -7,6 +7,7 @@ import {
   EyeOffIcon,
   LayoutListIcon,
   MoveHorizontalIcon,
+  PaletteIcon,
   PlusIcon,
   TextIcon,
 } from 'lucide-react';
@@ -19,6 +20,7 @@ import {
   type DatabaseViewType,
 } from '@exocortex/contracts';
 
+import { isCalendarColorType } from '@/components/database/calendar/entries';
 import { findViewTable, fitAllColumnWidths } from '@/components/database/column-fit';
 import { type DatabaseDescriptionState } from '@/components/database/database-description';
 import { showRowIconsOf } from '@/components/database/table-columns';
@@ -45,7 +47,8 @@ const NONE: readonly PaletteCommand[] = [];
  * What the palette offers on an open database (issue #148): a new row,
  * "Neue Ansicht → Board", "Ansicht wechseln → <name>", and on a table view
  * "Spaltenbreiten an Inhalt anpassen" (issue #333) and the row icons in the
- * name column switched on or off (issue #348).
+ * name column switched on or off (issue #348), on a calendar the column it
+ * is coloured by (issue #408).
  *
  * Only for the database that is the page. An embedded one is a block inside
  * somebody's text, and a page with three of them would offer three "Neue
@@ -244,6 +247,43 @@ export function useDatabaseCommands({
           }),
       });
     }
+    // "Kalender färben nach → Art" (issue #408): the calendar's colour column,
+    // the second setting of its view menu besides the date column.
+    const colorColumns = properties.filter((property) => isCalendarColorType(property.type));
+    if (active?.type === 'CALENDAR' && colorColumns.length > 0) {
+      const choose = (colorPropertyId: string | null) =>
+        latest.current.updateView.mutate({
+          viewId: active.id,
+          request: { config: { colorPropertyId } },
+        });
+      list.push({
+        id: 'database-calendar-color',
+        group: 'page',
+        label: t('calendarColor'),
+        placeholder: t('calendarColorPlaceholder'),
+        icon: <PaletteIcon className={ICON} />,
+        keywords: keywordsOf(t('calendarColorKeywords')),
+        searchable: true,
+        children: () => [
+          {
+            id: 'database-calendar-color-none',
+            group: 'page',
+            label: t('calendarColorNone'),
+            icon: <PaletteIcon className={ICON} />,
+            keywords: [],
+            run: () => choose(null),
+          },
+          ...colorColumns.map((property) => ({
+            id: `database-calendar-color-${property.id}`,
+            group: 'page' as const,
+            label: property.name,
+            icon: <PaletteIcon className={ICON} />,
+            keywords: [],
+            run: () => choose(property.id),
+          })),
+        ],
+      });
+    }
     return list;
   }, [
     activeViewId,
@@ -253,6 +293,7 @@ export function useDatabaseCommands({
     descriptionWritten,
     enabled,
     latest,
+    properties,
     readOnly,
     t,
     tRows,

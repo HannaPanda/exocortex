@@ -714,7 +714,11 @@
       "dateReminderPlaceholder": "Quale colonna data?",
       "dateReminderKeywords": "promemoria ricordare data scadenza notifica push campana appuntamento",
       "dateReminderOn": "Attiva promemoria: {name}",
-      "dateReminderOff": "Disattiva promemoria: {name}"
+      "dateReminderOff": "Disattiva promemoria: {name}",
+      "calendarColor": "Colora calendario in base a",
+      "calendarColorPlaceholder": "In base a quale colonna?",
+      "calendarColorKeywords": "calendario colore colorare colora opzione selezione stato tipo categoria eventi voci",
+      "calendarColorNone": "Nessun colore"
     },
     "rowSelection": {
       "selectAll": "Seleziona tutte le righe",

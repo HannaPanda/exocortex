@@ -61,5 +61,14 @@
   },
   "timeGrid": {
     "allDay": "Ganztags"
+  },
+  "options": {
+    "dateProperty": "Einsortiert nach",
+    "choose": "Datumsspalte wählen",
+    "colorProperty": "Gefärbt nach",
+    "noColor": "Keine Farbe",
+    "noChoiceColumn": "Diese Datenbank hat keine Auswahlspalte, nach der sich die Einträge färben ließen.",
+    "legend": "Farben der Optionen",
+    "colorHint": "Jeder Eintrag nimmt die Farbe seiner Option an. Leere Zellen und Einträge mit mehreren Werten bleiben neutral."
   }
 }

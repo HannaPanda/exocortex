@@ -61,5 +61,14 @@
   },
   "timeGrid": {
     "allDay": "Toute la journée"
+  },
+  "options": {
+    "dateProperty": "Classé par",
+    "choose": "Choisir la colonne de date",
+    "colorProperty": "Coloré par",
+    "noColor": "Aucune couleur",
+    "noChoiceColumn": "Cette base de données n’a pas de colonne de sélection permettant de colorer les entrées.",
+    "legend": "Couleurs des options",
+    "colorHint": "Chaque entrée prend la couleur de son option. Les cellules vides et les entrées avec plusieurs valeurs restent neutres."
   }
 }
