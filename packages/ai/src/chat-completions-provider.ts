@@ -58,7 +58,37 @@ export interface ChatCompletionsDialect {
   reasoningTokens: ReasoningTokenSemantics;
   /** Headers beside authorization and content type. */
   headers: (appUrl: string) => Record<string, string>;
+  /**
+   * How a thinking level is asked for: OpenRouter's `reasoning.effort`
+   * object, sent as it is with `none` included (`openrouter`, also Cline), or
+   * the OpenAI `reasoning_effort` field with the efforts the endpoint
+   * documents (`reasoning-effort`, Synthetic). Absent means `openrouter`.
+   */
+  reasoningRequest?: 'openrouter' | 'reasoning-effort';
+  /**
+   * The model id the endpoint expects for a registry slug, where the two
+   * differ (Synthetic's ids carry `hf:` and capitals, which would make the
+   * model menu group them under `hf:deepseek-ai`). The answer's `model` is
+   * read back to the slug, so a run records the name it was asked under.
+   */
+  wireModels?: Readonly<Record<string, string>>;
 }
+
+/**
+ * The effort a `reasoning_effort` endpoint is sent for a requested level
+ * (issue #405): it documents `low`, `medium` and `high`. `none` sends no field
+ * at all, because the endpoint does not document how it would take one; the
+ * registry row therefore offers no `none` for such a model. Unmeasured.
+ */
+const REASONING_EFFORT_FIELD: Readonly<Record<string, 'low' | 'medium' | 'high' | null>> = {
+  none: null,
+  minimal: 'low',
+  low: 'low',
+  medium: 'medium',
+  high: 'high',
+  xhigh: 'high',
+  max: 'high',
+};
 
 export interface ChatCompletionsProviderOptions {
   apiKey: string;
@@ -233,6 +263,26 @@ export class ChatCompletionsProvider implements AiProvider {
     return request.model ?? this.options.defaultModel ?? 'anthropic/claude-sonnet-4.5';
   }
 
+  /** The id the endpoint is sent for this request's model (`wireModels`). */
+  private wireModelOf(request: AiGenerateRequest): string {
+    const slug = this.modelOf(request);
+    return this.dialect.wireModels?.[slug] ?? slug;
+  }
+
+  /** The thinking level in the dialect's words, or nothing at all. */
+  private reasoningField(request: AiGenerateRequest): Record<string, unknown> {
+    if (request.reasoning === undefined) return {};
+    if (this.dialect.reasoningRequest === 'reasoning-effort') {
+      const effort = REASONING_EFFORT_FIELD[request.reasoning.effort] ?? null;
+      return effort === null ? {} : { reasoning_effort: effort };
+    }
+    // `none` is sent rather than left out: leaving it out means the model's
+    // default, which for DeepSeek V4.1 Flash is thousands of reasoning
+    // tokens (measured 2026-10-14). A model that cannot stop thinking never
+    // offers `none` (`deriveReasoningLevels`).
+    return { reasoning: { effort: request.reasoning.effort } };
+  }
+
   /**
    * The configured preferences for this request's model, or none.
    *
@@ -302,7 +352,7 @@ export class ChatCompletionsProvider implements AiProvider {
       });
     }
     return JSON.stringify({
-      model: this.modelOf(request),
+      model: this.wireModelOf(request),
       messages: this.mapMessages(request),
       max_tokens: request.maxOutputTokens ?? AI_DEFAULT_LIMITS.maxOutputTokens,
       temperature: request.temperature ?? 0.3,
@@ -321,13 +371,7 @@ export class ChatCompletionsProvider implements AiProvider {
             })),
             tool_choice: request.toolChoice ?? 'auto',
           }),
-      // `none` is sent rather than left out: leaving it out means the model's
-      // default, which for DeepSeek V4.1 Flash is thousands of reasoning
-      // tokens (measured 2026-10-14). A model that cannot stop thinking never
-      // offers `none` (`deriveReasoningLevels`).
-      ...(request.reasoning === undefined
-        ? {}
-        : { reasoning: { effort: request.reasoning.effort } }),
+      ...this.reasoningField(request),
       ...(provider === undefined ? {} : { provider }),
     });
   }
@@ -638,6 +682,13 @@ export class ChatCompletionsProvider implements AiProvider {
     return body as Completion;
   }
 
+  /** The registry slug for a model id the endpoint answered with. */
+  private slugOf(model: string | undefined): string | undefined {
+    if (model === undefined || this.dialect.wireModels === undefined) return model;
+    const entry = Object.entries(this.dialect.wireModels).find(([, wire]) => wire === model);
+    return entry === undefined ? model : entry[0];
+  }
+
   private mapUsage(
     payload: { usage?: CompletionUsage; model?: string; provider?: string },
     request: AiGenerateRequest,
@@ -651,7 +702,7 @@ export class ChatCompletionsProvider implements AiProvider {
         typeof payload.provider === 'string' && payload.provider.length > 0
           ? payload.provider
           : null,
-      model: payload.model ?? request.model ?? 'unknown',
+      model: this.slugOf(payload.model) ?? request.model ?? 'unknown',
       providerCostMicroUsd:
         payload.usage?.cost === undefined ? null : Math.round(payload.usage.cost * 1_000_000),
       durationMs,

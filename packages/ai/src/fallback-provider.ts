@@ -26,6 +26,12 @@ export interface FallbackOptions {
   modelFor: (model: string | undefined) => string | null;
   /** Told about every turn the secondary answered, so it is counted, not only logged (issue #385). */
   ops?: AiOpsObserver;
+  /**
+   * Told the moment a turn is handed on, before the secondary is asked
+   * (issue #406): the run records which connection stepped in and why. Never
+   * awaited and never allowed to fail the turn.
+   */
+  onFellBack?: (event: { status: number | null; model: string; fallbackModel: string }) => void;
 }
 
 /**
@@ -59,6 +65,11 @@ export function withFallback(
       model: request.model,
       fallbackModel: model,
     });
+    try {
+      options.onFellBack?.({ status, model: request.model ?? '', fallbackModel: model });
+    } catch {
+      // Recording a fallback must never fail the turn it records.
+    }
     // The primary's routing plan describes the primary's endpoints, so it
     // cannot travel along; the secondary plans with its own configuration.
     return { ...request, model, routing: undefined };
@@ -172,4 +183,42 @@ function refusalStatus(error: unknown): number | null | undefined {
   }
   if (error instanceof Error && error.name === 'AbortError') return undefined;
   return error instanceof TypeError ? null : undefined;
+}
+
+/** One connection that may step in, with the model it is asked for. */
+export interface FallbackStep {
+  provider: AiProvider;
+  /** The model this step is asked for, in place of the one before it. */
+  model: string;
+  /** Told when this step is asked; see `FallbackOptions.onFellBack`. */
+  onFellBack?: FallbackOptions['onFellBack'];
+}
+
+/**
+ * A provider that hands a refused turn down a list (issue #406, stage 2): a
+ * person's own connections in the order they set, each asked only when the
+ * one before it refused before its answer began. The same rule as
+ * `withFallback` at every step, because it is `withFallback` at every step:
+ * never after a fragment, only for a status that says "not now" (or no answer
+ * at all), and each step reports its own `start` and usage, so the run
+ * records truthfully who answered.
+ *
+ * `firstModel` is the model the primary is asked for. A step maps only that
+ * one model onto its own, so a request for anything else (a summary on a
+ * configured model) is never rerouted by a list built for the run's model.
+ */
+export function withFallbackChain(
+  primary: AiProvider,
+  firstModel: string,
+  steps: readonly FallbackStep[],
+  options: Omit<FallbackOptions, 'modelFor' | 'onFellBack'>,
+): AiProvider {
+  const [next, ...rest] = steps;
+  if (next === undefined) return primary;
+  const tail = withFallbackChain(next.provider, next.model, rest, options);
+  return withFallback(primary, tail, {
+    ...options,
+    modelFor: (model) => (model === firstModel ? next.model : null),
+    ...(next.onFellBack === undefined ? {} : { onFellBack: next.onFellBack }),
+  });
 }

@@ -22,6 +22,7 @@ export * from './openrouter-provider';
 export * from './pdf-info';
 export * from './pdf-text';
 export * from './provider';
+export * from './provider-check';
 export * from './provider-presets';
 export * from './provider-routing';
 export * from './public-address';

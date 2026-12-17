@@ -23,7 +23,7 @@ function router(rows: Record<string, string>, fallbackEnabled = false) {
   const provider = routeByModel({
     base,
     providerOf: async (slug) => rows[slug] ?? null,
-    presetKeys: { cline: 'test-key' },
+    presetKeys: { cline: 'test-key', synthetic: '' },
     fallbackEnabled: async () => fallbackEnabled,
     logger,
     appUrl: 'https://exocortex.test',

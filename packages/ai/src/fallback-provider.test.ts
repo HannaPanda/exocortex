@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { createLogger } from '@exocortex/logger';
 
-import { isFallbackStatus, withFallback } from './fallback-provider';
+import { isFallbackStatus, withFallback, withFallbackChain } from './fallback-provider';
 import {
   type AiGenerateRequest,
   type AiGenerateResult,
@@ -230,5 +230,106 @@ describe('withFallback (issue #187)', () => {
     expect(generate).toHaveBeenCalledWith(
       expect.objectContaining({ model: 'deepseek/deepseek-v4.1-flash' }),
     );
+  });
+});
+
+describe("withFallbackChain: a person's own order (issue #406)", () => {
+  const refused = (provider: string, status: number): AiStreamEvent[] => [
+    { type: 'start', model: 'm', provider },
+    { type: 'error', code: 'ai_provider_unavailable', message: `${provider} said no`, status },
+  ];
+  const syntheticModel = 'synthetic/deepseek-v4.1-flash-1214';
+
+  it('asks the next connection in order after a refusal before the answer, and says so', async () => {
+    const primary = scripted('synthetic', refused('synthetic', 429));
+    const second = scripted('openrouter', refused('openrouter', 503));
+    const third = scripted('cline', answer);
+    const switched: { step: string; status: number | null; model: string }[] = [];
+
+    const chain = withFallbackChain(
+      primary.provider,
+      syntheticModel,
+      [
+        {
+          provider: second.provider,
+          model: 'deepseek/deepseek-v4.1-flash',
+          onFellBack: (event) =>
+            switched.push({ step: 'second', status: event.status, model: event.fallbackModel }),
+        },
+        {
+          provider: third.provider,
+          model: 'cline-pass/deepseek-v4.1-flash',
+          onFellBack: (event) =>
+            switched.push({ step: 'third', status: event.status, model: event.fallbackModel }),
+        },
+      ],
+      { logger },
+    );
+    const events = await collect(chain.stream({ ...request, model: syntheticModel }));
+
+    expect(events).toEqual(answer);
+    expect(second.requests[0]?.model).toBe('deepseek/deepseek-v4.1-flash');
+    expect(third.requests[0]?.model).toBe('cline-pass/deepseek-v4.1-flash');
+    expect(switched).toEqual([
+      { step: 'second', status: 429, model: 'deepseek/deepseek-v4.1-flash' },
+      { step: 'third', status: 503, model: 'cline-pass/deepseek-v4.1-flash' },
+    ]);
+  });
+
+  it('never switches after a fragment has streamed', async () => {
+    const primary = scripted('synthetic', [
+      { type: 'start', model: syntheticModel, provider: 'synthetic' },
+      { type: 'delta', text: 'Hal', sequence: 1 },
+      { type: 'error', code: 'ai_provider_unavailable', message: 'gone', status: 502 },
+    ]);
+    const second = scripted('openrouter', answer);
+    const onFellBack = vi.fn();
+
+    const events = await collect(
+      withFallbackChain(
+        primary.provider,
+        syntheticModel,
+        [{ provider: second.provider, model: 'deepseek/deepseek-v4.1-flash', onFellBack }],
+        { logger },
+      ).stream({ ...request, model: syntheticModel }),
+    );
+
+    expect(events.at(-1)).toMatchObject({ type: 'error', status: 502 });
+    expect(second.requests).toHaveLength(0);
+    expect(onFellBack).not.toHaveBeenCalled();
+  });
+
+  it('does not switch for a refused key, and ends with the refusal when nobody is ordered', async () => {
+    const keyRefused = scripted('synthetic', refused('synthetic', 401));
+    const second = scripted('openrouter', answer);
+    const events = await collect(
+      withFallbackChain(
+        keyRefused.provider,
+        syntheticModel,
+        [{ provider: second.provider, model: 'deepseek/deepseek-v4.1-flash' }],
+        { logger },
+      ).stream({ ...request, model: syntheticModel }),
+    );
+    expect(events.at(-1)).toMatchObject({ type: 'error', status: 401 });
+    expect(second.requests).toHaveLength(0);
+
+    const alone = scripted('synthetic', refused('synthetic', 429));
+    const unordered = withFallbackChain(alone.provider, syntheticModel, [], { logger });
+    expect(unordered).toBe(alone.provider);
+  });
+
+  it('reroutes only the run’s own model, never a request for another one', async () => {
+    const primary = scripted('synthetic', refused('synthetic', 429));
+    const second = scripted('openrouter', answer);
+    const events = await collect(
+      withFallbackChain(
+        primary.provider,
+        syntheticModel,
+        [{ provider: second.provider, model: 'deepseek/deepseek-v4.1-flash' }],
+        { logger },
+      ).stream({ ...request, model: 'some/summary-model' }),
+    );
+    expect(events.at(-1)).toMatchObject({ type: 'error', status: 429 });
+    expect(second.requests).toHaveLength(0);
   });
 });
