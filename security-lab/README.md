@@ -73,9 +73,12 @@ not as processes on the host. The decision is in ADR-133; the short version:
   namespace too, which is why the lab's origin is `http://localhost:8080`:
   the MCP authorization server refuses a plain-HTTP resource URL unless it is
   a loopback one.
-- **No new image for the code.** It runs in the pinned Playwright image
-  (Ubuntu noble, the host's glibc, Node 24), which the styleguide gate
-  already pulls; native modules built on the host load unchanged.
+- **No new image for the code.** It runs in the Playwright image the
+  styleguide gate uses too (Ubuntu noble, the host's glibc, Node 24):
+  Microsoft's, pinned by digest, plus the fixes the image scan asks for
+  (`deploy/playwright-image`, built by `scripts/playwright-image.sh` when it
+  is missing or its recipe changed). Native modules built on the host load
+  unchanged.
 
 | Service                       | Image                           | Limit   | What                                                  |
 | ----------------------------- | ------------------------------- | ------- | ----------------------------------------------------- |
@@ -240,7 +243,7 @@ and the report says how old it is. What it scans:
   `trivy/tests/`, or the run is red.
 - images (not with `--pr`): `exocortex-stealth-fetch:local`,
   `exocortex-render:latest`, `pandoc/extra:latest` and the lab's Playwright
-  image, each saved to an archive and scanned from it, so the scanner never
+  image (`exocortex-playwright`), each saved to an archive and scanned from it, so the scanner never
   holds the Docker socket. `SECURITY_LAB_IMAGES="a b"` scans others.
 
 HIGH and CRITICAL are decided, everything below is counted. A vulnerability

@@ -10,8 +10,15 @@
 #
 # Then point the deployment-wide setting `render.image` (and, if the same faces
 # should be available to LaTeX projects, `projects.image`) at the tag.
-FROM pandoc/extra:latest
+#
+# The base is pinned by digest, so a rebuild changes only what this file says.
+# Moving it is a decision: take the newest pandoc/extra Alpine tag, write its
+# digest here, rebuild and run a render and a project build. `apk upgrade`
+# takes the Alpine fixes published since that image was made, so a rebuild is
+# also how this image catches up between pandoc releases.
+FROM pandoc/extra:3.14.0.0-alpine@sha256:71b049124b0a424bdaa89a7efb33c94f1d0fcde0801ebc6942a91bcd089fedbe
 USER root
+RUN apk upgrade --no-cache
 RUN tlmgr update --self \
  && tlmgr install raleway calligra calligra-type1 fundus-calligra fontawesome parskip ragged2e \
  && luaotfload-tool -u -f || true

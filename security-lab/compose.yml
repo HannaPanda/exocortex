@@ -54,7 +54,7 @@ x-hardened: &hardened
 
 x-app: &app
   <<: *hardened
-  image: ${LAB_NODE_IMAGE:-mcr.microsoft.com/playwright:v1.63.0-noble}
+  image: ${LAB_NODE_IMAGE:-exocortex-playwright:v1.63.0-noble}
   # The image's own unprivileged user, which is not the host account that
   # owns the checkout: even a writable mount would not be writable for it.
   user: '1001:1001'
@@ -209,7 +209,7 @@ services:
   # --- One-shot preparation -------------------------------------------------
   migrate:
     <<: *hardened
-    image: ${LAB_NODE_IMAGE:-mcr.microsoft.com/playwright:v1.63.0-noble}
+    image: ${LAB_NODE_IMAGE:-exocortex-playwright:v1.63.0-noble}
     container_name: exocortex-lab-migrate
     user: '1001:1001'
     cap_drop: [ALL]
@@ -301,7 +301,7 @@ services:
   # the host.
   runner:
     <<: *hardened
-    image: ${LAB_NODE_IMAGE:-mcr.microsoft.com/playwright:v1.63.0-noble}
+    image: ${LAB_NODE_IMAGE:-exocortex-playwright:v1.63.0-noble}
     profiles: [tools]
     # The host account that runs lab.sh, so the report it writes into
     # ./reports belongs to whoever reads it. Everything else it is given is
@@ -443,6 +443,12 @@ services:
           type: bind,
           source: ../deploy/stealth-fetch/Dockerfile,
           target: /scan/config/deploy/stealth-fetch/Dockerfile,
+          read_only: true,
+        }
+      - {
+          type: bind,
+          source: ../deploy/playwright-image/Dockerfile,
+          target: /scan/config/deploy/playwright-image/Dockerfile,
           read_only: true,
         }
       - {

@@ -194,6 +194,12 @@ cmd_up() {
   host_node "budget" "$LAB_DIR/scripts/compose-budget.mjs" "$COMPOSE_FILE"
 
   step "Step 4 — infrastructure, schema, application"
+  # The image the application and the suite run in is built here, never
+  # pulled: Microsoft's Playwright image plus the fixes the image scan asks
+  # for (deploy/playwright-image). Built once, then only when its recipe moves.
+  LAB_NODE_IMAGE=$(bash "$ROOT_DIR/scripts/playwright-image.sh") \
+    || fail "The lab's Playwright image could not be built." "Run: bash scripts/playwright-image.sh"
+  export LAB_NODE_IMAGE
   local profiles=() services=(postgres redis minio gateway api collaboration worker web)
   if [ "${SECURITY_LAB_DOOR:-0}" = 1 ]; then
     profiles=(--profile door)
@@ -265,7 +271,7 @@ TRIVY_CACHE="${SECURITY_LAB_TRIVY_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/exocort
 # The images this deployment builds or runs untouched: the stealth fetch
 # service (#407), the LaTeX and Pandoc build images the settings name
 # (projects.image, render.image), and the image the lab itself runs in.
-DEFAULT_STATIC_IMAGES="exocortex-stealth-fetch:local exocortex-render:latest pandoc/extra:latest mcr.microsoft.com/playwright:v1.63.0-noble"
+DEFAULT_STATIC_IMAGES="exocortex-stealth-fetch:local exocortex-render:latest pandoc/extra:latest exocortex-playwright:v1.63.0-noble"
 
 compose_static() {
   docker compose -p "$PROJECT" -f "$COMPOSE_FILE" --project-directory "$LAB_DIR" \

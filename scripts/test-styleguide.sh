@@ -13,11 +13,12 @@
 # draws only local fixtures, so the server needs no API, no database and no
 # session behind it.
 #
-# The browser runs in the Playwright image pinned below, never on the host.
-# A baseline is only comparable with a screenshot rasterised by the same
-# Chromium, the same fonts and the same FreeType, and the host's differ from
-# a CI runner's in antialiasing alone. The version must match @playwright/test
-# in e2e/package.json, which is checked before anything starts.
+# The browser runs in the Playwright image of deploy/playwright-image, never on
+# the host. A baseline is only comparable with a screenshot rasterised by the
+# same Chromium, the same fonts and the same FreeType, and the host's differ
+# from a CI runner's in antialiasing alone. Its version must match
+# @playwright/test in e2e/package.json, which is checked before anything
+# starts.
 #
 # A red screenshot is a difference to look at, not a verdict. Open the diff in
 # e2e/test-results, then either fix the code or, when the change was meant,
@@ -28,14 +29,9 @@ set -euo pipefail
 
 ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 PORT="${STYLEGUIDE_PORT:-3290}"
-PLAYWRIGHT_VERSION=1.63.0
-IMAGE="mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-noble"
-
-pinned=$(node -p "require('$ROOT_DIR/e2e/package.json').devDependencies['@playwright/test']")
-if [ "$pinned" != "$PLAYWRIGHT_VERSION" ]; then
-  echo "e2e pins @playwright/test $pinned, this script runs image $PLAYWRIGHT_VERSION. Move both together." >&2
-  exit 1
-fi
+# Built from deploy/playwright-image when missing or changed; the script also
+# refuses a base whose version differs from @playwright/test in e2e.
+IMAGE=$(bash "$ROOT_DIR/scripts/playwright-image.sh")
 
 if [ ! -f "$ROOT_DIR/apps/web/.next/BUILD_ID" ]; then
   echo "No web build in apps/web/.next. Run 'bash scripts/build.sh' first." >&2

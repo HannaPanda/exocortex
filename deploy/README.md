@@ -132,6 +132,7 @@ sudo ufw allow from 172.18.0.0/16 to 172.17.0.1 port 3213 proto tcp \
 | `systemd/automation-stack-backup.{service,timer}`  | `/etc/systemd/system/` — the rest of the host, see Backups              |
 | `render-image/Dockerfile`                          | built by hand into the image `render.image` names                       |
 | `stealth-fetch/Dockerfile`                         | built by `docker compose build stealth-fetch`, see Topology             |
+| `playwright-image/Dockerfile`                      | built by `scripts/playwright-image.sh` for the styleguide gate and lab  |
 | `fail2ban/filter.d/exocortex-auth.conf`            | `/etc/fail2ban/filter.d/exocortex-auth.conf`                            |
 | `fail2ban/jail.d/nginx.conf`                       | `/etc/fail2ban/jail.d/nginx.conf`                                       |
 
@@ -751,11 +752,12 @@ Semgrep from Docker Hub; a rate limit there (429) is answered with
 It needs no secrets and touches nothing here. Its databases are throwaway
 containers: the migration gate's, and the integration tests' own Postgres and
 Redis, which it runs because the workflow calls `build.sh --full-tests`
-(issue #94). The same flag runs the styleguide gate (issue #127): it pulls the
-Playwright image and serves the fresh web build on the runner itself, so a
+(issue #94). The same flag runs the styleguide gate (issue #127): it builds the
+Playwright image (`deploy/playwright-image`, Microsoft's pinned by digest plus
+the package fixes the image scan asks for) and serves the fresh web build on the runner itself, so a
 change that moves a canonical example, breaks a keyboard path or drops a
 contrast below AA fails here, before anything is deployed. It adds about two
-minutes, most of it the screenshots, plus the image pull. When a run fails, its
+minutes, most of it the screenshots, plus the image build. When a run fails, its
 one step after the build uploads `e2e/test-results` as the artifact
 `styleguide-test-results` (expected, actual and diff per screenshot):
 `gh run download <run-id> -n styleguide-test-results`. That step checks nothing;
