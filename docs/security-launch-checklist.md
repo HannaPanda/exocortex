@@ -104,6 +104,6 @@ pnpm security-lab:release             # static, broker, lab and suite, ZAP passi
 SECURITY_LAB_ZAP_ACTIVE=1 pnpm security-lab:release --active   # with the active scan
 ```
 
-About fifteen minutes on the deployment host with the images cached, the
+About eight minutes on the deployment host with the images cached, the
 active scan ten more. The report is `security-lab/reports/release/release.md`;
 `security-lab/README.md` explains each part.

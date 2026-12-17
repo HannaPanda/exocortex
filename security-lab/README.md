@@ -515,7 +515,7 @@ report is newer than the run's start and from the mode the release needs;
 otherwise it is "not run", which is red. The run is `releasable`, valid for
 a launch approval (`docs/security-launch-checklist.md`), only when it is
 green on a clean tree whose commit the artefacts were built from. About
-fifteen minutes on the deployment host with the images cached.
+eight minutes on the deployment host with the images cached.
 
 ## Adding a case
 
