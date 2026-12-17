@@ -3,6 +3,7 @@ import {
   type DecisionProvider,
   estimateTokens,
   type VisionPreprocessor,
+  withFixedModel,
 } from '@exocortex/ai';
 import {
   type AiMessage,
@@ -528,8 +529,9 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
     // A summary is written by the conversation's own model unless a
     // compaction model is configured, and that one is an OpenRouter slug: a
     // subscription endpoint would bill it outside the plan, or refuse it.
-    const summaryProvider =
-      settings['ai.compactionModelSlug'] === null ? provider : (openRouter ?? provider);
+    // Nobody to pay OpenRouter: the run's own model summarises (#406).
+    const ownSummary = openRouter ?? withFixedModel(provider, run.model);
+    const summaryProvider = settings['ai.compactionModelSlug'] === null ? provider : ownSummary;
 
     // The agent profile this run works under, if it is an attempt at work
     // that has one (issue #143): its role, its limits, its tools, and routing

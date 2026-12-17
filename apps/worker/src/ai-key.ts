@@ -103,7 +103,11 @@ export class WorkspaceKeyUnreadableError extends Error {
  * `WorkspaceKeyUnreadableError` for a stored key that cannot be read and
  * `AiConnectionRefusedError` when the resolver chose nothing.
  */
-export type AiKeyResolver = (workspaceId: string, request: AiKeyRequest) => Promise<ResolvedAiKey>;
+export type AiKeyResolver = (
+  /** The workspace the work belongs to, or `null` for deployment work (issue #406, stage 3). */
+  workspaceId: string | null,
+  request: AiKeyRequest,
+) => Promise<ResolvedAiKey>;
 
 /** What a caller may say about the call it is paying for. */
 export interface AiKeyRequest {
@@ -115,13 +119,20 @@ export interface AiKeyRequest {
    */
   provider?: AiConnectionProvider;
   /**
-   * On whose behalf the call runs (issue #406, stage 2). A run carries the
-   * person who asked for it; everything else is `unattributed` until stage 3,
-   * and can never reach a person's connection.
+   * On whose behalf the call runs (issue #406). A run and what a person asks
+   * for carry that person; background work carries `system`; a caller that
+   * names nobody is `unattributed`. Neither of the latter two can ever reach a
+   * person's connection.
    */
   principal?: InferencePrincipal;
   /** A connection named explicitly: the person's order or the run's pin. */
   connectionId?: string | null;
+  /**
+   * The scopes this call may use, when they are narrower than the purpose's
+   * policy (issue #406, stage 3): an automation in a shared workspace, the
+   * companions of a run a workspace or the deployment pays for.
+   */
+  policy?: readonly AiConnectionScope[];
 }
 
 /**
@@ -138,6 +149,8 @@ export class AiConnectionRefusedError extends Error {
     readonly scope: AiConnectionScope | null = null,
     /** The provider the call was for. */
     readonly provider: string = 'openrouter',
+    /** The connection the refusal is about, when the principal may know of it. */
+    readonly connectionId: string | null = null,
   ) {
     super(`No provider connection may pay for this call (${code})`);
     this.name = 'AiConnectionRefusedError';
@@ -151,7 +164,7 @@ export class AiConnectionRefusedError extends Error {
  */
 export interface AiConnectionSecrets {
   /** The key in the clear, for one provider call. Throws `WorkspaceKeyUnreadableError`. */
-  read: (connection: StoredAiConnection, context: { workspaceId: string }) => string;
+  read: (connection: StoredAiConnection, context: { workspaceId: string | null }) => string;
   /** Best effort: "when was this last used" is worth a row update, never a failed run. */
   touch: (connection: Pick<StoredAiConnection, 'id' | 'scope'>) => void;
 }
@@ -192,7 +205,11 @@ export function createAiConnectionSecrets(input: {
         input.logger.error(
           'Refusing to use the deployment key for a connection with its own key',
           error.reason === 'noEncryptionKey' ? undefined : error,
-          { workspaceId: context.workspaceId, scope: connection.scope, reason: error.reason },
+          {
+            workspaceId: context.workspaceId ?? undefined,
+            scope: connection.scope,
+            reason: error.reason,
+          },
         );
         throw new WorkspaceKeyUnreadableError(error.reason);
       }
@@ -220,7 +237,7 @@ export function createAiKeyResolver(input: {
 }): AiKeyResolver {
   const secrets = input.secrets ?? createAiConnectionSecrets(input);
 
-  return async (workspaceId: string, request: AiKeyRequest): Promise<ResolvedAiKey> => {
+  return async (workspaceId: string | null, request: AiKeyRequest): Promise<ResolvedAiKey> => {
     // Decided by the one resolver (issue #406, ADR-129), and decided again on
     // every call: the job carried only ids. The connection row is looked up
     // even when nothing could decrypt it: a deployment that lost its
@@ -229,22 +246,31 @@ export function createAiKeyResolver(input: {
     // (ADR-091). A run carries the person who asked for it (stage 2); every
     // other caller is `unattributed` and never reaches a person's connection.
     const provider = request.provider ?? 'openrouter';
-    const { resolution, connection } = await resolveStoredAiConnection(input.prisma, {
-      principal: request.principal ?? { kind: 'unattributed' },
-      workspaceId,
-      purpose: request.purpose,
-      provider,
-      connectionId: request.connectionId ?? null,
-    });
+    const { resolution, connection } = await resolveStoredAiConnection(
+      input.prisma,
+      {
+        principal: request.principal ?? { kind: 'unattributed' },
+        workspaceId,
+        purpose: request.purpose,
+        provider,
+        connectionId: request.connectionId ?? null,
+      },
+      request.policy,
+    );
     if (!resolution.ok || connection === null) {
       const code = resolution.ok ? 'no_connection' : resolution.code;
       const scope = resolution.ok ? null : resolution.scope;
       input.logger.error(
         'Refusing a model call: no provider connection may pay for it',
         undefined,
-        { workspaceId, purpose: request.purpose, provider, code, scope },
+        { workspaceId: workspaceId ?? undefined, purpose: request.purpose, provider, code, scope },
       );
-      throw new AiConnectionRefusedError(code, scope, provider);
+      throw new AiConnectionRefusedError(
+        code,
+        scope,
+        provider,
+        resolution.ok ? null : resolution.connectionId,
+      );
     }
 
     const apiKey = secrets.read(connection, { workspaceId });
@@ -273,6 +299,11 @@ export interface RunIdentity {
   model?: string;
   /** Told when one of the person's own connections steps in for another. */
   onFallback?: (event: ConnectionFallbackEvent) => void;
+  /**
+   * The scopes the call may use when narrower than the purpose's policy
+   * (issue #406, stage 3): an automatic AI column in a shared workspace.
+   */
+  policy?: readonly AiConnectionScope[];
 }
 
 /** One of the person's own connections stepped in (issue #406). Facts only. */
@@ -294,9 +325,16 @@ export type FallbackStepSkip =
 
 export interface ResolvedRunProvider {
   provider: AiProvider;
-  /** The OpenRouter key the run's companions are paid with (ADR-090). */
+  /**
+   * The OpenRouter key the run's companions are paid with (ADR-090). For a
+   * run on the person's own connection with no connection of theirs that
+   * can serve a companion, its key is empty: every companion built from it
+   * (the tool routing question, the second reviewer, a picture described) is
+   * then left out rather than paid by somebody else (issue #406, stage 3).
+   */
   key: ResolvedAiKey;
-  openRouter: AiProvider;
+  /** OpenRouter with that key; absent when no connection may pay for a companion. */
+  openRouter?: AiProvider;
   /** The connection that pays for the run's own turns; absent from older doubles. */
   primary?: ChosenConnection;
   /** The person's own connections that may step in, and the ordered ones that may not. */

@@ -46,7 +46,7 @@ const logger = {
   error: vi.fn(),
 };
 
-function job(extra: { billingWorkspaceId?: string } = {}) {
+function job(extra: { billingWorkspaceId?: string; requestedBy?: 'person' | 'overview' } = {}) {
   return {
     payload: {
       correlationId: 'c1',
@@ -68,7 +68,7 @@ function generatorThat(
 }
 
 function setup(input: {
-  key: ResolvedAiKey | WorkspaceKeyUnreadableError;
+  key: ResolvedAiKey | WorkspaceKeyUnreadableError | null;
   generator: ImageGenerator | null;
   settings?: Settings;
 }) {
@@ -77,14 +77,14 @@ function setup(input: {
   const announcedIn: string[] = [];
   const imageGeneratorFor = vi.fn((_slug: string | null, _apiKey?: string) => input.generator);
   const upload = vi.fn(async () => ({ coverAttachmentId: 'att1' }));
-  const aiKeyFor = vi.fn(async (_workspaceId: string) => {
+  const companionKeyFor = vi.fn(async (_workspaceId: string, _request: unknown) => {
     if (input.key instanceof WorkspaceKeyUnreadableError) throw input.key;
     return input.key;
   });
   const settingsFor = vi.fn(async (_workspaceId?: string) => input.settings ?? settings);
   const processor = createDocumentCoverProcessor({
     imageGeneratorFor,
-    aiKeyFor,
+    companionKeyFor,
     recordImageRun: vi.fn(async (record: ImageRunRecord) => {
       records.push(record);
     }),
@@ -104,7 +104,7 @@ function setup(input: {
     announcedIn,
     imageGeneratorFor,
     upload,
-    aiKeyFor,
+    companionKeyFor,
     settingsFor,
   };
 }
@@ -279,15 +279,19 @@ describe('createDocumentCoverProcessor', () => {
 
   describe('on a page the reader reached through a share (issue #264)', () => {
     it("draws with the reader's workspace key, by its settings, and records it there", async () => {
-      const { processor, records, published, aiKeyFor, settingsFor, imageGeneratorFor } = setup({
-        key: { apiKey: WORKSPACE_KEY, usedOwnKey: true },
-        generator: generatorThat(picture),
-      });
+      const { processor, records, published, companionKeyFor, settingsFor, imageGeneratorFor } =
+        setup({
+          key: { apiKey: WORKSPACE_KEY, usedOwnKey: true },
+          generator: generatorThat(picture),
+        });
 
       await processor(job({ billingWorkspaceId: 'reader-ws' }));
 
-      expect(aiKeyFor).toHaveBeenCalledWith('reader-ws', { purpose: 'image' });
-      expect(aiKeyFor).not.toHaveBeenCalledWith('ws1', expect.anything());
+      expect(companionKeyFor).toHaveBeenCalledWith('reader-ws', {
+        purpose: 'image',
+        principal: { kind: 'user', userId: 'u1' },
+      });
+      expect(companionKeyFor).not.toHaveBeenCalledWith('ws1', expect.anything());
       expect(settingsFor).toHaveBeenCalledWith('reader-ws');
       expect(imageGeneratorFor).toHaveBeenCalledWith('test/image', WORKSPACE_KEY);
       // The cost lands with the reader; the page is still the one it is about.
@@ -301,15 +305,18 @@ describe('createDocumentCoverProcessor', () => {
     });
 
     it("stops when the reader's own key cannot be read, and the page's key does not step in", async () => {
-      const { processor, records, published, aiKeyFor, imageGeneratorFor } = setup({
+      const { processor, records, published, companionKeyFor, imageGeneratorFor } = setup({
         key: new WorkspaceKeyUnreadableError('undecryptable'),
         generator: generatorThat(picture),
       });
 
       await processor(job({ billingWorkspaceId: 'reader-ws' }));
 
-      expect(aiKeyFor).toHaveBeenCalledTimes(1);
-      expect(aiKeyFor).toHaveBeenCalledWith('reader-ws', { purpose: 'image' });
+      expect(companionKeyFor).toHaveBeenCalledTimes(1);
+      expect(companionKeyFor).toHaveBeenCalledWith('reader-ws', {
+        purpose: 'image',
+        principal: { kind: 'user', userId: 'u1' },
+      });
       expect(imageGeneratorFor).not.toHaveBeenCalled();
       expect(records).toHaveLength(0);
       expect(published).toEqual([
@@ -329,5 +336,30 @@ describe('createDocumentCoverProcessor', () => {
 
       expect(announcedIn).toEqual(['ws1']);
     });
+  });
+});
+
+describe('who pays for a cover (issue #406, stage 3)', () => {
+  it("draws an overview page's cover on the workspace's or the deployment's key, never the editor's", async () => {
+    const { processor, companionKeyFor } = setup({
+      key: { apiKey: 'deployment-test-key', usedOwnKey: false },
+      generator: generatorThat(picture),
+    });
+    await processor(job({ requestedBy: 'overview' }));
+    expect(companionKeyFor).toHaveBeenCalledWith('ws1', {
+      purpose: 'image',
+      principal: { kind: 'system' },
+      policy: ['WORKSPACE', 'SYSTEM'],
+    });
+  });
+
+  it('says the picture is unavailable when no connection of a personal run may draw it', async () => {
+    const { processor, published, imageGeneratorFor } = setup({
+      key: null,
+      generator: generatorThat(picture),
+    });
+    await processor(job());
+    expect(imageGeneratorFor).not.toHaveBeenCalled();
+    expect(published).toEqual([expect.objectContaining({ status: 'failed' })]);
   });
 });

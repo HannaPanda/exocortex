@@ -1,12 +1,12 @@
 import {
   AI_NO_ELIGIBLE_PROVIDER,
   AiCancelledError,
-  type AiProvider,
   AiProviderError,
   isAccountRestriction,
 } from '@exocortex/ai';
 import {
   AI_RUN_HEARTBEAT_INTERVAL_MS,
+  type AiConnectionScope,
   type AiFillCellErrorCode,
   type AiFillCellResultRequest,
   aiFillCellResultResponseSchema,
@@ -17,17 +17,19 @@ import {
   type AiRunStatus,
   type AiUsage,
   type DatabaseAiFillJob,
-  type InferencePurpose,
+  INFERENCE_POLICIES,
   parseAiFillAnswerText,
   type QUEUE_NAMES,
   type Settings,
+  sharedInferencePolicy,
 } from '@exocortex/contracts';
 import { type Prisma, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { type ExocortexApiClient, ExocortexApiError } from '@exocortex/mcp-tools';
 import { type JobHandler, type RedisEventBus } from '@exocortex/queue';
 
-import { type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
+import { AiConnectionRefusedError, WorkspaceKeyUnreadableError } from '../ai-key';
+import { type CompanionProviderFor } from '../companion';
 import { germanDiagnosis } from '../diagnosis';
 
 import { estimateCostMicroUsd } from './ai-run/completion';
@@ -48,12 +50,11 @@ export interface DatabaseAiFillDependencies {
   prisma: PrismaClient;
   bus: RedisEventBus;
   settings: (workspaceId?: string) => Promise<Settings>;
-  /** The same resolution an AI run uses, so the same key pays (ADR-090, ADR-091). */
-  providerFor: (
-    workspaceId: string,
-    providerId: string | undefined,
-    purpose: InferencePurpose,
-  ) => Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter?: AiProvider }>;
+  /**
+   * The same resolution an AI run uses, as the person the batch runs for, so
+   * the connection their chat would use pays (ADR-090, ADR-091, ADR-129).
+   */
+  providerFor: CompanionProviderFor;
   /** A client for the person who started the batch, its token carrying the batch's id. */
   runApiClientFor: ((userId: string, runId: string) => ExocortexApiClient) | null;
   /** A client for a column's instruction author, to start its automatic fill. */
@@ -171,13 +172,32 @@ async function loadBatch(prisma: PrismaClient, runId: string) {
       createdById: true,
       provider: true,
       model: true,
-      aiFill: { select: { databaseId: true } },
+      aiFill: { select: { databaseId: true, origin: true } },
     },
   });
   if (run === null || run.kind !== 'FILL' || run.aiFill === null || run.status !== 'PENDING') {
     return null;
   }
-  return { ...run, databaseId: run.aiFill.databaseId };
+  return { ...run, databaseId: run.aiFill.databaseId, origin: run.aiFill.origin };
+}
+
+/**
+ * Whom an automatic fill may spend (issue #406, stage 3): a row somebody else
+ * changed in a shared workspace never spends the instruction author's own
+ * key, the same rule an automation follows. A fill somebody asked for, and an
+ * automatic one in the author's personal workspace, are paid like their chat.
+ */
+async function fillPolicy(
+  prisma: PrismaClient,
+  batch: Pick<BatchRow, 'origin' | 'workspaceId' | 'createdById'>,
+): Promise<readonly AiConnectionScope[] | undefined> {
+  if (batch.origin !== 'AUTOMATIC') return undefined;
+  const members = await prisma.workspaceMember.findMany({
+    where: { workspaceId: batch.workspaceId },
+    select: { userId: true },
+  });
+  const personal = members.length === 1 && members[0]?.userId === batch.createdById;
+  return personal ? undefined : sharedInferencePolicy(INFERENCE_POLICIES.fill);
 }
 
 type Resolved = Awaited<ReturnType<DatabaseAiFillDependencies['providerFor']>>;
@@ -214,12 +234,33 @@ class FillBatch {
     const settings = await this.dependencies.settings(this.batch.workspaceId);
     let resolved: Resolved;
     try {
+      const policy = await fillPolicy(this.prisma, this.batch);
       resolved = await this.dependencies.providerFor(
         this.batch.workspaceId,
         this.batch.provider,
         'fill',
+        {
+          principal: { kind: 'user', userId: this.batch.createdById },
+          model: this.batch.model,
+          ...(policy === undefined ? {} : { policy }),
+        },
       );
     } catch (error) {
+      if (error instanceof AiConnectionRefusedError) {
+        this.logger.warn('AI fill refused: no connection may pay for it', {
+          runId: this.batch.id,
+          code: error.code,
+        });
+        return this.failBeforeStart('ai_connection_refused', 'run_ended', {
+          key: 'connectionRefused',
+          args: {
+            code: error.code,
+            provider: error.provider,
+            model: this.batch.model,
+            scope: error.scope,
+          },
+        });
+      }
       if (!(error instanceof WorkspaceKeyUnreadableError)) throw error;
       this.logger.warn('AI fill refused: the workspace key cannot be read', {
         runId: this.batch.id,
@@ -230,7 +271,11 @@ class FillBatch {
         args: { reason: error.reason },
       });
     }
-    this.ownKey = ownKeyPays(this.batch.provider, resolved.key.usedOwnKey);
+    // A person's own connection pays whatever it serves; otherwise a
+    // subscription the deployment holds stays the deployment's (#406).
+    this.ownKey =
+      resolved.primary?.scope === 'USER' ||
+      ownKeyPays(this.batch.provider, resolved.key.usedOwnKey);
 
     const startedAt = new Date();
     const started = await this.prisma.aiRun.updateMany({

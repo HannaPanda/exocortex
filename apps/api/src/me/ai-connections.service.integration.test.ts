@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { decryptCredential, pinChatConnection } from '@exocortex/auth';
 import { type ApiEnv, loadDotEnv } from '@exocortex/config';
-import { aiConnectionSecretPurpose } from '@exocortex/contracts';
+import { aiConnectionSecretPurpose, USER_CONNECTION_PURPOSES } from '@exocortex/contracts';
 import { createPrismaClient, type PrismaClient } from '@exocortex/database';
 import { createLogger } from '@exocortex/logger';
 
@@ -103,7 +103,8 @@ describe('a personal connection (issue #406)', () => {
       label: 'OpenRouter',
       status: 'ACTIVE',
       hint: '0001',
-      purposes: ['chat'],
+      // Everything a person asks for, since stage 3 (issue #406).
+      purposes: [...USER_CONNECTION_PURPOSES],
     });
     expect(JSON.stringify(connection)).not.toContain(SECRET);
     expect(JSON.stringify(await service.list(anna.userId))).not.toContain(SECRET);

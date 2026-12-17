@@ -1,15 +1,13 @@
-import { type AiProvider } from '@exocortex/ai';
 import {
   AI_CONVERSATION_SUGGESTED_TITLE_MAX_CHARS,
   type AiConversationTitleSuggestion,
-  type InferencePurpose,
   type QUEUE_NAMES,
   type Settings,
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 import { type JobHandler } from '@exocortex/queue';
 
-import { type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
+import { chooseCompanion, type CompanionProviderFor } from '../companion';
 
 /**
  * Suggests a title for a conversation because its owner asked (issue #233).
@@ -30,12 +28,11 @@ import { type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
 export interface ConversationTitleDependencies {
   prisma: PrismaClient;
   settings: (workspaceId?: string) => Promise<Settings>;
-  /** The same resolution an AI run uses, so the same key pays (ADR-090, ADR-091). */
-  providerFor: (
-    workspaceId: string,
-    providerId: string | undefined,
-    purpose: InferencePurpose,
-  ) => Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter?: AiProvider }>;
+  /**
+   * The same resolution an AI run uses, as the person who asked, so the
+   * connection their next message would use pays (ADR-090, ADR-091, ADR-129).
+   */
+  providerFor: CompanionProviderFor;
 }
 
 const TITLE_PROMPT =
@@ -143,27 +140,33 @@ export function createConversationTitleProcessor(
     );
     if (transcript.length === 0) return { outcome: 'failed', reason: 'nothing_to_name' };
 
-    let resolved: Awaited<ReturnType<ConversationTitleDependencies['providerFor']>>;
-    try {
-      resolved = await dependencies.providerFor(payload.workspaceId, payload.provider, 'title');
-    } catch (error) {
-      if (error instanceof WorkspaceKeyUnreadableError) {
-        logger.warn('Title suggestion refused: the workspace key cannot be read', {
-          conversationId: payload.conversationId,
-          reason: error.reason,
-        });
-        return { outcome: 'failed', reason: 'key_unreadable' };
-      }
-      throw error;
-    }
-
     // The choice a compaction makes: naming a conversation is summarising it
     // in a few words, so the model configured for summaries writes it, and a
-    // configured slug is an OpenRouter one.
+    // configured slug is an OpenRouter one. Paid like the person's next
+    // message (issue #406, stage 3).
     const settings = await dependencies.settings(payload.workspaceId);
-    const summaryModel = settings['ai.compactionModelSlug'];
-    const provider =
-      summaryModel === null ? resolved.provider : (resolved.openRouter ?? resolved.provider);
+    const companion = await chooseCompanion({
+      providerFor: dependencies.providerFor,
+      workspaceId: payload.workspaceId,
+      purpose: 'title',
+      userId: payload.userId,
+      provider: payload.provider,
+      model: payload.model,
+      smallModel: settings['ai.compactionModelSlug'],
+    });
+    if (!companion.ok) {
+      // Without a key that may pay, the rename dialog keeps a title without
+      // AI: the person types one, as they always could.
+      logger.warn('Title suggestion left out: no connection may pay for it', {
+        conversationId: payload.conversationId,
+        reason: companion.reason,
+      });
+      return {
+        outcome: 'failed',
+        reason: companion.reason === 'key_unreadable' ? 'key_unreadable' : 'provider_failed',
+      };
+    }
+    const { provider } = companion;
 
     let raw: string;
     try {
@@ -172,7 +175,7 @@ export function createConversationTitleProcessor(
           { role: 'system', content: TITLE_PROMPT },
           { role: 'user', content: transcript },
         ],
-        model: summaryModel ?? payload.model,
+        model: companion.model,
         // A handful of words, with room for a model that thinks first.
         maxOutputTokens: 400,
         temperature: 0.3,
@@ -195,7 +198,7 @@ export function createConversationTitleProcessor(
     }
     logger.info('Title suggested for conversation', {
       conversationId: payload.conversationId,
-      usedOwnKey: resolved.key.usedOwnKey,
+      usedOwnKey: companion.usedOwnKey,
     });
     return { outcome: 'suggested', title };
   };

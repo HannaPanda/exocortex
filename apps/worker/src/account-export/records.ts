@@ -509,6 +509,42 @@ export function calendarAccountRecord(row: CalendarAccountRow): JsonRecord {
   };
 }
 
+export interface AiConnectionRow {
+  id: string;
+  provider: string;
+  label: string;
+  hint: string;
+  status: string;
+  purposes: string[];
+  createdAt: Date;
+  updatedAt: Date;
+  lastUsedAt: Date | null;
+  statusChangedAt: Date | null;
+}
+
+/**
+ * One of the person's own AI provider connections (issue #406, stage 3):
+ * what it is called, which provider, the hint of four characters every
+ * screen already shows, its status and purposes, and the order it stands in.
+ * Never the key, its ciphertext or what it is bound to.
+ */
+export function aiConnectionRecord(row: AiConnectionRow, route: readonly string[]): JsonRecord {
+  const position = route.indexOf(row.id);
+  return {
+    id: row.id,
+    provider: row.provider,
+    label: row.label,
+    keyHint: row.hint,
+    status: row.status.toLowerCase(),
+    purposes: [...row.purposes],
+    chatOrder: position === -1 ? null : position + 1,
+    lastUsedAt: iso(row.lastUsedAt),
+    statusChangedAt: iso(row.statusChangedAt),
+    createdAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+  };
+}
+
 export interface UploadRow {
   id: string;
   workspaceId: string;

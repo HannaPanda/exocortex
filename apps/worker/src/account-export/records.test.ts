@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   accountRecord,
+  aiConnectionRecord,
   aiRunRecord,
   apiTokenRecord,
   calendarAccountRecord,
@@ -109,6 +110,32 @@ describe('credentials stay behind', () => {
     } as Parameters<typeof calendarAccountRecord>[0]);
     expect(serialised(record)).not.toContain(SECRET);
     expect(record).toMatchObject({ ownPassword: false, username: 'me@example.org' });
+  });
+
+  it('names an AI connection by its hint and never its key (issue #406)', () => {
+    const record = aiConnectionRecord(
+      {
+        id: 'aic1',
+        provider: 'synthetic',
+        label: 'Mein Abo',
+        hint: 'wxyz',
+        status: 'ACTIVE',
+        purposes: ['chat', 'title'],
+        createdAt: at,
+        updatedAt: at,
+        lastUsedAt: null,
+        statusChangedAt: null,
+        ...{ secretCiphertext: SECRET, secretIv: SECRET, secretAuthTag: SECRET },
+      } as Parameters<typeof aiConnectionRecord>[0],
+      ['other', 'aic1'],
+    );
+    expect(serialised(record)).not.toContain(SECRET);
+    expect(record).toMatchObject({
+      provider: 'synthetic',
+      keyHint: 'wxyz',
+      status: 'active',
+      chatOrder: 2,
+    });
   });
 
   it('keeps a link share’s token out, encrypted or not', () => {

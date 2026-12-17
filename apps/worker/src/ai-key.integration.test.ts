@@ -294,7 +294,10 @@ describe('the connection resolver behind it (issue #406)', () => {
   it('refuses a purpose the workspace connection is not released for', async () => {
     await storeWorkspaceKey(workspaceSecret, encryptionKey, { purposes: ['chat'] });
     const resolve = createAiKeyResolver({ prisma, env: envWith({}), logger });
-    await expectRefused(resolve(workspaceId, { purpose: 'image' }), 'purpose_not_allowed');
+    await expectRefused(
+      resolve(workspaceId, { purpose: 'image', principal: chat.principal }),
+      'purpose_not_allowed',
+    );
   });
 
   it("keeps a deployment purpose on the deployment's key where a workspace has its own", async () => {

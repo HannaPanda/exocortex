@@ -3216,7 +3216,7 @@ describe('cover generation', () => {
 
     await createDocumentCoverProcessor({
       imageGeneratorFor: () => new MockImageGenerator(),
-      aiKeyFor: deploymentKey,
+      companionKeyFor: deploymentKey,
       recordImageRun: async () => {},
       apiClientFor: () => uploadingClient(uploads),
       bus: recordingBus(published),
@@ -3241,7 +3241,7 @@ describe('cover generation', () => {
 
     await createDocumentCoverProcessor({
       imageGeneratorFor: () => null,
-      aiKeyFor: deploymentKey,
+      companionKeyFor: deploymentKey,
       recordImageRun: async () => {},
       apiClientFor: () => uploadingClient(uploads),
       bus: recordingBus(published),
@@ -3264,7 +3264,7 @@ describe('cover generation', () => {
 
     await createDocumentCoverProcessor({
       imageGeneratorFor: () => textOnly,
-      aiKeyFor: deploymentKey,
+      companionKeyFor: deploymentKey,
       recordImageRun: async () => {},
       apiClientFor: () => uploadingClient([]),
       bus: recordingBus(published),
@@ -3289,7 +3289,7 @@ describe('cover generation', () => {
     // No rejection: the job ends successfully and the browser is told why.
     await createDocumentCoverProcessor({
       imageGeneratorFor: () => failing,
-      aiKeyFor: deploymentKey,
+      companionKeyFor: deploymentKey,
       recordImageRun: async () => {},
       apiClientFor: () => uploadingClient([]),
       bus: recordingBus(published),

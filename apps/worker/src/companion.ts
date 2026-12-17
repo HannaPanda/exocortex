@@ -1,0 +1,84 @@
+import { type AiProvider } from '@exocortex/ai';
+import { type InferencePurpose } from '@exocortex/contracts';
+
+import {
+  AiConnectionRefusedError,
+  type ResolvedRunProvider,
+  type RunIdentity,
+  WorkspaceKeyUnreadableError,
+} from './ai-key';
+
+/**
+ * The provider resolution a companion call asks for, the same one a run
+ * asks for (ADR-090, ADR-091, ADR-129).
+ */
+export type CompanionProviderFor = (
+  workspaceId: string,
+  providerId: string | undefined,
+  purpose: InferencePurpose,
+  identity?: RunIdentity,
+) => Promise<Pick<ResolvedRunProvider, 'provider' | 'key' | 'openRouter' | 'primary'>>;
+
+export type CompanionChoice =
+  | { ok: true; provider: AiProvider; model: string; usedOwnKey: boolean }
+  /** `refused`: no connection may pay for it; the caller degrades rather than failing loudly. */
+  | { ok: false; reason: 'key_unreadable' | 'refused' };
+
+/**
+ * Who answers a companion of a person's chat: a title, a page symbol, the
+ * search's short answer, a compaction somebody asked for (issue #406, stage
+ * 3; Johanna's decision of 2026-12-17).
+ *
+ * The call acts for the person who asked, so it is paid like the chat they
+ * would send next: their own connection for the model's provider when they
+ * have one, the workspace's or the deployment's otherwise. The small model
+ * configured for summaries (`ai.compactionModelSlug`, an OpenRouter slug)
+ * answers when somebody may pay for OpenRouter; on a person's own
+ * subscription with no OpenRouter connection of theirs, the run's own model
+ * answers instead, never a workspace's or the deployment's key. When no
+ * connection may pay at all, the caller leaves the companion out: a failed
+ * companion never stops anything else.
+ */
+export async function chooseCompanion(input: {
+  providerFor: CompanionProviderFor;
+  workspaceId: string;
+  purpose: InferencePurpose;
+  userId: string;
+  /** The model the person's next message would run on, and its provider. */
+  provider: string;
+  model: string;
+  /** `ai.compactionModelSlug`. */
+  smallModel: string | null;
+}): Promise<CompanionChoice> {
+  let resolved: Awaited<ReturnType<CompanionProviderFor>>;
+  try {
+    resolved = await input.providerFor(input.workspaceId, input.provider, input.purpose, {
+      principal: { kind: 'user', userId: input.userId },
+      model: input.model,
+    });
+  } catch (error: unknown) {
+    if (error instanceof WorkspaceKeyUnreadableError)
+      return { ok: false, reason: 'key_unreadable' };
+    if (error instanceof AiConnectionRefusedError) return { ok: false, reason: 'refused' };
+    throw error;
+  }
+  if (input.smallModel !== null && resolved.openRouter !== undefined) {
+    return {
+      ok: true,
+      provider: resolved.openRouter,
+      model: input.smallModel,
+      usedOwnKey: resolved.key.usedOwnKey,
+    };
+  }
+  return {
+    ok: true,
+    provider: resolved.provider,
+    model: input.model,
+    // Whoever pays the model's own provider: a subscription the deployment
+    // holds is the deployment's, whatever key the workspace brought.
+    usedOwnKey:
+      resolved.primary === undefined
+        ? resolved.key.usedOwnKey
+        : resolved.primary.scope !== 'SYSTEM',
+  };
+}

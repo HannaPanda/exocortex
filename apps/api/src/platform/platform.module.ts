@@ -4,9 +4,9 @@ import {
   type AiProvider,
   createAiProvider,
   createProviderRoutingResolver,
-  routeByModel,
+  routeByModelWithKeys,
 } from '@exocortex/ai';
-import { WorkspaceAccessService } from '@exocortex/auth';
+import { resolveDeploymentSecret, WorkspaceAccessService } from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
 import { createOpsRecorder, createPrismaClient, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
@@ -105,38 +105,54 @@ export class PlatformLifecycle implements OnApplicationShutdown {
             reason: error instanceof Error ? error.message : String(error),
           });
         });
-        const base = createAiProvider({
-          providerId: env.AI_PROVIDER,
-          logger,
-          appUrl: env.APP_URL,
-          ops,
-          openRouter: {
-            apiKey: env.OPENROUTER_API_KEY ?? '',
-            baseUrl: env.OPENROUTER_BASE_URL,
-            defaultModel: env.OPENROUTER_DEFAULT_MODEL,
-          },
-          // The same preferences the worker sends (ADR-063): a checkpoint
-          // summary is an OpenRouter request like any other.
-          providerRoutingFor: createProviderRoutingResolver({
-            readGlobal: async () => (await settings.get())['ai.providerRouting'],
-            readOverride: async (slug) =>
-              (
-                await prisma.aiModel.findUnique({
-                  where: { slug },
-                  select: { providerRouting: true },
-                })
-              )?.providerRouting ?? null,
-          }),
+        // The same preferences the worker sends (ADR-063): a checkpoint
+        // summary is an OpenRouter request like any other.
+        const providerRoutingFor = createProviderRoutingResolver({
+          readGlobal: async () => (await settings.get())['ai.providerRouting'],
+          readOverride: async (slug) =>
+            (
+              await prisma.aiModel.findUnique({
+                where: { slug },
+                select: { providerRouting: true },
+              })
+            )?.providerRouting ?? null,
         });
-        // A checkpoint summary names its model by a setting, which may be a
-        // preset's (issue #187): the registry row decides who serves it.
-        return routeByModel({
-          base,
+        const openRouterFor = (apiKey: string): AiProvider =>
+          createAiProvider({
+            providerId: env.AI_PROVIDER,
+            logger,
+            appUrl: env.APP_URL,
+            ops,
+            openRouter: {
+              apiKey,
+              baseUrl: env.OPENROUTER_BASE_URL,
+              defaultModel: env.OPENROUTER_DEFAULT_MODEL,
+            },
+            providerRoutingFor,
+          });
+        // The only model call the API makes is the checkpoint summary, work
+        // nobody asks for in person: the deployment's connection pays,
+        // chosen by the resolver as `system` on every call (issue #406,
+        // stage 3). The registry row decides who serves its model (#187);
+        // Synthetic has no deployment connection, so it is refused.
+        const environment = {
+          OPENROUTER_API_KEY: env.OPENROUTER_API_KEY,
+          CLINE_API_KEY: env.CLINE_API_KEY,
+        };
+        return routeByModelWithKeys({
+          base: openRouterFor(env.OPENROUTER_API_KEY ?? ''),
           providerOf: async (slug) =>
             (await prisma.aiModel.findUnique({ where: { slug }, select: { provider: true } }))
               ?.provider ?? null,
-          // Synthetic has no deployment key (issue #405): empty fails closed.
-          presetKeys: { cline: env.CLINE_API_KEY ?? '', synthetic: '' },
+          keyFor: async (provider) => ({
+            apiKey: await resolveDeploymentSecret(prisma, {
+              purpose: 'checkpoint',
+              provider,
+              environment,
+            }),
+            personal: false,
+          }),
+          openRouterFor,
           fallbackEnabled: async () => (await settings.get())['ai.subscriptionFallback'],
           logger,
           appUrl: env.APP_URL,

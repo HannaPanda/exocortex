@@ -1,27 +1,24 @@
-import { type AiProvider } from '@exocortex/ai';
 import {
   AI_CONVERSATION_COMPACTION_LEASE_MS,
   type AiConversationCompactionError,
-  type InferencePurpose,
   type QUEUE_NAMES,
   type Settings,
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 import { type JobHandler, type RedisEventBus } from '@exocortex/queue';
 
-import { type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
 import { compactOnRequest } from '../compaction';
+import { chooseCompanion, type CompanionProviderFor } from '../companion';
 
 export interface ConversationCompactionDependencies {
   prisma: PrismaClient;
   bus: RedisEventBus;
   settings: (workspaceId?: string) => Promise<Settings>;
-  /** The same resolution an AI run uses, so the same key pays (ADR-090, ADR-091). */
-  providerFor: (
-    workspaceId: string,
-    providerId: string | undefined,
-    purpose: InferencePurpose,
-  ) => Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter?: AiProvider }>;
+  /**
+   * The same resolution an AI run uses, as the person who asked, so the
+   * connection their next message would use pays (ADR-090, ADR-091, ADR-129).
+   */
+  providerFor: CompanionProviderFor;
 }
 
 /**
@@ -75,29 +72,29 @@ export function createConversationCompactionProcessor(
 
     try {
       const settings = await dependencies.settings(payload.workspaceId);
-      let resolved: Awaited<ReturnType<ConversationCompactionDependencies['providerFor']>>;
-      try {
-        resolved = await dependencies.providerFor(
-          payload.workspaceId,
-          payload.provider,
-          'compaction',
-        );
-      } catch (error) {
-        if (error instanceof WorkspaceKeyUnreadableError) {
-          logger.warn('Requested compaction refused: the workspace key cannot be read', {
-            conversationId: conversation.id,
-            reason: error.reason,
-          });
-          await settle('key_unreadable');
-          return { outcome: 'key_unreadable' };
-        }
-        throw error;
-      }
       // The same choice a run makes: a configured compaction model is an
-      // OpenRouter slug, so it never goes to a subscription endpoint.
-      const compactionModel = settings['ai.compactionModelSlug'];
-      const provider =
-        compactionModel === null ? resolved.provider : (resolved.openRouter ?? resolved.provider);
+      // OpenRouter slug, so it never goes to a subscription endpoint; on a
+      // person's own subscription with no OpenRouter connection of theirs,
+      // the conversation's own model summarises (issue #406, stage 3).
+      const companion = await chooseCompanion({
+        providerFor: dependencies.providerFor,
+        workspaceId: payload.workspaceId,
+        purpose: 'compaction',
+        userId: payload.userId,
+        provider: payload.provider,
+        model: payload.model,
+        smallModel: settings['ai.compactionModelSlug'],
+      });
+      if (!companion.ok) {
+        logger.warn('Requested compaction refused: no connection may pay for it', {
+          conversationId: conversation.id,
+          reason: companion.reason,
+        });
+        const error = companion.reason === 'key_unreadable' ? 'key_unreadable' : 'provider_failed';
+        await settle(error);
+        return { outcome: error };
+      }
+      const { provider } = companion;
 
       const result = await compactOnRequest({
         prisma,
@@ -105,7 +102,7 @@ export function createConversationCompactionProcessor(
         bus,
         conversationId: conversation.id,
         workspaceId: payload.workspaceId,
-        summaryModel: compactionModel ?? payload.model,
+        summaryModel: companion.model,
         correlationId: payload.correlationId,
       });
 

@@ -1,9 +1,7 @@
-import { type AiProvider } from '@exocortex/ai';
 import {
   type AiUsage,
   DOCUMENT_ICON_NAME_PREFIX,
   DOCUMENT_ICON_NAMES,
-  type InferencePurpose,
   isLucideIconName,
   isSingleEmoji,
   PAGE_ICON_SUGGESTION_MAX,
@@ -14,7 +12,7 @@ import {
 } from '@exocortex/contracts';
 import { type JobHandler } from '@exocortex/queue';
 
-import { type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
+import { chooseCompanion, type CompanionProviderFor } from '../companion';
 
 import { type ImageRunRecorder } from './image-run';
 
@@ -36,12 +34,11 @@ import { type ImageRunRecorder } from './image-run';
 
 export interface PageIconSuggestionDependencies {
   settings: (workspaceId?: string) => Promise<Settings>;
-  /** The same resolution an AI run uses, so the same key pays (ADR-090, ADR-091). */
-  providerFor: (
-    workspaceId: string,
-    providerId: string | undefined,
-    purpose: InferencePurpose,
-  ) => Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter?: AiProvider }>;
+  /**
+   * The same resolution an AI run uses, as the person who asked, so the
+   * connection their chat would use pays (ADR-090, ADR-091, ADR-129).
+   */
+  providerFor: CompanionProviderFor;
   recordRun: ImageRunRecorder;
 }
 
@@ -114,27 +111,31 @@ export function createPageIconSuggestionProcessor(
     const text = pageIconPromptText(payload);
     if (text.length === 0) return { outcome: 'failed', reason: 'nothing_to_suggest' };
 
-    let resolved: Awaited<ReturnType<PageIconSuggestionDependencies['providerFor']>>;
-    try {
-      resolved = await dependencies.providerFor(payload.workspaceId, payload.provider, 'icon');
-    } catch (error) {
-      if (error instanceof WorkspaceKeyUnreadableError) {
-        logger.warn('Icon suggestion refused: the workspace key cannot be read', {
-          documentId: payload.documentId,
-          reason: error.reason,
-        });
-        return { outcome: 'failed', reason: 'key_unreadable' };
-      }
-      throw error;
-    }
-
     // A title suggestion's choice (issue #233): the model configured for
     // summaries is the small one, and a configured slug is an OpenRouter one.
+    // Paid like the person's chat (issue #406, stage 3).
     const settings = await dependencies.settings(payload.workspaceId);
-    const smallModel = settings['ai.compactionModelSlug'];
-    const provider =
-      smallModel === null ? resolved.provider : (resolved.openRouter ?? resolved.provider);
-    const model = smallModel ?? payload.model;
+    const companion = await chooseCompanion({
+      providerFor: dependencies.providerFor,
+      workspaceId: payload.workspaceId,
+      purpose: 'icon',
+      userId: payload.userId,
+      provider: payload.provider,
+      model: payload.model,
+      smallModel: settings['ai.compactionModelSlug'],
+    });
+    if (!companion.ok) {
+      // The picker keeps its own list of symbols; only the suggestion is left out.
+      logger.warn('Icon suggestion left out: no connection may pay for it', {
+        documentId: payload.documentId,
+        reason: companion.reason,
+      });
+      return {
+        outcome: 'failed',
+        reason: companion.reason === 'key_unreadable' ? 'key_unreadable' : 'provider_failed',
+      };
+    }
+    const { provider, model } = companion;
 
     const startedAt = new Date();
     let usage: AiUsage | null = null;
@@ -151,7 +152,7 @@ export function createPageIconSuggestionProcessor(
         provider: provider.id,
         model,
         usage,
-        usedOwnKey: resolved.key.usedOwnKey,
+        usedOwnKey: companion.usedOwnKey,
         status,
         errorCode,
         diagnosis: null,
@@ -197,7 +198,7 @@ export function createPageIconSuggestionProcessor(
     logger.info('Icons suggested for page', {
       documentId: payload.documentId,
       count: icons.length,
-      usedOwnKey: resolved.key.usedOwnKey,
+      usedOwnKey: companion.usedOwnKey,
     });
     return { outcome: 'suggested', icons };
   };

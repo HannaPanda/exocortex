@@ -382,7 +382,7 @@ function startImageGenerationWorker(
   runtime: WorkerRuntime,
   logger: Logger,
 ): QueueWorker {
-  const { prisma, imageGeneratorFor, aiKeyFor, apiClientFor, readSettings } = runtime;
+  const { prisma, imageGeneratorFor, companionKeyFor, apiClientFor, readSettings } = runtime;
   return createTypedWorker({
     name: QUEUE_NAMES.imageGeneration,
     redisUrl: env.REDIS_URL,
@@ -390,7 +390,7 @@ function startImageGenerationWorker(
     concurrency: 2,
     handler: createImageGenerationProcessor({
       imageGeneratorFor,
-      aiKeyFor,
+      companionKeyFor,
       recordImageRun: createImageRunRecorder({ prisma, logger }),
       apiClientFor,
       settings: readSettings,
@@ -412,13 +412,15 @@ function startMemoryWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logg
     logger,
     concurrency: 1,
     handler: createMemoryCaptureProcessor({
-      provider: runtime.provider,
+      // Memory is background work (issue #406, stage 3): the deployment's
+      // connection pays, resolved per call, and never a person's.
+      provider: runtime.backgroundProvider('memory'),
       ops: runtime.ops,
       apiClientFor: runtime.apiClientFor,
       settings: runtime.readSettings,
       defaultModel: env.OPENROUTER_DEFAULT_MODEL ?? null,
       // The gate's shadow (issue #108) on the deployment's key, like the distiller.
-      decisions: decisionProviderFactory(env, logger)(env.OPENROUTER_API_KEY ?? ''),
+      decisions: runtime.backgroundDecisions('memory'),
       recordDecision: decisionRecorder(runtime, logger),
     }),
   });
@@ -432,7 +434,7 @@ function startMemoryWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logg
     concurrency: 1,
     handler: createMemoryConsolidateProcessor({
       prisma: runtime.prisma,
-      provider: runtime.provider,
+      provider: runtime.backgroundProvider('memory'),
       ops: runtime.ops,
       apiClientFor: runtime.apiClientFor,
       settings: runtime.readSettings,
@@ -484,14 +486,14 @@ function startMediaWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logge
     prisma,
     queues,
     bus,
-    provider,
+    backgroundProvider,
     storage,
     readSettings,
     apiClientFor,
     resolveCalendarCredentials,
     pushSender,
     imageGeneratorFor,
-    aiKeyFor,
+    companionKeyFor,
     pdfDocumentInfo,
     pdfExtractorChain,
     officeExtractor,
@@ -514,8 +516,9 @@ function startMediaWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logge
       officeExtractor,
       documentInfo: pdfDocumentInfo,
       settings: readSettings,
-      // The deployment's key, like the extraction engines in front of it.
-      decisions: decisionProviderFactory(env, logger)(env.OPENROUTER_API_KEY ?? ''),
+      // The deployment's connection, like the extraction engines in front of
+      // it, resolved per call as `system` (issue #406, stage 3).
+      decisions: runtime.backgroundDecisions('decision'),
     }),
     onFailed: async (payload, job, error) => {
       if (payload === null) return;
@@ -554,7 +557,7 @@ function startMediaWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logge
     concurrency: 1,
     handler: createDocumentCoverProcessor({
       imageGeneratorFor,
-      aiKeyFor,
+      companionKeyFor,
       recordImageRun: createImageRunRecorder({ prisma, logger }),
       apiClientFor,
       bus,
@@ -572,7 +575,9 @@ function startMediaWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logge
     concurrency: 1,
     handler: createDocumentOverviewProcessor({
       prisma,
-      provider,
+      // Nobody asked for it in person (issue #406, stage 3): the deployment's
+      // connection, never the last editor's.
+      provider: backgroundProvider('overview'),
       queues,
       bus,
       settings: readSettings,
@@ -623,7 +628,8 @@ function startMediaWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logge
     concurrency: 2,
     handler: createAutomationProcessor({
       prisma,
-      provider,
+      // Who pays is decided per rule (issue #406, stage 3): see `automation.ts`.
+      providerFor: (scope) => backgroundProvider('automation', scope),
       apiClientFor,
       settings: readSettings,
       defaultModel: env.OPENROUTER_DEFAULT_MODEL ?? null,

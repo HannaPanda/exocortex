@@ -14,7 +14,8 @@ import {
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext } from '@exocortex/queue';
 
-import { type AiKeyResolver, WorkspaceKeyUnreadableError } from '../ai-key';
+import { type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
+import { type CompanionKeyResolver } from '../run-provider';
 
 import { coverFailure } from './document-cover';
 import { type ImageRunRecord, type ImageRunRecorder } from './image-run';
@@ -28,7 +29,8 @@ export const IMAGE_MODEL_TIMEOUT_MS = 120_000;
 
 export interface ImageGenerationDependencies {
   imageGeneratorFor: (modelSlug: string | null, apiKey?: string) => ImageGenerator | null;
-  aiKeyFor: AiKeyResolver;
+  /** Who pays for the picture, or `null` when it is left out (issue #406, stage 3). */
+  companionKeyFor: CompanionKeyResolver;
   recordImageRun: ImageRunRecorder;
   apiClientFor: ((userId: string) => ExocortexApiClient) | null;
   settings: (workspaceId?: string) => Promise<Settings>;
@@ -138,9 +140,16 @@ export function createImageGenerationProcessor(dependencies: ImageGenerationDepe
     const settings = await dependencies.settings(payload.workspaceId);
     const enabled = settings['ai.enabled'] && settings['ai.imageGenerationEnabled'];
 
-    let key: Awaited<ReturnType<AiKeyResolver>>;
+    let key: ResolvedAiKey | null;
     try {
-      key = await dependencies.aiKeyFor(payload.workspaceId, { purpose: 'image' });
+      // Paid like the person's chat (issue #406, stage 3); a picture a run
+      // on the person's own connection asked for is paid by their own
+      // OpenRouter connection or not drawn, never by a shared key.
+      key = await dependencies.companionKeyFor(payload.workspaceId, {
+        purpose: 'image',
+        principal: { kind: 'user', userId: payload.userId },
+        anchorRunId: payload.target.kind === 'conversation' ? payload.target.runId : null,
+      });
     } catch (error: unknown) {
       if (error instanceof WorkspaceKeyUnreadableError) {
         logger.warn('Picture refused: the workspace key cannot be read', { reason: error.reason });
@@ -155,17 +164,18 @@ export function createImageGenerationProcessor(dependencies: ImageGenerationDepe
       return { outcome: 'failed', error: { code: 'failed' } };
     }
 
-    const generator = enabled
-      ? dependencies.imageGeneratorFor(
-          settings['ai.imageModelSlug'],
-          key.usedOwnKey ? key.apiKey : undefined,
-        )
-      : null;
+    const generator =
+      enabled && key !== null
+        ? dependencies.imageGeneratorFor(
+            settings['ai.imageModelSlug'],
+            key.usedOwnKey ? key.apiKey : undefined,
+          )
+        : null;
     if (generator === null || dependencies.apiClientFor === null) {
       return { outcome: 'failed', error: { code: 'unavailable' } };
     }
 
-    const usedOwnKey = key.usedOwnKey && generator.provider === 'openrouter';
+    const usedOwnKey = key !== null && key.usedOwnKey && generator.provider === 'openrouter';
     const { target } = payload;
     const apiClient = dependencies.apiClientFor(payload.userId);
     // A picture to change is read before anything is paid for; one that

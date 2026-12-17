@@ -47,7 +47,7 @@ async function bootstrap(): Promise<void> {
   logger.info('Worker started', {
     environment: env.NODE_ENV,
     queues: Object.values(QUEUE_NAMES),
-    aiProvider: runtime.provider.id,
+    aiProvider: env.AI_PROVIDER,
     tools: runtime.toolRunnerFactory !== null,
   });
 

@@ -1,11 +1,14 @@
 import { type AiProvider } from '@exocortex/ai';
 import {
+  type AiConnectionScope,
   AUTOMATION_ORIGIN_HEADER,
   type AutomationFailurePayload,
   type AutomationFailureReason,
+  automationInferencePolicy,
   type AutomationRunOrigin,
   type AutomationTrigger,
   commentResponseSchema,
+  type InferencePrincipal,
   isWebhookHostAllowed,
   markdownExportResponseSchema,
   markdownImportResponseSchema,
@@ -53,8 +56,17 @@ const AI_TIMEOUT_MS = 120_000;
 
 export interface AutomationDependencies {
   prisma: PrismaClient;
-  /** The deployment's provider. An automation is the deployment's own spend. */
-  provider: AiProvider;
+  /**
+   * The provider for one rule's model call, paid as the scope says (issue
+   * #406, stage 3): the owner's own connection in the owner's personal
+   * workspace, the workspace's or the deployment's everywhere else
+   * (`automationInferencePolicy`). Resolved again on every call.
+   */
+  providerFor: (scope: {
+    workspaceId: string;
+    principal: InferencePrincipal;
+    policy: readonly AiConnectionScope[];
+  }) => AiProvider;
   /**
    * An API client acting as a user, optionally stamping the automation origin
    * on every request it makes. `null` when the deployment has no service-token
@@ -296,7 +308,19 @@ async function runPrompt(input: ActionInput): Promise<Record<string, unknown>> {
   const model =
     rule.modelSlug ?? settings['ai.defaultModelSlug'] ?? dependencies.defaultModel ?? undefined;
 
-  const answer = await dependencies.provider.generate({
+  // Who pays: the owner's own key only in the owner's personal workspace; a
+  // change somebody else made in a shared workspace never spends it.
+  const members = await dependencies.prisma.workspaceMember.findMany({
+    where: { workspaceId: input.payload.workspaceId },
+    select: { userId: true },
+  });
+  const scope = automationInferencePolicy({
+    ownerUserId: owner,
+    memberUserIds: members.map((member) => member.userId),
+  });
+  const provider = dependencies.providerFor({ workspaceId: input.payload.workspaceId, ...scope });
+
+  const answer = await provider.generate({
     messages: [
       { role: 'system', content: systemPrompt(input.payload.trigger) },
       {

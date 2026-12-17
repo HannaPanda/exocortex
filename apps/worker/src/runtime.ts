@@ -1,18 +1,21 @@
 import {
-  type AiProvider,
   createEmbeddingClient,
-  createEmbeddingProvider,
+  createKeyedEmbeddingProvider,
   createProviderRoutingResolver,
+  type DecisionProvider,
   type DocumentTextExtractor,
   type ImageGenerator,
   type PdfDocumentInfoReader,
-  type ProviderPresetId,
-  routeByModel,
   type VisionPreprocessor,
 } from '@exocortex/ai';
 import { parseCredentialKey } from '@exocortex/auth';
 import { type WorkerEnv } from '@exocortex/config';
-import { type InferencePurpose, semanticSearchOptions, type Settings } from '@exocortex/contracts';
+import {
+  type BackgroundInferencePurpose,
+  type InferencePurpose,
+  semanticSearchOptions,
+  type Settings,
+} from '@exocortex/contracts';
 import {
   createOpsRecorder,
   createPrismaClient,
@@ -40,13 +43,19 @@ import {
   type CalendarCredentials,
   createCalendarCredentialResolver,
 } from './calendar/credentials';
+import { keyedDecisionProvider } from './decision-workers';
 import { createProgressPublisher, type JobProgressEvent } from './job-progress';
 import { createMediaFactories } from './media-factories';
 import { readModelRow } from './model-registry';
 import { type ResolvedModelRow } from './processors/ai-run';
 import { createPushSender, type PushSender } from './push/send';
 import { vapidKeysFromEnv } from './push/vapid';
-import { createRunProviders, providerWithKey } from './run-provider';
+import {
+  type BackgroundProviderFactory,
+  type CompanionKeyResolver,
+  createRunProviders,
+  providerWithKey,
+} from './run-provider';
 import { createSettingsReader } from './settings-reader';
 import { type ToolRunnerFactory } from './tool-runner';
 
@@ -66,14 +75,27 @@ export interface WorkerRuntime {
   queues: QueueRegistry;
   bus: RedisEventBus;
   /**
-   * The deployment's provider, built once at boot.
-   *
-   * Right for everything the deployment pays for itself: memory capture,
-   * consolidation, compaction. It asks the model registry per request, so a
-   * slug registered for a subscription preset reaches that preset (issue #187). An AI run asks `providerFor` instead, because
-   * the workspace may be paying with its own key (ADR-023).
+   * A provider for work nobody asks for in person, named by its purpose
+   * (issue #406, stage 3): memory capture and consolidation, overview pages,
+   * an automation's model call. Every request asks the model registry who
+   * serves the model (issue #187) and the connection resolver who pays, as
+   * `system` on the deployment's connection unless the caller names a
+   * principal and a policy (an automation in its owner's own workspace). An
+   * AI run asks `providerFor` instead.
    */
-  provider: AiProvider;
+  backgroundProvider: BackgroundProviderFactory;
+  /**
+   * A Decisions API client for background work of one purpose (screening a
+   * file, the search and memory shadows), its key resolved per call as
+   * `system`, or `null` without a deployment key.
+   */
+  backgroundDecisions: (purpose: BackgroundInferencePurpose) => DecisionProvider | null;
+  /**
+   * Whose OpenRouter key pays for a picture drawn for a person (issue #406,
+   * stage 3), or `null` when the picture belongs to a personal run and none
+   * of the person's own connections can draw it.
+   */
+  companionKeyFor: CompanionKeyResolver;
   /**
    * The provider one run should use, plus who is paying for it (issue #52).
    *
@@ -211,33 +233,15 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
     providerRoutingFor,
     ops,
   );
-  // A checked subscription endpoint (issue #187, ADR-083), paid for by the
-  // deployment's key for it. It falls back to the OpenRouter provider of the
-  // same workspace only when the deployment switched that on.
-  // Synthetic has no deployment key and never will (issue #405, ADR-129): an
-  // empty key fails closed, so a background job pointed at one of its models
-  // refuses instead of reaching for anybody's own subscription.
-  const presetKeys: Record<ProviderPresetId, string> = {
-    cline: env.CLINE_API_KEY ?? '',
-    synthetic: '',
-  };
+  // A subscription's opt-in fallback to OpenRouter (ADR-083), read per call.
+  // Synthetic has no deployment key and never will (issue #405, ADR-129): the
+  // resolver finds no deployment connection for it, so background work
+  // pointed at one of its models refuses instead of reaching for anybody's
+  // own subscription.
   const fallbackEnabled = async (): Promise<boolean> =>
     (await readSettings())['ai.subscriptionFallback'];
-  // The background jobs name a model by a setting, which may be a preset's;
-  // the registry row decides who serves it, as it does for a run.
-  const provider = routeByModel({
-    base: deploymentOpenRouter,
-    providerOf: async (slug) =>
-      (await prisma.aiModel.findUnique({ where: { slug }, select: { provider: true } }))
-        ?.provider ?? null,
-    presetKeys,
-    fallbackEnabled,
-    logger,
-    appUrl: env.APP_URL,
-    ops,
-  });
 
-  const { aiKeyFor, providerFor } = createRunProviders({
+  const { aiKeyFor, providerFor, companionKeyFor, backgroundProvider } = createRunProviders({
     prisma,
     env,
     logger,
@@ -247,7 +251,20 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
     fallbackEnabled,
   });
 
-  const { keywordSearch, search } = createSearch(env, logger, prisma, readSettings);
+  // The deployment's key for one background purpose, resolved per call as
+  // `system` (issue #406, stage 3): what the embeddings, the decisions and
+  // the hosted PDF reader are paid with.
+  const systemKeyFor = (purpose: BackgroundInferencePurpose) => async (): Promise<string> =>
+    (await aiKeyFor(null, { purpose, principal: { kind: 'system' } })).apiKey;
+  const configuredKey = (env.OPENROUTER_API_KEY ?? '').length > 0;
+
+  const { keywordSearch, search } = createSearch(
+    env,
+    logger,
+    prisma,
+    readSettings,
+    systemKeyFor('embedding'),
+  );
 
   /*
    * Push notifications (issue #30, ADR-048). The key pair is a credential and
@@ -271,7 +288,13 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
     prisma,
     queues: new QueueRegistry({ redisUrl: env.REDIS_URL, logger }),
     bus,
-    provider,
+    backgroundProvider,
+    backgroundDecisions: (purpose) =>
+      keyedDecisionProvider(env, logger, {
+        configured: configuredKey,
+        keyFor: systemKeyFor(purpose),
+      }),
+    companionKeyFor,
     providerFor,
     aiKeyFor,
     storage: createStorage(env, logger),
@@ -299,7 +322,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
       password: env.SMTP_PASSWORD,
       logger,
     }),
-    ...createMediaFactories(env, logger),
+    ...createMediaFactories(env, logger, systemKeyFor('extraction')),
     modelRegistry: (slug) => readModelRow(prisma, slug),
     publishProgress: createProgressPublisher(bus),
     credentialKey,
@@ -330,18 +353,22 @@ function createSearch(
   logger: Logger,
   prisma: PrismaClient,
   readSettings: (workspaceId?: string) => Promise<Settings>,
+  embeddingKey: () => Promise<string>,
 ): { keywordSearch: SearchAdapter; search: HybridSearchAdapter } {
   const keywordSearch = new PostgresSearchAdapter(prisma);
   const search = new HybridSearchAdapter({
     prisma,
     keyword: keywordSearch,
+    // The index and every query in one model space, paid by the deployment's
+    // connection and never a person's (issue #406, stage 3; ADR-020).
     embeddings: createEmbeddingClient(
-      createEmbeddingProvider({
+      createKeyedEmbeddingProvider({
         providerId: env.AI_PROVIDER,
         logger,
         appUrl: env.APP_URL,
-        apiKey: env.OPENROUTER_API_KEY ?? '',
         baseUrl: env.OPENROUTER_BASE_URL,
+        configured: (env.OPENROUTER_API_KEY ?? '').length > 0,
+        keyFor: embeddingKey,
       }),
     ),
     options: async () => semanticSearchOptions(await readSettings()),

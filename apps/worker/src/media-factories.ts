@@ -28,6 +28,12 @@ import { type Logger } from '@exocortex/logger';
 export function createMediaFactories(
   env: WorkerEnv,
   logger: Logger,
+  /**
+   * The deployment's key for the hosted PDF reader, resolved per call as
+   * `system` (issue #406, stage 3). Absent in tests, which read the
+   * environment as before.
+   */
+  extractionKey?: () => Promise<string>,
 ): {
   imageGeneratorFor: (modelSlug: string | null, apiKey?: string) => ImageGenerator | null;
   visionPreprocessorFor: (modelSlug: string | null, apiKey?: string) => VisionPreprocessor | null;
@@ -119,13 +125,32 @@ export function createMediaFactories(
   // (DB-configurable) is not yet wired here: doing so would mean rebuilding the
   // extractor per job the way `visionPreprocessorFor` does, which is a
   // reasonable follow-up but out of scope for tonight (see docs/ai-architecture.md).
-  const openRouterPdfExtractor = createPdfTextExtractor({
+  const configuredPdfExtractor = createPdfTextExtractor({
     apiKey: env.OPENROUTER_API_KEY ?? '',
     baseUrl: env.OPENROUTER_BASE_URL,
     model: env.OPENROUTER_DEFAULT_MODEL,
     appUrl: env.APP_URL,
     logger,
   });
+  // Present only where the deployment has a key and a model, as before; the
+  // key itself is the resolver's answer at the moment of the call, so a
+  // deployment connection switched off stops the paid reader too.
+  const openRouterPdfExtractor: DocumentTextExtractor | null =
+    configuredPdfExtractor === null || extractionKey === undefined
+      ? configuredPdfExtractor
+      : {
+          async extract(input) {
+            const extractor = createPdfTextExtractor({
+              apiKey: await extractionKey(),
+              baseUrl: env.OPENROUTER_BASE_URL,
+              model: env.OPENROUTER_DEFAULT_MODEL,
+              appUrl: env.APP_URL,
+              logger,
+            });
+            if (extractor === null) throw new Error('No key may pay for the hosted PDF reader');
+            return extractor.extract(input);
+          },
+        };
 
   // Local Docling instance. Null unless DOCLING_BASE_URL is set, which is what
   // keeps the ~7.7 GB container optional for a deployment that does not need OCR.

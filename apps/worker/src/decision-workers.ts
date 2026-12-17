@@ -28,6 +28,30 @@ export function decisionProviderFactory(
         });
 }
 
+/**
+ * A Decisions API client whose key is resolved on every call (issue #406,
+ * stage 3): background decisions (screening a file's text, the search and
+ * memory shadows) are paid by the deployment's connection, chosen by the
+ * resolver as `system`, and stop when that connection is switched off. `null`
+ * under the mock provider or without a deployment key, as before.
+ */
+export function keyedDecisionProvider(
+  env: WorkerEnv,
+  logger: Logger,
+  input: { configured: boolean; keyFor: () => Promise<string> },
+): DecisionProvider | null {
+  if (env.AI_PROVIDER !== 'openrouter' || !input.configured) return null;
+  const build = decisionProviderFactory(env, logger);
+  return {
+    id: 'openrouter',
+    async decide(request) {
+      const provider = build(await input.keyFor());
+      if (provider === null) throw new Error('No key may pay for this decision');
+      return provider.decide(request);
+    },
+  };
+}
+
 /** What the shutdown path needs from a started worker (`QueueWorker` in `queue-workers.ts`). */
 interface StartedWorker {
   worker: { close: () => Promise<void> };
@@ -48,7 +72,8 @@ export function decisionRecorder(runtime: WorkerRuntime, logger: Logger): Decisi
 
 /**
  * Searches judged in shadow mode (issue #108, ADR-127): one Decisions API
- * call per search on the deployment's key, one record, nothing sent back.
+ * call per search on the deployment's connection (resolved as `system`, issue
+ * #406), one record, nothing sent back.
  * Concurrency 2 and one attempt: nobody waits for it, and a retry would pay
  * twice for a measurement.
  */
@@ -63,7 +88,7 @@ export function startDecisionShadowWorker(
     logger,
     concurrency: 2,
     handler: createDecisionShadowProcessor({
-      decisions: decisionProviderFactory(env, logger)(env.OPENROUTER_API_KEY ?? ''),
+      decisions: runtime.backgroundDecisions('decision'),
       settings: runtime.readSettings,
       record: decisionRecorder(runtime, logger),
     }),

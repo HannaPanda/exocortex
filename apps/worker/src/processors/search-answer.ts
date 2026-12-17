@@ -1,7 +1,5 @@
-import { type AiProvider } from '@exocortex/ai';
 import {
   type AiUsage,
-  type InferencePurpose,
   type QUEUE_NAMES,
   SEARCH_ANSWER_TEXT_MAX,
   type SearchAnswer,
@@ -10,7 +8,7 @@ import {
 } from '@exocortex/contracts';
 import { type JobHandler } from '@exocortex/queue';
 
-import { type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
+import { chooseCompanion, type CompanionProviderFor } from '../companion';
 
 import { type ImageRunRecorder } from './image-run';
 
@@ -34,12 +32,11 @@ import { type ImageRunRecorder } from './image-run';
 
 export interface SearchAnswerDependencies {
   settings: (workspaceId?: string) => Promise<Settings>;
-  /** The same resolution an AI run uses, so the same key pays (ADR-090, ADR-091). */
-  providerFor: (
-    workspaceId: string,
-    providerId: string | undefined,
-    purpose: InferencePurpose,
-  ) => Promise<{ provider: AiProvider; key: ResolvedAiKey; openRouter?: AiProvider }>;
+  /**
+   * The same resolution an AI run uses, as the person who asked, so the
+   * connection their chat would use pays (ADR-090, ADR-091, ADR-129).
+   */
+  providerFor: CompanionProviderFor;
   recordRun: ImageRunRecorder;
 }
 
@@ -98,31 +95,31 @@ export function createSearchAnswerProcessor(
   dependencies: SearchAnswerDependencies,
 ): JobHandler<typeof QUEUE_NAMES.searchAnswer> {
   return async ({ payload, logger }): Promise<SearchAnswer> => {
-    let resolved: Awaited<ReturnType<SearchAnswerDependencies['providerFor']>>;
-    try {
-      resolved = await dependencies.providerFor(
-        payload.workspaceId,
-        payload.provider,
-        'search_answer',
-      );
-    } catch (error) {
-      if (error instanceof WorkspaceKeyUnreadableError) {
-        logger.warn('Search answer refused: the workspace key cannot be read', {
-          workspaceId: payload.workspaceId,
-          reason: error.reason,
-        });
-        return { outcome: 'failed', reason: 'key_unreadable' };
-      }
-      throw error;
-    }
-
     // A page symbol suggestion's choice (issue #351): the small model when
-    // one is configured, and a configured slug is an OpenRouter one.
+    // one is configured, and a configured slug is an OpenRouter one. Paid
+    // like the person's chat (issue #406, stage 3).
     const settings = await dependencies.settings(payload.workspaceId);
-    const smallModel = settings['ai.compactionModelSlug'];
-    const provider =
-      smallModel === null ? resolved.provider : (resolved.openRouter ?? resolved.provider);
-    const model = smallModel ?? payload.model;
+    const companion = await chooseCompanion({
+      providerFor: dependencies.providerFor,
+      workspaceId: payload.workspaceId,
+      purpose: 'search_answer',
+      userId: payload.userId,
+      provider: payload.provider,
+      model: payload.model,
+      smallModel: settings['ai.compactionModelSlug'],
+    });
+    if (!companion.ok) {
+      // The hits stand without the short answer above them.
+      logger.warn('Search answer left out: no connection may pay for it', {
+        workspaceId: payload.workspaceId,
+        reason: companion.reason,
+      });
+      return {
+        outcome: 'failed',
+        reason: companion.reason === 'key_unreadable' ? 'key_unreadable' : 'provider_failed',
+      };
+    }
+    const { provider, model } = companion;
     const text = searchAnswerPromptText(payload);
 
     const startedAt = new Date();
@@ -138,7 +135,7 @@ export function createSearchAnswerProcessor(
         provider: provider.id,
         model,
         usage,
-        usedOwnKey: resolved.key.usedOwnKey,
+        usedOwnKey: companion.usedOwnKey,
         status,
         errorCode,
         diagnosis: null,
@@ -182,7 +179,7 @@ export function createSearchAnswerProcessor(
     logger.info('Search answered', {
       workspaceId: payload.workspaceId,
       sources: payload.sources.length,
-      usedOwnKey: resolved.key.usedOwnKey,
+      usedOwnKey: companion.usedOwnKey,
     });
     return {
       outcome: 'answered',

@@ -17,7 +17,7 @@ import { createLogger } from '@exocortex/logger';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext, type QueueRegistry } from '@exocortex/queue';
 
-import { createAutomationProcessor } from './automation';
+import { type AutomationDependencies, createAutomationProcessor } from './automation';
 import { type WebhookRequestInput, type WebhookResult } from './automation/webhook-request';
 
 const logger = createLogger({ name: 'worker-test', level: 'silent' });
@@ -98,6 +98,8 @@ function harness(input: {
   markdown?: string;
   /** The page sits in an eval attempt's sandbox (issue #146). */
   inSandbox?: boolean;
+  /** The workspace's members; the owner alone unless named (issue #406). */
+  members?: string[];
 }) {
   const runs: Record<string, unknown>[] = [];
   const mails: { payload: Record<string, unknown>; options?: { jobId?: string } }[] = [];
@@ -188,6 +190,9 @@ function harness(input: {
     user: {
       findUnique: async () => (input.owner === undefined ? OWNER : input.owner),
     },
+    workspaceMember: {
+      findMany: async () => (input.members ?? ['user-1']).map((userId) => ({ userId })),
+    },
   } as unknown as PrismaClient;
   // The rule's failure bookkeeping is one transaction; the fake runs it inline.
   (prisma as unknown as { $transaction: unknown }).$transaction = async (
@@ -229,9 +234,13 @@ function harness(input: {
   } as unknown as ExocortexApiClient;
 
   const headersSeen: Record<string, string>[] = [];
+  const scopes: Parameters<AutomationDependencies['providerFor']>[0][] = [];
   const processor = createAutomationProcessor({
     prisma,
-    provider,
+    providerFor: (scope) => {
+      scopes.push(scope);
+      return provider;
+    },
     apiClientFor: (_userId, headers) => {
       headersSeen.push({ ...headers });
       return client;
@@ -251,7 +260,7 @@ function harness(input: {
     },
   });
 
-  return { processor, runs, requests, sent, rule, headersSeen, mails, outbox };
+  return { processor, runs, requests, sent, rule, headersSeen, mails, outbox, scopes };
 }
 
 function job(overrides: Partial<AutomationJob> = {}): JobContext<typeof QUEUE_NAMES.automation> {
@@ -462,6 +471,36 @@ describe('an AI rule', () => {
     expect(requests[1]?.path).toBe('/api/workspaces/workspace-1/import/markdown');
     expect(requests[1]?.body).toMatchObject({ parentId: 'page-1' });
     expect(outcome(runs)).toMatchObject({ detail: { output: 'CHILD_PAGE' } });
+  });
+
+  it("pays with the owner's own connection in the owner's personal workspace (issue #406)", async () => {
+    const { processor, scopes } = harness({
+      rule: webhookRule({ action: 'AI_RUN', webhookUrl: null, prompt: 'Prüfe.' }),
+      members: ['user-1'],
+    });
+    await processor(job());
+    expect(scopes).toEqual([
+      {
+        workspaceId: 'workspace-1',
+        principal: { kind: 'user', userId: 'user-1' },
+        policy: ['USER', 'WORKSPACE', 'SYSTEM'],
+      },
+    ]);
+  });
+
+  it('never names the owner in a workspace somebody else is a member of (issue #406)', async () => {
+    const { processor, scopes } = harness({
+      rule: webhookRule({ action: 'AI_RUN', webhookUrl: null, prompt: 'Prüfe.' }),
+      members: ['user-1', 'user-2'],
+    });
+    await processor(job());
+    expect(scopes).toEqual([
+      {
+        workspaceId: 'workspace-1',
+        principal: { kind: 'system' },
+        policy: ['WORKSPACE', 'SYSTEM'],
+      },
+    ]);
   });
 
   it('records a refusing model as a failed run rather than throwing', async () => {

@@ -100,7 +100,7 @@ function setup(input: {
   );
   const processor = createImageGenerationProcessor({
     imageGeneratorFor,
-    aiKeyFor: vi.fn(async () => {
+    companionKeyFor: vi.fn(async () => {
       const key = input.key ?? { apiKey: 'deployment-test-key', usedOwnKey: false };
       if (key instanceof WorkspaceKeyUnreadableError) throw key;
       return key;

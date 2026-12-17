@@ -2,6 +2,7 @@ import { type Prisma, type PrismaClient } from '@exocortex/database';
 
 import {
   accountRecord,
+  aiConnectionRecord,
   aiRunRecord,
   apiTokenRecord,
   calendarAccountRecord,
@@ -77,6 +78,8 @@ export async function collectAccountData(
     pushDevices,
     notificationPreferences,
     calendarAccounts,
+    aiConnections,
+    aiRoutes,
     uploads,
     pages,
   ] = await Promise.all([
@@ -140,6 +143,17 @@ export async function collectAccountData(
       orderBy: { createdAt: 'asc' },
       select: CALENDAR_ACCOUNT_SELECT,
     }),
+    // Only the person's own connections: a workspace's or the deployment's
+    // is not theirs to take along (issue #406).
+    prisma.aiProviderConnection.findMany({
+      where: { scope: 'USER', ownerUserId: userId },
+      orderBy: { createdAt: 'asc' },
+      select: AI_CONNECTION_SELECT,
+    }),
+    prisma.aiConnectionRoute.findMany({
+      where: { userId },
+      select: { purpose: true, connectionIds: true },
+    }),
     prisma.attachment.findMany({
       where: { createdById: userId, deletedAt: null },
       orderBy: { createdAt: 'asc' },
@@ -181,6 +195,12 @@ export async function collectAccountData(
       'push-devices': pushDevices.map(pushDeviceRecord),
       'notification-preferences': notificationPreferences.map(notificationPreferenceRecord),
       'calendar-accounts': calendarAccounts.map(calendarAccountRecord),
+      'ai-connections': aiConnections.map((row) =>
+        aiConnectionRecord(
+          row,
+          aiRoutes.find((route) => route.purpose === 'chat')?.connectionIds ?? [],
+        ),
+      ),
       uploads: uploads.map(uploadRecord),
     },
     pages: pages.map((row) => ({
@@ -355,6 +375,20 @@ const CALENDAR_ACCOUNT_SELECT = {
   lastSyncedAt: true,
   createdAt: true,
   updatedAt: true,
+} as const;
+
+/** Never the key, its ciphertext, its binding or the variable a deployment row names. */
+const AI_CONNECTION_SELECT = {
+  id: true,
+  provider: true,
+  label: true,
+  hint: true,
+  status: true,
+  purposes: true,
+  createdAt: true,
+  updatedAt: true,
+  lastUsedAt: true,
+  statusChangedAt: true,
 } as const;
 
 const UPLOAD_SELECT = {

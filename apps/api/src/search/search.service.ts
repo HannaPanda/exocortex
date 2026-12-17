@@ -1,7 +1,7 @@
 import { Inject, Injectable, Optional } from '@nestjs/common';
 
-import { createEmbeddingClient, createEmbeddingProvider } from '@exocortex/ai';
-import { WorkspaceAccessService } from '@exocortex/auth';
+import { createEmbeddingClient, createKeyedEmbeddingProvider } from '@exocortex/ai';
+import { resolveDeploymentSecret, WorkspaceAccessService } from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
 import {
   type DocumentPathEntry,
@@ -171,14 +171,31 @@ export const keywordSearchAdapterProvider = {
   useFactory: (prisma: PrismaClient): SearchAdapter => new PostgresSearchAdapter(prisma),
 };
 
-function embeddingClientFor(env: ApiEnv, logger: Logger): EmbeddingClient | null {
+/**
+ * The query's embeddings, in the index's model space and paid by the
+ * deployment's connection, chosen by the resolver as `system` on every call
+ * (issue #406, stage 3). A person's own key never embeds a query: index and
+ * query have to share one space (ADR-020), and a refusal answers from full
+ * text.
+ */
+function embeddingClientFor(
+  env: ApiEnv,
+  logger: Logger,
+  prisma: PrismaClient,
+): EmbeddingClient | null {
   return createEmbeddingClient(
-    createEmbeddingProvider({
+    createKeyedEmbeddingProvider({
       providerId: env.AI_PROVIDER,
       logger,
       appUrl: env.APP_URL,
-      apiKey: env.OPENROUTER_API_KEY ?? '',
       baseUrl: env.OPENROUTER_BASE_URL,
+      configured: (env.OPENROUTER_API_KEY ?? '').length > 0,
+      keyFor: () =>
+        resolveDeploymentSecret(prisma, {
+          purpose: 'embedding',
+          provider: 'openrouter',
+          environment: { OPENROUTER_API_KEY: env.OPENROUTER_API_KEY },
+        }),
     }),
   );
 }
@@ -195,7 +212,7 @@ export const searchAdapterProvider = {
     new HybridSearchAdapter({
       prisma,
       keyword: new PostgresSearchAdapter(prisma),
-      embeddings: embeddingClientFor(env, logger),
+      embeddings: embeddingClientFor(env, logger, prisma),
       options: async () => semanticSearchOptions(await settings.get()),
       logger,
     }),
@@ -212,7 +229,7 @@ export const passageSearchProvider = {
   ): PassageSearchPort =>
     new PostgresPassageSearch({
       prisma,
-      embeddings: embeddingClientFor(env, logger),
+      embeddings: embeddingClientFor(env, logger, prisma),
       options: async () => semanticSearchOptions(await settings.get()),
       logger,
     }),

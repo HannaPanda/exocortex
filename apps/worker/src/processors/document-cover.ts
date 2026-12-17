@@ -4,13 +4,16 @@ import {
   type AiUsage,
   type DocumentCoverErrorDetail,
   documentSummarySchema,
+  INFERENCE_POLICIES,
   type QUEUE_NAMES,
   type Settings,
+  sharedInferencePolicy,
 } from '@exocortex/contracts';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext, type RedisEventBus } from '@exocortex/queue';
 
-import { type AiKeyResolver, WorkspaceKeyUnreadableError } from '../ai-key';
+import { type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
+import { type CompanionKeyResolver } from '../run-provider';
 
 import { keyRefusalReason } from './ai-run/provider-refusal';
 import { type ImageRunRecord, type ImageRunRecorder } from './image-run';
@@ -22,8 +25,12 @@ export interface DocumentCoverDependencies {
    * with an `apiKey` it is paid for by that key instead of the deployment's.
    */
   imageGeneratorFor: (modelSlug: string | null, apiKey?: string) => ImageGenerator | null;
-  /** Whose key pays for a picture drawn for this workspace (ADR-023, ADR-090). */
-  aiKeyFor: AiKeyResolver;
+  /**
+   * Whose key pays for a picture drawn for this workspace (ADR-023, ADR-090):
+   * the person's own when they asked and have one, never an editor's for a
+   * cover nobody asked for (issue #406, stage 3).
+   */
+  companionKeyFor: CompanionKeyResolver;
   /** Writes the picture into the usage report. Never throws. */
   recordImageRun: ImageRunRecorder;
   /**
@@ -166,9 +173,21 @@ export function createDocumentCoverProcessor(dependencies: DocumentCoverDependen
     const enabled = settings['ai.enabled'] && settings['ai.imageGenerationEnabled'];
     const modelSlug = settings['ai.imageModelSlug'];
 
-    let key: Awaited<ReturnType<AiKeyResolver>>;
+    let key: ResolvedAiKey | null;
     try {
-      key = await dependencies.aiKeyFor(billingWorkspaceId, { purpose: 'image' });
+      // A person's cover is paid like their chat; an overview page's cover,
+      // which nobody asked for in person, by the workspace or the deployment
+      // and never by the last editor (issue #406, stage 3).
+      key = await dependencies.companionKeyFor(
+        billingWorkspaceId,
+        payload.requestedBy === 'overview'
+          ? {
+              purpose: 'image',
+              principal: { kind: 'system' },
+              policy: sharedInferencePolicy(INFERENCE_POLICIES.image),
+            }
+          : { purpose: 'image', principal: { kind: 'user', userId: payload.userId } },
+      );
     } catch (error: unknown) {
       // A workspace key that cannot be read ends the cover, and the
       // deployment's key does not step in (issue #260, ADR-091). Nothing was
@@ -192,11 +211,12 @@ export function createDocumentCoverProcessor(dependencies: DocumentCoverDependen
       return;
     }
 
-    // Only a key the workspace brought builds a generator of its own; without
-    // one this is the deployment's, cached per slug.
-    const generator = enabled
-      ? dependencies.imageGeneratorFor(modelSlug, key.usedOwnKey ? key.apiKey : undefined)
-      : null;
+    // Only a key the workspace or the person brought builds a generator of
+    // its own; without one this is the deployment's, cached per slug.
+    const generator =
+      enabled && key !== null
+        ? dependencies.imageGeneratorFor(modelSlug, key.usedOwnKey ? key.apiKey : undefined)
+        : null;
 
     if (generator === null || dependencies.apiClientFor === null) {
       logger.info('Cover generation unavailable', { documentId: payload.documentId });
@@ -206,7 +226,7 @@ export function createDocumentCoverProcessor(dependencies: DocumentCoverDependen
 
     // The workspace key is an OpenRouter key; the offline generator spends
     // nobody's money, so it never counts as the workspace's.
-    const usedOwnKey = key.usedOwnKey && generator.provider === 'openrouter';
+    const usedOwnKey = key !== null && key.usedOwnKey && generator.provider === 'openrouter';
     const apiClient = dependencies.apiClientFor(payload.userId);
     const startedAt = new Date();
     let usage: AiUsage | null = null;

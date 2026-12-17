@@ -457,6 +457,9 @@ async function offerCover(input: {
       // has lost access from installing anything.
       userId: page.updatedById,
       prompt,
+      // Nobody asked for this cover in person: the last editor acts for the
+      // upload, but never pays (issue #406, stage 3).
+      requestedBy: 'overview',
     },
     { attempts: 1 },
   );
