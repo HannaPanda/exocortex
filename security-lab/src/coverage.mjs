@@ -10,8 +10,10 @@
  * (`coverage.test.ts`) holds every path here to a file that exists.
  *
  * `stage` says when the lab itself covers the class: 1 is the HTTP suite, 3
- * the dynamic part: the browser cases of stage 3a are here, the controlled
- * DNS and the sandbox (stage 3b) still to come.
+ * the dynamic part: the browser cases of stage 3a, and since stage 3b the
+ * controlled name server (#178), the container broker (#180, a host check
+ * like the isolation's, `scripts/sandbox-check.mjs`) and the injection
+ * cases.
  */
 
 /**
@@ -111,6 +113,18 @@ export const COVERAGE = [
     ],
   },
   {
+    id: 'injection',
+    title: 'Foreign text makes the built-in AI change nothing (ADR-030, ADR-096, ADR-107)',
+    stage: 3,
+    lab: ['injection.spec.ts'],
+    elsewhere: [
+      'packages/contracts/src/ai-trust.test.ts',
+      'packages/contracts/src/ai-autonomy.test.ts',
+      'apps/worker/src/tool-runner.test.ts',
+      'apps/worker/src/external-tool-call.test.ts',
+    ],
+  },
+  {
     id: 'issue-177',
     title: '#177: an SVG is never active under the application origin',
     stage: 1,
@@ -136,7 +150,8 @@ export const COVERAGE = [
   },
   {
     id: 'issue-180',
-    title: '#180: the LaTeX container runs unprivileged, read-only and offline, and TeX stays inside',
+    title:
+      '#180: the LaTeX container runs unprivileged, read-only and offline, and TeX stays inside',
     stage: 3,
     lab: ['scripts/sandbox-check.mjs'],
     elsewhere: [
