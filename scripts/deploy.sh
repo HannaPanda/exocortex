@@ -203,7 +203,8 @@ changed_since_deploy() {
 # --- 2. Validate and build ---------------------------------------------------
 step "Step 2 — build.sh"
 info "Working tree, headroom, install, Prisma client, hard gates, build, soft checks"
-bash scripts/build.sh ${BUILD_ARGS[@]+"${BUILD_ARGS[@]}"} || fail "build.sh is red — nothing was touched" \
+# Never the security lab: it would run beside a rollout (ADR-133).
+EXOCORTEX_SECURITY_LAB=0 bash scripts/build.sh ${BUILD_ARGS[@]+"${BUILD_ARGS[@]}"} || fail "build.sh is red — nothing was touched" \
   "The output above says which step. No service has been restarted and no migration has run."
 ok "Commit validated and built."
 

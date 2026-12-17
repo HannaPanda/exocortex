@@ -210,6 +210,7 @@ not repeated here; what this file enforces is the order:
 | `packages/mail`                       | The SMTP transport and the typed mail templates. The only code here that opens a connection to a relay; it reaches no database and decides no recipient.                                                 |
 | `packages/ui`                         | Design tokens, shadcn components on Base UI, layout primitives, states.                                                                                                                                  |
 | `e2e`                                 | Playwright browser and API tests.                                                                                                                                                                        |
+| `security-lab`                        | The security lab (ADR-133): a closed copy of the application on an internal network with synthetic data, and the PR suite of negative tests against it. Depends on no workspace package.                 |
 | `integrations/hermes-memory-provider` | The Hermes memory provider: a small Python package that checkpoints a conversation into this deployment before Hermes compacts it away. Standard library only, and it fails closed.                      |
 | `tools/claude-code-plugin`            | The Claude Code plugin: the MCP server over HTTP, the SessionStart/SessionEnd hooks that make this deployment Claude Code's memory, and the setup skill. Plain Node, no dependencies, silent on failure. |
 
@@ -281,6 +282,10 @@ pnpm i18n:translate --all  # translate new or changed German messages into
 pnpm test:styleguide   # screenshot baselines, axe and keyboard checks on
                        # /design-system (needs the web build and Docker);
                        # test:styleguide:update rewrites the baselines
+pnpm security-lab:up   # the security lab: a closed copy with synthetic data
+pnpm security-lab:test # its PR suite and report (security-lab/reports/)
+pnpm security-lab:down # removes all of it; build.sh --security-lab runs the
+                       # three in a row, and the CI does (ADR-133)
 ```
 
 Typecheck through `pnpm typecheck`, never with a bare `tsc` inside a workspace:
@@ -1367,6 +1372,18 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   snapshot carries it as `deletion-register.tsv.gpg`, merged with the host's
   plain copy, and `pnpm account-deletions:reapply <file>` re-runs the ADR-131
   job for every account a restored dump brought back.
+- ADR-133: the security lab is a closed copy, and its PR suite runs in CI.
+  Containers, not host processes: the built artefacts mounted read-only and
+  in parts (never the root, so no `.env`), the four processes in the
+  gateway's network namespace, on an `internal` network whose bridge has no
+  host address (`inhibit_ipv4`), tmpfs only, synthetic `.env.lab` per `up`.
+  Isolation is proven every run, from inside (deployment and host addresses
+  unreachable, the lab's own database as control) and from the host
+  (configuration compared by digest, mounts, ports, limits). Limits add up to
+  `EXOCORTEX_LAB_MEMORY_MAX` (3G) at most. The suite is `build.sh
+--security-lab` / `EXOCORTEX_SECURITY_LAB=1`, last of the soft checks; the
+  CI sets it, `deploy.sh` never does. A new finding is not committed as a red
+  test before its fix is live.
   Full list: `docs/adr/`.
 
 ## How to extend the system

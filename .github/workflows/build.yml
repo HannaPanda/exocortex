@@ -63,9 +63,12 @@ jobs:
       # The runner serves nothing else, so the tests may use every core. Not a
       # rule of its own: `scripts/run-tests.mjs` is where the budget is split,
       # and on the deployment host it defaults to half the cores (issue #313).
+      # The security lab's PR suite is a switch of build.sh, not a step here
+      # (ADR-133): the runner serves nothing, so it can afford the lab's 3 GB.
       - name: scripts/build.sh --full-tests
         env:
           EXOCORTEX_TEST_CPUS: all
+          EXOCORTEX_SECURITY_LAB: '1'
         run: bash scripts/build.sh --full-tests
 
       # Not a check: it hands the styleguide gate's evidence to whoever has to

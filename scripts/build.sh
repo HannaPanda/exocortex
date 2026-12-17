@@ -12,6 +12,10 @@
 #   bash scripts/build.sh --full-tests    also the tests that need a database,
 #                                         on a throwaway stack of their own,
 #                                         and the styleguide gate (Docker)
+#   bash scripts/build.sh --security-lab  also the security lab's PR suite, on
+#                                         a lab of its own (Docker, issue #181,
+#                                         ADR-133); EXOCORTEX_SECURITY_LAB=1 is
+#                                         the same switch, and the one CI sets
 #
 # Two kinds of check, and the difference matters:
 #
@@ -40,16 +44,18 @@ cd "$ROOT_DIR"
 
 SKIP_CHECKS=0
 FULL_TESTS=0
+SECURITY_LAB="${EXOCORTEX_SECURITY_LAB:-0}"
 for arg in "$@"; do
   case "$arg" in
     --skip-checks) SKIP_CHECKS=1 ;;
     --full-tests)  FULL_TESTS=1 ;;
+    --security-lab) SECURITY_LAB=1 ;;
     -h|--help)
-      sed -n '2,28p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+      sed -n '2,32p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
       exit 0
       ;;
     *)
-      echo "Unknown argument: $arg (allowed: --skip-checks, --full-tests, --help)" >&2
+      echo "Unknown argument: $arg (allowed: --skip-checks, --full-tests, --security-lab, --help)" >&2
       exit 2
       ;;
   esac
@@ -278,6 +284,26 @@ else
     info "Styleguide: screenshots, accessibility, keyboard …"
     heavy "Styleguide" pnpm test:styleguide || heavy_failed $? "Styleguide gate failed" \
       "A red screenshot is a difference to review, not a verdict: open the diff in e2e/test-results. Meant? Rerun with 'pnpm test:styleguide:update' and commit the baseline on its own. Not meant? Fix the code. Never rewrite baselines just to get green."
+  fi
+
+  # The security lab's PR suite (issue #181, ADR-133): the application once
+  # more, from the artefacts step 5 just built, on an internal network with
+  # synthetic data, and the negative cases against it. Its own switch rather
+  # than part of --full-tests, because on this host it costs up to 3 GB on top
+  # of the live units; the CI, which serves nothing, sets it. Last, so it
+  # never runs beside another heavy step, and taken down whatever happens:
+  # `down` converges from any state.
+  if [ "$SECURITY_LAB" = 1 ]; then
+    info "Security lab: up, PR suite, down …"
+    # An interrupted run must not leave the lab behind either.
+    trap 'bash security-lab/scripts/lab.sh down >/dev/null 2>&1 || true' EXIT INT TERM
+    lab_status=0
+    EXOCORTEX_SECURITY_LAB_FROM_BUILD=1 pnpm security-lab:up || lab_status=$?
+    [ "$lab_status" -eq 0 ] && { pnpm security-lab:test || lab_status=$?; }
+    pnpm security-lab:down || lab_status=$?
+    trap - EXIT INT TERM
+    [ "$lab_status" -eq 0 ] || fail "The security lab is red" \
+      "security-lab/reports/summary.md names the case. A new finding is described in private first (docs/security.md, rule 17 in CLAUDE.md)."
   fi
 
   ok "Soft checks green."
