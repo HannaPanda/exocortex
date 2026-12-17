@@ -135,7 +135,8 @@ export class PlatformLifecycle implements OnApplicationShutdown {
           providerOf: async (slug) =>
             (await prisma.aiModel.findUnique({ where: { slug }, select: { provider: true } }))
               ?.provider ?? null,
-          presetKeys: { cline: env.CLINE_API_KEY ?? '' },
+          // Synthetic has no deployment key (issue #405): empty fails closed.
+          presetKeys: { cline: env.CLINE_API_KEY ?? '', synthetic: '' },
           fallbackEnabled: async () => (await settings.get())['ai.subscriptionFallback'],
           logger,
           appUrl: env.APP_URL,
