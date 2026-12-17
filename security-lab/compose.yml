@@ -116,10 +116,11 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_INITDB_ARGS: '--nosync'
     command: [postgres, -c, fsync=off, -c, synchronous_commit=off, -c, full_page_writes=off]
-    tmpfs: ['/var/lib/postgresql/data:size=288m', '/var/run/postgresql:size=4m']
+    tmpfs: ['/var/lib/postgresql/data:size=224m', '/var/run/postgresql:size=4m']
     networks: [lab]
-    mem_limit: 384m
-    memswap_limit: 384m
+    # Measured about 120 MiB through a full run, data included.
+    mem_limit: 288m
+    memswap_limit: 288m
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
       interval: 2s
@@ -142,8 +143,8 @@ services:
       - ${LAB_REDIS_PASSWORD}
     tmpfs: ['/data:size=32m']
     networks: [lab]
-    mem_limit: 64m
-    memswap_limit: 64m
+    mem_limit: 48m
+    memswap_limit: 48m
     healthcheck:
       test: ['CMD-SHELL', 'redis-cli -a "$$REDIS_PASSWORD" --no-auth-warning ping']
       interval: 2s
@@ -161,10 +162,10 @@ services:
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
-    tmpfs: ['/data:size=96m', '/tmp:size=16m', '/root/.minio:size=4m']
+    tmpfs: ['/data:size=64m', '/tmp:size=16m', '/root/.minio:size=4m']
     networks: [lab]
-    mem_limit: 192m
-    memswap_limit: 192m
+    mem_limit: 128m
+    memswap_limit: 128m
     healthcheck:
       test: ['CMD', 'mc', 'ready', 'local']
       interval: 2s
@@ -219,8 +220,8 @@ services:
       lab: {}
       ssrf:
         ipv4_address: 192.88.99.53
-    mem_limit: 64m
-    memswap_limit: 64m
+    mem_limit: 48m
+    memswap_limit: 48m
     healthcheck:
       test:
         - CMD
@@ -385,11 +386,12 @@ services:
     # In the application's own network namespace: the suite sees exactly what
     # the four processes see, and its isolation probes ask from where they sit.
     network_mode: service:gateway
-    # Chromium with two tabs of the editor took the earlier 512 MiB to its
-    # end; the application's limits gave up what it needed (measured use of
-    # each stays under two thirds of its limit).
-    mem_limit: 768m
-    memswap_limit: 768m
+    # Chromium with two tabs of the editor took 512 MiB to its end, and later
+    # 768 MiB too: the kernel ended a renderer at the limit and the session
+    # case reported a crashed page (stage 3b). Postgres, Redis, MinIO and the
+    # target gave up what it needed; each still uses under half its limit.
+    mem_limit: 1024m
+    memswap_limit: 1024m
 
   # --- Static checks (profile `static`, stage 2) ------------------------------
   # `pnpm security-lab:static` (lab.sh static) runs these one at a time with

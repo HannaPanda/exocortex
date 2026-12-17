@@ -245,6 +245,12 @@ steps inside memory limits (issue #325).
     image. The skipped Playwright case is gone: #180 is a host check, filed
     under its issue in the report like the isolation checks.
 
+    The runner's limit rose again, from 768 MiB to 1 GiB: the cgroup counted
+    two kills of a Chromium renderer at 768 MiB in the session case, which
+    reported them as a crashed page. Postgres, Redis, MinIO and the target
+    gave up what it needed and each still uses under half its limit; the
+    sum is the 3 GiB budget.
+
 19. **Prompt injection is shown with a gullible mock, not a model.** The
     lab's worker runs the mock provider, which in tests makes the call a
     `[[call:<tool> {json}]]` marker asks for, in the person's newest message

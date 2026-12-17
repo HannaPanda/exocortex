@@ -95,17 +95,17 @@ not as processes on the host. The decision is in ADR-133; the short version:
 
 | Service                       | Image                           | Limit   | What                                                  |
 | ----------------------------- | ------------------------------- | ------- | ----------------------------------------------------- |
-| `postgres`                    | `pgvector/pgvector:pg17`        | 384 MiB | the lab's database, tmpfs                             |
-| `redis`                       | `redis:8-alpine`                | 64 MiB  | queues and buses, tmpfs, password                     |
-| `minio`, `minio-init`         | `pgsty/silo` (as in production) | 192 MiB | object storage, tmpfs, one bucket                     |
-| `target`                      | Playwright image                | 64 MiB  | the controlled name server and target (#178)          |
+| `postgres`                    | `pgvector/pgvector:pg17`        | 288 MiB | the lab's database, tmpfs                             |
+| `redis`                       | `redis:8-alpine`                | 48 MiB  | queues and buses, tmpfs, password                     |
+| `minio`, `minio-init`         | `pgsty/silo` (as in production) | 128 MiB | object storage, tmpfs, one bucket                     |
+| `target`                      | Playwright image                | 48 MiB  | the controlled name server and target (#178)          |
 | `gateway`                     | `nginx:1.29-alpine`             | 32 MiB  | the one origin, owns the network namespace            |
 | `migrate`                     | Playwright image                | 512 MiB | `prisma migrate deploy`, the model registry           |
 | `api`                         | Playwright image                | 512 MiB | `apps/api/dist`                                       |
 | `collaboration`               | Playwright image                | 256 MiB | `apps/collaboration/dist`                             |
 | `worker`                      | Playwright image                | 384 MiB | `apps/worker/dist`, AI provider `mock`                |
 | `web`                         | Playwright image                | 320 MiB | `apps/web/.next-lab`, the lab's own build             |
-| `runner` (profile `tools`)    | Playwright image                | 768 MiB | the suite and its Chromium, per run, then removed     |
+| `runner` (profile `tools`)    | Playwright image                | 1 GiB   | the suite and its Chromium, per run, then removed     |
 | `zap` (profile `zap`)         | `zaproxy/zaproxy` (pinned)      | 768 MiB | ZAP, per run, never beside the runner                 |
 | `door` (profile `door`)       | `nginx:1.29-alpine`             | 32 MiB  | optional, `127.0.0.1:39080` → gateway                 |
 | `semgrep` (profile `static`)  | `semgrep/semgrep` (pinned)      | 2 GiB   | static checks, no network, one run at a time          |
@@ -114,7 +114,7 @@ not as processes on the host. The decision is in ADR-133; the short version:
 
 Every container is unprivileged where the image allows it (`cap_drop: ALL`,
 `no-new-privileges`, read-only root, tmpfs for scratch), has a memory limit
-and no swap, and no volume: the limits add up to under 3 GiB while running, the runner
+and no swap, and no volume: the limits add up to 3 GiB at most while running, the runner
 and ZAP counted once as the larger of the two, because lab.sh never starts
 them together (`scripts/compose-budget.mjs` refuses more,
 `src/compose-budget.test.ts` too). The model is the offline mock provider; mail goes to a port nobody
