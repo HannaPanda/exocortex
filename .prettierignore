@@ -51,3 +51,9 @@ evals/tool-routing/results
 # A Notion export as Notion writes it (issue #390): the importer is tested
 # against these exact bytes, so no formatter may tidy them.
 e2e/fixtures/notion-export
+
+# What the security lab writes on every run (gitignored in security-lab/):
+# the reports in their writers' own shape, and the lab's generated state.
+security-lab/reports
+security-lab/.lab
+security-lab/.env.lab
