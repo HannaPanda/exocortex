@@ -20,6 +20,7 @@ import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 
 /** 96 bits, the size GCM is specified for. */
 const IV_BYTES = 12;
+const AUTH_TAG_BYTES = 16;
 const KEY_BYTES = 32;
 
 /**
@@ -77,7 +78,7 @@ export function encryptCredential(input: {
   plaintext: string;
 }): EncryptedCredential {
   const iv = randomBytes(IV_BYTES);
-  const cipher = createCipheriv('aes-256-gcm', input.key, iv);
+  const cipher = createCipheriv('aes-256-gcm', input.key, iv, { authTagLength: AUTH_TAG_BYTES });
   cipher.setAAD(Buffer.from(input.purpose, 'utf8'));
   const ciphertext = Buffer.concat([cipher.update(input.plaintext, 'utf8'), cipher.final()]);
   return {
@@ -99,14 +100,20 @@ export function decryptCredential(input: {
       `Credential was encrypted with key version ${String(input.record.keyVersion)}, this deployment has ${String(CREDENTIAL_KEY_VERSION)}`,
     );
   }
+  // The tag length is fixed, not read from the record: without it GCM would
+  // accept a shortened tag, which authenticates far less than the 16 bytes
+  // `encryptCredential` writes.
   const decipher = createDecipheriv(
     'aes-256-gcm',
     input.key,
     Buffer.from(input.record.iv, 'base64'),
+    {
+      authTagLength: AUTH_TAG_BYTES,
+    },
   );
   decipher.setAAD(Buffer.from(input.purpose, 'utf8'));
-  decipher.setAuthTag(Buffer.from(input.record.authTag, 'base64'));
   try {
+    decipher.setAuthTag(Buffer.from(input.record.authTag, 'base64'));
     return Buffer.concat([
       decipher.update(Buffer.from(input.record.ciphertext, 'base64')),
       decipher.final(),

@@ -45,6 +45,17 @@ describe('credential cipher', () => {
     );
   });
 
+  it('refuses an authentication tag shorter than the one it wrote', () => {
+    const record = encryptCredential({ key, purpose, plaintext: 'sk-or-v1-secret' });
+    const shortened = {
+      ...record,
+      authTag: Buffer.from(record.authTag, 'base64').subarray(0, 4).toString('base64'),
+    };
+    expect(() => decryptCredential({ key, purpose, record: shortened })).toThrow(
+      CredentialCipherError,
+    );
+  });
+
   it('refuses another deployment key', () => {
     const record = encryptCredential({ key, purpose, plaintext: 'sk-or-v1-secret' });
     expect(() => decryptCredential({ key: randomBytes(32), purpose, record })).toThrow(

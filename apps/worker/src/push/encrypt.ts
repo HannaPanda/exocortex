@@ -174,7 +174,7 @@ export function decryptPushPayload(
     hkdfSync('sha256', inputKeyingMaterial, salt, 'Content-Encoding: nonce\0', 12),
   );
 
-  const decipher = createDecipheriv('aes-128-gcm', contentKey, nonce);
+  const decipher = createDecipheriv('aes-128-gcm', contentKey, nonce, { authTagLength: 16 });
   decipher.setAuthTag(ciphertext.subarray(ciphertext.length - 16));
   const plaintext = Buffer.concat([
     decipher.update(ciphertext.subarray(0, ciphertext.length - 16)),
