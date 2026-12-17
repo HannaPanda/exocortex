@@ -128,6 +128,11 @@ export class DatabaseViewsService {
     const context = await this.requireCollection(view.documentId, input.userId);
     assertPolicy(canManageDatabaseSchema(context.role, context.document));
 
+    const colorPropertyId = input.request.config?.colorPropertyId;
+    if (typeof colorPropertyId === 'string') {
+      await this.assertColorProperty(view.documentId, colorPropertyId);
+    }
+
     const existingConfig = databaseViewConfigSchema.parse(view.config);
     const nextConfig =
       input.request.config === undefined
@@ -209,6 +214,25 @@ export class DatabaseViewsService {
       documentId: view.documentId,
     });
     return { deleted: true };
+  }
+
+  /**
+   * A calendar's colour column (issue #408) has to be a choice column of the
+   * same database: its option colours are what fill the entries. Refused with
+   * the columns that would do, so an agent that named the wrong one can pick
+   * again in one step instead of storing a setting that silently does nothing.
+   */
+  private async assertColorProperty(collectionDocumentId: string, propertyId: string) {
+    const properties = await this.prisma.databaseProperty.findMany({
+      where: { documentId: collectionDocumentId, type: { in: ['SELECT', 'MULTI_SELECT'] } },
+      select: { id: true, name: true },
+      orderBy: [{ orderKey: 'asc' }, { id: 'asc' }],
+    });
+    if (properties.some((property) => property.id === propertyId)) return;
+    throw AppError.validation(
+      'colorPropertyId must name a SELECT or MULTI_SELECT column of this database',
+      { candidates: properties },
+    );
   }
 
   private async loadViewOrThrow(viewId: string): Promise<ViewRow> {

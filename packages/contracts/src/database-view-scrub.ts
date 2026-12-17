@@ -47,3 +47,20 @@ export function filtersMentionProperty(group: DatabaseFilterGroup, propertyId: s
       : entry.propertyId === propertyId,
   );
 }
+
+/**
+ * A view's stored config with its calendar colour column cleared (issue
+ * #408), or null when it does not name `propertyId`. Only that one key
+ * changes: the rest of the blob is handed back as stored, defaults not filled
+ * in, so clearing a colour never rewrites a setting nobody touched. A blob
+ * that is not an object is left alone, as the filters and sorts are.
+ */
+export function configWithoutColorProperty(
+  config: unknown,
+  propertyId: string,
+): Record<string, unknown> | null {
+  if (config === null || typeof config !== 'object' || Array.isArray(config)) return null;
+  const stored = config as Record<string, unknown>;
+  if (stored['colorPropertyId'] !== propertyId) return null;
+  return { ...stored, colorPropertyId: null };
+}

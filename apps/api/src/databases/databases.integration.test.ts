@@ -871,6 +871,40 @@ describe('database rows', () => {
     expect(result.rows.map((row) => row.document.title)).toEqual(['Bleibt']);
   });
 
+  it('colours a calendar by a choice column and forgets the column when it is deleted', async () => {
+    const { collectionId, status, priority } = await setupTaskDatabase();
+    const view = await views.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: { type: 'CALENDAR', name: 'Kalender' },
+      correlationId,
+    });
+
+    // Only a choice column of this database carries option colours.
+    await expect(
+      views.update({
+        viewId: view.id,
+        userId: ownerId,
+        request: { config: { colorPropertyId: priority.id } },
+        correlationId,
+      }),
+    ).rejects.toMatchObject({ details: { candidates: [{ id: status.id, name: 'Status' }] } });
+
+    const coloured = await views.update({
+      viewId: view.id,
+      userId: ownerId,
+      request: { config: { colorPropertyId: status.id, calendarMode: 'WEEK' } },
+      correlationId,
+    });
+    expect(coloured.config.colorPropertyId).toBe(status.id);
+
+    await properties.delete({ propertyId: status.id, userId: ownerId, correlationId });
+
+    const stored = (await views.list(collectionId, ownerId)).find((entry) => entry.id === view.id);
+    expect(stored?.config.colorPropertyId).toBeNull();
+    expect(stored?.config.calendarMode).toBe('WEEK');
+  });
+
   it('queries through a saved view', async () => {
     const { collectionId, urgent } = await setupTaskDatabase();
     await rows.create({

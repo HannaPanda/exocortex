@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  configWithoutColorProperty,
   filtersMentionProperty,
   filtersWithoutProperty,
   sortsWithoutProperty,
@@ -63,5 +64,23 @@ describe('filtersWithoutProperty', () => {
   it('says whether the tree names the column at all', () => {
     expect(filtersMentionProperty(tree, GONE)).toBe(true);
     expect(filtersMentionProperty(filtersWithoutProperty(tree, GONE), GONE)).toBe(false);
+  });
+});
+
+describe('configWithoutColorProperty', () => {
+  it('clears the colour column and keeps every other key as stored', () => {
+    expect(
+      configWithoutColorProperty(
+        { datePropertyId: KEPT, colorPropertyId: GONE, calendarMode: 'WEEK' },
+        GONE,
+      ),
+    ).toEqual({ datePropertyId: KEPT, colorPropertyId: null, calendarMode: 'WEEK' });
+  });
+
+  it('leaves a config alone that names another column, none, or is not an object', () => {
+    expect(configWithoutColorProperty({ colorPropertyId: KEPT }, GONE)).toBeNull();
+    expect(configWithoutColorProperty({ visibleProperties: [] }, GONE)).toBeNull();
+    expect(configWithoutColorProperty(null, GONE)).toBeNull();
+    expect(configWithoutColorProperty([GONE], GONE)).toBeNull();
   });
 });

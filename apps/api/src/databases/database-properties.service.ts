@@ -8,6 +8,7 @@ import {
 } from '@exocortex/auth';
 import {
   CONFIGURED_PROPERTY_TYPES,
+  configWithoutColorProperty,
   type CreateDatabasePropertyOptionRequest,
   type CreateDatabasePropertyRequest,
   databaseDatePropertyConfigSchema,
@@ -464,10 +465,10 @@ export class DatabasePropertiesService {
   }
 
   /**
-   * Takes a deleted column out of every view's sorts and filters, in the
-   * transaction that deletes it (issue #296). The query engine refuses a rule
-   * naming a property the database no longer has, so a rule left behind would
-   * stop the view from rendering at all. A stored blob that does not parse is
+   * Takes a deleted column out of every view's sorts, filters and calendar
+   * colour (#408), in the transaction that deletes it (issue #296). The query
+   * engine refuses a rule naming a property the database no longer has, so a
+   * rule left behind would stop the view from rendering at all. A stored blob that does not parse is
    * left alone: the read path refuses it on its own, and rewriting it here
    * would replace something nobody can see with a guess.
    */
@@ -478,25 +479,25 @@ export class DatabasePropertiesService {
   ): Promise<boolean> {
     const views = await tx.databaseView.findMany({
       where: { documentId: collectionDocumentId },
-      select: { id: true, filters: true, sorts: true },
+      select: { id: true, filters: true, sorts: true, config: true },
     });
     let changed = false;
     for (const view of views) {
       const sorts = databaseSortSchema.array().safeParse(view.sorts);
       const filters = databaseFilterGroupSchema.safeParse(view.filters);
       const data: Prisma.DatabaseViewUpdateInput = {};
-      if (sorts.success && sorts.data.some((sort) => sort.propertyId === propertyId)) {
+      if (sorts.success && sorts.data.some((sort) => sort.propertyId === propertyId))
         data.sorts = sortsWithoutProperty(sorts.data, propertyId) as Prisma.InputJsonValue;
-      }
-      if (filters.success && filtersMentionProperty(filters.data, propertyId)) {
-        // A hand-written recursive interface has no index signature, so it is
-        // not structurally Prisma's JSON type; the value was parsed just above.
+      // A hand-written recursive interface has no index signature, so it is
+      // not structurally Prisma's JSON type; the value was parsed just above.
+      if (filters.success && filtersMentionProperty(filters.data, propertyId))
         data.filters = filtersWithoutProperty(
           filters.data,
           propertyId,
         ) as unknown as Prisma.InputJsonValue;
-      }
-      if (data.sorts === undefined && data.filters === undefined) continue;
+      const config = configWithoutColorProperty(view.config, propertyId);
+      if (config !== null) data.config = config as Prisma.InputJsonObject;
+      if (Object.keys(data).length === 0) continue;
       await tx.databaseView.update({ where: { id: view.id }, data });
       changed = true;
     }
