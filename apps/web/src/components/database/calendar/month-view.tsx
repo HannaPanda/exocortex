@@ -3,10 +3,12 @@
 import { useLocale, useTimeZone, useTranslations } from 'next-intl';
 import * as React from 'react';
 
+import { cn } from '@exocortex/ui';
+
 import { toWallClock } from '@/lib/wall-clock';
 
 import { type CalendarEntry, dayKey } from './entries';
-import { CalendarEntryLink } from './entry-link';
+import { CalendarEntryLink, entryBoxClass } from './entry-link';
 import { addDays, calendarFormatter, MONTH_GRID_DAYS, monthGridStart, weekdayNames } from './range';
 
 /** How many entries a cell shows before it collapses the rest into one line. */
@@ -70,7 +72,10 @@ export function MonthView({ workspaceId, anchor, entriesByDay, onOpenDay }: Mont
                 key={entry.row.document.id}
                 workspaceId={workspaceId}
                 entry={entry}
-                className="truncate rounded-sm bg-accent px-1 py-0.5 text-micro hover:underline"
+                className={cn(
+                  'truncate rounded-sm px-1 py-0.5 text-micro hover:underline',
+                  entryBoxClass(entry.color),
+                )}
               />
             ))}
             {hidden > 0 ? (

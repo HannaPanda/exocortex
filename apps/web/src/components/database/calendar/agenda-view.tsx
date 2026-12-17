@@ -2,12 +2,12 @@
 
 import { useLocale, useTimeZone, useTranslations } from 'next-intl';
 
-import { EmptyState, type HourCycle, useHourCycle } from '@exocortex/ui';
+import { cn, EmptyState, type HourCycle, useHourCycle } from '@exocortex/ui';
 
 import { toWallClock } from '@/lib/wall-clock';
 
 import { type CalendarEntry, dayKey } from './entries';
-import { CalendarEntryLink } from './entry-link';
+import { CalendarEntryLink, entryStripeClass } from './entry-link';
 import { addDays, calendarFormatter } from './range';
 
 interface AgendaViewProps {
@@ -63,7 +63,7 @@ export function AgendaView({ workspaceId, from, to, entriesByDay }: AgendaViewPr
                   workspaceId={workspaceId}
                   entry={entry}
                   showTime={false}
-                  className="truncate text-sm hover:underline"
+                  className={cn('truncate text-sm hover:underline', entryStripeClass(entry.color))}
                 />
               </li>
             ))}

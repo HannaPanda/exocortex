@@ -3,12 +3,12 @@
 import { useLocale, useTimeZone, useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import { useHourCycle } from '@exocortex/ui';
+import { cn, useHourCycle } from '@exocortex/ui';
 
 import { toWallClock } from '@/lib/wall-clock';
 
 import { type CalendarEntry, dayKey } from './entries';
-import { CalendarEntryLink } from './entry-link';
+import { CalendarEntryLink, entryBoxClass } from './entry-link';
 import { layoutDay, MINUTES_PER_DAY } from './layout';
 import { calendarFormatter } from './range';
 
@@ -93,7 +93,10 @@ export function TimeGridView({ workspaceId, days, entriesByDay }: TimeGridViewPr
                     key={entry.row.document.id}
                     workspaceId={workspaceId}
                     entry={entry}
-                    className="truncate rounded-sm bg-accent px-1 py-0.5 text-micro hover:underline"
+                    className={cn(
+                      'truncate rounded-sm px-1 py-0.5 text-micro hover:underline',
+                      entryBoxClass(entry.color),
+                    )}
                   />
                 ))}
               </div>
@@ -164,7 +167,9 @@ function DayColumn({
         return (
           <div
             key={item.entry.row.document.id}
-            className="absolute px-px"
+            // The gap under each box is what keeps two blocks that meet
+            // (work until 14:08, a break from 14:08) from reading as one.
+            className="absolute px-px pb-0.5"
             style={{
               top: (item.startMinute / 60) * HOUR_HEIGHT,
               height,
@@ -175,7 +180,12 @@ function DayColumn({
             <CalendarEntryLink
               workspaceId={workspaceId}
               entry={item.entry}
-              className={`block h-full overflow-hidden rounded-sm bg-accent px-1 py-0.5 text-micro leading-tight hover:underline ${item.continuesBefore ? 'rounded-t-none' : ''} ${item.continuesAfter ? 'rounded-b-none' : ''}`}
+              className={cn(
+                'block h-full overflow-hidden rounded-sm px-1 py-0.5 text-micro leading-tight hover:underline',
+                entryBoxClass(item.entry.color),
+                item.continuesBefore && 'rounded-t-none',
+                item.continuesAfter && 'rounded-b-none',
+              )}
             />
           </div>
         );
