@@ -1339,6 +1339,20 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   only switch it off. The address guarantee is the API's two checks plus the
   container's guard proxy (every connection, dialled at the address judged)
   and the host firewall on `br-stealth`; the text stays web text (ADR-030).
+- ADR-131: an account is locked at once and deleted after a grace period.
+  The person asks at the browser with the password (never a token), an admin
+  with `POST /api/admin/users/:userId/deletion`; the request locks the
+  account in its transaction (`lockAccountCredentials`, the steps of
+  disabling plus a revocation) and writes an `account_deletion` row due in
+  seven days. Only an admin takes it back, never a sign-in, and re-enabling
+  an account with an open deletion is refused. The `account-deletion` job
+  claims the row with a lease and runs idempotent steps recorded on it
+  (objects before rows), so it resumes rather than repeats; the sole-owner
+  rule is asked again before anything is deleted (`BLOCKED`). Workspaces the
+  person was alone in go completely; shared content is reassigned to the
+  `deleted-account-placeholder` row, not cascaded; `ACCOUNT_DELETION_RULES`
+  is the one statement of the rules. The row has no foreign key and is the
+  receipt, without an address. `exo_user_delete` is MCP only.
   Full list: `docs/adr/`.
 
 ## How to extend the system

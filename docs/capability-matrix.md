@@ -20,13 +20,12 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-381 routes are reachable from at least one client; 228 from all three.
+386 routes are reachable from at least one client; 231 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
 | `DELETE /api/admin/ai-models/:x` | ✓ | · | · | — |
 | `DELETE /api/admin/invitations/:x` | · | ✓ | ✓ | `exo_invitation_revoke` |
-| `DELETE /api/admin/users/:x` | ✓ | ✓ | ✓ | `exo_user_delete` |
 | `DELETE /api/agent-profiles/:x` | ✓ | · | ✓ | `exo_agent_profile_delete` |
 | `DELETE /api/ai/conversations/:x` | ✓ | · | · | — |
 | `DELETE /api/ai/conversations/:x/permanent` | ✓ | · | · | — |
@@ -66,6 +65,7 @@ reorder routes shipped with no way to them in the browser.
 | `DELETE /api/workspaces/:x/invitations/:x` | · | ✓ | ✓ | `exo_invitation_revoke` |
 | `DELETE /api/workspaces/:x/mcp-servers/:x` | ✓ | · | · | — |
 | `DELETE /api/workspaces/:x/members/:x` | ✓ | · | · | — |
+| `GET /api/admin/account-deletions` | ✓ | ✓ | ✓ | `exo_account_deletion_list` |
 | `GET /api/admin/ai-models` | ✓ | · | · | — |
 | `GET /api/admin/ai-models/:x/endpoints` | ✓ | · | · | — |
 | `GET /api/admin/ai-models/catalog` | ✓ | · | · | — |
@@ -79,6 +79,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/admin/tool-routing` | · | ✓ | ✓ | `exo_tool_routing` |
 | `GET /api/admin/tool-usage` | ✓ | ✓ | ✓ | `exo_tool_usage` |
 | `GET /api/admin/users` | ✓ | ✓ | ✓ | `exo_user_list` |
+| `GET /api/admin/users/:x/deletion-preview` | ✓ | ✓ | ✓ | `exo_account_deletion_preview` |
 | `GET /api/agent-profiles/:x` | ✓ | ✓ | ✓ | `exo_agent_profile_get` |
 | `GET /api/agent-sessions` | ✓ | ✓ | ✓ | `exo_agent_session_list` |
 | `GET /api/agent-sessions/:x` | ✓ | ✓ | ✓ | `exo_agent_session_get` |
@@ -129,6 +130,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/features` | ✓ | ✓ | ✓ | `exo_features` |
 | `GET /api/large-uploads/:x` | ✓ | ✓ | ✓ | `exo_attachment_large_upload_get` |
 | `GET /api/mcp/clients/:x` | ✓ | · | · | — |
+| `GET /api/me/account-deletion/preview` | ✓ | ✓ | ✓ | `exo_account_deletion_preview` |
 | `GET /api/me/ai-connections` | ✓ | ✓ | ✓ | `exo_ai_connections` |
 | `GET /api/me/ai-privacy` | ✓ | ✓ | ✓ | `exo_ai_privacy` |
 | `GET /api/me/ai-usage` | ✓ | ✓ | ✓ | `exo_ai_usage_mine` |
@@ -254,11 +256,13 @@ reorder routes shipped with no way to them in the browser.
 | `PATCH /api/workspaces/:x/members/:x` | ✓ | · | · | — |
 | `PATCH /api/workspaces/:x/settings` | ✓ | · | · | — |
 | `PATCH /api/workspaces/order` | ✓ | ✓ | ✓ | `exo_workspace_reorder` |
+| `POST /api/admin/account-deletions/:x/cancel` | ✓ | ✓ | ✓ | `exo_account_deletion_cancel` |
 | `POST /api/admin/ai-models` | ✓ | · | · | — |
 | `POST /api/admin/ai-models/catalog` | ✓ | · | · | — |
 | `POST /api/admin/ai-models/sync` | ✓ | · | · | — |
 | `POST /api/admin/invitations` | · | ✓ | ✓ | `exo_invitation_create` |
 | `POST /api/admin/invitations/:x/resend` | · | ✓ | ✓ | `exo_invitation_resend` |
+| `POST /api/admin/users/:x/deletion` | ✓ | · | ✓ | `exo_user_delete` |
 | `POST /api/agent-profiles/:x/duplicate` | ✓ | · | ✓ | `exo_agent_profile_duplicate` |
 | `POST /api/agent-sessions/:x/revert` | ✓ | · | · | — |
 | `POST /api/ai-fills/:x/cancel` | ✓ | ✓ | ✓ | `exo_database_ai_fill_cancel` |
@@ -326,6 +330,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/invitations/accept` | ✓ | · | · | — |
 | `POST /api/invitations/preview` | ✓ | · | · | — |
 | `POST /api/large-uploads/:x/complete` | ✓ | · | ✓ | `exo_attachment_large_upload_complete` |
+| `POST /api/me/account-deletion` | ✓ | · | · | — |
 | `POST /api/me/ai-connections` | ✓ | · | ✓ | `exo_ai_connection_create` |
 | `POST /api/me/ai-connections/:x/test` | ✓ | · | ✓ | `exo_ai_connection_test` |
 | `POST /api/me/ai-connections/test` | ✓ | · | ✓ | `exo_ai_connection_test` |
@@ -408,7 +413,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-93 of them. Each is covered by a documented exemption; the reasons
+95 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -460,6 +465,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/admin/ai-models`
 - `POST /api/admin/ai-models/catalog`
 - `POST /api/admin/ai-models/sync`
+- `POST /api/admin/users/:x/deletion` (reachable from MCP)
 - `POST /api/agent-profiles/:x/duplicate` (reachable from MCP)
 - `POST /api/agent-sessions/:x/revert`
 - `POST /api/ai/conversations`
@@ -480,6 +486,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/invitations/accept`
 - `POST /api/invitations/preview`
 - `POST /api/large-uploads/:x/complete` (reachable from MCP)
+- `POST /api/me/account-deletion`
 - `POST /api/me/ai-connections` (reachable from MCP)
 - `POST /api/me/ai-connections/:x/test` (reachable from MCP)
 - `POST /api/me/ai-connections/test` (reachable from MCP)
@@ -550,10 +557,11 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_tool_search` — mcp: Finds tools the connection was not listed (issue #256). Only `/api/mcp/compact` is listed less than its surface, because ChatGPT refuses the whole catalogue; the full MCP endpoint and stdio list everything and have nothing to find, and the built-in loop opens a missing domain with `exo_toolbox`. It reaches no route and is built per connection, never put in the catalogue.
 - `exo_tool_write` — mcp: Runs a writing tool `exo_tool_search` found, through the connection's own dispatcher, and only what passes the criteria of `packages/mcp-tools/src/compact-executable.ts` (issue #265). Same reason as the search and `exo_tool_read`; split from it so a client can tell a read from a write by `readOnlyHint`. It reaches no route of its own; every call is the target tool's.
 - `exo_toolbox` — ai: Names the tool domains of the catalogue and opens one (issue #121). It exists because the built-in loop is offered a subset of the catalogue rather than all of it; an MCP client is handed everything at the handshake and has nothing to open, so on that surface the tool's only honest answer would be that it does not apply. It reaches no route and is not a capability: it is how the loop is told what it was not told about.
+- `exo_user_delete` — mcp: Asks for another account's deletion (issue #150, ADR-131). No run of the built-in AI deletes an account: the API refuses a run's service token on this route, and a model that read one injected sentence must not be one confirmation away from erasing a person's workspaces. An admin's own MCP client may; previewing, listing and taking a deletion back are on both surfaces.
 - `exo_workflow_delete` — mcp: Deleting takes a workflow's versions and finished runs with it (issue #160, ADR-075), which is the record of what was reviewed and what ran. The built-in AI may draft, revise and copy workflows (issue #165, ADR-080), but removing the record of them is a person's or an admin token's, and the API refuses it from a run's service token.
 - `exo_workflow_run_cancel` — mcp: Cancelling ends a run and everything in flight in it (issue #161, ADR-076). It belongs with starting: a person's or an admin token's, refused from a run's service token, so the built-in AI can neither start nor stop workflow runs.
 - `exo_workflow_run_start` — mcp: A workflow run starts agents and spends a budget by itself once it is under way (issue #161, ADR-076). Starting one by hand is a person's at the editor or an admin token's; the API refuses it from a run's service token, so the built-in AI cannot start more agent work than its own run. What it may do is draft a workflow (issue #165), which starts nothing until a person publishes and switches it on.
 
 ---
 
-Counted against 61 documented route exemptions.
+Counted against 62 documented route exemptions.

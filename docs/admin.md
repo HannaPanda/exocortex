@@ -53,16 +53,19 @@ Self-registration is off, so an invitation is the only way in besides the seed
 script. `docs/security.md` has the token design, the one-use guarantee and the
 rate limits; what matters here is the shape of the routes:
 
-| Route                                                             | Who                       | What                                                     |
-| ----------------------------------------------------------------- | ------------------------- | -------------------------------------------------------- |
-| `GET /api/admin/invitations`                                      | global admin              | every invitation, newest first                           |
-| `POST /api/admin/invitations`                                     | global admin              | invite; `workspaceId` optional, `role: "admin"` allowed  |
-| `POST /api/admin/invitations/:id/resend`                          | global admin              | new token, old link dies                                 |
-| `DELETE /api/admin/invitations/:id`                               | global admin              | withdraw                                                 |
-| `GET`/`POST`/`DELETE` `/api/workspaces/:workspaceId/invitations…` | workspace `OWNER`/`ADMIN` | the same, bounded to that workspace, never a global role |
-| `GET /api/admin/users`                                            | global admin              | searched, filtered, sorted and paged; see below          |
-| `PATCH /api/admin/users/:userId/status`                           | global admin              | `{"disabled":true}` switches the account off             |
-| `DELETE /api/admin/users/:userId`                                 | global admin              | only if the account authored nothing                     |
+| Route                                                             | Who                       | What                                                      |
+| ----------------------------------------------------------------- | ------------------------- | --------------------------------------------------------- |
+| `GET /api/admin/invitations`                                      | global admin              | every invitation, newest first                            |
+| `POST /api/admin/invitations`                                     | global admin              | invite; `workspaceId` optional, `role: "admin"` allowed   |
+| `POST /api/admin/invitations/:id/resend`                          | global admin              | new token, old link dies                                  |
+| `DELETE /api/admin/invitations/:id`                               | global admin              | withdraw                                                  |
+| `GET`/`POST`/`DELETE` `/api/workspaces/:workspaceId/invitations…` | workspace `OWNER`/`ADMIN` | the same, bounded to that workspace, never a global role  |
+| `GET /api/admin/users`                                            | global admin              | searched, filtered, sorted and paged; see below           |
+| `PATCH /api/admin/users/:userId/status`                           | global admin              | `{"disabled":true}` switches the account off              |
+| `POST /api/admin/users/:userId/deletion`                          | global admin              | lock now, delete after 7 days; `immediate` skips the wait |
+| `GET /api/admin/users/:userId/deletion-preview`                   | global admin              | what deleting the account would do                        |
+| `GET /api/admin/account-deletions`                                | global admin              | every deletion, newest first                              |
+| `POST /api/admin/account-deletions/:id/cancel`                    | global admin              | take a deletion back while nothing is deleted             |
 
 The account list takes `q` (name or email, case-insensitive), `role`,
 `status` (`active`, `disabled`), `activity` (`recent`: a session created in the
@@ -82,13 +85,58 @@ Three things about this that are easy to get wrong later:
   and is never stored — only its SHA-256 is. If the mail fails, `emailSent` is
   `false` and the dialog stays open with the link, because that is the only
   chance to hand it over.
-- **Disabling is not the same as deleting**, and the UI only offers deletion for
-  an account with no authored content. `Document.createdById` is a required
-  reference; the database would refuse the rest, and rewriting authorship to get
-  around that would falsify the history.
-- **Neither route works on your own account**, and neither can remove the last
-  global admin. Same two guards as `updateUserRole`, for the same reason: a
-  locked-out sole administrator cannot repair themselves.
+- **Disabling is not the same as deleting.** Disabling ("Deaktivieren",
+  `PATCH …/status`, `exo_user_set_disabled`) takes every credential away and
+  deletes nothing; switching the account back on undoes it. Deleting
+  ("Löschen", `POST …/deletion`, `exo_user_delete`) locks the account the same
+  way and then deletes it after the grace period; see the next section. An
+  account with an open deletion cannot be switched back on
+  (`account_deletion_pending`): the way back is taking the deletion back.
+- **Neither works on your own account**, and neither can remove the last
+  active global admin. Same guards as `updateUserRole`, for the same reason: a
+  locked-out sole administrator cannot repair themselves. Your own account you
+  delete in your settings, like everybody else.
+
+## Deleting an account
+
+Issue #150 stage 2, ADR-131. A person deletes their own account under
+Einstellungen → Meine Daten (`POST /api/me/account-deletion`, confirmed with
+the password or, without one, a sign-in younger than ten minutes; never with
+a token). An admin asks for somebody else's under `/admin/nutzer` →
+"Löschen", or with `exo_user_delete` from their own MCP client. Both show the
+same preview first (`exo_account_deletion_preview`).
+
+What happens:
+
+1. **At once:** the account is locked. `disabledAt` is set, sessions and
+   OAuth token rows are deleted, API tokens revoked, open connections closed
+   (ADR-029). An `account_deletion` row records the request.
+2. **For seven days** (`ACCOUNT_DELETION_GRACE_DAYS`) nothing is deleted. The
+   admin's table "Kontolöschungen" below the accounts lists the deletion and
+   offers "Zurücknehmen", which switches the account back on (or leaves it
+   off, if it was off before). Signing in does not take it back: the account
+   is locked, and only an admin decides.
+3. **Then** the `account-deletion` job deletes it (`docs/background-jobs.md`):
+   every workspace the person was the only member of, completely, files in
+   the storage first; in every other workspace their pages, comments, files,
+   saved searches and the shares they granted stay and show "Gelöschtes
+   Konto" as their author; their exports, chats, devices, calendar accounts,
+   own AI connections, tokens, preferences and the account itself go.
+4. **Afterwards** the row stays as a receipt with ids, dates and counts, no
+   name and no address.
+
+Refused, with the reason in the error code: the last active admin
+(`account_deletion_last_admin`); the only OWNER of a workspace that has other
+members (`account_deletion_sole_owner`, `details.workspaces` names them; make
+somebody else OWNER first). If that changes during the grace period, the job
+stops before deleting anything and the row waits as "Blockiert"; asking for
+the deletion again (`exo_user_delete` or the button) schedules it once more,
+as it does for a "Fehlgeschlagen" one. A failed run retries on its own up to
+five times, resuming at the step where it stopped.
+
+The rules for content are one constant, `ACCOUNT_DELETION_RULES` in
+`packages/contracts/src/account-deletion.ts`; what they mean for a person is
+in `docs/privacy-data-lifecycle.md`. Backups are not touched (stage 3 of #150).
 
 ## Settings
 

@@ -160,9 +160,9 @@ answer to "where did this account come from".
 
 ## Switching an account off
 
-`User.disabledAt` is how somebody stops having access without their history being
-rewritten. Pages point at their author through a required `createdById`, so
-deleting the account would take the pages with it.
+`User.disabledAt` is how somebody stops having access without anything they
+wrote being touched. It is reversible; deleting an account is a separate
+process (below) that starts with the same lock.
 
 Disabling is not a flag that has to be checked on every request. It takes effect
 by removing what the account can act with, in one transaction:
@@ -193,11 +193,33 @@ The sign-in form is unauthenticated, and an error that distinguishes "wrong
 password" from "account exists but is off" tells anybody who asks which addresses
 have accounts here.
 
-Deleting an account is offered only when it authored nothing — no pages, comments
-or uploads. Otherwise the API answers `user_has_content` and the UI offers only
-disabling. What deletion is for is the invitation that went to the wrong address.
-Neither route lets an administrator act on their own account, and neither lets the
-last global admin be removed.
+## Deleting an account
+
+Issue #150 stage 2, ADR-131. A deletion is asked for by the person at the
+browser or by an admin, and it locks the account in the same transaction with
+exactly the steps above (`lockAccountCredentials` in `packages/database`),
+plus an account-wide revocation. The data is deleted by a worker job after a
+seven-day grace period; until then only an admin can take it back. A sign-in
+cannot: it would be a second way into a locked account for whoever holds the
+password, which is the case the lock exists for.
+
+- **Confirmation.** The person's own request needs the password, checked by
+  Better Auth's `verifyPassword` against the request's own session (read from
+  the database, not the cookie cache), or, for an account without a password,
+  a session younger than ten minutes. A wrong password is refused without
+  locking anything.
+- **No credential deletes its own account.** The request is refused for every
+  bearer token (`account_deletion_browser_only`): an `exo_` token, an OAuth
+  connector, a run's service token. An admin's `exo_` token may ask for
+  _another_ account's deletion; a run's service token may not ask for any.
+- **What the receipt keeps.** `account_deletion` has no foreign key to `user`
+  and keeps ids, dates, step names and counts, never an address. The job
+  removes the person's address from the audit log's invitation entries and
+  deletes the invitation and verification rows for it.
+- **What stays.** Content in workspaces shared with others is reassigned to a
+  placeholder account (`deleted-account-placeholder`) that has no login
+  method and is disabled from its creation, so it can never sign in.
+  Backups keep the account until they age out (stage 3 of #150).
 
 ## Withdrawing access from an open connection
 

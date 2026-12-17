@@ -246,6 +246,13 @@ architecture decision behind it, so the details are one search away.
   chats, AI usage, calendar accounts, a list of uploads and one's own pages
   as Markdown, never another person's data; it can be downloaded for a week.
   What each table holds and how long is in `docs/privacy-data-lifecycle.md`
+- deleting an account (issue #150, ADR-131): a person under "Meine Daten",
+  confirmed with the password, or an admin under `/admin/nutzer`. The account
+  is locked at once and deleted by a background job after seven days, during
+  which only an admin can take it back. Workspaces the person was alone in go
+  completely; in shared ones their pages, comments and files stay under
+  "Gelöschtes Konto". The job resumes where it stopped and leaves a receipt
+  without an address. Disabling stays the separate, reversible switch
 - a command palette: `Strg + K` searches pages and saved searches, opens
   every place by name, from the chats to a single settings group, with
   generous search words ("modell", "connector", "sprache"), and runs what
@@ -700,9 +707,8 @@ Deliberately absent, while the architecture leaves room for each:
   bearer token or a named header (ADR-086, issue #196)
 - Jev acting on a search or a memory capture. Both are measured in shadow
   mode only, until real records say whether it is worth it (ADR-127)
-- deleting one's own account with its content, and a retention policy with
-  legal periods: stage 2 and 3 of issue #150. Today an admin can disable an
-  account, or delete one that authored nothing
+- a retention policy with legal periods, and re-applying deletions after a
+  backup is restored: stage 3 of issue #150
 - horizontal scaling beyond one host. The Redis event bus is the boundary that
   makes it possible, and nothing has been run against a second instance
 
