@@ -116,9 +116,8 @@ const SYNTHETIC: ProviderPreset = {
   },
   baseUrl: 'https://api.synthetic.new/openai/v1',
   openRouterEquivalents: {
-    // OpenRouter lists no dated 1214 build; its undated slug points at the
-    // newest one. Unmeasured, issue #405: which build answers there.
-    'synthetic/deepseek-v4.1-flash-1214': 'deepseek/deepseek-v4.1-flash',
+    // OpenRouter lists the dated 1214 build (checked 2026-12-17).
+    'synthetic/deepseek-v4.1-flash-1214': 'deepseek/deepseek-v4.1-flash-1214',
     'synthetic/deepseek-v4.1-flash-1017': 'deepseek/deepseek-v4.1-flash-1017',
   },
 };
