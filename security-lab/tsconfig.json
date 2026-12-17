@@ -1,0 +1,23 @@
+{
+  // The lab's TypeScript: the suite, its helpers, the configs. ES modules,
+  // resolved like a bundler would (Playwright and Vitest both do), so the
+  // plain-JavaScript constants shared with the host scripts import as they
+  // are. Those `.mjs` files are inferred, not checked: they are small and
+  // carry JSDoc types.
+  "extends": "../tsconfig.node.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowJs": true,
+    "checkJs": false,
+    "types": ["node"]
+  },
+  "include": [
+    "suite/**/*.ts",
+    "src/**/*.ts",
+    "src/**/*.mjs",
+    "playwright.config.ts",
+    "vitest.config.mts"
+  ]
+}

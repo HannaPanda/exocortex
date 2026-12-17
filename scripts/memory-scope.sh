@@ -16,6 +16,11 @@
 #               oxlint, ESLint, the gate tests and the test suites. The largest
 #               measured: oxlint 3.0 GB, a cold `next build` 2.8 GB, the gate
 #               tests 2.7 GB.
+#   lab         EXOCORTEX_LAB_MEMORY_MAX, default 3G
+#               the security lab (issue #181, security-lab/scripts/lab.sh):
+#               its host-side Node steps run in this scope, and its
+#               containers' own limits -- which the daemon applies, not this
+#               scope -- must add up to no more than this before it starts.
 #
 # Why at all: on 2026-11-27 one `useTranslations` with a namespace the German
 # catalogue lacked took tsc past 5 GB, and the host -- 16 GB, shared with the
@@ -46,6 +51,7 @@ budget_variable() {
   case "$1" in
     typecheck) echo EXOCORTEX_TYPECHECK_MEMORY_MAX ;;
     build) echo EXOCORTEX_BUILD_MEMORY_MAX ;;
+    lab) echo EXOCORTEX_LAB_MEMORY_MAX ;;
     *) return 1 ;;
   esac
 }
@@ -54,6 +60,7 @@ budget_default() {
   case "$1" in
     typecheck) echo 4G ;;
     build) echo 5G ;;
+    lab) echo 3G ;;
   esac
 }
 
@@ -93,6 +100,10 @@ if [ "${1:-}" = --inside ]; then
     {
       printf '%b✗%b %b%s stopped at its memory limit of %s (%s)%b\n' "$RED" "$NC" "$BOLD" "$label" "$limit" "$variable" "$NC"
       printf '  The kernel ended the largest process inside this step'"'"'s own scope. Nothing outside it was touched, the live units included.\n'
+      if [ "$variable" = EXOCORTEX_LAB_MEMORY_MAX ]; then
+        printf '  %b→%b A host-side step of the security lab is small by design; one that needs this much is a bug in it.\n' "$YELLOW" "$NC"
+        exit 137
+      fi
       printf '  %b→%b Most common cause: a namespace or key the German catalogue lacks. tsc then checks every t() against the\n' "$YELLOW" "$NC"
       printf '    whole catalogue and grows past any limit. `node scripts/check-i18n-keys.mjs` names the literal ones with file and\n'
       printf '    line; a key built at run time (t(`errors.${code}`) with code: string) it cannot see. A stale dist of\n'
@@ -127,12 +138,12 @@ fi
 
 # --- outside: choose the limit and enter the scope ---------------------------
 if [ $# -lt 4 ] || [ "$3" != -- ]; then
-  echo "Usage: bash scripts/memory-scope.sh <typecheck|build> <label> -- <command> [args...]" >&2
+  echo "Usage: bash scripts/memory-scope.sh <typecheck|build|lab> <label> -- <command> [args...]" >&2
   exit 2
 fi
 budget="$1"; label="$2"; shift 3
 variable=$(budget_variable "$budget") || {
-  echo "Unknown budget: $budget (allowed: typecheck, build)" >&2
+  echo "Unknown budget: $budget (allowed: typecheck, build, lab)" >&2
   exit 2
 }
 limit=$(budget_limit "$budget") || exit 2

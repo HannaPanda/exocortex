@@ -1,0 +1,350 @@
+# The security lab (issue #181, ADR-133): eXocortex once more, with nothing
+# of the deployment in it.
+#
+# Not run by hand. `pnpm security-lab:up` (security-lab/scripts/lab.sh)
+# generates `.env.lab`, starts this project, migrates and seeds it, and
+# `pnpm security-lab:down` removes every container, network and file again.
+#
+# What this file is built to guarantee, and where each guarantee lives:
+#
+#   * no way out. Every service sits on `lab`, an `internal: true` network:
+#     no route to the internet, none to the host's ports, none to another
+#     compose project. The application processes do not even have a network of
+#     their own; they share the gateway's (`network_mode: service:gateway`), so
+#     API, web, collaboration and worker talk to each other on 127.0.0.1 exactly
+#     as the four units do on the deployment host.
+#   * nothing of production. No volume at all: every data directory is tmpfs.
+#     No container, network or volume of the `exocortex` project is named here.
+#     No host port is published (the optional `door` below is the one
+#     exception, and it binds 127.0.0.1 only).
+#   * not the deployment's configuration. The repository is mounted read-only
+#     and only in parts (`x-repo`): the root `.env` is not among them, so the
+#     file is not even present inside a container. Configuration comes from
+#     the generated, synthetic `.env.lab` and from nothing else.
+#   * a bounded footprint. Every service has a memory limit and no swap; the
+#     limits add up to under 3 GiB (`security-lab/src/compose-budget.test.ts`
+#     holds that sum), because the host is shared with the live units.
+#
+# Images: the application runs in the pinned Playwright image (Ubuntu noble,
+# the host's glibc, Node 24), the same image the suite runs in and the
+# styleguide gate already uses, so the native modules built on the host load
+# unchanged and nothing new has to be pulled for the code.
+name: exocortex-lab
+
+x-repo: &repo
+  # Read-only, and only what a process needs. Deliberately not the repository
+  # root: that is where `.env` lives.
+  - { type: bind, source: ../package.json, target: /repo/package.json, read_only: true }
+  - {
+      type: bind,
+      source: ../pnpm-workspace.yaml,
+      target: /repo/pnpm-workspace.yaml,
+      read_only: true,
+    }
+  - { type: bind, source: ../tsconfig.base.json, target: /repo/tsconfig.base.json, read_only: true }
+  - { type: bind, source: ../tsconfig.node.json, target: /repo/tsconfig.node.json, read_only: true }
+  - { type: bind, source: ../node_modules, target: /repo/node_modules, read_only: true }
+  - { type: bind, source: ../apps, target: /repo/apps, read_only: true }
+  - { type: bind, source: ../packages, target: /repo/packages, read_only: true }
+
+x-hardened: &hardened
+  restart: 'no'
+  read_only: true
+  security_opt: ['no-new-privileges:true']
+
+x-app: &app
+  <<: *hardened
+  image: ${LAB_NODE_IMAGE:-mcr.microsoft.com/playwright:v1.63.0-noble}
+  # The image's own unprivileged user, which is not the host account that
+  # owns the checkout: even a writable mount would not be writable for it.
+  user: '1001:1001'
+  cap_drop: [ALL]
+  env_file: [.env.lab]
+  environment:
+    HOME: /tmp
+  tmpfs: ['/tmp:size=64m']
+  volumes: *repo
+  network_mode: service:gateway
+  depends_on:
+    gateway: { condition: service_started }
+    migrate: { condition: service_completed_successfully }
+    minio-init: { condition: service_completed_successfully }
+
+networks:
+  lab:
+    internal: true
+    driver_opts:
+      # No address for the bridge on the host. An internal network still
+      # gives the host one (the gateway address) by default, and through it
+      # every service the host listens on with a wildcard address -- its
+      # reverse proxy included, and with that the deployment. Without the
+      # address there is nothing on the host to talk to.
+      com.docker.network.bridge.inhibit_ipv4: 'true'
+  # Only with `--profile door` (SECURITY_LAB_DOOR=1). A network with a route
+  # out, which is why nothing but the door is ever attached to it.
+  door:
+    internal: false
+
+services:
+  # --- Infrastructure -------------------------------------------------------
+  postgres:
+    <<: *hardened
+    image: pgvector/pgvector:pg17
+    container_name: exocortex-lab-postgres
+    # The entrypoint switches to the postgres user and needs its tmpfs paths.
+    read_only: false
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_INITDB_ARGS: '--nosync'
+    command: [postgres, -c, fsync=off, -c, synchronous_commit=off, -c, full_page_writes=off]
+    tmpfs: ['/var/lib/postgresql/data:size=384m', '/var/run/postgresql:size=4m']
+    networks: [lab]
+    mem_limit: 448m
+    memswap_limit: 448m
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 5s
+      retries: 40
+
+  redis:
+    <<: *hardened
+    image: redis:8-alpine
+    container_name: exocortex-lab-redis
+    command:
+      - redis-server
+      - --save
+      - ''
+      - --appendonly
+      - 'no'
+      - --maxmemory-policy
+      - noeviction
+      - --requirepass
+      - ${LAB_REDIS_PASSWORD}
+    tmpfs: ['/data:size=32m']
+    networks: [lab]
+    mem_limit: 64m
+    memswap_limit: 64m
+    healthcheck:
+      test: ['CMD-SHELL', 'redis-cli -a "$$REDIS_PASSWORD" --no-auth-warning ping']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    environment:
+      REDIS_PASSWORD: ${LAB_REDIS_PASSWORD}
+
+  minio:
+    <<: *hardened
+    # SILO, the maintained MinIO fork, as in docker-compose.yml.
+    image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    container_name: exocortex-lab-minio
+    command: [server, /data]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    tmpfs: ['/data:size=96m', '/tmp:size=16m', '/root/.minio:size=4m']
+    networks: [lab]
+    mem_limit: 192m
+    memswap_limit: 192m
+    healthcheck:
+      test: ['CMD', 'mc', 'ready', 'local']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  minio-init:
+    <<: *hardened
+    image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    container_name: exocortex-lab-minio-init
+    depends_on:
+      minio: { condition: service_healthy }
+    # Over the VOLUME the image declares, so no anonymous volume is created.
+    tmpfs: ['/tmp:size=8m', '/root/.mc:size=4m', '/data:size=1m']
+    networks: [lab]
+    mem_limit: 64m
+    memswap_limit: 64m
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      S3_BUCKET: ${S3_BUCKET}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - >-
+        mc alias set lab http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" >/dev/null &&
+        mc mb --ignore-existing "lab/$$S3_BUCKET" >/dev/null &&
+        mc anonymous set none "lab/$$S3_BUCKET" >/dev/null &&
+        echo 'lab bucket ready'
+
+  # --- The one origin -------------------------------------------------------
+  # nginx with the deployment's routing (/api, /realtime, /collab, the rest to
+  # the web), on port 8080 and in plain HTTP. It also owns the network
+  # namespace the four application processes share.
+  gateway:
+    <<: *hardened
+    image: nginx:1.29-alpine
+    container_name: exocortex-lab-gateway
+    # Straight to nginx: the image's entrypoint scripts rewrite files under
+    # /etc/nginx, which is read-only here and needs no rewriting.
+    entrypoint: [nginx, -g, 'daemon off;']
+    user: '101:101'
+    cap_drop: [ALL]
+    volumes:
+      - { type: bind, source: ./gateway/nginx.conf, target: /etc/nginx/nginx.conf, read_only: true }
+    tmpfs: ['/tmp:size=16m']
+    networks:
+      lab:
+        # The name the optional door forwards to. Inside the namespace the
+        # gateway is simply localhost:8080 (LAB_ORIGIN).
+        aliases: [lab.exocortex.test]
+    mem_limit: 32m
+    memswap_limit: 32m
+
+  # --- One-shot preparation -------------------------------------------------
+  migrate:
+    <<: *hardened
+    image: ${LAB_NODE_IMAGE:-mcr.microsoft.com/playwright:v1.63.0-noble}
+    container_name: exocortex-lab-migrate
+    user: '1001:1001'
+    cap_drop: [ALL]
+    env_file: [.env.lab]
+    environment:
+      HOME: /tmp
+    tmpfs: ['/tmp:size=128m']
+    volumes: *repo
+    networks: [lab]
+    working_dir: /repo/packages/database
+    # `migrate deploy`, never `migrate dev` (see scripts/test-integration.sh),
+    # then the model registry: reference data, not anybody's content.
+    command:
+      - sh
+      - -c
+      - node_modules/.bin/prisma migrate deploy && node_modules/.bin/tsx prisma/seed-ai-models.ts
+    depends_on:
+      postgres: { condition: service_healthy }
+    mem_limit: 512m
+    memswap_limit: 512m
+
+  # --- The application ------------------------------------------------------
+  api:
+    <<: *app
+    container_name: exocortex-lab-api
+    working_dir: /repo/apps/api
+    command: [node, --max-old-space-size=448, dist/main.js]
+    depends_on:
+      gateway: { condition: service_started }
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+      minio-init: { condition: service_completed_successfully }
+    mem_limit: 576m
+    memswap_limit: 576m
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3211/health/ready').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+      interval: 3s
+      timeout: 5s
+      retries: 60
+
+  collaboration:
+    <<: *app
+    container_name: exocortex-lab-collaboration
+    working_dir: /repo/apps/collaboration
+    command: [node, --max-old-space-size=192, dist/main.js]
+    mem_limit: 256m
+    memswap_limit: 256m
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3212/health/ready').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+      interval: 3s
+      timeout: 5s
+      retries: 60
+
+  worker:
+    <<: *app
+    container_name: exocortex-lab-worker
+    working_dir: /repo/apps/worker
+    command: [node, --max-old-space-size=384, dist/main.js]
+    mem_limit: 448m
+    memswap_limit: 448m
+
+  web:
+    <<: *app
+    container_name: exocortex-lab-web
+    working_dir: /repo/apps/web
+    # The build `scripts/build.sh` left in `.next`, served read-only. Its
+    # browser bundle carries the public URLs of the build that made it, so
+    # this web answers server-rendered pages; a browser suite against the lab
+    # needs a build of its own (stage 3 of issue #181).
+    command:
+      [node, --max-old-space-size=320, node_modules/next/dist/bin/next, start, --port, '3210']
+    environment:
+      HOME: /tmp
+      EXOCORTEX_WEB_DIST_DIR: .next
+    mem_limit: 384m
+    memswap_limit: 384m
+
+  # --- The suite --------------------------------------------------------------
+  # `docker compose run --rm runner …`, started by lab.sh for the tests and
+  # removed again. The report is the one thing it writes, into ./reports on
+  # the host.
+  runner:
+    <<: *hardened
+    image: ${LAB_NODE_IMAGE:-mcr.microsoft.com/playwright:v1.63.0-noble}
+    profiles: [tools]
+    # The host account that runs lab.sh, so the report it writes into
+    # ./reports belongs to whoever reads it. Everything else it is given is
+    # mounted read-only.
+    user: ${LAB_RUNNER_USER:-1001:1001}
+    cap_drop: [ALL]
+    environment:
+      HOME: /tmp
+      LAB_PROBE_TARGETS: ${LAB_PROBE_TARGETS:-}
+      LAB_REPORT_DIR: /out
+      LAB_PASSWORD_ADMIN: ${LAB_PASSWORD_ADMIN}
+      LAB_PASSWORD_OWNER_A: ${LAB_PASSWORD_OWNER_A}
+      LAB_PASSWORD_MEMBER_A: ${LAB_PASSWORD_MEMBER_A}
+      LAB_PASSWORD_LEAVER_A: ${LAB_PASSWORD_LEAVER_A}
+      LAB_PASSWORD_VICTIM_A: ${LAB_PASSWORD_VICTIM_A}
+      LAB_PASSWORD_GUEST: ${LAB_PASSWORD_GUEST}
+      LAB_PASSWORD_OWNER_B: ${LAB_PASSWORD_OWNER_B}
+    tmpfs: ['/tmp:size=128m']
+    volumes:
+      - { type: bind, source: ../package.json, target: /repo/package.json, read_only: true }
+      - { type: bind, source: ../node_modules, target: /repo/node_modules, read_only: true }
+      - { type: bind, source: ., target: /repo/security-lab, read_only: true }
+      - { type: bind, source: ./reports, target: /out }
+    working_dir: /repo/security-lab
+    # In the application's own network namespace: the suite sees exactly what
+    # the four processes see, and its isolation probes ask from where they sit.
+    network_mode: service:gateway
+    mem_limit: 512m
+    memswap_limit: 512m
+
+  # --- Optional: a door for a person ---------------------------------------
+  # `SECURITY_LAB_DOOR=1 pnpm security-lab:up` publishes the gateway on
+  # 127.0.0.1:39080 for a look in a browser. Off by default, and never on in
+  # CI: it is the one container with a leg in a network that has a route out,
+  # so it forwards one port and does nothing else.
+  door:
+    <<: *hardened
+    image: nginx:1.29-alpine
+    container_name: exocortex-lab-door
+    profiles: [door]
+    entrypoint: [nginx, -g, 'daemon off;']
+    user: '101:101'
+    cap_drop: [ALL]
+    volumes:
+      - { type: bind, source: ./gateway/door.conf, target: /etc/nginx/nginx.conf, read_only: true }
+    tmpfs: ['/tmp:size=8m']
+    networks: [lab, door]
+    ports: ['127.0.0.1:39080:8080']
+    mem_limit: 32m
+    memswap_limit: 32m

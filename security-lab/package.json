@@ -1,0 +1,21 @@
+{
+  "name": "@exocortex/security-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The isolated security lab and its regression suite (issue #181)",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"run pnpm security-lab:test for the suite against the lab\"",
+    "test:unit": "vitest run --passWithNoTests",
+    "typecheck": "node ../scripts/tsc-in-budget.mjs -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@hocuspocus/provider": "4.7.0",
+    "@playwright/test": "1.63.0",
+    "@types/node": "24.10.4",
+    "socket.io-client": "4.8.4",
+    "typescript": "7.0.2",
+    "vitest": "5.0.5",
+    "yjs": "13.6.32"
+  }
+}

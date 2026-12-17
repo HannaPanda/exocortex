@@ -145,6 +145,9 @@ export const ALLOWED_INTERNAL_DEPENDENCIES = {
     '@exocortex/i18n',
   ],
   '@exocortex/e2e': [],
+  // The security lab tests the deployment from the outside, like e2e, and for
+  // the same reason imports none of the code it tests (issue #181).
+  '@exocortex/security-lab': [],
 };
 
 /** Packages the browser bundle must never import. */
