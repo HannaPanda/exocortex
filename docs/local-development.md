@@ -215,6 +215,9 @@ pnpm test             # both halves
 pnpm test:e2e         # Playwright against a running deployment
 pnpm test:styleguide  # screenshots, axe and keyboard checks on /design-system
                       # (needs the web build and Docker; see below)
+pnpm security-lab:up && pnpm security-lab:test && pnpm security-lab:down
+                      # the security lab's PR suite (needs the build and
+                      # Docker; see below)
 ```
 
 ### The styleguide gate
@@ -243,6 +246,24 @@ reason, scoped to the elements it covers; the rule keeps running everywhere
 else. The same helper scans the real screens in `e2e/tests/accessibility.spec.ts`
 (issue #151), which runs with the rest of `pnpm test:e2e` against a deployment;
 one file alone is `cd e2e && npx playwright test tests/accessibility.spec.ts`.
+
+### The security lab
+
+`security-lab/` (issue #181, ADR-133) is where negative security tests run:
+cross-tenant access, token scopes, withdrawn rights, open sockets after a
+withdrawal, the regressions of #177 to #180. They run against a closed copy
+of the application, never against a deployment, and that is the line between
+this suite and `e2e/tests/security.spec.ts`, which asks the same kind of
+question of a running deployment. A service-level test of the same property
+stays an integration test; `security-lab/src/coverage.mjs` names both halves.
+
+`pnpm security-lab:up` builds the lab out of the existing build artefacts
+(Docker, about a minute, up to 3 GB), `pnpm security-lab:test` runs the suite
+and writes `security-lab/reports/summary.md`, `pnpm security-lab:down` removes
+everything again. On this host never beside `build.sh` or `deploy.sh`; `up`
+refuses while one runs. `bash scripts/build.sh --security-lab` runs all three
+after the build, and the CI does so on every push. Services, the synthetic
+accounts and how to add a case: `security-lab/README.md`.
 
 ### The Firefox WebSocket harness
 

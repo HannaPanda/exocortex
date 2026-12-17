@@ -963,6 +963,55 @@ file is public, so it names the package, the advisory id and the severity, which
 the advisory database publishes anyway; whether and how the advisory is
 reachable in this deployment is decided and written down privately, as below.
 
+## The security lab
+
+Issue #181, ADR-133. A closed copy of the application with synthetic data,
+for negative tests that must not run against the deployment, and the PR suite
+of those tests. `security-lab/README.md` has the commands, the services and
+the synthetic cast; this section is what it guarantees and what it checks.
+
+**What it guarantees.** The application runs in containers from the build's
+artefacts, mounted read-only and in parts, never the repository root, so the
+deployment's `.env` does not exist inside the lab. Configuration is a
+synthetic `.env.lab`, generated on every `up` and deleted on `down`. Every
+container sits on an internal network whose bridge has no address on the
+host, so neither the deployment nor any service of the host nor the internet
+can be reached, whatever a configuration says. No volume, no published port
+(an optional door binds 127.0.0.1 only), every container limited in memory,
+3 GB together at most.
+
+**What it proves on every run.** From inside the application's network
+namespace: the deployment's containers by address and every address of the
+host on the deployment's ports are unreachable, a public name does not
+resolve, a public address does not answer, and the lab's own database does
+(the control). From the host: no value of `.env.lab`, and none of any lab
+container's environment, occurs in the production `.env` (compared by
+SHA-256 digest, only counts are reported, nothing of the production file is
+printed), no container mounts a volume, a socket, the repository root or a
+`.env`, none sees a `.env` inside, none is attached to anything but the lab
+network, and the limits hold.
+
+**What the PR suite checks**, as classes (rule 17 below): cross-tenant access
+and IDOR on pages, files, database rows, comments, chats and runs (ADR-108),
+personal AI connections (ADR-129) and data exports (ADR-128); token scopes,
+the propose mode and page confinement on the REST API and over MCP
+(ADR-018, ADR-044, ADR-070, ADR-120); withdrawn shares, public links, tokens,
+memberships and sessions; open Socket.IO and Hocuspocus connections after a
+withdrawal (ADR-029); the regressions for #177 and #179. #178 and #180 need a
+DNS server the suite controls and the container broker in the lab, and are
+skipped with that reason until stage 3; `security-lab/src/coverage.mjs`
+names the tests that cover them meanwhile, and the report prints both.
+
+**Where it runs.** `bash scripts/build.sh --security-lab` or
+`EXOCORTEX_SECURITY_LAB=1`, as the last soft check; the CI sets it on every
+push, `deploy.sh` never. Locally: `pnpm security-lab:up`, `:test`, `:down`.
+The reports are `security-lab/reports/` (JUnit, JSON, Markdown).
+
+**When a case finds something.** A case that finds a hole is not committed
+until the fix is live: the repository and its CI logs are public, and a red
+test names the problem as plainly as an issue would. The finding goes the
+private way described under "Writing about a vulnerability in public".
+
 ## Reporting
 
 `SECURITY.md` in the repository root is the reporting path: GitHub's private

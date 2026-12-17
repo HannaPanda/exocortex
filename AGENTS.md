@@ -158,6 +158,12 @@ infrastructure is named accordingly, and a workspace that gains tests gains the
 two scripts as well — without them `turbo run test:unit` walks past it and the
 tests run nowhere.
 
+A negative security test that needs the whole running system (a cross-tenant
+read, a token scope, a socket after a withdrawal) goes into the security lab,
+`security-lab/suite/`, never against the deployment: `pnpm security-lab:up`,
+`:test`, `:down`, and `build.sh --security-lab` in CI (ADR-133). One that finds
+a hole is not committed before the fix is live (rule 14 above).
+
 Frontend logic has two homes, and putting a case in the wrong one is how a suite
 becomes slow or a bug becomes invisible: pure state and transformation logic goes
 into `apps/web`'s own Vitest suite (it runs in `node`, so it never sees a DOM),
