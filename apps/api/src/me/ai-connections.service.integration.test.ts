@@ -10,7 +10,7 @@ import { createLogger } from '@exocortex/logger';
 
 import { AppError } from '../common/app-error';
 
-import { type AiProviderKeyCheck, AiConnectionsService } from './ai-connections.service';
+import { AiConnectionsService, type AiProviderKeyCheck } from './ai-connections.service';
 
 /**
  * A person's own AI provider connections against the real database (issue
