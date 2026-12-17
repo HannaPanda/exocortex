@@ -127,9 +127,12 @@ const started = Date.now();
 let status;
 try {
   // memory-scope.sh needs the caller's session to open a scope; the build
-  // itself gets only `buildEnv`, through `env -i`. Through pnpm, not node
-  // directly: pnpm puts its hoisted store on NODE_PATH, where the PostCSS step
-  // resolves `@import 'tailwindcss'` (see e2e/firefox-harness/build-web.sh).
+  // itself gets only `buildEnv`, through `env -i`. pnpm's shim for next
+  // rather than `pnpm exec`: pnpm checks its install against the environment
+  // it finds, and in an emptied one on a CI runner it wants to reinstall. The
+  // shim is what `pnpm exec` would run anyway, and it is what puts pnpm's
+  // hoisted store on NODE_PATH, where the PostCSS step resolves
+  // `@import 'tailwindcss'` (see e2e/firefox-harness/build-web.sh).
   const result = spawnSync(
     'bash',
     [
@@ -140,9 +143,7 @@ try {
       'env',
       '-i',
       ...Object.entries(buildEnv).map(([name, value]) => `${name}=${value}`),
-      'pnpm',
-      'exec',
-      'next',
+      'node_modules/.bin/next',
       'build',
     ],
     { cwd: webDir, stdio: 'inherit' },
