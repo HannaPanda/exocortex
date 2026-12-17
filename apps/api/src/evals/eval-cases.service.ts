@@ -4,7 +4,6 @@ import { assertPolicy, canManageWorkItems, WorkspaceAccessService } from '@exoco
 import {
   aiMessageSchema,
   assertionsProblem,
-  evalPatternProblem,
   type CreateEvalCaseRequest,
   createEvalCaseRequestSchema,
   type DeleteEvalResponse,
@@ -14,6 +13,7 @@ import {
   type EvalCaseListResponse,
   type EvalCaseResponse,
   type EvalFixture,
+  evalPatternProblem,
   type EvalSuiteFile,
   fixtureProblem,
   type ImportEvalSuiteRequest,
