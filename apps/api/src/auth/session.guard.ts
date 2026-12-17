@@ -122,8 +122,12 @@ interface VerifiedBearer {
  */
 @Injectable()
 export class SessionGuard implements CanActivate {
-  /** The deployment's own origins, the ones a cookie-authenticated write may come from. */
-  private readonly trustedOrigins: ReadonlySet<string>;
+  /**
+   * The deployment's own origins, the ones a cookie-authenticated write may
+   * come from. Read on the first cookie request, not in the constructor: the
+   * guard is built for every context, a WebSocket message's included.
+   */
+  private ownOrigins: ReadonlySet<string> | null = null;
 
   constructor(
     private readonly authService: AuthService,
@@ -131,9 +135,7 @@ export class SessionGuard implements CanActivate {
     @Inject(PRISMA) private readonly prisma: PrismaClient,
     @Inject(API_ENV) private readonly env: ApiEnv,
     @Inject(LOGGER) private readonly logger: Logger,
-  ) {
-    this.trustedOrigins = trustedOrigins([env.APP_URL, env.BETTER_AUTH_URL, env.PUBLIC_API_URL]);
-  }
+  ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_ROUTE, [
@@ -153,7 +155,12 @@ export class SessionGuard implements CanActivate {
       }
       // A cookie rides along with whatever a page provokes; a write it
       // authenticates has to come from one of our own pages (request-origin.ts).
-      const refused = refusedCrossOriginWrite(request.method, headers, this.trustedOrigins);
+      this.ownOrigins ??= trustedOrigins([
+        this.env.APP_URL,
+        this.env.BETTER_AUTH_URL,
+        this.env.PUBLIC_API_URL,
+      ]);
+      const refused = refusedCrossOriginWrite(request.method, headers, this.ownOrigins);
       if (refused !== null) {
         this.logger.warn('Cookie-authenticated write from another origin refused', {
           method: request.method,
