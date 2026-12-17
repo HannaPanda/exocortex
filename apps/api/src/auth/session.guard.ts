@@ -42,6 +42,7 @@ import {
   pageScopesOf,
 } from './api-token-credential';
 import { AuthService } from './auth.service';
+import { refusedCrossOriginWrite, trustedOrigins } from './request-origin';
 
 export const IS_PUBLIC_ROUTE = 'exocortex:isPublicRoute';
 
@@ -121,13 +122,18 @@ interface VerifiedBearer {
  */
 @Injectable()
 export class SessionGuard implements CanActivate {
+  /** The deployment's own origins, the ones a cookie-authenticated write may come from. */
+  private readonly trustedOrigins: ReadonlySet<string>;
+
   constructor(
     private readonly authService: AuthService,
     private readonly reflector: Reflector,
     @Inject(PRISMA) private readonly prisma: PrismaClient,
     @Inject(API_ENV) private readonly env: ApiEnv,
     @Inject(LOGGER) private readonly logger: Logger,
-  ) {}
+  ) {
+    this.trustedOrigins = trustedOrigins([env.APP_URL, env.BETTER_AUTH_URL, env.PUBLIC_API_URL]);
+  }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_ROUTE, [
@@ -144,6 +150,16 @@ export class SessionGuard implements CanActivate {
     if (cookieSession !== null) {
       if (cookieSession.expiresAt.getTime() <= Date.now()) {
         throw new AppError('session_expired', 'The session has expired');
+      }
+      // A cookie rides along with whatever a page provokes; a write it
+      // authenticates has to come from one of our own pages (request-origin.ts).
+      const refused = refusedCrossOriginWrite(request.method, headers, this.trustedOrigins);
+      if (refused !== null) {
+        this.logger.warn('Cookie-authenticated write from another origin refused', {
+          method: request.method,
+          signal: refused,
+        });
+        throw AppError.forbidden('A write with a session cookie must come from this deployment');
       }
       request.exocortexSession = cookieSession;
       request.exocortexCredential = 'session';

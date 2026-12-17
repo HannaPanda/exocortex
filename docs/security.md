@@ -632,11 +632,21 @@ set `/api/mcp` trusts.
 The architecture is cookie-based, so CSRF protection matters:
 
 - Better Auth validates the `Origin` header against `baseURL` and `trustedOrigins`
-  for every state-changing request.
-- All cookies are `sameSite=lax`, so cross-site POSTs carry no session.
+  for every state-changing request to its own routes (`/api/auth/*`).
+- Every other route makes the same check for a write that a session cookie
+  authenticates (`SessionGuard`, `apps/api/src/auth/request-origin.ts`): a
+  `POST`, `PUT`, `PATCH` or `DELETE` whose `Origin` is not one of `APP_URL`,
+  `BETTER_AUTH_URL` and `PUBLIC_API_URL`, or that comes without one but with
+  `Sec-Fetch-Site: cross-site` or `same-site`, is refused with 403 before the
+  handler runs. A request with neither header is no browser's and carries no
+  ambient risk. Bearer credentials are not asked: nothing ambient carries them.
+- All cookies are `sameSite=lax`, so cross-site POSTs carry no session. That
+  alone would leave another origin of the same site; the check above covers it.
 - The browser only ever calls its own origin; CORS allows exactly `APP_URL` and
   `PUBLIC_API_URL` with credentials.
 - The API rejects unknown origins rather than reflecting them.
+- The security lab holds all of it from the outside: `security-lab/suite/csrf.spec.ts`
+  over HTTP and `csrf.browser.spec.ts` from foreign pages in a real Chromium.
 
 ## Collaboration tickets
 
