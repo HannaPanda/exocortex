@@ -3,8 +3,8 @@ import { Inject, Injectable, Optional } from '@nestjs/common';
 import { createEmbeddingClient, createKeyedEmbeddingProvider } from '@exocortex/ai';
 import {
   resolveDeploymentSecret,
-  workspaceAllowsProvider,
   WorkspaceAccessService,
+  workspaceAllowsProvider,
 } from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
 import {

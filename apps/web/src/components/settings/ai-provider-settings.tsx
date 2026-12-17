@@ -44,8 +44,8 @@ import {
 import { useFormatter } from '@/lib/formatter';
 
 import {
-  dataProcessingOf,
   DataProcessingInfo,
+  dataProcessingOf,
   errorText,
   PrivacySection,
   providerName,
