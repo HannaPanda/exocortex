@@ -107,14 +107,16 @@ async function file(input: { documentId?: string; conversationId?: string; delet
   return { id: row.id, key };
 }
 
-/** How many of the seeded rows of each kind still exist. */
+/**
+ * Which of the seeded rows still exist. Expired verification values are not
+ * asked about: Better Auth itself deletes every expired one whenever it looks
+ * a value up, and the API's tests do that beside this file at any moment.
+ */
 async function surviving() {
   const has = async (count: Promise<number>) => (await count) > 0;
   return {
     oldSession: await has(prisma.session.count({ where: { id: old.session } })),
     youngSession: await has(prisma.session.count({ where: { id: young.session } })),
-    oldVerification: await has(prisma.verification.count({ where: { id: old.verification } })),
-    youngVerification: await has(prisma.verification.count({ where: { id: young.verification } })),
     oldToken: await has(prisma.apiToken.count({ where: { id: old.token } })),
     youngToken: await has(prisma.apiToken.count({ where: { id: young.token } })),
     liveToken: await has(prisma.apiToken.count({ where: { id: young.liveToken } })),
@@ -376,8 +378,6 @@ describe('apply-retention (issue #150 stage 3)', () => {
     expect(await surviving()).toEqual({
       oldSession: false,
       youngSession: true,
-      oldVerification: false,
-      youngVerification: true,
       oldToken: false,
       youngToken: true,
       liveToken: true,
