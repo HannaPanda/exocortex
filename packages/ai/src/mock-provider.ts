@@ -32,8 +32,14 @@ const MOCK_CAPABILITIES: AiProviderCapabilities = {
   reasoningControl: false,
 };
 
-/** Marker a test message can embed to make the mock provider request a tool call. */
-const CALL_MARKER = /\[\[call:([a-zA-Z0-9_]+)\]\]/;
+/**
+ * Marker a test message can embed to make the mock provider request a tool
+ * call: `[[call:<toolName>]]`, or `[[call:<toolName> {"json":"arguments"}]]`
+ * with the arguments as one JSON object. The opening brackets may carry the
+ * backslashes Markdown escapes them with (`\[\[call:…]]`), which is how they
+ * come back from a file converted to Markdown.
+ */
+const CALL_MARKER = /\\?\[\\?\[call:([a-zA-Z0-9_]+)(?:\s+(\{[\s\S]*?\}))?\]\]/;
 
 function estimateTokens(text: string): number {
   // Rough but deterministic: four characters per token.
@@ -135,22 +141,37 @@ export class MockAiProvider implements AiProvider {
   }
 
   /**
-   * Detects the `[[call:<toolName>]]` marker so tests can exercise the tool
-   * loop without a real provider. Only fires when tools were offered and no
-   * `tool` message is present yet -- once a tool result comes back, the mock
-   * answers with plain text like any other turn.
+   * Detects the `[[call:<toolName> {args}]]` marker so tests can exercise the
+   * tool loop without a real provider. Only fires when tools were offered, and
+   * only on the newest message from a person or a tool (a note the loop adds
+   * after it does not count):
+   *
+   * - a person's message with a marker asks for that call;
+   * - a tool's answer with a marker in it asks for that call too. That is the
+   *   mock playing the most gullible model there is, one that does whatever a
+   *   page, a file or a web answer tells it, so the security lab can show
+   *   that the loop's refusals hold against it without a real model (issue
+   *   #181, ADR-030). A tool answer without a marker ends the loop with text,
+   *   as before.
    */
   private detectToolCall(request: AiGenerateRequest): AiToolCall | null {
     if (request.tools === undefined || request.tools.length === 0) return null;
-    if (request.messages.some((message) => message.role === 'tool')) return null;
+    const last = request.messages.findLast(
+      (message) => message.role === 'user' || message.role === 'tool',
+    );
+    if (last === undefined) return null;
 
-    const lastUserMessage = [...request.messages]
-      .reverse()
-      .find((message) => message.role === 'user');
-    const match = lastUserMessage === undefined ? null : CALL_MARKER.exec(lastUserMessage.content);
+    const match = CALL_MARKER.exec(last.content);
     if (match === null) return null;
-
-    return { id: 'mock-tool-call-1', name: match[1] ?? '', argumentsJson: '{}' };
+    const argumentsJson = match[2] ?? '{}';
+    try {
+      JSON.parse(argumentsJson);
+    } catch {
+      return null;
+    }
+    // A fresh id for every call of the run: the loop keys answers by it.
+    const calls = request.messages.filter((message) => message.role === 'tool').length;
+    return { id: `mock-tool-call-${calls + 1}`, name: match[1] ?? '', argumentsJson };
   }
 
   private buildResponse(request: AiGenerateRequest): string {
