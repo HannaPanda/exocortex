@@ -103,10 +103,10 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_INITDB_ARGS: '--nosync'
     command: [postgres, -c, fsync=off, -c, synchronous_commit=off, -c, full_page_writes=off]
-    tmpfs: ['/var/lib/postgresql/data:size=384m', '/var/run/postgresql:size=4m']
+    tmpfs: ['/var/lib/postgresql/data:size=288m', '/var/run/postgresql:size=4m']
     networks: [lab]
-    mem_limit: 448m
-    memswap_limit: 448m
+    mem_limit: 384m
+    memswap_limit: 384m
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
       interval: 2s
@@ -236,14 +236,14 @@ services:
     <<: *app
     container_name: exocortex-lab-api
     working_dir: /repo/apps/api
-    command: [node, --max-old-space-size=448, dist/main.js]
+    command: [node, --max-old-space-size=400, dist/main.js]
     depends_on:
       gateway: { condition: service_started }
       redis: { condition: service_healthy }
       migrate: { condition: service_completed_successfully }
       minio-init: { condition: service_completed_successfully }
-    mem_limit: 576m
-    memswap_limit: 576m
+    mem_limit: 512m
+    memswap_limit: 512m
     healthcheck:
       test:
         - CMD
@@ -275,25 +275,25 @@ services:
     <<: *app
     container_name: exocortex-lab-worker
     working_dir: /repo/apps/worker
-    command: [node, --max-old-space-size=384, dist/main.js]
-    mem_limit: 448m
-    memswap_limit: 448m
+    command: [node, --max-old-space-size=320, dist/main.js]
+    mem_limit: 384m
+    memswap_limit: 384m
 
   web:
     <<: *app
     container_name: exocortex-lab-web
     working_dir: /repo/apps/web
-    # The build `scripts/build.sh` left in `.next`, served read-only. Its
-    # browser bundle carries the public URLs of the build that made it, so
-    # this web answers server-rendered pages; a browser suite against the lab
-    # needs a build of its own (stage 3 of issue #181).
+    # The lab's own build of the web app, `.next-lab`, made by
+    # `scripts/build-web.mjs` for the lab's origin (stage 3a of issue #181)
+    # and served read-only. Never `.next`: that is the deployment's build, and
+    # its bundle carries the deployment's addresses.
     command:
-      [node, --max-old-space-size=320, node_modules/next/dist/bin/next, start, --port, '3210']
+      [node, --max-old-space-size=256, node_modules/next/dist/bin/next, start, --port, '3210']
     environment:
       HOME: /tmp
-      EXOCORTEX_WEB_DIST_DIR: .next
-    mem_limit: 384m
-    memswap_limit: 384m
+      EXOCORTEX_WEB_DIST_DIR: .next-lab
+    mem_limit: 320m
+    memswap_limit: 320m
 
   # --- The suite --------------------------------------------------------------
   # `docker compose run --rm runner …`, started by lab.sh for the tests and
@@ -329,8 +329,11 @@ services:
     # In the application's own network namespace: the suite sees exactly what
     # the four processes see, and its isolation probes ask from where they sit.
     network_mode: service:gateway
-    mem_limit: 512m
-    memswap_limit: 512m
+    # Chromium with two tabs of the editor took the earlier 512 MiB to its
+    # end; the application's limits gave up what it needed (measured use of
+    # each stays under two thirds of its limit).
+    mem_limit: 768m
+    memswap_limit: 768m
 
   # --- Static checks (profile `static`, stage 2) ------------------------------
   # `pnpm security-lab:static` (lab.sh static) runs these one at a time with
@@ -463,6 +466,45 @@ services:
       - { type: bind, source: ./reports/static, target: /out }
     mem_limit: 2g
     memswap_limit: 2g
+
+  # --- OWASP ZAP (profile `zap`, stage 3a) -----------------------------------
+  # `pnpm security-lab:zap` (lab.sh zap) runs it with `docker compose run --rm`
+  # against the running lab, never beside the runner. In the gateway's network
+  # namespace like the runner: its one target is http://localhost:8080, and it
+  # has no route anywhere else, so neither its update check nor its telemetry
+  # can leave (and `-silent` asks it not to try). Pinned by digest; Apache-2.0,
+  # a program in a container, never a dependency of apps/ or packages/.
+  # Passive by default; the active scanner only with `--active` and
+  # SECURITY_LAB_ZAP_ACTIVE=1.
+  zap:
+    <<: *hardened
+    image: ghcr.io/zaproxy/zaproxy:2.17.1@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+    profiles: [zap]
+    # The host account, so the reports it writes into ./reports/zap belong to
+    # whoever reads them; ZAP's home is the directory below, not the image's.
+    user: ${LAB_RUNNER_USER:-1001:1001}
+    cap_drop: [ALL]
+    network_mode: service:gateway
+    environment:
+      HOME: /tmp
+      LAB_ZAP_COOKIE: ${LAB_ZAP_COOKIE:-}
+      # The JVM beside its heap (lab.sh passes -Xmx): bounded, so the whole of
+      # it fits the limit below even through an active scan; Java's
+      # preferences go to ZAP's home instead of the small tmpfs.
+      JAVA_TOOL_OPTIONS: >-
+        -XX:MaxMetaspaceSize=160m -XX:MaxDirectMemorySize=64m -XX:ReservedCodeCacheSize=64m
+        -Xss512k -XX:+UseSerialGC -Djava.util.prefs.userRoot=/zap-home/prefs
+    tmpfs: ['/tmp:size=32m']
+    volumes:
+      - { type: bind, source: ./.lab/zap/plan, target: /plan, read_only: true }
+      # ZAP's home: its session database and the files its add-ons unpack at
+      # start, a few hundred MB that a tmpfs would charge to the memory limit.
+      # On disk under .lab/, deleted after the run and by `down`.
+      - { type: bind, source: ./.lab/zap/home, target: /zap-home }
+      - { type: bind, source: ./reports/zap, target: /out }
+    working_dir: /tmp
+    mem_limit: 768m
+    memswap_limit: 768m
 
   # --- Optional: a door for a person ---------------------------------------
   # `SECURITY_LAB_DOOR=1 pnpm security-lab:up` publishes the gateway on

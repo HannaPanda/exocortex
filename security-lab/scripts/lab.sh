@@ -2,12 +2,16 @@
 #
 # The security lab (issue #181, ADR-133): start it, test it, take it apart.
 #
-#   pnpm security-lab:up       generate .env.lab, start, migrate, seed
+#   pnpm security-lab:up       generate .env.lab, build the lab's web app if
+#                              its source moved, start, migrate, seed
 #   pnpm security-lab:test     re-seed, host checks, the suite, the report
 #   pnpm security-lab:down     remove containers, networks, .env.lab, temp files
 #   pnpm security-lab:reset    down, then up
 #   pnpm security-lab:static   Semgrep and Trivy, without the lab (stage 2);
 #                              --pr leaves the images out, --release requires them
+#   pnpm security-lab:zap      OWASP ZAP against the running lab, passive
+#                              (stage 3a); --active adds the active scanner and
+#                              needs SECURITY_LAB_ZAP_ACTIVE=1 as well
 #   bash security-lab/scripts/lab.sh status
 #
 # Environment:
@@ -16,6 +20,7 @@
 #   SECURITY_LAB_ALLOW_LOW_MEMORY=1   start although the host has little free
 #   SECURITY_LAB_IMAGES="a b"         the images `static` scans (default: below)
 #   SECURITY_LAB_TRIVY_CACHE=<dir>    Trivy's database cache (~/.cache/…)
+#   SECURITY_LAB_ZAP_ACTIVE=1         the confirmation `zap --active` asks for
 #
 # On the deployment host the lab never runs beside `scripts/build.sh` or
 # `scripts/deploy.sh`: `up` refuses while either is running, unless it was
@@ -73,14 +78,14 @@ require_docker() {
 # Converges from any state: a half-started lab, a killed run, nothing at all.
 teardown() {
   if [ -f "$ENV_FILE" ]; then
-    compose --profile tools --profile door --profile static down -v --remove-orphans --timeout 10 >/dev/null 2>&1 || true
+    compose --profile tools --profile door --profile static --profile zap down -v --remove-orphans --timeout 10 >/dev/null 2>&1 || true
   else
     # Without the env file compose cannot interpolate the file; a placeholder
     # file with nothing in it is enough to let it remove what exists.
     mkdir -p "$STATE_DIR"
     : > "$STATE_DIR/empty.env"
     docker compose -p "$PROJECT" -f "$COMPOSE_FILE" --project-directory "$LAB_DIR" \
-      --env-file "$STATE_DIR/empty.env" --profile tools --profile door --profile static \
+      --env-file "$STATE_DIR/empty.env" --profile tools --profile door --profile static --profile zap \
       down -v --remove-orphans --timeout 10 >/dev/null 2>&1 || true
   fi
   # Anything compose did not know about but carries the prefix: a container
@@ -193,6 +198,12 @@ cmd_up() {
   step "Step 3 — the memory budget"
   host_node "budget" "$LAB_DIR/scripts/compose-budget.mjs" "$COMPOSE_FILE"
 
+  # Before any container exists, so the build and the lab never share the
+  # memory. Skipped when the source has not moved since the last one.
+  step "Step 3b — the web app, built for the lab's origin"
+  node "$LAB_DIR/scripts/build-web.mjs" || fail "The lab's web build failed (output above)." \
+    "It needs the packages' dist/ from a build: run bash scripts/build.sh first."
+
   step "Step 4 — infrastructure, schema, application"
   # The image the application and the suite run in is built here, never
   # pulled: Microsoft's Playwright image plus the fixes the image scan asks
@@ -248,7 +259,7 @@ cmd_test() {
   step "Step 3 — the suite, from inside the lab network"
   local suite_status=0
   compose --profile tools run --rm --no-deps runner \
-    node node_modules/@playwright/test/cli.js test || suite_status=$?
+    node node_modules/@playwright/test/cli.js test "$@" || suite_status=$?
 
   step "Step 4 — the report"
   host_node "report" "$LAB_DIR/scripts/summarize.mjs" "$REPORT_DIR" || true
@@ -437,6 +448,73 @@ cmd_static() {
   ok "Static checks green."
 }
 
+# --- zap ----------------------------------------------------------------------------
+# OWASP ZAP (stage 3a) against the running lab, from the gateway's network
+# namespace: it reaches the lab's origin and nothing else. Passive unless asked
+# twice: `--active` and SECURITY_LAB_ZAP_ACTIVE=1. Never in the PR suite; the
+# release suite of stage 3b calls this.
+ZAP_STATE="$STATE_DIR/zap"
+ZAP_REPORTS="$REPORT_DIR/zap"
+ZAP_EXCEPTIONS="$LAB_DIR/zap/exceptions.json"
+
+cmd_zap() {
+  local mode=baseline
+  case "${1:-}" in
+    '') ;;
+    --active)
+      [ "${SECURITY_LAB_ZAP_ACTIVE:-0}" = 1 ] || fail "The active scan attacks the lab and needs a second yes." \
+        "Run it as: SECURITY_LAB_ZAP_ACTIVE=1 pnpm security-lab:zap --active"
+      mode=active ;;
+    *) fail "Unknown option for zap: $1" "Allowed: --active (with SECURITY_LAB_ZAP_ACTIVE=1)." ;;
+  esac
+  require_docker
+  [ -f "$ENV_FILE" ] || fail "The lab is not up." "Start it with: pnpm security-lab:up"
+  docker inspect -f '{{.State.Health.Status}}' exocortex-lab-api 2>/dev/null | grep -q healthy \
+    || fail "The lab's API is not healthy." "Restart the lab with: pnpm security-lab:reset"
+  if [ -n "$(docker ps -q --filter "label=com.docker.compose.project=$PROJECT" --filter "label=com.docker.compose.service=runner")" ]; then
+    fail "The suite is running." "ZAP and the suite share one memory budget and never run together."
+  fi
+  local image
+  image=$(grep -oE 'ghcr.io/zaproxy/zaproxy:[^ ]+' "$COMPOSE_FILE" | head -n 1)
+
+  rm -rf "$ZAP_STATE"
+  mkdir -p "$ZAP_STATE/plan" "$ZAP_STATE/home" "$ZAP_REPORTS"
+  rm -f "$ZAP_REPORTS"/*
+
+  step "ZAP 1 — a session and something to read, made inside the lab"
+  local prepared
+  prepared=$(compose --profile tools run --rm --no-deps -T runner node scripts/zap-prepare.mjs) \
+    || fail "Preparing the scan failed (output above)."
+  printf '%s' "$prepared" | node "$LAB_DIR/scripts/zap-plan.mjs" "$ZAP_STATE/plan/plan.json" "$mode" "$ZAP_REPORTS"
+  # The cookie stays in this shell and the container's environment; the plan
+  # names the variable, not the value.
+  LAB_ZAP_COOKIE=$(printf '%s' "$prepared" | node -e \
+    'process.stdout.write(JSON.parse(require("fs").readFileSync(0, "utf8")).cookie)')
+  export LAB_ZAP_COOKIE
+
+  step "ZAP 2 — the $mode scan ($image)"
+  docker image inspect "$image" >/dev/null 2>&1 || docker pull -q "$image" >/dev/null \
+    || fail "The ZAP image could not be pulled." "It is pinned by digest in security-lab/compose.yml."
+  local started=$SECONDS zap_status=0
+  # -silent: no update check, no telemetry, nothing ZAP would ask for on its
+  # own (and it has no route for any of it). Its proxy on 8090, because 8080
+  # in this namespace is the gateway. 352 MiB of the container's 768 for the
+  # JVM heap; the rest is the JVM's own, bounded in compose.yml.
+  compose --profile zap run --rm --no-deps -T zap zap.sh -cmd -silent -Xmx352m -port 8090 -dir /zap-home \
+    -autorun /plan/plan.json || zap_status=$?
+  unset LAB_ZAP_COOKIE
+  printf '{"mode": "%s", "image": "%s", "exitStatus": %s, "durationSeconds": %s}\n' \
+    "$mode" "$image" "$zap_status" "$((SECONDS - started))" > "$ZAP_REPORTS/run.json"
+  rm -rf "$ZAP_STATE"
+
+  step "ZAP 3 — the verdict"
+  local verdict=0
+  node "$LAB_DIR/scripts/zap-report.mjs" "$ZAP_REPORTS" "$ZAP_EXCEPTIONS" || verdict=$?
+  info "security-lab/reports/zap/zap-summary.md, zap-summary.json and ZAP's own zap.json, zap.md."
+  [ "$verdict" -eq 0 ] || fail "ZAP found something red." "Read security-lab/reports/zap/zap-summary.md."
+  ok "ZAP green."
+}
+
 cmd_status() {
   require_docker
   local left
@@ -450,16 +528,17 @@ cmd_status() {
 
 case "${1:-}" in
   up) cmd_up ;;
-  test) cmd_test ;;
+  test) shift; cmd_test "$@" ;;
   down) cmd_down ;;
   reset) cmd_down; cmd_up ;;
   static) cmd_static "${2:-}" ;;
+  zap) cmd_zap "${2:-}" ;;
   status) cmd_status ;;
   -h|--help|'')
-    sed -n '2,25p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
     ;;
   *)
-    echo "Unknown command: $1 (allowed: up, test, down, reset, static, status)" >&2
+    echo "Unknown command: $1 (allowed: up, test, down, reset, static, zap, status)" >&2
     exit 2
     ;;
 esac

@@ -9,8 +9,9 @@
  * names both halves, and the report prints them side by side. A unit test
  * (`coverage.test.ts`) holds every path here to a file that exists.
  *
- * `stage` says when the lab itself covers the class: 1 is this suite, 3 the
- * dynamic release suite still to come (browser, controlled DNS, the sandbox).
+ * `stage` says when the lab itself covers the class: 1 is the HTTP suite, 3
+ * the dynamic part: the browser cases of stage 3a are here, the controlled
+ * DNS and the sandbox (stage 3b) still to come.
  */
 
 /**
@@ -82,10 +83,38 @@ export const COVERAGE = [
     ],
   },
   {
+    id: 'xss',
+    title: 'Stored content stays content in the browser (titles, text, import, comments, links)',
+    stage: 3,
+    lab: ['xss.browser.spec.ts'],
+    elsewhere: [
+      'packages/editor/src/markdown/markdown.test.ts',
+      'packages/editor/src/markdown/chat-render.test.ts',
+      'packages/editor/src/link-target.test.ts',
+    ],
+  },
+  {
+    id: 'csrf',
+    title: 'A session cookie writes only for the deployment’s own pages (CSRF)',
+    stage: 3,
+    lab: ['csrf.spec.ts', 'csrf.browser.spec.ts'],
+    elsewhere: ['apps/api/src/auth/request-origin.test.ts'],
+  },
+  {
+    id: 'browser-session',
+    title: 'An open tab after signing out and after a withdrawn grant',
+    stage: 3,
+    lab: ['session.browser.spec.ts'],
+    elsewhere: [
+      'apps/api/src/realtime/realtime.revocation.integration.test.ts',
+      'apps/collaboration/src/collaboration.integration.test.ts',
+    ],
+  },
+  {
     id: 'issue-177',
     title: '#177: an SVG is never active under the application origin',
     stage: 1,
-    lab: ['regressions.spec.ts'],
+    lab: ['regressions.spec.ts', 'svg.browser.spec.ts'],
     elsewhere: ['apps/api/src/attachments/file-response-headers.test.ts'],
   },
   {

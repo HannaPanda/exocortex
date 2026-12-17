@@ -1,0 +1,18 @@
+{
+  "$comment": "ZAP alerts of medium risk and above that are not defects, each with its reason and an expiry at most 90 days after it was added (security-lab/src/zap.mjs). An entry names the rule (pluginId) and optionally a regular expression the address must match. Expired entries are red again; an entry that matches nothing is listed as removable.",
+  "exceptions": [
+    {
+      "pluginId": "10055",
+      "reason": "script-src keeps 'unsafe-inline' by a written decision (apps/web/next.config.ts, contentSecurityPolicy): a per-request nonce would turn every statically generated page dynamic on a shared host. React escapes all content, the browser suite (xss.browser.spec.ts) shows stored content does not run, and connect-src, form-action, object-src, base-uri and frame-ancestors stay tight.",
+      "added": "2026-12-17",
+      "expires": "2027-03-17"
+    },
+    {
+      "pluginId": "10202",
+      "url": "^http://localhost:8080/(anmelden|passwort-vergessen)$",
+      "reason": "The sign-in and password forms are never submitted by the browser to a handler: the page sends them with fetch to Better Auth, which checks the Origin, and cookie-authenticated API writes are held to the deployment's origin as well (SessionGuard, csrf.spec.ts). CSRF defence here is origin-based and SameSite=Lax, not a token in the form.",
+      "added": "2026-12-17",
+      "expires": "2027-03-17"
+    }
+  ]
+}

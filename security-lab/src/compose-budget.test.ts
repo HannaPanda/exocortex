@@ -38,6 +38,21 @@ describe('the lab compose file', () => {
   });
 });
 
+describe('the suite and ZAP', () => {
+  it('count once, as the larger of the two: lab.sh never runs them together', () => {
+    const service = (name: string, size: string) =>
+      `  ${name}:\n    image: x\n    mem_limit: ${size}\n    memswap_limit: ${size}\n`;
+    const source = `services:\n${service('api', '512m')}${service('runner', '768m')}${service('zap', '640m')}`;
+    expect(budgetOf(source).steady).toBe(512 + 768);
+  });
+
+  it('are both in the lab compose file, so the rule above is about something', () => {
+    const names = readServiceLimits(composeFile).map((service) => service.name);
+    expect(names).toContain('runner');
+    expect(names).toContain('zap');
+  });
+});
+
 describe('parseSize', () => {
   it('reads the units compose accepts', () => {
     expect(parseSize('448m')).toBe(448);

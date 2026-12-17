@@ -93,5 +93,15 @@ for (const workspace of LAB_WORKSPACES) {
   );
 }
 
+// The tokens of the previous run go: each run makes five active ones for
+// ownerA, and an account may hold twenty, so a fifth run on the same lab would
+// otherwise be refused before its first case.
+// The same for the personal data exports, which allow five a day.
+const castIds = LAB_USERS.map((user) => literal(user.id)).join(', ');
+statements.push(
+  `DELETE FROM api_token WHERE "userId" IN (${castIds});`,
+  `DELETE FROM account_export WHERE "userId" IN (${castIds});`,
+);
+
 statements.push('COMMIT;');
 process.stdout.write(`${statements.join('\n')}\n`);

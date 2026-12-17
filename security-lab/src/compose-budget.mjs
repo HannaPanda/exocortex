@@ -26,6 +26,13 @@ export const ONE_SHOT_SERVICES = ['migrate', 'minio-init'];
  */
 export const STATIC_SERVICES = ['semgrep', 'trivy-db', 'trivy'];
 
+/**
+ * What runs against the application, one at a time: the suite's runner (with
+ * its browser) and ZAP (stage 3a). lab.sh never starts them together, so the
+ * larger of the two is what they add to the application's peak.
+ */
+export const SUITE_SERVICES = ['runner', 'zap'];
+
 const UNIT = { k: 1 / 1024, m: 1, g: 1024 };
 
 /** `448m` → 448, `1g` → 1024 (MiB). */
@@ -69,7 +76,8 @@ export function readServiceLimits(source) {
 }
 
 /**
- * The three peaks: everything that runs at the same time as the application,
+ * The three peaks: everything that runs at the same time as the application
+ * (the larger of the runner and ZAP among it),
  * the preparation phase before it, and the largest static check.
  */
 export function budgetOf(source) {
@@ -78,12 +86,18 @@ export function budgetOf(source) {
   const swapping = services
     .filter((service) => service.memLimit !== null && service.swapLimit !== service.memLimit)
     .map((service) => service.name);
-  const steady = services
-    .filter(
-      (service) =>
-        !ONE_SHOT_SERVICES.includes(service.name) && !STATIC_SERVICES.includes(service.name),
-    )
-    .reduce((sum, service) => sum + (service.memLimit ?? 0), 0);
+  const steady =
+    services
+      .filter(
+        (service) =>
+          !ONE_SHOT_SERVICES.includes(service.name) &&
+          !STATIC_SERVICES.includes(service.name) &&
+          !SUITE_SERVICES.includes(service.name),
+      )
+      .reduce((sum, service) => sum + (service.memLimit ?? 0), 0) +
+    services
+      .filter((service) => SUITE_SERVICES.includes(service.name))
+      .reduce((largest, service) => Math.max(largest, service.memLimit ?? 0), 0);
   const infrastructure = ['postgres', 'redis', 'minio', 'gateway'];
   const preparation = services
     .filter((s) => ONE_SHOT_SERVICES.includes(s.name) || infrastructure.includes(s.name))

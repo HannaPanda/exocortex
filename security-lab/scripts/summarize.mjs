@@ -31,6 +31,9 @@ const suite = readJson('suite.json');
 // The static checks run before the lab comes up (lab.sh static) and leave
 // their verdict in static/; the report carries it when there is one.
 const staticChecks = readJson('static/static.json');
+// ZAP (stage 3a) runs against a lab that is up (lab.sh zap) and leaves its
+// verdict in zap/; carried the same way.
+const zap = readJson('zap/zap-summary.json');
 
 const cases = [
   ...(host ?? []).map((result) => ({
@@ -92,9 +95,20 @@ const staticSummary =
         problems: staticChecks.problems.length,
       };
 
+const zapSummary =
+  zap === null
+    ? null
+    : {
+        generatedAt: zap.generatedAt,
+        verdict: zap.verdict,
+        mode: zap.mode,
+        counts: zap.counts,
+        problems: zap.problems.length,
+      };
+
 writeFileSync(
   join(dir, 'report.json'),
-  `${JSON.stringify({ generatedAt: new Date().toISOString(), totals, missing, classes, cases, static: staticSummary }, null, 2)}\n`,
+  `${JSON.stringify({ generatedAt: new Date().toISOString(), totals, missing, classes, cases, static: staticSummary, zap: zapSummary }, null, 2)}\n`,
 );
 
 const mark = { passed: '✅', failed: '❌', skipped: '⏭️', flaky: '⚠️', 'not run': '⬜' };
@@ -112,6 +126,15 @@ if (staticSummary !== null) {
     '## Static checks',
     '',
     `${staticSummary.verdict === 'green' ? '✅' : '❌'} ${staticSummary.generatedAt}, mode \`${staticSummary.mode}\`: Semgrep ${staticSummary.semgrep.red} red of ${staticSummary.semgrep.findings} (${staticSummary.semgrep.accepted} in the baseline); Trivy ${staticSummary.trivy.red} red, ${staticSummary.trivy.excepted} excepted, ${staticSummary.trivy.deferred} left to the dependency advisory gate. Details: \`static/static.md\`.`,
+    '',
+  );
+}
+if (zapSummary !== null) {
+  const { byRisk, byStatus } = zapSummary.counts;
+  lines.push(
+    '## OWASP ZAP',
+    '',
+    `${zapSummary.verdict === 'green' ? '✅' : '❌'} ${zapSummary.generatedAt}, mode \`${zapSummary.mode}\`: ${byRisk.high} high, ${byRisk.medium} medium, ${byRisk.low} low, ${byRisk.info} informational; ${byStatus.red} red, ${byStatus.excepted} excepted. Details: \`zap/zap-summary.md\`.`,
     '',
   );
 }
