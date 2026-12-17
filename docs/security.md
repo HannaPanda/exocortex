@@ -500,13 +500,19 @@ the worker builds and the API streams back.
   everything the account can. Starting one is a write by class, so a `read`
   token can read the status but not start an export.
 - **Allowlisted records.** The archive is assembled field by field
-  (`apps/worker/src/account-export/records.ts`); no token, hash, prefix, push
-  key, link token or calendar secret is ever selected into it, and the unit
-  tests feed the builders rows full of secrets to prove it. Other people
-  appear as ids at most.
+  (`apps/worker/src/account-export/records.ts`, `personal-records.ts`,
+  `work-records.ts`); no token, hash, prefix, push key, link token, calendar
+  secret or automation signing secret is ever selected into it (a webhook is
+  named by its host, because many receivers carry their token in the path),
+  and the unit tests feed the builders rows full of secrets to prove it.
+  Other people appear as ids at most: another member's note on a work item,
+  answer to a question or decision on a proposal is counted or left out,
+  never copied, and an invitee's address is not selected.
 - **Pages as the person.** Page Markdown comes from the ordinary export route
   with a service token for that person, so a page they can no longer read is
-  skipped rather than exported.
+  skipped rather than exported. A page the person created in a workspace they
+  are no member of is asked for only when a live share reaches it (ADR-044),
+  and the route decides again.
 - **Short-lived, never in the backup.** The download is checked on every
   request and served with `cache-control: private, no-store`; there is no
   signed storage address. The object is deleted after seven days, and the

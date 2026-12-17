@@ -250,8 +250,8 @@
   },
   "dataExport": {
     "title": "Export my data",
-    "contains": "You will receive a ZIP file containing everything eXocortex has stored about your account: account details and settings, your sessions, name and history of your tokens and devices, memberships and shares, your own comments, your AI chats, your AI runs with model, tokens, and costs, your calendar accounts, a list of your uploads, and the pages you created, as Markdown.",
-    "excludes": "Not included are passwords, tokens, keys, and push endpoints, comments and messages from other people, and content from workspaces you are no longer a member of. Your files themselves are listed with their download URLs.",
+    "contains": "You will receive a ZIP file containing everything eXocortex has stored about your account: account details and settings, your sessions, the names and history of your tokens and devices, memberships and shares, your own comments, AI chats and AI runs, favorites, saved searches, templates, your databases and reminders, tasks, inquiries and edit suggestions, automations and workflows, messages sent to and from you, your calendar accounts, a list of your uploads, and the pages you created as Markdown—including those you can only access via a share.",
+    "excludes": "Not included are passwords, tokens, keys, webhook secrets, and push endpoints, comments, notes, and replies from other people, other users’ email addresses, and content from workspaces where you are no longer a member; your own words from those workspaces remain included. Your actual files are listed with download links.",
     "start": "Export my data",
     "runningHint": "The export is running in the background. You can close this window.",
     "remaining": "{count, plural, =0 {No further exports are possible for today.} one {# export is still possible today.} other {# exports are still possible today.}}",

@@ -250,8 +250,8 @@
   },
   "dataExport": {
     "title": "Esporta i miei dati",
-    "contains": "Riceverai un file ZIP con tutto ciò che eXocortex ha salvato sul tuo account: dati dell’account e impostazioni, le tue sessioni, nome e cronologia dei tuoi token e dispositivi, appartenenze e condivisioni, i tuoi commenti, le tue chat con l’IA, le tue esecuzioni IA con modello, token e costi, i tuoi account di calendario, un elenco dei tuoi caricamenti e le pagine che hai creato, in formato Markdown.",
-    "excludes": "Non sono inclusi password, token, chiavi e indirizzi push, commenti e messaggi di altre persone e contenuti provenienti da aree di lavoro di cui non fai più parte. I tuoi file sono inclusi sotto forma di elenco con indirizzo di download.",
+    "contains": "Riceverai un file ZIP con tutto ciò che eXocortex ha salvato sul tuo account: dati dell’account e impostazioni, le tue sessioni, nome e cronologia dei tuoi token e dispositivi, iscrizioni e condivisioni, i tuoi commenti personali, chat dell’IA ed esecuzioni dell’IA, preferiti, ricerche salvate, modelli, i tuoi database e promemoria, incarichi, richieste di chiarimento e proposte di modifica, automazioni e workflow, messaggi per te e da te, i tuoi account di calendario, un elenco dei tuoi caricamenti e le pagine che hai creato, in formato Markdown, incluse quelle a cui accedi solo tramite una condivisione.",
+    "excludes": "Non sono inclusi password, token, chiavi, segreti dei webhook e indirizzi push, commenti, note e risposte di altre persone, indirizzi e-mail altrui e contenuti provenienti da aree di lavoro di cui non fai più parte; le tue parole scritte lì rimangono incluse. I tuoi file veri e propri sono riportati come elenco con indirizzo di download.",
     "start": "Esporta i miei dati",
     "runningHint": "L’esportazione è in corso in background. Puoi chiudere questa finestra.",
     "remaining": "{count, plural, =0 {Per oggi non sono possibili altre esportazioni.} one {Oggi è ancora possibile # esportazione.} many {Oggi sono ancora possibili # esportazioni.} other {Oggi sono ancora possibili # esportazioni.}}",

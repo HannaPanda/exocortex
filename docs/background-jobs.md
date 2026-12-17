@@ -927,8 +927,12 @@ userId }` and nothing else; what goes into the archive is read when the job
 runs. `createAccountExportProcessor` (`apps/worker/src/processors/account-export.ts`,
 concurrency 1, `attempts: 1`) claims the row (a `RUNNING` row too, which is a
 job BullMQ handed back after a restart), reads the person's records with
-`collectAccountData` (`apps/worker/src/account-export/`), fetches every page
-the person created in a workspace they are a member of through
+`collectAccountData` (`apps/worker/src/account-export/`), reads the further
+categories of stage 4 with `collectFurtherSections` in batches of 500 rows by
+cursor, serialising each batch as it is read and counting every byte against
+the archive's limit as it is written (`json-section.ts`), fetches every page
+the person created in a workspace they are a member of, or under a live share
+in one they are not, through
 `GET /api/documents/:id/export/markdown` with a service token for that person,
 400 ms apart and patient with a 429 like the Notion import, packs a ZIP and
 stores it under `account-exports/<userId>/<exportId>-<random>.zip`. It never

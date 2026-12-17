@@ -250,8 +250,8 @@
   },
   "dataExport": {
     "title": "Exportar mis datos",
-    "contains": "Recibirás un archivo ZIP con todo lo que eXocortex tiene guardado sobre tu cuenta: datos de la cuenta y ajustes, tus sesiones, nombre e historial de tus tokens y dispositivos, membresías y usos compartidos, tus propios comentarios, tus chats de IA, tus ejecuciones de IA con modelo, tokens y costes, tus cuentas de calendario, una lista de tus subidas y las páginas que has creado, en formato Markdown.",
-    "excludes": "No se incluyen contraseñas, tokens, claves ni direcciones push, comentarios y mensajes de otras personas, ni contenidos de espacios de trabajo en los que ya no eres miembro. Tus archivos en sí aparecen como una lista con su dirección de descarga.",
+    "contains": "Recibirás un archivo ZIP con todo lo que eXocortex tiene guardado sobre tu cuenta: datos de la cuenta y ajustes, tus sesiones, el nombre y el historial de tus tokens y dispositivos, membresías y usos compartidos, tus propios comentarios, chats de IA y ejecuciones de IA, favoritos, búsquedas guardadas, plantillas, tus bases de datos y recordatorios, encargos, consultas y propuestas de cambio, automatizaciones y flujos de trabajo, mensajes para ti y de tu parte, tus cuentas de calendario, una lista de tus subidas y las páginas que has creado, en Markdown, incluidas aquellas a las que solo accedes mediante uso compartido.",
+    "excludes": "No se incluyen contraseñas, tokens, claves, secretos de webhook ni direcciones de push, comentarios, notas y respuestas de otras personas, direcciones de correo ajenas ni contenidos de espacios de trabajo en los que ya no eres miembro; tus propias palabras de allí sí se conservan. Tus archivos en sí figuran como una lista con direcciones de descarga.",
     "start": "Exportar mis datos",
     "runningHint": "La exportación se está ejecutando en segundo plano. Puedes cerrar esta ventana.",
     "remaining": "{count, plural, =0 {No es posible realizar más exportaciones hoy.} one {Aún puedes hacer # exportación hoy.} many {Aún puedes hacer # exportaciones hoy.} other {Aún puedes hacer # exportaciones hoy.}}",

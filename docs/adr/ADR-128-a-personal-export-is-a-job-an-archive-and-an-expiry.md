@@ -94,3 +94,51 @@ waits is the wrong shape for the person with the most data.
 - Deletion (stage 2) will need to delete `account_export` rows and their
   objects with the account; the row cascades with the user already, the
   object does not.
+
+## Addendum 2026-12-17: every category, in batches (issue #150, stage 4)
+
+The categories left out of stage 1 are in the archive now, each a JSON file of
+its own, and `manifest.json` (now `version: 2`) carries an `index` naming every
+JSON file with its number of records. Nothing of version 1 changed; `pages.json`
+entries gained `access`. The per-category answer, exported or not and why, is
+the table "Export coverage by category" in `docs/privacy-data-lifecycle.md`.
+
+1. **What came in.** Favourites, saved queries (searches, smart views, query
+   blocks), templates, the structure of databases the person created and the
+   cells of rows they created, date reminders, work items, attention items,
+   changesets, automations, workflows and the runs the person started, agent
+   profiles, eval cases, runs and reviews, render templates, Notion imports,
+   agent and member messages, memory checkpoints, agent sessions, invitations,
+   the audit log entries the person caused, and features seen. The knowledge
+   map's appearance was already there: it is a column of `user`, so
+   `preferences.json` carries it.
+2. **Pages reached through a share.** A page the person created in a workspace
+   they are no member of comes along while a live `USER` share reaches it:
+   `SUBTREE` resolved against the hierarchy at export time, `PAGE_ONLY` the
+   page alone, the rule of `requireScopedReach`. The Markdown is fetched as
+   the person through the same route, which decides once more. Such pages are
+   under `pages/shared/`, because the person was never told the workspace's
+   slug. A page they created there that no share reaches stays out, as a page
+   in a workspace they left always has.
+3. **Other people, per field.** These records touch other people more than
+   stage 1's did, so the rule is applied per field rather than per row: a work
+   item's goal and criteria are the requester's words, its result the
+   assignee's, and each comes along with the role, all of it while the
+   workspace is readable. History entries and working states come along when
+   the person wrote them and are counted otherwise. A question's words come
+   along when the person asked it or can still read the workspace, an answer
+   only when they gave it. A proposal carries the request of each change when
+   the person proposed it and never the stored diff, which quotes the page as
+   it stood. A workflow graph comes along where the person wrote it. An
+   invitation carries no address, an audit entry no metadata.
+4. **No secret.** An automation's signing secret is never selected beyond
+   whether one exists, and a webhook is named by its host, because many
+   receivers carry their token in the path. External MCP servers stay out as
+   workspace configuration whose only personal trace is the creator's id.
+5. **Batches.** The new categories are read 500 rows at a time by cursor and
+   serialised as they are read (`apps/worker/src/account-export/json-section.ts`),
+   and every byte is counted against the 512 MiB limit as it is written. The
+   worker holds one batch of rows and the text written so far, and an account
+   that would break the limit fails with `too_large` before a category is read
+   to its end. The archive itself is still packed in memory; streaming it into
+   the storage is the step after this one, should a real account need it.
