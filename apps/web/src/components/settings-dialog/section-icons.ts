@@ -26,7 +26,7 @@ export const SETTINGS_SECTION_ICONS: Record<SettingsSectionId, LucideIcon> = {
   editor: PenLineIcon,
   appearance: EyeIcon,
   chat: MessageSquareTextIcon,
-  aiProviders: KeyRoundIcon,
+  providers: KeyRoundIcon,
   notifications: BellIcon,
   calendars: CalendarIcon,
   connections: KeyIcon,

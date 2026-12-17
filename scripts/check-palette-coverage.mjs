@@ -61,7 +61,7 @@ const SETTINGS_PAGES = new Map([
 function collectSectionIds() {
   const source = readFileSync(join(repoRoot, SECTIONS_FILE), 'utf8');
   const list = source.slice(source.indexOf('SETTINGS_SECTIONS = ['));
-  return [...list.matchAll(/\{\s*id:\s*'([A-Za-z]+)',\s*area:/g)].map((match) => match[1]);
+  return [...list.matchAll(/\{\s*id:\s*'([a-z]+)',\s*area:/g)].map((match) => match[1]);
 }
 
 /**

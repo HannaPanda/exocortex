@@ -512,7 +512,7 @@
         "label": "KI-Chat-Einstellungen",
         "keywords": "ki chat assistent einstellungen scrollen mitlaufen antwortanfang modell modelle auswahlmenü sichtbar ausblenden benachrichtigung benachrichtigen fertig melden"
       },
-      "aiProviders": {
+      "providers": {
         "label": "Eigene KI-Verbindung anlegen",
         "keywords": "ki anbieter provider schlüssel key api-key eigener schlüssel byok openrouter synthetic cline abo kontingent quota verbindung reihenfolge ausweichen fallback ersatz testen abschalten löschen"
       },

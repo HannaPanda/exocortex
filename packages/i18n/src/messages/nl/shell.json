@@ -512,7 +512,7 @@
         "label": "AI-chatinstellingen",
         "keywords": "ai chat assistent instellingen scrollen meelopen antwoordbegin model modellen selectiemenu zichtbaar verbergen notificatie melding klaar melden"
       },
-      "aiProviders": {
+      "providers": {
         "label": "Eigen AI-verbinding toevoegen",
         "keywords": "ai aanbieder provider sleutel key api-key eigen sleutel byok openrouter synthetic cline abonnement contingent quota verbinding volgorde uitwijken fallback vervanging testen uitschakelen verwijderen"
       },

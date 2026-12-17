@@ -26,7 +26,7 @@
         "label": "Chat IA",
         "intro": "Il comportamento della chat IA. La scelta vale per il tuo account, quindi su ogni dispositivo su cui hai effettuato l’accesso."
       },
-      "aiProviders": {
+      "providers": {
         "label": "Fornitori di IA",
         "intro": "Le tue chiavi personali per OpenRouter, Synthetic o Cline. Le tue chat con i modelli di questi fornitori utilizzeranno la tua chiave e il tuo piano tariffario, e nessun altro potrà usarla."
       },

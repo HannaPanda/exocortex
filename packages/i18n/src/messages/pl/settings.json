@@ -26,7 +26,7 @@
         "label": "Czat AI",
         "intro": "Jak zachowuje się czat AI. Wybór dotyczy twojego konta, więc każdego urządzenia, na którym się logujesz."
       },
-      "aiProviders": {
+      "providers": {
         "label": "Dostawcy AI",
         "intro": "Twoje własne klucze AI dla OpenRouter, Synthetic lub Cline. Twoje czaty z modelami tych dostawców będą wtedy korzystać z twojego klucza i twojego limitu, a nikt inny nie będzie mógł z niego korzystać."
       },

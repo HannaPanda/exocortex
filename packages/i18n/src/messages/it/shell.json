@@ -512,7 +512,7 @@
         "label": "Impostazioni chat IA",
         "keywords": "ia chat assistente impostazioni scorrimento inizio risposta modello modelli menu a discesa visibile nascondi notifica avvisare pronta avvisa"
       },
-      "aiProviders": {
+      "providers": {
         "label": "Crea la tua connessione IA",
         "keywords": "ia provider fornitore chiave key chiave api api-key chiave personale byok openrouter synthetic cline abbonamento quota connessione ordine fallback sostituto testare disattivare eliminare"
       },

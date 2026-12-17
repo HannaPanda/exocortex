@@ -77,7 +77,7 @@ go `WORKSPACE` → `SYSTEM`, everything else `SYSTEM`, and no purpose reaches
 ### Personal connections and Synthetic (issue #406 stage 2, issue #405)
 
 A person adds their own provider connections in the settings dialog
-("KI-Anbieter", `?einstellungen=aiProviders`), over REST under
+("KI-Anbieter", `?einstellungen=providers`), over REST under
 `/api/me/ai-connections` and over MCP (`exo_ai_connections`,
 `exo_ai_connection_test`, `_create`, `_update`, `_delete`, `_route_set`).
 Presets: `openrouter`, `synthetic` and, until Cline Pass ends, `cline`; no

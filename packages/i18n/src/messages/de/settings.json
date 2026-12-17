@@ -26,7 +26,7 @@
         "label": "KI-Chat",
         "intro": "Wie sich der KI-Chat für dich verhält. Die Wahl gilt für dein Konto, also auf jedem Gerät, auf dem du angemeldet bist."
       },
-      "aiProviders": {
+      "providers": {
         "label": "KI-Anbieter",
         "intro": "Deine eigenen KI-Schlüssel für OpenRouter, Synthetic oder Cline. Deine Chats mit Modellen dieser Anbieter laufen dann über deinen Schlüssel und dein Kontingent, und niemand sonst kann ihn benutzen."
       },

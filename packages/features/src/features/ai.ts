@@ -65,7 +65,7 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     area: 'ki',
     since: '2026-12-17',
     references: ['#406', '#405', 'ADR-129'],
-    ui: { path: '/arbeitsbereich?einstellungen=aiProviders' },
+    ui: { path: '/arbeitsbereich?einstellungen=providers' },
     shortcuts: ['Strg+K, dann „Eigene KI-Verbindung anlegen“'],
     tools: [
       'exo_ai_connections',

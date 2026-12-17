@@ -26,7 +26,7 @@
         "label": "AI chat",
         "intro": "How the AI chat behaves for you. This choice applies to your account, so on every device where you are signed in."
       },
-      "aiProviders": {
+      "providers": {
         "label": "AI providers",
         "intro": "Your own AI keys for OpenRouter, Synthetic, or Cline. Your chats with models from these providers then run through your key and your quota, and no one else can use it."
       },

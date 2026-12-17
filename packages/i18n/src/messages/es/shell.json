@@ -512,7 +512,7 @@
         "label": "Ajustes del chat de IA",
         "keywords": "ia chat asistente ajustes configuracion desplazamiento scroll seguir inicio de respuesta modelo modelos menu desplegable visible ocultar notificacion avisar lista"
       },
-      "aiProviders": {
+      "providers": {
         "label": "Crear conexión de IA propia",
         "keywords": "ia proveedor proveedores clave key api-key clave propia byok openrouter synthetic cline suscripción cuota quota conexión orden alternativa fallback sustituto probar desactivar eliminar"
       },

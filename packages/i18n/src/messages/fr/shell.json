@@ -512,7 +512,7 @@
         "label": "Paramètres du chat IA",
         "keywords": "ia chat assistant paramètres défilement suivre début réponse modèle modèles menu sélection visible masquer notification avertir pret alerte"
       },
-      "aiProviders": {
+      "providers": {
         "label": "Ajouter une connexion IA personnalisée",
         "keywords": "ia fournisseur provider clé key api-key propre clé byok openrouter synthetic cline abonnement quota connexion ordre secours fallback remplacement tester désactiver supprimer"
       },
