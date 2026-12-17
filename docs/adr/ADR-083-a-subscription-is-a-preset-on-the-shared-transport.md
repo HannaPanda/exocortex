@@ -2,7 +2,11 @@
 
 - Status: accepted; amended by ADR-129 (2026-12-16): the preset's key is the
   deployment's `cline` connection, chosen by the connection resolver and still
-  read from `CLINE_API_KEY`
+  read from `CLINE_API_KEY`; amended again by ADR-129 stage 2 (2026-12-17):
+  a second preset, `synthetic` (issue #405), with its own dialect fields
+  (`reasoningRequest: 'reasoning-effort'`, `wireModels`), exists only as a
+  person's own connection, and a person's own subscription never takes
+  `ai.subscriptionFallback`: only the order the person set steps in
 - Date: 2026-10-12
 - Relates to: ADR-009 (the provider contract), ADR-023 (whose key pays), ADR-032 and ADR-063 (OpenRouter's routing), issue #187
 
@@ -71,7 +75,8 @@ parser, and a fix to tool-call reassembly would have landed in one of them.
   it speaks Chat Completions; no new class, no new parser.
 - The person decides per model where it runs, and per deployment whether a
   used-up plan may spend money elsewhere.
-- Not built yet, and deliberately: personal keys bound to a user rather than
-  the deployment, a distributed admission gate per credential, and a scheduler
+- Personal keys bound to a person rather than the deployment exist since
+  ADR-129 stage 2. Not built yet, and deliberately: a distributed admission
+  gate per credential, and a scheduler
   that waits for a plan's window to reopen. They belong to #187's later steps
   and to #147.

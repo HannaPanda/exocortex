@@ -1307,10 +1307,15 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   no role and no secret, and moves to the next scope of the purpose's policy
   only when a scope has no connection at all: disabled, revoked, not
   released or ambiguous refuses with a code, a foreign id reads as missing.
-  Jobs carry ids and are resolved again when they run. Stage 1 states
-  today's behaviour as `INFERENCE_POLICIES`; no purpose reaches `USER` yet,
-  and the background paths still reading the deployment keys are listed in
-  the ADR for stage 3.
+  Jobs carry ids and are resolved again when they run. Stage 2: `chat`
+  reaches `USER` first, a run acts for its `createdById`, the API pins the
+  person's own connection on the run (`AiRun.connectionId`, no foreign key,
+  so a deleted one refuses), and only the person's own order
+  (`ai_connection_route`) steps in for a refusal before the first fragment,
+  never a workspace's or the deployment's key and never
+  `ai.subscriptionFallback`. A key is handed in by a person (browser or own
+  token), never by a run. Synthetic is a `USER`-only provider. The
+  background paths still reading the deployment keys are stage 3.
 - ADR-130: a stealth fetch is a second browser with no memory. The stealth
   service (`deploy/stealth-fetch`, Scrapling's patched Chromium) is reached
   over REST from `apps/api` at `STEALTH_FETCH_BASE_URL`, and nothing of it

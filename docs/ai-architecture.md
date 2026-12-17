@@ -74,7 +74,46 @@ runs. Stage 1 states today's behaviour: the purposes a workspace key paid for
 go `WORKSPACE` → `SYSTEM`, everything else `SYSTEM`, and no purpose reaches
 `USER` yet.
 
+### Personal connections and Synthetic (issue #406 stage 2, issue #405)
+
+A person adds their own provider connections in the settings dialog
+("KI-Anbieter", `?einstellungen=aiProviders`), over REST under
+`/api/me/ai-connections` and over MCP (`exo_ai_connections`,
+`exo_ai_connection_test`, `_create`, `_update`, `_delete`, `_route_set`).
+Presets: `openrouter`, `synthetic` and, until Cline Pass ends, `cline`; no
+address is ever taken from a request. The key goes one way: it is encrypted
+under scope, owner and provider and never answered; a run of the built-in AI
+may neither hand one in nor test one (`ai_connection_secret_from_run`, and the
+three tools are off its surface). A free check tries a key: OpenRouter's
+`GET /key`, Synthetic's `GET /v2/quotas` (`checkProviderKey`).
+
+Synthetic is a preset with its own dialect (`provider-presets.ts`): no envelope,
+`stream_options` for usage, `reasoning_effort` instead of OpenRouter's
+`reasoning` object (`low`, `medium`, `high`; `none` sends nothing), and model
+slugs (`synthetic/deepseek-v4.1-flash-1214`, `-1017`) mapped onto the `hf:` ids
+the endpoint expects. It has no `SYSTEM_CREDENTIAL_REFS` entry, so only a
+person's own connection serves it, and the model menu offers its models only to
+people with an active Synthetic connection. What only a real key can measure
+(reasoning in the stream, the reasoning token figure, the shape of a 429) is
+marked "unmeasured, issue #405" in the preset.
+
 ### Inference entry points
+
+Since stage 2 (2026-12-17) every run of the built-in AI (rows 1 to 12) acts
+for the person on its row (`AiRun.createdById`): `chat` is `USER` →
+`WORKSPACE` → `SYSTEM`, so a person's own connection for the model's provider
+pays when there is one and everything else runs exactly as below. The API pins
+that connection on the run when it queues it (`AiRun.connectionId`,
+`pinChatConnection`), and the worker names it explicitly, so one switched off or
+deleted while the run waited refuses it (`ai_connection_refused`, diagnosis
+`connectionRefused`). A person's own connection never takes the subscription
+fallback; only the order the person set (`ai_connection_route`, purpose `chat`)
+steps in, connection by connection, before the first fragment and for a 402,
+408, 429, 5xx or no answer (`withFallbackChain`, `run-provider.ts`). The run
+records which connection answered and every switch as `connection` events.
+The companions of a run (rows 2 to 8) are paid by the person's own OpenRouter
+connection when they have one, and by the workspace's or the deployment's
+otherwise, as before. Rows 13 to 31 are unchanged until stage 3.
 
 Every place that calls a model, as of stage 1 (2026-12-16). "Key" is what pays
 today: **WS** is the workspace's connection when it has one, the deployment's

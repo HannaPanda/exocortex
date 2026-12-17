@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-371 routes are reachable from at least one client; 223 from all three.
+378 routes are reachable from at least one client; 226 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -46,6 +46,7 @@ reorder routes shipped with no way to them in the browser.
 | `DELETE /api/eval-cases/:x` | ✓ | · | ✓ | `exo_eval_case_delete` |
 | `DELETE /api/eval-runs/:x` | ✓ | · | ✓ | `exo_eval_run_delete` |
 | `DELETE /api/large-uploads/:x` | ✓ | ✓ | ✓ | `exo_attachment_large_upload_abort` |
+| `DELETE /api/me/ai-connections/:x` | ✓ | ✓ | ✓ | `exo_ai_connection_delete` |
 | `DELETE /api/me/api-tokens/:x` | ✓ | · | · | — |
 | `DELETE /api/me/calendars/:x` | ✓ | ✓ | ✓ | `exo_calendar_account_disconnect` |
 | `DELETE /api/me/connections/:x` | ✓ | · | · | — |
@@ -128,6 +129,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/features` | ✓ | ✓ | ✓ | `exo_features` |
 | `GET /api/large-uploads/:x` | ✓ | ✓ | ✓ | `exo_attachment_large_upload_get` |
 | `GET /api/mcp/clients/:x` | ✓ | · | · | — |
+| `GET /api/me/ai-connections` | ✓ | ✓ | ✓ | `exo_ai_connections` |
 | `GET /api/me/api-tokens` | ✓ | · | · | — |
 | `GET /api/me/calendars` | ✓ | ✓ | ✓ | `exo_calendar_accounts` |
 | `GET /api/me/connections` | ✓ | · | · | — |
@@ -228,6 +230,8 @@ reorder routes shipped with no way to them in the browser.
 | `PATCH /api/entities/:x` | ✓ | ✓ | ✓ | `exo_entity_update` |
 | `PATCH /api/eval-attempts/:x/review` | ✓ | · | ✓ | `exo_eval_attempt_review` |
 | `PATCH /api/eval-cases/:x` | ✓ | · | ✓ | `exo_eval_case_update` |
+| `PATCH /api/me/ai-connections/:x` | ✓ | · | ✓ | `exo_ai_connection_update` |
+| `PATCH /api/me/ai-connections/routes/:x` | ✓ | ✓ | ✓ | `exo_ai_connection_route_set` |
 | `PATCH /api/me/calendars/:x` | ✓ | · | ✓ | `exo_calendar_account_update` |
 | `PATCH /api/me/knowledge-map-appearance` | · | ✓ | ✓ | `exo_knowledge_map_appearance_set` |
 | `PATCH /api/me/notification-preferences` | ✓ | ✓ | ✓ | `exo_notification_preference_set` |
@@ -319,6 +323,9 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/invitations/accept` | ✓ | · | · | — |
 | `POST /api/invitations/preview` | ✓ | · | · | — |
 | `POST /api/large-uploads/:x/complete` | ✓ | · | ✓ | `exo_attachment_large_upload_complete` |
+| `POST /api/me/ai-connections` | ✓ | · | ✓ | `exo_ai_connection_create` |
+| `POST /api/me/ai-connections/:x/test` | ✓ | · | ✓ | `exo_ai_connection_test` |
+| `POST /api/me/ai-connections/test` | ✓ | · | ✓ | `exo_ai_connection_test` |
 | `POST /api/me/api-tokens` | ✓ | · | · | — |
 | `POST /api/me/calendars` | ✓ | · | ✓ | `exo_calendar_account_connect` |
 | `POST /api/me/calendars/:x/sync` | ✓ | ✓ | ✓ | `exo_calendar_account_sync` |
@@ -398,7 +405,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-88 of them. Each is covered by a documented exemption; the reasons
+92 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -439,6 +446,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `PATCH /api/ai/conversations/:x/sources/:x`
 - `PATCH /api/eval-attempts/:x/review` (reachable from MCP)
 - `PATCH /api/eval-cases/:x` (reachable from MCP)
+- `PATCH /api/me/ai-connections/:x` (reachable from MCP)
 - `PATCH /api/me/calendars/:x` (reachable from MCP)
 - `PATCH /api/workspaces/:x/mcp-servers/:x`
 - `PATCH /api/workspaces/:x/mcp-servers/:x/tools`
@@ -468,6 +476,9 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/invitations/accept`
 - `POST /api/invitations/preview`
 - `POST /api/large-uploads/:x/complete` (reachable from MCP)
+- `POST /api/me/ai-connections` (reachable from MCP)
+- `POST /api/me/ai-connections/:x/test` (reachable from MCP)
+- `POST /api/me/ai-connections/test` (reachable from MCP)
 - `POST /api/me/api-tokens`
 - `POST /api/me/calendars` (reachable from MCP)
 - `POST /api/me/calendars/test` (reachable from MCP)
@@ -496,6 +507,9 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_agent_profile_delete` — mcp: Deletes an agent profile (issue #143, ADR-071). A profile is what holds a run of the built-in AI; a run that could write the rules it runs under would not be held by them, so the API refuses it too.
 - `exo_agent_profile_duplicate` — mcp: Copies an agent profile (issue #143, ADR-071). A profile is what holds a run of the built-in AI; a run that could write the rules it runs under would not be held by them, so the API refuses it too.
 - `exo_agent_profile_update` — mcp: Changes an agent profile (issue #143, ADR-071). A profile is what holds a run of the built-in AI; a run that could write the rules it runs under would not be held by them, so the API refuses it too.
+- `exo_ai_connection_create` — mcp: A provider key (issue #406, ADR-129) may be handed in by a person's own token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs, and the API refuses it from a run's service token as well. The tool takes a key or sends one to a provider, so it stays off the built-in AI's surface; listing, deleting and ordering connections are on both.
+- `exo_ai_connection_test` — mcp: A provider key (issue #406, ADR-129) may be handed in by a person's own token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs, and the API refuses it from a run's service token as well. The tool takes a key or sends one to a provider, so it stays off the built-in AI's surface; listing, deleting and ordering connections are on both.
+- `exo_ai_connection_update` — mcp: A provider key (issue #406, ADR-129) may be handed in by a person's own token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs, and the API refuses it from a run's service token as well. The tool takes a key or sends one to a provider, so it stays off the built-in AI's surface; listing, deleting and ordering connections are on both.
 - `exo_ai_run_cancel` — mcp: Cancels an AI run. Same reason, with teeth: the run it would most easily reach is its own.
 - `exo_ai_run_get` — mcp: Reads the state of an AI run. The built-in AI is the thing being read; a model watching its own run spends tokens on the tokens it is spending.
 - `exo_ai_run_inspect` — mcp: Reads the timeline and context composition of an AI run. Same reason as `exo_ai_run_get`: the built-in AI is the thing being inspected.

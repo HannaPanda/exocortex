@@ -1,6 +1,6 @@
 # ADR-129: A credential has an owner, and a call names its purpose
 
-Status: accepted (stage 1 of 4 built; stages 2 to 4 follow under the same issue)
+Status: accepted (stages 1 and 2 of 4 built; stages 3 and 4 follow under the same issue)
 Date: 2026-12-16
 Issue: #406 (stage 1), relates to #405, #187, #147, #152 to #155
 Amends ADR-023 (the workspace key table), ADR-083 (whose key a preset uses),
@@ -141,6 +141,56 @@ subscription model (`AiModel.provider = 'cline'`) resolves to the deployment's
    token, so `chat` can list `USER`; the Synthetic preset of #405 as a
    connection provider. Before a personal subscription key goes live, no
    personal key may be global or pay for somebody else's run.
+
+   **Built 2026-12-17.** What stage 2 decided on the way:
+
+   - _Who a run acts for._ Every run of the built-in AI acts for its
+     `createdById`, whatever queued it: the browser, a token over MCP, a run
+     carried on after a question, a proposal or a subtask, an eval, a
+     workflow node or an automation's work item (the rule's owner). The
+     service token was not needed for this: the worker reads the person off
+     the run's row, and the job still carries only ids. `chat` is
+     `USER` → `WORKSPACE` → `SYSTEM`; a person without a connection for the
+     model's provider runs exactly as before.
+   - _Pinned when queued._ The API asks `pinChatConnection` when it creates
+     the run and keeps the person's own connection on `AiRun.connectionId`
+     (no foreign key). The worker names it explicitly, so a connection
+     switched off (`connection_disabled`) or deleted (`connection_not_found`)
+     while the run waited refuses the run with the diagnosis
+     `connectionRefused`, instead of the run moving on to a workspace's or the
+     deployment's key, which is what absence alone would have allowed.
+   - _The person's order._ `ai_connection_route` holds, per person and purpose
+     (`chat` only, a check constraint), an ordered list of their own
+     connection ids. The first one serving the model's provider is the
+     connection the person chose, handed to the resolver explicitly, which
+     also settles two connections for one provider (`connection_ambiguous`
+     otherwise). The ones after it are the person's own fallbacks
+     (`planPersonalFallbacks`): only `USER` connections of the same person,
+     never a workspace's or the deployment's, never `ai.subscriptionFallback`,
+     only before the first fragment and only for "not now" (402, 408, 429,
+     5xx, no answer), with the model translated through the presets'
+     OpenRouter equivalents. Each switch is a `connection` event on the run,
+     without a key; without an order the run ends with
+     `personalProviderFailed`. A person's fallbacks are not an operational
+     event: the admins hear nothing of them (ADR-111).
+   - _A key comes from a person._ Creating a connection, replacing its key
+     and testing one take the key, so they are refused from a run's service
+     token (`ai_connection_secret_from_run`) and their tools are off the
+     built-in AI's surface (`SURFACE_EXEMPT`); listing, deleting and ordering
+     are on both. Testing a stored key decrypts it in the API for the one free
+     check request (`GET /key` at OpenRouter, `GET /v2/quotas` at Synthetic),
+     which is the process making that call; nothing else in the API reads a
+     key back.
+   - _Synthetic_ (issue #405) is a provider, a preset with its own dialect
+     and a `USER`-only connection: no `SYSTEM_CREDENTIAL_REFS` entry, and the
+     model menu lists its models only for people with an active connection.
+   - _Left for later._ The companions of a run whose own turns are paid by a
+     personal subscription (tool routing, vision, a configured compaction
+     model) are paid by the person's own OpenRouter connection when they have
+     one and by the workspace's or the deployment's otherwise; title, symbol,
+     requested compaction and the search's short answer stay `unattributed`
+     and so cannot reach a `USER`-only provider. Both are stage 3.
+
 3. **Stage 3.** The background work moves onto explicit policies: the
    boot-time `routeByModel` provider (overview pages, memory capture and
    consolidation, automations' `AI_RUN`), the API's checkpoint summary, the

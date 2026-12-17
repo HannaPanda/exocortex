@@ -381,6 +381,11 @@ architecture decision behind it, so the details are one search away.
   item beforehand, whose text its runs may then update by themselves, adding
   new pages inside a granted branch (ADR-118, ADR-121)
 - per-workspace API keys (BYOK), a one-time budget per run and a usage view
+- personal AI provider connections (OpenRouter, Synthetic, Cline until it
+  ends): a person's own key pays their chats, is never usable by anybody else,
+  and only the person's own order steps in when it refuses before answering;
+  a connection switched off or deleted while a run waited refuses that run
+  (#406, #405, ADR-129)
 - work items for delegated work: a goal, acceptance criteria, context and
   result pages, a budget and a due date, handed between people, agent
   accounts and the built-in AI in any direction, with a status that is a
