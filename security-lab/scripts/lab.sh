@@ -15,6 +15,9 @@
 #   pnpm security-lab:sandbox  #180 against the build's container broker, on
 #                              the host and while the lab is down (stage 3b);
 #                              --pr as in CI, --release requires the TeX images
+#   pnpm security-lab:release  the release suite: static --release, sandbox
+#                              --release, up, test, zap, down, and one report
+#                              (stage 3b); --active as for zap
 #   bash security-lab/scripts/lab.sh status
 #
 # Environment:
@@ -455,7 +458,7 @@ cmd_static() {
 # OWASP ZAP (stage 3a) against the running lab, from the gateway's network
 # namespace: it reaches the lab's origin and nothing else. Passive unless asked
 # twice: `--active` and SECURITY_LAB_ZAP_ACTIVE=1. Never in the PR suite; the
-# release suite of stage 3b calls this.
+# release suite (`release`) calls this.
 ZAP_STATE="$STATE_DIR/zap"
 ZAP_REPORTS="$REPORT_DIR/zap"
 ZAP_EXCEPTIONS="$LAB_DIR/zap/exceptions.json"
@@ -561,6 +564,84 @@ cmd_sandbox() {
   ok "Sandbox check green."
 }
 
+# --- release ------------------------------------------------------------------------
+# The release suite (stage 3b): every part, one after another, never two heavy
+# ones at once, and one report for the commit. Unlike the PR suite it scans
+# the images, requires the TeX images and runs ZAP:
+#
+#   static --release   Semgrep, Trivy for dependencies, configuration, images
+#   sandbox --release  the container broker (#180), every TeX image required
+#   up, test           the lab and the PR suite against it
+#   zap                passive; active only with --active and
+#                      SECURITY_LAB_ZAP_ACTIVE=1, as for `zap` itself
+#   down               always, also after a red part or an interruption
+#
+# A red part does not stop the run: the report says what each part found.
+# Written to security-lab/reports/release/ (release.json, release.md) with the
+# commit, the time, the Trivy database's date and the numbers of each part.
+RELEASE_REPORTS="$REPORT_DIR/release"
+
+cmd_release() {
+  local zap_args=()
+  case "${1:-}" in
+    '') ;;
+    --active)
+      [ "${SECURITY_LAB_ZAP_ACTIVE:-0}" = 1 ] || fail "The active scan attacks the lab and needs a second yes." \
+        "Run it as: SECURITY_LAB_ZAP_ACTIVE=1 pnpm security-lab:release --active"
+      zap_args=(--active) ;;
+    *) fail "Unknown option for release: $1" "Allowed: --active (with SECURITY_LAB_ZAP_ACTIVE=1)." ;;
+  esac
+  require_docker
+  if pgrep -f 'scripts/(build|deploy)\.sh' >/dev/null 2>&1; then
+    fail "scripts/build.sh or scripts/deploy.sh is running." "The release suite and a build together do not fit beside the live units."
+  fi
+  if [ -n "$(docker ps -q --filter "label=com.docker.compose.project=$PROJECT")" ]; then
+    fail "The lab is up." "The release suite starts from nothing: pnpm security-lab:down first."
+  fi
+
+  local self="$LAB_DIR/scripts/lab.sh" started commit dirty artefacts
+  started=$(date -u +%Y-%m-%dT%H:%M:%S.000Z)
+  commit=$(git -C "$ROOT_DIR" rev-parse HEAD)
+  dirty=0
+  [ -n "$(git -C "$ROOT_DIR" status --porcelain)" ] && dirty=1
+  artefacts=$(cat "$ROOT_DIR/.build-marker" 2>/dev/null || true)
+  mkdir -p "$RELEASE_REPORTS"
+  rm -f "$RELEASE_REPORTS"/*
+  # Whatever happens from here on, the lab does not outlive the run.
+  trap 'teardown >/dev/null 2>&1 || true' EXIT
+  [ "$dirty" = 1 ] && warn "Uncommitted changes: the report will say this run cannot stand for the commit."
+  [ "$artefacts" = "$commit" ] || warn "The build artefacts are not this commit's (.build-marker): run bash scripts/build.sh first, or the report says so."
+
+  local s_static=0 s_sandbox=0 s_up=0 s_test=1 s_zap=1 s_down=0
+  step "Release 1 of 5 — static checks with images (static --release)"
+  bash "$self" static --release || s_static=$?
+  step "Release 2 of 5 — the container broker (sandbox --release)"
+  bash "$self" sandbox --release || s_sandbox=$?
+  step "Release 3 of 5 — the lab and the PR suite (up, test)"
+  bash "$self" up || s_up=$?
+  if [ "$s_up" -eq 0 ]; then
+    s_test=0
+    bash "$self" test || s_test=$?
+    step "Release 4 of 5 — OWASP ZAP (${zap_args[*]:-passive})"
+    s_zap=0
+    bash "$self" zap ${zap_args[@]+"${zap_args[@]}"} || s_zap=$?
+  else
+    warn "The lab did not come up; the suite and ZAP count as not run."
+  fi
+  step "Release 5 of 5 — taking the lab apart"
+  bash "$self" down || s_down=$?
+  trap - EXIT
+
+  step "The release report"
+  local verdict=0
+  host_node "release report" "$LAB_DIR/scripts/release-report.mjs" "$REPORT_DIR" "$started" \
+    "$commit" "$dirty" "$artefacts" \
+    "static=$s_static,sandbox=$s_sandbox,up=$s_up,test=$s_test,zap=$s_zap,down=$s_down" || verdict=$?
+  info "security-lab/reports/release/release.md and release.json."
+  [ "$verdict" -eq 0 ] || fail "The release suite is red." "Read security-lab/reports/release/release.md."
+  ok "Release suite green."
+}
+
 cmd_status() {
   require_docker
   local left
@@ -580,12 +661,13 @@ case "${1:-}" in
   static) cmd_static "${2:-}" ;;
   zap) cmd_zap "${2:-}" ;;
   sandbox) cmd_sandbox "${2:-}" ;;
+  release) cmd_release "${2:-}" ;;
   status) cmd_status ;;
   -h|--help|'')
-    sed -n '2,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,33p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
     ;;
   *)
-    echo "Unknown command: $1 (allowed: up, test, down, reset, static, zap, sandbox, status)" >&2
+    echo "Unknown command: $1 (allowed: up, test, down, reset, static, zap, sandbox, release, status)" >&2
     exit 2
     ;;
 esac
