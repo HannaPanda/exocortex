@@ -17053,8 +17053,8 @@
       "output": "aec26faf41052e8c"
     },
     "features.eigene-ki-verbindungen.details.p2": {
-      "source": "9443e2a874f99254",
-      "output": "9ae1b11314c8d887"
+      "source": "152fa919a055bc24",
+      "output": "cde95e7a41520d09"
     },
     "features.eigene-ki-verbindungen.details.p3": {
       "source": "846387ccf7f69ec2",
@@ -24272,14 +24272,6 @@
       "source": "fd184691f9867a82",
       "output": "11fb682be0a0233d"
     },
-    "settings.dialog.sections.providers.intro": {
-      "source": "d69365aa66e3c883",
-      "output": "134334e0d6d276e4"
-    },
-    "settings.dialog.sections.providers.label": {
-      "source": "4841e547fcd48441",
-      "output": "2c4aed90f68a9826"
-    },
     "settings.dialog.sections.appearance.intro": {
       "source": "0300e115de7bc50d",
       "output": "0a16aafb6da4ad7b"
@@ -24367,6 +24359,14 @@
     "settings.dialog.sections.overrides.label": {
       "source": "d20696aefe1191f4",
       "output": "1e99b90f251bc765"
+    },
+    "settings.dialog.sections.providers.intro": {
+      "source": "d69365aa66e3c883",
+      "output": "134334e0d6d276e4"
+    },
+    "settings.dialog.sections.providers.label": {
+      "source": "4841e547fcd48441",
+      "output": "2c4aed90f68a9826"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -29296,14 +29296,6 @@
       "source": "8bcea40eef8b74d2",
       "output": "592fa572a4edc20d"
     },
-    "shell.paletteCommands.settingsSections.providers.keywords": {
-      "source": "63e62667f63fb322",
-      "output": "affbc3f8d062b439"
-    },
-    "shell.paletteCommands.settingsSections.providers.label": {
-      "source": "f15a4f674d28b8c8",
-      "output": "94c3807661e3f887"
-    },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
       "source": "2446fc129821c48f",
       "output": "9a2503215fb5f378"
@@ -29391,6 +29383,14 @@
     "shell.paletteCommands.settingsSections.overrides.label": {
       "source": "995bd61a78153773",
       "output": "2fe0277423d7e834"
+    },
+    "shell.paletteCommands.settingsSections.providers.keywords": {
+      "source": "63e62667f63fb322",
+      "output": "affbc3f8d062b439"
+    },
+    "shell.paletteCommands.settingsSections.providers.label": {
+      "source": "f15a4f674d28b8c8",
+      "output": "94c3807661e3f887"
     },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
@@ -49911,8 +49911,8 @@
       "output": "f380945a87ff3b32"
     },
     "features.eigene-ki-verbindungen.details.p2": {
-      "source": "9443e2a874f99254",
-      "output": "1f42913f73a42bb8"
+      "source": "152fa919a055bc24",
+      "output": "7a547dbef177ab38"
     },
     "features.eigene-ki-verbindungen.details.p3": {
       "source": "846387ccf7f69ec2",
@@ -57130,14 +57130,6 @@
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
     },
-    "settings.dialog.sections.providers.intro": {
-      "source": "d69365aa66e3c883",
-      "output": "fff5010217868bdc"
-    },
-    "settings.dialog.sections.providers.label": {
-      "source": "4841e547fcd48441",
-      "output": "017d2cbb9bda2d31"
-    },
     "settings.dialog.sections.appearance.intro": {
       "source": "0300e115de7bc50d",
       "output": "5da285aac6f3ce7a"
@@ -57225,6 +57217,14 @@
     "settings.dialog.sections.overrides.label": {
       "source": "d20696aefe1191f4",
       "output": "f7f31ce22fb4695b"
+    },
+    "settings.dialog.sections.providers.intro": {
+      "source": "d69365aa66e3c883",
+      "output": "fff5010217868bdc"
+    },
+    "settings.dialog.sections.providers.label": {
+      "source": "4841e547fcd48441",
+      "output": "017d2cbb9bda2d31"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -62154,14 +62154,6 @@
       "source": "8bcea40eef8b74d2",
       "output": "e70f16b9741043a9"
     },
-    "shell.paletteCommands.settingsSections.providers.keywords": {
-      "source": "63e62667f63fb322",
-      "output": "011be52e85a741fe"
-    },
-    "shell.paletteCommands.settingsSections.providers.label": {
-      "source": "f15a4f674d28b8c8",
-      "output": "b2a1ff46096c31ab"
-    },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
       "source": "2446fc129821c48f",
       "output": "8994f3d4ce121e13"
@@ -62249,6 +62241,14 @@
     "shell.paletteCommands.settingsSections.overrides.label": {
       "source": "995bd61a78153773",
       "output": "cc90434b120f51d9"
+    },
+    "shell.paletteCommands.settingsSections.providers.keywords": {
+      "source": "63e62667f63fb322",
+      "output": "011be52e85a741fe"
+    },
+    "shell.paletteCommands.settingsSections.providers.label": {
+      "source": "f15a4f674d28b8c8",
+      "output": "b2a1ff46096c31ab"
     },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
@@ -82769,8 +82769,8 @@
       "output": "586b201430a1459a"
     },
     "features.eigene-ki-verbindungen.details.p2": {
-      "source": "9443e2a874f99254",
-      "output": "954cc1dbd0f8cfd1"
+      "source": "152fa919a055bc24",
+      "output": "e578c357e3f91096"
     },
     "features.eigene-ki-verbindungen.details.p3": {
       "source": "846387ccf7f69ec2",
@@ -89988,14 +89988,6 @@
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
     },
-    "settings.dialog.sections.providers.intro": {
-      "source": "d69365aa66e3c883",
-      "output": "2bed0afead4589e2"
-    },
-    "settings.dialog.sections.providers.label": {
-      "source": "4841e547fcd48441",
-      "output": "0b82237b9e752924"
-    },
     "settings.dialog.sections.appearance.intro": {
       "source": "0300e115de7bc50d",
       "output": "9935dbe1bd0e6f48"
@@ -90083,6 +90075,14 @@
     "settings.dialog.sections.overrides.label": {
       "source": "d20696aefe1191f4",
       "output": "7b21b193d3897fd6"
+    },
+    "settings.dialog.sections.providers.intro": {
+      "source": "d69365aa66e3c883",
+      "output": "2bed0afead4589e2"
+    },
+    "settings.dialog.sections.providers.label": {
+      "source": "4841e547fcd48441",
+      "output": "0b82237b9e752924"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -95012,14 +95012,6 @@
       "source": "8bcea40eef8b74d2",
       "output": "2434dc8fd4ae53e7"
     },
-    "shell.paletteCommands.settingsSections.providers.keywords": {
-      "source": "63e62667f63fb322",
-      "output": "633671396703f8fd"
-    },
-    "shell.paletteCommands.settingsSections.providers.label": {
-      "source": "f15a4f674d28b8c8",
-      "output": "1069db2e9c8254e0"
-    },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
       "source": "2446fc129821c48f",
       "output": "0a9d8b266341c26a"
@@ -95107,6 +95099,14 @@
     "shell.paletteCommands.settingsSections.overrides.label": {
       "source": "995bd61a78153773",
       "output": "8fd2c3114afb9b36"
+    },
+    "shell.paletteCommands.settingsSections.providers.keywords": {
+      "source": "63e62667f63fb322",
+      "output": "633671396703f8fd"
+    },
+    "shell.paletteCommands.settingsSections.providers.label": {
+      "source": "f15a4f674d28b8c8",
+      "output": "1069db2e9c8254e0"
     },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
@@ -115627,8 +115627,8 @@
       "output": "5b8d8940024c9168"
     },
     "features.eigene-ki-verbindungen.details.p2": {
-      "source": "9443e2a874f99254",
-      "output": "f561fa012507a315"
+      "source": "152fa919a055bc24",
+      "output": "263ff680ba564c99"
     },
     "features.eigene-ki-verbindungen.details.p3": {
       "source": "846387ccf7f69ec2",
@@ -122846,14 +122846,6 @@
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
     },
-    "settings.dialog.sections.providers.intro": {
-      "source": "d69365aa66e3c883",
-      "output": "04386b3b4ca471e5"
-    },
-    "settings.dialog.sections.providers.label": {
-      "source": "4841e547fcd48441",
-      "output": "a37167493447ebc2"
-    },
     "settings.dialog.sections.appearance.intro": {
       "source": "0300e115de7bc50d",
       "output": "3be3b865e9a22007"
@@ -122941,6 +122933,14 @@
     "settings.dialog.sections.overrides.label": {
       "source": "d20696aefe1191f4",
       "output": "9d9be489ea02921e"
+    },
+    "settings.dialog.sections.providers.intro": {
+      "source": "d69365aa66e3c883",
+      "output": "04386b3b4ca471e5"
+    },
+    "settings.dialog.sections.providers.label": {
+      "source": "4841e547fcd48441",
+      "output": "a37167493447ebc2"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -127870,14 +127870,6 @@
       "source": "8bcea40eef8b74d2",
       "output": "5091e364318e5e1c"
     },
-    "shell.paletteCommands.settingsSections.providers.keywords": {
-      "source": "63e62667f63fb322",
-      "output": "5fca425b8505f34d"
-    },
-    "shell.paletteCommands.settingsSections.providers.label": {
-      "source": "f15a4f674d28b8c8",
-      "output": "e9d67a9272404a06"
-    },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
       "source": "2446fc129821c48f",
       "output": "3e0bae4f901cfca3"
@@ -127965,6 +127957,14 @@
     "shell.paletteCommands.settingsSections.overrides.label": {
       "source": "995bd61a78153773",
       "output": "9ac1d532b71c72e7"
+    },
+    "shell.paletteCommands.settingsSections.providers.keywords": {
+      "source": "63e62667f63fb322",
+      "output": "5fca425b8505f34d"
+    },
+    "shell.paletteCommands.settingsSections.providers.label": {
+      "source": "f15a4f674d28b8c8",
+      "output": "e9d67a9272404a06"
     },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
@@ -148485,8 +148485,8 @@
       "output": "d07f792e007c47db"
     },
     "features.eigene-ki-verbindungen.details.p2": {
-      "source": "9443e2a874f99254",
-      "output": "67dfb24d664b5b13"
+      "source": "152fa919a055bc24",
+      "output": "85ddff31b30ef14f"
     },
     "features.eigene-ki-verbindungen.details.p3": {
       "source": "846387ccf7f69ec2",
@@ -155704,14 +155704,6 @@
       "source": "fd184691f9867a82",
       "output": "11fb682be0a0233d"
     },
-    "settings.dialog.sections.providers.intro": {
-      "source": "d69365aa66e3c883",
-      "output": "c562635b17ebefa9"
-    },
-    "settings.dialog.sections.providers.label": {
-      "source": "4841e547fcd48441",
-      "output": "9a84555e058f33e5"
-    },
     "settings.dialog.sections.appearance.intro": {
       "source": "0300e115de7bc50d",
       "output": "897ea012c2640a34"
@@ -155799,6 +155791,14 @@
     "settings.dialog.sections.overrides.label": {
       "source": "d20696aefe1191f4",
       "output": "897b6da222706f49"
+    },
+    "settings.dialog.sections.providers.intro": {
+      "source": "d69365aa66e3c883",
+      "output": "c562635b17ebefa9"
+    },
+    "settings.dialog.sections.providers.label": {
+      "source": "4841e547fcd48441",
+      "output": "9a84555e058f33e5"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -160728,14 +160728,6 @@
       "source": "8bcea40eef8b74d2",
       "output": "a14505d655d3da55"
     },
-    "shell.paletteCommands.settingsSections.providers.keywords": {
-      "source": "63e62667f63fb322",
-      "output": "827e036e31dc8c8e"
-    },
-    "shell.paletteCommands.settingsSections.providers.label": {
-      "source": "f15a4f674d28b8c8",
-      "output": "3ee667232ddabe2d"
-    },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
       "source": "2446fc129821c48f",
       "output": "9acbfec66bb6f0f6"
@@ -160823,6 +160815,14 @@
     "shell.paletteCommands.settingsSections.overrides.label": {
       "source": "995bd61a78153773",
       "output": "2f63211750b3518c"
+    },
+    "shell.paletteCommands.settingsSections.providers.keywords": {
+      "source": "63e62667f63fb322",
+      "output": "827e036e31dc8c8e"
+    },
+    "shell.paletteCommands.settingsSections.providers.label": {
+      "source": "f15a4f674d28b8c8",
+      "output": "3ee667232ddabe2d"
     },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
@@ -181343,8 +181343,8 @@
       "output": "48f8b8ea3535b08d"
     },
     "features.eigene-ki-verbindungen.details.p2": {
-      "source": "9443e2a874f99254",
-      "output": "c4c8f51999da2ff5"
+      "source": "152fa919a055bc24",
+      "output": "1aaab6556c2a888b"
     },
     "features.eigene-ki-verbindungen.details.p3": {
       "source": "846387ccf7f69ec2",
@@ -188562,14 +188562,6 @@
       "source": "fd184691f9867a82",
       "output": "1b127c358de26517"
     },
-    "settings.dialog.sections.providers.intro": {
-      "source": "d69365aa66e3c883",
-      "output": "70c65ed2bfd5408d"
-    },
-    "settings.dialog.sections.providers.label": {
-      "source": "4841e547fcd48441",
-      "output": "4a3586f88bf6d10e"
-    },
     "settings.dialog.sections.appearance.intro": {
       "source": "0300e115de7bc50d",
       "output": "997434b2410c631c"
@@ -188657,6 +188649,14 @@
     "settings.dialog.sections.overrides.label": {
       "source": "d20696aefe1191f4",
       "output": "d1bb9c6be88a3c11"
+    },
+    "settings.dialog.sections.providers.intro": {
+      "source": "d69365aa66e3c883",
+      "output": "70c65ed2bfd5408d"
+    },
+    "settings.dialog.sections.providers.label": {
+      "source": "4841e547fcd48441",
+      "output": "4a3586f88bf6d10e"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -193586,14 +193586,6 @@
       "source": "8bcea40eef8b74d2",
       "output": "3dd7b88e5200cfbc"
     },
-    "shell.paletteCommands.settingsSections.providers.keywords": {
-      "source": "63e62667f63fb322",
-      "output": "5922cdc72c94355d"
-    },
-    "shell.paletteCommands.settingsSections.providers.label": {
-      "source": "f15a4f674d28b8c8",
-      "output": "c27e70ae5ae01562"
-    },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
       "source": "2446fc129821c48f",
       "output": "4049051b7eceff38"
@@ -193681,6 +193673,14 @@
     "shell.paletteCommands.settingsSections.overrides.label": {
       "source": "995bd61a78153773",
       "output": "1459052e0cef74e6"
+    },
+    "shell.paletteCommands.settingsSections.providers.keywords": {
+      "source": "63e62667f63fb322",
+      "output": "5922cdc72c94355d"
+    },
+    "shell.paletteCommands.settingsSections.providers.label": {
+      "source": "f15a4f674d28b8c8",
+      "output": "c27e70ae5ae01562"
     },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
@@ -214201,8 +214201,8 @@
       "output": "befe08eea273dc0f"
     },
     "features.eigene-ki-verbindungen.details.p2": {
-      "source": "9443e2a874f99254",
-      "output": "4e42b9a92dd6cf40"
+      "source": "152fa919a055bc24",
+      "output": "26f753dab248eadb"
     },
     "features.eigene-ki-verbindungen.details.p3": {
       "source": "846387ccf7f69ec2",
@@ -221420,14 +221420,6 @@
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
     },
-    "settings.dialog.sections.providers.intro": {
-      "source": "d69365aa66e3c883",
-      "output": "7354fd1984addb34"
-    },
-    "settings.dialog.sections.providers.label": {
-      "source": "4841e547fcd48441",
-      "output": "94faef448c97aaaa"
-    },
     "settings.dialog.sections.appearance.intro": {
       "source": "0300e115de7bc50d",
       "output": "303b5606375d15fd"
@@ -221515,6 +221507,14 @@
     "settings.dialog.sections.overrides.label": {
       "source": "d20696aefe1191f4",
       "output": "2d39974739d548a2"
+    },
+    "settings.dialog.sections.providers.intro": {
+      "source": "d69365aa66e3c883",
+      "output": "7354fd1984addb34"
+    },
+    "settings.dialog.sections.providers.label": {
+      "source": "4841e547fcd48441",
+      "output": "94faef448c97aaaa"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -226444,14 +226444,6 @@
       "source": "8bcea40eef8b74d2",
       "output": "0a8a9ff9b9a20ecd"
     },
-    "shell.paletteCommands.settingsSections.providers.keywords": {
-      "source": "63e62667f63fb322",
-      "output": "a029a807a3769d8e"
-    },
-    "shell.paletteCommands.settingsSections.providers.label": {
-      "source": "f15a4f674d28b8c8",
-      "output": "a1ae6eca1b4d2383"
-    },
     "shell.paletteCommands.settingsSections.appearance.keywords": {
       "source": "2446fc129821c48f",
       "output": "6b533621fbfccbb0"
@@ -226539,6 +226531,14 @@
     "shell.paletteCommands.settingsSections.overrides.label": {
       "source": "995bd61a78153773",
       "output": "82f259a80a515171"
+    },
+    "shell.paletteCommands.settingsSections.providers.keywords": {
+      "source": "63e62667f63fb322",
+      "output": "a029a807a3769d8e"
+    },
+    "shell.paletteCommands.settingsSections.providers.label": {
+      "source": "f15a4f674d28b8c8",
+      "output": "a1ae6eca1b4d2383"
     },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",

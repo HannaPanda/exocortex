@@ -1,6 +1,6 @@
 # ADR-129: A credential has an owner, and a call names its purpose
 
-Status: accepted (stages 1 and 2 of 4 built; stages 3 and 4 follow under the same issue)
+Status: accepted (stages 1 to 3 of 4 built; stage 4 follows under the same issue)
 Date: 2026-12-16
 Issue: #406 (stage 1), relates to #405, #187, #147, #152 to #155
 Amends ADR-023 (the workspace key table), ADR-083 (whose key a preset uses),
@@ -189,14 +189,89 @@ subscription model (`AiModel.provider = 'cline'`) resolves to the deployment's
      model) are paid by the person's own OpenRouter connection when they have
      one and by the workspace's or the deployment's otherwise; title, symbol,
      requested compaction and the search's short answer stay `unattributed`
-     and so cannot reach a `USER`-only provider. Both are stage 3.
+     and so cannot reach a `USER`-only provider. Both are stage 3, which
+     settled them (below).
 
 3. **Stage 3.** The background work moves onto explicit policies: the
    boot-time `routeByModel` provider (overview pages, memory capture and
    consolidation, automations' `AI_RUN`), the API's checkpoint summary, the
    decisions outside a run, the PDF fallback and the embeddings (with #153 to
-   #155: one model space for index and query, a fingerprint per index). Until
-   then they read the deployment's keys directly, exactly as before.
+   #155: one model space for index and query, a fingerprint per index).
+
+   **Built 2026-12-17.** Every one of the 31 entry points now asks the
+   resolver with a purpose, a principal and, where it is narrower than the
+   purpose's policy, an explicit list of scopes. What stage 3 decided:
+
+   | Purpose                                                                   | Principal                             | Policy                          |
+   | ------------------------------------------------------------------------- | ------------------------------------- | ------------------------------- |
+   | `chat`                                                                    | the run's `createdById`               | `USER` → `WORKSPACE` → `SYSTEM` |
+   | `image`, `title`, `icon`, `search_answer`, `compaction`, `fill`           | the person who asked                  | `USER` → `WORKSPACE` → `SYSTEM` |
+   | `automation` in the owner's personal workspace                            | the rule's owner                      | `USER` → `WORKSPACE` → `SYSTEM` |
+   | `automation` anywhere else, an automatic `fill` in a shared one           | `system` (fill: the author, narrowed) | `WORKSPACE` → `SYSTEM`          |
+   | an overview page's own cover (`image`)                                    | `system`                              | `WORKSPACE` → `SYSTEM`          |
+   | `checkpoint`, `memory`, `overview`, `decision`, `embedding`, `extraction` | `system`                              | `SYSTEM`                        |
+   - _What a person asks for outside a run_ (a title, a page symbol, the
+     search's short answer, a requested compaction, a picture, an AI column)
+     is the same spending as their chat and resolves the same way: their own
+     connection for the model's provider when they have one, exactly as
+     before when they do not. Title, symbol and compaction no longer fail on
+     a Synthetic conversation.
+   - _A run's companions follow the run's payer_ (`planCompanionConnection`,
+     Johanna's decision of 2026-12-17). A run on a workspace's or the
+     deployment's connection has its companions (tool routing, the second
+     reviewer, pictures described and screened, a configured compaction
+     model) paid there too, never by the person's own OpenRouter key, which
+     stage 2 had done; a run on the person's own connection uses that
+     connection when it can do the job, else the next of the person's
+     connections in their order that can (the only one that can, without an
+     order), else the companion is left out or degraded: no routing question
+     (the keywords choose), no second reviewer (a proposal), no picture
+     description, the run's own model for a summary, a title without AI. A
+     personal run's companion never reaches a workspace's or the deployment's
+     key, and a companion that cannot be paid never stops the run. A
+     companion whose own connection refuses (switched off, not released for
+     the purpose) hands over to the next one in the person's order that serves
+     an equivalent model. A person's own connection tells the admins nothing
+     about its plan or its fallbacks (ADR-111).
+   - _Automations_ (Johanna's decision of 2026-12-17). In the rule owner's
+     personal workspace (the owner is its only member) the owner's own
+     connection pays, ahead of the workspace's and the deployment's. In a
+     workspace somebody else is a member of, an event somebody else caused
+     never spends the owner's personal key: the call carries the principal
+     `system` and the policy `WORKSPACE` → `SYSTEM`, so the workspace's own
+     connection pays when it has one released for `automation` (a workspace
+     connection is released for it from this stage, the migration widened the
+     existing ones), the deployment's otherwise. Before, `AI_RUN` read the
+     deployment's key directly; no rule with that action existed when this was
+     deployed. An automatic AI column follows the same rule for its author.
+   - _Background work_ resolves through the same resolver as `system`, on
+     every call, so a deployment connection switched off stops it: memory
+     capture and its gate, the nightly consolidation, overview digests and
+     compositions (`routeByModelWithKeys`), the checkpoint summary in the API
+     (`resolveDeploymentSecret`), screening and the shadows (a keyed
+     `DecisionProvider`), the hosted PDF reader and every embedding, index and
+     query. An overview page's cover carries `requestedBy: 'overview'` and is
+     never paid by the last editor named on the job. The key these read is the
+     environment variable the deployment's row names, so nothing they spend
+     moved.
+   - _Embeddings stay in one model space._ A person's key never embeds a
+     query in this stage. `embedding_index_space` records per model the
+     dimension and normalisation its vectors were written in
+     (`embeddingSpaceFingerprint`); the first writer records it, the
+     migration recorded it for the vectors that existed (1536, unit length),
+     and a writer or reader in another space under the same model is refused
+     (`EmbeddingSpaceGuard`): the writer before it pays, the reader by
+     answering from full text (ADR-020). A new space is a new model slug and
+     a controlled re-indexing; variable dimensions and local inference stay
+     with #152 to #155.
+   - _Preset-neutral plan refusals._ `isPlanRefusal` reads a 403 from any
+     subscription dialect that speaks of a plan, a subscription, a tier or a
+     model not included, so Synthetic is covered without its wording being
+     known; a 403 from OpenRouter is never one.
+   - _The personal data export_ (ADR-128) lists the person's own connections
+     in `ai-connections.json`: name, provider, hint, status, purposes, place
+     in the chat order; never the key.
+
 4. **Stage 4.** Usage and quota per connection, purpose and run; the run
    inspector names the connection's scope, the billing scope and the routing
    reason; the privacy screens; end-to-end acceptance.
@@ -215,6 +290,8 @@ subscription model (`AiModel.provider = 'cline'`) resolves to the deployment's
 - `usedOwnKey` on `ai_run` stays the record of who paid until stage 4 records
   the connection itself. The inventory found two places that already record it
   imprecisely for subscription runs (the page symbol and the search's short
-  answer store the raw flag, not `ownKeyPays`); they are left for stage 4.
+  answer store the raw flag, not `ownKeyPays`); since stage 3 they record
+  whether the connection that served the model is anybody's but the
+  deployment's, and stage 4 replaces the flag with the connection.
 - Deleting a person deletes their connections (`ON DELETE CASCADE`); deleting
   a workspace deletes its own.

@@ -279,27 +279,28 @@ one. A credential confined to pages or to one workspace is refused.
 
 ### What the archive holds
 
-| File                                | Content                                                                                                                           |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `manifest.json`                     | Format (`exocortex-account-export`, `version: 1`), export and account id, time, counts per file, notes                            |
-| `account.json`                      | Name, email, verification, role, disabled, created, updated                                                                       |
-| `preferences.json`                  | Every other column of `user`: language, time zone, editor, appearance, chat habits                                                |
-| `sessions.json`                     | Each session's creation, last activity, expiry, IP address and user agent; never its token                                        |
-| `login-methods.json`                | Provider and whether a password exists; never the hash or a provider token                                                        |
-| `api-tokens.json`                   | Name, scopes, page confinement, created, last used, expiry, revocation; never the hash or the prefix                              |
-| `oauth-consents.json`               | The applications the person let sign in, with their scopes                                                                        |
-| `memberships.json`                  | Workspace, role, since when; whether it is an agent memory workspace                                                              |
-| `shares-granted.json`               | Shares the person made: page, kind, permission, scope, the grantee's id; never a link token                                       |
-| `shares-received.json`              | Shares the person holds: page, permission, scope; never who granted them                                                          |
-| `comments.json`                     | The person's own comments, with the comment they answer by id                                                                     |
-| `conversations.json`                | The person's own AI chats: their messages and the assistant's answers; a tool message is named by its tool and empty              |
-| `ai-runs.json`                      | Each run the person started: kind, status, model, times, tokens, cost; never the prompt, the answer or reasoning                  |
-| `push-devices.json`                 | Label, accepted kinds, push service host, times; never the push address or its keys                                               |
-| `notification-preferences.json`     | Occasion, channel and mode                                                                                                        |
-| `calendar-accounts.json`            | Name, login name, server, whether it uses its own password; never the secret or the deployment's credential reference             |
-| `uploads.json`                      | Every file the person uploaded and has not deleted: name, type, size, page or chat, and the download route                        |
-| `pages.json`                        | Every page or database the person created in a workspace they are a member of, with its file in the archive or why it was skipped |
-| `pages/<workspace>/<title>-<id>.md` | The page as `GET /api/documents/:id/export/markdown` renders it for the person                                                    |
+| File                                | Content                                                                                                                                     |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `manifest.json`                     | Format (`exocortex-account-export`, `version: 1`), export and account id, time, counts per file, notes                                      |
+| `account.json`                      | Name, email, verification, role, disabled, created, updated                                                                                 |
+| `preferences.json`                  | Every other column of `user`: language, time zone, editor, appearance, chat habits                                                          |
+| `sessions.json`                     | Each session's creation, last activity, expiry, IP address and user agent; never its token                                                  |
+| `login-methods.json`                | Provider and whether a password exists; never the hash or a provider token                                                                  |
+| `api-tokens.json`                   | Name, scopes, page confinement, created, last used, expiry, revocation; never the hash or the prefix                                        |
+| `oauth-consents.json`               | The applications the person let sign in, with their scopes                                                                                  |
+| `memberships.json`                  | Workspace, role, since when; whether it is an agent memory workspace                                                                        |
+| `shares-granted.json`               | Shares the person made: page, kind, permission, scope, the grantee's id; never a link token                                                 |
+| `shares-received.json`              | Shares the person holds: page, permission, scope; never who granted them                                                                    |
+| `comments.json`                     | The person's own comments, with the comment they answer by id                                                                               |
+| `conversations.json`                | The person's own AI chats: their messages and the assistant's answers; a tool message is named by its tool and empty                        |
+| `ai-runs.json`                      | Each run the person started: kind, status, model, times, tokens, cost; never the prompt, the answer or reasoning                            |
+| `push-devices.json`                 | Label, accepted kinds, push service host, times; never the push address or its keys                                                         |
+| `notification-preferences.json`     | Occasion, channel and mode                                                                                                                  |
+| `calendar-accounts.json`            | Name, login name, server, whether it uses its own password; never the secret or the deployment's credential reference                       |
+| `ai-connections.json`               | The person's own AI provider connections: name, provider, the four-character hint, status, purposes, place in the chat order; never the key |
+| `uploads.json`                      | Every file the person uploaded and has not deleted: name, type, size, page or chat, and the download route                                  |
+| `pages.json`                        | Every page or database the person created in a workspace they are a member of, with its file in the archive or why it was skipped           |
+| `pages/<workspace>/<title>-<id>.md` | The page as `GET /api/documents/:id/export/markdown` renders it for the person                                                              |
 
 ### What it leaves out, and why
 
