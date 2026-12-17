@@ -117,3 +117,30 @@ stolen session could do in one click.
 - Membership is the whole test for "alone in a workspace". An agent account
   in a memory workspace counts as another member, so that workspace is kept
   rather than deleted; that errs on the side of keeping content.
+
+## Addendum (2026-12-17, issue #181): "at once" holds for the session check too
+
+The lock removes every session row, and every session check now reads that
+row: Better Auth's cookie cache is off (`SESSION_OPTIONS` in
+`packages/auth/src/auth.ts`), so a session that was ended, by signing out,
+disabling or this lock, is refused on the next request through every way in
+(`SessionGuard`, the realtime handshake, a new collaboration ticket). Three
+ways were weighed:
+
+- **No cache at all** (chosen). One indexed lookup per request. Measured in
+  the security lab with 200 sequential requests per run against two light
+  routes: `/api/session` median 7.1 and 7.7 ms before, 7.8 and 9.1 ms after
+  (p95 10.7 before, 11.4 and 13.1 after); `/api/workspaces` median 8.2 ms
+  before, 9.3 after (p95 12.1 and 13.4). About 1.1 ms more in the median,
+  inside the noise of a route that does any work.
+- **Keep the cache, add a revocation list** (a Redis set of ended sessions
+  and locked accounts, written by every path that ends one). Cheaper per
+  request by a fraction of that millisecond, but one more thing every future
+  way of ending a session has to remember to write, and a Redis outage would
+  turn into sessions that cannot be ended.
+- **Keep the cache and bypass it at the server-side checks.** The same
+  number of lookups as no cache, with a setting that says the opposite of
+  what happens.
+
+The lab's suite holds it end to end (`revocation.spec.ts`,
+`realtime.spec.ts`), `session-options.test.ts` the setting.

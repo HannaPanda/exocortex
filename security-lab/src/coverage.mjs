@@ -66,6 +66,7 @@ export const COVERAGE = [
     elsewhere: [
       'apps/api/src/shares/shares.integration.test.ts',
       'apps/api/src/auth/session.guard.integration.test.ts',
+      'packages/auth/src/session-options.test.ts',
     ],
   },
   {

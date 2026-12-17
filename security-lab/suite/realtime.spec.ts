@@ -185,6 +185,12 @@ test('a switched-off account loses its socket, its collaboration, its session an
       await labRequest(sessionTokenOnly(victim), 'GET', '/api/session'),
       'the session token',
     );
+    // Everything the sign-in set, at once and not a minute later.
+    expectRefused(await labRequest(victim, 'GET', '/api/session'), 'the session, every cookie');
+    expectRefused(
+      await labRequest(victim, 'POST', `/api/documents/${alphaPrivate}/collaboration-ticket`),
+      'a new collaboration ticket',
+    );
     expectRefused(await labRequest(bearer, 'GET', `/api/documents/${alphaPrivate}`), 'the token');
   } finally {
     socket.close();

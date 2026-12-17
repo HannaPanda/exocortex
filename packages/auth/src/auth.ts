@@ -150,6 +150,25 @@ function createMcpPlugin(appUrl: string) {
 }
 
 /**
+ * Session lifetime, and no session cache outside the database (issue #181,
+ * ADR-131).
+ *
+ * Every session check reads the `session` row, so ending a session (signing
+ * out, disabling or locking the account) takes effect on the next request:
+ * ADR-131 promises a lock at once, and `SessionGuard`, the realtime handshake
+ * and the collaboration ticket all rely on it. The lookup costs about a
+ * millisecond per request, measured in the security lab.
+ *
+ * `enabled: false` is spelled out rather than left out, so the decision is
+ * visible where it would be undone. `session-options.test.ts` holds it.
+ */
+export const SESSION_OPTIONS = {
+  expiresIn: 60 * 60 * 24 * 30,
+  updateAge: 60 * 60 * 24,
+  cookieCache: { enabled: false },
+} as const;
+
+/**
  * Builds the shared Better Auth instance.
  *
  * The instance is created by the NestJS API only. The Next.js frontend talks to
@@ -234,11 +253,7 @@ export function createAuth(options: CreateAuthOptions) {
       },
     },
 
-    session: {
-      expiresIn: 60 * 60 * 24 * 30,
-      updateAge: 60 * 60 * 24,
-      cookieCache: { enabled: true, maxAge: 60 },
-    },
+    session: SESSION_OPTIONS,
 
     advanced: {
       cookiePrefix: 'exocortex',

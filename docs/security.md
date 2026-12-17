@@ -56,6 +56,18 @@ authorization mechanism.
   reproduces the same format so a seeded account can log in normally.
 - Sessions: `httpOnly`, `sameSite=lax`, `Secure` when `APP_URL` is HTTPS, cookie
   prefix `exocortex`, 30-day lifetime with a 1-day refresh window.
+- **Every session check reads the `session` row** (`SESSION_OPTIONS` in
+  `packages/auth/src/auth.ts`); no session state is cached outside the
+  database, Better Auth's cookie cache included. So a session that has been
+  ended (signed out, its account disabled or locked) is refused on the next
+  request on every way in: `SessionGuard`, the realtime handshake, a new
+  collaboration ticket, the `/docs` hook. All of them go through
+  `verifySessionFromHeaders`; the Next.js server checks no session of its
+  own, the browser asks the API. The lookup was measured in the security lab
+  against a light route (200 sequential requests): about 1 ms more in the
+  median, which is why no separate revocation list was built beside a cache
+  (ADR-131, addendum). `session-options.test.ts` holds the setting, the lab's
+  `revocation.spec.ts` and `realtime.spec.ts` the whole path.
 - Self-registration is **off** (`emailAndPassword.disableSignUp`). This is a
   private deployment for a handful of known people, so an open `/sign-up/email`
   only ever creates accounts nobody asked for, and each one can send a
@@ -176,7 +188,10 @@ What is left is making a _new_ session, and `databaseHooks.session.create.before
 in `packages/auth/src/auth.ts` refuses that while `disabledAt` is set. Every path
 that creates a session goes through it: the sign-in form, the OAuth authorization
 flow, auto-sign-in after verification. So `SessionGuard` needs no per-request
-lookup — the state cannot exist rather than being filtered out afterwards.
+lookup of `disabledAt` — the state cannot exist rather than being filtered out
+afterwards. That holds because the session check itself always reads the
+`session` row (see Authentication): a deleted row is a refused session at once,
+not after a cached copy runs out.
 
 Two exceptions are checked on use instead, both for free because the row is
 already loaded: an `exo_` API token (belt and braces, it was revoked above) and an

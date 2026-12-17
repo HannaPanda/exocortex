@@ -1,5 +1,6 @@
 /**
- * Withdrawing a right takes effect on the next request (issue #181).
+ * Withdrawing a right takes effect on the next request (issue #181), and so
+ * does ending a session: signing out or a locked account (ADR-131).
  *
  * Each case makes its own thing to withdraw, so nothing the other specs rely
  * on is taken away. The open-connection half of the same question is
@@ -16,7 +17,9 @@ import {
   type Principal,
   sessionTokenOnly,
   signIn,
+  userIdOf,
 } from '../src/lab-http';
+import { realtimeRefuses } from '../src/realtime';
 
 const owner = (): Principal => ({ kind: 'cookie', cookie: fixtures().sessions.ownerA });
 const guest = (): Principal => ({ kind: 'cookie', cookie: fixtures().sessions.guest });
@@ -98,18 +101,87 @@ test('a revoked API token stops working', async () => {
   expect((await labRequest(bearer, 'GET', `/api/documents/${page}`)).status).toBe(401);
 });
 
-test('a signed-out session token stops working', async () => {
+/**
+ * Everything a browser still holds for an ended session, sent again: the
+ * whole cookie header the sign-in set, and the session token alone. Each
+ * has to be refused on the next request, on every way in.
+ */
+async function expectEndedSession(signedIn: Principal, what: string): Promise<void> {
+  if (signedIn.kind !== 'cookie') throw new Error('A session is a cookie');
+  for (const [shape, principal] of [
+    ['every cookie', signedIn],
+    ['the session token', sessionTokenOnly(signedIn)],
+  ] as const) {
+    expectRefused(await labRequest(principal, 'GET', '/api/session'), `${what}: ${shape}`);
+    expectRefused(
+      await labRequest(principal, 'GET', '/api/workspaces'),
+      `${what}: ${shape}, the workspace list`,
+    );
+    expectRefused(
+      await labRequest(
+        principal,
+        'POST',
+        `/api/documents/${fixtures().pages.alphaPrivate}/collaboration-ticket`,
+      ),
+      `${what}: ${shape}, a collaboration ticket`,
+    );
+    if (principal.kind === 'cookie') {
+      expect(await realtimeRefuses(principal.cookie), `${what}: ${shape}, the socket`).toBe(true);
+    }
+  }
+}
+
+test('an ended session is refused at once', async () => {
   // A session of its own: the member's seeded one is used by the other specs.
   const fresh = await signIn('memberA');
-  const token = sessionTokenOnly(fresh);
-  expect((await labRequest(token, 'GET', '/api/session')).status).toBe(200);
+  if (fresh.kind !== 'cookie') throw new Error('A session is a cookie');
+  expect((await labRequest(fresh, 'GET', '/api/session')).status).toBe(200);
+  expect(
+    (
+      await labRequest(
+        fresh,
+        'POST',
+        `/api/documents/${fixtures().pages.alphaPrivate}/collaboration-ticket`,
+      )
+    ).status,
+  ).toBeLessThan(300);
+  expect(await realtimeRefuses(fresh.cookie), 'the socket before signing out').toBe(false);
 
   const out = await labRequest(fresh, 'POST', '/api/auth/sign-out', { body: {} });
   expect(out.status, out.text).toBe(200);
-  // The session token sent again, as a client that ignored the sign-out would.
-  expectRefused(await labRequest(token, 'GET', '/api/session'), 'the session after signing out');
-  expectRefused(
-    await labRequest(token, 'GET', `/api/workspaces/${fixtures().workspaces.alpha}/documents/tree`),
-    'a workspace read after signing out',
+  // Sent again at once, as a client that ignored the sign-out would.
+  await expectEndedSession(fresh, 'after signing out');
+});
+
+test("a locked account's session is refused at once (ADR-131)", async () => {
+  // The leaver: removed from Alpha by `realtime.spec.ts`, relied on by nothing after it.
+  const fresh = await signIn('leaverA');
+  if (fresh.kind !== 'cookie') throw new Error('A session is a cookie');
+  expect((await labRequest(fresh, 'GET', '/api/session')).status).toBe(200);
+  expect((await labRequest(fresh, 'GET', '/api/workspaces')).status).toBe(200);
+
+  const admin: Principal = { kind: 'cookie', cookie: fixtures().sessions.admin };
+  const deletion = expectStatus(
+    await labRequest<{ id: string }>(
+      admin,
+      'POST',
+      `/api/admin/users/${userIdOf('leaverA')}/deletion`,
+      {
+        body: { immediate: false },
+      },
+    ),
+    200,
+    201,
   );
+  try {
+    await expectEndedSession(fresh, 'after the lock');
+  } finally {
+    // Taken back while nothing is deleted; the next seed switches the account on again.
+    const cancelled = await labRequest(
+      admin,
+      'POST',
+      `/api/admin/account-deletions/${deletion.id}/cancel`,
+    );
+    expect(cancelled.status, cancelled.text).toBeLessThan(300);
+  }
 });

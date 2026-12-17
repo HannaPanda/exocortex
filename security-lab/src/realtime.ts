@@ -9,6 +9,7 @@ import { io, type Socket } from 'socket.io-client';
 import * as Y from 'yjs';
 
 import { LAB_ORIGIN } from './lab-constants.mjs';
+import { eventually } from './lab-http';
 
 /** The names the gateway emits on (packages/contracts/src/events.ts, revocations.ts). */
 export const REALTIME_EVENT = 'exocortex.event';
@@ -121,4 +122,23 @@ export async function openCollaboration(ticket: {
     closeCodes: () => closeCodes,
     close: () => provider.destroy(),
   };
+}
+
+/**
+ * Whether the application socket turns a cookie away: refused during the
+ * handshake, or connected and then closed by the gateway within five
+ * seconds, which is how it answers a session it does not accept.
+ */
+export async function realtimeRefuses(cookie: string): Promise<boolean> {
+  let connection: RecordedSocket;
+  try {
+    connection = await openRealtime(cookie);
+  } catch {
+    return true;
+  }
+  try {
+    return await eventually(() => connection.disconnected(), 5_000);
+  } finally {
+    connection.close();
+  }
 }
