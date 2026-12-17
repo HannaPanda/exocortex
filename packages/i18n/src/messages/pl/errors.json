@@ -90,7 +90,6 @@
     "invitation_already_used": "To zaproszenie zostało już wykorzystane. Po prostu się zaloguj.",
     "invitation_email_taken": "Dla tego adresu e-mail istnieje już konto.",
     "user_disabled": "To konto jest dezaktywowane.",
-    "user_has_content": "To konto utworzyło strony, komentarze lub pliki i dlatego nie można go usunąć. Zamiast tego dezaktywuj je.",
     "project_file_not_found": "Tego pliku nie ma w projekcie.",
     "project_file_exists": "W tym miejscu istnieje już plik.",
     "project_not_a_text_file": "Ten plik nie jest plikiem tekstowym. Obrazy, czcionki i pliki PDF dodaje się do projektu jako załączniki.",
@@ -181,7 +180,14 @@
     "account_export_limit": "Dzisiaj zlecono już kilka eksportów twoich danych. Pobierz jeden z gotowych lub spróbuj ponownie jutro.",
     "account_export_not_ready": "Ten eksport nie jest jeszcze gotowy lub się nie powiódł. Nie ma jeszcze nic do pobrania.",
     "account_export_expired": "Ten eksport wygasł i został usunięty. Po prostu zleć nowy.",
-    "account_export_confined": "Ten dostęp jest ograniczony do pojedynczych stron i dlatego nie pozwala na eksport danych całego konta."
+    "account_export_confined": "Ten dostęp jest ograniczony do pojedynczych stron i dlatego nie pozwala na eksport danych całego konta.",
+    "account_deletion_browser_only": "Konto może usunąć tylko sam użytkownik po zalogowaniu się w przeglądarce. Nie można tego zrobić za pomocą tokena ani z poziomu zadania AI.",
+    "account_deletion_password_invalid": "Hasło jest nieprawidłowe.",
+    "account_deletion_reauth_required": "Wyloguj się i zaloguj ponownie w celu potwierdzenia, a następnie spróbuj jeszcze raz.",
+    "account_deletion_last_admin": "To ostatnie aktywne konto administratora w tej instalacji. Najpierw mianuj kogoś innego administratorem.",
+    "account_deletion_sole_owner": "To konto jest jedynym właścicielem obszaru roboczego, w którym są też inni członkowie. Najpierw przekaż własność.",
+    "account_deletion_pending": "Dla tego konta zaplanowano już usunięcie. Anuluj je zamiast ponownie aktywować konto.",
+    "account_deletion_not_cancellable": "To usunięcie już zaczęło kasować dane lub zostało zakończone. Nie można go już cofnąć."
   },
   "boundary": {
     "pageTitle": "Nie udało się załadować tej strony",

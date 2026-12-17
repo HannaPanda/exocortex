@@ -90,7 +90,6 @@
     "invitation_already_used": "Este convite já foi utilizado. Basta fazer login.",
     "invitation_email_taken": "Já existe uma conta para este endereço de e-mail.",
     "user_disabled": "Esta conta está desativada.",
-    "user_has_content": "Esta conta criou páginas, comentários ou arquivos e, por isso, não pode ser excluída. Desative-a em vez disso.",
     "project_file_not_found": "Este arquivo não existe no projeto.",
     "project_file_exists": "Já existe um arquivo neste local.",
     "project_not_a_text_file": "Este arquivo não é um arquivo de texto. Imagens, fontes e PDFs entram no projeto como anexos.",
@@ -181,7 +180,14 @@
     "account_export_limit": "Você já solicitou várias exportações dos seus dados hoje. Baixe uma das que estão prontas ou tente novamente amanhã.",
     "account_export_not_ready": "Esta exportação ainda não está pronta ou falhou. Não há nada para baixar ainda.",
     "account_export_expired": "Esta exportação expirou e foi excluída. Basta solicitar uma nova.",
-    "account_export_confined": "Este acesso está restrito a páginas individuais e, portanto, não pode exportar os dados de toda a sua conta."
+    "account_export_confined": "Este acesso está restrito a páginas individuais e, portanto, não pode exportar os dados de toda a sua conta.",
+    "account_deletion_browser_only": "Uma conta só pode ser excluída pela própria pessoa conectada no navegador. Não é possível fazer isso com um token ou a partir de uma execução de IA.",
+    "account_deletion_password_invalid": "A senha está incorreta.",
+    "account_deletion_reauth_required": "Para confirmar, saia e faça login novamente, depois tente de novo.",
+    "account_deletion_last_admin": "Esta é a última pessoa administradora ativa desta instalação. Primeiro, defina outra pessoa como administradora.",
+    "account_deletion_sole_owner": "Esta conta é a única proprietária de um espaço de trabalho que possui outras pessoas como membros. Transfira a propriedade primeiro.",
+    "account_deletion_pending": "Já há uma exclusão agendada para esta conta. Cancele o agendamento em vez de reativar a conta.",
+    "account_deletion_not_cancellable": "Esta exclusão já começou a remover dados ou foi concluída. Não é mais possível desfazê-la."
   },
   "boundary": {
     "pageTitle": "Não foi possível carregar esta página",

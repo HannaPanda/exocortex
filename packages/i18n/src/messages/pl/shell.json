@@ -529,8 +529,8 @@
         "keywords": "połączenie konektor wtyczka integracja mcp token api klucz claude chatgpt token dostępu oauth aplikacja rozłącz hermes codex skonfiguruj"
       },
       "data": {
-        "label": "Eksportuj moje dane",
-        "keywords": "moje dane eksport eksportuj eksportowanie danych pobierz pobieranie download zip json rodo ochrona danych wgląd kopia zabierz konto dane osobowe"
+        "label": "Moje dane: eksport lub usunięcie konta",
+        "keywords": "moje dane eksport eksportuj eksportowanie danych pobierz pobieranie download zip json rodo ochrona danych wgląd kopia przenieś konto dane osobowe usuń konto usunięcie konta skasuj konto zlikwiduj konto usuń profil prawo do bycia zapomnianym zapomnienie na zawsze"
       },
       "workspace": {
         "label": "Ustawienia obszaru roboczego",

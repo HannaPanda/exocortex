@@ -261,12 +261,13 @@
     "roleOf": "Rol de {name}",
     "activate": "Activar",
     "deactivate": "Desactivar",
-    "hasContent": "Tiene contenido",
-    "hasContentHint": "Esta cuenta ha creado contenido y solo se puede desactivar.",
     "delete": "Eliminar",
+    "deletionPlanned": "Eliminación el {date}",
+    "deletionBlocked": "Eliminación bloqueada",
+    "deletionFailed": "Error al eliminar",
+    "deletionRunning": "Eliminando",
+    "cancelDeletion": "Cancelar eliminación",
     "invitations": "Invitaciones",
-    "deleteTitle": "Eliminar cuenta",
-    "deleteDescription": "Se eliminará {email} de forma definitiva. Esta acción no se puede deshacer. Si solo quieres bloquear el acceso, desactiva la cuenta en su lugar.",
     "cancel": "Cancelar",
     "filters": {
       "searchLabel": "Buscar personas usuarias",
@@ -290,7 +291,43 @@
     },
     "emptyTitle": "Aún no hay cuentas",
     "noMatchTitle": "No coincide ninguna cuenta",
-    "noMatchDescription": "No hay resultados con estos filtros. Modifica la búsqueda o restablece los filtros."
+    "noMatchDescription": "No hay resultados con estos filtros. Modifica la búsqueda o restablece los filtros.",
+    "deletion": {
+      "title": "¿Eliminar la cuenta de {email}?",
+      "description": "La cuenta se bloqueará de inmediato: se cerrarán todas las sesiones y se revocarán todos los tokens. Tras {days} días, un proceso en segundo plano la eliminará definitivamente; hasta entonces, puedes cancelar la eliminación aquí. Para solo bloquear sin eliminar: desactivar.",
+      "immediate": "Eliminar sin periodo de gracia: el proceso se ejecuta de inmediato y no se puede cancelar.",
+      "confirm": "He comprobado lo que se elimina y lo que se conserva.",
+      "submit": "Iniciar eliminación",
+      "listTitle": "Eliminaciones de cuentas",
+      "listIntro": "Cada eliminación iniciada por la propia persona o por alguien con rol de administración. Tras la eliminación, solo queda un registro sin nombre ni dirección.",
+      "listEmpty": "Todavía no se ha eliminado ninguna cuenta.",
+      "listLoading": "Cargando eliminaciones de cuentas…",
+      "listCaption": "Lista de eliminaciones de cuentas",
+      "columns": {
+        "account": "Cuenta",
+        "origin": "Iniciada",
+        "status": "Estado",
+        "due": "Vencimiento",
+        "finished": "Finalizada",
+        "actions": "Acciones"
+      },
+      "deletedAccount": "Cuenta eliminada ({id})",
+      "origin": {
+        "self": "por la persona",
+        "admin": "por administración"
+      },
+      "status": {
+        "scheduled": "Programada",
+        "running": "En curso",
+        "blocked": "Bloqueada",
+        "failed": "Fallida",
+        "done": "Eliminada",
+        "cancelled": "Cancelada"
+      },
+      "blockedBy": "Esperando nueva propiedad en: {names}",
+      "cancel": "Cancelar",
+      "listLoadError": "No se han podido cargar las eliminaciones de cuentas"
+    }
   },
   "usage": {
     "rangeLabel": "Periodo",

@@ -437,5 +437,36 @@
       "workspaceHint": "Voor de inhoud van een werkruimte bepalen de eigenaars en beheerders ervan in de instellingen onder „AI” bovendien welke providers deze mogen zien.",
       "saved": "Opgeslagen."
     }
+  },
+  "deletion": {
+    "title": "Account verwijderen",
+    "intro": "Als je je account verwijdert, wordt het direct geblokkeerd: alle sessies worden beëindigd en alle tokens verliezen hun geldigheid. Na {days} dagen verwijdert eXocortex het definitief. In deze periode kan alleen een beheerder de verwijdering ongedaan maken; opnieuw inloggen is niet meer mogelijk.",
+    "exportFirst": "Download eerst je gegevens als je ze wilt bewaren.",
+    "open": "Account verwijderen …",
+    "dialogTitle": "Je account definitief verwijderen?",
+    "dialogDescription": "Controleer wat er met je gegevens gebeurt. Na {days} dagen kan niets hiervan meer worden hersteld.",
+    "loading": "Controleren …",
+    "loadError": "Kon niet controleren wat er verwijderd zou worden.",
+    "lastAdmin": "Je bent de laatste actieve beheerder van deze installatie. Maak eerst iemand anders beheerder.",
+    "blockingTitle": "Eerst het eigenaarschap overdragen",
+    "blocking": "Je bent de enige eigenaar van deze werkruimten waar ook anderen lid van zijn: {names}. Maak daar eerst iemand anders eigenaar.",
+    "pending": "Er is al een verwijdering gepland voor je account.",
+    "deletedTitle": "Wordt volledig verwijderd",
+    "deletedIntro": "Hier ben je het enige lid. Deze werkruimten verdwijnen met alle pagina’s, versies, bestanden, chats en het geheugen.",
+    "deletedNone": "Geen enkele werkruimte wordt volledig verwijderd.",
+    "deletedEntry": "{name}: {count, plural, one {# pagina} other {# pagina’s}}",
+    "keptTitle": "Blijft bewaard voor de andere leden",
+    "keptIntro": "Hier werken ook anderen. Je pagina’s, reacties, bestanden en delingen blijven voor hen bewaard en tonen als auteur „Verwijderd account”. Je naam en adres zien ze daar niet meer.",
+    "keptEntry": "{name}: {count, plural, one {# eigen pagina} other {# eigen pagina’s}}",
+    "personalTitle": "Verder wordt verwijderd",
+    "personal": "Je account met instellingen, apparaten, agenda-accounts, eigen AI-verbindingen, tokens en verbonden applicaties, delingen met jou, je AI-chats met hun afbeeldingen, favorieten, meldingsvoorkeuren en gegevensexports.",
+    "limitsTitle": "Wat overblijft",
+    "limits": "Back-ups bevatten je account nog totdat ze na ongeveer zes maanden verlopen. Wat al naar een AI-provider is verzonden, verwijdert eXocortex daar niet. Een beknopt bewijs zonder je adres legt vast dat en wanneer het account is verwijderd.",
+    "password": "Je wachtwoord",
+    "reauth": "Je account heeft geen wachtwoord. Meld je ter bevestiging af en opnieuw aan; daarna heb je {minutes} minuten de tijd.",
+    "confirm": "Ik begrijp dat mijn account direct wordt geblokkeerd en na {days} dagen definitief wordt verwijderd.",
+    "cancel": "Annuleren",
+    "submit": "Account verwijderen",
+    "submitting": "Wordt geblokkeerd …"
   }
 }

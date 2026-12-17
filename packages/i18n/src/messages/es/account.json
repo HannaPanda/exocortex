@@ -437,5 +437,36 @@
       "workspaceHint": "Para los contenidos de un espacio de trabajo, sus propietarios y administradores definen adicionalmente qué proveedores pueden verlos en su configuración, dentro de «IA».",
       "saved": "Guardado."
     }
+  },
+  "deletion": {
+    "title": "Eliminar cuenta",
+    "intro": "Si eliminas tu cuenta, se bloqueará de inmediato: se cerrarán todas las sesiones y todos los tokens perderán su validez. Pasados {days} días, eXocortex la eliminará definitivamente. Durante este periodo, solo una persona con rol de administración puede cancelar la eliminación; ya no será posible volver a iniciar sesión.",
+    "exportFirst": "Descarga tus datos antes si quieres conservarlos.",
+    "open": "Eliminar cuenta…",
+    "dialogTitle": "¿Eliminar definitivamente tu cuenta?",
+    "dialogDescription": "Revisa qué ocurrirá con tus datos. Pasados {days} días, nada de esto se podrá recuperar.",
+    "loading": "Comprobando…",
+    "loadError": "No se pudo comprobar qué se eliminaría.",
+    "lastAdmin": "Tienes la última cuenta de administración activa de esta instalación. Asigna primero el rol de administración a otra persona.",
+    "blockingTitle": "Transfiere primero la propiedad",
+    "blocking": "Tienes la propiedad en exclusiva de estos espacios de trabajo donde también hay más miembros: {names}. Asigna primero la propiedad a otra persona en ellos.",
+    "pending": "Ya hay una eliminación programada para tu cuenta.",
+    "deletedTitle": "Se eliminará por completo",
+    "deletedIntro": "Aquí solo estás tú. Estos espacios de trabajo desaparecerán con todas sus páginas, versiones, archivos, chats y la memoria.",
+    "deletedNone": "No se eliminará por completo ningún espacio de trabajo.",
+    "deletedEntry": "{name}: {count, plural, one {# página} many {# páginas} other {# páginas}}",
+    "keptTitle": "Se conserva para los demás miembros",
+    "keptIntro": "Aquí colaboran más personas. Tus páginas, comentarios, archivos y usos compartidos se conservarán para ellas y mostrarán como autor «Cuenta eliminada». Ya no verán allí tu nombre ni tu dirección.",
+    "keptEntry": "{name}: {count, plural, one {# página propia} many {# páginas propias} other {# páginas propias}}",
+    "personalTitle": "También se eliminará",
+    "personal": "Tu cuenta con sus ajustes, dispositivos, cuentas de calendario, conexiones de IA propias, tokens y aplicaciones conectadas, los usos compartidos hacia ti, tus chats de IA con sus imágenes, favoritos, preferencias de notificaciones y exportaciones de datos.",
+    "limitsTitle": "Qué se conserva",
+    "limits": "Las copias de seguridad seguirán conteniendo tu cuenta hasta que caduquen pasados unos seis meses. Lo que ya se haya enviado a un proveedor de IA no lo elimina eXocortex de allí. Un registro breve sin tu dirección dejará constancia de que la cuenta se eliminó y cuándo.",
+    "password": "Tu contraseña",
+    "reauth": "Tu cuenta no tiene contraseña. Cierra sesión y vuelve a iniciarla para confirmar; después tendrás {minutes} minutos.",
+    "confirm": "Entiendo que mi cuenta se bloqueará de inmediato y se eliminará definitivamente pasados {days} días.",
+    "cancel": "Cancelar",
+    "submit": "Eliminar cuenta",
+    "submitting": "Bloqueando…"
   }
 }

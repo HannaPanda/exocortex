@@ -65,6 +65,11 @@ const MATRIX_PATH = join(repoRoot, 'docs/capability-matrix.md');
  */
 const SURFACE_EXEMPT = [
   {
+    tool: 'exo_user_delete',
+    reason:
+      "Asks for another account's deletion (issue #150, ADR-131). No run of the built-in AI deletes an account: the API refuses a run's service token on this route, and a model that read one injected sentence must not be one confirmation away from erasing a person's workspaces. An admin's own MCP client may; previewing, listing and taking a deletion back are on both surfaces.",
+  },
+  {
     tool: 'exo_calendar_account_test',
     reason:
       "A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.",

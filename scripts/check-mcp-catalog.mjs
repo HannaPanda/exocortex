@@ -129,6 +129,11 @@ const EXEMPT = [
       'A short-lived ticket for the collaboration websocket (ADR-008). Only an editor session can use one.',
   },
   {
+    route: 'POST /api/me/account-deletion',
+    reason:
+      "A person deletes their own account at the browser, confirmed with their password or a fresh sign-in (issue #150, ADR-131). The service refuses every bearer token for it, an agent's and a run's alike: no credential deletes the account it belongs to. `exo_account_deletion_preview` reads what it would do; an admin's agent asks for another account's deletion with `exo_user_delete`.",
+  },
+  {
     route: 'GET /api/me/data-exports/:x/download',
     reason:
       'Streams the ZIP archive of a personal data export (issue #150, ADR-128). MCP answers in text; `exo_account_export_get` names this address and its expiry, and an agent fetches the file with the credential it already holds.',

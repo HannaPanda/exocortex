@@ -437,5 +437,36 @@
       "workspaceHint": "W przypadku treści obszaru roboczego jego właściciele i administratorzy określają dodatkowo w jego ustawieniach w sekcji „AI”, którzy dostawcy mogą mieć do nich dostęp.",
       "saved": "Zapisano."
     }
+  },
+  "deletion": {
+    "title": "Usuń konto",
+    "intro": "Gdy usuniesz konto, zostanie ono natychmiast zablokowane: wszystkie sesje wygasną, a tokeny stracą ważność. Po {days} dniach eXocortex usunie je bezpowrotnie. W tym czasie tylko osoba o uprawnieniach administratora może cofnąć usunięcie – ponowne zalogowanie nie będzie już możliwe.",
+    "exportFirst": "Pobierz wcześniej swoje dane, jeśli chcesz je zachować.",
+    "open": "Usuń konto…",
+    "dialogTitle": "Usunąć bezpowrotnie twoje konto?",
+    "dialogDescription": "Sprawdź, co stanie się z twoimi danymi. Po {days} dniach niczego z nich nie będzie można odzyskać.",
+    "loading": "Sprawdzanie…",
+    "loadError": "Nie udało się sprawdzić, co zostanie usunięte.",
+    "lastAdmin": "Jesteś ostatnią aktywną osobą z uprawnieniami administratora w tej instalacji. Najpierw nadaj te uprawnienia komuś innemu.",
+    "blockingTitle": "Najpierw przekaż własność",
+    "blocking": "Jesteś jedyną osobą posiadającą prawa właściciela tych obszarów roboczych, w których są też inni członkowie: {names}. Najpierw mianuj tam kogoś innego właścicielem.",
+    "pending": "Dla twojego konta zaplanowano już usunięcie.",
+    "deletedTitle": "Zostanie całkowicie usunięte",
+    "deletedIntro": "Tutaj jesteś jedynym członkiem. Te obszary robocze znikną wraz ze wszystkimi stronami, wersjami, plikami, czatami i pamięcią.",
+    "deletedNone": "Żaden obszar roboczy nie zostanie całkowicie usunięty.",
+    "deletedEntry": "{name}: {count, plural, one {# strona} few {# strony} many {# stron} other {# strony}}",
+    "keptTitle": "Pozostanie dla innych członków",
+    "keptIntro": "Tutaj pracują też inni. Twoje strony, komentarze, pliki i udostępnienia pozostaną dla nich zachowane, a jako autor będzie widnieć „Usunięte konto”. Twoje imię, nazwisko i adres nie będą już tam widoczne.",
+    "keptEntry": "{name}: {count, plural, one {# własna strona} few {# własne strony} many {# własnych stron} other {# własnej strony}}",
+    "personalTitle": "Ponadto usunięte",
+    "personal": "Twoje konto wraz z ustawieniami, urządzeniami, kontami kalendarza, własnymi połączeniami SI, tokenami i połączonymi aplikacjami, udostępnieniami dla ciebie, czatami SI z ich obrazami, ulubionymi, preferencjami powiadomień i eksportami danych.",
+    "limitsTitle": "Co pozostaje",
+    "limits": "Kopie zapasowe zawierają jeszcze twoje konto, dopóki nie wygasną po około sześciu miesiącach. To, co trafiło już do dostawcy SI, nie zostanie stamtąd usunięte przez eXocortex. Krótki wpis ewidencyjny bez twojego adresu odnotowuje fakt i datę usunięcia konta.",
+    "password": "Twoje hasło",
+    "reauth": "Twoje konto nie ma hasła. Aby potwierdzić, wyloguj się i zaloguj ponownie; potem masz na to {minutes} minut.",
+    "confirm": "Rozumiem, że moje konto zostanie natychmiast zablokowane i bezpowrotnie usunięte po {days} dniach.",
+    "cancel": "Anuluj",
+    "submit": "Usuń konto",
+    "submitting": "Blokowanie…"
   }
 }

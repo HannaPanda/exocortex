@@ -529,8 +529,8 @@
         "keywords": "connection connector plugin integration mcp token api key claude chatgpt access token oauth app disconnect hermes codex set up"
       },
       "data": {
-        "label": "Export my data",
-        "keywords": "my data export download zip json gdpr privacy disclosure data copy take away account personal"
+        "label": "My data: export or delete account",
+        "keywords": "my data export download zip json gdpr data privacy privacy subject access request copy take away account personal delete account account deletion remove account unsubscribe forever right to erasure to be forgotten"
       },
       "workspace": {
         "label": "Workspace settings",

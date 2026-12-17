@@ -261,12 +261,13 @@
     "roleOf": "Rola użytkownika {name}",
     "activate": "Aktywuj",
     "deactivate": "Dezaktywuj",
-    "hasContent": "ma treści",
-    "hasContentHint": "To konto utworzyło treści i można je tylko dezaktywować.",
     "delete": "Usuń",
+    "deletionPlanned": "Usunięcie w dniu {date}",
+    "deletionBlocked": "Usuwanie zablokowane",
+    "deletionFailed": "Usuwanie nie powiodło się",
+    "deletionRunning": "Usuwanie w toku",
+    "cancelDeletion": "Anuluj usuwanie",
     "invitations": "Zaproszenia",
-    "deleteTitle": "Usuń konto",
-    "deleteDescription": "Konto {email} zostanie trwale usunięte. Tej operacji nie można cofnąć. Jeśli chcesz tylko zablokować dostęp, dezaktywuj konto.",
     "cancel": "Anuluj",
     "filters": {
       "searchLabel": "Szukaj użytkowników",
@@ -290,7 +291,43 @@
     },
     "emptyTitle": "Brak kont",
     "noMatchTitle": "Brak pasujących kont",
-    "noMatchDescription": "Brak wyników dla tych filtrów. Zmień wyszukiwanie lub zresetuj filtry."
+    "noMatchDescription": "Brak wyników dla tych filtrów. Zmień wyszukiwanie lub zresetuj filtry.",
+    "deletion": {
+      "title": "Usunąć konto użytkownika {email}?",
+      "description": "Konto zostanie natychmiast zablokowane: wszystkie sesje zostaną zakończone, a wszystkie tokeny unieważnione. Po {days} dniach zadanie w tle usunie je bezpowrotnie; do tego czasu możesz cofnąć usuwanie w tym miejscu. Aby tylko zablokować bez usuwania: dezaktywuj konto.",
+      "immediate": "Usuń bez okresu karencji: zadanie zostanie uruchomione natychmiast i nie będzie można go cofnąć.",
+      "confirm": "Weryfikacja zakończona: wiem, co zostanie usunięte, a co zachowane.",
+      "submit": "Rozpocznij usuwanie",
+      "listTitle": "Usunięcia kont",
+      "listIntro": "Każde usunięcie zainicjowane przez samego użytkownika lub administratora. Po usunięciu pozostaje jedynie potwierdzenie bez imienia, nazwiska i adresu.",
+      "listEmpty": "Do tej pory nie usunięto żadnego konta.",
+      "listLoading": "Ładowanie usunięć kont…",
+      "listCaption": "Lista usunięć kont",
+      "columns": {
+        "account": "Konto",
+        "origin": "Inicjator",
+        "status": "Status",
+        "due": "Termin",
+        "finished": "Ukończono",
+        "actions": "Działania"
+      },
+      "deletedAccount": "Usunięte konto ({id})",
+      "origin": {
+        "self": "przez użytkownika",
+        "admin": "przez administratora"
+      },
+      "status": {
+        "scheduled": "Zaplanowane",
+        "running": "W toku",
+        "blocked": "Zablokowane",
+        "failed": "Nie powiodło się",
+        "done": "Usunięte",
+        "cancelled": "Anulowane"
+      },
+      "blockedBy": "Oczekuje na nowego właściciela w: {names}",
+      "cancel": "Anuluj",
+      "listLoadError": "Nie udało się załadować listy usunięć kont"
+    }
   },
   "usage": {
     "rangeLabel": "Okres",

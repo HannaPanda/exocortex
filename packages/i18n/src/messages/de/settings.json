@@ -44,7 +44,7 @@
       },
       "data": {
         "label": "Meine Daten",
-        "intro": "Was eXocortex über dein Konto gespeichert hat, als Datei zum Mitnehmen. Der Export enthält nur deine eigenen Daten, nie die anderer Menschen."
+        "intro": "Was eXocortex über dein Konto gespeichert hat, als Datei zum Mitnehmen, und darunter das Löschen deines Kontos. Der Export enthält nur deine eigenen Daten, nie die anderer Menschen."
       },
       "workspace": {
         "label": "Allgemein",

@@ -261,12 +261,13 @@
     "roleOf": "Role of {name}",
     "activate": "Activate",
     "deactivate": "Deactivate",
-    "hasContent": "has content",
-    "hasContentHint": "This account has created content and can only be deactivated.",
     "delete": "Delete",
+    "deletionPlanned": "Deletion on {date}",
+    "deletionBlocked": "Deletion blocked",
+    "deletionFailed": "Deletion failed",
+    "deletionRunning": "Deleting",
+    "cancelDeletion": "Cancel deletion",
     "invitations": "Invitations",
-    "deleteTitle": "Delete account",
-    "deleteDescription": "{email} will be permanently removed. This cannot be undone. If you only want to block access, deactivate the account instead.",
     "cancel": "Cancel",
     "filters": {
       "searchLabel": "Search users",
@@ -290,7 +291,43 @@
     },
     "emptyTitle": "No accounts yet",
     "noMatchTitle": "No matching accounts",
-    "noMatchDescription": "No results match these filters. Change your search or reset the filters."
+    "noMatchDescription": "No results match these filters. Change your search or reset the filters.",
+    "deletion": {
+      "title": "Delete account of {email}?",
+      "description": "The account is locked immediately: all sessions end, all tokens are revoked. After {days} days, a background job deletes it permanently; until then, you can cancel the deletion here. To lock without deleting: Deactivate.",
+      "immediate": "Delete without grace period: the job runs immediately and cannot be cancelled.",
+      "confirm": "I have reviewed what will be deleted and what remains.",
+      "submit": "Initiate deletion",
+      "listTitle": "Account deletions",
+      "listIntro": "Every deletion initiated by the person themselves or by an admin. After deletion, only an audit record without name or address remains.",
+      "listEmpty": "No account has been deleted yet.",
+      "listLoading": "Loading account deletions…",
+      "listCaption": "List of account deletions",
+      "columns": {
+        "account": "Account",
+        "origin": "Initiated",
+        "status": "Status",
+        "due": "Due",
+        "finished": "Completed",
+        "actions": "Actions"
+      },
+      "deletedAccount": "Deleted account ({id})",
+      "origin": {
+        "self": "by the user",
+        "admin": "by an admin"
+      },
+      "status": {
+        "scheduled": "Scheduled",
+        "running": "Running",
+        "blocked": "Blocked",
+        "failed": "Failed",
+        "done": "Deleted",
+        "cancelled": "Cancelled"
+      },
+      "blockedBy": "Waiting for new ownership in: {names}",
+      "cancel": "Cancel",
+      "listLoadError": "Could not load account deletions"
+    }
   },
   "usage": {
     "rangeLabel": "Time range",

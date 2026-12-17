@@ -261,12 +261,13 @@
     "roleOf": "Função de {name}",
     "activate": "Ativar",
     "deactivate": "Desativar",
-    "hasContent": "tem conteúdo",
-    "hasContentHint": "Esta conta criou conteúdo e só pode ser desativada.",
     "delete": "Excluir",
+    "deletionPlanned": "Exclusão em {date}",
+    "deletionBlocked": "Exclusão bloqueada",
+    "deletionFailed": "Falha na exclusão",
+    "deletionRunning": "Excluindo",
+    "cancelDeletion": "Cancelar exclusão",
     "invitations": "Convites",
-    "deleteTitle": "Excluir conta",
-    "deleteDescription": "{email} será removido permanentemente. Isso não pode ser desfeito. Se você só quiser bloquear o acesso, desative a conta.",
     "cancel": "Cancelar",
     "filters": {
       "searchLabel": "Buscar usuários",
@@ -290,7 +291,43 @@
     },
     "emptyTitle": "Ainda não há contas",
     "noMatchTitle": "Nenhuma conta encontrada",
-    "noMatchDescription": "Não há resultados com esses filtros. Altere a busca ou redefina os filtros."
+    "noMatchDescription": "Não há resultados com esses filtros. Altere a busca ou redefina os filtros.",
+    "deletion": {
+      "title": "Excluir conta de {email}?",
+      "description": "A conta será bloqueada imediatamente: todas as sessões serão encerradas e todos os tokens serão revogados. Após {days} dias, uma tarefa em segundo plano a excluirá definitivamente; até lá, você pode cancelar a exclusão aqui. Para apenas bloquear sem excluir: Desativar.",
+      "immediate": "Excluir sem período de carência: a tarefa é executada imediatamente e não pode ser desfeita.",
+      "confirm": "Verifiquei o que será excluído e o que será mantido.",
+      "submit": "Iniciar exclusão",
+      "listTitle": "Exclusões de contas",
+      "listIntro": "Todas as exclusões iniciadas pela própria pessoa ou por uma pessoa administradora. Após a exclusão, resta apenas um registro sem nome nem endereço.",
+      "listEmpty": "Nenhuma conta foi excluída até o momento.",
+      "listLoading": "Carregando exclusões de contas…",
+      "listCaption": "Lista de exclusões de contas",
+      "columns": {
+        "account": "Conta",
+        "origin": "Iniciada",
+        "status": "Status",
+        "due": "Prazo",
+        "finished": "Concluída",
+        "actions": "Ações"
+      },
+      "deletedAccount": "Conta excluída ({id})",
+      "origin": {
+        "self": "pela pessoa",
+        "admin": "por uma pessoa administradora"
+      },
+      "status": {
+        "scheduled": "Agendada",
+        "running": "Em andamento",
+        "blocked": "Bloqueada",
+        "failed": "Com falha",
+        "done": "Excluída",
+        "cancelled": "Cancelada"
+      },
+      "blockedBy": "Aguardando nova titularidade em: {names}",
+      "cancel": "Cancelar",
+      "listLoadError": "Não foi possível carregar as exclusões de contas"
+    }
   },
   "usage": {
     "rangeLabel": "Período",

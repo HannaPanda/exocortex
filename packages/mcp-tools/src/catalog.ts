@@ -1,4 +1,5 @@
 import { type AnyToolDefinition, type ToolDomain, type ToolSurface } from './tool.js';
+import { ACCOUNT_DELETION_TOOLS } from './tools/account-deletion.js';
 import { ACCOUNT_EXPORT_TOOLS } from './tools/account-export.js';
 import { AGENT_MESSAGE_TOOLS } from './tools/agent-messages.js';
 import { AGENT_PROFILE_TOOLS } from './tools/agent-profiles.js';
@@ -131,6 +132,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...AI_CONNECTION_TOOLS,
   ...PREFERENCE_TOOLS,
   ...ACCOUNT_EXPORT_TOOLS,
+  ...ACCOUNT_DELETION_TOOLS,
   ...RENDER_TOOLS,
   ...PROJECT_TOOLS,
   ...PROJECT_ARCHIVE_TOOLS,

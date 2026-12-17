@@ -90,7 +90,6 @@
     "invitation_already_used": "Questo invito è già stato utilizzato. Effettua semplicemente l’accesso.",
     "invitation_email_taken": "Esiste già un account con questo indirizzo email.",
     "user_disabled": "Questo account è disattivato.",
-    "user_has_content": "Questo account ha creato pagine, commenti o file e non può essere eliminato. Puoi invece disattivarlo.",
     "project_file_not_found": "Questo file non esiste nel progetto.",
     "project_file_exists": "In questa posizione è già presente un file.",
     "project_not_a_text_file": "Questo file non è un file di testo. Immagini, caratteri e PDF vanno inseriti nel progetto come allegati.",
@@ -181,7 +180,14 @@
     "account_export_limit": "Oggi hai già richiesto diverse esportazioni dei tuoi dati. Scaricane una di quelle pronte o riprova domani.",
     "account_export_not_ready": "Questa esportazione non è ancora pronta o non è andata a buon fine. Non c’è ancora nulla da scaricare.",
     "account_export_expired": "Questa esportazione è scaduta ed è stata eliminata. Richiedine semplicemente una nuova.",
-    "account_export_confined": "Questo accesso è limitato a singole pagine e quindi non può esportare i dati dell’intero account."
+    "account_export_confined": "Questo accesso è limitato a singole pagine e quindi non può esportare i dati dell’intero account.",
+    "account_deletion_browser_only": "Un account può essere eliminato solo dalla persona stessa, dopo aver effettuato l’accesso nel browser. Non è possibile farlo con un token o da un’esecuzione dell’IA.",
+    "account_deletion_password_invalid": "La password non è corretta.",
+    "account_deletion_reauth_required": "Per confermare, esegui la disconnessione e accedi di nuovo, poi riprova.",
+    "account_deletion_last_admin": "Questo è l’ultimo profilo admin attivo di questa installazione. Assegna prima il ruolo di admin a un’altra persona.",
+    "account_deletion_sole_owner": "L’account ha l’unica proprietà di un’area di lavoro che include anche altri membri. Trasferisci prima la proprietà.",
+    "account_deletion_pending": "Per questo account è già prevista un’eliminazione. Annullala invece di riattivare l’account.",
+    "account_deletion_not_cancellable": "Questa eliminazione ha già iniziato a rimuovere dati o è completata. Non è più possibile annullarla."
   },
   "boundary": {
     "pageTitle": "Impossibile caricare questa pagina",

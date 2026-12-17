@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
+import { ACCOUNT_DELETION_GRACE_DAYS } from '@exocortex/contracts';
 import { Alert, AlertDescription, Button, Card, CardContent, Input, Label } from '@exocortex/ui';
 
 import { getSession, signIn } from '@/lib/auth/client';
@@ -72,6 +73,16 @@ export function SignInForm() {
             <h1 className="exocortex-page-title">{t('title')}</h1>
             <p className="text-sm text-muted-foreground">{t('welcome')}</p>
           </div>
+
+          {/* After an own account deletion (issue #150, ADR-131): the account is
+              locked, and this is the one place left to say so. */}
+          {searchParams.get('konto') === 'geloescht' && error === null ? (
+            <Alert data-testid="signin-account-deleted">
+              <AlertDescription>
+                {t('accountDeleted', { days: ACCOUNT_DELETION_GRACE_DAYS })}
+              </AlertDescription>
+            </Alert>
+          ) : null}
 
           {error !== null ? (
             <Alert variant="destructive" data-testid="signin-error">

@@ -529,8 +529,8 @@
         "keywords": "verbinding connector plugin integratie mcp token api sleutel claude chatgpt toegangstoken oauth toepassing ontkoppelen hermes codex instellen"
       },
       "data": {
-        "label": "Mijn gegevens exporteren",
-        "keywords": "mijn gegevens export exporteren gegevensexport downloaden download zip json avg privacy inzage gegevensinzage kopie meenemen account persoonsgegevens"
+        "label": "Mijn gegevens: exporteren of account verwijderen",
+        "keywords": "mijn gegevens export exporteren gegevensexport downloaden download zip json avg privacy inzage gegevensinzage kopie meenemen account persoonsgegevens account verwijderen accountverwijdering account wissen afmelden voor altijd recht op vergetelheid vergeten worden"
       },
       "workspace": {
         "label": "Instellingen van de werkruimte",

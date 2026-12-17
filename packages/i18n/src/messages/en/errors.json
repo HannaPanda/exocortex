@@ -90,7 +90,6 @@
     "invitation_already_used": "This invitation has already been redeemed. Simply log in.",
     "invitation_email_taken": "An account already exists for this email address.",
     "user_disabled": "This account is disabled.",
-    "user_has_content": "This account created pages, comments, or files and therefore cannot be deleted. Disable it instead.",
     "project_file_not_found": "This file does not exist in the project.",
     "project_file_exists": "A file already exists at this location.",
     "project_not_a_text_file": "This file is not a text file. Images, fonts, and PDFs belong in the project as attachments.",
@@ -181,7 +180,14 @@
     "account_export_limit": "You have already requested multiple exports of your data today. Download one of the completed ones or try again tomorrow.",
     "account_export_not_ready": "This export is not ready yet or has failed. There is nothing to download yet.",
     "account_export_expired": "This export has expired and was deleted. Simply request a new one.",
-    "account_export_confined": "This access is restricted to individual pages and therefore cannot export the data of your entire account."
+    "account_export_confined": "This access is restricted to individual pages and therefore cannot export the data of your entire account.",
+    "account_deletion_browser_only": "An account can only be deleted by the person themselves, signed in via a browser. This cannot be done with a token or from an AI run.",
+    "account_deletion_password_invalid": "The password is incorrect.",
+    "account_deletion_reauth_required": "Log out and sign in again to confirm, then try once more.",
+    "account_deletion_last_admin": "This is the last active admin of this installation. Make someone else an admin first.",
+    "account_deletion_sole_owner": "This account is the sole owner of a workspace that has other members. Transfer ownership first.",
+    "account_deletion_pending": "A deletion is already scheduled for this account. Cancel it instead of reactivating the account.",
+    "account_deletion_not_cancellable": "This deletion has already started removing data or has completed. It can no longer be cancelled."
   },
   "boundary": {
     "pageTitle": "This page could not be loaded",

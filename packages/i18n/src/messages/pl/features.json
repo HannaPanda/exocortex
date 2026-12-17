@@ -22,6 +22,17 @@
     },
     "where": "Ustawienia, Moje dane."
   },
+  "konto-loeschen": {
+    "title": "Usuwanie twojego konta",
+    "summary": "W sekcji Ustawienia → Moje dane możesz samodzielnie usunąć swoje konto. Zostaje ono natychmiast zablokowane i bezpowrotnie usunięte po siedmiu dniach. Obszary robocze, w których jesteś w pojedynkę, znikają całkowicie; we współdzielonych twoje strony pozostają dla innych, bez twojego nazwiska.",
+    "details": {
+      "p1": "Zanim cokolwiek potwierdzisz, eXocortex pokaże ci, co się stanie: które obszary robocze zostaną całkowicie usunięte, ponieważ jesteś tam jedyną osobą członkowską, a w których twoje strony, komentarze i pliki pozostaną dla innych. Zamiast twojego nazwiska będzie tam wtedy widnieć „Usunięte konto”.",
+      "p2": "Potwierdzasz operację swoim hasłem. Po tym konto zostaje natychmiast zablokowane: wszystkie sesje logowania dobiegają końca, a wszystkie tokeny i połączone aplikacje tracą dostęp. Po siedmiu dniach zadanie w tle usuwa wszystko. W tym czasie tylko osoba o uprawnieniach administratora może cofnąć usunięcie; ponowne zalogowanie się nie jest możliwe.",
+      "p3": "Jeśli jesteś jedyną osobą właścicielską obszaru roboczego, w którym są też inni, najpierw przekaż tę rolę komuś innemu; w przeciwnym razie eXocortex odrzuci usunięcie i wskaże ten obszar roboczy. Ostatnia osoba o uprawnieniach administratora nie może usunąć swojego konta.",
+      "p4": "Co pozostaje: kopie zapasowe, dopóki nie wygasną po około sześciu miesiącach, oraz to, co trafiło już do dostawcy AI. Pobierz wcześniej swój eksport danych, jeśli chcesz cokolwiek zachować. Agenci mogą sprawdzić za pomocą exo_account_deletion_preview, jakie skutki miałoby usunięcie konta; sami nie mogą go usunąć."
+    },
+    "where": "Ustawienia, Moje dane."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Format godziny: 24- lub 12-godzinny",
     "summary": "eXocortex zapisuje każdą godzinę zgodnie z twoim językiem: po niemiecku 14:30, po angielsku 2:30 PM. W sekcji Ustawienia → Język i godzina możesz zamiast tego ustalić, aby godziny zawsze wyświetlały się w formacie 24- lub 12-godzinnym, niezależnie od języka.",
@@ -1801,7 +1812,7 @@
     "details": {
       "p1": "Lista pokazuje wszystkie konta wraz z nazwą, adresem e-mail, rolą i stanem. Z tego miejsca zaprosisz kogoś, nadasz uprawnienia administracji, cofniesz je, dezaktywujesz konto lub trwale je usuniesz. Gdy lista rośnie, możesz wyszukiwać według nazwy lub adresu e-mail, filtrować według roli, statusu i ostatniego logowania oraz sortować według każdej kolumny z wyjątkiem roli. Wybór znajduje się w adresie URL, więc przefiltrowany widok można odświeżyć i udostępnić dalej.",
       "p2": "Dezaktywacja natychmiast unieważnia wszystkie sesje i tokeny, zamiast sprawdzać przy każdym żądaniu, czy konto ma jeszcze dostęp. To różnica, która ma znaczenie: sprawdzenie, o którego napisaniu ktoś zapomni, zostawia lukę, a odebrany dostęp nie.",
-      "p3": "Usunięcie to krok dalej, przeznaczony do sytuacji, gdy ktoś ma naprawdę zniknąć. Jeśli chcesz tylko, aby ktoś przestał mieć dostęp, właściwa jest dezaktywacja, ponieważ informacje o autorstwie stron zostają zachowane. Obie czynności można też wykonać za pomocą narzędzi."
+      "p3": "Usunięcie to krok idący dalej, przeznaczony na sytuacje, gdy ktoś ma naprawdę zniknąć. Konto jest natychmiast blokowane i usuwane po siedmiu dniach przez zadanie w tle; do tego czasu możesz cofnąć usunięcie na liście „Usunięcia kont”, a w przypadku zaproszenia wysłanego na zły adres można to zrobić także bez okresu oczekiwania. Obszary robocze, w których ta osoba była sama, znikają całkowicie, a we współdzielonych jej strony pozostają z podpisem „Usunięte konto”. Jeśli chcesz tylko zablokować komuś dostęp, właściwym wyborem jest dezaktywacja. Agenci inicjują usunięcie za pomocą exo_user_delete, sprawdzają stan przez exo_account_deletion_list i cofają je za pomocą exo_account_deletion_cancel."
     },
     "where": "Administracja, Użytkownicy."
   },

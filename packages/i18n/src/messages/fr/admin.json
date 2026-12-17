@@ -261,12 +261,13 @@
     "roleOf": "Rôle de {name}",
     "activate": "Activer",
     "deactivate": "Désactiver",
-    "hasContent": "A du contenu",
-    "hasContentHint": "Ce compte a créé du contenu et ne peut être que désactivé.",
     "delete": "Supprimer",
+    "deletionPlanned": "Suppression le {date}",
+    "deletionBlocked": "Suppression bloquée",
+    "deletionFailed": "Échec de la suppression",
+    "deletionRunning": "Suppression en cours",
+    "cancelDeletion": "Annuler la suppression",
     "invitations": "Invitations",
-    "deleteTitle": "Supprimer le compte",
-    "deleteDescription": "{email} sera définitivement supprimé. Cette action est irréversible. Si tu souhaites seulement bloquer l’accès, désactive plutôt le compte.",
     "cancel": "Annuler",
     "filters": {
       "searchLabel": "Rechercher des utilisateurs",
@@ -290,7 +291,43 @@
     },
     "emptyTitle": "Pas encore de compte",
     "noMatchTitle": "Aucun compte ne correspond",
-    "noMatchDescription": "Aucun résultat avec ces filtres. Modifie la recherche ou réinitialise les filtres."
+    "noMatchDescription": "Aucun résultat avec ces filtres. Modifie la recherche ou réinitialise les filtres.",
+    "deletion": {
+      "title": "Supprimer le compte de {email} ?",
+      "description": "Le compte est immédiatement verrouillé : toutes les sessions prennent fin, tous les tokens sont révoqués. Après {days} jours, une tâche de fond le supprime définitivement ; jusque-là, tu peux annuler la suppression ici. Pour seulement verrouiller sans supprimer : désactiver.",
+      "immediate": "Supprimer sans délai de grâce : la tâche s’exécute immédiatement et ne peut pas être annulée.",
+      "confirm": "J’ai vérifié ce qui est supprimé et ce qui est conservé.",
+      "submit": "Lancer la suppression",
+      "listTitle": "Suppressions de comptes",
+      "listIntro": "Chaque suppression initiée par la personne elle-même ou par un compte administrateur. Après la suppression, il ne reste qu’une trace sans nom ni adresse.",
+      "listEmpty": "Aucun compte n’a été supprimé pour l’instant.",
+      "listLoading": "Chargement des suppressions de comptes…",
+      "listCaption": "Liste des suppressions de comptes",
+      "columns": {
+        "account": "Compte",
+        "origin": "Initiée",
+        "status": "Statut",
+        "due": "Échéance",
+        "finished": "Terminée",
+        "actions": "Actions"
+      },
+      "deletedAccount": "Compte supprimé ({id})",
+      "origin": {
+        "self": "par la personne",
+        "admin": "par un compte admin"
+      },
+      "status": {
+        "scheduled": "Planifiée",
+        "running": "En cours",
+        "blocked": "Bloquée",
+        "failed": "Échouée",
+        "done": "Supprimé",
+        "cancelled": "Annulée"
+      },
+      "blockedBy": "En attente d’une nouvelle attribution de propriété dans : {names}",
+      "cancel": "Annuler",
+      "listLoadError": "Impossible de charger les suppressions de comptes"
+    }
   },
   "usage": {
     "rangeLabel": "Période",

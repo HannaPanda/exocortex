@@ -22,6 +22,17 @@
     },
     "where": "Paramètres, Mes données."
   },
+  "konto-loeschen": {
+    "title": "Supprimer ton compte",
+    "summary": "Dans Paramètres → Mes données, tu peux supprimer toi-même ton compte. Il est immédiatement bloqué et définitivement supprimé après sept jours. Les espaces de travail où tu es seul disparaissent complètement ; dans les espaces partagés, tes pages restent pour les autres, sans ton nom.",
+    "details": {
+      "p1": "Avant que tu ne confirmes quoi que ce soit, eXocortex te montre ce qui va se passer : quels espaces de travail seront intégralement supprimés parce que tu en es l’unique membre, et dans lesquels tes pages, commentaires et fichiers resteront accessibles aux autres membres. La mention « Compte supprimé » y remplacera alors ton nom.",
+      "p2": "Tu confirmes avec ton mot de passe. Le compte est ensuite immédiatement bloqué : toutes les sessions prennent fin, tous les jetons et toutes les applications connectées perdent leur accès. Au bout de sept jours, une tâche en arrière-plan supprime l’ensemble des données. Pendant ce délai, seule une personne administratrice peut annuler la suppression, et toute nouvelle connexion est impossible.",
+      "p3": "Si tu es l’unique propriétaire d’un espace de travail comprenant d’autres personnes, transfères-en d’abord la propriété ; sinon, eXocortex refusera la suppression et indiquera l’espace de travail concerné. La dernière personne administratrice ne peut pas supprimer son propre compte.",
+      "p4": "Ce qui subsiste : les copies de sauvegarde jusqu’à leur expiration après environ six mois, ainsi que ce qui a déjà été transmis à un fournisseur d’IA. Télécharge au préalable ton export de données si tu souhaites en conserver une copie. Les agents peuvent voir l’impact d’une suppression avec exo_account_deletion_preview ; ils ne peuvent supprimer aucun compte."
+    },
+    "where": "Paramètres, Mes données."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Heure au format 24 h ou 12 h",
     "summary": "eXocortex affiche chaque heure selon les conventions de ta langue : 14:30 en français, 2:30 PM en anglais. Sous Paramètres → Langue et heure, tu peux choisir à la place d’afficher toujours les heures au format 24 h ou 12 h, quelle que soit la langue.",
@@ -1801,7 +1812,7 @@
     "details": {
       "p1": "La liste affiche tous les comptes avec leur nom, e-mail, rôle et état. C’est d’ici que tu invites quelqu’un, accordes le rôle d’administration, retires ce droit, désactives un compte ou le supprimes définitivement. Quand la liste s’allonge, tu peux chercher par nom ou e-mail, filtrer par rôle, état et dernière connexion, et trier selon chaque colonne sauf le rôle. La sélection est conservée dans l’adresse : une vue filtrée peut donc être rechargée et partagée.",
       "p2": "Désactiver un compte révoque immédiatement toutes ses sessions et tous ses jetons, au lieu de vérifier à chaque requête s’il y a encore droit. C’est une différence de taille : une vérification qu’on oublie d’écrire laisse une faille, un accès révoqué non.",
-      "p3": "Supprimer est l’étape suivante, pensée pour faire vraiment disparaître quelqu’un. Si tu veux seulement empêcher une personne d’entrer, désactiver est le bon choix, car les attributions d’auteur sur les pages sont conservées. Les deux actions sont aussi possibles via les outils."
+      "p3": "La suppression est une démarche plus radicale, pensée pour faire disparaître définitivement un compte. Le compte est immédiatement bloqué puis supprimé au bout de sept jours par une tâche en arrière-plan ; d’ici là, tu peux annuler la suppression dans la liste « Suppressions de compte », et pour une invitation envoyée à la mauvaise adresse, c’est également possible sans délai d’attente. Les espaces de travail où la personne était seule disparaissent complètement ; dans les espaces partagés, ses pages restent sous « Compte supprimé ». Si tu souhaites seulement bloquer l’accès à quelqu’un, la désactivation est la solution appropriée. Les agents peuvent lancer une suppression avec exo_user_delete, consulter les demandes avec exo_account_deletion_list et les annuler avec exo_account_deletion_cancel."
     },
     "where": "Administration, Utilisateurs."
   },

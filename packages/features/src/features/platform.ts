@@ -122,6 +122,14 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     tools: ['exo_account_export_start', 'exo_account_export_get', 'exo_account_export_list'],
   }),
   defineFeature({
+    id: 'konto-loeschen',
+    area: 'hilfe',
+    since: '2026-12-17',
+    references: ['#150', 'ADR-131'],
+    ui: { path: '/arbeitsbereich?einstellungen=data' },
+    tools: ['exo_account_deletion_preview'],
+  }),
+  defineFeature({
     id: 'uhrzeit-24-oder-12-stunden',
     area: 'hilfe',
     since: '2026-11-27',
@@ -203,7 +211,13 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     area: 'verwaltung',
     since: '2026-08-12',
     ui: { path: '/admin/nutzer' },
-    tools: ['exo_user_list', 'exo_user_set_disabled', 'exo_user_delete'],
+    tools: [
+      'exo_user_list',
+      'exo_user_set_disabled',
+      'exo_user_delete',
+      'exo_account_deletion_list',
+      'exo_account_deletion_cancel',
+    ],
     claims: { screens: ['/admin', '/admin/nutzer'] },
   }),
   defineFeature({

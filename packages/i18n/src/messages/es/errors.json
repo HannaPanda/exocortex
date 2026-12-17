@@ -90,7 +90,6 @@
     "invitation_already_used": "Esta invitación ya se ha canjeado. Solo tienes que iniciar sesión.",
     "invitation_email_taken": "Ya existe una cuenta para esta dirección de correo electrónico.",
     "user_disabled": "Esta cuenta está desactivada.",
-    "user_has_content": "Esta cuenta ha creado páginas, comentarios o archivos y, por tanto, no se puede eliminar. Desactívala en su lugar.",
     "project_file_not_found": "Este archivo no existe en el proyecto.",
     "project_file_exists": "Ya hay un archivo en esta ubicación.",
     "project_not_a_text_file": "Este archivo no es un archivo de texto. Las imágenes, fuentes y archivos PDF se añaden como adjuntos al proyecto.",
@@ -181,7 +180,14 @@
     "account_export_limit": "Ya has solicitado varias exportaciones de tus datos hoy. Descarga una de las que están listas o inténtalo de nuevo mañana.",
     "account_export_not_ready": "Esta exportación aún no está lista o ha fallado. Todavía no hay nada que descargar.",
     "account_export_expired": "Esta exportación ha caducado y se ha eliminado. Solo tienes que solicitar una nueva.",
-    "account_export_confined": "Este acceso está limitado a páginas individuales y, por tanto, no puede exportar los datos de toda tu cuenta."
+    "account_export_confined": "Este acceso está limitado a páginas individuales y, por tanto, no puede exportar los datos de toda tu cuenta.",
+    "account_deletion_browser_only": "Una cuenta solo la puede eliminar la propia persona con la sesión iniciada en el navegador. No se puede hacer con un token ni desde una ejecución de IA.",
+    "account_deletion_password_invalid": "La contraseña no es correcta.",
+    "account_deletion_reauth_required": "Cierra sesión y vuelve a iniciarla para confirmar; después, inténtalo de nuevo.",
+    "account_deletion_last_admin": "Esta es la última persona con rol de administración activa de esta instalación. Asigna primero este rol a otra persona.",
+    "account_deletion_sole_owner": "La cuenta ostenta la propiedad exclusiva de un espacio de trabajo con más miembros. Transfiere la propiedad primero.",
+    "account_deletion_pending": "Ya hay una eliminación programada para esta cuenta. Cancélala en lugar de volver a activar la cuenta.",
+    "account_deletion_not_cancellable": "Esta eliminación ya ha empezado a borrar datos o ha finalizado. Ya no se puede cancelar."
   },
   "boundary": {
     "pageTitle": "No se ha podido cargar esta página",

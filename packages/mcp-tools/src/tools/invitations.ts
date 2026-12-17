@@ -1,12 +1,12 @@
 import { z } from 'zod';
 
 import {
+  accountDeletionSchema,
   adminUserActivityFilterSchema,
   adminUserListResponseSchema,
   adminUserSchema,
   adminUserSortSchema,
   adminUserStatusFilterSchema,
-  deleteUserResponseSchema,
   idSchema,
   type Invitation,
   invitationListResponseSchema,
@@ -16,6 +16,8 @@ import {
 } from '@exocortex/contracts';
 
 import { type AnyToolDefinition, defineTool } from '../tool.js';
+
+import { describeAccountDeletion } from './account-deletion.js';
 
 /**
  * Invitations and account administration (issue #3).
@@ -315,12 +317,23 @@ export const userSetDisabledTool: AnyToolDefinition = defineTool({
 export const userDeleteTool: AnyToolDefinition = defineTool({
   name: 'exo_user_delete',
   description:
-    'Löscht ein Konto endgültig. Geht nur, solange das Konto nichts angelegt hat (keine Seiten, ' +
-    'Kommentare oder Dateien) -- sonst antwortet die API user_has_content, und dann ist ' +
-    'exo_user_set_disabled der richtige Weg. Gedacht für die Einladung an die falsche Adresse. ' +
-    'Braucht globale Administratorrechte.',
-  inputSchema: z.object({ userId: idSchema }),
-  surfaces: ['mcp', 'ai'],
+    'Stößt die Löschung eines anderen Kontos an (DSGVO-Kontolöschung). Das Konto wird sofort ' +
+    'gesperrt: alle Sitzungen enden, alle Tokens werden widerrufen. Nach 7 Tagen Karenzzeit ' +
+    'löscht ein Hintergrundjob Arbeitsbereiche, in denen die Person einziges Mitglied ist, ' +
+    'komplett; in geteilten Arbeitsbereichen bleiben ihre Seiten und Kommentare unter ' +
+    '„Gelöschtes Konto“. Bis dahin nimmt exo_account_deletion_cancel die Löschung zurück. ' +
+    'immediate: true überspringt die Karenzzeit (für die Einladung an die falsche Adresse). ' +
+    'Abgelehnt beim letzten Admin und solange die Person einzige Eigentümerin eines geteilten ' +
+    'Arbeitsbereichs ist. Erneut aufgerufen für eine blockierte oder fehlgeschlagene Löschung, ' +
+    'plant es sie neu. Was passieren würde, zeigt vorher exo_account_deletion_preview. ' +
+    'Nur abschalten, ohne zu löschen: exo_user_set_disabled. Braucht globale Administratorrechte.',
+  inputSchema: z.object({
+    userId: idSchema,
+    immediate: z.boolean().optional().describe('true: ohne Karenzzeit, der Job läuft gleich'),
+  }),
+  // A run of the built-in AI never deletes an account (ADR-131); the API
+  // refuses its service token as well.
+  surfaces: ['mcp'],
   domain: 'admin',
   mutating: true,
   destructive: true,
@@ -328,11 +341,12 @@ export const userDeleteTool: AnyToolDefinition = defineTool({
   target: (input) => `user:${input.userId}`,
   async execute(client, input) {
     const result = await client.request({
-      method: 'DELETE',
-      path: `/api/admin/users/${input.userId}`,
-      responseSchema: deleteUserResponseSchema,
+      method: 'POST',
+      path: `/api/admin/users/${input.userId}/deletion`,
+      body: { immediate: input.immediate ?? false },
+      responseSchema: accountDeletionSchema,
     });
-    return { text: 'Konto gelöscht.', data: result };
+    return { text: describeAccountDeletion(result), data: result };
   },
 });
 

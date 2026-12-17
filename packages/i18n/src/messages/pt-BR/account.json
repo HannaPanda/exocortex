@@ -437,5 +437,36 @@
       "workspaceHint": "Para os conteúdos de um espaço de trabalho, quem gerencia e administra define adicionalmente em suas configurações sob „IA“ quais provedores podem visualizá-los.",
       "saved": "Salvo."
     }
+  },
+  "deletion": {
+    "title": "Excluir conta",
+    "intro": "Se você excluir sua conta, ela será bloqueada imediatamente: todas as sessões serão encerradas e todos os tokens perderão a validade. Após {days} dias, o eXocortex a excluirá permanentemente. Durante esse período, apenas uma pessoa administradora poderá cancelar a exclusão; não será mais possível fazer login.",
+    "exportFirst": "Baixe seus dados antes de continuar, caso queira guardá-los.",
+    "open": "Excluir conta …",
+    "dialogTitle": "Excluir sua conta permanentemente?",
+    "dialogDescription": "Confira o que acontecerá com seus dados. Após {days} dias, nada disso poderá ser recuperado.",
+    "loading": "Verificando …",
+    "loadError": "Não foi possível verificar o que seria excluído.",
+    "lastAdmin": "Você é a última pessoa administradora ativa desta instalação. Defina outra pessoa como administradora primeiro.",
+    "blockingTitle": "Transfira a propriedade primeiro",
+    "blocking": "Você é a única pessoa com propriedade nestes espaços de trabalho que também têm outros membros: {names}. Transfira a propriedade para outra pessoa antes de continuar.",
+    "pending": "Já existe uma exclusão agendada para sua conta.",
+    "deletedTitle": "Será completamente excluído",
+    "deletedIntro": "Você é o único membro aqui. Estes espaços de trabalho desaparecerão com todas as páginas, versões, arquivos, conversas e a memória.",
+    "deletedNone": "Nenhum espaço de trabalho será completamente excluído.",
+    "deletedEntry": "{name}: {count, plural, one {# página} many {# páginas} other {# páginas}}",
+    "keptTitle": "Será mantido para os outros membros",
+    "keptIntro": "Outras pessoas também trabalham aqui. Suas páginas, comentários, arquivos e compartilhamentos continuarão disponíveis para elas, mostrando “Conta excluída” como autoria. Seu nome e seu endereço não ficarão mais visíveis ali.",
+    "keptEntry": "{name}: {count, plural, one {# página própria} many {# páginas próprias} other {# páginas próprias}}",
+    "personalTitle": "Também será excluído",
+    "personal": "Sua conta com configurações, dispositivos, contas de calendário, conexões próprias de IA, tokens e aplicativos conectados, compartilhamentos com você, suas conversas de IA com imagens, favoritos, preferências de notificação e exportações de dados.",
+    "limitsTitle": "O que permanece",
+    "limits": "Os backups ainda conterão sua conta até expirarem após cerca de seis meses. O que já foi enviado a um provedor de IA não será excluído por lá pelo eXocortex. Um registro sucinto, sem seu endereço, guardará a informação de que a conta foi excluída e quando.",
+    "password": "Sua senha",
+    "reauth": "Sua conta não tem senha. Para confirmar, saia e faça login novamente; depois disso, você terá {minutes} minutos.",
+    "confirm": "Entendo que minha conta será bloqueada imediatamente e excluída permanentemente após {days} dias.",
+    "cancel": "Cancelar",
+    "submit": "Excluir conta",
+    "submitting": "Bloqueando …"
   }
 }

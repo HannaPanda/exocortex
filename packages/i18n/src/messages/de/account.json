@@ -437,5 +437,36 @@
       "workspaceHint": "Für die Inhalte eines Arbeitsbereichs legen dessen Eigentümer und Admins zusätzlich in seinen Einstellungen unter „KI“ fest, welche Anbieter sie sehen dürfen.",
       "saved": "Gespeichert."
     }
+  },
+  "deletion": {
+    "title": "Konto löschen",
+    "intro": "Wenn du dein Konto löschst, wird es sofort gesperrt: alle Anmeldungen enden, alle Token verlieren ihre Gültigkeit. Nach {days} Tagen löscht eXocortex es endgültig. In dieser Zeit kann nur eine Admin-Person die Löschung zurücknehmen, eine neue Anmeldung geht nicht mehr.",
+    "exportFirst": "Lade vorher deine Daten herunter, wenn du sie behalten möchtest.",
+    "open": "Konto löschen …",
+    "dialogTitle": "Dein Konto endgültig löschen?",
+    "dialogDescription": "Prüfe, was mit deinen Daten passiert. Nach {days} Tagen lässt sich nichts davon zurückholen.",
+    "loading": "Wird geprüft …",
+    "loadError": "Konnte nicht prüfen, was gelöscht würde.",
+    "lastAdmin": "Du bist die letzte aktive Admin-Person dieser Installation. Mach zuerst jemand anderen zur Admin-Person.",
+    "blockingTitle": "Erst die Eigentümerschaft übertragen",
+    "blocking": "Du bist die einzige Eigentümerin oder der einzige Eigentümer dieser Arbeitsbereiche, in denen auch andere Mitglied sind: {names}. Mach dort zuerst jemand anderen zur Eigentümerin oder zum Eigentümer.",
+    "pending": "Für dein Konto ist schon eine Löschung geplant.",
+    "deletedTitle": "Wird komplett gelöscht",
+    "deletedIntro": "Hier bist du das einzige Mitglied. Diese Arbeitsbereiche verschwinden mit allen Seiten, Versionen, Dateien, Chats und dem Gedächtnis.",
+    "deletedNone": "Kein Arbeitsbereich wird komplett gelöscht.",
+    "deletedEntry": "{name}: {count, plural, one {# Seite} other {# Seiten}}",
+    "keptTitle": "Bleibt für die anderen Mitglieder",
+    "keptIntro": "Hier arbeiten auch andere. Deine Seiten, Kommentare, Dateien und Freigaben bleiben für sie erhalten und zeigen als Autor „Gelöschtes Konto“. Deinen Namen und deine Adresse sehen sie dort nicht mehr.",
+    "keptEntry": "{name}: {count, plural, one {# eigene Seite} other {# eigene Seiten}}",
+    "personalTitle": "Außerdem gelöscht",
+    "personal": "Dein Konto mit Einstellungen, Geräten, Kalenderkonten, eigenen KI-Verbindungen, Token und verbundenen Anwendungen, Freigaben an dich, deine KI-Chats mit ihren Bildern, Favoriten, Benachrichtigungswünsche und Datenexporte.",
+    "limitsTitle": "Was bleibt",
+    "limits": "Sicherungskopien enthalten dein Konto noch, bis sie nach etwa sechs Monaten ablaufen. Was schon an einen KI-Anbieter gegangen ist, löscht eXocortex dort nicht. Ein knapper Nachweis ohne deine Adresse hält fest, dass und wann das Konto gelöscht wurde.",
+    "password": "Dein Passwort",
+    "reauth": "Dein Konto hat kein Passwort. Melde dich zur Bestätigung ab und neu an; danach hast du {minutes} Minuten Zeit.",
+    "confirm": "Ich verstehe, dass mein Konto sofort gesperrt und nach {days} Tagen endgültig gelöscht wird.",
+    "cancel": "Abbrechen",
+    "submit": "Konto löschen",
+    "submitting": "Wird gesperrt …"
   }
 }

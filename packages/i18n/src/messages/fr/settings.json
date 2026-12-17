@@ -44,7 +44,7 @@
       },
       "data": {
         "label": "Mes données",
-        "intro": "Ce qu’eXocortex a enregistré sur ton compte, sous forme de fichier à emporter. L’exportation ne contient que tes propres données, jamais celles d’autres personnes."
+        "intro": "Ce qu’eXocortex a enregistré sur ton compte, sous la forme d’un fichier à emporter, et en dessous la suppression de ton compte. L’export ne contient que tes propres données, jamais celles d’autres personnes."
       },
       "workspace": {
         "label": "Général",

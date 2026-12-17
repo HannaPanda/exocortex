@@ -22,6 +22,17 @@
     },
     "where": "Instellingen, Mijn gegevens."
   },
+  "konto-loeschen": {
+    "title": "Je account verwijderen",
+    "summary": "Onder Instellingen → Mijn gegevens verwijder je zelf je account. Het wordt direct geblokkeerd en na zeven dagen definitief verwijderd. Werkruimtes waarin je alleen bent, verdwijnen helemaal; in gedeelde werkruimtes blijven je pagina’s bewaard voor de anderen, zonder je naam.",
+    "details": {
+      "p1": "Voordat je iets bevestigt, laat eXocortex zien wat er gebeurt: welke werkruimtes volledig worden verwijderd omdat je daar het enige lid bent, en in welke je pagina’s, reacties en bestanden voor de andere leden bewaard blijven. Daar staat dan „Verwijderd account” in plaats van je naam.",
+      "p2": "Je bevestigt met je wachtwoord. Daarna is het account direct geblokkeerd: alle sessies worden beëindigd, alle tokens en gekoppelde applicaties verliezen hun toegang. Na zeven dagen verwijdert een achtergrondtaak alles. Gedurende deze periode kan alleen een beheerder de verwijdering ongedaan maken; opnieuw inloggen lukt niet.",
+      "p3": "Ben je de enige eigenaar van een werkruimte waarin ook anderen zitten, draag dit eigendom dan eerst over; anders weigert eXocortex de verwijdering en noemt de betreffende werkruimte. De laatste beheerder kan zichzelf niet verwijderen.",
+      "p4": "Wat overblijft: reservekopieën, totdat ze na ongeveer zes maanden verlopen, en gegevens die al naar een AI-provider zijn verzonden. Download vooraf je gegevensexport als je iets wilt bewaren. Agenten zien met exo_account_deletion_preview wat een verwijdering teweeg zou brengen; ze kunnen zelf geen account verwijderen."
+    },
+    "where": "Instellingen, Mijn gegevens."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Tijden met 24 of 12 uur",
     "summary": "eXocortex schrijft elke tijd zoals jouw taal dat doet: in het Nederlands 14:30, in het Engels 2:30 PM. Onder Instellingen → Taal en tijd stel je in plaats daarvan in dat tijden altijd met 24 of altijd met 12 uur worden weergegeven, ongeacht de taal.",
@@ -1801,7 +1812,7 @@
     "details": {
       "p1": "De lijst toont alle accounts met naam, e-mailadres, rol en status. Vanaf hier nodig je iemand uit, maak je iemand beheerder, trek je dit recht weer in, deactiveer je een account of verwijder je het definitief. Als de lijst groeit, zoek je op naam of e-mailadres, filter je op rol, status en laatste aanmelding en sorteer je op elke kolom behalve de rol. De selectie staat in de URL, dus een gefilterde weergave kun je eenvoudig vernieuwen en delen.",
       "p2": "Deactiveren trekt onmiddellijk alle sessies en tokens in, in plaats van bij elk verzoek te controleren of het account nog toegang heeft. Dat is een wezenlijk verschil: een controle die iemand vergeet te programmeren laat een lek achter, ingetrokken toegang niet.",
-      "p3": "Verwijderen is een meer ingrijpende stap, bedoeld voor wanneer iemand echt moet verdwijnen. Wil je alleen dat iemand niet meer binnenkomt, dan is deactiveren de juiste keuze, omdat de auteursgegevens bij de pagina’s bewaard blijven. Beide acties zijn ook mogelijk via de tools."
+      "p3": "Verwijderen is de meer ingrijpende stap en bedoeld voor situaties waarin iemand echt moet verdwijnen. Het account wordt direct geblokkeerd en na zeven dagen door een achtergrondtaak verwijderd; tot die tijd maak je de verwijdering ongedaan in de lijst „Accountverwijderingen”, en voor een uitnodiging aan een verkeerd adres kan dit ook zonder wachttijd. Werkruimtes waarin de persoon alleen was, verdwijnen helemaal; in gedeelde werkruimtes blijven diens pagina’s behouden onder „Verwijderd account”. Wil je alleen voorkomen dat iemand nog binnenkomt, dan is deactiveren de juiste keuze. Agenten zetten een verwijdering in gang met exo_user_delete, bekijken de status met exo_account_deletion_list en maken deze ongedaan met exo_account_deletion_cancel."
     },
     "where": "Beheer, Gebruikers."
   },

@@ -22,6 +22,17 @@
     },
     "where": "Einstellungen, Meine Daten."
   },
+  "konto-loeschen": {
+    "title": "Dein Konto löschen",
+    "summary": "Unter Einstellungen → Meine Daten löschst du dein Konto selbst. Es ist sofort gesperrt und wird nach sieben Tagen endgültig gelöscht. Arbeitsbereiche, in denen du allein bist, verschwinden ganz; in geteilten bleiben deine Seiten für die anderen, ohne deinen Namen.",
+    "details": {
+      "p1": "Bevor du etwas bestätigst, zeigt dir eXocortex, was passiert: welche Arbeitsbereiche komplett gelöscht werden, weil du dort das einzige Mitglied bist, und in welchen deine Seiten, Kommentare und Dateien für die anderen Mitglieder bleiben. Dort steht dann „Gelöschtes Konto“ statt deines Namens.",
+      "p2": "Du bestätigst mit deinem Passwort. Danach ist das Konto sofort gesperrt: alle Anmeldungen enden, alle Token und verbundenen Anwendungen verlieren ihren Zugang. Nach sieben Tagen löscht ein Hintergrundjob alles. In dieser Zeit kann nur eine Admin-Person die Löschung zurücknehmen, eine neue Anmeldung geht nicht.",
+      "p3": "Bist du die einzige Eigentümerin oder der einzige Eigentümer eines Arbeitsbereichs, in dem auch andere sind, übertrage das zuerst; sonst lehnt eXocortex die Löschung ab und nennt den Arbeitsbereich. Die letzte Admin-Person kann sich nicht löschen.",
+      "p4": "Was bleibt: Sicherungskopien, bis sie nach etwa sechs Monaten ablaufen, und was schon an einen KI-Anbieter gegangen ist. Lade vorher deinen Datenexport herunter, wenn du etwas behalten willst. Agenten sehen mit exo_account_deletion_preview, was eine Löschung bewirken würde; löschen können sie kein Konto."
+    },
+    "where": "Einstellungen, Meine Daten."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Uhrzeiten mit 24 oder 12 Stunden",
     "summary": "eXocortex schreibt jede Uhrzeit so, wie deine Sprache es tut: auf Deutsch 14:30, auf Englisch 2:30 PM. Unter Einstellungen → Sprache und Uhrzeit legst du stattdessen fest, dass Uhrzeiten immer mit 24 oder immer mit 12 Stunden erscheinen, egal in welcher Sprache.",
@@ -1801,7 +1812,7 @@
     "details": {
       "p1": "Die Liste zeigt alle Konten mit Namen, E-Mail, Rolle und Zustand. Von hier aus lädst du jemanden ein, machst jemanden zur Verwaltung, nimmst dieses Recht wieder weg, deaktivierst ein Konto oder löschst es endgültig. Wächst die Liste, suchst du nach Name oder E-Mail, filterst nach Rolle, Status und letzter Anmeldung und sortierst nach jeder Spalte außer der Rolle. Die Auswahl steht in der Adresse, ein gefilterter Blick lässt sich also neu laden und weitergeben.",
       "p2": "Deaktivieren entzieht sofort alle Sitzungen und Token, statt bei jeder Anfrage nachzusehen, ob das Konto noch darf. Das ist ein Unterschied, der zählt: eine Prüfung, die jemand zu schreiben vergisst, hinterlässt ein Loch, ein entzogener Zugang nicht.",
-      "p3": "Löschen ist der weitergehende Schritt und dafür gedacht, dass jemand wirklich verschwinden soll. Willst du nur, dass jemand nicht mehr hereinkommt, ist Deaktivieren das Richtige, weil die Urheberangaben an den Seiten erhalten bleiben. Beides geht auch über die Werkzeuge."
+      "p3": "Löschen ist der weitergehende Schritt und dafür gedacht, dass jemand wirklich verschwinden soll. Das Konto wird sofort gesperrt und nach sieben Tagen von einem Hintergrundjob gelöscht; bis dahin nimmst du die Löschung in der Liste „Kontolöschungen“ zurück, und für die Einladung an die falsche Adresse geht es auch ohne Wartezeit. Arbeitsbereiche, in denen die Person allein war, verschwinden ganz, in geteilten bleiben ihre Seiten unter „Gelöschtes Konto“. Willst du nur, dass jemand nicht mehr hereinkommt, ist Deaktivieren das Richtige. Agenten stoßen eine Löschung mit exo_user_delete an, sehen mit exo_account_deletion_list nach und nehmen sie mit exo_account_deletion_cancel zurück."
     },
     "where": "Verwaltung, Nutzer."
   },

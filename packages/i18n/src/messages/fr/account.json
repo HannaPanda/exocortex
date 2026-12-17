@@ -437,5 +437,36 @@
       "workspaceHint": "Pour les contenus d’un espace de travail, ses propriétaires et administrateurs définissent en plus dans ses paramètres sous « IA » quels fournisseurs ont le droit de les voir.",
       "saved": "Enregistré."
     }
+  },
+  "deletion": {
+    "title": "Supprimer le compte",
+    "intro": "Si tu supprimes ton compte, il sera immédiatement bloqué : toutes les sessions prendront fin et tous les jetons deviendront invalides. Après {days} jours, eXocortex le supprimera définitivement. Durant cette période, seule une personne administratrice peut annuler la suppression ; il n’est plus possible de se reconnecter.",
+    "exportFirst": "Télécharge d’abord tes données si tu souhaites les conserver.",
+    "open": "Supprimer le compte …",
+    "dialogTitle": "Supprimer définitivement ton compte ?",
+    "dialogDescription": "Vérifie ce qu’il adviendra de tes données. Après {days} jours, rien ne pourra être récupéré.",
+    "loading": "Vérification en cours …",
+    "loadError": "Impossible de vérifier ce qui serait supprimé.",
+    "lastAdmin": "Tu es la dernière personne administratrice active de cette installation. Attribue d’abord le rôle d’administration à quelqu’un d’autre.",
+    "blockingTitle": "Transférer d’abord la propriété",
+    "blocking": "Tu es l’unique propriétaire de ces espaces de travail qui comptent aussi d’autres membres : {names}. Transfères-en d’abord la propriété à quelqu’un d’autre.",
+    "pending": "Une suppression est déjà programmée pour ton compte.",
+    "deletedTitle": "Sera entièrement supprimé",
+    "deletedIntro": "Ici, tu es le seul membre. Ces espaces de travail disparaîtront avec toutes les pages, versions, fichiers, discussions et la mémoire.",
+    "deletedNone": "Aucun espace de travail ne sera entièrement supprimé.",
+    "deletedEntry": "{name} : {count, plural, one {# page} many {# de pages} other {# pages}}",
+    "keptTitle": "Conservé pour les autres membres",
+    "keptIntro": "D’autres personnes travaillent aussi ici. Tes pages, commentaires, fichiers et partages resteront accessibles pour elles et afficheront « Compte supprimé » comme auteur. Ton nom et ton adresse n’y seront plus visibles.",
+    "keptEntry": "{name} : {count, plural, one {# page personnelle} many {# de pages personnelles} other {# pages personnelles}}",
+    "personalTitle": "Également supprimé",
+    "personal": "Ton compte avec ses paramètres, appareils, comptes de calendrier, propres connexions IA, jetons et applications connectées, partages qui te sont destinés, tes discussions IA avec leurs images, favoris, préférences de notification et exports de données.",
+    "limitsTitle": "Ce qui subsiste",
+    "limits": "Les copies de sauvegarde contiennent encore ton compte jusqu’à leur expiration après environ six mois. Ce qui a déjà été envoyé à un fournisseur d’IA n’est pas supprimé de ses serveurs par eXocortex. Une brève trace sans ton adresse conserve la preuve et la date de suppression du compte.",
+    "password": "Ton mot de passe",
+    "reauth": "Ton compte n’a pas de mot de passe. Déconnecte-toi et reconnecte-toi pour confirmer ; tu auras ensuite {minutes} minutes.",
+    "confirm": "Je comprends que mon compte sera immédiatement bloqué et définitivement supprimé après {days} jours.",
+    "cancel": "Annuler",
+    "submit": "Supprimer le compte",
+    "submitting": "Verrouillage en cours …"
   }
 }

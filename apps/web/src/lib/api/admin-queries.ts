@@ -32,7 +32,6 @@ import {
   type CreateAiModelRequest,
   type CreateApiTokenRequest,
   type CreateApiTokenResponse,
-  type DeleteUserResponse,
   type DisconnectAppResponse,
   type OpsNoticeListResponse,
   type SettingsResponse,
@@ -255,18 +254,6 @@ export function useUpdateUserStatus() {
         method: 'PATCH',
         body: { disabled: input.disabled } satisfies UpdateUserStatusRequest,
       }),
-    onSuccess: () => {
-      void client.invalidateQueries({ queryKey: adminQueryKeys.users });
-      void client.invalidateQueries({ queryKey: adminQueryKeys.overview });
-    },
-  });
-}
-
-export function useDeleteUser() {
-  const client = useQueryClient();
-  return useMutation({
-    mutationFn: (userId: string) =>
-      apiRequest<DeleteUserResponse>(`/api/admin/users/${userId}`, { method: 'DELETE' }),
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: adminQueryKeys.users });
       void client.invalidateQueries({ queryKey: adminQueryKeys.overview });

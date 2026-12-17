@@ -22,6 +22,17 @@
     },
     "where": "Ajustes, Mis datos."
   },
+  "konto-loeschen": {
+    "title": "Eliminar tu cuenta",
+    "summary": "En Ajustes → Mis datos puedes eliminar tu cuenta por tu cuenta. Se bloquea de inmediato y se elimina de forma definitiva tras siete días. Los espacios de trabajo donde estés a solas desaparecen por completo; en los compartidos, tus páginas se conservan para el resto, sin tu nombre.",
+    "details": {
+      "p1": "Antes de confirmar nada, eXocortex te muestra qué ocurrirá: qué espacios de trabajo se eliminarán por completo al ser el único miembro, y en cuáles se conservarán tus páginas, comentarios y archivos para el resto de miembros. En su lugar aparecerá «Cuenta eliminada» en vez de tu nombre.",
+      "p2": "Confirmas la acción con tu contraseña. A partir de ese momento, la cuenta queda bloqueada de inmediato: se cierran todas las sesiones y todos los tokens y aplicaciones conectadas pierden el acceso. Tras siete días, una tarea en segundo plano lo elimina todo. Durante ese periodo, solo una persona administradora puede cancelar la eliminación; no es posible volver a iniciar sesión.",
+      "p3": "Si posees la titularidad exclusiva de un espacio de trabajo en el que hay más personas, transfiérela primero; de lo contrario, eXocortex rechazará la eliminación e indicará qué espacio de trabajo es. La última persona administradora no puede eliminar su cuenta.",
+      "p4": "Lo que permanece: las copias de seguridad hasta que expiren al cabo de unos seis meses y lo que ya se haya enviado a un proveedor de IA. Si quieres conservar algo, descarga tu exportación de datos antes. Los agentes pueden consultar con exo_account_deletion_preview qué implicaría una eliminación; no pueden eliminar ninguna cuenta."
+    },
+    "where": "Ajustes, Mis datos."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Horas en formato de 24 o 12 horas",
     "summary": "eXocortex muestra cada hora según las convenciones de tu idioma: en alemán 14:30, en inglés 2:30 PM. En Ajustes → Idioma y hora puedes definir en su lugar que las horas se muestren siempre en 24 o siempre en 12 horas, sin importar el idioma.",
@@ -1801,7 +1812,7 @@
     "details": {
       "p1": "La lista muestra todas las cuentas con su nombre, correo electrónico, rol y estado. Desde aquí puedes invitar a alguien, asignarle el rol de administración, retirarle ese permiso, desactivar una cuenta o eliminarla definitivamente. Si la lista crece, puedes buscar por nombre o correo, filtrar por rol, estado y último inicio de sesión, y ordenar por cualquier columna excepto por el rol. La selección se refleja en la dirección URL, por lo que una vista filtrada se puede recargar y compartir.",
       "p2": "Desactivar revoca al instante todas las sesiones y tokens, en lugar de comprobar en cada solicitud si la cuenta aún tiene permisos. Es una diferencia fundamental: una comprobación que alguien olvide programar deja una brecha; un acceso revocado, no.",
-      "p3": "Eliminar es un paso más drástico, pensado para cuando alguien deba desaparecer por completo. Si solo quieres impedir que alguien vuelva a entrar, desactivar es lo adecuado, ya que se conservan los datos de autoría en las páginas. Ambas acciones también pueden realizarse mediante las herramientas."
+      "p3": "Eliminar es un paso más drástico, pensado para cuando alguien deba desaparecer por completo. La cuenta se bloquea de inmediato y una tarea en segundo plano la elimina tras siete días; hasta entonces, puedes cancelar la eliminación en la lista «Eliminaciones de cuentas», y en el caso de invitaciones enviadas a una dirección incorrecta, también sin periodo de espera. Los espacios de trabajo donde la persona estaba sola desaparecen por completo; en los compartidos, sus páginas se conservan bajo «Cuenta eliminada». Si solo quieres impedir que alguien vuelva a entrar, la opción adecuada es desactivar. Los agentes inician una eliminación con exo_user_delete, consultan el estado con exo_account_deletion_list y la cancelan con exo_account_deletion_cancel."
     },
     "where": "Administración, Usuarios."
   },

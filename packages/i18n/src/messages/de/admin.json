@@ -261,12 +261,13 @@
     "roleOf": "Rolle von {name}",
     "activate": "Aktivieren",
     "deactivate": "Deaktivieren",
-    "hasContent": "hat Inhalte",
-    "hasContentHint": "Dieses Konto hat Inhalte angelegt und kann nur deaktiviert werden.",
     "delete": "Löschen",
+    "deletionPlanned": "Löschung am {date}",
+    "deletionBlocked": "Löschung blockiert",
+    "deletionFailed": "Löschung fehlgeschlagen",
+    "deletionRunning": "Wird gelöscht",
+    "cancelDeletion": "Löschung zurücknehmen",
     "invitations": "Einladungen",
-    "deleteTitle": "Konto löschen",
-    "deleteDescription": "{email} wird endgültig entfernt. Das lässt sich nicht zurücknehmen. Wenn du nur den Zugang sperren willst, deaktiviere das Konto stattdessen.",
     "cancel": "Abbrechen",
     "filters": {
       "searchLabel": "Nutzer suchen",
@@ -290,7 +291,43 @@
     },
     "emptyTitle": "Noch keine Konten",
     "noMatchTitle": "Kein Konto passt",
-    "noMatchDescription": "Mit diesen Filtern gibt es keinen Treffer. Ändere die Suche oder setze die Filter zurück."
+    "noMatchDescription": "Mit diesen Filtern gibt es keinen Treffer. Ändere die Suche oder setze die Filter zurück.",
+    "deletion": {
+      "title": "Konto von {email} löschen?",
+      "description": "Das Konto wird sofort gesperrt: alle Anmeldungen enden, alle Token werden widerrufen. Nach {days} Tagen löscht ein Hintergrundjob es endgültig; bis dahin kannst du die Löschung hier zurücknehmen. Nur sperren, ohne zu löschen: Deaktivieren.",
+      "immediate": "Ohne Karenzzeit löschen: der Job läuft sofort und lässt sich nicht zurücknehmen.",
+      "confirm": "Ich habe geprüft, was gelöscht wird und was bleibt.",
+      "submit": "Löschung anstoßen",
+      "listTitle": "Kontolöschungen",
+      "listIntro": "Jede Löschung, die eine Person selbst oder eine Admin-Person angestoßen hat. Nach der Löschung bleibt nur ein Nachweis ohne Name und Adresse.",
+      "listEmpty": "Bisher wurde kein Konto gelöscht.",
+      "listLoading": "Kontolöschungen werden geladen …",
+      "listCaption": "Liste der Kontolöschungen",
+      "columns": {
+        "account": "Konto",
+        "origin": "Angestoßen",
+        "status": "Status",
+        "due": "Fällig",
+        "finished": "Erledigt",
+        "actions": "Aktionen"
+      },
+      "deletedAccount": "Gelöschtes Konto ({id})",
+      "origin": {
+        "self": "von der Person",
+        "admin": "von einer Admin-Person"
+      },
+      "status": {
+        "scheduled": "Geplant",
+        "running": "Läuft",
+        "blocked": "Blockiert",
+        "failed": "Fehlgeschlagen",
+        "done": "Gelöscht",
+        "cancelled": "Zurückgenommen"
+      },
+      "blockedBy": "Wartet auf eine neue Eigentümerschaft in: {names}",
+      "cancel": "Zurücknehmen",
+      "listLoadError": "Kontolöschungen konnten nicht geladen werden"
+    }
   },
   "usage": {
     "rangeLabel": "Zeitraum",

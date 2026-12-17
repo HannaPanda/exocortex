@@ -9,12 +9,6 @@ import {
   AlertDescription,
   Badge,
   Button,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
   EmptyState,
   ErrorState,
   LoadingState,
@@ -33,6 +27,8 @@ import {
   TableRow,
 } from '@exocortex/ui';
 
+import { AccountDeletionDialog } from '@/components/admin/account-deletion-dialog';
+import { AccountDeletionTable } from '@/components/admin/account-deletion-table';
 import { ListPager, pageFrom, SortableHead, useListParams } from '@/components/admin/list-controls';
 import {
   isUserListFiltered,
@@ -43,12 +39,8 @@ import {
 } from '@/components/admin/user-list-filters';
 import { InvitationTable } from '@/components/invitations/invitation-table';
 import { InviteDialog } from '@/components/invitations/invite-dialog';
-import {
-  useAdminUsers,
-  useDeleteUser,
-  useUpdateUserRole,
-  useUpdateUserStatus,
-} from '@/lib/api/admin-queries';
+import { useCancelAccountDeletion } from '@/lib/api/account-deletion-queries';
+import { useAdminUsers, useUpdateUserRole, useUpdateUserStatus } from '@/lib/api/admin-queries';
 import { ApiError } from '@/lib/api/client';
 import { messageForCode } from '@/lib/api/error-messages';
 import { useSessionQuery } from '@/lib/api/session-queries';
@@ -57,7 +49,9 @@ import { useFormatter } from '@/lib/formatter';
 
 /**
  * The user administration screen: who is here, who is invited, and the two ways
- * somebody stops being here (issue #3).
+ * somebody stops being here (issue #3): switched off, which is reversible and
+ * deletes nothing, or deleted, which locks the account at once and removes it
+ * after the grace period (issue #150, ADR-131).
  *
  * Invitations sit on the same page as the accounts rather than on their own,
  * because they are the same question asked at two points in time. An invitation
@@ -73,7 +67,7 @@ export function UserTable() {
   const workspacesQuery = useWorkspaces();
   const updateRole = useUpdateUserRole();
   const updateStatus = useUpdateUserStatus();
-  const deleteUser = useDeleteUser();
+  const cancelDeletion = useCancelAccountDeletion();
   const t = useTranslations('admin.users');
   const format = useFormatter();
   const roleLabel = (role: UserRole): string => t(`roles.${role}`);
@@ -82,7 +76,7 @@ export function UserTable() {
   const [pendingDeletion, setPendingDeletion] = React.useState<AdminUser | null>(null);
 
   const currentUserId = sessionQuery.data?.user?.id ?? null;
-  const actionError = [updateRole.error, updateStatus.error, deleteUser.error].find(
+  const actionError = [updateRole.error, updateStatus.error, cancelDeletion.error].find(
     (error): error is ApiError => error instanceof ApiError,
   );
   // While the next page or filter loads, the rows on screen belong to the
@@ -91,7 +85,7 @@ export function UserTable() {
   const busy =
     updateRole.isPending ||
     updateStatus.isPending ||
-    deleteUser.isPending ||
+    cancelDeletion.isPending ||
     usersQuery.isPlaceholderData;
 
   return (
@@ -187,7 +181,22 @@ export function UserTable() {
                         <div className="flex items-center gap-2">
                           <span className="font-medium">{user.name}</span>
                           {isSelf ? <Badge variant="secondary">{t('you')}</Badge> : null}
-                          {disabled ? (
+                          {user.pendingDeletion !== null ? (
+                            <Badge variant="destructive" data-testid={`user-deletion-${user.id}`}>
+                              {user.pendingDeletion.status === 'scheduled'
+                                ? t('deletionPlanned', {
+                                    date: format.dateTime(
+                                      new Date(user.pendingDeletion.scheduledFor),
+                                      { dateStyle: 'medium' },
+                                    ),
+                                  })
+                                : user.pendingDeletion.status === 'blocked'
+                                  ? t('deletionBlocked')
+                                  : user.pendingDeletion.status === 'failed'
+                                    ? t('deletionFailed')
+                                    : t('deletionRunning')}
+                            </Badge>
+                          ) : disabled ? (
                             <Badge variant="outline" data-testid={`user-disabled-${user.id}`}>
                               {t('disabled')}
                             </Badge>
@@ -235,40 +244,45 @@ export function UserTable() {
                           <span className="text-xs text-muted-foreground">–</span>
                         ) : (
                           <div className="flex justify-end gap-2">
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              disabled={busy}
-                              onClick={() =>
-                                updateStatus.mutate({ userId: user.id, disabled: !disabled })
-                              }
-                              data-testid={`toggle-user-status-${user.id}`}
-                            >
-                              {disabled ? t('activate') : t('deactivate')}
-                            </Button>
-                            {/*
-                          Deleting is only offered for an account that authored
-                          nothing. Everything else would be a button that always
-                          fails, and the honest version of that button is no
-                          button plus the reason.
-                        */}
-                            {user.hasAuthoredContent ? (
-                              <span
-                                className="self-center text-xs text-muted-foreground"
-                                title={t('hasContentHint')}
-                              >
-                                {t('hasContent')}
-                              </span>
-                            ) : (
+                            {user.pendingDeletion !== null ? (
+                              // Waiting to be deleted: the way back is taking the
+                              // deletion back, never switching the account on.
                               <Button
                                 size="sm"
-                                variant="ghost"
-                                disabled={busy}
-                                onClick={() => setPendingDeletion(user)}
-                                data-testid={`delete-user-${user.id}`}
+                                variant="outline"
+                                disabled={busy || user.pendingDeletion.status === 'running'}
+                                onClick={() => {
+                                  if (user.pendingDeletion !== null) {
+                                    cancelDeletion.mutate(user.pendingDeletion.id);
+                                  }
+                                }}
+                                data-testid={`cancel-user-deletion-${user.id}`}
                               >
-                                {t('delete')}
+                                {t('cancelDeletion')}
                               </Button>
+                            ) : (
+                              <>
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  disabled={busy}
+                                  onClick={() =>
+                                    updateStatus.mutate({ userId: user.id, disabled: !disabled })
+                                  }
+                                  data-testid={`toggle-user-status-${user.id}`}
+                                >
+                                  {disabled ? t('activate') : t('deactivate')}
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  disabled={busy}
+                                  onClick={() => setPendingDeletion(user)}
+                                  data-testid={`delete-user-${user.id}`}
+                                >
+                                  {t('delete')}
+                                </Button>
+                              </>
                             )}
                           </div>
                         )}
@@ -290,6 +304,11 @@ export function UserTable() {
       </section>
 
       <section className="flex flex-col gap-4 border-t border-border pt-8">
+        <SectionRule>{t('deletion.listTitle')}</SectionRule>
+        <AccountDeletionTable />
+      </section>
+
+      <section className="flex flex-col gap-4 border-t border-border pt-8">
         <SectionRule>{t('invitations')}</SectionRule>
         <InvitationTable scope={{ kind: 'admin' }} showWorkspace />
       </section>
@@ -302,39 +321,13 @@ export function UserTable() {
         canGrantAdmin
       />
 
-      <Dialog
-        open={pendingDeletion !== null}
-        onOpenChange={(next) => {
-          if (!next) setPendingDeletion(null);
-        }}
-      >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t('deleteTitle')}</DialogTitle>
-            <DialogDescription>
-              {t('deleteDescription', { email: pendingDeletion?.email ?? '' })}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setPendingDeletion(null)}>
-              {t('cancel')}
-            </Button>
-            <Button
-              variant="destructive"
-              disabled={busy}
-              onClick={() => {
-                if (pendingDeletion === null) return;
-                deleteUser.mutate(pendingDeletion.id, {
-                  onSuccess: () => setPendingDeletion(null),
-                });
-              }}
-              data-testid="confirm-delete-user"
-            >
-              {t('delete')}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      {pendingDeletion === null ? null : (
+        <AccountDeletionDialog
+          key={pendingDeletion.id}
+          user={pendingDeletion}
+          onClose={() => setPendingDeletion(null)}
+        />
+      )}
     </div>
   );
 }

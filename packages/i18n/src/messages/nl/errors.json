@@ -90,7 +90,6 @@
     "invitation_already_used": "Deze uitnodiging is al gebruikt. Meld je gewoon aan.",
     "invitation_email_taken": "Er bestaat al een account voor dit e-mailadres.",
     "user_disabled": "Dit account is gedeactiveerd.",
-    "user_has_content": "Dit account heeft pagina’s, reacties of bestanden aangemaakt en kan daarom niet worden verwijderd. Deactiveer het in plaats daarvan.",
     "project_file_not_found": "Dit bestand bestaat niet in het project.",
     "project_file_exists": "Op deze plek staat al een bestand.",
     "project_not_a_text_file": "Dit bestand is geen tekstbestand. Afbeeldingen, lettertypen en pdf’s horen als bijlage in het project.",
@@ -181,7 +180,14 @@
     "account_export_limit": "Je hebt vandaag al meerdere keren je gegevens geëxporteerd. Download een van de voltooide exports of probeer het morgen opnieuw.",
     "account_export_not_ready": "Deze export is nog niet klaar of is mislukt. Er valt nog niets te downloaden.",
     "account_export_expired": "Deze export is verlopen en verwijderd. Vraag gerust een nieuwe aan.",
-    "account_export_confined": "Deze toegang is beperkt tot afzonderlijke pagina’s en mag daarom niet de gegevens van je hele account exporteren."
+    "account_export_confined": "Deze toegang is beperkt tot afzonderlijke pagina’s en mag daarom niet de gegevens van je hele account exporteren.",
+    "account_deletion_browser_only": "Een account kan alleen door de persoon zelf worden verwijderd, ingelogd in de browser. Met een token of vanuit een AI-run kan dat niet.",
+    "account_deletion_password_invalid": "Het wachtwoord klopt niet.",
+    "account_deletion_reauth_required": "Meld je ter bevestiging af en opnieuw aan, en probeer het dan nog een keer.",
+    "account_deletion_last_admin": "Dit is de laatste actieve beheerder van deze installatie. Maak eerst iemand anders beheerder.",
+    "account_deletion_sole_owner": "Dit account is de enige eigenaar van een werkruimte waarin ook anderen lid zijn. Draag het eigenaarschap eerst over.",
+    "account_deletion_pending": "Er is al een verwijdering gepland voor dit account. Trek deze in in plaats van het account opnieuw te activeren.",
+    "account_deletion_not_cancellable": "Deze verwijdering is al begonnen met het wissen van gegevens of is al voltooid. Je kunt dit niet meer ongedaan maken."
   },
   "boundary": {
     "pageTitle": "Deze pagina kon niet worden geladen",

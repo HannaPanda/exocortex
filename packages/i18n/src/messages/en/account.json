@@ -437,5 +437,36 @@
       "workspaceHint": "For the content of a workspace, its owners and admins additionally specify under “AI” in its settings which providers are allowed to see it.",
       "saved": "Saved."
     }
+  },
+  "deletion": {
+    "title": "Delete account",
+    "intro": "If you delete your account, it will be locked immediately: all sessions will end, and all tokens will become invalid. After {days} days, eXocortex will permanently delete it. During this time, only an administrator can undo the deletion; logging in again is no longer possible.",
+    "exportFirst": "Download your data beforehand if you want to keep it.",
+    "open": "Delete account…",
+    "dialogTitle": "Permanently delete your account?",
+    "dialogDescription": "Check what happens to your data. After {days} days, none of it can be recovered.",
+    "loading": "Checking…",
+    "loadError": "Could not check what would be deleted.",
+    "lastAdmin": "You are the last active administrator of this installation. Make someone else an administrator first.",
+    "blockingTitle": "Transfer ownership first",
+    "blocking": "You are the sole owner of these workspaces where others are also members: {names}. Make someone else an owner there first.",
+    "pending": "A deletion is already scheduled for your account.",
+    "deletedTitle": "Will be completely deleted",
+    "deletedIntro": "You are the only member here. These workspaces will disappear along with all pages, versions, files, chats, and memory.",
+    "deletedNone": "No workspace will be completely deleted.",
+    "deletedEntry": "{name}: {count, plural, one {# page} other {# pages}}",
+    "keptTitle": "Kept for other members",
+    "keptIntro": "Others work here as well. Your pages, comments, files, and shares will be kept for them, showing “Deleted account” as the author. They will no longer see your name or address there.",
+    "keptEntry": "{name}: {count, plural, one {# personal page} other {# personal pages}}",
+    "personalTitle": "Also deleted",
+    "personal": "Your account with settings, devices, calendar accounts, custom AI connections, tokens, and connected applications, shares to you, your AI chats with their images, favorites, notification preferences, and data exports.",
+    "limitsTitle": "What remains",
+    "limits": "Backups will still contain your account until they expire after about six months. eXocortex cannot delete what has already been sent to an AI provider. A brief record without your address notes that and when the account was deleted.",
+    "password": "Your password",
+    "reauth": "Your account does not have a password. Log out and back in to confirm; you will then have {minutes} minutes.",
+    "confirm": "I understand that my account will be locked immediately and permanently deleted after {days} days.",
+    "cancel": "Cancel",
+    "submit": "Delete account",
+    "submitting": "Locking…"
   }
 }

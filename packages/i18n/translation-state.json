@@ -688,6 +688,122 @@
       "source": "02b41230cce1e631",
       "output": "fddb7f9c69fed4ad"
     },
+    "account.deletion.blocking": {
+      "source": "6f57a2338094753c",
+      "output": "1de82f3c2f1c4666"
+    },
+    "account.deletion.blockingTitle": {
+      "source": "956b63926cb34d24",
+      "output": "4d3931491fecda46"
+    },
+    "account.deletion.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "19766ed6ccb2f4a3"
+    },
+    "account.deletion.confirm": {
+      "source": "2f7d645451a14f88",
+      "output": "e04cefdc974574e6"
+    },
+    "account.deletion.deletedEntry": {
+      "source": "fd66e9e526ba9d70",
+      "output": "a397f6b27822753b"
+    },
+    "account.deletion.deletedIntro": {
+      "source": "29a64995e0536e1b",
+      "output": "00ac78a36b8b3568"
+    },
+    "account.deletion.deletedNone": {
+      "source": "cbd49606a890f57b",
+      "output": "366fc6344970b282"
+    },
+    "account.deletion.deletedTitle": {
+      "source": "59dd5f546eab37f5",
+      "output": "285d3dd56cc9333f"
+    },
+    "account.deletion.dialogDescription": {
+      "source": "35e6eb40774f63a8",
+      "output": "7216142947753885"
+    },
+    "account.deletion.dialogTitle": {
+      "source": "0b14f4bf7b816d84",
+      "output": "79594f2e2cfbf70f"
+    },
+    "account.deletion.exportFirst": {
+      "source": "cb011ef299ce451c",
+      "output": "6c2389285d82290b"
+    },
+    "account.deletion.intro": {
+      "source": "8fc1f803c0cc4867",
+      "output": "9098eb6d88ba8128"
+    },
+    "account.deletion.keptEntry": {
+      "source": "20e8097873d73c2a",
+      "output": "db2616fa92d9fb5c"
+    },
+    "account.deletion.keptIntro": {
+      "source": "555c70ee4a17c31f",
+      "output": "9af66f6b18df774b"
+    },
+    "account.deletion.keptTitle": {
+      "source": "3a02c978bb3247f7",
+      "output": "a99e09f0a7bfdca3"
+    },
+    "account.deletion.lastAdmin": {
+      "source": "ef6d3ebce5458f2d",
+      "output": "c62feabef9c49e77"
+    },
+    "account.deletion.limits": {
+      "source": "6959246219f39b43",
+      "output": "f39e583108489030"
+    },
+    "account.deletion.limitsTitle": {
+      "source": "1c2b0e86791c63d7",
+      "output": "cd2fc47ceb180b40"
+    },
+    "account.deletion.loadError": {
+      "source": "4131e9f750ca91bf",
+      "output": "abf5f205f524aa6e"
+    },
+    "account.deletion.loading": {
+      "source": "49023282641c6dae",
+      "output": "ec963ffc911b8401"
+    },
+    "account.deletion.open": {
+      "source": "8c13cf072b45d327",
+      "output": "619e3be216f367ad"
+    },
+    "account.deletion.password": {
+      "source": "dedbd30cd53bc146",
+      "output": "bbda702b4b0324a1"
+    },
+    "account.deletion.pending": {
+      "source": "2f5a2a78b419cb4a",
+      "output": "2e40775ee16e3e50"
+    },
+    "account.deletion.personal": {
+      "source": "de28f74e20c01a4f",
+      "output": "72cb2fcebd6ba6f7"
+    },
+    "account.deletion.personalTitle": {
+      "source": "46613ec91697f41a",
+      "output": "0058c2fb595e73e0"
+    },
+    "account.deletion.reauth": {
+      "source": "d6284106d7631aff",
+      "output": "1b2d72074b8a6d67"
+    },
+    "account.deletion.submit": {
+      "source": "205096fdbbc32155",
+      "output": "a2e20a33570001ae"
+    },
+    "account.deletion.submitting": {
+      "source": "51d6dec583d3b487",
+      "output": "6b109c9d000b25f9"
+    },
+    "account.deletion.title": {
+      "source": "205096fdbbc32155",
+      "output": "a2e20a33570001ae"
+    },
     "account.emailPreferences.emptyDescription": {
       "source": "d48cc7b22e42c0b9",
       "output": "f7e0754cdccca902"
@@ -2784,6 +2900,10 @@
       "source": "f7ff1178af202f6f",
       "output": "19766ed6ccb2f4a3"
     },
+    "admin.users.cancelDeletion": {
+      "source": "2fc5b0e71477df67",
+      "output": "d37a8ffcd96dd5c1"
+    },
     "admin.users.caption": {
       "source": "50781abd0f388f31",
       "output": "1404788d6549ad6e"
@@ -2824,13 +2944,133 @@
       "source": "6c2d352161df5809",
       "output": "e2d0a54968ead24e"
     },
-    "admin.users.deleteDescription": {
-      "source": "2cbcc5176a138e8b",
-      "output": "3a00d4c8ece84086"
+    "admin.users.deletion.blockedBy": {
+      "source": "37f5d811318e326d",
+      "output": "20071ef3df0b333d"
     },
-    "admin.users.deleteTitle": {
-      "source": "205096fdbbc32155",
-      "output": "a2e20a33570001ae"
+    "admin.users.deletion.cancel": {
+      "source": "ddc0553250b1e4d0",
+      "output": "19766ed6ccb2f4a3"
+    },
+    "admin.users.deletion.columns.account": {
+      "source": "df8525011f618f54",
+      "output": "7e1b0d5641f2640c"
+    },
+    "admin.users.deletion.columns.actions": {
+      "source": "5656f92db78df688",
+      "output": "ff8059dc6752afdd"
+    },
+    "admin.users.deletion.columns.due": {
+      "source": "b455518d2eac2206",
+      "output": "9071738f145962a6"
+    },
+    "admin.users.deletion.columns.finished": {
+      "source": "467e01ba533e1a45",
+      "output": "22a970d2e5b1cc23"
+    },
+    "admin.users.deletion.columns.origin": {
+      "source": "1c37f4f3e777e77b",
+      "output": "20802cd3ceff79d3"
+    },
+    "admin.users.deletion.columns.status": {
+      "source": "920e413c7d411b61",
+      "output": "920e413c7d411b61"
+    },
+    "admin.users.deletion.confirm": {
+      "source": "4b43f1690796e652",
+      "output": "156cfe4fc36c2c6f"
+    },
+    "admin.users.deletion.deletedAccount": {
+      "source": "4f9ce9d6da5bd8ae",
+      "output": "e0b35994d3e0ee89"
+    },
+    "admin.users.deletion.description": {
+      "source": "19a712a6c13b0a63",
+      "output": "008921aa08415076"
+    },
+    "admin.users.deletion.immediate": {
+      "source": "bb2fa923f86e69b5",
+      "output": "38288ec16ad359d6"
+    },
+    "admin.users.deletion.listCaption": {
+      "source": "e7d30517a05cec07",
+      "output": "2a2558c539af7829"
+    },
+    "admin.users.deletion.listEmpty": {
+      "source": "c5d337b2f4c09e2d",
+      "output": "f267a7697f040ffb"
+    },
+    "admin.users.deletion.listIntro": {
+      "source": "03562ba576647bb3",
+      "output": "ba295159cb3a70a3"
+    },
+    "admin.users.deletion.listLoadError": {
+      "source": "e14d1178d8c1e264",
+      "output": "4fb879f6f8106801"
+    },
+    "admin.users.deletion.listLoading": {
+      "source": "06c866b03324c62d",
+      "output": "f2d15c6fa9686cb3"
+    },
+    "admin.users.deletion.listTitle": {
+      "source": "bdb23f45aa113142",
+      "output": "2d8afbb8e08c933e"
+    },
+    "admin.users.deletion.origin.admin": {
+      "source": "0f64073fab1fcbac",
+      "output": "1db5ddbb4d314885"
+    },
+    "admin.users.deletion.origin.self": {
+      "source": "1d84f942790350fb",
+      "output": "aede3cf325ba7a88"
+    },
+    "admin.users.deletion.status.blocked": {
+      "source": "931f082bf11e4d82",
+      "output": "18f2a0947f9d6523"
+    },
+    "admin.users.deletion.status.cancelled": {
+      "source": "7535fbd60b454557",
+      "output": "d353a99eb4556847"
+    },
+    "admin.users.deletion.status.done": {
+      "source": "d375dc3548e0b506",
+      "output": "b48ff39c2e0f5451"
+    },
+    "admin.users.deletion.status.failed": {
+      "source": "1c47a9734b27dcd7",
+      "output": "031a8f0f659df890"
+    },
+    "admin.users.deletion.status.running": {
+      "source": "f85fd2bc5619c724",
+      "output": "f4ccae29e1bb0c20"
+    },
+    "admin.users.deletion.status.scheduled": {
+      "source": "dbbae30b567c7f78",
+      "output": "4724f344c1c0e4a1"
+    },
+    "admin.users.deletion.submit": {
+      "source": "d820a43291b644c4",
+      "output": "c6b36005e4e4612a"
+    },
+    "admin.users.deletion.title": {
+      "source": "68df335c5ed2d75a",
+      "output": "1ac7d4589dac27ef"
+    },
+    "admin.users.deletionBlocked": {
+      "source": "6b780a5db42d827c",
+      "output": "04bba7cd4b57b5aa"
+    },
+    "admin.users.deletionFailed": {
+      "source": "b4070aefd08c40b2",
+      "output": "4e6090cdc60b8698"
+    },
+    "admin.users.deletionPlanned": {
+      "source": "7164a815dcb45e04",
+      "output": "0b7564d88544a1b7"
+    },
+    "admin.users.deletionRunning": {
+      "source": "c793ff43a9696554",
+      "output": "21ed2f9e00a509be"
     },
     "admin.users.disabled": {
       "source": "89fc217b35a43e58",
@@ -2895,14 +3135,6 @@
     "admin.users.filters.statusOptions.disabled": {
       "source": "89fc217b35a43e58",
       "output": "75081b593d15cf6e"
-    },
-    "admin.users.hasContent": {
-      "source": "8bb7488777149766",
-      "output": "004fbfc0d7b9e656"
-    },
-    "admin.users.hasContentHint": {
-      "source": "375ef4b416aaffb6",
-      "output": "0b7d846aa941b697"
     },
     "admin.users.invitations": {
       "source": "42b38312e43660fc",
@@ -5599,6 +5831,10 @@
     "auth.layout.selfHosted": {
       "source": "ccad352c552aa6eb",
       "output": "2acc96ee2b471c27"
+    },
+    "auth.signIn.accountDeleted": {
+      "source": "27a9bf14f1d4172f",
+      "output": "e64fe3d9dc82244d"
     },
     "auth.signIn.email": {
       "source": "c2f9765ad5cefe3a",
@@ -13592,6 +13828,34 @@
       "source": "573251c34e0c574d",
       "output": "7b4e5e5993f4e0bd"
     },
+    "errors.codes.account_deletion_browser_only": {
+      "source": "30124f3bfd1327b2",
+      "output": "874393988b32a8b0"
+    },
+    "errors.codes.account_deletion_last_admin": {
+      "source": "c79a32bc2733c311",
+      "output": "0ee8f9cb9bdaf38c"
+    },
+    "errors.codes.account_deletion_not_cancellable": {
+      "source": "3e8dd2477f218ead",
+      "output": "67ba25b692610f8f"
+    },
+    "errors.codes.account_deletion_password_invalid": {
+      "source": "c59f8ebe79e2de74",
+      "output": "96bfe6916d71ddb7"
+    },
+    "errors.codes.account_deletion_pending": {
+      "source": "7188066d686f0ab3",
+      "output": "d644aedd375b92ee"
+    },
+    "errors.codes.account_deletion_reauth_required": {
+      "source": "14f1ff8b4014444a",
+      "output": "781c19a759a233b0"
+    },
+    "errors.codes.account_deletion_sole_owner": {
+      "source": "90f7da510d17cfac",
+      "output": "c46a74a556517397"
+    },
     "errors.codes.account_export_confined": {
       "source": "3ce1219ada4345c8",
       "output": "ca3533f8f7f801d9"
@@ -14187,10 +14451,6 @@
     "errors.codes.user_disabled": {
       "source": "999e6271b6d36bc2",
       "output": "d1294d098e7fbb27"
-    },
-    "errors.codes.user_has_content": {
-      "source": "295feff122056085",
-      "output": "e2db1b5a1bb1f5f6"
     },
     "errors.codes.validation_failed": {
       "source": "41315c8dc160ed73",
@@ -18388,6 +18648,34 @@
       "source": "2df11c1e95d28d6e",
       "output": "84f812e6bd876409"
     },
+    "features.konto-loeschen.details.p1": {
+      "source": "4a99ff302f041286",
+      "output": "bb04c0c6df904498"
+    },
+    "features.konto-loeschen.details.p2": {
+      "source": "481973e935f0e4a8",
+      "output": "d6b9eda3d3677da5"
+    },
+    "features.konto-loeschen.details.p3": {
+      "source": "6f989a83b7415d4b",
+      "output": "83379e747b078aea"
+    },
+    "features.konto-loeschen.details.p4": {
+      "source": "a23a3236d6c0494c",
+      "output": "368222611ab14a0c"
+    },
+    "features.konto-loeschen.summary": {
+      "source": "afec82dc2546e929",
+      "output": "35d59f0f2bd58fb7"
+    },
+    "features.konto-loeschen.title": {
+      "source": "5048ed770eae7bba",
+      "output": "7ab60595358e5d64"
+    },
+    "features.konto-loeschen.where": {
+      "source": "8f8a748dd3fc03d5",
+      "output": "3098fcec9ca53bc3"
+    },
     "features.kosten.details.p1": {
       "source": "6b3c74f6bc4502e6",
       "output": "6f319feceea4104e"
@@ -18853,8 +19141,8 @@
       "output": "e58f7c5780ffd94a"
     },
     "features.nutzerverwaltung.details.p3": {
-      "source": "4fedc2178c95618f",
-      "output": "7208ce53a3d1566e"
+      "source": "6a47e317093dafee",
+      "output": "6bf3eede47902217"
     },
     "features.nutzerverwaltung.summary": {
       "source": "ff98399fbd31744c",
@@ -24645,8 +24933,8 @@
       "output": "dc273117482b4429"
     },
     "settings.dialog.sections.data.intro": {
-      "source": "8c961576c7824788",
-      "output": "e7ba7c79b39d04f0"
+      "source": "fbe75fc3e8105251",
+      "output": "1c296237a19df3d8"
     },
     "settings.dialog.sections.data.label": {
       "source": "f7ee7fe0b813fa13",
@@ -29693,12 +29981,12 @@
       "output": "93a2bb5ea7c4ca68"
     },
     "shell.paletteCommands.settingsSections.data.keywords": {
-      "source": "9fc4384c1aeedc8d",
-      "output": "1a0c8390e5b310de"
+      "source": "d04997e4ed01b704",
+      "output": "18ddb965a2d9290f"
     },
     "shell.paletteCommands.settingsSections.data.label": {
-      "source": "02b41230cce1e631",
-      "output": "fddb7f9c69fed4ad"
+      "source": "77dcf4443a5f8db3",
+      "output": "d94ea99ded3dcf27"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
       "source": "ed0ffafbcf30ec3d",
@@ -33910,6 +34198,122 @@
       "source": "02b41230cce1e631",
       "output": "050dac38a75c1a09"
     },
+    "account.deletion.blocking": {
+      "source": "6f57a2338094753c",
+      "output": "248e73dcfd81002c"
+    },
+    "account.deletion.blockingTitle": {
+      "source": "956b63926cb34d24",
+      "output": "75249270f64492b5"
+    },
+    "account.deletion.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "account.deletion.confirm": {
+      "source": "2f7d645451a14f88",
+      "output": "0756953b400b72a0"
+    },
+    "account.deletion.deletedEntry": {
+      "source": "fd66e9e526ba9d70",
+      "output": "7aedf018e31bffb1"
+    },
+    "account.deletion.deletedIntro": {
+      "source": "29a64995e0536e1b",
+      "output": "1195e0e2709acdc3"
+    },
+    "account.deletion.deletedNone": {
+      "source": "cbd49606a890f57b",
+      "output": "ac2ec18bdb5d25d1"
+    },
+    "account.deletion.deletedTitle": {
+      "source": "59dd5f546eab37f5",
+      "output": "5d7000cf65941336"
+    },
+    "account.deletion.dialogDescription": {
+      "source": "35e6eb40774f63a8",
+      "output": "03c78f811acd4dc8"
+    },
+    "account.deletion.dialogTitle": {
+      "source": "0b14f4bf7b816d84",
+      "output": "0fd680f55c2cf613"
+    },
+    "account.deletion.exportFirst": {
+      "source": "cb011ef299ce451c",
+      "output": "74e8e13dc4d8dbe9"
+    },
+    "account.deletion.intro": {
+      "source": "8fc1f803c0cc4867",
+      "output": "cc312ea9ba1d11be"
+    },
+    "account.deletion.keptEntry": {
+      "source": "20e8097873d73c2a",
+      "output": "efded511fa89c6ed"
+    },
+    "account.deletion.keptIntro": {
+      "source": "555c70ee4a17c31f",
+      "output": "821d28e54cfaf0b9"
+    },
+    "account.deletion.keptTitle": {
+      "source": "3a02c978bb3247f7",
+      "output": "6ba086c3469ee699"
+    },
+    "account.deletion.lastAdmin": {
+      "source": "ef6d3ebce5458f2d",
+      "output": "ec556e3491b37340"
+    },
+    "account.deletion.limits": {
+      "source": "6959246219f39b43",
+      "output": "c1c5b4069153e806"
+    },
+    "account.deletion.limitsTitle": {
+      "source": "1c2b0e86791c63d7",
+      "output": "98d496d27e480fa7"
+    },
+    "account.deletion.loadError": {
+      "source": "4131e9f750ca91bf",
+      "output": "c745c2d39dbce625"
+    },
+    "account.deletion.loading": {
+      "source": "49023282641c6dae",
+      "output": "d2a7094a2bfccb11"
+    },
+    "account.deletion.open": {
+      "source": "8c13cf072b45d327",
+      "output": "34550913c45f5254"
+    },
+    "account.deletion.password": {
+      "source": "dedbd30cd53bc146",
+      "output": "e21e0810e29e22d0"
+    },
+    "account.deletion.pending": {
+      "source": "2f5a2a78b419cb4a",
+      "output": "fddf38db745b06ff"
+    },
+    "account.deletion.personal": {
+      "source": "de28f74e20c01a4f",
+      "output": "88810c8fdf1a2f96"
+    },
+    "account.deletion.personalTitle": {
+      "source": "46613ec91697f41a",
+      "output": "15c3a6fc17cc0503"
+    },
+    "account.deletion.reauth": {
+      "source": "d6284106d7631aff",
+      "output": "0b2ff470d54b8a27"
+    },
+    "account.deletion.submit": {
+      "source": "205096fdbbc32155",
+      "output": "17e08f1db7bf76bd"
+    },
+    "account.deletion.submitting": {
+      "source": "51d6dec583d3b487",
+      "output": "51c8cf399eae651d"
+    },
+    "account.deletion.title": {
+      "source": "205096fdbbc32155",
+      "output": "17e08f1db7bf76bd"
+    },
     "account.emailPreferences.emptyDescription": {
       "source": "d48cc7b22e42c0b9",
       "output": "75ac7b24b467e608"
@@ -36006,6 +36410,10 @@
       "source": "f7ff1178af202f6f",
       "output": "bb9dbb406dcbd524"
     },
+    "admin.users.cancelDeletion": {
+      "source": "2fc5b0e71477df67",
+      "output": "c5a8f91a675f5c6d"
+    },
     "admin.users.caption": {
       "source": "50781abd0f388f31",
       "output": "5f086d494a8d2e9f"
@@ -36046,13 +36454,133 @@
       "source": "6c2d352161df5809",
       "output": "c9894cf002f90bd0"
     },
-    "admin.users.deleteDescription": {
-      "source": "2cbcc5176a138e8b",
-      "output": "afed896116cf22b6"
+    "admin.users.deletion.blockedBy": {
+      "source": "37f5d811318e326d",
+      "output": "fc91f406c99fa3d6"
     },
-    "admin.users.deleteTitle": {
-      "source": "205096fdbbc32155",
-      "output": "17e08f1db7bf76bd"
+    "admin.users.deletion.cancel": {
+      "source": "ddc0553250b1e4d0",
+      "output": "bb9dbb406dcbd524"
+    },
+    "admin.users.deletion.columns.account": {
+      "source": "df8525011f618f54",
+      "output": "e436ddcd06e85cd0"
+    },
+    "admin.users.deletion.columns.actions": {
+      "source": "5656f92db78df688",
+      "output": "fb89a30ba7f64d18"
+    },
+    "admin.users.deletion.columns.due": {
+      "source": "b455518d2eac2206",
+      "output": "a1ca679f8e4f1a8e"
+    },
+    "admin.users.deletion.columns.finished": {
+      "source": "467e01ba533e1a45",
+      "output": "636c7b850c4d3433"
+    },
+    "admin.users.deletion.columns.origin": {
+      "source": "1c37f4f3e777e77b",
+      "output": "7ec94f1277ca52b8"
+    },
+    "admin.users.deletion.columns.status": {
+      "source": "920e413c7d411b61",
+      "output": "98e5acddb6c46a24"
+    },
+    "admin.users.deletion.confirm": {
+      "source": "4b43f1690796e652",
+      "output": "7e292630ab4ae049"
+    },
+    "admin.users.deletion.deletedAccount": {
+      "source": "4f9ce9d6da5bd8ae",
+      "output": "041615de935ba42b"
+    },
+    "admin.users.deletion.description": {
+      "source": "19a712a6c13b0a63",
+      "output": "a1679ec7bd5921c4"
+    },
+    "admin.users.deletion.immediate": {
+      "source": "bb2fa923f86e69b5",
+      "output": "18d6324de930ec29"
+    },
+    "admin.users.deletion.listCaption": {
+      "source": "e7d30517a05cec07",
+      "output": "8dfc122f75ef0cc1"
+    },
+    "admin.users.deletion.listEmpty": {
+      "source": "c5d337b2f4c09e2d",
+      "output": "7396731cc43be449"
+    },
+    "admin.users.deletion.listIntro": {
+      "source": "03562ba576647bb3",
+      "output": "0f94bc47250d7eaa"
+    },
+    "admin.users.deletion.listLoadError": {
+      "source": "e14d1178d8c1e264",
+      "output": "433d7bdc06f94758"
+    },
+    "admin.users.deletion.listLoading": {
+      "source": "06c866b03324c62d",
+      "output": "f046304d33cbe2d8"
+    },
+    "admin.users.deletion.listTitle": {
+      "source": "bdb23f45aa113142",
+      "output": "8452bf5b154a771c"
+    },
+    "admin.users.deletion.origin.admin": {
+      "source": "0f64073fab1fcbac",
+      "output": "494e3b4b7d0c8a50"
+    },
+    "admin.users.deletion.origin.self": {
+      "source": "1d84f942790350fb",
+      "output": "84958e6d12092c49"
+    },
+    "admin.users.deletion.status.blocked": {
+      "source": "931f082bf11e4d82",
+      "output": "0fff1ccde9ea237a"
+    },
+    "admin.users.deletion.status.cancelled": {
+      "source": "7535fbd60b454557",
+      "output": "3d15e61f2ccd5186"
+    },
+    "admin.users.deletion.status.done": {
+      "source": "d375dc3548e0b506",
+      "output": "bddbee579fb1b78c"
+    },
+    "admin.users.deletion.status.failed": {
+      "source": "1c47a9734b27dcd7",
+      "output": "49f8da809ccd3d20"
+    },
+    "admin.users.deletion.status.running": {
+      "source": "f85fd2bc5619c724",
+      "output": "75f1f75e33377448"
+    },
+    "admin.users.deletion.status.scheduled": {
+      "source": "dbbae30b567c7f78",
+      "output": "22e29c5f81abcc8e"
+    },
+    "admin.users.deletion.submit": {
+      "source": "d820a43291b644c4",
+      "output": "d7c51c2e47f2b9ff"
+    },
+    "admin.users.deletion.title": {
+      "source": "68df335c5ed2d75a",
+      "output": "6516a3549b946145"
+    },
+    "admin.users.deletionBlocked": {
+      "source": "6b780a5db42d827c",
+      "output": "500c759fb0373b0d"
+    },
+    "admin.users.deletionFailed": {
+      "source": "b4070aefd08c40b2",
+      "output": "4166ae013f89bfa3"
+    },
+    "admin.users.deletionPlanned": {
+      "source": "7164a815dcb45e04",
+      "output": "3cbc859c8edb56ef"
+    },
+    "admin.users.deletionRunning": {
+      "source": "c793ff43a9696554",
+      "output": "8f48d409458d660d"
     },
     "admin.users.disabled": {
       "source": "89fc217b35a43e58",
@@ -36117,14 +36645,6 @@
     "admin.users.filters.statusOptions.disabled": {
       "source": "89fc217b35a43e58",
       "output": "987d904d7afee232"
-    },
-    "admin.users.hasContent": {
-      "source": "8bb7488777149766",
-      "output": "eb9e333fff5b3daa"
-    },
-    "admin.users.hasContentHint": {
-      "source": "375ef4b416aaffb6",
-      "output": "306d2677cc161bb8"
     },
     "admin.users.invitations": {
       "source": "42b38312e43660fc",
@@ -38821,6 +39341,10 @@
     "auth.layout.selfHosted": {
       "source": "ccad352c552aa6eb",
       "output": "6d43e6f55d53cd4e"
+    },
+    "auth.signIn.accountDeleted": {
+      "source": "27a9bf14f1d4172f",
+      "output": "b1ce473069c31b20"
     },
     "auth.signIn.email": {
       "source": "c2f9765ad5cefe3a",
@@ -46814,6 +47338,34 @@
       "source": "573251c34e0c574d",
       "output": "0384c288c4568008"
     },
+    "errors.codes.account_deletion_browser_only": {
+      "source": "30124f3bfd1327b2",
+      "output": "cd17d5d849644183"
+    },
+    "errors.codes.account_deletion_last_admin": {
+      "source": "c79a32bc2733c311",
+      "output": "6f0953c8e4deb052"
+    },
+    "errors.codes.account_deletion_not_cancellable": {
+      "source": "3e8dd2477f218ead",
+      "output": "544505d2144f4507"
+    },
+    "errors.codes.account_deletion_password_invalid": {
+      "source": "c59f8ebe79e2de74",
+      "output": "c042b468cbc31f14"
+    },
+    "errors.codes.account_deletion_pending": {
+      "source": "7188066d686f0ab3",
+      "output": "c17b651f59439aba"
+    },
+    "errors.codes.account_deletion_reauth_required": {
+      "source": "14f1ff8b4014444a",
+      "output": "e01a6ce2e4cead5f"
+    },
+    "errors.codes.account_deletion_sole_owner": {
+      "source": "90f7da510d17cfac",
+      "output": "255839099183cd8e"
+    },
     "errors.codes.account_export_confined": {
       "source": "3ce1219ada4345c8",
       "output": "569fd20078bb06b6"
@@ -47409,10 +47961,6 @@
     "errors.codes.user_disabled": {
       "source": "999e6271b6d36bc2",
       "output": "1b0e104026e93be0"
-    },
-    "errors.codes.user_has_content": {
-      "source": "295feff122056085",
-      "output": "95640d713e86b993"
     },
     "errors.codes.validation_failed": {
       "source": "41315c8dc160ed73",
@@ -51610,6 +52158,34 @@
       "source": "2df11c1e95d28d6e",
       "output": "40da9532bb558229"
     },
+    "features.konto-loeschen.details.p1": {
+      "source": "4a99ff302f041286",
+      "output": "8ea484eb5c097fa6"
+    },
+    "features.konto-loeschen.details.p2": {
+      "source": "481973e935f0e4a8",
+      "output": "9fcfa5abcf190800"
+    },
+    "features.konto-loeschen.details.p3": {
+      "source": "6f989a83b7415d4b",
+      "output": "d2a7fc29b84f8a5c"
+    },
+    "features.konto-loeschen.details.p4": {
+      "source": "a23a3236d6c0494c",
+      "output": "cec064b642e21de9"
+    },
+    "features.konto-loeschen.summary": {
+      "source": "afec82dc2546e929",
+      "output": "0f38d60105899bd8"
+    },
+    "features.konto-loeschen.title": {
+      "source": "5048ed770eae7bba",
+      "output": "2a6b5d491f9f9f05"
+    },
+    "features.konto-loeschen.where": {
+      "source": "8f8a748dd3fc03d5",
+      "output": "57114e435cc9e588"
+    },
     "features.kosten.details.p1": {
       "source": "6b3c74f6bc4502e6",
       "output": "8259a4f7016c2dda"
@@ -52075,8 +52651,8 @@
       "output": "6209a38d118514e9"
     },
     "features.nutzerverwaltung.details.p3": {
-      "source": "4fedc2178c95618f",
-      "output": "701f0e1429ad2bcc"
+      "source": "6a47e317093dafee",
+      "output": "bc90439b793d158d"
     },
     "features.nutzerverwaltung.summary": {
       "source": "ff98399fbd31744c",
@@ -57867,8 +58443,8 @@
       "output": "b91b4b93c283e731"
     },
     "settings.dialog.sections.data.intro": {
-      "source": "8c961576c7824788",
-      "output": "f5316926e92ac56f"
+      "source": "fbe75fc3e8105251",
+      "output": "819ab774a3f9387a"
     },
     "settings.dialog.sections.data.label": {
       "source": "f7ee7fe0b813fa13",
@@ -62915,12 +63491,12 @@
       "output": "2ec808844f0baa8d"
     },
     "shell.paletteCommands.settingsSections.data.keywords": {
-      "source": "9fc4384c1aeedc8d",
-      "output": "ba72dc80792b083c"
+      "source": "d04997e4ed01b704",
+      "output": "5b18909f18067454"
     },
     "shell.paletteCommands.settingsSections.data.label": {
-      "source": "02b41230cce1e631",
-      "output": "050dac38a75c1a09"
+      "source": "77dcf4443a5f8db3",
+      "output": "5921fb8de30fcc6b"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
       "source": "ed0ffafbcf30ec3d",
@@ -67132,6 +67708,122 @@
       "source": "02b41230cce1e631",
       "output": "68313be6f8be8a59"
     },
+    "account.deletion.blocking": {
+      "source": "6f57a2338094753c",
+      "output": "d54b77a948831e9c"
+    },
+    "account.deletion.blockingTitle": {
+      "source": "956b63926cb34d24",
+      "output": "972f0e81919a8b11"
+    },
+    "account.deletion.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "46ad3916f6a09798"
+    },
+    "account.deletion.confirm": {
+      "source": "2f7d645451a14f88",
+      "output": "d2386094c15c14c9"
+    },
+    "account.deletion.deletedEntry": {
+      "source": "fd66e9e526ba9d70",
+      "output": "6eeddbba81a668b3"
+    },
+    "account.deletion.deletedIntro": {
+      "source": "29a64995e0536e1b",
+      "output": "74b372cf5a01019f"
+    },
+    "account.deletion.deletedNone": {
+      "source": "cbd49606a890f57b",
+      "output": "8ae9ab32387d6254"
+    },
+    "account.deletion.deletedTitle": {
+      "source": "59dd5f546eab37f5",
+      "output": "b05bd01b454325ad"
+    },
+    "account.deletion.dialogDescription": {
+      "source": "35e6eb40774f63a8",
+      "output": "7e1de3982fdd1597"
+    },
+    "account.deletion.dialogTitle": {
+      "source": "0b14f4bf7b816d84",
+      "output": "ac3dc13a6d83e07f"
+    },
+    "account.deletion.exportFirst": {
+      "source": "cb011ef299ce451c",
+      "output": "b26ae3552138ab1f"
+    },
+    "account.deletion.intro": {
+      "source": "8fc1f803c0cc4867",
+      "output": "5fd4e81a30e92f17"
+    },
+    "account.deletion.keptEntry": {
+      "source": "20e8097873d73c2a",
+      "output": "e51f8a82184fe4ea"
+    },
+    "account.deletion.keptIntro": {
+      "source": "555c70ee4a17c31f",
+      "output": "63b19ec8efad6df9"
+    },
+    "account.deletion.keptTitle": {
+      "source": "3a02c978bb3247f7",
+      "output": "14861a001fe6d7f6"
+    },
+    "account.deletion.lastAdmin": {
+      "source": "ef6d3ebce5458f2d",
+      "output": "9f3aced2d48bccd3"
+    },
+    "account.deletion.limits": {
+      "source": "6959246219f39b43",
+      "output": "7e30ee46a88c4d54"
+    },
+    "account.deletion.limitsTitle": {
+      "source": "1c2b0e86791c63d7",
+      "output": "9b49e67fc5e665cf"
+    },
+    "account.deletion.loadError": {
+      "source": "4131e9f750ca91bf",
+      "output": "e70f60528adce5cf"
+    },
+    "account.deletion.loading": {
+      "source": "49023282641c6dae",
+      "output": "4f6a9654dc7cb484"
+    },
+    "account.deletion.open": {
+      "source": "8c13cf072b45d327",
+      "output": "429bd3dfa6b5ef0a"
+    },
+    "account.deletion.password": {
+      "source": "dedbd30cd53bc146",
+      "output": "c21b1695d8b20989"
+    },
+    "account.deletion.pending": {
+      "source": "2f5a2a78b419cb4a",
+      "output": "2885915dde12744d"
+    },
+    "account.deletion.personal": {
+      "source": "de28f74e20c01a4f",
+      "output": "30dc956971a4d4b0"
+    },
+    "account.deletion.personalTitle": {
+      "source": "46613ec91697f41a",
+      "output": "e3b7338bbb951c23"
+    },
+    "account.deletion.reauth": {
+      "source": "d6284106d7631aff",
+      "output": "3cc67fe8b4c2652e"
+    },
+    "account.deletion.submit": {
+      "source": "205096fdbbc32155",
+      "output": "d2d80f8122e67dca"
+    },
+    "account.deletion.submitting": {
+      "source": "51d6dec583d3b487",
+      "output": "c5cef8c920fd8864"
+    },
+    "account.deletion.title": {
+      "source": "205096fdbbc32155",
+      "output": "d2d80f8122e67dca"
+    },
     "account.emailPreferences.emptyDescription": {
       "source": "d48cc7b22e42c0b9",
       "output": "2a0103b2960a42b7"
@@ -69228,6 +69920,10 @@
       "source": "f7ff1178af202f6f",
       "output": "46ad3916f6a09798"
     },
+    "admin.users.cancelDeletion": {
+      "source": "2fc5b0e71477df67",
+      "output": "074115ea3844200b"
+    },
     "admin.users.caption": {
       "source": "50781abd0f388f31",
       "output": "f680e669901670f9"
@@ -69268,13 +69964,133 @@
       "source": "6c2d352161df5809",
       "output": "5e5d0216ce0b5b9e"
     },
-    "admin.users.deleteDescription": {
-      "source": "2cbcc5176a138e8b",
-      "output": "f019b83edea0020e"
+    "admin.users.deletion.blockedBy": {
+      "source": "37f5d811318e326d",
+      "output": "a4a624f0f2663ded"
     },
-    "admin.users.deleteTitle": {
-      "source": "205096fdbbc32155",
-      "output": "d2d80f8122e67dca"
+    "admin.users.deletion.cancel": {
+      "source": "ddc0553250b1e4d0",
+      "output": "46ad3916f6a09798"
+    },
+    "admin.users.deletion.columns.account": {
+      "source": "df8525011f618f54",
+      "output": "dacd47619a726cd9"
+    },
+    "admin.users.deletion.columns.actions": {
+      "source": "5656f92db78df688",
+      "output": "ff8059dc6752afdd"
+    },
+    "admin.users.deletion.columns.due": {
+      "source": "b455518d2eac2206",
+      "output": "394c9623432421e4"
+    },
+    "admin.users.deletion.columns.finished": {
+      "source": "467e01ba533e1a45",
+      "output": "13ecee2c319141f6"
+    },
+    "admin.users.deletion.columns.origin": {
+      "source": "1c37f4f3e777e77b",
+      "output": "99f8257a50ad2301"
+    },
+    "admin.users.deletion.columns.status": {
+      "source": "920e413c7d411b61",
+      "output": "dee377cfd8cddfb8"
+    },
+    "admin.users.deletion.confirm": {
+      "source": "4b43f1690796e652",
+      "output": "c5567fa3c8552a51"
+    },
+    "admin.users.deletion.deletedAccount": {
+      "source": "4f9ce9d6da5bd8ae",
+      "output": "1c67f2d46fb70d6b"
+    },
+    "admin.users.deletion.description": {
+      "source": "19a712a6c13b0a63",
+      "output": "765771a8c877cf66"
+    },
+    "admin.users.deletion.immediate": {
+      "source": "bb2fa923f86e69b5",
+      "output": "804550fbdcb4697b"
+    },
+    "admin.users.deletion.listCaption": {
+      "source": "e7d30517a05cec07",
+      "output": "f1521a212cd43c93"
+    },
+    "admin.users.deletion.listEmpty": {
+      "source": "c5d337b2f4c09e2d",
+      "output": "0f94d8022f338b02"
+    },
+    "admin.users.deletion.listIntro": {
+      "source": "03562ba576647bb3",
+      "output": "8fb1d14c7de3ccab"
+    },
+    "admin.users.deletion.listLoadError": {
+      "source": "e14d1178d8c1e264",
+      "output": "b15b6bf015863e3e"
+    },
+    "admin.users.deletion.listLoading": {
+      "source": "06c866b03324c62d",
+      "output": "3f297d84f2e592b3"
+    },
+    "admin.users.deletion.listTitle": {
+      "source": "bdb23f45aa113142",
+      "output": "11b37fe4b21f8e2d"
+    },
+    "admin.users.deletion.origin.admin": {
+      "source": "0f64073fab1fcbac",
+      "output": "5c3136d0b2b7a4ab"
+    },
+    "admin.users.deletion.origin.self": {
+      "source": "1d84f942790350fb",
+      "output": "fd091925626bf7ca"
+    },
+    "admin.users.deletion.status.blocked": {
+      "source": "931f082bf11e4d82",
+      "output": "0311db8016c3c7ef"
+    },
+    "admin.users.deletion.status.cancelled": {
+      "source": "7535fbd60b454557",
+      "output": "2f7ea8495f478552"
+    },
+    "admin.users.deletion.status.done": {
+      "source": "d375dc3548e0b506",
+      "output": "ede5c64a963c0cfb"
+    },
+    "admin.users.deletion.status.failed": {
+      "source": "1c47a9734b27dcd7",
+      "output": "7dc813766936bd0c"
+    },
+    "admin.users.deletion.status.running": {
+      "source": "f85fd2bc5619c724",
+      "output": "797f5dcd0217e2b9"
+    },
+    "admin.users.deletion.status.scheduled": {
+      "source": "dbbae30b567c7f78",
+      "output": "cb170f37452872b5"
+    },
+    "admin.users.deletion.submit": {
+      "source": "d820a43291b644c4",
+      "output": "8a66d5864c0d9368"
+    },
+    "admin.users.deletion.title": {
+      "source": "68df335c5ed2d75a",
+      "output": "d5d3099736e65774"
+    },
+    "admin.users.deletionBlocked": {
+      "source": "6b780a5db42d827c",
+      "output": "0f0dc53e389a397c"
+    },
+    "admin.users.deletionFailed": {
+      "source": "b4070aefd08c40b2",
+      "output": "82debfd615eae3a8"
+    },
+    "admin.users.deletionPlanned": {
+      "source": "7164a815dcb45e04",
+      "output": "99dd76ba62944c34"
+    },
+    "admin.users.deletionRunning": {
+      "source": "c793ff43a9696554",
+      "output": "5b86e1a905683f1c"
     },
     "admin.users.disabled": {
       "source": "89fc217b35a43e58",
@@ -69339,14 +70155,6 @@
     "admin.users.filters.statusOptions.disabled": {
       "source": "89fc217b35a43e58",
       "output": "da60ff35b212a8aa"
-    },
-    "admin.users.hasContent": {
-      "source": "8bb7488777149766",
-      "output": "bd7aaa7393c47f00"
-    },
-    "admin.users.hasContentHint": {
-      "source": "375ef4b416aaffb6",
-      "output": "599f88c41c701ca9"
     },
     "admin.users.invitations": {
       "source": "42b38312e43660fc",
@@ -72043,6 +72851,10 @@
     "auth.layout.selfHosted": {
       "source": "ccad352c552aa6eb",
       "output": "4451c3d6a248dca6"
+    },
+    "auth.signIn.accountDeleted": {
+      "source": "27a9bf14f1d4172f",
+      "output": "40a58380af3d33a5"
     },
     "auth.signIn.email": {
       "source": "c2f9765ad5cefe3a",
@@ -80036,6 +80848,34 @@
       "source": "573251c34e0c574d",
       "output": "a2c1ce4d545c3fbe"
     },
+    "errors.codes.account_deletion_browser_only": {
+      "source": "30124f3bfd1327b2",
+      "output": "7bf740e9b672ccce"
+    },
+    "errors.codes.account_deletion_last_admin": {
+      "source": "c79a32bc2733c311",
+      "output": "d939525f0a03e788"
+    },
+    "errors.codes.account_deletion_not_cancellable": {
+      "source": "3e8dd2477f218ead",
+      "output": "c759b77b7f954190"
+    },
+    "errors.codes.account_deletion_password_invalid": {
+      "source": "c59f8ebe79e2de74",
+      "output": "f014f076dab07aac"
+    },
+    "errors.codes.account_deletion_pending": {
+      "source": "7188066d686f0ab3",
+      "output": "5c1770d8f1e967ca"
+    },
+    "errors.codes.account_deletion_reauth_required": {
+      "source": "14f1ff8b4014444a",
+      "output": "a4d6572051c93793"
+    },
+    "errors.codes.account_deletion_sole_owner": {
+      "source": "90f7da510d17cfac",
+      "output": "5693fa6133747b95"
+    },
     "errors.codes.account_export_confined": {
       "source": "3ce1219ada4345c8",
       "output": "c4f6e999f614b36c"
@@ -80631,10 +81471,6 @@
     "errors.codes.user_disabled": {
       "source": "999e6271b6d36bc2",
       "output": "948b097bf1c232c9"
-    },
-    "errors.codes.user_has_content": {
-      "source": "295feff122056085",
-      "output": "2dbc42f66feb0b32"
     },
     "errors.codes.validation_failed": {
       "source": "41315c8dc160ed73",
@@ -84832,6 +85668,34 @@
       "source": "2df11c1e95d28d6e",
       "output": "abdc873713d4364a"
     },
+    "features.konto-loeschen.details.p1": {
+      "source": "4a99ff302f041286",
+      "output": "5b07ea841585c4d7"
+    },
+    "features.konto-loeschen.details.p2": {
+      "source": "481973e935f0e4a8",
+      "output": "c8f1682c1de4888a"
+    },
+    "features.konto-loeschen.details.p3": {
+      "source": "6f989a83b7415d4b",
+      "output": "363db09f961373e1"
+    },
+    "features.konto-loeschen.details.p4": {
+      "source": "a23a3236d6c0494c",
+      "output": "dace72c6e0d91d38"
+    },
+    "features.konto-loeschen.summary": {
+      "source": "afec82dc2546e929",
+      "output": "bf080e6be43c61f9"
+    },
+    "features.konto-loeschen.title": {
+      "source": "5048ed770eae7bba",
+      "output": "767aa8b441ada918"
+    },
+    "features.konto-loeschen.where": {
+      "source": "8f8a748dd3fc03d5",
+      "output": "2a499808d6f73d3c"
+    },
     "features.kosten.details.p1": {
       "source": "6b3c74f6bc4502e6",
       "output": "c8165cd44da668e1"
@@ -85297,8 +86161,8 @@
       "output": "7c2a7694ce9f7451"
     },
     "features.nutzerverwaltung.details.p3": {
-      "source": "4fedc2178c95618f",
-      "output": "c0dfa9b6314a002e"
+      "source": "6a47e317093dafee",
+      "output": "8bb8dce16b9ed5de"
     },
     "features.nutzerverwaltung.summary": {
       "source": "ff98399fbd31744c",
@@ -91089,8 +91953,8 @@
       "output": "689351db7e17a73c"
     },
     "settings.dialog.sections.data.intro": {
-      "source": "8c961576c7824788",
-      "output": "64d6e1a99cdd73d9"
+      "source": "fbe75fc3e8105251",
+      "output": "dd3756931f0fefa4"
     },
     "settings.dialog.sections.data.label": {
       "source": "f7ee7fe0b813fa13",
@@ -96137,12 +97001,12 @@
       "output": "4efa16cfa54b4b2b"
     },
     "shell.paletteCommands.settingsSections.data.keywords": {
-      "source": "9fc4384c1aeedc8d",
-      "output": "ff7f6a037ce804ef"
+      "source": "d04997e4ed01b704",
+      "output": "8917481b9a919b4a"
     },
     "shell.paletteCommands.settingsSections.data.label": {
-      "source": "02b41230cce1e631",
-      "output": "68313be6f8be8a59"
+      "source": "77dcf4443a5f8db3",
+      "output": "cca985d3bb521d9a"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
       "source": "ed0ffafbcf30ec3d",
@@ -100354,6 +101218,122 @@
       "source": "02b41230cce1e631",
       "output": "28a65d1a8de1a417"
     },
+    "account.deletion.blocking": {
+      "source": "6f57a2338094753c",
+      "output": "0316208a33fef4db"
+    },
+    "account.deletion.blockingTitle": {
+      "source": "956b63926cb34d24",
+      "output": "eb31c94735985747"
+    },
+    "account.deletion.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "18c9d912a21072dd"
+    },
+    "account.deletion.confirm": {
+      "source": "2f7d645451a14f88",
+      "output": "933c67e5f1680554"
+    },
+    "account.deletion.deletedEntry": {
+      "source": "fd66e9e526ba9d70",
+      "output": "b12622afbf9f82fe"
+    },
+    "account.deletion.deletedIntro": {
+      "source": "29a64995e0536e1b",
+      "output": "18a3a6f662539f2b"
+    },
+    "account.deletion.deletedNone": {
+      "source": "cbd49606a890f57b",
+      "output": "64c2550977c050e6"
+    },
+    "account.deletion.deletedTitle": {
+      "source": "59dd5f546eab37f5",
+      "output": "80c4fb3c03d796fc"
+    },
+    "account.deletion.dialogDescription": {
+      "source": "35e6eb40774f63a8",
+      "output": "9e75e01c1574ecfb"
+    },
+    "account.deletion.dialogTitle": {
+      "source": "0b14f4bf7b816d84",
+      "output": "aceb5af34679f555"
+    },
+    "account.deletion.exportFirst": {
+      "source": "cb011ef299ce451c",
+      "output": "1afba71b0798e704"
+    },
+    "account.deletion.intro": {
+      "source": "8fc1f803c0cc4867",
+      "output": "4743db259301bac9"
+    },
+    "account.deletion.keptEntry": {
+      "source": "20e8097873d73c2a",
+      "output": "8e4ffc47aefb0a8e"
+    },
+    "account.deletion.keptIntro": {
+      "source": "555c70ee4a17c31f",
+      "output": "301250ce7d924b83"
+    },
+    "account.deletion.keptTitle": {
+      "source": "3a02c978bb3247f7",
+      "output": "3791ea3a3fcbecd1"
+    },
+    "account.deletion.lastAdmin": {
+      "source": "ef6d3ebce5458f2d",
+      "output": "cda63cb93d30c211"
+    },
+    "account.deletion.limits": {
+      "source": "6959246219f39b43",
+      "output": "0d5d28ed33cb677a"
+    },
+    "account.deletion.limitsTitle": {
+      "source": "1c2b0e86791c63d7",
+      "output": "cf3e53ff5e972158"
+    },
+    "account.deletion.loadError": {
+      "source": "4131e9f750ca91bf",
+      "output": "adc2d8edd906b387"
+    },
+    "account.deletion.loading": {
+      "source": "49023282641c6dae",
+      "output": "12c3542bd1274bd6"
+    },
+    "account.deletion.open": {
+      "source": "8c13cf072b45d327",
+      "output": "38adadf5f189ec0c"
+    },
+    "account.deletion.password": {
+      "source": "dedbd30cd53bc146",
+      "output": "b9e23a861d73d957"
+    },
+    "account.deletion.pending": {
+      "source": "2f5a2a78b419cb4a",
+      "output": "2de3c13cfb92fcb9"
+    },
+    "account.deletion.personal": {
+      "source": "de28f74e20c01a4f",
+      "output": "ec0662699bc67bd2"
+    },
+    "account.deletion.personalTitle": {
+      "source": "46613ec91697f41a",
+      "output": "bed1c7e41a4ca8f9"
+    },
+    "account.deletion.reauth": {
+      "source": "d6284106d7631aff",
+      "output": "9a86ca344eff0bcf"
+    },
+    "account.deletion.submit": {
+      "source": "205096fdbbc32155",
+      "output": "dec19e9ee827dc45"
+    },
+    "account.deletion.submitting": {
+      "source": "51d6dec583d3b487",
+      "output": "63afbc8c50caee3b"
+    },
+    "account.deletion.title": {
+      "source": "205096fdbbc32155",
+      "output": "dec19e9ee827dc45"
+    },
     "account.emailPreferences.emptyDescription": {
       "source": "d48cc7b22e42c0b9",
       "output": "fb366a08bb62aeec"
@@ -102450,6 +103430,10 @@
       "source": "f7ff1178af202f6f",
       "output": "18c9d912a21072dd"
     },
+    "admin.users.cancelDeletion": {
+      "source": "2fc5b0e71477df67",
+      "output": "d73ec0ba8fd9e3bb"
+    },
     "admin.users.caption": {
       "source": "50781abd0f388f31",
       "output": "5f2322617ccc0372"
@@ -102490,13 +103474,133 @@
       "source": "6c2d352161df5809",
       "output": "7efe336bd548c1eb"
     },
-    "admin.users.deleteDescription": {
-      "source": "2cbcc5176a138e8b",
-      "output": "f4a8ee00847c88e2"
+    "admin.users.deletion.blockedBy": {
+      "source": "37f5d811318e326d",
+      "output": "004eeca68c0c41d3"
     },
-    "admin.users.deleteTitle": {
-      "source": "205096fdbbc32155",
-      "output": "dec19e9ee827dc45"
+    "admin.users.deletion.cancel": {
+      "source": "ddc0553250b1e4d0",
+      "output": "18c9d912a21072dd"
+    },
+    "admin.users.deletion.columns.account": {
+      "source": "df8525011f618f54",
+      "output": "7e1b0d5641f2640c"
+    },
+    "admin.users.deletion.columns.actions": {
+      "source": "5656f92db78df688",
+      "output": "1c3e6183f58fe753"
+    },
+    "admin.users.deletion.columns.due": {
+      "source": "b455518d2eac2206",
+      "output": "51bf843f1751b2e4"
+    },
+    "admin.users.deletion.columns.finished": {
+      "source": "467e01ba533e1a45",
+      "output": "97967f1a5ab3fd00"
+    },
+    "admin.users.deletion.columns.origin": {
+      "source": "1c37f4f3e777e77b",
+      "output": "d68244c6c2cda626"
+    },
+    "admin.users.deletion.columns.status": {
+      "source": "920e413c7d411b61",
+      "output": "5d788017bfe473fd"
+    },
+    "admin.users.deletion.confirm": {
+      "source": "4b43f1690796e652",
+      "output": "f8bbcfdfffcbf634"
+    },
+    "admin.users.deletion.deletedAccount": {
+      "source": "4f9ce9d6da5bd8ae",
+      "output": "54c29a6a4c81c753"
+    },
+    "admin.users.deletion.description": {
+      "source": "19a712a6c13b0a63",
+      "output": "ee95646c3463b167"
+    },
+    "admin.users.deletion.immediate": {
+      "source": "bb2fa923f86e69b5",
+      "output": "d05c46d73814a234"
+    },
+    "admin.users.deletion.listCaption": {
+      "source": "e7d30517a05cec07",
+      "output": "03574d4a3a7e6813"
+    },
+    "admin.users.deletion.listEmpty": {
+      "source": "c5d337b2f4c09e2d",
+      "output": "e818082452951883"
+    },
+    "admin.users.deletion.listIntro": {
+      "source": "03562ba576647bb3",
+      "output": "98f1e132f012f1a1"
+    },
+    "admin.users.deletion.listLoadError": {
+      "source": "e14d1178d8c1e264",
+      "output": "b20d8b1ec2a53de8"
+    },
+    "admin.users.deletion.listLoading": {
+      "source": "06c866b03324c62d",
+      "output": "e0dd07ee341d5b75"
+    },
+    "admin.users.deletion.listTitle": {
+      "source": "bdb23f45aa113142",
+      "output": "2e51547d58b0f6a5"
+    },
+    "admin.users.deletion.origin.admin": {
+      "source": "0f64073fab1fcbac",
+      "output": "54a6f04cd008b884"
+    },
+    "admin.users.deletion.origin.self": {
+      "source": "1d84f942790350fb",
+      "output": "3d8bd8f342817cda"
+    },
+    "admin.users.deletion.status.blocked": {
+      "source": "931f082bf11e4d82",
+      "output": "12ec25b003e357f3"
+    },
+    "admin.users.deletion.status.cancelled": {
+      "source": "7535fbd60b454557",
+      "output": "fdb1baa61e242543"
+    },
+    "admin.users.deletion.status.done": {
+      "source": "d375dc3548e0b506",
+      "output": "f1294aec22a787a8"
+    },
+    "admin.users.deletion.status.failed": {
+      "source": "1c47a9734b27dcd7",
+      "output": "55f744d9e86ed80d"
+    },
+    "admin.users.deletion.status.running": {
+      "source": "f85fd2bc5619c724",
+      "output": "52fcfde046ffcd01"
+    },
+    "admin.users.deletion.status.scheduled": {
+      "source": "dbbae30b567c7f78",
+      "output": "cfb234c93eefb8cc"
+    },
+    "admin.users.deletion.submit": {
+      "source": "d820a43291b644c4",
+      "output": "4f58cc1076b79eb6"
+    },
+    "admin.users.deletion.title": {
+      "source": "68df335c5ed2d75a",
+      "output": "7c776e9315bab576"
+    },
+    "admin.users.deletionBlocked": {
+      "source": "6b780a5db42d827c",
+      "output": "c882565e2bfdc525"
+    },
+    "admin.users.deletionFailed": {
+      "source": "b4070aefd08c40b2",
+      "output": "5d8f97c003c8b2bd"
+    },
+    "admin.users.deletionPlanned": {
+      "source": "7164a815dcb45e04",
+      "output": "48fa052df83036b5"
+    },
+    "admin.users.deletionRunning": {
+      "source": "c793ff43a9696554",
+      "output": "d20c854b2a7a500b"
     },
     "admin.users.disabled": {
       "source": "89fc217b35a43e58",
@@ -102561,14 +103665,6 @@
     "admin.users.filters.statusOptions.disabled": {
       "source": "89fc217b35a43e58",
       "output": "8157ad5d94fe8260"
-    },
-    "admin.users.hasContent": {
-      "source": "8bb7488777149766",
-      "output": "74beb21f4069494f"
-    },
-    "admin.users.hasContentHint": {
-      "source": "375ef4b416aaffb6",
-      "output": "e6c4d1a6321ef4e8"
     },
     "admin.users.invitations": {
       "source": "42b38312e43660fc",
@@ -105265,6 +106361,10 @@
     "auth.layout.selfHosted": {
       "source": "ccad352c552aa6eb",
       "output": "081d3f9f45b2a003"
+    },
+    "auth.signIn.accountDeleted": {
+      "source": "27a9bf14f1d4172f",
+      "output": "e7907b17e786f79b"
     },
     "auth.signIn.email": {
       "source": "c2f9765ad5cefe3a",
@@ -113258,6 +114358,34 @@
       "source": "573251c34e0c574d",
       "output": "62e17757446d6fc9"
     },
+    "errors.codes.account_deletion_browser_only": {
+      "source": "30124f3bfd1327b2",
+      "output": "98a897362b1fdc0f"
+    },
+    "errors.codes.account_deletion_last_admin": {
+      "source": "c79a32bc2733c311",
+      "output": "f75845fb281d296b"
+    },
+    "errors.codes.account_deletion_not_cancellable": {
+      "source": "3e8dd2477f218ead",
+      "output": "779d55ca93c131f6"
+    },
+    "errors.codes.account_deletion_password_invalid": {
+      "source": "c59f8ebe79e2de74",
+      "output": "922cd0cc2a739c87"
+    },
+    "errors.codes.account_deletion_pending": {
+      "source": "7188066d686f0ab3",
+      "output": "d09918c12403af0e"
+    },
+    "errors.codes.account_deletion_reauth_required": {
+      "source": "14f1ff8b4014444a",
+      "output": "a0eb44fc751a44d0"
+    },
+    "errors.codes.account_deletion_sole_owner": {
+      "source": "90f7da510d17cfac",
+      "output": "7a8216f0055661ae"
+    },
     "errors.codes.account_export_confined": {
       "source": "3ce1219ada4345c8",
       "output": "23d26437bc8eceac"
@@ -113853,10 +114981,6 @@
     "errors.codes.user_disabled": {
       "source": "999e6271b6d36bc2",
       "output": "c32df2f850046b6e"
-    },
-    "errors.codes.user_has_content": {
-      "source": "295feff122056085",
-      "output": "e6a76eb927f1ad5e"
     },
     "errors.codes.validation_failed": {
       "source": "41315c8dc160ed73",
@@ -118054,6 +119178,34 @@
       "source": "2df11c1e95d28d6e",
       "output": "1dc7fd975f4feb03"
     },
+    "features.konto-loeschen.details.p1": {
+      "source": "4a99ff302f041286",
+      "output": "3bfbc37645f292cd"
+    },
+    "features.konto-loeschen.details.p2": {
+      "source": "481973e935f0e4a8",
+      "output": "6d20b12c52983c5a"
+    },
+    "features.konto-loeschen.details.p3": {
+      "source": "6f989a83b7415d4b",
+      "output": "73390ce89e9b9cb6"
+    },
+    "features.konto-loeschen.details.p4": {
+      "source": "a23a3236d6c0494c",
+      "output": "6a1b5aadcbb5aa98"
+    },
+    "features.konto-loeschen.summary": {
+      "source": "afec82dc2546e929",
+      "output": "4af2ba62b8421e39"
+    },
+    "features.konto-loeschen.title": {
+      "source": "5048ed770eae7bba",
+      "output": "e561657876a45252"
+    },
+    "features.konto-loeschen.where": {
+      "source": "8f8a748dd3fc03d5",
+      "output": "418d59e6fb1ea5c5"
+    },
     "features.kosten.details.p1": {
       "source": "6b3c74f6bc4502e6",
       "output": "db45ecf904deeaac"
@@ -118519,8 +119671,8 @@
       "output": "b193b84771610e72"
     },
     "features.nutzerverwaltung.details.p3": {
-      "source": "4fedc2178c95618f",
-      "output": "c2ad85beae58d02e"
+      "source": "6a47e317093dafee",
+      "output": "f4f453d344dc498d"
     },
     "features.nutzerverwaltung.summary": {
       "source": "ff98399fbd31744c",
@@ -124311,8 +125463,8 @@
       "output": "4033bb6a2169c98c"
     },
     "settings.dialog.sections.data.intro": {
-      "source": "8c961576c7824788",
-      "output": "b92102c78f7bde6e"
+      "source": "fbe75fc3e8105251",
+      "output": "5e2512fa40083821"
     },
     "settings.dialog.sections.data.label": {
       "source": "f7ee7fe0b813fa13",
@@ -129359,12 +130511,12 @@
       "output": "a1afbd06a20b98c5"
     },
     "shell.paletteCommands.settingsSections.data.keywords": {
-      "source": "9fc4384c1aeedc8d",
-      "output": "a49c61051ec2ddee"
+      "source": "d04997e4ed01b704",
+      "output": "7d32408edd7fd068"
     },
     "shell.paletteCommands.settingsSections.data.label": {
-      "source": "02b41230cce1e631",
-      "output": "28a65d1a8de1a417"
+      "source": "77dcf4443a5f8db3",
+      "output": "1e5b3b477530ec94"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
       "source": "ed0ffafbcf30ec3d",
@@ -133576,6 +134728,122 @@
       "source": "02b41230cce1e631",
       "output": "a3434429b85127a0"
     },
+    "account.deletion.blocking": {
+      "source": "6f57a2338094753c",
+      "output": "97d3d994045191a2"
+    },
+    "account.deletion.blockingTitle": {
+      "source": "956b63926cb34d24",
+      "output": "30ec3ad4a46a6f89"
+    },
+    "account.deletion.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "c6a8d25fe37a7cc5"
+    },
+    "account.deletion.confirm": {
+      "source": "2f7d645451a14f88",
+      "output": "02c64957c4d2882c"
+    },
+    "account.deletion.deletedEntry": {
+      "source": "fd66e9e526ba9d70",
+      "output": "8f75c54a1b37f52b"
+    },
+    "account.deletion.deletedIntro": {
+      "source": "29a64995e0536e1b",
+      "output": "74608f19b33c02bc"
+    },
+    "account.deletion.deletedNone": {
+      "source": "cbd49606a890f57b",
+      "output": "0496b2349ab6a568"
+    },
+    "account.deletion.deletedTitle": {
+      "source": "59dd5f546eab37f5",
+      "output": "99b616ba161ea380"
+    },
+    "account.deletion.dialogDescription": {
+      "source": "35e6eb40774f63a8",
+      "output": "9b301db6f9de7818"
+    },
+    "account.deletion.dialogTitle": {
+      "source": "0b14f4bf7b816d84",
+      "output": "843a27d09ad41cd9"
+    },
+    "account.deletion.exportFirst": {
+      "source": "cb011ef299ce451c",
+      "output": "00abd788c834a70d"
+    },
+    "account.deletion.intro": {
+      "source": "8fc1f803c0cc4867",
+      "output": "3dedf35497769520"
+    },
+    "account.deletion.keptEntry": {
+      "source": "20e8097873d73c2a",
+      "output": "44bac6c5ea812fa8"
+    },
+    "account.deletion.keptIntro": {
+      "source": "555c70ee4a17c31f",
+      "output": "ade8a3ba8005e1d8"
+    },
+    "account.deletion.keptTitle": {
+      "source": "3a02c978bb3247f7",
+      "output": "ab82b1b3eaf75d44"
+    },
+    "account.deletion.lastAdmin": {
+      "source": "ef6d3ebce5458f2d",
+      "output": "1b66d5bdac75596d"
+    },
+    "account.deletion.limits": {
+      "source": "6959246219f39b43",
+      "output": "5129b323a74d7da0"
+    },
+    "account.deletion.limitsTitle": {
+      "source": "1c2b0e86791c63d7",
+      "output": "6b1a369c972350c5"
+    },
+    "account.deletion.loadError": {
+      "source": "4131e9f750ca91bf",
+      "output": "1326d8f1138ef6de"
+    },
+    "account.deletion.loading": {
+      "source": "49023282641c6dae",
+      "output": "d0a44355580ca7b7"
+    },
+    "account.deletion.open": {
+      "source": "8c13cf072b45d327",
+      "output": "7cb6075e077a3151"
+    },
+    "account.deletion.password": {
+      "source": "dedbd30cd53bc146",
+      "output": "58cf870b261a1976"
+    },
+    "account.deletion.pending": {
+      "source": "2f5a2a78b419cb4a",
+      "output": "baa45abaf52c0b89"
+    },
+    "account.deletion.personal": {
+      "source": "de28f74e20c01a4f",
+      "output": "d7e5d6fc0c28836e"
+    },
+    "account.deletion.personalTitle": {
+      "source": "46613ec91697f41a",
+      "output": "320c9a2894464200"
+    },
+    "account.deletion.reauth": {
+      "source": "d6284106d7631aff",
+      "output": "f2be9b050d75e9a3"
+    },
+    "account.deletion.submit": {
+      "source": "205096fdbbc32155",
+      "output": "9ff40b2ac47a1aaf"
+    },
+    "account.deletion.submitting": {
+      "source": "51d6dec583d3b487",
+      "output": "ee5b80e09894f6e6"
+    },
+    "account.deletion.title": {
+      "source": "205096fdbbc32155",
+      "output": "9ff40b2ac47a1aaf"
+    },
     "account.emailPreferences.emptyDescription": {
       "source": "d48cc7b22e42c0b9",
       "output": "2f8b26a1011857d6"
@@ -135672,6 +136940,10 @@
       "source": "f7ff1178af202f6f",
       "output": "c6a8d25fe37a7cc5"
     },
+    "admin.users.cancelDeletion": {
+      "source": "2fc5b0e71477df67",
+      "output": "dc0730096b734874"
+    },
     "admin.users.caption": {
       "source": "50781abd0f388f31",
       "output": "020d9d2d6dcc79ec"
@@ -135712,13 +136984,133 @@
       "source": "6c2d352161df5809",
       "output": "d6c44c3e95df5008"
     },
-    "admin.users.deleteDescription": {
-      "source": "2cbcc5176a138e8b",
-      "output": "cfe666a815230eb5"
+    "admin.users.deletion.blockedBy": {
+      "source": "37f5d811318e326d",
+      "output": "bf53c82c88090782"
     },
-    "admin.users.deleteTitle": {
-      "source": "205096fdbbc32155",
-      "output": "9ff40b2ac47a1aaf"
+    "admin.users.deletion.cancel": {
+      "source": "ddc0553250b1e4d0",
+      "output": "c6a8d25fe37a7cc5"
+    },
+    "admin.users.deletion.columns.account": {
+      "source": "df8525011f618f54",
+      "output": "7e1b0d5641f2640c"
+    },
+    "admin.users.deletion.columns.actions": {
+      "source": "5656f92db78df688",
+      "output": "de4bc8356417db0e"
+    },
+    "admin.users.deletion.columns.due": {
+      "source": "b455518d2eac2206",
+      "output": "85ed1d82ca850c93"
+    },
+    "admin.users.deletion.columns.finished": {
+      "source": "467e01ba533e1a45",
+      "output": "ca53207fe79a3392"
+    },
+    "admin.users.deletion.columns.origin": {
+      "source": "1c37f4f3e777e77b",
+      "output": "2623488d762f30d3"
+    },
+    "admin.users.deletion.columns.status": {
+      "source": "920e413c7d411b61",
+      "output": "920e413c7d411b61"
+    },
+    "admin.users.deletion.confirm": {
+      "source": "4b43f1690796e652",
+      "output": "08185bdd4546e6aa"
+    },
+    "admin.users.deletion.deletedAccount": {
+      "source": "4f9ce9d6da5bd8ae",
+      "output": "0f7ea4205b42fa44"
+    },
+    "admin.users.deletion.description": {
+      "source": "19a712a6c13b0a63",
+      "output": "6fdd2b9150f6de95"
+    },
+    "admin.users.deletion.immediate": {
+      "source": "bb2fa923f86e69b5",
+      "output": "51f92e6bcf5422f2"
+    },
+    "admin.users.deletion.listCaption": {
+      "source": "e7d30517a05cec07",
+      "output": "d78b07a10bb222bb"
+    },
+    "admin.users.deletion.listEmpty": {
+      "source": "c5d337b2f4c09e2d",
+      "output": "177a2bd81b0c0515"
+    },
+    "admin.users.deletion.listIntro": {
+      "source": "03562ba576647bb3",
+      "output": "e50aeddbc49ee92a"
+    },
+    "admin.users.deletion.listLoadError": {
+      "source": "e14d1178d8c1e264",
+      "output": "f3ee3d6a5955f679"
+    },
+    "admin.users.deletion.listLoading": {
+      "source": "06c866b03324c62d",
+      "output": "7fad4601711a50a4"
+    },
+    "admin.users.deletion.listTitle": {
+      "source": "bdb23f45aa113142",
+      "output": "3f715f95dc853e98"
+    },
+    "admin.users.deletion.origin.admin": {
+      "source": "0f64073fab1fcbac",
+      "output": "60dd0603e8dabf4d"
+    },
+    "admin.users.deletion.origin.self": {
+      "source": "1d84f942790350fb",
+      "output": "7bcc73b86d3578c4"
+    },
+    "admin.users.deletion.status.blocked": {
+      "source": "931f082bf11e4d82",
+      "output": "7e938baa443d52dc"
+    },
+    "admin.users.deletion.status.cancelled": {
+      "source": "7535fbd60b454557",
+      "output": "92c56429b34e441c"
+    },
+    "admin.users.deletion.status.done": {
+      "source": "d375dc3548e0b506",
+      "output": "287bf098415a43b3"
+    },
+    "admin.users.deletion.status.failed": {
+      "source": "1c47a9734b27dcd7",
+      "output": "dfa3aaaa5826f4b9"
+    },
+    "admin.users.deletion.status.running": {
+      "source": "f85fd2bc5619c724",
+      "output": "b71009e233dfca7c"
+    },
+    "admin.users.deletion.status.scheduled": {
+      "source": "dbbae30b567c7f78",
+      "output": "2ee5238f6347910b"
+    },
+    "admin.users.deletion.submit": {
+      "source": "d820a43291b644c4",
+      "output": "3ff58be89543f098"
+    },
+    "admin.users.deletion.title": {
+      "source": "68df335c5ed2d75a",
+      "output": "ed3bf0226cd6808d"
+    },
+    "admin.users.deletionBlocked": {
+      "source": "6b780a5db42d827c",
+      "output": "c54a48ec966f8f2c"
+    },
+    "admin.users.deletionFailed": {
+      "source": "b4070aefd08c40b2",
+      "output": "9129716d32509354"
+    },
+    "admin.users.deletionPlanned": {
+      "source": "7164a815dcb45e04",
+      "output": "658e75ac73bb7ce0"
+    },
+    "admin.users.deletionRunning": {
+      "source": "c793ff43a9696554",
+      "output": "02008b6a14305aa3"
     },
     "admin.users.disabled": {
       "source": "89fc217b35a43e58",
@@ -135783,14 +137175,6 @@
     "admin.users.filters.statusOptions.disabled": {
       "source": "89fc217b35a43e58",
       "output": "f80f74c8fa333311"
-    },
-    "admin.users.hasContent": {
-      "source": "8bb7488777149766",
-      "output": "e655fdd096479231"
-    },
-    "admin.users.hasContentHint": {
-      "source": "375ef4b416aaffb6",
-      "output": "a1fd88eceb1752db"
     },
     "admin.users.invitations": {
       "source": "42b38312e43660fc",
@@ -138487,6 +139871,10 @@
     "auth.layout.selfHosted": {
       "source": "ccad352c552aa6eb",
       "output": "f919b56cbba1fd1c"
+    },
+    "auth.signIn.accountDeleted": {
+      "source": "27a9bf14f1d4172f",
+      "output": "afa444bbc704cccc"
     },
     "auth.signIn.email": {
       "source": "c2f9765ad5cefe3a",
@@ -146480,6 +147868,34 @@
       "source": "573251c34e0c574d",
       "output": "f185a798af6fe63b"
     },
+    "errors.codes.account_deletion_browser_only": {
+      "source": "30124f3bfd1327b2",
+      "output": "d212281c79a2b66d"
+    },
+    "errors.codes.account_deletion_last_admin": {
+      "source": "c79a32bc2733c311",
+      "output": "8bae297d2571af21"
+    },
+    "errors.codes.account_deletion_not_cancellable": {
+      "source": "3e8dd2477f218ead",
+      "output": "abc6dc659389d04a"
+    },
+    "errors.codes.account_deletion_password_invalid": {
+      "source": "c59f8ebe79e2de74",
+      "output": "f3aa2b7984aada58"
+    },
+    "errors.codes.account_deletion_pending": {
+      "source": "7188066d686f0ab3",
+      "output": "177dea3de681e08b"
+    },
+    "errors.codes.account_deletion_reauth_required": {
+      "source": "14f1ff8b4014444a",
+      "output": "6e26c4ddc6ccc0f3"
+    },
+    "errors.codes.account_deletion_sole_owner": {
+      "source": "90f7da510d17cfac",
+      "output": "b06d79d2778fb62b"
+    },
     "errors.codes.account_export_confined": {
       "source": "3ce1219ada4345c8",
       "output": "80bd484d96fdf0e2"
@@ -147075,10 +148491,6 @@
     "errors.codes.user_disabled": {
       "source": "999e6271b6d36bc2",
       "output": "7f1e6b760c24b572"
-    },
-    "errors.codes.user_has_content": {
-      "source": "295feff122056085",
-      "output": "35c5286d23b195db"
     },
     "errors.codes.validation_failed": {
       "source": "41315c8dc160ed73",
@@ -151276,6 +152688,34 @@
       "source": "2df11c1e95d28d6e",
       "output": "38991bf9fba6fa99"
     },
+    "features.konto-loeschen.details.p1": {
+      "source": "4a99ff302f041286",
+      "output": "c9936b0a476982b3"
+    },
+    "features.konto-loeschen.details.p2": {
+      "source": "481973e935f0e4a8",
+      "output": "4b1175f835d81507"
+    },
+    "features.konto-loeschen.details.p3": {
+      "source": "6f989a83b7415d4b",
+      "output": "16520ee783e1811f"
+    },
+    "features.konto-loeschen.details.p4": {
+      "source": "a23a3236d6c0494c",
+      "output": "f51ea8432af3d614"
+    },
+    "features.konto-loeschen.summary": {
+      "source": "afec82dc2546e929",
+      "output": "9f47723e6aa37100"
+    },
+    "features.konto-loeschen.title": {
+      "source": "5048ed770eae7bba",
+      "output": "745ab933a786e5d5"
+    },
+    "features.konto-loeschen.where": {
+      "source": "8f8a748dd3fc03d5",
+      "output": "c0434c17c3838a86"
+    },
     "features.kosten.details.p1": {
       "source": "6b3c74f6bc4502e6",
       "output": "f7bd2b67d0de6974"
@@ -151741,8 +153181,8 @@
       "output": "2b39ab3d3aeac785"
     },
     "features.nutzerverwaltung.details.p3": {
-      "source": "4fedc2178c95618f",
-      "output": "8196d778461f7374"
+      "source": "6a47e317093dafee",
+      "output": "4244b4e91a8fd58b"
     },
     "features.nutzerverwaltung.summary": {
       "source": "ff98399fbd31744c",
@@ -157533,8 +158973,8 @@
       "output": "2a1861170eb7fb79"
     },
     "settings.dialog.sections.data.intro": {
-      "source": "8c961576c7824788",
-      "output": "43a99d28fd7ddfbe"
+      "source": "fbe75fc3e8105251",
+      "output": "7b08bebd980d80e0"
     },
     "settings.dialog.sections.data.label": {
       "source": "f7ee7fe0b813fa13",
@@ -162581,12 +164021,12 @@
       "output": "aadaa0e2c459f6ca"
     },
     "shell.paletteCommands.settingsSections.data.keywords": {
-      "source": "9fc4384c1aeedc8d",
-      "output": "5121c130809c9bef"
+      "source": "d04997e4ed01b704",
+      "output": "226f278eb52fb2b7"
     },
     "shell.paletteCommands.settingsSections.data.label": {
-      "source": "02b41230cce1e631",
-      "output": "a3434429b85127a0"
+      "source": "77dcf4443a5f8db3",
+      "output": "c86810b4bad86505"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
       "source": "ed0ffafbcf30ec3d",
@@ -166798,6 +168238,122 @@
       "source": "02b41230cce1e631",
       "output": "fa7eac2e335e88c1"
     },
+    "account.deletion.blocking": {
+      "source": "6f57a2338094753c",
+      "output": "c01c7637989d3f8d"
+    },
+    "account.deletion.blockingTitle": {
+      "source": "956b63926cb34d24",
+      "output": "20edb3a783b20b3b"
+    },
+    "account.deletion.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "49285f0029725b67"
+    },
+    "account.deletion.confirm": {
+      "source": "2f7d645451a14f88",
+      "output": "1335997bc946516f"
+    },
+    "account.deletion.deletedEntry": {
+      "source": "fd66e9e526ba9d70",
+      "output": "828c72a23c688458"
+    },
+    "account.deletion.deletedIntro": {
+      "source": "29a64995e0536e1b",
+      "output": "eef1c2af7d5242e7"
+    },
+    "account.deletion.deletedNone": {
+      "source": "cbd49606a890f57b",
+      "output": "0f788af585bc08d9"
+    },
+    "account.deletion.deletedTitle": {
+      "source": "59dd5f546eab37f5",
+      "output": "12e1cdc27b7dff47"
+    },
+    "account.deletion.dialogDescription": {
+      "source": "35e6eb40774f63a8",
+      "output": "895ec49836c29bb8"
+    },
+    "account.deletion.dialogTitle": {
+      "source": "0b14f4bf7b816d84",
+      "output": "64aa6fa4c7694689"
+    },
+    "account.deletion.exportFirst": {
+      "source": "cb011ef299ce451c",
+      "output": "971feb64a752007b"
+    },
+    "account.deletion.intro": {
+      "source": "8fc1f803c0cc4867",
+      "output": "b5ca5b5d26285ae6"
+    },
+    "account.deletion.keptEntry": {
+      "source": "20e8097873d73c2a",
+      "output": "c64ee4e29ea07466"
+    },
+    "account.deletion.keptIntro": {
+      "source": "555c70ee4a17c31f",
+      "output": "3137e470fb92172b"
+    },
+    "account.deletion.keptTitle": {
+      "source": "3a02c978bb3247f7",
+      "output": "cc1dfe7977d74c87"
+    },
+    "account.deletion.lastAdmin": {
+      "source": "ef6d3ebce5458f2d",
+      "output": "6c85fe6aad8a785a"
+    },
+    "account.deletion.limits": {
+      "source": "6959246219f39b43",
+      "output": "30445ce88dd3177a"
+    },
+    "account.deletion.limitsTitle": {
+      "source": "1c2b0e86791c63d7",
+      "output": "ac4ebba2fb25bbdb"
+    },
+    "account.deletion.loadError": {
+      "source": "4131e9f750ca91bf",
+      "output": "d5b801e4fbf4cb2f"
+    },
+    "account.deletion.loading": {
+      "source": "49023282641c6dae",
+      "output": "871e7ab43e60e3d2"
+    },
+    "account.deletion.open": {
+      "source": "8c13cf072b45d327",
+      "output": "42db77d4c0251fb6"
+    },
+    "account.deletion.password": {
+      "source": "dedbd30cd53bc146",
+      "output": "17fd4d4ce0289d47"
+    },
+    "account.deletion.pending": {
+      "source": "2f5a2a78b419cb4a",
+      "output": "6c2868d0f2b29f32"
+    },
+    "account.deletion.personal": {
+      "source": "de28f74e20c01a4f",
+      "output": "b74cbb20cb48b3b9"
+    },
+    "account.deletion.personalTitle": {
+      "source": "46613ec91697f41a",
+      "output": "4e27892d0e681ee8"
+    },
+    "account.deletion.reauth": {
+      "source": "d6284106d7631aff",
+      "output": "3f514ddc12cf7f6c"
+    },
+    "account.deletion.submit": {
+      "source": "205096fdbbc32155",
+      "output": "b08af495828ec975"
+    },
+    "account.deletion.submitting": {
+      "source": "51d6dec583d3b487",
+      "output": "805ebbc8ad4d3edc"
+    },
+    "account.deletion.title": {
+      "source": "205096fdbbc32155",
+      "output": "b08af495828ec975"
+    },
     "account.emailPreferences.emptyDescription": {
       "source": "d48cc7b22e42c0b9",
       "output": "337ed3deb059b424"
@@ -168894,6 +170450,10 @@
       "source": "f7ff1178af202f6f",
       "output": "49285f0029725b67"
     },
+    "admin.users.cancelDeletion": {
+      "source": "2fc5b0e71477df67",
+      "output": "2f3256b568e7d543"
+    },
     "admin.users.caption": {
       "source": "50781abd0f388f31",
       "output": "5901caa1559ff24d"
@@ -168934,13 +170494,133 @@
       "source": "6c2d352161df5809",
       "output": "ae2d7e6c046a5b00"
     },
-    "admin.users.deleteDescription": {
-      "source": "2cbcc5176a138e8b",
-      "output": "3e079fb2c2e7dffb"
+    "admin.users.deletion.blockedBy": {
+      "source": "37f5d811318e326d",
+      "output": "5ead98e764db71a6"
     },
-    "admin.users.deleteTitle": {
-      "source": "205096fdbbc32155",
-      "output": "b08af495828ec975"
+    "admin.users.deletion.cancel": {
+      "source": "ddc0553250b1e4d0",
+      "output": "49285f0029725b67"
+    },
+    "admin.users.deletion.columns.account": {
+      "source": "df8525011f618f54",
+      "output": "df8525011f618f54"
+    },
+    "admin.users.deletion.columns.actions": {
+      "source": "5656f92db78df688",
+      "output": "7ae30805570ad29e"
+    },
+    "admin.users.deletion.columns.due": {
+      "source": "b455518d2eac2206",
+      "output": "83f07dc6e90d3766"
+    },
+    "admin.users.deletion.columns.finished": {
+      "source": "467e01ba533e1a45",
+      "output": "0dbc8f9b24763f94"
+    },
+    "admin.users.deletion.columns.origin": {
+      "source": "1c37f4f3e777e77b",
+      "output": "dc127cd5ec5ac6fd"
+    },
+    "admin.users.deletion.columns.status": {
+      "source": "920e413c7d411b61",
+      "output": "920e413c7d411b61"
+    },
+    "admin.users.deletion.confirm": {
+      "source": "4b43f1690796e652",
+      "output": "7dbdbd9e418ab3da"
+    },
+    "admin.users.deletion.deletedAccount": {
+      "source": "4f9ce9d6da5bd8ae",
+      "output": "5f440efab31bbb1c"
+    },
+    "admin.users.deletion.description": {
+      "source": "19a712a6c13b0a63",
+      "output": "761e510338ee39f5"
+    },
+    "admin.users.deletion.immediate": {
+      "source": "bb2fa923f86e69b5",
+      "output": "999d521b93ac37d3"
+    },
+    "admin.users.deletion.listCaption": {
+      "source": "e7d30517a05cec07",
+      "output": "b01a26072eda67e3"
+    },
+    "admin.users.deletion.listEmpty": {
+      "source": "c5d337b2f4c09e2d",
+      "output": "792349c94768f3ef"
+    },
+    "admin.users.deletion.listIntro": {
+      "source": "03562ba576647bb3",
+      "output": "eef83dac6072842f"
+    },
+    "admin.users.deletion.listLoadError": {
+      "source": "e14d1178d8c1e264",
+      "output": "9553ce5bf3459c4e"
+    },
+    "admin.users.deletion.listLoading": {
+      "source": "06c866b03324c62d",
+      "output": "1596513991f11209"
+    },
+    "admin.users.deletion.listTitle": {
+      "source": "bdb23f45aa113142",
+      "output": "66d665bde7b0ae88"
+    },
+    "admin.users.deletion.origin.admin": {
+      "source": "0f64073fab1fcbac",
+      "output": "dfcb51fdf5aca214"
+    },
+    "admin.users.deletion.origin.self": {
+      "source": "1d84f942790350fb",
+      "output": "259e28b9dbf175f3"
+    },
+    "admin.users.deletion.status.blocked": {
+      "source": "931f082bf11e4d82",
+      "output": "5e765eb97c2faae3"
+    },
+    "admin.users.deletion.status.cancelled": {
+      "source": "7535fbd60b454557",
+      "output": "4f77bd68ef02ea08"
+    },
+    "admin.users.deletion.status.done": {
+      "source": "d375dc3548e0b506",
+      "output": "b2a8780553e7b0b8"
+    },
+    "admin.users.deletion.status.failed": {
+      "source": "1c47a9734b27dcd7",
+      "output": "68fdfa0d4adda063"
+    },
+    "admin.users.deletion.status.running": {
+      "source": "f85fd2bc5619c724",
+      "output": "4c870f05321b855c"
+    },
+    "admin.users.deletion.status.scheduled": {
+      "source": "dbbae30b567c7f78",
+      "output": "6bd7a78369ad015a"
+    },
+    "admin.users.deletion.submit": {
+      "source": "d820a43291b644c4",
+      "output": "32adaa1a7020691d"
+    },
+    "admin.users.deletion.title": {
+      "source": "68df335c5ed2d75a",
+      "output": "93bb4ae634a9c906"
+    },
+    "admin.users.deletionBlocked": {
+      "source": "6b780a5db42d827c",
+      "output": "b18ba5f450001869"
+    },
+    "admin.users.deletionFailed": {
+      "source": "b4070aefd08c40b2",
+      "output": "bb898c6d6613bc03"
+    },
+    "admin.users.deletionPlanned": {
+      "source": "7164a815dcb45e04",
+      "output": "57e7ae2f5f43945a"
+    },
+    "admin.users.deletionRunning": {
+      "source": "c793ff43a9696554",
+      "output": "430820c94800ac47"
     },
     "admin.users.disabled": {
       "source": "89fc217b35a43e58",
@@ -169005,14 +170685,6 @@
     "admin.users.filters.statusOptions.disabled": {
       "source": "89fc217b35a43e58",
       "output": "705ec497232bea3e"
-    },
-    "admin.users.hasContent": {
-      "source": "8bb7488777149766",
-      "output": "2d2aa1a12dd1f508"
-    },
-    "admin.users.hasContentHint": {
-      "source": "375ef4b416aaffb6",
-      "output": "ea515081a01c1706"
     },
     "admin.users.invitations": {
       "source": "42b38312e43660fc",
@@ -171709,6 +173381,10 @@
     "auth.layout.selfHosted": {
       "source": "ccad352c552aa6eb",
       "output": "ebb4ea6374514ac2"
+    },
+    "auth.signIn.accountDeleted": {
+      "source": "27a9bf14f1d4172f",
+      "output": "9df08d67aa5f3be3"
     },
     "auth.signIn.email": {
       "source": "c2f9765ad5cefe3a",
@@ -179702,6 +181378,34 @@
       "source": "573251c34e0c574d",
       "output": "d83cddc843680cce"
     },
+    "errors.codes.account_deletion_browser_only": {
+      "source": "30124f3bfd1327b2",
+      "output": "b9f8b208fcd7f7ff"
+    },
+    "errors.codes.account_deletion_last_admin": {
+      "source": "c79a32bc2733c311",
+      "output": "0b7daa7b6df405b1"
+    },
+    "errors.codes.account_deletion_not_cancellable": {
+      "source": "3e8dd2477f218ead",
+      "output": "b6d7fa958a6b7810"
+    },
+    "errors.codes.account_deletion_password_invalid": {
+      "source": "c59f8ebe79e2de74",
+      "output": "e76106ce0368fcf1"
+    },
+    "errors.codes.account_deletion_pending": {
+      "source": "7188066d686f0ab3",
+      "output": "25bb6283aeec550b"
+    },
+    "errors.codes.account_deletion_reauth_required": {
+      "source": "14f1ff8b4014444a",
+      "output": "92389782d2a44d1d"
+    },
+    "errors.codes.account_deletion_sole_owner": {
+      "source": "90f7da510d17cfac",
+      "output": "c65c2a80f0085fab"
+    },
     "errors.codes.account_export_confined": {
       "source": "3ce1219ada4345c8",
       "output": "c5efef07ef800e9e"
@@ -180297,10 +182001,6 @@
     "errors.codes.user_disabled": {
       "source": "999e6271b6d36bc2",
       "output": "06ca29d8a73b46fc"
-    },
-    "errors.codes.user_has_content": {
-      "source": "295feff122056085",
-      "output": "3d5a78faedd9579d"
     },
     "errors.codes.validation_failed": {
       "source": "41315c8dc160ed73",
@@ -184498,6 +186198,34 @@
       "source": "2df11c1e95d28d6e",
       "output": "5afaf4d69ab6707d"
     },
+    "features.konto-loeschen.details.p1": {
+      "source": "4a99ff302f041286",
+      "output": "8cdfec88caaffc0a"
+    },
+    "features.konto-loeschen.details.p2": {
+      "source": "481973e935f0e4a8",
+      "output": "1ce31d20897b6d36"
+    },
+    "features.konto-loeschen.details.p3": {
+      "source": "6f989a83b7415d4b",
+      "output": "06b22d8025f5e23d"
+    },
+    "features.konto-loeschen.details.p4": {
+      "source": "a23a3236d6c0494c",
+      "output": "5b64bb493507ab7b"
+    },
+    "features.konto-loeschen.summary": {
+      "source": "afec82dc2546e929",
+      "output": "e458ccd93c58084b"
+    },
+    "features.konto-loeschen.title": {
+      "source": "5048ed770eae7bba",
+      "output": "407d5877ecb6f7a6"
+    },
+    "features.konto-loeschen.where": {
+      "source": "8f8a748dd3fc03d5",
+      "output": "b7c7593665e3efa5"
+    },
     "features.kosten.details.p1": {
       "source": "6b3c74f6bc4502e6",
       "output": "323303892ea37a51"
@@ -184963,8 +186691,8 @@
       "output": "9bcc214651226446"
     },
     "features.nutzerverwaltung.details.p3": {
-      "source": "4fedc2178c95618f",
-      "output": "7c83f49b9cc4fcba"
+      "source": "6a47e317093dafee",
+      "output": "48630f9efd3a294a"
     },
     "features.nutzerverwaltung.summary": {
       "source": "ff98399fbd31744c",
@@ -190755,8 +192483,8 @@
       "output": "f8eb1246ad7c5f7a"
     },
     "settings.dialog.sections.data.intro": {
-      "source": "8c961576c7824788",
-      "output": "6ecf524e6095e014"
+      "source": "fbe75fc3e8105251",
+      "output": "5cc40503359e0e19"
     },
     "settings.dialog.sections.data.label": {
       "source": "f7ee7fe0b813fa13",
@@ -195803,12 +197531,12 @@
       "output": "7c9ec315ee5c45ea"
     },
     "shell.paletteCommands.settingsSections.data.keywords": {
-      "source": "9fc4384c1aeedc8d",
-      "output": "eb519ad01052e0a3"
+      "source": "d04997e4ed01b704",
+      "output": "497367dfafe573a6"
     },
     "shell.paletteCommands.settingsSections.data.label": {
-      "source": "02b41230cce1e631",
-      "output": "fa7eac2e335e88c1"
+      "source": "77dcf4443a5f8db3",
+      "output": "4540398fbecad713"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
       "source": "ed0ffafbcf30ec3d",
@@ -200020,6 +201748,122 @@
       "source": "02b41230cce1e631",
       "output": "ef46b6800c44d1a5"
     },
+    "account.deletion.blocking": {
+      "source": "6f57a2338094753c",
+      "output": "658139e621e7dfb5"
+    },
+    "account.deletion.blockingTitle": {
+      "source": "956b63926cb34d24",
+      "output": "746ac108ee3fce25"
+    },
+    "account.deletion.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "account.deletion.confirm": {
+      "source": "2f7d645451a14f88",
+      "output": "e78109c92b5ac7d6"
+    },
+    "account.deletion.deletedEntry": {
+      "source": "fd66e9e526ba9d70",
+      "output": "7aedf018e31bffb1"
+    },
+    "account.deletion.deletedIntro": {
+      "source": "29a64995e0536e1b",
+      "output": "96517c55f5fca542"
+    },
+    "account.deletion.deletedNone": {
+      "source": "cbd49606a890f57b",
+      "output": "c383cc459044b1f3"
+    },
+    "account.deletion.deletedTitle": {
+      "source": "59dd5f546eab37f5",
+      "output": "e148621ba691e91d"
+    },
+    "account.deletion.dialogDescription": {
+      "source": "35e6eb40774f63a8",
+      "output": "e81e1e42727eba40"
+    },
+    "account.deletion.dialogTitle": {
+      "source": "0b14f4bf7b816d84",
+      "output": "9e3f9ab271b61006"
+    },
+    "account.deletion.exportFirst": {
+      "source": "cb011ef299ce451c",
+      "output": "c809c60a5ee61d21"
+    },
+    "account.deletion.intro": {
+      "source": "8fc1f803c0cc4867",
+      "output": "192f765ab8fc495a"
+    },
+    "account.deletion.keptEntry": {
+      "source": "20e8097873d73c2a",
+      "output": "9fb65b0262497106"
+    },
+    "account.deletion.keptIntro": {
+      "source": "555c70ee4a17c31f",
+      "output": "c1ffd8f3c4350d5f"
+    },
+    "account.deletion.keptTitle": {
+      "source": "3a02c978bb3247f7",
+      "output": "367948642b9bab74"
+    },
+    "account.deletion.lastAdmin": {
+      "source": "ef6d3ebce5458f2d",
+      "output": "ff38ee3312a0bee2"
+    },
+    "account.deletion.limits": {
+      "source": "6959246219f39b43",
+      "output": "0f305f5317848253"
+    },
+    "account.deletion.limitsTitle": {
+      "source": "1c2b0e86791c63d7",
+      "output": "dc8f01936da4954b"
+    },
+    "account.deletion.loadError": {
+      "source": "4131e9f750ca91bf",
+      "output": "f126323b9ee4a268"
+    },
+    "account.deletion.loading": {
+      "source": "49023282641c6dae",
+      "output": "c440cb803b2db0ad"
+    },
+    "account.deletion.open": {
+      "source": "8c13cf072b45d327",
+      "output": "97841d61f21842da"
+    },
+    "account.deletion.password": {
+      "source": "dedbd30cd53bc146",
+      "output": "d0403526e4afeb8f"
+    },
+    "account.deletion.pending": {
+      "source": "2f5a2a78b419cb4a",
+      "output": "06ab0bb8209e92e6"
+    },
+    "account.deletion.personal": {
+      "source": "de28f74e20c01a4f",
+      "output": "8e52fca74e1333b6"
+    },
+    "account.deletion.personalTitle": {
+      "source": "46613ec91697f41a",
+      "output": "8bda5262e9ab0b2c"
+    },
+    "account.deletion.reauth": {
+      "source": "d6284106d7631aff",
+      "output": "271cdb6c59db8b9c"
+    },
+    "account.deletion.submit": {
+      "source": "205096fdbbc32155",
+      "output": "8d91132212737f6d"
+    },
+    "account.deletion.submitting": {
+      "source": "51d6dec583d3b487",
+      "output": "732e8f76481e57d0"
+    },
+    "account.deletion.title": {
+      "source": "205096fdbbc32155",
+      "output": "8d91132212737f6d"
+    },
     "account.emailPreferences.emptyDescription": {
       "source": "d48cc7b22e42c0b9",
       "output": "2946f581700f9c89"
@@ -202116,6 +203960,10 @@
       "source": "f7ff1178af202f6f",
       "output": "bb9dbb406dcbd524"
     },
+    "admin.users.cancelDeletion": {
+      "source": "2fc5b0e71477df67",
+      "output": "bb3e2d70bae8042a"
+    },
     "admin.users.caption": {
       "source": "50781abd0f388f31",
       "output": "4b0a648d42e77bed"
@@ -202156,13 +204004,133 @@
       "source": "6c2d352161df5809",
       "output": "8b19518ff49b2e29"
     },
-    "admin.users.deleteDescription": {
-      "source": "2cbcc5176a138e8b",
-      "output": "45e7b68afd93ecaf"
+    "admin.users.deletion.blockedBy": {
+      "source": "37f5d811318e326d",
+      "output": "d3d35b5fea33ea7c"
     },
-    "admin.users.deleteTitle": {
-      "source": "205096fdbbc32155",
-      "output": "8d91132212737f6d"
+    "admin.users.deletion.cancel": {
+      "source": "ddc0553250b1e4d0",
+      "output": "bb9dbb406dcbd524"
+    },
+    "admin.users.deletion.columns.account": {
+      "source": "df8525011f618f54",
+      "output": "5a4cc65d866b2781"
+    },
+    "admin.users.deletion.columns.actions": {
+      "source": "5656f92db78df688",
+      "output": "7d3e4d6dc900b59b"
+    },
+    "admin.users.deletion.columns.due": {
+      "source": "b455518d2eac2206",
+      "output": "f367581dbb699c5f"
+    },
+    "admin.users.deletion.columns.finished": {
+      "source": "467e01ba533e1a45",
+      "output": "734601b1cdc91cf1"
+    },
+    "admin.users.deletion.columns.origin": {
+      "source": "1c37f4f3e777e77b",
+      "output": "7ec94f1277ca52b8"
+    },
+    "admin.users.deletion.columns.status": {
+      "source": "920e413c7d411b61",
+      "output": "920e413c7d411b61"
+    },
+    "admin.users.deletion.confirm": {
+      "source": "4b43f1690796e652",
+      "output": "581e4a130cd1b654"
+    },
+    "admin.users.deletion.deletedAccount": {
+      "source": "4f9ce9d6da5bd8ae",
+      "output": "e7d76d09409afc19"
+    },
+    "admin.users.deletion.description": {
+      "source": "19a712a6c13b0a63",
+      "output": "da4fc0551fe9aeb3"
+    },
+    "admin.users.deletion.immediate": {
+      "source": "bb2fa923f86e69b5",
+      "output": "6c6872f79f44a4d9"
+    },
+    "admin.users.deletion.listCaption": {
+      "source": "e7d30517a05cec07",
+      "output": "044797c4a82d862a"
+    },
+    "admin.users.deletion.listEmpty": {
+      "source": "c5d337b2f4c09e2d",
+      "output": "3570fce582a0027c"
+    },
+    "admin.users.deletion.listIntro": {
+      "source": "03562ba576647bb3",
+      "output": "4cfe50b4e35640c6"
+    },
+    "admin.users.deletion.listLoadError": {
+      "source": "e14d1178d8c1e264",
+      "output": "0c8cb7bb93f5748d"
+    },
+    "admin.users.deletion.listLoading": {
+      "source": "06c866b03324c62d",
+      "output": "a86e2f2fd4f0ca90"
+    },
+    "admin.users.deletion.listTitle": {
+      "source": "bdb23f45aa113142",
+      "output": "34c01858abe18129"
+    },
+    "admin.users.deletion.origin.admin": {
+      "source": "0f64073fab1fcbac",
+      "output": "e36526753e1a5abe"
+    },
+    "admin.users.deletion.origin.self": {
+      "source": "1d84f942790350fb",
+      "output": "28872a3083a93ab2"
+    },
+    "admin.users.deletion.status.blocked": {
+      "source": "931f082bf11e4d82",
+      "output": "0fff1ccde9ea237a"
+    },
+    "admin.users.deletion.status.cancelled": {
+      "source": "7535fbd60b454557",
+      "output": "3d15e61f2ccd5186"
+    },
+    "admin.users.deletion.status.done": {
+      "source": "d375dc3548e0b506",
+      "output": "2312198ec220d154"
+    },
+    "admin.users.deletion.status.failed": {
+      "source": "1c47a9734b27dcd7",
+      "output": "15bc0ced3192a98a"
+    },
+    "admin.users.deletion.status.running": {
+      "source": "f85fd2bc5619c724",
+      "output": "d6f779583776b1e7"
+    },
+    "admin.users.deletion.status.scheduled": {
+      "source": "dbbae30b567c7f78",
+      "output": "0b49c265f295f2ef"
+    },
+    "admin.users.deletion.submit": {
+      "source": "d820a43291b644c4",
+      "output": "7876ea9b9dd61185"
+    },
+    "admin.users.deletion.title": {
+      "source": "68df335c5ed2d75a",
+      "output": "51ba217d747e8b5f"
+    },
+    "admin.users.deletionBlocked": {
+      "source": "6b780a5db42d827c",
+      "output": "adabd3f667704bd7"
+    },
+    "admin.users.deletionFailed": {
+      "source": "b4070aefd08c40b2",
+      "output": "36860bd8bd63a08b"
+    },
+    "admin.users.deletionPlanned": {
+      "source": "7164a815dcb45e04",
+      "output": "14244b69b9a68a15"
+    },
+    "admin.users.deletionRunning": {
+      "source": "c793ff43a9696554",
+      "output": "1c8f5e7ffa3912bf"
     },
     "admin.users.disabled": {
       "source": "89fc217b35a43e58",
@@ -202227,14 +204195,6 @@
     "admin.users.filters.statusOptions.disabled": {
       "source": "89fc217b35a43e58",
       "output": "f47dfde9cb6fd44e"
-    },
-    "admin.users.hasContent": {
-      "source": "8bb7488777149766",
-      "output": "bb8381a09cec1787"
-    },
-    "admin.users.hasContentHint": {
-      "source": "375ef4b416aaffb6",
-      "output": "95e743ef07c6e704"
     },
     "admin.users.invitations": {
       "source": "42b38312e43660fc",
@@ -204931,6 +206891,10 @@
     "auth.layout.selfHosted": {
       "source": "ccad352c552aa6eb",
       "output": "24c0470bdb0b2bbb"
+    },
+    "auth.signIn.accountDeleted": {
+      "source": "27a9bf14f1d4172f",
+      "output": "bab5e2d457f880c1"
     },
     "auth.signIn.email": {
       "source": "c2f9765ad5cefe3a",
@@ -212924,6 +214888,34 @@
       "source": "573251c34e0c574d",
       "output": "4fcf64bd0ea75012"
     },
+    "errors.codes.account_deletion_browser_only": {
+      "source": "30124f3bfd1327b2",
+      "output": "a9195f2d6ec77e37"
+    },
+    "errors.codes.account_deletion_last_admin": {
+      "source": "c79a32bc2733c311",
+      "output": "1119dab45f5fc0eb"
+    },
+    "errors.codes.account_deletion_not_cancellable": {
+      "source": "3e8dd2477f218ead",
+      "output": "1502a9e5cdc0a1bd"
+    },
+    "errors.codes.account_deletion_password_invalid": {
+      "source": "c59f8ebe79e2de74",
+      "output": "3c5f6ce4151c372a"
+    },
+    "errors.codes.account_deletion_pending": {
+      "source": "7188066d686f0ab3",
+      "output": "1a7b4e6f95784d71"
+    },
+    "errors.codes.account_deletion_reauth_required": {
+      "source": "14f1ff8b4014444a",
+      "output": "aaf8a3db4748851e"
+    },
+    "errors.codes.account_deletion_sole_owner": {
+      "source": "90f7da510d17cfac",
+      "output": "326552cce0892a4c"
+    },
     "errors.codes.account_export_confined": {
       "source": "3ce1219ada4345c8",
       "output": "2319e6769b922f6e"
@@ -213519,10 +215511,6 @@
     "errors.codes.user_disabled": {
       "source": "999e6271b6d36bc2",
       "output": "1417995d2f3a78d9"
-    },
-    "errors.codes.user_has_content": {
-      "source": "295feff122056085",
-      "output": "79faa94a78c87f6a"
     },
     "errors.codes.validation_failed": {
       "source": "41315c8dc160ed73",
@@ -217720,6 +219708,34 @@
       "source": "2df11c1e95d28d6e",
       "output": "1b205cf6d70d92fb"
     },
+    "features.konto-loeschen.details.p1": {
+      "source": "4a99ff302f041286",
+      "output": "06067d7c5e21635d"
+    },
+    "features.konto-loeschen.details.p2": {
+      "source": "481973e935f0e4a8",
+      "output": "6f24d31d1d45211c"
+    },
+    "features.konto-loeschen.details.p3": {
+      "source": "6f989a83b7415d4b",
+      "output": "7fd1026612dbeebb"
+    },
+    "features.konto-loeschen.details.p4": {
+      "source": "a23a3236d6c0494c",
+      "output": "c76c841fc0dabde3"
+    },
+    "features.konto-loeschen.summary": {
+      "source": "afec82dc2546e929",
+      "output": "398de85e36eef1e2"
+    },
+    "features.konto-loeschen.title": {
+      "source": "5048ed770eae7bba",
+      "output": "743a2cea29fefb6a"
+    },
+    "features.konto-loeschen.where": {
+      "source": "8f8a748dd3fc03d5",
+      "output": "91232d38879a7371"
+    },
     "features.kosten.details.p1": {
       "source": "6b3c74f6bc4502e6",
       "output": "38578414ef0675b5"
@@ -218185,8 +220201,8 @@
       "output": "e19de3fccc86c80f"
     },
     "features.nutzerverwaltung.details.p3": {
-      "source": "4fedc2178c95618f",
-      "output": "cb40a586c2776ac5"
+      "source": "6a47e317093dafee",
+      "output": "e0eba36583967b25"
     },
     "features.nutzerverwaltung.summary": {
       "source": "ff98399fbd31744c",
@@ -223977,8 +225993,8 @@
       "output": "21f857046944314b"
     },
     "settings.dialog.sections.data.intro": {
-      "source": "8c961576c7824788",
-      "output": "2fe62b1798b405e4"
+      "source": "fbe75fc3e8105251",
+      "output": "54f1b903b2d60fbd"
     },
     "settings.dialog.sections.data.label": {
       "source": "f7ee7fe0b813fa13",
@@ -229025,12 +231041,12 @@
       "output": "8f06c78ab582ee5a"
     },
     "shell.paletteCommands.settingsSections.data.keywords": {
-      "source": "9fc4384c1aeedc8d",
-      "output": "f884a67007c5680c"
+      "source": "d04997e4ed01b704",
+      "output": "c263d331d9ea33f9"
     },
     "shell.paletteCommands.settingsSections.data.label": {
-      "source": "02b41230cce1e631",
-      "output": "ef46b6800c44d1a5"
+      "source": "77dcf4443a5f8db3",
+      "output": "c43f4856b3538abe"
     },
     "shell.paletteCommands.settingsSections.editor.keywords": {
       "source": "ed0ffafbcf30ec3d",

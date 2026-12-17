@@ -22,6 +22,17 @@
     },
     "where": "Settings, My data."
   },
+  "konto-loeschen": {
+    "title": "Delete your account",
+    "summary": "Under Settings → My data, you can delete your account yourself. It is locked immediately and permanently deleted after seven days. Workspaces where you are alone disappear completely; in shared workspaces, your pages remain for the others, without your name.",
+    "details": {
+      "p1": "Before you confirm anything, eXocortex shows you what will happen: which workspaces will be completely deleted because you are the only member, and in which ones your pages, comments, and files will remain for the other members. There, “Deleted account” will appear instead of your name.",
+      "p2": "You confirm with your password. After that, the account is locked immediately: all sessions end, and all tokens and connected applications lose their access. After seven days, a background job deletes everything. During this time, only an admin can cancel the deletion; logging in again is not possible.",
+      "p3": "If you are the sole owner of a workspace that also has other members, transfer ownership first; otherwise eXocortex will refuse the deletion and name the workspace. The last admin cannot delete their account.",
+      "p4": "What remains: backup copies until they expire after about six months, and anything that has already been sent to an AI provider. Download your data export beforehand if you want to keep anything. Agents can use exo_account_deletion_preview to see what a deletion would affect; they cannot delete an account."
+    },
+    "where": "Settings, My data."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Times in 24-hour or 12-hour format",
     "summary": "eXocortex formats every time the way your language does: in German 14:30, in English 2:30 PM. Under Settings → Language and time, you can specify instead that times always appear in 24-hour or always in 12-hour format, regardless of the language.",
@@ -1801,7 +1812,7 @@
     "details": {
       "p1": "The list displays all accounts with name, email, role, and status. From here you can invite someone, grant or revoke administration privileges, deactivate an account, or delete it permanently. As the list grows, you can search by name or email, filter by role, status, and last login, and sort by any column except role. Your selection is reflected in the address bar, so a filtered view can be refreshed and shared.",
       "p2": "Deactivating revokes all sessions and tokens immediately, instead of checking with each request whether the account is still allowed. That is a crucial difference: a check that someone forgets to write leaves a loophole, whereas revoked access does not.",
-      "p3": "Deleting is a further step intended for when someone should really disappear. If you only want to keep someone out, deactivating is the right choice because attribution on pages is preserved. Both can also be done via the tools."
+      "p3": "Deletion is the more drastic step and intended for when someone should truly disappear. The account is locked immediately and deleted by a background job after seven days; until then, you can cancel the deletion in the “Account deletions” list, and for an invitation sent to the wrong address, it can also be done without any waiting time. Workspaces where the person was alone disappear completely; in shared workspaces, their pages remain under “Deleted account”. If you just want to prevent someone from signing in, deactivation is the right choice. Agents initiate a deletion with exo_user_delete, check with exo_account_deletion_list, and cancel it with exo_account_deletion_cancel."
     },
     "where": "Administration, Users."
   },

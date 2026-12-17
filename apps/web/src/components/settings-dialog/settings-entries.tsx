@@ -7,6 +7,7 @@ import * as React from 'react';
 
 import { type WorkspaceDetail } from '@exocortex/contracts';
 
+import { AccountDeletionSettings } from '@/components/settings/account-deletion-settings';
 import { AiProviderSettings } from '@/components/settings/ai-provider-settings';
 import { AppearanceSettings } from '@/components/settings/appearance-settings';
 import { CalendarSettings } from '@/components/settings/calendar-settings';
@@ -62,7 +63,12 @@ const RENDER: Record<SettingsSectionId, (workspace: WorkspaceDetail | null) => R
   notifications: () => <NotificationSettings />,
   calendars: () => <CalendarSettings />,
   connections: () => <ConnectionSettings />,
-  data: () => <DataExportSettings />,
+  data: () => (
+    <div className="flex flex-col gap-10">
+      <DataExportSettings />
+      <AccountDeletionSettings />
+    </div>
+  ),
   workspace: (workspace) =>
     workspace === null ? null : <WorkspaceGeneralSettings workspace={workspace} />,
   members: (workspace) =>

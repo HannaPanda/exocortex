@@ -22,6 +22,17 @@
     },
     "where": "Configurações, Meus dados."
   },
+  "konto-loeschen": {
+    "title": "Excluir sua conta",
+    "summary": "Em Configurações → Meus dados, você mesmo exclui sua conta. Ela é bloqueada imediatamente e excluída em definitivo após sete dias. Espaços de trabalho em que você estiver só somem por completo; nos compartilhados, suas páginas continuam disponíveis para as outras pessoas, sem o seu nome.",
+    "details": {
+      "p1": "Antes de confirmar, o eXocortex mostra o que vai acontecer: quais espaços de trabalho serão excluídos por completo por você ser a única pessoa membro, e em quais suas páginas, comentários e arquivos continuarão disponíveis para os outros membros. Neles, aparecerá “Conta excluída” no lugar do seu nome.",
+      "p2": "Você confirma com sua senha. Em seguida, a conta é bloqueada na hora: todas as sessões ativas são encerradas e todos os tokens e aplicativos conectados perdem o acesso. Após sete dias, uma tarefa em segundo plano apaga tudo. Durante esse período, apenas uma pessoa com função de admin pode desfazer a exclusão; não é possível fazer login novamente.",
+      "p3": "Se você for a única pessoa com propriedade de um espaço de trabalho que conta com outros membros, transfira-o antes; do contrário, o eXocortex recusa a exclusão e indica o espaço de trabalho em questão. A última pessoa com função de admin não pode se excluir.",
+      "p4": "O que permanece: cópias de segurança até expirarem após cerca de seis meses, além do que já foi enviado a um provedor de IA. Baixe a sua exportação de dados com antecedência se quiser guardar algo. Agentes conseguem ver o impacto de uma exclusão com exo_account_deletion_preview, mas não podem excluir nenhuma conta."
+    },
+    "where": "Configurações, Meus dados."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Horários em 24 ou 12 horas",
     "summary": "O eXocortex exibe cada horário conforme o seu idioma: em alemão 14:30, em inglês 2:30 PM. Em Configurações → Idioma e horário, você pode definir para que os horários sempre apareçam em 24 ou sempre em 12 horas, independentemente do idioma.",
@@ -1801,7 +1812,7 @@
     "details": {
       "p1": "A lista mostra todas as contas com nome, e-mail, função e estado. A partir daqui, você pode convidar pessoas, conceder ou remover permissões de administração, desativar uma conta ou excluí-la em definitivo. Conforme a lista cresce, você pode buscar por nome ou e-mail, filtrar por função, status e último login, além de ordenar por qualquer coluna, exceto a função. A seleção fica na barra de endereços; assim, uma visualização filtrada pode ser recarregada e compartilhada.",
       "p2": "A desativação revoga imediatamente todas as sessões e tokens, em vez de verificar a cada requisição se a conta ainda tem permissão. Essa é uma diferença crucial: uma verificação que alguém esquece de programar deixa uma brecha; um acesso revogado, não.",
-      "p3": "A exclusão é o passo seguinte e serve para quando alguém realmente precisa sumir. Se você só quer impedir o acesso de alguém, desativar é a escolha certa, pois a autoria nas páginas continua preservada. Ambas as ações também funcionam por meio das ferramentas."
+      "p3": "Excluir é um passo mais definitivo, pensado para quando alguém precisa realmente desaparecer. A conta é bloqueada imediatamente e excluída após sete dias por uma tarefa em segundo plano; até lá, você pode cancelar a exclusão na lista “Exclusões de contas”, e convites enviados para o endereço errado podem ser cancelados sem tempo de espera. Espaços de trabalho em que a pessoa estava sozinha somem por completo; nos compartilhados, suas páginas continuam sob “Conta excluída”. Se a intenção for apenas impedir o acesso de alguém, desativar é a opção certa. Agentes iniciam uma exclusão com exo_user_delete, consultam pendências com exo_account_deletion_list e as cancelam com exo_account_deletion_cancel."
     },
     "where": "Administração, Usuários."
   },

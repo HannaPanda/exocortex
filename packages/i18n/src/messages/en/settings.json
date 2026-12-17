@@ -44,7 +44,7 @@
       },
       "data": {
         "label": "My data",
-        "intro": "Everything eXocortex has stored about your account, as a file you can take with you. The export contains only your own data, never anyone else’s."
+        "intro": "What eXocortex has stored about your account, as a file you can download and take with you, and below that, account deletion. The export contains only your own data, never that of other people."
       },
       "workspace": {
         "label": "General",

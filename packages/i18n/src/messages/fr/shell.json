@@ -529,8 +529,8 @@
         "keywords": "connexion connecteur plugin intégration mcp jeton api clé claude chatgpt jeton d’accès oauth application déconnecter hermes codex configurer"
       },
       "data": {
-        "label": "Exporter mes données",
-        "keywords": "mes données export exporter exportation données télécharger téléchargement zip json rgpd confidentialité information copie emporter compte personnel"
+        "label": "Mes données : exporter ou supprimer le compte",
+        "keywords": "mes données export exporter exportation de données télécharger download zip json rgpd confidentialité vie privée information copie emporter compte personnel supprimer le compte suppression de compte supprimer le compte fermer le compte résilier pour toujours droit à l’effacement droit à l’oubli"
       },
       "workspace": {
         "label": "Paramètres de l’espace de travail",

@@ -90,7 +90,6 @@
     "invitation_already_used": "Cette invitation a déjà été utilisée. Connecte-toi simplement.",
     "invitation_email_taken": "Un compte existe déjà pour cette adresse e-mail.",
     "user_disabled": "Ce compte est désactivé.",
-    "user_has_content": "Ce compte a créé des pages, des commentaires ou des fichiers et ne peut donc pas être supprimé. Désactive-le plutôt.",
     "project_file_not_found": "Ce fichier n’existe pas dans le projet.",
     "project_file_exists": "Un fichier existe déjà à cet emplacement.",
     "project_not_a_text_file": "Ce fichier n’est pas un fichier texte. Les images, polices et PDF s’ajoutent en pièce jointe au projet.",
@@ -181,7 +180,14 @@
     "account_export_limit": "Tu as déjà demandé plusieurs exports de tes données aujourd’hui. Télécharge l’un de ceux qui sont prêts ou réessaie demain.",
     "account_export_not_ready": "Cet export n’est pas encore prêt ou a échoué. Il n’y a rien à télécharger pour le moment.",
     "account_export_expired": "Cet export a expiré et a été supprimé. Tu peux simplement en demander un nouveau.",
-    "account_export_confined": "Cet accès est limité à certaines pages et ne peut donc pas exporter les données de l’ensemble de ton compte."
+    "account_export_confined": "Cet accès est limité à certaines pages et ne peut donc pas exporter les données de l’ensemble de ton compte.",
+    "account_deletion_browser_only": "Un compte ne peut être supprimé que par la personne elle-même, connectée dans le navigateur. Impossible de le faire avec un jeton ou depuis une exécution d’IA.",
+    "account_deletion_password_invalid": "Le mot de passe est incorrect.",
+    "account_deletion_reauth_required": "Déconnecte-toi et reconnecte-toi pour confirmer, puis réessaie.",
+    "account_deletion_last_admin": "C’est la dernière personne administratrice active de cette installation. Attribue d’abord le rôle d’administrateur à quelqu’un d’autre.",
+    "account_deletion_sole_owner": "Ce compte est l’unique propriétaire d’un espace de travail dont d’autres personnes sont aussi membres. Transfère d’abord la propriété.",
+    "account_deletion_pending": "Une suppression est déjà planifiée pour ce compte. Annule-la au lieu de réactiver le compte.",
+    "account_deletion_not_cancellable": "Cette suppression a déjà commencé à retirer des données ou est terminée. Elle ne peut plus être annulée."
   },
   "boundary": {
     "pageTitle": "Impossible de charger cette page",

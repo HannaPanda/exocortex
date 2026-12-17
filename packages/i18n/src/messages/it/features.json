@@ -22,6 +22,17 @@
     },
     "where": "Impostazioni, I miei dati."
   },
+  "konto-loeschen": {
+    "title": "Eliminare il tuo account",
+    "summary": "In Impostazioni → I miei dati puoi eliminare autonomamente il tuo account. Viene bloccato immediatamente ed eliminato in modo definitivo dopo sette giorni. Le aree di lavoro in cui sei da solo scompaiono del tutto; in quelle condivise le tue pagine restano visibili agli altri, ma senza il tuo nome.",
+    "details": {
+      "p1": "Prima di confermare, eXocortex ti mostra cosa accadrà: quali aree di lavoro verranno eliminate completamente perché ne sei l’unico membro, e in quali invece le tue pagine, i tuoi commenti e i tuoi file rimarranno per gli altri membri. Lì comparirà «Account eliminato» al posto del tuo nome.",
+      "p2": "Confermi con la tua password. Da quel momento l’account è subito bloccato: tutte le sessioni terminano e tutti i token e le applicazioni collegate perdono l’accesso. Dopo sette giorni un processo in background elimina tutto. Durante questo periodo solo una persona con ruolo di amministratore può annullare l’eliminazione; un nuovo accesso non è possibile.",
+      "p3": "Se sei l’unica persona proprietaria di un’area di lavoro in cui ci sono anche altri membri, trasferisci prima la proprietà; altrimenti eXocortex rifiuta l’eliminazione e indica l’area di lavoro interessata. L’ultima persona con ruolo di amministratore non può eliminarsi.",
+      "p4": "Cosa rimane: le copie di backup fino alla loro scadenza (dopo circa sei mesi) e quanto è già stato trasmesso a un fornitore di IA. Scarica prima la tua esportazione dei dati se vuoi conservare qualcosa. Gli agenti possono vedere con exo_account_deletion_preview gli effetti di un’eliminazione, ma non possono eliminare alcun account."
+    },
+    "where": "Impostazioni, I miei dati."
+  },
   "uhrzeit-24-oder-12-stunden": {
     "title": "Orari a 24 o 12 ore",
     "summary": "eXocortex scrive gli orari secondo la tua lingua: in tedesco 14:30, in inglese 2:30 PM. In Impostazioni → Lingua e ora puoi invece stabilire che gli orari appaiano sempre nel formato a 24 ore o sempre a 12 ore, indipendentemente dalla lingua.",
@@ -1801,7 +1812,7 @@
     "details": {
       "p1": "L’elenco mostra tutti gli account con nome, e-mail, ruolo e stato. Da qui puoi invitare qualcuno, assegnare il ruolo di amministrazione, revocarlo, disattivare un account o eliminarlo definitivamente. Se l’elenco cresce, puoi cercare per nome o e-mail, filtrare per ruolo, stato e ultimo accesso e ordinare per qualsiasi colonna tranne il ruolo. I filtri selezionati sono inclusi nell’indirizzo URL, così puoi ricaricare o condividere la vista filtrata.",
       "p2": "La disattivazione revoca immediatamente tutte le sessioni e i token, anziché controllare a ogni richiesta se l’account è ancora autorizzato. È una differenza fondamentale: un controllo che ci si dimentica di implementare lascia una falla, un accesso revocato no.",
-      "p3": "L’eliminazione è il passo successivo ed è pensata per quando qualcuno deve sparire davvero. Se vuoi solo impedire a qualcuno di accedere di nuovo, la disattivazione è la scelta giusta, perché le attribuzioni dell’autore sulle pagine rimangono intatte. Entrambe le operazioni sono possibili anche tramite gli strumenti."
+      "p3": "L’eliminazione è il passo più drastico ed è pensata per i casi in cui qualcuno debba scomparire del tutto. L’account viene bloccato immediatamente ed eliminato dopo sette giorni da un processo in background; fino ad allora puoi annullare l’eliminazione nell’elenco «Eliminazioni di account», e per gli inviti inviati all’indirizzo errato è possibile farlo anche senza tempi di attesa. Le aree di lavoro in cui la persona era sola scompaiono del tutto, mentre in quelle condivise le sue pagine restano sotto «Account eliminato». Se vuoi solo impedire a qualcuno di accedere di nuovo, l’opzione giusta è la disattivazione. Gli agenti avviano un’eliminazione con exo_user_delete, controllano lo stato con exo_account_deletion_list e la annullano con exo_account_deletion_cancel."
     },
     "where": "Amministrazione, Utenti."
   },

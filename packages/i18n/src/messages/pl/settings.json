@@ -44,7 +44,7 @@
       },
       "data": {
         "label": "Moje dane",
-        "intro": "Wszystko, co eXocortex zapisał na temat twojego konta, w pliku do pobrania. Eksport zawiera wyłącznie twoje własne dane, nigdy innych osób."
+        "intro": "Informacje zapisane przez eXocortex na twoim koncie jako plik do pobrania, a poniżej opcja usunięcia konta. Eksport zawiera wyłącznie twoje własne dane, nigdy dane innych osób."
       },
       "workspace": {
         "label": "Ogólne",

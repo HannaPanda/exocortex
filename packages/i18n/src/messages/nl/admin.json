@@ -261,12 +261,13 @@
     "roleOf": "Rol van {name}",
     "activate": "Activeren",
     "deactivate": "Deactiveren",
-    "hasContent": "heeft inhoud",
-    "hasContentHint": "Dit account heeft inhoud gemaakt en kan alleen worden gedeactiveerd.",
     "delete": "Verwijderen",
+    "deletionPlanned": "Verwijdering op {date}",
+    "deletionBlocked": "Verwijdering geblokkeerd",
+    "deletionFailed": "Verwijdering mislukt",
+    "deletionRunning": "Wordt verwijderd",
+    "cancelDeletion": "Verwijdering annuleren",
     "invitations": "Uitnodigingen",
-    "deleteTitle": "Account verwijderen",
-    "deleteDescription": "{email} wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt. Als je alleen de toegang wilt blokkeren, deactiveer het account dan in plaats daarvan.",
     "cancel": "Annuleren",
     "filters": {
       "searchLabel": "Gebruikers zoeken",
@@ -290,7 +291,43 @@
     },
     "emptyTitle": "Nog geen accounts",
     "noMatchTitle": "Geen passend account",
-    "noMatchDescription": "Met deze filters zijn er geen resultaten. Pas je zoekopdracht aan of reset de filters."
+    "noMatchDescription": "Met deze filters zijn er geen resultaten. Pas je zoekopdracht aan of reset de filters.",
+    "deletion": {
+      "title": "Account van {email} verwijderen?",
+      "description": "Het account wordt direct vergrendeld: alle sessies worden beëindigd en alle tokens ingetrokken. Na {days} dagen verwijdert een achtergrondtaak het definitief; tot die tijd kun je de verwijdering hier annuleren. Alleen vergrendelen zonder te verwijderen: Deactiveren.",
+      "immediate": "Zonder respijtperiode verwijderen: de taak wordt direct uitgevoerd en kan niet worden geannuleerd.",
+      "confirm": "Ik heb gecontroleerd wat er wordt verwijderd en wat er overblijft.",
+      "submit": "Verwijdering starten",
+      "listTitle": "Accountverwijderingen",
+      "listIntro": "Elke verwijdering die door de persoon zelf of door een beheerder is gestart. Na de verwijdering blijft er alleen een bewijs achter zonder naam en adres.",
+      "listEmpty": "Er is nog geen account verwijderd.",
+      "listLoading": "Accountverwijderingen laden …",
+      "listCaption": "Lijst van accountverwijderingen",
+      "columns": {
+        "account": "Account",
+        "origin": "Gestart door",
+        "status": "Status",
+        "due": "Gepland voor",
+        "finished": "Voltooid",
+        "actions": "Acties"
+      },
+      "deletedAccount": "Verwijderd account ({id})",
+      "origin": {
+        "self": "door de gebruiker",
+        "admin": "door een beheerder"
+      },
+      "status": {
+        "scheduled": "Gepland",
+        "running": "Wordt uitgevoerd",
+        "blocked": "Geblokkeerd",
+        "failed": "Mislukt",
+        "done": "Verwijderd",
+        "cancelled": "Geannuleerd"
+      },
+      "blockedBy": "Wacht op een nieuwe eigenaar in: {names}",
+      "cancel": "Annuleren",
+      "listLoadError": "Accountverwijderingen konden niet worden geladen"
+    }
   },
   "usage": {
     "rangeLabel": "Periode",

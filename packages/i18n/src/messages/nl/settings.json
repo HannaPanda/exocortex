@@ -44,7 +44,7 @@
       },
       "data": {
         "label": "Mijn gegevens",
-        "intro": "Wat eXocortex over je account heeft opgeslagen, als bestand om mee te nemen. De export bevat alleen je eigen gegevens, nooit die van anderen."
+        "intro": "Wat eXocortex over je account heeft opgeslagen, als bestand om te downloaden, en daaronder het verwijderen van je account. De export bevat alleen je eigen gegevens, nooit die van anderen."
       },
       "workspace": {
         "label": "Algemeen",

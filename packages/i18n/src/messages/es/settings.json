@@ -44,7 +44,7 @@
       },
       "data": {
         "label": "Mis datos",
-        "intro": "Lo que eXocortex ha guardado sobre tu cuenta, en un archivo para llevar. La exportación solo contiene tus propios datos, nunca los de otras personas."
+        "intro": "Lo que eXocortex tiene guardado sobre tu cuenta, como archivo para llevar, y debajo la eliminación de tu cuenta. La exportación solo contiene tus propios datos, nunca los de otras personas."
       },
       "workspace": {
         "label": "General",
