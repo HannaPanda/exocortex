@@ -184,7 +184,7 @@ async function databases({ prisma, pages }: FurtherSectionsInput, out: JsonArray
         id: true,
         workspaceId: true,
         title: true,
-        properties: {
+        databaseProperties: {
           orderBy: [{ orderKey: 'asc' }, { id: 'asc' }],
           select: {
             id: true,
@@ -198,7 +198,7 @@ async function databases({ prisma, pages }: FurtherSectionsInput, out: JsonArray
             },
           },
         },
-        views: {
+        databaseViews: {
           orderBy: [{ orderKey: 'asc' }, { id: 'asc' }],
           select: {
             id: true,
@@ -212,7 +212,11 @@ async function databases({ prisma, pages }: FurtherSectionsInput, out: JsonArray
         },
       },
     });
-    for (const row of rows) out.push(databaseRecord(row));
+    for (const row of rows) {
+      out.push(
+        databaseRecord({ ...row, properties: row.databaseProperties, views: row.databaseViews }),
+      );
+    }
   }
 }
 

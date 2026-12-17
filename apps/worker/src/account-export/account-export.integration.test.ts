@@ -32,6 +32,7 @@ let leftPageId: string;
 let grantWorkspaceId: string;
 let grantedAuthoredId: string;
 let ungrantedAuthoredId: string;
+let collectionId: string;
 const stored = new Map<string, Buffer>();
 const pagesAsked: string[] = [];
 
@@ -285,6 +286,21 @@ async function seedStageFour(suffix: string): Promise<void> {
     },
   });
 
+  collectionId = (
+    await prisma.document.create({
+      data: {
+        workspaceId: sharedWorkspaceId,
+        type: 'COLLECTION',
+        title: 'Meine Datenbank',
+        orderKey: generateOrderKey(null, null),
+        createdById: personId,
+        updatedById: personId,
+        databaseProperties: {
+          create: { type: 'TEXT', name: 'Notiz', orderKey: generateOrderKey(null, null) },
+        },
+      },
+    })
+  ).id;
   await prisma.documentFavorite.create({
     data: { userId: personId, documentId: ownPageId, orderKey: generateOrderKey(null, null) },
   });
@@ -405,7 +421,7 @@ describe('a personal data export', () => {
     pagesAsked.length = 0;
     const { files } = await runExport();
     // A page written under a live share comes along; one beside it does not.
-    expect(pagesAsked).toEqual([ownPageId, grantedAuthoredId]);
+    expect(pagesAsked).toEqual([ownPageId, collectionId, grantedAuthoredId]);
     expect(pagesAsked).not.toContain(ungrantedAuthoredId);
     const pages = JSON.parse(files.get('pages.json') ?? '[]') as Record<string, unknown>[];
     expect(pages.find((entry) => entry.documentId === grantedAuthoredId)).toMatchObject({
@@ -430,6 +446,9 @@ describe('a personal data export', () => {
       expect(files.has(name)).toBe(true);
     }
     expect(indexed.get('attention-items.json')).toBe(1);
+    expect(JSON.parse(files.get('databases.json') ?? '[]')).toMatchObject([
+      { documentId: collectionId, columns: [{ name: 'Notiz', type: 'text' }] },
+    ]);
     expect(indexed.get('agent-messages.json')).toBe(1);
     expect(everything).toContain('Meine Auftragsnotiz');
     expect(everything).toContain('Meine Frage an das Team');
