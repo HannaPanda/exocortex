@@ -18,7 +18,7 @@
  * directory and exits non-zero when a check failed.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { parseSize } from '../src/compose-budget.mjs';
@@ -27,8 +27,11 @@ import {
   digestsOf,
   NON_SECRET_KEYS,
   parseEnvFile,
+  telltaleValues,
   toJunit,
+  valuesOccurring,
 } from '../src/host-checks.mjs';
+import { LAB_ORIGIN, LAB_WEB_DIST_DIR } from '../src/lab-constants.mjs';
 
 const args = new Map();
 for (let index = 2; index < process.argv.length; index += 2) {
@@ -62,12 +65,46 @@ const containerIds = docker('ps', '-aq', '--filter', `label=com.docker.compose.p
 const containers = inspect('container', containerIds);
 const nameOf = (container) => container.Name.replace(/^\//, '');
 
+/**
+ * Every file below `roots`, as text, one at a time: a build is 150 MB without
+ * its cache, so nothing is held longer than one comparison. `skip` names
+ * directories left out at any depth.
+ *
+ * @param {string[]} roots
+ * @param {string[]} [skip]
+ */
+function* textsUnder(roots, skip = []) {
+  const ignored = new Set(['node_modules', 'dist', ...skip]);
+  const pending = [...roots];
+  while (pending.length > 0) {
+    const directory = pending.pop();
+    if (directory === undefined || !existsSync(directory)) continue;
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const path = `${directory}/${entry.name}`;
+      if (entry.isDirectory()) {
+        if (!ignored.has(entry.name)) pending.push(path);
+      } else if (entry.isFile()) {
+        yield readFileSync(path, 'utf8');
+      }
+    }
+  }
+}
+
+/** The source a web build is made from: the app and every package it may bundle. */
+const sourceRoots = () => [
+  `${repositoryRoot}/apps/web/src`,
+  ...readdirSync(`${repositoryRoot}/packages`).map(
+    (name) => `${repositoryRoot}/packages/${name}/src`,
+  ),
+];
+
 // --- 1. Configuration ---------------------------------------------------------
 const lab = parseEnvFile(readFileSync(args.get('env-lab'), 'utf8'));
 const productionPath = args.get('production-env');
-const production = existsSync(productionPath)
-  ? digestsOf(parseEnvFile(readFileSync(productionPath, 'utf8')))
+const productionValues = existsSync(productionPath)
+  ? parseEnvFile(readFileSync(productionPath, 'utf8'))
   : null;
+const production = productionValues === null ? null : digestsOf(productionValues);
 
 {
   const compared = [...lab].filter(([key]) => !NON_SECRET_KEYS.has(key));
@@ -267,6 +304,40 @@ const production = existsSync(productionPath)
     'memory: every running container is limited, together within the budget',
     failures,
     `${Math.round(total)} MiB across the running containers, budget ${args.get('budget')}`,
+  );
+}
+
+// --- 5. The lab's web build (stage 3a) ------------------------------------------
+// The browser cases load the bundle `scripts/build-web.mjs` made for the lab's
+// origin. It must name that origin, be the one the web container serves, and
+// hold no value of the production `.env`: `next build` reads `apps/web/.env`
+// unless told not to, and a value it inlined would be in every page.
+{
+  const failures = [];
+  const distDir = `${repositoryRoot}/apps/web/${LAB_WEB_DIST_DIR}`;
+  let message = '';
+  if (!existsSync(`${distDir}/required-server-files.json`)) {
+    failures.push(`apps/web/${LAB_WEB_DIST_DIR} holds no finished build`);
+  } else {
+    const { config } = JSON.parse(readFileSync(`${distDir}/required-server-files.json`, 'utf8'));
+    if (config?.distDir !== LAB_WEB_DIST_DIR) failures.push('the build names another directory');
+    if (config?.env?.PUBLIC_API_URL !== LAB_ORIGIN)
+      failures.push('the bundle carries another API address than the lab origin');
+    const web = containers.find((container) => nameOf(container) === `${project}-web`);
+    if (!(web?.Config?.Env ?? []).includes(`EXOCORTEX_WEB_DIST_DIR=${LAB_WEB_DIST_DIR}`))
+      failures.push('the web container does not serve the lab build');
+    if (productionValues !== null) {
+      const telltales = telltaleValues(productionValues, textsUnder(sourceRoots()));
+      const found = valuesOccurring(telltales, textsUnder([distDir], ['cache']));
+      if (found.size > 0)
+        failures.push(`${found.size} value(s) of the production .env occur in the lab build`);
+      message = `; ${telltales.size} production values looked for, by content, in the build`;
+    }
+  }
+  record(
+    'web build: the lab bundle carries the lab origin and nothing of the production .env',
+    failures,
+    `apps/web/${LAB_WEB_DIST_DIR}, served by the web container, for ${LAB_ORIGIN}${message}`,
   );
 }
 

@@ -96,3 +96,5 @@ e2e/firefox-harness/.bin/
 e2e/firefox-harness/node_modules/
 e2e/firefox-harness/results/
 apps/web/.next-harness-*/
+# The security lab's web build for its own origin (issue #181, stage 3a)
+apps/web/.next-lab/

@@ -33,6 +33,8 @@ const SKIP_DIRS = new Set([
   'coverage',
   '.next',
   '.next-releases',
+  // The security lab's web build for its own origin (issue #181, stage 3a).
+  '.next-lab',
   '.next-live',
 ]);
 

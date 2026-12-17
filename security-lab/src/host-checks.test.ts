@@ -5,7 +5,9 @@ import {
   MIN_COMPARED_LENGTH,
   NON_SECRET_KEYS,
   parseEnvFile,
+  telltaleValues,
   toJunit,
+  valuesOccurring,
 } from './host-checks.mjs';
 
 describe('parseEnvFile', () => {
@@ -52,6 +54,34 @@ describe('digestsOf', () => {
 
   it('exempts only public constants, never a secret-looking key', () => {
     for (const key of NON_SECRET_KEYS) expect(key).not.toMatch(/SECRET|PASSWORD|KEY|TOKEN|URL/);
+  });
+});
+
+describe('valuesOccurring', () => {
+  it('finds each value in any of the texts, and stops reading once all are found', () => {
+    let read = 0;
+    function* texts() {
+      for (const text of ['alpha beta', 'gamma', 'never read']) {
+        read += 1;
+        yield text;
+      }
+    }
+    expect(valuesOccurring(['beta', 'gamma'], texts())).toEqual(new Set(['beta', 'gamma']));
+    expect(read).toBe(2);
+    expect(valuesOccurring(['delta'], ['alpha'])).toEqual(new Set());
+  });
+});
+
+describe('telltaleValues', () => {
+  it('looks for secrets, not for constants or literals of the source', () => {
+    const production = new Map([
+      ['NODE_ENV', 'production'],
+      ['APP_URL', 'https://example.test'],
+      ['BETTER_AUTH_SECRET', 'a-secret-that-is-long-enough'],
+      ['SHORT', 'abc'],
+    ]);
+    const source = ['const placeholder = "https://example.test";'];
+    expect(telltaleValues(production, source)).toEqual(new Set(['a-secret-that-is-long-enough']));
   });
 });
 

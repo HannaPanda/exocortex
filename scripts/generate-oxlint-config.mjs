@@ -248,6 +248,7 @@ const config = {
     '**/.next-releases/**',
     '**/.next-live/**',
     '**/.next-harness-*/**',
+    '**/.next-lab/**',
     '**/.turbo/**',
     '**/coverage/**',
     '**/generated/**',

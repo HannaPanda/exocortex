@@ -108,6 +108,7 @@ export default [
       '**/.next-releases/**',
       '**/.next-live/**',
       '**/.next-harness-*/**',
+      '**/.next-lab/**',
       '**/.turbo/**',
       '**/coverage/**',
       '**/generated/**',

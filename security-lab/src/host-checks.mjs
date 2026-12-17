@@ -73,6 +73,52 @@ export function digestsOf(values) {
   return digests;
 }
 
+/**
+ * The values of `values` that occur in at least one of `texts`, which is read
+ * lazily and stops as soon as every value has been found. Plain substring
+ * search: a configuration value inlined into a bundle is a literal there.
+ *
+ * @param {Iterable<string>} values
+ * @param {Iterable<string>} texts
+ * @returns {Set<string>}
+ */
+export function valuesOccurring(values, texts) {
+  const left = new Set(values);
+  const found = new Set();
+  if (left.size === 0) return found;
+  for (const text of texts) {
+    for (const value of left) {
+      if (text.includes(value)) {
+        found.add(value);
+        left.delete(value);
+      }
+    }
+    if (left.size === 0) break;
+  }
+  return found;
+}
+
+/**
+ * The production values the lab's web build must not contain: every value
+ * long enough to mean something, of a key that is no public constant, and
+ * not a literal of the source the build is made from (`https://exocortex.app`
+ * is a placeholder in the settings, and the database name is the product's
+ * name; finding those in a bundle proves nothing about where it was built).
+ *
+ * @param {Map<string, string>} production
+ * @param {Iterable<string>} sourceTexts
+ * @returns {Set<string>}
+ */
+export function telltaleValues(production, sourceTexts) {
+  const candidates = new Set(
+    [...production]
+      .filter(([key, value]) => !NON_SECRET_KEYS.has(key) && value.length >= MIN_COMPARED_LENGTH)
+      .map(([, value]) => value),
+  );
+  const inSource = valuesOccurring(candidates, sourceTexts);
+  return new Set([...candidates].filter((value) => !inSource.has(value)));
+}
+
 const escapeXml = (text) =>
   text.replace(
     /[<>&'"]/g,

@@ -23,6 +23,19 @@
  */
 export const LAB_ORIGIN = 'http://localhost:8080';
 
+/**
+ * The lab's object storage, by its compose name. In `.env.lab` for the
+ * processes, and in the lab's web build for the Content Security Policy.
+ */
+export const LAB_STORAGE_ENDPOINT = 'http://minio:9000';
+
+/**
+ * Where `scripts/build-web.mjs` builds the web app for `LAB_ORIGIN`, relative
+ * to apps/web: a sibling of `.next`, never `.next` itself, which is the
+ * deployment's build (stage 3a of issue #181).
+ */
+export const LAB_WEB_DIST_DIR = '.next-lab';
+
 /** Every address ends here, a domain reserved for tests (RFC 6761). */
 export const LAB_EMAIL_DOMAIN = 'lab.exocortex.test';
 

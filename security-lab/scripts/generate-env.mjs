@@ -15,7 +15,7 @@
 import { randomBytes } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 
-import { LAB_ORIGIN, LAB_USERS } from '../src/lab-constants.mjs';
+import { LAB_ORIGIN, LAB_STORAGE_ENDPOINT, LAB_USERS } from '../src/lab-constants.mjs';
 
 const output = process.argv[2];
 if (output === undefined) {
@@ -65,7 +65,7 @@ const groups = [
     ['REDIS_URL', `redis://:${redisPassword}@redis:6379`],
     ['MINIO_ROOT_USER', minioUser],
     ['MINIO_ROOT_PASSWORD', minioPassword],
-    ['S3_ENDPOINT', 'http://minio:9000'],
+    ['S3_ENDPOINT', LAB_STORAGE_ENDPOINT],
     ['S3_BUCKET', 'exocortex-lab'],
     ['S3_ACCESS_KEY_ID', minioUser],
     ['S3_SECRET_ACCESS_KEY', minioPassword],
