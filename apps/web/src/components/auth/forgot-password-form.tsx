@@ -27,7 +27,14 @@ export function ForgotPasswordForm() {
   return (
     <Card>
       <CardContent className="pt-6">
-        <form className="flex flex-col gap-4" onSubmit={(event) => void onSubmit(event)}>
+        {/* `method="post"`: a submit before the page is interactive goes to the
+            browser's own form handling, and the default GET would put every
+            field, the password among them, into the address. */}
+        <form
+          method="post"
+          className="flex flex-col gap-4"
+          onSubmit={(event) => void onSubmit(event)}
+        >
           <div className="flex flex-col gap-1.5">
             <h1 className="exocortex-page-title">{t('title')}</h1>
             <p className="text-sm text-muted-foreground">{t('intro')}</p>
