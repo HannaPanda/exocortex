@@ -12,6 +12,7 @@ function entry(title: string, start: Date, end: Date | null, allDay = false): Ca
     start: start.toISOString(),
     end: end === null ? null : end.toISOString(),
     allDay,
+    color: null,
   };
 }
 

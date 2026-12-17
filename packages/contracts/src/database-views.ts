@@ -519,6 +519,13 @@ const databaseViewConfigFields = {
    * (ADR-025): an agent reads and sets this through `exo_database_view_update`.
    */
   calendarMode: databaseCalendarModeSchema,
+  /**
+   * CALENDAR only (issue #408): a SELECT or MULTI_SELECT column whose option
+   * colour fills each entry. Null or absent means the neutral look; a row
+   * with an empty cell or several chosen options stays neutral too. Deleting
+   * the column clears it, in the transaction that deletes the column.
+   */
+  colorPropertyId: idSchema.nullable(),
   /** GALLERY only: which FILES property supplies the card cover. */
   coverPropertyId: idSchema.nullable(),
   /**
@@ -546,6 +553,7 @@ export const databaseViewConfigSchema = z.object({
   visibleProperties: databaseViewConfigFields.visibleProperties.default([]),
   datePropertyId: databaseViewConfigFields.datePropertyId.optional(),
   calendarMode: databaseViewConfigFields.calendarMode.default('MONTH'),
+  colorPropertyId: databaseViewConfigFields.colorPropertyId.optional(),
   coverPropertyId: databaseViewConfigFields.coverPropertyId.optional(),
   columnWidths: databaseViewConfigFields.columnWidths.default({}),
   rowHeight: databaseViewConfigFields.rowHeight.default('short'),
@@ -565,6 +573,7 @@ export const databaseViewConfigUpdateSchema = z.object({
   visibleProperties: databaseViewConfigFields.visibleProperties.optional(),
   datePropertyId: databaseViewConfigFields.datePropertyId.optional(),
   calendarMode: databaseViewConfigFields.calendarMode.optional(),
+  colorPropertyId: databaseViewConfigFields.colorPropertyId.optional(),
   coverPropertyId: databaseViewConfigFields.coverPropertyId.optional(),
   columnWidths: databaseViewConfigFields.columnWidths.optional(),
   rowHeight: databaseViewConfigFields.rowHeight.optional(),

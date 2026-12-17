@@ -1,4 +1,11 @@
-import { type DatabaseRow, type DatabaseRowPropertyValue } from '@exocortex/contracts';
+import {
+  type DatabaseOptionColor,
+  type DatabaseProperty,
+  type DatabaseRow,
+  type DatabaseRowPropertyValue,
+  type DatabaseView,
+  parseDatePropertyConfig,
+} from '@exocortex/contracts';
 
 /**
  * One row as the calendar sees it: the span it occupies, independent of which
@@ -10,6 +17,11 @@ export interface CalendarEntry {
   /** `null` for a row with no stated end. Modes with a time axis give it a default length. */
   end: string | null;
   allDay: boolean;
+  /**
+   * The option colour of the view's colour column (issue #408), or `null`
+   * for the neutral look: no colour column, an empty cell, or several values.
+   */
+  color: DatabaseOptionColor | null;
 }
 
 export function pad(part: number): string {
@@ -45,15 +57,63 @@ export function dayKeyOf(iso: string, allDay: boolean): string {
  */
 const MAX_SPANNED_DAYS = 366;
 
-/** Reads either DATE response shape; null for anything the calendar cannot plot. */
+/**
+ * Reads either DATE response shape; null for anything the calendar cannot plot.
+ *
+ * `includeTime: false` is a column of whole days (issue #408): its values are
+ * written as UTC midnight of the day, and reading one as a timed value would
+ * put a due date at 01:00 in Berlin and on the previous day west of
+ * Greenwich. So such a column is all-day whatever shape the value arrives in.
+ */
 export function readCalendarDate(
   value: DatabaseRowPropertyValue['value'] | undefined,
+  includeTime = true,
 ): { start: string; end: string | null; allDay: boolean } | null {
-  if (typeof value === 'string') return { start: value, end: null, allDay: false };
+  if (typeof value === 'string') return { start: value, end: null, allDay: !includeTime };
   if (value !== null && typeof value === 'object' && !Array.isArray(value) && 'start' in value) {
-    return { start: value.start, end: value.end, allDay: value.allDay };
+    return { start: value.start, end: value.end, allDay: value.allDay || !includeTime };
   }
   return null;
+}
+
+/**
+ * The view's colour column (issue #408), or null when it names none, names a
+ * column that is gone, or one that stopped being a choice. A stale id is
+ * read as "no colour" rather than as an error, so the calendar keeps drawing
+ * even before the server has cleared it.
+ */
+export function calendarColorProperty(
+  view: DatabaseView,
+  properties: readonly DatabaseProperty[],
+): DatabaseProperty | null {
+  const id = view.config.colorPropertyId;
+  if (id === null || id === undefined) return null;
+  const property = properties.find((entry) => entry.id === id);
+  if (property === undefined) return null;
+  return isCalendarColorType(property.type) ? property : null;
+}
+
+/** The column types whose option colours can fill a calendar entry. */
+export function isCalendarColorType(type: DatabaseProperty['type']): boolean {
+  return type === 'SELECT' || type === 'MULTI_SELECT';
+}
+
+/**
+ * The colour a row takes from the view's colour column (issue #408): the
+ * colour of the one option it has chosen. An empty cell, an option that is
+ * gone, and several chosen options all answer `null`, the neutral look,
+ * because picking one of several would say something the row does not.
+ */
+export function entryColor(
+  row: DatabaseRow,
+  colorProperty: DatabaseProperty | null | undefined,
+): DatabaseOptionColor | null {
+  if (colorProperty === null || colorProperty === undefined) return null;
+  if (!isCalendarColorType(colorProperty.type)) return null;
+  const value = row.values.find((entry) => entry.propertyId === colorProperty.id)?.value;
+  const chosen = typeof value === 'string' ? [value] : Array.isArray(value) ? value : [];
+  if (chosen.length !== 1) return null;
+  return colorProperty.options.find((option) => option.id === chosen[0])?.color ?? null;
 }
 
 /**
@@ -84,16 +144,30 @@ export function coveredDayKeys(start: string, end: string | null, allDay: boolea
   return keys;
 }
 
-/** Rows that carry a readable value on `propertyId`, in the order they arrived. */
+/**
+ * Rows that carry a readable value on the date column, in the order they
+ * arrived, each with the colour its colour column gives it.
+ */
 export function toCalendarEntries(
   rows: readonly DatabaseRow[],
-  propertyId: string,
+  dateProperty: Pick<DatabaseProperty, 'id' | 'config'>,
+  colorProperty?: DatabaseProperty | null,
 ): CalendarEntry[] {
+  const { includeTime } = parseDatePropertyConfig(dateProperty.config);
   const entries: CalendarEntry[] = [];
   for (const row of rows) {
-    const span = readCalendarDate(row.values.find((e) => e.propertyId === propertyId)?.value);
+    const span = readCalendarDate(
+      row.values.find((e) => e.propertyId === dateProperty.id)?.value,
+      includeTime,
+    );
     if (span === null) continue;
-    entries.push({ row, start: span.start, end: span.end, allDay: span.allDay });
+    entries.push({
+      row,
+      start: span.start,
+      end: span.end,
+      allDay: span.allDay,
+      color: entryColor(row, colorProperty),
+    });
   }
   return entries;
 }

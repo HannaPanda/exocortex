@@ -27,7 +27,7 @@ import { fromWallClock, isoToWallClock, toWallClock } from '@/lib/wall-clock';
 
 import { AgendaView } from './calendar/agenda-view';
 import { CalendarToolbar } from './calendar/calendar-toolbar';
-import { groupEntriesByDay, toCalendarEntries } from './calendar/entries';
+import { calendarColorProperty, groupEntriesByDay, toCalendarEntries } from './calendar/entries';
 import { MonthView } from './calendar/month-view';
 import { addDays, calendarWindow, queryWindow, startOfWeek } from './calendar/range';
 import { TimeGridView } from './calendar/time-grid-view';
@@ -110,7 +110,8 @@ export function CalendarView({
       workspaceId={workspaceId}
       documentId={documentId}
       view={view}
-      datePropertyId={dateProperty.id}
+      dateProperty={dateProperty}
+      colorProperty={calendarColorProperty(view, properties)}
       readOnly={readOnly}
     />
   );
@@ -120,15 +121,18 @@ function CalendarBody({
   workspaceId,
   documentId,
   view,
-  datePropertyId,
+  dateProperty,
+  colorProperty,
   readOnly,
 }: {
   workspaceId: string;
   documentId: string;
   view: DatabaseView;
-  datePropertyId: string;
+  dateProperty: DatabaseProperty;
+  colorProperty: DatabaseProperty | null;
   readOnly: boolean;
 }) {
+  const datePropertyId = dateProperty.id;
   const t = useTranslations('calendar.body');
   const locale = useLocale();
   const updateView = useUpdateDatabaseView(documentId);
@@ -162,7 +166,7 @@ function CalendarBody({
   const entriesByDay = React.useMemo(
     () =>
       groupEntriesByDay(
-        toCalendarEntries(rowsQuery.data?.rows ?? [], datePropertyId).map((entry) =>
+        toCalendarEntries(rowsQuery.data?.rows ?? [], dateProperty, colorProperty).map((entry) =>
           entry.allDay
             ? entry
             : {
@@ -173,7 +177,7 @@ function CalendarBody({
         ),
         locale,
       ),
-    [rowsQuery.data, datePropertyId, locale, timeZone],
+    [rowsQuery.data, dateProperty, colorProperty, locale, timeZone],
   );
   // The panel steps through the entries day by day (issue #332); an entry
   // over several days is passed once, on its first.
