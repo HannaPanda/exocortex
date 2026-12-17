@@ -509,6 +509,9 @@ for unit in "${UNITS[@]}"; do
   writable=$(systemctl show -p ReadWritePaths --value "$unit")
   [ "$protect" = "strict" ] && [ -z "$writable" ] || fail "$unit can write outside its private /tmp (ProtectSystem=$protect, ReadWritePaths=$writable)" \
     "A process there could edit scripts/deploy.sh or packages/sandbox/dist before the next deploy runs them as root. Restore the unit from deploy/systemd/."
+  nnp=$(systemctl show -p NoNewPrivileges --value "$unit")
+  [ "$nnp" = "yes" ] || fail "$unit may gain privileges (NoNewPrivileges=$nnp)" \
+    "A process there could become another user through a setuid program. Restore the unit from deploy/systemd/."
 done
 state=$(systemctl is-active exocortex-sandbox.service || true)
 [ "$state" = "active" ] || fail "exocortex-sandbox is $state" \

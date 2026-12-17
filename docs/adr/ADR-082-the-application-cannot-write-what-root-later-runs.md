@@ -35,7 +35,9 @@ it at once, and it costs nothing, because none of them writes there.
   of the repository is a corner the next deploy might execute.
 - **`deploy.sh` checks the running units, not the files.** After the restart
   it reads `ProtectSystem` and `ReadWritePaths` back through `systemctl show`
-  for all four and fails when either has loosened.
+  for all four and fails when either has loosened. `NoNewPrivileges` is read
+  the same way (issue #181): a unit that could gain privileges through a
+  setuid program would have a second way past the read-only repository.
 
 ## Consequences
 

@@ -12,6 +12,9 @@ StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=exocortex-backup-alert
 
-# NoNewPrivileges is deliberately absent: the script reads the failed unit's
-# journal through sudo so the alert carries the actual error, not just a name.
+# The alert carries the failed unit's own journal lines, not just its name.
+# The system journal is readable to the systemd-journal group, which only this
+# unit adds, so no sudo is needed and nothing here can gain privileges.
+SupplementaryGroups=systemd-journal
+NoNewPrivileges=yes
 PrivateTmp=true

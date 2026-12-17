@@ -8,7 +8,9 @@ set -uo pipefail
 
 unit="${1:-exocortex-backup.service}"
 out="$(mktemp -t backup-alert-XXXXXX)"
-lines="$(sudo -n journalctl -u "$unit" -n 15 --no-pager -o cat 2>/dev/null \
+# The unit adds the systemd-journal group, so the system journal is readable
+# without sudo (which NoNewPrivileges would refuse anyway).
+lines="$(journalctl -u "$unit" -n 15 --no-pager -o cat 2>/dev/null \
   || echo '(kein Journal lesbar)')"
 
 # --to is mandatory. Without it hermes prints its usage and sends nothing, and

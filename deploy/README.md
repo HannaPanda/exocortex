@@ -596,8 +596,8 @@ socket and need no password.
 
 15. **Readiness**, `/health/ready` with up to fifteen tries two seconds apart,
     then `systemctl is-active` for all four and for `exocortex-sandbox`, and
-    for all four that the running unit has `ProtectSystem=strict` and no
-    `ReadWritePaths` (ADR-082).
+    for all four that the running unit has `ProtectSystem=strict`, no
+    `ReadWritePaths` (ADR-082) and `NoNewPrivileges`.
 16. **The marker.** `.last-deployed-sha` is written last and only on full
     success, so a rollout that fell over halfway leaves nothing behind claiming
     it worked, and the next run does everything again rather than believing this
@@ -966,7 +966,10 @@ fails unless the tables a restore needs come back populated:
 - Infisical: secrets, projects, users.
 
 A failure in any unit triggers `exocortex-backup-alert@.service`, which sends the
-journal tail to Telegram through `hermes send`.
+journal tail to Telegram through `hermes send`. It reads the system journal
+through the `systemd-journal` group the unit adds (`SupplementaryGroups`), not
+through sudo, so it runs with `NoNewPrivileges`. The stack snapshot cannot:
+it reads root-only files of `/opt/automation-stack` through sudo.
 
 ### Restoring
 
