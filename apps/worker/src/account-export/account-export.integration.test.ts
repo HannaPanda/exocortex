@@ -29,6 +29,9 @@ let leftWorkspaceId: string;
 let ownPageId: string;
 let otherPageId: string;
 let leftPageId: string;
+let grantWorkspaceId: string;
+let grantedAuthoredId: string;
+let ungrantedAuthoredId: string;
 const stored = new Map<string, Buffer>();
 const pagesAsked: string[] = [];
 
@@ -48,7 +51,7 @@ function apiClientFor(userId: string): ExocortexApiClient {
       const documentId = input.path.split('/')[3] ?? '';
       pagesAsked.push(documentId);
       if (userId !== personId) throw new Error('asked as the wrong person');
-      if (documentId === leftPageId) {
+      if (documentId === leftPageId || documentId === ungrantedAuthoredId) {
         throw new ExocortexApiError('not_found', 'gone', 404, null);
       }
       return {
@@ -236,11 +239,141 @@ beforeAll(async () => {
       messages: { create: [{ role: 'USER', content: 'Bernds Frage' }] },
     },
   });
+  await seedStageFour(suffix);
 }, 60_000);
+
+/**
+ * Stage 4 of issue #150: a workspace the person reaches only through a share,
+ * with a page they wrote under the shared one and one they wrote beside it;
+ * a favourite, a work item with a note of each, an automation with a signing
+ * secret, an agent message each way and a question somebody else answered.
+ */
+async function seedStageFour(suffix: string): Promise<void> {
+  grantWorkspaceId = (
+    await prisma.workspace.create({
+      data: {
+        name: `Export grant ${suffix}`,
+        slug: `export-grant-${suffix}`,
+        members: { create: { userId: otherId, role: 'OWNER' } },
+      },
+    })
+  ).id;
+  const sharedRoot = await page(grantWorkspaceId, otherId, 'Geteilter Bereich');
+  grantedAuthoredId = (
+    await prisma.document.create({
+      data: {
+        workspaceId: grantWorkspaceId,
+        parentId: sharedRoot,
+        type: 'PAGE',
+        title: 'Mein Beitrag über die Freigabe',
+        orderKey: generateOrderKey(null, null),
+        createdById: personId,
+        updatedById: personId,
+      },
+    })
+  ).id;
+  ungrantedAuthoredId = await page(grantWorkspaceId, personId, 'Nicht mehr freigegeben');
+  await prisma.documentShare.create({
+    data: {
+      workspaceId: grantWorkspaceId,
+      documentId: sharedRoot,
+      kind: 'USER',
+      scope: 'SUBTREE',
+      permission: 'WRITE',
+      granteeId: personId,
+      createdById: otherId,
+    },
+  });
+
+  await prisma.documentFavorite.create({
+    data: { userId: personId, documentId: ownPageId, orderKey: generateOrderKey(null, null) },
+  });
+  const workItem = await prisma.workItem.create({
+    data: {
+      workspaceId: sharedWorkspaceId,
+      title: 'Mein Auftrag',
+      goal: 'Etwas erledigen',
+      requesterKind: 'HUMAN',
+      requesterId: personId,
+      assigneeKind: 'HUMAN',
+      assigneeId: otherId,
+    },
+  });
+  await prisma.workItemEvent.createMany({
+    data: [
+      {
+        workItemId: workItem.id,
+        kind: 'NOTE',
+        actorKind: 'HUMAN',
+        actorId: personId,
+        note: 'Meine Auftragsnotiz',
+        correlationId: 'test',
+      },
+      {
+        workItemId: workItem.id,
+        kind: 'NOTE',
+        actorKind: 'HUMAN',
+        actorId: otherId,
+        note: 'Bernds Auftragsnotiz',
+        correlationId: 'test',
+      },
+    ],
+  });
+  await prisma.attentionItem.create({
+    data: {
+      workspaceId: sharedWorkspaceId,
+      kind: 'DECISION',
+      status: 'RESOLVED',
+      title: 'Meine Frage an das Team',
+      raisedByKind: 'HUMAN',
+      raisedById: personId,
+      settledByKind: 'HUMAN',
+      settledById: otherId,
+      settledAt: new Date(),
+      resolution: { note: 'Bernds Entscheidung' },
+    },
+  });
+  await prisma.automationRule.create({
+    data: {
+      workspaceId: sharedWorkspaceId,
+      name: 'Meine Regel',
+      triggers: ['DOCUMENT_CREATED'],
+      action: 'WEBHOOK',
+      webhookUrl: `https://hooks.example.org/${SECRET}`,
+      secretCiphertext: SECRET,
+      secretIv: SECRET,
+      secretAuthTag: SECRET,
+      secretKeyVersion: 1,
+      createdById: personId,
+    },
+  });
+  await prisma.agentMessage.createMany({
+    data: [
+      {
+        workspaceId: sharedWorkspaceId,
+        senderId: otherId,
+        recipientId: personId,
+        subject: 'An dich',
+        body: 'Nachricht an die Person',
+        client: 'test',
+        expiresAt: new Date(Date.now() + 1e9),
+      },
+      {
+        workspaceId: sharedWorkspaceId,
+        senderId: otherId,
+        recipientId: otherId,
+        subject: 'Bernd an Bernd',
+        body: 'Bernds eigene Post',
+        client: 'test',
+        expiresAt: new Date(Date.now() + 1e9),
+      },
+    ],
+  });
+}
 
 afterAll(async () => {
   await prisma.workspace.deleteMany({
-    where: { id: { in: [sharedWorkspaceId, leftWorkspaceId] } },
+    where: { id: { in: [sharedWorkspaceId, leftWorkspaceId, grantWorkspaceId] } },
   });
   await prisma.user.deleteMany({ where: { id: { in: [personId, otherId] } } });
   await prisma.$disconnect();
@@ -271,9 +404,45 @@ describe('a personal data export', () => {
   it('reads only the person’s own pages, in workspaces they can still read', async () => {
     pagesAsked.length = 0;
     const { files } = await runExport();
-    expect(pagesAsked).toEqual([ownPageId]);
+    // A page written under a live share comes along; one beside it does not.
+    expect(pagesAsked).toEqual([ownPageId, grantedAuthoredId]);
+    expect(pagesAsked).not.toContain(ungrantedAuthoredId);
+    const pages = JSON.parse(files.get('pages.json') ?? '[]') as Record<string, unknown>[];
+    expect(pages.find((entry) => entry.documentId === grantedAuthoredId)).toMatchObject({
+      access: 'share',
+      file: expect.stringMatching(/^pages\/shared\//u) as unknown,
+    });
     expect(pagesAsked).not.toContain(otherPageId);
     expect([...files.keys()].some((name) => name.endsWith(`-${ownPageId}.md`))).toBe(true);
+  });
+
+  it('carries the further categories with an index, without anybody else’s words', async () => {
+    const { files } = await runExport();
+    const everything = [...files.values()].join('\n');
+    const manifest = JSON.parse(files.get('manifest.json') ?? '{}') as {
+      version: number;
+      index: { file: string; records: number }[];
+    };
+    expect(manifest.version).toBe(2);
+    const indexed = new Map(manifest.index.map((entry) => [entry.file, entry.records]));
+    for (const name of ['favorites.json', 'work-items.json', 'automations.json']) {
+      expect(indexed.get(name)).toBe(1);
+      expect(files.has(name)).toBe(true);
+    }
+    expect(indexed.get('attention-items.json')).toBe(1);
+    expect(indexed.get('agent-messages.json')).toBe(1);
+    expect(everything).toContain('Meine Auftragsnotiz');
+    expect(everything).toContain('Meine Frage an das Team');
+    expect(everything).toContain('Nachricht an die Person');
+    expect(everything).not.toContain('Bernds Auftragsnotiz');
+    expect(everything).not.toContain('Bernds Entscheidung');
+    expect(everything).not.toContain('Bernds eigene Post');
+    expect(everything).not.toContain('Nicht mehr freigegeben');
+    expect(everything).not.toContain(SECRET);
+    for (const [name, records] of indexed) {
+      const parsed = JSON.parse(files.get(name) ?? 'null') as unknown;
+      expect(Array.isArray(parsed) ? parsed.length : 1).toBe(records);
+    }
   });
 
   it('keeps an old comment but not the text of the workspace the person left', async () => {

@@ -596,6 +596,12 @@ export interface PageEntry {
   createdAt: Date;
   updatedAt: Date;
   archived: boolean;
+  /**
+   * How the person reaches the page now: as a member of its workspace, or
+   * through a live share of a workspace they are no member of (stage 4 of
+   * issue #150). Only pages they created either way.
+   */
+  access: 'membership' | 'share';
 }
 
 /** The archive path of a page's Markdown: by workspace, then by title, with the id to keep it unique. */
@@ -628,6 +634,7 @@ export function pageRecord(page: PageEntry, outcome: PageOutcome): JsonRecord {
     createdAt: page.createdAt.toISOString(),
     updatedAt: page.updatedAt.toISOString(),
     inTrash: page.archived,
+    access: page.access,
     ...('path' in outcome ? { file: outcome.path } : { skipped: outcome.skipped }),
   };
 }

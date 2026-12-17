@@ -34,8 +34,11 @@ export const ACCOUNT_EXPORT_DAILY_LIMIT = 5;
 /**
  * The version of the archive's layout, written into its `manifest.json`. A
  * reader that understands version 1 can rely on every file it names.
+ * Version 2 (issue #150, stage 4) keeps every file of version 1 and adds the
+ * manifest's `index`, the files of the further categories, and `access` on
+ * each entry of `pages.json`.
  */
-export const ACCOUNT_EXPORT_FORMAT_VERSION = 1;
+export const ACCOUNT_EXPORT_FORMAT_VERSION = 2;
 
 /**
  * An export still in the queue or in the worker this long after it was asked

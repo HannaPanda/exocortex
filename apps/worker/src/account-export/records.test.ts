@@ -308,8 +308,10 @@ describe('other people stay behind', () => {
       createdAt: at,
       updatedAt: at,
       archived: false,
+      access: 'share' as const,
     };
     expect(pageRecord(page, { skipped: 'no_access' }).title).toBeNull();
+    expect(pageRecord(page, { path: 'pages/shared/x-d9.md' }).access).toBe('share');
     expect(pageRecord(page, { path: 'pages/team/x-d9.md' }).title).toBe('Fremder Titel');
   });
 });
@@ -329,6 +331,7 @@ describe('the account', () => {
     chatModels: ['a/b'],
     overviewLayout: { blocks: [] },
     timeZone: null,
+    knowledgeMapAppearance: { glow: 0.4, labels: 'hover' },
   };
 
   it('splits the account from its preferences', () => {
@@ -339,6 +342,8 @@ describe('the account', () => {
       chatModels: ['a/b'],
       overviewLayout: { blocks: [] },
       timeZone: null,
+      // The knowledge map's appearance is a column of the account (ADR-084).
+      knowledgeMapAppearance: { glow: 0.4, labels: 'hover' },
     });
   });
 
@@ -384,6 +389,7 @@ describe('pagePath', () => {
     createdAt: at,
     updatedAt: at,
     archived: false,
+    access: 'membership' as const,
   };
 
   it('never leaves its folder, whatever the slug or file name say', () => {

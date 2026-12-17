@@ -1,5 +1,7 @@
-import { type Prisma, type PrismaClient } from '@exocortex/database';
+import { loadSubtreeIds, type Prisma, type PrismaClient } from '@exocortex/database';
 
+import { chunks } from './json-section';
+import { type ExportAccess } from './personal-records';
 import {
   accountRecord,
   aiConnectionRecord,
@@ -37,8 +39,13 @@ import {
 export interface CollectedAccountData {
   /** One JSON document per section, keyed by the file name it is written to. */
   sections: Record<string, JsonRecord | JsonRecord[]>;
-  /** The pages the person created in a workspace they can still read. */
+  /**
+   * The pages the person created in a workspace they can still read, and
+   * those they created and still reach through a live share elsewhere.
+   */
   pages: PageEntry[];
+  /** What the person can read now, which every later section is judged by. */
+  access: ExportAccess;
 }
 
 /** Text-bearing pages; a project is a file tree and has its own export (`exo_project_export`). */
@@ -82,6 +89,8 @@ export async function collectAccountData(
     aiRoutes,
     uploads,
     pages,
+    featuresSeen,
+    sharedPages,
   ] = await Promise.all([
     prisma.session.findMany({
       where: { userId },
@@ -168,7 +177,10 @@ export async function collectAccountData(
       orderBy: [{ workspaceId: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }],
       select: PAGE_SELECT,
     }),
+    prisma.userFeatureSeen.findUnique({ where: { userId }, select: { seenUpTo: true } }),
+    sharedReach(prisma, userId, readable),
   ]);
+  const authoredShared = await sharedAuthoredPages(prisma, userId, sharedPages);
 
   return {
     sections: {
@@ -202,18 +214,94 @@ export async function collectAccountData(
         ),
       ),
       uploads: uploads.map(uploadRecord),
+      'features-seen': { seenUpTo: featuresSeen?.seenUpTo.toISOString().slice(0, 10) ?? null },
     },
-    pages: pages.map((row) => ({
-      documentId: row.id,
-      workspaceId: row.workspaceId,
-      workspaceSlug: slugOf.get(row.workspaceId) ?? row.workspaceId,
-      title: row.title,
-      type: row.type,
-      createdAt: row.createdAt,
-      updatedAt: row.updatedAt,
-      archived: row.archivedAt !== null,
-    })),
+    pages: [
+      ...pages.map((row) =>
+        pageEntry(row, slugOf.get(row.workspaceId) ?? row.workspaceId, 'membership'),
+      ),
+      // A workspace the person reaches only through a share has no slug they
+      // were ever told; the folder says how they reach it instead.
+      ...authoredShared.map((row) => pageEntry(row, 'shared', 'share')),
+    ],
+    access: { workspaces: readable, sharedPages },
   };
+}
+
+function pageEntry(row: PageRow, workspaceSlug: string, access: PageEntry['access']): PageEntry {
+  return {
+    documentId: row.id,
+    workspaceId: row.workspaceId,
+    workspaceSlug,
+    title: row.title,
+    type: row.type,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
+    archived: row.archivedAt !== null,
+    access,
+  };
+}
+
+interface PageRow {
+  id: string;
+  workspaceId: string;
+  title: string;
+  type: string;
+  createdAt: Date;
+  updatedAt: Date;
+  archivedAt: Date | null;
+}
+
+/**
+ * The pages a live share reaches in workspaces the person is no member of
+ * (ADR-044): every page of a `SUBTREE` grant's branch, the page alone for
+ * `PAGE_ONLY`, resolved against the hierarchy now. The same rule as
+ * `WorkspaceAccessService.requireScopedReach`; the export route asks it again
+ * for every page when the Markdown is fetched.
+ */
+async function sharedReach(
+  prisma: PrismaClient,
+  userId: string,
+  memberOf: ReadonlySet<string>,
+): Promise<Set<string>> {
+  const now = new Date();
+  const grants = await prisma.documentShare.findMany({
+    where: {
+      kind: 'USER',
+      granteeId: userId,
+      revokedAt: null,
+      OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+      workspaceId: { notIn: [...memberOf] },
+    },
+    select: { documentId: true, scope: true },
+  });
+  const reached = await loadSubtreeIds(
+    prisma,
+    grants.filter((grant) => grant.scope === 'SUBTREE').map((grant) => grant.documentId),
+  );
+  for (const grant of grants) {
+    if (grant.scope === 'PAGE_ONLY') reached.add(grant.documentId);
+  }
+  return reached;
+}
+
+/** Of the pages a share reaches, the ones the person created, in slices of one batch. */
+async function sharedAuthoredPages(
+  prisma: PrismaClient,
+  userId: string,
+  reached: ReadonlySet<string>,
+): Promise<PageRow[]> {
+  const found: PageRow[] = [];
+  for (const slice of chunks([...reached])) {
+    found.push(
+      ...(await prisma.document.findMany({
+        where: { id: { in: slice }, createdById: userId, type: { in: [...PAGE_TYPES] } },
+        orderBy: [{ workspaceId: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }],
+        select: PAGE_SELECT,
+      })),
+    );
+  }
+  return found;
 }
 
 /** Never the link's token, hash or ciphertext: the select names what a record may hold. */

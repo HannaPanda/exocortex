@@ -13,6 +13,7 @@ import { type JobHandler } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
 import { collectAccountData } from '../account-export/collect';
+import { collectFurtherSections, type ExportSectionFile } from '../account-export/collect-more';
 import {
   type JsonRecord,
   type PageEntry,
@@ -61,6 +62,7 @@ function manifest(input: {
   userId: string;
   generatedAt: Date;
   counts: Record<string, number>;
+  files: readonly { name: string; count: number }[];
 }): JsonRecord {
   return {
     format: 'exocortex-account-export',
@@ -69,13 +71,18 @@ function manifest(input: {
     accountId: input.userId,
     generatedAt: input.generatedAt.toISOString(),
     counts: input.counts,
+    // Every JSON file of the archive with the number of records it holds
+    // (an object file counts as one), so a reader knows what to expect
+    // before opening any of them.
+    index: input.files.map((file) => ({ file: file.name, records: file.count })),
     notes: [
       'Every file is the data of this account only. Other people appear as ids at most.',
-      'Pages are the pages this account created in workspaces it can still read, as Markdown.',
+      'Pages are the pages this account created, in workspaces it can still read or through a share it still holds, as Markdown.',
       'Uploaded files are listed in uploads.json; downloadPath fetches one while you can still read it.',
       'Records from workspaces you can no longer read keep your own text and carry withheld: no_current_access.',
       'Chat transcripts hold your messages and the assistant answers; tool results are named, not copied.',
-      'No password hash, token, key, push address or calendar secret is part of this archive.',
+      'Work items, questions and proposals keep what you wrote; what others wrote there is counted, not copied.',
+      'No password hash, token, key, signing secret, push address or calendar secret is part of this archive.',
       'Description of every file: docs/privacy-data-lifecycle.md in the eXocortex repository.',
     ],
   };
@@ -119,20 +126,44 @@ export function createAccountExportProcessor(
 
       const files: ZipFile[] = [];
       let bytes = 0;
-      const add = (name: string, content: Buffer): void => {
-        bytes += content.byteLength;
+      const budget = (more: number): void => {
+        bytes += more;
         if (bytes > ACCOUNT_EXPORT_MAX_BYTES) {
           throw new ZipTooLargeError('The export is larger than an archive may be');
         }
+      };
+      const add = (name: string, content: Buffer): void => {
+        budget(content.byteLength);
         files.push({ name, content });
       };
 
-      const counts: Record<string, number> = {};
-      for (const [name, section] of Object.entries(collected.sections)) {
-        counts[name] = Array.isArray(section) ? section.length : 1;
-      }
+      const sections: ExportSectionFile[] = Object.entries(collected.sections).map(
+        ([name, section]) => ({
+          name: `${name}.json`,
+          count: Array.isArray(section) ? section.length : 1,
+          content: json(section),
+        }),
+      );
+      for (const section of sections) budget(section.content.byteLength);
+      // Read in batches and serialised as they are read, each byte counted
+      // against the limit as it is written (issue #150, stage 4).
+      sections.push(
+        ...(await collectFurtherSections({
+          prisma,
+          userId,
+          access: collected.access,
+          pages: collected.pages,
+          budget,
+        })),
+      );
 
       const pages = await exportPages(dependencies, userId, collected.pages, add, logger);
+      const pagesFile = json(pages);
+      budget(pagesFile.byteLength);
+      sections.push({ name: 'pages.json', count: pages.length, content: pagesFile });
+
+      const counts: Record<string, number> = {};
+      for (const section of sections) counts[section.name.replace(/\.json$/u, '')] = section.count;
       counts.pages = pages.filter((page) => 'file' in page).length;
       counts['pages-skipped'] = pages.length - counts.pages;
 
@@ -140,18 +171,11 @@ export function createAccountExportProcessor(
       const head: ZipFile[] = [
         {
           name: 'manifest.json',
-          content: json(manifest({ exportId, userId, generatedAt, counts })),
+          content: json(manifest({ exportId, userId, generatedAt, counts, files: sections })),
         },
-        ...Object.entries(collected.sections).map(([name, section]) => ({
-          name: `${name}.json`,
-          content: json(section),
-        })),
-        { name: 'pages.json', content: json(pages) },
+        ...sections.map((section) => ({ name: section.name, content: section.content })),
       ];
-      for (const file of head) bytes += file.content.byteLength;
-      if (bytes > ACCOUNT_EXPORT_MAX_BYTES) {
-        throw new ZipTooLargeError('The export is larger than an archive may be');
-      }
+      budget(head[0]?.content.byteLength ?? 0);
 
       const archive = createZip([...head, ...files], generatedAt);
       const key = accountExportKey(userId, exportId);
