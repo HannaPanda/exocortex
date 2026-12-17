@@ -41,6 +41,7 @@ import {
   TruncatedText,
 } from '@exocortex/ui';
 
+import { entryBoxClass, entryStripeClass } from '@/components/database/calendar/entry-link';
 import { OPTION_COLORS, optionBadgeClass } from '@/components/database/property-types';
 
 import { DsNarrowFrame } from '../narrow/narrow-frame';
@@ -195,6 +196,54 @@ export function FeedbackSection() {
             jede Beschriftung hält mindestens 5,2:1 (Issue #334). Dieselbe Marke steht in der
             Tabelle, auf der Tafel, in der Seitenleiste einer Zeile und im Spaltenmenü.
           </p>
+        </div>
+      </DsExample>
+
+      <DsExample
+        id="kalendereintraege"
+        title="Kalendereinträge"
+        source="apps/web/src/components/database/calendar/entry-link.tsx"
+        note="Issue #408. Ein Streifen links und ein Spalt darunter trennen Blöcke, die aneinanderstoßen; eine Farbspalte färbt Streifen und Fläche."
+      >
+        <div className="flex flex-wrap items-start gap-6">
+          <DsState label="ohne Farbspalte">
+            <div className="flex w-40 flex-col">
+              {[
+                ['09:00', 'Arbeit', 'h-16'],
+                ['12:30', 'Pause', 'h-8'],
+                ['13:00', 'Arbeit', 'h-12'],
+              ].map(([time, title, height]) => (
+                <div key={time} className={`px-px pb-0.5 ${height}`}>
+                  <span
+                    className={`block h-full rounded-sm px-1 py-0.5 text-micro leading-tight ${entryBoxClass(null)}`}
+                  >
+                    <span className="mr-1 text-muted-foreground tabular-nums">{time}</span>
+                    {title}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </DsState>
+          <DsState label="nach Auswahlspalte">
+            <div className="grid w-80 grid-cols-3 gap-1">
+              {OPTION_COLORS.map((color) => (
+                <span
+                  key={color}
+                  className={`truncate rounded-sm px-1 py-0.5 text-micro ${entryBoxClass(color)}`}
+                >
+                  <span className="mr-1 tabular-nums">10:00</span>
+                  {OPTION_EXAMPLES[color]}
+                </span>
+              ))}
+            </div>
+          </DsState>
+          <DsState label="Liste">
+            <ul className="flex w-40 flex-col gap-1.5 text-sm">
+              <li className={entryStripeClass('blue')}>{OPTION_EXAMPLES.blue}</li>
+              <li className={entryStripeClass('green')}>{OPTION_EXAMPLES.green}</li>
+              <li className={entryStripeClass(null)}>Ohne Wert</li>
+            </ul>
+          </DsState>
         </div>
       </DsExample>
 

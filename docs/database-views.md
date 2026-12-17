@@ -158,6 +158,13 @@ the day the _viewer_ sees it in. `dayKeyOf` in
 `apps/web/src/components/database/calendar/entries.ts` is the one place that
 decision lives.
 
+Which of the two a value is follows the column first (issue #408): a value of a
+DATE column with `includeTime: false` is all-day whatever shape it arrives in,
+a bare string as much as a range with `allDay: false`, because such a column is
+written as UTC midnight of the day. `readCalendarDate` takes the column's
+`includeTime`; reading such a value as an instant put a due date at 01:00 in
+Berlin and on the previous day west of Greenwich.
+
 ### The five calendar modes
 
 A CALENDAR view draws one of five projections of the same rows, chosen with
@@ -179,6 +186,34 @@ The files are all under `apps/web/src/components/database/calendar/`:
 | `month-view.tsx`     | The six-week grid, three entries per cell, the rest behind "+N weitere" into the day view.                                                |
 | `year-view.tsx`      | Twelve mini grids; a day carries how busy it was, because a title is unreadable at that size.                                             |
 | `agenda-view.tsx`    | The list: only the days of the month that have something on them.                                                                         |
+
+### Colour and separation of the entries
+
+Every entry drawn as a box (month cells, the all-day band, the time axis) has a
+two-pixel stripe on its left edge, and on the time axis a gap under it, so two
+blocks that meet at 14:08 read as two (issue #408). Without a colour column the
+box keeps the `accent` fill it always had and the stripe is `border-strong`.
+
+`config.colorPropertyId` names a SELECT or MULTI_SELECT column whose option
+colour fills the entries: the option token (`--option-*`, issue #334) is the
+stripe at full strength and a third of it the fill over the page, which keeps
+`--foreground` on top above 4.5:1; the time inside a coloured box is the
+foreground too, since the muted grey falls below that on a fill. The list
+draws only the stripe in front of the title. An empty cell, an option that is
+gone and several chosen options are all neutral (`entryColor` in
+`entries.ts`), because one of several colours would say something the row does
+not. The classes are written out per colour in `entry-link.tsx`, never
+interpolated, so Tailwind emits them.
+
+The setting has the same three ways in as everything else on a view: the
+"Ansicht" menu over a calendar (`calendar-options-menu.tsx`, which also moves
+the date column), "Kalender färben nach" in `Strg + K`, and
+`exo_database_view_update`. The update refuses an id that is not a choice
+column of the same database (`validation_failed`, the candidates in
+`details.candidates`), and deleting the column clears it in the transaction
+that deletes it (`configWithoutColorProperty`), the way sorts and filters lose
+a deleted column. The browser reads a stale id as "no colour" all the same
+(`calendarColorProperty`), so nothing breaks between the two.
 
 Two consequences worth knowing before changing any of it:
 
@@ -283,7 +318,7 @@ order until the drop: moving the captured grip's node would end the drag.
    `view-tabs.tsx`'s `VIEW_TYPE_LABELS`/`VIEW_TYPE_ICONS`/`VIEW_TYPES` so the
    "+" menu can create one.
 4. If the view needs extra per-view configuration (Calendar's
-   `datePropertyId` and `calendarMode`, Gallery's `coverPropertyId`), add it to
+   `datePropertyId`, `calendarMode` and `colorPropertyId`, Gallery's `coverPropertyId`), add it to
    `databaseViewConfigSchema` in contracts — it is a free-form JSON column on
    `DatabaseView`, validated at the contract boundary, no migration needed
    for a new config field.
