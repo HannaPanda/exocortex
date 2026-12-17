@@ -218,6 +218,10 @@ pnpm test:styleguide  # screenshots, axe and keyboard checks on /design-system
 pnpm security-lab:up && pnpm security-lab:test && pnpm security-lab:down
                       # the security lab's PR suite (needs the build and
                       # Docker; see below)
+pnpm security-lab:static
+                      # Semgrep and Trivy in pinned containers, no lab needed
+                      # (Docker; --pr without the images, --release requires
+                      # them)
 ```
 
 ### The styleguide gate
@@ -262,7 +266,13 @@ stays an integration test; `security-lab/src/coverage.mjs` names both halves.
 and writes `security-lab/reports/summary.md`, `pnpm security-lab:down` removes
 everything again. On this host never beside `build.sh` or `deploy.sh`; `up`
 refuses while one runs. `bash scripts/build.sh --security-lab` runs all three
-after the build, and the CI does so on every push. Services, the synthetic
+after the build, and the CI does so on every push. `pnpm security-lab:static`
+(stage 2) needs no lab: Semgrep with the project's own rules and pinned
+public ones, Trivy over the Python requirements, the Dockerfiles, the compose
+files, the systemd units and the images on this machine; it writes
+`security-lab/reports/static/`, and build.sh runs it without the images
+before the lab comes up. A finding is fixed or accepted with a reason in
+`security-lab/semgrep/baseline.json` or `security-lab/trivy/exceptions.json`. Services, the synthetic
 accounts and how to add a case: `security-lab/README.md`.
 
 ### The Firefox WebSocket harness

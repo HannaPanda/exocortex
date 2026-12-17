@@ -1017,10 +1017,33 @@ DNS server the suite controls and the container broker in the lab, and are
 skipped with that reason until stage 3; `security-lab/src/coverage.mjs`
 names the tests that cover them meanwhile, and the report prints both.
 
+**Static checks (stage 2).** `pnpm security-lab:static` runs Semgrep and
+Trivy as pinned containers without a network, outside the running lab.
+Semgrep applies twelve rules for eXocortex's own invariants (database access
+in its package, parameterised SQL, the address check before a fetch, no
+markup into the DOM without a sanitizer, no credential in a log call, every
+route past the session guard named, the Docker socket only in the broker)
+and the public JavaScript and TypeScript security rules of `opengrep-rules`
+at a pinned commit. Trivy scans the Python requirements of the stealth fetch
+service, the Dockerfiles, the compose files and the systemd units (thirteen
+custom checks), and the images the deployment builds or runs untouched.
+Vulnerabilities in `pnpm-lock.yaml` stay with the dependency advisory gate
+above; Trivy only prints its view of them. A finding is fixed or accepted in
+writing: `security-lab/semgrep/baseline.json` (rule, file, reason, review
+date) and `security-lab/trivy/exceptions.json` (id or class, target, reason,
+added, expires, at most 90 days). Both lists are public, so a reason names
+why a finding is not a defect or what blocks its fix, never how it could be
+used. Every rule and custom check has a fixture it must fire on.
+`security-lab/README.md` has the details.
+
 **Where it runs.** `bash scripts/build.sh --security-lab` or
-`EXOCORTEX_SECURITY_LAB=1`, as the last soft check; the CI sets it on every
-push, `deploy.sh` never. Locally: `pnpm security-lab:up`, `:test`, `:down`.
-The reports are `security-lab/reports/` (JUnit, JSON, Markdown).
+`EXOCORTEX_SECURITY_LAB=1`, as the last soft check: the static checks without
+the images, then the lab and its suite. The CI sets it on every push,
+`deploy.sh` never. The images are scanned by `pnpm security-lab:static` on a
+machine that has them, and `--release` makes a missing one red. Locally:
+`pnpm security-lab:up`, `:test`, `:down`, `:static`. The reports are
+`security-lab/reports/` (JUnit, JSON, Markdown) and
+`security-lab/reports/static/` (JSON, SARIF, Markdown).
 
 **When a case finds something.** A case that finds a hole is not committed
 until the fix is live: the repository and its CI logs are public, and a red

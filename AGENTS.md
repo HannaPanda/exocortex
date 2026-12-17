@@ -84,6 +84,7 @@ same commit series**:
 | who may reach a page, or what a credential may reach                             | `docs/sharing.md`, `docs/security.md`                                                                      |
 | a value that looks like a credential, a secret-scanning exception                | `.gitleaks.toml` (path, value pattern, reason), `docs/security.md` ("Secret scanning")                     |
 | a dependency advisory exception, a new lockfile or manifest                      | `.dependency-audit.json` (advisory, package, reason, expiry), `docs/security.md` ("Dependency advisories") |
+| an accepted Semgrep or Trivy finding, a project rule, a custom check             | `security-lab/semgrep/baseline.json` or `security-lab/trivy/exceptions.json`, `security-lab/README.md`     |
 | where a kind of behaviour is tested, a new test suite                            | `docs/local-development.md`                                                                                |
 | a decision that contradicts an ADR                                               | a new ADR in `docs/adr/`, and the ADR list in `CLAUDE.md`                                                  |
 | what the product can and cannot do                                               | the "What works today" and "Not built" sections of `README.md`                                             |
@@ -161,7 +162,9 @@ tests run nowhere.
 A negative security test that needs the whole running system (a cross-tenant
 read, a token scope, a socket after a withdrawal) goes into the security lab,
 `security-lab/suite/`, never against the deployment: `pnpm security-lab:up`,
-`:test`, `:down`, and `build.sh --security-lab` in CI (ADR-133). One that finds
+`:test`, `:down`, and `build.sh --security-lab` in CI (ADR-133). A static rule
+for an invariant goes into `security-lab/semgrep/rules` or
+`security-lab/trivy/checks`, with a fixture it must fire on. One that finds
 a hole is not committed before the fix is live (rule 14 above).
 
 Frontend logic has two homes, and putting a case in the wrong one is how a suite

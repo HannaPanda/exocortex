@@ -348,7 +348,7 @@ in `build.sh`.
 bash scripts/build.sh                 # validate and build, touch no service
 bash scripts/build.sh --skip-checks   # hard gates only, no lint/typecheck/tests
 bash scripts/build.sh --full-tests    # also integration tests and the styleguide gate (Docker)
-bash scripts/build.sh --security-lab  # also the security lab's PR suite (Docker, up to 3 GB)
+bash scripts/build.sh --security-lab  # also the security lab's static checks and PR suite (Docker, up to 3 GB)
 bash scripts/deploy.sh --dry-run      # everything up to the first change, then stop
 ```
 
@@ -451,7 +451,10 @@ bash scripts/deploy.sh --dry-run      # everything up to the first change, then 
    with the browser in the pinned Playwright image. It touches no live unit.
    `docs/local-development.md` says what to do when a screenshot goes red.
    Last, and only with `--security-lab` or `EXOCORTEX_SECURITY_LAB=1`, the
-   security lab (issue #181, ADR-133): `pnpm security-lab:up`, `test` and
+   security lab (issue #181, ADR-133): first its static checks without the
+   images (`lab.sh static --pr`: Semgrep and Trivy in pinned containers
+   without a network, about three minutes, 2 GiB at most), then
+   `pnpm security-lab:up`, `test` and
    `down`, a closed copy of the application built from this step's artefacts
    on an internal network with synthetic data, and the PR suite of negative
    tests against it. Its containers are limited to 3 GB together
@@ -740,8 +743,10 @@ runner serves nothing else, so the tests may use every core there, while the
 same script on this host keeps them to half (issue #313). It is a budget
 handed to `scripts/run-tests.mjs`, not a rule; how the budget is spent is
 decided there. `EXOCORTEX_SECURITY_LAB=1` switches on the last soft check of
-`build.sh`, the security lab's PR suite (ADR-133), which the runner can afford
-and this host only on request.
+`build.sh`, the security lab's static checks and PR suite (ADR-133), which the
+runner can afford and this host only on request. The static checks pull
+Semgrep from Docker Hub; a rate limit there (429) is answered with
+`gh run rerun <id> --failed`.
 
 It needs no secrets and touches nothing here. Its databases are throwaway
 containers: the migration gate's, and the integration tests' own Postgres and
@@ -781,6 +786,8 @@ without activity for sixty days; a push re-enables them.
 | integration tests (`pnpm test:integration`)       | only with `--full-tests` | yes              |
 | styleguide gate (screenshots, axe, keyboard)      | only with `--full-tests` | yes              |
 | security lab PR suite (`pnpm security-lab:test`)  | never                    | yes              |
+| security lab static checks without images         | never                    | yes              |
+| image scans (`pnpm security-lab:static`)          | never (by hand)          | no               |
 | a checkout that has never seen this host          | no                       | yes              |
 
 So the CI judges things the deploy does not, and for three weeks in

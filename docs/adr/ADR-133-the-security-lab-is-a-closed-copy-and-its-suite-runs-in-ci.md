@@ -100,3 +100,48 @@ steps inside memory limits (issue #325).
   decision about a Docker socket in a lab that today holds none.
 - The lab uses the build's artefacts, so it tests what was built, not the
   working tree. `build.sh` runs it after the build for that reason.
+
+## Addendum, 2026-12-17: the static checks (stage 2)
+
+9. **Semgrep and Trivy run as containers of the lab's compose file**
+   (profile `static`), pinned by digest, one at a time, never beside the
+   running lab, and without a network. The one exception is `trivy-db`, which
+   downloads the vulnerability database into a cache outside the repository
+   before the scans and is the only container on a network with a route
+   out; the report names the database's date. Rules are never fetched while
+   a scan runs: the project's own rules live in `security-lab/semgrep/rules`,
+   the public ones in `security-lab/semgrep/public` at a pinned commit of
+   `opengrep-rules`, because Semgrep's registry rules may not be
+   redistributed. Both tools and the vendored rules stay outside `apps/` and
+   `packages/` (CLAUDE.md, rule 14).
+
+10. **Every finding is fixed or accepted in writing.** Semgrep: ERROR and
+    WARNING are red unless `semgrep/baseline.json` names rule, file and,
+    where it matters, the line, with a reason. Trivy: HIGH and CRITICAL are
+    red unless `trivy/exceptions.json` names them with a reason and an
+    expiry at most 90 days ahead; vulnerabilities without a fixed version
+    may be accepted per target as a class. Every project rule and custom
+    check has a fixture it must fire on, so a check that stopped matching is
+    red, not quietly green.
+
+11. **No second gate for the same question.** Vulnerabilities in
+    `pnpm-lock.yaml` stay with the dependency advisory gate in `build.sh`,
+    which knows production from development scope; Trivy prints its view of
+    the lockfile beside it and adds what that gate cannot see: the Python
+    requirements of the stealth fetch service, the images, the compose files,
+    the Dockerfiles and the systemd units (the last two kinds through custom
+    checks on a JSON or YAML reading, because Trivy parses neither).
+
+12. **Where they run.** Measured on the deployment host: Semgrep about two
+    and a half minutes with two jobs, Trivy's dependency and configuration
+    scans and the database download a few seconds, the four images about a
+    minute and a half plus saving them (the Playwright image alone is
+    several gigabytes). The PR suite therefore runs everything except the
+    images: `build.sh --security-lab` calls `lab.sh static --pr` before `up`,
+    and the CI pays about three minutes for it, one image pull from Docker
+    Hub (Semgrep) and one from GHCR (Trivy). The images run in the release
+    suite (`pnpm security-lab:static --release`, which is red when an image
+    is missing) and in a plain `pnpm security-lab:static` on a machine that
+    has them: two of them are built by hand on the host and none exists on
+    the runner. A Docker Hub rate limit (429) in CI is answered with a rerun
+    of the failed job, not with a skip.
