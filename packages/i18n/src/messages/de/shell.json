@@ -514,7 +514,7 @@
       },
       "providers": {
         "label": "Eigene KI-Verbindung anlegen",
-        "keywords": "ki anbieter provider schlüssel key api-key eigener schlüssel byok openrouter synthetic cline abo kontingent quota verbindung reihenfolge ausweichen fallback ersatz testen abschalten löschen"
+        "keywords": "ki anbieter provider schlüssel key api-key eigener schlüssel byok openrouter synthetic cline abo kontingent quota verbindung reihenfolge ausweichen fallback ersatz testen abschalten löschen datenschutz erlauben freigeben allowlist wer sieht meine daten verbrauch nutzung kosten"
       },
       "notifications": {
         "label": "Benachrichtigungen einstellen",

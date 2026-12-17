@@ -514,7 +514,7 @@
       },
       "providers": {
         "label": "Adicionar conexão de IA própria",
-        "keywords": "ia provedor provider chave key chave-api chave própria byok openrouter synthetic cline assinatura cota quota conexão ordem contingência fallback substituto testar desativar excluir"
+        "keywords": "ia provedor provedores chave key chave-api chave própria byok openrouter synthetic cline assinatura cota limite conexão ordem alternativa fallback substituto testar desativar excluir privacidade permitir liberar lista de permissões allowlist quem vê meus dados consumo uso custos"
       },
       "notifications": {
         "label": "Configurar notificações",

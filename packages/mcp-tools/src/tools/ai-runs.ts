@@ -211,6 +211,37 @@ function renderUsage(usage: AiUsageResponse): string {
     );
   }
 
+  if (usage.byConnection.length > 0) {
+    // Issue #406, stage 4: who paid. A person's own connections are one line
+    // without a name: they are their owner's alone, an admin's reach included.
+    const scopeWords: Record<string, string> = {
+      SYSTEM: 'Installation',
+      WORKSPACE: 'Arbeitsbereich',
+      USER: 'eigene Verbindungen von Personen (nicht einzeln sichtbar)',
+    };
+    sections.push(
+      ['Nach Verbindung (wer bezahlt hat):']
+        .concat(
+          usage.byConnection.map((row) => {
+            const who =
+              row.scope === null
+                ? 'nicht erfasst (ältere oder Offline-Läufe)'
+                : (scopeWords[row.scope] ?? row.scope);
+            const name =
+              row.label === null
+                ? ''
+                : ` „${row.label}“ (${row.provider ?? 'unbekannter Anbieter'}` +
+                  `${row.workspaceName === null ? '' : `, ${row.workspaceName}`})`;
+            return (
+              `- ${who}${name}: ${String(row.runs)} Läufe, ${renderCost(row.cost)}, ` +
+              `Tokens ${String(row.tokens.input)} hinein, ${String(row.tokens.output)} hinaus`
+            );
+          }),
+        )
+        .join('\n'),
+    );
+  }
+
   if (usage.byErrorCode.length > 0) {
     sections.push(
       ['Fehler:']
@@ -249,8 +280,11 @@ export const aiUsageTool: AnyToolDefinition = defineTool({
     'eingeschlossen: Läufe nach Status, ' +
     'Erfolgsquote, Kosten (gemeldet und geschätzt getrennt), Tokens rein/raus samt ' +
     'Cache-Anteil und dem vom Anbieter gemeldeten Reasoning in der Ausgabe, Dauer als ' +
-    'Median und 95. Perzentil, Aufschlüsselung nach Modell und die Fehlercodes mit ihrer ' +
-    'Häufigkeit. Ohne Angabe die letzten 30 Tage. Braucht Administratorrechte.',
+    'Median und 95. Perzentil, Aufschlüsselung nach Modell und nach der Verbindung, die bezahlt ' +
+    'hat (Installation, Arbeitsbereich; die eigenen Verbindungen von Personen nur als eine ' +
+    'Summe ohne Namen), und die Fehlercodes mit ihrer Häufigkeit. Ohne Angabe die letzten ' +
+    '30 Tage. Braucht Administratorrechte. Die eigene Nutzung je eigener Verbindung liefert ' +
+    'exo_ai_usage_mine.',
   inputSchema: z.object({
     from: z.string().datetime().optional().describe('ISO-Zeitpunkt, Beginn des Zeitraums'),
     to: z.string().datetime().optional().describe('ISO-Zeitpunkt, Ende des Zeitraums (exklusiv)'),

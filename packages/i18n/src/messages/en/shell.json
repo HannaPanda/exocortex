@@ -514,7 +514,7 @@
       },
       "providers": {
         "label": "Add custom AI connection",
-        "keywords": "ai provider providers key api-key own key byok openrouter synthetic cline subscription quota connection order fallback replacement test disable delete"
+        "keywords": "ai provider key api-key own key byok openrouter synthetic cline subscription quota connection order fallback test disable delete privacy allow allowlist who sees my data consumption usage costs"
       },
       "notifications": {
         "label": "Set up notifications",

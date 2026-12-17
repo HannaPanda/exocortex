@@ -344,6 +344,7 @@
       "cost": "Cost"
     },
     "byModel": "By model",
+    "byConnection": "By connection",
     "modelTable": {
       "caption": "Which model how often, what it costs, how reliable and how fast it responds.",
       "model": "Model",
@@ -358,6 +359,21 @@
       "kindFill": "AI columns",
       "kindSuggestion": "Suggestions",
       "kindExtraction": "PDF extraction"
+    },
+    "connectionTable": {
+      "caption": "Who paid: the installation’s connection, a workspace’s connection, or a person’s own connection.",
+      "payer": "Payer",
+      "runs": "Runs",
+      "tokens": "Tokens in/out",
+      "cost": "Cost",
+      "estimated": "estimated",
+      "scope": {
+        "SYSTEM": "Installation",
+        "WORKSPACE": "Workspace",
+        "USER": "Personal connections of users",
+        "unknown": "Not recorded"
+      },
+      "personalHidden": "Aggregated and anonymous: personal connections and their quota can only be seen by their owner."
     },
     "noRunsTitle": "No runs in this period",
     "noRunsDescription": "As soon as the AI is used, you’ll see here which model cost what.",

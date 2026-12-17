@@ -165,11 +165,13 @@
     "finishedError": "Fout {code}",
     "connectionChosen": "Verbinding: {name} ({scope, select, USER {eigen} WORKSPACE {van de werkruimte} other {van de installatie}})",
     "connectionFallback": "Ingeschakeld: {name} ({scope, select, USER {eigen} WORKSPACE {van de werkruimte} other {van de installatie}})",
-    "connectionReason": "{reason, select, explicit {door jou ingesteld} fallback {uit je volgorde} other {volgens de regel voor de chat}}",
+    "connectionReason": "{reason, select, explicit {door jou ingesteld} fallback {uit je volgorde} subscription_fallback {OpenRouter na weigering van abonnement} other {volgens de regel voor de chat}}",
     "connectionFallbacks": "{count, plural, one {# verbinding kan invallen} other {# verbindingen kunnen invallen}}",
     "connectionSkipped": "{count, plural, one {# uit de volgorde niet bruikbaar} other {# uit de volgorde niet bruikbaar}}",
     "connectionRefusedBy": "{provider} heeft geweigerd ({status, select, none {geen antwoord} other {status {status}}})",
-    "connectionModel": "Model {model}"
+    "connectionModel": "Model {model}",
+    "connectionCompanion": "Ondersteunend betaald via: {name} ({scope, select, USER {eigen} WORKSPACE {van de werkruimte} other {van de installatie}})",
+    "connectionCompanionLeftOut": "Ondersteunend: overgeslagen, geen enkele verbinding mocht dit betalen"
   },
   "status": {
     "pending": "Wachtend",
@@ -189,6 +191,39 @@
   "links": {
     "fromWorkItem": "Verloop",
     "fromChat": "Verloop bekijken"
+  },
+  "billing": {
+    "heading": "Betaald door",
+    "provider": "Provider",
+    "providerSwitched": "Model bij {model}, als laatste betaald door {paid}",
+    "connection": "Verbinding",
+    "connectionNamed": "„{label}” ({scope, select, USER {eigen verbinding} WORKSPACE {verbinding van de werkruimte} SYSTEM {verbinding van de installatie} other {{scope}}})",
+    "connectionHidden": "eigen verbinding van een persoon (de naam is alleen voor hen zichtbaar)",
+    "connectionDeleted": "{scope, select, USER {eigen verbinding} WORKSPACE {verbinding van de werkruimte} SYSTEM {verbinding van de installatie} other {{scope}}}, inmiddels verwijderd",
+    "connectionUnknown": "niet vastgelegd",
+    "payerLabel": "Kostendrager",
+    "payer": {
+      "you": "jij, via je eigen verbinding",
+      "person": "de persoon die de vraag stelde, via diens eigen verbinding",
+      "WORKSPACE": "de werkruimte",
+      "SYSTEM": "de installatie",
+      "unknown": "niet vastgelegd (oudere run)"
+    },
+    "reason": "Waarom deze verbinding",
+    "reasons": {
+      "policy": "de regel voor dit doel: eigen verbinding, anders werkruimte, anders installatie",
+      "explicit": "uitdrukkelijk gekozen: jouw volgorde of de verbinding waarvoor de aanvraag is gedaan",
+      "personal_fallback": "ingevallen: een verbinding uit je eigen volgorde nadat de vorige weigerde",
+      "subscription_fallback": "ingevallen: OpenRouter van dezelfde kostendrager nadat het abonnement weigerde",
+      "unknown": "niet vastgelegd"
+    },
+    "fallbackSteps": "{count, plural, one {Er is één keer een andere verbinding ingevallen.} other {Er is # keer een andere verbinding ingevallen.}} De stappen staan in het overzicht.",
+    "companions": "Ondersteunend (gereedschapskeuze, afbeeldingen, controle)",
+    "companionsNamed": "„{label}” ({scope, select, USER {eigen verbinding} WORKSPACE {verbinding van de werkruimte} SYSTEM {verbinding van de installatie} other {{scope}}}, {provider})",
+    "companionsScope": "{scope, select, USER {eigen verbinding} WORKSPACE {verbinding van de werkruimte} SYSTEM {verbinding van de installatie} other {{scope}}}, {provider}",
+    "companionsLeftOut": "overgeslagen",
+    "companionsLeftOutNote": "Geen enkele verbinding mocht dit betalen: het gereedschap is gekozen op basis van trefwoorden, en wat een tweede controleur nodig had, is alleen voorgesteld.",
+    "noSecret": "Hier staan alleen feiten over de verbinding, nooit een sleutel."
   },
   "policy": {
     "heading": "Bevoegdheid",

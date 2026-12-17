@@ -349,6 +349,7 @@
     "neverUsed": "nunca usada",
     "lastUsed": "usada pela última vez em {date}",
     "test": "Testar",
+    "testStored": "Consultar cota",
     "testOk": "A chave foi aceita.",
     "disable": "Desativar",
     "enable": "Ativar",
@@ -392,7 +393,49 @@
       "requests": "Solicitações",
       "limit": "Limite {value} {unit}",
       "used": "usado {value} {unit}",
-      "remaining": "restante {value} {unit}"
+      "remaining": "restante {value} {unit}",
+      "renewsAt": "renova em {date}",
+      "unmeasured": "As informações foram fornecidas pelo provedor. O que eles contabilizam exatamente na Synthetic ainda não foi verificado."
+    },
+    "usage": {
+      "none": "Não houve cobranças nos últimos 30 dias.",
+      "line": "Últimos 30 dias: {runs, plural, one {# execução} many {# execuções} other {# execuções}}, {tokens} tokens, {cost}",
+      "estimated": "sendo {cost} estimado",
+      "othersTitle": "Suas execuções pagas por outra pessoa (últimos 30 dias)",
+      "others": {
+        "WORKSPACE": "pelo espaço de trabalho: {runs, plural, one {# execução} many {# execuções} other {# execuções}}, {cost}",
+        "SYSTEM": "pela instalação: {runs, plural, one {# execução} many {# execuções} other {# execuções}}, {cost}",
+        "unknown": "sem pagador registrado: {runs, plural, one {# execução} many {# execuções} other {# execuções}}, {cost}"
+      },
+      "deleted": "Conexão excluída: {runs, plural, one {# execução} many {# execuções} other {# execuções}}, {cost}",
+      "private": "Apenas você vê esses números, nem a administração tem acesso."
+    },
+    "dataProcessing": {
+      "title": "Processamento de dados segundo o provedor",
+      "country": "Processamento: {country, select, US {EUA} other {{country}}}",
+      "countryUnknown": "Local de processamento: não registrado",
+      "retention": {
+        "deleted_after_request": "Segundo a política de privacidade, as solicitações são excluídas após a consulta",
+        "depends_on_routed_provider": "O armazenamento depende do provedor para o qual o OpenRouter encaminha",
+        "unknown": "Armazenamento: não registrado"
+      },
+      "training": {
+        "no": "sem treinamento com as suas solicitações",
+        "depends_on_routed_provider": "O treinamento depende do provedor para o qual a solicitação é encaminhada",
+        "unknown": "Treinamento: não registrado"
+      },
+      "readOn": "Situação: consultado em {date}",
+      "notRead": "Os termos deste provedor ainda não foram verificados aqui.",
+      "disclaimer": "Um resumo do que o próprio provedor declara, não constitui assessoria jurídica. O eXocortex não pode verificar se os dados são realmente excluídos."
+    },
+    "privacy": {
+      "title": "Quais provedores podem ver as suas tarefas",
+      "intro": "Uma solicitação executada para você vai apenas para os provedores marcados aqui e que também sejam permitidos pelo espaço de trabalho. Se um provedor não for permitido, a solicitação será recusada e não será repassada a outro provedor.",
+      "all": "Sem restrições, todos os provedores podem ver as suas tarefas, assim como antes.",
+      "lastOne": "Pelo menos um provedor precisa continuar permitido. Se não quiser que nenhum provedor veja as suas tarefas, basta não usar a IA.",
+      "reset": "Permitir todos os provedores",
+      "workspaceHint": "Para os conteúdos de um espaço de trabalho, quem gerencia e administra define adicionalmente em suas configurações sob „IA“ quais provedores podem visualizá-los.",
+      "saved": "Salvo."
     }
   }
 }

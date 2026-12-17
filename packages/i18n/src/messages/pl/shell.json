@@ -514,7 +514,7 @@
       },
       "providers": {
         "label": "Dodaj własne połączenie AI",
-        "keywords": "ai sztuczna inteligencja dostawca provider klucz key api-key własny klucz byok openrouter synthetic cline subskrypcja limit kontyngent quota połączenie kolejność zastępczy fallback testuj wyłącz usuń"
+        "keywords": "ai dostawcy dostawca klucz api-key własny klucz byok openrouter synthetic cline subskrypcja abonament limit pula połączenie kolejność przełączanie fallback alternatywa testuj wyłącz usuń prywatność zezwalaj udostępnij biała lista kto widzi moje dane zużycie wykorzystanie koszty"
       },
       "notifications": {
         "label": "Ustaw powiadomienia",

@@ -165,11 +165,13 @@
     "finishedError": "Erro {code}",
     "connectionChosen": "Conexão: {name} ({scope, select, USER {própria} WORKSPACE {do espaço de trabalho} other {da instalação}})",
     "connectionFallback": "Substituto: {name} ({scope, select, USER {própria} WORKSPACE {do espaço de trabalho} other {da instalação}})",
-    "connectionReason": "{reason, select, explicit {definido por você} fallback {da sua ordem de prioridade} other {conforme a regra para o chat}}",
+    "connectionReason": "{reason, select, explicit {definida por você} fallback {da sua ordem de preferência} subscription_fallback {OpenRouter após recusa da assinatura} other {pela regra do chat}}",
     "connectionFallbacks": "{count, plural, one {# conexão de reserva disponível} many {# conexões de reserva disponíveis} other {# conexões de reserva disponíveis}}",
     "connectionSkipped": "{count, plural, one {# da ordem de prioridade indisponível} many {# da ordem de prioridade indisponíveis} other {# da ordem de prioridade indisponíveis}}",
     "connectionRefusedBy": "{provider} recusou ({status, select, none {sem resposta} other {status {status}}})",
-    "connectionModel": "Modelo {model}"
+    "connectionModel": "Modelo {model}",
+    "connectionCompanion": "Tarefas secundárias pagas via: {name} ({scope, select, USER {própria} WORKSPACE {do espaço de trabalho} other {da instalação}})",
+    "connectionCompanionLeftOut": "Tarefas secundárias: omitidas, nenhuma conexão tinha permissão para pagar"
   },
   "status": {
     "pending": "Aguardando",
@@ -189,6 +191,39 @@
   "links": {
     "fromWorkItem": "Execução",
     "fromChat": "Ver execução"
+  },
+  "billing": {
+    "heading": "Pago por",
+    "provider": "Provedor",
+    "providerSwitched": "Modelo em {model}, último pagamento feito por {paid}",
+    "connection": "Conexão",
+    "connectionNamed": "“{label}” ({scope, select, USER {conexão própria} WORKSPACE {conexão do espaço de trabalho} SYSTEM {conexão da instalação} other {{scope}}})",
+    "connectionHidden": "conexão própria de uma pessoa (o nome é visível apenas para ela)",
+    "connectionDeleted": "{scope, select, USER {conexão própria} WORKSPACE {conexão do espaço de trabalho} SYSTEM {conexão da instalação} other {{scope}}}, excluída desde então",
+    "connectionUnknown": "não registrado",
+    "payerLabel": "Responsável pelo custo",
+    "payer": {
+      "you": "você, pela sua própria conexão",
+      "person": "a pessoa que perguntou, pela própria conexão",
+      "WORKSPACE": "o espaço de trabalho",
+      "SYSTEM": "a instalação",
+      "unknown": "não registrado (execução mais antiga)"
+    },
+    "reason": "Por que esta conexão",
+    "reasons": {
+      "policy": "a regra para esta finalidade: conexão própria, senão espaço de trabalho, senão instalação",
+      "explicit": "escolha expressa: sua ordem de preferência ou a conexão solicitada para a requisição",
+      "personal_fallback": "reserva acionada: uma conexão da sua própria ordem de preferência após a anterior recusar",
+      "subscription_fallback": "reserva acionada: OpenRouter do mesmo responsável pelo custo após a assinatura recusar",
+      "unknown": "não registrado"
+    },
+    "fallbackSteps": "{count, plural, one {Uma conexão alternativa foi acionada uma vez.} many {# conexões alternativas foram acionadas.} other {# vezes uma conexão alternativa foi acionada.}} As etapas estão no histórico.",
+    "companions": "Tarefas secundárias (escolha de ferramentas, imagens, verificação)",
+    "companionsNamed": "“{label}” ({scope, select, USER {conexão própria} WORKSPACE {conexão do espaço de trabalho} SYSTEM {conexão da instalação} other {{scope}}}, {provider})",
+    "companionsScope": "{scope, select, USER {conexão própria} WORKSPACE {conexão do espaço de trabalho} SYSTEM {conexão da instalação} other {{scope}}}, {provider}",
+    "companionsLeftOut": "omitidas",
+    "companionsLeftOutNote": "Nenhuma conexão tinha permissão para pagar: as ferramentas foram escolhidas por palavras-chave, e o que exigiria um segundo revisor foi apenas sugerido.",
+    "noSecret": "Aqui constam apenas informações sobre a conexão, nunca uma chave de API."
   },
   "policy": {
     "heading": "Permissão",

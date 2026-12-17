@@ -3,6 +3,8 @@ import { z } from 'zod';
 import {
   type AiConnection,
   aiConnectionListResponseSchema,
+  type AiPrivacyResponse,
+  aiPrivacyResponseSchema,
   aiConnectionResponseSchema,
   aiConnectionRouteResponseSchema,
   type AiConnectionTestResponse,
@@ -11,13 +13,18 @@ import {
   createAiConnectionRequestSchema,
   deleteAiConnectionResponseSchema,
   idSchema,
+  type MyAiUsageResponse,
+  myAiUsageResponseSchema,
   personalRoutePurposeSchema,
   setAiConnectionRouteRequestSchema,
+  setAiPrivacyRequestSchema,
   testAiConnectionRequestSchema,
   updateAiConnectionFieldsSchema,
 } from '@exocortex/contracts';
 
 import { type AnyToolDefinition, defineTool } from '../tool.js';
+
+import { formatMicroUsd } from './ai-runs.js';
 
 /**
  * One's own AI provider connections (issue #406, stage 2, ADR-129).
@@ -252,6 +259,172 @@ export const aiConnectionRouteSetTool: AnyToolDefinition = defineTool({
   },
 });
 
+function costLine(cost: { measuredMicroUsd: number; estimatedMicroUsd: number }): string {
+  const total = cost.measuredMicroUsd + cost.estimatedMicroUsd;
+  return cost.estimatedMicroUsd > 0
+    ? `${formatMicroUsd(total)} (davon ${formatMicroUsd(cost.estimatedMicroUsd)} geschätzt)`
+    : formatMicroUsd(total);
+}
+
+const OTHER_PAYER_WORDS: Record<string, string> = {
+  WORKSPACE: 'vom Arbeitsbereich bezahlt',
+  SYSTEM: 'von der Installation bezahlt',
+};
+
+function describeMyUsage(usage: MyAiUsageResponse): string {
+  const lines = [`Eigene KI-Nutzung von ${usage.from} bis ${usage.to}`];
+  if (usage.byConnection.length === 0) {
+    lines.push('Keine eigene Verbindung hat in diesem Zeitraum etwas bezahlt.');
+  } else {
+    lines.push('Nach eigener Verbindung:');
+    for (const row of usage.byConnection) {
+      const name = row.label === null ? `gelöschte Verbindung ${row.connectionId}` : row.label;
+      lines.push(
+        `- ${name} (${PROVIDER_NAMES[row.provider ?? ''] ?? row.provider ?? 'unbekannt'}): ` +
+          `${String(row.runs)} Läufe, ${costLine(row.cost)}, Tokens ${String(row.tokens.input)} ` +
+          `hinein, ${String(row.tokens.output)} hinaus`,
+      );
+    }
+  }
+  for (const row of usage.others) {
+    const who =
+      row.scope === null
+        ? 'ohne erfassten Kostenträger'
+        : (OTHER_PAYER_WORDS[row.scope] ?? row.scope);
+    lines.push(`- Eigene Läufe ${who}: ${String(row.runs)}, ${costLine(row.cost)}`);
+  }
+  return lines.join('\n');
+}
+
+/**
+ * One's own usage by the connection that paid (issue #406, stage 4). Only the
+ * caller's runs and only their own connections are named; what a workspace or
+ * the deployment paid for their runs is a sum without a name.
+ */
+export const aiUsageMineTool: AnyToolDefinition = defineTool({
+  name: 'exo_ai_usage_mine',
+  description:
+    'Wertet die eigene KI-Nutzung über einen Zeitraum aus, je eigener KI-Verbindung: Läufe, ' +
+    'Tokens und Kosten (gemeldet und geschätzt getrennt), dazu, was Arbeitsbereich oder ' +
+    'Installation für die eigenen Läufe bezahlt haben. Ohne Angabe die letzten 30 Tage. Nennt ' +
+    'nie die Verbindungen anderer Personen. Das Kontingent beim Anbieter selbst nennt ' +
+    'exo_ai_connection_test.',
+  inputSchema: z.object({
+    from: z.string().datetime().optional().describe('ISO-Zeitpunkt, Beginn des Zeitraums'),
+    to: z.string().datetime().optional().describe('ISO-Zeitpunkt, Ende des Zeitraums (exklusiv)'),
+  }),
+  surfaces: ['mcp', 'ai'],
+  domain: 'chats',
+  mutating: false,
+  async execute(client, input) {
+    const usage = await client.request({
+      method: 'GET',
+      path: '/api/me/ai-usage',
+      query: { from: input.from, to: input.to },
+      responseSchema: myAiUsageResponseSchema,
+    });
+    return { text: describeMyUsage(usage), data: usage };
+  },
+});
+
+const RETENTION_WORDS: Record<string, string> = {
+  deleted_after_request: 'laut Anbieter nach der Anfrage gelöscht',
+  depends_on_routed_provider: 'hängt vom Anbieter ab, an den weitergeleitet wird',
+};
+const TRAINING_WORDS: Record<string, string> = {
+  no: 'laut Anbieter kein Training',
+  depends_on_routed_provider: 'hängt vom Anbieter ab, an den weitergeleitet wird',
+};
+
+function describePrivacy(privacy: AiPrivacyResponse): string {
+  const list = (providers: readonly string[] | null) =>
+    providers === null
+      ? 'alle Anbieter'
+      : providers.map((provider) => PROVIDER_NAMES[provider] ?? provider).join(', ');
+  const lines = [`Deine Aufträge dürfen sehen: ${list(privacy.allowedProviders)}.`];
+  if (privacy.workspace !== null) {
+    lines.push(
+      `Inhalte des Arbeitsbereichs dürfen sehen: ${list(privacy.workspace.allowedProviders)}.`,
+    );
+  }
+  lines.push('Datenverarbeitung laut Anbieter (keine Rechtsberatung):');
+  for (const entry of privacy.providers) {
+    const info = entry.dataProcessing;
+    const parts = [
+      info.processingCountry === null
+        ? 'Land nicht erfasst'
+        : `Verarbeitung in ${info.processingCountry}`,
+      info.promptRetention === null
+        ? 'Speicherung nicht erfasst'
+        : (RETENTION_WORDS[info.promptRetention] ?? info.promptRetention),
+      info.training === null
+        ? 'Training nicht erfasst'
+        : (TRAINING_WORDS[info.training] ?? info.training),
+      info.readOn === null ? 'noch nicht nachgelesen' : `gelesen am ${info.readOn}`,
+    ];
+    lines.push(`- ${PROVIDER_NAMES[entry.provider] ?? entry.provider}: ${parts.join(', ')}`);
+  }
+  return lines.join('\n');
+}
+
+/**
+ * Which providers may see one's work and a workspace's content (issue #406,
+ * stage 4). Reading is on both surfaces: a run that was refused for a
+ * provider can say why.
+ */
+export const aiPrivacyTool: AnyToolDefinition = defineTool({
+  name: 'exo_ai_privacy',
+  description:
+    'Sagt, welche KI-Anbieter (OpenRouter, Synthetic, Cline) die eigenen Aufträge sehen dürfen ' +
+    'und, mit workspaceId, welche die Inhalte dieses Arbeitsbereichs sehen dürfen. Beide Listen ' +
+    'gelten zusammen; eine Anfrage an einen nicht erlaubten Anbieter wird abgelehnt und nie an ' +
+    'einen anderen weitergegeben. Dazu je Anbieter, was er laut eigenen Angaben mit den Daten ' +
+    'macht (Land, Speicherung, Training, Stand).',
+  inputSchema: z.object({
+    workspaceId: idSchema.optional().describe('Arbeitsbereich, dessen Liste dazu gelesen wird'),
+  }),
+  surfaces: ['mcp', 'ai'],
+  domain: 'chats',
+  mutating: false,
+  async execute(client, input) {
+    const privacy = await client.request({
+      method: 'GET',
+      path: '/api/me/ai-privacy',
+      query: { workspaceId: input.workspaceId },
+      responseSchema: aiPrivacyResponseSchema,
+    });
+    return { text: describePrivacy(privacy), data: privacy };
+  },
+});
+
+/**
+ * Sets which providers may see one's own work. MCP only: a run of the
+ * built-in AI must not widen or narrow it (`SURFACE_EXEMPT`), and the API
+ * refuses it from a run's service token as well. A workspace's list is a
+ * workspace setting its owner or admin sets in the browser.
+ */
+export const aiPrivacySetTool: AnyToolDefinition = defineTool({
+  name: 'exo_ai_privacy_set',
+  description:
+    'Legt fest, welche KI-Anbieter die eigenen Aufträge sehen dürfen: eine Liste aus ' +
+    'openrouter, synthetic und cline, oder null für alle (wie ohne Einstellung). Gilt für jede ' +
+    'Anfrage, die für dich läuft, zusammen mit der Liste des Arbeitsbereichs.',
+  inputSchema: setAiPrivacyRequestSchema,
+  surfaces: ['mcp'],
+  domain: 'chats',
+  mutating: true,
+  target: () => 'ai-privacy:own',
+  async execute(client, input) {
+    const privacy = await client.request({
+      method: 'PATCH',
+      path: '/api/me/ai-privacy',
+      body: input,
+      responseSchema: aiPrivacyResponseSchema,
+    });
+    return { text: describePrivacy(privacy), data: privacy };
+  },
+});
+
 export const AI_CONNECTION_TOOLS: readonly AnyToolDefinition[] = [
   aiConnectionsTool,
   aiConnectionTestTool,
@@ -259,4 +432,7 @@ export const AI_CONNECTION_TOOLS: readonly AnyToolDefinition[] = [
   aiConnectionUpdateTool,
   aiConnectionDeleteTool,
   aiConnectionRouteSetTool,
+  aiUsageMineTool,
+  aiPrivacyTool,
+  aiPrivacySetTool,
 ];

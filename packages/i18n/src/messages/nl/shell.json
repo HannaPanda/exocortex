@@ -514,7 +514,7 @@
       },
       "providers": {
         "label": "Eigen AI-verbinding toevoegen",
-        "keywords": "ai aanbieder provider sleutel key api-key eigen sleutel byok openrouter synthetic cline abonnement contingent quota verbinding volgorde uitwijken fallback vervanging testen uitschakelen verwijderen"
+        "keywords": "ai aanbieder provider sleutel key api-key eigen sleutel byok openrouter synthetic cline abonnement contingent quota verbinding volgorde uitwijken fallback vervanging testen uitschakelen verwijderen privacy toestaan delen allowlist wie ziet mijn gegevens verbruik gebruik kosten"
       },
       "notifications": {
         "label": "Meldingen instellen",

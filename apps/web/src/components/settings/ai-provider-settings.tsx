@@ -7,6 +7,8 @@ import * as React from 'react';
 import {
   type AiConnection,
   type AiConnectionTestResponse,
+  type MyAiUsageConnectionRow,
+  type ProviderDataProcessing,
   USER_CONNECTION_PROVIDERS,
   type UserConnectionProvider,
 } from '@exocortex/contracts';
@@ -30,26 +32,26 @@ import {
 import { useDestructiveConfirmDialog } from '@/components/editor/destructive-confirm';
 import {
   useAiConnections,
+  useAiPrivacy,
   useCreateAiConnection,
   useDeleteAiConnection,
+  useMyAiUsage,
   useSetAiConnectionRoute,
   useTestAiConnectionKey,
   useTestStoredAiConnection,
   useUpdateAiConnection,
 } from '@/lib/api/ai-connection-queries';
-import { ApiError } from '@/lib/api/client';
-import { messageForCode } from '@/lib/api/error-messages';
 import { useFormatter } from '@/lib/formatter';
 
-const PROVIDER_NAMES: Readonly<Record<string, string>> = {
-  openrouter: 'OpenRouter',
-  synthetic: 'Synthetic',
-  cline: 'Cline',
-};
-
-function providerName(provider: string): string {
-  return PROVIDER_NAMES[provider] ?? provider;
-}
+import {
+  dataProcessingOf,
+  DataProcessingInfo,
+  errorText,
+  PrivacySection,
+  providerName,
+  UsageElsewhere,
+  UsageLine,
+} from './ai-provider-usage';
 
 function isUserConnectionProvider(value: unknown): value is UserConnectionProvider {
   return (
@@ -59,11 +61,6 @@ function isUserConnectionProvider(value: unknown): value is UserConnectionProvid
 
 /** The shortest key the API takes; the buttons wait until one could be valid. */
 const MIN_SECRET_LENGTH = 8;
-
-function errorText(error: unknown): string | null {
-  if (error === null || error === undefined) return null;
-  return messageForCode(error instanceof ApiError ? error.code : undefined);
-}
 
 /**
  * One's own AI provider connections (issue #406, stage 2, ADR-129): the
@@ -78,6 +75,10 @@ function errorText(error: unknown): string | null {
 export function AiProviderSettings() {
   const t = useTranslations('account.aiProviders');
   const query = useAiConnections();
+  // Issue #406, stage 4: what each connection spent and what its provider
+  // says about the data. Both are the person's alone; neither blocks the list.
+  const privacy = useAiPrivacy();
+  const usage = useMyAiUsage();
 
   if (query.isPending || query.data === undefined) {
     return <LoadingState label={t('loading')} variant="skeleton" rows={2} />;
@@ -106,9 +107,18 @@ export function AiProviderSettings() {
         ) : (
           <ul className="flex flex-col gap-3">
             {connections.map((connection) => (
-              <ConnectionRow key={connection.id} connection={connection} />
+              <ConnectionRow
+                key={connection.id}
+                connection={connection}
+                usage={usage.data?.byConnection.find((row) => row.connectionId === connection.id)}
+                usageLoaded={usage.data !== undefined}
+                dataProcessing={dataProcessingOf(privacy.data, connection.provider)}
+              />
             ))}
           </ul>
+        )}
+        {usage.data === undefined ? null : (
+          <UsageElsewhere usage={usage.data} connections={connections} />
         )}
       </section>
       {connections.length === 0 ? null : (
@@ -118,6 +128,8 @@ export function AiProviderSettings() {
         </>
       )}
       <Separator />
+      {privacy.data === undefined ? null : <PrivacySection privacy={privacy.data} />}
+      <Separator />
       <AddConnectionForm disabled={!available} />
     </div>
   );
@@ -125,6 +137,7 @@ export function AiProviderSettings() {
 
 function TestResult({ result }: { result: AiConnectionTestResponse }) {
   const t = useTranslations('account.aiProviders');
+  const format = useFormatter();
   if (!result.ok) {
     return (
       <p className="text-xs text-destructive" data-testid="ai-connection-test-result">
@@ -141,15 +154,40 @@ function TestResult({ result }: { result: AiConnectionTestResponse }) {
           quota.limit === null ? null : t('quota.limit', { value: quota.limit, unit }),
           quota.used === null ? null : t('quota.used', { value: quota.used, unit }),
           quota.remaining === null ? null : t('quota.remaining', { value: quota.remaining, unit }),
+          quota.renewsAt === null
+            ? null
+            : t('quota.renewsAt', {
+                date: format.dateTime(new Date(quota.renewsAt), {
+                  day: 'numeric',
+                  month: 'numeric',
+                  year: 'numeric',
+                }),
+              }),
         ].filter((part) => part !== null);
   return (
-    <p className="text-xs text-success" data-testid="ai-connection-test-result">
-      {parts.length === 0 ? t('testOk') : `${t('testOk')} ${parts.join(' · ')}`}
-    </p>
+    <div className="flex flex-col gap-0.5" data-testid="ai-connection-test-result">
+      <p className="text-xs text-success">
+        {parts.length === 0 ? t('testOk') : `${t('testOk')} ${parts.join(' · ')}`}
+      </p>
+      {/* Synthetic's counts are shown as it names them; what they count is unmeasured, issue #405. */}
+      {quota?.unit === 'requests' ? (
+        <p className="text-xs text-muted-foreground">{t('quota.unmeasured')}</p>
+      ) : null}
+    </div>
   );
 }
 
-function ConnectionRow({ connection }: { connection: AiConnection }) {
+function ConnectionRow({
+  connection,
+  usage,
+  usageLoaded,
+  dataProcessing,
+}: {
+  connection: AiConnection;
+  usage: MyAiUsageConnectionRow | undefined;
+  usageLoaded: boolean;
+  dataProcessing: ProviderDataProcessing | null;
+}) {
   const t = useTranslations('account.aiProviders');
   const format = useFormatter();
   const confirmDialog = useDestructiveConfirmDialog();
@@ -202,7 +240,7 @@ function ConnectionRow({ connection }: { connection: AiConnection }) {
             onClick={() => test.mutate(connection.id)}
             data-testid="ai-connection-test"
           >
-            {t('test')}
+            {t('testStored')}
           </Button>
           {connection.status === 'REVOKED' ? null : (
             <Button
@@ -245,7 +283,9 @@ function ConnectionRow({ connection }: { connection: AiConnection }) {
         </div>
       </div>
 
+      <UsageLine usage={usage} loaded={usageLoaded} />
       {test.data === undefined ? null : <TestResult result={test.data} />}
+      <DataProcessingInfo info={dataProcessing} />
 
       {editing ? (
         <form

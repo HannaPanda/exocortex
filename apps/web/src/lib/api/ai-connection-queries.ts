@@ -7,9 +7,12 @@ import {
   type AiConnectionResponse,
   type AiConnectionRouteResponse,
   type AiConnectionTestResponse,
+  type AiPrivacyResponse,
   type CreateAiConnectionRequest,
   type DeleteAiConnectionResponse,
+  type MyAiUsageResponse,
   type PersonalRoutePurpose,
+  type SetAiPrivacyRequest,
   type TestAiConnectionRequest,
   type UpdateAiConnectionRequest,
 } from '@exocortex/contracts';
@@ -111,5 +114,41 @@ export function useSetAiConnectionRoute() {
         { method: 'PATCH', body: { connectionIds: input.connectionIds } },
       ),
     onSuccess: invalidate,
+  });
+}
+
+/**
+ * Which providers may see one's own work, with what each says about the data
+ * (issue #406, stage 4). One's own list only; a workspace's list is a
+ * workspace setting.
+ */
+export const aiPrivacyKeys = {
+  mine: ['me', 'ai-privacy'] as const,
+  usage: ['me', 'ai-usage'] as const,
+};
+
+export function useAiPrivacy(): UseQueryResult<AiPrivacyResponse> {
+  return useQuery({
+    queryKey: aiPrivacyKeys.mine,
+    queryFn: () => apiRequest<AiPrivacyResponse>('/api/me/ai-privacy'),
+  });
+}
+
+export function useSetAiPrivacy() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (request: SetAiPrivacyRequest) =>
+      apiRequest<AiPrivacyResponse>('/api/me/ai-privacy', { method: 'PATCH', body: request }),
+    onSuccess: (data) => {
+      client.setQueryData(aiPrivacyKeys.mine, data);
+    },
+  });
+}
+
+/** One's own usage of the last 30 days by the connection that paid. */
+export function useMyAiUsage(): UseQueryResult<MyAiUsageResponse> {
+  return useQuery({
+    queryKey: aiPrivacyKeys.usage,
+    queryFn: () => apiRequest<MyAiUsageResponse>('/api/me/ai-usage'),
   });
 }

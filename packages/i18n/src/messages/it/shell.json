@@ -514,7 +514,7 @@
       },
       "providers": {
         "label": "Crea la tua connessione IA",
-        "keywords": "ia provider fornitore chiave key chiave api api-key chiave personale byok openrouter synthetic cline abbonamento quota connessione ordine fallback sostituto testare disattivare eliminare"
+        "keywords": "ia fornitore provider chiave key chiave api api-key chiave personale byok openrouter synthetic cline abbonamento quota connessione ordine ripiego fallback sostituto testare disattivare eliminare privacy consentire condividere allowlist chi vede i miei dati consumo utilizzo costi"
       },
       "notifications": {
         "label": "Imposta le notifiche",

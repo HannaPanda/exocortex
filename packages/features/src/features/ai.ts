@@ -74,7 +74,21 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
       'exo_ai_connection_update',
       'exo_ai_connection_delete',
       'exo_ai_connection_route_set',
+      'exo_ai_usage_mine',
     ],
+  }),
+  defineFeature({
+    id: 'ki-anbieter-freigeben',
+    area: 'ki',
+    since: '2026-12-17',
+    references: ['#406', 'ADR-129'],
+    ui: { path: '/arbeitsbereich?einstellungen=providers' },
+    settings: [
+      'ai.providerOpenrouterAllowed',
+      'ai.providerSyntheticAllowed',
+      'ai.providerClineAllowed',
+    ],
+    tools: ['exo_ai_privacy', 'exo_ai_privacy_set'],
   }),
   defineFeature({
     id: 'chat-ohne-seite',

@@ -349,6 +349,7 @@
     "neverUsed": "never used",
     "lastUsed": "last used on {date}",
     "test": "Test",
+    "testStored": "Check quota",
     "testOk": "The key is accepted.",
     "disable": "Disable",
     "enable": "Enable",
@@ -392,7 +393,49 @@
       "requests": "requests",
       "limit": "Limit {value} {unit}",
       "used": "used {value} {unit}",
-      "remaining": "remaining {value} {unit}"
+      "remaining": "remaining {value} {unit}",
+      "renewsAt": "renews on {date}",
+      "unmeasured": "This information comes directly from the provider. What they count for Synthetic has not been verified yet."
+    },
+    "usage": {
+      "none": "In the last 30 days, it has paid nothing.",
+      "line": "Last 30 days: {runs, plural, one {# run} other {# runs}}, {tokens} tokens, {cost}",
+      "estimated": "of which {cost} estimated",
+      "othersTitle": "Your runs paid for by someone else (last 30 days)",
+      "others": {
+        "WORKSPACE": "from the workspace: {runs, plural, one {# run} other {# runs}}, {cost}",
+        "SYSTEM": "from the installation: {runs, plural, one {# run} other {# runs}}, {cost}",
+        "unknown": "without recorded cost bearer: {runs, plural, one {# run} other {# runs}}, {cost}"
+      },
+      "deleted": "Deleted connection: {runs, plural, one {# run} other {# runs}}, {cost}",
+      "private": "Only you see these numbers, not even the administration."
+    },
+    "dataProcessing": {
+      "title": "Data processing according to provider",
+      "country": "Processing: {country, select, US {USA} other {{country}}}",
+      "countryUnknown": "Processing location: not recorded",
+      "retention": {
+        "deleted_after_request": "According to the privacy policy, requests are deleted after the request",
+        "depends_on_routed_provider": "Retention depends on the provider that OpenRouter forwards to",
+        "unknown": "Retention: not recorded"
+      },
+      "training": {
+        "no": "no training with your requests",
+        "depends_on_routed_provider": "Training depends on the provider that is forwarded to",
+        "unknown": "Training: not recorded"
+      },
+      "readOn": "As of: read on {date}",
+      "notRead": "This provider’s terms have not been reviewed here yet.",
+      "disclaimer": "A summary of what the provider states, not legal advice. eXocortex cannot verify whether they actually delete data."
+    },
+    "privacy": {
+      "title": "Which providers are allowed to see your prompts",
+      "intro": "A request run for you only goes to providers checked here, and to providers allowed by the workspace. If one is not allowed, the request is rejected and not forwarded to another provider.",
+      "all": "Without restrictions, all providers are allowed to see your prompts, as before.",
+      "lastOne": "At least one provider remains allowed. If no provider should see your prompts, simply do not use the AI.",
+      "reset": "Allow all providers",
+      "workspaceHint": "For the content of a workspace, its owners and admins additionally specify under “AI” in its settings which providers are allowed to see it.",
+      "saved": "Saved."
     }
   }
 }

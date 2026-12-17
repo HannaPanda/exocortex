@@ -344,6 +344,7 @@
       "cost": "Kosten"
     },
     "byModel": "Nach Modell",
+    "byConnection": "Nach Verbindung",
     "modelTable": {
       "caption": "Welches Modell wie oft, was es kostet, wie zuverlässig und wie schnell es antwortet.",
       "model": "Modell",
@@ -358,6 +359,21 @@
       "kindFill": "KI-Spalten",
       "kindSuggestion": "Vorschläge",
       "kindExtraction": "PDF-Auslesen"
+    },
+    "connectionTable": {
+      "caption": "Wer bezahlt hat: die Verbindung der Installation, die eines Arbeitsbereichs oder die eigene einer Person.",
+      "payer": "Kostenträger",
+      "runs": "Läufe",
+      "tokens": "Tokens rein/raus",
+      "cost": "Kosten",
+      "estimated": "geschätzt",
+      "scope": {
+        "SYSTEM": "Installation",
+        "WORKSPACE": "Arbeitsbereich",
+        "USER": "Eigene Verbindungen von Personen",
+        "unknown": "Nicht erfasst"
+      },
+      "personalHidden": "Zusammengefasst und ohne Namen: eigene Verbindungen und ihr Kontingent sieht nur, wem sie gehören."
     },
     "noRunsTitle": "Keine Läufe in diesem Zeitraum",
     "noRunsDescription": "Sobald die KI benutzt wird, steht hier, welches Modell was gekostet hat.",

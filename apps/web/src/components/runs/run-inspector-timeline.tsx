@@ -172,6 +172,18 @@ function routingLine(entry: Entry<'tool_routing'>, t: Translate): EntryLine {
  */
 function connectionLine(entry: Entry<'connection'>, t: Translate): EntryLine {
   const name = entry.label ?? entry.provider;
+  if (entry.step === 'companion') {
+    // What the run's companions ran on (issue #406, stage 4), or that nobody
+    // could pay for them and they were left out.
+    return {
+      label:
+        entry.leftOut === true
+          ? t('connectionCompanionLeftOut')
+          : t('connectionCompanion', { name, scope: entry.scope }),
+      facts: [],
+      tone: 'muted',
+    };
+  }
   if (entry.step === 'fallback') {
     return {
       label: t('connectionFallback', { name, scope: entry.scope }),

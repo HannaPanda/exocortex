@@ -83,6 +83,12 @@ export const COMPACT_WITHHELD: Readonly<Record<string, string>> = {
     'Orders the person’s own provider keys (issue #406): which of their accounts pays when ' +
     'another refuses. Who pays is a credential question (criterion 3), decided at the browser ' +
     'or by a directly listed tool.',
+  exo_ai_usage_mine:
+    'What the person’s own provider keys spent (issue #406, stage 4): which accounts they pay ' +
+    'with and how much. A person’s connections and their quota are theirs alone, criterion 3.',
+  exo_ai_privacy:
+    'Which providers may see the person’s work and a workspace’s content (issue #406, stage 4): ' +
+    'a privacy decision beside the credentials, read at the browser or by a directly listed tool.',
   exo_push_device_remove:
     'A push subscription the server has forgotten never comes back (ADR-048): the device has ' +
     'to subscribe again by hand, so removing one is irreversible in effect.',

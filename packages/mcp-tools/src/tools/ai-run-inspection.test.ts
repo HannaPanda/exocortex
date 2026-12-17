@@ -34,6 +34,17 @@ const inspection: AiRunInspection = {
     toolIterations: 1,
     agentProfile: null,
   },
+  billing: {
+    provider: 'openrouter',
+    scope: 'USER',
+    paidByReader: true,
+    connectionId: 'conn-own',
+    label: 'Mein OpenRouter',
+    connectionProvider: 'openrouter',
+    routingReason: 'explicit',
+    fallbackSteps: 0,
+    companion: null,
+  },
   policy: {
     writeMode: 'propose',
     autonomousPages: [{ id: 'page_granted1', title: 'DeepSeek' }],
@@ -128,6 +139,10 @@ describe('aiRunInspectTool (issue #145)', () => {
       '+3.0 s exo_web_fetch succeeded, 5000 Zeichen, Fremdinhalt (web) (0.8 s)',
     );
     expect(result.text).toContain('Korrelations-ID: corr-1');
+    // Who paid (issue #406, stage 4): facts, the reader's own connection by name.
+    expect(result.text).toContain(
+      'Bezahlt von: du, über deine eigene Verbindung, Verbindung „Mein OpenRouter“ (conn-own)',
+    );
   });
 
   it('says where the input went over all turns, and nothing for a run that did not record it (issue #393)', () => {

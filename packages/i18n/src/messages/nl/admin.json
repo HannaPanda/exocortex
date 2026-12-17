@@ -344,6 +344,7 @@
       "cost": "Kosten"
     },
     "byModel": "Per model",
+    "byConnection": "Per verbinding",
     "modelTable": {
       "caption": "Welk model hoe vaak, wat het kost, hoe betrouwbaar en hoe snel het antwoordt.",
       "model": "Model",
@@ -358,6 +359,21 @@
       "kindFill": "AI-kolommen",
       "kindSuggestion": "Suggesties",
       "kindExtraction": "Pdf-extractie"
+    },
+    "connectionTable": {
+      "caption": "Wie er betaald heeft: de verbinding van de installatie, die van een werkruimte of de eigen verbinding van een persoon.",
+      "payer": "Betaler",
+      "runs": "Runs",
+      "tokens": "Tokens in/uit",
+      "cost": "Kosten",
+      "estimated": "geschat",
+      "scope": {
+        "SYSTEM": "Installatie",
+        "WORKSPACE": "Werkruimte",
+        "USER": "Eigen verbindingen van personen",
+        "unknown": "Niet geregistreerd"
+      },
+      "personalHidden": "Samengevat en anoniem: eigen verbindingen en het bijbehorende quotum zijn alleen zichtbaar voor de eigenaar."
     },
     "noRunsTitle": "Geen runs in deze periode",
     "noRunsDescription": "Zodra de AI wordt gebruikt, zie je hier welk model wat heeft gekost.",

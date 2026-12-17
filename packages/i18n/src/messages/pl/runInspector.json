@@ -165,11 +165,13 @@
     "finishedError": "Błąd {code}",
     "connectionChosen": "Połączenie: {name} ({scope, select, USER {własne} WORKSPACE {obszaru roboczego} other {instalacji}})",
     "connectionFallback": "Połączenie zastępcze: {name} ({scope, select, USER {własne} WORKSPACE {obszaru roboczego} other {instalacji}})",
-    "connectionReason": "{reason, select, explicit {określone przez ciebie} fallback {z twojej kolejności} other {zgodnie z regułą dla czatu}}",
+    "connectionReason": "{reason, select, explicit {określone przez ciebie} fallback {z twojej kolejności} subscription_fallback {OpenRouter po odrzuceniu subskrypcji} other {zgodnie z regułą dla czatu}}",
     "connectionFallbacks": "{count, plural, one {# połączenie może zastąpić} few {# połączenia mogą zastąpić} many {# połączeń może zastąpić} other {# połączenia może zastąpić}}",
     "connectionSkipped": "{count, plural, one {# z kolejności nie do użytku} few {# z kolejności nie do użytku} many {# z kolejności nie do użytku} other {# z kolejności nie do użytku}}",
     "connectionRefusedBy": "{provider} odrzucił ({status, select, none {brak odpowiedzi} other {status {status}}})",
-    "connectionModel": "Model {model}"
+    "connectionModel": "Model {model}",
+    "connectionCompanion": "Płatność poboczna przez: {name} ({scope, select, USER {własne} WORKSPACE {obszaru roboczego} other {instalacji}})",
+    "connectionCompanionLeftOut": "Poboczne: pominięto, żadne połączenie nie mogło za to zapłacić"
   },
   "status": {
     "pending": "Oczekuje",
@@ -189,6 +191,39 @@
   "links": {
     "fromWorkItem": "Przebieg",
     "fromChat": "Zobacz przebieg"
+  },
+  "billing": {
+    "heading": "Opłacone przez",
+    "provider": "Dostawca",
+    "providerSwitched": "Model w {model}, ostatnio płatność zrealizował(a) {paid}",
+    "connection": "Połączenie",
+    "connectionNamed": "„{label}” ({scope, select, USER {własne połączenie} WORKSPACE {połączenie obszaru roboczego} SYSTEM {połączenie instalacji} other {{scope}}})",
+    "connectionHidden": "własne połączenie danej osoby (nazwa jest widoczna tylko dla niej)",
+    "connectionDeleted": "{scope, select, USER {własne połączenie} WORKSPACE {połączenie obszaru roboczego} SYSTEM {połączenie instalacji} other {{scope}}}, w międzyczasie usunięte",
+    "connectionUnknown": "nie zarejestrowano",
+    "payerLabel": "Płatnik",
+    "payer": {
+      "you": "ty, przez twoje własne połączenie",
+      "person": "osoba, która zadała pytanie, przez jej własne połączenie",
+      "WORKSPACE": "obszar roboczy",
+      "SYSTEM": "instalacja",
+      "unknown": "nie zarejestrowano (starszy przebieg)"
+    },
+    "reason": "Dlaczego to połączenie",
+    "reasons": {
+      "policy": "reguła dla tego celu: własne połączenie, w przeciwnym razie obszar roboczy, w przeciwnym razie instalacja",
+      "explicit": "wyraźnie wybrane: twoja kolejność lub połączenie, dla którego złożono zapytanie",
+      "personal_fallback": "zastępcze: połączenie z twojej własnej kolejności po odrzuceniu przez poprzednie",
+      "subscription_fallback": "zastępcze: OpenRouter tego samego płatnika po odrzuceniu przez subskrypcję",
+      "unknown": "nie zarejestrowano"
+    },
+    "fallbackSteps": "{count, plural, one {Inne połączenie wkroczyło raz jako zastępcze.} few {Inne połączenie wkroczyło # razy jako zastępcze.} many {Inne połączenie wkroczyło # razy jako zastępcze.} other {Inne połączenie wkroczyło # razy jako zastępcze.}} Kroki są widoczne w przebiegu.",
+    "companions": "Poboczne (wybór narzędzi, obrazy, weryfikacja)",
+    "companionsNamed": "„{label}” ({scope, select, USER {własne połączenie} WORKSPACE {połączenie obszaru roboczego} SYSTEM {połączenie instalacji} other {{scope}}}, {provider})",
+    "companionsScope": "{scope, select, USER {własne połączenie} WORKSPACE {połączenie obszaru roboczego} SYSTEM {połączenie instalacji} other {{scope}}}, {provider}",
+    "companionsLeftOut": "pominięto",
+    "companionsLeftOutNote": "Żadne połączenie nie mogło za to zapłacić: narzędzia wybrano na podstawie słów kluczowych, a to, co wymagało drugiego weryfikatora, zostało tylko zaproponowane.",
+    "noSecret": "Tutaj znajdują się tylko informacje o połączeniu, nigdy żaden klucz."
   },
   "policy": {
     "heading": "Uprawnienia",

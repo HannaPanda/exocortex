@@ -341,6 +341,59 @@ function ModelTable({ usage }: { usage: AiUsageResponse }) {
   );
 }
 
+/**
+ * Who paid (issue #406, stage 4): the deployment's and the workspaces'
+ * connections by name, a person's own connections as one line without a
+ * name, because they and their quota are their owner's alone.
+ */
+function ConnectionTable({ usage }: { usage: AiUsageResponse }) {
+  const t = useTranslations('admin.usage.connectionTable');
+  const format = useFormatter();
+  return (
+    <Table narrow="list" data-testid="usage-by-connection">
+      <TableCaption>{t('caption')}</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>{t('payer')}</TableHead>
+          <TableHead className="text-right">{t('runs')}</TableHead>
+          <TableHead className="text-right">{t('tokens')}</TableHead>
+          <TableHead className="text-right">{t('cost')}</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {usage.byConnection.map((row) => (
+          <TableRow key={`${row.scope ?? 'none'}:${row.connectionId ?? 'all'}`}>
+            <TableCell cell="title">
+              <div className="font-medium">
+                {row.scope === null ? t('scope.unknown') : t(`scope.${row.scope}`)}
+              </div>
+              <div className="text-xs text-muted-foreground">
+                {row.scope === 'USER'
+                  ? t('personalHidden')
+                  : [row.label, row.provider, row.workspaceName]
+                      .filter((part) => part !== null)
+                      .join(' · ')}
+              </div>
+            </TableCell>
+            <TableCell label={t('runs')} className="text-right tabular-nums">
+              {format.number(row.runs)}
+            </TableCell>
+            <TableCell label={t('tokens')} className="text-right tabular-nums">
+              {format.number(row.tokens.input)} / {format.number(row.tokens.output)}
+            </TableCell>
+            <TableCell label={t('cost')} className="text-right tabular-nums">
+              {formatMicroUsd(format, row.cost.measuredMicroUsd + row.cost.estimatedMicroUsd)}
+              {row.cost.estimatedMicroUsd > 0 ? (
+                <span className="ml-1 text-xs text-muted-foreground">{t('estimated')}</span>
+              ) : null}
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+
 function ErrorTable({ usage }: { usage: AiUsageResponse }) {
   const t = useTranslations('admin.usage.errorTable');
   const format = useFormatter();
@@ -488,6 +541,13 @@ export function UsageReport() {
           <ModelTable usage={usage} />
         )}
       </section>
+
+      {usage.byConnection.length === 0 ? null : (
+        <section className="space-y-2">
+          <SectionRule>{t('byConnection')}</SectionRule>
+          <ConnectionTable usage={usage} />
+        </section>
+      )}
 
       <section className="space-y-2">
         <SectionRule>{t('errors')}</SectionRule>

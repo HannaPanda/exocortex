@@ -349,6 +349,7 @@
     "neverUsed": "noch nie benutzt",
     "lastUsed": "zuletzt benutzt am {date}",
     "test": "Testen",
+    "testStored": "Kontingent abfragen",
     "testOk": "Der Schlüssel wird angenommen.",
     "disable": "Abschalten",
     "enable": "Einschalten",
@@ -392,7 +393,49 @@
       "requests": "Anfragen",
       "limit": "Grenze {value} {unit}",
       "used": "verbraucht {value} {unit}",
-      "remaining": "übrig {value} {unit}"
+      "remaining": "übrig {value} {unit}",
+      "renewsAt": "erneuert sich am {date}",
+      "unmeasured": "Die Angaben stammen so vom Anbieter. Was sie bei Synthetic genau zählen, ist noch nicht nachgemessen."
+    },
+    "usage": {
+      "none": "In den letzten 30 Tagen hat sie nichts bezahlt.",
+      "line": "Letzte 30 Tage: {runs, plural, one {# Lauf} other {# Läufe}}, {tokens} Tokens, {cost}",
+      "estimated": "davon {cost} geschätzt",
+      "othersTitle": "Deine Läufe, die jemand anderes bezahlt hat (letzte 30 Tage)",
+      "others": {
+        "WORKSPACE": "vom Arbeitsbereich: {runs, plural, one {# Lauf} other {# Läufe}}, {cost}",
+        "SYSTEM": "von der Installation: {runs, plural, one {# Lauf} other {# Läufe}}, {cost}",
+        "unknown": "ohne erfassten Kostenträger: {runs, plural, one {# Lauf} other {# Läufe}}, {cost}"
+      },
+      "deleted": "Gelöschte Verbindung: {runs, plural, one {# Lauf} other {# Läufe}}, {cost}",
+      "private": "Diese Zahlen siehst nur du, auch die Verwaltung nicht."
+    },
+    "dataProcessing": {
+      "title": "Datenverarbeitung laut Anbieter",
+      "country": "Verarbeitung: {country, select, US {USA} other {{country}}}",
+      "countryUnknown": "Ort der Verarbeitung: nicht erfasst",
+      "retention": {
+        "deleted_after_request": "Anfragen werden laut Datenschutzerklärung nach der Anfrage gelöscht",
+        "depends_on_routed_provider": "Speicherung hängt vom Anbieter ab, an den OpenRouter weiterleitet",
+        "unknown": "Speicherung: nicht erfasst"
+      },
+      "training": {
+        "no": "kein Training mit deinen Anfragen",
+        "depends_on_routed_provider": "Training hängt vom Anbieter ab, an den weitergeleitet wird",
+        "unknown": "Training: nicht erfasst"
+      },
+      "readOn": "Stand: gelesen am {date}",
+      "notRead": "Die Bedingungen dieses Anbieters sind hier noch nicht nachgelesen.",
+      "disclaimer": "Eine Zusammenfassung dessen, was der Anbieter selbst schreibt, keine Rechtsberatung. Ob er Daten wirklich löscht, kann eXocortex nicht prüfen."
+    },
+    "privacy": {
+      "title": "Welche Anbieter deine Aufträge sehen dürfen",
+      "intro": "Eine Anfrage, die für dich läuft, geht nur an Anbieter, die hier angehakt sind, und an Anbieter, die der Arbeitsbereich erlaubt. Ist einer nicht erlaubt, wird die Anfrage abgelehnt und nicht an einen anderen Anbieter weitergegeben.",
+      "all": "Ohne Einschränkung dürfen alle Anbieter deine Aufträge sehen, so wie bisher.",
+      "lastOne": "Mindestens ein Anbieter bleibt erlaubt. Wenn gar keiner deine Aufträge sehen soll, nutze die KI einfach nicht.",
+      "reset": "Alle Anbieter erlauben",
+      "workspaceHint": "Für die Inhalte eines Arbeitsbereichs legen dessen Eigentümer und Admins zusätzlich in seinen Einstellungen unter „KI“ fest, welche Anbieter sie sehen dürfen.",
+      "saved": "Gespeichert."
     }
   }
 }

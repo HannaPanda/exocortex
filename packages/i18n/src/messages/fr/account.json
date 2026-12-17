@@ -349,6 +349,7 @@
     "neverUsed": "jamais utilisée",
     "lastUsed": "utilisée pour la dernière fois le {date}",
     "test": "Tester",
+    "testStored": "Vérifier le quota",
     "testOk": "La clé est acceptée.",
     "disable": "Désactiver",
     "enable": "Activer",
@@ -392,7 +393,49 @@
       "requests": "requêtes",
       "limit": "Limite {value} {unit}",
       "used": "utilisé {value} {unit}",
-      "remaining": "restant {value} {unit}"
+      "remaining": "restant {value} {unit}",
+      "renewsAt": "se renouvelle le {date}",
+      "unmeasured": "Ces informations proviennent directement du fournisseur. La façon dont ils comptabilisent exactement Synthetic n’a pas encore été vérifiée."
+    },
+    "usage": {
+      "none": "Elle n’a rien payé au cours des 30 derniers jours.",
+      "line": "30 derniers jours : {runs, plural, one {# exécution} many {# exécutions} other {# exécutions}}, {tokens} tokens, {cost}",
+      "estimated": "dont {cost} estimé",
+      "othersTitle": "Tes exécutions payées par quelqu’un d’autre (30 derniers jours)",
+      "others": {
+        "WORKSPACE": "par l’espace de travail : {runs, plural, one {# exécution} many {# exécutions} other {# exécutions}}, {cost}",
+        "SYSTEM": "par l’installation : {runs, plural, one {# exécution} many {# exécutions} other {# exécutions}}, {cost}",
+        "unknown": "sans payeur enregistré : {runs, plural, one {# exécution} many {# exécutions} other {# exécutions}}, {cost}"
+      },
+      "deleted": "Connexion supprimée : {runs, plural, one {# exécution} many {# exécutions} other {# exécutions}}, {cost}",
+      "private": "Toi seul vois ces chiffres, même l’administration n’y a pas accès."
+    },
+    "dataProcessing": {
+      "title": "Traitement des données selon le fournisseur",
+      "country": "Traitement : {country, select, US {États-Unis} other {{country}}}",
+      "countryUnknown": "Lieu de traitement : non renseigné",
+      "retention": {
+        "deleted_after_request": "D’après la politique de confidentialité, les requêtes sont supprimées après traitement",
+        "depends_on_routed_provider": "La conservation dépend du fournisseur vers lequel OpenRouter achemine",
+        "unknown": "Conservation : non renseignée"
+      },
+      "training": {
+        "no": "aucun entraînement avec tes requêtes",
+        "depends_on_routed_provider": "L’entraînement dépend du fournisseur vers lequel la requête est acheminée",
+        "unknown": "Entraînement : non renseigné"
+      },
+      "readOn": "Dernière consultation : le {date}",
+      "notRead": "Les conditions de ce fournisseur n’ont pas encore été examinées ici.",
+      "disclaimer": "Un résumé de ce que le fournisseur écrit lui-même, sans valeur de conseil juridique. eXocortex ne peut pas vérifier s’il supprime réellement les données."
+    },
+    "privacy": {
+      "title": "Quels fournisseurs ont le droit de voir tes requêtes",
+      "intro": "Une requête exécutée pour toi est uniquement envoyée aux fournisseurs cochés ici et autorisés par l’espace de travail. Si un fournisseur n’est pas autorisé, la requête est refusée et n’est pas transmise à un autre fournisseur.",
+      "all": "Sans restriction, tous les fournisseurs ont le droit de voir tes requêtes, comme jusqu’à présent.",
+      "lastOne": "Au moins un fournisseur doit rester autorisé. Si tu ne souhaites qu’aucun fournisseur ne voie tes requêtes, n’utilise tout simplement pas l’IA.",
+      "reset": "Autoriser tous les fournisseurs",
+      "workspaceHint": "Pour les contenus d’un espace de travail, ses propriétaires et administrateurs définissent en plus dans ses paramètres sous « IA » quels fournisseurs ont le droit de les voir.",
+      "saved": "Enregistré."
     }
   }
 }

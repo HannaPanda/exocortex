@@ -165,11 +165,13 @@
     "finishedError": "Error {code}",
     "connectionChosen": "Conexión: {name} ({scope, select, USER {propia} WORKSPACE {del espacio de trabajo} other {de la instalación}})",
     "connectionFallback": "De respaldo: {name} ({scope, select, USER {propia} WORKSPACE {del espacio de trabajo} other {de la instalación}})",
-    "connectionReason": "{reason, select, explicit {definida por ti} fallback {de tu orden de preferencia} other {según la regla para el chat}}",
+    "connectionReason": "{reason, select, explicit {fijada por ti} fallback {de tu orden de preferencia} subscription_fallback {OpenRouter tras rechazarse la suscripción} other {según la regla del chat}}",
     "connectionFallbacks": "{count, plural, one {# conexión puede actuar de respaldo} many {# conexiones pueden actuar de respaldo} other {# conexiones pueden actuar de respaldo}}",
     "connectionSkipped": "{count, plural, one {# del orden de preferencia no utilizable} many {# del orden de preferencia no utilizables} other {# del orden de preferencia no utilizables}}",
     "connectionRefusedBy": "{provider} ha rechazado ({status, select, none {sin respuesta} other {estado {status}}})",
-    "connectionModel": "Modelo {model}"
+    "connectionModel": "Modelo {model}",
+    "connectionCompanion": "Pagado aparte mediante: {name} ({scope, select, USER {propia} WORKSPACE {del espacio de trabajo} other {de la instalación}})",
+    "connectionCompanionLeftOut": "Aparte: omitido, ninguna conexión tenía permiso para pagarlo"
   },
   "status": {
     "pending": "En espera",
@@ -189,6 +191,39 @@
   "links": {
     "fromWorkItem": "Secuencia",
     "fromChat": "Ver secuencia"
+  },
+  "billing": {
+    "heading": "Pagado por",
+    "provider": "Proveedor",
+    "providerSwitched": "Modelo en {model}; el último pago lo hizo {paid}",
+    "connection": "Conexión",
+    "connectionNamed": "«{label}» ({scope, select, USER {conexión propia} WORKSPACE {conexión del espacio de trabajo} SYSTEM {conexión de la instalación} other {{scope}}})",
+    "connectionHidden": "conexión propia de una persona (el nombre solo es visible para ella)",
+    "connectionDeleted": "{scope, select, USER {conexión propia} WORKSPACE {conexión del espacio de trabajo} SYSTEM {conexión de la instalación} other {{scope}}}, ya eliminada",
+    "connectionUnknown": "no registrado",
+    "payerLabel": "Quién asume los costes",
+    "payer": {
+      "you": "tú, mediante tu propia conexión",
+      "person": "la persona que preguntó, mediante su propia conexión",
+      "WORKSPACE": "el espacio de trabajo",
+      "SYSTEM": "la instalación",
+      "unknown": "no registrado (ejecución anterior)"
+    },
+    "reason": "Por qué esta conexión",
+    "reasons": {
+      "policy": "la regla para este fin: conexión propia; si no, del espacio de trabajo; si no, de la instalación",
+      "explicit": "elegida expresamente: tu orden de preferencia o la conexión con la que se hizo la solicitud",
+      "personal_fallback": "alternativa usada: una conexión de tu propio orden de preferencia después de que la anterior fuera rechazada",
+      "subscription_fallback": "alternativa usada: OpenRouter de la misma parte pagadora después de que la suscripción fuera rechazada",
+      "unknown": "no registrado"
+    },
+    "fallbackSteps": "{count, plural, one {Se usó otra conexión de alternativa una vez.} many {Se usó otra conexión de alternativa # veces.} other {Se usó otra conexión de alternativa # veces.}} Los pasos figuran en el historial.",
+    "companions": "Aparte (selección de herramientas, imágenes, comprobación)",
+    "companionsNamed": "«{label}» ({scope, select, USER {conexión propia} WORKSPACE {conexión del espacio de trabajo} SYSTEM {conexión de la instalación} other {{scope}}}, {provider})",
+    "companionsScope": "{scope, select, USER {conexión propia} WORKSPACE {conexión del espacio de trabajo} SYSTEM {conexión de la instalación} other {{scope}}}, {provider}",
+    "companionsLeftOut": "omitido",
+    "companionsLeftOutNote": "Ninguna conexión tenía permiso para pagarlo: las herramientas se eligieron mediante palabras clave, y lo que requería una segunda comprobación solo se sugirió.",
+    "noSecret": "Aquí solo figuran datos sobre la conexión, nunca claves."
   },
   "policy": {
     "heading": "Permisos",

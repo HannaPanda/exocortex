@@ -16,6 +16,54 @@
       "source": "aa9ea118c38e5541",
       "output": "700066bd3888088e"
     },
+    "account.aiProviders.dataProcessing.country": {
+      "source": "a0ef4b0f80e9919a",
+      "output": "266e050cf8c5ebd7"
+    },
+    "account.aiProviders.dataProcessing.countryUnknown": {
+      "source": "56ec437c50a981ed",
+      "output": "515bf6019311d389"
+    },
+    "account.aiProviders.dataProcessing.disclaimer": {
+      "source": "b88eb31263a11cf8",
+      "output": "51d6c36a73d165ac"
+    },
+    "account.aiProviders.dataProcessing.notRead": {
+      "source": "524caa62eec13222",
+      "output": "454704919d96aa95"
+    },
+    "account.aiProviders.dataProcessing.readOn": {
+      "source": "0792fe2470b9141c",
+      "output": "70060c2350415833"
+    },
+    "account.aiProviders.dataProcessing.retention.deleted_after_request": {
+      "source": "64fda80e8cef72e1",
+      "output": "d55818f1cbd32cff"
+    },
+    "account.aiProviders.dataProcessing.retention.depends_on_routed_provider": {
+      "source": "dc0bbed0bcac5bf4",
+      "output": "a06017f7e236173a"
+    },
+    "account.aiProviders.dataProcessing.retention.unknown": {
+      "source": "1f6b3cf5af002c4f",
+      "output": "b3f49d0b63fca93c"
+    },
+    "account.aiProviders.dataProcessing.title": {
+      "source": "50bcc3d4a7c5176f",
+      "output": "142dd6bc8805b435"
+    },
+    "account.aiProviders.dataProcessing.training.depends_on_routed_provider": {
+      "source": "145ce19cc780aa41",
+      "output": "95412085bd3b6831"
+    },
+    "account.aiProviders.dataProcessing.training.no": {
+      "source": "cca2b749c50ba8c1",
+      "output": "7d56239231fe8311"
+    },
+    "account.aiProviders.dataProcessing.training.unknown": {
+      "source": "b848173d1cc83fd9",
+      "output": "66b94eaf737d1b1d"
+    },
     "account.aiProviders.delete": {
       "source": "6c2d352161df5809",
       "output": "e2d0a54968ead24e"
@@ -108,6 +156,34 @@
       "source": "394366cd95e2d034",
       "output": "45ad7c0560d4e7d7"
     },
+    "account.aiProviders.privacy.all": {
+      "source": "5f61266ef6e9d859",
+      "output": "6873a8f93970a30d"
+    },
+    "account.aiProviders.privacy.intro": {
+      "source": "2d5fa03ff1bbd547",
+      "output": "c1732fe39aa891f3"
+    },
+    "account.aiProviders.privacy.lastOne": {
+      "source": "8aec90918aad2675",
+      "output": "35c6be5654200f5c"
+    },
+    "account.aiProviders.privacy.reset": {
+      "source": "d91bd735c0b693f8",
+      "output": "ef1a274741e35977"
+    },
+    "account.aiProviders.privacy.saved": {
+      "source": "7f0867944b565c14",
+      "output": "fca046ccd586c67f"
+    },
+    "account.aiProviders.privacy.title": {
+      "source": "e03a17f67022e5c4",
+      "output": "bc1f028c3e1c321d"
+    },
+    "account.aiProviders.privacy.workspaceHint": {
+      "source": "e2b0f203fb8baf9d",
+      "output": "45dec1055b598cd3"
+    },
     "account.aiProviders.problems.invalid_key": {
       "source": "069693dac160b6dd",
       "output": "efac4bd6d2f9fbb4"
@@ -152,9 +228,17 @@
       "source": "79ea3e4128a24584",
       "output": "aa48356c98e3e16b"
     },
+    "account.aiProviders.quota.renewsAt": {
+      "source": "48069ba0a440d857",
+      "output": "ecde9866f2ed7dfa"
+    },
     "account.aiProviders.quota.requests": {
       "source": "5dfb5bcd667e7830",
       "output": "ec72420df5dfbdce"
+    },
+    "account.aiProviders.quota.unmeasured": {
+      "source": "3b93b5bc4eeaa55d",
+      "output": "4a3697f9fc921aac"
     },
     "account.aiProviders.quota.usd": {
       "source": "a26cdf3a6e709124",
@@ -200,6 +284,10 @@
       "source": "4993ca0f6de05b74",
       "output": "0d22cc61c6d217dd"
     },
+    "account.aiProviders.testStored": {
+      "source": "ad2c2fe1ea424a2e",
+      "output": "40fde10bb0c5df4e"
+    },
     "account.aiProviders.title": {
       "source": "7f6a5079ad596334",
       "output": "ea11b7bc5fdca978"
@@ -207,6 +295,42 @@
     "account.aiProviders.unavailable": {
       "source": "4545bc26c5fd8482",
       "output": "4b02329b77ab56a6"
+    },
+    "account.aiProviders.usage.deleted": {
+      "source": "32da77d5d07184df",
+      "output": "16cedb2d629c84e2"
+    },
+    "account.aiProviders.usage.estimated": {
+      "source": "49626eb3a178bc04",
+      "output": "4f96eebabc175b6f"
+    },
+    "account.aiProviders.usage.line": {
+      "source": "b35e98801ad2e96d",
+      "output": "7fd02141a36b68df"
+    },
+    "account.aiProviders.usage.none": {
+      "source": "8c601170e5d05cc3",
+      "output": "0e5a2b11ba0b4e6b"
+    },
+    "account.aiProviders.usage.others.SYSTEM": {
+      "source": "77105174608e4619",
+      "output": "cde2b4abadc47eaa"
+    },
+    "account.aiProviders.usage.others.WORKSPACE": {
+      "source": "af8be513dc6d11cd",
+      "output": "d66d4e968b0882fd"
+    },
+    "account.aiProviders.usage.others.unknown": {
+      "source": "fb42dfd8c6ea0e9c",
+      "output": "0b1d3b580685aa71"
+    },
+    "account.aiProviders.usage.othersTitle": {
+      "source": "cea87461ccb54063",
+      "output": "30c5e34b1a642563"
+    },
+    "account.aiProviders.usage.private": {
+      "source": "86c52bddf71a2d14",
+      "output": "0fef52cdce4e19f3"
     },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
@@ -2352,6 +2476,10 @@
       "source": "04c208bc2887e045",
       "output": "727031144c5a15b9"
     },
+    "admin.usage.byConnection": {
+      "source": "e0e664b034eb0ef3",
+      "output": "b42a82f481dc0d96"
+    },
     "admin.usage.byModel": {
       "source": "c6d6b3a95ea13e9f",
       "output": "2fbd410f0979fdc3"
@@ -2395,6 +2523,50 @@
     "admin.usage.chart.title": {
       "source": "e2904963e3437c84",
       "output": "6c2df098d7ff754a"
+    },
+    "admin.usage.connectionTable.caption": {
+      "source": "182e2194abfc253a",
+      "output": "f1f15afc2131b58a"
+    },
+    "admin.usage.connectionTable.cost": {
+      "source": "a8ddeee9f3d73108",
+      "output": "204a5eb2cd28bcfd"
+    },
+    "admin.usage.connectionTable.estimated": {
+      "source": "8494f0b6db020805",
+      "output": "d342ed822e55a972"
+    },
+    "admin.usage.connectionTable.payer": {
+      "source": "5ad17f79f261c569",
+      "output": "fda659acd0bc6a6a"
+    },
+    "admin.usage.connectionTable.personalHidden": {
+      "source": "4d0e120366664afa",
+      "output": "8d66a988bb469b9e"
+    },
+    "admin.usage.connectionTable.runs": {
+      "source": "3960fc83a23a77cb",
+      "output": "848f54e89660cea4"
+    },
+    "admin.usage.connectionTable.scope.SYSTEM": {
+      "source": "c3fc54aa5390dc2c",
+      "output": "c3fc54aa5390dc2c"
+    },
+    "admin.usage.connectionTable.scope.USER": {
+      "source": "d146416e9b102f32",
+      "output": "3ef7e7c2f1557cfe"
+    },
+    "admin.usage.connectionTable.scope.WORKSPACE": {
+      "source": "6a85b5763fef3b14",
+      "output": "87bb59ba2f92f2a5"
+    },
+    "admin.usage.connectionTable.scope.unknown": {
+      "source": "62666ffedd6ac3ed",
+      "output": "b37c7879f6c359f6"
+    },
+    "admin.usage.connectionTable.tokens": {
+      "source": "548b01939299eb30",
+      "output": "948b2464b56a39c2"
     },
     "admin.usage.cost": {
       "source": "a8ddeee9f3d73108",
@@ -8520,6 +8692,14 @@
       "source": "5e51b85a37309f13",
       "output": "2b10eb796d2b6dd5"
     },
+    "diagnostics.connectionRefused.hint.provider_not_allowed_person": {
+      "source": "84f9ae1aef9e4581",
+      "output": "775bedd04e58ff73"
+    },
+    "diagnostics.connectionRefused.hint.provider_not_allowed_workspace": {
+      "source": "ebd87b4d9d576df9",
+      "output": "4599c46f09c3ca9e"
+    },
     "diagnostics.connectionRefused.hint.purpose_not_allowed": {
       "source": "c33e495898ed1e04",
       "output": "246deb99e55b59c7"
@@ -8543,6 +8723,14 @@
     "diagnostics.connectionRefused.principal_required": {
       "source": "5ba19f1d6a5aafe1",
       "output": "fc299a3a5151c0f4"
+    },
+    "diagnostics.connectionRefused.provider_not_allowed_person": {
+      "source": "b3f930a390ffb96b",
+      "output": "4bd95442d4bc6941"
+    },
+    "diagnostics.connectionRefused.provider_not_allowed_workspace": {
+      "source": "ddc8e28c36028928",
+      "output": "211dfaeb50866ab7"
     },
     "diagnostics.connectionRefused.purpose_not_allowed": {
       "source": "de96090e27164c5b",
@@ -13508,6 +13696,10 @@
       "source": "0fc3d29894225ab5",
       "output": "85f6b2875f45d89f"
     },
+    "errors.codes.ai_privacy_from_run": {
+      "source": "9f67d3f4a5ef7e68",
+      "output": "7579151a0052e65f"
+    },
     "errors.codes.ai_provider_unavailable": {
       "source": "aaee73766be57a10",
       "output": "90f4118c07b4858b"
@@ -17064,6 +17256,10 @@
       "source": "75d0543ce0923116",
       "output": "a79384868ff6cbee"
     },
+    "features.eigene-ki-verbindungen.details.p5": {
+      "source": "6780065efea05ab1",
+      "output": "30c4d711be1fecde"
+    },
     "features.eigene-ki-verbindungen.summary": {
       "source": "bc56f9a9645a9464",
       "output": "4da1256282eebe71"
@@ -17859,6 +18055,34 @@
     "features.kalenderansicht.where": {
       "source": "c641774004399bbb",
       "output": "53b50856eaf84b72"
+    },
+    "features.ki-anbieter-freigeben.details.p1": {
+      "source": "caa28a9179f3a7f7",
+      "output": "42f937017fdf4053"
+    },
+    "features.ki-anbieter-freigeben.details.p2": {
+      "source": "1882a94e0c4ec675",
+      "output": "000cd3f8a69b1d39"
+    },
+    "features.ki-anbieter-freigeben.details.p3": {
+      "source": "913a614039f31317",
+      "output": "17de85d9eafcd6ac"
+    },
+    "features.ki-anbieter-freigeben.details.p4": {
+      "source": "87e343716e19af8d",
+      "output": "122d7087468b466a"
+    },
+    "features.ki-anbieter-freigeben.summary": {
+      "source": "576d3463cb3571b1",
+      "output": "b0e26bcf136487e9"
+    },
+    "features.ki-anbieter-freigeben.title": {
+      "source": "71d90c423d48a59f",
+      "output": "06ef922ce0946bfb"
+    },
+    "features.ki-anbieter-freigeben.where": {
+      "source": "2013919854b1dc4b",
+      "output": "0f82489f3a390c53"
     },
     "features.ki-antwort-in-seite.details.p1": {
       "source": "dd91706ab5e7c8d7",
@@ -22584,6 +22808,114 @@
       "source": "0e7cc86372ab63a4",
       "output": "be5fce512fbcf401"
     },
+    "runInspector.billing.companions": {
+      "source": "c88218a7394600d1",
+      "output": "a70120586f654d76"
+    },
+    "runInspector.billing.companionsLeftOut": {
+      "source": "14565cdc235352a3",
+      "output": "f34912a1d0fcc21b"
+    },
+    "runInspector.billing.companionsLeftOutNote": {
+      "source": "99e08f22056b577c",
+      "output": "c10df00307bf1782"
+    },
+    "runInspector.billing.companionsNamed": {
+      "source": "cf2cf8ad7ebde46b",
+      "output": "fdd6abd441879528"
+    },
+    "runInspector.billing.companionsScope": {
+      "source": "9c39befc36a50d89",
+      "output": "7f7ba3b9eb4f9fca"
+    },
+    "runInspector.billing.connection": {
+      "source": "036781f17340ce47",
+      "output": "639a40e82b9a96f0"
+    },
+    "runInspector.billing.connectionDeleted": {
+      "source": "42c5603b7d3df413",
+      "output": "a7ee9b5c4d38c6d8"
+    },
+    "runInspector.billing.connectionHidden": {
+      "source": "cf8a6e714381252e",
+      "output": "bd20440e3da42b7e"
+    },
+    "runInspector.billing.connectionNamed": {
+      "source": "fa63b4fe17321721",
+      "output": "be72b501641c1a11"
+    },
+    "runInspector.billing.connectionUnknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "ea80f83bbd64e8ff"
+    },
+    "runInspector.billing.fallbackSteps": {
+      "source": "ac229d135095dfc3",
+      "output": "584993726a1909a2"
+    },
+    "runInspector.billing.heading": {
+      "source": "27000d9d2f3b083a",
+      "output": "a891cbbe1e482086"
+    },
+    "runInspector.billing.noSecret": {
+      "source": "368396ecbbdf0bb3",
+      "output": "b1400fa8f2484307"
+    },
+    "runInspector.billing.payer.SYSTEM": {
+      "source": "a1fa676261657c69",
+      "output": "1e50bbd0e30a7a02"
+    },
+    "runInspector.billing.payer.WORKSPACE": {
+      "source": "dc4786c61222801d",
+      "output": "e93d11f7d7090989"
+    },
+    "runInspector.billing.payer.person": {
+      "source": "ecf923ad52396ec1",
+      "output": "fc8cc5dfc812fb0d"
+    },
+    "runInspector.billing.payer.unknown": {
+      "source": "d19432e968ccfcee",
+      "output": "4ee9a8c25e768475"
+    },
+    "runInspector.billing.payer.you": {
+      "source": "ae44b0cf11661bb0",
+      "output": "f3a5a1902a1169e3"
+    },
+    "runInspector.billing.payerLabel": {
+      "source": "5ad17f79f261c569",
+      "output": "fda659acd0bc6a6a"
+    },
+    "runInspector.billing.provider": {
+      "source": "9080a78b3e99c70f",
+      "output": "472590ae974d4c1f"
+    },
+    "runInspector.billing.providerSwitched": {
+      "source": "ea83dda2d922bfd4",
+      "output": "94345b29b6f3e937"
+    },
+    "runInspector.billing.reason": {
+      "source": "809ca00ad4fc39fa",
+      "output": "7c5c24a3aa29db91"
+    },
+    "runInspector.billing.reasons.explicit": {
+      "source": "d65698359d75b772",
+      "output": "d47a96a10863a2bb"
+    },
+    "runInspector.billing.reasons.personal_fallback": {
+      "source": "d319339b8c8e04f3",
+      "output": "81f219b10a2806bd"
+    },
+    "runInspector.billing.reasons.policy": {
+      "source": "2501e06acf72e1d3",
+      "output": "96b2335af75fc62e"
+    },
+    "runInspector.billing.reasons.subscription_fallback": {
+      "source": "e44496ef7923884b",
+      "output": "783b78214e507c10"
+    },
+    "runInspector.billing.reasons.unknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "ea80f83bbd64e8ff"
+    },
     "runInspector.context.heading": {
       "source": "a742a9b73719bcd5",
       "output": "0c33fac0d1061bae"
@@ -23088,6 +23420,14 @@
       "source": "d3def84ac6b2b248",
       "output": "7c04e4d5ce97cd24"
     },
+    "runInspector.timeline.connectionCompanion": {
+      "source": "7f98ac63685e6cd6",
+      "output": "bffe883bf37b5f8c"
+    },
+    "runInspector.timeline.connectionCompanionLeftOut": {
+      "source": "502cd488a61f94d4",
+      "output": "d1be012d0a52c488"
+    },
     "runInspector.timeline.connectionFallback": {
       "source": "8752f46450569b09",
       "output": "554a184fea13e78c"
@@ -23101,8 +23441,8 @@
       "output": "f2326849f6a3aba1"
     },
     "runInspector.timeline.connectionReason": {
-      "source": "a9afbef9069aed09",
-      "output": "100a0c205e6160d0"
+      "source": "977a5d46bce34f3d",
+      "output": "25156cddd283a1f6"
     },
     "runInspector.timeline.connectionRefusedBy": {
       "source": "cd9c35fd1604d9e9",
@@ -25388,6 +25728,22 @@
       "source": "d1fed0ac4445c652",
       "output": "b9031a8591122118"
     },
+    "settings.keys.ai.providerClineAllowed.help": {
+      "source": "3bd290a399e494cc",
+      "output": "8d81443eaeedb1f3"
+    },
+    "settings.keys.ai.providerClineAllowed.label": {
+      "source": "d6f0dd6e08e17afa",
+      "output": "4a5af818dc3fec15"
+    },
+    "settings.keys.ai.providerOpenrouterAllowed.help": {
+      "source": "0be8766366cf61cf",
+      "output": "c860ca249aaf29e1"
+    },
+    "settings.keys.ai.providerOpenrouterAllowed.label": {
+      "source": "9648a0d6d26c1c5a",
+      "output": "a90a32d71fd572a6"
+    },
     "settings.keys.ai.providerRouting.help": {
       "source": "ede164c32074a97a",
       "output": "28bd7e35ec9f31c2"
@@ -25395,6 +25751,14 @@
     "settings.keys.ai.providerRouting.label": {
       "source": "c6d5227eeb35a6b9",
       "output": "a7fc4cb707e0748a"
+    },
+    "settings.keys.ai.providerSyntheticAllowed.help": {
+      "source": "748f181c83bb4ceb",
+      "output": "c0fc4206e49ba9d5"
+    },
+    "settings.keys.ai.providerSyntheticAllowed.label": {
+      "source": "d1007afdfff7d768",
+      "output": "e529758b53ddf553"
     },
     "settings.keys.ai.runPayloadRetentionDays.help": {
       "source": "bdd45d5a308d9cdf",
@@ -29385,8 +29749,8 @@
       "output": "2fe0277423d7e834"
     },
     "shell.paletteCommands.settingsSections.providers.keywords": {
-      "source": "63e62667f63fb322",
-      "output": "affbc3f8d062b439"
+      "source": "201bc8919bce308c",
+      "output": "b56cda932d2c2615"
     },
     "shell.paletteCommands.settingsSections.providers.label": {
       "source": "f15a4f674d28b8c8",
@@ -32874,6 +33238,54 @@
       "source": "aa9ea118c38e5541",
       "output": "b8fc477958a1460b"
     },
+    "account.aiProviders.dataProcessing.country": {
+      "source": "a0ef4b0f80e9919a",
+      "output": "590965f32644de2f"
+    },
+    "account.aiProviders.dataProcessing.countryUnknown": {
+      "source": "56ec437c50a981ed",
+      "output": "ad90a597e67aac1f"
+    },
+    "account.aiProviders.dataProcessing.disclaimer": {
+      "source": "b88eb31263a11cf8",
+      "output": "b9d9833a171bafa7"
+    },
+    "account.aiProviders.dataProcessing.notRead": {
+      "source": "524caa62eec13222",
+      "output": "46d9343889285113"
+    },
+    "account.aiProviders.dataProcessing.readOn": {
+      "source": "0792fe2470b9141c",
+      "output": "145a86b973d23617"
+    },
+    "account.aiProviders.dataProcessing.retention.deleted_after_request": {
+      "source": "64fda80e8cef72e1",
+      "output": "f609dfef8dec2ff0"
+    },
+    "account.aiProviders.dataProcessing.retention.depends_on_routed_provider": {
+      "source": "dc0bbed0bcac5bf4",
+      "output": "8d3810bfa6fb782f"
+    },
+    "account.aiProviders.dataProcessing.retention.unknown": {
+      "source": "1f6b3cf5af002c4f",
+      "output": "c4a323ac1cbaa008"
+    },
+    "account.aiProviders.dataProcessing.title": {
+      "source": "50bcc3d4a7c5176f",
+      "output": "5ab8450963330306"
+    },
+    "account.aiProviders.dataProcessing.training.depends_on_routed_provider": {
+      "source": "145ce19cc780aa41",
+      "output": "7daf5e8e0826b781"
+    },
+    "account.aiProviders.dataProcessing.training.no": {
+      "source": "cca2b749c50ba8c1",
+      "output": "09834b4f98bab988"
+    },
+    "account.aiProviders.dataProcessing.training.unknown": {
+      "source": "b848173d1cc83fd9",
+      "output": "18b9038ea70250ab"
+    },
     "account.aiProviders.delete": {
       "source": "6c2d352161df5809",
       "output": "c9894cf002f90bd0"
@@ -32966,6 +33378,34 @@
       "source": "394366cd95e2d034",
       "output": "ff1a0e4f8fa72fa7"
     },
+    "account.aiProviders.privacy.all": {
+      "source": "5f61266ef6e9d859",
+      "output": "5edcbd78c866f355"
+    },
+    "account.aiProviders.privacy.intro": {
+      "source": "2d5fa03ff1bbd547",
+      "output": "89d803c825089970"
+    },
+    "account.aiProviders.privacy.lastOne": {
+      "source": "8aec90918aad2675",
+      "output": "56831ffcecf11099"
+    },
+    "account.aiProviders.privacy.reset": {
+      "source": "d91bd735c0b693f8",
+      "output": "e8c28b7a026da069"
+    },
+    "account.aiProviders.privacy.saved": {
+      "source": "7f0867944b565c14",
+      "output": "7a37f9b594ac3e5d"
+    },
+    "account.aiProviders.privacy.title": {
+      "source": "e03a17f67022e5c4",
+      "output": "ad83a764a2268b52"
+    },
+    "account.aiProviders.privacy.workspaceHint": {
+      "source": "e2b0f203fb8baf9d",
+      "output": "e287fedb79936a8d"
+    },
     "account.aiProviders.problems.invalid_key": {
       "source": "069693dac160b6dd",
       "output": "0d6deb2e4a6dfb5a"
@@ -33010,9 +33450,17 @@
       "source": "79ea3e4128a24584",
       "output": "97ad8f2e78f19388"
     },
+    "account.aiProviders.quota.renewsAt": {
+      "source": "48069ba0a440d857",
+      "output": "1a4a1faff507dbc7"
+    },
     "account.aiProviders.quota.requests": {
       "source": "5dfb5bcd667e7830",
       "output": "fea5908e8a9eaa88"
+    },
+    "account.aiProviders.quota.unmeasured": {
+      "source": "3b93b5bc4eeaa55d",
+      "output": "6112feff3f8676aa"
     },
     "account.aiProviders.quota.usd": {
       "source": "a26cdf3a6e709124",
@@ -33058,6 +33506,10 @@
       "source": "4993ca0f6de05b74",
       "output": "6cb85306fb68284c"
     },
+    "account.aiProviders.testStored": {
+      "source": "ad2c2fe1ea424a2e",
+      "output": "86942ec2f755d93e"
+    },
     "account.aiProviders.title": {
       "source": "7f6a5079ad596334",
       "output": "75a3008d43487a66"
@@ -33065,6 +33517,42 @@
     "account.aiProviders.unavailable": {
       "source": "4545bc26c5fd8482",
       "output": "ff17c206ced305c0"
+    },
+    "account.aiProviders.usage.deleted": {
+      "source": "32da77d5d07184df",
+      "output": "0e6cf1bd8dd71597"
+    },
+    "account.aiProviders.usage.estimated": {
+      "source": "49626eb3a178bc04",
+      "output": "d9215771fa6380fb"
+    },
+    "account.aiProviders.usage.line": {
+      "source": "b35e98801ad2e96d",
+      "output": "f266cb951aae04cf"
+    },
+    "account.aiProviders.usage.none": {
+      "source": "8c601170e5d05cc3",
+      "output": "a8c90fbbdd44733e"
+    },
+    "account.aiProviders.usage.others.SYSTEM": {
+      "source": "77105174608e4619",
+      "output": "48f7529286f89f74"
+    },
+    "account.aiProviders.usage.others.WORKSPACE": {
+      "source": "af8be513dc6d11cd",
+      "output": "18e69aa57918cdb0"
+    },
+    "account.aiProviders.usage.others.unknown": {
+      "source": "fb42dfd8c6ea0e9c",
+      "output": "d21f1be13747b37f"
+    },
+    "account.aiProviders.usage.othersTitle": {
+      "source": "cea87461ccb54063",
+      "output": "f491b3957c786d8a"
+    },
+    "account.aiProviders.usage.private": {
+      "source": "86c52bddf71a2d14",
+      "output": "421cad65098ab821"
     },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
@@ -35210,6 +35698,10 @@
       "source": "04c208bc2887e045",
       "output": "731b39b73fef3340"
     },
+    "admin.usage.byConnection": {
+      "source": "e0e664b034eb0ef3",
+      "output": "dc52ba6a09b4995f"
+    },
     "admin.usage.byModel": {
       "source": "c6d6b3a95ea13e9f",
       "output": "1f74dd228add87b5"
@@ -35253,6 +35745,50 @@
     "admin.usage.chart.title": {
       "source": "e2904963e3437c84",
       "output": "5269b020b49fc063"
+    },
+    "admin.usage.connectionTable.caption": {
+      "source": "182e2194abfc253a",
+      "output": "6e25dfa38d9e45d2"
+    },
+    "admin.usage.connectionTable.cost": {
+      "source": "a8ddeee9f3d73108",
+      "output": "a7223125ac45ec9f"
+    },
+    "admin.usage.connectionTable.estimated": {
+      "source": "8494f0b6db020805",
+      "output": "9cf2e615ce01d285"
+    },
+    "admin.usage.connectionTable.payer": {
+      "source": "5ad17f79f261c569",
+      "output": "afa0d1d6b8bdcf8f"
+    },
+    "admin.usage.connectionTable.personalHidden": {
+      "source": "4d0e120366664afa",
+      "output": "fc931af6caeb11eb"
+    },
+    "admin.usage.connectionTable.runs": {
+      "source": "3960fc83a23a77cb",
+      "output": "778f4381b6c33d9a"
+    },
+    "admin.usage.connectionTable.scope.SYSTEM": {
+      "source": "c3fc54aa5390dc2c",
+      "output": "5b7d51dc402422a6"
+    },
+    "admin.usage.connectionTable.scope.USER": {
+      "source": "d146416e9b102f32",
+      "output": "851e69e6a92fc409"
+    },
+    "admin.usage.connectionTable.scope.WORKSPACE": {
+      "source": "6a85b5763fef3b14",
+      "output": "b326fc96874e1a06"
+    },
+    "admin.usage.connectionTable.scope.unknown": {
+      "source": "62666ffedd6ac3ed",
+      "output": "63c090a6cfdc0a01"
+    },
+    "admin.usage.connectionTable.tokens": {
+      "source": "548b01939299eb30",
+      "output": "53e70d0b9a7c12b9"
     },
     "admin.usage.cost": {
       "source": "a8ddeee9f3d73108",
@@ -41378,6 +41914,14 @@
       "source": "5e51b85a37309f13",
       "output": "79b99599aa696bb6"
     },
+    "diagnostics.connectionRefused.hint.provider_not_allowed_person": {
+      "source": "84f9ae1aef9e4581",
+      "output": "dc840af39b979b52"
+    },
+    "diagnostics.connectionRefused.hint.provider_not_allowed_workspace": {
+      "source": "ebd87b4d9d576df9",
+      "output": "8dfc7dea3c25b520"
+    },
     "diagnostics.connectionRefused.hint.purpose_not_allowed": {
       "source": "c33e495898ed1e04",
       "output": "5a06b3e0a555c0d3"
@@ -41401,6 +41945,14 @@
     "diagnostics.connectionRefused.principal_required": {
       "source": "5ba19f1d6a5aafe1",
       "output": "857c9fa0480fa387"
+    },
+    "diagnostics.connectionRefused.provider_not_allowed_person": {
+      "source": "b3f930a390ffb96b",
+      "output": "7dbf7164c12480f1"
+    },
+    "diagnostics.connectionRefused.provider_not_allowed_workspace": {
+      "source": "ddc8e28c36028928",
+      "output": "8313805cb2f3a22c"
     },
     "diagnostics.connectionRefused.purpose_not_allowed": {
       "source": "de96090e27164c5b",
@@ -46366,6 +46918,10 @@
       "source": "0fc3d29894225ab5",
       "output": "7d4291068c5b3cf4"
     },
+    "errors.codes.ai_privacy_from_run": {
+      "source": "9f67d3f4a5ef7e68",
+      "output": "dc21871f4508355c"
+    },
     "errors.codes.ai_provider_unavailable": {
       "source": "aaee73766be57a10",
       "output": "eabae00a4dddf600"
@@ -49922,6 +50478,10 @@
       "source": "75d0543ce0923116",
       "output": "354d41030a314000"
     },
+    "features.eigene-ki-verbindungen.details.p5": {
+      "source": "6780065efea05ab1",
+      "output": "fe0aefdcd292a821"
+    },
     "features.eigene-ki-verbindungen.summary": {
       "source": "bc56f9a9645a9464",
       "output": "f79fe1fb7c5eceb2"
@@ -50717,6 +51277,34 @@
     "features.kalenderansicht.where": {
       "source": "c641774004399bbb",
       "output": "d575931d13213c3c"
+    },
+    "features.ki-anbieter-freigeben.details.p1": {
+      "source": "caa28a9179f3a7f7",
+      "output": "5a39f7a36021e2c3"
+    },
+    "features.ki-anbieter-freigeben.details.p2": {
+      "source": "1882a94e0c4ec675",
+      "output": "9eec07262434468c"
+    },
+    "features.ki-anbieter-freigeben.details.p3": {
+      "source": "913a614039f31317",
+      "output": "74d1cff6e294d36f"
+    },
+    "features.ki-anbieter-freigeben.details.p4": {
+      "source": "87e343716e19af8d",
+      "output": "210efd0d3a47f643"
+    },
+    "features.ki-anbieter-freigeben.summary": {
+      "source": "576d3463cb3571b1",
+      "output": "90a931543547f878"
+    },
+    "features.ki-anbieter-freigeben.title": {
+      "source": "71d90c423d48a59f",
+      "output": "151a5685700dcd84"
+    },
+    "features.ki-anbieter-freigeben.where": {
+      "source": "2013919854b1dc4b",
+      "output": "a4dfb89cefa23a41"
     },
     "features.ki-antwort-in-seite.details.p1": {
       "source": "dd91706ab5e7c8d7",
@@ -55442,6 +56030,114 @@
       "source": "0e7cc86372ab63a4",
       "output": "32fcdef6278809a9"
     },
+    "runInspector.billing.companions": {
+      "source": "c88218a7394600d1",
+      "output": "5fa6fcef7f2951d0"
+    },
+    "runInspector.billing.companionsLeftOut": {
+      "source": "14565cdc235352a3",
+      "output": "94200d3abd8d561a"
+    },
+    "runInspector.billing.companionsLeftOutNote": {
+      "source": "99e08f22056b577c",
+      "output": "94848a8415cf8c18"
+    },
+    "runInspector.billing.companionsNamed": {
+      "source": "cf2cf8ad7ebde46b",
+      "output": "e5db3c415241330b"
+    },
+    "runInspector.billing.companionsScope": {
+      "source": "9c39befc36a50d89",
+      "output": "f294cfd2d2dea01e"
+    },
+    "runInspector.billing.connection": {
+      "source": "036781f17340ce47",
+      "output": "a7f534961a9cafe5"
+    },
+    "runInspector.billing.connectionDeleted": {
+      "source": "42c5603b7d3df413",
+      "output": "12297a9cebb5b5df"
+    },
+    "runInspector.billing.connectionHidden": {
+      "source": "cf8a6e714381252e",
+      "output": "a648cca3dcc320d6"
+    },
+    "runInspector.billing.connectionNamed": {
+      "source": "fa63b4fe17321721",
+      "output": "df0d65fa36bd07ad"
+    },
+    "runInspector.billing.connectionUnknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "f3b603bbc5989bff"
+    },
+    "runInspector.billing.fallbackSteps": {
+      "source": "ac229d135095dfc3",
+      "output": "e3e5da5cfdafa444"
+    },
+    "runInspector.billing.heading": {
+      "source": "27000d9d2f3b083a",
+      "output": "7cd81e9edec7f975"
+    },
+    "runInspector.billing.noSecret": {
+      "source": "368396ecbbdf0bb3",
+      "output": "f942e7dbe58c3fc4"
+    },
+    "runInspector.billing.payer.SYSTEM": {
+      "source": "a1fa676261657c69",
+      "output": "5700a03d170d918c"
+    },
+    "runInspector.billing.payer.WORKSPACE": {
+      "source": "dc4786c61222801d",
+      "output": "dbc2974cce8b7538"
+    },
+    "runInspector.billing.payer.person": {
+      "source": "ecf923ad52396ec1",
+      "output": "a586dd203f61664d"
+    },
+    "runInspector.billing.payer.unknown": {
+      "source": "d19432e968ccfcee",
+      "output": "c37f4b0d94604e57"
+    },
+    "runInspector.billing.payer.you": {
+      "source": "ae44b0cf11661bb0",
+      "output": "d5de9a04110b13c2"
+    },
+    "runInspector.billing.payerLabel": {
+      "source": "5ad17f79f261c569",
+      "output": "2a44056b590fd051"
+    },
+    "runInspector.billing.provider": {
+      "source": "9080a78b3e99c70f",
+      "output": "e746643f4479d116"
+    },
+    "runInspector.billing.providerSwitched": {
+      "source": "ea83dda2d922bfd4",
+      "output": "8af85215c8d44edf"
+    },
+    "runInspector.billing.reason": {
+      "source": "809ca00ad4fc39fa",
+      "output": "9702f64a4937fcc4"
+    },
+    "runInspector.billing.reasons.explicit": {
+      "source": "d65698359d75b772",
+      "output": "c0f680416775c1a5"
+    },
+    "runInspector.billing.reasons.personal_fallback": {
+      "source": "d319339b8c8e04f3",
+      "output": "6fef67c5577747de"
+    },
+    "runInspector.billing.reasons.policy": {
+      "source": "2501e06acf72e1d3",
+      "output": "706b2b2fd7477092"
+    },
+    "runInspector.billing.reasons.subscription_fallback": {
+      "source": "e44496ef7923884b",
+      "output": "2e2dbcf4c2af4b84"
+    },
+    "runInspector.billing.reasons.unknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "f3b603bbc5989bff"
+    },
     "runInspector.context.heading": {
       "source": "a742a9b73719bcd5",
       "output": "105a362acf5e1b4d"
@@ -55946,6 +56642,14 @@
       "source": "d3def84ac6b2b248",
       "output": "5d817ea86009189e"
     },
+    "runInspector.timeline.connectionCompanion": {
+      "source": "7f98ac63685e6cd6",
+      "output": "ce730f588fa92a46"
+    },
+    "runInspector.timeline.connectionCompanionLeftOut": {
+      "source": "502cd488a61f94d4",
+      "output": "dbcd3bacac21d2b3"
+    },
     "runInspector.timeline.connectionFallback": {
       "source": "8752f46450569b09",
       "output": "5ba542681df5c8ad"
@@ -55959,8 +56663,8 @@
       "output": "4884074df01027b2"
     },
     "runInspector.timeline.connectionReason": {
-      "source": "a9afbef9069aed09",
-      "output": "6525413c2484cac0"
+      "source": "977a5d46bce34f3d",
+      "output": "184af2699b87b5cf"
     },
     "runInspector.timeline.connectionRefusedBy": {
       "source": "cd9c35fd1604d9e9",
@@ -58246,6 +58950,22 @@
       "source": "d1fed0ac4445c652",
       "output": "6f2fa5ddd1bad2c1"
     },
+    "settings.keys.ai.providerClineAllowed.help": {
+      "source": "3bd290a399e494cc",
+      "output": "bb9d0cea85470f1b"
+    },
+    "settings.keys.ai.providerClineAllowed.label": {
+      "source": "d6f0dd6e08e17afa",
+      "output": "4ce72d0f024529a3"
+    },
+    "settings.keys.ai.providerOpenrouterAllowed.help": {
+      "source": "0be8766366cf61cf",
+      "output": "360667e371ea6ba8"
+    },
+    "settings.keys.ai.providerOpenrouterAllowed.label": {
+      "source": "9648a0d6d26c1c5a",
+      "output": "7d4e1afdb6c6fb22"
+    },
     "settings.keys.ai.providerRouting.help": {
       "source": "ede164c32074a97a",
       "output": "2b98a05b3aae4e26"
@@ -58253,6 +58973,14 @@
     "settings.keys.ai.providerRouting.label": {
       "source": "c6d5227eeb35a6b9",
       "output": "51a57ed796dd5644"
+    },
+    "settings.keys.ai.providerSyntheticAllowed.help": {
+      "source": "748f181c83bb4ceb",
+      "output": "4ab1bfee21c45e46"
+    },
+    "settings.keys.ai.providerSyntheticAllowed.label": {
+      "source": "d1007afdfff7d768",
+      "output": "2c7b53818e790c85"
     },
     "settings.keys.ai.runPayloadRetentionDays.help": {
       "source": "bdd45d5a308d9cdf",
@@ -62243,8 +62971,8 @@
       "output": "cc90434b120f51d9"
     },
     "shell.paletteCommands.settingsSections.providers.keywords": {
-      "source": "63e62667f63fb322",
-      "output": "011be52e85a741fe"
+      "source": "201bc8919bce308c",
+      "output": "2a4a546d24a9d478"
     },
     "shell.paletteCommands.settingsSections.providers.label": {
       "source": "f15a4f674d28b8c8",
@@ -65732,6 +66460,54 @@
       "source": "aa9ea118c38e5541",
       "output": "127b7e228ab7351a"
     },
+    "account.aiProviders.dataProcessing.country": {
+      "source": "a0ef4b0f80e9919a",
+      "output": "d1de260a5c3fb7d2"
+    },
+    "account.aiProviders.dataProcessing.countryUnknown": {
+      "source": "56ec437c50a981ed",
+      "output": "b8768d4956250081"
+    },
+    "account.aiProviders.dataProcessing.disclaimer": {
+      "source": "b88eb31263a11cf8",
+      "output": "1a40c30dfc672040"
+    },
+    "account.aiProviders.dataProcessing.notRead": {
+      "source": "524caa62eec13222",
+      "output": "b7f3999ed2446e15"
+    },
+    "account.aiProviders.dataProcessing.readOn": {
+      "source": "0792fe2470b9141c",
+      "output": "6f9c076e8bfa37eb"
+    },
+    "account.aiProviders.dataProcessing.retention.deleted_after_request": {
+      "source": "64fda80e8cef72e1",
+      "output": "c3aec01521486f94"
+    },
+    "account.aiProviders.dataProcessing.retention.depends_on_routed_provider": {
+      "source": "dc0bbed0bcac5bf4",
+      "output": "619da9ef7b7bc459"
+    },
+    "account.aiProviders.dataProcessing.retention.unknown": {
+      "source": "1f6b3cf5af002c4f",
+      "output": "ad75abb96c8313f7"
+    },
+    "account.aiProviders.dataProcessing.title": {
+      "source": "50bcc3d4a7c5176f",
+      "output": "10b82133cd2c5edc"
+    },
+    "account.aiProviders.dataProcessing.training.depends_on_routed_provider": {
+      "source": "145ce19cc780aa41",
+      "output": "1a22609664a1e237"
+    },
+    "account.aiProviders.dataProcessing.training.no": {
+      "source": "cca2b749c50ba8c1",
+      "output": "a231b618857c9879"
+    },
+    "account.aiProviders.dataProcessing.training.unknown": {
+      "source": "b848173d1cc83fd9",
+      "output": "9392679a0ca5c19b"
+    },
     "account.aiProviders.delete": {
       "source": "6c2d352161df5809",
       "output": "5e5d0216ce0b5b9e"
@@ -65824,6 +66600,34 @@
       "source": "394366cd95e2d034",
       "output": "d69f289d011a90cf"
     },
+    "account.aiProviders.privacy.all": {
+      "source": "5f61266ef6e9d859",
+      "output": "92548e6867ef2dca"
+    },
+    "account.aiProviders.privacy.intro": {
+      "source": "2d5fa03ff1bbd547",
+      "output": "574c43d6c89f8c9e"
+    },
+    "account.aiProviders.privacy.lastOne": {
+      "source": "8aec90918aad2675",
+      "output": "87e9a24b8fa4973b"
+    },
+    "account.aiProviders.privacy.reset": {
+      "source": "d91bd735c0b693f8",
+      "output": "41d244d5ad11b2b9"
+    },
+    "account.aiProviders.privacy.saved": {
+      "source": "7f0867944b565c14",
+      "output": "716d562115fa7d58"
+    },
+    "account.aiProviders.privacy.title": {
+      "source": "e03a17f67022e5c4",
+      "output": "b754c67486d7eb02"
+    },
+    "account.aiProviders.privacy.workspaceHint": {
+      "source": "e2b0f203fb8baf9d",
+      "output": "2039d92d674473f6"
+    },
     "account.aiProviders.problems.invalid_key": {
       "source": "069693dac160b6dd",
       "output": "7a1dcb54d3e45399"
@@ -65868,9 +66672,17 @@
       "source": "79ea3e4128a24584",
       "output": "9803b67aa0fadac5"
     },
+    "account.aiProviders.quota.renewsAt": {
+      "source": "48069ba0a440d857",
+      "output": "6369d214c1a59e15"
+    },
     "account.aiProviders.quota.requests": {
       "source": "5dfb5bcd667e7830",
       "output": "5d791283a63ddee3"
+    },
+    "account.aiProviders.quota.unmeasured": {
+      "source": "3b93b5bc4eeaa55d",
+      "output": "2eb563d3ed4ca63e"
     },
     "account.aiProviders.quota.usd": {
       "source": "a26cdf3a6e709124",
@@ -65916,6 +66728,10 @@
       "source": "4993ca0f6de05b74",
       "output": "f46f5c001c03e355"
     },
+    "account.aiProviders.testStored": {
+      "source": "ad2c2fe1ea424a2e",
+      "output": "05d1f6adf33a9a64"
+    },
     "account.aiProviders.title": {
       "source": "7f6a5079ad596334",
       "output": "c33277bb71d07a76"
@@ -65923,6 +66739,42 @@
     "account.aiProviders.unavailable": {
       "source": "4545bc26c5fd8482",
       "output": "6145684f50fea525"
+    },
+    "account.aiProviders.usage.deleted": {
+      "source": "32da77d5d07184df",
+      "output": "200f8462f883b239"
+    },
+    "account.aiProviders.usage.estimated": {
+      "source": "49626eb3a178bc04",
+      "output": "4c8d61fc3828d383"
+    },
+    "account.aiProviders.usage.line": {
+      "source": "b35e98801ad2e96d",
+      "output": "367942ada740ec78"
+    },
+    "account.aiProviders.usage.none": {
+      "source": "8c601170e5d05cc3",
+      "output": "346d024188ae29ce"
+    },
+    "account.aiProviders.usage.others.SYSTEM": {
+      "source": "77105174608e4619",
+      "output": "6dd35b984a39cc80"
+    },
+    "account.aiProviders.usage.others.WORKSPACE": {
+      "source": "af8be513dc6d11cd",
+      "output": "6e4b5ad84c05eac9"
+    },
+    "account.aiProviders.usage.others.unknown": {
+      "source": "fb42dfd8c6ea0e9c",
+      "output": "4650881a80aeb11d"
+    },
+    "account.aiProviders.usage.othersTitle": {
+      "source": "cea87461ccb54063",
+      "output": "6059a2a8c8e390bb"
+    },
+    "account.aiProviders.usage.private": {
+      "source": "86c52bddf71a2d14",
+      "output": "98bdc9c1b96448d2"
     },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
@@ -68068,6 +68920,10 @@
       "source": "04c208bc2887e045",
       "output": "89a5921c50918d05"
     },
+    "admin.usage.byConnection": {
+      "source": "e0e664b034eb0ef3",
+      "output": "0e5c48e2c5a36dfd"
+    },
     "admin.usage.byModel": {
       "source": "c6d6b3a95ea13e9f",
       "output": "d8f0c7309c85771d"
@@ -68111,6 +68967,50 @@
     "admin.usage.chart.title": {
       "source": "e2904963e3437c84",
       "output": "6168f47526d297c6"
+    },
+    "admin.usage.connectionTable.caption": {
+      "source": "182e2194abfc253a",
+      "output": "f5a71e182ef62951"
+    },
+    "admin.usage.connectionTable.cost": {
+      "source": "a8ddeee9f3d73108",
+      "output": "385da126a8d159e9"
+    },
+    "admin.usage.connectionTable.estimated": {
+      "source": "8494f0b6db020805",
+      "output": "64546f2e9adad9bd"
+    },
+    "admin.usage.connectionTable.payer": {
+      "source": "5ad17f79f261c569",
+      "output": "c40879c8a2ab96d0"
+    },
+    "admin.usage.connectionTable.personalHidden": {
+      "source": "4d0e120366664afa",
+      "output": "28484672a24ad3c6"
+    },
+    "admin.usage.connectionTable.runs": {
+      "source": "3960fc83a23a77cb",
+      "output": "1fc42f7bddca61a1"
+    },
+    "admin.usage.connectionTable.scope.SYSTEM": {
+      "source": "c3fc54aa5390dc2c",
+      "output": "c3fc54aa5390dc2c"
+    },
+    "admin.usage.connectionTable.scope.USER": {
+      "source": "d146416e9b102f32",
+      "output": "6f59c96634bf889b"
+    },
+    "admin.usage.connectionTable.scope.WORKSPACE": {
+      "source": "6a85b5763fef3b14",
+      "output": "3f680c5fc8ca2079"
+    },
+    "admin.usage.connectionTable.scope.unknown": {
+      "source": "62666ffedd6ac3ed",
+      "output": "89e86283c85feaf7"
+    },
+    "admin.usage.connectionTable.tokens": {
+      "source": "548b01939299eb30",
+      "output": "d05f86d2181a6bac"
     },
     "admin.usage.cost": {
       "source": "a8ddeee9f3d73108",
@@ -74236,6 +75136,14 @@
       "source": "5e51b85a37309f13",
       "output": "0186a32a6f31b111"
     },
+    "diagnostics.connectionRefused.hint.provider_not_allowed_person": {
+      "source": "84f9ae1aef9e4581",
+      "output": "7b8bc9355d7470d5"
+    },
+    "diagnostics.connectionRefused.hint.provider_not_allowed_workspace": {
+      "source": "ebd87b4d9d576df9",
+      "output": "beaa4cfacfcb57fa"
+    },
     "diagnostics.connectionRefused.hint.purpose_not_allowed": {
       "source": "c33e495898ed1e04",
       "output": "4c480b8258dc6847"
@@ -74259,6 +75167,14 @@
     "diagnostics.connectionRefused.principal_required": {
       "source": "5ba19f1d6a5aafe1",
       "output": "36dcb1fa6c7144ad"
+    },
+    "diagnostics.connectionRefused.provider_not_allowed_person": {
+      "source": "b3f930a390ffb96b",
+      "output": "e227445269a42aa2"
+    },
+    "diagnostics.connectionRefused.provider_not_allowed_workspace": {
+      "source": "ddc8e28c36028928",
+      "output": "b066288cff7e8c1a"
     },
     "diagnostics.connectionRefused.purpose_not_allowed": {
       "source": "de96090e27164c5b",
@@ -79224,6 +80140,10 @@
       "source": "0fc3d29894225ab5",
       "output": "7c48ab6fbba891b2"
     },
+    "errors.codes.ai_privacy_from_run": {
+      "source": "9f67d3f4a5ef7e68",
+      "output": "2a598b20f588fe98"
+    },
     "errors.codes.ai_provider_unavailable": {
       "source": "aaee73766be57a10",
       "output": "f845f278c492c127"
@@ -82780,6 +83700,10 @@
       "source": "75d0543ce0923116",
       "output": "82aa27d87271428e"
     },
+    "features.eigene-ki-verbindungen.details.p5": {
+      "source": "6780065efea05ab1",
+      "output": "51b96b5f34ab1edb"
+    },
     "features.eigene-ki-verbindungen.summary": {
       "source": "bc56f9a9645a9464",
       "output": "9745a6cf3a84fc88"
@@ -83575,6 +84499,34 @@
     "features.kalenderansicht.where": {
       "source": "c641774004399bbb",
       "output": "0e6e6a7988134212"
+    },
+    "features.ki-anbieter-freigeben.details.p1": {
+      "source": "caa28a9179f3a7f7",
+      "output": "0d6cdaec0552a016"
+    },
+    "features.ki-anbieter-freigeben.details.p2": {
+      "source": "1882a94e0c4ec675",
+      "output": "cf81ff23edc96a5a"
+    },
+    "features.ki-anbieter-freigeben.details.p3": {
+      "source": "913a614039f31317",
+      "output": "b37c2520ece5c73d"
+    },
+    "features.ki-anbieter-freigeben.details.p4": {
+      "source": "87e343716e19af8d",
+      "output": "933b88a43b7bf6d9"
+    },
+    "features.ki-anbieter-freigeben.summary": {
+      "source": "576d3463cb3571b1",
+      "output": "454b905d18a6a6fc"
+    },
+    "features.ki-anbieter-freigeben.title": {
+      "source": "71d90c423d48a59f",
+      "output": "b4bd1f853a2a9ea0"
+    },
+    "features.ki-anbieter-freigeben.where": {
+      "source": "2013919854b1dc4b",
+      "output": "29a573b40e35a78c"
     },
     "features.ki-antwort-in-seite.details.p1": {
       "source": "dd91706ab5e7c8d7",
@@ -88300,6 +89252,114 @@
       "source": "0e7cc86372ab63a4",
       "output": "ed7328f520357fda"
     },
+    "runInspector.billing.companions": {
+      "source": "c88218a7394600d1",
+      "output": "8cdb482b19972982"
+    },
+    "runInspector.billing.companionsLeftOut": {
+      "source": "14565cdc235352a3",
+      "output": "ad7e42b089ac74df"
+    },
+    "runInspector.billing.companionsLeftOutNote": {
+      "source": "99e08f22056b577c",
+      "output": "b6dc93e531943916"
+    },
+    "runInspector.billing.companionsNamed": {
+      "source": "cf2cf8ad7ebde46b",
+      "output": "12ff85db8535d330"
+    },
+    "runInspector.billing.companionsScope": {
+      "source": "9c39befc36a50d89",
+      "output": "092c3380b047068b"
+    },
+    "runInspector.billing.connection": {
+      "source": "036781f17340ce47",
+      "output": "61d695041034c12d"
+    },
+    "runInspector.billing.connectionDeleted": {
+      "source": "42c5603b7d3df413",
+      "output": "95ac2b7d49246c51"
+    },
+    "runInspector.billing.connectionHidden": {
+      "source": "cf8a6e714381252e",
+      "output": "08dfb2fa599ca0a7"
+    },
+    "runInspector.billing.connectionNamed": {
+      "source": "fa63b4fe17321721",
+      "output": "665f7bb55228d7e9"
+    },
+    "runInspector.billing.connectionUnknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "d1551e1526fcc6a0"
+    },
+    "runInspector.billing.fallbackSteps": {
+      "source": "ac229d135095dfc3",
+      "output": "f8ce842fafd75805"
+    },
+    "runInspector.billing.heading": {
+      "source": "27000d9d2f3b083a",
+      "output": "339dc8099a12458d"
+    },
+    "runInspector.billing.noSecret": {
+      "source": "368396ecbbdf0bb3",
+      "output": "eaebc777d027feb7"
+    },
+    "runInspector.billing.payer.SYSTEM": {
+      "source": "a1fa676261657c69",
+      "output": "1ca586f473c5078b"
+    },
+    "runInspector.billing.payer.WORKSPACE": {
+      "source": "dc4786c61222801d",
+      "output": "2ad5ef7ff090d113"
+    },
+    "runInspector.billing.payer.person": {
+      "source": "ecf923ad52396ec1",
+      "output": "43596ffa6c68054a"
+    },
+    "runInspector.billing.payer.unknown": {
+      "source": "d19432e968ccfcee",
+      "output": "38c41a135f95fe22"
+    },
+    "runInspector.billing.payer.you": {
+      "source": "ae44b0cf11661bb0",
+      "output": "f5e52b198d7235bd"
+    },
+    "runInspector.billing.payerLabel": {
+      "source": "5ad17f79f261c569",
+      "output": "c40879c8a2ab96d0"
+    },
+    "runInspector.billing.provider": {
+      "source": "9080a78b3e99c70f",
+      "output": "08e6d9c4d8fa3de2"
+    },
+    "runInspector.billing.providerSwitched": {
+      "source": "ea83dda2d922bfd4",
+      "output": "27499026450299e2"
+    },
+    "runInspector.billing.reason": {
+      "source": "809ca00ad4fc39fa",
+      "output": "eaae1a725bd83e8a"
+    },
+    "runInspector.billing.reasons.explicit": {
+      "source": "d65698359d75b772",
+      "output": "a6082a41490d0dd0"
+    },
+    "runInspector.billing.reasons.personal_fallback": {
+      "source": "d319339b8c8e04f3",
+      "output": "290b526e3b931b09"
+    },
+    "runInspector.billing.reasons.policy": {
+      "source": "2501e06acf72e1d3",
+      "output": "54ab037b93ddf358"
+    },
+    "runInspector.billing.reasons.subscription_fallback": {
+      "source": "e44496ef7923884b",
+      "output": "7aa203df5c028cd1"
+    },
+    "runInspector.billing.reasons.unknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "d1551e1526fcc6a0"
+    },
     "runInspector.context.heading": {
       "source": "a742a9b73719bcd5",
       "output": "11ec67ae1426b774"
@@ -88804,6 +89864,14 @@
       "source": "d3def84ac6b2b248",
       "output": "10cb8aa5c497dbbf"
     },
+    "runInspector.timeline.connectionCompanion": {
+      "source": "7f98ac63685e6cd6",
+      "output": "7e698cae34ee7cc1"
+    },
+    "runInspector.timeline.connectionCompanionLeftOut": {
+      "source": "502cd488a61f94d4",
+      "output": "d4c2356cc899fc94"
+    },
     "runInspector.timeline.connectionFallback": {
       "source": "8752f46450569b09",
       "output": "5c7dc35ac815370a"
@@ -88817,8 +89885,8 @@
       "output": "128dcf927de791e4"
     },
     "runInspector.timeline.connectionReason": {
-      "source": "a9afbef9069aed09",
-      "output": "c7170c8c6d8810b8"
+      "source": "977a5d46bce34f3d",
+      "output": "a09e713b1c59b702"
     },
     "runInspector.timeline.connectionRefusedBy": {
       "source": "cd9c35fd1604d9e9",
@@ -91104,6 +92172,22 @@
       "source": "d1fed0ac4445c652",
       "output": "ad07888010ed73cb"
     },
+    "settings.keys.ai.providerClineAllowed.help": {
+      "source": "3bd290a399e494cc",
+      "output": "8e0cf96ac5c377c5"
+    },
+    "settings.keys.ai.providerClineAllowed.label": {
+      "source": "d6f0dd6e08e17afa",
+      "output": "bb5a802e1386c6a9"
+    },
+    "settings.keys.ai.providerOpenrouterAllowed.help": {
+      "source": "0be8766366cf61cf",
+      "output": "945792a96ce949cc"
+    },
+    "settings.keys.ai.providerOpenrouterAllowed.label": {
+      "source": "9648a0d6d26c1c5a",
+      "output": "26f66b12977b0c73"
+    },
     "settings.keys.ai.providerRouting.help": {
       "source": "ede164c32074a97a",
       "output": "b48dfd42bf853f12"
@@ -91111,6 +92195,14 @@
     "settings.keys.ai.providerRouting.label": {
       "source": "c6d5227eeb35a6b9",
       "output": "3829cdcb740f51fe"
+    },
+    "settings.keys.ai.providerSyntheticAllowed.help": {
+      "source": "748f181c83bb4ceb",
+      "output": "ed9e5349e85ce8cd"
+    },
+    "settings.keys.ai.providerSyntheticAllowed.label": {
+      "source": "d1007afdfff7d768",
+      "output": "d492b4095110d65a"
     },
     "settings.keys.ai.runPayloadRetentionDays.help": {
       "source": "bdd45d5a308d9cdf",
@@ -95101,8 +96193,8 @@
       "output": "8fd2c3114afb9b36"
     },
     "shell.paletteCommands.settingsSections.providers.keywords": {
-      "source": "63e62667f63fb322",
-      "output": "633671396703f8fd"
+      "source": "201bc8919bce308c",
+      "output": "e61bbddb96d26c1b"
     },
     "shell.paletteCommands.settingsSections.providers.label": {
       "source": "f15a4f674d28b8c8",
@@ -98590,6 +99682,54 @@
       "source": "aa9ea118c38e5541",
       "output": "a2a491edd958cf68"
     },
+    "account.aiProviders.dataProcessing.country": {
+      "source": "a0ef4b0f80e9919a",
+      "output": "092971484677ce72"
+    },
+    "account.aiProviders.dataProcessing.countryUnknown": {
+      "source": "56ec437c50a981ed",
+      "output": "b33f15a0160fdb65"
+    },
+    "account.aiProviders.dataProcessing.disclaimer": {
+      "source": "b88eb31263a11cf8",
+      "output": "2fd447e474e387be"
+    },
+    "account.aiProviders.dataProcessing.notRead": {
+      "source": "524caa62eec13222",
+      "output": "fc6cab1f12e82d38"
+    },
+    "account.aiProviders.dataProcessing.readOn": {
+      "source": "0792fe2470b9141c",
+      "output": "d977d1e528cdec76"
+    },
+    "account.aiProviders.dataProcessing.retention.deleted_after_request": {
+      "source": "64fda80e8cef72e1",
+      "output": "24493f87eb5252d7"
+    },
+    "account.aiProviders.dataProcessing.retention.depends_on_routed_provider": {
+      "source": "dc0bbed0bcac5bf4",
+      "output": "87d325fc8927281c"
+    },
+    "account.aiProviders.dataProcessing.retention.unknown": {
+      "source": "1f6b3cf5af002c4f",
+      "output": "a9d98ed9e0fc2883"
+    },
+    "account.aiProviders.dataProcessing.title": {
+      "source": "50bcc3d4a7c5176f",
+      "output": "a92c82822e7874f5"
+    },
+    "account.aiProviders.dataProcessing.training.depends_on_routed_provider": {
+      "source": "145ce19cc780aa41",
+      "output": "8f923d278a0a06bb"
+    },
+    "account.aiProviders.dataProcessing.training.no": {
+      "source": "cca2b749c50ba8c1",
+      "output": "46e41e1101e33bf3"
+    },
+    "account.aiProviders.dataProcessing.training.unknown": {
+      "source": "b848173d1cc83fd9",
+      "output": "af70edb67ce3ea36"
+    },
     "account.aiProviders.delete": {
       "source": "6c2d352161df5809",
       "output": "7efe336bd548c1eb"
@@ -98682,6 +99822,34 @@
       "source": "394366cd95e2d034",
       "output": "90092957dac6f23f"
     },
+    "account.aiProviders.privacy.all": {
+      "source": "5f61266ef6e9d859",
+      "output": "595818ae32b70bb5"
+    },
+    "account.aiProviders.privacy.intro": {
+      "source": "2d5fa03ff1bbd547",
+      "output": "847153cc241222cc"
+    },
+    "account.aiProviders.privacy.lastOne": {
+      "source": "8aec90918aad2675",
+      "output": "2ac77a5eb66f700c"
+    },
+    "account.aiProviders.privacy.reset": {
+      "source": "d91bd735c0b693f8",
+      "output": "419ba8cec6192344"
+    },
+    "account.aiProviders.privacy.saved": {
+      "source": "7f0867944b565c14",
+      "output": "b1b5983f51f1e937"
+    },
+    "account.aiProviders.privacy.title": {
+      "source": "e03a17f67022e5c4",
+      "output": "38b9dab379b40185"
+    },
+    "account.aiProviders.privacy.workspaceHint": {
+      "source": "e2b0f203fb8baf9d",
+      "output": "684426bb40b1f4da"
+    },
     "account.aiProviders.problems.invalid_key": {
       "source": "069693dac160b6dd",
       "output": "69039ffc6d15e67c"
@@ -98726,9 +99894,17 @@
       "source": "79ea3e4128a24584",
       "output": "def6304267af0e9d"
     },
+    "account.aiProviders.quota.renewsAt": {
+      "source": "48069ba0a440d857",
+      "output": "d25d44ce2c0397e6"
+    },
     "account.aiProviders.quota.requests": {
       "source": "5dfb5bcd667e7830",
       "output": "673567709a0e2d75"
+    },
+    "account.aiProviders.quota.unmeasured": {
+      "source": "3b93b5bc4eeaa55d",
+      "output": "45f34811454706d6"
     },
     "account.aiProviders.quota.usd": {
       "source": "a26cdf3a6e709124",
@@ -98774,6 +99950,10 @@
       "source": "4993ca0f6de05b74",
       "output": "3d9d789719d350e8"
     },
+    "account.aiProviders.testStored": {
+      "source": "ad2c2fe1ea424a2e",
+      "output": "bcf47dfefccb52b2"
+    },
     "account.aiProviders.title": {
       "source": "7f6a5079ad596334",
       "output": "3c53514e9fda2cef"
@@ -98781,6 +99961,42 @@
     "account.aiProviders.unavailable": {
       "source": "4545bc26c5fd8482",
       "output": "15f508be0addb54f"
+    },
+    "account.aiProviders.usage.deleted": {
+      "source": "32da77d5d07184df",
+      "output": "e903c60731b7ed8a"
+    },
+    "account.aiProviders.usage.estimated": {
+      "source": "49626eb3a178bc04",
+      "output": "d467268cccb5ff50"
+    },
+    "account.aiProviders.usage.line": {
+      "source": "b35e98801ad2e96d",
+      "output": "95c1fee5c928e634"
+    },
+    "account.aiProviders.usage.none": {
+      "source": "8c601170e5d05cc3",
+      "output": "e80662a661f267fb"
+    },
+    "account.aiProviders.usage.others.SYSTEM": {
+      "source": "77105174608e4619",
+      "output": "6a75584705f7e09d"
+    },
+    "account.aiProviders.usage.others.WORKSPACE": {
+      "source": "af8be513dc6d11cd",
+      "output": "7759f8374ebf9dff"
+    },
+    "account.aiProviders.usage.others.unknown": {
+      "source": "fb42dfd8c6ea0e9c",
+      "output": "b6f41b927d4865c8"
+    },
+    "account.aiProviders.usage.othersTitle": {
+      "source": "cea87461ccb54063",
+      "output": "30c2c13e070ab975"
+    },
+    "account.aiProviders.usage.private": {
+      "source": "86c52bddf71a2d14",
+      "output": "0620101c47337d0e"
     },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
@@ -100926,6 +102142,10 @@
       "source": "04c208bc2887e045",
       "output": "4afdf477b5578b41"
     },
+    "admin.usage.byConnection": {
+      "source": "e0e664b034eb0ef3",
+      "output": "1a691cc979186900"
+    },
     "admin.usage.byModel": {
       "source": "c6d6b3a95ea13e9f",
       "output": "754cc270c01755e8"
@@ -100969,6 +102189,50 @@
     "admin.usage.chart.title": {
       "source": "e2904963e3437c84",
       "output": "16f768a84b1fc317"
+    },
+    "admin.usage.connectionTable.caption": {
+      "source": "182e2194abfc253a",
+      "output": "cafa01d9a5f98258"
+    },
+    "admin.usage.connectionTable.cost": {
+      "source": "a8ddeee9f3d73108",
+      "output": "501508ba4003ef14"
+    },
+    "admin.usage.connectionTable.estimated": {
+      "source": "8494f0b6db020805",
+      "output": "95fd782037ee1179"
+    },
+    "admin.usage.connectionTable.payer": {
+      "source": "5ad17f79f261c569",
+      "output": "1283f5a6250ea557"
+    },
+    "admin.usage.connectionTable.personalHidden": {
+      "source": "4d0e120366664afa",
+      "output": "7ff3b8f010f7f436"
+    },
+    "admin.usage.connectionTable.runs": {
+      "source": "3960fc83a23a77cb",
+      "output": "c18b6eb764de2904"
+    },
+    "admin.usage.connectionTable.scope.SYSTEM": {
+      "source": "c3fc54aa5390dc2c",
+      "output": "9f7ecbcb2bbe583d"
+    },
+    "admin.usage.connectionTable.scope.USER": {
+      "source": "d146416e9b102f32",
+      "output": "baa07c1291921a40"
+    },
+    "admin.usage.connectionTable.scope.WORKSPACE": {
+      "source": "6a85b5763fef3b14",
+      "output": "026d43ca59eae536"
+    },
+    "admin.usage.connectionTable.scope.unknown": {
+      "source": "62666ffedd6ac3ed",
+      "output": "678d210bc6816e23"
+    },
+    "admin.usage.connectionTable.tokens": {
+      "source": "548b01939299eb30",
+      "output": "f101b379197e811a"
     },
     "admin.usage.cost": {
       "source": "a8ddeee9f3d73108",
@@ -107094,6 +108358,14 @@
       "source": "5e51b85a37309f13",
       "output": "849c2566d9f54b11"
     },
+    "diagnostics.connectionRefused.hint.provider_not_allowed_person": {
+      "source": "84f9ae1aef9e4581",
+      "output": "f481495f9f97a114"
+    },
+    "diagnostics.connectionRefused.hint.provider_not_allowed_workspace": {
+      "source": "ebd87b4d9d576df9",
+      "output": "0be000154ecff79f"
+    },
     "diagnostics.connectionRefused.hint.purpose_not_allowed": {
       "source": "c33e495898ed1e04",
       "output": "bd0cdb3ce445ff97"
@@ -107117,6 +108389,14 @@
     "diagnostics.connectionRefused.principal_required": {
       "source": "5ba19f1d6a5aafe1",
       "output": "45ccc3571fb104f5"
+    },
+    "diagnostics.connectionRefused.provider_not_allowed_person": {
+      "source": "b3f930a390ffb96b",
+      "output": "fb88e0285e7e16e5"
+    },
+    "diagnostics.connectionRefused.provider_not_allowed_workspace": {
+      "source": "ddc8e28c36028928",
+      "output": "1be9ed21d353f530"
     },
     "diagnostics.connectionRefused.purpose_not_allowed": {
       "source": "de96090e27164c5b",
@@ -112082,6 +113362,10 @@
       "source": "0fc3d29894225ab5",
       "output": "31c628f2a09743b4"
     },
+    "errors.codes.ai_privacy_from_run": {
+      "source": "9f67d3f4a5ef7e68",
+      "output": "4d3aece41baad622"
+    },
     "errors.codes.ai_provider_unavailable": {
       "source": "aaee73766be57a10",
       "output": "771047f75bd6fe60"
@@ -115638,6 +116922,10 @@
       "source": "75d0543ce0923116",
       "output": "52a482005bd44f9c"
     },
+    "features.eigene-ki-verbindungen.details.p5": {
+      "source": "6780065efea05ab1",
+      "output": "34b7ec831d1cb6b9"
+    },
     "features.eigene-ki-verbindungen.summary": {
       "source": "bc56f9a9645a9464",
       "output": "e19b834fb50ee86d"
@@ -116433,6 +117721,34 @@
     "features.kalenderansicht.where": {
       "source": "c641774004399bbb",
       "output": "e31bc6c2ff6caed5"
+    },
+    "features.ki-anbieter-freigeben.details.p1": {
+      "source": "caa28a9179f3a7f7",
+      "output": "301f165357899b76"
+    },
+    "features.ki-anbieter-freigeben.details.p2": {
+      "source": "1882a94e0c4ec675",
+      "output": "98d3411c057c1744"
+    },
+    "features.ki-anbieter-freigeben.details.p3": {
+      "source": "913a614039f31317",
+      "output": "4652ad76b0a28d14"
+    },
+    "features.ki-anbieter-freigeben.details.p4": {
+      "source": "87e343716e19af8d",
+      "output": "c1e38a54eadcf0e5"
+    },
+    "features.ki-anbieter-freigeben.summary": {
+      "source": "576d3463cb3571b1",
+      "output": "ccb2c2b5963442b1"
+    },
+    "features.ki-anbieter-freigeben.title": {
+      "source": "71d90c423d48a59f",
+      "output": "ee315fec31cabfd5"
+    },
+    "features.ki-anbieter-freigeben.where": {
+      "source": "2013919854b1dc4b",
+      "output": "16fcec7cbe6ad33a"
     },
     "features.ki-antwort-in-seite.details.p1": {
       "source": "dd91706ab5e7c8d7",
@@ -121158,6 +122474,114 @@
       "source": "0e7cc86372ab63a4",
       "output": "a2db8b83d8381499"
     },
+    "runInspector.billing.companions": {
+      "source": "c88218a7394600d1",
+      "output": "5517cae1f3ee6609"
+    },
+    "runInspector.billing.companionsLeftOut": {
+      "source": "14565cdc235352a3",
+      "output": "d312bc910df7d637"
+    },
+    "runInspector.billing.companionsLeftOutNote": {
+      "source": "99e08f22056b577c",
+      "output": "c8d8894ecc76c070"
+    },
+    "runInspector.billing.companionsNamed": {
+      "source": "cf2cf8ad7ebde46b",
+      "output": "247463b9f6c396de"
+    },
+    "runInspector.billing.companionsScope": {
+      "source": "9c39befc36a50d89",
+      "output": "88c2788ddc22e01d"
+    },
+    "runInspector.billing.connection": {
+      "source": "036781f17340ce47",
+      "output": "5d9316922f3ff5b4"
+    },
+    "runInspector.billing.connectionDeleted": {
+      "source": "42c5603b7d3df413",
+      "output": "13317602b7a279c4"
+    },
+    "runInspector.billing.connectionHidden": {
+      "source": "cf8a6e714381252e",
+      "output": "f185eec70064bdf5"
+    },
+    "runInspector.billing.connectionNamed": {
+      "source": "fa63b4fe17321721",
+      "output": "5aa401c59bbcf407"
+    },
+    "runInspector.billing.connectionUnknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "0a9fa1f9d06d8dcf"
+    },
+    "runInspector.billing.fallbackSteps": {
+      "source": "ac229d135095dfc3",
+      "output": "57a8e7264e3ee0ea"
+    },
+    "runInspector.billing.heading": {
+      "source": "27000d9d2f3b083a",
+      "output": "75dd430b7217241e"
+    },
+    "runInspector.billing.noSecret": {
+      "source": "368396ecbbdf0bb3",
+      "output": "de02a1d784199c35"
+    },
+    "runInspector.billing.payer.SYSTEM": {
+      "source": "a1fa676261657c69",
+      "output": "9822a7cf002e824e"
+    },
+    "runInspector.billing.payer.WORKSPACE": {
+      "source": "dc4786c61222801d",
+      "output": "97e5413c1a57f092"
+    },
+    "runInspector.billing.payer.person": {
+      "source": "ecf923ad52396ec1",
+      "output": "24747250d0df9c41"
+    },
+    "runInspector.billing.payer.unknown": {
+      "source": "d19432e968ccfcee",
+      "output": "acb0ddddeb4b9d8a"
+    },
+    "runInspector.billing.payer.you": {
+      "source": "ae44b0cf11661bb0",
+      "output": "03d07f9e4b4c3884"
+    },
+    "runInspector.billing.payerLabel": {
+      "source": "5ad17f79f261c569",
+      "output": "dd7c777db9477f4f"
+    },
+    "runInspector.billing.provider": {
+      "source": "9080a78b3e99c70f",
+      "output": "5f117e71ba40db50"
+    },
+    "runInspector.billing.providerSwitched": {
+      "source": "ea83dda2d922bfd4",
+      "output": "9b7473381bb456eb"
+    },
+    "runInspector.billing.reason": {
+      "source": "809ca00ad4fc39fa",
+      "output": "9dc95163fc9e5cd4"
+    },
+    "runInspector.billing.reasons.explicit": {
+      "source": "d65698359d75b772",
+      "output": "40d3b9eef2f1323b"
+    },
+    "runInspector.billing.reasons.personal_fallback": {
+      "source": "d319339b8c8e04f3",
+      "output": "1a1592361e56e554"
+    },
+    "runInspector.billing.reasons.policy": {
+      "source": "2501e06acf72e1d3",
+      "output": "f095b0fadabef644"
+    },
+    "runInspector.billing.reasons.subscription_fallback": {
+      "source": "e44496ef7923884b",
+      "output": "ad473b62500961f9"
+    },
+    "runInspector.billing.reasons.unknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "ac0f606b70af30ee"
+    },
     "runInspector.context.heading": {
       "source": "a742a9b73719bcd5",
       "output": "7dccd5addc762e55"
@@ -121662,6 +123086,14 @@
       "source": "d3def84ac6b2b248",
       "output": "6fe6058537c42236"
     },
+    "runInspector.timeline.connectionCompanion": {
+      "source": "7f98ac63685e6cd6",
+      "output": "d0cb6b2f2f611d0b"
+    },
+    "runInspector.timeline.connectionCompanionLeftOut": {
+      "source": "502cd488a61f94d4",
+      "output": "89a467b9914db779"
+    },
     "runInspector.timeline.connectionFallback": {
       "source": "8752f46450569b09",
       "output": "7604fccad1e8c010"
@@ -121675,8 +123107,8 @@
       "output": "b5b1502fe0fa15aa"
     },
     "runInspector.timeline.connectionReason": {
-      "source": "a9afbef9069aed09",
-      "output": "384ce8428785bcb1"
+      "source": "977a5d46bce34f3d",
+      "output": "1b4e05a9cae2469c"
     },
     "runInspector.timeline.connectionRefusedBy": {
       "source": "cd9c35fd1604d9e9",
@@ -123962,6 +125394,22 @@
       "source": "d1fed0ac4445c652",
       "output": "e82249ff929e21ec"
     },
+    "settings.keys.ai.providerClineAllowed.help": {
+      "source": "3bd290a399e494cc",
+      "output": "458481b79339adcc"
+    },
+    "settings.keys.ai.providerClineAllowed.label": {
+      "source": "d6f0dd6e08e17afa",
+      "output": "9669437d566485e9"
+    },
+    "settings.keys.ai.providerOpenrouterAllowed.help": {
+      "source": "0be8766366cf61cf",
+      "output": "f7d1925be3eee31f"
+    },
+    "settings.keys.ai.providerOpenrouterAllowed.label": {
+      "source": "9648a0d6d26c1c5a",
+      "output": "5a714f5c5eb4c06f"
+    },
     "settings.keys.ai.providerRouting.help": {
       "source": "ede164c32074a97a",
       "output": "43b19bcb1285a622"
@@ -123969,6 +125417,14 @@
     "settings.keys.ai.providerRouting.label": {
       "source": "c6d5227eeb35a6b9",
       "output": "c5d64b30ec74e238"
+    },
+    "settings.keys.ai.providerSyntheticAllowed.help": {
+      "source": "748f181c83bb4ceb",
+      "output": "f309b18e0a77f2f1"
+    },
+    "settings.keys.ai.providerSyntheticAllowed.label": {
+      "source": "d1007afdfff7d768",
+      "output": "fc20326269713cfd"
     },
     "settings.keys.ai.runPayloadRetentionDays.help": {
       "source": "bdd45d5a308d9cdf",
@@ -127959,8 +129415,8 @@
       "output": "9ac1d532b71c72e7"
     },
     "shell.paletteCommands.settingsSections.providers.keywords": {
-      "source": "63e62667f63fb322",
-      "output": "5fca425b8505f34d"
+      "source": "201bc8919bce308c",
+      "output": "c303ff30c082d36b"
     },
     "shell.paletteCommands.settingsSections.providers.label": {
       "source": "f15a4f674d28b8c8",
@@ -131448,6 +132904,54 @@
       "source": "aa9ea118c38e5541",
       "output": "defbb1060f70fdab"
     },
+    "account.aiProviders.dataProcessing.country": {
+      "source": "a0ef4b0f80e9919a",
+      "output": "09d1c0407b0a105b"
+    },
+    "account.aiProviders.dataProcessing.countryUnknown": {
+      "source": "56ec437c50a981ed",
+      "output": "cba62e2c5f252c0f"
+    },
+    "account.aiProviders.dataProcessing.disclaimer": {
+      "source": "b88eb31263a11cf8",
+      "output": "c33683bf506ae080"
+    },
+    "account.aiProviders.dataProcessing.notRead": {
+      "source": "524caa62eec13222",
+      "output": "fcd761b5558525ee"
+    },
+    "account.aiProviders.dataProcessing.readOn": {
+      "source": "0792fe2470b9141c",
+      "output": "2bb0de5f67eeb7be"
+    },
+    "account.aiProviders.dataProcessing.retention.deleted_after_request": {
+      "source": "64fda80e8cef72e1",
+      "output": "69a0184b667ba781"
+    },
+    "account.aiProviders.dataProcessing.retention.depends_on_routed_provider": {
+      "source": "dc0bbed0bcac5bf4",
+      "output": "616b00ad4cc68c5e"
+    },
+    "account.aiProviders.dataProcessing.retention.unknown": {
+      "source": "1f6b3cf5af002c4f",
+      "output": "a572f9adf2295984"
+    },
+    "account.aiProviders.dataProcessing.title": {
+      "source": "50bcc3d4a7c5176f",
+      "output": "1e740212273c0e9a"
+    },
+    "account.aiProviders.dataProcessing.training.depends_on_routed_provider": {
+      "source": "145ce19cc780aa41",
+      "output": "cd37207f88b55227"
+    },
+    "account.aiProviders.dataProcessing.training.no": {
+      "source": "cca2b749c50ba8c1",
+      "output": "2ab39acd931e5100"
+    },
+    "account.aiProviders.dataProcessing.training.unknown": {
+      "source": "b848173d1cc83fd9",
+      "output": "743638fe5a4a7d50"
+    },
     "account.aiProviders.delete": {
       "source": "6c2d352161df5809",
       "output": "d6c44c3e95df5008"
@@ -131540,6 +133044,34 @@
       "source": "394366cd95e2d034",
       "output": "81905767b98608d4"
     },
+    "account.aiProviders.privacy.all": {
+      "source": "5f61266ef6e9d859",
+      "output": "df07aec2042b33c0"
+    },
+    "account.aiProviders.privacy.intro": {
+      "source": "2d5fa03ff1bbd547",
+      "output": "db2936a4fea1668a"
+    },
+    "account.aiProviders.privacy.lastOne": {
+      "source": "8aec90918aad2675",
+      "output": "fff832c55aa28f10"
+    },
+    "account.aiProviders.privacy.reset": {
+      "source": "d91bd735c0b693f8",
+      "output": "840def898ba98f36"
+    },
+    "account.aiProviders.privacy.saved": {
+      "source": "7f0867944b565c14",
+      "output": "9fad6fc5e7aea87d"
+    },
+    "account.aiProviders.privacy.title": {
+      "source": "e03a17f67022e5c4",
+      "output": "7a7d68d16c88f74f"
+    },
+    "account.aiProviders.privacy.workspaceHint": {
+      "source": "e2b0f203fb8baf9d",
+      "output": "81db930b2ffa9f20"
+    },
     "account.aiProviders.problems.invalid_key": {
       "source": "069693dac160b6dd",
       "output": "cb613accda411edf"
@@ -131584,9 +133116,17 @@
       "source": "79ea3e4128a24584",
       "output": "a9ba9fa439600bd3"
     },
+    "account.aiProviders.quota.renewsAt": {
+      "source": "48069ba0a440d857",
+      "output": "181d10aed8ce27f9"
+    },
     "account.aiProviders.quota.requests": {
       "source": "5dfb5bcd667e7830",
       "output": "2c4b1b70465ad386"
+    },
+    "account.aiProviders.quota.unmeasured": {
+      "source": "3b93b5bc4eeaa55d",
+      "output": "c205514e8b842486"
     },
     "account.aiProviders.quota.usd": {
       "source": "a26cdf3a6e709124",
@@ -131632,6 +133172,10 @@
       "source": "4993ca0f6de05b74",
       "output": "62ad331f9dd22664"
     },
+    "account.aiProviders.testStored": {
+      "source": "ad2c2fe1ea424a2e",
+      "output": "ec206c434fe181f0"
+    },
     "account.aiProviders.title": {
       "source": "7f6a5079ad596334",
       "output": "0ad959d0b43d7fcc"
@@ -131639,6 +133183,42 @@
     "account.aiProviders.unavailable": {
       "source": "4545bc26c5fd8482",
       "output": "17ac6fd13999cc83"
+    },
+    "account.aiProviders.usage.deleted": {
+      "source": "32da77d5d07184df",
+      "output": "4636dcf86a119b69"
+    },
+    "account.aiProviders.usage.estimated": {
+      "source": "49626eb3a178bc04",
+      "output": "51edd32c6ad15142"
+    },
+    "account.aiProviders.usage.line": {
+      "source": "b35e98801ad2e96d",
+      "output": "7541395005ce276b"
+    },
+    "account.aiProviders.usage.none": {
+      "source": "8c601170e5d05cc3",
+      "output": "7472db416cdf082d"
+    },
+    "account.aiProviders.usage.others.SYSTEM": {
+      "source": "77105174608e4619",
+      "output": "0369a909a97151ca"
+    },
+    "account.aiProviders.usage.others.WORKSPACE": {
+      "source": "af8be513dc6d11cd",
+      "output": "283bf889bc974626"
+    },
+    "account.aiProviders.usage.others.unknown": {
+      "source": "fb42dfd8c6ea0e9c",
+      "output": "26257eed6f21a140"
+    },
+    "account.aiProviders.usage.othersTitle": {
+      "source": "cea87461ccb54063",
+      "output": "91b2a93f7d3eee27"
+    },
+    "account.aiProviders.usage.private": {
+      "source": "86c52bddf71a2d14",
+      "output": "6e8ac2a8ef23c890"
     },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
@@ -133784,6 +135364,10 @@
       "source": "04c208bc2887e045",
       "output": "541c7d7a545b4de3"
     },
+    "admin.usage.byConnection": {
+      "source": "e0e664b034eb0ef3",
+      "output": "70eb5f93cfaf3a20"
+    },
     "admin.usage.byModel": {
       "source": "c6d6b3a95ea13e9f",
       "output": "139a598170bcb10e"
@@ -133827,6 +135411,50 @@
     "admin.usage.chart.title": {
       "source": "e2904963e3437c84",
       "output": "5751f62561f6dc38"
+    },
+    "admin.usage.connectionTable.caption": {
+      "source": "182e2194abfc253a",
+      "output": "64389f84603388b9"
+    },
+    "admin.usage.connectionTable.cost": {
+      "source": "a8ddeee9f3d73108",
+      "output": "a8ddeee9f3d73108"
+    },
+    "admin.usage.connectionTable.estimated": {
+      "source": "8494f0b6db020805",
+      "output": "4915c8cf2d1940d9"
+    },
+    "admin.usage.connectionTable.payer": {
+      "source": "5ad17f79f261c569",
+      "output": "d957e414ace69e47"
+    },
+    "admin.usage.connectionTable.personalHidden": {
+      "source": "4d0e120366664afa",
+      "output": "d15801181b9b34d0"
+    },
+    "admin.usage.connectionTable.runs": {
+      "source": "3960fc83a23a77cb",
+      "output": "848f54e89660cea4"
+    },
+    "admin.usage.connectionTable.scope.SYSTEM": {
+      "source": "c3fc54aa5390dc2c",
+      "output": "9975613115f290c1"
+    },
+    "admin.usage.connectionTable.scope.USER": {
+      "source": "d146416e9b102f32",
+      "output": "54f22126ede0ac7d"
+    },
+    "admin.usage.connectionTable.scope.WORKSPACE": {
+      "source": "6a85b5763fef3b14",
+      "output": "86545a62dcbb4a9e"
+    },
+    "admin.usage.connectionTable.scope.unknown": {
+      "source": "62666ffedd6ac3ed",
+      "output": "af6bd171f75d812d"
+    },
+    "admin.usage.connectionTable.tokens": {
+      "source": "548b01939299eb30",
+      "output": "f5ae2eeb91b73ba8"
     },
     "admin.usage.cost": {
       "source": "a8ddeee9f3d73108",
@@ -139952,6 +141580,14 @@
       "source": "5e51b85a37309f13",
       "output": "892a1f0f7d1d63ad"
     },
+    "diagnostics.connectionRefused.hint.provider_not_allowed_person": {
+      "source": "84f9ae1aef9e4581",
+      "output": "ea2d2c6180fbf40e"
+    },
+    "diagnostics.connectionRefused.hint.provider_not_allowed_workspace": {
+      "source": "ebd87b4d9d576df9",
+      "output": "653b091ebe227a2b"
+    },
     "diagnostics.connectionRefused.hint.purpose_not_allowed": {
       "source": "c33e495898ed1e04",
       "output": "6c1cfa0a4d19f2ee"
@@ -139975,6 +141611,14 @@
     "diagnostics.connectionRefused.principal_required": {
       "source": "5ba19f1d6a5aafe1",
       "output": "63e9c2717d4bf4f1"
+    },
+    "diagnostics.connectionRefused.provider_not_allowed_person": {
+      "source": "b3f930a390ffb96b",
+      "output": "af8235ad1d59514a"
+    },
+    "diagnostics.connectionRefused.provider_not_allowed_workspace": {
+      "source": "ddc8e28c36028928",
+      "output": "70882a3cf8469337"
     },
     "diagnostics.connectionRefused.purpose_not_allowed": {
       "source": "de96090e27164c5b",
@@ -144940,6 +146584,10 @@
       "source": "0fc3d29894225ab5",
       "output": "715957d719f35541"
     },
+    "errors.codes.ai_privacy_from_run": {
+      "source": "9f67d3f4a5ef7e68",
+      "output": "1dc290d9befd8cb8"
+    },
     "errors.codes.ai_provider_unavailable": {
       "source": "aaee73766be57a10",
       "output": "ce5a06159b00a9ea"
@@ -148496,6 +150144,10 @@
       "source": "75d0543ce0923116",
       "output": "7112838f07f85606"
     },
+    "features.eigene-ki-verbindungen.details.p5": {
+      "source": "6780065efea05ab1",
+      "output": "1f4d941d5fd2ecff"
+    },
     "features.eigene-ki-verbindungen.summary": {
       "source": "bc56f9a9645a9464",
       "output": "3a8c2cbcc4280f3e"
@@ -149291,6 +150943,34 @@
     "features.kalenderansicht.where": {
       "source": "c641774004399bbb",
       "output": "0bcdb7217d294940"
+    },
+    "features.ki-anbieter-freigeben.details.p1": {
+      "source": "caa28a9179f3a7f7",
+      "output": "2587de622c57a990"
+    },
+    "features.ki-anbieter-freigeben.details.p2": {
+      "source": "1882a94e0c4ec675",
+      "output": "4eb7d4f6ac76823b"
+    },
+    "features.ki-anbieter-freigeben.details.p3": {
+      "source": "913a614039f31317",
+      "output": "464314efe0ce0083"
+    },
+    "features.ki-anbieter-freigeben.details.p4": {
+      "source": "87e343716e19af8d",
+      "output": "18cd0048ca6ef413"
+    },
+    "features.ki-anbieter-freigeben.summary": {
+      "source": "576d3463cb3571b1",
+      "output": "71c3caee5252c363"
+    },
+    "features.ki-anbieter-freigeben.title": {
+      "source": "71d90c423d48a59f",
+      "output": "f4684e75e9e6073b"
+    },
+    "features.ki-anbieter-freigeben.where": {
+      "source": "2013919854b1dc4b",
+      "output": "cc86a4740370d0da"
     },
     "features.ki-antwort-in-seite.details.p1": {
       "source": "dd91706ab5e7c8d7",
@@ -154016,6 +155696,114 @@
       "source": "0e7cc86372ab63a4",
       "output": "ee0894e2ce1f8d8a"
     },
+    "runInspector.billing.companions": {
+      "source": "c88218a7394600d1",
+      "output": "1f45d5c39e395e51"
+    },
+    "runInspector.billing.companionsLeftOut": {
+      "source": "14565cdc235352a3",
+      "output": "db02171e7ca708a6"
+    },
+    "runInspector.billing.companionsLeftOutNote": {
+      "source": "99e08f22056b577c",
+      "output": "f4c8b6f7ffc5504f"
+    },
+    "runInspector.billing.companionsNamed": {
+      "source": "cf2cf8ad7ebde46b",
+      "output": "1e1b9a11984dc045"
+    },
+    "runInspector.billing.companionsScope": {
+      "source": "9c39befc36a50d89",
+      "output": "8038d81d2070f638"
+    },
+    "runInspector.billing.connection": {
+      "source": "036781f17340ce47",
+      "output": "e7484c44e2a5a052"
+    },
+    "runInspector.billing.connectionDeleted": {
+      "source": "42c5603b7d3df413",
+      "output": "2284203c6e40d02c"
+    },
+    "runInspector.billing.connectionHidden": {
+      "source": "cf8a6e714381252e",
+      "output": "3eefba5ed6bba0cc"
+    },
+    "runInspector.billing.connectionNamed": {
+      "source": "fa63b4fe17321721",
+      "output": "bdc4ca300ef37b72"
+    },
+    "runInspector.billing.connectionUnknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "25ce6febb06a7b97"
+    },
+    "runInspector.billing.fallbackSteps": {
+      "source": "ac229d135095dfc3",
+      "output": "0bc557536ea12693"
+    },
+    "runInspector.billing.heading": {
+      "source": "27000d9d2f3b083a",
+      "output": "172e4eff45ef8d8f"
+    },
+    "runInspector.billing.noSecret": {
+      "source": "368396ecbbdf0bb3",
+      "output": "de7895b02a89bd9b"
+    },
+    "runInspector.billing.payer.SYSTEM": {
+      "source": "a1fa676261657c69",
+      "output": "d638e76b15e1702c"
+    },
+    "runInspector.billing.payer.WORKSPACE": {
+      "source": "dc4786c61222801d",
+      "output": "7ce99899a8543985"
+    },
+    "runInspector.billing.payer.person": {
+      "source": "ecf923ad52396ec1",
+      "output": "c019b2244a753123"
+    },
+    "runInspector.billing.payer.unknown": {
+      "source": "d19432e968ccfcee",
+      "output": "256286fb16964b92"
+    },
+    "runInspector.billing.payer.you": {
+      "source": "ae44b0cf11661bb0",
+      "output": "d765d642df45e1ad"
+    },
+    "runInspector.billing.payerLabel": {
+      "source": "5ad17f79f261c569",
+      "output": "f935e4cbcd0b8d20"
+    },
+    "runInspector.billing.provider": {
+      "source": "9080a78b3e99c70f",
+      "output": "472590ae974d4c1f"
+    },
+    "runInspector.billing.providerSwitched": {
+      "source": "ea83dda2d922bfd4",
+      "output": "5be3148346f8326f"
+    },
+    "runInspector.billing.reason": {
+      "source": "809ca00ad4fc39fa",
+      "output": "9c0ad50600704f7b"
+    },
+    "runInspector.billing.reasons.explicit": {
+      "source": "d65698359d75b772",
+      "output": "908d84c5865f80bc"
+    },
+    "runInspector.billing.reasons.personal_fallback": {
+      "source": "d319339b8c8e04f3",
+      "output": "79b032db95ac142a"
+    },
+    "runInspector.billing.reasons.policy": {
+      "source": "2501e06acf72e1d3",
+      "output": "d0a91139d83b3939"
+    },
+    "runInspector.billing.reasons.subscription_fallback": {
+      "source": "e44496ef7923884b",
+      "output": "b8d1a70d9867fde0"
+    },
+    "runInspector.billing.reasons.unknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "25ce6febb06a7b97"
+    },
     "runInspector.context.heading": {
       "source": "a742a9b73719bcd5",
       "output": "9112676d309ec87f"
@@ -154520,6 +156308,14 @@
       "source": "d3def84ac6b2b248",
       "output": "7ecc61f66f55616b"
     },
+    "runInspector.timeline.connectionCompanion": {
+      "source": "7f98ac63685e6cd6",
+      "output": "4a18f849de7f1b13"
+    },
+    "runInspector.timeline.connectionCompanionLeftOut": {
+      "source": "502cd488a61f94d4",
+      "output": "4e946394414b2d96"
+    },
     "runInspector.timeline.connectionFallback": {
       "source": "8752f46450569b09",
       "output": "0344982b76461ebb"
@@ -154533,8 +156329,8 @@
       "output": "f2326849f6a3aba1"
     },
     "runInspector.timeline.connectionReason": {
-      "source": "a9afbef9069aed09",
-      "output": "fd91e20e4a0b9f07"
+      "source": "977a5d46bce34f3d",
+      "output": "b6352d36a6084eea"
     },
     "runInspector.timeline.connectionRefusedBy": {
       "source": "cd9c35fd1604d9e9",
@@ -156820,6 +158616,22 @@
       "source": "d1fed0ac4445c652",
       "output": "d6e1d28ceaa19c09"
     },
+    "settings.keys.ai.providerClineAllowed.help": {
+      "source": "3bd290a399e494cc",
+      "output": "abbc0afe4c0788f9"
+    },
+    "settings.keys.ai.providerClineAllowed.label": {
+      "source": "d6f0dd6e08e17afa",
+      "output": "3073cf8f89d517bc"
+    },
+    "settings.keys.ai.providerOpenrouterAllowed.help": {
+      "source": "0be8766366cf61cf",
+      "output": "f5a5b573303f26b3"
+    },
+    "settings.keys.ai.providerOpenrouterAllowed.label": {
+      "source": "9648a0d6d26c1c5a",
+      "output": "c8df5884edd71b33"
+    },
     "settings.keys.ai.providerRouting.help": {
       "source": "ede164c32074a97a",
       "output": "c0e30f12309f2fe1"
@@ -156827,6 +158639,14 @@
     "settings.keys.ai.providerRouting.label": {
       "source": "c6d5227eeb35a6b9",
       "output": "7e500b588012f1b7"
+    },
+    "settings.keys.ai.providerSyntheticAllowed.help": {
+      "source": "748f181c83bb4ceb",
+      "output": "ab8837b934e90126"
+    },
+    "settings.keys.ai.providerSyntheticAllowed.label": {
+      "source": "d1007afdfff7d768",
+      "output": "d8803a79e261144d"
     },
     "settings.keys.ai.runPayloadRetentionDays.help": {
       "source": "bdd45d5a308d9cdf",
@@ -160817,8 +162637,8 @@
       "output": "2f63211750b3518c"
     },
     "shell.paletteCommands.settingsSections.providers.keywords": {
-      "source": "63e62667f63fb322",
-      "output": "827e036e31dc8c8e"
+      "source": "201bc8919bce308c",
+      "output": "348b9a4648d74b94"
     },
     "shell.paletteCommands.settingsSections.providers.label": {
       "source": "f15a4f674d28b8c8",
@@ -164306,6 +166126,54 @@
       "source": "aa9ea118c38e5541",
       "output": "b94882b714fb7a7a"
     },
+    "account.aiProviders.dataProcessing.country": {
+      "source": "a0ef4b0f80e9919a",
+      "output": "507548694a953016"
+    },
+    "account.aiProviders.dataProcessing.countryUnknown": {
+      "source": "56ec437c50a981ed",
+      "output": "31f913310a2fe595"
+    },
+    "account.aiProviders.dataProcessing.disclaimer": {
+      "source": "b88eb31263a11cf8",
+      "output": "f21e51632608bff7"
+    },
+    "account.aiProviders.dataProcessing.notRead": {
+      "source": "524caa62eec13222",
+      "output": "ff25c8f437aa1c4a"
+    },
+    "account.aiProviders.dataProcessing.readOn": {
+      "source": "0792fe2470b9141c",
+      "output": "d5625101e4b0dc87"
+    },
+    "account.aiProviders.dataProcessing.retention.deleted_after_request": {
+      "source": "64fda80e8cef72e1",
+      "output": "19194a602b816754"
+    },
+    "account.aiProviders.dataProcessing.retention.depends_on_routed_provider": {
+      "source": "dc0bbed0bcac5bf4",
+      "output": "ab4b1ccd7df5c480"
+    },
+    "account.aiProviders.dataProcessing.retention.unknown": {
+      "source": "1f6b3cf5af002c4f",
+      "output": "7d9d7ab27fd4a5ce"
+    },
+    "account.aiProviders.dataProcessing.title": {
+      "source": "50bcc3d4a7c5176f",
+      "output": "2baee6ef8b0501ba"
+    },
+    "account.aiProviders.dataProcessing.training.depends_on_routed_provider": {
+      "source": "145ce19cc780aa41",
+      "output": "475c2a9b2a69990c"
+    },
+    "account.aiProviders.dataProcessing.training.no": {
+      "source": "cca2b749c50ba8c1",
+      "output": "01748cee567c07b3"
+    },
+    "account.aiProviders.dataProcessing.training.unknown": {
+      "source": "b848173d1cc83fd9",
+      "output": "f4e2e0a1b74198a4"
+    },
     "account.aiProviders.delete": {
       "source": "6c2d352161df5809",
       "output": "ae2d7e6c046a5b00"
@@ -164398,6 +166266,34 @@
       "source": "394366cd95e2d034",
       "output": "1971c6e3537a6ae6"
     },
+    "account.aiProviders.privacy.all": {
+      "source": "5f61266ef6e9d859",
+      "output": "d4f460f455ccd764"
+    },
+    "account.aiProviders.privacy.intro": {
+      "source": "2d5fa03ff1bbd547",
+      "output": "5f4cd4728bb1c775"
+    },
+    "account.aiProviders.privacy.lastOne": {
+      "source": "8aec90918aad2675",
+      "output": "dff1a10a4dd571f4"
+    },
+    "account.aiProviders.privacy.reset": {
+      "source": "d91bd735c0b693f8",
+      "output": "467d1c31fc02d1c9"
+    },
+    "account.aiProviders.privacy.saved": {
+      "source": "7f0867944b565c14",
+      "output": "33fd8135079c7d05"
+    },
+    "account.aiProviders.privacy.title": {
+      "source": "e03a17f67022e5c4",
+      "output": "44460b8128c4fa4d"
+    },
+    "account.aiProviders.privacy.workspaceHint": {
+      "source": "e2b0f203fb8baf9d",
+      "output": "7e89a9658ce91db7"
+    },
     "account.aiProviders.problems.invalid_key": {
       "source": "069693dac160b6dd",
       "output": "897d277d02884987"
@@ -164442,9 +166338,17 @@
       "source": "79ea3e4128a24584",
       "output": "a97793acd5f9f27d"
     },
+    "account.aiProviders.quota.renewsAt": {
+      "source": "48069ba0a440d857",
+      "output": "8df6424472109fda"
+    },
     "account.aiProviders.quota.requests": {
       "source": "5dfb5bcd667e7830",
       "output": "36dbebb60b920d50"
+    },
+    "account.aiProviders.quota.unmeasured": {
+      "source": "3b93b5bc4eeaa55d",
+      "output": "be3eb69165c4d1ef"
     },
     "account.aiProviders.quota.usd": {
       "source": "a26cdf3a6e709124",
@@ -164490,6 +166394,10 @@
       "source": "4993ca0f6de05b74",
       "output": "9e0f79dad6e8d614"
     },
+    "account.aiProviders.testStored": {
+      "source": "ad2c2fe1ea424a2e",
+      "output": "4c0867ab9a9d6426"
+    },
     "account.aiProviders.title": {
       "source": "7f6a5079ad596334",
       "output": "d0b7cce981b5e5cb"
@@ -164497,6 +166405,42 @@
     "account.aiProviders.unavailable": {
       "source": "4545bc26c5fd8482",
       "output": "81e4ff3a4bfbba31"
+    },
+    "account.aiProviders.usage.deleted": {
+      "source": "32da77d5d07184df",
+      "output": "3aa97e3f4ab5b928"
+    },
+    "account.aiProviders.usage.estimated": {
+      "source": "49626eb3a178bc04",
+      "output": "46f46605f9f94c67"
+    },
+    "account.aiProviders.usage.line": {
+      "source": "b35e98801ad2e96d",
+      "output": "9dc6a1d347d9789b"
+    },
+    "account.aiProviders.usage.none": {
+      "source": "8c601170e5d05cc3",
+      "output": "3d0c169fb2c00455"
+    },
+    "account.aiProviders.usage.others.SYSTEM": {
+      "source": "77105174608e4619",
+      "output": "21ddc642a3c076b5"
+    },
+    "account.aiProviders.usage.others.WORKSPACE": {
+      "source": "af8be513dc6d11cd",
+      "output": "42ca0150197d8323"
+    },
+    "account.aiProviders.usage.others.unknown": {
+      "source": "fb42dfd8c6ea0e9c",
+      "output": "f309547b6d88508e"
+    },
+    "account.aiProviders.usage.othersTitle": {
+      "source": "cea87461ccb54063",
+      "output": "7d1ca5c36b12ac19"
+    },
+    "account.aiProviders.usage.private": {
+      "source": "86c52bddf71a2d14",
+      "output": "65dca52b55d7b625"
     },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
@@ -166642,6 +168586,10 @@
       "source": "04c208bc2887e045",
       "output": "7fa54166d53ca9bc"
     },
+    "admin.usage.byConnection": {
+      "source": "e0e664b034eb0ef3",
+      "output": "52a1d48f68087805"
+    },
     "admin.usage.byModel": {
       "source": "c6d6b3a95ea13e9f",
       "output": "c2469bd460066f40"
@@ -166685,6 +168633,50 @@
     "admin.usage.chart.title": {
       "source": "e2904963e3437c84",
       "output": "6aee5f8574e6c12f"
+    },
+    "admin.usage.connectionTable.caption": {
+      "source": "182e2194abfc253a",
+      "output": "95d7920519a2aa29"
+    },
+    "admin.usage.connectionTable.cost": {
+      "source": "a8ddeee9f3d73108",
+      "output": "2eb95f34dc36bfd8"
+    },
+    "admin.usage.connectionTable.estimated": {
+      "source": "8494f0b6db020805",
+      "output": "aefef007d51d11fd"
+    },
+    "admin.usage.connectionTable.payer": {
+      "source": "5ad17f79f261c569",
+      "output": "62d6c72aa105df69"
+    },
+    "admin.usage.connectionTable.personalHidden": {
+      "source": "4d0e120366664afa",
+      "output": "16f0de0fcccccdd1"
+    },
+    "admin.usage.connectionTable.runs": {
+      "source": "3960fc83a23a77cb",
+      "output": "95fe86d1ffd6577c"
+    },
+    "admin.usage.connectionTable.scope.SYSTEM": {
+      "source": "c3fc54aa5390dc2c",
+      "output": "78f60b4f139e1b15"
+    },
+    "admin.usage.connectionTable.scope.USER": {
+      "source": "d146416e9b102f32",
+      "output": "f7ca9b0803335dfa"
+    },
+    "admin.usage.connectionTable.scope.WORKSPACE": {
+      "source": "6a85b5763fef3b14",
+      "output": "6b7b555739c94f2c"
+    },
+    "admin.usage.connectionTable.scope.unknown": {
+      "source": "62666ffedd6ac3ed",
+      "output": "2771cac2dddad8da"
+    },
+    "admin.usage.connectionTable.tokens": {
+      "source": "548b01939299eb30",
+      "output": "c782f0a9c3ef2f8f"
     },
     "admin.usage.cost": {
       "source": "a8ddeee9f3d73108",
@@ -172810,6 +174802,14 @@
       "source": "5e51b85a37309f13",
       "output": "65ed515ec22727b1"
     },
+    "diagnostics.connectionRefused.hint.provider_not_allowed_person": {
+      "source": "84f9ae1aef9e4581",
+      "output": "2aa9a1d7fd51f450"
+    },
+    "diagnostics.connectionRefused.hint.provider_not_allowed_workspace": {
+      "source": "ebd87b4d9d576df9",
+      "output": "f213c24a1fd95f83"
+    },
     "diagnostics.connectionRefused.hint.purpose_not_allowed": {
       "source": "c33e495898ed1e04",
       "output": "3619efeba3bdd97c"
@@ -172833,6 +174833,14 @@
     "diagnostics.connectionRefused.principal_required": {
       "source": "5ba19f1d6a5aafe1",
       "output": "63c68f471be679df"
+    },
+    "diagnostics.connectionRefused.provider_not_allowed_person": {
+      "source": "b3f930a390ffb96b",
+      "output": "41dd75b4b92cdf0b"
+    },
+    "diagnostics.connectionRefused.provider_not_allowed_workspace": {
+      "source": "ddc8e28c36028928",
+      "output": "9fd4398001b7d768"
     },
     "diagnostics.connectionRefused.purpose_not_allowed": {
       "source": "de96090e27164c5b",
@@ -177798,6 +179806,10 @@
       "source": "0fc3d29894225ab5",
       "output": "32f9b88e7847eada"
     },
+    "errors.codes.ai_privacy_from_run": {
+      "source": "9f67d3f4a5ef7e68",
+      "output": "6f1a204e26ac4db6"
+    },
     "errors.codes.ai_provider_unavailable": {
       "source": "aaee73766be57a10",
       "output": "d5d1eb3b3829bfdb"
@@ -181354,6 +183366,10 @@
       "source": "75d0543ce0923116",
       "output": "89035571eb35730e"
     },
+    "features.eigene-ki-verbindungen.details.p5": {
+      "source": "6780065efea05ab1",
+      "output": "f9b53aa34915ce31"
+    },
     "features.eigene-ki-verbindungen.summary": {
       "source": "bc56f9a9645a9464",
       "output": "806e2e286532bea1"
@@ -182149,6 +184165,34 @@
     "features.kalenderansicht.where": {
       "source": "c641774004399bbb",
       "output": "87848b8bcd7f8af8"
+    },
+    "features.ki-anbieter-freigeben.details.p1": {
+      "source": "caa28a9179f3a7f7",
+      "output": "71aa3a8392287aa3"
+    },
+    "features.ki-anbieter-freigeben.details.p2": {
+      "source": "1882a94e0c4ec675",
+      "output": "dcd56f367c5d78c8"
+    },
+    "features.ki-anbieter-freigeben.details.p3": {
+      "source": "913a614039f31317",
+      "output": "e8b341e2181f27f3"
+    },
+    "features.ki-anbieter-freigeben.details.p4": {
+      "source": "87e343716e19af8d",
+      "output": "aec860d83f187a92"
+    },
+    "features.ki-anbieter-freigeben.summary": {
+      "source": "576d3463cb3571b1",
+      "output": "33857fc5f23130fa"
+    },
+    "features.ki-anbieter-freigeben.title": {
+      "source": "71d90c423d48a59f",
+      "output": "3f1196c0982e713d"
+    },
+    "features.ki-anbieter-freigeben.where": {
+      "source": "2013919854b1dc4b",
+      "output": "ba4d6d6c4af086e3"
     },
     "features.ki-antwort-in-seite.details.p1": {
       "source": "dd91706ab5e7c8d7",
@@ -186874,6 +188918,114 @@
       "source": "0e7cc86372ab63a4",
       "output": "aec43e6910670165"
     },
+    "runInspector.billing.companions": {
+      "source": "c88218a7394600d1",
+      "output": "1adbd098d9d6fe07"
+    },
+    "runInspector.billing.companionsLeftOut": {
+      "source": "14565cdc235352a3",
+      "output": "f109096899098695"
+    },
+    "runInspector.billing.companionsLeftOutNote": {
+      "source": "99e08f22056b577c",
+      "output": "9e59f4d557509bf3"
+    },
+    "runInspector.billing.companionsNamed": {
+      "source": "cf2cf8ad7ebde46b",
+      "output": "430e6e85c00c2c89"
+    },
+    "runInspector.billing.companionsScope": {
+      "source": "9c39befc36a50d89",
+      "output": "77cb80a214d55d67"
+    },
+    "runInspector.billing.connection": {
+      "source": "036781f17340ce47",
+      "output": "277c8be329eeb482"
+    },
+    "runInspector.billing.connectionDeleted": {
+      "source": "42c5603b7d3df413",
+      "output": "17ef54ca7a341de5"
+    },
+    "runInspector.billing.connectionHidden": {
+      "source": "cf8a6e714381252e",
+      "output": "d645d41cb496beb3"
+    },
+    "runInspector.billing.connectionNamed": {
+      "source": "fa63b4fe17321721",
+      "output": "2ec7c69bd810764b"
+    },
+    "runInspector.billing.connectionUnknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "08895d60f160538a"
+    },
+    "runInspector.billing.fallbackSteps": {
+      "source": "ac229d135095dfc3",
+      "output": "7f61c7ee9f166033"
+    },
+    "runInspector.billing.heading": {
+      "source": "27000d9d2f3b083a",
+      "output": "69b6c7248a8fe7ac"
+    },
+    "runInspector.billing.noSecret": {
+      "source": "368396ecbbdf0bb3",
+      "output": "0b4b9c1136c0919d"
+    },
+    "runInspector.billing.payer.SYSTEM": {
+      "source": "a1fa676261657c69",
+      "output": "8d3aee95068ef901"
+    },
+    "runInspector.billing.payer.WORKSPACE": {
+      "source": "dc4786c61222801d",
+      "output": "226da61b3d103545"
+    },
+    "runInspector.billing.payer.person": {
+      "source": "ecf923ad52396ec1",
+      "output": "e0fbb877ddf22008"
+    },
+    "runInspector.billing.payer.unknown": {
+      "source": "d19432e968ccfcee",
+      "output": "8504b8e6a7d6b3bd"
+    },
+    "runInspector.billing.payer.you": {
+      "source": "ae44b0cf11661bb0",
+      "output": "1f1e6d60e4c8cb7c"
+    },
+    "runInspector.billing.payerLabel": {
+      "source": "5ad17f79f261c569",
+      "output": "62d6c72aa105df69"
+    },
+    "runInspector.billing.provider": {
+      "source": "9080a78b3e99c70f",
+      "output": "917e6aa3eaba26e1"
+    },
+    "runInspector.billing.providerSwitched": {
+      "source": "ea83dda2d922bfd4",
+      "output": "32c8d832c618ba8e"
+    },
+    "runInspector.billing.reason": {
+      "source": "809ca00ad4fc39fa",
+      "output": "dbbd09b15865fb4e"
+    },
+    "runInspector.billing.reasons.explicit": {
+      "source": "d65698359d75b772",
+      "output": "73a92b279ae22e06"
+    },
+    "runInspector.billing.reasons.personal_fallback": {
+      "source": "d319339b8c8e04f3",
+      "output": "4c8ed7e767950378"
+    },
+    "runInspector.billing.reasons.policy": {
+      "source": "2501e06acf72e1d3",
+      "output": "4193c3b91cf7ac22"
+    },
+    "runInspector.billing.reasons.subscription_fallback": {
+      "source": "e44496ef7923884b",
+      "output": "ec35c4b64ddc6cd3"
+    },
+    "runInspector.billing.reasons.unknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "08895d60f160538a"
+    },
     "runInspector.context.heading": {
       "source": "a742a9b73719bcd5",
       "output": "dddaee12ac4a1d3c"
@@ -187378,6 +189530,14 @@
       "source": "d3def84ac6b2b248",
       "output": "adee59db0062ad76"
     },
+    "runInspector.timeline.connectionCompanion": {
+      "source": "7f98ac63685e6cd6",
+      "output": "a48a875ceef33970"
+    },
+    "runInspector.timeline.connectionCompanionLeftOut": {
+      "source": "502cd488a61f94d4",
+      "output": "172af7decc1357ef"
+    },
     "runInspector.timeline.connectionFallback": {
       "source": "8752f46450569b09",
       "output": "839bbaa015c8710d"
@@ -187391,8 +189551,8 @@
       "output": "f2326849f6a3aba1"
     },
     "runInspector.timeline.connectionReason": {
-      "source": "a9afbef9069aed09",
-      "output": "7b45fb91df3d228e"
+      "source": "977a5d46bce34f3d",
+      "output": "9cac058ae3a8315f"
     },
     "runInspector.timeline.connectionRefusedBy": {
       "source": "cd9c35fd1604d9e9",
@@ -189678,6 +191838,22 @@
       "source": "d1fed0ac4445c652",
       "output": "0b37c709026ea483"
     },
+    "settings.keys.ai.providerClineAllowed.help": {
+      "source": "3bd290a399e494cc",
+      "output": "1131dfa2d4bac079"
+    },
+    "settings.keys.ai.providerClineAllowed.label": {
+      "source": "d6f0dd6e08e17afa",
+      "output": "e7a0bde88467815f"
+    },
+    "settings.keys.ai.providerOpenrouterAllowed.help": {
+      "source": "0be8766366cf61cf",
+      "output": "d7b04076ba147b79"
+    },
+    "settings.keys.ai.providerOpenrouterAllowed.label": {
+      "source": "9648a0d6d26c1c5a",
+      "output": "3b0d49deea8af5a4"
+    },
     "settings.keys.ai.providerRouting.help": {
       "source": "ede164c32074a97a",
       "output": "35dbe38cd9e6327e"
@@ -189685,6 +191861,14 @@
     "settings.keys.ai.providerRouting.label": {
       "source": "c6d5227eeb35a6b9",
       "output": "80dacff1bf83dd14"
+    },
+    "settings.keys.ai.providerSyntheticAllowed.help": {
+      "source": "748f181c83bb4ceb",
+      "output": "0dc90addd0d63fca"
+    },
+    "settings.keys.ai.providerSyntheticAllowed.label": {
+      "source": "d1007afdfff7d768",
+      "output": "40cadde138e89a0c"
     },
     "settings.keys.ai.runPayloadRetentionDays.help": {
       "source": "bdd45d5a308d9cdf",
@@ -193675,8 +195859,8 @@
       "output": "1459052e0cef74e6"
     },
     "shell.paletteCommands.settingsSections.providers.keywords": {
-      "source": "63e62667f63fb322",
-      "output": "5922cdc72c94355d"
+      "source": "201bc8919bce308c",
+      "output": "c6fbdfe52ce68d71"
     },
     "shell.paletteCommands.settingsSections.providers.label": {
       "source": "f15a4f674d28b8c8",
@@ -197164,6 +199348,54 @@
       "source": "aa9ea118c38e5541",
       "output": "887188716651947e"
     },
+    "account.aiProviders.dataProcessing.country": {
+      "source": "a0ef4b0f80e9919a",
+      "output": "fa8036dcb4a995d7"
+    },
+    "account.aiProviders.dataProcessing.countryUnknown": {
+      "source": "56ec437c50a981ed",
+      "output": "30e9a5c1897cf8b1"
+    },
+    "account.aiProviders.dataProcessing.disclaimer": {
+      "source": "b88eb31263a11cf8",
+      "output": "091be97185e76e30"
+    },
+    "account.aiProviders.dataProcessing.notRead": {
+      "source": "524caa62eec13222",
+      "output": "8c11fb3b17ae3598"
+    },
+    "account.aiProviders.dataProcessing.readOn": {
+      "source": "0792fe2470b9141c",
+      "output": "8ab0c68b90f4da9d"
+    },
+    "account.aiProviders.dataProcessing.retention.deleted_after_request": {
+      "source": "64fda80e8cef72e1",
+      "output": "e4b33d1cd4620a1c"
+    },
+    "account.aiProviders.dataProcessing.retention.depends_on_routed_provider": {
+      "source": "dc0bbed0bcac5bf4",
+      "output": "bce0a88bc5163a11"
+    },
+    "account.aiProviders.dataProcessing.retention.unknown": {
+      "source": "1f6b3cf5af002c4f",
+      "output": "17a301655b183224"
+    },
+    "account.aiProviders.dataProcessing.title": {
+      "source": "50bcc3d4a7c5176f",
+      "output": "0d08c073208d1688"
+    },
+    "account.aiProviders.dataProcessing.training.depends_on_routed_provider": {
+      "source": "145ce19cc780aa41",
+      "output": "6085e4a33d15398c"
+    },
+    "account.aiProviders.dataProcessing.training.no": {
+      "source": "cca2b749c50ba8c1",
+      "output": "e8e380f571df796d"
+    },
+    "account.aiProviders.dataProcessing.training.unknown": {
+      "source": "b848173d1cc83fd9",
+      "output": "93463aa6bbb430b1"
+    },
     "account.aiProviders.delete": {
       "source": "6c2d352161df5809",
       "output": "8b19518ff49b2e29"
@@ -197256,6 +199488,34 @@
       "source": "394366cd95e2d034",
       "output": "303cbe14361e56f6"
     },
+    "account.aiProviders.privacy.all": {
+      "source": "5f61266ef6e9d859",
+      "output": "24a1e63c343deaad"
+    },
+    "account.aiProviders.privacy.intro": {
+      "source": "2d5fa03ff1bbd547",
+      "output": "a03df96c52825a8d"
+    },
+    "account.aiProviders.privacy.lastOne": {
+      "source": "8aec90918aad2675",
+      "output": "425482427cad4187"
+    },
+    "account.aiProviders.privacy.reset": {
+      "source": "d91bd735c0b693f8",
+      "output": "62c6bfc496505014"
+    },
+    "account.aiProviders.privacy.saved": {
+      "source": "7f0867944b565c14",
+      "output": "024860673af9db25"
+    },
+    "account.aiProviders.privacy.title": {
+      "source": "e03a17f67022e5c4",
+      "output": "16318cb6871498e0"
+    },
+    "account.aiProviders.privacy.workspaceHint": {
+      "source": "e2b0f203fb8baf9d",
+      "output": "cab7b7466bc275a8"
+    },
     "account.aiProviders.problems.invalid_key": {
       "source": "069693dac160b6dd",
       "output": "4f9e5a7746410774"
@@ -197300,9 +199560,17 @@
       "source": "79ea3e4128a24584",
       "output": "97ad8f2e78f19388"
     },
+    "account.aiProviders.quota.renewsAt": {
+      "source": "48069ba0a440d857",
+      "output": "21f1b21339200fd0"
+    },
     "account.aiProviders.quota.requests": {
       "source": "5dfb5bcd667e7830",
       "output": "07d0b754cc7cc62b"
+    },
+    "account.aiProviders.quota.unmeasured": {
+      "source": "3b93b5bc4eeaa55d",
+      "output": "211e0523f851fc50"
     },
     "account.aiProviders.quota.usd": {
       "source": "a26cdf3a6e709124",
@@ -197348,6 +199616,10 @@
       "source": "4993ca0f6de05b74",
       "output": "e70580e01f1b4cc2"
     },
+    "account.aiProviders.testStored": {
+      "source": "ad2c2fe1ea424a2e",
+      "output": "f8e4acf350702a0e"
+    },
     "account.aiProviders.title": {
       "source": "7f6a5079ad596334",
       "output": "8e40f88c3718ab69"
@@ -197355,6 +199627,42 @@
     "account.aiProviders.unavailable": {
       "source": "4545bc26c5fd8482",
       "output": "a53cbe3d844d3dec"
+    },
+    "account.aiProviders.usage.deleted": {
+      "source": "32da77d5d07184df",
+      "output": "6323a899809d1d63"
+    },
+    "account.aiProviders.usage.estimated": {
+      "source": "49626eb3a178bc04",
+      "output": "becfe12fa126a74c"
+    },
+    "account.aiProviders.usage.line": {
+      "source": "b35e98801ad2e96d",
+      "output": "4f3092fd2fa0f469"
+    },
+    "account.aiProviders.usage.none": {
+      "source": "8c601170e5d05cc3",
+      "output": "abf19358bc3caa25"
+    },
+    "account.aiProviders.usage.others.SYSTEM": {
+      "source": "77105174608e4619",
+      "output": "73e03d6da432bbb7"
+    },
+    "account.aiProviders.usage.others.WORKSPACE": {
+      "source": "af8be513dc6d11cd",
+      "output": "07cf861e7536d175"
+    },
+    "account.aiProviders.usage.others.unknown": {
+      "source": "fb42dfd8c6ea0e9c",
+      "output": "dcd0dda4db3c2a95"
+    },
+    "account.aiProviders.usage.othersTitle": {
+      "source": "cea87461ccb54063",
+      "output": "d3fc583facaf44c6"
+    },
+    "account.aiProviders.usage.private": {
+      "source": "86c52bddf71a2d14",
+      "output": "9b4da57014930db8"
     },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
@@ -199500,6 +201808,10 @@
       "source": "04c208bc2887e045",
       "output": "9243469b53180806"
     },
+    "admin.usage.byConnection": {
+      "source": "e0e664b034eb0ef3",
+      "output": "71b004c712b4ca3c"
+    },
     "admin.usage.byModel": {
       "source": "c6d6b3a95ea13e9f",
       "output": "1f74dd228add87b5"
@@ -199543,6 +201855,50 @@
     "admin.usage.chart.title": {
       "source": "e2904963e3437c84",
       "output": "1476cfb1dd8bc251"
+    },
+    "admin.usage.connectionTable.caption": {
+      "source": "182e2194abfc253a",
+      "output": "3279cebede2a631d"
+    },
+    "admin.usage.connectionTable.cost": {
+      "source": "a8ddeee9f3d73108",
+      "output": "2eadc5de57bba102"
+    },
+    "admin.usage.connectionTable.estimated": {
+      "source": "8494f0b6db020805",
+      "output": "9cf2e615ce01d285"
+    },
+    "admin.usage.connectionTable.payer": {
+      "source": "5ad17f79f261c569",
+      "output": "afa0d1d6b8bdcf8f"
+    },
+    "admin.usage.connectionTable.personalHidden": {
+      "source": "4d0e120366664afa",
+      "output": "52a507b5dbe291a5"
+    },
+    "admin.usage.connectionTable.runs": {
+      "source": "3960fc83a23a77cb",
+      "output": "a2cccb06b1235210"
+    },
+    "admin.usage.connectionTable.scope.SYSTEM": {
+      "source": "c3fc54aa5390dc2c",
+      "output": "21fcc6cd4328ecd7"
+    },
+    "admin.usage.connectionTable.scope.USER": {
+      "source": "d146416e9b102f32",
+      "output": "185993780eacfb75"
+    },
+    "admin.usage.connectionTable.scope.WORKSPACE": {
+      "source": "6a85b5763fef3b14",
+      "output": "eafcdf825d56b016"
+    },
+    "admin.usage.connectionTable.scope.unknown": {
+      "source": "62666ffedd6ac3ed",
+      "output": "3f4900243745980a"
+    },
+    "admin.usage.connectionTable.tokens": {
+      "source": "548b01939299eb30",
+      "output": "8e02af8695d5f98d"
     },
     "admin.usage.cost": {
       "source": "a8ddeee9f3d73108",
@@ -205668,6 +208024,14 @@
       "source": "5e51b85a37309f13",
       "output": "0c5ddf10d3d4eba2"
     },
+    "diagnostics.connectionRefused.hint.provider_not_allowed_person": {
+      "source": "84f9ae1aef9e4581",
+      "output": "cb56b2929d9b7dd9"
+    },
+    "diagnostics.connectionRefused.hint.provider_not_allowed_workspace": {
+      "source": "ebd87b4d9d576df9",
+      "output": "bc3711d402cf628a"
+    },
     "diagnostics.connectionRefused.hint.purpose_not_allowed": {
       "source": "c33e495898ed1e04",
       "output": "ff1804675d3516fc"
@@ -205691,6 +208055,14 @@
     "diagnostics.connectionRefused.principal_required": {
       "source": "5ba19f1d6a5aafe1",
       "output": "17b5c7914608daf3"
+    },
+    "diagnostics.connectionRefused.provider_not_allowed_person": {
+      "source": "b3f930a390ffb96b",
+      "output": "50fea1412d2a72b5"
+    },
+    "diagnostics.connectionRefused.provider_not_allowed_workspace": {
+      "source": "ddc8e28c36028928",
+      "output": "ec9c50f5f8f9ae01"
     },
     "diagnostics.connectionRefused.purpose_not_allowed": {
       "source": "de96090e27164c5b",
@@ -210656,6 +213028,10 @@
       "source": "0fc3d29894225ab5",
       "output": "cd9219aeb903151d"
     },
+    "errors.codes.ai_privacy_from_run": {
+      "source": "9f67d3f4a5ef7e68",
+      "output": "f2b40b2a2f4d4a56"
+    },
     "errors.codes.ai_provider_unavailable": {
       "source": "aaee73766be57a10",
       "output": "661618afc6f05f2b"
@@ -214212,6 +216588,10 @@
       "source": "75d0543ce0923116",
       "output": "d791e703cfe25517"
     },
+    "features.eigene-ki-verbindungen.details.p5": {
+      "source": "6780065efea05ab1",
+      "output": "ca10f6d922798933"
+    },
     "features.eigene-ki-verbindungen.summary": {
       "source": "bc56f9a9645a9464",
       "output": "c685e838967bd988"
@@ -215007,6 +217387,34 @@
     "features.kalenderansicht.where": {
       "source": "c641774004399bbb",
       "output": "f6fae332986af6f5"
+    },
+    "features.ki-anbieter-freigeben.details.p1": {
+      "source": "caa28a9179f3a7f7",
+      "output": "ebe0f68d82edbc13"
+    },
+    "features.ki-anbieter-freigeben.details.p2": {
+      "source": "1882a94e0c4ec675",
+      "output": "0d1d3b463f92411f"
+    },
+    "features.ki-anbieter-freigeben.details.p3": {
+      "source": "913a614039f31317",
+      "output": "88b9b2e4e4e04b6e"
+    },
+    "features.ki-anbieter-freigeben.details.p4": {
+      "source": "87e343716e19af8d",
+      "output": "439f4ac38132df6b"
+    },
+    "features.ki-anbieter-freigeben.summary": {
+      "source": "576d3463cb3571b1",
+      "output": "f8158bdf6110ae3c"
+    },
+    "features.ki-anbieter-freigeben.title": {
+      "source": "71d90c423d48a59f",
+      "output": "414e9533dfef98a7"
+    },
+    "features.ki-anbieter-freigeben.where": {
+      "source": "2013919854b1dc4b",
+      "output": "abe55bde3c25cecc"
     },
     "features.ki-antwort-in-seite.details.p1": {
       "source": "dd91706ab5e7c8d7",
@@ -219732,6 +222140,114 @@
       "source": "0e7cc86372ab63a4",
       "output": "9dfc78089189728b"
     },
+    "runInspector.billing.companions": {
+      "source": "c88218a7394600d1",
+      "output": "d8a3caed329c2022"
+    },
+    "runInspector.billing.companionsLeftOut": {
+      "source": "14565cdc235352a3",
+      "output": "de113109063be97d"
+    },
+    "runInspector.billing.companionsLeftOutNote": {
+      "source": "99e08f22056b577c",
+      "output": "25261fa197357d83"
+    },
+    "runInspector.billing.companionsNamed": {
+      "source": "cf2cf8ad7ebde46b",
+      "output": "c2af8e4239ad5f02"
+    },
+    "runInspector.billing.companionsScope": {
+      "source": "9c39befc36a50d89",
+      "output": "666d8b9baf5e51f2"
+    },
+    "runInspector.billing.connection": {
+      "source": "036781f17340ce47",
+      "output": "91fa246e0e1e1fe8"
+    },
+    "runInspector.billing.connectionDeleted": {
+      "source": "42c5603b7d3df413",
+      "output": "34ef36ec0fd02779"
+    },
+    "runInspector.billing.connectionHidden": {
+      "source": "cf8a6e714381252e",
+      "output": "162e429042858068"
+    },
+    "runInspector.billing.connectionNamed": {
+      "source": "fa63b4fe17321721",
+      "output": "f76573ef89ef8114"
+    },
+    "runInspector.billing.connectionUnknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "566f6fdcdb09b173"
+    },
+    "runInspector.billing.fallbackSteps": {
+      "source": "ac229d135095dfc3",
+      "output": "079eb89364e5ffa9"
+    },
+    "runInspector.billing.heading": {
+      "source": "27000d9d2f3b083a",
+      "output": "23dd3ffa8b3ba663"
+    },
+    "runInspector.billing.noSecret": {
+      "source": "368396ecbbdf0bb3",
+      "output": "af22f6ba80241c7c"
+    },
+    "runInspector.billing.payer.SYSTEM": {
+      "source": "a1fa676261657c69",
+      "output": "ba2bf283f150c9bf"
+    },
+    "runInspector.billing.payer.WORKSPACE": {
+      "source": "dc4786c61222801d",
+      "output": "d415ed3a41dfaf89"
+    },
+    "runInspector.billing.payer.person": {
+      "source": "ecf923ad52396ec1",
+      "output": "09098e7be27f2b4c"
+    },
+    "runInspector.billing.payer.unknown": {
+      "source": "d19432e968ccfcee",
+      "output": "b321425e23fe342a"
+    },
+    "runInspector.billing.payer.you": {
+      "source": "ae44b0cf11661bb0",
+      "output": "f8da379c78d9da9b"
+    },
+    "runInspector.billing.payerLabel": {
+      "source": "5ad17f79f261c569",
+      "output": "a6a8f727d4c83062"
+    },
+    "runInspector.billing.provider": {
+      "source": "9080a78b3e99c70f",
+      "output": "07f24ce4889ab7fd"
+    },
+    "runInspector.billing.providerSwitched": {
+      "source": "ea83dda2d922bfd4",
+      "output": "5d662c66ac2e3479"
+    },
+    "runInspector.billing.reason": {
+      "source": "809ca00ad4fc39fa",
+      "output": "c250416459a26211"
+    },
+    "runInspector.billing.reasons.explicit": {
+      "source": "d65698359d75b772",
+      "output": "4cd5c62bb9471c56"
+    },
+    "runInspector.billing.reasons.personal_fallback": {
+      "source": "d319339b8c8e04f3",
+      "output": "90319e7eb6072e5d"
+    },
+    "runInspector.billing.reasons.policy": {
+      "source": "2501e06acf72e1d3",
+      "output": "12e69a9b7e594fc7"
+    },
+    "runInspector.billing.reasons.subscription_fallback": {
+      "source": "e44496ef7923884b",
+      "output": "3e5bc05c0c541b7e"
+    },
+    "runInspector.billing.reasons.unknown": {
+      "source": "3f2bf3be9dce2bf5",
+      "output": "566f6fdcdb09b173"
+    },
     "runInspector.context.heading": {
       "source": "a742a9b73719bcd5",
       "output": "4acf309b016d7085"
@@ -220236,6 +222752,14 @@
       "source": "d3def84ac6b2b248",
       "output": "50689e979f7c6c5b"
     },
+    "runInspector.timeline.connectionCompanion": {
+      "source": "7f98ac63685e6cd6",
+      "output": "b792d1fa1d05080c"
+    },
+    "runInspector.timeline.connectionCompanionLeftOut": {
+      "source": "502cd488a61f94d4",
+      "output": "54cce0c65a238548"
+    },
     "runInspector.timeline.connectionFallback": {
       "source": "8752f46450569b09",
       "output": "edd8655ba40d8ed5"
@@ -220249,8 +222773,8 @@
       "output": "4884074df01027b2"
     },
     "runInspector.timeline.connectionReason": {
-      "source": "a9afbef9069aed09",
-      "output": "d1aa01e11b07edb6"
+      "source": "977a5d46bce34f3d",
+      "output": "ae9825c82094044a"
     },
     "runInspector.timeline.connectionRefusedBy": {
       "source": "cd9c35fd1604d9e9",
@@ -222536,6 +225060,22 @@
       "source": "d1fed0ac4445c652",
       "output": "1204d606ead75a6e"
     },
+    "settings.keys.ai.providerClineAllowed.help": {
+      "source": "3bd290a399e494cc",
+      "output": "ba5215b2a4dd1ee1"
+    },
+    "settings.keys.ai.providerClineAllowed.label": {
+      "source": "d6f0dd6e08e17afa",
+      "output": "f571a11e8b25b499"
+    },
+    "settings.keys.ai.providerOpenrouterAllowed.help": {
+      "source": "0be8766366cf61cf",
+      "output": "a60add61cfdb9061"
+    },
+    "settings.keys.ai.providerOpenrouterAllowed.label": {
+      "source": "9648a0d6d26c1c5a",
+      "output": "40e57471648b1849"
+    },
     "settings.keys.ai.providerRouting.help": {
       "source": "ede164c32074a97a",
       "output": "83cd51cb3c9c6fff"
@@ -222543,6 +225083,14 @@
     "settings.keys.ai.providerRouting.label": {
       "source": "c6d5227eeb35a6b9",
       "output": "551f6367ed29bf5a"
+    },
+    "settings.keys.ai.providerSyntheticAllowed.help": {
+      "source": "748f181c83bb4ceb",
+      "output": "1934aec0ca1f8edb"
+    },
+    "settings.keys.ai.providerSyntheticAllowed.label": {
+      "source": "d1007afdfff7d768",
+      "output": "f8cd5fd4ef9aaf21"
     },
     "settings.keys.ai.runPayloadRetentionDays.help": {
       "source": "bdd45d5a308d9cdf",
@@ -226533,8 +229081,8 @@
       "output": "82f259a80a515171"
     },
     "shell.paletteCommands.settingsSections.providers.keywords": {
-      "source": "63e62667f63fb322",
-      "output": "a029a807a3769d8e"
+      "source": "201bc8919bce308c",
+      "output": "55f7c93053ea6d1e"
     },
     "shell.paletteCommands.settingsSections.providers.label": {
       "source": "f15a4f674d28b8c8",

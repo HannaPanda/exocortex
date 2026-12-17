@@ -349,6 +349,7 @@
     "neverUsed": "jeszcze nieużywany",
     "lastUsed": "ostatnio użyty {date}",
     "test": "Przetestuj",
+    "testStored": "Sprawdź limit",
     "testOk": "Klucz został zaakceptowany.",
     "disable": "Wyłącz",
     "enable": "Włącz",
@@ -392,7 +393,49 @@
       "requests": "zapytań",
       "limit": "Limit {value} {unit}",
       "used": "wykorzystano {value} {unit}",
-      "remaining": "pozostało {value} {unit}"
+      "remaining": "pozostało {value} {unit}",
+      "renewsAt": "odnawia się {date}",
+      "unmeasured": "Informacje te pochodzą bezpośrednio od dostawcy. Co dokładnie liczą w przypadku Synthetic, nie zostało jeszcze zweryfikowane."
+    },
+    "usage": {
+      "none": "W ciągu ostatnich 30 dni nic nie opłacono.",
+      "line": "Ostatnie 30 dni: {runs, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}, {tokens} tokenów, {cost}",
+      "estimated": "w tym {cost} szacunkowo",
+      "othersTitle": "Twoje uruchomienia opłacone przez kogoś innego (ostatnie 30 dni)",
+      "others": {
+        "WORKSPACE": "przez obszar roboczy: {runs, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}, {cost}",
+        "SYSTEM": "przez instalację: {runs, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}, {cost}",
+        "unknown": "bez zarejestrowanego płatnika: {runs, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}, {cost}"
+      },
+      "deleted": "Usunięte połączenie: {runs, plural, one {# uruchomienie} few {# uruchomienia} many {# uruchomień} other {# uruchomienia}}, {cost}",
+      "private": "Te liczby widzisz tylko ty, nawet administracja nie ma do nich dostępu."
+    },
+    "dataProcessing": {
+      "title": "Przetwarzanie danych według dostawcy",
+      "country": "Przetwarzanie: {country, select, US {USA} other {{country}}}",
+      "countryUnknown": "Miejsce przetwarzania: brak danych",
+      "retention": {
+        "deleted_after_request": "Zgodnie z polityką prywatności zapytania są usuwane po ich przetworzeniu",
+        "depends_on_routed_provider": "Przechowywanie zależy od dostawcy, do którego OpenRouter przekazuje zapytanie",
+        "unknown": "Przechowywanie: brak danych"
+      },
+      "training": {
+        "no": "brak trenowania modeli na twoich zapytaniach",
+        "depends_on_routed_provider": "Trenowanie zależy od dostawcy, do którego przekazywane jest zapytanie",
+        "unknown": "Trenowanie: brak danych"
+      },
+      "readOn": "Stan na: zweryfikowano {date}",
+      "notRead": "Warunki tego dostawcy nie zostały jeszcze tutaj sprawdzone.",
+      "disclaimer": "Podsumowanie informacji podanych przez samego dostawcę, nie stanowi porady prawnej. eXocortex nie ma możliwości zweryfikowania, czy dane są rzeczywiście usuwane."
+    },
+    "privacy": {
+      "title": "Którzy dostawcy mogą widzieć twoje zadania",
+      "intro": "Zapytanie wykonywane dla ciebie trafia tylko do dostawców zaznaczonych tutaj oraz do dostawców dozwolonych przez obszar roboczy. Jeśli dany dostawca nie jest dozwolony, zapytanie zostanie odrzucone i nie zostanie przekazane do innego dostawcy.",
+      "all": "Bez ograniczeń wszyscy dostawcy mogą widzieć twoje zadania, tak jak dotychczas.",
+      "lastOne": "Co najmniej jeden dostawca musi pozostać dozwolony. Jeśli żaden dostawca nie powinien widzieć twoich zadań, po prostu nie korzystaj z AI.",
+      "reset": "Zezwól na wszystkich dostawców",
+      "workspaceHint": "W przypadku treści obszaru roboczego jego właściciele i administratorzy określają dodatkowo w jego ustawieniach w sekcji „AI”, którzy dostawcy mogą mieć do nich dostęp.",
+      "saved": "Zapisano."
     }
   }
 }

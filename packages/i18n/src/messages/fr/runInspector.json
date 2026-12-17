@@ -165,11 +165,13 @@
     "finishedError": "Erreur {code}",
     "connectionChosen": "Connexion : {name} ({scope, select, USER {personnelle} WORKSPACE {de l’espace de travail} other {de l’installation}})",
     "connectionFallback": "En relais : {name} ({scope, select, USER {personnelle} WORKSPACE {de l’espace de travail} other {de l’installation}})",
-    "connectionReason": "{reason, select, explicit {défini par toi} fallback {selon ton ordre de priorité} other {selon la règle du chat}}",
+    "connectionReason": "{reason, select, explicit {défini par toi} fallback {selon ton ordre de priorité} subscription_fallback {OpenRouter après refus de l’abonnement} other {selon la règle pour le chat}}",
     "connectionFallbacks": "{count, plural, one {# connexion peut prendre le relais} many {# de connexions peuvent prendre le relais} other {# connexions peuvent prendre le relais}}",
     "connectionSkipped": "{count, plural, one {# non utilisable dans l’ordre de priorité} many {# de non utilisables dans l’ordre de priorité} other {# non utilisables dans l’ordre de priorité}}",
     "connectionRefusedBy": "{provider} a refusé ({status, select, none {pas de réponse} other {statut {status}}})",
-    "connectionModel": "Modèle {model}"
+    "connectionModel": "Modèle {model}",
+    "connectionCompanion": "Payé en parallèle via : {name} ({scope, select, USER {personnelle} WORKSPACE {de l’espace de travail} other {de l’installation}})",
+    "connectionCompanionLeftOut": "En parallèle : omis, aucune connexion n’était autorisée à payer cela"
   },
   "status": {
     "pending": "En attente",
@@ -189,6 +191,39 @@
   "links": {
     "fromWorkItem": "Déroulement",
     "fromChat": "Voir le déroulement"
+  },
+  "billing": {
+    "heading": "Payé par",
+    "provider": "Fournisseur",
+    "providerSwitched": "Modèle chez {model}, dernier paiement par {paid}",
+    "connection": "Connexion",
+    "connectionNamed": "« {label} » ({scope, select, USER {connexion personnelle} WORKSPACE {connexion de l’espace de travail} SYSTEM {connexion de l’installation} other {{scope}}})",
+    "connectionHidden": "connexion personnelle d’un utilisateur (le nom n’est visible que par lui)",
+    "connectionDeleted": "{scope, select, USER {connexion personnelle} WORKSPACE {connexion de l’espace de travail} SYSTEM {connexion de l’installation} other {{scope}}}, supprimée depuis",
+    "connectionUnknown": "non enregistré",
+    "payerLabel": "Payeur",
+    "payer": {
+      "you": "toi, via ta propre connexion",
+      "person": "la personne ayant posé la question, via sa propre connexion",
+      "WORKSPACE": "l’espace de travail",
+      "SYSTEM": "l’installation",
+      "unknown": "non enregistré (exécution plus ancienne)"
+    },
+    "reason": "Pourquoi cette connexion",
+    "reasons": {
+      "policy": "la règle pour cet usage : connexion personnelle, sinon espace de travail, sinon installation",
+      "explicit": "choix explicite : ton ordre de priorité ou la connexion demandée pour la requête",
+      "personal_fallback": "relais : une connexion de ton propre ordre de priorité, après le refus de la précédente",
+      "subscription_fallback": "relais : OpenRouter du même payeur, après le refus de l’abonnement",
+      "unknown": "non enregistré"
+    },
+    "fallbackSteps": "{count, plural, one {Une autre connexion a pris le relais une fois.} many {# autres connexions ont pris le relais.} other {# fois, une autre connexion a pris le relais.}} Les étapes figurent dans le déroulement.",
+    "companions": "En parallèle (choix d’outils, images, vérification)",
+    "companionsNamed": "« {label} » ({scope, select, USER {connexion personnelle} WORKSPACE {connexion de l’espace de travail} SYSTEM {connexion de l’installation} other {{scope}}}, {provider})",
+    "companionsScope": "{scope, select, USER {connexion personnelle} WORKSPACE {connexion de l’espace de travail} SYSTEM {connexion de l’installation} other {{scope}}}, {provider}",
+    "companionsLeftOut": "omis",
+    "companionsLeftOutNote": "Aucune connexion n’était autorisée à payer cela : les outils ont été choisis par mots-clés, et ce qui nécessitait un second vérificateur a seulement été suggéré.",
+    "noSecret": "Seules des informations sur la connexion figurent ici, jamais de clé."
   },
   "policy": {
     "heading": "Autorisation",

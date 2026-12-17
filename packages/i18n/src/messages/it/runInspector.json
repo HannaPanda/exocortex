@@ -165,11 +165,13 @@
     "finishedError": "Errore {code}",
     "connectionChosen": "Connessione: {name} ({scope, select, USER {personale} WORKSPACE {dell’area di lavoro} other {dell’installazione}})",
     "connectionFallback": "Subentrata: {name} ({scope, select, USER {personale} WORKSPACE {dell’area di lavoro} other {dell’installazione}})",
-    "connectionReason": "{reason, select, explicit {impostata da te} fallback {dalla tua sequenza} other {in base alla regola per la chat}}",
+    "connectionReason": "{reason, select, explicit {scelta da te} fallback {dal tuo ordine di preferenza} subscription_fallback {OpenRouter dopo il rifiuto dell’abbonamento} other {in base alla regola per la chat}}",
     "connectionFallbacks": "{count, plural, one {# connessione alternativa disponibile} many {# connessioni alternative disponibili} other {# connessioni alternative disponibili}}",
     "connectionSkipped": "{count, plural, one {# non utilizzabile dalla sequenza} many {# non utilizzabili dalla sequenza} other {# non utilizzabili dalla sequenza}}",
     "connectionRefusedBy": "{provider} ha rifiutato ({status, select, none {nessuna risposta} other {stato {status}}})",
-    "connectionModel": "Modello {model}"
+    "connectionModel": "Modello {model}",
+    "connectionCompanion": "Costi accessori pagati tramite: {name} ({scope, select, USER {personale} WORKSPACE {dell’area di lavoro} other {dell’installazione}})",
+    "connectionCompanionLeftOut": "Accessori: tralasciati, nessuna connessione era autorizzata a pagarli"
   },
   "status": {
     "pending": "In attesa",
@@ -189,6 +191,39 @@
   "links": {
     "fromWorkItem": "Cronologia",
     "fromChat": "Vedi cronologia"
+  },
+  "billing": {
+    "heading": "Pagato da",
+    "provider": "Fornitore",
+    "providerSwitched": "Modello con {model}, l’ultimo pagamento è stato di {paid}",
+    "connection": "Connessione",
+    "connectionNamed": "«{label}» ({scope, select, USER {connessione personale} WORKSPACE {connessione dell’area di lavoro} SYSTEM {connessione dell’installazione} other {{scope}}})",
+    "connectionHidden": "connessione personale di un utente (il nome è visibile solo a chi la possiede)",
+    "connectionDeleted": "{scope, select, USER {connessione personale} WORKSPACE {connessione dell’area di lavoro} SYSTEM {connessione dell’installazione} other {{scope}}}, ora eliminata",
+    "connectionUnknown": "non registrata",
+    "payerLabel": "Addebito a carico di",
+    "payer": {
+      "you": "tu, tramite la tua connessione personale",
+      "person": "la persona che ha fatto la richiesta, tramite la sua connessione personale",
+      "WORKSPACE": "l’area di lavoro",
+      "SYSTEM": "l’installazione",
+      "unknown": "non registrato (esecuzione precedente)"
+    },
+    "reason": "Perché questa connessione",
+    "reasons": {
+      "policy": "la regola per questo scopo: connessione personale, altrimenti area di lavoro, altrimenti installazione",
+      "explicit": "scelta esplicitamente: il tuo ordine di preferenza o la connessione specificata per la richiesta",
+      "personal_fallback": "subentrata: una connessione dal tuo ordine di preferenza personale dopo il rifiuto della precedente",
+      "subscription_fallback": "subentrata: OpenRouter dello stesso intestatario dopo il rifiuto dell’abbonamento",
+      "unknown": "non registrato"
+    },
+    "fallbackSteps": "{count, plural, one {È subentrata un’altra connessione 1 volta.} many {È subentrata un’altra connessione # volte.} other {È subentrata un’altra connessione # volte.}} I passaggi sono riportati nella cronologia.",
+    "companions": "Accessori (scelta strumenti, immagini, verifica)",
+    "companionsNamed": "«{label}» ({scope, select, USER {connessione personale} WORKSPACE {connessione dell’area di lavoro} SYSTEM {connessione dell’installazione} other {{scope}}}, {provider})",
+    "companionsScope": "{scope, select, USER {connessione personale} WORKSPACE {connessione dell’area di lavoro} SYSTEM {connessione dell’installazione} other {{scope}}}, {provider}",
+    "companionsLeftOut": "tralasciati",
+    "companionsLeftOutNote": "Nessuna connessione era autorizzata a coprire i costi: gli strumenti sono stati scelti tramite parole chiave e le azioni che richiedevano un secondo revisore sono state solo suggerite.",
+    "noSecret": "Qui compaiono solo dettagli tecnici sulla connessione, mai chiavi di accesso."
   },
   "policy": {
     "heading": "Autorizzazione",

@@ -344,6 +344,7 @@
       "cost": "Koszty"
     },
     "byModel": "Według modelu",
+    "byConnection": "Według połączenia",
     "modelTable": {
       "caption": "Który model, jak często, ile kosztuje, jak niezawodnie i jak szybko odpowiada.",
       "model": "Model",
@@ -358,6 +359,21 @@
       "kindFill": "Kolumny AI",
       "kindSuggestion": "Sugestie",
       "kindExtraction": "Ekstrakcja PDF"
+    },
+    "connectionTable": {
+      "caption": "Kto zapłacił: połączenie instalacji, obszaru roboczego czy własne danej osoby.",
+      "payer": "Płatnik",
+      "runs": "Uruchomienia",
+      "tokens": "Tokeny wej./wyj.",
+      "cost": "Koszty",
+      "estimated": "szacowane",
+      "scope": {
+        "SYSTEM": "Instalacja",
+        "WORKSPACE": "Obszar roboczy",
+        "USER": "Własne połączenia użytkowników",
+        "unknown": "Nie zarejestrowano"
+      },
+      "personalHidden": "Zbiorczo i bez nazw: własne połączenia i ich limit widzi tylko ich właściciel."
     },
     "noRunsTitle": "Brak uruchomień w tym okresie",
     "noRunsDescription": "Gdy tylko AI zostanie użyte, pojawi się tutaj informacja, ile kosztował dany model.",

@@ -344,6 +344,7 @@
       "cost": "Custos"
     },
     "byModel": "Por modelo",
+    "byConnection": "Por conexão",
     "modelTable": {
       "caption": "Qual modelo, com que frequência, quanto custa, quão confiável e quão rápido responde.",
       "model": "Modelo",
@@ -358,6 +359,21 @@
       "kindFill": "Colunas de IA",
       "kindSuggestion": "Sugestões",
       "kindExtraction": "Extração de PDF"
+    },
+    "connectionTable": {
+      "caption": "Quem pagou: a conexão da instalação, a de um espaço de trabalho ou a própria de uma pessoa.",
+      "payer": "Pagador",
+      "runs": "Execuções",
+      "tokens": "Tokens entrada/saída",
+      "cost": "Custos",
+      "estimated": "estimado",
+      "scope": {
+        "SYSTEM": "Instalação",
+        "WORKSPACE": "Espaço de trabalho",
+        "USER": "Conexões próprias de pessoas",
+        "unknown": "Não registrado"
+      },
+      "personalHidden": "Agrupadas e sem nomes: apenas quem é dono de conexões próprias pode ver essas conexões e sua cota."
     },
     "noRunsTitle": "Nenhuma execução neste período",
     "noRunsDescription": "Assim que a IA for usada, você verá aqui quanto custou cada modelo.",

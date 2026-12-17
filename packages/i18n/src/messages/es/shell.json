@@ -514,7 +514,7 @@
       },
       "providers": {
         "label": "Crear conexión de IA propia",
-        "keywords": "ia proveedor proveedores clave key api-key clave propia byok openrouter synthetic cline suscripción cuota quota conexión orden alternativa fallback sustituto probar desactivar eliminar"
+        "keywords": "ia proveedor proveedores clave api api-key propia clave byok openrouter synthetic cline suscripcion suscripción cuota limite límite conexion conexión orden alternativo fallback sustituto probar desactivar eliminar privacidad permitir autorizar allowlist lista blanca quien ve mis datos consumo uso costes gastos"
       },
       "notifications": {
         "label": "Configurar notificaciones",

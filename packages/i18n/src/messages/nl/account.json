@@ -349,6 +349,7 @@
     "neverUsed": "nog nooit gebruikt",
     "lastUsed": "voor het laatst gebruikt op {date}",
     "test": "Testen",
+    "testStored": "Quota opvragen",
     "testOk": "De sleutel wordt geaccepteerd.",
     "disable": "Uitschakelen",
     "enable": "Inschakelen",
@@ -392,7 +393,49 @@
       "requests": "Verzoeken",
       "limit": "Limiet {value} {unit}",
       "used": "verbruikt {value} {unit}",
-      "remaining": "resterend {value} {unit}"
+      "remaining": "resterend {value} {unit}",
+      "renewsAt": "wordt vernieuwd op {date}",
+      "unmeasured": "Deze gegevens zijn rechtstreeks afkomstig van de provider. Wat ze bij Synthetic precies tellen, is nog niet nagemeten."
+    },
+    "usage": {
+      "none": "In de afgelopen 30 dagen is hier niets voor betaald.",
+      "line": "Afgelopen 30 dagen: {runs, plural, one {# run} other {# runs}}, {tokens} tokens, {cost}",
+      "estimated": "waarvan {cost} geschat",
+      "othersTitle": "Jouw runs die door iemand anders zijn betaald (afgelopen 30 dagen)",
+      "others": {
+        "WORKSPACE": "door de werkruimte: {runs, plural, one {# run} other {# runs}}, {cost}",
+        "SYSTEM": "door de installatie: {runs, plural, one {# run} other {# runs}}, {cost}",
+        "unknown": "zonder geregistreerde betaler: {runs, plural, one {# run} other {# runs}}, {cost}"
+      },
+      "deleted": "Verwijderde verbinding: {runs, plural, one {# run} other {# runs}}, {cost}",
+      "private": "Deze cijfers zie alleen jij, ook het beheer niet."
+    },
+    "dataProcessing": {
+      "title": "Gegevensverwerking volgens de provider",
+      "country": "Verwerking: {country, select, US {VS} other {{country}}}",
+      "countryUnknown": "Locatie van verwerking: niet geregistreerd",
+      "retention": {
+        "deleted_after_request": "Verzoeken worden volgens de privacyverklaring na het verzoek verwijderd",
+        "depends_on_routed_provider": "Opslag hangt af van de provider waarnaar OpenRouter doorstuurt",
+        "unknown": "Opslag: niet geregistreerd"
+      },
+      "training": {
+        "no": "geen training met jouw verzoeken",
+        "depends_on_routed_provider": "Training hangt af van de provider waarnaar wordt doorgestuurd",
+        "unknown": "Training: niet geregistreerd"
+      },
+      "readOn": "Status: gelezen op {date}",
+      "notRead": "De voorwaarden van deze provider zijn hier nog niet nagelezen.",
+      "disclaimer": "Een samenvatting van wat de provider zelf schrijft, geen juridisch advies. Of gegevens echt worden verwijderd, kan eXocortex niet controleren."
+    },
+    "privacy": {
+      "title": "Welke providers jouw opdrachten mogen zien",
+      "intro": "Een verzoek dat voor jou wordt uitgevoerd, gaat alleen naar providers die hier zijn aangevinkt én die door de werkruimte zijn toegestaan. Is een provider niet toegestaan, dan wordt het verzoek geweigerd en niet aan een andere provider doorgegeven.",
+      "all": "Zonder beperking mogen alle providers jouw opdrachten zien, net als tot nu toe.",
+      "lastOne": "Er blijft minimaal één provider toegestaan. Als geen enkele provider je opdrachten mag zien, gebruik de AI dan simpelweg niet.",
+      "reset": "Alle providers toestaan",
+      "workspaceHint": "Voor de inhoud van een werkruimte bepalen de eigenaars en beheerders ervan in de instellingen onder „AI” bovendien welke providers deze mogen zien.",
+      "saved": "Opgeslagen."
     }
   }
 }

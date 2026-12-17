@@ -167,6 +167,97 @@ function RunPolicy({ inspection }: { inspection: AiRunInspection }) {
   );
 }
 
+const PROVIDER_NAMES: Readonly<Record<string, string>> = {
+  openrouter: 'OpenRouter',
+  synthetic: 'Synthetic',
+  cline: 'Cline',
+  mock: 'Offline',
+};
+
+/**
+ * Who paid for the run and why (issue #406, stage 4, ADR-129): the provider,
+ * the connection with its scope, the payer, the reason it was chosen, how
+ * often another connection stepped in, and what the companions ran on. Facts
+ * only; a person's own connection is named to that person alone.
+ */
+function RunBilling({ inspection }: { inspection: AiRunInspection }) {
+  const t = useTranslations('runInspector.billing');
+  const { billing } = inspection;
+  const provider = (id: string) => PROVIDER_NAMES[id] ?? id;
+  const payer =
+    billing.scope === null
+      ? t('payer.unknown')
+      : billing.scope === 'USER'
+        ? billing.paidByReader
+          ? t('payer.you')
+          : t('payer.person')
+        : t(`payer.${billing.scope}`);
+  const connection =
+    billing.scope === null
+      ? t('connectionUnknown')
+      : billing.label === null
+        ? t(
+            billing.scope === 'USER' && !billing.paidByReader
+              ? 'connectionHidden'
+              : 'connectionDeleted',
+            {
+              scope: billing.scope,
+            },
+          )
+        : t('connectionNamed', { label: billing.label, scope: billing.scope });
+  const companion = billing.companion;
+  return (
+    <section className="flex flex-col gap-3" data-testid="run-inspector-billing">
+      <SectionRule>{t('heading')}</SectionRule>
+      <div className="flex flex-col gap-1.5">
+        <Readout
+          label={t('provider')}
+          value={
+            billing.connectionProvider === null || billing.connectionProvider === billing.provider
+              ? provider(billing.provider)
+              : t('providerSwitched', {
+                  model: provider(billing.provider),
+                  paid: provider(billing.connectionProvider),
+                })
+          }
+        />
+        <Readout label={t('connection')} value={connection} />
+        <Readout label={t('payerLabel')} value={payer} />
+        <Readout
+          label={t('reason')}
+          value={t(`reasons.${billing.routingReason ?? 'unknown'}`)}
+          note={
+            billing.fallbackSteps === 0
+              ? undefined
+              : t('fallbackSteps', { count: billing.fallbackSteps })
+          }
+        />
+        {companion === null ? null : (
+          <Readout
+            label={t('companions')}
+            value={
+              companion.leftOut
+                ? t('companionsLeftOut')
+                : companion.label === null
+                  ? t('companionsScope', {
+                      scope: companion.scope,
+                      provider: provider(companion.provider),
+                    })
+                  : t('companionsNamed', {
+                      label: companion.label,
+                      scope: companion.scope,
+                      provider: provider(companion.provider),
+                    })
+            }
+            note={companion.leftOut ? t('companionsLeftOutNote') : undefined}
+          />
+        )}
+      </div>
+      <p className="text-meta text-muted-foreground">{t('noSecret')}</p>
+    </section>
+  );
+}
+
 function TraceIds({ inspection }: { inspection: AiRunInspection }) {
   const t = useTranslations('runInspector.trace');
   return (
@@ -251,6 +342,7 @@ function InspectionView({ inspection }: { inspection: AiRunInspection }) {
       <ToolResults inspection={inspection} format={format} />
       <RunProvenance inspection={inspection} format={format} />
       <RunTimeline inspection={inspection} format={format} />
+      <RunBilling inspection={inspection} />
       <RunPolicy inspection={inspection} />
       <TraceIds inspection={inspection} />
     </AppPage>

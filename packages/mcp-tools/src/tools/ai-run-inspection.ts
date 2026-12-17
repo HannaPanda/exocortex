@@ -216,12 +216,52 @@ const CONNECTION_SCOPE: Record<AiRunConnectionEntry['scope'], string> = {
 /** Which connection paid (issue #406); its name only for its owner. */
 function renderConnection(entry: AiRunConnectionEntry): string {
   const name = `${entry.label ?? entry.provider} (${CONNECTION_SCOPE[entry.scope]})`;
+  if (entry.step === 'companion') {
+    return entry.leftOut === true
+      ? 'nebenbei (Werkzeugwahl, Bilder, Prüfung): weggelassen, keine Verbindung durfte das bezahlen'
+      : `nebenbei (Werkzeugwahl, Bilder, Prüfung) bezahlt über: ${name}`;
+  }
   if (entry.step === 'fallback') {
     const model = entry.model === null ? '' : `, Modell ${entry.model}`;
     return `eingesprungen: ${name}, nachdem ${entry.fromProvider ?? '?'} mit ${entry.status ?? 'keiner Antwort'} abgelehnt hat${model}`;
   }
   const fallbacks = entry.fallbacks === 0 ? '' : `, ${entry.fallbacks} können einspringen`;
   return `Verbindung: ${name}, ${entry.reason}${fallbacks}`;
+}
+
+const PAYER: Record<string, string> = {
+  WORKSPACE: 'der Arbeitsbereich',
+  SYSTEM: 'die Installation',
+};
+
+const ROUTING_REASON: Record<string, string> = {
+  policy: 'nach der Regel für den Zweck',
+  explicit: 'ausdrücklich gewählt (eigene Reihenfolge oder angeheftete Verbindung)',
+  personal_fallback: 'aus der eigenen Reihenfolge eingesprungen',
+  subscription_fallback: 'OpenRouter desselben Kostenträgers nach Ablehnung des Abos',
+};
+
+/** Who paid and why (issue #406, stage 4): facts, a person's own connection named to them alone. */
+function describeBilling(billing: AiRunInspection['billing']): string {
+  if (billing.scope === null)
+    return `Bezahlt von: nicht festgehalten (Anbieter ${billing.provider})`;
+  const payer =
+    billing.scope === 'USER'
+      ? billing.paidByReader
+        ? 'du, über deine eigene Verbindung'
+        : 'die Person, die gefragt hat, über ihre eigene Verbindung'
+      : (PAYER[billing.scope] ?? billing.scope);
+  const connection =
+    billing.label === null
+      ? ''
+      : `, Verbindung „${billing.label}“${billing.connectionId === null ? '' : ` (${billing.connectionId})`}`;
+  const reason =
+    billing.routingReason === null
+      ? ''
+      : `, Grund: ${ROUTING_REASON[billing.routingReason] ?? billing.routingReason}`;
+  const steps =
+    billing.fallbackSteps === 0 ? '' : `, ${String(billing.fallbackSteps)} Mal eingesprungen`;
+  return `Bezahlt von: ${payer}${connection}${reason}${steps}, Anbieter ${billing.provider}`;
 }
 
 /** One line per step, relative to the run's creation. */
@@ -282,6 +322,7 @@ function renderInspection(inspection: AiRunInspection): string {
       `Anbieter: ${summary.providers.length === 0 ? 'nicht gemeldet' : summary.providers.join(', ')}` +
         `, Wechsel: ${String(summary.providerSwitches)}`,
       `Tokens: ${describeTokens(summary)}, Kosten: ${cost}`,
+      describeBilling(inspection.billing),
       `Schreibmodus: ${inspection.policy.writeMode ?? 'nicht festgehalten'}` +
         (inspection.policy.autonomousPages.length === 0
           ? ''

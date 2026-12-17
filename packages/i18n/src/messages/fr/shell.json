@@ -514,7 +514,7 @@
       },
       "providers": {
         "label": "Ajouter une connexion IA personnalisée",
-        "keywords": "ia fournisseur provider clé key api-key propre clé byok openrouter synthetic cline abonnement quota connexion ordre secours fallback remplacement tester désactiver supprimer"
+        "keywords": "ia fournisseur prestataire cle clé api-key propre cle propre clé byok openrouter synthetic cline abonnement quota connexion ordre repli secours fallback tester desactiver désactiver supprimer confidentialite confidentialité autoriser valider liste blanche allowlist qui voit mes donnees données consommation utilisation couts coûts"
       },
       "notifications": {
         "label": "Régler les notifications",

@@ -349,6 +349,7 @@
     "neverUsed": "mai usata",
     "lastUsed": "usata l’ultima volta il {date}",
     "test": "Testa",
+    "testStored": "Controlla quota",
     "testOk": "La chiave è stata accettata.",
     "disable": "Disattiva",
     "enable": "Attiva",
@@ -392,7 +393,49 @@
       "requests": "Richieste",
       "limit": "Limite {value} {unit}",
       "used": "usati {value} {unit}",
-      "remaining": "rimanenti {value} {unit}"
+      "remaining": "rimanenti {value} {unit}",
+      "renewsAt": "si rinnova il {date}",
+      "unmeasured": "I dati provengono direttamente dal fornitore. Il conteggio esatto per Synthetic non è stato ancora verificato."
+    },
+    "usage": {
+      "none": "Negli ultimi 30 giorni non ha pagato nulla.",
+      "line": "Ultimi 30 giorni: {runs, plural, one {# esecuzione} many {# esecuzioni} other {# esecuzioni}}, {tokens} token, {cost}",
+      "estimated": "di cui {cost} stimati",
+      "othersTitle": "Le tue esecuzioni pagate da qualcun altro (ultimi 30 giorni)",
+      "others": {
+        "WORKSPACE": "dall’area di lavoro: {runs, plural, one {# esecuzione} many {# esecuzioni} other {# esecuzioni}}, {cost}",
+        "SYSTEM": "dall’installazione: {runs, plural, one {# esecuzione} many {# esecuzioni} other {# esecuzioni}}, {cost}",
+        "unknown": "senza centro di costo registrato: {runs, plural, one {# esecuzione} many {# esecuzioni} other {# esecuzioni}}, {cost}"
+      },
+      "deleted": "Connessione eliminata: {runs, plural, one {# esecuzione} many {# esecuzioni} other {# esecuzioni}}, {cost}",
+      "private": "Questi dati sono visibili solo a te, nemmeno all’amministrazione."
+    },
+    "dataProcessing": {
+      "title": "Trattamento dei dati secondo il fornitore",
+      "country": "Trattamento: {country, select, US {USA} other {{country}}}",
+      "countryUnknown": "Luogo del trattamento: non registrato",
+      "retention": {
+        "deleted_after_request": "Le richieste vengono eliminate dopo l’elaborazione, secondo l’informativa sulla privacy",
+        "depends_on_routed_provider": "La conservazione dipende dal fornitore a cui OpenRouter reindirizza",
+        "unknown": "Conservazione: non registrata"
+      },
+      "training": {
+        "no": "nessun addestramento con le tue richieste",
+        "depends_on_routed_provider": "L’addestramento dipende dal fornitore a cui viene reindirizzato",
+        "unknown": "Addestramento: non registrato"
+      },
+      "readOn": "Stato: consultato il {date}",
+      "notRead": "I termini di questo fornitore non sono ancora stati consultati qui.",
+      "disclaimer": "Un riassunto di quanto dichiarato dal fornitore stesso, non una consulenza legale. eXocortex non può verificare se i dati vengano effettivamente eliminati."
+    },
+    "privacy": {
+      "title": "Quali fornitori possono vedere le tue richieste",
+      "intro": "Una richiesta eseguita per te viene inviata solo ai fornitori selezionati qui e a quelli consentiti dall’area di lavoro. Se uno non è consentito, la richiesta viene rifiutata e non viene inoltrata a un altro fornitore.",
+      "all": "Senza restrizioni, tutti i fornitori possono vedere le tue richieste, come finora.",
+      "lastOne": "Almeno un fornitore deve rimanere consentito. Se non desideri che nessun fornitore veda le tue richieste, è sufficiente non utilizzare l’IA.",
+      "reset": "Consenti tutti i fornitori",
+      "workspaceHint": "Per i contenuti di un’area di lavoro, i relativi proprietari e amministratori stabiliscono inoltre nelle impostazioni alla voce «IA» quali fornitori possono vederli.",
+      "saved": "Salvato."
     }
   }
 }

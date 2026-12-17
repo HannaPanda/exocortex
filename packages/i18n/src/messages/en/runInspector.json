@@ -165,11 +165,13 @@
     "finishedError": "Error {code}",
     "connectionChosen": "Connection: {name} ({scope, select, USER {personal} WORKSPACE {workspace} other {system-wide}})",
     "connectionFallback": "Fell back to: {name} ({scope, select, USER {personal} WORKSPACE {workspace} other {system-wide}})",
-    "connectionReason": "{reason, select, explicit {chosen by you} fallback {from your fallback list} other {based on chat settings}}",
+    "connectionReason": "{reason, select, explicit {set by you} fallback {from your priority order} subscription_fallback {OpenRouter after subscription declined} other {by chat policy}}",
     "connectionFallbacks": "{count, plural, one {# connection can fall back} other {# connections can fall back}}",
     "connectionSkipped": "{count, plural, one {# unavailable in fallback list} other {# unavailable in fallback list}}",
     "connectionRefusedBy": "{provider} declined ({status, select, none {no response} other {status {status}}})",
-    "connectionModel": "Model {model}"
+    "connectionModel": "Model {model}",
+    "connectionCompanion": "Auxiliary paid via: {name} ({scope, select, USER {own} WORKSPACE {workspace} other {installation}})",
+    "connectionCompanionLeftOut": "Auxiliary: omitted, no connection was allowed to pay for this"
   },
   "status": {
     "pending": "Pending",
@@ -189,6 +191,39 @@
   "links": {
     "fromWorkItem": "Run details",
     "fromChat": "View run details"
+  },
+  "billing": {
+    "heading": "Paid by",
+    "provider": "Provider",
+    "providerSwitched": "Model on {model}, last paid by {paid}",
+    "connection": "Connection",
+    "connectionNamed": "“{label}” ({scope, select, USER {own connection} WORKSPACE {workspace connection} SYSTEM {installation connection} other {{scope}}})",
+    "connectionHidden": "someone’s personal connection (the name is only visible to them)",
+    "connectionDeleted": "{scope, select, USER {own connection} WORKSPACE {workspace connection} SYSTEM {installation connection} other {{scope}}}, since deleted",
+    "connectionUnknown": "not recorded",
+    "payerLabel": "Payer",
+    "payer": {
+      "you": "you, via your own connection",
+      "person": "the person who asked, via their own connection",
+      "WORKSPACE": "the workspace",
+      "SYSTEM": "the installation",
+      "unknown": "not recorded (older run)"
+    },
+    "reason": "Why this connection",
+    "reasons": {
+      "policy": "the rule for this purpose: own connection, otherwise workspace, otherwise installation",
+      "explicit": "explicitly chosen: your priority order or the connection targeted by the request",
+      "personal_fallback": "stepped in: a connection from your own priority order after the previous one declined",
+      "subscription_fallback": "stepped in: OpenRouter under the same payer after the subscription declined",
+      "unknown": "not recorded"
+    },
+    "fallbackSteps": "{count, plural, one {Another connection stepped in once.} other {Another connection stepped in # times.}} The steps are listed in the timeline.",
+    "companions": "Auxiliary (tool selection, images, verification)",
+    "companionsNamed": "“{label}” ({scope, select, USER {own connection} WORKSPACE {workspace connection} SYSTEM {installation connection} other {{scope}}}, {provider})",
+    "companionsScope": "{scope, select, USER {own connection} WORKSPACE {workspace connection} SYSTEM {installation connection} other {{scope}}}, {provider}",
+    "companionsLeftOut": "omitted",
+    "companionsLeftOutNote": "No connection was allowed to pay for this: tools were chosen using keywords, and anything that would have needed a second reviewer was only suggested.",
+    "noSecret": "This only shows details about the connection, never a key."
   },
   "policy": {
     "heading": "Permissions",
