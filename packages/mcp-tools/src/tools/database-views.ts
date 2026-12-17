@@ -131,7 +131,10 @@ export const databaseViewUpdateTool: AnyToolDefinition = defineTool({
     'Inhalt anpassen, wie es der Knopf im Ansichtsmenü tut. config.visibleProperties legt ' +
     'fest, welche Spalten in welcher Reihenfolge erscheinen (siehe dort). ' +
     'config.showRowIcons (Tabelle, Standard true) zeigt das Symbol einer Zeilenseite vor ihrem ' +
-    'Namen, false blendet es in dieser Ansicht aus. Was angekommen ist, ' +
+    'Namen, false blendet es in dieser Ansicht aus. config.colorPropertyId (Kalender) färbt ' +
+    'jeden Eintrag in der Optionsfarbe einer Auswahlspalte (SELECT oder MULTI_SELECT dieser ' +
+    'Datenbank, sonst Ablehnung mit den passenden Spalten); null schaltet die Farbe ab, leere ' +
+    'Zellen und mehrere Werte bleiben neutral. Was angekommen ist, ' +
     'zeigt exo_database_view_get im selben Format.',
   inputSchema: databaseViewUpdateInputSchema,
   surfaces: ['mcp', 'ai'],
@@ -209,7 +212,7 @@ export const databaseViewGetTool: AnyToolDefinition = defineTool({
   description:
     'Liest die vollständigen Einstellungen einer Ansicht: Filter, Sortierung, Gruppierung, ' +
     'Spaltenreihenfolge, ausgeblendete Spalten, Breiten, Zeilenhöhe und Kalender- bzw. ' +
-    'Galerie-Einstellungen, im selben Format, das exo_database_view_update annimmt. Dazu die ' +
+    'Galerie-Einstellungen (beim Kalender Datums- und Farbspalte), im selben Format, das exo_database_view_update annimmt. Dazu die ' +
     'Spalten der Ansicht in Anzeigereihenfolge mit Typ und Einstellungen. Ohne viewId die erste ' +
     'Ansicht, die beim Öffnen der Datenbank erscheint.',
   inputSchema: z.object({ documentId: idSchema, viewId: idSchema.optional() }),

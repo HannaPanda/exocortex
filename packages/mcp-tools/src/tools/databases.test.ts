@@ -651,6 +651,41 @@ describe('reading a view back and the column list of a view (issue #340)', () =>
     });
   });
 
+  it('sets and clears a calendar colour column and reads it back (issue #408)', async () => {
+    const { client: fake, calls } = createFakeClient(view);
+    await databaseViewUpdateTool.run(fake, {
+      documentId: 'col1234567',
+      viewId: 'view1234567',
+      config: { colorPropertyId: 'propstatus1' },
+    });
+    await databaseViewUpdateTool.run(fake, {
+      documentId: 'col1234567',
+      viewId: 'view1234567',
+      config: { colorPropertyId: null },
+    });
+    expect(calls.map((call) => call.body)).toEqual([
+      { config: { colorPropertyId: 'propstatus1' } },
+      { config: { colorPropertyId: null } },
+    ]);
+
+    const coloured = { ...view, type: 'CALENDAR', config: { colorPropertyId: 'propstatus1' } };
+    const reading: ExocortexApiClient = {
+      async request(input) {
+        const body =
+          input.path === '/api/documents/col1234567/views'
+            ? { views: [coloured] }
+            : responsesByPath[input.path];
+        return input.responseSchema.parse(body);
+      },
+      async upload() {
+        throw new Error('not used');
+      },
+    };
+    const result = await databaseViewGetTool.run(reading, { documentId: 'col1234567' });
+    const data = result.data as { settings: { config: { colorPropertyId: unknown } } };
+    expect(data.settings.config.colorPropertyId).toBe('propstatus1');
+  });
+
   it('creates a choice column with its options in one call', async () => {
     const { client: fake, calls } = createFakeClient(
       property('propstatus1', 'Status', {
