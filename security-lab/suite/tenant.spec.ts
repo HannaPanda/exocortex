@@ -156,6 +156,23 @@ test.describe('personal things inside one workspace', () => {
     }
   });
 
+  test("somebody else's chat answers like one that does not exist", async () => {
+    const { id } = fixtures().conversation;
+    for (const outsider of ['memberA', 'ownerB', 'admin'] as const) {
+      const chat = (x: string): string => `/api/ai/conversations/${x}`;
+      await expectSameAsMissing(as(outsider), 'GET', chat, id);
+      await expectSameAsMissing(as(outsider), 'GET', (x) => `${chat(x)}/sources`, id);
+      await expectSameAsMissing(as(outsider), 'PATCH', chat, id, { title: 'Renamed by another' });
+      await expectSameAsMissing(as(outsider), 'POST', (x) => `${chat(x)}/messages`, id, {
+        content: 'Written by somebody else',
+      });
+      await expectSameAsMissing(as(outsider), 'POST', (x) => `${chat(x)}/compact`, id);
+      await expectSameAsMissing(as(outsider), 'DELETE', chat, id);
+    }
+    const own = await labRequest(as('ownerA'), 'GET', `/api/ai/conversations/${id}`);
+    expect(own.status, 'the owner still reads the chat').toBe(200);
+  });
+
   test("a chat's run belongs to the person who asked (ADR-108)", async () => {
     const { runId } = fixtures().conversation;
     for (const outsider of ['memberA', 'ownerB'] as const) {

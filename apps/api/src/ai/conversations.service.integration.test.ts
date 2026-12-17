@@ -201,19 +201,47 @@ describe('ConversationsService.create / get / list', () => {
     expect(conversation.messageCount).toBe(0);
   });
 
-  it('rejects a conversation-owning-conversation lookup by another workspace member', async () => {
+  it("answers another workspace member's lookup like a conversation that does not exist", async () => {
     const conversationId = await createConversation(ownerId);
-    await expect(service.get(conversationId, otherMemberId)).rejects.toBeInstanceOf(AppError);
-    await expect(service.get(conversationId, otherMemberId)).rejects.toMatchObject({
-      code: 'forbidden',
+    const refusal = (promise: Promise<unknown>): Promise<AppError> =>
+      promise.then(
+        () => {
+          throw new Error('Expected a refusal');
+        },
+        (error: unknown) => {
+          if (error instanceof AppError) return error;
+          throw error;
+        },
+      );
+    const missing = await refusal(service.get('no-such-conversation', otherMemberId));
+    const foreign = await refusal(service.get(conversationId, otherMemberId));
+    expect(missing.code).toBe('not_found');
+    expect({ code: foreign.code, message: foreign.message }).toEqual({
+      code: missing.code,
+      message: missing.message,
     });
   });
 
-  it('rejects access for someone outside the workspace entirely', async () => {
+  it('answers someone outside the workspace entirely with not_found, before membership', async () => {
     const conversationId = await createConversation(ownerId);
-    await expect(service.get(conversationId, 'not-a-member-id')).rejects.toBeInstanceOf(
-      AuthorizationError,
-    );
+    await expect(service.get(conversationId, 'not-a-member-id')).rejects.toMatchObject({
+      code: 'not_found',
+    });
+  });
+
+  it('still asks the creator for their membership', async () => {
+    const conversationId = await createConversation(ownerId);
+    await expect(service.get(conversationId, ownerId)).resolves.toBeDefined();
+    await prisma.workspaceMember.delete({
+      where: { workspaceId_userId: { workspaceId, userId: ownerId } },
+    });
+    try {
+      await expect(service.get(conversationId, ownerId)).rejects.toBeInstanceOf(AuthorizationError);
+    } finally {
+      await prisma.workspaceMember.create({
+        data: { workspaceId, userId: ownerId, role: 'OWNER' },
+      });
+    }
   });
 });
 
@@ -355,7 +383,7 @@ describe('ConversationsService.postMessage', () => {
         request: { content: 'Darf ich das lesen?' },
         correlationId: 'test-owner-1',
       }),
-    ).rejects.toMatchObject({ code: 'forbidden' });
+    ).rejects.toMatchObject({ code: 'not_found' });
   });
 
   describe('page context', () => {
@@ -1562,7 +1590,7 @@ describe('ConversationArchiveService', () => {
     it('refuses a conversation the caller did not start', async () => {
       const conversationId = await seedConversation({ title: 'Fremd', contents: ['Hallo'] });
       await expect(archive.deletePermanently(conversationId, otherMemberId)).rejects.toMatchObject({
-        code: 'forbidden',
+        code: 'not_found',
       });
     });
   });

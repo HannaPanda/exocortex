@@ -83,3 +83,14 @@ something is writing there.
   then not know when a foreign run ended and would linger until its timeout.
 - **Make every run requester-only.** It would close work items, evals and
   column fills, which are read together by design.
+
+## Addendum (2026-12-17, issue #181): the conversation answers the same way
+
+A conversation is as personal as its runs, and it now answers like them.
+`loadOwnedConversation` (`apps/api/src/ai/conversation-mapping.ts`), the one
+gate in front of every route that takes a conversation id, answers
+`not_found` to anybody but the person who started it, before membership is
+asked. Until now it asked membership first and then answered `forbidden`,
+which told a caller that the id was real. The creator still needs their
+membership. The lab's `tenant.spec.ts` holds the answer for a member, an
+admin and a stranger.

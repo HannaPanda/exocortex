@@ -42,6 +42,7 @@ export const COVERAGE = [
       'apps/api/src/attachments/page-grant-files.integration.test.ts',
       'apps/api/src/comments/comments.integration.test.ts',
       'apps/api/src/ai/shared-page-chat.integration.test.ts',
+      'apps/api/src/ai/conversations.service.integration.test.ts',
       'apps/api/src/me/ai-connections.service.integration.test.ts',
       'apps/worker/src/account-export/account-export.integration.test.ts',
       'e2e/tests/security.spec.ts',

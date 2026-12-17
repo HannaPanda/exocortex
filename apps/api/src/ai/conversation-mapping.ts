@@ -214,6 +214,11 @@ export function conversationMessageToContract(
  * re-read on every access so a removed member stops seeing anything, and the
  * creator check is what makes a conversation personal inside a shared
  * workspace. See the class comment on `ConversationsService`.
+ *
+ * The creator check comes first and answers `not_found`, like a run under
+ * ADR-108: somebody else's conversation is answered exactly like one that
+ * does not exist, before membership is asked, so a member, an admin and a
+ * stranger alike learn nothing about which ids are real (issue #181).
  */
 export async function loadOwnedConversation(
   prisma: PrismaClient,
@@ -225,14 +230,12 @@ export async function loadOwnedConversation(
     where: { id: conversationId },
     select: CONVERSATION_SELECT,
   });
-  if (conversation === null) throw AppError.notFound('AI conversation');
+  if (conversation === null || conversation.createdById !== userId) {
+    throw AppError.notFound('AI conversation');
+  }
 
   const role = await access.findRole(conversation.workspaceId, userId);
   assertPolicy(canReadWorkspace(role));
-
-  if (conversation.createdById !== userId) {
-    throw AppError.forbidden('AI conversations are visible only to the user who created them');
-  }
   return conversation;
 }
 

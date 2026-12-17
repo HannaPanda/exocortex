@@ -231,7 +231,7 @@ describe('uploading a chat file', () => {
   it("refuses somebody else's conversation", async () => {
     const conversationId = await createConversation();
     await expect(upload(conversationId, PNG, memberId)).rejects.toMatchObject({
-      code: 'forbidden',
+      code: 'not_found',
     });
   });
 
